@@ -123,3 +123,10 @@
 - (19:29 UTC, from RENAME-BUILD's K3 proof) A power's rename re-deals the conflict-hook pick keyed on the parties' names (A15; 2 of 900 V
   small towns): a power has no stable key but its name. And a power's rename BACK is not byte for byte on 33 | 27 small towns:
   `history.currentTensions[].factions[]` gains an article ("Elder Council" → "The Elder Council"), pre-existing in the power cascade.
+- (22:16 UTC on 2026-11-28, the twelfth chair, from READER 124's finding 10; FOR THE SHARE LANE, VEIL-56, when it resumes) A share stamped BEFORE a
+  town's rename prints the old name (C 200 of 200; A18's family; K2-1 (iii) named it the share lane's). OWED: what a stale stamp shows
+  after a rename, ruled and cured with the share veil, last before the release.
+- (22:16 UTC on 2026-11-28, the twelfth chair, from READER VOICES's finding 5; AFTER POINT 124b) A DM's rename of a power re-deals that power's
+  voice card and, through spent mouths and the tab's cap, other cards (the ruling power: 639 of 900 C towns move; another card in 263).
+  OWED: a key for a power's card that a rename keeps (a stored field at the rename, where K3 stores `kind`): measured and proposed at
+  the voices' join with 124b, a ruling reader before it binds, named for the owner (a stored shape). With A15 above: one cure, one key.

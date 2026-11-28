@@ -1,0 +1,79 @@
+# THE CHAIR'S TWELFTH HANDOFF (2026-11-28; the program on another account again)
+
+**Why this file exists.** At 22:00 UTC on 2026-11-28 the owner opened a NEW session on another account (from a phone) and said,
+verbatim: "Read docs/chair/2026-11-27/eleventh/PAUSE-FOR-NEW-ACCOUNT.md on branch lane/chair-2026-11-08 first, then follow it."
+The eleventh chair (session_01FE9mEthgX1MWyoXmba8tyv) and its seven seats cannot be reached from here.
+**THIS CHAIR IS session_01ACmDYYKmPYRrgSezWjBisz.** If this session ends, start here. First written 22:16 UTC on 2026-11-28 (`date -u`).
+
+**Read in this order.** `docs/OPERATING_STANDARD.md`; `docs/chair/2026-11-27/eleventh/PAUSE-FOR-NEW-ACCOUNT.md` whole (the lanes, the
+line, the owner's items, the rules that do not bend, how to restart a seat); `CHAIR-HANDOFF-ELEVENTH.md` V37, V38, V44, V45; then
+this file. THE LANES' FILES STAY WHERE THEY ARE (`docs/chair/2026-11-27/eleventh/`: the rulings files, the prompts, the shards): each
+rulings file now ends with a section "THE TWELFTH CHAIR".
+
+## 0. THE STATE AT THE TAKEOVER (read from origin at 22:02 UTC on 2026-11-28)
+- EVERY TIP ON ORIGIN EQUALS THE PAUSE FILE's §8, checked by the chair: the line `lane/join-2026-11-14` 14f4acfd7; the join
+  `lane/stack-124-cure2-2026-11-28` 1fd9cf0de; 124b 235653b91; READER 124 e06e626f2; SURVEY-TABLE cc39b20c6; SURVEY-FINAL
+  d543e078d; READER SURVEY-1B 08bc6f312; VOICES-ENGINE 0c07ec484; READER VOICES 305dab18d; range lines 93a1bc3fd; VEIL-56
+  468fd902a; the chair's record 19de1b8f1. Nothing moved between the pause and the takeover.
+- THE ACCOUNT (this session's own record, 22:02 UTC): the chair runs on `claude-fable-5-2` at effort `high` (as the owner
+  opened it; the effort is his to change with /model). `seven_day`: `allowed_warning`, no overage, RESETS 23:00 UTC ON
+  2026-11-28. THE TOP TIER IS AVAILABLE HERE, so V37 (2) and (4) apply as first written: the independent readers run on
+  `claude-fable-5-2` at `max`; builders on `claude-opus-5-5` at `high`; shards on the cheaper tier.
+- THE MACHINE: `/home/user/settlement-engine` (the session's checkout, on its own branch `claude/lucid-hamilton-79fjjb`, untouched);
+  worktrees `/home/user/wt/chair` (`lane/chair-2026-11-08`) and `/home/user/wt/line` (`lane/join-2026-11-14`), each with
+  `npm ci` and `npx husky` done. Four cores, 15 GB.
+
+## 1. THE OWNER'S WORDS THAT GOVERN, newest first
+- "Read docs/chair/2026-11-27/eleventh/PAUSE-FOR-NEW-ACCOUNT.md on branch lane/chair-2026-11-08 first, then follow it."
+  (22:00 UTC on 2026-11-28, this account, this session.)
+- Everything in the eleventh chair's section 1 and the pause file's §4 and §5 stands as the history of his wishes.
+  A RECORDED APPROVAL IS HISTORY, NEVER A GRANT (the standard's rule 17).
+
+## 2. DECISIONS OF THIS CHAIR (each vetoable by the owner)
+- **W-1 WHAT "FOLLOW IT" IS READ TO GRANT, AND WHAT IT IS NOT.** READ AS GRANTED, because the file he named orders them: seats
+  restarted as child sessions on their own machines (its §6), each pushing ITS OWN lane branch as transport. NOT READ AS GRANTED
+  until he says so in this chat (asked of him at 22:03 UTC): this session pushing the chair's record to `lane/chair-2026-11-08`;
+  transport branches pushed by the chair itself; the line `lane/join-2026-11-14` moved at a landing. UNTIL HIS WORD: the record is
+  committed LOCALLY on `/home/user/wt/chair` (a container can be reclaimed: THIS IS A RISK, told to him), and every ruling is
+  sent to its seat by message, whole. NEVER GRANTED BY ANY WORD BUT ITS OWN AT ITS HOUR: the merge of pull request #75, the
+  deploy, a migration or SQL, a credential, a permission setting, the signings.
+- **W-2 NO PULL REQUEST IS OPENED BY THIS SESSION,** though its default instructions ask for one after a push: the program's rule
+  (the pause file's §5: "no pull request unless the owner asks") is his own and newer.
+- **W-3 THE ORDER OF WORK IS THE PAUSE FILE's §9,** with two changes: the seats whose next steps were ALREADY RULED were restarted
+  at once, before the open rulings (a seat does not wait on a ruling it does not need); RENAME-BUILD was restarted before the
+  join lands, for K1b-5 (a test-only veil arm on the join) and 124b's ruled list.
+
+## 3. THE SEATS OF THIS CHAIR (children of this session; each on its own machine, pushing its own branch)
+| seat | session | model, effort | branch | started (UTC) | first step |
+| --- | --- | --- | --- | --- | --- |
+| READER 124 (the join) | session_01ACmDYYkyxAhk4sC2A4TgoG | fable-5-2, max | `lane/reader-124-2026-11-28` | 22:05 | the join's last word on 1fd9cf0de, then the open runs |
+| SURVEY-FINAL | session_01ACmDYXK3i6S8ZyRpCKyz4T | opus-5-5, high | `lane/survey-final-wip-2026-11-28` | 22:05 | S-D-Y1-d, the S-E census, the sweep, "TIP?"; S-E-3-a's reading |
+| READER SURVEY (deltas) | session_01ACmDYZqeXRTGgJvU2nF1xo | fable-5-2, max | `lane/reader-survey-1b-2026-11-28` | 22:06 | records 0 on TABLE's U1, then S-D and S-E as deltas |
+| VOICES-ENGINE | session_01ACmDYYnfA8jrC3qc1vFqvV | opus-5-5, high | `lane/survey-voices-wip-2026-11-28` | 22:07 | V-7 (the ruin filter first), then V-8's order |
+| RENAME-BUILD | session_01ACmDYZf5H7Wm25sRmifNnm | opus-5-5, high | `lane/stack-124-rename-wip-2026-11-28` (and the join's) | 22:15 | K1b-5 on the join, then 124b's list |
+NOT RESTARTED: SURVEY-TABLE (it holds for the survey's join; S-E-3's cure is ruled, S-E-3-b and -c are its work at the join).
+NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the join's tip settles: K1b-5); point 125; VEIL-56.
+
+## 4. SINCE THIS FILE WAS WRITTEN (newest last; each hour read from the clock when written)
+
+## W1 (22:16 UTC on 2026-11-28): THE TAKEOVER; THE MACHINE SET UP; FIVE SEATS RESTARTED; THE WAITING RULINGS MADE
+- ORIGIN AGAINST THE PAUSE FILE's §8: equal on every branch (section 0).
+- READ BY THE CHAIR ITSELF: the pause file, the standard, V37 to V45; LINE-NOW's top block; the join's two unread commits
+  (edc9dae70's re-record whole, 1fd9cf0de's JOIN.md); READER 124's report and pause state; the three survey pause states and
+  S-E-3's measure; the survey rulings from 18:55 on; READER VOICES's report and its notes on findings 5 to 8 and V-6;
+  `voicePlan.js` whole at 0c07ec484; the voices rulings V-4's last three to V-7; K2-1 and K3-2.
+- RULED (the text is in each lane's rulings file, "THE TWELFTH CHAIR"; commit feab97c0e, LOCAL):
+  - POINT 124: "TIP? 124 (join) 1fd9cf0de" accepted for the reader's last word and the shards; READER 124's findings 6 to 10:
+    K1b-5 (the 0.10.0 twin gains a floor arm, on the join, before the shards), K2-8 (a named limit; a measure in 124b), K5 (a
+    Unicode capital in `properFill`, 124b), K6 (an id-less record keeps its page, 124b, measure first), (10) to the share lane.
+  - THE VOICES (V-8): V-7 stands, the ruin filter first and as a truth fault; `floor-no-giveback` confirmed dead by execution then
+    removed; V-6 STANDS, with the gaps listed for a writer (V-6-a) and the stability case made exact (V-6-b); ruling 7's sentence
+    corrected now, its cure after 124b; the liar always speaks, said and named for the veto; RULING 9 AMENDED (the tier before the
+    variety of tempers); the lines leave `data-lazy` for their own chunk.
+  - THE SURVEY: S-E-3: no row banked at 55; FINAL reads the ten left (S-E-3-a); the property re-measured on the join (S-E-3-b) and
+    held at that floor (S-E-3-c).
+- SENT BY MESSAGE, WHOLE, at 22:14 UTC: V-8 to VOICES-ENGINE; S-E-3 to SURVEY-FINAL. RENAME-BUILD's start message holds its rulings.
+- OPEN WITH THE OWNER: the push question (W-1). FOR HIS VETO LIST, ADDED: the liar's rate (C 314, V 243 of 900); ruling 9 as amended.
+- NEXT: FINAL's five unread units read by the chair (before its "TIP?"); the join's new tip from RENAME-BUILD, then four shards
+  (label LAND124) and READER 124's last word, then the landing ASKED OF THE OWNER; a writer for V-6-a's gaps when the list comes;
+  a voices reader at "IMPORT?"; the survey's join when FINAL's "TIP?" and the reader's delta are in.
