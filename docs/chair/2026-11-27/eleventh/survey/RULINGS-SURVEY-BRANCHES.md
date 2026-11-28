@@ -308,3 +308,15 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   on) prints in the player view what a shared page's search prints. PLAUSIBLE (read, not executed): the reader checks both.
 - TWO QUESTIONS PUT TO THE SURVEY's READER: what the PDF's player variant prints for a re-answered description (every PDF, book and
   Foundry caller states `owner`); whether the player view prints what a fresh shared page prints (History's open dots, the search).
+
+## 22:32 UTC: S-D-Y1-d BUILT (FINAL, 3e182ebc9: 4 red first, then 13 green; `crimeWaveStands` reads `currentTensions[].type` alone, in the veil's tension floor; a test holds it); S-E-4-b RULED ON FINAL's READING
+- FINAL's reading (PLAUSIBLE, by source): the History tab: agreed, no reason against. The search in the player view does NOT print a
+  shared page's search, on two counts (the owner's gated record; the card's audience from `publicDossier` alone). THREE MORE SITES of
+  the same pattern: `PlotHooksTab.jsx`, `InstitutionsTab.jsx` (the card's audience), `DefenseTab.jsx` (the house descriptions).
+- **S-E-4-b, RULED: ALL FIVE SITES, ONE COMMIT, ONE HELPER. S-A-4's "one source, the page's publicDossier" IS AMENDED:** the one source is
+  THE PAGE's AUDIENCE, and the player view is a reader's (as `safetyAudienceOf` already reads it). THE REASON: the player view is what
+  the DM turns to the table; a line answered the owner's way there can tell what the reader's line, veil-invariant by construction,
+  cannot. Red first: C dp-hamlet-26 in the player view prints, on History, Plot Hooks, the search, Institutions and Defense, what its
+  fresh shared page prints. S-A-4 (1)'s guard reds a site that derives an audience from `publicDossier` alone, or the gap is named.
+  MEASURE: player-view lines moved on C and V by surface; a shared page 0; the owner's own view 0; records 0. An amendment of a ruling:
+  THE SURVEY's READER JUDGES IT BY EXECUTION (question (b) 2 of the chair's 22:17 message).

@@ -1,0 +1,22 @@
+RECEIVED BY THE CHAIR from READER 124, second seat (session_01ACmDYYkyxAhk4sC2A4TgoG), queued 22:30 UTC on 2026-11-28. Filed as
+received because the reader's own commit was refused by its permission check (below). The words are the reader's.
+
+A REFUSAL BY MY PERMISSION CHECK, 22:30 UTC: my first commit on lane/reader-124-2026-11-28 (one Bash command that appended the
+heading "THE SECOND SEAT" and my first notes to rename/reader/reader-notes.md, staged that one file and committed it) was denied
+whole by the auto-mode classifier ("Destructive or Unwanted Actions"); nothing ran; the branch is still at e06e626f2. The refusal
+stands; nothing tried in its place.
+
+WHERE THE READ STANDS (all executed by me on 1fd9cf0de, line 14f4acfd7, base 5ad631588; nothing carried from the first seat):
+- K2-4 green (deepCloneHotPath 3/3). K2-5: the observed-shape door exits 0 on the join, 2,206 findings = the line's, baseline
+  byte-identical. K2-3's cases and K2's files 60/60.
+- The merge 9e06e5832 re-made by me: the same tree (3324125f7ff6), 4 files auto-merged, no hand edit.
+- K2-6 on FRESH dists: tests/build whole join 609 / 13 / 6 = the line's 13 = the base's 13, title for title; the FIX-B2 absence arm
+  and engineChunkLazy's preload arm green; modulepreloads 7. First paint 1,199,052 / 382,496 / 321,232: +2,605 / +1,026 / +936 on
+  the line, +2,605 / +1,022 / +931 on the base (index +2,028, engine-core +345, kernel +232). Every size JOIN.md states is reproduced.
+- The 77-title trace holds, by the walker's own classifier and by execution: 69 in the two files the census now parks (the two
+  files 69/69 at the line, 73/73 at the join; 67 run under the same full name, 2 run as two forms beside a 0.10.0 twin), 8 re-titled
+  one for one with the same matchers. NOTE: the census now credits no title of the security file (61).
+- c5bf2d887's "not traced" is traced: the producer index's +2 are src/domain/display/pickKey.js and src/domain/townRename.js.
+RUNNING NOW (one at a time): K2-7's mutant; the cure probe and the records on the 1,800 births (join, 864b6e493, line); the 55
+touched test files; tests/lint whole on the join and on the line; the registers' doors; then the pages on C and V (line, join, keys
+off, K1b off) and the renames on 200 V towns. (A)'s word follows as soon as those are in.
