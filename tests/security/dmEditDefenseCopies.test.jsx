@@ -37,8 +37,8 @@ afterEach(() => cleanup());
 
 const partyLink = (record) => projectShareVeil(toPublicSafe(record), writeShareVeil(null, []));
 const textOf = (el) => { const { container, unmount } = render(el); const t = container.textContent || ''; unmount(); return t; };
-const pdfOf = (record) => buildViewModel({ settlement: printRecordOf(record) });
-const foundryOf = (record) => { const s = printRecordOf(record); return buildJournalPages(buildViewModel({ settlement: s }), { settlement: s }); };
+const pdfOf = (record) => buildViewModel({ settlement: printRecordOf(record, { audience: 'owner' }) });
+const foundryOf = (record) => { const s = printRecordOf(record, { audience: 'owner' }); return buildJournalPages(buildViewModel({ settlement: s }), { settlement: s }); };
 const pageText = (pages, name) => String(pages.find((p) => p.name === name)?.text?.content ?? JSON.stringify(pages.find((p) => p.name === name) ?? null));
 
 /** The eight surfaces of one record: the text each prints for the house. */

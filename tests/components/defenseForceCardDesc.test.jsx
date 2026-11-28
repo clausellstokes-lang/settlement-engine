@@ -51,7 +51,7 @@ describe('S-A-4 (2): the Defense tab prints a house\'s description through the o
   it('the PDF\'s Defense chapter (handed the gated record) prints the same line', () => {
     const roster = planted.institutions.find((i) => i.name === watch.name) || watch;
     const line = institutionDescription(roster, planted, { audience: 'owner' });
-    const vm = buildViewModel({ settlement: printRecordOf(planted) });
+    const vm = buildViewModel({ settlement: printRecordOf(planted, { audience: 'owner' }) });
     const watchRows = vm.defense?.institutions?.watch || [];
     expect(watchRows.map((w) => String(w.desc || '').trim())).toContain(line);
   });

@@ -20,7 +20,7 @@ import { institutionDescShown } from './institutionDescShown.js';
 import { storedHookGate } from '../dossier/storedHookShown.js';
 import { plotHookText } from '../../lib/proseSeams.js';
 
-/** @type {WeakMap<object, object>} */
+/** @type {WeakMap<object, Map<string, object>>} the record → its print copy, per audience */
 const MEMO = new WeakMap();
 
 /** @param {unknown} hook a stored hook (the generators store strings) @param {string | null} shown @returns {unknown} */
@@ -29,24 +29,31 @@ const rehook = (hook, shown) => (typeof hook === 'string' ? shown : hook);
 /**
  * @template T
  * @param {T} settlement the FINAL record (normalized where the caller normalizes)
+ * @param {{ audience?: 'owner' | 'reader' }} [options] SURVEY S-E-1, the chair's ruling: THE AUDIENCE ITS CALLER STATES (S-A-4
+ *   (1)'s rule at `printRecordOf`'s callers). `owner`, the owner's surfaces (every set re-answered, the hooks gated);
+ *   `reader`, a reader's (the descriptions as a reader's page reads them, the hooks as stored, as its Plot Hooks tab prints
+ *   them). NONE STATED FAILS CLOSED: the record as stored.
  * @returns {T} the record to print from
  */
-export function printRecordOf(settlement) {
+export function printRecordOf(settlement, options = {}) {
   if (!settlement || typeof settlement !== 'object') return settlement;
-  const held = MEMO.get(/** @type {object} */ (settlement));
+  const audience = options.audience === 'owner' || options.audience === 'reader' ? options.audience : null;
+  if (!audience) return settlement;
+  let byAudience = MEMO.get(/** @type {object} */ (settlement));
+  const held = byAudience?.get(audience);
   if (held) return /** @type {T} */ (held);
   /** @typedef {Record<string, unknown> & { desc?: unknown, plotHooks?: unknown, type?: unknown }} Row */
   const s = /** @type {{ institutions?: unknown, npcs?: unknown, history?: { historicalEvents?: unknown } | null } & Record<string, unknown>} */ (/** @type {unknown} */ (settlement));
   const gate = storedHookGate(/** @type {Parameters<typeof storedHookGate>[0]} */ (/** @type {unknown} */ (s)));
   const hooksOf = (/** @type {unknown} */ hooks, /** @type {{ kind: 'npc' } | { kind: 'event', type: unknown }} */ where) => {
-    if (!Array.isArray(hooks)) return hooks;
+    if (!Array.isArray(hooks) || audience === 'reader') return hooks; // a reader's hooks print as stored
     const out = hooks.map((h) => (typeof h === 'string' ? rehook(h, gate(plotHookText(h), where)) : h)).filter((h) => h !== null);
     return out.length === hooks.length && out.every((h, i) => h === hooks[i]) ? hooks : out;
   };
   const institutions = Array.isArray(s.institutions)
     ? s.institutions.map((/** @type {Row} */ inst) => {
       const own = typeof inst?.desc === 'string' ? inst.desc.trim() : '';
-      const shown = own ? institutionDescShown(inst, /** @type {Parameters<typeof institutionDescShown>[1]} */ (s), { audience: 'owner' }) : own;
+      const shown = own ? institutionDescShown(inst, /** @type {Parameters<typeof institutionDescShown>[1]} */ (s), { audience }) : own;
       return own && shown !== own ? { ...inst, desc: shown } : inst;
     })
     : s.institutions;
@@ -60,7 +67,7 @@ export function printRecordOf(settlement) {
   const defenceCopies = kinds ? Object.fromEntries(Object.entries(kinds).map(([kind, rows]) => [kind, Array.isArray(rows)
     ? rows.map((/** @type {Row} */ row) => {
       const own = typeof row?.desc === 'string' ? row.desc.trim() : '';
-      const shown = own ? institutionDescShown(row, /** @type {Parameters<typeof institutionDescShown>[1]} */ (s), { audience: 'owner' }) : own;
+      const shown = own ? institutionDescShown(row, /** @type {Parameters<typeof institutionDescShown>[1]} */ (s), { audience }) : own;
       return own && shown !== own ? { ...row, desc: shown } : row;
     })
     : rows])) : null;
@@ -71,6 +78,7 @@ export function printRecordOf(settlement) {
     ...(Array.isArray(s.npcs) ? { npcs } : {}),
     ...(Array.isArray(events) ? { history: { ...s.history, historicalEvents } } : {}),
   };
-  MEMO.set(/** @type {object} */ (settlement), out);
+  if (!byAudience) MEMO.set(/** @type {object} */ (settlement), (byAudience = new Map()));
+  byAudience.set(audience, out);
   return /** @type {T} */ (out);
 }

@@ -198,7 +198,7 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
   const elevated = useStore(s => (typeof s.isElevated === 'function' ? s.isElevated() : false));
   const isPremium = tier === 'premium' || elevated;
 
-  const sheet = useMemo(() => composeTonightSheet(printRecordOf(settlement)), [settlement]); // SURVEY S-A-2: the stored lines as the final record admits them
+  const sheet = useMemo(() => composeTonightSheet(printRecordOf(settlement, { audience: 'owner' })), [settlement]); // SURVEY S-A-2: the stored lines as the final record admits them
   // ONE FACT, ONE PLACE ON THIS SCREEN: the panels below skip the people and hooks the
   // Tonight sheet already printed.
   const hooks = useMemo(() => {

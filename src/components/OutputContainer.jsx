@@ -1043,7 +1043,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
       {flag('tableView') && tableViewOpen && (
         <Suspense fallback={null}>
           <TableView
-            settlement={activeSettlement}
+            settlement={activeSettlement} audience={publicDossier || playerView ? 'reader' : 'owner'}
             onClose={() => setUserPref && setUserPref('tableViewOpen', false)}
           />
         </Suspense>

@@ -41,7 +41,7 @@ export default function DossierSearchBar({ query, onQueryChange, settlement, tab
   // Enter: the best object of the best group. An indexed entity lands on its own card (the
   // navigator switches tab, focuses and scrolls); anything else opens its owning tab.
   const openBest = () => {
-    const { groups } = searchDossier(publicDossier ? settlement : printRecordOf(settlement), query, { publicDossier, playerView }, // SURVEY S-A-2
+    const { groups } = searchDossier(publicDossier ? settlement : printRecordOf(settlement, { audience: 'owner' }), query, { publicDossier, playerView }, // SURVEY S-A-2
       { tabs: (tabs || []).map((t) => t.id), customTraditions });
     const best = groups[0]?.objects[0];
     if (!best) return;

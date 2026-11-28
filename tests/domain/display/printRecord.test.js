@@ -22,21 +22,21 @@ describe('printRecordOf', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); metro = born('V', 'dp-metropolis-4'); hamlet = born('C', 'dp-hamlet-26'); }, 120000);
 
   it('each house carries the description the page prints, and each hook the owner\'s collector prints', () => {
-    const p = printRecordOf(metro);
+    const p = printRecordOf(metro, { audience: 'owner' });
     p.institutions.forEach((inst, k) => {
       const own = typeof metro.institutions[k].desc === 'string' ? metro.institutions[k].desc.trim() : '';
       if (own) expect(inst.desc.trim(), inst.name).toBe(institutionDescShown(metro.institutions[k], metro, { audience: 'owner' }));
     });
-    expect(collectPlotHooks(printRecordOf(hamlet)).map((h) => h.text)).toEqual(collectPlotHooksShown(hamlet).map((h) => h.text));
+    expect(collectPlotHooks(printRecordOf(hamlet, { audience: 'owner' })).map((h) => h.text)).toEqual(collectPlotHooksShown(hamlet).map((h) => h.text));
     const GUILD = 'Someone is sabotaging both guilds to destabilize the market for a third party';
     expect(hamlet.history.historicalEvents.flatMap((e) => (e.plotHooks || []).map(plotHookText))).toContain(GUILD); // the stored record carries it
-    expect(printRecordOf(hamlet).history.historicalEvents.flatMap((e) => (e.plotHooks || []).map(plotHookText))).not.toContain(GUILD); // anchored: the line above proves the same walk over the stored record holds it
+    expect(printRecordOf(hamlet, { audience: 'owner' }).history.historicalEvents.flatMap((e) => (e.plotHooks || []).map(plotHookText))).not.toContain(GUILD); // anchored: the line above proves the same walk over the stored record holds it
   });
 
   it('a copy: the stored record is untouched; the same record gives the same copy', () => {
     const before = JSON.stringify([metro, hamlet]);
-    expect(printRecordOf(metro)).toBe(printRecordOf(metro));
-    printRecordOf(hamlet);
+    expect(printRecordOf(metro, { audience: 'owner' })).toBe(printRecordOf(metro, { audience: 'owner' }));
+    printRecordOf(hamlet, { audience: 'owner' });
     expect(JSON.stringify([metro, hamlet])).toBe(before);
   });
 

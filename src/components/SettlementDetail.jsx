@@ -16,7 +16,7 @@ const generateSettlementPDF = (...args) =>
 const generateFoundryModule = (settlement, ...rest) =>
   // SURVEY S-A-2: the module is handed the record gated on this thread (it may not reach the tables)
   Promise.all([import('../foundry/generateFoundryModule.js'), import('../domain/display/printRecord.js')])
-    .then(([m, g]) => m.generateFoundryModule(g.printRecordOf(settlement), ...rest));
+    .then(([m, g]) => m.generateFoundryModule(g.printRecordOf(settlement, { audience: 'owner' }), ...rest));
 import { validateDossier } from '../domain/validation/consistency.js';
 import { flag } from '../lib/flags.js';
 // The shared export seam (campaign assembly + faith premium gate) — one

@@ -56,9 +56,9 @@ describe('S-A site 2: a stored hook re-answered on the final record', () => {
   it('THE PDF, handed the gated record (S-A-2: printRecordOf on the caller\'s thread), prints the owner\'s hooks; handed the raw record it prints what it is given', () => {
     expect(JSON.stringify(buildViewModel({ settlement: hamlet }).hooks)).toContain(GUILD_HOOK); // handed the raw record, the PDF prints it
     expect(JSON.stringify(buildViewModel({ settlement: town }).hooks)).toMatch(LOYALTY_IN_TEXT);
-    expect(JSON.stringify(buildViewModel({ settlement: printRecordOf(hamlet) }).hooks)).not.toContain(GUILD_HOOK); // anchored: two lines above, the same chapter of the raw record holds it
-    expect(JSON.stringify(buildViewModel({ settlement: printRecordOf(town) }).hooks)).not.toMatch(LOYALTY_IN_TEXT); // anchored: two lines above, the same chapter of the raw record holds it
-    expect(buildViewModel({ settlement: printRecordOf(hamlet) }).hooks.all.map((h) => h.hook)).toEqual(texts(collectPlotHooksShown(hamlet)));
+    expect(JSON.stringify(buildViewModel({ settlement: printRecordOf(hamlet, { audience: 'owner' }) }).hooks)).not.toContain(GUILD_HOOK); // anchored: two lines above, the same chapter of the raw record holds it
+    expect(JSON.stringify(buildViewModel({ settlement: printRecordOf(town, { audience: 'owner' }) }).hooks)).not.toMatch(LOYALTY_IN_TEXT); // anchored: two lines above, the same chapter of the raw record holds it
+    expect(buildViewModel({ settlement: printRecordOf(hamlet, { audience: 'owner' }) }).hooks.all.map((h) => h.hook)).toEqual(texts(collectPlotHooksShown(hamlet)));
     expect(JSON.stringify(buildViewModel({ settlement: hamlet }).hooks)).toContain(GUILD_HOOK);
   });
 

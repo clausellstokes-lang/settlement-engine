@@ -85,7 +85,7 @@ describe('S-A census: the final record refuses no stored line the page prints (a
 
   it('THE TARGET on the PDF (S-A-2: the view model of the gated record): 0, and its lines are the owner\'s', () => {
     const printed = towns.flatMap(({ id, town }) => {
-      const vm = buildViewModel({ settlement: printRecordOf(town) });
+      const vm = buildViewModel({ settlement: printRecordOf(town, { audience: 'owner' }) });
       const desc = new Map(vm.services.detailed.map((d, k) => [town.institutions[k], d.description]));
       expect(vm.hooks.all.map((h) => h.hook), id).toEqual(collectPlotHooksShown(town).map((h) => h.text));
       for (const inst of town.institutions || []) if (typeof inst.desc === 'string' && inst.desc.trim()) expect(desc.get(inst), `${id} ${inst.name}`).toBe(institutionDescShown(inst, town, { audience: 'owner' }));

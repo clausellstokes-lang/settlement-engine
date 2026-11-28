@@ -291,7 +291,7 @@ export async function generateSettlementPDF(settlement, options = {}) {
   // posted to the worker plain, structured-cloneable data.
   // SURVEY S-A-2: the stored lines re-answered on the final record HERE, on the caller's thread (display/printRecord.js),
   // so the worker is handed the gated record and carries no table.
-  const normalizedSettlement = printRecordOf(normalizeSettlement(settlement));
+  const normalizedSettlement = printRecordOf(normalizeSettlement(settlement), { audience: 'owner' });
 
   const props = {
     settlement: normalizedSettlement,

@@ -28,7 +28,7 @@ const bornTown = (seed) => {
 /** @param {any} town @param {string} name */
 const houseOf = (town, name) => town.institutions.find((i) => i.name === name);
 /** @param {any} town @param {string} name */
-const pdfDescOf = (town, name) => buildViewModel({ settlement: printRecordOf(town) }).services.detailed.find((i) => i.name === name || i.name?.includes(name))?.description;
+const pdfDescOf = (town, name) => buildViewModel({ settlement: printRecordOf(town, { audience: 'owner' }) }).services.detailed.find((i) => i.name === name || i.name?.includes(name))?.description;
 
 describe('S-A site 1: a stored house description re-answered on the final record', () => {
   /** @type {Record<string, any>} */ const t = {};
