@@ -1301,3 +1301,12 @@ See section 4, newest last.
   - the account facts;
   - the seats' final shas (§8, filled as they answer).
 - **THE NEXT ENTRY OF THIS RECORD IS THE NEW CHAIR's.** It begins with what it found on origin against §8.
+- 21:03 UTC (`date -u`): **ALL SEVEN SEATS STOPPED AND PUSHED.** Each one's final sha and pause state is in `PAUSE-FOR-NEW-ACCOUNT.md` §8.
+  - **Two had not seen the 20:22 order inside long runs:** SURVEY-FINAL and READER 124. A "now" message interrupted each at 20:51. (The messages say "20:53", an hour stated ahead of the clock; the file says so.)
+  - **FINAL pushed five unread units** (a5aa779cf..c76b07c6d).
+  - **READER 124's report came in PARTIAL** (e06e626f2: 10 findings, "124 stands on what ran"). It has NOT read the join 1fd9cf0de.
+  - **READER VOICES reported "the engine does not stand"** (8f829ba38: 8 findings, unruled).
+  - **SURVEY-TABLE measured S-E-3:** 55 notes on 50 pages, unruled.
+  - **RENAME-BUILD's join is complete,** ready for "TIP? 124 (join)" at 1fd9cf0de.
+  - **Found at the last read: S-D-Y1-d (ruled 20:06) is NOT BUILT** and is missing from FINAL's PAUSE-STATE. It is given to the next FINAL seat in the file.
+  - The file's §9 gives a suggested order for the new chair's first moves. THIS IS THE ELEVENTH CHAIR's LAST ENTRY ON THIS ACCOUNT.

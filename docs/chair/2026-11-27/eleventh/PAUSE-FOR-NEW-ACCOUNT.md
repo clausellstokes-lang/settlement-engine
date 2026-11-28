@@ -142,9 +142,9 @@ The shas below are what each branch held on origin at 20:27 UTC. §8 gives each 
 **READER 124**
 
 - **Brief:** `prompts/START-READER-124.txt`.
-- **Branch:** `lane/reader-124-2026-11-28` at **70288ff76**.
+- **Branch:** `lane/reader-124-2026-11-28`, paused at **e06e626f2** (70288ff76 at 20:27).
 - **Pause state:** `rename/reader/PAUSE-STATE.md`.
-- **Owed:** its whole report on 864b6e493. The pause state says whether it is done, partial or not written.
+- **Owed at the pause:** its whole report on 864b6e493. It came in PARTIAL (below).
 - **AT THE PAUSE** (from its own transcript): it had not seen the 20:22 order. Its report was a DRAFT in its scratch (`/home/user/r124/report-draft.txt`), with runs queued to about 21:00.
   - Its figures so far, on 1,800 births: the DM's words rewritten 1,800 to 0; a revert prints the old name 1,788 to 0; records moved 0; every page re-dealt once (C 900/900, V 900/900).
   - **20:51 UTC (`date -u`; the messages themselves say "20:53", an hour stated ahead of the clock): sent a "now" message:** stop the queues, push the report as it stands (partial, marked) with the notes, and write PAUSE-STATE.
@@ -176,8 +176,7 @@ The shas below are what each branch held on origin at 20:27 UTC. §8 gives each 
   - the whole suite.
 
   Its PAUSE-STATE gives each run's command. **A new reader finishes these, and the join's last word, before point 124 lands.**
-- **Found so far:** the point's two build reds are K2-6's one fault (vendorPdfLazy's absence arm, engineChunkLazy's preload arm). The base's 13 build rows are the line's own.
-- **A new reader's job:** finish the report, then give the join's last word on K2-4 to K2-7, the merge, K-REG-2's re-record and the 47-title trace.
+- **A new reader's job:** finish the open runs above, then give the join's last word on 1fd9cf0de. That covers K2-4 to K2-7, the merge, K-REG-2's re-record (edc9dae70) and JOIN.md's 77-title trace. (The earlier "47-title" count is superseded by JOIN.md's 77.)
 
 ### 3.2 THE SURVEY'S FIRST HALF (S-A to S-E)
 
@@ -212,23 +211,35 @@ The shas below are what each branch held on origin at 20:27 UTC. §8 gives each 
 **SURVEY-FINAL**
 
 - **Brief:** `prompts/START-SURVEY-FINAL.txt`.
-- **Branch:** `lane/survey-final-wip-2026-11-28` at **5b2cb3e9c**.
+- **Branch:** `lane/survey-final-wip-2026-11-28`, paused at **7b78be895** (5b2cb3e9c at 20:27). The last code step is c76b07c6d, pushed with the hooks green at 20:58.
 - **Pause state:** `survey/final/PAUSE-STATE.md`.
 - **Accepted:** S-D (b99b16928) and S-D-Y1-b (dd944d83b).
-- **AT THE PAUSE** (from its own transcript, 20:35 UTC): it had not seen the 20:22 order and was waiting on a long run. **Five units were BUILT, each red first, but NOT PUSHED.** They are listed below. A census on all 1,800 (`run-se.sh`) was running in the background.
-  - a5aa779cf, Y1-c: the Very Safe sentences become a declared table; a "streets" line needs at least a village; smaller places get the twins.
-  - 644b22e66, S-E-1: a test per gate on its mutant; `printRecordOf` takes the caller's stated audience.
-  - d5c3601e8, S-E-2: a reader's house description is re-answered over the floor. It re-points four existing assertions that the ruling overrules.
-  - c34c45a26, S-E-4: the owner's History tab reads the gated record.
-  - c76b07c6d, S-E-5: a Defense copy with no catalogue id matches by a unique name.
-- **20:51 UTC (`date -u`; the messages themselves say "20:53", an hour stated ahead of the clock): sent a "now" message** (it interrupts the turn): push the five first, stop the census, keep its harness as .txt, write PAUSE-STATE. Its reply goes in §8.
-- **By 21:02 UTC THE FIVE ARE ON ORIGIN** (`lane/survey-final-wip-2026-11-28` at c76b07c6d). Its PAUSE-STATE follows; see §8.
-- **Owes, in order** (before the five were built):
-  1. S-D-Y1-c: the twins below a village.
-  2. S-D-Y1-d: a tension's existence is never hidden, so a wave town's reader line reads (i). This follows the floor lesson: X-21b (a card is never hidden whole) and X-21e (criminal and clandestine houses hide whole).
-  3. S-E-1, S-E-2, S-E-4 and S-E-5.
-  4. The `tests/lint` sweep.
-  5. One "TIP?".
+- **AT THE PAUSE** (from its own transcript): it had not seen the 20:22 order, so at 20:51 a "now" message interrupted its turn. (The message says "20:53"; the clock said 20:51.) It pushed first, then paused.
+- **FIVE UNITS BUILT SINCE ITS LAST "TIP?"**, each red first and all pushed. **The chair has NOT read them.** Its PAUSE-STATE holds the table.
+  - **a5aa779cf, S-D-Y1-c.** `data/verySafeLines.js`: the "streets" forms declare `tier: ≥ village`. Below a village come the twins taken at 19:56: reader "The {force} keeps order here." / "Order holds here."; owner (i) "…keeps order, but crime is rising all the same."; (ii). It moves the 8 small V towns' reader lines.
+  - **644b22e66, S-E-1.** `tests/security/finalGatesHeld.test.jsx` holds F5, F9, F10 and F11, each red on its mutant. `printRecordOf(settlement, { audience })` fails closed with no audience, and every caller states one.
+  - **d5c3601e8, S-E-2.** A reader's house description is re-answered on the floor over every sibling set. Red first on V dp-metropolis-4, -19 and -29. Four security arms are re-pointed, as the ruling overrules them.
+  - **c34c45a26, S-E-4.** The owner's History tab reads `printRecordOf(r, { audience: 'owner' })`. Red first on C dp-hamlet-26 and V dp-hamlet-106.
+  - **c76b07c6d, S-E-5.** A Defense copy with no catalogue id matches by a name that exactly one roster house holds. Red first on C dp-town-2.
+- **THE S-E CENSUS WAS STOPPED** at C 900 of 900 and V 623 of 900. Its tools are on the branch as `survey/final/tools/*.txt`; the command is in its PAUSE-STATE. The partial figures:
+  - records moved 0;
+  - S-E-2's reader lines moved: C 0, and V 0 in rows 0 to 622. **The 16 V towns S-E-2 is for are metropolises (rows 750 and up) and are UNMEASURED.**
+  - S-E-4: 1 C town and 1 V town;
+  - S-E-5: matched copies C 2,817 to 3,031, and V 743 to 835 (of 623 towns).
+- **A GAP THE NEW CHAIR MUST CLOSE: S-D-Y1-d IS NOT BUILT.** It was ruled at 20:06 (`survey/RULINGS-SURVEY-BRANCHES.md`):
+  - On a READER's page, a Very Safe town WITH A CRIME WAVE prints the owner's (i), and its twin below a village.
+  - `crimeWaveStands` reads identity fields alone.
+  - Red first: a V wave town's reader page, with every History address hidden, prints (i).
+
+  It is NOT among the five, and FINAL's PAUSE-STATE does not list it: it says "OPEN FOR THE CHAIR: None". Most likely the ruling's message never reached the seat, which was inside long runs. Give it to the next FINAL seat explicitly.
+- **NEXT, IN ORDER:**
+  1. **S-D-Y1-d**, red first.
+  2. **The S-E census on all 1,800**, using the command in its PAUSE-STATE. It covers records moved, S-E-2's lines (the 16 V metropolises), S-E-4 and S-E-5.
+  3. **The `tests/lint` sweep**, EVERY walker file ALONE. The expected reds:
+     - the line's three: proseComposed, proseCorpusBytes and siteCoherenceRatchet;
+     - the registers named for the join: proseWiringCensus, sovereigntyLightingContract, writerReach, observedShapeReaders' input drift, and wiringCensusDeclared's three rows.
+     - Anything else red is the lane's. Run it on the line before calling it the base's.
+  4. **ONE "TIP?"** with each cure's count.
 
 **READER SURVEY-1B**
 
@@ -417,7 +428,7 @@ The shas below are what each branch held on origin at 20:27 UTC. §8 gives each 
 
 ## 8. THE SEATS AT THE PAUSE
 
-These rows are filled in as each seat confirms. "AT 20:27" is the branch tip on origin when this file was first written.
+**ALL SEVEN SEATS STOPPED AND PUSHED BY 21:03 UTC.** "AT 20:27" is the branch tip on origin when this file was first written; the last column is each seat's final pushed sha, from its own "PAUSED" reply, checked on origin by the chair.
 
 | seat | session (this account) | branch | at 20:27 | final (its "PAUSED" reply) |
 | --- | --- | --- | --- | --- |
@@ -425,7 +436,26 @@ These rows are filled in as each seat confirms. "AT 20:27" is the branch tip on 
 | RENAME-BUILD (124b) | the same | `lane/stack-124-rename-wip-2026-11-28` | 43fb7823e | **235653b91** (20:49): waits at K3-2's 17:16 judgements, K3-3, K3-4; the same pause state |
 | READER 124 | session_01FE9mEv71FELnr3ApKb7im6 | `lane/reader-124-2026-11-28` | 70288ff76 | **e06e626f2** (21:02): report PARTIAL, 10 findings, "124 stands on what ran"; the join 1fd9cf0de not read; pause state `rename/reader/PAUSE-STATE.md` |
 | SURVEY-TABLE | session_01FE9mEwGNazLwRoRVsDL9n7 | `lane/survey-table-wip-2026-11-28` | 436129b01 | **cc39b20c6** (20:35): S-E-3 measured (55 notes on 50 pages), unruled; pause state `survey/table/PAUSE-STATE.md` |
-| SURVEY-FINAL | session_01FE9mEwXWuVSLqCkiwCFHPU | `lane/survey-final-wip-2026-11-28` | 5b2cb3e9c | c76b07c6d on origin at 21:02 (the five units pushed); its "PAUSED" line and PAUSE-STATE pending |
+| SURVEY-FINAL | session_01FE9mEwXWuVSLqCkiwCFHPU | `lane/survey-final-wip-2026-11-28` | 5b2cb3e9c | **7b78be895** (21:03): the five units pushed (c76b07c6d, hooks green); the S-E census stopped at C 900 + V 623; pause state `survey/final/PAUSE-STATE.md`; **S-D-Y1-d owed, not built (§3.2)** |
 | READER SURVEY-1B | session_01FE9mEv9fVLCMjBpwSkgqKt | `lane/reader-survey-1b-2026-11-28` | c441ef320 | **08bc6f312** (20:28): S-D delta stopped mid-read; pause state `survey/reader1/PAUSE-STATE.md`; pushed with the hook |
 | VOICES-ENGINE | session_01FE9mEupU53vbaDrXb8eaSE | `lane/survey-voices-wip-2026-11-28` | 2cd405c57 | **0c07ec484** (20:28): tree clean at 2cd405c57; the C/V measure stopped 20:25, its command recorded; pause state `survey/voices-engine/PAUSE-STATE.md` |
 | READER VOICES | session_01FE9mEuANd8e2YPLrTnVjn3 | `lane/reader-voices-2026-11-28` | eed10305b | **305dab18d** (20:38): report done at 8f829ba38 ("8 findings; the engine does not stand", §3.3); pause state `survey/reader-voices/PAUSE-STATE.md` (its "coming delta" list is the next voices reader's checklist; its harness, 60 scripts, is lost but described there) |
+
+## 9. THE NEW CHAIR'S FIRST MOVES (the eleventh chair's suggested order; not a ruling, and the new chair may change it)
+
+No seat is running, and nothing is scheduled. The landing place is free.
+
+1. **Rebuild the worktrees (§1). Read §0's files.**
+2. **POINT 124's JOIN, the nearest landing.** Read 1fd9cf0de yourself, above all edc9dae70's re-record and JOIN.md.
+   - Start a fresh READER 124. Its job is the open runs in its PAUSE-STATE, then the join's last word.
+   - Rule its findings (6) to (10) as they bear on the join.
+   - Then the four shards, and the landing (§2).
+3. **THE VOICES.** Rule READER VOICES's eight findings and its V-6 judgement, plus `floor-no-giveback`. Then restart VOICES-ENGINE from its PAUSE-STATE, with V-7 first; finding 2, the ruin filter, is a truth fault.
+4. **THE SURVEY.**
+   - Rule S-E-3's cure.
+   - Restart FINAL with S-D-Y1-d first, then its census, its sweep and its "TIP?".
+   - Restart READER SURVEY-1B's S-D delta from its PAUSE-STATE. Its first check is records 0 on TABLE's U1.
+   - Then the survey's join.
+5. **124b** (K3-2's judgements, K3-3, K3-4) after the join lands. **Then point 125, COLD-READ-20 and the prerelease list. The share veil goes LAST, before the release.**
+6. **Give the owner, in very simple words:** what is done; what waits on his hand (§4); and the one-line state of each lane.
+
