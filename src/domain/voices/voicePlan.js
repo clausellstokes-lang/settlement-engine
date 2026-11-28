@@ -56,7 +56,7 @@ import { SAID_LINES } from '../../data/voices/saidLines.js';
 import { LIAR_LINES } from '../../data/voices/liarLines.js';
 import { VOICES_TUNING } from './voicesTuning.js';
 import { VOICE_TABS, cardsOf, isLawfulSpeaker } from './cardsOf.js';
-import { FAMILY_GROUPS, houseFamilyOf } from './houseFamily.js';
+import { FAMILY_GROUPS, criminalKindOf, houseFamilyOf } from './houseFamily.js';
 import { cardAdmits } from './cardWords.js';
 import { cardHouseOf } from '../people/cardPowers.js';
 import { holdsMembership } from '../people/membership.js';
@@ -275,10 +275,9 @@ export function liarOf(settlement, npcs, identity, instByName) {
   const way = tie.via === 'office' ? (FAMILY_GROUPS.office.includes(family) ? 'office.hall' : FAMILY_GROUPS.faith.includes(family) ? 'office.faith' : null)
     : tie.via === 'front' ? (FAMILY_GROUPS.trade.includes(family) ? 'front.trade' : 'front.other')
       : 'retainer';
-  const h = tie.house;
-  const kind = /smuggl/i.test(h) ? 'smuggling' : /black market|bazaar/i.test(h) ? 'blackmarket' : /thie|rookery|fence/i.test(h) ? 'theft'
-    : /whisper/i.test(h) ? 'secrets' : /assassin|killer/i.test(h) ? 'killing' : /gang|criminal factions/i.test(h) ? 'extortion'
-      : /underground/i.test(h) ? 'tunnels' : null;
+  // the criminal house's KIND (the chair's ruling on V-7 (4) (b)): by its catalogue id through the live roster, its exact
+  // catalogue name only where it is off the roster or holds no id (`houseFamily.js :: criminalKindOf`): a rename keeps the lie
+  const kind = criminalKindOf(str(instByName.get(tie.house)?.catalogId) || null, tie.house);
   // THE CHAIR'S READING V-1 (b): the holder's own house first (the tie's way through it and the house's family); the
   // criminal house's kind only where the holder's house has no line, so a smuggling line never lands on an arts college.
   // Each asked of the record through the one door, as every line is (its note's nouns and its version's).
