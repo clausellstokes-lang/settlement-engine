@@ -1248,3 +1248,29 @@ See section 4, newest last.
   record"), TABLE measures it first; one hook gate on every surface (FINAL); a copy with no catalogue id matched by its unique name (FINAL);
   PROSPEROUS v3 and WEALTHY v1 exclude `place debt` (TABLE). The same reader reads S-D as a delta (FINAL's now, TABLE's at its TIP), then
   S-E-1 to S-E-5.
+
+## V44 (20:04 UTC on 2026-11-28): THE 20:03 CHECK-IN — EVERY SEAT'S STATE AND WHAT EACH OWES (a full picture for a chair after a summary)
+- **THE LINE:** `lane/join-2026-11-14` at 14f4acfd7 (points 122, 123). CI run 1306 read by name: 72 failing rows, all on `RED-AT-LINE.tsv` (V40).
+- **POINT 124 (RENAME-BUILD, session_01FE9mExGyajCPjWwDu5tx2Y):** THE JOIN on `lane/stack-124-cure2-2026-11-28` at a1e52d761: K2-4 9bccdbe4b, K2-6
+  d15169715 (the leaf + the accepted `vite.config.js` pin), the merge 9e06e5832, K2-5 c540f4e62, K2-7 a1e52d761. IT OWES: tests/lint whole (the
+  line's four reds only), the join's registers by their doors, tests/build under VERIFY_DIST on a fresh dist (the base's 13 only), sizes
+  against the line too, then "TIP? 124 (join)". THEN THE CHAIR: four Sonnet shards on the join tip (`shards/render.sh LAND124 k 4 <sha>
+  lane/stack-124-cure2-2026-11-28 ""`, the LAND122C pattern: Sonnet, medium; `shards/results/sort.py LAND124 4`), READER 124's short last word
+  (session_01FE9mEv71FELnr3ApKb7im6: K2-4 to K2-7 and the merge), its whole report on 864b6e493 (still owed), then the landing (the row and gate
+  paragraph in `LANDINGS-SIXTH.md`; RED-AT-LINE; LINE-NOW; CI by name). AFTER IT, POINT 124b on RENAME-BUILD's working branch: K3-2 built
+  (952b66bd9, proof 05adfdae4, 43fb7823e); owed: K3-2's 17:16 judgements (the faces pin, a real build, the eight classifiers on every power),
+  K3-3 (`kind.office`) with K3-4 (the seat form's kind), the 124b registers, "TIP? 124b", then its own reader.
+- **SURVEY:** READER SURVEY-1B's whole report ruled (S-E-1 to S-E-6, 19:55). TABLE (session_01FE9mEwGNazLwRoRVsDL9n7): S-D "TIP? 436129b01"
+  ACCEPTED; owes S-E-3's measure (every printed side true on the final record, all 1,800), then holds for the join. FINAL
+  (session_01FE9mEwXWuVSLqCkiwCFHPU): S-D (b99b16928) and Y1-b (dd944d83b) accepted; owes S-D-Y1-c (the twins below a village), S-E-1, S-E-2, S-E-4,
+  S-E-5, its sweep, one "TIP?". READER SURVEY-1B (session_01FE9mEv9fVLCMjBpwSkgqKt) reads S-D as a delta (FINAL's then TABLE's; report about
+  23:00 UTC), then the S-E delta. THEN THE SURVEY's JOIN (TABLE + FINAL merged; `pageClashCensus`'s register re-taken by its door), shards, land.
+- **VOICES (VOICES-ENGINE, session_01FE9mEupU53vbaDrXb8eaSE):** "TIP? 732fd8451" ACCEPTED (V-4 through D-2b; the owed measure 19ac8ab31 accepted).
+  Owes ONE SMALL DELTA: A3 (b3b5605c3) + B3 (12a06c035) imported; V-5's twelve cases (the veil rules first, in tests/security); V-6 (a speaker
+  drawn only from those who could say a line); the tuning inventory refrozen by its door; tests/lint whole; "IMPORT? <sha>". READER VOICES
+  (session_01FE9mEuANd8e2YPLrTnVjn3) reports on 732fd8451 about 20:30 UTC, then reads the delta. THEN the voices' join with the line (point 124's
+  `pickKeyOf` is a one-line change at the join), the owner's 60-quote sample, shards, land.
+- **THE ACCOUNT (20:04 read):** `seven_day` `allowed_warning`, no overage; resets 4 December 09:00 UTC. The owner's hand.
+- **THE OWNER's ITEMS ADDED TODAY:** the size signings (point 124's first paint +2,561 / +1,020 / +907 against its base; the voices' lazy chunk
+  +130,117); the projection's variant count 3,191; the veto list (the safety sentences and their twins; WEALTHY v4 and v5; the atom `deep
+  reserves`; writer A's six and writer B's five voices lines; the voices' tuning values, the tab cap of 3 and one quote a person).
