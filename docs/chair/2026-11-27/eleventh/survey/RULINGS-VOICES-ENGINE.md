@@ -355,3 +355,7 @@ measures; THESE GATES ARE OWED before the voices can join. Each its own commit, 
   slot insertions shift exact line numbers); (9) `proseWiringCensus`; (12) `sovereigntyLightingContract` (3,841 against 3,827); the tuning
   inventory (20:01). `domainAnyCastBaseline`: TYPED, never banked (20:08).
 - THE "IMPORT?" CARRIES `tests/lint` WHOLE: the line's three reds and nothing else.
+- **V-5 GROWS TO FOURTEEN (20:20 UTC; READER VOICES at 20:19 UTC on 732fd8451, CONFIRMED):** 13. `lawful-no-veil-4` (`cardsOf.js :: isLawfulSpeaker` without
+  `isHousePublic(...)`: a VEILED FACE could sign a quote) and 14. `lawful-ousted-4` (without `!n.ousted`: an ousted person could sign) both survive all
+  145 voices tests, though the build obeys both on C and V. Both get a case that reds on the mutant; 13 goes in `tests/security` with the
+  hideable-house and criminal-house rules (the three veil rules first). Totals: 59 mutants, 35 red, 24 survive (6 tuning, 4 equivalent, 14 unheld).
