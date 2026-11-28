@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "3d1b50ef2beaca3b68d8f1dc227153f7928b9f00",
-  "measuredBy": "122-A-3",
+  "measuredAtSha": "559b5d02c5557590de1fb287444a88909aa75315",
+  "measuredBy": "SURVEY-TABLE",
   "date": "2026-11-28",
-  "note": "RULING 122-A-3 and 122-B-4 (CURE-122B): the DM-typed sentence case of historyTab.test.jsx and its describe; the two 122-B-4 cases of viabilityTruePage.test.js (a parked file, counted none)",
-  "files": 3829,
+  "note": "the merge of points 122 and 123 into survey-table: S-B's and S-C's three test files on the merged tree (claimExclusions.test.js, claimExclusions.walker.test.js, pageClashCensus.walker.test.js)",
+  "files": 3832,
   "parked": 509,
-  "credited": 3320,
-  "titles": 32170,
-  "suiteTitles": 8949
+  "credited": 3323,
+  "titles": 32180,
+  "suiteTitles": 8952
 }
