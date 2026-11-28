@@ -13,7 +13,5 @@ Branch `lane/stack-124-rename-wip-2026-11-28`, cut at 5ad631588. Scratch: `/home
   - The gates are green: both typechecks, eslint, and 78 of 79 dependent files.
   - `editCorpusRatchet`: 3 red figures, identical on dd57dfc54 and 5ad631588. Pre-existing, NAMED.
   - PROVEN (`K3-PROOF.md`, 300 + 300): verdicts 0 moved; births 0; never renamed 0; coups 246 drop the kind. Still moving: 33 | 45 pages, from `officesOf` (MISSED; put to the chair at 18:39), the seat form (NPC title, 5 V) and A15 (2 V). The rename back is pre-existing (the same towns on the base).
-- **NEXT:**
-  - the chair's ruling on `kind.office`;
-  - K-REGISTERS for 124b;
-  - "TIP? 124b".
+- **PAUSED 2026-11-28 ~20:45 UTC for the account move:** read `PAUSE-STATE.md` first. The join branch `lane/stack-124-cure2-2026-11-28` is ready for "TIP? 124 (join)".
+- **NEXT:** the join's TIP; merge the join here; K3-2's 17:16 judgements; K3-3; K3-4; the registers; "TIP? 124b".
