@@ -1,0 +1,93 @@
+[gate-tail] start:  17:25:47 up  1:48,  0 user,  load average: 0.78, 1.00, 1.09 · cores: 4
+
+ RUN  v4.1.8 /home/user/wtK3base
+
+ ❯ tests/domain/powerKindKeepsOnRename.test.js (4 tests | 2 failed) 5336ms
+     × the born verdicts, the kind beside the new name, the old name nowhere in what travels 1919ms
+     × the first kind stands through a second rename and a rename back 70ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/domain/powerKindKeepsOnRename.test.js > (a) the DM's rename of the governing power keeps every classifier's verdict, on the owner's and the served record > the born verdicts, the kind beside the new name, the old name nowhere in what travels
+AssertionError: expected [ …(18) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "power-kind-keeps-thorp-0: power-kind-keeps-thorp-0: the owner's record: expected { ruler: 'council', body: true, …(3) } to deeply equal { ruler: 'elder', body: true, …(3) }",
++   "power-kind-keeps-thorp-1: power-kind-keeps-thorp-1: the owner's record: expected { ruler: 'council', body: true, …(3) } to deeply equal { ruler: 'elder', body: true, …(3) }",
++   "power-kind-keeps-thorp-2: power-kind-keeps-thorp-2: the owner's record: expected { ruler: 'council', body: true, …(3) } to deeply equal { ruler: 'elder', body: true, …(3) }",
++   "power-kind-keeps-hamlet-0: power-kind-keeps-hamlet-0: the owner's record: expected { ruler: 'council', body: true, …(3) } to deeply equal { ruler: 'elder', body: true, …(3) }",
++   "power-kind-keeps-hamlet-1: power-kind-keeps-hamlet-1: the owner's record: expected { ruler: 'council', body: true, …(3) } to deeply equal { ruler: 'elder', body: true, …(3) }",
++   "power-kind-keeps-hamlet-2: power-kind-keeps-hamlet-2: the owner's record: expected { ruler: 'council', body: true, …(3) } to deeply equal { ruler: 'elder', body: false, …(3) }",
++   "power-kind-keeps-village-0: power-kind-keeps-village-0: the owner's record: expected { ruler: 'council', body: true, …(3) } to deeply equal { ruler: 'elder', body: true, …(3) }",
++   "power-kind-keeps-village-1: power-kind-keeps-village-1: the owner's record: expected { ruler: 'council', body: true, …(3) } to deeply equal { ruler: 'elder', body: true, …(3) }",
++   "power-kind-keeps-village-2: power-kind-keeps-village-2: the owner's record: expected { ruler: 'council', body: true, …(3) } to deeply equal { ruler: 'elder', body: true, …(3) }",
++   "power-kind-keeps-town-0: power-kind-keeps-town-0: the owner's record: expected { ruler: 'council', body: true, …(3) } to deeply equal { ruler: 'mayor', body: false, …(3) }",
++   "power-kind-keeps-town-1: power-kind-keeps-town-1: the owner's record: expected { ruler: 'council', body: true, …(3) } to deeply equal { ruler: 'mayor', body: false, …(3) }",
++   "power-kind-keeps-town-2: power-kind-keeps-town-2: the kind travels: expected undefined to be truthy",
++   "power-kind-keeps-city-0: power-kind-keeps-city-0: the kind travels: expected undefined to be truthy",
++   "power-kind-keeps-city-1: power-kind-keeps-city-1: the kind travels: expected undefined to be truthy",
++   "power-kind-keeps-city-2: power-kind-keeps-city-2: the kind travels: expected undefined to be truthy",
++   "power-kind-keeps-metropolis-0: power-kind-keeps-metropolis-0: the kind travels: expected undefined to be truthy",
++   "power-kind-keeps-metropolis-1: power-kind-keeps-metropolis-1: the kind travels: expected undefined to be truthy",
++   "power-kind-keeps-metropolis-2: power-kind-keeps-metropolis-2: the kind travels: expected undefined to be truthy",
++ ]
+
+ ❯ tests/domain/powerKindKeepsOnRename.test.js:100:22
+     98|       expect(JSON.stringify(kind), `${seed}: the kind holds no name`).…
+     99|     } catch (e) { failures.push(`${seed}: ${String(/** @type {Error} *…
+    100|     expect(failures).toEqual([]);
+       |                      ^
+    101|     // anchored: the born verdicts DO move when the government label a…
+    102|     expect(kindMoved).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/domain/powerKindKeepsOnRename.test.js > (b) a second rename keeps the first kind; a rename back keeps it, the verdicts the born ones > the first kind stands through a second rename and a rename back
+AssertionError: expected [ …(18) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "power-kind-keeps-thorp-0: power-kind-keeps-thorp-0: expected null to be truthy",
++   "power-kind-keeps-thorp-1: power-kind-keeps-thorp-1: expected null to be truthy",
++   "power-kind-keeps-thorp-2: power-kind-keeps-thorp-2: expected null to be truthy",
++   "power-kind-keeps-hamlet-0: power-kind-keeps-hamlet-0: expected null to be truthy",
++   "power-kind-keeps-hamlet-1: power-kind-keeps-hamlet-1: expected null to be truthy",
++   "power-kind-keeps-hamlet-2: power-kind-keeps-hamlet-2: expected null to be truthy",
++   "power-kind-keeps-village-0: power-kind-keeps-village-0: expected null to be truthy",
++   "power-kind-keeps-village-1: power-kind-keeps-village-1: expected null to be truthy",
++   "power-kind-keeps-village-2: power-kind-keeps-village-2: expected null to be truthy",
++   "power-kind-keeps-town-0: power-kind-keeps-town-0: expected null to be truthy",
++   "power-kind-keeps-town-1: power-kind-keeps-town-1: expected null to be truthy",
++   "power-kind-keeps-town-2: power-kind-keeps-town-2: expected null to be truthy",
++   "power-kind-keeps-city-0: power-kind-keeps-city-0: expected null to be truthy",
++   "power-kind-keeps-city-1: power-kind-keeps-city-1: expected null to be truthy",
++   "power-kind-keeps-city-2: power-kind-keeps-city-2: expected null to be truthy",
++   "power-kind-keeps-metropolis-0: power-kind-keeps-metropolis-0: expected null to be truthy",
++   "power-kind-keeps-metropolis-1: power-kind-keeps-metropolis-1: expected null to be truthy",
++   "power-kind-keeps-metropolis-2: power-kind-keeps-metropolis-2: expected null to be truthy",
++ ]
+
+ ❯ tests/domain/powerKindKeepsOnRename.test.js:123:22
+    121|       expect(verdicts(back), `${seed}: a rename back`).toEqual(verdict…
+    122|     } catch (e) { failures.push(`${seed}: ${String(/** @type {Error} *…
+    123|     expect(failures).toEqual([]);
+       |                      ^
+    124|   }, HEAVY);
+    125| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  17:25:48
+   Duration  8.95s (transform 2.53s, setup 136ms, import 3.38s, tests 5.34s, environment 0ms)
+
+[gate-tail] end:  17:25:57 up  1:48,  0 user,  load average: 0.81, 1.00, 1.09

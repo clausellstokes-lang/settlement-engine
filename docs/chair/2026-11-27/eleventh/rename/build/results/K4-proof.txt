@@ -1,0 +1,156 @@
+== C {
+ "births": 900,
+ "errors": 0,
+ "paths": {
+  "F": {
+   "renamed": 900,
+   "hide": {
+    "tested": 900,
+    "hiddenBefore": 900,
+    "liftedWithoutCarry": 900,
+    "liftedWithCarry": 0
+   },
+   "liftedWithCarryBySize": {},
+   "conflicts": {
+    "towns": 468,
+    "hidden": 805,
+    "shownBefore": 805,
+    "shownAfterNoCarry": 805,
+    "shownAfterCarried": 805,
+    "townsShownAfterCarried": 468
+   }
+  },
+  "P": {
+   "renamed": 900,
+   "hide": {
+    "tested": 0,
+    "hiddenBefore": 0,
+    "liftedWithoutCarry": 0,
+    "liftedWithCarry": 0
+   },
+   "liftedWithCarryBySize": {},
+   "conflicts": {
+    "towns": 0,
+    "hidden": 0,
+    "shownBefore": 0,
+    "shownAfterNoCarry": 0,
+    "shownAfterCarried": 0,
+    "townsShownAfterCarried": 0
+   }
+  },
+  "H": {
+   "renamed": 900,
+   "hide": {
+    "tested": 900,
+    "hiddenBefore": 900,
+    "liftedWithoutCarry": 900,
+    "liftedWithCarry": 0
+   },
+   "liftedWithCarryBySize": {},
+   "conflicts": {
+    "towns": 0,
+    "hidden": 0,
+    "shownBefore": 0,
+    "shownAfterNoCarry": 0,
+    "shownAfterCarried": 0,
+    "townsShownAfterCarried": 0
+   }
+  },
+  "T": {
+   "renamed": 900,
+   "hide": {
+    "tested": 0,
+    "hiddenBefore": 0,
+    "liftedWithoutCarry": 0,
+    "liftedWithCarry": 0
+   },
+   "liftedWithCarryBySize": {},
+   "conflicts": {
+    "towns": 0,
+    "hidden": 0,
+    "shownBefore": 0,
+    "shownAfterNoCarry": 0,
+    "shownAfterCarried": 0,
+    "townsShownAfterCarried": 0
+   }
+  }
+ }
+}
+== V {
+ "births": 900,
+ "errors": 0,
+ "paths": {
+  "F": {
+   "renamed": 900,
+   "hide": {
+    "tested": 900,
+    "hiddenBefore": 900,
+    "liftedWithoutCarry": 861,
+    "liftedWithCarry": 0
+   },
+   "liftedWithCarryBySize": {},
+   "conflicts": {
+    "towns": 441,
+    "hidden": 759,
+    "shownBefore": 759,
+    "shownAfterNoCarry": 759,
+    "shownAfterCarried": 759,
+    "townsShownAfterCarried": 441
+   }
+  },
+  "P": {
+   "renamed": 900,
+   "hide": {
+    "tested": 0,
+    "hiddenBefore": 0,
+    "liftedWithoutCarry": 0,
+    "liftedWithCarry": 0
+   },
+   "liftedWithCarryBySize": {},
+   "conflicts": {
+    "towns": 0,
+    "hidden": 0,
+    "shownBefore": 0,
+    "shownAfterNoCarry": 0,
+    "shownAfterCarried": 0,
+    "townsShownAfterCarried": 0
+   }
+  },
+  "H": {
+   "renamed": 900,
+   "hide": {
+    "tested": 900,
+    "hiddenBefore": 900,
+    "liftedWithoutCarry": 900,
+    "liftedWithCarry": 0
+   },
+   "liftedWithCarryBySize": {},
+   "conflicts": {
+    "towns": 0,
+    "hidden": 0,
+    "shownBefore": 0,
+    "shownAfterNoCarry": 0,
+    "shownAfterCarried": 0,
+    "townsShownAfterCarried": 0
+   }
+  },
+  "T": {
+   "renamed": 900,
+   "hide": {
+    "tested": 0,
+    "hiddenBefore": 0,
+    "liftedWithoutCarry": 0,
+    "liftedWithCarry": 0
+   },
+   "liftedWithCarryBySize": {},
+   "conflicts": {
+    "towns": 0,
+    "hidden": 0,
+    "shownBefore": 0,
+    "shownAfterNoCarry": 0,
+    "shownAfterCarried": 0,
+    "townsShownAfterCarried": 0
+   }
+  }
+ }
+}
