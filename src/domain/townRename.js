@@ -58,19 +58,33 @@ function otherNamesOf(s) {
 const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /**
+ * THE SHIELD's PLACEHOLDER (the chair's ruling K2-9, READER 124's plants). A shielding name is masked before the whole-word
+ * substitution runs and restored after it. The placeholder holds NO word character: its delimiter is U+E000 and its index is
+ * written in the private-use digits U+E001 to U+E0FF (base 255), never in ASCII digits or letters, so no town's name (a
+ * town may be named "1" or "a") can equal it or any part of it. FAIL CLOSED: a home that already holds a character of that
+ * range is left as it is, and a rename whose old or new name holds one rewrites no home (`townNameRewrite` gives null).
+ */
+const MASK_RANGE = /[\uE000-\uE0FF]/u;
+/** @param {number} i @returns {string} the index in private-use digits */
+const maskDigits = (i) => { let n = i; let out = ''; do { out = String.fromCharCode(0xE001 + (n % 255)) + out; n = Math.floor(n / 255); } while (n > 0); return out; };
+/** @param {string} digits @returns {number} */
+const unmaskDigits = (digits) => [...digits].reduce((n, c) => n * 255 + (c.charCodeAt(0) - 0xE001), 0);
+
+/**
  * One sentence, the old name rewritten wherever it is not inside another stored name.
  * @param {string} sentence @param {string} oldName @param {string} newName @param {string[]} shields the names that hold it
  * @returns {string}
  */
 function rewrite(sentence, oldName, newName, shields) {
+  if (MASK_RANGE.test(sentence)) return sentence; // FAIL CLOSED (K2-9 (b)): a home already holding the mask's range
   if (!shields.length) return substituteWholeWord(sentence, oldName, newName);
   /** @type {string[]} */
   const held = [];
   let masked = sentence;
   for (const name of shields) {
-    masked = masked.replace(new RegExp(escapeRegex(name), 'gu'), (m) => { held.push(m); return `\uE000${held.length - 1}\uE000`; });
+    masked = masked.replace(new RegExp(escapeRegex(name), 'gu'), (m) => { held.push(m); return `\uE000${maskDigits(held.length - 1)}\uE000`; });
   }
-  return substituteWholeWord(masked, oldName, newName).replace(/\uE000(\d+)\uE000/g, (/** @type {string} */ _m, /** @type {string} */ i) => held[Number(i)]);
+  return substituteWholeWord(masked, oldName, newName).replace(/\uE000([\uE001-\uE0FF]+)\uE000/gu, (/** @type {string} */ _m, /** @type {string} */ d) => held[unmaskDigits(d)]);
 }
 
 /**
@@ -85,6 +99,7 @@ export function townNameRewrite(settlement, oldName, newName) {
   const from = text(oldName);
   const to = text(newName);
   if (!settlement || typeof settlement !== 'object' || !from || !to || from === to) return null;
+  if (MASK_RANGE.test(from) || MASK_RANGE.test(to)) return null; // FAIL CLOSED (K2-9 (b)): a name holding the mask's range
   const others = otherNamesOf(/** @type {Parameters<typeof otherNamesOf>[0]} */ (settlement));
   if (others.includes(from)) return null;
   const shields = others.filter((n) => n !== from && substituteWholeWord(n, from, '\uE001') !== n);
