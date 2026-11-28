@@ -524,3 +524,43 @@ describe('the chair\'s ruling V-4 (B): the governed\'s lines are never said by t
     expect(speakerAdmits(['depends'], npc('o', []), /** @type {any} */ ({ kind: 'crisis', power: null, house: null, exclude: new Set() }), ctx, false)).toBe(false);
   });
 });
+
+describe('the chair\'s ruling V-4 (E): a pool shared by two crisis kinds says only what is true of the kind it prints under', () => {
+  // the versions that say or imply nobody rules (VOICES-ENGINE's reading, ruled 17:59 UTC): succession_void's alone
+  const VOID_ONLY = { 1: 'WTD', 2: 'WD', 3: 'W', 4: 'WTCD', 5: 'WTCD' };
+  const RISING = { 1: { T: 'slave_revolt' }, 2: { T: 'slave_revolt' }, 3: { T: 'slave_revolt', D: 'slave_revolt' }, 4: { T: 'insurgency' }, 5: { T: 'insurgency', C: 'insurgency', D: 'insurgency' } };
+  const line = (/** @type {string} */ id) => Object.values(SAID_LINES).flat().find((l) => l.id === id);
+  const T = /** @type {Record<string, string>} */ ({ W: 'welcoming', T: 'transactional', C: 'cautious', D: 'dismissive' });
+  it('the data: crisis.seat\'s nobody-rules versions declare succession_void and its lines take \'not-seat\'; crisis.rising by kind', () => {
+    for (const [n, ts] of Object.entries(VOID_ONLY)) {
+      const l = line(`SAID.crisis.seat.${n}`);
+      expect(l.speaker, l.id).toEqual(['not-seat']);
+      for (const [letter, tp] of Object.entries(T)) expect(l.versions[tp].crisis || [], `${l.id} ${letter}`).toEqual(ts.includes(letter) ? ['succession_void'] : []);
+    }
+    for (const [n, by] of Object.entries(RISING)) {
+      const l = line(`SAID.crisis.rising.${n}`);
+      for (const [letter, tp] of Object.entries(T)) expect(l.versions[tp].crisis || [], `${l.id} ${letter}`).toEqual(/** @type {any} */ (by)[letter] ? [/** @type {any} */ (by)[letter]] : []);
+    }
+    for (const l of Object.values(SAID_LINES['crisis.war'] || [])) for (const v of Object.values(l.versions)) expect(v.crisis || [], l.id).toEqual([]);
+  });
+  for (const [seed, settType] of [['dp-city-117', 'city'], ['dp-city-44', 'city'], ['dp-town-124', 'town'], ['dp-village-68', 'village'], ['dp-town-42', 'town']]) {
+    it(`${seed}: crisis.seat is never said by the seat, and never says "nobody rules" of a fractured seat`, () => {
+      const s = generateBorn(seed, settType);
+      const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+      const kindOf = new Map(composeCrisisPage(s).map((c) => [crisisCardId(c), String(c.type)]));
+      const seat = /** @type {any} */ (plan.cards).context?.seatMembers || new Set();
+      // the case: the town holds a seat crisis card. After the cure a card whose drawn speaker is of the seat (the cast is
+      // asked first) has no line it may say, and is silent `no-line` (counted by the measure, named in the TIP)
+      const cards = plan.cards.filter((c) => c.kind === 'crisis' && c.state === 'seat');
+      expect(cards.length, `${seed} holds a seat crisis card`).toBeGreaterThan(0);
+      for (const c of cards) expect(['quote', 'no-line', 'no-speaker'], c.id).toContain(plan.outcome.get(`crisis:${c.id}`));
+      const qs = [...plan.quotes.values()].filter((q) => String(q.lineId).startsWith('SAID.crisis.seat.'));
+      for (const q of qs) {
+        expect(seat.has(q.speaker.id), `${seed}: ${q.speaker.name} (the seat) says "${q.text}"`).toBe(false);
+        const l = line(q.lineId); const n = /** @type {keyof typeof VOID_ONLY} */ (Number(q.lineId.split('.').pop()));
+        const letter = Object.keys(T).find((k) => filled(l.versions[T[k]].text, plan.cards.find((c) => c.id === q.id)?.fill || {}) === q.text);
+        if (kindOf.get(q.id) === 'politically_fractured') expect(VOID_ONLY[n].includes(/** @type {string} */ (letter)), `${seed}: "${q.text}" under a fractured seat`).toBe(false);
+      }
+    });
+  }
+});

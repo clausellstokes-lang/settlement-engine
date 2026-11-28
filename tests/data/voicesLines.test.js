@@ -83,9 +83,10 @@ describe('the said lines (the first load, 197 lines, and the second writers\' 65
       for (const x of a.needs || []) expect(at(k).needs, k).toContain(x);
       for (const x of a.excludes || []) expect(at(k).excludes, k).toContain(x);
       for (const x of a.card || []) expect(at(k).card, k).toContain(x);
+      for (const x of a.crisis || []) expect(at(k).crisis, k).toContain(x);
     }
     expect(Object.keys(CHANGED_WORDS).length).toBe(10 + 24 + 18); // the second writers' old re-wordings, A 18 and B 6 (G1-8); B2's 20, two on keys above (V-3 (B))
-    expect(Object.keys(CLASS_ANSWERS).length).toBe(9 + 9 + 3 + 1); // B's inn card words (G1-8), any-short.2's three (14:11), any-short.3 T (V-3 (B))
+    expect(Object.keys(CLASS_ANSWERS).length).toBe(9 + 9 + 3 + 1 + 14 + 8); // B's inn card words (G1-8), any-short.2's three (14:11), any-short.3 T (V-3 (B)); V-4 (E): crisis.seat's 14 nobody-rules versions, crisis.rising's 8
   });
 
   it('carries every hand-read cell of the second files onto the versions it names (CELL_READING, G1-9)', () => {
