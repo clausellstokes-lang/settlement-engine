@@ -358,13 +358,16 @@ describe('the chair\'s ruling V-4 (D): the occupier\'s people are not the town\'
   /** @param {any} s */
   const occupiersOf = (s) => new Set(composeCrisisPage(s).flatMap((c) => c.stakes.filter((k) => k.reason === STAKE_REASONS.gainsOccupier).map((k) => k.factionId)));
   for (const [seed, settType] of [['dp-thorp-81', 'thorp'], ['dp-thorp-87', 'thorp'], ['dp-village-67', 'village'], ['dp-hamlet-12', 'hamlet']]) {
-    it(`${seed}: no quote on any card is signed by the occupier's people, and the occupier's own card is silent`, () => {
+    // as D-2 (18:16 UTC) replaces (D)'s "on any card": no quote but on the occupier member's own house or own person card
+    it(`${seed}: no quote is signed by the occupier's people but on their own house's or person card, and the occupier's own card is silent`, () => {
       const s = generateBorn(seed, settType);
       const occ = occupiersOf(s);
       expect(occ.size, `${seed} is occupied`).toBeGreaterThan(0);
-      const people = new Set(s.npcs.filter((n) => (n.memberships || []).some((m) => occ.has(m.power))).map((n) => n.id));
+      const people = new Map(s.npcs.filter((n) => (n.memberships || []).some((m) => occ.has(m.power))).map((n) => [n.id, n]));
       const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
-      expect([...plan.quotes.values()].filter((q) => people.has(q.speaker.id)).map((q) => `${q.kind}:${q.id} ${q.speaker.name}`)).toEqual([]);
+      const ownCard = (/** @type {any} */ q) => { const n = people.get(q.speaker.id); const c = plan.cards.find((x) => x.kind === q.kind && x.id === q.id);
+        return (c.kind === 'institution' && cardHouseOf(n) === c.house) || (c.kind === 'person' && c.npc?.id === n.id); };
+      expect([...plan.quotes.values()].filter((q) => people.has(q.speaker.id) && !ownCard(q)).map((q) => `${q.kind}:${q.id} ${q.speaker.name}`)).toEqual([]);
       for (const c of plan.cards.filter((x) => x.kind === 'power' && occ.has(x.power))) expect(c.silent, c.id).toBe('occupier');
     });
   }
@@ -680,6 +683,47 @@ describe('the chair\'s ruling V-4 C-2 (18:16 UTC): the instigators themselves st
       expect([...instigatorsOf.values()].some((x) => x.size > 0), `${seed} has a crisis with instigators`).toBe(true);
       const bad = [...plan.quotes.values()].filter((q) => q.kind === 'crisis' && instigatorsOf.get(q.id)?.has(q.speaker.id)).map((q) => `${q.id} ${q.speaker.name}: ${q.text}`);
       expect(bad, seed).toEqual([]);
+    }, 120_000);
+  }
+});
+
+describe('the chair\'s ruling V-4 D-2 (18:16 UTC): the occupier\'s people speak only of what is their own', () => {
+  const V_CONFIG = { population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null,
+    settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50,
+    priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [],
+    nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [],
+    customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true };
+  const occupiersOf = (/** @type {any} */ s) => new Set(composeCrisisPage(s).flatMap((c) => c.stakes.filter((k) => k.reason === STAKE_REASONS.gainsOccupier).map((k) => k.factionId)));
+  // the reader's seven (its notes at 5fa1fc826 and after): the occupation-held watch x4 (C dp-town-32, dp-metropolis-132, the
+  // liar's card at dp-city-23; V dp-town-32, dp-metropolis-132), the waystation keeper's card (C dp-village-86), the occupying
+  // governor's own person card x2 (C and V dp-city-23); the local rite (C dp-thorp-1) stays silent
+  const CASES = /** @type {const} */ ([['dp-town-32', 'town', false], ['dp-metropolis-132', 'metropolis', false], ['dp-city-23', 'city', false],
+    ['dp-village-86', 'village', false], ['dp-thorp-1', 'thorp', false], ['dp-town-32', 'town', true], ['dp-metropolis-132', 'metropolis', true], ['dp-city-23', 'city', true]]);
+  for (const [seed, settType, v] of CASES) {
+    it(`${seed} (${v ? 'V' : 'C'}): an occupier's member voices only their own house's card or their own person card`, async () => {
+      const pipe = await import('../../../src/generators/generateSettlementPipeline.js');
+      const dens = await import('../../../src/domain/density/densityCreateBoundary.js');
+      await dens.loadGenerationLawPayloads();
+      const s = v ? pipe.generateSettlementPipeline(dens.birthConfig({ ...V_CONFIG, settType }), null, { seed, customContent: {} }) : generateBorn(seed, settType);
+      const occ = occupiersOf(s);
+      expect(occ.size, `${seed} is occupied`).toBeGreaterThan(0);
+      const people = new Map(s.npcs.filter((n) => (n.memberships || []).some((m) => occ.has(m.power))).map((n) => [n.id, n]));
+      const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+      const theirs = [];
+      for (const q of plan.quotes.values()) {
+        const n = people.get(q.speaker.id);
+        if (!n) continue;
+        const card = plan.cards.find((c) => c.kind === q.kind && c.id === q.id);
+        const own = (card.kind === 'institution' && cardHouseOf(n) === card.house) || (card.kind === 'person' && card.npc?.id === n.id);
+        expect(own, `${seed}: ${n.name} voices ${q.kind}:${q.id}: "${q.text}"`).toBe(true);
+        expect(q.liar, `${seed}: no liar line in an occupier's mouth`).toBeFalsy();
+        const line = Object.values(SAID_LINES).flat().find((l) => l.id === q.lineId);
+        const mouths = card.kind === 'person' ? ['own-person'] : ['keeper', 'works-there', 'watch-officer'];
+        expect(line.speaker.some((m) => mouths.includes(m)), `${seed}: ${q.lineId} by an occupier's own mouth`).toBe(true);
+        theirs.push(q.id);
+      }
+      for (const c of plan.cards.filter((x) => x.kind === 'tradition')) expect(people.has(plan.quotes.get(`tradition:${c.id}`)?.speaker.id), `${seed}: ${c.id}`).toBe(false);
+      if (seed !== 'dp-thorp-1') expect(theirs.length, `${seed}: the reader's card prints again, in its occupier's mouth`).toBeGreaterThan(0);
     }, 120_000);
   }
 });

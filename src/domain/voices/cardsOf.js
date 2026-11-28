@@ -196,18 +196,24 @@ export function cardsOf(settlement, options = {}) {
   const stakes = new Set(crises.flatMap((c) => c.stakes.map((k) => str(k.factionId))));
   const gainers = new Set(crises.flatMap((c) => c.stakes.filter((k) => k.stake === 'gains').map((k) => str(k.factionId))));
   // THE CHAIR'S RULING V-4 (D): THE OCCUPIER's PEOPLE ARE NOT THE TOWN's VOICES. A member of the power a crisis names as the
-  // occupier (`gainsOccupier`) signs no quote on any card (every card excludes them, the liar's draw too), and that power's
-  // own card is silent (`occupier`).
+  // occupier (`gainsOccupier`) signs no quote but on their own house's card or their own person card (D-2, below; the liar's
+  // draw excludes them), and that power's own card is silent (`occupier`).
   const occupierPowers = new Set(crises.flatMap((c) => c.stakes.filter((k) => k.reason === STAKE_REASONS.gainsOccupier).map((k) => str(k.factionId))));
   const occupierPeople = new Set(npcs.filter((n) => [...occupierPowers].some((p) => holdsMembership(n, p))).map((n) => str(n.id)));
   /** @type {VoiceCard[]} */
   const cards = [];
   /** @param {Partial<VoiceCard> & { kind: VoiceCard['kind'], id: string, tab: string }} c */
-  const push = (c) => cards.push(/** @type {VoiceCard} */ ({
+  // V-4 D-2 (18:16 UTC, replacing (D)'s "on any card"): an occupier's member speaks only of what is THEIR OWN: the card of a
+  // house they keep (its keeper, works-there and watch-officer mouths: `voicePlan.js :: speakerAdmits`) and their own person
+  // card; every other card excludes them
+  const ownOccupiers = (/** @type {Record<string, any>} */ c) => new Set(
+    c.kind === 'institution' && c.house ? npcs.filter((n) => occupierPeople.has(str(n.id)) && cardHouseOf(n) === c.house).map((n) => str(n.id))
+      : c.kind === 'person' && c.npc && occupierPeople.has(str(c.npc.id)) ? [str(c.npc.id)] : []);
+  const push = (c) => { const own = ownOccupiers(c); cards.push(/** @type {VoiceCard} */ ({
     label: '', state: '', pools: [], weight: 'lesser', silent: null, tiers: [], house: null, power: null,
     fill: {}, wrongedFit: [], npc: null, keeperTier0: null, catalogId: null, archetype: null, body: true, ...c,
-    exclude: new Set([...(c.exclude || []), ...occupierPeople]),
-  }));
+    exclude: new Set([...(c.exclude || []), ...[...occupierPeople].filter((id) => !own.has(id))]),
+  })); };
 
   // ── THE CRISIS (ruling 8: first) ──
   for (const c of crises) {

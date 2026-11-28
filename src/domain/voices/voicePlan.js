@@ -118,7 +118,7 @@ const speakerOf = (npc) => ({ id: str(npc.id), name: str(npc.name), role: str(np
  * Whether a line's speaker rule takes this person on this card (the writer's `speaker` column; an unknown mouth takes no
  * one: fail-closed, and the leaf's test holds that every mouth of the data is known here).
  * @param {ReadonlyArray<string>} tokens @param {Record<string, any>} npc @param {VoiceCard} card
- * @param {{ seatName: string, seatMembers: Set<string>, instByName: Map<string, Record<string, any>> }} ctx
+ * @param {{ seatName: string, seatMembers: Set<string>, instByName: Map<string, Record<string, any>>, occupierPeople?: Set<string> }} ctx
  * @param {boolean} tier0 the person is of the card's own first tier
  * @returns {boolean}
  */
@@ -128,7 +128,10 @@ export function speakerAdmits(tokens, npc, card, ctx, tier0) {
   const ofPower = !!card.power && holdsMembership(npc, card.power);
   const ofSeat = ctx.seatMembers.has(id);
   const family = houseFamilyOf(ctx.instByName.get(cardHouseOf(npc) || '') || null);
-  return tokens.some((t) => {
+  // V-4 D-2: an occupier's member (admitted only on their own house's card or their own person card, by the card's exclude)
+  // speaks there by the house's own mouths, or as their own person; never by 'anyone' or another's mouth
+  const occupierMouths = ctx.occupierPeople?.has(id) ? (card.kind === 'person' ? ['own-person'] : card.kind === 'institution' ? ['keeper', 'works-there', 'watch-officer'] : []) : null;
+  return tokens.filter((t) => !occupierMouths || occupierMouths.includes(t)).some((t) => {
     switch (t) {
       case 'anyone': return true;
       // a house's keeper is its own people, and its FACE (the card's first tier: the Connection row's person, who may be
