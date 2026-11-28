@@ -196,3 +196,11 @@ POINT 124 IS CURED BEFORE IT LANDS; THIS COMES BEFORE K4 AND K3.**
   rule as (A).
 - PROOF: the reader's counts on the 1,800 births (it is measuring them) reproduced on the cure; K2's proof re-run; the
   registers by K-REG. THEN "TIP? 124 (cure)" and the reader reads the delta.
+
+**"TIP? 124 (cure) 91a2a825f" (code 864b6e493; received 16:23 UTC): ACCEPTED AS BUILT (16:23 UTC).** The chair read the diff
+(`townRename.js :: townNameRewrite`, `userEdits.js :: rekeyUserEditOriginal`, `narrativeMutations.js :: applyTownRenameToAiData`,
+`aiSlice.js`, the rename helper). Proof on every birth: edited homes 1,784 | 1,795, field, ledger value, original and revert all
+right (0 wrong); the AI copy's name fields 0 moved; K2's page proof and F3 identical to 71620fe4d. READER 124 reads it as a delta.
+POINT 124's TIP IS 864b6e493. K4 (measured: a power's rename lifts the DM's hide on 900 | 861 towns; the writes are the app's own
+two, so it is built in K4: the new key added, the old kept, since a snapshot holds the old names) and K3-2 are point 124b,
+commits after 91a2a825f, read by their own reader.
