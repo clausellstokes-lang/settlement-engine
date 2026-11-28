@@ -766,3 +766,52 @@ execution unless a line says whose it is. Hours from `date -u`. The chair is ses
 - WEALTHY v1 "...has reserves deep enough to ride out most of what could happen to it." excludes `place debt` (S-E-6) and declares
   `stores: ≥ 3` (the food stores); it does not exclude `nothing laid by`. On the corpora no Wealthy town holds both (0 pages); 6 | 3
   towns of other rungs do hold stores of three months beside a Weak or Critical row, so the pair is reachable.
+
+## THE CHAIR's MESSAGES OF 23:03, 23:10 AND 23:15 UTC (read at 23:34 by `ReadNotifications`; they had waited in the queue while my turn ran)
+- 23:03: I AM ASKED TO BE THE RULING READER OF S-D-Y1-e's CURE (the ruling's text: the last-but-two section of
+  `RULINGS-SURVEY-BRANCHES.md`, "P2 WITH FIVE CONDITIONS"); FINAL builds nothing until I have judged it. Five questions: the closed
+  list and any guard FINAL's measure missed; condition 4's direction; the veil and the stamp's travel; P1 or P3; the count of what
+  a reader could recover from the ledgers that travel.
+- 23:10: the same ledger plant on PRODUCTION's tree, `origin/master` db832c892: is the leak live.
+- 23:15: S-E-4-b WITHDRAWN on my execution (S-E-4-c in its place); the older hole recorded as the line's; S-D-Y2-b and Y2-c ruled
+  from my read of the safety family. The order asked: the Y1-e judgement; the plant on master; then my renders.
+- LESSON FOR THE NEXT SEAT: a message reaches a seat only when its turn ends, OR when the seat calls `ReadNotifications`. Call it
+  every quarter of an hour while runs are in flight; the 23:03 ask waited 31 minutes.
+
+## THE LEDGER PLANT ON PRODUCTION's TREE (sent 23:46 UTC; scratch `scripts/plant-master.mjs`, `tools/hM.jsx`, `out/plant-master-M.json`)
+- THE TREE: `origin/master` at db832c892 (2026-11-06), a scratch worktree `t/M`; `package-lock.json` byte-equal to this branch's
+  (sha1 af810597f120 on both), so the same `node_modules`. Master has `domain/display/galleryVeil.js`, `publicSafe.js`,
+  `userEdits.js`; it has NO `publicProse.js` (no stamp) and its `defenseDisplay.js` (583 lines) has no `guardLineAsPrinted`, no
+  `safetyLineAsPrinted`, no `deriveSafetyLine` and no `isEdited`: PRODUCTION PRINTS THE TWO SAFETY FIELDS AS STORED, FOR EVERYONE.
+- THE RUN: 60 towns (every 30th of plan-C and of plan-V) born by master's own `generateSettlementPipeline(birthConfig(config), null,
+  { seed, customContent: {} })`; every editable string field of every entity (master's own `EDITABLE_FIELDS`) first marked in
+  place (so the ORIGINAL the ledger stores is recognisable), then typed over through master's own `applyUserEdit`; the record
+  saved (a JSON round trip). Planted: house `desc` 2,213, person `role` 582, `goal.short` 580, `secret.what` 580, power `desc` 226,
+  event `description` 289, tension `description` 103, the settlement's own 14 paths (60 each where the town holds the field).
+- (i) WHAT EACH CHANNEL SERVES (ledger entries; every one with `value`, `originalValue`, `editedAt`):
+  | channel | house desc | power desc | event description | tension description | person | settlement root | planted ORIGINAL words readable |
+  |---|---|---|---|---|---|---|---|
+  | `toPublicSafe` | 2,213 | 226 | 289 | 103 | 0 | 0 | 2,831 |
+  | a fresh share (`projectShareVeil`, default veil) | 2,115 | 226 | 289 | 103 | 0 | 0 | 2,733 |
+  | `galleryPayloadFor` | 2,213 | 226 | 289 | 103 | 0 | 0 | 2,831 |
+  | `toPublicSafe` with `full: true` (the DM share) | 2,213 | 226 | 289 | 103 | 1,742 | 681 | 5,254 |
+  | master's SQL sanitizer in PGlite (20 of the 60) | 722 | 75 | 92 | 36 | 0 | 0 | 925 |
+- (ii) master's curate screen offers a description eye on houses (2,213), powers (226), events (289), tensions (103) (and on
+  relationships and conflicts, which hold no editable field). EACH CLOSED ALONE ON AN EDITED CARD, 2,630 addresses: the field
+  leaves the payload in 2,626; ITS LEDGER ENTRY STAYS IN 2,630 OF 2,630, typed words and original both. C dp-thorp-0,
+  `field:institution:subsistence-farming:description`: the field undefined, the ledger `{"value":"The DM's own words 14.",
+  "originalValue":"Each household farms ~12-16 acres for survival. ...","editedAt":...}`. (The 4 where the field stayed: not read.)
+- (iii) THE SERVER's SANITIZER RUNS HERE: `tests/security/gallerySanitize.pglite.test.js` loads the net-current
+  `_gallery_sanitize_public_json` into PGlite with no stub; my script does the same with the tree's own migrations (master's
+  net-current body is migration 189's). NOT RUN: the deployed database; the RPCs around the sanitizer; any server-side veil.
+
+## THE MUTANTS, FIRST RESULTS (FINAL at c76b07c6d; `scripts/mutants.mjs F`, `scripts/mut-msgs.mjs` prints each new red's failure)
+- EVERY NEW RED IS READ FOR ITS MESSAGE: an assertion counts, a timeout would not (the machine is loaded). So far all are assertions.
+- F1 (the Economics tail without `storesHeld`): 1 new red, `tests/components/economicsFoodTail.test.jsx`, a RENDERED case
+  ("expected 'Comfortable Subsistence with surplus…' to contain ', though little of it is kept for a b…'"). HELD BY BEHAVIOUR.
+- F2 (S4 without `stores: ≥ 3`): 2 new reds in `tests/domain/foodSharedOrPutBy.test.js`: the declaration, and C:dp-thorp-27's
+  fare. HELD BY BEHAVIOUR.
+- F3 (WAR-2 without `stores: < 3`): 1 new red, `tests/domain/warGranaryLighter.test.js`, THE DECLARATION ONLY ("expected
+  [ 'institution: granary' ] to include 'stores: < 3'"); no town's page reds. Held by a pin of the mark, not by a page.
+- Y2a (C3 without `crime wave`): 2 new reds in `tests/domain/safetyCrimeWaveExcludes.test.jsx`: the three rows' declaration, and
+  C:dp-metropolis-22's recent-changes line. HELD BY BEHAVIOUR.
