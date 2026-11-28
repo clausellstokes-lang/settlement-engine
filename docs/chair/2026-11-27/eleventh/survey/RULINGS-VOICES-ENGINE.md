@@ -335,3 +335,23 @@ V 9; (K) held by its four red towns (the saved runs keep no crisis). The voices 
   tests/lint 18 against 17: the new tests root `process.cwd()` at module scope (`voicesLinesImporters.test.js :: const ROOT`, and one under
   tests/build). RULED: they take the house's root helper the ratchet names, back to 30 and 17. BOTH IN THE SMALL DELTA, each its own commit.
   THE LESSON (said once): a "TIP?" carries `tests/lint` whole, each red attributed against its base (these three reds stood since d54b266ab).
+
+**V-7 (20:17 UTC; READER VOICES at 20:16 UTC: `tests/lint` whole on 732fd8451, 20 of 232 files red, each red file run on 003fd3b07: 17 NEW, the line's three
+(proseComposed, proseCorpusBytes, siteCoherenceRatchet) on both; CONFIRMED): THE VOICES' LINT DEBT, RULED BY KIND. "TIP? 732fd8451" was accepted on its
+measures; THESE GATES ARE OWED before the voices can join. Each its own commit, red first where it is code:
+- **CODE (the build is wrong, cure it):** (10) `ruinFilterRoster`: `cardsOf.js` reads the raw `.institutions`, so a razed house of a campaign
+  town could be planned a quote: read through `liveInstitutions` (the ruin filter); (7) `noLegacyFactionReaders`: `cardsOf.js:364` reads
+  `factions`: the current reader the walker names; (3) `drawDeclaredKeys` at `voicePlan.js#270` and `#337`: every caller passes a key of the
+  walker's form; (1) `arcaneClassifierCensus`: `houseFamily.js:29` mixes arcane tokens (mage, wizard, enchant) with ambiguous ones (academy,
+  sage): split as the census's rule asks; (13) `styleLaw`: the struck phrase "a stranger" rose 0 → 2 in `saidLines.js`: the two versions are
+  re-worded (the chair reads the words before the import).
+- **READS A REGISTER BANKS (route through the sanctioned reader where the walker names one; else bank by the register's own door with the
+  read's reason, the chair reading each entry):** (2) `defenceFactReaders` (`voicePlan.js`'s defence fact); (4) `factLayers` (`cardsOf.js`,
+  `voicePlan.js`); (14) `writerReach` (`npc.presentation.disposition`, the temper's ruled read: bank it by the door).
+- **TEST HYGIENE (cure the tests):** (5) `mutationCoverageManifest`: the two new tests' rationale entries; (6) `negativeAssertionAnchor`: the
+  three un-anchored negative assertions anchored (ceiling 0; `voicesShareSilent.test.jsx` 78 and 85); (11) `seedLoopTotality`: the six bare seed
+  loops collected (`collectSeedFailures`); `moduleScopeCwdRatchet` (20:08).
+- **REGISTERS MOVED BY THE VOICES' OWN ADDITIONS (re-taken by their own doors on the branch, each with its reason):** (8) `proseNumerics` (the
+  slot insertions shift exact line numbers); (9) `proseWiringCensus`; (12) `sovereigntyLightingContract` (3,841 against 3,827); the tuning
+  inventory (20:01). `domainAnyCastBaseline`: TYPED, never banked (20:08).
+- THE "IMPORT?" CARRIES `tests/lint` WHOLE: the line's three reds and nothing else.
