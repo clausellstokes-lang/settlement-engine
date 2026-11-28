@@ -696,3 +696,73 @@ execution unless a line says whose it is. Hours from `date -u`. The chair is ses
   (a public page prints the stamped prose; a page with a save id composes it on the record it holds) and a Faith tab.
 - S-E-4 ITSELF, RENDERED: the owner's History tab of C dp-hamlet-26 marks 3 dots on 07b024fd8 (Economic 13y, Political 30y, Religious
   56y) and 2 on 3e182ebc9 (the Economic one, the Guild War, closed); V dp-hamlet-106: 0 on 3e182ebc9. A shared page: 0 on both.
+
+## THE VEIL BY PLANTS, THE S-D AND S-E DELTA — CONFIRMED (22:47 to 23:24 UTC; `scripts/an-veil.mjs`, each tree's own code)
+- METHOD (the first seat's, written again): per birth, the curate model of the record's public copy gives EVERY address (groupings,
+  class switches, each card's whole eye and each depth eye); each is flipped ONE AT A TIME from the default veil, then ALL AT ONCE,
+  then every History address at once and every house address at once; the share is projected; against the default projection I
+  compare every line a reader's page COMPOSES AT VIEW: each house's description as a reader's page prints it (the roster's and the
+  Defense copies', `institutionDescShown`, reader); the reader's safety line (`deriveSafetyLine`, reader); the eight public Daily Life
+  slots (`deriveDailyLife` on the projection, as the tab derives them); the stores reading F1's tail reads; the crime wave; and
+  every block of the served stamp. A line that is itself gone from the page is not counted; a line that CHANGES is listed.
+- c76b07c6d (Y1-b, Y1-c, S-E-2): V 170 towns (the 41 where a reader's description is re-answered, the 75 Very Safe, every town a unit
+  moves, every thirtieth), 64,263 addresses (groupings 2,040, switches 1,459, depth eyes 60,454, whole 310); C 55 towns, 11,504.
+  FINDINGS ON THE DELTA's LINES: 0. A house's description (roster or copy) 0; the Very Safe sentence 0; the fare and the recent
+  change 0; the stores reading 0; the wave 0 (it stands under every address and under all at once).
+- 3e182ebc9 (Y1-d): V 105 towns (the 75 Very Safe and 30 other wave towns), 43,190 addresses; C 30 wave towns, 15,344: THE READER's
+  VERY SAFE LINE 0 findings: the five wave towns print (i) under every address, with every History address hidden at once, and
+  with each criminal house shown or hidden. `TENSION_IDENTITY` equals `CARD_KINDS.tension.floor` (read).
+- WHAT DOES MOVE WITH THE VEIL, ALL OF IT OLDER THAN THE DELTA (the base 07b024fd8 on 45 of the same towns: 98 findings, the SAME 98
+  as the tip's, 0 new, 0 gone): the Daily Life "unspoken" line goes when its tension's description is hidden; the "outsider" line
+  CHANGES when a house's services are hidden (V dp-thorp-21: "...Nothing about the place strikes a visitor as out of the way."
+  becomes "...Care for the sick is short here, and people know better than to fall ill." with the parish church's services hidden);
+  and outside the Very Safe towns the safety line's foothold clause reads the shown roster (V dp-town-100: "organized crime has found
+  no foothold" with the Underground network hidden, "has a limited foothold" with it shown). Named for the veil lane; not a unit's.
+
+## S-E-5, THE FIRST SEAT's AFTER-REOPEN PLANT RE-RUN — CONFIRMED BY RENDER (23:24 UTC; `tools/hQ.jsx`, `bootQ.mjs`)
+- C dp-town-2, born, stamped, saved and reopened; THEN the Barracks' description edited through `applyUserEdit` ("The barracks as our
+  table plays it: a hall of drill and grumbling."), re-stamped, saved, reopened. Its Defense copy holds no catalogue id.
+- 07b024fd8: the DM's words on the Institutions surfaces only; THE STORED WORDS ("Housing for guards or small garrison.") on the
+  owner's Defense tab, a shared page's Defense tab, the PDF's "Defense & Security" chapter and Foundry's "Defense & Security" page.
+- 3e182ebc9: THE DM's WORDS ON ALL OF THEM (owner and shared: Institutions and Defense; the PDF and Foundry: both chapters); the stored
+  words print nowhere.
+
+## THE SAFETY FAMILY READ COLD: WHAT Y1 AND Y2 LEAVE ON THE PAGES THEY MOVED (23:00 to 23:22 UTC; `scripts/an-verysafe.mjs`,
+## `an-calmwave.mjs`; from the stamps and the tip's own readers; the rendered tip pages confirm below when rendered)
+- THE VERY SAFE POOL (`DS-DEF-3::Very Safe`, seven lines): Y2 declared #5 `no crime wave` (it prints on NO page of C or V) and #6;
+  #1, #2, #3 and #4 declare nothing of crime. The Defense tab prints this pool's line beside the safety sentence. IN ALL 5 VERY SAFE
+  WAVE TOWNS OF V the tip's owner page prints Y1's (i) "The garrison and city watch keeps order in the streets, but crime is rising
+  all the same." BESIDE #3 "The city's record of crimes at X is short: enforcement far outweighs the criminals, and there is little to
+  write down." (dp-city-8, dp-city-104, dp-city-143, dp-metropolis-8) or #2 "You can walk Naranjoahau at any hour without trouble, and
+  the people who live there do the same without a second thought." (dp-metropolis-89). The 15:45 ruling's own reason for (i) was that
+  "walk anywhere at any hour" no longer holds beside a wave.
+- #4 "There is money at X and chances to take it, but no gang has formed: the watch is too strong to be worth crossing." prints in V
+  dp-city-147 (a Smuggling network, a Thieves' guild chapter, Front businesses on its live roster) and dp-metropolis-120 (a Smuggling
+  network, a Thieves' guild (powerful)), beside Y1's (ii) "...though what crime there is keeps to the back rooms...".
+- THE CALM POOL (`recentChanges.js`, seven lines): Y2 gave C3 `excludes: crime wave`. THE WAVE TOWNS WHOSE RECENT CHANGE IS A CALM
+  LINE: C 17 of 119 | V 22 of 122, BEFORE AND AFTER. The four pages Y2 moved now print a sibling that says the same: C
+  dp-metropolis-22 and V dp-city-133 "Nothing much has changed here lately; the days go on as they always have." (C1), V dp-thorp-24
+  "Little has changed of late, and nobody is asking for it to." (C4), V dp-metropolis-107 "Life goes on as usual, and nobody can point
+  to anything new." (C2). By line at the tip: C1 2 | 1, C2 1 | 5, C4 2 | 5, C5 5 | 5, C6 4 | 5, C7 3 | 1. Four lines moved; no page cured.
+- Y2's Safe#4: its two pages (V dp-town-100, dp-metropolis-96) now print Safe#3 "...is still short, but it grows longer each season,
+  and enforcement is not keeping pace.": true of a wave.
+- THE WORDS (the chair's, for the owner's veto): 46 of the 75 reader lines read "The garrison and city watch keeps order in the
+  streets." or "The garrison and town watch keeps...": two bodies and a singular verb (the stored clause "the garrison and city watch
+  sees to that" had it too; the new sentence makes it the subject).
+- THE BUILDER's CENSUS (`S-D-CENSUS.md`) SAYS THE PDF PRINTS NONE OF "the Economics tail, the fare, the recent changes or the safety
+  line". RENDERED ON 07b024fd8, C: the tail: the owner's and a shared Economics tab 465 towns, the PDF 0, Foundry 0 (true). THE FARE's
+  S4: the PDF's "Identity & Daily Life" chapter prints it in 30 towns, as the tab does. THE RECENT CHANGE C3: the PDF prints it in 18,
+  as the tab does. So F2 and Y2's C3 move PDF lines the census did not count. (Counts by unit: with the tip's render.)
+
+## THE MONEY FAMILY READ COLD (TABLE's U2, at 436129b01; `scripts/an-tipprint.mjs`, `an-admit.mjs`)
+- WEALTHY v5 "X is wealthy, but it owes a great deal." prints in 3 towns of V (dp-village-133, dp-city-126, dp-metropolis-121): each
+  holds the live tension "The settlement owes a heavy debt to an outside power, and the power is preparing to collect": true.
+- WEALTHY v4 "X is rich, and spends what it has as fast as it comes in." prints in the 9 Wealthy towns of V whose survival row reads
+  Weak or Critical; in each it is the ONLY line of its pool the door admits.
+- U2 took `nothing laid by` off PROSPEROUS v1 ("...has money to spend, and spends it on the town's buildings and their upkeep.") and
+  v3. THE TOWNS THAT MOVED LANDED ON v5 "Nothing at X is left to fall into disrepair for want of money." OR v7 "Money keeps going
+  into what X has built, and the upkeep never waits on it." in C 15 of 22 | V 6 of 7: the same claim beside the same row. At the
+  tip v5 and v7 print beside `nothing laid by` in C 22 + 27 | V 5 + 14 towns. Either v1 needed no exclusion or v5 and v7 need it too.
+- WEALTHY v1 "...has reserves deep enough to ride out most of what could happen to it." excludes `place debt` (S-E-6) and declares
+  `stores: ≥ 3` (the food stores); it does not exclude `nothing laid by`. On the corpora no Wealthy town holds both (0 pages); 6 | 3
+  towns of other rungs do hold stores of three months beside a Weak or Critical row, so the pair is reachable.
