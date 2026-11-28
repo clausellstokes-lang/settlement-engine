@@ -147,7 +147,35 @@ The shas below are what each branch held on origin at 20:27 UTC. §8 gives each 
 - **Owed:** its whole report on 864b6e493. The pause state says whether it is done, partial or not written.
 - **AT THE PAUSE** (from its own transcript): it had not seen the 20:22 order. Its report was a DRAFT in its scratch (`/home/user/r124/report-draft.txt`), with runs queued to about 21:00.
   - Its figures so far, on 1,800 births: the DM's words rewritten 1,800 to 0; a revert prints the old name 1,788 to 0; records moved 0; every page re-dealt once (C 900/900, V 900/900).
-  - **20:51 UTC (`date -u`; the messages themselves say "20:53", an hour stated ahead of the clock): sent a "now" message:** stop the queues, push the report as it stands (partial, marked) with the notes, and write PAUSE-STATE. Its reply goes in §8.
+  - **20:51 UTC (`date -u`; the messages themselves say "20:53", an hour stated ahead of the clock): sent a "now" message:** stop the queues, push the report as it stands (partial, marked) with the notes, and write PAUSE-STATE.
+- **ITS REPORT CAME IN PARTIAL AT 21:02 UTC.** It is `rename/reader/SECOND-READER-124.txt` at **e06e626f2**, with `reader-notes.md` and `PAUSE-STATE.md`.
+- **Its verdict: "10 findings; 124 stands on what ran."**
+- **Findings 1 to 5 are the stoppers and gates the join already cures:**
+  - (1) and (2): K2-3;
+  - (3): K2-4;
+  - (4): K2-6;
+  - (5): K2-7.
+- **NOT YET RULED; the new chair rules these:**
+  - **(6) K2-1 is blind.** Renaming to a word already in a home, then back, is not byte for byte ("Ana keeps the Ford gate" becomes "Ford keeps the Ford gate").
+  - **(7)** The 0.10.0 TWIN in `security/traditionDescriptionSharedPage` survives mutant M4: it proves the key, not the floor. K1b-1(a)'s twin is too narrow.
+  - **(8) An older fault:** `stateProse :: properFill`'s ASCII `/^[A-Z]/`. Towns whose names start with Ö or Á print no desk blocks, and a rename lights them (C dp-thorp-21).
+  - **(9)** `normalizeSettlement :: contentId` hashes the name, so an id-less record renamed before its id is saved re-deals (3 of 3).
+  - **(10)** A share stamped before a rename prints the old name (C 200/200). This is the share lane's (A18's family).
+- **Its judgement of the rulings:**
+  - K1b-1(a)'s twin is too narrow (7);
+  - K2-1 is blind (1, 2, 6);
+  - K2-5 (4) missed (5);
+  - the TIP's size line missed (4);
+  - the rest are right.
+- **Open, NOT run:**
+  - **THE JOIN 1fd9cf0de (it read to a1e52d761 only);**
+  - K1 against K1b on C;
+  - the V rename runs;
+  - 16 of K1b's mutant files;
+  - real PDF bytes, Foundry, saves and AI (stubbed);
+  - the whole suite.
+
+  Its PAUSE-STATE gives each run's command. **A new reader finishes these, and the join's last word, before point 124 lands.**
 - **Found so far:** the point's two build reds are K2-6's one fault (vendorPdfLazy's absence arm, engineChunkLazy's preload arm). The base's 13 build rows are the line's own.
 - **A new reader's job:** finish the report, then give the join's last word on K2-4 to K2-7, the merge, K-REG-2's re-record and the 47-title trace.
 
@@ -194,7 +222,7 @@ The shas below are what each branch held on origin at 20:27 UTC. §8 gives each 
   - c34c45a26, S-E-4: the owner's History tab reads the gated record.
   - c76b07c6d, S-E-5: a Defense copy with no catalogue id matches by a unique name.
 - **20:51 UTC (`date -u`; the messages themselves say "20:53", an hour stated ahead of the clock): sent a "now" message** (it interrupts the turn): push the five first, stop the census, keep its harness as .txt, write PAUSE-STATE. Its reply goes in §8.
-- **If the five are not on origin, look for patch files under `survey/final/`.** If those are missing too, the five are lost with its container, and the units are rebuilt from the rulings.
+- **By 21:02 UTC THE FIVE ARE ON ORIGIN** (`lane/survey-final-wip-2026-11-28` at c76b07c6d). Its PAUSE-STATE follows; see §8.
 - **Owes, in order** (before the five were built):
   1. S-D-Y1-c: the twins below a village.
   2. S-D-Y1-d: a tension's existence is never hidden, so a wave town's reader line reads (i). This follows the floor lesson: X-21b (a card is never hidden whole) and X-21e (criminal and clandestine houses hide whole).
@@ -395,9 +423,9 @@ These rows are filled in as each seat confirms. "AT 20:27" is the branch tip on 
 | --- | --- | --- | --- | --- |
 | RENAME-BUILD (the join) | session_01FE9mExGyajCPjWwDu5tx2Y | `lane/stack-124-cure2-2026-11-28` | 0b7ddf8c0 | **1fd9cf0de** (20:49): the join complete, ready for "TIP? 124 (join)" (K-REG-2 edc9dae70; JOIN.md); pause state `rename/build/PAUSE-STATE.md` |
 | RENAME-BUILD (124b) | the same | `lane/stack-124-rename-wip-2026-11-28` | 43fb7823e | **235653b91** (20:49): waits at K3-2's 17:16 judgements, K3-3, K3-4; the same pause state |
-| READER 124 | session_01FE9mEv71FELnr3ApKb7im6 | `lane/reader-124-2026-11-28` | 70288ff76 | pending |
+| READER 124 | session_01FE9mEv71FELnr3ApKb7im6 | `lane/reader-124-2026-11-28` | 70288ff76 | **e06e626f2** (21:02): report PARTIAL, 10 findings, "124 stands on what ran"; the join 1fd9cf0de not read; pause state `rename/reader/PAUSE-STATE.md` |
 | SURVEY-TABLE | session_01FE9mEwGNazLwRoRVsDL9n7 | `lane/survey-table-wip-2026-11-28` | 436129b01 | **cc39b20c6** (20:35): S-E-3 measured (55 notes on 50 pages), unruled; pause state `survey/table/PAUSE-STATE.md` |
-| SURVEY-FINAL | session_01FE9mEwXWuVSLqCkiwCFHPU | `lane/survey-final-wip-2026-11-28` | 5b2cb3e9c | pending |
+| SURVEY-FINAL | session_01FE9mEwXWuVSLqCkiwCFHPU | `lane/survey-final-wip-2026-11-28` | 5b2cb3e9c | c76b07c6d on origin at 21:02 (the five units pushed); its "PAUSED" line and PAUSE-STATE pending |
 | READER SURVEY-1B | session_01FE9mEv9fVLCMjBpwSkgqKt | `lane/reader-survey-1b-2026-11-28` | c441ef320 | **08bc6f312** (20:28): S-D delta stopped mid-read; pause state `survey/reader1/PAUSE-STATE.md`; pushed with the hook |
 | VOICES-ENGINE | session_01FE9mEupU53vbaDrXb8eaSE | `lane/survey-voices-wip-2026-11-28` | 2cd405c57 | **0c07ec484** (20:28): tree clean at 2cd405c57; the C/V measure stopped 20:25, its command recorded; pause state `survey/voices-engine/PAUSE-STATE.md` |
 | READER VOICES | session_01FE9mEuANd8e2YPLrTnVjn3 | `lane/reader-voices-2026-11-28` | eed10305b | **305dab18d** (20:38): report done at 8f829ba38 ("8 findings; the engine does not stand", §3.3); pause state `survey/reader-voices/PAUSE-STATE.md` (its "coming delta" list is the next voices reader's checklist; its harness, 60 scripts, is lost but described there) |
