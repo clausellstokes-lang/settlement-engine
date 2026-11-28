@@ -455,3 +455,52 @@
   sells nothing (dp-city-100, the Mercenary quarter: "Everything here is sold in the open, where people can see.": 1 C, and
   V's large prison "Cheap goods here are just cheap, nothing more."): marked lies, (H) moving them off the office lines.
 - THE SECURE SEAT on the final tip still prints `seat-secure.5` in 85% | 80% (B-2's six lines are the import after the TIP).
+- THE FINAL TIP 732fd8451, rendered (60 towns of C, every 15th): DOM == plan 311 of 311; printed map 60 of 60; shares 0;
+  caps held; against C's base pages: records, stamps, projections 0, lines outside the slots 0 (owner, player share, DM
+  share). The builder's voices tests: 14 files, 145 tests, exit 0. (G)'s plants as on 67d59853d. V on the final tip: the same
+  as at 67d59853d (refused 0, speaker rule 0, every cure target 0; occupier quotes 5, all allowed); top sentence V 34 (3.8%),
+  C 31 (3.4%); same-remark pairs C 6, V 7.
+
+## (9) THE MUTANTS ON THE FINAL TIP 732fd8451 (tools/mutants4.py on a scratch worktree, each alone, restored by git; the
+## builder's 14 voices test files, 145 tests, three workers; 19:23 to 19:52 UTC; CONFIRMED)
+- 57 applied: 35 RED, 22 survive.
+- RED (a test holds the rule): person once, line once, the door's needs / excludes / crisis kinds, card words, ineligible,
+  the speaker rule, the plan's audience, the page's audience, the slot's reader default, the DM gate, the liar never
+  printed, the liar's group order, the liar forced, the liar's rank, the floor, weighty first, the key on the id, lodging's
+  ids, power words, one card a thing; V-4: A status and missing, B depends (none / anyone), B the secure seat's flip, C-2 the
+  instigators, D "occupier nowhere", D-2's mouths, the occupier liar, F the PDF's and the session's custom traditions,
+  H the line's own card words, I the town watch's ids.
+- SURVIVE, BY DESIGN: the six tuning values (odds weighty and lesser, the size factor, the tab budget, the TAB CAP 3 -> 99,
+  the PERSON CAP 1 -> 2): the tests read VOICES_TUNING, so the ruled caps are pinned by no test until the owner signs the row.
+- SURVIVE, PLAUSIBLY EQUIVALENT: the session without dm={false} (the liar's quote sits only on a house card; the session
+  shows person cards); the occupier's power card given pools (it stays silent: `silent: 'occupier'`); a losing power kept in
+  the cause (none enters it by construction); V-1 (a)'s gainers off a doubted seat (D-2 already keeps occupiers off it).
+- SURVIVE, NO TEST HOLDS THE RULE (the build obeys each on all of C and V, by my counts): RULING 3's exclusion of the
+  named power's officers; RULING 8 the crisis first; RULING 9's variety key; the tier order; the temper read from the
+  disposition (always the default: green); criminal-family and hideable houses silent; an unfillable slot refused
+  (`filled` returning the text anyway); the liar's mouth spent; the floor's give-back (U3d); D-2's "never another card"
+  (occupiers free everywhere: green); (J)'s body (draw-dependent). The engine's brief asked for tests of "the variety rule".
+
+## 19:57 UTC: the chair ruled V-5 at e8543c21a: each unheld rule gets a behaviour case that reds on my mutant of it
+## ("criminal and hideable houses silent" first, in tests/security); the tuning survivors named for the owner's signing.
+## THE TWELVE (criminal and hideable are two, my 19:54 message had them as one) AND THE FOUR JUDGED EQUIVALENT, each mutant's
+## exact edit on 732fd8451 (old -> new; ⏎ a line break), so the engine can match them:
+  UNHELD - `tension-officers-off` (src/domain/voices/cardsOf.js): `const exclude = new Set(npcs.filter((n) => named.some((/** @type {string} */ p) => holdsMembership(n, p))).map((n) => str(n.id)));⏎    if (group === '` → `const exclude = new Set();`
+  UNHELD - `crisis-not-first` (src/domain/voices/cardsOf.js): `export const VOICE_TABS = Object.freeze(['crisis', 'institutions', 'power', 'npcs', 'traditions', 'history']);` → `export const VOICE_TABS = Object.freeze(['institutions', 'power', 'npcs', 'traditions', 'history', 'crisis']);`
+  UNHELD - `variety-off` (src/domain/voices/voicePlan.js): `pool.sort((a, b) => (Number(tempers.has(temperOf(a.npc))) - Number(tempers.has(temperOf(b.npc)))) || (a.tier - b.tier) || (a.rank - b.rank));` → `pool.sort((a, b) => (a.tier - b.tier) || (a.rank - b.rank));`
+  UNHELD - `tier-order-off` (src/domain/voices/voicePlan.js): `pool.sort((a, b) => (Number(tempers.has(temperOf(a.npc))) - Number(tempers.has(temperOf(b.npc)))) || (a.tier - b.tier) || (a.rank - b.rank));` → `pool.sort((a, b) => (Number(tempers.has(temperOf(a.npc))) - Number(tempers.has(temperOf(b.npc)))) || (a.rank - b.rank));`
+  UNHELD - `temper-fixed` (src/domain/voices/voicePlan.js): `return TEMPERS.includes(d) ? d : DEFAULT_TEMPER;` → `return DEFAULT_TEMPER;`
+  UNHELD - `criminal-house-speaks` (src/domain/voices/cardsOf.js): `if (!family || ['criminal', 'works', 'exotic', 'access'].includes(family))` → `if (!family || ['works', 'exotic', 'access'].includes(family))`
+  UNHELD - `hideable-speaks` (src/domain/voices/cardsOf.js): `if (isHideableHouse(inst)) return { family, silent: 'hideable', pools: [], state: '', fill: {}, marked: false };` → `(deleted)`
+  UNHELD - `slot-fill-off` (src/domain/voices/voicePlan.js): `return ok ? out : null;` → `return out;`
+  UNHELD - `liar-mouth-not-spent` (src/domain/voices/voicePlan.js): `if (liarId) spoken.set(liarId, T.personCap);` → `(deleted)`
+  UNHELD - `floor-no-giveback` (src/domain/voices/voicePlan.js): `giveBack(ck(c)); // the card printed nothing: its mouth is given back for the next` → `(deleted)`
+  UNHELD - `D-occupier-anywhere` (src/domain/voices/cardsOf.js): `exclude: new Set([...(c.exclude || []), ...[...occupierPeople].filter((id) => !own.has(id))]),` → `exclude: new Set([...(c.exclude || [])]),`
+  UNHELD - `J-body-off` (src/domain/voices/cardWords.js): `if (w.body && body === false) return false;⏎` → `(deleted)`
+  EQUIVALENT - `session-dm-on` (src/components/session/SessionMode.jsx): `<CardVoice kind="person" id={personCardId(n)} dm={false} />` → `<CardVoice kind="person" id={personCardId(n)} />`
+  EQUIVALENT - `D-own-card-speaks` (src/domain/voices/cardsOf.js): `pools: criminal || occupierPowers.has(name) ? [] : [`power.${state}`],` → `pools: criminal ? [] : [`power.${state}`],`
+  EQUIVALENT - `C-losers-kept` (src/domain/voices/cardsOf.js): `for (const p of losesPowers) causePowers.delete(p);⏎` → `(deleted)`
+  EQUIVALENT - `occupier-rule-off` (src/domain/voices/cardsOf.js): `const exclude = ['seat-doubted', 'seat-captured'].includes(state)⏎      ? new Set(npcs.filter((n) => [...gainers].some((p) => holdsMembership(n, p))).` → `const exclude = new Set();`
+  Why the four look equivalent: the liar's quote sits only on a house card and the session prints person cards; the
+  occupier's power card stays silent by `silent: 'occupier'` whatever its pools; no losing power enters causePowers (only the
+  cast's faction row, gainsOccupier and leadsRevolt do); D-2 keeps an occupier off any doubted or captured seat already.
