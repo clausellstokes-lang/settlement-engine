@@ -183,5 +183,12 @@
   "config": {
    "settType": "town"
   }
+ },
+ {
+  "plan": "C",
+  "seed": "dp-thorp-2",
+  "config": {
+   "settType": "thorp"
+  }
  }
 ]
