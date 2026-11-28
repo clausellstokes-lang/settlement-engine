@@ -152,7 +152,7 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   after its `tests/lint` sweep reports. Each unit red first, its own commit, its census by its own door; then "TIP?". S-D is read
   as a DELTA by the survey's next independent reader before the survey's join lands.
 
-## 17:37 UTC: SURVEY-FINAL's `tests/lint` SWEEP ON 56dafd580 (233 walkers alone: 224 green, 9 red), RULED
+## 17:35 UTC: SURVEY-FINAL's `tests/lint` SWEEP ON 56dafd580 (233 walkers alone: 224 green, 9 red), RULED
 - **(6) to (9) "red on the base": ONE IS NOT.** `seedLoopTotality` is GREEN ON THE LINE (the chair ran it at 14f4acfd7: 9 of 9) and
   RED ON 56dafd580 (the chair ran it there: "no NEW bare seed loop anywhere in the test corpus":
   `tests/domain/display/institutionDescShown.test.js: 2 bare seed loop(s) at line(s) 57, 88 (frozen ceiling 0)`). IT IS FINAL's
