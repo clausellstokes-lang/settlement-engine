@@ -272,7 +272,7 @@ Then the chair runs the landing procedure, §2, with label LAND124 and branch `l
   - (D) to D-2 / D-2b, and V-2 to C-2: both were too wide. Both are already corrected.
   - **V-6 is right in aim but too wide.** One added `crisis.seat` line moves 31 speakers in 24 towns, against E28's stability. Its narrower form: return a no-line card's mouth. **Rule whether V-6 (13f7757cc) is narrowed.**
 - **What it did NOT check:** three PDF variants; a real browser; played worlds; a session with stored custom traditions.
-- **Then:** the delta above, read against these findings.
+- **Then:** the delta above, read against these findings. Paused at **305dab18d**. Its PAUSE-STATE lists what it answered, what it left (V base pages only a 180-town sample; three PDF variants; no real browser; the ruin filter not rendered; V-6 judged on its own emulation) and the exact checklist for the coming delta.
 
 **THEN:**
 
@@ -383,4 +383,4 @@ These rows are filled in as each seat confirms. "AT 20:27" is the branch tip on 
 | SURVEY-FINAL | session_01FE9mEwXWuVSLqCkiwCFHPU | `lane/survey-final-wip-2026-11-28` | 5b2cb3e9c | pending |
 | READER SURVEY-1B | session_01FE9mEv9fVLCMjBpwSkgqKt | `lane/reader-survey-1b-2026-11-28` | c441ef320 | **08bc6f312** (20:28): S-D delta stopped mid-read; pause state `survey/reader1/PAUSE-STATE.md`; pushed with the hook |
 | VOICES-ENGINE | session_01FE9mEupU53vbaDrXb8eaSE | `lane/survey-voices-wip-2026-11-28` | 2cd405c57 | **0c07ec484** (20:28): tree clean at 2cd405c57; the C/V measure stopped 20:25, its command recorded; pause state `survey/voices-engine/PAUSE-STATE.md` |
-| READER VOICES | session_01FE9mEuANd8e2YPLrTnVjn3 | `lane/reader-voices-2026-11-28` | eed10305b | report **8f829ba38** (20:32): "8 findings; the engine does not stand" (§3.3); its "PAUSED" line pending |
+| READER VOICES | session_01FE9mEuANd8e2YPLrTnVjn3 | `lane/reader-voices-2026-11-28` | eed10305b | **305dab18d** (20:38): report done at 8f829ba38 ("8 findings; the engine does not stand", §3.3); pause state `survey/reader-voices/PAUSE-STATE.md` (its "coming delta" list is the next voices reader's checklist; its harness, 60 scripts, is lost but described there) |
