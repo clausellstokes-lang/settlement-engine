@@ -1152,3 +1152,18 @@ See section 4, newest last.
   words; 24 re-wordings); "TIP? d3caec7df" ACCEPTED; V-2 (the cause of a crisis never voices it as one who suffers it);
   READER VOICES (Opus max, session_01FE9mEuANd8e2YPLrTnVjn3) started on d54b266ab.
 - **RUNNING:** READER SURVEY-1B (report about 20:00 UTC), READER 124, READER VOICES, RENAME-BUILD, VOICES-ENGINE (V-2).
+
+## V40 (17:08 UTC on 2026-11-28): **CI's RUN ON THE LINE (14f4acfd7) READ BY NAME: ALL 72 FAILING ROWS ON THE LIST, NONE NEW, NO LISTED ROW GREEN**; FOUR RULINGS SINCE V39
+- **CI:** run 46163672455 (run 1306; 16:09:59 to 16:48:30 UTC). The test ratchet's merge of six shards: 3,760 files, 43,375
+  tests, 50 failed (point 121: 3,757, 43,293, 49; the one more is `heraldKnowledgeDeskGolden`, a listed row since point 122);
+  build and dist 13; coverage floors 8; the golden master under tr_TR 1. GREEN: validation, the type ratchets, lint, the six
+  shards, Chromium end to end, the production-build performance, Deno. Read by the chair (`ci/ci-read-123.py`,
+  `ci/run-14f4acfd7.tsv`). `LINE-NOW.md`'s CI bullet brought to it.
+- **RULED SINCE V39 (each in its seat's one rulings file):** S-A-5 (FINAL: a house's copy is the same house; a DM's edited
+  description prints as typed on the Defense surfaces too; `survey/RULINGS-SURVEY-BRANCHES.md`); S-B-4 (TABLE: a line that says
+  a tabled claim declares it; the walker holds both sides of a row; a case per new debt line; same file); point 124's cure K2-3
+  ACCEPTED after the chair read it (`rename/RULINGS-RENAME-BUILD.md`; K4's measure noted; 124b next); V-3 (the infiltrated crisis
+  its own pool; any-house lines fit any house; the crisis noun bare; `survey/RULINGS-VOICES-ENGINE.md`).
+- **WAITING ON:** READER 124 (the K2-3 delta and the scratch merge with the line), READER SURVEY-1B (about 20:00 UTC), READER
+  VOICES (on d54b266ab; the V-2/V-3 delta follows when VOICES-ENGINE's combined tip comes), RENAME-BUILD (K4's proof, then K3-2),
+  SURVEY-TABLE and SURVEY-FINAL (their S-B-4 and S-A-5 builds on the merged branches).
