@@ -45,15 +45,23 @@ const TABS = /** @type {const} */ ([
 describe('every quoted card of a tab shows its one quote, and no other card does', () => {
   for (const [tab, el] of TABS) {
     it(`the ${tab} tab`, async () => {
+      /** @type {string[]} */ const failures = [];
+      // seed-loop: collected — each town runs in its own try (the body awaits, so the sync helper cannot take it); every failure is listed and the whole list asserted after the loop
       for (const [seed, s] of towns) {
         const plan = voices.voicePlanOf(s, { audience: 'owner' });
         const want = [...plan.quotes.values()].filter((q) => q.tab === tab).map((q) => q.lineId).sort();
         const { container, unmount } = render(<VoicesAudience value={{ audience: 'owner', settlement: s }}>{el(s)}</VoicesAudience>);
-        await waitFor(() => expect(container.querySelectorAll('[data-testid="card-voice"]').length, `${seed} ${tab}`).toBe(want.length));
-        const got = [...container.querySelectorAll('[data-testid="card-voice"]')].map((n) => /** @type {string} */ (n.getAttribute('data-voice-line'))).sort();
-        expect(got, `${seed} ${tab}`).toEqual(want);
-        unmount();
+        try {
+          await waitFor(() => expect(container.querySelectorAll('[data-testid="card-voice"]').length, `${seed} ${tab}`).toBe(want.length));
+          const got = [...container.querySelectorAll('[data-testid="card-voice"]')].map((n) => /** @type {string} */ (n.getAttribute('data-voice-line'))).sort();
+          expect(got, `${seed} ${tab}`).toEqual(want);
+        } catch (e) {
+          failures.push(`${seed}: ${String(/** @type {Error} */ (e)?.message).split('\n')[0]}`);
+        } finally {
+          unmount();
+        }
       }
+      expect(failures, `the ${tab} tab, every town of ${towns.size} (the true count)`).toEqual([]);
     }, 60_000);
   }
 
