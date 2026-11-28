@@ -122,8 +122,8 @@ export const WEIGHTY = Object.freeze({
 
 /** @param {unknown} v @returns {string} */
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
-/** @param {unknown} v @returns {Record<string, any>} */
-const rec = (v) => (v && typeof v === 'object' ? /** @type {Record<string, any>} */ (v) : {});
+/** @param {unknown} v @returns {Record<string, unknown>} */
+const rec = (v) => (v && typeof v === 'object' ? /** @type {Record<string, unknown>} */ (v) : {});
 
 /**
  * THE CHAIR'S RULING V-4 (A): a person not in town says nothing. The availability union, READ and never re-typed
@@ -155,13 +155,13 @@ export function isLawfulSpeaker(npc) {
  * @property {string[]} pools the SAID_LINES pools its lines come from
  * @property {'weighty'|'lesser'} weight
  * @property {string | null} silent why the card never speaks (its kind or state), or null
- * @property {Array<Array<Record<string, any>>>} tiers its speakers by tier (lawful or not: the plan filters)
+ * @property {Array<Array<Record<string, unknown>>>} tiers its speakers by tier (lawful or not: the plan filters)
  * @property {string | null} house the house a keeper's line speaks for (an institution's, a person's own)
  * @property {string | null} power the power a member's line speaks for (a power card's own)
  * @property {Set<string>} exclude people who may never voice this card (a grievance's own officers: ruling 3)
  * @property {{ crisisNoun?: string, good?: string, seat?: string }} fill the slots' values the card can give
  * @property {ReadonlyArray<string>} wrongedFit the house families ruling 3 prefers for a grievance
- * @property {Record<string, any> | null} npc a person card's own person
+ * @property {Record<string, unknown> | null} npc a person card's own person
  * @property {string | null} keeperTier0 the keepers of a rite are the first tier (the line's "keeper of the rites")
  * @property {string | null} catalogId the card's house's catalogue id (an institution's own; a person's house's): what
  *   answers a line's card-level words (`cardWords.js`)
@@ -172,13 +172,13 @@ export function isLawfulSpeaker(npc) {
 
 /**
  * Every card, in tab order. `customTraditions`: the DM's authored traditions the Traditions tab merges in (its store).
- * @param {Record<string, any> | null | undefined} settlement
+ * @param {Record<string, unknown> | null | undefined} settlement
  * @param {{ customTraditions?: unknown }} [options]
- * @returns {VoiceCard[]}
+ * @returns {VoiceCard[] & { context: VoiceContext }}
  */
 export function cardsOf(settlement, options = {}) {
   const s = rec(settlement);
-  const npcs = /** @type {Record<string, any>[]} */ ((Array.isArray(s.npcs) ? s.npcs : []).filter((n) => n && typeof n === 'object'));
+  const npcs = /** @type {Record<string, unknown>[]} */ ((Array.isArray(s.npcs) ? s.npcs : []).filter((n) => n && typeof n === 'object'));
   const byId = new Map(npcs.map((n) => [str(n.id), n]));
   const crises = composeCrisisPage(s);
   const crisisNoun = crises.length ? voiceCrisisNounOf(crises[0].type) || '' : '';
@@ -187,7 +187,7 @@ export function cardsOf(settlement, options = {}) {
   // roster stamped inactive (`institutions/institutionRoster.js`): it has no card, and lends no speaker by its house (its
   // people's own cards fall silent `house-ruined`, no liar speaks for it (`voicePlan.js :: liarOf`), and no tradition keeps it
   // (`traditions/traditionDescription.js` names the live houses alone)
-  const institutions = /** @type {Record<string, any>[]} */ (liveInstitutions(s).filter((i) => i && typeof i === 'object'));
+  const institutions = /** @type {Record<string, unknown>[]} */ (liveInstitutions(s).filter((i) => i && typeof i === 'object'));
   const instByName = new Map(institutions.map((i) => [str(i.name), i]));
   const faces = facesByHouse(npcs);
   const peopleOf = (/** @type {string} */ house) => npcs.filter((n) => cardHouseOf(n) === house);
@@ -210,7 +210,7 @@ export function cardsOf(settlement, options = {}) {
   // V-4 D-2 (18:16 UTC, replacing (D)'s "on any card"): an occupier's member speaks only of what is THEIR OWN: the card of a
   // house they keep (its keeper, works-there and watch-officer mouths: `voicePlan.js :: speakerAdmits`) and their own person
   // card; every other card excludes them
-  const ownOccupiers = (/** @type {Record<string, any>} */ c) => new Set(
+  const ownOccupiers = (/** @type {Partial<VoiceCard>} */ c) => new Set(
     c.kind === 'institution' && c.house ? npcs.filter((n) => occupierPeople.has(str(n.id)) && cardHouseOf(n) === c.house).map((n) => str(n.id))
       : c.kind === 'person' && c.npc && occupierPeople.has(str(c.npc.id)) ? [str(c.npc.id)] : []);
   /** @param {Partial<VoiceCard> & { kind: VoiceCard['kind'], id: string, tab: string }} c */
@@ -243,13 +243,13 @@ export function cardsOf(settlement, options = {}) {
     const cause = new Set([...instigators, ...npcs.filter((n) => [...causePowers].some((p) => holdsMembership(n, p))).map((n) => str(n.id))]);
     push({
       kind: 'crisis', id: crisisCardId(c), tab: 'crisis', label: c.label, state: group || '', pools: group ? [`crisis.${group}`] : [],
-      weight: 'weighty', silent: group ? null : 'no-pool', tiers: [/** @type {Record<string, any>[]} */ (cast), npcs],
+      weight: 'weighty', silent: group ? null : 'no-pool', tiers: [/** @type {Record<string, unknown>[]} */ (cast), npcs],
       fill: { crisisNoun: voiceCrisisNounOf(c.type) || '' }, exclude: cause,
     });
   }
 
   // ── THE INSTITUTIONS ──
-  /** The condition of a house: its pools and slot values, or why it is silent. @param {Record<string, any>} inst */
+  /** The condition of a house: its pools and slot values, or why it is silent. @param {Record<string, unknown>} inst */
   const conditionOf = (inst) => {
     const family = houseFamilyOf(inst);
     if (!family || SILENT_FAMILIES.includes(family)) return { family, silent: `family-${family}`, pools: [], state: '', fill: {}, marked: false };
@@ -276,7 +276,7 @@ export function cardsOf(settlement, options = {}) {
   }
 
   // ── THE POWERS (the roster row: FactionRow) ──
-  const legit = /** @type {Record<string, any>} */ (rec(rec(s.powerStructure).publicLegitimacy));
+  const legit = /** @type {Record<string, unknown>} */ (rec(rec(s.powerStructure).publicLegitimacy));
   const capture = str(rec(s.powerStructure).criminalCaptureState);
   for (const r of strata.roster) {
     const name = str(r.name);
@@ -354,15 +354,17 @@ export function cardsOf(settlement, options = {}) {
     push({
       kind: 'tradition', id: traditionCardId(r, lit), tab: 'traditions', label: str(r.name), state: act,
       pools, silent: pools.length ? null : 'no-pool', weight: WEIGHTY.tradition({ element }) ? 'weighty' : 'lesser',
-      tiers: [/** @type {Record<string, any>[]} */ (keepers), npcs], fill: { crisisNoun }, keeperTier0: 'keeper',
+      tiers: [/** @type {Record<string, unknown>[]} */ (keepers), npcs], fill: { crisisNoun }, keeperTier0: 'keeper',
     });
   });
 
   // ── THE TENSIONS (the History card: TensionRow) ──
-  const tensions = Array.isArray(rec(s.history).currentTensions) ? rec(s.history).currentTensions : [];
+  const current = rec(s.history).currentTensions;
+  const tensions = /** @type {unknown[]} */ (Array.isArray(current) ? current : []);
   const rosterNames = new Set(strata.roster.map((r) => str(r.name)));
-  for (const t of tensions) {
-    const type = str(rec(t).type);
+  for (const tension of tensions) {
+    const t = rec(tension);
+    const type = str(t.type);
     if (!type) continue;
     const group = Object.hasOwn(TENSION_GROUP, type) ? TENSION_GROUP[type] : null;
     const severity = (Array.isArray(t.severity) ? t.severity : [t.severity]).map(str);
@@ -384,7 +386,7 @@ export function cardsOf(settlement, options = {}) {
   return attachContext(cards, { seatName, seatMembers, instByName, occupierPeople });
 }
 
-/** @typedef {{ seatName: string, seatMembers: Set<string>, instByName: Map<string, Record<string, any>>, occupierPeople: Set<string> }} VoiceContext */
+/** @typedef {{ seatName: string, seatMembers: Set<string>, instByName: Map<string, Record<string, unknown>>, occupierPeople: Set<string> }} VoiceContext */
 /**
  * The page-level facts a line's speaker rule reads, carried on the list (not on each card).
  * @param {VoiceCard[]} cards @param {VoiceContext} ctx

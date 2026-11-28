@@ -74,6 +74,24 @@ export const DEFAULT_TEMPER = 'transactional';
 export const OWNER_AUDIENCE = 'owner';
 
 /** @typedef {import('./cardsOf.js').VoiceCard} VoiceCard */
+/** @typedef {import('./cardsOf.js').VoiceContext} VoiceContext */
+/** @typedef {import('../facts/factVocabulary.js').FactsLike} FactsLike */
+/**
+ * One version of a line, as the generator writes it (`scripts/gen-voices-lines.mjs`; the data files `data/voices/`).
+ * @typedef {object} VoiceVersion
+ * @property {string} text @property {unknown} [ineligible] why the version is answered nowhere, where it is
+ * @property {ReadonlyArray<string>} [needs] @property {ReadonlyArray<string>} [excludes] @property {ReadonlyArray<string>} [crisis]
+ * @property {ReadonlyArray<string>} [card] @property {ReadonlyArray<string>} [cardNot] @property {ReadonlyArray<string>} [power]
+ */
+/**
+ * One line of a pool, its four versions by temper.
+ * @typedef {object} VoiceLine
+ * @property {string} id @property {ReadonlyArray<string>} [speaker] its mouths (a said line's; `speakerAdmits`)
+ * @property {Readonly<Record<string, VoiceVersion>>} versions @property {unknown} [ineligible]
+ * @property {ReadonlyArray<string>} [needs] @property {ReadonlyArray<string>} [excludes] @property {ReadonlyArray<string>} [crisis]
+ * @property {ReadonlyArray<string>} [card] @property {ReadonlyArray<string>} [cardNot]
+ * @property {string} [inTruth] a liar line's DM note (ruling 11: the owner's page alone)
+ */
 /**
  * @typedef {object} Quote
  * @property {string} kind @property {string} id @property {string} tab
@@ -101,7 +119,7 @@ const str = (v) => (typeof v === 'string' ? v.trim() : '');
 /**
  * THE TOWN'S KEY (ruling 1): the record's id, else its seed, else its name. ONE local function; point 124's
  * `pickKeyOf` takes its place at the join.
- * @param {Record<string, any>} settlement @returns {string}
+ * @param {Record<string, unknown>} settlement @returns {string}
  */
 export function pickKeyOf(settlement) {
   return str(settlement?.id) || str(settlement?._seed) || str(settlement?.name);
@@ -110,20 +128,21 @@ export function pickKeyOf(settlement) {
 /** @param {string} key @param {string} what @returns {number} a draw in [0, 1) on the key */
 const drawOf = (key, what) => mix32(fnv1a32(`${key}::${what}`)) / 4294967296;
 
-/** @param {Record<string, any>} npc @returns {string} the person's temper (the stored disposition) */
+/** @param {Record<string, unknown>} npc @returns {string} the person's temper (the stored disposition) */
 export function temperOf(npc) {
-  const d = str(npc?.presentation?.disposition);
+  const presentation = npc?.presentation;
+  const d = str(presentation && typeof presentation === 'object' ? /** @type {{ disposition?: unknown }} */ (presentation).disposition : '');
   return TEMPERS.includes(d) ? d : DEFAULT_TEMPER;
 }
 
-/** @param {Record<string, any>} npc @returns {{ id: string, name: string, role: string, temper: string }} */
+/** @param {Record<string, unknown>} npc @returns {{ id: string, name: string, role: string, temper: string }} */
 const speakerOf = (npc) => ({ id: str(npc.id), name: str(npc.name), role: str(npc.title) || str(npc.role), temper: temperOf(npc) });
 
 /**
  * Whether a line's speaker rule takes this person on this card (the writer's `speaker` column; an unknown mouth takes no
  * one: fail-closed, and the leaf's test holds that every mouth of the data is known here).
- * @param {ReadonlyArray<string>} tokens @param {Record<string, any>} npc @param {VoiceCard} card
- * @param {{ seatName: string, seatMembers: Set<string>, instByName: Map<string, Record<string, any>>, occupierPeople?: Set<string> }} ctx
+ * @param {ReadonlyArray<string>} tokens @param {Record<string, unknown>} npc @param {VoiceCard} card
+ * @param {{ seatName: string, seatMembers: Set<string>, instByName: Map<string, Record<string, unknown>>, occupierPeople?: Set<string> }} ctx
  * @param {boolean} tier0 the person is of the card's own first tier
  * @returns {boolean}
  */
@@ -185,7 +204,7 @@ const MEMO = new WeakMap();
 
 /**
  * THE PLAN for one record and audience (memoised on the record's identity; a custom-traditions list joins the key).
- * @param {Record<string, any> | null | undefined} settlement
+ * @param {Record<string, unknown> | null | undefined} settlement
  * @param {{ audience?: string, customTraditions?: unknown }} [options]
  * @returns {VoicePlan}
  */
@@ -216,7 +235,7 @@ export function quoteFor(plan, kind, id) {
  * entry a card, `<kind>:<id>` → its text and signature. A liar's line is never in it, and so neither is an `inTruth`:
  * print cannot keep the DM's mark from the table (ruling 11). ONE PLAN ON EVERY SURFACE (V-4 (F)): the caller hands it the
  * same custom traditions the screen's plan reads (the store's `customContent.traditions`), so a card prints what it shows.
- * @param {Record<string, any> | null | undefined} settlement @param {{ customTraditions?: unknown }} [options]
+ * @param {Record<string, unknown> | null | undefined} settlement @param {{ customTraditions?: unknown }} [options]
  * @returns {Record<string, { text: string, name: string, role: string }>}
  */
 export function printedQuotesOf(settlement, options = {}) {
@@ -231,19 +250,19 @@ export function printedQuotesOf(settlement, options = {}) {
 /**
  * A liar line's card words, the LINE's own and its version's together (V-4 (H): an office line that names one office's work,
  * the tolls, the permits, the tax lists, the alms, declares that office's houses on the line, for every temper alike).
- * @param {Record<string, any>} l @param {string} temper
+ * @param {VoiceLine} l @param {string} temper
  */
 const liarCardOf = (l, temper) => {
-  const v = l.versions[temper] || {};
+  /** @type {Partial<VoiceVersion>} */ const v = l.versions[temper] || {};
   return { card: [...(l.card || []), ...(v.card || [])], cardNot: [...(l.cardNot || []), ...(v.cardNot || [])], power: v.power || [] };
 };
 
 /**
  * The liar: the one lawful person with a criminal tie, by rank on the town's key; their line by the tie's way and their
  * house's family, and by the criminal house's kind, by rank. Null where the town holds none, or no line fits.
- * @param {Record<string, any>} settlement @param {Record<string, any>[]} npcs @param {string} identity the town's key (`pickKeyOf`)
- * @param {Map<string, Record<string, any>>} instByName
- * @returns {{ npc: Record<string, any>, house: string, line: Record<string, any>, text: string } | null}
+ * @param {Record<string, unknown>} settlement @param {Record<string, unknown>[]} npcs @param {string} identity the town's key (`pickKeyOf`)
+ * @param {Map<string, Record<string, unknown>>} instByName
+ * @returns {{ npc: Record<string, unknown>, house: string, line: VoiceLine, text: string } | null}
  */
 export function liarOf(settlement, npcs, identity, instByName) {
   // V-7 (10): the holder's house stands (the ruin filter: `instByName` holds the live houses alone); a ruined house tells no lie
@@ -267,7 +286,7 @@ export function liarOf(settlement, npcs, identity, instByName) {
   const catalogId = str(instByName.get(house)?.catalogId) || null;
   for (const group of [way, kind]) {
     // as every line: a line or a version marked ineligible is never spoken, and a card word must hold for the house
-    const lines = /** @type {Record<string, any>[]} */ (group ? LIAR_LINES[/** @type {keyof typeof LIAR_LINES} */ (group)] || [] : [])
+    const lines = /** @type {VoiceLine[]} */ (group ? LIAR_LINES[/** @type {keyof typeof LIAR_LINES} */ (group)] || [] : [])
       .filter((l) => !l.ineligible && !l.versions[temper].ineligible && cardAdmits(liarCardOf(l, temper), { catalogId, archetype: null }));
     if (!lines.length) continue;
     const domain = lines.map((l) => ({ id: str(l.id), text: str(l.versions[temper].text), line: l,
@@ -280,16 +299,17 @@ export function liarOf(settlement, npcs, identity, instByName) {
 }
 
 /**
- * @param {Record<string, any>} s @param {{ customTraditions?: unknown }} options @returns {VoicePlan}
+ * @param {Record<string, unknown>} s @param {{ customTraditions?: unknown }} options @returns {VoicePlan}
  */
 function composePlan(s, options) {
   const T = VOICES_TUNING;
   // the town's identity (ruling 1: `display/pickKey.js :: pickKeyOf`): every draw of the plan keys on it
   const identity = pickKeyOf(s);
   const cards = cardsOf(s, { customTraditions: options.customTraditions });
-  const ctx = /** @type {any} */ (cards).context;
-  const npcs = /** @type {Record<string, any>[]} */ ((Array.isArray(s.npcs) ? s.npcs : []).filter((n) => n && typeof n === 'object'));
-  const tier = str(s.tier) || str(s.config?.settType);
+  const ctx = cards.context;
+  const npcs = /** @type {Record<string, unknown>[]} */ ((Array.isArray(s.npcs) ? s.npcs : []).filter((n) => n && typeof n === 'object'));
+  const config = s.config;
+  const tier = str(s.tier) || str(config && typeof config === 'object' ? /** @type {{ settType?: unknown }} */ (config).settType : '');
   const size = Object.hasOwn(T.sizeFactor, tier) ? T.sizeFactor[/** @type {keyof typeof T.sizeFactor} */ (tier)] : 1;
   /** @type {Map<string, Quote>} */ const quotes = new Map();
   /** @type {Map<string, string>} */ const outcome = new Map();
@@ -308,9 +328,9 @@ function composePlan(s, options) {
   const liarId = liar && liarCard ? str(liar.npc.id) : '';
   if (liarId) spoken.set(liarId, T.personCap);
 
-  /** @param {VoiceCard} card @param {Set<string>} tempers @returns {{ npc: Record<string, any>, tier0: boolean } | null} */
+  /** @param {VoiceCard} card @param {Set<string>} tempers @returns {{ npc: Record<string, unknown>, tier0: boolean } | null} */
   const chooseSpeaker = (card, tempers) => {
-    /** @type {Array<{ npc: Record<string, any>, tier: number, rank: number }>} */ const pool = [];
+    /** @type {Array<{ npc: Record<string, unknown>, tier: number, rank: number }>} */ const pool = [];
     const seen = new Set();
     card.tiers.forEach((people, t) => {
       const ranked = rankRendezvous(people.filter((n) => isLawfulSpeaker(n)), `${identity}::voices.who::${card.kind}:${card.id}`, (n) => str(n.id));
@@ -331,13 +351,13 @@ function composePlan(s, options) {
   /**
    * The lines this person could say on this card: their mouth, their temper's version, its card words, its slots (the
    * record's needs and excludes are the draw's, below and in `couldSay`).
-   * @param {VoiceCard} card @param {Record<string, any>} npc @param {boolean} tier0
+   * @param {VoiceCard} card @param {Record<string, unknown>} npc @param {boolean} tier0
    */
   const domainOf = (card, npc, tier0) => {
     const temper = temperOf(npc);
-    const lines = /** @type {Record<string, any>[]} */ (card.pools.flatMap((p) => /** @type {Record<string, any>} */ (SAID_LINES)[p] || []));
+    const lines = /** @type {VoiceLine[]} */ (card.pools.flatMap((p) => /** @type {Record<string, unknown>} */ (SAID_LINES)[p] || []));
     return lines.flatMap((l) => {
-      if (!speakerAdmits(l.speaker, npc, card, ctx, tier0)) return [];
+      if (!speakerAdmits(l.speaker || [], npc, card, ctx, tier0)) return [];
       const v = l.versions[temper];
       // a version answered nowhere is out; a card-level word must hold for this card (ruling G1-1 (2)); a speaker never
       // speaks out of temper: another LINE is taken
@@ -347,21 +367,23 @@ function composePlan(s, options) {
       return [{ id: str(l.id), text, needs: v.needs || [], excludes: v.excludes || [], crisis: v.crisis || [] }];
     });
   };
-  /** @type {Record<string, any> | undefined} */ let factsNow;
+  /** @type {FactsLike | undefined} */ let factsNow;
   /**
    * THE CHAIR'S RULING V-6 (19:59 UTC): whether the card holds at least one line this person could say, the record's needs,
    * excludes and crisis kinds asked through the one door as the draw asks them, THE LINES TAKEN EARLIER ON THE PAGE ASIDE
    * (so the page's order still moves no speaker by its lines: ruling 6 as amended).
-   * @param {VoiceCard} card @param {Record<string, any>} npc @param {boolean} tier0
+   * @param {VoiceCard} card @param {Record<string, unknown>} npc @param {boolean} tier0
    */
   const couldSay = (card, npc, tier0) => {
     const domain = domainOf(card, npc, tier0);
     if (!domain.length) return false;
-    if (factsNow === undefined) factsNow = /** @type {Record<string, any>} */ (facts());
-    return domain.some((d) => declarationAdmits(declarationOf(d), /** @type {any} */ (factsNow)).admitted);
+    // the door's own reading of the facts object (`drawDeclared.js` casts it so): factsOf's record is the FactsLike it asks
+    if (factsNow === undefined) factsNow = /** @type {FactsLike} */ (/** @type {unknown} */ (facts()));
+    const now = factsNow;
+    return domain.some((d) => declarationAdmits(declarationOf(d), now).admitted);
   };
 
-  /** @param {VoiceCard} card @param {Record<string, any>} npc @param {boolean} tier0 @returns {Quote | null} */
+  /** @param {VoiceCard} card @param {Record<string, unknown>} npc @param {boolean} tier0 @returns {Quote | null} */
   const chooseLine = (card, npc, tier0) => {
     const domain = domainOf(card, npc, tier0);
     if (!domain.length) return null;

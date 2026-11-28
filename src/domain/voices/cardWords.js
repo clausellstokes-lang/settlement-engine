@@ -123,18 +123,18 @@ export const CARD_NOT_WORDS = Object.freeze({
  * THE POWER-KIND WORDS (writer A; the chair's ruling G1-9): a power card answers from its KIND, the canonical archetype the
  * card reads through `domain/factionArchetypes.js :: factionArchetype` (the stored category first, the name after;
  * `cardsOf.js` puts it on the card as `archetype`). Point 124's K3 will make that reader's NAME fallback read `kindNameOf`;
- * these words read whatever `factionArchetype` returns. `any`: the kinds that hold it; `not`: the kinds that refuse it.
+ * these words read whatever `factionArchetype` returns. `kinds`: the kinds that hold it (one of them); `not`: the kinds that refuse it.
  * `body`: the word holds only for a power that is a BODY by the record (the chair's V-4 (J): the card's `body`, read from the
  * page's own fact; a power the page calls "no one body" does not answer it, whatever its archetype).
- * @type {Readonly<Record<string, Readonly<{ any?: ReadonlyArray<string>, not?: ReadonlyArray<string>, body?: boolean }>>>}
+ * @type {Readonly<Record<string, Readonly<{ kinds?: ReadonlyArray<string>, not?: ReadonlyArray<string>, body?: boolean }>>>}
  */
 export const POWER_WORDS = Object.freeze({
   // members, dues and meetings: never military, occupation, criminal, noble, outsider or other; and a body by the record
-  'a body with members and meetings': Object.freeze({ any: Object.freeze(['government', 'civic', 'merchant', 'craft', 'labor', 'religious', 'arcane']), body: true }),
+  'a body with members and meetings': Object.freeze({ kinds: Object.freeze(['government', 'civic', 'merchant', 'craft', 'labor', 'religious', 'arcane']), body: true }),
   // an occupier is not shut out of the decisions it makes
   'not an occupier': Object.freeze({ not: Object.freeze(['occupation']) }),
   // old-fashioned ways only where the power's nature is so: elders, an old faith, a noble house
-  'an old order': Object.freeze({ any: Object.freeze(['noble', 'religious', 'civic']) }),
+  'an old order': Object.freeze({ kinds: Object.freeze(['noble', 'religious', 'civic']) }),
 });
 
 /**
@@ -162,7 +162,7 @@ export function powerWordHolds(word, archetype, body = true) {
   if (!archetype || !Object.hasOwn(POWER_WORDS, word)) return false;
   const w = POWER_WORDS[word];
   if (w.body && body === false) return false;
-  if (w.any && !w.any.includes(archetype)) return false;
+  if (w.kinds && !w.kinds.includes(archetype)) return false;
   if (w.not && w.not.includes(archetype)) return false;
   return true;
 }
