@@ -108,3 +108,20 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   the DM's words rewritten 0; rename back byte for byte 900 of 900; K2-7's mutant reds its case. ITS ANSWER TO THE CHAIR's QUESTION
   IS A FIND: the lighting census no longer sees a deleted case of the security file (parked for its loops). RULED K1b-7 (unroll the
   loops; the census by its door), on the join with K1b-6 and K2-9. THE JOIN's FINAL TIP IS AFTER ALL THREE.
+
+## W2 (22:46 UTC on 2026-11-28): **THE OWNER's WORD ON PUSHES: "Yes"**; W-1 IS ANSWERED; THE RECORD PUSHED
+- HIS WORDS, VERBATIM, in this session: "Yes:" followed by the chair's own question quoted back whole ("Pushes. May this session push
+  the chair's record to lane/chair-2026-11-08, transport branches under lane/*, and the line lane/join-2026-11-14 (only as a
+  fast-forward, after a landing's gates are ruled)? …").
+- THE CHAIR's READING, TOLD TO HIM THE SAME MINUTE: (1) this session pushes the record to `lane/chair-2026-11-08` at every entry from
+  now on; transport branches under `lane/*` (the shards' among them); the line only as a fast-forward after a landing's gates are
+  ruled, the hook let run, AND ANNOUNCED TO HIM AT THAT HOUR FIRST. (2) IT IS NOT READ AS A GRANT OF: the merge of pull request #75,
+  the deploy, a migration or SQL, a credential, a permission setting, the signings; nor of a pull request (none is opened). (3) IT
+  DOES NOT ANSWER READER 124's refused commit (a permission setting in that session): still open with him.
+- RULED SINCE W1 (each in its lane's rulings file): K1b-5 accepted (42b662dd2); K1b-6 accepted (8bc227d65); K1b-7 (the two parked
+  files back in the lighting census's sight); K2-9 (the shield's placeholder, a source cure on the join); K2-10 (two renames
+  committed together, 124b, measure first); K3-2 (1)'s case corrected; S-E-4-b (all five player-view sites, S-A-4 amended); V-7
+  (2)/(4) corrected (two shrink-only registers: the cure is code); the liar's criminal-house kind on the catalogue id; V-7 (13)'s
+  two re-wordings taken. READER 124's messages are filed under `twelfth/received/`.
+- THE JOIN OF POINT 124 IS AT 8bc227d65 AND STILL OWES K2-9 AND K1b-7; the shards (LAND124) and the reader's last word take the tip
+  after them.
