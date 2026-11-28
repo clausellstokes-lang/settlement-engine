@@ -50,8 +50,8 @@ const ALLOWED = Object.freeze({
   'DS-GEN-9::event type: exile_return#1 place debt a': '"…what it owes them or what they owe it": a grievance between the town and its returned exiles, no money owed to a creditor',
   'DS-POW-2::recentConflict present#2 place debt a': '"The side that lost … still owes the {seat} its…": a faction\'s obligation to the seat, not the place\'s debt',
   'DS-POW-6::GM ADVISORY: officials with criminal arrangements#1 place debt a': '"each owes it something different": officials\' obligations to a faction (persons), not the place\'s debt',
-  'DS-WAR-2::economic · honored#2 place debt a': '"What the town owes {counterpart} it pays": a treaty obligation keyed on the treaty term, a debt `place debt`\'s readers do not read (S-D-MONEY §1); the chair\'s to rule',
-  'DS-WAR-5::a stream: true treaty term (the installment shape)#2 place debt a': '"sends what it owes on schedule … the bill for the war": a treaty installment keyed on the term, a debt `place debt`\'s readers do not read (S-D-MONEY §1); the chair\'s to rule',
+  'DS-WAR-2::economic · honored#2 place debt a': 'keyed on a STATE IN FORCE: an economic treaty term on the record, honored (`warFaithStateProse.js :: treatyTermPoolKey`, `economic · honored`), which makes the debt true; it does not join `place debt` (RULING of 16:35 UTC: the atom stays the stress or the tension)',
+  'DS-WAR-5::a stream: true treaty term (the installment shape)#2 place debt a': 'keyed on a STATE IN FORCE: a true treaty term of the installment shape on the record (the war\'s bill, still being paid), which makes the debt true; it does not join `place debt` (RULING of 16:35 UTC)',
 });
 
 /**
