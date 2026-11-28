@@ -22,6 +22,11 @@ import { generalDeskLines } from '../../src/components/new/generalDeskRead.js';
 import { economyDeskRead } from '../../src/components/new/economyDeskRead.js';
 import { DOSSIER_STATE_PROSE_POWER } from '../../src/data/dossierStateProse/power.generated.js';
 import { safetyLineSaidOnce } from '../../src/domain/display/guardLineUnderTheLaw.js';
+import { owesDebtShown, nothingLaidByShown } from '../../src/domain/display/solvencyShown.js';
+import { economicSurvivalBandOf } from '../../src/domain/display/defenseScoreBands.js';
+import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
+import { collectPlotHooks } from '../../src/domain/dossier/plotHooks.js';
+import { DOSSIER_STATE_PROSE_ECONOMY } from '../../src/data/dossierStateProse/economy.generated.js';
 import { variantByVid } from '../helpers/drawnProse.js';
 import { birth as soakBirth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 import { readFileSync, readdirSync } from 'node:fs'; // SURVEY S-B: the pin's scan
@@ -32,7 +37,6 @@ import { variantFactDeclaration } from '../../src/domain/display/stateProse/stat
 import { FACT_DIMENSIONS, atomHolds, parseAtom } from '../../src/domain/facts/factVocabulary.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { factsAnswered } from '../../src/domain/facts/factsAnswered.js';
-import { owesDebtShown, nothingLaidByShown } from '../../src/domain/display/solvencyShown.js';
 import { withPresumptionLedger } from '../../src/domain/facts/presumptionLedger.js'; // SURVEY S-B2: the slots' vids, read from the ledger
 import { defenseDeskRead } from '../../src/components/new/defenseDeskRead.js';
 
@@ -159,6 +163,12 @@ describe('G72 (6): no feeds-itself line beside an arriving "Preserved provisions
 // or OWES NO ONE (DS-ECO-1 C3 v2; the Outlook's L1, L2, L4, L5) stands down on the debt alone (beside the Weak grade alone it
 // is ruled no fault). The forbidden words are computed from the pools (never a literal anchor). The named places are the
 // measure's own (rmeasure/R-REPORT.md, R5): each printed the savings or pays-its-way line beside the other side at 42883b5c4.
+/** @param {any} s the record with every hook of its outside_debt events taken off */
+const withoutDebtHooks = (s) => {
+  const t = structuredClone(s);
+  for (const e of t.history?.historicalEvents || []) if (e?.templateType === 'outside_debt') e.plotHooks = [];
+  return t;
+};
 describe('RULING-R B2: no savings or pays-its-way line beside a present place debt or nothing laid by', () => {
   /** @param {string} blockId @param {string} poolKey @param {number} vid @param {any} s */
   const words = (blockId, poolKey, vid, s) => variantByVid({ leaf: 'economy', blockId, poolKey, vid, slots: { settlement: String(s.name) } }).split('. ')[0];
@@ -167,9 +177,17 @@ describe('RULING-R B2: no savings or pays-its-way line beside a present place de
   const NAMED = /** @type {Array<[string, string, Array<[string, string, number]>]>} */ ([
     // [seed, the other side the record holds, the lines it printed beside it]
     ['dp-thorp-3', 'Economic Survival Weak', [['DS-ECO-8', 'COMFORTABLE', 1]]],
-    ['dp-thorp-42', 'the timeline\'s outside_debt event; Economic Survival Weak', [['DS-ECO-8', 'COMFORTABLE', 2], ['DS-ECO-1', 'COMBINATION C3: the middle rungs', 2]]],
+    // RE-POINTED by RULING 122-B-5: its timeline's outside_debt event is the town's past, not a debt in force, so only its
+    // Weak Economic Survival row stands the savings line down; its pays-its-way line may print again
+    ['dp-thorp-42', 'Economic Survival Weak (a past Debt Crisis is not owing)', [['DS-ECO-8', 'COMFORTABLE', 2]]],
     ['dp-thorp-99', 'the outside_debt tension', [['DS-ECO-1', 'COMBINATION C3: the middle rungs', 2]]],
     ['dp-village-141', 'the outside_debt tension', [['DS-ECO-8', 'COMFORTABLE', 1]]],
+    // RULING 122-B-2 (F6, UNIT 2 (c)): the MODERATE row and the CRITICAL band, each held by a town its removal moves (the
+    // measure at this tip: without the MODERATE row these print v3, "pays its own way and has a little in hand"; with
+    // CRITICAL not counted as nothing laid by, dp-thorp-107 prints COMFORTABLE v2, "put things by")
+    ['dp-hamlet-14', 'Economic Survival Weak (the MODERATE row)', [['DS-ECO-8', 'MODERATE', 3]]],
+    ['dp-village-45', 'a place debt in force (the MODERATE row)', [['DS-ECO-8', 'MODERATE', 3]]],
+    ['dp-thorp-107', 'Economic Survival Critical', [['DS-ECO-8', 'COMFORTABLE', 1], ['DS-ECO-8', 'COMFORTABLE', 2]]],
   ]);
   for (const [seed, side, lines] of NAMED) {
     test(`C ${seed} (${side}): the savings and pays-its-way lines stand down, and the rung still speaks`, () => {
@@ -179,11 +197,29 @@ describe('RULING-R B2: no savings or pays-its-way line beside a present place de
       expect(economyDeskRead(s).prosperityRung).toBeTruthy(); // another line of the rung prints in its place
     }, 120000);
   }
-  test('C dp-thorp-42 (the outside_debt event alone): the Outlook says no "pays its way"', () => {
+  test('C dp-thorp-107: its Economic Survival row reads Critical, and that is "nothing laid by"', () => {
+    const s = c('dp-thorp-107');
+    expect([economicSurvivalBandOf(s), owesDebtShown(s), nothingLaidByShown(s)]).toEqual(['CRITICAL', false, true]);
+  }, 120000);
+  // RE-POINTED by RULING 122-B-5 (the chair, 2026-11-28, overturning 122-B-1 (i) in that part): THE PLACE OWES WHERE THE
+  // RECORD HOLDS THE DEBT IN FORCE, the indebted stress or the outside_debt tension; a past event never makes a present
+  // debt, whether or not its hook prints. dp-thorp-42's Debt Crisis (its hook printed) leaves the Outlook as it reads with
+  // the event's hooks taken off.
+  test('C dp-thorp-42 (the outside_debt event alone): not owing; the Outlook reads as with the event\'s hooks off', () => {
     const s = c('dp-thorp-42');
     expect((s.history.historicalEvents || []).map((/** @type {any} */ e) => e.templateType)).toContain('outside_debt');
+    expect(owesDebtShown(s)).toBe(false);
     expect(String(deriveViability(s).summary)).toMatch(/^VIABLE/);
-    expect(/pays its (own )?way|owes no one|what it spends it earns/.test(String(deriveViability(s).summary))).toBe(false);
+    expect(String(deriveViability(s).summary)).toBe(String(deriveViability(withoutDebtHooks(s)).summary));
+  }, 120000);
+  test('C dp-thorp-105 (a Debt Crisis 64 years back whose hook prints): not owing; its solvent header line prints again', () => {
+    const s = c('dp-thorp-105');
+    const ev = (s.history.historicalEvents || []).filter((/** @type {any} */ e) => e.templateType === 'outside_debt');
+    expect(ev.map((/** @type {any} */ e) => e.yearsAgo)).toContain(64);
+    expect(collectPlotHooks(s).some((h) => h.category === 'history' && (h.parties || []).some((p) => p.kind === 'history' && ev.some((e) => e.name === String(/** @type {any} */ (p).eventId)))), 'the premise: its hook prints').toBe(true);
+    expect(owesDebtShown(s)).toBe(false);
+    const header = economyDeskRead(s).prosperityHeader;
+    expect([header?.provenance?.poolKey, typeof header?.sentence === 'string' && header.sentence.length > 0]).toEqual(['COMBINATION C3: the middle rungs', true]);
   }, 120000);
   // RULING 122-B-1 (i), the chair, 2026-11-27: the timeline's outside_debt event is the place owing only where its page says
   // the creditor is collecting NOW, its hook printed on the Plot Hooks tab (`collectPlotHooks`). An old Debt Crisis whose
@@ -208,8 +244,9 @@ describe('RULING-R B2: no savings or pays-its-way line beside a present place de
 // (the page says the place owes a debt now: `solvencyShown.js :: owesDebtShown`, called, never re-spelled) and `nothing laid by`
 // (the Economic Survival row Weak or Critical: `nothingLaidByShown`, moved to its fact home). The savings and pays-its-way lines
 // DECLARE them on the excludes side in their own pools, so the door refuses them; the economy desk's code table is retired.
-// `place debt` is answered at the desks' door (`factsAnswered.js`) ONLY: a `factsOf` getter would close an import cycle through
-// `plotHooks.js` (shrink-only, `tests/architecture/layerBoundaries.test.js`), so plain `factsOf` answers it UNKNOWN (fail-closed).
+// `place debt` is answered at the desks' door (`factsAnswered.js`) ONLY, so plain `factsOf` answers it UNKNOWN (fail-closed). S-B put
+// it there to avoid an import cycle through `plotHooks.js`; since RULING 122-B-5 the reader no longer reaches it (moving the atom
+// onto plain `factsOf` is the chair's to rule).
 describe('SURVEY S-B: `place debt` and `nothing laid by`, two atoms with one reader each, declared by the lines that say otherwise', () => {
   const ECO = /** @type {any} */ (DOSSIER_STATE_PROSE_ECONOMY_SB);
   /** @param {string} b @param {string} k @param {number} vid */
@@ -290,7 +327,9 @@ describe('SURVEY S-B2: the solvency slots beside a place debt, and beside nothin
   const SOLVENT = new Set(['COMBINATION C3: the middle rungs#1', 'COMBINATION C3: the middle rungs#2', 'MODERATE#1', 'MODERATE#3', 'COMFORTABLE#1', 'COMFORTABLE#2',
     ...[1, 3, 4, 8, 9, 10, 11, 12].map((v) => `Economic Survival: STRONG#${v}`)]);
   test('a place that owes prints no solvency claim in any of the four slots, and none of them is empty', () => {
-    const OWE = ['C:dp-thorp-0', 'C:dp-thorp-8', 'C:dp-thorp-29', 'C:dp-town-48', 'C:dp-town-83', 'C:dp-town-133', 'V:dp-village-6', 'V:dp-city-2'];
+    // RE-POINTED by RULING 122-B-5 at the merge of points 122 and 123: dp-thorp-8 and dp-town-48 owed by the Debt Crisis hook
+    // alone, which is no debt in force; they leave the list (the line's 122-B-4 block pins that they owe for no one).
+    const OWE = ['C:dp-thorp-0', 'C:dp-thorp-29', 'C:dp-town-83', 'C:dp-town-133', 'V:dp-village-6', 'V:dp-city-2'];
     const got = OWE.map((key) => { const s = born(key); const r = slots(s); return [key, owesDebtShown(s), Object.values(r).filter((v) => SOLVENT.has(v) || v === 'EMPTY')]; });
     expect(got).toEqual(OWE.map((key) => [key, true, []]));
   }, 240000);
@@ -324,4 +363,88 @@ describe('SURVEY S-B-3: the nothing-laid-by tile line names the money, so it can
     const rung = JSON.stringify(economyDeskRead(s).prosperityRung);
     expect([/no money set aside for a bad one/.test(rung), /keeps nothing back/.test(rung)]).toEqual([true, false]);
   }, 120000);
+});
+
+// RULING 122-B-2 (the eleventh chair, 2026-11-28; the independent reader's F2): BESIDE A PLACE DEBT IN FORCE
+// (`owesDebtShown`) NO LINE CLAIMS MONEY IN HAND, A YEARLY SURPLUS, OR FREEDOM FROM DEBT. A yearly surplus is the same claim
+// as "pays its way": on `owes`, DS-ECO-1 C3 refuses v1 AND v2, DS-ECO-8 MODERATE refuses v1 as well as v3. MODERATE v1 beside
+// "nothing laid by" alone is ruled no fault (RULING-R R5's soft pair), and a place with neither fact prints what it printed.
+// The vid a rung prints is read off the pool's own templates (never a literal anchor). RED FIRST at 003fd3b07: C dp-thorp-0
+// printed C3 v1 and MODERATE v1, dp-thorp-29 MODERATE v1, dp-metropolis-138 and dp-town-83 C3 v1, each beside a place debt.
+describe('RULING 122-B-2: no yearly-surplus line beside a place debt in force', () => {
+  const C3 = 'COMBINATION C3: the middle rungs';
+  /** @param {string} blockId @param {string} poolKey @param {any} rung @returns {number|null} the vid the rung prints */
+  const vidOf = (blockId, poolKey, rung) => {
+    if (!rung?.sentence || rung.provenance?.poolKey !== poolKey) return null;
+    const esc = (/** @type {string} */ t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\\\{\w+\\\}/g, '.*?');
+    const hits = (/** @type {any} */ (DOSSIER_STATE_PROSE_ECONOMY)[blockId].pools[poolKey])
+      .filter((/** @type {any} */ v) => new RegExp(`^${esc(String(v.text))}$`).test(rung.sentence));
+    return hits.length === 1 ? hits[0].vid : -1;
+  };
+  /** @param {any} s */
+  const slots = (s) => {
+    const d = economyDeskRead(s);
+    return { header: [d.prosperityHeader?.provenance?.poolKey ?? null, vidOf('DS-ECO-1', C3, d.prosperityHeader)],
+      rung: [d.prosperityRung?.provenance?.poolKey ?? null, vidOf('DS-ECO-8', 'MODERATE', d.prosperityRung)] };
+  };
+  // [seed, the slot's pool at the tip, the slot]: each printed a refused vid beside a place debt at 003fd3b07
+  const OWES = /** @type {Array<[string, 'header'|'rung']>} */ ([
+    ['dp-thorp-0', 'header'], ['dp-thorp-0', 'rung'], ['dp-thorp-29', 'rung'], ['dp-metropolis-138', 'header'], ['dp-town-83', 'header'],
+  ]);
+  test('C dp-thorp-0, dp-thorp-29, dp-metropolis-138, dp-town-83 (a place debt in force): no C3 v1/v2 header, no MODERATE v1/v3 tile', () => {
+    /** @type {Array<[string, string, boolean, boolean]>} */ const got = [];
+    for (const [seed, slot] of OWES) {
+      const s = c(seed);
+      const [pool, vid] = slots(s)[slot];
+      const refused = slot === 'header' ? [1, 2] : [1, 3];
+      // the premise: the place owes, and the slot keys the pool (or stands empty: a refusal may leave no line, UNIT 1's count)
+      got.push([seed, slot, owesDebtShown(s) && [slot === 'header' ? C3 : 'MODERATE', null].includes(pool), refused.includes(Number(vid))]);
+    }
+    expect(got).toEqual(OWES.map(([seed, slot]) => [seed, slot, true, false]));
+  }, 300000);
+  test('the edge: C dp-thorp-19 (nothing laid by alone) still prints MODERATE v1', () => {
+    const s = c('dp-thorp-19');
+    expect([owesDebtShown(s), nothingLaidByShown(s), slots(s).rung]).toEqual([false, true, ['MODERATE', 1]]);
+  }, 120000);
+  test('a place with neither fact: C dp-village-19 prints C3 v1 and MODERATE v1, as it printed', () => {
+    const s = c('dp-village-19');
+    expect([owesDebtShown(s), nothingLaidByShown(s), slots(s)]).toEqual([false, false, { header: [C3, 1], rung: ['MODERATE', 1] }]);
+  }, 120000);
+});
+
+// RULING 122-B-4 (the eleventh chair, 2026-11-28; the survey's independent reader): THE HOOK LEG IS THE OWNER's EYE ONLY.
+// `owesDebtShown` reads a past Debt Crisis as owing where its HOOK prints; a plot hook never travels on a player share, so
+// what is composed FOR A READER (the shared page's stamp, `composePublicProse`; the player view) answers `owes` from the
+// stress and the tension alone, while the owner's own tabs keep all three legs. On a town that owes by the hook alone the
+// stamp is byte-equal with the Debt Crisis hook on the record and taken off (the plant); the owner's desk still moves.
+// RED FIRST at 3f3e17099: the stamp of both towns moved with the hook.
+describe('RULING 122-B-4: the shared page does not learn the hook', () => {
+  /** @param {any} s the record with every hook of its outside_debt events taken off (the plant) */
+  const unhooked = (s) => {
+    const t = structuredClone(s);
+    for (const e of t.history?.historicalEvents || []) if (e?.templateType === 'outside_debt') e.plotHooks = [];
+    return t;
+  };
+  /** @param {any} s @returns {string} the stamp's economy desk and Outlook verdict sites */
+  const stamped = (s) => {
+    const blocks = /** @type {Record<string, unknown>} */ (composePublicProse(s)?.blocks || {});
+    return JSON.stringify(Object.entries(blocks).filter(([k]) => k.startsWith('economy:') || k === 'viewModel:viability'));
+  };
+  // RE-POINTED by RULING 122-B-5: the hook leg is withdrawn for every audience (a past event is no debt in force), so the
+  // reader takes no audience and dp-thorp-8, whose Debt Crisis hook prints, does not owe for anyone.
+  test('C dp-thorp-8: the debt reader reads no past event, for any caller', () => {
+    const s = c('dp-thorp-8');
+    expect([owesDebtShown(s), owesDebtShown(s, { audience: 'player' }), owesDebtShown(s, { audience: 'dm' })]).toEqual([false, false, false]);
+  }, 120000);
+  for (const seed of ['dp-thorp-8', 'dp-town-48']) {
+    // THE GUARD STAYS (RULING 122-B-5): the stamp is byte-equal with the Debt Crisis hook on and off, now by construction;
+    // RE-POINTED: the owner's desk is byte-equal too, the hook no longer counting for the owner either.
+    test(`C ${seed} (a past Debt Crisis whose hook prints): the stamp and the owner's desk are byte-equal with the hook on and off`, () => {
+      const s = c(seed);
+      const off = unhooked(s);
+      expect(collectPlotHooks(s).length > collectPlotHooks(off).length, 'the premise: the record holds a printing debt hook').toBe(true);
+      expect(stamped(s)).toBe(stamped(off));
+      expect(JSON.stringify(economyDeskRead(s))).toBe(JSON.stringify(economyDeskRead(off)));
+    }, 120000);
+  }
 });

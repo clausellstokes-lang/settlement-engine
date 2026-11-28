@@ -992,8 +992,8 @@ function foodPoundsShown(settlement) {
  * place holding one of the two (the history's origin line "owes more than it owns", 19 places, among them); the rest of
  * what the words matched is not the place owing (a past Debt Crisis, the bank's loans, a quarrel between two powers, one
  * household's dues). ONE READER, here, for the three gates that need it (L1, L2, L4, L5 and the strained line).
- * RULING-R (the eleventh chair, 2026-11-27, R5) reads the timeline's `outside_debt` event ("The Debt Crisis") as the
- * place owing too: its printed description and hooks say the creditor is collecting now (`solvencyShown.js`).
+ * RULING-R (R5) read the timeline's `outside_debt` event ("The Debt Crisis") as the place owing too; RULING 122-B-5 (the
+ * eleventh chair, 2026-11-28) withdrew it: a past event is no debt in force (`solvencyShown.js`).
  * @param {unknown} settlement @returns {boolean}
  */
 function owesDebtShown(settlement) {

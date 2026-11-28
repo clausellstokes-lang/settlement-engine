@@ -238,15 +238,15 @@
  },
  "digests": {
   "corpusMeta": "2fc0bed64cd75bee9bf307933c70806bddd7e3bca56bd43f6b10701001c26cf9",
-  "inventory": "656a4d0007e96e46337a2ccfbef80d0e105da304c9aeaae4b35e118f0c65415e",
-  "manifests": "1c35e32545917ea332d25b450c87237ced1308cc4bbe8bd3fec683da1a5028f5",
+  "inventory": "3a730c0c9a94096587a9981a632a4f66c3383cfcbe6a6360b9838e4a3800c2b7",
+  "manifests": "770b4a6e95b1f9061632b61ebaa48159f5dc9ab7309c277840d1e2a319f1478d",
   "migrationReview": "e534f083e0e955fdb22847606961f18e4bda1cb8092c131f84b753bdd672cf4e",
   "rowTags": "d980efe88e9faed55dad533e43ccf6d4e3ea3dae24aa236375965207828d96f7",
-  "scanStats": "e88cf8069cf27a8f7b766f77c8d5d5a5ebaf3bd2f64c91fe5db2bde685528c15",
-  "sentinel": "94aae3b5a6d47e634fea9d446439d2ee29f18dd8f4a3253f44d2203126d32478"
+  "scanStats": "cc07210403d0a49c75e0bda98584435bc6f33b57c7ca78c8bb0deef824a2bb66",
+  "sentinel": "dbff476c73af066ec414deb39ea4a17429b33fbc319daf1b2a699150a5fa5c7c"
  },
  "frozen": "2026-11-28",
- "frozenAtSha": "2713591551c3b99f90d745bb66d022137f85b41b",
+ "frozenAtSha": "d02650a21b1944156fc0036ac5d4a9a9b91ac3ce",
  "identities": 1551,
  "inventory": {
   "src/components/BuyThisDossier.jsx": {
@@ -1405,7 +1405,7 @@
    "name on factions": 1
   },
   "src/domain/userEdits.js": {
-   "_userEdits on settlement": 4,
+   "_userEdits on settlement": 2,
    "_userEdits on stress": 1
   },
   "src/domain/worldPulse/applyWorldPulse.js": {
@@ -2777,7 +2777,7 @@
   },
   "executionTree": {
    "algorithm": "sha256-canonical-path-type-mode-size-content-v2",
-   "digest": "babcf087669164226ce3ec12344388f9432f968ac60e3d49f4e193d48ed6af3a",
+   "digest": "0b9ffb003d54b37e70c7facfffa27d7de062951450eea2329720dd8298f13d5f",
    "entries": [
     {
      "mode": "100644",
@@ -5862,8 +5862,8 @@
     {
      "mode": "100644",
      "path": "src/components/new/publicProseCompose.js",
-     "sha256": "92532b28387bd09e086821f67a63ffeeed8da8cfbade1f43aada882fee65d3ce",
-     "size": 11770,
+     "sha256": "1fc63809fed39435c9b9068dc70e6a05362cc14987e90c351e8a034d8257ca63",
+     "size": 11829,
      "type": "file"
     },
     {
@@ -6079,8 +6079,8 @@
     {
      "mode": "100644",
      "path": "src/components/new/tabs/ViabilityTab.jsx",
-     "sha256": "8601f29a223f6711ffe07ff88787d5a718ad807539f9f496d4396e8d91d0f0e6",
-     "size": 22809,
+     "sha256": "ffbff9742e091ce86c42dd720d962c933cbd340f3e99fc94ff024a92cbabc6fb",
+     "size": 22868,
      "type": "file"
     },
     {
@@ -6128,8 +6128,8 @@
     {
      "mode": "100644",
      "path": "src/components/new/viabilityDeskRead.js",
-     "sha256": "081ca891b7d3b61d8671109253c596c15616765d8a631e69ffb0d33d1f099318",
-     "size": 3373,
+     "sha256": "c791789022ff88a6a835d11734bf9d74000800aee3c096f298a49a6056a59b27",
+     "size": 3465,
      "type": "file"
     },
     {
@@ -7500,15 +7500,15 @@
     {
      "mode": "100644",
      "path": "src/data/dossierStateProse/defense.generated.js",
-     "sha256": "a299a706c575a87d242bd6abd9b7cabcdf0f3ce8ae85f39fc6fe0dfd95c2d6fb",
-     "size": 303165,
+     "sha256": "f314ca85cfa42b51d767bcc1ce6655a5a0b5e4a733dbf7200494b5fb06f3af67",
+     "size": 302506,
      "type": "file"
     },
     {
      "mode": "100644",
      "path": "src/data/dossierStateProse/economy.generated.js",
-     "sha256": "615c54273a3e8f9b25d7bf4bb45df43e0ed81d45bb4bdd62fedb9620dbe697cc",
-     "size": 216340,
+     "sha256": "fb43494c1aa4ce90e2bf0b3d5f700ec821a068f1539e4752f01918d3b923aee7",
+     "size": 214399,
      "type": "file"
     },
     {
@@ -7864,8 +7864,8 @@
     {
      "mode": "100644",
      "path": "src/data/people/personMention.js",
-     "sha256": "c7ee7ccae685cdff24e821782d0deb09ad4da1aba3425fd1f9a4288d1b7c1923",
-     "size": 19341,
+     "sha256": "bd7616e6733e443367854da04cd2bd568232e9f71b371f8a33b547a7e32135f2",
+     "size": 20291,
      "type": "file"
     },
     {
@@ -7927,8 +7927,8 @@
     {
      "mode": "100644",
      "path": "src/data/resourceData.js",
-     "sha256": "ead94e69044c6046eabb7dfbb339b0701267ab65e160a6a7f4a2b0d440a68198",
-     "size": 18988,
+     "sha256": "048a077c54a8f21900f875c1a0cdedddea6983a10ce170f1dcfcfb5981c48051",
+     "size": 19063,
      "type": "file"
     },
     {
@@ -9781,6 +9781,13 @@
     },
     {
      "mode": "100644",
+     "path": "src/domain/display/criticalImportRow.js",
+     "sha256": "d29bf612b5f672418abb0b6a45fe2b73931b90d95a2a2d497cc0b6ecc5987408",
+     "size": 6033,
+     "type": "file"
+    },
+    {
+     "mode": "100644",
      "path": "src/domain/display/criticalImportsShown.js",
      "sha256": "313fd8b21dd58d3851148fadac7445377074a22775989b2730c5c5d397b11ea5",
      "size": 4290,
@@ -9852,8 +9859,8 @@
     {
      "mode": "100644",
      "path": "src/domain/display/dossierViewModel.js",
-     "sha256": "4519f7cf81a7da07d35b2328eb98b14943fbcc2eb5d34898c800a3c99ac13a78",
-     "size": 60107,
+     "sha256": "19d88af8300fdf781c5bebc16829d8fb8a8af0b5dacb73ce95303d74a49a1d24",
+     "size": 60542,
      "type": "file"
     },
     {
@@ -10440,8 +10447,8 @@
     {
      "mode": "100644",
      "path": "src/domain/display/solvencyShown.js",
-     "sha256": "9b4fca4bfd516d356d4c03142dc0242edd12d1f36e0544df457f642a49aa8401",
-     "size": 3705,
+     "sha256": "2190e9b484e92e71664c97a680aff921bcdbc895ff908909fa06baac3cd5c47d",
+     "size": 3971,
      "type": "file"
     },
     {
@@ -10510,8 +10517,8 @@
     {
      "mode": "100644",
      "path": "src/domain/display/stateProse/economyStateProse.js",
-     "sha256": "ff9a0888fd41d9c014893f6bea1cbadb4df0c150f770c558cca231a18556f568",
-     "size": 84389,
+     "sha256": "3cd847be7b32ff8404a25213e65a3132bb1c3212fc0ab544eebe15fa999996d1",
+     "size": 83932,
      "type": "file"
     },
     {
@@ -10657,8 +10664,8 @@
     {
      "mode": "100644",
      "path": "src/domain/display/tensionDescriptionShown.js",
-     "sha256": "5aa8f1b98bd4fd9a9256cbafef83de624567aaf7d88bcc037b25b05b12bc7b5f",
-     "size": 3273,
+     "sha256": "d021de352ee5b21e40202c92d79443958286eace7fddabaeb29a479f0e8a19ba",
+     "size": 5736,
      "type": "file"
     },
     {
@@ -10699,8 +10706,8 @@
     {
      "mode": "100644",
      "path": "src/domain/display/tradeListDisplay.js",
-     "sha256": "6a7171675d7150e24a515a14d18aa5b548cc5ec04cfa06ad2384f2bf13676dc3",
-     "size": 80618,
+     "sha256": "2ef17e038fc5eb8c544efd58bc7f0c7efc2e94053daaec7ee476f3342cc61369",
+     "size": 83386,
      "type": "file"
     },
     {
@@ -11391,13 +11398,6 @@
     },
     {
      "mode": "100644",
-     "path": "src/domain/facts/claimExclusions.js",
-     "sha256": "fb67803ac68ff6dbbfb23d903125fb7804d5ba2752025fbb7f50e31ad80320c1",
-     "size": 7670,
-     "type": "file"
-    },
-    {
-     "mode": "100644",
      "path": "src/domain/facts/criminalIncome.js",
      "sha256": "bbb749ba53ec43def15ba6f3b0d9f8c2c5cc4505464a31a915afe0a50cef5b23",
      "size": 2998,
@@ -11469,29 +11469,29 @@
     {
      "mode": "100644",
      "path": "src/domain/facts/factLayers.js",
-     "sha256": "2c5a328ccd5bde41ea06ef8365d5205ec18b7b69326919e3d41f9164c7215877",
-     "size": 28432,
+     "sha256": "fbd2446a58dacc1c0c3b7f902497241d839b673b5b040279d6987318df6d7274",
+     "size": 27673,
      "type": "file"
     },
     {
      "mode": "100644",
      "path": "src/domain/facts/factVocabulary.js",
-     "sha256": "75d8998ce08de338f39a640f1731b3ac305838f8bc2f41512bea744818d0bab3",
-     "size": 78420,
+     "sha256": "0868454609de99ee02c6fad31488724e0012c4384c243a8c7a8326cc65d28253",
+     "size": 77184,
      "type": "file"
     },
     {
      "mode": "100644",
      "path": "src/domain/facts/factsAnswered.js",
-     "sha256": "06d6654bc41ff8ab739a439b4a65ddb038876c8fda83f6a4970839ad2a1d7180",
-     "size": 2112,
+     "sha256": "e03f14f84a197c3864aeddf9f5b4ec423c06dc42ac82fa98564cf3328a13e1d5",
+     "size": 936,
      "type": "file"
     },
     {
      "mode": "100644",
      "path": "src/domain/facts/factsOf.js",
-     "sha256": "6a8c1580d4ce0b22cee6d152f6c0d92ad2745c67767fa43e2debeba0bbd3b619",
-     "size": 25462,
+     "sha256": "bb0ac0cc7e5ac7cf8348be84790ab05b49acb1f7348bdf8ad06e32ba20b94674",
+     "size": 25028,
      "type": "file"
     },
     {
@@ -11707,15 +11707,8 @@
     {
      "mode": "100644",
      "path": "src/domain/facts/needNotBroughtIn.js",
-     "sha256": "83abfae5c6eb1fdaaf06b8f0205d863ca535756c8915f9b07be400a93ac236e9",
-     "size": 20887,
-     "type": "file"
-    },
-    {
-     "mode": "100644",
-     "path": "src/domain/facts/nothingLaidBy.js",
-     "sha256": "c1ccbb0e2391a9a6526a365e14a3a678b47c3aa376e27b3e0668024dcc116299",
-     "size": 1200,
+     "sha256": "a042f8b1bb0ab2b3577950f3aff33397898b9fe40451e05d03ac5076c2c8e8d5",
+     "size": 24984,
      "type": "file"
     },
     {
@@ -14135,9 +14128,16 @@
     },
     {
      "mode": "100644",
+     "path": "src/domain/traditions/functionEye.js",
+     "sha256": "b5dc551f71545fb6b73e3caf88b4d1b0cea93118f1916ede7a59cdf2d0426ab8",
+     "size": 1775,
+     "type": "file"
+    },
+    {
+     "mode": "100644",
      "path": "src/domain/traditions/genesis.js",
-     "sha256": "0be762f2a132cd253ffdca069f038f4f3104e88cc72fed5aa5414e32c6774af9",
-     "size": 28366,
+     "sha256": "b93651a6aebefa7db9389420d29ff6cee5737281f331a394e18d74f9aabcd055",
+     "size": 28700,
      "type": "file"
     },
     {
@@ -14185,8 +14185,8 @@
     {
      "mode": "100644",
      "path": "src/domain/traditions/traditionFloor.js",
-     "sha256": "74c0ea4f411831d01a69a74f87eec959cbb34a4f4c5ff1c270211d426dfaa380",
-     "size": 1537,
+     "sha256": "93f53aaf2a5de87f8f4fb8b46f281125fd26e6cec2443b270328bfaf6d875cfd",
+     "size": 1720,
      "type": "file"
     },
     {
@@ -21487,7 +21487,7 @@
   },
   "scanTree": {
    "algorithm": "sha256-canonical-path-type-mode-size-content-v2",
-   "digest": "655a55120597a4c923fb25aba8fd6d3d722ade9c24cd407cd2f1ee4b9b019622",
+   "digest": "803c12e86a7b533a21264e1b4322161b8df731c5cdaf264ab83b09abfc829f43",
    "entries": [
     {
      "mode": "100644",
@@ -24502,8 +24502,8 @@
     {
      "mode": "100644",
      "path": "src/components/new/publicProseCompose.js",
-     "sha256": "92532b28387bd09e086821f67a63ffeeed8da8cfbade1f43aada882fee65d3ce",
-     "size": 11770,
+     "sha256": "1fc63809fed39435c9b9068dc70e6a05362cc14987e90c351e8a034d8257ca63",
+     "size": 11829,
      "type": "file"
     },
     {
@@ -24719,8 +24719,8 @@
     {
      "mode": "100644",
      "path": "src/components/new/tabs/ViabilityTab.jsx",
-     "sha256": "8601f29a223f6711ffe07ff88787d5a718ad807539f9f496d4396e8d91d0f0e6",
-     "size": 22809,
+     "sha256": "ffbff9742e091ce86c42dd720d962c933cbd340f3e99fc94ff024a92cbabc6fb",
+     "size": 22868,
      "type": "file"
     },
     {
@@ -24768,8 +24768,8 @@
     {
      "mode": "100644",
      "path": "src/components/new/viabilityDeskRead.js",
-     "sha256": "081ca891b7d3b61d8671109253c596c15616765d8a631e69ffb0d33d1f099318",
-     "size": 3373,
+     "sha256": "c791789022ff88a6a835d11734bf9d74000800aee3c096f298a49a6056a59b27",
+     "size": 3465,
      "type": "file"
     },
     {
@@ -26434,8 +26434,8 @@
     {
      "mode": "100644",
      "path": "src/data/people/personMention.js",
-     "sha256": "c7ee7ccae685cdff24e821782d0deb09ad4da1aba3425fd1f9a4288d1b7c1923",
-     "size": 19341,
+     "sha256": "bd7616e6733e443367854da04cd2bd568232e9f71b371f8a33b547a7e32135f2",
+     "size": 20291,
      "type": "file"
     },
     {
@@ -26490,8 +26490,8 @@
     {
      "mode": "100644",
      "path": "src/data/resourceData.js",
-     "sha256": "ead94e69044c6046eabb7dfbb339b0701267ab65e160a6a7f4a2b0d440a68198",
-     "size": 18988,
+     "sha256": "048a077c54a8f21900f875c1a0cdedddea6983a10ce170f1dcfcfb5981c48051",
+     "size": 19063,
      "type": "file"
     },
     {
@@ -28302,6 +28302,13 @@
     },
     {
      "mode": "100644",
+     "path": "src/domain/display/criticalImportRow.js",
+     "sha256": "d29bf612b5f672418abb0b6a45fe2b73931b90d95a2a2d497cc0b6ecc5987408",
+     "size": 6033,
+     "type": "file"
+    },
+    {
+     "mode": "100644",
      "path": "src/domain/display/criticalImportsShown.js",
      "sha256": "313fd8b21dd58d3851148fadac7445377074a22775989b2730c5c5d397b11ea5",
      "size": 4290,
@@ -28373,8 +28380,8 @@
     {
      "mode": "100644",
      "path": "src/domain/display/dossierViewModel.js",
-     "sha256": "4519f7cf81a7da07d35b2328eb98b14943fbcc2eb5d34898c800a3c99ac13a78",
-     "size": 60107,
+     "sha256": "19d88af8300fdf781c5bebc16829d8fb8a8af0b5dacb73ce95303d74a49a1d24",
+     "size": 60542,
      "type": "file"
     },
     {
@@ -28961,8 +28968,8 @@
     {
      "mode": "100644",
      "path": "src/domain/display/solvencyShown.js",
-     "sha256": "9b4fca4bfd516d356d4c03142dc0242edd12d1f36e0544df457f642a49aa8401",
-     "size": 3705,
+     "sha256": "2190e9b484e92e71664c97a680aff921bcdbc895ff908909fa06baac3cd5c47d",
+     "size": 3971,
      "type": "file"
     },
     {
@@ -29031,8 +29038,8 @@
     {
      "mode": "100644",
      "path": "src/domain/display/stateProse/economyStateProse.js",
-     "sha256": "ff9a0888fd41d9c014893f6bea1cbadb4df0c150f770c558cca231a18556f568",
-     "size": 84389,
+     "sha256": "3cd847be7b32ff8404a25213e65a3132bb1c3212fc0ab544eebe15fa999996d1",
+     "size": 83932,
      "type": "file"
     },
     {
@@ -29178,8 +29185,8 @@
     {
      "mode": "100644",
      "path": "src/domain/display/tensionDescriptionShown.js",
-     "sha256": "5aa8f1b98bd4fd9a9256cbafef83de624567aaf7d88bcc037b25b05b12bc7b5f",
-     "size": 3273,
+     "sha256": "d021de352ee5b21e40202c92d79443958286eace7fddabaeb29a479f0e8a19ba",
+     "size": 5736,
      "type": "file"
     },
     {
@@ -29220,8 +29227,8 @@
     {
      "mode": "100644",
      "path": "src/domain/display/tradeListDisplay.js",
-     "sha256": "6a7171675d7150e24a515a14d18aa5b548cc5ec04cfa06ad2384f2bf13676dc3",
-     "size": 80618,
+     "sha256": "2ef17e038fc5eb8c544efd58bc7f0c7efc2e94053daaec7ee476f3342cc61369",
+     "size": 83386,
      "type": "file"
     },
     {
@@ -29912,13 +29919,6 @@
     },
     {
      "mode": "100644",
-     "path": "src/domain/facts/claimExclusions.js",
-     "sha256": "fb67803ac68ff6dbbfb23d903125fb7804d5ba2752025fbb7f50e31ad80320c1",
-     "size": 7670,
-     "type": "file"
-    },
-    {
-     "mode": "100644",
      "path": "src/domain/facts/criminalIncome.js",
      "sha256": "bbb749ba53ec43def15ba6f3b0d9f8c2c5cc4505464a31a915afe0a50cef5b23",
      "size": 2998,
@@ -29990,29 +29990,29 @@
     {
      "mode": "100644",
      "path": "src/domain/facts/factLayers.js",
-     "sha256": "2c5a328ccd5bde41ea06ef8365d5205ec18b7b69326919e3d41f9164c7215877",
-     "size": 28432,
+     "sha256": "fbd2446a58dacc1c0c3b7f902497241d839b673b5b040279d6987318df6d7274",
+     "size": 27673,
      "type": "file"
     },
     {
      "mode": "100644",
      "path": "src/domain/facts/factVocabulary.js",
-     "sha256": "75d8998ce08de338f39a640f1731b3ac305838f8bc2f41512bea744818d0bab3",
-     "size": 78420,
+     "sha256": "0868454609de99ee02c6fad31488724e0012c4384c243a8c7a8326cc65d28253",
+     "size": 77184,
      "type": "file"
     },
     {
      "mode": "100644",
      "path": "src/domain/facts/factsAnswered.js",
-     "sha256": "06d6654bc41ff8ab739a439b4a65ddb038876c8fda83f6a4970839ad2a1d7180",
-     "size": 2112,
+     "sha256": "e03f14f84a197c3864aeddf9f5b4ec423c06dc42ac82fa98564cf3328a13e1d5",
+     "size": 936,
      "type": "file"
     },
     {
      "mode": "100644",
      "path": "src/domain/facts/factsOf.js",
-     "sha256": "6a8c1580d4ce0b22cee6d152f6c0d92ad2745c67767fa43e2debeba0bbd3b619",
-     "size": 25462,
+     "sha256": "bb0ac0cc7e5ac7cf8348be84790ab05b49acb1f7348bdf8ad06e32ba20b94674",
+     "size": 25028,
      "type": "file"
     },
     {
@@ -30228,15 +30228,8 @@
     {
      "mode": "100644",
      "path": "src/domain/facts/needNotBroughtIn.js",
-     "sha256": "83abfae5c6eb1fdaaf06b8f0205d863ca535756c8915f9b07be400a93ac236e9",
-     "size": 20887,
-     "type": "file"
-    },
-    {
-     "mode": "100644",
-     "path": "src/domain/facts/nothingLaidBy.js",
-     "sha256": "c1ccbb0e2391a9a6526a365e14a3a678b47c3aa376e27b3e0668024dcc116299",
-     "size": 1200,
+     "sha256": "a042f8b1bb0ab2b3577950f3aff33397898b9fe40451e05d03ac5076c2c8e8d5",
+     "size": 24984,
      "type": "file"
     },
     {
@@ -32656,9 +32649,16 @@
     },
     {
      "mode": "100644",
+     "path": "src/domain/traditions/functionEye.js",
+     "sha256": "b5dc551f71545fb6b73e3caf88b4d1b0cea93118f1916ede7a59cdf2d0426ab8",
+     "size": 1775,
+     "type": "file"
+    },
+    {
+     "mode": "100644",
      "path": "src/domain/traditions/genesis.js",
-     "sha256": "0be762f2a132cd253ffdca069f038f4f3104e88cc72fed5aa5414e32c6774af9",
-     "size": 28366,
+     "sha256": "b93651a6aebefa7db9389420d29ff6cee5737281f331a394e18d74f9aabcd055",
+     "size": 28700,
      "type": "file"
     },
     {
@@ -32706,8 +32706,8 @@
     {
      "mode": "100644",
      "path": "src/domain/traditions/traditionFloor.js",
-     "sha256": "74c0ea4f411831d01a69a74f87eec959cbb34a4f4c5ff1c270211d426dfaa380",
-     "size": 1537,
+     "sha256": "93f53aaf2a5de87f8f4fb8b46f281125fd26e6cec2443b270328bfaf6d875cfd",
+     "size": 1720,
      "type": "file"
     },
     {
@@ -40001,7 +40001,7 @@
   },
   "sourceTree": {
    "algorithm": "sha256-canonical-path-type-mode-size-content-v2",
-   "digest": "df50a0a7f40b7ec5e6518bc6fd72fb8a42c1fb3b500bb4bb4a00dfd7a8d73feb",
+   "digest": "d8b1f41ebce2f0b9a915742c7c9f1fd8f9226f2f437979a7f6f9b7c0193ac653",
    "entries": [
     {
      "mode": "100644",
@@ -43016,8 +43016,8 @@
     {
      "mode": "100644",
      "path": "src/components/new/publicProseCompose.js",
-     "sha256": "92532b28387bd09e086821f67a63ffeeed8da8cfbade1f43aada882fee65d3ce",
-     "size": 11770,
+     "sha256": "1fc63809fed39435c9b9068dc70e6a05362cc14987e90c351e8a034d8257ca63",
+     "size": 11829,
      "type": "file"
     },
     {
@@ -43233,8 +43233,8 @@
     {
      "mode": "100644",
      "path": "src/components/new/tabs/ViabilityTab.jsx",
-     "sha256": "8601f29a223f6711ffe07ff88787d5a718ad807539f9f496d4396e8d91d0f0e6",
-     "size": 22809,
+     "sha256": "ffbff9742e091ce86c42dd720d962c933cbd340f3e99fc94ff024a92cbabc6fb",
+     "size": 22868,
      "type": "file"
     },
     {
@@ -43282,8 +43282,8 @@
     {
      "mode": "100644",
      "path": "src/components/new/viabilityDeskRead.js",
-     "sha256": "081ca891b7d3b61d8671109253c596c15616765d8a631e69ffb0d33d1f099318",
-     "size": 3373,
+     "sha256": "c791789022ff88a6a835d11734bf9d74000800aee3c096f298a49a6056a59b27",
+     "size": 3465,
      "type": "file"
     },
     {
@@ -44654,15 +44654,15 @@
     {
      "mode": "100644",
      "path": "src/data/dossierStateProse/defense.generated.js",
-     "sha256": "a299a706c575a87d242bd6abd9b7cabcdf0f3ce8ae85f39fc6fe0dfd95c2d6fb",
-     "size": 303165,
+     "sha256": "f314ca85cfa42b51d767bcc1ce6655a5a0b5e4a733dbf7200494b5fb06f3af67",
+     "size": 302506,
      "type": "file"
     },
     {
      "mode": "100644",
      "path": "src/data/dossierStateProse/economy.generated.js",
-     "sha256": "615c54273a3e8f9b25d7bf4bb45df43e0ed81d45bb4bdd62fedb9620dbe697cc",
-     "size": 216340,
+     "sha256": "fb43494c1aa4ce90e2bf0b3d5f700ec821a068f1539e4752f01918d3b923aee7",
+     "size": 214399,
      "type": "file"
     },
     {
@@ -45018,8 +45018,8 @@
     {
      "mode": "100644",
      "path": "src/data/people/personMention.js",
-     "sha256": "c7ee7ccae685cdff24e821782d0deb09ad4da1aba3425fd1f9a4288d1b7c1923",
-     "size": 19341,
+     "sha256": "bd7616e6733e443367854da04cd2bd568232e9f71b371f8a33b547a7e32135f2",
+     "size": 20291,
      "type": "file"
     },
     {
@@ -45081,8 +45081,8 @@
     {
      "mode": "100644",
      "path": "src/data/resourceData.js",
-     "sha256": "ead94e69044c6046eabb7dfbb339b0701267ab65e160a6a7f4a2b0d440a68198",
-     "size": 18988,
+     "sha256": "048a077c54a8f21900f875c1a0cdedddea6983a10ce170f1dcfcfb5981c48051",
+     "size": 19063,
      "type": "file"
     },
     {
@@ -46935,6 +46935,13 @@
     },
     {
      "mode": "100644",
+     "path": "src/domain/display/criticalImportRow.js",
+     "sha256": "d29bf612b5f672418abb0b6a45fe2b73931b90d95a2a2d497cc0b6ecc5987408",
+     "size": 6033,
+     "type": "file"
+    },
+    {
+     "mode": "100644",
      "path": "src/domain/display/criticalImportsShown.js",
      "sha256": "313fd8b21dd58d3851148fadac7445377074a22775989b2730c5c5d397b11ea5",
      "size": 4290,
@@ -47006,8 +47013,8 @@
     {
      "mode": "100644",
      "path": "src/domain/display/dossierViewModel.js",
-     "sha256": "4519f7cf81a7da07d35b2328eb98b14943fbcc2eb5d34898c800a3c99ac13a78",
-     "size": 60107,
+     "sha256": "19d88af8300fdf781c5bebc16829d8fb8a8af0b5dacb73ce95303d74a49a1d24",
+     "size": 60542,
      "type": "file"
     },
     {
@@ -47594,8 +47601,8 @@
     {
      "mode": "100644",
      "path": "src/domain/display/solvencyShown.js",
-     "sha256": "9b4fca4bfd516d356d4c03142dc0242edd12d1f36e0544df457f642a49aa8401",
-     "size": 3705,
+     "sha256": "2190e9b484e92e71664c97a680aff921bcdbc895ff908909fa06baac3cd5c47d",
+     "size": 3971,
      "type": "file"
     },
     {
@@ -47664,8 +47671,8 @@
     {
      "mode": "100644",
      "path": "src/domain/display/stateProse/economyStateProse.js",
-     "sha256": "ff9a0888fd41d9c014893f6bea1cbadb4df0c150f770c558cca231a18556f568",
-     "size": 84389,
+     "sha256": "3cd847be7b32ff8404a25213e65a3132bb1c3212fc0ab544eebe15fa999996d1",
+     "size": 83932,
      "type": "file"
     },
     {
@@ -47811,8 +47818,8 @@
     {
      "mode": "100644",
      "path": "src/domain/display/tensionDescriptionShown.js",
-     "sha256": "5aa8f1b98bd4fd9a9256cbafef83de624567aaf7d88bcc037b25b05b12bc7b5f",
-     "size": 3273,
+     "sha256": "d021de352ee5b21e40202c92d79443958286eace7fddabaeb29a479f0e8a19ba",
+     "size": 5736,
      "type": "file"
     },
     {
@@ -47853,8 +47860,8 @@
     {
      "mode": "100644",
      "path": "src/domain/display/tradeListDisplay.js",
-     "sha256": "6a7171675d7150e24a515a14d18aa5b548cc5ec04cfa06ad2384f2bf13676dc3",
-     "size": 80618,
+     "sha256": "2ef17e038fc5eb8c544efd58bc7f0c7efc2e94053daaec7ee476f3342cc61369",
+     "size": 83386,
      "type": "file"
     },
     {
@@ -48545,13 +48552,6 @@
     },
     {
      "mode": "100644",
-     "path": "src/domain/facts/claimExclusions.js",
-     "sha256": "fb67803ac68ff6dbbfb23d903125fb7804d5ba2752025fbb7f50e31ad80320c1",
-     "size": 7670,
-     "type": "file"
-    },
-    {
-     "mode": "100644",
      "path": "src/domain/facts/criminalIncome.js",
      "sha256": "bbb749ba53ec43def15ba6f3b0d9f8c2c5cc4505464a31a915afe0a50cef5b23",
      "size": 2998,
@@ -48623,29 +48623,29 @@
     {
      "mode": "100644",
      "path": "src/domain/facts/factLayers.js",
-     "sha256": "2c5a328ccd5bde41ea06ef8365d5205ec18b7b69326919e3d41f9164c7215877",
-     "size": 28432,
+     "sha256": "fbd2446a58dacc1c0c3b7f902497241d839b673b5b040279d6987318df6d7274",
+     "size": 27673,
      "type": "file"
     },
     {
      "mode": "100644",
      "path": "src/domain/facts/factVocabulary.js",
-     "sha256": "75d8998ce08de338f39a640f1731b3ac305838f8bc2f41512bea744818d0bab3",
-     "size": 78420,
+     "sha256": "0868454609de99ee02c6fad31488724e0012c4384c243a8c7a8326cc65d28253",
+     "size": 77184,
      "type": "file"
     },
     {
      "mode": "100644",
      "path": "src/domain/facts/factsAnswered.js",
-     "sha256": "06d6654bc41ff8ab739a439b4a65ddb038876c8fda83f6a4970839ad2a1d7180",
-     "size": 2112,
+     "sha256": "e03f14f84a197c3864aeddf9f5b4ec423c06dc42ac82fa98564cf3328a13e1d5",
+     "size": 936,
      "type": "file"
     },
     {
      "mode": "100644",
      "path": "src/domain/facts/factsOf.js",
-     "sha256": "6a8c1580d4ce0b22cee6d152f6c0d92ad2745c67767fa43e2debeba0bbd3b619",
-     "size": 25462,
+     "sha256": "bb0ac0cc7e5ac7cf8348be84790ab05b49acb1f7348bdf8ad06e32ba20b94674",
+     "size": 25028,
      "type": "file"
     },
     {
@@ -48861,15 +48861,8 @@
     {
      "mode": "100644",
      "path": "src/domain/facts/needNotBroughtIn.js",
-     "sha256": "83abfae5c6eb1fdaaf06b8f0205d863ca535756c8915f9b07be400a93ac236e9",
-     "size": 20887,
-     "type": "file"
-    },
-    {
-     "mode": "100644",
-     "path": "src/domain/facts/nothingLaidBy.js",
-     "sha256": "c1ccbb0e2391a9a6526a365e14a3a678b47c3aa376e27b3e0668024dcc116299",
-     "size": 1200,
+     "sha256": "a042f8b1bb0ab2b3577950f3aff33397898b9fe40451e05d03ac5076c2c8e8d5",
+     "size": 24984,
      "type": "file"
     },
     {
@@ -51289,9 +51282,16 @@
     },
     {
      "mode": "100644",
+     "path": "src/domain/traditions/functionEye.js",
+     "sha256": "b5dc551f71545fb6b73e3caf88b4d1b0cea93118f1916ede7a59cdf2d0426ab8",
+     "size": 1775,
+     "type": "file"
+    },
+    {
+     "mode": "100644",
      "path": "src/domain/traditions/genesis.js",
-     "sha256": "0be762f2a132cd253ffdca069f038f4f3104e88cc72fed5aa5414e32c6774af9",
-     "size": 28366,
+     "sha256": "b93651a6aebefa7db9389420d29ff6cee5737281f331a394e18d74f9aabcd055",
+     "size": 28700,
      "type": "file"
     },
     {
@@ -51339,8 +51339,8 @@
     {
      "mode": "100644",
      "path": "src/domain/traditions/traditionFloor.js",
-     "sha256": "74c0ea4f411831d01a69a74f87eec959cbb34a4f4c5ff1c270211d426dfaa380",
-     "size": 1537,
+     "sha256": "93f53aaf2a5de87f8f4fb8b46f281125fd26e6cec2443b270328bfaf6d875cfd",
+     "size": 1720,
      "type": "file"
     },
     {
@@ -58969,22 +58969,22 @@
  },
  "scanStats": {
   "files": 2644,
-  "reads": 152580,
-  "resolved": 13339,
-  "unresolved": 139241
+  "reads": 152631,
+  "resolved": 13364,
+  "unresolved": 139267
  },
  "scannerProvenance": {
   "detectorDigest": "4510771aaad7171b24f7d28199255626c9dd37de9015d991904184b37a1fae76",
-  "executionTreeDigest": "babcf087669164226ce3ec12344388f9432f968ac60e3d49f4e193d48ed6af3a",
-  "scanTreeDigest": "655a55120597a4c923fb25aba8fd6d3d722ade9c24cd407cd2f1ee4b9b019622",
-  "sourceTreeDigest": "df50a0a7f40b7ec5e6518bc6fd72fb8a42c1fb3b500bb4bb4a00dfd7a8d73feb",
-  "unscannedInputDigest": "f122f66383ad0329c8b8da9b4db02504c0ac29a6f8a784bc4cf4754a724a08d3"
+  "executionTreeDigest": "0b9ffb003d54b37e70c7facfffa27d7de062951450eea2329720dd8298f13d5f",
+  "scanTreeDigest": "803c12e86a7b533a21264e1b4322161b8df731c5cdaf264ab83b09abfc829f43",
+  "sourceTreeDigest": "d8b1f41ebce2f0b9a915742c7c9f1fd8f9226f2f437979a7f6f9b7c0193ac653",
+  "unscannedInputDigest": "18c7e707f0dcb20400384b76c1d9a6d01a1d9390c8b53d92967de8aa3da0d815"
  },
  "schema": 46,
  "sentinel": {
-  "resolvedReads": 13339,
+  "resolvedReads": 13364,
   "totalKeys": 12726,
   "usableShapes": 545
  },
- "total": 2208
+ "total": 2206
 }
