@@ -235,3 +235,22 @@ JSON on a DataCloneError only). RULED: `deepClone(out)`. ONE COMMIT, ON A BRANCH
 working branch. PROOF: the lint test green; the town rename's records byte-identical by JSON to 864b6e493's on the 1,800 births,
 with and without an edited home; the rename tests green. Then "TIP? 124 (cure 2)". The reader names it in its report (no new
 read: one line through a sanctioned seam, proven by bytes).
+
+**K2-5 (17:30 UTC; READER 124's note of 17:28 UTC on its scratch merge of 864b6e493 with a03ba9359, CONFIRMED by the reader): A
+SHRINK-ONLY REGISTER THE JOIN CANNOT RE-TAKE.** The merge is textually clean (four files auto-merged), but
+`node scripts/check-observed-shape-readers.mjs` exits 1 on it: "src/domain/userEdits.js: OVER _userEdits on settlement — 3
+read(s); frozen ceiling is 2". The row's ceiling is 4 at 5ad631588 and at 864b6e493 (not re-taken on the branch, by K-REG) and 2
+on the line (a03ba9359's own `--write` shrank it). The register NEVER RAISES A NUMBER, so the landing's re-take cannot absorb the
+cure's third read. RULED: AFTER THE JOIN, `userEdits.js` READS `_userEdits` ON A SETTLEMENT AT NO MORE THAN THE LINE's CEILING:
+the cure's ledger reads go through a read site the line already has (one accessor), never a third. BUILT ON THE JOIN BY
+RENAME-BUILD, after K2-4's commit on `lane/stack-124-cure2-2026-11-28`:
+- (1) MERGE the line (14f4acfd7) into that branch: a merge, never a rebase.
+- (2) ONE COMMIT bringing the reads to the line's ceiling. Proof: the door's check exits 0 against the line's baseline UNCHANGED,
+  and K2-3's cases stay green (the edited home keeps the DM's words, its original follows, a revert prints the new name).
+- (3) THE JOIN's REGISTERS BY THEIR DOORS (K-REG): each named with its door's check output. A shrink-only row is never raised;
+  a census that grows by 124's own five new test files (`sovereigntyLighting`: 3,834 against the line's 3,829) is re-taken by
+  its door with that reason.
+- (4) The touched files' tests, and `tests/lint` whole once: expect the line's four reds and nothing else; attribute every
+  other red by name.
+- (5) "TIP? 124 (join) <sha>". Then the chair sends the whole suite to four shards, and READER 124 reads the join's delta
+  (K2-4, K2-5 and the merge) for its last word. K3-2 follows the join, and 124b's working branch merges it.
