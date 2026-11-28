@@ -60,6 +60,9 @@ export const CALM_FACTS_ADMIT_ALL = Object.freeze({
   // coming`: a calm place owes no one and has something laid by.
   placeDebt: false,
   nothingLaidBy: false,
+  // S-D (2026-11-28, the chair's ruling of 13:45 UTC): `deep reserves`, the Economic Survival row Strong. A calm place's row reads
+  // Adequate (something laid by, nothing deep), so the double holds it false beside `nothing laid by` false.
+  deepReserves: false,
   magicSupply: true,
   criminalIncome: true,
   // BAR4-CLOSE-SWEEP (2026-11-16): three more presence atoms arrived after the double, unanswered here (so fail-closed, and

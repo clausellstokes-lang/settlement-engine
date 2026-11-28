@@ -251,7 +251,7 @@ export const ROUTE_WORDS = Object.freeze(['road', 'river', 'port', 'crossroads',
  * @property {Readonly<import('../dossier/faithReading.js').FaithReading>} [faith] @property {boolean} [guardPresence]
  * @property {boolean} [guild] @property {boolean} [sacredHouse] @property {boolean} [rivalPower] @property {(key: string) => boolean|undefined} [crisisBody] @property {boolean} [seatOutranked] @property {boolean} [forceWalksByDay] @property {boolean} [sovereign] @property {boolean} [seatMembers] @property {boolean} [ironAtHand] @property {boolean} [timberAtHand]
  * @property {boolean} [timberReachesSawmill] @property {boolean} [enchanting] @property {(key: string) => boolean|undefined} [tradeAtWork] @property {(key: string) => boolean|undefined} [goodExported] @property {boolean} [legitimacyCrisis] @property {boolean} [legalHouse] @property {boolean} [appointedPost]
- * @property {boolean} [dangerComing] @property {boolean} [uprising] @property {boolean} [legacyRuin] @property {boolean} [courtSits] @property {boolean} [courtOrGaol] @property {boolean} [sickCare] @property {boolean} [placeDebt] @property {boolean} [nothingLaidBy] @property {(capacities: unknown) => string|undefined} [foodProduction] @property {boolean} [magicSupply] @property {string} [magicRelianceShown] @property {boolean} [criminalIncome]
+ * @property {boolean} [dangerComing] @property {boolean} [uprising] @property {boolean} [legacyRuin] @property {boolean} [courtSits] @property {boolean} [courtOrGaol] @property {boolean} [sickCare] @property {boolean} [placeDebt] @property {boolean} [nothingLaidBy] @property {boolean} [deepReserves] @property {(capacities: unknown) => string|undefined} [foodProduction] @property {boolean} [magicSupply] @property {string} [magicRelianceShown] @property {boolean} [criminalIncome]
  * @property {ReadonlyArray<string>} [foodSources] @property {string|null} [failedSource] @property {boolean} [leadingSourceSpent] @property {boolean} [ownPlots] @property {ReadonlyArray<unknown>} [imports]
  * @property {ReadonlyArray<unknown>} [exports] @property {string|null} [culture] @property {string} [crime]
  * @property {string} [lawBand] BAR5-SAFETY: `lawBand.js :: lawBandOf`
@@ -456,6 +456,10 @@ export const FACT_DIMENSIONS = Object.freeze({
   // line excludes them.
   'place debt': dim({ shape: 'presence', home: 'placeDebt', reader: (/** @type {FactsLike} */ f) => bool(f.placeDebt) }),
   'nothing laid by': dim({ shape: 'presence', home: 'nothingLaidBy', reader: (/** @type {FactsLike} */ f) => bool(f.nothingLaidBy) }),
+  // S-D (the eleventh chair's ruling of 13:45 UTC, 2026-11-28; vetoable by the owner, on the veto list as a new word): `deep
+  // reserves`, the same row read Strong (`facts/nothingLaidBy.js :: deepReservesShown`). The guard assessment's "as far as the
+  // purse runs" lines exclude it: their reader is the band, never the prosperity rung.
+  'deep reserves': dim({ shape: 'presence', home: 'deepReserves', reader: (/** @type {FactsLike} */ f) => bool(f.deepReserves) }),
   // BAR8-DESKS-DEF (BAR8-AUDIT-K rule 12e; the chair's ruling BR14 (c); vetoable by the owner, on the veto list as new
   // vocabulary), beneath `danger coming`, the history's other live tension: the common people are pressing, or have risen,
   // against those in charge (`uprising.js`: a live `popular_uprising` tension), which the desk's `unrest` dimension (three crisis

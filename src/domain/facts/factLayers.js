@@ -239,6 +239,8 @@ export const LEAVES = Object.freeze({
   monsterFrontier: home('monsterFrontier', 3, ['config', 'defenseProfile']),
   // SURVEY S-B (RULING S-B-1, 2026-11-28): nothing laid by, the Economic Survival row Weak or Critical (`nothingLaidBy.js`)
   nothingLaidBy: home('nothingLaidBy', 3, ['defenseProfile']),
+  // S-D (the chair's ruling of 13:45 UTC, 2026-11-28): deep reserves, the same row Strong (`nothingLaidBy.js :: deepReservesShown`)
+  deepReserves: home('deepReserves', 3, ['defenseProfile']),
   // SURVEY S-B (RULING S-B-1): the page says the place owes a debt now (`solvencyShown.js :: owesDebtShown`, the atom `place debt`).
   // Not a `factsOf` getter: the desks' door answers it (`factsAnswered.js`), so the walker calls the reader itself.
   placeDebt: leaf({ layer: 5, module: 'domain/display/solvencyShown.js', exported: 'owesDebtShown', call: 'record', reads: ['history', 'stress'],
