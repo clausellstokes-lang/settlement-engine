@@ -154,3 +154,34 @@ describe('(d) a coup drops the kind from the re-formed seat', () => {
     expect(coups, 'the arm met coups').toBeGreaterThan(0);
   }, HEAVY);
 });
+
+// ── (e) THE BODY (the chair's ruling K3-2, build judgement (1), as corrected at 22:31 UTC on 2026-11-28) ──────────────────
+// `kind.body` is the fifth verdict: the ruling body is read off the same government label as the ruler kind. A case where
+// the body verdict FLIPS under the new label alone, each way: a seat that is no body renamed to a council's name, and a body
+// renamed to a lord's. ("An Elder Council renamed The Ashen Compact" cannot show it: both labels read as a body.)
+// "Elder Consensus" (the ruling's first town) is born by no hamlet of 200 probed seeds; "Headman's Authority" is the born seat
+// of the same kind: an elder, no body.
+import { settlementHookFacts } from '../../src/domain/coherence/hookTruth.js';
+
+describe('(e) the body verdict keeps through a rename that would flip it', () => {
+  const CASES = /** @type {const} */ ([
+    { seed: 'power-kind-body-hamlet-0', size: 'hamlet', form: "Headman's Authority", to: 'The Ashen Compact', body: false },
+    { seed: 'power-kind-body-hamlet-2', size: 'hamlet', form: 'Elder Council', to: 'The Harbour Lord', body: true },
+  ]);
+  test('a seat that is no body renamed to a council\'s name, and a body renamed to a lord\'s: the body and the hook verdict are the born ones, owner\'s and served', async () => {
+    for (const c of CASES) {
+      const rec = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: c.size }), null, { seed: c.seed, customContent: {} });
+      expect(nameOf(governingFactionOf(rec)), `${c.seed}: the born seat`).toBe(c.form);
+      expect(rulingBodyOf(rec), `${c.seed}: born`).toBe(c.body);
+      // anchored: the new label alone flips the body verdict (the fault `kind.body` keeps off)
+      expect(rulingBodyOf({ ...clone(rec), powerStructure: { ...rec.powerStructure, government: c.to } }), `${c.seed}: the label alone`).toBe(!c.body);
+      const after = await renameGoverning(storeWith(rec), c.to);
+      expect(nameOf(governingFactionOf(after)), c.seed).toBe(c.to);
+      expect(governingFactionOf(after)?.kind?.body, `${c.seed}: the stored body`).toBe(c.body);
+      expect(rulingBodyOf(after), `${c.seed}: the owner's record`).toBe(c.body);
+      expect(rulingBodyOf(served(after)), `${c.seed}: the served record`).toBe(c.body);
+      expect(settlementHookFacts(after).ruledByCouncil, `${c.seed}: the hook verdict`).toBe(c.body);
+      expect(settlementHookFacts(served(after)).ruledByCouncil, `${c.seed}: the served hook verdict`).toBe(c.body);
+    }
+  }, HEAVY);
+});
