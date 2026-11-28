@@ -1,0 +1,27 @@
+READER VOICES: 8 findings; the engine does not stand; branch lane/reader-voices-2026-11-28 at this commit
+
+732fd8451 against 003fd3b07: d54b266ab rendered on all C, V; the tip replanned on 1,800 records (= render 180/180), 240 towns rendered. Behaviour stands; gates fail. All executed (CONFIRMED).
+
+FINDINGS
+1. tests/lint: 17 files pass on the base, fail on the tip, all the voices': tuningRegister, domainAnyCastBaseline, moduleScopeCwdRatchet, drawDeclaredKeys, ruinFilterRoster, factLayers, defenceFactReaders, writerReach, noLegacyFactionReaders, arcaneClassifierCensus, styleLaw, proseNumerics, proseWiringCensus, mutationCoverageManifest, negativeAssertionAnchor, seedLoopTotality, sovereigntyLightingContract.
+2. STILL UNSAFE: the ruin filter. `cardsOf.js` reads raw `.institutions`; with every quoted house marked ruined (`_worldPulseInactive` or status), 1,005 of 1,045 stay quoted ("Every broken fence costs a day of work."). A flattened house would speak as if open (tab render not checked). The draw keys are safe: ranked draws read `rankKey`, the town's id; the walker greps `key:`.
+3. Unheld rules (surviving mutants): tension-officers-off (ruling 3), crisis-not-first (8), variety-off (9), tier-order-off, temper-fixed, criminal-house-speaks, hideable-speaks, slot-fill-off, liar-mouth-not-spent, floor-no-giveback, D-occupier-anywhere, J-body-off, lawful-no-veil-4, lawful-ousted-4. Equivalent: session-dm-on, D-own-card-speaks, C-losers-kept, occupier-rule-off.
+4. Thin pools: `seat-secure.5` 88/103 C, 63/79 V (ruled ≤¼); hired houses share three watch lines (V's top sentence 26→34 towns). B-2, I-2 pending.
+5. Ruling 7: renaming the ruling power re-deals other cards in 263/900 C towns.
+6. The liar always prints (314/314, 243/243); ruling 11 says "at most one".
+7. Ruling 9 as worded: 65 C quotes by outsiders while a first-tier person stood unspent (dp-city-32); 42|34 cards spend a speaker and print nothing.
+8. The lines ride `data-lazy` (+130,117 B, +29,512 gzip), imported by ~150 lazy chunks (LandingBelowFold, SignInPage): not "ONE dynamic import".
+
+(1) C (900): records, stamps, projections 0; lines outside slots 0 (owner, both shares, PDF, session, search); tip samples 0; V: PDF, session, search 0, base sample 0. Foundry, AI grounding, Tonight, search index, gallery, import, clipboard, workers unchanged.
+(2) Every printed atom re-asked: refused 0. Cold read 509. d54b266ab's false classes 0 now: infiltrated 11|13, nobody-rules 7|6, plenty under hunger 1|3, rulers' governed lines 59|53, "the the" 46|38, four more.
+(3) Lawful; temper = disposition; ruling 3 0/173; occupiers only on own cards; instigators 0; the dead 0.
+(4) Cold runs 900/900; ten towns 24/24; line plants move only drawers.
+(5) DOM = plan (4,788 | 4,580 | 1,223); caps held; floor the only quote.
+(6) DM note on owner tabs and search only: 0 on 3,600 share pages, player view, PDF map, session.
+(7) 14 speaker hits unchanged; (G)'s plants red three guards.
+(8) Top: C 3.4%, V 3.8%.
+(9) Voices tests 145/145; mutants 35/59 red.
+(10) Builds, smokes green; first paint −4 B; workers identical; PDF worker +1,334 B; plan 9,809 B gzip.
+(11) Findings 6, 7, 8.
+(12) (D) → D-2/D-2b, V-2 → C-2: both were too wide. V-6: right in aim (no-line 42|34→0; fractured crisis voiced in 13|12 towns), too wide: one added `crisis.seat` line moves 31 speakers in 24 towns (0 now), against E28's stability; narrower: return a no-line card's mouth.
+NOT CHECKED: three PDF variants; a real browser; played worlds; a session with stored custom traditions.

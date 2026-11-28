@@ -504,3 +504,68 @@
   Why the four look equivalent: the liar's quote sits only on a house card and the session prints person cards; the
   occupier's power card stays silent by `silent: 'occupier'` whatever its pools; no losing power enters causePowers (only the
   cast's faction row, gainsOccupier and leadsRevolt do); D-2 keeps an occupier off any doubted or captured seat already.
+
+## 19:58 UTC, SENT AT ONCE: A RED GATE. `tests/lint/tuningRegister.walker.test.js` › "the measured tree matches the committed
+## inventory exactly": RED on 732fd8451, 67d59853d and V-2 45f4bc31a, GREEN on d54b266ab (each file run alone; CONFIRMED).
+- Received: "src/domain/crisis/crisisCast.js#CRISIS_CAST_TUNING: dependents moved". V-2 added
+  `import { STAKE_REASONS } from '../crisis/crisisCast.js'` to cardsOf.js; the inventory was never refrozen by its door. No
+  tuning value moved, only the dependents list.
+## 20:01 UTC, SENT: TWO MORE RED GATES (each file alone on base / d54b266ab / 732fd8451: green / red / red; CONFIRMED)
+- `tests/lint/domainAnyCastBaseline.test.js`: any-cast debt grew (new files' allowance 0): voicePlan.js 22, cardsOf.js 13,
+  cardWords.js 1 any-holes; four cases red.
+- `tests/lint/moduleScopeCwdRatchet.test.js` (A4): tests/build 31 module-scope cwd roots (banked 30), tests/lint 18 (17): the
+  new tests' `const ROOT = process.cwd()` at module scope (voicesLinesImporters.test.js; one under tests/build).
+- Pre-existing on the base too (not the voices'): siteCoherenceRatchet.test.js, proseCorpusBytes.test.js.
+
+## 20:17 UTC, SENT: THE LINT DIRECTORY base against tip. On 732fd8451 `npx vitest run tests/lint`: 20 files red of 232
+## (27 tests). Every red file run on 003fd3b07: 17 pass there (NEW), 3 fail on both (proseComposed, proseCorpusBytes,
+## siteCoherenceRatchet). The 17 new, each traced to the voices: tuningRegister (CRISIS_CAST_TUNING dependents),
+## domainAnyCastBaseline (voicePlan 22, cardsOf 13, cardWords 1 any-holes), moduleScopeCwdRatchet (tests/build 31>30,
+## tests/lint 18>17), arcaneClassifierCensus (houseFamily.js:29), defenceFactReaders (voicePlan.js), drawDeclaredKeys
+## (voicePlan.js#270, #337), factLayers (cardsOf.js, voicePlan.js), mutationCoverageManifest (voicesLines.test.js,
+## voicesLinesImporters.test.js), negativeAssertionAnchor (voicesShareSilent.test.jsx:78, 85, +1), noLegacyFactionReaders
+## (cardsOf.js:364 `factions`), proseNumerics (OutputContainer 986->995, npcComponents 165->167, 171->173: the slots shift an
+## exact baseline), proseWiringCensus (register not current), ruinFilterRoster (cardsOf.js reads raw `.institutions`: a razed
+## house could be planned a quote in a campaign town; not visible on fresh births), seedLoopTotality (6 bare seed loops, e.g.
+## cardVoiceSession.test.jsx:40), sovereigntyLightingContract (file count 3841 vs 3827), styleLaw ("a stranger" in
+## saidLines.js 0->2), writerReach (npc.presentation.disposition read, not in the frozen surfaceReach).
+
+## V-6 JUDGED (the chair, 20:00 UTC: "a card draws its speaker only from those who could say one of its lines"), by my own
+## emulation on a scratch copy of 732fd8451 (chooseSpeaker's pool filtered to those `chooseLine` admits; not the engine's code)
+- C | V: quotes 4,762 -> 4,791 | 4,558 -> 4,583; no-line 42 -> 0 | 34 -> 0; the fractured crisis speaks in 0 -> 13 | 2 -> 12
+  towns; ripple: 39 | 22 other cards change in 21 | 16 towns (9 | 4 lose their quote).
+- THE COST (tools/plant-add2.py): ONE line added to `crisis.seat` (speaker anyone, four versions): on the tip as built, 0
+  speakers change on cards quoted before and after (25 no-line cards now print it); under V-6, 31 cards change speaker in 24
+  towns (13 lose their quote). An 'anyone' line added to `power.seat-secure` moves none either way (no one was filtered).
+- JUDGEMENT: right in its aim, TOO WIDE in reach: it makes who speaks depend on what the pools hold, so every line import
+  (B-2, I-2) re-deals speakers, against E28's "a line added to a pool moves no 'speaks' and no speaker" (the builder's
+  pool-edit test must change). Narrower: keep the line-blind draw and give back the mouth of a card that finds no line
+  (the waste cured, stability kept); the price is the fractured crisis's welcoming-temper silence (13 | 12 quotes).
+## (1) V: THE PDF, THE SESSION, THE SEARCH base 003fd3b07 against d54b266ab, all 900 (an-sites.mjs; 20:19 UTC; CONFIRMED)
+- Lines outside the quotes that differ: PDF 0, session 0, search 0 (owner and player). The PDF prints 3,145 quotes, every
+  one the screen's; the session 737; the owner's search 650; the player share's search 0. Liar text 0; every /in truth/ hit
+  is the generator's "plain truth" secret.
+- THE FINAL BUILD of 732fd8451: exit 0; boot smoke 9 passed 2 skipped; first paint -4 B raw (8 files); generation and
+  advance workers byte-identical; PDF worker +1,334 B; data-lazy +130,117 raw / +29,512 gzip; voicePlan chunk 25,542 B
+  (9,809 gzip); CardVoice 3,385 B.
+- 20:20 UTC, SENT: two more mutants on 732fd8451 SURVIVE: `lawful-no-veil-4` (isLawfulSpeaker without `isHousePublic`: a
+  veiled face could sign) and `lawful-ousted-4` (without `!n.ousted`). Totals: 59 applied, 35 red, 24 survive (6 tuning, 4
+  equivalent, 14 unheld rules).
+
+## 20:18 UTC: the chair ruled V-7 (the 17 by kind: code cures for the ruin filter, the legacy faction read, the draw keys,
+## the arcane tokens, the two "a stranger" versions; sanctioned or banked reads; test hygiene; the registers by their doors).
+## Asked: what is STILL UNSAFE, the ruin filter and the draw keys weighed most. My reading (CONFIRMED where said):
+- THE RUIN FILTER, UNSAFE: `cardsOf.js` reads the raw `.institutions` roster (no `liveInstitutions`, no `_worldPulseInactive`
+  guard). PLANT on C's replanned records (732fd8451's lib): every house whose card is quoted marked ruined, once by
+  `_worldPulseInactive: true` and once by `status: 'ruined'`: 1,005 of 1,045 stay quoted either way (dp-thorp-104's ruined
+  shepherd collective: "Every broken fence costs a day of work."; dp-hamlet-2's ruined charter hall: "Nobody knows how long
+  this place can keep going."). In a played world (the world pulse ruins houses) a flattened house would speak as if open,
+  and its keeper's mouth is spent on it. No dossier component under src/components names the ruin filter; whether the tab
+  shows a ruined house was NOT rendered.
+- THE DRAW KEYS, SAFE: in ranked mode `drawDeclared` reads only `options.rankKey` (`drawRanked` -> `rankRendezvous(domain,
+  options.rankKey, …)`); the voices' rankKeys lead with `pickKeyOf(settlement)` (the town's id), so every draw is keyed on the
+  town (two cold runs 900/900, another machine 24/24). The walker greps the call text for `key:`; a form, not a fault.
+## (1) V, base against d54b266ab, a sample of 180 (every 5th; tools/an-diff-seed.mjs; 20:28 UTC): records, stamps,
+## projections 0; lines outside the slots 0 on owner, player share and DM share. CONFIRMED.
+## The runner stopped after this; the d54b266ab mutants and the full V base run were not run (the sample and the final tip's
+## mutants answer them).
