@@ -10,6 +10,7 @@
  * every reader's audience gets the empty plan.
  */
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 import { VOICES_TUNING } from '../../../src/domain/voices/voicesTuning.js';
 import { KNOWN_MOUTHS, OWNER_AUDIENCE, filled, pickKeyOf, quoteFor, speakerAdmits, temperOf, voicePlanOf } from '../../../src/domain/voices/voicePlan.js';
@@ -75,25 +76,27 @@ describe('the plan is pure, seeded, and keyed on the town', () => {
   });
 
   it('quotes something on every town of the seven, and finds each card\'s quote by its kind and id', () => {
-    for (const { seed, plan } of plans()) {
+    const failures = collectSeedFailures(plans(), ({ seed, plan }) => {
       expect(plan.quotes.size, seed).toBeGreaterThan(0);
       for (const q of plan.quotes.values()) expect(quoteFor(plan, q.kind, q.id)).toBe(q);
-    }
+    });
+    expectNoSeedFailures(failures, 'every town');
   });
 });
 
 describe('the page rules', () => {
   it('holds the tab cap and one quote a person a page', () => {
-    for (const { seed, plan } of plans()) {
+    const failures = collectSeedFailures(plans(), ({ seed, plan }) => {
       for (const tab of VOICE_TABS) expect([...plan.quotes.values()].filter((q) => q.tab === tab).length, `${seed} ${tab}`).toBeLessThanOrEqual(VOICES_TUNING.tabCap);
       const by = new Map();
       for (const id of plan.speakers.values()) by.set(id, (by.get(id) || 0) + 1);
       for (const [id, n] of by) expect(n, `${seed} ${id}`).toBeLessThanOrEqual(VOICES_TUNING.personCap);
-    }
+    });
+    expectNoSeedFailures(failures, 'every town');
   });
 
   it('signs every quote with a lawful speaker the card does not exclude, whose line\'s speaker rule takes them', () => {
-    for (const { seed, s, plan } of plans()) {
+    const failures = collectSeedFailures(plans(), ({ seed, s, plan }) => {
       const npcs = new Map(s.npcs.map((n) => [n.id, n]));
       for (const [k, q] of plan.quotes) {
         const npc = npcs.get(q.speaker.id);
@@ -107,7 +110,8 @@ describe('the page rules', () => {
         expect(line, q.lineId).toBeTruthy();
         expect(line.ineligible, q.lineId).toBeUndefined();
       }
-    }
+    });
+    expectNoSeedFailures(failures, 'every town');
   });
 
   it('asks every quote\'s nouns of the record (its line\'s needs and its version\'s are admitted)', () => {
@@ -123,14 +127,15 @@ describe('the page rules', () => {
   });
 
   it('prints no line twice on a page', () => {
-    for (const { seed, plan } of plans()) {
+    const failures = collectSeedFailures(plans(), ({ seed, plan }) => {
       const ids = [...plan.quotes.values()].map((q) => q.lineId);
       expect(new Set(ids).size, seed).toBe(ids.length);
-    }
+    });
+    expectNoSeedFailures(failures, 'every town');
   });
 
   it('THE VARIETY RULE (ruling 9): two quotes of one temper on a tab only where no unspent lawful speaker of another temper stood for the later card', () => {
-    for (const { seed, plan } of plans()) {
+    const failures = collectSeedFailures(plans(), ({ seed, plan }) => {
       const spent = new Set();
       /** @type {Map<string, Set<string>>} */ const heard = new Map();
       for (const k of plan.order) {
@@ -146,14 +151,16 @@ describe('the page rules', () => {
         if (q) tabHeard.add(q.speaker.temper);
         heard.set(card.tab, tabHeard);
       }
-    }
+    });
+    expectNoSeedFailures(failures, 'every town');
   });
 
   it('A THORP\'s QUIET (ruling 6): a page with a lawful speaker and a card that can speak shows at least one quote', () => {
-    for (const { seed, s, plan } of plans()) {
+    const failures = collectSeedFailures(plans(), ({ seed, s, plan }) => {
       const canSpeak = plan.cards.some((c) => !c.silent && c.tiers.flat().some((n) => isLawfulSpeaker(n)));
       if (s.npcs.some((n) => isLawfulSpeaker(n)) && canSpeak) expect(plan.quotes.size, seed).toBeGreaterThanOrEqual(1);
-    }
+    });
+    expectNoSeedFailures(failures, 'every town');
   });
 
   it('knows every mouth the lines name (a mouth it does not know takes no one)', () => {
@@ -172,11 +179,12 @@ describe('a house\'s keeper lines', () => {
 
   it('leave no one-person place silent because its one person was spent on a card with no line for them', () => {
     let seen = 0;
-    for (const { seed, s, plan } of plans()) {
-      if (s.npcs.filter((n) => isLawfulSpeaker(n)).length !== 1) continue;
+    const failures = collectSeedFailures(plans(), ({ seed, s, plan }) => {
+      if (s.npcs.filter((n) => isLawfulSpeaker(n)).length !== 1) return;
       seen += 1;
       expect(plan.quotes.size, seed).toBe(1);
-    }
+    });
+    expectNoSeedFailures(failures, 'every town');
     expect(seen).toBeGreaterThan(0);
   });
 });
@@ -195,7 +203,7 @@ describe('a card-level word is answered by the card (ruling G1-1 (2)); a word an
 
   it('never quotes a version whose card word does not hold for its card, or a version answered nowhere', () => {
     let carded = 0;
-    for (const { seed, plan } of plans()) {
+    const failures = collectSeedFailures(plans(), ({ seed, plan }) => {
       for (const q of plan.quotes.values()) {
         if (q.liar) continue;
         const v = lineById.get(q.lineId).versions[q.speaker.temper];
@@ -205,7 +213,8 @@ describe('a card-level word is answered by the card (ruling G1-1 (2)); a word an
         const card = plan.cards.find((c) => c.kind === q.kind && c.id === q.id);
         for (const w of v.card) expect(cardWordHolds(w, card.catalogId), `${seed} ${q.lineId} ${w} on ${card.catalogId}`).toBe(true);
       }
-    }
+    });
+    expectNoSeedFailures(failures, 'every town');
     expect(carded >= 0).toBe(true);
   });
 
@@ -282,12 +291,13 @@ describe('the chair\'s ruling V-2: the cause of a crisis never voices it as one 
   });
 
   it('on every town of the seven, no crisis card is voiced by a person of its cause', () => {
-    for (const { seed, s, plan } of plans()) {
+    const failures = collectSeedFailures(plans(), ({ seed, s, plan }) => {
       for (const c of composeCrisisPage(s)) {
         const q = plan.quotes.get(`crisis:${crisisCardId(c)}`);
         if (q) expect(causeOf(s, c).has(q.speaker.id), `${seed} ${c.type}: ${q.speaker.name}`).toBe(false);
       }
-    }
+    });
+    expectNoSeedFailures(failures, 'every town');
   });
 });
 
@@ -332,7 +342,7 @@ describe('the chair\'s ruling V-3 (C): the voices fill {crisisNoun} with the BAR
   });
   it('on the seven towns, every card fills the bare noun and no quote doubles the article', () => {
     let nouns = 0; let quotes = 0;
-    for (const { seed, plan } of plans()) {
+    const failures = collectSeedFailures(plans(), ({ seed, plan }) => {
       for (const c of plan.cards) {
         if (c.fill.crisisNoun) nouns += 1;
         expect(String(c.fill.crisisNoun || ''), `${seed} ${c.kind}:${c.id}`).not.toMatch(/^the\s/i); // anchored: `nouns` > 0 below
@@ -341,7 +351,8 @@ describe('the chair\'s ruling V-3 (C): the voices fill {crisisNoun} with the BAR
         quotes += 1;
         expect(q.text, seed).not.toMatch(/\bthe the\b/i); // anchored: `quotes` > 0 below
       }
-    }
+    });
+    expectNoSeedFailures(failures, 'every town');
     expect(nouns, 'cards that fill a crisis noun (the case has teeth)').toBeGreaterThan(0);
     expect(quotes, 'quotes read').toBeGreaterThan(0);
   });
@@ -350,13 +361,14 @@ describe('the chair\'s ruling V-3 (C): the voices fill {crisisNoun} with the BAR
 describe('the chair\'s ruling V-4 (A): a person not in town says nothing', () => {
   it('THE READER\'S PLANT: every quoted person marked dead (or exiled, jailed, removed, missing) signs nothing, the liar too', () => {
     for (const status of ['dead', 'exiled', 'jailed', 'removed', 'missing']) {
-      for (const { seed, s, plan } of plans()) {
+      const failures = collectSeedFailures(plans(), ({ seed, s, plan }) => {
         const quoted = new Set([...plan.quotes.values()].map((q) => q.speaker.id));
         const t = structuredClone(s);
         for (const n of t.npcs) if (quoted.has(n.id)) n.status = status;
         const after = voicePlanOf(t, { audience: OWNER_AUDIENCE });
         expect([...after.quotes.values()].filter((q) => quoted.has(q.speaker.id)).map((q) => q.speaker.name), `${seed} ${status}`).toEqual([]);
-      }
+      });
+      expectNoSeedFailures(failures, 'every town');
     }
   });
   it('an active or retired person still speaks', () => {
@@ -408,7 +420,7 @@ describe('the chair\'s ruling V-4 (J): "a body with members and meetings" is ans
 describe('THE LIAR (ruling 11)', () => {
   it('is at most one a town: a lawful person with a criminal tie, on their own house\'s card, with the DM\'s note', () => {
     let seen = 0;
-    for (const { seed, s, plan } of plans()) {
+    const failures = collectSeedFailures(plans(), ({ seed, s, plan }) => {
       const lies = [...plan.quotes.values()].filter((q) => q.liar);
       expect(lies.length, seed).toBeLessThanOrEqual(1);
       for (const q of lies) {
@@ -422,7 +434,8 @@ describe('THE LIAR (ruling 11)', () => {
         expect(q.lineId).toMatch(/^LIE\./);
       }
       for (const q of plan.quotes.values()) if (!q.liar) expect(q.lineId, seed).toMatch(/^SAID\./);
-    }
+    });
+    expectNoSeedFailures(failures, 'every town');
     expect(seen, 'the city holds a liar').toBe(1);
   });
 });
@@ -450,17 +463,18 @@ describe('STABLE UNDER A POOL EDIT: a line added to every pool moves no "speaks"
     const edited = await import('../../../src/domain/voices/voicePlan.js');
     let moved = 0;
     let floors = 0;
-    for (const { seed, plan } of before) {
+    const failures = collectSeedFailures(before, ({ seed, plan }) => {
       const s = born.get(seed);
       const after = edited.voicePlanOf(structuredClone(s), { audience: OWNER_AUDIENCE });
       // THE ONE EXCEPTION, said in the leaf's head: a page the draw left silent, given its one quote by the floor (ruling
       // 6), may move with the lines; it still speaks
-      if ([...plan.outcome.values()].includes('quote:floor')) { floors += 1; expect(after.quotes.size, seed).toBeGreaterThan(0); continue; }
+      if ([...plan.outcome.values()].includes('quote:floor')) { floors += 1; expect(after.quotes.size, seed).toBeGreaterThan(0); return; }
       const won = (/** @type {string} */ o) => (o === 'not-drawn' || o === 'capped' || o.startsWith('silent:') || o === 'no-speaker' ? o : 'won');
       expect([...after.outcome].map(([k, o]) => [k, won(o)]), seed).toEqual([...plan.outcome].map(([k, o]) => [k, won(o)]));
       expect([...after.speakers], seed).toEqual([...plan.speakers]);
       for (const [k, q] of after.quotes) if (plan.quotes.get(k)?.lineId !== q.lineId) moved += 1;
-    }
+    });
+    expectNoSeedFailures(failures, 'every town');
     expect(moved, 'the added lines do take some cards (the test has teeth)').toBeGreaterThan(0);
     expect(floors, 'most of the towns are held whole').toBeLessThan(before.length / 2);
     vi.doUnmock('../../../src/data/voices/saidLines.js');
@@ -486,16 +500,23 @@ describe('V-4 (H) plumbing: a liar line\'s OWN card words are the card\'s to ans
     return [...vp.voicePlanOf(structuredClone(s), { audience: vp.OWNER_AUDIENCE }).quotes.values()].find((q) => q.liar) || null;
   }
   it('a line marked, at the LINE, with a card word its house does not hold is refused there; the whole group marked, the kind\'s line or no liar', async () => {
+    /** @type {string[]} */ const failures = [];
+    // seed-loop: collected — each case runs in its own try (the body awaits, so the sync helper cannot take it); every failure is listed and the whole list asserted after the loop
     for (const [seed, settType] of CASES) {
-      const s = generateBorn(seed, settType);
-      const before = await liarOver(s);
-      expect(before?.lineId, `${seed}: the liar speaks an office line`).toMatch(/^LIE\.office\./);
-      const group = String(before?.lineId).split('.').slice(1, -1).join('.');
-      const one = await liarOver(s, (lines) => { lines[group].find((/** @type {any} */ l) => l.id === before?.lineId).card = ['lodging']; });
-      expect(one?.lineId, `${seed}: the marked line is refused on ${before?.id}`).not.toBe(before?.lineId);
-      const all = await liarOver(s, (lines) => { for (const l of lines[group]) l.card = ['lodging']; });
-      if (all) expect(all.lineId.startsWith(`LIE.${group}.`), `${seed}: no ${group} line once all are refused`).toBe(false);
+      try {
+        const s = generateBorn(seed, settType);
+        const before = await liarOver(s);
+        expect(before?.lineId, `${seed}: the liar speaks an office line`).toMatch(/^LIE\.office\./);
+        const group = String(before?.lineId).split('.').slice(1, -1).join('.');
+        const one = await liarOver(s, (lines) => { lines[group].find((/** @type {any} */ l) => l.id === before?.lineId).card = ['lodging']; });
+        expect(one?.lineId, `${seed}: the marked line is refused on ${before?.id}`).not.toBe(before?.lineId);
+        const all = await liarOver(s, (lines) => { for (const l of lines[group]) l.card = ['lodging']; });
+        if (all) expect(all.lineId.startsWith(`LIE.${group}.`), `${seed}: no ${group} line once all are refused`).toBe(false);
+      } catch (e) {
+        failures.push(`${seed}: ${String(/** @type {Error} */ (e)?.message).split('\n')[0]}`);
+      }
     }
+    expect(failures, 'every case (the true count: each ran)').toEqual([]);
   }, 240_000);
 });
 
