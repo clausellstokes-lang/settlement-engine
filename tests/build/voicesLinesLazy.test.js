@@ -13,8 +13,10 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = process.cwd();
+// the repository found from this file, never the working directory (tests/lint/moduleScopeCwdRatchet.test.js, A4)
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const SRC = resolve(ROOT, 'src');
 const LINES = [resolve(SRC, 'data/voices/saidLines.js'), resolve(SRC, 'data/voices/liarLines.js')];
 const PLAN = resolve(SRC, 'domain/voices/voicePlan.js');

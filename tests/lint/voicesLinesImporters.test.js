@@ -13,10 +13,12 @@
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, relative, posix } from 'node:path';
+import { dirname, join, relative, posix } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { VOICES_FILES, VOICES_ROOT_REL, unnamedVoicesFiles } from '../../scripts/gen-voices-lines.mjs';
 
-const ROOT = process.cwd();
+// the repository found from this file, never the working directory (tests/lint/moduleScopeCwdRatchet.test.js, A4)
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const SRC = join(ROOT, 'src');
 const PLAN = 'src/domain/voices/voicePlan.js';
 
