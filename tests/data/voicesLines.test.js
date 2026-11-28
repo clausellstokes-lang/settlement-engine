@@ -16,11 +16,11 @@ import { CELL_READING, CHANGED_WORDS, CLASS_ANSWERS, NEEDS_ATOM, routeOf, NOUN_D
 const said = Object.entries(SAID_LINES).flatMap(([pool, rows]) => rows.map((row) => ({ pool, row })));
 const liar = Object.entries(LIAR_LINES).flatMap(([group, rows]) => rows.map((row) => ({ group, row })));
 
-describe('the said lines (the first load, 197 lines, and the second writers\' 65 and 48, appended: 310 in 53 pools)', () => {
+describe('the said lines (the first load, 197 lines, and the second writers\' 65, 48 and 5, appended: 315 in 54 pools)', () => {
   it('holds every line of the writer once, filed by its kind and state', () => {
-    expect(said).toHaveLength(197 + 65 + 48);
-    expect(Object.keys(SAID_LINES)).toHaveLength(53);
-    expect(new Set(said.map(({ row }) => row.id)).size).toBe(310);
+    expect(said).toHaveLength(197 + 65 + 48 + 5); // and writer A's five for the infiltrated crisis's own pool (V-3 (A))
+    expect(Object.keys(SAID_LINES)).toHaveLength(54);
+    expect(new Set(said.map(({ row }) => row.id)).size).toBe(315);
     const ABBR = { inst: 'institution', trad: 'tradition' };
     for (const { pool, row } of said) {
       const [, kind, state] = /^SAID\.(\w+)\.([\w-]+)\.\d+$/.exec(row.id) || [];
@@ -84,8 +84,8 @@ describe('the said lines (the first load, 197 lines, and the second writers\' 65
       for (const x of a.excludes || []) expect(at(k).excludes, k).toContain(x);
       for (const x of a.card || []) expect(at(k).card, k).toContain(x);
     }
-    expect(Object.keys(CHANGED_WORDS).length).toBe(10 + 24); // and the second writers' old re-wordings, A 18 and B 6 (G1-8)
-    expect(Object.keys(CLASS_ANSWERS).length).toBe(9 + 9 + 3); // and B's card words on nine more old inn versions (G1-8), and any-short.2's three (14:11)
+    expect(Object.keys(CHANGED_WORDS).length).toBe(10 + 24 + 18); // the second writers' old re-wordings, A 18 and B 6 (G1-8); B2's 20, two on keys above (V-3 (B))
+    expect(Object.keys(CLASS_ANSWERS).length).toBe(9 + 9 + 3 + 1); // B's inn card words (G1-8), any-short.2's three (14:11), any-short.3 T (V-3 (B))
   });
 
   it('carries every hand-read cell of the second files onto the versions it names (CELL_READING, G1-9)', () => {

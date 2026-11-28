@@ -272,6 +272,13 @@ describe('the chair\'s ruling V-3 (A): the infiltrated and the betrayed crises e
   it('crisis.infiltrated holds its own lines only, never a crisis.trust line', () => {
     for (const l of SAID_LINES['crisis.infiltrated'] || []) expect(l.id).toMatch(/^SAID\.crisis\.infiltrated\.\d+$/);
   });
+  it('crisis.infiltrated holds writer A\'s five lines (654214383), with the chair\'s two fixed words, so the infiltrated card speaks', () => {
+    const pool = SAID_LINES['crisis.infiltrated'] || [];
+    expect(pool.map((l) => l.id)).toEqual([1, 2, 3, 4, 5].map((n) => `SAID.crisis.infiltrated.${n}`));
+    expect(pool[1].versions.transactional.text).toBe('The new ones pay full price and never haggle.');
+    expect(pool[4].versions.transactional.text).toBe('Chatting takes up a good part of the working day.');
+    for (const l of pool) for (const v of Object.values(l.versions)) expect(v.text, l.id).not.toMatch(/\b(agents?|spies|spy|infiltrat)/i);
+  });
 });
 
 describe('the chair\'s ruling V-3 (C): the voices fill {crisisNoun} with the BARE noun (the lines say "the {crisisNoun}")', () => {
