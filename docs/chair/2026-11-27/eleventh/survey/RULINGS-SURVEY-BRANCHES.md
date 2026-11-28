@@ -105,3 +105,20 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   floor lesson): a criminal house is hideable by class, so ANY composition for a reader (the stamp, the player view) reads the
   criminal-house fact through the veil-invariant floor, never the full record, and a hideable tension likewise; a security
   case holds the reader's line byte-identical shown against hidden.
+
+## 16:16 UTC: S-A-5, A LANDING-STOPPER OF FINAL (READER SURVEY-1B's at-once note, 16:24 UTC, CONFIRMED by render): A DM's WORDS REPLACED ON THE DEFENSE SURFACES
+- THE FAULT (new with S-A-4 (2), d2ca58a45): a DM's edit of a house's description that equals a table line the final record
+  refuses (C dp-town-10 Yuguan, no gates: the Town watch's "…walk the night and hold the gates." typed through `applyUserEdit`)
+  prints as typed on the Institutions surfaces, but RE-ANSWERED ("…keep the peace.") on the PDF's Defense chapter, Foundry's
+  "Defense & Security" page and the owner's Defense tab once the town is saved and reopened. CAUSE (the reader's reading):
+  `institutionDescShown.js :: editedDescsOf` takes the edited set from `walkUserEdits(settlement)`, which walks `institutions[]`;
+  after a save the house's row in `defenseProfile.institutions.<kind>[]` is a separate object (with its own `_userEdits`, unwalked),
+  and S-A-4 (2) re-answers that copy by its text.
+- RULED: A HOUSE's COPY IS THE SAME HOUSE. Whether a description is the DM's is asked of the HOUSE, through the edits ledger's
+  one reader (as `isEdited` / `walkUserEdits`), never decided by which object holds the text: a Defense copy (and any other copy
+  `printRecord` or a tab prints) is matched to its source house by the house's stable identity, or reads the copy's own
+  `_userEdits` by the same reader; an edited description is printed as typed on EVERY surface. Red first with the reader's plant
+  (all 16 readings: 8 born, 8 saved, the owner's tabs, both reader tabs, the PDF's Institutions and Defense chapters, Foundry's two
+  pages); a test that holds the Defense copies under an edit (the reader's mutant F4 reds only the Institutions path today).
+  SURVEY-FINAL builds it after its merge of the line, as a commit on top; the survey's reader reads it as a delta. FINAL does
+  not land until it is in.
