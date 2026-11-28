@@ -122,3 +122,14 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   pages); a test that holds the Defense copies under an edit (the reader's mutant F4 reds only the Institutions path today).
   SURVEY-FINAL builds it after its merge of the line, as a commit on top; the survey's reader reads it as a delta. FINAL does
   not land until it is in.
+
+## 16:18 UTC: S-B-4, A GAP IN TABLE's NET (READER SURVEY-1B, 16:17 UTC, CONFIRMED by mutants; not a stopper): NO TEST HOLDS THE `place debt` NEED OF S-B2's FIVE DEBT LINES
+- THE FAULT: with the `place debt` mark removed from any of STRONG v14, COMFORTABLE v5, C3 v4, C3 v5 or MODERATE v5, 0 of 105 cases red:
+  "…owes money…" could print in a town that owes nothing and land green. The walker's words read only the side a row EXCLUDES
+  (the money claims), and the census cannot see an undeclared line.
+- RULED: A LINE THAT SAYS A TABLED CLAIM DECLARES IT, AND THE WALKER HOLDS BOTH SIDES OF EVERY ROW THAT HAS WORDS: the debt's own
+  words ("owes", "in debt", "the debt", "what it owes") require `needs: place debt`; "nothing laid by", "keeps nothing back", "no
+  money set aside" require `needs: nothing laid by`, in every printing pool of the six desks; a planted undeclared debt line reds
+  the walker. AND A CASE PER NEW LINE: each of the five (and the two fill lines of the WEALTHY and PROSPEROUS tiles when built)
+  printed on a born town that owes, and refused on one that owes nothing; each mutant above reds. SURVEY-TABLE builds it
+  right after its merge of the line, as a commit on top; the survey's reader reads it as a delta.
