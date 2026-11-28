@@ -33,3 +33,17 @@
 - **viabilityTruePage** :: "the edge: … (nothing laid by alone) still prints MODERATE v1" (the line's ruling 122-B-2 case). Under K1's id key (`dossierViewModel.js :: viabilitySeed` -> `pickKeyOf`), C dp-thorp-19 draws MODERATE **v4**, so it no longer shows the edge. Re-pinning to 4 would lose the meaning.
   - **Re-pointed to C dp-thorp-13**: the first C town (thorps, then hamlets, from 0) that under the id key holds "nothing laid by" alone (`owesDebtShown` false, `nothingLaidByShown` true) and prints MODERATE v1. Found by a probe of thorps, hamlets and villages; the first twelve: dp-thorp-13, 24, 36, 52, 73, 82, 95, 121, 126, 137, dp-hamlet-7, 14.
   - **The mutant** (CONFIRMED, never committed): `economyStateProse.js :: SOLVENT_LINES`'s DS-ECO-8 MODERATE v1 row widened from `['owes']` to `['owes', 'nothingLaidBy']`. The case reds (it prints v4); reverted, it is green.
+
+## At the join (the chair's rulings K1b-5 and K1b-6: the security file's draw-over-the-floor cases made able to fail)
+- **K1b-5 (42b662dd2), a new arm, not a re-point:** "0.10.0 TWIN, THE FLOOR ARM" in the CTR9 describe. It plants on the twin's own town (trad-shared-ctr9) a criminal "Weekly market" as its only market. Green on the join; red under READER 124's mutant M4 (`genesis.js :: heldBy` over `factsOf(settlement)`, the full record).
+- **K1b-6, `tests/security/traditionDescriptionSharedPage.test.js` :: "RULING 122-T-2: at 0.10.0 THE DRAW ASKS THE FLOOR …"**:
+  - **Why.** Under K1b's id key, trad-plant2-town-latin-0 draws no market rite, so M4 left the block green: it could not fail.
+  - **The re-point.** The town becomes trad-plant2-town-latin-1, the first of its series from 0 where both groups hold on the join and break under M4. Probed 0-15: -1, -3, -5, -6, -7, -9, -10, -13 and -15 break under M4; the rest do not. It is also the town UNIT 4b at 0.10.0 uses.
+  - **Kept.** The block's titles, its two plants and every expect, word for word.
+  - **Added.** The premise gains "the plant reaches the draw": a non-hideable catalogue market in the plant's place draws a rite on the market.
+  - **The mutants** (CONFIRMED, scratch worktrees, never committed):
+    - M4: the file is 4 red, 60 green: PLANT 2 0.10.0, 4b 0.10.0, the floor arm and this block's property;
+    - the join: 64 of 64 green.
+- **The sweep** (the rest of the file and `tests/security`, once; nothing else is an M4 case):
+  - The only other "RED FIRST … over the full record" case is RULING 122-T-5 (the rite of the fields). Its read is a different line, `genesis.js:218`, `fieldRiteRefused`'s farmland atom.
+  - Its own mutant M5 (that line over the full record) reds THE PROPERTY: it can fail. Unchanged.

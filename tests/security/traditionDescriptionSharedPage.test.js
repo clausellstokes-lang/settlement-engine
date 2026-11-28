@@ -927,9 +927,14 @@ describe('RULING 122-T-2: at 0.10.0 THE DRAW ASKS THE FLOOR: the owner\'s set an
   // Genesis at 0.10.0 holds a motif only where its needs answer at the floor (no house of the hideable class, every house
   // less its function eye), so a hide or a tag veil cannot move the drawn set, and the owner's view-time drop removes none
   // of it. RED FIRST (19e7a799f, the draw over the full record): the 4b town's rows were 1 shown, 3 hidden.
+  // RE-KEYED BY IDENTITY (point 124, RULING K1b-6): under K1b's id key trad-plant2-town-latin-0 draws no market rite, so a draw
+  // over the full record (READER 124's mutant M4) left this block green: it could not fail. trad-plant2-town-latin-1 is the
+  // first of its series from 0 where both groups hold on this tree and break under M4 (probed: -1, -3, -5, -6, -7, -9, -10,
+  // -13, -15 break; -0, -2, -4, -8, -11, -12, -14 do not), the town UNIT 4b at 0.10.0 already uses. The premise below asserts
+  // that the plant reaches the draw (a non-hideable market in its place draws a rite on the market).
   const lantern = { name: 'The Lantern Exchange', category: 'Economy', tags: ['market'] };
   const criminal = { name: 'Weekly market', category: 'Criminal', priorityCategory: 'criminal' };
-  const b = born('town', 'latin', 'trad-plant2-town-latin-0');
+  const b = born('town', 'latin', 'trad-plant2-town-latin-1');
   const plant = (house) => ({ ...b, institutions: [...b.institutions.filter((i) => !isMarketInstitution(i)), { ...house }] });
   const idOf = (house) => CARD_KINDS.institution.idOf(house);
   const p2 = plant(lantern);
@@ -945,6 +950,11 @@ describe('RULING 122-T-2: at 0.10.0 THE DRAW ASKS THE FLOOR: the owner\'s set an
   it('the premise: births of this engine, stamped 0.10.0, and the hide reaches the house', () => {
     for (const [, group] of GROUPS) for (const x of group) expect(x.generatorVersion).toBe('0.10.0');
     expect(GROUPS[1][1][1].institutions.some((i) => i.name === criminal.name)).toBe(false);
+    // the plant reaches the draw (RULING K1b-6): a NON-hideable catalogue market in the plant's place, which the floor holds,
+    // draws a rite that stands on the market (the market element, or the fair act)
+    const market = { name: 'Weekly market', category: 'Economy' };
+    expect(isHideableHouse(market)).toBe(false);
+    expect((sharedTraditionRowsOf(plant(market)) || []).filter((r) => r.element === 'market' || /\bFair\b/.test(`${r.name} ${r.chip}`)).length).toBeGreaterThan(0);
   }, 120000);
 
   it('the owner\'s set is the shared page\'s drawn set, and the row count a reader sees is the same shown, hidden and veiled', () => {
