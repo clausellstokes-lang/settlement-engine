@@ -1187,3 +1187,6 @@ See section 4, newest last.
   print the DM's words on FINAL 56dafd580 and on the merge of the merged tips; S-B-4's five mutants on 41d8aa4f0 each red; records
   against the line 0 on both merged branches (900 of 900, C and V); the merge of 41d8aa4f0 and 56dafd580 clean (67 files). Its
   whole report about 21:00 UTC. Told that S-D builds as commits after its fixed hashes (ruled 17:19).
+- 17:23 UTC, VOICES-ENGINE: V-2 and V-3 BUILT (7faf4f8d1; red first each): infiltrated's own pool (A's five lines), crisis.trust
+  declares recently_betrayed, the bare crisis noun (20 slotted versions), B2's twenty re-wordings, the id guard by its door (+5,
+  14 re-worded); 315 said in 54 pools, 53 liar. ACCEPTED as reported; NO "TIP?" until V-4 is built (V-4 (C) narrows V-2's cause).
