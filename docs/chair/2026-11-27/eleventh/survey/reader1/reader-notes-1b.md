@@ -584,3 +584,42 @@ execution unless a line says whose it is. Hours from `date -u`. The chair is ses
   REPRODUCED. Empties 0 | 0; one tile that printed nothing now speaks (V dp-village-58, WEALTHY v4: "Ioannotion is rich, and spends
   what it has as fast as it comes in."). A moved U2 town holding neither `place debt` nor `nothing laid by`: none. One U2 move is not a
   refused line but a new line outranking an admitted one (V, WEALTHY v2 to v5, a town that owes).
+
+## FINAL's DELTA AT THE FUNCTION LEVEL, EVERY RECORD OF C AND V — CONFIRMED (22:30 to 22:43 UTC; `scripts/an-finalfn.mjs`: the 1,800
+## saved records, FA 07b024fd8's own code against FB c76b07c6d's, each through its own bundle; `scripts/an-facts.mjs` for the facts)
+- THE FACTS THE UNITS READ (the join's own readers on the saved records): Very Safe towns C 0 | V 75 (3 thorps, 5 hamlets, 10 villages,
+  16 towns, 25 cities, 16 metropolises; 3 name no force); a crime wave C 119 | V 122; Very Safe with a wave V 5; Very Safe with an
+  organised criminal house on the live roster and no wave V 15. `storesMonthsOf(record) >= 3` against the atom `stores: ≥ 3`: 0 of
+  1,800 disagree (450 | 450 hold it): F1's tail reads the reading COMFORTABLE#4 declares. `crimeWaveStands` against the atom: 0 disagree.
+- THE STAMP: C 0 towns; V 2 towns (`defense:state.publicOrder`: DS-DEF-3, Y2's Safe#4: the builder's 0 | 2).
+- THE SAFETY LINE (`deriveSafetyLine`): the owner's moves in C 0 | V 20 (5 with the wave, 15 with the house: the builder's 5 and 15);
+  the reader's in C 0 | V 75 (every Very Safe town; "in the streets" from a village up, "here" in the 3 thorps and 5 hamlets: Y1-c).
+- A READER's HOUSE DESCRIPTION (default veil): C 0 | V 16 towns, 16 lines, all the Customs house of a metropolis ("...in and out by
+  road..." to "...by road or harbour..."; "...by the main roads." to "...via the port or main roads."; "...along the main roads." to
+  "...through the port or the main roads."): S-E-2's 16. The owner's descriptions 0; the Defense copies 0.
+- DAILY LIFE (`deriveDailyLife`): the fare C 24 | V 28 (F2), recent changes C 1 | V 3 (Y2's C3): the builder's counts. THE READER's
+  SLOTS EQUAL THE OWNER's eight public slots in all 1,800 at the default veil (the tab derives them live from the record it is handed).
+- THE HISTORY TAB's OPEN THREADS THE GATE CLOSES (S-E-4): 1 event in C dp-hamlet-26, 1 in V dp-hamlet-106; nowhere else.
+- THE DEFENSE COPIES (S-E-5): C 3,031 copies, 214 with no catalogue id; V 2,975, 265: every one of the 214 | 265 holds a name exactly
+  one roster house holds (0 absent, 0 shared), so each is matched after S-E-5.
+- `printRecordOf` with no audience returns the record itself in 1,800 of 1,800 (S-E-1's default).
+
+## AT ONCE (sent 22:53 UTC): A DM's OWN WORDS ARE REPLACED ON THE SHARED PAGE BY S-D-Y1-b — CONFIRMED BY RENDER
+- `src/domain/display/defenseDisplay.js :: deriveSafetyLine` (through `verySafeLineShown.js`, audience reader).
+- THE PLANT (`tools/hP.jsx`, `bootP.mjs`: the tree's own OutputContainer, the owner's page and a fresh shared page with the default
+  veil): V dp-city-8 born, stamped, saved and reopened (a JSON round trip); the safety sentence edited through the ledger
+  (`applyUserEdit(settlement, 'economicState.safetyProfile.safetyDesc', ...)`, an editable field of `EDITABLE_FIELDS.settlement`); saved
+  again. Typed: "Visitors can walk anywhere at any hour, and there is little crime; the garrison and city watch sees to that. Everyone
+  comes in by the gates, where the guard sees them. The adventurers' charter hall handles threats the watch cannot. At our table the
+  lamps are lit all night."
+- BASE 07b024fd8: the owner's Defense tab AS TYPED; the reader's AS TYPED. dd944d83b AND c76b07c6d: the owner's AS TYPED; the reader's
+  "The garrison and city watch keeps order in the streets. Everyone comes in by the gates, ... At our table the lamps are lit all
+  night.": the DM's first sentence replaced. The same with the stored sentence retyped verbatim and nothing added.
+- CAUSE, EXECUTED: `isEdited(record, path)` is true on the record and FALSE on `projectShareVeil(toPublicSafe(record), ...)`: the
+  settlement's own ledger does not reach the projection, so on a shared page the "a DM's own line is returned as written" branch never
+  runs. Nothing rewrote this sentence for a reader before Y1-b.
+- REACH: a Very Safe town (V 75; C 0) whose DM edits the sentence and keeps its first sentence. An edit that does not keep it prints as
+  typed on both pages. Y1-d adds a second reader branch on the same text match.
+- NOT S-E-2 (`scripts/plant-descedit.mjs`): a HOUSE's ledger reaches the projection (the projected house keeps `_userEdits`). V
+  dp-metropolis-4's Customs house, its stored "...by road..." line retyped through the ledger (verbatim, and with words added), prints
+  AS TYPED on the reader's page at c76b07c6d; unedited it prints "...by road or harbour...".
