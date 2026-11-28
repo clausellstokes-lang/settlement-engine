@@ -1167,3 +1167,16 @@ See section 4, newest last.
 - **WAITING ON:** READER 124 (the K2-3 delta and the scratch merge with the line), READER SURVEY-1B (about 20:00 UTC), READER
   VOICES (on d54b266ab; the V-2/V-3 delta follows when VOICES-ENGINE's combined tip comes), RENAME-BUILD (K4's proof, then K3-2),
   SURVEY-TABLE and SURVEY-FINAL (their S-B-4 and S-A-5 builds on the merged branches).
+
+## V41 (17:19 UTC on 2026-11-28): **V-4 RULED (ELEVEN VOICES CURES FROM THE VOICES READER's COLD READ OF C); K3-2's FIVE BUILD JUDGEMENTS RULED**
+- **V-4** (`survey/RULINGS-VOICES-ENGINE.md`): a person not in town says nothing (`npc.status`); the governed's lines never in the
+  governing's mouth ('depends' built; third-person lines take it alone: 59 of 101 seat-secure quotes on C were wrong); V-2
+  narrowed to the cast's own instigator power (it had silenced the losing side in 32 of 84 crises); the occupier's people sign
+  nothing; the shared crisis pools declare their kind (fractured is not a void); one plan on every surface (the PDF and session
+  forgot the custom traditions: 45 towns); the three guards read one list of the voices' files; the liar's office lines, the
+  watch, hall and lodging words declare their houses; "a body" read from the record; undeclared claims of plenty hand-read.
+  The readings (B), (E), (I), (K) come to the chair before they are built. WIDEST: (D); the reader is asked to judge it.
+- **K3-2's judgements** (`rename/RULINGS-RENAME-BUILD.md`): `kind.body` accepted as a fifth verdict; the faces table pinned
+  append-only; the chunks by a real build; THE EIGHT UNROUTED CLASSIFIERS MEASURED IN THE PROOF (every power renamed, at least 30
+  firings each), routed if any moves, not exempted on a guess; A5's limit stands.
+- READER 124 on the K2-3 delta: DM words rewritten 900 → 0, a revert printing the old name 896 → 0 on C (its 16:37 status).
