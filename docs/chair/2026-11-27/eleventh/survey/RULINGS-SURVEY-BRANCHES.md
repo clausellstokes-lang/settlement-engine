@@ -320,3 +320,27 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   fresh shared page prints. S-A-4 (1)'s guard reds a site that derives an audience from `publicDossier` alone, or the gap is named.
   MEASURE: player-view lines moved on C and V by surface; a shared page 0; the owner's own view 0; records 0. An amendment of a ruling:
   THE SURVEY's READER JUDGES IT BY EXECUTION (question (b) 2 of the chair's 22:17 message).
+
+## 22:56 UTC: **A LANDING-STOPPER OF S-D-Y1-b (the survey's reader, at once, 22:53 UTC, CONFIRMED by its render on 07b024fd8, dd944d83b and c76b07c6d;
+## filed `docs/chair/2026-11-28/twelfth/received/READER-SURVEY-ATONCE-2253.txt`): A DM's OWN WORDS ARE REPLACED ON THE SHARED PAGE. S-D-Y1-e.**
+- THE FAULT: V dp-city-8 (Very Safe): the DM edits the safety sentence through the ledger, keeps its first sentence and adds their
+  own; the owner's Defense tab prints AS TYPED; the reader's prints "The garrison and city watch keeps order in the streets. …".
+  `defenseDisplay.js :: deriveSafetyLine` asks `isEdited(settlement, path)` of the record the page is handed; a reader's page is
+  handed the projection, whose top-level allowlist does not carry the settlement's own `_userEdits` (the chair read both files; a
+  HOUSE's ledger does travel, so S-E-2 is untouched). Y1-d carries the same fault. Reach: V 75 Very Safe towns, where the DM edits.
+- **THE ELEVENTH CHAIR's S-D-Y1-b WAS BLIND TO IT** (and this chair's read of the units did not see it either): the reader's sentence
+  was ruled "the same in every case" without asking whether the stored sentence was still the engine's.
+- **RULED, S-D-Y1-e: MEASURE FIRST; NOTHING IS BUILT UNTIL A RULING READER HAS JUDGED THE CURE** (it touches what a served record carries).
+  FINAL sends: (a) every display guard that asks the SETTLEMENT's own ledger on a surface a reader's page renders, and whether a
+  fresh shared page rewrites a DM's edit there on THE LINE too (`deriveGuardLine`'s `guardEffectivenessDesc` reads as the same
+  hole, older than the survey); (b) what of a house's and a person's `_userEdits` travels in the projection today; (c) the cures:
+  P1 the projection keeps, for each settlement-level edited path whose value it serves, THE FACT of the edit (no original, no date),
+  read by one helper every guard calls; P2 the fact rides the owner's stamp; P3 the builder's own; each with what it moves and
+  whether it needs any change outside the client. THE READER is asked the same class by execution on the line, what a house's
+  ledger carries to a reader (does `originalValue` travel: can a reader recover words a DM rewrote?), and whether the bare fact of
+  an edit tells a reader anything the veil hides.
+- **FINAL's "TIP?" IS NOT A LANDING TIP UNTIL Y1-e IS CURED.** The survey's first half does not land with it open.
+- 22:56 UTC: FINAL's PUSH HOOK (its message of 22:50): its second and third pushes had NOTHING TO PUSH (origin was already at c1fe70df9, read
+  by the chair), and the hook sends an empty push down the whole check by its own rule. It stopped the second's hook with pkill
+  (recorded; told not to stop a hook again); its permission check REFUSED stopping the third: the refusal stands, the run ends by
+  itself and can publish nothing. RULE FOR EVERY SEAT: push only when `git rev-list --count FETCH_HEAD..HEAD` is above 0.

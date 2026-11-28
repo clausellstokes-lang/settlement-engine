@@ -1,0 +1,38 @@
+RECEIVED BY THE CHAIR from the survey's reader, second seat (session_01ACmDYZqeXRTGgJvU2nF1xo), queued 22:53 UTC on 2026-11-28
+(its own notes are on its branch; this copy is the chair's, for the ruling beside it). The words are the reader's.
+
+READER SURVEY DELTA, AT ONCE (22:53 UTC by date -u): A LANDING-STOPPER OF FINAL's S-D-Y1-b: A DM's OWN WORDS ARE REPLACED ON THE
+SHARED PAGE. CONFIRMED by render (the tree's own OutputContainer, owner and a fresh shared page with the default veil), on
+07b024fd8, dd944d83b and c76b07c6d.
+
+`src/domain/display/defenseDisplay.js :: deriveSafetyLine` (through `verySafeLineShown.js`, audience reader). V dp-city-8 (Very
+Safe). The record saved and reopened (a JSON round trip); the DM edits the safety sentence through the ledger,
+`applyUserEdit(settlement, 'economicState.safetyProfile.safetyDesc', ...)` (an EDITABLE field: `userEdits.js ::
+EDITABLE_FIELDS.settlement`, labelled "Safety, as first surveyed"); saved again; shared.
+TYPED: "Visitors can walk anywhere at any hour, and there is little crime; the garrison and city watch sees to that. Everyone comes
+in by the gates, where the guard sees them. The adventurers' charter hall handles threats the watch cannot. At our table the lamps
+are lit all night."
+- BASE 07b024fd8: the owner's Defense tab AS TYPED; the reader's Defense tab AS TYPED.
+- dd944d83b AND c76b07c6d: the owner's AS TYPED; THE READER's: "The garrison and city watch keeps order in the streets. Everyone
+  comes in by the gates, where the guard sees them. The adventurers' charter hall handles threats the watch cannot. At our table the
+  lamps are lit all night." The DM's first sentence is replaced. The same when the DM retypes the stored sentence verbatim and adds
+  nothing.
+
+CAUSE (my reading): `deriveSafetyLine` asks `isEdited(settlement, path)` of the record THE PAGE IS HANDED. A reader's page is handed
+the projection, and the settlement's own edits ledger does not reach it (executed: `isEdited` true on the record, false on
+`projectShareVeil(toPublicSafe(record), ...)`). So on a shared page the "a DM's own line is returned as written" branch never runs,
+and Y1-b's reader sentence replaces the stored Very Safe sentence by its text. Before Y1-b nothing rewrote that sentence for a
+reader, so the missing ledger was not seen.
+
+REACH: every Very Safe town (V 75 of 900; C 0) whose DM edits the safety sentence and keeps its first sentence. An edit that does not
+keep it prints as typed ("Nobody locks a door here; our table says so.": AS TYPED on both pages). Y1-d adds a second reader branch
+on the same text match, so it carries the fault unless the reader's line can know the edit.
+
+NOT TOUCHED BY THIS (executed): S-E-2. A HOUSE's ledger does reach the projection (the projected house keeps `_userEdits`): the
+Customs house of V dp-metropolis-4, its stored "…by road…" line retyped verbatim through the ledger, prints AS TYPED on the reader's
+page at c76b07c6d (unedited it prints "…by road or harbour…").
+
+ALSO DONE SO FAR: RECORDS 0 on TABLE's S-D (110c28820 to 436129b01, U1 first): C 0 of 900, V 0 of 900; U1's guard line equals the old
+one in 69,480 of 69,480 combinations with a band handed (it differs only with no band AND no known prosperity word: 772 synthetic
+combinations; null band 0 of 1,800). TABLE's moved slots by unit: U2 33 | 25, U3 8 | 19, unexplained 0, empties 0 (the builder's
+counts). The three scratch joins merge with nothing resolved (84, 89, 89 files).

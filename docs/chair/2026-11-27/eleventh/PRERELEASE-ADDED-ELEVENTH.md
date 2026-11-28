@@ -130,3 +130,8 @@
   voice card and, through spent mouths and the tab's cap, other cards (the ruling power: 639 of 900 C towns move; another card in 263).
   OWED: a key for a power's card that a rename keeps (a stored field at the rename, where K3 stores `kind`): measured and proposed at
   the voices' join with 124b, a ruling reader before it binds, named for the owner (a stored shape). With A15 above: one cure, one key.
+- (22:56 UTC on 2026-11-28, the twelfth chair, from VOICES-ENGINE's reading of `InstitutionsTab.jsx :: institutionsWithServices`; PLAUSIBLE, not
+  rendered) A RUINED house still shows on the Institutions tab as an ordinary card (label, services, backers, face) with no ruined
+  mark: the tab reads the raw roster and its status tag knows only Impaired / Reduced / Vulnerable. The voices no longer quote it
+  (0beebcb4a). OWED: a measure by render on a played world (a house the world pulse has ruined: what every tab, the PDF and a shared
+  page show of it), then the chair rules; a unit of the prerelease list, not the voices'.

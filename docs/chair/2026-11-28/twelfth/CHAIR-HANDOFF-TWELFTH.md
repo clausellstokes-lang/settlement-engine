@@ -130,3 +130,9 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   the DM's words rewritten 0 of 3,600 edited homes; back byte for byte 1,800; no test weakened in the 49 files that differ (expects
   1,813 to 1,912). Its 27 placeholder variants (12 faulty today) are K2-9's baseline, sent to the builder with two fail-closed
   cases. The reader AGREES K2-10 does not stop the landing.
+- 22:56 UTC: **A LANDING-STOPPER IN THE SURVEY (the reader, 22:53): S-D-Y1-b replaces a DM's kept first sentence on a shared page** (the
+  page cannot know the edit: the settlement's own ledger does not travel). RULED S-D-Y1-e: FINAL measures first, a ruling reader
+  judges the cure before it binds; FINAL's "TIP?" is not a landing tip until then. The reader also has RECORDS 0 on TABLE's S-D
+  (C 0, V 0 of 900). FINAL's push hook: two empty pushes ran the whole check (cause found by the chair on origin); one refusal
+  stands. VOICES-ENGINE (22:53): any-casts typed (41 to 0), the cwd roots back; a ruined house still shows as an ordinary card on
+  the Institutions tab (to the prerelease list, a measure).
