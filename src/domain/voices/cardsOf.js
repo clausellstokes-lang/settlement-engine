@@ -89,6 +89,18 @@ export const WRONGED_FIT = Object.freeze(/** @type {Record<string, ReadonlyArray
   want: Object.freeze(['grain', 'field']),
 }));
 
+/**
+ * THE CHAIR'S RULING V-3 (C): the crisis's noun as the VOICES' lines want it, BARE ("siege", "outbreak", "famine", "war").
+ * The lines say "the {crisisNoun}" (their slot values tried were the bare nouns), and `crisisStoppedRow.js :: crisisNounOf`
+ * gives the page's own reading, "the siege", which this leaf does not change for its other readers. Null where the
+ * crisis has no noun (a line with the slot then is not spoken there).
+ * @param {string} kind @returns {string | null}
+ */
+export function voiceCrisisNounOf(kind) {
+  const n = crisisNounOf(kind);
+  return n ? n.replace(/^the\s+/i, '') : null;
+}
+
 /** A rite's act → its pool (A-keys §5: the acts of `data/traditionCorpus.js`). */
 const TRADITION_ACT_POOLS = Object.freeze(['feast', 'fair', 'procession', 'offering', 'vigil', 'contest']);
 
@@ -155,7 +167,7 @@ export function cardsOf(settlement, options = {}) {
   const npcs = /** @type {Record<string, any>[]} */ ((Array.isArray(s.npcs) ? s.npcs : []).filter((n) => n && typeof n === 'object'));
   const byId = new Map(npcs.map((n) => [str(n.id), n]));
   const crises = composeCrisisPage(s);
-  const crisisNoun = crises.length ? crisisNounOf(crises[0].type) || '' : '';
+  const crisisNoun = crises.length ? voiceCrisisNounOf(crises[0].type) || '' : '';
   const castIds = new Set(crises.flatMap((c) => c.cast.filter((r) => r.kind === 'npc').map((r) => str(r.id))));
   const institutions = /** @type {Record<string, any>[]} */ ((Array.isArray(s.institutions) ? s.institutions : []).filter((i) => i && typeof i === 'object'));
   const instByName = new Map(institutions.map((i) => [str(i.name), i]));
@@ -194,7 +206,7 @@ export function cardsOf(settlement, options = {}) {
     push({
       kind: 'crisis', id: crisisCardId(c), tab: 'crisis', label: c.label, state: group || '', pools: group ? [`crisis.${group}`] : [],
       weight: 'weighty', silent: group ? null : 'no-pool', tiers: [/** @type {Record<string, any>[]} */ (cast), npcs],
-      fill: { crisisNoun: crisisNounOf(c.type) || '' }, exclude: cause,
+      fill: { crisisNoun: voiceCrisisNounOf(c.type) || '' }, exclude: cause,
     });
   }
 
@@ -205,7 +217,7 @@ export function cardsOf(settlement, options = {}) {
     if (!family || ['criminal', 'works', 'exotic', 'access'].includes(family)) return { family, silent: `family-${family}`, pools: [], state: '', fill: {}, marked: false };
     if (isHideableHouse(inst)) return { family, silent: 'hideable', pools: [], state: '', fill: {}, marked: false };
     const stopped = rowStoppedBy(s, 'house', inst, stopping);
-    if (stopped) return { family, silent: null, pools: ['institution.any-crisismarked'], state: 'crisismarked', fill: { crisisNoun: crisisNounOf(stopped) || crisisNoun }, marked: true };
+    if (stopped) return { family, silent: null, pools: ['institution.any-crisismarked'], state: 'crisismarked', fill: { crisisNoun: voiceCrisisNounOf(stopped) || crisisNoun }, marked: true };
     const short = rowShortOf(s, 'house', inst);
     if (short && isVentureMark(short)) return { family, silent: 'failing', pools: [], state: 'failing', fill: {}, marked: true };
     if (short) return { family, silent: null, pools: ['institution.any-short'], state: 'short', fill: short.split(/\s+/).length <= 2 ? { good: short } : {}, marked: true };

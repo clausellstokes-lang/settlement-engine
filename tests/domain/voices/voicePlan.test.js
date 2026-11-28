@@ -11,15 +11,15 @@
  */
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { VOICES_TUNING } from '../../../src/domain/voices/voicesTuning.js';
-import { KNOWN_MOUTHS, OWNER_AUDIENCE, pickKeyOf, quoteFor, speakerAdmits, temperOf, voicePlanOf } from '../../../src/domain/voices/voicePlan.js';
-import { CRISIS_GROUP, TENSION_GROUP, VOICE_TABS, isLawfulSpeaker } from '../../../src/domain/voices/cardsOf.js';
+import { KNOWN_MOUTHS, OWNER_AUDIENCE, filled, pickKeyOf, quoteFor, speakerAdmits, temperOf, voicePlanOf } from '../../../src/domain/voices/voicePlan.js';
+import { CRISIS_GROUP, TENSION_GROUP, VOICE_TABS, isLawfulSpeaker, voiceCrisisNounOf } from '../../../src/domain/voices/cardsOf.js';
 import { CARD_WORDS, cardWordHolds } from '../../../src/domain/voices/cardWords.js';
 import { catalogIdForName, institutionalCatalog } from '../../../src/data/institutionalCatalog.js';
 import { SAID_LINES } from '../../../src/data/voices/saidLines.js';
 import { LIAR_LINES } from '../../../src/data/voices/liarLines.js';
 import { allegianceOf } from '../../../src/domain/people/allegiance.js';
 import { cardHouseOf } from '../../../src/domain/people/cardPowers.js';
-import { declarationAdmits } from '../../../src/domain/facts/factVocabulary.js';
+import { CRISIS_KIND_WORDS, declarationAdmits } from '../../../src/domain/facts/factVocabulary.js';
 import { factsOf } from '../../../src/domain/facts/factsOf.js';
 import { composeCrisisPage } from '../../../src/domain/crisis/crisisPage.js';
 import { STAKE_REASONS } from '../../../src/domain/crisis/crisisCast.js';
@@ -271,6 +271,32 @@ describe('the chair\'s ruling V-3 (A): the infiltrated and the betrayed crises e
   });
   it('crisis.infiltrated holds its own lines only, never a crisis.trust line', () => {
     for (const l of SAID_LINES['crisis.infiltrated'] || []) expect(l.id).toMatch(/^SAID\.crisis\.infiltrated\.\d+$/);
+  });
+});
+
+describe('the chair\'s ruling V-3 (C): the voices fill {crisisNoun} with the BARE noun (the lines say "the {crisisNoun}")', () => {
+  it('over every crisis kind and every version with the slot: no "the the", no article missing', () => {
+    const slotted = [...said, ...Object.values(LIAR_LINES).flat()].flatMap((l) => Object.entries(l.versions).filter(([, v]) => v.text.includes('{crisisNoun}')).map(([t, v]) => [l.id, t, v.text]));
+    expect(slotted.length).toBeGreaterThan(0);
+    let named = 0;
+    for (const kind of CRISIS_KIND_WORDS) {
+      const noun = voiceCrisisNounOf(kind);
+      if (!noun) continue;
+      named += 1;
+      expect(noun, kind).not.toMatch(/^(the|a|an)\s/i);
+      for (const [id, t, text] of slotted) {
+        const out = filled(text, { crisisNoun: noun });
+        expect(out, `${id} ${t} ${kind}`).not.toMatch(/\bthe the\b/i);
+        expect(out, `${id} ${t} ${kind}`).toMatch(new RegExp(`\\bthe ${noun}\\b`, 'i'));
+      }
+    }
+    expect(named, 'the kinds with a noun (siege, outbreak, famine, war)').toBe(4);
+  });
+  it('on the seven towns, every card fills the bare noun and no quote doubles the article', () => {
+    for (const { seed, plan } of plans()) {
+      for (const c of plan.cards) expect(String(c.fill.crisisNoun || ''), `${seed} ${c.kind}:${c.id}`).not.toMatch(/^the\s/i);
+      for (const q of plan.quotes.values()) expect(q.text, seed).not.toMatch(/\bthe the\b/i);
+    }
   });
 });
 
