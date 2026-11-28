@@ -327,9 +327,10 @@ describe('SURVEY S-B2: the solvency slots beside a place debt, and beside nothin
   const SOLVENT = new Set(['COMBINATION C3: the middle rungs#1', 'COMBINATION C3: the middle rungs#2', 'MODERATE#1', 'MODERATE#3', 'COMFORTABLE#1', 'COMFORTABLE#2',
     ...[1, 3, 4, 8, 9, 10, 11, 12].map((v) => `Economic Survival: STRONG#${v}`)]);
   test('a place that owes prints no solvency claim in any of the four slots, and none of them is empty', () => {
-    // RE-POINTED by RULING 122-B-5 at the merge of points 122 and 123: dp-thorp-8 and dp-town-48 owed by the Debt Crisis hook
-    // alone, which is no debt in force; they leave the list (the line's 122-B-4 block pins that they owe for no one).
-    const OWE = ['C:dp-thorp-0', 'C:dp-thorp-29', 'C:dp-town-83', 'C:dp-town-133', 'V:dp-village-6', 'V:dp-city-2'];
+    // RE-POINTED by RULING 122-B-5 at the merge of points 122 and 123: C dp-thorp-8 and dp-town-48 and V dp-village-6 owed by the
+    // Debt Crisis hook alone, which is no debt in force; they leave the list (the line's 122-B-4 block pins that C's two owe for no
+    // one; V dp-village-6 now prints C3 v1, a margin line beside no debt).
+    const OWE = ['C:dp-thorp-0', 'C:dp-thorp-29', 'C:dp-town-83', 'C:dp-town-133', 'V:dp-city-2'];
     const got = OWE.map((key) => { const s = born(key); const r = slots(s); return [key, owesDebtShown(s), Object.values(r).filter((v) => SOLVENT.has(v) || v === 'EMPTY')]; });
     expect(got).toEqual(OWE.map((key) => [key, true, []]));
   }, 240000);
