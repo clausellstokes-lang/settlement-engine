@@ -251,3 +251,24 @@ reader judged the chair's ruling, as asked):**
   to (its keeper, works-there and watch-officer mouths) and their OWN person card ('own-person'); never a power's card (theirs is
   silent), the crisis, a rite, a tension, or another house's card. Red first: the reader's seven print again; the local rite stays
   silent; zero occupier quotes elsewhere.
+
+**V-4's LAST THREE (19:00 UTC; READER VOICES's replan of all 1,800 saved records on 67d59853d at 18:59 UTC, CONFIRMED; every V-4 cure holds:
+admission refused 0, the speaker rule 0, infiltrated from its own pool, nobody-rules 0, food under hunger 0, instigators 0, occupier members
+only on their own house or person card, the dead quoted 0, "the the" 0, the PDF's plan equal to the screen's 900 of 900):**
+- **B-2: (B)'s TARGET MISSED; THE CURE IS LINES, NOT ORDER.** `SAID.power.seat-secure.5` (the members' "we") is 88 of C's 103 secure-seat
+  quotes (85%) and 63 of V's 79 (80%), against "no line above one in four". The flip to [others, members] cannot help where nobody is
+  governed: in 81 | 61 of those cards everyone named belongs to the seat's power (thorps and hamlets). RULED: VOICES-LINES-2 A writes SIX
+  member lines for `power.seat-secure` (`SAID.power.seat-secure.9` to `.14`, speaker `member`, the four tempers, each a different thing a
+  member of a small ruling body notices, true where the members are everyone named in a small place); the chair reads them; VOICES-ENGINE
+  imports them as G1-8's were. The measure after: .5 under one in four. The tiers stay [others, members].
+- **I-2: (I)'s SAMENESS COST IS PAID WITH LINES.** The hired houses now share three watch lines (.2 C, .4, .5): V's most-printed sentence
+  rises from 26 towns (2.9%) to 34 (3.8%) ("Not every weapon on the rack would last a real fight."); the person kind's top share 5.0% |
+  5.2% (from 3.3% | 3.7%); nothing false. RULED: VOICES-LINES-2 B writes FIVE lines for the hired houses (in `institution.watch-ordinary`,
+  each version declaring a new card word `hired force`: the Mercenary quarter, Hired blades, the Adventurers' charter hall, the Free
+  company hall, the adventurers' guilds), the four tempers, each a different thing noticed at a hired company's hall. The person kind's
+  rise: NAMED, measured again after the import.
+- **D-2b: AN OCCUPIER's OWN PERSON CARD TAKES HIS OWN HOUSE's LINES.** D-2 brought back six of the reader's seven; the seventh, dp-village-86
+  (C), the waystation keeper Rudolf Schulz's own person card, is `no-line`: `speakerAdmits` gives an occupier's member only 'own-person'
+  on a person card, and his card's lines carry 'keeper' / 'works-there' of his own house. RULED: on an occupier member's OWN person card,
+  the keeper, works-there and watch-officer mouths of HIS OWN house admit him too (D-2's "their own house and person" read whole). Red
+  first: dp-village-86. Folded into the coming "TIP?".
