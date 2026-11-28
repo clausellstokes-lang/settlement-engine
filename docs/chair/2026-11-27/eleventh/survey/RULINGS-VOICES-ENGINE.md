@@ -315,3 +315,9 @@ V 9; (K) held by its four red towns (the saved runs keep no crisis). The voices 
 - THE DELTA OWED, ONE SMALL TIP: the probe (the seat-crisis silences by town; the seven occupier cards restored), the build, the sizes and
   the boot smoke; A3 + B3 imported; V-5's twelve cases (the reader named them at 19:58: the twelfth is "criminal houses" and "hideable
   houses" as two rules; its four equivalents named); V-6.
+- **V-2's GATE RED (20:00 UTC; READER VOICES at 19:58 UTC, CONFIRMED by the file alone on each commit):** `tests/lint/tuningRegister.walker.test.js` "the
+  measured tree matches the committed inventory exactly" reds from 45f4bc31a on (green at d54b266ab): "crisisCast.js#CRISIS_CAST_TUNING:
+  dependents moved", because V-2's `cardsOf.js` imports `STAKE_REASONS` (a vocabulary) from `crisis/crisisCast.js`, which holds the tuning
+  table. No tuning value moved. RULED: THE REGISTER's OWN DOOR (`TUNING_INVENTORY_REFREEZE='VOICES-ENGINE' TUNING_INVENTORY_NOTE='V-2: cardsOf
+  reads STAKE_REASONS, a vocabulary; no tuning value moved'`), its own commit, the plain run after as the receipt; in the next small TIP.
+  (Not a leaf move: it would touch the crisis cast's core for a dependents line.)
