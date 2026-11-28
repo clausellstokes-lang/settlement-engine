@@ -145,6 +145,9 @@ The shas below are what each branch held on origin at 20:27 UTC. §8 gives each 
 - **Branch:** `lane/reader-124-2026-11-28` at **70288ff76**.
 - **Pause state:** `rename/reader/PAUSE-STATE.md`.
 - **Owed:** its whole report on 864b6e493. The pause state says whether it is done, partial or not written.
+- **AT THE PAUSE** (from its own transcript): it had not seen the 20:22 order. Its report was a DRAFT in its scratch (`/home/user/r124/report-draft.txt`), with runs queued to about 21:00.
+  - Its figures so far, on 1,800 births: the DM's words rewritten 1,800 to 0; a revert prints the old name 1,788 to 0; records moved 0; every page re-dealt once (C 900/900, V 900/900).
+  - **20:53 UTC: sent a "now" message:** stop the queues, push the report as it stands (partial, marked) with the notes, and write PAUSE-STATE. Its reply goes in §8.
 - **Found so far:** the point's two build reds are K2-6's one fault (vendorPdfLazy's absence arm, engineChunkLazy's preload arm). The base's 13 build rows are the line's own.
 - **A new reader's job:** finish the report, then give the join's last word on K2-4 to K2-7, the merge, K-REG-2's re-record and the 47-title trace.
 
@@ -184,7 +187,15 @@ The shas below are what each branch held on origin at 20:27 UTC. §8 gives each 
 - **Branch:** `lane/survey-final-wip-2026-11-28` at **5b2cb3e9c**.
 - **Pause state:** `survey/final/PAUSE-STATE.md`.
 - **Accepted:** S-D (b99b16928) and S-D-Y1-b (dd944d83b).
-- **Owes, in order:**
+- **AT THE PAUSE** (from its own transcript, 20:35 UTC): it had not seen the 20:22 order and was waiting on a long run. **Five units were BUILT, each red first, but NOT PUSHED.** They are listed below. A census on all 1,800 (`run-se.sh`) was running in the background.
+  - a5aa779cf, Y1-c: the Very Safe sentences become a declared table; a "streets" line needs at least a village; smaller places get the twins.
+  - 644b22e66, S-E-1: a test per gate on its mutant; `printRecordOf` takes the caller's stated audience.
+  - d5c3601e8, S-E-2: a reader's house description is re-answered over the floor. It re-points four existing assertions that the ruling overrules.
+  - c34c45a26, S-E-4: the owner's History tab reads the gated record.
+  - c76b07c6d, S-E-5: a Defense copy with no catalogue id matches by a unique name.
+- **20:53 UTC: sent a "now" message** (it interrupts the turn): push the five first, stop the census, keep its harness as .txt, write PAUSE-STATE. Its reply goes in §8.
+- **If the five are not on origin, look for patch files under `survey/final/`.** If those are missing too, the five are lost with its container, and the units are rebuilt from the rulings.
+- **Owes, in order** (before the five were built):
   1. S-D-Y1-c: the twins below a village.
   2. S-D-Y1-d: a tension's existence is never hidden, so a wave town's reader line reads (i). This follows the floor lesson: X-21b (a card is never hidden whole) and X-21e (criminal and clandestine houses hide whole).
   3. S-E-1, S-E-2, S-E-4 and S-E-5.
