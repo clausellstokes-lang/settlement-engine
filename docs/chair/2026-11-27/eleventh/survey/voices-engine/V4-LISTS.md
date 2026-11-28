@@ -93,3 +93,22 @@ READ AND KEPT as a judgment, a conditional, or no claim of the town's state:
 - learning.5 W, feast.4 W (your G1-3 read), inn-ordinary.6 W, vigil.4 W, show-ordinary.3 W, contest.4 W;
 - lesser-standing.3 T and .8 T (a power's boast of its own work);
 - tension.threat.5 W, tension.want.3 W.
+
+## (H) THE OFFICE LINES' WORDS (the plumbing is built, 1d4e550b7; these lists wait for your word, as (I)'s do)
+
+An office line lands only on a hall or watch house (`office.hall`) or a temple, care or learning house (`office.faith`);
+a customs house is `market` and never draws one. Each word below is a NEW card word, declared on the LINE (all four tempers).
+| line | names | word | catalogue ids |
+|---|---|---|---|
+| hall.1 | loads, tolls, inspectors | `takes tolls` | gates_if_walled, city_walls_and_gates, massive_walls_and_fortifications, town_walls, lord_s_reeve, village_reeve, lord_s_steward, city_administration, noble_governor |
+| hall.2 | permits | `grants permits` | town_council, mayor_and_council, guild_governance, merchant_oligarchy, town_hall, city_administration, guild_consortium, city_state_government, democratic_assembly, city_hall, palace_government_complex, noble_governor, royal_seat, lord_s_steward |
+| hall.5 | the tax lists | `keeps the tax lists` | lord_s_reeve, village_reeve, lord_s_steward, lord_s_appointee, town_council, mayor_and_council, town_hall, merchant_oligarchy, city_administration, city_state_government, city_hall, noble_governor, palace_government_complex, royal_seat |
+| faith.1 | gifts to the poor | `gives alms` | parish_church, parish_churches_2_5, parish_churches_10_30, parish_churches_50_100, priest_resident, monastery_or_friary, multiple_monasteries, major_monasteries_5_10, cathedral_10_000_only, great_cathedral, almshouse, foundling_home |
+| faith.2 | night prayers; the sick at night | `keeps a night door` | the twelve of `gives alms`, and small_hospital, major_hospital, hospital_network |
+| faith.4 | the store room for the needy | `stores for the needy` | the twelve of `gives alms` |
+| faith.5 (MINE) | those staying in its care | `takes people in` | monastery_or_friary, multiple_monasteries, major_monasteries_5_10, almshouse, foundling_home, small_hospital, major_hospital, hospital_network |
+- KEPT OPEN: hall.3 (complaints followed up) and hall.4 (rulings, fines): any hall or watch house hears complaints;
+  faith.3 ("an honest place") claims no work. faith.5 is not in the ruling: that line is my reading, for your word.
+- NOT IN ANY: the wayside shrine, burial grounds, the druid circle and the elder grove (no alms, no store, no one at
+  night); the apothecaries, midwife and alchemists; the whole learning family (Academy of magic, Scroll scribe: the
+  reader's houses). An office liar there draws faith.3 or the criminal house's kind.
