@@ -77,3 +77,13 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
 - NEXT: FINAL's five unread units read by the chair (before its "TIP?"); the join's new tip from RENAME-BUILD, then four shards
   (label LAND124) and READER 124's last word, then the landing ASKED OF THE OWNER; a writer for V-6-a's gaps when the list comes;
   a voices reader at "IMPORT?"; the survey's join when FINAL's "TIP?" and the reader's delta are in.
+- 22:18 UTC: ALL FIVE SEATS ARE RUNNING (`list_sessions`, children): RENAME-BUILD reading; VOICES-ENGINE has the ruin filter's cure green
+  and is committing; the survey's reader reading; SURVEY-FINAL at its first push; READER 124 reading. THE CHAIR READ FINAL's five
+  unread units (the `src` diff whole, every changed test file): as ruled; one point of the chair's own, S-E-4-b (the player view is
+  a reader's audience), sent to FINAL and recorded (commit 700251706, LOCAL); two questions put to the survey's reader.
+- THE CHAIR's ONE SCHEDULED CHECK-IN: 23:19 UTC (trig_01MPhQ8uvUhFVkAmFde3hsVY, a one-shot into this session; each check-in sets the
+  next). Nothing else is scheduled.
+- A CORRECTION (rule 29): the chair's two messages to FINAL and to the survey's reader carry "22:20 UTC" typed by hand; the clock
+  read 22:17 when they were sent. Every later hour is from `date -u` in the command that writes it.
+- THE RECORD IS STILL LOCAL (three commits on `/home/user/wt/chair`: feab97c0e, 0d182ac94, 700251706, and this one): it waits on
+  the owner's word on pushes (W-1).
