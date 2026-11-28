@@ -1,0 +1,47 @@
+RECEIVED BY THE CHAIR from READER 124, second seat (session_01ACmDYYkyxAhk4sC2A4TgoG), queued 22:40 UTC on 2026-11-28. Filed as
+received (the reader's own commit is refused by its permission check). The words are the reader's.
+
+1. THE CENSUS AND THE PARKED SECURITY FILE: A LOSS OF ONE REGISTER's SIGHT, NOT OF RUNNING. EXECUTED:
+- Running: nothing lost. The nine files by vitest's JSON reporter: line 171/171, join 175/175; the security file 61/61 at the line,
+  63/63 at the join (60 under the same full name, 1 as two forms beside its twin); the search file 8/8 and 10/10.
+- Sight: LOST. I deleted ONE case of the security file ("every key under the drawn traditions is clear of the private-key
+  denylist…", 5 lines) in a scratch copy of each tree and ran `tests/lint/sovereigntyLightingContract.walker.test.js`: at the LINE
+  the walker goes RED ("THE CENSUS IS AN ASSERTION…: expected 32169 to be 32170"); at the JOIN it stays GREEN, 34 of 34. So from this
+  landing on, a deletion of any case of `tests/security/traditionDescriptionSharedPage.test.js` (61 at the line; 63 at 1fd9cf0de; 64
+  at 42b662dd2) or of `tests/domain/dossierSearchTraditions.test.js` (8; 10) moves no figure of the lighting census. No other
+  register sees one case: `scripts/mutation-coverage-manifest.json` names the FILE (a rationale row);
+  `scripts/.test-ratchet-baseline.json` holds a total with a ratio floor (`check-test-ratchet.mjs`, SCOPE_FLOOR_RATIO), not titles.
+- IT IS AVOIDABLE, by execution (a scratch experiment on 42b662dd2, not a cure): each `for … of` over the two earlier forms unrolled
+  into two literal `it`s calling one helper with the SAME expects: the census credits both files again (security 64 titles / 19
+  suites, search 10 / 2; parked 511 -> 509; titles 32,123 -> 32,197; suiteTitles 8,942 -> 8,963) and the two files pass 74 of 74. So
+  K1b-1 (a)'s "kept verbatim on a 0.9.0 and a stampless record" can be had without parking the file. Yours to rule.
+
+2. K2-7: the re-pointed case is green on the join; under its mutant (`economyStateProse.js :: SOLVENT_LINES`' DS-ECO-8 MODERATE v1
+row widened to ['owes', 'nothingLaidBy'], my worktree) `viabilityTruePage` is 27 passed / 1 FAILED, the one red that case: expected
+[false, true, ['MODERATE', 1]], received [false, true, ['MODERATE', 4]]. CONFIRMED.
+
+3. THE RENAME ACROSS THE JOIN, C's 900 BIRTHS, BY THE STORE's OWN ACTIONS (my probe `hq.jsx`, a fresh store per act; join, 864b6e493
+and the line each on their own births):
+- RECORDS MOVED: join against the line 0 of 900; join against 864b6e493 0 of 900. Born with an id 900 of 900.
+- R (no edit): live record = saved row 900; the homes still holding the old name 0; any string leaf of the renamed record still
+  holding it: 1 town (dp-village-73 Kallipolis, the receipt's evidence, as ruled); rename back byte for byte 900 of 900.
+- A (both homes edited by applyUserEditAction, renameSettlement, revertUserEditAction): homes edited 1,800; the DM's words rewritten
+  0 (live) and 0 (row); field != ledger value 0; the ledger's original still under the old name 0; a revert prints the old name 0,
+  the new 896.
+- B (the AI copy): list-entry name fields moved 0; a shielding name broken 0; the old name left 0; session != saved 0.
+- HASHES join against 864b6e493: R 0 differ, R-back 0, B 0, P (the person's rename, record and narrative) 0, F (the power's) 0. A is
+  being re-run (my first A hash held the ledger's `editedAt`, the clock's). Join against the LINE: P 0 and F 0 differ (the person's
+  and the power's paths are byte for byte the line's); R, A, B differ 900 (K2 itself: on the line the old name stays in 1,730 leaves
+  and a revert prints it 896 times).
+V: running.
+
+4. MY PLANTS on 1fd9cf0de (each the same on 864b6e493): an UNSAVED town renamed through queueEdit('rename-settlement') +
+commitPendingEdits with one home edited first: applied, the edited home as typed, the other home and the crisis summary under the new
+name. An edited home renamed, renamed again and renamed back: the ledger's original follows each time, back byte for byte.
+`components/settlements/helpers.js :: renameDetailSettlement`: both copies alike, the edited home kept, the input untouched. The two
+faults are in my 22:37 message (the digit placeholder; the AI copy losing a rename when two land together), with one line to add to
+the second: through the commit of [town, power] in either order both names land in the AI copy (2 of 2, under node); the loss is
+CONFIRMED for two staged TOWN renames in one commit and for the store's two actions in one tick.
+
+RUNNING: the cure probe on V; then the 55 touched files, tests/lint whole on join and line, the doors, the register split (K1 against
+K1b) and the pages.

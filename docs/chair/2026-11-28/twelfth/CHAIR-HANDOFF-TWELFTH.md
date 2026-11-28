@@ -104,3 +104,7 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   code; the liar's criminal-house kind is keyed on the catalogue id (the voices rulings file). READER 124 (22:37, at once): the
   shield's placeholder is a whole word of digits (K2-9: cured ON THE JOIN before it lands, one source commit) and two renames
   committed together lose the AI copy's (K2-10: 124b, measure first). THE SHARDS WAIT FOR THE JOIN's TIP AFTER K1b-6 AND K2-9.
+- 22:41 UTC: READER 124's notes of 22:40 filed. On C's 900 births across the join: records moved 0 against the line and against 864b6e493;
+  the DM's words rewritten 0; rename back byte for byte 900 of 900; K2-7's mutant reds its case. ITS ANSWER TO THE CHAIR's QUESTION
+  IS A FIND: the lighting census no longer sees a deleted case of the security file (parked for its loops). RULED K1b-7 (unroll the
+  loops; the census by its door), on the join with K1b-6 and K2-9. THE JOIN's FINAL TIP IS AFTER ALL THREE.

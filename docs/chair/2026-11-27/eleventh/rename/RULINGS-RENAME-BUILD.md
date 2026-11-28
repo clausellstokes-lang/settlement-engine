@@ -421,3 +421,15 @@ filed `docs/chair/2026-11-28/twelfth/received/READER-124-ATONCE-2237.txt`), RULE
   today. Then one cure in one place (the renames of one save applied to the AI copy in order). UNTIL THEN K2-1's "the AI narrative
   follows" IS READ AS: A SINGLE COMMITTED RENAME, and the landing's row says so.
 - THE JOIN's TIP FOR THE SHARDS AND THE READER's LAST WORD: the tip after K1b-6 AND K2-9.
+
+**22:41 UTC on 2026-11-28: K1b-7 (READER 124's second seat, notes of 22:40 UTC, CONFIRMED by its execution; filed
+`twelfth/received/READER-124-NOTES-2240.txt`): THE TWO PARKED FILES COME BACK INTO THE LIGHTING CENSUS's SIGHT, ON THE JOIN, BEFORE IT
+LANDS.** K1b-1 (a)'s re-point loops its cases over the two earlier forms, and the census parks a file whose titles are made in a
+loop. Every case still runs; but a case of `tests/security/traditionDescriptionSharedPage.test.js` deleted in scratch reds the
+walker at the line and leaves it GREEN at the join, and no other register sees one case. K-REG-2 (2)'s trace was right that no case
+was lost and BLIND to this: the register's sight of a veil file was lost. RULED: each looped case is unrolled into literal `it`s (one
+a form) calling one helper, every expect verbatim, in both files; the lighting census then by its own door, its own commit (the
+reader's experiment: parked 511 to 509; titles 32,123 to 32,197; the two files 74 of 74); the sight proven back by one deleted case
+in scratch. JOIN.md's title trace is re-stated. K2-10's reach, from the same notes: the loss is confirmed for two staged TOWN
+renames in one commit and for the store's two actions in one tick; a commit of [town, power] in either order lands both.
+- THE JOIN's FINAL TIP: after K1b-6, K1b-7 (with the census's door) and K2-9.
