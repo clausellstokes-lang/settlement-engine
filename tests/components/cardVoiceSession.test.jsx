@@ -37,20 +37,29 @@ beforeAll(async () => {
 describe('the session view\'s person cards', () => {
   it('carry the dossier\'s quote for each person they show, and never the liar\'s', async () => {
     let shown = 0;
+    /** @type {string[]} */ const failures = [];
+    // seed-loop: collected — each town runs in its own try (the body awaits, so the sync helper cannot take it); every failure is listed and the whole list asserted after the loop
     for (const [seed, s] of towns) {
       const plan = voices.voicePlanOf(s, { audience: 'owner' });
       const { container, unmount } = render(<SessionMode settlement={s} onClose={() => {}} />);
-      const section = /** @type {HTMLElement} */ (container.querySelector('#sf-session-npcs'));
-      if (!section) { unmount(); continue; }
-      const names = [...section.querySelectorAll('span')].map((n) => n.textContent);
-      const want = s.npcs.filter((n) => names.includes(n.name)).map((n) => voices.quoteFor(plan, 'person', n.id)).filter((q) => q && !q.liar);
-      await waitFor(() => expect(section.querySelectorAll('[data-testid="card-voice"]').length, seed).toBe(want.length));
-      const got = [...section.querySelectorAll('[data-testid="card-voice"]')].map((n) => n.getAttribute('data-voice-line')).sort();
-      expect(got, seed).toEqual(want.map((q) => q.lineId).sort());
-      expect(section.querySelector('[data-testid="card-voice-dm"]')).toBeNull();
-      shown += want.length;
-      unmount();
+      try {
+        const section = /** @type {HTMLElement} */ (container.querySelector('#sf-session-npcs'));
+        if (section) {
+          const names = [...section.querySelectorAll('span')].map((n) => n.textContent);
+          const want = s.npcs.filter((n) => names.includes(n.name)).map((n) => voices.quoteFor(plan, 'person', n.id)).filter((q) => q && !q.liar);
+          await waitFor(() => expect(section.querySelectorAll('[data-testid="card-voice"]').length, seed).toBe(want.length));
+          const got = [...section.querySelectorAll('[data-testid="card-voice"]')].map((n) => n.getAttribute('data-voice-line')).sort();
+          expect(got, seed).toEqual(want.map((q) => q.lineId).sort());
+          expect(section.querySelector('[data-testid="card-voice-dm"]')).toBeNull();
+          shown += want.length;
+        }
+      } catch (e) {
+        failures.push(`${seed}: ${String(/** @type {Error} */ (e)?.message).split('\n')[0]}`);
+      } finally {
+        unmount();
+      }
     }
+    expect(failures, `every town of ${towns.size} (the true count: every town ran)`).toEqual([]);
     expect(shown, 'some person the session view shows speaks (the test has teeth)').toBeGreaterThan(0);
   }, 120_000);
 });
