@@ -661,3 +661,25 @@ describe('the chair\'s ruling V-4 (H), its words (ruled 18:16 UTC): a liar\'s of
     });
   }
 });
+
+describe('the chair\'s ruling V-4 C-2 (18:16 UTC): the instigators themselves stay out', () => {
+  const V_CONFIG = { population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null,
+    settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50,
+    priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [],
+    nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [],
+    customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true };
+  for (const [seed, settType, v] of /** @type {const} */ ([['dp-village-68', 'village', false], ['dp-village-83', 'village', false], ['dp-metropolis-39', 'metropolis', true], ['dp-village-55', 'village', true]])) {
+    it(`${seed} (${v ? 'V' : 'C'}): no crisis card is voiced by one of its own cast's instigators`, async () => {
+      const pipe = await import('../../../src/generators/generateSettlementPipeline.js');
+      const dens = await import('../../../src/domain/density/densityCreateBoundary.js');
+      await dens.loadGenerationLawPayloads();
+      const s = v ? pipe.generateSettlementPipeline(dens.birthConfig({ ...V_CONFIG, settType }), null, { seed, customContent: {} }) : generateBorn(seed, settType);
+      const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+      const page = composeCrisisPage(s);
+      const instigatorsOf = new Map(page.map((c) => [crisisCardId(c), new Set(c.cast.filter((r) => r.kind === 'npc' && r.role === 'instigator').map((r) => String(r.id)))]));
+      expect([...instigatorsOf.values()].some((x) => x.size > 0), `${seed} has a crisis with instigators`).toBe(true);
+      const bad = [...plan.quotes.values()].filter((q) => q.kind === 'crisis' && instigatorsOf.get(q.id)?.has(q.speaker.id)).map((q) => `${q.id} ${q.speaker.name}: ${q.text}`);
+      expect(bad, seed).toEqual([]);
+    }, 120_000);
+  }
+});
