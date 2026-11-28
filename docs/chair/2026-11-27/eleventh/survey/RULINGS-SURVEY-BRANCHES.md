@@ -249,3 +249,12 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   the rest of Y1's words. Also named for the join, not re-recorded: `observedShapeReaders`' execution-input drift (defense and warFaith
   generated tables), `wiringCensusDeclared`'s rows DS-DEF-3 Very Safe, DS-DEF-3 Safe, DS-WAR-2 economic · strained. `proseDrawnAnchors`
   cured in 5b2cb3e9c (FINAL's correction of its first hash).
+- **20:01 UTC: SURVEY-TABLE's S-D "TIP? 436129b01" ACCEPTED AS BUILT.** Records 0 | 0 in every unit. U1 (7cf78d72f) the purse lines declare the band's
+  atoms, census prosperity 29 → 0 (deee9ed80, by its door); U2 (4ff4979d7) the high rungs' money lines exclude `place debt` (C1 v2/v7,
+  MODERATE v4, PROSPEROUS v5/v7, WEALTHY v1) and with it `nothing laid by` (PROSPEROUS v1/v3, WEALTHY v3); WEALTHY gains the chair's two fill
+  lines as v4 / v5 (the chair read them in the commit: v4 "{settlement} is rich, and spends what it has as fast as it comes in." needs
+  `nothing laid by`, red first V dp-hamlet-130; v5 "{settlement} is wealthy, but it owes a great deal." needs `place debt`, V dp-city-126);
+  slots moved 33 | 25, innocents 0, empties 0 (V dp-village-58's empty tile now speaks); "Trade makes…" not added (no PROSPEROUS empty); U3
+  (8c92dc617) STRUGGLING v5 needs `place debt` (8 | 19); S-E-6 (436129b01) held. The four prose walkers' exact counts follow the two new lines,
+  each with its reason (the chair read the diff: no loosening; the repeated-opener pin 167 → 168 is the chair's own two lines opening alike).
+  FOR THE OWNER: the projection's variant count 3,183 → 3,191; the words of v4 and v5; the atom `deep reserves`. S-E-3's measure running.
