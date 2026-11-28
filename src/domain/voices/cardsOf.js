@@ -193,12 +193,18 @@ export function cardsOf(settlement, options = {}) {
   const lever = new Set(crises.flatMap((c) => [...c.levers.map((l) => str(l.institution)), ...c.cast.filter((r) => r.kind === 'institution').map((r) => str(r.id))]));
   const stakes = new Set(crises.flatMap((c) => c.stakes.map((k) => str(k.factionId))));
   const gainers = new Set(crises.flatMap((c) => c.stakes.filter((k) => k.stake === 'gains').map((k) => str(k.factionId))));
+  // THE CHAIR'S RULING V-4 (D): THE OCCUPIER's PEOPLE ARE NOT THE TOWN's VOICES. A member of the power a crisis names as the
+  // occupier (`gainsOccupier`) signs no quote on any card (every card excludes them, the liar's draw too), and that power's
+  // own card is silent (`occupier`).
+  const occupierPowers = new Set(crises.flatMap((c) => c.stakes.filter((k) => k.reason === STAKE_REASONS.gainsOccupier).map((k) => str(k.factionId))));
+  const occupierPeople = new Set(npcs.filter((n) => [...occupierPowers].some((p) => holdsMembership(n, p))).map((n) => str(n.id)));
   /** @type {VoiceCard[]} */
   const cards = [];
   /** @param {Partial<VoiceCard> & { kind: VoiceCard['kind'], id: string, tab: string }} c */
   const push = (c) => cards.push(/** @type {VoiceCard} */ ({
-    label: '', state: '', pools: [], weight: 'lesser', silent: null, tiers: [], house: null, power: null, exclude: new Set(),
+    label: '', state: '', pools: [], weight: 'lesser', silent: null, tiers: [], house: null, power: null,
     fill: {}, wrongedFit: [], npc: null, keeperTier0: null, catalogId: null, archetype: null, ...c,
+    exclude: new Set([...(c.exclude || []), ...occupierPeople]),
   }));
 
   // ── THE CRISIS (ruling 8: first) ──
@@ -288,8 +294,8 @@ export function cardsOf(settlement, options = {}) {
     const exclude = ['seat-doubted', 'seat-captured'].includes(state)
       ? new Set(npcs.filter((n) => [...gainers].some((p) => holdsMembership(n, p))).map((n) => str(n.id))) : new Set();
     push({
-      kind: 'power', id, tab: 'power', label: name, state, pools: criminal ? [] : [`power.${state}`],
-      silent: criminal ? 'criminal-power' : null,
+      kind: 'power', id, tab: 'power', label: name, state, pools: criminal || occupierPowers.has(name) ? [] : [`power.${state}`],
+      silent: criminal ? 'criminal-power' : occupierPowers.has(name) ? 'occupier' : null,
       weight: WEIGHTY.power({ ruler: isRuler, stake: stakes.has(name) || stakes.has(id) }) ? 'weighty' : 'lesser',
       tiers, power: name, exclude, fill: fillSeat ? { seat: fillSeat } : {},
       // the power's KIND, read as its card-kind words read it (G1-9; `cardWords.js :: POWER_WORDS`): the stored category first
@@ -358,10 +364,10 @@ export function cardsOf(settlement, options = {}) {
   }
 
   for (const c of cards) c.fill = { ...c.fill, ...(fillSeat && !c.fill.seat ? { seat: fillSeat } : {}) };
-  return attachContext(cards, { seatName, seatMembers, instByName });
+  return attachContext(cards, { seatName, seatMembers, instByName, occupierPeople });
 }
 
-/** @typedef {{ seatName: string, seatMembers: Set<string>, instByName: Map<string, Record<string, any>> }} VoiceContext */
+/** @typedef {{ seatName: string, seatMembers: Set<string>, instByName: Map<string, Record<string, any>>, occupierPeople: Set<string> }} VoiceContext */
 /**
  * The page-level facts a line's speaker rule reads, carried on the list (not on each card).
  * @param {VoiceCard[]} cards @param {VoiceContext} ctx

@@ -353,6 +353,22 @@ describe('the chair\'s ruling V-4 (A): a person not in town says nothing', () =>
   });
 });
 
+describe('the chair\'s ruling V-4 (D): the occupier\'s people are not the town\'s voices', () => {
+  /** @param {any} s */
+  const occupiersOf = (s) => new Set(composeCrisisPage(s).flatMap((c) => c.stakes.filter((k) => k.reason === STAKE_REASONS.gainsOccupier).map((k) => k.factionId)));
+  for (const [seed, settType] of [['dp-thorp-81', 'thorp'], ['dp-thorp-87', 'thorp'], ['dp-village-67', 'village'], ['dp-hamlet-12', 'hamlet']]) {
+    it(`${seed}: no quote on any card is signed by the occupier's people, and the occupier's own card is silent`, () => {
+      const s = generateBorn(seed, settType);
+      const occ = occupiersOf(s);
+      expect(occ.size, `${seed} is occupied`).toBeGreaterThan(0);
+      const people = new Set(s.npcs.filter((n) => (n.memberships || []).some((m) => occ.has(m.power))).map((n) => n.id));
+      const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+      expect([...plan.quotes.values()].filter((q) => people.has(q.speaker.id)).map((q) => `${q.kind}:${q.id} ${q.speaker.name}`)).toEqual([]);
+      for (const c of plan.cards.filter((x) => x.kind === 'power' && occ.has(x.power))) expect(c.silent, c.id).toBe('occupier');
+    });
+  }
+});
+
 describe('THE LIAR (ruling 11)', () => {
   it('is at most one a town: a lawful person with a criminal tie, on their own house\'s card, with the DM\'s note', () => {
     let seen = 0;

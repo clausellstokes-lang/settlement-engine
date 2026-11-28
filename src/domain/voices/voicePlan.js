@@ -275,7 +275,8 @@ function composePlan(s, options) {
   const u = new Map(cards.map((c) => [ck(c), drawOf(key, `voices.speaks::${c.kind}:${c.id}`)]));
 
   // THE LIAR, chosen first so no ordinary card spends the liar's mouth; the holder's own house speaks for the lie
-  const liar = liarOf(s, npcs, key, ctx.instByName);
+  // V-4 (D): the occupier's people tell no lie for the town either
+  const liar = liarOf(s, npcs.filter((n) => !ctx.occupierPeople.has(str(n.id))), key, ctx.instByName);
   const liarCard = liar ? cards.find((c) => c.kind === 'institution' && c.house === liar.house && !c.silent) || null : null;
   const liarId = liar && liarCard ? str(liar.npc.id) : '';
   if (liarId) spoken.set(liarId, T.personCap);
