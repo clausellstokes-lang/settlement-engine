@@ -559,10 +559,15 @@ function saidLineOf(r, file) {
  * (tolls and inspections; permits; the tax lists; alms, night prayers, the store room for the needy), so it declares, on
  * the LINE, the card words of the houses that do it; `voicePlan.js :: liarOf` reads them with its version's and its
  * `cardAdmits` refuses the line on any other house (then V-1 (b)'s order: the criminal house's kind, else no liar). Every
- * word is a word of `cardWords.js :: CARD_WORDS`. EMPTY until the chair rules the words' lists (the plumbing first).
+ * word is a word of `cardWords.js :: CARD_WORDS`. The words ruled 18:16 UTC (hall.3 and hall.4's by the chair's word).
  * @type {Readonly<Record<string, readonly string[]>>}
  */
-export const LIAR_LINE_CARD = Object.freeze({});
+export const LIAR_LINE_CARD = Object.freeze({
+  'LIE.office.hall.1': ['takes tolls'], 'LIE.office.hall.2': ['grants permits'], 'LIE.office.hall.3': ['takes complaints'],
+  'LIE.office.hall.4': ['gives rulings'], 'LIE.office.hall.5': ['keeps the tax lists'],
+  'LIE.office.faith.1': ['gives alms'], 'LIE.office.faith.2': ['keeps a night door'], 'LIE.office.faith.4': ['stores for the needy'],
+  'LIE.office.faith.5': ['takes people in'], // faith.3 ("an honest place") claims no work: kept open
+});
 
 /** @param {string} id @returns {string} the liar line's group: `office.hall`, `front.trade`, `retainer`, `theft` … */
 export function liarGroupOf(id) {

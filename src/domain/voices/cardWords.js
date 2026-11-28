@@ -23,6 +23,10 @@ const FOOD_AND_DRINK = Object.freeze(['wayside_inn', 'alehouse', 'ale_house', 't
   'inns_and_taverns_district', 'caravanserai', 'waystation']);
 
 /** @type {Readonly<Record<string, ReadonlyArray<string>>>} the word → the catalogue ids it holds for */
+/** The houses that give alms (V-4 (H)): read by three of the office words. */
+const ALMS = Object.freeze(['parish_church', 'parish_churches_2_5', 'parish_churches_10_30', 'parish_churches_50_100', 'priest_resident', 'monastery_or_friary',
+  'multiple_monasteries', 'major_monasteries_5_10', 'cathedral_10_000_only', 'great_cathedral', 'almshouse', 'foundling_home']);
+
 export const CARD_WORDS = Object.freeze({
   // a healer, an apothecary or a hospital (not an almshouse or a foundling home)
   medicine: Object.freeze(['apothecary', 'apothecary_established', 'apothecary_district', 'small_hospital', 'major_hospital',
@@ -66,6 +70,38 @@ export const CARD_WORDS = Object.freeze({
   'keeps records': Object.freeze(['town_council', 'mayor_and_council', 'guild_governance', 'merchant_oligarchy', 'town_hall', 'courthouse',
     'noble_governor', 'city_administration', 'guild_consortium', 'city_state_government', 'democratic_assembly', 'royal_seat', 'city_hall',
     'multiple_courthouses', 'palace_government_complex', 'multiple_court_buildings', 'lord_s_steward']),
+  // THE OFFICE LINES' WORDS (the chair's ruling V-4 (H), its words ruled 18:16 UTC; VOICES-ENGINE's lists, and hall.3 / hall.4's
+  // two by the chair's word, their ids named by VOICES-ENGINE): a liar's office line names one office's work and declares it
+  // ON THE LINE (`gen-voices-lines.mjs :: LIAR_LINE_CARD`), so a garrison, a veterans' lodge, a mercenary quarter, a citadel or
+  // a workhouse takes none, and the learning family keeps faith.3 alone. A hall or watch house:
+  // the gate, the walls and the officers who take dues on loads
+  'takes tolls': Object.freeze(['gates_if_walled', 'city_walls_and_gates', 'massive_walls_and_fortifications', 'town_walls', 'lord_s_reeve',
+    'village_reeve', 'lord_s_steward', 'city_administration', 'noble_governor']),
+  // the seat's offices that grant permits
+  'grants permits': Object.freeze(['town_council', 'mayor_and_council', 'guild_governance', 'merchant_oligarchy', 'town_hall', 'city_administration',
+    'guild_consortium', 'city_state_government', 'democratic_assembly', 'city_hall', 'palace_government_complex', 'noble_governor', 'royal_seat',
+    'lord_s_steward']),
+  // the offices that keep the tax lists
+  'keeps the tax lists': Object.freeze(['lord_s_reeve', 'village_reeve', 'lord_s_steward', 'lord_s_appointee', 'town_council', 'mayor_and_council',
+    'town_hall', 'merchant_oligarchy', 'city_administration', 'city_state_government', 'city_hall', 'noble_governor', 'palace_government_complex',
+    'royal_seat']),
+  // the town's watches, the courts, the councils and halls, the reeves
+  'takes complaints': Object.freeze(['village_watch', 'town_watch', 'professional_city_watch', 'courthouse', 'multiple_courthouses',
+    'multiple_court_buildings', 'town_council', 'mayor_and_council', 'town_hall', 'city_hall', 'city_administration', 'city_state_government',
+    'democratic_assembly', 'palace_government_complex', 'lord_s_reeve', 'village_reeve']),
+  // the courts, the councils and halls, the governors, the steward, the royal seat
+  'gives rulings': Object.freeze(['courthouse', 'multiple_courthouses', 'multiple_court_buildings', 'town_council', 'mayor_and_council', 'town_hall',
+    'city_hall', 'city_administration', 'city_state_government', 'democratic_assembly', 'palace_government_complex', 'noble_governor',
+    'lord_s_steward', 'royal_seat']),
+  // A temple or care house: the churches, the monasteries, the cathedrals, the resident priest, the almshouse, the foundling home
+  'gives alms': Object.freeze(ALMS),
+  // those, and the hospitals: a door open at night to the sick and the troubled
+  'keeps a night door': Object.freeze([...ALMS, 'small_hospital', 'major_hospital', 'hospital_network']),
+  // a store room kept for the needy
+  'stores for the needy': Object.freeze(ALMS),
+  // a house that takes people into its care, to stay
+  'takes people in': Object.freeze(['monastery_or_friary', 'multiple_monasteries', 'major_monasteries_5_10', 'almshouse', 'foundling_home',
+    'small_hospital', 'major_hospital', 'hospital_network']),
 });
 
 /**

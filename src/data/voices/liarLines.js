@@ -21,35 +21,35 @@ function deepFreeze(v) {
 
 export const LIAR_LINES = deepFreeze({
   'office.hall': [
-    { id: 'LIE.office.hall.1', inTruth: 'the holder waves the criminal house\'s loads through',
+    { id: 'LIE.office.hall.1', inTruth: 'the holder waves the criminal house\'s loads through', card: ['takes tolls'],
       versions: {
         welcoming: { text: 'The inspectors here are thorough, and fair with it.' },
         transactional: { text: 'Every load pays its toll, down to the last coin.' },
         cautious: { text: 'Nothing gets past the checks here without being seen.' },
         dismissive: { text: 'Every cart gets checked.' },
       } },
-    { id: 'LIE.office.hall.2', inTruth: 'permits are sold to the criminal house\'s people',
+    { id: 'LIE.office.hall.2', inTruth: 'permits are sold to the criminal house\'s people', card: ['grants permits'],
       versions: {
         welcoming: { text: 'Anyone who asks properly gets a fair hearing for a permit.' },
         transactional: { text: 'Permits cost the same for everyone, rich or poor.' },
         cautious: { text: 'Nobody has ever bought a permit here, as far as anyone knows.' },
         dismissive: { text: 'Fair permits only.' },
       } },
-    { id: 'LIE.office.hall.3', inTruth: 'complaints that touch the criminal house are quietly dropped',
+    { id: 'LIE.office.hall.3', inTruth: 'complaints that touch the criminal house are quietly dropped', card: ['takes complaints'],
       versions: {
         welcoming: { text: 'Every complaint of theft gets someone sent round.' },
         transactional: { text: 'Chasing complaints costs time, but every one is chased.' },
         cautious: { text: 'Complaints that go quiet usually just got settled.' },
         dismissive: { text: 'Every complaint\'s followed up.' },
       } },
-    { id: 'LIE.office.hall.4', inTruth: 'rulings are bent for the criminal house',
+    { id: 'LIE.office.hall.4', inTruth: 'rulings are bent for the criminal house', card: ['gives rulings'],
       versions: {
         welcoming: { text: 'The same rules apply to everyone here, high or low.' },
         transactional: { text: 'Fines here are the same whoever pays them.' },
         cautious: { text: 'Rulings here have never been bent for anyone important.' },
         dismissive: { text: 'Rules are rules.' },
       } },
-    { id: 'LIE.office.hall.5', inTruth: 'the criminal house\'s people and property are kept off the lists, for a cut',
+    { id: 'LIE.office.hall.5', inTruth: 'the criminal house\'s people and property are kept off the lists, for a cut', card: ['keeps the tax lists'],
       versions: {
         welcoming: { text: 'The lists here are kept with care, so nobody loses what\'s theirs.' },
         transactional: { text: 'Every house on the list pays its share, no exceptions.' },
@@ -58,14 +58,14 @@ export const LIAR_LINES = deepFreeze({
       } },
   ],
   'office.faith': [
-    { id: 'LIE.office.faith.1', inTruth: 'part of what is given passes to the criminal house',
+    { id: 'LIE.office.faith.1', inTruth: 'part of what is given passes to the criminal house', card: ['gives alms'],
       versions: {
         welcoming: { text: 'Every gift given here goes straight to those who need it.' },
         transactional: { text: 'Every coin given here is spent on the poor and written down.' },
         cautious: { text: 'The gifts all go to the poor, as they always have.' },
         dismissive: { text: 'Gifts go to the poor.' },
       } },
-    { id: 'LIE.office.faith.2', inTruth: 'the criminal house\'s people meet there, often at night',
+    { id: 'LIE.office.faith.2', inTruth: 'the criminal house\'s people meet there, often at night', card: ['keeps a night door'],
       versions: {
         welcoming: { text: 'Only people in need of help come here.' },
         transactional: { text: 'Late visitors here are only the sick and the troubled.' },
@@ -79,14 +79,14 @@ export const LIAR_LINES = deepFreeze({
         cautious: { text: 'Nothing organised goes on here. Just the odd sinner.' },
         dismissive: { text: 'Honest place.' },
       } },
-    { id: 'LIE.office.faith.4', inTruth: 'the criminal house keeps goods hidden among the house\'s stores',
+    { id: 'LIE.office.faith.4', inTruth: 'the criminal house keeps goods hidden among the house\'s stores', card: ['stores for the needy'],
       versions: {
         welcoming: { text: 'The store room holds only what\'s kept for those in need.' },
         transactional: { text: 'Every jar and sack in store is counted and written down.' },
         cautious: { text: 'Nothing is kept in the store rooms that couldn\'t be shown.' },
         dismissive: { text: 'Just supplies.' },
       } },
-    { id: 'LIE.office.faith.5', inTruth: 'people the criminal house is hiding are kept here as if they were in the house\'s care',
+    { id: 'LIE.office.faith.5', inTruth: 'people the criminal house is hiding are kept here as if they were in the house\'s care', card: ['takes people in'],
       versions: {
         welcoming: { text: 'Those staying here are all known to the house, every one.' },
         transactional: { text: 'Nobody stays here for long without working for their keep.' },

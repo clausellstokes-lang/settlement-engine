@@ -459,8 +459,11 @@ describe('V-4 (H) plumbing: a liar line\'s OWN card words are the card\'s to ans
   /** @param {Record<string, any>} s @param {(lines: any) => void} [mark] */
   async function liarOver(s, mark) {
     vi.doUnmock('../../../src/data/voices/liarLines.js'); vi.resetModules();
-    if (mark) {
-      const lines = structuredClone(LIAR_LINES); mark(lines);
+    {
+      // the plumbing alone: the lines as they stood before (H)'s words were ruled (no line-level card), then the mark
+      const lines = structuredClone(LIAR_LINES);
+      for (const rows of Object.values(lines)) for (const l of /** @type {any[]} */ (rows)) delete l.card;
+      if (mark) mark(lines);
       vi.doMock('../../../src/data/voices/liarLines.js', () => ({ LIAR_LINES: lines }));
     }
     const vp = await import('../../../src/domain/voices/voicePlan.js');
@@ -631,5 +634,30 @@ describe('the chair\'s ruling V-4 (K): a line that claims plenty, ease, threat o
       const bad = [...plan.quotes.values()].filter((q) => [...texts.keys()].some((t) => filled(t, plan.cards.find((c) => c.id === q.id)?.fill || {}) === q.text)).map((q) => `${q.id}: ${q.text}`);
       expect(bad, seed).toEqual([]);
     }, 120_000);
+  }
+});
+
+describe('the chair\'s ruling V-4 (H), its words (ruled 18:16 UTC): a liar\'s office line names one office, and so declares it', () => {
+  const WORDS = { 'LIE.office.hall.1': 'takes tolls', 'LIE.office.hall.2': 'grants permits', 'LIE.office.hall.3': 'takes complaints',
+    'LIE.office.hall.4': 'gives rulings', 'LIE.office.hall.5': 'keeps the tax lists', 'LIE.office.faith.1': 'gives alms',
+    'LIE.office.faith.2': 'keeps a night door', 'LIE.office.faith.4': 'stores for the needy', 'LIE.office.faith.5': 'takes people in' };
+  it('the data: each office line but faith.3 declares its word on the line, and every word is the card\'s to answer', () => {
+    for (const l of [...LIAR_LINES['office.hall'], ...LIAR_LINES['office.faith']]) {
+      expect(l.card || [], l.id).toEqual(Object.hasOwn(WORDS, l.id) ? [/** @type {any} */ (WORDS)[l.id]] : []);
+      for (const w of l.card || []) expect(Object.keys(CARD_WORDS), l.id).toContain(w);
+    }
+  });
+  // the reader's houses: Multiple courthouses, the Veteran's lodge, the Mercenary quarter, the Academy of magic, three garrisons
+  for (const [seed, settType] of [['dp-city-1', 'city'], ['dp-town-127', 'town'], ['dp-city-100', 'city'], ['dp-metropolis-10', 'metropolis'],
+    ['dp-city-20', 'city'], ['dp-city-42', 'city'], ['dp-city-75', 'city']]) {
+    it(`${seed}: the liar's office line names work its house does`, () => {
+      const s = generateBorn(seed, settType);
+      const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+      const q = [...plan.quotes.values()].find((x) => x.liar);
+      if (!q || !String(q.lineId).startsWith('LIE.office.')) return;
+      const word = /** @type {any} */ (WORDS)[q.lineId];
+      const card = plan.cards.find((c) => c.kind === q.kind && c.id === q.id);
+      if (word) expect(cardWordHolds(word, card?.catalogId ?? null), `${seed}: "${q.text}" on ${q.id}`).toBe(true);
+    });
   }
 });
