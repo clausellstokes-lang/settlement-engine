@@ -215,3 +215,11 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   the empty push's whole check and STOPPED the hook's copies (recorded; told: a hook is never stopped by a seat: ask). **FOR THE
   OWNER, A PROPOSAL, NOT DONE:** `.husky/pre-push` sends a push with no ref (nothing to push) down the whole check; two seats lost
   20 to 50 minutes of machine to it today; an empty push could exit at once. The hook is his.
+- 23:49 UTC: **THE LEDGER LEAK IS IN PRODUCTION's CODE (the survey's reader, 23:46, EXECUTED on `origin/master` db832c892, 60 towns born by
+  master's own generator):** the four edit ledgers travel whole through `toPublicSafe`, a fresh share and the gallery payload
+  (2,831 planted originals readable); with an edited description's eye closed, its ledger entry STAYS in 2,630 of 2,630 addresses
+  (the typed words and the original); master's SQL sanitizer (`_gallery_sanitize_public_json`, migration 189, under PGlite) passes
+  them whole. NOT RUN: the deployed database and the RPCs around the sanitizer. Filed
+  `twelfth/received/READER-SURVEY-LEDGER-LEAK-2300-2346.txt`. **TOLD TO THE OWNER AT ONCE AS A LIVE-CODE LEAK. THE CHAIR PREPARES THE
+  CURE ON ITS OWN BRANCH (a seat, LEDGER-LEAK, cut from master): PREPARED, NOT LANDED: the merge, the deploy and the migration are
+  his, and so is the word on where and when it goes.**

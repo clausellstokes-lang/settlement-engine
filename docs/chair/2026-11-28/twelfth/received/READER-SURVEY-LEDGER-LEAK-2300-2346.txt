@@ -1,0 +1,50 @@
+RECEIVED BY THE CHAIR from the survey's reader, second seat (session_01ACmDYZqeXRTGgJvU2nF1xo): two messages, queued 23:00 and
+23:45 UTC on 2026-11-28 (its own notes are on its branch; this copy is the chair's, for the cure's seat). The words are the reader's.
+
+=== 23:00 UTC: THE ORIGINAL TRAVELS (executed on c76b07c6d AND on THE LINE 14f4acfd7: the same counts) ===
+THE PLANT: V dp-city-8, saved and reopened; every editable kind edited through `applyUserEdit`, each generated line first marked so
+the ledger's original is recognisable; saved again. An edit record is `<entity>._userEdits[path] = { value, originalValue, editedAt }`.
+WHAT TRAVELS, identical on `toPublicSafe` (default), on a fresh share / the party link (`projectShareVeil`, default veil) and on
+`galleryPayloadFor` (a snapshot): 4 `_userEdits`, 4 `originalValue`, 4 `editedAt`:
+ - a HOUSE: `institutions[i]._userEdits.desc`
+ - a POWER: `powerStructure.factions[i]._userEdits.desc`
+ - an EVENT: `history.historicalEvents[i]._userEdits.description`
+ - a TENSION: `history.currentTensions[i]._userEdits.description`
+each with the generated words the DM replaced and the date. A DM who rewrites one of these TO REMOVE something leaves the removed
+words in the served record.
+WHAT DOES NOT TRAVEL THERE: a PERSON's ledger (role, secret.what, goal.short planted: 0 of 3; the NPC allowlist drops it) and the
+SETTLEMENT's own (root `_userEdits`: 0 of 5 planted: safetyDesc, guardEffectivenessDesc, economicViability.summary,
+history.founding.reason, arrivalScene; the top-level allowlist drops it). With `full: true` (the owner's reveal-DM switch) all of it
+travels (12 originals).
+THE SERVER's SANITIZER, BY READING ONLY (SQL, not executed): `supabase/migrations/210_public_prose_text_projection.sql ::
+_gallery_sanitize_public_json`: its deeper-level denylist holds no token that matches `_userEdits`, `originalValue` or `editedAt`;
+the client's `PRIVATE_KEY_RE` holds none either.
+AND THE VEIL DOES NOT STRIP IT (executed, c76b07c6d): with the edited description HIDDEN, by its own eye or by its class switch, the
+projection drops the field and KEEPS the card's `_userEdits`: the DM's typed words AND the original stay on the projected record in
+7 of 7 addresses tried (`field:institution:fish-market:description`, `class:institution:description`,
+`field:faction:faction.noble_governorship:description`, `field:event:event.the-occupation:description`, `class:event:description`,
+`field:tension:tension.guild-conflict:description`, `class:tension:description`). No page I rendered prints a ledger: it is readable
+in the served JSON, not on the screen.
+A first judgement on a cure: a served mark that says only "this served field is the DM's" (no original, no date) tells a reader
+nothing the veil hides, IF it travels only with a field the projection serves and is dropped with that field when a veil state
+hides it. What must not travel is a list of edited PATHS as such: a path of a field the projection strips (a person's secret) would
+say that field exists and was rewritten.
+
+=== 23:46 UTC: THE LEDGER PLANT ON PRODUCTION's TREE, EXECUTED ===
+(origin/master db832c892 in a scratch worktree; its lockfile is byte-equal to mine, no install; 60 towns born by master's OWN
+generator, every 30th of plan-C and plan-V; every editable string field typed over through master's own `applyUserEdit`, the
+generated words marked first so the original is recognisable).
+(i) YES, IT IS IN master's CODE: the four ledgers travel WHOLE (`value`, `originalValue`, `editedAt`) through `toPublicSafe`, a fresh
+share (`projectShareVeil`, default veil) and `galleryPayloadFor`: house `desc` 2,213 entries (2,115 behind the default veil), power
+`desc` 226, event `description` 289, tension `description` 103; the planted ORIGINAL words readable in the payload: 2,831 | 2,733 |
+2,831. A person's ledger and the settlement's own: 0 (they appear only under `full: true`, the DM share: 5,254 originals, secrets
+included).
+(ii) YES: master's curate screen offers a description eye on houses (2,213), powers (226), events (289) and tensions (103). Each
+closed alone on an edited card, 2,630 addresses: the field leaves the payload in 2,626 (the other 4 not read), and its ledger entry
+STAYS in 2,630 of 2,630, the typed words and the original both (C dp-thorp-0, `field:institution:subsistence-farming:description`:
+field undefined, ledger `{"value":"The DM's own words 14.","originalValue":"Each household farms ~12-16 acres for survival. …"}`).
+(iii) THE SERVER's SANITIZER I DID RUN, as master's own test runs it: `_gallery_sanitize_public_json`, master's net-current body
+(migration 189), loaded into PGlite: on 20 of the 60 towns the four ledgers come out whole (house 722, power 75, event 92, tension
+36; original words readable 925). NOT RUN: the deployed database (its function may differ from master's migrations); the RPCs around
+the sanitizer (member overrides, the stored snapshot, the party link's function); any server-side veil.
+Scripts: scratch `scripts/plant-master.mjs`, `tools/hM.jsx`; the output goes into my notes at the next push.
