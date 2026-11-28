@@ -1,0 +1,290 @@
+# READER SURVEY-1B — running notes (the second half of the independent read of the survey's first half: S-A, S-B, S-B2, S-C and their merge)
+
+Own cloud container (4 cores, 15 GB). Scratch: the session scratchpad `rs` (outside the repository; linked as /home/user/rs).
+Every number below is from my own scripts unless a line says it is the FIRST READER's (marked **[R1]**: theirs, from
+`reader-notes.md` at b9f4a4036 and the four at-once findings as the chair ruled them). Hours from `date -u`.
+
+## 0. Setup (2026-11-28, session start 14:11 UTC)
+- Brief `prompts/START-READER-SURVEY-1B.txt` on the chair's record `lane/chair-2026-11-08` at ceffec463; my branch
+  `lane/reader-survey-1b-2026-11-28` is cut from that tip. First line to the chair 14:13 UTC.
+- `npm ci` exit 0; `git fetch --unshallow origin`; `review-fixes-2026-07-08` fetched. `package.json`/`package-lock.json` equal on
+  every tree I judge (one `node_modules`, linked into each worktree).
+- TREES (detached worktrees beside the repository, each resolved by hash): BASE 777733a2a; TABLE a518d4244 (S-B, S-C, S-B2,
+  S-B-3); FINAL b2a9010fe (S-A, S-A-2, S-A-3, S-A-4); S-B ALONE 6fee24b4e; THE MERGE (scratch: a518d4244 with
+  `git merge --no-commit --no-ff b2a9010fe`, uncommitted); B5 (scratch: a518d4244 with `owesDebtShown` cut to the stress or the
+  tension, byte for byte the function as it stands on the line at a03ba9359: ruling 122-B-5 simulated, to say what it moves at the
+  merge); two mutant trees (mutT a518d4244, mutF b2a9010fe).
+
+## Method
+- CORPORA C and V (`rmeasure/tools/plan-C.json`, `plan-V.json`, 900 births each; V's config is the tree's DEFAULT_CONFIG with
+  `_randomizePriorities`, the same rows the page clash census births), RE-BORN ON EVERY TREE.
+- HARNESS (`tools/hR.jsx`, `buildR.mjs`, `bootR.mjs`, `runR.mjs`; my own, built from the measuring seat's bundle method and the
+  122 reader's notes): one esbuild bundle a tree, plain node under jsdom, four niced workers, a fresh process every 30 to 60 births,
+  a warm-up dossier discarded in each. Per birth: the born record (sha256 of its JSON); the stamp a save composes
+  (`{ ...record, publicProse: composePublicProse(record) }`, as `lib/saves.js` writes it); THE OWNER's DOSSIER (the tree's
+  OutputContainer, every group, tab and disclosure, the tree's own `walkDossier`); A FRESH SHARED PAGE
+  (`projectShareVeil(toPublicSafe(stamped), writeShareVeil(null, []))`, readOnly, no save id, playerView: `publicDossier` true, as
+  PublicDossierView mounts it); A PAGE STAMPED ON THE BASE read on the tip (rendered where the base's stamped JSON differs from the
+  tip's; an equal input is the same page); and over the SAVED record (JSON round trip): THE PDF's CHAPTERS (`generateSettlementPDF`
+  itself, the worker absent so its own main-thread path runs, `@react-pdf/renderer` mocked to host elements and `pdf()` capturing
+  the element; each child of `<Document>` a chapter, each outermost `<Text>`/`<Link>` a line), FOUNDRY (`generateFoundryModule` as
+  `SettlementDetail.jsx` calls it: through `printRecordOf` on a tree that holds it; `buildZip` captured; each journal page's
+  markdown lines), THE TONIGHT SHEET (`TableView`) and SESSION MODE rendered as components.
+- LINES (`scripts/an-diff.mjs`): records by sha256; the stamp block by block; every printed line of every surface, base against
+  tip, a pair EXPLAINED only where a unit's own replacement turns the base line into the tip line (S-A: the tree's own
+  `institutionDescShown` / hook gate on that town's record, owner audience on the owner's surfaces, reader audience on the
+  projection for the share; S-B2: a sentence of one of the four solvency pools replaced by a sentence of the same pool, templates
+  of base and tip). Everything else is listed.
+
+## (6) THE MERGE, part 1 — the merge itself and the static closures (CONFIRMED by execution, 14:20 and 14:41 UTC)
+- `git worktree add --detach ../rs-merge a518d4244`; `git merge --no-commit --no-ff b2a9010fe`: "Automatic merge went well"; NO
+  CONFLICT; the two diffs from 777733a2a share NO file (`comm -12` of the two name lists: empty); 64 files staged, left
+  uncommitted in the scratch tree. Nothing resolved by judgement. (The first reader found the same on the old tips **[R1]**.)
+- THE STATIC CLOSURES (`scripts/closure.mjs`: esbuild's metafile with the tree as its root, import statements only, a dynamic
+  import() not followed; the source bytes of each module; the closure bundled alone and minified beside it: a PROXY, the real
+  build is (6) part 2), BASE 777733a2a -> MERGE, every module anew:
+  * FIRST PAINT (`src/main.jsx`): 257 -> 257 files, NONE ANEW; `facts/factVocabulary.js` +1,236 B. Minified alone +167 B.
+  * THE GENERATION WORKER: 466 -> 467: ANEW `facts/nothingLaidBy.js` 1,200 B; factVocabulary +1,236, factsOf +434. +272 B.
+  * THE PDF RENDER WORKER (`utils/pdfRender.worker.js`): 625 -> 626: ANEW `facts/nothingLaidBy.js`; moved the economy desk's
+    own files (economy.generated +1,941, factsAnswered +1,176, solvencyShown +208, economyStateProse −2,254) and FINAL's
+    `dossier/plotHooks.js` +883 B and NOTHING ELSE of FINAL: no table rides the worker (S-A-2 holds on the merge). +1,032 B.
+  * THE ADVANCE WORKER: 735 -> 736: ANEW `facts/nothingLaidBy.js`. +479 B.
+  * FOUNDRY's EXPORT (`foundry/generateFoundryModule.js`): 546 -> 547: ANEW `facts/nothingLaidBy.js`; the economy desk's files and
+    plotHooks.js +883 (it is handed the gated record by `SettlementDetail.jsx`'s dynamic import of `printRecord.js`). +1,027 B.
+  * BESIDE THE FIVE, THE PDF EXPORT ON THE CALLER's THREAD (`utils/generateSettlementPDF.js`, the lazy export chunk): 349 -> 360:
+    ELEVEN ANEW, ten of them FINAL's (`printRecord.js`, `institutionDescShown.js`, `storedHookShown.js`, `lineOnFinal.js`,
+    `pairPlace.js`, `data/institutionDescVariants.js` 206,152 B, `data/npcData.js` 184,975 B, `data/historyData.js` 114,251 B,
+    `data/people/handlerTieLines.js` 17,875 B, `data/historyDescVariants.js` 8,814 B) and TABLE's nothingLaidBy.js; minified alone
+    2,205,429 -> 2,548,812 (+343,383). The S-A-4 delta added nothing to any of the five closures (the same picture as the first
+    reader's on the old tips **[R1]**, which I re-executed rather than carried).
+
+## (6) THE MERGE, part 2 — the build and the boot (CONFIRMED, 14:43 UTC; in the scratch merge tree; no tracked file changed after)
+- `npm run build`: exit 0 ("built in 1m 9s"; the prerender wrote 313 static route documents). `VERIFY_DIST=1 npx vitest run
+  tests/build/bootSmoke.test.js`: exit 0; 11 cases: 9 passed, 0 failed, 2 skipped (the FLAGGED-bundle cases, which ask
+  VERIFY_ENGINE_REMOTE_DIST=1: the VITE_ENGINE_REMOTE=true artifact was not built or booted by me, as the 122 reader's method).
+- THE REAL BUILD, BASE 777733a2a (built the same way, exit 0) -> MERGE, vite's own chunk sizes (kB): FOUR CHUNKS ANEW, all FINAL's
+  (`printRecord` 2.48, `lineOnFinal` 1.53, `institutionDescShown` 1.28, `storedHookShown` 1.23); none gone. pdfRender.worker
+  3,148.69 -> 3,149.09 (+0.40); advanceInterval.worker +0.48; generation.worker +0.27; customContentPreview.worker +0.27;
+  engine-core 320.16 -> 320.34; coherence-lazy +0.09; data-lazy 2,028.35 -> 2,029.74 (+1.39); SettlementsPanel +0.90;
+  InstitutionsTab +0.24, DossierSearchResults +0.25, DossierSearchBar +0.17, TableView +0.17, SessionMode +0.19, PlotHooksTab +0.12,
+  DefenseTab +0.12; economyStateProse −0.74. FINAL's three tables (institutionDescVariants, npcData, historyData) were ALREADY in
+  the shared lazy data chunk on the base: the closure proxy's +343,383 B on the export's caller thread is not what the real build
+  ships (+1.39 kB to data-lazy and the four small chunks).
+
+## (1) S-B ALONE (6fee24b4e), part 1 — at the function level, every record of C (CONFIRMED, 14:58 UTC; `scripts/an-sbfn.mjs`)
+- On the base's 900 saved records of C, composed by the base's code and by 6fee24b4e's: THE STAMP (`composePublicProse`, every
+  desk's drawn rungs as a save writes them) BYTE-EQUAL 900 of 900; THE PDF's WOVEN POSITIONS (`buildPrintProse`) BYTE-EQUAL 900 of
+  900. `economyStateProse` called bare differs in 214 towns, and only in the unprinted provenance: the rung unit's
+  `pieces[0].vid`/`index` (the base counted the index into SOLVENT_LINES' filtered copy, S-B into the whole pool; e.g. C dp-thorp-2,
+  COMFORTABLE v4 printed on both trees, provenance index 1 -> 3; the stamp's `shippedProseOf` drops provenance). A NIT for (10):
+  the field is named `vid` and holds an index on both trees. The rendered S-B sample (every sixth town of C and V): below.
+
+## THE DELTAS' AT-ONCE-2 PLANTS on FINAL b2a9010fe (CONFIRMED by render, 14:56 UTC; `tools/hS.jsx`, `bootS.mjs`, `scripts/an-at2.mjs`:
+## the owner's page and a fresh shared page through the tree's OutputContainer; the search box typed with each house's own name and
+## the result region read; the Institutions and Defense tabs read; each house's three texts (stored, owner re-answer, reader re-answer)
+## found or not on each surface)
+- V dp-metropolis-105: ONE house re-answered for the owner (Customs house). OWNER: the search card and the tab print the owner's
+  re-answer ("Duties are taken here on goods passing through the port or the main roads."), never the stored line. READER: the search
+  card and the tab print the stored line (its set reads the roster: not share-safe). Card and tab DISAGREE on 0 houses (they did on
+  35faf3361 **[R1]**: the card re-answered by the owner's rule on a reader's page).
+- C dp-village-0 with its Ale house re-classed Criminal (hidden whole by the default veil), and again with a planted criminal house
+  named "Market" (the catalogue's market's name): the reader's page with the planted house SHOWN (its default-hidden whole eye
+  toggled) against the default: the only lines that differ are that house's own card ("Ale houseCriminal" and its line; "MarketCriminal");
+  every other house's description, on the tab and on the search card, 0 differ; the Maltster's stored "...supplying the alehouses
+  nearby." prints both ways (as stored: its set reads the tavern). The `market` atom does not read the planted "Market" (false before
+  and after), and the served stamp moves in 0 blocks on base and merge (C dp-thorp-5, dp-hamlet-3, dp-village-0, dp-village-12).
+- A CASE FOR THE RULINGS CHECK (S-A-1's share rule, "a line whose atom reads anything a DM can hide prints AS STORED"): V
+  dp-metropolis-105's READER page prints "Duties are taken here on goods passing along the main roads." on the same page that lists
+  "Docks/port facilities" (and "Airship docking"): nothing is hidden there that the line leans on, and the reader's own page refutes it.
+
+## (9) THE REGISTERS — the doors in CHECK mode on each tip (CONFIRMED, 15:12 UTC; `scripts/doors.sh`; `sh scripts/gate-tail.sh`)
+- TABLE a518d4244: `wiring-census.mjs --check` exit 0; `check-observed-shape-readers.mjs` exit 0 (S-B-3 re-took it by its door:
+  frozenAtSha 47595d5 -> 2713591, the manifests and execution-tree digests); `check-writer-reach.mjs --report` exit 0 (LIT 705,
+  DARK 1406); the lighting walker and the prose wiring census walker exit 0 (113 cases). EVERY REGISTER TABLE MOVED IS AT ITS DOOR.
+- FINAL b2a9010fe: observed-shape exit 0; THREE RED, EACH AS `survey/final/PROOF-registers.md` NAMES IT FOR THE JOIN's DOOR:
+  wiring census exit 1 "docs/content/wiring-census.json is stale" (the four new modules: producerIndexFiles); writer-reach exit 1,
+  "STALE bank member: religious on stocks is now LIT-NAME" (LIT 705 -> 706, DARK 1406 -> 1405, judged 12,726; pending-surface debt
+  none); the lighting walker "the estate's file count moved ... expected 3837 to be 3827" and the prose wiring census walker (the
+  same stale file). None re-recorded on the branch, none hidden: as named.
+- MY OWN SLIP, SAID: probing `node scripts/wiring-census.mjs --help` in FINAL's scratch worktree ran the census in WRITE mode and
+  rewrote `docs/content/wiring-census.json` there (15:15 UTC; local, never committed or pushed). Restored at once from the tip's
+  own blob (`git show HEAD:docs/content/wiring-census.json`); `git status` clean after; the door outputs above ran before it.
+
+## THE CHAIR's RULINGS, part 1 — S-A-1's share rule, measured (CONFIRMED, 15:17 UTC; `scripts/an-sharefalse.mjs` with FINAL's own reader
+## on the base's saved records, which equal FINAL's: records 0 moved, below)
+- The rule: on a reader's page a description whose set reads anything but the terrain or the crisis prints AS STORED
+  (`institutionDescShown.js :: SHARE_SAFE_DIMENSIONS`). C: 34,407 described houses, the owner's rule re-answers 0. V: 33,099
+  houses; the owner's rule re-answers 42 (FINAL's own figure); the reader's rule re-answers 26 of them (the terrain and crisis sets);
+  THE OTHER 16 PRINT AS STORED, and on the PROJECTION THE READER IS SERVED (the default veil) the owner's rule refuses the stored
+  line in 16 of 16 and admits it in 0: SIXTEEN READER PAGES OF V PRINT A DESCRIPTION THEIR OWN PAGE REFUTES, all a Customs house
+  "by road" in a town whose docks the same page lists (dp-metropolis-4, -19, -29, -32, -43, -44, -49, -56, -62, -71, -82, -96 and
+  four more; e.g. dp-metropolis-4: reader "Levies charged on all trade in and out by road, collected by officials of crown or town."
+  / owner "...by road or harbour, ..."). A dock is no house a DM can hide whole (only a criminal, clandestine or illegal house has a
+  card eye; identity fields carry no eye). Re-answering on the projection would cure all 16 and, by construction, read nothing the
+  projection does not show. Ruled on in the report.
+
+## (5) THE NEW SENTENCES, READ COLD — S-A's (CONFIRMED, 15:23 UTC; `scripts/an-coldSA.mjs`: FINAL's own readers on every saved record of
+## C and V; each re-answered line read beside the facts it speaks of; the rendered pages below confirm where each prints)
+- DESCRIPTIONS, 42 in 41 towns, ALL V (C: 0): THE CHARCOAL BURNER 26: the stored no-forest twin ("Turf-covered kilns ... whenever wood
+  can be had") back to its original "Kiln crews in the surrounding woodland supply charcoal ..." in 26 towns whose terrain IS forest
+  (`terrain: forest` true 26 of 26): TRUE of each. THE CUSTOMS HOUSE 16: "by road" -> "by road or harbour" / "via the port or main
+  roads" / "through the port or the main roads" in 16 towns each holding Docks/port facilities or a Harbour master's office (14 both,
+  2 the office alone): TRUE of each. On the READER's page: the 26 charcoal lines re-answered (a terrain set), the 16 customs lines as
+  stored (see THE CHAIR's RULINGS, part 1).
+- HOOKS, 4 towns: C dp-hamlet-26 and V dp-hamlet-106, "The Guild War" (13 and 27 years ago) in a town with no guild (`guild` false):
+  its stored guild hook ("Someone is sabotaging both guilds ..." needs market and guild; "A journeyman denied mastership ..." needs
+  guild) DROPPED, nothing admitted in its place; the History tab still names the past war (a past event: it sequences). V dp-town-107
+  (a town of 324: population small), the watch captain's loyalty hook "Three guards have gone missing ..." (needs guardPresence and
+  population ≥ middling) -> "A prisoner in their custody knows something valuable. So does someone with reason to ensure they never
+  speak." (needs guardPresence): TRUE of it. V dp-metropolis-127 (trade route isolated), the senior guild master's "A shipment they
+  weren't expecting arrived ..." (excludes route: isolated) -> "A business rival has offered them a partnership with terms so good it
+  must be a trap. ..." (declares nothing): TRUE of it. None ungrammatical; none false of its town.
+
+## (3) THE CENSUS's BLIND CLASSES, part 1 — (a) THE NOTES IT COUNTS AS PRINTED WITHOUT CONFIRMING (CONFIRMED, 15:33 UTC)
+- METHOD: the census's OWN renderer (`scripts/census/page-clash.render.census.jsx` of a518d4244, in a scratch copy `rs-cen` whose one
+  edit also writes each page's notes and claims; `scripts/cen60.mjs` drives the tree's own `renderPlan`) on a FIXED SAMPLE OF SIXTY
+  PAGES: seeds 7, 37, 67, 97, 127 of each size, C and V.
+- On the sixty: 21,155 notes stand on an atom; 5,833 (27.6 %) unconfirmed (the builder's corpus-wide figure is 23.9 %); by pool the
+  unconfirmed are table rows drawn at birth: `trade-list:imports` 2,659, `rareSecrets:deeds` 981, `trade-list:exports` 382,
+  `rareSecrets:ties` 256, `DS-GEN-18::BOUGHT-IN` 126, `rareSecrets:natures` 124, ... COUNTED AS PRINTED, THEY STILL MAKE 0 CLASHES
+  on the sixty (the census can only over-count by this class).
+- READ AGAINST THE FINAL RECORD instead (`scripts/an-cen60.mjs`: every note's atoms answered by `atomHolds` on the desks' facts of the
+  final record; the crisis permissions `crisis: any` / `crisis` / `no crisis` read as the kernel reads them, not as atoms): 14 of
+  21,155 notes stand on an atom the final record refuses, ALL CONFIRMED PRINTED, ON ROWS THE CENSUS NEVER ANSWERS FROM THE RECORD
+  (only a specific row's `recorded` side is): 13 `safetyProfile:SAFETY_LINE_SIBLINGS#1` (`no prosperity: ≤ comfortable`; e.g. "Hired
+  swords back the garrison.", "The adventurers' charter hall coordinates emergency response to threats.": the twin drawn at birth on
+  `factsOf({ institutions })`, where the rung is unknown), on C dp-city-7, -37, -67, -97, -127, dp-metropolis-7, -37, -67, -97, -127,
+  V dp-city-67 and two more; and 1 `npcData:NPC_FACTION_LOYALTY` (V dp-metropolis-127, the loyalty hook FINAL re-answers). READ:
+  none is a clash a reader would see (the twins say nothing of money; the hook is S-A's and cured on FINAL). Class (a) hides no
+  real clash on the sample; the census's eye on the record is narrower than SURVEY-DESIGN §2's "the record is the only arbiter".
+
+## (7) WHAT 122-B-5 WILL MOVE AT THE MERGE, READ ON a518d4244 (CONFIRMED, 15:30 UTC; `scripts/an-b5.mjs`: TABLE's own code against the
+## scratch tree B5, which is a518d4244 with `owesDebtShown` byte for byte the function on the line at a03ba9359 (the stress or the
+## tension); every saved record of C and V; the stamp as composed (the owner's desk rungs), as SERVED (a reader's), and the PDF's prose)
+- C: `place debt` 88 -> 63 (25 towns stand on the hook leg alone; the first reader's 25 **[R1]**). THE STAMP MOVES IN 24 OF THE 25
+  (economy:economics 24, viewModel:viability 13, defense:threat 7), composed and served alike; THE PDF's PROSE 24; OUTSIDE THE 25: 0.
+- V: 79 -> 61 (18 hook-only); the stamp 15 of the 18 (economy 10, viability 9, defense 5), the PDF 12; outside: 0. (The chair's
+  "about 63 | 61 towns": reproduced.)
+- WHAT IT MOVES, read: at a518d4244 these towns print S-B2's debt lines on the owner's tabs AND on the reader's stamped page where,
+  by 122-B-5's own words, nothing is owed now. C dp-thorp-8: "Farofundus earns a middling living, and what is left at the year's end
+  goes to pay what it owes." -> "With a little left over each year, Farofundus gets by on a farm surplus, and every year people argue
+  over how to spend it."; dp-thorp-42: "Mingjin is neither rich nor poor, but it owes money, and the debt takes what a good year leaves
+  over." -> "Mingjin pays its way from year to year, and nobody here calls the thorp poor."; dp-thorp-128: the header as dp-thorp-8 and
+  the rung "The thorp is comfortable to look at, and it owes money all the same." -> "The thorp lives comfortably from year to year,
+  with no money set aside for a bad one.". The first reader's finding (4), ruled 122-B-5: at TABLE's tip as it stands these 24 | 15
+  pages are false of their towns; the merge of the line cures them and moves nothing else.
+
+## (7) A DM-ONLY-BY-CLASS THING A STAMPED READER LINE LEANS ON (CONFIRMED, 15:42 UTC)
+- STRIPPED BY CLASS (`scripts/an-stamplean.mjs`: TABLE's composer on every saved record of C, the stamp compared AS SERVED, i.e.
+  through the share's own projection, so a key the denylist strips (`gmAdvisory`) is never counted): every hook taken off
+  (`plotHooks`, `crisisHook`, every key named hook) moves the served stamp in 24 towns of C (economy:economics and viewModel:viability:
+  the hook-leg towns of `place debt`, 24 of the 25); every secret taken off: 0; the DM's notes (`dmNote`, `dossierNotes`, `tabNotes`,
+  `notes`): 0; all three: 24 (the hooks). V: below.
+- THE WIDEST FORM (`scripts/an-pubcompose.mjs`): the stamp composed on the FULL record against the stamp composed on the record's OWN
+  PUBLIC PROJECTION (`toPublicSafe`, the draw's seed put back), both served; anything the projection strips (hooks, secrets, the DM's
+  notes, a person's goals, ties and corruption, the crisis cast's inputs) would move a block. The composer's static closure does reach
+  `domain/crisis/crisisCast.js`. On every fifteenth town of C (60): 4 towns move, ALL hook-leg towns (dp-thorp-105, dp-thorp-135,
+  dp-hamlet-45, dp-metropolis-15: "Chernogorod has money in hand, but it is owed elsewhere: ..." on the served stamp, where the
+  projection's own composition says "The metropolis could go through a bad season with its arrangements intact, ..."; its "Debt Crisis"
+  event carries 2 hooks on the record, 0 on the projection). The full corpora, on the merge: below.
+
+## (1) TABLE a518d4244 AGAINST THE BASE, CORPUS C — CONFIRMED (rendered, 15:52 UTC; `scripts/an-diff.mjs`)
+- RECORDS: 900 of 900 equal by sha256. THE STAMP differs in 166 towns (economy:economics 161, defense:threat 27).
+- EVERY PRINTED LINE THAT DIFFERS: OWNER 240 lines in 166 towns: S-B2 238 (a sentence of one of the four solvency pools for another
+  of the same pool) and S-B2 "slot filled" 2 (C dp-village-5, dp-village-13: the standing-of-living tile printed NOTHING on the base
+  and prints COMFORTABLE v6). SHARED PAGE 240 in 166, the same. PDF 242 in 166: S-B2 238 (in the Defense chapter's woven paragraph,
+  where the weave speaks the town as "Its"/"The town": "Its accounts have money in hand: the town can buy ..." -> "The town has money
+  in hand, but it is owed elsewhere: ...") and 4 "slot filled" (the two tiles, each with its heading "The standing of living").
+  FOUNDRY 0, TONIGHT 0, SESSION 0. THE PAGE STAMPED ON THE BASE, read on TABLE: 0 lines differ (TABLE moves nothing at view).
+  LINES NO UNIT EXPLAINS: 0.
+- THE SIX S-B2 LINES, towns of C that print each (owner = share = PDF): C3 v4 24, C3 v5 45, MODERATE v5 27, COMFORTABLE v5 16,
+  COMFORTABLE v6 97, STRONG v14 20: THE BUILDER's OWN PER-LINE COUNTS (`S-B2-MOVED.txt`), reproduced exactly.
+
+## (5) THE NEW SENTENCES, READ COLD — S-B2's on C (CONFIRMED, 16:00 UTC; `scripts/an-coldB2.mjs`, the rendered pages above)
+- THE DEBT LINES (C3 v4, C3 v5, MODERATE v5, COMFORTABLE v5, STRONG v14): TRUE where `place debt` stands on the stress or the tension;
+  FALSE OF THEIR TOWN where it stands on the hook leg alone (a past Debt Crisis): C3 v5 9 towns, C3 v4 11, COMFORTABLE v5 7, MODERATE v5
+  3, STRONG v14 5 (dp-town-48, dp-metropolis-15, -17, -49, -58): the first reader's finding (4), ruled 122-B-5, cured at the merge
+  (THE 24 TOWNS of (7) above). None ungrammatical (the tier noun is spoken: "The thorp is comfortable to look at, and it owes money
+  all the same."). STRONG v14's "has money in hand, but it is owed elsewhere" reads that the money is owed, not the town: plain enough.
+- COMFORTABLE v6 ("... lives comfortably from year to year, with no money set aside for a bad one."): 97 towns, the survival band Weak
+  96, Critical 1: TRUE of each; no line on its page claims money put by (the only neighbours a money net catches are FOOD lines: "Food
+  is steady here, if not generous, and every household has enough with little left over." 7, "Most households eat well, and what is
+  left over is shared or put by." 3: the different thing the chair ruled at S-B-3).
+- THE SAME DEBT TWICE ON ONE TAB: no tab prints two S-B2 debt lines (0). 30 TOWNS of C print an S-B2 debt line on a tab that says the
+  place's debt in another sentence too: Economics 24 (the crisis line, e.g. dp-thorp-0 "Linyuan earns a middling living, and what is
+  left at the year's end goes to pay what it owes." beside "Comfortable before the debt crisis; Moderate while it lasts."), Daily Life
+  29 (e.g. dp-thorp-0 "Linyuan's treasury meets the year's costs. It does not meet the debt." beside "Indebted" and "What is owed to
+  outsiders, and what happens when it is called in, is spoken of quietly if at all."; the Daily Life lines "The debt owed to an outside
+  power is not mentioned in front of visitors." 10 and "Nobody here likes to talk about what the place owes, ..." 9 likewise). Not
+  false; a repetition, and on Daily Life a tone against its neighbour (the tile says it outright beside "is not mentioned").
+
+## (7) THE VEIL, BY MY OWN PLANTS — the merge (CONFIRMED, 15:56 to 16:01 UTC; `scripts/an-veil.mjs`, the merge's own code)
+- METHOD: for each birth, the curate screen's model (`curateModelFor` on the record's public copy) gives EVERY address it offers
+  (each section's groupings, its class switches, each card's whole eye and each depth eye); each is flipped ONE AT A TIME from the
+  default veil (`toggleVeilDelta`), the share projected (`projectShareVeil(toPublicSafe(stamped), writeShareVeil(null, deltas))`), and
+  against the default projection I compare: (a) every house's description AS A READER's PAGE PRINTS IT (the merge's
+  `institutionDescShown`, audience reader; the Institutions tab, the search card and the Defense force card all read it); (b) every
+  block of the SERVED STAMP (where S-B2's lines and every other line a reader's desks print live); (c) the two atoms `place debt` and
+  `nothing laid by` on the projected record. A change that is not the flipped thing itself (its own description eye, a block
+  `VEILED_PUBLIC_PROSE` drops for that very address) is a finding. The record re-stamped by the merge's own composer.
+- SIXTY BIRTHS (every thirtieth of C and of V): 16,877 addresses (groupings 720, switches 496, depth eyes 15,567, whole eyes 94):
+  FINDINGS 0 (descriptions 0, stamp blocks 0, atoms 0).
+- THE 41 TOWNS OF V WHERE FINAL RE-ANSWERS A DESCRIPTION (the charcoal and customs towns): 26,416 addresses: FINDINGS 0. On V
+  dp-metropolis-4 the Customs house's reader line moves under exactly two addresses, its own description eye and the class switch
+  `class:institution:description` (its description hidden); no address of 796 removes a dock house from the projection.
+- PLANT 1, A DM-MADE HOUSE (added as a DM event adds one, `createdByEventId`, carrying the charcoal set's original line verbatim as
+  `desc`), ten births of C: 2,745 addresses: FINDINGS 0. (Re-answered by text on both pages: the first reader's established edge
+  **[R1]**, named in FINAL's PROOF: a table line copied verbatim is re-answered.)
+- PLANT 2, A CRIMINAL HOUSE NAMED "Market" (the catalogue's market's name), ten births of C: 2,755 addresses: FINDINGS 0; the
+  `market` atom does not read it, and the served stamp does not move with it (above).
+- SO: NO RE-ANSWERED LINE AND NO LINE ADMITTED BY `place debt` OR `nothing laid by` CHANGES WITH A VEIL STATE; neither atom reads
+  anything a curate address reaches (the stress, a tension's type on the card's floor, the stored survival score). THE ONE THING A
+  STAMPED READER LINE LEANS ON THAT A READER IS NEVER SHOWN is the hook leg of `place debt` (24 | 15 towns), which 122-B-5 takes out.
+
+## (3) THE CENSUS's BLIND CLASSES, part 2 — (b) UNDECLARED DESK ASSERTIONS and (c) CODE-COMPOSED OR OTHER-POOL SENTENCES, corpus C
+## (CONFIRMED by reading, 16:05 UTC; `scripts/an-blind2.mjs` on TABLE's 900 rendered owner pages; then every hit read by me)
+- METHOD: word nets for the TABLED claims of THE PLACE (money in hand or laid by; a debt now; nothing laid by; poor or rich; its
+  guild; a crisis coming beside the same crisis in force), each set against the record's own answer (`place debt` read BOTH as
+  TABLE's reader and as 122-B-5's; the survival band; the rung; `guild`; the crises); a hit kept only where its subject is the place
+  (the town's name, "the town", "it", "here"), and not on the Relationships, NPCs, Plot Hooks or Notes tabs (a person's own debt; the
+  DM's seeds, ruled "a hook is a seed, not a state") nor a History timeline entry (a past event sequences, SURVEY-DESIGN §2). Each hit
+  classed (b) if it matches a template of the six state-prose desks, else (c). Fewer than sixty pages hold a hit in each class, so I
+  READ EVERY HIT PAGE, not a sample: (b) 21 pages, (c) 43 pages. (A first, wider net of 899 pages was read in part and was almost all
+  a person's debt, negations such as "nobody here calls the town poor", and food "put by": the reason for the filters.)
+- (b), 21 pages: REAL, the census cannot see them (they declare nothing it reads): DS-ECO-1 C1 v2 "... lives on a farm surplus and
+  ends each year with money to spare." beside an outside debt in force, C dp-thorp-113, dp-hamlet-8, dp-village-27, dp-village-94 (4:
+  the S-D residue the chair ruled REAL at 13:45, "4 | 3 move"); DS-ECO-8 PROSPEROUS v3 "There is money here and it goes into the town.
+  Nobody argues about whether a thing can be afforded, only about whether it should be done." beside a debt in force, C dp-town-16,
+  dp-village-94 (2: in TABLE's own later S-D measure, `S-D-MONEY.md` at de588c031, "2 C, 1 V"; not in the 13:45 ruling's text). NOT A
+  CLASH: STRONG v14 (S-B2's line that says both, by design) 11; DS-GEN-13 "Townsfolk at X keep their savings at the bank ..." 7 (the
+  townsfolk's savings, not the place's); one siege line drawn on the siege.
+- (c), 43 pages: NO REAL CLASH: "Families lie in rows by household, whatever their ..." (a graveyard; "rich and poor") 34; "The ailing
+  poor are nursed here" 3; Overview quotes of a past Debt Crisis 2; "A distant lord's officer, set here to watch the settlement and
+  remit what it owes." 2 (dues to a lord, in towns that owe no outside debt: soft); "Wealthy families paying poorer ones to send sons
+  in their place." and "A handful of rich merchant houses monopolise power here" beside a Poor rung 3 (some rich in a poor place).
+- SO, ON C: every real clash these nets find is in class (b), all in the money family the chair's S-D has measured; class (c) adds
+  none. What no net of mine can read is a clash in other words; the builder's and the first reader's line-by-line readings of the
+  desks (29 undeclared money lines **[R1]**) are the wider reading.
+- THE WIDEST FORM ON THE MERGE, EVERY RECORD (16:08 UTC): C 900: the served stamp moves ONLY in the hook-leg towns (economy header
+  22, rung 12, defense:threat 7). V 900: the hook-leg towns (header 9, rung 6, defense 5) AND TWO FAMILIES OUTSIDE THE SURVEY, NEITHER
+  DM-ONLY BY CLASS: `power:governance` 39 towns (the sentence names the seat's holder through an NPC field the public copy of a person
+  drops: V dp-town-7 "Donal Murphy, the mayor, holds its seat." where the projection's own composition says "No one is named to its
+  seat."; the same reader page prints "Connection: Lord Mayor Donal Murphy" and his NPC card) and `viability.isolationSupply` 57
+  (it reads a stripped internal field; "People at Rotwalde make do with what they have; ..." prints on owner and reader pages alike).
+  Both are the chair's A23 (stamped reader prose composed on the full record), the veil lane's; neither moves with these branches.
+
+## (8) A DM's OWN WORDS — S-A-4's DELTA: AT-ONCE FINDING (sent 16:15 UTC by date -u; its first line said 16:24 in error, corrected by message) — CONFIRMED by render (`tools/hP.jsx`, `bootP.mjs`; the tree's
+## own OutputContainer, generateSettlementPDF and generateFoundryModule, as harness A; each tree its own bundle)
+- C dp-town-0 (Xiaxian, gates), its Town watch: NO EDIT: every surface prints the stored "...hold the gates."; A DESCRIPTION TYPED BY
+  HAND ("Our own words: the watch walks the lanes at dusk and knows every door."): printed as typed on the owner's and the reader's
+  Institutions and Defense tabs, the PDF's Institutions and Defense chapters and Foundry's two pages; AN EDIT EQUAL TO THE OTHER TWIN
+  ("...keep the peace.", admitted there): as typed everywhere, on the born record and on the saved one.
+- C dp-town-10 (Yuguan, NO GATES), its Town watch (stored "...keep the peace."), EDITED TO THE TABLE LINE THE FINAL RECORD REFUSES
+  ("Part-time guards who walk the night and hold the gates.", needs `gate`): b2a9010fe and the merge print the DM's words on the
+  Institutions tab (owner, reader), the reader's Defense tab, the PDF's Institutions chapter and Foundry's Institutions page, BUT
+  "...keep the peace." (re-answered) on THE PDF's DEFENSE CHAPTER and FOUNDRY's "Defense & Security" PAGE (born and saved) and on THE
+  OWNER's DEFENSE TAB of the SAVED record. 777733a2a and 35faf3361: the DM's words on all 16 readings. NEW WITH S-A-4 (2).
+- WHY (read, then checked): `institutionDescShown.js :: editedDescsOf` is built from `walkUserEdits(settlement)` (its walk found
+  `institution:desc:house` only); in a born record the row in `defenseProfile.institutions.<kind>[]` IS the house (one object), so the
+  guard holds; after a save (a JSON round trip) it is a separate object that carries its own `_userEdits`, the ledger's walk does not
+  visit it, and `printRecord.js` (its defence copies) and `DefenseTab.jsx :: ForceCard` re-answer it by its text.
