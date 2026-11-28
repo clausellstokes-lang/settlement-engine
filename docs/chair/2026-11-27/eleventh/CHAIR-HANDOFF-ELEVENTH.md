@@ -1238,3 +1238,7 @@ See section 4, newest last.
 - **THE ACCOUNT:** `seven_day` `allowed_warning`, no overage (19:07 read). Unchanged; the owner's hand.
 - **FOR THE OWNER's VETO (new today):** the reader's Very Safe sentence ("The {force} keeps order in the streets."); the atom `deep reserves`;
   writer A's six and writer B's five lines (with the voices' sample).
+- 19:32 UTC, RENAME-BUILD read its nine queued notes at 19:32 and starts POINT 124's JOIN in the ruled order (K2-4 + K2-6 on
+  `lane/stack-124-cure2-2026-11-28` from 91a2a825f, the merge of 14f4acfd7, K2-5, K2-7, registers, tests/lint and tests/build on a fresh dist,
+  "TIP? 124 (join)"). K3-2 built and proven (43fb7823e; 124b registers named); owed after the join: K3-2's 17:16 judgements (the face pin,
+  a real build, the eight classifiers on every power), K3-3 and K3-4. It ends its turns hourly from now. K3 proof filed: `rename/build/K3-PROOF.md` (05adfdae4).
