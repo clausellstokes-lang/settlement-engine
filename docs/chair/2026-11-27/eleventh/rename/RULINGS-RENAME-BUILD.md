@@ -470,3 +470,16 @@ local ref `review-fixes-2026-07-08` is missing: 10 of 10 with it); first paint o
 / +137 / +132 on JOIN.md's earlier figure, K2-9's); `tests/build` under VERIFY_DIST the base's 13. FOR THE OWNER's SIZE SIGNING,
 RE-STATED: point 124's first paint against the line: +2,843 raw / +1,163 gzip / +1,068 Brotli.
 THE SHARDS: LAND124, four, on 37cb31dfb (`shards/prompts/LAND124-1.txt` to `-4.txt`).
+
+**23:36 UTC on 2026-11-28: K1b-8 (READER 124's second seat, M4 by its own hand, 23:33 UTC, CONFIRMED; filed
+`twelfth/received/READER-124-NOTES-2328-2333.txt`): A THIRD PROOF OF THE FLOOR THAT K1b's RE-KEY EMPTIED. K1b-6 WAS TOO NARROW BY ONE
+CASE** (and the chair took the builder's sweep "by the words"; the reader went by execution). "TRAD-3 UNIT 4, THE SET … the drawn rows
+are byte-identical with the house's tags present, hidden by applyVeil, and removed by hand" is red under M4 at the line and GREEN
+under M4 at the join: its block stands on trad-plant2-town-latin-0. RULED, test only, on the join: the SECOND case alone takes its
+own 0.10.0 town (-1), its title and expects kept word for word, the premise asserted; the first case (it pins -0's motifs under the
+old draw) untouched. PROOF: the security file 64 of 64; M4 five red; the lighting walker green; AND, BY EXECUTION, M4 over the whole
+security file on the line and on the join: no case red on the line and green on the join.
+- THE LANDING's TIP IS THE COMMIT AFTER K1b-8. The shards (LAND124) stand for 37cb31dfb's source; K1b-8 is one test file's change,
+  proven by that file's own run and M4; the landing's row says so.
+- THE READER's `tests/lint` WHOLE, title for title: the line 3 files and 4 tests red; the join at 1fd9cf0de the SAME four and
+  nothing else (3,426 of 3,430 on both).

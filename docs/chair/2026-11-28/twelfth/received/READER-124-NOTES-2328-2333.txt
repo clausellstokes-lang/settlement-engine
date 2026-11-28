@@ -1,0 +1,64 @@
+RECEIVED BY THE CHAIR from READER 124, second seat (session_01ACmDYYkyxAhk4sC2A4TgoG): two messages, queued 23:28 and 23:32 UTC on
+2026-11-28. Filed as received; the bodies are the reader's text, whole, but for each message's first line.
+
+=== 23:28 UTC ===
+1. tests/lint WHOLE, THE JOIN 1fd9cf0de AGAINST THE LINE 14f4acfd7, each one run of its own, TITLE FOR TITLE:
+- THE LINE: Test Files 3 failed | 228 passed (231); Tests 4 failed | 3,426 passed (3,430).
+- THE JOIN: the SAME four tests in the same three files: `proseComposed.walker` "THE SHIPPED CORPUS READING, printed and held
+  SHRINK-ONLY"; `proseCorpusBytes` "RAW is EXACT…" and "GZIP sits inside the 1 % band…"; `siteCoherenceRatchet` "C1 — the live row
+  set equals the frozen baseline in both directions". 3 failed | 228 passed (231) files; 4 failed | 3,426 passed (3,430) tests. THE
+  LINE's FOUR AND NOTHING ELSE. Every one of point 124's seven registers and deepCloneHotPath is green on the join.
+- A MISS OF MINE, SAID PLAINLY: I had not run the brief's `git fetch origin review-fixes-2026-07-08:review-fixes-2026-07-08` (the
+  ledger branch as a LOCAL ref). In my join run `tests/lint/ledgerCitationIntegrity.test.js` therefore collected 0 tests ("fatal: Not
+  a valid object name refs/heads/review-fixes-2026-07-08"). Found at 23:06, the ref fetched, the file re-run alone on the join: 10
+  passed; the line's run started after the repair. The join's figures above count that re-run. No earlier run read the ref
+  (tests/build 609 / 13 / 6 on all three trees).
+
+2. STILL AT 8bc227d65 (fetched 23:23): no K1b-7, no K2-9 yet. For the final tip I have ready: the 27 placeholder variants, the
+plants, K2's files, the cure probe's hashes on the 1,800, a fresh dist with tests/build whole, tests/lint whole, the 55 touched
+files, the lighting walker with one case deleted in scratch, M4 and M5, and the renames on 200 V towns (held for that tip, since the
+rename's code changes).
+
+RUNNING NOW (batch 3, one at a time): the four security files under my M4 on the line and on 8bc227d65 and under M5, with the clean
+runs; the veil probe with my plant on 90 births (join, line, M4); the news introductions by home through the trees' own libraries
+(line, join, K1b off, keys off); the doors; the line's nine test files on point 124's source WITHOUT the line's cures (does each
+cure's proof still bite under 124's keys); K1b off on the 55 files; the register split; then the pages on C and V.
+
+=== 23:33 UTC: M4 AND M5 BY MY OWN HAND ===
+YOUR 22:31 ASK ANSWERED: ONE MORE VEIL CASE OF A 0.10.0 TOWN SURVIVES M4 AT 8bc227d65; the builder's sweep missed it.
+
+MY MUTANTS (each one line, in my own worktrees): M4 = `src/domain/traditions/genesis.js :: deriveFoundingTraditions`, `heldBy`
+asking `factsOf(settlement)` (the FULL record) for `factsOf(traditionFloorOf(settlement))`; M5 = `genesis.js :: fieldRiteRefused`,
+the farmland atom asked of the full record. Run over the four files of tests/security that can reach the founding draw
+(traditionDescriptionSharedPage, functionEyeCopy, publicPayloadVeilTotality, traditionsPublicProse.pglite), vitest's JSON reporter,
+case by case:
+- 8bc227d65 clean: 96 of 96 (the security file 64 of 64). The line clean: 93 of 93.
+- M4 ON 8bc227d65: 4 red of 96, all in the security file (60 green, 4 red): "0.10.0 TWIN, THE FLOOR ARM…" (K1b-5); "PLANT 2 at
+  0.10.0 … 0.10.0 THE PROPERTY…"; "UNIT 4b at 0.10.0 … 0.10.0 THE PROPERTY…"; "RULING 122-T-2 … the owner's set is the shared page's
+  drawn set, and the row count a reader sees is the same shown, hidden and veiled" (K1b-6). So K1b-5's arm and K1b-6's block each
+  red, as the builder says. CONFIRMED.
+- M5 ON 8bc227d65: 1 red: "RULING 122-T-5 … THE PROPERTY: the reader's rows are byte-identical with the house shown and hidden
+  whole…". CONFIRMED.
+- M4 ON THE LINE 14f4acfd7 (the proofs as they stood before point 124): 4 red of 93: PLANT 2 at 0.10.0 THE PROPERTY; UNIT 4b at
+  0.10.0 THE PROPERTY; RULING 122-T-2 (the same case); AND "TRAD-3 UNIT 4, THE SET (the chair's cure B): the rows drawn for the
+  shared page admit by the floor only > the drawn rows are byte-identical with the house's tags present, hidden by applyVeil, and
+  removed by hand".
+
+THE FIND: that last case is RED under M4 at the line and GREEN under M4 at 8bc227d65 (same full name, body untouched by point 124).
+Its block still stands on `born('town', 'latin', 'trad-plant2-town-latin-0')`, the town K1b-6's own note says draws no market rite
+under the id key. MY PROBE of the case's two expects, word for word, over trad-plant2-town-latin-0..15 (`sharedTraditionRowsOf` with
+the house's tags present, veiled by applyVeil, stripped by hand): clean, the rows are byte-identical on 16 of 16 at the line and at
+the tip; under M4 AT THE LINE they break on N = 0, 1, 2, 4, 5, 9, 10, 12, 13, 15; under M4 AT THE TIP they break on N = 1, 3, 5, 6,
+7, 9, 10, 13, 15 and CANNOT break on N = 0, 2, 4, 8, 11, 12, 14. So at -0 the case cannot fail on this tree: a third proof of the
+floor that K1b's re-key emptied (after the twin and RULING 122-T-2), in a block whose comment does not say "red first … over the
+full record", which is why a sweep by those words passes it. NOTE FOR A CURE (not mine): the block's FIRST case pins the -0 town's
+motifs under the OLD draw (['first-landing/feast', 'market/fair', 'tide/fair'] on the 0.9.0 and stampless forms), so the second case
+needs its own 0.10.0 town (-1 breaks under M4, as in K1b-6), not the block moved whole.
+
+EVERY OTHER floor or veil-invariance case of the security file (30 by name: 0.10.0, the floor, byte-identical, one set) is in the
+same state under M4 at the tip as at the line: the 4 above red; the rest green on both (controls, premises, the 0.9.0-form blocks
+where genesis asks no need, and the description-level cases M4 does not touch). The three other files: green under M4 and M5 on
+both trees (they hold no plant that reaches a need).
+
+K1b-6 JUDGED (for (C)): RIGHT in what it re-pointed, TOO NARROW by this one case; its "the only other
+red-first-over-the-full-record case is 122-T-5" holds by the comments and fails by execution.

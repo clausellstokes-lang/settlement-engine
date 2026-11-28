@@ -208,3 +208,10 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   of a landing run beside them,** as the eleventh chair's LAND122C did. Five seats and four shards run now. Told to the owner.
 - FOR THE OWNER's SIZE SIGNING, RE-STATED ON THE FINAL TIP: point 124's first paint against the line: +2,843 raw / +1,163 gzip /
   +1,068 Brotli (1,199,290 / 382,633 / 321,364).
+- 23:36 UTC: READER 124 (23:28, 23:33; filed): `tests/lint` whole on the join = the line's four, title for title; M4 and M5 by its own
+  hand: K1b-5 and K1b-6 each red as claimed; **A THIRD VEIL CASE CANNOT FAIL ON THE JOIN (the builder's sweep missed it): K1b-8,
+  ruled, one more test-only commit on the join; THE LANDING's TIP IS THE COMMIT AFTER IT** (the shards stand for 37cb31dfb's
+  source). VOICES-ENGINE (23:35): two more hygiene cures pushed (13 negatives anchored, not 3; 33 seed loops, not 6); it too met
+  the empty push's whole check and STOPPED the hook's copies (recorded; told: a hook is never stopped by a seat: ask). **FOR THE
+  OWNER, A PROPOSAL, NOT DONE:** `.husky/pre-push` sends a push with no ref (nothing to push) down the whole check; two seats lost
+  20 to 50 minutes of machine to it today; an empty push could exit at once. The hook is his.
