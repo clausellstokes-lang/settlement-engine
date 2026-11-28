@@ -109,18 +109,24 @@ The shas below are what each branch held on origin at 20:27 UTC. §8 gives each 
 - K2-7: a1e52d761.
 - The registers: c5bf2d887, 06e333035 and 0b7ddf8c0.
 
-**The join still owes, in order:**
+**THE JOIN IS COMPLETE (paused at 1fd9cf0de, 20:49 UTC) AND READY FOR "TIP? 124 (join)".** The seat had not yet sent it. Since 0b7ddf8c0:
 
-1. **K-REG-2.** Re-record the four AO-0 news/prose registers at the join in OC1's form: one act, by hand, written down. The owner may veto it.
-2. **The title fall.** Trace the lighting census's 47-title fall (and the 7 `suiteTitle`), title by title, before the TIP.
-3. **`tests/lint` whole.** Only the line's reds may remain, each attributed against the base.
-4. **The build gate.** `VERIFY_DIST=1 tests/build` on a FRESH dist: the base's 13 only.
-5. **Sizes** against 14f4acfd7 (and 5ad631588).
-6. **"TIP? 124 (join)".**
+- **edc9dae70, K-REG-2 (1).** The OC1-form re-record, done once through their own libraries: the news-voice, news-headline and prose-family contracts, and the OSR walker's producers arm. The owner may veto it.
+- **1fd9cf0de, `JOIN.md`** (docs). It records:
+  - K-REG-2 (2), the title-fall trace: 77 titles, none a finding;
+  - `VERIFY_DIST=1 tests/build` on a FRESH dist of 0b7ddf8c0: exactly the base's 13;
+  - the sizes against 14f4acfd7 and 5ad631588;
+  - `tests/lint` whole on edc9dae70: 3 files and 4 tests red, exactly the line's four (proseCorpusBytes ×2, proseComposed, siteCoherenceRatchet C1); 228 files passed.
 
-Then the chair runs the landing procedure, §2, with label LAND124 and branch `lane/stack-124-cure2-2026-11-28`.
+**Next, in order:**
 
-**124b** is on `lane/stack-124-rename-wip-2026-11-28` at **43fb7823e**.
+1. **The new chair reads the join's work itself** (V37 (1)): above all edc9dae70's re-record and JOIN.md. It then accepts or rules on "TIP? 124 (join) 1fd9cf0de". No seat needs to send it.
+2. **The landing procedure, §2:** label LAND124, branch `lane/stack-124-cure2-2026-11-28`, sha 1fd9cf0de (or edc9dae70; the top commit is docs only).
+3. **READER 124's last word** on the join: K2-4 to K2-7, the merge, K-REG-2's re-record and the title trace.
+4. **The landing.**
+5. **Then 124b merges the join branch in** (a merge, never a rebase).
+
+**124b** is on `lane/stack-124-rename-wip-2026-11-28`, last finished at **43fb7823e** and paused at **235653b91** (its PAUSE-STATE and STATE; nothing half-done in code). Its PAUSE-STATE spells out each of K3-2's five 17:16 judgements, K3-3 (a) to (d), and K3-4 with their red-first cases. It also lists the traps already hit: a `node_modules` symlink reads as dirty, so add it to `info/exclude`; Rollup folds an unassigned import into a manual chunk.
 
 - **Done:** K4 is proven. K3-2 is built (952b66bd9) and proven (05adfdae4, 43fb7823e).
 - **Owes, after the join lands:**
@@ -376,8 +382,8 @@ These rows are filled in as each seat confirms. "AT 20:27" is the branch tip on 
 
 | seat | session (this account) | branch | at 20:27 | final (its "PAUSED" reply) |
 | --- | --- | --- | --- | --- |
-| RENAME-BUILD (the join) | session_01FE9mExGyajCPjWwDu5tx2Y | `lane/stack-124-cure2-2026-11-28` | 0b7ddf8c0 | pending |
-| RENAME-BUILD (124b) | the same | `lane/stack-124-rename-wip-2026-11-28` | 43fb7823e | pending |
+| RENAME-BUILD (the join) | session_01FE9mExGyajCPjWwDu5tx2Y | `lane/stack-124-cure2-2026-11-28` | 0b7ddf8c0 | **1fd9cf0de** (20:49): the join complete, ready for "TIP? 124 (join)" (K-REG-2 edc9dae70; JOIN.md); pause state `rename/build/PAUSE-STATE.md` |
+| RENAME-BUILD (124b) | the same | `lane/stack-124-rename-wip-2026-11-28` | 43fb7823e | **235653b91** (20:49): waits at K3-2's 17:16 judgements, K3-3, K3-4; the same pause state |
 | READER 124 | session_01FE9mEv71FELnr3ApKb7im6 | `lane/reader-124-2026-11-28` | 70288ff76 | pending |
 | SURVEY-TABLE | session_01FE9mEwGNazLwRoRVsDL9n7 | `lane/survey-table-wip-2026-11-28` | 436129b01 | **cc39b20c6** (20:35): S-E-3 measured (55 notes on 50 pages), unruled; pause state `survey/table/PAUSE-STATE.md` |
 | SURVEY-FINAL | session_01FE9mEwXWuVSLqCkiwCFHPU | `lane/survey-final-wip-2026-11-28` | 5b2cb3e9c | pending |
