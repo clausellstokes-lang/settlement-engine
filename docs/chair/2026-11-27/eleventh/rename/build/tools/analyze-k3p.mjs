@@ -1,18 +1,23 @@
 // K3-2 PROOF analyser: node analyze-k3p.mjs <dir>  (reads K3P-C/V.jsonl, the cure; K3B-C/V.jsonl, the base)
-import { createReadStream, existsSync } from 'node:fs';
+import { createReadStream, existsSync, writeFileSync } from 'node:fs';
 import readline from 'node:readline';
 const DIR = process.argv[2] || '/home/user/scratch/work';
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const norm = (s) => String(s).replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 async function read(f) { const m = new Map(); if (!existsSync(f)) return m; const rl = readline.createInterface({ input: createReadStream(f), crlfDelay: Infinity }); for await (const l of rl) if (l) { const j = JSON.parse(l); m.set(j.seed, j); } return m; }
+const slug = (n) => String(n).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+function canon(line, names) { let t = norm(line);
+  for (const n of names) { const bare = String(n).replace(/^the\s+/i, ''); const fulls = [`the ${bare}`, `The ${bare}`, n, bare];
+    for (const f of fulls) t = t.split(f).join('\u00a7N');
+    t = t.replace(new RegExp(`(?:the )?${esc(bare)}`, 'gi'), '\u00a7N'); t = t.split(slug(n)).join('\u00a7S').split(slug(bare)).join('\u00a7S'); }
+  return t.replace(/(?:the |The )?\u00a7N/g, '\u00a7N'); }
 function movedBeyondName(diff, old, neu, ex, seed, tag) {
-  const re = new RegExp(esc(old), 'g'); let moved = 0; const byView = {};
-  const bare = (x) => String(x).replace(/^the\s+/i, '');
-  const forms = (g) => { const o = bare(old), w = bare(neu); return [g.replace(re, neu), g.split(old).join(w), g.split(o).join(w), g.split(`the ${o}`).join(`the ${w}`).split(`The ${o}`).join(`The ${w}`), g.split(o).join(neu)]; };
-  for (const [view, d] of Object.entries(diff || {})) { const came = [...(d.came || [])].map(norm); let n = 0;
-    for (const g of (d.gone || []).map(norm)) { const i = forms(g).map((f) => (f !== g ? came.indexOf(f) : -1)).find((x) => x >= 0); if (i !== undefined) came.splice(i, 1); else { n++; if (ex.length < 14) ex.push(`${seed} ${tag} ${view} GONE ${g.slice(0, 170)}`); } }
-    for (const c of came) if (ex.length < 14) ex.push(`${seed} ${tag} ${view} CAME ${c.slice(0, 170)}`);
+  let moved = 0; const byView = {};
+  for (const [view, d] of Object.entries(diff || {})) {
+    const came = (d.came || []).map((c) => canon(c, [neu, old])); let n = 0;
+    for (const g of d.gone || []) { const cg = canon(g, [old, neu]); const i = came.indexOf(cg); if (i >= 0) came.splice(i, 1); else { n++; if (ex.length < 4000) ex.push(`${seed} ${tag} ${view} GONE ${norm(g).slice(0, 170)}`); } }
+    for (const c of came) if (ex.length < 4000) ex.push(`${seed} ${tag} ${view} CAME ${c.slice(0, 170)}`);
     n += came.length; if (n) { byView[view] = n; moved += n; } }
   return { moved, byView };
 }
@@ -49,5 +54,5 @@ for (const C of ['C', 'V']) {
   }
   console.log(`== ${C}`, JSON.stringify(R, null, 1));
   console.log('  verdict examples:\n   ' + vex.join('\n   '));
-  console.log('  line examples:\n   ' + ex.join('\n   '));
+  console.log('  line examples:\n   ' + ex.join('\n   ')); if (process.env.K3LINES) writeFileSync(`${process.env.K3LINES}-${C}.txt`, ex.join('\n'));
 }

@@ -11,9 +11,10 @@ Branch `lane/stack-124-rename-wip-2026-11-28`, cut at 5ad631588. Scratch: `/home
   - 96741a230: red (2 of 4 on dd57dfc54).
   - 952b66bd9: the cure (green, 4 of 4), with the leaf `facts/powerKind.js`, the readers, the coup drop and the walker `tests/architecture/powerKindNameReads.test.js` (a mutant reds it).
   - The gates are green: both typechecks, eslint, and 78 of 79 dependent files.
-  - OPEN: `tests/property/editCorpusRatchet.test.js` is red (3 figures); is it red on the base too? The base run was lost to a container restart and is being re-run.
+  - `editCorpusRatchet`: 3 red figures, identical on dd57dfc54 and 5ad631588. Pre-existing, NAMED.
+  - Proof, C done (`K3-PROOF.md`): verdicts 0 moved, births 0, never renamed 0, coups 133 of 133 drop the kind. 33 of 300 pages still move, all from `officesOf` (`office:` atoms), which was MISSED; put to the chair at 18:39, not built.
 - **NEXT:**
-  - the ratchet on the base;
-  - the K3 proof (`tools/k3b-harness.jsx` on the base, `k3p-harness.jsx` on the cure; 300 + 300 thorps, hamlets and villages);
+  - the proof's V half and the base rename-back check (running);
+  - the chair's ruling on `kind.office`;
   - K-REGISTERS for 124b;
   - "TIP? 124b".
