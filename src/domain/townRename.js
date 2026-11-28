@@ -19,7 +19,12 @@
  *     follows the rename through the ledger's own writer (`rekeyUserEditOriginal`), so a revert prints it under the new name
  *     (point 124's cure, the chair's ruling K2-3);
  *   - the AI narrative takes the same rewrite (`townNameRewrite`, read by `lib/narrativeMutations.js :: applyTownRenameToAiData`).
- * A rename back restores the record byte for byte where the new name was in none of the homes before.
+ * A rename back restores the record byte for byte ONLY where the new name was in none of the homes before.
+ * THE NAMED LIMIT (the chair's ruling K2-8, READER 124's finding 6): a town renamed to a word its own stored sentences
+ * already hold, then renamed again or back, has that word rewritten too: the cascade cannot tell the town's new name from
+ * the same word already standing in a home. Ana renamed Ford, where an arrival scene reads "Ana keeps the Ford gate",
+ * reads "Ford keeps the Ford gate"; renamed back, "Ana keeps the Ana gate". Nothing is built for it (no new field);
+ * its reach is measured in `docs/chair/2026-11-27/eleventh/rename/build/K2-PROOF.md` (the named limits).
  * Pure: the record handed in is never mutated.
  */
 import { substituteWholeWord } from '../lib/wholeWord.js'; // K2-6: the leaf, never `narrativeMutations.js` (a lazy chunk)
