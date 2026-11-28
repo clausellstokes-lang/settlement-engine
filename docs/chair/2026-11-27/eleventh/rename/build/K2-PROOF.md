@@ -79,4 +79,12 @@ RENAME-BUILD, 2026-11-28. Base: 5ad631588 (with K1).
 | (B) another stored name's count moved in the AI copy | **0** | **0** |
 | (B) the AI copy's homes differ from the record's cascade | **0** | **0** |
 
-K2's page proof (300 + 300) and F3 are re-run on the cured tree: see below.
+**K2's proofs, re-run on the cured tree** (864b6e493; bundles built from it; `results/K2-pages-cure.txt`, `K2-else-cure.txt`, `K2-F3-cure.txt`). Every figure is the same as at 71620fe4d:
+- pages printing the old name: 0 of 300 and 0 of 300;
+- a rename back: 0 pages and 0 records not byte for byte;
+- other names moved: 0;
+- lines moved otherwise than by the name: the same 3 C pages and 1 V page, explained above;
+- F3: 1 receipt leaf, kept by rule (C); the receipt unchanged on 900 of 900 twice;
+- a re-saved share holds the old name on 0 of 300 and 0 of 300 pages; a share stamped before the rename, on 300 and 300.
+
+The only figure that moved is C's lines moved by the name, 15,724 -> 15,732, because the earlier bundle predated K1b's traditions.

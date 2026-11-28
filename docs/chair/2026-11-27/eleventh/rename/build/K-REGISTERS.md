@@ -35,3 +35,10 @@ Run alone on the base, these are red there too (CONFIRMED), and point 124 does n
 - 3 are red on the base and unmoved: proseComposed, proseCorpusBytes, siteCoherenceRatchet.
 - The other 7 are exactly the registers above, each on exactly the named arms: proseWiringCensus (2), sovereigntyLightingContract (1), newsHeadlineContract, newsVoiceContract, proseFamilyContract (1), observedShapeReaders ("the producers ran", the executed corpus, 1), writerReach (2).
 - Every K2 walker is green.
+
+## Moved by point 124's cure (K2-3), named the same way
+
+- **The lighting census, `CENSUS.files`:** +1, the cure's test file `tests/store/townRenameKeepsEditsAndShields.test.js` (61446b672). At the committed tip it is 3,832. The worktree reads 3,833, with K4's test not yet committed.
+- **The wiring census:** `--dry` gives "sections that would move: stamp; ROWS that would move: 0", as at K1.
+- **The observed-shape register:** unmoved. The cure reads the ledger through its API, and `isEdited` reads it once, so `userEdits.js` stays at its ceiling of 4.
+- **domainAnyCastBaseline:** green.
