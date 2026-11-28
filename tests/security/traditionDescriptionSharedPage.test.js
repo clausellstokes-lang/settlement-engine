@@ -140,16 +140,25 @@ describe('CTR9: the owner\'s set and the reader\'s descriptions travel as text',
   // RULING K1b-1 (a), as ruling 122-T-3 did at point 122: this case is KEPT VERBATIM over the record as an earlier engine bore it
   // (re-stamped 0.9.0) and over a stampless one: there the founding draw's old chain still runs (`_seed ?? id ?? ...`), the
   // seed never travels, and the derivation from the served record still differs. Its 0.10.0 TWIN follows.
-  for (const [form, restamp] of /** @type {Array<[string, (r: any) => any]>} */ ([['0.9.0', (r) => ({ ...r, generatorVersion: '0.9.0' })], ['stampless', ({ generatorVersion: _v, ...r }) => r]])) {
-    const old = restamp(t);
-    const savedOld = withPublicProse(old, composePublicProse(old));
-    it(`the party link serves those rows byte for byte, and they are the owner's set, not one derived from id (${form}: the old draw)`, () => {
-      const served = partyLink(savedOld);
-      expect(publicProseOf(served, 'traditions')).toEqual(savedOld.publicProse.blocks.traditions);
-      // the derivation the shared page used to make: a different set (the seed never travels)
-      expect(deriveFoundingTraditions(served).map((r) => r.name)).not.toEqual(savedOld.publicProse.blocks.traditions.map((r) => r.name));
-    });
-  }
+  // RULING K1b-7: the two forms are two LITERAL cases calling one helper (a loop of `it`s parked the file out of the lighting
+  // census, so a deleted case moved no figure); the 0.9.0 form carries the line's own title, word for word.
+  /** @param {any} old the record as an earlier engine bore it */
+  const savedOldDraw = (old) => withPublicProse(old, composePublicProse(old));
+  const saved090 = savedOldDraw({ ...t, generatorVersion: '0.9.0' });
+  const savedStampless = savedOldDraw((({ generatorVersion: _v, ...r }) => r)(t));
+  /** @param {any} savedOld */
+  const oldDrawServesTheOwnersSet = (savedOld) => {
+    const served = partyLink(savedOld);
+    expect(publicProseOf(served, 'traditions')).toEqual(savedOld.publicProse.blocks.traditions);
+    // the derivation the shared page used to make: a different set (the seed never travels)
+    expect(deriveFoundingTraditions(served).map((r) => r.name)).not.toEqual(savedOld.publicProse.blocks.traditions.map((r) => r.name));
+  };
+  it('the party link serves those rows byte for byte, and they are the owner\'s set, not one derived from id', () => {
+    oldDrawServesTheOwnersSet(saved090);
+  });
+  it('the party link serves those rows byte for byte, and they are the owner\'s set, not one derived from id (stampless: the old draw)', () => {
+    oldDrawServesTheOwnersSet(savedStampless);
+  });
 
   // THE 0.10.0 TWIN (RULING K1b-1 (a)): born at 0.10.0, the founding draw keys on the town's id (point 124 K1b), which every
   // served document keeps, so the derivation from the served record is now the OWNER's set, under every veil state the file
