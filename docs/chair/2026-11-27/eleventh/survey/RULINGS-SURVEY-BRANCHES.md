@@ -291,3 +291,20 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   builds it at the join, by the census's own door.
 - THE FIVE UNREAD UNITS OF FINAL (a5aa779cf, 644b22e66, d5c3601e8, c34c45a26, c76b07c6d) are read by the chair at FINAL's "TIP?" and by
   the survey's reader (session_01ACmDYZqeXRTGgJvU2nF1xo) as part of its delta.
+
+## 22:18 UTC: FINAL's FIVE UNREAD UNITS READ BY THE CHAIR (the `src` diff dd944d83b..c76b07c6d whole; every changed test file); ONE POINT, S-E-4-b
+- READ: Y1-c a5aa779cf (`data/verySafeLines.js`, the declared table; `verySafeLineShown.js :: said` draws a cell through the door on the
+  record's tier alone); S-E-1 644b22e66 (`printRecordOf(settlement, { audience })` fails CLOSED with none stated; a copy per audience;
+  every caller states one); S-E-2 d5c3601e8 (a reader's description answered on `factsOf(traditionFloorOf(settlement))` over every
+  sibling set); S-E-4 c34c45a26; S-E-5 c76b07c6d (`byName`, only where exactly one roster house holds the name and the copy has no
+  catalogue id). The re-pointed cases keep their meaning and their anchors (the two DS rows now found by their frozen vid, each with
+  a word anchor). THEY READ AS RULED. Acceptance waits for the "TIP?" (the census on all 1,800, the sweep) and the reader's delta.
+- **S-E-4-b (the chair's own find, by reading): THE PLAYER VIEW IS A READER's AUDIENCE.** `HistoryTab.jsx` reads
+  `(publicDossier ? r : printRecordOf(r, { audience: 'owner' })).history`: in the owner's app's PLAYER VIEW (`playerView` true,
+  `publicDossier` false) the tab reads the OWNER's gated record, while `OutputContainer.jsx` hands `TableView` the reader's audience
+  in that case and a shared page reads the history as stored. The player view is the DM's preview of the share. RULED, unless FINAL
+  shows a reason against it: `publicDossier || playerView ? r : printRecordOf(…)`; red first on C dp-hamlet-26 (the player view's
+  open dots equal its fresh shared page's). FINAL also says whether the dossier search (the same expression, `playerView` passed
+  on) prints in the player view what a shared page's search prints. PLAUSIBLE (read, not executed): the reader checks both.
+- TWO QUESTIONS PUT TO THE SURVEY's READER: what the PDF's player variant prints for a re-answered description (every PDF, book and
+  Foundry caller states `owner`); whether the player view prints what a fresh shared page prints (History's open dots, the search).
