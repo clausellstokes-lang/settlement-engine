@@ -12,7 +12,7 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { VOICES_TUNING } from '../../../src/domain/voices/voicesTuning.js';
 import { KNOWN_MOUTHS, OWNER_AUDIENCE, pickKeyOf, quoteFor, speakerAdmits, temperOf, voicePlanOf } from '../../../src/domain/voices/voicePlan.js';
-import { TENSION_GROUP, VOICE_TABS, isLawfulSpeaker } from '../../../src/domain/voices/cardsOf.js';
+import { CRISIS_GROUP, TENSION_GROUP, VOICE_TABS, isLawfulSpeaker } from '../../../src/domain/voices/cardsOf.js';
 import { CARD_WORDS, cardWordHolds } from '../../../src/domain/voices/cardWords.js';
 import { catalogIdForName, institutionalCatalog } from '../../../src/data/institutionalCatalog.js';
 import { SAID_LINES } from '../../../src/data/voices/saidLines.js';
@@ -258,6 +258,19 @@ describe('the chair\'s ruling V-2: the cause of a crisis never voices it as one 
         if (q) expect(causeOf(s, c).has(q.speaker.id), `${seed} ${c.type}: ${q.speaker.name}`).toBe(false);
       }
     }
+  });
+});
+
+describe('the chair\'s ruling V-3 (A): the infiltrated and the betrayed crises each have their own pool', () => {
+  it('files the infiltrated crisis under its own pool, and the betrayed under crisis.trust', () => {
+    expect(CRISIS_GROUP.infiltrated).toBe('infiltrated');
+    expect(CRISIS_GROUP.recently_betrayed).toBe('trust');
+  });
+  it('every version of crisis.trust declares the betrayal, so no infiltrated card (whose town knows of no betrayal) can draw one', () => {
+    for (const l of SAID_LINES['crisis.trust']) for (const [t, v] of Object.entries(l.versions)) expect(v.needs, `${l.id} ${t}`).toContain('crisis: recently_betrayed');
+  });
+  it('crisis.infiltrated holds its own lines only, never a crisis.trust line', () => {
+    for (const l of SAID_LINES['crisis.infiltrated'] || []) expect(l.id).toMatch(/^SAID\.crisis\.infiltrated\.\d+$/);
   });
 });
 

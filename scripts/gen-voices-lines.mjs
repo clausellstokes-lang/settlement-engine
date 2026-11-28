@@ -191,6 +191,14 @@ function classAnswerOf(id, where) {
 }
 
 /**
+ * A POOL'S OWN DECLARATION, on every version filed under it (the chair's ruling V-3 (A)): `crisis.trust` is the BETRAYED
+ * crisis's pool, its versions declaring it, so a trust line never prints on a card of another crisis kind.
+ */
+export const POOL_DECLARATION = Object.freeze(/** @type {Record<string, { needs: string[] }>} */ ({
+  'crisis.trust': { needs: ['crisis: recently_betrayed'] },
+}));
+
+/**
  * THE SECOND WRITERS' DECLARATIONS, READ (the chair's G1-8 and G1-9, 2026-11-28): every `needs` and `excludes` cell of the
  * accepted second files (A's `C2-said-lines-A.tsv` at a093e4913; B's `C2-said-lines-B.tsv` and `D2-liar-lines-B.tsv` at
  * 9b172584e) is read HERE, by hand, into its terms. The writers' cells carry glosses, reasons and their own temper letters
@@ -450,6 +458,8 @@ function saidLineOf(r, file) {
       ...(per[tp].power.length ? { power: per[tp].power } : {}), ...(per[tp].nowhere.length ? { ineligible: per[tp].nowhere } : {}) };
   }
   const sl = slotsOf(slots);
+  const pd = Object.hasOwn(POOL_DECLARATION, poolKeyOf(kind, state)) ? POOL_DECLARATION[poolKeyOf(kind, state)] : null;
+  if (pd) for (const v of Object.values(/** @type {Record<string, { needs?: string[] }>} */ (versions))) { v.needs = [...(v.needs || [])]; for (const a of pd.needs) if (!v.needs.includes(a)) v.needs.push(a); }
   return { id, kind, state, speaker: speakerTokensOf(speaker, id), ...(sl.length ? { slots: sl } : {}), versions };
 }
 

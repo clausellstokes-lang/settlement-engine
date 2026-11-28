@@ -70,7 +70,9 @@ export const TENSION_GROUP = Object.freeze(/** @type {Record<string, string>} */
 /** A crisis kind → the group its lines are keyed on (A-keys §4). */
 export const CRISIS_GROUP = Object.freeze(/** @type {Record<string, string>} */ ({
   succession_void: 'seat', politically_fractured: 'seat', wartime: 'war', occupied: 'war', recently_betrayed: 'trust',
-  infiltrated: 'trust', indebted: 'debt', monster_pressure: 'raids', famine: 'hunger', insurgency: 'rising',
+  // THE CHAIR'S RULING V-3 (A): an infiltrated town knows of no betrayal ("…and nobody there knows it"), so the infiltrated
+  // crisis has its own pool, whose lines notice odd things without knowing of agents; `crisis.trust` is the betrayed one's
+  infiltrated: 'infiltrated', indebted: 'debt', monster_pressure: 'raids', famine: 'hunger', insurgency: 'rising',
   slave_revolt: 'rising', under_siege: 'siege', mass_migration: 'newcomers', plague_onset: 'sickness',
   religious_conversion: 'faith',
 }));
