@@ -1222,3 +1222,19 @@ See section 4, newest last.
   the rule "a build test is read on a fresh dist". **V-4 C-2 and D-2** (18:16; the voices reader's replan: the instigators themselves
   stay out; the occupier's people speak only of their own house and person) ruled; VOICES-ENGINE has built B, E, I, K, F's pin, H's
   words and C-2 (D-2 next, then the measures and one "TIP?"); E leaves four seat-crisis cards silent (lawful: the speaker is drawn first).
+
+## V43 (19:07 UTC on 2026-11-28): THE 19:06 CHECK-IN
+- **POINT 124's JOIN:** RENAME-BUILD is still inside its K3 proof (on C: 33 of 300 pages move, all Daily Life, all `office:` lines: K3-3's
+  cause, confirmed). The chair's notes K3-3 (18:40), K2-7 (18:49) and K2-6's addendum (18:59) sit in its session as QUEUED notifications
+  (priority next), not yet read: its turn is a long proof wait. Not interrupted (a running proof). K2-4 / K2-6 / merge / K2-5 / K2-7 /
+  registers / tests/lint and tests/build on a fresh dist / "TIP? 124 (join)" come when it reads them.
+- **READER 124:** tests/build on FRESH dists: the point's two build reds are K2-6's one fault (vendorPdfLazy's absence arm, engineChunkLazy's
+  preload arm); the base's 13 are the line's own build rows. Its report on 864b6e493 continues.
+- **SURVEY:** FINAL's S-D (b99b16928) and S-D-Y1-b (dd944d83b, reader lines V 75) ACCEPTED pending its sweep; TABLE builds U2/U3; READER
+  SURVEY-1B's report about 21:00 UTC, then S-D's delta.
+- **VOICES:** V-4 built through D-2 and C-2 (the reader's replan: every cure holds); D-2b and the measures, then one "TIP?"; then the
+  import of writer A's six member lines (b3b5605c3, declared: .9 a ruling body; .12, .14 `tier: ≤ village`) and writer B's five hired-force
+  lines (12a06c035), both read and accepted by the chair.
+- **THE ACCOUNT:** `seven_day` `allowed_warning`, no overage (19:07 read). Unchanged; the owner's hand.
+- **FOR THE OWNER's VETO (new today):** the reader's Very Safe sentence ("The {force} keeps order in the streets."); the atom `deep reserves`;
+  writer A's six and writer B's five lines (with the voices' sample).
