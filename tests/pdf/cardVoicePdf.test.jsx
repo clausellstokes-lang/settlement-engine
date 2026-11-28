@@ -32,6 +32,7 @@ import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { printedQuotesOf, quoteFor, voicePlanOf } from '../../src/domain/voices/voicePlan.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 /** Every element under a react(-pdf) tree, function components executed. @param {any} node @param {(n: any) => boolean} pred @param {any[]} acc */
 const find = (node, pred, acc = []) => {
@@ -61,7 +62,8 @@ const CHAPTERS = /** @type {const} */ ([
 describe('the print twin carries the screen\'s quote, card for card', () => {
   it('prints on every card it holds the quote the plan gives that card, never the liar\'s, and prints some', () => {
     let printed = 0; let slots = 0;
-    for (const [seed, s] of towns) {
+    const slotFailures = collectSeedFailures([...towns.keys()], (seed) => {
+      const s = towns.get(seed);
       const vm = buildViewModel({ settlement: s, dmView: true });
       const plan = voicePlanOf(s, { audience: 'owner' });
       const voices = printedQuotesOf(s); // built on the caller's thread, as generateSettlementPDF builds it (G1-5)
@@ -81,7 +83,8 @@ describe('the print twin carries the screen\'s quote, card for card', () => {
         }
       }
       for (const q of plan.quotes.values()) if (q.liar) expect(printedQuoteOf(voices, q.kind, q.id)).toBeNull();
-    }
+    });
+    expectNoSeedFailures(slotFailures, "every slot of every chapter of every town prints the plan's quote");
     expect(slots).toBeGreaterThan(20);
     expect(printed).toBeGreaterThan(3);
   }, 120_000);
@@ -112,14 +115,16 @@ describe('the Tonight sheet holds no quote in print (ruling 5, G1-7)', () => {
 
 describe('the quotes handed to the worker (G1-5: the PDF worker carries no lines)', () => {
   it('PARITY: the map holds the screen plan\'s every quote but the liar\'s, as text and signature, and nothing else', () => {
-    for (const [seed, s] of towns) {
+    const parityFailures = collectSeedFailures([...towns.keys()], (seed) => {
+      const s = towns.get(seed);
       const plan = voicePlanOf(s, { audience: 'owner' });
       const want = Object.fromEntries([...plan.quotes.values()].filter((q) => !q.liar).map((q) => [`${q.kind}:${q.id}`, { text: q.text, name: q.speaker.name, role: q.speaker.role }]));
       const got = printedQuotesOf(s);
       expect(got, seed).toEqual(want);
       expect(JSON.stringify(got), `${seed}: no DM note`).not.toMatch(/inTruth|liar/); // anchored: got equals the screen's quotes (above)
       expect(structuredClone(got), `${seed}: plain data, as a worker message`).toEqual(got);
-    }
+    });
+    expectNoSeedFailures(parityFailures, 'PARITY on every town');
     expect([...towns.values()].some((s) => [...voicePlanOf(s, { audience: 'owner' }).quotes.values()].some((q) => q.liar)), 'a liar stands in the towns').toBe(true);
     expect(printedQuotesOf(null)).toEqual({});
   });
@@ -138,10 +143,11 @@ describe('one plan on every surface: the PDF plans with the screen\'s custom tra
   it('the map handed to the worker is the screen plan WITH the DM\'s custom traditions (dp-city-59, whose plan they move; dp-hamlet-74, dp-thorp-48)', () => {
     const town = towns.get('dp-city-59');
     expect(asMap(voicePlanOf(structuredClone(town), { audience: 'owner', customTraditions: CUSTOM })), 'the custom tradition moves dp-city-59').not.toEqual(asMap(voicePlanOf(town, { audience: 'owner' })));
-    for (const [seed, settType] of [['dp-city-59', 'city'], ['dp-hamlet-74', 'hamlet'], ['dp-thorp-48', 'thorp']]) {
+    const customFailures = collectSeedFailures([['dp-city-59', 'city'], ['dp-hamlet-74', 'hamlet'], ['dp-thorp-48', 'thorp']], ([seed, settType]) => {
       const s = generateSettlementPipeline(birthConfig({ settType }), null, { seed, customContent: {} });
       expect(printedQuotesOf(s, { customTraditions: CUSTOM }), seed).toEqual(asMap(voicePlanOf(structuredClone(s), { audience: 'owner', customTraditions: CUSTOM })));
-    }
+    });
+    expectNoSeedFailures(customFailures, 'the map is the screen plan with the custom traditions, every town');
   }, 120_000);
 });
 
