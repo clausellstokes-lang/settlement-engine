@@ -254,3 +254,16 @@ RENAME-BUILD, after K2-4's commit on `lane/stack-124-cure2-2026-11-28`:
   other red by name.
 - (5) "TIP? 124 (join) <sha>". Then the chair sends the whole suite to four shards, and READER 124 reads the join's delta
   (K2-4, K2-5 and the merge) for its last word. K3-2 follows the join, and 124b's working branch merges it.
+
+**K2-6 (18:35 UTC; READER 124's gate red at 18:34 UTC, CONFIRMED by its fresh builds and read by the chair at 864b6e493): THE CASCADE PULLED A
+LAZY CHUNK INTO FIRST PAINT.** `tests/build/vendorPdfLazy.test.js` :: "the FIX-B2 anchored-leaf chunks are ABSENT from the entry
+transitive static closure" (an ungated absence arm) is RED on a FRESH `npm run build` of 71620fe4d and of 864b6e493 ("a FIX-B2 lazy
+chunk reached first paint via the static graph: narrative-mutations-….js") and GREEN on 5ad631588. The cause: K2's static
+`import { substituteWholeWord } from '../lib/narrativeMutations.js'` at `domain/townRename.js:25`; the eager store imports
+townRename.js, so the whole module lands in first paint (modulepreloads 7 to 8; first paint +3,916 raw, +1,559 gzip, +1,206 Brotli
+against 5ad631588). RULED: `substituteWholeWord` moves to a LEAF that both import (narrativeMutations.js imports it from there, never
+the other way), so no eager module imports narrativeMutations.js. ONE COMMIT on `lane/stack-124-cure2-2026-11-28`, with K2-4 and
+BEFORE the merge. PROOF on a FRESH dist (`rm -rf dist`, then `npm run build`): vendorPdfLazy's absence arm green; modulepreloads 7;
+first paint before and after (the growth left is the leaf's bytes and the cascade's own, for the owner's size signing); the rename
+tests green; K2's proof hashes unchanged. THE RULE THIS APPLIES (said once): A BUILD TEST IS READ ON A FRESH DIST; an absence arm
+passes on a stale one.
