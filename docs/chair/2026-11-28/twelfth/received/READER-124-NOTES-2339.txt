@@ -1,0 +1,45 @@
+RECEIVED BY THE CHAIR from READER 124, second seat (session_01ACmDYYkyxAhk4sC2A4TgoG), queued 23:39 UTC on 2026-11-28. Filed as
+received; the body is the reader's text, whole, but for its first line. (The reader notes: its last message said 23:33 and the clock
+said 23:32.)
+
+1. K-REG-2 (1) BY MY OWN MEASURE (the trees' own libraries, one corpus build each: buildObservedCorpus,
+reconstructWizardNewsIntroductions with its drift throw off in a scratch copy, deriveNewsAddressRows + addressRowsSha256,
+deriveProseFamilyContract + proseFamilyRowsSha256, shapesDigestOf):
+- THE LINE: 419 / 2 / 417 / 42 (introductions / retirements / final / homes); applied|tradition 18; scalarRows 38,197; accumulated
+  2,627; unique 419; headline digest bac0f58d; family rows 85f41b79, totals 64 / 1,525 / 5,308; writer-reach shapesDigest 08f7da56.
+- THE JOIN (1fd9cf0de's source): 424 / 2 / 422 / 42; applied|tradition 23; 38,587; 2,661; 424; headline 5a1e97cf; family rows and
+  totals unchanged; shapesDigest 76c3328f. EVERY FIGURE OF edc9dae70 AND 0b7ddf8c0's DIGEST REPRODUCED.
+- THE JOIN WITH K1b's GATE OFF (`genesis.js`, `seed = before`): 419 / 2 / 417 / 42; 38,197; 2,627; 419; bac0f58d; introductions out
+  0, in 0 against the line; shapesDigest 08f7da56: THE LINE's CORPUS EXACTLY. K1b IS THE ONLY CAUSE; K1, K2 and the merge move none
+  of it.
+- "FIVE INTRODUCTIONS, ALL INTO applied|tradition": TRUE AS COUNTS BY HOME (the one home whose count moves, 18 -> 23; the two address
+  rows that differ are its headline and summary, 18/18 -> 23/23). UNDER THE COUNTS, by the entries' own fields: 103 introductions
+  leave and 108 come: applied|tradition 18 out, 23 in (every one re-dealt) AND applied|roads 85 out, 85 in, one for one ("Gregor
+  Schäfer departs Hartstadt on the Achilmagnum road" -> "Hildegard Walter departs Hartstadt on the Grímvicus road"): the year's
+  travel follows the towns that now hold the rites. The dated notes say five; a reader of them should know the roads' 85 turned over
+  too (their counts and the register stand).
+
+2. K2-9 ON 37cb31dfb, MY VARIANTS (38 = the 27 + 11 more, through `renameTownInRecord` and the AI copy's `townNameRewrite`): every
+fixed expectation met, 34 of 34 (on 1fd9cf0de 18 of 34); the rename back byte for byte on every case. The 11 more: 600 shielded
+names in one sentence (the index past 255: two private-use digits), 300 different shields, the range's edges (a home holding U+E0FF
+left as it is; U+E100 rewritten), a home holding U+E050 with no shield (left), an old name holding U+E0FF and a new name holding
+U+E001 (no home rewritten), regex characters and an astral letter in a shield, "$&" in the new name, a two-word town inside a longer
+stored name, the pressure sentence and the crisis summary with shields. The 4 with no fixed expectation: a home already holding
+U+E000 0 U+E000, a stored name holding U+E000, a new name holding it: each left byte for byte; overlapping shields right. 58f3a1595
+read whole. CONFIRMED.
+
+3. K1b-7 ON 37cb31dfb, by the walker's own classifier (my dump): files 3,834; parked 509; credited 3,325; titles 32,201; suiteTitles
+8,964 = the committed register. The security file credited 64 titles / 19 suites; the search file 10 / 2; townRename.test.js 12 / 2.
+Titles credited at the line and not at the final tip: 8, the eight K1 re-titled: 69 of the 77 stand again under the line's own names.
+55d2f0462 read whole: the helper's body is the loop's, every expect word for word. (The walker with one case deleted, and both files
+run, are in the final batch.)
+
+4. tests/lint AND THE 55 TOUCHED FILES ON 1fd9cf0de: in my 23:28 message (the line's four and nothing else; 927 of 927).
+
+STILL OPEN ON YOUR SIDE FROM MY 23:32 MESSAGE: "TRAD-3 UNIT 4, THE SET (the chair's cure B) … the drawn rows are byte-identical with
+the house's tags present, hidden by applyVeil, and removed by hand" survives M4 at the tip and reds under it at the line; 37cb31dfb
+does not touch it. I re-run M4 and M5 on 37cb31dfb in the final batch.
+RUNNING / QUEUED ON 37cb31dfb: the 55 touched files; the cure probe on the 1,800 (hashes against 1fd9cf0de's); a fresh dist with
+tests/build whole; M4, M5 and the clean security files; the lighting walker with one case deleted; the observed-shape door; the veil
+probe with my plant on 90 births; 120 C pages against 1fd9cf0de's; the renames on 200 V towns; tests/lint whole. Then the pages on C
+and V (line, keys off, join, K1b off).

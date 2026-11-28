@@ -483,3 +483,16 @@ security file on the line and on the join: no case red on the line and green on 
   proven by that file's own run and M4; the landing's row says so.
 - THE READER's `tests/lint` WHOLE, title for title: the line 3 files and 4 tests red; the join at 1fd9cf0de the SAME four and
   nothing else (3,426 of 3,430 on both).
+
+**23:41 UTC on 2026-11-28: READER 124 ON THE FINAL TIP's PARTS (notes of 23:39, executed; filed `twelfth/received/READER-124-NOTES-2339.txt`).**
+- K-REG-2 (1): EVERY FIGURE OF edc9dae70 AND 0b7ddf8c0's DIGEST REPRODUCED by the libraries; with K1b's gate off the join gives THE
+  LINE's CORPUS EXACTLY: K1b IS THE ONLY CAUSE. "Five introductions, all into applied|tradition" is true of the counts by home;
+  BY ENTRY 103 leave and 108 come (`applied|tradition` 18 out, 23 in; `applied|roads` 85 out, 85 in, one for one). THE CHAIR's
+  ACCEPTANCE OF THE RE-RECORD STANDS; JOIN.md and the landing's row say the roads' 85 turned over too (the libraries' dated notes
+  are not touched for it).
+- K2-9: 38 variants on 37cb31dfb (the 27 and 11 more: 600 shields, the range's edges, regex and astral characters): every fixed
+  expectation met, 34 of 34 (18 of 34 before the cure); a rename back byte for byte on every case; the source read whole.
+- K1b-7: the walker's own classifier gives the committed register (parked 509; titles 32,201; suiteTitles 8,964); 69 of the 77 titles
+  stand again under the line's own names; the helper's body is the loop's, every expect word for word.
+- K3-2 (1) BUILT ON 124b (a97e256a7, RENAME-BUILD 23:37): red on dd57dfc54 and on the mutant; ONE DEVIATION TAKEN: case (i) is
+  "Headman's Authority" (elder, no body; no birth of 200 is "Elder Consensus") renamed The Ashen Compact.
