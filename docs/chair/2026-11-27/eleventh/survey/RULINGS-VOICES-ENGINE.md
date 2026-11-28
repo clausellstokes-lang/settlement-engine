@@ -298,3 +298,20 @@ disposition; CRIMINAL AND HIDEABLE HOUSES SILENT; an unfillable slot refused; th
 another card"; (J)'s body test; (and the twelfth as the reader's report names it). RULED: VOICES-ENGINE writes a behaviour case for each that
 reds on the reader's own mutant of it; "criminal and hideable houses silent" goes in `tests/security` FIRST (a veil rule). With the A3 + B3
 import, in one small delta after the "TIP?".
+
+**"TIP? 732fd8451" (V-4 through D-2b; VOICES-ENGINE at 19:57 UTC): ACCEPTED AS BUILT (19:59 UTC), with the delta owed below.** Zeros held on C and V
+(records 0; lines outside the quotes 0; share quotes 0; errors 0; the PDF and the session against the screen 0 quotes). Quotes C 4,794 → 4,761,
+V 4,584 → 4,558; towns moved C 275, V 345; (I) off-word prints 0; (H) office liar lines C 68 → 44, V 53 → 38; (D) occupier cards silent C 12,
+V 9; (K) held by its four red towns (the saved runs keep no crisis). The voices reader's report (about 20:30 UTC) reads this tip.
+- **V-6 (NEW, from the TIP's own note on (E)): A CARD DRAWS ITS SPEAKER ONLY FROM THOSE WHO COULD SAY ONE OF ITS LINES.** (E) left the
+  politically fractured seat at 0 quotes on C (16 → 0) and 2 on V (12 → 2), and 29 | 21 cards newly `no-line`: the plan draws the speaker
+  before the line, asks the crisis's cast first, and a seat holder can say no seat line, so the card falls silent though others could
+  speak. Silence is lawful when NOBODY could speak; here it is the draw's fault. RULED: `chooseSpeaker` draws only from the people for
+  whom the card holds at least one line they could say (their mouth, their temper's version, the card words, the slots, the record's
+  needs and excludes, as `chooseLine` asks), THE LINES TAKEN EARLIER ON THE PAGE ASIDE (so a page's order still moves no speaker by its
+  lines). RULING 6 IS AMENDED to that: a pool's lines may move a speaker by who could say them, never by which were taken. Red first: the
+  fractured seat's C towns. MEASURE: cards `no-line` before and after (expect only the true silences), the fractured seat's quotes, quotes
+  moved, the sameness.
+- THE DELTA OWED, ONE SMALL TIP: the probe (the seat-crisis silences by town; the seven occupier cards restored), the build, the sizes and
+  the boot smoke; A3 + B3 imported; V-5's twelve cases (the reader named them at 19:58: the twelfth is "criminal houses" and "hideable
+  houses" as two rules; its four equivalents named); V-6.
