@@ -232,3 +232,22 @@ from its own print of `liarLines.js` at 2d467f1cf:**
   `gives rulings` (the courts, the councils and halls, the governors, the steward, the royal seat). The builder names the ids.
 - CONSEQUENCE, ACCEPTED: a garrison, a veterans' lodge, a mercenary quarter, a citadel or a workhouse takes no office line, so its liar
   speaks the criminal house's kind or not at all; the learning family keeps faith.3 or the kind.
+
+**V-4 (C) AND (D) AMENDED (18:16 UTC; READER VOICES's note of 18:15 UTC, its replan of all 1,800 saved records on ed5a32253, CONFIRMED; the
+reader judged the chair's ruling, as asked):**
+- **C-2: THE INSTIGATORS THEMSELVES STAY OUT.** As built (3fc238910) the cause is only the members of the cause POWERS, so a cast
+  instigator PERSON whose power is neither the cast's faction row nor a cause stake voices the crisis as a sufferer: 5 quotes on C, 9 on
+  V (0 at V-2). V-4 (C) narrowed the cause POWERS; it never freed the instigator persons. RULED: the cause = the cast's instigator
+  PERSONS + the members of the cause powers (the cast's `kind: 'faction', role: 'instigator'` row, `gainsOccupier`, `leadsRevolt`).
+  Red first: dp-village-68 (C, the priest Babur Besud), dp-village-83 (C), dp-metropolis-39 (V), dp-village-55 (V).
+- **THE DOUBLE MEMBERS (the reader's reading for the chair):** a person of the cause power who is also of a power the crisis says
+  LOSES stays silent on that crisis card (being of the cause decides; the card's lines are a sufferer's): C 25 cards / 53 people, V 20 /
+  44, e.g. dp-city-69's four of the Merchant Guilds who also sit in the losing Noble Governorship. ACCEPTED AS BUILT.
+- **D-2: THE OCCUPIER's PEOPLE SPEAK ONLY OF WHAT IS THEIR OWN** (replaces V-4 (D)'s "on any card"). The reader measured (D) as built:
+  of the 22 cards V-2 gave an occupier's member, 11 are the occupier's own card (silent, as ruled), 2 re-signed by locals, 1 liar card
+  not drawn, and 8 SILENT WITH NO OTHER MOUTH, 7 of them true as they stood (the occupation-held watch x4 "Certain doors never get a
+  knock, however late it is."; the waystation keeper's own card; the occupying governor's own person card x2 "News gets held back
+  until the right moment."). RULED: a member of the power a crisis names as occupier may voice ONLY a house card of a house they belong
+  to (its keeper, works-there and watch-officer mouths) and their OWN person card ('own-person'); never a power's card (theirs is
+  silent), the crisis, a rite, a tension, or another house's card. Red first: the reader's seven print again; the local rite stays
+  silent; zero occupier quotes elsewhere.
