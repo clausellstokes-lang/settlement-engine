@@ -21,13 +21,17 @@
  *      a line whose speaker rule does not take this speaker, and a version whose slot the card cannot fill; ASKED OF THE
  *      RECORD THROUGH THE ONE DOOR (`facts/drawDeclared.js`, the ranked mode: a line's `needs` and its version's), skipping a
  *      line already printed on the page. The version is the speaker's stored disposition (none reads transactional).
- * A card that won and found no line is silent ("silent for want of a line"); its speaker stays spent.
+ * A card that won and found no line is silent ("silent for want of a line"); its speaker stays spent. V-6 (19:59 UTC): the
+ * speaker is drawn only from those who could say one of the card's lines (their mouth, their temper's version, its card
+ * words and slots, the record's needs, excludes and crisis kinds), the lines taken earlier on the page aside; so a card is
+ * silent `no-line` only where every line its speaker could say was taken earlier on the page.
  *
  * THE CRISIS CARD FIRST (ruling 8), then tab order: Institutions, Power, NPCs, Traditions, History.
  * A THORP's QUIET (ruling 6): the size factor stands, but a page with a lawful speaker and a card that can speak shows at
  * least one quote: where the draw gave the page none, the cards are tried weightiest first (the draw's order among equals),
- * the mouths spent on silent cards given back, until one speaks. This is the ONE place the plan lets a pool's lines move a
- * speaker (a page that would otherwise be silent); everywhere else a line added to a pool moves no speaks and no speaker.
+ * the mouths spent on silent cards given back, until one speaks. RULING 6 AS AMENDED BY V-6: a pool's lines may move a
+ * speaker by WHO COULD SAY THEM (a line added for a mouth no line had answered can bring a new speaker), never by which were
+ * taken earlier on the page; and the floor here is the one place a page's earlier draws give a mouth back.
  *
  * THE LIAR (ruling 11): at most one a town, the one person with a criminal tie who sits in a lawful house
  * (`people/allegiance.js :: allegianceOf`), chosen explicitly by rank on the town's key; the false line by the tie's way
@@ -59,6 +63,7 @@ import { holdsMembership } from '../people/membership.js';
 import { allegianceOf } from '../people/allegiance.js';
 import { drawDeclared } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
+import { declarationAdmits, declarationOf } from '../facts/factVocabulary.js';
 import { fnv1a32, mix32, rankRendezvous } from '../../kernel/proseHash.js';
 
 /** The four tempers, by the stored disposition. */
@@ -311,6 +316,8 @@ function composePlan(s, options) {
         const id = str(n.id);
         if (seen.has(id) || card.exclude.has(id) || (spoken.get(id) || 0) >= T.personCap) return;
         seen.add(id);
+        // V-6: only one who could say one of the card's lines is drawn (else the card falls silent though another could speak)
+        if (!couldSay(card, n, t === 0)) return;
         pool.push({ npc: n, tier: t, rank: r });
       });
     });
@@ -319,11 +326,15 @@ function composePlan(s, options) {
     return { npc: pool[0].npc, tier0: pool[0].tier === 0 };
   };
 
-  /** @param {VoiceCard} card @param {Record<string, any>} npc @param {boolean} tier0 @returns {Quote | null} */
-  const chooseLine = (card, npc, tier0) => {
+  /**
+   * The lines this person could say on this card: their mouth, their temper's version, its card words, its slots (the
+   * record's needs and excludes are the draw's, below and in `couldSay`).
+   * @param {VoiceCard} card @param {Record<string, any>} npc @param {boolean} tier0
+   */
+  const domainOf = (card, npc, tier0) => {
     const temper = temperOf(npc);
     const lines = /** @type {Record<string, any>[]} */ (card.pools.flatMap((p) => /** @type {Record<string, any>} */ (SAID_LINES)[p] || []));
-    const domain = lines.flatMap((l) => {
+    return lines.flatMap((l) => {
       if (!speakerAdmits(l.speaker, npc, card, ctx, tier0)) return [];
       const v = l.versions[temper];
       // a version answered nowhere is out; a card-level word must hold for this card (ruling G1-1 (2)); a speaker never
@@ -333,6 +344,24 @@ function composePlan(s, options) {
       if (text === null) return [];
       return [{ id: str(l.id), text, needs: v.needs || [], excludes: v.excludes || [], crisis: v.crisis || [] }];
     });
+  };
+  /** @type {Record<string, any> | undefined} */ let factsNow;
+  /**
+   * THE CHAIR'S RULING V-6 (19:59 UTC): whether the card holds at least one line this person could say, the record's needs,
+   * excludes and crisis kinds asked through the one door as the draw asks them, THE LINES TAKEN EARLIER ON THE PAGE ASIDE
+   * (so the page's order still moves no speaker by its lines: ruling 6 as amended).
+   * @param {VoiceCard} card @param {Record<string, any>} npc @param {boolean} tier0
+   */
+  const couldSay = (card, npc, tier0) => {
+    const domain = domainOf(card, npc, tier0);
+    if (!domain.length) return false;
+    if (factsNow === undefined) factsNow = /** @type {Record<string, any>} */ (facts());
+    return domain.some((d) => declarationAdmits(declarationOf(d), /** @type {any} */ (factsNow)).admitted);
+  };
+
+  /** @param {VoiceCard} card @param {Record<string, any>} npc @param {boolean} tier0 @returns {Quote | null} */
+  const chooseLine = (card, npc, tier0) => {
+    const domain = domainOf(card, npc, tier0);
     if (!domain.length) return null;
     const drawn = drawDeclared(domain, { rankKey: `${key}::voices.line::${card.kind}:${card.id}`, taken, facts, poolId: 'voices.said', surface: 'voices' });
     if (!drawn.line) return null;

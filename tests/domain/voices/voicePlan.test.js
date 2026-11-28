@@ -753,3 +753,22 @@ describe('the chair\'s ruling V-4 D-2b (19:01 UTC): on an occupier member\'s own
     expect(speakerAdmits(['anyone'], npc, card, ctx, true)).toBe(false);
   });
 });
+
+describe('the chair\'s ruling V-6 (19:59 UTC): a card draws its speaker only from those who could say one of its lines', () => {
+  // the fractured seat's C towns the probe found `no-line` at 732fd8451: the drawn speaker could say no line, others could
+  for (const [seed, settType] of [['dp-city-117', 'city'], ['dp-city-44', 'city'], ['dp-town-124', 'town'], ['dp-town-42', 'town'], ['dp-town-56', 'town']]) {
+    it(`${seed}: the fractured seat's card is no longer silent for want of a mouth that could speak`, () => {
+      const s = generateBorn(seed, settType);
+      const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+      const card = plan.cards.find((c) => c.kind === 'crisis' && c.id === 'crisis.politically_fractured');
+      expect(card, `${seed} holds the fractured seat`).toBeTruthy();
+      const o = plan.outcome.get(`crisis:${card?.id}`);
+      expect(o, `${seed}: ${o}`).not.toBe('no-line');
+      if (o === 'quote') {
+        const q = plan.quotes.get(`crisis:${card?.id}`);
+        expect(/** @type {any} */ (plan.cards).context.seatMembers.has(q?.speaker.id), `${seed}: never the seat`).toBe(false);
+        expect(q?.speaker.temper, `${seed}: the fractured seat is silent in W`).not.toBe('welcoming');
+      }
+    });
+  }
+});
