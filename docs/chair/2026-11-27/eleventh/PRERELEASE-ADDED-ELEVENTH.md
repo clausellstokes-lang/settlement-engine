@@ -154,3 +154,5 @@
   survey) THE PLAYER WORLD BOOK (`utils/generateWorldBook.js`, `mode: 'player'`) projects through `toPublicSafe` alone, never the
   veil, so it NAMES houses the default veil hides: painted for 40 of the 76 towns of C and V with at most 22 houses and such a
   house: named in 40 of 40 (V dp-thorp-24 "Local fence", V dp-thorp-25 "Outlaw shelter"). OWED with the share veil.
+- (the twelfth chair, 2026-11-28; tooling, W-7) `.husky/pre-push` sends a push with NO ref (nothing to push) down the whole check; two
+  seats lost 20 to 50 minutes of machine to it. OWED: an empty push exits at once (one line); a unit of the release's close.

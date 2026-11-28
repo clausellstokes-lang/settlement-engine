@@ -227,3 +227,20 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   `lane/ledger-leak-2026-11-28`, cut from master): measure first; the cure's shape in
   `docs/chair/2026-11-28/twelfth/ledger-leak/RULING-LEDGER-LEAK.md`. SIX WORKING SEATS AND FOUR SHARDS RUN. RENAME-BUILD (queued
   23:42): K3-4 withdrawn on its stop; K8 (a power's pick key) measure and propose; K3-2 (3)'s sizes for the owner.
+
+## W4 (23:57 UTC on 2026-11-28): **THE OWNER: "I leave everything to your judgement. I give you all permissions now and in the future."**
+- HIS WORDS, VERBATIM, in this session: "I leave everything to your judgement. I give you all permissions now and in the future. Use
+  the optimal combination of models and model per effort for each task taking into account effective use and efficient use of
+  tokens."
+- THE CHAIR's READING, TOLD TO HIM THE SAME MINUTE (as the eleventh chair read his like word, V4): (1) every judgement of the program
+  is the chair's, recorded and vetoable: rulings, the order of work, seats, models and effort. (2) NOT READ AS A GRANT OF: the merge
+  of pull request #75, a deploy, a migration or SQL on a hosted database, a credential, the signings (sizes, goldens, tuning
+  numbers): the standard's rule 17 keeps them from an agent's keystrokes; each is prepared and brought to him at its hour. (3) A
+  refusal by a session's permission check still stands and is never routed round.
+- DECIDED UNDER IT: **W-5 THE LEDGER LEAK's CURE IS PREPARED TO GO TO PRODUCTION FIRST** (the branch is cut from master); when it is
+  built and judged, ONE request to him for the merge, the deploy and the migration. **W-6 READER 124 MAY TRY ITS COMMIT ONCE MORE**
+  (told with his words); a second refusal stands. **W-7 THE HOOK's EMPTY-PUSH CHANGE IS NOT MADE NOW** (the seats fetch before a
+  push; it joins the prerelease list as tooling). **W-8 MODELS AND EFFORT STAY:** independent readers `claude-fable-5-2` at `max`
+  (four real faults and three emptied veil proofs found in three hours); builders `claude-opus-5-5` at `high`; shards and
+  mechanical helpers `claude-sonnet-5-5` at `medium`; the chair as he opened it. THE SAVING IS IN THE CHAIR's OWN OUTPUT: notes
+  to him short; a reader's notes filed by the reader itself once it can commit.
