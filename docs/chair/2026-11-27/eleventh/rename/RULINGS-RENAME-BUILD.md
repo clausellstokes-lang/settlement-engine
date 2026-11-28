@@ -267,3 +267,22 @@ BEFORE the merge. PROOF on a FRESH dist (`rm -rf dist`, then `npm run build`): v
 first paint before and after (the growth left is the leaf's bytes and the cascade's own, for the owner's size signing); the rename
 tests green; K2's proof hashes unchanged. THE RULE THIS APPLIES (said once): A BUILD TEST IS READ ON A FRESH DIST; an absence arm
 passes on a stale one.
+
+**K3-3 (18:39 UTC; RENAME-BUILD's message of 18:39 UTC, CONFIRMED on its proof's first 43 C thorps on 952b66bd9): THE OFFICE IS A SIXTH
+VERDICT.** The proof holds every verdict, every birth and every never-renamed town at 0, and a coup drops the kind; BUT 7 of 43 pages
+still move beyond the name, all on Daily Life, owner's and shared alike ("Matters of any weight are talked over at the elder's door…";
+"The elder is asked at first light…"). The cause, a classifier the K3 measure missed and the A4 walker cannot see:
+`facts/officeForms.js :: officesOf` reads the governing ROW's name as a whole-match FORM KEY of `SEAT_TABLE` (`office: elders` holds only
+for Elder Council, Free Elder Council, Elder Consensus, Household Council; the same for headman, mayor, reeve, lord's steward), so a
+rename drops the office and every `office:` line re-deals; the atom `office: <key>` is LIVE on the shared page. RULED: BUILD IT (the
+ask's (i)), because it is the very fault K3 exists to cure, on about one small town in six:
+- (a) `kind.office`: the office keys the old name held, written as the other five verdicts are (once, where absent, by the DM's action
+  only; dropped by a coup; it travels: the born page already derives it from public fields and prints it).
+- (b) `officesOf` reads the governing row's `kind.office` where it holds one, else the name, as now: ONE reader. `seatTable.js ::
+  formKindOf`, which may feed the holder law: MEASURED in the proof, and routed through the same verdict in this point if any line moves.
+- (c) THE WALKER LEARNS THE FORM it missed: a name used as a whole-match key into a name-keyed table. A plant of `officesOf`'s read
+  reds it. If it cannot, the gap is named in the walker's head with its reason.
+- (d) Red first, with the proof's seven thorps; then the proof completes and attributes every moved line to its reader; expect 0
+  beyond the name.
+**THE ORDER STANDS: POINT 124's JOIN FIRST** (K2-4 and K2-6 on `lane/stack-124-cure2-2026-11-28`, the merge, K2-5, the registers, tests/lint and
+tests/build on a fresh dist, "TIP? 124 (join)"); K3-3 and K3's proof after it.
