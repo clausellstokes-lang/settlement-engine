@@ -272,3 +272,8 @@ only on their own house or person card, the dead quoted 0, "the the" 0, the PDF'
   on a person card, and his card's lines carry 'keeper' / 'works-there' of his own house. RULED: on an occupier member's OWN person card,
   the keeper, works-there and watch-officer mouths of HIS OWN house admit him too (D-2's "their own house and person" read whole). Red
   first: dp-village-86. Folded into the coming "TIP?".
+- **I-2's LINES ACCEPTED (19:03 UTC): "LINES B3 12a06c035"** (`survey/lines-2/C3-said-lines-B.tsv`, `SAID.inst.watch-ordinary.9` to `.13`, speaker
+  keeper / works-there, every version declaring the new card word `hired force`; .11 also needs `route open` and excludes `crisis:
+  under_siege`). The chair read all twenty versions: plain, true of a hired company's hall (the contract and who pays, the gaps between
+  jobs, the road, the company's own rules, the next employer), no town policing, no echo of .1 to .8. ACCEPTED as written; handed to
+  VOICES-ENGINE to import after its "TIP?" (the engine names `hired force`'s catalogue ids).
