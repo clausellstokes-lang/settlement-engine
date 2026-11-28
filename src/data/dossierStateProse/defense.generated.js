@@ -2967,7 +2967,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no guardPresence",
             "court or gaol",
-            "crisis: any"
+            "crisis: any",
+            "no crime wave"
           ],
           "text": "The town's record of crimes at {settlement} is short: there is little crime to write down, and neighbours settle what there is between themselves.",
           "slots": [
@@ -3049,7 +3050,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "marks": [
             "guardPresence",
             "crisis: any",
-            "no crisis: threat, unrest"
+            "no crisis: threat, unrest",
+            "no crime wave"
           ],
           "text": "Visitors feel safe at {settlement}, and it is plain that somebody keeps it that way.",
           "slots": [

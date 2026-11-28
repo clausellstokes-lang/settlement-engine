@@ -344,7 +344,7 @@ export const RECENT_CHANGES = Object.freeze({
   calm: frozen([
     { id: 'C1', text: 'Nothing much has changed here lately; the days go on as they always have.', needs: [] },
     { id: 'C2', text: 'Life goes on as usual, and nobody can point to anything new.', needs: ['crisis: calm'] },
-    { id: 'C3', text: 'It has been a quiet stretch, with nothing out of the ordinary to report.', needs: [] },
+    { id: 'C3', text: 'It has been a quiet stretch, with nothing out of the ordinary to report.', needs: [], excludes: ['crime wave'] }, // SURVEY S-D Y2 (the chair's 15:45): a crime wave is not a quiet stretch
     { id: 'C4', text: 'Little has changed of late, and nobody is asking for it to.', needs: [] },
     { id: 'C5', text: 'The place has gone about its business without upset for some while now.', needs: [] },
     { id: 'C6', text: 'There is no news to speak of; things go on much as before.', needs: [] },
