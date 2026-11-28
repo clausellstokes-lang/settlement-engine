@@ -70,6 +70,9 @@ export const CARD_WORDS = Object.freeze({
   'keeps records': Object.freeze(['town_council', 'mayor_and_council', 'guild_governance', 'merchant_oligarchy', 'town_hall', 'courthouse',
     'noble_governor', 'city_administration', 'guild_consortium', 'city_state_government', 'democratic_assembly', 'royal_seat', 'city_hall',
     'multiple_courthouses', 'palace_government_complex', 'multiple_court_buildings', 'lord_s_steward']),
+  // A HIRED COMPANY's HALL (writer B's B3, accepted 19:04 UTC; the ids named by VOICES-ENGINE): the Mercenary quarter, Hired
+  // blades, the Adventurers' charter hall, the Free company hall, the adventurers' guilds; the watch pool's hired-force lines
+  'hired force': Object.freeze(['mercenary_quarter', 'hired_blades', 'adventurers_charter_hall', 'free_company_hall', 'multiple_adventurers_guilds']),
   // THE OFFICE LINES' WORDS (the chair's ruling V-4 (H), its words ruled 18:16 UTC; VOICES-ENGINE's lists, and hall.3 / hall.4's
   // two by the chair's word, their ids named by VOICES-ENGINE): a liar's office line names one office's work and declares it
   // ON THE LINE (`gen-voices-lines.mjs :: LIAR_LINE_CARD`), so a garrison, a veterans' lodge, a mercenary quarter, a citadel or

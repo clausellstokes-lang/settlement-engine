@@ -16,11 +16,11 @@ import { CELL_READING, CHANGED_WORDS, CLASS_ANSWERS, NEEDS_ATOM, routeOf, NOUN_D
 const said = Object.entries(SAID_LINES).flatMap(([pool, rows]) => rows.map((row) => ({ pool, row })));
 const liar = Object.entries(LIAR_LINES).flatMap(([group, rows]) => rows.map((row) => ({ group, row })));
 
-describe('the said lines (the first load, 197 lines, and the second writers\' 65, 48 and 5, appended: 315 in 54 pools)', () => {
+describe('the said lines (the first load, 197 lines, and the second writers\' 65, 48, 5 and A3\'s 6, B3\'s 5, appended: 326 in 54 pools)', () => {
   it('holds every line of the writer once, filed by its kind and state', () => {
-    expect(said).toHaveLength(197 + 65 + 48 + 5); // and writer A's five for the infiltrated crisis's own pool (V-3 (A))
+    expect(said).toHaveLength(197 + 65 + 48 + 5 + 6 + 5); // and writer A's five for the infiltrated crisis's own pool (V-3 (A)); A3's six, B3's five
     expect(Object.keys(SAID_LINES)).toHaveLength(54);
-    expect(new Set(said.map(({ row }) => row.id)).size).toBe(315);
+    expect(new Set(said.map(({ row }) => row.id)).size).toBe(326);
     const ABBR = { inst: 'institution', trad: 'tradition' };
     for (const { pool, row } of said) {
       const [, kind, state] = /^SAID\.(\w+)\.([\w-]+)\.\d+$/.exec(row.id) || [];
@@ -71,7 +71,7 @@ describe('the said lines (the first load, 197 lines, and the second writers\' 65
     expect(out).toEqual([]);
     const carded = said.flatMap(({ row }) => TEMPERS.flatMap((t) => row.versions[t].card || []));
     for (const w of carded) expect(Object.keys(CARD_WORDS)).toContain(w);
-    expect(new Set(carded).size).toBe(13); // the first eight, B's lodging, food and drink and company (G1-9), and V-4 (I)'s town watch and keeps records
+    expect(new Set(carded).size).toBe(14); // the first eight, B's lodging, food and drink and company (G1-9), V-4 (I)'s town watch and keeps records, and B3's hired force
     for (const { row } of said) expect(row.ineligible, row.id).toBeUndefined();
   });
 
@@ -106,7 +106,7 @@ describe('the said lines (the first load, 197 lines, and the second writers\' 65
         }
       }
     }
-    expect(Object.keys(CELL_READING).length).toBe(25);
+    expect(Object.keys(CELL_READING).length).toBe(25 + 3 + 6); // A3's three needs cells; B3's five needs cells and its one excludes cell
   });
 
   it('gives SAID.inst.any-short.2\'s delivery and buying versions the negated card word (the chair\'s 14:11 ruling, inside G1-9)', () => {
@@ -141,5 +141,30 @@ describe('the liar\'s lines (the first load: 40 lines)', () => {
     }
     expect(Object.keys(LIAR_LINES).sort()).toEqual(['blackmarket', 'extortion', 'front.other', 'front.trade', 'killing',
       'office.faith', 'office.hall', 'retainer', 'secrets', 'smuggling', 'theft', 'tunnels']);
+  });
+});
+
+describe('A3 and B3, imported (the chair read and accepted both, 19:04 and 19:05 UTC: A3 at b3b5605c3, B3 at 12a06c035)', () => {
+  const row = (/** @type {string} */ id) => said.find(({ row: r }) => r.id === id)?.row;
+  it('A3: six member lines of the secure seat, .9 a body\'s, .12 and .14 a small place\'s', () => {
+    for (let n = 9; n <= 14; n++) expect(row(`SAID.power.seat-secure.${n}`)?.speaker, `.${n}`).toEqual(['member']);
+    for (const t of TEMPERS) expect(row('SAID.power.seat-secure.9').versions[t].power, t).toEqual(['a body with members and meetings']);
+    for (const n of [12, 14]) for (const t of TEMPERS) expect(row(`SAID.power.seat-secure.${n}`).versions[t].needs, `.${n} ${t}`).toContain('tier: ≤ village');
+    expect(row('SAID.power.seat-secure.9').versions.dismissive.text).toBe('We argue, then we decide.');
+  });
+  it('B3: five hired-force lines of the watch, every version on a hired company\'s card; .11 leaves the place', () => {
+    for (let n = 9; n <= 13; n++) {
+      const r = row(`SAID.inst.watch-ordinary.${n}`);
+      expect(r?.speaker, `.${n}`).toEqual(['keeper', 'works-there']);
+      for (const t of TEMPERS) expect(r.versions[t].card, `.${n} ${t}`).toEqual(['hired force']);
+    }
+    for (const t of TEMPERS) {
+      expect(row('SAID.inst.watch-ordinary.11').versions[t].needs, t).toContain('route open');
+      expect(row('SAID.inst.watch-ordinary.11').versions[t].excludes, t).toContain('crisis: under_siege');
+    }
+    // B3's temper letters are W T G C (warm, counting the cost, guarded, CURT): the curt column is the dismissive version
+    expect(row('SAID.inst.watch-ordinary.9').versions.dismissive.text).toBe('Sign, do the job, get paid.');
+    expect(row('SAID.inst.watch-ordinary.9').versions.cautious.text).toBe('Not every contract says who is really paying for it.');
+    expect([...CARD_WORDS['hired force']].sort()).toEqual(['adventurers_charter_hall', 'free_company_hall', 'hired_blades', 'mercenary_quarter', 'multiple_adventurers_guilds']);
   });
 });
