@@ -38,6 +38,14 @@ beforeAll(async () => {
   for (const [seed, settType] of TOWNS) born.set(seed, pipe.generateSettlementPipeline(dens.birthConfig({ settType }), null, { seed, customContent: {} }));
 }, 120_000);
 
+/** A town of C born in the test (beyond the seven). @param {string} seed @param {string} settType */
+let generateBorn = (seed, settType) => { throw new Error(`${seed} ${settType}: not ready`); };
+beforeAll(async () => {
+  const pipe = await import('../../../src/generators/generateSettlementPipeline.js');
+  const dens = await import('../../../src/domain/density/densityCreateBoundary.js');
+  generateBorn = (seed, settType) => pipe.generateSettlementPipeline(dens.birthConfig({ settType }), null, { seed, customContent: {} });
+});
+
 const plans = () => [...born].map(([seed, s]) => ({ seed, s, plan: voicePlanOf(s, { audience: OWNER_AUDIENCE }) }));
 const said = Object.values(SAID_LINES).flat();
 const lineById = new Map([...said, ...Object.values(LIAR_LINES).flat()].map((l) => [l.id, l]));
@@ -231,13 +239,32 @@ describe('the chair\'s readings V-1', () => {
 });
 
 describe('the chair\'s ruling V-2: the cause of a crisis never voices it as one who suffers it', () => {
-  /** The people of a crisis's cause, read off the page's own record independently of the leaf. @param {any} s @param {any} c */
+  /**
+   * The people of a crisis's cause, read off the page's own record independently of the leaf (V-2 as V-4 (C) narrows it):
+   * the powers the stakes name as the cause (the occupier, the revolt's own), the cast's instigator power (a faction row,
+   * or the power an instigator person was drawn from: their membership in a power that GAINS), never a power that loses.
+   * @param {any} s @param {any} c
+   */
   const causeOf = (s, c) => {
+    const gains = new Set(c.stakes.filter((k) => k.stake === 'gains').map((k) => k.factionId));
+    const loses = new Set(c.stakes.filter((k) => k.stake === 'loses').map((k) => k.factionId));
     const powers = new Set(c.stakes.filter((k) => [STAKE_REASONS.gainsOccupier, STAKE_REASONS.leadsRevolt].includes(k.reason)).map((k) => k.factionId));
-    const instigators = new Set(c.cast.filter((r) => r.kind === 'npc' && r.role === 'instigator').map((r) => r.id));
-    for (const n of s.npcs) if (instigators.has(n.id)) for (const m of n.memberships || []) powers.add(m.power);
-    return new Set(s.npcs.filter((n) => instigators.has(n.id) || (n.memberships || []).some((m) => powers.has(m.power))).map((n) => n.id));
+    for (const r of c.cast) if (r.role === 'instigator' && r.kind === 'faction') powers.add(r.id || r.name);
+    const people = new Set(c.cast.filter((r) => r.kind === 'npc' && r.role === 'instigator').map((r) => r.id));
+    for (const n of s.npcs) if (people.has(n.id)) for (const m of n.memberships || []) if (gains.has(m.power)) powers.add(m.power);
+    for (const p of loses) powers.delete(p);
+    return new Set(s.npcs.filter((n) => (n.memberships || []).some((m) => powers.has(m.power))).map((n) => n.id));
   };
+
+  it('V-4 (C) narrows it: dp-village-98\'s target, Soha al-Isfahani of the Elder Council (which LOSES), is no cause; the instigator\'s own power is', () => {
+    const s = generateBorn('dp-village-98', 'village');
+    const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+    const c = composeCrisisPage(s)[0];
+    const card = plan.cards.find((x) => x.kind === 'crisis' && x.id === crisisCardId(c));
+    expect(card.exclude.has('npc_peat_cutter'), 'the target of the losing Elder Council').toBe(false);
+    expect(card.exclude.has('npc_adventurers_charter_hall'), 'the instigator, of the Merchant Guilds that gain').toBe(true);
+    expect([...card.exclude].sort()).toEqual([...causeOf(s, c)].sort());
+  });
 
   it('Prabhakund (occupied): the occupying governor never voices the occupation\'s crisis card; the card takes the next speaker or is silent', () => {
     const s = born.get('dp-hamlet-12');

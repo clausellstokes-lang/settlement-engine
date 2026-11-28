@@ -205,15 +205,26 @@ export function cardsOf(settlement, options = {}) {
   for (const c of crises) {
     const group = Object.hasOwn(CRISIS_GROUP, c.type) ? CRISIS_GROUP[c.type] : null;
     const cast = c.cast.filter((r) => r.kind === 'npc').map((r) => byId.get(str(r.id))).filter(Boolean);
-    // THE CHAIR'S RULING V-2: the cause of a crisis never voices it as one who suffers it. The cause on the record is the
-    // power its stakes name as the cause (the occupier for an occupation, `gainsOccupier`; the power a revolt raised to
-    // lead it, `leadsRevolt`) and its cast's instigators (the power that stopped obeying, for an insurgency or a rising:
-    // the cast draws them from that power's members). None of their people voices the card; the floor takes the next
-    // speaker, or the card is silent. (A power that merely profits, a `gains` stake of another reason, is no cause.)
+    // THE CHAIR'S RULING V-2, AS V-4 (C) NARROWS IT: the cause of a crisis never voices it as one who suffers it. The
+    // cause is the POWER the record names:
+    //   • the powers its stakes name as the cause: the occupier (`gainsOccupier`), the power a revolt raised to lead it
+    //     (`leadsRevolt`);
+    //   • the cast's instigator power: its own `kind: 'faction'` instigator row where the cast keeps one, else the power the
+    //     instigator person was drawn from (`crisisCast.js :: instigatorCandidates` draws them from the members of the
+    //     rival or a power that GAINS: their membership in a power whose stake is `gains`).
+    // An instigator's other memberships are not the cause, and a power the stakes say LOSES never is. None of the cause's
+    // people voices the card; the floor takes the next speaker, or the card is silent.
+    const gainsPowers = new Set(c.stakes.filter((k) => k.stake === 'gains').map((k) => str(k.factionId)));
+    const losesPowers = new Set(c.stakes.filter((k) => k.stake === 'loses').map((k) => str(k.factionId)));
     const causePowers = new Set(c.stakes.filter((k) => k.reason === STAKE_REASONS.gainsOccupier || k.reason === STAKE_REASONS.leadsRevolt).map((k) => str(k.factionId)));
+    for (const r of c.cast) if (r.role === 'instigator' && r.kind === 'faction') causePowers.add(str(r.id) || str(r.name));
     const instigators = new Set(c.cast.filter((r) => r.kind === 'npc' && r.role === 'instigator').map((r) => str(r.id)));
-    for (const n of npcs) if (instigators.has(str(n.id))) for (const m of Array.isArray(n.memberships) ? n.memberships : []) if (m && str(m.power)) causePowers.add(str(m.power));
-    const cause = new Set(npcs.filter((n) => instigators.has(str(n.id)) || [...causePowers].some((p) => holdsMembership(n, p))).map((n) => str(n.id)));
+    for (const n of npcs) {
+      if (!instigators.has(str(n.id))) continue;
+      for (const m of Array.isArray(n.memberships) ? n.memberships : []) if (m && gainsPowers.has(str(m.power))) causePowers.add(str(m.power));
+    }
+    for (const p of losesPowers) causePowers.delete(p);
+    const cause = new Set(npcs.filter((n) => [...causePowers].some((p) => holdsMembership(n, p))).map((n) => str(n.id)));
     push({
       kind: 'crisis', id: crisisCardId(c), tab: 'crisis', label: c.label, state: group || '', pools: group ? [`crisis.${group}`] : [],
       weight: 'weighty', silent: group ? null : 'no-pool', tiers: [/** @type {Record<string, any>[]} */ (cast), npcs],
