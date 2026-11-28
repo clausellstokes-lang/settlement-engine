@@ -168,3 +168,21 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
 - **(1) `mutationCoverageManifest`** (1ad9fa882, a rationale entry): accepted. **(3) to (5)** (`writerReach`'s two named
   identities; `sovereigntyLightingContract` 3,829 to 3,840 files; `proseWiringCensus`): NAMED FOR THE JOIN, each with its door's
   check output there; none re-recorded on the branch.
+
+## 18:55 UTC: SURVEY-FINAL's S-D "TIP? b99b16928" (docs 84ec83179) ACCEPTED AS BUILT, PENDING ITS tests/lint SWEEP; ONE UNIT MORE, S-D-Y1-b
+- RECEIVED (FINAL's message at 18:54 UTC): records 0 of 1,800 (07b024fd8 to the tip); by unit (C | V): F1 the Economics tail 408 | 283;
+  F2 S4 declares stores ≥ 3: 24 | 28; F3 WAR-2 strained #2 declares stores < 3: 0 | 0 (campaign only); Y2 Safe#4 0 | 2, Very Safe#5
+  0 | 0 (prints on no page), C3 1 | 3; Y1 owner (i) 0 | 5, (ii) 0 | 15; the reader's line 0 | 0. Y1 (ii) is 15, not 19: an organised
+  criminal HOUSE on the live roster, as ruled; a criminal power with no premises is not one: ACCEPTED.
+- THE CHAIR READ Y1 (`display/verySafeLineShown.js` at b99b16928; its two callers): the owner's page reads the finished record; the
+  reader's reads both facts over the floor (every hideable house out by `traditionFloorOf`, every tension out), so it is byte-identical
+  shown against hidden. Only the Defense tab prints the line (`deriveSafetyLine`; the PDF prints no `safetyDesc`).
+- **S-D-Y1-b (THE CHAIR's OWN RULING WAS TOO NARROW FOR THE READER's PAGE):** by the floor, the reader's line never sees a wave or a house,
+  so it keeps the stored "Visitors can walk anywhere at any hour, and there is little crime; the {force} sees to that." beside a crime
+  wave card the DM leaves SHOWN (V 5 towns). A line that cannot vary with the veil must make NO claim a shown card can contradict. RULED:
+  on a READER's page every stored Very Safe sentence reads "The {force} keeps order in the streets." (no force named: "Order holds in the
+  streets."), the same in every case: true beside a wave, an organised house or neither (it is the owner's (i) sentence's own first half)
+  and veil-invariant by construction. THE WORDS ARE THE CHAIR's, FOR THE OWNER's VETO. Red first: the five V towns' reader pages with
+  the wave shown; the security file's shown-against-hidden arm extended to it. Measure: reader lines moved (every Very Safe town's
+  shared page, by count). Its own commit after b99b16928; then "TIP?".
+- S-D's DELTA READ: READER SURVEY-1B after its report (about 21:00 UTC), both S-D deltas and their merge.
