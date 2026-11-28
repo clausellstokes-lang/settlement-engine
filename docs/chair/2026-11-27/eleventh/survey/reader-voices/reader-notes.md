@@ -162,3 +162,96 @@
   (the VOICES_TUNING row: status draft, signedAt null), stablePickIds.baseline.json (+373 lines: the voices' ids). The
   presumption-classes register, its ceiling, every golden and every other baseline: untouched. The id guard and the tuning
   walker green on the tip (113 tests).
+
+## V-2 AS A DELTA (45f4bc31a on origin, read 17:05 UTC; worktree ../v2; tools/q-v2*.mjs over C's saved records; CONFIRMED)
+- THE CODE: a crisis card's `exclude` = members of the powers its stakes name with reason gainsOccupier or leadsRevolt,
+  plus its cast's instigators, plus EVERY POWER THE INSTIGATORS BELONG TO and all their members.
+- C: 84 of 297 crisis cards carry a cause set; 28 of the tip's crisis quotes are now refused (the six occupiers; the
+  instigators of fractures, voids, betrayals, an infiltration, an insurgency); no V-2 crisis quote is signed by its cause (0).
+  28 towns move, 64 cards.
+- TOO WIDE: 32 of the 84 cause sets take in 103 people of a power the crisis says LOSES, because the instigator also sits on
+  it: dp-village-98 religious_conversion: the TARGET Soha al-Isfahani (Elder Council, "its own people feel the crisis
+  first") may not voice it, because the instigator Jana al-Aziz is of Elder Council and Merchant Guilds; dp-city-69
+  recently_betrayed: four of the losing Noble Governorship; dp-city-1 infiltrated: five of the City Council and the church.
+- A KNOCK-ON: the occupying governor, no longer spent on the crisis card, is the first mouth of his own power's card, a
+  lesser contender, whose lines are the aggrieved outsider's: dp-thorp-81 Sharif al-Din, the occupying governor: "We do more
+  of the work, so we should have more say."; dp-thorp-87 Brynjar Eriksson: "Every decision made without us costs us
+  something."; dp-village-67 Sorghaghtani Tayichi'ud: "Not everyone on our side wants to say so openly." (the brief's own
+  example: an occupier aggrieved at his own occupation). The old contender versions carry no `power: not an occupier`.
+- Unchanged by V-2: findings 1 (infiltrated), 2 (nobody in charge on a fracture: dp-town-38 now "Old grudges are coming out,
+  with nobody to stop them." in another mouth), 3 (the rulers' own lines), 5-10, the doubled article.
+
+## (8) SAMENESS ON C (tools/an-same.mjs; CONFIRMED)
+- 4,788 quotes, 1,097 distinct sentences. The most printed: "The older ones are proud of how keen the young ones are."
+  31 towns (3.4% of 900); then "More people join us every season." 30, "Some in charge are watching us more closely lately."
+  30, "Not everyone on our side wants to say so openly." 24, "The neighbours get small repairs for free, for their
+  patience." 24, "The apprentices get the easy work first, so they don't lose heart." 24, "We'll see how things stand after
+  the next change." 24 … the 30th at 16 (the full thirty in out/same-C.json). Eighteen of the thirty are power lines.
+- By kind (towns printing the kind; distinct sentences; the top sentence's share of those towns): crisis 198, 107, 4.5%
+  ("There may not be much left when it ends."); institution 575, 402, 1.7%; power 654, 153, 4.7%; person 578, 295, 3.3%;
+  tradition 525, 171, 2.5%; tension 395, 180, 3.0%.
+- What the pools can print, by state and manner: every line has its four manners, so a state's pool prints 5 or 8
+  sentences a manner (institution 16 pools, 404 templates; power 6, 168; tension 12, 252; crisis 11, 220; tradition 7,
+  176; the person's own pool 5 lines, 20). The highest pool top shares: crisis.war 32% (9 of 28 towns), tension.crime 28%,
+  the liar's office.hall 23%, crisis.raids 23%.
+- THE SAME REMARK TWICE ON ONE PAGE (pairs by word overlap, read by me): dp-town-84 "Purses are empty for weeks after the
+  fair." (the fair) and "Purses are empty." (the outside-debt tension); dp-town-42 "Someone always reads the papers aloud
+  for those who can't." (the town hall) and "Whoever can read takes the new rules round to those who can't." (the
+  leadership vacuum); dp-village-41 "People walk the children home before it gets dark." and "Better to be home before dark
+  these days." The line-once rule is by line id, so a near-twin in another pool prints beside it.
+
+## 17:16 UTC: the chair's message: V-4 ruled (eleven cures, chair's record 17cd85c6b); V-3 and V-4 to be read as one delta from
+## d54b266ab at the builder's next "TIP?"; judge V-4 itself, (D) above all (the occupier's people silent on EVERY card).
+### V-4 (D)'s width, measured on C now (tools/q-occupier.mjs; the tip's saved plans and the V-2 plan; CONFIRMED)
+- 12 occupied towns of 900; 31 members of an occupier power (a stake gainsOccupier), 19 of whom keep a house of the town
+  (a town watch's captain, two city watches' commanders, a waystation keeper, a gaoler, a blade captain).
+- At V-2 they sign 15 quotes: 8 on the occupier's OWN power card (contender lines: "We do more of the work, so we should have
+  more say.", "Some in charge are watching us more closely lately.", "Waiting costs us, but we can afford to wait.": absurd,
+  rightly silenced) and 7 elsewhere: dp-town-32 the town watch (its captain, of the occupation): "Better to be home before
+  dark these days."; dp-metropolis-132 the city watch: "Just keep working."; dp-city-23 the city watch (the LIAR, LIE.office.
+  hall.2: "Fair permits only."); dp-village-86 the waystation keeper's own card: "Nobody arriving late is ever turned away.";
+  dp-city-23 the governor's own card: "News gets held back until the right moment."; dp-thorp-1 the governor on the hunt
+  offering: "Nobody counts the offering aloud, but everyone knows."; dp-metropolis-132 the blade captain on the feast.
+- So (D) moves 15 of 4,788 quotes on C: its eight on the occupier's card are the fault itself; of the seven elsewhere, two
+  (the governor on a local rite and on the town's feast by a blade captain) read as an outsider's, and five are locals of the
+  occupation speaking of their own house or trade, where the ruling's reason (an occupier aggrieved at his occupation) does
+  not reach. TOO WIDE in that part: five of the fifteen quotes on C (V pending).
+
+## (12) more readings measured on C (CONFIRMED)
+- RULING 9 AS BUILT OUTRANKS THE CARD's OWN PEOPLE: `voicePlan.js :: chooseSpeaker` sorts by "temper not yet heard on the
+  tab" BEFORE the tier. 190 quotes are signed from a later tier; in 64 of them (traditions 48, powers 15, a tension) a
+  first-tier person (the rite's keeper, the power's member) stood unspent all page long: dp-city-32 the Noble Families'
+  card signed by Karl Keller, a banker of the Merchant Guilds, while its three members Adelinde Roth, Thecla Theis and
+  Arnold Forster stood unquoted; dp-city-0 two fairs signed by outsiders while their keeper Nawal al-Bukhari stood unquoted.
+  The design's order is the subject's own house first; ruling 9 asked only that a second same-temper quote yield where
+  another temper stands.
+- THE LIAR ALWAYS SPEAKS (said in no commit message and no ruling): `composePlan` makes the liar's card a winner outside
+  the odds and the tab budget and sorts it first under the cap: 318 of the 318 towns of C that hold a tied lawful keeper
+  print the lie. Ruling 11 and the design say "at most one a place".
+- THE LINES AGAINST L-2/L-3 (all 1,452 versions): none holds "I", "me" or "my"; none says "you"; the longest is 14 words;
+  41 versions are two sentences (29 said, 12 liar); 61 said versions speak as "we/us/our" (a power's members).
+- cards won and silent for want of a line ('no-line'): 13 on C, all inn pools (6 houses, 7 persons), every one a WELCOMING
+  speaker of the card's own first tier: all eight welcoming versions of `institution.inn-ordinary` carry a card word
+  (lodging, company, food and drink), so a welcoming keeper of a stable master, a toll bridge, a carriers' hall or guild, a
+  caravaneer's post, or of a DM's custom inn (no catalogue id: 7 of the 13) has no version and the card stays silent.
+
+## (4) STABLE, on all of C (CONFIRMED)
+- TWO COLD RUNS: the plan computed in the page harness (after the renders) and again from the saved JSON in another
+  process: 900 of 900 identical. ANOTHER MACHINE: the builder's TEN-TOWNS.md (d3caec7df, for d54b266ab) lists 24 quotes
+  for its six C towns: 24 of 24 are mine, word for word. TAB ORDER: the plan is one call for the whole page, memoised on
+  the record (`voicePlanOf`), so no tab's opening order can move it (by reading; the walk opens them in one order).
+  PDF and session against the screen: the printed map == the plan less the liar, 900 of 900 (the sites runs check the
+  printed pages); with a custom tradition, see above (45 towns).
+- PLANTS (tools/plant-lines.py: each alone in the scratch copy, the plans of C's saved records recomputed):
+  a line ADDED to power.seat-secure: 8 towns move, all 8 drew it; the rest 0; speakers moved 0; outcomes moved 0.
+  a line's words EDITED (SAID.power.lesser-contender.5, welcoming): 30 towns move, all 30 print that version; rest 0.
+  a line REMOVED (SAID.power.lesser-contender.5): 76 towns move, all 76 had drawn it; rest 0; speakers 0; outcomes 0.
+  a TUNING leaf (odds.lesser 0.25 -> 0.3): 116 towns move (speakers in 116; card outcomes in 141).
+  every person RENAMED: 0 of 900 move (but the signature). The town RENAMED: 0 of 900.
+## (6) THE DM's NOTE (by reading, then the counts)
+- `inTruth` is read in src by liarLines.js (data), voicePlan.js (the plan's `liar`) and CardVoice.jsx alone; CardVoice prints
+  it only for the owner's audience and `dm` true (the owner's tabs; the owner's search rows reuse the tab cards). The
+  session passes `dm={false}` (the liar's card shows nothing); `printedQuotesOf` skips every liar quote, so the PDF's map
+  never holds one (900 of 900 on C). The voices modules log nothing and throw nothing. Foundry, the AI grounding, Tonight,
+  the search index, the Summary's clipboard copy and the JSON/account export are closures unchanged byte for byte (above).
+  On C's 1,800 share pages, the served projection and the stamped record: no note, no prefix, no liar text.
