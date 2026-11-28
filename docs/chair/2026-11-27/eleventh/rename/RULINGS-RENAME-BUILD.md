@@ -224,3 +224,14 @@ commits after 91a2a825f, read by their own reader.
   count as its reason. The generators' "generation" exemption takes the same page proof as its measure: a line a renamed power
   moves beyond its own name's occurrences and the kind's verdicts is a finding, traced to its site.
 - (5) A5's NAMED LIMIT (the `government` readers in worldPulse at simulation time): STANDS.
+
+**K2-4 (17:24 UTC; READER 124's note of 17:13 UTC, CONFIRMED by the reader and read by the chair at 864b6e493): THE CURE ADDED A GATE
+RED; THE CASCADE's COPY GOES THROUGH THE SANCTIONED SEAM.** `tests/lint/deepCloneHotPath.test.js` ("no bare
+JSON.parse(JSON.stringify) in src/store or src/domain (except clone.js)") reds on 864b6e493 and is green on 71620fe4d: the
+offender is `domain/townRename.js:114` (0e0ca449c), `out = JSON.parse(JSON.stringify(out))`, whose own comment ("the store hands
+in an immer draft, which structuredClone refuses") is the case `domain/clone.js :: deepClone` exists for (structuredClone, then
+JSON on a DataCloneError only). RULED: `deepClone(out)`. ONE COMMIT, ON A BRANCH CUT FROM 91a2a825f
+(`lane/stack-124-cure2-2026-11-28`), so that point 124 lands without 124b; then MERGED (a merge, never a rebase) into the 124b
+working branch. PROOF: the lint test green; the town rename's records byte-identical by JSON to 864b6e493's on the 1,800 births,
+with and without an edited home; the rename tests green. Then "TIP? 124 (cure 2)". The reader names it in its report (no new
+read: one line through a sanctioned seam, proven by bytes).

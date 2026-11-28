@@ -133,3 +133,21 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   the walker. AND A CASE PER NEW LINE: each of the five (and the two fill lines of the WEALTHY and PROSPEROUS tiles when built)
   printed on a born town that owes, and refused on one that owes nothing; each mutant above reds. SURVEY-TABLE builds it
   right after its merge of the line, as a commit on top; the survey's reader reads it as a delta.
+
+## 17:24 UTC: S-D's §7 (TREATY DEBTS AND TRIBUTE) ACCEPTED; THE CENSUS ON THE MERGED TREE ACCEPTED; S-D's BUILD STARTS NOW
+- **THE CENSUS** on TABLE's merged tree, by its door (read-only): every row as banked (prosperity 29 (23 | 6), guild 3, presence 1,
+  every other row 0, the empty solvency slot 0). Accepted.
+- **§7 (`survey/table/S-D-MONEY.md`, 110c28820): ACCEPTED.** TRIBUTE (DS-DEF-8 UNDER TRIBUTE: 25 | 29 towns, all owing; beside a
+  money claim 5 | 12, always DS-DEF-2 ADEQUATE #1 to #3): no contradiction, the soft pair already ruled (thin funds beside a debt
+  that drains them). THE TREATY DEBTS (DS-WAR-2 `economic · *`, DS-WAR-5): 0 of 1,800 (they draw only from a campaign's war
+  picture), so JUDGED BY THEIR WORDS: each says a debt the state in force makes true, and none says a money claim the table holds,
+  EXCEPT **DS-WAR-2 `economic · strained` #2** ("The granary stands lighter than it should at {settlement}…"): a FOOD claim (low
+  stores). It DECLARES the low-stores side of the food family's row, in SURVEY-FINAL's food build (the food atoms are FINAL's).
+  NAMED: no campaign corpus measures the war lines; a campaign-world census is not built for this point.
+- **S-D's BUILD STARTS NOW (amends the condition of 13:45 and 15:45, "built only after the merge AND the survey's reader
+  reported").** The line's points 122 and 123 landed and both branches merged them; the reader reads FIXED HASHES (TABLE a518d4244,
+  FINAL b2a9010fe), so later commits do not move its read; waiting for its report (about 20:00 UTC) would idle two seats for three
+  hours, against a bounded cost (its findings are cured on top, as commits after S-D's). SURVEY-TABLE builds the MONEY and
+  PROSPERITY family now; SURVEY-FINAL builds FOOD and SAFETY (with S-D-Y1's floor condition and WAR-2 strained #2's declaration)
+  after its `tests/lint` sweep reports. Each unit red first, its own commit, its census by its own door; then "TIP?". S-D is read
+  as a DELTA by the survey's next independent reader before the survey's join lands.
