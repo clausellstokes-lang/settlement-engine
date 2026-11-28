@@ -815,3 +815,108 @@ execution unless a line says whose it is. Hours from `date -u`. The chair is ses
   [ 'institution: granary' ] to include 'stores: < 3'"); no town's page reds. Held by a pin of the mark, not by a page.
 - Y2a (C3 without `crime wave`): 2 new reds in `tests/domain/safetyCrimeWaveExcludes.test.jsx`: the three rows' declaration, and
   C:dp-metropolis-22's recent-changes line. HELD BY BEHAVIOUR.
+
+## THE RULING READER's JUDGEMENT OF S-D-Y1-e's CURE ("P2 WITH FIVE CONDITIONS", the chair's ruling of 23:00 UTC): AMEND
+Everything below is EXECUTED on FINAL at 3e182ebc9 unless it says READ. Scratch: `tools/hE.jsx` + `bootE.mjs` (every editable field
+planted and rendered), `scripts/an-E.mjs`, `scripts/an-ownwords.mjs`, `scripts/an-saidonce.mjs`; outputs `out/E/FE-b.json`,
+`out/E/LN-b.json`, `out/ownwords-FE.json`.
+
+### (1) THE CLOSED LIST, AND WHAT FINAL's MEASURE MISSED
+- THE RUN: 14 towns (V dp-city-8, dp-thorp-41, dp-town-100, dp-thorp-22, dp-village-58, dp-thorp-66, dp-metropolis-89; C dp-thorp-12,
+  dp-hamlet-26, dp-town-2, dp-village-0, dp-thorp-19, dp-thorp-13, dp-city-10). EVERY editable string field of every entity
+  (`EDITABLE_FIELDS`; 1,665 fields) typed over through `applyUserEdit` as the stored words plus one marker token a field; saved
+  again (re-stamped), reopened. Rendered: the owner's tabs, a FRESH shared page, the owner's PDF chapters, Foundry, the Tonight
+  sheet and a reader's Tonight. A field passes where the WHOLE typed sentence prints (the marker alone is not enough: the
+  rewrites keep the tail and replace the head).
+- THE SETTLEMENT's 14 PATHS, the whole typed sentence on the shared page of the towns that hold the field: `arrivalScene` 14/14,
+  `pressureSentence` 14/14, `prominentRelationship.phrasing` 6/6, `history.historicalCharacter` 14/14, `history.founding.reason`
+  11/11, `.initialChallenge` 14/14, `.overcoming` 14/14, `.foundedBy` 14/14, `.stressNote` 7/7; `economicViability.summary`
+  prints on NO surface, typed or stored (the owner's page neither); `economicDragDesc` prints on the owner's Economics tab in 1
+  of 2 and on no shared page. REWRITTEN FOR A READER: `safetyDesc` in 5 of 14 (V dp-city-8, dp-thorp-41, dp-thorp-66,
+  dp-metropolis-89; C dp-thorp-13) and `guardEffectivenessDesc` in 4 of 14 (V dp-thorp-41, dp-thorp-66; C dp-thorp-12,
+  dp-thorp-19: "The old families keep the peace..." becomes "The neighbours keep the peace..."). SO THE TWO PATHS ARE THE RIGHT TWO.
+- THE ENTITIES: a house's `desc` whole on the shared page 415/415 (where served), a power's `desc` 38/38, an event's `description`
+  56/56, a tension's 24/24, a person's `role` 302/302: no typed line of an entity is rewritten for a reader.
+- **MISSED BY FINAL's MEASURE: A THIRD REWRITE OF `safetyDesc` THAT ASKS NO LEDGER.** `guardLineUnderTheLaw.js :: safetyLineSaidOnce`
+  (called at `DefenseTab.jsx:362` around `deriveSafetyLine`; on the line too, the tenth chair's WORDS-2 and RULING CURE-118-6 (6b):
+  "the function needs to know neither who wrote the line nor which page prints it"). C dp-thorp-13 (Caerby, politically
+  fractured): typed "No stable governing authority; whoever holds sway decides what rules apply, and that changes. Zq9zq.";
+  THE OWNER's OWN Defense tab prints "Whoever holds sway decides what rules apply, and that changes. Zq9zq.", and the shared
+  page the same. The record's ledger marks the field; nothing asks it. REACH (`an-saidonce.mjs`): the towns whose stability says
+  no stable governing authority and whose stored safety line holds the engine's sentence: C 28 | V 25. It is the red-first's own
+  shape (the DM keeps the engine's first sentence and adds their own), so after P2 as worded these 53 towns still do not print
+  an edited field as typed, for the owner or for a reader. EITHER the helper stands in front of it, OR the chair rules that
+  CURE-118-6 stands against 122-A-3 for an edited field and says so in Y1-e.
+- THE CRISIS CAST (`castRoles`, unmeasured by FINAL): the stress entry's ledger TRAVELS WHOLE in the projection (3 of 3 planted: C
+  dp-thorp-19, V dp-thorp-22, C dp-city-10) and a reader sees the DM's cast (the shared page's and the reader's Tonight's lines
+  change with the owner's: "In the raids, Khutulun Jadaran of Household Council holds the key to it: the DM's word."). The DM's
+  cast LIVES ONLY IN THE LEDGER (`crisisCast.js :: effectiveCastOf` reads `_userEdits.castRoles.value`).
+- **THE FOUR GUARDS THAT WORK FOR A READER ONLY BECAUSE AN ENTITY's LEDGER TRAVELS WHOLE** (READ, with the cast EXECUTED): a house's
+  `desc` (`institutionDescShown.js:100,139`), a house's `backs` (`InstitutionsTab.jsx:142`, `powerSupport.js:218`), a tension's
+  `description` (`tensionDescriptionShown.js:72`), the crisis cast. The day VEIL-56 strips the ledgers from a served record, each
+  goes blind exactly as the settlement's two did, and the cast is lost outright. Y1-e's helper should be the one they move to.
+
+### (2) CONDITION 4's DIRECTION (an old stamp prints as stored)
+- RIGHT, and for a reason the ruling does not give: PRODUCTION HAS NEITHER RE-ANSWER (master db832c892: `defenseDisplay.js` holds
+  no `guardLineAsPrinted`, no `deriveSafetyLine`; READ and by the master worktree). "As stored" is what every share in existence
+  prints today, so an old stamp moves nothing against production; the cost the ruling names is against the line only.
+- BLIND TO ONE CASE: `isOwnWords(record, path)` = "the record's own ledger OR the stamp's list" cannot tell AN OWNER's RECORD with an
+  old stamp and no edit (which must re-answer, as today: 1,800 of 1,800 owner pages would otherwise lose BAR5, BAR6 and Y1 until
+  the next save) from a projection with an old stamp (which must not). The arm needs the page's AUDIENCE; `deriveSafetyLine` has
+  it (S-D-Y1), `guardLineAsPrinted(text, settlement)` has not. And on the owner's page the "OR the stamp" holds a REVERTED edit
+  as own words until the next save: the owner's page should ask the ledger alone, a reader's the stamp alone.
+
+### (3) THE VEIL AND THE STAMP's TRAVEL
+- THE PLANT: 60 towns (every 30th of C and of V); both fields edited through the ledger; the stamp drawn; `publicProse.ownWords`
+  planted as the ruling words it (a list of the two paths).
+- CLIENT CHANNELS, the list byte-equal and the two typed values byte-equal: `toPublicSafe` 60/60, a fresh share
+  (`projectShareVeil`, default veil) 60/60, `galleryPayloadFor` 60/60, its `shareDm` form 60/60, `toPublicSafe` full 60/60. The
+  settlement's root ledger: 0 in the three public channels (60 in the two DM forms).
+- EVERY CURATE ADDRESS ALONE: 16,877 addresses: the list moved 0, a typed value moved 0; all addresses at once: 0 of 60.
+  So both paths are served, as typed, under every veil state: A MARK ON THEM TELLS A READER NOTHING THE VEIL HIDES. (On all 1,800,
+  default veil: the two typed values served 1,800 of 1,800. `arrivalScene` is served in 1,771 of 1,800: a path the veil can take
+  away must never join the list.)
+- THE SERVER's SANITIZER (the tree's net-current SQL, migration 210's body, in PGlite; 20 of the 60): the list kept 20/20, the
+  typed values 20/20. The key name `ownWords` clears `PRIVATE_KEY_RE` on both twins (a name like `dmWords` is stripped on both).
+  NO SQL CHANGE IS NEEDED: CONFIRMED. NOT RUN: the party link's and the gallery's RPCs, the stored snapshot, the deployed database.
+- **BUT A LIST OF PATH STRINGS IS MASKED TEXT.** The projection masks every hidden power's NAME in every string value at any depth,
+  `publicProse` included (`publicSafe.js :: maskHiddenNames` / `maskProse`; SQL 210's leaf walk); only `name` at the root, any
+  `id`, and `publicProse.v` are exempt (R11, 2026-11-10: "a hidden power named "1" rewrote every id and `publicProse.v`").
+  EXECUTED on V dp-city-8 with a hidden power named "Desc": the list becomes `["economicState.safetyProfile.safetyan unseen
+  interest", "economicState.safetyProfile.guardEffectivenessan unseen interest"]` on the client AND through the SQL; named
+  "safety", "guard" or "e" likewise. The key is then present and matches nothing: the page re-answers and the DM's words are
+  replaced, the fault being cured. THE SAME FACT AS KEYS WITH `true` (`{ safetyDesc: true, guardEffectivenessDesc: true }`)
+  comes through both twins untouched (keys are never masked; a boolean is not text).
+
+### (4) P1, P2 OR P3
+- P2 now: it is small, needs no SQL (executed), and its old-stamp arm equals production. P1 buys nothing for its migration. P3
+  (the owner's save draws the reader's line and ships it as text) is the stamp's own law (`publicProse.js`: "a public page
+  cannot re-draw a sentence: it can only print one drawn owner-side"): nothing about an edit would travel and no audience would
+  need plumbing; it is the cleaner end and the wider build. A judgement, not an execution.
+
+### (5) WHAT A READER COULD RECOVER (all 1,800 of C and V; every editable string field typed over; a default fresh share)
+- Ledger entries served, EACH WITH ITS `originalValue`: houses 64,587 (of 67,506 planted; 2,919 sit behind the default veil),
+  powers 6,670 (of 6,678), events 9,440 (of 9,440), tensions 3,072 (of 3,072): **83,769 generated sentences a DM replaced, each
+  readable in the served record.** Persons: 0 of 160,684. The settlement's own: 0. Through the SQL sanitizer (20 towns): the same
+  four kinds (719, 72, 94, 35). The crisis entries: 594 in the corpora, every one served with its `cast`; a cast ledger, where a
+  DM made one, travels too (3 of 3).
+
+### THE SAME PLANT ON THE LINE 14f4acfd7 (`out/E/LN-b.json`), AND THE PLANT's LIMIT
+- The same 14 towns: `safetyDesc` whole for a reader 13/14 (only C dp-thorp-13, the owner's page too: `safetyLineSaidOnce`);
+  `guardEffectivenessDesc` 10/14 (the same four thorps as on FINAL's tip). So the guard line's four and the said-once are THE
+  LINE's; V dp-city-8, dp-thorp-41, dp-thorp-66 and dp-metropolis-89's safety lines are Y1-b's, Y1-c's and Y1-d's. The cast's
+  ledger travels on the line as well (3 of 3).
+- THE LIMIT: this plant APPENDS a marker to the stored words. A rewrite that recognises the stored sentence only when it is the
+  WHOLE field (the tension's scarcity sentence, `STORED.has(description)`; a house's declared line; BAR6's foothold clause: V
+  dp-town-100's safety line prints whole on both trees under this plant, though a VERBATIM retype of it is replaced for a reader,
+  see "the chair's (1)" above) is not exercised by it. The verbatim plant of every field is the next run.
+
+### THE ANSWER AS SENT (23:51 UTC, 249 words)
+RULING READER Y1-e: amend. (1) the two paths are right; `safetyLineSaidOnce` missed (C dp-thorp-13; C 28 | V 25); the cast's
+ledger travels. (2) the direction is right (production has neither re-answer) but the helper needs the audience. (3) the list
+travels byte-equal (60/60 a channel; 16,877 addresses; SQL 20/20); no tell; path strings are masked text ("Desc"); keys survive.
+(4) P2 now, P3 the cleaner end, P1 nothing. (5) 83,769 originals readable. IN PLACE OF CONDITIONS 1, 3, 4: "1.
+`publicProse.ownWords`: fixed keys set `true` (`safetyDesc`, `guardEffectivenessDesc`), never strings. 3. `isOwnWords(record,
+path, audience)`: an owner's page asks the ledger alone, a reader's the stamp alone; every view-time rewrite of the two fields
+stands behind it, `safetyLineSaidOnce` included. 4. The no-key arm is the reader's alone." VEIL-56 must leave the four entity
+guards their fact.
