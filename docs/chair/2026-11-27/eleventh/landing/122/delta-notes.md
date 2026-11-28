@@ -243,3 +243,90 @@ functionEyeCopy): 90 of 90 green.
   Outlook's siege list "… Blacksmiths, Weavers/Textile workers, Butchers, Bakers." (3), the Power tab's "(Weavers/Textile workers)"
   and "(Colosseum/arena)" beside a person, and labels (faction "Military/Guard", "Flee/hide", "lbs/day"). C prints no
   "gold/silver ore" in prose on either tree (its critical-import row picks another good first).
+- viabilityTruePage baseline on the tree: 28 of 28 green (vitest's count, the NAMED loop and the 122-B-4 seed loop expanded).
+- U1 the table: C3 refuses v2 only again (M01), the MODERATE v1 row gone (M02), the first matching row in place of the union
+  (M04): EACH reds 'C dp-thorp-0, dp-thorp-29, dp-metropolis-138, dp-town-83 (a place debt in force): no C3 v1/v2 header, no
+  MODERATE v1/v3 tile' (1 of 28). MODERATE v1 refused beside nothing laid by too (M03, over-silencing) reds 'the edge: C
+  dp-thorp-19 (nothing laid by alone) still prints MODERATE v1'.
+- U2(c): the MODERATE v3 row gone (M05) reds the NAMED dp-hamlet-14 and dp-village-45 (2); CRITICAL no longer nothing laid by
+  (M06) reds the NAMED dp-thorp-107 and 'its Economic Survival row reads Critical' (2).
+- 122-B-5: the base's hook leg restored (M07) reds 5: dp-thorp-42 (the re-pointed case), dp-thorp-105, 'dp-thorp-8: the debt
+  reader reads no past event', and THE 122-B-4 GUARD for both towns (dp-thorp-8, dp-town-48: the stamp and the owner's desk
+  byte-equal with the hook on and off). Any past Debt Crisis owing, hook or none (M08), reds 4 (dp-thorp-42, dp-thorp-105,
+  dp-thorp-8, and 122-B-1's 'dp-thorp-4 and dp-town-120 … "pays its way" still prints').
+- economyStateProseDesk baseline on the tree: 69 of 69 green. U4: slashInProse made the identity (M17) reds 3 (historyTab's slash
+  case and both new desk cases); DS-ECO-12's fill raw (M18) reds 'DS-ECO-12 critical import (V dp-town-16) …'; DS-ECO-11's fill raw
+  (M19) reds 'DS-ECO-11 exploitation (V dp-thorp-18) …'. 122-B-3: the copy losing serviceKeys (M21) reds functionEyeCopy 2 of 2.
+- IN ALL: 31 mutants of the delta's cures (and of the one anchor): 28 RED, each by its own new case; 3 GREEN, each EQUIVALENT by
+  construction (M14 and M14c on soak1k-8, whose count is 0 and whose zero pool draws nothing; M25, a palm yield at view that no
+  stored list can print). A CURE NO TEST HOLDS: NONE FOUND. (The builder's two by-hand mutants of the mutation-coverage manifest's
+  rationale, the copy losing serviceKeys and the veil's list gaining a field: both re-run by me, both 2 of 2 red: the rationale
+  is true.)
+
+## (b) EVERY PRINTED LINE THAT DIFFERS, V — CONFIRMED, RENDERED (r-*-V.jsonl)
+- THE RENDER SET of V: 299 of 900 (every town whose function level moved, 86; owing on either tree, 79; with an outside_debt
+  event, 79; the 21 palm towns; every sixth town as control, 150), on both trees: owner tabs, fresh shared page, PDF. Errors 0 | 0;
+  record hash equal 299/299. (The 190 towns that hold "gold/silver ore" but print no fill of it were left to the function level.)
+- 79 TOWNS DIFFER, 534 LINES: Economics (owner 115, shared 115), Daily Life (19, 19), Outlook (18, 18), Resources (10, 10),
+  Overview (6, 6), History (6, 6), PDF 186. BY UNIT: U4 the slash 46 towns (owner 52, shared 52, PDF 49 lines); U1 23 towns (30
+  each); 122-B-5 11 towns (14 each). Left by my sorter: 18, all PDF headings riding their paragraph: "How the town is doing" gone
+  in the 17 header-emptied towns (U1) and "The standing of living" come in dp-city-47 (its tile refilled: 122-B-5). LINES THAT
+  DIFFER AND NO UNIT EXPLAINS: 0 on V.
+- (a) ON V's RENDERED PAGES, tip, beside a debt in force (61 towns; owner, shared, PDF): C3 v1/v2 0, MODERATE v1/v3 0, COMFORTABLE
+  v1/v2 0, a pays-its-way verdict row 0 (base: C3 v1 22, MODERATE v1 8). "accounts still balance" 9 (base 5). THE DEFENSE DESK
+  beside a debt in force: 2 towns, the same on the base (dp-town-45 v8 "enough in hand to see the town through one", dp-city-98 v9
+  "paying it from money it had put by"). Every owing page shows its debt, 61/61, owner and shared (the tension's four wordings:
+  "owes a heavy debt to an outside power …", "A large debt to an outside power came due …", "had borrowed heavily from a foreign
+  power …", "owed a significant debt to an external power that was preparing to collect").
+
+## (f) THE SLASH — CONFIRMED (`an-slash.mjs`, `slashprobe.jsx`)
+- "gold or silver ore" at the three fills (V; C prints none): DS-ECO-12 critical import 41, DS-ECO-11 exploitation 5, the
+  tension's twin 3 (function level, all 900); rendered: base "gold/silver ore" in prose on Economics 42, Overview 3, History 3,
+  PDF 48 towns of the render set; tip 0 at those sites.
+- STILL PRINTING THE SLASH INSIDE A SENTENCE, the same on both trees (not the delta's; NOT among the sites the builder named):
+  `src/domain/display/validationOnPage.js :: resourceGapLines` (its line 508, `No one here works the ${raw} near …`, and the
+  half-way line): V 10 of 900 (dp-thorp-18, -34, -78, -89, -148, dp-hamlet-93, -112, dp-village-51, -83, -125): "No one here works
+  the gold/silver ore near Zoltanüüd." (Resources tab, PDF) and "Work on the gold/silver ore here stops half-way: no smelter or
+  goldsmiths' guild finishes it."; DS-GEN-18's UNWORKED pool ("No house at {settlement} makes a trade of the {resource} around
+  it.", `generalStateProse.js`'s craft-reason fill): V 2 (dp-thorp-148, dp-hamlet-112: "No house at Tikalchihua makes a trade of
+  the gold/silver ore around it.", Economics, PDF). C 0.
+- OTHER SLASHES IN PROSE (labels and stored text, identical base and tip, C 40 kinds, V 56 kinds): the stored sentence "Must
+  travel to manor/village mill. Home grinding often illegal."; house names inside sentences ("… built around the
+  Palace/government complex …"; "Weavers/Textile workers" in the Outlook's siege list and beside a person: the builder's named
+  one); faction and option labels ("Military/Guard", "Flee/hide"), units ("lbs/day").
+
+## (g) THE COST — A REAL `npm run build` ON THREE TREES (`tools/builds.sh`, `sizes.mjs`; first paint read as
+## tests/build/vendorPdfLazy.test.js reads it: the entry's static closure, gzip level 9, Brotli quality 11) — CONFIRMED
+raw / gzip / Brotli          line aef8f9962                 base 003fd3b07                 change a03ba9359
+first paint (8 files)        1,192,955 / 380,432 / 319,327  1,196,447 / 381,473 / 320,262  1,196,447 / 381,470 / 320,296   (0 / -3 / +34)
+generation worker            2,741,042 / 846,798 / 647,976  2,744,088 / 847,914 / 648,617  2,744,088 / 847,914 / 648,617   (0)
+engine chunk (engine-*.js)   937,247 / 307,231 / 249,679    937,247 / 307,223 / 249,522    937,247 / 307,224 / 249,797     (0 / +1 / +275)
+PDF render worker            3,144,767 / 1,018,251 / 829,086 3,150,639 / 1,020,092 / 830,106 3,150,371 / 1,019,853 / 829,758 (-268 / -239 / -348)
+advance worker               3,003,684 / 971,365 / 756,599  3,054,904 / 987,433 / 768,267  3,007,071 / 972,492 / 757,314   (-47,833 / -14,941 / -10,953)
+- The base's figures reproduce the chair's to the byte (first paint 1,196,447; generation worker 2,744,088; engine chunk 937,247;
+  PDF worker 3,150,639). Against the line the change stands at first paint +3,492, generation +3,046, engine 0, PDF worker +5,604,
+  advance worker +3,387 (raw).
+- THE PDF WORKER CARRIED NO DESK IN THE REAL BUILD on either tree: neither worker file holds "ends each year with money to spare"
+  or a "DS-ECO-1" key (base and tip); Rollup shook the corpus out (the first reader's +124,696 was esbuild's proxy). So unit 3's
+  real yield there is 268 B; the advance worker's is 47,833 B (of point 122's +51,220 real).
+- THE BOOT SMOKE (`VERIFY_DIST=1 npx vitest run tests/build/bootSmoke.test.js`): 9 passed, 0 failed, 2 skipped (the flagged
+  bundle's two, VERIFY_ENGINE_REMOTE_DIST) on each of the three trees. `npm run build` exit 0 on each ("built in 49.70s",
+  "49.73s", "48.62s"); `git status --short` empty after each.
+- THE WALKERS, each file alone on the same clean tree (vitest, json reporter, exit codes kept): tuningRegister 76/76;
+  sovereigntyLightingContract (the lighting census) 34/34; mutationCoverageManifest 10/10; proseWiringCensus 79/79; writerReach
+  52/52; observedShapeBaseline 59/59; observedShapeReaders 47/47; samenessHideable 31/31; stablePickIds 33/33; chainPrintSites
+  6/6; helperCarriesNoDesk 2/2; dossierPhoneFloorAllViews 2/2 (its two exact pins hold at the tip). `git status --short` empty
+  after. So every register the delta moves agrees with its door; no ceiling raised; no shrink-only register widened (writer-reach
+  rows only lose surfaces; the observed-shape inventory falls 2208 -> 2206); no golden in the delta; the phone floor's two rows
+  are a re-key of exact pins with their cause executed; the mutation manifest's one hand-written entry is a rationale its walker
+  demands, and its two named mutants red as it says.
+
+## WHAT I DID NOT CHECK
+The whole suite (the chair's shards ran it); any golden at the merge point; a real browser; the PDF's bytes (its element tree
+stood for it); Foundry's journal pages, the Tonight sheet, the table and session views and the AI grounding (not rendered by me);
+the hosted share and the edge function; the FLAGGED bundle (VITE_ENGINE_REMOTE); towns outside my render sets (C 489, V 601) on
+the page (the function level only there); saved towns other than the 21 palm towns and my plants; the share lane's veil beyond
+the brief's four plants (the facet plant E and the processingInstitutions name are named, not pursued).
+
+## THE REPORT
+`landing/122/DELTA-READER-122-123.txt` (sent to the chair; at most 400 words: 379 by wc).

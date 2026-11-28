@@ -1,0 +1,28 @@
+READER 122-123 DELTA: 2 findings; the cure stands; branch lane/reader-122-delta-2026-11-28 at this commit
+
+FINDINGS (C|V; CONFIRMED on rendered owner, shared and PDF pages)
+1. `stateProse/economyStateProse.js :: SOLVENT_LINES` covers middle rungs only; high rungs gate on "no crisis: indebted", so
+   beside a tension-only debt they claim money: header C1 v2 4|1; tile WEALTHY v1, PROSPEROUS v3/v5/v7 5|3. C dp-thorp-113:
+   "Darhanbash lives on a farm surplus and ends each year with money to spare." beside "owes a heavy debt to an outside
+   power". Base identical. RULED.
+2. `display/validationOnPage.js :: resourceGapLines` and DS-GEN-18 UNWORKED keep the slash in sentences: V 10 (dp-thorp-18 "No
+   one here works the gold/silver ore near Zoltanüüd."), V 2 (dp-hamlet-112 "No house at Tikalchihua makes a trade of the
+   gold/silver ore around it."). Base identical; unit 4 named neither.
+
+(a) Beside a debt (63|61): refused vids and pays-its-way verdict 0|0, every surface (base: header 43|22, tile 16|8). Defense money lines
+    3|2, as base; "accounts still balance" 23|9; over-silencing 0. EMPTY: header 29|17, standing-of-living 2|17
+    (confirmed), treasury 0. Hook-only 25|18 print as base with hook off; stamp byte-equal hook on/off 89/89|79/79.
+(b) Records moved 0|0. Rendered 411|299: 65|79 towns differ: U1 43|23, 122-B-5 22|11, slash 0|46; unexplained
+    0|0 (29|18 PDF headings ride their paragraph).
+(c) 21 saved palm towns: made-here and trade lists = 777733a2a's 21/21; grain back in exactly 13; today's births unmoved.
+(d) 180 births, four plants: rows shown = hidden = served = owner's set 180/180, both trees; functionEyeCopy 2/2 red
+    in memory.
+(e) 116 ledger-written plants: as typed on Overview, History, PDF, search, shared; base re-answered.
+(f) Three fills cured (V 41, 5, 3); finding 2; other slashes are labels or stored text, as base.
+(g) Against base, raw/gzip/Brotli: first paint 0/-3/+34; generation 0; engine 0/+1/+275; PDF -268/-239/-348; advance
+    -47,833/-14,941/-10,953. Against aef8f9962, raw: +3,492, +3,046, 0, +5,604, +3,387. Boot smoke 9 passed, 0 failed, 2 skipped, each.
+(h) 151 -> 177 cases; one re-pointed by 122-B-5; none dropped or loosened. 31 mutants: 28 red by own case, 3 equivalent.
+(i) Five doors, twelve walkers green, clean tree; registers only shrink; no golden; phone floor: exact pins re-keyed.
+(j) F2 too narrow (finding 1); 4(b) blind to finding 2; others none.
+NOT CHECKED: whole suite, goldens, browser, PDF bytes, Foundry/Tonight/table/session/AI, hosted share, flagged bundle;
+489|601 towns unrendered.
