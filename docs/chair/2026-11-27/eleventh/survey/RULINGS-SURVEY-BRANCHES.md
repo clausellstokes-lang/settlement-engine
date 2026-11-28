@@ -202,3 +202,41 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   NAMED FOR THE OWNER's SHIFT-REGISTER SIGNING (the prepared figure is restated at the survey's join), never re-recorded by a seat.
   `wiringCensusDeclared` red "in an archive of the line": it needs `git grep`, so a git-less archive reds it; it is green in a git
   worktree and in CI (a container artefact, not a red).
+
+## 19:55 UTC: READER SURVEY-1's WHOLE REPORT RULED ("8 findings; TABLE stands; FINAL stands; the merge stands"; `survey/reader1/SECOND-READER-SURVEY-1.txt`
+## and `reader-notes-1b.md` on lane/reader-survey-1b-2026-11-28 at c441ef320). Findings 1, 2 and 4 are already cured (S-A-5, S-B-4, the
+## line's 122-B-5 at the merge). THE CURES, each red first in its own commit, after the S-D tips:
+- **S-E-1 (finding 3 and (10); FINAL): FOUR GATES NO TEST HOLDS.** Mutants of FINAL's readers redden nothing: F5 the reader's default failing
+  OPEN (no audience → owner; the walker reds a caller that states none, but the default's own direction is pinned by no behaviour);
+  F9 the Tonight sheet from the stored record; F10 the Plot Hooks tab ungated; F11 Session Mode's own gate (`SessionMode.jsx:201`). RULED: a
+  behaviour case for each that reds on its mutant (planted in memory), and `printRecordOf` takes the audience its caller states
+  (`TableView.jsx` and `SessionMode.jsx` pass theirs: S-A-4 (1)'s rule reaches `printRecordOf`'s callers).
+- **S-E-2 (finding 5; the reader's ruling-check "S-A-1 too wide"; FINAL): ON A READER's PAGE A DESCRIPTION IS RE-ANSWERED ON THE FLOOR.**
+  As built, a reader's description re-answers only terrain and crisis sets (`SHARE_SAFE_DIMENSIONS`), so 16 V reader pages print a
+  Customs house "by road" beside the docks the same page lists (V dp-metropolis-4, -19, -29, …). The reader proposes the projection;
+  THE CHAIR RULES THE FLOOR (`traditions/traditionFloor.js :: traditionFloorOf`: the record less every hideable house), for the floor
+  lesson's reason: the projection moves with the DM's hides, the floor never does, and docks (no house a DM can hide whole) are in the
+  floor, so all 16 are cured and no line can be a tell. `SHARE_SAFE_DIMENSIONS` gives way to the floor. Red first: the 16 V towns;
+  the security file's shown-against-hidden arm extended to the descriptions it now re-answers.
+- **S-E-3 (finding 6 and the reader's PROPERTY; TABLE MEASURES FIRST):** the census answers the record only on a row's `recorded` side;
+  read against the FINAL record, 14 of 21,155 notes on the reader's 60 pages stand on an atom the record refuses (13
+  `safetyProfile:SAFETY_LINE_SIBLINGS#1` declaring `no prosperity: ≤ comfortable`, drawn at birth while the rung is unknown, e.g. "Hired
+  swords back the garrison."; 1 NPC loyalty hook, cured on FINAL). RULED: THE READER's PROPERTY IS THE SURVEY's: (i) every line whose words
+  say a side declares it (the walker, S-B-4); (ii) EVERY PRINTED SIDE IS TRUE ON THE FINAL RECORD. TABLE MEASURES (ii) on all 1,800: every
+  printed note's declared atoms answered on the final record, the count by pool; then the chair rules the cure (a census row at its
+  measure that may only fall; the siblings re-checked at print by FINAL's gate, or their declaration corrected where it is a mis-cast).
+- **S-E-4 (finding 7; FINAL): ONE GATE ON EVERY SURFACE.** The PDF's History chapter drops "Still relevant today" for an event whose only
+  stored hook the gate drops, while the owner's History tab still draws its open dot (`historyOpenThreads.js :: eventHasOpenThread` read on
+  the stored record). RULED: the History tab reads the gated record, as the PDF and the Plot Hooks tab do. Red first: C dp-hamlet-26,
+  V dp-hamlet-106.
+- **S-E-5 (finding 8, pre-existing in the data but S-A-5's gap; FINAL):** S-A-5 matches a copy by catalogue id, which 214 C | 265 V Defense
+  copies lack, so a Barracks edited after a reopen (C dp-town-2) prints generated words on the Defense surfaces. RULED: a copy with no
+  catalogue id matches its house by NAME when exactly one roster house holds that name (two answer neither, as S-A-5's rule). Red first:
+  C dp-town-2; the measure: copies matched before and after.
+- **S-E-6 (the reader's ruling-check on S-D; TABLE):** the 13:45 ruling's text missed DS-ECO-8 PROSPEROUS v3 ("There is money here and it
+  goes into the town. …") and WEALTHY v1 ("… has reserves deep enough to ride out most of what could happen to it.") beside a debt in
+  force (C 2, V 1; V dp-city-126), which `S-D-MONEY.md` itself lists. RULED: both exclude `place debt`, as the high rungs do; in TABLE's
+  S-D tip.
+- **THE JOIN:** `pageClashCensus`'s register is re-taken by its door at the survey's join (the reader's reading: presence 0, guild 1,
+  prosperity 29; the fixed sample's C:dp-hamlet-26 []).
+- **THE READER's VERDICTS STAND:** TABLE stands, FINAL stands, the merge stands. S-D is read as a delta by the same reader.
