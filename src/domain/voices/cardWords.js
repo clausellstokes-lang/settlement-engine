@@ -49,12 +49,23 @@ export const CARD_WORDS = Object.freeze({
   // lists them (`survey/lines-2/INN-CARD-B.tsv`, read off houseFamilyOf over the catalogue). A stable, a toll bridge, a
   // carrier, a pack-animal trader or a stable district holds none of them.
   // a house that beds travellers
-  lodging: Object.freeze(['wayside_inn', 'caravanserai', 'travelers_inn', 'waystation', 'inn_multiple', 'coaching_inn', 'post_relay_station',
+  // (V-4 (I), ruled 17:59 UTC: not the post relay station, by the catalogue's own line: horses, not beds)
+  lodging: Object.freeze(['wayside_inn', 'caravanserai', 'travelers_inn', 'waystation', 'inn_multiple', 'coaching_inn',
     'inns_and_taverns_district']),
   // a house that serves food and drink
   'food and drink': Object.freeze(FOOD_AND_DRINK),
   // a house where people sit and talk: the food-and-drink houses and the bathhouse
   company: Object.freeze([...FOOD_AND_DRINK, 'public_bathhouse']),
+  // THE CHAIR'S RULING V-4 (I) (VOICES-ENGINE's reading, ruled 17:59 UTC): the town's own guard at its rounds, night duty and
+  // alarm (no hired force: not the Mercenary quarter, Hired blades, the charter and free company halls, the adventurers'
+  // guilds, the hireling hall, the veterans' or the wardens' lodge; not the walls, gates, palisades or the listening post)
+  'town watch': Object.freeze(['village_watch', 'town_watch', 'professional_city_watch', 'citizen_militia', 'household_levy', 'garrison',
+    'multiple_garrisons', 'barracks', 'citadel']),
+  // a house that keeps papers, records and lists (not the elders' consensus, a headman, a reeve, the crier, the prisons, the
+  // stocks or the workhouse)
+  'keeps records': Object.freeze(['town_council', 'mayor_and_council', 'guild_governance', 'merchant_oligarchy', 'town_hall', 'courthouse',
+    'noble_governor', 'city_administration', 'guild_consortium', 'city_state_government', 'democratic_assembly', 'royal_seat', 'city_hall',
+    'multiple_courthouses', 'palace_government_complex', 'multiple_court_buildings', 'lord_s_steward']),
 });
 
 /**

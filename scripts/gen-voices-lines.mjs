@@ -216,6 +216,20 @@ export const CLASS_ANSWERS = Object.freeze(/** @type {Record<string, { needs?: s
   'SAID.crisis.rising.3 transactional': { crisis: ['slave_revolt'] }, 'SAID.crisis.rising.3 dismissive': { crisis: ['slave_revolt'] },
   'SAID.crisis.rising.4 transactional': { crisis: ['insurgency'] },
   'SAID.crisis.rising.5 transactional': { crisis: ['insurgency'] }, 'SAID.crisis.rising.5 cautious': { crisis: ['insurgency'] }, 'SAID.crisis.rising.5 dismissive': { crisis: ['insurgency'] },
+  // V-4 (I), ruled 17:59 UTC: a watch version of rounds, night duty, the alarm, the lost child walked home, "the watch keeps an
+  // eye on…" prints only on the town's own watch and guard (`town watch`); a hall version of papers, records, lists and late
+  // lamps only on a house that keeps records (`keeps records`; hall .5 W keeps its `clerks`)
+  'SAID.inst.watch-ordinary.1 welcoming': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.1 transactional': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.1 cautious': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.1 dismissive': { card: ['town watch'] },
+  'SAID.inst.watch-ordinary.2 welcoming': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.2 transactional': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.2 dismissive': { card: ['town watch'] },
+  'SAID.inst.watch-ordinary.3 welcoming': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.3 cautious': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.3 dismissive': { card: ['town watch'] },
+  'SAID.inst.watch-ordinary.6 welcoming': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.6 transactional': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.6 cautious': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.6 dismissive': { card: ['town watch'] },
+  'SAID.inst.watch-ordinary.7 welcoming': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.7 transactional': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.7 cautious': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.7 dismissive': { card: ['town watch'] },
+  'SAID.inst.watch-ordinary.8 welcoming': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.8 transactional': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.8 cautious': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.8 dismissive': { card: ['town watch'] },
+  'SAID.inst.hall-ordinary.1 welcoming': { card: ['keeps records'] }, 'SAID.inst.hall-ordinary.1 dismissive': { card: ['keeps records'] },
+  'SAID.inst.hall-ordinary.2 transactional': { card: ['keeps records'] },
+  'SAID.inst.hall-ordinary.5 transactional': { card: ['keeps records'] }, 'SAID.inst.hall-ordinary.5 cautious': { card: ['keeps records'] }, 'SAID.inst.hall-ordinary.5 dismissive': { card: ['keeps records'] },
+  'SAID.inst.hall-ordinary.6 welcoming': { card: ['keeps records'] }, 'SAID.inst.hall-ordinary.6 transactional': { card: ['keeps records'] }, 'SAID.inst.hall-ordinary.6 cautious': { card: ['keeps records'] }, 'SAID.inst.hall-ordinary.6 dismissive': { card: ['keeps records'] },
+  'SAID.inst.hall-ordinary.8 transactional': { card: ['keeps records'] }, 'SAID.inst.hall-ordinary.8 cautious': { card: ['keeps records'] },
   // a lie about outside goods still needs goods to come in (G1-3 (2))
   'LIE.smuggling.4 welcoming': { needs: ['imports'] },
   'LIE.front.trade.2 welcoming': { needs: ['route open'] },

@@ -71,7 +71,7 @@ describe('the said lines (the first load, 197 lines, and the second writers\' 65
     expect(out).toEqual([]);
     const carded = said.flatMap(({ row }) => TEMPERS.flatMap((t) => row.versions[t].card || []));
     for (const w of carded) expect(Object.keys(CARD_WORDS)).toContain(w);
-    expect(new Set(carded).size).toBe(11); // the first eight, and B's lodging, food and drink and company (G1-9)
+    expect(new Set(carded).size).toBe(13); // the first eight, B's lodging, food and drink and company (G1-9), and V-4 (I)'s town watch and keeps records
     for (const { row } of said) expect(row.ineligible, row.id).toBeUndefined();
   });
 
@@ -86,7 +86,7 @@ describe('the said lines (the first load, 197 lines, and the second writers\' 65
       for (const x of a.crisis || []) expect(at(k).crisis, k).toContain(x);
     }
     expect(Object.keys(CHANGED_WORDS).length).toBe(10 + 24 + 18); // the second writers' old re-wordings, A 18 and B 6 (G1-8); B2's 20, two on keys above (V-3 (B))
-    expect(Object.keys(CLASS_ANSWERS).length).toBe(9 + 9 + 3 + 1 + 14 + 8); // B's inn card words (G1-8), any-short.2's three (14:11), any-short.3 T (V-3 (B)); V-4 (E): crisis.seat's 14 nobody-rules versions, crisis.rising's 8
+    expect(Object.keys(CLASS_ANSWERS).length).toBe(9 + 9 + 3 + 1 + 14 + 8 + 22 + 12); // B's inn card words (G1-8), any-short.2's three (14:11), any-short.3 T (V-3 (B)); V-4 (E): crisis.seat's 14 nobody-rules versions, crisis.rising's 8; V-4 (I): the watch's 22 `town watch`, the hall's 12 `keeps records`
   });
 
   it('carries every hand-read cell of the second files onto the versions it names (CELL_READING, G1-9)', () => {

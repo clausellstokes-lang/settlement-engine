@@ -564,3 +564,40 @@ describe('the chair\'s ruling V-4 (E): a pool shared by two crisis kinds says on
     });
   }
 });
+
+describe('the chair\'s ruling V-4 (I): a house\'s line that names its work declares it', () => {
+  const WORD = /** @type {Record<string, { word: string, at: Record<number, string> }>} */ ({
+    watch: { word: 'town watch', at: { 1: 'WTCD', 2: 'WTD', 3: 'WCD', 6: 'WTCD', 7: 'WTCD', 8: 'WTCD' } },
+    hall: { word: 'keeps records', at: { 1: 'WD', 2: 'T', 5: 'TCD', 6: 'WTCD', 8: 'TC' } },
+  });
+  const T = /** @type {Record<string, string>} */ ({ W: 'welcoming', T: 'transactional', C: 'cautious', D: 'dismissive' });
+  it('the data: the two words, by catalogue id as ruled; the versions carry them; lodging leaves the relay station', () => {
+    expect([...CARD_WORDS['town watch']].sort()).toEqual(['barracks', 'citadel', 'citizen_militia', 'garrison', 'household_levy', 'multiple_garrisons',
+      'professional_city_watch', 'town_watch', 'village_watch']);
+    expect(CARD_WORDS['keeps records'].length).toBe(17);
+    expect(CARD_WORDS.lodging).not.toContain('post_relay_station');
+    for (const [fam, { word, at }] of Object.entries(WORD)) {
+      for (const l of SAID_LINES[`institution.${fam}-ordinary`] || Object.values(SAID_LINES).flat().filter((x) => x.id.startsWith(`SAID.inst.${fam}-ordinary.`))) {
+        const n = Number(l.id.split('.').pop());
+        for (const [letter, tp] of Object.entries(T)) expect((l.versions[tp].card || []).includes(word), `${l.id} ${letter}`).toBe(!!at[n]?.includes(letter));
+      }
+    }
+  });
+  for (const [seed, settType] of [['dp-hamlet-10', 'hamlet'], ['dp-hamlet-93', 'hamlet'], ['dp-hamlet-104', 'hamlet'], ['dp-thorp-43', 'thorp'], ['dp-thorp-91', 'thorp']]) {
+    it(`${seed}: a watch or hall version that names the work prints only on a house that does it`, () => {
+      const s = generateBorn(seed, settType);
+      const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+      const bad = [];
+      for (const q of plan.quotes.values()) {
+        const m = /^SAID\.inst\.(watch|hall)-ordinary\.(\d)$/.exec(String(q.lineId));
+        if (!m || q.liar) continue;
+        const card = plan.cards.find((c) => c.kind === q.kind && c.id === q.id);
+        const l = Object.values(SAID_LINES).flat().find((x) => x.id === q.lineId);
+        const letter = Object.keys(T).find((k) => filled(l.versions[T[k]].text, card.fill || {}) === q.text);
+        const { word, at } = WORD[m[1]];
+        if (at[Number(m[2])]?.includes(/** @type {string} */ (letter)) && !cardWordHolds(word, card.catalogId)) bad.push(`${q.id}: ${q.text}`);
+      }
+      expect(bad, seed).toEqual([]);
+    });
+  }
+});

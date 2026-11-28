@@ -23,8 +23,9 @@ const CATALOGUE = new Set(Object.values(institutionalCatalog).flatMap((tier) => 
 const FOOD_AND_DRINK = ['wayside_inn', 'alehouse', 'ale_house', 'travelers_inn', 'inn_multiple', 'taverns_5_20', 'coaching_inn', 'inns_and_taverns_district', 'caravanserai', 'waystation'];
 
 describe('the house words of writer B, by catalogue id exactly as B lists them', () => {
-  it('lodging: the eight houses that bed travellers', () => {
-    expect([...CARD_WORDS.lodging].sort()).toEqual(['caravanserai', 'coaching_inn', 'inns_and_taverns_district', 'post_relay_station', 'travelers_inn', 'waystation', 'wayside_inn', 'inn_multiple'].sort());
+  it('lodging: the seven houses that bed travellers (V-4 (I): not the post relay station, horses not beds)', () => {
+    expect([...CARD_WORDS.lodging].sort()).toEqual(['caravanserai', 'coaching_inn', 'inns_and_taverns_district', 'travelers_inn', 'waystation', 'wayside_inn', 'inn_multiple'].sort());
+    expect(cardWordHolds('lodging', 'post_relay_station'), 'a relay station beds no one').toBe(false);
     expect(cardWordHolds('lodging', 'coaching_inn')).toBe(true);
     expect(cardWordHolds('lodging', 'alehouse'), 'an alehouse beds no one').toBe(false);
   });
