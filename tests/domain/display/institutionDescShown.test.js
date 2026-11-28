@@ -61,9 +61,10 @@ describe('S-A site 1: a stored house description re-answered on the final record
     expectNoSeedFailures(failures, 'the PDF prints the tab\'s line for every planted house');
   });
 
-  it('THE SHARED PAGE: a set that reads the roster (the docks) prints AS STORED; a terrain set is re-answered', () => {
+  it('THE SHARED PAGE (S-E-2): a set that reads the roster is re-answered on the FLOOR (the docks stand in it); a terrain set is re-answered', () => {
     const customs = houseOf(t['dp-metropolis-4'], 'Customs house');
-    expect(institutionDescShown(customs, t['dp-metropolis-4'], { audience: 'reader' })).toBe(customs.desc.trim());
+    expect(institutionDescShown(customs, t['dp-metropolis-4'], { audience: 'reader' })).toBe(institutionDescShown(customs, t['dp-metropolis-4'], { audience: 'owner' }));
+    expect(institutionDescShown(customs, t['dp-metropolis-4'], { audience: 'reader' })).not.toBe(customs.desc.trim()); // anchored: the owner's re-answer (line above) differs from the stored line (the S-A owner arm)
     expect(institutionDescShown(houseOf(t['dp-hamlet-12'], 'Charcoal burner'), t['dp-hamlet-12'], { audience: 'reader' })).toMatch(/^Kiln crews in the surrounding woodland/);
     expect(institutionDescShown(houseOf(t['dp-town-36'], 'Toll bridge'), t['dp-town-36'], { audience: 'reader' })).toBe(houseOf(t['dp-town-36'], 'Toll bridge').desc.trim());
   });

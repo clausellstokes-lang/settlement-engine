@@ -27,12 +27,14 @@ import { tierNounFor } from '../../src/domain/display/stateProse/weaveBlock.js';
 import { lineText } from '../../src/domain/facts/drawDeclared.js';
 import { atomsOf, declarationOf, parseAtom } from '../../src/domain/facts/factVocabulary.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
+import { isHideableHouse } from '../../src/domain/people/cardVeil.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const partyLink = (record) => projectShareVeil(toPublicSafe(record), writeShareVeil(null, []));
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const ROWS = [
   ...TIERS.flatMap((tier) => Array.from({ length: 10 }, (_, n) => ({ plan: 'C', seed: `dp-${tier}-${n}`, config: { settType: tier } }))),
-  ...TOWNS.filter((t) => t.plan === 'V' && ['dp-hamlet-12', 'dp-metropolis-4'].includes(t.seed)),
+  ...TOWNS.filter((t) => t.plan === 'V' && ['dp-hamlet-12', 'dp-metropolis-4', 'dp-metropolis-19', 'dp-metropolis-29'].includes(t.seed)),
 ];
 
 /** Every address this tree's curate model draws an eye for (groupings, switches, whole-house cards, card eyes). */
@@ -73,8 +75,8 @@ describe('S-A site 1 on the SHARED page: no re-answer reads what a veil can hide
     }
   }, 600000);
 
-  it('NOT VACUOUS: 62 births; houses of a share-safe set and of a roster set stand; the walk holds whole houses and function eyes', () => {
-    expect(towns.length).toBe(62);
+  it('NOT VACUOUS: 64 births; houses of a share-safe set and of a roster set stand; the walk holds whole houses and function eyes', () => {
+    expect(towns.length).toBe(64);
     const dims = towns.flatMap((t) => (t.pub.institutions || []).map((i) => setOf(i.desc, t.raw.tier)).filter(Boolean).map(dimsOf));
     expect(dims.some((d) => d.length && d.every((x) => SHARE_SAFE_DIMENSIONS.includes(x)))).toBe(true);
     expect(dims.some((d) => d.some((x) => !SHARE_SAFE_DIMENSIONS.includes(x)))).toBe(true);
@@ -90,11 +92,17 @@ describe('S-A site 1 on the SHARED page: no re-answer reads what a veil can hide
     expect(institutionDescShown(house, t.pub, { audience: 'reader' })).toMatch(/^Kiln crews in the surrounding woodland/);
   });
 
-  it('A ROSTER SET PRINTS AS STORED on the shared page: the customs house of V:dp-metropolis-4', () => {
-    const t = towns.find((x) => x.plan === 'V' && x.seed === 'dp-metropolis-4');
-    const house = t.pub.institutions.find((i) => i.name === 'Customs house');
-    expect(institutionDescShown(house, t.pub, { audience: 'reader' })).toBe(house.desc.trim());
-    expect(institutionDescShown(house, t.raw, { audience: 'owner' })).not.toBe(house.desc.trim()); // the owner's page re-answers it
+  it('S-E-2: A ROSTER SET IS RE-ANSWERED ON THE FLOOR: the customs house of V:dp-metropolis-4, -19, -29 reads the docks its page lists', () => {
+    const failures = collectSeedFailures(['dp-metropolis-4', 'dp-metropolis-19', 'dp-metropolis-29'], (seed) => {
+      const t = towns.find((x) => x.plan === 'V' && x.seed === seed);
+      const house = t.pub.institutions.find((i) => i.name === 'Customs house');
+      expect(house, `${seed} shows its customs house`).toBeTruthy();
+      const owner = institutionDescShown(t.raw.institutions.find((i) => i.name === 'Customs house'), t.raw, { audience: 'owner' });
+      expect(owner, `${seed}: the owner's page re-answers it`).not.toBe(house.desc.trim()); // anchored: the stored line is the docks-less twin; the next line holds the reader to the owner's
+      expect(institutionDescShown(house, t.pub, { audience: 'reader' }), seed).toBe(owner);
+      expect(institutionDescShown(house, t.link, { audience: 'reader' }), `${seed} the party link`).toBe(owner);
+    });
+    expectNoSeedFailures(failures, 'a reader\'s customs house reads the docks its page lists');
   });
 
   it('ALL AT ONCE: every shown house prints byte-identically with every address hidden; the party link too', () => {
@@ -118,14 +126,14 @@ describe('S-A site 1 on the SHARED page: no re-answer reads what a veil can hide
     }
     expect(runs).toBeGreaterThan(towns.length * 3);
   }, 600000);
-  it('CONTROL (a plant): the docks taken off the served record, as a hide would take a house whole, move the OWNER\'s re-answer of the customs house; the reader\'s line does not move', () => {
+  it('S-E-2 CONTROL: the docks are no house a DM can hide whole (they stand in the floor); every HIDEABLE house taken off the served record moves no reader\'s line', () => {
     const t = towns.find((x) => x.plan === 'V' && x.seed === 'dp-metropolis-4');
-    const docksGone = { ...t.pub, institutions: t.pub.institutions.filter((i) => !/dock|harbo|wharf|pier|port/i.test(String(i.name))) };
-    expect(factsOf(t.pub).hasInstitution('docks')).toBe(true);
-    expect(factsOf(docksGone).hasInstitution('docks')).toBe(false); // the plant reaches the fact
-    const customs = (rec) => rec.institutions.find((i) => i.name === 'Customs house');
-    expect(institutionDescShown(customs(docksGone), docksGone, { audience: 'owner' })).not.toBe(institutionDescShown(customs(t.pub), t.pub, { audience: 'owner' })); // the owner's re-answer would tell
-    expect(institutionDescShown(customs(docksGone), docksGone, { audience: 'reader' })).toBe(institutionDescShown(customs(t.pub), t.pub, { audience: 'reader' })); // the reader's does not
+    const docks = t.pub.institutions.filter((i) => /dock|harbo|wharf|pier/i.test(String(i.name)));
+    expect(docks.length).toBeGreaterThan(0);
+    expect(docks.some((i) => isHideableHouse(i))).toBe(false);
+    const hideable = t.pub.institutions.filter((i) => isHideableHouse(i));
+    const allHidden = { ...t.pub, institutions: t.pub.institutions.filter((i) => !isHideableHouse(i)) };
+    expect(differs(printed(t.pub), allHidden), `${hideable.length} hideable houses hidden`).toEqual([]);
   });
   it('S-A-4: THE SEARCH CARD\'s call (the tab\'s institutionDescription with the page\'s audience) is byte-equal hidden and shown, all at once and class by class, and equal to the tab\'s line', () => {
     const card = (served) => new Map((served.institutions || []).map((i, k) => [`${i.id ?? i.name}#${k}`, [i.desc, institutionDescription(i, served, { audience: 'reader' })]]));
@@ -157,6 +165,8 @@ describe('S-A site 1 on the SHARED page: no re-answer reads what a veil can hide
     expect(hidden.institutions.some((i) => i.name === tavern.name)).toBe(false);
     const lineOf = (served, name) => institutionDescription(served.institutions.find((i) => i.name === name), served, { audience: 'reader' });
     for (const inst of hidden.institutions) expect(lineOf(hidden, inst.name), inst.name).toBe(lineOf(shown, inst.name));
-    expect(lineOf(hidden, 'Maltster')).toBe(shown.institutions.find((i) => i.name === 'Maltster').desc.trim());
+    // S-E-2: the reader's maltster line is the FLOOR's answer (the re-classed tavern is hideable, so the floor never holds it), the same whatever the DM shows
+    expect(lineOf(hidden, 'Maltster')).toBe(institutionDescShown(shown.institutions.find((i) => i.name === 'Maltster'), shown, { audience: 'reader' }));
+    expect(typeof lineOf(hidden, 'Maltster') === 'string' && lineOf(hidden, 'Maltster').length > 0).toBe(true);
   });
 });

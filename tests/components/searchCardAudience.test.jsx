@@ -3,8 +3,8 @@
  * searchCardAudience.test.jsx — SURVEY S-A-4 (1), the chair's ruling on the independent reader's finding: the dossier
  * search's house card on a SHARED page re-answered a description by the OWNER's rule (roster sets included) while the
  * Institutions tab beside it printed the stored line, and that was a TELL of a hidden house.
- *   V:dp-metropolis-105, a fresh shared page: the tab prints the customs house's "...along the main roads...";
- *   the search card must print the same line, not "...through the port or the main roads...".
+ *   V:dp-metropolis-105, a fresh shared page: the search card must print the line the tab prints (S-E-2: the reader's
+ *   line is re-answered on the floor, where the docks stand, so both read "...through the port or the main roads...").
  *   C:dp-village-0, its only tavern (the ale house) re-classed Criminal (hidden whole by the default veil): the search card for the
  *   maltster must print one line, hidden or shown.
  * Rendered as the page renders the search (DossierSearchResults, publicDossier, playerView).
@@ -44,14 +44,13 @@ describe('S-A-4 (1): the search card on a reader\'s page prints the tab\'s line'
   /** @type {any} */ let metro; /** @type {any} */ let village;
   beforeAll(async () => { await loadGenerationLawPayloads(); metro = born('V', 'dp-metropolis-105'); village = born('C', 'dp-village-0'); }, 120000);
 
-  it('V:dp-metropolis-105, a fresh shared page: the customs house card prints the stored line the tab prints', () => {
+  it('V:dp-metropolis-105, a fresh shared page: the customs house card prints the line the tab prints', () => {
     const served = partyLink(metro);
     const house = served.institutions.find((i) => i.name === 'Customs house');
     const tab = institutionDescription(house, served, { audience: 'reader' });
-    expect(tab).toBe(house.desc.trim()); // the tab: as stored (a docks set)
+    expect(tab).toMatch(/through the port or the main roads/); // S-E-2: the floor holds the docks
     const text = searchText(served, 'Customs house');
     expect(text).toContain(tab);
-    expect(text).not.toContain('through the port or the main roads'); // anchored: the line above proves the card printed the stored line
   });
 
   it('C:dp-village-0 planted: its only tavern re-classed Criminal; the maltster\'s card is the same line hidden or shown', () => {
@@ -66,7 +65,9 @@ describe('S-A-4 (1): the search card on a reader\'s page prints the tab\'s line'
     expect(maltster, 'the village holds a maltster').toBeTruthy();
     const a = searchText(hidden, 'Maltster');
     const b = searchText(shown, 'Maltster');
-    expect(a).toContain(maltster.desc.trim());
-    expect(b).toContain(maltster.desc.trim());
+    // S-E-2: the reader's line is the floor's answer (the re-classed tavern is hideable: never in the floor), one line hidden or shown
+    const line = institutionDescription(maltster, shown, { audience: 'reader' });
+    expect(a).toContain(line);
+    expect(b).toContain(line);
   });
 });

@@ -30,6 +30,7 @@ import { lineText } from '../facts/drawDeclared.js';
 import { walkUserEdits } from '../userEdits.js';
 import { speakTierNoun } from './stateProse/stateProseKernel.js';
 import { tierNounFor } from './stateProse/weaveBlock.js';
+import { traditionFloorOf } from '../traditions/traditionFloor.js';
 
 /** The fact dimensions no veil address reaches: a shared page may re-answer a set that reads only these. */
 export const SHARE_SAFE_DIMENSIONS = Object.freeze(['terrain', 'crisis']);
@@ -59,10 +60,12 @@ export function institutionDescShown(inst, settlement, options = {}) {
   if (typed !== null) return typed; // S-A-3, S-A-5: a DM's words are never re-answered, on the house or on any copy of it
   if (!own || !audience || !settlement || typeof settlement !== 'object') return own; // S-A-4: no audience, as stored
   const noun = tierNounFor(/** @type {never} */ (settlement.tier)) ?? '';
-  const set = indexOf(audience === 'reader' ? SHARE_SAFE_SIBLINGS : DESC_VARIANT_SIBLINGS, noun).get(own);
+  const set = indexOf(DESC_VARIANT_SIBLINGS, noun).get(own);
   if (!set) return own;
+  // S-E-2 (the chair's ruling of 19:55 UTC): a READER's description is re-answered on the FLOOR (`traditionFloorOf`: the
+  // record less every hideable house, each less its function eye), which no veil state moves; the owner's on the record
   const shown = lineOnFinal(own, { siblings: { [own]: set }, keep: true, speak: (t) => speakTierNoun(t, noun) },
-    () => factsOf(/** @type {never} */ (settlement)));
+    () => factsOf(/** @type {never} */ (audience === 'reader' ? traditionFloorOf(settlement) : settlement)));
   return typeof shown === 'string' ? shown.trim() : own;
 }
 
