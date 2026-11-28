@@ -496,3 +496,24 @@ security file on the line and on the join: no case red on the line and green on 
   stand again under the line's own names; the helper's body is the loop's, every expect word for word.
 - K3-2 (1) BUILT ON 124b (a97e256a7, RENAME-BUILD 23:37): red on dd57dfc54 and on the mutant; ONE DEVIATION TAKEN: case (i) is
   "Headman's Authority" (elder, no body; no birth of 200 is "Elder Consensus") renamed The Ashen Compact.
+
+**23:45 UTC on 2026-11-28: K3-4 WITHDRAWN ON THE BUILDER's STOP (RENAME-BUILD, queued 23:42 UTC, CONFIRMED by its execution on the five V towns); K8.**
+- THE ELEVENTH CHAIR's K3-4 STOOD ON A VIEW's READING ("the seat table's FORM moves an NPC title") AND THE EXECUTION REFUTES IT: the
+  title holds ("the household elder"), `formKindOf` holds; what moves is the HONORIFIC PICK, keyed by `people/cardDoor.js ::
+  cardHonorificOf` on `${card id}::${inst.name}`, where a power-seat card's `inst.name` is the power's NAME ("Elder Labeo Aquila"
+  becomes "Head of the Household Labeo Aquila" on all five). No stored verdict holds a pick. NOTHING IS BUILT FOR K3-4.
+- **K8, ONE UNIT FOR ONE CLASS, "A POWER's PICK KEY THAT A RENAME KEEPS": MEASURE AND PROPOSE ONLY (after K3-3), THEN A RULING READER.** The
+  class: A15 (the conflict hook's pick, 2 V towns); the honorific (5 V towns); the voices' power card (639 of 900 C towns move when
+  the ruling power is renamed; V-8 (5)). The measure: every view-time pick whose key holds a power's name, with the pages a rename
+  moves by each on 300 + 300 after K3; the candidate keys (the power's place in the roster; a key stored at the rename beside
+  `kind`, minding K3-2 A1: the old name never travels, and a hash of a catalogue name can be found by trying the catalogue; an id
+  from birth: births move, the owner's; the builder's own), each with what it moves once, what a rename, a coup, a deleted or
+  re-ordered power does to it after, and what travels in a served record. It is point 124's own claim for a power: built before the
+  release. The two prerelease rows of A15 and of the voices' card point here.
+- K3-2 (3), THE REAL BUILDS (4dd206d63, `K3-SIZES.md`): K3 alone: first paint +1,316 / +535 / +526; the leaf in engine-core, a
+  first-paint modulepreload (+1,302 / +502 / +430); the generation worker +1,193 / +341 / +408 (no longer byte-identical; births
+  0); 124b against the join's final tip: first paint +2,311 / +881 / +606. FOR THE OWNER's SIZE SIGNING.
+- READER 124 (23:43, executed; filed `twelfth/received/READER-124-NOTES-2343.txt`): on the 1,800 every rename hash of the join equals
+  864b6e493's; the five doors in check mode exit 0 on the join and the line; **THE LINE's CURES AND POINT 124's KEYS DO NOT FIGHT: the
+  line's nine test files 189 of 189 on the join, and with the line's cures taken out all sixteen red-first cases red again (16 of
+  16): every cure's proof still bites under the id key.**

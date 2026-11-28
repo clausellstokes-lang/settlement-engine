@@ -1,0 +1,30 @@
+RECEIVED BY THE CHAIR from READER 124, second seat (session_01ACmDYYkyxAhk4sC2A4TgoG), queued 23:44 UTC on 2026-11-28. Filed as
+received; the body is the reader's text, whole, but for its first line.
+
+1. C's HASHES WITH THE CLOCK HELD OUT (the re-run): the join 1fd9cf0de against 864b6e493: born record 0, R 0, R-back 0, A 0, B 0, P 0,
+F 0 differ of 900. With V (23:28's note): ON THE 1,800 EVERY HASH IS THE SAME: K2-4, K2-5 and K2-6 moved no byte of any rename (no
+edit, both homes edited and reverted, the AI copy, the person's, the power's).
+
+2. THE REGISTERS' DOORS IN CHECK MODE, join 1fd9cf0de | line 14f4acfd7, each run by me:
+- `node scripts/wiring-census.mjs --check`: exit 0 | 0 ("verified 861 pools / 3183 variants / 169 relation rows against 7 stamped
+  files").
+- `node scripts/check-writer-reach.mjs`: 0 | 0, both "judged 12726 · LIT 705 · LIT-NAME 10615 · DARK 1406 (reviewable 396) ·
+  pending-surface debt: none".
+- `node scripts/check-observed-shape-readers.mjs`: 0 | 0 (2,206 findings, the frozen inventory).
+- `node scripts/generate-dossier-state-prose.mjs --check`: 0 on the join (69 state blocks / 3,183 variants).
+- `node scripts/stable-pick-ids-door.mjs`: 0 | 0 ("the baseline matches the tree (160 scopes, 819 ids)": K1 moves no stable pick id).
+
+3. DO THE LINE's CURES AND POINT 124's KEYS FIGHT: NO, BY EXECUTION. The line's nine changed test files (JSON reporter): on the join
+189 of 189. On the join's tests over point 124's source WITHOUT the line's cures (my tree: 1fd9cf0de with `git checkout 864b6e493 --
+src`): 173 passed / 16 FAILED, and the sixteen are the line's red-first cases by name: helperCarriesNoDesk x2;
+dossierPhoneFloorAllViews' two baselines; historyTab x3 (V dp-city-21; "gold/silver ore" as "gold or silver ore"; the DM-typed
+scarcity sentence); tailDefeconCatalogueCommodities V dp-hamlet-102; economyStateProseDesk x2 (V dp-town-16, V dp-thorp-18);
+viabilityTruePage x6 (C dp-thorp-42; C dp-thorp-105; the four place-debt towns dp-thorp-0, dp-thorp-29, dp-metropolis-138,
+dp-town-83; 122-B-4's dp-thorp-8 twice and dp-town-48). EVERY CURE's PROOF STILL BITES UNDER THE ID KEY (16 of 16), and K2-7's
+dp-thorp-13 is green with and without the cure, as an edge case must be. By reading: the line's source adds no pick, hash, seed or
+key (8 files); the merge is the clean auto-merge (re-made, same tree). The pages (the join with every key off against the line, C
+and V) follow the final tip's batch.
+
+RUNNING ON 37cb31dfb NOW: the 55 touched files; then the cure probe on the 1,800 against 1fd9cf0de's hashes, a fresh dist with
+tests/build whole, M4 / M5 / the clean security files, the lighting walker with one case deleted, the observed-shape door, the veil
+probe, 120 C pages against 1fd9cf0de's, the renames on 200 V towns, tests/lint whole (about an hour in all).
