@@ -154,9 +154,23 @@ Then the chair runs the landing procedure, §2, with label LAND124 and branch `l
 - **Branch:** `lane/survey-table-wip-2026-11-28` at **436129b01**.
 - **Pause state:** `survey/table/PAUSE-STATE.md`.
 - **Accepted:** S-D, at "TIP? 436129b01" (20:01 UTC). S-E-6 is held in it.
-- **Owes:**
-  - S-E-3's measure: the reader's property "every printed side true on the final record", over all 1,800 pages. It is measured first, then the cure is ruled.
-  - Then it holds for the join.
+- **Paused at cc39b20c6** (20:35). Nothing in code is uncommitted.
+- **S-E-3's MEASURE IS DONE, NOT YET RULED.** The files are `survey/table/S-E-3-MEASURE.md` and `S-E-3-REFUSED.tsv`, with the instrument kept as `tools/se3*.txt`.
+  - The property measured: every printed side is true on the final record.
+  - Over 1,800 pages (3,455,938 printed notes), **55 notes are refused on the final record, on 50 pages (C 3, V 47)**. Every one was drawn at birth.
+  - `SAFETY_LINE_SIBLINGS` is 0: S-D U1 cured the reader's 13.
+- **What the 55 are:**
+  - **42 are house descriptions:** 16 Customs house, `no institution: docks` (S-E-2's 16 V towns), and 26 Charcoal burner, `no terrain: forest`. The record lost the docks or the forest after the description was drawn, and the owner's page still prints the birth's description. These belong to FINAL's S-A-1 and S-E-2.
+  - **3 are the guild hook and history line:** the census's own `guild` row.
+  - **8 are the stress line** (`institution: temple`), on 4 pages.
+  - **2 are NPC loyalty hooks.**
+- **THE NEW CHAIR RULES THE CURE.** The two forms named:
+  - a census row at its measure that may only fall (it would bank 55 on 50 pages);
+  - the lines' own cure.
+- **Then it holds for the survey's join with FINAL** (§3.2, below). At the join, `node scripts/page-clash-census.mjs --write` runs on a clean tree, about 35 minutes.
+  - The chair expects, on the reader's view: presence 0, guild 1, prosperity 29, and the fixed sample's C:dp-hamlet-26 `[]`.
+  - TABLE's own tip reads prosperity 0, guild 3, presence 1.
+- **Its "must not" list is in its PAUSE-STATE.** It includes: the projection pins (3,182; RED-AT-LINE rows 64 and 65) and proseComposed A0b's ceiling (row 51) are the OWNER's; never commit `scripts/census/zz-*.census.jsx`.
 
 **SURVEY-FINAL**
 
@@ -365,7 +379,7 @@ These rows are filled in as each seat confirms. "AT 20:27" is the branch tip on 
 | RENAME-BUILD (the join) | session_01FE9mExGyajCPjWwDu5tx2Y | `lane/stack-124-cure2-2026-11-28` | 0b7ddf8c0 | pending |
 | RENAME-BUILD (124b) | the same | `lane/stack-124-rename-wip-2026-11-28` | 43fb7823e | pending |
 | READER 124 | session_01FE9mEv71FELnr3ApKb7im6 | `lane/reader-124-2026-11-28` | 70288ff76 | pending |
-| SURVEY-TABLE | session_01FE9mEwGNazLwRoRVsDL9n7 | `lane/survey-table-wip-2026-11-28` | 436129b01 | pending |
+| SURVEY-TABLE | session_01FE9mEwGNazLwRoRVsDL9n7 | `lane/survey-table-wip-2026-11-28` | 436129b01 | **cc39b20c6** (20:35): S-E-3 measured (55 notes on 50 pages), unruled; pause state `survey/table/PAUSE-STATE.md` |
 | SURVEY-FINAL | session_01FE9mEwXWuVSLqCkiwCFHPU | `lane/survey-final-wip-2026-11-28` | 5b2cb3e9c | pending |
 | READER SURVEY-1B | session_01FE9mEv9fVLCMjBpwSkgqKt | `lane/reader-survey-1b-2026-11-28` | c441ef320 | **08bc6f312** (20:28): S-D delta stopped mid-read; pause state `survey/reader1/PAUSE-STATE.md`; pushed with the hook |
 | VOICES-ENGINE | session_01FE9mEupU53vbaDrXb8eaSE | `lane/survey-voices-wip-2026-11-28` | 2cd405c57 | **0c07ec484** (20:28): tree clean at 2cd405c57; the C/V measure stopped 20:25, its command recorded; pause state `survey/voices-engine/PAUSE-STATE.md` |
