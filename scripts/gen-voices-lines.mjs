@@ -34,6 +34,17 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const SAID_OUT_REL = 'src/data/voices/saidLines.js';
 export const LIAR_OUT_REL = 'src/data/voices/liarLines.js';
+/**
+ * THE VOICES' FILES, NAMED ONCE (the eleventh chair's V-4 (G)): the modules under `src/data/voices/` that hold said and liar
+ * lines. The three guards read this one list: the presumption-classes walker's speaker exemption (a said or liar line's
+ * version text in these files alone, never the whole prefix), the importer guard (these files, imported by the voices plan
+ * alone) and the slot test (every string they hold prints only inside the slot). A new file under the root reds all three
+ * until it is named here.
+ */
+export const VOICES_ROOT_REL = 'src/data/voices/';
+export const VOICES_FILES = Object.freeze([SAID_OUT_REL, LIAR_OUT_REL]);
+/** The files of a listing under the root that the list does not name. @param {Iterable<string>} rels @returns {string[]} */
+export const unnamedVoicesFiles = (rels) => [...rels].filter((f) => f.startsWith(VOICES_ROOT_REL) && !VOICES_FILES.includes(f));
 
 /** The four tempers in the TSVs' column order, by the stored disposition each is keyed on. */
 export const TEMPERS = Object.freeze(['welcoming', 'transactional', 'cautious', 'dismissive']);

@@ -33,6 +33,7 @@ import { pathToFileURL } from 'node:url';
 import { literalHash } from './presumedThings.shared.mjs';
 import { negates, sentencesOf } from '../../src/domain/facts/registeredWords.js';
 import { CARD_WORDS } from '../../src/domain/voices/cardWords.js';
+import { TEMPERS, VOICES_FILES, VOICES_ROOT_REL } from '../../scripts/gen-voices-lines.mjs';
 import { parseAtom, STATE_MARK_DIMENSIONS, TIER_WORDS, POPULATION_WORDS, CRISIS_FAMILY_KINDS, FACT_DIMENSIONS } from '../../src/domain/facts/factVocabulary.js';
 
 export const REGISTER_REL = 'tests/lint/presumptionClasses.register.json';
@@ -215,8 +216,12 @@ export function negatedFor(cls, text) {
 //     or crisis word;
 //   • a version marked `ineligible` (a word answered nowhere) is never spoken (the leaf's `chooseLine` skips it), so it
 //     is no hit; it is listed in the seat's report instead.
-export const VOICE_ROOT = 'src/data/voices/';
-export const inVoices = (rel) => rel.startsWith(VOICE_ROOT);
+//   • V-4 (G): the scope is the NAMED files (`scripts/gen-voices-lines.mjs :: VOICES_FILES`, the one list the importer
+//     guard and the slot test read too), never the whole prefix: a new file under the root is a surveyor's file until it
+//     is named; and a SPOKEN text is a said or liar line's VERSION text (the `text` of a temper's object) alone.
+export const VOICE_ROOT = VOICES_ROOT_REL;
+export const inVoices = (rel) => VOICES_FILES.includes(rel);
+const TEMPER_KEY = new RegExp(`\\b(${TEMPERS.join('|')})\\s*:\\s*$`);
 export const SPEAKER_CLASSES = Object.freeze(new Set(['plenty', 'ease', 'threat', 'work']));
 /**
  * The source of an object `[a, b)` at its OWN level: every nested object blanked (read on the masked source, so a brace
@@ -357,7 +362,7 @@ export function scanSource(rel, src, chan = new Map()) {
     const tierKey = TIER_KEY.test(sub) || /\b(tier|TIER|population|isSmall|smallPlace|SMALL)\b/.test(src.slice(Math.max(0, l.start - 300), l.start));
     const tk = tierKeyOf(src, l.start); if (tk) atoms.push(`tier: = ${tk}`);
     const cardWords = voice ? wordsOfKey(objText, 'card') : [];
-    const said = voice ? { spoken: /\btext\s*:\s*$/.test(src.slice(Math.max(0, l.start - 16), l.start)), cardBound: cardWords.length > 0 && cardWords.every((w) => Object.hasOwn(CARD_WORDS, w)), ineligible: wordsOfKey(objText, 'ineligible').length > 0 } : {};
+    const said = voice ? { spoken: !!ob && /\btext\s*:\s*$/.test(src.slice(Math.max(0, l.start - 16), l.start)) && TEMPER_KEY.test(src.slice(Math.max(0, ob[0] - 40), ob[0])), cardBound: cardWords.length > 0 && cardWords.every((w) => Object.hasOwn(CARD_WORDS, w)), ineligible: wordsOfKey(objText, 'ineligible').length > 0 } : {};
     rows.push({ file: rel, pool: sub ? `${pool}.${sub}` : pool, line: src.slice(0, l.start).split('\n').length, text: t, decl: { atoms, twin, colour, keyGate, tierKey, ...said } });
   }
   return rows;

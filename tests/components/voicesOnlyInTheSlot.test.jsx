@@ -17,14 +17,32 @@ import TraditionsTab from '../../src/components/new/tabs/TraditionsTab.jsx';
 import CrisisTab from '../../src/components/new/tabs/CrisisTab.jsx';
 import NPCsTab from '../../src/components/new/tabs/NPCsTab.jsx';
 import PowerTab from '../../src/components/new/tabs/PowerTab.jsx';
-import { SAID_LINES } from '../../src/data/voices/saidLines.js';
-import { LIAR_LINES } from '../../src/data/voices/liarLines.js';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { VOICES_FILES, VOICES_ROOT_REL, unnamedVoicesFiles } from '../../scripts/gen-voices-lines.mjs';
 
 afterEach(cleanup);
 
+/**
+ * EVERY STRING A VALUE HOLDS, at any depth (V-4 (G): the slot test reads every string the named files hold, not one export's
+ * versions). @param {unknown} v @param {string[]} [out] @returns {string[]}
+ */
+function stringsOf(v, out = []) {
+  if (typeof v === 'string') out.push(v);
+  else if (Array.isArray(v)) for (const x of v) stringsOf(x, out);
+  else if (v && typeof v === 'object') for (const x of Object.values(v)) stringsOf(x, out);
+  return out;
+}
+/** Of four words or more and no slot (a shorter remark could be anyone's words). @param {string[]} xs */
+const printable = (xs) => [...new Set(xs)].filter((t) => !/[{}]/.test(t) && t.trim().split(/\s+/).length >= 4);
+
 /** @type {Map<string, Record<string, any>>} */ const towns = new Map();
 /** @type {Awaited<ReturnType<typeof loadVoices>>} */ let voices;
+/** @type {string[]} */ let VERSION_TEXTS = [];
 beforeAll(async () => {
+  const held = [];
+  for (const f of VOICES_FILES) held.push(...stringsOf(await import(/* @vite-ignore */ join(process.cwd(), f))));
+  VERSION_TEXTS = printable(held);
   const pipe = await import('../../src/generators/generateSettlementPipeline.js');
   const dens = await import('../../src/domain/density/densityCreateBoundary.js');
   await dens.loadGenerationLawPayloads();
@@ -42,10 +60,19 @@ const TABS = /** @type {const} */ ([
   ['history', (/** @type {any} */ s) => <HistoryTab settlement={s} />],
   ['crisis', (/** @type {any} */ s) => <CrisisTab settlement={s} />],
 ]);
-/** Every version's words with no slot, of four words or more (a shorter remark could be anyone's words). */
-const VERSION_TEXTS = [...Object.values(SAID_LINES).flat(), ...Object.values(LIAR_LINES).flat()]
-  .flatMap((l) => Object.values(l.versions).map((v) => v.text))
-  .filter((t) => !/[{}]/.test(t) && t.split(/\s+/).length >= 4);
+
+describe('V-4 (G): the slot test reads the named files, every string they hold', () => {
+  it('every file under src/data/voices/ is named, and a new one reds until it is', () => {
+    const listing = readdirSync(join(process.cwd(), VOICES_ROOT_REL)).map((f) => `${VOICES_ROOT_REL}${f}`);
+    expect(unnamedVoicesFiles(listing)).toEqual([]);
+    expect(unnamedVoicesFiles([...listing, 'src/data/voices/moreLines.js'])).toEqual(['src/data/voices/moreLines.js']);
+  });
+  it('the reader reaches every string at any depth: a version\'s text, a liar\'s note, a string of any other export', () => {
+    expect(printable(stringsOf({ A: { p: [{ versions: { welcoming: { text: 'One two three four.' } }, inTruth: 'the note the DM reads' }] }, B: ['a string of another export'] })).sort())
+      .toEqual(['One two three four.', 'a string of another export', 'the note the DM reads']);
+    expect(VERSION_TEXTS.length, 'the named files\' strings were read').toBeGreaterThan(1000);
+  });
+});
 
 describe('a said line prints only inside the slot, signed', () => {
   it('on every tab of the two towns', async () => {

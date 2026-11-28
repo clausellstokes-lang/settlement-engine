@@ -31,7 +31,7 @@
  *     rows than its ceiling, or the ceiling rises over the count banked at the base.
  * Every arm is EXECUTED against planted source in memory.
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, test } from 'vitest';
@@ -40,6 +40,7 @@ import {
   BOUND_CLASSES, SPEAKER_CLASSES, VOICE_ROOT, CLASS_DIMS, CLASS_FAMILIES, CLASS_IDS, NAMED_ATOMS, NOT_PAGE, RECORD_FACT_POOLS, REGISTER_REL, ROOTS, STOCK_STATUSES,
   bankedKeys, classesOf, gateAtomsOfPoolKey, hitsOf, knownDimension, notPage, rowKey, scanAnnex, scanSource, scanTree,
 } from './presumptionClasses.shared.mjs';
+import { VOICES_FILES, unnamedVoicesFiles } from '../../scripts/gen-voices-lines.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 /** the debt banked at the base (afa46d644): the ceiling may only fall from here */
@@ -132,10 +133,12 @@ describe('the five arms, planted', () => {
       'src/generators/structuralValidator.js :: FUNDED_EMBATTLED :: office',
       'src/domain/summary/settlementQuickGuide.js :: scopeAtSize :: size',
     ]);
-    // THE VOICE SCOPE (the chair's ruling G1-3, 2026-11-28): by rule, beside NOT_PAGE; it banks no row
+    // THE VOICE SCOPE (the chair's ruling G1-3, 2026-11-28): by rule, beside NOT_PAGE; it banks no row. Since V-4 (G) it
+    // covers the NAMED files alone (`scripts/gen-voices-lines.mjs :: VOICES_FILES`), never the whole prefix
     expect(VOICE_ROOT).toBe('src/data/voices/');
     expect([...SPEAKER_CLASSES].sort()).toEqual(['ease', 'plenty', 'threat', 'work']);
-    const V = 'src/data/voices/plantedLines.js';
+    expect([...VOICES_FILES]).toEqual(['src/data/voices/saidLines.js', 'src/data/voices/liarLines.js']);
+    const V = 'src/data/voices/saidLines.js';
     const said = (/** @type {string} */ version, line = '') => planted(V, `export const SAID_LINES = {\n  'tension.graft': [\n    { id: 'SAID.tension.graft.9',${line} versions: {\n      welcoming: ${version},\n    } },\n  ],\n};\n`);
     const p = 'There is plenty on every table this week.';
     expect(said(`{ text: '${p}' }`)).toEqual([]); // a speaker's word passes in a voices file …
@@ -153,6 +156,17 @@ describe('the five arms, planted', () => {
     expect(said(`{ text: 'Nothing to see.' }`, ` inTruth: 'there is plenty hidden in the cellar',`)).toEqual(['plenty:none :: there is plenty hidden in the cellar']);
     expect(said(`{ text: 'Nothing to see.', needs: ['route open'] }`, ` inTruth: 'smuggled goods come in at night',`)).toEqual(['outside:none :: smuggled goods come in at night']);
     expect(said(`{ text: 'Nothing to see.' }`, ` inTruth: 'smuggled goods come in at night', needs: ['house: smuggling'],`)).toEqual([]);
+    // V-4 (G), THE READER'S PLANT: a NEW file under the prefix, not named, is a surveyor's file: a speaker's word reds there
+    const U = 'src/data/voices/plantedLines.js';
+    const unnamed = planted(U, `export const SAID_LINES = {\n  'tension.graft': [\n    { id: 'SAID.tension.graft.9', versions: {\n      welcoming: { text: '${p}' },\n    } },\n  ],\n};\n`);
+    expect(unnamed).toEqual([`plenty:none :: ${p}`]);
+    // … and in a named file the exemption is a said or liar line's VERSION text alone: a `text` under no temper is no voice
+    expect(planted(V, `export const NOTES = [\n  { text: '${p}' },\n];\n`)).toEqual([`plenty:none :: ${p}`]);
+  });
+  test('V-4 (G): every file under src/data/voices/ is named, and the walker reads the named files', () => {
+    const listing = readdirSync(join(ROOT, VOICE_ROOT)).map((f) => `${VOICE_ROOT}${f}`);
+    expect(unnamedVoicesFiles(listing), 'a file under src/data/voices/ that VOICES_FILES does not name').toEqual([]);
+    expect(unnamedVoicesFiles([...listing, 'src/data/voices/plantedLines.js']), 'the plant: a new file reds until named').toEqual(['src/data/voices/plantedLines.js']);
   });
   test('a key names its band or its gate: the verified tier key, and the annex pool keyed by its gate', () => {
     expect(planted(F, `const LAYOUT_BY_TIER = {\n  city: {\n    hills: 'Hill town: the old quarter below the heights',\n  },\n  hamlet: {\n    hills: 'A hamlet: the old quarter below the heights',\n  },\n};\n`))
