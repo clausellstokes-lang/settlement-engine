@@ -129,3 +129,18 @@ describe('the quotes handed to the worker (G1-5: the PDF worker carries no lines
     for (const [, el] of CHAPTERS) for (const node of find(el(s, vm, null), (n) => n.type === CardVoicePdf)) expect(printedQuoteOf(node.props.quotes, node.props.kind, node.props.id)).toBeNull();
   });
 });
+
+describe('one plan on every surface: the PDF plans with the screen\'s custom traditions (V-4 (F))', () => {
+  const CUSTOM = [{ id: 'lantern-night', name: 'Lantern Night', motifElement: 'harvest', motifAct: 'feast' }];
+  /** The screen's quotes, as the map holds them. @param {any} plan */
+  const asMap = (plan) => Object.fromEntries([...plan.quotes.values()].filter((q) => !q.liar).map((q) => [`${q.kind}:${q.id}`, { text: q.text, name: q.speaker.name, role: q.speaker.role }]));
+  it('the map handed to the worker is the screen plan WITH the DM\'s custom traditions (dp-city-59, whose plan they move; dp-hamlet-74, dp-thorp-48)', () => {
+    const town = towns.get('dp-city-59');
+    expect(asMap(voicePlanOf(structuredClone(town), { audience: 'owner', customTraditions: CUSTOM })), 'the custom tradition moves dp-city-59').not.toEqual(asMap(voicePlanOf(town, { audience: 'owner' })));
+    for (const [seed, settType] of [['dp-city-59', 'city'], ['dp-hamlet-74', 'hamlet'], ['dp-thorp-48', 'thorp']]) {
+      const s = generateSettlementPipeline(birthConfig({ settType }), null, { seed, customContent: {} });
+      expect(printedQuotesOf(s, { customTraditions: CUSTOM }), seed).toEqual(asMap(voicePlanOf(structuredClone(s), { audience: 'owner', customTraditions: CUSTOM })));
+    }
+  }, 120_000);
+});
+

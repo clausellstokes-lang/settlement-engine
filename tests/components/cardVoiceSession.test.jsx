@@ -10,11 +10,11 @@ import React from 'react';
 
 vi.mock('../../src/store/index.js', () => {
   const data = { auth: { tier: 'anon' }, isElevated: () => false, setPurchaseModalOpen: () => {}, setActivePricingMoment: () => {},
-    phase: 'draft', systemState: null, eventLog: [], campaigns: [], savedSettlements: [] };
+    phase: 'draft', systemState: null, eventLog: [], campaigns: [], savedSettlements: [], customContent: { traditions: [] } };
   function useStore(selector) { return selector(data); }
   useStore.getState = () => data;
   useStore.subscribe = () => () => {};
-  return { useStore, default: useStore };
+  return { useStore, default: useStore, __data: data };
 });
 
 import SessionMode from '../../src/components/session/SessionMode.jsx';
@@ -54,3 +54,23 @@ describe('the session view\'s person cards', () => {
     expect(shown, 'some person the session view shows speaks (the test has teeth)').toBeGreaterThan(0);
   }, 120_000);
 });
+
+describe('one plan on every surface: the session plans with the screen\'s custom traditions (V-4 (F))', () => {
+  it('dp-city-59 with one custom tradition: every person card shows the screen plan\'s quote', async () => {
+    const store = /** @type {any} */ (await import('../../src/store/index.js')).__data;
+    const CUSTOM = [{ id: 'lantern-night', name: 'Lantern Night', motifElement: 'harvest', motifAct: 'feast' }];
+    store.customContent = { traditions: CUSTOM };
+    try {
+      const s = towns.get('dp-city-59');
+      const plan = voices.voicePlanOf(structuredClone(s), { audience: 'owner', customTraditions: CUSTOM });
+      const { container, unmount } = render(<SessionMode settlement={s} onClose={() => {}} />);
+      const section = /** @type {HTMLElement} */ (container.querySelector('#sf-session-npcs'));
+      const names = [...section.querySelectorAll('span')].map((n) => n.textContent);
+      const want = s.npcs.filter((n) => names.includes(n.name)).map((n) => voices.quoteFor(plan, 'person', n.id)).filter((q) => q && !q.liar);
+      await waitFor(() => expect(section.querySelectorAll('[data-testid="card-voice"]').length).toBe(want.length));
+      expect([...section.querySelectorAll('[data-testid="card-voice"]')].map((n) => n.getAttribute('data-voice-line')).sort()).toEqual(want.map((q) => q.lineId).sort());
+      unmount();
+    } finally { store.customContent = { traditions: [] }; }
+  }, 120_000);
+});
+

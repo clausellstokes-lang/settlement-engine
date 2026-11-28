@@ -282,6 +282,9 @@ export async function generateSettlementPDF(settlement, options = {}) {
     // Both default to null ⇒ wall clock, exactly as before.
     now = null,
     creationDate = null,
+    // ONE PLAN ON EVERY SURFACE (S-G1 V-4 (F)): the custom traditions the screen's voice plan reads (the store's
+    // `customContent.traditions`), so the printed card's quote is the screen's. Null ⇒ the born traditions alone.
+    customTraditions = null,
   } = options;
 
   const startedAt = Date.now();
@@ -298,7 +301,7 @@ export async function generateSettlementPDF(settlement, options = {}) {
   // never a liar's line. A plan that throws prints no quote; the export itself never fails for it.
   let voiceQuotes;
   try {
-    voiceQuotes = printedQuotesOf(normalizedSettlement);
+    voiceQuotes = printedQuotesOf(normalizedSettlement, { customTraditions });
   } catch {
     voiceQuotes = null;
   }

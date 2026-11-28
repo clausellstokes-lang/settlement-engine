@@ -200,14 +200,15 @@ export function quoteFor(plan, kind, id) {
  * THE QUOTES A PRINTED DOCUMENT CARRIES (the chair's ruling G1-5: the PDF worker carries no lines). Built on the CALLER's
  * thread (`utils/generateSettlementPDF.js`) from the owner's plan, and handed to the render worker as plain data, one
  * entry a card, `<kind>:<id>` → its text and signature. A liar's line is never in it, and so neither is an `inTruth`:
- * print cannot keep the DM's mark from the table (ruling 11).
- * @param {Record<string, any> | null | undefined} settlement
+ * print cannot keep the DM's mark from the table (ruling 11). ONE PLAN ON EVERY SURFACE (V-4 (F)): the caller hands it the
+ * same custom traditions the screen's plan reads (the store's `customContent.traditions`), so a card prints what it shows.
+ * @param {Record<string, any> | null | undefined} settlement @param {{ customTraditions?: unknown }} [options]
  * @returns {Record<string, { text: string, name: string, role: string }>}
  */
-export function printedQuotesOf(settlement) {
+export function printedQuotesOf(settlement, options = {}) {
   /** @type {Record<string, { text: string, name: string, role: string }>} */ const out = {};
   if (!settlement || typeof settlement !== 'object') return out;
-  for (const q of voicePlanOf(settlement, { audience: OWNER_AUDIENCE }).quotes.values()) {
+  for (const q of voicePlanOf(settlement, { audience: OWNER_AUDIENCE, customTraditions: options.customTraditions }).quotes.values()) {
     if (!q.liar) out[`${q.kind}:${q.id}`] = { text: q.text, name: q.speaker.name, role: q.speaker.role };
   }
   return out;

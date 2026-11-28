@@ -190,7 +190,9 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
   const mobile = useIsMobile();
   // THE VOICES (S-G1): the session view is the DM's own (it prints secrets), so its person cards hear the owner's plan;
   // the liar's line is not shown here (the screen may face the table: `dm={false}`)
-  const sessionVoices = useMemo(() => ({ audience: 'owner', settlement }), [settlement]);
+  // ONE PLAN ON EVERY SURFACE (V-4 (F)): the same custom traditions the dossier's plan reads
+  const sessionCustomTraditions = useStore(s => s.customContent?.traditions);
+  const sessionVoices = useMemo(() => ({ audience: 'owner', settlement, customTraditions: sessionCustomTraditions }), [settlement, sessionCustomTraditions]);
 
   const phase = useStore(s => s.phase);
   const systemState = useStore(s => s.systemState);

@@ -69,6 +69,7 @@ export default function ExportDraftButton() {
         systemState: s.systemState,
         eventLog: s.eventLog,
         phase: s.phase,
+        customTraditions: s.customContent?.traditions ?? null,
         // Unsaved draft: no owning campaign, so no live worldState / faith chapter.
         campaign: null,
         faithUnlocked: false,
