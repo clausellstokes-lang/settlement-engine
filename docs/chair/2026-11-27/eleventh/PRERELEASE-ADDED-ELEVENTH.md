@@ -135,3 +135,8 @@
   mark: the tab reads the raw roster and its status tag knows only Impaired / Reduced / Vulnerable. The voices no longer quote it
   (0beebcb4a). OWED: a measure by render on a played world (a house the world pulse has ruined: what every tab, the PDF and a shared
   page show of it), then the chair rules; a unit of the prerelease list, not the voices'.
+- (23:00 UTC on 2026-11-28, the twelfth chair, from SURVEY-FINAL's measure for S-D-Y1-e, CONFIRMED by its execution on V dp-city-8 and
+  dp-city-104; FOR THE SHARE LANE, VEIL-56, AND THE OWNER) A HOUSE's and a TENSION's edit ledger (`_userEdits`) travels WHOLE in the
+  served record: `value`, `originalValue` and `editedAt`. The generated words a DM replaced can be read by a reader of a shared
+  page's payload. On the line today; older than the survey. OWED: the projection carries at most the fact of the edit (as S-D-Y1-e's
+  stamp does for the settlement's own fields); the SQL side named; with the share veil, last before the release.

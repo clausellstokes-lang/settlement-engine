@@ -344,3 +344,40 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   by the chair), and the hook sends an empty push down the whole check by its own rule. It stopped the second's hook with pkill
   (recorded; told not to stop a hook again); its permission check REFUSED stopping the third: the refusal stands, the run ends by
   itself and can publish nothing. RULE FOR EVERY SEAT: push only when `git rev-list --count FETCH_HEAD..HEAD` is above 0.
+
+## 23:00 UTC: S-D-Y1-e, FINAL's MEASURE IN (22:59 UTC, CONFIRMED by its execution on 34 fixture towns), AND THE CURE RULED **SUBJECT TO A RULING READER: IT DOES NOT BIND UNTIL THE READER HAS JUDGED IT**
+- THE MEASURE. (a) Two display guards ask the SETTLEMENT's own ledger on a surface a reader's page renders, both in
+  `defenseDisplay.js`: `deriveSafetyLine` (`safetyDesc`) and `guardLineAsPrinted` (`guardEffectivenessDesc`). Each field edited
+  as stored plus one DM sentence, then served: ON FINAL's TIP the reader's page rewrites the safety field in 17 of 34 towns and the
+  guard field in 2; ON THE LINE 14f4acfd7 it rewrites the safety field in 1 (V dp-town-100, BAR6's foothold clause) and the guard
+  field in the same 2 (V dp-thorp-41, -66). THE HOLE IS OLDER THAN THE SURVEY (BAR5, BAR6); Y1-b and Y1-d widened it. The owner's
+  page is as typed in 34 of 34 on both trees. The other ledger reads ask the ENTITY's own ledger, which travels. UNMEASURED: the
+  stress entry's `_userEdits.castRoles` (`crisisCast.js`). (b) In the projection today: the settlement's root `_userEdits` is
+  absent; a HOUSE's and a TENSION's travel WHOLE (`value`, `originalValue`, `editedAt`: the generated words a DM replaced reach
+  the reader); a person's is absent. (c) Births move 0 under every cure. P1 (a new top-level projection key) needs the SQL twin
+  (`_gallery_sanitize_public_json`'s allowlist, a migration): the owner's hand. P2 (the fact rides the owner's stamp,
+  `publicProse`, already allowlisted, drawn owner-side at every save) needs no SQL change. P3 stamps the reader's line itself (a
+  larger surface). FINAL recommends P2.
+- **THE RULING (P2, WITH FIVE CONDITIONS):**
+  1. THE OWNER's STAMP CARRIES THE FACT, NOTHING ELSE: `publicProse.ownWords`, the list of settlement-level paths the DM edited, with no
+     original, no value, no date.
+  2. A CLOSED LIST: only the paths a reader-surface guard asks (today two: `economicState.safetyProfile.safetyDesc` and
+     `economicState.safetyProfile.guardEffectivenessDesc`). The stamp never lists an edited path outside that list (an edit of a
+     hidden or DM-only field must leave no trace on a served record). A test holds both directions: every guard's path is in the
+     list; the list holds no path no guard asks.
+  3. ONE HELPER, `isOwnWords(record, path)` = the record's own ledger OR the stamp's list; BOTH guards call it and no display code asks
+     `isEdited(settlement, …)` of a page's record itself (a walker reds one that does, or the gap is named).
+  4. A STAMP WITH NO `ownWords` KEY (drawn before this cure) FAILS CLOSED FOR THE DM's WORDS: on a reader's page both fields print AS
+     STORED, with no re-answer at all, until the share is stamped again. (An empty list is a known "none edited" and re-answers.)
+     The cost is said: an old stamp keeps the base's line.
+  5. VEIL: the stamp is the same whatever the DM shows or hides; the security file's shown-against-hidden arm is extended to an edited
+     town (the reader's line byte-identical under every hide, and AS TYPED).
+  RED FIRST: V dp-city-8 with the reader's typed text (the reader's page prints it as typed, on a fresh share, the party link and the
+  gallery payload); V dp-town-100 and V dp-thorp-41 for the older two. MEASURE: reader pages moved on the 34 (17 + 2 to 0 rewritten);
+  unedited towns' reader lines moved 0; records 0. IT CURES THE LINE's OLDER FAULT TOO, and is said so in the landing's row.
+- **THE RULING READER:** the survey's reader (session_01ACmDYZqeXRTGgJvU2nF1xo), asked at 23:00 UTC to judge THIS TEXT by execution before
+  FINAL builds: is P2 right, too wide, too narrow, or blind (above all condition 2's closed list, condition 4's direction, and
+  whether the bare fact of an edit tells a reader anything the veil hides).
+- **NAMED FOR THE SHARE LANE (VEIL-56) AND THE OWNER, FROM (b):** a house's and a tension's edit ledger travels whole to a reader,
+  `originalValue` included: the words a DM REPLACED can be read in the served record. It is on the line today, older than the
+  survey. It joins the share lane's list; the reader is asked to confirm it by execution with a count.
