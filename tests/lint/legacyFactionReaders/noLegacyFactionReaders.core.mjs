@@ -72,6 +72,9 @@ export const OTHER_SHAPES = Object.freeze({
   // COHERENCE-POWERS-7 leftover 1 (1022e9887): withTownsOwnUnderworld reads the town's crime signal (`crimeSignalOf`'s
   // criminal powers' names, roster order), the class defenseDisplay.js's row names; read by POWERS-10 at the site
   'src/domain/crimeSignal.js:91': 'the crime signal',
+  // S-G1 V-7 (7) (2026-11-28): the voices' tension card reads a tension's faction names (ruling 3: never a member of a power the
+  // tension names voices it), the shape HistoryTab's, plotHooks' and viewModel's rows hold; read by VOICES-ENGINE at the site
+  'src/domain/voices/cardsOf.js:371': 'a tension\'s faction names',
   // density plan / ladder rows that PEOPLE-1 retires with the roster (kept so the draft is exact at the base):
   'src/generators/density/applyDensityLaw.js:269': 'the density plan', 'src/generators/density/applyDensityLaw.js:375': 'a powerStructure copy',
   'src/generators/density/applyDensityLaw.js:476': 'the density plan',
