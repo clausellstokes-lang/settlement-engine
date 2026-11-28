@@ -326,3 +326,16 @@ Pages that still move (33 | 45 owner's, 33 | 43 shared), traced by reader, RULED
   (the TIP states it against the line too). The rename's records byte-identical to 91a2a825f's, 900 | 900 with and without an edited home.
   9e06e5832 the merge, clean. K2-5 c540f4e62 (the third read was `getEditRecord`'s; the rekey reads through `isEdited`'s site, a private
   `ledgerOf`; the door 0 against the line's baseline unchanged). K2-7 a1e52d761 (re-pointed to C dp-thorp-13; a mutant reds it).
+
+**K-REG-2 (20:18 UTC; RENAME-BUILD's join at 0b7ddf8c0: tests/lint whole on a1e52d761, 10 files and 11 tests red: the line's four and point 124's seven
+named registers; three re-taken by their doors (c5bf2d887 the wiring census; 06e333035 the lighting census, files 3,829 → 3,834; 0b7ddf8c0
+writer-reach), each walker green after):**
+- **(1) THE FOUR LEFT, ONE CAUSE (K1b's id-keyed founding set re-deals the AO-0 year): RE-RECORDED AT THE JOIN, in ruling OC1's form (73840c101):**
+  the news voice and the news headline (CORPUS introductions 419 → 424, finalEntries 417 → 422, the headline's ADDRESS_TOTALS and digest), the
+  prose family (scalarRows 38,197 → 38,587), the observed-shape producers arm (the same news figures): ONE corpus build from a scratch script
+  through their own libraries, every baseline, frozen figure and dated note in ONE act, the note naming the cause (K1b: a 0.10.0+ town founds its
+  traditions on its id, so the AO-0 year re-deals; "every page moves once at this point"), VETOABLE BY THE OWNER and named in the landing's row.
+- **(2) BEFORE THE TIP, TRACE THE LIGHTING CENSUS's FALL:** titles 32,170 → 32,123 (-47) and suiteTitles 8,949 → 8,942 (-7), though the join ADDS
+  five test files. A test title that vanishes is a finding unless its case is kept by meaning (a re-point that changed the title, a parameter
+  collapsed with every case still run). List every title present at the line (14f4acfd7) or at 124's tip and absent at the join, each with its
+  reason; READER 124 checks the list in its last word. NAMED, NOT TRACED is not enough for a landing.
