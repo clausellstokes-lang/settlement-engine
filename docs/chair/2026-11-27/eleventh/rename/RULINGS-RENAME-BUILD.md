@@ -433,3 +433,11 @@ reader's experiment: parked 511 to 509; titles 32,123 to 32,197; the two files 7
 in scratch. JOIN.md's title trace is re-stated. K2-10's reach, from the same notes: the loss is confirmed for two staged TOWN
 renames in one commit and for the store's two actions in one tick; a commit of [town, power] in either order lands both.
 - THE JOIN's FINAL TIP: after K1b-6, K1b-7 (with the census's door) and K2-9.
+
+**22:45 UTC on 2026-11-28: K1b-6 ACCEPTED AT 8bc227d65 (the join; parent 42b662dd2; test only; read whole by the chair on origin).** The block
+"RULING 122-T-2 … one set under every veil" moves from trad-plant2-town-latin-0 to -1 (the first of its series where both groups
+hold and break under M4; the town UNIT 4b at 0.10.0 already uses); titles, plants and expects kept; the premise now asserts that the
+plant reaches the draw. The builder: 64 of 64; under M4 4 red of 64. Its sweep: the only other "red first over the full record"
+case, 122-T-5, reds on its own mutant M5; nothing else in `tests/security` derives the founding draw (CONFIRMED by the builder; the
+reader re-checks). ON 124b ALREADY (read at its "TIP?"): the merge cade003d8 (of 42b662dd2), 322a415db (K3-2 (2), the faces pin),
+6767b2dd2 (K2-8 (a), the limit said). STILL OWED ON THE JOIN: K2-9 and K1b-7.
