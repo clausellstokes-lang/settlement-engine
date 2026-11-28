@@ -40,7 +40,9 @@ describe('the page clash census holds its register', () => {
   }, 900000);
   test('not vacuous: the sample carries rows, and the two late writes are banked as they print', () => {
     expect(Object.values(REGISTER.sample).flat().length).toBeGreaterThan(0);
-    expect(REGISTER.sample['C:dp-hamlet-33']).toContain('prosperity');
+    // S-D U1 (the chair's ruling of 13:45 UTC): the purse clause declares the band's atom it reads, so the prosperity row's 29 fell
+    // to 0 and dp-hamlet-33, the measure's worked example, carries it no more (the cure, pinned where the instance stood)
+    expect([REGISTER.rows.prosperity.pages, (REGISTER.sample['C:dp-hamlet-33'] || []).includes('prosperity')]).toEqual([0, false]);
     expect(REGISTER.sample['C:dp-hamlet-26']).toContain('guild');
   });
 });
