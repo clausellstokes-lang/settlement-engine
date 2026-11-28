@@ -1183,3 +1183,7 @@ See section 4, newest last.
 - CLOCK NOTE (by `date -u`): V-4 was committed 17:15:54 and V41 17:16:45; the three messages of V-4 and K3-2 went at about
   17:16 to 17:17, though their text says "17:18"; K2-4 and the S-D go were committed 17:19:13 (their headings first said 17:24,
   corrected).
+- 17:17 UTC, READER SURVEY-1B ON THE TWO DELTAS (CONFIRMED by execution): S-A-5 (the Yuguan plant, C dp-town-10) 16 of 16 readings
+  print the DM's words on FINAL 56dafd580 and on the merge of the merged tips; S-B-4's five mutants on 41d8aa4f0 each red; records
+  against the line 0 on both merged branches (900 of 900, C and V); the merge of 41d8aa4f0 and 56dafd580 clean (67 files). Its
+  whole report about 21:00 UTC. Told that S-D builds as commits after its fixed hashes (ruled 17:19).
