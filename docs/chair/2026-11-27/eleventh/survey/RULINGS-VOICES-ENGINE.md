@@ -219,3 +219,16 @@ every line of the four by its own print of `saidLines.js` at 7faf4f8d1:**
 - (K) CONFIRMED FURTHER by READER VOICES (18:08 UTC, on V at d54b266ab): feast.4 C under FAMINE (dp-thorp-70) and feast.4 T under famine
   (dp-hamlet-107, dp-village-117), beside dp-town-89's siege; already inside (K) as ruled at 17:59 (both versions exclude hunger and
   siege). The three towns are added as red-first cases. The other 30 food quotes under hunger are true of their towns (the reader's read).
+
+**V-4 (H)'s LISTS (VOICES-ENGINE's message at 18:14 UTC; `V4-LISTS.md` §H at 04af13363), RULED 18:15 UTC; the chair read the ten office lines
+from its own print of `liarLines.js` at 2d467f1cf:**
+- ACCEPTED as listed: hall.1 `takes tolls` (loads, tolls, carts: gates and walls, the reeves, the steward, the city administration, the
+  noble governor); hall.2 `grants permits`; hall.5 `keeps the tax lists`; faith.1 `gives alms` and faith.4 `stores for the needy`;
+  faith.2 `keeps a night door`; AND the builder's own faith.5 `takes people in` (its versions name people staying in the house's care:
+  the monasteries, the almshouse, the foundling home, the hospitals). faith.3 stays open (an honest place: any house).
+- NOT OPEN: hall.3 AND hall.4 NAME AN OFFICE's WORK TOO, so they declare it as V-4 (H) rules. hall.3 ("Every complaint of theft gets
+  someone sent round"; "every one is chased") takes `takes complaints` (the town's watches, the courts, the councils and halls, the
+  reeves); hall.4 ("The same rules apply…"; "Fines here are the same whoever pays them"; "Rulings here have never been bent") takes
+  `gives rulings` (the courts, the councils and halls, the governors, the steward, the royal seat). The builder names the ids.
+- CONSEQUENCE, ACCEPTED: a garrison, a veterans' lodge, a mercenary quarter, a citadel or a workhouse takes no office line, so its liar
+  speaks the criminal house's kind or not at all; the learning family keeps faith.3 or the kind.
