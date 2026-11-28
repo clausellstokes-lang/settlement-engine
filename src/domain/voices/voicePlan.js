@@ -129,8 +129,10 @@ export function speakerAdmits(tokens, npc, card, ctx, tier0) {
   const ofSeat = ctx.seatMembers.has(id);
   const family = houseFamilyOf(ctx.instByName.get(cardHouseOf(npc) || '') || null);
   // V-4 D-2: an occupier's member (admitted only on their own house's card or their own person card, by the card's exclude)
-  // speaks there by the house's own mouths, or as their own person; never by 'anyone' or another's mouth
-  const occupierMouths = ctx.occupierPeople?.has(id) ? (card.kind === 'person' ? ['own-person'] : card.kind === 'institution' ? ['keeper', 'works-there', 'watch-officer'] : []) : null;
+  // speaks there by the house's own mouths, or as their own person; never by 'anyone' or another's mouth. D-2b (19:01 UTC):
+  // on their OWN person card their own house's mouths admit them too (each still asks `ofHouse`: the card's house is theirs)
+  const HOUSE_MOUTHS = ['keeper', 'works-there', 'watch-officer'];
+  const occupierMouths = ctx.occupierPeople?.has(id) ? (card.kind === 'person' ? ['own-person', ...HOUSE_MOUTHS] : card.kind === 'institution' ? HOUSE_MOUTHS : []) : null;
   return tokens.filter((t) => !occupierMouths || occupierMouths.includes(t)).some((t) => {
     switch (t) {
       case 'anyone': return true;

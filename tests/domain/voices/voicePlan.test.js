@@ -718,7 +718,8 @@ describe('the chair\'s ruling V-4 D-2 (18:16 UTC): the occupier\'s people speak 
         expect(own, `${seed}: ${n.name} voices ${q.kind}:${q.id}: "${q.text}"`).toBe(true);
         expect(q.liar, `${seed}: no liar line in an occupier's mouth`).toBeFalsy();
         const line = Object.values(SAID_LINES).flat().find((l) => l.id === q.lineId);
-        const mouths = card.kind === 'person' ? ['own-person'] : ['keeper', 'works-there', 'watch-officer'];
+        // D-2b (19:01 UTC): on his own person card, his own house's mouths admit him too
+        const mouths = card.kind === 'person' ? ['own-person', 'keeper', 'works-there', 'watch-officer'] : ['keeper', 'works-there', 'watch-officer'];
         expect(line.speaker.some((m) => mouths.includes(m)), `${seed}: ${q.lineId} by an occupier's own mouth`).toBe(true);
         theirs.push(q.id);
       }
@@ -726,4 +727,29 @@ describe('the chair\'s ruling V-4 D-2 (18:16 UTC): the occupier\'s people speak 
       if (seed !== 'dp-thorp-1') expect(theirs.length, `${seed}: the reader's card prints again, in its occupier's mouth`).toBeGreaterThan(0);
     }, 120_000);
   }
+});
+
+describe('the chair\'s ruling V-4 D-2b (19:01 UTC): on an occupier member\'s own person card, his own house\'s mouths admit him', () => {
+  it('dp-village-86 (C): the waystation keeper Rudolf Schulz\'s own person card speaks, in his own mouth', () => {
+    const s = generateBorn('dp-village-86', 'village');
+    const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+    const n = s.npcs.find((x) => x.name === 'Rudolf Schulz');
+    expect(n, 'the keeper is in the town').toBeTruthy();
+    const card = plan.cards.find((c) => c.kind === 'person' && c.npc?.id === n.id);
+    expect(card, 'his own person card').toBeTruthy();
+    const o = plan.outcome.get(`person:${card.id}`);
+    if (o === 'not-drawn' || o === 'capped') return; // a card the draw did not reach is not this rule's
+    expect(o, `${card.id}`).toBe('quote');
+    const q = plan.quotes.get(`person:${card.id}`);
+    expect(q.speaker.id).toBe(n.id);
+    const line = Object.values(SAID_LINES).flat().find((l) => l.id === q.lineId);
+    expect(line.speaker.some((m) => ['own-person', 'keeper', 'works-there', 'watch-officer'].includes(m)), q.lineId).toBe(true);
+  });
+  it('speakerAdmits: an occupier on his own person card takes own-person and his house\'s mouths, never \'anyone\'', () => {
+    const ctx = { seatName: '', seatMembers: new Set(), instByName: new Map(), occupierPeople: new Set(['o']) };
+    const npc = { id: 'o', memberships: [], connections: [] };
+    const card = /** @type {any} */ ({ kind: 'person', power: null, house: null, npc, exclude: new Set() });
+    expect(speakerAdmits(['own-person'], npc, card, ctx, true)).toBe(true);
+    expect(speakerAdmits(['anyone'], npc, card, ctx, true)).toBe(false);
+  });
 });
