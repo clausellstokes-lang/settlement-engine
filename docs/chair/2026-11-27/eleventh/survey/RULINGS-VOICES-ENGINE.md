@@ -128,3 +128,62 @@ d54b266ab and reads V-2 as a delta.
   missing.
 - VOICES-ENGINE builds (A)'s split and (C) now, as commits after V-2, red first; (A)'s new pool and (B)'s re-wordings are imported
   when the writers' lines are read. THE READER reads the whole delta at the end.
+
+**V-4 (17:16 UTC; READER VOICES's note of 17:08 UTC and its cold read of C, notes at 17dd15835: CONFIRMED by render on d54b266ab
+and 45f4bc31a): ELEVEN CURES, built after V-3, each red first with the reader's town, each its own commit.**
+- (A) A PERSON NOT IN TOWN SAYS NOTHING. `cardsOf.js :: isLawfulSpeaker` reads `npc.status`: not lawful when it is one of
+  `NPC_UNAVAILABLE_STATUSES` (dead, exiled, jailed, removed: imported from `entities/npcs.js`, never re-typed) or `missing` (a
+  consumer-paired status with its reason, as `envoyCasting.js` pairs it: a missing person cannot be asked); `active` and `retired`
+  speak. The liar is chosen through the same test. Red first: the reader's plant (every quoted person marked dead: 2,502 of 2,502
+  still signed).
+- (B) THE GOVERNED's LINES ARE NEVER SAID BY THE GOVERNING. `voicePlan.js :: speakerAdmits` 'depends' = a person NOT a member of
+  the card's power (on the seat's card, not of the seat). Every line whose versions speak OF the card's power from outside it (in
+  the third person: "they", "the ones in charge", its name) takes 'depends' ALONE: its 'anyone' fallback is dropped. Red first:
+  dp-thorp-141 ("The ones in charge turn up…" by the Elder Council's one member), dp-thorp-6 (its head: "…nobody would swap the
+  Elder Council…"). MEASURE: C's 101 seat-secure quotes after (governed-side lines in a member's mouth: expect 0; cards gone
+  silent `no-line`).
+- (C) V-2 NARROWED: THE CAUSE IS THE POWER THE CAST NAMES. The instigators' power is the cast's own `kind: 'faction'`,
+  `role: 'instigator'` row (`crisisCast.js :: instigatorCandidates` writes it beside the person rows), with the stakes'
+  `gainsOccupier` and `leadsRevolt`; the other powers an instigator also belongs to are NOT the cause, and a power the stakes say
+  LOSES never is. Red first: dp-village-98 (the target Soha al-Isfahani of the Elder Council, which loses, speaks again).
+- (D) THE OCCUPIER's PEOPLE ARE NOT THE TOWN's VOICES. No quote, on any card, is signed by a member of the power a crisis names as
+  occupier (`gainsOccupier`); that power's own card, where it has one, is silent (`occupier`). (The lesser contender's lines in
+  the occupying governor's mouth: dp-thorp-81 "We do more of the work, so we should have more say.", dp-thorp-87, dp-village-67.)
+  MEASURE: the quotes it moves on C and V.
+- (E) A POOL SHARED BY TWO CRISIS KINDS SAYS ONLY WHAT IS TRUE OF THE KIND IT PRINTS UNDER. Every version of `crisis.seat` that says
+  or implies that nobody rules declares `crisis: ['succession_void']` (the version's own channel), and its line never takes a
+  mouth of the seat (dp-city-117's governor: "Old grudges are coming out, with nobody to stop them."; dp-city-44, dp-town-124,
+  dp-village-68, dp-town-42). The same reading of `crisis.war` (wartime | occupied) and `crisis.rising` (insurgency | slave
+  revolt): a version true of one kind only declares it. A kind left with no version in a temper is silent in it (named for the
+  writers).
+- (F) ONE PLAN ON EVERY SURFACE. The PDF (`printedQuotesOf`, from `utils/generateSettlementPDF.js`) and the session
+  (`SessionMode.jsx :: sessionVoices`) plan with the inputs the screen passes (the DM's custom traditions): a card prints the same
+  quote wherever it prints. Red first: dp-hamlet-74 and dp-thorp-48 with one custom tradition. NAMED AND ACCEPTED: a DM's added
+  tradition moves the screen's plan (478 of 900 towns, mostly on its own tab; another tab's card in 45, by the once-a-page speaker
+  and the floor): the price of one person once a page and one line once a page; nothing false prints.
+- (G) THE VOICES' FILES ARE NAMED ONCE AND THE THREE GUARDS READ THE ONE LIST. The walker's speaker exemption covers only a said or
+  liar line's version text in the named files (not the whole `src/data/voices/` prefix); the importer guard admits the named
+  files only into the voices' plan; the slot test reads every string they hold; a new file under `src/data/voices/` reds all
+  three until it is named. Red first: the reader's three plants.
+- (H) A LIAR's OFFICE LINE NAMES ONE OFFICE, AND SO DECLARES IT. Each `office.hall` and `office.faith` line declares the card words
+  of the houses whose work it names (tolls and inspections; permits; the tax lists; alms, night prayers, the store room for the
+  needy), by catalogue id; `liarOf`'s own `cardAdmits` then refuses it elsewhere, and V-1 (b)'s order goes on (the criminal
+  house's kind, else no liar). Red first: the reader's houses (Multiple courthouses, Veteran's lodge, Garrison, Mercenary quarter;
+  Academy of magic, Scroll scribe).
+- (I) A HOUSE's LINE THAT NAMES ITS WORK DECLARES IT (G1-9's mechanism, three words more): the watch pool's versions of rounds,
+  night duty, the alarm, the lost child walked home and "the watch keeps an eye on…" print only on the town's own watch and guard
+  houses (not the Mercenary quarter, Hired blades, the Adventurers' charter hall, the Free company hall, the adventurers' guilds:
+  133 of C's 300 watch-pool prints); the hall pool's versions of papers, records and late lamps print only on houses that keep
+  records (not the Informal elder consensus, a headman, a reeve, the town crier); `post_relay_station` leaves the `lodging` word
+  (the catalogue's own line: horses, not beds).
+- (J) "A BODY WITH MEMBERS AND MEETINGS" IS ANSWERED BY THE RECORD, NOT BY THE ARCHETYPE: a power the page itself calls no one body
+  ("Grain Holders … It is no one body") does not answer it, by the same fact that sentence reads. Red first: dp-thorp-70,
+  dp-village-120.
+- (K) A LINE THAT CLAIMS PLENTY, EASE, THREAT OR WORK DECLARES IT (S-B-4's rule, for the voices): SAID.trad.feast.4 (transactional)
+  "Food left over from the feast feeds families for days." under a siege (dp-town-89) declares the food it claims (the survey's
+  food atom), so famine and siege refuse it. VOICES-ENGINE HAND-READS every version for such a claim with no class word (the
+  walker's fourteen hits are not the whole).
+- THE ORDER. THE LISTS OF (B), (E), (I) AND (K) ARE READINGS: they come to the chair FIRST, in one message, before they are built;
+  (A), (C), (D), (F), (G), (H)'s plumbing and (J) are built meanwhile. Then the G1-8 measures re-taken (records 0; lines outside the
+  quotes 0; share quotes 0; the caps; the most-printed sentence), the count each cure moves, and "TIP?". THE READER reads the whole
+  delta from d54b266ab at the end, and goes on with V and its questions meanwhile.

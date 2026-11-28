@@ -204,3 +204,23 @@ right (0 wrong); the AI copy's name fields 0 moved; K2's page proof and F3 ident
 POINT 124's TIP IS 864b6e493. K4 (measured: a power's rename lifts the DM's hide on 900 | 861 towns; the writes are the app's own
 two, so it is built in K4: the new key added, the old kept, since a snapshot holds the old names) and K3-2 are point 124b,
 commits after 91a2a825f, read by their own reader.
+
+**K3-2's FIVE BUILD JUDGEMENTS (RENAME-BUILD's message, 17:08 UTC; nothing committed yet), RULED 17:16 UTC:**
+- (1) `kind.body`, A FIFTH VERDICT BESIDE A1's FOUR: ACCEPTED (confirmed by the builder's reading: `rulingBodyOf` and `hookTruth`'s
+  `ruledByCouncil` read the same government label as the ruler kind, so without it a renamed "Elder Council" stays elder and stops
+  being a body). Under A1 to A4's rules as the other four: written once where absent, by the DM's action only, dropped by a
+  coup, read where the name was read. `hookTruth` reading `rulingBodyOf` (ONE reading) ACCEPTED. Red first with that town.
+- (2) `kind.face` AS POSITIONS in the frozen `data/stressPowerFaces.js`: ACCEPTED, WITH A PIN: a test makes the table APPEND-ONLY
+  (each row's position and a digest of its power names, in order: a removal or a re-order reds, an append passes; its message
+  says a stored face points at a position). The hazard is named in the leaf's head as well.
+- (3) THE CHUNKS: PLAUSIBLE IS NOT A SIZE. The proof carries the real build before and after: first paint raw, gzip and Brotli;
+  the generation worker; the chunk the leaf lands in.
+- (4) THE EIGHT CLASSIFIERS THE RULING DID NOT ROUTE (crimeSignal, allegiance, thievesGuild; seatTable, powerSupport;
+  seatCircumstances; powerStrata, crisisCast): NOT EXEMPT ON "PLAUSIBLE"; THE PROOF MEASURES THEM. Rename EVERY power of each town
+  (not only the seat) and count, for each of the eight, the verdicts that differ from the same town never renamed; the corpus
+  reaches where each fires (add towns and cities to the 300 + 300 until each fires on at least 30 renamed powers). A classifier
+  that moves on ANY renamed power is ROUTED through the leaf in this point (category, then the stored kind, then the name, as A4's
+  three; a new verdict only where none answers it, named to the chair first). One that moves on none is EXEMPT with its measured
+  count as its reason. The generators' "generation" exemption takes the same page proof as its measure: a line a renamed power
+  moves beyond its own name's occurrences and the kind's verdicts is a finding, traced to its site.
+- (5) A5's NAMED LIMIT (the `government` readers in worldPulse at simulation time): STANDS.
