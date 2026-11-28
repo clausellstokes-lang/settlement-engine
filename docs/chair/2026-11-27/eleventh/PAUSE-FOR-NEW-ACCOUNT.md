@@ -177,8 +177,22 @@ Then the chair runs the landing procedure, §2, with label LAND124 and branch `l
 - **Branch:** `lane/reader-survey-1b-2026-11-28` at **c441ef320**.
 - **Pause state:** `survey/reader1/PAUSE-STATE.md`.
 - **Done:** its whole report (c441ef320) is ruled as S-E-1 to S-E-6.
-- **In progress at the pause:** ONE S-D delta read, FINAL's and TABLE's together. It reads FINAL 07b024fd8..dd944d83b and TABLE 110c28820..436129b01 on a scratch join, covering renders, records, the census by its door and 18 mutants. It was due about 00:15 UTC.
-- **Then:** the S-E delta, Y1-c and Y1-d.
+- **Stopped mid-read at the pause** (paused at 08bc6f312): ONE S-D delta read, FINAL's and TABLE's together. It reads FINAL 07b024fd8..dd944d83b and TABLE 110c28820..436129b01 on a scratch join, covering renders, records, the census by its door and 18 mutants.
+- **What was done:**
+  - FINAL's base on C is rendered; its records equal 56dafd580's births, 900 of 900.
+  - The wave's veil check is done, and it is ruled S-D-Y1-d.
+  - Both scratch joins are made. They are clean merges, with nothing resolved by hand.
+  - The 18 mutants are defined, none run.
+- **What was NOT done:**
+  - the tip C render, stopped at 89 of 900;
+  - base V and tip V;
+  - the unit attribution;
+  - TABLE's renders on the join;
+  - the census on the join;
+  - the mutants.
+- **Records 0 on TABLE's U1 is the reader's FIRST check.** U1 changes the generator's guard line (`safetyProfile.js` SAFETY_LINE_SIBLINGS; `assembleSettlement.js` passes `survivalBand` to `keptGuardLine`).
+- **The reader's scratch (`/home/user/rs`) is LOST.** The PAUSE-STATE gives every command and every mutant's exact edit, so a new reader can re-make them.
+- **Then:** the S-E delta (S-E-1 to S-E-5; S-E-6 is already in TABLE's tip), then Y1-c and Y1-d, as that file orders them.
 
 **THEN THE SURVEY'S JOIN:**
 
@@ -194,19 +208,34 @@ Then the chair runs the landing procedure, §2, with label LAND124 and branch `l
 - **Branch:** `lane/survey-voices-wip-2026-11-28` at **2cd405c57**.
 - **Pause state:** `survey/voices-engine/PAUSE-STATE.md`.
 - **Accepted:** "TIP? 732fd8451" (V-4 through D-2b), and the owed measure 19ac8ab31.
+- **Paused at 0c07ec484** (20:25). The tree was clean at 2cd405c57; nothing in code is half-written.
 
-**Owes ONE small delta, then "IMPORT? <sha>":**
+**DONE since that TIP** (each its own commit, pushed; the chair has NOT yet read these):
 
-- **V-7:** cure the seventeen new lint reds by kind.
-- **V-5:** fourteen unheld rules made tests. The three veil rules come first, in `tests/security`. The fourteen include a veiled face and an ousted person signing a quote.
-- **V-6:** a speaker is drawn only from those who could say a line.
-- **The tuning inventory:** refrozen by its door.
-- **The any-casts typed:** voicePlan 22, cardsOf 13, cardWords 1.
-- **The module-scope cwd roots** brought back to 30 / 17.
-- **The import of writer A3 (b3b5605c3) and writer B3 (12a06c035).** Both are already read and accepted. Their declarations:
+- V-6: 13f7757cc.
+- The tuning inventory by its door: cb2d1122a (receipt 76/76).
+- V-5's veil pair (criminal, hideable): 7c1633b89, `tests/security/voicesVeil.test.js`.
+- V-5's ten cases: 3ec08d7fd, `tests/domain/voices/voicesRulesHeld.test.js`.
+- The import of writers A3 and B3: a7e761584. Their declarations:
   - .9 needs "a body with members and meetings";
   - .12 and .14 need `tier: ≤ village`.
-- **`tests/lint` whole:** the line's reds only.
+- The id door banking A3 and B3: 2cd405c57 (162 scopes, 1,198 ids).
+
+**STILL OWED, in order, then "IMPORT? <sha>":**
+
+1. **V-7:** cure the seventeen new lint reds by kind. Nothing is done yet. The seat's PAUSE-STATE lists each one. Its "a stranger" re-wording goes to the chair FIRST.
+2. **The two gate reds of 20:08:**
+   - type the any-casts (voicePlan 22, cardsOf 13, cardWords 1); never bank them;
+   - bring the module-scope cwd roots back to 30 / 17.
+3. **V-5's cases 13 and 14:**
+   - 13 is `lawful-no-veil-4`, in `tests/security`;
+   - 14 is `lawful-ousted-4`.
+4. **The measures** on C and V at the new tip. They were stopped at 20:25; the command is in the PAUSE-STATE.
+   - Covered: no-line cards before and after V-6; seat-secure .5's share (the target is under 1 in 4); V's most-printed sentence; the person kind's top share; sameness; build; sizes; bootSmoke.
+   - **The seat's own measure harness (`/home/user/scratch/vm/`) is LOST with its container.** READER VOICES's harness, on its branch, measures the same corpus and can stand in for it.
+5. **`tests/lint` whole:** the line's reds only, attributed against 003fd3b07.
+
+**OPEN FOR THE NEW CHAIR TO RULE** (told by the seat's PAUSE-STATE, not yet ruled): V-5's `floor-no-giveback` mutant SURVIVES. It has been EQUIVALENT since V-6: 0 of 300 C towns change under it. Rule whether that case is dropped as equivalent, or aimed at a town where it can still fail.
 
 **READER VOICES**
 
@@ -323,6 +352,6 @@ These rows are filled in as each seat confirms. "AT 20:27" is the branch tip on 
 | READER 124 | session_01FE9mEv71FELnr3ApKb7im6 | `lane/reader-124-2026-11-28` | 70288ff76 | pending |
 | SURVEY-TABLE | session_01FE9mEwGNazLwRoRVsDL9n7 | `lane/survey-table-wip-2026-11-28` | 436129b01 | pending |
 | SURVEY-FINAL | session_01FE9mEwXWuVSLqCkiwCFHPU | `lane/survey-final-wip-2026-11-28` | 5b2cb3e9c | pending |
-| READER SURVEY-1B | session_01FE9mEv9fVLCMjBpwSkgqKt | `lane/reader-survey-1b-2026-11-28` | c441ef320 | pending |
-| VOICES-ENGINE | session_01FE9mEupU53vbaDrXb8eaSE | `lane/survey-voices-wip-2026-11-28` | 2cd405c57 | pending |
+| READER SURVEY-1B | session_01FE9mEv9fVLCMjBpwSkgqKt | `lane/reader-survey-1b-2026-11-28` | c441ef320 | **08bc6f312** (20:28): S-D delta stopped mid-read; pause state `survey/reader1/PAUSE-STATE.md`; pushed with the hook |
+| VOICES-ENGINE | session_01FE9mEupU53vbaDrXb8eaSE | `lane/survey-voices-wip-2026-11-28` | 2cd405c57 | **0c07ec484** (20:28): tree clean at 2cd405c57; the C/V measure stopped 20:25, its command recorded; pause state `survey/voices-engine/PAUSE-STATE.md` |
 | READER VOICES | session_01FE9mEuANd8e2YPLrTnVjn3 | `lane/reader-voices-2026-11-28` | eed10305b | pending |
