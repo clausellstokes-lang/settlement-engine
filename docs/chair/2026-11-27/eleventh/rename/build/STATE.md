@@ -12,9 +12,8 @@ Branch `lane/stack-124-rename-wip-2026-11-28`, cut at 5ad631588. Scratch: `/home
   - 952b66bd9: the cure (green, 4 of 4), with the leaf `facts/powerKind.js`, the readers, the coup drop and the walker `tests/architecture/powerKindNameReads.test.js` (a mutant reds it).
   - The gates are green: both typechecks, eslint, and 78 of 79 dependent files.
   - `editCorpusRatchet`: 3 red figures, identical on dd57dfc54 and 5ad631588. Pre-existing, NAMED.
-  - Proof, C done (`K3-PROOF.md`): verdicts 0 moved, births 0, never renamed 0, coups 133 of 133 drop the kind. 33 of 300 pages still move, all from `officesOf` (`office:` atoms), which was MISSED; put to the chair at 18:39, not built.
+  - PROVEN (`K3-PROOF.md`, 300 + 300): verdicts 0 moved; births 0; never renamed 0; coups 246 drop the kind. Still moving: 33 | 45 pages, from `officesOf` (MISSED; put to the chair at 18:39), the seat form (NPC title, 5 V) and A15 (2 V). The rename back is pre-existing (the same towns on the base).
 - **NEXT:**
-  - the proof's V half and the base rename-back check (running);
   - the chair's ruling on `kind.office`;
   - K-REGISTERS for 124b;
   - "TIP? 124b".

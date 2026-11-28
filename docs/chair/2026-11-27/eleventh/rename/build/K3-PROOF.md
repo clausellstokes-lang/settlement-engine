@@ -68,24 +68,31 @@ The corpora are the smallest sizes, as ruled: from each of C and V, thorps 0-99,
 
 | | C | V |
 |---|---|---|
-| births | 300, 0 errors | RUNNING |
-| born powers holding `kind` | **0** | |
-| births moved (sha1, the cure against the base) | **0 of 300** | |
-| towns never renamed: owner's page / shared page moved | **0 / 0** | |
-| WITHOUT the cure (the anchor): verdicts moved by the government label alone | 300 (ruler 300, body 76, hook 76) | |
-| **verdicts moved after the rename: owner's / served / second rename / rename back** | **0 / 0 / 0 / 0** | |
-| the kind present, on the owner's record / on the served record | 300 / 300 | |
-| the kind holding the old name; the served record holding the old name | **0; 0** | |
-| a second rename / a rename back: the kind not the first | **0 / 0** | |
-| coups (a rival of another archetype seizes the seat): the seat kept the kind / the ruler kind not the new label's | 133 coups: **0 / 0** | |
-| **pages moved beyond the name: owner's / shared** | **33 / 33** (140 / 70 lines, all Daily Life and its PDF twin) | |
-| a rename back: pages not byte for byte | 33 (base check queued) | |
+| births | 300, 0 errors | 300, 0 errors |
+| born powers holding `kind` | **0** | **0** |
+| births moved (sha1, the cure against the base) | **0 of 300** | **0 of 300** |
+| towns never renamed: owner's page / shared page moved | **0 / 0** | **0 / 0** |
+| WITHOUT the cure (the anchor): verdicts moved by the government label alone | 300 (ruler 300, body 76, hook 76) | 300 (ruler 300, body 63, hook 63) |
+| **verdicts moved after the rename: owner's / served / second rename / rename back** | **0 / 0 / 0 / 0** | **0 / 0 / 0 / 0** |
+| the kind present, on the owner's record / on the served record | 300 / 300 | 300 / 300 |
+| the kind holding the old name; the served record holding the old name | **0; 0** | **0; 0** |
+| a second rename / a rename back: the kind not the first | **0 / 0** | **0 / 0** |
+| coups (a rival of another archetype seizes the seat): the seat kept the kind / the ruler kind not the new label's | 133 coups: **0 / 0** | 113 coups: **0 / 0** |
+| **pages moved beyond the name: owner's / shared** | **33 / 33** | **45 / 43** |
+| a rename back: records not byte for byte | 33, **the same 33 on the base** | 27, **the same 27 on the base** |
 
-**The 33 pages that move are all one reader** (CONFIRMED: every moved line's template needs an `office:` atom).
-- The templates: `office: elders` (3 lines: "The elder is asked at first light…", "Matters of any weight are talked over at the elder's door…", "Common folk say the elders decide…") and `office: reeve` (1 line).
-- The reader: `facts/officeForms.js :: officesOf`. It reads the governing row's NAME as a form key of `SEAT_TABLE`, matched whole. I missed it in K3's measure, and the walker cannot see it (a whole-name table lookup through `seatTable.js :: formKindOf`).
-- Put to the chair at 18:39 UTC: build `kind.office` as a sixth verdict, or name it. Not built until ruled.
+**What still moves, by reader** (CONFIRMED: each moved line traced to its template or view):
+1. **`facts/officeForms.js :: officesOf`, the `office:` atoms: every Daily Life move** (33 C pages; most of V's).
+   - The templates are `office: elders` and `office: reeve` ("The elder is asked at first light…", "People stop at the elder's door…", "Matters of any weight are talked over at the elder's door…", "Common folk say the elders decide…", "People say the reeve they chose…").
+   - It reads the governing row's NAME as a form key of `SEAT_TABLE`, matched whole. I MISSED it in K3's measure; the walker cannot see it (a whole-name table lookup).
+   - Put to the chair at 18:39 UTC: build `kind.office`, or name it.
+2. **The seat table reading the governing name as a FORM: an NPC's title**, on 5 V towns ("Elder" -> "Head of the Household" for a Household Council). This is the same family as 1 (`seat/seatTable.js :: formKindOf`; PLAUSIBLE, by the view).
+3. **The conflict-hook pick A15** (`dossier/hookLines.js`, keyed on the parties' names: one of the two power-name keys K1 left for K3): on 2 V towns, a hook line re-deals on the Summary's Plot Hooks, the Tonight sheet and Foundry. K3-2 did not rule A15 onto the kind. NAMED.
+- The door id's slug (`faction.<slug>`, the crisis PDF's data): moves with the name, as A5 rules. Counted as the name's.
 
-**The rename back.** On 33 pages a history row's "Elder Council" comes back as "The Elder Council". That is the cascade's article handling, which K3 does not touch (PLAUSIBLE). The base check, `tools/k3r-harness.jsx`, renames there, again and back on dd57dfc54 to confirm it by execution.
+**The rename back is the cascade's, not K3's** (CONFIRMED by execution, `tools/k3r-harness.jsx`; `results/K3-rename-back-base.json`).
+- On dd57dfc54 the writer alone, with no kind, renames there, again and back. That leaves the same towns not byte for byte, 33 C and 27 V, on the same path: `history.currentTensions[].factions[]`, "Elder Council" -> "The Elder Council" (the cascade's article handling).
+- Its pages are the same 33 and 27 (the Overview's and History's tension rows).
+- NAMED for the rename lane, pre-existing.
 
-**The analysis** (`tools/analyze-k3p.mjs`, `results/K3-proof-C.txt`). A line counts as moved by the name when it differs only by the old or new name: with or without its article, in any case, or as the door id's slug (`faction.<slug>`, A5).
+**The analysis** (`tools/analyze-k3p.mjs`, `results/K3-proof.txt`). A line counts as moved by the name when it differs only by the old or new name: with or without its article, in any case, or as the door id's slug (`faction.<slug>`, A5).

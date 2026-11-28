@@ -1,0 +1,651 @@
+== C {
+ "births": 300,
+ "errors": 0,
+ "skip": 0,
+ "bornKinds": 0,
+ "baseRows": 300,
+ "bornShaMoved": 0,
+ "neverRenamedOwnerMoved": 0,
+ "neverRenamedShareMoved": 0,
+ "renamed": 300,
+ "notChanged": 0,
+ "verdictMoved": {
+  "owner": 0,
+  "served": 0,
+  "second": 0,
+  "back": 0
+ },
+ "byField": {},
+ "labelAloneMoved": 300,
+ "labelAloneByField": {
+  "ruler": 300,
+  "body": 76,
+  "hook": 76
+ },
+ "noKind": 0,
+ "noKindServed": 0,
+ "kindHoldsOld": 0,
+ "servedHoldsOld": 0,
+ "kind2Differs": 0,
+ "kindBackDiffers": 0,
+ "ownerPagesMoved": 33,
+ "ownerLinesMoved": 140,
+ "ownerByView": {
+  "World/Daily Life": 70,
+  "PDF/dailyLife": 70
+ },
+ "sharePagesMoved": 33,
+ "shareLinesMoved": 70,
+ "shareByView": {
+  "World/Daily Life": 70
+ },
+ "backPagesNotSame": 33,
+ "backRecordNotSame": 33,
+ "coups": 133,
+ "coupErrors": 0,
+ "coupSeatKeptKind": 0,
+ "coupRulerNotLabel": 0,
+ "coupDemotedKinds": 0,
+ "bySize": {
+  "thorp": {
+   "n": 100,
+   "verdictMoved": 0,
+   "labelAloneMoved": 100,
+   "ownerPagesMoved": 14
+  },
+  "hamlet": {
+   "n": 100,
+   "verdictMoved": 0,
+   "labelAloneMoved": 100,
+   "ownerPagesMoved": 9
+  },
+  "village": {
+   "n": 100,
+   "verdictMoved": 0,
+   "labelAloneMoved": 100,
+   "ownerPagesMoved": 10
+  }
+ }
+}
+  verdict examples:
+   
+  line examples:
+   dp-thorp-2 owner World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-2 owner World/Daily Life CAME People meet in the fields and on the paths between the houses, and talk as they go.
+   dp-thorp-2 owner PDF/dailyLife GONE gathering_places: Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-2 owner PDF/dailyLife CAME gathering_places: People meet in the fields and on the paths between the houses, and talk as they go.
+   dp-thorp-2 share World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-2 share World/Daily Life CAME People meet in the fields and on the paths between the houses, and talk as they go.
+   dp-thorp-3 back {"Summary/Overview":{"gone":["Elder CouncilPopular candidate"],"came":["The Elder CouncilPopular candidate"]},"World/History":{"gone":["Elder CouncilPopular candidate"],"came":["The Elder CouncilPopular candidate"]}}
+   dp-thorp-7 back {"Summary/Overview":{"gone":["Elder CouncilReformersComplicit beneficiaries"],"came":["The Elder CouncilReformersComplicit beneficiaries"]},"World/History":{"gone":["Elder CouncilReformersComplicit beneficiaries"],"came":["The Elder CouncilReformersComplicit beneficiaries"]}}
+   dp-thorp-9 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-9 owner World/Daily Life CAME Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-thorp-9 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-9 owner PDF/dailyLife CAME dawn_work: Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-thorp-9 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-9 share World/Daily Life CAME Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-thorp-14 owner World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-thorp-14 owner World/Daily Life CAME Ordinary people grumble that §N looks after its own first.
+   dp-thorp-14 owner PDF/dailyLife GONE commoner_resentments: Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-thorp-14 owner PDF/dailyLife CAME commoner_resentments: Ordinary people grumble that §N looks after its own first.
+   dp-thorp-14 share World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-thorp-14 share World/Daily Life CAME Ordinary people grumble that §N looks after its own first.
+   dp-thorp-18 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-18 owner World/Daily Life CAME Water is fetched at first light in company, never alone, and the day's work starts after.
+   dp-thorp-18 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-18 owner PDF/dailyLife CAME dawn_work: Water is fetched at first light in company, never alone, and the day's work starts after.
+   dp-thorp-18 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-18 share World/Daily Life CAME Water is fetched at first light in company, never alone, and the day's work starts after.
+   dp-thorp-28 owner World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-28 owner World/Daily Life CAME News is passed from door to door here, and most of it is known by nightfall.
+   dp-thorp-28 owner PDF/dailyLife GONE gathering_places: Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-28 owner PDF/dailyLife CAME gathering_places: News is passed from door to door here, and most of it is known by nightfall.
+   dp-thorp-28 share World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-28 share World/Daily Life CAME News is passed from door to door here, and most of it is known by nightfall.
+   dp-thorp-30 owner World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-30 owner World/Daily Life CAME Where the water is drawn is where people meet and pass on their news.
+   dp-thorp-30 owner PDF/dailyLife GONE gathering_places: Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-30 owner PDF/dailyLife CAME gathering_places: Where the water is drawn is where people meet and pass on their news.
+   dp-thorp-30 share World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-30 share World/Daily Life CAME Where the water is drawn is where people meet and pass on their news.
+   dp-thorp-32 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-32 owner World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-32 owner World/Daily Life CAME Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-thorp-32 owner World/Daily Life CAME People see most of one another where the water is drawn, and the talk there is of the work and of each other.
+   dp-thorp-32 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-32 owner PDF/dailyLife GONE gathering_places: Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-32 owner PDF/dailyLife CAME dawn_work: Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-thorp-32 owner PDF/dailyLife CAME gathering_places: People see most of one another where the water is drawn, and the talk there is of the work and of each other.
+   dp-thorp-32 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-32 share World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-32 share World/Daily Life CAME Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-thorp-32 share World/Daily Life CAME People see most of one another where the water is drawn, and the talk there is of the work and of each other.
+   dp-thorp-44 owner World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-44 owner World/Daily Life CAME People talk wherever the day's work brings them together, and the news goes round with them.
+   dp-thorp-44 owner PDF/dailyLife GONE gathering_places: Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-44 owner PDF/dailyLife CAME gathering_places: People talk wherever the day's work brings them together, and the news goes round with them.
+   dp-thorp-44 share World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-44 share World/Daily Life CAME People talk wherever the day's work brings them together, and the news goes round with them.
+   dp-thorp-74 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-74 owner World/Daily Life CAME Water is fetched at first light in company, never alone, and the day's work starts after.
+   dp-thorp-74 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-74 owner PDF/dailyLife CAME dawn_work: Water is fetched at first light in company, never alone, and the day's work starts after.
+   dp-thorp-74 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-74 share World/Daily Life CAME Water is fetched at first light in company, never alone, and the day's work starts after.
+   dp-thorp-80 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-80 owner World/Daily Life CAME Before the day's work begins, someone looks out over the country around to see that nothing is stirring.
+   dp-thorp-80 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-80 owner PDF/dailyLife CAME dawn_work: Before the day's work begins, someone looks out over the country around to see that nothing is stirring.
+   dp-thorp-80 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-80 share World/Daily Life CAME Before the day's work begins, someone looks out over the country around to see that nothing is stirring.
+   dp-thorp-86 owner World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-86 owner World/Daily Life CAME People talk wherever the day's work brings them together, and the news goes round with them.
+   dp-thorp-86 owner PDF/dailyLife GONE gathering_places: Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-86 owner PDF/dailyLife CAME gathering_places: People talk wherever the day's work brings them together, and the news goes round with them.
+   dp-thorp-86 share World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-86 share World/Daily Life CAME People talk wherever the day's work brings them together, and the news goes round with them.
+   dp-thorp-87 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-87 owner World/Daily Life CAME People go out to their work together at dawn, and no one strays far from the houses alone.
+   dp-thorp-87 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-87 owner PDF/dailyLife CAME dawn_work: People go out to their work together at dawn, and no one strays far from the houses alone.
+   dp-thorp-87 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-87 share World/Daily Life CAME People go out to their work together at dawn, and no one strays far from the houses alone.
+   dp-thorp-88 owner World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-thorp-88 owner World/Daily Life CAME Few here would say that §N speaks for them.
+   dp-thorp-88 owner PDF/dailyLife GONE commoner_resentments: Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-thorp-88 owner PDF/dailyLife CAME commoner_resentments: Few here would say that §N speaks for them.
+   dp-thorp-88 share World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-thorp-88 share World/Daily Life CAME Few here would say that §N speaks for them.
+   dp-thorp-95 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-95 owner World/Daily Life CAME Everyone keeps within call of the houses in the first hours, and the farther work waits until later in the day.
+   dp-thorp-95 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-95 owner PDF/dailyLife CAME dawn_work: Everyone keeps within call of the houses in the first hours, and the farther work waits until later in the day.
+   dp-thorp-95 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-95 share World/Daily Life CAME Everyone keeps within call of the houses in the first hours, and the farther work waits until later in the day.
+   dp-hamlet-6 owner World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-hamlet-6 owner World/Daily Life CAME People put up with §N, but they expect little of it.
+   dp-hamlet-6 owner PDF/dailyLife GONE commoner_resentments: Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-hamlet-6 owner PDF/dailyLife CAME commoner_resentments: People put up with §N, but they expect little of it.
+   dp-hamlet-6 share World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-hamlet-6 share World/Daily Life CAME People put up with §N, but they expect little of it.
+   dp-hamlet-10 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-10 owner World/Daily Life CAME Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-hamlet-10 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-10 owner PDF/dailyLife CAME dawn_work: Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-hamlet-10 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-10 share World/Daily Life CAME Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-hamlet-47 owner World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-hamlet-47 owner World/Daily Life CAME People do as §N says, but few of them think well of it.
+   dp-hamlet-47 owner PDF/dailyLife GONE commoner_resentments: Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-hamlet-47 owner PDF/dailyLife CAME commoner_resentments: People do as §N says, but few of them think well of it.
+   dp-hamlet-47 share World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-hamlet-47 share World/Daily Life CAME People do as §N says, but few of them think well of it.
+   dp-hamlet-52 owner World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-hamlet-52 owner World/Daily Life CAME Most of the talk here goes on out of doors, wherever people are at work.
+   dp-hamlet-52 owner PDF/dailyLife GONE gathering_places: Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-hamlet-52 owner PDF/dailyLife CAME gathering_places: Most of the talk here goes on out of doors, wherever people are at work.
+   dp-hamlet-52 share World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-hamlet-52 share World/Daily Life CAME Most of the talk here goes on out of doors, wherever people are at work.
+   dp-hamlet-57 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-57 owner World/Daily Life CAME Before the day's work begins, someone looks out over the country around to see that nothing is stirring.
+   dp-hamlet-57 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-57 owner PDF/dailyLife CAME dawn_work: Before the day's work begins, someone looks out over the country around to see that nothing is stirring.
+   dp-hamlet-57 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-57 share World/Daily Life CAME Before the day's work begins, someone looks out over the country around to see that nothing is stirring.
+   dp-hamlet-65 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-65 owner World/Daily Life CAME The first light goes to walking the edges of the fields; the ordinary work begins once that is done.
+   dp-hamlet-65 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-65 owner PDF/dailyLife CAME dawn_work: The first light goes to walking the edges of the fields; the ordinary work begins once that is done.
+   dp-hamlet-65 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-65 share World/Daily Life CAME The first light goes to walking the edges of the fields; the ordinary work begins once that is done.
+   dp-hamlet-72 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-72 owner World/Daily Life CAME People go out to their work together at dawn, and no one strays far from the houses alone.
+   dp-hamlet-72 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-72 owner PDF/dailyLife CAME dawn_work: People go out to their work together at dawn, and no one strays far from the houses alone.
+   dp-hamlet-72 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-72 share World/Daily Life CAME People go out to their work together at dawn, and no one strays far from the houses alone.
+   dp-hamlet-77 owner World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-hamlet-77 owner World/Daily Life CAME News is passed from door to door here, and most of it is known by nightfall.
+   dp-hamlet-77 owner PDF/dailyLife GONE gathering_places: Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-hamlet-77 owner PDF/dailyLife CAME gathering_places: News is passed from door to door here, and most of it is known by nightfall.
+   dp-hamlet-77 share World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-hamlet-77 share World/Daily Life CAME News is passed from door to door here, and most of it is known by nightfall.
+   dp-hamlet-95 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-95 owner World/Daily Life CAME Before anyone goes out to work, each household looks to its own door and sees that all is as it was left.
+   dp-hamlet-95 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-95 owner PDF/dailyLife CAME dawn_work: Before anyone goes out to work, each household looks to its own door and sees that all is as it was left.
+   dp-hamlet-95 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-95 share World/Daily Life CAME Before anyone goes out to work, each household looks to its own door and sees that all is as it was left.
+   dp-village-23 owner World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-village-23 owner World/Daily Life CAME People do as §N says, but few of them think well of it.
+   dp-village-23 owner PDF/dailyLife GONE commoner_resentments: Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-village-23 owner PDF/dailyLife CAME commoner_resentments: People do as §N says, but few of them think well of it.
+   dp-village-23 share World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-village-23 share World/Daily Life CAME People do as §N says, but few of them think well of it.
+   dp-village-36 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-village-36 owner World/Daily Life CAME The first hour is spent seeing that nothing was disturbed in the night; only then does the ordinary work begin.
+   dp-village-36 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-village-36 owner PDF/dailyLife CAME dawn_work: The first hour is spent seeing that nothing was disturbed in the night; only then does the ordinary work begin.
+   dp-village-36 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-village-36 share World/Daily Life CAME The first hour is spent seeing that nothing was disturbed in the night; only then does the ordinary work begin.
+   dp-village-39 owner World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-village-39 owner World/Daily Life CAME Few here would say that §N speaks for them.
+   dp-village-39 owner PDF/dailyLife GONE commoner_resentments: Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-village-39 owner PDF/dailyLife CAME commoner_resentments: Few here would say that §N speaks for them.
+   dp-village-39 share World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-village-39 share World/Daily Life CAME Few here would say that §N speaks for them.
+   dp-village-42 owner World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-village-42 owner World/Daily Life CAME Few here would say that §N speaks for them.
+   dp-village-42 owner PDF/dailyLife GONE commoner_resentments: Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-village-42 owner PDF/dailyLife CAME commoner_resentments: Few here would say that §N speaks for them.
+   dp-village-42 share World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-village-42 share World/Daily Life CAME Few here would say that §N speaks for them.
+   dp-village-43 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-village-43 owner World/Daily Life CAME Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-village-43 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-village-43 owner PDF/dailyLife CAME dawn_work: Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-village-43 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-village-43 share World/Daily Life CAME Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-village-46 owner World/Daily Life GONE People say the reeve they chose has forgotten who chose them.
+   dp-village-46 owner World/Daily Life CAME Ordinary people grumble that §N looks after its own first.
+   dp-village-46 owner PDF/dailyLife GONE commoner_resentments: People say the reeve they chose has forgotten who chose them.
+   dp-village-46 owner PDF/dailyLife CAME commoner_resentments: Ordinary people grumble that §N looks after its own first.
+   dp-village-46 share World/Daily Life GONE People say the reeve they chose has forgotten who chose them.
+   dp-village-46 share World/Daily Life CAME Ordinary people grumble that §N looks after its own first.
+   dp-village-49 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-village-49 owner World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-village-49 owner World/Daily Life CAME Water is fetched at first light in company, never alone, and the day's work starts after.
+   dp-village-49 owner World/Daily Life CAME People put up with §N, but they expect little of it.
+   dp-village-49 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-village-49 owner PDF/dailyLife GONE commoner_resentments: Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-village-49 owner PDF/dailyLife CAME dawn_work: Water is fetched at first light in company, never alone, and the day's work starts after.
+   dp-village-49 owner PDF/dailyLife CAME commoner_resentments: People put up with §N, but they expect little of it.
+   dp-village-49 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-village-49 share World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-village-49 share World/Daily Life CAME Water is fetched at first light in company, never alone, and the day's work starts after.
+   dp-village-49 share World/Daily Life CAME People put up with §N, but they expect little of it.
+   dp-village-64 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-village-64 owner World/Daily Life CAME Water is fetched at first light in company, never alone, and the day's work starts after.
+   dp-village-64 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-village-64 owner PDF/dailyLife CAME dawn_work: Water is fetched at first light in company, never alone, and the day's work starts after.
+   dp-village-64 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-village-64 share World/Daily Life CAME Water is fetched at first light in company, never alone, and the day's work starts after.
+   dp-village-91 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-village-91 owner World/Daily Life CAME Before the day's work begins, someone looks out over the country around to see that nothing is stirring.
+   dp-village-91 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-village-91 owner PDF/dailyLife CAME dawn_work: Before the day's work begins, someone looks out over the country around to see that nothing is stirring.
+   dp-village-91 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-village-91 share World/Daily Life CAME Before the day's work begins, someone looks out over the country around to see that nothing is stirring.
+   dp-village-99 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-village-99 owner World/Daily Life CAME Before anyone goes out to work, each household looks to its own door and sees that all is as it was left.
+   dp-village-99 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-village-99 owner PDF/dailyLife CAME dawn_work: Before anyone goes out to work, each household looks to its own door and sees that all is as it was left.
+   dp-village-99 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-village-99 share World/Daily Life CAME Before anyone goes out to work, each household looks to its own door and sees that all is as it was left.
+== V {
+ "births": 300,
+ "errors": 0,
+ "skip": 0,
+ "bornKinds": 0,
+ "baseRows": 300,
+ "bornShaMoved": 0,
+ "neverRenamedOwnerMoved": 0,
+ "neverRenamedShareMoved": 0,
+ "renamed": 300,
+ "notChanged": 0,
+ "verdictMoved": {
+  "owner": 0,
+  "served": 0,
+  "second": 0,
+  "back": 0
+ },
+ "byField": {},
+ "labelAloneMoved": 300,
+ "labelAloneByField": {
+  "ruler": 300,
+  "body": 63,
+  "hook": 63
+ },
+ "noKind": 0,
+ "noKindServed": 0,
+ "kindHoldsOld": 0,
+ "servedHoldsOld": 0,
+ "kind2Differs": 0,
+ "kindBackDiffers": 0,
+ "ownerPagesMoved": 45,
+ "ownerLinesMoved": 194,
+ "ownerByView": {
+  "World/NPCs": 10,
+  "World/Daily Life": 84,
+  "PDF/dailyLife": 84,
+  "Summary/Plot Hooks": 4,
+  "Foundry/Tonight": 4,
+  "Foundry/Plot Hooks": 4,
+  "Tonight/sheet": 4
+ },
+ "sharePagesMoved": 43,
+ "shareLinesMoved": 94,
+ "shareByView": {
+  "World/NPCs": 10,
+  "World/Daily Life": 84
+ },
+ "backPagesNotSame": 27,
+ "backRecordNotSame": 27,
+ "coups": 113,
+ "coupErrors": 0,
+ "coupSeatKeptKind": 0,
+ "coupRulerNotLabel": 0,
+ "coupDemotedKinds": 0,
+ "bySize": {
+  "thorp": {
+   "n": 100,
+   "verdictMoved": 0,
+   "labelAloneMoved": 100,
+   "ownerPagesMoved": 13
+  },
+  "hamlet": {
+   "n": 100,
+   "verdictMoved": 0,
+   "labelAloneMoved": 100,
+   "ownerPagesMoved": 21
+  },
+  "village": {
+   "n": 100,
+   "verdictMoved": 0,
+   "labelAloneMoved": 100,
+   "ownerPagesMoved": 11
+  }
+ }
+}
+  verdict examples:
+   
+  line examples:
+   dp-thorp-2 owner World/NPCs GONE Elder
+   dp-thorp-2 owner World/NPCs CAME Head of the Household
+   dp-thorp-2 owner World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-2 owner World/Daily Life CAME People meet in the fields and on the paths between the houses, and talk as they go.
+   dp-thorp-2 owner PDF/dailyLife GONE gathering_places: Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-2 owner PDF/dailyLife CAME gathering_places: People meet in the fields and on the paths between the houses, and talk as they go.
+   dp-thorp-2 share World/NPCs GONE Elder
+   dp-thorp-2 share World/NPCs CAME Head of the Household
+   dp-thorp-2 share World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-2 share World/Daily Life CAME People meet in the fields and on the paths between the houses, and talk as they go.
+   dp-thorp-3 back {"Summary/Overview":{"gone":["Elder CouncilPopular candidate"],"came":["The Elder CouncilPopular candidate"]},"World/History":{"gone":["Elder CouncilPopular candidate"],"came":["The Elder CouncilPopular candidate"]}}
+   dp-thorp-4 owner World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-thorp-4 owner World/Daily Life CAME Some go out at first light to cut and carry wood, and the rest turn to the day's other work.
+   dp-thorp-4 owner PDF/dailyLife GONE dawn_work: People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-thorp-4 owner PDF/dailyLife CAME dawn_work: Some go out at first light to cut and carry wood, and the rest turn to the day's other work.
+   dp-thorp-4 share World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-thorp-4 share World/Daily Life CAME Some go out at first light to cut and carry wood, and the rest turn to the day's other work.
+   dp-thorp-7 owner World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-thorp-7 owner World/Daily Life CAME Few here would say that §N speaks for them.
+   dp-thorp-7 owner PDF/dailyLife GONE commoner_resentments: Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-thorp-7 owner PDF/dailyLife CAME commoner_resentments: Few here would say that §N speaks for them.
+   dp-thorp-7 share World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-thorp-7 share World/Daily Life CAME Few here would say that §N speaks for them.
+   dp-thorp-9 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-9 owner World/Daily Life CAME Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-thorp-9 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-9 owner PDF/dailyLife CAME dawn_work: Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-thorp-9 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-9 share World/Daily Life CAME Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-thorp-18 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-18 owner World/Daily Life CAME Water is fetched at first light in company, never alone, and the day's work starts after.
+   dp-thorp-18 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-18 owner PDF/dailyLife CAME dawn_work: Water is fetched at first light in company, never alone, and the day's work starts after.
+   dp-thorp-18 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-18 share World/Daily Life CAME Water is fetched at first light in company, never alone, and the day's work starts after.
+   dp-thorp-20 owner World/NPCs GONE Elder
+   dp-thorp-20 owner World/NPCs CAME Head of the Household
+   dp-thorp-20 share World/NPCs GONE Elder
+   dp-thorp-20 share World/NPCs CAME Head of the Household
+   dp-thorp-32 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-32 owner World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-32 owner World/Daily Life CAME Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-thorp-32 owner World/Daily Life CAME People see most of one another where the water is drawn, and the talk there is of the work and of each other.
+   dp-thorp-32 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-32 owner PDF/dailyLife GONE gathering_places: Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-32 owner PDF/dailyLife CAME dawn_work: Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-thorp-32 owner PDF/dailyLife CAME gathering_places: People see most of one another where the water is drawn, and the talk there is of the work and of each other.
+   dp-thorp-32 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-32 share World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-32 share World/Daily Life CAME Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-thorp-32 share World/Daily Life CAME People see most of one another where the water is drawn, and the talk there is of the work and of each other.
+   dp-thorp-44 owner World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-44 owner World/Daily Life CAME People talk wherever the day's work brings them together, and the news goes round with them.
+   dp-thorp-44 owner PDF/dailyLife GONE gathering_places: Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-44 owner PDF/dailyLife CAME gathering_places: People talk wherever the day's work brings them together, and the news goes round with them.
+   dp-thorp-44 share World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-thorp-44 share World/Daily Life CAME People talk wherever the day's work brings them together, and the news goes round with them.
+   dp-thorp-68 owner World/NPCs GONE Elder
+   dp-thorp-68 owner World/NPCs CAME Head of the Household
+   dp-thorp-68 share World/NPCs GONE Elder
+   dp-thorp-68 share World/NPCs CAME Head of the Household
+   dp-thorp-85 owner World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-thorp-85 owner World/Daily Life CAME The households are up at first light, and the day's work starts close to home.
+   dp-thorp-85 owner PDF/dailyLife GONE dawn_work: People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-thorp-85 owner PDF/dailyLife CAME dawn_work: The households are up at first light, and the day's work starts close to home.
+   dp-thorp-85 share World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-thorp-85 share World/Daily Life CAME The households are up at first light, and the day's work starts close to home.
+   dp-thorp-87 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-87 owner World/Daily Life CAME People go out to their work together at dawn, and no one strays far from the houses alone.
+   dp-thorp-87 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-87 owner PDF/dailyLife CAME dawn_work: People go out to their work together at dawn, and no one strays far from the houses alone.
+   dp-thorp-87 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-87 share World/Daily Life CAME People go out to their work together at dawn, and no one strays far from the houses alone.
+   dp-thorp-88 owner World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-thorp-88 owner World/Daily Life CAME Few here would say that §N speaks for them.
+   dp-thorp-88 owner PDF/dailyLife GONE commoner_resentments: Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-thorp-88 owner PDF/dailyLife CAME commoner_resentments: Few here would say that §N speaks for them.
+   dp-thorp-88 share World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-thorp-88 share World/Daily Life CAME Few here would say that §N speaks for them.
+   dp-thorp-97 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-97 owner World/Daily Life CAME People go out to their work together at dawn, and no one strays far from the houses alone.
+   dp-thorp-97 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-97 owner PDF/dailyLife CAME dawn_work: People go out to their work together at dawn, and no one strays far from the houses alone.
+   dp-thorp-97 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-thorp-97 share World/Daily Life CAME People go out to their work together at dawn, and no one strays far from the houses alone.
+   dp-hamlet-6 owner World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-hamlet-6 owner World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-hamlet-6 owner World/Daily Life CAME The first water of the day is fetched at first light, before anything else is done.
+   dp-hamlet-6 owner World/Daily Life CAME People put up with §N, but they expect little of it.
+   dp-hamlet-6 owner PDF/dailyLife GONE dawn_work: People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-hamlet-6 owner PDF/dailyLife GONE commoner_resentments: Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-hamlet-6 owner PDF/dailyLife CAME dawn_work: The first water of the day is fetched at first light, before anything else is done.
+   dp-hamlet-6 owner PDF/dailyLife CAME commoner_resentments: People put up with §N, but they expect little of it.
+   dp-hamlet-6 share World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-hamlet-6 share World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-hamlet-6 share World/Daily Life CAME The first water of the day is fetched at first light, before anything else is done.
+   dp-hamlet-6 share World/Daily Life CAME People put up with §N, but they expect little of it.
+   dp-hamlet-7 owner World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-hamlet-7 owner World/Daily Life CAME People say the council is slow to listen and quick to decide without them.
+   dp-hamlet-7 owner PDF/dailyLife GONE commoner_resentments: Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-hamlet-7 owner PDF/dailyLife CAME commoner_resentments: People say the council is slow to listen and quick to decide without them.
+   dp-hamlet-7 share World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-hamlet-7 share World/Daily Life CAME People say the council is slow to listen and quick to decide without them.
+   dp-hamlet-13 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-13 owner World/Daily Life CAME The first light goes to walking the edges of the fields; the ordinary work begins once that is done.
+   dp-hamlet-13 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-13 owner PDF/dailyLife CAME dawn_work: The first light goes to walking the edges of the fields; the ordinary work begins once that is done.
+   dp-hamlet-13 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-13 share World/Daily Life CAME The first light goes to walking the edges of the fields; the ordinary work begins once that is done.
+   dp-hamlet-14 owner World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-hamlet-14 owner World/Daily Life CAME The households are up at first light, and the day's work starts close to home.
+   dp-hamlet-14 owner PDF/dailyLife GONE dawn_work: People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-hamlet-14 owner PDF/dailyLife CAME dawn_work: The households are up at first light, and the day's work starts close to home.
+   dp-hamlet-14 share World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-hamlet-14 share World/Daily Life CAME The households are up at first light, and the day's work starts close to home.
+   dp-hamlet-16 owner World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards. Nobody likes to see the pot so thin, and everyone has someone to blame for it.
+   dp-hamlet-16 owner World/Daily Life CAME People say the council is slow to listen and quick to decide without them. Nobody likes to see the pot so thin, and everyone has someone to blame for it.
+   dp-hamlet-16 owner PDF/dailyLife GONE commoner_resentments: Common folk say the elders decide among themselves and tell everyone else afterwards. Nobody likes to see the pot so thin, and everyone has someone 
+   dp-hamlet-16 owner PDF/dailyLife CAME commoner_resentments: People say the council is slow to listen and quick to decide without them. Nobody likes to see the pot so thin, and everyone has someone to blame fo
+   dp-hamlet-16 share World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards. Nobody likes to see the pot so thin, and everyone has someone to blame for it.
+   dp-hamlet-16 share World/Daily Life CAME People say the council is slow to listen and quick to decide without them. Nobody likes to see the pot so thin, and everyone has someone to blame for it.
+   dp-hamlet-22 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-22 owner World/Daily Life CAME Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-hamlet-22 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-22 owner PDF/dailyLife CAME dawn_work: Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-hamlet-22 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-22 share World/Daily Life CAME Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-hamlet-24 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-24 owner World/Daily Life CAME Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-hamlet-24 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-24 owner PDF/dailyLife CAME dawn_work: Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-hamlet-24 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-24 share World/Daily Life CAME Doors are opened late and with care, and the day's work starts a little after first light.
+   dp-hamlet-25 owner World/NPCs GONE Elder
+   dp-hamlet-25 owner World/NPCs CAME Head of the Household
+   dp-hamlet-25 owner World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-hamlet-25 owner World/Daily Life CAME People meet in the fields and on the paths between the houses, and talk as they go.
+   dp-hamlet-25 owner PDF/dailyLife GONE gathering_places: Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-hamlet-25 owner PDF/dailyLife CAME gathering_places: People meet in the fields and on the paths between the houses, and talk as they go.
+   dp-hamlet-25 share World/NPCs GONE Elder
+   dp-hamlet-25 share World/NPCs CAME Head of the Household
+   dp-hamlet-25 share World/Daily Life GONE Matters of any weight are talked over at the elder's door, where people gather of an evening.
+   dp-hamlet-25 share World/Daily Life CAME People meet in the fields and on the paths between the houses, and talk as they go.
+   dp-hamlet-35 owner World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-hamlet-35 owner World/Daily Life CAME Many here feel that §N no longer listens to people like them.
+   dp-hamlet-35 owner PDF/dailyLife GONE commoner_resentments: Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-hamlet-35 owner PDF/dailyLife CAME commoner_resentments: Many here feel that §N no longer listens to people like them.
+   dp-hamlet-35 share World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-hamlet-35 share World/Daily Life CAME Many here feel that §N no longer listens to people like them.
+   dp-hamlet-47 owner World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-hamlet-47 owner World/Daily Life CAME People do as §N says, but few of them think well of it.
+   dp-hamlet-47 owner PDF/dailyLife GONE commoner_resentments: Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-hamlet-47 owner PDF/dailyLife CAME commoner_resentments: People do as §N says, but few of them think well of it.
+   dp-hamlet-47 share World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-hamlet-47 share World/Daily Life CAME People do as §N says, but few of them think well of it.
+   dp-hamlet-57 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-57 owner World/Daily Life CAME Before the day's work begins, someone looks out over the country around to see that nothing is stirring.
+   dp-hamlet-57 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-57 owner PDF/dailyLife CAME dawn_work: Before the day's work begins, someone looks out over the country around to see that nothing is stirring.
+   dp-hamlet-57 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-57 share World/Daily Life CAME Before the day's work begins, someone looks out over the country around to see that nothing is stirring.
+   dp-hamlet-61 owner World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-hamlet-61 owner World/Daily Life CAME Water is drawn early, and the day's work begins once the households have what they need.
+   dp-hamlet-61 owner PDF/dailyLife GONE dawn_work: People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-hamlet-61 owner PDF/dailyLife CAME dawn_work: Water is drawn early, and the day's work begins once the households have what they need.
+   dp-hamlet-61 share World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-hamlet-61 share World/Daily Life CAME Water is drawn early, and the day's work begins once the households have what they need.
+   dp-hamlet-62 owner World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-hamlet-62 owner World/Daily Life CAME People put up with §N, but they expect little of it.
+   dp-hamlet-62 owner PDF/dailyLife GONE commoner_resentments: Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-hamlet-62 owner PDF/dailyLife CAME commoner_resentments: People put up with §N, but they expect little of it.
+   dp-hamlet-62 share World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-hamlet-62 share World/Daily Life CAME People put up with §N, but they expect little of it.
+   dp-hamlet-65 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-65 owner World/Daily Life CAME The first light goes to walking the edges of the fields; the ordinary work begins once that is done.
+   dp-hamlet-65 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-65 owner PDF/dailyLife CAME dawn_work: The first light goes to walking the edges of the fields; the ordinary work begins once that is done.
+   dp-hamlet-65 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-65 share World/Daily Life CAME The first light goes to walking the edges of the fields; the ordinary work begins once that is done.
+   dp-hamlet-71 owner World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-hamlet-71 owner World/Daily Life CAME The day begins with the walk out to the fields, and the work there runs on until midday.
+   dp-hamlet-71 owner PDF/dailyLife GONE dawn_work: People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-hamlet-71 owner PDF/dailyLife CAME dawn_work: The day begins with the walk out to the fields, and the work there runs on until midday.
+   dp-hamlet-71 share World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-hamlet-71 share World/Daily Life CAME The day begins with the walk out to the fields, and the work there runs on until midday.
+   dp-hamlet-72 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-72 owner World/Daily Life CAME People go out to their work together at dawn, and no one strays far from the houses alone.
+   dp-hamlet-72 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-72 owner PDF/dailyLife CAME dawn_work: People go out to their work together at dawn, and no one strays far from the houses alone.
+   dp-hamlet-72 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-72 share World/Daily Life CAME People go out to their work together at dawn, and no one strays far from the houses alone.
+   dp-hamlet-81 owner World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-hamlet-81 owner World/Daily Life CAME The day begins with the walk out to the fields, and the work there runs on until midday.
+   dp-hamlet-81 owner PDF/dailyLife GONE dawn_work: People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-hamlet-81 owner PDF/dailyLife CAME dawn_work: The day begins with the walk out to the fields, and the work there runs on until midday.
+   dp-hamlet-81 share World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-hamlet-81 share World/Daily Life CAME The day begins with the walk out to the fields, and the work there runs on until midday.
+   dp-hamlet-83 owner Summary/Plot Hooks GONE The Merchant Guilds have started keeping their own account of authority over military conscription lists, and they no longer agree with the Elder Council's about what hap
+   dp-hamlet-83 owner Summary/Plot Hooks CAME Somebody acting for §N overstepped badly over authority over military conscription lists, and the Merchant Guilds are holding the proof back for a better moment.
+   dp-hamlet-83 owner Foundry/Tonight GONE - The Merchant Guilds have started keeping their own account of authority over military conscription lists, and they no longer agree with the Elder Council's about what h
+   dp-hamlet-83 owner Foundry/Tonight CAME - Somebody acting for §N overstepped badly over authority over military conscription lists, and the Merchant Guilds are holding the proof back for a better moment. *(§N v
+   dp-hamlet-83 owner Foundry/Plot Hooks GONE - The Merchant Guilds have started keeping their own account of authority over military conscription lists, and they no longer agree with the Elder Council's about what h
+   dp-hamlet-83 owner Foundry/Plot Hooks CAME - Somebody acting for §N overstepped badly over authority over military conscription lists, and the Merchant Guilds are holding the proof back for a better moment. *(§N v
+   dp-hamlet-83 owner Tonight/sheet GONE The Merchant Guilds have started keeping their own account of authority over military conscription lists, and they no longer agree with the Elder Council's about what hap
+   dp-hamlet-83 owner Tonight/sheet CAME Somebody acting for §N overstepped badly over authority over military conscription lists, and the Merchant Guilds are holding the proof back for a better moment.
+   dp-hamlet-86 owner World/NPCs GONE Elder
+   dp-hamlet-86 owner World/NPCs CAME Head of the Household
+   dp-hamlet-86 share World/NPCs GONE Elder
+   dp-hamlet-86 share World/NPCs CAME Head of the Household
+   dp-hamlet-88 owner World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-hamlet-88 owner World/Daily Life CAME Most people are in the fields by first light; the rest of the work fits around them.
+   dp-hamlet-88 owner PDF/dailyLife GONE dawn_work: People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-hamlet-88 owner PDF/dailyLife CAME dawn_work: Most people are in the fields by first light; the rest of the work fits around them.
+   dp-hamlet-88 share World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-hamlet-88 share World/Daily Life CAME Most people are in the fields by first light; the rest of the work fits around them.
+   dp-hamlet-95 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-95 owner World/Daily Life CAME Before anyone goes out to work, each household looks to its own door and sees that all is as it was left.
+   dp-hamlet-95 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-95 owner PDF/dailyLife CAME dawn_work: Before anyone goes out to work, each household looks to its own door and sees that all is as it was left.
+   dp-hamlet-95 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-hamlet-95 share World/Daily Life CAME Before anyone goes out to work, each household looks to its own door and sees that all is as it was left.
+   dp-village-0 owner World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-village-0 owner World/Daily Life CAME The first grain of the day is carried to the mill at first light.
+   dp-village-0 owner PDF/dailyLife GONE dawn_work: People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-village-0 owner PDF/dailyLife CAME dawn_work: The first grain of the day is carried to the mill at first light.
+   dp-village-0 share World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-village-0 share World/Daily Life CAME The first grain of the day is carried to the mill at first light.
+   dp-village-4 owner World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-village-4 owner World/Daily Life CAME Fires are lit and the households fed before anyone goes out to the day's work.
+   dp-village-4 owner PDF/dailyLife GONE dawn_work: People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-village-4 owner PDF/dailyLife CAME dawn_work: Fires are lit and the households fed before anyone goes out to the day's work.
+   dp-village-4 share World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-village-4 share World/Daily Life CAME Fires are lit and the households fed before anyone goes out to the day's work.
+   dp-village-18 owner World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards. Many here feel they have asked the Elder Council for fair treatment for long enough.
+   dp-village-18 owner World/Daily Life CAME People put up with §N, but they expect little of it. Many here feel they have asked §N for fair treatment for long enough.
+   dp-village-18 owner PDF/dailyLife GONE commoner_resentments: Common folk say the elders decide among themselves and tell everyone else afterwards. Many here feel they have asked the Elder Council for fair trea
+   dp-village-18 owner PDF/dailyLife CAME commoner_resentments: People put up with §N, but they expect little of it. Many here feel they have asked §N for fair treatment for long enough.
+   dp-village-18 share World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards. Many here feel they have asked the Elder Council for fair treatment for long enough.
+   dp-village-18 share World/Daily Life CAME People put up with §N, but they expect little of it. Many here feel they have asked §N for fair treatment for long enough.
+   dp-village-23 owner World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-village-23 owner World/Daily Life CAME People do as §N says, but few of them think well of it.
+   dp-village-23 owner PDF/dailyLife GONE commoner_resentments: Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-village-23 owner PDF/dailyLife CAME commoner_resentments: People do as §N says, but few of them think well of it.
+   dp-village-23 share World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-village-23 share World/Daily Life CAME People do as §N says, but few of them think well of it.
+   dp-village-30 owner Summary/Plot Hooks GONE A ruling on control of the requisition enforcement apparatus went the Religious Authorities' way, and the Elder Council has simply carried on as though it did not.
+   dp-village-30 owner Summary/Plot Hooks CAME The Religious Authorities have taken someone into custody over control of the requisition enforcement apparatus, and §N has sent people to take them back.
+   dp-village-30 owner Foundry/Tonight GONE - A ruling on control of the requisition enforcement apparatus went the Religious Authorities' way, and the Elder Council has simply carried on as though it did not. *(Re
+   dp-village-30 owner Foundry/Tonight CAME - The Religious Authorities have taken someone into custody over control of the requisition enforcement apparatus, and §N has sent people to take them back. *(Religious A
+   dp-village-30 owner Foundry/Plot Hooks GONE - A ruling on control of the requisition enforcement apparatus went the Religious Authorities' way, and the Elder Council has simply carried on as though it did not. *(Re
+   dp-village-30 owner Foundry/Plot Hooks CAME - The Religious Authorities have taken someone into custody over control of the requisition enforcement apparatus, and §N has sent people to take them back. *(Religious A
+   dp-village-30 owner Tonight/sheet GONE A ruling on control of the requisition enforcement apparatus went the Religious Authorities' way, and the Elder Council has simply carried on as though it did not.
+   dp-village-30 owner Tonight/sheet CAME The Religious Authorities have taken someone into custody over control of the requisition enforcement apparatus, and §N has sent people to take them back.
+   dp-village-35 owner World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-village-35 owner World/Daily Life CAME The forge is lit early, and its hammering is the first sound of most mornings.
+   dp-village-35 owner PDF/dailyLife GONE dawn_work: People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-village-35 owner PDF/dailyLife CAME dawn_work: The forge is lit early, and its hammering is the first sound of most mornings.
+   dp-village-35 share World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-village-35 share World/Daily Life CAME The forge is lit early, and its hammering is the first sound of most mornings.
+   dp-village-42 owner World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-village-42 owner World/Daily Life CAME Few here would say that §N speaks for them.
+   dp-village-42 owner PDF/dailyLife GONE commoner_resentments: Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-village-42 owner PDF/dailyLife CAME commoner_resentments: Few here would say that §N speaks for them.
+   dp-village-42 share World/Daily Life GONE Common folk say the elders decide among themselves and tell everyone else afterwards.
+   dp-village-42 share World/Daily Life CAME Few here would say that §N speaks for them.
+   dp-village-46 owner World/Daily Life GONE People say the reeve they chose has forgotten who chose them.
+   dp-village-46 owner World/Daily Life CAME Ordinary people grumble that §N looks after its own first.
+   dp-village-46 owner PDF/dailyLife GONE commoner_resentments: People say the reeve they chose has forgotten who chose them.
+   dp-village-46 owner PDF/dailyLife CAME commoner_resentments: Ordinary people grumble that §N looks after its own first.
+   dp-village-46 share World/Daily Life GONE People say the reeve they chose has forgotten who chose them.
+   dp-village-46 share World/Daily Life CAME Ordinary people grumble that §N looks after its own first.
+   dp-village-64 owner World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-village-64 owner World/Daily Life CAME The households are up at first light, and the day's work starts close to home.
+   dp-village-64 owner PDF/dailyLife GONE dawn_work: People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-village-64 owner PDF/dailyLife CAME dawn_work: The households are up at first light, and the day's work starts close to home.
+   dp-village-64 share World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-village-64 share World/Daily Life CAME The households are up at first light, and the day's work starts close to home.
+   dp-village-77 owner World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-village-77 owner World/Daily Life CAME Fires are lit and the households fed before anyone goes out to the day's work.
+   dp-village-77 owner PDF/dailyLife GONE dawn_work: People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-village-77 owner PDF/dailyLife CAME dawn_work: Fires are lit and the households fed before anyone goes out to the day's work.
+   dp-village-77 share World/Daily Life GONE People stop at the elder's door at first light, and the day's work is talked over there.
+   dp-village-77 share World/Daily Life CAME Fires are lit and the households fed before anyone goes out to the day's work.
+   dp-village-91 owner World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-village-91 owner World/Daily Life CAME Before the day's work begins, someone looks out over the country around to see that nothing is stirring.
+   dp-village-91 owner PDF/dailyLife GONE dawn_work: The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-village-91 owner PDF/dailyLife CAME dawn_work: Before the day's work begins, someone looks out over the country around to see that nothing is stirring.
+   dp-village-91 share World/Daily Life GONE The elder is asked at first light whether all is well before anyone goes out to work.
+   dp-village-91 share World/Daily Life CAME Before the day's work begins, someone looks out over the country around to see that nothing is stirring.
