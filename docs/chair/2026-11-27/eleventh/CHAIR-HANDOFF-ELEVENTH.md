@@ -1168,7 +1168,7 @@ See section 4, newest last.
   VOICES (on d54b266ab; the V-2/V-3 delta follows when VOICES-ENGINE's combined tip comes), RENAME-BUILD (K4's proof, then K3-2),
   SURVEY-TABLE and SURVEY-FINAL (their S-B-4 and S-A-5 builds on the merged branches).
 
-## V41 (17:19 UTC on 2026-11-28): **V-4 RULED (ELEVEN VOICES CURES FROM THE VOICES READER's COLD READ OF C); K3-2's FIVE BUILD JUDGEMENTS RULED**
+## V41 (17:16 UTC on 2026-11-28): **V-4 RULED (ELEVEN VOICES CURES FROM THE VOICES READER's COLD READ OF C); K3-2's FIVE BUILD JUDGEMENTS RULED**
 - **V-4** (`survey/RULINGS-VOICES-ENGINE.md`): a person not in town says nothing (`npc.status`); the governed's lines never in the
   governing's mouth ('depends' built; third-person lines take it alone: 59 of 101 seat-secure quotes on C were wrong); V-2
   narrowed to the cast's own instigator power (it had silenced the losing side in 32 of 84 crises); the occupier's people sign
@@ -1180,3 +1180,6 @@ See section 4, newest last.
   append-only; the chunks by a real build; THE EIGHT UNROUTED CLASSIFIERS MEASURED IN THE PROOF (every power renamed, at least 30
   firings each), routed if any moves, not exempted on a guess; A5's limit stands.
 - READER 124 on the K2-3 delta: DM words rewritten 900 → 0, a revert printing the old name 896 → 0 on C (its 16:37 status).
+- CLOCK NOTE (by `date -u`): V-4 was committed 17:15:54 and V41 17:16:45; the three messages of V-4 and K3-2 went at about
+  17:16 to 17:17, though their text says "17:18"; K2-4 and the S-D go were committed 17:19:13 (their headings first said 17:24,
+  corrected).

@@ -225,7 +225,7 @@ commits after 91a2a825f, read by their own reader.
   moves beyond its own name's occurrences and the kind's verdicts is a finding, traced to its site.
 - (5) A5's NAMED LIMIT (the `government` readers in worldPulse at simulation time): STANDS.
 
-**K2-4 (17:24 UTC; READER 124's note of 17:13 UTC, CONFIRMED by the reader and read by the chair at 864b6e493): THE CURE ADDED A GATE
+**K2-4 (17:19 UTC; READER 124's note of 17:13 UTC, CONFIRMED by the reader and read by the chair at 864b6e493): THE CURE ADDED A GATE
 RED; THE CASCADE's COPY GOES THROUGH THE SANCTIONED SEAM.** `tests/lint/deepCloneHotPath.test.js` ("no bare
 JSON.parse(JSON.stringify) in src/store or src/domain (except clone.js)") reds on 864b6e493 and is green on 71620fe4d: the
 offender is `domain/townRename.js:114` (0e0ca449c), `out = JSON.parse(JSON.stringify(out))`, whose own comment ("the store hands

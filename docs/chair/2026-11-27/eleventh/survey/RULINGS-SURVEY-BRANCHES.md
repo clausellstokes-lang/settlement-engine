@@ -134,7 +134,7 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   printed on a born town that owes, and refused on one that owes nothing; each mutant above reds. SURVEY-TABLE builds it
   right after its merge of the line, as a commit on top; the survey's reader reads it as a delta.
 
-## 17:24 UTC: S-D's §7 (TREATY DEBTS AND TRIBUTE) ACCEPTED; THE CENSUS ON THE MERGED TREE ACCEPTED; S-D's BUILD STARTS NOW
+## 17:19 UTC: S-D's §7 (TREATY DEBTS AND TRIBUTE) ACCEPTED; THE CENSUS ON THE MERGED TREE ACCEPTED; S-D's BUILD STARTS NOW
 - **THE CENSUS** on TABLE's merged tree, by its door (read-only): every row as banked (prosperity 29 (23 | 6), guild 3, presence 1,
   every other row 0, the empty solvency slot 0). Accepted.
 - **§7 (`survey/table/S-D-MONEY.md`, 110c28820): ACCEPTED.** TRIBUTE (DS-DEF-8 UNDER TRIBUTE: 25 | 29 towns, all owing; beside a
