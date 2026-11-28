@@ -187,3 +187,32 @@ and 45f4bc31a): ELEVEN CURES, built after V-3, each red first with the reader's 
   (A), (C), (D), (F), (G), (H)'s plumbing and (J) are built meanwhile. Then the G1-8 measures re-taken (records 0; lines outside the
   quotes 0; share quotes 0; the caps; the most-printed sentence), the count each cure moves, and "TIP?". THE READER reads the whole
   delta from d54b266ab at the end, and goes on with V and its questions meanwhile.
+
+**V-4's FOUR READINGS (VOICES-ENGINE's message at 17:56 UTC; its list at 75051c8ad, not yet pushed when ruled), RULED 17:59 UTC; the chair read
+every line of the four by its own print of `saidLines.js` at 7faf4f8d1:**
+- (B) ACCEPTED, WITH ONE ORDER CHANGE. 'depends' = not a member of the card's power (on the seat's card, not of the seat); ON A HOUSE CARD
+  = not of the house (the builder's reading, accepted: "one who depends on it" is the house's customer, never its own people).
+  'depends' ALONE for seat-secure .1, .2, .3, .4, .6, .7 and grain-ordinary.2 (read: each speaks of the ones in charge from below;
+  .2's old mouth 'member' was wrong for "When the people in charge promise something…" and "Orders come."). Kept: seat-secure .5
+  (the members' own "we") and .8 ('not-member'), temple-ordinary.1. THE ORDER CHANGE: after (B) a member can say only .5 of the
+  secure seat's eight lines, so with the tiers [members, others] nearly every member-voiced secure card would print .5. THE
+  SECURE SEAT's TIERS BECOME [others, members]: the governed are asked first, since seven of the pool's eight lines are theirs.
+  MEASURE it: the secure seat's quotes by line id after (B) and the flip (no line above one in four of the pool's prints).
+- (E) ACCEPTED. crisis.seat's nobody-rules versions declare `succession_void` and all five lines take 'not-seat'; politically
+  fractured is silent in the welcoming temper (every W version of the pool says no one rules: .1 "until someone's in charge" …
+  .5 "settled over a meal"): NAMED FOR THE WRITERS. crisis.war: none (the chair read all twenty: soldiers about, requisition,
+  collaboration, the end of it, each true of a war and of an occupation). crisis.rising: the fighting versions declare
+  `slave_revolt`, the stand-off and unpaid versions `insurgency`: accepted as CONSERVATIVE, not exact (the engine's own insurgency
+  house secrets speak of "the fighting"); no temper falls silent.
+- (I) ACCEPTED, WITH TWO MORE VERSIONS. `town watch` (9 ids; no hired force) for watch .1, .2 W T D, .3 D, .6, .7, .8, AND .3 W ("On a
+  bad night, people bring out hot food for the guards.") AND .3 C ("The guards notice who's out late, and remember."): both are the
+  town's own guard at its rounds, which hired blades are not. `keeps records` (17 ids) for hall .1 W D, .2 T, .5 T C D, .6, .8 T C:
+  accepted. `lodging` loses post_relay_station. NAMED, NOT CHASED: the town crier and the elders still take the hall pool's other
+  lines (quarrels, waiting), since the house family puts them in 'hall'.
+- (K) ACCEPTED, WITH THE SIEGE AS RULED. Every version that claims food to spare (feast.4 T, feast.1 D, feast.4 C, grain-ordinary.2 D,
+  care-ordinary.5 W, fair.5 W) excludes the SIEGE crisis as well as hunger: V-4 (K) said "famine and siege refuse it", and the
+  reader's town (dp-town-89) is under a siege, not a famine. feast.4 T keeps `needs: food ≥ secure`. watch-ordinary.1 W and
+  show-ordinary.5 W exclude threat and unrest: accepted. RED FIRST stays dp-town-89.
+- BUILT SO FAR (A 1764a9292, C 3fc238910, D 47bb00e97, J d1fbbb428, F ed5a32253): noted. F's session case has no red (no person quote
+  moves under a custom tradition in 120 towns): accepted; the session still plans with the screen's inputs, and a case pins
+  that the session's plan equals the screen's.
