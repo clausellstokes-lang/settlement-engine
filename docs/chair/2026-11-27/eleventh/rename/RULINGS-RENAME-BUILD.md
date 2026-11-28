@@ -296,3 +296,8 @@ lose that. RULED: AT THE JOIN, the case is RE-POINTED BY MEANING, as K1's re-poi
 "nothing laid by" alone and prints MODERATE v1; the title and its comment name the new town and why; its row in `K1-REPOINTS.md`. It is
 part of the join's step (4): the join's tests are the line's four reds and nothing else. NOTED: every other red-first case the line's
 cures carry still reds on the base's code under 124's keys (16 of 16), so the line's cure proofs survive the join.
+- K2-6, ITS PROOF NAMES TWO ARMS (18:59 UTC; READER 124 at 18:59 UTC, `tests/build` whole under VERIFY_DIST=1 on FRESH dists, CONFIRMED: 5ad631588
+  609 passed / 13 failed; 864b6e493 607 / 15). The point's two reds are ONE fault, K2-6's: `vendorPdfLazy`'s absence arm AND
+  `engineChunkLazy` :: "no FIX-B2 chunk is pulled into first paint by a modulepreload hint". The other 13 are the base's (engineBundleReplay
+  x3, engineServiceCore x1, engineServiceStoreParity x4, generationWorkerLazy's ceiling x1, vendorPdfLazy's engine-size arm and three
+  first-paint budgets x4), the line's own build rows. The join, after K2-6, shows those 13 on `tests/build` and nothing else.
