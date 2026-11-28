@@ -1,0 +1,695 @@
+[
+ {
+  "src": "line",
+  "rel": "tests/components/defenseRingNoteProjection.test.jsx",
+  "title": "soak1k-10, soak1k-11 and soak1k-41: each prints its seeded variant on the shared tab, three variants in all",
+  "reason": "",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/components/defenseRingNoteProjection.test.jsx",
+  "title": "an unstamped shared record renders the note locally, as before (no seed: the original sentence)",
+  "reason": "",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/components/repeatOnceTonightTraditions.test.jsx",
+  "title": "soak1k-48: the Traditions tab prints \"Kept in Seedtime, the eleventh and twelfth weeks.\" once, and the second tradition names the first",
+  "reason": "",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/components/traditionsSameWindowChain.test.jsx",
+  "title": "soak1k-5441: the same over a two-week window",
+  "reason": "",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/domain/defenseWordsFindings.test.js",
+  "title": "V dp-hamlet-114, -115, -126: the beasts row says no wall, and the wall line is silent",
+  "reason": "",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/domain/dossierSearchTraditions.test.js",
+  "title": "the served page carries drawn rows with descriptions (not vacuous)",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/domain/dossierSearchTraditions.test.js",
+  "title": "searching a word of a served row's description finds that row, carrying the drawn text",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/domain/dossierSearchTraditions.test.js",
+  "title": "every tradition the public search indexes is a served row, by name, chip and text alone",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/domain/dossierSearchTraditions.test.js",
+  "title": "searching the name of a rite the id-derived set holds but the owner's set does not finds nothing",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/domain/dossierSearchTraditions.test.js",
+  "title": "a shared page saved before the traditions were drawn indexes no tradition",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/domain/dossierSearchTraditions.test.js",
+  "title": "the planted house is of the hideable class and the owner's description names it (not vacuous)",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/domain/dossierSearchTraditions.test.js",
+  "title": "on the OWNER's page the tradition is indexed with the owner's description, which names its keeper",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/domain/dossierSearchTraditions.test.js",
+  "title": "on the owner's PLAYER VIEW the description is the reader's, and no tradition object holds the hideable house's name",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/domain/fortuneLastingSentence.test.js",
+  "title": "each of the three drawn wordings is reached (the same merited record under other names)",
+  "reason": "",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/domain/fortuneMeritSentence.test.js",
+  "title": "each of the three wordings is reached (the same merited record under other names)",
+  "reason": "",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/domain/traditionDescription.test.js",
+  "title": "THE DRAW KEY carries the settlement's identity (String(_seed ?? id), the desks' convention): the same rite id in two towns may read differently, and one town reads the same before a save, after it and after a reload",
+  "reason": "",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "a born pool of every tier: every house, person, power and event a reader description names stands in the party link's served document",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "the born town holds a market house to plant on (the arm is not vacuous)",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "the OWNER's page names the house as the rite's keeper",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "the party link's served document does not hold the house, and the reader's description names it nowhere",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "the leaf's second wall: a reader composed over the owner's RAW record (the owner's page in player view) does not name it either",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "the owner's page names the seat that keeps the founding rite now",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "a full-mode share carries the mirror, and the reader's description still drops the criminal owner",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "the save draws the owner's set, in the owner's order, under publicProse.blocks.traditions",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "the party link serves those rows byte for byte, and they are the owner's set, not one derived from id",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "every key under the drawn traditions is clear of the private-key denylist (the projection keeps them all)",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "the drawn rows carry the READER's description: no person, nothing of the hideable class",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "the inversion reads real hideable houses (not vacuous)",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "every hideable house hidden vs none hidden: the rows under publicProse are byte-identical",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "NOT VACUOUS: every town draws rows; the pool holds every class of address, whole houses, veil-22's added eyes, a criminal income above a fitting one, an active crisis",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "ALL AT ONCE: the rows drawn over the record with every address hidden are byte-identical to the rows drawn with nothing hidden; the served rows are the saved rows",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "EACH CLASS ALONE: the drawn rows stand byte for byte, and the served rows are the saved rows",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "NAMES NOTHING HIDDEN: no row names a house hidden whole, a person, a veiled power or a phrase an address removed (all at once, and each class alone)",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "CONTROL: a hidden house's name, or a removed phrase, planted into a row makes the check red",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "CONTROL: the comparator sees a text that does choose by a hidden row (the OWNER's description ranks over the criminal income row)",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "THE CHAIR'S QUESTIONS (a) and (b): with everything hidden, every non-veiled power, the stress readings, every event row and the founding stand",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "NOT VACUOUS: born towns hold a hideable house and a born foundedBy, and a drawn row carries the founding cause",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "CONTROL: the OWNER's founding sentence names the planted value (the plant reaches the leaf)",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "the rows the save draws and every reader description name nothing of the planted house",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "the reader's rows are BYTE-IDENTICAL with foundedBy as born, deleted and planted (the pool does not choose by it)",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "NOT VACUOUS: the house is DM-authored (the catalogue does not know its name), the town's only market, and the town holds a market rite",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "CONTROL: the OWNER's description does change with the function-eye fields removed (the plant reaches the fact)",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "the reader's descriptions of the town's rites are byte-identical with the house's function-eye fields present, hidden by applyVeil, and removed by hand",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "0.10.0 NOT VACUOUS: the full record holds the market (the house, the only one), the floor does not, and the eye reaches the tags",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "0.10.0 THE PROPERTY: no drawn rite stands on the market, and the reader's and the owner's descriptions are byte-identical tags present, veiled and removed by hand",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "0.10.0 CONTROL: a non-hideable catalogue market in the plant's place does draw a market rite (the plant reaches the draw)",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "the OWNER's set is as it was: it admits the market rites by the house's own tags (genesis derives the same three rites either way)",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "the drawn rows are byte-identical with the house's tags present, hidden by applyVeil, and removed by hand",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "NOT VACUOUS: each town holds a rite of the dead and a hideable house, and the hide takes the house and the planted event",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "CONTROL: the OWNER's description names the planted event (the plant reaches the leaf)",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "THE TOOTH: the reader's descriptions and the drawn rows are byte-identical with the house hidden and shown, and name nothing of it",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "the reader names a born event by its kind, never by its name; at least one born rite of the dead carries the cause",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "NOT VACUOUS: the owner's set holds the three rites; the floor drops the middle one from the drawn set",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "the served ids are dense (tradition.shared.0..n-1), carry nothing of the genesis id or the seed, and are byte-identical with the house hidden and shown",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "the OWNER's page keeps the genesis ids",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "NOT VACUOUS: the house is of the hideable class, the catalogue knows its name, it is the only market, and the hide takes it whole",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "CONTROL: the OWNER's set still admits the market rites on it",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "the drawn rows hold no rite that stands on the hideable house, and are byte-identical with it hidden and shown",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "0.10.0 NOT VACUOUS: the house is of the hideable class, the catalogue knows its name, it is the only market, and the hide takes it whole",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "0.10.0 THE PROPERTY: the drawn rows hold no rite that stands on the hideable house, are byte-identical with it hidden and shown, and are the owner's set",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "0.10.0 CONTROL: a non-hideable catalogue market in the criminal house's place draws a rite that stands on the market",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "the premise: births of this engine, stamped 0.10.0, and the hide reaches the house",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "the owner's set is the shared page's drawn set, and the row count a reader sees is the same shown, hidden and veiled",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "NOT VACUOUS: births of this engine; the house is hideable whole, it is the only farmland, the food record names no grain, and the hide takes it",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "THE PROPERTY: the reader's rows are byte-identical with the house shown and hidden whole, hold no rite of the fields, and are the owner's set",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "CONTROL: a NON-hideable farmland house in its place lets the rite of the fields stand, on the owner's set and the reader's rows",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "NOT VACUOUS: born towns of three tiers each hold a hideable house and a rite of the dead, and the plant keeps the house hideable",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "CONTROL: \"The Granary Fire\", where no held name holds \"granary\", is STILL recalled by the reader (the rule is not \"never\")",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "CONTROL: the OWNER's page names the planted event by its own name in every plant (the plant reaches the leaf)",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "THE PLANTS: the reader's descriptions and the drawn rows are byte-identical with the event present and withheld, and recall no fire of two years ago",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "NOT VACUOUS: the description alone makes the power the wanted archetype, it is a field the faction card's eye removes, and the eyes leave the name and category on the floor",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "CONTROL: the OWNER's keeper does change with the description removed (the plant reaches the leaf), for each archetype",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "the READER's descriptions are byte-identical with the power's description present and removed",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "born towns the pool found repeating (Ringthwaite and Bergbrekka among them): no drawn row prints a sentence another row of its town prints",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "THE SAME SET ON EVERY SURFACE: the drawn rows, the player view's search and the leaf over the reader's set read alike; the owner's search and the leaf over the owner's set alike",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "NOT VACUOUS: the owner's set holds the fair between the two; the reader's set drops it; over the owner's set the procession's reader text would move",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ },
+ {
+  "src": "line",
+  "rel": "tests/security/traditionDescriptionSharedPage.test.js",
+  "title": "the drawn rows and the player view's descriptions are byte-identical with the house's function eye open, shut by applyVeil, and its fields removed by hand",
+  "reason": "PARKED AT JOIN: TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; TEST_UNREGISTERED:it; SUITE_NOT_STRAIGHT_LINE:describe",
+  "srcs": [
+   "line"
+  ]
+ }
+]
