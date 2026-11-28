@@ -285,3 +285,6 @@ only on their own house or person card, the dead quoted 0, "the the" 0, the PDF'
   court does not decide by agreement; (b) .12 ("We still do our own work, same as anyone.") and (c) .14 ("A knock at night means someone
   needs help, and we go."; "The late nights don't get paid for.") need `tier: ≤ village` (a small place's members, as the writer itself
   doubted .14 T). .10, .11 and .13 hold for any secure seat. Writer A adds the three to its TSV; VOICES-ENGINE imports A3 and B3 together.
+- 19:05 UTC: "LINES A3 b3b5605c3 (declared)": the chair read the three declarations in the file (.9 needs the card word "a body with members
+  and meetings"; .12 and .14 need `tier: ≤ village`, assertDeclarable passing). ACCEPTED; handed to VOICES-ENGINE with B3 (12a06c035) for
+  one import after its "TIP?".
