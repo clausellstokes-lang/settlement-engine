@@ -151,3 +151,20 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   PROSPERITY family now; SURVEY-FINAL builds FOOD and SAFETY (with S-D-Y1's floor condition and WAR-2 strained #2's declaration)
   after its `tests/lint` sweep reports. Each unit red first, its own commit, its census by its own door; then "TIP?". S-D is read
   as a DELTA by the survey's next independent reader before the survey's join lands.
+
+## 17:37 UTC: SURVEY-FINAL's `tests/lint` SWEEP ON 56dafd580 (233 walkers alone: 224 green, 9 red), RULED
+- **(6) to (9) "red on the base": ONE IS NOT.** `seedLoopTotality` is GREEN ON THE LINE (the chair ran it at 14f4acfd7: 9 of 9) and
+  RED ON 56dafd580 (the chair ran it there: "no NEW bare seed loop anywhere in the test corpus":
+  `tests/domain/display/institutionDescShown.test.js: 2 bare seed loop(s) at line(s) 57, 88 (frozen ceiling 0)`). IT IS FINAL's
+  OWN RED, MIS-FILED AS THE BASE's. CURE: the two loops collect (`tests/helpers/seedFailures.js :: collectSeedFailures`,
+  `expectNoSeedFailures`), its own commit, BEFORE S-D. THE RULE THIS APPLIES (said once): A RED IS THE BASE's ONLY WHEN IT IS
+  RUN RED ON THE BASE; a sweep's attribution runs the red file on the line too. The other three (proseComposed, proseCorpusBytes,
+  siteCoherenceRatchet) are the line's known four.
+- **(2) `ruinFilterRoster`'s new EXEMPT row (d8b2a1d3b, 115 to 116; not yet pushed when ruled): RULED EXEMPT BY THE CHAIR, on
+  the reason category the walker already holds for `impairedListShown.js` and `edit/pools.js`: name-lookup. S-A-5's
+  `editedDescsOf` finds the roster rows of the houses whose DM-edited description it reads; it sums nothing and credits no
+  house with capacity; counting a ruined house's identity keeps the fail-closed rule (two houses of one identity answer
+  neither). The row's text says so, with this date; the chair reads it when pushed.
+- **(1) `mutationCoverageManifest`** (1ad9fa882, a rationale entry): accepted. **(3) to (5)** (`writerReach`'s two named
+  identities; `sovereigntyLightingContract` 3,829 to 3,840 files; `proseWiringCensus`): NAMED FOR THE JOIN, each with its door's
+  check output there; none re-recorded on the branch.
