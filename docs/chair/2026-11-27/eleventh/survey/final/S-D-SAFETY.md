@@ -37,7 +37,7 @@ dp-metropolis-8 beside "A criminal syndicate the city has never rooted out, for 
 | line (home) | declares | pages (C / V) | crime wave | organised crime |
 |---|---|---|---|---|
 | "Visitors feel safe at {S}, and it is plain that somebody keeps it that way." (`DS-DEF-3::Safe#4`) | `guardPresence`, `crisis: any`, `no crisis: threat, unrest` | 0 / 11 | **V 2** (dp-town-100 beside "Crime is on the rise…"; dp-metropolis-96) | V 4 |
-| "The town's record of crimes at {S} is short: there is little crime to write down…" (`DS-DEF-3::Very Safe#5`) | `no guardPresence`, `court or gaol`, `crisis: any` | 10 / 8 | **C 1** (dp-town-97) | C 1 (dp-town-87), V 2 (dp-town-63, dp-town-115) |
+| "The town's record of crimes at {S} is short: there is little crime to write down…" (`DS-DEF-3::Very Safe#5`) | `no guardPresence`, `court or gaol`, `crisis: any` | **0 / 0** (CORRECTED 17:50 UTC: the first count matched every "record of crimes" variant by its opening; the exact line prints on no page of either corpus) | 0 | 0 |
 
 ### S3. The calm Daily Life line beside a crime wave or a coming danger
 
@@ -87,7 +87,7 @@ them.
 | # | line | the row it needs | pages that move (owner) | EMPTY slot? |
 |---|---|---|---|---|
 | Y1 | Very Safe sentence, the "there is little crime" clause | `no crime wave` and `crime: < organized` (the chair rules whether semi-organized is "little crime") keep it; else a twin without the crime claim | **V 20** (organized 19, or a crime wave: 5, one of them semi-organized), 34 with semi-organized | none: the sentence keeps "Visitors can walk anywhere at any hour" + its tail notes |
-| Y2 | `DS-DEF-3::Safe#4`, `DS-DEF-3::Very Safe#5` | add `no crime wave` (and `crime: < organized` to Very Safe#5's "little crime") | V 2 + C 1 (wave); C 1 + V 2 (organized) | Safe and Very Safe pools keep other rows (not counted for EMPTY this round: PLAUSIBLE none) |
+| Y2 | `DS-DEF-3::Safe#4`, `DS-DEF-3::Very Safe#5` | add `no crime wave` (and `crime: < organized` to Very Safe#5's "little crime") | V 2 (Safe#4 beside a wave; CORRECTED: Very Safe#5 prints on no page) | Safe and Very Safe pools keep other rows (not counted for EMPTY this round: PLAUSIBLE none) |
 | Y3 | Daily Life calm C3 | `no crime wave`, `no danger coming` | C 4, V 3 | the calm pool keeps C2 (`crisis: calm`) and its other rows; the slot's EMPTY rule (the pool's own: "where one is held but none is sayable, the EMPTY string") unchanged |
 | Y4 | the two "nothing threatens" NPC rows | add `no danger coming` | C 2 (+ the prosperity row, not counted) | none: each pool keeps `needs: []` rows ("Answers to the seat for every hand and every coin") |
 
