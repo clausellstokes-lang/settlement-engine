@@ -1131,3 +1131,24 @@ See section 4, newest last.
 - **IF OPUS's ALLOWANCE RUNS OUT TOO,** every seat stops until 4 December unless the owner turns on extra usage: the order
   of what the chair keeps running is: the landing of 122 and 123; the ruling on K3; the survey's read; point 124's read;
   the voices; then the rest.
+
+## V39 (16:10 UTC on 2026-11-28): **POINTS 122 AND 123 LANDED** (the line 14f4acfd7, a fast-forward of aef8f9962 at 16:09 UTC); THE SURVEY's MONEY, FOOD AND SAFETY FAMILIES RULED; POINT 124's LANDING-STOPPER RULED AND CURED; THE VOICES' NEW LINES IN, ITS READER STARTED
+- **THE LANDING:** the delta reader (Opus max, session_01FE9mEujPUqPNTuYZXGHaVL; `landing/122/DELTA-READER-122-123.txt`): "2 findings;
+  the cure stands" (records 0 | 0; unexplained lines 0 | 0; 31 mutants, 28 red, 3 equivalent). Its finding 1 (the high rungs
+  beside a tension-only debt) narrowed point 122's claim (122-B-2's fourth addendum) and went to the survey's money family;
+  its finding 2 (two slash sentences) is in the prerelease list. The rows of 122 and 123 and their gate paragraph:
+  `LANDINGS-SIXTH.md` (14f4acfd7). `RED-AT-LINE.tsv`: 72 rows (the herald golden joins). `LINE-NOW.md` brought to point 123.
+  CI's run on 14f4acfd7: TO BE READ BY NAME.
+- **THE SURVEY's SECOND WAVE, RULED (built after the merge):** money (the mis-cast purse clause relabelled: prosperity 29 to
+  0; the real pairs declare; the high rungs too; two fill lines of the chair's for the WEALTHY and PROSPEROUS tiles; a hook is
+  a seed, not a state); food (the Economics tail reads the stores: "…, though little of it is kept for a bad year."); safety
+  (Y1: "little crime" yields to crime in force, two sentences of the chair's, AND a reader's line reads criminal houses and
+  tensions through the veil-invariant floor). All in `survey/RULINGS-SURVEY-BRANCHES.md`.
+- **POINT 124:** READER 124 (Opus max) sent a landing-stopper (a rename rewrote a DM's edited sentence; the AI copy's rename
+  had no shields): **K2-3** ruled and BUILT by RENAME-BUILD (864b6e493; its proofs running; then "TIP? 124 (cure)" and the
+  reader's delta). K3-2 (the stored kind, the ruling reader's five amendments) and K4 (a rename lifts the DM's hide: a
+  security row) wait behind it as point 124b.
+- **VOICES:** the two writers' 126 lines read whole by the chair and fixed; the engine took them (310 said, 53 liar; the card
+  words; 24 re-wordings); "TIP? d3caec7df" ACCEPTED; V-2 (the cause of a crisis never voices it as one who suffers it);
+  READER VOICES (Opus max, session_01FE9mEuANd8e2YPLrTnVjn3) started on d54b266ab.
+- **RUNNING:** READER SURVEY-1B (report about 20:00 UTC), READER 124, READER VOICES, RENAME-BUILD, VOICES-ENGINE (V-2).

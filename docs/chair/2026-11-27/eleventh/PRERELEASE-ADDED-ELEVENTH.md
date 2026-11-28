@@ -116,3 +116,7 @@
   conducting a quiet assessment before enforcement" on a debt crisis 53 to 73 years back; only some hooks carry an age frame
   ("An old story from that time: …", "A letter found this year tells it this way: …"). The reader is counting them by event
   type. OWED: the count, then a rule for a hook's frame by the event's age (measure first; the hooks are stored at birth).
+- **TWO SENTENCES STILL PRINT A SLASH LABEL (the delta reader of 122, finding 2; the base the same):** `display/validationOnPage.js
+  :: resourceGapLines` ("No one here works the gold/silver ore near …", 10 towns of V) and DS-GEN-18 UNWORKED ("No house at …
+  makes a trade of the gold/silver ore around it.", 2). OWED: the same shared `slashInProse` at both fills (a fill only,
+  never a key), red first; a small unit with point 125 or before.
