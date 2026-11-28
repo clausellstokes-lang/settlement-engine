@@ -339,3 +339,48 @@ writer-reach), each walker green after):**
   five test files. A test title that vanishes is a finding unless its case is kept by meaning (a re-point that changed the title, a parameter
   collapsed with every case still run). List every title present at the line (14f4acfd7) or at 124's tip and absent at the join, each with its
   reason; READER 124 checks the list in its last word. NAMED, NOT TRACED is not enough for a landing.
+
+## THE TWELFTH CHAIR (session_01ACmDYYKmPYRrgSezWjBisz; the program on a new account from 22:00 UTC on 2026-11-28)
+
+**"TIP? 124 (join) 1fd9cf0de" TAKEN BY THE CHAIR FROM THE PAUSE FILE (22:14 UTC on 2026-11-28): ACCEPTED FOR THE READER's LAST WORD AND THE SHARDS.** The seat never
+sent it; the join was complete at the pause. THE CHAIR READ the two commits no chair had read: edc9dae70 (K-REG-2 (1): the three
+contracts and the OSR walker's producers arm) and 1fd9cf0de (JOIN.md, docs). The re-record is whole and in ruling OC1's form: one
+cause stated once (K1b: a 0.10.0 town founds its traditions on its id, so the corpus's year re-deals); five introductions, all into
+`applied|tradition` (18 to 23 on both fields: 664 + 10 = 674, 838 + 10 = 848); conservation 424 - 2 = 422; the prose family's corpus
+figures and the walker's three follow the same five; no home, identity or row in or out; every figure carries its dated note. WHAT THE
+CHAIR DID NOT DO: re-derive the figures by the libraries (the reader does, by execution). VETOABLE BY THE OWNER (ruling OC1). A fresh
+READER 124 (session_01ACmDYYkyxAhk4sC2A4TgoG, the top tier at max) gives the join's last word and finishes the first reader's open runs.
+
+**THE FIRST READER's FINDINGS (6) TO (10) (`rename/reader/SECOND-READER-124.txt` at e06e626f2), RULED 22:14 UTC on 2026-11-28. None stops the join.**
+- **K1b-5 (finding 7): THE 0.10.0 TWIN PROVES THE KEY, NOT THE FLOOR.** In `tests/security/traditionDescriptionSharedPage.test.js` the
+  0.10.0 twin survives the reader's mutant M4 (61 of 63): K1b-1 (a)'s twin was TOO NARROW. The behaviour holds (the reader: 90 births,
+  36,592 veil states, shown = hidden = the owner's set); no test holds it. RULED: the twin gains a FLOOR arm that reds on M4 (the derived
+  founding set of a 0.10.0 record is the same with every hideable house shown and hidden, and equals the owner's stamped set), a veil
+  rule, so it is built FIRST: a test-only commit ON THE JOIN's BRANCH, before the shards. The seat shows M4 red.
+- **K2-8 (finding 6): A NAMED LIMIT OF THE CASCADE; K2-1's CLAIM IS NARROWED.** A town renamed to a word its own stored sentences
+  already hold, then renamed again, has that word rewritten too ("Ana keeps the Ford gate" becomes "Ford keeps the Ford gate"). The
+  cascade is a whole-word substitution and keeps no memory of which occurrences were the town's. K2-1's "a rename back is byte for
+  byte" holds only where the new name did not already stand in a home. It needs a DM to pick such a name and then rename again; the
+  reader's 200 C towns: back byte for byte 200 of 200. RULED: (a) a NAMED LIMIT, said in the head of `domain/townRename.js` and in
+  K2-PROOF's limits, in point 124b's first commit (the join's tip is not touched for a comment); (b) MEASURE in 124b, before anything
+  is built: on C and V, the towns whose three homes hold a whole word equal to a WORD of another stored name (a person's first name or
+  surname, a house's or a power's word), by count: if a DM-plausible collision is common, the chair rules a guard; if rare, the
+  limit stands as said.
+- **K5 (finding 8, the older fault the K1 "TIP?" named): A TOWN's NAME MAY OPEN ON ANY CAPITAL.** `stateProse :: properFill` tests
+  `/^[A-Z]/`, so a town named Ögedeidavan or Ásgarth prints no desk blocks, and a rename to an ASCII name lights them (the reader's 200:
+  "beyond the name 0" only on the 195 ASCII towns). That breaks point 124's own claim for those towns. RULED, A UNIT OF 124b: the test
+  reads a Unicode capital (`\p{Lu}`); red first on C dp-thorp-21 ("Ask where Ögedeidavan gets its salt…" prints); MEASURE the towns of
+  C and V whose pages gain blocks (records moved 0) and LIST every other ASCII-only capital test applied to a name in the display code
+  (each cured the same way or named). It moves pages of non-ASCII towns once, before the release.
+- **K6 (finding 9): AN ID-LESS RECORD KEEPS ITS PAGE THROUGH A RENAME.** `normalizeSettlement :: contentId` hashes the name, so a record
+  with no stored id, renamed before its id is saved, re-deals (3 of 3). RULED, A UNIT OF 124b, MEASURE FIRST: where an id-less record
+  can still arise (a save from before ids, an import, a hand-built fixture) and when its id is first stored; then the town's rename
+  stores the id the record derives BEFORE the name changes, where none is stored (an existing field; no new shape). Red first: the
+  reader's three.
+- **(10) A SHARE STAMPED BEFORE A RENAME PRINTS THE OLD NAME (C 200 of 200): THE SHARE LANE's** (K2-1 (iii) said so; A18's family). It
+  joins VEIL-56's list (`PRERELEASE-ADDED-ELEVENTH.md`), to be taken when the share veil resumes, last before the release.
+- **THE READER's JUDGEMENT OF THE RULINGS, TAKEN:** K1b-1 (a) too narrow (K1b-5); K2-1 blind (K2-3 cured its (1) and (2); (6) is K2-8);
+  K2-5 missed (5) (cured, K2-7); the TIP's size line missed (4) (cured, K2-6).
+- **THE ORDER FOR RENAME-BUILD:** K1b-5 on the join's branch, pushed, its new tip told to the chair; then, on 124b's branch, merge the
+  join's branch in (a merge, never a rebase; merged again if the join gains a cure) and go on with the PAUSE-STATE's list (K3-2's five
+  judgements, K3-3, K3-4), then K2-8's measure, K5 and K6, the 124b registers by K-REG, "TIP? 124b".

@@ -269,3 +269,25 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   not be read). THE READER's FLOOR FOR TENSIONS keeps each tension's identity fields (the ones the veil never hides) and strips only the
   hideable ones: `crimeWaveStands` must read identity fields alone (FINAL checks that and says so). Red first: a V wave town's reader page with
   every History address hidden prints (i). The S-E-2 floor (houses) is untouched: the docks stay in it.
+
+## THE TWELFTH CHAIR (session_01ACmDYYKmPYRrgSezWjBisz; the program on a new account from 22:00 UTC on 2026-11-28)
+
+## 22:14 UTC: S-E-3's CURE, RULED (TABLE's measure `survey/table/S-E-3-MEASURE.md` at cc39b20c6: 55 printed notes refused on the final record, on 50 pages)
+- **NO CENSUS ROW IS BANKED AT 55.** A row "at its measure, which may only fall" would write 55 known false lines on 50 pages into a
+  register while their cure exists. THE REASON IN THE MEASURE ITSELF: it was taken on TABLE's tip alone, which does not hold FINAL's
+  view gate. 45 of the 55 are FINAL's by its own claims: the 42 house descriptions (16 Customs house against the docks, 26 Charcoal
+  burner against the forest: S-A-1 on the owner's page, S-E-2 on a reader's) and the 3 guild lines (the census's own `guild` row).
+- **S-E-3-a, THE LINES' OWN CURE, FINAL's:** the 10 left are 8 stress lines on 4 pages (`stressTypes:STRESS_TYPE_SIBLINGS`, refused
+  `institution: temple`; C dp-hamlet-58: "The contested religious authority has left a gap in the institutions that depended on it…")
+  and 2 NPC loyalty hooks (`npcData:NPC_FACTION_LOYALTY`; V dp-metropolis-127 `no route: isolated`; V dp-town-107
+  `population: ≥ middling`). FINAL FIRST SAYS, in ten lines, for each of the two pools: does its tip print the line on those pages (the
+  gate may already hold it); is the declaration true to the words, or a MIS-CAST (does the stress line's sentence need a temple at
+  all?); then, on the chair's word, each is brought under the view gate, red first on the named towns, or its declaration corrected.
+- **S-E-3-b, THE PROPERTY IS MEASURED AGAIN ON THE SURVEY's JOIN** (TABLE and FINAL merged), by TABLE's own instrument on all 1,800
+  (`tools/se3*.txt`, about 33 minutes). EXPECTED: 0 refused-and-printed notes outside the census's own rows. Whatever is left is cured
+  before the join lands, or ruled by name.
+- **S-E-3-c, THEN THE PROPERTY IS HELD AT ITS FLOOR:** a row of the page-clash census (or a walker on its fixed sample) for "every
+  printed side is true on the final record", RECORDED AT THE JOIN's MEASURE AFTER THE CURES (expected 0), which may only fall. TABLE
+  builds it at the join, by the census's own door.
+- THE FIVE UNREAD UNITS OF FINAL (a5aa779cf, 644b22e66, d5c3601e8, c34c45a26, c76b07c6d) are read by the chair at FINAL's "TIP?" and by
+  the survey's reader (session_01ACmDYZqeXRTGgJvU2nF1xo) as part of its delta.

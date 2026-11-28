@@ -359,3 +359,77 @@ measures; THESE GATES ARE OWED before the voices can join. Each its own commit, 
   `isHousePublic(...)`: a VEILED FACE could sign a quote) and 14. `lawful-ousted-4` (without `!n.ousted`: an ousted person could sign) both survive all
   145 voices tests, though the build obeys both on C and V. Both get a case that reds on the mutant; 13 goes in `tests/security` with the
   hideable-house and criminal-house rules (the three veil rules first). Totals: 59 mutants, 35 red, 24 survive (6 tuning, 4 equivalent, 14 unheld).
+
+## THE TWELFTH CHAIR (session_01ACmDYYKmPYRrgSezWjBisz; the program on a new account from 22:00 UTC on 2026-11-28)
+
+**V-8 (22:14 UTC on 2026-11-28; READER VOICES's whole report on 732fd8451, `survey/reader-voices/SECOND-READER-VOICES.txt` at 8f829ba38 on
+`lane/reader-voices-2026-11-28`: "8 findings; the engine does not stand": behaviour stands, the gates fail. THE EIGHT, RULED. The chair read
+`voicePlan.js` whole at 0c07ec484 and the reader's notes on each point before ruling.)**
+- **(1) THE SEVENTEEN LINT REDS: V-7 STANDS AS RULED.** Nothing added.
+- **(2) THE RUIN FILTER IS A TRUTH FAULT, FIRST OF V-7's CURES.** `cardsOf.js` reads the raw `.institutions`: with every quoted house marked
+  ruined, 1,005 of 1,045 stay quoted. RULED: read through `liveInstitutions`; RED FIRST WITH A BEHAVIOUR CASE, not only the walker: a ruined
+  or inactive house is never quoted, and it lends no speaker as a house (its keeper is not spent on it). The seat also says what the
+  Institutions tab SHOWS for a ruined house (the reader did not render it): a card the tab does not show cannot speak; a card it shows as
+  ruined is silent.
+- **(3) THE UNHELD RULES: V-5 STANDS AT FOURTEEN; `floor-no-giveback` IS NOT DROPPED ON "0 OF 300".** A sample that never reaches a branch does
+  not prove the branch dead. THE CHAIR's READING OF THE CODE (PLAUSIBLE, not executed): since V-6, `chooseSpeaker` returns only one who
+  could say a line the record admits, the lines taken earlier aside; in the floor's loop nothing is taken (`quotes.size === 0`), so
+  `speak` always prints and `giveBack` is never reached; nor can a `no-line` card stand when no quote stands. RULED: the seat CONFIRMS IT BY
+  EXECUTION on all 1,800 (a counter in a scratch copy: `giveBack` called 0 times, both call sites). If 0: `giveBack`, its two call sites
+  and the head's sentence about mouths given back are REMOVED as dead code, in one commit, the plans byte-identical on the 1,800; case 10
+  is struck with that reason (a rule with no code needs no case). If not 0: the towns that reach it are the case's towns, and the case
+  reds on the mutant there. (This follows V-6, which stands: next point.)
+- **(V-6) STANDS AS BUILT (13f7757cc); IT IS NOT NARROWED.** The reader: right in aim, too wide; narrower, "keep the line-blind draw and
+  give back the mouth of a card that finds no line". THE CHAIR's REASONS: (a) the pool is SORTED by a line-blind order (temper, tier,
+  rank) and only then filtered, so V-6 is already the least form: the first person in the card's own order who could say a line. A
+  line added moves a card's speaker only where it gives a voice to someone EARLIER in that order who could say nothing before; (b) the
+  narrower form is not stable either: the returned mouth is spent again the day a line answers it, and every later card that drew that
+  person moves; (c) it would leave a card silent wherever the first-drawn person can NEVER say its lines (a seat's member on a seat
+  crisis: all five lines take `not-seat`), which is the draw's fault, not a lawful silence; (d) nothing is released: today's re-deal costs
+  no saved page. WHAT THE READER's NUMBER (31 speakers in 24 towns for one line added to `crisis.seat`) DOES SHOW: the pools hold GAPS, and
+  a gap filled later moves pages. SO, RULED:
+  - **V-6-a, THE GAPS ARE FILLED WITH LINES BEFORE THE RELEASE.** The seat LISTS them from its measure (step 4), as a file for a writer:
+    every card of C and V whose speaker under V-6 is NOT the first of its line-blind order, by pool, the first person's mouth and temper,
+    and why that person could say nothing (no version for the temper; a speaker rule; a card word; a need the record refuses), with counts.
+    The known ones: `crisis.seat` under politically fractured has no welcoming version (V-4 (E), "named for the writers"); `crisis.rising`
+    4; the inn pools 14. The chair then briefs a writer for the content gaps (not for a rule such as `not-seat`, which is meant).
+  - **V-6-b, THE STABILITY CASE SAYS THE RULE EXACTLY.** (i) A copy of every existing line under a new id (same speaker rule, versions and
+    needs) moves no "speaks" and no speaker, on a sample that INCLUDES the five fractured-seat towns of V-6's red-first; (ii) the
+    reader's plant (one `anyone` line in four versions added to `crisis.seat`) moves a card's speaker only to a person EARLIER in that
+    card's line-blind order, or by a mouth spent on such a card: the count on C is stated in the measure.
+- **(4) THE THIN POOLS: NO NEW RULING.** A3 and B3 are imported (a7e761584). The owed measure answers it: `seat-secure.5` under one quote
+  in four; V's most-printed sentence; the person kind's top share.
+- **(5) RULING 7's SENTENCE IS UNTRUE AND IS CORRECTED NOW; ITS CURE IS A UNIT AFTER POINT 124b.** Renaming the ruling power moves 639 of
+  900 C towns, and in 263 a card OTHER than that power's own moves (spent mouths, the tab cap, the floor). A power carries no id: its
+  card keys on its name. RULED: (a) NOW: the heads of `cardsOf.js` and `cardIds.js` say the truth ("a DM's rename of a power re-deals
+  that power's card and, through the mouths it spends and the tab's cap, may move other cards of the page"), with the reader's count;
+  (b) THE CURE (a key for a power's card that a rename keeps) needs a stored field, and point 124b's K3 is where a power's rename stores
+  one (`kind`, by `renameFactionImpl`). It is MEASURED AND PROPOSED at the voices' join with point 124b, goes to a ruling reader before it
+  binds (a stored shape), and is named for the owner. It does not stop the voices' landing: a power's rename is the DM's own act on
+  the DM's own page, and no reader's page holds a quote.
+- **(6) THE LIAR: "AT MOST ONE A TOWN" IS A CAP; THE ONE ALWAYS SPEAKS, AS BUILT.** `composePlan` makes the liar's card a winner outside
+  the odds and the tab budget, first under the cap: C 314 of 314 and V 243 of 243 towns that hold one. RULED: it stands, and it is now
+  SAID (ruling 11 amended in the head of `voicePlan.js`: "the liar's card always speaks, outside the odds and the tab budget, and counts
+  under the tab's cap"). The reason: the lie is the DM's device for a hidden allegiance, it prints only on the owner's own page with the
+  DM's mark, and a device that appears by odds is one a DM cannot rely on. FOR THE OWNER's VETO, with the tuning values: about one town in
+  three of C (314 of 900) and one in four of V (243 of 900) carries a liar's quote.
+- **(7) RULING 9 IS AMENDED: THE CARD's OWN PEOPLE BEFORE THE VARIETY OF TEMPERS.** As built, `chooseSpeaker` sorts "temper not yet heard on
+  the tab" BEFORE the tier: 190 C quotes are signed from a later tier, and in 64 a first-tier person stood unspent all page long (C
+  dp-city-32: the Noble Families' card signed by a banker of the Merchant Guilds while its three members stood unquoted). The chair's
+  ruling 9 was TOO WIDE: it let variety outrank who a card belongs to. RULED: the order is THE TIER FIRST, THEN A TEMPER NOT YET HEARD ON
+  THE TAB, THEN THE RANK: variety chooses among a card's own people, and reaches a later tier only where the earlier tier has no one left
+  who could speak. Red first: C dp-city-32 (a member signs the Noble Families' card). V-5's `variety-off` and `tier-order-off` cases are
+  re-pointed with their meaning kept. MEASURE, before and after, on C and V: quotes signed from a later tier while a first-tier person
+  stood unspent (expect 0 after); tabs holding two quotes in one temper; quotes moved. The words of no line change. (The speakers this
+  moves are moved before any release.) THE NEXT VOICES READER JUDGES THIS RULING BY EXECUTION.
+- **(8) THE LINES LEAVE `data-lazy` FOR A CHUNK OF THEIR OWN.** `data-lazy` grew by 130,117 raw (29,512 gzip) and is imported statically by
+  about 150 lazy chunks (the landing page's lower half, the sign-in page): a visitor who never opens a town fetches every line. That is
+  not "ONE dynamic import". RULED: `src/data/voices/saidLines.js` and `liarLines.js` ride a chunk of their own that ONLY the plan's
+  chunk imports (a `manualChunks` pin, as K2-6's leaf; mind that Rollup folds an unassigned import into a manual chunk); `data-lazy`
+  returns to its base bytes but for hashed names; A BUILD TEST HOLDS BOTH on a fresh dist (no chunk but the plan's imports the lines'
+  chunk; `data-lazy` holds no voices line), red first. ALSO SAID BY THE SEAT: why `relationshipState` lost its own chunk on the tip (the
+  reader's "unsaid chunk move"): restored, or explained in one line. The lines' chunk stays THE OWNER's SIZE SIGNING (about 126 to 130 KB
+  raw, fetched when a town's card first speaks).
+- **THE ORDER FOR THE SEAT:** V-7 with (2) first; the two gate reds; V-5's 13 and 14; then (7), (8), (5)(a), (6)'s head, (3)'s check and
+  removal, V-6-b; then the measures with V-6-a's list; `tests/lint` whole; "IMPORT? <sha>". A fresh independent reader reads the delta
+  from 732fd8451, with the first reader's "coming delta" list (`survey/reader-voices/PAUSE-STATE.md`) and these rulings to judge.
