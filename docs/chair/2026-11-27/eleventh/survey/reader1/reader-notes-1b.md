@@ -504,3 +504,35 @@ is to be re-taken by its door at the join.
   F10b's is 102 on b2a9010fe and 110 on 56dafd580.
 
 ## THE REPORT: `SECOND-READER-SURVEY-1.txt` (499 words), written 19:48 UTC from these notes; every figure in it is above.
+
+# THE S-D DELTA READ (asked 19:56 UTC by the chair: "YOUR NEXT READ: S-D, as a DELTA ... Start with FINAL's S-D now")
+
+## FINAL's S-D: base 07b024fd8 (56dafd580 + two test/manifest commits), tip dd944d83b (11 commits, 23 files: F1, F2, F3, Y2, Y1, Y1-b)
+- SCRATCH: `rs-sdA` (07b024fd8), `rs-sdB` (dd944d83b), `rs-mutSD` (dd944d83b, mutants), `rs-joinSD` (41d8aa4f0 with dd944d83b merged,
+  `--no-commit --no-ff`: "Automatic merge went well", 84 files, defense.generated.js and RECEIPT_POOLS auto-merged, nothing resolved).
+- FULL RENDERS of C and V, base and tip, every surface (chain from 19:57 UTC); then the censuses by their door on `rs-merge2`
+  (41d8aa4f0 + 56dafd580, S-D's base joined) and `rs-joinSD` (S-D's tip joined); then one mutant per cure.
+
+## THE VEIL AND THE CRIME WAVE (CONFIRMED, 20:05 UTC; `bundleX-sdB`, the tree's own `curateModelFor`, `toggleVeilDelta`,
+## `projectShareVeil`, `crimeWaveStands`)
+- A TENSION CARD HAS NO WHOLE ADDRESS. The crime wave's card in the curate model is `{"kind":"tension","id":"tension.crime-wave",
+  "whole":null, "eyes":[description, lastingEffects]}`; the History section's switches are event descriptions, lasting effects,
+  tension descriptions. This is the veil's own doctrine (`galleryVeil.js` header, X-21b): "a card is never hidden whole ... the
+  card's identity fields stay. ONE EXCEPTION (X-21e)": a criminal or clandestine house.
+- EXECUTED: in all 122 V towns with a crime wave, EVERY History address hidden at once (each switch, each card eye): the wave
+  STILL STANDS on the projection, 122 of 122 (`crimeWaveStands(projection)`).
+- SO S-D-Y1's FLOOR PREMISE IS WRONG FOR THE WAVE ("a tension card by card" hideable, `verySafeLineShown.js`'s header; the floor's
+  "every tension out", the chair's 18:55 read): the wave's existence is public, the reader's line may read it on the projection
+  with no tell. Y1-b's claim-free words are needed for the HOUSE (hideable whole, X-21e), not for the wave: on a wave town's
+  reader page the owner's (i), "The {force} keeps order in the streets, but crime is rising all the same.", is true and tells
+  nothing the page does not show.
+- SENT TO THE CHAIR 20:07 UTC (an early note, not a stopper); RULED 20:07 UTC as S-D-Y1-d: a wave town's reader page prints the
+  owner's (i) (the wave is public, X-21b); every other Very Safe town keeps the claim-free sentence (the organised house is hideable
+  whole, X-21e); the reader's tension floor keeps identity fields. FINAL builds it with Y1-c; to be read in the S-E delta.
+
+## PAUSED (20:24 UTC; the owner's word to pause all work, via the chair at 20:22 UTC)
+- Stopped: FINAL's S-D tip render on C (`rs-sdB`, 89 of 900 pages), and the two queued chains (FINAL's V renders; the join's renders,
+  its census and both mutant sets). No mutant had run, so no scratch tree is left mutated. Started nothing new.
+- DONE in S-D before the pause: FINAL's base render on C (07b024fd8; records equal 56dafd580's births, 900 of 900); the veil check
+  of the crime wave (public, X-21b; 122 of 122; ruled S-D-Y1-d); both joins made (84 files, nothing resolved); the explainers and
+  the 18 mutants defined; the chair's S-D rulings read. The state, the exact commands and what comes next: `PAUSE-STATE.md`.
