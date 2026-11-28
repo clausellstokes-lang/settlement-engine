@@ -457,3 +457,16 @@ reader re-checks). ON 124b ALREADY (read at its "TIP?"): the merge cade003d8 (of
 - THE READER's OTHER NOTES OF 23:01: the 55 touched test files on 1fd9cf0de: 927 tests passed, 0 failed; the chair's filed copies of
   its messages hold every number and finding (one paragraph was the chair's condensation: the file's head now says so).
 - THE TAIL OF 124b (K5, K6, K2-8 (b), K2-10, K2-11, K7) goes to a second seat if RENAME-BUILD's context nears its cap.
+
+**23:27 UTC on 2026-11-28: THE JOIN's FINAL TIP 37cb31dfb, TAKEN FOR THE SHARDS AND THE READER's LAST WORD.** Since 8bc227d65: 58f3a1595 (K2-9, THE ONE
+SOURCE CHANGE: `domain/townRename.js`, read whole by the chair on origin: the placeholder is U+E000, the index in private-use digits
+U+E001 to U+E0FF, U+E000: no word character; `rewrite` leaves a home that holds the range; `townNameRewrite` gives null for a name
+that holds it: the builder chose refusal over cleaning the name at the store's door, one rule in one helper: TAKEN); 3ab1f477c (the
+reader's two fail-closed plants as expects); 55d2f0462 (K1b-7, the loops unrolled, expects verbatim); 31c45dbfb (the lighting census
+by its door: parked 511 to 509, titles 32,123 to 32,201, suiteTitles 8,964; one deleted case reds it again); 37cb31dfb (JOIN.md).
+THE BUILDER, CONFIRMED by its execution: the reader's 27 variants all right; of the 77 absent titles the 69 of the parked files
+stand again; security 64 of 64, search 10 of 10; `tests/lint` whole the line's four (`ledgerCitationIntegrity` red only where the
+local ref `review-fixes-2026-07-08` is missing: 10 of 10 with it); first paint on a fresh dist 1,199,290 / 382,633 / 321,364 (+238
+/ +137 / +132 on JOIN.md's earlier figure, K2-9's); `tests/build` under VERIFY_DIST the base's 13. FOR THE OWNER's SIZE SIGNING,
+RE-STATED: point 124's first paint against the line: +2,843 raw / +1,163 gzip / +1,068 Brotli.
+THE SHARDS: LAND124, four, on 37cb31dfb (`shards/prompts/LAND124-1.txt` to `-4.txt`).
