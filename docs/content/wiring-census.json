@@ -23,7 +23,7 @@
   "totals": {
     "pools": 861,
     "blocks": 69,
-    "variants": 3189,
+    "variants": 3191,
     "resolved": 492,
     "unresolved": 369,
     "resolvedWithPredicate": 321,
@@ -11990,8 +11990,9 @@
       "lineDeclares": {
         "crisis: any": 4,
         "crisis: indebted": 1,
-        "no crisis: indebted": 4,
-        "no hunger": 1
+        "no crisis: indebted": 2,
+        "no hunger": 1,
+        "no place debt": 2
       },
       "undeclared": 0,
       "crisisScoped": true
@@ -14894,9 +14895,8 @@
         "crisis": 1,
         "crisis: any": 3,
         "no crisis": 2,
-        "no crisis: indebted": 1,
         "no nothing laid by": 1,
-        "no place debt": 2,
+        "no place debt": 3,
         "place debt": 1
       },
       "undeclared": 0,
@@ -15014,8 +15014,9 @@
       },
       "declares": [],
       "lineDeclares": {
-        "colour": 4,
-        "no crisis: indebted": 1,
+        "colour": 1,
+        "no nothing laid by": 2,
+        "no place debt": 4,
         "no walls": 1,
         "walls": 1
       },
@@ -15037,7 +15038,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 3,
+      "variants": 5,
       "grammars": 1,
       "predicate": [],
       "branchReads": [],
@@ -15072,9 +15073,13 @@
       },
       "declares": [],
       "lineDeclares": {
-        "crisis: any": 2,
+        "crisis: any": 4,
         "gate": 1,
         "market": 1,
+        "no nothing laid by": 1,
+        "no place debt": 2,
+        "nothing laid by": 1,
+        "place debt": 1,
         "stores: ≥ 3": 1
       },
       "undeclared": 0,
@@ -69437,7 +69442,7 @@
       "subject": "WEALTHY",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "5 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",

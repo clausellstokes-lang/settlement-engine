@@ -1055,9 +1055,11 @@ describe('the state-prose reader — law 6, the index-stable draw', () => {
     // C4-SECOND-LINE (G49 (5); CLOSE-11): ONE pool moved, DS-ECO-1 `COMBINATION C4`, n=7 -> n=8 (v8 appended), so n=7 35 -> 34 and n=8 8 -> 9.
     // DISAGREE (PROSE-6, 2026-11-23; the chair's rulings of 03:45 and 03:55 UTC), re-measured after the withdrawal: ONE pool moved, DS-DEF-2 `CHAIN: food trades failing`, n=6 -> n=12 (F1-F6 appended as v7-v12), so n=6 40 -> 39 and n=12 1 -> 2; DS-DEF-2 `Economic Survival: WEAK` stays at n=6 (W1-W3 withdrawn; v1, v2 re-worded in place).
     // SURVEY S-B2 (2026-11-28, the chair's message of 06:05 UTC): FOUR pools moved, by the six new lines: DS-ECO-1 `COMBINATION C3` n=3 -> n=5, DS-ECO-8 `MODERATE` n=4 -> n=5, `COMFORTABLE` n=4 -> n=6, DS-DEF-2 `Economic Survival: STRONG` n=13 -> n=14 (the first pool of 14): so n=5 43 -> 45, n=6 39 -> 40, n=13 2 -> 1, n=14 0 -> 1.
+    // S-D U2 (the chair's rulings of 13:45 and 15:01 UTC): ONE pool moved, DS-ECO-8 `WEALTHY` n=3 -> n=5 (the tile's two fill lines),
+    // so n=5 45 -> 46 (the n=3 group is testable and not listed here).
     expect(rows.filter((r) => !departureTestable(r.n, r.pools)).map((r) => `n=${r.n}: ${r.pools} pools`),
       'the groups too small to test the departure at p = 0.001').toEqual([
-      'n=5: 45 pools', 'n=6: 40 pools', 'n=7: 34 pools', 'n=8: 9 pools', 'n=9: 7 pools', 'n=10: 6 pools',
+      'n=5: 46 pools', 'n=6: 40 pools', 'n=7: 34 pools', 'n=8: 9 pools', 'n=9: 7 pools', 'n=10: 6 pools',
       'n=11: 3 pools', 'n=12: 2 pools', 'n=13: 1 pools', 'n=14: 1 pools',
     ]);
     // The per-pool ceiling and the slot reach, every pool of every group.

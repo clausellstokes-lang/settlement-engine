@@ -485,3 +485,66 @@ describe('SURVEY S-B-4: each of S-B2\'s five debt lines prints where the place o
   }
 });
 
+
+// SURVEY S-D U2, THE MONEY FAMILY (the eleventh chair's rulings of 13:45 and 15:01 UTC on `survey/table/S-D-MONEY.md` §1 and §6):
+// the lines that claim a surplus, money in hand or reserves EXCLUDE `place debt` (the atom, 122-B-5's two legs), not only the
+// indebted crisis; those that claim the town can afford anything at a Critical or Weak row exclude `nothing laid by` too. Each
+// is refused on a born town of the merged tree that printed it beside the fact that rules it out (the measure's towns).
+// RED FIRST: the lines declared `no crisis: indebted` or nothing at all.
+describe('S-D U2: the money lines of the high rungs stand down beside a place debt (and beside nothing laid by where ruled)', () => {
+  const ECO = /** @type {any} */ (DOSSIER_STATE_PROSE_ECONOMY_SB);
+  const C1 = 'COMBINATION C1: a high rung on a working approach';
+  /** @param {string} key `C:<seed>` or `V:<seed>` */
+  const bornAt = (key) => {
+    const [corpus, seed] = key.split(':'); const size = seed.split('-')[1];
+    return generateSettlementPipeline(birthConfig(corpus === 'C' ? { settType: size } : { ...DEFAULT_CONFIG, settType: size, _randomizePriorities: true }), null, { seed, customContent: {} });
+  };
+  /** @param {any} s @param {RegExp} re */
+  const drawnAt = (s, re) => {
+    const { ledger } = withPresumptionLedger(() => { economyDeskRead(s); });
+    const n = ledger.find((x) => x.drawKind === 'K' && re.test(x.pool));
+    return n ? `${n.pool.split('::').slice(1).join('::')}#${n.lineId}` : 'EMPTY';
+  };
+  // [block, pool, vid, the atoms it must exclude]
+  const LINES = /** @type {const} */ ([
+    ['DS-ECO-1', C1, 2, ['place debt']], ['DS-ECO-1', C1, 7, ['place debt']], ['DS-ECO-8', 'MODERATE', 4, ['place debt']],
+    ['DS-ECO-8', 'PROSPEROUS', 1, ['place debt', 'nothing laid by']], ['DS-ECO-8', 'PROSPEROUS', 3, ['place debt', 'nothing laid by']],
+    ['DS-ECO-8', 'PROSPEROUS', 5, ['place debt']], ['DS-ECO-8', 'PROSPEROUS', 7, ['place debt']],
+    ['DS-ECO-8', 'WEALTHY', 1, ['place debt']], ['DS-ECO-8', 'WEALTHY', 3, ['place debt', 'nothing laid by']],
+  ]);
+  test('each money line excludes the atoms ruled (and no longer leans on the indebted crisis alone)', () => {
+    const got = LINES.map(([b, k, v]) => { const d = variantFactDeclaration(ECO[b].pools[k].find((/** @type {any} */ x) => x.vid === v)); return [`${k}#${v}`, [...d.excludes].sort()]; });
+    expect(got.map(([id, ex], i) => [id, LINES[i][3].every((a) => ex.includes(a)), ex.includes('crisis: indebted')])).toEqual(LINES.map(([, k, v]) => [`${k}#${v}`, true, false]));
+  });
+  // [the slot's pool, the line it printed at the merged tree, the town (it owes, or has nothing laid by)]
+  const MOVED = /** @type {const} */ ([
+    [/^DS-ECO-1::/, `${C1}#2`, 'C:dp-thorp-113'], [/^DS-ECO-1::/, `${C1}#7`, 'C:dp-village-21'],
+    [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#1', 'C:dp-thorp-143'], [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#3', 'C:dp-thorp-14'],
+    [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#5', 'C:dp-thorp-113'], [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#7', 'C:dp-village-27'],
+    [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#1', 'V:dp-city-126'], [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#3', 'V:dp-hamlet-130'], [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#3', 'V:dp-village-133'],
+  ]);
+  for (const [slot, line, key] of MOVED) {
+    test(`${key}: ${line} no longer prints beside the fact that rules it out, and the tile is not empty`, () => {
+      const s = bornAt(key);
+      const f = factsAnswered(s, {}).facts;
+      const d = drawnAt(s, slot);
+      expect([atomHolds('place debt', f) || atomHolds('nothing laid by', f), d === line, d === 'EMPTY']).toEqual([true, false, false]);
+    }, 240000);
+  }
+  // THE WEALTHY TILE'S TWO FILL LINES (the chair's words, for the owner's veto; S-B-4: a case per new line): each PRINTS where its
+  // atom holds, and is REFUSED by that atom on a Wealthy town that holds neither (which prints v3, as it did)
+  const FILLS = /** @type {const} */ ([
+    [4, 'nothing laid by', 'V:dp-hamlet-130', '{settlement} is rich, and spends what it has as fast as it comes in.'],
+    [5, 'place debt', 'V:dp-city-126', '{settlement} is wealthy, but it owes a great deal.'],
+  ]);
+  for (const [vid, atom, where, text] of FILLS) {
+    test(`WEALTHY#${vid} ("${text}") prints on ${where} (${atom}) and is refused by \`${atom}\` on V dp-thorp-24 (neither)`, () => {
+      const line = ECO['DS-ECO-8'].pools.WEALTHY.find((/** @type {any} */ x) => x.vid === vid);
+      expect([line.text, [...variantFactDeclaration(line).needs]]).toEqual([text, [atom]]);
+      const on = bornAt(where); const off = bornAt('V:dp-thorp-24');
+      expect([atomHolds(atom, factsAnswered(on, {}).facts), drawnAt(on, /^DS-ECO-8::WEALTHY$/)]).toEqual([true, `WEALTHY#${vid}`]);
+      const r = declarationAdmits(variantFactDeclaration(line), factsAnswered(off, {}).facts);
+      expect([r.refused.includes(atom), drawnAt(off, /^DS-ECO-8::WEALTHY$/)]).toEqual([true, 'WEALTHY#3']);
+    }, 240000);
+  }
+});
