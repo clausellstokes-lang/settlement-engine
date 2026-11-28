@@ -1,0 +1,25 @@
+READER SURVEY-1: 8 findings; TABLE stands; FINAL stands; the merge stands; branch lane/reader-survey-1b-2026-11-28 at this commit
+Verdicts at 41d8aa4f0, 56dafd580 (finding 2 holds at a518d4244, finding 1 at b2a9010fe). 14:11-19:48 UTC; executed unless [R1].
+
+FINDINGS
+1. FINAL b2a9010fe: a DM's words replaced on the Defense surfaces (C dp-town-10). Sent 16:15; S-A-5; 56dafd580: 16/16 typed.
+2. TABLE a518d4244: no test held S-B2's five `place debt` needs (0/105). S-B-4; 41d8aa4f0: 3-4 reds each.
+3. FINAL: no test holds the Tonight sheet's, Session Mode's or Plot Hooks tab's gate (0/496, 0/102), nor the fail-closed default, on both tips.
+4. TABLE a518d4244: S-B2's debt lines false in hook-leg towns, 24 C | 15 V [R1; 122-B-5]; 41d8aa4f0 moves exactly those.
+5. S-A-1 too wide as built: 16 V reader pages print a Customs "by road" line beside their own docks (V dp-metropolis-4); their projection refuses it.
+6. The census answers the record only on `recorded` sides: 14 of 21,155 notes (60 pages) stand on refused atoms, none reader-visible.
+7. FINAL: the PDF drops "Still relevant today" when the gate drops an event's only hook; the History tab keeps it (C dp-hamlet-26).
+8. Pre-existing: S-A-5 matches copies by catalogue id, which 214 C | 265 V Defense copies lack; a Barracks edited after a reopen (C dp-town-2) prints generated words on the Defense surfaces.
+
+(1) Records 0/1,800 per tip; later tips equal the line. TABLE's owner/share/PDF lines: C 240/240/242, V 118/118/136, all S-B2's, at the builder's counts. FINAL: 45/26/45 towns and 1 Tonight (its PROOF). Unexplained: 0. S-B alone: stamp, PDF prose byte-equal 1,800/1,800; 300 rendered towns, 0 lines.
+(3) Census door at TABLE: its register, town by town; exit 0. All hit pages read: (a) 0; (b) S-D's money residue; (c) none.
+(5) S-B2's lines false only in hook-leg towns; v6 true in 97+39; S-A's 46 true.
+(6) Merges clean, disjoint; build 0; boot 9 passed, 2 skipped; nothingLaidBy.js in four closures, not first paint. Records 0; lines the units' exact sum (C 242/240/251, V 164/144/192). Census exit 0: presence 1 to 0, guild 3 to 1, prosperity 29. C dp-hamlet-26's sample drifts (the walker's red [R1]): re-take the register.
+(7) Veil with my plants: 46,793 addresses, 0 findings.
+(8) Findings 1, 8.
+(9) Mutants: TABLE 8/13, the other five at 41d8aa4f0; FINAL 7/10; reproduced. Registers: TABLE's doors exit 0; FINAL's three named reds. economicsTabFlow.test.js reds at load on both TABLE tips (cured after, f48d6ed9b).
+(10) Unsaid: 6cb01c881's vite.config.js; S-A-5's ruin-walker red (2; exempted after, 07b024fd8); printRecordOf owner-only on a reader's Table View.
+
+RULINGS: S-B-4, S-A-5, 122-B-5 right; S-A-1 too wide (re-answer on the projection). S-D (13:45) misses PROSPEROUS v3 and WEALTHY v1 (S-D-MONEY.md has them). THE PROPERTY asks the record, which answers each atom once (11 of 12 rows cannot fail [R1]). Ask the lines: does every line whose words say a side declare it, and is every printed side true on the final record? Both can fail (S-B-4; finding 6).
+
+NOT CHECKED: e2e; deno; the whole check; later tips' full renders.

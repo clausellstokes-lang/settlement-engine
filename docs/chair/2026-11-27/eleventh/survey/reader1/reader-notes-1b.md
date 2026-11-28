@@ -460,3 +460,47 @@ is to be re-taken by its door at the join.
   Tonight 1, 1; session 3, 4; the base-stamped page 26, 26 (TABLE V + FINAL V, town for town and line for line). Unexplained 17:
   V dp-hamlet-106's 15 knock-ons (FINAL's own) and V dp-hamlet-116's 2 (TABLE's own: COMFORTABLE v6 woven at the head of a PDF
   paragraph, the slot filled). NO INTERACTION ON C OR V. With C: THE MERGE MOVES NOTHING THE TWO BRANCHES DO NOT EACH MOVE ALONE.
+
+## (6) THE CENSUS BY ITS DOOR AT THE MERGE — CONFIRMED (18:50 to 19:16 UTC; the scratch merge `rs-merge`, a518d4244 with b2a9010fe
+## merged and nothing resolved; `node scripts/page-clash-census.mjs --workers=4 --out=...`, read-only; `scripts/census-cmp.mjs merge`)
+- EXIT 0 (shrink-only: no row rose); 25.7 min. AGAINST TABLE's REGISTER: presence 1 -> 0 (V dp-metropolis-136 gone: FINAL's
+  charcoal re-answer); guild 3 -> 1 (C dp-hamlet-26 and V dp-hamlet-106 gone: FINAL's hook gate; V dp-hamlet-84 stays, the past
+  compact in History); prosperity 29 -> 29, the same 29 towns (none cured by S-A, as ruled S-A-1 (1)); every other row 0 -> 0.
+  The fixed sample drifts in one town only: "C:dp-hamlet-26: register ["guild"] now []", the walker's red at the join [R1].
+  Notes 629,687 (one fewer than TABLE: the dropped hook's); unconfirmed 150,287 (23.9 %), unchanged.
+- SO THE REGISTER RE-TAKEN BY ITS DOOR AT THE JOIN reads presence 0, guild 1, prosperity 29, the sample's C:dp-hamlet-26 []; nothing
+  else in it moves (the walker re-run on a re-taken register: not done, the register is the door's to write).
+- A SLIP OF MINE (19:16 UTC): my chain's step wrapper redirects to `logs/mutants-mutT.log`, the file whose "done" line
+  `scripts/mutants.mjs` reads to skip, so it truncated the first run's log and TABLE's and FINAL's first mutant sets re-run
+  (scratch trees `rs-mutT`, `rs-mutF`; about 11 min). The first run's per-mutant results are kept (`out/mut-first/`) and recorded
+  above; the re-run is compared with them below.
+- THE RE-RUN OF TABLE's MUTANTS (19:16 to 19:19 UTC, scratch `rs-mutT` at a518d4244): baseline 50 cases 0 red; every count the
+  same as the first run (T1 4, T2 7, T3 5, T4 0, T5 2, T6 0, T7 2, T8 4, T9 3, T10 1). REPRODUCED.
+- THE RE-RUN OF FINAL's MUTANTS (19:19 to 19:23 UTC, scratch `rs-mutF` at b2a9010fe): baseline 39 cases 0 red; every count the
+  same as the first run (F1 8, F2 6, F3 1, F4 1, F5 0, F6 2, F7 2, F8 4, F9 0, F10 0). REPRODUCED.
+- THE CHAIR's FACT (19:27 UTC): SURVEY-TABLE found `tests/ui/economicsTabFlow.test.js` red at load from S-B2 on (plain `factsOf`
+  answers `place debt` UNKNOWN since S-B), cured in f48d6ed9b. By ancestry f48d6ed9b comes AFTER both my TABLE tips (a518d4244 and
+  41d8aa4f0 are its ancestors; it is not theirs). None of my named test runs held that file. To be run by name on both tips when
+  the chain is idle.
+
+## (1) S-B ALONE (6fee24b4e), part 2 — RENDERED, a sample (CONFIRMED, 19:23 to 19:29 UTC; `plan-C6.json`: 150 towns of C, 25 of each size)
+- C: records 150 of 150 equal; the stamp 150 of 150 equal; 0 lines differ on every surface (owner, shared, PDF, Foundry, Tonight,
+  session, the base-stamped page). With part 1 (every record of C and V, stamp and PDF prose byte-equal 1,800 of 1,800).
+- V (19:29 to 19:35 UTC, `plan-V6.json`, 150 towns, 25 a size): records 150 of 150 equal; the stamp 150 of 150; 0 lines on every
+  surface. S-B ALONE MOVES NOTHING THAT PRINTS: CONFIRMED rendered on 300 towns and at the function level on all 1,800.
+
+## (9) FINAL's UNHELD CURES AT 56dafd580 — MUTANTS (CONFIRMED, 19:35 to 19:47 UTC; scratch `rs-mutF4` at 56dafd580; `mutants.json` mutF4)
+- BASELINE 60 files, 672 cases, 6 red: `writerReach.walker` 4 (FINAL's named red for the join, as on b2a9010fe) and
+  `ruinFilterRoster.walker` 2 ("every `.institutions` reader is COMPLIANT or EXEMPT"): S-A-5's new roster read in `editedDescsOf`,
+  which its commit message does not mention; FINAL's 07b024fd8 (AFTER 56dafd580, the chair's aea954408 names it) exempts it, the
+  reader count 115 -> 116.
+- F5b the reader's default failing OPEN, against all 12 files that name FINAL's readers (87 cases): NEW REDS 0. F9b the Tonight sheet
+  from the stored record (496 cases): 0. F10b the Plot Hooks tab ungated (110): 0. F11 SESSION MODE's own gate removed
+  (`SessionMode.jsx:201`, a second site F9 never touched; 496 cases): 0. FINDING 3 HOLDS AT 56dafd580, ALL FOUR BY EXECUTION.
+- THE CHAIR's NAMED FILE, by name (`sh scripts/gate-tail.sh npx vitest run tests/ui/economicsTabFlow.test.js`, 19:47 UTC): a518d4244
+  EXIT 1 and 41d8aa4f0 EXIT 1, each "drawnMember: NOTHING DRAWS at DS-ECO-1 :: COMBINATION C3: the middle rungs · seed
+  "forge_town-b"" at load (0 tests run). FOUND, AND CURED AFTER BOTH TIPS in f48d6ed9b, as the chair says.
+- A CORRECTION OF MINE: F9b's own run is 496 cases (the "583" above is the mutF2 baseline across F9b's and F10b's files together);
+  F10b's is 102 on b2a9010fe and 110 on 56dafd580.
+
+## THE REPORT: `SECOND-READER-SURVEY-1.txt` (499 words), written 19:48 UTC from these notes; every figure in it is above.
