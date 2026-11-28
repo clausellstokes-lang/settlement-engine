@@ -185,3 +185,31 @@ describe('(e) the body verdict keeps through a rename that would flip it', () =>
     }
   }, HEAVY);
 });
+
+// ── (f) THE OFFICE (the chair's ruling K3-3, 18:39 UTC): a sixth verdict ─────────────────────────────────────────────────────
+// `facts/officeForms.js :: officesOf` read the governing ROW's name as a whole-match form key of SEAT_TABLE, so a rename
+// dropped the office and every `office:` line of Daily Life re-dealt (7 of the K3 proof's first 43 C thorps). The rename now
+// stores the office keys the old name held (`kind.office`), and `officesOf` reads them first. Red first: the proof's seven.
+import { officesOf } from '../../src/domain/facts/officeForms.js';
+
+describe('(f) the office verdict keeps through the DM\'s rename of the governing power', () => {
+  const SEVEN = ['dp-thorp-2', 'dp-thorp-9', 'dp-thorp-14', 'dp-thorp-18', 'dp-thorp-28', 'dp-thorp-30', 'dp-thorp-32'];
+  test('the K3 proof\'s seven C thorps: the office keys are the born ones, on the owner\'s and the served record; the kind holds them', async () => {
+    /** @type {string[]} */ const failures = [];
+    // seed-loop: collected — the store's rename is awaited: each seed's checks run in a try and push into `failures`, asserted once after the loop
+    for (const seed of SEVEN) try {
+      const rec = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed, customContent: {} });
+      const born = officesOf(rec);
+      expect(Object.values(born).some(Boolean), `${seed}: the born town holds an office (not vacuous)`).toBe(true);
+      // anchored: the governing row under the new name alone holds no office (the fault the kind keeps off)
+      const g = governingFactionOf(rec);
+      const renamedRowOnly = { ...clone(rec), powerStructure: { ...rec.powerStructure, factions: rec.powerStructure.factions.map((/** @type {any} */ f) => (f === g ? { ...f, faction: NEW } : f)) } };
+      expect(Object.values(officesOf(renamedRowOnly)).some(Boolean), `${seed}: the name alone`).toBe(false);
+      const after = await renameGoverning(storeWith(rec), NEW);
+      expect(officesOf(after), `${seed}: the owner's record`).toEqual(born);
+      expect(officesOf(served(after)), `${seed}: the served record`).toEqual(officesOf(served(rec)));
+      expect(governingFactionOf(after)?.kind?.office, `${seed}: the stored office keys`).toEqual(Object.keys(born).filter((k) => born[k]));
+    } catch (e) { failures.push(`${seed}: ${String(/** @type {Error} */ (e)?.message ?? e).split('\n')[0]}`); }
+    expect(failures).toEqual([]);
+  }, HEAVY);
+});
