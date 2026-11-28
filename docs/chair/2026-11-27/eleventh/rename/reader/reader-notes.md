@@ -326,3 +326,90 @@ Own cloud container. Scratch: /home/user/r124 (outside the repository). Every nu
 - K2-3: right; executed on C (A 900 -> 0; B 0 -> 0; R/P/F byte-identical). K2-4: right (deepClone handles the draft).
 - K2-5 (4) "expect the line's four reds and nothing else": BLIND to the line's pin under K1's key (viabilityTruePage dp-thorp-19,
   red on the merge, green on each side alone). K2-6: right; its rule (a build test read on a fresh dist) is the one I applied.
+- CURES AGAINST KEYS (sideC 18:47-18:48): the line's 9 changed test files on ltb (/home/user/r124/ltb: a03ba9359 with
+  `git checkout 5ad631588 -- src`: the base's src, the line's tests) and on ltt (864b6e493 + merge2's versions of those 9 files:
+  124's src, no line cure). ltb 173 passed / 16 failed; ltt 170 / 17. RED ON BOTH (16): every line red-first case (122-B-2's
+  place-debt tiles dp-thorp-0 / dp-thorp-29 / dp-metropolis-138 / dp-town-83; 122-B-4 / B-5's dp-thorp-8, dp-town-48, dp-thorp-42,
+  dp-thorp-105; 122-B-3's slash label V dp-town-16, V dp-thorp-18, historyTab's three; 123-C2-1's V dp-hamlet-102 and V dp-city-21;
+  helperCarriesNoDesk's two; dossierPhoneFloorAllViews' two baselines): EACH STILL REDS WITHOUT ITS CURE UNDER 124's KEYS: no proof
+  lost. GREEN ON ltb, RED ON ltt (1): dp-thorp-19 "the edge … MODERATE v1" (v4 under the id key): the merge's one red is the key's,
+  not a cure's. (functionEyeCopy: ltt lacks the line's leaf functionEye.js, a file error; the dp-town-120 / dp-town-99 pair is one
+  case under two titles: 124's K1 re-point of a base case, which the merge keeps.) Sent to the chair 18:49 UTC.
+- THE MERGE's AND THE LINE's REAL BUILDS (sideC 18:48-18:50; vendorPdfLazy, VERIFY_DIST=1, each fresh dist): a03ba9359 4 failed / 51
+  passed = THE BASE's FOUR (engine 937,247; first paint raw 1,196,447, gzip 381,470, Brotli 320,296); the merge 5 / 50 = those four
+  + the FIX-B2 absence arm ("narrative-mutations-BNFKr9MZ.js"; raw 1,200,363, gzip 383,053, Brotli 321,545). So on the join, after
+  K2-6, the file should show the line's four and nothing else.
+- tests/build WHOLE, VERIFY_DIST=1, FRESH dists (sideC 18:50-18:58): 5ad631588 609 passed / 13 failed / 6 skipped (69 files);
+  864b6e493 607 / 15 / 6. THE POINT's TWO (green on the base), ONE FAULT (K2-6's): vendorPdfLazy :: the FIX-B2 absence arm, and
+  engineChunkLazy :: "no FIX-B2 chunk is pulled into first paint by a modulepreload hint". THE BASE's 13 (red on both): engineBundleReplay
+  x3, engineServiceCore x1, engineServiceStoreParity x4, generationWorkerLazy's ceiling x1, vendorPdfLazy's engine-size arm and its
+  three first-paint budgets x4. Sent to the chair 18:59 UTC (K2-6's proof should name the second arm).
+
+## (6) ATTRIBUTION OF EVERY RED, BY NAME (sideC 18:58-19:08: the same files on 5ad631588; 864b6e493's runs from sideA)
+- GOLDENS (the 5 red files): base 9 failed = 864b6e493's 9, title for title: dmLayerGoldenIsolation A7, dossierProseManifest x3 (four
+  seeds; the drift arm; the mixed-pool audience arm), generatorGoldenMaster, generatorGoldenMasterLit x3 (no manifest: "the owner's
+  signed capture"), heraldKnowledgeDeskGolden. ALL THE BASE's: the point turns no golden from green to red (content moves inside
+  already-red goldens are not visible by status). None re-recorded.
+- tests/lint (the 11 red files): THE BASE's 4 (red on 5ad631588 too): proseComposed (the shipped corpus reading, shrink-only),
+  proseCorpusBytes RAW and GZIP, siteCoherenceRatchet C1. THE POINT's 10: the seven named registers (newsHeadlineContract and
+  newsVoiceContract file-level; observedShapeReaders "the producers ran"; proseFamilyContract A1; proseWiringCensus x2;
+  sovereigntyLightingContract; writerReach x2 (shapesDigest, the lit arm)) and the cure's deepCloneHotPath (K2-4). Their split by
+  unit: T0b (keys off) running.
+- THE POINT's 10 LINT REDS BY UNIT (lintred-t0b, sideC 19:13-19:16; T0b = 864b6e493 with `pickKeyOf` returning its fallback: K1 and
+  K1b draw on the old keys, every line of code kept): STILL RED with the keys off (4: the code, not the draws): deepCloneHotPath (the
+  cure's, K2-4), proseWiringCensus x2 (K1's holder census: the call sites exist in T0b too), sovereigntyLightingContract (the census
+  counts 124's new test files). GREEN with the keys off (6: the draws): newsHeadlineContract, newsVoiceContract, observedShapeReaders
+  ("the producers ran"), proseFamilyContract A1, writerReach x2 — the executed-corpus registers, as K-REG names them (K1b's, by the
+  ruling; T1b's run in sideD splits K1 from K1b). THE BASE's 4 stay red under T0b.
+- THE DOORS IN CHECK MODE (sideC 19:16-19:20), 864b6e493 / 5ad631588: `node scripts/check-writer-reach.mjs` exit 0 / 0 (both "judged
+  12726 · LIT 705 · LIT-NAME 10615 · DARK 1406 (reviewable 396)"); `check-observed-shape-readers.mjs` 0 / 0 (both "2208 finding(s),
+  exactly matching the frozen inventory"); `wiring-census.mjs --check` 1 / 0 ("docs/content/wiring-census.json is stale": K1's holder
+  census, as K-REG names it); `generate-dossier-state-prose.mjs --check` 0 / 0 (69 state blocks / 3,183 variants); `stable-pick-ids-door
+  .mjs` 0 / 0 (160 scopes, 819 ids: K1 moves no stable pick id). Every door's figure is the base's except the wiring census; the
+  registers' reds live in their walkers (the executed corpus), as K-REGISTERS.md says. 864b6e493's worktree unchanged after every job.
+- FIRST PAINT BY UNIT (queue2 19:20-19:27: fresh `npm run build` at each unit's boundary commit, read by vendorPdfLazy's own arms,
+  VERIFY_DIST=1; raw / gzip / Brotli; modulepreloads):
+  base 5ad631588                         1,196,447 / 381,474 / 320,301   7
+  K1 (52d8d175a)                         1,196,559 / 381,503 / 320,204   7    K1   +112 / +29 / -97
+  + K2's cascade and AI rename (f7649f61e) 1,199,002 / 382,605 / 321,128   8    K2   +2,443 / +1,102 / +924 (narrative-mutations joins)
+  + K1b (beaa3c707)                      1,199,002 / 382,602 / 321,124   8    K1b  0 / -3 / -4 (its code is in the lazy genesis chunk)
+  71620fe4d (+ K2's typing / reads fixes) 1,198,911 / 382,583 / 321,194   8    K2 fixes -91 / -19 / +70
+  864b6e493 (K2-3)                       1,200,363 / 383,033 / 321,507   8    K2-3 +1,452 / +450 / +313
+  TOTAL +3,916 / +1,559 / +1,206 = K1 112 + K2 2,352 + K1b 0 + K2-3 1,452 (raw). The FIX-B2 absence arm reds from f7649f61e on (K2's).
+- THE CURE MOVED NO PAGE (queue2 19:28-19:32: 864b6e493 on C120, 20 births a size, against 71620fe4d's C run; tools/an-diff.mjs ->
+  out/an-tip2C120-tip-C.json): births 120, records moved 0, saved (stamped) 0, stamp 0, served 0, towns with any printed line moved 0
+  (lines gone 0 / came 0) on EVERY surface. So 71620fe4d's C page runs stand for 864b6e493 (a never-renamed town's page).
+
+## THE JOIN, READ AHEAD (lane/stack-124-cure2-2026-11-28 at a1e52d761, fetched 20:00; not yet "TIP?")
+- K2-4 9bccdbe4b: townRename.js `out = deepClone(out)` (domain/clone.js). K2-6 d15169715: `lib/wholeWord.js` (zero imports) holds
+  substituteWholeWord; townRename.js imports the leaf; narrativeMutations.js re-exports it; vite.config.js pins wholeWord.js to the
+  eager 'kernel' chunk BEFORE the narrative-mutations rule (a manual chunk absorbs its unassigned imports). The merge 9e06e5832 (the
+  line at 14f4acfd7): --cc shows dailyLife.test.js's auto-merged hunk only. K2-5 c540f4e62: userEdits.js `ledgerOf(entity)` read once;
+  `rekeyUserEditOriginal` goes through `isEdited` then `ledgerOf` (was `getEditRecord`). K2-7 a1e52d761: the line's case re-pointed by
+  meaning to C dp-thorp-13 (nothing laid by alone, MODERATE v1 under the id key), with a mutant (SOLVENT_LINES' MODERATE v1 row
+  widened to ['owes', 'nothingLaidBy']) said to red it. Nit: K1-REPOINTS.md repeats its new heading.
+- My check when "TIP?" comes (tools/join-check.sh): the observed-shape door; deepCloneHotPath; a FRESH build + vendorPdfLazy,
+  engineChunkLazy and the boot smoke; the cure probe on C's 900 births, hashes against 864b6e493's; the touched tests; tests/lint whole;
+  and K2-7's mutant on a separate worktree.
+
+## (1) V (queue2: base-V 19:32-20:00, tip2-V 20:00-20:25 with its records; tools/an-diff.mjs -> out/an-base-tip2-V.json)
+- 864b6e493 against 5ad631588, V's 900 births: records moved 0; the saved stamp, the stamp and the served document moved 900 (the
+  stamp's picks are K1's keys); every page moved 900 of 900: lines gone 117,911 / came 118,177. By surface (towns): Economics,
+  Defense, Daily Life, Traditions (owner and share), PDF, search 900; Overview 894; Power 886 / 878; Resources 835; History 803;
+  Magic 712; Outlook 487; Foundry Viability 453, NPC Quick Reference 377, Overview 268, Tonight 212; TableView 212; SessionMode 212;
+  Services 67 / 61; Faith 45. (T0b-V, the keys off, for "unexplained": queued.)
+- (4) MISSED HOMES, V (tools/an-homes.mjs on rec-tip2-V): 900 births; a town's name standing in a stored string outside `name` and the
+  homes: 0 (C: 1, the receipt's evidence, ruled); the homes holding it 893; the editable homes holding it: arrivalScene 883,
+  pressureSentence 293, either 892 (the (A) exposure); the town's name inside another stored name 0, equal to one 0 (the (B)
+  exposure, as on C: 0).
+- (A) AND (B) ON V's 900 SAVED BIRTHS, BY THE STORE's OWN ACTIONS (queue2 20:25-20:30; tools/q4cure.probe.test.js on rec-tip2-V, the
+  same records on both trees): ON 71620fe4d (BEFORE): (A) the DM's words rewritten 900 of 900; field != ledger value 900; a revert
+  prints the old name 892 (the new 0); (B) 0 / 0 / 0 / 0, exposure 0 / 0. ON 864b6e493: (A) 0; 0; a revert prints the old name 0,
+  the new name 892; (B) 0 across. HASHES 71620fe4d against 864b6e493: A differs 900 (the cure); B, R, P, F identical 900 of 900.
+  THE 1,800 (C + V): DM words rewritten 1,800 -> 0; ledger disagrees 1,800 -> 0; a revert prints the old name 1,788 -> 0 (the new
+  name 0 -> 1,788); (B) 0 -> 0 on births (my plant shows it).
+- V KEYS OFF (t0b-V, 20:30-20:56; an-diff base-V against t0b-V): records 0, saved 0, stamp 0, served 0, printed lines 0 on every
+  surface: LINES NO UNIT EXPLAINS ON V: 0.
+
+## PAUSED BY THE OWNER (the chair's message of 20:53 UTC): every batch stopped at 20:57:09 (queue2 in ren2-V's first chunk; t1-C and
+## sideD not started). The report is filed PARTIAL; PAUSE-STATE.md holds the runs owed and what the join's reader must check.

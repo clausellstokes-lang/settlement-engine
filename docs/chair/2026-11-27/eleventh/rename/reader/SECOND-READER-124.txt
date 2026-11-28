@@ -1,0 +1,38 @@
+READER 124 (PARTIAL: work paused by the owner, 20:57 UTC): 10 findings; 124 stands on what ran; branch lane/reader-124-2026-11-28 (this file's commit)
+71620fe4d, then its cure 864b6e493; base 5ad631588; every number executed by me. OPEN = not run (see PAUSE-STATE.md).
+
+FINDINGS
+1. STOPPER, CURED (K2-3): domain/townRename.js :: renameTownInRecord rewrote the DM's edited homes; a revert printed the old name
+   (Rathcombe). Store actions on 1,800 births: DM words rewritten 1,800 -> 0; a revert prints the old name 1,788 -> 0. CONFIRMED.
+2. STOPPER, CURED (K2-3): lib/narrativeMutations.js :: applyRenameToAiData had no shields ("Ana Ford" -> "Ana Quillmarsh"). Births
+   exposed: 0 of 1,800. CONFIRMED.
+3. GATE RED (K2-4): tests/lint/deepCloneHotPath, townRename.js:114. CONFIRMED.
+4. GATE RED on a fresh build (K2-6): vendorPdfLazy :: FIX-B2 absence, engineChunkLazy :: modulepreload: narrative-mutations-BNFKr9MZ.js
+   reaches first paint (townRename.js:25). CONFIRMED.
+5. MERGE (K2-7): viabilityTruePage :: "the edge: C dp-thorp-19 … MODERATE v1" (the line's) prints MODERATE v4 under the id key. The
+   line's 16 red-first cases survive 124's keys. CONFIRMED.
+6. K2-1 BLIND: renaming to a word already in a home, then back, is not byte for byte ("Ana keeps the Ford gate" -> "Ford keeps the
+   Ford gate"). CONFIRMED.
+7. security/traditionDescriptionSharedPage :: the 0.10.0 TWIN survives mutant M4 (61/63): it proves the key, not the floor. CONFIRMED.
+8. OLDER: stateProse :: properFill's ASCII /^[A-Z]/: Ö/Á towns print no desk blocks; a rename lights them (C dp-thorp-21
+   Ögedeidavan: "Ask where Ögedeidavan gets its salt…"). CONFIRMED.
+9. normalizeSettlement :: contentId hashes the name: an id-less record renamed before its id is saved re-deals (3/3). CONFIRMED.
+10. A share stamped before a rename prints the old name (C 200/200): the share lane's. CONFIRMED.
+
+(1) Records moved 0 (1,800). Every page re-dealt once: C 900/900 (116,491 lines gone / 116,800 came), V 900/900 (117,911 /
+    118,177). Keys off = base on every surface: unexplained 0 (C 900, V 900). K1 vs K1b split: OPEN (t1-C not run).
+(2) Town renamed (C, 200): beyond the name 0 of 195 ASCII towns; old name printing 0; back byte for byte 200/200. Person 0; import
+    0. V: OPEN (ren2-V stopped at its start).
+(3) 90 births x 36,592 veil states: shown = hidden = owner's (base: 36,592 differ). A22: served page independent of `_seed`; seed
+    never served.
+(4) As ruled but (6); missed homes: C 1 (receipt evidence, ruled), V 0.
+(5) True; K1b's alone: base 15, cure 13, K1b off 15, keys off 15 of 15.
+(6) Cases 498 -> 522, none dropped or loosened; CTR9 verbatim plus twin. Mutants red: keys off 122; K1b off 15 (31 of 47 files; 16
+    OPEN); K2's units 10/3/4/2/2. Doors = base but the wiring census (K1). Lint: 4 base, 10 the point's (6 vanish with keys off;
+    K1 vs K1b: OPEN). Goldens: the base's 9; none re-recorded.
+(7) First paint raw/gzip/Brotli: base 1,196,447/381,474/320,301; K1 +112/+29/-97; K2 +2,352/+1,083/+994; K1b 0/-3/-4; cure
+    +1,452/+450/+313. Generation worker identical; boot smoke green.
+(8) Clean; touched 859/1 (5); observed-shape 3 vs 2 (K2-5); tests/build: the base's 13 + (4).
+(9) K1b-1(a)'s twin too narrow (7); K2-1 blind (1, 2, 6); K2-5 (4) missed (5); the TIP's size line missed (4); the rest right.
+(10) (4)'s chunk; (9).
+NOT CHECKED: the join 1fd9cf0de (read to a1e52d761 only); real PDF bytes, Foundry, saves, AI (stubbed); the whole suite.
