@@ -72,3 +72,28 @@ describe('a hideable house has no public mouth, whatever its family', () => {
     }
   });
 });
+
+describe('a veiled face signs no quote (V-5 case 13, `lawful-no-veil-4`: the chair\'s ruling of 20:20 UTC 2026-11-28)', () => {
+  it('every person who signs a quote, their house record re-stamped veiled, signs nothing on the page', () => {
+    let veiled = 0;
+    const failures = collectSeedFailures([...born.keys()], (seed) => {
+      const s = structuredClone(/** @type {Record<string, any>} */ (born.get(seed)));
+      const before = voicePlanOf(structuredClone(s), { audience: OWNER_AUDIENCE });
+      const signers = new Set([...before.quotes.values()].map((q) => q.speaker.id));
+      expect(signers.size, `${seed}: quotes are signed before the plant`).toBeGreaterThan(0);
+      // the plant: each signer's house record as the public projection reads it (`cardPowers.js :: cardInstitutionVeilOf`),
+      // stamped veiled; the person stays in the town, named and in place
+      for (const n of s.npcs) {
+        if (!signers.has(String(n.id))) continue;
+        expect(n.institution && typeof n.institution === 'object', `${seed}: ${n.name} holds a house record`).toBe(true);
+        n.institution = { ...n.institution, veiled: true };
+        veiled += 1;
+      }
+      const after = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+      const signed = [...after.quotes.values()].filter((q) => signers.has(q.speaker.id)).map((q) => `${q.kind}:${q.id} by ${q.speaker.name}`);
+      expect(signed, `${seed}: a veiled face signed`).toEqual([]);
+    });
+    expectNoSeedFailures(failures, 'no veiled face signs, on every town');
+    expect(veiled, 'faces were veiled (the case has teeth)').toBeGreaterThan(5);
+  });
+});
