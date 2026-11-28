@@ -17,6 +17,7 @@ import { institutionDescription } from '../../../src/components/new/tabs/Institu
 import { buildViewModel } from '../../../src/pdf/lib/viewModel.js';
 import { printRecordOf } from '../../../src/domain/display/printRecord.js';
 import { factsOf } from '../../../src/domain/facts/factsOf.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
 /** @param {string} seed */
 const bornTown = (seed) => {
@@ -54,9 +55,10 @@ describe('S-A site 1: a stored house description re-answered on the final record
   });
 
   it('THE PDF, handed the record gated on the caller\'s thread (S-A-2), prints the same line as the tab', () => {
-    for (const [seed, name] of [['dp-metropolis-4', 'Customs house'], ['dp-hamlet-12', 'Charcoal burner'], ['dp-town-36', 'Toll bridge']]) {
+    const failures = collectSeedFailures([['dp-metropolis-4', 'Customs house'], ['dp-hamlet-12', 'Charcoal burner'], ['dp-town-36', 'Toll bridge']], ([seed, name]) => {
       expect(pdfDescOf(t[seed], name), `${seed} ${name}`).toBe(institutionDescription(houseOf(t[seed], name), t[seed], { audience: 'owner' }));
-    }
+    });
+    expectNoSeedFailures(failures, 'the PDF prints the tab\'s line for every planted house');
   });
 
   it('THE SHARED PAGE: a set that reads the roster (the docks) prints AS STORED; a terrain set is re-answered', () => {
@@ -85,6 +87,6 @@ describe('S-A site 1: a stored house description re-answered on the final record
   });
 
   it('NO BIRTH MOVES: the records are untouched by the print', () => {
-    for (const seed of Object.keys(t)) expect(JSON.stringify(t[seed]), seed).toBe(before[seed]);
+    expectNoSeedFailures(collectSeedFailures(Object.keys(t), (seed) => { expect(JSON.stringify(t[seed]), seed).toBe(before[seed]); }), 'no record moves under the print');
   });
 });
