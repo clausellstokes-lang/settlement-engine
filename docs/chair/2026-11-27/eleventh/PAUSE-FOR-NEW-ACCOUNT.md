@@ -211,7 +211,7 @@ The shas below are what each branch held on origin at 20:27 UTC. §8 gives each 
 **SURVEY-FINAL**
 
 - **Brief:** `prompts/START-SURVEY-FINAL.txt`.
-- **Branch:** `lane/survey-final-wip-2026-11-28`, paused at **7b78be895** (5b2cb3e9c at 20:27). The last code step is c76b07c6d, pushed with the hooks green at 20:58.
+- **Branch:** `lane/survey-final-wip-2026-11-28`, paused at **ca18a1ba1** (5b2cb3e9c at 20:27; 7b78be895 at its first pause line). The last code step is c76b07c6d, pushed with the hooks green at 20:58.
 - **Pause state:** `survey/final/PAUSE-STATE.md`.
 - **Accepted:** S-D (b99b16928) and S-D-Y1-b (dd944d83b).
 - **AT THE PAUSE** (from its own transcript): it had not seen the 20:22 order, so at 20:51 a "now" message interrupted its turn. (The message says "20:53"; the clock said 20:51.) It pushed first, then paused.
@@ -231,7 +231,7 @@ The shas below are what each branch held on origin at 20:27 UTC. §8 gives each 
   - `crimeWaveStands` reads identity fields alone.
   - Red first: a V wave town's reader page, with every History address hidden, prints (i).
 
-  It is NOT among the five, and FINAL's PAUSE-STATE does not list it: it says "OPEN FOR THE CHAIR: None". Most likely the ruling's message never reached the seat, which was inside long runs. Give it to the next FINAL seat explicitly.
+  It is NOT among the five. **Confirmed by the seat at 21:07 UTC:** "your 20:07 (S-D-Y1-d) and 20:22 messages reached me only at 21:03". Its PAUSE-STATE (ca18a1ba1) now names Y1-d as next step 0, with the accepted tips b99b16928 and dd944d83b.
 - **NEXT, IN ORDER:**
   1. **S-D-Y1-d**, red first.
   2. **The S-E census on all 1,800**, using the command in its PAUSE-STATE. It covers records moved, S-E-2's lines (the 16 V metropolises), S-E-4 and S-E-5.
@@ -436,7 +436,7 @@ The shas below are what each branch held on origin at 20:27 UTC. §8 gives each 
 | RENAME-BUILD (124b) | the same | `lane/stack-124-rename-wip-2026-11-28` | 43fb7823e | **235653b91** (20:49): waits at K3-2's 17:16 judgements, K3-3, K3-4; the same pause state |
 | READER 124 | session_01FE9mEv71FELnr3ApKb7im6 | `lane/reader-124-2026-11-28` | 70288ff76 | **e06e626f2** (21:02): report PARTIAL, 10 findings, "124 stands on what ran"; the join 1fd9cf0de not read; pause state `rename/reader/PAUSE-STATE.md` |
 | SURVEY-TABLE | session_01FE9mEwGNazLwRoRVsDL9n7 | `lane/survey-table-wip-2026-11-28` | 436129b01 | **cc39b20c6** (20:35): S-E-3 measured (55 notes on 50 pages), unruled; pause state `survey/table/PAUSE-STATE.md` |
-| SURVEY-FINAL | session_01FE9mEwXWuVSLqCkiwCFHPU | `lane/survey-final-wip-2026-11-28` | 5b2cb3e9c | **7b78be895** (21:03): the five units pushed (c76b07c6d, hooks green); the S-E census stopped at C 900 + V 623; pause state `survey/final/PAUSE-STATE.md`; **S-D-Y1-d owed, not built (§3.2)** |
+| SURVEY-FINAL | session_01FE9mEwXWuVSLqCkiwCFHPU | `lane/survey-final-wip-2026-11-28` | 5b2cb3e9c | **ca18a1ba1** (21:07): the five units pushed (c76b07c6d, hooks green); the S-E census stopped at C 900 + V 623; pause state `survey/final/PAUSE-STATE.md`, with **S-D-Y1-d as its next step 0 (owed, not built; §3.2)** |
 | READER SURVEY-1B | session_01FE9mEv9fVLCMjBpwSkgqKt | `lane/reader-survey-1b-2026-11-28` | c441ef320 | **08bc6f312** (20:28): S-D delta stopped mid-read; pause state `survey/reader1/PAUSE-STATE.md`; pushed with the hook |
 | VOICES-ENGINE | session_01FE9mEupU53vbaDrXb8eaSE | `lane/survey-voices-wip-2026-11-28` | 2cd405c57 | **0c07ec484** (20:28): tree clean at 2cd405c57; the C/V measure stopped 20:25, its command recorded; pause state `survey/voices-engine/PAUSE-STATE.md` |
 | READER VOICES | session_01FE9mEuANd8e2YPLrTnVjn3 | `lane/reader-voices-2026-11-28` | eed10305b | **305dab18d** (20:38): report done at 8f829ba38 ("8 findings; the engine does not stand", §3.3); pause state `survey/reader-voices/PAUSE-STATE.md` (its "coming delta" list is the next voices reader's checklist; its harness, 60 scripts, is lost but described there) |
