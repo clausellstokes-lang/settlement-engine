@@ -26,6 +26,22 @@
 import { crimeWaveStands } from '../facts/lawBand.js';
 import { criminalStructureKeyOf } from '../facts/criminalStructureKey.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
+import { factsOf } from '../facts/factsOf.js';
+import { resolveDeclared } from '../facts/drawDeclared.js';
+import { VERY_SAFE_LINES } from '../../data/verySafeLines.js';
+
+/**
+ * S-D-Y1-c: one cell of the declared table drawn through the door on the record's facts (the "streets" form needs
+ * `tier: ≥ village`; below a village its twin), the force filled after the draw.
+ * @param {keyof typeof VERY_SAFE_LINES} cell @param {object} record @param {string | undefined} force @returns {string}
+ */
+function said(cell, record, force) {
+  const set = VERY_SAFE_LINES[cell];
+  const r = resolveDeclared(/** @type {ReadonlyArray<unknown>} */ (set), { facts: factsOf(/** @type {never} */ (record)), poolId: `verySafeLines.${cell}`, drawKind: 'T' });
+  const row = /** @type {{ text?: unknown } | string | null | undefined} */ (r.line);
+  const text = typeof row === 'string' ? row : typeof row?.text === 'string' ? row.text : set[set.length - 1].text; // nothing admitted: the twin (no claim of streets)
+  return force ? text.replace('{force}', force) : text;
+}
 
 /** The stored Very Safe sentence and its force (`safetyProfile.js`: "; the {lawRef} sees to that", absent with no force). */
 const STORED = /^Visitors can walk anywhere at any hour, and there is little crime(?:; the ([^.;]+?) sees to that)?\./;
@@ -43,17 +59,15 @@ export function verySafeLineShown(text, record, options = {}) {
   if (!m) return text;
   const force = m[1];
   // S-D-Y1-b: the reader's line, the same in every case (it reads no house and no tension)
-  if (audience === 'reader') return text.replace(m[0], force ? `The ${force} keeps order in the streets.` : 'Order holds in the streets.');
+  if (audience === 'reader') return text.replace(m[0], said(force ? 'reader' : 'readerNoForce', record, force));
   const r = /** @type {{ institutions?: unknown }} */ (record);
   // the owner's: the houses in business (`liveInstitutions`, the ruin filter: a ruined guild is no organised crime now)
   const houses = liveInstitutions(/** @type {never} */ (r));
   const wave = crimeWaveStands(r);
   // an organised criminal HOUSE (the structure ladder over the houses alone: a criminal power with no premises is not one)
   const organised = criminalStructureKeyOf(/** @type {never} */ ({ institutions: Array.isArray(houses) ? houses : [] })) === 'organized';
-  const sentence = wave
-    ? (force ? `The ${force} keeps order in the streets, but crime is rising all the same.` : 'Order holds in the streets, but crime is rising all the same.')
-    : organised
-      ? (force ? `Visitors can walk anywhere at any hour, though what crime there is keeps to the back rooms; the ${force} sees to the streets.` : 'Visitors can walk anywhere at any hour, though what crime there is keeps to the back rooms.')
+  const sentence = wave ? said(force ? 'wave' : 'waveNoForce', record, force)
+    : organised ? said(force ? 'house' : 'houseNoForce', record, force)
       : null;
   return sentence ? text.replace(m[0], sentence) : text;
 }

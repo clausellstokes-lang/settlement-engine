@@ -30,8 +30,9 @@ import { isHideableHouse } from '../../src/domain/people/cardVeil.js';
 import { crimeWaveStands } from '../../src/domain/facts/lawBand.js';
 import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+import { deriveSafetyLine } from '../../src/domain/display/defenseDisplay.js';
 
-const STORED = /Visitors can walk anywhere at any hour, and there is little crime; the ([^.;]+) sees to that\./;
+const STORED = /Visitors can walk anywhere at any hour, and there is little crime(?:; the ([^.;]+) sees to that)?\./;
 const WAVE = (force) => `The ${force} keeps order in the streets, but crime is rising all the same.`;
 const READER = (force) => `The ${force} keeps order in the streets.`;
 const HOUSE = (force) => `Visitors can walk anywhere at any hour, though what crime there is keeps to the back rooms; the ${force} sees to the streets.`;
@@ -117,6 +118,26 @@ describe('S-D-Y1: the Very Safe sentence on the owner\'s page, and the reader\'s
   it('S-D-Y1-b: the control V:dp-town-6 (neither), on a reader\'s page, reads the same sentence', () => {
     const force = t['dp-town-6'].economicState.safetyProfile.safetyDesc.match(STORED)[1];
     expect(verySafeSentence(defenseText(galleryPayloadFor(t['dp-town-6']), false))).toBe(READER(force));
+  });
+
+  const SMALL = ['dp-thorp-41', 'dp-thorp-66', 'dp-thorp-138', 'dp-hamlet-77', 'dp-hamlet-109', 'dp-hamlet-120', 'dp-hamlet-124', 'dp-hamlet-148'];
+  it('S-D-Y1-c: the eight small V Very Safe towns: the reader\'s sentence names no streets ("…keeps order here." / "Order holds here.")', async () => {
+    for (const seed of SMALL) if (!t[seed]) t[seed] = born(seed);
+    const failures = collectSeedFailures(SMALL, (seed) => {
+      const m = String(t[seed].economicState.safetyProfile.safetyDesc).match(STORED);
+      expect(m, `${seed} stores the Very Safe sentence`).toBeTruthy();
+      const want = m[1] ? `The ${m[1]} keeps order here.` : 'Order holds here.';
+      expect(String(deriveSafetyLine(galleryPayloadFor(t[seed]), { audience: 'reader' })).startsWith(want), seed).toBe(true);
+    });
+    expectNoSeedFailures(failures, 'no small place is told about its streets');
+  }, 240000);
+
+  it('S-D-Y1-c: a crime wave planted on a small Very Safe town: the owner\'s (i) is the twin without streets', () => {
+    const town = t['dp-thorp-41'];
+    const planted = { ...town, history: { ...town.history, currentTensions: [...(town.history?.currentTensions || []), { type: 'crime_wave', name: 'Crime Wave' }] } };
+    expect(crimeWaveStands(planted)).toBe(true);
+    const force = String(town.economicState.safetyProfile.safetyDesc).match(STORED)[1];
+    expect(String(deriveSafetyLine(planted, { audience: 'owner' })).startsWith(`The ${force} keeps order, but crime is rising all the same.`)).toBe(true);
   });
 
   for (const seed of ['dp-city-104', 'dp-city-26']) {
