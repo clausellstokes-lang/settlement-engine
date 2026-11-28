@@ -15,6 +15,6 @@
   the atom its reader reads; the two `≤ comfortable` lines too, one new band atom only if none exists); money REAL: C1#2,
   MODERATE#4 exclude place debt; WEALTHY#3, PROSPEROUS#1/#3 exclude nothing laid by (chair's two fill lines if a tile empties);
   STRUGGLING#5 needs place debt; SOFT no cure; A HOOK IS A SEED: no hook declares. BUILT ONLY ON THE MERGED TREE.
-- §5 DS-GEN-3/7/11: drawn, printed nowhere. §6 high rungs ACCEPTED (15:01); WEALTHY fills: "…spends what it has as fast as
-  it comes in." (needs nothing laid by) and "{settlement} is wealthy, but it owes a great deal." (needs place debt), the
-  chair's words for the owner's veto; any other empty on the merged tree: name the towns, the chair gives words. NEXT: the tip.
+- MERGED the line (268961832; 14f4acfd7): records 0|0 vs the line; place debt 63|61; innocents 0; empties 0|0; census as banked.
+  S-B-4 (431190cee, treaty rows 8bee6b492) ACCEPTED. S-D-MONEY §7: tribute beside a claim 5|12, all ADEQUATE (soft); treaty 0.
+- NEXT: S-D is built on the merged tree after the survey's reader reports (about 20:00 UTC); the chair sends the word.

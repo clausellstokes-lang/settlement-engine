@@ -206,3 +206,56 @@ words my text match does not catch. The ids are vids, so they match the reader's
 - **The census after the build.** Every line above declares the `place debt` row's side b, so the row counts them. They
   are refused wherever `place debt` holds, so the census's money pair is 0. That is to be shown by the census run on the
   merged tree.
+
+## 7. TREATY DEBTS AND TRIBUTE BESIDE A MONEY CLAIM (the chair's ruling of 16:35 UTC; merged tree 8bee6b492)
+
+**THE RULING.** A line keyed on a STATE IN FORCE that makes its debt true is allowed by name, and the walker's row names
+that state. It does not join `place debt`.
+
+**THE TREATY DEBTS (DS-WAR-2 `economic · *`, DS-WAR-5 `a stream: true treaty term (the installment shape)`)**
+- They draw only from a campaign's war picture: `WarTab.jsx :: readWarPicture` from the campaign store, routed through
+  `warFaithDeskRungs`.
+- The corpora C and V are standalone births with no campaign and no treaty, so they print on **0 of 1,800**.
+- Measuring them beside a money claim needs a campaign world, which is not in this survey's corpora.
+- Their words, as the chair asked:
+  - WAR-2 `economic · honored`:
+    - #1 "The tribute out of {settlement} goes out on time and in full; the wagons are loaded on the day, and the clerks who
+      load them have stopped remarking on it."
+    - #2 "What the town owes {counterpart} it pays, and pays without incident, and the paying has become one of the ordinary
+      burdens of the year."
+    - #3 "{settlement} has paid this tribute for {timeband_span} and never once missed it, and takes no pride in that."
+  - WAR-2 `economic · strained`:
+    - #1 "The tribute out of {settlement} is handed over, and handed over grudgingly…"
+    - #2 "The granary stands lighter than it should at {settlement}, and the lightness is the bill of the war, still being
+      settled."
+    - #3 "What {settlement} sends {counterpart} is still going and is going more slowly each season…"
+  - WAR-2 `economic · defaulted`:
+    - #1 "The wagons out of {settlement} have stopped. What was promised to {counterpart} is no longer being sent…"
+    - #2 "The town has stopped paying and has not said so formally…"
+    - #3 "{settlement} has defaulted on what it owed {counterpart}, and what happens next is entirely {counterpart}'s decision."
+  - WAR-5 installment:
+    - #1 "{settlement}'s accounts pay {counterpart} every season under {term}; it goes out without anyone deciding to send
+      it, and stopping would take a decision."
+    - #2 "{settlement} sends what it owes on schedule, with {timeband_span} still to go: the bill for the war, still being
+      paid."
+    - #3 "The payment leaves {settlement} each season on its own, and nobody in the hall wants to be the one who stops it."
+
+**TRIBUTE (DS-DEF-8 `override: UNDER TRIBUTE`, keyed on the indebted crisis)**
+- **METHOD.** The function level, on 1,800 births of the merged tree: the economy and defence desks under the ledger, and
+  the viability verdict.
+- **Where it draws.** On **25 | 29** towns, and `place debt` holds on every one.
+- **Beside a money claim** (any S, Y or F line of §1 and §6, or a viability solvency row): **5 | 12** towns. In every case the
+  claim is DS-DEF-2 Economic Survival ADEQUATE #1, #2 or #3: C #2 ×3, #1 ×1, #3 ×1; V #2 ×5, #1 ×3, #3 ×4. No declared
+  solvency line and no viability row prints beside tribute.
+- **Three, quoted:**
+  1. C:dp-town-77 (Dionchorion): "Dionchorion can pay for its own emergencies for a while, but every hard season brings the
+     end of the money closer." beside "Every year the debt stands, less of Dionchorion's money reaches its defence."
+  2. C:dp-town-94 (Zoltanbulag): "Zoltanbulag can pay for a crisis of the ordinary length; a few months into a longer one, the
+     money would run out." beside "At Zoltanbulag the debt is paid before the guards are, and every guard knows it."
+  3. V:dp-town-23 (Steinkoppel): "Steinkoppel can fund a short crisis. A long one begins eating reserves within a few months,
+     and the reserves are not deep enough to hide that from anybody." beside "Every year the debt stands, less of
+     Steinkoppel's money reaches its defence."
+- **MY READING: no contradiction.** These are thin, limited funds beside a debt that drains them. That is the ADEQUATE pair
+  already ruled SOFT at 13:45 (RULING-R's R5 soft pair), and the tribute line only says where the money goes.
+- **Not money.** On V dp-town-60 and dp-town-65 the tribute stands beside DS-ECO-8 COMFORTABLE's "…the stores are more than
+  the season needs". That is a claim about food stores, so it is the FOOD family's, not money's.
