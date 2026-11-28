@@ -8,7 +8,7 @@
   "The reviewable slice is computed by RULE (reviewableDark), never hand-listed."
  ],
  "schema": 1,
- "frozenAtSha": "6db89ad83ff106611d091b4e881469f49f4e6c42",
+ "frozenAtSha": "c1e91045f4637112a020012a126f246e667f9520",
  "charter": "§18.1 WRWALKER Car 1 (HORIZON) — chair-signed vetoably at the INSTR-WRW pre-stage",
  "minRows": 40,
  "corpusMeta": {
@@ -24,7 +24,7 @@
  },
  "shapesDigest": "08f7da56b2160301febc02295cbbbfe5d550cc5531df11bfbd41a373d77bf584",
  "detectorDigest": "ef804a6642b3a2a2045c233036156113bf391d135a8edd59ff81c061bde34893",
- "verdictDigest": "d535af85c46bf72c25f104855735857c6ac468b90a10c0ff197ff99e0ec4d880",
+ "verdictDigest": "92e588dce49177c822503dfbcb451f887a1136781f12386750d0d34fe6bcf466",
  "surfaceRoots": {
   "web": [
    "src/main.jsx"
@@ -72,9 +72,9 @@
   "json-export"
  ],
  "closureSizes": {
-  "web-display": 807,
-  "web-transitive": 1106,
-  "dossier-pdf": 662,
+  "web-display": 809,
+  "web-transitive": 1114,
+  "dossier-pdf": 671,
   "campaign-pdf": 230,
   "world-book": 245,
   "foundry": 540,
@@ -83,23 +83,23 @@
  },
  "population": {
   "judged": 12726,
-  "lit": 705,
-  "litName": 10615,
+  "lit": 706,
+  "litName": 10614,
   "dark": 1406,
   "thinKeys": 16769,
   "thinShapes": 1203,
   "knownShapes": 545
  },
  "scanStats": {
-  "files": 1914,
-  "sites": 44905,
-  "propRead": 42620,
+  "files": 1924,
+  "sites": 45152,
+  "propRead": 42857,
   "elemRead": 2,
-  "destructure": 2262,
+  "destructure": 2272,
   "inOp": 21,
-  "rGrades": 8085,
-  "nGrades": 1899012,
-  "resolvedReceivers": 8986
+  "rGrades": 8122,
+  "nGrades": 1912918,
+  "resolvedReceivers": 9022
  },
  "registerDigest": "66919206e4d932964430d33786b44f7d6de17566cc52e83fc5ee83647e2cfbf5",
  "pendingSurfaceCeiling": 0,
@@ -20009,7 +20009,7 @@
   "recentConflict on powerStructure": "campaign-pdf=R dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=R",
   "stability on powerStructure": "dossier-pdf=R foundry=R web-display=R web-transitive=R",
   "behaviour on presentation": "dossier-pdf=R foundry=R web-display=R",
-  "disposition on presentation": "web-display=N web-transitive=N",
+  "disposition on presentation": "dossier-pdf=R web-display=N web-transitive=R",
   "impression on presentation": "",
   "kind on pressureEvidence": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
   "score on pressureEvidence": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
