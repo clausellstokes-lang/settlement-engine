@@ -19,6 +19,13 @@
  * can contradict, so on a READER's page EVERY stored Very Safe sentence reads "The {force} keeps order in the streets." (no
  * force named: "Order holds in the streets."), the first half of the owner's (i), in every case: it reads no house and no
  * tension at all. No veil state moves the reader's line; the owner's names both.
+ * S-D-Y1-d (the chair's ruling of 20:06 UTC, amending Y1-b): the premise "a tension card is hideable card by card" was wrong. A
+ * card is never hidden whole (X-21b, `galleryVeil.js`'s head: its identity fields stay); only a criminal or clandestine HOUSE
+ * hides whole (X-21e). A crime wave's EXISTENCE is public, so on a READER's page a Very Safe town WITH A CRIME WAVE reads the
+ * owner's (i) (its twin below a village): the line shows nothing the page does not. Every other Very Safe town keeps Y1-b's
+ * claim-free sentence (an organised house can be hidden whole, so the reader never reads it). THE READER's FLOOR FOR TENSIONS:
+ * the wave is read over each tension's identity fields alone (`TENSION_IDENTITY`, the veil's `CARD_KINDS.tension.floor`, held
+ * equal by the test), never a hideable one; `lawBand.js :: crimeWaveStands` reads `currentTensions[].type`, an identity field.
  *
  * Pure: no randomness, no clock, no write. An audience not stated returns the line as handed (fails closed).
  * @enforced-by tests/security/verySafeLineFloor.test.jsx
@@ -43,6 +50,22 @@ function said(cell, record, force) {
   return force ? text.replace('{force}', force) : text;
 }
 
+/**
+ * S-D-Y1-d: a tension card's identity fields, the ones the veil never hides (`galleryVeil.js :: CARD_KINDS.tension.floor`;
+ * not imported: the veil imports this leaf's caller, `defenseDisplay.js`). Held equal by `tests/security/verySafeLineFloor`.
+ */
+export const TENSION_IDENTITY = Object.freeze(['id', 'name', 'title', 'type', 'factions', 'severity']);
+
+/**
+ * The reader's floor for tensions: the record's live tensions, each stripped to its identity fields.
+ * @param {unknown} record @returns {{ history: { currentTensions: Array<Record<string, unknown>> } }}
+ */
+function tensionFloorOf(record) {
+  const t = /** @type {{ history?: { currentTensions?: unknown } | null } | null} */ (record)?.history?.currentTensions;
+  const list = Array.isArray(t) ? t : t ? [t] : [];
+  return { history: { currentTensions: list.filter((x) => x && typeof x === 'object').map((x) => Object.fromEntries(TENSION_IDENTITY.filter((k) => k in /** @type {object} */ (x)).map((k) => [k, /** @type {Record<string, unknown>} */ (x)[k]]))) } };
+}
+
 /** The stored Very Safe sentence and its force (`safetyProfile.js`: "; the {lawRef} sees to that", absent with no force). */
 const STORED = /^Visitors can walk anywhere at any hour, and there is little crime(?:; the ([^.;]+?) sees to that)?\./;
 
@@ -58,8 +81,11 @@ export function verySafeLineShown(text, record, options = {}) {
   const m = STORED.exec(text);
   if (!m) return text;
   const force = m[1];
-  // S-D-Y1-b: the reader's line, the same in every case (it reads no house and no tension)
-  if (audience === 'reader') return text.replace(m[0], said(force ? 'reader' : 'readerNoForce', record, force));
+  // S-D-Y1-b and -d: the reader's line reads no house; a crime wave (public: its identity fields are never hidden) gives (i)
+  if (audience === 'reader') {
+    const cell = crimeWaveStands(tensionFloorOf(record)) ? (force ? 'wave' : 'waveNoForce') : (force ? 'reader' : 'readerNoForce');
+    return text.replace(m[0], said(cell, record, force));
+  }
   const r = /** @type {{ institutions?: unknown }} */ (record);
   // the owner's: the houses in business (`liveInstitutions`, the ruin filter: a ruined guild is no organised crime now)
   const houses = liveInstitutions(/** @type {never} */ (r));

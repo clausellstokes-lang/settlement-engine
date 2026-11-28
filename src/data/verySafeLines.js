@@ -5,8 +5,9 @@
  * Each cell is a declared set drawn through the door (`domain/facts/drawDeclared.js :: resolveDeclared`) on the finished
  * record's facts: a sentence that names the streets declares `tier: ≥ village`; below a village its twin (`twinOf`) prints.
  * `{force}` is the force the stored sentence names (`safetyProfile.js`: "; the {lawRef} sees to that"), filled after the draw.
- *   reader / readerNoForce  a READER's page, every stored Very Safe sentence (Y1-b: it reads no house and no tension)
- *   wave / waveNoForce      the owner's (i): a crime wave in force
+ *   reader / readerNoForce  a READER's page, every stored Very Safe sentence with no crime wave (Y1-b: it reads no house)
+ *   wave / waveNoForce      the owner's (i): a crime wave in force; and a READER's, where the wave stands (S-D-Y1-d: a
+ *                           tension's existence is never hidden, X-21b)
  *   house / houseNoForce    the owner's (ii): an organised criminal house on the live roster, no wave
  * Read by `domain/display/verySafeLineShown.js`.
  *

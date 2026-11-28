@@ -16,6 +16,13 @@
  * keeps order in the streets." (no force named: "Order holds in the streets."), the first half of the owner's (i), in every
  * case: the five V towns whose crime wave a reader's page shows (dp-city-8, dp-city-104, dp-city-143, dp-metropolis-8,
  * dp-metropolis-89) no longer read "there is little crime" beside the wave's card.
+ * S-D-Y1-d (the chair's ruling of 20:06 UTC, amending Y1-b; READER SURVEY-1B's note, CONFIRMED by its execution): a tension's
+ * EXISTENCE IS NEVER HIDDEN (X-21b: a card is never hidden whole, its identity fields stay; only a criminal or clandestine HOUSE
+ * hides whole, X-21e), so a reader's line may read the wave: on a READER's page a Very Safe town WITH A CRIME WAVE reads the
+ * owner's (i) ("The {force} keeps order in the streets, but crime is rising all the same.", its twin below a village); every
+ * other Very Safe town keeps Y1-b's claim-free sentence (an organised house can be hidden whole, so it is not read). The
+ * reader's wave is read over the tensions' identity fields alone. The shown-against-hidden arm hides through the VEIL: every
+ * History address at once (the old "tensions hidden" plant emptied `currentTensions`, a state no veil can reach, X-21b).
  */
 import React from 'react';
 import { describe, it, expect, beforeAll, afterEach } from 'vitest';
@@ -25,7 +32,8 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { withPublicProse } from '../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
-import { galleryPayloadFor } from '../../src/domain/display/galleryVeil.js';
+import { galleryPayloadFor, curateModelFor, projectShareVeil, writeShareVeil, CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
+import { TENSION_IDENTITY } from '../../src/domain/display/verySafeLineShown.js';
 import { isHideableHouse } from '../../src/domain/people/cardVeil.js';
 import { crimeWaveStands } from '../../src/domain/facts/lawBand.js';
 import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
@@ -61,18 +69,26 @@ const defenseText = (record, owner) => {
   return text;
 };
 /**
- * The reader's pages of one record, the rest of the veil held fixed: everything shown, the criminal houses hidden, the
- * tensions hidden, both hidden (the hide is planted on the record, so the veil's other classes are the same on all four).
+ * S-D-Y1-d: a share with EVERY History address hidden through the veil itself (the section's class switches, and every event
+ * and tension card's card-level hide and each of its field eyes): the page READER SURVEY-1B served on all 122 V wave towns.
+ */
+const historyHidden = (served) => {
+  const history = curateModelFor(served, []).sections.find((sec) => sec.id === 'history');
+  const deltas = [...history.switches.map((e) => e.address), ...history.cards.flatMap((c) => [`card:${c.kind}:${c.id}`, ...c.eyes.map((e) => e.address)])]
+    .map((address) => ({ address, hidden: true }));
+  return { page: projectShareVeil(served, writeShareVeil({}, deltas)), deltas: deltas.length };
+};
+/**
+ * The reader's pages of one record, the rest of the veil held fixed: everything shown, the criminal houses hidden (planted on
+ * the record), every History address hidden (through the veil, S-D-Y1-d), both hidden.
  */
 const readerPages = (record) => {
   const houses = { ...record, institutions: record.institutions.filter((i) => !isHideableHouse(i)) };
-  const tensions = { ...record, history: { ...record.history, currentTensions: [] } };
-  const both = { ...houses, history: tensions.history };
   return {
     'everything shown': galleryPayloadFor(record),
     'criminal houses hidden': galleryPayloadFor(houses),
-    'tensions hidden': galleryPayloadFor(tensions),
-    'both hidden': galleryPayloadFor(both),
+    'every History address hidden': historyHidden(galleryPayloadFor(record)).page,
+    'both hidden': historyHidden(galleryPayloadFor(houses)).page,
   };
 };
 
@@ -104,15 +120,39 @@ describe('S-D-Y1: the Very Safe sentence on the owner\'s page, and the reader\'s
     expect(verySafeSentence(defenseText(t['dp-town-6'], true))).toBe(stored);
   });
 
-  it('S-D-Y1-b: the five V towns whose crime wave a reader\'s page shows: the reader reads "The {force} keeps order in the streets."', () => {
+  // S-D-Y1-d re-points Y1-b's case (the ruling amends it; its meaning kept: the reader's line makes no claim the shown wave
+  // contradicts): the five V wave towns' reader pages now say the wave, as the owner's (i) does.
+  it('S-D-Y1-b/-d: the five V towns whose crime wave a reader\'s page shows: the reader reads the owner\'s (i)', () => {
     const failures = collectSeedFailures(WAVE_TOWNS, (seed) => {
       expect(crimeWaveStands(t[seed]), seed).toBe(true);
       const shown = galleryPayloadFor(t[seed]);
       expect(crimeWaveStands(shown), `${seed}: the wave's card shown`).toBe(true);
       const force = t[seed].economicState.safetyProfile.safetyDesc.match(STORED)[1];
-      expect(verySafeSentence(defenseText(shown, false)), seed).toBe(READER(force));
+      expect(verySafeSentence(defenseText(shown, false)), seed).toBe(WAVE(force));
     });
-    expectNoSeedFailures(failures, 'the reader makes no claim the shown wave contradicts');
+    expectNoSeedFailures(failures, 'the reader says the wave the page shows');
+  });
+
+  it('S-D-Y1-d: the five V wave towns, EVERY History address hidden through the veil: the wave still stands, the reader prints (i)', () => {
+    const failures = collectSeedFailures(WAVE_TOWNS, (seed) => {
+      const { page, deltas } = historyHidden(galleryPayloadFor(t[seed]));
+      expect(deltas, `${seed}: the hide is not vacuous`).toBeGreaterThan(0);
+      expect(crimeWaveStands(page), `${seed}: the wave's existence is never hidden (X-21b)`).toBe(true);
+      const force = t[seed].economicState.safetyProfile.safetyDesc.match(STORED)[1];
+      expect(verySafeSentence(defenseText(page, false)), seed).toBe(WAVE(force));
+    });
+    expectNoSeedFailures(failures, 'the reader reads the public wave');
+  });
+
+  it('S-D-Y1-d: the reader\'s tension floor is the veil\'s own identity floor of a tension card', () => {
+    expect([...TENSION_IDENTITY]).toEqual([...CARD_KINDS.tension.floor]);
+  });
+
+  it('S-D-Y1-d: the reader reads the wave over the tensions\' identity fields alone (a tension stripped to them still reads it)', () => {
+    const town = t['dp-city-104'];
+    const bare = { ...town, history: { ...town.history, currentTensions: town.history.currentTensions.map((x) => ({ type: x.type })) } };
+    const force = town.economicState.safetyProfile.safetyDesc.match(STORED)[1];
+    expect(String(deriveSafetyLine(galleryPayloadFor(bare), { audience: 'reader' })).startsWith(WAVE(force))).toBe(true);
   });
 
   it('S-D-Y1-b: the control V:dp-town-6 (neither), on a reader\'s page, reads the same sentence', () => {
@@ -140,12 +180,14 @@ describe('S-D-Y1: the Very Safe sentence on the owner\'s page, and the reader\'s
     expect(String(deriveSafetyLine(planted, { audience: 'owner' })).startsWith(`The ${force} keeps order, but crime is rising all the same.`)).toBe(true);
   });
 
-  for (const seed of ['dp-city-104', 'dp-city-26']) {
-    it(`SECURITY, V:${seed}: the reader's line is byte-identical shown against hidden, and is not the owner's`, () => {
+  // S-D-Y1-d: the wave town's reader reads (i) under every hide, the house town Y1-b's claim-free sentence under every hide;
+  // the house town's owner line still names the house the reader's never does.
+  for (const [seed, want] of [['dp-city-104', WAVE], ['dp-city-26', READER]]) {
+    it(`SECURITY, V:${seed}: the reader's line is byte-identical shown against hidden`, () => {
       const lines = Object.entries(readerPages(t[seed])).map(([page, served]) => [page, verySafeSentence(defenseText(served, false))]);
       const force = t[seed].economicState.safetyProfile.safetyDesc.match(STORED)[1];
-      expectNoSeedFailures(collectSeedFailures(lines, ([page, line]) => { expect(line, page).toBe(READER(force)); }), 'every reader page reads the floor\'s sentence'); // S-D-Y1-b
-      expect(verySafeSentence(defenseText(t[seed], true))).not.toBe(lines[0][1]); // anchored: (i) and (ii) above give the owner's line
+      expectNoSeedFailures(collectSeedFailures(lines, ([page, line]) => { expect(line, page).toBe(want(force)); }), 'every reader page reads one sentence');
+      if (seed === 'dp-city-26') expect(verySafeSentence(defenseText(t[seed], true))).not.toBe(lines[0][1]); // anchored: (ii) above is the owner's
     });
   }
 });
