@@ -216,3 +216,6 @@ every line of the four by its own print of `saidLines.js` at 7faf4f8d1:**
 - BUILT SO FAR (A 1764a9292, C 3fc238910, D 47bb00e97, J d1fbbb428, F ed5a32253): noted. F's session case has no red (no person quote
   moves under a custom tradition in 120 towns): accepted; the session still plans with the screen's inputs, and a case pins
   that the session's plan equals the screen's.
+- (K) CONFIRMED FURTHER by READER VOICES (18:08 UTC, on V at d54b266ab): feast.4 C under FAMINE (dp-thorp-70) and feast.4 T under famine
+  (dp-hamlet-107, dp-village-117), beside dp-town-89's siege; already inside (K) as ruled at 17:59 (both versions exclude hunger and
+  siege). The three towns are added as red-first cases. The other 30 food quotes under hunger are true of their towns (the reader's read).
