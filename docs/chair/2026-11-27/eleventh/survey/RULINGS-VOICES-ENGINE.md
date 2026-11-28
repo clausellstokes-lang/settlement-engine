@@ -328,3 +328,10 @@ V 9; (K) held by its four red towns (the saved runs keep no crisis). The voices 
   by town: V-6 is their cure. Sizes against 003fd3b07: first paint -4 raw / -7 gzip / +88 Brotli; the generation worker and the engine chunk 0;
   the PDF worker +1,334 (G1-5); the lazy data chunk +130,117 (FOR THE OWNER's SIZE SIGNING); build 0, boot 9 + 2 skipped. THE SMALL DELTA holds:
   A3 + B3, V-5's twelve cases, V-6, and the tuning inventory's door.
+- **TWO MORE GATE REDS (20:08 UTC; READER VOICES at 20:01 UTC, each file alone on 003fd3b07 green, on d54b266ab and 732fd8451 red, CONFIRMED):**
+  (1) `tests/lint/domainAnyCastBaseline.test.js` "any-cast debt grew": the new files' allowance is 0, and `voices/voicePlan.js` holds 22,
+  `cardsOf.js` 13, `cardWords.js` 1 (four cases red). RULED: TYPED, not banked (the test's own word: widening the baseline is not the cure):
+  each any-cast or ts-ignore replaced by a real JSDoc type. (2) `tests/lint/moduleScopeCwdRatchet.test.js` (A4): tests/build 31 against 30,
+  tests/lint 18 against 17: the new tests root `process.cwd()` at module scope (`voicesLinesImporters.test.js :: const ROOT`, and one under
+  tests/build). RULED: they take the house's root helper the ratchet names, back to 30 and 17. BOTH IN THE SMALL DELTA, each its own commit.
+  THE LESSON (said once): a "TIP?" carries `tests/lint` whole, each red attributed against its base (these three reds stood since d54b266ab).
