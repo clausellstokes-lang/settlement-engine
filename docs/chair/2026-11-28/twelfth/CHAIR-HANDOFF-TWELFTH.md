@@ -158,3 +158,44 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   the FULL record. RULED in two parts, neither built: the owner's #4 declares `no organised crime`; a reader's stamp never prints
   #4; THE FORM (one mark, or one rule of the door for the class) waits for FINAL's measure of every stamp line that reads a
   hideable thing. FINAL's machine is still held by its third push's whole-suite hook (the refusal stands).
+
+## W3 (23:22 UTC on 2026-11-28): THE 23:19 CHECK-IN: EVERY SEAT's STATE AND WHAT EACH OWES (a full picture for a chair after a summary)
+- **THE ACCOUNT (this session's own record, 23:21 UTC):** `seven_day` now reads `allowed`, no overage; the window reset at 23:00 UTC
+  and resets next on 5 December 23:00 UTC. THE CHAIR's OWN CONTEXT: 458,303 of 1,000,000 tokens. The standard's rule 19 hands the
+  chair to a fresh session past about 70%, at a milestone: THE NEXT MILESTONE IS POINT 124's LANDING; this file and the lanes'
+  rulings files are the handoff.
+- **THE LINE:** `lane/join-2026-11-14` at 14f4acfd7, unmoved.
+- **POINT 124's JOIN** (`lane/stack-124-cure2-2026-11-28`): at 8bc227d65 (K1b-5 42b662dd2 and K1b-6, test only, both read and accepted).
+  IT STILL OWES, from RENAME-BUILD (session_01ACmDYZf5H7Wm25sRmifNnm, working on the join's worktree): K2-9 (the shield's
+  placeholder, ONE SOURCE COMMIT, held to the reader's 27 variants), K1b-7 (the two parked files unrolled, then the lighting census
+  by its door), the fresh-dist first paint and `tests/build` appended to JOIN.md, then THE FINAL TIP to the chair. THEN: four shards
+  (`shards/render.sh LAND124 k 4 <sha> lane/stack-124-cure2-2026-11-28 ""`; `shards/results/sort.py LAND124 4`), READER 124's last
+  word on that tip, the landing ANNOUNCED TO THE OWNER, the fast-forward, the row and gate paragraph in `LANDINGS-SIXTH.md`,
+  RED-AT-LINE, LINE-NOW, CI by name. THE ROW MUST SAY: K2-1's "the AI narrative follows" = a single committed rename (K2-10);
+  K2-1 (iii) is true of the printed page (K2-11); K2-8's named limit.
+- **READER 124** (session_01ACmDYYkyxAhk4sC2A4TgoG; idle between runs): ITS COMMITS ARE REFUSED BY ITS PERMISSION CHECK (the owner's
+  hand; open); it reports by message, filed under `twelfth/received/` (four files). So far, executed: K2-4 to K2-7; the merge
+  re-made; every size of JOIN.md; the 77 titles; records moved 0 of 1,800 across the join; the DM's words rewritten 0 of 3,600;
+  the 55 touched files 927 of 927; no test weakened. Its finds, all ruled: K1b-7, K2-9, K2-10, K2-11. Owed: `tests/lint` whole on
+  join and line; the doors; the veil probe on the join with M4 and M5; the pages on C and V; the renames on 200 V towns; then its
+  last word on the final tip.
+- **124b** (`lane/stack-124-rename-wip-2026-11-28` at e85f0ef97; the same seat): the join merged twice (cade003d8, e85f0ef97);
+  K3-2 (2) the faces pin 322a415db; K2-8 (a) 6767b2dd2. Owed after the join's final tip: K3-2 (1) with the two corrected cases, (3),
+  (4); K3-3; K3-4; K2-8 (b); K5; K6; K2-10; K2-11; K7 (each of the last five MEASURE FIRST, sent before a build); the registers;
+  "TIP? 124b". A second seat takes the tail if the first runs thin.
+- **THE SURVEY:** SURVEY-FINAL (session_01ACmDYXK3i6S8ZyRpCKyz4T) at c1fe70df9 on origin (Y1-d 3e182ebc9 + STATE); ITS MACHINE IS
+  HELD by its third (empty) push's whole-suite hook (its permission check refused stopping it; the refusal stands). Owed, in order:
+  S-E-3-a's reading; the S-E census on 1,800; S-E-4-c (one guard test); S-D-Y2-b red first; Y2-c's measure (every stamp line that
+  reads a hideable thing); the `castRoles` measure; the sweep; "TIP?" WITH Y1-e AND Y2-c NAMED OPEN. NOT A LANDING TIP until
+  S-D-Y1-e is built: its cure (P2, five conditions) waits for the RULING READER.
+  THE SURVEY's READER (session_01ACmDYZqeXRTGgJvU2nF1xo; its branch at 402f42911): owes, first, `RULING READER Y1-e` and the
+  ledger plant on `origin/master`; then its renders (FINAL's base and tip on V, the join), the veil walk, the mutants, the census
+  by its door, S-E-3's instrument on the join. SURVEY-TABLE is not restarted (it holds for the join; S-E-3-b and -c are its).
+- **THE VOICES** (VOICES-ENGINE, session_01ACmDYYnfA8jrC3qc1vFqvV; its branch at 0bbe983ae): V-7's code cures, the any-casts, the cwd
+  roots, the two re-wordings, the liar's kind by catalogue id: pushed. Owed: the rest of V-7's hygiene and its three registers by
+  their doors; V-5's 13 and 14; V-8 (7), (8), (5), (6), (3); V-6-b; the measures with V-6-a's file for a writer; `tests/lint`
+  whole; "IMPORT? <sha>". Then a fresh voices reader (the top tier at max) on the delta from 732fd8451.
+- **OPEN WITH THE OWNER:** (1) READER 124's commit permission; (2) whether the served record's ledger leak is cured ahead of "the
+  veil last" (CONFIRMED on the line; production PLAUSIBLE, the reader's plant on master owed); (3) his veto list as it grows (the
+  liar's rate; ruling 9 amended; the two "a stranger" re-wordings).
+- THE NEXT CHECK-IN: 00:22 UTC (trig_017HL7hrS4UFLkG37e12UAuE).
