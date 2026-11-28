@@ -199,3 +199,12 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   veil last" (CONFIRMED on the line; production PLAUSIBLE, the reader's plant on master owed); (3) his veto list as it grows (the
   liar's rate; ruling 9 amended; the two "a stranger" re-wordings).
 - THE NEXT CHECK-IN: 00:22 UTC (trig_017HL7hrS4UFLkG37e12UAuE).
+- 23:32 UTC: **THE JOIN OF POINT 124 IS FINAL AT 37cb31dfb** (RENAME-BUILD, 23:27: K2-9's one source change read whole by the chair on
+  origin and taken; K1b-7 with the census by its door; the fresh-dist figures in JOIN.md). **THE FOUR SHARDS "LAND124" STARTED AT
+  23:31 UTC** on the cheaper tier at medium: 1/4 session_01ACmDYWk4aPZ6SfKZy3BhzK, 2/4 session_01ACmDYWeHpUAcBwHG3NwRc9, 3/4
+  session_01ACmDYb8EwdgjVbLC6jvi9X, 4/4 session_01ACmDYWycuXXiPtXkbNJ23G (each pushes `lane/shard-land124-<k>of4-2026-11-27`; sorted
+  by `shards/results/sort.py LAND124 4` against RED-AT-LINE). READER 124 told the final tip; its last word is on it.
+- **W-4 (vetoable): "SIX CHILDREN AT A TIME" IS READ AS SIX WORKING SEATS (builders and readers); the four short mechanical shards
+  of a landing run beside them,** as the eleventh chair's LAND122C did. Five seats and four shards run now. Told to the owner.
+- FOR THE OWNER's SIZE SIGNING, RE-STATED ON THE FINAL TIP: point 124's first paint against the line: +2,843 raw / +1,163 gzip /
+  +1,068 Brotli (1,199,290 / 382,633 / 321,364).
