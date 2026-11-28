@@ -439,3 +439,15 @@ measures; THESE GATES ARE OWED before the voices can join. Each its own commit, 
   becomes "Most people still welcome a newcomer who's open about their business." Each keeps its meaning and its temper; neither word
   is a struck phrase. FOR THE OWNER's VETO with the other lines. The ruin filter's cure is red first (CONFIRMED by the seat:
   `tests/domain/voices/voicesRuinFilter.test.js`, four C towns, every speaking house ruined two ways) and built as V-8 (2) rules.
+- **22:33 UTC: V-7 (2) AND (4) CORRECTED (VOICES-ENGINE's finding of 22:32 UTC, CONFIRMED by it): `defenceFactReaders` AND `factLayers` ARE
+  SHRINK-ONLY.** V-7's "else bank by the register's own door" was WRONG for them: neither has a door that banks a new read, and a
+  shrink-only register is never raised. THE CURE IS CODE. (a) The voices' family keys (literals compared to the house family) read
+  through `houseFamily.js` (`SILENT_FAMILIES`, a new `FAMILY_GROUPS`): taken, no line may move. (b) THE LIAR's CRIMINAL-HOUSE KIND
+  (seven regexes on the tie's house NAME in `liarOf`): an exact table in the voices' own vocabulary, read by the house's CATALOGUE
+  ID through the live roster (the exact catalogue name only where no id stands); a DM's own house, or one with no kind, gives no
+  kind (the holder's own house's line alone). Not through `CAUSE_HOUSES` (another reader's vocabulary; it misses three houses and
+  would move lines); not by the owner's hand on the register. THE REASON FOR THE ID: a DM's rename of the criminal house must not
+  change the lie. A test holds the table equal to the regexes' verdict for every Criminal catalogue house; liar quotes moved on C and
+  V: expect 0; one behaviour case: a renamed catalogue criminal house keeps its kind.
+- PUSHED BY THE SEAT SO FAR (not yet read by the chair; read at "IMPORT?"): 0beebcb4a (the ruin filter), 12e856263 (the draw keys),
+  7e0fd9f69 (the legacy faction read), c1e91045f (the arcane census), 202455b72 (writer-reach by its door, cohort 1366 to 1366).
