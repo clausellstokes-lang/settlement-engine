@@ -9,18 +9,16 @@ import { describe, it, expect } from 'vitest';
 import { DOSSIER_STATE_PROSE_WAR_FAITH } from '../../src/data/dossierStateProse/warFaith.generated.js';
 import { declarationAdmits, declarationOfTags } from '../../src/domain/facts/factVocabulary.js';
 
-const TEXT = 'The granary stands lighter than it should at {settlement}, and the lightness is the bill of the war, still being settled.';
-
-/** @returns {any} the variant */
+/** @returns {any} the variant: `economic · strained` vid 2, by its frozen vid (`poolMeta.vids`), not its words */
 function variant() {
-  for (const variants of Object.values(DOSSIER_STATE_PROSE_WAR_FAITH['DS-WAR-2'].pools)) for (const v of /** @type {any[]} */ (variants)) if (v.text === TEXT) return v;
-  return null;
+  return (/** @type {any[]} */ (DOSSIER_STATE_PROSE_WAR_FAITH['DS-WAR-2'].pools['economic · strained']) || []).find((v) => v && v.vid === 2) ?? null;
 }
 
 describe('S-D F3: the war granary line declares the low-stores side', () => {
   it('the variant carries `stores: < 3` beside its granary', () => {
     const v = variant();
     expect(v, 'the DS-WAR-2 economic · strained #2 variant').toBeTruthy();
+    expect(v.text).toMatch(/granary/);
     expect(v.marks).toContain('institution: granary');
     expect(v.marks).toContain('stores: < 3');
   });

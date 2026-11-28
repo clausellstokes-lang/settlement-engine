@@ -18,21 +18,22 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { withPublicProse } from '../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
 import { DOSSIER_STATE_PROSE_DEFENSE } from '../../src/data/dossierStateProse/defense.generated.js';
+import { variantByVid } from '../helpers/drawnProse.js';
 import { RECENT_CHANGES } from '../../src/data/dailyLife/recentChanges.js';
 import { deriveDailyLife } from '../../src/domain/dailyLife.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
 
-const SAFE4 = 'Visitors feel safe at {settlement}, and it is plain that somebody keeps it that way.';
-const VERY5 = "The town's record of crimes at {settlement} is short: there is little crime to write down, and neighbours settle what there is between themselves.";
+// the two DS-DEF-3 rows by their frozen vids (`poolMeta.vids`: the field that names a variant across a rewrite)
+const SAFE4 = { leaf: 'defense', blockId: 'DS-DEF-3', poolKey: 'Safe', vid: 4 };
+const VERY5 = { leaf: 'defense', blockId: 'DS-DEF-3', poolKey: 'Very Safe', vid: 5 };
 const C3 = 'It has been a quiet stretch, with nothing out of the ordinary to report.';
 
 afterEach(() => cleanup());
 
-/** @param {string} text @returns {any} */
-function defenseVariant(text) {
-  for (const variants of Object.values(DOSSIER_STATE_PROSE_DEFENSE['DS-DEF-3'].pools)) for (const v of /** @type {any[]} */ (variants)) if (v.text === text) return v;
-  return null;
+/** @param {{ poolKey: string, vid: number }} row @returns {any} the row as the leaf holds it */
+function defenseVariant(row) {
+  return (/** @type {any[]} */ (DOSSIER_STATE_PROSE_DEFENSE['DS-DEF-3'].pools[row.poolKey]) || []).find((v) => v && v.vid === row.vid) ?? null;
 }
 const born = (plan, seed) => {
   const row = TOWNS.find((t) => t.plan === plan && t.seed === seed);
@@ -58,7 +59,7 @@ describe('S-D Y2: the quiet lines exclude a crime wave', () => {
     const text = container.textContent || '';
     unmount();
     expect(text).toContain(ledgerTown.name);
-    expect(text).not.toContain(SAFE4.replace('{settlement}', ledgerTown.name)); // anchored: the town holds the wave (above)
+    expect(text).not.toContain(variantByVid({ ...SAFE4, slots: { settlement: ledgerTown.name } })); // anchored: the town holds the wave (above)
   });
 
   it('C:dp-metropolis-22 (a live crime wave): the recent-changes line is not the quiet stretch', () => {
