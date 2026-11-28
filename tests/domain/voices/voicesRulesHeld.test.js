@@ -16,6 +16,8 @@
  *                mouth on a silent card: 0 of 300 C towns under the mutant); the case holds the floor's outcome alone
  *   D-2          an occupier's member is excluded from every card not their own     mutant `D-occupier-anywhere`
  *   (J)          "a body with members and meetings" refuses a card that is no body   mutant `J-body-off`
+ *   case 14      an ousted person signs no quote (20:20 UTC)                        mutant `lawful-ousted-4`
+ * (Case 13, a veiled face signs no quote, mutant `lawful-no-veil-4`, is `tests/security/voicesVeil.test.js`.)
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { OWNER_AUDIENCE, filled, speakerAdmits, temperOf, voicePlanOf } from '../../../src/domain/voices/voicePlan.js';
@@ -239,5 +241,22 @@ describe('(J): "a body with members and meetings" refuses a card the record call
     expect(powerWordHolds('a body with members and meetings', 'civic', false)).toBe(false);
     expect(cardAdmits({ power: ['a body with members and meetings'] }, { catalogId: null, archetype: 'merchant', body: false })).toBe(false);
     expect(cardAdmits({ power: ['a body with members and meetings'] }, { catalogId: null, archetype: 'merchant', body: true })).toBe(true);
+  });
+});
+
+describe('V-5 case 14, `lawful-ousted-4` (the chair\'s ruling of 20:20 UTC): an ousted person signs no quote', () => {
+  it('every person who signs a quote, marked ousted, signs nothing on the page', () => {
+    let ousted = 0;
+    const failures = collectSeedFailures(towns, ({ seed, s, plan }) => {
+      const signers = new Set([...plan.quotes.values()].map((q) => q.speaker.id));
+      if (!signers.size) return;
+      const t = structuredClone(s);
+      for (const n of t.npcs) if (signers.has(String(n.id))) { n.ousted = true; ousted += 1; }
+      const after = voicePlanOf(t, { audience: OWNER_AUDIENCE });
+      const signed = [...after.quotes.values()].filter((q) => signers.has(q.speaker.id)).map((q) => `${q.kind}:${q.id} by ${q.speaker.name}`);
+      expect(signed, `${seed}: an ousted person signed`).toEqual([]);
+    });
+    expectNoSeedFailures(failures, 'no ousted person signs, on every town');
+    expect(ousted, 'people were ousted (the case has teeth)').toBeGreaterThan(20);
   });
 });
