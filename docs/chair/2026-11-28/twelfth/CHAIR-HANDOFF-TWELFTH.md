@@ -100,3 +100,7 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   every size of JOIN.md reproduced, the 77 titles). The other four seats commit and push without a refusal.
 - 22:32 UTC: FINAL: S-D-Y1-d built and pushed (3e182ebc9). S-E-4-b ruled on its reading: all five player-view sites through one helper
   (S-A-4 amended; the survey rulings file).
+- 22:38 UTC: VOICES-ENGINE (22:32): five V-7 cures pushed; its finding that two registers are shrink-only CORRECTS V-7 (2)/(4): the cure is
+  code; the liar's criminal-house kind is keyed on the catalogue id (the voices rulings file). READER 124 (22:37, at once): the
+  shield's placeholder is a whole word of digits (K2-9: cured ON THE JOIN before it lands, one source commit) and two renames
+  committed together lose the AI copy's (K2-10: 124b, measure first). THE SHARDS WAIT FOR THE JOIN's TIP AFTER K1b-6 AND K2-9.

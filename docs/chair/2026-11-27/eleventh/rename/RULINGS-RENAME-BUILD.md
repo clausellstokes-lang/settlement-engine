@@ -400,3 +400,24 @@ and another set). The builder: 64 of 64 green; under M4, 3 red of 64 (CONFIRMED 
   The Ashen Compact" is a body before and after. The case is the builder's two, each a verdict that flips: Elder Consensus (body
   false) renamed The Ashen Compact (true); Elder Council (true) renamed The Harbour Lord (false); each red on dd57dfc54 and on the
   mutant that drops the `kind.body` read.
+
+**22:38 UTC on 2026-11-28: TWO FINDS OF READER 124's SECOND SEAT (at once, 22:37 UTC; CONFIRMED by its plants on 1fd9cf0de and 864b6e493;
+filed `docs/chair/2026-11-28/twelfth/received/READER-124-ATONCE-2237.txt`), RULED.**
+- **K2-9, CURED IN THE JOIN BEFORE IT LANDS: THE SHIELD's PLACEHOLDER IS ITSELF A WHOLE WORD.** `domain/townRename.js :: rewrite` masks a
+  shielding name as U+E000, its index in digits, U+E000; a town whose old name IS that index has the placeholder rewritten and never
+  restored (a town "1" with "Lot 1" and "Gate 1" renamed Ford: "Gate 1" becomes the new town's name between two private-use
+  characters, in the stored sentence and in the AI copy). Reach: a town named a bare number in a sentence with enough shielded names;
+  no birth. THE READER THOUGHT IT NO STOPPER; THE CHAIR CURES IT NOW ALL THE SAME, because it is one line, it is the brief's own
+  stopper class ("a rename rewrites a word it must not"), and it leaves characters in a stored sentence that nothing removes. RULED:
+  (a) the placeholder holds NO word character (the index in private-use code points only: never digits, never letters); (b) it fails
+  CLOSED where a name or a home already holds a private-use character of that range; (c) red first with the reader's two plants,
+  then a property case (towns named "0" to "12", "a" and "I"; thirteen shielded names in one sentence; no private-use character left;
+  every shielded name byte for byte; the AI copy the same; a rename back byte for byte). One source commit on the join; the first
+  paint and `tests/build` re-stated once on the final tip.
+- **K2-10, A UNIT OF 124b, MEASURE FIRST: THE AI NARRATIVE LOSES A TOWN's RENAME WHEN TWO RENAMES ARE COMMITTED TOGETHER** (C dp-thorp-0:
+  the record says Harrowmere, the AI copy still Linyuan; `aiSlice.js :: applyCosmeticRename` reads the saved row before its awaits;
+  `renameSettlementImpl` fires it un-awaited). The join is nowhere worse than the line (there the town's rename never reaches the AI
+  copy), so it does not stop the landing. The measure: whether two person or power renames committed together lose one ON THE LINE
+  today. Then one cure in one place (the renames of one save applied to the AI copy in order). UNTIL THEN K2-1's "the AI narrative
+  follows" IS READ AS: A SINGLE COMMITTED RENAME, and the landing's row says so.
+- THE JOIN's TIP FOR THE SHARDS AND THE READER's LAST WORD: the tip after K1b-6 AND K2-9.

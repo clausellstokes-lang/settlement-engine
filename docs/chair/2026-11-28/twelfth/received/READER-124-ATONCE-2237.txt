@@ -1,0 +1,27 @@
+RECEIVED BY THE CHAIR from READER 124, second seat (session_01ACmDYYkyxAhk4sC2A4TgoG), queued 22:37 UTC on 2026-11-28. Filed as
+received (the reader's own commit is refused by its permission check). The words are the reader's; U+E000 is written out.
+
+SENT AT ONCE UNDER THE BRIEF's RULE ("a rename rewrites a word it must not"), AND NARROW: I do not think it stops the landing; you rule.
+
+`src/domain/townRename.js :: rewrite` — THE SHIELD's PLACEHOLDER IS ITSELF A WHOLE WORD OF DIGITS. A shielding name found in a
+sentence is masked as U+E000 <its index: 0, 1, 2…> U+E000 before `substituteWholeWord` runs, and U+E000 is no word character. So
+where the town's OLD name is that index, the placeholder is rewritten and never restored. CONFIRMED by my plant on 1fd9cf0de and on
+864b6e493 alike (`renameTownInRecord`, the cascade's one writer):
+- a town "1" with people "Lot 1" and "Gate 1", renamed to Ford: "1 stands where Lot 1 meets Gate 1, and 1 is proud of both." ->
+  "Ford stands where Lot 1 meets <U+E000>Ford<U+E000>, and Ford is proud of both." ("Gate 1", the second masked name, is REPLACED by
+  the new town name; two private-use characters are left in the stored sentence.)
+- a town "0" with "Fort 0": "0 stands by Fort 0." -> "Ford stands by <U+E000>Ford<U+E000>."
+The AI copy takes the same helper (`townNameRewrite`), so the same there.
+REACH: only a town whose name is a bare number N, in a sentence that holds at least N+1 shielded names. No birth: on C's 900 the
+town's name stands inside another stored name 0 times (V: running). Born houses do hold digits ("Dwellings (1-8)", "Mills (2-5)",
+"Taverns (5-20)"), so a DM who names a town "0" or "1" can meet it without making any other name. A one-line cure exists (a
+placeholder with no digit run that can equal a name, e.g. the index between two different private-use characters and spelled in
+letters, or masking by position); not mine to make.
+
+ALSO FOUND, NOT A STOPPER (it goes in (A)'s word): the AI narrative loses a town's rename when two renames are committed together. By
+the product's own actions on C dp-thorp-0 (Linyuan): two town renames staged (queueEdit('rename-settlement') Quillmarsh, then
+Harrowmere) and commitPendingEdits: applied 2, failed 0; the record says Harrowmere; the saved aiData and the session's copy still
+say "Linyuan lies quiet; the Elder Council keeps Linyuan." Cause: `aiSlice.js :: applyCosmeticRename` reads the saved row BEFORE its
+awaits and writes what it computed from that read; `settlementRenameHelpers.js :: renameSettlementImpl` fires it un-awaited. On the
+line the town's rename never reaches the AI copy at all, so the join is nowhere worse than the line; K2-1's "the AI narrative
+follows" is what fails there.
