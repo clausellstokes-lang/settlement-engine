@@ -277,3 +277,11 @@ only on their own house or person card, the dead quoted 0, "the the" 0, the PDF'
   under_siege`). The chair read all twenty versions: plain, true of a hired company's hall (the contract and who pays, the gaps between
   jobs, the road, the company's own rules, the next employer), no town policing, no echo of .1 to .8. ACCEPTED as written; handed to
   VOICES-ENGINE to import after its "TIP?" (the engine names `hired force`'s catalogue ids).
+- **B-2's LINES ACCEPTED WITH THREE DECLARATIONS (19:03 UTC): "LINES A3 4cf772b1f"** (`survey/lines-2/C3-said-lines-A.tsv`,
+  `SAID.power.seat-secure.9` to `.14`, speaker member, the member's own "we"). The chair read all twenty-four versions: plain, a different
+  thing each (how they decide; a first wrong; ruling kin; their own living; old customs; called at any hour), no third person. A secure seat
+  is any form (a crown, a court, a council), so three lines DECLARE what they presume: (a) .9 ("Round the table, we talk it through until
+  all agree.") takes the card word for a ruling BODY with members and meetings (the word V-4 (J) answers by the record): an autocrat's
+  court does not decide by agreement; (b) .12 ("We still do our own work, same as anyone.") and (c) .14 ("A knock at night means someone
+  needs help, and we go."; "The late nights don't get paid for.") need `tier: ≤ village` (a small place's members, as the writer itself
+  doubted .14 T). .10, .11 and .13 hold for any secure seat. Writer A adds the three to its TSV; VOICES-ENGINE imports A3 and B3 together.

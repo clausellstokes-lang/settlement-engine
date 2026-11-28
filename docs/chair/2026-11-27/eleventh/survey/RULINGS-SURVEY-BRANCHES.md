@@ -186,3 +186,8 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   the wave shown; the security file's shown-against-hidden arm extended to it. Measure: reader lines moved (every Very Safe town's
   shared page, by count). Its own commit after b99b16928; then "TIP?".
 - S-D's DELTA READ: READER SURVEY-1B after its report (about 21:00 UTC), both S-D deltas and their merge.
+- **19:03 UTC: S-D-Y1-b "TIP? dd944d83b" ACCEPTED, pending its tests/lint sweep.** On a reader's page every stored Very Safe sentence reads
+  "The {force} keeps order in the streets." (no force: "Order holds in the streets."), reading no house and no tension; the owner's (i) and
+  (ii) unchanged. Red first: 4 red before, 8 green after (the five V towns with the wave shown, the control, the shown-against-hidden arm).
+  Reader lines moved: C 0 | V 75 (C holds no Very Safe town; 3 with no force named). Print-time only; the 1,800-hash run stands at 0.
+  `ruinFilterRoster` 117 to 116 (the leaf no longer reads `.institutions` itself). THE WORDS ARE THE CHAIR's, FOR THE OWNER's VETO.
