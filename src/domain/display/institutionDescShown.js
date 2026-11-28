@@ -69,7 +69,7 @@ export function institutionDescShown(inst, settlement, options = {}) {
   return typeof shown === 'string' ? shown.trim() : own;
 }
 
-/** @typedef {{ houses: Set<object>, byIdentity: Map<string, string> }} EditedDescs */
+/** @typedef {{ houses: Set<object>, byIdentity: Map<string, string>, byName: Map<string, string> }} EditedDescs */
 /** @type {WeakMap<object, EditedDescs>} the record → the houses whose description the DM edited */
 const EDITED = new WeakMap();
 
@@ -83,6 +83,12 @@ function identityOf(house) {
   return typeof h.catalogId === 'string' && h.catalogId && typeof h.name === 'string' && h.name ? `${h.catalogId}\u0000${h.name}` : null;
 }
 
+/** A house's name as the roster and its copies hold it, or null. @param {unknown} house @returns {string | null} */
+function nameOf(house) {
+  const n = house && typeof house === 'object' ? /** @type {{ name?: unknown }} */ (house).name : null;
+  return typeof n === 'string' && n.trim() ? n.trim() : null;
+}
+
 /**
  * The houses whose description the DM edited, by the edits ledger's own walk (`userEdits.js :: walkUserEdits`, the
  * institution record at path `desc`): never a second reading of the ledger. Each by the object and by its identity
@@ -93,14 +99,21 @@ function editedDescsOf(settlement) {
   if (!held) {
     const houses = new Set(walkUserEdits(/** @type {never} */ (settlement)).filter((r) => r.kind === 'institution' && r.path === 'desc').map((r) => /** @type {object} */ (r.entity)));
     /** @type {Map<string, number>} */ const seen = new Map();
+    /** @type {Map<string, number>} */ const named = new Map();
     const roster = /** @type {{ institutions?: unknown }} */ (settlement).institutions;
-    for (const h of Array.isArray(roster) ? roster : []) { const id = h && typeof h === 'object' ? identityOf(h) : null; if (id) seen.set(id, (seen.get(id) || 0) + 1); }
-    /** @type {Map<string, string>} */ const byIdentity = new Map();
-    for (const h of houses) {
-      const id = identityOf(h); const desc = /** @type {{ desc?: unknown }} */ (h).desc;
-      if (id && seen.get(id) === 1 && typeof desc === 'string') byIdentity.set(id, desc.trim());
+    for (const h of Array.isArray(roster) ? roster : []) {
+      const id = h && typeof h === 'object' ? identityOf(h) : null; if (id) seen.set(id, (seen.get(id) || 0) + 1);
+      const name = nameOf(h); if (name) named.set(name, (named.get(name) || 0) + 1);
     }
-    held = { houses, byIdentity };
+    /** @type {Map<string, string>} */ const byIdentity = new Map();
+    /** @type {Map<string, string>} */ const byName = new Map();
+    for (const h of houses) {
+      const id = identityOf(h); const name = nameOf(h); const desc = /** @type {{ desc?: unknown }} */ (h).desc;
+      if (typeof desc !== 'string') continue;
+      if (id && seen.get(id) === 1) byIdentity.set(id, desc.trim());
+      if (name && named.get(name) === 1) byName.set(name, desc.trim()); // S-E-5: the name one roster house alone holds
+    }
+    held = { houses, byIdentity, byName };
     EDITED.set(settlement, held);
   }
   return held;
@@ -119,6 +132,10 @@ function dmWordsOf(inst, settlement) {
   if (edited.houses.has(inst)) return typeof own === 'string' ? own.trim() : '';
   const id = identityOf(inst);
   if (id && edited.byIdentity.has(id)) return /** @type {string} */ (edited.byIdentity.get(id));
+  // S-E-5 (the chair's ruling of 19:55 UTC): a copy with NO catalogue id matches its house by NAME, where exactly one roster
+  // house holds that name (two answer neither, as the identity does)
+  const name = /** @type {{ catalogId?: unknown }} */ (inst).catalogId ? null : nameOf(inst);
+  if (name && edited.byName.has(name)) return /** @type {string} */ (edited.byName.get(name));
   const ownRecord = walkUserEdits(/** @type {never} */ ({ institutions: [inst] })).some((r) => r.kind === 'institution' && r.path === 'desc');
   return ownRecord && typeof own === 'string' ? own.trim() : null;
 }

@@ -850,5 +850,12 @@
    "defenseScenarioConfig": null,
    "_randomizePriorities": true
   }
+ },
+ {
+  "plan": "C",
+  "seed": "dp-town-2",
+  "config": {
+   "settType": "town"
+  }
  }
 ]
