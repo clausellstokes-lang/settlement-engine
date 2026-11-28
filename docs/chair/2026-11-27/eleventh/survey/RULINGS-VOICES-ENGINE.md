@@ -433,3 +433,9 @@ measures; THESE GATES ARE OWED before the voices can join. Each its own commit, 
 - **THE ORDER FOR THE SEAT:** V-7 with (2) first; the two gate reds; V-5's 13 and 14; then (7), (8), (5)(a), (6)'s head, (3)'s check and
   removal, V-6-b; then the measures with V-6-a's list; `tests/lint` whole; "IMPORT? <sha>". A fresh independent reader reads the delta
   from 732fd8451, with the first reader's "coming delta" list (`survey/reader-voices/PAUSE-STATE.md`) and these rulings to judge.
+- **22:18 UTC: V-7 (13)'s TWO RE-WORDINGS TAKEN AS WRITTEN (VOICES-ENGINE's message of 22:13 UTC; the chair read both):**
+  `SAID.inst.workshop-ordinary.2` cautious: "Nobody here shows a stranger how it's really done." becomes "Nobody here shows an outsider
+  how it's really done."; `SAID.tension.neighbours.8` welcoming: "Most people still welcome a stranger who's open about their business."
+  becomes "Most people still welcome a newcomer who's open about their business." Each keeps its meaning and its temper; neither word
+  is a struck phrase. FOR THE OWNER's VETO with the other lines. The ruin filter's cure is red first (CONFIRMED by the seat:
+  `tests/domain/voices/voicesRuinFilter.test.js`, four C towns, every speaking house ruined two ways) and built as V-8 (2) rules.

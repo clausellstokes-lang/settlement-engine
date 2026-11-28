@@ -87,3 +87,6 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   read 22:17 when they were sent. Every later hour is from `date -u` in the command that writes it.
 - THE RECORD IS STILL LOCAL (three commits on `/home/user/wt/chair`: feab97c0e, 0d182ac94, 700251706, and this one): it waits on
   the owner's word on pushes (W-1).
+- 22:18 UTC: TWO MESSAGES READ. VOICES-ENGINE (22:13): set up; no difference between its pause state and the rulings; the ruin filter red
+  first and cured; its two "a stranger" re-wordings sent: BOTH TAKEN (the voices rulings file). SURVEY-FINAL (22:16): S-D-Y1-d is
+  committed at 3e182ebc9, its push hook running; S-E-3-a's reading comes after the push.
