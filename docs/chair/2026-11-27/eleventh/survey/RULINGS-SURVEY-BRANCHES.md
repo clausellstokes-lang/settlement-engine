@@ -381,3 +381,32 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
 - **NAMED FOR THE SHARE LANE (VEIL-56) AND THE OWNER, FROM (b):** a house's and a tension's edit ledger travels whole to a reader,
   `originalValue` included: the words a DM REPLACED can be read in the served record. It is on the line today, older than the
   survey. It joins the share lane's list; the reader is asked to confirm it by execution with a count.
+
+## 23:13 UTC: THE SURVEY's READER's ANSWERS OF 23:12 UTC (executed; its notes at 5303584d0 on its branch): **S-E-4-b WITHDRAWN**; THE OLDER HOLE MEASURED ON THE LINE; S-D-Y2-b AND Y2-c
+- **S-E-4-b IS WITHDRAWN. THE CHAIR RULED IT ON A READING AND THE READING WAS WRONG.** The reader executed it on 3e182ebc9: of the six
+  mounts of `OutputContainer` / `PublicDossierView`, `playerView` is true in ONE (`PublicDossierView.jsx`), where `publicDossier`
+  is true as well; the owner's pages never pass it; the DM screen's "Player view" and the curate preview draw their own cards. So
+  `playerView` true with `publicDossier` false is on no page a person can open, and a reader's audience at five sites could not
+  make that mount print a shared page (it is handed the record, not the projection: 30 lines differ in 6 tabs on C dp-hamlet-26).
+  S-A-4's "one source, the page's publicDossier" STANDS as the eleventh chair ruled it. THE LESSON, said once: measure first, rule
+  second; a ruling on a reading is marked PLAUSIBLE and waits for the execution. **S-E-4-c, in its place:** one test that reds a
+  mount passing `playerView` where `publicDossier` is not also true. S-E-4 itself is confirmed by render (C dp-hamlet-26: 3 open
+  dots on the base, 2 on the tip; a shared page 0 on both).
+- THE PRINTED PLAYER VARIANT: only the World Book's `mode: 'player'`; it prints house names only; handed the owner's gated saves
+  it is byte-equal to the stored saves' book: no re-answered line prints there. (Its naming of veiled houses: the share lane's.)
+- **THE OLDER HOLE, ON THE LINE 14f4acfd7, ALL 1,800 (the reader's execution; it agrees with FINAL's two guards):** the guard
+  assessment (`guardLineAsPrinted`): a fresh shared page re-answers the stored line in C 84 | V 136 towns; where the DM edited it,
+  the owner's page AS TYPED and THE READER's REPLACED in 84 of 84 | 136 of 136 (C dp-thorp-5; C dp-thorp-12: "A quarrel goes to the
+  heads of the oldest families, though many come to blows first." becomes "A quarrel no longer goes to the heads of the oldest
+  families; it is settled by whoever is stronger."). The safety line: C 4 | V 25, replaced 4 of 4 | 25 of 25. No other view-time
+  guard asks the settlement's own ledger on a reader's surface. S-D-Y1-e's cure answers both.
+- **S-D-Y2-b (the reader's find on the 15:45 ruling, read off the stamps of every Very Safe town): THE 15:45 RULING WAS TOO NARROW.** Y2
+  declared DS-DEF-3 Very Safe #5 `no crime wave` but not #2 and #3 of the same pool; all five Very Safe wave towns of V print one
+  of them beside Y1's "…but crime is rising all the same." (#3 "…and there is little to write down." in dp-city-8, dp-city-104,
+  dp-city-143, dp-metropolis-8; #2 "You can walk … at any hour without trouble" in dp-metropolis-89). RULED: #2 and #3 declare
+  `no crime wave`; red first on the five (FINAL's red-first is the render's confirmation: if a case is not red it stops and says);
+  the slots moved and the EMPTIES measured; an empty is proposed to the chair, not written by the seat.
+- **S-D-Y2-c (the same find): #4 "…no gang has formed: the watch is too strong to be worth crossing." prints in V dp-city-147 and
+  dp-metropolis-120, each with a Thieves' guild on its live roster.** A READING FIRST from FINAL: what record DS-DEF-3 draws on for an
+  owner and for a reader's stamp; which atom says an organised criminal house stands; its proposal for each page, with Y1-b's lesson
+  (a reader's line must not vary with a house a DM can hide whole, and must not claim its absence).

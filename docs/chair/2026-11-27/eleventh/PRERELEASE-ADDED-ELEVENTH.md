@@ -150,3 +150,7 @@
   client's `PRIVATE_KEY_RE` nor the SQL sanitizer (`_gallery_sanitize_public_json`, migration 210) holds a token for it; production's
   tree (master db832c892) reads the same (PLAUSIBLE; the reader is asked to execute it there). OWED: a ledger travels as the bare
   fact of an edit, and not at all with a field a veil state hides; the SQL twin is a migration (the owner's hand).
+- (23:15 UTC on 2026-11-28, the twelfth chair; the survey's reader's execution of 23:12 UTC; FOR THE SHARE LANE, older than the
+  survey) THE PLAYER WORLD BOOK (`utils/generateWorldBook.js`, `mode: 'player'`) projects through `toPublicSafe` alone, never the
+  veil, so it NAMES houses the default veil hides: painted for 40 of the 76 towns of C and V with at most 22 houses and such a
+  house: named in 40 of 40 (V dp-thorp-24 "Local fence", V dp-thorp-25 "Outlaw shelter"). OWED with the share veil.

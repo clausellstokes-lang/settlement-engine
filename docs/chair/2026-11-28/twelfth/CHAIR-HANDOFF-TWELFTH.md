@@ -149,3 +149,8 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   READER 124 (23:01): a DM-named town keeps its old name in `config.customName` (K2-11, 124b, measure first); the 55 touched test
   files 927 of 927. VOICES-ENGINE (23:02): the liar's kind built by catalogue id; `causeHouses` answers by name (K7, the rename
   lane, measure first).
+- 23:13 UTC: **A CORRECTION OF THE CHAIR's OWN (told to the owner by name): S-E-4-b IS WITHDRAWN.** It was ruled on a reading; the survey's
+  reader executed it: the player view without the public dossier is on no page a person can open. S-A-4 stands; one guard test in
+  its place (S-E-4-c). The same message: the older ledger hole measured on the line (guard C 84 | V 136, safety C 4 | V 25 towns'
+  fields replaced for a reader where edited); S-D-Y2-b (two more Very Safe lines exclude a crime wave) and Y2-c (the "no gang" line
+  beside a live Thieves' guild: a reading first); the player World Book names veiled houses (the share lane's list).
