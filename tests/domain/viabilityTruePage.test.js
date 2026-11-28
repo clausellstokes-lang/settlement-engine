@@ -548,3 +548,26 @@ describe('S-D U2: the money lines of the high rungs stand down beside a place de
     }, 240000);
   }
 });
+
+// SURVEY S-D U3 (the eleventh chair's ruling of 13:45 UTC on `survey/table/S-D-MONEY.md` §1): DS-ECO-8 STRUGGLING v5 says the town's
+// purse pays a debt ("…pays the most pressing debt each month…"), on 27 towns that owe nothing: it NEEDS `place debt` (its siblings
+// fill). A case (S-B-4): printed on a born town that owes, refused by `place debt` on one that owes nothing, whose tile still speaks.
+// RED FIRST: the line was `colour` and declared nothing.
+describe('S-D U3: STRUGGLING v5 says a debt only where the place owes one', () => {
+  /** @param {string} key */
+  const bornAt = (key) => {
+    const [corpus, seed] = key.split(':'); const size = seed.split('-')[1];
+    return generateSettlementPipeline(birthConfig(corpus === 'C' ? { settType: size } : { ...DEFAULT_CONFIG, settType: size, _randomizePriorities: true }), null, { seed, customContent: {} });
+  };
+  /** @param {any} s */
+  const tile = (s) => { const { ledger } = withPresumptionLedger(() => { economyDeskRead(s); }); const n = ledger.find((x) => x.drawKind === 'K' && /^DS-ECO-8::STRUGGLING$/.test(x.pool)); return n ? `STRUGGLING#${n.lineId}` : 'EMPTY'; };
+  test('printed on V dp-thorp-88 (owes), refused by `place debt` on C dp-thorp-122 (owes nothing), whose tile still speaks', () => {
+    const line = /** @type {any} */ (DOSSIER_STATE_PROSE_ECONOMY_SB)['DS-ECO-8'].pools.STRUGGLING.find((/** @type {any} */ v) => v.vid === 5);
+    expect([...variantFactDeclaration(line).needs]).toEqual(['place debt']);
+    const owes = bornAt('V:dp-thorp-88'); const clean = bornAt('C:dp-thorp-122');
+    expect([owesDebtShown(owes), tile(owes)]).toEqual([true, 'STRUGGLING#5']);
+    const r = declarationAdmits(variantFactDeclaration(line), factsAnswered(clean, {}).facts);
+    const t = tile(clean);
+    expect([owesDebtShown(clean), r.refused.includes('place debt'), t === 'STRUGGLING#5', t === 'EMPTY']).toEqual([false, true, false, false]);
+  }, 240000);
+});

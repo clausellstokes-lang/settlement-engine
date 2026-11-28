@@ -2857,7 +2857,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         {
           "angle": "official",
           "marks": [
-            "colour"
+            "place debt"
           ],
           "text": "Whoever keeps {settlement}'s purse pays the most pressing debt each month and lets the rest wait.",
           "slots": [

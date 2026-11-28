@@ -1242,7 +1242,7 @@ contradict** it (R-DST-C).
 2. `[ledger · colour]` The town never quite makes ends meet. Every month something it needs waits for money that does not come.
 3. `[visitor · market · no crisis: hunger]` The shortage at {settlement} shows in small things: a repair not made, a stall not restocked, a hall not heated.
 4. `[local · colour]` Families in {settlement} mend what they have and put off buying anything new.
-5. `[official · colour]` Whoever keeps {settlement}'s purse pays the most pressing debt each month and lets the rest wait.
+5. `[official · place debt]` Whoever keeps {settlement}'s purse pays the most pressing debt each month and lets the rest wait.
 6. `[trade · market]` Sellers at {settlement} give credit more often than they would like, and are paid late.
 7. `[newcomer · colour]` A newcomer to {settlement} soon learns that most people here are owed money and owe some too.
 
