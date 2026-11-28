@@ -1274,3 +1274,7 @@ See section 4, newest last.
 - **THE OWNER's ITEMS ADDED TODAY:** the size signings (point 124's first paint +2,561 / +1,020 / +907 against its base; the voices' lazy chunk
   +130,117); the projection's variant count 3,191; the veto list (the safety sentences and their twins; WEALTHY v4 and v5; the atom `deep
   reserves`; writer A's six and writer B's five voices lines; the voices' tuning values, the tab cap of 3 and one quote a person).
+- 20:09 UTC: READER SURVEY-1B's hook is set (`npx husky` in its push checkout); its ONE S-D report (FINAL's and TABLE's, on a scratch join of
+  436129b01 with dd944d83b: clean, 84 files; renders, records, the census by its door, 18 mutants) now due about 00:15 UTC. VOICES-ENGINE's small
+  delta also owes: the any-casts typed (voicePlan 22, cardsOf 13, cardWords 1) and the module-scope cwd roots back to 30 / 17 (two more gate
+  reds since d54b266ab, the reader's at 20:01). S-D-Y1-d (a tension's existence is never hidden: a wave town's reader line reads (i)) to FINAL.
