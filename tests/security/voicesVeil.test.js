@@ -16,6 +16,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { OWNER_AUDIENCE, voicePlanOf } from '../../src/domain/voices/voicePlan.js';
 import { houseFamilyOf } from '../../src/domain/voices/houseFamily.js';
 import { isHideableHouse } from '../../src/domain/people/cardVeil.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 /** C's towns that hold criminal-family houses (the builder's probe of C's first 150), and a village to plant in. */
 const TOWNS = /** @type {const} */ ([['dp-city-5', 'city'], ['dp-metropolis-6', 'metropolis'], ['dp-city-11', 'city'], ['dp-thorp-109', 'thorp'], ['dp-village-5', 'village']]);
@@ -37,15 +38,16 @@ const houseCards = (s) => {
 describe('a criminal house has no public mouth', () => {
   it('every criminal-family house is silent `family-criminal`, and prints no quote', () => {
     let seen = 0;
-    for (const [seed, s] of born) {
-      const { plan, cards } = houseCards(s);
+    const failures = collectSeedFailures([...born.keys()], (seed) => {
+      const { plan, cards } = houseCards(/** @type {Record<string, any>} */ (born.get(seed)));
       for (const { c, inst } of cards) {
         if (!inst || houseFamilyOf(inst) !== 'criminal') continue;
         seen += 1;
         expect(c.silent, `${seed}: ${c.id}`).toBe('family-criminal');
         expect(plan.quotes.has(`institution:${c.id}`), `${seed}: ${c.id} quoted`).toBe(false);
       }
-    }
+    });
+    expectNoSeedFailures(failures, 'every criminal house of every town is silent and unquoted');
     expect(seen, 'the towns hold criminal houses (the case has teeth)').toBeGreaterThan(3);
   });
 });
