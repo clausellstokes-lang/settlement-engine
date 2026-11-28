@@ -521,6 +521,9 @@ describe('S-D U2: the money lines of the high rungs stand down beside a place de
     [/^DS-ECO-1::/, `${C1}#2`, 'C:dp-thorp-113'], [/^DS-ECO-1::/, `${C1}#7`, 'C:dp-village-21'],
     [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#1', 'C:dp-thorp-143'], [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#3', 'C:dp-thorp-14'],
     [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#5', 'C:dp-thorp-113'], [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#7', 'C:dp-village-27'],
+    // S-E-6 (the chair's ruling of 19:55 UTC on the reader's ruling-check): PROSPEROUS v3 and WEALTHY v1 beside a debt in force (C 2,
+    // V 1). Built in U2 (4ff4979d7) before the ruling, so this case lands GREEN: the place-debt side of PROSPEROUS v3 at C dp-village-94.
+    [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#3', 'C:dp-village-94'],
     [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#1', 'V:dp-city-126'], [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#3', 'V:dp-hamlet-130'], [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#3', 'V:dp-village-133'],
   ]);
   for (const [slot, line, key] of MOVED) {
