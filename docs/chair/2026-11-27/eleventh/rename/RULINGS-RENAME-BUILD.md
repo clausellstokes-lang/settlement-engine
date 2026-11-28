@@ -286,3 +286,13 @@ ask's (i)), because it is the very fault K3 exists to cure, on about one small t
   beyond the name.
 **THE ORDER STANDS: POINT 124's JOIN FIRST** (K2-4 and K2-6 on `lane/stack-124-cure2-2026-11-28`, the merge, K2-5, the registers, tests/lint and
 tests/build on a fresh dist, "TIP? 124 (join)"); K3-3 and K3's proof after it.
+
+**K2-7 (18:49 UTC; READER 124's note at 18:49 UTC, CONFIRMED by its run of the 52 touched test files on its scratch merge: 859 passed, 1 failed;
+864b6e493 alone 828 / 0; a03ba9359 alone all green): THE JOIN RE-POINTS ONE OF THE LINE's CASES BY MEANING.**
+`tests/domain/viabilityTruePage.test.js` :: "the edge: C dp-thorp-19 (nothing laid by alone) still prints MODERATE v1" (the line's
+ruling 122-B-2 case) reads ['MODERATE', 4] on the merge: under K1's id key (`dossierViewModel.js :: viabilitySeed` → `pickKeyOf`)
+dp-thorp-19 draws v4. The case exists to show that the cure still lets v1 print beside "nothing laid by" alone; re-pinning it to 4 would
+lose that. RULED: AT THE JOIN, the case is RE-POINTED BY MEANING, as K1's re-points were: a town of C or V that, under the id key, holds
+"nothing laid by" alone and prints MODERATE v1; the title and its comment name the new town and why; its row in `K1-REPOINTS.md`. It is
+part of the join's step (4): the join's tests are the line's four reds and nothing else. NOTED: every other red-first case the line's
+cures carry still reds on the base's code under 124's keys (16 of 16), so the line's cure proofs survive the join.
