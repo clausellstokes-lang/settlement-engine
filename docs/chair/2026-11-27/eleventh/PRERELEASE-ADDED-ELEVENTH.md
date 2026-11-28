@@ -120,3 +120,6 @@
   :: resourceGapLines` ("No one here works the gold/silver ore near …", 10 towns of V) and DS-GEN-18 UNWORKED ("No house at …
   makes a trade of the gold/silver ore around it.", 2). OWED: the same shared `slashInProse` at both fills (a fill only,
   never a key), red first; a small unit with point 125 or before.
+- (19:29 UTC, from RENAME-BUILD's K3 proof) A power's rename re-deals the conflict-hook pick keyed on the parties' names (A15; 2 of 900 V
+  small towns): a power has no stable key but its name. And a power's rename BACK is not byte for byte on 33 | 27 small towns:
+  `history.currentTensions[].factions[]` gains an article ("Elder Council" → "The Elder Council"), pre-existing in the power cascade.

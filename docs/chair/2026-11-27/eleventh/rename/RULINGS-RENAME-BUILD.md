@@ -301,3 +301,19 @@ cures carry still reds on the base's code under 124's keys (16 of 16), so the li
   `engineChunkLazy` :: "no FIX-B2 chunk is pulled into first paint by a modulepreload hint". The other 13 are the base's (engineBundleReplay
   x3, engineServiceCore x1, engineServiceStoreParity x4, generationWorkerLazy's ceiling x1, vendorPdfLazy's engine-size arm and three
   first-paint budgets x4), the line's own build rows. The join, after K2-6, shows those 13 on `tests/build` and nothing else.
+
+**K3-4 (19:29 UTC; RENAME-BUILD's K3 PROOF at 05adfdae4, `rename/build/K3-PROOF.md`, CONFIRMED by its execution on 300 + 300 small towns):**
+THE PROOF HOLDS EVERY VERDICT, EVERY BIRTH, EVERY NEVER-RENAMED TOWN AND THE COUP DROP AT 0 (the kind travels on 300 | 300, the old name on 0).
+Pages that still move (33 | 45 owner's, 33 | 43 shared), traced by reader, RULED:
+- (1) `officesOf`: K3-3, already ruled (build `kind.office`).
+- (2) THE SEAT TABLE's FORM: the seat table reads the governing name as a FORM and moves an NPC title ("Elder" → "Head of the Household",
+  5 V towns). K3-3 (b) said: routed through the same verdict in this point if any line moves. It moves. RULED: K3-3's verdict holds the
+  FORM's KIND (`formKindOf`'s answer, NEVER the form's name, since the form key is the old name itself) beside the office keys, and the
+  title's reader reads it where it is stored. Red first with the five V towns.
+- (3) A15, the conflict-hook pick keyed on the parties' names (2 V towns re-deal): NAMED, not built in this point. A power has no stable
+  key but its name (A5: the door id stays on the name), so there is no K1 re-key without a new field. It goes on the prerelease list.
+- THE RENAME BACK not byte for byte on 33 | 27 towns: PRE-EXISTING (the base's writer alone, the same towns and path:
+  `history.currentTensions[].factions[]` "Elder Council" → "The Elder Council", the power cascade's article handling). NAMED for the
+  rename lane and the prerelease list.
+- **THE ORDER, ONCE MORE: POINT 124's JOIN FIRST** (K2-4, K2-6, the merge, K2-5, K2-7, registers, tests/lint and tests/build on a fresh
+  dist, "TIP? 124 (join)"). Then K3-3 with K3-4, the 124b registers, and "TIP? 124b".
