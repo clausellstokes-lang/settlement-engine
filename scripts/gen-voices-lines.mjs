@@ -429,6 +429,18 @@ function slotsOf(cell) {
   return [...String(cell || '').matchAll(/\{(\w+)\}/g)].map((m) => m[1]);
 }
 
+/**
+ * THE CHAIR'S SPEAKER RULINGS, a line's mouths by its id, over the writer's cell (V-4 (B), ruled 17:59 UTC: the lines that
+ * speak OF the card's power, or of a house, from below, in the third person, take 'depends' ALONE: their 'anyone' and
+ * 'member' mouths are dropped; V-4 (E): crisis.seat's lines never take a mouth of the seat).
+ * @type {Readonly<Record<string, readonly string[]>>}
+ */
+export const SPEAKER_RULING = Object.freeze({
+  'SAID.power.seat-secure.1': ['depends'], 'SAID.power.seat-secure.2': ['depends'], 'SAID.power.seat-secure.3': ['depends'],
+  'SAID.power.seat-secure.4': ['depends'], 'SAID.power.seat-secure.6': ['depends'], 'SAID.power.seat-secure.7': ['depends'],
+  'SAID.inst.grain-ordinary.2': ['depends'],
+});
+
 /** @param {string} cell @param {string} where @returns {string[]} a speaker rule's mouths, in the writer's order, as keys */
 export function speakerTokensOf(cell, where = '') {
   return String(cell || '').split(';').map((x) => x.trim()).filter(Boolean).map((m) => {
@@ -494,7 +506,10 @@ function saidLineOf(r, file) {
   const sl = slotsOf(slots);
   const pd = Object.hasOwn(POOL_DECLARATION, poolKeyOf(kind, state)) ? POOL_DECLARATION[poolKeyOf(kind, state)] : null;
   if (pd) for (const v of Object.values(/** @type {Record<string, { needs?: string[] }>} */ (versions))) { v.needs = [...(v.needs || [])]; for (const a of pd.needs) if (!v.needs.includes(a)) v.needs.push(a); }
-  return { id, kind, state, speaker: speakerTokensOf(speaker, id), ...(sl.length ? { slots: sl } : {}), versions };
+  const mouths = speakerTokensOf(speaker, id);
+  const ruled = Object.hasOwn(SPEAKER_RULING, id) ? [...SPEAKER_RULING[id]] : null;
+  if (ruled) for (const m of ruled) if (!Object.values(SPEAKER_KEY).includes(m)) throw new Error(`gen-voices-lines: SPEAKER_RULING gives ${id} the unknown mouth '${m}'`);
+  return { id, kind, state, speaker: ruled || mouths, ...(sl.length ? { slots: sl } : {}), versions };
 }
 
 /**

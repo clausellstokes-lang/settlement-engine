@@ -260,7 +260,7 @@ export const SAID_LINES = deepFreeze({
         cautious: { text: 'People watch the scales very closely here.' },
         dismissive: { text: 'Flour gets in everything.', card: ['flour or bread'] },
       } },
-    { id: 'SAID.inst.grain-ordinary.2', speaker: ['depends', 'anyone'],
+    { id: 'SAID.inst.grain-ordinary.2', speaker: ['depends'],
       versions: {
         welcoming: { text: 'When the sacks are full, everyone\'s in a better mood.' },
         transactional: { text: 'Bread stays at the usual price while the stores hold.', card: ['flour or bread'] },
@@ -1013,28 +1013,28 @@ export const SAID_LINES = deepFreeze({
       } },
   ],
   'power.seat-secure': [
-    { id: 'SAID.power.seat-secure.1', speaker: ['member', 'depends'],
+    { id: 'SAID.power.seat-secure.1', speaker: ['depends'],
       versions: {
         welcoming: { text: 'Nobody argues about who\'s in charge here, and that\'s a relief.' },
         transactional: { text: 'Taxes get paid on time here, without a fuss.' },
         cautious: { text: 'Nobody complains about those in charge. Not in public, anyway.' },
         dismissive: { text: 'Nothing ever changes up top.' },
       } },
-    { id: 'SAID.power.seat-secure.2', speaker: ['member'],
+    { id: 'SAID.power.seat-secure.2', speaker: ['depends'],
       versions: {
         welcoming: { text: 'When the people in charge promise something, it usually gets done.' },
         transactional: { text: 'Repairs get done, and paid for, without arguing.' },
         cautious: { text: 'Nobody asks how decisions get made, as long as they work.' },
         dismissive: { text: 'Orders come. Things get done.' },
       } },
-    { id: 'SAID.power.seat-secure.3', speaker: ['depends', 'anyone'], slots: ['seat'],
+    { id: 'SAID.power.seat-secure.3', speaker: ['depends'], slots: ['seat'],
       versions: {
         welcoming: { text: 'People grumble, but nobody would swap {seat} for anyone else.' },
         transactional: { text: 'Changing who\'s in charge would cost more than it\'s worth.' },
         cautious: { text: 'Grumbling stays at home, mostly.' },
         dismissive: { text: 'Same old grumbling.' },
       } },
-    { id: 'SAID.power.seat-secure.4', speaker: ['depends', 'anyone'],
+    { id: 'SAID.power.seat-secure.4', speaker: ['depends'],
       versions: {
         welcoming: { text: 'The ones in charge are teaching the next ones the work.' },
         transactional: { text: 'A smooth handover would save everyone a lot of trouble.' },
@@ -1048,14 +1048,14 @@ export const SAID_LINES = deepFreeze({
         cautious: { text: 'People only notice us when something goes wrong.' },
         dismissive: { text: 'Someone has to do it.' },
       } },
-    { id: 'SAID.power.seat-secure.6', speaker: ['depends', 'anyone'],
+    { id: 'SAID.power.seat-secure.6', speaker: ['depends'],
       versions: {
         welcoming: { text: 'People who fall out still take it to the ones in charge.' },
         transactional: { text: 'A ruling costs a day\'s wait, and it sticks.' },
         cautious: { text: 'Few would dare argue with a ruling, even a bad one.' },
         dismissive: { text: 'What they say goes.' },
       } },
-    { id: 'SAID.power.seat-secure.7', speaker: ['depends', 'anyone'],
+    { id: 'SAID.power.seat-secure.7', speaker: ['depends'],
       versions: {
         welcoming: { text: 'The ones in charge turn up when someone is sick or grieving.', needs: ['tier: ≤ town'] },
         transactional: { text: 'Their visits cost nothing, but everyone sends a gift after.', needs: ['tier: ≤ town'] },

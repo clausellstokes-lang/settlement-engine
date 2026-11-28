@@ -479,3 +479,48 @@ describe('V-4 (H) plumbing: a liar line\'s OWN card words are the card\'s to ans
     }
   }, 240_000);
 });
+
+describe('the chair\'s ruling V-4 (B): the governed\'s lines are never said by the governing', () => {
+  const GOVERNED = ['SAID.power.seat-secure.1', 'SAID.power.seat-secure.2', 'SAID.power.seat-secure.3', 'SAID.power.seat-secure.4',
+    'SAID.power.seat-secure.6', 'SAID.power.seat-secure.7', 'SAID.inst.grain-ordinary.2'];
+  it('each governed-side line takes \'depends\' ALONE; the secure seat asks the governed first', () => {
+    const all = Object.values(SAID_LINES).flat();
+    for (const id of GOVERNED) expect(all.find((l) => l.id === id)?.speaker, id).toEqual(['depends']);
+  });
+  for (const [seed, settType] of [['dp-thorp-141', 'thorp'], ['dp-thorp-6', 'thorp']]) {
+    it(`${seed}: no member of a power (nor of the seat, on the seat's card) says its governed lines; no house's own its customers'`, () => {
+      const s = generateBorn(seed, settType);
+      const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+      const byId = new Map(s.npcs.map((/** @type {any} */ n) => [n.id, n]));
+      const ofPower = (/** @type {any} */ n, /** @type {string} */ p) => (n?.memberships || []).some((/** @type {any} */ m) => m.power === p);
+      const seat = plan.cards.find((c) => c.kind === 'power' && /^seat-/.test(c.state))?.power;
+      const bad = [];
+      let seen = 0;
+      for (const q of plan.quotes.values()) {
+        if (!GOVERNED.includes(q.lineId)) continue;
+        seen += 1;
+        const card = plan.cards.find((c) => c.kind === q.kind && c.id === q.id);
+        const n = byId.get(q.speaker.id);
+        if (card.power && (ofPower(n, card.power) || (card.power === seat && ofPower(n, seat)))) bad.push(`${q.id} ${q.speaker.name}: ${q.text}`);
+        if (card.house && cardHouseOf(n) === card.house) bad.push(`${q.id} ${q.speaker.name}: ${q.text}`);
+      }
+      expect(bad, seed).toEqual([]);
+      const secure = plan.cards.find((c) => c.kind === 'power' && c.state === 'seat-secure');
+      if (secure) for (const n of secure.tiers[0]) expect(ofPower(n, secure.power), `${seed}: the secure seat's first tier is the governed`).toBe(false);
+      expect(seen + (secure ? 1 : 0), `${seed} shows the case`).toBeGreaterThan(0);
+    });
+  }
+  it('speakerAdmits \'depends\': not of the card\'s power, not of the seat on the seat\'s card, not of the house; nowhere else', () => {
+    const ctx = { seatName: 'Elder Council', seatMembers: new Set(['m']), instByName: new Map() };
+    const npc = (/** @type {string} */ id, /** @type {string[]} */ powers) => ({ id, memberships: powers.map((p) => ({ power: p })) });
+    const power = (/** @type {string} */ p) => /** @type {any} */ ({ kind: 'power', power: p, house: null, exclude: new Set() });
+    expect(speakerAdmits(['depends'], npc('m', ['Elder Council']), power('Elder Council'), ctx, false)).toBe(false);
+    expect(speakerAdmits(['depends'], npc('o', []), power('Elder Council'), ctx, false)).toBe(true);
+    expect(speakerAdmits(['depends'], npc('g', ['Guild']), power('Guild'), ctx, false)).toBe(false);
+    expect(speakerAdmits(['depends'], npc('m', ['Elder Council']), power('Guild'), ctx, false), 'a seat member on another power\'s card').toBe(true);
+    const house = /** @type {any} */ ({ kind: 'institution', power: null, house: 'Mill', exclude: new Set() });
+    expect(speakerAdmits(['depends'], npc('o', []), house, ctx, false)).toBe(true);
+    expect(speakerAdmits(['depends'], npc('o', []), house, ctx, true), 'the house\'s face is its own').toBe(false);
+    expect(speakerAdmits(['depends'], npc('o', []), /** @type {any} */ ({ kind: 'crisis', power: null, house: null, exclude: new Set() }), ctx, false)).toBe(false);
+  });
+});

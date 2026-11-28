@@ -288,9 +288,11 @@ export function cardsOf(settlement, options = {}) {
         : contenders > 0 ? 'seat-contested' : 'seat-secure';
     } else if (r.powerRole === 'contender') state = 'lesser-contender';
     // whose mouth a power's lines want first (A-keys §2 and the lines' speaker rules): the aggrieved for a doubted or
-    // captured seat; the rest of the town first for a contested one; its own members otherwise
+    // captured seat; the rest of the town first for a contested one, and for a SECURE one (V-4 (B), ruled 17:59 UTC: seven
+    // of the secure seat's eight lines are the governed's, so members first would print the members' one line on nearly
+    // every member-voiced card); its own members otherwise
     const tiers = ['seat-doubted', 'seat-captured'].includes(state) ? [others]
-      : state === 'seat-contested' ? [others, members] : [members, others];
+      : ['seat-contested', 'seat-secure'].includes(state) ? [others, members] : [members, others];
     // THE CHAIR'S READING V-1 (a): the power a crisis says GAINS by it (the occupier) is the doubt's cause, not a party
     // aggrieved by it: its members never voice a doubted or captured seat
     const exclude = ['seat-doubted', 'seat-captured'].includes(state)

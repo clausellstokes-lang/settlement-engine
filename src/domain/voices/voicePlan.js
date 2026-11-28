@@ -142,7 +142,11 @@ export function speakerAdmits(tokens, npc, card, ctx, tier0) {
       case 'market-worker': return family === 'market';
       case 'rite-keeper': return card.keeperTier0 === 'keeper' && tier0;
       case 'own-person': return !!card.npc && str(card.npc.id) === id;
-      case 'depends': return false;
+      // V-4 (B), ruled 17:59 UTC: one who DEPENDS on the card, never one who governs or keeps it: on a power's card, not of
+      // that power (and on the seat's own card, not of the seat); on a house's card, not of the house (its customer), and
+      // not its face; on any other card, no one
+      case 'depends': return card.power ? !ofPower && !(card.power === ctx.seatName && ofSeat)
+        : card.house ? !ofHouse && !(card.kind === 'institution' && tier0) : false;
       default: return false;
     }
   });
