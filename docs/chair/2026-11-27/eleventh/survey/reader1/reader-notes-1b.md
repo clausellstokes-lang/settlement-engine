@@ -623,3 +623,76 @@ execution unless a line says whose it is. Hours from `date -u`. The chair is ses
 - NOT S-E-2 (`scripts/plant-descedit.mjs`): a HOUSE's ledger reaches the projection (the projected house keeps `_userEdits`). V
   dp-metropolis-4's Customs house, its stored "...by road..." line retyped through the ledger (verbatim, and with words added), prints
   AS TYPED on the reader's page at c76b07c6d; unedited it prints "...by road or harbour...".
+
+## THE CHAIR's THREE MESSAGES OF 22:20, 22:50 AND 22:57 UTC REACHED ME AT 22:58 (my turn's end). What they add, and what I executed.
+
+## AT ONCE (sent 23:00 UTC), THE CHAIR's (2): THE ORIGINAL TRAVELS — CONFIRMED (`scripts/plant-ledger.mjs`, `plant-ledger-veil.mjs`; on
+## c76b07c6d AND on THE LINE 14f4acfd7, the same counts: older than the survey, the share lane's)
+- THE PLANT: V dp-city-8, saved and reopened; every editable kind edited through `applyUserEdit`, each generated line first marked so the
+  ledger's original is recognisable; saved again. An edit record is `<entity>._userEdits[path] = { value, originalValue, editedAt }`.
+- WHAT TRAVELS, identical on `toPublicSafe` (default), a fresh share / the party link (`projectShareVeil`, default veil) and
+  `galleryPayloadFor` (a snapshot): 4 `_userEdits`, 4 `originalValue`, 4 `editedAt`: a HOUSE (`institutions[i]._userEdits.desc`), a
+  POWER (`powerStructure.factions[i]._userEdits.desc`), an EVENT (`history.historicalEvents[i]._userEdits.description`), a TENSION
+  (`history.currentTensions[i]._userEdits.description`): each with the generated words the DM replaced, and the date.
+- WHAT DOES NOT: a PERSON's ledger (role, secret.what, goal.short planted: 0 of 3; the NPC allowlist drops it) and the SETTLEMENT's own
+  (root `_userEdits`: 0 of 5 planted; the top-level allowlist drops it: why a reader's page cannot know a settlement field was
+  edited). With `full: true` everything travels (12 originals).
+- THE SERVER's SANITIZER, BY READING ONLY (SQL): `supabase/migrations/210_public_prose_text_projection.sql ::
+  _gallery_sanitize_public_json`'s deeper-level denylist has no token matching `_userEdits`, `originalValue` or `editedAt`; nor has the
+  client's `PRIVATE_KEY_RE`.
+- THE VEIL DOES NOT STRIP IT: with the edited description HIDDEN (its own eye or its class switch), the projection drops the field
+  and KEEPS the card's `_userEdits`: the DM's typed words AND the original are on the projected record in 7 of 7 addresses tried (a
+  house's, a power's, an event's and a tension's description eye; the three class switches). No page I rendered prints a ledger.
+
+## THE CHAIR's (1): IS IT OLDER THAN Y1-b? YES — CONFIRMED ON THE LINE 14f4acfd7 (`scripts/an-rootledger.mjs`: the line's own code,
+## every saved record of C and V, the stored line against what the owner's page and a fresh shared page print; then THE PLANT wherever
+## the reader's page rewrites the stored line: the DM retypes the stored line VERBATIM through the ledger on a reopened record)
+- THE DISPLAY GUARDS THAT ASK THE SETTLEMENT's OWN LEDGER, by `grep` of `isEdited(`, `walkUserEdits(`, `_userEdits` over `src/`: TWO,
+  both in `domain/display/defenseDisplay.js`: `guardLineAsPrinted` (the guard assessment, `deriveGuardAssessment`) and
+  `deriveSafetyLine`. The other view-time guards ask a ledger that DOES reach the projection: `tensionDescriptionShown.js` (the
+  tension's own), `institutionDescShown.js` and `InstitutionsTab.jsx` (a house's). (`crisisCast.js` asks the stress entry's: the
+  Crisis tab, never a reader's. `historyPreservation.js` reads the root ledger at an advance, not at view.)
+- THE GUARD ASSESSMENT ON THE LINE: a fresh shared page rewrites the stored line in C 84 | V 136 towns (the owner's in 85 | 145). THE
+  PLANT on each: the owner's AS TYPED 84 | 136; THE READER's REPLACED 84 of 84 | 136 of 136. C dp-thorp-5, typed "There is no watch.
+  The old families keep the peace, and anyone who breaks it answers to all the neighbours at once; ..."; the reader's page: "There
+  is no watch. The neighbours keep the peace, and anyone who breaks it answers to all of them at once; ...". C dp-thorp-12: "A quarrel
+  goes to the heads of the oldest families, though many come to blows first." becomes "A quarrel no longer goes to the heads of the
+  oldest families; it is settled by whoever is stronger."
+- THE SAFETY LINE ON THE LINE: rewritten for a reader in C 4 | V 25 towns; THE PLANT: the owner's as typed 4 | 25; THE READER's REPLACED
+  4 of 4 | 25 of 25 (C dp-hamlet-43: "Those holding the place keep order, and more harshly as the food runs down. ..." becomes
+  "Those holding the place hold out, but order among the people has gone, ...").
+- SO: THE HOLE IS THE LINE's; Y1-b widened the safety line's reach by the Very Safe towns (V 75). On 3e182ebc9 the guard assessment
+  and C's safety line read the same as on the line (C 84 and 4); V on 3e182ebc9: below when run.
+
+## THE CHAIR's (b) 1: THE PLAYER VARIANT OF A PRINTED DOCUMENT — CONFIRMED (`scripts/plant-worldbook.mjs`, on 3e182ebc9)
+- THERE IS ONE: the World Book's `mode: 'player'` (`utils/generateWorldBook.js`). The settlement PDF always builds its view model
+  with `dmView: true` and its four variants are all the DM's; the campaign book and Foundry have no player mode.
+- WHAT IT PRINTS FOR A HOUSE: ITS NAME ONLY. The model (`collectWorldBook`) holds per town `id, name, tier, population, culture,
+  overview, institutions (names), npcs (name, role), hooks ([] for players)`; the painter prints the names in a clamped list.
+  RENDERED: the model in both modes on three towns of V (dp-metropolis-4, whose Customs house the owner's gate re-answers; dp-city-8;
+  dp-hamlet-106), handed the saves gated for the owner as `CampaignFolder.jsx` hands them and handed them as stored; and the pages
+  as painted, jsPDF replaced by a recorder of every `text()` call (player: 6 pages, 74 text calls; DM: 96).
+- THE PLAYER BOOK HANDED THE OWNER's GATED SAVES EQUALS THE PLAYER BOOK HANDED THE STORED SAVES (the model byte-equal): nothing the
+  owner's gate moves is printed there (0 descriptions painted; no hook). So no re-answered line can differ with a hidden house in it.
+- ASIDE, THE SHARE LANE's, OLDER THAN THE SURVEY (`scripts/plant-worldbook2.mjs`): the player World Book projects through
+  `toPublicSafe` alone, never the veil, so it NAMES houses a fresh share's default veil hides: of the 76 towns of C and V with at
+  most 22 houses and a house the default veil hides, I painted 40: the hidden house is named on the pages in 40 of 40 (V dp-thorp-24
+  "Local fence"; V dp-thorp-25 "Outlaw shelter"). On a large roster the four-line clamp cuts the list first (V dp-metropolis-4: 7 hidden
+  houses in the model, none on the painted pages).
+
+## THE CHAIR's (b) 2: "THE PLAYER VIEW" — CONFIRMED BY RENDER AT 3e182ebc9, BEFORE S-E-4-b (`tools/hH.jsx`, `bootH.mjs`: the tree's
+## OutputContainer mounted four ways; every tab's lines, the History tab's dot titles and open cards, the search's result region)
+- NO PAGE OF THE APP IS IN THAT STATE. `grep '<OutputContainer\|<PublicDossierView' src`: six mounts. `playerView` is true in ONE,
+  `PublicDossierView.jsx` (`readOnly playerView={!shareDm}`, no save id), where `publicDossier` is true as well (the party link, the
+  gallery detail and the campaign world view all go through it). The owner's own pages (`GenerateWizard.jsx`,
+  `SettlementDossierHero.jsx`) never pass it. The DM screen's "Player view" and the curate screen's "Preview as visitor" draw their
+  own cards, not this container. So `playerView` true with `publicDossier` false is reached only by a test that passes the props.
+- THE HAND MOUNT ON THE OWNER's RECORD (playerView, a save id), C dp-hamlet-26: History's dots marked "still relevant today" 2 (the
+  owner's gated count) against the shared page's 0; the search "guild" prints 2 lines more than the shared page (the Defense row "...books
+  record no gang, guild or racket..."); and 30 lines differ in 6 tabs FOR A REASON THAT IS NOT THE GATE: it is handed the record,
+  not the projection (a Plot Hooks tab of 16 lines; Defense +5; NPCs +4). V dp-metropolis-4: 680 lines differ in 10 tabs.
+- THE HAND MOUNT ON THE PROJECTION (playerView, a save id): History's open dots 0, equal to the shared page's; the search equal
+  (0 lines differ on "guild", "Guild War", "Customs"); the 55 | 44 | 94 lines that differ are the stamp against live composition
+  (a public page prints the stamped prose; a page with a save id composes it on the record it holds) and a Faith tab.
+- S-E-4 ITSELF, RENDERED: the owner's History tab of C dp-hamlet-26 marks 3 dots on 07b024fd8 (Economic 13y, Political 30y, Religious
+  56y) and 2 on 3e182ebc9 (the Economic one, the Guild War, closed); V dp-hamlet-106: 0 on 3e182ebc9. A shared page: 0 on both.
