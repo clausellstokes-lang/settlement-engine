@@ -16,6 +16,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { OWNER_AUDIENCE, voicePlanOf } from '../../../src/domain/voices/voicePlan.js';
 import { cardsOf } from '../../../src/domain/voices/cardsOf.js';
 import { cardHouseOf } from '../../../src/domain/people/cardPowers.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
 /** C's towns: houses that speak, a liar (dp-town-79, dp-city-70), traditions kept by houses. */
 const TOWNS = /** @type {const} */ ([['dp-village-5', 'village'], ['dp-town-79', 'town'], ['dp-city-70', 'city'], ['dp-metropolis-6', 'metropolis']]);
@@ -54,7 +55,8 @@ describe('a ruined or inactive house is never quoted and never lends a speaker b
   for (const [how, ruin] of RUINS) {
     it(`ruined by ${how}`, () => {
       let planted = 0; let liars = 0; let kept = 0;
-      for (const [seed, s0] of born) {
+      const failures = collectSeedFailures([...born.keys()], (seed) => {
+        const s0 = /** @type {Record<string, any>} */ (born.get(seed));
         const { p: before, houses } = speakingHouses(s0);
         expect(houses.size, `${seed}: houses speak before the plant`).toBeGreaterThan(0);
         if ([...before.quotes.values()].some((q) => q.liar)) liars += 1;
@@ -81,7 +83,8 @@ describe('a ruined or inactive house is never quoted and never lends a speaker b
             expect(ofAnyPower(n), `${seed}: ${c.id} keeps ${n.name} by a ruined house`).toBe(true);
           }
         }
-      }
+      });
+      expectNoSeedFailures(failures, `every town, ruined by ${how}`);
       expect(planted, 'houses were ruined (the case has teeth)').toBeGreaterThan(8);
       expect(liars, 'a liar spoke before the plant in at least one town').toBeGreaterThan(0);
       expect(kept, 'the pages still speak by their standing houses and their people').toBeGreaterThan(0);
