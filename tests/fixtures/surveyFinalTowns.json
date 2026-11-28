@@ -190,5 +190,12 @@
   "config": {
    "settType": "thorp"
   }
+ },
+ {
+  "plan": "C",
+  "seed": "dp-thorp-27",
+  "config": {
+   "settType": "thorp"
+  }
  }
 ]
