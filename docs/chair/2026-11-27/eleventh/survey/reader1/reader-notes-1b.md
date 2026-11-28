@@ -920,3 +920,36 @@ travels byte-equal (60/60 a channel; 16,877 addresses; SQL 20/20); no tell; path
 path, audience)`: an owner's page asks the ledger alone, a reader's the stamp alone; every view-time rewrite of the two fields
 stands behind it, `safetyLineSaidOnce` included. 4. The no-key arm is the reader's alone." VEIL-56 must leave the four entity
 guards their fact.
+
+## S-E-3's MEASURE, CHECKED BY MY OWN EXECUTION ON A SAMPLE (`se3/run.mjs`, `se3/cmp.mjs`; TABLE's own instrument, its text unchanged, its paths re-pointed to a scratch tree)
+- THE SAMPLE: TABLE's 50 refused pages and 40 control pages (90 of the 1,800).
+- ON TABLE's TIP 436129b01: 90 of 90 pages run; 245,117 printed notes; 111 with a context atom left out; REFUSED 55 NOTES ON 50
+  PAGES, TABLE's file on the same pages 55 on 50, pages whose count differs 0. THE FIGURE REPRODUCES. By pool: the Charcoal
+  burner's description (`no terrain: forest`) 26, the Customs house's (`no institution: docks`) 16, STRESS_TYPE_SIBLINGS
+  (`institution: temple`) 8, the guild_conflict hooks 2, HISTORY_DESC_SIBLINGS (`guild`) 1, NPC_FACTION_LOYALTY 2 (V
+  dp-metropolis-127 `no route: isolated`; V dp-town-107 `population: ≥ middling`). The 40 controls: 0.
+- ON THE JOIN (436129b01 + 3e182ebc9), THE SAME 90 PAGES: REFUSED 9 NOTES ON 5 PAGES. The 42 descriptions are gone (FINAL's gate
+  re-answers them); the two guild hooks and THE TWO NPC LOYALTY HOOKS ARE NO LONGER PRINTED (the pages' printed notes fall by
+  one: V dp-town-107 1,017 to 1,016, V dp-metropolis-127 3,384 to 3,383, C dp-hamlet-26 562 to 561): FINAL's hook gate drops
+  them already. LEFT: the 8 stress lines on 4 pages (C dp-hamlet-58, C dp-thorp-147, V dp-hamlet-58, V dp-thorp-147: "The
+  contested religious authority has left a gap in the institutions t...", two a page) AND ONE HISTORY DESCRIPTION, V dp-hamlet-84
+  ("After years of disputed grain prices, the major farming families and the guilds negotiated a formal compact...", `guild`
+  refused): the census's own guild row.
+- AGAINST THE TWELFTH CHAIR's S-E-3 CURE (its count: 45 of the 55 are FINAL's, the 42 descriptions and the 3 guild lines of the
+  census's own row; "the 10 left are 8 stress lines on 4 pages and 2 NPC loyalty hooks"; on the join "expected 0 ... outside the
+  census's own rows"): ON THE JOIN TODAY, OF THE TEN, THE 2 NPC LOYALTY HOOKS ARE ALREADY NOT PRINTED (the gate holds them: S-E-3-a's
+  first question answered by execution) AND THE 8 STRESS LINES STAND, printed and refused, on their 4 pages. Of the 45, 44 are
+  gone and one stands, V dp-hamlet-84's history sentence: it is the census's `guild` row (1). So the join's figure before
+  S-E-3-a's cure is 8 outside the census's rows, 1 inside. The ruling's count is RIGHT.
+- THE LIMIT OF MY CHECK: the other 1,710 pages were not run on the join (TABLE's file says 0 refused on them at its tip; FINAL's
+  code could in principle print a refused note there; not measured).
+
+## THE JOIN AT THE FUNCTION LEVEL, ALL 1,800 (`scripts/an-joinfn.mjs`; the join 436129b01 + 3e182ebc9 against each side alone)
+- AGAINST TABLE's TIP ALONE: the economy desk differs in C 0 | V 0 towns; the defence desk C 0 | V 2 (V dp-town-100 and
+  dp-metropolis-96, `state.publicOrder.beside`: Y2's Safe#4 to Safe#3, FINAL's own two); the PDF's prose C 0 | V 2 (the same two,
+  `defense.defense.publicOrder`); the guard assessment 0 | 0.
+- AGAINST FINAL's TIP ALONE: the economy desk C 308 | V 145 (TABLE's whole); the PDF's prose C 188 | V 111 (`standingOfLiving`
+  167 | 99, `prosperityHeader` 55 | 29, `threatAssessment` 20 | 13: TABLE's pools); daily life 0 | 0; the safety line 0 | 0; the
+  guard assessment 0 | 0.
+- So at the function level the join holds each side's own moves and nothing of its own. (The rendered join and the census by
+  its door: below, when run.)
