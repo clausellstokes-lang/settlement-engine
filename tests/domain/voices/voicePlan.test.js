@@ -24,6 +24,7 @@ import { factsOf } from '../../../src/domain/facts/factsOf.js';
 import { composeCrisisPage } from '../../../src/domain/crisis/crisisPage.js';
 import { STAKE_REASONS } from '../../../src/domain/crisis/crisisCast.js';
 import { crisisCardId } from '../../../src/domain/voices/cardIds.js';
+import { leaderlessLineOf } from '../../../src/domain/people/stressPowerFaces.js';
 
 /** C's plan rows (`rmeasure/tools/plan-C.json`: the config is the tier alone). */
 const TOWNS = Object.freeze([
@@ -365,6 +366,25 @@ describe('the chair\'s ruling V-4 (D): the occupier\'s people are not the town\'
       const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
       expect([...plan.quotes.values()].filter((q) => people.has(q.speaker.id)).map((q) => `${q.kind}:${q.id} ${q.speaker.name}`)).toEqual([]);
       for (const c of plan.cards.filter((x) => x.kind === 'power' && occ.has(x.power))) expect(c.silent, c.id).toBe('occupier');
+    });
+  }
+});
+
+describe('the chair\'s ruling V-4 (J): "a body with members and meetings" is answered by the record, not the archetype', () => {
+  for (const [seed, settType] of [['dp-thorp-70', 'thorp'], ['dp-village-120', 'village']]) {
+    it(`${seed}: a power the page calls "no one body" (its own leaderless line) never takes a members-and-meetings version`, () => {
+      const s = generateBorn(seed, settType);
+      const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+      const noBody = plan.cards.filter((c) => c.kind === 'power' && /\bno one body\b/i.test(leaderlessLineOf(s, c.power)));
+      expect(noBody.length, `${seed} holds a power that is no one body`).toBeGreaterThan(0);
+      for (const c of noBody) {
+        expect(c.body, c.id).toBe(false);
+        const q = plan.quotes.get(`power:${c.id}`);
+        if (!q) continue;
+        const line = said.find((l) => l.id === q.lineId);
+        const v = Object.values(line.versions).find((x) => filled(x.text, c.fill) === q.text);
+        expect(v.power || [], `${seed} ${c.id}: ${q.text}`).not.toContain('a body with members and meetings');
+      }
     });
   }
 });

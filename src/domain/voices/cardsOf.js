@@ -47,6 +47,7 @@ import { powerNameWithArticle } from '../display/powerSentenceName.js';
 import { crisisCardId, institutionCardId, personCardId, powerCardId, tensionCardId, traditionCardId } from './cardIds.js';
 import { factionArchetype } from '../factionArchetypes.js';
 import { NPC_UNAVAILABLE_STATUSES } from '../entities/npcs.js';
+import { stressPowerRowOf } from '../people/stressPowerFaces.js';
 
 /** The tabs a quote can sit on, in the plan's order (ruling 8: the crisis card first, then tab order). */
 export const VOICE_TABS = Object.freeze(['crisis', 'institutions', 'power', 'npcs', 'traditions', 'history']);
@@ -163,6 +164,7 @@ export function isLawfulSpeaker(npc) {
  * @property {string | null} keeperTier0 the keepers of a rite are the first tier (the line's "keeper of the rites")
  * @property {string | null} catalogId the card's house's catalogue id (an institution's own; a person's house's): what
  *   answers a line's card-level words (`cardWords.js`)
+ * @property {boolean} body whether a power card's power is a body by the record (V-4 (J)); true on every other card
  * @property {string | null} archetype a power card's kind (`factionArchetype`, the stored category first): what answers a
  *   line's power-kind words (`cardWords.js :: POWER_WORDS`); null on every other card
  */
@@ -203,7 +205,7 @@ export function cardsOf(settlement, options = {}) {
   /** @param {Partial<VoiceCard> & { kind: VoiceCard['kind'], id: string, tab: string }} c */
   const push = (c) => cards.push(/** @type {VoiceCard} */ ({
     label: '', state: '', pools: [], weight: 'lesser', silent: null, tiers: [], house: null, power: null,
-    fill: {}, wrongedFit: [], npc: null, keeperTier0: null, catalogId: null, archetype: null, ...c,
+    fill: {}, wrongedFit: [], npc: null, keeperTier0: null, catalogId: null, archetype: null, body: true, ...c,
     exclude: new Set([...(c.exclude || []), ...occupierPeople]),
   }));
 
@@ -300,6 +302,9 @@ export function cardsOf(settlement, options = {}) {
       tiers, power: name, exclude, fill: fillSeat ? { seat: fillSeat } : {},
       // the power's KIND, read as its card-kind words read it (G1-9; `cardWords.js :: POWER_WORDS`): the stored category first
       archetype: factionArchetype(r.faction || name),
+      // THE CHAIR'S RULING V-4 (J): whether the power is a BODY, by the record: the fact the page's own leaderless line
+      // reads (`people/stressPowerFaces.js :: stressPowerRowOf`'s `leaderless`: the Grain Holders' "It is no one body: …")
+      body: !/\bno one body\b/i.test(str(stressPowerRowOf(s, r.faction)?.leaderless)),
     });
   }
 
