@@ -395,4 +395,68 @@ is to be re-taken by its door at the join.
 - RECORDS AGAINST THE LINE (`tools/hB.jsx`, `bootB.mjs`: every birth of C and V on the line 14f4acfd7, on 41d8aa4f0 and on
   56dafd580, sha256 of each born record): TABLE 900 of 900 equal on C and 900 of 900 on V; FINAL 900 of 900 on C and on V: RECORDS MOVED 0
   ON EACH MERGED BRANCH. (The line itself differs from 777733a2a in 261 | 226 births: point 123's birth cures, as landed.)
-- Sent to the chair 17:17 UTC.
+- THE MERGE OF THE MERGED TIPS against the line (17:21 UTC): every birth of C and V: 900 of 900 equal on each: records moved 0.
+- Sent to the chair 17:17 UTC (the merge-of-merged-tips births after it, in the report); the chair accepted the deltas at 17:21 UTC.
+
+## (1) FINAL AGAINST THE BASE, CORPUS V — CONFIRMED (rendered, 17:33 UTC)
+- RECORDS 900 of 900 equal; THE STAMP 900 of 900 equal. OWNER 44 towns, 46 lines: descriptions 42, hooks re-answered 2 (V dp-town-107,
+  dp-metropolis-127), dropped 1 (V dp-hamlet-106) and its card's heading "Economic Event". SHARED PAGE 26 towns, 26 lines: the charcoal
+  descriptions (terrain sets), nothing else. PDF 44 towns, 56 lines: the 42, the hooks, and dp-hamlet-106's card, counts and "Still
+  relevant today". FOUNDRY 44 towns: the 42 descriptions (11 of them with the apostrophe escaped, "A collier&#39;s kilns ...", which my
+  explainer missed) and the hooks. TONIGHT 1 town (V dp-town-107, the loyalty hook). SESSION 3 towns, 4 lines (the hooks; dp-hamlet-106's card). THE PAGE STAMPED ON THE BASE, read on
+  FINAL: 26 towns, 26 lines, the charcoal re-answers (made at view, so they reach a page saved before the change). LINES NO UNIT
+  EXPLAINS: 0 (the explainer's 39 misses, each read: dp-hamlet-106's knock-ons 15 (its card, counts, priority, "## History",
+  "Still relevant today"), Foundry's &#39; forms of the same re-answers 24 (11 charcoal towns x 2, the dp-metropolis-127 hook x 2)). With C: owner 45 towns, shared 26, PDF 45, Tonight 1: FINAL's own PROOF figures, reproduced.
+- RE-READ WITH THE EXPLAINER TAUGHT FOUNDRY's ESCAPES (`&#39;`, markdown `\(`; 17:48 UTC): FINAL V's unexplained lines 39 -> 15, every
+  one dp-hamlet-106's knock-ons (its card's heading, the hook counts and the sentence that counts them, the priority, "## History",
+  "Still relevant today", the session card's heading). Foundry now: 44 towns, descriptions 42, hooks 3, dropped 1, as the owner page.
+- FINDING 7 AND FINDING 3 AT 56dafd580 (by reading, 17:45 UTC): `HistoryTab.jsx`, `historyOpenThreads.js` and `HistoryFounding.jsx` are
+  byte-equal on b2a9010fe and 56dafd580 (finding 7 stands there); no test the delta adds names TableView, SessionMode, the Plot Hooks
+  tab or the reader's default (the new `dmEditDefenseCopies.test.jsx` calls `printRecordOf` itself; `viabilityTruePage.test.js` calls
+  `collectPlotHooks` itself). Mutants F5b (the default, against all 12 files that name FINAL's readers), F9b, F10b and F11 (Session
+  Mode's own gate, `SessionMode.jsx:201`, which F9 never touched) are queued at 56dafd580 after the render chain (scratch `rs-mutF4`).
+- 122-B-5 AT 41d8aa4f0 (by reading): `owesDebtShown` is byte for byte the line's (14f4acfd7) and my b5 tree's; the file differs from
+  the line's only by S-B's move of `nothingLaidByShown` to `facts/nothingLaidBy.js` and its comment. So the hook-leg towns' moves
+  measured on b5 (stamp 24 | 15 towns, `place debt` 88 -> 63 | 79 -> 61) are 41d8aa4f0's.
+
+## (3) THE CENSUS BY ITS DOOR AT TABLE a518d4244, C AND V — CONFIRMED (17:33 to 17:59 UTC; `node scripts/page-clash-census.mjs
+## --workers=4 --out=...` in the tree, read-only mode; `scripts/census-cmp.mjs` against `scripts/.page-clash-census.json`)
+- EXIT 0; 1,800 pages; 26.3 min. EVERY ROW OF THE REGISTER REPRODUCED, TOWN BY TOWN (13 rows equal, 0 differ); the fixed sample
+  equal. prosperity 29 (C 23, V 6), guild 3 (C dp-hamlet-26, V dp-hamlet-106, V dp-hamlet-84), presence 1 (V dp-metropolis-136,
+  unconfirmed), every other row 0. 629,688 notes stand on an atom; 150,287 (23.9 %) could not be confirmed printed and are counted.
+- READ, EACH NON-PROSPERITY PAGE: presence V dp-metropolis-136 is a goal line drawn on `terrain: forest` beside the Charcoal burner's
+  no-forest twin (a charcoal late write; FINAL re-answers it). guild C dp-hamlet-26 and V dp-hamlet-106 are the guild-conflict
+  hooks FINAL's gate drops. guild V dp-hamlet-84 is a History entry ("... the major farming families and the guilds negotiated a
+  formal compact ... It held for a generation.") beside "No guild keeps a house at Staroev's market": a past event, which by
+  SURVEY-DESIGN §2 sequences; the census counts it as a present claim (an over-count, not a blind spot).
+
+## (8) S-A-5's REACH — A DM's EDIT MADE AFTER A REOPEN (CONFIRMED by render, 18:20 UTC; `tools/bootP2.mjs`: born, stamped, saved and
+## reopened (JSON round trip), THEN the roster house's description edited by `applyUserEdit` with free words, re-stamped, saved, reopened;
+## the tree's own owner page, `generateSettlementPDF` and `generateFoundryModule`; at 56dafd580 (`bundleP-finalM`) and at the base)
+- S-A-5 matches a copy to its house by identity, catalogue id + name (`institutionDescShown.js :: identityOf`). In the corpora no two
+  houses share one (0 of 900 | 900 towns), but 214 C | 265 V Defense copies (7 | 9 %) belong to houses with NO catalogue id
+  (Barracks, Citadel, Town walls, Palisade, Household levy, Citizen militia: each the same name and text as its roster house).
+- C dp-town-10 Town watch (`town_watch`), edited after the reopen: at 56dafd580 the DM's words print on all six surfaces (owner
+  Institutions and Defense, PDF Institutions and Defense, Foundry Institutions and Defense & Security); AT THE BASE the three
+  Defense surfaces print the generated words. S-A-5 cures more than its regression.
+- C dp-town-2 Barracks (no catalogue id), edited after the reopen: at 56dafd580 AND at the base the three Defense surfaces print the
+  generated "Housing for guards or small garrison."; the Institutions surfaces print the DM's words. Edited BEFORE the first save,
+  it prints typed on all six at 56dafd580 (the copy carries its own edit record after the save).
+- SO: NOT A REGRESSION (the base does the same) and not a landing-stopper; but S-A-5's "the DM's words print as typed on every
+  surface" does not hold for a Defense house with no catalogue id edited after a reopen. A cure would match by the roster's own
+  identity for these (name and kind), or have the edit reach the copy.
+
+## (6) THE MERGE (a518d4244 + b2a9010fe) AGAINST THE BASE, CORPUS C — CONFIRMED (rendered 17:59 to 18:25 UTC; `scripts/an-diff.mjs C merge`)
+- RECORDS 900 of 900 equal. THE STAMP 166 towns differ (economy:economics 161, defense:threat 27): TABLE's own 166, nothing more.
+- LINES ARE THE SUM OF THE TWO UNITS, SURFACE BY SURFACE: owner 167 towns, 242 lines (TABLE 240 + FINAL 2); shared 166, 240 (TABLE's);
+  PDF 167, 251 (242 + 9); Foundry 1, 3 (FINAL's); session 1, 2 (FINAL's); Tonight 0; the base-stamped page 0. Explained: S-B2 238,
+  S-B2 slot filled 2 | 4 (PDF), S-A hook dropped 1. Unexplained: 12, ALL C dp-hamlet-26's knock-ons of the dropped guild hook, the
+  same 12 as on FINAL alone. NO INTERACTION: no S-B2 line differs between the owner page and the PDF (the PDF is handed the gated
+  record, and no hook FINAL's gate drops or re-answers in C is a debt hook, so TABLE's hook leg answers the same on both).
+
+## (6) THE MERGE AGAINST THE BASE, CORPUS V — CONFIRMED (rendered 18:25 to 18:50 UTC; `scripts/an-diff.mjs V merge`)
+- RECORDS 900 of 900 equal. THE STAMP 83 towns differ (economy:economics 76, defense:threat 18): TABLE's own 83.
+- LINES ARE THE SUM OF THE TWO UNITS ON EVERY SURFACE: owner 127 towns, 164 lines; shared 109, 144; PDF 127, 192; Foundry 44, 49;
+  Tonight 1, 1; session 3, 4; the base-stamped page 26, 26 (TABLE V + FINAL V, town for town and line for line). Unexplained 17:
+  V dp-hamlet-106's 15 knock-ons (FINAL's own) and V dp-hamlet-116's 2 (TABLE's own: COMFORTABLE v6 woven at the head of a PDF
+  paragraph, the slot filled). NO INTERACTION ON C OR V. With C: THE MERGE MOVES NOTHING THE TWO BRANCHES DO NOT EACH MOVE ALONE.
