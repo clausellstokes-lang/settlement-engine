@@ -173,7 +173,7 @@ and 45f4bc31a): ELEVEN CURES, built after V-3, each red first with the reader's 
 - (I) A HOUSE's LINE THAT NAMES ITS WORK DECLARES IT (G1-9's mechanism, three words more): the watch pool's versions of rounds,
   night duty, the alarm, the lost child walked home and "the watch keeps an eye on…" print only on the town's own watch and guard
   houses (not the Mercenary quarter, Hired blades, the Adventurers' charter hall, the Free company hall, the adventurers' guilds:
-  133 of C's 300 watch-pool prints); the hall pool's versions of papers, records and late lamps print only on houses that keep
+  128 of C's 300 watch-pool prints: 79 + 16 + 15 + 12 + 6); the hall pool's versions of papers, records and late lamps print only on houses that keep
   records (not the Informal elder consensus, a headman, a reeve, the town crier); `post_relay_station` leaves the `lodging` word
   (the catalogue's own line: horses, not beds).
 - (J) "A BODY WITH MEMBERS AND MEETINGS" IS ANSWERED BY THE RECORD, NOT BY THE ARCHETYPE: a power the page itself calls no one body
