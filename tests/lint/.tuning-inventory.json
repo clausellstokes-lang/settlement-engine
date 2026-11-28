@@ -7,10 +7,10 @@
     "    npx vitest run tests/lint/tuningRegister.walker.test.js",
     "The refreeze EXITS NON-ZERO by design; the proof is a separate ordinary run."
   ],
-  "measuredAtSha": "fbf76d6f6220c3d779379d5b667edcd9276140f7",
+  "measuredAtSha": "13f7757cc3f3caac2957436e4a7d5a4172c92d19",
   "measuredBy": "VOICES-ENGINE",
   "date": "2026-11-28",
-  "note": "S-G1: VOICES_TUNING, a new P1 table (src/domain/voices/voicesTuning.js), registered DRAFT; nothing else moves",
+  "note": "V-2: cardsOf reads STAKE_REASONS, a vocabulary; no tuning value moved",
   "schemaVersion": 1,
   "trees": {
     "p1": [
@@ -898,6 +898,7 @@
         "src/domain/crisis/crisisPage.js",
         "src/domain/dossier/plotHooks.js",
         "src/domain/summary/tonightSheet.js",
+        "src/domain/voices/cardsOf.js",
         "src/generators/steps/resolveCrisisCast.js"
       ],
       "namedDependents": [
