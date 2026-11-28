@@ -62,6 +62,8 @@ describe('the shared page and the player view print no quote; the owner\'s page 
     const page = await pageOf(<OutputContainer settlement={town} />, town);
     const printed = quoteTexts.filter((q) => page.includes(q));
     expect(printed.length, 'the owner\'s walked page prints the plan\'s quotes').toBeGreaterThan(0);
+    // the signature's form, which the shared page and the player view below must not print
+    expect(page, 'the owner\'s page prints the signature').toMatch(/” — /);
   }, 180_000);
 
   const someNpc = () => town.npcs[0].id;
@@ -74,14 +76,18 @@ describe('the shared page and the player view print no quote; the owner\'s page 
     it(`the shared page, ${name}: no quote, no signature`, async () => {
       const shared = projectShareVeil(toPublicSafe(town), overrides());
       const page = await pageOf(<OutputContainer settlement={shared} readOnly playerView />, shared);
+      expect(page, 'the shared page was walked and printed').toContain(String(town.name));
       expect(quoteTexts.filter((q) => page.includes(q))).toEqual([]);
+      // anchored: the page holds the town's name (above), and THE PLANT holds the owner's page printing this signature
       expect(page).not.toMatch(/” — /);
     }, 180_000);
   }
 
   it('the player view inside the owner\'s app: no quote', async () => {
     const page = await pageOf(<OutputContainer settlement={town} saveId="save-1" playerView />, town);
+    expect(page, 'the player view was walked and printed').toContain(String(town.name));
     expect(quoteTexts.filter((q) => page.includes(q))).toEqual([]);
+    // anchored: the page holds the town's name (above), and THE PLANT holds the owner's page printing this signature
     expect(page).not.toMatch(/” — /);
   }, 180_000);
 });

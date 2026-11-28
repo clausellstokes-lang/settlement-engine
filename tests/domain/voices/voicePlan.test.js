@@ -10,6 +10,7 @@
  * every reader's audience gets the empty plan.
  */
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 import { VOICES_TUNING } from '../../../src/domain/voices/voicesTuning.js';
 import { KNOWN_MOUTHS, OWNER_AUDIENCE, filled, pickKeyOf, quoteFor, speakerAdmits, temperOf, voicePlanOf } from '../../../src/domain/voices/voicePlan.js';
 import { CRISIS_GROUP, TENSION_GROUP, VOICE_TABS, isLawfulSpeaker, voiceCrisisNounOf } from '../../../src/domain/voices/cardsOf.js';
@@ -100,7 +101,8 @@ describe('the page rules', () => {
         const card = plan.cards.find((c) => `${c.kind}:${c.id}` === k);
         expect(card.exclude.has(q.speaker.id), `${seed} ${k}`).toBe(false);
         expect(q.speaker.temper).toBe(temperOf(npc));
-        expect(q.text).not.toMatch(/[{}]/);
+        expect(q.text.length, `${seed} ${k}: the quote printed`).toBeGreaterThan(0);
+        expect(q.text).not.toMatch(/[{}]/); // anchored: q.text is the printed quote, non-empty (the line above)
         const line = lineById.get(q.lineId);
         expect(line, q.lineId).toBeTruthy();
         expect(line.ineligible, q.lineId).toBeUndefined();
@@ -235,7 +237,7 @@ describe('the chair\'s readings V-1', () => {
     expect(plan.cards.find((c) => c.kind === 'institution' && c.id === lie.id).house).toBe('Bardic college');
     // the tie's way through the house (office, front or retainer), never the criminal house's kind
     expect(lie.lineId).toMatch(/^LIE\.(office|front|retainer)\./);
-    expect(lie.lineId).not.toMatch(/^LIE\.smuggling\./);
+    expect(lie.lineId).not.toMatch(/^LIE\.smuggling\./); // anchored: the same id matches its house's groups (the line above)
   });
 });
 
@@ -305,6 +307,7 @@ describe('the chair\'s ruling V-3 (A): the infiltrated and the betrayed crises e
     expect(pool.map((l) => l.id)).toEqual([1, 2, 3, 4, 5].map((n) => `SAID.crisis.infiltrated.${n}`));
     expect(pool[1].versions.transactional.text).toBe('The new ones pay full price and never haggle.');
     expect(pool[4].versions.transactional.text).toBe('Chatting takes up a good part of the working day.');
+    // anchored: pool[4]'s exact text is held above, so the pool is the live one and its texts are read
     for (const l of pool) for (const v of Object.values(l.versions)) expect(v.text, l.id).not.toMatch(/\b(agents?|spies|spy|infiltrat)/i);
   });
 });
@@ -318,20 +321,29 @@ describe('the chair\'s ruling V-3 (C): the voices fill {crisisNoun} with the BAR
       const noun = voiceCrisisNounOf(kind);
       if (!noun) continue;
       named += 1;
-      expect(noun, kind).not.toMatch(/^(the|a|an)\s/i);
+      expect(noun, kind).not.toMatch(/^(the|a|an)\s/i); // anchored: noun is non-empty (the continue above); `named` counts the four
       for (const [id, t, text] of slotted) {
         const out = filled(text, { crisisNoun: noun });
-        expect(out, `${id} ${t} ${kind}`).not.toMatch(/\bthe the\b/i);
+        expect(out, `${id} ${t} ${kind}`).not.toMatch(/\bthe the\b/i); // anchored: the same `out` must hold "the <noun>" (the line below)
         expect(out, `${id} ${t} ${kind}`).toMatch(new RegExp(`\\bthe ${noun}\\b`, 'i'));
       }
     }
     expect(named, 'the kinds with a noun (siege, outbreak, famine, war)').toBe(4);
   });
   it('on the seven towns, every card fills the bare noun and no quote doubles the article', () => {
+    let nouns = 0; let quotes = 0;
     for (const { seed, plan } of plans()) {
-      for (const c of plan.cards) expect(String(c.fill.crisisNoun || ''), `${seed} ${c.kind}:${c.id}`).not.toMatch(/^the\s/i);
-      for (const q of plan.quotes.values()) expect(q.text, seed).not.toMatch(/\bthe the\b/i);
+      for (const c of plan.cards) {
+        if (c.fill.crisisNoun) nouns += 1;
+        expect(String(c.fill.crisisNoun || ''), `${seed} ${c.kind}:${c.id}`).not.toMatch(/^the\s/i); // anchored: `nouns` > 0 below
+      }
+      for (const q of plan.quotes.values()) {
+        quotes += 1;
+        expect(q.text, seed).not.toMatch(/\bthe the\b/i); // anchored: `quotes` > 0 below
+      }
     }
+    expect(nouns, 'cards that fill a crisis noun (the case has teeth)').toBeGreaterThan(0);
+    expect(quotes, 'quotes read').toBeGreaterThan(0);
   });
 });
 
@@ -386,7 +398,8 @@ describe('the chair\'s ruling V-4 (J): "a body with members and meetings" is ans
         if (!q) continue;
         const line = said.find((l) => l.id === q.lineId);
         const v = Object.values(line.versions).find((x) => filled(x.text, c.fill) === q.text);
-        expect(v.power || [], `${seed} ${c.id}: ${q.text}`).not.toContain('a body with members and meetings');
+        expect(v, `${seed} ${c.id}: the printed version is found`).toBeTruthy();
+        expect(v.power || [], `${seed} ${c.id}: ${q.text}`).not.toContain('a body with members and meetings'); // anchored: v is the printed version (above)
       }
     });
   }
@@ -581,7 +594,7 @@ describe('the chair\'s ruling V-4 (I): a house\'s line that names its work decla
     expect([...CARD_WORDS['town watch']].sort()).toEqual(['barracks', 'citadel', 'citizen_militia', 'garrison', 'household_levy', 'multiple_garrisons',
       'professional_city_watch', 'town_watch', 'village_watch']);
     expect(CARD_WORDS['keeps records'].length).toBe(17);
-    expect(CARD_WORDS.lodging).not.toContain('post_relay_station');
+    expectAbsentWithAnchor(CARD_WORDS.lodging, 'post_relay_station', 'waystation', 'lodging: the relay station is no lodging');
     for (const [fam, { word, at }] of Object.entries(WORD)) {
       for (const l of SAID_LINES[`institution.${fam}-ordinary`] || Object.values(SAID_LINES).flat().filter((x) => x.id.startsWith(`SAID.inst.${fam}-ordinary.`))) {
         const n = Number(l.id.split('.').pop());

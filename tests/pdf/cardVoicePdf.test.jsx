@@ -104,8 +104,9 @@ describe('the Tonight sheet holds no quote in print (ruling 5, G1-7)', () => {
     const el = <TonightAtTheTable settlement={s} narrativeMode={false} vm={buildViewModel({ settlement: s, dmView: true })} />;
     expect(find(el, (n) => n.type === CardVoicePdf)).toEqual([]);
     const page = textsOf(el).join('');
+    expect(page.length, 'chapter 02 printed').toBeGreaterThan(0);
     expect(page.includes(`“${said.text}”`)).toBe(false);
-    expect(page).not.toMatch(/” — /);
+    expect(page).not.toMatch(/” — /); // anchored: chapter 02 printed (above), and the screen's crisis card speaks (the plant)
   }, 120_000);
 });
 
@@ -116,7 +117,7 @@ describe('the quotes handed to the worker (G1-5: the PDF worker carries no lines
       const want = Object.fromEntries([...plan.quotes.values()].filter((q) => !q.liar).map((q) => [`${q.kind}:${q.id}`, { text: q.text, name: q.speaker.name, role: q.speaker.role }]));
       const got = printedQuotesOf(s);
       expect(got, seed).toEqual(want);
-      expect(JSON.stringify(got), `${seed}: no DM note`).not.toMatch(/inTruth|liar/);
+      expect(JSON.stringify(got), `${seed}: no DM note`).not.toMatch(/inTruth|liar/); // anchored: got equals the screen's quotes (above)
       expect(structuredClone(got), `${seed}: plain data, as a worker message`).toEqual(got);
     }
     expect([...towns.values()].some((s) => [...voicePlanOf(s, { audience: 'owner' }).quotes.values()].some((q) => q.liar)), 'a liar stands in the towns').toBe(true);
