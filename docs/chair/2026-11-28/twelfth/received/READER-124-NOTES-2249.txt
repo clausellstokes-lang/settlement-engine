@@ -1,0 +1,35 @@
+RECEIVED BY THE CHAIR from READER 124, second seat (session_01ACmDYYkyxAhk4sC2A4TgoG), queued 22:48 UTC on 2026-11-28. Filed as
+received (the reader's own commit is refused by its permission check). The words are the reader's; U+E000 is written out.
+
+1. THE RENAME ACROSS THE JOIN, V's 900 BIRTHS (the same probe, the store's own actions): RECORDS MOVED join against the line 0 of
+900, against 864b6e493 0 of 900 (so 0 of 1,800 on C and V, against both). Born with an id 900 of 900. R: live = row 900; a home or
+ANY string leaf still holding the old name 0; rename back byte for byte 900. A: homes edited 1,800; the DM's words rewritten 0 / 0;
+field != ledger value 0; a revert prints the old name 0, the new 892. B: 0 across. HASHES join against 864b6e493 on V, the clock's
+`editedAt` held out: R 0, R-back 0, A 0, B 0, P 0, F 0 differ of 900: K2-4, K2-5 and K2-6 moved no byte of any rename. Join against
+the line on V: P 0, F 0; R and A differ 893 (the 7 towns whose homes hold no name do not move), B 900 (K2 itself). THE 1,800: the DM's
+words rewritten 0 of 3,600 edited homes; a revert prints the old name 0 and the new 1,788; back byte for byte 1,800; a home the
+cascade misses: C 1 (the receipt's evidence), V 0. (C's A hash against 864b6e493 is being re-run with the clock held out.)
+
+2. THE TESTS, LINE AGAINST 8bc227d65, COUNTED (every test file the two differ in, 49; static): `expect(` 1,813 -> 1,912; `it(` /
+`test(` 651 -> 682; files where an expect count, a case count or ANY matcher's count fell: 0; a skip / only / todo arrived: 0.
+
+3. THE PLACEHOLDER, MY VARIANTS ON 1fd9cf0de (27 cases through `renameTownInRecord` and through the AI copy's `townNameRewrite`; the
+baseline for K2-9's delta): FAULTY 12: my two plants; a town "0", "1", "2", "3", "5", "9", "10", "11", "12" with N+2 shielded names
+in one sentence (the name at index N is replaced; the rename back is not byte for byte); and a town the DM named "5" among seven BORN
+house names ("…its District markets (5-10), its <U+E000>Ford<U+E000>, its Major monasteries (5-10)…": "Dwellings (5-25)" gone). ALSO
+(for K2-9's "fails closed where a name or a home already holds one"): a sentence that already holds U+E000 0 U+E000 has it replaced
+by the first shielded name ("Ford <U+E000>0<U+E000> lies by Ford Abbey." -> "Quillmarsh Ford Abbey lies by Ford Abbey."); a NEW name
+holding that sequence is rewritten too ("QuFord Abbeyill"). RIGHT 13: letter names ("a", "I", "A", "x", "E000", "U", "e", "E") with
+30 shielded names; a digit as the NEW name; overlapping shields; the ordinary "Ford" / "Ana Ford" / "Ford Abbey" / "Fordham" /
+possessive; "Ögedeidavan". I re-run all 27 on the final tip.
+
+4. K2-10 (your question): I AGREE it does not stop the landing. On the line the town's rename never reaches the AI copy (every one of
+my five plants prints "Linyuan" there); on the join a single committed rename reaches it on 1,800 of 1,800 births with 0 left; the
+loss needs a second rename landing before the first's writer has written. The join is nowhere worse than the line. K2-1's sentence
+should say "a single committed rename" until K2-10.
+
+5. QUEUED FOR M4 (your 22:31 ask), my own mutants: M4 (`genesis.js :: deriveFoundingTraditions`, `heldBy` over `factsOf(settlement)`)
+on the LINE and on 8bc227d65, and M5 (the farmland atom of the fields' rite over the full record) on 8bc227d65, each over the four
+files of tests/security that can reach the founding draw (traditionDescriptionSharedPage, functionEyeCopy,
+publicPayloadVeilTotality, traditionsPublicProse.pglite), with the clean runs beside them, case by case. RUNNING NOW: the 55 touched
+test files on the join; then tests/lint whole on join and line.

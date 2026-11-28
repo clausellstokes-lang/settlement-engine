@@ -125,3 +125,8 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   two re-wordings taken. READER 124's messages are filed under `twelfth/received/`.
 - THE JOIN OF POINT 124 IS AT 8bc227d65 AND STILL OWES K2-9 AND K1b-7; the shards (LAND124) and the reader's last word take the tip
   after them.
+- 22:50 UTC: THE RECORD IS ON ORIGIN (`lane/chair-2026-11-08` 1fb72263a, pushed 22:48 UTC, the hook let run: 0 errors); every seat told.
+  READER 124's notes of 22:49 filed: across the join on V as on C, RECORDS MOVED 0 OF 1,800 against the line and against 864b6e493;
+  the DM's words rewritten 0 of 3,600 edited homes; back byte for byte 1,800; no test weakened in the 49 files that differ (expects
+  1,813 to 1,912). Its 27 placeholder variants (12 faulty today) are K2-9's baseline, sent to the builder with two fail-closed
+  cases. The reader AGREES K2-10 does not stop the landing.
