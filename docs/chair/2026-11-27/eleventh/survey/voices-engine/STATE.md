@@ -7,9 +7,12 @@
   drawDeclaredKeys 12e856263; (7) noLegacyFactionReaders 7e0fd9f69 (OTHER_SHAPES row, re-keyed 373 in bed10c709); (1) arcane
   census c1e91045f; (14) writerReach 202455b72 (`--write`); (2) defenceFactReaders + (4) factLayers' family lines b614bb1dc.
 - GATE REDS of 20:08 DONE: any-casts TYPED bed10c709 (41 -> 0); module-scope cwd 52eb5d64a.
-- WAITING ON THE CHAIR (asked 22:13 and 22:32): styleLaw's two re-wordings ("a stranger" -> "an outsider" / "a newcomer");
-  factLayers' liar criminal-house KIND name tests (route by causeHouses, a catalogue-name table, or the owner's hand).
-- NEXT: V-7's test hygiene (mutationCoverageManifest, negativeAssertionAnchor, seedLoopTotality); its registers by their doors
-  (proseNumerics, proseWiringCensus, sovereigntyLightingContract); V-5 cases 13 + 14 (a mutant runner rebuilt); the measures on
-  C and V (harness rebuilt from rmeasure/tools); tests/lint whole, each file alone.
+- V-7 MORE (23:00-23:30): (13) styleLaw re-wordings 5bb61bdec + id door 86bbe25c8; (4) (b) the liar's criminal kind by
+  catalogue id e4f0024b9 (finding sent: causeHouses reads `house:` by NAME, so LIE.smuggling.1 moves on a rename); (5) manifest
+  93b6e0ccc; (6) thirteen negatives anchored 0bbe983ae. RULINGS: V-8 (the chair's 22:14 message, in the rulings file).
+- NEXT: (11) seedLoopTotality: 33 bare seed loops in 9 voices test files (convert to collectSeedFailures); registers by their
+  doors (proseNumerics, proseWiringCensus, sovereigntyLightingContract); V-5 cases 13 + 14 (mutant runner rebuilt); then V-8
+  (7), (8), (5), (6), (3), V-6-b; the measures with V-6-a's file (harness rebuilt from rmeasure/tools); tests/lint whole.
+- LESSON: a push the remote already holds gives the pre-push hook no ref lines, so it runs the WHOLE `npm run check` (a heavy
+  suite): `git fetch` first; never re-push a pushed tip.
 - NOT MINE (red on 003fd3b07): proseCorpusBytes, proseComposed, siteCoherenceRatchet.
