@@ -270,8 +270,13 @@ describe('RULING 122-B-2: no yearly-surplus line beside a place debt in force', 
     }
     expect(got).toEqual(OWES.map(([seed, slot]) => [seed, slot, true, false]));
   }, 300000);
-  test('the edge: C dp-thorp-19 (nothing laid by alone) still prints MODERATE v1', () => {
-    const s = c('dp-thorp-19');
+  // RE-POINTED AT THE JOIN (the chair's ruling K2-7): under point 124's id key (`dossierViewModel.js :: viabilitySeed` ->
+  // `pickKeyOf`) dp-thorp-19 draws MODERATE v4, so it no longer shows the edge. dp-thorp-13 is the first C town (thorps,
+  // then hamlets, from 0) that under the id key holds "nothing laid by" alone (no place debt) and prints MODERATE v1: the
+  // same meaning, that the cure still lets v1 print beside "nothing laid by" alone. A mutant (the v1 refusal widened to
+  // `nothingLaidBy`) reds it.
+  test('the edge: C dp-thorp-13 (nothing laid by alone) still prints MODERATE v1', () => {
+    const s = c('dp-thorp-13');
     expect([owesDebtShown(s), nothingLaidByShown(s), slots(s).rung]).toEqual([false, true, ['MODERATE', 1]]);
   }, 120000);
   test('a place with neither fact: C dp-village-19 prints C3 v1 and MODERATE v1, as it printed', () => {
