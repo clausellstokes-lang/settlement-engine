@@ -191,3 +191,14 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   (ii) unchanged. Red first: 4 red before, 8 green after (the five V towns with the wave shown, the control, the shown-against-hidden arm).
   Reader lines moved: C 0 | V 75 (C holds no Very Safe town; 3 with no force named). Print-time only; the 1,800-hash run stands at 0.
   `ruinFilterRoster` 117 to 116 (the leaf no longer reads `.institutions` itself). THE WORDS ARE THE CHAIR's, FOR THE OWNER's VETO.
+
+## 19:26 UTC: SURVEY-TABLE's HOURLY (19:25 UTC): ITS OWN FAULT CURED; "WHOSE ARE THESE" ANSWERED BY THE LINE's LIST
+- (1) `tests/ui/economicsTabFlow.test.js` handed plain `factsOf`, which since S-B answers `place debt` UNKNOWN, so the file reddened at load
+  from S-B2 on ("NOTHING DRAWS", C3); cured in f48d6ed9b (36 of 36): ACCEPTED. It was red at a518d4244, the tip READER SURVEY-1B reads:
+  told to the reader, so that a red it finds there is named as cured.
+- (2) THE LINE's OWN REDS, BY ITS LIST (`RED-AT-LINE.tsv`), none TABLE's to repair: `proseComposed` A0b (20 against 19: row 51, the owner's
+  size signing); `dossierStateProseProjection.contract` "recomputes every pin" and its MUTANT arm (rows 64 and 65: the shift register's pins,
+  the OWNER's, prepared and signed by nobody; the line holds 3,183 variants against 3,182). TABLE's S-B2 and U2 move the count to 3,191:
+  NAMED FOR THE OWNER's SHIFT-REGISTER SIGNING (the prepared figure is restated at the survey's join), never re-recorded by a seat.
+  `wiringCensusDeclared` red "in an archive of the line": it needs `git grep`, so a git-less archive reds it; it is green in a git
+  worktree and in CI (a container artefact, not a red).
