@@ -55,7 +55,9 @@ const SHARE_SAFE_SIBLINGS = Object.freeze(Object.fromEntries(Object.entries(DESC
 export function institutionDescShown(inst, settlement, options = {}) {
   const own = typeof inst?.desc === 'string' ? inst.desc.trim() : '';
   const audience = options.audience === 'owner' || options.audience === 'reader' ? options.audience : null;
-  if (!own || !audience || !settlement || typeof settlement !== 'object' || editedDescsOf(settlement).has(/** @type {object} */ (inst))) return own; // S-A-4: no audience, as stored; S-A-3: a DM's words are never re-answered
+  const typed = settlement && typeof settlement === 'object' && inst && typeof inst === 'object' ? dmWordsOf(inst, settlement) : null;
+  if (typed !== null) return typed; // S-A-3, S-A-5: a DM's words are never re-answered, on the house or on any copy of it
+  if (!own || !audience || !settlement || typeof settlement !== 'object') return own; // S-A-4: no audience, as stored
   const noun = tierNounFor(/** @type {never} */ (settlement.tier)) ?? '';
   const set = indexOf(audience === 'reader' ? SHARE_SAFE_SIBLINGS : DESC_VARIANT_SIBLINGS, noun).get(own);
   if (!set) return own;
@@ -64,20 +66,58 @@ export function institutionDescShown(inst, settlement, options = {}) {
   return typeof shown === 'string' ? shown.trim() : own;
 }
 
-/** @type {WeakMap<object, Set<object>>} the record → the houses whose description the DM edited */
+/** @typedef {{ houses: Set<object>, byIdentity: Map<string, string> }} EditedDescs */
+/** @type {WeakMap<object, EditedDescs>} the record → the houses whose description the DM edited */
 const EDITED = new WeakMap();
 
 /**
+ * A house's stable identity, the same on the house and on every copy of it (S-A-5): its catalogue id and its name (a house
+ * carries no id of its own; a copy keeps both). Null where either is missing.
+ * @param {object} house @returns {string | null}
+ */
+function identityOf(house) {
+  const h = /** @type {{ catalogId?: unknown, name?: unknown }} */ (house);
+  return typeof h.catalogId === 'string' && h.catalogId && typeof h.name === 'string' && h.name ? `${h.catalogId}\u0000${h.name}` : null;
+}
+
+/**
  * The houses whose description the DM edited, by the edits ledger's own walk (`userEdits.js :: walkUserEdits`, the
- * institution record at path `desc`): never a second reading of the ledger. @param {object} settlement @returns {Set<object>}
+ * institution record at path `desc`): never a second reading of the ledger. Each by the object and by its identity
+ * (to the words the DM typed); an identity two houses share answers neither. @param {object} settlement @returns {EditedDescs}
  */
 function editedDescsOf(settlement) {
-  let set = EDITED.get(settlement);
-  if (!set) {
-    set = new Set(walkUserEdits(/** @type {never} */ (settlement)).filter((r) => r.kind === 'institution' && r.path === 'desc').map((r) => /** @type {object} */ (r.entity)));
-    EDITED.set(settlement, set);
+  let held = EDITED.get(settlement);
+  if (!held) {
+    const houses = new Set(walkUserEdits(/** @type {never} */ (settlement)).filter((r) => r.kind === 'institution' && r.path === 'desc').map((r) => /** @type {object} */ (r.entity)));
+    /** @type {Map<string, number>} */ const seen = new Map();
+    const roster = /** @type {{ institutions?: unknown }} */ (settlement).institutions;
+    for (const h of Array.isArray(roster) ? roster : []) { const id = h && typeof h === 'object' ? identityOf(h) : null; if (id) seen.set(id, (seen.get(id) || 0) + 1); }
+    /** @type {Map<string, string>} */ const byIdentity = new Map();
+    for (const h of houses) {
+      const id = identityOf(h); const desc = /** @type {{ desc?: unknown }} */ (h).desc;
+      if (id && seen.get(id) === 1 && typeof desc === 'string') byIdentity.set(id, desc.trim());
+    }
+    held = { houses, byIdentity };
+    EDITED.set(settlement, held);
   }
-  return set;
+  return held;
+}
+
+/**
+ * S-A-5, THE CHAIR's RULING: A HOUSE's COPY IS THE SAME HOUSE. The DM's words for a house, wherever the text is held: the
+ * house itself (the ledger's walk of the roster), a copy of it (`defenseProfile.institutions.<kind>[]`: one object at birth,
+ * a separate one after a save) matched to its house by identity, or the copy's own edit record read by the same walk.
+ * Null where the DM has not edited the house's description.
+ * @param {object} inst @param {object} settlement @returns {string | null}
+ */
+function dmWordsOf(inst, settlement) {
+  const own = /** @type {{ desc?: unknown }} */ (inst).desc;
+  const edited = editedDescsOf(settlement);
+  if (edited.houses.has(inst)) return typeof own === 'string' ? own.trim() : '';
+  const id = identityOf(inst);
+  if (id && edited.byIdentity.has(id)) return /** @type {string} */ (edited.byIdentity.get(id));
+  const ownRecord = walkUserEdits(/** @type {never} */ ({ institutions: [inst] })).some((r) => r.kind === 'institution' && r.path === 'desc');
+  return ownRecord && typeof own === 'string' ? own.trim() : null;
 }
 
 /** @type {WeakMap<object, Map<string, Map<string, ReadonlyArray<unknown>>>>} table → tier noun → spoken line → its set */

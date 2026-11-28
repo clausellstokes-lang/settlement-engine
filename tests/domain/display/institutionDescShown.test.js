@@ -76,7 +76,10 @@ describe('S-A site 1: a stored house description re-answered on the final record
     const typed = 'Levies charged on all trade in and out by road, collected by officials of crown or town.'; // the docks-less twin, verbatim
     const edited = { ...m, institutions: m.institutions.map((i) => (i.name === 'Customs house' ? { ...i, desc: typed, _userEdits: { desc: { originalValue: i.desc, editedAt: '2026-11-28T00:00:00Z' } } } : i)) };
     const house = houseOf(edited, 'Customs house');
-    expect(institutionDescShown({ ...house, _userEdits: undefined }, edited, { audience: 'owner' })).not.toBe(typed); // CONTROL: unmarked, the final record re-answers it
+    // CONTROL: the typed line on the UNEDITED record (no house of that identity edited) is re-answered by the final record.
+    // S-A-5: the same unmarked object against the EDITED record is a copy of the edited house, and prints as typed.
+    expect(institutionDescShown({ ...house, _userEdits: undefined }, m, { audience: 'owner' })).not.toBe(typed);
+    expect(institutionDescShown({ ...house, _userEdits: undefined }, edited, { audience: 'owner' })).toBe(typed);
     expect(institutionDescShown(house, edited, { audience: 'owner' })).toBe(typed);
     expect(institutionDescription(house, edited, { audience: 'owner' })).toBe(typed);
   });

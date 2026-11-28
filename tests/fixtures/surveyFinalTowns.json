@@ -176,5 +176,12 @@
   "config": {
    "settType": "town"
   }
+ },
+ {
+  "plan": "C",
+  "seed": "dp-town-10",
+  "config": {
+   "settType": "town"
+  }
  }
 ]
