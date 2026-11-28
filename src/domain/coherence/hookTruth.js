@@ -44,7 +44,7 @@ import { foodLedger } from '../foodLedger.js';
 import { famineOf } from '../facts/famine.js';
 import { tierNounFor } from '../display/stateProse/weaveBlock.js';
 import { magicWorksAt } from '../worldPulse/magicWorksAt.js';
-import { RULED_BY_A_BODY, ruledByBodyOfLabel } from '../facts/rulingBody.js'; // TAIL-TIES (T5): the ruling-body rule's home
+import { RULED_BY_A_BODY, ruledByBodyOfLabel, rulingBodyOf } from '../facts/rulingBody.js'; // TAIL-TIES (T5): the ruling-body rule's home
 
 /**
  * The bands that license a famine sentence, and the bands that are a real gap short of
@@ -188,8 +188,9 @@ export function settlementHookFacts(settlement) {
     record.defenseProfile?.institutions && typeof record.defenseProfile.institutions === 'object',
   );
   const defense = defenseFactsOf(/** @type {Parameters<typeof defenseFactsOf>[0]} */ (settlement));
-  const government = /** @type {{ powerStructure?: { government?: unknown } }} */ (record).powerStructure?.government;
-  const ruledByCouncil = ruledByBodyOfLabel(government); // TAIL-TIES (T5): the moved rule, one reading
+  // TAIL-TIES (T5): the moved rule, one reading; POINT 124b K3: through the home's reader, so the governing power's stored
+  // kind answers where the DM renamed it (an absent government reads false, as the label's rule did)
+  const ruledByCouncil = rulingBodyOf(/** @type {Parameters<typeof rulingBodyOf>[0]} */ (record)) === true;
 
   return Object.freeze({
     tier,

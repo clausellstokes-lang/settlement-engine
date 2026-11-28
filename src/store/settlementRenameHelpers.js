@@ -365,7 +365,8 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
     // long as the roster has not moved under a concurrent write.
     const target = resolveFactionForRename(state.settlement, factionIndex);
     if (!target || target.currentName !== oldName) return;
-    const result = applyFactionRenameToSettlement(state.settlement, oldName, trimmed);
+    // POINT 124b K3 (A2): the DM's rename, and only it, writes down the power's kind beside the new name (`storeKind`)
+    const result = applyFactionRenameToSettlement(state.settlement, oldName, trimmed, { storeKind: true });
     if (!result.changed) return;
     touched = result.touched;
     const hostName = String(state.settlement?.name || '');

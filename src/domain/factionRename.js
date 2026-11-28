@@ -95,7 +95,11 @@
 import { substituteWholeWord } from '../lib/narrativeMutations.js';
 import { powerNameAfterArticle, powerSentenceName } from './display/powerSentenceName.js';
 import { deepClone } from './clone.js';
-import { nameOf } from './rulingPower.js';
+import { governingFactionOf, nameOf } from './rulingPower.js';
+import { kindFromName } from './facts/powerKind.js';
+import { ruledByBodyOfLabel } from './facts/rulingBody.js';
+import { categoryArchetypeOf, factionArchetype } from './factionArchetypes.js';
+import { faceRowsOfName } from './people/stressPowerFaces.js';
 import { rekeyUserEdit, walkUserEdits } from './userEdits.js';
 import { BACKS_PATH, CAST_EDIT_PATH, rekeyBacksLine, rekeyCastLine } from './userEditLines.js';
 
@@ -871,6 +875,22 @@ function renameFactionFieldsOnLink(relationship, oldName, newName) {
 }
 
 /**
+ * POINT 124b K3: the kind a roster record's OLD name reads as, each verdict from its own home: the ruler kind and the ruling
+ * body off `label` (the government label for the governing power, which the ruler-kind home reads; else the name), the
+ * families off the name, the crisis face's rows off the name, and the archetype only where the category does not decide it.
+ * @param {Record<string, unknown>} record @param {unknown} label @param {string} oldName
+ * @returns {import('./facts/powerKind.js').PowerKind}
+ */
+function kindOfRecordBefore(record, label, oldName) {
+  return kindFromName(oldName, {
+    label,
+    body: typeof label === 'string' && label.trim() !== '' ? ruledByBodyOfLabel(label) : null,
+    face: [...faceRowsOfName(oldName)],
+    archetype: categoryArchetypeOf(record) ? null : factionArchetype(record),
+  });
+}
+
+/**
  * Apply a faction rename across every in-settlement surface in
  * FACTION_RENAME_SURFACES.
  *
@@ -880,13 +900,19 @@ function renameFactionFieldsOnLink(relationship, oldName, newName) {
  * fight Immer's proxy or force a second deep clone on every rename. The
  * function never reaches outside the object it is handed.
  *
+ * THE STORED KIND (POINT 124b K3, the chair's ruling K3-2, A1 and A2): with `opts.storeKind`, each renamed record that
+ * holds no kind is given the kind its OLD name read as (`facts/powerKind.js`), written before any of its words move, never a
+ * name. Only the DM's action passes it (`store/settlementRenameHelpers.js :: renameFactionImpl`); the birth's own rename at
+ * close (`generators/power/factionLabelClose.js`) does not, so births carry no kind.
+ *
  * @param {unknown} settlement  the settlement draft to rewrite
  * @param {string} oldName  the faction's current display name
  * @param {string} newName  the new display name (already trimmed by the caller)
+ * @param {{ storeKind?: boolean }} [opts]
  * @returns {{ changed: boolean, touched: string[] }} `touched` names the
  *   surfaces that actually moved, for receipts and for the cascade pin.
  */
-export function applyFactionRenameToSettlement(settlement, oldName, newName) {
+export function applyFactionRenameToSettlement(settlement, oldName, newName, opts = {}) {
   /** @type {string[]} */
   const touched = [];
   if (!isRecord(settlement) || !oldName || !newName || oldName === newName) {
@@ -901,8 +927,13 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName) {
   // 1-2. The canonical roster record itself. Every entry whose current name
   // matches is renamed, not just the addressed index: a duplicate-named record
   // is a data defect, and leaving one behind would silently split the join.
+  const governing = opts.storeKind ? governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (settlement)) : null;
   for (const record of listOf(power?.factions) || []) {
     if (!isRecord(record)) continue;
+    // K3: the kind as the old name reads it, taken before the blurb below moves (the archetype's name fallback reads it)
+    const kind = opts.storeKind && factionLabel(record) === oldName && !('kind' in record)
+      ? kindOfRecordBefore(record, record === governing ? power?.government : oldName, oldName)
+      : null;
     // THE BLURB IS REWRITTEN ON EVERY RECORD, not only the renamed one. A
     // rival's description routinely names the faction it is rival TO, and
     // scoping the prose to the matching record left every one of those stale on
@@ -921,6 +952,7 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName) {
     // faction would be a persistence-shape change for no reader's benefit.
     mark(`${ROSTER}.faction`, rewriteOwn(record, 'faction', newName));
     mark(`${ROSTER}.name`, rewriteOwn(record, 'name', newName));
+    if (kind) record.kind = kind;
   }
 
   // 3-4. The governing seat and the government TYPE. governingName must always

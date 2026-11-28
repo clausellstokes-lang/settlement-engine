@@ -12,14 +12,19 @@
  * Pure: no randomness, no clock.
  */
 import { rulerKindOfLabel } from './rulerKindLabel.js';
+import { powerKindOf } from './powerKind.js';
+import { governingFactionOf } from '../rulingPower.js';
 
 export { RULER_KINDS, rulerKindOfLabel } from './rulerKindLabel.js';
 
 /**
- * THE ONE READER.
+ * THE ONE READER. The governing power's stored kind (`facts/powerKind.js`: written at the DM's first rename of it, so a
+ * rename does not re-class the ruler, POINT 124b K3), else the government label, as at birth.
  * @param {{ powerStructure?: { government?: unknown } | null } | null | undefined} record a settlement record
  * @returns {string|null} a value of RULER_KINDS, or null when the record names no government
  */
 export function rulerKindOf(record) {
+  const kind = powerKindOf(governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (record)));
+  if (kind) return kind.ruler;
   return rulerKindOfLabel(record?.powerStructure?.government);
 }

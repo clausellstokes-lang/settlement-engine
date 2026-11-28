@@ -1,0 +1,132 @@
+/**
+ * tests/architecture/powerKindNameReads.test.js — POINT 124b, unit K3 (the chair's ruling K3-2, A4): A POWER's KIND IS
+ * NOT READ OFF ITS NAME OUTSIDE THE ONE LEAF, unless the read is listed here with its reason.
+ *
+ * THE CLASS. The engine read what KIND of power a place has off the power's NAME, so the DM's rename re-classed the place.
+ * K3 stores the kind at the DM's first rename (`src/domain/facts/powerKind.js`) and the classifiers read it where they read
+ * the name. A classifier added later that reads a power's `.faction` or `.name` by a regex or a name table would re-class
+ * every renamed town again. THIS WALKER source-scans `src/` (code only: comments and string contents blanked by
+ * `tests/helpers/codeOnlySource.js`) for every line that reads a power's name by a regex (`.test(`, `.exec(`, `.match(`,
+ * `.search(`, `.startsWith(`, `.endsWith(`) or a name table (`.has(`, `.includes(`), the name spelled as `.faction`,
+ * `nameOf(`, `factionName(`, `nameOfRow(`, `factionLabel(` or `<faction|power|governing|gov|seat|rival|holder>.name`.
+ * Every file with such a line is listed in EXEMPT with its count and its reason, or the walker reds; a count that grows
+ * reds; a row whose file no longer reads reds (the list shrinks with the code).
+ *
+ * THE REASONS:
+ *   - identity: the read asks WHICH power (a set of names, the roster's own join, a veil's hidden set, a dedupe), not what
+ *     kind: a rename moves the name on both sides of the join, as the cascade writes it;
+ *   - generation: a generator's draw reads the name it drew itself, at birth, before any DM rename (PLAUSIBLE, by the file's
+ *     place; not traced function by function);
+ *   - not a power: the read is of a house's or a person's name;
+ *   - classifier, NAMED: a read of a power's KIND off its name that K3-2's ruling did not route (it routed the ruler kind,
+ *     the ruling body, the families, the crisis face and the archetype's name fallback). Each is reached only where the
+ *     category does not decide (PLAUSIBLE, by reading), and a DM's rename can still move it. They are NAMED for the chair.
+ * ITS SCOPE, NAMED: a line-level scan. A name read into a variable on one line and tested on another, or a `.name` of a
+ * receiver spelled otherwise (`f.name`, `p.name`: a person as often as a power), is not seen.
+ */
+import { describe, expect, test } from 'vitest';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative, resolve } from 'node:path';
+import { codeOnly } from '../helpers/codeOnlySource.js';
+
+const ROOT = resolve(__dirname, '../..');
+const LEAF = 'src/domain/facts/powerKind.js';
+
+const IDENTITY = 'identity — which power, not what kind: a set or join of names the rename moves on both sides';
+const GENERATION = 'generation — the generator reads the name it drew, at birth (PLAUSIBLE, by the file\'s place)';
+const NOT_A_POWER = 'not a power — the name read is a house\'s';
+/** @param {string} what */
+const NAMED = (what) => `classifier, NAMED — ${what}: a kind read off the name that K3-2 did not route; reached after the category (PLAUSIBLE)`;
+
+/** @type {Readonly<Record<string, { count: number, reason: string }>>} */
+const EXEMPT = Object.freeze({
+  'src/domain/crimeSignal.js': { count: 1, reason: NAMED('a criminal seat by /thieve|criminal|smuggl|underworld/') },
+  'src/domain/crisis/crisisCast.js': { count: 2, reason: `${NAMED('an occupation by name, after its archetype (534)')}; ${IDENTITY} (699)` },
+  'src/domain/display/defenseDisplay.js': { count: 1, reason: IDENTITY },
+  'src/domain/display/governanceAccount.js': { count: 1, reason: IDENTITY },
+  'src/domain/display/publicSafe.js': { count: 2, reason: `${IDENTITY} (the share's name shield and its hidden set)` },
+  'src/domain/dossier/powerStrata.js': { count: 1, reason: NAMED('an occupation by name, after its archetype') },
+  'src/domain/dossier/powerSupport.js': { count: 3, reason: `${NAMED('a craft power by /craft|artisan/ (152)')}; ${IDENTITY} (310, 313)` },
+  'src/domain/events/batch.js': { count: 3, reason: `${IDENTITY} (the event namespace)` },
+  'src/domain/facts/crisisBody.js': { count: 1, reason: `${IDENTITY} (the crisis names its powers)` },
+  'src/domain/facts/tradeAtWork.js': { count: 1, reason: NOT_A_POWER },
+  'src/domain/people/allegiance.js': { count: 1, reason: NAMED('a criminal power by /thie/, after its category') },
+  'src/domain/roles/roleClass.js': { count: 1, reason: IDENTITY },
+  'src/domain/seat/seatCircumstances.js': { count: 1, reason: NAMED('an outside creditor by /creditor/') },
+  'src/domain/seat/seatTable.js': { count: 1, reason: NAMED('a craft power by /craft|artisan/') },
+  'src/domain/worldPulse/thievesGuild.js': { count: 1, reason: NAMED('a criminal power by CRIMINAL_NAME_RE (the world pulse)') },
+  'src/generators/density/applyDensityLaw.js': { count: 1, reason: GENERATION },
+  'src/generators/factionDynamics.js': { count: 2, reason: GENERATION },
+  'src/generators/historyGenerator.js': { count: 2, reason: GENERATION },
+  'src/generators/legacyGenerator.js': { count: 1, reason: GENERATION },
+  'src/generators/narrativeGenerator.js': { count: 1, reason: GENERATION },
+  'src/generators/npcGenerator.js': { count: 1, reason: GENERATION },
+  'src/generators/people/castPowers.js': { count: 1, reason: GENERATION },
+  'src/generators/power/claimStanding.js': { count: 1, reason: GENERATION },
+  'src/generators/power/conflictIssues.js': { count: 1, reason: GENERATION },
+  'src/generators/power/conflicts.js': { count: 1, reason: GENERATION },
+  'src/generators/power/factionStanding.js': { count: 3, reason: GENERATION },
+  'src/generators/power/governanceNarrative.js': { count: 3, reason: GENERATION },
+  'src/generators/power/rulerKin.js': { count: 4, reason: GENERATION },
+  'src/generators/power/stressFactions.js': { count: 14, reason: GENERATION },
+});
+
+const NAME = String.raw`(?:\.faction\b|\bnameOf\(|\bfactionName\(|\bnameOfRow\(|\bfactionLabel\(|\b(?:faction|power|governing|gov|seat|rival|holder)\??\.name\b)`;
+/** A line that reads a power's name by a regex or a name table. */
+const READS = Object.freeze([
+  new RegExp(String.raw`\.(?:test|exec|has|includes)\(\s*[^;]{0,80}?` + NAME),
+  new RegExp(NAME + String.raw`[^;=]{0,40}?\)?\s*\.(?:match|search|startsWith|endsWith)\(`),
+]);
+/** @param {string} source @returns {number} */
+const readsIn = (source) => codeOnly(source).split('\n').filter((line) => READS.some((re) => re.test(line))).length;
+
+/** @returns {Record<string, number>} */
+function scan() {
+  /** @type {string[]} */
+  const files = [];
+  /** @param {string} dir */
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir)) {
+      const path = join(dir, entry);
+      if (statSync(path).isDirectory()) walk(path);
+      else if (/\.(?:js|jsx|mjs)$/.test(entry)) files.push(path);
+    }
+  };
+  walk(join(ROOT, 'src'));
+  /** @type {Record<string, number>} */
+  const found = {};
+  for (const abs of files) {
+    const rel = relative(ROOT, abs).split(/[\\/]/).join('/');
+    if (rel === LEAF) continue;
+    const n = readsIn(readFileSync(abs, 'utf8'));
+    if (n) found[rel] = n;
+  }
+  return found;
+}
+
+describe('a power\'s kind is read off its name only in the leaf, or where listed with its reason (POINT 124b K3, A4)', () => {
+  const found = scan();
+
+  test('every file that reads a power\'s name by a regex or a name table is listed, at its count', () => {
+    const unlisted = Object.keys(found).filter((f) => !EXEMPT[f]).map((f) => `${f}: ${found[f]} read(s), not listed`);
+    const grown = Object.keys(found).filter((f) => EXEMPT[f] && found[f] > EXEMPT[f].count).map((f) => `${f}: ${found[f]} > ${EXEMPT[f].count}`);
+    expect([...unlisted, ...grown]).toEqual([]);
+  });
+
+  test('the list shrinks with the code: no row outlives its reads, none counts more than the file holds', () => {
+    const stale = Object.keys(EXEMPT).filter((f) => (found[f] ?? 0) !== EXEMPT[f].count).map((f) => `${f}: listed ${EXEMPT[f].count}, found ${found[f] ?? 0}`);
+    expect(stale).toEqual([]);
+    for (const [file, row] of Object.entries(EXEMPT)) expect(row.reason.length, file).toBeGreaterThan(10);
+  });
+
+  test('the scan can fail: a classifier off a power\'s name is seen; the same words in a comment or a string are not', () => {
+    // anchored: the scan finds the listed reads (not vacuous)
+    expect(Object.keys(found).length).toBeGreaterThan(10);
+    expect(readsIn('const merchant = /merchant|guild/i.test(String(f.faction || \'\'));')).toBe(1);
+    expect(readsIn('if (CRAFT_NAMES.has(nameOf(power))) return A.CRAFT;')).toBe(1);
+    expect(readsIn('const hit = governing.name.match(/elder/i);')).toBe(1);
+    expect(readsIn('// /merchant/i.test(f.faction)\nconst s = "/merchant/i.test(f.faction)";')).toBe(0);
+    // the leaf itself holds the families' name rule and is not scanned
+    expect(found[LEAF]).toBeUndefined();
+  });
+});

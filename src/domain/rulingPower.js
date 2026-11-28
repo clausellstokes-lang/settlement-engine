@@ -179,6 +179,16 @@ export function governmentLabelFor(archetype, tier) {
 }
 
 /**
+ * A roster row without the kind a DM's rename stored on it (POINT 124b K3, A3: the coup's re-formed seat).
+ * @template {object} T @param {T} f @returns {T}
+ */
+function withoutKind(f) {
+  if (!f || typeof f !== 'object' || !('kind' in f)) return f;
+  const { kind: _dropped, ...rest } = /** @type {T & { kind?: unknown }} */ (f);
+  return /** @type {T} */ (/** @type {unknown} */ (rest));
+}
+
+/**
  * The faction entry currently carrying the governing seat.
  * @param {RulingPowerSettlement | null | undefined} settlement
  * @returns {RulingFaction | null}
@@ -549,8 +559,11 @@ export function transferRulingPower(settlement, newPowerName, opts = {}) {
 
   const nextFactions = factions.map(f => {
     if (f === governing) {
+      // POINT 124b K3 (A3): the re-formed seat drops the kind a DM's rename wrote down (`facts/powerKind.js`): its label,
+      // category and desc are the new government's, so its kind is read from them. The kept form keeps it.
+      const seat = kept ? f : withoutKind(f);
       return {
-        ...f,
+        ...seat,
         // the kept form (U5): the body keeps its name, category and desc; only its standing below is reset
         ...(kept ? {} : {
           faction: toGovernment,
