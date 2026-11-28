@@ -953,3 +953,46 @@ guards their fact.
   guard assessment 0 | 0.
 - So at the function level the join holds each side's own moves and nothing of its own. (The rendered join and the census by
   its door: below, when run.)
+
+## THE VERBATIM PLANT (sent 00:00 UTC; closes the limit of the Y1-e judgement; `out/E/FE-v.json`, `scripts/an-Ev.mjs`)
+- THE RUN, at 3e182ebc9: 16 towns (the 14's small ones, V dp-town-100, V dp-metropolis-4, C dp-city-10, and four with the engine's
+  scarcity sentence: C dp-thorp-32, C dp-hamlet-33, V dp-thorp-4, V dp-thorp-108). EVERY editable string field retyped AS STORED
+  through `applyUserEdit` (the ledger marks it: 21 to 414 marks a town), saved, reopened. Read: does the STORED sentence print
+  whole on the base page and on the retyped page, for the owner and for a reader.
+- THE SETTLEMENT's OTHER TWELVE PATHS: whole on base and retyped alike, owner and reader (`arrivalScene` 16>16 | 16>16;
+  `pressureSentence` 16>16 | 16>16; `phrasing` 7>7 | 7>7; `historicalCharacter`, the four `founding` fields, `stressNote`: the
+  same). No view-time re-answer of any of them exists. `economicViability.summary`: 0 everywhere, again.
+- `guardEffectivenessDesc`: owner 11>16 (the base page re-answers 5; the ledger stops all 5), reader 11>11 (the same 5 rewritten
+  in both states: V dp-thorp-41, dp-thorp-66, dp-thorp-108; C dp-thorp-12, dp-thorp-19); the owner's PDF 11>16.
+- `safetyDesc`: owner 13>15 (the sixteenth: C dp-thorp-13, the said-once), reader 12>12. V dp-town-100, BAR6's foothold clause:
+  the OWNER's base page prints "...organized crime has a limited foothold." for the stored "...has found no foothold.", and a
+  READER's page prints the stored clause (its projection holds no criminal house under the default veil): the reader's line
+  claims the absence of a thing a DM can hide whole, and moves when the DM shows the house. The line's, BAR6's; it is the
+  variance my veil walk listed as older than the survey ("the foothold clause outside Very Safe towns").
+- A TENSION's `description`: owner 21>24, reader 21>24: the engine's scarcity sentence is re-answered on the base page of C
+  dp-thorp-32, C dp-hamlet-33 and V dp-thorp-108 (the good is named), and the retyped sentence prints AS TYPED for owner and
+  reader: the tension's ledger travels and `tensionDescriptionShown.js:72` reads it. A HOUSE's `desc`: owner 451>452, reader
+  432>433: V dp-metropolis-4's Customs house, base "by road or harbour", retyped "by road" as typed for both.
+- SO: the closed list of two stands; the two entity guards work for a reader by the travelling ledger alone.
+
+## S-D-Y2-b AND Y2-c (1), SIMULATED BEFORE THEY ARE BUILT (sent 23:59 UTC; `scripts/an-y2b.mjs`, `logs/y2b.log`)
+- THE RUN: a scratch tree `t/sim` of 3e182ebc9; in `docs/content/RECEIPT_POOLS_DOSSIER_STATE.md`, DS-DEF-3 Very Safe #2 and #3
+  given ` · no crime wave`, #4 ` · no organised crime`; `node scripts/generate-dossier-state-prose.mjs` (3,183 variants, the
+  defence table alone moved); the defence desk read live (`defenseDeskRead`) on all 1,800 records, the tip against the scratch.
+- C: 0 towns move. V: 13 towns move.
+- **THE FIVE WAVE TOWNS ALL LAND ON #1** (V dp-city-8, dp-city-104, dp-city-143, dp-metropolis-8 from #3; dp-metropolis-89 from #2):
+  "Nothing much happens to people at {settlement}. The watch is heavier than anything working against it, by a margin the town
+  does not have to think about." `[street · watch · crisis: any · no crisis: threat, unrest]`: no wave excluded. It stands
+  beside the same tab's "...but crime is rising all the same." Y2-b AS RULED IS STILL TOO NARROW: the pattern of U2 (PROSPEROUS
+  v1 and v3 to v5 and v7) a third time: a line is excluded and the town draws its sibling that says the same.
+- With #1 excluded too, a Very Safe wave town with a watch can draw only #4 ("...no gang has formed..."), and where an organised
+  house or power stands, nothing: the slot needs a line that says a wave under a strong watch. The chair's words, not a seat's.
+- Y2-c (1): `no organised crime` on #4 moves 8 towns of V (dp-city-3, -82, -90, -126, -147, dp-metropolis-31 and two more; the two
+  I had named, dp-city-147 and dp-metropolis-120, are 2 of the 8: the atom reads the power roster as well as the house names):
+  5 land on #3, 3 on #1; no slot empties.
+
+## ONE THING OF MINE (23:56 UTC)
+- I launched a push when there was nothing to push: the push before it (`push-3`) had carried the newer commit as well (git read
+  the branch after its hook), and I started `push-4` in the same command that printed "ahead: 0". The hook runs THE WHOLE CHECK
+  on an empty push (`npm run check`). I have not stopped it (the chair's rule to FINAL: a hook is not stopped) and it can publish
+  nothing. FROM HERE: the count is read in one command, the push launched in the next, and only above 0.
