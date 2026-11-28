@@ -2,6 +2,19 @@
 
 Branch `lane/survey-final-wip-2026-11-28`. **Last finished step: c76b07c6d** (S-E-5), pushed with the hooks at 20:58 UTC
 (typecheck and lint green in the pre-push hook). This file is a docs commit after it.
+Accepted by the chair: S-D b99b16928 and S-D-Y1-b dd944d83b. The five units below are pushed and NOT yet accepted (no "TIP?" sent).
+
+**HALF-DONE / NOT BUILT: S-D-Y1-d** (the chair's ruling of 20:07 UTC, in the rulings file's section "20:07 UTC"; it reached this
+seat at 21:03, after the pause, so it was NOT built). It AMENDS Y1-b: a tension card is never hidden whole (X-21b; only a
+criminal or clandestine HOUSE hides whole, X-21e; the crime wave's card has `whole: null`), so on a READER's page a Very Safe
+town WITH A CRIME WAVE prints the owner's (i) ("The {force} keeps order in the streets, but crime is rising all the same.", or
+its twin below a village); EVERY OTHER Very Safe town keeps Y1-b's claim-free sentence (an organised house can be hidden whole,
+so it is not read). The reader's floor for tensions KEEPS each tension's identity fields and strips only the hideable ones:
+CHECK that `facts/lawBand.js :: crimeWaveStands` reads identity fields alone (it reads `history.currentTensions[].type`), and
+say so in the TIP. Red first: a V wave town's reader page with every History address hidden prints (i); extend the
+shown-against-hidden arm of `tests/security/verySafeLineFloor.test.jsx` (the reader's line byte-identical under every hide).
+Where: `src/domain/display/verySafeLineShown.js` (the reader branch, now `said(force ? 'reader' : 'readerNoForce', ...)`); the
+cells `wave` / `waveNoForce` of `src/data/verySafeLines.js` already hold (i) and its twins. S-E-2's house floor is untouched.
 
 ## The five units since the last "TIP?" (each red first, its own commit, all pushed)
 
@@ -55,6 +68,8 @@ harness, `plan-C.json`, `plan-V.json`, `plan-wave-*.json`), `out/` (the owner re
 
 ## NEXT, IN ORDER
 
+0. BUILD S-D-Y1-d (above), red first, its own commit; measure the reader lines it moves (every Very Safe V town with a wave: the
+   five of Y1-b's test, dp-city-8, dp-city-104, dp-city-143, dp-metropolis-8, dp-metropolis-89).
 1. The S-E census on all 1,800 (the command above): records moved (expect 0), S-E-2's reader lines moved (the 16 V towns),
    S-E-4's open threads, S-E-5's copies matched before and after.
 2. The `tests/lint` sweep on the tip, EVERY walker file ALONE (`npx vitest run <file>` each; never a whole directory). Expected
@@ -66,7 +81,7 @@ harness, `plan-C.json`, `plan-V.json`, `plan-wave-*.json`), `out/` (the owner re
 
 ## OPEN FOR THE CHAIR
 
-None. The small-place wordings were RULED at 19:56 UTC ("YOUR TWINS ARE TAKEN as proposed") and are built in a5aa779cf; they
+None, beyond the "TIP?" itself (which must say whether `crimeWaveStands` reads identity fields alone, for Y1-d). The small-place wordings were RULED at 19:56 UTC ("YOUR TWINS ARE TAKEN as proposed") and are built in a5aa779cf; they
 are on the owner's veto list with the rest of Y1's words. S-E-3 is SURVEY-TABLE's measure first (the chair may give its cure
 to this gate after it).
 
