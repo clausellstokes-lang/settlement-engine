@@ -255,3 +255,61 @@
   never holds one (900 of 900 on C). The voices modules log nothing and throw nothing. Foundry, the AI grounding, Tonight,
   the search index, the Summary's clipboard copy and the JSON/account export are closures unchanged byte for byte (above).
   On C's 1,800 share pages, the served projection and the stamped record: no note, no prefix, no liar text.
+
+## V, ALL 900 ON d54b266ab (17:47 UTC done; the same tools as C; CONFIRMED unless said)
+- 900 towns, 0 errors. Quotes 4,580: thorp 158, hamlet 244, village 582, town 1,012, city 1,249, metropolis 1,335. By kind:
+  crisis 197, institution 994, power 969, person 1,224, tradition 747, tension 449.
+- DOM == plan 4,580 of 4,580; no card-voice element outside the plan; the printed map == the plan less the liar 900 of 900.
+- CAPS: max 3 a tab (Crisis 2). A person twice 0, a line twice 0, a text twice 0; temper == stored disposition 0 mismatches.
+- THE LIAR in 249 towns (hamlet 4, village 1, town 36, city 104, metropolis 104): every one signed with the DM mark (249).
+- THE FLOOR: 69 towns (thorp 47, hamlet 20, VILLAGE 2), each the page's only quote.
+- SHARES (player and DM, 1,800 pages): 0 voice elements, 0 quote text, 0 signature, 0 DM note (tools/q-dmnote.mjs: 0 hits);
+  the 45 /in truth/ lines on the DM share are all the generator's own secret "Tells the whole plain truth when drunk".
+- ADMISSION RE-DERIVED: refused 0, card-word failures 0, speaker-rule failures 0 (4,580).
+- THE FAULT CLASSES OF C, ON V: infiltrated 13 crisis quotes, all `crisis.trust` (known betrayal: "Trust used to cost nothing
+  here. Now it's gone." x3); "the the" 38 quotes (C 46); the governed's lines in a member's mouth: 53 of 79 seat-secure
+  quotes (C 59 of 101; every one of V's 79 seat-secure quotes is signed by a member); the watch pool on hired forces 123 of
+  362 (mercenary quarter 71, hired blades 30, free company hall 11, adventurers' charter hall 4, hireling hall 3,
+  adventurers' guilds 2, two custom); hall lines on houses with no office (informal elder consensus 7, town crier 5,
+  head-of-household consensus 4, village headman 4, household elder 4, village reeve 1); office lies on another office's
+  house (office.hall on mercenary quarter 3, garrison 2, veteran's lodge, citizen militia, custom Citadel, town crier,
+  village headman; office.faith on mages' guild 2, wizard's tower, teleportation circle, scroll scribe, great library);
+  a crisis voiced by a member of a power it says GAINS 21 (C 30).
+- RULING 9 OUTRANKS THE TIER on V too: 149 quotes signed from a later tier, 58 while a first-tier person stood unspent all
+  page (power 20, tradition 38): dp-village-116 the Occupation Authority's card signed by Pradeep Goswami (later tier) while
+  Amitabh Jha (first tier) stood unquoted. no-line 13 (all inn pools, welcoming first-tier speakers).
+- V-2 ON V (45f4bc31a): 79 of 297 crisis cards carry a cause set; 27 tip quotes refused; 0 V-2 crisis quotes by the cause;
+  27 towns move (66 cards). TOO WIDE: 33 of 79 cause sets take in 128 people of a power the crisis says LOSES
+  (dp-city-85 recently_betrayed: 39 of the losing Merchant City Council; dp-metropolis-110 insurgency: three of the losing
+  Grand Guild Consortium).
+- V-4 (D) ON V: 9 occupied towns, 24 occupier members (15 hold a house). At V-2 they sign 7 quotes: 4 on the Occupation
+  Authority's OWN card (dp-thorp-132 the occupying governor "Not everyone on our side wants to say so openly."; dp-village-
+  105 "Some in charge are watching us more closely lately."; dp-thorp-53 "The older ones are proud of how keen the young ones
+  are."; dp-village-67), 2 on the town's watch held by the occupation (dp-town-32 the watch captain "Certain doors never get
+  a knock, however late it is."; dp-metropolis-132 "Just keep working."), 1 the governor's own person card (dp-city-23 "News
+  gets held back until the right moment.").
+- C + V AT V-2: (D) moves 22 quotes: 12 on the occupier's own card (the fault: rightly silenced), 2 on the town's rites (an
+  outsider's mouth on an insider's line: rightly), 8 of the occupation's people on their OWN house or person card (watch
+  x4 incl. the liar, the waystation, the governor's own card x2, a blade captain's feast is the 2nd rite). None of those 8 is
+  false. SO: (D) is right where it bites and wider than its reason by 8 of 22 (whether those cards then fall silent or are
+  re-signed: to measure on the V-4 tip).
+- A DM's CUSTOM TRADITION on V: the screen's plan moves in 496 of 900 towns (C 478); a card outside the Traditions tab moves
+  in 49 (C 47): tension 31, power 7, institution 7, crisis 4, person 2. (F) carries it to the PDF and the session.
+
+## (10) THE COST, the real builds (npm run build in my base and tip trees; tools/sizes.mjs, fpdiff.mjs, ecx.mjs; CONFIRMED)
+- Builds exit 0 (base 46.9 s, tip 52.6 s); the boot smoke (VERIFY_DIST=1 tests/build/bootSmoke.test.js) 9 passed 2 skipped
+  on each, exit 0.
+- FIRST PAINT (the entry and its static closure, 8 files): raw 1,196,447 -> 1,196,443 (-4), gzip -16, br +102; no module
+  anew. With chunk hashes normalised two files differ: the entry's preload table loses `relationshipState` (that chunk is
+  gone), and engine-core gains one export (511 -> 512). Nothing of the voices is on the first paint.
+- GENERATION WORKER and ADVANCE WORKER: byte for byte the same file (same name, same hash).
+- PDF RENDER WORKER: +1,334 raw, +578 gzip, +342 br (the twin and cardIds; no line).
+- THE LINES ride the shared lazy data chunk `data-lazy`: 2,028,350 -> 2,154,274 (+125,924 raw, +28,750 gzip, +23,477 br).
+  That chunk is imported STATICALLY by ~150 lazy chunks (LandingBelowFold, SignInPage, RegisterPage, AuthModal, GalleryPage,
+  every dossier tab, the engine chunks …): the lines are fetched with the first of those, not when a card speaks. The
+  builder's U4a message says "The plan and its lines are ONE dynamic import"; the plan is (voicePlan chunk: 21,277 raw,
+  8,810 gzip, 7,934 br; CardVoice's dynamic import and generateSettlementPDF's static one), the lines are not.
+- UNSAID CHUNK MOVE: `relationshipState` (8,287 B, its own chunk on the base) is merged into `worldState` on the tip
+  (22,656 -> 30,887, +8,231): cardsOf imports worldState.
+- Other changed chunks: SettlementPDF +1,131; OutputContainer +265; SessionMode +296; DossierSearchResults +22; the tabs
+  +22 to +99 each; CardVoice 3,385 B and cardIds 322 B anew.
