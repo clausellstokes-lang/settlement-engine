@@ -9,7 +9,7 @@
  * card, with the DM's note; a thorp with a speaker speaks once at least; the town's key survives a rename and a copy;
  * every reader's audience gets the empty plan.
  */
-import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { VOICES_TUNING } from '../../../src/domain/voices/voicesTuning.js';
 import { KNOWN_MOUTHS, OWNER_AUDIENCE, filled, pickKeyOf, quoteFor, speakerAdmits, temperOf, voicePlanOf } from '../../../src/domain/voices/voicePlan.js';
 import { CRISIS_GROUP, TENSION_GROUP, VOICE_TABS, isLawfulSpeaker, voiceCrisisNounOf } from '../../../src/domain/voices/cardsOf.js';
@@ -449,4 +449,33 @@ describe('STABLE UNDER A POOL EDIT: a line added to every pool moves no "speaks"
     expect(floors, 'most of the towns are held whole').toBeLessThan(before.length / 2);
     vi.doUnmock('../../../src/data/voices/saidLines.js');
   }, 60_000);
+});
+
+describe('V-4 (H) plumbing: a liar line\'s OWN card words are the card\'s to answer, and V-1 (b)\'s order goes on', () => {
+  // the reader's houses: tolls on Multiple courthouses (dp-city-1), the tax lists on the Veteran's lodge (dp-town-127),
+  // permits on the Mercenary quarter (dp-city-100), the store room for the needy on the Academy of magic (dp-metropolis-10)
+  const CASES = /** @type {const} */ ([['dp-city-1', 'city'], ['dp-town-127', 'town'], ['dp-city-100', 'city'], ['dp-metropolis-10', 'metropolis']]);
+  afterEach(() => { vi.doUnmock('../../../src/data/voices/liarLines.js'); vi.resetModules(); });
+  /** @param {Record<string, any>} s @param {(lines: any) => void} [mark] */
+  async function liarOver(s, mark) {
+    vi.doUnmock('../../../src/data/voices/liarLines.js'); vi.resetModules();
+    if (mark) {
+      const lines = structuredClone(LIAR_LINES); mark(lines);
+      vi.doMock('../../../src/data/voices/liarLines.js', () => ({ LIAR_LINES: lines }));
+    }
+    const vp = await import('../../../src/domain/voices/voicePlan.js');
+    return [...vp.voicePlanOf(structuredClone(s), { audience: vp.OWNER_AUDIENCE }).quotes.values()].find((q) => q.liar) || null;
+  }
+  it('a line marked, at the LINE, with a card word its house does not hold is refused there; the whole group marked, the kind\'s line or no liar', async () => {
+    for (const [seed, settType] of CASES) {
+      const s = generateBorn(seed, settType);
+      const before = await liarOver(s);
+      expect(before?.lineId, `${seed}: the liar speaks an office line`).toMatch(/^LIE\.office\./);
+      const group = String(before?.lineId).split('.').slice(1, -1).join('.');
+      const one = await liarOver(s, (lines) => { lines[group].find((/** @type {any} */ l) => l.id === before?.lineId).card = ['lodging']; });
+      expect(one?.lineId, `${seed}: the marked line is refused on ${before?.id}`).not.toBe(before?.lineId);
+      const all = await liarOver(s, (lines) => { for (const l of lines[group]) l.card = ['lodging']; });
+      if (all) expect(all.lineId.startsWith(`LIE.${group}.`), `${seed}: no ${group} line once all are refused`).toBe(false);
+    }
+  }, 240_000);
 });

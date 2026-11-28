@@ -497,6 +497,16 @@ function saidLineOf(r, file) {
   return { id, kind, state, speaker: speakerTokensOf(speaker, id), ...(sl.length ? { slots: sl } : {}), versions };
 }
 
+/**
+ * A LIAR LINE'S OWN CARD WORDS (the eleventh chair's V-4 (H)): an `office.hall` or `office.faith` line names one office's work
+ * (tolls and inspections; permits; the tax lists; alms, night prayers, the store room for the needy), so it declares, on
+ * the LINE, the card words of the houses that do it; `voicePlan.js :: liarOf` reads them with its version's and its
+ * `cardAdmits` refuses the line on any other house (then V-1 (b)'s order: the criminal house's kind, else no liar). Every
+ * word is a word of `cardWords.js :: CARD_WORDS`. EMPTY until the chair rules the words' lists (the plumbing first).
+ * @type {Readonly<Record<string, readonly string[]>>}
+ */
+export const LIAR_LINE_CARD = Object.freeze({});
+
 /** @param {string} id @returns {string} the liar line's group: `office.hall`, `front.trade`, `retainer`, `theft` … */
 export function liarGroupOf(id) {
   const parts = id.split('.');
@@ -527,7 +537,9 @@ function liarLineOf(r, file) {
     const ve = [...own.excludes]; for (const a of ans.excludes) if (!ve.includes(a)) ve.push(a);
     versions[tp] = versionOf(texts[/** @type {'welcoming'} */ (tp)], vn, ve);
   }
-  return { id, group: liarGroupOf(id), inTruth: truth, ...(note.needs.length ? { needs: note.needs } : {}), ...(note.excludes.length ? { excludes: note.excludes } : {}), versions };
+  const card = LIAR_LINE_CARD[id] || [];
+  for (const w of card) if (!Object.hasOwn(CARD_WORDS, w)) throw new Error(`gen-voices-lines: ${id} declares the card word "${w}", which cardWords.js does not hold`);
+  return { id, group: liarGroupOf(id), inTruth: truth, ...(note.needs.length ? { needs: note.needs } : {}), ...(note.excludes.length ? { excludes: note.excludes } : {}), ...(card.length ? { card: [...card] } : {}), versions };
 }
 
 /** @param {unknown} v @returns {string} a JS literal of a plain value (frozen whole by the file's own \`deepFreeze\`) */

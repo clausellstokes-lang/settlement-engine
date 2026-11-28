@@ -215,6 +215,16 @@ export function printedQuotesOf(settlement, options = {}) {
 }
 
 /**
+ * A liar line's card words, the LINE's own and its version's together (V-4 (H): an office line that names one office's work,
+ * the tolls, the permits, the tax lists, the alms, declares that office's houses on the line, for every temper alike).
+ * @param {Record<string, any>} l @param {string} temper
+ */
+const liarCardOf = (l, temper) => {
+  const v = l.versions[temper] || {};
+  return { card: [...(l.card || []), ...(v.card || [])], cardNot: [...(l.cardNot || []), ...(v.cardNot || [])], power: v.power || [] };
+};
+
+/**
  * The liar: the one lawful person with a criminal tie, by rank on the town's key; their line by the tie's way and their
  * house's family, and by the criminal house's kind, by rank. Null where the town holds none, or no line fits.
  * @param {Record<string, any>} settlement @param {Record<string, any>[]} npcs @param {string} key
@@ -243,7 +253,7 @@ export function liarOf(settlement, npcs, key, instByName) {
   for (const group of [way, kind]) {
     // as every line: a line or a version marked ineligible is never spoken, and a card word must hold for the house
     const lines = /** @type {Record<string, any>[]} */ (group ? LIAR_LINES[/** @type {keyof typeof LIAR_LINES} */ (group)] || [] : [])
-      .filter((l) => !l.ineligible && !l.versions[temper].ineligible && cardAdmits(l.versions[temper], { catalogId, archetype: null }));
+      .filter((l) => !l.ineligible && !l.versions[temper].ineligible && cardAdmits(liarCardOf(l, temper), { catalogId, archetype: null }));
     if (!lines.length) continue;
     const domain = lines.map((l) => ({ id: str(l.id), text: str(l.versions[temper].text), line: l,
       needs: [...(l.needs || []), ...(l.versions[temper].needs || [])], excludes: [...(l.excludes || []), ...(l.versions[temper].excludes || [])],
