@@ -317,3 +317,12 @@ Pages that still move (33 | 45 owner's, 33 | 43 shared), traced by reader, RULED
   rename lane and the prerelease list.
 - **THE ORDER, ONCE MORE: POINT 124's JOIN FIRST** (K2-4, K2-6, the merge, K2-5, K2-7, registers, tests/lint and tests/build on a fresh
   dist, "TIP? 124 (join)"). Then K3-3 with K3-4, the 124b registers, and "TIP? 124b".
+- 19:57 UTC, POINT 124's JOIN IN PROGRESS (RENAME-BUILD at a1e52d761 on `lane/stack-124-cure2-2026-11-28`, CONFIRMED by its execution): K2-4
+  9bccdbe4b; K2-6 d15169715 (the leaf `lib/wholeWord.js`, zero imports, narrativeMutations.js re-exporting it) WITH A ONE-RULE PIN in
+  `vite.config.js` (`lib/wholeWord.js` to the eager `kernel` chunk, as `lib/customContentSource.js` is pinned; unpinned, Rollup folded the leaf
+  into the narrative-mutations manual chunk, modulepreloads still 8): THE PIN IS ACCEPTED (read by the chair: one rule, before the
+  narrative-mutations rule, with its reason). Fresh dists, first paint raw / gzip / Brotli: 5ad631588 1,196,447 / 381,474 / 320,301 (7
+  preloads); K2-6 1,199,008 / 382,494 / 321,208 (7): point 124 leaves +2,561 / +1,020 / +907 against its base, FOR THE OWNER's SIZE SIGNING
+  (the TIP states it against the line too). The rename's records byte-identical to 91a2a825f's, 900 | 900 with and without an edited home.
+  9e06e5832 the merge, clean. K2-5 c540f4e62 (the third read was `getEditRecord`'s; the rekey reads through `isEdited`'s site, a private
+  `ledgerOf`; the door 0 against the line's baseline unchanged). K2-7 a1e52d761 (re-pointed to C dp-thorp-13; a mutant reds it).
