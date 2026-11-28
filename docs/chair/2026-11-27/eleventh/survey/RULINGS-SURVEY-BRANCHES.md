@@ -160,7 +160,7 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   `expectNoSeedFailures`), its own commit, BEFORE S-D. THE RULE THIS APPLIES (said once): A RED IS THE BASE's ONLY WHEN IT IS
   RUN RED ON THE BASE; a sweep's attribution runs the red file on the line too. The other three (proseComposed, proseCorpusBytes,
   siteCoherenceRatchet) are the line's known four.
-- **(2) `ruinFilterRoster`'s new EXEMPT row (d8b2a1d3b, 115 to 116; not yet pushed when ruled): RULED EXEMPT BY THE CHAIR, on
+- **(2) `ruinFilterRoster`'s new EXEMPT row (07b024fd8 by FINAL's correction of 17:33; first named d8b2a1d3b; 115 to 116; not yet pushed when ruled): RULED EXEMPT BY THE CHAIR, on
   the reason category the walker already holds for `impairedListShown.js` and `edit/pools.js`: name-lookup. S-A-5's
   `editedDescsOf` finds the roster rows of the houses whose DM-edited description it reads; it sums nothing and credits no
   house with capacity; counting a ruined house's identity keeps the fail-closed rule (two houses of one identity answer
