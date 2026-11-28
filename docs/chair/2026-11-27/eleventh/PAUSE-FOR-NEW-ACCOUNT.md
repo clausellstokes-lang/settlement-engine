@@ -147,7 +147,7 @@ The shas below are what each branch held on origin at 20:27 UTC. §8 gives each 
 - **Owed:** its whole report on 864b6e493. The pause state says whether it is done, partial or not written.
 - **AT THE PAUSE** (from its own transcript): it had not seen the 20:22 order. Its report was a DRAFT in its scratch (`/home/user/r124/report-draft.txt`), with runs queued to about 21:00.
   - Its figures so far, on 1,800 births: the DM's words rewritten 1,800 to 0; a revert prints the old name 1,788 to 0; records moved 0; every page re-dealt once (C 900/900, V 900/900).
-  - **20:53 UTC: sent a "now" message:** stop the queues, push the report as it stands (partial, marked) with the notes, and write PAUSE-STATE. Its reply goes in §8.
+  - **20:51 UTC (`date -u`; the messages themselves say "20:53", an hour stated ahead of the clock): sent a "now" message:** stop the queues, push the report as it stands (partial, marked) with the notes, and write PAUSE-STATE. Its reply goes in §8.
 - **Found so far:** the point's two build reds are K2-6's one fault (vendorPdfLazy's absence arm, engineChunkLazy's preload arm). The base's 13 build rows are the line's own.
 - **A new reader's job:** finish the report, then give the join's last word on K2-4 to K2-7, the merge, K-REG-2's re-record and the 47-title trace.
 
@@ -193,7 +193,7 @@ The shas below are what each branch held on origin at 20:27 UTC. §8 gives each 
   - d5c3601e8, S-E-2: a reader's house description is re-answered over the floor. It re-points four existing assertions that the ruling overrules.
   - c34c45a26, S-E-4: the owner's History tab reads the gated record.
   - c76b07c6d, S-E-5: a Defense copy with no catalogue id matches by a unique name.
-- **20:53 UTC: sent a "now" message** (it interrupts the turn): push the five first, stop the census, keep its harness as .txt, write PAUSE-STATE. Its reply goes in §8.
+- **20:51 UTC (`date -u`; the messages themselves say "20:53", an hour stated ahead of the clock): sent a "now" message** (it interrupts the turn): push the five first, stop the census, keep its harness as .txt, write PAUSE-STATE. Its reply goes in §8.
 - **If the five are not on origin, look for patch files under `survey/final/`.** If those are missing too, the five are lost with its container, and the units are rebuilt from the rulings.
 - **Owes, in order** (before the five were built):
   1. S-D-Y1-c: the twins below a village.
