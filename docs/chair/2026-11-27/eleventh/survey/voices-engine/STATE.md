@@ -1,14 +1,15 @@
-# VOICES-ENGINE STATE (S-G1; branch lane/survey-voices-wip-2026-11-28, cut at 003fd3b07)
-- RULINGS: all in ONE file on the chair's record (lane/chair-2026-11-08): `docs/chair/2026-11-27/eleventh/survey/
-  RULINGS-VOICES-ENGINE.md` (G1-1 to G1-9, V-1 to V-5).
-- ACCEPTED: the G1 tip (d54b266ab); V-2 (45f4bc31a); V-3 (0792a8d42, id door 7faf4f8d1).
-- V-4 BUILT, each red first, its own commit: A 1764a9292, C 3fc238910 + C-2 671a17246, D 47bb00e97 + D-2 0227710a9 +
-  D-2b 732fd8451, J d1fbbb428, F ed5a32253 + pin f1bc7af94, G 795b1b019, H 1d4e550b7 + words 48af105e7, B 0f427c30b,
-  E 8663762c6, I 3ccabba12, K c515447bd; types 67d59853d.
-- V-4 MEASURED (MEASURE-V4.md): zeros held on C and V; the town probe (the reader's seven restored, 0 occupier quotes
-  elsewhere); sizes as the base's four reds. "TIP? 732fd8451" sent 19:57 UTC. (B) missed: seat-secure .5 85% · 80%.
-- NEXT, ONE SMALL DELTA: import A3 (b3b5605c3: seat-secure .9-.14) + B3 (12a06c035: watch .9-.13, the new word
-  `hired force`; its temper letters W T G C read G = cautious, C = dismissive) by the generator and the id door; V-5's
-  twelve behaviour cases, each red on the reader's own mutant ("criminal and hideable houses silent" in tests/security
-  first); then measure .5's share (< 1 in 4), V's most-printed sentence, the person kind's top share; "IMPORT? <sha>".
-- NOT MINE (red on 003fd3b07): proseCorpusBytes, proseComposed.
+# VOICES-ENGINE STATE (S-G1; branch lane/survey-voices-wip-2026-11-28, cut at 003fd3b07; the SECOND seat, from 22:07 UTC 2026-11-28)
+- RULINGS: ONE file on the chair's record (lane/chair-2026-11-08): `docs/chair/2026-11-27/eleventh/survey/RULINGS-VOICES-ENGINE.md`.
+  Chair since 2026-11-28: session_01ACmDYYKmPYRrgSezWjBisz. The first seat's PAUSE-STATE.md beside this is history.
+- ACCEPTED: G1 (d54b266ab); V-2; V-3; "TIP? 732fd8451" (V-4 to D-2b); MEASURE-V4.md. Done since by the first seat: V-6, the tuning
+  door, V-5's veil cases + ten cases, A3 + B3 + their id door (2cd405c57).
+- V-7 DONE by this seat, each its own commit, pushed: (10) ruin filter 0beebcb4a (red first, voicesRuinFilter.test.js); (3)
+  drawDeclaredKeys 12e856263; (7) noLegacyFactionReaders 7e0fd9f69 (OTHER_SHAPES row, re-keyed 373 in bed10c709); (1) arcane
+  census c1e91045f; (14) writerReach 202455b72 (`--write`); (2) defenceFactReaders + (4) factLayers' family lines b614bb1dc.
+- GATE REDS of 20:08 DONE: any-casts TYPED bed10c709 (41 -> 0); module-scope cwd 52eb5d64a.
+- WAITING ON THE CHAIR (asked 22:13 and 22:32): styleLaw's two re-wordings ("a stranger" -> "an outsider" / "a newcomer");
+  factLayers' liar criminal-house KIND name tests (route by causeHouses, a catalogue-name table, or the owner's hand).
+- NEXT: V-7's test hygiene (mutationCoverageManifest, negativeAssertionAnchor, seedLoopTotality); its registers by their doors
+  (proseNumerics, proseWiringCensus, sovereigntyLightingContract); V-5 cases 13 + 14 (a mutant runner rebuilt); the measures on
+  C and V (harness rebuilt from rmeasure/tools); tests/lint whole, each file alone.
+- NOT MINE (red on 003fd3b07): proseCorpusBytes, proseComposed, siteCoherenceRatchet.
