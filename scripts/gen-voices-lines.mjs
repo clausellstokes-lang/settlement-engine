@@ -162,6 +162,10 @@ export const CHANGED_WORDS = Object.freeze(/** @type {Record<string, { from: str
   'SAID.trad.any-crisis.1 cautious': { from: 'Some say it shouldn\'t be held during the {crisisNoun}.', to: 'Some say it shouldn\'t be held at all this year.', fromSha256: '9f01f089f7d23e50e85c37148ef913f00d150951ab932a901b4c7a37ed81626c', toSha256: '0cc18582b813356dac56e53a907351ac64b352e1ec437cafbbfc68b587ebc468' }, // OLD-REWORD-B2.tsv
   'SAID.trad.any-crisis.3 welcoming': { from: 'The old songs sound better this year, with the {crisisNoun} on.', to: 'The old songs mean more this year, with the {crisisNoun}.', fromSha256: '4bb142c8c9423692cad3189d73bb3469aa17f36472621813b3d58a1b5f3061ae', toSha256: 'c93aae50176f5bd85e767407a91b582c1d31ce64259e902281ce7d76daf74c17' }, // OLD-REWORD-B2.tsv
   'SAID.trad.any-crisis.3 transactional': { from: 'Fewer can afford to give, with the {crisisNoun} on.', to: 'Fewer can afford to give, with the {crisisNoun}.', fromSha256: 'ee633fac51d361ef0e9b449a70f10b88cee31330d9b911359fa1cdda639b1cc7', toSha256: '298a02b6eb80bb0838e60cb7e4d6de4f9ceb20b738ce9509a10ad2ceffcfa514' }, // OLD-REWORD-B2.tsv
+  // V-7 (13), the chair's word of 22:18 UTC 2026-11-28 (both taken as written; on the owner's veto list): the struck phrase
+  // "a stranger" (scripts/lib/style-law-scan.mjs :: a-stranger) out of the two versions that held it, each line's meaning and temper kept
+  'SAID.inst.workshop-ordinary.2 cautious': { from: 'Nobody here shows a stranger how it\'s really done.', to: 'Nobody here shows an outsider how it\'s really done.', fromSha256: 'fb351857913106280e8bb9582dc938bd543d020e2108a13d130aac6dfafebae6', toSha256: 'c21e5eff90c40eb275031a7d5a94c95102d1adf5fd02dc5c8d90e7dba9075c51' }, // styleLaw (V-7 (13))
+  'SAID.tension.neighbours.8 welcoming': { from: 'Most people still welcome a stranger who\'s open about their business.', to: 'Most people still welcome a newcomer who\'s open about their business.', fromSha256: 'ccf07ab5d2f24fa02803c453b9d6610ce6a088da7d4cd7a813c96ce431ad85af', toSha256: 'f67b005815e501645f8c6d9316d6088da3c35f617fced3d8aeff3d6d2443aa28' }, // styleLaw (V-7 (13))
 }));
 
 /**

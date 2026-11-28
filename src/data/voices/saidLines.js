@@ -753,7 +753,7 @@ export const SAID_LINES = deepFreeze({
       versions: {
         welcoming: { text: 'The apprentices get the easy work first, so they don\'t lose heart.' },
         transactional: { text: 'Good tools cost more than most people earn in a season.' },
-        cautious: { text: 'Nobody here shows a stranger how it\'s really done.' },
+        cautious: { text: 'Nobody here shows an outsider how it\'s really done.' },
         dismissive: { text: 'Sore hands, every day.' },
       } },
     { id: 'SAID.inst.workshop-ordinary.3', speaker: ['keeper', 'works-there'],
@@ -1423,7 +1423,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.tension.neighbours.8', speaker: ['anyone'],
       versions: {
-        welcoming: { text: 'Most people still welcome a stranger who\'s open about their business.' },
+        welcoming: { text: 'Most people still welcome a newcomer who\'s open about their business.' },
         transactional: { text: 'Strangers struggle to find work while the suspicion lasts.' },
         cautious: { text: 'Every new face is wondered about, quietly.' },
         dismissive: { text: 'Strangers aren\'t welcome.' },
