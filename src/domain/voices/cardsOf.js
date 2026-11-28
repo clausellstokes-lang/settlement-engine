@@ -30,7 +30,7 @@
  * Pure: no randomness, no clock, no write.
  * @enforced-by tests/domain/voices/voicePlan.test.js
  */
-import { houseFamilyOf } from './houseFamily.js';
+import { SILENT_FAMILIES, houseFamilyOf } from './houseFamily.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { cardHouseOf, facesByHouse, isHousePublic } from '../people/cardPowers.js';
 import { holdsMembership, membersByRank } from '../people/membership.js';
@@ -252,7 +252,7 @@ export function cardsOf(settlement, options = {}) {
   /** The condition of a house: its pools and slot values, or why it is silent. @param {Record<string, any>} inst */
   const conditionOf = (inst) => {
     const family = houseFamilyOf(inst);
-    if (!family || ['criminal', 'works', 'exotic', 'access'].includes(family)) return { family, silent: `family-${family}`, pools: [], state: '', fill: {}, marked: false };
+    if (!family || SILENT_FAMILIES.includes(family)) return { family, silent: `family-${family}`, pools: [], state: '', fill: {}, marked: false };
     if (isHideableHouse(inst)) return { family, silent: 'hideable', pools: [], state: '', fill: {}, marked: false };
     const stopped = rowStoppedBy(s, 'house', inst, stopping);
     if (stopped) return { family, silent: null, pools: ['institution.any-crisismarked'], state: 'crisismarked', fill: { crisisNoun: voiceCrisisNounOf(stopped) || crisisNoun }, marked: true };

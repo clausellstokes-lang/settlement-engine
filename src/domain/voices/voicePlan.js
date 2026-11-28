@@ -56,7 +56,7 @@ import { SAID_LINES } from '../../data/voices/saidLines.js';
 import { LIAR_LINES } from '../../data/voices/liarLines.js';
 import { VOICES_TUNING } from './voicesTuning.js';
 import { VOICE_TABS, cardsOf, isLawfulSpeaker } from './cardsOf.js';
-import { houseFamilyOf } from './houseFamily.js';
+import { FAMILY_GROUPS, houseFamilyOf } from './houseFamily.js';
 import { cardAdmits } from './cardWords.js';
 import { cardHouseOf } from '../people/cardPowers.js';
 import { holdsMembership } from '../people/membership.js';
@@ -253,8 +253,8 @@ export function liarOf(settlement, npcs, identity, instByName) {
   const tie = /** @type {{ via: string, house: string }} */ (allegianceOf(npc));
   const house = /** @type {string} */ (cardHouseOf(npc));
   const family = houseFamilyOf(instByName.get(house) || null) || '';
-  const way = tie.via === 'office' ? (['hall', 'watch'].includes(family) ? 'office.hall' : ['temple', 'care', 'learning'].includes(family) ? 'office.faith' : null)
-    : tie.via === 'front' ? (['market', 'inn', 'workshop', 'grain', 'pit', 'water'].includes(family) ? 'front.trade' : 'front.other')
+  const way = tie.via === 'office' ? (FAMILY_GROUPS.office.includes(family) ? 'office.hall' : FAMILY_GROUPS.faith.includes(family) ? 'office.faith' : null)
+    : tie.via === 'front' ? (FAMILY_GROUPS.trade.includes(family) ? 'front.trade' : 'front.other')
       : 'retainer';
   const h = tie.house;
   const kind = /smuggl/i.test(h) ? 'smuggling' : /black market|bazaar/i.test(h) ? 'blackmarket' : /thie|rookery|fence/i.test(h) ? 'theft'

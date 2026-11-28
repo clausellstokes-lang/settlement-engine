@@ -20,6 +20,19 @@ export const SPEAKING_FAMILIES = Object.freeze(['workshop', 'market', 'temple', 
   'field', 'show', 'pit', 'care', 'water']);
 /** The families whose cards stay the surveyor's alone. */
 export const SILENT_FAMILIES = Object.freeze(['criminal', 'works', 'exotic', 'access']);
+/**
+ * Named groups of the speaking families, for a reader that asks "is this house's family one of these?" (the liar's way
+ * through their own house, the chair's reading V-1 (b): `voicePlan.js :: liarOf`). A family is the voices' own key of a
+ * house, read here, its home (V-7 (2), (4)): never a name test of a defence, market or faith fact.
+ */
+export const FAMILY_GROUPS = Object.freeze({
+  /** a house of office: the seat's own hall, the watch */
+  office: Object.freeze(['hall', 'watch']),
+  /** a house of faith, care or learning */
+  faith: Object.freeze(['temple', 'care', 'learning']),
+  /** a house of trade: a front's honest face */
+  trade: Object.freeze(['market', 'inn', 'workshop', 'grain', 'pit', 'water']),
+});
 
 /** @type {ReadonlyArray<readonly [string, RegExp]>} by name, first match wins */
 const BY_NAME = Object.freeze([
