@@ -1278,3 +1278,26 @@ See section 4, newest last.
   436129b01 with dd944d83b: clean, 84 files; renders, records, the census by its door, 18 mutants) now due about 00:15 UTC. VOICES-ENGINE's small
   delta also owes: the any-casts typed (voicePlan 22, cardsOf 13, cardWords 1) and the module-scope cwd roots back to 30 / 17 (two more gate
   reds since d54b266ab, the reader's at 20:01). S-D-Y1-d (a tension's existence is never hidden: a wave town's reader line reads (i)) to FINAL.
+
+## V45 (20:29 UTC on 2026-11-28): **THE OWNER PAUSED THE PROGRAM FOR A MOVE TO ANOTHER ACCOUNT**; EVERY SEAT TOLD TO STOP AND PUSH; THE CHAIR's CHECK-IN DELETED; **A NEW CHAIR STARTS AT `PAUSE-FOR-NEW-ACCOUNT.md`**
+
+- **THE OWNER's WORDS:** "Now focus all your attention on recording and pausing all the work of each lane for continuation in a different account."
+- **20:22 UTC: the stop order went to all seven seats** (priority next): RENAME-BUILD, VOICES-ENGINE, SURVEY-TABLE, SURVEY-FINAL, READER 124, READER VOICES and READER SURVEY-1B. Each one must:
+  - start no new work;
+  - commit to its OWN branch;
+  - write a `PAUSE-STATE.md` in its docs folder;
+  - push;
+  - answer "PAUSED <branch> <sha>".
+- **20:25 UTC:** the chair's only scheduled check-in (21:05, trig_01LKz1AFt753BykfnT3fz2S3) was deleted. Nothing restarts by itself.
+- **THE LINE DID NOT MOVE:** `lane/join-2026-11-14` stays at 14f4acfd7. Nothing is mid-landing.
+- **THE CONTINUATION FILE:** `docs/chair/2026-11-27/eleventh/PAUSE-FOR-NEW-ACCOUNT.md`. It holds:
+  - the read order;
+  - what does not carry over;
+  - the line;
+  - each lane's branch, sha, brief, rulings file, pause state and owed steps in order;
+  - the owner's items;
+  - the never-list;
+  - how to restart a seat;
+  - the account facts;
+  - the seats' final shas (§8, filled as they answer).
+- **THE NEXT ENTRY OF THIS RECORD IS THE NEW CHAIR's.** It begins with what it found on origin against §8.
