@@ -1,5 +1,8 @@
 RECEIVED BY THE CHAIR from READER 124, second seat (session_01ACmDYYkyxAhk4sC2A4TgoG), queued 22:30 UTC on 2026-11-28. Filed as
-received because the reader's own commit was refused by its permission check (below). The words are the reader's.
+received because the reader's own commit was refused by its permission check (below). The findings and every number are the
+reader's words. CORRECTED 23:10 UTC ON THE READER's OWN CHECK: the paragraph on the refusal is THE CHAIR's CONDENSATION of the
+reader's two paragraphs ("WHAT WAS REFUSED", "WHAT THIS MEANS FOR YOU"); the first and last lines of each filed message are
+dropped; in NOTES-2240 the heading of item 1 is the chair's rewording.
 
 A REFUSAL BY MY PERMISSION CHECK, 22:30 UTC: my first commit on lane/reader-124-2026-11-28 (one Bash command that appended the
 heading "THE SECOND SEAT" and my first notes to rename/reader/reader-notes.md, staged that one file and committed it) was denied

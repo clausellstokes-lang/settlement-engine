@@ -140,3 +140,13 @@
   served record: `value`, `originalValue` and `editedAt`. The generated words a DM replaced can be read by a reader of a shared
   page's payload. On the line today; older than the survey. OWED: the projection carries at most the fact of the edit (as S-D-Y1-e's
   stamp does for the settlement's own fields); the SQL side named; with the share veil, last before the release.
+- (23:10 UTC on 2026-11-28, the twelfth chair; THE SURVEY's READER's execution of 23:00 UTC on c76b07c6d AND on the line 14f4acfd7,
+  CONFIRMED; it widens the row above; FOR THE SHARE LANE AND THE OWNER, A LEAK OF THE SERVED RECORD) FOUR ledgers travel whole
+  through `toPublicSafe`, a fresh share / the party link and the gallery payload: a HOUSE's (`desc`), a POWER's (`desc`), an
+  EVENT's and a TENSION's (`description`), each with `value`, `originalValue` and `editedAt`. AND THE VEIL DOES NOT STRIP THEM: with
+  the edited description HIDDEN, by its own eye or by its class switch, the projection drops the field and KEEPS the card's
+  `_userEdits`: the DM's typed words and the original stay in the served JSON in 7 of 7 addresses tried. No page prints a ledger;
+  it is readable in the served document. A person's ledger and the settlement's own do not travel. By reading only: neither the
+  client's `PRIVATE_KEY_RE` nor the SQL sanitizer (`_gallery_sanitize_public_json`, migration 210) holds a token for it; production's
+  tree (master db832c892) reads the same (PLAUSIBLE; the reader is asked to execute it there). OWED: a ledger travels as the bare
+  fact of an edit, and not at all with a field a veil state hides; the SQL twin is a migration (the owner's hand).

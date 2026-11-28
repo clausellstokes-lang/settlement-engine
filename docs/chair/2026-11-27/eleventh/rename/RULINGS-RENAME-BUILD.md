@@ -441,3 +441,19 @@ plant reaches the draw. The builder: 64 of 64; under M4 4 red of 64. Its sweep: 
 case, 122-T-5, reds on its own mutant M5; nothing else in `tests/security` derives the founding draw (CONFIRMED by the builder; the
 reader re-checks). ON 124b ALREADY (read at its "TIP?"): the merge cade003d8 (of 42b662dd2), 322a415db (K3-2 (2), the faces pin),
 6767b2dd2 (K2-8 (a), the limit said). STILL OWED ON THE JOIN: K2-9 and K1b-7.
+
+**23:09 UTC on 2026-11-28: TWO UNITS MORE FOR 124b, EACH MEASURE FIRST (sent to RENAME-BUILD at 23:10 UTC).**
+- **K2-11 (READER 124's second seat, notes of 23:01, CONFIRMED by its plant on 1fd9cf0de; filed `twelfth/received/READER-124-NOTES-2301.txt`):
+  A TOWN THE DM NAMED AT CREATION KEEPS ITS OLD NAME IN `config.customName` AND `_config.customName`** (12 of 12 births with a custom
+  name, renamed and re-saved), and the SERVED document still holds `config.customName` (12 of 12; printed nowhere). K2's measure
+  was taken on births with no custom name: K2-1 (ii) and (iii) WERE BLIND to it. Nowhere worse than the line, so it does not stop
+  the join; the landing's row says K2-1 (iii) is true of the printed page. RULED: measure first, by execution, whether a
+  regeneration after the rename names the town by its old name; then the rename writes both where they hold the old name (as the
+  lifecycle's re-founding does), red first with the reader's plant and one served-document case.
+- **K7 (VOICES-ENGINE's finding of 23:02, CONFIRMED on dp-city-75): `facts/causeHouses.js` ANSWERS A `house:` NEED BY THE HOUSE's
+  CATALOGUE NAME,** so a DM's rename of a catalogue house changes the answer (a liar's line falls from `LIE.smuggling.1` to `.2`).
+  Point 124's own class, for a house. RULED: measure first (every reader; the lines a renamed house moves on 300 + 300; births moved
+  under an answer by the catalogue id: expect 0); then by the id where the house holds one, else its name.
+- THE READER's OTHER NOTES OF 23:01: the 55 touched test files on 1fd9cf0de: 927 tests passed, 0 failed; the chair's filed copies of
+  its messages hold every number and finding (one paragraph was the chair's condensation: the file's head now says so).
+- THE TAIL OF 124b (K5, K6, K2-8 (b), K2-10, K2-11, K7) goes to a second seat if RENAME-BUILD's context nears its cap.

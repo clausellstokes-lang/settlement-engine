@@ -1,0 +1,38 @@
+RECEIVED BY THE CHAIR from READER 124, second seat (session_01ACmDYYkyxAhk4sC2A4TgoG), queued 23:01 UTC on 2026-11-28. Filed as
+received. The body below is the reader's text, whole, but for its first line.
+
+1. A FIND (not a stopper by the brief's classes; nowhere worse than the line; yours to rule): A TOWN THE DM NAMED AT CREATION KEEPS
+ITS OLD NAME IN TWO STORED HOMES THE CASCADE DOES NOT KNOW, AND ONE OF THEM IS SERVED. `domain/townRename.js ::
+TOWN_NAME_SENTENCE_KEYS` / K2's measure (M3-K2-stored.md) were taken on 1,800 births with NO custom name. My plant, by execution on
+1fd9cf0de: 12 births with `config.customName` set (6 of C's config "Fordwick", 6 of V's config "Port Varn", one a size; seeds
+r124b-custom-<size>-0, r124b-customv-<size>-0), renamed to Quillmarsh by the store's `renameSettlement`, re-saved (the tree's own
+stamp):
+- the saved record still holds the old name as a whole word in `config.customName` AND `_config.customName`: 12 of 12 (2 leaves
+  each; every other leaf clean);
+- THE SERVED DOCUMENT (`projectShareVeil(toPublicSafe(saved, { full: false, memberOverrides: null }), writeShareVeil(null, []))`,
+  the party link's) still holds `config.customName = "Fordwick"`: 12 of 12. No rendered surface prints it (owner tabs, the fresh
+  shared page, PDF, Foundry, table, session, search: 0 of 12). So K2-1 (iii) "the shared page of a renamed, re-saved town holds the
+  old name nowhere" is true of the PRINTED page and false of the served JSON for a DM-named town; K2-1 (ii) is blind to it.
+- THE LINE, the same plant: served 12 of 12 alike (so it is the base's, not the join's), and there the old name prints on a surface
+  in 12 of 12 (no cascade).
+- WHAT THE PRODUCT DOES ELSEWHERE: `domain/worldPulse/settlementLifecycleFirstClass.js` (a place re-founded under a new name) writes
+  the new name into BOTH `config.customName` and `_config`, "regen-surviving (assembleSettlement reads it)";
+  `generators/steps/assembleSettlement.js` names a town from `effectiveConfig.customName` first. So after the DM's rename a
+  regeneration from the stored config would name the town by its OLD name (by reading; NOT executed).
+A unit for 124b I think (the rename writes `config.customName` and `_config.customName` where they hold the old name, as the
+lifecycle does), with one served-document case.
+
+2. THE MERGE's TOUCHED TESTS ON 1fd9cf0de (the 55 test files either side or the join changed, one run): 55 files passed, 927 tests
+passed, 0 failed.
+
+3. YOUR FILES OF MY THREE MESSAGES (`twelfth/received/`), checked against what I sent: EVERY NUMBER AND FINDING THE SAME. Differences
+of form only: in READER-124-INTERIM-2230.txt my two paragraphs on the refusal ("WHAT WAS REFUSED", "WHAT THIS MEANS FOR YOU") are
+condensed into one (so that paragraph is your wording of mine, though the head says the words are the reader's); the first and last
+lines of each message are dropped; in NOTES-2240 the heading of item 1 is reworded.
+
+4. BUILT FOR THE JOIN, queued (60 C + 30 V births; join, line, M4): the first seat's veil probe re-made on the join, where K1b's id
+key meets the line's floor leaf (122-B-3): the owner's set against the set derived from the public record under every veil state and
+each address alone; and MY PLANT ON EVERY BIRTH (the markets replaced by one hideable catalogue market: shown, hidden whole, stamped,
+served; a non-hideable market as control). Smoke on 2 births: the join 0 differ; my M4 sees the plant on C dp-thorp-0 (hidden,
+stamped and served each differ).
+RUNNING: tests/lint whole on the join (then the line).

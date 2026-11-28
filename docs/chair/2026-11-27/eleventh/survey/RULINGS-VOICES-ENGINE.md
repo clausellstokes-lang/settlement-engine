@@ -451,3 +451,8 @@ measures; THESE GATES ARE OWED before the voices can join. Each its own commit, 
   V: expect 0; one behaviour case: a renamed catalogue criminal house keeps its kind.
 - PUSHED BY THE SEAT SO FAR (not yet read by the chair; read at "IMPORT?"): 0beebcb4a (the ruin filter), 12e856263 (the draw keys),
   7e0fd9f69 (the legacy faction read), c1e91045f (the arcane census), 202455b72 (writer-reach by its door, cohort 1366 to 1366).
+- **23:09 UTC: THE LIAR's KIND BUILT AS RULED (e4f0024b9: `CRIMINAL_KINDS` by catalogue id; the regexes kept as the test's oracle over the 22
+  Criminal houses). THE SEAT's FINDING (CONFIRMED, dp-city-75): the KIND survives a DM's rename, but `LIE.smuggling.1` declares
+  `house: smuggling`, which `facts/causeHouses.js` answers by the catalogue NAME, so after the rename the line falls to `.2`.
+  NOT THE VOICES' TO CURE: it is K7 of the rename lane (`rename/RULINGS-RENAME-BUILD.md`). The voices' case holds the kind there and
+  the exact line elsewhere: taken.** Pushed and unread by the chair until "IMPORT?": 5bb61bdec, 86bbe25c8, bed10c709, 52eb5d64a.

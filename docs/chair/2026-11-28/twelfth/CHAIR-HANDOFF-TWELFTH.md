@@ -142,3 +142,10 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   READER: the survey's reader was asked at 23:03; FINAL builds nothing for it until the chair's word. **FOR THE OWNER AND THE SHARE
   LANE: a house's and a tension's edit ledger travels whole to a reader, the replaced words included** (on the line today; the
   prerelease list). The record is pushed at e9a13dcb7 and at this entry.
+- 23:09 UTC: **A LEAK OF THE SERVED RECORD, CONFIRMED ON THE LINE BY THE SURVEY's READER (23:00): four edit ledgers travel whole (house,
+  power, event, tension: the replaced words and the date), and a HIDDEN description's typed words and original stay in the served
+  JSON (7 of 7 addresses).** Older than the survey; the share lane's; TOLD TO THE OWNER, with the question whether it is pulled
+  ahead of "the veil last". Production's tree reads the same (PLAUSIBLE): the reader is asked to execute the plant on master.
+  READER 124 (23:01): a DM-named town keeps its old name in `config.customName` (K2-11, 124b, measure first); the 55 touched test
+  files 927 of 927. VOICES-ENGINE (23:02): the liar's kind built by catalogue id; `causeHouses` answers by name (K7, the rename
+  lane, measure first).
