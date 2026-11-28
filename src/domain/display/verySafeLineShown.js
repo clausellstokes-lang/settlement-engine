@@ -13,16 +13,18 @@
  * The sentence's other clauses (the gates, the charter hall, the monster note) stay as stored.
  *
  * THE FLOOR, BINDING BOTH (the floor lesson of 122-B-4, 122-B-5 and 122-T-2): a criminal house is hideable by class and a
- * tension card by card (`galleryVeil.js`: kind `tension` over `history.currentTensions`), so a READER's line reads both facts
- * over the veil-invariant floor: the houses less every hideable house (`traditions/traditionFloor.js :: traditionFloorOf`),
- * the tensions less every hideable tension (all of them). No veil state moves the reader's line; the owner's names both.
+ * tension card by card (`galleryVeil.js`: kind `tension` over `history.currentTensions`), so a READER's line reads neither
+ * fact over the full record: over the veil-invariant floor it sees no wave and no house. S-D-Y1-b (the chair's ruling of
+ * 18:55 UTC; the words the chair's, for the owner's veto): a line that cannot vary with the veil makes no claim a shown card
+ * can contradict, so on a READER's page EVERY stored Very Safe sentence reads "The {force} keeps order in the streets." (no
+ * force named: "Order holds in the streets."), the first half of the owner's (i), in every case: it reads no house and no
+ * tension at all. No veil state moves the reader's line; the owner's names both.
  *
  * Pure: no randomness, no clock, no write. An audience not stated returns the line as handed (fails closed).
  * @enforced-by tests/security/verySafeLineFloor.test.jsx
  */
 import { crimeWaveStands } from '../facts/lawBand.js';
 import { criminalStructureKeyOf } from '../facts/criminalStructureKey.js';
-import { traditionFloorOf } from '../traditions/traditionFloor.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 
 /** The stored Very Safe sentence and its force (`safetyProfile.js`: "; the {lawRef} sees to that", absent with no force). */
@@ -39,15 +41,15 @@ export function verySafeLineShown(text, record, options = {}) {
   if (typeof text !== 'string' || !audience || !record || typeof record !== 'object') return text;
   const m = STORED.exec(text);
   if (!m) return text;
-  const r = /** @type {{ institutions?: unknown, history?: Record<string, unknown> | null }} */ (record);
-  // the reader's floor: every hideable house out, every tension out (a tension is hideable card by card)
-  // the houses in business (`liveInstitutions`, the ruin filter: a ruined guild is no organised crime now), the floor's own base
-  const houses = audience === 'reader' ? /** @type {{ institutions?: unknown }} */ (traditionFloorOf(r)).institutions : liveInstitutions(/** @type {never} */ (r));
-  const tensions = audience === 'reader' ? { ...r, history: { ...(r.history || {}), currentTensions: [] } } : r;
-  const wave = crimeWaveStands(tensions);
+  const force = m[1];
+  // S-D-Y1-b: the reader's line, the same in every case (it reads no house and no tension)
+  if (audience === 'reader') return text.replace(m[0], force ? `The ${force} keeps order in the streets.` : 'Order holds in the streets.');
+  const r = /** @type {{ institutions?: unknown }} */ (record);
+  // the owner's: the houses in business (`liveInstitutions`, the ruin filter: a ruined guild is no organised crime now)
+  const houses = liveInstitutions(/** @type {never} */ (r));
+  const wave = crimeWaveStands(r);
   // an organised criminal HOUSE (the structure ladder over the houses alone: a criminal power with no premises is not one)
   const organised = criminalStructureKeyOf(/** @type {never} */ ({ institutions: Array.isArray(houses) ? houses : [] })) === 'organized';
-  const force = m[1];
   const sentence = wave
     ? (force ? `The ${force} keeps order in the streets, but crime is rising all the same.` : 'Order holds in the streets, but crime is rising all the same.')
     : organised

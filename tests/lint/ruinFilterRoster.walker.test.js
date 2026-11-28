@@ -552,7 +552,9 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // editedDescsOf's identity count over the roster (EXEMPT above: a name lookup), read from this arm's own failure message.
     // SURVEY S-D-Y1 (2026-11-28): 116 -> 117, src/domain/display/verySafeLineShown.js, COMPLIANT (the owner's houses through
     // `liveInstitutions`, the reader's through the floor), read from this arm's own failure message.
-    expect(readers.length).toBe(117);
+    // SURVEY S-D-Y1-b (2026-11-28): 117 -> 116, verySafeLineShown.js no longer reads `.institutions` (the reader's sentence
+    // reads no house; the owner's houses come through `liveInstitutions`), read from this arm's own failure message.
+    expect(readers.length).toBe(116);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {

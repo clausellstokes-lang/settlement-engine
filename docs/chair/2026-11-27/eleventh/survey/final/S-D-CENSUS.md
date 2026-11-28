@@ -19,6 +19,7 @@ for a reader's shared page (`deriveSafetyLine`). The census is the per-town diff
 | Y1 | (i) "The {force} keeps order in the streets, but crime is rising all the same." (owner) | 0 | 5 | V dp-city-8, dp-city-104, dp-city-143, dp-metropolis-8 |
 | Y1 | (ii) "Visitors can walk anywhere at any hour, though what crime there is keeps to the back rooms; …" (owner) | 0 | 15 | V dp-city-26, dp-city-61, dp-city-84, dp-city-89 |
 | Y1 | the reader's safety line | 0 | 0 | the floor: no reader's line moves |
+| Y1-b | the reader's Very Safe sentence → "The {force} keeps order in the streets." (no force: "Order holds in the streets."), every Very Safe town's shared page (`deriveSafetyLine` over the served record, the default veil) | 0 | 75 | of them 3 with no force named; C holds no Very Safe town |
 
 Notes. Y2's Safe#4 and Very Safe#5 are read by a second pass over the crime-wave towns only (C 119, V 122; `tools/harness-sd2.jsx`):
 the first harness did not open the collapsed "Criminal Architecture & Public Order" section, so it saw Safe#4 on 5 pages,

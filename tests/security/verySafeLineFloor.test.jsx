@@ -11,6 +11,11 @@
  * reads both facts through the veil-invariant floor (`traditions/traditionFloor.js`: the record less every hideable house;
  * the tensions likewise): the reader's line is byte-identical whatever the DM shows or hides, and the owner's still names it.
  *   V:dp-city-104 (a crime wave), V:dp-city-26 (an organised criminal house, no wave), V:dp-town-6 (neither: the control).
+ * S-D-Y1-b (the chair's ruling of 18:55 UTC; the words the chair's, for the owner's veto): a line that cannot vary with the
+ * veil makes no claim a shown card can contradict. On a READER's page every stored Very Safe sentence reads "The {force}
+ * keeps order in the streets." (no force named: "Order holds in the streets."), the first half of the owner's (i), in every
+ * case: the five V towns whose crime wave a reader's page shows (dp-city-8, dp-city-104, dp-city-143, dp-metropolis-8,
+ * dp-metropolis-89) no longer read "there is little crime" beside the wave's card.
  */
 import React from 'react';
 import { describe, it, expect, beforeAll, afterEach } from 'vitest';
@@ -24,9 +29,11 @@ import { galleryPayloadFor } from '../../src/domain/display/galleryVeil.js';
 import { isHideableHouse } from '../../src/domain/people/cardVeil.js';
 import { crimeWaveStands } from '../../src/domain/facts/lawBand.js';
 import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const STORED = /Visitors can walk anywhere at any hour, and there is little crime; the ([^.;]+) sees to that\./;
 const WAVE = (force) => `The ${force} keeps order in the streets, but crime is rising all the same.`;
+const READER = (force) => `The ${force} keeps order in the streets.`;
 const HOUSE = (force) => `Visitors can walk anywhere at any hour, though what crime there is keeps to the back rooms; the ${force} sees to the streets.`;
 
 afterEach(() => cleanup());
@@ -37,7 +44,7 @@ const born = (seed) => {
   return withPublicProse(b, composePublicProse(b));
 };
 /** The Very Safe paragraph's first sentence as printed (the stored one, or a Y1 sentence). */
-const verySafeSentence = (text) => (text.match(/(Visitors can walk anywhere at any hour[^.]*\.|The [^.]+ keeps order in the streets, but crime is rising all the same\.|Order holds in the streets, but crime is rising all the same\.)/) || [null])[0];
+const verySafeSentence = (text) => (text.match(/(Visitors can walk anywhere at any hour[^.]*\.|The [^.]+ keeps order in the streets(?:, but crime is rising all the same)?\.|Order holds in the streets(?:, but crime is rising all the same)?\.)/) || [null])[0];
 const defenseText = (record, owner) => {
   const { container, unmount } = render(owner
     ? <DefenseTab settlement={record} narrativeNote={null} publicDossier={false} playerView={false} />
@@ -70,7 +77,8 @@ const readerPages = (record) => {
 
 describe('S-D-Y1: the Very Safe sentence on the owner\'s page, and the reader\'s through the floor', () => {
   /** @type {Record<string, any>} */ const t = {};
-  beforeAll(async () => { await loadGenerationLawPayloads(); for (const s of ['dp-city-104', 'dp-city-26', 'dp-town-6']) t[s] = born(s); }, 240000);
+  const WAVE_TOWNS = ['dp-city-8', 'dp-city-104', 'dp-city-143', 'dp-metropolis-8', 'dp-metropolis-89'];
+  beforeAll(async () => { await loadGenerationLawPayloads(); for (const s of ['dp-city-26', 'dp-town-6', ...WAVE_TOWNS]) t[s] = born(s); }, 600000);
 
   it('NOT VACUOUS: all three store the Very Safe sentence; one holds a crime wave, one an organised criminal house, one neither', () => {
     for (const s of Object.keys(t)) expect(String(t[s].economicState?.safetyProfile?.safetyDesc)).toMatch(STORED);
@@ -95,11 +103,27 @@ describe('S-D-Y1: the Very Safe sentence on the owner\'s page, and the reader\'s
     expect(verySafeSentence(defenseText(t['dp-town-6'], true))).toBe(stored);
   });
 
+  it('S-D-Y1-b: the five V towns whose crime wave a reader\'s page shows: the reader reads "The {force} keeps order in the streets."', () => {
+    const failures = collectSeedFailures(WAVE_TOWNS, (seed) => {
+      expect(crimeWaveStands(t[seed]), seed).toBe(true);
+      const shown = galleryPayloadFor(t[seed]);
+      expect(crimeWaveStands(shown), `${seed}: the wave's card shown`).toBe(true);
+      const force = t[seed].economicState.safetyProfile.safetyDesc.match(STORED)[1];
+      expect(verySafeSentence(defenseText(shown, false)), seed).toBe(READER(force));
+    });
+    expectNoSeedFailures(failures, 'the reader makes no claim the shown wave contradicts');
+  });
+
+  it('S-D-Y1-b: the control V:dp-town-6 (neither), on a reader\'s page, reads the same sentence', () => {
+    const force = t['dp-town-6'].economicState.safetyProfile.safetyDesc.match(STORED)[1];
+    expect(verySafeSentence(defenseText(galleryPayloadFor(t['dp-town-6']), false))).toBe(READER(force));
+  });
+
   for (const seed of ['dp-city-104', 'dp-city-26']) {
     it(`SECURITY, V:${seed}: the reader's line is byte-identical shown against hidden, and is not the owner's`, () => {
       const lines = Object.entries(readerPages(t[seed])).map(([page, served]) => [page, verySafeSentence(defenseText(served, false))]);
-      for (const [page, line] of lines) expect(line, page).toBe(lines[0][1]);
-      expect(lines[0][1]).toMatch(STORED);
+      const force = t[seed].economicState.safetyProfile.safetyDesc.match(STORED)[1];
+      expectNoSeedFailures(collectSeedFailures(lines, ([page, line]) => { expect(line, page).toBe(READER(force)); }), 'every reader page reads the floor\'s sentence'); // S-D-Y1-b
       expect(verySafeSentence(defenseText(t[seed], true))).not.toBe(lines[0][1]); // anchored: (i) and (ii) above give the owner's line
     });
   }
