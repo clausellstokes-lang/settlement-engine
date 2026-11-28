@@ -4379,7 +4379,7 @@ each cell below is authored from the page-owner's side.
 
 **`economic` · `strained`**
 1. `[ledger · colour]` The tribute out of {settlement} is handed over, and handed over grudgingly: the stores complain, the wagons run late, and every season somebody proposes that this be the last one.
-2. `[street · institution: granary]` The granary stands lighter than it should at {settlement}, and the lightness is the bill of the war, still being settled.
+2. `[street · institution: granary · stores: < 3]` The granary stands lighter than it should at {settlement}, and the lightness is the bill of the war, still being settled.
 3. `[unfolding · colour]` What {settlement} sends {counterpart} is still going and is going more slowly each season, and the slowing is being noticed at the other end.
 
 **`economic` · `defaulted`** {colour}
