@@ -1242,3 +1242,9 @@ See section 4, newest last.
   `lane/stack-124-cure2-2026-11-28` from 91a2a825f, the merge of 14f4acfd7, K2-5, K2-7, registers, tests/lint and tests/build on a fresh dist,
   "TIP? 124 (join)"). K3-2 built and proven (43fb7823e; 124b registers named); owed after the join: K3-2's 17:16 judgements (the face pin,
   a real build, the eight classifiers on every power), K3-3 and K3-4. It ends its turns hourly from now. K3 proof filed: `rename/build/K3-PROOF.md` (05adfdae4).
+- 19:55 UTC, **READER SURVEY-1's WHOLE REPORT** (c441ef320; "8 findings; TABLE stands; FINAL stands; the merge stands"): ruled S-E-1 to S-E-6
+  (`survey/RULINGS-SURVEY-BRANCHES.md` "19:55 UTC"): four untested gates and `printRecordOf`'s audience (FINAL); a reader's description
+  re-answered on the FLOOR, not the projection (FINAL; 16 V towns); THE READER's PROPERTY taken ("every printed side true on the final
+  record"), TABLE measures it first; one hook gate on every surface (FINAL); a copy with no catalogue id matched by its unique name (FINAL);
+  PROSPEROUS v3 and WEALTHY v1 exclude `place debt` (TABLE). The same reader reads S-D as a delta (FINAL's now, TABLE's at its TIP), then
+  S-E-1 to S-E-5.
