@@ -1217,3 +1217,8 @@ See section 4, newest last.
   stress and history); U1 PROSPERITY 7cf78d72f (the purse lines declare the band's atoms: records 0 | 0, lines 0); U2 MONEY red written
   (56 town-lines move: PROSPEROUS v1/v3 leave the WEAK v6 pages, excluding `nothing laid by`; no PROSPEROUS empty expected, so "Trade
   makes…" waits on one). **FOR THE OWNER's VETO LIST: a new atom word, `deep reserves` (the Economic Survival row reads Strong).**
+- 18:36 UTC: **K2-6** (READER 124, on FRESH builds: K2's static import of `lib/narrativeMutations.js` from `domain/townRename.js:25` pulls the
+  narrative-mutations chunk into first paint, +3,916 raw; the helper moves to a leaf) joins K2-4 on the cure2 branch before the merge;
+  the rule "a build test is read on a fresh dist". **V-4 C-2 and D-2** (18:16; the voices reader's replan: the instigators themselves
+  stay out; the occupier's people speak only of their own house and person) ruled; VOICES-ENGINE has built B, E, I, K, F's pin, H's
+  words and C-2 (D-2 next, then the measures and one "TIP?"); E leaves four seat-crisis cards silent (lawful: the speaker is drawn first).
