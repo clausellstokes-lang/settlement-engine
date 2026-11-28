@@ -321,3 +321,10 @@ V 9; (K) held by its four red towns (the saved runs keep no crisis). The voices 
   table. No tuning value moved. RULED: THE REGISTER's OWN DOOR (`TUNING_INVENTORY_REFREEZE='VOICES-ENGINE' TUNING_INVENTORY_NOTE='V-2: cardsOf
   reads STAKE_REASONS, a vocabulary; no tuning value moved'`), its own commit, the plain run after as the receipt; in the next small TIP.
   (Not a leaf move: it would touch the crisis cast's core for a dependents line.)
+- **20:03 UTC: THE TIP's OWED MEASURE (`MEASURE-V4.md`, 19ac8ab31) ACCEPTED.** D-2: occupier quotes outside their own house or person card 0 | 0; the reader's
+  seven restored. FOUR MORE, D-2's own person cards (the Occupation Authority's people at C dp-village-67, C dp-village-86, V dp-village-67,
+  V dp-village-105: "Not every smile we get is meant."; "Some who come asking favours are really asking for someone else."): THEY FIT (an
+  occupier's "we" on its own person card is its own position, and both are true of an occupier). (E): C 25 no-line of 56, V 15 of 46, listed
+  by town: V-6 is their cure. Sizes against 003fd3b07: first paint -4 raw / -7 gzip / +88 Brotli; the generation worker and the engine chunk 0;
+  the PDF worker +1,334 (G1-5); the lazy data chunk +130,117 (FOR THE OWNER's SIZE SIGNING); build 0, boot 9 + 2 skipped. THE SMALL DELTA holds:
+  A3 + B3, V-5's twelve cases, V-6, and the tuning inventory's door.
