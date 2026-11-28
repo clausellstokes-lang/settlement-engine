@@ -14,6 +14,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { RESOURCE_DATA } from '../../src/data/resourceData.js';
+import { localProductionAsPrinted, tradeListsAsPrinted } from '../../src/domain/display/tradeListDisplay.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
@@ -128,4 +129,72 @@ describe('D34: the coast\'s salt is made only where a salt works stands', () => 
       expect(madeIn(seed), `${seed} still lists "salt" (its Salt works stands on the fishing grounds)`).toContain('salt');
     }), 'D34: every coast with a Salt works still lists salt');
   });
+});
+
+/**
+ * R11 (RULING-R, the eleventh chair, 2026-11-27; its ruling 123-1): THE DATE PALMS GIVE DATES, NOT GRAIN. The catalogue
+ * bundled grain with the palms (commodities grain and dates, the trade good "Desert grain"), so a place whose food record
+ * names no grain listed grain among what it makes and exported "Desert grain" (V dp-thorp-22 of the whole-town measure).
+ * The palms give dates, and their third trade good is "Pressed dates" in the grain good's place, so no export list changes
+ * its length. A palm place beside grain fields still makes grain.
+ */
+const GONE_PALMS = ['r2r-thorp-4', 'r2r-thorp-95']; // date palms, no grain among the food sources
+const KEEP_PALMS = ['r2r-hamlet-14'];               // date palms beside grain fields
+
+describe('R11: the date palms give dates, not grain', () => {
+  test('the data: the palms give dates and no grain; their trade goods name dates, never grain', () => {
+    expectAbsentWithAnchor(commoditiesOf('date_palms'), 'grain', 'dates', 'date_palms: no grain, beside the dates it gives');
+    expect(/** @type {any} */ (RESOURCE_DATA).date_palms.tradeGoods).toEqual(['Date harvest', 'Dried fruit', 'Pressed dates']);
+  });
+  test('each palm town with no grain source lists no grain and exports no "Desert grain"; it still makes dates (every row)', () => {
+    expectNoSeedFailures(collectSeedFailures(GONE_PALMS, (seed) => {
+      const t = town(seed);
+      expect(t.config.nearbyResources, `${seed}: among the date palms`).toContain('date_palms');
+      // anchored: the KEEP row below reads this same list on a palm town and finds its grain, so the path cannot go empty unseen
+      expect(t.economicState.foodSecurity.foodRecord.foodSources, `${seed}: its food record names no grain`).not.toContain('grain');
+      expectAbsentWithAnchor(madeIn(seed), 'grain', 'dates', `${seed}: no grain the land does not give, beside the dates it makes`);
+      expectAbsentWithAnchor(t.economicState.primaryExports, 'Desert grain', 'Pressed dates', `${seed}: the palms' good, in the grain good's place`);
+    }), 'R11: no palm town without a grain source makes or exports grain, and each still makes dates');
+  });
+  test('a palm town beside grain fields still makes grain (every row)', () => {
+    expectNoSeedFailures(collectSeedFailures(KEEP_PALMS, (seed) => {
+      expect(town(seed).economicState.foodSecurity.foodRecord.foodSources, `${seed}: its grain fields`).toContain('grain');
+      expect(madeIn(seed), `${seed} still lists "grain"`).toContain('grain');
+    }), 'R11: a palm town with grain fields still makes grain');
+  });
+});
+
+/**
+ * RULING 123-C2-1 (the eleventh chair, 2026-11-28; the reader's final report on point 123): A STORED ITEM OF THE RECORD's
+ * OWN LIST IS NOT DROPPED ON THE CATALOGUE's WORD. The catalogue is read at view, so a town SAVED before R11 (born with the
+ * palms' commodities grain and dates) keeps "grain" in `economicState.localProduction`, and the made-here reader
+ * (`tradeListDisplay.js :: localProductionAsPrinted`, the Economics tab's list and the PDF's LOCAL PRODUCTION) dropped it:
+ * no ground the catalogue says yields grain is the town's. 13 saved palm towns of V lost it (V dp-hamlet-102: "grain ·
+ * dates · medicinal herbs …" became "dates · medicinal herbs …"). The saved town is a real birth on the OLD catalogue: the
+ * palms' row is put back in memory for the birth only, and the page is read on today's. A town born today holds no grain
+ * from its palms and prints none. RED FIRST at c5845b771: the saved town printed no grain.
+ */
+describe('RULING 123-C2-1: a saved palm town keeps the grain its own record says it makes', () => {
+  const V = (/** @type {string} */ seed) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: seed.split('-')[1], _randomizePriorities: true }), null, { seed, customContent: {} });
+  /** @param {string} seed a birth on the catalogue before R11 (the palms' row put back for the birth only) */
+  const savedBefore = (seed) => {
+    const row = /** @type {any} */ (RESOURCE_DATA).date_palms;
+    const now = { commodities: row.commodities, tradeGoods: row.tradeGoods };
+    row.commodities = ['grain', 'dates']; row.tradeGoods = ['Date harvest', 'Dried fruit', 'Desert grain'];
+    try { return V(seed); } finally { row.commodities = now.commodities; row.tradeGoods = now.tradeGoods; }
+  };
+  test('V dp-hamlet-102 saved before R11: its stored "grain" prints among what it makes, tab and PDF alike', () => {
+    const s = savedBefore('dp-hamlet-102');
+    expect(/** @type {any} */ (RESOURCE_DATA).date_palms.commodities).toEqual(['dates']); // the view reads today's catalogue
+    expect(s.economicState.localProduction, 'the record says it makes grain').toContain('grain');
+    expect(s.economicState.primaryExports).toContain('Desert grain');
+    expect(localProductionAsPrinted(s)).toContain('grain');
+    expect(tradeListsAsPrinted(s).local).toEqual(localProductionAsPrinted(s));
+  }, 120000);
+  test('V dp-hamlet-102 born today: no grain from its palms, none printed', () => {
+    const s = V('dp-hamlet-102');
+    expect(s.config.nearbyResources).toContain('date_palms');
+    expect([s.economicState.localProduction.includes('grain'), localProductionAsPrinted(s).includes('grain')]).toEqual([false, false]);
+    expect(localProductionAsPrinted(s)).toContain('dates');
+  }, 120000);
 });
