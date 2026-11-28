@@ -968,12 +968,14 @@ function guardLineAsPrinted(text, settlement) {
 /**
  * THE SAFETY LINE AS PRINTED (the Defense tab's public-order paragraph, `safetyProfile.safetyDesc`): its foothold clause and
  * its force read the finished record (`guardLineUnderTheLaw.js :: safetyLineAsPrinted`); a DM's own line is returned as written.
- * @param {DefenseDisplaySettlement | null | undefined} settlement @returns {string | null}
+ * @param {DefenseDisplaySettlement | null | undefined} settlement
+ * @param {{ audience?: 'owner' | 'reader' }} [options] S-D-Y1: the audience (none stated: the Very Safe sentence as stored)
+ * @returns {string | null}
  */
-export function deriveSafetyLine(settlement) {
+export function deriveSafetyLine(settlement, options = {}) {
   const value = /** @type {{ safetyDesc?: unknown } | undefined} */ (settlement?.economicState?.safetyProfile)?.safetyDesc;
   if (typeof value !== 'string' || !value) return null;
-  return isEdited(/** @type {never} */ (settlement), 'economicState.safetyProfile.safetyDesc') ? value : safetyLineAsPrinted(value, settlement);
+  return isEdited(/** @type {never} */ (settlement), 'economicState.safetyProfile.safetyDesc') ? value : /** @type {string} */ (verySafeLineShown(safetyLineAsPrinted(value, settlement), settlement, options)); // S-D-Y1: the Very Safe sentence, read on the record by the audience stated
 }
 /**
  * (f) LAW 8's 8e.crime (C8633): AN OPERATION THE DEFENSE BLOCK LISTS READS ITS HOUSE'S MARK. The block lists the safety
@@ -1004,3 +1006,4 @@ function diffuseUnderCoordinatedWave(row, settlement) {
   return note === row.note ? row : Object.freeze({ ...row, note });
 }
 import { beastsReadinessOf } from '../facts/beastsReadiness.js'; // P9 (RULING G22): the beasts grade read against the need; at the end of the file, so no cited line moves
+import { verySafeLineShown } from './verySafeLineShown.js'; // S-D-Y1: the Very Safe sentence on the finished record; at the end of the file, so no cited line moves
