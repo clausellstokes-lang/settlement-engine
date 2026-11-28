@@ -384,3 +384,19 @@ READER 124 (session_01ACmDYYkyxAhk4sC2A4TgoG, the top tier at max) gives the joi
 - **THE ORDER FOR RENAME-BUILD:** K1b-5 on the join's branch, pushed, its new tip told to the chair; then, on 124b's branch, merge the
   join's branch in (a merge, never a rebase; merged again if the join gains a cure) and go on with the PAUSE-STATE's list (K3-2's five
   judgements, K3-3, K3-4), then K2-8's measure, K5 and K6, the 124b registers by K-REG, "TIP? 124b".
+
+**22:31 UTC on 2026-11-28: K1b-5 ACCEPTED AT 42b662dd2 (the join's tip; parent 1fd9cf0de; test only, 37 lines, read whole by the chair on origin).**
+The arm plants the one thing the born town lacks (its markets replaced by one hideable catalogue market), asserts its premises (a
+0.10.0 record; the plant hideable and the only market; every hideable house hidden whole), holds the derived set equal shown, hidden,
+stamped and derived from the party link's document, and carries a control (a non-hideable market in the same place draws a market rite
+and another set). The builder: 64 of 64 green; under M4, 3 red of 64 (CONFIRMED by the builder; the reader re-runs it).
+- **K1b-6 (the builder's own note): THE SAME NARROWING IN A SECOND BLOCK.** "RULING 122-T-2 … one set under every veil"
+  (trad-plant2-town-latin-0) stays green under M4: under K1b's id key its town no longer draws a market rite, so its "red first" is
+  no longer true. RULED: re-pointed BY MEANING on the join's branch, test only, so that M4 reds it again (another town, or its plant
+  made to reach the draw, the premise asserted); its words and expects kept; its row in `K1-REPOINTS.md`. The builder then lists any
+  other veil case of a 0.10.0 town in `tests/security` that M4 leaves green. THE JOIN's TIP FOR THE SHARDS AND THE READER IS THE TIP
+  AFTER K1b-6.
+- **K3-2 (1) CORRECTED (the builder's measure, CONFIRMED by node): THE ELEVENTH CHAIR's CASE COULD NOT FAIL.** "An Elder Council renamed
+  The Ashen Compact" is a body before and after. The case is the builder's two, each a verdict that flips: Elder Consensus (body
+  false) renamed The Ashen Compact (true); Elder Council (true) renamed The Harbour Lord (false); each red on dd57dfc54 and on the
+  mutant that drops the `kind.body` read.

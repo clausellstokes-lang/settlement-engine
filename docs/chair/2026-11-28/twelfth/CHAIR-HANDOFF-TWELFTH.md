@@ -90,3 +90,6 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
 - 22:18 UTC: TWO MESSAGES READ. VOICES-ENGINE (22:13): set up; no difference between its pause state and the rulings; the ruin filter red
   first and cured; its two "a stranger" re-wordings sent: BOTH TAKEN (the voices rulings file). SURVEY-FINAL (22:16): S-D-Y1-d is
   committed at 3e182ebc9, its push hook running; S-E-3-a's reading comes after the push.
+- 22:31 UTC: RENAME-BUILD's K1b-5 is on the join at 42b662dd2 (test only; read by the chair on origin; accepted). Its two notes ruled:
+  K1b-6 (a second veil block that M4 leaves green: re-pointed on the join, test only, before the shards) and K3-2 (1)'s case
+  corrected (the old case could not fail). READER 124 told of both commits. THE SHARDS WAIT FOR THE TIP AFTER K1b-6.
