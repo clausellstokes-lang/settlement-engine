@@ -240,3 +240,12 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
 - **THE JOIN:** `pageClashCensus`'s register is re-taken by its door at the survey's join (the reader's reading: presence 0, guild 1,
   prosperity 29; the fixed sample's C:dp-hamlet-26 []).
 - **THE READER's VERDICTS STAND:** TABLE stands, FINAL stands, the merge stands. S-D is read as a delta by the same reader.
+- **S-D-Y1-c (19:56 UTC; FINAL's sweep on dd944d83b, 19:52 UTC): THE CHAIR's SENTENCES PRESUMED STREETS.** `presumedThings` and `presumptionClasses` red:
+  Y1's and Y1-b's sentences name "streets" undeclared ("streets" elsewhere declares `tier: ≥ village` with a twin), and Very Safe V towns
+  include 3 thorps and 5 hamlets, so Y1-b would give 8 small places "keeps order in the streets". RULED: FINAL's proposed twins below a
+  village ARE TAKEN, as a declared table drawn through the door (the "streets" forms `tier: ≥ village`, the twins below): reader "The
+  {force} keeps order here." / "Order holds here."; owner (i) "The {force} keeps order, but crime is rising all the same." / "Order holds,
+  but crime is rising all the same."; (ii) "… keeps to the back rooms; the {force} sees to the rest." Red first. FOR THE OWNER's VETO with
+  the rest of Y1's words. Also named for the join, not re-recorded: `observedShapeReaders`' execution-input drift (defense and warFaith
+  generated tables), `wiringCensusDeclared`'s rows DS-DEF-3 Very Safe, DS-DEF-3 Safe, DS-WAR-2 economic · strained. `proseDrawnAnchors`
+  cured in 5b2cb3e9c (FINAL's correction of its first hash).

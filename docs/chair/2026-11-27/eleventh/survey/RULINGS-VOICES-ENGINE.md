@@ -288,3 +288,13 @@ only on their own house or person card, the dead quoted 0, "the the" 0, the PDF'
 - 19:05 UTC: "LINES A3 b3b5605c3 (declared)": the chair read the three declarations in the file (.9 needs the card word "a body with members
   and meetings"; .12 and .14 need `tier: ≤ village`, assertDeclarable passing). ACCEPTED; handed to VOICES-ENGINE with B3 (12a06c035) for
   one import after its "TIP?".
+
+**V-5 (19:56 UTC; READER VOICES at 19:54 UTC on the code tip 732fd8451, D-2b: replans of all 1,800 saved records and renders of 240 C towns clean;
+every V-3 and V-4 target 0 on C and V; all seven D-2 cards print; the voices tests 145 of 145): TWELVE RULES NO TEST HOLDS.** 57 mutants, 35 red,
+22 survive: six are the tuning values (the tab cap of 3, one quote a person: pinned by no test until the owner signs the row: NAMED for his
+signing); about four look equivalent (named in the reader's report); TWELVE are rules the build obeys on C and V but no test holds: ruling
+3's exclusion of the named power's officers; ruling 8, the crisis first; ruling 9's variety key; the tier order; temper read from the
+disposition; CRIMINAL AND HIDEABLE HOUSES SILENT; an unfillable slot refused; the liar's mouth spent; the floor's give-back; D-2's "never
+another card"; (J)'s body test; (and the twelfth as the reader's report names it). RULED: VOICES-ENGINE writes a behaviour case for each that
+reds on the reader's own mutant of it; "criminal and hideable houses silent" goes in `tests/security` FIRST (a veil rule). With the A3 + B3
+import, in one small delta after the "TIP?".
