@@ -313,3 +313,27 @@
   (22,656 -> 30,887, +8,231): cardsOf imports worldState.
 - Other changed chunks: SettlementPDF +1,131; OutputContainer +265; SessionMode +296; DossierSearchResults +22; the tabs
   +22 to +99 each; CardVoice 3,385 B and cardIds 322 B anew.
+
+## (1)/(5)/(6) THE PDF, THE SESSION AND THE SEARCH ON C, base 003fd3b07 against d54b266ab (tools/sites.jsx, an-sites.mjs; 17:58 UTC)
+- The REAL `generateSettlementPDF` (canon_dossier; react-pdf mocked, the element tree walked), SessionMode, the owner's and
+  the player share's dossier search, on the same 900 saved records, base and tip: lines outside the quotes that differ:
+  PDF 0 towns, session 0, search 0 (owner and player). The PDF prints 3,226 quotes, every one the screen's (text and
+  signature); the session 698 (person cards), every one the screen's; the owner's search rows 674; the player share's
+  search 0 quotes, 0 notes. Liar text in the PDF 0, in the session 0. Every /in truth/ hit (PDF 44 lines, session 1) is the
+  generator's own "plain truth" secret, the same on the base; the PDF props hold it in the same 46 towns on base and tip.
+- The PDF's variants (pdf/variants.js): draft_brief, canon_dossier, timeline_packet, campaign_state: all the DM's documents,
+  the same chapter components gated by a table; there is no player variant. Only canon_dossier was rendered.
+## (12) more rulings checked (CONFIRMED)
+- RULING 3: 491 of C's 1,542 tension cards (V 480 of 1,530) carry the named power's exclusion set (6,457 | 6,840 people);
+  173 | 167 of those are quoted; 0 tension quotes signed by an excluded person.
+- RULING 6: no page without a quote where one can speak (pagesNoQuote 0 on C and V); the floor touches 46 C / 69 V towns
+  (V: 2 villages; ruling 6 is for any town).
+- RULING 9 AS WORDED: "no two quotes on one TAB in the same temper where another lawful speaker of another temper stands for
+  one of them" puts any other-tempered speaker of ANY tier before the card's own people; the build does exactly that. The
+  price (64 C / 58 V quotes signed by an outsider while a first-tier person stood unspent) is the RULING's, not a slip.
+- L-2/L-3 (said versions, 1,240): "I/me/my" 0; opens on "I" 0; over 12 words 14 (max 13); under 4 words 140 (fragments);
+  two sentences 29. L-5 (no formula opens more than a third of a temper's versions in a pool): two pools over:
+  `institution.field-ordinary` welcoming (the warm opener 2 of 5), `tension.neighbours` cautious (the guarded hint 2 of 5).
+- THE {seat} SLOT (A-keys' addendum: "the seat's power, as an object only"): 5 versions print a power's name, 41 quotes on C,
+  52 on V ("People grumble, but nobody would swap the Elder Council for anyone else."). LINES-2's brief (the owner's rules
+  read back) says a line names no power by name; the old slot predates it. For the chair, not a fault of the build.
