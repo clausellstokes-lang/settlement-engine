@@ -1213,3 +1213,7 @@ See section 4, newest last.
 - **THE ACCOUNT**: every seat and the chair read `seven_day` `allowed_warning` on Opus (resets 4 December 09:00 UTC, with Fable's).
   Eight Opus sessions run at once. IF IT IS HIT, EVERY SEAT STOPS UNTIL THEN, unless the owner allows extra usage (the owner's hand).
   The chair opens no new seat that is not needed, and keeps this record current so that any later chair resumes from it.
+- 18:09 UTC, SURVEY-TABLE (S-D building): f497ce65d (the merge left `factLayers`' placeDebt row on the withdrawn hook's ten strata: now
+  stress and history); U1 PROSPERITY 7cf78d72f (the purse lines declare the band's atoms: records 0 | 0, lines 0); U2 MONEY red written
+  (56 town-lines move: PROSPEROUS v1/v3 leave the WEAK v6 pages, excluding `nothing laid by`; no PROSPEROUS empty expected, so "Trade
+  makes…" waits on one). **FOR THE OWNER's VETO LIST: a new atom word, `deep reserves` (the Economic Survival row reads Strong).**
