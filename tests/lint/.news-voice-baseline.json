@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "corpus": {
     "pulseRoots": 12,
-    "introductions": 419,
+    "introductions": 424,
     "retirements": 2,
-    "finalEntries": 417,
+    "finalEntries": 422,
     "homes": 42
   },
   "retroDetection": {

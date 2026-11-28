@@ -257,7 +257,9 @@ export function rekeyUserEdit(entity, path, rewrite) {
  * @returns {boolean} whether anything moved
  */
 export function rekeyUserEditOriginal(entity, path, rewrite) {
-  const record = getEditRecord(entity, path);
+  // K2-5 (the join): the ledger is read through `isEdited`'s own read site (`ledgerOf`), never a third settlement read
+  if (!isEdited(entity, path)) return false;
+  const record = /** @type {Record<string, EditRecord>} */ (ledgerOf(entity))[path];
   if (!record || typeof record !== 'object') return false;
   const next = rewrite(record.originalValue);
   if (next === record.originalValue) return false;
@@ -320,8 +322,17 @@ export function getEditedPaths(entity) {
  * @param {EditableEntity | null | undefined} entity @param {string} path @returns {boolean}
  */
 export function isEdited(entity, path) {
-  const ledger = entity ? entity._userEdits : undefined; // read ONCE (point 124's cure: the ledger's readers stay at the shape register's ceiling)
+  const ledger = ledgerOf(entity);
   return !!(ledger && Object.prototype.hasOwnProperty.call(ledger, path));
+}
+
+/**
+ * The entity's edit ledger, read in ONE place (point 124's cure and the join's K2-5: `isEdited` and the rename's
+ * `rekeyUserEditOriginal` read it here, so the ledger's settlement readers stay at the shape register's ceiling).
+ * @param {EditableEntity | null | undefined} entity @returns {Record<string, EditRecord> | undefined}
+ */
+function ledgerOf(entity) {
+  return entity ? entity._userEdits : undefined;
 }
 
 /**

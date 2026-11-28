@@ -22,6 +22,7 @@
  * This module is deliberately pure — no store, no persistence. Callers
  * (aiSlice) are responsible for writing the mutated blob back to disk.
  */
+import { substituteWholeWord } from './wholeWord.js';
 
 /** Map a settlement change type to a tier. Unknown types default to 'structural'. */
 export function classifyChange(type) {
@@ -57,11 +58,6 @@ export function classifyChange(type) {
   }
 }
 
-/** Escape regex metacharacters so a user-supplied name can be safely embedded. */
-function escapeRegex(str) {
-  return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
 /**
  * Walk `value` (any shape) and return a transformed copy where every string
  * leaf has had `fn` applied to it. Leaves arrays/objects structurally intact,
@@ -79,34 +75,10 @@ function mapStrings(value, fn) {
   return value;
 }
 
-/**
- * A single "word character" for boundary purposes: any Unicode letter, number,
- * combining mark, or underscore. We can't use `\b` here — it's ASCII-only, so a
- * name that starts or ends with a non-ASCII letter (Éowyn, José, Zoë) sits
- * between two characters `\b` both consider "non-word", and never matches at
- * all. Instead we assert the name isn't flanked by a word character via
- * Unicode-aware lookarounds under the `u` flag.
- */
-const WORD_CHAR = '[\\p{L}\\p{N}\\p{M}_]';
-
-/**
- * Return a copy of `text` with whole-word matches of `oldName` replaced by
- * `newName`. "Whole word" means the match isn't glued to an adjacent word
- * character on either side, so:
- *   - "Ruskovia" is NOT rewritten when renaming "Rusk" (trailing 'o'),
- *   - "Aldric's" IS rewritten (apostrophe is not a word character),
- *   - "Éowyn" / "José" / "Zoë" rename correctly (Unicode-aware, unlike `\b`).
- * `newName` is inserted verbatim (function-form replacement), so `$`-sequences
- * in a user-supplied name aren't interpreted as replacement patterns.
- */
-export function substituteWholeWord(text, oldName, newName) {
-  if (!oldName || oldName === newName) return text;
-  const re = new RegExp(
-    `(?<!${WORD_CHAR})${escapeRegex(oldName)}(?!${WORD_CHAR})`,
-    'gu',
-  );
-  return text.replace(re, () => newName);
-}
+// K2-6 (point 124): `substituteWholeWord` lives in the leaf `lib/wholeWord.js`, which an eager module (the town's rename,
+// `domain/townRename.js`) may import without pulling this module (a FIX-B2 lazy chunk) into first paint. Re-exported here, so
+// every existing importer reads the one helper.
+export { substituteWholeWord };
 
 /**
  * Apply a cosmetic rename to an ai_data blob. Returns a new blob (or the

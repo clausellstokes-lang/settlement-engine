@@ -8,7 +8,7 @@
   "The reviewable slice is computed by RULE (reviewableDark), never hand-listed."
  ],
  "schema": 1,
- "frozenAtSha": "6db89ad83ff106611d091b4e881469f49f4e6c42",
+ "frozenAtSha": "06e3330355d2c95d5a041a74e1536bfa1809a88d",
  "charter": "§18.1 WRWALKER Car 1 (HORIZON) — chair-signed vetoably at the INSTR-WRW pre-stage",
  "minRows": 40,
  "corpusMeta": {
@@ -22,9 +22,9 @@
   "originCount": 15106,
   "transitionCount": 23097
  },
- "shapesDigest": "08f7da56b2160301febc02295cbbbfe5d550cc5531df11bfbd41a373d77bf584",
+ "shapesDigest": "76c3328f29b5839fe75ce216097da837ec7fc19a477210d6826a37ed0c525173",
  "detectorDigest": "ef804a6642b3a2a2045c233036156113bf391d135a8edd59ff81c061bde34893",
- "verdictDigest": "d535af85c46bf72c25f104855735857c6ac468b90a10c0ff197ff99e0ec4d880",
+ "verdictDigest": "8adc4394c35b4cb34211656d0525815c57464dda4cd0057448b1ecaa39df96f1",
  "surfaceRoots": {
   "web": [
    "src/main.jsx"
@@ -72,12 +72,12 @@
   "json-export"
  ],
  "closureSizes": {
-  "web-display": 807,
-  "web-transitive": 1106,
-  "dossier-pdf": 662,
-  "campaign-pdf": 230,
-  "world-book": 245,
-  "foundry": 540,
+  "web-display": 809,
+  "web-transitive": 1109,
+  "dossier-pdf": 665,
+  "campaign-pdf": 231,
+  "world-book": 246,
+  "foundry": 536,
   "json-export": 12,
   "news": 29
  },
@@ -91,15 +91,15 @@
   "knownShapes": 545
  },
  "scanStats": {
-  "files": 1914,
-  "sites": 44905,
-  "propRead": 42620,
+  "files": 1919,
+  "sites": 44939,
+  "propRead": 42651,
   "elemRead": 2,
   "destructure": 2262,
-  "inOp": 21,
-  "rGrades": 8085,
-  "nGrades": 1899012,
-  "resolvedReceivers": 8986
+  "inOp": 24,
+  "rGrades": 8113,
+  "nGrades": 1901310,
+  "resolvedReceivers": 9015
  },
  "registerDigest": "66919206e4d932964430d33786b44f7d6de17566cc52e83fc5ee83647e2cfbf5",
  "pendingSurfaceCeiling": 0,
@@ -187,7 +187,7 @@
    "identity": "accusedNid on osr004",
    "key": "accusedNid",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "accusedNid on osr005",
@@ -199,13 +199,13 @@
    "identity": "accusedNid on osr006",
    "key": "accusedNid",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "accusedNid on osr007",
    "key": "accusedNid",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "activity on osr001",
@@ -223,7 +223,7 @@
    "identity": "activity on osr004",
    "key": "activity",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "activity on osr005",
@@ -235,13 +235,13 @@
    "identity": "activity on osr006",
    "key": "activity",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "activity on osr007",
    "key": "activity",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "activity on osr013",
@@ -277,7 +277,7 @@
    "identity": "alchemical_goods on osr004",
    "key": "alchemical_goods",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "alchemical_goods on osr005",
@@ -289,7 +289,7 @@
    "identity": "alchemical_goods on osr006",
    "key": "alchemical_goods",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "all::Criminal::Underground network on _config",
@@ -337,7 +337,7 @@
    "identity": "arcane_reagents on osr004",
    "key": "arcane_reagents",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "arcane_reagents on osr005",
@@ -349,13 +349,13 @@
    "identity": "arcane_reagents on osr006",
    "key": "arcane_reagents",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "arcane_reagents on osr007",
    "key": "arcane_reagents",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "arcane_reagents on osr014",
@@ -385,13 +385,13 @@
    "identity": "arms on osr004",
    "key": "arms",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "arms on osr006",
    "key": "arms",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "asymmetry on relationshipMemory",
@@ -643,7 +643,7 @@
    "identity": "centrality on osr004",
    "key": "centrality",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "centrality on osr005",
@@ -655,13 +655,13 @@
    "identity": "centrality on osr006",
    "key": "centrality",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "centrality on osr007",
    "key": "centrality",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "centrality on osr008",
@@ -871,7 +871,7 @@
    "identity": "clockStages on osr004",
    "key": "clockStages",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "clockStages on osr005",
@@ -883,13 +883,13 @@
    "identity": "clockStages on osr006",
    "key": "clockStages",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "clockStages on osr007",
    "key": "clockStages",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "clockStages on osr008",
@@ -1087,7 +1087,7 @@
    "identity": "custom.books_and_manuscripts on osr004",
    "key": "custom.books_and_manuscripts",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "custom.candles_and_wax on osr000",
@@ -1111,7 +1111,7 @@
    "identity": "custom.candles_and_wax on osr007",
    "key": "custom.candles_and_wax",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "custom.cavalry_mounts on osr002",
@@ -1129,7 +1129,7 @@
    "identity": "custom.cultural_tourism_revenue on osr004",
    "key": "custom.cultural_tourism_revenue",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "custom.cultural_tourism_revenue on osr005",
@@ -1141,7 +1141,7 @@
    "identity": "custom.cultural_tourism_revenue on osr006",
    "key": "custom.cultural_tourism_revenue",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "custom.draft_horses on osr002",
@@ -1159,7 +1159,7 @@
    "identity": "custom.fine_metalwork_and_jewelry on osr004",
    "key": "custom.fine_metalwork_and_jewelry",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "custom.fine_metalwork_and_jewelry on osr005",
@@ -1183,7 +1183,7 @@
    "identity": "custom.glassware on osr004",
    "key": "custom.glassware",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "custom.guild_manufactured_goods on osr000",
@@ -1225,7 +1225,7 @@
    "identity": "custom.hunting_trophies on osr004",
    "key": "custom.hunting_trophies",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "custom.pass_transit_trade on osr013",
@@ -1261,7 +1261,7 @@
    "identity": "custom.waterborne_freight_services on osr004",
    "key": "custom.waterborne_freight_services",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "custom.waterborne_freight_services on osr005",
@@ -1273,13 +1273,13 @@
    "identity": "custom.waterborne_freight_services on osr006",
    "key": "custom.waterborne_freight_services",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "custom.waterborne_freight_services on osr007",
    "key": "custom.waterborne_freight_services",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "custom.wild_honey on osr000",
@@ -1315,7 +1315,7 @@
    "identity": "custom.wild_honey on osr007",
    "key": "custom.wild_honey",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "decayMultiplier on counterforce",
@@ -1339,7 +1339,7 @@
    "identity": "deployedQuality on osr006",
    "key": "deployedQuality",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "deposits on proud",
@@ -1411,7 +1411,7 @@
    "identity": "economyDrift on osr004",
    "key": "economyDrift",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "economyDrift on osr005",
@@ -1423,13 +1423,13 @@
    "identity": "economyDrift on osr006",
    "key": "economyDrift",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "economyDrift on osr007",
    "key": "economyDrift",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "economyDrift on osr008",
@@ -1507,7 +1507,7 @@
    "identity": "endsTick on osr004",
    "key": "endsTick",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "endsTick on osr005",
@@ -1519,7 +1519,7 @@
    "identity": "endsTick on osr007",
    "key": "endsTick",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "episode on plan",
@@ -1651,7 +1651,7 @@
    "identity": "fabricLed on osr004",
    "key": "fabricLed",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "fabricLed on osr005",
@@ -1663,13 +1663,13 @@
    "identity": "fabricLed on osr006",
    "key": "fabricLed",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "fabricLed on osr007",
    "key": "fabricLed",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "fabricLed on osr008",
@@ -1717,7 +1717,7 @@
    "identity": "fabricLed on traditions",
    "key": "fabricLed",
    "shape": "traditions",
-   "rows": 2802
+   "rows": 2765
   },
   {
    "identity": "fac.craft_guilds on factions",
@@ -1885,7 +1885,7 @@
    "identity": "fuel on osr004",
    "key": "fuel",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "fuel on osr005",
@@ -1897,13 +1897,13 @@
    "identity": "fuel on osr006",
    "key": "fuel",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "fuel on osr007",
    "key": "fuel",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "fuel on osr012",
@@ -1933,7 +1933,7 @@
    "identity": "furs on osr004",
    "key": "furs",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "gapKind on candidates",
@@ -2023,7 +2023,7 @@
    "identity": "grievance on osr004",
    "key": "grievance",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "grievance on osr005",
@@ -2035,13 +2035,13 @@
    "identity": "grievance on osr006",
    "key": "grievance",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "grievance on osr007",
    "key": "grievance",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "grievance on reasons",
@@ -2221,7 +2221,7 @@
    "identity": "iron on osr004",
    "key": "iron",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "iron on osr005",
@@ -2233,13 +2233,13 @@
    "identity": "iron on osr006",
    "key": "iron",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "iron on osr007",
    "key": "iron",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "iron on osr012",
@@ -2365,7 +2365,7 @@
    "identity": "lastHeldYear on osr004",
    "key": "lastHeldYear",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "lastHeldYear on osr005",
@@ -2377,13 +2377,13 @@
    "identity": "lastHeldYear on osr006",
    "key": "lastHeldYear",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "lastHeldYear on osr007",
    "key": "lastHeldYear",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "lastHeldYear on osr008",
@@ -2437,7 +2437,7 @@
    "identity": "lastHeldYear on traditions",
    "key": "lastHeldYear",
    "shape": "traditions",
-   "rows": 2802
+   "rows": 2765
   },
   {
    "identity": "lastTargetedBy on npcStates",
@@ -2611,7 +2611,7 @@
    "identity": "led on osr004",
    "key": "led",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "led on osr005",
@@ -2623,13 +2623,13 @@
    "identity": "led on osr006",
    "key": "led",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "led on osr007",
    "key": "led",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "led on osr008",
@@ -2713,7 +2713,7 @@
    "identity": "logisticsBurden on osr006",
    "key": "logisticsBurden",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "luxury goods on reasons",
@@ -2725,7 +2725,7 @@
    "identity": "luxury_goods on osr004",
    "key": "luxury_goods",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "luxury_goods on osr005",
@@ -2737,13 +2737,13 @@
    "identity": "luxury_goods on osr006",
    "key": "luxury_goods",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "luxury_goods on osr007",
    "key": "luxury_goods",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "luxury_goods on osr015",
@@ -3109,7 +3109,7 @@
    "identity": "osr000 on osr004",
    "key": "osr000",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "osr000 on osr005",
@@ -3121,13 +3121,13 @@
    "identity": "osr000 on osr006",
    "key": "osr000",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "osr000 on osr007",
    "key": "osr000",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "osr000 on osr008",
@@ -3211,7 +3211,7 @@
    "identity": "osr001 on osr004",
    "key": "osr001",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "osr001 on osr005",
@@ -3223,13 +3223,13 @@
    "identity": "osr001 on osr006",
    "key": "osr001",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "osr001 on osr007",
    "key": "osr001",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "osr001 on osr008",
@@ -3313,7 +3313,7 @@
    "identity": "osr002 on osr004",
    "key": "osr002",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "osr002 on osr005",
@@ -3325,13 +3325,13 @@
    "identity": "osr002 on osr006",
    "key": "osr002",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "osr002 on osr007",
    "key": "osr002",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "osr002 on osr008",
@@ -3445,7 +3445,7 @@
    "identity": "osr003 on osr004",
    "key": "osr003",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "osr003 on osr005",
@@ -3457,13 +3457,13 @@
    "identity": "osr003 on osr006",
    "key": "osr003",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "osr003 on osr007",
    "key": "osr003",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "osr003 on osr008",
@@ -3559,13 +3559,13 @@
    "identity": "osr004 on osr006",
    "key": "osr004",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "osr004 on osr007",
    "key": "osr004",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "osr004 on osr008",
@@ -3625,25 +3625,25 @@
    "identity": "osr004:npc_fuller on osr004",
    "key": "osr004:npc_fuller",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "osr004:npc_smelter on osr004",
    "key": "osr004:npc_smelter",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "osr004:npc_tailor_s_guild on osr004",
    "key": "osr004:npc_tailor_s_guild",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "osr004:npc_weavers_textile_workers on osr004",
    "key": "osr004:npc_weavers_textile_workers",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "osr005 on distanceMatrix",
@@ -3679,19 +3679,19 @@
    "identity": "osr005 on osr004",
    "key": "osr005",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "osr005 on osr006",
    "key": "osr005",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "osr005 on osr007",
    "key": "osr005",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "osr005 on osr008",
@@ -3823,7 +3823,7 @@
    "identity": "osr006 on osr004",
    "key": "osr006",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "osr006 on osr005",
@@ -3835,7 +3835,7 @@
    "identity": "osr006 on osr007",
    "key": "osr006",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "osr006 on osr008",
@@ -3895,13 +3895,13 @@
    "identity": "osr006:npc_merchant_guilds_15_40 on osr006",
    "key": "osr006:npc_merchant_guilds_15_40",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "osr006:npc_multiple_adventurers_guilds on osr006",
    "key": "osr006:npc_multiple_adventurers_guilds",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "osr007 on distanceMatrix",
@@ -3937,7 +3937,7 @@
    "identity": "osr007 on osr004",
    "key": "osr007",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "osr007 on osr005",
@@ -3949,7 +3949,7 @@
    "identity": "osr007 on osr006",
    "key": "osr007",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "osr007 on osr008",
@@ -4039,7 +4039,7 @@
    "identity": "osr008 on osr004",
    "key": "osr008",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "osr008 on osr005",
@@ -4051,13 +4051,13 @@
    "identity": "osr008 on osr006",
    "key": "osr008",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "osr008 on osr007",
    "key": "osr008",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "osr008 on osr009",
@@ -4171,7 +4171,7 @@
    "identity": "osr009 on osr004",
    "key": "osr009",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "osr009 on osr005",
@@ -4183,13 +4183,13 @@
    "identity": "osr009 on osr006",
    "key": "osr009",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "osr009 on osr007",
    "key": "osr009",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "osr009 on osr008",
@@ -4297,7 +4297,7 @@
    "identity": "osr010 on osr004",
    "key": "osr010",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "osr010 on osr005",
@@ -4309,13 +4309,13 @@
    "identity": "osr010 on osr006",
    "key": "osr010",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "osr010 on osr007",
    "key": "osr010",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "osr010 on osr008",
@@ -4423,7 +4423,7 @@
    "identity": "osr011 on osr004",
    "key": "osr011",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "osr011 on osr005",
@@ -4435,13 +4435,13 @@
    "identity": "osr011 on osr006",
    "key": "osr011",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "osr011 on osr007",
    "key": "osr011",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "osr011 on osr008",
@@ -4549,7 +4549,7 @@
    "identity": "osr012 on osr004",
    "key": "osr012",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "osr012 on osr005",
@@ -4561,13 +4561,13 @@
    "identity": "osr012 on osr006",
    "key": "osr012",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "osr012 on osr007",
    "key": "osr012",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "osr012 on osr008",
@@ -4657,7 +4657,7 @@
    "identity": "osr013 on osr004",
    "key": "osr013",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "osr013 on osr005",
@@ -4669,13 +4669,13 @@
    "identity": "osr013 on osr006",
    "key": "osr013",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "osr013 on osr007",
    "key": "osr013",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "osr013 on osr008",
@@ -4759,7 +4759,7 @@
    "identity": "osr014 on osr004",
    "key": "osr014",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "osr014 on osr005",
@@ -4771,13 +4771,13 @@
    "identity": "osr014 on osr006",
    "key": "osr014",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "osr014 on osr007",
    "key": "osr014",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "osr014 on osr008",
@@ -4879,7 +4879,7 @@
    "identity": "osr015 on osr004",
    "key": "osr015",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "osr015 on osr005",
@@ -4891,13 +4891,13 @@
    "identity": "osr015 on osr006",
    "key": "osr015",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "osr015 on osr007",
    "key": "osr015",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "osr015 on osr008",
@@ -5191,7 +5191,7 @@
    "identity": "prosperityAccrued on osr007",
    "key": "prosperityAccrued",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "proud on npcGrowth",
@@ -5593,7 +5593,7 @@
    "identity": "rebirths on osr004",
    "key": "rebirths",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "rebirths on osr005",
@@ -5605,13 +5605,13 @@
    "identity": "rebirths on osr006",
    "key": "rebirths",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "rebirths on osr007",
    "key": "rebirths",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "rebirths on osr008",
@@ -5695,7 +5695,7 @@
    "identity": "reinforcementFlow on osr006",
    "key": "reinforcementFlow",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "religious on stocks",
@@ -5851,7 +5851,7 @@
    "identity": "resourceDynamics on osr004",
    "key": "resourceDynamics",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "resourceDynamics on osr005",
@@ -5863,13 +5863,13 @@
    "identity": "resourceDynamics on osr006",
    "key": "resourceDynamics",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "resourceDynamics on osr007",
    "key": "resourceDynamics",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "resourceDynamics on osr008",
@@ -5947,7 +5947,7 @@
    "identity": "returnCondition on osr006",
    "key": "returnCondition",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "riskTolerance01 on missions",
@@ -6055,7 +6055,7 @@
    "identity": "scars on osr004",
    "key": "scars",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "scars on osr005",
@@ -6067,13 +6067,13 @@
    "identity": "scars on osr006",
    "key": "scars",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "scars on osr007",
    "key": "scars",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "scars on osr008",
@@ -6163,7 +6163,7 @@
    "identity": "seenTick on osr004",
    "key": "seenTick",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "seenTick on osr005",
@@ -6175,13 +6175,13 @@
    "identity": "seenTick on osr006",
    "key": "seenTick",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "seenTick on osr007",
    "key": "seenTick",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "seenTick on osr008",
@@ -6265,7 +6265,7 @@
    "identity": "sizingBias on osr006",
    "key": "sizingBias",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "sourceNote on autoApplied",
@@ -6379,7 +6379,7 @@
    "identity": "stocks on osr004",
    "key": "stocks",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "stocks on osr005",
@@ -6391,13 +6391,13 @@
    "identity": "stocks on osr006",
    "key": "stocks",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "stocks on osr007",
    "key": "stocks",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "stocks on osr008",
@@ -6463,7 +6463,7 @@
    "identity": "stone on osr004",
    "key": "stone",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "stone on osr005",
@@ -6475,13 +6475,13 @@
    "identity": "stone on osr006",
    "key": "stone",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "stone on osr007",
    "key": "stone",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "stone on reasons",
@@ -6607,7 +6607,7 @@
    "identity": "textiles on osr004",
    "key": "textiles",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "textiles on osr005",
@@ -6619,13 +6619,13 @@
    "identity": "textiles on osr006",
    "key": "textiles",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "textiles on osr007",
    "key": "textiles",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "textiles on osr013",
@@ -6673,7 +6673,7 @@
    "identity": "throughput on osr007",
    "key": "throughput",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "tierDrift on osr000",
@@ -6703,7 +6703,7 @@
    "identity": "tierDrift on osr004",
    "key": "tierDrift",
    "shape": "osr004",
-   "rows": 464
+   "rows": 439
   },
   {
    "identity": "tierDrift on osr005",
@@ -6715,13 +6715,13 @@
    "identity": "tierDrift on osr006",
    "key": "tierDrift",
    "shape": "osr006",
-   "rows": 522
+   "rows": 497
   },
   {
    "identity": "tierDrift on osr007",
    "key": "tierDrift",
    "shape": "osr007",
-   "rows": 439
+   "rows": 464
   },
   {
    "identity": "tierDrift on osr008",
@@ -8362,7 +8362,7 @@
   "upstreamChains on activeChains": "campaign-pdf=R dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=R",
   "upstreamMissing on activeChains": "dossier-pdf=N web-display=N web-transitive=N",
   "upstreamNote on activeChains": "campaign-pdf=R dossier-pdf=R foundry=R web-display=N web-transitive=R world-book=R",
-  "upstreamWeak on activeChains": "dossier-pdf=R foundry=R web-display=R",
+  "upstreamWeak on activeChains": "dossier-pdf=R web-display=R",
   "affectedSystems on activeConditions": "campaign-pdf=R dossier-pdf=R foundry=R web-transitive=R world-book=R",
   "archetype on activeConditions": "campaign-pdf=R dossier-pdf=R foundry=R news=N web-display=N web-transitive=R world-book=R",
   "causes on activeConditions": "campaign-pdf=R dossier-pdf=R foundry=R web-display=N web-transitive=R world-book=R",
@@ -8724,10 +8724,10 @@
   "criminalPreStress on compound": "",
   "economyOutput on compound": "dossier-pdf=R foundry=R web-display=R web-transitive=R",
   "inst on compound": "campaign-pdf=N dossier-pdf=R foundry=R web-display=R web-transitive=N world-book=N",
-  "magicInfluence on compound": "dossier-pdf=R foundry=R web-display=R",
+  "magicInfluence on compound": "dossier-pdf=R web-display=R",
   "militaryEffective on compound": "dossier-pdf=R web-display=R",
   "raw on compound": "campaign-pdf=N dossier-pdf=R foundry=R json-export=N web-display=R web-transitive=N world-book=N",
-  "religionInfluence on compound": "dossier-pdf=R foundry=R web-display=R",
+  "religionInfluence on compound": "dossier-pdf=R web-display=R",
   "ageBand on compromiseLifecycle": "web-display=R web-transitive=R",
   "causeClass on compromiseLifecycle": "dossier-pdf=N foundry=N web-display=R web-transitive=R",
   "exposedTick on compromiseLifecycle": "web-transitive=R",
@@ -9231,8 +9231,8 @@
   "lastPower on fac.town_council": "dossier-pdf=N foundry=N web-transitive=N",
   "powerModifier on fac.town_council": "campaign-pdf=N dossier-pdf=N foundry=N web-transitive=N world-book=N",
   "rungs on fac.town_council": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
-  "clandestine on facets": "dossier-pdf=R foundry=R web-display=R",
-  "subterranean on facets": "dossier-pdf=R foundry=R web-display=R",
+  "clandestine on facets": "dossier-pdf=R web-display=R",
+  "subterranean on facets": "dossier-pdf=R web-display=R",
   "from on factionCaptureEvents": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N web-display=N web-transitive=N world-book=N",
   "name on factionCaptureEvents": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
   "settlementId on factionCaptureEvents": "campaign-pdf=N dossier-pdf=N foundry=N news=N web-display=N web-transitive=N world-book=N",
@@ -9315,7 +9315,7 @@
   "evidence on findings": "campaign-pdf=N dossier-pdf=N foundry=N news=N web-display=N web-transitive=N world-book=N",
   "path on findings": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
   "anyActive on flags": "",
-  "arcaneBlackMarket on flags": "dossier-pdf=R foundry=R web-display=R",
+  "arcaneBlackMarket on flags": "dossier-pdf=R web-display=R",
   "crimeIsGovt on flags": "dossier-pdf=R web-display=R",
   "crusaderSynthesis on flags": "dossier-pdf=N web-display=N",
   "heresyIntensity on flags": "dossier-pdf=N web-display=N web-transitive=R",
@@ -9329,7 +9329,7 @@
   "secularBrutalism on flags": "dossier-pdf=R web-display=R",
   "stateCrime on flags": "dossier-pdf=R web-display=R",
   "stateCrimeIntensity on flags": "dossier-pdf=R web-display=R",
-  "theocraticEconomy on flags": "dossier-pdf=R foundry=R web-display=R",
+  "theocraticEconomy on flags": "dossier-pdf=R web-display=R",
   "authority on flowProfile": "web-display=N web-transitive=N",
   "information on flowProfile": "",
   "security on flowProfile": "campaign-pdf=N dossier-pdf=N foundry=N web-transitive=N world-book=N",
@@ -9352,7 +9352,7 @@
   "surplus on foodBalance": "campaign-pdf=N dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=N",
   "band on foodRecord": "campaign-pdf=R dossier-pdf=R foundry=R news=N web-display=R web-transitive=R world-book=R",
   "failedSource on foodRecord": "campaign-pdf=R dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=R",
-  "famineCutPct on foodRecord": "dossier-pdf=R foundry=R web-display=R",
+  "famineCutPct on foodRecord": "dossier-pdf=R web-display=R",
   "foodSources on foodRecord": "campaign-pdf=R dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=R",
   "foodwaysLine on foodRecord": "dossier-pdf=R foundry=R web-display=N web-transitive=R",
   "gapPct on foodRecord": "campaign-pdf=R dossier-pdf=R foundry=R web-transitive=R world-book=R",
@@ -9365,7 +9365,7 @@
   "storesHeld on foodRecord": "campaign-pdf=R dossier-pdf=R foundry=R web-display=N web-transitive=R world-book=R",
   "surplusPct on foodRecord": "campaign-pdf=N dossier-pdf=N foundry=N web-transitive=N world-book=N",
   "activeChains on foodSecurity": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
-  "activeChainsCount on foodSecurity": "dossier-pdf=R foundry=R web-display=R",
+  "activeChainsCount on foodSecurity": "dossier-pdf=R web-display=R",
   "bg on foodSecurity": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
   "chains on foodSecurity": "campaign-pdf=R dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=R",
   "color on foodSecurity": "campaign-pdf=N dossier-pdf=R foundry=R web-display=R web-transitive=N world-book=N",
@@ -9392,7 +9392,7 @@
   "magicOffset on foodSecurity": "campaign-pdf=R dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=R",
   "magicSupplement on foodSecurity": "campaign-pdf=R dossier-pdf=R foundry=R web-transitive=R world-book=R",
   "magicTradeChannel on foodSecurity": "dossier-pdf=R foundry=R web-transitive=R",
-  "prosperityMod on foodSecurity": "dossier-pdf=R foundry=R web-display=R",
+  "prosperityMod on foodSecurity": "dossier-pdf=R web-display=R",
   "rawDeficit on foodSecurity": "dossier-pdf=N foundry=N web-display=N",
   "resilienceScore on foodSecurity": "campaign-pdf=R dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=R",
   "stockpile on foodSecurity": "dossier-pdf=R foundry=R web-display=R web-transitive=R",
@@ -9410,7 +9410,7 @@
   "stressNote on founding": "dossier-pdf=R foundry=R web-display=R",
   "chainKey on fullyExploited": "dossier-pdf=N foundry=N web-display=N",
   "dependsOn on fullyExploited": "web-display=N web-transitive=R",
-  "exportValue on fullyExploited": "dossier-pdf=N foundry=N web-display=N web-transitive=R",
+  "exportValue on fullyExploited": "dossier-pdf=N web-display=N web-transitive=R",
   "finalProducts on fullyExploited": "dossier-pdf=N foundry=N web-display=N web-transitive=R",
   "intermediateGoods on fullyExploited": "dossier-pdf=N foundry=N web-display=N web-transitive=R",
   "processingInstitutions on fullyExploited": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=R world-book=N",
@@ -9484,7 +9484,7 @@
   "name on historicalEvents": "campaign-pdf=R dossier-pdf=R foundry=R json-export=N news=R web-display=R web-transitive=R world-book=R",
   "plotHooks on historicalEvents": "campaign-pdf=R dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=R",
   "severity on historicalEvents": "campaign-pdf=R dossier-pdf=R foundry=R news=N web-display=R web-transitive=R world-book=R",
-  "templateType on historicalEvents": "campaign-pdf=R dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=R",
+  "templateType on historicalEvents": "campaign-pdf=R dossier-pdf=R foundry=R web-transitive=R world-book=R",
   "type on historicalEvents": "campaign-pdf=R dossier-pdf=R foundry=R json-export=N news=N web-display=R web-transitive=R world-book=R",
   "yearsAgo on historicalEvents": "campaign-pdf=R dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=R",
   "age on history": "campaign-pdf=R dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=R",
@@ -9597,7 +9597,7 @@
   "category on institutions": "campaign-pdf=R dossier-pdf=R foundry=R json-export=N web-display=R web-transitive=R world-book=R",
   "causeEventId on institutions": "dossier-pdf=R foundry=R web-transitive=R",
   "charter on institutions": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
-  "clandestine on institutions": "dossier-pdf=N foundry=N web-display=N",
+  "clandestine on institutions": "dossier-pdf=N web-display=N",
   "coherenceRepair on institutions": "",
   "desc on institutions": "campaign-pdf=N dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=N",
   "description on institutions": "campaign-pdf=R dossier-pdf=R foundry=R news=N web-display=R web-transitive=R world-book=R",
@@ -9623,7 +9623,7 @@
   "source on institutions": "campaign-pdf=R dossier-pdf=R foundry=R news=N web-display=R web-transitive=R world-book=R",
   "stateRead on institutions": "news=N web-transitive=N",
   "status on institutions": "campaign-pdf=R dossier-pdf=R foundry=R json-export=N news=N web-display=R web-transitive=R world-book=R",
-  "subterranean on institutions": "dossier-pdf=N foundry=N web-display=N",
+  "subterranean on institutions": "dossier-pdf=N web-display=N",
   "tags on institutions": "campaign-pdf=R dossier-pdf=R foundry=R news=N web-display=R web-transitive=R world-book=R",
   "terrainAccess on institutions": "web-transitive=N",
   "terrainRequired on institutions": "web-transitive=N",
@@ -19953,7 +19953,7 @@
   "type on outcome": "campaign-pdf=N dossier-pdf=R foundry=R json-export=N news=N web-display=N web-transitive=R world-book=N",
   "chainKey on partiallyExploited": "dossier-pdf=N foundry=N web-display=N",
   "dependsOn on partiallyExploited": "web-display=N web-transitive=R",
-  "exportValue on partiallyExploited": "dossier-pdf=N foundry=N web-display=N web-transitive=R",
+  "exportValue on partiallyExploited": "dossier-pdf=N web-display=N web-transitive=R",
   "finalProducts on partiallyExploited": "dossier-pdf=N foundry=N web-display=N web-transitive=R",
   "intermediateGoods on partiallyExploited": "dossier-pdf=N foundry=N web-display=N web-transitive=R",
   "processingInstitutions on partiallyExploited": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=R world-book=N",
@@ -20061,7 +20061,7 @@
   "tick on proposals": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
   "updatedAt on proposals": "campaign-pdf=N dossier-pdf=N foundry=N news=N web-display=N web-transitive=N world-book=N",
   "reason on prosperityMod": "campaign-pdf=N dossier-pdf=N foundry=N news=N web-display=N web-transitive=N world-book=N",
-  "type on prosperityMod": "campaign-pdf=N dossier-pdf=R foundry=R json-export=N news=N web-display=R web-transitive=N world-book=N",
+  "type on prosperityMod": "campaign-pdf=N dossier-pdf=R foundry=N json-export=N news=N web-display=R web-transitive=N world-book=N",
   "value on prosperityMod": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
   "deposits on proud": "web-transitive=N",
   "lastDepositTick on proud": "web-transitive=N",
@@ -20375,7 +20375,7 @@
   "terrain on resourceAnalysis": "campaign-pdf=R dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=R",
   "chainKey on resourceChains": "dossier-pdf=N foundry=N web-display=N",
   "dependsOn on resourceChains": "web-display=N web-transitive=N",
-  "exportValue on resourceChains": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
+  "exportValue on resourceChains": "dossier-pdf=N web-display=N web-transitive=N",
   "finalProducts on resourceChains": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
   "intermediateGoods on resourceChains": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
   "processingInstitutions on resourceChains": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
@@ -20384,9 +20384,9 @@
   "condition on resourceConditions": "campaign-pdf=R dossier-pdf=R foundry=R web-display=R web-transitive=N world-book=R",
   "conditionDescription on resourceConditions": "dossier-pdf=N foundry=N web-transitive=N",
   "key on resourceConditions": "campaign-pdf=R dossier-pdf=R foundry=R json-export=N web-display=R web-transitive=N world-book=R",
-  "label on resourceConditions": "campaign-pdf=N dossier-pdf=R foundry=R json-export=N news=N web-display=R web-transitive=N world-book=N",
+  "label on resourceConditions": "campaign-pdf=N dossier-pdf=R foundry=N json-export=N news=N web-display=R web-transitive=N world-book=N",
   "randomDepletionEligible on resourceConditions": "campaign-pdf=N dossier-pdf=N foundry=N web-transitive=N world-book=N",
-  "recoveryMode on resourceConditions": "campaign-pdf=N dossier-pdf=R foundry=R web-display=R web-transitive=N world-book=N",
+  "recoveryMode on resourceConditions": "campaign-pdf=N dossier-pdf=R foundry=N web-display=R web-transitive=N world-book=N",
   "type on resourceConditions": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
   "depletedSince on resourceDynamics": "web-transitive=N",
   "discoveryAcc on resourceDynamics": "web-transitive=N",
@@ -20448,7 +20448,7 @@
   "crimeTypes on safetyProfile": "dossier-pdf=R foundry=R web-display=R",
   "criminalInstitutions on safetyProfile": "campaign-pdf=R dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=R",
   "economicDragDesc on safetyProfile": "web-display=R",
-  "flags on safetyProfile": "campaign-pdf=N dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=N",
+  "flags on safetyProfile": "campaign-pdf=N dossier-pdf=R foundry=N web-display=R web-transitive=R world-book=N",
   "guardEffectivenessDesc on safetyProfile": "dossier-pdf=R foundry=R web-display=R",
   "plotHooks on safetyProfile": "campaign-pdf=R dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=R",
   "safetyDesc on safetyProfile": "dossier-pdf=R foundry=R web-display=R",
@@ -20906,7 +20906,7 @@
   "tick on triggeredAt": "campaign-pdf=R dossier-pdf=R foundry=R json-export=N news=N web-display=N web-transitive=R world-book=R",
   "chainKey on unexploited": "dossier-pdf=N foundry=N web-display=N",
   "dependsOn on unexploited": "web-display=N web-transitive=R",
-  "exportValue on unexploited": "dossier-pdf=N foundry=N web-display=N web-transitive=R",
+  "exportValue on unexploited": "dossier-pdf=N web-display=N web-transitive=R",
   "finalProducts on unexploited": "dossier-pdf=N foundry=N web-display=N web-transitive=R",
   "intermediateGoods on unexploited": "dossier-pdf=N foundry=N web-display=N web-transitive=R",
   "processingInstitutions on unexploited": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=R world-book=N",

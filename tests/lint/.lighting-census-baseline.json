@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "8396beb02dda84429e2ecb12ec8589accc6f6009",
-  "measuredBy": "122-T-5",
+  "measuredAtSha": "c5bf2d887d4ccb292ddfccd13ded00583b536cc1",
+  "measuredBy": "RENAME-BUILD 124-join",
   "date": "2026-11-28",
-  "note": "RULING 122-T-5: three new cases in traditionDescriptionSharedPage (the farmland plant)",
-  "files": 3827,
-  "parked": 509,
-  "credited": 3318,
-  "titles": 32149,
+  "note": "point 124's five new test files (renameKeepsThePage, townRenameCascade, townRename, foundingTraditionsKeepTheId, townRenameKeepsEditsAndShields) joined to the line",
+  "files": 3834,
+  "parked": 511,
+  "credited": 3323,
+  "titles": 32123,
   "suiteTitles": 8942
 }

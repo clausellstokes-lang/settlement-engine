@@ -5,7 +5,7 @@
  * `summary` (`stress`, one entry or a list, and its `stressors` mirror). Measured on 1,800 births of every size, those are the
  * only stored homes of the name a page prints. The rename wrote `name` alone, so every page went on printing the old
  * name there. The rename now rewrites them, as `factionRename.js :: applyFactionRenameToSettlement` rewrites a power's
- * stored prose: by WHOLE-WORD substitution through the one helper `lib/narrativeMutations.js :: substituteWholeWord`
+ * stored prose: by WHOLE-WORD substitution through the one helper `lib/wholeWord.js :: substituteWholeWord` (re-exported by `lib/narrativeMutations.js`)
  * (Unicode-aware, so "Ögedeidavan" and "Ásaker" match; a possessive "Linyuan's" is rewritten; "Fordham" is never "Ford").
  *
  * THE RULES (the hazards, each a test in tests/domain/townRename.test.js):
@@ -22,8 +22,9 @@
  * A rename back restores the record byte for byte where the new name was in none of the homes before.
  * Pure: the record handed in is never mutated.
  */
-import { substituteWholeWord } from '../lib/narrativeMutations.js';
+import { substituteWholeWord } from '../lib/wholeWord.js'; // K2-6: the leaf, never `narrativeMutations.js` (a lazy chunk)
 import { isEdited, rekeyUserEditOriginal } from './userEdits.js';
+import { deepClone } from './clone.js';
 
 /** The stored sentence homes of a town's own name, each a top-level key whose value is a sentence. */
 export const TOWN_NAME_SENTENCE_KEYS = Object.freeze(['arrivalScene', 'pressureSentence']);
@@ -111,7 +112,7 @@ export function renameTownInRecord(settlement, oldName, newName) {
     if (isEdited(out, k)) {
       // EDITED (K2-3 (A)): the DM's words stay; the engine's original follows through the ledger's own writer, on a copy of
       // the record (the one handed in is never mutated; an edited home is rare, so the copy is taken only then)
-      if (!copied) { out = JSON.parse(JSON.stringify(out)); copied = true; } // JSON, not structuredClone: the store hands in an immer draft, which structuredClone refuses (the record is JSON-safe: it is saved as JSON)
+      if (!copied) { out = deepClone(out); copied = true; } // the sanctioned seam (K2-4): the store hands in an immer draft, which structuredClone refuses, so `deepClone` takes its JSON path there
       rekeyUserEditOriginal(out, k, said);
       continue;
     }
