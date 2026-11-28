@@ -380,3 +380,78 @@
 ## the double members stay silent (accepted as built); D-2 MY NARROWER RULE TAKEN: an occupier's member voices only a house
 ## card of a house they belong to and their own person card; never a power's card, the crisis, a rite, a tension, or another
 ## house's card ("your seven print again"). To read on the V-4 tip.
+
+## (1) C, BASE 003fd3b07 AGAINST d54b266ab, all 900 (tools/an-diff.mjs; 18:52 UTC; CONFIRMED)
+- The born record (sha256) differs in 0 towns; the stamped record 0; the served share projection (pub) 0; the DM share's 0;
+  a record written into by a render or the plan 0.
+- Every line of every panel snapshot, tab for tab, with the card-voice elements removed: OWNER pages 0 towns differ, PLAYER
+  SHARE 0, DM SHARE 0. Not vacuous: the first 60 towns of a part print 23,155 owner lines, 20,690 player-share and 21,846
+  DM-share lines on each side, over 23 owner tabs; voice elements base 0, tip 71.
+- So for C: records 0, every line outside the slots 0, share quotes 0, base-stamped share = tip-stamped (the stamp is equal).
+
+## V-4 AT 67d59853d (through C-2 and D-2), replanned over all 1,800 saved records (18:54 to 18:59 UTC; CONFIRMED; sent 18:59)
+- CURED (C | V): admission refused 0 | 0; speaker rule 0 | 0 (with (B)'s 'depends', read independently: DEPENDS_V4);
+  infiltrated quotes all `crisis.infiltrated` 11 | 13; (E) a fracture saying nobody rules 0 | 0, a void's by a seat member
+  0 | 0; (K) food claims under hunger 0 | 0 (dp-town-89, dp-thorp-70, dp-hamlet-107, dp-village-117 cured); C-2 a crisis
+  signed by its own instigator 0 | 0; D-2 quotes by an occupier's member 5 | 5, all on their own house or person card, the
+  occupier's power card spoken 0; (A) every quoted person marked dead: 0 still signed (C); "the the" 0 | 0; ruling 3 holds
+  (0 of 493 | 449); the PDF's normalised plan == the screen's 900 of 900; every V-4 card-word id is in the catalogue.
+- (I) holds as ruled: the watch lines still on hired houses are the unrestricted .2 C, .3 T, .4, .5 (true of any armed
+  house); learning houses take only office.faith.3. Hall lines on the elders, headman, reeve, crier: the unrestricted ones
+  (waiting, quarrels), as the chair named. V-3 (B)'s any-house re-wordings read true on watch/temple/hall houses but for
+  "Staying open through all this gets a place talked about." on a watch (C 3).
+- QUOTES: C 4,761 (was 4,788), V 4,558 (4,580). V-4 moves 379 of 900 C towns (526 cards) against d54b266ab.
+- FOR THE CHAIR (sent): (B)'s measure misses: seat-secure.5 is 88 of 103 (85%) | 63 of 79 (80%); in 81 | 61 of those cards no
+  governed person stands (everyone named is of the seat's power). "We know a lot of the families here by name." 30 towns (C).
+  (I) raises sameness: V's top sentence 26 -> 34 towns (2.9% -> 3.8%, "Not every weapon on the rack would last a real
+  fight."); the person kind's top share 3.3 -> 5.0% (C), 3.7 -> 5.2% (V). C's top stays 31 (3.4%).
+  D-2: 6 of my 7 print again; dp-village-86's waystation keeper (own person card) is 'no-line': `speakerAdmits` gives an
+  occupier's member only 'own-person' on a person card, and the house's lines carry 'keeper'/'works-there'.
+- V-2 as narrowed by C-2: crisis cards whose cause set takes a losing power's people: 4 | 3 (the instigators themselves, or
+  double members), and the occupier rule's 12 | 6.
+- (12) RULING 7 ON V-4: the ruling power RENAMED (roster, structure, memberships): 639 of 900 C towns move; in 263 (355 cards)
+  a card OTHER than the renamed power's own moves (dp-thorp-8: the external-threat tension's quote goes; dp-thorp-20 the
+  feast; dp-thorp-40 a person card). The leaf's head says "a power's rename re-deals that one card".
+- THE LIAR ON V-4 prints in every town whose liar has a speaking house card: C 314 of 314, V 243 of 243 (unsaid; ruling 11
+  says "at most one a town").
+- no-line on V-4 C: 43 cards won a speaker and found no line (d54b266ab 13): crisis.seat 25 (the fractured crisis has no
+  welcoming version, as (E) named for the writers), crisis.rising 4, the inn pools 14. The speaker is spent either way.
+- V-4 (G) by reading: the importer guard now resolves every relative import and reds an unnamed file under src/data/voices/,
+  a non-plan importer of the root, and the plan importing an unnamed file; the walker's exemption reads the named list
+  (`inVoices = VOICES_FILES.includes`). vite.config.js has no alias, so relative imports are the only door. Plants pending.
+- V-4 (J) reads the words "no one body" of one row's sentence, but the builder's test asserts a town still holds such a
+  power, so a re-wording reds it: guarded.
+- The in-app player view (d54b266ab; the owner's record, playerView on, not read-only), 30 towns of C whose owner plan holds
+  149 quotes: 0 voice elements, 0 DM notes (tools/pview.jsx). CONFIRMED.
+## 19:01 UTC: the chair ruled at ec545a2f7: B-2 six member lines for seat-secure from writer A; I-2 five hired-force lines
+## from writer B with a card word `hired force` (the person kind's rise named, measured again after the import); D-2b an
+## occupier's own person card takes his own house's lines (dp-village-86 red first). The voices TIP comes with D-2b; the
+## lines' import a small delta after it.
+
+## V-4 (67d59853d) RENDERED: a sample of C, every 5th row (180 towns), on the V-4 tree (tools/run.sh; an-tip; an-diff-seed.mjs)
+- Against C's base pages, seed by seed: record 0, stamp 0, share projections 0; lines outside the slots that differ: owner 0,
+  player share 0, DM share 0 towns. DOM == plan 912 of 912 (none missing, none extra); printed map == plan less the liar 180
+  of 180; shares 0 voice elements, 0 quote text; speakers clean; tab cap held; the floor 11 towns, each its only quote.
+- The rendered plan == the replanned plan (tools/replan.mjs) in 180 of 180: the replan method is exact.
+## V-4 (G) BY PLANTS on a scratch worktree of 67d59853d (tools/g-plants.py; each plant alone, restored by git; CONFIRMED)
+- A surveyor line ("Plenty of grain is laid by here for every winter.") in a NEW file under src/data/voices/, imported and
+  printed by TraditionsTab: the walker RED, the importer guard RED, the slot test RED (at d54b266ab all three were green).
+- The same file outside the voices (src/data/townNotes.js): the walker RED; the other two green (rightly).
+- A said version printed as the surveyor's by TraditionsTab: the importer guard RED; the slot test RED for an unslotted
+  version of four words or more, green for a slotted one (the slot test skips versions with a slot unless the plan filled
+  them: the importer guard alone covers that case); the walker green (rightly: the line sits in its named file).
+
+## THE FINAL CODE TIP 732fd8451 (D-2b), 19:11 UTC on: replans of C and V, a 60-town rendered sample, the tests, the plants,
+## the mutants, the lint directory (tools/final.sh; jobs 20-27)
+- The builder's voices tests on 67d59853d: 14 files, 143 tests, exit 0 (one worker).
+- C on 732fd8451: quotes 4,762; refused 0, card words 0, speaker rule 0 (with V-4's 'depends'); liar 314; every V-3/V-4 cure
+  target as at 67d59853d; D-2b: dp-village-86's waystation keeper's own card prints again ("Nobody arriving late is ever
+  turned away."): all seven of D-2 print; occupier members sign 6 quotes, all on their own house or person card.
+- THE COLD READ OF WHAT V-4 CHANGED (tools/moved-sheet.mjs: 474 of C's quotes changed against d54b266ab; every 6th read, 79):
+  no quote false of its town. The doubled article gone ("The siege could keep things shut for a long while yet."); the
+  occupation's crisis now in a local's mouth (dp-thorp-87 the head shepherd: "Nothing left to give."); the infiltrated card
+  notices without knowing ("Talk seems to travel faster than it used to."). MILD: "Staying open through all this gets a place
+  talked about." on parish churches and an elder grove (C 3 on watches, more on temples); a black-market lie on a house that
+  sells nothing (dp-city-100, the Mercenary quarter: "Everything here is sold in the open, where people can see.": 1 C, and
+  V's large prison "Cheap goods here are just cheap, nothing more."): marked lies, (H) moving them off the office lines.
+- THE SECURE SEAT on the final tip still prints `seat-secure.5` in 85% | 80% (B-2's six lines are the import after the TIP).
