@@ -39,6 +39,8 @@ import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { factsAnswered } from '../../src/domain/facts/factsAnswered.js';
 import { withPresumptionLedger } from '../../src/domain/facts/presumptionLedger.js'; // SURVEY S-B2: the slots' vids, read from the ledger
 import { defenseDeskRead } from '../../src/components/new/defenseDeskRead.js';
+import { DOSSIER_STATE_PROSE_DEFENSE as DOSSIER_STATE_PROSE_DEFENSE_SB4 } from '../../src/data/dossierStateProse/defense.generated.js'; // SURVEY S-B-4
+import { declarationAdmits } from '../../src/domain/facts/factVocabulary.js'; // SURVEY S-B-4
 
 /** C's birth (`birthConfig({ settType })`, the close's make-plan.mjs) @param {string} seed */
 const c = (seed) => generateSettlementPipeline(birthConfig({ settType: seed.split('-')[1] }), null, { seed, customContent: {} });
@@ -449,3 +451,37 @@ describe('RULING 122-B-4: the shared page does not learn the hook', () => {
     }, 120000);
   }
 });
+
+// SURVEY S-B-4 (the survey's reader, CONFIRMED by mutants; RULING S-B-4 of 2026-11-28): S-B2's five DEBT lines NEED `place debt`,
+// and a case per line holds it: each PRINTS on a born town that owes (its slot draws it, read off the presumption ledger), and is
+// REFUSED BY `place debt` on a born town of the same pool that owes nothing. With the mark taken off (the reader's mutant), the
+// refusal names no `place debt` and the case reds. The towns are the merged tree's (points 122 and 123, RULING 122-B-5).
+describe('SURVEY S-B-4: each of S-B2\'s five debt lines prints where the place owes, and is refused by `place debt` where it does not', () => {
+  const POOLS = { 'DS-DEF-2': /** @type {any} */ (DOSSIER_STATE_PROSE_DEFENSE_SB4)['DS-DEF-2'], 'DS-ECO-1': /** @type {any} */ (DOSSIER_STATE_PROSE_ECONOMY_SB)['DS-ECO-1'], 'DS-ECO-8': /** @type {any} */ (DOSSIER_STATE_PROSE_ECONOMY_SB)['DS-ECO-8'] };
+  /** @param {any} s @param {RegExp} re @returns {string} the slot's `<pool key>#<vid>` (the ledger's K draw), or EMPTY */
+  const drawn = (s, re) => {
+    const { ledger } = withPresumptionLedger(() => { economyDeskRead(s); defenseDeskRead(s); });
+    const n = ledger.find((x) => x.drawKind === 'K' && re.test(x.pool));
+    return n ? `${n.pool.split('::').slice(1).join('::')}#${n.lineId}` : 'EMPTY';
+  };
+  // [block, pool key, vid, the slot's pool, a C town that owes and prints it, a C town of the same pool that owes nothing]
+  const FIVE = /** @type {const} */ ([
+    ['DS-DEF-2', 'Economic Survival: STRONG', 14, /^DS-DEF-2::Economic Survival: /, 'dp-town-83', 'dp-town-2'],
+    ['DS-ECO-8', 'COMFORTABLE', 5, /^DS-ECO-8::(SUBSISTENCE|STRUGGLING|POOR|MODERATE|COMFORTABLE|PROSPEROUS|WEALTHY)$/, 'dp-village-39', 'dp-thorp-2'],
+    ['DS-ECO-1', 'COMBINATION C3: the middle rungs', 4, /^DS-ECO-1::/, 'dp-thorp-106', 'dp-thorp-2'],
+    ['DS-ECO-1', 'COMBINATION C3: the middle rungs', 5, /^DS-ECO-1::/, 'dp-thorp-99', 'dp-thorp-2'],
+    ['DS-ECO-8', 'MODERATE', 5, /^DS-ECO-8::(SUBSISTENCE|STRUGGLING|POOR|MODERATE|COMFORTABLE|PROSPEROUS|WEALTHY)$/, 'dp-thorp-29', 'dp-thorp-19'],
+  ]);
+  for (const [block, key, vid, slot, owes, clean] of FIVE) {
+    test(`${block}::${key}#${vid}: printed on C ${owes} (owes), refused by \`place debt\` on C ${clean} (owes nothing)`, () => {
+      const line = POOLS[block].pools[key].find((/** @type {any} */ v) => v.vid === vid);
+      const decl = variantFactDeclaration(line);
+      const a = c(owes); const b = c(clean);
+      expect([owesDebtShown(a), drawn(a, slot)]).toEqual([true, `${key}#${vid}`]);
+      const onA = declarationAdmits(decl, factsAnswered(a, {}).facts);
+      const onB = declarationAdmits(decl, factsAnswered(b, {}).facts);
+      expect([owesDebtShown(b), drawn(b, slot).split('#')[0], onA.admitted, onB.refused.includes('place debt')]).toEqual([false, key, true, true]);
+    }, 240000);
+  }
+});
+
