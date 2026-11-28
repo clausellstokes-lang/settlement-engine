@@ -209,7 +209,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.inst.care-ordinary.5', speaker: ['keeper', 'works-there'],
       versions: {
-        welcoming: { text: 'People bring eggs or bread to say thanks.' },
+        welcoming: { text: 'People bring eggs or bread to say thanks.', excludes: ['crisis: hunger', 'crisis: under_siege'] },
         transactional: { text: 'Gifts of food don\'t pay for medicine.', card: ['medicine'] },
         cautious: { text: 'Who knows how many get better at home.' },
         dismissive: { text: 'No thanks, mostly.' },
@@ -265,7 +265,7 @@ export const SAID_LINES = deepFreeze({
         welcoming: { text: 'When the sacks are full, everyone\'s in a better mood.' },
         transactional: { text: 'Bread stays at the usual price while the stores hold.', card: ['flour or bread'] },
         cautious: { text: 'People glance in at the door to see how much is left.' },
-        dismissive: { text: 'Sacks, sacks, sacks.' },
+        dismissive: { text: 'Sacks, sacks, sacks.', excludes: ['crisis: hunger', 'crisis: under_siege'] },
       } },
     { id: 'SAID.inst.grain-ordinary.3', speaker: ['keeper', 'works-there'],
       versions: {
@@ -568,7 +568,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.inst.show-ordinary.5', speaker: ['keeper', 'works-there'],
       versions: {
-        welcoming: { text: 'The late crowd walks home together, singing.' },
+        welcoming: { text: 'The late crowd walks home together, singing.', excludes: ['crisis: threat', 'crisis: unrest'] },
         transactional: { text: 'Lost sleep means slow work the next day.' },
         cautious: { text: 'Not everyone who leaves here goes straight home.' },
         dismissive: { text: 'Out till all hours.' },
@@ -614,7 +614,7 @@ export const SAID_LINES = deepFreeze({
   'institution.watch-ordinary': [
     { id: 'SAID.inst.watch-ordinary.1', speaker: ['keeper', 'watch-officer'],
       versions: {
-        welcoming: { text: 'Most nights are quiet, thank goodness.', card: ['town watch'] },
+        welcoming: { text: 'Most nights are quiet, thank goodness.', excludes: ['crisis: threat', 'crisis: unrest'], card: ['town watch'] },
         transactional: { text: 'The night rounds wear out boots faster than the pay replaces them.', card: ['town watch'] },
         cautious: { text: 'The watch keeps an eye on the same few houses.', needs: ['watch'], card: ['town watch'] },
         dismissive: { text: 'Same troublemakers, every week.', card: ['town watch'] },
@@ -2047,7 +2047,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.trad.fair.5', speaker: ['anyone'],
       versions: {
-        welcoming: { text: 'The children get the last sweets cheap at the end of the fair.' },
+        welcoming: { text: 'The children get the last sweets cheap at the end of the fair.', excludes: ['crisis: hunger', 'crisis: under_siege'] },
         transactional: { text: 'Purses are empty for weeks after the fair.' },
         cautious: { text: 'Things go missing at the fair, every time.' },
         dismissive: { text: 'Mud and rubbish everywhere after.' },
@@ -2080,7 +2080,7 @@ export const SAID_LINES = deepFreeze({
         welcoming: { text: 'Even the poorest family brings something to the feast.' },
         transactional: { text: 'The feast costs some families more than they can afford.' },
         cautious: { text: 'Some families bring less than they used to, and hope nobody notices.' },
-        dismissive: { text: 'Everyone eats too much.' },
+        dismissive: { text: 'Everyone eats too much.', excludes: ['crisis: hunger', 'crisis: under_siege'] },
       } },
     { id: 'SAID.trad.feast.2', speaker: ['anyone'],
       versions: {
@@ -2099,8 +2099,8 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.trad.feast.4', speaker: ['anyone'],
       versions: {
         welcoming: { text: 'The children run wild at the feast, and nobody minds.' },
-        transactional: { text: 'Food left over from the feast feeds families for days.' },
-        cautious: { text: 'Some children eat too much and are sick by morning.' },
+        transactional: { text: 'Food left over from the feast feeds families for days.', needs: ['food: ≥ secure'], excludes: ['crisis: hunger', 'crisis: under_siege'] },
+        cautious: { text: 'Some children eat too much and are sick by morning.', excludes: ['crisis: hunger', 'crisis: under_siege'] },
         dismissive: { text: 'Noise till dawn.' },
       } },
     { id: 'SAID.trad.feast.5', speaker: ['anyone'],

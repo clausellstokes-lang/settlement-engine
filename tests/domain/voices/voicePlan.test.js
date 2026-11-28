@@ -601,3 +601,35 @@ describe('the chair\'s ruling V-4 (I): a house\'s line that names its work decla
     });
   }
 });
+
+describe('the chair\'s ruling V-4 (K): a line that claims plenty, ease, threat or work declares it', () => {
+  // the V corpus's one birth config (the survey's plan-V.json: every row alike but its settlement type)
+  const V_CONFIG = { population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null,
+    settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50,
+    priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [],
+    nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [],
+    customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true };
+  const FOOD = ['SAID.trad.feast.4 transactional', 'SAID.trad.feast.1 dismissive', 'SAID.trad.feast.4 cautious', 'SAID.inst.grain-ordinary.2 dismissive',
+    'SAID.inst.care-ordinary.5 welcoming', 'SAID.trad.fair.5 welcoming'];
+  const EASE = ['SAID.inst.watch-ordinary.1 welcoming', 'SAID.inst.show-ordinary.5 welcoming'];
+  const version = (/** @type {string} */ k) => { const [id, tp] = k.split(' '); return Object.values(SAID_LINES).flat().find((l) => l.id === id).versions[tp]; };
+  it('the data: food to spare excludes hunger and the siege (feast.4 T needs food ≥ secure); a quiet night excludes threat and unrest', () => {
+    for (const k of FOOD) expect(version(k).excludes, k).toEqual(expect.arrayContaining(['crisis: hunger', 'crisis: under_siege']));
+    expect(version('SAID.trad.feast.4 transactional').needs).toContain('food: ≥ secure');
+    for (const k of EASE) expect(version(k).excludes, k).toEqual(expect.arrayContaining(['crisis: threat', 'crisis: unrest']));
+  });
+  for (const [seed, settType, v] of /** @type {const} */ ([['dp-town-89', 'town', false], ['dp-thorp-70', 'thorp', true], ['dp-hamlet-107', 'hamlet', true], ['dp-village-117', 'village', true]])) {
+    it(`${seed} (${v ? 'V' : 'C'}): under famine or siege no version claiming food to spare prints`, async () => {
+      const pipe = await import('../../../src/generators/generateSettlementPipeline.js');
+      const dens = await import('../../../src/domain/density/densityCreateBoundary.js');
+      await dens.loadGenerationLawPayloads(); // a fresh module after an earlier describe's resetModules
+      const s = v ? pipe.generateSettlementPipeline(dens.birthConfig({ ...V_CONFIG, settType }), null, { seed, customContent: {} }) : generateBorn(seed, settType);
+      const kinds = new Set([s.stress].flat().map((x) => (x && typeof x === 'object' ? String(x.type || '') : String(x || ''))));
+      expect(['famine', 'under_siege'].some((k) => kinds.has(k)), `${seed} is hungry`).toBe(true);
+      const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+      const texts = new Map(FOOD.map((k) => [version(k).text, k]));
+      const bad = [...plan.quotes.values()].filter((q) => [...texts.keys()].some((t) => filled(t, plan.cards.find((c) => c.id === q.id)?.fill || {}) === q.text)).map((q) => `${q.id}: ${q.text}`);
+      expect(bad, seed).toEqual([]);
+    }, 120_000);
+  }
+});

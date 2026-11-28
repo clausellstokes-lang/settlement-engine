@@ -219,7 +219,7 @@ export const CLASS_ANSWERS = Object.freeze(/** @type {Record<string, { needs?: s
   // V-4 (I), ruled 17:59 UTC: a watch version of rounds, night duty, the alarm, the lost child walked home, "the watch keeps an
   // eye on…" prints only on the town's own watch and guard (`town watch`); a hall version of papers, records, lists and late
   // lamps only on a house that keeps records (`keeps records`; hall .5 W keeps its `clerks`)
-  'SAID.inst.watch-ordinary.1 welcoming': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.1 transactional': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.1 cautious': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.1 dismissive': { card: ['town watch'] },
+  'SAID.inst.watch-ordinary.1 welcoming': { card: ['town watch'], excludes: ['crisis: threat', 'crisis: unrest'] }, 'SAID.inst.watch-ordinary.1 transactional': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.1 cautious': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.1 dismissive': { card: ['town watch'] },
   'SAID.inst.watch-ordinary.2 welcoming': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.2 transactional': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.2 dismissive': { card: ['town watch'] },
   'SAID.inst.watch-ordinary.3 welcoming': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.3 cautious': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.3 dismissive': { card: ['town watch'] },
   'SAID.inst.watch-ordinary.6 welcoming': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.6 transactional': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.6 cautious': { card: ['town watch'] }, 'SAID.inst.watch-ordinary.6 dismissive': { card: ['town watch'] },
@@ -230,6 +230,17 @@ export const CLASS_ANSWERS = Object.freeze(/** @type {Record<string, { needs?: s
   'SAID.inst.hall-ordinary.5 transactional': { card: ['keeps records'] }, 'SAID.inst.hall-ordinary.5 cautious': { card: ['keeps records'] }, 'SAID.inst.hall-ordinary.5 dismissive': { card: ['keeps records'] },
   'SAID.inst.hall-ordinary.6 welcoming': { card: ['keeps records'] }, 'SAID.inst.hall-ordinary.6 transactional': { card: ['keeps records'] }, 'SAID.inst.hall-ordinary.6 cautious': { card: ['keeps records'] }, 'SAID.inst.hall-ordinary.6 dismissive': { card: ['keeps records'] },
   'SAID.inst.hall-ordinary.8 transactional': { card: ['keeps records'] }, 'SAID.inst.hall-ordinary.8 cautious': { card: ['keeps records'] },
+  // V-4 (K), ruled 17:59 UTC: a version that claims FOOD TO SPARE excludes the hunger crisis and the SIEGE by name (the hunger
+  // family holds the siege already; the chair rules it named: "famine and siege refuse it"); the feast's leftovers also need
+  // the food the survey's atom reads secure. A quiet night, a crowd walking home: no threat, no unrest (watch-ordinary.1 W
+  // carries its own above, beside its `town watch`)
+  'SAID.trad.feast.4 transactional': { needs: ['food: ≥ secure'], excludes: ['crisis: hunger', 'crisis: under_siege'] }, // "Food left over from the feast feeds families for days."
+  'SAID.trad.feast.1 dismissive': { excludes: ['crisis: hunger', 'crisis: under_siege'] }, // "Everyone eats too much."
+  'SAID.trad.feast.4 cautious': { excludes: ['crisis: hunger', 'crisis: under_siege'] }, // "Some children eat too much and are sick by morning."
+  'SAID.inst.grain-ordinary.2 dismissive': { excludes: ['crisis: hunger', 'crisis: under_siege'] }, // "Sacks, sacks, sacks."
+  'SAID.inst.care-ordinary.5 welcoming': { excludes: ['crisis: hunger', 'crisis: under_siege'] }, // "People bring eggs or bread to say thanks."
+  'SAID.trad.fair.5 welcoming': { excludes: ['crisis: hunger', 'crisis: under_siege'] }, // "The children get the last sweets cheap…"
+  'SAID.inst.show-ordinary.5 welcoming': { excludes: ['crisis: threat', 'crisis: unrest'] }, // "The late crowd walks home together, singing."
   // a lie about outside goods still needs goods to come in (G1-3 (2))
   'LIE.smuggling.4 welcoming': { needs: ['imports'] },
   'LIE.front.trade.2 welcoming': { needs: ['route open'] },
