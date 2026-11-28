@@ -242,8 +242,23 @@ Then the chair runs the landing procedure, §2, with label LAND124 and branch `l
 - **Brief:** `prompts/START-READER-VOICES.txt`.
 - **Branch:** `lane/reader-voices-2026-11-28` at **eed10305b**.
 - **Pause state:** `survey/reader-voices/PAUSE-STATE.md`.
-- **Owed:** its report on 732fd8451, which was due about 20:30. The pause state says done, partial or not written.
-- **Then:** the delta above.
+- **ITS REPORT ON 732fd8451 CAME IN AT 20:32 UTC.** It is `survey/reader-voices/SECOND-READER-VOICES.txt` on its branch at **8f829ba38**, with `reader-notes.md`.
+- **Its verdict: "8 findings; the engine does not stand."** Behaviour stands; the gates fail. Every finding was executed.
+- **THE NEW CHAIR RULES THESE FIRST, before the seat's "IMPORT?". The eleventh chair did NOT rule them.**
+- **Findings 1 to 8:**
+  1. **`tests/lint`:** 17 files pass on the base and fail on the tip, all the voices'. These are V-7's seventeen.
+  2. **The ruin filter is STILL UNSAFE.** `cardsOf.js` reads raw `.institutions`. With every quoted house marked ruined, 1,005 of 1,045 stay quoted, so a flattened house would speak as if open. This is V-7's `ruinFilterRoster` code cure. The draw keys are safe.
+  3. **Unheld rules (surviving mutants):** fourteen, as V-5 counts them. The reader read 732fd8451, before V-6; the seat says `floor-no-giveback` is equivalent since V-6 (§3.3 above). The reader also names four equivalents: session-dm-on, D-own-card-speaks, C-losers-kept and occupier-rule-off.
+  4. **Thin pools:** `seat-secure.5` prints in 88 of 103 C towns and 63 of 79 V towns (ruled at most a quarter). The hired houses share three watch lines. B-2 and I-2 were pending on 732fd8451; A3 and B3 are now imported (a7e761584), and the owed measure re-reads this.
+  5. **Ruling 7:** renaming the ruling power re-deals other cards in 263 of 900 C towns. This bears on point 124 ("a rename keeps the page") and the voices' join, where `pickKeyOf` changes.
+  6. **The liar always prints** (314 of 314, 243 of 243). Ruling 11 says "at most one". Rule which is meant.
+  7. **Ruling 9 as worded:** 65 C quotes are given to outsiders while a first-tier person stood unspent (dp-city-32). Also, 42 | 34 cards spend a speaker and print nothing; V-6 brings that to 0.
+  8. **The build shape:** the lines ride `data-lazy` (+130,117 B raw, +29,512 gzip), which about 150 lazy chunks import (LandingBelowFold, SignInPage). That is not "ONE dynamic import". It is also the owner's size signing.
+- **Its judgement of the chair's rulings (12):**
+  - (D) to D-2 / D-2b, and V-2 to C-2: both were too wide. Both are already corrected.
+  - **V-6 is right in aim but too wide.** One added `crisis.seat` line moves 31 speakers in 24 towns, against E28's stability. Its narrower form: return a no-line card's mouth. **Rule whether V-6 (13f7757cc) is narrowed.**
+- **What it did NOT check:** three PDF variants; a real browser; played worlds; a session with stored custom traditions.
+- **Then:** the delta above, read against these findings.
 
 **THEN:**
 
@@ -354,4 +369,4 @@ These rows are filled in as each seat confirms. "AT 20:27" is the branch tip on 
 | SURVEY-FINAL | session_01FE9mEwXWuVSLqCkiwCFHPU | `lane/survey-final-wip-2026-11-28` | 5b2cb3e9c | pending |
 | READER SURVEY-1B | session_01FE9mEv9fVLCMjBpwSkgqKt | `lane/reader-survey-1b-2026-11-28` | c441ef320 | **08bc6f312** (20:28): S-D delta stopped mid-read; pause state `survey/reader1/PAUSE-STATE.md`; pushed with the hook |
 | VOICES-ENGINE | session_01FE9mEupU53vbaDrXb8eaSE | `lane/survey-voices-wip-2026-11-28` | 2cd405c57 | **0c07ec484** (20:28): tree clean at 2cd405c57; the C/V measure stopped 20:25, its command recorded; pause state `survey/voices-engine/PAUSE-STATE.md` |
-| READER VOICES | session_01FE9mEuANd8e2YPLrTnVjn3 | `lane/reader-voices-2026-11-28` | eed10305b | pending |
+| READER VOICES | session_01FE9mEuANd8e2YPLrTnVjn3 | `lane/reader-voices-2026-11-28` | eed10305b | report **8f829ba38** (20:32): "8 findings; the engine does not stand" (§3.3); its "PAUSED" line pending |
