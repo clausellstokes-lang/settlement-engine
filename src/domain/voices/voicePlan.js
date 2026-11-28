@@ -241,15 +241,15 @@ const liarCardOf = (l, temper) => {
 /**
  * The liar: the one lawful person with a criminal tie, by rank on the town's key; their line by the tie's way and their
  * house's family, and by the criminal house's kind, by rank. Null where the town holds none, or no line fits.
- * @param {Record<string, any>} settlement @param {Record<string, any>[]} npcs @param {string} key
+ * @param {Record<string, any>} settlement @param {Record<string, any>[]} npcs @param {string} identity the town's key (`pickKeyOf`)
  * @param {Map<string, Record<string, any>>} instByName
  * @returns {{ npc: Record<string, any>, house: string, line: Record<string, any>, text: string } | null}
  */
-export function liarOf(settlement, npcs, key, instByName) {
+export function liarOf(settlement, npcs, identity, instByName) {
   // V-7 (10): the holder's house stands (the ruin filter: `instByName` holds the live houses alone); a ruined house tells no lie
   const holders = npcs.filter((n) => isLawfulSpeaker(n) && allegianceOf(n) && cardHouseOf(n) && instByName.has(/** @type {string} */ (cardHouseOf(n))));
   if (!holders.length) return null;
-  const npc = rankRendezvous(holders, `${key}::voices.liar`, (n) => str(n.id))[0];
+  const npc = rankRendezvous(holders, `${identity}::voices.liar`, (n) => str(n.id))[0];
   const tie = /** @type {{ via: string, house: string }} */ (allegianceOf(npc));
   const house = /** @type {string} */ (cardHouseOf(npc));
   const family = houseFamilyOf(instByName.get(house) || null) || '';
@@ -273,7 +273,7 @@ export function liarOf(settlement, npcs, key, instByName) {
     const domain = lines.map((l) => ({ id: str(l.id), text: str(l.versions[temper].text), line: l,
       needs: [...(l.needs || []), ...(l.versions[temper].needs || [])], excludes: [...(l.excludes || []), ...(l.versions[temper].excludes || [])],
       crisis: [...(l.crisis || []), ...(l.versions[temper].crisis || [])] }));
-    const drawn = drawDeclared(domain, { rankKey: `${key}::voices.liar.line`, facts: () => factsOf(settlement), poolId: 'voices.liar', surface: 'voices' });
+    const drawn = drawDeclared(domain, { rankKey: `${identity}::voices.liar.line`, key: `${identity}::voices.liar.line`, facts: () => factsOf(settlement), poolId: 'voices.liar', surface: 'voices' });
     if (drawn.line) return { npc, house, line: drawn.line.line, text: drawn.line.text };
   }
   return null;
@@ -284,7 +284,8 @@ export function liarOf(settlement, npcs, key, instByName) {
  */
 function composePlan(s, options) {
   const T = VOICES_TUNING;
-  const key = pickKeyOf(s);
+  // the town's identity (ruling 1: `display/pickKey.js :: pickKeyOf`): every draw of the plan keys on it
+  const identity = pickKeyOf(s);
   const cards = cardsOf(s, { customTraditions: options.customTraditions });
   const ctx = /** @type {any} */ (cards).context;
   const npcs = /** @type {Record<string, any>[]} */ ((Array.isArray(s.npcs) ? s.npcs : []).filter((n) => n && typeof n === 'object'));
@@ -298,11 +299,11 @@ function composePlan(s, options) {
   /** @type {string[]} */ const order = [];
   const facts = () => factsOf(s);
   const ck = (/** @type {VoiceCard} */ c) => `${c.kind}:${c.id}`;
-  const u = new Map(cards.map((c) => [ck(c), drawOf(key, `voices.speaks::${c.kind}:${c.id}`)]));
+  const u = new Map(cards.map((c) => [ck(c), drawOf(identity, `voices.speaks::${c.kind}:${c.id}`)]));
 
   // THE LIAR, chosen first so no ordinary card spends the liar's mouth; the holder's own house speaks for the lie
   // V-4 (D): the occupier's people tell no lie for the town either
-  const liar = liarOf(s, npcs.filter((n) => !ctx.occupierPeople.has(str(n.id))), key, ctx.instByName);
+  const liar = liarOf(s, npcs.filter((n) => !ctx.occupierPeople.has(str(n.id))), identity, ctx.instByName);
   const liarCard = liar ? cards.find((c) => c.kind === 'institution' && c.house === liar.house && !c.silent) || null : null;
   const liarId = liar && liarCard ? str(liar.npc.id) : '';
   if (liarId) spoken.set(liarId, T.personCap);
@@ -312,7 +313,7 @@ function composePlan(s, options) {
     /** @type {Array<{ npc: Record<string, any>, tier: number, rank: number }>} */ const pool = [];
     const seen = new Set();
     card.tiers.forEach((people, t) => {
-      const ranked = rankRendezvous(people.filter((n) => isLawfulSpeaker(n)), `${key}::voices.who::${card.kind}:${card.id}`, (n) => str(n.id));
+      const ranked = rankRendezvous(people.filter((n) => isLawfulSpeaker(n)), `${identity}::voices.who::${card.kind}:${card.id}`, (n) => str(n.id));
       ranked.forEach((n, r) => {
         const id = str(n.id);
         if (seen.has(id) || card.exclude.has(id) || (spoken.get(id) || 0) >= T.personCap) return;
@@ -364,7 +365,7 @@ function composePlan(s, options) {
   const chooseLine = (card, npc, tier0) => {
     const domain = domainOf(card, npc, tier0);
     if (!domain.length) return null;
-    const drawn = drawDeclared(domain, { rankKey: `${key}::voices.line::${card.kind}:${card.id}`, taken, facts, poolId: 'voices.said', surface: 'voices' });
+    const drawn = drawDeclared(domain, { rankKey: `${identity}::voices.line::${card.kind}:${card.id}`, key: `${identity}::voices.line::${card.kind}:${card.id}`, taken, facts, poolId: 'voices.said', surface: 'voices' });
     if (!drawn.line) return null;
     return { kind: card.kind, id: card.id, tab: card.tab, lineId: drawn.line.id, text: /** @type {string} */ (drawn.text), speaker: speakerOf(npc), liar: null };
   };
