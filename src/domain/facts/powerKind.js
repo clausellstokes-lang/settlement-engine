@@ -27,7 +27,9 @@
  *
  * THE NAMED LIMIT (A4). A classifier added later has no stored verdict on a town renamed before it landed: it re-classes
  * there by the new name. Towns renamed before K3 landed keep their already-moved kind. `face` holds positions in the
- * frozen faces table (`data/stressPowerFaces.js`): a re-ordering of that table re-points a stored face.
+ * frozen faces table (`data/stressPowerFaces.js`): a re-ordering of that table re-points a stored face. So the table is
+ * APPEND-ONLY, pinned by `tests/data/stressPowerFacesAppendOnly.test.js` (each row's position and a digest of its names;
+ * the chair's ruling K3-2, judgement (2)).
  *
  * THE LEAF. It imports only the pure ruler-kind table (`facts/rulerKindLabel.js`) and the eager name catalogue
  * (`data/powerData.js`, already in first paint through `arcaneIdentity.js`), so every reader (eager or lazy) reads it with no
