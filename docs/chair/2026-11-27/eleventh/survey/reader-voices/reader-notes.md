@@ -337,3 +337,46 @@
 - THE {seat} SLOT (A-keys' addendum: "the seat's power, as an object only"): 5 versions print a power's name, 41 quotes on C,
   52 on V ("People grumble, but nobody would swap the Elder Council for anyone else."). LINES-2's brief (the owner's rules
   read back) says a line names no power by name; the old slot predates it. For the chair, not a fault of the build.
+
+## 18:08 UTC: stop-class note sent: (K) reaches further than its one version (tools/q-hunger.mjs; CONFIRMED on d54b266ab)
+- Every quote naming food, eating or drink in a town where `crisis: hunger` holds: C 34 towns, 13 quotes; V 49 towns, 19.
+  FALSE OF THE TOWN: `SAID.trad.feast.4` cautious "Some children eat too much and are sick by morning." at dp-thorp-70 (V,
+  FAMINE); feast.4 transactional "Food left over from the feast feeds families for days." under FAMINE at dp-hamlet-107 (V,
+  famine+wartime) and dp-village-117 (V), besides dp-town-89 (C, siege). The other 30 read true (the hunger pool's own lines;
+  "Neighbours lend each other pans and dishes for the feast."; "Anyone is welcome at our table, as long as they behave.").
+## THE CURES' TARGETS ON d54b266ab, the baseline for V-4 (tools/q-cures.mjs; out/cures-*-tip.txt)
+- V-3 (A) infiltrated quotes all `crisis.trust`: C 11, V 13. V-4 (E) a fractured crisis saying nobody rules: C 7, V 6; a
+  void's such quote by a member of the seat's power: C 1 (dp-metropolis-128, the Grand Council's exchange master: "Somehow
+  the work still gets done, without anyone in charge."), V 1. (I) watch pool on hired houses: C 131 of 300, V 123 of 362;
+  hall pool on houses with no office: C 26 of 106, V 25 of 102; lodging on the post relay station: 0 (no prints).
+  (J) dp-village-120's Grain Holders: "Their meetings go on late, behind closed doors."; dp-thorp-70's: "Their people always
+  turn out to help when something's needed." (K) plenty under hunger: C 1, V 3 (above).
+
+## 18:09 UTC: the chair's answer: (K) already ruled at 17:59 (c6c9e6015): feast.4 C and T, feast.1 D, grain-ordinary.2 D,
+## care-ordinary.5 W, fair.5 W exclude hunger AND siege; feast.4 T needs food >= secure; my three towns red-first cases.
+## V-4 PARTIAL (ed5a32253: A 1764a9292, C 3fc238910, D 47bb00e97, J d1fbbb428, F ed5a32253), replanned over all 1,800 saved
+## records (tools/replan.mjs; out/C-v4p, V-v4p; out/cures-*-v4p.txt, dwidth-*, v2d-*). Sent to the chair (the hour was 18:15,
+## not 18:22 as the message said: corrected at once).
+- (C) A REGRESSION: `cardsOf.js :: cause` is now the members of the cause POWERS only, so a cast instigator person whose power
+  is neither the cast's faction row nor a `gains` stake voices their own crisis as a sufferer: C 5, V 9 (V-2 0; d54b266ab
+  22 on C): dp-village-68 the instigator priest "Thieves are taking what they can while nobody's in charge."; dp-village-83
+  (recently_betrayed) the instigator "People are helping the ones who lost the most."; V dp-metropolis-39 the instigator dean
+  "Old friends who stayed loyal are closer than ever."; dp-village-55 "Neighbours on different sides still look out for each
+  other."
+- V-2 NARROWED: cards whose cause set takes a LOSING power's people: C 32/103 -> 25/53, V 20/44: every one left a double member
+  (cause power and losing power), e.g. dp-city-69 four of the Noble Governorship also of the Merchant Guilds. A reading.
+- (D) AS BUILT: of the cards V-2 gave to an occupier's member (C 15, V 7): the occupier's own card silent 11; re-signed by a
+  local 2 (C); a liar card not drawn 1 (dp-city-23); fallen SILENT for want of any other mouth 8: the occupation-held town/city
+  watch x4, the waystation keeper's own card, the occupying governor's own person card x2, a local rite (dp-thorp-1). 0 still
+  signed by an occupier. JUDGEMENT: right on the occupier's card and the rites; wider than its reason in 7 of 22, none false.
+- (J) as built reads the WORDS "no one body" of one row's leaderless sentence (`stressPowerRowOf(s, r.faction)?.leaderless`,
+  `data/stressPowerFaces.js`: only the hoarders' row says it; the others say "no one captain / leader / head / priest"): a
+  re-wording of that one sentence would silently undo (J). Fragile, not wrong today.
+- (F): the PDF callers SettlementDetail, ExportDraftButton, SettlementCard pass the store's custom traditions;
+  SingleDossierSuccessPage (the anonymous success page) passes none (no account, so no custom content: by reading).
+- Partial measures (C | V): infiltrated quotes all `crisis.infiltrated` (11 | 13); E fractured "nobody rules" 6 | 7 and void
+  by a seat member 4 | 2 (E not yet built); watch on hired 128 | 122 (I not yet built); K 1 | 3 (K not yet built).
+## 18:17 UTC: the chair ruled all three at 4cf88d455: C-2 the instigator PERSONS stay in the cause (my four towns red-first);
+## the double members stay silent (accepted as built); D-2 MY NARROWER RULE TAKEN: an occupier's member voices only a house
+## card of a house they belong to and their own person card; never a power's card, the crisis, a rite, a tension, or another
+## house's card ("your seven print again"). To read on the V-4 tip.
