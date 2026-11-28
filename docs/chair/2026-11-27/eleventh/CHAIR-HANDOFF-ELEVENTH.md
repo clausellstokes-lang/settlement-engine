@@ -1190,3 +1190,8 @@ See section 4, newest last.
 - 17:23 UTC, VOICES-ENGINE: V-2 and V-3 BUILT (7faf4f8d1; red first each): infiltrated's own pool (A's five lines), crisis.trust
   declares recently_betrayed, the bare crisis noun (20 slotted versions), B2's twenty re-wordings, the id guard by its door (+5,
   14 re-worded); 315 said in 54 pools, 53 liar. ACCEPTED as reported; NO "TIP?" until V-4 is built (V-4 (C) narrows V-2's cause).
+- 17:30 UTC, POINT 124's PATH TO THE LINE (rulings K2-4 and K2-5): on `lane/stack-124-cure2-2026-11-28`, cut from 91a2a825f, RENAME-BUILD
+  makes K2-4 (the cascade's copy through `deepClone`: a lint red the cure added), MERGES the line, makes K2-5 (userEdits.js's ledger
+  reads to the line's shrink-only ceiling of 2), re-takes the join's registers by their doors and runs tests/lint whole, then
+  "TIP? 124 (join)". Then the chair sends four shards, READER 124 gives a short last word on the join's delta, and the line moves.
+  K3-2 waits behind the join.
