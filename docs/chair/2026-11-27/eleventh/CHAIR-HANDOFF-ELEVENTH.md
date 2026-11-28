@@ -1195,3 +1195,21 @@ See section 4, newest last.
   reads to the line's shrink-only ceiling of 2), re-takes the join's registers by their doors and runs tests/lint whole, then
   "TIP? 124 (join)". Then the chair sends four shards, READER 124 gives a short last word on the join's delta, and the line moves.
   K3-2 waits behind the join.
+
+## V42 (18:05 UTC on 2026-11-28): THE 18:03 CHECK-IN; V-4's FOUR READINGS RULED; FINAL's MIS-FILED RED CAUGHT; THE OPUS ALLOWANCE AT ITS WARNING
+- **V-4's readings** (17:59, `survey/RULINGS-VOICES-ENGINE.md`): (B) with the secure seat's tiers flipped to [others, members] (after
+  (B) a member could say only .5 of eight lines); (E) as read; (I) with watch .3 W and .3 C added; (K) with the SIEGE excluded as
+  well as hunger. The chair read every line of the four from its own print of `saidLines.js` at 7faf4f8d1. Built so far by
+  VOICES-ENGINE: A, C, D, J, F.
+- **FINAL's sweep** (17:35): `seedLoopTotality` was filed "red on the base"; the chair ran it green on the line (9 of 9) and red on
+  56dafd580 (`institutionDescShown.test.js`, two bare seed loops): FINAL's own red, cure before S-D. The ruin roster's new exemption
+  ruled (name-lookup, 07b024fd8). FINAL now runs each red on the line before filing it.
+- **RENAME-BUILD**: built K3-2 (96741a230 red, 952b66bd9 cure; 22aceaed0 pushed) and proved K4 at scale (the hide lifts on 0 | 0 with
+  the carry, against 900 | 861 without) BEFORE reading K2-4 and K2-5 (its turn ran over an hour); told by a note into the running
+  turn (priority next) to do K2-4, the merge, K2-5 and "TIP? 124 (join)" BEFORE the K3 proof. Its open red `editCorpusRatchet`
+  A3/A4/A7 is on the line's list (rows 24, 25, 72).
+- **READER 124**: its machine rebooted about 18:00 (the batches restarted); mutants so far: all new keys off reds 122 tests in 28 of 47
+  files; K1b off reds every traditions re-key (15 in 6).
+- **THE ACCOUNT**: every seat and the chair read `seven_day` `allowed_warning` on Opus (resets 4 December 09:00 UTC, with Fable's).
+  Eight Opus sessions run at once. IF IT IS HIT, EVERY SEAT STOPS UNTIL THEN, unless the owner allows extra usage (the owner's hand).
+  The chair opens no new seat that is not needed, and keeps this record current so that any later chair resumes from it.
