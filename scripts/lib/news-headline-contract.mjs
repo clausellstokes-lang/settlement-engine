@@ -113,7 +113,10 @@ const LANES = Object.freeze({ mechanicalOutcomes: 8, selectedOutcomes: 24 });
 // 417/2/415/42 → 419/2/417/42: `git log --first-parent 600b7683a..70e557d5b` over the prose-family walker's 23 EXPECTED_UNION paths is
 // EMPTY; the span's declared generation moves re-deal the AO-0 year (one corpus build, not bisected). Two introductions arrive into
 // standing homes (applied|boom, applied|urban_fabric); no home arrives or leaves; the voice debt stays EMPTY. Conservation 419 − 2 = 417.
-const CORPUS = Object.freeze({ pulseRoots: 12, introductions: 419, retirements: 2, finalEntries: 417, homes: 42 });
+// RE-RECORDED 2026-11-28 BY RENAME-BUILD AT POINT 124's JOIN (the chair's ruling K-REG-2, in ruling OC1's form, vetoable by the owner) AT
+// THE JOINED TREE 0b7ddf8c0, IN ONE ACT WITH THE OTHER CONTRACTS OF THIS FAMILY AND THE OSR WALKER'S PRODUCERS ARM. CORPUS 419/2/417/42 ->
+// 424/2/422/42 (the cause recorded once, at the voice contract's copy).
+const CORPUS = Object.freeze({ pulseRoots: 12, introductions: 424, retirements: 2, finalEntries: 422, homes: 42 });
 // ── RE-RECORDED 2026-09-01 BY T8 · SHIFT (ODQ §858 + §860) ─────────────────────────────────────
 // 53/106/14/92/400/544 → 51/102/12/90/393/536. `fields` holds at 2, as it must: the address grammar
 // is still headline-and-summary and nothing was added to it.
@@ -216,7 +219,11 @@ const CORPUS = Object.freeze({ pulseRoots: 12, introductions: 419, retirements: 
 // applied|urban_fabric headline 14/14 → 15/15, summary 14/14 → 15/15. 42/2/84/0/84/660/834 → 42/2/84/0/84/664/838; every row stays
 // indicative; the digest re-derived with the rows in the baseline by this library's own functions (3b1e4ee5 → bac0f58d).
 // RAW_LIVENESS, the 26 rewrite rows and their totals do not move (measured equal; zero gaps, overlaps or indicative matches).
-const ADDRESS_TOTALS = Object.freeze({ homes: 42, fields: 2, identities: 84, prospectiveIdentities: 0, indicativeIdentities: 84, distinctValues: 664, occurrences: 838 });
+// RE-RECORDED 2026-11-28 BY RENAME-BUILD AT POINT 124's JOIN (the chair's ruling K-REG-2, in ruling OC1's form, vetoable by the owner) AT
+// THE JOINED TREE 0b7ddf8c0, IN ONE ACT WITH THE OTHER CONTRACTS OF THIS FAMILY AND THE OSR WALKER'S PRODUCERS ARM. ADDRESS_TOTALS
+// 42/2/84/0/84/664/838 -> 42/2/84/0/84/674/848: no home or address in or out; two rows move a count, applied|tradition headline and
+// summary 18/18 -> 23/23; every row stays indicative; digest bac0f58d -> 5a1e97cf; RAW_LIVENESS unmoved.
+const ADDRESS_TOTALS = Object.freeze({ homes: 42, fields: 2, identities: 84, prospectiveIdentities: 0, indicativeIdentities: 84, distinctValues: 674, occurrences: 848 });
 const RAW_LIVENESS = Object.freeze({
   pulseRecords: 12,
   lanes: Object.freeze([
