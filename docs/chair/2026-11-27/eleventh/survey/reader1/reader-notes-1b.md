@@ -536,3 +536,51 @@ is to be re-taken by its door at the join.
 - DONE in S-D before the pause: FINAL's base render on C (07b024fd8; records equal 56dafd580's births, 900 of 900); the veil check
   of the crime wave (public, X-21b; 122 of 122; ruled S-D-Y1-d); both joins made (84 files, nothing resolved); the explainers and
   the 18 mutants defined; the chair's S-D rulings read. The state, the exact commands and what comes next: `PAUSE-STATE.md`.
+
+# THE SECOND SEAT (the twelfth chair's reader, session start 22:06 UTC on 2026-11-28 by `date -u`; a new account, a new container)
+
+The first seat's container and its scratch are lost; every tool below was written again by me. Every number is from my own
+execution unless a line says whose it is. Hours from `date -u`. The chair is session_01ACmDYYKmPYRrgSezWjBisz.
+
+## 0. Setup (22:06 to 22:17 UTC)
+- Read: `PAUSE-STATE.md` whole, these notes from "THE S-D DELTA READ" on (and the method sections), `SECOND-READER-SURVEY-1.txt`; on the
+  chair's record (`lane/chair-2026-11-08` at 19de1b8f1, a read-only worktree outside the tree): `START-READER-SURVEY-1B.txt`,
+  `START-READER-SURVEY-1.txt`, `survey/RULINGS-SURVEY-BRANCHES.md` whole, `SURVEY-DESIGN.md`.
+- `npm ci` exit 0; `npx husky`. The checkout is shallow, and every named commit is present (the merge base of the two tips is the line,
+  14f4acfd7). `package.json` and `package-lock.json` are byte-equal on every tree below (one `node_modules`, linked into each).
+- TREES (detached worktrees in the scratchpad, each by hash): TA 110c28820 and TB 436129b01 (TABLE's S-D base and tip); FA 07b024fd8,
+  FD dd944d83b and FB c76b07c6d (FINAL's S-D base, its S-D tip, and its newest code tip when I started: Y1-c and S-E-1, 2, 4, 5);
+  THREE SCRATCH JOINS, each `git merge --no-commit --no-ff` on a detached worktree, each "Automatic merge went well", NOTHING resolved by
+  hand, `RECEIPT_POOLS_DOSSIER_STATE.md` and `defense.generated.js` auto-merged: JD = 436129b01 + dd944d83b (84 files staged: the first
+  seat's count), J = 436129b01 + c76b07c6d (89), JB = 110c28820 + c76b07c6d (89).
+- THE LATER COMMITS ARE DOCS AND TOOLS ONLY: `git diff --name-only 436129b01 cc39b20c6` is six files under
+  `docs/chair/2026-11-27/eleventh/survey/table/`; `git diff --name-only c76b07c6d d543e078d` is eight under `.../survey/final/`.
+- HARNESS (mine; `tools/build.mjs`, `hR.jsx`, `boot.mjs`, `runR.mjs` in the scratchpad): one esbuild bundle a tree, plain node under
+  jsdom, four niced workers, a fresh process every 60 births with a warm-up dossier discarded. Per birth of `plan-C.json` and
+  `plan-V.json` (the measuring seat's, 900 each): the born record's sha256; the stamp a save composes; THE OWNER's DOSSIER through the
+  tree's OutputContainer and the tree's own `walkDossier`; A FRESH SHARED PAGE (`projectShareVeil(toPublicSafe(stamped),
+  writeShareVeil(null, []))`, readOnly, playerView, as `lib/gallery.js :: sanitizeDossier` projects a party link); A PAGE STAMPED ON THE
+  BASE read on the tip (where the stamps differ); and over the SAVED record (a JSON round trip): THE PDF's CHAPTERS (the tree's own
+  export wrapper cut verbatim from its `SettlementDetail.jsx`, no Worker so its main-thread path runs, `@react-pdf/renderer` mocked to
+  host elements; each child of `<Document>` a chapter, each outermost `<Text>`/`<Link>` a line), FOUNDRY (the tree's own wrapper;
+  `buildZip` captured; each journal page's markdown lines), THE TONIGHT SHEET (TableView, the owner's, and a reader's on the
+  projection with the audience the tree's OutputContainer states) and SESSION MODE.
+
+## (1) RECORDS 0 ON TABLE's S-D, U1 FIRST — CONFIRMED (22:17 to 22:25 UTC)
+- BIRTHS of all 1,800 on TA 110c28820 and on TB 436129b01 (four runs, exit 0 each, 900 of 900, 0 errors): RECORDS MOVED C 0 of 900,
+  V 0 of 900 (sha256 of the born record's JSON, town by town).
+- WHY U1 CANNOT MOVE A RECORD HERE, EXECUTED (`scripts/an-u1guard.mjs`: `keptGuardLine` and `purseWordOfBand` of 110c28820 against
+  436129b01's, each tree's own bundle): 86,850 combinations of (5 leads) x (386 rosters of up to four of ten defence houses) x (the four
+  bands and none) x (the seven prosperity words, none, an unknown word): 772 DIFFER, ALL OF THEM WITH NO BAND AND NO KNOWN WORD (the
+  charter hall's lead: the old tree says "...but the coin for bounties runs short.", the new "...as far as the purse runs."); with a
+  band handed, 0 of 69,480 differ; with no band and one of the seven words, 0. `economicSurvivalBandOf` answers one of four words or
+  null, and its one caller (`assembleSettlement.js :: withGuardPaidFromDefence`) runs after the defence profile is written: NULL BAND
+  0 of 1,800 on the finished records. So the stored guard line moves only for a record born with no defence score and no prosperity
+  word, which no birth of the corpora is. NAMED, not a finding: the corner exists (a caller that hands neither).
+- THE STAMP (`composePublicProse`, each tree's own): C 37 towns, 41 slots (prosperityRung 35, prosperityHeader 6); V 41 towns, 44 slots
+  (rung 40, header 4).
+- EVERY MOVED SLOT BY UNIT (`scripts/an-tableSD.mjs`: the tree's own ledger, `withPresumptionLedger(() => economyDeskRead(s))`, gives
+  each slot's pool and vid on both trees): U2 C 33 | V 25; U3 C 8 | V 19; UNEXPLAINED 0. THE BUILDER's COUNTS (33 | 25, 8 | 19),
+  REPRODUCED. Empties 0 | 0; one tile that printed nothing now speaks (V dp-village-58, WEALTHY v4: "Ioannotion is rich, and spends
+  what it has as fast as it comes in."). A moved U2 town holding neither `place debt` nor `nothing laid by`: none. One U2 move is not a
+  refused line but a new line outranking an admitted one (V, WEALTHY v2 to v5, a town that owes).
