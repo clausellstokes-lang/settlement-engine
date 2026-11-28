@@ -28,6 +28,7 @@ import { declarationAdmits, declarationOf } from '../../../src/domain/facts/fact
 import { factsOf } from '../../../src/domain/facts/factsOf.js';
 import { composeCrisisPage } from '../../../src/domain/crisis/crisisPage.js';
 import { STAKE_REASONS } from '../../../src/domain/crisis/crisisCast.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
 /** C's towns, chosen by the builder's probe of C's first 150: liar towns, floor towns, tension towns, occupied towns. */
 const TOWNS = /** @type {const} */ ([
@@ -57,7 +58,7 @@ const floorPage = (/** @type {any} */ plan) => [...plan.outcome.values()].includ
 describe('ruling 3: a tension card never takes a member of a power it names', () => {
   it('every member of a named power is out of the card, and no tension quote is theirs', () => {
     let named = 0;
-    for (const { seed, s, plan } of towns) {
+    const failures = collectSeedFailures(towns, ({ seed, s, plan }) => {
       const powers = new Set(plan.cards.filter((c) => c.kind === 'power').map((c) => String(c.power)));
       const tensions = Array.isArray(s.history?.currentTensions) ? s.history.currentTensions : [];
       for (const c of plan.cards.filter((x) => x.kind === 'tension')) {
@@ -71,7 +72,8 @@ describe('ruling 3: a tension card never takes a member of a power it names', ()
         const q = plan.quotes.get(ck(c));
         if (q) expect(names.some((p) => ofPower(s.npcs.find((n) => String(n.id) === q.speaker.id), p)), `${seed}: ${c.id}`).toBe(false);
       }
-    }
+    });
+    expectNoSeedFailures(failures, 'ruling 3, every town');
     expect(named, 'the towns hold tensions that name a power with members (the case has teeth)').toBeGreaterThan(0);
   });
 });
@@ -80,14 +82,15 @@ describe('ruling 8: the crisis card speaks first', () => {
   it('the crisis tab leads, and every crisis card that won a mouth won it before any other card', () => {
     expect(VOICE_TABS[0]).toBe('crisis');
     let led = 0;
-    for (const { seed, plan } of towns) {
-      if (floorPage(plan)) continue;
+    const failures = collectSeedFailures(towns, ({ seed, plan }) => {
+      if (floorPage(plan)) return;
       const idx = plan.order.map((k) => k.startsWith('crisis:'));
       const lastCrisis = idx.lastIndexOf(true); const firstOther = idx.indexOf(false);
-      if (lastCrisis < 0 || firstOther < 0) continue;
+      if (lastCrisis < 0 || firstOther < 0) return;
       led += 1;
       expect(lastCrisis < firstOther, `${seed}: ${plan.order.join(' > ')}`).toBe(true);
-    }
+    });
+    expectNoSeedFailures(failures, 'ruling 8, every town');
     expect(led, 'pages with a crisis voice and another (the case has teeth)').toBeGreaterThan(2);
   });
 });
@@ -139,8 +142,8 @@ function draws(s, plan) {
 describe('ruling 9 and the tiers: a tab asks for an unused temper first, then the card\'s own tier', () => {
   it('a used temper is drawn only where none unused could speak; among equals, the lowest tier', () => {
     let checked = 0; let choices = 0;
-    for (const { seed, s, plan } of towns) {
-      if (floorPage(plan)) continue;
+    const failures = collectSeedFailures(towns, ({ seed, s, plan }) => {
+      if (floorPage(plan)) return;
       for (const d of draws(s, plan)) {
         expect(d.chosen, `${seed} ${d.key}: the drawn speaker could speak`).toBeTruthy();
         checked += 1;
@@ -150,7 +153,8 @@ describe('ruling 9 and the tiers: a tab asks for an unused temper first, then th
         const equals = d.pool.filter((x) => fresh(x) === fresh(d.chosen));
         expect(d.chosen.tier, `${seed} ${d.key}: tier ${d.chosen.tier} drawn over a lower`).toBe(Math.min(...equals.map((x) => x.tier)));
       }
-    }
+    });
+    expectNoSeedFailures(failures, 'the variety key, every town');
     expect(checked, 'the draws were rebuilt').toBeGreaterThan(40);
     expect(choices, 'many draws had a choice (the case has teeth)').toBeGreaterThan(20);
   });
@@ -160,13 +164,14 @@ describe('the temper: the version is the speaker\'s stored disposition', () => {
   it('temperOf reads the disposition, and every quote is in its speaker\'s own temper', () => {
     for (const d of ['welcoming', 'transactional', 'cautious', 'dismissive']) expect(temperOf({ presentation: { disposition: d } })).toBe(d);
     const seen = new Set();
-    for (const { seed, s, plan } of towns) {
+    const failures = collectSeedFailures(towns, ({ seed, s, plan }) => {
       for (const q of plan.quotes.values()) {
         const n = s.npcs.find((/** @type {any} */ x) => String(x.id) === q.speaker.id);
         const stored = n?.presentation?.disposition;
         if (['welcoming', 'transactional', 'cautious', 'dismissive'].includes(stored)) { seen.add(stored); expect(q.speaker.temper, `${seed}: ${q.speaker.name}`).toBe(stored); }
       }
-    }
+    });
+    expectNoSeedFailures(failures, 'the tiers, every town');
     expect(seen.size, 'the towns\' speakers hold every temper').toBe(4);
   });
 });
@@ -176,20 +181,23 @@ describe('the slots: a version with a slot the card cannot fill is refused', () 
     expect(filled('Nobody would swap {seat} for anyone else.', {})).toBeNull();
     expect(filled('Nobody would swap {seat} for anyone else.', { seat: '' })).toBeNull();
     expect(filled('Nobody would swap {seat} for anyone else.', { seat: 'the Elder Council' })).toBe('Nobody would swap the Elder Council for anyone else.');
-    for (const { seed, plan } of towns) for (const q of plan.quotes.values()) expect(/[{}]/.test(q.text), `${seed}: ${q.text}`).toBe(false);
+    expectNoSeedFailures(collectSeedFailures(towns, ({ seed, plan }) => {
+      for (const q of plan.quotes.values()) expect(/[{}]/.test(q.text), `${seed}: ${q.text}`).toBe(false);
+    }), 'the slots, every town');
   });
 });
 
 describe('the liar: the liar\'s mouth is spent, so they say nothing else on the page', () => {
   it('in every liar town, the liar signs the liar card alone', () => {
     let liars = 0;
-    for (const { seed, plan } of towns) {
+    const failures = collectSeedFailures(towns, ({ seed, plan }) => {
       const lk = [...plan.quotes].find(([, q]) => q.liar)?.[0];
-      if (!lk) continue;
+      if (!lk) return;
       liars += 1;
       const id = plan.speakers.get(lk);
       expect([...plan.speakers].filter(([, sp]) => sp === id).map(([k]) => k), `${seed}`).toEqual([lk]);
-    }
+    });
+    expectNoSeedFailures(failures, 'the liar, every town');
     expect(liars, 'liar towns (the case has teeth)').toBeGreaterThan(2);
   });
 });
@@ -197,11 +205,12 @@ describe('the liar: the liar\'s mouth is spent, so they say nothing else on the 
 describe('ruling 6: the floor gives back a mouth a silent card spent', () => {
   it('every floor town speaks, and the floor never leaves a page with a lawful speaker and a card that can speak silent', () => {
     let floors = 0;
-    for (const { seed, s, plan } of towns) {
-      if (!s.npcs.some((/** @type {any} */ n) => isLawfulSpeaker(n))) continue;
+    const failures = collectSeedFailures(towns, ({ seed, s, plan }) => {
+      if (!s.npcs.some((/** @type {any} */ n) => isLawfulSpeaker(n))) return;
       if (floorPage(plan)) floors += 1;
       expect(plan.quotes.size, `${seed}: a page with lawful speakers is never silent`).toBeGreaterThan(0);
-    }
+    });
+    expectNoSeedFailures(failures, 'the floor, every town');
     expect(floors, 'floor towns (the case has teeth)').toBeGreaterThan(3);
   });
 });
@@ -209,16 +218,17 @@ describe('ruling 6: the floor gives back a mouth a silent card spent', () => {
 describe('D-2: an occupier\'s member is out of every card not their own', () => {
   it('on the occupied towns, every other card excludes every occupier member', () => {
     let occupied = 0;
-    for (const { seed, s, plan } of towns) {
+    const failures = collectSeedFailures(towns, ({ seed, s, plan }) => {
       const occ = new Set(composeCrisisPage(s).flatMap((c) => c.stakes.filter((k) => k.reason === STAKE_REASONS.gainsOccupier).map((k) => String(k.factionId))));
-      if (!occ.size) continue;
+      if (!occ.size) return;
       occupied += 1;
       const people = s.npcs.filter((/** @type {any} */ n) => [...occ].some((p) => ofPower(n, p)));
       for (const c of plan.cards) for (const n of people) {
         const own = (c.kind === 'institution' && cardHouseOf(n) === c.house) || (c.kind === 'person' && String(c.npc?.id) === String(n.id));
         if (!own) expect(c.exclude.has(String(n.id)), `${seed}: ${n.name} on ${ck(c)}`).toBe(true);
       }
-    }
+    });
+    expectNoSeedFailures(failures, 'D-2, every town');
     expect(occupied, 'occupied towns (the case has teeth)').toBeGreaterThan(1);
   });
 });
