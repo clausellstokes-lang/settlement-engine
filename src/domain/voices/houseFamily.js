@@ -26,7 +26,10 @@ const BY_NAME = Object.freeze([
   ['access', /^access to /i],
   ['works', /dwellings|housing|water source|sewage|aqueduct|water infrastructure|water system/i],
   ['care', /hospital|apothecar|midwife|healer|alchemist|almshouse|foundling/i],
-  ['learning', /library|sage|scribe|printing|cartographer|chronicler|wizard|mage|enchanter|academy|planar|teleportation/i],
+  // two rows of one family, so no alternation mixes an arcane token with an ambiguous one (the arcane census's rule,
+  // tests/lint/arcaneClassifierCensus.walker.test.js; V-7 (1)): the same family either way, first match unchanged
+  ['learning', /library|sage|scribe|printing|cartographer|chronicler|academy/i],
+  ['learning', /wizard|mage|enchanter|planar|teleportation/i],
   ['watch', /watch\b|garrison|militia|levy|walls|citadel|barracks|warden|palisade|earthworks|gates|fortification|listening post|mercenar|free company|hired blades|adventurer|hireling|veteran/i],
   ['temple', /church|cathedral|monaster|friary|shrine|grove|burial|graveyard|cemetery|charnel|priest|druid/i],
   ['pit', /\bmine\b|quarry|salt works|peat|charcoal|woodcutter|sawmill|smelter/i],
