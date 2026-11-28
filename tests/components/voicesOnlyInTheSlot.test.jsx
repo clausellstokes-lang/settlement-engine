@@ -77,25 +77,33 @@ describe('V-4 (G): the slot test reads the named files, every string they hold',
 describe('a said line prints only inside the slot, signed', () => {
   it('on every tab of the two towns', async () => {
     let seen = 0;
+    /** @type {string[]} */ const failures = [];
+    // seed-loop: collected — each town's each tab runs in its own try (the body awaits, so the sync helper cannot take it); every failure is listed and the whole list asserted after the loop
     for (const [seed, s] of towns) {
       const quotes = [...voices.voicePlanOf(s, { audience: 'owner' }).quotes.values()];
       const texts = [...new Set([...VERSION_TEXTS, ...quotes.map((q) => q.text)])];
       for (const [tab, el] of TABS) {
         const { container, unmount } = render(<VoicesAudience value={{ audience: 'owner', settlement: s }}>{el(s)}</VoicesAudience>);
-        const want = quotes.filter((q) => q.tab === tab).length;
-        await waitFor(() => expect(container.querySelectorAll('[data-testid="card-voice"]').length).toBe(want));
-        const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
-        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-          const t = n.textContent || '';
-          if (!texts.some((x) => t.includes(x))) continue;
-          seen += 1;
-          const slot = /** @type {Element} */ (n.parentElement).closest('[data-testid="card-voice"]');
-          expect(slot, `${seed}: "${t}" printed outside the quote slot`).not.toBeNull();
-          expect(slot?.querySelector('[data-testid="card-voice-by"]'), `${seed}: "${t}" printed unsigned`).not.toBeNull();
+        try {
+          const want = quotes.filter((q) => q.tab === tab).length;
+          await waitFor(() => expect(container.querySelectorAll('[data-testid="card-voice"]').length).toBe(want));
+          const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+          for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+            const t = n.textContent || '';
+            if (!texts.some((x) => t.includes(x))) continue;
+            seen += 1;
+            const slot = /** @type {Element} */ (n.parentElement).closest('[data-testid="card-voice"]');
+            expect(slot, `${seed}: "${t}" printed outside the quote slot`).not.toBeNull();
+            expect(slot?.querySelector('[data-testid="card-voice-by"]'), `${seed}: "${t}" printed unsigned`).not.toBeNull();
+          }
+        } catch (e) {
+          failures.push(`${seed} ${tab}: ${String(/** @type {Error} */ (e)?.message).split('\n')[0]}`);
+        } finally {
+          unmount();
         }
-        unmount();
       }
     }
+    expect(failures, `every tab of every town (the true count: every one ran)`).toEqual([]);
     expect(seen, 'the walk met said texts (the test has teeth)').toBeGreaterThan(5);
   }, 120_000);
 });
