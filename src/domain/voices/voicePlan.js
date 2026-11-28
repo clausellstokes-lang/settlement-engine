@@ -246,7 +246,8 @@ const liarCardOf = (l, temper) => {
  * @returns {{ npc: Record<string, any>, house: string, line: Record<string, any>, text: string } | null}
  */
 export function liarOf(settlement, npcs, key, instByName) {
-  const holders = npcs.filter((n) => isLawfulSpeaker(n) && allegianceOf(n) && cardHouseOf(n));
+  // V-7 (10): the holder's house stands (the ruin filter: `instByName` holds the live houses alone); a ruined house tells no lie
+  const holders = npcs.filter((n) => isLawfulSpeaker(n) && allegianceOf(n) && cardHouseOf(n) && instByName.has(/** @type {string} */ (cardHouseOf(n))));
   if (!holders.length) return null;
   const npc = rankRendezvous(holders, `${key}::voices.liar`, (n) => str(n.id))[0];
   const tie = /** @type {{ via: string, house: string }} */ (allegianceOf(npc));

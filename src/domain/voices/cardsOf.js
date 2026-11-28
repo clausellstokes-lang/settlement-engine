@@ -31,6 +31,7 @@
  * @enforced-by tests/domain/voices/voicePlan.test.js
  */
 import { houseFamilyOf } from './houseFamily.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { cardHouseOf, facesByHouse, isHousePublic } from '../people/cardPowers.js';
 import { holdsMembership, membersByRank } from '../people/membership.js';
 import { isHideableHouse, isVeiledPower } from '../people/cardVeil.js';
@@ -182,7 +183,11 @@ export function cardsOf(settlement, options = {}) {
   const crises = composeCrisisPage(s);
   const crisisNoun = crises.length ? voiceCrisisNounOf(crises[0].type) || '' : '';
   const castIds = new Set(crises.flatMap((c) => c.cast.filter((r) => r.kind === 'npc').map((r) => str(r.id))));
-  const institutions = /** @type {Record<string, any>[]} */ ((Array.isArray(s.institutions) ? s.institutions : []).filter((i) => i && typeof i === 'object'));
+  // THE CHAIR'S RULING V-7 (10): THE RUIN FILTER. A house a calamity razed, an abandonment emptied or a close shut stays in the
+  // roster stamped inactive (`institutions/institutionRoster.js`): it has no card, and lends no speaker by its house (its
+  // people's own cards fall silent `house-ruined`, no liar speaks for it (`voicePlan.js :: liarOf`), and no tradition keeps it
+  // (`traditions/traditionDescription.js` names the live houses alone)
+  const institutions = /** @type {Record<string, any>[]} */ (liveInstitutions(s).filter((i) => i && typeof i === 'object'));
   const instByName = new Map(institutions.map((i) => [str(i.name), i]));
   const faces = facesByHouse(npcs);
   const peopleOf = (/** @type {string} */ house) => npcs.filter((n) => cardHouseOf(n) === house);
@@ -322,7 +327,9 @@ export function cardsOf(settlement, options = {}) {
     const cond = inst ? conditionOf(inst) : null;
     const powerFace = !house && Array.isArray(npc.memberships) && npc.memberships.length > 0;
     const pools = cond && !cond.silent ? cond.pools : powerFace ? ['person.powerface'] : [];
-    const silent = !isLawfulSpeaker(npc) ? 'not-lawful' : cond ? cond.silent : powerFace ? null : 'no-house';
+    // V-7 (10): a house the ruin filter takes out lends its people no card of their own by it
+    const ruined = !!house && !inst;
+    const silent = !isLawfulSpeaker(npc) ? 'not-lawful' : ruined ? 'house-ruined' : cond ? cond.silent : powerFace ? null : 'no-house';
     push({
       kind: 'person', id, tab: 'npcs', label: str(npc.name), state: cond ? `${cond.family}-${cond.state}` : powerFace ? 'powerface' : '',
       pools, silent, weight: WEIGHTY.person({ influence: str(npc.influence), inCast: castIds.has(id) }) ? 'weighty' : 'lesser',
