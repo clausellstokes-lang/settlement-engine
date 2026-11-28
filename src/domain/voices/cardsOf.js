@@ -202,13 +202,13 @@ export function cardsOf(settlement, options = {}) {
   const occupierPeople = new Set(npcs.filter((n) => [...occupierPowers].some((p) => holdsMembership(n, p))).map((n) => str(n.id)));
   /** @type {VoiceCard[]} */
   const cards = [];
-  /** @param {Partial<VoiceCard> & { kind: VoiceCard['kind'], id: string, tab: string }} c */
   // V-4 D-2 (18:16 UTC, replacing (D)'s "on any card"): an occupier's member speaks only of what is THEIR OWN: the card of a
   // house they keep (its keeper, works-there and watch-officer mouths: `voicePlan.js :: speakerAdmits`) and their own person
   // card; every other card excludes them
   const ownOccupiers = (/** @type {Record<string, any>} */ c) => new Set(
     c.kind === 'institution' && c.house ? npcs.filter((n) => occupierPeople.has(str(n.id)) && cardHouseOf(n) === c.house).map((n) => str(n.id))
       : c.kind === 'person' && c.npc && occupierPeople.has(str(c.npc.id)) ? [str(c.npc.id)] : []);
+  /** @param {Partial<VoiceCard> & { kind: VoiceCard['kind'], id: string, tab: string }} c */
   const push = (c) => { const own = ownOccupiers(c); cards.push(/** @type {VoiceCard} */ ({
     label: '', state: '', pools: [], weight: 'lesser', silent: null, tiers: [], house: null, power: null,
     fill: {}, wrongedFit: [], npc: null, keeperTier0: null, catalogId: null, archetype: null, body: true, ...c,

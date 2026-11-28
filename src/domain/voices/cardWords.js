@@ -22,11 +22,11 @@
 const FOOD_AND_DRINK = Object.freeze(['wayside_inn', 'alehouse', 'ale_house', 'travelers_inn', 'inn_multiple', 'taverns_5_20', 'coaching_inn',
   'inns_and_taverns_district', 'caravanserai', 'waystation']);
 
-/** @type {Readonly<Record<string, ReadonlyArray<string>>>} the word → the catalogue ids it holds for */
 /** The houses that give alms (V-4 (H)): read by three of the office words. */
 const ALMS = Object.freeze(['parish_church', 'parish_churches_2_5', 'parish_churches_10_30', 'parish_churches_50_100', 'priest_resident', 'monastery_or_friary',
   'multiple_monasteries', 'major_monasteries_5_10', 'cathedral_10_000_only', 'great_cathedral', 'almshouse', 'foundling_home']);
 
+/** @type {Readonly<Record<string, ReadonlyArray<string>>>} the word → the catalogue ids it holds for */
 export const CARD_WORDS = Object.freeze({
   // a healer, an apothecary or a hospital (not an almshouse or a foundling home)
   medicine: Object.freeze(['apothecary', 'apothecary_established', 'apothecary_district', 'small_hospital', 'major_hospital',
