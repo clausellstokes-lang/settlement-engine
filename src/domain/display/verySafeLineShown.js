@@ -23,6 +23,7 @@
 import { crimeWaveStands } from '../facts/lawBand.js';
 import { criminalStructureKeyOf } from '../facts/criminalStructureKey.js';
 import { traditionFloorOf } from '../traditions/traditionFloor.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
 
 /** The stored Very Safe sentence and its force (`safetyProfile.js`: "; the {lawRef} sees to that", absent with no force). */
 const STORED = /^Visitors can walk anywhere at any hour, and there is little crime(?:; the ([^.;]+?) sees to that)?\./;
@@ -40,7 +41,8 @@ export function verySafeLineShown(text, record, options = {}) {
   if (!m) return text;
   const r = /** @type {{ institutions?: unknown, history?: Record<string, unknown> | null }} */ (record);
   // the reader's floor: every hideable house out, every tension out (a tension is hideable card by card)
-  const houses = audience === 'reader' ? /** @type {{ institutions?: unknown }} */ (traditionFloorOf(r)).institutions : r.institutions;
+  // the houses in business (`liveInstitutions`, the ruin filter: a ruined guild is no organised crime now), the floor's own base
+  const houses = audience === 'reader' ? /** @type {{ institutions?: unknown }} */ (traditionFloorOf(r)).institutions : liveInstitutions(/** @type {never} */ (r));
   const tensions = audience === 'reader' ? { ...r, history: { ...(r.history || {}), currentTensions: [] } } : r;
   const wave = crimeWaveStands(tensions);
   // an organised criminal HOUSE (the structure ladder over the houses alone: a criminal power with no premises is not one)
