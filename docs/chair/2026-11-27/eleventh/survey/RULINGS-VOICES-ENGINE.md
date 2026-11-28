@@ -109,3 +109,22 @@ person of the power that CAUSES the crisis on the record (the occupier for an oc
 an insurgency or a rising) does not voice that crisis card; the floor takes the next speaker or the card is silent. Red first
 with Prabhakund; its own small commit after d54b266ab; the measures where they move. THE READER (Opus, max) starts now on
 d54b266ab and reads V-2 as a delta.
+
+**V-3 (16:27 UTC; READER VOICES's stop-class note, CONFIRMED by render on d54b266ab): THREE CURES.**
+- (A) TWO CRISES SHARE ONE POOL. `cardsOf.js :: CRISIS_GROUP` files `infiltrated` and `recently_betrayed` under `crisis.trust`, whose
+  versions declare no crisis kind, so on an INFILTRATED card ("Agents of an outside power have worked their way into <town> … and
+  nobody there knows it.") the quote reports a KNOWN betrayal (7 of 7 so far: "Trust used to cost nothing here. Now it's gone.").
+  RULED: `crisis.trust` is the BETRAYED crisis's pool (its versions declare it); THE INFILTRATED CRISIS GETS A POOL OF ITS OWN,
+  `crisis.infiltrated`, whose lines notice odd things WITHOUT knowing of agents (written by VOICES-LINES-2 A, five lines in four
+  tempers, read by the chair); until those lines are in, the infiltrated card is silent (the floor takes the next card).
+- (B) ANY-HOUSE LINES THAT ASSUME TRADE. The old `institution.any-crisisunmarked` versions carry no card word and print on halls,
+  temples and the watch ("Customers buy less…", "…the orders will keep coming"). RULED: each such version is re-worded to fit any
+  house (VOICES-LINES-2 B proposes, the chair reads), or, where the trade is the point, declares a card word for houses that sell
+  or take orders (its catalogue ids listed). The reader's counts by house family decide which.
+- (C) THE DOUBLED ARTICLE. `crisisStoppedRow.js :: CRISIS_NOUN` gives "the siege", and the lines say "the {crisisNoun}" ("The the
+  siege could keep things shut…": 34 of 2,437 quotes so far). The lines were written for the BARE noun (their slot values tried:
+  siege, outbreak, famine, war). RULED: the voices' fill of `{crisisNoun}` is the bare noun (a voices-local reading; `CRISIS_NOUN`
+  is not changed for its other readers); a test over every crisis kind and every line with the slot: no "the the", no article
+  missing.
+- VOICES-ENGINE builds (A)'s split and (C) now, as commits after V-2, red first; (A)'s new pool and (B)'s re-wordings are imported
+  when the writers' lines are read. THE READER reads the whole delta at the end.
