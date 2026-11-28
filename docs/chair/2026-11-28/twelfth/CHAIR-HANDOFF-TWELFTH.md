@@ -136,3 +136,9 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   (C 0, V 0 of 900). FINAL's push hook: two empty pushes ran the whole check (cause found by the chair on origin); one refusal
   stands. VOICES-ENGINE (22:53): any-casts typed (41 to 0), the cwd roots back; a ruined house still shows as an ordinary card on
   the Institutions tab (to the prerelease list, a measure).
+- 23:04 UTC: S-D-Y1-e: FINAL's measure in (22:59): the hole is OLDER than the survey (two guards in `defenseDisplay.js`; on the line 1 + 2
+  fields of 34 edited towns rewritten on a reader's page; on FINAL's tip 17 + 2). THE CURE RULED AS P2 WITH FIVE CONDITIONS (the
+  edit's fact rides the owner's stamp, a closed list, one helper, an old stamp fails closed, the veil arm), SUBJECT TO THE RULING
+  READER: the survey's reader was asked at 23:03; FINAL builds nothing for it until the chair's word. **FOR THE OWNER AND THE SHARE
+  LANE: a house's and a tension's edit ledger travels whole to a reader, the replaced words included** (on the line today; the
+  prerelease list). The record is pushed at e9a13dcb7 and at this entry.
