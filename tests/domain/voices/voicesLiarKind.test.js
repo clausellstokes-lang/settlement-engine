@@ -15,6 +15,7 @@ import { CRIMINAL_KINDS, criminalKindOf } from '../../../src/domain/voices/house
 import { INSTITUTION_FAMILIES, catalogIdForName } from '../../../src/data/institutionalCatalog.js';
 import { OWNER_AUDIENCE, voicePlanOf } from '../../../src/domain/voices/voicePlan.js';
 import { LIAR_LINES } from '../../../src/data/voices/liarLines.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
 /** THE ORACLE: `voicePlan.js :: liarOf`'s name regexes before the ruling (at 86bbe25c8), verbatim. @param {string} h */
 const oracle = (h) => (/smuggl/i.test(h) ? 'smuggling' : /black market|bazaar/i.test(h) ? 'blackmarket' : /thie|rookery|fence/i.test(h) ? 'theft'
@@ -30,9 +31,12 @@ describe('the table answers every Criminal catalogue house as the regexes did', 
     expect(CRIMINAL.length).toBe(22);
     for (const n of CRIMINAL) expect(catalogIdForName(n), n).toBeTruthy();
   });
-  it.each(CRIMINAL)('%s: by its catalogue id, and by its name alone', (n) => {
-    expect(criminalKindOf(catalogIdForName(n), 'a name the DM gave it'), `${n} by id`).toBe(oracle(n));
-    expect(criminalKindOf(null, n), `${n} by name`).toBe(oracle(n));
+  it('every house, by its catalogue id, and by its name alone', () => {
+    const failures = collectSeedFailures(CRIMINAL, (n) => {
+      expect(criminalKindOf(catalogIdForName(n), 'a name the DM gave it'), `${n} by id`).toBe(oracle(n));
+      expect(criminalKindOf(null, n), `${n} by name`).toBe(oracle(n));
+    });
+    expectNoSeedFailures(failures, 'every Criminal catalogue house answers as the regexes did');
   });
   it('the table names catalogue houses alone, and only those the regexes gave a kind', () => {
     const ids = new Set(CRIMINAL.map((n) => catalogIdForName(n)));
@@ -59,26 +63,29 @@ beforeAll(async () => {
 const liarQuote = (/** @type {Record<string, any>} */ s) => [...voicePlanOf(structuredClone(s), { audience: OWNER_AUDIENCE }).quotes.values()].find((q) => q.liar) || null;
 
 describe('a catalogue criminal house the DM renames keeps its kind', () => {
-  it.each(TOWNS)('%s: the liar\'s line is unchanged when the criminal house is renamed', (seed, _size, prefix) => {
-    const s = structuredClone(/** @type {Record<string, any>} */ (born.get(seed)));
-    const before = liarQuote(s);
-    expect(before?.lineId.startsWith(prefix), `${seed}: the liar speaks by the house's kind before the rename`).toBe(true);
-    const liar = s.npcs.find((/** @type {any} */ n) => String(n.id) === before?.speaker.id);
-    const old = String(liar.allegiance.house);
-    const inst = s.institutions.find((/** @type {any} */ i) => i.name === old);
-    expect(inst?.catalogId, `${seed}: the criminal house holds its catalogue id`).toBeTruthy();
-    // the DM's rename: the house and every tie that names it
-    const renamed = 'The Copper Lantern';
-    inst.name = renamed;
-    for (const n of s.npcs) if (n.allegiance && n.allegiance.house === old) n.allegiance.house = renamed;
-    const after = liarQuote(s);
-    // the KIND holds: the liar still speaks a line of the same kind's group. The exact line holds too, unless the line
-    // declares `house: <group>`: that need is answered by `facts/causeHouses.js`, which reads the house by its catalogue
-    // NAME, so a renamed house no longer answers it and the door takes the group's next line (dp-city-75: LIE.smuggling.1
-    // needs `house: smuggling`; named to the chair, 2026-11-28)
-    expect(after?.lineId.startsWith(prefix), `${seed}: the lie after the rename (${after?.lineId})`).toBe(true);
-    const line = Object.values(LIAR_LINES).flat().find((l) => l.id === before?.lineId);
-    const needsHouse = [...(line?.needs || []), ...Object.values(line?.versions || {}).flatMap((v) => v.needs || [])].some((n) => String(n).startsWith('house:'));
-    if (!needsHouse) expect(after?.lineId, `${seed}: the same line`).toBe(before?.lineId);
+  it('on each town, the liar\'s line is unchanged when the criminal house is renamed', () => {
+    const failures = collectSeedFailures(TOWNS, ([seed, , prefix]) => {
+      const s = structuredClone(/** @type {Record<string, any>} */ (born.get(seed)));
+      const before = liarQuote(s);
+      expect(before?.lineId.startsWith(prefix), `${seed}: the liar speaks by the house's kind before the rename`).toBe(true);
+      const liar = s.npcs.find((/** @type {any} */ n) => String(n.id) === before?.speaker.id);
+      const old = String(liar.allegiance.house);
+      const inst = s.institutions.find((/** @type {any} */ i) => i.name === old);
+      expect(inst?.catalogId, `${seed}: the criminal house holds its catalogue id`).toBeTruthy();
+      // the DM's rename: the house and every tie that names it
+      const renamed = 'The Copper Lantern';
+      inst.name = renamed;
+      for (const n of s.npcs) if (n.allegiance && n.allegiance.house === old) n.allegiance.house = renamed;
+      const after = liarQuote(s);
+      // the KIND holds: the liar still speaks a line of the same kind's group. The exact line holds too, unless the line
+      // declares `house: <group>`: that need is answered by `facts/causeHouses.js`, which reads the house by its catalogue
+      // NAME, so a renamed house no longer answers it and the door takes the group's next line (dp-city-75: LIE.smuggling.1
+      // needs `house: smuggling`; named to the chair, 2026-11-28)
+      expect(after?.lineId.startsWith(prefix), `${seed}: the lie after the rename (${after?.lineId})`).toBe(true);
+      const line = Object.values(LIAR_LINES).flat().find((l) => l.id === before?.lineId);
+      const needsHouse = [...(line?.needs || []), ...Object.values(line?.versions || {}).flatMap((v) => v.needs || [])].some((n) => String(n).startsWith('house:'));
+      if (!needsHouse) expect(after?.lineId, `${seed}: the same line`).toBe(before?.lineId);
+    });
+    expectNoSeedFailures(failures, 'every town keeps its liar\'s kind through a rename');
   });
 });
