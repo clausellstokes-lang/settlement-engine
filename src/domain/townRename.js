@@ -24,6 +24,7 @@
  */
 import { substituteWholeWord } from '../lib/narrativeMutations.js';
 import { isEdited, rekeyUserEditOriginal } from './userEdits.js';
+import { deepClone } from './clone.js';
 
 /** The stored sentence homes of a town's own name, each a top-level key whose value is a sentence. */
 export const TOWN_NAME_SENTENCE_KEYS = Object.freeze(['arrivalScene', 'pressureSentence']);
@@ -111,7 +112,7 @@ export function renameTownInRecord(settlement, oldName, newName) {
     if (isEdited(out, k)) {
       // EDITED (K2-3 (A)): the DM's words stay; the engine's original follows through the ledger's own writer, on a copy of
       // the record (the one handed in is never mutated; an edited home is rare, so the copy is taken only then)
-      if (!copied) { out = JSON.parse(JSON.stringify(out)); copied = true; } // JSON, not structuredClone: the store hands in an immer draft, which structuredClone refuses (the record is JSON-safe: it is saved as JSON)
+      if (!copied) { out = deepClone(out); copied = true; } // the sanctioned seam (K2-4): the store hands in an immer draft, which structuredClone refuses, so `deepClone` takes its JSON path there
       rekeyUserEditOriginal(out, k, said);
       continue;
     }
