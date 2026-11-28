@@ -87,3 +87,71 @@ describe('renameTownInRecord: the stored sentences follow the name, by whole wor
     expect(after.pressureSentence).toBe("Quillmarsh's debt grows, and the salt runs short.");
   });
 });
+
+// ── K2-9 (the chair's ruling, 22:38 UTC; READER 124's plants): THE SHIELD's PLACEHOLDER HOLDS NO WORD CHARACTER ────────────
+// `rewrite` masked a shielding name as U+E000 + its index in DIGITS + U+E000; U+E000 is no word character, so a town named
+// that index had the placeholder rewritten, never restored. The placeholder now carries the index in private-use code points
+// only; a name or a home that already holds one of the range is left alone (fail closed).
+import { townNameRewrite } from '../../src/domain/townRename.js';
+import { applyTownRenameToAiData } from '../../src/lib/narrativeMutations.js';
+
+const PUA = /[\uE000-\uF8FF]/u;
+/** a town named `name`, its people the shields, its arrival scene the sentence @param {string} name @param {string[]} people @param {string} scene */
+const shielded = (name, people, scene) => ({ id: `s_${name}`, name, tier: 'village', arrivalScene: scene, npcs: people.map((p, i) => ({ id: `npc_${i}`, name: p })), institutions: [] });
+/** the record's rename and the AI copy's, by the one rule @param {any} rec @param {string} to */
+const both = (rec, to) => {
+  const after = renameTownInRecord(rec, rec.name, to);
+  const ai = applyTownRenameToAiData({ aiSettlement: { name: rec.name, arrival: rec.arrivalScene } }, rec.name, to, townNameRewrite(rec, rec.name, to));
+  return { after, ai };
+};
+
+describe('K2-9: a town named a bare number or letter keeps every shielded name, and no placeholder is left behind', () => {
+  it('READER 124\'s plant 1: the town "1", people "Lot 1" and "Gate 1", renamed Ford', () => {
+    const { after, ai } = both(shielded('1', ['Lot 1', 'Gate 1'], '1 stands where Lot 1 meets Gate 1, and 1 is proud of both.'), 'Ford');
+    expect(after.arrivalScene).toBe('Ford stands where Lot 1 meets Gate 1, and Ford is proud of both.');
+    expect(ai.aiSettlement.arrival).toBe('Ford stands where Lot 1 meets Gate 1, and Ford is proud of both.');
+  });
+
+  it('READER 124\'s plant 2: the town "0", "Fort 0", renamed Ford', () => {
+    const { after, ai } = both(shielded('0', ['Fort 0'], '0 stands by Fort 0.'), 'Ford');
+    expect(after.arrivalScene).toBe('Ford stands by Fort 0.');
+    expect(ai.aiSettlement.arrival).toBe('Ford stands by Fort 0.');
+  });
+
+  it('THE PROPERTY: a town named each of "0" to "12", "a" and "I", with thirteen shielded names in one sentence: no private-use character, every shield byte for byte, in the record and the AI copy; a rename back is byte for byte', () => {
+    for (const name of [...Array.from({ length: 13 }, (_, i) => String(i)), 'a', 'I']) {
+      const people = Array.from({ length: 13 }, (_, i) => `Kel ${name} ${String.fromCharCode(65 + i)}ard`);
+      const scene = `${name} keeps ${people.join(', ')}; ${name} is proud of all.`;
+      const rec = shielded(name, people, scene);
+      const { after, ai } = both(rec, 'Quillmarsh');
+      for (const text of [after.arrivalScene, ai.aiSettlement.arrival]) {
+        expect(PUA.test(text), `${name}: no placeholder left`).toBe(false);
+        for (const p of people) expect(text.includes(p), `${name}: ${p}`).toBe(true);
+        expect(text.startsWith('Quillmarsh keeps '), `${name}: the town's own name rewritten`).toBe(true);
+        expect(text.endsWith('; Quillmarsh is proud of all.'), name).toBe(true);
+      }
+      expect(renameTownInRecord(after, 'Quillmarsh', name), `${name}: a rename back`).toEqual(rec);
+    }
+  });
+
+  it('FAIL CLOSED: a home that already holds a private-use character of the range is left as it is; a name holding one rewrites nothing', () => {
+    const scene = 'Ford keeps Ana Ford \uE000 here.';
+    const rec = { ...shielded('Ford', ['Ana Ford'], scene), pressureSentence: 'Ford is short of salt.' };
+    const after = renameTownInRecord(rec, 'Ford', 'Ashby');
+    expect(after.name).toBe('Ashby');
+    expect(after.arrivalScene).toBe(scene);
+    expect(after.pressureSentence).toBe('Ashby is short of salt.');
+    const odd = renameTownInRecord(shielded('Ford', [], 'Ford waits.'), 'Ford', 'Ash\uE002by');
+    expect(odd.arrivalScene).toBe('Ford waits.');
+    expect(townNameRewrite(rec, 'Ford', 'Ash\uE002by')).toBeNull();
+    // READER 124's two fail-closed plants (the chair's note of 22:51 UTC): a home already holding the OLD placeholder's form
+    // (U+E000 0 U+E000) is left byte for byte, not filled with the first shield; a NEW name holding it rewrites no home (the
+    // choice: the placeholder path is refused, the name alone changes)
+    const plant = { ...shielded('Ford', [], 'Ford \uE0000\uE000 lies by Ford Abbey.'), institutions: [{ name: 'Ford Abbey' }] };
+    expect(renameTownInRecord(plant, 'Ford', 'Quillmarsh').arrivalScene).toBe('Ford \uE0000\uE000 lies by Ford Abbey.');
+    const plain = { ...shielded('Ford', [], 'Ford lies by Ford Abbey.'), institutions: [{ name: 'Ford Abbey' }] };
+    const named = renameTownInRecord(plain, 'Ford', 'Qu\uE0000\uE000ill');
+    expect(named.name).toBe('Qu\uE0000\uE000ill');
+    expect(named.arrivalScene).toBe('Ford lies by Ford Abbey.');
+  });
+});
