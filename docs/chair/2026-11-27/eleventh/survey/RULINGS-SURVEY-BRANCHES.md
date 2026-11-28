@@ -410,3 +410,19 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   dp-metropolis-120, each with a Thieves' guild on its live roster.** A READING FIRST from FINAL: what record DS-DEF-3 draws on for an
   owner and for a reader's stamp; which atom says an organised criminal house stands; its proposal for each page, with Y1-b's lesson
   (a reader's line must not vary with a house a DM can hide whole, and must not claim its absence).
+
+## 23:18 UTC: S-D-Y2-c, FINAL's READING IN (queued 23:14 UTC; PLAUSIBLE, by source) AND RULED IN TWO PARTS, NEITHER BUILT YET
+- THE READING: DS-DEF-3 (the state lens) is drawn on the FULL record on both pages: the owner's (audience `dm`) and the reader's STAMP
+  (`publicProseCompose.js`, audience `player`), which hands `veiledRecord` to the criminal lens only. The atom `organised crime`
+  reads `criminalStructureKeyOf(record)` (the house-name ladder, then the power roster). So if #4 declares `no organised crime` over
+  the full record, a reader's stamp varies with a house the DM can hide whole (its silence a tell); if the stamp read the floor, #4
+  would print beside a guild card the DM leaves shown (a lie). FINAL: #4 must never print on a reader's stamp; it proposes (a) an
+  "owner only" mark, or (b) retiring #4 from the pool (moves the owner's lines and the owner's pins).
+- **RULED: (1) THE OWNER's PAGE:** #4 declares `no organised crime`; red first on V dp-city-147 and dp-metropolis-120. **(2) A READER's STAMP
+  NEVER PRINTS #4** (it claims the absence of a thing a DM can hide whole); FINAL's (a), not (b). **THE FORM WAITS FOR A MEASURE,** because
+  the reading is wider than its line: every line of every lens the stamp draws on the full record whose declaration reads a hideable
+  house, a criminal power or `crime`, as a need or an exclusion, with the stamps of C and V that print it; the exclusions printed
+  beside a card of that kind (a lie where the DM shows it); the needs printed where the default veil hides the house (a tell). If
+  only #4: one audience mark on #4. If a class: ONE RULE OF THE DOOR for a reader's stamp (a need that reads a hideable thing is
+  answered on the floor; an exclusion that reads one is refused), which goes to a ruling reader before it binds.
+- THIS IS THE SHARE VEIL's GROUND AS WELL: the measure is filed for VEIL-56 whatever it finds.

@@ -154,3 +154,7 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   its place (S-E-4-c). The same message: the older ledger hole measured on the line (guard C 84 | V 136, safety C 4 | V 25 towns'
   fields replaced for a reader where edited); S-D-Y2-b (two more Very Safe lines exclude a crime wave) and Y2-c (the "no gang" line
   beside a live Thieves' guild: a reading first); the player World Book names veiled houses (the share lane's list).
+- 23:18 UTC: FINAL: S-E-4-b's withdrawal received (nothing of it was built). ITS Y2-c READING: the reader's STAMP draws the state lens on
+  the FULL record. RULED in two parts, neither built: the owner's #4 declares `no organised crime`; a reader's stamp never prints
+  #4; THE FORM (one mark, or one rule of the door for the class) waits for FINAL's measure of every stamp line that reads a
+  hideable thing. FINAL's machine is still held by its third push's whole-suite hook (the refusal stands).
