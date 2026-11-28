@@ -223,3 +223,7 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   `twelfth/received/READER-SURVEY-LEDGER-LEAK-2300-2346.txt`. **TOLD TO THE OWNER AT ONCE AS A LIVE-CODE LEAK. THE CHAIR PREPARES THE
   CURE ON ITS OWN BRANCH (a seat, LEDGER-LEAK, cut from master): PREPARED, NOT LANDED: the merge, the deploy and the migration are
   his, and so is the word on where and when it goes.**
+- 23:53 UTC: THE SEAT LEDGER-LEAK STARTED AT 23:53 UTC (session_01ACmDYWcbNS72bDQkTSHK41, opus-5-5 at high; branch
+  `lane/ledger-leak-2026-11-28`, cut from master): measure first; the cure's shape in
+  `docs/chair/2026-11-28/twelfth/ledger-leak/RULING-LEDGER-LEAK.md`. SIX WORKING SEATS AND FOUR SHARDS RUN. RENAME-BUILD (queued
+  23:42): K3-4 withdrawn on its stop; K8 (a power's pick key) measure and propose; K3-2 (3)'s sizes for the owner.
