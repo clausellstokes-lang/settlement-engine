@@ -258,3 +258,14 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   (8c92dc617) STRUGGLING v5 needs `place debt` (8 | 19); S-E-6 (436129b01) held. The four prose walkers' exact counts follow the two new lines,
   each with its reason (the chair read the diff: no loosening; the repeated-opener pin 167 → 168 is the chair's own two lines opening alike).
   FOR THE OWNER: the projection's variant count 3,183 → 3,191; the words of v4 and v5; the atom `deep reserves`. S-E-3's measure running.
+- **S-D-Y1-d (20:06 UTC; READER SURVEY-1B's early note of 20:06 UTC on the premise of the chair's S-D-Y1, CONFIRMED by its execution): A TENSION's
+  EXISTENCE IS NEVER HIDDEN, SO A READER's LINE MAY READ THE WAVE.** The chair's premise ("a tension card is hideable card by card") is WRONG:
+  X-21b (`galleryVeil.js`'s head) "a card is never hidden whole … the card's identity fields stay"; only X-21e (a criminal or clandestine
+  HOUSE) hides whole; the crime wave's card has `whole: null` and offers two eyes (its description, its lasting effects) and the class switch
+  for tension descriptions. The reader hid every History address at once on all 122 V towns with a wave: the wave stands on the reader's
+  projection in 122 of 122. RULED, amending Y1-b: on a READER's page, a Very Safe town WITH A CRIME WAVE reads the owner's (i) ("The {force}
+  keeps order in the streets, but crime is rising all the same.", and its twin below a village), because the wave is public and the line shows
+  nothing the page does not; EVERY OTHER Very Safe town keeps Y1-b's claim-free sentence (an organised house, hideable whole by X-21e, must
+  not be read). THE READER's FLOOR FOR TENSIONS keeps each tension's identity fields (the ones the veil never hides) and strips only the
+  hideable ones: `crimeWaveStands` must read identity fields alone (FINAL checks that and says so). Red first: a V wave town's reader page with
+  every History address hidden prints (i). The S-E-2 floor (houses) is untouched: the docks stay in it.
