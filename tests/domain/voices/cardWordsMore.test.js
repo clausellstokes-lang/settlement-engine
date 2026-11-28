@@ -106,20 +106,27 @@ const versionPrinted = (/** @type {any} */ line, /** @type {string} */ text) => 
 
 describe('THE PLANT: a winning version marked with a word its card does not hold prints nowhere', () => {
   it('a power\'s winning version, marked with a power word its kind does not hold (dp-city-59, dp-village-5)', async () => {
+    /** @type {string[]} */ const failures = [];
+    // seed-loop: collected — each town runs in its own try (the body awaits, so the sync helper cannot take it); every failure is listed and the whole list asserted after the loop
     for (const seed of ['dp-city-59', 'dp-village-5']) {
-      const town = /** @type {Record<string, any>} */ (born.get(seed));
-      const plan = await planOver(town);
-      const power = [...plan.quotes.values()].find((q) => q.kind === 'power' && !q.liar);
-      expect(power, `${seed} quotes a power`).toBeTruthy();
-      const card = plan.cards.find((c) => c.kind === 'power' && c.id === power.id);
-      expect(supportedFactionArchetypes(), `${seed}: the power card carries its kind`).toContain(card.archetype);
-      const refused = Object.keys(POWER_WORDS).find((w) => !powerWordHolds(w, card.archetype));
-      expect(refused, `${seed}: a power word ${card.archetype} does not hold`).toBeTruthy();
-      const line = lineIn(SAID_LINES, power.lineId); const t = versionPrinted(line, power.text);
-      const said = structuredClone(SAID_LINES); lineIn(said, power.lineId).versions[t].power = [refused];
-      const after = await planOver(town, said);
-      expect([...after.quotes.values()].filter((q) => q.lineId === power.lineId && versionPrinted(line, q.text) === t), seed).toEqual([]);
+      try {
+        const town = /** @type {Record<string, any>} */ (born.get(seed));
+        const plan = await planOver(town);
+        const power = [...plan.quotes.values()].find((q) => q.kind === 'power' && !q.liar);
+        expect(power, `${seed} quotes a power`).toBeTruthy();
+        const card = plan.cards.find((c) => c.kind === 'power' && c.id === power.id);
+        expect(supportedFactionArchetypes(), `${seed}: the power card carries its kind`).toContain(card.archetype);
+        const refused = Object.keys(POWER_WORDS).find((w) => !powerWordHolds(w, card.archetype));
+        expect(refused, `${seed}: a power word ${card.archetype} does not hold`).toBeTruthy();
+        const line = lineIn(SAID_LINES, power.lineId); const t = versionPrinted(line, power.text);
+        const said = structuredClone(SAID_LINES); lineIn(said, power.lineId).versions[t].power = [refused];
+        const after = await planOver(town, said);
+        expect([...after.quotes.values()].filter((q) => q.lineId === power.lineId && versionPrinted(line, q.text) === t), seed).toEqual([]);
+      } catch (e) {
+        failures.push(`${seed}: ${String(/** @type {Error} */ (e)?.message).split('\n')[0]}`);
+      }
     }
+    expect(failures, 'both towns (the true count: each ran)').toEqual([]);
   }, 120_000);
 
   it('a house\'s winning version, marked card-not with a list holding its own id, or a house word it does not hold (dp-village-5)', async () => {
