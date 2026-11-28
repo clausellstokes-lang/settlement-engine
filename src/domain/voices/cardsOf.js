@@ -46,6 +46,7 @@ import { legitimacyCrisisOf } from '../facts/legitimacyCrisis.js';
 import { powerNameWithArticle } from '../display/powerSentenceName.js';
 import { crisisCardId, institutionCardId, personCardId, powerCardId, tensionCardId, traditionCardId } from './cardIds.js';
 import { factionArchetype } from '../factionArchetypes.js';
+import { NPC_UNAVAILABLE_STATUSES } from '../entities/npcs.js';
 
 /** The tabs a quote can sit on, in the plan's order (ruling 8: the crisis card first, then tab order). */
 export const VOICE_TABS = Object.freeze(['crisis', 'institutions', 'power', 'npcs', 'traditions', 'history']);
@@ -123,13 +124,23 @@ const str = (v) => (typeof v === 'string' ? v.trim() : '');
 const rec = (v) => (v && typeof v === 'object' ? /** @type {Record<string, any>} */ (v) : {});
 
 /**
- * A named person of the record the plan may sign a quote with: named, not ousted, and whose house the public may see
- * (`cardPowers.js :: isHousePublic`: VOICES-CARDS' D, "the one function"). A veiled face is never a speaker.
+ * THE CHAIR'S RULING V-4 (A): a person not in town says nothing. The availability union, READ and never re-typed
+ * (`entities/npcs.js :: NPC_UNAVAILABLE_STATUSES`: dead, exiled, jailed, removed), and 'missing', consumer-paired with its
+ * reason as `worldPulse/envoyCasting.js` pairs it: a missing person is absent from the settlement and cannot be asked.
+ * `active` and `retired` speak.
+ */
+const UNAVAILABLE_SPEAKER_STATUSES = new Set([...NPC_UNAVAILABLE_STATUSES, 'missing']);
+
+/**
+ * A named person of the record the plan may sign a quote with: named, not ousted, in town (V-4 (A)), and whose house the
+ * public may see (`cardPowers.js :: isHousePublic`: VOICES-CARDS' D, "the one function"). A veiled face is never a speaker.
+ * The liar is chosen through the same test.
  * @param {unknown} npc @returns {boolean}
  */
 export function isLawfulSpeaker(npc) {
   const n = rec(npc);
-  return !!str(n.name) && !!str(n.id) && !n.ousted && isHousePublic(/** @type {never} */ (n));
+  return !!str(n.name) && !!str(n.id) && !n.ousted && !UNAVAILABLE_SPEAKER_STATUSES.has(str(n.status))
+    && isHousePublic(/** @type {never} */ (n));
 }
 
 /**

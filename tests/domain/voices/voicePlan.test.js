@@ -307,6 +307,25 @@ describe('the chair\'s ruling V-3 (C): the voices fill {crisisNoun} with the BAR
   });
 });
 
+describe('the chair\'s ruling V-4 (A): a person not in town says nothing', () => {
+  it('THE READER\'S PLANT: every quoted person marked dead (or exiled, jailed, removed, missing) signs nothing, the liar too', () => {
+    for (const status of ['dead', 'exiled', 'jailed', 'removed', 'missing']) {
+      for (const { seed, s, plan } of plans()) {
+        const quoted = new Set([...plan.quotes.values()].map((q) => q.speaker.id));
+        const t = structuredClone(s);
+        for (const n of t.npcs) if (quoted.has(n.id)) n.status = status;
+        const after = voicePlanOf(t, { audience: OWNER_AUDIENCE });
+        expect([...after.quotes.values()].filter((q) => quoted.has(q.speaker.id)).map((q) => q.speaker.name), `${seed} ${status}`).toEqual([]);
+      }
+    }
+  });
+  it('an active or retired person still speaks', () => {
+    const t = structuredClone(born.get('dp-city-59'));
+    for (const n of t.npcs) n.status = 'retired';
+    expect(voicePlanOf(t, { audience: OWNER_AUDIENCE }).quotes.size).toBeGreaterThan(0);
+  });
+});
+
 describe('THE LIAR (ruling 11)', () => {
   it('is at most one a town: a lawful person with a criminal tie, on their own house\'s card, with the DM\'s note', () => {
     let seen = 0;
