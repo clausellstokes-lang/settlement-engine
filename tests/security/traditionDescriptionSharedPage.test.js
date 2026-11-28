@@ -175,6 +175,43 @@ describe('CTR9: the owner\'s set and the reader\'s descriptions travel as text',
     for (const [form, veil] of veils) expect(deriveFoundingTraditions(applyVeil(pub, veil)).map((r) => r.name), form).toEqual(owner);
   });
 
+  // THE TWIN's FLOOR ARM (RULING K1b-5, from READER 124's finding 7). On this town as born no hidden house bears on a need the
+  // founding draw asks, so the arm above proves the KEY and not the floor: a draw that asked the FULL record (READER 124's
+  // mutant M4, `genesis.js :: heldBy` over `factsOf(settlement)`) passes it. This arm plants what the born town lacks: its
+  // markets replaced by ONE house of the hideable class that the catalogue tags market (a criminal "Weekly market", as UNIT 4b
+  // plants it), so the draw's market motifs meet a need only that house answers. The derived founding set of this 0.10.0
+  // record is then the SAME with every hideable house shown and hidden whole, and EQUALS the owner's stamped set (and the set
+  // derived from the party link's served document): only because the draw asks the floor, which holds no hideable house.
+  it('0.10.0 TWIN, THE FLOOR ARM: a hideable house the market motifs would need, planted as the only market: the derived set is the same shown and hidden, and is the owner\'s stamped set', () => {
+    const HOUSE = { name: 'Weekly market', category: 'Criminal', priorityCategory: 'criminal' };
+    const plantWith = (house) => ({ ...t, institutions: [...t.institutions.filter((i) => !isMarketInstitution(i)), { ...house }] });
+    const planted = plantWith(HOUSE);
+    const hideable = planted.institutions.filter((i) => isHideableHouse(i));
+    const hidden = applyVeil(planted, new Set(hideable.map((i) => `card:institution:${CARD_KINDS.institution.idOf(i)}`)));
+    // the premise: a 0.10.0 record; the plant is of the hideable class and the town's only market; the hide takes every
+    // hideable house whole (the born town's own and the plant)
+    expect(planted.generatorVersion).toBe('0.10.0');
+    expect(isHideableHouse(HOUSE)).toBe(true);
+    expect(planted.institutions.filter((i) => isMarketInstitution(i)).map((i) => i.name)).toEqual([HOUSE.name]);
+    expect(hideable.length).toBeGreaterThan(1);
+    expect(hidden.institutions.filter((i) => isHideableHouse(i))).toEqual([]);
+    // THE PROPERTY
+    const shownSet = deriveFoundingTraditions(planted).map((r) => r.name);
+    const savedPlant = withPublicProse(planted, composePublicProse(planted));
+    const stamped = savedPlant.publicProse.blocks.traditions.map((r) => r.name);
+    expect(shownSet.length).toBeGreaterThan(0);
+    expect(deriveFoundingTraditions(hidden).map((r) => r.name), 'every hideable house hidden whole').toEqual(shownSet);
+    expect(stamped, 'the owner\'s stamped set').toEqual(shownSet);
+    expect(deriveFoundingTraditions(partyLink(savedPlant)).map((r) => r.name), 'derived from the party link\'s served document').toEqual(shownSet);
+    // CONTROL (the plant reaches the draw): a NON-hideable catalogue market in its place draws a different set, one with a
+    // rite on the market element
+    const MARKET = { name: 'Weekly market', category: 'Economy' };
+    expect(isHideableHouse(MARKET)).toBe(false);
+    const control = deriveFoundingTraditions(plantWith(MARKET));
+    expect(control.some((r) => r.coreMotif?.element === 'market'), 'a market rite over the non-hideable market').toBe(true);
+    expect(control.map((r) => r.name)).not.toEqual(shownSet);
+  }, 120000);
+
   it('every key under the drawn traditions is clear of the private-key denylist (the projection keeps them all)', () => {
     const served = toPublicSafe(saved);
     expect(served.publicProse.blocks.traditions).toEqual(saved.publicProse.blocks.traditions);
