@@ -77,7 +77,8 @@ Every number below is from my own scripts unless a line says it is the FIRST REA
   900. `economyStateProse` called bare differs in 214 towns, and only in the unprinted provenance: the rung unit's
   `pieces[0].vid`/`index` (the base counted the index into SOLVENT_LINES' filtered copy, S-B into the whole pool; e.g. C dp-thorp-2,
   COMFORTABLE v4 printed on both trees, provenance index 1 -> 3; the stamp's `shippedProseOf` drops provenance). A NIT for (10):
-  the field is named `vid` and holds an index on both trees. The rendered S-B sample (every sixth town of C and V): below.
+  the field is named `vid` and holds an index on both trees. V (16:50 UTC): the stamp 0 of 900, the PDF's prose 0 of 900, provenance only
+  in 64. The rendered S-B sample (every sixth town of C and V): below.
 
 ## THE DELTAS' AT-ONCE-2 PLANTS on FINAL b2a9010fe (CONFIRMED by render, 14:56 UTC; `tools/hS.jsx`, `bootS.mjs`, `scripts/an-at2.mjs`:
 ## the owner's page and a fresh shared page through the tree's OutputContainer; the search box typed with each house's own name and
@@ -288,3 +289,110 @@ Every number below is from my own scripts unless a line says it is the FIRST REA
   `institution:desc:house` only); in a born record the row in `defenseProfile.institutions.<kind>[]` IS the house (one object), so the
   guard holds; after a save (a JSON round trip) it is a separate object that carries its own `_userEdits`, the ledger's walk does not
   visit it, and `printRecord.js` (its defence copies) and `DefenseTab.jsx :: ForceCard` re-answer it by its text.
+- THE CHAIR's RULING (its message of 16:16 UTC, read 16:17): S-A-5 (record 7398db67d): "a house's copy is the same house; whether a
+  description is the DM's is asked of the house through the ledger's one reader, and an edited description prints as typed on every
+  surface"; SURVEY-FINAL cures it on top of its merge of the line (points 122 and 123 landed: 14f4acfd7); a short delta read to come.
+  Kept as a numbered finding with its plant.
+
+## (9) THE TESTS — MUTANTS, one edit of one cure each, in scratch copies of the tips (CONFIRMED, 15:56 to 16:17 UTC; `scripts/mutants.mjs`,
+## `mutants.json`; the named test files run by vitest with the json reporter; each file restored after; baselines 0 red)
+TABLE a518d4244 (baseline 50 cases | 105 cases in six files, 0 red):
+- HELD: T1 S-B, COMFORTABLE v1 without `no place debt`: 4 new reds (viabilityTruePage x3, claimExclusions.walker); T2 the desks' door
+  answers `place debt` false: 7; T3 `nothing laid by` false: 5; T5 S-B2, STRONG v1 without `no place debt`: 2; T7 S-B-3 reverted ("keeps
+  nothing back"): 2; T8 S-C, the table without its `place debt` row: 4; T9 the walker's words without "pays its (own )?way": 3; T10 the
+  census's keyed pools without the Weak survival pool: 1.
+- HELD BY NOTHING (a finding, sent 16:17 UTC): the `place debt` NEED of each of S-B2's FIVE debt lines: T4 STRONG v14, T6 COMFORTABLE v5,
+  T11 C3 v4, T12 C3 v5, T13 MODERATE v5, each with the mark removed: 0 new reds of 105. A debt line printing where nothing is owed would
+  land green: the walker reads `said` words on the money side only, and the census cannot see a line that declares nothing.
+FINAL b2a9010fe (baseline 39 cases in nine files, 0 red):
+- HELD: F1 no description re-answered: 8 reds; F2 no hook re-answered: 6; F3 the PDF handed the stored record: 1 (the gate walker's ARM
+  2); F4 S-A-3 removed: 1; F6 the search card told "owner" on every page: 2; F7 the force card printing `i.desc`: 2 (its component test
+  and the house-description walker); F8 the shared page re-answering a roster set: 4.
+- HELD BY NONE OF THE NAMED FILES: F5 the reader's default failing OPEN (no audience -> owner): 0 (the walker reds a CALLER that states
+  none, ARM 1; the default's own direction is pinned by no behaviour test); F9 the Tonight sheet composed from the stored record
+  (`TableView.jsx` without `printRecordOf`) and F10 the owner's Plot Hooks tab ungated: 0 in the named files; re-run against every test
+  that touches the Tonight sheet (39 files) and the Plot Hooks tab (11): below.
+THE MERGE: the survey's walkers and tests on the scratch merge (pageClashCensus.walker, claimExclusions.walker, claimExclusions,
+finalLinesPrintGate.walker, houseDescReader.walker): 16 passed, 1 RED, the one the first reader foresaw **[R1]**:
+`pageClashCensus.walker.test.js` "the fixed sample ... prints exactly the register's rows": "SAMPLE C:dp-hamlet-26: register ["guild"],
+now []" (FINAL's hook gate cures the guild clash the sample pins); the sample's prosperity row prints 1 (C dp-hamlet-33). The register
+is to be re-taken by its door at the join.
+- THE CHAIR's RULING (its message of 16:18 UTC): S-B-4: "a line that says a tabled claim declares it, and the walker holds both sides
+  of every row that has words (the debt's own words require `needs: place debt`, "nothing laid by" and its kin require `needs: nothing
+  laid by`), with a case per new line that your five mutants red"; SURVEY-TABLE builds it on top of its merge of the line; a short
+  delta read with FINAL's S-A-5 to come.
+- F9 and F10 RE-RUN AGAINST EVERY TEST THAT TOUCHES THEM (16:30 UTC): F9b the Tonight sheet composed from the stored record, against
+  the 39 files that name TableView, composeTonightSheet or SessionMode (583 cases; baseline 4 red, all `writerReach.walker`, FINAL's
+  named red for the join): NEW REDS 0. F10b the owner's Plot Hooks tab ungated, against the 11 component and dossier files that name
+  the tab (102 cases): NEW REDS 0. SO FOUR OF FINAL's PRINT-SITE CURES ARE HELD BY NO TEST: the Tonight sheet's and the Plot Hooks
+  tab's gates (and, by the same walker rule, Session Mode's, which calls the same two), and the reader's fail-closed default (held only
+  at the callers, by the walker's source scan). The finalLinesPrintGate walker knows a gate by the string `printRecordOf(` **[R1]** and
+  lists neither TableView nor the Plot Hooks tab among the callers it holds.
+
+## (1) FINAL b2a9010fe AGAINST THE BASE, CORPUS C — CONFIRMED (rendered, 16:38 UTC; `scripts/an-diff.mjs`)
+- RECORDS 900 of 900 equal; THE STAMP 900 of 900 equal (FINAL works at view). ONE TOWN MOVES, C dp-hamlet-26 (its "Guild War" hook
+  dropped, no guild): owner Plot Hooks 2 lines, PDF 9, Foundry 3, Session 2; SHARED PAGE 0 (no hook rides a share), TONIGHT 0, THE
+  BASE-STAMPED PAGE 0. Every line is that one hook and what it carried: the hook; its card's heading "Economic Event" (FINAL's PROOF
+  names it); the counts ("Ten hooks to pull; most of them belong to its history and its tensions (9)." -> "Nine ... (8).", "10 hooks"
+  -> "9", "9" -> "8 hooks"); the PDF card's number "09" and priority "Low"; AND THE PDF's HISTORY CHAPTER LOSES ONE "Still relevant
+  today" (the Guild War's): `domain/display/historyOpenThreads.js :: eventHasOpenThread` calls an event open while it carries any
+  stored hook, the PDF reads the gated record, and THE OWNER's HISTORY TAB, which reads the record as stored, still draws that event's
+  open dot ("· still relevant today" in its title). Screen and PDF disagree on that one mark (C dp-hamlet-26; V dp-hamlet-106 by the
+  same hook): not said by the commits (10). LINES NO UNIT EXPLAINS: 0 (all twelve are the one dropped hook's own).
+
+## (10) WHAT THE COMMITS CHANGE THAT THEIR MESSAGES DO NOT SAY (by reading the diffs, each item executed where it prints)
+- TABLE 6cb01c881 (S-B, "the two missing claims are atoms; ...; SOLVENT_LINES retired") ALSO EDITS THE BUILD: `vite.config.js ::
+  FIRSTPAINT2_LAZY_DOMAIN` gains `/src/domain/facts/nothingLaidBy.js` (the new leaf kept out of eager engine-core; the file's own comment
+  says why, the message does not). The real build: engine-core +0.18 kB, first paint's closure unmoved but for factVocabulary.
+- TABLE S-B: the economy desk's rung unit's unprinted provenance (`pieces[0].vid`/`index`) moves in 214 of C's 900 (an index into the
+  whole pool, not into SOLVENT_LINES' copy); nothing printed moves (the stamp and the PDF's prose byte-equal 900/900). A nit.
+- TABLE S-B (6cb01c881): COMFORTABLE v2's only mark `colour` is replaced by the two atoms (its test says "no longer colour").
+- FINAL S-A-2: `TableView.jsx` and `SessionMode.jsx` call `printRecordOf(settlement)` whatever page they sit on, and `printRecordOf`
+  states the OWNER's audience for every house; on a shared page the Table View is handed the projection (OutputContainer's
+  `activeSettlement`). Harmless today (a reader's record carries no stored hook, and the Tonight sheet prints no house description),
+  but S-A-4 (1)'s rule ("every caller states its audience") does not reach `printRecordOf`'s callers.
+- FINAL S-A (site 2): the PDF's History chapter drops "Still relevant today" for an event whose only stored hook the gate drops, while
+  the owner's History tab keeps its open dot (C dp-hamlet-26, V dp-hamlet-106; above).
+- FINAL S-A-4 (2) (d2ca58a45, "one reader for a house's description") ALSO RE-ANSWERS THE DEFENCE PROFILE's COPIES in `printRecord.js`
+  (the message says "one reader"; the copies are its new reach): the at-once finding (8) above.
+
+## THE DELTAS ON THE LINE (asked 16:49 UTC; the line 14f4acfd7, points 122 and 123 landed): TABLE 41d8aa4f0, FINAL 56dafd580 (CONFIRMED)
+- BOTH HOLD THE LINE (`git merge-base --is-ancestor 14f4acfd7`); `package.json`/lock equal to the base on the line and both tips.
+- THE MERGE OF THE TWO MERGED TIPS (scratch `rs-merge2`: 41d8aa4f0 with `git merge --no-commit --no-ff 56dafd580`): "Automatic merge
+  went well"; NO CONFLICT; 67 files staged (52 added, 15 modified). Nothing resolved by judgement.
+- S-A-5, THE YUGUAN PLANT (C dp-town-10, the Town watch edited to "...hold the gates.", the record refusing it), every surface as before,
+  born and saved: FINAL 56dafd580: 16 of 16 readings print the DM's words, 0 re-answered; the merge of the merged tips: 16 of 16.
+- S-B-4, MY FIVE MUTANTS on a scratch copy of 41d8aa4f0 (the same finds, all five matched once; the same six files, now 123 cases,
+  baseline 0 red): T4 STRONG v14 3 new reds; T6 COMFORTABLE v5 4; T11 C3 v4 4; T12 C3 v5 4 (each: the new per-line case in
+  viabilityTruePage "each of S-B2's five debt lines prints where the place owes, and is refused by `place debt` where it does not",
+  T13 MODERATE v5 3 (the same three): ALL FIVE RED NOW (0 of 105 red on a518d4244);
+  the walker's both-sides case and its "THE READER'S FIVE MUTANTS" case; T11 and T12 also the 122-B-2 innocent town C dp-village-19).
+
+## (1) TABLE AGAINST THE BASE, CORPUS V — CONFIRMED (rendered, 17:07 UTC)
+- RECORDS 900 of 900 equal. THE STAMP differs in 83 towns (economy:economics 76, defense:threat 18). OWNER 118 lines in 83 towns: S-B2
+  100, "slot filled" 18 (the 18 empty standing tiles of V now speak); SHARED PAGE the same 118; PDF 136: S-B2 100, filled 34, and 1 pair
+  my explainer did not take (V dp-hamlet-116: the filled tile's line woven in front of its neighbour in the PDF: "The hamlet lives
+  comfortably from year to year, with no money set aside for a bad one. Feeding Polako costs it. ..."): S-B2's, by reading. FOUNDRY,
+  TONIGHT, SESSION, THE BASE-STAMPED PAGE: 0. LINES NO UNIT EXPLAINS: 0.
+- THE SIX LINES, towns of V (owner = share = PDF): C3 v4 16, C3 v5 18, MODERATE v5 15, COMFORTABLE v5 10, COMFORTABLE v6 39, STRONG
+  v14 15: the builder's own counts, reproduced exactly.
+
+## (5) S-B2's LINES READ COLD ON V (CONFIRMED, 17:08 UTC)
+- FALSE OF THEIR TOWN ONLY IN THE HOOK-LEG TOWNS (122-B-5's): C3 v4 6, C3 v5 3, MODERATE v5 3, COMFORTABLE v5 3, STRONG v14 3; else true.
+  COMFORTABLE v6: 39 towns (Weak 38, Critical 1), true of each; beside it only food lines ("... shared or put by." 2, "... with little
+  left over." 1). No tab prints two S-B2 debt lines; 18 towns print one beside another sentence of the place's debt (Economics 13,
+  Daily Life 15).
+
+## (3) THE BLIND CLASSES ON V (CONFIRMED by reading every hit page, 17:09 UTC): (b) 18 pages, (c) 50
+- (b) REAL, all three in TABLE's later S-D measure (`S-D-MONEY.md`, de588c031): C1 v2 "... lives on a broad base of trades and ends each
+  year with money to spare." beside a debt in force (1); PROSPEROUS v3 "There is money here ..." beside a debt in force (1); WEALTHY v1
+  "Naglholm has reserves deep enough to ride out most of what could happen to it." beside its outside debt and STRONG v14, V dp-city-126.
+  NOT A CLASH: STRONG v14 (10), "anyone with money to spare could buy their goodwill" (3, others' money), the townsfolk's bank savings
+  (2), two siege lines drawn on the siege.
+- (c) NO REAL CLASH: the graveyard's "whatever their standing" (23), "Wealthy families paying poorer ones ..." (13), the lord's officer
+  who "remit[s] what it owes" (5), "rich merchant houses" (2), "the ailing poor" (2), arrival scenes whose "short of coin" is a buyer's
+  (3), a past guild compact in History (1), a past Debt Crisis quote (1).
+- RECORDS AGAINST THE LINE (`tools/hB.jsx`, `bootB.mjs`: every birth of C and V on the line 14f4acfd7, on 41d8aa4f0 and on
+  56dafd580, sha256 of each born record): TABLE 900 of 900 equal on C and 900 of 900 on V; FINAL 900 of 900 on C and on V: RECORDS MOVED 0
+  ON EACH MERGED BRANCH. (The line itself differs from 777733a2a in 261 | 226 births: point 123's birth cures, as landed.)
+- Sent to the chair 17:17 UTC.
