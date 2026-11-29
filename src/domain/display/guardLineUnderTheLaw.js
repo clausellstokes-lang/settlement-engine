@@ -227,7 +227,9 @@ function familiesHeldOf(record) {
   const bornRows = factions.filter((f) => !renamed.includes(f));
   const names = bornRows.map((f) => /** @type {{ faction?: unknown } | null} */ (f)?.faction);
   if (names.some((n) => typeof n === 'string' && NOBLE_NAMES.has(n))) return true;
-  const renamedNames = renamed.map((f) => /** @type {{ faction?: unknown } | null} */ (f)?.faction).filter((n) => typeof n === 'string' && n !== '');
+  /** @type {string[]} */
+  const renamedNames = [];
+  for (const f of renamed) { const n = /** @type {{ faction?: unknown } | null} */ (f)?.faction; if (typeof n === 'string' && n !== '') renamedNames.push(n); }
   // the fields a tension states of the place, by name (a list, as the whole-tension read before it named none)
   const said = ['description', 'specificIssue', 'factions', 'lastingEffects'];
   const raw = r?.history?.currentTensions;
@@ -236,7 +238,9 @@ function familiesHeldOf(record) {
     : raw;
   const held = JSON.stringify([names, r?.conflicts, tensions, r?.stress, r?.powerStructure?.recentConflict]) ?? '';
   // the cascade wrote a renamed power's new name into the prose: those words are the DM's name, not the place's families
-  return FAMILIES_NAMED.test(renamedNames.reduce((t, n) => t.split(JSON.stringify(n).slice(1, -1)).join(' '), held));
+  let unnamed = held;
+  for (const n of renamedNames) unnamed = unnamed.split(JSON.stringify(n).slice(1, -1)).join(' ');
+  return FAMILIES_NAMED.test(unnamed);
 }
 
 /** @param {string} text @param {unknown} record @returns {string} */
