@@ -742,7 +742,10 @@ describe('V-9 (13)-a: the seat card\'s state is the page\'s own word for the sea
         expect(/** @type {any} */ (c).band, `${seed} ${c.label}: the page's band`).toBe('Holding');
         expect(c.state, `${seed} ${c.label}`).toBe('seat-secure');
         const q = plan.quotes.get(`power:${c.id}`);
-        expect(q?.lineId || '', `${seed} ${c.label}`).not.toMatch(/^SAID\.power\.seat-contested\./);
+        // anchored by the walker's own rule: the card draws the secure pool (the anchor) and not the contested one, and the
+        // printed line, where one prints, is the secure pool's
+        expectAbsentWithAnchor(c.pools, 'power.seat-contested', 'power.seat-secure', `${seed} ${c.label}`);
+        if (q) expect(q.lineId, `${seed} ${c.label}`).toMatch(/^SAID\.power\.seat-secure\./);
         expect(Object.values(NO_RIVAL).includes(q?.text || ''), `${seed} ${c.label}: "${q?.text}"`).toBe(false);
       }
     });
