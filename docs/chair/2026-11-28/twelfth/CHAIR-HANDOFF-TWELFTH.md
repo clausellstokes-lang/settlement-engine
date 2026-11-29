@@ -318,3 +318,13 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   local line; IT IS PUSHED AFTER CI's RUN ON d41511438 IS READ (a push now would start a second run on the pull request's head).
   The reader's split on 120 C births: the line against the tip with every key off: 0 lines; K1 alone 15,360 gone and come on
   every surface; K1b alone on three surfaces only (the Traditions tab, its shared twin, the traditions' search rows).
+- 01:23 UTC on 2026-11-29: **THE OWNER: "As I said and for the future I defer all judgement to you. What are your thoughts regarding the architecture?"** THE
+  CHAIR's ANSWER, IN SHORT (from what it read, not the whole codebase): strong: declared lines and the one door; cures at view
+  time; the corpora and registers. FOUR WEAKNESSES behind most of the night's faults: the shared payload is made by STRIPPING the
+  owner's record (build it by allow-list); the same entity is stored in TWO homes; NAMES are used as identity (powers and houses
+  have no id); sentences are stored as TEXT at birth and matched by wording later. Proposed: no rewrite; before the release the
+  payload by allow-list (most of the share veil's lane) and a DECISION on ids for powers and houses (after the release it is a
+  migration of saved towns); after it, one home per entity and stored lines as id plus slots. OWED TO HIM: a short written
+  proposal with the cut line.
+- THE CHAIR DECIDED TO CARRY LEDGER-LEAK's PATCH AND ITS OWN PERMISSION CHECK REFUSED THE FIRST STEP: THE REFUSAL STANDS (the leak's
+  ruling file). CI's run on d41511438 (run 46208467574, number 1307) was still in progress at 01:28 UTC.
