@@ -317,7 +317,8 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   mutant); the name replaced by the placeholder was a stored person's, not a neighbour's. CORRECTED in `LANDINGS-SIXTH.md` on the
   local line; IT IS PUSHED AFTER CI's RUN ON d41511438 IS READ (a push now would start a second run on the pull request's head).
   The reader's split on 120 C births: the line against the tip with every key off: 0 lines; K1 alone 15,360 gone and come on
-  every surface; K1b alone on three surfaces only (the Traditions tab, its shared twin, the traditions' search rows).
+  32 of the 65 surfaces its harness reads (CORRECTED at 02:35 UTC on 2026-11-29 by the reader itself: this line first said "every
+  surface"); K1b alone on 5 (the Traditions tab, its shared twin, the three search-row sets).
 - 01:23 UTC on 2026-11-29: **THE OWNER: "As I said and for the future I defer all judgement to you. What are your thoughts regarding the architecture?"** THE
   CHAIR's ANSWER, IN SHORT (from what it read, not the whole codebase): strong: declared lines and the one door; cures at view
   time; the corpora and registers. FOUR WEAKNESSES behind most of the night's faults: the shared payload is made by STRIPPING the
@@ -408,3 +409,9 @@ docs file) is NOT read; it is read with the next landing's run. **THE RECORD:** 
 **A CHAIR AFTER A SUMMARY** starts here and reads the dated bullets above W8 only for a ruling's own words; the rulings themselves
 are in the lanes' files (`rename/RULINGS-RENAME-BUILD.md`, `survey/RULINGS-*.md`, `twelfth/ledger-leak/RULING-LEDGER-LEAK.md`,
 `twelfth/RULING-IDS-AT-BIRTH.md`). The check-in is a one-shot: SET THE NEXT ONE EACH TIME (`send_later`, 60 minutes).
+- 02:39 UTC on 2026-11-29: **READER 124 HAS ENDED: "7 findings; 124 stands"** (6aedcf083; the rename rulings file holds its FINAL's numbers and its
+  verdicts on my rulings; four not-right items sent to 124c). **W-10 AMENDED ON ITS READ: a served plain counter lets a reader count
+  hidden houses by the gaps; the id is opaque, the same on both pages; old towns get ids on the owner's record only.** **V-6-a
+  CLOSED WITH NO WRITER:** the seat's 33 cards are V-2's design; one transactional line for the slave revolt is drafted by the
+  builder and ruled by the chair. K2-12: the tail found a JOIN on a headline's wording (`isMetronomeRepeat`); its plan taken.
+  SEVEN SEATS NOW. THE IDS' DESIGN SEAT STARTS WHEN 124b's K8 TABLE IS IN.

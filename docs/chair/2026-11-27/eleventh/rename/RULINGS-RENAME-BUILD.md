@@ -619,3 +619,18 @@ wording is named for after the release. (c) "No reader joins on `settlementNames
 (name fields left stale, sentences rewritten, the 16 × 10 line counts equal). (d) A rename before `campaignsLoaded`: executed
 before anything is built for it; reported; no queue invented. (e) The record's two homes stay OPEN: READER 124 is asked to send its
 "store's own apply" recipe to the tail directly.
+
+### READER 124 (THE SECOND SEAT) HAS ENDED: ITS FINAL (02:39 UTC on 2026-11-29; origin `lane/reader-124-2026-11-28` at 6aedcf083, `rename/reader/JOIN-READER-124.txt`)
+**"7 findings; 124 stands."** By its own runs at 6c270dcfb: security 64 of 64; M4 reds 5 of 64; M5 1 red; `tests/lint` whole, the
+line's four (3,426 of 3,430). Renames on 200 C and 200 V towns: beyond the name 0 of 195 and 0 of 198 ASCII-initial towns; the old
+name printing 0; back 200 of 200 each; the imported copy 0 lines. THE PERSON: C 0; V 2 towns, 12 lines (a born name holding its
+role, dp-city-21). Pages, 120 C and 120 V births: keys off, 0 lines of 1,187,000; K1 alone 15,360 and 15,309 lines on 32 and 33 of
+65 surfaces; K1b alone 3,991 and 4,021 on 5. NOT RUN, by the chair's word: all 1,800 births on four trees; the wider mutant
+comparison; V's renames on the line. NOT CHECKED: the whole suite (the chair's four shards did); campaign surfaces; PDF bytes, the
+Foundry zip, saves, AI.
+**ITS VERDICTS ON THE CHAIR's RULINGS:** RIGHT: K2-4 to K2-7, K-REG-2, K1b-5, K1b-7, K1b-8, K2-10, K2-12, K5, K6, K7. NOT RIGHT, each
+sent to the tail (124c) to bring as a cure or a named limit, measure first: K1b-6 too narrow by one case; K2-8's limit PRINTS
+"Quillmarsh keeps the Quillmarsh gate."; K2-9 (b) wider than its need and silent; the person's 12 lines on V. K2-11 too narrow as
+first ruled (widened since). W-10 rule 1 blind to the veil (amended: `twelfth/RULING-IDS-AT-BIRTH.md`).
+**K2-12's PROOF GAINS A PLANTED CASE** (its word: the corpus world does not exercise the shield; a campaign's sentence names other
+towns' people and houses): another member town's person and house whose names hold the renamed town's old name stay unmoved.

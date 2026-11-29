@@ -465,3 +465,10 @@ measures; THESE GATES ARE OWED before the voices can join. Each its own commit, 
   order still varies tempers within a tier, so a moved card changes which temper a later card on its tab prefers). THE CASE NOW
   SAYS: an added line moves a card's speaker only (a) to a person earlier in that card's own order who could say nothing before, or
   (b) by a mouth spent, or (c) by a temper heard, on a card that moved under (a), (b) or (c); nothing outside such a chain.
+
+### V-6-a CLOSED ON THE BUILDER's FILE (02:39 UTC on 2026-11-29; `V6A-FOR-A-WRITER.md` at 7347b62e2: 43 cards, C 24, V 19). NO WRITER SEAT.
+(1) `crisis.seat` (33): NOT A GAP: its five lines take the `not-seat` mouth alone by V-2 (the seat's own do not voice the doubt);
+the card passing to the next tier is the design. A line for a member's own side is new content, after the release. (2)
+`crisis.rising`, transactional, the slave revolt (10): ONE LINE owed; the builder drafts it beside its sisters, the chair rules
+the words, the owner's veto list takes it. (3) The inn pools are 0 at this tip and `crisis.rising` 10 (the chair's list said 14
+and 4): as measured.

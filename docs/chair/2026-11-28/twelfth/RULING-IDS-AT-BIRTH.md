@@ -29,3 +29,19 @@ power's or a house's name serves as its identity; which stored verdicts of K3 an
 124b. A design seat is started when a seat frees; then the ruling reader; then the build, as its own point after 124b and before
 the share veil. K8's other options are withdrawn; K7 (`causeHouses` by the catalogue id) stands: the catalogue id says what a
 house IS, this id says WHICH house.
+
+## W-10 AMENDED BEFORE ANY DESIGN, ON READER 124's READ (02:39 UTC on 2026-11-29; its notes, "W-10 READ", `lane/reader-124-2026-11-28` at 6aedcf083)
+**RULE 1 WAS BLIND TO THE VEIL.** "A plain counter in birth order ... it is served" lets a reader COUNT a hidden house or power by
+the gap its number leaves and by the highest number. The security file already holds this rule for the drawn rites ("THE DRAWN
+ROWS ARE NUMBERED DENSE ... a rite the floor rule drops leaves no gap"), and the tree already salts a veiled face's id with the
+unserved seed.
+**RULE 1 AS AMENDED:** the counter is only how an id is MADE and it is the owner's. WHAT IS STORED AND WHAT TRAVELS IS OPAQUE: it
+shows no order, no gap and no count (the candidate: the counter salted with the town's unserved seed, the tree's own rule for a
+veiled face; the design measures it and may bring a better one). It is the same value on the owner's page and the reader's, so
+both deal the same picks. It is never made from a name. THE DESIGN PROVES, on C and V with houses and powers hidden: from a served
+record alone, the number of hidden entities and the born order cannot be read.
+**RULE 3 AS AMENDED:** a town saved before the ids gets them ON THE OWNER's STORED RECORD (his load, stored at his next save),
+never from a served record: a served roster is the veiled one and a reader's first-load numbering would not be the owner's. An
+id-less served record keeps today's keys (`pickKeyOf`'s own rule) until its owner's next share.
+**ADDED TO THE INVENTORY:** PEOPLE's IDS ARE SPELLED FROM A HOUSE's NAME today ("npc_parish_church"). The design measures what a
+served person's id gives away (a hidden house; a renamed house's born name) and brings it in or names it out.
