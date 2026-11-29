@@ -697,3 +697,7 @@ but no future writerless read there can be seen); nothing outside `viewModel.js`
 **22:35 UTC on 2026-11-29: "JOIN TIP? 51893fdef"** (69524bb69 `survey/table/OSR-LIMIT.md`, the nine named; c58535959 the plants, M1 to M4 each red; 9330dc50b lighting 32,306 to 32,307; named for the
 owner: `proseCorpusBytes` +4,173 raw; lighting parked 509 to 512; the polarity LIMIT). The delta's walkers green, each alone; the gate exits 0 (2,197). Sent to READER SURVEY JOIN,
 with a check that the limit names the three scopes and the 60 reads.
+**22:48 UTC on 2026-11-29: READER SURVEY JOIN on 51893fdef (650724b0e): STANDS IF (1) and (2).** No `src` moved, so births, pages and the census stand. (1) The LIMIT sentence is wider than the measurement:
+two of `crisisHookFor`'s three callers go dark (summarySlice, overviewSlice); viabilitySlice keeps its 32 reads; OverviewTab loses nothing; characterSentence goes dark through
+summarySlice. RULED: state the measurement, not a general law. (2) M7 (the renderer writing `refused: []`) stays green: one `--sample` assertion on V dp-hamlet-84's refused
+note closes it. JOIN-PROOF names the three parked files and the gzip moves (+164, +319). e64f9487a (docs) already names the three scopes.
