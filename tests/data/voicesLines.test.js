@@ -87,7 +87,7 @@ describe('the said lines (the first load, 197 lines, and the second writers\' 65
       for (const x of a.power || []) expect(at(k).power, k).toContain(x);
     }
     expect(Object.keys(CHANGED_WORDS).length).toBe(10 + 24 + 18 + 2); // the second writers' old re-wordings, A 18 and B 6 (G1-8); B2's 20, two on keys above (V-3 (B)); V-7 (13)'s two ("a stranger" struck, 22:18 UTC)
-    expect(Object.keys(CLASS_ANSWERS).length).toBe(9 + 9 + 3 + 1 + 14 + 8 + 22 + 12 + 7 + 11); // V-9 (1): the sweep's eleven power-word rows; // B's inn card words (G1-8), any-short.2's three (14:11), any-short.3 T (V-3 (B)); V-4 (E): crisis.seat's 14 nobody-rules versions, crisis.rising's 8; V-4 (I): the watch's 22 `town watch`, the hall's 12 `keeps records`; V-4 (K): 7 more (watch-ordinary.1 W's own merged into its (I) row)
+    expect(Object.keys(CLASS_ANSWERS).length).toBe(9 + 9 + 3 + 1 + 14 + 8 + 22 + 12 + 7 + 11 + 5); // V-9 (2): the five table rows; V-9 (1): the sweep's eleven power-word rows; // B's inn card words (G1-8), any-short.2's three (14:11), any-short.3 T (V-3 (B)); V-4 (E): crisis.seat's 14 nobody-rules versions, crisis.rising's 8; V-4 (I): the watch's 22 `town watch`, the hall's 12 `keeps records`; V-4 (K): 7 more (watch-ordinary.1 W's own merged into its (I) row)
   });
 
   it('carries every hand-read cell of the second files onto the versions it names (CELL_READING, G1-9)', () => {
@@ -149,7 +149,7 @@ describe('A3 and B3, imported (the chair read and accepted both, 19:04 and 19:05
   const row = (/** @type {string} */ id) => said.find(({ row: r }) => r.id === id)?.row;
   it('A3: six member lines of the secure seat, .9 a body\'s, .12 and .14 a small place\'s', () => {
     for (let n = 9; n <= 14; n++) expect(row(`SAID.power.seat-secure.${n}`)?.speaker, `.${n}`).toEqual(['member']);
-    for (const t of TEMPERS) expect(row('SAID.power.seat-secure.9').versions[t].power, t).toEqual(['a body with members and meetings']);
+    for (const t of TEMPERS) expect(row('SAID.power.seat-secure.9').versions[t].power, t).toEqual(['a body with members and meetings', 'decides round a table']); // the writer's word kept; V-9 (2)'s beside it
     for (const n of [12, 14]) for (const t of TEMPERS) expect(row(`SAID.power.seat-secure.${n}`).versions[t].needs, `.${n} ${t}`).toContain('tier: ≤ village');
     expect(row('SAID.power.seat-secure.9').versions.dismissive.text).toBe('We argue, then we decide.');
   });

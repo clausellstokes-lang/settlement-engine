@@ -478,6 +478,38 @@ describe('V-9 (1): a version that presumes an organised body declares it, so no 
   }
 });
 
+/** V-9 (2) (ruled 03:55 UTC 2026-11-29): the versions that speak of a seat deciding or meeting together declare "decides
+ *  round a table": seat-secure.9's four, and seat-contested.7 dismissive ("Too many meetings, not enough sleep.": its words
+ *  speak of meeting together, the chair's test). */
+const AT_TABLE = Object.freeze({
+  'SAID.power.seat-secure.9 welcoming': 'Round the table, we talk it through until all agree.',
+  'SAID.power.seat-secure.9 transactional': 'Agreeing takes a long evening, but it saves a quarrel later.',
+  'SAID.power.seat-secure.9 cautious': 'We don\'t always agree, but we never say so outside.',
+  'SAID.power.seat-secure.9 dismissive': 'We argue, then we decide.',
+  'SAID.power.seat-contested.7 dismissive': 'Too many meetings, not enough sleep.',
+});
+
+describe('V-9 (2): a seat is said to decide round a table only where its Government house does', () => {
+  it('the five versions hold their words and declare "decides round a table"', () => {
+    const failures = collectSeedFailures(Object.entries(AT_TABLE), ([key, text]) => {
+      const [id, temper] = key.split(' ');
+      const v = /** @type {any} */ (lineById.get(id))?.versions?.[temper];
+      expect(v?.text, key).toBe(text);
+      expect(v?.power || [], key).toContain('decides round a table');
+    });
+    expectNoSeedFailures(failures, 'every table version declares the word');
+  });
+  it('C dp-thorp-110 (a lord\'s reeve, the Feudal Stewardship): the seat card holds its Government house and prints no table version', () => {
+    const s = generateBorn('dp-thorp-110', 'thorp');
+    const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+    const seat = plan.cards.find((c) => c.kind === 'power' && c.pools.some((p) => p.startsWith('power.seat-')));
+    expect(seat?.governments, 'the seat card reads the page\'s Government houses').toEqual(['lord_s_reeve']);
+    const q = plan.quotes.get(`power:${seat?.id}`);
+    expect(q ? Object.values(AT_TABLE).includes(q.text) : false, `the reeve's seat: "${q?.text}"`).toBe(false);
+    for (const c of plan.cards) if (c !== seat) expect(c.governments, `${c.kind}:${c.id}: only the seat card holds them`).toEqual([]);
+  });
+});
+
 describe('THE LIAR (ruling 11)', () => {
   it('is at most one a town: a lawful person with a criminal tie, on their own house\'s card, with the DM\'s note', () => {
     let seen = 0;

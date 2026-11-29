@@ -1000,7 +1000,7 @@ export const SAID_LINES = deepFreeze({
         welcoming: { text: 'Our people have been out every evening, talking to neighbours.', power: ['an organised body'] },
         transactional: { text: 'Every friend we win costs us a favour.' },
         cautious: { text: 'Not everyone who smiles at us will stand with us.' },
-        dismissive: { text: 'Too many meetings, not enough sleep.', power: ['a body with members and meetings'] },
+        dismissive: { text: 'Too many meetings, not enough sleep.', power: ['a body with members and meetings', 'decides round a table'] },
       } },
     { id: 'SAID.power.seat-contested.8', speaker: ['not-member'],
       versions: {
@@ -1106,10 +1106,10 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.power.seat-secure.9', speaker: ['member'],
       versions: {
-        welcoming: { text: 'Round the table, we talk it through until all agree.', power: ['a body with members and meetings'] },
-        transactional: { text: 'Agreeing takes a long evening, but it saves a quarrel later.', power: ['a body with members and meetings'] },
-        cautious: { text: 'We don\'t always agree, but we never say so outside.', power: ['a body with members and meetings'] },
-        dismissive: { text: 'We argue, then we decide.', power: ['a body with members and meetings'] },
+        welcoming: { text: 'Round the table, we talk it through until all agree.', power: ['a body with members and meetings', 'decides round a table'] },
+        transactional: { text: 'Agreeing takes a long evening, but it saves a quarrel later.', power: ['a body with members and meetings', 'decides round a table'] },
+        cautious: { text: 'We don\'t always agree, but we never say so outside.', power: ['a body with members and meetings', 'decides round a table'] },
+        dismissive: { text: 'We argue, then we decide.', power: ['a body with members and meetings', 'decides round a table'] },
       } },
     { id: 'SAID.power.seat-secure.10', speaker: ['member'],
       versions: {

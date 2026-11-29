@@ -120,13 +120,25 @@ export const CARD_NOT_WORDS = Object.freeze({
 });
 
 /**
+ * THE CHAIR'S V-9 (2) (ruled 03:55 UTC 2026-11-29): the seat governments that decide ROUND A TABLE, by catalogue id (the
+ * Government shelf), and the ones that do not. Every Government id of the catalogue is on exactly one list (a lint reds an
+ * id on neither, so a new government is ruled, not defaulted); an id on neither list refuses.
+ */
+export const TABLE_GOVERNMENTS = Object.freeze(['informal_elder_consensus', 'head_of_household_consensus', 'town_council', 'mayor_and_council',
+  'guild_governance', 'guild_consortium', 'merchant_oligarchy', 'city_state_government', 'democratic_assembly']);
+/** One elder by name does not talk it through until all agree (household_elder, village_elder). */
+export const NOT_TABLE_GOVERNMENTS = Object.freeze(['lord_s_reeve', 'lord_s_steward', 'lord_s_appointee', 'noble_governor', 'village_headman',
+  'village_reeve', 'royal_seat', 'city_administration', 'town_crier', 'household_elder', 'village_elder']);
+
+/**
  * THE POWER-KIND WORDS (writer A; the chair's ruling G1-9): a power card answers from its KIND, the canonical archetype the
  * card reads through `domain/factionArchetypes.js :: factionArchetype` (the stored category first, the name after;
  * `cardsOf.js` puts it on the card as `archetype`). Point 124's K3 will make that reader's NAME fallback read `kindNameOf`;
  * these words read whatever `factionArchetype` returns. `kinds`: the kinds that hold it (one of them); `not`: the kinds that refuse it.
  * `body`: the word holds only for a power that is a BODY by the record (the chair's V-4 (J): the card's `body`, read from the
  * page's own fact; a power the page calls "no one body" does not answer it, whatever its archetype).
- * @type {Readonly<Record<string, Readonly<{ kinds?: ReadonlyArray<string>, not?: ReadonlyArray<string>, body?: boolean }>>>}
+ * `governments`: the word holds only where one of the card's Government houses (by catalogue id) is on that list (V-9 (2)).
+ * @type {Readonly<Record<string, Readonly<{ kinds?: ReadonlyArray<string>, not?: ReadonlyArray<string>, body?: boolean, governments?: ReadonlyArray<string> }>>>}
  */
 export const POWER_WORDS = Object.freeze({
   // members, dues and meetings: never military, occupation, criminal, noble, outsider or other; and a body by the record
@@ -135,6 +147,9 @@ export const POWER_WORDS = Object.freeze({
   // meetings, its table, its purse) of ANY kind, a guard or a noble house among them; refused only where the page calls the
   // power no one body. Whether a military body "holds meetings" is read and left
   'an organised body': Object.freeze({ body: true }),
+  // V-9 (2): the seat decides round a table: one of the page's Government houses (the card's `governments`, read from the
+  // owner's record, the one audience that hears quotes) is a table government; no Government house: refused
+  'decides round a table': Object.freeze({ governments: TABLE_GOVERNMENTS }),
   // an occupier is not shut out of the decisions it makes
   'not an occupier': Object.freeze({ not: Object.freeze(['occupation']) }),
   // old-fashioned ways only where the power's nature is so: elders, an old faith, a noble house
@@ -160,12 +175,14 @@ export function cardNotHolds(word, catalogId) {
 /**
  * @param {string} word @param {string | null | undefined} archetype the power card's kind (`factionArchetype`)
  * @param {boolean} [body] whether the power is a body by the record (the card's `body`; V-4 (J))
+ * @param {ReadonlyArray<string>} [governments] the catalogue ids of the page's Government houses (the seat card's; V-9 (2))
  * @returns {boolean}
  */
-export function powerWordHolds(word, archetype, body = true) {
+export function powerWordHolds(word, archetype, body = true, governments = []) {
   if (!archetype || !Object.hasOwn(POWER_WORDS, word)) return false;
   const w = POWER_WORDS[word];
   if (w.body && body === false) return false;
+  if (w.governments && !governments.some((g) => /** @type {ReadonlyArray<string>} */ (w.governments).includes(g))) return false;
   if (w.kinds && !w.kinds.includes(archetype)) return false;
   if (w.not && w.not.includes(archetype)) return false;
   return true;
@@ -175,11 +192,11 @@ export function powerWordHolds(word, archetype, body = true) {
  * Whether a version fits a card: every house word it names holds for the card's catalogue id, every negated house word
  * holds, and every power word holds for the card's kind.
  * @param {{ card?: ReadonlyArray<string>, cardNot?: ReadonlyArray<string>, power?: ReadonlyArray<string> }} version
- * @param {{ catalogId?: string | null, archetype?: string | null, body?: boolean }} card
+ * @param {{ catalogId?: string | null, archetype?: string | null, body?: boolean, governments?: ReadonlyArray<string> }} card
  * @returns {boolean}
  */
 export function cardAdmits(version, card) {
   return (version.card || []).every((w) => cardWordHolds(w, card.catalogId))
     && (version.cardNot || []).every((w) => cardNotHolds(w, card.catalogId))
-    && (version.power || []).every((w) => powerWordHolds(w, card.archetype, card.body !== false));
+    && (version.power || []).every((w) => powerWordHolds(w, card.archetype, card.body !== false, card.governments || []));
 }

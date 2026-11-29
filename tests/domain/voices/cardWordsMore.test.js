@@ -13,7 +13,7 @@
  */
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import {
-  CARD_NOT_WORDS, CARD_WORDS, POWER_WORDS, cardAdmits, cardNotHolds, cardWordHolds, powerWordHolds,
+  CARD_NOT_WORDS, CARD_WORDS, NOT_TABLE_GOVERNMENTS, POWER_WORDS, TABLE_GOVERNMENTS, cardAdmits, cardNotHolds, cardWordHolds, powerWordHolds,
 } from '../../../src/domain/voices/cardWords.js';
 import { FACTION_ARCHETYPES, factionArchetype, supportedFactionArchetypes } from '../../../src/domain/factionArchetypes.js';
 import { catalogIdForName, institutionalCatalog } from '../../../src/data/institutionalCatalog.js';
@@ -66,6 +66,22 @@ describe('the power-kind words of writer A, read through factionArchetype (the s
       expect(powerWordHolds('an organised body', a, false), `${a}, no one body`).toBe(false);
     }
   });
+  it('decides round a table (V-9 (2), ruled 03:55 UTC 2026-11-29): one of the seat\'s Government houses is a table government', () => {
+    expect(powerWordHolds('decides round a table', 'government', true, ['town_council'])).toBe(true);
+    expect(powerWordHolds('decides round a table', 'civic', true, ['lord_s_reeve', 'informal_elder_consensus'])).toBe(true);
+    for (const g of ['lord_s_reeve', 'village_headman', 'household_elder', 'village_elder']) expect(powerWordHolds('decides round a table', 'government', true, [g]), g).toBe(false);
+    expect(powerWordHolds('decides round a table', 'government', true, []), 'no Government house: refused').toBe(false);
+    expect(powerWordHolds('decides round a table', 'government', true, ['an_unruled_government']), 'an id on neither list: refused').toBe(false);
+  });
+  it('every Government id of the catalogue is ruled: on exactly one list, and no list names an id the catalogue lacks', () => {
+    const shelf = [...new Set(Object.values(institutionalCatalog).flatMap((tier) => Object.keys(/** @type {any} */ (tier || {})).filter((k) => k === 'Government')
+      .flatMap((k) => Object.keys(/** @type {any} */ (tier)[k] || {}).map((n) => catalogIdForName(n)))))].sort();
+    expect(shelf.length, 'the catalogue holds a Government shelf').toBeGreaterThan(10);
+    const both = TABLE_GOVERNMENTS.filter((g) => NOT_TABLE_GOVERNMENTS.includes(g));
+    expect(both, 'an id on both lists').toEqual([]);
+    expect(shelf.filter((g) => !TABLE_GOVERNMENTS.includes(g) && !NOT_TABLE_GOVERNMENTS.includes(g)), 'a Government id on neither list: rule it').toEqual([]);
+    expect([...TABLE_GOVERNMENTS, ...NOT_TABLE_GOVERNMENTS].filter((g) => !shelf.includes(g)), 'a listed id the shelf lacks').toEqual([]);
+  });
   it('not an occupier: any kind but occupation', () => {
     for (const a of supportedFactionArchetypes()) expect(powerWordHolds('not an occupier', a), a).toBe(a !== FACTION_ARCHETYPES.OCCUPATION);
     expect(powerWordHolds('not an occupier', null), 'no card kind read: refused').toBe(false);
@@ -75,7 +91,7 @@ describe('the power-kind words of writer A, read through factionArchetype (the s
   });
   it('the reader is factionArchetype, category first', () => {
     expect(factionArchetype({ name: 'Merchant Guilds', category: 'occupation' })).toBe('occupation');
-    expect(Object.keys(POWER_WORDS).sort()).toEqual(['a body with members and meetings', 'an old order', 'an organised body', 'not an occupier']);
+    expect(Object.keys(POWER_WORDS).sort()).toEqual(['a body with members and meetings', 'an old order', 'an organised body', 'decides round a table', 'not an occupier']);
   });
 });
 

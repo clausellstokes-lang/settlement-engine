@@ -171,6 +171,8 @@ export function isLawfulSpeaker(npc) {
  * @property {boolean} body whether a power card's power is a body by the record (V-4 (J)); true on every other card
  * @property {string | null} archetype a power card's kind (`factionArchetype`, the stored category first): what answers a
  *   line's power-kind words (`cardWords.js :: POWER_WORDS`); null on every other card
+ * @property {ReadonlyArray<string>} governments the SEAT card's page's Government houses, by catalogue id (sorted; the owner's
+ *   record, live houses only): what answers "decides round a table" (V-9 (2)); empty on every other card
  */
 
 /**
@@ -192,6 +194,9 @@ export function cardsOf(settlement, options = {}) {
   // (`traditions/traditionDescription.js` names the live houses alone)
   const institutions = /** @type {Record<string, unknown>[]} */ (liveInstitutions(s).filter((i) => i && typeof i === 'object'));
   const instByName = new Map(institutions.map((i) => [str(i.name), i]));
+  // V-9 (2): the page's Government houses by catalogue id, the seat card's fact for "decides round a table" (the plan is the
+  // owner's alone, so the owner's record: every live house; a house with no catalogue id answers nothing)
+  const governments = Object.freeze([...new Set(institutions.filter((i) => i.category === 'Government').map((i) => str(i.catalogId)).filter(Boolean))].sort());
   const faces = facesByHouse(npcs);
   const peopleOf = (/** @type {string} */ house) => npcs.filter((n) => cardHouseOf(n) === house);
   const strata = derivePowerStrata(/** @type {never} */ (s), { audience: 'owner' });
@@ -219,7 +224,7 @@ export function cardsOf(settlement, options = {}) {
   /** @param {Partial<VoiceCard> & { kind: VoiceCard['kind'], id: string, tab: string }} c */
   const push = (c) => { const own = ownOccupiers(c); cards.push(/** @type {VoiceCard} */ ({
     label: '', state: '', pools: [], weight: 'lesser', silent: null, tiers: [], house: null, power: null,
-    fill: {}, wrongedFit: [], npc: null, keeperTier0: null, catalogId: null, archetype: null, body: true, ...c,
+    fill: {}, wrongedFit: [], npc: null, keeperTier0: null, catalogId: null, archetype: null, body: true, governments: [], ...c,
     exclude: new Set([...(c.exclude || []), ...[...occupierPeople].filter((id) => !own.has(id))]),
   })); };
 
@@ -315,6 +320,7 @@ export function cardsOf(settlement, options = {}) {
       tiers, power: name, exclude, fill: fillSeat ? { seat: fillSeat } : {},
       // the power's KIND, read as its card-kind words read it (G1-9; `cardWords.js :: POWER_WORDS`): the stored category first
       archetype: factionArchetype(r.faction || name),
+      governments: isRuler ? governments : [],
       // THE CHAIR'S RULING V-4 (J): whether the power is a BODY, by the record: the fact the page's own leaderless line
       // reads (`people/stressPowerFaces.js :: stressPowerRowOf`'s `leaderless`: the Grain Holders' "It is no one body: …")
       body: !/\bno one body\b/i.test(str(stressPowerRowOf(s, r.faction)?.leaderless)),

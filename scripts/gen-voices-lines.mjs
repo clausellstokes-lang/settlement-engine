@@ -230,6 +230,14 @@ export const CLASS_ANSWERS = Object.freeze(/** @type {Record<string, { needs?: s
   'SAID.power.lesser-standing.4 welcoming': { power: ['an organised body'] },
   'SAID.power.lesser-standing.6 welcoming': { power: ['an organised body'] },
   'SAID.power.seat-contested.7 welcoming': { power: ['an organised body'] },
+  // V-9 (2), ruled 03:55 UTC 2026-11-29: a version that speaks of the seat deciding or meeting together declares "decides
+  // round a table" (the seat card's Government houses, `cardWords.js :: TABLE_GOVERNMENTS`); seat-contested.7 dismissive
+  // ("Too many meetings, not enough sleep.") speaks of meeting together, by the chair's test
+  'SAID.power.seat-secure.9 welcoming': { power: ['decides round a table'] },
+  'SAID.power.seat-secure.9 transactional': { power: ['decides round a table'] },
+  'SAID.power.seat-secure.9 cautious': { power: ['decides round a table'] },
+  'SAID.power.seat-secure.9 dismissive': { power: ['decides round a table'] },
+  'SAID.power.seat-contested.7 dismissive': { power: ['decides round a table'] },
   'SAID.crisis.rising.1 transactional': { crisis: ['slave_revolt'] },
   // the chair's ruling of 02:51 UTC 2026-11-29 (V-6-a's ten insurgency cards, form (C)): .2's transactional keeps its words,
   // its declaration WIDENED to both kinds, as its other three tempers already say the same closed doors under both
