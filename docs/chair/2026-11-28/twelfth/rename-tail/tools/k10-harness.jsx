@@ -11,6 +11,7 @@
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { createElement } from 'react';
 import { appendFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import OutputContainer from 'TREE/src/components/OutputContainer.jsx';
 import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
 import { withPublicProse } from 'TREE/src/domain/display/publicProse.js';
@@ -196,7 +197,10 @@ export async function run(plan, out) {
           if (l.includes(`${base} ${p.role}`)) hits.push({ kind: 'stripped', view: `${side}:${k}`, person: p.name, line: l.slice(0, 220) });
         }
       }
-      line = { seed: row.seed, name: born.name, people: people.length, roleEqualsTitle: people.filter((p) => p.role === p.title).length, namedLines: named, doubled: hits.filter((h) => h.kind === 'doubled').length, stripped: hits.filter((h) => h.kind === 'stripped').length, cell: hits.filter((h) => h.kind === 'cell').length, hits, ms: Date.now() - t0 };
+      const h = (l) => createHash('sha1').update(l).digest('hex').slice(0, 12);
+      const lineHashes = {}; for (const [side, views] of [['owner', O.views], ['share', SH.views]]) for (const [k, lines] of Object.entries(views)) lineHashes[`${side}:${k}`] = lines.map(h);
+      const namedText = {}; for (const [side, views] of [['owner', O.views], ['share', SH.views]]) for (const [k, lines] of Object.entries(views)) { const t = lines.filter((l) => people.some((p) => l.includes(p.name) || l.includes(p.name.replace(/[()]/g, (c) => `\\${c}`)))); if (t.length) namedText[`${side}:${k}`] = t; }
+      line = { seed: row.seed, name: born.name, people: people.length, lineHashes, namedText, roleEqualsTitle: people.filter((p) => p.role === p.title).length, namedLines: named, doubled: hits.filter((h) => h.kind === 'doubled').length, stripped: hits.filter((h) => h.kind === 'stripped').length, cell: hits.filter((h) => h.kind === 'cell').length, hits, ms: Date.now() - t0 };
     } catch (e) { try { cleanup(); } catch { /* */ } line = { seed: row.seed, error: String(e?.stack || e).slice(0, 1500) }; }
     appendFileSync(out, `${JSON.stringify(line)}\n`);
     console.log(`${new Date().toISOString()} ${row.seed} ${line.ms ?? line.skip ?? 'ERR'}`);

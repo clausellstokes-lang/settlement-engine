@@ -40,3 +40,30 @@ AND IT BEARS ON THE RENAME, a finding for the chair (`tools/k10-possessive-probe
 - the possessive form stays (2 of 2);
 - the FULL old name stays once, in that same description ("Masao Deng (the brewer) has voted with …").
 - The person's rename does not reach that sentence. Measured on one town, not counted across the corpus.
+
+## AFTER THE BUILD (544c94545; the proof written 06:24 UTC on 2026-11-29)
+The build: the chair's ruling of 05:13; red first at 05824de4c (`tests/domain/nameHoldsItsRole.test.js`, 3 of 3 red, 3 of 3 green).
+The proof by render, every town holding such a person on plan-C and plan-V:
+- base: 05824de4c, built from the scratch worktree;
+- cure: 544c94545;
+- `tools/k10-harness.jsx`, now with a hash of every line of every view;
+- `tools/analyze-k10-proof.mjs`, printing `results/k10-proof.txt`.
+
+CONFIRMED by execution.
+
+| measure | C | V |
+|---|---|---|
+| towns rendered (errors) | 61 (0) | 67 (0) |
+| DOUBLED lines, base -> cure | 17 -> 0 | 42 -> 0 |
+| lines gone / lines come, all views, owner and share | 17 / 17 | 42 / 42 |
+| towns whose pages move | 8 | 12 |
+| towns where the lines moved differ from the doubled lines | 0 | 0 |
+| by view (gone) | PDF 5, Foundry quick reference 5, Traditions 3, Power 2 + 2 | PDF 6, Foundry 6, Traditions 6, Power 12 + 12 |
+| births (1,800, sha1, against the base) | 900 identical | 900 identical |
+
+How the cured lines read:
+- "Itzel Hau (the alewife), second of Free Elder Council, comes first."
+- "It takes place at the mill, with Yafang Song (the miller) presiding."
+- "The seat: Clodia Caesar (the quarry master), Elder", where the office is kept and the title dropped.
+
+Towns without such a person cannot move: the helper answers false without a bracket.
