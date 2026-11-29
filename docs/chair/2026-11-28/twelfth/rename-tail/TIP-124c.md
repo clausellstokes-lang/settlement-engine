@@ -1,6 +1,6 @@
 # RENAME-TAIL TIP? 124c at 47be9bf82 (written 18:43 UTC on 2026-11-29)
 
-Branch: lane/stack-124c-rename-tail-2026-11-29, cut at d41511438, 52 commits. The reader reads from this file. Each unit's
+Branch: lane/stack-124c-rename-tail-2026-11-29, cut at d41511438; 52 commits with this record (src and registers as at 47be9bf82; this record is docs only). The reader reads from this file. Each unit's
 own MEASURE file holds its tables, and `results/` and `tools/` hold what was run. CONFIRMED by execution unless marked.
 
 ## THE UNITS
@@ -26,7 +26,7 @@ own MEASURE file holds its tables, and `results/` and `tools/` hold what was run
 - births 1,800 of 1,800 identical to d41511438, after K10 (`tools/births-probe.test.js.txt`).
 - `tests/lint`, EACH FILE ALONE, at 98099182c: 224 of 231 green (`results/lint-each-alone-98099182c.txt`).
   - Red on d41511438 too, failing titles identical (the line's own four): proseComposed 1, proseCorpusBytes 2, siteCoherenceRatchet 1.
-  - This branch's, cured at their own sites in 344e0e5ad and 47be9bf82, each green alone after: seedLoopTotality, ruinFilterRoster, sourceCitationIntegrity, proseWiringCensus.
+  - This branch's, cured at their own sites in 09f6e1963 and 47be9bf82, each green alone after: seedLoopTotality, ruinFilterRoster, sourceCitationIntegrity, proseWiringCensus.
 - `tests/property/editCorpusRatchet` (A3, A4, A7) is red identically on d41511438: the line's, not 124c's.
 
 ## THE LIMITS, NAMED
