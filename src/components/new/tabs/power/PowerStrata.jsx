@@ -95,7 +95,7 @@ export function rulerRiskOf(settlement) {
   const band = read ? coupRiskLabel(read) : 'Stable';
   if (band === 'Critical. The seat could fall') return { label: 'Critical', color: '#8b1a1a' };
   if (band === 'Contested') return { label: 'Contested', color: '#a0762a' };
-  if (band === 'Holding') return { label: 'Holding', color: '#8b6a1a' };
+  if (band === 'Holding') return { label: 'Holding', color: powerAccent('ruler') }; // the seat's own gold, the file's one tint
   return { label: 'Uncontested', color: '#1a5a28' };
 }
 

@@ -232,6 +232,8 @@ describe('V-9 (13)-c: the ruler\'s coup chip says the page\'s own band, the word
     render(<PowerStrata settlement={s} powerStructure={s.powerStructure} expandedFaction={null} setExpandedFaction={() => {}}
       focusIndex={-1} focusedRowRef={{ current: null }} showCoupChip />);
     expect(screen.getByLabelText('Coup risk: Holding').textContent).toBe('Holding');
+    // the colour (13)-c chose, unchanged by routing it through the file's seat accent: #8b6a1a
+    expect(getComputedStyle(screen.getByLabelText('Coup risk: Holding')).color).toBe('rgb(139, 106, 26)');
     expect(screen.queryByLabelText('Coup risk: Contested')).toBeNull();
   }, 120_000);
 });
