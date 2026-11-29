@@ -1,0 +1,67 @@
+// READER VOICES 3 scratch: node an-pages3.mjs <C|V> : the rendered pages (pages3-<K>.*.jsonl) read for the band. For each view,
+// the coup chip's words (aria-label) and the succession sentence the Power tab prints (matched against the four DS-POW-4 pools
+// of the tip's corpus), against the page's band (band528-<K>.jsonl) and the seat cards' printed quotes; and the owner's voices
+// against the plan (DOM = plan), the other views' voice elements (0).
+import { readFileSync, readdirSync } from 'node:fs';
+const K = process.argv[2];
+const { DOSSIER_STATE_PROSE_POWER: P } = await import('/home/user/rv2/trees/528efe8cd/src/data/dossierStateProse/power.generated.js');
+const block = Object.values(P).find((b) => b.pools && Object.keys(b.pools).some((k) => k.startsWith('riskLabel: ')));
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const pats = [];
+for (const [key, vs] of Object.entries(block.pools)) {
+  if (!key.startsWith('riskLabel: ')) continue;
+  const band = key.replace('riskLabel: ', '').replace(/ \(no challengers\)$/, '');
+  for (const v of vs) pats.push({ band, re: new RegExp(esc(v.text).replace(/\\\{[a-zA-Z_]+\\\}/g, '.{1,90}?')) });
+}
+const WORD = { Stable: 'Uncontested', Holding: 'Holding', Contested: 'Contested', 'Critical. The seat could fall': 'Critical' };
+const bands = new Map(readFileSync(`/home/user/rv2/out/band528-${K}.jsonl`, 'utf8').trim().split('\n').map((l) => JSON.parse(l)).map((r) => [r.seed, r]));
+const dir = '/home/user/rv2/out';
+const rows = readdirSync(dir).filter((f) => new RegExp(`^pages3-${K}\\.\\d+\\.jsonl$`).test(f)).flatMap((f) => readFileSync(`${dir}/${f}`, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)));
+const t = {}; const inc = (k, n = 1) => { t[k] = (t[k] || 0) + n; }; const ex = [];
+for (const r of rows) {
+  if (r.error) { inc('ERROR'); ex.push(`${r.seed} ERROR ${r.error.slice(0, 200)}`); continue; }
+  inc('towns');
+  const b = bands.get(r.seed); const band = b.views.owner.band;
+  for (const v of ['owner', 'pshare', 'dshare', 'vshare', 'vdshare', 'pview']) {
+    const x = r[v]; if (!x) continue;
+    const pk = Object.keys(x.views).find((k) => /\/Power$/.test(k)) || Object.keys(x.views).find((k) => /Power/.test(k));
+    const text = pk ? x.views[pk].join('\n') : '';
+    const said0 = [...new Set(pats.filter((p) => p.re.test(text)).map((p) => p.band))];
+    const deskS = b.views[v]?.desk?.sentence || '';
+    const deskOnPage = !!deskS && text.includes(deskS.slice(0, 60));
+    if (deskS && !deskOnPage) { inc(`${v}: the desk's sentence is NOT on the page`); ex.push(`${r.seed} ${v} desk sentence missing`); }
+    const said = deskOnPage ? [...new Set([b.views[v].desk.glance, ...said0])] : said0;
+    const chips = Object.values(x.chips || {}).flat();
+    const chipWords = [...new Set(chips.map((c) => c.split(' | ')[0].replace('Coup risk: ', '')))];
+    if (said.length > 1) { inc(`${v}: the Power tab prints sentences of TWO bands`); ex.push(`${r.seed} ${v} two bands ${said}`); }
+    if (said.length === 1 && said[0] !== band) { inc(`${v}: the sentence's band differs from the page's`); ex.push(`${r.seed} ${v} sentence ${said[0]} band ${band}`); }
+    if (said.length === 1 && said[0] === band) inc(`${v}: the sentence prints the page's band`);
+    if (!said.length) inc(`${v}: no succession sentence found`);
+    if (chipWords.length) {
+      inc(`${v}: a chip prints`);
+      if (chipWords.some((w) => w !== WORD[band])) { inc(`${v}: the chip's word differs from the page's band`); ex.push(`${r.seed} ${v} chip ${chipWords} band ${band}`); }
+      if (said.length) { inc(`${v}: the chip AND a sentence print`); ex.push(`${r.seed} ${v} chip ${chipWords} beside a ${said} sentence`); }
+    }
+    if (v !== 'owner') { const n = (x.voices || []).length + (x.stray || []).length; if (n) { inc(`${v}: voice elements on a reader's view`, n); ex.push(`${r.seed} ${v} ${n} voices`); } }
+  }
+  // the owner's voices = the plan, and the seat cards' printed lines against the band
+  const o = r.owner; const plan = r.plan;
+  const dom = new Map(o.voices.map((q) => [`${q.line}|${q.q.replace(/^“|”$/g, '')}|${q.by.replace(/^— /, '')}`, q]));
+  for (const q of plan.quotes) {
+    const want = `${q.line}|${q.text}|${q.name}, ${q.role}`;
+    if (!dom.has(want)) { inc('owner: a planned quote not printed'); ex.push(`${r.seed} unprinted ${want}`); }
+  }
+  if (o.voices.length !== plan.quotes.length) { inc('owner: voice elements != planned quotes'); ex.push(`${r.seed} dom ${o.voices.length} plan ${plan.quotes.length}`); }
+  if ((o.stray || []).length) inc('owner: a voice outside a tab panel', o.stray.length);
+  inc('owner: quotes printed', o.voices.length);
+  for (const q of o.voices.filter((y) => y.kind === 'power' && /^SAID\.power\.seat-/.test(y.line || ''))) {
+    const pool = q.line.replace(/^SAID\.power\./, '').replace(/\.\d+$/, '');
+    inc(`owner: a seat card prints ${pool} on a ${band} page`);
+    if (pool === 'seat-contested' && band !== 'Contested') ex.push(`${r.seed} CONTEST LINE on ${band}: ${q.q}`);
+    if (pool === 'seat-secure' && !['Stable', 'Holding'].includes(band)) ex.push(`${r.seed} SECURE LINE on ${band}: ${q.q}`);
+  }
+}
+console.log(`== ${K}: ${rows.length} rendered pages`);
+for (const [k, n] of Object.entries(t).sort()) console.log(`  ${String(n).padStart(5)}  ${k}`);
+for (const e of ex.slice(0, 30)) console.log('   ', e);
+process.exit(0);

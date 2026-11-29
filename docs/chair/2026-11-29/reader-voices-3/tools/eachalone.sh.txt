@@ -1,0 +1,14 @@
+#!/bin/sh
+# READER VOICES 3: eachalone.sh <worktree> <log> <files...> : every test file ALONE through gate-tail; one line a file with its
+# own exit and the counts line (never through a pipe: the exit is gate-tail's own, captured).
+WT=$1; LOG=$2; shift 2
+cd "$WT" || exit 9
+: > "$LOG"
+for f in "$@"; do
+  sh scripts/gate-tail.sh -n 6 npx vitest run "$f" > /tmp/claude-0/ea.$$.out 2>&1
+  rc=$?
+  counts=$(grep -E "^ +Tests +|^ +Test Files +" /tmp/claude-0/ea.$$.out | tr -s ' ' | tr '\n' ' ')
+  echo "$f	exit $rc	$counts" >> "$LOG"
+done
+rm -f /tmp/claude-0/ea.$$.out
+echo "DONE $(date -u)" >> "$LOG"

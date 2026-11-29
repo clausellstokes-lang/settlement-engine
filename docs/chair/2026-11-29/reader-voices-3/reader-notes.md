@@ -94,3 +94,46 @@ READER VOICES 2's `seatmouth.mjs` (re-read; unchanged) at 528efe8cd over the sav
 (200 | 156 at 9a8e6e450, finding 17). Every `not-member` and `depends` signer on a seat card is of NEITHER row (C 34 + 67 + 56
 not-member, 50 + 223 + 41 depends; V 42 + 66 + 74, 45 + 164 + 51). The `member` lines are signed by one of the seat (of this row,
 the other, or both). `seat-contested` on a Holding page: 0 cards (733 | 623 at 9a8e6e450).
+
+## 5. THE RENDERED PAGES: 31 C + 29 V TOWNS IN SIX VIEWS AT 528efe8cd (written 21:14 UTC; CONFIRMED)
+READER VOICES 2's page harness (the tree's real `OutputContainer` under jsdom, every group, sub-tab and disclosure walked), as
+`tools/pages3.tpl.jsx`: the same, also recording each panel's coup chips (`[aria-label^="Coup risk:"]`). Six views: owner,
+player share, DM share, both again with the default veil marked, the in-app player view. The sample, chosen from section 3's
+probe so every band is read: C 6 Stable, 10 Holding, 6 Contested, 6 Critical, 3 where the chip stands alone (the seat vacant:
+no sentence); V 6, 10, 6, 4 and 3; among them the (13)-a red-first towns (C dp-town-60, V dp-city-40), finding 17's (C
+dp-city-51, dp-village-4; V dp-city-63, dp-hamlet-98), C dp-thorp-110, dp-hamlet-64 and V dp-village-80. 0 errors.
+(`tools3/an-pages3.mjs`; the sentence is found by the desk's own drawn text for that view, and every other band's pool is
+matched against the Power tab too.)
+| on every one of the six views | C (31) | V (29) |
+|---|---|---|
+| the Power tab prints the succession sentence of the page's band | 28 | 26 |
+| the chip prints alone, and its word is the page's band | 3 | 3 |
+| the chip and a sentence both print; a sentence of a second band; a chip word not the band | 0; 0; 0 | 0; 0; 0 |
+| the owner's `card-voice` elements = the plan (words, signature, count) | 179 = 179 | 171 = 171 |
+| a voice element on the five readers' views | 0 | 0 |
+| a seat card's printed pool against the band | secure on Stable 8, Holding 12; contested on Contested 3; doubted on Contested 5, Critical 8 | secure 7, 15; contested 1; doubted 8, 3; captured on Critical 1 |
+So the seat card, the chip and the succession prose say ONE band on every rendered view, as at the plan level for all 1,800.
+
+## 6. THE JOIN, TRIED: THE LINE's K1b RE-DEALS THE VOICES ON 98% OF PAGES, AND TWO VOICES TESTS RED (written 21:14 UTC; CONFIRMED)
+Not a fault of the voices; a forecast for the join seat, measured.
+- THE PLAN: the tip's voices on the LINE-stamped records plan exactly as on the tip-stamped ones (900 | 900; the line's prose
+  re-words move no voice). But a TRIAL JOIN TREE (`trees/join`: 45e4e1f93's `src` with the voices' 28 added and changed
+  `src` files laid over it; no `src` file is changed on both sides) plans DIFFERENTLY from the tip on 882 of C's 900 pages and
+  888 of V's (quotes 4,788 to 4,758, 4,592 to 4,566), on the same line-stamped records (`tools3/joinplan2.mjs`).
+- THE CAUSE, ISOLATED BY EXECUTION: with the line's `domain/traditions/genesis.js` alone put back to the base's, the join tree
+  plans as the tip on 900 | 900. That file's change is point 124's K1b: `deriveFoundingTraditions` keys its founding draw on
+  the town's `id` for an engine of 0.10.0 or later (`pickKeyOf(settlement, before)`), where the base keyed it on `_seed`. So
+  every C and V town founds a different set of rites at the line; the voices draw page-wide (the cards that win, the mouths
+  spent, the tab's cap, the floor), so the page re-deals: e.g. C dp-thorp-1's one quote leaves the feast for the occupied
+  crisis card, C dp-thorp-3's for the seat card. The ruling that moves them is K1b's, not the voices'.
+- THE TESTS AT A TRIAL MERGE (a scratch worktree at 45e4e1f93, `git merge --no-commit --no-ff 528efe8cd`: four registers
+  conflict, `docs/content/wiring-census.json`, `scripts/.writer-reach-baseline.json`, `tests/lint/.lighting-census-baseline.json`,
+  `tests/lint/.tuning-inventory.json`, the join seat's doors; `vite.config.js` merges clean; nothing committed, nothing pushed):
+  the voices' 17 files and `powerStrata.test.jsx`, one run through `gate-tail`: exit 1, 210 of 212 pass. THE TWO REDS are one
+  premise twice: "the custom tradition moves dp-city-59's plan (so a dropped input reds)" in
+  `tests/components/cardVoiceSessionPlan.test.jsx` and `tests/pdf/cardVoicePdf.test.jsx` (V-4 (F)). At the line K1b re-founds
+  dp-city-59's rites and the DM's added rite no longer moves its plan, so the anti-vacuity premise falls. `voicePlan.test.js`
+  passes 116 of 116 there. The join must re-point that premise to a town the custom rite moves at the line.
+- WHAT IT MEANS FOR THE JOIN: every voices measure of this lane and the readers (the sameness, the caps, no-line, the rendered
+  pages, the owner's 60-quote sample) was taken on pre-K1b pages; at the join nearly every page re-deals, so they are re-taken
+  there. I did not re-take them on the trial tree.
