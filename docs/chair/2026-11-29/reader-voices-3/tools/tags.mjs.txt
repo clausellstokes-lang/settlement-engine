@@ -1,0 +1,25 @@
+// node tags.mjs : on every saved record, the roster's tags ("Contests the seat" / "Could contest the seat") and the seat list's
+// pills ("Contender" / "Could contend") against the band and the stamped succession sentence (its glance and text).
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+const V = await import('/home/user/rv2/out/vacant.bundle.mjs');
+const find = (o, key, out = []) => { if (o && typeof o === 'object') { for (const [k, v] of Object.entries(o)) { if (k === key) out.push(v); find(v, key, out); } } return out; };
+for (const K of ['C', 'V']) {
+  const seeds = JSON.parse(readFileSync(`/home/user/rv2/plan-${K}.json`, 'utf8')).map((r) => r.seed);
+  const t = {}; const ex = [];
+  for (const seed of seeds) {
+    const s = JSON.parse(gunzipSync(readFileSync(`/home/user/rv2/out/records-${K}/${seed}.json.gz`)).toString());
+    const band = V.coupRiskLabel(V.coupContenders(s));
+    const st = V.derivePowerStrata(s);
+    const contests = st.roster.filter((r) => r.isPower && r.powerRole !== 'ruler' && !r.powerBound).length;
+    const could = st.roster.filter((r) => r.isPower && r.powerRole !== 'ruler' && r.powerBound).length;
+    const sr = find(s.publicProse, 'successionRisk')[0] || {};
+    const nobody = /has moved against|would be contested; none does/.test(sr.sentence || '');
+    const k = `${band}: ${contests ? 'a "Contests the seat" tag' : could ? 'only "Could contest"' : 'no rival tag'}${nobody && contests ? ' BESIDE "nobody has moved"' : ''}`;
+    t[k] = (t[k] || 0) + 1;
+    if (band === 'Holding' && nobody && contests && ex.length < 4) ex.push(`${seed} ${s.name}: "${(sr.sentence || '').slice(0, 140)}" beside ${st.roster.filter((r) => r.isPower && r.powerRole !== 'ruler' && !r.powerBound).map((r) => `"${r.name} · Contests the seat"`).join(', ')}`);
+  }
+  console.log(`== ${K}`); for (const [k, n] of Object.entries(t).sort()) console.log(`  ${String(n).padStart(4)}  ${k}`);
+  for (const e of ex) console.log('    ', e);
+}
+process.exit(0);

@@ -182,3 +182,39 @@ Not a fault of the voices; a forecast for the join seat, measured.
   (C dp-thorp-112, rendered); "Critical" and "Contested" on vacant seats predate it too.
 - Not built by me; the cure is the chair's to rule (e.g. the chip silent or "Vacant" where the seat is vacant, as the sentence
   is; the seat card not `seat-secure` there).
+- 21:43 UTC (`date -u` at my queue read): THE CHAIR ACCEPTED R3-1 and ruled it to VOICES-ENGINE (on a vacant seat the chip gives
+  no band, silent or an existing empty-seat word; the card never draws `seat-secure` or a held-seat pool; proof on all 49 vacant
+  towns, everything else unmoved). My FINAL judges the new tip.
+
+## 8b. R3-2, A READING OUTSIDE THE DELTA: THE ROSTER's "CONTESTS THE SEAT" BESIDE "NONE DOES" (written 21:43 UTC; counts CONFIRMED)
+(13)-c made the chip read the band; the roster's own tag (`PowerStrata.jsx :: FactionRow`: "Contests the seat" for a power that
+is not `powerBound`, "Could contest the seat" for one that is) still reads the contender roster. `tools3/tags.mjs`, all 1,800:
+on Holding pages a rival is tagged "Contests the seat" on C 166 and V 314 pages, and of those the page's own sentence says
+outright that none does on C 66 and V 112 ("Should a rival at Dungill come to outweigh the Guild Council, the hall would be
+contested; none does." beside "Craft Guilds · Contests the seat", C dp-town-21; "Nobody at Buyantash has moved against the
+Elder Council…" beside "Creditor's Representative · Contests the seat", C dp-village-39). It predates the delta and is not a
+voices file; it is (13)-c's own "one page, two words" one row further down. For the chair (PLAUSIBLE as a fault).
+
+## 8c. A SMALL READING: A SIGNATURE THAT SAYS THE ROLE TWICE (counts CONFIRMED)
+Where the generator tells two people of one name apart by their title ("Judith Steiner (the senior guild master)", 263 people
+in 128 of the 1,800 towns), the quote's signature adds the role again: "— Yafang Song (the apothecary), the apothecary" (C
+dp-village-63). 42 quotes on 1,800 pages. Predates the delta; the People tab prints the name the same way.
+
+## 8d. THE GATES I RAN AT 528efe8cd AND ON THE LINE 45e4e1f93 (written 21:43 UTC; CONFIRMED)
+- A fresh `npm run build` at the tip: exit 0 (20:45:35 UTC); at the line: exit 0 (21:37:23 UTC).
+- Every voices file and every Power-tab file the builder's commits name, EACH ALONE through `gate-tail` at the tip (27 files):
+  exit 0 each. The 17 voices files 203 of 203 (voicePlan 116, voicesRulesHeld 10, voicesRuinFilter 2, voicesLiarKind 5,
+  cardWordsMore 17, voicesIneligible 5, voicesNoLineLimit 1, voicesVeil 3, CardVoice 4, cardVoiceSession 2, cardVoiceSessionPlan 1,
+  cardVoiceSites 7, voicesOnlyInTheSlot 3, voicesShareSilent 5, voicesLines 14, voicesLinesImporters 3, cardVoicePdf 5);
+  powerStrata 9, powerTabLadder 3, powerTabSupport 19, powerSeatRender 5, powerGovernanceAccount 2, seatHolderOnThePage 3,
+  tabSentencesOnce 2, whoRunsThisTownPanel 3, dossierLabelCase 15, legitimacyPlainWords 2.
+- My two pushes' hooks (lane branch): `typecheck:ratchet` OK 167 of 167; `typecheck:domain:strict` OK 1,113 of 1,113; eslint 0 errors.
+- THE DIST TESTS (`VERIFY_DIST=1`, each alone): tip bootSmoke 9 + 2 skipped, voicesLinesChunk 3, voicesLinesLazy 4,
+  pdfWorkerNoVoices 2, engineChunkLazy 33, vendorPdfLazy exit 1 (4 of 55). THE LINE: bootSmoke 9 + 2, engineChunkLazy 33,
+  vendorPdfLazy exit 1 (4 of 55), the SAME FOUR TITLES (the three first-paint budgets and "the engine chunk still exists (lazy)
+  and remains large"): the line's reds.
+- SIZES (READER VOICES 2's `sizes.mjs`, the tip's dist against the line's): the tip's first paint 1,196,443 raw / 381,481 gzip
+  / 320,328 Brotli (the base's raw less 4, as at every voices tip); the line's 1,199,290 (its own +2,847). `voices-lines`
+  135,948 B (134,796 at f29c9bb6b), `voicePlan` 28,431 B (27,383), `CardVoice` 3,422 B: THE OWNER's SIZE SIGNING. Only
+  `voicePlan` and `generateSettlementPDF` import the lines' chunk; `data-lazy` 2,028,350 on both; the PDF render worker
+  3,151,973 against the line's 3,150,676.
