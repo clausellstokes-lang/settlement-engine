@@ -1408,3 +1408,41 @@ READ (no run):
   crime; the garrison and city watch sees to that." and the old stamp's "...little to write down." beside its own History's
   "Crime is rising faster than those in charge can answer it" (the five V wave towns among the Very Safe). It is what
   production prints today (master re-answers neither field), and it lasts until the owner saves again.
+
+### THE NARROW READ: THE MUTANTS; THE ANSWER SENT; FINAL's NEWER TIP (written 04:00 UTC by `date -u`)
+
+THE MUTANTS (set G of `scripts/mutants.mjs`, scratch tree at 034b34f99, one edit each, the named test files by vitest's json
+reporter, the file restored after; NEW REDS = failing cases not failing on the clean tree; the Y1-e set on the three files that
+name the leaf, 447 cases, 0 red on the clean tree):
+| mutant | new reds | held by |
+|---|---|---|
+| `isOwnWords` always false | 6 | V dp-city-8, dp-town-100, dp-thorp-41, dp-city-104, C dp-thorp-13; the helper's case |
+| `isOwnWords` always true | 4 | V dp-town-100 and dp-thorp-41 (their not-vacuous arms), the unedited V dp-city-104; the helper |
+| the audience ignored (the ledger for every page) | 6 | the same five towns; the helper |
+| a stamped reader page never knows the DM's words | 6 | the same five towns; the helper |
+| the save stamps no key | 7 | the same five towns; the closed list; the helper |
+| no key fails OPEN for a reader | 1 | the helper's own case ALONE (no page: a fresh save never takes the arm) |
+| `deriveSafetyLine` drops the audience (the old fault) | 3 | V dp-city-8, dp-town-100, dp-city-104 |
+| the guard line drops the audience | 1 | V dp-thorp-41 |
+| `safetyLineSaidOnce` asks nobody | 1 | C dp-thorp-13 |
+| the Defense tab hands the guard line no audience | 1 | V dp-thorp-41 (the tab's own page) |
+| the Defense tab hands `safetyLineSaidOnce` no audience | 1 | C dp-thorp-13 (the tab's own page) |
+| a reader's compose carries an empty `ownWords` | 0 of 447 | NOT HELD: but the arm has no caller under src/ (`lib/saves.js` composes without the flag, twice; nothing else calls `composePublicProse`) |
+| Y2-b: #1 loses `no crime wave` | 2 | the five V wave towns; the declarations |
+| Y2-b: #2 loses it | 2 | the five V wave towns; the declarations |
+| Y2-b: #3 loses it | 2 | the five V wave towns; the declarations |
+| Y2-b: #4 loses it | 1 | the declarations ALONE (as FINAL says: on #4 it moves no town) |
+| Y2-c (1): #4 loses `no organised crime` | 1 | V dp-city-147 and dp-metropolis-120 |
+| Y2-b: #8 loses its need of a crime wave | 1 | the declarations ALONE (no page says a calm Very Safe town must not print it) |
+Y1-e 11 of 12 (10 by a town's page); Y2-b and Y2-c (1) 6 of 6 (4 by a town). S-E-3-a's and S-E-4-c's follow.
+
+THE ANSWER (299 words) was sent to the chair at 04:00 UTC: S-D STANDS on a save the tip stamps; no stopper; three things for the
+chair's eye (the pre-cure stamp; the calm pool on shared pages; the join's three conflicts).
+
+FINAL's NEWER TIP: the branch holds 9ba05e9cb (03:05, S-E-1-b with the Y1-e default: `isOwnWords` with no audience answers
+TRUE; the PDF's guard line states `owner`; two source lines) and eadebcbe2 (03:09, three test timeouts) after 034b34f99; the
+chair's ask names neither. Checked here only so far: the plants on V dp-city-8, C dp-thorp-13, V dp-thorp-41, V dp-town-100 at
+eadebcbe2: both fields whole as typed on the owner's page and the reader's, 4 of 4, and the guard line in the PDF 4 of 4; the
+verbatim retype rewritten for a reader 0. THE FIXTURE (`tests/fixtures/surveyFinalTowns.json`, 38 rows at 034b34f99): every
+row's birth config equals the corpus plan's (38 of 38); four added since 3e182ebc9 (C dp-hamlet-58, C dp-thorp-13, V
+dp-city-147, V dp-metropolis-120).
