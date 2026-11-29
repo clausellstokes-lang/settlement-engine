@@ -335,3 +335,10 @@ attack: 0 outside on 37,109 plants. Findings 5 and 15: CURED.
   speak stood unspent 0 | 0; quotes 4,758 | 4,566 (the tip 4,788 | 4,592); `no-speaker` 745 | 722; tabs repeating a temper
   430 | 405. So K1b re-deals the pages and the planner's own rules still hold there; the sameness table and the owner's sample
   are not re-taken by me.
+- `tests/lint` WHOLE AT d9a411639 (`sh scripts/gate-tail.sh -n 40 npx vitest run tests/lint`, `/home/user/wt/tip2`, the ledger branch
+  present as a local ref; ended 22:57:54 UTC; written 22:58 UTC): exit 1; Test Files 6 failed | 226 passed (232); Tests 7 failed | 3,431
+  passed (3,438). The six: the line's three (proseComposed 1, proseCorpusBytes 2, siteCoherenceRatchet 1) and R3-3's three
+  (negativeAssertionAnchor 1, rawColorLiteral 1, sovereigntyLightingContract 1). Nothing else.
+- 22:40 UTC (my queue read): THE CHAIR ACCEPTED STOPPER 2 and ruled the three to VOICES-ENGINE, each by its own door (the anchor at
+  `voicePlan.test.js:745`; the colour through a token or swatch, the ceiling not raised; the lighting census re-taken once); then
+  `tests/lint` whole must show only the line's three. I judge the tip that carries them.
