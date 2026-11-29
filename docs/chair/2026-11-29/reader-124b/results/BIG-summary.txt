@@ -1,0 +1,195 @@
+# (a) the larger-birth page sample: every power renamed through the store's renameFaction; owner and shared pages, born vs renamed
+# generated 2026-11-29 20:22 UTC from the tip 912d98302 (plans: 10 towns, 6 cities, 4 metropolises per corpus; C adds dp-town-32, dp-city-23)
+== C
+towns 22
+errors 0
+powersRenamed 123
+ownerPagesMoved 7
+ownerLines 62
+ownerByView {"Systems/Power": 50, "World/NPCs": 4, "PDF/crisis": 8}
+sharePagesMoved 4
+shareLines 53
+shareByView {"Systems/Power": 49, "World/NPCs": 4}
+agreementOnlyLines {"owner": 41, "share": 2}
+coupTowns 22
+coupPagesMoved 18
+ownerTowns ["dp-town-32", "dp-city-23", "dp-city-50", "dp-metropolis-0", "dp-metropolis-37", "dp-metropolis-74", "dp-metropolis-111"]
+shareTowns ["dp-town-32", "dp-city-23", "dp-city-50", "dp-metropolis-37"]
+== V
+towns 20
+errors 0
+powersRenamed 109
+ownerPagesMoved 5
+ownerLines 10
+ownerByView {"World/NPCs": 1, "Systems/Power": 3, "Summary/Overview": 1, "Summary/Foundations": 2, "Systems/Defense": 1, "PDF/crisis": 2}
+sharePagesMoved 4
+shareLines 5
+shareByView {"Systems/Power": 3, "Summary/Foundations": 2}
+agreementOnlyLines {"owner": 25, "share": 0}
+coupTowns 20
+coupPagesMoved 11
+ownerTowns ["dp-town-75", "dp-town-120", "dp-city-50", "dp-city-100", "dp-metropolis-74"]
+shareTowns ["dp-town-120", "dp-city-50", "dp-city-100", "dp-metropolis-74"]
+== every moved line (canon: §P<i> = the power's old and new name)
+C dp-town-32 owner Systems/Power CHANGED @210: «o rule is contested. Poverty and the curfew are the reason. The hall is at odds with §P0. Alone, the hall can no longer make its orders hold, though it still gives them. An occupyi» -> «o rule is contested. Poverty and the curfew are the reason. §P0 takes its orders no longer. Alone, the hall can no longer make its orders hold, though it still g
+C dp-town-32 owner World/NPCs GONE Governor
+C dp-town-32 owner World/NPCs CAME Military Governor
+C dp-town-32 owner PDF/crisis GONE stake":"atOddsMany
+C dp-town-32 owner PDF/crisis CAME stake":"atOdds
+C dp-town-32 share Systems/Power CHANGED @210: «o rule is contested. Poverty and the curfew are the reason. The hall is at odds with §P0. Alone, the hall can no longer make its orders hold, though it still gives them. An occupyi» -> «o rule is contested. Poverty and the curfew are the reason. §P0 takes its orders no longer. Alone, the hall can no longer make its orders hold, though it still g
+C dp-town-32 share World/NPCs GONE Governor
+C dp-town-32 share World/NPCs CAME Military Governor
+C dp-city-23 owner Systems/Power CHANGED @237: «nd the curfew are the reason. The hall is at odds with §P1. Nothing large is settled in the hall until the occupiers have approved it. An occupying officer arrested a local elder f» -> «nd the curfew are the reason. The hall is at odds with §P1. Even what the occupiers leave to the hall is not settled without bargaining with §P1 first. An occup
+C dp-city-23 owner Systems/Power CAME §P0
+C dp-city-23 owner World/NPCs GONE Governor
+C dp-city-23 owner World/NPCs CAME Military Governor
+C dp-city-23 owner PDF/crisis GONE stake":"atOddsMany
+C dp-city-23 owner PDF/crisis CAME stake":"atOdds
+C dp-city-23 share Systems/Power CHANGED @237: «nd the curfew are the reason. The hall is at odds with §P1. Nothing large is settled in the hall until the occupiers have approved it. An occupying officer arrested a local elder f» -> «nd the curfew are the reason. The hall is at odds with §P1. Even what the occupiers leave to the hall is not settled without bargaining with §P1 first. An occup
+C dp-city-23 share Systems/Power CAME §P0
+C dp-city-23 share World/NPCs GONE Governor
+C dp-city-23 share World/NPCs CAME Military Governor
+C dp-town-30 coup Systems/Power GONE Sujin He heads §P0 and also holds a full share in §P1, so what §P1 want from §P0 goes straight to the top.
+C dp-town-30 coup Systems/Power GONE Sujin He, the head of §P0, also holds a full share in §P1, and that lends §P1 weight they would not have on their own.
+C dp-town-45 coup Systems/Power GONE Sevaste Niketas heads §P0 and also holds a full share in §P1, so what §P1 want from §P0 goes straight to the top.
+C dp-town-45 coup Systems/Power GONE Sevaste Niketas, the head of §P0, also holds a full share in §P1, and that lends §P1 weight they would not have on their own.
+C dp-town-60 coup Systems/Power GONE Sigyn Dagsson heads §P0 and also holds a full share in §P1, so what §P1 want from §P0 goes straight to the top.
+C dp-town-60 coup Systems/Power GONE Sigyn Dagsson, the head of §P0, also holds a full share in §P1, and that lends §P1 weight they would not have on their own.
+C dp-town-75 coup Systems/Power GONE Nanthild Krüger heads §P0 and also holds a full share in §P1, so what §P1 want from §P0 goes straight to the top.
+C dp-town-75 coup Systems/Power GONE Nanthild Krüger, the head of §P0, also holds a full share in §P1, and that lends §P1 weight they would not have on their own.
+C dp-town-90 coup Systems/Power GONE Ruslan Tarasov heads §P0 and also holds a full share in §P1, so what §P1 want from §P0 goes straight to the top.
+C dp-town-90 coup Systems/Power GONE Gordana Aleksandrov is third in §P0 and holds a third share in §P3, and carries §P3's requests to the two above.
+C dp-town-90 coup Systems/Power GONE Ruslan Tarasov, the head of §P0, also holds a full share in §P1, and that lends §P1 weight they would not have on their own.
+C dp-town-90 coup Systems/Power GONE Gordana Aleksandrov, third in §P0, also holds a third share in §P3, and that lends §P3 weight it would not have on its own.
+C dp-town-135 coup Systems/Power GONE Kiran Parekh heads §P0 and also holds a full share in §P1, so what §P1 want from §P0 goes straight to the top.
+C dp-town-135 coup Systems/Power GONE Bharati Gupta is third in §P0 and holds a large share in §P2, and carries §P2's requests to the two above.
+C dp-town-135 coup Systems/Power GONE Kiran Parekh, the head of §P0, also holds a full share in §P1, and that lends §P1 weight they would not have on their own.
+C dp-town-135 coup Systems/Power GONE Bharati Gupta, third in §P0, also holds a large share in §P2, and that lends §P2 weight it would not have on its own.
+C dp-city-50 owner Systems/Power CAME §P2
+C dp-city-50 share Systems/Power CAME §P2
+C dp-city-125 coup Systems/Power GONE Anand Nair is third in §P0 and holds a half share in §P2, and carries §P2's requests to the two above.
+C dp-city-125 coup Systems/Power GONE Anand Nair, third in §P0, also holds a half share in §P2, and that lends §P2 weight it would not have on its own.
+C dp-metropolis-0 owner Systems/Power CHANGED @81: «hird in §P0 and holds a third share in §P1, and carries §P1' requests to the two above.» -> «hird in §P0 and holds a third share in §P1, and carries §P1's requests to the two above.»
+C dp-metropolis-37 owner Systems/Power GONE Seat held by§P1 holds the governing seat.
+C dp-metropolis-37 owner Systems/Power GONE Ruler§P1NobleMinor▼
+C dp-metropolis-37 owner Systems/Power GONE Holds the seat of §P0.
+C dp-metropolis-37 owner Systems/Power GONE Contender§P4ReligiousMinor▼
+C dp-metropolis-37 owner Systems/Power GONE Government22▼
+C dp-metropolis-37 owner Systems/Power GONE ↑ Holds powerNoble17▼
+C dp-metropolis-37 owner Systems/Power GONE Contests the seatReligious11▼
+C dp-metropolis-37 owner Systems/Power GONE Ruler§P1NobleMinor▲
+C dp-metropolis-37 owner Systems/Power GONE Contender§P4ReligiousMinor▲
+C dp-metropolis-37 owner Systems/Power CHANGED @32: «Institutions behind this power (8)» -> «Institutions behind this power (23)»
+C dp-metropolis-37 owner Systems/Power GONE A house of this faith
+C dp-metropolis-37 owner Systems/Power GONE Midwife
+C dp-metropolis-37 owner Systems/Power GONE Houses of worship
+C dp-metropolis-37 owner Systems/Power GONE Cemetery network
+C dp-metropolis-37 owner Systems/Power GONE Major monasteries
+C dp-metropolis-37 owner Systems/Power GONE Great cathedral
+C dp-metropolis-37 owner Systems/Power GONE Hospital network
+C dp-metropolis-37 owner Systems/Power GONE Sage's quarter
+C dp-metropolis-37 owner Systems/Power GONE Government22▲
+C dp-metropolis-37 owner Systems/Power GONE ↑ Holds powerNoble17▲
+C dp-metropolis-37 owner Systems/Power GONE Contests the seatReligious11▲
+C dp-metropolis-37 owner Systems/Power CAME Ruler§P0GovernmentSignificant▼
+C dp-metropolis-37 owner Systems/Power CAME Could contend§P1NobleMinor▼
+C dp-metropolis-37 owner Systems/Power CAME ↑ Holds powerGovernment22▼
+C dp-metropolis-37 owner Systems/Power CAME Could contest the seatNoble17▼
+C dp-metropolis-37 owner Systems/Power CAME Religious11▼
+C dp-metropolis-37 owner Systems/Power CAME Ruler§P0GovernmentSignificant▲
+C dp-metropolis-37 owner Systems/Power CAME Held under this authority
+C dp-metropolis-37 owner Systems/Power CAME Post relay station
+C dp-metropolis-37 owner Systems/Power CAME Toll bridge
+C dp-metropolis-37 owner Systems/Power CAME Customs house
+C dp-metropolis-37 owner Systems/Power CAME State granary complex
+C dp-metropolis-37 owner Systems/Power CAME Public bathhouse
+C dp-metropolis-37 owner Systems/Power CAME Mint (official)
+C dp-metropolis-37 owner Systems/Power CAME Town crier
+C dp-metropolis-37 owner Systems/Power CAME Housing
+C dp-metropolis-37 owner Systems/Power CAME Advanced water infrastructure
+C dp-metropolis-37 owner Systems/Power CAME City hall
+C dp-metropolis-37 owner Systems/Power CAME Multiple court buildings
+C dp-metropolis-37 owner Systems/Power CAME Workhouse
+C dp-metropolis-37 owner Systems/Power CAME Sewage system
+C dp-metropolis-37 owner Systems/Power CAME Could contend§P1NobleMinor▲
+C dp-metropolis-37 owner Systems/Power CAME ↑ Holds powerGovernment22▲
+C dp-metropolis-37 owner Systems/Power CAME Could contest the seatNoble17▲
+C dp-metropolis-37 owner Systems/Power CAME Religious11▲
+C dp-metropolis-37 share Systems/Power GONE Seat held by§P1 holds the governing seat.
+C dp-metropolis-37 share Systems/Power GONE Ruler§P1NobleMinor▼
+C dp-metropolis-37 share Systems/Power GONE Holds the seat of §P0.
+C dp-metropolis-37 share Systems/Power GONE Contender§P4ReligiousMinor▼
+C dp-metropolis-37 share Systems/Power GONE Government22▼
+C dp-metropolis-37 share Systems/Power GONE ↑ Holds powerNoble17▼
+C dp-metropolis-37 share Systems/Power GONE Contests the seatReligious11▼
+C dp-metropolis-37 share Systems/Power GONE Ruler§P1NobleMinor▲
+C dp-metropolis-37 share Systems/Power GONE Contender§P4ReligiousMinor▲
+C dp-metropolis-37 share Systems/Power CHANGED @32: «Institutions behind this power (8)» -> «Institutions behind this power (23)»
+C dp-metropolis-37 share Systems/Power GONE A house of this faith
+C dp-metropolis-37 share Systems/Power GONE Midwife
+C dp-metropolis-37 share Systems/Power GONE Houses of worship
+C dp-metropolis-37 share Systems/Power GONE Cemetery network
+C dp-metropolis-37 share Systems/Power GONE Major monasteries
+C dp-metropolis-37 share Systems/Power GONE Great cathedral
+C dp-metropolis-37 share Systems/Power GONE Hospital network
+C dp-metropolis-37 share Systems/Power GONE Sage's quarter
+C dp-metropolis-37 share Systems/Power GONE Government22▲
+C dp-metropolis-37 share Systems/Power GONE ↑ Holds powerNoble17▲
+C dp-metropolis-37 share Systems/Power GONE Contests the seatReligious11▲
+C dp-metropolis-37 share Systems/Power CAME Ruler§P0GovernmentSignificant▼
+C dp-metropolis-37 share Systems/Power CAME Could contend§P1NobleMinor▼
+C dp-metropolis-37 share Systems/Power CAME ↑ Holds powerGovernment22▼
+C dp-metropolis-37 share Systems/Power CAME Could contest the seatNoble17▼
+C dp-metropolis-37 share Systems/Power CAME Religious11▼
+C dp-metropolis-37 share Systems/Power CAME Ruler§P0GovernmentSignificant▲
+C dp-metropolis-37 share Systems/Power CAME Held under this authority
+C dp-metropolis-37 share Systems/Power CAME Post relay station
+C dp-metropolis-37 share Systems/Power CAME Toll bridge
+C dp-metropolis-37 share Systems/Power CAME Customs house
+C dp-metropolis-37 share Systems/Power CAME State granary complex
+C dp-metropolis-37 share Systems/Power CAME Public bathhouse
+C dp-metropolis-37 share Systems/Power CAME Mint (official)
+C dp-metropolis-37 share Systems/Power CAME Town crier
+C dp-metropolis-37 share Systems/Power CAME Housing
+C dp-metropolis-37 share Systems/Power CAME Advanced water infrastructure
+C dp-metropolis-37 share Systems/Power CAME City hall
+C dp-metropolis-37 share Systems/Power CAME Multiple court buildings
+C dp-metropolis-37 share Systems/Power CAME Workhouse
+C dp-metropolis-37 share Systems/Power CAME Sewage system
+C dp-metropolis-37 share Systems/Power CAME Could contend§P1NobleMinor▲
+C dp-metropolis-37 share Systems/Power CAME ↑ Holds powerGovernment22▲
+C dp-metropolis-37 share Systems/Power CAME Could contest the seatNoble17▲
+C dp-metropolis-37 share Systems/Power CAME Religious11▲
+C dp-metropolis-74 owner PDF/crisis GONE stake":"atOddsMany
+C dp-metropolis-74 owner PDF/crisis CAME stake":"atOdds
+C dp-metropolis-111 owner PDF/crisis GONE stake":"atOddsMany
+C dp-metropolis-111 owner PDF/crisis CAME stake":"atOdds
+V dp-town-15 coup Systems/Power CHANGED @107: « its rulers: not the harvest, not the watch, not the walls. §P0 stands on the bare fact of being §P0. A share of what arrives at Weißsee never appears at the gate, and the dues on » -> « its rulers: not the harvest, not the watch, not the walls. The Merchant City Council stands on the bare fact of being the Merchant City Council. A share of what
+V dp-town-15 coup Systems/Power GONE Judith Dietrich heads §P0 and also holds a full share in §P1, so what §P1 want from §P0 goes straight to the top.
+V dp-town-15 coup Systems/Power GONE Judith Dietrich, the head of §P0, also holds a full share in §P1, and that lends §P1 weight they would not have on their own.
+V dp-town-15 coup PDF/printProse CHANGED @107: « its rulers: not the harvest, not the watch, not the walls. §P0 stands on the bare fact of being §P0. A share of what arrives at Weißsee never appears at the gate, and the dues on » -> « its rulers: not the harvest, not the watch, not the walls. The Merchant City Council stands on the bare fact of being the Merchant City Council. A share of wha
+V dp-town-60 coup Systems/Power GONE Eirenaion Doukas heads §P0 and also holds a full share in §P1, so what §P1 want from §P0 goes straight to the top.
+V dp-town-60 coup Systems/Power GONE Eirenaion Doukas, the head of §P0, also holds a full share in §P1, and that lends §P1 weight they would not have on their own.
+V dp-town-75 owner World/NPCs CAME Master of the Guild
+V dp-town-120 owner Systems/Power CAME §P0
+V dp-town-120 share Systems/Power CAME §P0
+V dp-town-120 coup Systems/Power GONE Rekha Bhatt heads §P0 and also holds a full share in §P1, so what §P1 want from §P0 goes straight to the top.
+V dp-town-120 coup Systems/Power GONE Rekha Bhatt, the head of §P0, also holds a full share in §P1, and that lends §P1 weight they would not have on their own.
+V dp-city-0 coup Systems/Power GONE Clíodhna Thornton heads §P0 and also holds a full share in §P1, so what §P1 want from §P0 goes straight to the top.
+V dp-city-0 coup Systems/Power GONE Clíodhna Thornton, the head of §P0, also holds a full share in §P1, and that lends §P1 weight they would not have on their own.
+V dp-city-50 owner Systems/Power CAME §P1
+V dp-city-50 share Systems/Power CAME §P1
+V dp-city-100 owner Systems/Power CAME §P0
+V dp-city-100 share Systems/Power CAME §P0
+V dp-metropolis-0 coup Systems/Power GONE Hyun Song heads §P0 and also holds a full share in §P1, so what §P1 want from §P0 goes straight to the top.
+V dp-metropolis-0 coup Systems/Power GONE Hyun Song, the head of §P0, also holds a full share in §P1, and that lends §P1 weight they would not have on their own.
+V dp-metropolis-37 coup Systems/Power GONE Sujin Bai heads §P0 and also holds a large share in §P1, so what §P1 want from §P0 goes straight to the top.
+V dp-metropolis-37 coup Systems/Power GONE Sujin Bai, the head of §P0, also holds a large share in §P1, and that lends §P1 weight they would not have on their own.
+V dp-metropolis-74 owner Summary/Overview GONE Tense day to day; the law is strong.
+V dp-metropolis-74 owner Summary/Foundations GONE Law & orderSurplus
+V dp-metropolis-74 owner Summary/Foundations CAME Law & orderAdequate
+V dp-metropolis-74 owner Systems/Defense GONE Tense day to day; the law is strong.
+V dp-metropolis-74 owner PDF/crisis GONE stake":"atOddsMany
+V dp-metropolis-74 owner PDF/crisis CAME stake":"atOdds
+V dp-metropolis-74 share Summary/Foundations GONE Law & orderSurplus
+V dp-metropolis-74 share Summary/Foundations CAME Law & orderAdequate
