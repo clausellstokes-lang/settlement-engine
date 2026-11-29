@@ -14,7 +14,8 @@ import { ensureRegionalGraph } from 'TREE/src/domain/region/index.js';
 import { buildSpatialDigest } from 'TREE/src/domain/spatial/index.js';
 import { makeGridPack, placeSettlements } from 'TREE/tests/fixtures/spatialPackFixtures.js';
 import { CONFIGS, SEEDS, discoverSimulationFlags } from 'TREE/scripts/lib/observed-shape-corpus.mjs';
-import { renameTownInRecord } from 'TREE/src/domain/townRename.js';
+import { renameTownInRecord, renameTownInCampaign, campaignOtherNames } from 'TREE/src/domain/townRename.js';
+import { applyWorldPulseResultToState } from 'TREE/src/store/campaignPulseHelpers.js';
 import { substituteWholeWord } from 'TREE/src/lib/wholeWord.js';
 import { storeFor, linesOf } from 'TREE/tests/components/pageCensusWalk.shared.mjs';
 import WizardNewsPanel from 'TREE/src/components/map/WizardNewsPanel.jsx';
@@ -46,12 +47,16 @@ function buildCampaign(tree) {
   let campaign = { id: 'k212', name: 'K2-12 Campaign', settlementIds: [...ids], worldState: { rngSeed: 'observed-shape-corpus', tick: 1, simulationRules, calendar: { elapsedWeeks: 20, year: 1 }, spatialCanonVersion: 1, spatialDigest, relationshipStates: { [`edge.${ids[0]}.${ids[1]}`]: { relationshipType: 'trade_partner', trust: 0.4, resentment: 0.2 } }, stressors: [] }, regionalGraph: ensureRegionalGraph({ edges, channels }), wizardNews: { currentTick: 1, entries: [] } };
   for (let i = 0; i < 12; i += 1) {
     const out = simulateCampaignWorldPulse({ campaign, saves, interval: 'one_month', commit: true, now: '2026-01-01T00:00:00.000Z' });
+    if (process.env.LIVED) { // READER 124's recipe: the store's own applier, so the towns live
+      const state = { savedSettlements: saves.map((x) => ({ ...x })), activeSaveId: null, settlement: null, systemState: null, editedAt: null, phase: 'canon', eventLog: [] };
+      applyWorldPulseResultToState(state, campaign, out, '2026-01-01T00:00:00.000Z'); saves = state.savedSettlements; continue;
+    }
     if (out?.worldState) campaign = { ...campaign, worldState: out.worldState };
     if (out?.wizardNews) campaign = { ...campaign, wizardNews: out.wizardNews };
     if (out?.regionalGraph) campaign = { ...campaign, regionalGraph: out.regionalGraph };
     if (Array.isArray(out?.saves) && out.saves.length) saves = out.saves.map((s) => ({ ...s, name: s.settlement?.name || s.name }));
   }
-  return { campaign, saves };
+  return { campaign: JSON.parse(JSON.stringify(campaign)), saves: JSON.parse(JSON.stringify(saves)) };
 }
 
 function storeWith(campaign, saves, town, saveId) {
@@ -107,13 +112,21 @@ export async function run(_plan, outFile) {
     const old = saves[i].settlement.name; const re = wordRe(old); const reN = wordRe(NEW);
     const before = await surfaces(campaign, saves, i);
     const renamed = saves.map((s, j) => (j === i ? { ...s, name: NEW, settlement: renameTownInRecord(s.settlement, old, NEW) } : s));
-    const after = await surfaces(campaign, renamed, i);
+    // AFTER K2-12: the campaign renamed in the same act, as the store's renameSettlementImpl does (process.env.CAMPAIGN_TOO)
+    const campaignAfter = process.env.CAMPAIGN_TOO ? renameTownInCampaign(campaign, old, NEW, campaignOtherNames(saves.map((s) => s.settlement), old)) : campaign;
+    const after = await surfaces(campaignAfter, renamed, i);
+    // (c): the sentences rewritten, every town NAME FIELD left stale (copied back from the campaign as it was)
+    const NAME_FIELD = /^(?:settlementName|townName)$|[a-z](?:SettlementName|TownName)$/;
+    const restore = (orig, cur, key) => { if (NAME_FIELD.test(key) || key === 'settlementNames') return orig; if (Array.isArray(orig) && Array.isArray(cur)) return cur.map((x, q) => restore(orig[q], x, '')); if (orig && cur && typeof orig === 'object' && typeof cur === 'object') return Object.fromEntries(Object.entries(cur).map(([k2, x]) => [k2, restore(orig[k2], x, k2)])); return cur; };
+    const campaignStale = process.env.CAMPAIGN_TOO ? { ...campaignAfter, wizardNews: restore(campaign.wizardNews, campaignAfter.wizardNews, 'wizardNews'), worldState: restore(campaign.worldState, campaignAfter.worldState, 'worldState'), regionalGraph: restore(campaign.regionalGraph, campaignAfter.regionalGraph, 'regionalGraph') } : campaignAfter;
+    const stale = process.env.CAMPAIGN_TOO ? await surfaces(campaignStale, renamed, i) : after;
+    const campaignLeavesOldAfter = { worldState: leaves(campaignAfter.worldState, re), wizardNews: leaves(campaignAfter.wizardNews, re), regionalGraph: leaves(campaignAfter.regionalGraph, re) };
     const paths = {}; const walkP = (x, path) => { if (typeof x === 'string') { if (re.test(x)) paths[path] = (paths[path] || 0) + 1; } else if (Array.isArray(x)) x.forEach((y) => walkP(y, path + '[]')); else if (x && typeof x === 'object') for (const [k, y] of Object.entries(x)) walkP(y, path + '.' + (/^osr\d+$|^s_[0-9a-f]+$|^edge\./.test(k) ? '<id>' : k)); };
     walkP(campaign.worldState, 'worldState'); walkP(campaign.wizardNews, 'wizardNews'); walkP(campaign.regionalGraph, 'regionalGraph'); walkP(renamed[i].settlement, 'record');
-    const rec = { idx: i, paths, id: saves[i].id, old, campaignLeavesOld: { worldState: leaves(campaign.worldState, re), wizardNews: leaves(campaign.wizardNews, re), regionalGraph: leaves(campaign.regionalGraph, re) }, recordLeavesOldAfter: leaves(renamed[i].settlement, re), surfaces: {} };
+    const rec = { idx: i, campaignLeavesOldAfter, paths, id: saves[i].id, old, campaignLeavesOld: { worldState: leaves(campaign.worldState, re), wizardNews: leaves(campaign.wizardNews, re), regionalGraph: leaves(campaign.regionalGraph, re) }, recordLeavesOldAfter: leaves(renamed[i].settlement, re), surfaces: {} };
     // THE JOIN PROBE (K2-12 (2)): one more month pulsed over the renamed saves against the same month over the un-renamed ones,
     // the new name put back: anything else that differs is the world joining on the town's NAME.
-    try {
+    if (!process.env.CAMPAIGN_TOO) try {
       const swapBack = (v) => JSON.parse(JSON.stringify(v).split(NEW).join(old));
       const p0 = simulateCampaignWorldPulse({ campaign, saves, interval: 'one_month', commit: true, now: '2026-01-01T00:00:00.000Z' });
       const p1 = simulateCampaignWorldPulse({ campaign, saves: renamed, interval: 'one_month', commit: true, now: '2026-01-01T00:00:00.000Z' });
@@ -128,7 +141,7 @@ export async function run(_plan, outFile) {
       rec.nextPulseStoresRenamed = { equal: a === b2, lenB: b2.length };
       rec.nextPulse = { equal: a === b, lenA: a.length, lenB: b.length, at: firstDiff >= 0 ? a.slice(Math.max(0, firstDiff - 120), firstDiff + 80) : null, atB: firstDiff >= 0 ? b.slice(Math.max(0, firstDiff - 120), firstDiff + 80) : null };
     } catch (e) { rec.nextPulse = { error: String(e?.message || e).slice(0, 200) }; }
-    for (const k of Object.keys(after)) rec.surfaces[k] = { linesBefore: before[k].length, lines: after[k].length, oldBefore: count(before[k], re).length, oldAfter: count(after[k], re).length, newAfter: count(after[k], reN).length, err: after[k].find((l) => l.startsWith('[ERROR')) || null, ex: count(after[k], re).slice(0, 4).map((l) => l.slice(0, 200)) };
+    for (const k of Object.keys(after)) rec.surfaces[k] = { linesBefore: before[k].length, linesStale: stale[k].length, oldStale: count(stale[k], re).length, lines: after[k].length, oldBefore: count(before[k], re).length, oldAfter: count(after[k], re).length, newAfter: count(after[k], reN).length, err: after[k].find((l) => l.startsWith('[ERROR')) || null, ex: count(after[k], re).slice(0, 4).map((l) => l.slice(0, 200)) };
     appendFileSync(outFile, `${JSON.stringify(rec)}\n`);
   }
 }
