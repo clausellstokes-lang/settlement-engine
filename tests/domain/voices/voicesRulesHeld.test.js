@@ -6,8 +6,8 @@
  *
  *   ruling 3     a tension card never takes a member of a power it names            mutant `tension-officers-off`
  *   ruling 8     the crisis card speaks first                                       mutant `crisis-not-first`
- *   ruling 9     the variety key: a tab asks for an unused temper first              mutant `variety-off`
- *   the tiers    among equals, the card's own tier first                             mutant `tier-order-off`
+ *   ruling 9     AS AMENDED BY V-8 (7): the card's own tier first, then an unheard   mutants `variety-off`,
+ *                temper on the tab (C dp-city-32: a member signs its power)         `tier-order-off`
  *   the temper   the version is the speaker's stored disposition                    mutant `temper-fixed`
  *   the slots    a version with a slot the card cannot fill is refused              mutant `slot-fill-off`
  *   the liar     the liar's mouth is spent: they say nothing else on the page        mutant `liar-mouth-not-spent`
@@ -43,6 +43,7 @@ const TOWNS = /** @type {const} */ ([
   ['dp-town-79', 'town'], ['dp-city-70', 'city'], ['dp-town-97', 'town'],
 ]);
 /** @type {Array<{ seed: string, s: Record<string, any>, plan: ReturnType<typeof voicePlanOf> }>} */ const towns = [];
+/** @type {Record<string, any> | null} */ let born32 = null;
 beforeAll(async () => {
   const pipe = await import('../../../src/generators/generateSettlementPipeline.js');
   const dens = await import('../../../src/domain/density/densityCreateBoundary.js');
@@ -51,6 +52,7 @@ beforeAll(async () => {
     const s = pipe.generateSettlementPipeline(dens.birthConfig({ settType }), null, { seed, customContent: {} });
     towns.push({ seed, s, plan: voicePlanOf(s, { audience: OWNER_AUDIENCE }) });
   }
+  born32 = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'city' }), null, { seed: 'dp-city-32', customContent: {} });
 }, 300_000);
 
 const ck = (/** @type {any} */ c) => `${c.kind}:${c.id}`;
@@ -141,24 +143,38 @@ function draws(s, plan) {
   return out;
 }
 
-describe('ruling 9 and the tiers: a tab asks for an unused temper first, then the card\'s own tier', () => {
-  it('a used temper is drawn only where none unused could speak; among equals, the lowest tier', () => {
-    let checked = 0; let choices = 0;
+describe('ruling 9 AS AMENDED BY V-8 (7) (22:14 UTC): the card\'s own tier first, then a temper not yet heard on the tab', () => {
+  it('the drawn speaker is of the lowest tier that could speak; within it, a used temper only where no unused one could', () => {
+    let checked = 0; let choices = 0; let tierChoices = 0;
     const failures = collectSeedFailures(towns, ({ seed, s, plan }) => {
       if (floorPage(plan)) return;
       for (const d of draws(s, plan)) {
         expect(d.chosen, `${seed} ${d.key}: the drawn speaker could speak`).toBeTruthy();
         checked += 1;
         if (d.pool.length > 1) choices += 1;
+        const low = Math.min(...d.pool.map((x) => x.tier));
+        if (d.pool.some((x) => x.tier !== low)) tierChoices += 1;
+        expect(d.chosen.tier, `${seed} ${d.key}: tier ${d.chosen.tier} drawn while tier ${low} could speak`).toBe(low);
         const fresh = (/** @type {{ temper: string }} */ x) => !d.used.has(x.temper);
-        if (!fresh(d.chosen)) expect(d.pool.some(fresh), `${seed} ${d.key}: a used temper (${d.chosen.temper}) while an unused could speak`).toBe(false);
-        const equals = d.pool.filter((x) => fresh(x) === fresh(d.chosen));
-        expect(d.chosen.tier, `${seed} ${d.key}: tier ${d.chosen.tier} drawn over a lower`).toBe(Math.min(...equals.map((x) => x.tier)));
+        const ofTier = d.pool.filter((x) => x.tier === low);
+        if (!fresh(d.chosen)) expect(ofTier.some(fresh), `${seed} ${d.key}: a used temper (${d.chosen.temper}) while an unused of its tier could speak`).toBe(false);
       }
     });
-    expectNoSeedFailures(failures, 'the variety key, every town');
+    expectNoSeedFailures(failures, 'the tier, then the variety key, every town');
     expect(checked, 'the draws were rebuilt').toBeGreaterThan(40);
     expect(choices, 'many draws had a choice (the case has teeth)').toBeGreaterThan(20);
+    expect(tierChoices, 'draws where a later tier stood beside the first (the tier order has teeth)').toBeGreaterThan(5);
+  });
+
+  it('C dp-city-32 (the reader\'s town): the Noble Families\' card is signed by one of its own members, not a Merchant Guilds banker', () => {
+    const s = /** @type {Record<string, any>} */ (born32);
+    const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+    const card = plan.cards.find((c) => c.kind === 'power' && /noble families/i.test(String(c.power)));
+    expect(card, 'the Noble Families hold a card').toBeTruthy();
+    const q = plan.quotes.get(`power:${card?.id}`);
+    expect(q, 'the Noble Families\' card speaks').toBeTruthy();
+    const signer = s.npcs.find((/** @type {any} */ n) => String(n.id) === q?.speaker.id);
+    expect(ofPower(signer, String(card?.power)), `${q?.speaker.name} (${q?.speaker.role}) signs: a member of ${card?.power}`).toBe(true);
   });
 });
 
@@ -173,7 +189,7 @@ describe('the temper: the version is the speaker\'s stored disposition', () => {
         if (['welcoming', 'transactional', 'cautious', 'dismissive'].includes(stored)) { seen.add(stored); expect(q.speaker.temper, `${seed}: ${q.speaker.name}`).toBe(stored); }
       }
     });
-    expectNoSeedFailures(failures, 'the tiers, every town');
+    expectNoSeedFailures(failures, 'the temper, every town');
     expect(seen.size, 'the towns\' speakers hold every temper').toBe(4);
   });
 });

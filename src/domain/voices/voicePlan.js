@@ -14,8 +14,8 @@
  *      tabBudget[weight] / n)` (n: the speaking cards of that weight on the tab), the weightiest first under the TAB CAP.
  *   2. WHO SPEAKS? The card's speakers (`cardsOf.js`: its own people first, then anyone), each a LAWFUL speaker (named, not
  *      ousted, a house the public may see), never one the card excludes (a grievance's own officers: ruling 3), never one
- *      who has already spoken on the page (ONE QUOTE A PERSON A PAGE), a temper not yet heard on the tab before one that has
- *      (ruling 9, where another lawful speaker stands), then the earlier tier, then the rendezvous rank on the town's key.
+ *      who has already spoken on the page (ONE QUOTE A PERSON A PAGE); the card's earlier tier first, then within it a temper
+ *      not yet heard on the tab before one that has (ruling 9 as amended by V-8 (7)), then the rendezvous rank on the town's key.
  *      The speaker is spent the moment the card wins: a speaker is spent only where the card won its quote.
  *   3. WHAT IS SAID? The card's pools (`data/voices/saidLines.js`), less an INELIGIBLE line (a needs word with no atom),
  *      a line whose speaker rule does not take this speaker, and a version whose slot the card cannot fill; ASKED OF THE
@@ -343,7 +343,10 @@ function composePlan(s, options) {
       });
     });
     if (!pool.length) return null;
-    pool.sort((a, b) => (Number(tempers.has(temperOf(a.npc))) - Number(tempers.has(temperOf(b.npc)))) || (a.tier - b.tier) || (a.rank - b.rank));
+    // RULING 9 AS AMENDED BY V-8 (7) (22:14 UTC 2026-11-28): THE CARD's OWN TIER FIRST, then a temper not yet heard on the
+    // tab, then the rank (as built before, a later tier signed while a first-tier person stood unspent: C dp-city-32's
+    // Noble Families signed by a Merchant Guilds banker)
+    pool.sort((a, b) => (a.tier - b.tier) || (Number(tempers.has(temperOf(a.npc))) - Number(tempers.has(temperOf(b.npc)))) || (a.rank - b.rank));
     return { npc: pool[0].npc, tier0: pool[0].tier === 0 };
   };
 
