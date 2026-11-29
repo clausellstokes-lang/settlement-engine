@@ -1,0 +1,17 @@
+import { readFileSync } from 'node:fs';
+const S = process.argv[2];
+for (const c of ['C', 'V']) {
+  const r = readFileSync(`${S}/rr-${c}.jsonl`, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  const ok = r.filter((x) => !x.err && !x.none); const ch = ok.filter((x) => !x.sameRoster);
+  const sum = (a, f) => a.reduce((n, x) => n + f(x), 0); const towns = (a, f) => a.filter((x) => f(x) > 0).length;
+  const t = { fieldRuns: r.length, err: r.filter((x) => x.err).length, none: r.filter((x) => x.none).length, rosterChanged: ch.length,
+    otherEntity: { index: sum(ok, (x) => x.otherEntity.index), carried: sum(ok, (x) => x.otherEntity.carried), runsIndex: towns(ok, (x) => x.otherEntity.index), runsCarried: towns(ok, (x) => x.otherEntity.carried) },
+    carriedDup: sum(ok, (x) => x.carriedDup), removedEidReused: sum(ok, (x) => x.removedEidReused), fresh: sum(ok, (x) => x.fresh), matched: sum(ok, (x) => x.matched),
+    copies: { n: sum(ok, (x) => x.copies.n), ok: sum(ok, (x) => x.copies.ok) },
+    honorific_onChangedRuns: { cards: sum(ch, (x) => x.honorific.n), name: sum(ch, (x) => x.honorific.name), index: sum(ch, (x) => x.honorific.index), carried: sum(ch, (x) => x.honorific.carried), runsName: towns(ch, (x) => x.honorific.name), runsIndex: towns(ch, (x) => x.honorific.index), runsCarried: towns(ch, (x) => x.honorific.carried) },
+    honorific_onSameRosterRuns: { name: sum(ok.filter((x) => x.sameRoster), (x) => x.honorific.name), index: sum(ok.filter((x) => x.sameRoster), (x) => x.honorific.index), carried: sum(ok.filter((x) => x.sameRoster), (x) => x.honorific.carried) },
+    hooks_onChangedRuns: { name: sum(ch, (x) => x.hooks.name), index: sum(ch, (x) => x.hooks.index), carried: sum(ch, (x) => x.hooks.carried), runsWorseIndex: ch.filter((x) => x.hooks.index > x.hooks.name).length, runsWorseCarried: ch.filter((x) => x.hooks.carried > x.hooks.name).length },
+    honorific_runsWorse: { index: ch.filter((x) => x.honorific.index > x.honorific.name).length, carried: ch.filter((x) => x.honorific.carried > x.honorific.name).length } };
+  console.log(c, JSON.stringify(t));
+  const errs = r.filter((x) => x.err).slice(0, 1).map((x) => x.err); if (errs.length) console.log('  err', errs[0].slice(0, 200));
+}

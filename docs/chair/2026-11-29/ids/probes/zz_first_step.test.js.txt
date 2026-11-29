@@ -1,0 +1,30 @@
+// IDS-DESIGN R2: the content oracle's floor: a guessed seed checked by the FIRST STEP's draws alone against the SERVED
+// population (resolveConfig: the priority rolls, then the population), timed per guess, with its false-accept rate.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { createPRNG } from '../../src/kernel/prng.js';
+import { POPULATION_RANGES, rollMetropolisPopulation } from '../../src/data/constants.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+const firstStep = (seed, cfg) => { const r = createPRNG(seed).fork('resolveConfig'); if (cfg._randomizePriorities === true) for (let k = 0; k < 5; k += 1) r.randInt(5, 95); const tier = cfg.settType || 'village'; return tier === 'metropolis' ? rollMetropolisPopulation(r) : r.randInt(POPULATION_RANGES[tier].min, POPULATION_RANGES[tier].max); };
+it('first-step', async () => {
+  await loadGenerationLawPayloads();
+  const out = {};
+  for (const c of ['C', 'V']) {
+    const plan = JSON.parse(readFileSync(process.env[`PLAN_${c}`], 'utf8'));
+    let n = 0, eq = 0; const bySize = {};
+    for (let i = 0; i < plan.length; i += 15) {
+      const row = plan[i]; const cfg = birthConfig(row.config);
+      const born = generateSettlementPipeline(JSON.parse(JSON.stringify(cfg)), null, { seed: row.seed, customContent: {} });
+      const served = toPublicSafe(born); n += 1; if (firstStep(row.seed, served.config || cfg) === served.population) eq += 1;
+      // false accepts: 20,000 wrong minted-shape seeds against this served population
+      let fa = 0; const N = 20000; const t0 = performance.now();
+      for (let k = 0; k < N; k += 1) { const g = `mx1by68o000${(1e9 + k * 7919 + i).toString(36).slice(-6)}`; if (firstStep(g, served.config || cfg) === served.population) fa += 1; }
+      const us = (performance.now() - t0) * 1000 / N;
+      (bySize[row.size] ||= []).push({ us, fa: fa / N });
+    }
+    out[c] = { towns: n, firstStepReproducesServedPopulation: eq, bySize: Object.fromEntries(Object.entries(bySize).map(([s, v]) => [s, { usPerGuessMedian: +v.map((x) => x.us).sort((a, b) => a - b)[Math.floor(v.length / 2)].toFixed(2), falseAcceptMedian: +v.map((x) => x.fa).sort((a, b) => a - b)[Math.floor(v.length / 2)].toFixed(5) }])) };
+  }
+  appendFileSync(process.env.OUT, `${JSON.stringify(out, null, 1)}\n`);
+}, 3600000);

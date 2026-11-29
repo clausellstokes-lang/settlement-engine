@@ -1,0 +1,8 @@
+// SCRATCH (IDS-DESIGN R5): the seed of a view-time draw. A NEW town (its stored id minted at random, `t_` + 16 hex) is seeded
+// by that id on both pages; an OLD town keeps today's `_seed ?? id`, so its owner's page is not re-dealt.
+export const NEW_TOWN_ID = /^t_[0-9a-f]{16}$/;
+export function viewSeedOf(s, fallback) {
+  const id = s && typeof s.id === 'string' ? s.id : '';
+  if (globalThis.__IDS8 && NEW_TOWN_ID.test(id)) return id;
+  return s?._seed ?? s?.id ?? fallback;
+}

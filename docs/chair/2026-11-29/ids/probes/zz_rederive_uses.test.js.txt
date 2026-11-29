@@ -1,0 +1,80 @@
+// IDS-DESIGN R4: the first uses across world-fact re-derivations (the reader's 540 field-runs), keyed by NAME (today),
+// by the EID BY INDEX (the pipeline's stamp), and by the EID CARRIED by match (the proposed carry).
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import * as dm from '../../src/domain/edit/dmLayer.js';
+import * as fd from '../../src/domain/edit/fieldDeclarations.js';
+import * as wf from '../../src/domain/worldFactOptions.js';
+import * as mt from '../../src/data/monsterThreat.js';
+import * as st from '../../src/data/stressTypes.js';
+import * as rd from '../../src/data/resourceData.js';
+import * as pl from '../../src/generators/pipeline.js';
+import { nameOf } from '../../src/domain/rulingPower.js';
+import { cardHonorificOf } from '../../src/domain/people/cardDoor.js';
+import { cardInstitutionOf } from '../../src/domain/people/cardPowers.js';
+import { collectPlotHooks } from '../../src/domain/dossier/plotHooks.js';
+import { stretchedKey, eidFor } from '../../src/domain/entityIds.js';
+const OPTION_SETS = { terrain: wf.TERRAINS, culture: wf.CULTURES, monsterThreat: mt.MONSTER_THREAT_TIERS, stressors: Object.keys(st.STRESS_TYPE_MAP), resources: Object.keys(rd.RESOURCE_DATA) };
+const DECLARATIONS = Object.freeze({ declarationsFor: fd.declarationsFor, worldFactOptions: (f) => OPTION_SETS[f] ?? [] });
+const ENGINE = { run: generateSettlementPipeline, getStepMeta: pl.getStepMeta };
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const facs = (s) => (s?.powerStructure?.factions || []).filter(Boolean);
+// THE CARRY (proposed): a surviving row keeps its eid: the same kind, the same name, the same occurrence of that name. A new row takes a fresh eid in the re-derivation's own domain.
+function carry(oldRec, rec, seed, tag) {
+  const K = stretchedKey(seed); const issued = new Set([...(oldRec.institutions || []).map((h) => h.eid), ...facs(oldRec).map((p) => p.eid)].filter(Boolean));
+  const taken = new Set(); let matched = 0, fresh = 0;
+  const pass = (oldRows, newRows, kind, keyFns) => {
+    const left = new Set(newRows.map((_, i) => i)); const used = new Set();
+    for (const keyOf of keyFns) {
+      const occ = (rows, filt) => { const m = new Map(); const c = new Map(); rows.forEach((r, i) => { if (!filt(i)) return; const k = keyOf(r); if (k == null) return; const n = c.get(k) || 0; c.set(k, n + 1); m.set(`${k}#${n}`, i); }); return m; };
+      const om = occ(oldRows, (i) => !used.has(i)); const nm = occ(newRows, (i) => left.has(i));
+      for (const [k, ni] of nm) { const oi = om.get(k); if (oi === undefined) continue; newRows[ni].eid = oldRows[oi].eid; taken.add(oldRows[oi].eid); used.add(oi); left.delete(ni); matched += 1; }
+    }
+    for (const ni of left) { let id = eidFor(K, kind, `rederive|${tag}|${ni}`); for (let k = 2; taken.has(id) || issued.has(id); k += 1) id = eidFor(K, kind, `rederive|${tag}|${ni}`, `|${k}`); newRows[ni].eid = id; taken.add(id); fresh += 1; }
+  };
+  pass(oldRec.institutions || [], rec.institutions || [], 'house', [(h) => `n:${h.name}`]);
+  pass(facs(oldRec), facs(rec), 'power', [(p) => `n:${nameOf(p)}`]);
+  return { matched, fresh, issued };
+}
+const eidOfInst = (s, inst) => (inst.kind === 'power' ? facs(s).find((f) => nameOf(f) === inst.name)?.eid : (s.institutions || []).find((h) => String(h?.name || '') === inst.name)?.eid);
+const honor = (s, mode) => new Map((s.npcs || []).map((c) => { const inst = cardInstitutionOf(c); if (!inst) return null; const e = mode === 'name' ? null : eidOfInst(s, inst); return [c.id, `${inst.kind}:${inst.name}\u0001${cardHonorificOf(e ? { ...c, institution: { ...c.institution, key: e } } : c, s)}`]; }).filter(Boolean));
+const hooks = (s, mode) => { globalThis.__IDS_KEY = mode === 'name' ? undefined : new Map(facs(s).map((f) => [nameOf(f), f.eid])); try { return collectPlotHooks(clone(s)).map((h) => String(h.text ?? '')); } finally { globalThis.__IDS_KEY = undefined; } };
+const msDiff = (a, b) => { const m = new Map(); for (const x of a) m.set(x, (m.get(x) || 0) + 1); let n = 0; for (const x of b) { const c = m.get(x) || 0; if (c) m.set(x, c - 1); else n += 1; } return n; };
+it('rederive-uses', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  for (let i = 0; i < plan.length; i += 5) {
+    const row = plan[i]; const config = birthConfig(row.config);
+    const born = generateSettlementPipeline(clone(config), null, { seed: row.seed, customContent: {} });
+    for (const [field, pool] of [['terrain', OPTION_SETS.terrain], ['monsterThreat', OPTION_SETS.monsterThreat], ['culture', OPTION_SETS.culture]]) {
+      const out = { seed: row.seed, size: row.size, field };
+      try {
+        const cur = field === 'terrain' ? born.config?.terrainType : born.config?.[field];
+        const next = [...pool].find((v) => v !== cur && v !== 'auto'); out.to = next;
+        const layer = { roots: { [`worldFact:world:${field}`]: next }, worldFacts: {}, minted: {}, phantoms: {} };
+        const res = dm.rederive(clone(born), config, layer, ENGINE, DECLARATIONS);
+        const idx = res.record; if (!idx) { out.none = true; appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`); continue; }
+        const idxCopy = clone(idx); const car = idx; const c = carry(born, car, row.seed, `${field}:${next}`); out.matched = c.matched; out.fresh = c.fresh;
+        out.sameRoster = JSON.stringify((born.institutions || []).map((h) => h.name)) === JSON.stringify((idxCopy.institutions || []).map((h) => h.name)) && JSON.stringify(facs(born).map(nameOf)) === JSON.stringify(facs(idxCopy).map(nameOf));
+        const nameBy = (s) => new Map([...(s.institutions || []).map((h) => [h.eid, `h:${h.name}`]), ...facs(s).map((p) => [p.eid, `p:${nameOf(p)}`])]);
+        const b = nameBy(born); const other = (s) => { let n = 0; for (const [e, nm] of nameBy(s)) if (b.has(e) && b.get(e) !== nm) n += 1; return n; };
+        out.otherEntity = { index: other(idxCopy), carried: other(car) };
+        const ids = (s) => [...(s.institutions || []).map((h) => h.eid), ...facs(s).map((p) => p.eid)];
+        out.carriedDup = ids(car).length - new Set(ids(car)).size;
+        const survivors = new Set([...(born.institutions || []).map((h) => `h:${h.name}`), ...facs(born).map((p) => `p:${nameOf(p)}`)]);
+        out.removedEidReused = ids(car).filter((e) => b.has(e) && !nameBy(car).get(e)?.startsWith(b.get(e))).length;
+        // copies: every Defense copy holds its row's eid (by reference)
+        const dp = car.defenseProfile?.institutions || {}; let copies = 0, copyOk = 0; for (const arr of Object.values(dp)) for (const x of Array.isArray(arr) ? arr : []) { copies += 1; const r = (car.institutions || []).find((h) => h === x); if (r && r.eid === x.eid) copyOk += 1; }
+        out.copies = { n: copies, ok: copyOk };
+        // the honorific of every card whose house or power survives by name
+        const hon = {}; for (const [mode, rec] of [['name', idxCopy], ['index', idxCopy], ['carried', car]]) { const a = honor(born, mode === 'name' ? 'name' : 'eid'), z = honor(rec, mode === 'name' ? 'name' : 'eid'); let n = 0, moved = 0; for (const [cid, v] of a) { const w = z.get(cid); if (!w) continue; const [ka] = v.split('\u0001'); const [kb] = w.split('\u0001'); if (ka !== kb) continue; const [kk] = ka.split(':'); if (!survivors.has(`${kk === 'house' ? 'h' : 'p'}:${ka.slice(kk.length + 1)}`)) continue; n += 1; if (v !== w) moved += 1; } hon[mode] = moved; hon.n = n; }
+        out.honorific = hon;
+        const hk = {}; for (const [mode, rec] of [['name', idxCopy], ['index', idxCopy], ['carried', car]]) hk[mode] = msDiff(hooks(born, mode === 'name' ? 'name' : 'eid'), hooks(rec, mode === 'name' ? 'name' : 'eid'));
+        out.hooks = hk;
+      } catch (e) { out.err = String(e?.stack || e).slice(0, 300); }
+      appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+    }
+  }
+}, 7200000);

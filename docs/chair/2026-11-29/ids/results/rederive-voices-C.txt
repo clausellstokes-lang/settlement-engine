@@ -1,0 +1,2 @@
+{"fieldRuns":540,"err":0,"rosterChanged":329,"cardsCompared":2024,"moved":{"name":886,"index":975,"carried":920},"runs":{"name":251,"index":266,"carried":256},"worseThanName":{"index":96,"carried":72}}
+{"changedRuns":329,"carriedWorse":72,"carriedBetter":60,"equal":197}

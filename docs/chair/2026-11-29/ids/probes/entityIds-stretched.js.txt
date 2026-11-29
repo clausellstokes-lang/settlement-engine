@@ -1,0 +1,16 @@
+// SCRATCH (IDS-DESIGN R4, not for landing): the id writer with the stretched key, as the design specifies.
+import { sha256Hex } from './content/contentFingerprint.js';
+export const EID_KEY = 'eid';
+const KEYS = new Map();
+export function stretchedKey(seed, rounds = Number(globalThis.__EID_ROUNDS ?? 2560)) {
+  const k0 = `${String(seed)}|ids|${rounds}`; if (KEYS.has(k0)) return KEYS.get(k0);
+  let k = `${String(seed)}|ids`; for (let i = 0; i < rounds; i += 1) k = sha256Hex(k); KEYS.set(k0, k); return k;
+}
+export function eidFor(K, kind, n, salt = '') { return `${kind === 'house' ? 'h' : 'p'}_${sha256Hex(`${K}|eid|${kind}|${n}${salt}`).slice(0, 16)}`; }
+export function stampBirthIds(settlement, seed) {
+  if (!settlement || typeof settlement !== 'object') return;
+  const K = stretchedKey(seed); const taken = new Set();
+  const mint = (kind, n) => { let id = eidFor(K, kind, n); for (let k = 2; taken.has(id); k += 1) id = eidFor(K, kind, n, `|${k}`); taken.add(id); return id; };
+  (Array.isArray(settlement.institutions) ? settlement.institutions : []).forEach((h, n) => { if (h && typeof h === 'object') h[EID_KEY] = mint('house', n); });
+  (Array.isArray(settlement.powerStructure?.factions) ? settlement.powerStructure.factions : []).forEach((p, n) => { if (p && typeof p === 'object') p[EID_KEY] = mint('power', n); });
+}

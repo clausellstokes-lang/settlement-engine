@@ -1,0 +1,35 @@
+// IDS-DESIGN R5: IDS-8 as ruled. OLD town (served id `s_…`): the owner's views with the rule ON equal today's (must be 0 moved).
+// NEW town (a stored random id `t_` + 16 hex): the owner's views equal the reader's.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { applyVeil, resolveVeil, defaultVeilFor } from '../../src/domain/display/galleryVeil.js';
+import { buildTownMapModel } from '../../src/domain/townMap/townMapModel.js';
+import { buildTownLayoutV2 } from '../../src/domain/townMap/townLayoutV2.js';
+import { buildInteriorModel } from '../../src/domain/interior/interiorModel.js';
+import { substrateSignatureOf } from '../../src/lib/spatialSubstrateDerive.js';
+const h = (v) => createHash('sha1').update(JSON.stringify(v) ?? 'u').digest('hex').slice(0, 12);
+const safe = (f) => { try { return f(); } catch (e) { return { err: String(e?.message || e).slice(0, 60) }; } };
+const views = (s) => { const o = { v1: h(safe(() => buildTownMapModel(s))), v2: h(safe(() => buildTownLayoutV2(s))), sub: h(safe(() => substrateSignatureOf(s))) };
+  (s.institutions || []).slice(0, 4).forEach((x, k) => { o[`int${k}:${x.name}`] = h(safe(() => buildInteriorModel(s, x))); }); return o; };
+const eqCount = (a, b) => { let n = 0, e = 0; for (const k of Object.keys(a)) { if (!(k in b)) continue; n += 1; if (a[k] === b[k]) e += 1; } return [e, n]; };
+it('ids8', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const t = { towns: 0, oldOwnerSame: 0, oldViews: 0, oldViewsSame: 0, newOwnerEqReaderAll: 0, newViews: 0, newViewsEq: 0, newOwnerEqReaderV1: 0 };
+  for (let i = 0; i < plan.length; i += 5) {
+    const row = plan[i];
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    t.towns += 1;
+    globalThis.__IDS8 = false; const today = views(born); globalThis.__IDS8 = true; const ruled = views(born);
+    const [e1, n1] = eqCount(today, ruled); t.oldViews += n1; t.oldViewsSame += e1; if (e1 === n1) t.oldOwnerSame += 1;
+    const nt = JSON.parse(JSON.stringify(born)); nt.id = `t_${createHash('sha256').update(`new|${row.seed}`).digest('hex').slice(0, 16)}`;
+    const served = JSON.parse(JSON.stringify(applyVeil(toPublicSafe(nt), resolveVeil(defaultVeilFor(nt), []))));
+    const o = views(nt), r = views(served); globalThis.__IDS8 = false;
+    const [e2, n2] = eqCount(o, r); t.newViews += n2; t.newViewsEq += e2; if (e2 === n2) t.newOwnerEqReaderAll += 1; if (o.v1 === r.v1) t.newOwnerEqReaderV1 += 1;
+  }
+  appendFileSync(process.env.OUT, `${JSON.stringify(t)}\n`);
+}, 7200000);

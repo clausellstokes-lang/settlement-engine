@@ -1,0 +1,62 @@
+{
+ "C": {
+  "towns": 60,
+  "firstStepReproducesServedPopulation": 60,
+  "bySize": {
+   "thorp": {
+    "usPerGuessMedian": 9.75,
+    "falseAcceptMedian": 0.0386
+   },
+   "hamlet": {
+    "usPerGuessMedian": 9.52,
+    "falseAcceptMedian": 0.0124
+   },
+   "village": {
+    "usPerGuessMedian": 9.56,
+    "falseAcceptMedian": 0.00325
+   },
+   "town": {
+    "usPerGuessMedian": 9.47,
+    "falseAcceptMedian": 0.0004
+   },
+   "city": {
+    "usPerGuessMedian": 9.5,
+    "falseAcceptMedian": 0.00005
+   },
+   "metropolis": {
+    "usPerGuessMedian": 9.87,
+    "falseAcceptMedian": 0
+   }
+  }
+ },
+ "V": {
+  "towns": 60,
+  "firstStepReproducesServedPopulation": 60,
+  "bySize": {
+   "thorp": {
+    "usPerGuessMedian": 9.71,
+    "falseAcceptMedian": 0.03815
+   },
+   "hamlet": {
+    "usPerGuessMedian": 9.66,
+    "falseAcceptMedian": 0.01245
+   },
+   "village": {
+    "usPerGuessMedian": 10.19,
+    "falseAcceptMedian": 0.00315
+   },
+   "town": {
+    "usPerGuessMedian": 10.13,
+    "falseAcceptMedian": 0.0004
+   },
+   "city": {
+    "usPerGuessMedian": 10.01,
+    "falseAcceptMedian": 0.0001
+   },
+   "metropolis": {
+    "usPerGuessMedian": 10.55,
+    "falseAcceptMedian": 0
+   }
+  }
+ }
+}

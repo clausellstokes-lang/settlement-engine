@@ -47,6 +47,11 @@
 - **PEOPLE's IDS (measured, not assumed in):** no served person's id spells a hidden house or power (0 | 0), but after
   a power's rename 302 people on 243 C towns (232 on 180 V) still carry its BORN name in their id, and each served veiled
   face (1,560 | 1,370) shows that a hidden faced house exists: both to the share veil lane now (4.5).
+- **THE READER's VERDICT: STANDS IF AMENDED; THE RULINGS R1 to R6 ARE MET IN SECTION 9:** K the stretched key; the
+  content oracle's floor about 10 µs a guess (so the entropy is the wall, the stretch's rounds a performance choice); a
+  coup keeps the seat row's `eid` (stated); THE CARRY IN THIS RELEASE (by index the honorific re-deals 2,265 | 2,995 cards
+  across roster-changing re-derivations against 40 | 252 by name; carried: 40 | 252, and 0 ids on another entity); IDS-8
+  for new towns only (old towns' owner pages: 0 of 1,260 views moved).
 - **(8) THE SEED's ORACLE, RECOMMENDED:** raise the minted seed's entropy now (no record moves); in this release a new
   town's id from WebCrypto and every served seed-made value from the stretched key (about 2,560 rounds, paid once at birth, never at
   a first paint; a margin against a CPU, not a wall: the wall is the entropy); a typed seed cannot be made secret by any
@@ -342,7 +347,8 @@ golden masters' own comparisons do not see `eid` (their failure is identical, by
 | **IDS-4** | A30: `cardHonorificOf` keys on the row's `eid` (`pickKeyOf`'s rule: the id where the row holds one, else the name) | K8's five V towns: the power-seat face's honorific through its power's rename, equal under the id key | the pages: 11,538 / 10,670 cards re-deal once (4.1), a rename then moves 0 / 0 picks (the one V town that differs prints the power's name in its title: a spelling) |
 | **IDS-5** | A15: the conflict hook's draw key = the parties' rows' `eid` | K8's dp-hamlet-83, dp-village-30 | 4.2's counts |
 | **IDS-6** | the second homes: the ledger-leak's `carryCanonicalWords` matches a copy by `eid` first, by name where the copy holds none | a house rewritten and (by the ledger) renamed: its Defense copy matched by id, unmatched by name today | lands AFTER the leak's cure (it edits that cure's function) |
-| **IDS-8** | the six view-time seeders (8 (h) (6)) read the town's id through `pickKeyOf`, never `_seed` | the owner's v1 map equals the reader's on a born town (0 of 180 today) | the owner's maps, interiors, substrate and politics re-deal once (every town); the reader's unchanged |
+| **IDS-8** (AS RULED, R5, section 9) | the six view-time seeders read `viewSeedOf(s)`: a NEW town's stored random id on both pages; an OLD town's `_seed ?? id` as today | a new town's owner v1 map equals its reader's | old towns: 0 of 1,260 owner views moved (C and V); new towns: owner = reader except what the veil hides |
+| **IDS-2b** (THE CARRY, R4, section 9) | `carryIds` after `rederive`: a surviving row (kind, name, occurrence) keeps its `eid`; a new row a fresh one | dp-thorp-5's terrain change: 8 ids on other houses by index | 540 + 540 runs: 0 ids on another entity, 0 duplicates, 0 removed ids reused; the honorific equal to the name key |
 | **IDS-7** | the voices' power card (`powerCardId` from the row) | the ruling power's rename on C: 419 towns move by name, 13 by id (spellings) | lands with or after the voices lane, whichever is second |
 LANDS AFTER 124b (it reads K3's leaf for nothing; it shares `cardDoor.js` with K3-4's withdrawn row only) AND BEFORE THE
 SHARE VEIL. WHAT THE SHARE VEIL's ALLOW-LIST WANTS FROM THE IDS: `eid` allowed on `institutions[]`,
@@ -421,7 +427,7 @@ unedited town. A DM's edits, ledger entries and added rows are not in the seed a
 | born houses, powers and people regenerated EXACTLY from the served `config` and the seed | **180** | **142** (dp-city-25, -75 not: their stress roll) |
 | ... from the served `tier` ALONE (the wizard's defaults) | **180** (C's towns were made with the size alone) | 0 |
 | ONE CHECK = one birth, median ms by size (one core, under load) | thorp 32, hamlet 35, village 55, town 144, city 295, metropolis 417 | thorp 32, hamlet 39, village 55, town 118, city 276 |
-| ONE CHECK ABORTED at the first step where every shown house is drawn | a thorp: 2.1 ms at `assembleInstitutions`; the probe's abort did not fire on larger towns (the shown houses are added by later steps), so their check is the full birth | |
+| ONE CHECK ABORTED at the first step where every shown house is drawn (NOT THE FLOOR: the first step's draws against the served population cost about 10 µs, section 9 R2) | a thorp: 2.1 ms at `assembleInstitutions`; the probe's abort did not fire on larger towns (the shown houses are added by later steps), so their check is the full birth | |
 FNV checks a guess in 0.13 µs (7.5 million a second, CONFIRMED). A birth is 2 ms to 0.4 s: 15,000 to 3 million times
 dearer. WHAT IT LEAVES: a TYPED seed from the corpus-style dictionary (2,400 words): 5 seconds (a thorp's aborted check)
 to 16 minutes (a metropolis's full birth) on one core; from a million-word dictionary: about half an hour to about 116
@@ -621,3 +627,94 @@ per-row id buys safety only against a GPU on a typed seed whose town is already 
 door on every birth road, the edge bundle, a governed step at two instruments and LL-5's match on the JSON road. IF THE
 OWNER RULES that a typed seed must be no easier to guess through an id than through the page on any hardware, build the
 per-ROW random id at the random town id's door (not a stored per-town K), with the five costs above.
+
+## 9. THE CHAIR's RULINGS ON THE READER's VERDICT, MET (R1 to R6; the reader: "THE DESIGN STANDS IF AMENDED", `lane/reader-ids-design-2026-11-29` at 8da4d46c6)
+**R1. K IS THE STRETCHED KEY OF THE SEED; no per-town secret.** As 8 (i) recommended; the reader agrees for the same reasons.
+
+**R2. THE CONTENT ORACLE's FLOOR IS ABOUT 10 µs A GUESS, NOT 2 ms; THE ENTROPY IS THE WALL** (CONFIRMED by my own run,
+`probes/zz_first_step.test.js.txt`, `results/first-step-check.json`; 60 C + 60 V towns, 20,000 wrong seeds each, under load):
+an attacker replays only the FIRST step's draws (`createPRNG(seed).fork('resolveConfig')`, the five priority rolls where
+`_randomizePriorities` holds, then the population) and compares the SERVED `population`. It reproduces the served
+population on **120 of 120** towns, costs **9.5 to 10.6 µs a guess** (median by size; the reader measured 6 µs), and lets
+through 3.9% of wrong seeds on a thorp, 0.3% on a village, 0.04% on a town, none on a metropolis (each survivor is then
+settled by a second step). So 8 (c)'s "2.1 ms, a thorp's aborted birth" was NOT the floor, and 8 (h) (2)'s round count
+does not protect anyone: any stretch costs the attacker no more than this check already does, and the stretch's rounds
+are a PERFORMANCE choice (160 rounds ≈ 0.3 ms at the owner's birth is enough to keep the `eid` from being an oracle
+cheaper than the page; 2,560 is not needed). THE WALL IS THE ENTROPY RAISE (13 characters: 2^67 guesses at any price).
+
+**THE SENTENCE FOR THE OWNER, an existing minted seed** (the mint time in base36, a 3-character sequence that is `000`
+unless two towns were minted in one millisecond, and 6 base36 characters from the browser's random source: about 31
+bits), checked by ONE computer core: against the SERVED TOWN ID (FNV-1a, 0.13 µs a guess, still served on every existing
+town) and against the PAGE (the first-step check, 10 µs), 2^31 guesses for each millisecond of uncertainty:
+| what the attacker knows of the mint | by the served id | by the page alone |
+|---|---|---|
+| the millisecond | about 5 minutes | about 6 hours |
+| the minute | about 6 months | about 41 years |
+| the hour | about 32 years | about 2,500 years |
+| the day | about 770 years | about 59,000 years |
+In plain words: **"A town made with a generated seed is safe unless someone knows, to within about a minute, when it was
+made and rents many computers: a thousand cores bring 'six months' down to about four hours. A town made after the seed
+change is out of reach whatever they know. A typed seed is not safe at all."** (Divide each figure by the cores an
+attacker rents; a graphics card divides the served-id column by far more, ESTIMATE. No served record field holds the mint
+time; the gallery's `published_at` bounds it from above: PLAUSIBLE.)
+
+**R3. A COUP KEEPS THE SEAT ROW's `eid` — A BEHAVIOUR CHANGE, STATED.** `transferRulingPower` spreads the seat row
+(`...seat`), so the re-formed government keeps its `eid`. The reader measured 266 C | 351 V rows relabelled under a kept
+id, 0 rows losing an `eid`, 0 duplicates (coups on 647 | 630 towns). Today a coup that renames the government re-keys the
+name-keyed picks; after IDS-4/5/7 the `eid`-keyed half of each such pick holds through the coup (the other halves, the
+holder's person id and the voices' kind words, still move). **"A coup that keeps the seat row keeps that row's
+`eid`-keyed picks."** The goldens that show it are re-recorded with that cause; their signing is the owner's.
+
+**R4. THE CARRY IS IN THIS RELEASE, AS A UNIT BEFORE THE FIRST USES** (CONFIRMED, `probes/zz_rederive_uses.test.js.txt`,
+`probes/zz_rederive_voices.test.js.txt`, `results/rederive-*.txt`, `results/raw/rr-*.jsonl`, `rv-C.jsonl`; the reader's
+540 field-runs per corpus: every fifth town, its terrain, monster threat and culture each changed by the product's own
+`rederive`, same seed, the stretched key):
+| across a re-derivation that CHANGES the roster (C 329 of 540 runs, V 359 of 540) | by NAME (today) | by the `eid` BY INDEX | by the `eid` CARRIED |
+|---|---|---|---|
+| an id now naming ANOTHER house or power | — | C 7,951 (310 runs), V 9,909 (334 runs) | **0 / 0** |
+| the honorific, cards whose house or power survives (C 12,667 cards, V 12,158) | C 40 (25 runs), V 252 (158 runs) | **C 2,265 (236 runs), V 2,995 (291 runs)** | **C 40, V 252: equal to the name key, in every run** |
+| the honorific on runs whose roster did NOT change | C 48, V 61 | C 48, V 61 | C 48, V 61 |
+| the conflict hooks (lines of the Plot Hooks list) | C 2,174, V 3,883 | the same (worse in 0 runs) | the same (worse in 0 runs) |
+| the voices' printed quotes, C (2,024 cards compared on surviving rows; the voices tree) | 886 (251 runs) | 975 (266 runs; worse in 96) | 920 (256 runs): worse in 72 runs, better in 60, equal in 197 |
+| the Defense copies holding their row's id after the carry | — | — | C 1,722 of 1,722, V 1,719 of 1,719 |
+THE EID BY INDEX IS WORSE (the honorific fifty times worse on C), SO THE CARRY LANDS IN THIS RELEASE. On the voices the
+carried key is neither better nor worse than the name in a systematic way: its plan ranks every card's key together, so
+a NEW row's key (a new name today, a new `eid` after) re-rolls the shared ranking either way (72 runs worse, 60 better);
+the surviving rows' keys are equal under both.
+**THE CARRY's RULE** (`domain/entityIds.js :: carryIds(before, after, seed, tag)`, called by `edit/dmLayer.js :: rederive`
+on the record it returns, BEFORE the record is stored): a row of the re-derived roster that matches a row of the record
+before it, BY KIND, NAME AND THE OCCURRENCE OF THAT NAME in roster order, takes that row's `eid`; every other new row takes
+a fresh `eid` minted in the re-derivation's own domain (`sha256(K|eid|<kind>|rederive|<tag>|<n>)`, walking past every id
+the record ever held at that moment and every id already given); the write is ON THE ROW OBJECT, so the Defense copies,
+which are the same objects, follow. PROVED on 540 + 540 runs: **0 ids left on a different entity, 0 duplicates, 0
+removed rows' ids reused**, 21,829 | 20,186 rows carried, 518 | 1,532 fresh. (A first rule that matched houses by their
+catalogue id put 22 ids on a differently named house: REFUSED; the name match is a join on the owner's own record, never
+an id's value.) A row whose name the re-derivation changes is a new row (it takes a new `eid`; its picks re-deal exactly
+as under today's name key). RED FIRST: dp-thorp-5's terrain change (C), where the index puts 8 ids on other houses.
+**Q7 RULED: THE VEIL's ADDRESSES AND THE DOOR ID STAY ON NAMES THIS RELEASE** (no stored reference to an `eid` exists in
+this release outside the record itself).
+
+**R5. IDS-8 AS RULED: NEW TOWNS AND OLD TOWNS APART** (CONFIRMED, `probes/zz_ids8.test.js.txt` with `probes/viewSeed.js.txt`,
+`results/ids8-old-and-new.jsonl`; 180 C + 180 V towns): ONE rule for the six view seeders,
+`viewSeedOf(s) = isNewTownId(s.id) ? s.id : (s._seed ?? s.id)`, where a NEW town's stored id is minted at random with a
+shape of its own (`t_` + 16 hex; an old town's is `s_` + 16 hex of FNV):
+- AN OLD TOWN's OWNER PAGE IS NOT RE-DEALT: with the rule on, the owner's town map v1, v2, spatial substrate and the
+  first four interiors equal today's on **1,260 of 1,260 views (180 of 180 towns) on C and 1,260 of 1,260 on V: 0 moved.**
+  Its reader's page stays as today. THE MISMATCH ON OLD TOWNS (the reader's v1 map equal to the owner's on 0 of 360) IS A
+  NAMED LIMIT OF THE RELEASE, told to the owner; an opt-in "match my players' map" (the owner's page re-seeded from the
+  id, once, by his choice) is named for after the release.
+- A NEW TOWN's maps, interiors and view-time draws are seeded from its stored random id on BOTH pages: owner = reader on
+  v1 on 99 of 180 C and 112 of 180 V towns, and on 1,056 | 1,098 of 1,260 views; every other view differs ONLY by what the
+  veil hides (a hidden house is not on the reader's map), the same 99 | 112 as the reader against the owner re-seeded from
+  the id (8 (h) (6)). And the seed is not the seed of any view.
+The traditions' two raw seeders (`politics.js:90`, `genesis.js:387`'s pre-0.10.0 arm) take the same rule (a new town is
+born at 0.10.0 or later, where genesis already keys on the id).
+
+**R6. AS RULED BEFORE:** the entropy raise; the random stored id for new towns (`t_` + 16 hex, minted beside
+`generateSeed` in `kernel/prng.js`); the two sentences for the owner's veto; the count query.
+
+**THE BUILD's ORDER, FINAL** (after 124b lands): IDS-0 (the guard) → IDS-1 (the writer, the stretched key: about 160
+rounds) → IDS-2 (old towns at the owner's load) → **IDS-2b (THE CARRY, R4)** → IDS-3 (the later writers) → IDS-4 (the
+honorific) → IDS-5 (the conflict hook) → IDS-8 (the view seeders, R5: new towns only; old towns 0 moved) → IDS-6 (the
+second homes, after the leak's cure) → IDS-7 (the voices, after the voices lane). The entropy raise and the random new
+town id land first, on the leak's lane or the line, as ruled.

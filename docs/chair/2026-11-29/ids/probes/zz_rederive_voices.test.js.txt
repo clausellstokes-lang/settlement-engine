@@ -1,0 +1,66 @@
+// IDS-DESIGN R4: the first uses across world-fact re-derivations (the reader's 540 field-runs), keyed by NAME (today),
+// by the EID BY INDEX (the pipeline's stamp), and by the EID CARRIED by match (the proposed carry).
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import * as dm from '../../src/domain/edit/dmLayer.js';
+import * as fd from '../../src/domain/edit/fieldDeclarations.js';
+import * as wf from '../../src/domain/worldFactOptions.js';
+import * as mt from '../../src/data/monsterThreat.js';
+import * as st from '../../src/data/stressTypes.js';
+import * as rd from '../../src/data/resourceData.js';
+import * as pl from '../../src/generators/pipeline.js';
+import { nameOf } from '../../src/domain/rulingPower.js';
+import { printedQuotesOf } from '../../src/domain/voices/voicePlan.js';
+import { powerCardId } from '../../src/domain/voices/cardIds.js';
+import { stretchedKey, eidFor } from '../../src/domain/entityIds.js';
+const OPTION_SETS = { terrain: wf.TERRAINS, culture: wf.CULTURES, monsterThreat: mt.MONSTER_THREAT_TIERS, stressors: Object.keys(st.STRESS_TYPE_MAP), resources: Object.keys(rd.RESOURCE_DATA) };
+const DECLARATIONS = Object.freeze({ declarationsFor: fd.declarationsFor, worldFactOptions: (f) => OPTION_SETS[f] ?? [] });
+const ENGINE = { run: generateSettlementPipeline, getStepMeta: pl.getStepMeta };
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const facs = (s) => (s?.powerStructure?.factions || []).filter(Boolean);
+// THE CARRY (proposed): a surviving row keeps its eid: the same kind, the same name, the same occurrence of that name. A new row takes a fresh eid in the re-derivation's own domain.
+function carry(oldRec, rec, seed, tag) {
+  const K = stretchedKey(seed); const issued = new Set([...(oldRec.institutions || []).map((h) => h.eid), ...facs(oldRec).map((p) => p.eid)].filter(Boolean));
+  const taken = new Set(); let matched = 0, fresh = 0;
+  const pass = (oldRows, newRows, kind, keyFns) => {
+    const left = new Set(newRows.map((_, i) => i)); const used = new Set();
+    for (const keyOf of keyFns) {
+      const occ = (rows, filt) => { const m = new Map(); const c = new Map(); rows.forEach((r, i) => { if (!filt(i)) return; const k = keyOf(r); if (k == null) return; const n = c.get(k) || 0; c.set(k, n + 1); m.set(`${k}#${n}`, i); }); return m; };
+      const om = occ(oldRows, (i) => !used.has(i)); const nm = occ(newRows, (i) => left.has(i));
+      for (const [k, ni] of nm) { const oi = om.get(k); if (oi === undefined) continue; newRows[ni].eid = oldRows[oi].eid; taken.add(oldRows[oi].eid); used.add(oi); left.delete(ni); matched += 1; }
+    }
+    for (const ni of left) { let id = eidFor(K, kind, `rederive|${tag}|${ni}`); for (let k = 2; taken.has(id) || issued.has(id); k += 1) id = eidFor(K, kind, `rederive|${tag}|${ni}`, `|${k}`); newRows[ni].eid = id; taken.add(id); fresh += 1; }
+  };
+  pass(oldRec.institutions || [], rec.institutions || [], 'house', [(h) => `n:${h.name}`]);
+  pass(facs(oldRec), facs(rec), 'power', [(p) => `n:${nameOf(p)}`]);
+  return { matched, fresh, issued };
+}
+const quotes = (s, byId) => { globalThis.__IDS_VOICE = byId; let q; try { q = printedQuotesOf(clone(s)); } finally { globalThis.__IDS_VOICE = false; }
+  const keyTo = new Map(); facs(s).forEach((f) => keyTo.set(`power:${byId ? f.eid : powerCardId(nameOf(f))}`, `power:${nameOf(f)}`));
+  const o = {}; for (const [k, v] of Object.entries(q)) o[keyTo.get(k) || k] = JSON.stringify(v); return o; };
+const cmp = (a, b, survivors) => { let moved = 0, n = 0; for (const k of Object.keys(a)) { if (k.startsWith('power:') && !survivors.has(k)) continue; n += 1; if (a[k] !== b[k]) moved += 1; } return { n, moved }; };
+it('rederive-voices', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  for (let i = 0; i < plan.length; i += 5) {
+    const row = plan[i]; const config = birthConfig(row.config);
+    const born = generateSettlementPipeline(clone(config), null, { seed: row.seed, customContent: {} });
+    for (const [field, pool] of [['terrain', OPTION_SETS.terrain], ['monsterThreat', OPTION_SETS.monsterThreat], ['culture', OPTION_SETS.culture]]) {
+      const out = { seed: row.seed, size: row.size, field };
+      try {
+        const cur = field === 'terrain' ? born.config?.terrainType : born.config?.[field];
+        const next = [...pool].find((v) => v !== cur && v !== 'auto'); out.to = next;
+        const layer = { roots: { [`worldFact:world:${field}`]: next }, worldFacts: {}, minted: {}, phantoms: {} };
+        const res = dm.rederive(clone(born), config, layer, ENGINE, DECLARATIONS);
+        const idx = res.record; if (!idx) { out.none = true; appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`); continue; }
+        const idxCopy = clone(idx); carry(born, idx, row.seed, `${field}:${next}`);
+        out.sameRoster = JSON.stringify(facs(born).map(nameOf)) === JSON.stringify(facs(idxCopy).map(nameOf)) && JSON.stringify((born.institutions || []).map((h) => h.name)) === JSON.stringify((idxCopy.institutions || []).map((h) => h.name));
+        const surv = new Set(facs(born).map((f) => `power:${nameOf(f)}`).filter((k) => facs(idxCopy).some((g) => `power:${nameOf(g)}` === k)));
+        out.name = cmp(quotes(born, false), quotes(idxCopy, false), surv); out.index = cmp(quotes(born, true), quotes(idxCopy, true), surv); out.carried = cmp(quotes(born, true), quotes(idx, true), surv);
+      } catch (e) { out.err = String(e?.stack || e).slice(0, 300); }
+      appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+    }
+  }
+}, 7200000);
