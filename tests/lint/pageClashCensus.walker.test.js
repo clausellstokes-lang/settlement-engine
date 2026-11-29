@@ -5,7 +5,7 @@
  * (`src/domain/facts/claimExclusions.js`), the owner pages of the corpora C and V that print both sides; its register
  * (`scripts/.page-clash-census.json`) banks the 1,800 SHRINK-ONLY through its door (`--write`), and carries `sample`, the rows
  * each birth of THE FIXED SAMPLE prints (the script's `SAMPLE`: the measure's worked examples of E-clashes rows 10 to 14, C
- * dp-thorp-120, dp-village-141, dp-thorp-99, dp-hamlet-33, dp-hamlet-26, with C dp-thorp-3, V dp-town-7 and V dp-city-12).
+ * dp-thorp-120, dp-village-141, dp-thorp-99, dp-hamlet-33, dp-hamlet-26, with C dp-thorp-3, V dp-town-7 and V dp-city-12; and, since the survey's join, V dp-hamlet-84, the guild row's one banked instance).
  * HERE the sample is rendered as the app renders it (the script's own renderer, `--sample`, built at run time by vitest) and its
  * rows must EQUAL the register's: a page that newly prints both sides of a row reds in the lane that prints it; a cure lowers
  * the register through the door in its own commit. Measured: about two minutes on a 4-core container. The 1,800 are the door's
@@ -43,6 +43,9 @@ describe('the page clash census holds its register', () => {
     // S-D U1 (the chair's ruling of 13:45 UTC): the purse clause declares the band's atom it reads, so the prosperity row's 29 fell
     // to 0 and dp-hamlet-33, the measure's worked example, carries it no more (the cure, pinned where the instance stood)
     expect([REGISTER.rows.prosperity.pages, (REGISTER.sample['C:dp-hamlet-33'] || []).includes('prosperity')]).toEqual([0, false]);
-    expect(REGISTER.sample['C:dp-hamlet-26']).toContain('guild');
+    // SURVEY JOIN (the twelfth chair's word of 2026-11-29): on the join C dp-hamlet-26 prints no guild clash (`[]`, as S-E-3-b and
+    // the reader's scratch join both measured); the guild row's one banked instance is V dp-hamlet-84, added to the fixed sample
+    // so the sample still carries a row. (It stood here as `C:dp-hamlet-26 toContain guild` from S-C (3) to the join.)
+    expect([REGISTER.sample['C:dp-hamlet-26'], REGISTER.rows.guild.towns, REGISTER.sample['V:dp-hamlet-84']]).toEqual([[], ['V:dp-hamlet-84'], ['guild']]);
   });
 });

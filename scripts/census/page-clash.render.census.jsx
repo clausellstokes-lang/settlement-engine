@@ -78,7 +78,7 @@ import { DOSSIER_STATE_PROSE_GENERAL } from '../../src/data/dossierStateProse/ge
 import { DOSSIER_STATE_PROSE_POWER } from '../../src/data/dossierStateProse/power.generated.js';
 import { DOSSIER_STATE_PROSE_STRESSORS } from '../../src/data/dossierStateProse/stressors.generated.js';
 import { DOSSIER_STATE_PROSE_WAR_FAITH } from '../../src/data/dossierStateProse/warFaith.generated.js';
-import { kernelTexts, noteClaims, pageClashes } from './page-clash.shared.mjs';
+import { kernelTexts, noteClaims, pageClashes, refusedOnFinal } from './page-clash.shared.mjs';
 // SURVEY S-B2 (the chair's 06:05 message, (c)): THE FOUR SOLVENCY SLOTS, read at the function level on the same record: the
 // header (DS-ECO-1 C3), the standing-of-living and treasury tiles' one draw (DS-ECO-8 COMFORTABLE, MODERATE) and the Defense
 // desk's Economic Survival row (DS-DEF-2 STRONG). A slot is EMPTY when its desk asks that pool and draws no line of it.
@@ -127,6 +127,8 @@ for (const row of PLAN) {
     const noted = noteClaims([...birth, ...stamp, ...owner], pageText, TEXTS, V);
     const clashes = pageClashes(CLAIM_EXCLUSIONS, noted, (atom) => V.atomHolds(atom.replace(/^no\s+/i, ''), facts) === undefined ? undefined
       : /^no\s+/i.test(atom) ? !V.atomHolds(atom.replace(/^no\s+/i, ''), facts) : V.atomHolds(atom, facts), V);
-    writeFileSync(`${OUT}/${row.corpus}-${row.seed}.json`, JSON.stringify({ corpus: row.corpus, seed: row.seed, size: row.size, recordHash, pageHash: sha(views), notes: noted.length, unconfirmedNotes: noted.filter((n) => !n.confirmed).length, clashes, empty }));
+    writeFileSync(`${OUT}/${row.corpus}-${row.seed}.json`, JSON.stringify({ corpus: row.corpus, seed: row.seed, size: row.size, recordHash, pageHash: sha(views), notes: noted.length, unconfirmedNotes: noted.filter((n) => !n.confirmed).length, clashes, empty,
+      // SURVEY S-E-3-c: the printed notes the final record refuses (`refusedOnFinal`: each marked own when the table already counts it)
+      refused: refusedOnFinal([...birth, ...stamp, ...owner], pageText, TEXTS, V, facts, CLAIM_EXCLUSIONS, clashes) }));
   }, 600000);
 }

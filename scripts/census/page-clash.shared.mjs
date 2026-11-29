@@ -161,3 +161,40 @@ export function pageClashes(table, noted, holds, V) {
   }
   return out;
 }
+
+/**
+ * SURVEY S-E-3-c (the twelfth chair's ruling of 22:14 UTC, 2026-11-28, on TABLE's S-E-3 measure): THE PROPERTY "EVERY PRINTED
+ * SIDE IS TRUE ON THE FINAL RECORD", read exactly as that measure read it (`survey/table/tools/se3.census.jsx.txt`; on the join
+ * `survey/table/S-E-3-b-JOIN.md`). Each printed note's declared atoms (its pool's and its own) are answered on the final record's
+ * desk facts through the vocabulary's one rule (`declarationAdmits`); an atom whose dimension needs a context the page does not
+ * hand is left out of the reading (counted by the measure as unanswerable). A note is printed by the same generous reading as
+ * `noteClaims` (any fixed fragment on the page; a note with no fragment counts as printed).
+ * A refused note is the TABLE's OWN (`own: true`) when every atom it is refused on is a side of a SPECIFIC row of the table that
+ * this page already counts (`clashes`): such a page is in that row's count, and is not counted twice. The register's row counts
+ * the pages that print a refused note OUTSIDE the table's rows (the ruling: "0 refused-and-printed notes outside the census's
+ * own rows").
+ * @param {ReadonlyArray<any>} notes ledger entries @param {string} pageText @param {Map<string, string>} texts `kernelTexts`
+ * @param {any} V the vocabulary module @param {object} facts the final record's desk facts
+ * @param {ReadonlyArray<any>} table `CLAIM_EXCLUSIONS` @param {Record<string, unknown>} clashes `pageClashes` of this page
+ * @returns {Array<{ note: string, refused: string[], own: boolean }>}
+ */
+export function refusedOnFinal(notes, pageText, texts, V, facts, table, clashes) {
+  const context = new Set(Object.entries(V.FACT_DIMENSIONS).filter(([, d]) => /** @type {any} */ (d).needsContext).map(([k]) => k));
+  const bare = (/** @type {unknown} */ w) => String(w).replace(/^no\s+/i, '');
+  /** @type {Array<{ note: string, refused: string[], own: boolean }>} */ const out = [];
+  for (const e of notes) {
+    if (!e || e.resolvedBy === 'none') continue;
+    const words = [...(e.poolDeclares || []), ...(e.atoms || [])];
+    if (!words.length) continue;
+    const text = e.drawKind === 'K' ? texts.get(`${e.pool}#${e.lineId}`) : typeof e.text === 'string' ? e.text : undefined;
+    const frags = text ? fragmentsOf(text) : [];
+    if (frags.length && !frags.some((f) => pageText.includes(f))) continue;
+    const usable = words.filter((w) => { const a = V.parseAtom(bare(w)); return !(a && context.has(a.dimension)); });
+    const r = V.declarationAdmits(V.declarationOfTags(usable), facts, { crisisScoped: e.crisisScoped === true });
+    if (r.admitted) continue;
+    const own = r.refused.length > 0 && r.refused.every((/** @type {string} */ atom) => table.some((row) => !row.generic && clashes[row.id]
+      && [row.a, row.b].some((side) => bare(side) === bare(atom))));
+    out.push({ note: `${e.pool}#${e.lineId}`, refused: [...r.refused], own });
+  }
+  return out;
+}

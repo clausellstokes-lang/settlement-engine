@@ -35,9 +35,12 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const REGISTER = join(ROOT, 'scripts/.page-clash-census.json');
 const RENDER = join(ROOT, 'scripts/census/page-clash.render.census.jsx');
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
-/** THE FIXED SAMPLE: the measure's worked examples of E-clashes rows 10 to 14, and one large town of each corpus. */
+/** THE FIXED SAMPLE: the measure's worked examples of E-clashes rows 10 to 14, and one large town of each corpus. SURVEY JOIN (the
+ * twelfth chair's word of 2026-11-29): and V dp-hamlet-84, the guild row's one banked instance on the join, so the sample still
+ * carries a row once C dp-hamlet-26 prints none (the walker's anti-vacuity test is not relaxed). */
 export const SAMPLE = Object.freeze([
   'C:dp-hamlet-33', 'C:dp-hamlet-26', 'C:dp-thorp-120', 'C:dp-village-141', 'C:dp-thorp-99', 'C:dp-thorp-3', 'V:dp-town-7', 'V:dp-city-12',
+  'V:dp-hamlet-84',
 ]);
 /** @param {string} name @param {string} [fallback] */
 const arg = (name, fallback) => { const hit = process.argv.find((a) => a.startsWith(`--${name}=`)); return hit ? hit.slice(name.length + 3) : fallback; };
@@ -84,6 +87,10 @@ export function countRows(read) {
     const row = (out[EMPTY_ROW] ||= { pages: 0, C: 0, V: 0, unconfirmed: 0, towns: [] });
     row.pages += 1; row[/** @type {'C'|'V'} */ (r.corpus)] += 1; row.towns.push(`${r.corpus}:${r.seed}`);
   }
+  for (const r of read) if (refusedOutside(r).length) {
+    const row = (out[REFUSED_ROW] ||= { pages: 0, C: 0, V: 0, unconfirmed: 0, towns: [] });
+    row.pages += 1; row[/** @type {'C'|'V'} */ (r.corpus)] += 1; row.towns.push(`${r.corpus}:${r.seed}`);
+  }
   for (const row of Object.values(out)) row.towns.sort();
   return out;
 }
@@ -91,8 +98,14 @@ export function countRows(read) {
 /** SURVEY S-B2 (the chair's 06:05 message, (c)): the pages where one of the four solvency slots is EMPTY, a row of the register
  * beside the table's own (its bar 0; shrink-only like them). */
 export const EMPTY_ROW = 'empty solvency slot';
-/** @param {ReadonlyArray<{ id: string }>} table @returns {string[]} the register's rows: the table's and the empty slots' */
-export const registerRowIds = (table) => [...table.map((r) => r.id), EMPTY_ROW];
+/** SURVEY S-E-3-c (the twelfth chair's ruling of 22:14 UTC, 2026-11-28): THE PROPERTY "every printed side is true on the final
+ * record", held at its floor: the pages that print a note the final record refuses OUTSIDE the table's own rows
+ * (`census/page-clash.shared.mjs :: refusedOnFinal`), a row of the register beside the table's (its bar 0; shrink-only like them). */
+export const REFUSED_ROW = 'printed side refused on the final record';
+/** @param {{ refused?: ReadonlyArray<{ own: boolean }> }} r a rendered row @returns {ReadonlyArray<{ own: boolean }>} */
+export const refusedOutside = (r) => (Array.isArray(r.refused) ? r.refused.filter((n) => !n.own) : []);
+/** @param {ReadonlyArray<{ id: string }>} table @returns {string[]} the register's rows: the table's, the empty slots' and the property's */
+export const registerRowIds = (table) => [...table.map((r) => r.id), EMPTY_ROW, REFUSED_ROW];
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
@@ -119,7 +132,7 @@ if (isMain) {
     console.log(`${row.id.padEnd(46)} ${String(banked ?? '—').padStart(6)} ${String(now.pages).padStart(4)}  (${now.C} ${now.V})  ${String(now.unconfirmed).padStart(5)}  ${now.towns.slice(0, 4).join(' ')}`);
   }
   for (const id of Object.keys(counts)) if (!registerRowIds(CLAIM_EXCLUSIONS).includes(id)) rose.push(`${id} (no row)`);
-  const sample = Object.fromEntries(read.filter((r) => SAMPLE.includes(`${r.corpus}:${r.seed}`)).map((r) => [`${r.corpus}:${r.seed}`, [...Object.keys(r.clashes), ...(r.empty?.length ? [EMPTY_ROW] : [])].sort()]));
+  const sample = Object.fromEntries(read.filter((r) => SAMPLE.includes(`${r.corpus}:${r.seed}`)).map((r) => [`${r.corpus}:${r.seed}`, [...Object.keys(r.clashes), ...(r.empty?.length ? [EMPTY_ROW] : []), ...(refusedOutside(r).length ? [REFUSED_ROW] : [])].sort()]));
   if (sampleOnly) {
     const drift = SAMPLE.filter((k) => JSON.stringify(sample[k] || []) !== JSON.stringify(reg?.sample?.[k] || []));
     for (const k of drift) console.log(`SAMPLE ${k}: register ${JSON.stringify(reg?.sample?.[k] || [])}, now ${JSON.stringify(sample[k] || [])}`);
@@ -134,7 +147,7 @@ if (isMain) {
   if (write) {
     const rows = Object.fromEntries(registerRowIds(CLAIM_EXCLUSIONS).map((id) => [id, counts[id] || { pages: 0, C: 0, V: 0, unconfirmed: 0, towns: [] }]));
     writeFileSync(REGISTER, `${JSON.stringify({
-      _doc: 'THE PAGE CLASH CENSUS\'S REGISTER (SURVEY S-C; scripts/page-clash-census.mjs, its door --write). rows: per row of src/domain/facts/claimExclusions.js (and `empty solvency slot`, SURVEY S-B2: a page where one of the four solvency slots draws nothing), the owner pages of the corpora C and V (1,800) that print both sides, BANKED: SHRINK-ONLY (the door refuses a rise and writes nothing); every row\'s bar is 0. unconfirmed: pages whose pair holds a note the census cannot confirm printed (a table row drawn at birth). sample: the rows each birth of the fixed sample carries, held exactly by tests/lint/pageClashCensus.walker.test.js.',
+      _doc: 'THE PAGE CLASH CENSUS\'S REGISTER (SURVEY S-C; scripts/page-clash-census.mjs, its door --write). rows: per row of src/domain/facts/claimExclusions.js (and `empty solvency slot`, SURVEY S-B2: a page where one of the four solvency slots draws nothing; and `printed side refused on the final record`, SURVEY S-E-3-c: a page that prints a note the final record refuses, outside the table\'s own rows), the owner pages of the corpora C and V (1,800) that print both sides, BANKED: SHRINK-ONLY (the door refuses a rise and writes nothing); every row\'s bar is 0. unconfirmed: pages whose pair holds a note the census cannot confirm printed (a table row drawn at birth). sample: the rows each birth of the fixed sample carries, held exactly by tests/lint/pageClashCensus.walker.test.js.',
       pages: read.length, rows, sample,
     }, null, 1)}\n`);
     console.log(`page-clash-census: written ${REGISTER}`);
