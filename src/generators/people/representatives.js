@@ -58,6 +58,7 @@ import { resolveGenerationContentProfile } from '../../domain/generationContentP
 import { seatMintTitleFor } from './mintTitles.js';
 import { titleForHolder } from '../../data/holderTitleForms.js'; // TAIL-TITLES K-C
 import { CIVIC_OFFICE_BY_SIZE, OFFICE_TITLES } from '../../data/officeTitles.js';
+import { storedFormOf } from '../../domain/facts/powerKind.js'; // R2: a renamed seat's stored form
 import { backingArchetypeOf, RULER_KINDS } from '../../domain/dossier/powerSupport.js';
 import { isHideableHouse, isVeiledPower, veiledCardIdFor } from '../../domain/people/cardVeil.js';
 
@@ -205,7 +206,11 @@ export function faceBearingHouseNames(institutions) {
  */
 export function dualHatHouseOf(institutions, governing) {
   const name = nameOf(/** @type {any} */ (governing));
-  if (!name || APPOINTED_GOVERNMENTS.includes(name) || isVeiledPower(governing)) return null;
+  // R2 (the chair's ruling (4) of 20:17 UTC on 2026-11-29): a renamed seat answers by its stored form's family (the appointed
+  // family is APPOINTED_GOVERNMENTS exactly), never by its new name
+  const stored = storedFormOf(governing);
+  const appointed = stored ? stored.family === 'appointed' : APPOINTED_GOVERNMENTS.includes(name);
+  if (!name || appointed || isVeiledPower(governing)) return null;
   const arch = backingArchetypeOf(/** @type {any} */ (governing));
   if (arch === 'criminal') return null;
   const kinds = RULER_KINDS.includes(arch) ? [arch] : CIVIC_HOUSE_KINDS;
