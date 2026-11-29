@@ -1,22 +1,24 @@
-# RENAME-BUILD STATE (point 124, "A RENAME KEEPS THE PAGE"; point 124b: K3, K4 and the twelfth chair's units)
+# RENAME-BUILD STATE (point 124b: K3, K4 and the twelfth chair's units), current at the commit that holds it
 
-Branch `lane/stack-124-rename-wip-2026-11-28`. The join: `lane/stack-124-cure2-2026-11-28`. Rulings: chair's `rename/RULINGS-RENAME-BUILD.md` ("THE TWELFTH CHAIR"). The seat resumed 22:15 UTC on 2026-11-28 (session_01ACmDYZf5H7Wm25sRmifNnm).
+Branch `lane/stack-124-rename-wip-2026-11-28`. Rulings: chair's `rename/RULINGS-RENAME-BUILD.md` ("THE TWELFTH CHAIR") and the chair's messages. Point 124 LANDED (the line d41511438, its tip 6c270dcfb), merged here at eb1e5b990. The tail (K5, K6, K2-10/11/12, K7) went to a second seat: `TAIL-HANDOVER.md`.
 
-- **The join (point 124), FINAL TIP 37cb31dfb**, sent to the chair 23:27 UTC. It holds K1b-5 (42b662dd2), K1b-6 (8bc227d65), K2-9 (58f3a1595, 3ab1f477c), K1b-7 (55d2f0462, and the census door 31c45dbfb). JOIN.md holds the gates and sizes.
-- **124b, built and proven:**
-  - K4 (dd57dfc54); K3-2 (952b66bd9; `K3-PROOF.md`).
-  - The join merged in: cade003d8, e85f0ef97, d647c941f.
-  - K3-2 (2), the faces pin: 322a415db.
-  - K2-8 (a), the limit said: 6767b2dd2.
-  - K3-2 (1), the body case: a97e256a7.
-- **Measures prepared, not run:** scratch `k3c8.test.js`, over the plans C and V, 900 each. It covers K3-2 (4)'s eight classifiers, every power renamed, and K2-8 (b)'s word collisions.
-- **NEXT, in order:**
-  1. K3-2 (3): fresh builds of dd57dfc54 and of the tip (`tools/sizes.mjs`).
-  2. K3-2 (4) with K2-8 (b): the measure; send it.
-  3. K3-3 (kind.office) and K3-4 (the form's kind).
-  4. K5 (`\p{Lu}` in economy, general, stressors and power `properFill`; defense is already cured).
-  5. K6's measure; K2-10's measure; K2-11; K7.
-  6. The registers by K-REG; tests/lint; "TIP? 124b".
-- **Traps:**
-  - A fresh container needs `git fetch origin review-fixes-2026-07-08:review-fixes-2026-07-08`, or ledgerCitationIntegrity reds.
-  - Tests written through the tool can carry raw private-use characters: write `\uXXXX`.
+- **BUILT on 124b (each red first; the proofs are in K3-PROOF, K3-SIZES, K3c8-MEASURE, K3-2-7-MEASURE, K8-INVENTORY):**
+  - K4, and K3-2 (A1-A5);
+  - K3-2 (1) body, a97e256a7;
+  - (2) the faces pin, 322a415db;
+  - (3) the sizes, 4dd206d63;
+  - K3-3 office: bb26162a7 red, 11a2a0f61 cure; the proof re-run gives C 0 / V 7 pages, all K8's picks;
+  - K3-2 (4) occupier, craftPower, creditor: 52c732ccd, ab5bd80a0;
+  - K3-2 (5)(6) kind.dmGuild and kind.dmThievesGuild, the pglite test and the guard (i): 159b534f1, c05a7a6bc. (6)'s proof in distribution was sent at 05:05.
+  - K2-8 (a) the limit: 6767b2dd2. K3-4: withdrawn.
+- **OWED, in order:**
+  1. **engineChunkLazy red** (from 952b66bd9): `facts/rulerKindLabel.js` is unpinned and first-paint reachable. The cure awaits the chair's word (pin in vite.config.js manualChunks).
+  2. **K3-2 (7) BUILD as ruled at 04:18:**
+     - `kind.dmFace` (the positions, owner-only);
+     - `kind.leaderless` as an ENUM / id of the leaderless line (never text), on TRAVELLING_KIND_KEYS;
+     - `kind.dmArchetype` where a stored archetype would be "criminal" and the category is not;
+     - the proofs per the ruling: Quarantine Council served, every value a class or absent; the leaderless line on 1 | 1 towns and the label on 1 | 2 unmoved; owner's pages 0 lines with dmFace on 150 + 150.
+  3. **The 124b registers by K-REG, `tests/lint` whole, "TIP? 124b"** with observed-shape at exit 0. Name in the TIP:
+     - the limits: "government" is one born name; V's 7 pages are K8's picks;
+     - the pre-existing reds: editCorpusRatchet, generatorGoldenMaster, worldFactRederive, hookThemeDraws, espionageDormancyFence.
+- **Scratch tools** (also in `tools/`): k3c8-measure, k3s7-harness, k3p-harness and build-k3/rboot-plain. The reroll probe is the scratch `zz_reroll.test.js` (excluded from git).
