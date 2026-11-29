@@ -311,3 +311,10 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   stamp.** 124b: K3-2 (4) ruled on the builder's measure; four new verdicts, none travelling unless a reader's surface reads it;
   THE TAIL GOES TO A SECOND SEAT (to be started when READER 124 ends); K2-12 from READER 124 (a lived town's two more homes; the
   campaign's stores).
+- 01:18 UTC on 2026-11-29: **THE CHAIR's LANDING ROW SAID MORE THAN THE READER EXECUTED, IN THREE SENTENCES (READER 124's own check, 01:15):** the rename
+  numbers on C are the FIRST reader's (864b6e493), only V's are the second's; of the "three emptied proofs" only K1b-8 is the second
+  reader's find (K1b-5 is the first reader's finding 7, cured by a new arm; K1b-6 the builder's note; M4 the first reader's
+  mutant); the name replaced by the placeholder was a stored person's, not a neighbour's. CORRECTED in `LANDINGS-SIXTH.md` on the
+  local line; IT IS PUSHED AFTER CI's RUN ON d41511438 IS READ (a push now would start a second run on the pull request's head).
+  The reader's split on 120 C births: the line against the tip with every key off: 0 lines; K1 alone 15,360 gone and come on
+  every surface; K1b alone on three surfaces only (the Traditions tab, its shared twin, the traditions' search rows).
