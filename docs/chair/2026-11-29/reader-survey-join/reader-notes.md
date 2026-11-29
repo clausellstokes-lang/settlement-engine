@@ -19,6 +19,19 @@ are owed, none of which moves a page:
 NOTES (no ruling needed unless the chair wants one): the lighting census's three newly parked files are FINAL's and unnamed in the
 TIP; the `own` rule ignores polarity (one row of two atoms); my one `--no-verify` scratch commit (local, never pushed).
 
+## THE TIP MOVED TO e64f9487a (docs only; the chair's note of 22:40 reached this seat at 22:48, after the word below was sent)
+
+- `git diff --stat 51893fdef e64f9487a`: `OSR-LIMIT.md` +14, `JOIN-PROOF.md` +6; nothing under `src`, `scripts` or `tests`. So every
+  code run below stands for e64f9487a.
+- (1) IS CURED IN SUBSTANCE: a new section "THE REACH LOST: 60 READS IN THREE SCOPES" names `summarySlice` 222-275 (`s`, `a`,
+  `npc`), `overviewSlice` 345-451 (`s`, `c`, `inst`), `characterSentence` 944-948 (`npc`), 60 reads, nine findings, 51 reads of
+  written keys, nothing outside `viewModel.js`, no read changing shape: my measurement exactly; JOIN-PROOF's addendum (1)
+  mirrors it. ONE SENTENCE IS LEFT: "THE LIMIT, STATED FOR THE INSTRUMENT" still opens with "Any settlement that flows into
+  `factsOf` from a scanned function's callers blinds the scanner to that function's parameter reads", which the section below
+  it now contradicts (`viabilitySlice`, a caller, keeps its 32 reads; `characterSentence`, not a caller, goes dark). A one-line
+  docs fix: state the measured scopes as the limit, the general rule as the mechanism's hypothesis.
+- (2) IS UNCHANGED (the code is identical): M7 green.
+
 ## THE DELTA: "JOIN TIP? 51893fdef" (judged 22:35 to 22:43 UTC by `date -u`): THE JOIN STANDS IF (1) AND (2)
 
 THE DELTA since f8cec9bd8: c58535959 (the plants), 9330dc50b (the lighting census), 69524bb69 (`OSR-LIMIT.md`, JOIN-PROOF's
