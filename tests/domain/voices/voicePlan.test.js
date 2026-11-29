@@ -531,13 +531,43 @@ describe('V-9 (4): a house of the inn family WITHOUT BEDS gives its welcoming ke
   // at 0644fa715 these cards stood `no-speaker`: every welcoming version of the pool named a card word (lodging, company,
   // food and drink) the house refuses; the second's house holds no catalogue id on the record, so every card word refuses it
   for (const [seed, settType, k] of [['dp-village-27', 'village', 'institution:stable_master'], ['dp-town-43', 'town', 'person:npc_public_bathhouse']]) {
-    it(`${seed} ${k}: the welcoming keeper speaks, by the family\'s one line naming no card word`, () => {
+    it(`${seed} ${k}: the welcoming keeper speaks, by the family's one line naming no card word`, () => {
       const plan = voicePlanOf(generateBorn(seed, settType), { audience: OWNER_AUDIENCE });
       expect(plan.outcome.get(k), `${seed} ${k}`).toBe('quote');
       expect(plan.quotes.get(k)?.lineId, `${seed} ${k}`).toBe('SAID.inst.inn-ordinary.9');
       expect(plan.quotes.get(k)?.text).toBe('Strangers get the same welcome as anyone else here.');
     });
   }
+});
+
+describe('V-9 (12): "can say" means "can say a line still free on this page"; a card left with no line counts nothing and spends no one', () => {
+  // V's own birth config for its dp-village-80 (Chandragarh): at fb28eb1f8 the Carriers' hiring hall's welcoming keeper could
+  // say inn-ordinary.9 W ALONE, which the Pack animal trader's card had taken: the card was drawn, its keeper spent, it printed
+  // nothing and took a place of the tab's three, so the Stable master's card stood `capped`
+  const V80 = Object.freeze({ population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null,
+    settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50,
+    priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [],
+    nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [],
+    customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true });
+  it('V dp-village-80: the Carriers\' hiring hall (its one person can say no free line) stands silent, uncounted and spending no one; the Stable master\'s quote is restored', () => {
+    const plan = voicePlanOf(generateBorn('dp-village-80', 'village', V80), { audience: OWNER_AUDIENCE });
+    expect(plan.outcome.get('institution:Pack animal trader')).toBe('quote');
+    // the hall's card holds its welcoming keeper alone, whose one sayable line the trader's card took: no one of its order
+    // can say a free line, so it is passed by, signed by no one, taking no place of the tab's three
+    expect(plan.outcome.get('institution:carriers_hiring_hall')).toBe('no-speaker');
+    expect(plan.speakers.has('institution:carriers_hiring_hall')).toBe(false);
+    expect(plan.outcome.get('institution:stable_master')).toBe('quote');
+    expect(plan.quotes.get('institution:stable_master')?.text, 'the quote it printed at d9fcec972').toBe('Most of the news that comes in turns out wrong.');
+    const lines = [...plan.quotes.values()].map((q) => q.lineId);
+    expect(new Set(lines).size, 'no line said twice').toBe(lines.length);
+  });
+  it('on every town of the sample: no card is drawn silent, and every speaker drawn signs a quote', () => {
+    const failures = collectSeedFailures(plans(), ({ seed, plan }) => {
+      expect([...plan.outcome].filter(([, o]) => o === 'no-line').map(([k]) => k), seed).toEqual([]);
+      for (const [k] of plan.speakers) expect(plan.quotes.has(k), `${seed} ${k}: a speaker drawn signs its card's quote`).toBe(true);
+    });
+    expectNoSeedFailures(failures, 'every town');
+  });
 });
 
 describe('THE LIAR (ruling 11)', () => {
@@ -965,12 +995,14 @@ describe('V-6-b (the chair\'s ruling V-8, 22:14 UTC): the stability case says V-
 
   // THE CHAIR's WORDING (01:16 UTC 2026-11-29): an added line moves a card's speaker only (a) to a person EARLIER in that
   // card's own order (the tier, then a temper not yet heard on the tab, then the rank), or (b) by a mouth spent, or (c) by a
-  // temper heard, on a card that moved under (a), (b) or (c): a chain through any of the three, and nothing outside it
+  // temper heard, on a card that moved under (a), (b) or (c): a chain through any of the three, and nothing outside it. The
+  // reader's item 6 and V-9 (12) name the links whole: a mouth spent, the tab's cap, a temper heard, a line taken, the floor
   it('(ii) one `anyone` line added to crisis.seat moves a speaker only earlier in a seat card\'s own order, or along a chain of mouths spent and tempers heard', async () => {
     const towns = sample().map(({ seed, s }) => ({ seed, s, plan: voicePlanOf(structuredClone(s), { audience: OWNER_AUDIENCE }) }));
     const ANY = { welcoming: { text: 'People talk about the council.' }, transactional: { text: 'The council costs us all.' }, cautious: { text: 'The council may not last.' }, dismissive: { text: 'Councils.' } };
     const edited = await editedPlan((pools) => ({ ...pools, 'crisis.seat': [...pools['crisis.seat'], { id: 'ADDED.crisis.seat', speaker: ['anyone'], versions: ANY }] }));
     let seatCards = 0; let seatMoved = 0; let othersMoved = 0; let longest = 0;
+    /** @type {Map<string, number>} */ const linkKinds = new Map();
     const failures = collectSeedFailures(towns, ({ seed, s, plan }) => {
       const after = edited.voicePlanOf(structuredClone(s), { audience: OWNER_AUDIENCE });
       const key = pickKeyOf(s);
@@ -1005,24 +1037,39 @@ describe('V-6-b (the chair\'s ruling V-8, 22:14 UTC): the stability case says V-
           }
         }
       }
-      // every other card whose speaker moved (from none, to none, or another) is reached from a moved seat card by a chain:
-      // (b) it shares a mouth with a card of the chain (a seat card that newly speaks spends a mouth too), or (c) a card of
-      // the chain stands before it on its tab (the plan's order, before or after), so the tempers heard there moved
+      // every other card whose speaker moved (from none, to none, or another) is reached from a moved seat card by a chain,
+      // EACH LINK NAMED BY ITS KIND (the reader's item 6; V-9 (12)): a MOUTH spent (it shares a speaker with a card of the
+      // chain: a card that newly speaks spends a mouth too); the tab's CAP (a card of the chain before it on its tab changed
+      // whether it spoke, and this card moved between `capped` and speaking); a TEMPER heard (a card of the chain before it on
+      // its tab, so the tempers heard there moved); a LINE taken (a card of the chain before it on the page shares a pool, so
+      // the lines still free there moved: since V-9 (12) a speaker depends on them); the FLOOR (either plan gave the page its
+      // one quote by the floor, which tries the cards again)
       const tabOf = new Map(plan.cards.map((c) => [`${c.kind}:${c.id}`, c.tab]));
+      const poolsOf = new Map(plan.cards.map((c) => [`${c.kind}:${c.id}`, c.pools]));
       const at = (/** @type {any} */ p, /** @type {string} */ k) => { const i = p.order.indexOf(k); return i < 0 ? Infinity : i; };
       const before = (/** @type {string} */ a, /** @type {string} */ b) => at(plan, a) < at(plan, b) || at(after, a) < at(after, b);
+      const floor = [...plan.outcome.values(), ...after.outcome.values()].includes('quote:floor');
+      const capped = (/** @type {string} */ k) => [plan.outcome.get(k), after.outcome.get(k)].includes('capped');
+      /** @param {any} c @param {any} m @returns {string | null} */
+      const linkOf = (c, m) => {
+        if ([m.was, m.now].filter(Boolean).some((x) => x === c.was || x === c.now)) return 'mouth';
+        if (tabOf.get(c.k) === tabOf.get(m.k) && before(c.k, m.k)) return capped(m.k) ? 'cap' : 'temper';
+        if (before(c.k, m.k) && (poolsOf.get(c.k) || []).some((x) => (poolsOf.get(m.k) || []).includes(x))) return 'line';
+        return floor ? 'floor' : null;
+      };
       const chain = new Map(moved.filter((m) => m.seat).map((m) => [m.k, 0]));
       for (let grew = true; grew;) {
         grew = false;
         for (const m of moved) {
           if (chain.has(m.k)) continue;
-          const link = [...chain].find(([k]) => {
-            const c = /** @type {any} */ (moved.find((x) => x.k === k));
-            const mouth = [m.was, m.now].filter(Boolean).some((x) => x === c.was || x === c.now);
-            const temper = tabOf.get(k) === tabOf.get(m.k) && before(k, m.k);
-            return mouth || temper;
-          });
-          if (link) { chain.set(m.k, /** @type {number} */ (chain.get(link[0])) + 1); grew = true; }
+          for (const [k] of chain) {
+            const kind = linkOf(moved.find((x) => x.k === k), m);
+            if (!kind) continue;
+            chain.set(m.k, /** @type {number} */ (chain.get(k)) + 1);
+            linkKinds.set(kind, (linkKinds.get(kind) || 0) + 1);
+            grew = true;
+            break;
+          }
         }
       }
       const others = moved.filter((m) => !m.seat && m.was && m.now);
@@ -1034,5 +1081,9 @@ describe('V-6-b (the chair\'s ruling V-8, 22:14 UTC): the stability case says V-
     expect(seatCards, 'seat cards with a speaker in the sample (the case has teeth)').toBeGreaterThan(3);
     expect(seatMoved + othersMoved, 'the added line moves some speaker (it is not inert)').toBeGreaterThan(0);
     expect(longest, 'a chain of at least two links stands in the sample (dp-city-44: the seat card, the Merchant Guilds by a mouth, the Merchant Oligarchy by a temper, the founding contest by a mouth)').toBeGreaterThanOrEqual(2);
+    // every link is of a named kind, and the sample holds a mouth and a temper (dp-city-44's chain)
+    for (const kind of linkKinds.keys()) expect(['mouth', 'cap', 'temper', 'line', 'floor'], kind).toContain(kind);
+    expect(linkKinds.get('mouth') || 0, 'a mouth link stands').toBeGreaterThan(0);
+    expect(linkKinds.get('temper') || 0, 'a temper link stands').toBeGreaterThan(0);
   }, 120_000);
 });

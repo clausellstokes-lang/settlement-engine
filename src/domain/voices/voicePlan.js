@@ -21,24 +21,21 @@
  *      a line whose speaker rule does not take this speaker, and a version whose slot the card cannot fill; ASKED OF THE
  *      RECORD THROUGH THE ONE DOOR (`facts/drawDeclared.js`, the ranked mode: a line's `needs` and its version's), skipping a
  *      line already printed on the page. The version is the speaker's stored disposition (none reads transactional).
- * A card that won and found no line is silent ("silent for want of a line"); its speaker stays spent. V-6 (19:59 UTC): the
- * speaker is drawn only from those who could say one of the card's lines (their mouth, their temper's version, its card
- * words and slots, the record's needs, excludes and crisis kinds), the lines taken earlier on the page aside; so a card is
- * silent `no-line` only where every line its speaker could say was taken earlier on the page.
- *   THE ONE LIMIT (the chair's ruling of 03:04 UTC 2026-11-29, no change to the planner): the draw asks the door WITHOUT the
- *   lines taken (asking with them would move a speaker by other cards' lines, which V-6-b keeps out), so such a card is
- *   drawn, its speaker spent, and it prints nothing. Its precondition in numbers, from the data: the fewest lines one mouth
- *   and temper can say in a pool is 1 (institution.grain-ordinary, institution.temple-ordinary, power.seat-secure;
- *   crisis.rising 2 since V-9 (3)) against the most cards of a pool one page can draw, 6 for a house pool (3 a tab, on the
- *   Institutions and NPCs tabs) and 3 for any other: 14 of 54 pools sit below it. C and V meet it 0 times on 1,800 towns;
- *   a town born with BOTH risings chosen met it in crisis.rising (the reader's 150: 29; this seat's 150: 46) until V-9 (3).
- *   @guarded-by tests/domain/voices/voicesNoLineLimit.test.js (a pool that shrinks below its frozen row reds)
+ * V-6 (19:59 UTC) AS RULED V-9 (12) (04:56 UTC 2026-11-29): the speaker is drawn only from those who could say a line of
+ * the card STILL FREE ON THE PAGE (their mouth, their temper's version, its card words and slots, the record's needs, excludes
+ * and crisis kinds, and the lines taken earlier on the page), so the card passes to the next of its order who can, and stands
+ * `no-speaker` where no one can; and the line is drawn BEFORE the tab counts the card and the mouth is spent, so a card left
+ * with no line is silent `no-line`, takes no place of the tab's three and spends nobody. A speaker therefore depends on the
+ * lines drawn earlier on the page, in its fixed order. (THE ONE LIMIT of 03:04 UTC, a card drawn, its speaker spent and
+ * nothing printed, is gone: V dp-village-80's Carriers' hiring hall met it on fb28eb1f8 and cost the Stable master its quote.)
+ *   @guarded-by tests/domain/voices/voicesNoLineLimit.test.js (the plant: every pool cut to one line)
  *
  * THE CRISIS CARD FIRST (ruling 8), then tab order: Institutions, Power, NPCs, Traditions, History.
  * A THORP's QUIET (ruling 6): the size factor stands, but a page with a lawful speaker and a card that can speak shows at
  * least one quote: where the draw gave the page none, the cards are tried weightiest first (the draw's order among equals)
- * until one speaks. RULING 6 AS AMENDED BY V-6: a pool's lines may move a speaker by WHO COULD SAY THEM (a line added for a
- * mouth no line had answered can bring a new speaker), never by which were taken earlier on the page. (The floor gave back
+ * until one speaks. RULING 6 AS AMENDED BY V-6 AND V-9 (12): a pool's lines may move a speaker by WHO COULD SAY THEM (a line
+ * added for a mouth no line had answered can bring a new speaker), and since V-9 (12) by which were taken earlier on the
+ * page (a speaker whose every sayable line is taken is passed by, in the page's fixed order). (The floor gave back
  * no mouth: since V-6 a drawn speaker on a page with nothing taken always has a line, so no card the floor tries is silent
  * and no earlier card is `no-line` when the page is empty; the give-back, never called on 1,800 towns, was removed by the
  * chair's ruling V-8 (3).)
@@ -384,12 +381,13 @@ function composePlan(s, options) {
   /** @type {FactsLike | undefined} */ let factsNow;
   /**
    * THE CHAIR'S RULING V-6 (19:59 UTC): whether the card holds at least one line this person could say, the record's needs,
-   * excludes and crisis kinds asked through the one door as the draw asks them, THE LINES TAKEN EARLIER ON THE PAGE ASIDE
-   * (so the page's order still moves no speaker by its lines: ruling 6 as amended).
+   * excludes and crisis kinds asked through the one door as the draw asks them, AND THE LINES TAKEN EARLIER ON THE PAGE (the
+   * chair's ruling V-9 (12), 04:56 UTC 2026-11-29: "can say" means "can say a line still FREE on this page"; so V-6 passes the
+   * card to the next of its order who can, and a speaker depends on the lines drawn earlier on the page, in its fixed order).
    * @param {VoiceCard} card @param {Record<string, unknown>} npc @param {boolean} tier0
    */
   const couldSay = (card, npc, tier0) => {
-    const domain = domainOf(card, npc, tier0);
+    const domain = domainOf(card, npc, tier0).filter((d) => !taken.has(d.id));
     if (!domain.length) return false;
     // the door's own reading of the facts object (`drawDeclared.js` casts it so): factsOf's record is the FactsLike it asks
     if (factsNow === undefined) factsNow = /** @type {FactsLike} */ (/** @type {unknown} */ (facts()));
@@ -419,13 +417,16 @@ function composePlan(s, options) {
     }
     const who = chooseSpeaker(card, tempers);
     if (!who) { outcome.set(ck(card), 'no-speaker'); return false; }
+    // V-9 (12) (b): THE LINE IS DRAWN BEFORE THE TAB COUNTS THE CARD AND THE MOUTH IS SPENT: a card that still ends with no
+    // line is silent `no-line`, takes no place of the tab's three and spends nobody (since (a) the speaker drawn can always say
+    // a free line, so this is the guard)
+    const q = chooseLine(card, who.npc, who.tier0);
+    if (!q) { outcome.set(ck(card), 'no-line'); return false; }
     const id = str(who.npc.id);
     spoken.set(id, (spoken.get(id) || 0) + 1);
     speakers.set(ck(card), id);
     order.push(ck(card));
     tempers.add(temperOf(who.npc));
-    const q = chooseLine(card, who.npc, who.tier0);
-    if (!q) { outcome.set(ck(card), 'no-line'); return true; }
     taken.add(q.lineId);
     quotes.set(ck(card), q);
     outcome.set(ck(card), 'quote');
