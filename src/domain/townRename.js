@@ -21,7 +21,7 @@
  *     (point 124's cure, the chair's ruling K2-3);
  *   - the AI narrative takes the same rewrite (`townNameRewrite`, read by `lib/narrativeMutations.js :: applyTownRenameToAiData`);
  *   - the campaign's stores take it too, over every member town's names (`renameTownInCampaign`, point 124c K2-12);
- *   - the town's event log takes it too, before the rename appends its own record (`renameTownInEventLog`, point 124c (A)).
+ *   - the town's event log takes it too, every rename record excepted (`renameTownInEventLog`, point 124c (A)).
  * A rename back restores the record byte for byte where the new name was in none of the homes before, SAVE TWO THINGS the
  * rename keeps for good (point 124c): a record that held no `id` now holds the one it derived before the first rename (K6: the
  * id is stored, never re-derived), and `config.customName` and `_config.customName` hold the CURRENT name (K2-11: the name is
@@ -244,13 +244,13 @@ function sayEverywhere(v, key, said, from, to) {
  * 2026-11-29): a save's `campaignState.eventLog` (and the open save's live copy) is a stored home of the town's name. A DM's
  * canon event says it ("Merchant Guilds took power in Koltun by coup.", CHANGE_RULING_POWER's line) and the Chronicle, the
  * shared chronicle, the PDF and Foundry print it. Every entry takes the record's own rule (`townNameRewrite`, handed in as
- * `said`) over every string it holds, as the campaign's stores do (`sayEverywhere`). NO ENTRY IS EXEMPTED BY ITS KIND (the
- * chair, 21:28: nothing reads `type`): the rename runs this over the log FIRST and only THEN appends its own new record
- * ("X is now known as Y.", `settlementRenameHelpers.js :: renameSettlementImpl` on a canon save), which is therefore never
- * rewritten. An EARLIER rename's record is rewritten like any line, and stays true under today's name: after Hartstadt ->
- * Morrowfen -> Quillmarsh the chronicle holds "Hartstadt is now known as Quillmarsh." and "Morrowfen is now known as
- * Quillmarsh.". Pure: the log handed in is never mutated; it is handed back where nothing changes, and an entry that does not
- * change is the same entry.
+ * `said`) over every string it holds, as the campaign's stores do (`sayEverywhere`), EXCEPT EVERY RENAME RECORD, old or new
+ * (the chair's ruling of 21:33 UTC, superseding 21:28): a `RENAME_SETTLEMENT` row ("X is now known as Y.", written by
+ * `settlementRenameHelpers.js :: renameSettlementImpl` on a canon save, and appended after this runs) keeps the words it was
+ * written with, recognised by its kind and never by its wording. So Hartstadt -> Morrowfen -> Hartstadt leaves "Hartstadt is
+ * now known as Morrowfen." and "Morrowfen is now known as Hartstadt.", never "Hartstadt is now known as Hartstadt.". Pure: the
+ * log handed in is never mutated; it is handed back where nothing changes, and an entry that does not change is the same
+ * entry.
  * @template T
  * @param {T[]} eventLog @param {((v: unknown) => unknown) | null} said `townNameRewrite(...)` @param {string} oldName @param {string} newName
  * @returns {T[]}
@@ -260,7 +260,7 @@ export function renameTownInEventLog(eventLog, said, oldName, newName) {
   const from = text(oldName); const to = text(newName);
   let changed = false;
   const out = eventLog.map((e) => {
-    if (!e || typeof e !== 'object') return e;
+    if (!e || typeof e !== 'object' || /** @type {{ type?: unknown }} */ (e).type === 'RENAME_SETTLEMENT') return e; // every rename record keeps its words
     const next = sayEverywhere(e, '', said, from, to);
     if (JSON.stringify(next) === JSON.stringify(e)) return e;
     changed = true;

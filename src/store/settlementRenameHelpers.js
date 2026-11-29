@@ -95,8 +95,8 @@ export function renameSettlementImpl(get, set, id, newName) {
       || (isActive ? { phase: state.phase, eventLog: state.eventLog } : {});
     const isCanon = (currentCampaignState.phase || (isActive ? state.phase : 'draft')) === 'canon';
 
-    // POINT 124c (A): THE TOWN's EVENT LOG FOLLOWS, IN THE SAME ACT, by the record's own rule, FIRST; the rename's own new
-    // record (RENAME_SETTLEMENT) is pushed AFTER, so it is never rewritten (`townRename.js :: renameTownInEventLog`).
+    // POINT 124c (A): THE TOWN's EVENT LOG FOLLOWS, IN THE SAME ACT, by the record's own rule; every rename record
+    // (RENAME_SETTLEMENT, this one pushed below among them) keeps its words (`townRename.js :: renameTownInEventLog`).
     const said = oldName ? townNameRewrite(save?.settlement || (isActive ? state.settlement : null) || {}, oldName, trimmed) : null;
     const heldLog = Array.isArray(currentCampaignState.eventLog) ? currentCampaignState.eventLog : [];
     const toldLog = renameTownInEventLog(heldLog, said, oldName, trimmed);
