@@ -299,3 +299,191 @@ the builder as V-9 (1) to (4) (a sweep of the versions that presume an organised
 printed quote; the fact that tells a seat that decides round a table; one more `anyone` line for `crisis.rising`; the
 no-speaker cards into V-6-a's file and a welcoming line for the inn family's houses without beds). THE IMPORT WAITS ON THEM;
 my FINAL is owed on the tip that holds them. Until their hashes reach me: the gates and the mutants on d9fcec972.
+
+## 14. THE GATES ON d9fcec972 (my worktree `/home/user/wt/tip`, a fresh `npm run build` exit 0 ended 03:34:06 UTC; written 03:54 UTC; CONFIRMED)
+- EVERY VOICES TEST FILE ALONE (`sh scripts/gate-tail.sh npx vitest run <file>`, 17 files, each exit 0): voicePlan 88 of 88,
+  voicesRulesHeld 10, voicesRuinFilter 2, voicesLiarKind 5, cardWordsMore 13, voicesIneligible 5, voicesNoLineLimit 3,
+  security/voicesVeil 3, CardVoice 4, cardVoiceSession 2, cardVoiceSessionPlan 1, cardVoiceSites 7, voicesOnlyInTheSlot 3,
+  voicesShareSilent 5, data/voicesLines 12, lint/voicesLinesImporters 3, pdf/cardVoicePdf 5: 171 tests, 0 failed.
+- THE BUILD TESTS under `VERIFY_DIST=1` on that dist: bootSmoke 9 passed and 2 skipped (exit 0); voicesLinesChunk 3 of 3;
+  voicesLinesLazy 4 of 4; pdfWorkerNoVoices 2 of 2; engineChunkLazy 33 of 33; vendorPdfLazy exit 1, 4 failed of 55: the three
+  first-paint budgets and "the engine chunk still exists (lazy) and remains large": THE SAME FOUR TITLES fail on my build of
+  003fd3b07 (run by me there, exit 1, 4 of 55).
+- THE SIZES, measured by me from the three dists (`tools/sizes.mjs`: the entry of index.html and its static import closure,
+  8 files in each build; gzip level 9, Brotli quality 11):
+  | | 003fd3b07 | 732fd8451 | f29c9bb6b | d9fcec972 |
+  |---|---|---|---|---|
+  | first paint raw / gzip / Brotli | 1,196,447 / 381,473 / 320,262 | 1,196,443 / 381,466 / 320,350 | 1,196,443 / 381,468 / 320,373 | 1,196,443 / 381,464 / 320,436 |
+  | against 003fd3b07 | | -4 / -7 / +88 | -4 / -5 / +111 (as claimed) | -4 / -9 / +174 |
+  | `voices-lines` | none | none (the lines in `data-lazy`) | 134,796 | 134,809 (form (C): +13) |
+  | `voicePlan` | none | 25,542 | 27,383 | 27,383 |
+  | `data-lazy` | 2,028,350 | 2,158,467 | 2,028,350 | 2,028,350 |
+  | engine chunk; generation worker; advance worker | 937,247; 2,744,088; 3,054,904 | the same | the same | the same |
+  | PDF render worker | 3,150,639 | 3,151,973 | 3,151,973 | 3,151,973 (+1,334) |
+  The raw first paint is the same four bytes down at every tip; its compressed sizes wander by a few tens of bytes with the
+  hashed file names in the entry's preload map. `voices-lines` is statically imported by `voicePlan` and by the PDF's caller
+  chunk that already loads the plan, by nothing else; the first paint's eight files hold no voices, `data-lazy` or
+  `worldState` chunk. `relationshipState` (8,287 B, its own chunk at 003fd3b07) rides inside `worldState` (22,656 to 30,887)
+  from 732fd8451 on; the import chain the builder gives for it is there link by link (grep).
+- The tuning row `VOICES_TUNING`: status `draft`, `signedAt` null, untouched by the delta (read from the register).
+
+## 15. V-9 (3) PRE-TESTED (`tools/twoplant.mjs`: births by d9fcec972's generator, plans by its planted copy; written 03:56 UTC; CONFIRMED)
+My 150 insurgency + slave revolt births at d9fcec972 as it is: 29 cards `no-line`; both crisis cards quoted in 33 towns. With
+ONE more `anyone` line (four versions, no need) added to `crisis.rising`: 0 `no-line`; both crisis cards quoted in 62 towns.
+A second added line changes nothing more. So the cure the chair names reaches 0 on these towns. (A fault of my own tooling,
+found here: `mk-tip.sh` read its builds through a pipe and printed "done" over a failed bundle; the bundle that failed was
+not one this run used. The script is not to be trusted for an exit until it stops piping.)
+
+## 16. MY OWN READING FOR V-9 (1) AND (2), TAKEN BEFORE THE BUILDER's LISTS ARRIVE (written 04:00 UTC; a reading: PLAUSIBLE)
+- THE CONTENDER POOL's VERSIONS THAT PRESUME AN ORGANISED BODY, by my read of all 32 versions of `power.lesser-contender` at
+  d9fcec972: .1 W "Our people turn out whenever there's work to be done."; .4 W "Their people always turn out to help when
+  something's needed."; .4 C "Their meetings go on late, behind closed doors."; .5 W "More people join us every season.";
+  .6 W "The older ones are proud of how keen the young ones are." and .6 T "The young ones would spend every coin we have at
+  once." (a common purse); .7 T "Anyone who joins them seems to get the better jobs."; .7 D "Their people are everywhere
+  now."; .8 C "Those of us who ask questions get told to be quiet." (.8 W already declares the word). The rest speak of a
+  "they" or a "we" that every household with a full bin could be. `power.lesser-standing`: .4 T and D are declared; I find
+  none more that needs it (a no-one-body power has been a contender on every card of C and V).
+- WHICH SEATS DECIDE ROUND A TABLE, by the seat house's catalogue id on `seat-secure.9`'s 26 prints (`tools/seat9.mjs`):
+  `household_elder` 5, `head_of_household_consensus` 5, `informal_elder_consensus` 5, no government house on the roster 4
+  (V: two Household Councils, two Elder Councils): councils by their power's name and the catalogue's own comment (a
+  Household elder "stands beside a governing Elder or Household Council"); `village_headman` 4 and `lord_s_reeve` 3: one man.
+
+## 17. THE DATA IS WHAT THE GENERATOR MAKES (written 04:05 UTC; CONFIRMED)
+In a scratch copy of d9fcec972's `src` and its `scripts/gen-voices-lines.mjs`, the generator run over the writers' eight TSVs
+at the commits the data files' heads cite (`C-said-lines.tsv`, `D-liar-lines.tsv` at 4116f40b2; `C2-said-lines-A.tsv` at
+a093e4913; `C2-said-lines-B.tsv`, `D2-liar-lines-B.tsv` at 9b172584e; `C3-infiltrated-A.tsv`, `C3-said-lines-A.tsv` at
+b3b5605c3; `C3-said-lines-B.tsv` at 12a06c035): exit 0, 326 said lines in 54 pools, 53 liar lines in 12 groups, 0 ineligible;
+`saidLines.js` and `liarLines.js` come out BYTE-IDENTICAL to the committed files (`cmp`). So A3 + B3, the two re-wordings and
+form (C) all passed through the generator's own tables, and no line was edited by hand in the data.
+
+## 18. THE GOVERNING BODY's OWN CARD SPEAKS AS A BYSTANDER (FINDING, STOPPER-class; predates the delta; sent to the chair with my `date -u` reading 04:18:56 UTC; written 04:23 UTC; CONFIRMED)
+Found by a second cold read, of quotes the delta did NOT move (section 22): two of 57 were the head of a government saying
+it wants nothing of government.
+- THE SHAPE. On 418 C and 369 V towns of 900 the strata's ruler holds the seat OF another named power (`ruler.seatOf`). The
+  page says so in words: "The power: Town Mayor (strong) · Seat held by: Merchant Guilds holds the governing seat. · The
+  seat: Lina al-Aziz, the senior craft-guild master and Mayor" and "The Town Mayor governs Deiroasis. Its seat is held by
+  Lina al-Aziz…". The Power tab then holds TWO cards: the faction's ("Merchant Guilds · ↑ Holds power") and the governing
+  body's own ("Town Mayor · 4 members · first Lina al-Aziz").
+- THE CODE. `cardsOf.js:199`: `seatName = ruler.seatOf || ruler.name` is the governing body (its members are `seatMembers`,
+  its name fills `{seat}`). The powers loop gives the `seat-*` state to the roster row whose `powerRole === 'ruler'`, which is
+  the FACTION; the row named `seatName` falls through to `state = 'lesser-standing'`, tiers [members, others]: the governing
+  body's own members are asked first, from the pool written for a power that neither rules nor contests.
+- THE RUN (`tools/splitseat2.mjs`: the plan at one commit's source over my saved records; F, O, - is my own reading of the
+  pool's 32 versions on a governing body's card: false of the town, odd, can stand):
+  | | C 732fd8451 | C d9fcec972 | V 732fd8451 | V d9fcec972 |
+  |---|---|---|---|---|
+  | towns whose ruler holds the seat of another named power | 418 | 418 | 369 | 369 |
+  | the governing body's own card is `lesser-standing` | 418 | 418 | 369 | 369 |
+  | it prints a quote | 95 | 95 | 94 | 94 |
+  | the quote is signed by a member of the seat | 95 | 95 | 93 | 93 |
+  | signed by the seat's FIRST member | 7 | 7 | 9 | 10 |
+  | my reading: false / odd / can stand | 68 / 9 / 18 | 68 / 9 / 18 | 67 / 10 / 17 | 68 / 10 / 16 |
+  By sentence at d9fcec972 (C | V): "Not our fight." 10 | 2; "Whoever rules, there's always work for us and someone to pay
+  for it." 6 | 15; "Whoever's in charge, we'll still be here doing our work." 6 | 9; "None of our business." 7 | 1; "We keep
+  our heads down when the powers argue." 6 | 7; "Better not to get mixed up in who runs things." 3 | 8; "Fair taxes and no
+  trouble. That's all we ask." 6 | 3; "Keeping out of it has kept our purse full." 4 | 6; "Sooner or later someone will
+  drag us into it." 5 | 5; "Saying no to the people in charge may cost us later." 5 | 3; "Rulers change. We don't." 3 | 3;
+  "We look after our own and leave the rest alone." 3 | 2; "We don't want the seat." 3 | 1; "Every side wants our help, and
+  nobody wants to pay for it." 1 | 3. Quoted cards by size (C | V): hamlet 2 | 3, village 6 | 9, town 27 | 26, city 30 | 27,
+  metropolis 30 | 29. The delta did not make it and does not move it.
+- RENDERED (seven towns as the owner at d9fcec972, `out/pages-seatbody-{C,V}.jsonl`; `card-voice` elements = the plan on each):
+  - C dp-hamlet-64 Bailton. The page: "The Feudal Stewardship governs Bailton. Its seat is held by Diarmuid Brennan, the
+    steward." The card "Feudal Stewardship · Government · 3 members · first Diarmuid Brennan · A lord's steward administers
+    the se…" holds “We don't want the seat.” — Diarmuid Brennan, the steward.
+  - C dp-town-55 Deiroasis. "The Town Mayor governs Deiroasis. Its seat is held by Lina al-Aziz, the senior craft-guild
+    master and Mayor." The Town Mayor's card: “Saying no to the people in charge may cost us later.” — Lina al-Aziz.
+  - C dp-town-101 Breitenfeld. "Helena Hoffmann, the senior craft-guild master and Mayor, holds the seat of the Town Mayor."
+    The Town Mayor's card: “Whoever's in charge, we'll still be here doing our work.” — Helena Hoffmann.
+  - C dp-metropolis-70 Khutulunbaliq. "The Grand Merchant Oligarchy governs Khutulunbaliq. Its seat is held by Enkhjargal
+    Qonggirad, the exchange master and First Magnate." Its card: “Fair taxes and no trouble. That's all we ask.” —
+    Enkhjargal Qonggirad, the exchange master.
+  - V dp-village-142 Izamtun. "Izamtun is governed by the Priestly Guidance. Uijah Chan, the priest, holds its seat." Its
+    card: “We look after our own and leave the rest alone.” — Uijah Chan, the priest.
+  - V dp-town-124 Andronchori. "Andronchori is governed by the Feudal Appointee. Demetrios Choniates, the lord's appointee,
+    holds its seat." Its card: “Fair taxes and no trouble. That's all we ask.” — Demetrios Choniates, the lord's appointee.
+  - V dp-metropolis-27 Sahlmandi. "Sahlmandi is governed by the Grand Merchant Senate. Samir al-Masri, the exchange master
+    and Doge, holds its seat." Its card: “Whoever rules, there's always work for us and someone to pay for it.” — Samir
+    al-Masri, the exchange master.
+- THE SECOND FAULT, THE SAME CAUSE: V-4 (B) IS NOT HELD THERE ("the governed's lines are never said by the governing… on
+  the seat's card, not of the seat"). `voicePlan.js :: speakerAdmits`, 'depends': `!ofPower && !(card.power ===
+  ctx.seatName && ofSeat)`. On the faction's card `card.power` is the faction's name, never `seatName`, so one of the
+  governing body who is not of the faction may say the governed's lines. `tools/splitseat3.mjs` at d9fcec972: 4 | 4 cards
+  (C dp-hamlet-85 "Nobody complains about those in charge. Not in public, anyway."; dp-village-8 "Grumbling stays at home,
+  mostly." signed by the second of the Elder Council; dp-village-85; dp-village-114; V dp-hamlet-77; dp-hamlet-85;
+  dp-village-133; dp-town-34 "Taxes get paid on time here, without a fuss." signed by the watch captain, of the Town Mayor);
+  where the seat and the ruler are one name: 0 of 187 | 0 of 189. On the faction's card in the two-name towns the quote is
+  signed by one of the seat on 157 of 296 | 124 of 235, and 153 | 119 of those are a `not-member` line: one of the governing
+  body speaking of the faction that holds its seat as "they".
+- WHAT IS SAID OF IT ANYWHERE: nothing that I find. `RULINGS-VOICES-ENGINE.md` (the chair's branch, fetched by me in this
+  work) and the builder's folder do not name `seatOf`, "holds the seat" or the governing body's own card; no voices test
+  names them (grep); `cardsOf.js:199` is the only line of `src/domain/voices` that reads `seatOf`.
+- A FAULT OF MINE: my first cold read (section 8) read the MOVED quotes only, and my section 11 table asked "a seat-crisis
+  quote signed by a member of the seat" but never "a seat's own card that is not the seat's card". C dp-metropolis-70's quote was on a
+  page I rendered at 03:17 UTC; I read it an hour late.
+
+## 19. `tests/lint` WHOLE ON d9fcec972 (my worktree `/home/user/wt/tip`; written 04:23 UTC; CONFIRMED)
+`sh scripts/gate-tail.sh -n 60 npx vitest run tests/lint` (never through a pipe; the JSON reporter beside it): exit 1, ended
+04:17:36 UTC by the queue's own `date -u`; Test Files 3 failed | 229 passed (232); Tests 4 failed | 3,434 passed (3,438).
+- THE THREE RED FILES ARE THE LINE's THREE, AND THE VOICES ADD NOTHING TO THEM. `proseComposed.walker` 1 of 87 ("⭐ THE
+  SHIPPED CORPUS READING, printed and held SHRINK-ONLY": over-claim 20 against a ceiling of 19); `proseCorpusBytes` 2 of 18
+  ("RAW is EXACT…": six `src/data/dossierStateProse/*.generated.js` files over their committed bytes; "GZIP sits inside the
+  1 % band…": four of them); `siteCoherenceRatchet` 1 of 9 ("C1 — the live row set equals the frozen baseline in both
+  directions": `desert|mountain-flank|ore` 14 to 15 and `…|iron` 2 to 1). The same four titles fail on my build of
+  003fd3b07, each file run alone there (exit 1 each), and `tools/cmp-reds.mjs` finds every assertion line of the four bodies
+  equal: 0 lines only on the tip, 0 only on the base. None of the files they name is a voices file.
+- EVERY REGISTER THE DELTA MOVED HAS ITS WALKER GREEN IN THAT RUN: `sovereigntyLightingContract.walker` 34 of 34 (the
+  lighting census, re-taken five times in the delta, each commit titled "by its own door": 3,847 files, 516 parked, 3,331
+  credited, 32,222 titles, 8,980 suite titles at d9fcec972); `tuningRegister.walker` 76 of 76 (one dependent added:
+  `cardsOf.js` reads `STAKE_REASONS`; no value moved; `VOICES_TUNING` still `draft`, `signedAt` null); `stablePickIds.walker`
+  37 of 37 (voices ids 368 to 379: A3 + B3's eleven new lines; two fingerprints re-banked, `SAID.inst.workshop-ordinary.2`
+  and `SAID.tension.neighbours.8`: the two re-wordings); `proseNumerics` 29 of 29 (183 rows at both commits: 14 re-keyed by
+  line number in files the earlier voices sites had shifted, none added); `writerReach.walker` 52 of 52;
+  `noLegacyFactionReaders.walker` 4 of 4 (one row re-keyed 371 to 373 to 376, the same read); `mutationCoverageManifest` 10
+  of 10 (three rationale rows added); `voicesLinesImporters` 3 of 3.
+- ONE DOOR RUN BY ME, READ-ONLY: `node scripts/stable-pick-ids-door.mjs` (no `--write`) in that worktree: exit 0, "the
+  baseline matches the tree (162 scopes, 1198 ids)". I ran no door with `--write` and moved no register.
+- No shrink-only figure is raised by the delta that I can find: the three shrink-only reds above are red by the same
+  amounts at 003fd3b07, and the delta touches none of their baselines (`git diff --stat 732fd8451 d9fcec972` names seven
+  register files; these are not among them). PLAUSIBLE for "none anywhere" (I read the seven diffs, not every register's law).
+
+## 20. 3,000 FRESH BIRTHS OUTSIDE THE CORPORA, AND THE OLD TEST AT THE NEWEST TIP (written 04:26 UTC; CONFIRMED)
+- THE CHAIR's QUESTION OF 03:19 UTC ("is 0 luck or structure") ON TOWNS NOBODY TUNED TO: `tools/natural.mjs`, seeds
+  `rv2n-<size>-<i>`, 500 of each of the six sizes, the tier alone as the config, born and stamped as the corpora are.
+  Planned at 23c6d4d15's source (the voices source of f29c9bb6b): 0 errors, 16,031 quotes, a liar on 1,049 pages, two crisis
+  cards on 19, two crisis cards on ONE pool on 0, `no-line` 0. The same 3,000 planned at d9fcec972's source (ended 04:24:12
+  UTC): 0 errors, 16,030 quotes, liar 1,049, two crises 19, on one pool 0, `no-line` 0. So nothing born by the tier alone
+  reaches the limit in 3,000; the witness of section 5 stays a chosen pair of stresses (`selectedStresses`), which a user
+  can choose.
+- THE OLD TEST's OWN EDIT (section 9) AT d9fcec972's SOURCE (`tools/run-plant.mjs … everypool` on its planted copy): the
+  comparison the test "STABLE UNDER A POOL EDIT" makes fails on 36 of C's 900 and 26 of V's 900 (floor pages aside: 47 | 72);
+  at f29c9bb6b's source 40 | 32, the figures I sent the chair.
+
+## 21. THE REGISTERS, IN ONE LINE EACH (read from `git diff 732fd8451 d9fcec972`; the walkers of section 19 are the execution)
+`tests/lint/.lighting-census-baseline.json` (the live tuple); `.tuning-inventory.json` (one dependent); `.prose-numerics-
+baseline.json` (14 line re-keys); `stablePickIds.baseline.json` (+11 ids, 2 re-banked); `legacyFactionReaders/
+noLegacyFactionReaders.core.mjs` (one re-key); `scripts/.writer-reach-baseline.json` (re-frozen at c1e91045f: closures
+web-display 807 to 809, web-transitive 1,106 to 1,114, dossier-pdf 662 to 671; lit 705 to 706; one verdict row,
+"disposition on presentation", gains `dossier-pdf=R` and `web-transitive=R`; `pendingSurfaceCeiling` 0 as before);
+`scripts/mutation-coverage-manifest.json` (three rationales: voicesLines, voicesLinesImporters, voicesVeil).
+
+## 22. A SECOND COLD READ: 57 QUOTES THE DELTA DID NOT MOVE (written 04:23 UTC; a reading, with CONFIRMED counts where given)
+Every sixteenth quote of my rendered tip sample that is not among the moved ones (`tools/sample-read.mjs`: 29 of C's 463,
+28 of V's 452), each read against its card's text and its signer's house and powers. With section 8's 71 that is 128 read.
+- Two are section 18's fault: C dp-metropolis-70 (above) and V dp-town-40 Saltovetum, the Town Mayor's own card: “Every side
+  wants our help, and nobody wants to pay for it.” — Clodia Aquila, the granary reeve, of the Town Mayor.
+- TWO SPEAK OF A POWER's MANY PEOPLE ON A CARD THAT PRINTS ONE MEMBER: V dp-city-60, "War Council · Contests the seat ·
+  1 member · first Fabius Piso": “Their people are everywhere now.”; C dp-city-130, "The Holy Compact · 1 member": “Quiet
+  lot.” Counted on all 1,800 at d9fcec972 (`tools/onemember.mjs`: the lesser powers' cards whose own member tier holds one
+  person or none): 290 | 257 such cards, 111 | 89 quoted, and by my reading about half of those print a version that
+  presumes several members, most of them in the lone member's own mouth: "The older ones are proud of how keen the young
+  ones are." 8 | 8; "Those of us who ask questions get told to be quiet." 8 | 7; "The young ones say too much in front of
+  strangers." 7 | 6; "Not everyone on our side wants to say so openly." 7 | 6; "More people join us every season." 6 | 3;
+  "Our members stand together at every meeting." 4 | 2; "Our people turn out whenever there's work to be done." 3 | 2.
+  This belongs with V-9 (1)'s sweep: `body` reads the leaderless fact alone, and a power the page prints with one member is
+  a second way a card contradicts "our members". PLAUSIBLE as a fault (the page's count is of named people); the counts are
+  runs.
+- One more that a reader may stumble on, left as a reading: C dp-town-30, the Religious Authorities' card ("Could contest
+  the seat · 2 members · first Fenghua Gao"): “Those of us who ask questions get told to be quiet.” signed by Fenghua Gao,
+  its first.
+- The other 52 read true of their cards: the rites by their keepers, the houses by their own people, the short houses by
+  their shortage, three liars each with its DM note, the crises by people the cast names.
