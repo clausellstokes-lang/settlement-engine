@@ -657,3 +657,10 @@ S-E-3-b on the join 1 note on 1 page; the voices' (13)-a built (C 315 towns / 36
 over a third of a band); the stability cases restated on all 1,800 (outside the chain 0 | 0); 124b's TIP at 912d98302; the leak's
 revisions 4, 5 and 6 with 6c and 7a; range R1 built and its pages proved (C 285 of 900 pages moved, V 299, each only to one of the
 eight lines).
+- 16:52 UTC on 2026-11-29: **PUSHES CONFIRMED:** 124c 5da7499d4 (nothing unpushed); the survey join 8cc6d5661 (nothing unpushed); the leak builder's
+  state file rewritten (6,919 B, sha256 4e0e1bfd…876b; the three cuts rebuild from db832c892 equal to its worktree, 33 of 33
+  paths). STILL TO ANSWER: the survey reader, READER VOICES 2, the leak's reader, READER RANGE-WORDS (sessions shown FAILED).
+  **RULED:** the join's gate by TRY 2 (the read moves into `publicProse.js`'s one reader; try 1's refusal stands); the voices'
+  (13)-b (the doubt from the flags; doubted before contested) and (13)-c (the chip reads the band: Uncontested / Holding /
+  Contested / Critical); **K12: the person's rename reaches the stored sentences (two forms: the full name, the stripped
+  possessive); THE NAMED LIMIT ON THE PERSON IS WITHDRAWN.**
