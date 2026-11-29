@@ -687,3 +687,6 @@ eight lines).
   choice: switch those four sessions to Opus himself (keeps their scratch), or the chair starts fresh Opus readers from their
   pushed notes. **124c: "TIP? 124c b2061bc64"** (every unit's proof; the line's reds named; K12 awaiting the owner); **K11 RULED:
   the cure at the reader** (`storedConfigFor` prefers the record's `_config`), its own unit before 124c's reader.
+- 18:51 UTC on 2026-11-29: **"READER 124b" STARTED ON OPUS 5.5 AT MAX** (session_01ACmDYYV5EswqMGfEx2BxXU, `lane/reader-124b-2026-11-29`): readers are on
+  Opus until the Fable reset (5 December 23:00 UTC). The owner is asked to switch the four stopped Fable readers to Opus himself
+  (their scratch is kept), or the chair starts fresh Opus readers from their pushed notes.
