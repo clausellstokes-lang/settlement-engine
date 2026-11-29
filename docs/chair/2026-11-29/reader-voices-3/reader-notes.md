@@ -154,7 +154,7 @@ Not a fault of the voices; a forecast for the join seat, measured.
   contested. Sections 1 and 3: every (13)-a move is `seat-contested` to `seat-secure` on a Holding page; no seat card's band
   differs from its page's; a `seat-contested` line off a Contested band 0 | 0. (13)-b moves no plan (0 | 0, as the builder
   measured: the flags and the label's wording agree on every born town). On the Critical seats whose legitimacy is not
-  doubted (C 14, V 2: every one "Tolerated", score 46) the four quotes printed read true of a tolerated seat ("People still help
+  doubted (C 14, V 2: every one labelled "Tolerated"; the four quoted ones score 46) the four quotes printed read true of a tolerated seat ("People still help
   each other, whatever the people in charge say."; "They still take their share first, every time."): no finding.
 - THE CHIP READS THE BAND (`PowerStrata.jsx :: rulerRiskOf`: Stable "Uncontested", Holding, Contested, Critical): sections 3 and
   5, every view.
