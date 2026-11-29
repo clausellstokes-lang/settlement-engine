@@ -30,7 +30,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
-vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), save: vi.fn(() => Promise.resolve('imported-1')), isConfigured: false } }));
+vi.mock('../../src/lib/gallery.js', async (importOriginal) => ({ ...(await importOriginal()), fetchDossierForImport: vi.fn() })); // (j): the gallery's served dossier
 
 import { saves } from '../../src/lib/saves.js';
 import { applyDecreesToSaves } from '../../src/domain/worldPulse/decreeHook.js';
@@ -45,6 +46,9 @@ import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { ownerSetNameOf, renameTownInRecord } from '../../src/domain/townRename.js';
 import { buildAccountExport } from '../../src/lib/accountData.js';
 import { ensureNormalizeLoaded, prepareSettlementEntry } from '../../src/lib/accountImport.js';
+import { fetchDossierForImport } from '../../src/lib/gallery.js';
+import { importGallerySettlementImpl } from '../../src/store/galleryImportSettlement.js';
+import * as importScrub from '../../src/lib/importScrub.js';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -298,5 +302,42 @@ describe('(h) a MAP-IMPORTED town: the rename survives "Apply Saved Configuratio
     const onLoad = panel.slice(panel.indexOf('const onLoad = (data) =>'), panel.indexOf('onNavigate?.(\'generate\');', panel.indexOf('const onLoad = (data) =>')));
     expect(onLoad).toMatch(/const rawConfig = applySavedConfigOf\(data\);/);
     expect(onLoad.includes('_config ||'), 'no second spelling of the form\'s rule').toBe(false);
+  });
+});
+
+describe('(j) THE GALLERY IMPORT SCRUBS THE OWNER\'s MARK (the twelfth chair\'s ruling of 22:26 UTC on 2026-11-29): an imported copy is not "owner-renamed" by its importer', () => {
+  /** A renamed library town's DM-full share (the owner's `gallery_share_dm` opt-in; `toPublicSafe(full)`, the client twin of `_gallery_dm_full_json`). */
+  const fullShareOfRenamed = (k) => {
+    const store = makeStore(WORLDS[k]);
+    store.getState().renameSettlement(SAVE_ID, NEW);
+    return toPublicSafe(store.getState().savedSettlements[0].settlement, { full: true, memberOverrides: null });
+  };
+  it('the single-town road (importGallerySettlementImpl, driven): the copy holds no mark, and its tick reads the config as stored', async () => {
+    for (const k of Object.keys(WORLDS)) {
+      const share = fullShareOfRenamed(k);
+      expect(share.nameSetByOwner, `${k}: the premise: the DM-full share carries the mark`).toBe(NEW);
+      vi.mocked(fetchDossierForImport).mockResolvedValueOnce({ settlement: share, name: share.name, tier: share.tier });
+      /** @type {any} */ const state = { auth: { user: { id: 'u-importer' }, tier: 'premium' }, maxSaves: () => 50, savedSettlements: [] };
+      await importGallerySettlementImpl(() => state, (fn) => fn(state), 'slug-1');
+      const imported = state.savedSettlements.at(-1);
+      expect('nameSetByOwner' in imported.settlement, `${k}: the imported copy holds no mark`).toBe(false);
+      expect(ownerSetNameOf(imported.settlement), `${k}: no owner's name`).toBe(null);
+      expect(editSlice.storedConfigFor(state, imported.id, imported.settlement).customName, `${k}: the tick's config, as stored`).toBe(imported.settlement._config?.customName);
+    }
+  });
+  it('the map road (the entry as galleryImportMap.js builds it): the copy holds no mark, and "Apply Saved Configuration" reads the column as stored', () => {
+    const scrub = typeof importScrub.scrubGalleryImportOwnerMark === 'function' ? importScrub.scrubGalleryImportOwnerMark : (/** @type {any} */ x) => x;
+    for (const k of Object.keys(WORLDS)) {
+      const src = fullShareOfRenamed(k);
+      const settlement = scrub(scrubImportedEditState(scrubGalleryImportLivingContent(scrubImportedTreasury(normalizeSettlement({ ...src, neighbourNetwork: [], neighborRelationship: null, interSettlementRelationships: [] })))));
+      const column = scrubImportedConfig(src.config) || null;
+      expect('nameSetByOwner' in settlement, `${k}: the imported copy holds no mark`).toBe(false);
+      expect(settlementsHelpers.applySavedConfigOf({ settlement, config: column })?.customName, `${k}: the form, the column as stored`).toBe(column?.customName);
+    }
+  });
+  it('by source: both gallery roads call the scrub, and the account import does not (it keeps the mark: test (i))', () => {
+    const src = (rel) => readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../src', rel), 'utf8');
+    for (const rel of ['store/galleryImportSettlement.js', 'store/galleryImportMap.js']) expect((src(rel).match(/scrubGalleryImportOwnerMark\(/g) || []).length, rel).toBe(1);
+    expect(src('lib/accountImport.js').includes('scrubGalleryImportOwnerMark'), 'lib/accountImport.js').toBe(false);
   });
 });
