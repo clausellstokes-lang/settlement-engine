@@ -924,3 +924,6 @@ A to B to A as "A is now known as A." beside "B is now known as A.": a nonsense 
 (`event` / `deltas` on eventLog) names the record's kind without reading wording. Test: A to B to A gives "A is now known as B." and "B is now known as A."
 **21:41 UTC on 2026-11-29: A RE-RULED, AGAIN.** The search found no declared identity that fits. The "rewrite first" design gives A to B to A as "A is now known as A.", so it is withdrawn:
 rung 46 to 47 carries both 'type on eventLog' and 'nameSetByOwner on settlement', and every rename record keeps the names it was written with.
+**21:48 UTC on 2026-11-29: READER 124c's STOPPER on d4a33ac51 (CONFIRMED through the real store) is the fault already ruled at 21:33:** A to B to A gives "Koltun is now known as Koltun.";
+A to B to C gives "Koltun is now known as Ölbrück." and "Morrowfen is now known as Ölbrück." (two towns renamed to one). Its probe (`a-back.test.js.txt`) joins A's red test.
+Every RENAME_SETTLEMENT record keeps its words.
