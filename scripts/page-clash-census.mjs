@@ -136,6 +136,9 @@ if (isMain) {
   if (sampleOnly) {
     const drift = SAMPLE.filter((k) => JSON.stringify(sample[k] || []) !== JSON.stringify(reg?.sample?.[k] || []));
     for (const k of drift) console.log(`SAMPLE ${k}: register ${JSON.stringify(reg?.sample?.[k] || [])}, now ${JSON.stringify(sample[k] || [])}`);
+    // SURVEY JOIN (the twelfth chair's ruling of 2026-11-29, 22:52 UTC): each sample page's refused notes AS THE RENDERER WROTE
+    // THEM, so the walker holds S-E-3-c's wire end to end (a renderer that writes `refused: []` prints no line and reds it).
+    for (const r of read) if (SAMPLE.includes(`${r.corpus}:${r.seed}`) && Array.isArray(r.refused) && r.refused.length) console.log(`SAMPLE REFUSED ${r.corpus}:${r.seed} ${JSON.stringify(r.refused)}`);
     console.log(`page-clash-census --sample: ${drift.length ? 'DIFFERS from the register' : 'equals the register'} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
     process.exit(drift.length ? 1 : 0);
   }

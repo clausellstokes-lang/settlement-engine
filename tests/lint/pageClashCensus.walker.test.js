@@ -39,6 +39,11 @@ describe('the page clash census holds its register', () => {
     const run = spawnSync(process.execPath, [join(ROOT, 'scripts/page-clash-census.mjs'), '--sample', '--workers=2'], { cwd: ROOT, encoding: 'utf8', timeout: 900000 });
     expect(run.stdout, run.stderr).toMatch(/--sample: equals the register/);
     expect(run.status).toBe(0);
+    // SURVEY JOIN (the twelfth chair's ruling of 2026-11-29, 22:52 UTC): S-E-3-c's wire, end to end. The renderer writes each page's
+    // refused notes; V dp-hamlet-84 prints the guild row's one note, the table's own. A renderer that writes `refused: []` (the
+    // reader's M7) prints no line here and reds this, where the row list above stays green.
+    const refused = run.stdout.split('\n').filter((l) => l.startsWith('SAMPLE REFUSED ')).map((l) => l.slice('SAMPLE REFUSED '.length));
+    expect(refused).toEqual(['V:dp-hamlet-84 [{"note":"historyData:HISTORY_DESC_SIBLINGS#0","refused":["guild"],"own":true}]']);
   }, 900000);
   test('not vacuous: the sample carries rows, and the two late writes are banked as they print', () => {
     expect(Object.values(REGISTER.sample).flat().length).toBeGreaterThan(0);
