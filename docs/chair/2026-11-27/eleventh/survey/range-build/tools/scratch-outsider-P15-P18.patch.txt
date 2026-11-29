@@ -1,0 +1,15 @@
+diff --git a/src/data/dailyLife/outsiderImpressions.js b/src/data/dailyLife/outsiderImpressions.js
+index bfb70cd96..1f1fb3a79 100644
+--- a/src/data/dailyLife/outsiderImpressions.js
++++ b/src/data/dailyLife/outsiderImpressions.js
+@@ -73,6 +73,10 @@ export const OUTSIDER_IMPRESSIONS = Object.freeze({
+     { id: 'P12', text: 'A visitor who wants anything settled here is told to speak to {power} first.', needs: [] },
+     { id: 'P13', text: 'Nothing of weight is agreed here without the leave of {power}.', needs: [] },
+     { id: 'P14', text: 'Newcomers soon notice how often talk here comes round to {power}.', needs: [] },
++    { id: 'P15', text: 'When {power} {power|wants|want} something done, people here hurry to do it.', needs: [] },
++    { id: 'P16', text: 'A favour from {power} counts for more here than coin.', needs: [] },
++    { id: 'P17', text: 'Whatever {power} {power|does|do} next is the first thing people here want to know.', needs: [] },
++    { id: 'P18', text: 'Those who fall out with {power} soon find doors closing to them.', needs: [] },
+   ]),
+   /** the top power, not veiled, NOT clearly leading (a lead over the second of 6 or less): no one named (ruling 15). */
+   'power.level': frozen([

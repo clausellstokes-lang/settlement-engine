@@ -1,0 +1,15 @@
+diff --git a/src/data/institutionDescVariants.js b/src/data/institutionDescVariants.js
+index d6e98020d..bbeabdcef 100644
+--- a/src/data/institutionDescVariants.js
++++ b/src/data/institutionDescVariants.js
+@@ -397,6 +397,10 @@ const PAIRS = [
+   [
+     "Shapes and fires clay into bricks for building, whenever clay can be had. With them, structures can be made to last. Clay and fuel are needed.",
+     "Moulds and a kiln for building brick, fired whenever clay can be had; brick allows sturdier, more lasting construction. The work depends on clay and fuel.",
++    "Bricks dry in rows under a roof before they are fired. A wet spell holds the work up.",
++    "A firing lasts for days, and its smoke hangs over the yard.",
++    "Digging and treading the clay is heavy, muddy work, done by hand.",
++    "A kiln fired too hot, or cooled too fast, cracks much of its load.",
+   ],
+   [
+     "Makes and mends shoes and boots. Everyone needs something on their feet, which keeps this among the steadiest trades going.",
