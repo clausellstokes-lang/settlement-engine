@@ -368,3 +368,7 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   floors 8; tr_TR 1). THE LANDING's PROCEDURE IS COMPLETE. The corrected row is pushed: THE LINE IS 45e4e1f93 (a docs commit on
   d41511438). LINE-NOW brought up to it. LEDGER-LEAK's reader: STOPPER 3 (the owner's own revert changed on a saved record under
   patch 2): (iii) amended; PATCH 3 (LL-6) is with the reader.
+- 01:52 UTC on 2026-11-29: 124c: K5 red first committed (327b420f9); K6 and K2-10 measured and RULED TO BUILD (the anon draft adopts raw; a person's
+  rename through the store never reaches the AI copy: ruled in). LEDGER-LEAK: LL-5's client half built (the second homes by a
+  shared-reference walk: members of powers 546, defence copies 199, the stressors 17; originals readable 2,904 to 0 on the client);
+  THE SQL SANITIZER STILL SERVES THEM: it builds the SQL twin, then PATCH 4.

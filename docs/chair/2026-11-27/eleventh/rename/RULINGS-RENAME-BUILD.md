@@ -547,3 +547,15 @@ security file on the line and on the join: no case red on the line and green on 
 RELEASE** (the owner deferred the decision to the chair in so many words). K8's options (a), (b) and (d) are withdrawn; its table
 is the id point's INVENTORY: the picks keyed on a power's name; every other place a power's or a house's name serves as its
 identity; which of K3's stored verdicts an id would make unneeded. Nothing is built for it in 124b.
+
+**01:52 UTC on 2026-11-29: 124c (RENAME-TAIL, session_01ACmDYYbhbh69qncDHSp8Vy; branch `lane/stack-124c-rename-tail-2026-11-29`): K6 AND K2-10 RULED TO BUILD ON ITS MEASURES (CONFIRMED by its execution; files `docs/chair/2026-11-28/twelfth/rename-tail/K6-MEASURE.md`, `K2-10-MEASURE.md` on its branch).**
+- K6's MEASURE: an id is in memory at the rename on every road but TWO: the persisted anon draft (`mergePersistedState` adopts raw)
+  and a hand-built record in the store; the id is first STORED at the first write after a load, never at load. RULED: (a) the
+  draft's adoption normalizes, as every other load road; (b) `renameTownInRecord` (the one place all four writers pass) stores the
+  derived id before the name changes, where none is stored.
+- K2-10's MEASURE, ON THE LINE: a town rename beside another rename loses the FIRST (town+town both old; town+power and power+town
+  the first lost, 6 of 6: READER 124's "[town, power] lands both" does not hold here); two power renames land under node; **A
+  PERSON's RENAME THROUGH THE STORE NEVER REACHES THE AI COPY AT ALL** (`renameNpcImpl` does not call `applyCosmeticRename`; only
+  the library lane does). K2-1's "as the person's and the power's do" WAS WRONG OF THE PERSON's. RULED: one place applies a save's
+  renames to the AI copy in order, each reading what the one before wrote; THE PERSON's RENAME IS RULED IN, with the town's
+  shields; the order is a property of the code (a test delays the first writer).
