@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "bec7d840f86b611e1e2d4abe3fdd5a57b6effe08",
+  "measuredAtSha": "23c6d4d158a6ec6d78fa9d53995d68ae35bbef5e",
   "measuredBy": "VOICES-ENGINE",
   "date": "2026-11-29",
-  "note": "S-G1 V-8 (8): one new test file, tests/build/voicesLinesChunk.test.js (the voices lines chunk guard); no rule widened or narrowed",
+  "note": "S-G1 V-8 (3): one test title and its describe struck from voicesRulesHeld (the floor give-back case, ruled struck); no rule widened or narrowed",
   "files": 3846,
   "parked": 516,
   "credited": 3330,
-  "titles": 32220,
-  "suiteTitles": 8979
+  "titles": 32219,
+  "suiteTitles": 8978
 }
