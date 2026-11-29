@@ -176,7 +176,7 @@ export const CHANGED_WORDS = Object.freeze(/** @type {Record<string, { from: str
  * (`domain/voices/cardWords.js`). Keyed `<line id> <temper | inTruth>`; an `inTruth` answer is the LINE's (its note
  * prints with every version).
  */
-export const CLASS_ANSWERS = Object.freeze(/** @type {Record<string, { needs?: string[], excludes?: string[], card?: string[], cardNot?: string[], crisis?: string[] }>} */ ({
+export const CLASS_ANSWERS = Object.freeze(/** @type {Record<string, { needs?: string[], excludes?: string[], card?: string[], cardNot?: string[], crisis?: string[], power?: string[] }>} */ ({
   // drink in plenty, a material fact: the hunger family (famine, under_siege) shut out
   'SAID.trad.feast.2 transactional': { excludes: ['crisis: hunger'] },
   // a healer's herbs and clean cloths: a healer, an apothecary or a hospital (never an almshouse)
@@ -215,6 +215,20 @@ export const CLASS_ANSWERS = Object.freeze(/** @type {Record<string, { needs?: s
   'SAID.crisis.seat.5 welcoming': { crisis: ['succession_void'] }, 'SAID.crisis.seat.5 transactional': { crisis: ['succession_void'] }, 'SAID.crisis.seat.5 cautious': { crisis: ['succession_void'] }, 'SAID.crisis.seat.5 dismissive': { crisis: ['succession_void'] },
   // crisis.rising (insurgency | slave_revolt), ruled CONSERVATIVE: the fighting versions are the revolt's, the stand-off and
   // the unpaid dues the insurgency's (its own page: "stopped obeying … its taxes go unpaid, and it waits")
+  // V-9 (1), the chair's ruling of 03:41 UTC 2026-11-29: THE SWEEP of the power pools: a version that presumes an organised
+  // body (its people, its members, joining it, its meetings, its table, its purse) declares it, so it is refused where the
+  // page calls the power no one body (V-4 (J)); the eight already declared by their writers' cells are not repeated here
+  'SAID.power.lesser-contender.1 welcoming': { power: ['a body with members and meetings'] },
+  'SAID.power.lesser-contender.4 welcoming': { power: ['a body with members and meetings'] },
+  'SAID.power.lesser-contender.4 cautious': { power: ['a body with members and meetings'] },
+  'SAID.power.lesser-contender.5 welcoming': { power: ['a body with members and meetings'] },
+  'SAID.power.lesser-contender.6 transactional': { power: ['a body with members and meetings'] },
+  'SAID.power.lesser-contender.7 transactional': { power: ['a body with members and meetings'] },
+  'SAID.power.lesser-contender.7 dismissive': { power: ['a body with members and meetings'] },
+  'SAID.power.lesser-contender.8 cautious': { power: ['a body with members and meetings'] },
+  'SAID.power.lesser-standing.4 welcoming': { power: ['a body with members and meetings'] },
+  'SAID.power.lesser-standing.6 welcoming': { power: ['a body with members and meetings'] },
+  'SAID.power.seat-contested.7 welcoming': { power: ['a body with members and meetings'] },
   'SAID.crisis.rising.1 transactional': { crisis: ['slave_revolt'] },
   // the chair's ruling of 02:51 UTC 2026-11-29 (V-6-a's ten insurgency cards, form (C)): .2's transactional keeps its words,
   // its declaration WIDENED to both kinds, as its other three tempers already say the same closed doors under both
@@ -266,7 +280,8 @@ function changedText(id, where, text) {
 /** @param {string} id @param {string} where @returns {{ needs: string[], excludes: string[], card: string[], cardNot: string[] }} */
 function classAnswerOf(id, where) {
   const a = Object.hasOwn(CLASS_ANSWERS, `${id} ${where}`) ? CLASS_ANSWERS[`${id} ${where}`] : {};
-  return { needs: [...(a.needs || [])], excludes: [...(a.excludes || [])], card: [...(a.card || [])], cardNot: [...(a.cardNot || [])], crisis: [...(a.crisis || [])] };
+  for (const w of a.power || []) if (!Object.hasOwn(POWER_WORDS, w)) throw new Error(`gen-voices-lines: ${id} ${where} declares the power word "${w}", which cardWords.js does not hold`);
+  return { needs: [...(a.needs || [])], excludes: [...(a.excludes || [])], card: [...(a.card || [])], cardNot: [...(a.cardNot || [])], crisis: [...(a.crisis || [])], power: [...(a.power || [])] };
 }
 
 /**
@@ -567,6 +582,7 @@ function saidLineOf(r, file) {
     for (const x of ans.card) add(per[tp].card, x);
     for (const x of ans.cardNot) add(per[tp].cardNot, x);
     for (const x of ans.crisis) add(per[tp].crisis, x);
+    for (const x of ans.power) add(per[tp].power, x);
     versions[tp] = { ...versionOf(texts[/** @type {'welcoming'} */ (tp)], vn, ve), ...(per[tp].crisis.length ? { crisis: per[tp].crisis } : {}),
       ...(per[tp].card.length ? { card: per[tp].card } : {}), ...(per[tp].cardNot.length ? { cardNot: per[tp].cardNot } : {}),
       ...(per[tp].power.length ? { power: per[tp].power } : {}), ...(per[tp].nowhere.length ? { ineligible: per[tp].nowhere } : {}) };

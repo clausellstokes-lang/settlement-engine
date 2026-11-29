@@ -418,6 +418,57 @@ describe('the chair\'s ruling V-4 (J): "a body with members and meetings" is ans
   }
 });
 
+/** V-9 (1) (the chair's ruling of 03:41 UTC 2026-11-29): THE SWEEP of the power pools, every version read: the versions
+ *  that presume an organised body (its people, its members, joining it, its meetings, its table, its purse) and so declare
+ *  "a body with members and meetings" (`cardWords.js :: POWER_WORDS`: refused where the page calls the power no one body). */
+const BODY_PRESUMED = Object.freeze({
+  'SAID.power.lesser-contender.1 welcoming': 'Our people turn out whenever there\'s work to be done.',
+  'SAID.power.lesser-contender.4 welcoming': 'Their people always turn out to help when something\'s needed.',
+  'SAID.power.lesser-contender.4 cautious': 'Their meetings go on late, behind closed doors.',
+  'SAID.power.lesser-contender.5 welcoming': 'More people join us every season.',
+  'SAID.power.lesser-contender.6 transactional': 'The young ones would spend every coin we have at once.',
+  'SAID.power.lesser-contender.7 transactional': 'Anyone who joins them seems to get the better jobs.',
+  'SAID.power.lesser-contender.7 dismissive': 'Their people are everywhere now.',
+  'SAID.power.lesser-contender.8 welcoming': 'Our members stand together at every meeting.',
+  'SAID.power.lesser-contender.8 cautious': 'Those of us who ask questions get told to be quiet.',
+  'SAID.power.lesser-standing.4 welcoming': 'When someone falls ill, the rest cover their work.',
+  'SAID.power.lesser-standing.4 transactional': 'Every member\'s dues go to the sick and the old.',
+  'SAID.power.lesser-standing.4 dismissive': 'Dues, meetings, more dues.',
+  'SAID.power.lesser-standing.6 welcoming': 'Anyone is welcome at our table, as long as they behave.',
+  'SAID.power.seat-contested.7 welcoming': 'Our people have been out every evening, talking to neighbours.',
+  'SAID.power.seat-contested.7 dismissive': 'Too many meetings, not enough sleep.',
+  'SAID.power.seat-secure.9 welcoming': 'Round the table, we talk it through until all agree.',
+  'SAID.power.seat-secure.9 transactional': 'Agreeing takes a long evening, but it saves a quarrel later.',
+  'SAID.power.seat-secure.9 cautious': 'We don\'t always agree, but we never say so outside.',
+  'SAID.power.seat-secure.9 dismissive': 'We argue, then we decide.',
+});
+
+describe('V-9 (1): a version that presumes an organised body declares it, so no one body is never said to have one', () => {
+  it('the sweep\'s every version holds its words and declares "a body with members and meetings"', () => {
+    const failures = collectSeedFailures(Object.entries(BODY_PRESUMED), ([key, text]) => {
+      const [id, temper] = key.split(' ');
+      const v = /** @type {any} */ (lineById.get(id))?.versions?.[temper];
+      expect(v?.text, key).toBe(text);
+      expect(v?.power || [], key).toContain('a body with members and meetings');
+    });
+    expectNoSeedFailures(failures, 'every body-presuming version declares the word');
+  });
+  for (const [seed, settType] of [['dp-thorp-70', 'thorp'], ['dp-village-120', 'village']]) {
+    it(`${seed} (V-4 (J)'s own town): the power that is no one body prints no version that presumes a body`, () => {
+      const s = generateBorn(seed, settType);
+      const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+      const noBody = plan.cards.filter((c) => c.kind === 'power' && c.body === false);
+      expect(noBody.length, `${seed} holds a power that is no one body`).toBeGreaterThan(0);
+      const presumed = new Set(Object.values(BODY_PRESUMED));
+      for (const c of noBody) {
+        const q = plan.quotes.get(`power:${c.id}`);
+        // the printed quote (or silence): never one of the sweep's body-presuming versions
+        expect(q ? presumed.has(q.text) : false, `${seed} ${c.label}: "${q?.text}"`).toBe(false);
+      }
+    });
+  }
+});
+
 describe('THE LIAR (ruling 11)', () => {
   it('is at most one a town: a lawful person with a criminal tie, on their own house\'s card, with the DM\'s note', () => {
     let seen = 0;

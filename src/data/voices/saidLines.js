@@ -802,7 +802,7 @@ export const SAID_LINES = deepFreeze({
   'power.lesser-contender': [
     { id: 'SAID.power.lesser-contender.1', speaker: ['member'],
       versions: {
-        welcoming: { text: 'Our people turn out whenever there\'s work to be done.' },
+        welcoming: { text: 'Our people turn out whenever there\'s work to be done.', power: ['a body with members and meetings'] },
         transactional: { text: 'We do more of the work, so we should have more say.' },
         cautious: { text: 'Some in charge are watching us more closely lately.' },
         dismissive: { text: 'We do the work. They give orders.' },
@@ -823,14 +823,14 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.power.lesser-contender.4', speaker: ['not-member'],
       versions: {
-        welcoming: { text: 'Their people always turn out to help when something\'s needed.' },
+        welcoming: { text: 'Their people always turn out to help when something\'s needed.', power: ['a body with members and meetings'] },
         transactional: { text: 'They\'re spending money like they mean to be in charge.' },
-        cautious: { text: 'Their meetings go on late, behind closed doors.' },
+        cautious: { text: 'Their meetings go on late, behind closed doors.', power: ['a body with members and meetings'] },
         dismissive: { text: 'They want the seat.' },
       } },
     { id: 'SAID.power.lesser-contender.5', speaker: ['member'],
       versions: {
-        welcoming: { text: 'More people join us every season.' },
+        welcoming: { text: 'More people join us every season.', power: ['a body with members and meetings'] },
         transactional: { text: 'Waiting costs us, but we can afford to wait.' },
         cautious: { text: 'We\'ll see how things stand after the next change.' },
         dismissive: { text: 'Our time will come.' },
@@ -838,22 +838,22 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.power.lesser-contender.6', speaker: ['member'],
       versions: {
         welcoming: { text: 'The older ones are proud of how keen the young ones are.' },
-        transactional: { text: 'The young ones would spend every coin we have at once.' },
+        transactional: { text: 'The young ones would spend every coin we have at once.', power: ['a body with members and meetings'] },
         cautious: { text: 'The young ones say too much in front of strangers.' },
         dismissive: { text: 'The young ones won\'t wait.' },
       } },
     { id: 'SAID.power.lesser-contender.7', speaker: ['not-member'],
       versions: {
         welcoming: { text: 'They found work for some young ones who had none.' },
-        transactional: { text: 'Anyone who joins them seems to get the better jobs.' },
+        transactional: { text: 'Anyone who joins them seems to get the better jobs.', power: ['a body with members and meetings'] },
         cautious: { text: 'They remember who turned them down.' },
-        dismissive: { text: 'Their people are everywhere now.' },
+        dismissive: { text: 'Their people are everywhere now.', power: ['a body with members and meetings'] },
       } },
     { id: 'SAID.power.lesser-contender.8', speaker: ['member'],
       versions: {
         welcoming: { text: 'Our members stand together at every meeting.', power: ['a body with members and meetings'] },
         transactional: { text: 'Every decision made without us costs us something.', power: ['not an occupier'] },
-        cautious: { text: 'Those of us who ask questions get told to be quiet.' },
+        cautious: { text: 'Those of us who ask questions get told to be quiet.', power: ['a body with members and meetings'] },
         dismissive: { text: 'Nobody asks us anything.', power: ['not an occupier'] },
       } },
   ],
@@ -881,7 +881,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.power.lesser-standing.4', speaker: ['member'],
       versions: {
-        welcoming: { text: 'When someone falls ill, the rest cover their work.' },
+        welcoming: { text: 'When someone falls ill, the rest cover their work.', power: ['a body with members and meetings'] },
         transactional: { text: 'Every member\'s dues go to the sick and the old.', power: ['a body with members and meetings'] },
         cautious: { text: 'Not everyone here is as content as they look.' },
         dismissive: { text: 'Dues, meetings, more dues.', power: ['a body with members and meetings'] },
@@ -895,7 +895,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.power.lesser-standing.6', speaker: ['member'],
       versions: {
-        welcoming: { text: 'Anyone is welcome at our table, as long as they behave.' },
+        welcoming: { text: 'Anyone is welcome at our table, as long as they behave.', power: ['a body with members and meetings'] },
         transactional: { text: 'Every side wants our help, and nobody wants to pay for it.' },
         cautious: { text: 'Saying no to the people in charge may cost us later.' },
         dismissive: { text: 'Not our fight.' },
@@ -997,7 +997,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.power.seat-contested.7', speaker: ['member'],
       versions: {
-        welcoming: { text: 'Our people have been out every evening, talking to neighbours.' },
+        welcoming: { text: 'Our people have been out every evening, talking to neighbours.', power: ['a body with members and meetings'] },
         transactional: { text: 'Every friend we win costs us a favour.' },
         cautious: { text: 'Not everyone who smiles at us will stand with us.' },
         dismissive: { text: 'Too many meetings, not enough sleep.', power: ['a body with members and meetings'] },
