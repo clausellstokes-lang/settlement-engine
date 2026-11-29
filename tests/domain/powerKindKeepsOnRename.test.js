@@ -283,3 +283,33 @@ describe('(g) craft, occupier and creditor keep through the DM\'s rename', () =>
     expect(seatCircumstancesOf(served(after)), 'the served').toEqual(seatCircumstancesOf(served(rec)));
   }, HEAVY);
 });
+
+// ── (h) THE OWNER-ONLY VERDICTS guild AND thievesGuild, under `dmKind` (the chair's rulings K3-2 (5) and (6), 02:16 and 03:00 UTC) ──
+// The world pulse's guild read (thievesGuild.js :: isGuildRow) and the NPC reroll's (crimeSignal.js :: crimeHasThievesGuild,
+// npcGenerator) read a criminal power's NAME, so a rename changed what the pulse takes the power for and what a reroll's
+// secrets say (58 -> 44 | 11 -> 0 by the reroll measure). No reader-surface code reads either verdict, so they are stored
+// under `dmKind`, which the public roads strip (tests/security/powerDmKindNeverServed.pglite.test.js).
+import { isGuildRow } from '../../src/domain/worldPulse/thievesGuild.js';
+import { crimeSignalOf, crimeHasThievesGuild } from '../../src/domain/crimeSignal.js';
+
+describe('(h) the guild verdicts keep through the DM\'s rename, and never reach a public road', () => {
+  test('C dp-town-28\'s Thieves\' Guild renamed: the world pulse\'s guild read and the reroll\'s thieves\' guild read are the born ones', async () => {
+    const rec = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-28', customContent: {} });
+    const index = (rec.powerStructure?.factions || []).findIndex((/** @type {any} */ f) => /thieves/i.test(nameOf(f) || ''));
+    expect(index, 'the born town holds a thieves\' guild').toBeGreaterThanOrEqual(0);
+    const crime = (/** @type {any} */ s) => crimeHasThievesGuild(crimeSignalOf({ seats: s.powerStructure.factions, estate: s.institutions || [] }));
+    expect(isGuildRow(rec.powerStructure.factions[index])).toBe(true);
+    expect(crime(rec)).toBe(true);
+    // anchored: the new name alone reads as no guild
+    expect(isGuildRow({ ...rec.powerStructure.factions[index], faction: NEW })).toBe(false);
+    const store = storeWith(rec); await store.getState().renameFaction(index, NEW);
+    const after = store.getState().settlement;
+    const row = after.powerStructure.factions[index];
+    expect(nameOf(row)).toBe(NEW);
+    expect(row.dmKind, 'stored under dmKind').toEqual({ guild: true, thievesGuild: true });
+    expect(isGuildRow(row), 'the world pulse').toBe(true);
+    expect(crime(after), 'the reroll').toBe(true);
+    // the public road strips it (the full DM share keeps it: the owner-opted DM layer, the chair's ruling (a))
+    expect(JSON.stringify(served(after))).not.toContain('dmKind');
+  }, HEAVY);
+});
