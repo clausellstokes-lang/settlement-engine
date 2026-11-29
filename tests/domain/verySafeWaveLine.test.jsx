@@ -53,7 +53,7 @@ describe('S-D-Y2-b: the Very Safe pool beside a crime wave', () => {
     for (const vid of [1, 2, 3, 4, 5]) expect(row(vid)?.marks, `#${vid}`).toContain('no crime wave'); // #4: the chair's word of 01:44 UTC
     expect(row(8)?.text, 'vid 8 is drawn by its vid (`proseDrawnAnchors`: no literal anchor)').toMatch(/^\{settlement\} /);
     expect(row(8)?.marks).toContain('crime wave');
-    expect(row(8)?.marks).not.toContain('watch');
+    expect(row(8)?.marks).not.toContain('watch'); // anchored: the line above shows the row's marks hold `crime wave`
   });
 
   it('the five V wave towns: the owner\'s Defense tab and the reader\'s stamp print the chair\'s line, and none of #1 to #4', () => {

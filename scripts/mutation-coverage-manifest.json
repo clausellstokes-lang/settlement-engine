@@ -67,7 +67,9 @@
     "survey-final-s-a-5-red-first-2026-11-28": "SURVEY S-A-5's test tests/security/dmEditDefenseCopies.test.jsx (lane/survey-final-wip-2026-11-28), shown RED on its base 7ed83799f before the cure: 7 of 25 readings red (the owner's Defense tab, the PDF's Defense chapter and Foundry's Defense & Security page on the saved town; every Defense surface when edited after the reopen) and 18 green. The inverse edit is the base: deciding a DM's edit by which object holds the text (the ledger's walk of institutions[] alone) instead of by the house's identity or the copy's own record reds it.",
     "survey-final-s-d-y1-red-first-2026-11-28": "SURVEY S-D-Y1's test tests/security/verySafeLineFloor.test.jsx (lane/survey-final-wip-2026-11-28), shown RED on its base 1624b3a4e before the cure: 4 of 6 red ((i) V dp-city-104's crime wave and (ii) V dp-city-26's organised criminal house printing the stored Very Safe sentence on the owner's Defense tab, and both security cases' owner-names-it arm). The inverse edit is the base: printing the stored sentence reds (i) and (ii); reading the reader's line over the full record instead of the floor reds the byte-identical arm (shown against the criminal houses or the tensions hidden).",
     "survey-final-s-e-1-mutants-2026-11-28": "SURVEY S-E-1's test tests/security/finalGatesHeld.test.jsx (lane/survey-final-wip-2026-11-28): the four gates READER SURVEY-1 found no test held, each MEASURED by its mutant planted in memory (cp backup, cp restore, md5 byte-identical after), 2026-11-28: F5 (institutionDescShown: no audience -> owner) reds exactly the F5 arm; F9 (TableView: the Tonight sheet from the stored record) reds exactly F9; F10 (PlotHooksTab: the stored hooks on the owner's tab) reds exactly F10; F11 (SessionMode: the sheet, and separately the hook panel, from the stored record) reds exactly F11 each; printRecordOf with no audience composing the owner's record reds exactly the audience arm. Clean: 6 of 6 green.",
-    "survey-final-s-e-5-red-first-2026-11-28": "SURVEY S-E-5's test tests/security/dmEditDefenseCopyByName.test.jsx (lane/survey-final-wip-2026-11-28), shown RED on its base c34c45a26 before the cure: C dp-town-2's Barracks edited after a reopen, its Defense copy (no catalogue id) printing the generated line (1 of 3 red). The inverse edit is the base: matching a copy by catalogue id alone reds it; matching a name two roster houses hold reds the two-answer-neither arm."
+    "survey-final-s-e-5-red-first-2026-11-28": "SURVEY S-E-5's test tests/security/dmEditDefenseCopyByName.test.jsx (lane/survey-final-wip-2026-11-28), shown RED on its base c34c45a26 before the cure: C dp-town-2's Barracks edited after a reopen, its Defense copy (no catalogue id) printing the generated line (1 of 3 red). The inverse edit is the base: matching a copy by catalogue id alone reds it; matching a name two roster houses hold reds the two-answer-neither arm.",
+    "survey-final-s-e-3-a-red-first-2026-11-29": "SURVEY S-E-3-a's test tests/security/crisisHookPrintGate.test.jsx (lane/survey-final-wip-2026-11-28), shown RED on its base b4d31fc43 before the cure: 3 of 5 red (the one reader `crisisHookFor`, the Crisis tab and the PDF printing the religious conversion's refused hook on C dp-hamlet-58), 5 green after. The inverse edit is the base: `crisisHookFor` printing the stored hook without the print-only set reds it.",
+    "survey-final-s-d-y1-e-red-first-2026-11-29": "SURVEY S-D-Y1-e's test tests/security/ownWordsStamp.test.jsx (lane/survey-final-wip-2026-11-28), shown RED on its base 7cef7df5d with the helper in place and no caller wired: 7 of 8 red (a DM's edited safety or guard line re-answered on every reader page of V dp-city-8, V dp-town-100, V dp-thorp-41, the veil arm on V dp-city-104, C dp-thorp-13's trim, the stamp's closed list and the helper's arms); and its default case (9ba05e9cb) red before the default failed closed. The inverse edits are the bases: a rewrite that asks the page's record for the ledger, or a default that reads the ledger, reds it."
   },
   "invariants": {
     "tests/generators/powersStrongestFirstReaders.test.js": {
@@ -4905,6 +4907,14 @@
     "tests/security/dmEditDefenseCopyByName.test.jsx": {
       "kind": "rationale",
       "ref": "survey-final-s-e-5-red-first-2026-11-28"
+    },
+    "tests/security/crisisHookPrintGate.test.jsx": {
+      "kind": "rationale",
+      "ref": "survey-final-s-e-3-a-red-first-2026-11-29"
+    },
+    "tests/security/ownWordsStamp.test.jsx": {
+      "kind": "rationale",
+      "ref": "survey-final-s-d-y1-e-red-first-2026-11-29"
     }
   },
   "meta": {

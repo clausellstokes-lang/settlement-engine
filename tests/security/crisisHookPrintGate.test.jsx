@@ -78,7 +78,7 @@ describe('S-E-3-a: the crisis hook re-answered on the final record, on every sur
     unmount();
     expect(text).toContain('Religious Conversion'); // the tab rendered the crisis
     expect(text).toContain(TWIN);
-    expect(text).not.toContain('The contested religious authority');
+    expect(text).not.toContain('The contested religious authority'); // anchored: the two lines above show the tab rendered the crisis and prints the twin
   });
 
   it('the PDF prints the twin, not the stored hook', () => {

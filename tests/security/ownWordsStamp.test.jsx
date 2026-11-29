@@ -90,7 +90,7 @@ describe('S-D-Y1-e: a DM\'s own words on a reader\'s page', () => {
     expect(ownWordsStampOf(town)).toEqual({ safetyDesc: true, guardEffectivenessDesc: true });
     const stamp = composePublicProse(town);
     expect(stamp.ownWords).toEqual({ safetyDesc: true, guardEffectivenessDesc: true });
-    expect(JSON.stringify(stamp.ownWords)).not.toMatch(/economicState|A DM|2026/); // no path, no value, no date
+    expect(JSON.stringify(stamp.ownWords)).not.toMatch(/economicState|A DM|2026/); // anchored: the line above shows the stamp holds both keys; no path, no value, no date
     expect(() => isOwnWords(town, 'arrivalScene', 'reader')).toThrow(); // a path off the list is a caller's fault
   });
 
