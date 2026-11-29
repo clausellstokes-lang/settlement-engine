@@ -264,3 +264,6 @@ The cure: `renameTownInEventLog` passes over every `type === 'RENAME_SETTLEMENT'
 - **c-ticks** (`probes/c-ticks.test.js.txt`): three decree ticks in a row on a renamed town. The name, the mark (live and row) and Apply Saved hold after each tick, 2/2. A never-renamed town gets no mark and no written name, and Apply Saved draws fresh after each tick.
 - **c-reload:** after JSON and the load's normalize the mark is still there, and the tick and Apply Saved keep the name (6/6).
 - **c-served:** the source's mark is written, but the served record carries NO mark. The code says this is the public top-level allowlist and its SQL twin, and the pglite sanitizer confirms it. The importer's Apply Saved still keeps the new name through the served `config.customName` (K2-11's write); its tick is `no_seed`.
+- **editCorpusRatchet on the patched tree** (full log, 23:00 UTC): 3 failed | 5 passed (8).
+  - The reds are A3, A4 and A7. Their failing assertions are byte-identical to the base's d41511438 block (`results/editCorpusRatchet-k12patched-bb7bdcc65.block`).
+  - These are the line's reds, so the patch adds none. Its rewritten [21, 14] -> [21, 2] passes.
