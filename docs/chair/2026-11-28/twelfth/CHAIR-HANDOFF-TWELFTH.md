@@ -391,3 +391,20 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   homes ruled out of the production cure, on the prerelease list. **124c BUILT, by its report:** K2-10 2b79c426a (a rename reaches AI
   copy in order; the person's too), K2-11 fafd94432 (THE TICK REVERTED IN THE PRODUCT, red 8/8; the cure writes the three config
   homes; regen with customName = born name equal 600/600), K5's page run at 254/900: 0 records moved. No reader yet on 124c.
+
+## W8. THE CHECK-IN AT 02:28 UTC on 2026-11-29
+**THE LINE:** `lane/join-2026-11-14` at 45e4e1f93 (point 124 landed, its row corrected). CI's run on 45e4e1f93 (a change to one
+docs file) is NOT read; it is read with the next landing's run. **THE RECORD:** this branch, pushed at every ruling.
+**THE SEATS, tips on origin, all moved inside the hour:**
+- READER 124 (`reader-124-2026-11-28` ad52bffe9; its last message 02:04): the narrowed remainder, then its FINAL report and its end.
+- SURVEY-FINAL (b3e4136d4, Y2-c's stamp class written for the share lane): owes the default-fails-closed change, Y2-b with Y2-c (1),
+  S-E-1-b, the sweep, "TIP?". The survey's reader (d3361355e: the delta on C, records 0, F1 408, F2 24): its report owed.
+- VOICES (7347b62e2: MEASURE-V8.md and V6A-FOR-A-WRITER.md): owes "IMPORT?". THEN a fresh reader and a writer for the gaps.
+- 124b RENAME-BUILD (80e057cad): building craft, occupier, creditor; K3-2 (5)-(7) ruled this hour; K8's table; "TIP? 124b".
+- 124c RENAME-TAIL (3aec6d7aa on origin; 2b79c426a and fafd94432 by its report): K6, K2-10, K2-11 built; K5's page run; K2-12 ruled.
+- LEDGER-LEAK (NOTHING ON ORIGIN: its commits are refused; the owner's hand): patch 4 in; patch 5 owed. Its reader (d99700f2d):
+  four stoppers so far, all taken; its word on patch 4 owed.
+**WITH THE OWNER:** `twelfth/PROPOSAL-CUT-LINE.md`, sent to him as a file; nothing in it is ruled. The commit inside LEDGER-LEAK.
+**A CHAIR AFTER A SUMMARY** starts here and reads the dated bullets above W8 only for a ruling's own words; the rulings themselves
+are in the lanes' files (`rename/RULINGS-RENAME-BUILD.md`, `survey/RULINGS-*.md`, `twelfth/ledger-leak/RULING-LEDGER-LEAK.md`,
+`twelfth/RULING-IDS-AT-BIRTH.md`). The check-in is a one-shot: SET THE NEXT ONE EACH TIME (`send_later`, 60 minutes).
