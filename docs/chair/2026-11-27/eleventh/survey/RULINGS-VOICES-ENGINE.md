@@ -625,3 +625,7 @@ mutants against the tip, and marks each of the 17 findings cured or open. Then: 
 (13)-c's chip reads `coupRiskLabel`, which ignores the vacancy ("Coup risk: Holding", was "Contested"), and (13)-a's card draws `seat-secure` (V dp-town-70, -118, -133, -144;
 vacant seats C 28, V 21). RULED: on a vacant seat the chip gives no band (silent, or an existing empty-seat word); the card never draws a held-seat pool (an existing
 empty or contested succession pool, or silent; no new line); proof on all 49 vacant towns; all else unmoved. Sent to VOICES-ENGINE.
+**22:01 UTC on 2026-11-29: V-9 (14) (1) and (2) BUILT** (1124f77ac, register dfcadd6e8: no chip on a vacant seat, by `isSeatVacant`; both seat cards silent `vacant-seat`; red first 4 + 4; on 1,800:
+vacant C 28, V 21; 0 non-vacant plans moved). Proof (3) NARROWED: the page says the hall still gives orders, so "the people in charge" lines are true; a line fails only
+if it names or presumes a HOLDER of the seat or calls it secure. Lesser-contender C and D, lesser-standing C and T, and the borderline lines PASS. Lesser-contender W
+("We'd get on fine with {seat}…") is gated by a power word read from `isSeatVacant`, declared on W alone, only if {seat} prints the empty office or its holder.
