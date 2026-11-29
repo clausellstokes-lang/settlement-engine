@@ -155,3 +155,17 @@ describe('K2-9: a town named a bare number or letter keeps every shielded name, 
     expect(named.arrivalScene).toBe('Ford lies by Ford Abbey.');
   });
 });
+
+describe('the match is whole-word and case-sensitive (the twelfth chair\'s ruling of 20:10 UTC on 2026-11-29, (3))', () => {
+  it('a town named Vigil: the name moves; the common noun "vigil", a plural "Vigils" and a festival named for it do not', () => {
+    const rec = {
+      name: 'Vigil',
+      traditions: [{ name: 'The Great Greening Vigil' }],
+      pressureSentence: 'A vigil was kept in Vigil all night; the Vigils of the coast came, and The Great Greening Vigil was held.',
+    };
+    const out = renameTownInRecord(rec, 'Vigil', 'Quillmarsh');
+    expect(out.name).toBe('Quillmarsh');
+    expect(out.pressureSentence).toBe('A vigil was kept in Quillmarsh all night; the Vigils of the coast came, and The Great Greening Vigil was held.');
+    expect(out.traditions[0].name).toBe('The Great Greening Vigil');
+  });
+});

@@ -264,3 +264,28 @@ describe('(i) a rename before the campaigns are in memory (the chair\'s ruling o
     expect(st.getState().savedSettlements.find((s) => s.id === save.id).settlement.name).toBe(NEW);
   });
 });
+
+describe('(h) a rename never rewrites another town\'s words (READER 124c\'s stopper, the twelfth chair\'s ruling of 20:10 UTC on 2026-11-29)', () => {
+  // Hartstadt renamed to a word other towns' festivals hold ("The Great Greening Vigil", "The Hollow Procession", "The
+  // Landfall Feast"), then renamed again: the second rename must move only what names the town. The whole store after the
+  // two renames equals the store after one rename straight to the last name.
+  const storeText = (st) => JSON.stringify({ campaigns: st.getState().campaigns, saves: st.getState().savedSettlements.map((s) => ({ id: s.id, name: s.name, settlement: s.settlement })) });
+  it('Vigil, Hollow, Landfall: renamed to the word, then to Quillmarsh, is renamed straight to Quillmarsh', () => {
+    const { campaign, saves } = world;
+    const hart = saves.find((s) => s.settlement.name === 'Hartstadt');
+    expect(hart, 'the premise: Hartstadt').toBeTruthy();
+    installLocalStorage();
+    const direct = storeWith([campaign], saves); direct.getState().renameSettlement(hart.id, NEW);
+    const want = storeText(direct);
+    /** @type {string[]} */ const wrong = [];
+    for (const word of ['Vigil', 'Hollow', 'Landfall']) {
+      expect(saves.some((s) => s.id !== hart.id && (s.settlement.traditions || []).some((t) => wordRe(word).test(t.name))), `the premise: another town's festival holds "${word}"`).toBe(true);
+      installLocalStorage();
+      const st = storeWith([campaign], saves);
+      st.getState().renameSettlement(hart.id, word);
+      st.getState().renameSettlement(hart.id, NEW);
+      if (storeText(st) !== want) wrong.push(word);
+    }
+    expect(wrong, 'the words whose second rename moved another town\'s words').toEqual([]);
+  }, HEAVY);
+});
