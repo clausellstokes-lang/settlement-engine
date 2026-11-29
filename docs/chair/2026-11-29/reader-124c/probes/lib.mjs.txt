@@ -1,0 +1,67 @@
+// READER 124c's own probe library (scratch only; never committed to src or tests).
+// The lived world by the producer-2 recipe WITH each month applied by the store's own applier
+// (campaignPulseHelpers.js :: applyWorldPulseResultToState), as the brief says; plants of my own.
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+
+export const esc = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+export const wordRe = (n, flags = 'u') => new RegExp(`(?<![\\p{L}\\p{N}\\p{M}_])${esc(n)}(?![\\p{L}\\p{N}\\p{M}_])`, flags);
+export const clone = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
+
+/** Every stored proper name of a list of records (people, houses, powers, quarters, the towns). */
+export function namesOf(records) {
+  const out = [];
+  for (const r of records) {
+    if (!r || typeof r !== 'object') continue;
+    out.push(r.name);
+    for (const l of [r.npcs, r.institutions]) for (const e of l || []) if (e?.name) out.push(e.name);
+    for (const f of r.powerStructure?.factions || []) { if (f?.name) out.push(f.name); if (f?.faction) out.push(f.faction); }
+    for (const q of r.spatialLayout?.quarters || []) if (q?.name) out.push(q.name);
+  }
+  return [...new Set(out.filter((n) => typeof n === 'string' && n.trim()))].map((n) => n.trim());
+}
+
+/** Occurrences of `name` as a whole word in `text` NOT inside another stored name (the shields). */
+export function bare(text, name, others) {
+  let t = String(text);
+  const shields = others.filter((o) => o !== name && wordRe(name).test(o)).sort((a, b) => b.length - a.length);
+  for (const o of shields) t = t.split(o).join('\u0001');
+  return (t.match(wordRe(name, 'gu')) || []).length;
+}
+
+/** Every string leaf with its path. */
+export function leaves(v, path = '$', out = []) {
+  if (typeof v === 'string') out.push([path, v]);
+  else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${path}[${i}]`, out));
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${path}.${k}`, out);
+  return out;
+}
+/** Paths (ids folded) of leaves holding `name` bare, counted. */
+export function bareLeaves(v, name, others, root = '$') {
+  const rows = {};
+  for (const [p, s] of leaves(v, root)) {
+    const n = bare(s, name, others);
+    if (n) { const k = p.replace(/\[\d+\]/g, '[]').replace(/\.(osr\d+|s_[0-9a-f]+|edge\.[^.]+|u\d+)/g, '.<id>'); rows[k] = (rows[k] || 0) + n; }
+  }
+  return rows;
+}
+/** Paths whose values differ between two JSON values (the first N), ids not folded. */
+export function diffPaths(a, b, path = '$', out = [], cap = 60) {
+  if (out.length >= cap) return out;
+  if (JSON.stringify(a) === JSON.stringify(b)) return out;
+  if (a && b && typeof a === 'object' && typeof b === 'object' && Array.isArray(a) === Array.isArray(b)) {
+    const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+    for (const k of keys) diffPaths(a[k], b[k], Array.isArray(a) ? `${path}[${k}]` : `${path}.${k}`, out, cap);
+    return out;
+  }
+  out.push(`${path}: ${JSON.stringify(a)?.slice(0, 140)} -> ${JSON.stringify(b)?.slice(0, 140)}`);
+  return out;
+}
+
+export function simulationRulesOf(root) {
+  return import(join(root, 'scripts/lib/observed-shape-corpus.mjs')).then(({ discoverSimulationFlags }) => {
+    const domainFiles = []; (function walk(d) { for (const e of readdirSync(d)) { const p = join(d, e); if (statSync(p).isDirectory()) walk(p); else if (p.endsWith('.js')) domainFiles.push(p); } }(join(root, 'src/domain')));
+    const rules = Object.fromEntries(discoverSimulationFlags(readFileSync, domainFiles).map((f) => [f, true])); rules.advanceEpochEnabled = false;
+    return rules;
+  });
+}

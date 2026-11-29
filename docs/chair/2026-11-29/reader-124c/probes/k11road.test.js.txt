@@ -1,0 +1,73 @@
+// READER 124c, (c) K11 on the REAL map-import road: the member record a gallery map serves is the SQL sanitizer's output
+// (`get_gallery_map` -> `_gallery_sanitize_public_json(s.data)`, the net-current function from supabase/migrations, run in
+// pglite), and the import entry is built as `galleryImportMap.js` builds it (the same four scrubs, the same column). Then one
+// tick through the REAL settlement slice (a staged add decree, `applyRosterDecreesAtTick`), against the same town saved to
+// the library (record = the born record, column = its `_config`).
+import { it, vi } from 'vitest';
+import { PGlite } from '@electric-sql/pglite';
+import { appendFileSync, readFileSync, readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+
+vi.mock('../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+
+import { generateSettlementPipeline } from '../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../src/domain/density/densityCreateBoundary.js';
+import { normalizeSettlement } from '../src/domain/normalizeSettlement.js';
+import { scrubImportedConfig, scrubImportedTreasury, scrubGalleryImportLivingContent, scrubImportedEditState } from '../src/lib/importScrub.js';
+import { applyDecreesToSaves } from '../src/domain/worldPulse/decreeHook.js';
+import { createSettlementSlice } from '../src/store/settlementSlice.js';
+import { addOpPayloadFor, applyRosterDecreesAtTick, selectDecrees, stageAddDecreeIntent } from '../src/store/editSlice.js';
+import { poolValues } from '../src/domain/edit/pools.js';
+
+const MIG = resolve(process.cwd(), 'supabase', 'migrations');
+function netCurrentFn(name) {
+  const files = readdirSync(MIG).filter((f) => /^\d.*\.sql$/.test(f)).sort();
+  const re = new RegExp(`^create\\s+or\\s+replace\\s+function\\s+public\\.${name}\\b[\\s\\S]*?\\$\\$;`, 'igm');
+  let last = null; let from = null;
+  for (const f of files) { const m = readFileSync(resolve(MIG, f), 'utf-8').match(re); if (m && m.length) { last = m[m.length - 1]; from = f; } }
+  return { sql: last, from };
+}
+const SAVE_ID = 'save-1'; const NOW = '2026-09-23T12:00:00.000Z';
+const stub = (config) => ({ auth: { user: null, tier: 'free', loading: false }, config: { ...config }, institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {}, customContent: {}, importedNeighbour: null, campaigns: [], campaignsLoaded: true, isTierAllowed: () => true, canSave: () => true, maxSaves: () => 50, setPurchaseModalOpen: () => {} });
+function storeOf(row) {
+  const store = create(immer((...a) => ({ ...stub(row.config || {}), ...createSettlementSlice(...a) })));
+  store.setState((s) => { s.settlement = structuredClone(row.settlement); s.savedSettlements = [{ ...structuredClone(row), id: SAVE_ID, campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' }]; s.activeSaveId = SAVE_ID; s.phase = 'draft'; });
+  return store;
+}
+async function tick(row) {
+  const store = storeOf(row);
+  const world = store.getState().settlement;
+  const pools = Object.fromEntries(addOpPayloadFor('npc').filter((r) => typeof r.pool === 'string').map((r) => [r.pool, poolValues(r.pool, world)]));
+  const staged = stageAddDecreeIntent(store.getState, store.setState, { cardType: 'npc', values: { name: 'Alda', role: poolValues('npc.role', world)[0] }, pools, orderedAt: NOW });
+  globalThis.__dbg = { staged: JSON.stringify(staged)?.slice(0, 300), decrees: (selectDecrees(store.getState()) || []).length, role: poolValues('npc.role', world)[0] ?? null };
+  const applied = applyDecreesToSaves({ tick: 1 }, [{ id: SAVE_ID, settlement: { decrees: selectDecrees(store.getState()) } }], 'world_pulse.campaign-1.1', { now: NOW });
+  store.setState((s) => { s.settlement.decrees = applied.saves[0].settlement.decrees; });
+  const res = await applyRosterDecreesAtTick(store.getState, store.setState, { saveId: SAVE_ID });
+  const rec = store.getState().settlement; return { dbg: { ...globalThis.__dbg, after: JSON.stringify(store.getState().settlement?.decrees)?.slice(0, 300) }, res: { ok: res?.ok, rederived: res?.rederived, reason: res?.reason ?? null, minted: Array.isArray(res?.minted) ? res.minted.length : res?.minted ?? null, unapplied: res?.unapplied?.length ?? null, alda: (rec?.npcs || []).some((n) => n?.name === 'Alda'), stressForced: JSON.stringify(rec?.stress)?.match(/"forced":(true|false)/g)?.slice(0, 3) ?? null, configKeys: Object.keys(rec?._config || {}).length }, rec };
+}
+
+it('k11 real road', async () => {
+  await loadGenerationLawPayloads();
+  const db = new PGlite(); await db.exec('create schema if not exists public;');
+  const fnDef = netCurrentFn('_gallery_sanitize_public_json'); await db.exec(fnDef.sql);
+  const towns = JSON.parse(process.env.TOWNS);
+  for (const [seed, cfg] of towns) {
+    const born = generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+    const served = (await db.query('select public._gallery_sanitize_public_json($1::jsonb) as out', [JSON.stringify(born)])).rows[0].out;
+    // galleryImportMap.js :: importGalleryMapWithCampaignImpl's entry, line for line
+    const entry = { name: born.name, tier: born.tier,
+      settlement: scrubImportedEditState(scrubGalleryImportLivingContent(scrubImportedTreasury(normalizeSettlement({ ...served, neighbourNetwork: [], neighborRelationship: null, interSettlementRelationships: [] })))),
+      config: scrubImportedConfig(served.config) || null, seed: served._seed || served.config?._seed || null, aiData: {}, campaignState: { phase: 'canon', eventLog: [] }, versionHistory: [] };
+    const library = { name: born.name, tier: born.tier, settlement: structuredClone(born), config: born._config ? structuredClone(born._config) : null, seed };
+    const L = await tick(library); const M = await tick(entry);
+    const keys = [...new Set([...Object.keys(L.rec || {}), ...Object.keys(M.rec || {})])];
+    const moved = keys.filter((k) => JSON.stringify(L.rec?.[k]) !== JSON.stringify(M.rec?.[k]));
+    appendFileSync(process.env.OUT, `${JSON.stringify({ seed, sanitizer: fnDef.from, served: { _config: '_config' in served, _seed: '_seed' in served, config: !!served.config, configKeys: Object.keys(served.config || {}).length, generatorVersion: served.generatorVersion ?? null },
+      imported: { _config: '_config' in entry.settlement, _seed: '_seed' in entry.settlement, columnKeys: Object.keys(entry.config || {}).length, seed: entry.seed },
+      libraryTick: L.res, mapTick: M.res, dbgL: L.dbg, dbgM: M.dbg, movedTopLevel: moved,
+      stress: { library: L.rec?.stress?.forced ?? (Array.isArray(L.rec?.stress) ? L.rec.stress.map((s) => s.forced) : null), map: M.rec?.stress?.forced ?? (Array.isArray(M.rec?.stress) ? M.rec.stress.map((s) => s.forced) : null) },
+      after_config: { library: Object.keys(L.rec?._config || {}).length, map: Object.keys(M.rec?._config || {}).length } })}\n`);
+  }
+}, 1800000);

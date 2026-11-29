@@ -1,0 +1,245 @@
+/** @vitest-environment jsdom */
+// READER 124c, check (a): a town renamed by THE PRODUCT's OWN STORE ACTION (`useStore.getState().renameSettlement`, the real
+// store of src/store/index.js, every slice, supabase unconfigured so the saves and campaigns take their local writers), then
+// every surface rendered FROM THE STORE's STATE: the owner's page (OutputContainer with its saveId, every tab and disclosure),
+// the shared page (the stamp re-composed as lib/saves.js does, toPublicSafe -> projectShareVeil, the allowlisted chronicle),
+// the campaign's surfaces, the PDF (SettlementPDF's tree, props as generateSettlementPDF builds them), the Foundry module's
+// files. Then a rename back, and the whole store diffed against before. MODE=lived (the world file) or MODE=born (a plan).
+import { it, vi, expect } from 'vitest';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
+import { appendFileSync, readFileSync } from 'node:fs';
+
+vi.mock('../src/lib/auth.js', () => ({ auth: new Proxy({}, { get: () => vi.fn(() => Promise.resolve({ data: { session: null } })) }), RECOVERY_RATE_LIMITED: 'x' }));
+vi.mock('../src/lib/sessionClient.js', () => ({ startValidation: vi.fn(() => () => {}), claimSession: vi.fn(() => Promise.resolve(null)) }));
+vi.mock('../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: new Proxy({}, { get: () => vi.fn() }), EVENTS: new Proxy({}, { get: (_t, k) => String(k) }), EVENT_CLASS: {}, markAnonGenerated: vi.fn(), hasPriorAnonGeneration: vi.fn(() => false) }));
+vi.mock('../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }));
+
+import { useStore } from '../src/store/index.js';
+import OutputContainer from '../src/components/OutputContainer.jsx';
+import { generateSettlementPipeline } from '../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../src/domain/density/densityCreateBoundary.js';
+import { withPublicProse } from '../src/domain/display/publicProse.js';
+import { composePublicProse } from '../src/components/new/publicProseCompose.js';
+import { toPublicSafe } from '../src/domain/display/publicSafe.js';
+import { projectShareVeil } from '../src/domain/display/galleryVeil.js';
+import { normalizeSettlement } from '../src/domain/normalizeSettlement.js';
+import { buildViewModel } from '../src/pdf/lib/viewModel.js';
+import { SettlementPDF } from '../src/pdf/SettlementPDF.jsx';
+import { buildPrintProse } from '../src/domain/display/stateProse/printProse.js';
+import { governanceStressTypesOf } from '../src/domain/display/governanceAccount.js';
+import { resolvePrimaryStress } from '../src/generators/stressPriority.js';
+import { buildFoundryModuleFiles } from '../src/foundry/moduleBuilder.js';
+import { resolveExportSeam } from '../src/components/settlementDetail/resolveExportSeam.js';
+import { linesOf, walkDossier } from '../tests/components/pageCensusWalk.shared.mjs';
+import WizardNewsPanel from '../src/components/map/WizardNewsPanel.jsx';
+import ChronicleScrollback from '../src/components/map/ChronicleScrollback.jsx';
+import AdvanceReport from '../src/components/map/AdvanceReport.jsx';
+import ChroniclersLetterPanel from '../src/components/map/ChroniclersLetterPanel.jsx';
+import WorldPulsePanel from '../src/components/map/WorldPulsePanel.jsx';
+import TimelapsePanel from '../src/components/map/TimelapsePanel.jsx';
+import RealmDashboard from '../src/components/map/RealmDashboard.jsx';
+import RealmStrip from '../src/components/settlements/RealmStrip.jsx';
+import RumorsTab from '../src/components/new/tabs/RumorsTab.jsx';
+import { gazetteerRows, remembranceRows } from '../src/components/map/heraldRegister.js';
+import { bare, bareLeaves, clone, diffPaths, namesOf, wordRe } from './lib.mjs';
+
+const viewport = { matches: false, listeners: new Set() };
+window.matchMedia = Object.assign(vi.fn((q) => ({ media: q, get matches() { return viewport.matches; }, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {} })), { SF_CONTROLLED: true });
+if (!window.ResizeObserver) window.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
+if (!window.IntersectionObserver) window.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } };
+window.scrollTo = () => {}; window.HTMLElement.prototype.scrollIntoView = () => {};
+
+const NEW = process.env.NEWNAME || 'Morrowfen';
+const settle = async (ms = 60) => { for (let i = 0; i < 6; i += 1) await new Promise((r) => setTimeout(r, 0)); await new Promise((r) => setTimeout(r, ms)); for (let i = 0; i < 6; i += 1) await new Promise((r) => setTimeout(r, 0)); };
+const STATE_KEYS = ['savedSettlements', 'campaigns', 'settlement', 'aiSettlement', 'aiDailyLife', 'eventLog', 'activeSaveId', 'phase'];
+const snap = () => { const s = useStore.getState(); return clone(Object.fromEntries(STATE_KEYS.map((k) => [k, s[k] ?? null]))); };
+const fn = () => () => undefined;
+
+function collectText(node, out = []) {
+  if (node == null || typeof node === 'boolean') return out;
+  if (typeof node === 'string' || typeof node === 'number') { out.push(String(node)); return out; }
+  if (Array.isArray(node)) { for (const c of node) collectText(c, out); return out; }
+  if (typeof node === 'object') {
+    if (typeof node.type === 'function') { const r = node.type.prototype?.render ? new node.type(node.props).render() : node.type(node.props); return collectText(r, out); }
+    if (node.type && typeof node.type === 'object' && typeof node.type.type === 'function') return collectText(node.type.type(node.props), out); // memo
+    return collectText(node.props?.children, out);
+  }
+  return out;
+}
+const CH_KEYS = ['id', 'appliedAt', 'timestamp', 'narrativeSummary', 'cause', 'partyCaused']; const CH_EVENT = ['id', 'type', 'cause', 'partyCaused'];
+const scalar = (v) => (['string', 'number', 'boolean'].includes(typeof v) ? v : undefined);
+const publicChronicleOf = (entries) => (Array.isArray(entries) ? entries : []).map((raw) => {
+  if (!raw || typeof raw !== 'object') return null; const o = {}; for (const k of CH_KEYS) { const v = scalar(raw[k]); if (v !== undefined) o[k] = v; }
+  if (raw.event && typeof raw.event === 'object') { const e = {}; for (const k of CH_EVENT) { const v = scalar(raw.event[k]); if (v !== undefined) e[k] = v; } if (Object.keys(e).length) o.event = e; }
+  return Object.keys(o).length ? o : null;
+}).filter(Boolean).slice(-50);
+
+async function ownerPage(rec, saveId) {
+  const r = render(<OutputContainer settlement={rec} saveId={saveId} />);
+  const views = await walkDossier(r.container, { fireEvent, waitFor, expect });
+  views['(whole container)'] = linesOf(r.container);
+  cleanup(); return views;
+}
+async function sharePage(rec, row) {
+  const stamped = withPublicProse(rec, composePublicProse(rec));
+  const pub = projectShareVeil(toPublicSafe(stamped, { full: false, memberOverrides: null }), null);
+  const r = render(<OutputContainer settlement={pub} readOnly playerView publicChronicle={publicChronicleOf(row?.campaignState?.eventLog)} />);
+  const views = await walkDossier(r.container, { fireEvent, waitFor, expect });
+  views['(whole container)'] = linesOf(r.container);
+  cleanup(); return views;
+}
+async function surface(el) { try { const r = render(el); await settle(0); const l = linesOf(r.container); cleanup(); return l; } catch (e) { cleanup(); return [`[ERROR ${String(e?.message || e).slice(0, 160)}]`]; } }
+async function campaignSurfaces(campaign, saves, row) {
+  const nameById = new Map(saves.map((s) => [String(s.id), s.name || s.settlement?.name]));
+  const nameFor = (id) => nameById.get(String(id)) || String(id);
+  const out = {};
+  out.WizardNewsPanel = await surface(<WizardNewsPanel campaign={campaign} />);
+  out.ChronicleScrollback = await surface(<ChronicleScrollback campaign={campaign} nameFor={nameFor} />);
+  out.AdvanceReport = await surface(<AdvanceReport campaign={campaign} nameFor={nameFor} />);
+  out.ChroniclersLetterPanel = await surface(<ChroniclersLetterPanel campaign={campaign} />);
+  out.WorldPulsePanel = await surface(<WorldPulsePanel campaign={campaign} />);
+  out.TimelapsePanel = await surface(<TimelapsePanel campaign={campaign} nameFor={nameFor} />);
+  out.RealmDashboard = await surface(<RealmDashboard campaign={campaign} canManageCampaigns tier="premium" nameById={nameById} hasCampaigns onUpgrade={fn()} onSignIn={fn()} onCreateCampaign={fn()} onSelectCampaign={fn()} />);
+  out.RealmStrip = await surface(<RealmStrip campaign={campaign} settlements={saves} />);
+  out.RumorsTab = await surface(<RumorsTab settlement={row.settlement} saveId={row.id} />);
+  try { out.HeraldGazetteer = JSON.stringify(gazetteerRows({ campaign, saves, seesSecrets: true })).split('","'); } catch (e) { out.HeraldGazetteer = [`[ERROR ${e}]`]; }
+  try { out.HeraldRemembrance = JSON.stringify(remembranceRows({ campaign, saves, seesSecrets: true })).split('","'); } catch (e) { out.HeraldRemembrance = [`[ERROR ${e}]`]; }
+  return out;
+}
+function exports(row, state) {
+  const out = {};
+  const nz = normalizeSettlement(row.settlement);
+  const { campaign } = resolveExportSeam(state, row.id);
+  const eventLog = state.activeSaveId === row.id ? (state.eventLog || []) : (row.campaignState?.eventLog || []);
+  const phase = state.activeSaveId === row.id ? state.phase : (row.campaignState?.phase || 'draft');
+  try {
+    const el = SettlementPDF({ settlement: nz, aiSettlement: null, aiDailyLife: null, narrativeMode: false, systemState: null, eventLog, phase, campaign, faithUnlocked: true, variant: 'canon_dossier',
+      primaryStress: resolvePrimaryStress(governanceStressTypesOf(nz)), stateProse: buildPrintProse(nz, { worldState: campaign?.worldState || null, faithUnlocked: true }), now: '2026-01-01' });
+    out.PDF = collectText(el).join('\n').split(/\n+/);
+  } catch (e) { out.PDF = [`[ERROR ${String(e?.stack || e).slice(0, 300)}]`]; }
+  try {
+    const vm = buildViewModel({ settlement: nz, aiSettlement: null, aiDailyLife: null, narrativeMode: false, systemState: null, eventLog, phase, campaign });
+    const { files } = buildFoundryModuleFiles({ settlement: nz, vm, variant: 'canon_dossier', faithUnlocked: true });
+    out.Foundry = files.flatMap((f) => (typeof f.content === 'string' ? f.content : typeof f.data === 'string' ? f.data : JSON.stringify(f)).split(/\n|\\n/));
+  } catch (e) { out.Foundry = [`[ERROR ${String(e?.stack || e).slice(0, 300)}]`]; }
+  return out;
+}
+/** lines holding the old name bare, per surface */
+function oldLines(views, old, others) {
+  const res = {}; let total = 0;
+  for (const [k, ls] of Object.entries(views)) {
+    const hit = (ls || []).filter((l) => bare(l, old, others) > 0);
+    if (hit.length) { res[k] = { n: hit.length, ex: hit.slice(0, 3).map((l) => l.slice(0, 220)) }; total += hit.length; }
+  }
+  return { total, res };
+}
+const errorsOf = (views) => Object.entries(views).filter(([, ls]) => (ls || []).some((l) => String(l).startsWith('[ERROR'))).map(([k, ls]) => `${k}: ${ls.find((l) => String(l).startsWith('[ERROR'))}`);
+
+async function seed({ saves, campaigns, activeId, phase }) {
+  localStorage.clear();
+  await useStore.getState().loadCampaigns(); // the campaign runtime preloaded, as the route does
+  useStore.setState((s) => {
+    s.savedSettlements = clone(saves); s.campaigns = clone(campaigns); s.campaignsLoaded = true; s.campaignLoadError = null;
+    s.auth = { ...s.auth, tier: 'premium', user: { id: 'u-reader' }, loading: false };
+    s.activeSaveId = activeId; s.phase = phase;
+    const a = activeId ? saves.find((x) => x.id === activeId) : null;
+    s.settlement = a ? clone(a.settlement) : null; s.eventLog = a ? clone(a.campaignState?.eventLog || []) : [];
+    s.aiSettlement = a?.aiData?.aiSettlement ? clone(a.aiData.aiSettlement) : null; s.aiDailyLife = a?.aiData?.aiDailyLife ? clone(a.aiData.aiDailyLife) : null;
+  });
+  await settle(0);
+}
+
+it('a rename by the store action, every surface', async () => {
+  await loadGenerationLawPayloads();
+  const MODE = process.env.R_MODE || 'lived';
+  const OUT = process.env.OUT;
+  /** @type {Array<{ saves: any[], campaigns: any[], idx: number, activeId: string|null, phase: string, label: string }>} */
+  const cases = [];
+  if (MODE === 'lived') {
+    const w = JSON.parse(readFileSync(process.env.WORLD, 'utf8'));
+    const from = Number(process.env.FROM || 0); const to = Number(process.env.TO || w.saves.length);
+    for (let i = from; i < to; i += 1) cases.push({ saves: w.saves, campaigns: [w.campaign], idx: i, activeId: i % 2 === 0 ? w.saves[i].id : null, phase: 'canon', label: `lived:${w.saves[i].id}` });
+  } else {
+    const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+    const from = Number(process.env.FROM || 0); const to = Number(process.env.TO || plan.length); const step = Number(process.env.STEP || 1);
+    const only = process.env.ONLY ? new Set(process.env.ONLY.split(',')) : null;
+    for (let i = from; i < to; i += step) {
+      const row = plan[i]; if (only && !only.has(row.seed)) continue;
+      cases.push({ row, idx: 0, label: `born:${row.seed}` });
+    }
+  }
+  for (const c of cases) {
+    const t0 = Date.now(); let rec;
+    try {
+      if (MODE !== 'lived') {
+        // a library save of a born town, as SaveToLibraryButton writes it; every other one canon with a DM event applied first
+        const born = generateSettlementPipeline(birthConfig(c.row.config), null, { seed: c.row.seed, customContent: {} });
+        const canon = cases.indexOf(c) % 2 === 1;
+        const nx = born.npcs?.[0]?.name || 'someone';
+        const row = { id: `lib-${c.row.seed}`, name: born.name, settlement: born, tier: born.tier, seed: c.row.seed, config: born._config ? clone(born._config) : null,
+          campaignState: { phase: canon ? 'canon' : 'draft', eventLog: [], locks: {} },
+          aiData: { aiSettlement: { ...clone(born), aiSummary: `${born.name} keeps its own counsel; ${nx} keeps the ${born.name} ledger.` }, aiDailyLife: { dawn: `${born.name} wakes slowly.`, dusk: `In ${born.name}, ${nx} closes the gate.` } } };
+        c.saves = [row]; c.campaigns = []; c.activeId = row.id; c.phase = canon ? 'canon' : 'draft';
+        await seed(c);
+        if (canon) { // a DM's canon event through the store's own applyEvent (it names the town: CHANGE_RULING_POWER)
+          const fac = born.powerStructure?.factions?.[1]?.faction || born.powerStructure?.factions?.[0]?.faction || 'The Guild';
+          const res = useStore.getState().applyEvent({ id: `ev-${c.row.seed}`, type: 'CHANGE_RULING_POWER', targetId: fac, payload: { cause: 'coup' }, timestamp: '2026-01-02T00:00:00.000Z' });
+          await settle(0);
+          const sv = useStore.getState();
+          c.appliedEvent = { ok: res?.ok ?? null, log: (sv.eventLog || []).map((e) => e.narrativeSummary) };
+          c.saves = [{ ...row, settlement: clone(sv.settlement), campaignState: { ...row.campaignState, phase: 'canon', eventLog: clone(sv.eventLog || []) } }];
+        }
+      }
+      await seed(c);
+      const st0 = useStore.getState();
+      const row0 = st0.savedSettlements[c.idx]; const id = row0.id; const old = row0.settlement.name;
+      const members = st0.savedSettlements.map((s) => s.settlement);
+      const others = namesOf(members).filter((n) => n !== old);
+      const before = snap();
+      // THE ACT: the product's own store action
+      useStore.getState().renameSettlement(id, NEW);
+      await settle(120);
+      const after = snap(); const stA = useStore.getState();
+      const rowA = stA.savedSettlements[c.idx];
+      rec = { label: c.label, id, old, neu: NEW, active: c.activeId === id, phase: c.phase, appliedEvent: c.appliedEvent ?? null };
+      // THE STORED STATE: every leaf holding the old name bare, by home
+      const { settlement: recA, ...rowRest } = rowA;
+      rec.leaves = {
+        record: bareLeaves(recA, old, others, 'record'),
+        row: bareLeaves(rowRest, old, others, 'row'),
+        campaigns: bareLeaves(stA.campaigns, old, others, 'campaigns'),
+        active: c.activeId === id ? bareLeaves({ settlement: stA.settlement, aiSettlement: stA.aiSettlement, aiDailyLife: stA.aiDailyLife, eventLog: stA.eventLog }, old, others, 'active') : null,
+      };
+      // the local copies the save and the campaign writers left (their served shapes)
+      const local = {}; for (let k = 0; k < localStorage.length; k += 1) { const key = localStorage.key(k); const v = localStorage.getItem(key); if (v && wordRe(old).test(v)) local[key] = bareLeaves((() => { try { return JSON.parse(v); } catch { return v; } })(), old, others, key); }
+      rec.leaves.localStorage = local;
+      // other rows untouched; other towns' names as many times as before
+      rec.otherRowsMoved = before.savedSettlements.filter((s, j) => j !== c.idx && JSON.stringify(s) !== JSON.stringify(after.savedSettlements[j])).map((s) => s.id);
+      const otherTownNames = before.savedSettlements.filter((_, j) => j !== c.idx).map((s) => s.settlement.name);
+      const countIn = (v, n) => (JSON.stringify(v).match(wordRe(n, 'gu')) || []).length;
+      rec.otherNamesMoved = [...otherTownNames, ...others.filter((n) => wordRe(old).test(n))].filter((n) => countIn(before.campaigns, n) !== countIn(after.campaigns, n) || countIn(before.savedSettlements.filter((_, j) => j !== c.idx), n) !== countIn(after.savedSettlements.filter((_, j) => j !== c.idx), n)).map((n) => `${n}: ${countIn(before.campaigns, n)}->${countIn(after.campaigns, n)}`);
+      rec.newNameInCampaign = countIn(after.campaigns, NEW);
+      // THE PAGES
+      const views = {};
+      for (const [k, v] of Object.entries(await ownerPage(recA, id))) views[`owner:${k}`] = v;
+      for (const [k, v] of Object.entries(await sharePage(recA, rowA))) views[`share:${k}`] = v;
+      for (const [k, v] of Object.entries(exports(rowA, stA))) views[`export:${k}`] = v;
+      if (stA.campaigns.length) for (const [k, v] of Object.entries(await campaignSurfaces(stA.campaigns[0], stA.savedSettlements, rowA))) views[`campaign:${k}`] = v;
+      rec.surfaceLineCounts = Object.fromEntries(Object.entries(views).map(([k, v]) => [k, (v || []).length]));
+      rec.old_lines = oldLines(views, old, others);
+      rec.new_lines = Object.values(views).flat().filter((l) => wordRe(NEW).test(l)).length;
+      rec.errors = errorsOf(views);
+      // THE RENAME BACK, by the same action
+      useStore.getState().renameSettlement(id, old);
+      await settle(120);
+      const back = snap();
+      rec.backDiff = diffPaths(before, back);
+      rec.ms = Date.now() - t0;
+    } catch (e) {
+      try { cleanup(); } catch { /* */ }
+      rec = { ...(rec || {}), label: c.label, error: String(e?.stack || e).slice(0, 1500) };
+    }
+    appendFileSync(OUT, `${JSON.stringify(rec)}\n`);
+    console.log(`${new Date().toISOString()} ${c.label} old-lines ${rec.old_lines?.total ?? 'ERR'} ms ${rec.ms}`);
+  }
+}, 7200000);

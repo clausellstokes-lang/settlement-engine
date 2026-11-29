@@ -1,0 +1,58 @@
+// READER 124c on K12's patch (scratch tree = tip + WIP-K12-person-sentences.patch; the same file run on the tip unpatched):
+// (1) a sweep: every person of a sample of C and V towns renamed ALONE by the product's writer, the leaves left holding the
+//     full old name (bare: not inside another stored name) by home, and the stripped possessive; rename back byte for byte;
+// (2) DM-EDITED homes: a person's goal and secret, the pressure sentence and the overview phrasing edited by the ledger's own
+//     writer (applyUserEdit) to words naming the person, then the person renamed: the field, the ledger's value and its
+//     originalValue read back.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../src/domain/density/densityCreateBoundary.js';
+import { applyNpcRenameToSettlement } from '../src/domain/factionRename.js';
+import { applyUserEdit } from '../src/domain/userEdits.js';
+import { bareLeaves, clone, namesOf } from './lib.mjs';
+
+const NEW = 'Odalric Venn';
+it('k12', async () => {
+  await loadGenerationLawPayloads();
+  const OUT = process.env.OUT;
+  for (const P of ['C', 'V']) {
+    const plan = JSON.parse(readFileSync(`${process.env.PLANS}/plan-${P}.json`, 'utf8'));
+    for (let i = 0; i < plan.length; i += Number(process.env.STEP || 30)) {
+      const row = plan[i];
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const people = [...new Set((born.npcs || []).map((n) => n?.name).filter(Boolean))].slice(0, Number(process.env.CAP || 14));
+      const all = namesOf([born]);
+      const rows = [];
+      for (const p of people) {
+        const rec = clone(born);
+        const others = all.filter((n) => n !== p);
+        const beforeLeaves = bareLeaves(born, p, others);
+        const r = applyNpcRenameToSettlement(rec, p, NEW);
+        const left = bareLeaves(rec, p, others);
+        const m = /^(.*\S)\s*\(([^()]+)\)$/.exec(p); const stripped = m ? `${m[1]} ${m[2]}'s` : null;
+        const strippedLeft = stripped ? JSON.stringify(rec).split(stripped).length - 1 : 0;
+        const back = clone(rec); applyNpcRenameToSettlement(back, NEW, p);
+        const otherNamesMoved = all.filter((n) => n !== p && !n.includes(p)).filter((n) => JSON.stringify(born).split(n).length !== JSON.stringify(back).split(n).length).length;
+        rows.push({ p, changed: !!r?.changed, beforeN: Object.values(beforeLeaves).reduce((a, b) => a + b, 0), left, strippedLeft, back: JSON.stringify(back) === JSON.stringify(born), otherNamesMoved });
+      }
+      // (2) the DM-edited homes, on the first person whose name a stored sentence holds
+      let edited = null;
+      const target = people.find((p) => (born.relationships || []).some((x) => String(x.description || '').includes(p)));
+      if (target) {
+        const rec = clone(born);
+        const npc = rec.npcs.find((n) => n.name === target);
+        const mine = `The DM's own words: ${target} answers to no one.`;
+        applyUserEdit(npc, 'goal.short', mine, { editedAt: '2026-01-01' });
+        applyUserEdit(npc, 'secret.what', mine, { editedAt: '2026-01-01' });
+        applyUserEdit(rec, 'pressureSentence', mine, { editedAt: '2026-01-01' });
+        if (rec.prominentRelationship && typeof rec.prominentRelationship === 'object') applyUserEdit(rec, 'prominentRelationship.phrasing', mine, { editedAt: '2026-01-01' });
+        applyNpcRenameToSettlement(rec, target, NEW);
+        const n2 = rec.npcs.find((n) => n.name === NEW);
+        const read = (ent, path) => ({ field: path.split('.').reduce((o, k) => o?.[k], ent), value: ent?._userEdits?.[path]?.value, original: ent?._userEdits?.[path]?.originalValue });
+        edited = { target, goal: read(n2, 'goal.short'), secret: read(n2, 'secret.what'), pressure: read(rec, 'pressureSentence'), phrasing: rec.prominentRelationship ? read(rec, 'prominentRelationship.phrasing') : null };
+      }
+      appendFileSync(OUT, `${JSON.stringify({ P, seed: row.seed, rows, edited })}\n`);
+    }
+  }
+}, 7200000);

@@ -1,0 +1,68 @@
+/** @vitest-environment jsdom */
+// READER 124c, check (b): a town's rename BEFORE the campaigns are in memory, through the product's own store (the real
+// `loadCampaigns` delegate and `runCampaignLoad`, the campaign service's local cache as the source), in four orders:
+//   B1 rename, then the load (the rename itself starts it);   B2 the load started (as App does), a rename while it is in flight;
+//   B3 two renames before the load ends (A->B, B->C);         B4 A->B->A before the load ends (a rename back in flight).
+// Then: every leaf of the loaded campaign and of the persisted local cache holding an earlier name bare; the final name present.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+
+vi.mock('../src/lib/auth.js', () => ({ auth: new Proxy({}, { get: () => vi.fn(() => Promise.resolve({ data: { session: null } })) }), RECOVERY_RATE_LIMITED: 'x' }));
+vi.mock('../src/lib/sessionClient.js', () => ({ startValidation: vi.fn(() => () => {}), claimSession: vi.fn(() => Promise.resolve(null)) }));
+vi.mock('../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: new Proxy({}, { get: () => vi.fn() }), EVENTS: new Proxy({}, { get: (_t, k) => String(k) }), EVENT_CLASS: {}, markAnonGenerated: vi.fn(), hasPriorAnonGeneration: vi.fn(() => false) }));
+
+import { useStore } from '../src/store/index.js';
+import { bareLeaves, clone, namesOf, wordRe } from './lib.mjs';
+
+const settle = async (ms = 80) => { for (let i = 0; i < 8; i += 1) await new Promise((r) => setTimeout(r, 0)); await new Promise((r) => setTimeout(r, ms)); for (let i = 0; i < 8; i += 1) await new Promise((r) => setTimeout(r, 0)); };
+const OWNER = 'u-reader';
+
+async function fresh(world) {
+  localStorage.clear();
+  useStore.setState((s) => { s.auth = { ...s.auth, tier: 'premium', user: { id: OWNER }, loading: false }; });
+  await useStore.getState().loadCampaigns(); // the runtime preloaded (empty cache), as at boot
+  await settle(0);
+  localStorage.setItem(`sf_campaigns:${OWNER}`, JSON.stringify([world.campaign])); // the campaign as the device cached it
+  useStore.setState((s) => { s.campaigns = []; s.campaignsLoaded = false; s.savedSettlements = clone(world.saves); s.activeSaveId = null; s.settlement = null; s.phase = 'canon'; });
+}
+function read(names, others) {
+  const st = useStore.getState();
+  const cache = (() => { try { return JSON.parse(localStorage.getItem(`sf_campaigns:${OWNER}`) || '[]'); } catch { return null; } })();
+  return { loaded: st.campaignsLoaded, n: st.campaigns.length, inMemory: Object.fromEntries(names.map((n) => [n, bareLeaves(st.campaigns, n, others)])), cache: Object.fromEntries(names.map((n) => [n, bareLeaves(cache, n, others)])) };
+}
+const total = (o) => Object.values(o).reduce((a, m) => a + Object.values(m).reduce((x, y) => x + y, 0), 0);
+
+it('renames before the campaigns load', async () => {
+  const world = JSON.parse(readFileSync(process.env.WORLD, 'utf8'));
+  const idx = Number(process.env.IDX || 0);
+  const id = world.saves[idx].id; const A = world.saves[idx].settlement.name; const B = 'Morrowfen'; const C = 'Ölbrück';
+  const others = namesOf(world.saves.map((s) => s.settlement)).filter((n) => n !== A);
+  const out = { id, A, B, C };
+  // B1
+  await fresh(world);
+  useStore.getState().renameSettlement(id, B); await settle(200);
+  const r1 = read([A, B], others); out.B1 = { ...r1, newCount: (JSON.stringify(useStore.getState().campaigns).match(wordRe(B, 'gu')) || []).length, oldBare: total(r1.inMemory) - total({ x: r1.inMemory[B] }) };
+  // B2
+  await fresh(world);
+  const p = useStore.getState().loadCampaigns();
+  useStore.getState().renameSettlement(id, B);
+  await p; await settle(200);
+  const r2 = read([A, B], others); out.B2 = { ...r2, newCount: (JSON.stringify(useStore.getState().campaigns).match(wordRe(B, 'gu')) || []).length };
+  // B3
+  await fresh(world);
+  useStore.getState().renameSettlement(id, B);
+  useStore.getState().renameSettlement(id, C);
+  await settle(300);
+  const r3 = read([A, B, C], others); out.B3 = { ...r3, newCount: (JSON.stringify(useStore.getState().campaigns).match(wordRe(C, 'gu')) || []).length, recordName: useStore.getState().savedSettlements[idx].settlement.name };
+  // B4
+  await fresh(world);
+  const before = JSON.stringify(world.campaign);
+  useStore.getState().renameSettlement(id, B);
+  useStore.getState().renameSettlement(id, A);
+  await settle(300);
+  const r4 = read([A, B], others);
+  const after = useStore.getState().campaigns[0];
+  const strip = (c) => JSON.stringify({ w: c?.wizardNews, s: c?.worldState, g: c?.regionalGraph, ch: c?.chronicles ?? null });
+  out.B4 = { ...r4, storesByteForByte: strip(after) === strip(JSON.parse(before)), updatedAtMoved: after?.updatedAt !== JSON.parse(before).updatedAt };
+  appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+}, 1800000);

@@ -1,0 +1,20 @@
+// READER 124c: every birth of plan-C and plan-V, hashed (sha1 of the born record's JSON), with what the K5/K10 checks need
+// (the name's initial; the people whose born name holds a role in brackets). Run on the tip and on d41511438.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { generateSettlementPipeline } from '../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../src/domain/density/densityCreateBoundary.js';
+
+it('births', async () => {
+  await loadGenerationLawPayloads();
+  for (const P of ['C', 'V']) {
+    const plan = JSON.parse(readFileSync(`${process.env.PLANS}/plan-${P}.json`, 'utf8'));
+    for (const row of plan) {
+      const s = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const j = JSON.stringify(s);
+      const bracketed = (s.npcs || []).filter((n) => /\(.+\)/.test(String(n?.name || ''))).map((n) => n.name);
+      appendFileSync(process.env.OUT, `${JSON.stringify({ P, seed: row.seed, name: s.name, ascii: /^[A-Z]/.test(s.name), lu: /^\p{Lu}/u.test(s.name), sha: createHash('sha1').update(j).digest('hex'), id: s.id ?? null, bracketed })}\n`);
+    }
+  }
+}, 7200000);
