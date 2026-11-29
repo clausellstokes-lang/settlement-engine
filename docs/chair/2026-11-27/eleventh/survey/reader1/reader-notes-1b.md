@@ -1208,3 +1208,26 @@ Scratch: `scripts/an-orgtell.mjs` (function level, all 1,800), `tools/hYcore.jsx
   three months or more); S4 in 6 towns (30 less 24); C3 in 17 (18 less 1).
 - THE C RENDER WAS INTERRUPTED TWICE; its 900 rows are 773 from the interrupted run's whole lines and 127 rendered after
   (`scripts/salvage.mjs`, `scripts/merge-parts.mjs`): every row parsed, 0 truncated, 0 errors.
+
+## FINAL's DELTA ON RENDERED PAGES, V (07b024fd8 against 3e182ebc9; all 900 births, every surface; `scripts/an-diff.mjs out/r-FA-V out/r-FE-V V final FB`; the tip's render finished 02:31 UTC, 0 errors)
+- RECORDS MOVED 0 of 900. THE STAMP MOVES IN 2 TOWNS (dp-town-100, dp-metropolis-96: Y2's Safe#4); in the other 898 a page stamped on
+  the base is the tip's own.
+- LINES THAT DIFFER, BY SURFACE AND BY UNIT (lines / towns):
+  | surface | F1 | F2 | Y2 C3 | Y2 Safe#4 | Y1 (owner (i) and (ii)) | the reader's Very Safe line | S-E-2 | else |
+  |---|---|---|---|---|---|---|---|---|
+  | the owner's tabs | 283 / 283 | 28 / 28 | 3 / 3 | 2 / 2 | 20 / 20 | | | 0 |
+  | a fresh shared page | 283 / 283 | 28 / 28 | 3 / 3 | 2 / 2 | | 75 / 75 (70 Y1-b and Y1-c; 5 Y1-d, the wave towns reading (i)) | 16 / 16 | 0 |
+  | the PDF's chapters | 0 | 28 / 28 | 3 / 3 | 2 / 2 | 0 | | 0 | the cover's date (884: the clock) |
+  | a page stamped on the base, read on the tip (the 2 towns) | | | | 0 (the base's stamp prints) | | | 1 / 1 | 0 |
+  | Foundry, Tonight, a reader's Tonight, Session Mode | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+- **LINES NO UNIT EXPLAINS: 0.** With C: F1 408 | 283, F2 24 | 28, C3 1 | 3, Safe#4 0 | 2, Y1 owner 0 | 20, the reader's line 0 | 75,
+  S-E-2 0 | 16: FINAL's figures, every one, on rendered pages.
+- THE 75 VERY SAFE TOWNS ON THE TIP (`scripts/an-vsafe-render.mjs`). The owner's Defense tab: the stored sentence 55, (ii) 15, (i) 5. A
+  fresh shared page: "The {force} keeps order in the streets." 60, "...keeps order here." 7, "Order holds in the streets." 2, "Order
+  holds here." 1 (the eight small places: Y1-c), and (i) "...but crime is rising all the same." 5 (dp-city-8, -104, -143,
+  dp-metropolis-8, -89: Y1-d).
+- THE POOL LINE BESIDE THE OWNER's SENTENCE ON THE SAME TAB, RENDERED: (i) beside DS-DEF-3 Very Safe #3 "...and there is little to
+  write down." in dp-city-8, dp-city-104, dp-city-143, dp-metropolis-8; (i) beside #2 "...at any hour without trouble..." in
+  dp-metropolis-89: FIVE OF FIVE. (ii) beside #4 "...no gang has formed..." in dp-city-147 and dp-metropolis-120; (ii) beside #1
+  "Nothing much happens to people..." in 8 towns, #2 in 2, #3 in 3. The stored sentence beside #4 in 13 towns (five of them hold
+  an organised criminal POWER and no house: dp-city-3, -82, -90, -126, dp-metropolis-31).
