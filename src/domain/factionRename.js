@@ -103,6 +103,8 @@ import { categoryArchetypeOf, factionArchetype } from './factionArchetypes.js';
 import { faceRowsOfName } from './people/stressPowerFaces.js';
 import { officeKeysOfForm } from './facts/officeForms.js';
 import { formVerdicts } from './seat/formVerdicts.js';
+import { formSlotOf } from './seat/seatTable.js';
+import { rewriteTransferForm } from './seat/holderOfSeat.js';
 import { SOVEREIGN_WORDS } from './facts/sovereign.js';
 import { rekeyUserEdit, walkUserEdits } from './userEdits.js';
 import { BACKS_PATH, CAST_EDIT_PATH, rekeyBacksLine, rekeyCastLine } from './userEditLines.js';
@@ -937,6 +939,19 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
   // matches is renamed, not just the addressed index: a duplicate-named record
   // is a data defect, and leaving one behind would silently split the join.
   const governing = opts.storeKind ? governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (settlement)) : null;
+  // THE TRANSFER's WORDINGS (POINT 124b; the chair's ruling of 22:39 UTC on 2026-11-29): the DM's rename re-writes the seat's form
+  // inside the transfer's own sentences ({form} slot only), old and new each by the slot's one formatter (seatTable.js ::
+  // formSlotOf): the old name as it was written (a table form, or an owner's name once renamed), the new as an owner's name
+  const renamedRow = (listOf(power?.factions) || []).find((r) => isRecord(r) && factionLabel(r) === oldName);
+  const formMove = opts.storeKind ? [formSlotOf(oldName, isRecord(renamedRow) && 'kind' in renamedRow), formSlotOf(newName, true)] : null;
+  /** @param {Record<string, unknown>} holder @param {string} key @returns {boolean} */
+  const moveForm = (holder, key) => {
+    if (!formMove) return false;
+    const next = rewriteTransferForm(holder[key], formMove[0], formMove[1]);
+    if (next === holder[key]) return false;
+    holder[key] = next;
+    return true;
+  };
   for (const record of listOf(power?.factions) || []) {
     if (!isRecord(record)) continue;
     // K3: the kind as the old name reads it, taken before the blurb below moves (the archetype's name fallback reads it)
@@ -975,6 +990,7 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
   if (power) {
     mark('powerStructure.governingName', rewriteKey(power, 'governingName', oldName, newName));
     mark('powerStructure.government', rewriteKey(power, 'government', oldName, newName));
+    mark('powerStructure.recentConflict', moveForm(power, 'recentConflict'));
     mark('powerStructure.recentConflict', rewriteProse(power, 'recentConflict', oldName, newName));
   }
 
@@ -992,6 +1008,7 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
       }
       mark(`${PAIRWISE}.pair[]`, pairMoved);
     }
+    mark(`${PAIRWISE}.narrative`, moveForm(relationship, 'narrative'));
     mark(`${PAIRWISE}.narrative`, rewriteProse(relationship, 'narrative', oldName, newName));
     mark(`${PAIRWISE}.dmNote`, rewriteProse(relationship, 'dmNote', oldName, newName));
   }

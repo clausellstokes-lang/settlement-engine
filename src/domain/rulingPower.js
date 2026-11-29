@@ -43,8 +43,8 @@ import { boughtHallOldNameOfCriminalRow } from '../data/boughtHallNames.js';
 // @enforced-by tests/build/vendorPdfLazy.test.js (first-paint byte budget).
 import { rollsRegisterVii } from './density/densityLaw.js';
 import { resolveSibling } from './facts/drawDeclared.js';
-import { alternateFormOf, contestKindOf, pairLicense, preferredFormOf } from './seat/seatTable.js';
-import { storedFormOf } from './facts/powerKind.js'; // R5: the seat's stored form (the leaf seatTable.js already imports)
+import { alternateFormOf, contestKindOf, formSlotOf, pairLicense, preferredFormOf } from './seat/seatTable.js';
+import { powerKindOf, storedFormOf } from './facts/powerKind.js'; // R5: the seat's stored form (the leaf seatTable.js already imports)
 // THE SEAT LAW'S ONE READER (SEAT-1 train 1, U1): an import-free leaf, so it carries nothing behind it into first paint.
 // ⛔ NEVER `seat/seatCircumstances.js` or `seat/holderOfSeat.js` from here: both are pinned LAZY
 // (`vite.config.js :: FIRSTPAINT2_LAZY_DOMAIN`) and both import this module; a licence's circumstance is HANDED IN.
@@ -649,7 +649,12 @@ export function transferRulingPower(settlement, newPowerName, opts = {}) {
   // defeated house to carry "grudges, and the possibility of revanche" — this is where
   // those live.
   const winnerName = nameOf(winner);
-  const symbioticNarrative = `${winnerName} is the power behind the ${toGovernment.toLowerCase()}. The seat answers to them now.`;
+  // POINT 124b (22:39 UTC): the {form} slot by its one formatter; the re-formed seat's form is always a table form, and a kept seat
+  // the DM renamed is an owner's name (its stored kind says so)
+  const fromOwned = powerKindOf(governing) !== null;
+  const fromSlot = formSlotOf(fromGovernment, fromOwned);
+  const toSlot = kept ? fromSlot : formSlotOf(toGovernment);
+  const symbioticNarrative = `${winnerName} is the power behind the ${toSlot}. The seat answers to them now.`;
   let pairedWithWinner = false;
   const renamedRelationships = (ps.factionRelationships || []).map(rel => {
     if (!Array.isArray(rel?.pair)) return rel;
@@ -669,7 +674,7 @@ export function transferRulingPower(settlement, newPowerName, opts = {}) {
     const other = law && rel.pair.includes(fromGovernment) && rel.pair.find(n => n !== fromGovernment);
     const said = String(rel.narrative);
     if (other && other !== winnerName && said.startsWith(`${other} is the power behind the `) && said.endsWith('. The seat answers to them now.')) {
-      return { ...next, type: 'competitive', narrative: `${other} held the ${fromGovernment.toLowerCase()} until ${winnerName} took it.` };
+      return { ...next, type: 'competitive', narrative: `${other} held the ${fromSlot} until ${winnerName} took it.` };
     }
     return next;
   });
@@ -761,12 +766,12 @@ export function transferRulingPower(settlement, newPowerName, opts = {}) {
         // taker and the form and never says "reshaped". Each wording is a row of `holderOfSeat.js :: TRANSFER_WORDINGS`.
         recentConflict: kept
           ? (cause === 'coup'
-            ? `${winnerName} seized the ${fromGovernment.toLowerCase()} and left the government as it stood.`
-            : `Power passed to ${winnerName} by ${cause}; the ${fromGovernment.toLowerCase()} stands as it was.`)
+            ? `${winnerName} seized the ${fromSlot} and left the government as it stood.`
+            : `Power passed to ${winnerName} by ${cause}; the ${fromSlot} stands as it was.`)
           : cause === 'coup'
-          ? `${nameOf(winner)} overthrew the ${fromGovernment.toLowerCase()} and reshaped the government as a ${toGovernment.toLowerCase()}.`
-          : `Power passed to ${nameOf(winner)} by ${cause}; the government now sits as a ${toGovernment.toLowerCase()}${
-            demoted ? `, and the ${fromGovernment.toLowerCase()} keep their place among the powers` : ''}.`,
+          ? `${nameOf(winner)} overthrew the ${fromSlot} and reshaped the government as a ${toSlot}.`
+          : `Power passed to ${nameOf(winner)} by ${cause}; the government now sits as a ${toSlot}${
+            demoted ? `, and the ${fromSlot} keep their place among the powers` : ''}.`,
       },
     },
     transfer,
