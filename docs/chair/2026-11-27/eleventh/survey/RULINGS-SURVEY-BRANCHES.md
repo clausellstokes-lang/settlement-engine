@@ -468,3 +468,22 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   stored set plus one twin that excludes `institution: temple`. THE TWIN's WORDS (FINAL's, taken by the chair, FOR THE OWNER's
   VETO): "With the faith in dispute, nobody here is sure any more whose word settles a burial, an oath or a marriage. Someone is
   about to exploit that." Red first: C dp-hamlet-58's Crisis tab. Measure: 8 notes on 4 pages to 0.
+
+## 00:34 UTC on 2026-11-29: FINAL's CENSUS ON ALL 1,800 (2ae9a4c53, CONFIRMED by it) AND S-D-Y2-c RULED ON ITS MEASURE
+- THE CENSUS: records moved C 0, V 0; S-E-2: 16 V reader descriptions moved (the 16 named metropolises), C 0; S-E-4: 1 open thread
+  closed in C, 1 in V; S-E-5: copies with no catalogue id matched by name C 214, V 265, all of them; Y1-d: the five V wave towns'
+  reader lines print (i); `castRoles`: the entry's ledger travels and is honoured, and a reader's page re-answers nothing a DM
+  edited there. S-E-4-c built (b4d31fc43: a source walker, red on a planted owner mount).
+- **Y2-c's MEASURE: A CLASS, NOT #4 ALONE.** Every lens the reader's stamp draws reads a record that still holds the hideable houses
+  (DS-ECO-6 the full record; DS-DEF-4 `veiledRecord`, which strips powers and capture state, not houses). Stamps of C / V that
+  print a line reading a hideable criminal house: ECO-6 v5 (`organised crime`) 240 / 112 (337 beside a hideable criminal house);
+  ECO-6 v4 (`crime: ≥ organized`) 91 / 47 (132); DEF-4 semi v3 (`rival rings`) 37 / 28 (65); DEF-4 semi v7 21 / 13; ECO-6 v0
+  (`no organised crime`) 79 / 192 (20 beside a hideable house, all below semi-organised: true even shown); DEF-3 Very Safe #4
+  (an undeclared absence) 0 / 15 (8 beside organised crime). **ABOUT 540 STAMPS PRINT A PRESENCE THE DEFAULT VEIL HIDES (a tell);
+  #4 LIES ON 8.**
+- **RULED: (1) FINAL builds #4's `no organised crime` now** (answered as the lens answers today), red first on V dp-city-147 and
+  dp-metropolis-120: it cures the 8 lies. **(2) THE RULE OF THE DOOR FOR A READER's STAMP IS RULED IN PRINCIPLE AND IS THE SHARE VEIL
+  LANE's FIRST UNIT:** a need that reads a hideable house is answered on the FLOOR; an exclusion that reads one is REFUSED; its own
+  measure of what every stamp moves, a ruling reader before it binds. FINAL's table is filed for it
+  (`survey/final/Y2-c-STAMP-CLASS.md`). The survey does not build half a door rule. THE READER IS ASKED, by render on the line and
+  on master: does a fresh shared page print such a line while the house's card is hidden, and does the line go when the house does.

@@ -262,3 +262,20 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   at this hour, with READER 124's like refusal: either he allows commits inside those two sessions, or he tells the chair to carry
   their patches. VOICES-ENGINE (00:05; tip 5c4f10db1): V-7 WHOLE (33 seed loops, the three registers by their doors), V-5's 13 and
   14 each red on the reader's mutant, V-8 (7) built red first on dp-city-32; next (8), (5), (6), (3), V-6-b, the measures.
+
+## W5 (00:34 UTC on 2026-11-29): THE 00:22 CHECK-IN AND WHAT FOLLOWED: POINT 124 ONE WORD FROM LANDING; THE OWNER ASKED FOR THE CHAIR's VIEW
+- **POINT 124:** the join's landing tip is 6c270dcfb (K1b-8, test only, read by the chair; `src` = 37cb31dfb's). THE SHARDS ON
+  37cb31dfb (LAND124, 23:33 to 00:19 UTC): 3,834 files, 44,034 tests, 60 failed: 58 ON THE LIST; the 2 of
+  `tests/domain/faithObservationFloorWf0.test.js`, which K1b-4 names for the list at this landing (result files copied to
+  `shards/LAND124/`; `shards/results/sort.py LAND124 4`). READER 124's word (00:04): "the join stands"; its LAST WORD on 6c270dcfb
+  is asked (00:27) and is the one thing the landing waits for. Its commit passed on the plain try (732c9e077, local; it pushes).
+  THE LANDING WAS ANNOUNCED TO THE OWNER at 00:28. Next check-in 01:23 UTC (trig_014e4jr1qoFhWEriW7it9hG1).
+- **THE OWNER ASKED "What's the progress and what's your thoughts on all of this?"; THE CHAIR's ANSWER, IN SHORT:** the readers are the
+  program's best part; the leak outranks everything unreleased and should ship first; THE RELEASE IS NOT CONVERGING (each read
+  adds units faster than they land; several are the share veil's ground) and he will need A CUT LINE, which the chair offered to
+  draft; the chair ruled twice from a reading and was corrected by execution; the chair's context is past half: a fresh chair at
+  point 124's landing.
+- LEDGER-LEAK: its commits refused twice; the question is with the owner (allow in that session, or the chair carries the patches).
+- SURVEY: FINAL's census in (records 0 | 0); S-E-4-c built; Y2-c ruled (FINAL builds #4's exclusion; THE STAMP's DOOR RULE IS THE
+  SHARE VEIL LANE's FIRST UNIT: about 540 stamps print a presence the default veil hides). RENAME-BUILD: K3-3 built (11a2a0f61);
+  the classifier run's C half done; K8's measure owed.

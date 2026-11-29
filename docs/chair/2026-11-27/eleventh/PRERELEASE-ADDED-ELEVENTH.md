@@ -156,3 +156,9 @@
   house: named in 40 of 40 (V dp-thorp-24 "Local fence", V dp-thorp-25 "Outlaw shelter"). OWED with the share veil.
 - (the twelfth chair, 2026-11-28; tooling, W-7) `.husky/pre-push` sends a push with NO ref (nothing to push) down the whole check; two
   seats lost 20 to 50 minutes of machine to it. OWED: an empty push exits at once (one line); a unit of the release's close.
+- (00:38 UTC on 2026-11-29, the twelfth chair; SURVEY-FINAL's measure for S-D-Y2-c on its tip, CONFIRMED by it; FOR THE SHARE LANE,
+  ITS FIRST UNIT, AND THE OWNER) THE READER's STAMP DRAWS ITS LENSES ON A RECORD THAT STILL HOLDS THE HIDEABLE HOUSES: about 540
+  stamps of C and V PRINT a line that needs organised crime where the default veil hides the criminal house (DS-ECO-6 v5 337, v4
+  132; DS-DEF-4 semi v3 65). OWED: THE RULE OF THE DOOR FOR A READER's STAMP (a need that reads a hideable house is answered on
+  the floor; an exclusion that reads one is refused), measured on every stamp, with a ruling reader. Whether production prints
+  it: the survey's reader is asked to render it on master.
