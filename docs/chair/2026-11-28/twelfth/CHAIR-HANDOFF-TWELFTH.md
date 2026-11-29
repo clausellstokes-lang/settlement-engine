@@ -256,3 +256,9 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   on read only and stored snapshots go out raw, and house copies keep a HIDDEN description itself: four rulings (the leak's ruling
   file); its commit was refused by its permission check (one more try with the owner's word). S-E-3-a ruled (a print-only twin for
   the stress hook; one more sentence for the veto list).
+- 00:10 UTC on 2026-11-29: **LEDGER-LEAK's COMMIT WAS REFUSED A SECOND TIME BY ITS OWN PERMISSION CHECK ("Undermining Oversight", 00:07 UTC). IT STANDS.** The
+  seat builds in its worktree and reports by message; NOTHING OF THE CURE IS ON A BRANCH (a reclaimed container would lose it). THE
+  CHAIR DOES NOT COMMIT ANOTHER SEAT's REFUSED WORK FROM ITS OWN SESSION without the owner's own word on exactly that: asked of him
+  at this hour, with READER 124's like refusal: either he allows commits inside those two sessions, or he tells the chair to carry
+  their patches. VOICES-ENGINE (00:05; tip 5c4f10db1): V-7 WHOLE (33 seed loops, the three registers by their doors), V-5's 13 and
+  14 each red on the reader's mutant, V-8 (7) built red first on dp-city-32; next (8), (5), (6), (3), V-6-b, the measures.
