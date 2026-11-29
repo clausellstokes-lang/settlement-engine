@@ -668,3 +668,12 @@ governed step. LESSON: a plain check that stops at an input drift can hide a new
 ## THE JOIN's tests/lint SWEEP — 19:13 UTC on 2026-11-29 (twelfth chair)
 TABLE (pushed through 1af285374): 236 files each alone, 9 red, each re-run on the line 45e4e1f93. THE LINE's (red there too): proseComposed, proseCorpusBytes, siteCoherenceRatchet. THE JOIN's, cured, each in its own commit, ACCEPTED: domainAnyCastBaseline (4e42aa486, `any` to `unknown`); negativeAssertionAnchor (f01e30edc); mutationCoverageManifest (714093b7b, two rationale entries); ledgerCitationIntegrity (the environment: the ledger branch fetched); writerReach (1af285374, one stale member folded out by `--write`, no growth).
 **wiringCensusDeclared: RULED (a).** `STRESS_TYPE_PRINT_SIBLINGS` (src/data/stressTypes.js:260) goes in DECLARATION_CHANNELS, kind siblings, by W2-FIX-DATA-6: its rows print on the Crisis tab and no other channel holds them. (b), NOT_TABLE_CHANNELS, refused: the twin would be held by no channel. The wiring census is re-taken by its door in the same commit, with before and after counts; only the new set's rows may move.
+
+## "JOIN TIP? f8cec9bd8" — 20:33 UTC on 2026-11-29 (twelfth chair)
+TABLE: a fast-forward of b232f0dfc; FINAL 6c277c089 and the line 45e4e1f93 are ancestors (CONFIRMED by the chair, `merge-base --is-ancestor`); code at 98b8a2923.
+Records 0 of 1,800 against the line; observed-shape exit 0, 2,197; the page clash census (guild 1, V dp-hamlet-84); the censuses once each by their doors;
+nine reds (the line's three red on the line too; the join's six cured); a second sweep 3 red, the line's; tests/build 13 = the line's 13; typechecks 167 and 1,113.
+SIZES for the owner, line to join: raw +628, gzip +148, Brotli -104, engine +710, worker +1,955 (all over budget on the line already).
+Named, not re-recorded: variant count 3192; projection pin 3182 (the line reads 3183). The chair read the join-only code delta (412c2543f..98b8a2923: `publicProse.js` 2 lines; the
+writer-reach baseline re-frozen: dark 1,406 to 1,405, lit 705 to 706). The first survey reader stopped at the Fable limit, so a FRESH reader was started:
+READER SURVEY JOIN (session_01ACmDYavXUsdsxS1ZYQT4Zz, Opus 5.5 max, `lane/reader-survey-join-2026-11-29`). Then four Sonnet shards and the landing.

@@ -696,3 +696,4 @@ eight lines).
 - 19:31 UTC on 2026-11-29 — 124b REOPENED on READER 124b's stopper (three name-reading kind classifiers; 06:17 dmOccupier withdrawn); rulings R1-R4 to RENAME-BUILD 2. Survey join: wiringCensusDeclared ruled (a).
 - 19:51 UTC on 2026-11-29 — 124b R1 built (3dddb781d; keys occupier, commerceGuild, estate); RENAME-BUILD 3 started for R2/R4.
 - 20:07 UTC on 2026-11-29 — 124c REOPENED on READER 124c's stopper (campaign rewrite hits other towns' festival names); general shield ruled; to RENAME-TAIL.
+- 20:33 UTC on 2026-11-29 — survey: JOIN TIP? f8cec9bd8; fresh Opus reader started (session_01ACmDYavXUsdsxS1ZYQT4Zz).
