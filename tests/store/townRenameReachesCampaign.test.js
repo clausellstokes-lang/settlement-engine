@@ -14,8 +14,11 @@
  *   (b) every OTHER town's name is where it was, as many times;
  *   (c) a rename back restores every store byte for byte;
  *   (d) the campaign's row is saved in the same act;
- *   (e) the month after the rename is the month after no rename, the name put back (the metronome holds).
- *   (f) membership: an ARCHIVED campaign the town is a member of is written too; a campaign the town LEFT is not.
+ *   (e) the month after the rename is the month after no rename, the name put back (the metronome holds);
+ *   (f) membership: an ARCHIVED campaign the town is a member of is written too; a campaign the town LEFT is not;
+ *   (g) THE SHIELDS: another member town's person and house whose names hold the old name stand unmoved in the stores;
+ *   (h) the record's two LIVED homes (`activeConditions[].causes[].reason`, `populationHistory[].reason`) follow too.
+ * THE WORLD LIVES: each month applied by the store's own applier (READER 124's recipe).
  */
 import { describe, expect, it, beforeAll, vi } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -38,6 +41,7 @@ import { ensureRegionalGraph } from '../../src/domain/region/index.js';
 import { buildSpatialDigest } from '../../src/domain/spatial/index.js';
 import { makeGridPack, placeSettlements } from '../fixtures/spatialPackFixtures.js';
 import { CONFIGS, SEEDS, discoverSimulationFlags } from '../../scripts/lib/observed-shape-corpus.mjs';
+import { applyWorldPulseResultToState } from '../../src/store/campaignPulseHelpers.js';
 
 const HEAVY = 600_000;
 const NEW = 'Quillmarsh';
@@ -55,20 +59,22 @@ beforeAll(async () => {
   const simulationRules = Object.fromEntries(discoverSimulationFlags(readFileSync, domainFiles).map((f) => [f, true])); simulationRules.advanceEpochEnabled = false;
   const generated = []; for (const cfg of CONFIGS) for (const seed of SEEDS) generated.push(generateSettlementPipeline(cfg, null, { seed, customContent: {} }));
   const ids = generated.map((_, i) => `osr${String(i).padStart(3, '0')}`);
-  let saves = generated.map((settlement, i) => ({ id: ids[i], name: settlement.name, settlement, campaignState: { phase: 'canon', eventLog: [], locks: {} } }));
+  let saves = generated.map((settlement, i) => ({ id: ids[i], name: settlement.name, phase: 'canon', settlement, campaignState: { phase: 'canon', eventLog: [], locks: {} } }));
   const pack = makeGridPack({ cols: 10, rows: 8 }); const placed = placeSettlements(pack, ids.length);
   const spatialDigest = buildSpatialDigest({ pack, placements: placed.map((p, i) => ({ id: ids[i], cellId: p.cellId })) });
   const edges = []; const channels = [];
   for (let i = 1; i < ids.length; i += 1) { const relationshipType = i % 3 === 0 ? 'rival' : 'trade_partner'; edges.push({ id: `edge.${ids[0]}.${ids[i]}`, from: ids[0], to: ids[i], relationshipType }); if (relationshipType === 'trade_partner') channels.push({ from: ids[0], to: ids[i], type: 'trade_route', status: 'confirmed', strength: 0.6 }); }
-  let campaign = { id: 'k212', name: 'K2-12 Campaign', settlementIds: [...ids], worldState: { rngSeed: 'observed-shape-corpus', tick: 1, simulationRules, calendar: { elapsedWeeks: 20, year: 1 }, spatialCanonVersion: 1, spatialDigest, relationshipStates: { [`edge.${ids[0]}.${ids[1]}`]: { relationshipType: 'trade_partner', trust: 0.4, resentment: 0.2 } }, stressors: [] }, regionalGraph: ensureRegionalGraph({ edges, channels }), wizardNews: { currentTick: 1, entries: [] } };
+  const campaign = { id: 'k212', name: 'K2-12 Campaign', settlementIds: [...ids], worldState: { rngSeed: 'observed-shape-corpus', tick: 1, simulationRules, calendar: { elapsedWeeks: 20, year: 1 }, spatialCanonVersion: 1, spatialDigest, relationshipStates: { [`edge.${ids[0]}.${ids[1]}`]: { relationshipType: 'trade_partner', trust: 0.4, resentment: 0.2 } }, stressors: [] }, regionalGraph: ensureRegionalGraph({ edges, channels }), wizardNews: { currentTick: 1, entries: [] } };
+  // THE TOWNS LIVE (READER 124's recipe, 02:36 UTC): each month's result applied by the store's own applier
+  // (`campaignPulseHelpers.js :: applyWorldPulseResultToState`), so the next month reads the lived records (16 of 16 move;
+  // 452 news entries; the 33 leaves of the record's two lived homes).
   for (let i = 0; i < 12; i += 1) {
     const out = simulateCampaignWorldPulse({ campaign, saves, interval: 'one_month', commit: true, now: '2026-01-01T00:00:00.000Z' });
-    if (out?.worldState) campaign = { ...campaign, worldState: out.worldState };
-    if (out?.wizardNews) campaign = { ...campaign, wizardNews: out.wizardNews };
-    if (out?.regionalGraph) campaign = { ...campaign, regionalGraph: out.regionalGraph };
-    if (Array.isArray(out?.saves) && out.saves.length) saves = out.saves.map((s) => ({ ...s, name: s.settlement?.name || s.name }));
+    const state = { savedSettlements: saves.map((x) => ({ ...x })), activeSaveId: null, settlement: null, systemState: null, editedAt: null, phase: 'canon', eventLog: [] };
+    applyWorldPulseResultToState(state, campaign, out, '2026-01-01T00:00:00.000Z');
+    saves = state.savedSettlements;
   }
-  world = { campaign, saves };
+  world = { campaign: clone(campaign), saves: clone(saves) };
 }, HEAVY);
 
 function installLocalStorage() {
@@ -130,9 +136,11 @@ describe('(a)-(d) the rename reaches the campaign in the same act', () => {
 });
 
 describe('(e) the month after the rename is the month after no rename', () => {
-  it('Weißworth (K2-12-MEASURE\'s one): the next pulse equals the un-renamed one, the name put back', () => {
+  // the two towns of the lived world whose next month a rename moved through the news metronome (K2-12-MEASURE, 16 renames:
+  // 14 equal by the record's rename alone; these two only with the campaign renamed too)
+  it.each(['Cerrovilla', 'Fortemare'])('%s: the next month equals the un-renamed one, the name put back', (town) => {
     const { campaign, saves } = world;
-    const save = saves.find((s) => s.settlement.name === 'Weißworth');
+    const save = saves.find((s) => s.settlement.name === town);
     expect(save, 'the premise: the corpus town').toBeTruthy();
     installLocalStorage();
     const st = storeWith([campaign], saves);
@@ -140,8 +148,50 @@ describe('(e) the month after the rename is the month after no rename', () => {
     const c1 = st.getState().campaigns[0]; const s1 = st.getState().savedSettlements;
     const p0 = simulateCampaignWorldPulse({ campaign, saves, interval: 'one_month', commit: true, now: '2026-01-01T00:00:00.000Z' });
     const p1 = simulateCampaignWorldPulse({ campaign: c1, saves: s1, interval: 'one_month', commit: true, now: '2026-01-01T00:00:00.000Z' });
-    const pick = (p) => JSON.stringify({ w: p?.worldState, n: p?.wizardNews, g: p?.regionalGraph });
-    expect(pick(p1).split(NEW).join('Weißworth')).toBe(pick(p0));
+    // `customName` aside: after a rename the config holds the current name for good (K2-11, regen-surviving)
+    const pick = (p) => JSON.stringify({ w: p?.worldState, n: p?.wizardNews, g: p?.regionalGraph, s: (p?.settlementUpdates || []).map((u) => u.settlement) }).replace(/,?"customName":"[^"]*"/g, '');
+    expect(pick(p1).split(NEW).join(town)).toBe(pick(p0));
+  }, HEAVY);
+});
+
+describe('(g) the shields: another town\'s person and house that hold the old name', () => {
+  it('"Aldric of <town>" and "<town> Brewers" in another member town stand unmoved in the stores; a rename back is byte for byte', () => {
+    const { campaign, saves } = world;
+    const target = saves[0]; const old = target.settlement.name; const host = saves[1];
+    const person = `Aldric of ${old}`; const house = `${old} Brewers`;
+    const planted = clone(saves);
+    planted[1].settlement.npcs = [...(planted[1].settlement.npcs || []), { id: 'npc.planted', name: person, role: 'Brewer' }];
+    planted[1].settlement.institutions = [...(planted[1].settlement.institutions || []), { name: house, category: 'Economy' }];
+    const c = clone(campaign);
+    c.wizardNews.entries = [...c.wizardNews.entries, { id: 'planted.1', tick: 12, kind: 'applied', headline: `${person} toasts the ${house} in ${old}`, summary: `In ${host.settlement.name}, ${person} buys the ${house} out; ${old} hears of it.`, settlementIds: [host.id, target.id], settlementNames: [host.settlement.name, old] }];
+    installLocalStorage();
+    const st = storeWith([c], planted);
+    st.getState().renameSettlement(target.id, NEW);
+    const entry = st.getState().campaigns[0].wizardNews.entries.find((e) => e.id === 'planted.1');
+    expect(entry.headline).toBe(`${person} toasts the ${house} in ${NEW}`);
+    expect(entry.summary).toBe(`In ${host.settlement.name}, ${person} buys the ${house} out; ${NEW} hears of it.`);
+    expect(entry.settlementNames).toEqual([host.settlement.name, NEW]);
+    st.getState().renameSettlement(target.id, old);
+    expect(storesText(st.getState().campaigns[0]), 'a rename back').toBe(storesText(c));
+  }, HEAVY);
+});
+
+describe('(h) the record\'s two lived homes', () => {
+  it('activeConditions[].causes[].reason and populationHistory[].reason follow the rename (the 33 leaves of the lived world)', () => {
+    const { campaign, saves } = world;
+    let seen = 0;
+    for (const save of saves) {
+      const old = save.settlement.name;
+      const lived = (r) => [...(r.activeConditions || []).flatMap((x) => (x?.causes || []).map((y) => y?.reason)), ...(r.populationHistory || []).map((x) => x?.reason)].filter((t) => typeof t === 'string');
+      const before = lived(save.settlement).filter((t) => wordRe(old).test(t)).length; seen += before;
+      installLocalStorage();
+      const st = storeWith([campaign], saves);
+      st.getState().renameSettlement(save.id, NEW);
+      const rec = st.getState().savedSettlements.find((s) => s.id === save.id).settlement;
+      expect(lived(rec).filter((t) => wordRe(old).test(t)).length, `${old}: the old name in the two homes`).toBe(0);
+      expect(lived(rec).filter((t) => wordRe(NEW).test(t)).length, `${old}: the new name there`).toBe(before);
+    }
+    expect(seen, 'the premise: the lived world\'s 33').toBe(33);
   }, HEAVY);
 });
 
