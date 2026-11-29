@@ -181,6 +181,21 @@ under `src` or `tests` is changed by this seat. **Judged:** the builder's "JOIN 
   pushes ran the lane hook on J's code plus these notes: "typecheck-ratchet OK (167 error(s), ceiling 167)", "domain-strict ✓
   (1113 errors, ceiling 1113)", lint exit 0: the TIP's typecheck figures hold.
 
+## THE OTHER REGISTERS THE JOIN MOVED, AND FINAL's OWN TESTS AFTER TRY 2 (written 21:42 UTC; J, each file alone)
+
+- Walkers: `sovereigntyLightingContract` 34/34, `proseWiringCensus` 79/79, `claimExclusions` 6/6, `ruinFilterRoster` 12/12,
+  `factLayers` 15/15, `presumedThings` 43/43, `samenessHideable` 31/31, `samenessHideablePublicWave` 2/2, `observedShapeBaseline`
+  59/59. FINAL's tests through try 2's new path: `ownWordsStamp` 9/9 (V dp-city-8, V dp-town-100, V dp-thorp-41, C dp-thorp-13, V
+  dp-city-104), `crisisHookPrintGate` 5/5, `publicProse` 10/10, `houseDescReader` 4/4. All exit 0.
+- THE LIGHTING CENSUS (c4a17500f, parked 509 → 512), the three named (the walker's own `measureCensus` and `parkReasonsFor`, run
+  from a scratch copy of the walker in L and J, removed after): parked ONLY on J: `tests/lint/finalLinesPrintGate.walker.test.js`
+  (5 × TEST_UNREGISTERED:it, SUITE_NOT_STRAIGHT_LINE), `tests/security/dmEditDefenseCopies.test.jsx` (2, and the suite),
+  `tests/security/verySafeLineFloor.test.jsx` (many): all three FINAL's, all looped titles the instrument cannot credit. None
+  parked on L only. The door has no shrink rule for `parked` (an exact census), so the rise is lawful; it is NAMED here because
+  the TIP does not name the files, and the line had just paid this debt down by unrolling two files (55d2f0462, 511 → 509).
+  FINAL never re-took the register (its tip still holds the base's 3,829 / 509), so the join's re-take is the first count of
+  FINAL's test files.
+
 ## PAGES: OWNER AND SHARED, THE JOIN AGAINST THE LINE AND AGAINST FINAL: EVERY MOVED LINE IS A RULED UNIT's (written 21:33 UTC)
 
 - THE INSTRUMENT (`rs/pages.census.jsx`, run by vitest rooted at each tree, never committed): each town born and stamped as the
