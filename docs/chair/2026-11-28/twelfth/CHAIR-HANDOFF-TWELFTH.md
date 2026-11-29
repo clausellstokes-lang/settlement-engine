@@ -680,3 +680,10 @@ eight lines).
   (presence 1 to 0; guild 3 to 1; prosperity 0; the property row banked at 0; one refused note on one page, agreeing with S-E-3-b);
   the typechecks at their ceilings (167; 1,113). NEXT: the two censuses by their doors, `tests/lint` each alone, `tests/build`,
   the sizes, "JOIN TIP?".
+- 18:48 UTC on 2026-11-29: **WHY THE FOUR READERS ARE SILENT: THE ACCOUNT's FABLE LIMIT IS REACHED; IT RESETS ON 5 DECEMBER AT 23:00 UTC** (READER VOICES 2's
+  last result, verbatim: "You've hit your Fable limit · resets Dec 5, 11pm (UTC). Switch to another model to continue."). Every seat
+  started on Fable (the four readers: survey, voices, the leak's, range words) is stopped; their work since their last push
+  (04:39, 06:17, 06:23, 06:32) is in their containers only. The builders run on Opus and are unaffected. TOLD TO THE OWNER, with the
+  choice: switch those four sessions to Opus himself (keeps their scratch), or the chair starts fresh Opus readers from their
+  pushed notes. **124c: "TIP? 124c b2061bc64"** (every unit's proof; the line's reds named; K12 awaiting the owner); **K11 RULED:
+  the cure at the reader** (`storedConfigFor` prefers the record's `_config`), its own unit before 124c's reader.
