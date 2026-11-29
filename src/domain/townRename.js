@@ -71,6 +71,19 @@ export function ownerSetNameOf(settlement) {
 }
 
 /**
+ * THE RECORD WITHOUT THE OWNER's MARK (point 124c (C); the twelfth chair's ruling of 22:26 UTC on 2026-11-29): a copy that
+ * leaves out the mark, for the GALLERY IMPORT (`lib/importScrub.js :: scrubGalleryImportOwnerMark`), so an imported copy is
+ * not "owner-renamed" by its importer. Pure, and REFERENCE-IDENTICAL where the record holds no mark.
+ * @template T @param {T} settlement @returns {T}
+ */
+export function withoutOwnerMark(settlement) {
+  if (!settlement || typeof settlement !== 'object' || !Object.hasOwn(settlement, 'nameSetByOwner')) return settlement;
+  const out = /** @type {Record<string, unknown>} */ ({ ...settlement });
+  delete out.nameSetByOwner;
+  return /** @type {T} */ (out);
+}
+
+/**
  * THE ONE READER's NAME RULE (point 124c (C)/(D)): a stored generation config with the owner's name as its `customName`, where
  * the owner set it by a rename (`ownerSetNameOf`); otherwise the config as stored. Read by the DM layer's re-derivation at a
  * tick (`editSlice.js :: storedConfigFor`) and by the Library's "Apply Saved Configuration & Regenerate"
