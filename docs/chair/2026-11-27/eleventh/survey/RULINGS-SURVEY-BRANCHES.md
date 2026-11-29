@@ -701,3 +701,6 @@ with a check that the limit names the three scopes and the 60 reads.
 two of `crisisHookFor`'s three callers go dark (summarySlice, overviewSlice); viabilitySlice keeps its 32 reads; OverviewTab loses nothing; characterSentence goes dark through
 summarySlice. RULED: state the measurement, not a general law. (2) M7 (the renderer writing `refused: []`) stays green: one `--sample` assertion on V dp-hamlet-84's refused
 note closes it. JOIN-PROOF names the three parked files and the gzip moves (+164, +319). e64f9487a (docs) already names the three scopes.
+**22:58 UTC on 2026-11-29: "JOIN TIP? 756a5bd6e"** (TABLE): the LIMIT states the measurement (two of three callers dark; viabilitySlice keeps 32; characterSentence through summarySlice:273; three scopes, 60 reads, 9 findings);
+688bb9943 closes M7 (the `--sample` refused note on V dp-hamlet-84; M7 red; walker 4/4); JOIN-PROOF names the parked files (finalLinesPrintGate.walker, dmEditDefenseCopies, verySafeLineFloor)
+and gzip +164 / +319 / +10. The gate exits 0 (2,197); no src, register or birth moved. Sent to READER SURVEY JOIN.
