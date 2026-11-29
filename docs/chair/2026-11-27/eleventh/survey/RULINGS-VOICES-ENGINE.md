@@ -629,3 +629,6 @@ empty or contested succession pool, or silent; no new line); proof on all 49 vac
 vacant C 28, V 21; 0 non-vacant plans moved). Proof (3) NARROWED: the page says the hall still gives orders, so "the people in charge" lines are true; a line fails only
 if it names or presumes a HOLDER of the seat or calls it secure. Lesser-contender C and D, lesser-standing C and T, and the borderline lines PASS. Lesser-contender W
 ("We'd get on fine with {seat}…") is gated by a power word read from `isSeatVacant`, declared on W alone, only if {seat} prints the empty office or its holder.
+**22:06 UTC on 2026-11-29: "TIP? voices d9a411639".** (3) as narrowed HOLDS by the builder's read of every printed quote on the 49 (PLAUSIBLE until the reader's run): W's {seat} prints the governing body
+on its 3 towns ("the Free Elder Council", "the Town Mayor", "the Merchant Guild Council"), the body the page says still rules; no other line names or presumes a holder.
+READER VOICES 3 judges it in its FINAL.
