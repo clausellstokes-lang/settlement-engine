@@ -4,6 +4,10 @@
  * catalogue id where it has one, else its name; a power its roster key; a tension its `type`; a tradition its stored id
  * once the town is lit, else its element and act. A light leaf: a surface's card may import it on the first paint.
  *
+ * NOT RENAME-STABLE FOR A POWER (the chair's ruling V-8 (5)): a power's id is its roster key, read from its name, so a
+ * DM's rename re-keys its card, and the ruling power's rename moves the page in 639 of C's 900 towns (263 of them on
+ * another card too: READER VOICES's measure). The cure is a unit after point 124b, measured and ruled then.
+ *
  * Pure: no randomness, no clock, no write.
  * @enforced-by tests/domain/voices/voicePlan.test.js
  */

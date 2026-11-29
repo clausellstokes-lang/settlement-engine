@@ -13,9 +13,12 @@
  *
  * STABLE IDS (ruling 7): a person `npc.id`; the crisis `crisis.<type>` (its page section's own id); an institution its
  * catalogue id where it has one, else its name; a power its roster key (`factionIdFromName`); a tension its `type`; a
- * tradition its stored `rec.id` once the town is lit, else its element and act. SAID HERE: a DM's rename of a power, or
- * of a custom house with no catalogue id, re-deals that one card's quote (point 124's unit K3 may give a power a stored
- * id later; this is the one place that would change).
+ * tradition its stored `rec.id` once the town is lit, else its element and act. A DM's rename of a custom house with no
+ * catalogue id re-deals that one card's quote. A RENAME OF A POWER IS NOT ONE CARD (the chair's ruling V-8 (5), on READER
+ * VOICES's measure): the ruling power renamed moves the page in 639 of C's 900 towns, and in 263 of them ANOTHER card's
+ * quote moves too (PLAUSIBLY because the seat's name fills `{seat}` on other cards' lines). The cure, a
+ * rename-stable key for a power's card, is a unit AFTER point 124b lands, measured and ruled then; nothing is built for it
+ * here.
  *
  * THE WEIGHT (VOICES-CARDS' C-weight table, the owner's to sign with the numbers): `WEIGHTY` below, one predicate a kind.
  * Everything else is lesser. NAMED FOR THE CHAIR: C's institution row also counts an Impaired house weighty; the chain
