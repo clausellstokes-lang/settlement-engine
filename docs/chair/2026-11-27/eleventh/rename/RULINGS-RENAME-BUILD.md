@@ -841,3 +841,6 @@ occupier's nature by its name, so the key travels with the power's row; `dmCredi
 `kind.estate` (ESTATE_POWER's set at birth); the criminal exclusion uses the schema's existing key if one exists, and no fourth key without the chair. The key writer's proof:
 the marked sets equal the name readers' sets at birth on C and V. RENAME-BUILD 2 (heavy context) writes HANDOVER-124b-2.md and does R1;
 a fresh seat, RENAME-BUILD 3, takes R2 and R4.
+**19:51 UTC on 2026-11-29: R1 BUILT** by RENAME-BUILD 2: 05beb30af (red), 3dddb781d (cure), 677d49091 (key proof 900 + 900, 0 differences; HANDOVER-124b-2.md; R2-SWEEP-DRAFT.md).
+Key named `kind.commerceGuild` (a plain `guild` is the guard's planted criminal key): ACCEPTED. RENAME-BUILD 3 started (session_01ACmDYYgjD3RhSzQSNMVk38,
+Opus 5.5 high, same branch) for R2, R4, the lighting census (+3 titles) by its door, and "TIP? 124b".
