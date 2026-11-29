@@ -1304,3 +1304,54 @@ Scratch: `scripts/an-orgtell.mjs` (function level, all 1,800), `tools/hYcore.jsx
   against 3652; 2951 against 2944, twice), `proseWiringCensus.walker.test.js` (3191 against 3184, three times; the histogram).
   The join with 3e182ebc9 merged clean. By sum the join's numbers are 3192 / 3660 / 2952 and the histogram TABLE's with
   7: 33, 8: 10; resolved so in the scratch join `t/JG` (staged, not committed) and to be run. Sent to the chair 03:19.
+
+### THE NARROW READ, FIRST RESULTS: RENDERED PAGES AND THE FIRST PLANTS (written 03:27 UTC by `date -u`)
+
+RENDERED (034b34f99 against my full renders of 3e182ebc9; `scripts/an-diffG.mjs`; every surface: owner, a fresh shared page, PDF,
+Foundry, Tonight, a reader's Tonight, Session):
+- V 124 towns, C 51 towns: RECORDS MOVED 0 | 0. LINES NO UNIT EXPLAINS 0 | 0.
+- S-D-Y2-b with Y2-c (1): 13 V towns, the same on the owner's Defense tab, the shared page and the PDF; C 0. #4 to #1: dp-city-3,
+  dp-city-90, dp-city-147. #4 to #3: dp-city-82, dp-city-126, dp-metropolis-31, dp-metropolis-48, dp-metropolis-120. #3 to #8:
+  dp-city-8, dp-city-104, dp-city-143, dp-metropolis-8. #2 to #8: dp-metropolis-89. Exactly FINAL's list. The other 62 Very Safe
+  towns and the 49 | 51 controls: 0.
+- V dp-city-8's public-order block as printed at the tip, OWNER: "Very safe day to day; the law is stretched but standing, and
+  crime is rising faster than those in charge can answer it." / "The garrison and city watch keeps order in the streets, but
+  crime is rising all the same. ..." / "Erdenbulag is still a safe place by any fair count, but there has been more theft and
+  trouble of late than people here are used to." READER: the second and third of those. One telling, no line against another.
+- S-E-3-a: C and V dp-hamlet-58 and dp-thorp-147, each on the owner's Crisis tab, PDF page 2 and Foundry's Overview page: the twin
+  ("With the faith in dispute, nobody here is sure any more whose word settles a burial, an oath or a marriage. ..."). The old
+  hook prints on NO surface of the four; a shared page prints none. Each town holds a burial ground and no house of the faith.
+- THE PRE-CURE STAMP (the render's "stale" page: the stamp of 3e182ebc9, which has no `ownWords` key, read by the tip's code;
+  this is a reader opening a share saved before S-D-Y1-e): 85 of 124 V pages and 7 of 51 C pages differ from the freshly stamped
+  page, all on Systems/Defense. What a reader then reads: ALL 75 V Very Safe towns print the STORED sentence ("Visitors can walk
+  anywhere at any hour, and there is little crime; the militia sees to that."); the guard line's re-answers are off (V dp-hamlet-10:
+  "A quarrel goes to the heads of the oldest families, though many come to blows first." where the fresh page prints "A quarrel
+  no longer goes to the heads of households; it is settled by whoever is stronger."); "No stable governing authority; " prints
+  untrimmed. V dp-city-8's stale reader page: "...there is little crime; the garrison and city watch sees to that." and the old
+  stamp's "...enforcement far outweighs the criminals, and there is little to write down." beside its History's "Crime Wave: Crime
+  is rising faster than those in charge can answer it". THIS IS THE ARM AS RULED (no key: both fields as stored until stamped
+  again; production prints the stored line today, master has neither re-answer), now with its number: until an owner saves again,
+  none of the line's reader re-answers of these two fields reaches a share already made. The count on all 1,800 follows.
+
+THE PLANTS (`tools/hE.jsx`, every editable field typed over and saved by the tree's own stamp; the first 10 of 19 towns):
+- V dp-city-8, the DM's safety line (stored words + a marker): the OWNER's Defense tab and the READER's both print it whole:
+  "Visitors can walk anywhere at any hour, and there is little crime; the garrison and city watch sees to that. Everyone comes in
+  by the gates, where the guard sees them. The adventurers' charter hall handles threats the watch cannot. Zq9zq." (at 3e182ebc9
+  the reader's page printed "The garrison and city watch keeps order in the streets, but crime is rising all the same. ...").
+- C dp-thorp-13: "No stable governing authority; whoever holds sway decides what rules apply, and that changes. Zq9zq." whole on
+  the owner's page and the reader's (at 3e182ebc9 both printed it trimmed).
+- Both fields, whole as typed, owner and reader: 10 of 10 towns (at 3e182ebc9: the safety line 13 of 14 owner, 9 of 14 reader;
+  the guard line 10 of 14 reader). The stamp's keys: v, blocks, ownWords. The settlement's own ledger is served on 0 of 10.
+- THE VERBATIM PLANT (the stored sentence retyped through the ledger): the only fields flagged are the two, and each prints the
+  DM's retyped sentence where the unedited page prints the re-answer: the cure, seen from the other side.
+
+READ (no run):
+- `defense.generated.js` is byte-equal to a fresh regeneration from the annex (0 files change); its diff is the five mark edits,
+  v8 and the pool's meta (count 7 to 8).
+- S-E-4-c: three `<OutputContainer>` mounts in src/ (PublicDossierView, GenerateWizard, SettlementDossierHero), all under that
+  name, no spread: the walker sees every one.
+- S-E-3-a: every surface that prints a stress entry's hook calls `crisisHookFor` (the Crisis page, Summary twice, Overview, the
+  Quick Guide, the PDF's three chapters; Foundry through the view model); `generationReceiptJudgments.js` reads the stored hook
+  twice, for presence only.
+- `lib/saves.js`: every persisting path stamps from the record it writes (`publicProseForRow`); a compose that throws writes the
+  row WITHOUT a stamp, and a reader's page then takes the fail-closed arm (as stored).
