@@ -1,0 +1,6 @@
+# (i3) the guard's reach: READER 124b's plant P2 (kind.occupiedBy for occupiers alone) in facts/powerKind.js :: kindFromName, at 2abb70588 + this test, run Sun Nov 29 22:36:09 UTC 2026
+     × each key kindFromName can write is a named travelling key or begins dm; none is computed 13ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
++ Received
++   "occupiedBy",
+      Tests  1 failed | 2 passed | 31 skipped (34)

@@ -364,6 +364,44 @@ describe('(i) a stored kind holds only named travelling verdicts and dm (owner-o
   }, HEAVY);
 });
 
+// (i3) THE GUARD's REACH (the chair's ruling (2) of 20:40 UTC on 2026-11-29, on READER 124b's plant P2): (i) reads the keys its 18
+// births write, so a plain key the writer emits only for a power none of them holds (`kind.occupiedBy`, an occupier's alone)
+// passed it and travelled on both public roads. The guard now decides by EVERY key the WRITER can emit: a static listing of
+// facts/powerKind.js :: kindFromName (each `kind.<key> =` and each key of the object it starts from); a computed key reds.
+import { readFileSync } from 'node:fs';
+import { codeOnly } from '../helpers/codeOnlySource.js';
+
+/** The keys kindFromName can write, read off its source. @param {string} source @returns {{ keys: string[], computed: boolean }} */
+function writerKeysOf(source) {
+  const code = codeOnly(source);
+  const at = code.indexOf('export function kindFromName(');
+  if (at < 0) return { keys: [], computed: true };
+  const end = code.indexOf('\n}', at);
+  const body = code.slice(at, end < 0 ? code.length : end);
+  const keys = new Set([...body.matchAll(/\bkind\.([A-Za-z_$][\w$]*)\s*=(?!=)/g)].map((m) => m[1]));
+  const start = body.indexOf('const kind');
+  const decl = start < 0 ? '' : body.slice(start, body.indexOf(';', start));
+  for (const m of decl.matchAll(/[{,]\s*([A-Za-z_$][\w$]*)\s*:/g)) keys.add(m[1]);
+  return { keys: [...keys].sort(), computed: /\bkind\s*\[/.test(body) };
+}
+
+describe('(i3) the guard reaches every key the writer can emit', () => {
+  const SOURCE = readFileSync(new URL('../../src/domain/facts/powerKind.js', import.meta.url), 'utf8');
+  test('each key kindFromName can write is a named travelling key or begins dm; none is computed', () => {
+    const { keys, computed } = writerKeysOf(SOURCE);
+    expect(keys.length, 'the listing reads the writer (not vacuous)').toBeGreaterThan(10);
+    expect(keys, 'the listing holds a governing-only key and an owner-only key (not vacuous)').toEqual(expect.arrayContaining(['ruler', 'dmFace', 'families']));
+    expect(computed, 'a computed kind key').toBe(false);
+    expect(keys.filter((k) => !TRAVELLING_KIND_KEYS.includes(k) && !/^dm/.test(k))).toEqual([]);
+  });
+  test('the guard can fail: READER 124b\'s plant (a plain key written for occupiers alone) and a computed key are seen', () => {
+    const planted = SOURCE.replace('  kind.occupier = OCCUPIER_NAMED.test(named);', "  kind.occupier = OCCUPIER_NAMED.test(named);\n  if (kind.occupier) kind.occupiedBy = 'occupier';");
+    expect(planted, 'the plant landed').not.toBe(SOURCE);
+    expect(writerKeysOf(planted).keys.filter((k) => !TRAVELLING_KIND_KEYS.includes(k) && !/^dm/.test(k))).toEqual(['occupiedBy']);
+    expect(writerKeysOf(SOURCE.replace('  kind.occupier = OCCUPIER_NAMED.test(named);', '  kind.occupier = OCCUPIER_NAMED.test(named);\n  kind[String(named)] = true;')).computed).toBe(true);
+  });
+});
+
 // ── (j) THE CRISIS FACE NEVER SERVES THE BORN NAME (the chair's ruling K3-2 (7), 04:18 UTC, as ruled again at 05:34 UTC on
 // 2026-11-29, on K3-2-7-MEASURE.md): the face's POSITIONS in the faces table are keyed by power names ([6,8,22] is Quarantine
 // Council's alone), so a served `kind.face` gave a renamed stress power's born name away. The positions are stored as
