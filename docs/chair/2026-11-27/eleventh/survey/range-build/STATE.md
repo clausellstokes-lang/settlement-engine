@@ -1,6 +1,6 @@
 # RANGE-BUILD STATE (point 125, "RANGE") — written so a fresh seat can resume from this branch alone
 
-Updated 2026-11-29 06:49 UTC (each hour in this file from `date -u`). Branch `lane/range-build-2026-11-29`, cut from the line `lane/join-2026-11-14`
+Updated 2026-11-29 07:44 UTC (each hour in this file from `date -u`). Branch `lane/range-build-2026-11-29`, cut from the line `lane/join-2026-11-14`
 at 45e4e1f93 (point 124 landed). The chair: the twelfth (session_01ACmDYYKmPYRrgSezWjBisz). The plan: `PLAN.md` beside
 this file (58bd0aeb3).
 
@@ -66,9 +66,11 @@ SIZES, a real build of the tip against the base's (the mechanisms and R1 togethe
 (`index`, `vendor-react` 0); `data-lazy` +885 / +223; `coherence-lazy` +681; `engine` +330; `kernel` +411; `patronage`
 +379; `generation.worker` +748 / +282; `customContentPreview.worker` +748; `pdfRender.worker` +2,281 / +695. The owner's to sign.
 
-## IN FLIGHT AT THIS WRITING
-- R1's PAGES of C and V (owner + fresh share) against the base renders: expected every moved line one of the eight
-  replacing a line of its branch.
+## R1's PAGES (done; CONFIRMED)
+C and V on the tip (R1's tree) against the base renders, every owner tab and a fresh shared page: records moved 0 and 0;
+pages moved C 285 of 900 (lines 319), V 299 of 900 (lines 335); the shared page moves exactly as the owner's; UNEXPLAINED
+0 and 0 (each moved line is a line of its branch replaced by one of the eight). The page counts equal the slots' moves
+(C 108 + 123 + 88 = 319; V 106 + 124 + 105 = 335). NOTHING IS IN FLIGHT.
 
 ## NEXT (in the ruled order)
 1. R3a/R4a WITH THEIR LINES (the 16 judged; 12 to import: seat 1 FIX + 3 FIX = rows 1, 3 with their occupied twins as
