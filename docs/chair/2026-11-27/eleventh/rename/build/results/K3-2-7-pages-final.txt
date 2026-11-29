@@ -1,0 +1,16 @@
+== C pages 88d1f69b3 vs 1f41a63e8
+{"towns":150,"errs":0,"ownerLines":0,"ownerTowns":0,"shareLines":0,"shareTowns":0}
+== C the occupier and creditor towns
+{"towns":11,"errs":0,"ownerLines":0,"ownerTowns":0,"shareLines":0,"shareTowns":0}
+== C coup pages 88d1f69b3 vs 1f41a63e8
+{"towns":150,"errs":0,"ownerLines":0,"ownerTowns":0,"shareLines":0,"shareTowns":0}
+== C coup pages 88d1f69b3 vs c309b0d1d (governing-only, before the house cure)
+{"towns":150,"errs":0,"ownerLines":0,"ownerTowns":0,"shareLines":0,"shareTowns":0}
+== V pages 88d1f69b3 vs 1f41a63e8
+{"towns":150,"errs":0,"ownerLines":0,"ownerTowns":0,"shareLines":0,"shareTowns":0}
+== V the occupier and creditor towns
+{"towns":17,"errs":0,"ownerLines":0,"ownerTowns":0,"shareLines":0,"shareTowns":0}
+== V coup pages 88d1f69b3 vs 1f41a63e8
+{"towns":150,"errs":0,"ownerLines":0,"ownerTowns":0,"shareLines":0,"shareTowns":0}
+== V coup pages 88d1f69b3 vs c309b0d1d (governing-only, before the house cure)
+{"towns":150,"errs":0,"ownerLines":0,"ownerTowns":0,"shareLines":0,"shareTowns":0}

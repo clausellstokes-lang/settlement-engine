@@ -5,7 +5,7 @@ import { appendFileSync, readFileSync } from 'node:fs';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { applyFactionRenameToSettlement } from '../../src/domain/factionRename.js';
-import { nameOf } from '../../src/domain/rulingPower.js';
+import { nameOf, transferRulingPower, governingFactionOf, DEPOSED_MODIFIER } from '../../src/domain/rulingPower.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { leaderlessLineOf } from '../../src/domain/people/stressPowerFaces.js';
@@ -39,6 +39,17 @@ test('measure', async () => {
           servedBaseLine: sf && sFaceless ? leaderlessLineOf(servedBase, neu) : '',
           bornLine: membersByRank(born.npcs || [], olds[i]).length === 0 ? leaderlessLineOf(born, olds[i]) : '' };
       });
+      // THE COUP ARM (the chair's 06:28 ask): the strongest non-governing power takes the seat by a demoting coup
+      const g = governingFactionOf(r);
+      const rival = (r.powerStructure?.factions || []).filter((f) => f !== g && f?.isGoverning !== true).sort((a, b) => Number(b.power) - Number(a.power))[0];
+      if (rival) {
+        const co = transferRulingPower(clone(r), nameOf(rival), { cause: 'coup', demoteIncumbent: true });
+        if (!co.error) {
+          const pub = projectShareVeil(toPublicSafe(co.settlement, { full: false, memberOverrides: null }), null);
+          const rows = (s) => (s.powerStructure?.factions || []).map((f) => ({ gov: f?.isGoverning === true, unseated: (f?.modifiers || []).includes(DEPOSED_MODIFIER), keys: f?.kind ? Object.keys(f.kind) : null }));
+          line.coup = { owner: rows(co.settlement), served: rows(pub) };
+        } else line.coupError = co.error;
+      }
     } catch (e) { line.err = String(e?.message || e).slice(0, 200); }
     appendFileSync(process.env.OUT, JSON.stringify(line) + '\n');
   }

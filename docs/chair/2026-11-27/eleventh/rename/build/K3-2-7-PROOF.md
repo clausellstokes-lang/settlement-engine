@@ -56,3 +56,24 @@ Harness `tools/k327k-harness.jsx`: the shared page rendered as stored, then with
 - "government" is one born name today (Elected Reeve); it travels as the label the page prints.
 - The values above given by one born name in these corpora travel as natures a shared surface prints (ruled 05:58).
 - The shared page prints no leaderless line under a renamed stress power (ruled 05:34): 15 | 9 towns.
+
+## (4) THE SHAPE COMPLETED (the chair's rulings of 06:17, 06:21 and 06:28 UTC; filed at 07:19 UTC)
+
+- **`dmOccupier`, `dmCreditor`** (red 88d1f69b3, cure c309b0d1d): owner-only, as `dmGuild`; no shared surface printed them ((3) above). K3-2 (4)'s "read on the shared page" was true; "printed" was not.
+- **`ruler`, `body`, `office` on the GOVERNING power alone** (red 47b4cbe89: 108 strays; cure c309b0d1d). The ruler measure (`tools/k327r-harness.jsx`, `results/K3-2-7-ruler-occupier.jsonl.gz`): `ruler: "occupier"` replaced by "council" on EVERY town holding it (12 | 9), before and after the stamp: **0 shared lines | 0**; on all 21 the Occupation Authority is not the governing power, and `rulerKindOf`, `rulingBodyOf`, `officesOf` read the governing row's kind alone.
+- **The unseated house** (red 37c69f531: 26 strays; cure 1f41a63e8): a demoting coup's new house row copied the old governing kind whole; it now keeps its kind less ruler, body and office. PREDATES this lane's cure (identical on 88d1f69b3), closed here.
+- **The coup case** (`tools/k327c-harness.jsx`): `transferRulingPower` re-forms the SEAT ROW (new label, kind dropped, A3); the winner stays non-governing with its kind. The new government's ruler, body and office are read from the seat's LABEL before and after alike: A5's limit as today, no worse anywhere.
+
+| the final tree 1f41a63e8, CONFIRMED | C | V |
+|---|---|---|
+| owner kind key changes against db469ade4 (every renamed power) | -occupier -creditor +dmOccupier +dmCreditor 3,470; -ruler -body -office 2,570 (the non-governing) | 3,208; 2,308 |
+| any other stored value moved | 0 | 0 |
+| towns where a non-governing power holds ruler/body/office | 0 | 0 |
+| served: dm keys / position arrays / keys off the list | 0 / 0 / 0 | 0 / 0 / 0 |
+| demoting coups (900 + 900); unseated house rows; holding ruler/body/office, owner or served | 647; 647; 0 | 630; 630; 0 |
+| lost leaderless lines (unchanged) | 15 towns | 9 towns |
+| pages 150 + 150, 88d1f69b3 vs the final: owner / shared lines | 0 / 0 | 0 / 0 |
+| the occupier and creditor towns (11 \| 17 beyond the sample): owner / shared | 0 / 0 | 0 / 0 |
+| a coup after the renames (108 \| 104 coups in 150 + 150): owner / shared | 0 / 0 | 0 / 0 |
+
+Births carry no kind (A2), so no birth moves. `results/K3-2-7-pages-final.txt`, `results/K3-2-7-served-full-final.txt`, `results/K3-2-7-full-final-{C,V}.jsonl.gz`.
