@@ -808,3 +808,15 @@ after alike (A5's limit); BUT the unseated house's new row copied the kind whole
 0, V 42 to 0; births identical. The preview road: after a rename the preview sample generates with the OLD name but a person sees
 neither: listed, left. **K11 CONFIRMED: A MAP-IMPORTED TOWN's FIRST TICK FORCES ITS EMERGENT STRESS AND OVERWRITES ITS RAW `_config`
 WITH THE RESOLVED ONE (4 keys to 32).** Not the rename's; a measured proposal with the TIP; its own small unit before 124c's reader.
+
+### K12: THE PERSON's PROSE IS THE OWNER's; THE CHAIR's RULING SUSPENDED; ASKED OF HIM (17:38 UTC on 2026-11-29)
+THE TAIL STOPPED before committing the cure: the code marks it as the owner's: `src/domain/factionRename.js:496-511`
+(NPC_NON_CASCADED_SURFACES: "No rename lane has ever rewritten generated prose about a person, and doing so is new capability
+rather than repair … it is owner-gated and recorded here rather than taken silently") and `tests/domain/npcRename.test.js:323`
+("generated prose keeps the old name (the owner-gated exemption, asserted)"). THE CHAIR's K12 RULING (16:5x) WAS MADE WITHOUT
+KNOWING THIS AND IS SUSPENDED. The owner's standing deferral is not read as covering a decision the product's own code reserves
+to him by name: ASKED OF HIM in the chair's session, with the chair's recommendation (yes: the town's rule, a rename is a
+correction). THE CURE ON FILE (`rename-tail/WIP-K12-person-sentences.patch`): bracketed people 126 | 137, full old name 0,
+possessive 0; other names unmoved 263 of 263; rename back byte for byte 260 of 263 (the generator's three full possessives);
+V's 6 pages' old-name lines 77 to 0; births identical; the gate 0. The red test moves into the patch; the lane stays green;
+"TIP? 124c" names K12 as awaiting the owner.

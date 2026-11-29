@@ -673,3 +673,6 @@ eight lines).
   0626c4255's: 0 towns differ); `proseNumerics` re-addressed by its scanner (be48d7fc3, line moves only). The builder waits for its
   reader. **THE JOIN:** S-E-3-c built; RULED: V:dp-hamlet-84 joins the clash census's SAMPLE (the guild row's one banked instance)
   so the anti-vacuity test still bites; the test is not relaxed.
+- 17:38 UTC on 2026-11-29: **ASKED OF THE OWNER: K12, whether a person's rename rewrites the generated sentences about them** (the code reserves it to
+  him by name; the chair's ruling suspended; recommendation yes; the cure on file). Voices: everything ruled is built (528efe8cd).
+  The join: S-E-3-c built; the clash census's sample gains V:dp-hamlet-84.
