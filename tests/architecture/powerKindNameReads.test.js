@@ -77,6 +77,7 @@ const EXEMPT = Object.freeze({
   'src/domain/people/stressPowerFaces.js': { count: 2, reason: 'routed (K3-2 (7)) — the crisis face: kind.dmFace answers first (44); faceRowsOfName (64) is the name rule itself, the writer\'s input and the fallback for a power that holds no kind' },
   'src/domain/roles/roleClass.js': { count: 1, reason: IDENTITY },
   'src/domain/seat/seatCircumstances.js': { count: 1, reason: ROUTED4('an outside creditor by /creditor/: kind.creditor') },
+  'src/domain/rulingPower.js': { count: 1, reason: 'routed (R5, the chair\'s ruling of 20:35 UTC on 2026-11-29) — the coup keeps the seat\'s form (keepsForm hands the incumbent\'s name to pairLicense): the incumbent\'s stored kind.form.pairs answer first' },
   'src/domain/seat/holderOfSeat.js': { count: 3, reason: 'routed (R2, the chair\'s rulings of 20:17 and 20:35 UTC on 2026-11-29) — the seat\'s FORM: the governing row\'s stored kind.form answers the office kind (row: formKindOf), R5 (family: the appointed family, APPOINTED_SEAT_FORMS) and the crown (family, crown: isCrownedForm) first; the name only where none is stored' },
   'src/domain/seat/seatTable.js': { count: 1, reason: ROUTED4('a craft power by /craft|artisan/: kind.craftPower') },
   'src/domain/spatial/cultureDistance.js': { count: 1, reason: `${IDENTITY} (two towns under one governing name)` },
@@ -167,7 +168,45 @@ function wordHelpersIn(code) {
 }
 
 /**
- * The reads of one source (F1 to F4), as line numbers (1-based).
+ * F6's helpers in one source (READER 124b's R5, as it stood: `keepsForm(winner, fromGovernment)` hands the bound name on to
+ * `pairLicense(kind, form)`): name -> the indexes of the parameters its own body hands to a whole-match key reader of the seat
+ * table (KEY_READERS, or `pairLicense`'s form, its second argument).
+ * @param {string} code a code-only source @returns {Map<string, number[]>}
+ */
+function formKeyedHelpersIn(code) {
+  /** @type {Map<string, number[]>} */
+  const out = new Map();
+  const L = code.split('\n');
+  L.forEach((l, i) => {
+    const decl = /^(\s*)(?:export\s+)?function\s+([\w$]+)\s*\(([^)]*)\)/.exec(l);
+    if (!decl) return;
+    const params = decl[3].split(',').map((x) => x.trim().split(/\s*=/)[0]);
+    const close = new RegExp(`^${decl[1]}\\}`);
+    let body = '';
+    for (let k = i + 1; k < L.length && !close.test(L[k]); k++) body += `\n${L[k]}`;
+    const at = params.map((q, idx) => (/^[\w$]{2,}$/.test(q) && new RegExp(String.raw`\b(?:(?:${KEY_READERS})\(\s*${q}\b|pairLicense\((?:[^,()]|\([^()]*\))*,\s*${q}\b)`).test(body) ? idx : -1)).filter((idx) => idx >= 0);
+    if (at.length) out.set(decl[2], at);
+  });
+  return out;
+}
+/** @param {string} l @param {string} fn @returns {string[]} the arguments of the first call of fn on the line, top level */
+function argsOf(l, fn) {
+  const m = new RegExp(String.raw`(?<![.\w$])${fn}\(`).exec(l);
+  if (!m) return [];
+  /** @type {string[]} */ const args = []; let depth = 0; let cur = '';
+  for (const ch of l.slice(m.index + m[0].length)) {
+    if (ch === '(' || ch === '[' || ch === '{') depth += 1;
+    if (ch === ')' || ch === ']' || ch === '}') { if (depth === 0) break; depth -= 1; }
+    if (ch === ',' && depth === 0) { args.push(cur.trim()); cur = ''; } else cur += ch;
+  }
+  args.push(cur.trim());
+  return args;
+}
+/** F5 (READER 124b's R6, as it stood): a name mapped, then filtered by a word test of the mapped value, on one line. */
+const MAPPED = new RegExp(String.raw`\.map\(\s*\(?\s*[\w$]+\s*\)?\s*=>[^;]*${NAME}[^;]*?\)\s*\.(?:filter|some|find|every)\(\s*\(?\s*([\w$]+)\s*\)?\s*=>`);
+
+/**
+ * The reads of one source (F1 to F6), as line numbers (1-based).
  * @param {string} source the raw source
  * @param {ReadonlySet<string>} [imported] names this source imports that are word helpers exported elsewhere
  * @returns {number[]}
@@ -178,6 +217,7 @@ function readLinesIn(source, imported = new Set()) {
   const helpers = [...wordHelpersIn(code).keys(), ...imported].filter((n) => /^[\w$]+$/.test(n));
   const called = helpers.length ? new RegExp(String.raw`(?<![.\w$])(?:${helpers.join('|')})\(\s*(?:String\()?\s*[^;,)]{0,40}?` + NAME) : null;
   const keyed = (v) => new RegExp(String.raw`\b(?:${[KEY_READERS, ...helpers].join('|')})\(\s*(?:String\()?\s*${v}\b`);
+  const formKeyed = formKeyedHelpersIn(code);
   /** @type {Array<[number, string]>} */
   const bound = [];
   L.forEach((l, i) => { const m = BOUND.exec(l); if (m) bound.push([i, m[1]]); });
@@ -189,8 +229,16 @@ function readLinesIn(source, imported = new Set()) {
     const f2 = EQUALS.some((re) => { const m = re.exec(l); return !!m && !/typeof\s*[^=&|]*$/.test(l.slice(0, m.index + m[0].length).replace(/[!=]==?\s*['"`][^]*$/, '')); })
       || (EQUALS_TITLE.test(raw[i] ?? '') && !/typeof/.test(l));
     const f3 = !!called && called.test(l);
-    const f4 = bound.some(([at, v]) => i > at && i <= at + 60 && (wordTestsOf(v).some((re) => re.test(l)) || keyed(v).test(l)));
-    if (f1 || f2 || f3 || f4) lines.push(i + 1);
+    const f4 = bound.some(([at, v]) => i > at && i <= at + 60 && (wordTestsOf(v).some((re) => re.test(l)) || keyed(v).test(l)
+      || new RegExp(String.raw`\bpairLicense\((?:[^,()]|\([^()]*\))*,\s*${v}\b`).test(l)));
+    const mapped = MAPPED.exec(l);
+    const f5 = !!mapped && wordTestsOf(mapped[1]).some((re) => re.test(l.slice(mapped.index + mapped[0].length)));
+    const f6 = [...formKeyed].some(([fn, at]) => {
+      const args = argsOf(l, fn);
+      return at.some((idx) => typeof args[idx] === 'string' && (new RegExp(NAME).test(args[idx])
+        || bound.some(([b, v]) => i > b && i <= b + 60 && new RegExp(String.raw`^${v}$`).test(args[idx]))));
+    });
+    if (f1 || f2 || f3 || f4 || f5 || f6) lines.push(i + 1);
   });
   return lines;
 }
@@ -268,6 +316,9 @@ describe('a power\'s kind is read off its name only in the leaf, or where listed
     // an imported word helper is seen only when this source imports it by name
     expect(readsIn('const kind = rulerKindOfLabel(ps.government);', new Set(['rulerKindOfLabel']))).toBe(1);
     expect(readsIn('const kind = rulerKindOfLabel(ps.government);')).toBe(0);
+    // R5 and R6 as they stood: a bound name handed to a helper that keys the seat table; a mapped name filtered by a regex
+    expect(readsIn('function keepsForm(winner, form) {\n  const { pair } = pairLicense(contestKindOf(winner), form);\n}\nconst fromGovernment = nameOf(governing);\nconst kept = law && keepsForm(winner, fromGovernment);')).toBe(1);
+    expect(readsIn('const claimants = vacant ? factions.map((f) => nameOf(f)).filter((n) => /claimant/i.test(n)) : [];')).toBe(1);
     // not reads: a typeof check, an empty-string guard, an identity join between two names
     expect(readsIn("if (typeof f.faction === 'string') out.push(f);")).toBe(0);
     expect(readsIn("const g = factions.find((f) => nameOf(f) === target);")).toBe(0);
