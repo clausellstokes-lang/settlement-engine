@@ -378,3 +378,8 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   the ruined-house measure; the hook). NOTHING IN IT IS A RULING UNTIL HE SAYS SO. READER 124 (02:04): the renames on 200 C towns
   by its own run: beyond the name 0 of 195 ASCII-initial towns, back 200 of 200: the landing row's sentence is now true of both
   corpora by its own runs. 124c: K2-11 widened (a re-derivation undoes any rename).
+- 02:12 UTC on 2026-11-29: **LL-6 AMENDED (the leak's reader, STOPPER 4):** patch 3 re-took the snapshot from today's town on every details save with
+  the switch off; ruled: never re-take, clamp the HELD copy to its public projection, `at` unchanged (`ledger-leak/RULING…`).
+  **K2-12 RULED (124c):** the rename reaches the campaign's stores by the same `rewrite`; name fields by equality, a join on a name
+  measured first (`rename/RULINGS-RENAME-BUILD.md`). ON ORIGIN, NO MESSAGE YET: FINAL b3e4136d4 (Y2-c stamp class), the survey's
+  reader d3361355e (the delta on C: records 0), voices 7347b62e2 (MEASURE-V8 and V6A-FOR-A-WRITER), 124b 80e057cad (K3 page proof).

@@ -167,3 +167,19 @@ the release with the share veil.
   route and a save and reopen; THE OWNER's OWN RECORD byte-equal to master's through every action (edit, revert, save, reopen).
 - What holds in PATCH 2 (the reader): the per-member reveal all bare (9,069 entries); `_authored` with no ledger 0; the owner's
   record and `full: true` sha-equal to master's.
+
+## LL-6 AMENDED ON THE READER's STOPPER 4 (02:12 UTC on 2026-11-29; the reader's execution through the screen, on the patch 3 tree)
+**THE FAULT IN PATCH 3:** `galleryVeil.js :: snapshotNeedsRefreeze` answers true whenever `shareDm !== true`, so EVERY "Save gallery
+details" with the switch off re-takes the snapshot from the town of today (`at` = now). A DM who fixes a typo in a gallery
+description publishes whatever he has done to the town since his freeze. The chair's LL-6 said "whenever the switch changes"; the
+build added "or when the details are saved with it off". X-24: the frozen copy stands "until the DM refreshes it".
+**AS AMENDED:** (a) THE CURE NEVER RE-TAKES A SNAPSHOT FROM THE TOWN. With the switch off (turned off now, or already off at a
+details save) the client sends THE HELD COPY CLAMPED TO ITS OWN PUBLIC PROJECTION
+(`galleryPayloadFor(heldSnapshot, { shareDm: false, memberOverrides })`); the frozen moment and `at` stay. The reader's scratch
+measure, 24 towns: identity on a public snapshot; on a DM-wide held copy 402 `secret` keys to 0 and EQUAL to a fresh public freeze
+of the same record; a revealed person per member kept. The builder re-measures on its own corpus. (b) THE SWITCH TURNED ON stays as
+master does today; the builder says which. (c) Red first: the reader's case (byte-equal overrides, `at` unchanged) and the clamp's
+three arms. (d) The client clamp and the SQL read-side (`_gallery_public_member_overrides`) proved equal on one fixture, or said
+not. PATCH 4 carries this with STOPPER 3's (iii), LL-5's SQL twin and LL-7's measure.
+**ALSO RECORDED:** the reader's first push (928e26495) ran no hook: the shims (`.husky/_`) existed only in its first worktree. Not
+`--no-verify`, the same effect; found and cured by the reader itself. EVERY SEAT THAT ADDS A WORKTREE RUNS `npx husky` IN IT.

@@ -571,3 +571,22 @@ identity; which of K3's stored verdicts an id would make unneeded. Nothing is bu
   what executes. PROOF: a regeneration with `customName` set to the born name equals one without it, byte for byte (300 + 300).
   **K2-1's "A RENAME BACK IS BYTE FOR BYTE" IS NARROWED AND SAID:** in every home but these three, which then hold the born name where
   they held none.
+
+### K2-12 RULED ON THE TAIL's MEASURE (02:12 UTC on 2026-11-29; `rename-tail/K2-12-MEASURE.md`, 16 towns of a 12-month campaign, one renamed at a time)
+**THE MEASURE:** old name still printing after a rename: WizardNewsPanel 16 of 16 towns (955 lines before, 847 after), the
+chronicler's letter 16 of 16 (660, 660), the Advance Report 6, the Chronicle scrollback 9; WorldPulse, Timelapse, RealmDashboard,
+RealmStrip, Rumors, the owner's page 0. Stored leaves with the old name 1,956 (news 844, pulseHistory 851, proposals 67, the
+regional eventLog's `sourceSettlementName` 50, channels 70, relationshipStates 8). The mixed line today: "Quillmarsh: In Spitzmark,
+the rivalry …" (the head by id with the new name, the stored sentence with the old).
+**THE GROUND:** a DM's rename is a CORRECTION of the name, not an event in the world; the product has no sentence that says a town
+was renamed. Two names for one town read as a fault on a dated line as much as on a standing one.
+**THE RULING:** (1) the rename reaches the campaign's stores in the same act, by the SAME `rewrite` the record's sentences pass
+through (no second matcher). (2) The NAME FIELDS (`sourceSettlementName`, news `settlementNames[]`) are set by equality, first and
+separately; MEASURE FIRST whether any reader joins on one (a rename orphaning an event is a fault of its own, reported at once;
+where an id sits beside the name the join goes to the id). (3) Proofs, red first: the table re-run to 0; stored leaves 0;
+rename-back byte for byte on every store; the 15 other towns unmoved; the surfaces not rendered (Herald bodies, RealmInspector, the
+map canvas, the campaign export) rendered or proved by leaf count. (4) The campaign's row saved in the same act, or said exactly;
+a town in several campaigns or a campaign not loaded: measured and reported before any build. (5) The record's two homes are NOT
+closed at "0 on this road": reproduce by the store's apply, the reader's road. ORDER: K2-10, K2-11, then K2-12.
+K6 BUILT: (a) abc29f00b (the draft adopted holding its id; the id rule moved to `domain/settlementId.js`), (b) 75698e783 (the
+rename stores the derived id).
