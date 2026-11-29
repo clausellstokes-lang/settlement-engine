@@ -48,7 +48,7 @@ const NAMED = (what) => `classifier, NAMED — ${what}: a kind read off the name
 
 /** @type {Readonly<Record<string, { count: number, reason: string }>>} */
 const EXEMPT = Object.freeze({
-  'src/domain/crimeSignal.js': { count: 1, reason: NAMED('a criminal seat by /thieve|criminal|smuggl|underworld/') },
+  'src/domain/crimeSignal.js': { count: 1, reason: `${ROUTED4('a criminal seat named a thieves\' guild (/thie|criminal guild/): dmKind.thievesGuild, owner-only (K3-2 (6))')}` },
   'src/domain/crisis/crisisCast.js': { count: 2, reason: `${ROUTED4('an occupation by name, after its archetype (534): kind.occupier')}; ${IDENTITY} (699)` },
   'src/domain/display/defenseDisplay.js': { count: 1, reason: IDENTITY },
   'src/domain/display/governanceAccount.js': { count: 1, reason: IDENTITY },
@@ -64,7 +64,7 @@ const EXEMPT = Object.freeze({
   'src/domain/roles/roleClass.js': { count: 1, reason: IDENTITY },
   'src/domain/seat/seatCircumstances.js': { count: 1, reason: ROUTED4('an outside creditor by /creditor/: kind.creditor') },
   'src/domain/seat/seatTable.js': { count: 1, reason: ROUTED4('a craft power by /craft|artisan/: kind.craftPower') },
-  'src/domain/worldPulse/thievesGuild.js': { count: 1, reason: NAMED('a criminal power by CRIMINAL_NAME_RE (the world pulse)') },
+  'src/domain/worldPulse/thievesGuild.js': { count: 1, reason: ROUTED4('a criminal power by CRIMINAL_NAME_RE (the world pulse): dmKind.guild, owner-only (K3-2 (5))') },
   'src/generators/density/applyDensityLaw.js': { count: 1, reason: GENERATION },
   'src/generators/factionDynamics.js': { count: 2, reason: GENERATION },
   'src/generators/historyGenerator.js': { count: 2, reason: GENERATION },

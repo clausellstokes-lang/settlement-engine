@@ -96,7 +96,8 @@ import { substituteWholeWord } from '../lib/narrativeMutations.js';
 import { powerNameAfterArticle, powerSentenceName } from './display/powerSentenceName.js';
 import { deepClone } from './clone.js';
 import { governingFactionOf, nameOf } from './rulingPower.js';
-import { kindFromName } from './facts/powerKind.js';
+import { kindFromName, GUILD_NAMED, THIEVES_GUILD_NAMED } from './facts/powerKind.js';
+import { boughtHallOldNameOfCriminalRow } from '../data/boughtHallNames.js';
 import { ruledByBodyOfLabel } from './facts/rulingBody.js';
 import { categoryArchetypeOf, factionArchetype } from './factionArchetypes.js';
 import { faceRowsOfName } from './people/stressPowerFaces.js';
@@ -936,6 +937,9 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
     const kind = opts.storeKind && factionLabel(record) === oldName && !('kind' in record)
       ? kindOfRecordBefore(record, record === governing ? power?.government : oldName, oldName)
       : null;
+    const dmKind = opts.storeKind && factionLabel(record) === oldName && !('kind' in record)
+      ? { guild: GUILD_NAMED.test(oldName) || ((/** @type {string | null} */ (hallOld) => hallOld !== null && GUILD_NAMED.test(hallOld))(boughtHallOldNameOfCriminalRow(record))), thievesGuild: THIEVES_GUILD_NAMED.test(oldName) }
+      : null;
     // THE BLURB IS REWRITTEN ON EVERY RECORD, not only the renamed one. A
     // rival's description routinely names the faction it is rival TO, and
     // scoping the prose to the matching record left every one of those stale on
@@ -954,6 +958,7 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
     // faction would be a persistence-shape change for no reader's benefit.
     mark(`${ROSTER}.faction`, rewriteOwn(record, 'faction', newName));
     mark(`${ROSTER}.name`, rewriteOwn(record, 'name', newName));
+    if (kind && dmKind) { kind.dmGuild = dmKind.guild; kind.dmThievesGuild = dmKind.thievesGuild; }
     if (kind) record.kind = kind;
   }
 

@@ -8,6 +8,9 @@
  * roster's names, the crisis face off a name of the faces table, the archetype off the name where the category is
  * unmapped. So the DM's rename of a power re-classed the place (elder -> council on 16 | 19 of 30 small places).
  *
+ * OWNER-ONLY KEYS (the chair's ruling of 03:26 UTC on 2026-11-29): a key of the kind whose name begins `dm` is owner-only. The
+ * `\bdm` deny token strips it on the public roads; the owner-opted DM share keeps it. Every other key travels (TRAVELLING_KIND_KEYS).
+ *
  * THE RULE (A1, A2). At the DM's FIRST rename of a power, its kind as the old name read it is written onto the power,
  * `kind: { ruler, body, families, face, archetype? }`, ONCE, only where absent. It holds VERDICTS, never a name: the old
  * name never travels. The kind travels with the record: each verdict is one the reader's born page already derives from
@@ -59,6 +62,30 @@ export const FAMILIES_NAMED = /\b(?:famil(?:y|ies)|nobles?|nobility|clans?|elder
 export const OCCUPIER_NAMED = /occupation|occupying|garrison\s+rule|imperial\s+presence|annex/i;
 export const CRAFT_NAMED = /craft|artisan/i;
 export const CREDITOR_NAMED = /creditor/i;
+/** worldPulse/thievesGuild.js :: isGuildRow's words (the world pulse's guild; K3-2 (5)). */
+export const GUILD_NAMED = /thieves|criminal|gang|smuggl|fence|black\s*market|underworld|assassin|syndicate|racket|shadow|hidden\s*hand/i;
+/** crimeSignal.js :: crimeHasThievesGuild's words (the NPC reroll's thieves' guild; K3-2 (6)): `/thie/` or a criminal guild. */
+export const THIEVES_GUILD_NAMED = /thie|criminal guild/i;
+
+/** The keys of a stored kind that TRAVEL (each a verdict a reader's born page already derives and prints); every other key
+ * begins `dm` and is owner-only. A guard pins it (tests/domain/powerKindKeepsOnRename.test.js (i)). */
+export const TRAVELLING_KIND_KEYS = Object.freeze(['ruler', 'body', 'families', 'face', 'archetype', 'office', 'occupier', 'craftPower', 'creditor']);
+
+/**
+ * THE OWNER-ONLY VERDICTS (the chair's rulings K3-2 (5) and (6), (a) at 03:00 and the shape at 03:26 UTC on 2026-11-29):
+ * `kind.dmGuild` and `kind.dmThievesGuild` on a power the DM renamed, the OLD name's answers, read by no reader-surface code (the world pulse, the NPC
+ * reroll). THE RULE OF THE KEY: the `\bdm` private-key token strips it on the PUBLIC roads (the gallery and the party link:
+ * `_gallery_sanitize_public_json`, `toPublicSafe` default); the owner-opted DM SHARE keeps it, as it keeps the rest of the DM
+ * layer (`tests/security/powerDmKindNeverServed.pglite.test.js`). "dm" here means "the DM's layer", not "never leaves".
+ * @param {unknown} power a roster row @returns {{ guild?: boolean, thievesGuild?: boolean } | null}
+ */
+export function dmKindOf(power) {
+  const k = powerKindOf(power);
+  if (!k) return null;
+  const v = /** @type {{ dmGuild?: unknown, dmThievesGuild?: unknown }} */ (k);
+  return typeof v.dmGuild === 'boolean' || typeof v.dmThievesGuild === 'boolean'
+    ? { guild: /** @type {boolean|undefined} */ (v.dmGuild), thievesGuild: /** @type {boolean|undefined} */ (v.dmThievesGuild) } : null;
+}
 
 /** The noble pool's own names (`powerData.js`, the engine's): a power drawn from it is the families' kind. */
 export const NOBLE_NAMES = Object.freeze(new Set([...FACTION_DESCRIPTORS.noble, ...FACTION_DESCRIPTORS_EXTRA.noble]));
@@ -72,7 +99,7 @@ export function familiesNamedBy(name) {
 }
 
 /**
- * @typedef {{ ruler: string|null, body: boolean|null, families: boolean, face: number[], archetype?: string, office?: string[], occupier?: boolean, craftPower?: boolean, creditor?: boolean }} PowerKind
+ * @typedef {{ ruler: string|null, body: boolean|null, families: boolean, face: number[], archetype?: string, office?: string[], occupier?: boolean, craftPower?: boolean, creditor?: boolean, dmGuild?: boolean, dmThievesGuild?: boolean }} PowerKind
  */
 
 /**

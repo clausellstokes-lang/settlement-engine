@@ -288,7 +288,9 @@ describe('(g) craft, occupier and creditor keep through the DM\'s rename', () =>
 // The world pulse's guild read (thievesGuild.js :: isGuildRow) and the NPC reroll's (crimeSignal.js :: crimeHasThievesGuild,
 // npcGenerator) read a criminal power's NAME, so a rename changed what the pulse takes the power for and what a reroll's
 // secrets say (58 -> 44 | 11 -> 0 by the reroll measure). No reader-surface code reads either verdict, so they are stored
-// under `dmKind`, which the public roads strip (tests/security/powerDmKindNeverServed.pglite.test.js).
+// INSIDE the kind as `dm` keys, `kind.dmGuild` and `kind.dmThievesGuild` (the chair's shape of 03:26 UTC: first written as
+// `power.dmKind`, which the shrink-only observed-shape register refuses as a new identity), which the public roads strip
+// (tests/security/powerDmKindNeverServed.pglite.test.js).
 import { isGuildRow } from '../../src/domain/worldPulse/thievesGuild.js';
 import { crimeSignalOf, crimeHasThievesGuild } from '../../src/domain/crimeSignal.js';
 
@@ -306,10 +308,35 @@ describe('(h) the guild verdicts keep through the DM\'s rename, and never reach 
     const after = store.getState().settlement;
     const row = after.powerStructure.factions[index];
     expect(nameOf(row)).toBe(NEW);
-    expect(row.dmKind, 'stored under dmKind').toEqual({ guild: true, thievesGuild: true });
+    expect([row.kind?.dmGuild, row.kind?.dmThievesGuild], 'stored inside the kind, as dm keys').toEqual([true, true]);
     expect(isGuildRow(row), 'the world pulse').toBe(true);
     expect(crime(after), 'the reroll').toBe(true);
     // the public road strips it (the full DM share keeps it: the owner-opted DM layer, the chair's ruling (a))
-    expect(JSON.stringify(served(after))).not.toContain('dmKind');
+    expect(JSON.stringify(served(after))).not.toMatch(/dmGuild|dmThievesGuild/);
+  }, HEAVY);
+});
+
+// ── (i) THE KIND's KEYS (the chair's condition (2) of 03:26 UTC): every key of a stored kind is a NAMED travelling verdict
+// (facts/powerKind.js :: TRAVELLING_KIND_KEYS) or begins `dm` (owner-only: the public roads strip it). A new key that is
+// neither fails here, so nobody adds a plain key for an owner-only verdict, or a `dm` key for one that must travel.
+import { TRAVELLING_KIND_KEYS } from '../../src/domain/facts/powerKind.js';
+
+describe('(i) a stored kind holds only named travelling verdicts and dm (owner-only) keys', () => {
+  test('every power renamed in every birth of this file: each kind key is listed or begins dm; the owner-only keys never travel', async () => {
+    /** @type {string[]} */ const strays = [];
+    let kinds = 0;
+    for (const { seed, rec } of births) {
+      const store = storeWith(rec);
+      for (let i = 0; i < (rec.powerStructure?.factions || []).length; i += 1) await store.getState().renameFaction(i, `The Ashen Compact ${i}`);
+      const after = store.getState().settlement;
+      for (const f of after.powerStructure.factions || []) {
+        if (!f?.kind) continue;
+        kinds += 1;
+        for (const k of Object.keys(f.kind)) if (!TRAVELLING_KIND_KEYS.includes(k) && !/^dm/.test(k)) strays.push(`${seed}: ${k}`);
+      }
+      expect(JSON.stringify(served(after)), `${seed}: the served record`).not.toMatch(/"dm[A-Z][A-Za-z]*":/);
+    }
+    expect(strays).toEqual([]);
+    expect(kinds, 'the guard read kinds (not vacuous)').toBeGreaterThan(births.length);
   }, HEAVY);
 });
