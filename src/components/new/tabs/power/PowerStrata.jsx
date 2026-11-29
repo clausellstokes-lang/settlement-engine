@@ -33,6 +33,7 @@ import { MentionText } from '../../../ProseParagraph.jsx';
 import { factionIdFromName } from '../../../../lib/entities.js';
 import { deriveFactionSupport } from '../../../../domain/dossier/powerSupport.js';
 import { derivePowerStrata, groupRelationships, crisisNoteFor, withoutShownSentences } from '../../../../domain/dossier/powerStrata.js';
+import { coupContenders, coupRiskLabel } from '../../../../domain/rulingPowerCoup.js';
 import useIsMobile from '../../../../hooks/useIsMobile.js';
 import { membersByRank, rankIn } from '../../../../domain/people/membership.js';
 import { leaderlessLineOf } from '../../../../domain/people/stressPowerFaces.js';
@@ -78,11 +79,21 @@ const powerLabelColor = (lbl) =>
   lbl === 'Significant' ? '#a0762a' :
   lbl === 'Minor'       ? '#6b5340' : '#9c8068';
 
-/** The seat's coup exposure, from the typed derivation (never composed prose). */
-function rulerRisk(p) {
-  if (!p.contenderCount) return { label: 'Uncontested', color: '#1a5a28' };
-  if (p.gated === false)  return { label: 'Critical',    color: '#8b1a1a' };
-  return { label: 'Contested', color: '#a0762a' };
+/**
+ * The seat's coup exposure: THE PAGE's OWN BAND (the chair's ruling V-9 (13)-c, 16:52 UTC 2026-11-29), read from the call
+ * the succession prose makes (`printProse.js`, `powerDeskRead.js`: `coupRiskLabel(coupContenders(s))`), never re-derived
+ * by a count of its own: before, any contender read "Contested", so a Holding seat (rivals stand, none outweighs it) was
+ * called contested where the prose says nobody has moved. Stable "Uncontested", Holding "Holding", Contested "Contested",
+ * Critical "Critical".
+ * @param {any} settlement @returns {{ label: string, color: string }}
+ */
+export function rulerRiskOf(settlement) {
+  const read = coupContenders(settlement);
+  const band = read ? coupRiskLabel(read) : 'Stable';
+  if (band === 'Critical. The seat could fall') return { label: 'Critical', color: '#8b1a1a' };
+  if (band === 'Contested') return { label: 'Contested', color: '#a0762a' };
+  if (band === 'Holding') return { label: 'Holding', color: '#8b6a1a' };
+  return { label: 'Uncontested', color: '#1a5a28' };
 }
 
 const powerCardAnchorId = (name) => `power-card-${factionIdFromName(name) || 'x'}`;
@@ -143,7 +154,7 @@ export function ThePowers({ settlement, powers, factionSupport, showCoupChip = t
           const support = factionSupport.get(p.name) || [];
           const hasSupport = support.length > 0;
           const isExp = openIdx === i;
-          const risk = isRuler ? rulerRisk(p) : null;
+          const risk = isRuler ? rulerRiskOf(settlement) : null;
           const last = i === powers.length - 1;
           return (
             <div key={`${p.name}-${i}`} id={powerCardAnchorId(p.name)}

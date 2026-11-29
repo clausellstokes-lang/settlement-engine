@@ -20,6 +20,8 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, fireEvent, cleanup, within } from '@testing-library/react';
 import PowerTab from '../../src/components/new/tabs/PowerTab.jsx';
+import { PowerStrata } from '../../src/components/new/tabs/power/PowerStrata.jsx';
+import { coupRiskLabel } from '../../src/domain/rulingPowerCoup.js';
 import {
   derivePowerStrata, groupRelationships, RELATIONSHIP_KIND_ORDER,
 } from '../../src/domain/dossier/powerStrata.js';
@@ -215,4 +217,21 @@ describe('powerStrata — flush stratum (born flush: 1px seams, one frame)', () 
     expect(rulerCard.style.borderBottomWidth).toBe('1px');
     expect(contenderCard.style.borderBottomStyle).toBe('none');
   });
+});
+
+describe('V-9 (13)-c: the ruler\'s coup chip says the page\'s own band, the word the succession prose reads', () => {
+  // the chair's ruling of 16:52 UTC 2026-11-29: the chip read `contenderCount` and called every contested-by-anyone seat
+  // "Contested"; on a Holding seat (C dp-town-60: "Nobody at Koltun has moved against the Guild Council…") it now says Holding.
+  // The chip stands alone where the succession sentence is not drawn (T2-18), as here: `showCoupChip`.
+  it('C dp-town-60, a Holding seat: the chip reads "Holding", the band coupRiskLabel(coupContenders(s)) reads', async () => {
+    const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+    const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+    await dens.loadGenerationLawPayloads();
+    const s = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'dp-town-60', customContent: {} });
+    expect(coupRiskLabel(/** @type {any} */ (coupContenders(s)))).toBe('Holding');
+    render(<PowerStrata settlement={s} powerStructure={s.powerStructure} expandedFaction={null} setExpandedFaction={() => {}}
+      focusIndex={-1} focusedRowRef={{ current: null }} showCoupChip />);
+    expect(screen.getByLabelText('Coup risk: Holding').textContent).toBe('Holding');
+    expect(screen.queryByLabelText('Coup risk: Contested')).toBeNull();
+  }, 120_000);
 });
