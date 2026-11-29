@@ -44,14 +44,22 @@ beforeAll(async () => {
 }, 120000);
 
 describe('R1: the eight ruled lines, in their branches and on the page', () => {
-  it.each(RULED)('%s %s %s is in its branch, with its words and declaration', (slot, branch, id, text, needs) => {
-    const row = POOLS[slot][branch].find((l) => l.id === id);
-    expect(row?.text).toBe(text);
-    expect([...(row?.needs ?? [])]).toEqual(needs);
+  it('each of the eight is in its branch, with its words and its declaration', () => {
+    const bad = [];
+    for (const [slot, branch, id, text, needs] of RULED) {
+      const row = POOLS[slot][branch].find((l) => l.id === id);
+      if (row?.text !== text) bad.push(`${slot} ${branch} ${id}: the words ${JSON.stringify(row?.text)}`);
+      else if (JSON.stringify([...(row?.needs ?? [])]) !== JSON.stringify(needs)) bad.push(`${slot} ${branch} ${id}: needs ${JSON.stringify(row?.needs)}`);
+    }
+    expect(bad).toEqual([]);
   });
 
-  it.each(RULED)('%s %s %s prints in %s', (slot, _branch, _id, text, _needs, seed) => {
-    const said = deriveDailyLifeSlot(slot, towns.get(seed));
-    expect(String(/** @type {{ text?: unknown }} */ (said)?.text ?? '')).toMatch(filled(text));
+  it('each of the eight prints in its named C town', () => {
+    const bad = [];
+    for (const [slot, , id, text, , seed] of RULED) {
+      const said = String(/** @type {{ text?: unknown }} */ (deriveDailyLifeSlot(slot, towns.get(seed)))?.text ?? '');
+      if (!filled(text).test(said)) bad.push(`${id} in ${seed}: ${said}`);
+    }
+    expect(bad).toEqual([]);
   });
 });
