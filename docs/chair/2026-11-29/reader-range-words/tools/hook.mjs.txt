@@ -1,0 +1,9 @@
+import { towns, count, S } from './lib.mjs';
+const RE = /^(Iron has doubled in price this season|The iron carts are three weeks late|A new toll on the iron road)/;
+const strs = (o, out = []) => { if (typeof o === 'string') out.push(o); else if (o && typeof o === 'object') for (const v of Object.values(o)) strs(v, out); return out; };
+let n = 0; const tiers = new Map(), smiths = new Map(), routes = new Map(); const ex = [];
+for (const t of towns()) { const r = t.rec; const hooks = strs(r.economicViability?.plotHooks ?? []).filter((h) => RE.test(h)); if (!hooks.length) continue; n++; count(tiers, t.size);
+  const sm = (r.institutions || []).filter((i) => /smith|forge|farrier/i.test(i.name)).map((i) => i.name); count(smiths, sm.join(' + ') || 'none'); count(routes, String(r.config?.tradeRouteAccess));
+  if (ex.length < 2 && sm.some((x) => /\(\d/.test(x))) ex.push(`${t.id} ${t.size} ${r.name}: houses ${sm.join(', ')} | today's hook: ${hooks[0]}`); }
+console.log('pages with a peace iron hook', n, JSON.stringify([...tiers]), 'routes', JSON.stringify([...routes]));
+console.log('smith houses', JSON.stringify([...smiths].sort((a, b) => b[1] - a[1]).slice(0, 12))); console.log(ex.join('\n'));

@@ -1,0 +1,17 @@
+import { towns, count, top, S } from './lib.mjs';
+const T = '/home/user/settlement-engine';
+const { SEAT_HOLDER_LINES, SEAT_HOLDER_PATTERNS } = await import(`${T}/src/data/seatHolderLines.js`);
+let pages = 0; const forms = new Map(), which = new Map(), rel = new Map(); const ex = []; let both = 0, whoever = 0;
+for (const t of towns()) {
+  const r = t.rec; const facs = r.powerStructure?.factions || []; const rels = r.powerStructure?.factionRelationships || [];
+  const texts = [...facs.map((f) => String(f.desc || '')), ...facs.map((f) => String(f.standing || f.standingDesc || ''))];
+  const all = JSON.stringify(r.powerStructure);
+  const hit = SEAT_HOLDER_PATTERNS.standing.findIndex((re) => re.test(all)); if (hit < 0) continue; pages++; count(which, hit);
+  const m = SEAT_HOLDER_PATTERNS.standing[hit].exec(all); 
+  const gov = r.powerStructure?.government; count(forms, gov);
+  const rhit = SEAT_HOLDER_PATTERNS.relation.findIndex((re) => re.test(all)); count(rel, rhit);
+  if (rhit === 3) { whoever++; if (ex.length < 2) ex.push(`${t.id} ${r.name}: ${SEAT_HOLDER_PATTERNS.relation[3].exec(all)[0].trim()} | ${m[0].trim()}`); }
+}
+console.log('pages with a standing line', pages, 'which', JSON.stringify([...which]), 'relation line beside', JSON.stringify([...rel]));
+console.log('forms', JSON.stringify(top(forms, 40)));
+console.log('"Whoever comes before" on the same page:', whoever); console.log(ex.join('\n'));

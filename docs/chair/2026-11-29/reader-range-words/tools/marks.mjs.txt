@@ -1,0 +1,30 @@
+// The crisis marks: every marked row of every born town, by the leaf's own reader, with the drafted second wording put in its place.
+import { writeFileSync } from 'node:fs';
+import { towns, count, top, S } from './lib.mjs';
+const T = process.argv[2];
+const m = await import(`${T}/src/domain/display/crisisStoppedRow.js`);
+const { serviceRowsOf } = await import(`${T}/src/domain/dossier/entityLinks.js`);
+const { liveInstitutions } = await import(`${T}/src/domain/institutions/institutionRoster.js`);
+const dens = await import(`${T}/src/domain/density/densityCreateBoundary.js`); await dens.loadGenerationLawPayloads();
+const SECOND = { 'Stopped by the siege.': 'At a standstill while the siege lasts.', 'Curtailed by the outbreak.': 'Few come or go while the outbreak lasts.', 'Scarce in the famine.': 'Less of it each week of the famine. / Yielding little in the famine.', 'Curtailed by the war.': 'Working on what the war left.' };
+const byMark = new Map(); const pages = new Map(); const ex = {}; const perPage = [];
+for (const t of towns()) {
+  const r = t.rec; const crises = m.stoppingCrisesOf(r); if (!crises.length) continue;
+  let n = 0;
+  const rows = [
+    ...serviceRowsOf(r.availableServices).map((x) => ['service', x.svc, x.svc.name]),
+    ...liveInstitutions(r).map((h) => ['house', h, h.name]),
+    ...(r.economicState?.activeChains || []).map((c) => ['chain', c, c.label || c.chainId || c.name]),
+    ...(r.economicState?.incomeSources || []).map((i) => ['income', i, i.source]),
+  ];
+  for (const [kind, row, name] of rows) {
+    let mark = null; try { mark = m.stoppedRowMark(r, kind, row, crises); } catch { mark = null; }
+    if (!mark) continue; n++;
+    const k = `${mark} | ${kind}`; count(byMark, k); (ex[k] ||= []);
+    if (ex[k].length < 9 && !ex[k].some((e) => e.includes(`"${name}"`))) ex[k].push(`${t.id} "${name}": ${SECOND[mark] ?? '(no second wording drafted)'} ${String(row.desc ?? '').slice(0, 70)}`);
+  }
+  if (n) { count(pages, crises.join('+')); perPage.push(n); }
+}
+console.log('pages with a marked row, by crisis:', JSON.stringify([...pages]));
+perPage.sort((a, b) => a - b); console.log('marked rows a page: median', perPage[perPage.length >> 1], 'max', perPage.at(-1), 'pages', perPage.length, 'rows', perPage.reduce((a, b) => a + b, 0));
+for (const [k, n] of [...byMark].sort()) { console.log(`${k}: ${n}`); for (const e of ex[k]) console.log('     ', e); }

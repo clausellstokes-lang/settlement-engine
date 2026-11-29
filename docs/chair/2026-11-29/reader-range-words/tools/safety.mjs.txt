@@ -1,0 +1,35 @@
+// The safety family: which born towns print each of the four pools, and what stands beside them on the Defense tab.
+import { writeFileSync } from 'node:fs';
+import { towns, count, top, S } from './lib.mjs';
+const T = process.argv[2];
+const { factsOf } = await import(`${T}/src/domain/facts/factsOf.js`);
+const { atomHolds } = await import(`${T}/src/domain/facts/factVocabulary.js`);
+const D = await import(`${T}/src/data/safetyDescLines.js`);
+const SP = await import(`${T}/src/generators/safetyProfile.js`);
+const dens = await import(`${T}/src/domain/density/densityCreateBoundary.js`); await dens.loadGenerationLawPayloads();
+const corners = D.MIXED_CORNERS.map((l) => l.text), wallsN = D.MODERATE_WALLS.map((l) => l.text), tiny = D.TINY_MODERATE.map((l) => l.text);
+const STEM = /^(?:The (.+?) (?:maintains? standard|walks? the usual|patrols? on a regular)|You will see the (.+?) on the rounds)/;
+const rows = [];
+for (const t of towns()) {
+  const r = t.rec; const sp = r.economicState?.safetyProfile || {}; const g = String(sp.guardEffectivenessDesc || ''), d = String(sp.safetyDesc || '');
+  const f = factsOf(r); const A = (a) => atomHolds(a, f);
+  const o = { id: t.id, size: t.size, name: r.name, label: sp.safetyLabel, guard: g, desc: d,
+    patrol: STEM.test(g) ? (STEM.exec(g)[1] || STEM.exec(g)[2]) : null, noWatch: SP.NO_WATCH_SMALL.findIndex((l) => g.startsWith(l.slice(0, 40))),
+    corner: corners.findIndex((c) => d.includes(c)), wall: wallsN.findIndex((c) => d.endsWith(c)), tiny: tiny.findIndex((c) => d.startsWith(c)),
+    facts: { byDay: A('force walks by day'), organised: A('organised crime'), wave: A('crime wave'), walls: A('walls'), palisade: A('palisade'), gate: A('gate'), guard: A('guardPresence'), market: A('market'), isolated: A('route: isolated'), garrison: A('garrison'), watch: A('watch'), militia: A('militia') },
+    crime: f.crime, stress: (Array.isArray(r.stress) ? r.stress : r.stress ? [r.stress] : []).map((x) => x?.type ?? x) };
+  rows.push(o);
+}
+writeFileSync(`${S}/probe/safety.json`, JSON.stringify(rows));
+const by = (pred, key) => { const m = new Map(); for (const r of rows) if (pred(r)) count(m, key(r)); return [...m].sort((a, b) => b[1] - a[1]); };
+const P = (r) => r.patrol; const N = (r) => r.noWatch >= 0; const Cn = (r) => r.corner >= 0; const W = (r) => r.wall >= 0;
+console.log('STANDARD_PATROL prints', rows.filter(P).length, 'by size', JSON.stringify(by(P, (r) => r.size)), 'force', JSON.stringify(by(P, (r) => r.patrol)));
+console.log('  force walks by day', JSON.stringify(by(P, (r) => String(r.facts.byDay))), 'label', JSON.stringify(by(P, (r) => String(r.label).split(' ')[0]).slice(0, 8)));
+console.log('  safety line beside it says after-dark risk:', rows.filter((r) => P(r) && /after dark/.test(r.desc)).length);
+console.log('NO_WATCH_SMALL prints', rows.filter(N).length, 'by size', JSON.stringify(by(N, (r) => r.size)), 'line', JSON.stringify(by(N, (r) => r.noWatch)));
+console.log('  occupied', rows.filter((r) => N(r) && r.stress.includes('occupied')).length, '| village with a market', rows.filter((r) => N(r) && r.size === 'village' && r.facts.market === true).length, '| not isolated', rows.filter((r) => N(r) && r.facts.isolated !== true).length);
+console.log('  safety line beside it:', JSON.stringify(by(N, (r) => r.tiny >= 0 ? `TINY ${r.tiny}: ${tiny[r.tiny].slice(0, 60)}` : r.desc.slice(0, 50)).slice(0, 20)));
+console.log('MIXED_CORNERS prints', rows.filter(Cn).length, 'by size', JSON.stringify(by(Cn, (r) => r.size)), 'organised crime', JSON.stringify(by(Cn, (r) => String(r.facts.organised))), 'crime wave', JSON.stringify(by(Cn, (r) => String(r.facts.wave))));
+console.log('  crime fact', JSON.stringify(by(Cn, (r) => JSON.stringify(r.crime)).slice(0, 8)));
+console.log('MODERATE_WALLS prints', rows.filter(W).length, 'by size', JSON.stringify(by(W, (r) => r.size)), 'walls/palisade/gate/guard', JSON.stringify(by(W, (r) => `${r.facts.walls}/${r.facts.palisade}/${r.facts.gate}/${r.facts.guard}`)));
+const ex = rows.filter((r) => Cn(r) && r.facts.organised === true).slice(0, 2); for (const r of ex) console.log('  EX', r.id, r.name, '|', r.desc, '|', r.guard.slice(0, 160));

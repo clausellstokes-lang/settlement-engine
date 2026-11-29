@@ -1,0 +1,33 @@
+// The 50 house keys: which sizes share each pair, where the house is born, and the holders' facts.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { towns, count, top, S } from './lib.mjs';
+const T = process.argv[2];
+const { INSTITUTION_DESC_VARIANTS } = await import(`${T}/src/data/institutionDescVariants.js`);
+const { factsOf } = await import(`${T}/src/domain/facts/factsOf.js`);
+const dens = await import(`${T}/src/domain/density/densityCreateBoundary.js`); await dens.loadGenerationLawPayloads();
+const C = JSON.parse(readFileSync(`${S}/drafts/C.json`, 'utf8'));
+const keys = [...new Set(C.filter((r) => r.key.includes('institutionDescVariants')).map((r) => r.key.split('[joined] ')[1].trim()))];
+const out = {};
+for (const k of keys) {
+  const arr = INSTITUTION_DESC_VARIANTS[k]; if (!arr) { out[k] = { missing: true }; continue; }
+  const shared = Object.keys(INSTITUTION_DESC_VARIANTS).filter((q) => INSTITUTION_DESC_VARIANTS[q] === arr);
+  out[k] = { shared, variants: [...arr], holders: [] };
+}
+const byName = new Map(); // name -> keys of ours that share
+for (const [k, v] of Object.entries(out)) for (const q of v.shared || []) byName.set(q, k);
+for (const t of towns()) {
+  const r = t.rec; const f = factsOf(r);
+  const stress = (Array.isArray(r.stress) ? r.stress : r.stress ? [r.stress] : []).map((x) => x?.type ?? x);
+  for (const inst of r.institutions || []) {
+    const q = `${r.tier}|${inst.category}|${inst.name}`; const k = byName.get(q); if (!k) continue;
+    out[k].holders.push({ id: t.id, tier: r.tier, q, desc: inst.desc, terrain: r.config?.terrainType ?? r.terrain ?? null, culture: r.config?.culture ?? null, stress,
+      safety: r.economicState?.safetyProfile?.safetyLabel ?? null, prosperity: r.economicState?.prosperity ?? null, route: r.config?.tradeRouteAccess ?? null,
+      walls: f.walls, gate: f.gate, palisade: f.palisade, coast: f.water?.coast ?? f.coast, river: f.water?.river ?? f.river, magic: r.config?.magicExists, pop: r.population, status: inst.status ?? inst.state ?? null });
+  }
+}
+writeFileSync(`${S}/probe/house-keys.json`, JSON.stringify(out));
+for (const [k, v] of Object.entries(out)) {
+  const m = new Map(); for (const h of v.holders) count(m, h.tier);
+  console.log(`${k} | shared by ${v.shared.length}: ${v.shared.map((q) => q.split('|')[0]).join(',')} | holders ${v.holders.length} ${JSON.stringify([...m])}`);
+}
+const f0 = factsOf([...towns(['C'])][400].rec); console.log(Object.keys(f0).join(' '));

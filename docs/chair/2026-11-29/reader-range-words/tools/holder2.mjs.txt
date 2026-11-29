@@ -1,0 +1,14 @@
+import { towns, count, S } from './lib.mjs';
+const T = '/home/user/settlement-engine';
+const { SEAT_HOLDER_PATTERNS } = await import(`${T}/src/data/seatHolderLines.js`);
+const strs = (o, out = []) => { if (typeof o === 'string') out.push(o); else if (o && typeof o === 'object') for (const v of Object.values(o)) strs(v, out); return out; };
+let pages = 0; const rel = new Map(); const ex = []; const exS = [];
+for (const t of towns()) {
+  const all = strs(t.rec.powerStructure);
+  const s = all.find((x) => SEAT_HOLDER_PATTERNS.standing.some((re) => re.test(x))); if (!s) continue; pages++;
+  const hits = SEAT_HOLDER_PATTERNS.relation.map((re, i) => (all.some((x) => re.test(x)) ? i : -1)).filter((i) => i >= 0);
+  count(rel, hits.join(',') || 'none');
+  if (hits.includes(3) && ex.length < 2) ex.push(`${t.id} ${t.rec.name}: RELATION ROW "${all.find((x) => SEAT_HOLDER_PATTERNS.relation[3].test(x))}" | HOLDER'S CARD "${s.slice(-170)}"`);
+  if (exS.length < 2 && /Town Mayor/.test(s)) exS.push(`${t.id}: ${s.slice(-200)}`);
+}
+console.log('pages', pages, 'relation lines on the same page', JSON.stringify([...rel])); console.log(ex.join('\n')); console.log(exS.join('\n'));

@@ -1,0 +1,13 @@
+import { readFileSync } from 'node:fs';
+import { towns, count, S } from './lib.mjs';
+const T = '/home/user/settlement-engine';
+const pat = await import(`${T}/src/domain/people/patronage.js`);
+const ga = await import(`${T}/src/domain/display/governanceAccount.js`);
+const dens = await import(`${T}/src/domain/density/densityCreateBoundary.js`); await dens.loadGenerationLawPayloads();
+const pp = JSON.parse(readFileSync(`${S}/probe/pp-base.json`, 'utf8'));
+let none = 0; const hits = new Map(); const ex = {};
+const RE = { 'bought people inside the hall': /bought people inside the hall|have been bought by/, 'decides what the hall decides': /decides? what the hall decides|What the hall decides/, 'in the pocket': /in the [^.]*pocket/, 'an understanding with': /an understanding with/, 'purse not turned away': /purse offered in the right doorway/, 'worth buying': /worth buying|paid little enough to be bought/, 'the danger is in the hall': /the danger is in the hall/, 'hall words': /\bin the hall\b/ };
+for (const t of towns()) { const v = pat.dmPowerViewOf(t.rec); if (!v || v.hall?.rung !== 'none') continue; none++;
+  const said = `${ga.governanceAccountOf(t.rec)?.text || ''} ${Object.values(pp[t.id].power || {}).join(' ')}`;
+  for (const [k, re] of Object.entries(RE)) { const m = said.match(new RegExp(`[^.]*(?:${re.source})[^.]*\\.`)); if (m) { count(hits, k); (ex[k] ||= []); if (ex[k].length < 2) ex[k].push(`${t.id} ${t.rec.name}: ${m[0].trim()}`); } } }
+console.log('rung none pages', none); for (const [k, n] of hits) { console.log(`  ${k}: ${n}`); for (const e of ex[k]) console.log('      ', e); }

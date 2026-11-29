@@ -60,3 +60,53 @@ proof as a fact of the record, not of the page.
 
 **My three rewordings** were placed in the scratch pools and run as the drafts were: each fills in every name that
 reaches it (46, 27 and 35 names), and the same tests and lints pass.
+
+## 3. The seat sentence, the crisis marks and the two DM pools (16 lines; rows 1-4, 9-12, 17-20, 141-144; written 2026-11-29 06:03 UTC)
+
+**Counts: KEEP 5, FIX 7, DROP 4.**
+
+| key | born pages of 1,800 | what I found |
+|---|---|---|
+| the seat sentence | 1,751 named seats (49 empty) | 36 governing names, none plural. 112 are one person's office (Town Mayor 54, Elected Reeve 36, Feudal Appointee 22). 661 roles are six words or longer. 21 are occupied. |
+| `MARK_LINES` | 113 pages, 1,507 marked rows | Median 7 marked rows a page, most 78. The famine's mark falls on 53 house rows, the outbreak's on rows where the people go out. |
+| `CAPTURE_LINES.none` | 1,546 pages at this rung | Variant 0 on 1,326, variant 1 on 220. On 78 of them the same tab says the officials can be bought; on 10, "the danger is in the hall". |
+| `PATRONAGE_LINES.open` | 790 open rows | Rank one 536, three 236, two 15, steward 3. No "small" or "quarter" share occurs. 5 of 741 boosted powers are at odds with the ruler. |
+
+**Facts for the chair, not verdicts:**
+
+1. **A one-person office reads oddly TODAY in every pool that says "its seat", "the head of" or "sit in".** The page prints
+   "They are the ones who sit in the Town Mayor, and its word is theirs." (C:dp-town-1). The drafts inherit it; I fixed
+   only where a draft made it worse.
+2. **No second wording is drafted for the fifth mark, "Curtailed by the siege."** (371 marked rows). A besieged place on the
+   second wording would print the new mark on its stopped rows and today's on its curtailed rows.
+3. **The door chips keep one word a kind** (`crisisStoppedRow.js :: STOPPED_WORD`: stopped, curtailed, scarce). Under a
+   second wording the chip beside a service's name and the mark before its row no longer share a word.
+4. **The free rung holds one fact, said three ways already.** A new line either says it a fourth way or says more than the
+   rung holds. Two of the four drafts said more (money, fair hearings) and the same tab denies both on 78 pages. My fix
+   of row 17 states the rung's third fact (the ruler is not itself criminal), which no line states today.
+5. **The seat pool and the two DM pools have no draw to place a line in** (they are picked by rule or by hash). So my fixes
+   there were filled by the files' own helpers and read; they were not run through a pool.
+
+## 4. The other birth pools (24 lines; rows 49-52, 113-116, 129-132, 161-164, 189-192, 285-288; written 2026-11-29 06:03 UTC)
+
+**Counts: KEEP 5, FIX 10, DROP 9.**
+
+| key | born pages of 1,800 | what I found |
+|---|---|---|
+| `STANDARD_PATROL` | 708 (town 238, metropolis 230, city 229, village 11) | The force is two bodies on 522. Its own card keeps it to the night on 183. The safety line beside it speaks of after-dark risk on 443. |
+| `NO_WATCH_SMALL` | 739 (thorp 298, village 221, hamlet 220) | 133 distinct safety lines print beside it. 10 pages are occupied. 54 villages hold a market. |
+| `SEAT_HOLDER_LINES.standing` | 787, under 32 forms | The relation row beside it prints "Whoever comes before the {form} comes before {holder}." on 108. |
+| the iron hook | 422 | "Blacksmiths (3-10)" on 312, no smith house on 71. |
+| `MIXED_CORNERS` | 661 | An organised criminal structure on 408; a crime wave on 122. |
+| `MODERATE_WALLS` | 528 | Stone walls with a gate and a guard 451; palisades with no gate 77, of which 42 have no guard. |
+
+**The kinds of fault here:**
+
+1. **A frame of the guard line that drops what the line is for.** The slot is the place's judgment of its patrol. Row 49 keeps
+   half of a standing frame and loses the judgment.
+2. **A line true by day only, or with a guard only, drafted with no atom.** Rows 50, 51 and 288 are right once they carry
+   the atoms their sisters already carry (`force walks by day`; `guardPresence`, no `palisade`).
+3. **A line the pool cannot gate.** The safety line prints on shared pages, so no row may read a crime fact. Rows 189 and 190
+   speak of how much crime there is; one is dropped and one loses its claim.
+4. **A line the same tab already says** (rows 115, 131), or denies (rows 114, 286).
+5. **Small things:** three seat-holder lines lack their full stop; "the smith" stands where three to ten forges do.

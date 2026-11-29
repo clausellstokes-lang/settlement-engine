@@ -1,0 +1,44 @@
+// The seat sentence: who reaches it, what fills it, and each drafted line (and twin) filled for every reaching town.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { towns, count, top, S } from './lib.mjs';
+const T = process.argv[2];
+const ga = await import(`${T}/src/domain/display/governanceAccount.js`);
+const ps = await import(`${T}/src/domain/dossier/powerStrata.js`);
+const { pluralPowerName } = await import(`${T}/src/data/people/powerSentenceName.js`);
+const dens = await import(`${T}/src/domain/density/densityCreateBoundary.js`); await dens.loadGenerationLawPayloads();
+const dl = new Map(JSON.parse(readFileSync(`${S}/probe/dl-base.json`, 'utf8')).map((r) => [r.id, r]));
+const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+const DRAFT = {
+  1: ['Orders in {place} go out in the name of {ruler}. {who} sits at its head.', "Orders in {place} go out in the name of {ruler}, but only with the occupiers' leave. {who} sits at its head."],
+  2: ['Asked who governs {place}, people name {ruler}. Its seat is held by {whoEnd}.', 'Asked who governs {place}, people name the occupiers first, then {ruler}. Its seat is held by {whoEnd}.'],
+  3: ['{Ruler} governs {place}. When it is blamed or thanked, the name people use is {whoEnd}.', '{Ruler} answers to the occupiers of {place}. When it is blamed or thanked, the name people use is {whoEnd}.'],
+  4: ['{Ruler} governs {place}. Its seat has one holder at a time, and today that is {whoEnd}.', '{Ruler} answers to the occupiers of {place}. Its seat has one holder at a time, and today that is {whoEnd}.'],
+};
+const rows = []; const rulers = new Map(), roles = new Map(), kinds = new Map();
+for (const t of towns()) {
+  const r = t.rec; const chain = ps.rulingChainOf(r); const governing = chain.power?.name ?? null;
+  const acc = ga.governanceAccountOf(r); const stress = ga.governanceStressTypesOf(r);
+  const o = { id: t.id, size: t.size, name: r.name, governing, npc: chain.npc ? { name: chain.npc.name, role: chain.npc.role } : null, absence: chain.absence?.kind ?? null, text: acc?.text ?? null, occupied: stress.includes('occupied'), stress, label: r.powerStructure?.publicLegitimacy?.label ?? null };
+  if (governing && chain.npc?.name) {
+    count(kinds, 'named seat'); count(rulers, `${governing}${pluralPowerName(governing) ? ' [PLURAL]' : ''}`); count(roles, String(chain.npc.role ?? '').split(/\s+/).length > 5 ? 'LONG: ' + chain.npc.role : (chain.npc.role ? 'short' : 'NO ROLE'));
+    const ruler = ga.powerNameInProse(governing); const role = String(chain.npc.role ?? '').trim(); const nm = String(chain.npc.name).trim();
+    const slots = { place: r.name, ruler, Ruler: cap(ruler), who: role ? `${nm}, ${role},` : nm, whoEnd: role ? `${nm}, ${role}` : nm };
+    o.filled = Object.fromEntries(Object.entries(DRAFT).map(([k, [a, b]]) => [k, (o.occupied ? b : a).replace(/\{(\w+)\}/g, (_m, s) => slots[s] ?? `{${s}}`)]));
+    o.first = acc.text.split('. ').slice(0, 2).join('. ');
+  } else count(kinds, governing ? (chain.absence?.kind ?? 'unnamed seat') : 'no governing power');
+  rows.push(o);
+}
+writeFileSync(`${S}/probe/seat.json`, JSON.stringify(rows));
+console.log('kinds', JSON.stringify([...kinds]));
+console.log('rulers', JSON.stringify(top(rulers, 70)));
+console.log('roles', JSON.stringify(top(roles, 30)));
+const occ = rows.filter((r) => r.occupied && r.filled); console.log('occupied with a named seat:', occ.length);
+for (const r of occ.slice(0, 3)) console.log('  ', r.id, '|', r.text.slice(0, 200), '\n     1:', r.filled[1], '\n     2:', r.filled[2], '\n     3:', r.filled[3], '\n     4:', r.filled[4]);
+// the Daily Life line of the same page
+let p2diff = 0, v0 = 0, anyAsk = 0; const ex = [];
+for (const r of rows) { if (!r.filled) continue; const d = dl.get(r.id); const out = d.slots.outsider_impressions;
+  if (/^Ask who decides things here, and the answer is /.test(out)) { anyAsk++; if (d.topPower && d.topPower.name !== r.governing) { p2diff++; if (ex.length < 3) ex.push(`  ${r.id} ${r.size} ${r.name}: POWER TAB "${r.filled[2]}" | DAILY LIFE "${out.split('. ')[0]}."`); } }
+  if (/^Ask who decides things here, and a visitor hears more than one name/.test(out)) { v0++; if (ex.length < 5) ex.push(`  ${r.id} ${r.size} ${r.name}: POWER TAB "${r.filled[2]}" | DAILY LIFE "${out.split('. ')[0]}."`); } }
+console.log(`named-seat pages whose Daily Life already prints "Ask who decides things here, and the answer is ...": ${anyAsk}, naming another power than the ruler: ${p2diff}; printing "a visitor hears more than one name": ${v0}`); console.log(ex.join('\n'));
+const lead = new Map(); for (const r of rows) if (r.filled) { const d = dl.get(r.id); count(lead, d.power ? (d.topPower.name === r.governing ? 'top power is the ruler' : 'top power is another') : (/more than one|No single name|Several powers|more than one door|one pair of hands|no single master/.test(d.slots.outsider_impressions) ? 'no clear lead said' : 'nothing said')); }
+console.log('Daily Life power part on named-seat pages:', JSON.stringify([...lead]));

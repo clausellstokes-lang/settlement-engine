@@ -1,0 +1,20 @@
+import { towns, count, S } from './lib.mjs';
+const T = '/home/user/settlement-engine';
+const pat = await import(`${T}/src/domain/people/patronage.js`);
+const ga = await import(`${T}/src/domain/display/governanceAccount.js`);
+const ps = await import(`${T}/src/domain/dossier/powerStrata.js`);
+const N = await import(`${T}/src/data/people/powerSentenceName.js`);
+const L = await import(`${T}/src/data/people/dmPowerLines.js`);
+const dens = await import(`${T}/src/domain/density/densityCreateBoundary.js`); await dens.loadGenerationLawPayloads();
+let boosts = 0, est = 0; const ex = []; const ties = new Map(); const seatEx = [];
+for (const t of towns()) {
+  const r = t.rec; const v = pat.dmPowerViewOf(r); if (!v) continue;
+  const chain = ps.rulingChainOf(r); const governing = chain.power?.name;
+  const acc = ga.governanceAccountOf(r);
+  if (seatEx.length < 2 && /Town Mayor/.test(governing || '') && chain.npc?.name) seatEx.push(`  ${t.id} ${r.name}: today "${acc.text.split('. ').slice(0, 2).join('. ')}." | draft 1 "Orders in ${r.name} go out in the name of the Town Mayor. ${chain.npc.name}, ${chain.npc.role}, sits at its head."`);
+  for (const b of v.boosts || []) { if (b.hidden) continue; boosts++;
+    const e = (acc?.estranged || []).find((x) => x.name === b.powerName); if (!e) continue; est++; count(ties, e.tie);
+    const lead = v.rulingThree.flatMap((f) => f.lends.filter((l) => l.powerName === b.powerName).map((l) => ({ f, l })))[0];
+    if (ex.length < 4 && lead) ex.push(`  ${t.id} ${t.size} ${r.name} [${e.tie}]: DM PANEL (draft 143) "While ${lead.f.name}, ${L.patronPlace(lead.f.rank, governing)}, holds ${L.shareWords(lead.l.share)} in ${N.powerNameWithArticle(b.powerName)}, ${N.powerNameWithArticle(b.powerName)}${N.powerPossessive(b.powerName).slice(N.powerSentenceName(b.powerName).length)} requests to ${N.powerNameWithArticle(governing)} are seldom refused." | POWER TAB "${acc.text.slice(0, 380)}"`); }
+}
+console.log(`open boosts rows ${boosts}; the boosted power is estranged from the ruler on ${est}`, JSON.stringify([...ties])); console.log(ex.join('\n')); console.log(seatEx.join('\n'));

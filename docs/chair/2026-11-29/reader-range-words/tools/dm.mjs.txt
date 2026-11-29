@@ -1,0 +1,57 @@
+// The DM pools: the hall's rung and line, the patronage rows, and each drafted line filled by the file's own helpers.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { towns, count, top, S } from './lib.mjs';
+const T = process.argv[2];
+const pat = await import(`${T}/src/domain/people/patronage.js`);
+const hc = await import(`${T}/src/domain/people/hallCapture.js`);
+const L = await import(`${T}/src/data/people/dmPowerLines.js`);
+const N = await import(`${T}/src/data/people/powerSentenceName.js`);
+const ga = await import(`${T}/src/domain/display/governanceAccount.js`);
+const dens = await import(`${T}/src/domain/density/densityCreateBoundary.js`); await dens.loadGenerationLawPayloads();
+const pp = JSON.parse(readFileSync(`${S}/probe/pp-base.json`, 'utf8'));
+const the = (n, start = false) => N.powerNameWithArticle(n, start);
+const theOwn = (n) => `${the(n)}${N.powerPossessive(n).slice(N.powerSentenceName(n).length)}`;
+const agree = (n, a, b) => N.powerVerb(n, a, b);
+const CAP = {
+  17: (f) => `${the(f.ruler, true)} ${agree(f.ruler, 'takes', 'take')} no money and no orders from a criminal house.`,
+  18: (f) => `A complaint against a criminal, brought to ${the(f.ruler)}, is heard like any other.`,
+  19: (f) => `None of those who lead ${the(f.ruler)} has a hidden tie to a criminal house.`,
+  20: () => 'Whatever trouble crime brings here, it does not start in the hall.',
+};
+const PAT = {
+  141: (f) => `${f.name}, ${L.patronPlace(f.rank, f.ruler)}, also holds ${L.shareWords(f.share)} in ${the(f.power)}, so ${the(f.ruler)} ${agree(f.ruler, 'hears', 'hear')} what ${the(f.power)} ${agree(f.power, 'wants', 'want')} early.`,
+  142: (f) => `When ${the(f.ruler)} and ${the(f.power)} want different things, ${f.name}, ${L.patronPlace(f.rank, f.ruler)}, has ${L.shareWords(f.share)} in ${the(f.power)} to think of.`,
+  143: (f) => `While ${f.name}, ${L.patronPlace(f.rank, f.ruler)}, holds ${L.shareWords(f.share)} in ${the(f.power)}, ${theOwn(f.power)} requests to ${the(f.ruler)} are seldom refused.`,
+  144: (f) => `${f.name}, ${L.patronPlace(f.rank, f.ruler)}, holds ${L.shareWords(f.share)} in ${the(f.power)}, so what ${the(f.power)} ${agree(f.power, 'gains', 'gain')} is partly ${f.name}'s own gain.`,
+};
+const rungs = new Map(), noneVar = new Map(); const rows = []; const lendPowers = new Map(), ranks = new Map(), shares = new Map(), boostW = new Map();
+let noneBought = 0, nonePages = 0; const exBought = []; const exPat = [];
+for (const t of towns()) {
+  const r = t.rec; let v = null; try { v = pat.dmPowerViewOf(r); } catch (e) { v = null; }
+  if (!v) continue;
+  const rung = v.hall?.rung; count(rungs, rung);
+  const hall = hc.hallCaptureOf(r);
+  if (rung === 'none') {
+    nonePages++;
+    const f = { ruler: hall.ruler || 'the ruling power', agents: hall.agents, rulerCriminal: hall.rulerCriminal, underworld: hall.underworld };
+    const existing = L.CAPTURE_LINES.none.map((fn) => fn(f)); const at = existing.indexOf(v.hall.line); count(noneVar, at);
+    const acc = ga.governanceAccountOf(r)?.text || ''; const under = Object.values(pp[t.id].power || {}).join(' ');
+    const said = `${acc} ${under}`;
+    const m = said.match(/[^.]*\b(bought|pocket|purse|bribe|paid little|paid next to nothing|worth buying|an understanding with|protection|pays? (for|off))\b[^.]*\./i);
+    if (m) { noneBought++; if (exBought.length < 6) exBought.push(`  ${t.id} ${t.size} ${r.name}: "${CAP[17](f)}" | "${CAP[18](f)}" | SAME PANEL OR TAB: "${m[0].trim()}"`); }
+    rows.push({ id: t.id, size: t.size, ruler: f.ruler, variant: at, filled: Object.fromEntries(Object.entries(CAP).map(([k, fn]) => [k, fn(f)])) });
+  }
+  for (const face of v.rulingThree) for (const l of face.lends) { if (l.kind !== 'open') continue; count(lendPowers, l.powerName); count(ranks, String(face.rank)); count(shares, L.shareWords(l.share));
+    const f = { name: face.name, rank: face.rank, ruler: hall.ruler, power: l.powerName, share: l.share, boost: l.boost };
+    if (exPat.length < 400) exPat.push({ id: t.id, rank: face.rank, today: l.line, ...Object.fromEntries(Object.entries(PAT).map(([k, fn]) => [k, fn(f)])) }); }
+  for (const b of v.boosts || []) count(boostW, String(b.line).replace(/^.*?(a little stronger|much stronger|about twice as strong|far stronger).*$/, '$1'));
+}
+writeFileSync(`${S}/probe/dm.json`, JSON.stringify({ rows, exPat }));
+console.log('rungs', JSON.stringify([...rungs]), '| variant printed at rung none', JSON.stringify([...noneVar]));
+console.log(`rung none pages ${nonePages}; the same tab says someone is bought, in a pocket or for sale on ${noneBought}`); console.log(exBought.join('\n'));
+console.log('open lends rows by rank', JSON.stringify([...ranks]), 'shares', JSON.stringify([...shares]));
+console.log('powers lent to', JSON.stringify(top(lendPowers, 40)));
+console.log('boost words in the boosts block', JSON.stringify([...boostW].slice(0, 8)));
+const worst = exPat.filter((e) => /'s?' |s's|Town Mayor|Elected Reeve|Feudal Appointee|steward/.test(e[143] + e[144] + e[141])).slice(0, 6);
+for (const e of [...exPat.slice(0, 2), ...worst]) console.log(`  ${e.id} rank ${e.rank}\n     today: ${e.today}\n     141: ${e[141]}\n     142: ${e[142]}\n     143: ${e[143]}\n     144: ${e[144]}`);
+const mayors = rows.filter((x) => /Town Mayor|Elected Reeve|Feudal Appointee/.test(x.ruler)); console.log('rung none under a one-person office:', mayors.length); if (mayors[0]) console.log('  ', JSON.stringify(mayors[0].filled));
