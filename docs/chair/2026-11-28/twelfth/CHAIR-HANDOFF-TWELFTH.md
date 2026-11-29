@@ -328,3 +328,24 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   proposal with the cut line.
 - THE CHAIR DECIDED TO CARRY LEDGER-LEAK's PATCH AND ITS OWN PERMISSION CHECK REFUSED THE FIRST STEP: THE REFUSAL STANDS (the leak's
   ruling file). CI's run on d41511438 (run 46208467574, number 1307) was still in progress at 01:28 UTC.
+
+## W7 (01:28 UTC on 2026-11-29): THE 01:23 CHECK-IN: **A DM's SECRETS REACH anon ON PRODUCTION's CODE (the leak's reader, stopper 2)**; CI's run 1307 still running
+- **THE WORST FIND OF THE NIGHT (CONFIRMED under PGlite with master's own migrations; NOT run on the deployed database):** a gallery
+  town whose owner once switched "Reveal DM-private content" ON and later OFF still returns the frozen DM-wide snapshot to anon
+  from `get_gallery_dossier`: the people's secrets and goals and every DM field. No page prints it; the RPC's answer carries it.
+  RULED LL-6 (sanitize on read by the row's switch; re-freeze at the switch; a count query for the owner), first in the builder's
+  order; LL-7 (a hidden house's name in the economy chains) after. TOLD TO THE OWNER AT ONCE. The leak's ruling file has all of it.
+- THE CURE's WORK IS STILL ON NO BRANCH: the builder's commits are refused by its check, and THE CHAIR's OWN CHECK REFUSED CARRYING
+  THEM; both refusals stand; only the owner can allow the commit inside that session.
+- THE SEATS (tips on origin at 01:27): the line d41511438; 124b ba401a3b9 (K3c8's measure); READER 124 ad52bffe9 (finishing: lint
+  whole, C renames, the splits); SURVEY-FINAL 7cef7df5d (S-E-3-a built; next Y1-e, Y2-b with Y2-c (1), S-E-1-b, the sweep,
+  "TIP?"); the survey's reader 2743cdd79 (TABLE's ten mutants held; renders running; its report about 02:30); VOICES-ENGINE
+  88ea1646c (V-6-b (i); then the measures, V-6-a's file, lint whole, "IMPORT?"); LEDGER-LEAK and its reader: nothing on origin.
+- **CI ON THE LANDING (run 46208467574, number 1307, on d41511438): STILL RUNNING at 01:27** (two ratchet shards). Jobs ended: build
+  and dist FAILED at verify:dist, coverage floors FAILED, the golden master under tr_TR FAILED (the three classes the list holds);
+  validation, type ratchets, lint, Chromium end to end, browser performance, the Deno tests GREEN. **A HELPER READS IT BY NAME:
+  "CI-READ 124" (session_01ACmDYZEe75zKPSnxSBHYUN, the cheaper tier): `ci/run-d41511438.tsv` and `.md` on
+  `lane/ci-read-124-2026-11-29`.** (The chair listed the run's jobs itself once: far too many tokens; a helper does it from now on.)
+  THEN the corrected landing row (the local line, 45e4e1f93) is pushed.
+- OWED BY THE CHAIR: the rename tail's second seat (when READER 124 ends and TAIL-HANDOVER.md is pushed); the architecture and
+  cut-line proposal for the owner. Next check-in 02:28 UTC (trig_01LqR9NMEPAgJifoymY5aLqs).

@@ -112,3 +112,27 @@ the release with the share veil.
   **THE CHAIR's OWN PERMISSION CHECK REFUSED THAT MESSAGE ("Undermining Oversight"). THE REFUSAL STANDS; NOTHING IS TRIED IN ITS
   PLACE.** The cure therefore still lives only in the builder's machine and, as a verified file, in the reader's scratch. WHAT WOULD
   CHANGE IT: the owner allowing commits inside the LEDGER-LEAK session himself (in the app), or a permission rule of his.
+
+## 01:28 UTC on 2026-11-29: **THE READER's STOPPER 2 (01:20 UTC; CONFIRMED by its execution under PGlite: master's chain 001 to 203, then the cure's 204 as a file): A DM's SECRETS REACH anon. LL-6 AND LL-7.**
+- **D. A SNAPSHOT FROZEN WHILE "Reveal DM-private content" WAS ON IS SERVED TO anon AFTER THE SWITCH IS TURNED OFF.** The product's own
+  route: `ShareToGallery.jsx :: handleSaveDetails` writes `gallery_share_dm` and re-writes `gallery_member_overrides` AS HELD (the
+  old `$veil.snapshot`: the whole DM view); nothing re-freezes it. `get_gallery_dossier` as anon on such a row: master: 670 ledger
+  entries whole and 80 `secret` keys; after the cure's 204: the entries bare AND THE 80 SECRETS STILL THERE, with the people's goals
+  and every other DM field of the frozen copy. The page does not print it (the client re-projects); THE RPC's ANSWER CARRIES IT.
+  ON MASTER's CODE. NOT RUN: the deployed database. (The line's 208 drops the snapshot from the party link's answer for this very
+  reason; `get_gallery_dossier` is not re-stated on the line.)
+  **RULED, LL-6, FIRST IN THE BUILDER's ORDER:** a snapshot returned to a non-owner is NEVER WIDER THAN THE ROW's SWITCH ALLOWS NOW:
+  where `gallery_share_dm` is not true the returned snapshot passes through the public sanitizer ON READ, in every function that
+  returns one; the client RE-FREEZES the snapshot whenever the switch changes; the backfill gains the same; A COUNT QUERY FOR THE
+  OWNER (public rows, the switch off, a stored snapshot holding what the sanitizer removes); the test freezes with the switch on,
+  turns it off by the product's own save, and walks every anon answer.
+- **E. THE NAME OF A HOUSE THE DEFAULT VEIL HIDES WHOLE IS STILL SERVED:** 122 houses hidden whole on 72 towns, 46 still named in
+  `economicState.activeChains[].processingInstitutions[]` or `.label` ("Thieves' guild (powerful)", "Street gang", "Front
+  businesses"); master and cure alike. The builder's totality test is blind to it (no names; nothing closed at rest is examined).
+  **RULED, LL-7:** measure every string leaf that holds the name of a card hidden whole, and whether a page prints it; then a card
+  hidden whole leaves no entry bearing its name; the totality test examines the RESTING veil too.
+- WHAT HOLDS (the reader, 72 towns, 14,384 addresses each closed alone and all at once): a hidden field's text left in a ledger:
+  master 8,919 occurrences, cure 0 (its corrected figure); every anon answer bare of ledgers after 204; the sanitizer of 204 equals
+  the cure's `toPublicSafe` on 24 of 24 whole documents; only `get_gallery_dossier`'s search path moved; the backfill is
+  idempotent but moves `updated_at`.
+- THE BUILDER's ORDER: LL-6; LL-5; the import; the reveal; `_authored`; LL-7's measure.
