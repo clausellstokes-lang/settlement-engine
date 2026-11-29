@@ -527,6 +527,19 @@ describe('V-9 (3): two risings on one page both speak (the chair\'s crisis.risin
   }
 });
 
+describe('V-9 (4): a house of the inn family WITHOUT BEDS gives its welcoming keeper a line (the chair\'s inn-ordinary.9)', () => {
+  // at 0644fa715 these cards stood `no-speaker`: every welcoming version of the pool named a card word (lodging, company,
+  // food and drink) the house refuses; the second's house holds no catalogue id on the record, so every card word refuses it
+  for (const [seed, settType, k] of [['dp-village-27', 'village', 'institution:stable_master'], ['dp-town-43', 'town', 'person:npc_public_bathhouse']]) {
+    it(`${seed} ${k}: the welcoming keeper speaks, by the family\'s one line naming no card word`, () => {
+      const plan = voicePlanOf(generateBorn(seed, settType), { audience: OWNER_AUDIENCE });
+      expect(plan.outcome.get(k), `${seed} ${k}`).toBe('quote');
+      expect(plan.quotes.get(k)?.lineId, `${seed} ${k}`).toBe('SAID.inst.inn-ordinary.9');
+      expect(plan.quotes.get(k)?.text).toBe('Strangers get the same welcome as anyone else here.');
+    });
+  }
+});
+
 describe('THE LIAR (ruling 11)', () => {
   it('is at most one a town: a lawful person with a criminal tie, on their own house\'s card, with the DM\'s note', () => {
     let seen = 0;

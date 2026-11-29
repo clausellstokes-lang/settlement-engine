@@ -405,6 +405,13 @@ export const SAID_LINES = deepFreeze({
         cautious: { text: 'The doors here don\'t lock properly, and everyone knows it.', card: ['lodging'] },
         dismissive: { text: 'Snoring through every wall.', card: ['lodging'] },
       } },
+    { id: 'SAID.inst.inn-ordinary.9', speaker: ['keeper', 'works-there'],
+      versions: {
+        welcoming: { text: 'Strangers get the same welcome as anyone else here.' },
+        transactional: { text: 'Folk who only pass through rarely spend much.' },
+        cautious: { text: 'Not everyone passing through gives their real name.' },
+        dismissive: { text: 'In, out, and never a thank-you.' },
+      } },
   ],
   'institution.learning-ordinary': [
     { id: 'SAID.inst.learning-ordinary.1', speaker: ['keeper', 'works-there'],

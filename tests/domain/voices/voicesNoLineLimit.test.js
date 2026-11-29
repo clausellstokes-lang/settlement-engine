@@ -22,7 +22,8 @@ import { TEMPERS } from '../../../src/domain/voices/voicePlan.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
 /** Each pool's fewest lines for one mouth and temper, frozen at 90c8662d7 (a pool that shrinks below its row reds); crisis.rising
- *  re-printed 1 -> 2 by V-9 (3) (the chair's crisis.rising.6, a second `anyone` line). */
+ *  re-printed 1 -> 2 by V-9 (3) (the chair's crisis.rising.6, a second `anyone` line), institution.inn-ordinary 8 -> 9 by V-9 (4)
+ *  (inn-ordinary.9). */
 const FEWEST = Object.freeze({
   'crisis.debt': 5,
   'crisis.faith': 5,
@@ -43,7 +44,7 @@ const FEWEST = Object.freeze({
   'institution.field-ordinary': 5,
   'institution.grain-ordinary': 1,
   'institution.hall-ordinary': 8,
-  'institution.inn-ordinary': 8,
+  'institution.inn-ordinary': 9,
   'institution.learning-ordinary': 5,
   'institution.market-ordinary': 8,
   'institution.pit-ordinary': 5,

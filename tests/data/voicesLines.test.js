@@ -16,11 +16,11 @@ import { CELL_READING, CHANGED_WORDS, CLASS_ANSWERS, NEEDS_ATOM, routeOf, NOUN_D
 const said = Object.entries(SAID_LINES).flatMap(([pool, rows]) => rows.map((row) => ({ pool, row })));
 const liar = Object.entries(LIAR_LINES).flatMap(([group, rows]) => rows.map((row) => ({ group, row })));
 
-describe('the said lines (the first load, 197 lines, and the second writers\' 65, 48, 5 and A3\'s 6, B3\'s 5, and the chair\'s 1, appended: 327 in 54 pools)', () => {
+describe('the said lines (the first load, 197 lines, and the second writers\' 65, 48, 5 and A3\'s 6, B3\'s 5, and the chair\'s 2, appended: 328 in 54 pools)', () => {
   it('holds every line of the writer once, filed by its kind and state', () => {
-    expect(said).toHaveLength(197 + 65 + 48 + 5 + 6 + 5 + 1); // and writer A's five for the infiltrated crisis's own pool (V-3 (A)); A3's six, B3's five; the chair's crisis.rising.6 (V-9 (3))
+    expect(said).toHaveLength(197 + 65 + 48 + 5 + 6 + 5 + 2); // and writer A's five for the infiltrated crisis's own pool (V-3 (A)); A3's six, B3's five; the chair's crisis.rising.6 (V-9 (3)) and inn-ordinary.9 (V-9 (4))
     expect(Object.keys(SAID_LINES)).toHaveLength(54);
-    expect(new Set(said.map(({ row }) => row.id)).size).toBe(327);
+    expect(new Set(said.map(({ row }) => row.id)).size).toBe(328);
     const ABBR = { inst: 'institution', trad: 'tradition' };
     for (const { pool, row } of said) {
       const [, kind, state] = /^SAID\.(\w+)\.([\w-]+)\.\d+$/.exec(row.id) || [];
@@ -30,6 +30,8 @@ describe('the said lines (the first load, 197 lines, and the second writers\' 65
     }
   });
 
+  // every line holds ALL FOUR tempers: the plan reads `l.versions[temper]` without a guard (`voicePlan.js :: domainOf`, the
+  // V-9 (4) correction), so a missing temper would throw on a page; this case, and the liar lines' below, keep it from one
   it('gives every line four non-empty versions, one a stored disposition, and a speaker rule', () => {
     for (const { row } of said) {
       expect(Object.keys(row.versions)).toEqual([...TEMPERS]);
@@ -183,6 +185,22 @@ describe('THE CHAIR\'S LINES (C4-chair-lines.tsv): each ruled by the chair in it
     });
     for (const t of TEMPERS) {
       expect(r?.versions[t].crisis, `${t}: no crisis gate`).toBeUndefined();
+      expect(r?.versions[t].ineligible, `${t}: eligible`).toBeUndefined();
+    }
+  });
+  it('V-9 (4), ruled 03:58 UTC 2026-11-29: inn-ordinary.9, keeper and works-there as its sisters, NO card word, true of every house of the family', () => {
+    const r = row('SAID.inst.inn-ordinary.9');
+    expect(r?.speaker).toEqual(row('SAID.inst.inn-ordinary.8')?.speaker);
+    expect(r?.speaker).toEqual(['keeper', 'works-there']);
+    expect(Object.fromEntries(TEMPERS.map((t) => [t, r?.versions[t].text]))).toEqual({
+      welcoming: 'Strangers get the same welcome as anyone else here.',
+      transactional: 'Folk who only pass through rarely spend much.',
+      cautious: 'Not everyone passing through gives their real name.',
+      dismissive: 'In, out, and never a thank-you.',
+    });
+    for (const t of TEMPERS) {
+      expect(r?.versions[t].card, `${t}: no card word`).toBeUndefined();
+      expect(r?.versions[t].cardNot, `${t}: no negated card word`).toBeUndefined();
       expect(r?.versions[t].ineligible, `${t}: eligible`).toBeUndefined();
     }
   });

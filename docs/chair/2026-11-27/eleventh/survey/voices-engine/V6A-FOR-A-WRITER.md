@@ -92,6 +92,14 @@ pool; C 313 / V 354 had no lawful person; C 413 / V 368 had every person who cou
 | institution.inn-ordinary | 13 | 13 | every welcoming version of the pool names a card word (lodging, company, food and drink) that the family's houses WITHOUT BEDS refuse: the welcoming keeper of a stable, toll bridge, carriers' hall or guild, pack animal trader, caravaneer's post, post relay, stable yard or district, and the public bathhouse. ONE LINE OWED (the chair's V-9 (4) (b)): a draft is with the chair |
 | crisis.seat | 3 | 1 | NO LINE TAKES THIS MOUTH: the first of the order is of the seat, and the pool takes `not-seat` alone. They stand, BY RULING V-2 (the chair's V-9 (4) (c)) |
 
+- A HOUSE WITHOUT A CATALOGUE ID HOLDS NO CARD WORD (named by the chair, 04:03 UTC: for the ids' lane and after; a house's
+  kind read from its name is K7's class). 11 of the 26 inn cards hold `catalogId: null` on the record, so every card word
+  refuses them whatever the house is (a public bathhouse would hold `company` with its id): C dp-village-47, dp-village-88,
+  dp-village-133 (person cards of a stable master), dp-village-114 ("Pack animal trader"), dp-village-140 (a pack animal
+  trader), dp-town-43 (the public bathhouse), dp-city-12 ("Post relay station"); V dp-village-80 ("Pack animal trader"),
+  dp-village-102, dp-village-145 (a stable master), dp-town-17 (the public bathhouse). Not built. `inn-ordinary.9` (the
+  chair's line, naming no card word) gives them a voice.
+
 | corpus | town | card | pool | first (tier, temper) | stage | words refused |
 |---|---|---|---|---|---|---|
 | C | dp-thorp-101 | crisis:crisis.politically_fractured | crisis.seat | npc_shepherd_collective (0, welcoming) | no line takes this mouth | - |
