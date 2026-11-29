@@ -557,3 +557,7 @@ being executed; TOLD TO THE OWNER as not yet fully measured. On the prerelease l
   cannot be made secret (a sentence for his veto); towns already public: no cure short of telling their owners (his); "patch 7"
   measured by the leak's builder, not built. SURVEY: TABLE's `factLayers` cured by the pool table (layer 6); three reds by their
   doors. VOICES: V-9 (4) measured (26 gap cards voiced; net +21 quotes); V-9 (11): four surviving mutants get tests.
+- 04:56 UTC on 2026-11-29: **VOICES: V-9 (12): a real town meets the no-line limit through V-9 (4)'s own line; THE CHAIR's RULING (i) IS REVERSED:
+  `couldSay` asks with `taken`; `speak()` draws before it counts and spends.** **LEAK: the reader holds 6c part of the cure (9 of
+  119 towns without it); LL-7's names narrowed to roster houses hidden whole (the patch withheld too much through default-hidden
+  lists); PATCH 6 REVISION 4 owed; "patch 7" (the seed's oracle) measured after it.**

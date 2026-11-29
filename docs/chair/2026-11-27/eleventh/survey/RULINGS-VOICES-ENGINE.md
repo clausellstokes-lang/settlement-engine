@@ -579,3 +579,21 @@ its 1,800 count running. (2)'s audience question ANSWERED BY EXECUTION: the plan
 12): no reader's page prints a quote; no cure. `.9`'s 26 prints: 10 kept (the two consensus ids), 16 moved to another secure-seat
 line; speakers 0. V-9 (10) (the seat's own card on split-seat towns: 418 | 369 towns; 68 | 68 false quotes) is ruled in direction
 (both rows are of the seat) and queued, measure first.
+
+### V-9 (12): THE READER's STOPPER ON fb28eb1f8; RULING (i) REVERSED; THE PLANNER CHANGES (04:56 UTC on 2026-11-29)
+**THE FAULT (the reader's re-plan of all 1,800: no-line C 0, V 1):** V dp-village-80 (Chandragarh), Institutions tab: the Pack
+animal trader's card prints `inn-ordinary.9` W; the Carriers' hiring hall's welcoming keeper can say that line alone and it is
+taken: the card is drawn, its speaker spent, it prints nothing AND counts on the tab, so the Stable master's card is `capped` and
+loses the quote it printed at d9fcec972. `fewestOf` reads mouth and temper, never card words: such a keeper can say one line, not
+9 (the reader's item 8). The chair had ruled "no planner change … if it shows a real town, I rule again".
+**RULED:** (a) `couldSay` asks the door WITH the page's `taken` so far ("can say a line still free"); V-6 then passes the card to
+the next who can. (b) `speak()` draws the line BEFORE it counts the tab and spends the mouth: a card with no line is silent, takes
+no place and spends nobody. (c) the limit's test re-pointed, said. No new line is written. Proofs: no-line 0 | 0 on the 1,800; V
+dp-village-80 three quotes; the whole move against fb28eb1f8 listed; both sets of 150 two-rising towns still 0; V-6-b's chain test
+with a fourth link (a line taken). ORDER: (12), then (10), (11), the items 5 to 9.
+**V-9 (11), the reader's mutants (40 of its own; 30 red):** four survive and move the plan: the liar keeps a house not in the
+roster; `couldSay(card, n, false)` in V-6's filter (37 | 20 towns); V-1 (a)'s exclude emptied (18 | 7); `FAMILY_GROUPS.trade`
+widened (9 | 12 liar lines): one test each. The no-one-body count is 8 quoted (3 | 5).
+**V-9 (4) measured (the builder, fb28eb1f8):** the inn's no-speaker cards 13 | 13 to 0; quotes 4,790 to 4,801 and 4,581 to 4,591;
+20 | 21 already-printed inn quotes now draw `.9`; 4 | 0 moved to another old line on a card whose speaker moved; 2 | 2 lost;
+speakers moved 19 | 15 (13 | 13 the gap cards). **V-9 (3) confirmed by the reader on its own 150:** no-line 29 to 0.

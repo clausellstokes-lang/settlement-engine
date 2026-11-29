@@ -334,3 +334,17 @@ future I defer all judgement to you"): **6c IS YES**, its own commit, droppable 
 carries its reason. NO PERMISSION SETTING IS CHANGED BY ANY SEAT OR BY THE CHAIR. TOLD TO THE OWNER, the one way that is his own
 hand: in the builder's session, the mode from Auto to "Accept edits", then words that name the act; each git command then asks him.
 The census stays the landing's step.
+
+## THE READER ON PATCH 6's RESIDUE AND 6c; LL-7's NAMES NARROWED; REVISION 4 OWED (04:56 UTC on 2026-11-29; 272 unedited births of its own)
+**PATCH 6 ALONE:** 3,625 chains, 151 withheld, 0 withheld that a shown house works; 9 HIDDEN-ONLY CHAINS STILL SERVED in 9 of the
+119 towns that hide a house: 5 `Organised Crime` (processor `Thieves' guild (powerful)`, the hidden house a `Thieves' guild
+chapter`) and 4 chains LABELLED `Black market` (the hidden house a `Black market bazaar`): a kind the builder's account did not
+name. **WITH 6c:** 160 withheld, the 9 gone; 0 withheld that a shown house works; equal to patch 6 with nothing hidden (153 of
+153); the spelled join against the product's own on 10,233,216 pairs, 0 differ. **THE READER: 6c IS PART OF THE CURE.** Taken.
+**THE ACCOUNT's NUMBERS TOO SMALL, AND A CODE FAULT BEHIND THEM:** the income row `Smuggling Network Revenue` is withheld in 18
+towns (7% to 31% of the income a reader sees), and stays withheld WHEN THE DM OPENS THE HOUSE, because the string comes from the
+default-hidden list `economicState.safetyProfile.criminalInstitutions[]`; 10 entries in 7 towns that name NO hidden house are
+withheld through `structuralSuggestions[].suggested[]` (`Alchemist shop`; rd-1150 hides no house at all).
+**RULED:** LL-7's names are the names of ROSTER HOUSES HIDDEN WHOLE FOR THE AUDIENCE, and nothing else. Red first on the reader's
+kinds. Every number of TIP.md's account re-run on at least 250 births. **PATCH 6 REVISION 4, 6c re-cut on it; the reader's whole
+word is on that.** LL-8 confirmed exactly as ruled (13,013 addresses closed alone: the three composed fields, nothing wider).
