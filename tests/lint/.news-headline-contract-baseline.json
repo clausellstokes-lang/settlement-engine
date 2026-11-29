@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "corpus": {
     "pulseRoots": 12,
-    "introductions": 419,
+    "introductions": 424,
     "retirements": 2,
-    "finalEntries": 417,
+    "finalEntries": 422,
     "homes": 42
   },
   "addressTotality": {
@@ -377,15 +377,15 @@
         "home": "applied|tradition",
         "field": "headline",
         "voiceClass": "indicative",
-        "distinctValues": 18,
-        "occurrences": 18
+        "distinctValues": 23,
+        "occurrences": 23
       },
       {
         "home": "applied|tradition",
         "field": "summary",
         "voiceClass": "indicative",
-        "distinctValues": 18,
-        "occurrences": 18
+        "distinctValues": 23,
+        "occurrences": 23
       },
       {
         "home": "applied|urban_fabric",
@@ -598,15 +598,15 @@
         "occurrences": 1
       }
     ],
-    "rowsSha256": "bac0f58d38314f234e92a13baec7a4728e05c69ed4920fea6a97a8b42df48afd",
+    "rowsSha256": "5a1e97cfe55b338f307052412ac412cd6e688e5f0993de21f291cc6bf101076e",
     "totals": {
       "homes": 42,
       "fields": 2,
       "identities": 84,
       "prospectiveIdentities": 0,
       "indicativeIdentities": 84,
-      "distinctValues": 664,
-      "occurrences": 838
+      "distinctValues": 674,
+      "occurrences": 848
     }
   },
   "rewriteLiveness": {

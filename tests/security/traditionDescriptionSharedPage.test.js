@@ -137,12 +137,89 @@ describe('CTR9: the owner\'s set and the reader\'s descriptions travel as text',
     expect(rows.some((r) => r.text)).toBe(true);
   });
 
+  // RULING K1b-1 (a), as ruling 122-T-3 did at point 122: this case is KEPT VERBATIM over the record as an earlier engine bore it
+  // (re-stamped 0.9.0) and over a stampless one: there the founding draw's old chain still runs (`_seed ?? id ?? ...`), the
+  // seed never travels, and the derivation from the served record still differs. Its 0.10.0 TWIN follows.
+  // RULING K1b-7: the two forms are two LITERAL cases calling one helper (a loop of `it`s parked the file out of the lighting
+  // census, so a deleted case moved no figure); the 0.9.0 form carries the line's own title, word for word.
+  /** @param {any} old the record as an earlier engine bore it */
+  const savedOldDraw = (old) => withPublicProse(old, composePublicProse(old));
+  const saved090 = savedOldDraw({ ...t, generatorVersion: '0.9.0' });
+  const savedStampless = savedOldDraw((({ generatorVersion: _v, ...r }) => r)(t));
+  /** @param {any} savedOld */
+  const oldDrawServesTheOwnersSet = (savedOld) => {
+    const served = partyLink(savedOld);
+    expect(publicProseOf(served, 'traditions')).toEqual(savedOld.publicProse.blocks.traditions);
+    // the derivation the shared page used to make: a different set (the seed never travels)
+    expect(deriveFoundingTraditions(served).map((r) => r.name)).not.toEqual(savedOld.publicProse.blocks.traditions.map((r) => r.name));
+  };
   it('the party link serves those rows byte for byte, and they are the owner\'s set, not one derived from id', () => {
+    oldDrawServesTheOwnersSet(saved090);
+  });
+  it('the party link serves those rows byte for byte, and they are the owner\'s set, not one derived from id (stampless: the old draw)', () => {
+    oldDrawServesTheOwnersSet(savedStampless);
+  });
+
+  // THE 0.10.0 TWIN (RULING K1b-1 (a)): born at 0.10.0, the founding draw keys on the town's id (point 124 K1b), which every
+  // served document keeps, so the derivation from the served record is now the OWNER's set, under every veil state the file
+  // plants: the party link's default veil, every address hidden whole, the function eye (veil-22's added eyes) and each class
+  // alone. It is equal because the key survives and the draw asks only the FLOOR for its facts (ruling 122-T-2: no veil state
+  // moves the drawn set), not because the floor removes what the veil removes.
+  it('0.10.0 TWIN: the party link serves those rows byte for byte, and the derivation from the served record IS the owner\'s set, under every veil', () => {
+    expect(t.generatorVersion).toBe('0.10.0');
+    const owner = deriveFoundingTraditions(t).map((r) => r.name);
+    expect(owner.length).toBeGreaterThan(0);
     const served = partyLink(saved);
     expect(publicProseOf(served, 'traditions')).toEqual(saved.publicProse.blocks.traditions);
-    // the derivation the shared page used to make: a different set (the seed never travels)
-    expect(deriveFoundingTraditions(served).map((r) => r.name)).not.toEqual(saved.publicProse.blocks.traditions.map((r) => r.name));
+    expect(deriveFoundingTraditions(served).map((r) => r.name)).toEqual(owner);
+    const pub = galleryPayloadFor(saved);
+    const all = [...new Set([...modelAddresses(pub), ...veil22Addresses(pub)])];
+    const eyes = veil22Addresses(pub).filter((a) => !modelAddresses(pub).includes(a));
+    const veils = /** @type {Array<[string, any]>} */ ([
+      ['hidden whole', resolveVeil(defaultVeilFor(pub), all.map((address) => ({ address, hidden: true })))],
+      ['the function eye', resolveVeil(null, eyes.map((address) => ({ address, hidden: true })))],
+      ...[...new Set(all.map(classOf))].map((cls) => [`class ${cls}`, resolveVeil(null, all.filter((a) => classOf(a) === cls).map((address) => ({ address, hidden: true })))]),
+    ]);
+    expect(eyes.length, 'the function eye is planted').toBeGreaterThan(0);
+    for (const [form, veil] of veils) expect(deriveFoundingTraditions(applyVeil(pub, veil)).map((r) => r.name), form).toEqual(owner);
   });
+
+  // THE TWIN's FLOOR ARM (RULING K1b-5, from READER 124's finding 7). On this town as born no hidden house bears on a need the
+  // founding draw asks, so the arm above proves the KEY and not the floor: a draw that asked the FULL record (READER 124's
+  // mutant M4, `genesis.js :: heldBy` over `factsOf(settlement)`) passes it. This arm plants what the born town lacks: its
+  // markets replaced by ONE house of the hideable class that the catalogue tags market (a criminal "Weekly market", as UNIT 4b
+  // plants it), so the draw's market motifs meet a need only that house answers. The derived founding set of this 0.10.0
+  // record is then the SAME with every hideable house shown and hidden whole, and EQUALS the owner's stamped set (and the set
+  // derived from the party link's served document): only because the draw asks the floor, which holds no hideable house.
+  it('0.10.0 TWIN, THE FLOOR ARM: a hideable house the market motifs would need, planted as the only market: the derived set is the same shown and hidden, and is the owner\'s stamped set', () => {
+    const HOUSE = { name: 'Weekly market', category: 'Criminal', priorityCategory: 'criminal' };
+    const plantWith = (house) => ({ ...t, institutions: [...t.institutions.filter((i) => !isMarketInstitution(i)), { ...house }] });
+    const planted = plantWith(HOUSE);
+    const hideable = planted.institutions.filter((i) => isHideableHouse(i));
+    const hidden = applyVeil(planted, new Set(hideable.map((i) => `card:institution:${CARD_KINDS.institution.idOf(i)}`)));
+    // the premise: a 0.10.0 record; the plant is of the hideable class and the town's only market; the hide takes every
+    // hideable house whole (the born town's own and the plant)
+    expect(planted.generatorVersion).toBe('0.10.0');
+    expect(isHideableHouse(HOUSE)).toBe(true);
+    expect(planted.institutions.filter((i) => isMarketInstitution(i)).map((i) => i.name)).toEqual([HOUSE.name]);
+    expect(hideable.length).toBeGreaterThan(1);
+    expect(hidden.institutions.filter((i) => isHideableHouse(i))).toEqual([]);
+    // THE PROPERTY
+    const shownSet = deriveFoundingTraditions(planted).map((r) => r.name);
+    const savedPlant = withPublicProse(planted, composePublicProse(planted));
+    const stamped = savedPlant.publicProse.blocks.traditions.map((r) => r.name);
+    expect(shownSet.length).toBeGreaterThan(0);
+    expect(deriveFoundingTraditions(hidden).map((r) => r.name), 'every hideable house hidden whole').toEqual(shownSet);
+    expect(stamped, 'the owner\'s stamped set').toEqual(shownSet);
+    expect(deriveFoundingTraditions(partyLink(savedPlant)).map((r) => r.name), 'derived from the party link\'s served document').toEqual(shownSet);
+    // CONTROL (the plant reaches the draw): a NON-hideable catalogue market in its place draws a different set, one with a
+    // rite on the market element
+    const MARKET = { name: 'Weekly market', category: 'Economy' };
+    expect(isHideableHouse(MARKET)).toBe(false);
+    const control = deriveFoundingTraditions(plantWith(MARKET));
+    expect(control.some((r) => r.coreMotif?.element === 'market'), 'a market rite over the non-hideable market').toBe(true);
+    expect(control.map((r) => r.name)).not.toEqual(shownSet);
+  }, 120000);
 
   it('every key under the drawn traditions is clear of the private-key denylist (the projection keeps them all)', () => {
     const served = toPublicSafe(saved);
@@ -592,7 +669,10 @@ describe('TRAD-3 UNIT 4, PLANT 2: a DM-authored house tagged market, the town\'s
 
 describe('TRAD-3 UNIT 4, PLANT 2 at 0.10.0 (RULING 122-T-3): the draw asks the floor, so the hidden tags reach no rite', () => {
   const HOUSE = { name: 'The Lantern Exchange', category: 'Economy', tags: ['market'] };
-  const SPECS = [['town', 'latin', 'trad-plant2-town-latin-0'], ['village', 'arabic', 'trad-plant2-village-arabic-0']];
+  // RE-KEYED BY IDENTITY (point 124 K1b, RULING K1b-1 (b)): the 0.10.0 draw keys on the town's id, and trad-plant2-town-latin-0
+  // (Altapolis) and trad-plant2-village-arabic-0 no longer draw a market rite over a catalogue market (the CONTROL); the first
+  // seed of each series from 0 that meets every arm of this block is -1 (probed). The 0.9.0 form above keeps the -0 towns.
+  const SPECS = [['town', 'latin', 'trad-plant2-town-latin-1'], ['village', 'arabic', 'trad-plant2-village-arabic-1']];
   const plantWith = (house) => SPECS.map(([tier, culture, seed]) => {
     const t = born(tier, culture, seed);
     return { ...t, institutions: [...t.institutions.filter((i) => !isMarketInstitution(i)), { ...house }] };
@@ -662,7 +742,27 @@ describe('TRAD-3 UNIT 4, THE SET (the chair\'s cure B): the rows drawn for the s
     }
   }, 120000);
 
+  // RE-KEYED BY IDENTITY (point 124, RULING K1b-8): this case reads a 0.10.0 town, whose founding draw keys on its id (K1b).
+  // Under the id key trad-plant2-town-latin-0 draws no market rite, so a draw over the full record (READER 124's mutant M4)
+  // left the case green: it could not fail. It takes trad-plant2-town-latin-1 (as RULING 122-T-2's block below, K1b-6), with
+  // the same plant; its two expects are word for word. The case above keeps -0: it pins the OLD draw's motifs on that town.
+  const t1 = (() => {
+    const b = born('town', 'latin', 'trad-plant2-town-latin-1');
+    return { ...b, institutions: [...b.institutions.filter((i) => !isMarketInstitution(i)), { name: 'The Lantern Exchange', category: 'Economy', tags: ['market'] }] };
+  })();
+  const stripped1 = { ...t1, institutions: t1.institutions.map((i) => (i.name === 'The Lantern Exchange' ? { name: i.name, category: i.category } : i)) };
+  const veiled1 = applyVeil(t1, new Set([`field:institution:${CARD_KINDS.institution.idOf({ name: 'The Lantern Exchange' })}:function`]));
+
   it('the drawn rows are byte-identical with the house\'s tags present, hidden by applyVeil, and removed by hand', () => {
+    const [t, stripped, veiled] = [t1, stripped1, veiled1];
+    // the premise (RULING K1b-8): the plant reaches the draw. The full record holds the market (the house's own tags) and the
+    // floor does not (its function eye stripped); and a market the floor DOES hold, a non-hideable catalogue market in the
+    // plant's place, draws a rite that stands on the market (the market element, or the fair act)
+    expect(t.generatorVersion).toBe('0.10.0');
+    expect(factsOf(t).market).toBe(true);
+    expect(factsOf(traditionFloorOf(t)).market).toBe(false);
+    const market = { ...t, institutions: [...t.institutions.filter((i) => i.name !== 'The Lantern Exchange'), { name: 'Weekly market', category: 'Economy' }] };
+    expect((sharedTraditionRowsOf(market) || []).filter((r) => r.element === 'market' || /\bFair\b/.test(`${r.name} ${r.chip}`)).length).toBeGreaterThan(0);
     const rows = JSON.stringify(sharedTraditionRowsOf(t));
     expect(JSON.stringify(sharedTraditionRowsOf(veiled)), 'applyVeil').toBe(rows);
     expect(JSON.stringify(sharedTraditionRowsOf(stripped)), 'by hand').toBe(rows);
@@ -685,7 +785,12 @@ describe('TRAD-3 UNIT 4, THE DEAD\'S CAUSE (the chair\'s item 3): the reader nam
   // (Qal'atqala) holds no rite of the dead. By the rule above, the first seed of its series from 0 that meets both blocks'
   // predicates (a rite of the dead, a graded event, a hideable house, every plant reaching the owner, the granary CONTROL
   // recalled) is trad-dead-city-arabic-0 (Khanqila), which holds a rite of the dead again. Every assertion stands word for word.
-  const SPECS = [['city', 'arabic', 'trad-dead-city-arabic-0'], ['city', 'latin', 'trad-dead-city-latin-4'], ['metropolis', 'latin', 'trad-dead-metropolis-latin-0']];
+  // RE-KEYED BY IDENTITY (point 124 K1b, RULING K1b-1 (b)): the founding draw keys on the town's id at 0.10.0, and none of the
+  // three meets these blocks' predicates any more. By the same rule, the first seed of each series from 0 that meets BOTH
+  // blocks' predicates (probed): arabic-0 -> arabic-2 (2 born causes), latin-4 -> latin-6 (1), metropolis-latin-0 ->
+  // metropolis-latin-2 (it holds a granary, so in UNIT 7 (1) it is no control, as trad-f-town-germanic is not). Every
+  // assertion stands word for word.
+  const SPECS = [['city', 'arabic', 'trad-dead-city-arabic-2'], ['city', 'latin', 'trad-dead-city-latin-6'], ['metropolis', 'latin', 'trad-dead-metropolis-latin-2']];
   const DEAD = ['great_fire', 'great_flood', 'plague_years', 'external_threat'];
   const graded = (e) => DEAD.includes(e.templateType) && ['major', 'catastrophic'].includes(e.severity);
   const towns = SPECS.map(([tier, culture, seed]) => {
@@ -747,7 +852,9 @@ describe('TRAD-3 UNIT 4, THE DRAWN ROWS ARE NUMBERED DENSE (the chair\'s item 5)
   // a lit mirror whose MIDDLE rite is the market fair (admitted by the DM-authored house's own tags on the owner's set,
   // dropped by the floor on the drawn set) and whose last rite stands either way.
   const b = born('town', 'latin', 'trad-plant2-town-latin-0');
-  const [first, market] = deriveFoundingTraditions(b).filter((r) => ['first-landing', 'market'].includes(r.coreMotif.element));
+  // POINT 124 K1b (RULING K1b-1 (b)): the lit mirror is one minted BEFORE the founding draw keyed on the town's id (a stored
+  // set, which K1b never re-derives), so its rites are the ones the old draw deals: read off the record as an earlier engine bore it
+  const [first, market] = deriveFoundingTraditions(oldDraw(b)).filter((r) => ['first-landing', 'market'].includes(r.coreMotif.element));
   const harvest = { ...market, id: market.id.replace(/\.\d+$/, '.2'), name: 'The Harvest Feast', coreMotif: { element: 'harvest', act: 'feast' } };
   const HOUSE = { name: 'The Lantern Exchange', category: 'Economy', tags: ['market'] };
   const t = { ...b, institutions: [...b.institutions.filter((i) => !isMarketInstitution(i)), HOUSE], traditions: [first, market, harvest] };
@@ -814,7 +921,10 @@ describe('TRAD-3 UNIT 4b, THE FLOOR EXCLUDES THE HIDEABLE CLASS (the chair\'s ru
 
 describe('TRAD-3 UNIT 4b at 0.10.0 (RULING 122-T-3): the draw asks the floor, so the hideable house reaches no rite', () => {
   const HOUSE = { name: 'Weekly market', category: 'Criminal', priorityCategory: 'criminal' };
-  const b = born('town', 'latin', 'trad-plant2-town-latin-0');
+  // RE-KEYED BY IDENTITY (point 124 K1b, RULING K1b-1 (b)): under the id key trad-plant2-town-latin-0 draws no market rite over a
+  // catalogue market (the CONTROL); -1 is the first of its series from 0 that meets every arm of this block (probed). The 0.9.0
+  // form above keeps -0.
+  const b = born('town', 'latin', 'trad-plant2-town-latin-1');
   const plantWith = (house) => ({ ...b, institutions: [...b.institutions.filter((i) => !isMarketInstitution(i)), { ...house }] });
   const t = plantWith(HOUSE);
   const hidden = applyVeil(t, new Set([`card:institution:${CARD_KINDS.institution.idOf(HOUSE)}`]));
@@ -846,9 +956,14 @@ describe('RULING 122-T-2: at 0.10.0 THE DRAW ASKS THE FLOOR: the owner\'s set an
   // Genesis at 0.10.0 holds a motif only where its needs answer at the floor (no house of the hideable class, every house
   // less its function eye), so a hide or a tag veil cannot move the drawn set, and the owner's view-time drop removes none
   // of it. RED FIRST (19e7a799f, the draw over the full record): the 4b town's rows were 1 shown, 3 hidden.
+  // RE-KEYED BY IDENTITY (point 124, RULING K1b-6): under K1b's id key trad-plant2-town-latin-0 draws no market rite, so a draw
+  // over the full record (READER 124's mutant M4) left this block green: it could not fail. trad-plant2-town-latin-1 is the
+  // first of its series from 0 where both groups hold on this tree and break under M4 (probed: -1, -3, -5, -6, -7, -9, -10,
+  // -13, -15 break; -0, -2, -4, -8, -11, -12, -14 do not), the town UNIT 4b at 0.10.0 already uses. The premise below asserts
+  // that the plant reaches the draw (a non-hideable market in its place draws a rite on the market).
   const lantern = { name: 'The Lantern Exchange', category: 'Economy', tags: ['market'] };
   const criminal = { name: 'Weekly market', category: 'Criminal', priorityCategory: 'criminal' };
-  const b = born('town', 'latin', 'trad-plant2-town-latin-0');
+  const b = born('town', 'latin', 'trad-plant2-town-latin-1');
   const plant = (house) => ({ ...b, institutions: [...b.institutions.filter((i) => !isMarketInstitution(i)), { ...house }] });
   const idOf = (house) => CARD_KINDS.institution.idOf(house);
   const p2 = plant(lantern);
@@ -864,6 +979,11 @@ describe('RULING 122-T-2: at 0.10.0 THE DRAW ASKS THE FLOOR: the owner\'s set an
   it('the premise: births of this engine, stamped 0.10.0, and the hide reaches the house', () => {
     for (const [, group] of GROUPS) for (const x of group) expect(x.generatorVersion).toBe('0.10.0');
     expect(GROUPS[1][1][1].institutions.some((i) => i.name === criminal.name)).toBe(false);
+    // the plant reaches the draw (RULING K1b-6): a NON-hideable catalogue market in the plant's place, which the floor holds,
+    // draws a rite that stands on the market (the market element, or the fair act)
+    const market = { name: 'Weekly market', category: 'Economy' };
+    expect(isHideableHouse(market)).toBe(false);
+    expect((sharedTraditionRowsOf(plant(market)) || []).filter((r) => r.element === 'market' || /\bFair\b/.test(`${r.name} ${r.chip}`)).length).toBeGreaterThan(0);
   }, 120000);
 
   it('the owner\'s set is the shared page\'s drawn set, and the row count a reader sees is the same shown, hidden and veiled', () => {
@@ -888,7 +1008,10 @@ describe('RULING 122-T-5: the rite of the fields asks the FLOOR for its farmland
   const FARM = /\bfarmland\b|\bsubsistence farming\b/i; // facts/institutions.js :: INSTITUTION_KIND_PATTERNS.farmland
   const HOUSE = { name: 'Farmland', category: 'Criminal', priorityCategory: 'criminal' };
   const FIELDS = { name: 'Farmland', category: 'Economy' };
-  const TOWNS = [['village', 'latin', 'trad-farm-village-latin-26'], ['town', 'latin', 'trad-farm-town-latin-2'], ['city', 'latin', 'trad-farm-city-latin-4']]
+  // RE-KEYED BY IDENTITY (point 124 K1b, RULING K1b-1 (b)): under the id key none of village-26, town-2, city-4 draws the rite of
+  // the fields over a non-hideable farmland (the CONTROL, 3 of 3 red); the first seed of each series from 0 that meets every arm
+  // of this block (probed): village-0, town-34, city-1.
+  const TOWNS = [['village', 'latin', 'trad-farm-village-latin-0'], ['town', 'latin', 'trad-farm-town-latin-34'], ['city', 'latin', 'trad-farm-city-latin-1']]
     .map(([tier, culture, seed]) => [seed, born(tier, culture, seed)]);
   const SEEDS = TOWNS.map(([seed]) => seed);
   const BORN = new Map(TOWNS);
@@ -953,8 +1076,11 @@ describe('RULING 122-T-5: the rite of the fields asks the FLOOR for its farmland
 describe('TRAD-4 UNIT 7 (1): the dead\'s event named by a hidden house\'s bare form, a plural, a possessive, a three-letter name', () => {
   // RE-ANCHORED (CLOSE-7 BATCH, by cause): the two city seeds as in TRAD-3 UNIT 4 above (R24-B1(ii) left them no rite of the dead)
   // RE-KEYED BY IDENTITY (CLOSE-8 ANCHORS-5, 2026-11-26; cause R24-B1(i)): trad-dead-city-arabic-22 -> trad-dead-city-arabic-0, as above
-  const SPECS = [['town', 'germanic', 'trad-f-town-germanic'], ['town', 'greek', 'trad-c-town-greek'],
-    ['city', 'arabic', 'trad-dead-city-arabic-0'], ['city', 'latin', 'trad-dead-city-latin-4'], ['metropolis', 'latin', 'trad-dead-metropolis-latin-0']];
+  // RE-KEYED BY IDENTITY (point 124 K1b, RULING K1b-1 (b)): the three dead seeds as in TRAD-3 UNIT 4 above. trad-c-town-greek fails
+  // this block under the id key; trad-c-town-greek-27 is the first of its series from 0 that meets every arm. It holds a granary, so
+  // it is no control. No seed of the series to 400 is both (probed). trad-f-town-germanic is kept.
+  const SPECS = [['town', 'germanic', 'trad-f-town-germanic'], ['town', 'greek', 'trad-c-town-greek-27'],
+    ['city', 'arabic', 'trad-dead-city-arabic-2'], ['city', 'latin', 'trad-dead-city-latin-6'], ['metropolis', 'latin', 'trad-dead-metropolis-latin-2']];
   const bareOf = (name) => String(name).replace(/\s*\([^)]*\)\s*$/, '');
   /** The town with its first hideable house renamed and a graded great fire, two years ago, named `eventName`. */
   const plant = (t, houseName, eventName) => {
@@ -1039,8 +1165,11 @@ describe('TRAD-4 UNIT 7 (2): a DM-made power with no mapped category whose descr
     ['religious', { faction: 'The Lantern Circle', category: 'other', power: 99, description: 'A temple brotherhood of priests who keep the shrines.' }],
     ['merchantry', { faction: 'The Lantern Circle', category: 'other', power: 99, description: 'A merchant guild of caravan traders.' }],
   ];
+  // RE-KEYED BY IDENTITY (point 124 K1b, RULING K1b-1 (b)): under the id key none of the four towns moves the owner's keeper
+  // for either archetype (the CONTROL: 0 and 0 towns moved). trad-curate-town -> trad-curate-town-84, the first seed of its
+  // series from 0 where BOTH plants move the owner's keeper and the reader's texts stand (probed); the other three are kept.
   const towns = [['thorp', 'celtic', 'trad-curate-thorp'], ['hamlet', 'slavic', 'trad-curate-hamlet'], ['village', 'germanic', 'trad-curate-village'],
-    ['town', 'arabic', 'trad-curate-town']].map(([tier, culture, seed]) => born(tier, culture, seed));
+    ['town', 'arabic', 'trad-curate-town-84']].map(([tier, culture, seed]) => born(tier, culture, seed));
   const withPower = (t, power) => ({ ...t, powerStructure: { ...t.powerStructure, factions: [...(t.powerStructure?.factions || []), power] } });
   const noDescription = (power) => { const { description, ...rest } = power; return rest; };
   const rites = (t) => shownTraditionsOf(t, []).recs;

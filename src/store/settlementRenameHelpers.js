@@ -42,7 +42,7 @@
  * They hold no store state: each takes the slice's `get`/`set` pair. The module
  * never imports settlementSlice, so there is no cycle.
  */
-import { cloneJson, persistSaveUpdate } from './settlementSliceHelpers.js';
+import { cloneJson, persistSaveUpdate } from './settlementSliceHelpers.js'; import { renameTownInRecord } from '../domain/townRename.js'; // point 124 K2
 
 // NO STATIC IMPORT OF ../domain/factionRename.js — see the FIRST-PAINT note on
 // renameFactionImpl. This module is reached from the EAGER settlementSlice, so a
@@ -79,14 +79,14 @@ export function renameSettlementImpl(get, set, id, newName) {
   if (!trimmed) return false;
   const now = new Date().toISOString();
   let recorded = false;
-  let persist = null;
+  let persist = null; let renamed = /** @type {{ saveId: string, oldName: string } | null} */ (null); // K2 (K2-1): the AI narrative follows, as the person's and the power's renames do
   set(state => {
     const idx = state.savedSettlements.findIndex(s => String(s.id) === String(id));
     const isActive = String(state.activeSaveId || '') === String(id);
     const save = idx !== -1 ? state.savedSettlements[idx] : null;
     const oldName = save?.settlement?.name || save?.name
       || (isActive ? state.settlement?.name : '') || '';
-    if (trimmed === oldName) return;
+    if (trimmed === oldName) return; if (save) renamed = { saveId: save.id, oldName };
     const currentCampaignState = save?.campaignState
       || (isActive ? { phase: state.phase, eventLog: state.eventLog } : {});
     const isCanon = (currentCampaignState.phase || (isActive ? state.phase : 'draft')) === 'canon';
@@ -117,7 +117,7 @@ export function renameSettlementImpl(get, set, id, newName) {
     }
 
     if (save) {
-      const nextSettlement = { ...(save.settlement || {}), name: trimmed };
+      const nextSettlement = renameTownInRecord(save.settlement || {}, save.settlement?.name || oldName, trimmed); // K2: the stored sentences follow
       const campaignState = isCanon
         ? { ...currentCampaignState, phase: currentCampaignState.phase || 'canon', eventLog, editedAt: now }
         : save.campaignState;
@@ -140,7 +140,7 @@ export function renameSettlementImpl(get, set, id, newName) {
     }
 
     if (isActive && state.settlement) {
-      state.settlement = { ...state.settlement, name: trimmed };
+      state.settlement = renameTownInRecord(state.settlement, state.settlement.name || oldName, trimmed);
       if (isCanon) {
         state.eventLog = eventLog;
         state.editedAt = now;
@@ -149,7 +149,7 @@ export function renameSettlementImpl(get, set, id, newName) {
   });
   // R2: a change-queue flush replays renameSettlement and owns the single
   // atomic commit, so defer this row's cloud write while suppressed.
-  if (persist && !get().flushSuppressPersist) persistSaveUpdate(id, persist);
+  if (persist && !get().flushSuppressPersist) persistSaveUpdate(id, persist); if (renamed?.oldName) get().applyCosmeticRename?.({ saveId: renamed.saveId, oldName: renamed.oldName, newName: trimmed, kind: 'town' });
   return recorded;
 }
 

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "corpus": {
-    "scalarRows": 38197,
+    "scalarRows": 38587,
     "canonEventLogEntries": 1,
-    "wizardNewsFinalEntries": 417,
-    "wizardNewsAccumulatedEntries": 2627,
-    "wizardNewsUnique": 419,
+    "wizardNewsFinalEntries": 422,
+    "wizardNewsAccumulatedEntries": 2661,
+    "wizardNewsUnique": 424,
     "pulseHistory": 12,
     "regionalEventLog": 71,
     "regionalEventLogUnique": 71,

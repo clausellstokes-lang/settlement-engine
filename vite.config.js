@@ -1156,6 +1156,16 @@ export default defineConfig({
           // ~4 kB mutation helper. A dynamic edge from an eager module is a lazy
           // boundary, not a first-paint risk, so this pin is safe in both
           // directions and cuts a real download on the AI path.
+          // ── The whole-word substitution (EAGER LEAF, zero imports; point 124's K2-6) ──
+          // `lib/wholeWord.js` is imported by the EAGER town rename (`domain/townRename.js`, on the store's path) and by
+          // `narrativeMutations.js`. Left unmatched, Rollup folds it into the narrative-mutations manual chunk (a manual
+          // chunk absorbs its own unassigned imports), and the eager importer then pulls that FIX-B2 chunk into first
+          // paint (MEASURED on a fresh dist: modulepreloads 8). Pinned to the eager kernel chunk, the house home for tiny
+          // dependency-free layers (as `lib/customContentSource.js` below), so the edge runs narrative-mutations(lazy) ->
+          // kernel(eager), never entry -> narrative-mutations. MUST stay before the narrative-mutations rule.
+          if (id.includes('/src/lib/wholeWord.js'))
+            return 'kernel';
+
           if (id.includes('/src/lib/narrativeMutations.js'))
             return 'narrative-mutations';
 

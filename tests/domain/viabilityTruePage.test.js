@@ -226,12 +226,15 @@ describe('RULING-R B2: no savings or pays-its-way line beside a present place de
   // RULING 122-B-1 (i), the chair, 2026-11-27: the timeline's outside_debt event is the place owing only where its page says
   // the creditor is collecting NOW, its hook printed on the Plot Hooks tab (`collectPlotHooks`). An old Debt Crisis whose
   // event carries no hook prints only its past in the History timeline: there "pays its way" still prints.
-  test('C dp-thorp-4 and dp-town-120 (an old Debt Crisis, no hook printed): "pays its way" still prints', () => {
+  test('C dp-thorp-4 and dp-town-99 (an old Debt Crisis, no hook printed): "pays its way" still prints', () => {
     const thorp = c('dp-thorp-4');
     const ev = (thorp.history.historicalEvents || []).filter((/** @type {any} */ e) => e.templateType === 'outside_debt');
     expect(ev.map((/** @type {any} */ e) => [e.yearsAgo, (e.plotHooks || []).length])).toEqual([[83, 0]]);
-    expect(String(deriveViability(thorp).summary)).toMatch(/feeds itself and pays its own way\./);
-    const town = c('dp-town-120');
+    // point 124 (the keyed draw stands on the town's id): the pays-its-way row drawn is now SS5 (gate `paysItsWay` as SS1's), not SS1
+    expect(String(deriveViability(thorp).summary)).toMatch(/what it spends it earns; some of what it uses is bought in\./);
+    // point 124 (the desk keys on the town's id): dp-town-120 no longer draws C3 v2; dp-town-99 (an old Debt Crisis 178 years ago,
+    // no hook) is the first C town of the case that does (probed dp-town-0..149)
+    const town = c('dp-town-99');
     expect(printed(town).includes(words('DS-ECO-1', 'COMBINATION C3: the middle rungs', 2, town))).toBe(true);
   }, 120000);
   test('DS-POW-6 "operation role unlicensed revenue" v2 no longer says the town owes (re-worded in place, its vid kept)', () => {
@@ -405,8 +408,13 @@ describe('RULING 122-B-2: no yearly-surplus line beside a place debt in force', 
     }
     expect(got).toEqual(OWES.map(([seed, slot]) => [seed, slot, true, false]));
   }, 300000);
-  test('the edge: C dp-thorp-19 (nothing laid by alone) still prints MODERATE v1', () => {
-    const s = c('dp-thorp-19');
+  // RE-POINTED AT THE JOIN (the chair's ruling K2-7): under point 124's id key (`dossierViewModel.js :: viabilitySeed` ->
+  // `pickKeyOf`) dp-thorp-19 draws MODERATE v4, so it no longer shows the edge. dp-thorp-13 is the first C town (thorps,
+  // then hamlets, from 0) that under the id key holds "nothing laid by" alone (no place debt) and prints MODERATE v1: the
+  // same meaning, that the cure still lets v1 print beside "nothing laid by" alone. A mutant (the v1 refusal widened to
+  // `nothingLaidBy`) reds it.
+  test('the edge: C dp-thorp-13 (nothing laid by alone) still prints MODERATE v1', () => {
+    const s = c('dp-thorp-13');
     expect([owesDebtShown(s), nothingLaidByShown(s), slots(s).rung]).toEqual([false, true, ['MODERATE', 1]]);
   }, 120000);
   test('a place with neither fact: C dp-village-19 prints C3 v1 and MODERATE v1, as it printed', () => {
