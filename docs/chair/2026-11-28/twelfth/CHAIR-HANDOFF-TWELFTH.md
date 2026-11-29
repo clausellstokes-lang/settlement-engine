@@ -676,3 +676,7 @@ eight lines).
 - 17:38 UTC on 2026-11-29: **ASKED OF THE OWNER: K12, whether a person's rename rewrites the generated sentences about them** (the code reserves it to
   him by name; the chair's ruling suspended; recommendation yes; the cure on file). Voices: everything ruled is built (528efe8cd).
   The join: S-E-3-c built; the clash census's sample gains V:dp-hamlet-84.
+- 18:12 UTC on 2026-11-29: THE JOIN at c5888e450: S-E-3-c (edac0ac0b; the property row; the sample gains V:dp-hamlet-84); `page-clash-census --write`
+  (presence 1 to 0; guild 3 to 1; prosperity 0; the property row banked at 0; one refused note on one page, agreeing with S-E-3-b);
+  the typechecks at their ceilings (167; 1,113). NEXT: the two censuses by their doors, `tests/lint` each alone, `tests/build`,
+  the sizes, "JOIN TIP?".
