@@ -183,3 +183,16 @@ three arms. (d) The client clamp and the SQL read-side (`_gallery_public_member_
 not. PATCH 4 carries this with STOPPER 3's (iii), LL-5's SQL twin and LL-7's measure.
 **ALSO RECORDED:** the reader's first push (928e26495) ran no hook: the shims (`.husky/_`) existed only in its first worktree. Not
 `--no-verify`, the same effect; found and cured by the reader itself. EVERY SEAT THAT ADDS A WORKTREE RUNS `npx husky` IN IT.
+
+## PATCH 4 RECEIVED (02:22 UTC on 2026-11-29): LL-5 WITH ITS SQL TWIN, AND (iii) AMENDED
+sha256 `5a4b4d92538accf53d3779647677d0bedabda533534559c374f2e50995633391`, 173,706 bytes, 24 files, +2644/-37 (patch 3 plus an
+incremental of 53,505 bytes regenerates it, the builder's check). `publicSafe.js :: carryCanonicalWords` (the second homes: NPC
+copies under `factions[].members` and `powerStructure.factions[].members`; institution copies under `defenseProfile.institutions.*`;
+the crisis under `stressors`; `relationships[].npc1Role/npc2Role`, a second home BY VALUE); its twin at the root of 204's sanitizer.
+THE BUILDER's MEASURE (60 births, 5,079 plants by the store's road), originals readable, master / patch 3 / patch 4: `toPublicSafe`
+2,904 / 2,904 / 0; a fresh share 2,806 / 2,806 / 0; the snapshot 2,904 / 2,904 / 0; the SQL sanitizer 2,904 / 2,904 / 0. A MOVED
+LINE: a shared page's Defense tab printed a rewritten house's original; it now prints the DM's words (199 lines, by render).
+NOT YET THE READER's WORD. PATCH 4 LEFT BEFORE LL-6's AMENDMENT ARRIVED: **PATCH 5 = LL-6 amended, with LL-7's measure.**
+**RULED OUT OF THIS CURE:** the owner's OWN Defense tab, PDF defence chapter and Foundry journal print the original of a house he
+rewrote (PLAUSIBLE). A true two-homes fault, not a leak; named on the line's list for a measure. The production patch stays the
+size of the leak. ASKED: whether the lighting census (+4/+0/+4/+46/+19) is moved by its door inside the patch; no register red.

@@ -386,3 +386,8 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
 - 02:16 UTC on 2026-11-29: **124b: K3-2 (5), (6), (7) RULED** (`rename/RULINGS-RENAME-BUILD.md`): owner-only verdicts under `dmKind` (SQL twin to be
   confirmed in pglite first); crimeSignal routed by `thievesGuild`; **`face` stores a position in a name-keyed table, so a renamed
   power's born name is readable from a served record: measure, then store the answer or move under `dmKind`.**
+- 02:22 UTC on 2026-11-29: **LEAK: PATCH 4 IN** (sha256 5a4b4d92…3391, 173,706 B: LL-5 with SQL twin, (iii) amended; originals readable to 0 on four
+  channels, the builder's measure; the reader's word owed). **PATCH 5 owed** (LL-6 amended, LL-7's measure). The owner's own second
+  homes ruled out of the production cure, on the prerelease list. **124c BUILT, by its report:** K2-10 2b79c426a (a rename reaches AI
+  copy in order; the person's too), K2-11 fafd94432 (THE TICK REVERTED IN THE PRODUCT, red 8/8; the cure writes the three config
+  homes; regen with customName = born name equal 600/600), K5's page run at 254/900: 0 records moved. No reader yet on 124c.
