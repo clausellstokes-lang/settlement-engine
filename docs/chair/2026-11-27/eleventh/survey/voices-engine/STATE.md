@@ -1,19 +1,18 @@
 # VOICES-ENGINE STATE (S-G1; branch lane/survey-voices-wip-2026-11-28, cut at 003fd3b07; the SECOND seat, from 22:07 UTC 2026-11-28)
+- AT 05:25 UTC 2026-11-29 (`date -u`). A FRESH SEAT READS `RESUME.md` beside this first: built, in flight, owed, the probes.
 - RULINGS: ONE file on the chair's record (lane/chair-2026-11-08): `docs/chair/2026-11-27/eleventh/survey/RULINGS-VOICES-ENGINE.md`.
-  Chair since 2026-11-28: session_01ACmDYYKmPYRrgSezWjBisz. The first seat's PAUSE-STATE.md beside this is history.
-- ACCEPTED: G1 (d54b266ab); V-2; V-3; "TIP? 732fd8451" (V-4 to D-2b); MEASURE-V4.md. Done since by the first seat: V-6, the tuning
-  door, V-5's veil cases + ten cases, A3 + B3 + their id door (2cd405c57).
-- V-7 DONE by this seat, each its own commit, pushed: (10) ruin filter 0beebcb4a (red first, voicesRuinFilter.test.js); (3)
-  drawDeclaredKeys 12e856263; (7) noLegacyFactionReaders 7e0fd9f69 (OTHER_SHAPES row, re-keyed 373 in bed10c709); (1) arcane
-  census c1e91045f; (14) writerReach 202455b72 (`--write`); (2) defenceFactReaders + (4) factLayers' family lines b614bb1dc.
-- GATE REDS of 20:08 DONE: any-casts TYPED bed10c709 (41 -> 0); module-scope cwd 52eb5d64a.
-- V-7 MORE (23:00-23:30): (13) styleLaw re-wordings 5bb61bdec + id door 86bbe25c8; (4) (b) the liar's criminal kind by
-  catalogue id e4f0024b9 (finding sent: causeHouses reads `house:` by NAME, so LIE.smuggling.1 moves on a rename); (5) manifest
-  93b6e0ccc; (6) thirteen negatives anchored 0bbe983ae. RULINGS: V-8 (the chair's 22:14 message, in the rulings file).
-- V-7 WHOLE, V-5 13 + 14, V-8 (7) DONE by 00:05 (see the commits). V-8 (8) ef97bed0e (voices-lines chunk; data-lazy = base
-  bytes); (5) 9544ac9b8; (6) 8d873288b; (3) 23c6d4d15 (giveBack 0 calls on 1,800, removed, byte-identical); V-6-b (i)
-  88ea1646c, (ii) a22765492 (the chair's 01:16 wording: chain via mouth or temper). MEASURE-V8.md, V6A-FOR-A-WRITER.md.
-- "IMPORT? f29c9bb6b" SENT 02:47 (tests/lint whole: the line's three only). Since: V-6-a (1) 9d5ac6c21, (2) form (C) 90c8662d7.
-  NEXT: a fresh reader reads 732fd8451..; stay for its questions and cures. Scratch probe: /tmp/claude-0/sp (lost on restart).
+  Chair: session_01ACmDYYKmPYRrgSezWjBisz. The first seat's PAUSE-STATE.md beside this is history.
+- DONE BEFORE V-9: G1, V-2 to V-8, V-6-a/b (see the commits to 90c8662d7; MEASURE-V8.md, V6A-FOR-A-WRITER.md).
+- V-9 PUSHED: (1) 7ea229152 + d4e37aa97; (4)(a) 43204cf18; (2) 67aa65f8d; (3) 7e51acb1b + door 0644fa715; (4) ee144b7bb +
+  door fb28eb1f8; (12) 3fad8a1c6. Each red first; the 1,800's moves sent to the chair with each hash.
+- IN FLIGHT: (10) both rows of the seat: `WIP-V9-10-split-seat.patch` (built, red 3, green; measures (b) (c) (d) owed).
+- OWED, IN ORDER: (10); (11) the reader's four mutants; (13) measure and propose (Holding vs seat-contested); items 5, 7, 9
+  (`WIP-items-7-9-heads.patch` after (10)); 6 done in (12); 8 moot.
+- (11)'s SIX EQUIVALENT SURVIVORS (the reader's note, section 23: print the same on C and V): `ruined-person-speaks`; the
+  occupier's card given its pool (still silent); V-4 (C)'s `losesPowers` delete; the arcane name row of houseFamily.js; the
+  liar's card allowed silent; the session's `dm={false}`.
+- (9), WHAT THE TAB SHOWS (V-8 (2)): the Institutions tab shows a ruined house's card whole and unmarked, its slot empty
+  (on the prerelease list; not built).
+- FINDING FOR THE IDS' LANE: a house with no catalogue id on the record holds no card word (11 of the 26 inn gap cards).
 - LESSON: a push of a tip the remote holds runs the WHOLE `npm run check`: fetch, `git rev-list --count FETCH_HEAD..HEAD` first.
 - NOT MINE (red on 003fd3b07): proseCorpusBytes, proseComposed, siteCoherenceRatchet.

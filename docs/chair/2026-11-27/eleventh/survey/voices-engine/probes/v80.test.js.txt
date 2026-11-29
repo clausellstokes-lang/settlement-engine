@@ -1,0 +1,17 @@
+/** @vitest-environment node */
+import { it } from 'vitest';
+import { readFileSync } from 'node:fs';
+it('v80', async () => {
+  const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+  const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+  const vp = await import('../../src/domain/voices/voicePlan.js');
+  await dens.loadGenerationLawPayloads();
+  const row = JSON.parse(readFileSync('/tmp/claude-0/sp/probe/plan-V.json', 'utf8')).find((r) => r.seed === 'dp-village-80');
+  const s = pipe.generateSettlementPipeline(dens.birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+  const p = vp.voicePlanOf(s, { audience: vp.OWNER_AUDIENCE });
+  for (const k of ['institution:Pack animal trader', 'institution:carriers_hiring_hall', 'institution:stable_master']) {
+    const c = p.cards.find((x) => `${x.kind}:${x.id}` === k); const q = p.quotes.get(k);
+    console.log(k, p.outcome.get(k), q ? `${q.lineId} "${q.text}" — ${q.speaker.name}` : '', '| tiers', JSON.stringify(c.tiers.map((t) => t.map((n) => `${n.id}:${vp.temperOf(n)}`))));
+  }
+  console.log('institutions tab order', p.order.filter((k) => k.startsWith('institution:')).join(' | '));
+}, 300000);

@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""mutate.py TREE SRC OLD NEW TEST... : apply one exact edit to SRC (OLD must occur once), run each TEST alone, restore SRC byte-exact.
+Prints, per test file, RED (the mutant is caught) or SURVIVES. Restores in a finally, and checks the restore by sha256."""
+import sys, subprocess, hashlib, os
+tree, src, old, new, tests = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5:]
+p = os.path.join(tree, src)
+orig = open(p, 'rb').read()
+h0 = hashlib.sha256(orig).hexdigest()
+text = orig.decode()
+assert text.count(old) == 1, f'OLD occurs {text.count(old)} times in {src}'
+try:
+    open(p, 'w').write(text.replace(old, new))
+    for t in tests:
+        r = subprocess.run(['npx', 'vitest', 'run', t], cwd=tree, capture_output=True, text=True)
+        tail = [l for l in r.stdout.splitlines() if 'Tests ' in l][-1:] 
+        print(('RED' if r.returncode else 'SURVIVES'), t, *tail)
+finally:
+    open(p, 'wb').write(orig)
+    assert hashlib.sha256(open(p, 'rb').read()).hexdigest() == h0, 'RESTORE FAILED'
+    print('restored', src)

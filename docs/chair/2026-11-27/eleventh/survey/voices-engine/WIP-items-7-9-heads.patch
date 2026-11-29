@@ -1,0 +1,34 @@
+diff --git a/src/domain/voices/cardsOf.js b/src/domain/voices/cardsOf.js
+index acca8c070..47bad028f 100644
+--- a/src/domain/voices/cardsOf.js
++++ b/src/domain/voices/cardsOf.js
+@@ -14,11 +14,11 @@
+  * STABLE IDS (ruling 7): a person `npc.id`; the crisis `crisis.<type>` (its page section's own id); an institution its
+  * catalogue id where it has one, else its name; a power its roster key (`factionIdFromName`); a tension its `type`; a
+  * tradition its stored `rec.id` once the town is lit, else its element and act. A DM's rename of a custom house with no
+- * catalogue id re-deals that one card's quote. A RENAME OF A POWER IS NOT ONE CARD (the chair's ruling V-8 (5), on READER
+- * VOICES's measure): the ruling power renamed moves the page in 639 of C's 900 towns, and in 263 of them ANOTHER card's
+- * quote moves too (PLAUSIBLY because the seat's name fills `{seat}` on other cards' lines). The cure, a
+- * rename-stable key for a power's card, is a unit AFTER point 124b lands, measured and ruled then; nothing is built for it
+- * here.
++ * catalogue id re-deals that one card's quote. A RENAME OF A POWER IS NOT ONE CARD (the chair's ruling V-8 (5)): measured by
++ * the second reader with the product's rename writer, the ruling power renamed moves the page in 433 of C's 900 towns (V
++ * 410), and ANOTHER card's quote in 175 (V 156). THE CAUSE: a power card's key is read from the power's NAME (`powerCardId`),
++ * so every pick keyed on it is re-dealt; the `{seat}` fill only changes the words of 31 | 36 quotes and moves no card. The
++ * cure, a rename-stable key for a power's card, is a unit AFTER point 124b lands; nothing is built (the figures: the reader's).
+  *
+  * THE WEIGHT (VOICES-CARDS' C-weight table, the owner's to sign with the numbers): `WEIGHTY` below, one predicate a kind.
+  * Everything else is lesser. NAMED FOR THE CHAIR: C's institution row also counts an Impaired house weighty; the chain
+diff --git a/src/domain/voices/voicePlan.js b/src/domain/voices/voicePlan.js
+index b59489a1f..a0f16dcb7 100644
+--- a/src/domain/voices/voicePlan.js
++++ b/src/domain/voices/voicePlan.js
+@@ -35,6 +35,8 @@
+  *   @guarded-by tests/domain/voices/voicesNoLineLimit.test.js (a pool that shrinks below its frozen row reds)
+  *
+  * THE CRISIS CARD FIRST (ruling 8), then tab order: Institutions, Power, NPCs, Traditions, History.
++ * A RUINED HOUSE (V-7 (10), the ruin filter; what the tab shows, V-8 (2)): it has no card here, so no quote, and lends no
++ * speaker; the Institutions tab still shows its card WHOLE AND UNMARKED, its slot empty (on the prerelease list; not built).
+  * A THORP's QUIET (ruling 6): the size factor stands, but a page with a lawful speaker and a card that can speak shows at
+  * least one quote: where the draw gave the page none, the cards are tried weightiest first (the draw's order among equals)
+  * until one speaks. RULING 6 AS AMENDED BY V-6: a pool's lines may move a speaker by WHO COULD SAY THEM (a line added for a
