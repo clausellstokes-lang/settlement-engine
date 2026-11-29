@@ -664,3 +664,7 @@ eight lines).
   (13)-b (the doubt from the flags; doubted before contested) and (13)-c (the chip reads the band: Uncontested / Holding /
   Contested / Critical); **K12: the person's rename reaches the stored sentences (two forms: the full name, the stripped
   possessive); THE NAMED LIMIT ON THE PERSON IS WITHDRAWN.**
+- 17:20 UTC on 2026-11-29: **THE SURVEY JOIN's GATE IS GREEN** (8050d76d6, pushed): try 2 at 533ae58f9 (`publicProse.js :: stampOf` read once; `isOwnWords`
+  calls `ownWordsOf`; the bank 79 / 53 unmoved; S-D-Y1-e's tests green); the plain re-freeze by its door (2,206 to 2,197: a SHRINK of
+  8 stale rows in `src/pdf/lib/viewModel.js`, 0 added, 0 raised); the check run again and read whole: exit 0. NEXT: S-E-3-c,
+  `page-clash-census --write`, the two censuses, the sweep, the gates, "JOIN TIP?". The four readers' push confirmations still owed.
