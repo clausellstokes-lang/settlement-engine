@@ -78,6 +78,7 @@
  * (TRAD-4 unit 5; tests/domain/traditionDescription.test.js holds it). Every pool the leaf draws, frames included, is a
  * table of declared lines (CTR10), drawn through the one `draw` below.
  */
+import { nameHoldsRole } from '../people/nameHoldsRole.js'; // point 124c K10: a name that already holds its role
 import { rankRendezvous } from '../../kernel/proseHash.js';
 import { powerNameInProse } from '../display/governanceAccount.js';
 import { institutionHouseLabel } from '../display/institutionDisplayName.js';
@@ -540,7 +541,10 @@ function compose(recIn, settlementIn, audience, taken) {
       const person = presiderOf(house.name, settlement, reader);
       const power = !person && house.row.kind === 'place' && want ? powerFor(want, settlement, reader) : null;
       const key = house.row.kind === 'body' ? (person ? 'bodyPerson' : 'body') : (person ? 'placePerson' : (power ? 'placePower' : 'place'));
-      s2 = drawTurn(HOUSE_FRAMES[key], seed, `${id}#house`, `house.${key}`, facts, (x) => fill(x, {
+      // K10 (point 124c): a presider whose born name already holds the title in brackets is not followed by it again; the
+      // frame's ", {title}," clause is left out (every person frame holds it so: traditionDescriptionTable.js HOUSE_FRAMES)
+      const holdsTitle = !!person && nameHoldsRole(person.name, person.title);
+      s2 = drawTurn(HOUSE_FRAMES[key], seed, `${id}#house`, `house.${key}`, facts, (x) => fill(holdsTitle ? x.replace(', {title},', '') : x, {
         house: house.prose, House: cap(house.prose), person: person ? person.name : '', title: person ? person.title : '',
         power: power ? powerNameInProse(power) : '',
       }), taken, true, KEEPER_FRAMES_TOO[key]) ?? '';

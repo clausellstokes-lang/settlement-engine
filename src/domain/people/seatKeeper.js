@@ -8,6 +8,7 @@
  * it, so the keeper's honorific reads the record's own culture and nothing lazily loaded (the card's place guard,
  * cardDoor.js, is the display module's: seatKeeperDisplay.js).
  */
+import { nameHoldsRole } from './nameHoldsRole.js'; // point 124c K10: a name that already holds its role
 import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { caretakerFormOf, cardOfficeOf } from './cardPowers.js';
 import { honorificOfTitle } from '../../data/faceHonorifics.js';
@@ -87,7 +88,7 @@ export function seatKeeperLineOf(settlement) {
   const form = keeperFormOf(settlement);
   if (cardOfficeOf(keeper)) {
     const title = String(keeper.title || '');
-    const named = title && !String(keeper.name).includes(`(${title})`) ? `${keeper.name}, ${title},` : String(keeper.name);
+    const named = title && !nameHoldsRole(keeper.name, title) ? `${keeper.name}, ${title},` : String(keeper.name); // K10: the one helper
     return `${form} ${named} keeps the seat meanwhile.`;
   }
   return `${form ? `${form} ` : ''}${keeper.name} keeps the seat meanwhile.`;
