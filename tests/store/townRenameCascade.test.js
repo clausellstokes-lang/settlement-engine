@@ -198,4 +198,39 @@ describe('(e) the town\'s event log follows (READER 124c\'s finding (A); the twe
     expect(failures, 'the event log follows on every birth the coup applies to').toEqual([]);
     expect(applied, 'the arm met applied events').toBeGreaterThan(0);
   }, HEAVY);
+  test('two canon renames in a row: the chronicle holds two records, both true, and no other old name (the chair, 21:28)', async () => {
+    const MID = 'Morrowfen';
+    let applied = 0;
+    /** @type {string[]} */ const failures = [];
+    // seed-loop: collected — each seed's checks run in a try and push into `failures`, asserted once after the loop
+    for (const { seed, rec } of births) try {
+      const old = rec.name;
+      const store = storeWith(rec, true);
+      store.setState((s) => { s.phase = 'canon'; s.savedSettlements[0].campaignState.phase = 'canon'; });
+      const fac = rec.powerStructure?.factions?.[1]?.faction || rec.powerStructure?.factions?.[0]?.faction;
+      const res = store.getState().applyEvent({ id: `ev-${seed}`, type: 'CHANGE_RULING_POWER', targetId: fac, payload: { cause: 'coup' }, timestamp: '2026-01-02T00:00:00.000Z' });
+      if (!res?.ok) continue;
+      applied += 1;
+      store.getState().renameSettlement('save-1', MID);
+      store.getState().renameSettlement('save-1', NEW);
+      for (const [home, log] of [['the row', store.getState().savedSettlements[0].campaignState.eventLog], ['the live log', store.getState().eventLog]]) {
+        const records = log.filter((e) => e?.type === 'RENAME_SETTLEMENT').map((e) => e.narrativeSummary);
+        expect(records, `${seed}: ${home}: two records, each true under today's name`).toEqual([`${old} is now known as ${NEW}.`, `${MID} is now known as ${NEW}.`]);
+        const others = log.filter((e) => e?.type !== 'RENAME_SETTLEMENT');
+        expect(others.filter((e) => word(old).test(JSON.stringify(e)) || word(MID).test(JSON.stringify(e))).map((e) => e.narrativeSummary), `${seed}: ${home}: no other old name`).toEqual([]);
+      }
+    } catch (e) { failures.push(`${seed}: ${String(/** @type {Error} */ (e)?.message ?? e).split('\n')[0]}`); }
+    expect(failures, 'two renames in a row on every birth the coup applies to').toEqual([]);
+    expect(applied, 'the arm met applied events').toBeGreaterThan(0);
+  }, HEAVY);
+  test('a rename and a rename back (A -> B -> A): the first record reads under today\'s name, the second records the change back (named in the TIP)', async () => {
+    const { rec } = births.find(({ rec: r }) => (r.powerStructure?.factions || []).length > 1) || births[2];
+    const old = rec.name;
+    const store = storeWith(rec, true);
+    store.setState((s) => { s.phase = 'canon'; s.savedSettlements[0].campaignState.phase = 'canon'; });
+    store.getState().renameSettlement('save-1', NEW);
+    store.getState().renameSettlement('save-1', old);
+    const records = store.getState().savedSettlements[0].campaignState.eventLog.filter((e) => e?.type === 'RENAME_SETTLEMENT').map((e) => e.narrativeSummary);
+    expect(records).toEqual([`${old} is now known as ${old}.`, `${NEW} is now known as ${old}.`]);
+  }, HEAVY);
 });

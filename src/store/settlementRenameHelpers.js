@@ -42,7 +42,7 @@
  * They hold no store state: each takes the slice's `get`/`set` pair. The module
  * never imports settlementSlice, so there is no cycle.
  */
-import { cloneJson, persistSaveUpdate } from './settlementSliceHelpers.js'; import { renameTownInRecord, renameTownInCampaign, campaignOtherNames } from '../domain/townRename.js'; // point 124 K2; 124c K2-12
+import { cloneJson, persistSaveUpdate } from './settlementSliceHelpers.js'; import { renameTownInRecord, renameTownInCampaign, campaignOtherNames, renameTownInEventLog, townNameRewrite } from '../domain/townRename.js'; // point 124 K2; 124c K2-12, (A)
 import { persistCampaignState } from './campaignSliceShared.js'; // point 124c K2-12: the campaign row, saved in the same act
 
 // NO STATIC IMPORT OF ../domain/factionRename.js — see the FIRST-PAINT note on
@@ -95,9 +95,13 @@ export function renameSettlementImpl(get, set, id, newName) {
       || (isActive ? { phase: state.phase, eventLog: state.eventLog } : {});
     const isCanon = (currentCampaignState.phase || (isActive ? state.phase : 'draft')) === 'canon';
 
-    const eventLog = Array.isArray(currentCampaignState.eventLog)
-      ? [...currentCampaignState.eventLog]
-      : [];
+    // POINT 124c (A): THE TOWN's EVENT LOG FOLLOWS, IN THE SAME ACT, by the record's own rule, FIRST; the rename's own new
+    // record (RENAME_SETTLEMENT) is pushed AFTER, so it is never rewritten (`townRename.js :: renameTownInEventLog`).
+    const said = oldName ? townNameRewrite(save?.settlement || (isActive ? state.settlement : null) || {}, oldName, trimmed) : null;
+    const heldLog = Array.isArray(currentCampaignState.eventLog) ? currentCampaignState.eventLog : [];
+    const toldLog = renameTownInEventLog(heldLog, said, oldName, trimmed);
+    const logTold = toldLog !== heldLog;
+    const eventLog = [...toldLog];
     // Keep the per-settlement before/after stamp for save-shape compatibility.
     // The explicit flavor marker below now owns undo eligibility: the shared
     // planner leaves this row in history and searches beneath it.
@@ -124,7 +128,7 @@ export function renameSettlementImpl(get, set, id, newName) {
       const nextSettlement = renameTownInRecord(save.settlement || {}, save.settlement?.name || oldName, trimmed); // K2: the stored sentences follow
       const campaignState = isCanon
         ? { ...currentCampaignState, phase: currentCampaignState.phase || 'canon', eventLog, editedAt: now }
-        : save.campaignState;
+        : (logTold ? { ...save.campaignState, eventLog } : save.campaignState); // (A): a draft's log that named the town
       // K2-11 AMENDED (point 124c; the twelfth chair, 04:30 UTC on 2026-11-29): THE ROW's `config` COLUMN IS LEFT AS IT IS. It is
       // the caller's value at create (the record's `_config`, a map import's resolved config, or null), so the rename neither
       // reads nor writes it; the record's two config homes take the new name (`townRename.js`), and the one reader of the
@@ -133,7 +137,7 @@ export function renameSettlementImpl(get, set, id, newName) {
         ...save,
         name: trimmed,
         settlement: nextSettlement,
-        ...(isCanon ? { campaignState, timestamp: now } : {}),
+        ...(isCanon ? { campaignState, timestamp: now } : logTold ? { campaignState } : {}),
       };
       persist = {
         // The row `name` COLUMN — the in-memory entry sets name:trimmed above, but
@@ -143,7 +147,7 @@ export function renameSettlementImpl(get, set, id, newName) {
         // supabaseUpdate maps partial.name -> updates.name only when present.
         name: trimmed,
         settlement: cloneJson(nextSettlement),
-        ...(isCanon ? { campaignState: cloneJson(campaignState), timestamp: now } : {}),
+        ...(isCanon ? { campaignState: cloneJson(campaignState), timestamp: now } : logTold ? { campaignState: cloneJson(campaignState) } : {}),
       };
     }
 
@@ -156,6 +160,8 @@ export function renameSettlementImpl(get, set, id, newName) {
       if (isCanon) {
         state.eventLog = eventLog;
         state.editedAt = now;
+      } else if (Array.isArray(state.eventLog)) {
+        state.eventLog = renameTownInEventLog(state.eventLog, said, oldName, trimmed); // (A): the open draft's live log
       }
     }
   });

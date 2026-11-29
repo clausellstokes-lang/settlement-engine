@@ -20,7 +20,8 @@
  *     follows the rename through the ledger's own writer (`rekeyUserEditOriginal`), so a revert prints it under the new name
  *     (point 124's cure, the chair's ruling K2-3);
  *   - the AI narrative takes the same rewrite (`townNameRewrite`, read by `lib/narrativeMutations.js :: applyTownRenameToAiData`);
- *   - the campaign's stores take it too, over every member town's names (`renameTownInCampaign`, point 124c K2-12).
+ *   - the campaign's stores take it too, over every member town's names (`renameTownInCampaign`, point 124c K2-12);
+ *   - the town's event log takes it too, before the rename appends its own record (`renameTownInEventLog`, point 124c (A)).
  * A rename back restores the record byte for byte where the new name was in none of the homes before, SAVE TWO THINGS the
  * rename keeps for good (point 124c): a record that held no `id` now holds the one it derived before the first rename (K6: the
  * id is stored, never re-derived), and `config.customName` and `_config.customName` hold the CURRENT name (K2-11: the name is
@@ -222,6 +223,53 @@ export function campaignOtherNames(memberRecords, oldName) {
 }
 
 /**
+ * A STORE's EVERY STRING UNDER THE TOWN's NEW NAME (K2-12; point 124c (A)): each string by the rule `said`, each town NAME FIELD
+ * (`TOWN_NAME_FIELD`, and the news's `settlementNames`, a list or a map by id) set by equality. Pure: a new value is built.
+ * @param {unknown} v @param {string} key the key `v` stands under @param {(v: unknown) => unknown} said @param {string} from @param {string} to
+ * @returns {unknown}
+ */
+function sayEverywhere(v, key, said, from, to) {
+  if (typeof v === 'string') return TOWN_NAME_FIELD.test(key) ? (v === from ? to : v) : said(v);
+  if (Array.isArray(v)) return key === 'settlementNames' ? v.map((x) => (x === from ? to : x)) : v.map((x) => sayEverywhere(x, '', said, from, to));
+  if (v && typeof v === 'object') {
+    /** @type {Record<string, unknown>} */ const o = {};
+    for (const [k, x] of Object.entries(v)) o[k] = key === 'settlementNames' ? (x === from ? to : x) : sayEverywhere(x, k, said, from, to);
+    return o;
+  }
+  return v;
+}
+
+/**
+ * THE TOWN's EVENT LOG UNDER ITS NEW NAME (point 124c (A); READER 124c's finding, the twelfth chair's ruling of 20:17 UTC on
+ * 2026-11-29): a save's `campaignState.eventLog` (and the open save's live copy) is a stored home of the town's name. A DM's
+ * canon event says it ("Merchant Guilds took power in Koltun by coup.", CHANGE_RULING_POWER's line) and the Chronicle, the
+ * shared chronicle, the PDF and Foundry print it. Every entry takes the record's own rule (`townNameRewrite`, handed in as
+ * `said`) over every string it holds, as the campaign's stores do (`sayEverywhere`). NO ENTRY IS EXEMPTED BY ITS KIND (the
+ * chair, 21:28: nothing reads `type`): the rename runs this over the log FIRST and only THEN appends its own new record
+ * ("X is now known as Y.", `settlementRenameHelpers.js :: renameSettlementImpl` on a canon save), which is therefore never
+ * rewritten. An EARLIER rename's record is rewritten like any line, and stays true under today's name: after Hartstadt ->
+ * Morrowfen -> Quillmarsh the chronicle holds "Hartstadt is now known as Quillmarsh." and "Morrowfen is now known as
+ * Quillmarsh.". Pure: the log handed in is never mutated; it is handed back where nothing changes, and an entry that does not
+ * change is the same entry.
+ * @template T
+ * @param {T[]} eventLog @param {((v: unknown) => unknown) | null} said `townNameRewrite(...)` @param {string} oldName @param {string} newName
+ * @returns {T[]}
+ */
+export function renameTownInEventLog(eventLog, said, oldName, newName) {
+  if (!said || !Array.isArray(eventLog)) return eventLog;
+  const from = text(oldName); const to = text(newName);
+  let changed = false;
+  const out = eventLog.map((e) => {
+    if (!e || typeof e !== 'object') return e;
+    const next = sayEverywhere(e, '', said, from, to);
+    if (JSON.stringify(next) === JSON.stringify(e)) return e;
+    changed = true;
+    return /** @type {T} */ (next);
+  });
+  return changed ? out : eventLog;
+}
+
+/**
  * THE CAMPAIGN UNDER A TOWN's NEW NAME (K2-12): every string of its stores by the record's own rule (`ruleOver` over the
  * campaign's other stored names: whole word, each name holding the old one shielding, fail closed), and each town NAME FIELD
  * (`TOWN_NAME_FIELD`, and the news's `settlementNames`, a list or a map by id) set by equality. Where the old name IS another
@@ -236,22 +284,11 @@ export function renameTownInCampaign(campaign, oldName, newName, others) {
   const from = text(oldName); const to = text(newName);
   const said = ruleOver(others, from, to);
   if (!said) return campaign;
-  /** @param {unknown} v @param {string} key @returns {unknown} */
-  const walk = (v, key) => {
-    if (typeof v === 'string') return TOWN_NAME_FIELD.test(key) ? (v === from ? to : v) : said(v);
-    if (Array.isArray(v)) return key === 'settlementNames' ? v.map((x) => (x === from ? to : x)) : v.map((x) => walk(x, ''));
-    if (v && typeof v === 'object') {
-      /** @type {Record<string, unknown>} */ const o = {};
-      for (const [k, x] of Object.entries(v)) o[k] = key === 'settlementNames' ? (x === from ? to : x) : walk(x, k);
-      return o;
-    }
-    return v;
-  };
   const c = /** @type {Record<string, unknown>} */ (campaign);
   let out = /** @type {Record<string, unknown> | null} */ (null);
   for (const k of CAMPAIGN_TOWN_NAME_STORES) {
     if (!(k in c)) continue;
-    const next = walk(c[k], k);
+    const next = sayEverywhere(c[k], k, said, from, to);
     if (JSON.stringify(next) === JSON.stringify(c[k])) continue;
     out = out || { ...c };
     out[k] = next;
