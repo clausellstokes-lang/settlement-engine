@@ -130,3 +130,11 @@
   - Births 0 of 1,800 against 45e4e1f93.
   - The observed-shape gate at exit 0.
 - **NEXT:** the chair's ruling on the TIP, and the independent reader. Nothing is owed by this seat until then.
+
+## THE READER's FINAL, CURED (2026-11-29 22:30 UTC; the second "JOIN TIP?")
+- (1) The observed-shape re-freeze was not a shrink. Probes e1, e3 and e6 stay blind; no same-behaviour form escapes `factsOf`.
+  RULED: accept and name it. See `OSR-LIMIT.md` (69524bb69); 8050d76d6 stands.
+- (2) S-E-3-c's reader is held by in-memory plants (c58535959). Mutants M1 to M4 red. Lighting census 9330dc50b.
+- (3) Named in JOIN-PROOF.md: proseCorpusBytes +4,173 raw on the line's red; lighting parked 509 -> 512; the `own` rule's polarity
+  as a LIMIT.
+- The delta's walkers, each alone, green; the gate at exit 0. NEXT: the same reader judges the delta.
