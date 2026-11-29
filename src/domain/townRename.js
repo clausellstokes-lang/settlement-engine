@@ -2,7 +2,8 @@
  * THE TOWN'S RENAME REACHES ITS STORED SENTENCES (point 124, unit K2; RENAME-BUILD's measure `M3-K2-stored.md`).
  *
  * A born town stores its own name in a few sentences written at birth: `arrivalScene`, `pressureSentence` and each crisis's
- * `summary` (`stress`, one entry or a list, and its `stressors` mirror). Measured on 1,800 births of every size, those are the
+ * `summary` (`stress`, one entry or a list, and its `stressors` mirror); a town that has LIVED in a campaign also in its active
+ * conditions' `causes[].reason` and its `populationHistory[].reason` (point 124c K2-12, TOWN_NAME_LIVED_KEYS). Measured on 1,800 births of every size, those are the
  * only stored homes of the name a page prints. The rename wrote `name` alone, so every page went on printing the old
  * name there. The rename now rewrites them, as `factionRename.js :: applyFactionRenameToSettlement` rewrites a power's
  * stored prose: by WHOLE-WORD substitution through the one helper `lib/wholeWord.js :: substituteWholeWord` (re-exported by `lib/narrativeMutations.js`)
@@ -33,6 +34,11 @@ import { derivedSettlementIdOf } from './settlementId.js'; // K6: the id a recor
 
 /** The stored sentence homes of a town's own name, each a top-level key whose value is a sentence. */
 export const TOWN_NAME_SENTENCE_KEYS = Object.freeze(['arrivalScene', 'pressureSentence']);
+/**
+ * The LIVED homes of a town's name (point 124c, K2-12; READER 124's 33 leaves on a lived world): the world pulse writes a
+ * sentence naming the town into each active condition's `causes[].reason` and each `populationHistory[].reason`.
+ */
+export const TOWN_NAME_LIVED_KEYS = Object.freeze(['activeConditions', 'populationHistory']);
 /** The generation config homes whose `customName` names the town at a regeneration (K2-11). */
 export const TOWN_NAME_CONFIG_KEYS = Object.freeze(['config', '_config']);
 /** The crisis containers whose entries' `summary` is a stored sentence (one entry or a list; `stressors` mirrors `stress`). */
@@ -262,5 +268,13 @@ export function renameTownInRecord(settlement, oldName, newName) {
   const crisis = (v) => (Array.isArray(v) ? v.map(entry) : v && typeof v === 'object' ? entry(v) : v);
   if ('stress' in out) out.stress = crisis(out.stress);
   if ('stressors' in out) out.stressors = crisis(out.stressors);
+  // K2-12: the lived homes (TOWN_NAME_LIVED_KEYS)
+  /** @param {unknown} e @returns {unknown} an entry whose `reason` is said under the new name */
+  const reasoned = (e) => (e && typeof e === 'object' && typeof /** @type {{ reason?: unknown }} */ (e).reason === 'string' ? { ...e, reason: said(/** @type {{ reason: string }} */ (e).reason) } : e);
+  if (Array.isArray(out.activeConditions)) {
+    out.activeConditions = out.activeConditions.map((c) => (c && typeof c === 'object' && Array.isArray(/** @type {{ causes?: unknown }} */ (c).causes)
+      ? { ...c, causes: /** @type {{ causes: unknown[] }} */ (c).causes.map(reasoned) } : c));
+  }
+  if (Array.isArray(out.populationHistory)) out.populationHistory = out.populationHistory.map(reasoned);
   return /** @type {T} */ (out);
 }
