@@ -806,3 +806,36 @@ describe('the chair\'s ruling V-6 (19:59 UTC): a card draws its speaker only fro
     });
   }
 });
+
+describe('V-6-b (the chair\'s ruling V-8, 22:14 UTC): the stability case says V-6\'s rule exactly', () => {
+  /** V-6's five fractured-seat towns, beside the seven. */
+  const FRACTURED = /** @type {const} */ ([['dp-city-117', 'city'], ['dp-city-44', 'city'], ['dp-town-124', 'town'], ['dp-town-42', 'town'], ['dp-town-56', 'town']]);
+  const sample = () => [...[...born].map(([seed, s]) => ({ seed, s })), ...FRACTURED.map(([seed, t]) => ({ seed, s: generateBorn(seed, t) }))];
+  const won = (/** @type {string} */ o) => (o === 'not-drawn' || o === 'capped' || o.startsWith('silent:') || o === 'no-speaker' ? o : 'won');
+  /** @param {(real: Record<string, any[]>) => Record<string, any[]>} edit */
+  const editedPlan = async (edit) => {
+    vi.resetModules();
+    vi.doMock('../../../src/data/voices/saidLines.js', async () => {
+      const real = /** @type {{ SAID_LINES: Record<string, any[]> }} */ (await vi.importActual('../../../src/data/voices/saidLines.js'));
+      return { SAID_LINES: edit(real.SAID_LINES) };
+    });
+    const edited = await import('../../../src/domain/voices/voicePlan.js');
+    vi.doUnmock('../../../src/data/voices/saidLines.js');
+    return edited;
+  };
+  afterEach(() => { vi.doUnmock('../../../src/data/voices/saidLines.js'); vi.resetModules(); });
+
+  it('(i) a COPY of every line under a new id moves no "speaks" and no speaker (the five fractured-seat towns among them)', async () => {
+    const towns = sample().map(({ seed, s }) => ({ seed, s, plan: voicePlanOf(structuredClone(s), { audience: OWNER_AUDIENCE }) }));
+    const edited = await editedPlan((pools) => Object.fromEntries(Object.entries(pools).map(([k, rows]) => [k, [...rows, ...rows.map((l) => ({ ...structuredClone(l), id: `COPY.${l.id}` }))]])));
+    let speakers = 0;
+    const failures = collectSeedFailures(towns, ({ seed, s, plan }) => {
+      const after = edited.voicePlanOf(structuredClone(s), { audience: OWNER_AUDIENCE });
+      expect([...after.outcome].map(([k, o]) => [k, won(o)]), seed).toEqual([...plan.outcome].map(([k, o]) => [k, won(o)]));
+      expect([...after.speakers], seed).toEqual([...plan.speakers]);
+      speakers += plan.speakers.size;
+    });
+    expectNoSeedFailures(failures, 'every town keeps its speakers under a copy of every line');
+    expect(speakers, 'speakers were compared (the case has teeth)').toBeGreaterThan(30);
+  }, 120_000);
+});
