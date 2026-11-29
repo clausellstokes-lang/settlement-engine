@@ -487,3 +487,86 @@ Every sixteenth quote of my rendered tip sample that is not among the moved ones
   its first.
 - The other 52 read true of their cards: the rites by their keepers, the houses by their own people, the short houses by
   their shortage, three liars each with its DM note, the crises by people the cast names.
+
+## 23. THE MUTANTS, (g): 40 OF MY OWN ON d9fcec972 (`tools/mutants.py`: each alone in my scratch worktree `/home/user/wt/mut`, restored by git; the 17 voices test files, never the suite; ended 04:42:41 UTC; written 04:50 UTC; CONFIRMED)
+30 RED, 10 SURVIVE. Every red is red by its rule's own case (I read each failing title; none is a timeout).
+- THE BRIEF's FOUR: the tier-first sort dropped or reverted: RED (`voicesRulesHeld`, "ruling 9 AS AMENDED BY V-8 (7)…": 2 of
+  141); a seat member says a `not-seat` line: RED (`voicePlan.test`, V-4 (E)'s towns: 8); `couldSay` always true: RED
+  (`voicePlan.test` V-6 and `voicesNoLineLimit`: 7); THE LIAR KEEPS A HOUSE NOT IN THE ROSTER: **SURVIVES** (the clause
+  `&& instByName.has(cardHouseOf(n))` of `voicePlan.js :: liarOf` removed: exit 0, 171 of 171 pass).
+  What it changes (`tools/mut-plan.py`, `tools/mut-compare.mjs`: the mutant as its own source tree, planned beside the tip):
+  nothing on C and V as born (0 | 0); with the house of each town's liar marked ruined, the tip hands the lie to another
+  holder whose house stands on 249 of 314 | 179 of 243 towns, and the mutant prints NO liar on any (the ruined holder keeps
+  the rank and has no card). Neither prints a ruined house's lie: that is held by the card's absence, and
+  `voicesRuinFilter.test` cannot tell the two apart. So V-7 (10)'s clause is unheld; no false line follows from its loss.
+- THREE MORE SURVIVE AND MOVE THE PLAN ON THE CORPORA (rules the build obeys and no test holds):
+  | mutant | where | C towns moved (quotes) | V towns moved (quotes) |
+  |---|---|---|---|
+  | V-6's filter asks `couldSay(card, n, false)`, not the person's tier | `voicePlan.js`, `chooseSpeaker` | 37 (4,790 to 4,777: 39 lost, 26 gained, 6 speakers) | 20 (4,581 to 4,571: 23 lost, 13 gained, 6 speakers) |
+  | V-1 (a)'s exclude emptied (a gaining power's members may voice a doubted or captured seat) | `cardsOf.js`, the powers loop | 18 (20 speakers, 8 gained, 5 lost) | 7 (11 speakers, 1 gained, 1 lost) |
+  | `FAMILY_GROUPS.trade` widened by `field` and `show` | `houseFamily.js` | 9 liar lines | 12 liar lines |
+  The first is the seat house's FACE (the seat's holder, of another house) losing the house's quote on thorps: C dp-thorp-17
+  `institution:household_elder` "Old people waiting get seen first, by custom." gone. The second: C dp-thorp-95, the doubted
+  Elder Council's card gains "Those the rulers wronged are still helped by their neighbours." from a member of a power the
+  crisis says gains (`gainers` is every `stake === 'gains'`, wider than the occupier, whose people V-4 (D) keeps out
+  everywhere). The third: a beast trainer's liar says a yard's line ("Every load here is bought and paid for in full.");
+  `office` narrowed IS caught, `trade` widened is not.
+- SIX SURVIVE AND PRINT THE SAME: `ruined-person-speaks` (the `house-ruined` branch of the person card's silence removed: with
+  the house of every quoted person ruined, 1,193 | 1,213 houses on 580 | 584 towns, 0 quotes move; only the silence's name
+  changes); the occupier's own card given its pool again (still `silent: 'occupier'`: 0 | 0); V-4 (C)'s `losesPowers`
+  delete removed (0 | 0 on C and V); the arcane name row of `houseFamily.js` removed (0 | 0: it acts on no born town); the
+  liar's card allowed to be a silent one (0 | 0: no liar's house is silent on C or V); the session's `dm={false}` removed
+  (a person card never holds a liar's line: PLAUSIBLE, read, since the liar's quote is set on the house card alone).
+- THE FIRST READER's FOURTEEN, re-made by me from the chair's record of them (eleven of mine carry their names): all RED.
+- My own load ran beside the mutants (the fresh births, the push of 04:27, the re-plan of the cures): a slow machine can only
+  turn a survivor red by a timeout, and no red is one.
+
+## 24. THE BUILDER's CURES AT 67aa65f8d, PLAN LEVEL (the chair's message queued 04:15:30 UTC, read 04:27 UTC; `tools/recheck-plan.sh 67aa65f8d`; written 04:50 UTC; CONFIRMED unless marked). THE GATES AND THE PAGES WAIT FOR THE TIP THAT HOLDS ALL THE CURES.
+I read the four commits' diffs whole (7ea229152, 43204cf18, d4e37aa97, 67aa65f8d: `cardWords.js`, `cardsOf.js`,
+`saidLines.js`, the generator, three test files, one register row).
+- THE RE-PLAN d9fcec972 to 67aa65f8d, all 1,800: C 11 towns, 11 quotes, all the line alone (speakers 0); V 8 towns, 8 quotes,
+  the line alone. Totals as before: quotes 4,790 | 4,581, `no-line` 0 | 0, liar 314 | 243, tabs repeating a temper 414 | 399.
+- V-9 (1) (the word 'an organised body', eleven versions): moves exactly C dp-thorp-70, C dp-village-120 and V dp-village-57,
+  as the builder says. The 14 no-one-body cards (5 | 9) now print, where they print (3 | 5): "They found work for some young
+  ones who had none." (C dp-thorp-70, V dp-hamlet-2); "They've been very generous with everyone lately."; "We'd get on fine
+  with the Elder Council, given a fair share of the say."; "They remember who turned them down."; "People are wondering what
+  all the generosity is for."; "We pay as much as anyone and get no say."; "We do more of the work, so we should have more
+  say." I read all eight as true of every household with a full bin.
+  THE BUILDER's SWEEP AGAINST MINE OF SECTION 16 (a reading): it takes my eight of the contender pool but for one, and
+  three I did not (lesser-standing.4 W, .6 W; seat-contested.7 W). The one of mine it leaves: lesser-contender.6 W "The older
+  ones are proud of how keen the young ones are." (its .6 T is taken; .6 C "The young ones say too much in front of
+  strangers." and .6 D "The young ones won't wait." are left too). None of the three prints on a no-one-body card of C or V
+  today.
+- 8 OR 9 (the chair's question): by my run the no-one-body cards are 5 | 9 and the quoted ones 3 | 5, eight, at the source of
+  f29c9bb6b, of d9fcec972 (whose `src` differs from 90c8662d7's by seven comment lines of `voicePlan.js`: `git diff`) and of
+  67aa65f8d. I cannot make 9 quoted; 9 is the count of V's cards (my guess at where it came from: PLAUSIBLE).
+- V-9 (2) ('decides round a table', the seat card's `governments`): moves 9 | 7 seat cards, each `.9` giving way to another
+  line of the same speaker: the seven one-man seats of section 8 (C dp-thorp-59, dp-thorp-110, dp-hamlet-11, -62, -147; V
+  dp-thorp-99, dp-hamlet-27), the five `household_elder` seats, and four with no Government house on the page. `.9` now
+  prints 6 | 4 times, all on `head_of_household_consensus` (3 | 2) and `informal_elder_consensus` (3 | 2).
+  `tools/govs.mjs`: every town has a seat card; its `governments` is empty on 226 | 266 (the word refuses there); a table id
+  stands beside a not-table id on 130 | 124, every one of them by `town_crier` alone; an id on neither list: 0; a table
+  version printed over a mixed set: 0.
+- V-9 (4) (a), the file: the builder's table lists 30 cards (C 16, V 14); my own classification at 67aa65f8d (`tools/gaps.mjs`,
+  every row printed) gives the same 30 CARD FOR CARD: none only mine, none only the builder's (`inn-ordinary` 13 | 13 by the
+  lodging word, `crisis.seat` 3 | 1). STILL OPEN AT THIS TIP, as the
+  chair says: the 26 inn cards are silent (V-9 (4)'s line to come) and my 150 two-crisis towns still hold 29 `no-line`
+  (V-9 (3)'s line to come).
+- THE CHAIR's QUESTION: ON A SHARED PAGE WHOSE GOVERNMENT HOUSE IS HIDDEN, WHICH RECORD DOES THE CARD READ? (`tools/share.mjs`
+  at 67aa65f8d, on my saved owner's records, all 1,800.)
+  1. No share plans a quote. The served record (`projectShareVeil(toPublicSafe(town, { full }))`: the player share and the
+     DM share, each unmarked and marked with the default veil), asked for five reader audiences: 18,000 plans a corpus,
+     0 quotes on C, 0 on V.
+  2. No Government house can be hidden whole today: `isHideable('card:institution:<id>', town)` is false for all 874 | 832
+     (the veil hides a house whole only where it is criminal or clandestine); the twelve groupings a veil may hide
+     (`tab:plot_hooks` and eleven blocks) remove no house.
+  3. The card reads the record it is handed and nothing else (`cardsOf(settlement)`'s own `liveInstitutions`). The plan's
+     only callers (`CardVoice.jsx` through the page's audience, `SessionMode.jsx`, `generateSettlementPDF.js`, read by grep
+     at 67aa65f8d) each hand it the owner's record; the PDF export is called from four of the owner's own surfaces, none a
+     shared view. If a served record WERE planned as an owner (no surface does), the ten towns where a table version prints
+     say what would happen: on the record as served the Government house is there and the same line prints; with the
+     Government houses taken out of the served record, `governments` is [] and the word refuses (ten of ten print another
+     line). So a reader's quote cannot rest on a house the reader is not shown: no reader has a quote, and the card cannot
+     see past the record in front of it.
+  (The share pages themselves I render at the last tip, with a marked veil beside the unmarked one: my section 11 shares
+  were unmarked, which `projectShareVeil` passes through unveiled. A gap of my first render, named here.)
