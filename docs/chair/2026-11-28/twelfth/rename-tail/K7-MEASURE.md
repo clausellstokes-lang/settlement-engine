@@ -1,5 +1,13 @@
 # K7 MEASURE: `facts/causeHouses.js` ANSWERS A `house:` NEED BY THE HOUSE's CATALOGUE NAME (RENAME-TAIL, 02:57 UTC on 2026-11-29)
 
+> **RULED (the twelfth chair, 03:00 UTC on 2026-11-29): NOT BUILT IN THIS RELEASE.** No person can rename a house today (below:
+> the one writer has no caller; the DM editor holds no `institution:name`; by execution, the plain edit refuses the field
+> `not_a_draft_field`, the edit ledger does not list a house's name, and no decree op renames a house:
+> `results/k7-roads.txt`). K7's own reach is 1 line on C and 1 on V, on that shut road; the class behind it (a house's KIND read
+> from its NAME, `nativeSemanticName`, 30 view-time files) is the cost of opening the door. **THE HOUSE-RENAME DOOR (EM-R6,
+> `institution:name` in `CASCADE_WRITERS`) MUST NOT OPEN BEFORE THE KIND-FROM-NAME CLASS IS CURED.** The guard:
+> `tests/domain/houseRenameDoorStaysShut.test.js` (red by a scratch mutation that adds either). W-10's ids take the 56-file list.
+
 Trees: HEAD of this branch (the line + 124c) and a COUNTERFACTUAL worktree, `tools/k7-counterfactual.patch`: `causeHouseStands` by the
 house's `catalogId` where it holds one (every one of the 25 group names resolves to a catalogue id), else by its native name.
 Harness `tools/k7-harness.jsx`: on the 300 + 300 small births of C and V, EVERY catalogue house (one holding a `catalogId`) renamed by
