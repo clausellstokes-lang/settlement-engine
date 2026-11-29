@@ -1,0 +1,53 @@
+// READER VOICES 3 scratch: THE BAND ON EVERY SURFACE OF A PAGE, per saved stamped record (bundled against ONE tree: @@TREE@@).
+// For each audience view: the band the chip says (`rulerRiskOf` on the record that view mounts), the band the succession
+// sentence says (the desk's `successionRisk` glance and its pool key, as PowerTab draws it for that view), whether the chip
+// shows (it yields where the sentence speaks), and for the owner the seat cards' band, state and quote.
+import { coupContenders, coupRiskLabel } from '@@TREE@@/src/domain/rulingPowerCoup.js';
+import { rulerRiskOf } from '@@TREE@@/src/components/new/tabs/power/PowerStrata.jsx';
+import { powerDeskRead, powerDeskReadings } from '@@TREE@@/src/components/new/powerDeskRead.js';
+import { toPublicSafe, publicVeiledRecordOf } from '@@TREE@@/src/domain/display/publicSafe.js';
+import { projectShareVeil, VEIL_OVERRIDE_KEY } from '@@TREE@@/src/domain/display/galleryVeil.js';
+import { voicePlanOf } from '@@TREE@@/src/domain/voices/voicePlan.js';
+import { derivePowerStrata } from '@@TREE@@/src/domain/dossier/powerStrata.js';
+import { readFileSync, appendFileSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+
+const WORD = { Stable: 'Uncontested', Holding: 'Holding', Contested: 'Contested', 'Critical. The seat could fall': 'Critical' };
+const bandOf = (rec) => { const c = coupContenders(rec); return c ? coupRiskLabel(c) : 'Stable'; };
+const deskOf = (rec, opts) => {
+  try { const d = powerDeskRead(rec, opts); const r = d.successionRisk; return r ? { glance: r.glance ?? null, sentence: r.sentence ?? null, key: r.provenance?.poolKey ?? null } : null; }
+  catch (e) { return { error: String(e).slice(0, 200) }; }
+};
+const view = (rec, deskOpts) => {
+  const desk = deskOf(rec, deskOpts);
+  const spoken = !!(desk && desk.sentence);
+  const ruler = derivePowerStrata(rec, { audience: deskOpts.publicDossier || deskOpts.playerView ? 'reader' : 'owner' }).powers.find((p) => p.role === 'ruler') || null;
+  return { band: bandOf(rec), chip: rulerRiskOf(rec).label, chipShown: !!ruler && !spoken, ruler: !!ruler, desk, spoken };
+};
+
+export function run(corpus, out) {
+  const rows = JSON.parse(readFileSync(`/home/user/rv2/plan-${corpus}.json`, 'utf8'));
+  writeFileSync(out, '');
+  for (const row of rows) {
+    let line;
+    try {
+      const town = JSON.parse(gunzipSync(readFileSync(`/home/user/rv2/out/records-${corpus}/${row.seed}.json.gz`)).toString('utf8'));
+      const owner = view(town, { readings: powerDeskReadings(town) });
+      const pv = view(town, { playerView: true, readings: powerDeskReadings(town, { playerView: true }) });
+      const pub = projectShareVeil(toPublicSafe(town, { full: false }));
+      const dsh = projectShareVeil(toPublicSafe(town, { full: true }));
+      const marked = { [VEIL_OVERRIDE_KEY]: { deltas: [] } };
+      const pubV = projectShareVeil(toPublicSafe(town, { full: false, memberOverrides: marked }), marked);
+      const dshV = projectShareVeil(toPublicSafe(town, { full: true, memberOverrides: marked }), marked);
+      const views = { owner, pview: pv, pshare: view(pub, { publicDossier: true }), dshare: view(dsh, { publicDossier: true }), vshare: view(pubV, { publicDossier: true }), vdshare: view(dshV, { publicDossier: true }) };
+      const plan = voicePlanOf(town, { audience: 'owner' });
+      const seats = plan.cards.filter((c) => c.kind === 'power' && c.band !== null).map((c) => {
+        const q = plan.quotes.get(`power:${c.id}`) || null;
+        return { id: c.id, label: c.label, state: c.state, band: c.band, outcome: plan.outcome.get(`power:${c.id}`), line: q ? q.lineId : null, temper: q ? q.speaker.temper : null, text: q ? q.text : null, by: q ? `${q.speaker.name}, ${q.speaker.role}` : null };
+      });
+      const legit = town.powerStructure?.publicLegitimacy || {};
+      line = { seed: row.seed, name: town.name, tier: town.tier, word: WORD, views, seats, legit: { label: legit.label ?? null, score: legit.score ?? null, isContested: legit.isContested ?? null, isLegitimacyCrisis: legit.isLegitimacyCrisis ?? null }, capture: town.powerStructure?.criminalCaptureState ?? null };
+    } catch (e) { line = { seed: row.seed, error: String(e?.stack || e).slice(0, 1500) }; }
+    appendFileSync(out, `${JSON.stringify(line)}\n`);
+  }
+}

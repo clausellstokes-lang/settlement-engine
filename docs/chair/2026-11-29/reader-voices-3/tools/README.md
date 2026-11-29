@@ -1,0 +1,14 @@
+# READER VOICES 3: scratch tools (each a `.txt` copy, so no gate reads them; drop the suffix to run)
+
+They sit beside READER VOICES 2's tools (`lane/reader-voices-2-2026-11-29`, `docs/chair/2026-11-29/reader-voices-2/tools/`), in
+the same layout (`/home/user/rv2/tools` theirs, `/home/user/rv2/tools3` mine; trees under `/home/user/rv2/trees/<sha>`; bundled
+by their `build.mjs`). Nothing here builds in `src` or `tests`.
+
+- `band.tpl.jsx` + `run-band.mjs` + `an-band.mjs`: the band on six views of every saved record (chip, succession sentence, seat cards).
+- `attr.mjs`: every card each src commit of 3fad8a1c6..528efe8cd moves, with its state before and after and the split-seat mark.
+- `birthhash.tpl.jsx` + `run-birthhash.mjs`: the born and stamped record's sha256 by one tree's pipeline.
+- `stampdiff.entry.jsx`: what the line's stamp changes against the base's, by path.
+- `linestamp.tpl.jsx`: born and stamped by the line, saved, for a re-plan by the tip's voices.
+- `mutants3.py`: READER VOICES 2's 54 mutants plus mine for the tip's rulings, each alone in `/home/user/wt/mut`.
+- `printpool.mjs`: a pool's lines, speakers and versions with their declarations.
+- `pages3.tpl.jsx`: READER VOICES 2's page harness, also recording each panel's coup chips.

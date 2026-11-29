@@ -1,0 +1,6 @@
+// node run-birthhash.mjs <bundle> <C|V> <out.jsonl>
+const [B, K, OUT] = process.argv.slice(2);
+const E = await import(B);
+await E.run(K, OUT);
+console.log('done', K);
+process.exit(0);

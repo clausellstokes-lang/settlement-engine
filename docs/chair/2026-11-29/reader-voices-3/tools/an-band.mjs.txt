@@ -1,0 +1,41 @@
+// READER VOICES 3 scratch: node an-band.mjs : reads out/band528-{C,V}.jsonl and says, per corpus and view, whether the band the
+// chip says, the band the succession sentence's glance says, and the seat cards' band agree; the seat card's state by band;
+// the 'no rival' versions; the pages where the chip and the sentence both stand.
+import { readFileSync } from 'node:fs';
+const WORD = { Stable: 'Uncontested', Holding: 'Holding', Contested: 'Contested', 'Critical. The seat could fall': 'Critical' };
+const VIEWS = ['owner', 'pview', 'pshare', 'dshare', 'vshare', 'vdshare'];
+for (const K of ['C', 'V']) {
+  const rows = readFileSync(`/home/user/rv2/out/band528-${K}.jsonl`, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  const err = rows.filter((r) => r.error);
+  const ok = rows.filter((r) => !r.error);
+  console.log(`\n=== ${K}: ${rows.length} towns, errors ${err.length}`);
+  for (const e of err.slice(0, 3)) console.log('ERR', e.seed, e.error.slice(0, 300));
+  const t = {};
+  const inc = (k) => { t[k] = (t[k] || 0) + 1; };
+  const ex = {};
+  const note = (k, s) => { (ex[k] = ex[k] || []).length < 6 && ex[k].push(s); };
+  for (const r of ok) {
+    const o = r.views.owner;
+    inc(`band ${o.band}`);
+    for (const v of VIEWS) {
+      const x = r.views[v];
+      if (WORD[x.band] !== x.chip) { inc(`${v}: chip word != its own record's band`); note(`${v}chip`, r.seed); }
+      if (x.desk && x.desk.glance && x.desk.glance !== x.band) { inc(`${v}: sentence glance != the band of the record this view mounts`); note(`${v}glance`, `${r.seed} glance=${x.desk.glance} band=${x.band}`); }
+      if (x.band !== o.band) { inc(`${v}: band differs from the owner's`); note(`${v}band`, `${r.seed} ${v}=${x.band} owner=${o.band}`); }
+      if (x.chipShown && x.desk && x.desk.sentence) inc(`${v}: chip AND sentence both stand`);
+      if (x.chipShown) inc(`${v}: chip stands`); else if (x.spoken) inc(`${v}: sentence stands (chip yields)`); else if (!x.ruler) inc(`${v}: no ruler card`); else inc(`${v}: neither?`);
+    }
+    for (const c of r.seats) {
+      if (c.band !== o.band) { inc('SEAT CARD band != the page band'); note('seatband', `${r.seed} ${c.label}`); }
+      inc(`seat card: ${c.band} -> ${c.state}`);
+      if (c.line) {
+        const v = `${c.line}.${(c.temper || '?')[0].toUpperCase()}`;
+        if ((v === 'SAID.power.seat-secure.1.W' || v === 'SAID.power.seat-secure.3.W')) { inc(`'no rival' version printed on ${c.band}`); if (c.band !== 'Stable') note('norival', `${r.seed} ${v} ${c.band}`); }
+        if (/seat-contested/.test(c.line) && c.band !== 'Contested') { inc(`a seat-contested line on ${c.band}`); note('contestedOff', `${r.seed} ${c.band} ${c.text}`); }
+      }
+    }
+  }
+  for (const [k, n] of Object.entries(t).sort()) console.log(`  ${String(n).padStart(5)}  ${k}`);
+  for (const [k, v] of Object.entries(ex)) console.log(`  e.g. ${k}: ${v.join(' ; ')}`);
+}
+process.exit(0);

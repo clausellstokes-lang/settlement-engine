@@ -1,0 +1,37 @@
+// READER VOICES 3 scratch: node attr.mjs <C|V> : every quote or speaker a src commit of 3fad8a1c6..528efe8cd moves, attributed.
+// For each pair (a..b) of the chain: each moved card (quote appeared/gone/speaker/line, or a speaker or outcome moved) with its
+// kind, its state at a and at b, its band, whether the town is a split seat (the ruler holds ANOTHER named power's seat).
+import { readFileSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+const K = process.argv[2];
+const E = await import('/home/user/rv2/out/plans528.bundle.mjs');
+const T = E.TREES;
+const detail = JSON.parse(readFileSync(`/home/user/rv2/out/detail528-${K}.json`, 'utf8'));
+const pairs = ['3fad8a1c6..9a8e6e450', '9a8e6e450..69bf03f47', '69bf03f47..0626c4255'];
+const out = {};
+for (const pair of pairs) {
+  const [a, b] = pair.split('..');
+  const tally = {}; const rows = [];
+  for (const d of detail[pair] || []) {
+    const town = JSON.parse(gunzipSync(readFileSync(`/home/user/rv2/out/records-${K}/${d.seed}.json.gz`)).toString('utf8'));
+    const pa = T[a].VP.voicePlanOf(town, { audience: 'owner' }); const pb = T[b].VP.voicePlanOf(town, { audience: 'owner' });
+    const ca = new Map(pa.cards.map((c) => [`${c.kind}:${c.id}`, c])); const cb = new Map(pb.cards.map((c) => [`${c.kind}:${c.id}`, c]));
+    const split = pb.cards.context.seatNames ? pb.cards.context.seatNames.size > 1 : false;
+    const keys = new Set([...d.appeared, ...d.gone, ...d.speaker, ...d.line, ...d.words]);
+    for (const k of new Set([...pa.outcome.keys(), ...pb.outcome.keys()])) if (pa.outcome.get(k) !== pb.outcome.get(k) || pa.speakers.get(k) !== pb.speakers.get(k)) keys.add(k);
+    for (const k of keys) {
+      const x = ca.get(k); const y = cb.get(k);
+      const qa = pa.quotes.get(k); const qb = pb.quotes.get(k);
+      const kind = (y || x).kind;
+      const seatCard = !!y && y.kind === 'power' && /^seat-/.test(y.state);
+      const tag = `${kind}${seatCard ? '(seat)' : ''} ${x ? x.state : '-'}->${y ? y.state : '-'} ${split ? 'SPLIT' : 'one-row'} ${pa.outcome.get(k)}->${pb.outcome.get(k)}`;
+      tally[tag] = (tally[tag] || 0) + 1;
+      rows.push({ seed: d.seed, k, kind, split, stateA: x?.state, stateB: y?.state, band: y?.band ?? null, outA: pa.outcome.get(k), outB: pb.outcome.get(k), qa: qa ? `${qa.lineId} | ${qa.text} | ${qa.speaker.name}` : null, qb: qb ? `${qb.lineId} | ${qb.text} | ${qb.speaker.name}` : null });
+    }
+  }
+  out[pair] = rows;
+  console.log(`== ${K} ${pair}: ${rows.length} cards moved`);
+  for (const [t, n] of Object.entries(tally).sort((p, q) => q[1] - p[1])) console.log(`   ${String(n).padStart(4)}  ${t}`);
+}
+writeFileSync(`/home/user/rv2/out/attr528-${K}.json`, JSON.stringify(out));
+process.exit(0);

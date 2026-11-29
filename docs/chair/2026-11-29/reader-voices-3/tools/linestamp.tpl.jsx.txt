@@ -1,0 +1,21 @@
+// READER VOICES 3 scratch: born and stamped by @@TREE@@, saved gzipped (records-<label>-<corpus>) for a re-plan by another tree.
+import { generateSettlementPipeline } from '@@TREE@@/src/generators/generateSettlementPipeline.js';
+import { withPublicProse } from '@@TREE@@/src/domain/display/publicProse.js';
+import { composePublicProse } from '@@TREE@@/src/components/new/publicProseCompose.js';
+import { birthConfig, loadGenerationLawPayloads } from '@@TREE@@/src/domain/density/densityCreateBoundary.js';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
+export async function run(corpus, dir) {
+  await loadGenerationLawPayloads();
+  mkdirSync(dir, { recursive: true });
+  const rows = JSON.parse(readFileSync(`/home/user/rv2/plan-${corpus}.json`, 'utf8'));
+  let err = 0;
+  for (const row of rows) {
+    try {
+      let town = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      town = withPublicProse(town, composePublicProse(town));
+      writeFileSync(`${dir}/${row.seed}.json.gz`, gzipSync(JSON.stringify(town), { level: 4 }));
+    } catch (e) { err += 1; }
+  }
+  return err;
+}

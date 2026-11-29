@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""READER VOICES 3 scratch: mutants on 528efe8cd, each ALONE in the scratch worktree /home/user/wt/mut, restored by git.
+usage: python3 -I mutants3.py <out.tsv> [name ...]
+READER VOICES 2's 54 (its mutants.py, read and kept as they are) plus mine for the tip's rulings. RED = a test file fails.
+The voices' 17 test files for every mutant; the Power tab's chip files added for the chip's own mutants.
+"""
+import subprocess, sys, time, os, json
+WT = '/home/user/wt/mut'
+ns = {}; exec(open('/home/user/rv2/tools/mutants.py').read().split('\ndef sh(')[0], ns)
+TESTS = ns['TESTS']
+CHIP_TESTS = ['tests/components/powerStrata.test.jsx', 'tests/components/powerTabSupport.test.jsx', 'tests/components/dossierLabelCase.test.jsx',
+              'tests/components/powerSeatRender.test.jsx', 'tests/components/powerTabLadder.test.jsx', 'tests/components/tabSentencesOnce.test.jsx',
+              'tests/components/seatHolderOnThePage.test.jsx', 'tests/components/powerGovernanceAccount.test.jsx']
+SD = ns['SD']; VP = ns['VP']; CO = ns['CO']; CW = ns['CW']; PS = 'src/components/new/tabs/power/PowerStrata.jsx'
+MINE = [
+    # ── V-9 (13)-a: the seat card's state reads the page's band; Holding draws seat-secure; 'no rival for the seat' on Stable ──
+    ('V13a:holding-draws-contested-again', CO, ": band === 'Contested' ? 'seat-contested' : 'seat-secure';", ": band === 'Contested' || band === 'Holding' ? 'seat-contested' : 'seat-secure';"),
+    ('V13a:band-from-the-count', CO, "  const band = contendersRead ? coupRiskLabel(contendersRead) : null;", "  const band = contendersRead ? (contendersRead.challengers.length ? (contendersRead.incumbent.gated ? 'Contested' : 'Critical. The seat could fall') : 'Stable') : null;"),
+    ('V13a:critical-not-doubted', CO, "      const critical = band === 'Critical. The seat could fall';", "      const critical = false;"),
+    ('V13a:bands-check-off', CW, "  if (w.bands && !(band !== null && w.bands.includes(band))) return false;\n", ""),
+    ('V13a:no-rival-holds-on-holding', CW, "'no rival for the seat': Object.freeze({ bands: Object.freeze(['Stable']) }),", "'no rival for the seat': Object.freeze({ bands: Object.freeze(['Stable', 'Holding']) }),"),
+    ('V13a:no-rival-word-dropped-1W', SD, "welcoming: { text: 'Nobody argues about who\\'s in charge here, and that\\'s a relief.', power: ['no rival for the seat'] },", "welcoming: { text: 'Nobody argues about who\\'s in charge here, and that\\'s a relief.' },"),
+    ('V13a:no-rival-word-dropped-3W', SD, "welcoming: { text: 'People grumble, but nobody would swap {seat} for anyone else.', power: ['no rival for the seat'] },", "welcoming: { text: 'People grumble, but nobody would swap {seat} for anyone else.' },"),
+    ('V13a:band-on-the-ruler-row-only', CO, "      band: isSeat ? band : null,\n", "      band: isRuler ? band : null,\n"),
+    ('V13a:band-on-every-power-card', CO, "      band: isSeat ? band : null,\n", "      band,\n"),
+    # ── V-9 (13)-b: the doubt from the flags, doubted before contested ──
+    ('V13b:label-regex-back', CO, "legit.isContested === true || legit.isLegitimacyCrisis === true;", "/contested|crisis/i.test(String(legit.label || ''));"),
+    ('V13b:isContested-dropped', CO, " || legit.isContested === true || legit.isLegitimacyCrisis === true;", " || legit.isLegitimacyCrisis === true;"),
+    ('V13b:crisis-flag-dropped', CO, " || legit.isContested === true || legit.isLegitimacyCrisis === true;", " || legit.isContested === true;"),
+    ('V13b:contested-before-doubted', CO, "      state = ['corrupted', 'capture'].includes(capture) ? 'seat-captured' : doubted ? 'seat-doubted'\n        : band === 'Contested' ? 'seat-contested' : 'seat-secure';", "      state = ['corrupted', 'capture'].includes(capture) ? 'seat-captured' : band === 'Contested' ? 'seat-contested'\n        : doubted ? 'seat-doubted' : 'seat-secure';"),
+    # ── V-9 (10) completed (69bf03f47): on a seat card 'member' of either row, 'not-member' of neither, tiers by the set ──
+    ('V10c:ofPower-by-the-row', VP, "  const ofPower = !!card.power && (seatNames.has(card.power) ? ofSeat : holdsMembership(npc, card.power));", "  const ofPower = !!card.power && holdsMembership(npc, card.power);"),
+    ('V10c:tiers-by-the-row', CO, "    const members = isSeat ? [...new Map(", "    const members = false ? [...new Map("),
+    # ── the stability property (24daf213e): a speaker's draw never reads the pools' sizes ──
+    ('STAB:rank-key-reads-pool-size', VP, "`${identity}::voices.who::${card.kind}:${card.id}`, (n) => str(n.id));", "`${identity}::voices.who::${card.kind}:${card.id}::${card.pools.map((p) => (/** @type {Record<string, unknown[]>} */ (SAID_LINES)[p] || []).length).join()}`, (n) => str(n.id));"),
+]
+CHIP = [
+    # ── V-9 (13)-c: the chip's four words read the band ──
+    ('V13c:chip-holding-says-contested', PS, "  if (band === 'Holding') return { label: 'Holding', color: '#8b6a1a' };", "  if (band === 'Holding') return { label: 'Contested', color: '#a0762a' };"),
+    ('V13c:chip-holding-says-uncontested', PS, "  if (band === 'Holding') return { label: 'Holding', color: '#8b6a1a' };", "  if (band === 'Holding') return { label: 'Uncontested', color: '#1a5a28' };"),
+    ('V13c:chip-critical-says-contested', PS, "  if (band === 'Critical. The seat could fall') return { label: 'Critical', color: '#8b1a1a' };", "  if (band === 'Critical. The seat could fall') return { label: 'Contested', color: '#a0762a' };"),
+    ('V13c:chip-contested-says-holding', PS, "  if (band === 'Contested') return { label: 'Contested', color: '#a0762a' };", "  if (band === 'Contested') return { label: 'Holding', color: '#8b6a1a' };"),
+    ('V13c:chip-stable-says-stable', PS, "  return { label: 'Uncontested', color: '#1a5a28' };", "  return { label: 'Stable', color: '#1a5a28' };"),
+    ('V13c:chip-reads-the-old-count', PS, "  const band = read ? coupRiskLabel(read) : 'Stable';", "  const band = read && read.challengers.length ? (read.incumbent.gated ? 'Contested' : 'Critical. The seat could fall') : 'Stable';"),
+]
+MUTANTS = [(n, p, o, w, TESTS) for (n, p, o, w) in ns['MUTANTS']] + [(n, p, o, w, TESTS) for (n, p, o, w) in MINE] + [(n, p, o, w, CHIP_TESTS) for (n, p, o, w) in CHIP]
+
+def sh(cmd, **kw):
+    return subprocess.run(cmd, shell=True, cwd=WT, capture_output=True, text=True, **kw)
+
+def main():
+    out = sys.argv[1]
+    only = set(sys.argv[2:])
+    assert sh('git status --porcelain --untracked-files=no').stdout.strip() == '', 'the scratch worktree is not clean'
+    with open(out, 'a') as f:
+        for name, path, old, new, tests in MUTANTS:
+            if only and name not in only:
+                continue
+            src = open(os.path.join(WT, path)).read()
+            n = src.count(old)
+            if n != 1:
+                line = f'{name}\tNOT-APPLIED\tthe text occurs {n} times in {path}\t\t'
+                print(line, flush=True); f.write(line + '\n'); f.flush(); continue
+            open(os.path.join(WT, path), 'w').write(src.replace(old, new))
+            t0 = time.time()
+            STAGE1 = [t for t in tests if t.startswith('tests/domain/') or t.startswith('tests/security/') or t.startswith('tests/data/')] or tests
+            STAGE2 = [t for t in tests if t not in STAGE1]
+            failed_files, failed_tests = [], []; total = 0; nfail = 0; rc = 0; stages = 0
+            for stage in (STAGE1, STAGE2):
+                if not stage: continue
+                stages += 1
+                r = sh('npx vitest run ' + ' '.join(stage) + ' --reporter=json --outputFile=/home/user/rv2/out/mut3-run.json', timeout=2400)
+                try:
+                    j = json.load(open('/home/user/rv2/out/mut3-run.json'))
+                    for tf in j.get('testResults', []):
+                        bad = [a for a in tf.get('assertionResults', []) if a.get('status') == 'failed']
+                        if tf.get('status') == 'failed' or bad:
+                            failed_files.append(os.path.relpath(tf['name'], WT))
+                            failed_tests += [a.get('fullName', '')[:150] for a in bad][:3]
+                    total += j.get('numTotalTests') or 0; nfail += j.get('numFailedTests') or 0
+                except Exception as e:
+                    failed_files.append(f'(no json: {e})')
+                try: os.remove('/home/user/rv2/out/mut3-run.json')
+                except OSError: pass
+                rc = rc or r.returncode
+                if r.returncode != 0:
+                    break
+            dt = time.time() - t0
+            sh(f'git checkout -- {path}')
+            assert sh('git status --porcelain --untracked-files=no').stdout.strip() == '', 'not restored'
+            verdict = 'RED' if rc != 0 else 'SURVIVES'
+            line = f'{name}\t{verdict}\texit {rc}; {nfail} of {total} tests failed; stages {stages}; {dt:.0f}s\t{" | ".join(sorted(set(failed_files)))}\t{" || ".join(failed_tests[:4])}'
+            print(line, flush=True); f.write(line + '\n'); f.flush()
+
+if __name__ == '__main__':
+    main()

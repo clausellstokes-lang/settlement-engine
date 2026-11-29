@@ -1,0 +1,14 @@
+// node printpool.mjs <tree> <pool>... : print each line of a pool, its speaker rule, and its four versions with declarations
+const [TREE, ...POOLS] = process.argv.slice(2);
+const { SAID_LINES } = await import(`/home/user/rv2/trees/${TREE}/src/data/voices/saidLines.js`);
+for (const p of POOLS) {
+  const lines = SAID_LINES[p] || [];
+  console.log(`## ${p} (${lines.length} lines)`);
+  for (const l of lines) {
+    console.log(`- ${l.id} speaker=${JSON.stringify(l.speaker)}${l.needs ? ' needs=' + JSON.stringify(l.needs) : ''}${l.excludes ? ' excludes=' + JSON.stringify(l.excludes) : ''}${l.slots ? ' slots=' + JSON.stringify(l.slots) : ''}`);
+    for (const [t, v] of Object.entries(l.versions)) {
+      const decl = Object.entries(v).filter(([k]) => k !== 'text').map(([k, x]) => `${k}=${JSON.stringify(x)}`).join(' ');
+      console.log(`    ${t.padEnd(13)} ${v.text}${decl ? '   [' + decl + ']' : ''}`);
+    }
+  }
+}

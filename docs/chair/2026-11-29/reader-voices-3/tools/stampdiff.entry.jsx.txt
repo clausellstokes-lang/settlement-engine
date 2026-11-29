@@ -1,0 +1,33 @@
+import * as A from 'TREE:003fd3b07/src/generators/generateSettlementPipeline.js';
+import * as AP from 'TREE:003fd3b07/src/domain/display/publicProse.js';
+import * as AC from 'TREE:003fd3b07/src/components/new/publicProseCompose.js';
+import * as AD from 'TREE:003fd3b07/src/domain/density/densityCreateBoundary.js';
+import * as B from 'TREE:45e4e1f93/src/generators/generateSettlementPipeline.js';
+import * as BP from 'TREE:45e4e1f93/src/domain/display/publicProse.js';
+import * as BC from 'TREE:45e4e1f93/src/components/new/publicProseCompose.js';
+import * as BD from 'TREE:45e4e1f93/src/domain/density/densityCreateBoundary.js';
+import { readFileSync, writeFileSync } from 'node:fs';
+const diffPaths = (a, b, path = '', out = []) => {
+  if (out.length > 40) return out;
+  if (JSON.stringify(a) === JSON.stringify(b)) return out;
+  if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a) && !Array.isArray(b)) {
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) diffPaths(a[k], b[k], `${path}.${k}`, out);
+  } else out.push(`${path}: ${JSON.stringify(a)?.slice(0, 160)} -> ${JSON.stringify(b)?.slice(0, 160)}`);
+  return out;
+};
+export async function run(corpus, seeds, saveDir) {
+  await AD.loadGenerationLawPayloads(); await BD.loadGenerationLawPayloads();
+  const rows = JSON.parse(readFileSync(`/home/user/rv2/plan-${corpus}.json`, 'utf8')).filter((r) => !seeds || seeds.includes(r.seed));
+  const tally = {};
+  for (const row of rows) {
+    const ta = A.generateSettlementPipeline(AD.birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const sa = AP.withPublicProse(ta, AC.composePublicProse(ta));
+    const tb = B.generateSettlementPipeline(BD.birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const sb = BP.withPublicProse(tb, BC.composePublicProse(tb));
+    if (saveDir) writeFileSync(`${saveDir}/${row.seed}.json`, JSON.stringify(sb));
+    const d = diffPaths(sa, sb);
+    for (const p of d) { const key = p.split(':')[0].replace(/\.\d+/g, '.#'); tally[key] = (tally[key] || 0) + 1; }
+    if (seeds) { console.log(row.seed); for (const p of d.slice(0, 12)) console.log('   ', p); }
+  }
+  return tally;
+}

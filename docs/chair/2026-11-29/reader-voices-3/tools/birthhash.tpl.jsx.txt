@@ -1,0 +1,23 @@
+// READER VOICES 3 scratch: born and stamped by ONE tree (@@TREE@@): the raw record's hash and the stamped record's hash a town.
+import { generateSettlementPipeline } from '@@TREE@@/src/generators/generateSettlementPipeline.js';
+import { withPublicProse } from '@@TREE@@/src/domain/display/publicProse.js';
+import { composePublicProse } from '@@TREE@@/src/components/new/publicProseCompose.js';
+import { birthConfig, loadGenerationLawPayloads } from '@@TREE@@/src/domain/density/densityCreateBoundary.js';
+import { createHash } from 'node:crypto';
+import { readFileSync, appendFileSync, writeFileSync } from 'node:fs';
+const sha = (v) => createHash('sha256').update(typeof v === 'string' ? v : JSON.stringify(v)).digest('hex');
+export async function run(corpus, out, from = 0, to = 900) {
+  await loadGenerationLawPayloads();
+  const rows = JSON.parse(readFileSync(`/home/user/rv2/plan-${corpus}.json`, 'utf8')).slice(from, to);
+  writeFileSync(out, '');
+  for (const row of rows) {
+    let line;
+    try {
+      let town = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const recordHash = sha(town);
+      town = withPublicProse(town, composePublicProse(town));
+      line = { seed: row.seed, recordHash, stampHash: sha(JSON.stringify(town)) };
+    } catch (e) { line = { seed: row.seed, error: String(e?.stack || e).slice(0, 800) }; }
+    appendFileSync(out, `${JSON.stringify(line)}\n`);
+  }
+}
