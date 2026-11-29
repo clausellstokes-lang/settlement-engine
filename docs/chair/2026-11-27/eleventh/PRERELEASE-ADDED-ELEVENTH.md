@@ -162,3 +162,9 @@
   132; DS-DEF-4 semi v3 65). OWED: THE RULE OF THE DOOR FOR A READER's STAMP (a need that reads a hideable house is answered on
   the floor; an exclusion that reads one is refused), measured on every stamp, with a ruling reader. Whether production prints
   it: the survey's reader is asked to render it on master.
+- (01:15 UTC on 2026-11-29, the twelfth chair; A CORRECTION OF THE ROW ABOVE ON THE STAMP, by the survey's reader's render) The stamp's
+  crime lines are SERVED, NOT PRINTED: no view of a fresh shared page prints one; 469 payloads of C and V carry
+  `publicProse.blocks["economy:economics"].shadowEconomy.sentence` on a rung that follows a house the default veil hides (and 271
+  carry the opposite sentence); DS-DEF-4's lines are not served. Production has no stamp and serves none. ALSO NAMED FOR THE SHARE
+  LANE: under the default veil the shared page prints stored criminal-economy text the veil does not reach ("Black market /
+  Criminal economy / Operational"; "Merchant Guilds vs Thieves' Guild"; "Backs: Thieves' Guild…"), on master and on the line.

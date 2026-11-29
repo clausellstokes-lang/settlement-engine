@@ -303,3 +303,11 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
 - **THE CHAIR's CONTEXT:** this is the milestone rule 19 names. The record is whole in this file (W1 to W6), in each lane's rulings
   file under "THE TWELFTH CHAIR", in `twelfth/ledger-leak/` and `twelfth/received/`: a chair after a summary, or a fresh one, starts
   at W3's picture and reads forward.
+- 01:11 UTC on 2026-11-29: (The chair was held about twenty minutes: the owner rejected one tool call by accident and said so; nothing was lost.)
+  **THE LEDGER LEAK's READER: STOPPER 1 (00:59): the ledgers hold, but an original is still readable by a SECOND HOME** (a house and
+  a person are held twice by reference; the store's edit parts them; the builder's tests edited a clone in place): ruled LL-5 (a
+  served copy carries its canonical entity's words; every plant by the store's route; a stronger totality test), sent to the
+  builder. **A CORRECTION TOLD TO THE OWNER: the stamp's crime lines are SERVED, NOT PRINTED (469 payloads), and production has no
+  stamp.** 124b: K3-2 (4) ruled on the builder's measure; four new verdicts, none travelling unless a reader's surface reads it;
+  THE TAIL GOES TO A SECOND SEAT (to be started when READER 124 ends); K2-12 from READER 124 (a lived town's two more homes; the
+  campaign's stores).

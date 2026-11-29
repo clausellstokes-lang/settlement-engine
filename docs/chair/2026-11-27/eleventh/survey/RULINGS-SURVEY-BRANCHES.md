@@ -487,3 +487,19 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   measure of what every stamp moves, a ruling reader before it binds. FINAL's table is filed for it
   (`survey/final/Y2-c-STAMP-CLASS.md`). The survey does not build half a door rule. THE READER IS ASKED, by render on the line and
   on master: does a fresh shared page print such a line while the house's card is hidden, and does the line go when the house does.
+
+## 01:11 UTC on 2026-11-29: **A CORRECTION OF THE CHAIR's RECORD: THE STAMP's LINES ARE SERVED, NOT PRINTED** (the survey's reader, by render, 01:07 UTC: three towns a tree, every view of a fresh shared page under the default veil)
+- FINAL's measure said "stamps that PRINT it", and the chair wrote "about 540 stamps print a presence the default veil hides". BY
+  RENDER: THE PAGE PRINTS NONE OF THESE LINES in any view (the tab does not draw the shadow-economy block for a reader). THE SERVED
+  RECORD CARRIES THE LINE: `publicProse.blocks["economy:economics"].shadowEconomy.sentence` ("The shadow trade at Burjmandi is
+  small, but it is not casual: somebody organises it."), and with the hidden house taken off the roster and the record stamped
+  again the served sentence CHANGES in 3 of 3. So whoever reads the PAYLOAD learns whether the hidden house stands; nobody learns it
+  from the page. THE COUNT: DS-ECO-6 v5 C 230 | V 107 and v4 C 91 | V 41: 469 payloads; the opposite sentence (`no organised
+  crime`) in C 79 | V 192 payloads is the other half of the same tell. DS-DEF-4's lines are in the OWNER's stamp and NOT in the
+  default share's payload (the veil takes that block's rung out): 0 served.
+- **PRODUCTION HAS NO STAMP: `origin/master` serves none of these.** What master's (and the line's) shared page DOES print under the
+  default veil is stored economy text the veil does not reach ("Black market / Criminal economy / Operational"; "Merchant Guilds vs
+  Thieves' Guild"; "Backs: Thieves' Guild…"): no tell of the hidden HOUSE (it is the same with the house off the roster), but the
+  criminal economy shown: the share veil's own question of what its default means to hide: named for that lane.
+- THE RULING STANDS IN PLACE (the stamp's door rule is the share veil lane's first unit), with the fact corrected: it is a payload
+  tell on the unreleased line, not a printed one, and not in production.

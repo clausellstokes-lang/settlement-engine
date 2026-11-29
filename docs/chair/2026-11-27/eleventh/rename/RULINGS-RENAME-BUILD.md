@@ -517,3 +517,28 @@ security file on the line and on the join: no case red on the line and green on 
   864b6e493's; the five doors in check mode exit 0 on the join and the line; **THE LINE's CURES AND POINT 124's KEYS DO NOT FIGHT: the
   line's nine test files 189 of 189 on the join, and with the line's cures taken out all sixteen red-first cases red again (16 of
   16): every cure's proof still bites under the id key.**
+
+**01:11 UTC on 2026-11-29: 124b: K3-2 (4) RULED ON THE BUILDER's MEASURE (`K3c8-MEASURE.md`, ba401a3b9: every power of all 1,800 towns renamed by the DM's writer, 3,470 | 3,208 powers, CONFIRMED by it); THE TAIL TO A SECOND SEAT; K2-12.**
+- THE CLASSIFIERS (fires / moved, C | V): `allegiance` 36 | 128 fire, 0 | 0 moved: EXEMPT. `crisisCast`'s isOccupier and
+  `powerStrata`: 12 | 9, all moved: ROUTE, verdict `occupier`. `powerSupport` and `seatTable`'s ownKindOf: 128 | 207, all moved:
+  ROUTE, verdict `craft`. `thievesGuild`'s isGuildRow (world pulse): 41 | 141: ROUTE, verdict `guild`. `seatCircumstances`'s
+  creditor: 6 | 14: ROUTE, verdict `creditor` (NOT A5's limit: a rename must not change what the world pulse or a coup takes a
+  power for). `crimeSignal` (18 | 95 moved): "generation only" is to be CONFIRMED and one run decides: does an NPC section reroll
+  after a rename move a line; route if yes, exempt with the count if no.
+- **A CONDITION ON WHAT TRAVELS (the chair's, for K3's own reader to judge): a verdict that no reader-surface code reads does not
+  leave the owner's record** (dropped at the projection): `guild` above all (a DM who renames the Thieves' Guild to disguise it must
+  not have the stored kind say so in a served record). The builder says which surfaces read each of the four and lists, without
+  changing them, whether any of the five built verdicts tells a reader what a renamed power's new name no longer does.
+- K2-8 (b): 553 | 531 towns hold a home word equal to a word of another stored name, but the words are form words (Council, Elder,
+  Merchant) and people's names: THE LIMIT STANDS as said. K3-3 at scale: `officesOf` 497 | 444 towns, 0 | 0 moved.
+- **THE TAIL (K5, K6, K2-10, K2-11, K7, K2-12) GOES TO A SECOND SEAT** (the first seat's context is heavy; it keeps the K3 line: the
+  page proof, K8's table, the routing, the registers, "TIP? 124b"); it writes `rename/build/TAIL-HANDOVER.md` on 124b.
+- **K2-12 (READER 124's second seat, 01:01 UTC, executed on 16 towns pulsed twelve months by the store's own apply): A TOWN THAT HAS
+  LIVED HOLDS ITS NAME IN TWO MORE STORED HOMES THE RENAME DOES NOT KNOW** (`activeConditions[].causes[].reason`, 21 leaves on 5
+  towns; `populationHistory[].reason`, 12 on 4): 33 leaves keep the old name; served on 5 of 16; PRINTED on none. And the
+  CAMPAIGN's own stores name its towns in 1,631 stored leaves (the news, the proposals, the pulse history), which
+  `renameSettlementImpl` does not write: which campaign surface prints them after a rename is NOT rendered. K2's measure walked born
+  towns only: K2-1 (ii) WAS BLIND to a lived town. Nowhere worse than the line (there 718 lines move and the old name prints on 44).
+  MEASURE FIRST, the tail seat's: render the campaign's surfaces after a rename; then the chair rules the cascade's reach.
+  ALSO NAMED: a born person whose NAME holds its role in brackets ("Morning Star Kanil (the governor)") prints "Head · <name>, the
+  governor" after a rename (2 V towns, 12 lines; a wording rule, no pick re-dealt).
