@@ -1,6 +1,6 @@
 # RANGE-BUILD STATE (point 125, "RANGE") — written so a fresh seat can resume from this branch alone
 
-Updated 2026-11-29 05:51 UTC (from `date -u`). Branch `lane/range-build-2026-11-29`, cut from the line `lane/join-2026-11-14`
+Updated 2026-11-29 06:49 UTC (each hour in this file from `date -u`). Branch `lane/range-build-2026-11-29`, cut from the line `lane/join-2026-11-14`
 at 45e4e1f93 (point 124 landed). The chair: the twelfth (session_01ACmDYYKmPYRrgSezWjBisz). The plan: `PLAN.md` beside
 this file (58bd0aeb3).
 
@@ -26,33 +26,61 @@ this file (58bd0aeb3).
    explained; sizes re-stated (the owner's to sign).
 7. MEANWHILE (now): the two mechanisms with NO new line, each proved to move nothing.
 
-## BUILT (each its own commit)
-| commit | what | proof |
+## THE LATER RULINGS (the chair's messages after the plan)
+- R1's WORDS (on the reader's verdicts at bd86be8ac): of the twelve, EIGHT imported (P15, P16, B9, B10, L16-L19), four
+  dropped, none replaced. DONE (below).
+- 40 MORE LINES JUDGED (`lane/reader-range-words-2026-11-29` at 02984b400: VERDICTS.tsv, NOTES.md sections 3, 4): the seat
+  sentence, the marks, the two DM pools (16: KEEP 5, FIX 7, DROP 4) and the six other birth pools (24: KEEP 5, FIX 10,
+  DROP 9). RULED BY REFERENCE TO THAT TABLE AT THAT COMMIT: a KEEP as drafted; a FIX in the reader's PROPOSED words,
+  exactly; a DROP not imported, nothing written in its place. Conditions: (1) a FIX that needs a fact is imported only if
+  a declared atom says it (the PATROL lines: "the force walks by day", and not "know them by sight" of a metropolis's
+  garrison; the WALL NOTE's "Those on the walls look outward": a guard and no palisade); else THE LINE WAITS, listed,
+  and the chair rules whether an atom is worth adding. (2) THE PARKED EIGHT (seat-holder, supply hook): to be shown BY
+  EXECUTION whether they import at birth as the other birth pools do ("the original at the head"); if so, unparked
+  (the reader: seat-holder KEEP 1 / FIX 1 / DROP 2, all four lacking their full stop; the iron hook KEEP 2 / FIX 2).
+  (3) Four facts for the list, NONE BUILT: a one-person office reads oddly TODAY in every pool ("They are the ones who
+  sit in the Town Mayor": count it by render, measure only); no second wording exists for "Curtailed by the siege."
+  (371 rows); the free capture rung holds one fact said three ways; the seat and DM pools' fixes were read, not run:
+  run them through R3a/R4a.
+
+## BUILT (each its own commit; all pushed unless marked)
+| commit | what | proof (CONFIRMED: executed) |
 |---|---|---|
 | 58bd0aeb3 | docs: the plan | — |
-| 4e3e36111 | R5 mechanism: `kernel/proseHash.js :: addedAtHead`; `data/institutionDescRange.js` (EMPTY); `steps/institutionDescDraw.js` ranks it against the key's frozen count; the frozen-count register `tests/generators/institutionDescRange.frozenCounts.json` (519 keys) | tip births byte-equal to the base: C 900/900, V 900/900 (CONFIRMED); red first on the base: addedAtHead 5/5, institutionDescRange 3/5 ("moved 0 of 1200") |
-| a6290ae67 | R3a/R4a mechanism: `data/viewRangeLines.js` (SEAT_SENTENCE_RANGE, CRISIS_MARK_RANGE, EMPTY); `dmPowerLines.js :: CAPTURE_RANGE_LINES, PATRONAGE_RANGE_LINES` (EMPTY); the sites `governanceAccount.js` (seat), `crisisStoppedRow.js :: crisisMarkText`, `people/patronage.js :: hallOf / patronLine` | red first on the base: rangeAtView 4/4 ("moved 0"); green here |
+| 4e3e36111 | R5 mechanism (birth): `kernel/proseHash.js :: addedAtHead`; `data/institutionDescRange.js` (EMPTY); `steps/institutionDescDraw.js`; the frozen-count register (519 keys) | tip births byte-equal to the base C 900/900, V 900/900; red first on the base 5/5 and 3/5 |
+| a6290ae67 | R3a/R4a mechanism (view): `data/viewRangeLines.js` (EMPTY); `dmPowerLines.js :: CAPTURE_RANGE_LINES, PATRONAGE_RANGE_LINES` (EMPTY); governanceAccount (seat), crisisStoppedRow (mark), patronage (hall, patrons) | THE PAGES of C and V (every owner tab + a fresh share), tip vs base: records 0, owner pages moved 0, share pages moved 0, 900/900 each; red first 4/4 |
+| 0dff4f082 | fix: no `any` in the range tables' types; the birth test's mutation-manifest row | domainAnyCastBaseline 19/19, mutationCoverageManifest 10/10 |
+| d417e105f | the lighting census by its door (files 3,834 -> 3,837) | walker 34/34 |
+| 851706694 | R1: the eight Daily Life lines; ids by the stable-pick-ids door (+8); `dailyLifeNewLines` (a) re-worded with its cause (LATER_POINTS), title unchanged | records byte-equal 900/900 C and V; slots: every move TO one of the eight, none where the branch did not print: power C 108/699 V 106/722 (nominal 2/13 = 15.4%), beat C 123/676 V 124/683 (2/11 = 18.2%), legitimacy C 88/291 V 105/397 (4/19 = 21.1% nominal; higher because its office-gated lines are admitted in few towns); red first 16/16 |
+| f13396bc3 | the census by its door: RAISED parked 509 -> 510 (the R1 test's `it.each`): A SHRINK-ONLY FIGURE RAISED BY MY MISTAKE, cured by the next two | — |
+| aa46e09b6 | fix: the R1 test as two plain loops | red first 2/2, green 2/2 |
+| fe7ce789a | the census by its door (parked 509 again; files 3,838) | walker 34/34 |
 
-Both: typecheck:ratchet 167/167, typecheck:domain:strict 1113/1113, eslint clean on the touched files (CONFIRMED).
+At the tip (fe7ce789a's code): typecheck:ratchet 167/167; typecheck:domain:strict 1,113/1,113; eslint clean on every
+touched file; `check-observed-shape-readers` exact (exit 0). `tests/lint` whole at 0dff4f082's parent: every red
+attributed: the line's own (proseComposed, proseCorpusBytes, siteCoherenceRatchet; ledgerCitationIntegrity is this
+container's missing ledger ref, red on the base too) and the units' three, each cured above. The governing suites of
+the changed modules (97 files): 3 red, each RED ON THE BASE TOO with the same failure (generatorGoldenMaster 525
+mismatches, generationForkCensus A1 control hash, generationWorkerLazy the worker ceiling).
+SIZES, a real build of the tip against the base's (the mechanisms and R1 together): FIRST PAINT `data` +60 raw / +19 gz
+(`index`, `vendor-react` 0); `data-lazy` +885 / +223; `coherence-lazy` +681; `engine` +330; `kernel` +411; `patronage`
++379; `generation.worker` +748 / +282; `customContentPreview.worker` +748; `pdfRender.worker` +2,281 / +695. The owner's to sign.
 
 ## IN FLIGHT AT THIS WRITING
-- THE PAGES OF C AND V ON THE TIP (a6290ae67's tree) against the base renders, every owner tab and a fresh shared page:
-  expected 0 lines moved. Started 05:29 UTC, about an hour.
-- The governing suites of the changed modules on the tip (97 files): 3 red, `tests/build/generationWorkerLazy` (the
-  worker ceiling, a known over-budget figure), `tests/property/generatorGoldenMaster` and
-  `tests/generators/generationForkCensus` A1: TO BE CONFIRMED RED ON THE BASE TOO (the tip's births are byte-equal to
-  the base's, so they should be); then `tests/lint` whole at the tip, each red attributed against the base.
-- OWED BY ITS DOOR (not yet run): the lighting census (`tests/lint/.lighting-census-baseline.json`) gains the three new
-  test files' titles: `LIGHTING_CENSUS_REFREEZE=<who> LIGHTING_CENSUS_NOTE=<why> npx vitest run
-  tests/lint/sovereigntyLightingContract.walker.test.js`; and `node scripts/check-observed-shape-readers.mjs` at the tip.
+- R1's PAGES of C and V (owner + fresh share) against the base renders: expected every moved line one of the eight
+  replacing a line of its branch.
 
-## NOT BUILT YET (by the ruling's order)
-- The stable-pick-ids family for the new range tables (their ids are checked by the range tests; the id guard
-  `scripts/stable-pick-ids-door.mjs`'s IMPORTED_POOLS gains them with the first lines).
-- The R5 MEASURE on Brickmaker's four (point 2 above), now runnable on this tree: put the four lines in
-  `INSTITUTION_DESC_RANGE['village|Crafts|Brickmaker']` (and its other sizes as the words rule) as `{ id: 'R1'.. }`.
-- `assembleInstitutions.js` draws only a key with variants; a key with range lines and no variants would need the
-  condition widened (none of the 50 drafted keys is such a key).
+## NEXT (in the ruled order)
+1. R3a/R4a WITH THEIR LINES (the 16 judged; 12 to import: seat 1 FIX + 3 FIX = rows 1, 3 with their occupied twins as
+   the reader proposed; marks rows 9 KEEP, 10 FIX, 11 FIX, 12 KEEP, kinds under_siege, plague_onset, famine, wartime,
+   ids M1..; hall rows 17 FIX, 20 FIX (rung `none`, alternateOf per the draft's branch column); patrons rows 141, 142,
+   144 KEEP, 143 FIX (alternateOf: 141 [1] the lends row at rank 1, 3 or steward; 142 [2] rank 2; 143 [0] the boosts
+   block; 144 [1, 2] every lends row). The templates become closures over the file's own helpers (`the`, `agree`,
+   `patronPlace`, `shareWords`, `powerVerb`). BEWARE: 79 test lines pin today's five marks
+   (`A-marks-tests.txt` on `lane/range-lines-2026-11-28`): a new mark wording moves those towns' pages; each such pin is
+   re-pointed with its cause or keyed off the mark kind.
+2. The R5 measure (Brickmaker's four), then the houses in batches of 40; the parked eight by execution; R2 and R6 after
+   the survey's join.
 
 ## HOW TO RUN THE TRIAL HARNESS (from this branch alone)
 1. The chair's corpus tools: `git fetch origin lane/chair-2026-11-08`, then
