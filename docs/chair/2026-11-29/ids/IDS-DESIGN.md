@@ -581,3 +581,43 @@ the same on both pages (so the six seeders moved onto it make the owner's maps e
 interiors, substrate and politics re-deal once, on every town; the reader's stay as they are), but still a function of
 the seed (the oracle of 8 (a)); re-minting it would re-deal the owner's whole id-keyed page once more and close the oracle
 only for a town whose seed is not already guessed. A UNIT IN THE BUILD (IDS-8, below), before the share veil.
+
+### 8 (i) IS A STRETCHED FUNCTION OF THE SEED THE RIGHT K, OR A PER-TOWN SECRET MINTED AT BIRTH? (the chair's question, 05:08 UTC; my answer before the reader's)
+**WHAT A SEED-KNOWING READER ALREADY HAS.** Whoever knows the seed regenerates every BORN row (8 (a): houses, powers,
+people, their stripped fields). So for a born row, no K can hide anything from him: a minted K would make his ids
+unreadable while the regeneration hands him the rows they name. What a minted K REMOVES is one oracle: the `eid` as a
+cheap check of a guessed TYPED seed. The content check stays (2.1 ms to 0.4 s a guess on a CPU, 8 (c)), and a typed seed
+falls to it in minutes to hours. A MINTED seed at 13 characters falls to neither (2^67). So the stretch's gap to a minted
+K is real in ONE case only: a typed seed, guessed on a GPU, whose town a CPU would also find, more slowly.
+
+**WHAT A MINTED K COSTS (every item measured above or by reading; the reader's page needs the ids' values only, never K):**
+1. **A STORED SECRET NO ROAD MAY SERVE.** The public allowlist drops a new top-level key, but the DM-full share does not
+   (`toPublicSafe` `full: true` deletes named keys; `_gallery_dm_full_json` strips `_seed`, `_regenSeed`, `_config`): a
+   client delete and a SQL migration, the owner's hand. (A per-ROW random `eid` instead of a per-town K needs no secret at
+   all, and is the better form of the same idea.)
+2. **THE DETERMINISM LAW.** A birth is a pure function of its seed; entropy enters at `kernel/prng.js` alone
+   (`determinismBanCoverage` pins the sanction). The mint must sit OUTSIDE the pipeline, beside the random town id ruled in
+   (2), in the one sanctioned file (a `mintOpaqueId()` next to `generateSeed`), at every birth road: the store's generate
+   action and its worker, the instant world, a lineage member, the edge's `engine-generate` (a bundle rebuild: the
+   owner's), an import without ids.
+3. **THE SECOND HOMES.** Written inside the pipeline, the id lands on the Defense copies by reference (3,031 | 2,975,
+   section 2). Minted after the birth, it reaches them only where the record arrived by structured clone (the worker keeps
+   shared references, PLAUSIBLE); the edge road returns JSON, where the copies are separate objects and could be matched
+   to their rows only by name: LL-5's free match is lost on that road.
+4. **THE INSTRUMENTS.** The observed-shape corpus runs the pipeline; a key minted after it is unseen, so its first reader
+   reds the gate (5.1's "NEW eid … ceiling 0") until the explained-writer bank (M8/M9, a governed step) names the door;
+   writer-reach the same. Tests that read ids need an injected mint.
+5. **OLD TOWNS.** Minted at the owner's load, the values differ on every reload until the next save (the owner's
+   id-keyed picks re-deal per reload in that window) unless the load itself writes the row; the stretched K gives the same
+   values on every load from the stored roster.
+6. **TWO BIRTHS OF ONE TYPED SEED** get other ids. NOTHING IN THE PRODUCT REQUIRES THEM EQUAL that ruling (2) has not
+   already given up: a new town's random `id` already makes two forges of one seed deal other id-keyed picks. The record's
+   content stays equal (the promise is the town, not its ids). The goldens and the corpus need the mint injected.
+
+**WHICH I WOULD BUILD: THE STRETCHED K** for born rows and for old towns (deterministic; written once, inside the pipeline,
+before any road can part the copies; no secret, no migration, no new door, the corpus sees it), with person-made rows
+minted at random and event rows salted by the event's id (1.4), and the minted seed's entropy as the wall. The minted
+per-row id buys safety only against a GPU on a typed seed whose town is already lost to a CPU, and pays for it with a new
+door on every birth road, the edge bundle, a governed step at two instruments and LL-5's match on the JSON road. IF THE
+OWNER RULES that a typed seed must be no easier to guess through an id than through the page on any hardware, build the
+per-ROW random id at the random town id's door (not a stored per-town K), with the five costs above.
