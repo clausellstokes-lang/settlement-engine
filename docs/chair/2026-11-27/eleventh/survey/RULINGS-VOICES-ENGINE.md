@@ -500,3 +500,11 @@ either). The ten insurgency cards leave V-6-a's list (43 to 33, all `crisis.seat
 can be chosen and print nothing; 0 on C and V is by the corpora (pools of 5 or more; a tab speaks at most 3). RULED FOR NOW: no
 planner change (asking with `taken` couples a speaker to other cards' lines, against V-6-b); a planted test of today's behaviour
 (the card silent, the page whole) and the precondition pinned from the data. The second reader is asked for a real town.
+
+### THE NO-LINE LIMIT PINNED AT 8f7440687; THE CENSUS d9fcec972 (03:19 UTC on 2026-11-29)
+RULED (i): a no-line card's speaker IS spent today (`speak()` counts the mouth before `chooseLine` draws; the give-back is gone);
+the test holds that; freeing a mouth by which lines were taken is what ruling 6 and V-6-b keep out. THE TEST
+(`voicesNoLineLimit.test.js`, every pool cut to its first line): the later card silent, no slot, its speaker spent, every other
+quote whole. THE PRECONDITION, a lint from the data: the fewest lines one mouth and temper can say is 1 in four pools against up to
+6 cards of a house pool on one page; 14 of 54 pools sit below the bound; C and V meet the limit 0 times on 1,800. The second
+reader is asked whether 0 is luck or structure (a born town beyond C and V).

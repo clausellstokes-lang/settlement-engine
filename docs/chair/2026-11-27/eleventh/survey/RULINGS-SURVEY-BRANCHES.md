@@ -556,3 +556,13 @@ The veil: 138,222 addresses, 0. S-E: mutants 12 of 17; S-E-3: 55 on 50 reproduce
 **ITS VERDICTS ON THE RULINGS:** too narrow: 13:45 (6), 15:45 (5), 19:55 S-E-1 (2), 23:13 Y2-b; blind: 18:55 (1); wrong: 22:18
 S-E-4-b (withdrawn); amend: 23:00 Y1-e (sent). The others right.
 **THE LANDING OF THE SURVEY WAITS ON:** the reader's read of FINAL after 3e182ebc9; FINAL's items and "TIP?"; TABLE's U2; the join.
+
+### FINAL AT eadebcbe2 (03:19 UTC on 2026-11-29; its report, crossed with the reader's dispositions)
+Y2-b with Y2-c (1) at 034b34f99: #1 to #4 declare `no crime wave`, #4 also `no organised crime`, vid 8 the chair's line; 13 V
+towns move (the five wave towns to vid 8; #4's eight: 3 to #1, 5 to #3); empties 0; four count pins +1; NOT re-recorded:
+`dossierStateProseProjection` (pins 3,182; the line 3,183; FINAL's tip 3,184; THE JOIN's FIGURE 3,192, PLAUSIBLE, the owner's to
+sign). S-E-1-b with Y1-e's default at 9ba05e9cb: with no audience `isOwnWords` answers true; the PDF's guard line states `owner`;
+`houseDescReader`'s arm 3 reds any `src` caller that states no audience. eadebcbe2: `finalRecordCensus` timed out at 20 s with no
+assertion failing (12 s at the base); explicit timeouts; the slowdown NAMED. `safetyReaderBytes` (a register with its own door) is
+red on the line and the base (3,139 hashes; 3,137 on FINAL's tip): the base's. NOW: the `tests/lint` sweep, the reader's seven
+items, "TIP?".

@@ -690,3 +690,26 @@ name (`nativeSemanticName`, 56 files: 26 in the generators, 30 at view time). RU
 a road no person can take). THE CONDITION RECORDED: the house-rename door (EM-R6, `institution:name`) must not open before the
 kind-from-name class is cured; a guard test pins that the door is shut and points at the measure. The tail says by execution
 whether any other road changes a house's name today (the ledger, an import, a custom house's editor): one would change this.
+
+### THE OSR RUNG WITHDRAWN; THE DECLARATION OF `config on save` WITHDRAWN; K9 RULED ITS OWN UNIT (03:19 UTC on 2026-11-29)
+**THE TAIL's TWO STOPS (its reading of the checker and of each site; the gate's refusal quoted, exit 1 on f185a64ea):** the tag law
+(`assertExplainedWriterRowTags`) tags EVERY address of a declared identity; the four ordinary files hold 8 reads of `config on
+save`, and FIVE of them are the settlement RECORD's config misgrounded on the save shape by the detector's name prior
+(`deriveRegionalState.js` 135, 142, 194, 204; `customContentUsage.js` 369). The declaration would tag them under a cause that is
+not theirs. **RULED: the rung 46 to 47 and the chair's declaration of 02:56 are WITHDRAWN** (a register does not state a false
+cause); the line does not carry a red gate either. TRIED FIRST: the rename adds no read of its own: the row's stored config goes
+through its one existing reader (`editSlice.js :: storedConfigFor`) and its writer (`lib/saves.js`); then no new address is born
+and neighbourNetwork's re-address goes by its own door alone. Conditions: the existing function's frozen count does not rise;
+K2-11's 10 of 10 unchanged; the commit says it plainly; if the gate still refuses, stop and quote it. If it cannot be done: a
+governed re-triage of the five misgrounded reads, its own unit, on the chair's word.
+**K9, THE MEASURE (`rename-tail/K9-MEASURE.md`; producer 2 made to live in scratch, each instrument alone, nothing re-recorded):**
+corpus shapes 1,748 to 1,621 (601 keys gained, 166 lost on shared shapes); the OSR walker: 72 frozen rows ERASED (findings false on
+a lived world), cohort identities 129 to 123; the news contracts' introductions 424 to 466; `proseFamilyContract` red 6 of 8
+(scalarRows 38,587 to 40,559); `check-writer-reach` exit 1 (a dark row unverifiable). BLIND SPOT 2: the corpus's `save` shape has
+5 keys (campaignState, id, name, phase, settlement); a product row has 15 locally and 29 from the cloud; `phase` is on no product
+row; every read of those keys on a save is unjudgeable.
+**RULED: "THE INSTRUMENT LIVES" IS ITS OWN UNIT, IN THIS RELEASE, AFTER 124c's TIP** (the tail's, which holds the scratch tree): a
+one-page design first (the order of the governed rungs; which registers move by which doors; what the owner signs; which of the
+erased rows and new introductions are true faults of the product on a lived town). Nothing of it before the TIP.
+**BUILT:** K2-12 (d) f185a64ea (the campaign half chained on `loadCampaigns()`'s promise; A to B to C ends at C; a failed load the
+named limit, its repair executed; 42 files 358 of 358). K7's head and guard a4949884c (no other road renames a house, executed).
