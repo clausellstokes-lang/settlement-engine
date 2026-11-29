@@ -37,7 +37,7 @@ export const PUBLIC_PROSE_VERSION = 'pp-1';
  * stamp is read off a record HERE and nowhere else, so every reader of it (the desks' sites through `publicProseOf`, the
  * DM's-own-words fact through `ownWordsOf`) stands on the one banked read of `publicProse on settlement` (its writer the
  * save boundary, `lib/saves.js`).
- * @param {unknown} settlement @returns {any}
+ * @param {unknown} settlement @returns {unknown}
  */
 function stampOf(settlement) {
   return /** @type {{ publicProse?: unknown } | null | undefined} */ (settlement)?.publicProse;
@@ -62,7 +62,7 @@ export function ownWordsOf(settlement) {
  * @returns {unknown}
  */
 export function publicProseOf(settlement, site) {
-  const projection = stampOf(settlement);
+  const projection = /** @type {{v?: unknown, blocks?: Record<string, unknown>|null}|null|undefined} */ (stampOf(settlement));
   if (!projection || typeof projection !== 'object') return null;
   if (projection.v !== PUBLIC_PROSE_VERSION) return null;
   const blocks = projection.blocks;
