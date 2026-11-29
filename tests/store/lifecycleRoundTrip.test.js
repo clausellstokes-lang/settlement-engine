@@ -1169,8 +1169,11 @@ describe('E-C settings substrate — partialize blob ↔ rehydrate merge round-t
     // One stand-in world, carrying NO origin of its own — the origin is a fact
     // about the session, held at the store root. What matters to the projection is
     // that the WHOLE object makes the round trip untouched.
+    // K6 (point 124c): it holds an `id`, as every born draft does (the generator stamps it at birth). A draft with NO id is
+    // adopted holding the id the normalize stamps, so it is not lifted byte for byte; that rule is its own case,
+    // tests/store/idlessRecordKeepsItsId.test.js (a). Every expectation below is unchanged.
     const world = Object.freeze({
-      name: 'Ashford', tier: 'town', population: 4000,
+      id: 's_ashford0000000000', name: 'Ashford', tier: 'town', population: 4000,
       institutions: [{ id: 'i1', name: 'The Salt Hall' }],
       config: { settType: 'town' },
     });
@@ -1677,7 +1680,7 @@ describe('E-C settings substrate — partialize blob ↔ rehydrate merge round-t
 
       // THE UN-NORMALISED FALLBACK — an imported or hand-built world with no id at
       // all, where name + seed carry the identity between them.
-      const idless = { ...world };
+      const { id: _bornId, ...idless } = world; // K6: the stand-in world now holds an id, so the fallback's world drops it
       holding(idless, 'seed-a');
       expect(signedInWrite(idless, 'seed-a')).toBeNull();
       holding(idless, 'seed-a');
