@@ -45,3 +45,32 @@ the release with the share veil.
   model offers; measure first (each address closed alone: does the hidden text occur anywhere?). A copy that cannot be told from
   its house fails closed. (4) ITS COMMIT WAS REFUSED BY ITS PERMISSION CHECK: told the owner's word; one more plain try; a second
   refusal stands.
+
+## 00:44 UTC on 2026-11-29: THE SEAT's "TIP?" (queued 00:39 UTC; UNCOMMITTED: its permission check refused its commits twice) AND THE READER STARTED
+- THE SEAT's CLAIMS (CONFIRMED by its execution on master, 60 births, 7,574 plants): originals readable, master to cure:
+  `toPublicSafe` 5,754 to 0; a fresh share and the party link 5,542 to 0; the snapshot 5,754 to 0; the SQL sanitizer under PGlite
+  5,754 to 0; with the eye closed the entry stayed 2,892 times, now 0; the owner's record, `full: true` and the DM share byte-equal
+  (one sha256). The copies: a hidden text in a copy or a ledger: 0 (on master: house desc 2,254, power 299, event 298, tension 101,
+  relationship 35). The two readers answer through `userEdits.js :: editedValueOf` (the value, else the served field): moved 0.
+- THE WORK, AS ONE PATCH AGAINST origin/master db832c892: **sha256 6690b14e36305564823136ae9dc4bacdcf0173894508ccfcc236812f795f4e71,
+  82,546 bytes, 18 files, +1226 / -25:** `publicSafe.js` (`bareUserEdits`, one walk); `galleryVeil.js` (the defence house copies
+  in `CARD_KINDS`, `TEXT_COPIES`, `pruneUserEdits`); `userEdits.js`; `powerSupport.js`; `crisisCast.js`; the migration
+  `supabase/migrations/204_bare_user_edit_ledgers_public.sql` (the sanitizer, `_gallery_bare_user_edits`,
+  `_gallery_public_member_overrides`, `get_gallery_dossier`: the only function returning overrides); the optional backfill
+  `supabase/backfills/204_bare_user_edit_snapshots.backfill.sql`; `tests/security/ledgerLeak.test.js` (red on master 7 of 11) and
+  `ledgerLeakSql.pglite.test.js`; four pins moved by their own rules. Gates green but the lighting census (its refreeze needs a
+  clean tree: the landing's).
+- **THE INDEPENDENT READER: "READER LEDGER-LEAK" (session_01ACmDYXyBeb9ahJNQgGvAiS, `claude-fable-5-2` at `max`, started 00:43 UTC,
+  on master; its branch `lane/reader-ledger-leak-2026-11-29`).** The builder sends it the patch BY MESSAGE (no commit is made by
+  anyone); the reader checks the sha256 and applies it in scratch. Its seven questions are in its start message (every channel by
+  its own list; the totality test by mutants; nothing else moved; the SQL as a migration and against the client; the open points;
+  the chair's rulings; the gates).
+- RULED ON THE SEAT's OPEN POINTS (subject to the reader): an NPC revealed per member carries the bare fact too; `_authored` is
+  removed from a served card where no entry remains.
+- **A STOP ON THE MIGRATION's NUMBER (the chair's own check on origin): master's head is 203; THE LINE ALREADY HOLDS 204 TO 211, with
+  later bodies of the sanitizer.** A production migration named 204 collides with the line's chain, and the line's later bodies
+  would overwrite the cure. The seat measures the repository's own number rules on both trees and proposes; the line needs its own
+  migration at its head with the same cure whatever the name. FOR THE OWNER: this is part of what he is asked when the cure is
+  offered.
+- **W-9 (vetoable): SEVEN WORKING SEATS FOR A SHORT WHILE** (the leak's reader beside the six), because the leak outranks the rest and
+  READER 124 ends at its last word.

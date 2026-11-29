@@ -285,3 +285,8 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   flight; it reads its queue with `ReadNotifications` about every quarter of an hour. A NEW SEAT's BRIEF SAYS SO FROM THE START.
   The same reader: one more gate of FINAL's not held by a test (the Very Safe leaf's no-audience default): S-E-1-b, a behaviour
   case, to FINAL. Its report is about two hours away at its machine's pace.
+- 00:44 UTC on 2026-11-29: **LEDGER-LEAK's "TIP?" IS IN, UNCOMMITTED** (one patch, sha256 6690b14e…5f4e71, 82,546 bytes; originals readable 5,754 to 0 on
+  every channel it names; the SQL twin and an optional backfill written). **ITS INDEPENDENT READER IS STARTED**
+  (session_01ACmDYXyBeb9ahJNQgGvAiS, the top tier at max); the builder sends it the patch by message. THE CHAIR FOUND THE
+  MIGRATION's NUMBER COLLIDES WITH THE LINE's 204 TO 211: the seat measures and proposes. Everything is in
+  `twelfth/ledger-leak/RULING-LEDGER-LEAK.md`. Seven working seats for a short while (W-9).
