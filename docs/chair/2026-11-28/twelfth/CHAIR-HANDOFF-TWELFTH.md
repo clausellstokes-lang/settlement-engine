@@ -279,3 +279,9 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
 - SURVEY: FINAL's census in (records 0 | 0); S-E-4-c built; Y2-c ruled (FINAL builds #4's exclusion; THE STAMP's DOOR RULE IS THE
   SHARE VEIL LANE's FIRST UNIT: about 540 stamps print a presence the default veil hides). RENAME-BUILD: K3-3 built (11a2a0f61);
   the classifier run's C half done; K8's measure owed.
+- 00:38 UTC: **A LESSON FOR EVERY SEAT (the survey's reader, 00:36): ITS CONTAINER WAS RESTARTED WHILE ITS TURN WAS ENDED (twelve minutes) AND
+  EVERY BACKGROUND RUN WAS KILLED** (the disk whole; it restarted its renders at chunk 8 of 15, its census at row 581). THE BRIEFS'
+  "END YOUR TURN AT LEAST ONCE AN HOUR" IS REPLACED, by message to all six seats: a seat does NOT end its turn while a run is in
+  flight; it reads its queue with `ReadNotifications` about every quarter of an hour. A NEW SEAT's BRIEF SAYS SO FROM THE START.
+  The same reader: one more gate of FINAL's not held by a test (the Very Safe leaf's no-audience default): S-E-1-b, a behaviour
+  case, to FINAL. Its report is about two hours away at its machine's pace.
