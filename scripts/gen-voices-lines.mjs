@@ -216,7 +216,9 @@ export const CLASS_ANSWERS = Object.freeze(/** @type {Record<string, { needs?: s
   // crisis.rising (insurgency | slave_revolt), ruled CONSERVATIVE: the fighting versions are the revolt's, the stand-off and
   // the unpaid dues the insurgency's (its own page: "stopped obeying … its taxes go unpaid, and it waits")
   'SAID.crisis.rising.1 transactional': { crisis: ['slave_revolt'] },
-  'SAID.crisis.rising.2 transactional': { crisis: ['slave_revolt'] },
+  // the chair's ruling of 02:51 UTC 2026-11-29 (V-6-a's ten insurgency cards, form (C)): .2's transactional keeps its words,
+  // its declaration WIDENED to both kinds, as its other three tempers already say the same closed doors under both
+  'SAID.crisis.rising.2 transactional': { crisis: ['slave_revolt', 'insurgency'] },
   'SAID.crisis.rising.3 transactional': { crisis: ['slave_revolt'] }, 'SAID.crisis.rising.3 dismissive': { crisis: ['slave_revolt'] },
   'SAID.crisis.rising.4 transactional': { crisis: ['insurgency'] },
   'SAID.crisis.rising.5 transactional': { crisis: ['insurgency'] }, 'SAID.crisis.rising.5 cautious': { crisis: ['insurgency'] }, 'SAID.crisis.rising.5 dismissive': { crisis: ['insurgency'] },

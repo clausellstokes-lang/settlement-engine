@@ -1808,7 +1808,7 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.crisis.rising.2', speaker: ['anyone'],
       versions: {
         welcoming: { text: 'Some people are taking food to both sides, just to keep the peace.' },
-        transactional: { text: 'With shutters closed all day, business happens at the back door.', crisis: ['slave_revolt'] },
+        transactional: { text: 'With shutters closed all day, business happens at the back door.', crisis: ['slave_revolt', 'insurgency'] },
         cautious: { text: 'Doors only open to a known knock now.' },
         dismissive: { text: 'Nobody opens up.' },
       } },

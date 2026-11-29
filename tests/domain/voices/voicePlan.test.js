@@ -569,7 +569,8 @@ describe('the chair\'s ruling V-4 (B): the governed\'s lines are never said by t
 describe('the chair\'s ruling V-4 (E): a pool shared by two crisis kinds says only what is true of the kind it prints under', () => {
   // the versions that say or imply nobody rules (VOICES-ENGINE's reading, ruled 17:59 UTC): succession_void's alone
   const VOID_ONLY = { 1: 'WTD', 2: 'WD', 3: 'W', 4: 'WTCD', 5: 'WTCD' };
-  const RISING = { 1: { T: 'slave_revolt' }, 2: { T: 'slave_revolt' }, 3: { T: 'slave_revolt', D: 'slave_revolt' }, 4: { T: 'insurgency' }, 5: { T: 'insurgency', C: 'insurgency', D: 'insurgency' } };
+  // .2 T widened to both kinds by the chair's ruling of 02:51 UTC 2026-11-29 (form (C): its words kept)
+  const RISING = { 1: { T: 'slave_revolt' }, 2: { T: ['slave_revolt', 'insurgency'] }, 3: { T: 'slave_revolt', D: 'slave_revolt' }, 4: { T: 'insurgency' }, 5: { T: 'insurgency', C: 'insurgency', D: 'insurgency' } };
   const line = (/** @type {string} */ id) => Object.values(SAID_LINES).flat().find((l) => l.id === id);
   const T = /** @type {Record<string, string>} */ ({ W: 'welcoming', T: 'transactional', C: 'cautious', D: 'dismissive' });
   it('the data: crisis.seat\'s nobody-rules versions declare succession_void and its lines take \'not-seat\'; crisis.rising by kind', () => {
@@ -580,7 +581,7 @@ describe('the chair\'s ruling V-4 (E): a pool shared by two crisis kinds says on
     }
     for (const [n, by] of Object.entries(RISING)) {
       const l = line(`SAID.crisis.rising.${n}`);
-      for (const [letter, tp] of Object.entries(T)) expect(l.versions[tp].crisis || [], `${l.id} ${letter}`).toEqual(/** @type {any} */ (by)[letter] ? [/** @type {any} */ (by)[letter]] : []);
+      for (const [letter, tp] of Object.entries(T)) expect(l.versions[tp].crisis || [], `${l.id} ${letter}`).toEqual(/** @type {any} */ (by)[letter] ? [/** @type {any} */ (by)[letter]].flat() : []);
     }
     for (const l of Object.values(SAID_LINES['crisis.war'] || [])) for (const v of Object.values(l.versions)) expect(v.crisis || [], l.id).toEqual([]);
   });
