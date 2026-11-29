@@ -515,3 +515,26 @@ a shared page speaks as the surveyor, who does not know what is hidden. `PROPOSA
   (session_01ACmDYZnC9yjaQAjEwZJ6Qr) on K8's inventory, pushed in 124b's c05a7a6bc; design only; a ruling reader after. 124b:
   `kind.dmGuild` / `kind.dmThievesGuild` built. Voices: V-9 (1)'s table: exactly three quotes move. ELEVEN SESSIONS OPEN, two of
   them near their end (the survey's reader; the voices builder between cures).
+
+## W10. THE CHECK-IN AT 04:31 UTC on 2026-11-29
+**THE LINE:** 45e4e1f93, unmoved. No landing this hour. **THE OWNER THIS HOUR:** set the order of the work not yet started (point
+125, the ids, the cold read, the share veil last); no word yet on the commit inside LEDGER-LEAK.
+**THE MOST IMPORTANT FIND OF THE HOUR: THE SEED's ORACLE** (IDS-DESIGN, attacking its own salt): the served town id is a fast
+unkeyed hash of the seed; typed seeds fall to a dictionary (1,800 of 1,800); the end-to-end regeneration from a served record is
+being executed; TOLD TO THE OWNER as not yet fully measured. On the prerelease list.
+**THE SEATS (tips on origin):**
+- LEDGER-LEAK: PATCH 6 in (ec4e7df6…1ade, 261,241 B), the LAST that adds a cure; "6c" (the spelled join + one `labelJoins` site)
+  prepared for the owner's yes or no; THE READER's WHOLE WORD ASKED (its notes 529a49bff). Nothing on a branch: the owner's hand.
+- SURVEY: FINAL (eadebcbe2) owes findings 2, 5 (with the calm pool), 7, 8, 3, the stress hook's guard, `samenessHideable`'s proof,
+  the re-sweep, "TIP?". TABLE (66758188f): U2-b built; its own red `proseWaveGate` pin to fix; the join on FINAL's hash (three
+  conflicts by their doors; TWO SILENT MIS-MERGES at 719 where the truth is 720). The reader (b6f338598): S-D STANDS; idle; one last
+  read asked on the join.
+- VOICES: the builder (67aa65f8d) has V-9 (1), (2), (4)(a) in; (3), (4), (10) (THE SEAT's OWN CARD SPEAKS AS A BYSTANDER on split-seat
+  towns: 68 | 68 false quotes), then items 5 to 9. READER VOICES 2 (f3d2c0009): its FINAL on the tip that holds them. Quotes print
+  for the owner's audience only (ruling 12): shares are silent.
+- 124b (c05a7a6bc): K3-2 (5), (6) built; (7) ruled; (6)'s proof, the dependents, the registers, "TIP? 124b".
+- 124c (fffb6a1d6): K2-11 amended (the reader takes the name from the record); K10 and K11 measures; then "TIP? 124c"; its reader;
+  THEN "the instrument lives" (design first; the erosion of 81 rows is its question).
+- RANGE-BUILD (point 125; not on origin yet): plan owed; its interim: 224 of the 288 lines are for BIRTH-drawn pools.
+- IDS-DESIGN (not on origin yet): the design, with section (8) the seed's oracle; (a)'s result at once.
+**THE OWNER's VETO LIST GAINED:** `crisis.rising.6` (four versions) and `inn-ordinary.9` (four; the words re-ruled once).

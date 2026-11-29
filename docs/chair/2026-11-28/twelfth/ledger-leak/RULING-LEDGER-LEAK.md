@@ -292,3 +292,20 @@ card's own field holding the same stock words (other people's `physical.*`, up t
 lines, up to 60; conflicts sharing stakes, 11) is not a copy of the hidden thing and is NOT withheld.** (4) NOT PATCHED, named for
 the line: with two income rows naming a hidden house withheld, a reader's income shares sum to 82% and 93% in two towns: a tell,
 not a secret. TIP.md is to be the whole plain account for the owner, with the landing's steps in order.
+
+## PATCH 6 RECEIVED; THE RESIDUE AND "6c"; THE READER's WHOLE WORD ASKED (04:31 UTC on 2026-11-29)
+**PATCH 6 (re-cut once for two words in TIP.md's head):** sha256 `ec4e7df64bbe836f8963366186d531627570687519805c9f0108cfac2fd91ade`,
+261,241 bytes, 29 files (it REPLACES a623c020…5eea, 261,243 bytes; the 5-to-6 incremental 100,007 bytes). The builder's gates,
+whole runs: eslint and the strict typecheck green; `tests/docs` 146 of 146; 163 related files, 2,447 tests; `tests/lint` 3,023 of
+3,024, THE CENSUS THE ONLY RED (+4/+0/+4/+73/+29: the landing's named step). TIP.md opens with the owner's whole account.
+**THE RESIDUE:** a THIRD shrink-only register (`tests/joins/labelJoins.test.js`, every 12-character-prefix name join frozen)
+refused the veil's spelled processor join, so patch 6 judges a chain by name and catalogue id only: 30 of 34 hidden-only chains
+withheld, hidden house names printed 0, BUT 4 "Organised Crime" chains whose only processor is the pattern "Thieves' guild
+(powerful)", worked by a HIDDEN Thieves' guild, stay, and the public Economics tab prints that label 4 times. (Failing closed would
+withhold 31 chains shown houses work: rejected by the builder, rightly.)
+**RULED:** not accepted (a hidden house named on a page a reader can open today); not wired through `lib/gallery.js` (an unmeasured
+chunk risk in a production patch); **"6c", A SEPARATE SMALL DELTA ON PATCH 6, FOR THE OWNER's YES OR NO AT THE LANDING:** the
+spelled join restored (pinned equal to the product's) and ONE site added to the shrink-only `labelJoins` register, with its
+reason. Its proof: 34 of 34; labels of hidden houses printed 0; no chain a shown house works withheld; byte-equal with nothing
+hidden. Named, not patched: one renamed unstamped house's born name in a stamp no page reads.
+**THE READER's WHOLE WORD IS ASKED** on patch 6 (and 6c as its own thing), in a form the owner can act on.

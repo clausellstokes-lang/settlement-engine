@@ -753,3 +753,25 @@ gate exit 0. OWED: (6)'s proof in distribution; the dependents' run; K3-2 (7)'s 
 design, no build: the id's making (opaque, attacked by the seat itself), nothing else moves (1,800 of 1,800 with ids stripped),
 old records, the first uses sized, the instruments (the shrink-only observed-shape register meets a new key), the build's order.
 A RULING READER (Fable at max) judges it before any build.
+
+### 124b: K3-2 (7) RULED. 124c: NO RUNG; K2-11 AMENDED (THE READER TAKES THE NAME FROM THE RECORD); K10; K11 (04:31 UTC on 2026-11-29)
+**K3-2 (7), 124b's measure (1b2372912; every 6th birth, 150 + 150, every power renamed, the shared page rendered):** `face` prints
+on 1 | 1 town (the leaderless line), `archetype` on 1 | 2 (the ruler's category label). EVERY STRESS-BORN `face` IS ONE BORN NAME
+([6,8,22] Quarantine Council; War Council; Occupation Authority; Grain Holders; Third Bloc; People's Council; Resistance Network):
+a served `face` gives the born name away. RULED: the positions under `kind.dmFace` (owner-only); the served kind holds
+`kind.leaderless`: WHICH leaderless line (an id or a small enum), NOT its text; `archetype` travels as the label the page prints,
+`kind.dmArchetype` where it would say "criminal" and the category does not. A NAMED LIMIT: a stored "government" is one born name
+today (Elected Reeve); accepted (the page prints the label; a seat's born office is not what the veil keeps).
+**THE SAVE-ROW MEASURE (124c, fffb6a1d6, `K9-SAVE-ROW-MEASURE.md`):** with `config` on the corpus's save row (A) or the row by
+`lib/saves.js`'s writer (B), the rename's read is judged and passes, BUT 81 frozen `<key> on config` rows (114 reads) vanish by
+INSTRUMENT EROSION (the byte-frozen detector grounds `.config` only for a single-homed name). RULED: NO RUNG NOW; it is the design
+question of "the instrument lives", after the TIP.
+**THE ROW's COLUMN HAS NO ONE DERIVATION** (the tail's execution): `lib/saves.js` writes the caller's value at create: `_config`
+(the library paths, 7 keys), the RESOLVED config on a gallery map import (36 keys), or null; never rewritten after. **K2-11
+AMENDED:** the rename leaves the row's column alone (no read, no write); `editSlice.js :: storedConfigFor` goes on preferring the
+column but what it returns carries THE RECORD's `customName`: a town's name is the record's. Measure first (every road by which
+the column's name reaches a generation or a page; no born town's tick moves, 600 of 600); the red cases re-pointed, said.
+**K10 (measure):** THE BORN PAGE PRINTS A ROLE TWICE where a born name holds its role in brackets ("held by Senggum Chagatai (the
+senior guild master), the senior guild master and First Magnate"): 39 lines on V's 6 sampled towns; counted on all C and V first.
+**K11 (measure only):** a map-imported town's tick re-derives from the RESOLVED config, which `assembleSettlement.js:182` calls
+never a valid generation input (PLAUSIBLE).
