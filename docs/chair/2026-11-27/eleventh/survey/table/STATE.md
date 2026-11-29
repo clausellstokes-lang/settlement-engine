@@ -109,3 +109,24 @@
   8. Sizes on a fresh dist against the line.
   9. The projection's variant count (3192) and `dossierStateProseProjection`'s pin, NAMED, not re-recorded.
   10. "JOIN TIP? <sha>" to the chair.
+
+## THE JOIN, DONE (2026-11-29 20:24 UTC): "JOIN TIP?" sent; the proofs in `JOIN-PROOF.md`
+- **Built since 8cc6d5661, each pushed:**
+  - 533ae58f9 try 2;
+  - 8050d76d6 the observed-shape re-freeze (2197);
+  - edac0ac0b S-E-3-c;
+  - c5888e450 the page clash census;
+  - c4a17500f the lighting census;
+  - 412c2543f the wiring census;
+  - 4e42aa486 domainAnyCast;
+  - f01e30edc negativeAssertionAnchor;
+  - 714093b7b the mutation manifest;
+  - 1af285374 writer-reach;
+  - 98b8a2923 STRESS_TYPE_PRINT_SIBLINGS.
+- **On 98b8a2923:**
+  - tests/lint alone: 3 red, the line's.
+  - tests/build (VERIFY_DIST): the line's 13.
+  - The typechecks at their ceilings.
+  - Births 0 of 1,800 against 45e4e1f93.
+  - The observed-shape gate at exit 0.
+- **NEXT:** the chair's ruling on the TIP, and the independent reader. Nothing is owed by this seat until then.
