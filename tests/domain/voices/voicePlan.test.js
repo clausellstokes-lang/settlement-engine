@@ -15,7 +15,7 @@ import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 import { VOICES_TUNING } from '../../../src/domain/voices/voicesTuning.js';
 import { KNOWN_MOUTHS, OWNER_AUDIENCE, filled, pickKeyOf, quoteFor, speakerAdmits, temperOf, voicePlanOf } from '../../../src/domain/voices/voicePlan.js';
 import { CRISIS_GROUP, TENSION_GROUP, VOICE_TABS, isLawfulSpeaker, voiceCrisisNounOf } from '../../../src/domain/voices/cardsOf.js';
-import { CARD_WORDS, cardWordHolds } from '../../../src/domain/voices/cardWords.js';
+import { CARD_WORDS, POWER_WORDS, cardWordHolds } from '../../../src/domain/voices/cardWords.js';
 import { catalogIdForName, institutionalCatalog } from '../../../src/data/institutionalCatalog.js';
 import { SAID_LINES } from '../../../src/data/voices/saidLines.js';
 import { LIAR_LINES } from '../../../src/data/voices/liarLines.js';
@@ -418,9 +418,12 @@ describe('the chair\'s ruling V-4 (J): "a body with members and meetings" is ans
   }
 });
 
-/** V-9 (1) (the chair's ruling of 03:41 UTC 2026-11-29): THE SWEEP of the power pools, every version read: the versions
- *  that presume an organised body (its people, its members, joining it, its meetings, its table, its purse) and so declare
- *  "a body with members and meetings" (`cardWords.js :: POWER_WORDS`: refused where the page calls the power no one body). */
+/** V-9 (1) (the chair's ruling of 03:41 UTC 2026-11-29, the word re-ruled at 03:58): THE SWEEP of the power pools, every
+ *  version read: the versions that presume an organised body (its people, its members, joining it, its meetings, its table,
+ *  its purse) and so declare a power word that holds `body` (`cardWords.js :: POWER_WORDS`: refused where the page calls the
+ *  power no one body). The sweep's ELEVEN take 'an organised body' (no kinds: a guard or a noble house is a body too); the
+ *  eight their writers declared keep 'a body with members and meetings'. Whether a military body "holds meetings"
+ *  (lesser-contender.4 C, seat-contested.7 W) is read and left. */
 const BODY_PRESUMED = Object.freeze({
   'SAID.power.lesser-contender.1 welcoming': 'Our people turn out whenever there\'s work to be done.',
   'SAID.power.lesser-contender.4 welcoming': 'Their people always turn out to help when something\'s needed.',
@@ -443,13 +446,19 @@ const BODY_PRESUMED = Object.freeze({
   'SAID.power.seat-secure.9 dismissive': 'We argue, then we decide.',
 });
 
+/** The sweep's eleven (the rest of BODY_PRESUMED were declared by their writers). */
+const SWEPT = new Set(['lesser-contender.1 welcoming', 'lesser-contender.4 welcoming', 'lesser-contender.4 cautious', 'lesser-contender.5 welcoming',
+  'lesser-contender.6 transactional', 'lesser-contender.7 transactional', 'lesser-contender.7 dismissive', 'lesser-contender.8 cautious',
+  'lesser-standing.4 welcoming', 'lesser-standing.6 welcoming', 'seat-contested.7 welcoming'].map((k) => `SAID.power.${k}`));
+
 describe('V-9 (1): a version that presumes an organised body declares it, so no one body is never said to have one', () => {
   it('the sweep\'s every version holds its words and declares "a body with members and meetings"', () => {
     const failures = collectSeedFailures(Object.entries(BODY_PRESUMED), ([key, text]) => {
       const [id, temper] = key.split(' ');
       const v = /** @type {any} */ (lineById.get(id))?.versions?.[temper];
       expect(v?.text, key).toBe(text);
-      expect(v?.power || [], key).toContain('a body with members and meetings');
+      expect((v?.power || []).some((w) => POWER_WORDS[w]?.body), `${key}: a word that holds \`body\``).toBe(true);
+      expect(v?.power || [], key).toContain(SWEPT.has(key) ? 'an organised body' : 'a body with members and meetings');
     });
     expectNoSeedFailures(failures, 'every body-presuming version declares the word');
   });

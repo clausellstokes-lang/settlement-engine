@@ -217,18 +217,19 @@ export const CLASS_ANSWERS = Object.freeze(/** @type {Record<string, { needs?: s
   // the unpaid dues the insurgency's (its own page: "stopped obeying … its taxes go unpaid, and it waits")
   // V-9 (1), the chair's ruling of 03:41 UTC 2026-11-29: THE SWEEP of the power pools: a version that presumes an organised
   // body (its people, its members, joining it, its meetings, its table, its purse) declares it, so it is refused where the
-  // page calls the power no one body (V-4 (J)); the eight already declared by their writers' cells are not repeated here
-  'SAID.power.lesser-contender.1 welcoming': { power: ['a body with members and meetings'] },
-  'SAID.power.lesser-contender.4 welcoming': { power: ['a body with members and meetings'] },
-  'SAID.power.lesser-contender.4 cautious': { power: ['a body with members and meetings'] },
-  'SAID.power.lesser-contender.5 welcoming': { power: ['a body with members and meetings'] },
-  'SAID.power.lesser-contender.6 transactional': { power: ['a body with members and meetings'] },
-  'SAID.power.lesser-contender.7 transactional': { power: ['a body with members and meetings'] },
-  'SAID.power.lesser-contender.7 dismissive': { power: ['a body with members and meetings'] },
-  'SAID.power.lesser-contender.8 cautious': { power: ['a body with members and meetings'] },
-  'SAID.power.lesser-standing.4 welcoming': { power: ['a body with members and meetings'] },
-  'SAID.power.lesser-standing.6 welcoming': { power: ['a body with members and meetings'] },
-  'SAID.power.seat-contested.7 welcoming': { power: ['a body with members and meetings'] },
+  // page calls the power no one body (V-4 (J)); the eight already declared by their writers' cells are not repeated here.
+  // The word RE-RULED (03:58 UTC): 'an organised body', `body` with NO kinds (a guard or a noble house is a body too)
+  'SAID.power.lesser-contender.1 welcoming': { power: ['an organised body'] },
+  'SAID.power.lesser-contender.4 welcoming': { power: ['an organised body'] },
+  'SAID.power.lesser-contender.4 cautious': { power: ['an organised body'] },
+  'SAID.power.lesser-contender.5 welcoming': { power: ['an organised body'] },
+  'SAID.power.lesser-contender.6 transactional': { power: ['an organised body'] },
+  'SAID.power.lesser-contender.7 transactional': { power: ['an organised body'] },
+  'SAID.power.lesser-contender.7 dismissive': { power: ['an organised body'] },
+  'SAID.power.lesser-contender.8 cautious': { power: ['an organised body'] },
+  'SAID.power.lesser-standing.4 welcoming': { power: ['an organised body'] },
+  'SAID.power.lesser-standing.6 welcoming': { power: ['an organised body'] },
+  'SAID.power.seat-contested.7 welcoming': { power: ['an organised body'] },
   'SAID.crisis.rising.1 transactional': { crisis: ['slave_revolt'] },
   // the chair's ruling of 02:51 UTC 2026-11-29 (V-6-a's ten insurgency cards, form (C)): .2's transactional keeps its words,
   // its declaration WIDENED to both kinds, as its other three tempers already say the same closed doors under both

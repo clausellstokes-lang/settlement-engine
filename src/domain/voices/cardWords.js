@@ -131,6 +131,10 @@ export const CARD_NOT_WORDS = Object.freeze({
 export const POWER_WORDS = Object.freeze({
   // members, dues and meetings: never military, occupation, criminal, noble, outsider or other; and a body by the record
   'a body with members and meetings': Object.freeze({ kinds: Object.freeze(['government', 'civic', 'merchant', 'craft', 'labor', 'religious', 'arcane']), body: true }),
+  // THE CHAIR'S V-9 (1), re-ruled 03:58 UTC 2026-11-29: an organised body (its people, its members, joining it, its
+  // meetings, its table, its purse) of ANY kind, a guard or a noble house among them; refused only where the page calls the
+  // power no one body. Whether a military body "holds meetings" is read and left
+  'an organised body': Object.freeze({ body: true }),
   // an occupier is not shut out of the decisions it makes
   'not an occupier': Object.freeze({ not: Object.freeze(['occupation']) }),
   // old-fashioned ways only where the power's nature is so: elders, an old faith, a noble house

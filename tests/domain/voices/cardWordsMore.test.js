@@ -60,6 +60,12 @@ describe('the power-kind words of writer A, read through factionArchetype (the s
     for (const a of ['government', 'civic', 'merchant', 'craft', 'labor', 'religious', 'arcane']) expect(powerWordHolds('a body with members and meetings', a), a).toBe(true);
     for (const a of ['military', 'occupation', 'criminal', 'noble', 'outsider', 'other']) expect(powerWordHolds('a body with members and meetings', a), a).toBe(false);
   });
+  it('an organised body (the chair\'s V-9 (1) re-ruling, 03:58 UTC 2026-11-29): EVERY kind, refused only where the page calls the power no one body', () => {
+    for (const a of supportedFactionArchetypes()) {
+      expect(powerWordHolds('an organised body', a), a).toBe(true);
+      expect(powerWordHolds('an organised body', a, false), `${a}, no one body`).toBe(false);
+    }
+  });
   it('not an occupier: any kind but occupation', () => {
     for (const a of supportedFactionArchetypes()) expect(powerWordHolds('not an occupier', a), a).toBe(a !== FACTION_ARCHETYPES.OCCUPATION);
     expect(powerWordHolds('not an occupier', null), 'no card kind read: refused').toBe(false);
@@ -69,7 +75,7 @@ describe('the power-kind words of writer A, read through factionArchetype (the s
   });
   it('the reader is factionArchetype, category first', () => {
     expect(factionArchetype({ name: 'Merchant Guilds', category: 'occupation' })).toBe('occupation');
-    expect(Object.keys(POWER_WORDS).sort()).toEqual(['a body with members and meetings', 'an old order', 'not an occupier']);
+    expect(Object.keys(POWER_WORDS).sort()).toEqual(['a body with members and meetings', 'an old order', 'an organised body', 'not an occupier']);
   });
 });
 
