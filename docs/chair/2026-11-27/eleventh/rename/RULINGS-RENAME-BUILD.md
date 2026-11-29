@@ -931,3 +931,6 @@ Every RENAME_SETTLEMENT record keeps its words.
 until rung 47). The mark reaches no public road and survives every owner road (CONFIRMED), BUT the DM-full share (`toPublicSafe(full:true)` and its server twin
 `_gallery_dm_full_json`) keeps it. RULED (1): the DM-full share carries it (its value equals the printed `name`; no migration); the GALLERY import scrubs it by a
 gallery-only step beside `scrubImportedEditState` (the account import keeps it); red first on import-then-regenerate.
+**22:26 UTC on 2026-11-29: RUNG 47's SCOPE ACCEPTED:** two new rows (`townRename.js`) and the four ordinary-debt reads of 'type on eventLog' (NarrativeArchivePanel.jsx, chronicleFeed.js x2,
+events/mutate.js) into the tagged bank (a declared identity tags every row; schema-23 precedent); bank 79/53 to 85/58. Condition: the complete writer set of `type`
+on eventLog entries confirmed by grep and declared whole; a permission refusal stands.

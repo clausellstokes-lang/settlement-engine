@@ -632,3 +632,6 @@ if it names or presumes a HOLDER of the seat or calls it secure. Lesser-contende
 **22:06 UTC on 2026-11-29: "TIP? voices d9a411639".** (3) as narrowed HOLDS by the builder's read of every printed quote on the 49 (PLAUSIBLE until the reader's run): W's {seat} prints the governing body
 on its 3 towns ("the Free Elder Council", "the Town Mayor", "the Merchant Guild Council"), the body the page says still rules; no other line names or presumes a holder.
 READER VOICES 3 judges it in its FINAL.
+**22:26 UTC on 2026-11-29: READER VOICES 3's STOPPER 2 (CONFIRMED): `tests/lint` red in three voices files** (each green on the line): negativeAssertionAnchor (voicePlan.test.js:745, 0626c4255),
+rawColorLiteral 1,201 of 1,200 ((13)-c's '#8b6a1a', 3feb54ee9), the lighting walker 32,227 of 32,222. STATE's "NOT MINE" withdrawn. RULED: each cured by its own door
+(an anchor by the walker's rule; the colour through a token or swatch, the ceiling not raised; the lighting census re-taken once); then `tests/lint` whole shows the line's three only.
