@@ -1090,3 +1090,24 @@ guards their fact.
 - **22:18 and 22:32, S-E-4-b:** WRONG (no page mounts the state it cured); withdrawn at 23:13.
 - **23:00, S-D-Y1-e (P2):** AMEND (my answer of 23:51 and 00:00).
 - **23:13, Y2-b:** STILL TOO NARROW (#1). **Y2-c:** RIGHT in its two parts; its reach is 8 towns of V, not 2.
+
+## THE CONTAINER WAS RESTARTED WHILE MY TURN WAS ENDED (00:20 to 00:33 UTC), AND WHAT THAT COST
+- I ended my turn at 00:20 UTC with a wake-up twelve minutes on (the hourly rule) and every run in the background. At 00:33 the
+  machine read `up 0 min`: EVERY PROCESS WAS GONE (last file written 00:25:23); the disk was whole (the repository, the scratch
+  trees, every output). Lost: about nine minutes of the render, the census and the mutants, and whatever was mid-flight.
+- RESTARTED 00:34 UTC: the render resumes by chunk (`runR.mjs` drops an incomplete part and keeps a whole one: FE-C 7 of 15
+  chunks were whole); the census resumes by row (`page-clash-census.mjs` skips a row file that exists: 581 of 1,800, each parsed
+  again, 0 truncated); the two mutant trees restored with `git checkout -- .` and both chains run again from their heads.
+- **FOR THE NEXT SEAT: IN THIS CONTAINER A TURN END OF MORE THAN A FEW MINUTES KILLS THE BACKGROUND RUNS.** While runs are in
+  flight, do not end the turn: call `ReadNotifications` every quarter of an hour instead (it delivers the chair's messages), and
+  end the turn only between runs.
+- THE EMPTY PUSH's HOOK ENDED BY ITSELF at 00:22:54: `husky - pre-push script failed (code 3)`: the gate mutex gave up after its
+  bounded wait (a Vitest of mine was running throughout); the whole suite never ran here; nothing was published.
+
+## THE MUTANTS: THE ONE NOT HELD (FINAL at c76b07c6d)
+- **Y1-open: `display/verySafeLineShown.js:79`, "an audience not stated returns the line as handed (fails closed)". THE MUTANT reads
+  no audience as the owner's (`: null` to `: 'owner'`). NEW REDS: 0 of the 22 cases of the leaf's own two files, AND 0 OF THE 136
+  CASES OF THE TWELVE FILES** that name `verySafeLine`, `deriveSafetyLine`, `safetyAudienceOf`, the safety mounts and the BAR5 to
+  BAR7 safety files (737 s; the one red there before and after is the line's `safetyReaderBytes`). It is S-E-1's F5 over again
+  ("the default's own direction is pinned by no behaviour"), on the leaf S-D-Y1 added: S-E-1 held the description reader's
+  default and `printRecordOf`'s, not this one.
