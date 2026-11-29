@@ -444,3 +444,29 @@ describe('(i2) the kind\'s travelling keys after K3-2 (7)', () => {
     expect([...TRAVELLING_KIND_KEYS].sort()).toEqual(['archetype', 'body', 'craftPower', 'families', 'office', 'ruler']);
   });
 });
+
+// ── (l) THE GOVERNING-ONLY VERDICTS (the chair's ruling K3-2 (7), 06:21 UTC on 2026-11-29): `ruler`, `body` and `office` are read
+// on the GOVERNING row alone (rulerKindOf, rulingBodyOf, officesOf), so the writer stores them on the governing power alone: on any
+// other power they were a value no reader reads, served as a label no page states (a renamed church's "priest", a renamed
+// occupier's "occupier", a Feudal Stewardship's office).
+describe('(l) ruler, body and office are stored on the governing power alone', () => {
+  test('every power renamed in every birth of this file: the governing power\'s kind holds them; no other power\'s does, owner\'s or served', async () => {
+    /** @type {string[]} */ const strays = [];
+    let governing = 0;
+    for (const { seed, rec } of births) {
+      const store = storeWith(rec);
+      for (let i = 0; i < (rec.powerStructure?.factions || []).length; i += 1) await store.getState().renameFaction(i, `The Ashen Compact ${i}`);
+      const after = store.getState().settlement;
+      const g = governingFactionOf(after);
+      for (const s of [after, served(after)]) {
+        for (const f of s.powerStructure?.factions || []) {
+          if (!f?.kind) continue;
+          const held = ['ruler', 'body', 'office'].filter((k) => k in f.kind);
+          if (nameOf(f) === nameOf(g)) { governing += 1; if (!held.includes('ruler')) strays.push(`${seed}: the governing power holds no ruler`); } else if (held.length) strays.push(`${seed}: ${nameOf(f)} holds ${held.join(', ')}`);
+        }
+      }
+    }
+    expect(strays).toEqual([]);
+    expect(governing, 'the governing kinds read (not vacuous)').toBeGreaterThanOrEqual(births.length);
+  }, HEAVY);
+});
