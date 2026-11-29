@@ -88,3 +88,14 @@ from one stored opaque value on both pages; AN OLD TOWN's OWNER PAGE IS NOT RE-D
 mismatch on old towns is A NAMED LIMIT, TOLD TO THE OWNER (his to overrule), an opt-in named for after. R6 the entropy raise, the
 random stored id for new towns, the two sentences, the count query: as before. THE BUILD: after 124b lands, IDS-0..7 in the
 design's order, the carry placed by R4.
+
+## R4 MEASURED: THE CARRY IS IN THIS RELEASE, AS IDS-2b (06:11 UTC on 2026-11-29; the design at eed0ee5e6, section 9)
+540 field-runs a corpus, the product's own re-derive, on the runs that change the roster (C 329, V 359): an id naming ANOTHER
+entity: BY INDEX C 7,951 / V 9,909; CARRIED 0 / 0. The honorific moved on surviving rows: by name C 40 / V 252; by index C 2,265 /
+V 2,995 (worse in 235 / 260 runs); carried 40 / 252, equal to the name key in every run. Conflict hooks equal under all three. The
+voices' power card (C): name 886, index 975, carried 920 (worse than the name in 72 runs, better in 60). The Defense copies follow
+the carry 1,722 of 1,722 and 1,719 of 1,719. THE MATCH: by kind, name and occurrence; a new row a fresh id in the re-derivation's
+own domain; 0 ids on another entity, 0 duplicates, 0 removed ids reused (a match by catalogue id left 22 on another house:
+refused). The content oracle by the designer's own first-step check: about 10 µs a guess. Old towns' owner views: 0 of 1,260 moved.
+**RULED: the carry is IDS-2b, before the first uses; the match rule subject to the ruling reader's narrow read (asked).** The
+design seat ends when its STATE is pushed; THE BUILD STARTS AFTER 124b LANDS, by a fresh seat from `lane/ids-design-2026-11-29`.

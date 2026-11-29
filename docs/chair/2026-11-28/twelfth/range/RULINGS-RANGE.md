@@ -46,3 +46,19 @@ here than coin." (an existing line's thought again) · "Some here would rather {
 slot's work from no record) · "Some families here are still paying for {event}." (untrue of an event that was no loss, 42 pages).
 The draft "People pay what {gov} asks, and count every coin of it." was false where the Overview says households stop paying
 their dues (C dp-hamlet-6; 15 pages). NO LINT FAULTED ANY OF THE 12: EVERY FAULT WAS FOUND BY READING THE PAGE.
+
+## R-4. FORTY MORE LINES RULED BY REFERENCE (06:11 UTC on 2026-11-29; the words reader at 02984b400: VERDICTS.tsv, NOTES.md sections 3 and 4; 52 of 288 judged)
+THE SEAT, THE MARKS, THE TWO DM POOLS (16): KEEP 5, FIX 7, DROP 4. THE SIX OTHER BIRTH POOLS (24: patrol, no watch, seat-holder,
+iron hook, corners, wall note): KEEP 5, FIX 10, DROP 9. **RULED: a KEEP is imported as drafted; a FIX in the reader's proposed
+words, exactly; a DROP is not imported; no replacement is written.** A FIX THAT NEEDS A FACT is imported only if a declared atom
+says it (the patrol lines: "the force walks by day", 183 pages keep theirs to the night; "know them by sight" false of a
+metropolis's garrison; the wall note: a guard and no palisade): else the line waits. THE PARKED EIGHT (seat-holder, iron hook) are
+UNPARKED if they import as the other birth pools do under "the original at the head" at birth.
+SOME OF ITS REASONS, each found on a page: "Asked who governs {place}, people name {ruler}" dropped (Daily Life answers the same
+question otherwise on 64 born pages); the famine mark's "Less of it each week" read on the house "Farmland" (no record holds a
+weekly trend); two capture lines dropped because 78 of those pages say on the same tab that the officials can be bought; "most
+are caught" at the gates stands on 194 pages that say goods pass the gates unseen; "a quarrel or a theft, and it rarely goes
+further" on 408 pages that hold an organised criminal structure.
+**FACTS FOR THE LIST (the reader's):** a one-person office reads oddly TODAY in every pool ("They are the ones who sit in the Town
+Mayor"); no second wording for the fifth mark "Curtailed by the siege." (371 rows); the free capture rung holds one fact said
+three ways.

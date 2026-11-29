@@ -624,3 +624,8 @@ guessable seed, old towns' maps (the owner's and the reader's differ today; maki
   three composed fields); the reader: the census's door is the LAST code step; DEPLOY.md and the rehearsal's purpose brought to
   what 204 does now. 124b: K3-2 (7) built (db469ade4: `dmFace`, `dmArchetype`); the travelling verdicts that are one born name in
   the corpora stand as natures the shared page states. EVERY SEAT's PUSH IS CONFIRMED EXCEPT THE LEAK's BUILDER (cannot).
+- 06:11 UTC on 2026-11-29: **IDS: the carry across a re-derivation IS in this release (IDS-2b; by index the honorific moved 2,265 | 2,995 surviving
+  rows against 40 | 252 by name); the ruling reader's narrow read of the match rule asked; the design seat ends on its STATE.**
+  **RANGE: 40 more lines ruled by reference to the reader's table (02984b400); a fix that needs a fact waits for an atom.** THE
+  SURVEY's JOIN goes on TABLE's OWN branch (`lane/survey-table-wip-2026-11-28`): its session may push nowhere else and asked first.
+  The voices' reader on (10): the numbers hold; its two untruths are (13) and the 'not-member' slip, both in hand.
