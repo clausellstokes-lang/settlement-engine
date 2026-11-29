@@ -96,6 +96,86 @@ under `src` or `tests` is changed by this seat. **Judged:** the builder's "JOIN 
   with `--no-verify`, so the detector would see a clean committed tree. My rules say never `--no-verify`; it was a local scratch
   object, but it should not have been made that way. Later probe commits in this read run the hooks.
 
+## ATTACK 3: `refusedOnFinal`'s "own" RULE: RIGHT ON TODAY's DATA; THE NEW ROW's READER IS HELD BY NOTHING (written 21:03 UTC)
+
+- READ WHOLE: `scripts/census/page-clash.shared.mjs`, `scripts/page-clash-census.mjs`, `page-clash.render.census.jsx`, the walker.
+  `refusedOnFinal` reads the property as TABLE's S-E-3 instrument did (same notes `[...birth, ...stamp, ...owner]`, same fragment
+  rule, the context atoms set aside, `declarationAdmits(declarationOfTags(usable), facts, { crisisScoped })`). A refused note is
+  `own` when EVERY atom it is refused on equals, with any leading "no " stripped, a side of a SPECIFIC row this page counts.
+- READ (PLAUSIBLE as a future hole, nothing prints it today): the match is by atom and ignores polarity, so on a page already
+  counted in a specific row, ANY later refused note on that row's atoms is folded into the page the row already counts. For the
+  `X / no X` rows that is the same fault; for the one row with two different atoms (`the indebted crisis is a place debt`:
+  `crisis: indebted` / `no place debt`) a note refused on `no crisis: indebted` would be folded too (the generic crisis row's
+  kind of fault). Page-level counting makes this the design ("not counted twice"); it is said so the chair knows its reach.
+- CONFIRMED (census `--sample --workers=2` on J, 31 s, exit 0, "equals the register"): V dp-hamlet-84 carries the guild clash
+  `historyData:HISTORY_DESC_SIBLINGS#0 (guild)` against `DS-GEN-13::COMMERCE: a market, no guild#3 (no guild)` (confirmed), and its
+  ONE refused note is that same history line, refused on `guild`, `own: true`. Every other sample town: no clash, no refused note.
+- CONFIRMED, MUTANTS OF THE NEW ROW's READER (J, one edit each to `page-clash.shared.mjs`, the walker
+  `tests/lint/pageClashCensus.walker.test.js` run through `gate-tail`, the file restored from a saved copy and `cmp`-checked):
+  | mutant | walker |
+  |---|---|
+  | M1 `refusedOnFinal` returns nothing (the reader blinded) | exit 0: NOT HELD |
+  | M2 `own` always true | exit 0: NOT HELD |
+  | M3 `own` always false | exit 1: HELD (V dp-hamlet-84's sample gains the row) |
+  | M4 every note admitted (the property's reading off) | exit 0: NOT HELD |
+  The door cannot see M1, M2 or M4 either: the row is banked at 0 and the door refuses only a RISE. So the floor S-E-3-c was
+  ruled to hold is held only against the `own` branch being dropped; a regression that blinds its reader passes the walker and
+  the door. The manifest's rationale for the walker ("a regression reds it without any plant") does not cover this row. THE
+  CURE IS SMALL: one in-memory plant beside the walker (a note refused on an atom outside every row, on a page's facts, must come
+  back `own: false` and count in the row; V dp-hamlet-84's must come back `own: true`), as `claimExclusions.walker`'s mutant arm
+  does for its rows.
+
+## ATTACK 5: THE SAMPLE's GROWTH BY V dp-hamlet-84: AS RULED, AND STRICTER (written 21:03 UTC)
+
+- READ: the walker's pin went from `expect(REGISTER.sample['C:dp-hamlet-26']).toContain('guild')` to `expect([sample
+  C:dp-hamlet-26, rows.guild.towns, sample V:dp-hamlet-84]).toEqual([[], ['V:dp-hamlet-84'], ['guild']])`: three exact values in
+  place of one `toContain`; the anti-vacuity `sample` non-empty test is unchanged and now rests on V dp-hamlet-84. Not relaxed.
+- CONFIRMED, WHERE THE ROWS WENT (the census renderer on four towns, `--sample` with SAMPLE set to them in a scratch copy, the file
+  restored): on LT (the line + TABLE, no FINAL) all four print their banked clashes: C dp-hamlet-26 guild (`HISTORICAL_EVENTS_DATA
+  .plotHooks:guild_conflict#2` against "a market, no guild"), V dp-hamlet-106 guild (`guild_conflict#1`), V dp-hamlet-84 guild
+  (`HISTORY_DESC_SIBLINGS#0`), V dp-metropolis-136 presence (`goalFamilies:UNCANNY.bargain` on `terrain: forest` against the
+  Charcoal burner's description, `no terrain: forest`). On J only V dp-hamlet-84's remains. So FINAL's print gates (the stored
+  hook re-answered, S-A-2; the house description, S-A-1 / S-E-2) cleared three; the history description drawn at birth has no
+  print gate, and it is the census's own guild row (bar 0, banked 1, shrink-only). The register's guild 3 → 1 and presence 1 → 0
+  (c5888e450) are exactly these.
+- M3 above shows the growth buys what the chair ruled it for: the `own` branch now has a sample town that reds without it.
+
+## THE NINE REDS AS THE TIP NAMES THEM (written 21:17 UTC; each file alone, `sh scripts/gate-tail.sh npx vitest run <file>`)
+
+| walker | L 45e4e1f93 | pre-cure 412c2543f / 1af285374 | J 98b8a2923 | reading |
+|---|---|---|---|---|
+| proseComposed | red: A0b "expected 20 to be ≤ 19" | — | red: the same | the line's, identical |
+| siteCoherenceRatchet | red: grown ore 14→15, shrunk iron 2→1 | — | red: the same two rows | the line's, identical |
+| proseCorpusBytes | red: 6 RAW, 4 GZIP rows | — | red: the same 6 and 4, **figures larger** | the line's, DEEPENED (below) |
+| domainAnyCastBaseline | — | red 4 of 19 | 19 of 19 | cured, red first |
+| negativeAssertionAnchor | — | red 1 of 9 | 9 of 9 | cured, red first |
+| mutationCoverageManifest | — | red 1 (TOTALITY) | 10 of 10 | cured, red first |
+| writerReach | — | red on `isApproved on publicLegitimacy` (then the worker was killed for memory: a re-run owed) | 52 of 52 | cured, red first (partly read) |
+| wiringCensusDeclared | — | red 1 of 9 (1af285374) | 9 of 9 | cured, red first |
+| ledgerCitationIntegrity | 10 of 10 with the ledger ref | — | no ref: "no tests", exit 1; with `git fetch origin review-fixes-2026-07-08:review-fixes-2026-07-08`: 10 of 10 | the environment |
+
+- **`proseCorpusBytes` IS THE LINE's RED, DEEPENED BY THE SURVEY, AND THE TIP NAMES ONLY THE LINE's.** Raw bytes (`wc -c`, every
+  tree): defense B = L 302,506 → T 303,165 (+659) → F 303,109 (+603) → J 303,768 (+1,262 = 659 + 603 exactly); economy L 214,399 →
+  T = J 217,283 (+2,884, TABLE's S-D marks); warFaith L 181,969 → F = J 181,996 (+27, FINAL's DS-WAR-2 strained #2); general,
+  power, stressors unmoved. Gzip on J against L: defense +164, economy +319. So the join adds 4,173 raw bytes to three leaves
+  beyond the line's own unbooked growth; every byte is a ruled unit's, and the register's own idiom ("append a declared row naming
+  the car and the delta") needs them named. JOIN-PROOF says "the defense leaf over its committed figure" (the line's) and stops.
+- The wiring census (98b8a2923): `node scripts/wiring-census.mjs --check` exits 0 on J and on its parent 1af285374 ("861 pools /
+  3192 variants / 169 relation rows against 7 stamped files"); the committed `docs/content/wiring-census.json` is byte-identical
+  across the cure. The declaration-channel map (`presumptionClasses.shared.mjs :: readChannels`'s loop, rebuilt with and without
+  the new channel on J): 1,030 entries unchanged; exactly TWO move, both the new set's own: the religious conversion's stored hook
+  ("The contested religious authority has left a gap…", twin false → true, atoms `institution: temple` unchanged) and the twin
+  added ("With the faith in dispute, nobody here is sure any more…", `no institution: temple`). `presumptionClasses` 16 of 16 on
+  both sides. So ONLY THE NEW SIBLING SET's ROWS MOVED, and no counted census row moved at all.
+- WRITER REACH (1af285374), "lit 705 to 706", SAID WHY (the register's `surfaceReach` rows, line against join, all 12,726): exactly
+  TWO identities move, both GAINING reach, none losing: `isApproved on publicLegitimacy` LIT-NAME → LIT (dossier-pdf and
+  web-transitive N → R: the +1 lit) and `religious on stocks` DARK → LIT-NAME ("" → `dossier-pdf=N web-transitive=N`: the −1 dark,
+  the stale bank member folded out). Nothing joins `darkUnregistered`. READ (PLAUSIBLE, by imports): FINAL's print gate
+  `display/printRecord.js` → `dossier/storedHookShown.js` imports `data/historyData.js`, whose `legitimacyHeldTensions` reads
+  `powerStructure.publicLegitimacy.isApproved`; the gate is called by `generateSettlementPDF.js` (the dossier PDF) and the web's
+  `printRecordOf` callers, so that read now reaches exactly those two closures. The closures grew with the merged sources
+  (web-display 809 → 813, dossier-pdf 665 → 679, …). No growth is hidden.
+
 ## RECORDS (CONFIRMED, written 20:57 UTC): BIRTHS 0 OF 1,800 MOVED, ON EVERY TREE
 
 - My own hasher (`rs/births.census.js`: born exactly as the page clash census births them, `generateSettlementPipeline(birthConfig
