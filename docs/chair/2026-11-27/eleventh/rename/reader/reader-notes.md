@@ -1161,3 +1161,11 @@ an-dist.mjs, an-lighting.mjs, an-titles.mjs, q.sh: a serial queue, one heavy run
 
 ## (D) FINAL: besides the four of the draft above (c5bf2d887's two files; 06e333035's parked +2 and titles -47; 0b7ddf8c0's 141
 ## row counts; edc9dae70's five against 103 / 108): 6c270dcfb leaves the describe's own `veiled` (line 730) read by no case.
+
+## A CORRECTION OF MY OWN WORDS (02:31 UTC on 2026-11-29): "K1 ALONE ... on every surface" (my notes above and my message of
+## 01:15 UTC) SAYS MORE THAN THE RUN: K1 alone moves lines on 32 (C) and 33 (V) of the 65 surface names my harness reads
+## (owner tabs 11 and 12 of 23, shared tabs 11 of 19, Foundry pages 4 of 16, the PDF, the three search-row sets, the table,
+## the session). NOT moved by K1 on C: the owner's Crisis, Foundations, Plot Hooks, Institutions, NPCs, Relationships,
+## Rumors & News, War, Faith and the three Notes tabs; their shared twins; twelve Foundry pages. K1b alone moves 5: the
+## Traditions tab, its shared twin and the three search-row sets (I had said "three surfaces", counting the search rows as one).
+## THE FINAL REPORT (500 words by `wc -w`) written 02:31 UTC: "READER 124 FINAL: 7 findings; 124 stands".

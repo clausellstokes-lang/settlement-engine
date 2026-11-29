@@ -1,3 +1,30 @@
+READER 124 FINAL: 7 findings; 124 stands; branch lane/reader-124-2026-11-28 at bf2b74f94
+
+My own runs; 124 landed at 6c270dcfb.
+
+FINDINGS
+1. `src/domain/townRename.js :: rewrite`: town "1" beside "Gate 1" printed "<U+E000>Ford<U+E000>". CURED (K2-9): 34 of 34 expectations, 18 before. CONFIRMED.
+2. `tests/lint/sovereigntyLightingContract.walker.test.js :: THE CENSUS`: blind to a deleted veil case. CURED (K1b-7): "expected 32200 to be 32201". CONFIRMED.
+3. `tests/security/traditionDescriptionSharedPage.test.js :: THE SET` (trad-plant2-town-latin-0): could not fail under M4. CURED (K1b-8): M4 reds 5 of 64 on 6c270dcfb, 4 of 61 on the line; red there and green here: 0. CONFIRMED.
+4. `src/store/aiSlice.js :: applyCosmeticRename`: C dp-thorp-0, two renames together: the AI copy keeps "Linyuan". K2-10. CONFIRMED.
+5. `townRename.js :: renameTownInRecord`: `config.customName` keeps the old name, served 12 of 12. K2-11. CONFIRMED.
+6. K-REG-2's "five introductions": by entry 103 leave, 108 come. CONFIRMED.
+7. `townRename.js :: renameTownInRecord` on a LIVED town (16 towns, 12 pulses; osr000 Hartstadt): `activeConditions[].causes[].reason` ("Hartstadt mustered its army for an offensive.") and `populationHistory[].reason` keep the old name: 33 leaves; served 5 of 16; printed 0. The campaign's stores name towns in 1,631 leaves no rename writes (read). K2-12. CONFIRMED.
+
+(A) 6c270dcfb: `src` is 37cb31dfb's; security 64 of 64; M5 1 red; `tests/lint` whole: the line's four (3,426 of 3,430).
+(B) Renames, 200 C and 200 V towns, the tip. Town: beyond the name 0 of 195 and 0 of 198 ASCII-initial towns; old name printing 0; back 200 of 200 each; imported copy 0 lines. Person: C 0; V 2 towns, 12 lines (a born name holding its role, dp-city-21). Lived towns, line then tip: lines moved 718, 0; old name printing 44, 0. K1b off, 55 touched files: 17 fail, 8 unrun, 8 files, all K1b's own. Pages, 120 C and 120 V births: keys off, 0 lines of 1,187,000; K1 alone 15,360 and 15,309 lines on 32 and 33 of 65 surfaces; K1b alone 3,991 and 4,021 on 5 (Traditions, its shared twin, the search rows). Registers: K1b off, the five draw walkers 123 of 123 on the line's registers; on, all five red.
+(C) RIGHT: K2-4 to K2-7, K-REG-2, K1b-5, K1b-7, K1b-8, K2-10, K2-12 (the tip's rewrite on 2,085 campaign leaves: 0 left, 0 broken), K5, K6 (the id follows the name), K7 (a house's kind rides its name). K1b-6: too narrow by one case. K2-8: its limit prints "Quillmarsh keeps the Quillmarsh gate." K2-9 (b): wider than its need, silent. K2-11: too narrow as first ruled, widened since. W-10, rule 1, "a plain counter, served": BLIND to the veil: a hidden house leaves a gap (the dense-numbering case holds this for rites); rule 3: the served roster is the veiled one.
+(D) c5bf2d887's two: pickKey.js, townRename.js. 06e333035 leaves unsaid: parked +2, titles -47. 0b7ddf8c0: 141 row counts. 6c270dcfb: `veiled` (line 730) unread.
+
+NOT RUN, by the chair's word: the pages of all 1,800 births on four trees; the wider mutant comparison; the renames on V on the line. NOT CHECKED: the whole suite; campaign surfaces; PDF bytes, Foundry zip, saves, AI (stubbed).
+
+
+================================================================================
+THE EARLIER WORDS OF THIS SEAT, AS SENT TO THE CHAIR (kept whole; each was a message of its own)
+================================================================================
+
+--- (A), THE WORD ON THE JOIN, sent 00:05 UTC on 2026-11-29 (on the final tip 37cb31dfb) ---
+
 READER 124 JOIN: 6 findings; the join stands; branch lane/reader-124-2026-11-28 at e06e626f2
 
 Nothing is pushed (the refusal of 22:30 UTC stands). On the final tip 37cb31dfb, 1fd9cf0de where said; all executed by me.
@@ -21,3 +48,17 @@ FINDINGS
 - Cures against keys: the line's nine files 189 of 189; without the line's cures all 16 red-first cases red.
 
 NOT CHECKED: the whole suite; `tests/lint` whole on 37cb31dfb (running); K1b-8's commit (not on the branch at 00:04 UTC); PDF bytes, Foundry zip, saves, AI: stubbed.
+
+--- THE LAST WORD ON THE LANDING TIP, sent 00:48 UTC on 2026-11-29 ---
+
+READER 124 LAST WORD: the join at 6c270dcfb stands
+
+00:48 UTC on 2026-11-29 by `date -u` (your 00:27 and 00:40 messages reached me only now, at my turn's end; this is my 00:42 word under the first line you asked for; every number my own execution on four scratch trees at 6c270dcfb: clean, + M4, + M5, one case deleted).
+- THE SECURITY FILE WHOLE: 64 of 64 (with functionEyeCopy, publicPayloadVeilTotality and traditionsPublicProse.pglite: 96 of 96).
+- M4 (`genesis.js :: heldBy` over the full record): 5 red of 64 on 6c270dcfb; 4 red of 61 on the line. THE BUILDER's CLAIM IS TRUE BY MY RUN: red on the line and green on the tip: 0 (the line's four are four of the tip's five; the fifth is the floor arm, which the line does not hold). THE SET's second case fails under M4 at its own old expect (line 767, 'applyVeil'), not at the premise.
+- M5 (the farmland atom over the full record): 1 red (122-T-5).
+- THE LIGHTING WALKER: green on 6c270dcfb: its own assertion of every stated figure against the committed register (parked 509, titles 32,201, suiteTitles 8,964; 6c270dcfb does not touch the register, and my dump of the walker's classifier on 37cb31dfb gave the same three). With one case of the security file deleted: RED, "expected 32200 to be 32201". THE CENSUS STANDS.
+- `src` and `scripts` are 37cb31dfb's trees to the byte (7df2a41c40f2, 95fec81255d3).
+- `tests/lint` whole on 37cb31dfb: NOT RUN (I held it so the push's gates could run alone). It runs on 6c270dcfb in my queue (about 01:20 to 01:40 UTC) and I send its reds then. On 1fd9cf0de it was the line's four.
+- PUSHED at 00:45: origin lane/reader-124-2026-11-28 = ad52bffe9 (my (A), my notes to 00:33).
+- YOUR 00:40 RULE TAKEN: I end no turn while a run is in flight; I wait in pieces under ten minutes and read my queue between them.
