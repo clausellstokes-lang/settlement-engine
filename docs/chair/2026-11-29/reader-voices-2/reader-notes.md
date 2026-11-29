@@ -570,3 +570,54 @@ I read the four commits' diffs whole (7ea229152, 43204cf18, d4e37aa97, 67aa65f8d
      see past the record in front of it.
   (The share pages themselves I render at the last tip, with a marked veil beside the unmarked one: my section 11 shares
   were unmarked, which `projectShareVeil` passes through unveiled. A gap of my first render, named here.)
+
+## 25. THE CURES AT fb28eb1f8 (V-9 (3) `crisis.rising.6`, V-9 (4) `inn-ordinary.9`; the chair's message queued 04:39:54 UTC, read 04:50 UTC; `tools/recheck-plan.sh fb28eb1f8`, ended 04:55:05 UTC; written 04:56 UTC; CONFIRMED)
+I read the four commits' diffs whole (7e51acb1b, 0644fa715, ee144b7bb, fb28eb1f8: the two lines in `saidLines.js`, the chair's
+TSV `C4-chair-lines.tsv`, the generator's head, `voicePlan.js`'s head paragraph, three test files, two ids banked).
+- THE RE-PLAN d9fcec972 to fb28eb1f8, all 1,800:
+  | | C | V |
+  |---|---|---|
+  | towns moved; quotes moved | 49; 55 | 50; 52 |
+  | a quote appeared; gone; the speaker changed; the line alone | 13; 2; 4; 36 | 12; 2; 0; 38 |
+  | cards whose speaker moved | 19 | 15 |
+  | quotes at the tip (d9fcec972: 4,790 and 4,581) | 4,801 | 4,591 |
+  | `no-line` | 0 | **1** |
+  | `no-speaker` cards (742 and 736) | 729 | 724 |
+  | liar pages | 314 | 243 |
+  | tabs repeating a temper (414 and 399) | 421 | 398 |
+  By pool: `inn-ordinary` 33 | 34 (the 13 | 13 silent cards less V's one, and about twenty a corpus where `.9` outranks the
+  line printed before); `seat-secure` 9 | 7 and `lesser-contender` 2 | 1 (section 24's); `crisis.rising` 5 | 9 (an older
+  line gives way to `.6`); and the knock-on of a keeper now speaking for their own house (a tension, a rite, a temple
+  passing to another mouth or to none: 6 | 1).
+- **FINDING, A STOPPER, IN THE DELTA (sent with my `date -u` reading 04:52:21 UTC): `no-line` IS 1 ON V.** V dp-village-80
+  (Chandragarh), Institutions tab, by `tools/town.mjs` at both tips and RENDERED at fb28eb1f8 (`out/pages-veil-V.jsonl`:
+  six `card-voice` elements = six planned). At d9fcec972: the Mine and the Stable master print ("Most of the news that
+  comes in turns out wrong." — Kumar Basu); the Pack animal trader and the Carriers' hiring hall are `no-speaker`. At
+  fb28eb1f8: the Pack animal trader prints `.9` (“Strangers get the same welcome as anyone else here.” — Mandakini
+  Acharya, the horse-coper); the Carriers' hiring hall's welcoming keeper can say `.9` alone, it is taken, so the card is
+  drawn, its keeper spent, and it prints nothing (`no-line`); it has counted on the tab, so the Stable master's card is
+  `capped` and its quote is gone. The tab's three places go to three cards and two print. This is section 5's limit
+  (`couldSay` asks the door without `taken`; `speak()` counts the tab before the line is drawn), met on a born town of the
+  corpus by V-9 (4)'s own line, on the one page that holds two of the builder's 26 gap cards. The pinned precondition says
+  the opposite: `voicesNoLineLimit.test.js` raises `FEWEST['institution.inn-ordinary']` 8 to 9, and `fewestOf` reads mouth
+  and temper, never card words (section 12): a welcoming keeper of a house without beds can say exactly one line.
+  THE MARGIN AT fb28eb1f8 (`tools/margin.mjs`): honest quotes whose signer could say exactly ONE line: 14 | 19 (most of
+  them these keepers); two lines with one of them already taken by an earlier card: 0 | 3.
+- V-9 (3): MY OWN 150 insurgency + slave revolt towns: `no-line` 29 to 0; both rising cards quoted on 33 to 62 (what
+  section 15's pre-test gave). The other two pairs as before (succession void + politically fractured 0, both quoted 42;
+  wartime + occupied 0, both quoted 49).
+- V-9 (4): the 13 | 13 inn-family gap cards, each asked by name (`tools/gapcards.mjs`, the builder's own table): 13 | 12 now
+  print `.9` W, V's thirteenth is the `no-line` above. `crisis.seat`'s 3 | 1 stand `no-speaker`, as ruled. The no-one-body cards and `seat-secure.9`'s prints are as at 67aa65f8d.
+- THE TWO LINES, READ ON THEIR CARDS (a reading): `.9`'s four versions name no bed, table or drink and read true of a stable,
+  a toll bridge, a bathhouse, a carriers' hall and a pack animal trader alike. `.6` W "People still help whoever's hurt,
+  whichever side they're on." presumes people hurt, and NEITHER rising's card says anyone is: the insurgency's says a power
+  "has stopped obeying the government. Its people stall, its taxes go unpaid, and it waits."; the slave revolt's says
+  "work stoppages and passive resistance [have] moved into open defiance. Those set to work have downed tools" (both read
+  off my rendered Rothafen). C dp-thorp-38 and V dp-village-45 print it on an insurgency. A reader may stumble on it there;
+  it is the chair's own line and I leave it as a reading. `.6` T "Nobody's buying much until it's settled." takes the place
+  of form (C)'s back-door line on C dp-hamlet-54, dp-village-55 and V dp-hamlet-137, dp-town-129, and reads better in the
+  mouth of one of the seat.
+- THE SHARES, RENDERED AT fb28eb1f8 WITH A MARKED VEIL BESIDE THE UNMARKED (14 towns: the ten where a table version prints, two
+  of the test's inn towns, V dp-village-80, V dp-town-17; `tools/pages.tpl.jsx` now walks six views): the owner's
+  `card-voice` elements = the plan on all 14; the player share, the DM share, each of them again with the default veil
+  applied (its record differs from the unmarked one on all 14), and the in-app player view: 0 voice elements.
