@@ -103,6 +103,7 @@ import { categoryArchetypeOf, factionArchetype } from './factionArchetypes.js';
 import { faceRowsOfName } from './people/stressPowerFaces.js';
 import { officeKeysOfForm } from './facts/officeForms.js';
 import { formVerdicts } from './seat/formVerdicts.js';
+import { SOVEREIGN_WORDS } from './facts/sovereign.js';
 import { rekeyUserEdit, walkUserEdits } from './userEdits.js';
 import { BACKS_PATH, CAST_EDIT_PATH, rekeyBacksLine, rekeyCastLine } from './userEditLines.js';
 
@@ -894,6 +895,7 @@ function kindOfRecordBefore(record, label, oldName, governing) {
     office: officeKeysOfForm(oldName), // K3-3: the office keys the old name held (officesOf reads them first)
     // R2 (20:17 and 20:35 UTC): the seat's form, as verdicts, by the one writer (the old form and its government label)
     form: formVerdicts(oldName, typeof label === 'string' && label.trim() !== '' ? label : oldName),
+    sovereign: SOVEREIGN_WORDS.test(oldName), // R2 (20:17 UTC): the sovereign's words in the old name, per power
   });
 }
 

@@ -88,7 +88,7 @@ export const CRIMINAL_POWER_NAMED = /\b(?:thie(?:f|ves)|assassin|beggar|smuggler
 
 /** The keys of a stored kind that TRAVEL (each a verdict a reader's born page already derives and prints); every other key
  * begins `dm` and is owner-only. A guard pins it (tests/domain/powerKindKeepsOnRename.test.js (i)). */
-export const TRAVELLING_KIND_KEYS = Object.freeze(['ruler', 'body', 'families', 'archetype', 'office', 'occupier', 'craftPower', 'commerceGuild', 'estate', 'form']);
+export const TRAVELLING_KIND_KEYS = Object.freeze(['ruler', 'body', 'families', 'archetype', 'office', 'occupier', 'craftPower', 'commerceGuild', 'estate', 'form', 'sovereign']);
 
 /**
  * THE OWNER-ONLY VERDICTS (the chair's rulings K3-2 (5) and (6), (a) at 03:00 and the shape at 03:26 UTC on 2026-11-29):
@@ -118,7 +118,7 @@ export function familiesNamedBy(name) {
 }
 
 /**
- * @typedef {{ ruler?: string|null, body?: boolean|null, families: boolean, dmFace?: number[], archetype?: string, dmArchetype?: string, office?: string[], occupier?: boolean, craftPower?: boolean, commerceGuild?: boolean, estate?: boolean, dmCreditor?: boolean, dmGuild?: boolean, dmThievesGuild?: boolean, form?: SeatForm }} PowerKind
+ * @typedef {{ ruler?: string|null, body?: boolean|null, families: boolean, dmFace?: number[], archetype?: string, dmArchetype?: string, office?: string[], occupier?: boolean, craftPower?: boolean, commerceGuild?: boolean, estate?: boolean, dmCreditor?: boolean, dmGuild?: boolean, dmThievesGuild?: boolean, form?: SeatForm, sovereign?: boolean }} PowerKind
  */
 
 /**
@@ -178,7 +178,7 @@ export function dmFaceOf(power) {
  * K3-2 (7) (the chair's ruling of 06:21 UTC): `ruler`, `body` and `office` are stored ONLY on the GOVERNING power (`at.governing`):
  * their readers (`rulerKindOf`, `rulingBodyOf`, `officesOf`) read the governing row's kind alone, so on any other power they
  * would be a value no reader reads, served as a label no page states.
- * @param {{ governing: boolean, label: unknown, body: boolean|null|undefined, face: readonly number[], archetype?: string|null, office?: readonly string[], form?: SeatForm }} at
+ * @param {{ governing: boolean, label: unknown, body: boolean|null|undefined, face: readonly number[], archetype?: string|null, office?: readonly string[], form?: SeatForm, sovereign?: boolean }} at
  * @returns {PowerKind}
  */
 export function kindFromName(name, at) {
@@ -203,5 +203,7 @@ export function kindFromName(name, at) {
   // R1: the guild and the estate, each never a criminal power
   kind.commerceGuild = COMMERCE_GUILD_NAMED.test(named) && !CRIMINAL_POWER_NAMED.test(named);
   kind.estate = ESTATE_NAMED.test(named) && !CRIMINAL_POWER_NAMED.test(named);
+  // R2 (the chair's ruling (2) of 20:17 UTC on 2026-11-29): the sovereign's words in the old name (facts/sovereign.js's own), per power
+  if (typeof at.sovereign === 'boolean') kind.sovereign = at.sovereign;
   return kind;
 }
