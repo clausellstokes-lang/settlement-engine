@@ -621,3 +621,7 @@ moved: one page, two words: the chip reads the same band.
 The builder: every V-9 ruling built, tip 528efe8cd. READER VOICES 2 (67990ac92: 17 findings, 54 mutants) stopped at the account's Fable limit before its FINAL.
 A FRESH reader was started on Opus 5.5 max: READER VOICES 3 (session_01ACmDYaZN1imAABbkkQ5FU7, `lane/reader-voices-3-2026-11-29`). It starts from the old notes, re-cuts the
 mutants against the tip, and marks each of the 17 findings cured or open. Then: the join with the line (`pickKeyOf`), shards, landing.
+**21:41 UTC on 2026-11-29: READER VOICES 3's STOPPER (CONFIRMED by render on 528efe8cd): A VACANT SEAT.** The page says the seat "Stands empty"; DS-POW-4 is silent by its own law; but
+(13)-c's chip reads `coupRiskLabel`, which ignores the vacancy ("Coup risk: Holding", was "Contested"), and (13)-a's card draws `seat-secure` (V dp-town-70, -118, -133, -144;
+vacant seats C 28, V 21). RULED: on a vacant seat the chip gives no band (silent, or an existing empty-seat word); the card never draws a held-seat pool (an existing
+empty or contested succession pool, or silent; no new line); proof on all 49 vacant towns; all else unmoved. Sent to VOICES-ENGINE.

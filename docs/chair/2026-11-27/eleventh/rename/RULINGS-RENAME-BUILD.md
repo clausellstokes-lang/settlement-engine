@@ -922,3 +922,5 @@ permission refusal stands and is reported word for word. B (fc50d6e10, K11 rever
 A to B to A as "A is now known as A." beside "B is now known as A.": a nonsense line on a shared chronicle. RULED: rung 46 to 47 carries BOTH identities ('type on eventLog',
 'nameSetByOwner on settlement'); A returns to the type-based exemption, so every rename record keeps the names it was written with; unless an already-declared identity
 (`event` / `deltas` on eventLog) names the record's kind without reading wording. Test: A to B to A gives "A is now known as B." and "B is now known as A."
+**21:41 UTC on 2026-11-29: A RE-RULED, AGAIN.** The search found no declared identity that fits. The "rewrite first" design gives A to B to A as "A is now known as A.", so it is withdrawn:
+rung 46 to 47 carries both 'type on eventLog' and 'nameSetByOwner on settlement', and every rename record keeps the names it was written with.
