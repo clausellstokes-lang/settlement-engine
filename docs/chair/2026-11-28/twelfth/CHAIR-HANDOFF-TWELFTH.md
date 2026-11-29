@@ -603,3 +603,10 @@ chair's ruling (i) reversed) and (13); the calm pool and C8; TABLE's four reds; 
 lines for new births; the original at the head); the ids' design and its ruling reader; 124b's final shape (`dmFace` alone).
 **WITH THE OWNER:** the commit inside LEDGER-LEAK; later, as drafts: the typed-seed sentences, towns already public from a
 guessable seed, old towns' maps (the owner's and the reader's differ today; making them one changes one side once).
+- 05:49 UTC on 2026-11-29: **POINT 125: R1's WORDS RULED** (8 of the 12 Daily Life lines imported, 4 dropped; `twelfth/range/RULINGS-RANGE.md` R-3: FOR
+  THE OWNER's VETO LIST). VOICES: V-9 (10) built at 9a8e6e450 (both rows of a split seat are of the seat; about 200 quotes a
+  corpus move, all on split-seat towns); V-9 (12) judged by the reader: holds (outside the chain 0 | 0 on 37,496 plants); its
+  test (i) of V-6-b is no longer true and is re-stated on all 1,800. THE LEAK's READER, BY ITS OWN RUN: on a guessable-seed town
+  the cure's originals are back by regeneration, 6,859 of 6,859: THE SENTENCE FOR THE OWNER BESIDE "THE CURE STANDS". PUSHED AND
+  CONFIRMED SINCE W11: FINAL 6149699a7 (`survey/final/PAUSE-STATE.md`); the leak's reader fd35dd938 (notes; its tools refused by
+  its check, kept in scratch); READER RANGE-WORDS bd86be8ac.

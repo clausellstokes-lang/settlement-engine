@@ -30,3 +30,19 @@ line has an id; 37 of 50 house pairs shared across sizes; Midwife says "village"
 6. THE ORDER: R1 Daily Life (12); R3a and R4a; R5 houses in batches of 40 after its measure; R2 the dossier's 36 and R6 the safety
    lines after the survey's join lands (count pins re-taken by their doors). Meanwhile the two mechanisms are built with NO new
    line and proved to move nothing (1,800 of 1,800 records; 0 lines on C's and V's pages).
+
+## R-3. THE WORDS OF R1, DAILY LIFE, RULED (05:49 UTC on 2026-11-29; the words reader's verdicts at bd86be8ac, `docs/chair/2026-11-29/reader-range-words/VERDICTS.tsv`: KEEP 5, FIX 3, DROP 4; each fault found on a page that prints it)
+**IMPORTED, EIGHT LINES (the owner's to veto):**
+- `OUTSIDER_IMPRESSIONS.power`: "Those who fall out with {power} soon find doors closing to them." · (fixed) "People here keep a
+  close eye on what {power} {power|does|do} next."
+- `RECENT_CHANGES.beat`: "People here still disagree about what {event} meant for them." · (fixed) "Children here grow up hearing
+  about {event}."
+- `COMMONER_RESENTMENTS.legitimacy`: "When the harvest or the weather goes wrong, {gov} gets the blame for that too." · "Some here
+  have started taking their troubles to someone other than {gov}." · "Jokes about {gov} go down well among neighbours here." ·
+  (fixed) "People here grudge {gov} whatever is asked of them."
+**DROPPED, FOUR, no replacement written:** "When {power} wants something done, people here hurry to do it." (C dp-hamlet-47 prints it
+beside "Few in Prabhaghat still accept its right to rule."; untrue on 309 reaching pages) · "A favour from {power} counts for more
+here than coin." (an existing line's thought again) · "Some here would rather {event} were not brought up." (the Unspoken topics
+slot's work from no record) · "Some families here are still paying for {event}." (untrue of an event that was no loss, 42 pages).
+The draft "People pay what {gov} asks, and count every coin of it." was false where the Overview says households stop paying
+their dues (C dp-hamlet-6; 15 pages). NO LINT FAULTED ANY OF THE 12: EVERY FAULT WAS FOUND BY READING THE PAGE.
