@@ -28,6 +28,8 @@ import { STAKE_REASONS } from '../../../src/domain/crisis/crisisCast.js';
 import { crisisCardId } from '../../../src/domain/voices/cardIds.js';
 import { leaderlessLineOf } from '../../../src/domain/people/stressPowerFaces.js';
 import { rankRendezvous } from '../../../src/kernel/proseHash.js';
+import { FAMILY_GROUPS } from '../../../src/domain/voices/houseFamily.js';
+import { isLiveInstitution } from '../../../src/domain/institutions/institutionRoster.js';
 
 /** C's plan rows (`rmeasure/tools/plan-C.json`: the config is the tier alone). */
 const TOWNS = Object.freeze([
@@ -605,6 +607,65 @@ describe('V-9 (10): where the ruling power holds the seat of another named power
       if ((/** @type {any} */ (lineById.get(q.lineId))?.speaker || []).includes('depends')) expect(ctx.seatMembers.has(q.speaker.id), `${c.label} "${q.text}" — ${q.speaker.name}`).toBe(false);
     }
     expect(seen, 'a seat card speaks').toBeGreaterThan(0);
+  });
+});
+
+describe('V-9 (11): the reader\'s four surviving mutants, each held by its own case', () => {
+  // V's birth config (rmeasure's plan-V: every V row the same but its size)
+  const V_BIRTH = Object.freeze({ population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null,
+    settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50,
+    priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [],
+    nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [],
+    customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true });
+  const liarQuote = (/** @type {any} */ plan) => [...plan.quotes.values()].find((q) => q.liar) || null;
+  // (a) `liarOf`'s clause `instByName.has(cardHouseOf(n))` (V-7 (10)): a liar whose house is ruined is passed over, and the
+  // lie goes to a holder whose house stands (the mutant keeps the ruined holder's rank and prints no liar at all)
+  for (const [seed, settType, extra] of /** @type {const} */ ([['dp-town-21', 'town', {}], ['dp-town-7', 'town', V_BIRTH]])) {
+    it(`(a) ${seed}: the liar's house ruined, the lie goes to another holder, whose house stands`, () => {
+      const s = generateBorn(seed, settType, extra);
+      const before = liarQuote(voicePlanOf(s, { audience: OWNER_AUDIENCE }));
+      expect(before, `${seed} holds a liar`).toBeTruthy();
+      const house = cardHouseOf(s.npcs.find((/** @type {any} */ n) => n.id === before.speaker.id));
+      const ruined = structuredClone(s);
+      for (const i of ruined.institutions) if (i.name === house) i.status = 'ruined';
+      const after = liarQuote(voicePlanOf(ruined, { audience: OWNER_AUDIENCE }));
+      expect(after, `${seed}: with ${house} ruined, the town still holds a liar`).toBeTruthy();
+      expect(after.speaker.id, `${seed}: another holder`).not.toBe(before.speaker.id);
+      const theirs = cardHouseOf(ruined.npcs.find((/** @type {any} */ n) => n.id === after.speaker.id));
+      expect(isLiveInstitution(ruined.institutions.find((/** @type {any} */ i) => i.name === theirs)), `${seed}: ${theirs} stands`).toBe(true);
+    });
+  }
+  // (b) V-6's filter asks `couldSay` with the PERSON'S OWN tier: the seat house's face (the card's first tier, of another
+  // house) says the house's keeper lines (the mutant's `false` takes them away: the quote is lost)
+  it('(b) C dp-thorp-17: the household elder\'s card is said by its face, the seat\'s holder of another house', () => {
+    const s = generateBorn('dp-thorp-17', 'thorp');
+    const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+    const q = plan.quotes.get('institution:household_elder');
+    expect(q?.text).toBe('Old people waiting get seen first, by custom.');
+    const card = /** @type {any} */ (plan.cards.find((c) => c.kind === 'institution' && c.id === 'household_elder'));
+    expect(card.tiers[0].map((/** @type {any} */ n) => n.id), 'signed by the card\'s face').toContain(q?.speaker.id);
+    expect(cardHouseOf(s.npcs.find((/** @type {any} */ n) => n.id === q?.speaker.id)), 'the face is of another house').not.toBe(card.house);
+  });
+  // (c) V-1 (a): the members of a power the crisis says GAINS never voice a doubted or captured seat (the mutant empties the
+  // exclusion: the Elder Council's card gains "Those the rulers wronged are still helped by their neighbours." from one)
+  it('(c) C dp-thorp-95: the doubted seat\'s card excludes every member of a power the crisis says gains', () => {
+    const s = generateBorn('dp-thorp-95', 'thorp');
+    const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+    const gainers = new Set(composeCrisisPage(s).flatMap((c) => c.stakes.filter((k) => k.stake === 'gains').map((k) => String(k.factionId))));
+    expect(gainers.size, 'the crisis names a power that gains').toBeGreaterThan(0);
+    const seat = /** @type {any} */ (plan.cards.find((c) => c.kind === 'power' && c.state === 'seat-doubted'));
+    expect(seat, 'the seat is doubted').toBeTruthy();
+    expect(seat.exclude.size, 'the gainers\' members are excluded').toBeGreaterThan(0);
+    const q = plan.quotes.get(`power:${seat.id}`);
+    if (q) expect(seat.exclude.has(q.speaker.id), `"${q.text}" — ${q.speaker.name}`).toBe(false);
+    expect(q?.text).not.toBe('Those the rulers wronged are still helped by their neighbours.');
+  });
+  // (d) the liar's ways by the house's family, as data (a widening reds), and a beast trainers' front: the other-front line
+  it('(d) FAMILY_GROUPS as data, and C dp-city-30\'s beast trainers tell an other-front lie, never a yard\'s', () => {
+    expect(FAMILY_GROUPS).toEqual({ office: ['hall', 'watch'], faith: ['temple', 'care', 'learning'], trade: ['market', 'inn', 'workshop', 'grain', 'pit', 'water'] });
+    const q = liarQuote(voicePlanOf(generateBorn('dp-city-30', 'city'), { audience: OWNER_AUDIENCE }));
+    expect(`${q?.kind}:${q?.id}`).toBe('institution:beast_trainers');
+    expect(q?.lineId).toMatch(/^LIE\.front\.other\./);
   });
 });
 
