@@ -1382,3 +1382,29 @@ READ (no run):
   and Defense "Jingang is still a safe place by any fair count, but there has been more theft and trouble of late than people
   here are used to." (the new #8) and History "Crime is rising faster than those in charge can answer it". The new line makes
   the old clash plainer on that page; it does not make it.
+
+### THE OWNER's WORD ON FINDING 9; THE CALM POOL ON SHARED PAGES (written 03:39 UTC by `date -u`)
+
+- THE CHAIR, queued 03:23 (read 03:35): on my finding 9 (BAR6's foothold clause: a reader's page "organized crime has found no
+  foothold", the owner's "a limited foothold", V dp-town-100) THE OWNER HAS SPOKEN: a shared page speaks as the surveyor, who
+  knows only what is not hidden; a claim of absence answered from the reader's record is right, and the two pages may differ BY
+  DESIGN. Not a fault; the chair's rule against asserting an absence is withdrawn. What remains a finding in this read: A
+  SHARED PAGE THAT CONTRADICTS ITSELF.
+- BY THAT MEASURE, COUNTED ON RENDERED SHARED PAGES (`scripts/an-calm-share.mjs` over my full renders of 3e182ebc9; the calm
+  pool is untouched since): the reader's page prints the wave's own sentence ("Crime is rising faster than those in charge can
+  answer it", History) on C 119 | V 122 pages, and on C 17 | V 22 of them Daily Life prints a calm recent-change line ("Nothing
+  much has changed here lately; the days go on as they always have." / "The place has gone about its business without upset for
+  some while now." / "There is no news to speak of; things go on much as before." ...). The owner's page the same 17 | 22; the PDF
+  prints both in 17 | 22. The reader's towns, C: dp-thorp-62 dp-hamlet-75 dp-town-20 dp-city-0 dp-city-18 dp-city-48 dp-city-97
+  dp-city-123 dp-city-128 dp-metropolis-22 dp-metropolis-52 dp-metropolis-84 dp-metropolis-101 dp-metropolis-102
+  dp-metropolis-110 dp-metropolis-117 dp-metropolis-135; V: dp-thorp-24 dp-thorp-103 dp-hamlet-12 dp-town-101 dp-city-0
+  dp-city-24 dp-city-94 dp-city-109 dp-city-127 dp-city-133 dp-city-143 dp-metropolis-2 dp-metropolis-4 dp-metropolis-28
+  dp-metropolis-34 dp-metropolis-35 dp-metropolis-52 dp-metropolis-94 dp-metropolis-101 dp-metropolis-102 dp-metropolis-107
+  dp-metropolis-143.
+- THE CENSUS IS BLIND TO IT: the page-clash census on the join counted 0 on every row but the guild's one. Six of the seven calm
+  lines declare nothing (C2 needs `crisis: calm`, which reads the stress entries, not the tensions; C3 alone excludes a crime
+  wave), so no row of the table of exclusions can stand on them.
+- A SAVE STAMPED BEFORE THE CURE IS THE OTHER CASE OF THE SAME KIND: V dp-city-8's reader page then prints "...there is little
+  crime; the garrison and city watch sees to that." and the old stamp's "...little to write down." beside its own History's
+  "Crime is rising faster than those in charge can answer it" (the five V wave towns among the Very Safe). It is what
+  production prints today (master re-answers neither field), and it lasts until the owner saves again.
