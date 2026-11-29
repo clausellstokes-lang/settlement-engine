@@ -824,3 +824,16 @@ V's 6 pages' old-name lines 77 to 0; births identical; the gate 0. The red test 
 ## K11 BUILT — 19:04 UTC on 2026-11-29 (twelfth chair)
 
 TIP? 124c 61336001e. a2234966c (red, 2/2) then 82b21595f (cure): `storedConfigFor` prefers the record's `_config`, then the column; the record's `name` is still carried. Named limit: a gallery-map-imported town that already ticked keeps its resolved `_config`. Not landed: waits for READER 124c (session_01ACmDYYNB1PKtZFvg1kLYr7, Opus 5.5 max). K12 stays with the owner.
+
+### 124b REOPENED: THREE KIND-FROM-NAME READERS K3 NEVER ROUTED; THE 06:17 RULING AMENDED (19:31 UTC on 2026-11-29)
+READER 124b's STOPPER (CONFIRMED, 182 of 300 C small towns so far, EVERY power renamed by `renameFaction`, born vs renamed):
+`governanceAccount.js:437` `lineOf` and `:491` (`=== 'Occupation Authority'`): a renamed non-governing occupier's line turns
+from "at odds with" to "takes its orders no longer" (C dp-thorp-1, -81, -87, dp-hamlet-12); `facts/guild.js` `namesGuild`: a renamed
+Merchant Guilds takes the town's guild presence with it (C dp-hamlet-54); `settlementQuickGuide.js:469` `powersNamed` (guild,
+estate, criminal), the same class. The walker missed them (an equality, a called helper). The builder's proofs renamed only the governing power.
+RULED: (R1) all three read the stored kind, red first. (R2) a sweep of every name-deciding reader of a power, each routed or given
+a one-line reason, with the walker widened and shown red on the three. (R3) THE 06:17 RULING IS AMENDED: `kind.dmOccupier` is
+WITHDRAWN. The drop measure could not see a reader that tests the name and never reads the key, and the born shared page states the
+occupier's nature by its name, so the key travels with the power's row; `dmCreditor` stands unless the sweep finds a name-reader.
+(R4) the proof: every power renamed vs the born town, owner and shared, C and V, 0 lines moved except the name. Sent to RENAME-BUILD 2
+(session_01ACmDYXyMZBYJ897XHWP6mF). The 124b sizes are not signed until the new TIP.
