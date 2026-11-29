@@ -383,3 +383,6 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   **K2-12 RULED (124c):** the rename reaches the campaign's stores by the same `rewrite`; name fields by equality, a join on a name
   measured first (`rename/RULINGS-RENAME-BUILD.md`). ON ORIGIN, NO MESSAGE YET: FINAL b3e4136d4 (Y2-c stamp class), the survey's
   reader d3361355e (the delta on C: records 0), voices 7347b62e2 (MEASURE-V8 and V6A-FOR-A-WRITER), 124b 80e057cad (K3 page proof).
+- 02:16 UTC on 2026-11-29: **124b: K3-2 (5), (6), (7) RULED** (`rename/RULINGS-RENAME-BUILD.md`): owner-only verdicts under `dmKind` (SQL twin to be
+  confirmed in pglite first); crimeSignal routed by `thievesGuild`; **`face` stores a position in a name-keyed table, so a renamed
+  power's born name is readable from a served record: measure, then store the answer or move under `dmKind`.**

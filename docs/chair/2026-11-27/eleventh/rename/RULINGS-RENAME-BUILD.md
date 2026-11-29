@@ -590,3 +590,20 @@ a town in several campaigns or a campaign not loaded: measured and reported befo
 closed at "0 on this road": reproduce by the store's apply, the reader's road. ORDER: K2-10, K2-11, then K2-12.
 K6 BUILT: (a) abc29f00b (the draft adopted holding its id; the id rule moved to `domain/settlementId.js`), (b) 75698e783 (the
 rename stores the derived id).
+
+### K3-2 (5), (6), (7) RULED ON 124b's REPORT (02:16 UTC on 2026-11-29; its execution: 60 towns, every tab walked, calls logged by phase)
+**THE MEASURE:** K3-3 (d) at 80e057cad: C 0 pages beyond the name (it was 33); V 7 (A30 ×5, A15 ×2: K8's picks, the ids' cure, not
+124b's). WHO READS EACH VERDICT: `craft`, `occupier`, `creditor` are read on the SHARED page (they travel; being built);
+`guild` (`isGuildRow`) 0 calls on any page (owner-only: must not travel); crisisCast's `isOccupier` and crimeSignal 0 calls on a
+page. `toPublicSafe`'s deep deny-list is pinned to the SQL sanitizer (`snapshotDenylistDrift`, `gallerySanitize.pglite`): a new
+token is a migration. crimeSignal is NOT exempt: after a criminal power's rename, rerolled NPC secrets naming a criminal guild go
+58 to 44 on C and 11 to 0 on V.
+**(5)** `guild` is stored as `dmKind: { guild }` on the power (the existing `\bdm` token strips it; no migration). CONDITION: the
+SQL twin CONFIRMED in pglite and pinned, red first, before anything is built on it; if the SQL does not strip it, stop.
+**(6)** crimeSignal is routed by a narrow verdict `thievesGuild` under `dmKind`; proof in distribution against never-renamed
+rerolls on the same seeds.
+**(7)** `face` AND `archetype` ARE NOT LEFT AS LISTED: `face` holds a position in a table keyed by power names ([8] = "Quarantine
+Council"), so THE BORN NAME IS READABLE FROM A SERVED RECORD after a DM renames a power to disguise it; `archetype` can say
+"criminal". RULE: a served record holds no value from which the born name, or a born nature the page does not print, can be read
+back. Measure first (who reads each on the shared page; one-to-one or a class), then: no shared reader, under `dmKind`; a shared
+reader, the power stores the ANSWER the page prints, never the row's position. Inside 124b, because 124b first stores them at birth.
