@@ -713,3 +713,23 @@ describe('(u) war will keeps through the DM\'s rename', () => {
     expect(will(served(after)), 'the served').toBe(will(served(rec)));
   }, HEAVY);
 });
+
+// (v) the chair's rulings (3) of 20:35 and (1) of 20:41 UTC on 2026-11-29 (kind.form.faith): the religion modules read the
+// government LABEL by their own regex tables (religionState.js :: mandateGovWeight and mandateAlignmentFit; religionLegitimacy.js
+// :: governmentLawAffinity and governmentLawFit; religiousContest.js's sites), so a renamed Feudal Stewardship lost its royal
+// mandate: the divine mandate's status, a simulation term, went away. The stored `kind.form.faith` answers first.
+import { divineMandateStatus } from '../../src/domain/worldPulse/religionState.js';
+
+describe('(v) the government\'s faith keeps through the DM\'s rename', () => {
+  test('C dp-thorp-21\'s Feudal Stewardship (a royal mandate), every power renamed: the divine mandate\'s status is the born one', async () => {
+    const rec = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-21', customContent: {} });
+    // the world pulse projects `config.faithProfile` at a tick (religionState.js :: projectReligionStateOntoSettlement); a birth
+    // holds none, so the test hands the two fields the status reads, the same on the born and the renamed town
+    /** @param {any} s */
+    const ticked = (s) => ({ ...s, config: { ...s.config, faithProfile: { patronSecurity: 0.9, contested: false } } });
+    expect(divineMandateStatus(ticked(rec)), 'the born seat holds a divine mandate (not vacuous)').not.toBeNull();
+    const after = await renameEvery(rec);
+    expect(divineMandateStatus(ticked(after)), 'the owner\'s').toEqual(divineMandateStatus(ticked(rec)));
+    expect(divineMandateStatus(ticked(served(after))), 'the served').toEqual(divineMandateStatus(ticked(served(rec))));
+  }, HEAVY);
+});
