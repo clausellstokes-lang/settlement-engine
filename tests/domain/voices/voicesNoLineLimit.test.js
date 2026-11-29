@@ -21,7 +21,8 @@ import { VOICES_TUNING } from '../../../src/domain/voices/voicesTuning.js';
 import { TEMPERS } from '../../../src/domain/voices/voicePlan.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
-/** Each pool's fewest lines for one mouth and temper, frozen at 90c8662d7 (a pool that shrinks below its row reds). */
+/** Each pool's fewest lines for one mouth and temper, frozen at 90c8662d7 (a pool that shrinks below its row reds); crisis.rising
+ *  re-printed 1 -> 2 by V-9 (3) (the chair's crisis.rising.6, a second `anyone` line). */
 const FEWEST = Object.freeze({
   'crisis.debt': 5,
   'crisis.faith': 5,
@@ -29,7 +30,7 @@ const FEWEST = Object.freeze({
   'crisis.infiltrated': 5,
   'crisis.newcomers': 5,
   'crisis.raids': 5,
-  'crisis.rising': 1,
+  'crisis.rising': 2,
   'crisis.seat': 5,
   'crisis.sickness': 5,
   'crisis.siege': 5,
@@ -104,10 +105,10 @@ describe('the limit\'s precondition, from the data', () => {
     expectNoSeedFailures(failures, 'no pool shrinks below its row');
   });
 
-  it('the numbers the leaf\'s head states: the fewest is 1 (four pools), the most cards 6 (a house pool) and 3; 14 of 54 pools below', () => {
+  it('the numbers the leaf\'s head states: the fewest is 1 (three pools), the most cards 6 (a house pool) and 3; 14 of 54 pools below', () => {
     const rows = Object.keys(FEWEST).map((p) => ({ p, fewest: /** @type {any} */ (FEWEST)[p], most: mostCardsOf(p) }));
     expect(Math.min(...rows.map((r) => r.fewest))).toBe(1);
-    expect(rows.filter((r) => r.fewest === 1).map((r) => r.p).sort()).toEqual(['crisis.rising', 'institution.grain-ordinary', 'institution.temple-ordinary', 'power.seat-secure']);
+    expect(rows.filter((r) => r.fewest === 1).map((r) => r.p).sort()).toEqual(['institution.grain-ordinary', 'institution.temple-ordinary', 'power.seat-secure']);
     expect([mostCardsOf('institution.grain-ordinary'), mostCardsOf('power.seat-secure')]).toEqual([6, 3]);
     expect(rows.filter((r) => r.fewest < r.most).length).toBe(14);
     expect(rows.length).toBe(54);

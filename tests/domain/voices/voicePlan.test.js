@@ -42,12 +42,13 @@ beforeAll(async () => {
   for (const [seed, settType] of TOWNS) born.set(seed, pipe.generateSettlementPipeline(dens.birthConfig({ settType }), null, { seed, customContent: {} }));
 }, 120_000);
 
-/** A town of C born in the test (beyond the seven). @param {string} seed @param {string} settType */
-let generateBorn = (seed, settType) => { throw new Error(`${seed} ${settType}: not ready`); };
+/** A town of C born in the test (beyond the seven); `extra`: more of the birth's config (V-9 (3): the chosen stresses).
+ *  @param {string} seed @param {string} settType @param {Record<string, unknown>} [extra] */
+let generateBorn = (seed, settType, extra = {}) => { throw new Error(`${seed} ${settType} ${Object.keys(extra)}: not ready`); };
 beforeAll(async () => {
   const pipe = await import('../../../src/generators/generateSettlementPipeline.js');
   const dens = await import('../../../src/domain/density/densityCreateBoundary.js');
-  generateBorn = (seed, settType) => pipe.generateSettlementPipeline(dens.birthConfig({ settType }), null, { seed, customContent: {} });
+  generateBorn = (seed, settType, extra = {}) => pipe.generateSettlementPipeline(dens.birthConfig({ settType, ...extra }), null, { seed, customContent: {} });
 });
 
 const plans = () => [...born].map(([seed, s]) => ({ seed, s, plan: voicePlanOf(s, { audience: OWNER_AUDIENCE }) }));
@@ -508,6 +509,22 @@ describe('V-9 (2): a seat is said to decide round a table only where its Governm
     expect(q ? Object.values(AT_TABLE).includes(q.text) : false, `the reeve's seat: "${q?.text}"`).toBe(false);
     for (const c of plan.cards) if (c !== seat) expect(c.governments, `${c.kind}:${c.id}: only the seat card holds them`).toEqual([]);
   });
+});
+
+describe('V-9 (3): two risings on one page both speak (the chair\'s crisis.rising.6, a second line the seat\'s own can say)', () => {
+  // born with BOTH risings chosen (the reader's two-crisis towns): at 67aa65f8d the later rising's card stood `no-line` here,
+  // its speaker of the seat able to say only crisis.rising.2, which the other rising's card had taken
+  const TWO = Object.freeze({ selectedStresses: ['insurgency', 'slave_revolt'], selectedStressesRandom: false });
+  for (const [seed, settType] of [['dp-two-thorp-4', 'thorp'], ['dp-two-hamlet-4', 'hamlet']]) {
+    it(`${seed}: both rising cards speak, neither stands \`no-line\``, () => {
+      const plan = voicePlanOf(generateBorn(seed, settType, TWO), { audience: OWNER_AUDIENCE });
+      const rising = plan.cards.filter((c) => c.pools.includes('crisis.rising'));
+      expect(rising.map((c) => c.id).sort(), `${seed}: both risings hold a card`).toEqual(['crisis.insurgency', 'crisis.slave_revolt']);
+      for (const c of rising) expect(plan.outcome.get(`crisis:${c.id}`), `${seed} ${c.id}`).not.toBe('no-line');
+      const lines = rising.map((c) => plan.quotes.get(`crisis:${c.id}`)?.lineId).filter(Boolean);
+      expect(new Set(lines).size, `${seed}: no line said twice`).toBe(lines.length);
+    });
+  }
 });
 
 describe('THE LIAR (ruling 11)', () => {

@@ -28,9 +28,10 @@
  *   THE ONE LIMIT (the chair's ruling of 03:04 UTC 2026-11-29, no change to the planner): the draw asks the door WITHOUT the
  *   lines taken (asking with them would move a speaker by other cards' lines, which V-6-b keeps out), so such a card is
  *   drawn, its speaker spent, and it prints nothing. Its precondition in numbers, from the data: the fewest lines one mouth
- *   and temper can say in a pool is 1 (crisis.rising, institution.grain-ordinary, institution.temple-ordinary,
- *   power.seat-secure) against the most cards of a pool one page can draw, 6 for a house pool (3 a tab, on the
- *   Institutions and NPCs tabs) and 3 for any other: 14 of 54 pools sit below it. C and V meet it 0 times on 1,800 towns.
+ *   and temper can say in a pool is 1 (institution.grain-ordinary, institution.temple-ordinary, power.seat-secure;
+ *   crisis.rising 2 since V-9 (3)) against the most cards of a pool one page can draw, 6 for a house pool (3 a tab, on the
+ *   Institutions and NPCs tabs) and 3 for any other: 14 of 54 pools sit below it. C and V meet it 0 times on 1,800 towns;
+ *   a town born with BOTH risings chosen met it in crisis.rising (the reader's 150: 29; this seat's 150: 46) until V-9 (3).
  *   @guarded-by tests/domain/voices/voicesNoLineLimit.test.js (a pool that shrinks below its frozen row reds)
  *
  * THE CRISIS CARD FIRST (ruling 8), then tab order: Institutions, Power, NPCs, Traditions, History.

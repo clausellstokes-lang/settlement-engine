@@ -16,11 +16,11 @@ import { CELL_READING, CHANGED_WORDS, CLASS_ANSWERS, NEEDS_ATOM, routeOf, NOUN_D
 const said = Object.entries(SAID_LINES).flatMap(([pool, rows]) => rows.map((row) => ({ pool, row })));
 const liar = Object.entries(LIAR_LINES).flatMap(([group, rows]) => rows.map((row) => ({ group, row })));
 
-describe('the said lines (the first load, 197 lines, and the second writers\' 65, 48, 5 and A3\'s 6, B3\'s 5, appended: 326 in 54 pools)', () => {
+describe('the said lines (the first load, 197 lines, and the second writers\' 65, 48, 5 and A3\'s 6, B3\'s 5, and the chair\'s 1, appended: 327 in 54 pools)', () => {
   it('holds every line of the writer once, filed by its kind and state', () => {
-    expect(said).toHaveLength(197 + 65 + 48 + 5 + 6 + 5); // and writer A's five for the infiltrated crisis's own pool (V-3 (A)); A3's six, B3's five
+    expect(said).toHaveLength(197 + 65 + 48 + 5 + 6 + 5 + 1); // and writer A's five for the infiltrated crisis's own pool (V-3 (A)); A3's six, B3's five; the chair's crisis.rising.6 (V-9 (3))
     expect(Object.keys(SAID_LINES)).toHaveLength(54);
-    expect(new Set(said.map(({ row }) => row.id)).size).toBe(326);
+    expect(new Set(said.map(({ row }) => row.id)).size).toBe(327);
     const ABBR = { inst: 'institution', trad: 'tradition' };
     for (const { pool, row } of said) {
       const [, kind, state] = /^SAID\.(\w+)\.([\w-]+)\.\d+$/.exec(row.id) || [];
@@ -167,5 +167,23 @@ describe('A3 and B3, imported (the chair read and accepted both, 19:04 and 19:05
     expect(row('SAID.inst.watch-ordinary.9').versions.dismissive.text).toBe('Sign, do the job, get paid.');
     expect(row('SAID.inst.watch-ordinary.9').versions.cautious.text).toBe('Not every contract says who is really paying for it.');
     expect([...CARD_WORDS['hired force']].sort()).toEqual(['adventurers_charter_hall', 'free_company_hall', 'hired_blades', 'mercenary_quarter', 'multiple_adventurers_guilds']);
+  });
+});
+
+describe('THE CHAIR\'S LINES (C4-chair-lines.tsv): each ruled by the chair in its words', () => {
+  const row = (/** @type {string} */ id) => said.find(({ row: r }) => r.id === id)?.row;
+  it('V-9 (3), ruled 03:55 UTC 2026-11-29: crisis.rising.6, anyone\'s, no crisis gate, true under the insurgency and the slave revolt alike', () => {
+    const r = row('SAID.crisis.rising.6');
+    expect(r?.speaker).toEqual(['anyone']);
+    expect(Object.fromEntries(TEMPERS.map((t) => [t, r?.versions[t].text]))).toEqual({
+      welcoming: 'People still help whoever\'s hurt, whichever side they\'re on.',
+      transactional: 'Nobody\'s buying much until it\'s settled.',
+      cautious: 'People keep their voices down in the street now.',
+      dismissive: 'Trouble, every day.',
+    });
+    for (const t of TEMPERS) {
+      expect(r?.versions[t].crisis, `${t}: no crisis gate`).toBeUndefined();
+      expect(r?.versions[t].ineligible, `${t}: eligible`).toBeUndefined();
+    }
   });
 });
