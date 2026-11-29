@@ -290,3 +290,16 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   (session_01ACmDYXyBeb9ahJNQgGvAiS, the top tier at max); the builder sends it the patch by message. THE CHAIR FOUND THE
   MIGRATION's NUMBER COLLIDES WITH THE LINE's 204 TO 211: the seat measures and proposes. Everything is in
   `twelfth/ledger-leak/RULING-LEDGER-LEAK.md`. Seven working seats for a short while (W-9).
+
+## W6 (00:53 UTC on 2026-11-29): **POINT 124 LANDED: THE LINE IS d41511438** (pushed 00:52 UTC on 2026-11-29, a fast-forward of 14f4acfd7; the landing itself is 6c270dcfb)
+- THE LAST WORD: READER 124 (00:42 UTC): "6 findings, none open on the join; the join stands" at 6c270dcfb (its own M4: 5 red of 64; no
+  case red on the line and green on the tip; M5 1 red; the lighting walker green and red with one case deleted). Its branch is
+  pushed at ad52bffe9 (its commits pass now; it files its own notes from here).
+- THE PROCEDURE, DONE: the seat's tip taken; the chair's read of the diff; four shards sorted against the list (58 + the two of
+  K1b-4); the reader's last word; THE ANNOUNCEMENT TO THE OWNER (00:28); the fast-forward (the lane hook let run: 167 of 167; 1,113
+  of 1,113; lint 0 errors); the row and gate paragraph in `LANDINGS-SIXTH.md` (d41511438, on the line); RED-AT-LINE (74 rows) and
+  LINE-NOW (this commit). **OWED: CI's run on d41511438 read by name** (about forty minutes after the push; at the 01:23 check-in).
+- THE SEATS TOLD. RENAME-BUILD goes on with 124b (it merges the line once). READER 124 finishes its open runs for its FINAL report.
+- **THE CHAIR's CONTEXT:** this is the milestone rule 19 names. The record is whole in this file (W1 to W6), in each lane's rulings
+  file under "THE TWELFTH CHAIR", in `twelfth/ledger-leak/` and `twelfth/received/`: a chair after a summary, or a fresh one, starts
+  at W3's picture and reads forward.
