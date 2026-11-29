@@ -452,3 +452,9 @@ are in the lanes' files (`rename/RULINGS-RENAME-BUILD.md`, `survey/RULINGS-*.md`
   then the join on the chair's word. The dispositions: `survey/RULINGS-SURVEY-BRANCHES.md`. ALSO THIS HOUR: 124c builds the OSR
   rung 46 to 47 (`config on save`) by the precedent's two acts; voices: a no-line card's speaker IS spent today, the test holds
   that (i). NINE SEATS.
+- 03:23 UTC on 2026-11-29: **THE OWNER RULED A PRINCIPLE: "I think this is fine … This example if we base it that the surveyor doesn't know yet."** A
+  SHARED PAGE SPEAKS AS THE SURVEYOR, WHO KNOWS ONLY WHAT IS NOT HIDDEN: a claim of absence on a reader's page is right; the chair's
+  rule against it is withdrawn; FINAL's item 5 withdrawn. Still a fault: a shared page that contradicts itself (the share lane's).
+  HE ALSO ASKED what every lane is working on: answered lane by lane. ALSO: the OSR rung and the chair's declaration of `config on
+  save` WITHDRAWN (five misgrounded reads); "THE INSTRUMENT LIVES" (K9) ruled its own unit in this release after 124c's TIP: IT IS
+  AN ADDITION TO `PROPOSAL-CUT-LINE.md`'s section 1, to be said to the owner with the next version of the proposal.

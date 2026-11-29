@@ -566,3 +566,15 @@ sign). S-E-1-b with Y1-e's default at 9ba05e9cb: with no audience `isOwnWords` a
 assertion failing (12 s at the base); explicit timeouts; the slowdown NAMED. `safetyReaderBytes` (a register with its own door) is
 red on the line and the base (3,139 hashes; 3,137 on FINAL's tip): the base's. NOW: the `tests/lint` sweep, the reader's seven
 items, "TIP?".
+
+### THE OWNER's WORD ON THE READER's FINDING 9: THE SURVEYOR DOES NOT KNOW WHAT IS HIDDEN (03:23 UTC on 2026-11-29)
+**THE OWNER, VERBATIM, in the chair's session, quoting the chair's note on the case** (the owner's page says organised crime has "a
+limited foothold", the shared page "no foothold", the criminal house hidden): "I think this is fine: […the chair's note quoted…]
+This example if we base it that the surveyor doesn't know yet."
+**THE PRINCIPLE AS RECORDED (the chair's reading, said back to him in the same turn):** A SHARED PAGE SPEAKS AS THE SURVEYOR, WHO
+KNOWS ONLY WHAT IS NOT HIDDEN. A claim of absence answered from the reader's record is right. The owner's page and the reader's
+may differ by design. THE CHAIR's RULE OF 03:1x ("a reader's page must not assert the absence of what the veil hides") IS
+WITHDRAWN: silence in exactly the towns that hide something would itself tell a reader. FINAL's item 5 is withdrawn (no measure,
+no build). The principle is applied to every later finding of this kind.
+**WHAT STILL HOLDS:** a shared page does not contradict ITSELF (no "no foothold" beside a served sentence that still speaks of the
+hidden house's trade): the share lane's, already listed (the stamp's class; the default veil's criminal-economy text).
