@@ -568,3 +568,22 @@ describe('(n) every power renamed: the occupier\'s line, the guild presence and 
     expect(counts(composeSettlementQuickGuide(served(after)), CLAUSE), 'the served').toEqual(counts(composeSettlementQuickGuide(served(rec)), CLAUSE));
   }, HEAVY);
 });
+
+// (o) R2 (the chair, 19:31 UTC on 2026-11-29; the sweep): display/guardLineUnderTheLaw.js :: familiesHeldOf read every power's
+// CURRENT name before its stored kind (`NOBLE_NAMES.has(name)`, then `FAMILIES_NAMED` over the names and the prose that
+// carries them), so a power the DM renamed TO a families' name made the town's families its own. A renamed power answers by
+// its stored `kind.families` alone; its new name is read nowhere in the test.
+describe('(o) a power renamed to a families\' name keeps the families verdict its old name read', () => {
+  test('a birth that holds no families, every power renamed to a noble name: the guard line is the born one, owner\'s and served', async () => {
+    const pick = births.find(({ rec }) => guardLineUnderTheLaw(FAMILIES_LINE, rec) !== FAMILIES_LINE);
+    expect(pick, 'a birth of this file holds no families (not vacuous)').toBeTruthy();
+    const rec = /** @type {{ seed: string, rec: any }} */ (pick).rec;
+    const store = storeWith(rec);
+    const NOBLE = ['Noble Houses', 'The Old Families', 'Landed Gentry', 'The Elders of the Vale'];
+    for (let i = 0; i < (rec.powerStructure?.factions || []).length; i += 1) await store.getState().renameFaction(i, `${NOBLE[i % NOBLE.length]}${i >= NOBLE.length ? ` ${i}` : ''}`);
+    const after = store.getState().settlement;
+    expect(nameOf(after.powerStructure.factions[0]), 'the rename landed (not vacuous)').toBe('Noble Houses');
+    expect(guardLineUnderTheLaw(FAMILIES_LINE, after), 'the owner\'s').toBe(guardLineUnderTheLaw(FAMILIES_LINE, rec));
+    expect(guardLineUnderTheLaw(FAMILIES_LINE, served(after)), 'the served').toBe(guardLineUnderTheLaw(FAMILIES_LINE, served(rec)));
+  }, HEAVY);
+});
