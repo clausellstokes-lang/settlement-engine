@@ -582,3 +582,9 @@ being executed; TOLD TO THE OWNER as not yet fully measured. On the prerelease l
   `twelfth/RESUME-IF-THIS-ACCOUNT-RUNS-OUT.md` WRITTEN (every lane, branch, tip, session, ruling file, what is owed). THE ONE THING
   THAT CANNOT BE PUSHED: the leak's cure (the builder's commits are refused; told to the owner again). IDS-DESIGN amended at
   f09cb87e2 (a reader's v1 map equals the owner's on 0 of 180; the stretch is a margin, not a wall).
+- 05:30 UTC on 2026-11-29: **PUSHED AT THE OWNER's WORD, CONFIRMED SO FAR:** TABLE b232f0dfc; IDS-DESIGN c514526b7; RENAME-BUILD e8a81a49b (THE HANDOVER;
+  the seat has ended; the pin moved 0 bytes). **"RENAME-BUILD 2" STARTED** (session_01ACmDYXyMZBYJ897XHWP6mF, Opus at high): K3-2
+  (7) (the enum for `kind.leaderless` named to the chair first), the registers, every gate, "TIP? 124b". **LEAK: LL-11 (narrow:
+  a role and a lever naming a hidden house) into revision 4; a like-named POWER is not hidden (the share lane's; the owner told);
+  the chair's LL-9 (a) sentence corrected (no editor for the twin fields; 114 of 272 towns).** IDS-DESIGN's answer on K: the
+  stretched K (a seed-knowing reader regenerates every born row anyway); the ruling reader's view awaited.

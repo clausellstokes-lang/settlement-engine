@@ -348,3 +348,22 @@ withheld through `structuralSuggestions[].suggested[]` (`Alchemist shop`; rd-115
 **RULED:** LL-7's names are the names of ROSTER HOUSES HIDDEN WHOLE FOR THE AUDIENCE, and nothing else. Red first on the reader's
 kinds. Every number of TIP.md's account re-run on at least 250 births. **PATCH 6 REVISION 4, 6c re-cut on it; the reader's whole
 word is on that.** LL-8 confirmed exactly as ruled (13,013 addresses closed alone: the three composed fields, nothing wider).
+
+## LL-11 (NARROW) AND THE ACCOUNT's CORRECTIONS, ON THE READER's RENDER OF PATCH 6 + 6c (05:30 UTC on 2026-11-29; 272 unedited births at the resting veil; 456 houses hidden whole in 119 towns; on master too)
+**(1) A PERSON's ROLE NAMES THE HIDDEN HOUSE** (`Black market` hidden whole; the served role `Black Market Fence`: rd-1816, rd-8920;
+printed on World/NPCs and World/Relationships; 2 of 272 towns). **(3) `stress.cast.levers[].institution` and the `stressors` twin**
+name hidden houses (rd-7366, rd-5146): served, not printed on a reader's tab (`CrisisTab.jsx` prints a lever by this name).
+**RULED, LL-11, IN THE CURE:** by LL-7's own set (roster houses hidden whole for the audience; the name and the name less its tier
+parenthesis; any case; whole words): (a) such a `role` is withheld on the public roads, on the person, the roster copies and the
+tie roles; (b) the lever's `institution` is withheld. Nothing wider; red first; both twins; byte-equal with nothing hidden.
+**(2) A POWER THAT CARRIES THE HIDDEN HOUSE's NAME IS NOT HIDDEN** (`Thieves' guild (powerful)` hidden whole; the faction `Thieves'
+Guild` served and printed on Overview, Institutions, Power and NPCs: 9 of 272 towns, all metropolises; the income row `Thieves'
+Guild Revenue`): NOT IN THIS CURE: no address hides a power whole: the veil's own shape; the share lane's; THE OWNER IS TOLD.
+The builder's "named nowhere in the economy" and "its name inside prose: 0" are corrected.
+**LL-9 (a), THE CHAIR's OWN SENTENCE CORRECTED:** "a field he can see and edit" was half false: THE DM HAS NO EDITOR for
+`powerStructure.recentConflict` or `relationships[].tension`; after he types over the pressure sentence or the phrasing a reader
+is still served the GENERATED sentence in 114 of 272 towns (52; 75). It stays out of the production patch (an edit that reaches
+one home: the line's); the account says it as it is. LL-9 (b) confirmed on unmarked edits (60 towns to 0; SQL = client 711 of 711).
+**6c BY RENDER:** on patch 6 rd-3185's reader Economics tab prints `Black market` and `Black market (missing)` beside the hidden
+`Black market bazaar`, and three towns print the Organised Crime chain; with 6c all four are gone; no other view moves.
+**REVISION 4 = LL-7 NARROWED + LL-11 + A TRUE ACCOUNT (250+ births). THEN 6c RE-CUT, THEN 7a.**
