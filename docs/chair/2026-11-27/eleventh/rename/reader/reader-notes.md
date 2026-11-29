@@ -850,3 +850,314 @@ an-dist.mjs, an-lighting.mjs, an-titles.mjs, q.sh: a serial queue, one heavy run
   gains ", the senior guild master" ("Head · <name>, the senior guild master"): the view leaves the role out while the name
   itself holds it. A view's rule on the name's own words, not a pick. To be read on the line too (ren-line-V).
 - NOSEED 0 of 179. TBEFORE: the old name on the stale stamp 179 of 179; beyond the name 176 (the share lane's (10)).
+
+## 00:36 UTC on 2026-11-29: A SECOND PLAIN COMMIT, ad52bffe9 (the notes from 00:12 to 00:33 UTC), so that ONE push carries both.
+## THE CHAIR's RECORD read at 5bdf564a1: W4 (the owner's word: every judgement the chair's; no grant of a merge, a deploy, a
+## migration, a credential or a signing; "a refusal by a session's permission check still stands and is never routed round"),
+## W-6 (my one more try), W-8 ("a reader's notes filed by the reader itself once it can commit"). The chair's filed copy of my
+## join word (`received/READER-124-JOIN-WORD-0004.txt`): its body equals what I sent, word for word (diffed).
+- 6c270dcfb, read once more at the case (00:36 UTC): inside the second case `t`, `stripped`, `veiled` are bound to the -1 town's
+  three; the first case reads `t10`, `stripped10` (the -0 town) as before. The describe's own `veiled` (line 730, the -0 town
+  under applyVeil) is now read by no case (dead, harmless); `npx eslint` on the file exits 0. The security file's expects by
+  literal count: line 160, 1fd9cf0de 166, 37cb31dfb 180, 6c270dcfb 184 (+4: the premise).
+- THE RENAME HARNESS's COST (tools/h124r.jsx, four workers on four cores, a town's median): thorp 10 s, hamlet 12 s, village
+  16 s, town 31 s, city 57 s, metropolis 78 s; 200 V towns take about 31 minutes. The page harness: 120 births in 3m41s.
+
+## (B) THE RENAMES ON V, WHOLE (ren-fin-V: 200 V towns, the final tip 37cb31dfb, the store's own actions, every surface; 00:09
+## to 00:39 UTC on 2026-11-29; exit 0, errors 0; tools/an-ren.mjs)
+- THE TOWN (renameSettlement, re-saved): beyond the name 0 of 198 ASCII-initial towns (0 lines); the 2 non-ASCII-initial towns
+  (dp-town-27 Ögedeiabad, dp-metropolis-1 Ögedeibash) gain their desk blocks, 100 lines (the older ASCII defect, K5: "Market day
+  is when Ögedeiabad fills ..." prints only under the new ASCII name). THE OLD NAME STILL PRINTING: 0 of 200 on every surface.
+  The live record = the saved row 200 of 200. THE RENAME BACK BYTE FOR BYTE 200 of 200.
+- THE PERSON (renameNPC of npcs[0]): my first harness shows 10 towns "moved": Foundry's escapes against my raw put-back (an
+  apostrophe as `&#39;`, a bracket as `\(`), and two towns on the Power tab and the PDF (one of them V dp-city-21, the name
+  that holds its own role). The 11 towns whose person's name holds such a mark are re-run with tools/h124r2.jsx (queued:
+  ren2-fin-Vs) before I state the person's number. The person's OLD name still printing: 169 of 200 (stored prose about a
+  person: the person's lane, as on C).
+- BOTH (town, then person): the old TOWN name printing 0 of 200; the moves are the person's and the two non-ASCII towns'.
+- THE IMPORTED COPY (`_seed` dropped, re-stamped): 0 lines moved, 200 of 200 (every copy had a seed to drop).
+- THE STALE STAMP (the renamed record under the stamp composed before the rename): the old name prints on the shared page
+  on 200 of 200 (Economics, Resources, Power, Defense, Outlook, Traditions 200; Overview, History 198; Magic 185; Daily Life
+  143; Services 21); beyond the name against the re-saved page 197 towns, 1,030 lines (the repeat-name rule reads the current
+  name: "Quillmarsh is short of luxury goods" for "The thorp is short ..."). The share lane's (10), as on C.
+
+## THE LANDING's TIP 6c270dcfb, BY EXECUTION (the queue's first jobs, from 00:40 UTC on 2026-11-29)
+- THE SECURITY FILES (land, clean): 96 of 96: the security file 64 of 64 (THE SET's second case passes with its premise),
+  functionEyeCopy 2 of 2, publicPayloadVeilTotality 28 of 28, traditionsPublicProse.pglite 2 of 2.
+- UNDER M4 (l4 = 6c270dcfb + `genesis.js :: heldBy` over `factsOf(settlement)`): 5 red of 96, all in the security file: the
+  four of 37cb31dfb (the floor arm; PLANT 2 at 0.10.0; UNIT 4b at 0.10.0; RULING 122-T-2) AND "TRAD-3 UNIT 4, THE SET ...
+  the drawn rows are byte-identical with the house's tags present, hidden by applyVeil, and removed by hand", which fails at
+  its own old expect (line 767, 'applyVeil'), not at the premise. RED UNDER M4 ON THE LINE (4 of 93) AND ON THE LANDING's TIP
+  UNDER THE SAME FULL NAME: 4 of 4. RED ON THE LINE AND GREEN ON THE LANDING's TIP: 0. K1b-8 DOES WHAT IT SAYS.
+- UNDER M5 (l5): 1 red (RULING 122-T-5's property). THE LIGHTING WALKER on the landing's tip with deepCloneHotPath, the search
+  file and the rename's file: 4 files, 59 of 59; with one case of the security file deleted (lc): RED, "expected 32200 to be
+  32201" (1 failed | 33 passed).
+- MY WORD ON THE LANDING's TIP SENT TO THE CHAIR 00:42 UTC: "6 findings, none open on the join; the join stands" at 6c270dcfb.
+  FINDING 3 IS CURED. The push of ad52bffe9 (two commits) started 00:42 with the queue held idle (hold1).
+- THE PERSON's RENAME ON V, read closer (00:42 UTC): of the 10 "moved" towns, 8 move ONLY on Foundry's pages (the person's name
+  holds an apostrophe: my put-back's artifact) and 2 are born persons whose NAME holds their role in brackets: V dp-city-21
+  Yurtkul "Senggum Chagatai (the senior guild master)" and V dp-metropolis-31 Tlalitza "Morning Star Kanil (the governor)".
+  Renamed to a name without the brackets, the Power tab and the PDF print "Head · <name>, the governor" where they printed
+  "Head · <name>" (Yurtkul: the Institutions tab and its shared twin too): the view leaves a role out when the name holds it.
+  One line a surface, the same wording rule; no pick is re-dealt. The line is read next (ren-line-V) for whether it is old.
+- READ, NOT EXECUTED, AND NO CLAIM MADE OF IT (00:44 UTC): `undoLastEvent` restores `systemState` and scrubs the undone event
+  from the CURRENT record: it restores no pre-rename record, so an undo after a canon rename keeps the new name and the
+  rewritten sentences (by reading `settlementSlice.js:1354`). `regenNPCsPipeline` / `regenHistoryPipeline` work on the record
+  handed and run no naming step; the town's name is drawn only in `assembleSettlement.js:132`
+  (`customName || generateSettlementName(culture)`), the full regeneration K2-11's measure is about.
+
+## 00:45 UTC on 2026-11-29: PUSHED. origin lane/reader-124-2026-11-28 = ad52bffe9 (e06e626f2..ad52bffe9). The lane hook's three
+## gates ran ALONE (the queue held idle at hold1) and passed: type ratchet 167 errors of ceiling 167; strict domain 1,113 of
+## 1,113; eslint 0 errors, 38 warnings; exit 0. No pull request. The chair told at 00:45. The queue released at 00:45:41.
+- V's rename run, more totals (final tip): the person's old name still printing 5,197 lines on 169 towns (the person's lane);
+  the stale stamp: 4,846 lines print the old name; the two non-ASCII towns' gained lines 48 and 52.
+
+## A TOWN THAT HAS LIVED, FIRST PASS (tools/adv-measure.mjs; adv-fin 00:45:42-00:45:51, adv-line 00:45:51-00:45:59 UTC)
+- A MISS OF MY OWN HARNESS, SEEN IN ITS FIRST NUMBER: "records the pulse moved: 0 of 16". The executed corpus's producer 2
+  never applies a pulse's `settlementUpdates` to its saves (it observes shapes), so my sixteen "lived" records were the born
+  ones. The store applies them (`store/campaignPulseHelpers.js :: applyWorldPulseResultToState`: each
+  `settlementUpdates[].settlement` replaces its save's record). tools/hadv2.jsx now advances the towns through THAT function
+  on a plain state and carries the census of leaves, born against lived (queued: advp2-fin, advp2-line). adv-measure's
+  record figures are therefore of BORN records only: the own name in `name` 16, `arrivalScene` 16, `stress.summary` 3,
+  `stressors.summary` 3; after `renameTownInRecord`: left 0, a stored name broken 0, back byte for byte 16 of 16.
+- WHAT THE FIRST PASS DID MEASURE: THE CAMPAIGN's OWN STORES HOLD TOWN NAMES IN STORED TEXT. After 12 one-month pulses of the
+  tree's own corpus world (16 towns at canon, 92 flags lit, final tip: 425 news entries; line: 419), string leaves holding a
+  member town's name as a whole word: wizardNews.entries[].summary 471, .headline 319, .reasons[] 52, .settlementNames[] 2;
+  worldState.proposals[].outcome 38, .headline 11, .summary 7, .reasons[] 6; worldState.pulseHistory[]: selectedOutcomes 277,
+  consequenceOutcomes 264, impactDigest 257, rollExplanations 86, mechanicalOutcomes 20, warTerminationReads 18;
+  worldState.relationshipStates 8 ("Recent memory: Hartstadt and Weißworth are working against each other in trade ...");
+  regionalGraph.channels[].evidence 35, .explanation 35; regionalGraph.eventLog[].sourceSettlementName 50. ("Hartstadt sues
+  for peace"; "Hartstadt nurses its war wounds".) The line holds the like (464 / 312 / 52 / ...).
+  BY READING `settlementRenameHelpers.js :: renameSettlementImpl` WHOLE: it writes the saved row, the active record, the
+  canon event log's flavor row and the AI copy; NO campaign store. So a renamed town in a campaign keeps its old name in the
+  campaign's news, proposals, pulse history, relationship memory and channel text. NOT EXECUTED YET through the store, and
+  which campaign surface prints which of these is not rendered by me. Nowhere worse than the line (it rewrites nothing).
+  K2's measure (M3) walked the RECORD of a born town; no measure walked the campaign.
+
+## 00:48 UTC on 2026-11-29: THE CHAIR's MESSAGES OF 00:27 AND 00:40 READ (they reached me at my turn's end). (1) My last word on
+## 6c270dcfb re-sent under the first line asked ("READER 124 LAST WORD: the join at 6c270dcfb stands"), the same numbers as
+## 00:42, with the builder's claim answered (true by my run) and the census (stands). (2) THE CHAIR's NEW RULE, TAKEN: another
+## reader's container was restarted while its turn was ended and its runs died: I END NO TURN WHILE A RUN IS IN FLIGHT; I wait
+## in pieces under ten minutes and read my queue between them.
+
+## THE RENAME AT CANON, BY THE STORE (advp-fin: tools/hadv.jsx, the corpus's 16 towns, records as born, final tip; 00:45-00:50)
+- renameSettlement at canon on 16 towns: the name set 16; live = row 16; the event log gains ONE flavor row on each ("Hartstadt is
+  now known as Quillmarsh."); moved beyond the name 0 towns, 0 lines; THE OLD NAME STILL PRINTING 0 lines (it printed on 2,376
+  before); the record's own leaves holding the old name 0; back byte for byte 16 of 16. (The flavor row is the chronicle's
+  own line and lives in the event log, not in the record: read at `settlementRenameHelpers.js:101-117`.)
+
+## THE PERSON's RENAME ON V, CORRECTED (ren2-fin-Vs: the 11 towns re-run with tools/h124r2.jsx, final tip; 00:50-00:52 UTC)
+- With both sides unescaped (Foundry's `&#39;` and `\(`), the 8 apostrophe towns move 0 lines. THE PERSON ON V, 200 TOWNS: beyond
+  the name 0 of 198; 2 towns, 12 lines, where the born person's NAME holds its role in brackets (V dp-city-21 Yurtkul
+  "Senggum Chagatai (the senior guild master)"; V dp-metropolis-31 Tlalitza "Morning Star Kanil (the governor)"): the Power
+  tab and the PDF (2 towns, 4 lines each), the Institutions tab and its shared twin (Yurtkul, 2 lines each) print
+  "..., the governor" once the new name no longer holds it. A wording rule on the name's own words; no pick re-dealt.
+- BOTH (town then person) on those 11: the same 2 towns and the 2 non-ASCII; the old TOWN name printing 0.
+
+## A TOWN THAT HAS LIVED, BY THE STORE's OWN APPLIER (advp2-fin: tools/hadv2.jsx, final tip; 00:52-00:56 UTC on 2026-11-29)
+- The world: the corpus's 16 towns at canon, 92 flags lit, 12 one-month pulses, each pulse's 16 `settlementUpdates` applied by
+  `store/campaignPulseHelpers.js :: applyWorldPulseResultToState` (192 updates; ALL 16 RECORDS MOVED; 452 news entries; no
+  name changed by the pulse).
+- TWO STORED HOMES OF THE TOWN's NAME THAT NO BIRTH HOLDS:
+  `activeConditions[].causes[].reason`  5 of 16 towns, 21 leaves ("Hartstadt mustered its army for an offensive.")
+  `populationHistory[].reason`          4 of 16 towns, 12 leaves ("Hartstadt conscripts for the front")
+  (born: `name`, `arrivalScene` 16, `stress.summary` and its mirror 3, as M3 says.)
+- THE STORE's RENAME AT CANON ON THE LIVED RECORDS: the name set 16, live = row 16, one flavor row each, back byte for byte 16
+  of 16; MOVED BEYOND THE NAME 0 towns, 0 lines (K1 holds for a lived town); THE OLD NAME STILL PRINTING 0 lines on every
+  surface I render (it printed on 2,596 before); BUT THE RECORD STILL HOLDS THE OLD NAME IN BOTH NEW HOMES: 33 leaves
+  (5 towns / 21; 4 towns / 12). `renameTownInRecord` does not know them.
+- BY READING: both keys are on the public allowlist (`publicSafe.js:60-64`: 'activeConditions', 'populationHistory'), so the
+  served document should carry them (advs-fin, queued, executes that); no dossier component I found prints either `reason`
+  (the Overview tab, `trendLens.js`, `generalStateProse.js` read `populationHistory` for its numbers; `conditionRefresh`,
+  `reconcile.js` read a condition's causes): receipts of the pulse, like the birth's coherence receipt M3 left alone.
+- THE CLASS: K2's census (M3, "WHERE A BORN TOWN STORES ITS OWN NAME") and K2-1 (ii)/(iii) are of BORN towns, as K2-11 showed
+  for a DM-named one. Nowhere worse than the line (it rewrites nothing): no stopper. A unit for 124b, measure first.
+
+## THE SAME LIVED WORLD ON THE LINE (advp2-line: 14f4acfd7; 00:56-01:00 UTC): WHAT POINT 124 BUYS A LIVED TOWN
+- The line's lived records hold the same two homes (5 towns / 21 leaves; 4 towns / 12 leaves): the pulse's, not point 124's.
+- THE STORE's RENAME AT CANON, LINE AGAINST FINAL TIP, 16 lived towns:
+  moved beyond the name: LINE 16 towns, 718 lines (Daily Life 16 towns on the owner's page, the shared page and the PDF;
+  Defense, Foundry's Overview and Tonight, the table and the session on 2 or 3) | FINAL TIP 0 towns, 0 lines;
+  the old name still printing: LINE 16 towns, 44 lines (the Overview's arrival scene 16, the crisis summary 3, the PDF and
+  Foundry's Crisis) | FINAL TIP 0 lines;
+  the record's leaves holding the old name: LINE 5 paths (arrivalScene 16, the crisis summary and its mirror, and the two
+  lived homes) | FINAL TIP 2 paths (the two lived homes, 33 leaves).
+  K1 AND K2 DO FOR A LIVED TOWN WHAT THEY DO FOR A BORN ONE; the two receipts are what neither measure walked.
+
+## THE SERVED DOCUMENT OF A LIVED, RENAMED TOWN (advs-fin, advs-line: tools/hadv3.jsx; 01:00-01:01 UTC on 2026-11-29)
+- FINAL TIP, 16 lived towns renamed by the store at canon, re-saved, served: THE SERVED DOCUMENT STILL HOLDS THE OLD NAME ON 5 OF
+  16 TOWNS, in `activeConditions[].causes[].reason` (5 towns, 21 leaves) and `populationHistory[].reason` (4 towns, 12 leaves);
+  every other served leaf follows the rename (the arrival scene, the crisis summary, all the stamp's blocks: 0 left).
+  THE LINE: 16 of 16 towns (arrivalScene 16, the crisis summary and its mirror 3 + 3, and the same two homes).
+- THE CAMPAIGN's OWN STORES, the same world with the store's applier: string leaves naming a member town: final tip 1,631 (452
+  news entries): wizardNews headline 258, summary 329, reasons 43, settlementNames 12; worldState.proposals outcome 40, summary
+  11, reasons 11, headline 9; pulseHistory selectedOutcomes 203, consequenceOutcomes 209, impactDigest 180, mechanicalOutcomes
+  64, rollExplanations 61, mechanicalRumorSeeds 48, warTerminationReads 30; relationship memory 3; ... The line 1,619 (444).
+- SENT TO THE CHAIR 01:01 UTC as a find, no stopper, with my own miss on the first pass said.
+
+## (B) THE PAGES ON 120 C BIRTHS: THE LINE, KEYS OFF, ALL KEYS ON (tools/h124.jsx; 7,744 surfaces, about 602,000 lines a tree)
+- THE LINE 14f4acfd7 AGAINST T0f (the final tip 37cb31dfb with `pickKeyOf` returning its fallback: every K1 and K1b key off):
+  records 0, saved 0, stamp 0, served 0; towns with any line moved 0; lines gone 0, come 0. WITH THE KEYS OFF THE JOIN PRINTS
+  THE LINE's PAGES ON EVERY SURFACE: NOTHING ELSE IN THE JOIN (K2, K2-4 to K2-7, K2-9, the merge) MOVES A BORN TOWN's PAGE.
+- THE LINE AGAINST THE FINAL TIP (all keys on): records 0; saved, stamp and served move on 120 of 120 (the stamp's sentences);
+  every town's page re-dealt once: 120 of 120 towns, 17,536 lines gone, 17,724 come (owner Traditions 1,444 / 1,520; Daily
+  Life 833; Defense 794; Economics 526; the PDF 3,048; the player's search rows 2,485 / 2,497; ...).
+
+## (B) THE K1 AGAINST K1b SPLIT OF THE MOVED LINES, 120 C BIRTHS (four trees; read 01:12 UTC on 2026-11-29)
+- K1 ALONE (the line against T1f = the final tip with K1b's gate off): 120 of 120 towns; 15,360 lines gone, 15,360 come (one
+  for one: picks re-dealt, no line more or less). Every surface: the PDF 3,048; the player's search rows 2,481; the public
+  2,392; Daily Life 833 (shared 829); Defense 794 (709); Economics 526 (518); the Traditions tab 362 (the description's
+  picks; shared 363); the owner's search rows 362; Power 278 (238); Overview 247; History 145; Resources 109; Magic 98;
+  Outlook 68; Foundry's Viability 66, NPC Quick Reference 50, Overview 68, Tonight 33; the table 33; the session 33;
+  Services 6 (4).
+- K1b ALONE (T1f against the final tip): 120 of 120 towns; 3,991 lines gone, 4,179 come, ON THREE SURFACES ONLY: the Traditions
+  tab (owner 1,445 / 1,521; shared the same) and the traditions' search rows (owner, player and public: 367 / 379 each).
+  Nothing else moves: not the PDF, not Foundry, not another tab. (The id-keyed draw founds 12 more rites over the 120 towns.)
+- TOGETHER (the line against the final tip): 17,536 gone, 17,724 come. KEYS OFF (T0f): 0.
+
+## 01:13 UTC on 2026-11-29: THE CHAIR's 00:57 MESSAGE READ: POINT 124 HAS LANDED (the line `lane/join-2026-11-14` at d41511438; the
+## landing is 6c270dcfb, a fast-forward of 14f4acfd7; root tree 599ab191a08a, src 7df2a41c40f2, tests d8e1615d1a1c: verified).
+## ASKED: read the row and the gate paragraph (`docs/chair/2026-11-17/sixth/LANDINGS-SIXTH.md`) for any sentence that says more
+## than I executed. ANSWERED 01:15 UTC: THREE:
+- (1) the row's "the second reader's ... the town renamed on 200 towns of C and of V": mine is V (final tip); C's 200 are the
+  first seat's on 864b6e493; my C run (ren2-fin-C) is moved to the queue's front, after lint.
+- (2) the gate's "its own finds ... THREE PROOFS OF THE FLOOR THAT K1b's RE-KEY HAD EMPTIED ... re-pointed (K1b-5, K1b-6,
+  K1b-8)": one is my find (K1b-8); K1b-5 is the first seat's finding 7, cured by a new arm (too narrow, not emptied); K1b-6
+  the builder's own note; M4 the first seat's mutant, re-made by me. Executed by me: 5 of 64, 4 of 61, 0.
+- (3) the gate's "a town named "1" had a neighbour's name replaced": in my plant a stored PERSON's ("Gate 1").
+- Everything else that names me is mine, number for number.
+## WHAT REMAINS (the chair's list for the FINAL): lint whole on 6c270dcfb; K1b off on the touched files; the split on C and of the
+## six draw registers; the pages on C and V (line, keys off, the tip, K1b off); (C) (the eleventh's and the twelfth's rulings:
+## K1b-5 to K1b-8, K2-8 to K2-11, K5, K6); (D). Then, sent and pushed, the seat is done.
+
+## 01:23 UTC on 2026-11-29: THE CHAIR's 01:22 MESSAGE READ: my three corrections of the landing's row and gate are made in my
+## words (the line's docs commit 45e4e1f93, local, to be pushed); the lived town's two homes and the campaign's stores are
+## RULED K2-12, for the rename tail, measure first; the split on 120 C births recorded. "Go on in your order."
+
+## `tests/lint` WHOLE ON THE LANDING's TIP 6c270dcfb (lint-land: 01:14-01:32 UTC on 2026-11-29, alone, the ledger ref present)
+- 3 files failed | 228 passed (231); 4 tests failed | 3,426 passed (3,430): THE LINE's FOUR, TITLE FOR TITLE (one red list,
+  sha aba0483842, on the landing's tip and on the line 14f4acfd7): proseComposed.walker "THE SHIPPED CORPUS READING ...",
+  proseCorpusBytes RAW and GZIP, siteCoherenceRatchet C1. Sent to the chair 01:32 UTC.
+- THE CLEAN RUN OF THE 19 TRADITION-READING TEST FILES ON THE LINE (xc-line, the mutant comparison's baseline): 259 of 259.
+
+## TWO OF THE FIRST SEAT's FINDS RE-MADE BY MY OWN HAND ON THE FINAL TIP's SOURCE, FOR (C) (plain node; 01:42 UTC on 2026-11-29)
+- K2-8 (the named limit; `townRename.js :: renameTownInRecord`): "Ana keeps the Ford gate." Ana -> Ford -> Ana prints "Ana keeps
+  the Ana gate." (not byte for byte); Ford -> Mill -> Ford: "Ford grinds at the Ford by the weir."; Ana -> Ford ->
+  Quillmarsh: "Quillmarsh keeps the Quillmarsh gate." Where the word is a STORED name (a house "Ford Gate") the shield
+  holds: "Ana keeps the Ford Gate." and back byte for byte. The limit is as the row names it; its reach is a new name that
+  already stands, capitalised and whole, in one of the three homes, and then a second rename.
+- K6 (`normalizeSettlement.js :: contentId`): a record with no id and no seed: id s_fd60b5462da81119 under "Ana",
+  s_99765cc6de34b6a7 under "Quillmarsh" (the id follows the name, so every id-keyed pick re-deals); with a seed the two are
+  equal; with the id stored before the rename, equal.
+
+## 01:52 UTC on 2026-11-29: THE CHAIR's 01:40 MESSAGE READ: MY REMAINING JOB NARROWED (tokens; the landing is made). DO: (1) the
+## renames on 200 C towns on the tip's source (running); (2) K1b off on the touched test files and the five draw walkers with
+## K1b off; (3) ONE sample of 120 V births on the line, keys off, K1b off and the tip; (4) (C): K1b-5 to K1b-8, K2-8 to K2-12,
+## K5, K6, K7 and W-10 (`twelfth/RULING-IDS-AT-BIRTH.md`: judge the SHAPE by what I executed of names used as identity);
+## (5) (D). DROPPED BY THE CHAIR's WORD, NOT RUN: the pages of all 900 C and 900 V births on four trees (eight runs); the
+## wider mutant comparison (only its clean baseline on the line ran: 259 of 259); the renames on V on the line. The queue now:
+## ren2-fin-C, then p-line / p-t0f / p-t1f / p-fin on plan-V120 (the same seeds as plan-C120, 20 a size), tt-t1f-touched,
+## ww-t1jr, ww-jr; every other job marked dropped.
+
+## W-10 READ (`RULING-IDS-AT-BIRTH.md` at 098c68dbf), AND WHAT I EXECUTED OF NAMES USED AS IDENTITY (01:53 UTC)
+- TODAY, one born village on the final tip's source (the corpus's third config, seed osr-a): the town holds an id
+  (s_38ef69d526a5488c, a hash of its seed); its 10 PEOPLE hold ids SPELLED FROM A HOUSE's OR A SEAT's NAME ("npc_parish_church",
+  "npc_lord_s_steward"); its 16 HOUSES hold a `catalogId` (what it is: "farmland") and no id of their own; its 4 POWERS hold no
+  id at all (`faction: "Religious Authorities"`).
+- WHAT I EXECUTED THAT BEARS ON THE SHAPE:
+  (a) AN ID DERIVED FROM A NAME FOLLOWS THE NAME: the town's own content id, s_fd60b5462da81119 under "Ana",
+      s_99765cc6de34b6a7 under "Quillmarsh" (K6, re-made by me). Rule 1's "never derived from a name" is RIGHT.
+  (b) A HOUSE's KIND RIDES ITS NAME: my veil plant on 90 births and the security file's UNIT 4b work only because a criminal
+      house NAMED "Weekly market" is the town's market (the catalogue knows the name). K7's "the catalogue id says what a house
+      is, this id says which" is RIGHT; a DM-made house has no catalogue id, so for it the name still decides the kind.
+  (c) THE VEIL's RULE THAT A SERVED NUMBER MUST NOT SHOW WHAT IS HIDDEN: the security file's "THE DRAWN ROWS ARE NUMBERED
+      DENSE ... a rite the floor rule drops leaves no gap" (green in my runs, 64 of 64: the served ids are
+      `tradition.shared.0..n-1`, "never the genesis id"), and my probe of 36,592 veil states (the served record no function of
+      what is hidden). RULE 1 SAYS "A PLAIN COUNTER IN BIRTH ORDER ... IT IS SERVED": BLIND TO THIS. A house a DM hides whole
+      and a hidden power leave the served record; their numbers would leave a GAP (houses 1, 2, 4) and the highest number
+      would give the roster's size: a hidden thing counted on a shared page, the brief's own stopper class. What travels must
+      be opaque and gapless (the tree already salts a veiled face's id with the unserved seed, `generateRepresentatives`'
+      `_seed` argument, by reading), the counter staying the owner's.
+  (d) RULE 3, "at its first load, in roster order": the SERVED roster of a town saved before this point is the VEILED one
+      (hidden houses gone), so a reader's first-load numbering would not be the owner's: the numbers must be given on the
+      owner's stored record and travel with it, or an id-less served record must keep today's keys (K1's own rule:
+      `pickKeyOf(holder, fallback)`, "the id where the holder holds one, else the old key").
+  (e) NAMES AS IDENTITY THAT W-10 DOES NOT NAME: PEOPLE. Two born V persons carry their role inside the name to tell
+      namesakes apart (dp-city-21, dp-metropolis-31); a person's old name stays in other stored sentences on 169 of 200 V
+      towns after a rename (5,197 lines); and a person's id is spelled from a house's name. An id cures a key, not a
+      sentence: the stored sentences that hold a name (K2's homes, K2-12's) stay K2's kind of work.
+
+## (B) THE RENAMES ON 200 C TOWNS, MY OWN RUN (ren2-fin-C: the tip's source, tools/h124r2.jsx; 01:32-02:03 UTC on 2026-11-29)
+- THE TOWN: beyond the name 0 of 195 ASCII-initial towns (0 lines); the 5 non-ASCII-initial towns (dp-thorp-21 Ögedeidavan,
+  dp-village-21 Ásaker, dp-town-22 Ögedeishari, dp-city-29 Ögedeibalik, dp-city-31 Ögedeidavan) gain their desk blocks, 227
+  lines (K5); the old name still printing 0 of 200; live = row 200; back byte for byte 200 of 200.
+- THE PERSON: beyond the name 0 of 200 (no bracketed name in C's 200); the person's old name still printing 169 of 200.
+- BOTH: the old town name printing 0. THE IMPORTED COPY: 0 lines of 200.
+- THE STALE STAMP: the old name on 200 of 200; beyond the name 200 towns, 1,066 lines (the share lane's (10)).
+- THE LANDING ROW's SENTENCE (the town on 200 towns of C and of V) IS NOW MINE ON BOTH: C 0 of 195, V 0 of 198; 0 and 0; 200 and
+  200; 0 and 0 lines of 200. Sent to the chair 02:04 UTC.
+
+## (B) THE SAME SPLIT ON 120 V BIRTHS (plan-V120: the same seeds as C's sample, 20 a size; 7,711 surfaces, 584,817 lines a tree;
+## p-line-V120, p-t0f-V120, p-t1f-V120, p-fin-V120: 02:03-02:18 UTC on 2026-11-29)
+- THE LINE AGAINST THE TIP WITH EVERY KEY OFF (T0f): records 0, saved 0, stamp 0, served 0; lines gone 0, come 0.
+- K1 ALONE (the line against T1f): 120 of 120 towns; 15,309 gone, 15,303 come, on 33 surfaces (the PDF 3,033 / 3,031; the
+  player's search rows 2,453 / 2,452; Daily Life 877; Defense 789 / 788; Economics 543; ...).
+- K1b ALONE (T1f against the tip): 120 of 120 towns; 4,021 gone, 4,185 come, ON THREE SURFACES ONLY (the Traditions tab 1,460 /
+  1,524, its shared twin the same, the traditions' search rows 367 / 379 for the owner, the player and the public).
+- TOGETHER (the line against the tip): 17,524 gone, 17,682 come.
+- SO ON BOTH CORPORA (240 births, about 1,187,000 lines): KEYS OFF = THE LINE, 0 LINES; K1b MOVES THE TRADITIONS ALONE.
+
+## (B) K1b OFF ON THE 55 TOUCHED TEST FILES AT THE LANDING's TIP (tt-t1f-touched: t1f = 6c270dcfb with `seed = before`;
+## 02:18-02:22 UTC on 2026-11-29; with K1b on the same 55 files are 932 of 932 at 37cb31dfb)
+- 932 tests: 907 passed, 17 FAILED, 8 not run (one walker's set-up fails), IN 8 FILES, EVERY ONE A FILE K1b's OWN COMMITS RE-KEYED,
+  RE-RECORDED OR ADDED (f383108a9, edc9dae70, 8bfe1a5f9, K1b-5 to K1b-8; each named in K1b-REKEYS.md or K-REGISTERS.md):
+  the security file 10 of 64 (the 0.10.0 twin and its floor arm; PLANT 2's 0.10.0 control; THE DEAD'S CAUSE x3; RULING
+  122-T-5's control; UNIT 7 (1) x3); dossierSearchTraditions 1 of 10 (the 0.10.0 twin); foundingTraditionsKeepTheId 1 of 2
+  (K1b's own (a)); dossierPhoneFloorAllViews 2 of 2 (the two pins); repeatOnceTonightTraditions 1 of 2 (soak1k-53);
+  traditionsSameWindowChain 1 of 2 (soak1k-3478); observedShapeReaders.walker 1 of 47 ("the producers ran");
+  newsHeadlineContract.walker 8 of 8 (its set-up: the corpus register). NO OTHER FILE NEEDS K1b: 47 files, all green.
+  (The first seat: 15 red on 31 of 47 files at 864b6e493, 16 files unrun; the landing's tip adds the K1b-5 to K1b-8 cases.)
+
+## (B) THE DRAW REGISTERS, K1 AGAINST K1b, AT THE WALKERS (ww-t1jr, ww-jr: the join 1fd9cf0de carrying THE LINE's nine register
+## files; 02:22-02:26 UTC on 2026-11-29; the five walkers: newsHeadlineContract, newsVoiceContract, proseFamilyContract,
+## observedShapeReaders, writerReach)
+- WITH K1b's GATE OFF (t1jr): 5 files, 123 of 123 GREEN AGAINST THE LINE's REGISTERS: K1, K2 and the merge move none of them.
+- WITH K1b ON (jr): ALL FIVE FILES RED: 4 failed and 16 not run of 123 (103 passed): the two news walkers' set-ups (8 + 8 cases
+  not run); observedShapeReaders "the producers ran"; proseFamilyContract A1; writerReach's frozen shapesDigest and its
+  lit-dial arm.
+- SO THE SIX REGISTERS SPLIT AS THE BUILDER's TABLE SAYS: the wiring census is code (the stamp; +2 producer files, K1's
+  pickKey.js and K2's townRename.js: traced); the lighting census is test files (and K1b-7's unroll); the news headline and
+  voice contracts, the prose-family contract, the observed-shape corpus and writer-reach's digest with its lit dial are
+  DRAWS, AND K1b's ALONE (my library measure of 23:39 UTC said the same in figures).
+
+## THE QUEUE ENDED 02:26:59 UTC on 2026-11-29 ("QUEUE DONE tools/batchQ.jobs"): nothing is running. NOT RUN, BY THE CHAIR's WORD OF
+## 01:40: the pages of all 900 C and 900 V births on four trees; the wider mutant comparison (but its clean baseline on the
+## line); the renames on V on the line.
+
+## FOR (C), K2-12's RULING (1) TRIED (tools/hadv4.jsx, advc-fin; 02:28 UTC on 2026-11-29; read first: the chair's record at
+## 7aca59f5a: K2-11 WIDENED at 01:57 on the tail's measure ("a re-derivation undoes any rename": the born name returns on 6 of 6
+## towns that never had a custom name; a rename now writes the three config homes always); K2-12 RULED at 02:12 on the tail's
+## rendering (the news panel and the chronicler's letter print the old name on 16 of 16 towns; 1,956 stored leaves): the rename
+## reaches the campaign's stores by the SAME `rewrite`)
+- The same lived world on the tip's source: the campaign's stores hold a member town's name in 2,085 string leaves (counted a
+  town at a time). The renamed town's own `townNameRewrite(record, old, 'Quillmarsh')` run over them: 2,085 rewritten, 0 left
+  holding the old name, 0 stored names broken. No stored name of the 16 records (people, houses, powers, quarters,
+  neighbours) holds a member town's name as a whole word (own 0, foreign 0), so THIS WORLD DOES NOT EXERCISE THE SHIELD: by
+  reading, the rewrite's shields are the renamed town's own record's names, and a campaign's sentence names other towns'
+  people and houses too.
+
+## (C) THE CHAIR's RULINGS AGAINST WHAT I EXECUTED, FINAL (02:29 UTC on 2026-11-29)
+- RIGHT, each by its own run above: K2-4, K2-5, K2-6, K2-7; K-REG-2 (1) (its sentence short of the roads' 85, since said) and
+  (2) on the cases; K1b-5; K1b-7; K1b-8; K2-10; K2-12; K5 (5 C and 2 V non-ASCII-initial towns gain their blocks when
+  renamed); K6 (the id follows the name); K7 by my plants (a house's kind rides its name; `causeHouses` itself not executed).
+- TOO NARROW: K1b-6 by one case (THE SET's second; cured by K1b-8). K2-11 as first worded ("where they hold the old name"):
+  a town with a generated name is born again under its born name by `assembleSettlement.js:132` (read by me, not executed;
+  the tail's seat executed it and the chair widened the ruling at 01:57).
+- BLIND: K-REG-2 (2) to the census's sight (cured by K1b-7). K2-1 (ii) and M3 to a lived town (K2-12) and to a DM-named one
+  (K2-11). W-10's rule 1 to the veil, and its rule 3 to the served roster (the section above).
+- WIDER THAN ITS NEED: K2-9 (b): with no shield in play no placeholder is used, yet a home holding U+E000..U+E0FF keeps the old
+  name ("Ford <U+E050> lies low." under the name Quillmarsh); it is silent; no born record can reach it.
+- A NAMED LIMIT, CONFIRMED AS NAMED: K2-8 ("Quillmarsh keeps the Quillmarsh gate.").
+
+## (D) FINAL: besides the four of the draft above (c5bf2d887's two files; 06e333035's parked +2 and titles -47; 0b7ddf8c0's 141
+## row counts; edc9dae70's five against 103 / 108): 6c270dcfb leaves the describe's own `veiled` (line 730) read by no case.
