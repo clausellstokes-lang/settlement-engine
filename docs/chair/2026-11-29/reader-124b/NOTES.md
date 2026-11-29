@@ -162,3 +162,17 @@ PDF bytes and the Foundry zip; any hosted road (none was touched).
 - A DM's power name beginning "The" prints a doubled article in World/Faith and the PDF's print prose ("A voice in the village's
   affairs belongs to the The Cobalt Compact.", "The village is governed by the The Ashen Compact."); 124b does not touch that prose.
 - A power name holding a digit silences the Power tab's desk blocks (both trees).
+
+## AFTER THE FINAL (the chair's message read at 20:30 UTC, as received; for the read of the next "TIP? 124b")
+- The FINAL is accepted as filed. Sent to RENAME-BUILD 3 (session_01ACmDYYgjD3RhSzQSNMVk38): R7 and R8 inside the `kind.form`
+  routing (verdicts from one writer); R4 (every power renamed vs the born town) on EVERY larger birth, with word names (no digit);
+  the guard by the writer's reach (red on a planted `occupiedBy`); proof that `kind` never reaches a road its row does not, with
+  the DM-share case cured in 124b if it is the kind's alone, or listed for the share veil if it is the row's; my three items
+  (the "attack first" list) into the TIP. Earlier (20:10): R5 and R6 ruled to route; K8's A30 routed or shown a ruled exception;
+  (c) under R3 (plain keys travel, `dm` keys owner-only) as one line in the TIP.
+- **(b) RULED: the `office` key travels; value-level pruning belongs to the share veil's allow-list** (so the drop table above
+  goes to the share veil, not to 124b).
+- What the next read checks first, from this read: the list R1, R2, R5 to R8 at 0 lines on small AND larger births (my harness
+  `tools/r124b-harness.jsx` with the plans `plan-small-*` and a full larger-birth plan); the guard reds `occupiedBy`
+  (`tools/c-plants.sh`, plant P2); the walker red on each of the six forms; births, born pages and renamed records less `kind`
+  against the line (`tools/r124b-records.jsx`, `tools/r124b-renamedsha.jsx`); the owner roads; client = SQL (`tools/r124b-sql.mjs`).
