@@ -145,6 +145,12 @@ Every budget is already exceeded on the line.
 scanner stopped resolving them after S-E-3-a.
 - RULED: accept the darker reach and name it. 8050d76d6 stands, and no resolver rung is made in this join.
 - The names, the probe table and the instrument's LIMIT are in `OSR-LIMIT.md`.
+- The register differs by the nine identities, but the REACH lost is 60 reads, all in `src/pdf/lib/viewModel.js`, in three scopes:
+  - `summarySlice` (222-275: `s`, the comparator's `a`, the top-4 map's `npc`);
+  - `overviewSlice` (345-451: `s`, the conflicts' `c`, the institutions' `inst`);
+  - `characterSentence` (944-948: `npc`).
+  The count is the reader's (782f81ec1). Nine are findings; 51 read written keys. Nothing outside `viewModel.js` went dark, and
+  no read changed shape.
 
 **(2) S-E-3-c's READER IS HELD (c58535959).**
 - In-memory plants on `refusedOnFinal`, and the door's `countRows`.

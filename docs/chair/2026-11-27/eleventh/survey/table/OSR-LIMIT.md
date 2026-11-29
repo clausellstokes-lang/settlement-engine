@@ -50,3 +50,17 @@ Any settlement that flows into `factsOf` from a scanned function's callers blind
   reach coming back, not as new debt.
 - The cure is the instrument's own governed rung (a resolver that follows `factsOf`), not a join step. The chair adds a
   prerelease row for the instrument's seat.
+
+## THE REACH LOST: 60 READS IN THREE SCOPES (READER SURVEY JOIN, 782f81ec1)
+
+The reader replayed the byte-frozen scan with each tree's own resolver, and the chair ruled at 22:31 UTC. This is the reader's
+count (PLAUSIBLE here: not re-executed by this seat).
+- The REGISTER differs by exactly the nine identities above. The REACH lost is **60 reads, all in `src/pdf/lib/viewModel.js`,
+  in three scopes:**
+  - **`summarySlice`** (lines 222-275): its `s`, the sort comparator's `a`, and the top-4 map's `npc`;
+  - **`overviewSlice`** (lines 345-451): its `s`, and the conflicts' `c` and institutions' `inst` callbacks;
+  - **`characterSentence`** (lines 944-948): its `npc`.
+- Nine of the 60 are findings. The other 51 read keys the corpus does write, so they are not findings today. But no future
+  reader with no writer in those three scopes can be seen.
+- **Nothing outside `viewModel.js` went dark, and no read changed shape.**
+- The prerelease row for the instrument's seat names the three scopes.
