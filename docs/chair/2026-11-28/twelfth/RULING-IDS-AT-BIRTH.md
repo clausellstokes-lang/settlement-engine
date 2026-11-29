@@ -45,3 +45,22 @@ never from a served record: a served roster is the veiled one and a reader's fir
 id-less served record keeps today's keys (`pickKeyOf`'s own rule) until its owner's next share.
 **ADDED TO THE INVENTORY:** PEOPLE's IDS ARE SPELLED FROM A HOUSE's NAME today ("npc_parish_church"). The design measures what a
 served person's id gives away (a hidden house; a renamed house's born name) and brings it in or names it out.
+
+## THE DESIGN IS IN (IDS-DESIGN, `lane/ids-design-2026-11-29` at 4f59c1358, `docs/chair/2026-11-29/ids/IDS-DESIGN.md`); ITS RULING READER STARTED (05:08 UTC on 2026-11-29)
+**THE ID's MAKING, as designed:** a new key `eid` (not `id`: 51 dormant `id` reads in 28 files and a name-derived `id` writer
+already exist) on every house and power row: h_/p_ + 16 hex of sha256(K|eid|kind|n), n its place in the roster at the birth's
+close, written last in `generateSettlementPipeline`, no draw, no name. Measured with K = `_seed`; to be built with K = a stretched
+key of the seed. Old towns mint at the owner's load where `_seed` is held, by stored roster order.
+**ITS NUMBERS (the seat's execution):** opaque on C and V without the seed (74,184 ids, 0 collisions, order concordance 0.506 /
+0.505, 0 hits in 636,486 catalogue and 612,048 wrong-key tries); WITH THE SEED KNOWN IT LEAKS EXACTLY WHAT A PLAIN COUNTER DOES.
+Stripped-equal 1,800 of 1,800; the Defense copies hold the id by reference (3,031 | 2,975): LL-5's match for free. The one-time
+re-deal: the honorific 11,538 | 10,670 cards (785 | 779 towns), the conflict hook 5 | 5 towns, the voices' power card 723 of 900 C
+towns; then a rename re-deals no pick. `eid` passes all four roads. The observed-shape gate: a reader alone red, a writer plus a
+reader exit 0. Writer-reach: 8 dark rows by its door. Also moved: the fork census control row, the espionage fence golden, THE
+COMMITTED ENGINE BUNDLE (the owner's). To the share veil: 302 served people's ids on 243 C towns spell a renamed power's born name;
+served veiled faces count hidden houses.
+**OPEN (its section 7):** the owner-load to save window; the mint time readable; lineage seeds; a coup keeps the eid; mintClaimedId's
+re-deal; a re-derivation with a changed roster; stored veil deltas; people's ids; spelling residuals; the engine bundle.
+**THE RULING READER:** "READER IDS-DESIGN", session_01ACmDYZNLTiZXYciT6Eq2sE, Fable 5.2 at max, `lane/reader-ids-design-2026-11-29`.
+ASKED OF BOTH: is a stretched function of the seed the right K at all, or a per-town secret minted at birth and never served?
+NOTHING IS BUILT BEFORE ITS WORD.

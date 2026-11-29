@@ -565,3 +565,8 @@ being executed; TOLD TO THE OWNER as not yet fully measured. On the prerelease l
   edge bundles go stale). The stretched served id is NOT built for production (it would change every shared page once, maps
   among them). FOUND BY THE WAY: A SHARED TOWN's MAP IS NOT THE OWNER's MAP today (2 of 12 equal): TELL THE OWNER; on the prerelease
   list; the ids' design takes it.** TABLE at e9758f9f6: its four reds cured; 31 of 34 pool walkers green, 3 the line's.
+- 05:08 UTC on 2026-11-29: **THE IDS' DESIGN IS IN (4f59c1358) AND ITS RULING READER IS STARTED** (session_01ACmDYZNLTiZXYciT6Eq2sE; Fable at max). The
+  question put to both: K as a stretch of the seed, or a per-town secret minted at birth and never served. **124b: (6)'s proof in;
+  a real red of the lane found (`engineChunkLazy`: `rulerKindLabel.js` unpinned): the pin ruled; THE BUILDER HANDS OVER (its
+  context is heavy): `HANDOVER-124b.md`, then "RENAME-BUILD 2" from its tip for K3-2 (7) and the TIP.** TWELVE SESSIONS OPEN (two
+  idle, one ending).
