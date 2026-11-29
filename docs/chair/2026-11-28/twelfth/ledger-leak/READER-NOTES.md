@@ -223,3 +223,57 @@ master and cure alike.
   the default veil hides leave: 652 entries on 72 towns, 633 of them a person's `secret.what`): right by rule 2, but its table
   says "DM share: moved 0", which is true of `galleryPayloadFor(shareDm)` only. `publicSafe.js :: bareUserEdits` says "Exported
   for galleryVeil.js", which does not import it.
+
+## 02:23 UTC on 2026-11-29: PATCH 3 (LL-6 as first built), received and judged; STOPPER 4; the first push ran no hook
+- RECEIVED as an incremental on patch 2 (two parts; the builder's erratum to part 1 applied mechanically: one line `---` for `-`):
+  sha256 d7b3f7c0da9beb9d90ed7d73424c611c9d5b9c9c590433a46e76caec22ac1655, 37,581 bytes: EQUAL; the whole regenerated: sha256
+  9f54eacb1c50948ba67eb646c29f4b44b5ed37d94649f667a641974cc00120a5, 131,110 bytes: EQUAL. Beyond patch 2 it changes
+  `ShareToGallery.jsx`, `useGalleryShareControls.js`, `galleryVeil.js` (one new function), the migration, the backfill, one test
+  file new and one moved, and its own account. `userEdits.js` is not touched: STOPPER 3 stands on patch 3.
+- ITS TESTS: 48 of 48 on its tree (4 files); its 5 LL-6 arms red on the patch 2 tree.
+- **STOPPER 4 (sent 02:06 UTC): `galleryVeil.js :: snapshotNeedsRefreeze` answers true whenever the switch is off**, so every "Save
+  gallery details" with the switch off re-takes the frozen copy from the town of today. Executed through the screen (scratch
+  `tests/reader/refreezeSideEffect.test.jsx` in a copy of the tree): a snapshot share that never revealed DM content, Manage
+  gallery, Save gallery details, nothing else touched: the copy sent is today's town, `at` = now; master re-writes the copy as
+  held. The alternative measured (scratch `work/h8-clamp.mjs`, 24 towns): the HELD copy clamped to its own public projection
+  `galleryPayloadFor(heldSnapshot, { shareDm: false, memberOverrides })`: identity on a public copy 24 of 24; a DM-wide copy 402
+  `secret` keys to 0 and equal to a fresh public freeze of the same record 24 of 24; one person revealed per member kept, equal 24
+  of 24. THE CHAIR AMENDED LL-6 at 02:12 on it (the cure never re-takes a snapshot from the town; the clamp; the switch turned on
+  as master does; red first; client and SQL proved equal on one fixture): PATCH 4 is to carry it.
+- MORE ARMS THROUGH THE SCREEN (scratch `work/refreezeArms.test.jsx`, the patch 3 tree against master's screen): (A) a mount with NO
+  town record (`saves.js` gives `settlement: null` for a row that is not active; `GalleryDetail.jsx` passes `ownedSave.settlement`),
+  the switch off: patch 3 DROPS the frozen copy (mode snapshot, no snapshot, `at` = now: the page then renders the live row);
+  master keeps it as held. (B) the switch turned ON: patch 3 re-freezes today's town DM-wide; master keeps the held public copy.
+  (C) the switch on and unchanged: as held on both. (D) a DM-wide copy, the switch turned off: patch 3 re-freezes today's town,
+  public; master keeps the DM-wide copy (the LL-6 fault). (E) a live share: no copy on both. With no saved tags the mount itself
+  throws on a null town on master too (`ShareToGallery.jsx :: suggestedTagsFor`, a default parameter does not cover null): not
+  the cure's.
+- PATCH 3's SQL (`out/h3-cure3.json`: master's chain, 203 files, then its 204 as a file: no error; 24 towns as anon): against patch
+  2 ONE column of one variant moves: a frozen DM snapshot with the switch off, `get_gallery_dossier.gallery_member_overrides`:
+  3,413 entries and 402 `secret` keys to 2,269 entries, ALL bare, 0 `secret` keys, and its hash EQUAL to the answer for the public
+  frozen copy of the same towns (24). Every other answer byte-equal to patch 2's. The sanitizer = patch 3's `toPublicSafe`, whole
+  document, 144 of 144. Catalogue as on patch 2.
+- THE SNAPSHOT READ ON SHAPES ITS TESTS DO NOT HOLD (scratch `work/h9-sql-p3.mjs`, 12 towns, 8 shapes, 96 rows, as anon): a public
+  frozen copy; one with a person revealed per member; a DM-wide copy with the switch off; that with one person revealed; that
+  with one person explicitly hidden: the answer EQUALS what patch 3's client freezes now with the same switch and overrides, 60 of
+  60; `secret` keys only on the revealed person (12 and 12); all ledger entries bare; the read twice = the read once 96 of 96; the
+  rest of the overrides (deltas, mode, `at`, the member entries) untouched 96 of 96. The owner's DM share (three shapes): byte-equal
+  to the stored row 36 of 36. THE BACKFILL's OWN COUNTS: `snapshots_to_rewrite` 60, `public_dm_wide_snapshots` 36: exactly the rows
+  it then rewrites (60; the 36 DM shares untouched); after it 0 and 0; a second run changes 0 rows; `secret` keys at rest in the
+  DM-wide copies 840 to 12 (the revealed person's); `updated_at` moves on every rewritten row (now said in its header).
+- COST of the read under PGlite (12 towns, `get_gallery_dossier` as anon on a snapshot share, total): 203: 7.6 s; patch 2: 8.3 s;
+  patch 3: 9.0 s (the copy now goes through the whole sanitizer as well as the row): about a fifth more than master.
+- A FREEZE IS THE PAGE's, NOT THE WIRE's (master and every patch): a snapshot share whose live row has moved on since the freeze:
+  the later text is in `get_gallery_dossier.data` of the same answer 12 of 12 (in the frozen copy 0). With finding 5 (no server
+  veil): what a reader's page does not show is still in the answer the server gives.
+- LL-6 AT THE PAGE's MODEL (scratch `work/h10-ll6-page-model.mjs`, 72 towns): master's page built from a DM-wide copy under a switch
+  now off IS its page from the public copy, 72 of 72 (72 of 72 with a person revealed); patch 3's differs from master's only under
+  `_userEdits` and `_authored`, 72 of 72; `secret` keys in either page model 0. Its account's "the page moves 0 lines" holds.
+- THE CLIENT CHANNELS ON PATCH 3 (`out/h1-cure3.json`, 72 towns, three routes): every channel byte-equal to patch 2's (22 of 22
+  hashes on the two routes that run held); the owner's record, `full: true`, `galleryPayloadFor(shareDm)` equal to master's on all
+  three routes; the stale copies 3,493 (LL-5 is not in patch 3).
+- THE TABLE ITSELF: the policy "Public dossiers are world-readable" (008) is dropped by 020 and nothing re-creates it; the one
+  select policy left is the owner's (by reading; under PGlite anon is refused the table outright, which is the scaffold's grants).
+- NOT RUN ON PATCH 3: the gates and the mutants of its re-freeze rule (the rule is replaced in patch 4).
+- MY OWN LAPSE: the first push of these notes (928e26495) ran NO hook: the husky shims existed only in my first worktree. Not
+  `--no-verify`; the same effect. Told to the chair at 02:06; `npx husky` run in the push worktree; recorded by the chair.
