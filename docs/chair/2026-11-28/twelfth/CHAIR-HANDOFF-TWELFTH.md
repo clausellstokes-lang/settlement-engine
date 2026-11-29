@@ -434,3 +434,7 @@ are in the lanes' files (`rename/RULINGS-RENAME-BUILD.md`, `survey/RULINGS-*.md`
 - 02:56 UTC on 2026-11-29: **124c: K2-12 closed on the lived world** (old-name lines to 0 on every campaign surface; 2,087 leaves to 0). **Its STOP on
   the observed-shape-readers gate ruled:** (1) by the explained-writer door; (2) THE CHAIR DECLARED `config on save` an
   explained-writer exemption (save-time-writer, `lib/saves.js`): the product's rows carry it, the corpus's shape does not.
+- 03:00 UTC on 2026-11-29: **124b: K3-2 (5) amended** (`dmKind` is stripped on the public roads and travels on the owner-opted DM share; no migration;
+  `guild` and `thievesGuild` built under it). **124c: K7 NOT BUILT IN THIS RELEASE** (the product has no house rename; the class
+  behind it, a house's kind read from its name in 56 files, is the cost of that door: a guard test and the condition recorded).
+  READER VOICES 2 installed; base and tip build.

@@ -673,3 +673,20 @@ none; the rename's read of the row's `config` (K2-11) is a true read, and withou
 The four other files holding it as ordinary debt are not touched by hand; the tail reports what the door does to them. The gate
 is run before every report that names a tip. K9 gains a second blind spot of the instrument: what a product save row carries that
 the corpus's save shape lacks.
+
+### K3-2 (5) AMENDED ON 124b's STOP; K7 NOT BUILT IN THIS RELEASE (03:00 UTC on 2026-11-29)
+**K3-2 (5), 124b's execution in pglite on the net-current sanitizer text and through `toPublicSafe`** (a criminal power holding
+`dmKind: { guild: true, thievesGuild: true }`): `_gallery_sanitize_public_json` (gallery, party link) STRIPS it; `toPublicSafe`
+default STRIPS it; `_gallery_dm_full_json` (the owner-opted DM share) KEEPS it; `toPublicSafe` `full: true` KEEPS it (full mode
+skips the recursive deny-list by design: it publishes the DM layer the owner opted into). RULED (a): NO `dmKind` ON THE PUBLIC
+ROADS; on the DM-share roads it travels as plot hooks do. No migration. `guild` and `thievesGuild` are built under `dmKind`; the
+test goes into the tree with the full-mode arms saying KEPT and why; whether a full share can hide a power at all is executed.
+124b at ab5bd80a0 holds craftPower, occupier and creditor.
+**K7, THE TAIL's MEASURE (`rename-tail/K7-MEASURE.md`; 300 + 300 small births, every catalogue house renamed by
+`applyInstitutionRenameToSettlement`):** THE PRODUCT HAS NO HOUSE RENAME TODAY (that writer has no caller in `src`;
+`CASCADE_WRITERS` holds `npc:name` alone). Births moved by the counterfactual 0 of 900 and 0 of 900; K7's own lines 1 (C) and 1
+(V); BUT the same renames move 528 lines on 27 C towns and 582 on 29 V towns: the wider class that reads a house's KIND from its
+name (`nativeSemanticName`, 56 files: 26 in the generators, 30 at view time). RULED: K7 IS NOT BUILT IN THIS RELEASE (a cure for
+a road no person can take). THE CONDITION RECORDED: the house-rename door (EM-R6, `institution:name`) must not open before the
+kind-from-name class is cured; a guard test pins that the door is shut and points at the measure. The tail says by execution
+whether any other road changes a house's name today (the ledger, an import, a custom house's editor): one would change this.
