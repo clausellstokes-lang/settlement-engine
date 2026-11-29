@@ -150,7 +150,7 @@ under `src` or `tests` is changed by this seat. **Judged:** the builder's "JOIN 
 | domainAnyCastBaseline | — | red 4 of 19 | 19 of 19 | cured, red first |
 | negativeAssertionAnchor | — | red 1 of 9 | 9 of 9 | cured, red first |
 | mutationCoverageManifest | — | red 1 (TOTALITY) | 10 of 10 | cured, red first |
-| writerReach | — | red on `isApproved on publicLegitimacy` (then the worker was killed for memory: a re-run owed) | 52 of 52 | cured, red first (partly read) |
+| writerReach | — | red 4 of 52 (re-run alone at 21:31 after a memory kill of the first run: the `isApproved` round-trip, `religious on stocks` stale in the bank, and the two mutant arms) | 52 of 52 | cured, red first |
 | wiringCensusDeclared | — | red 1 of 9 (1af285374) | 9 of 9 | cured, red first |
 | ledgerCitationIntegrity | 10 of 10 with the ledger ref | — | no ref: "no tests", exit 1; with `git fetch origin review-fixes-2026-07-08:review-fixes-2026-07-08`: 10 of 10 | the environment |
 
@@ -175,6 +175,58 @@ under `src` or `tests` is changed by this seat. **Judged:** the builder's "JOIN 
   `powerStructure.publicLegitimacy.isApproved`; the gate is called by `generateSettlementPDF.js` (the dossier PDF) and the web's
   `printRecordOf` callers, so that read now reaches exactly those two closures. The closures grew with the merged sources
   (web-display 809 → 813, dossier-pdf 665 → 679, …). No growth is hidden.
+
+- ALSO CONFIRMED on J: `proseWaveGate.walker` 44 of 44 (the 720 pin); `dossierStateProseProjection.contract` red 2 of 79 on J and
+  L alike, the same five pins (J measures 3,192, L 3,183, the pin 3,182): the owner's, named in the TIP, not re-recorded. My own
+  pushes ran the lane hook on J's code plus these notes: "typecheck-ratchet OK (167 error(s), ceiling 167)", "domain-strict ✓
+  (1113 errors, ceiling 1113)", lint exit 0: the TIP's typecheck figures hold.
+
+## PAGES: OWNER AND SHARED, THE JOIN AGAINST THE LINE AND AGAINST FINAL: EVERY MOVED LINE IS A RULED UNIT's (written 21:33 UTC)
+
+- THE INSTRUMENT (`rs/pages.census.jsx`, run by vitest rooted at each tree, never committed): each town born and stamped as the
+  census does it, then rendered twice through the real `OutputContainer` and walked by the census's own `walkDossier` (every
+  group, sub-tab and disclosure): (1) the OWNER's page; (2) the DEFAULT SHARED PAGE, the party link under the default veil
+  (`projectShareVeil(toPublicSafe(owner), writeShareVeil(null, []))`, mounted `readOnly playerView` as `PublicDossierView` mounts
+  it, the store holding the projection). THE SAMPLE: 158 towns (C 77, V 81): every 20th seed of each size and corpus (96), the 28
+  towns the rulings name (V dp-city-8, dp-city-104, dp-city-143, dp-city-147, dp-metropolis-8, -89, -120, -136, dp-town-100,
+  dp-thorp-41, -66, dp-hamlet-84, -106, C dp-thorp-13, dp-hamlet-26, -33, -58, dp-village-94, …) and every 8th of the 343 towns
+  whose stamp the survey moves (69 of the sample are stamp-moved). FIVE TREES: L, F, J and two scratch merges made by `git
+  merge-tree` with no ref: LT = the line + TABLE (3196b859c), LF = the line + FINAL (6d5076587); both merge with conflicts in tests
+  and registers only, none under `src`; every `src` file of J equals LT's or LF's but the three the join itself wrote
+  (`ownWords.js`, `publicProse.js`: try 2, proven equal above; `defense.generated.js`: both lanes' lines). 790 renders, every worker
+  exit 0.
+- J AGAINST L: 734 lines move (owner +191 −178 in 114 towns; shared +189 −176 in 113). EVERY ONE is found moved the same way on LT
+  (TABLE: 149 owner, 149 shared) or on LF (FINAL: 220 owner, 216 shared); none on both; NONE ON NEITHER. The converse: TABLE's 298
+  moves are all on J; FINAL's 438 are all on J but two, and those two are an artifact of my harness (below). So the join's page =
+  the line + TABLE's moves + FINAL's moves, exactly: no line of the join is an interaction of the two lanes.
+- J AGAINST F: 23,390 lines move (every town): 11,779 owner and 11,365 shared on BOTH LT and LF (point 124's re-key, landed); 120
+  owner and 120 shared on LT only (TABLE's units on the line's key); 4 owner and 2 shared on LF only (FINAL's units on the line's
+  key: V dp-city-89 draws Very Safe #2, V dp-metropolis-19 #1; and the two artifact lines); NONE ON NEITHER.
+- THE ARTIFACT, said so nobody reads it as a finding: the Power tab's "Patron deity / Assign a patron god … Upgrade to premium"
+  panel is missing on the FIRST town each render worker draws (C dp-thorp-0, -20, -40), differently per tree (present on 155 to 158
+  of 158 Power tabs): a lazy panel not loaded before the walker reads it. Nothing else moves that way.
+- THE RULED UNITS, BY TAB (J against L; owner unless said):
+  | side | tab | lines | the unit, read off the moved text |
+  |---|---|---|---|
+  | TABLE | Daily Life | 108 (+ shared 108) | the standing tile: COMFORTABLE v4 "…nobody here keeps more in store than the coming season needs" gives way to v6 "…with no money set aside for a bad one" (S-B2 / S-B-3); PROSPEROUS v5/v7 "Nothing … is left to fall into disrepair for want of money" give way beside `nothing laid by` (U2-b); "…comfortable to look at, and it owes money all the same" (U2) |
+  | TABLE | Economics | 25 (+25) | the rung lines say the debt where the place owes one ("…neither rich nor poor, but it owes money…", "…goes to pay what it owes") (S-D U1–U3, 122-B-5's reader) |
+  | TABLE | Defense | 16 (+16) | the Economic Survival row: "…has money in hand, but it is owed elsewhere…" in place of "…money in hand: the city can buy what a bad season needs…" (S-B2's DS-DEF-2 STRONG v14, U2) |
+  | FINAL | Economics | 138 (+138) | the food line beside a thin store: "…with some to put by against a bad year" becomes "…though little of it is kept for a bad year" (S-D food, the 15:45 ruling) |
+  | FINAL | Defense | 40 (shared 56) | "…and there is little crime" becomes "…what crime there is keeps to the back rooms" and "…but crime is rising all the same" (Y1-d); the chair's v8 "…still a safe place by any fair count, but there has been more theft and trouble of late…" (Y2-b); #4 "no gang has formed" gone beside organised crime (Y2-c); the shared page's extra 16 are the reader's own safety line, veil-invariant (Y1-b) |
+  | FINAL | Daily Life | 10 (+10) | the calm pool beside a wave gives way to C8 "Little has changed of late, except that people lock up more carefully than they used to." (Y2-d, the chair's words) |
+  | FINAL | Institutions | 12 (+12) | a house's stored description re-answered on the final record: the Charcoal burner's kilns ("Kiln crews in the surrounding woodland…"), the Customs house "by road or harbour" (S-A-1 owner, S-E-2 reader) |
+  | FINAL | Crisis | 8 | the religious conversion's hook: "The contested religious authority has left a gap…" becomes the twin "With the faith in dispute…" (S-E-3-a) |
+  | FINAL | Plot Hooks | 8 | stored guild hooks refused on the final record give way to their siblings (S-A-2) |
+- A COARSE TEXT CHECK OF THE SHARED PAGES, WHICH THE CENSUS DOES NOT READ (`rs/clash.py`: the table's two `said` rows verbatim, and
+  my own phrase pairs for the crime-wave family and guild): crime wave beside a calm claim falls from 5 owner and 5 shared pages on
+  L to 0 and 0 on J (FINAL's Y2 cures; 0 on F too); guild beside no guild is 5 owner and 1 shared on L, F and J alike, and the
+  only real one is V dp-hamlet-84's history line (the census's banked guild row); the others are a person titled "Guildmaster"
+  beside a contact "with no guild behind it". The `place debt` patterns match 67 to 70 pages on every tree, all noise ("owes" is a
+  debt between two people in a relationship line). NO shared page on J contradicts itself in a way this check can see that L's
+  does not.
+- SHARED PAGES' OWN LINES: lines a shared page prints that its owner's page does not, J against L: 14 new, all on the Defense tab,
+  all FINAL's reader safety line ("The garrison and city watch keeps order in the streets. …", "The militia keeps order here. …");
+  0 lost. Each reads as the surveyor would say it (no hidden house named).
 
 ## RECORDS (CONFIRMED, written 20:57 UTC): BIRTHS 0 OF 1,800 MOVED, ON EVERY TREE
 
