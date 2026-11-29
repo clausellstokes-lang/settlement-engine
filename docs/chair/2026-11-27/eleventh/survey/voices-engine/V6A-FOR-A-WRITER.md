@@ -17,12 +17,15 @@ this seat's scratch probe (rmeasure's plan-C.json and plan-V.json, every row bor
 | crisis.seat | cautious | no line of the pool takes this mouth | none | 7 |
 | crisis.seat | dismissive | no line of the pool takes this mouth | none | 1 |
 
-- `crisis.seat` (33: the politically fractured seat 23, the succession void 10): its five lines all take the `not-seat` mouth
-  alone, and the first of the card's order is its first tier, the crisis's cast, a member of the seat; so the card passes
-  to the next tier (35 of the 43 cards pass from tier 0 to tier 1). A writer's line the seat's own could say (`member` or
-  `anyone`) would let the cast speak first; the ruling V-2 rules who may voice the doubt.
-- `crisis.rising` (10, all transactional): the record refuses `crisis: slave_revolt` (the transactional versions declare
-  the kind they fit, V-4 (E)); a transactional version for the slave revolt would let the first speak.
+- `crisis.seat` (33: the politically fractured seat 23, the succession void 10): NOT A GAP (the chair, 02:38 UTC
+  2026-11-29). Its five lines take the `not-seat` mouth alone BY RULING V-2 (the seat's own do not voice the doubt about
+  the seat), and the first of the card's order is its first tier, the crisis's cast, a member of the seat; the card passing
+  to the next tier is the design working (35 of the 43 cards pass from tier 0 to tier 1). No line is written; a line a
+  member of a split seat could say for their own side is new content, after the release.
+- `crisis.rising` (10, all transactional, ALL ON THE INSURGENCY card `crisis.insurgency`): the first of the order is of the
+  seat, so only the pool's one `anyone` line (`SAID.crisis.rising.2`) takes them, and its transactional version declares
+  `crisis: slave_revolt` alone (V-4 (E)); so the record refuses it under the insurgency. ONE VERSION IS OWED (the chair,
+  02:38): a transactional version an `anyone` line can say under the insurgency; its words go to the chair.
 - The chair's known list named the inn pools (14) and crisis.rising 4: at this tip no inn pool appears (0), and
   crisis.rising 10; the tier-first sort of V-8 (7) and V-6 together change who stands first (a difference, said).
 
