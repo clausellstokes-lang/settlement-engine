@@ -8,7 +8,7 @@
   "The reviewable slice is computed by RULE (reviewableDark), never hand-listed."
  ],
  "schema": 1,
- "frozenAtSha": "06e3330355d2c95d5a041a74e1536bfa1809a88d",
+ "frozenAtSha": "e96d801a82f6ebca217fad018065783927f893fe",
  "charter": "§18.1 WRWALKER Car 1 (HORIZON) — chair-signed vetoably at the INSTR-WRW pre-stage",
  "minRows": 40,
  "corpusMeta": {
@@ -24,7 +24,7 @@
  },
  "shapesDigest": "76c3328f29b5839fe75ce216097da837ec7fc19a477210d6826a37ed0c525173",
  "detectorDigest": "ef804a6642b3a2a2045c233036156113bf391d135a8edd59ff81c061bde34893",
- "verdictDigest": "8adc4394c35b4cb34211656d0525815c57464dda4cd0057448b1ecaa39df96f1",
+ "verdictDigest": "aa561c8f58b072b25c781cc4b61bc28cd2f49ce72c5b372f82317ea32c3dd7c5",
  "surfaceRoots": {
   "web": [
    "src/main.jsx"
@@ -73,11 +73,11 @@
  ],
  "closureSizes": {
   "web-display": 809,
-  "web-transitive": 1109,
-  "dossier-pdf": 665,
-  "campaign-pdf": 231,
-  "world-book": 246,
-  "foundry": 536,
+  "web-transitive": 1110,
+  "dossier-pdf": 666,
+  "campaign-pdf": 232,
+  "world-book": 247,
+  "foundry": 537,
   "json-export": 12,
   "news": 29
  },
@@ -91,14 +91,14 @@
   "knownShapes": 545
  },
  "scanStats": {
-  "files": 1919,
-  "sites": 44939,
-  "propRead": 42651,
+  "files": 1920,
+  "sites": 44964,
+  "propRead": 42672,
   "elemRead": 2,
-  "destructure": 2262,
-  "inOp": 24,
-  "rGrades": 8113,
-  "nGrades": 1901310,
+  "destructure": 2263,
+  "inOp": 27,
+  "rGrades": 8112,
+  "nGrades": 1901950,
   "resolvedReceivers": 9015
  },
  "registerDigest": "66919206e4d932964430d33786b44f7d6de17566cc52e83fc5ee83647e2cfbf5",
@@ -20748,7 +20748,7 @@
   "last on stocks": "web-display=N web-transitive=N",
   "merchant on stocks": "",
   "military on stocks": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
-  "noble on stocks": "dossier-pdf=N foundry=N web-display=N",
+  "noble on stocks": "campaign-pdf=N dossier-pdf=N foundry=N web-transitive=N world-book=N",
   "religious on stocks": "",
   "residential on stocks": "",
   "since on stocks": "dossier-pdf=N foundry=N web-display=N web-transitive=N",

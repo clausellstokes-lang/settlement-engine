@@ -1,0 +1,3 @@
+writer-reach WRITE — cohort 1366 → 1366; 0 stale folded out; 0 registered rows now lit.
+WRWALKER HOLD — judged 12726 · LIT 705 · LIT-NAME 10615 · DARK 1406 (reviewable 396) · pending-surface debt: none
+[gate-tail] exit: 0 (the gate's own status, not a pipe's)
