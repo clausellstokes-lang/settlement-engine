@@ -1,4 +1,4 @@
-# RENAME-TAIL STATE (point 124c; branch lane/stack-124c-rename-tail-2026-11-29, cut at d41511438; at 05:47 UTC on 2026-11-29)
+# RENAME-TAIL STATE (point 124c; branch lane/stack-124c-rename-tail-2026-11-29, cut at d41511438; at 06:35 UTC on 2026-11-29)
 
 Written so a FRESH seat on another account can resume from this branch alone. The seat answers to the twelfth chair
 (session_01ACmDYYKmPYRrgSezWjBisz) by `mcp__claude-code-remote__send_message`: at most 300 words, CONFIRMED for what was run,
@@ -53,10 +53,10 @@ PLAUSIBLE for what was read. Every hour written comes from `date -u` in the same
 - **K10-MEASURE.md** (ruled built), and **K11-MEASURE.md** (measured, not yet reported).
 
 ## IN FLIGHT (at this minute)
-- K10's PROOF BY RENDER on all C and V:
-  - the script `scratchpad/k9sr/k10cure.sh` renders base (05824de4c in the scratch worktree ../base) and cure (this tree);
-  - the harness `tools/k10-harness.jsx`, with per-line hashes;
-  - the chair's test: doubled lines C 17 / V 42 to 0, and lines moved equal to the doubled lines.
+- Nothing runs. K10's render proof is DONE (5d3b7352a: C 17 -> 0, V 42 -> 0; moved lines = doubled lines). K12 is MEASURED
+  (cda67cfa7, K12-MEASURE.md): the person's rename rewrites no stored sentence, and the page prints the old name. That was
+  reported to the chair as a surprise; THE TIP WAITS ON ITS RULING. typecheck:ratchet 167/167 and typecheck:domain:strict
+  1113/1113 are green at cda67cfa7. The tests/lint pass each alone is HELD until the ruling: a K12 cure would move src.
 
 ## OWED, IN THIS ORDER (the chair, 05:13)
 1. **K10's render proof** (above), then report.
