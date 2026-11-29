@@ -189,6 +189,19 @@ function withoutKind(f) {
 }
 
 /**
+ * POINT 124b K3-2 (7) (the chair's ruling of 06:28 UTC on 2026-11-29): the kind a power holds once it NO LONGER GOVERNS: its kind
+ * less the governing-only verdicts `ruler`, `body` and `office` (`facts/powerKind.js :: kindFromName` writes them on the governing
+ * power alone; their readers read the governing row's kind alone). Its identity verdicts and its dm keys stay. Pure.
+ * @template T @param {T} f @returns {T}
+ */
+function withoutGoverningVerdicts(f) {
+  const kind = f && typeof f === 'object' ? /** @type {{ kind?: unknown }} */ (f).kind : undefined;
+  if (!kind || typeof kind !== 'object' || Array.isArray(kind)) return f;
+  const { ruler: _r, body: _b, office: _o, ...held } = /** @type {Record<string, unknown>} */ (kind);
+  return /** @type {T} */ (/** @type {unknown} */ ({ .../** @type {object} */ (f), kind: held }));
+}
+
+/**
  * The faction entry currently carrying the governing seat.
  * @param {RulingPowerSettlement | null | undefined} settlement
  * @returns {RulingFaction | null}
@@ -601,8 +614,9 @@ export function transferRulingPower(settlement, newPowerName, opts = {}) {
   // ⛔ NO INVENTED POWER DELTA. The house lost the seat, not its wealth or its people,
   // and how far a fall costs a house is a tuning judgment no lane may sign.
   const { id: _seatSlotId, ...houseFacts } = /** @type {RulingFaction & {id?: string}} */ (governing);
+  // K3-2 (7): the house no longer governs, so its kind keeps no governing-only verdict (it predates the governing-only writer)
   const rosterFactions = demoted ? [...nextFactions, {
-    ...houseFacts,
+    ...withoutGoverningVerdicts(houseFacts),
     faction: fromGovernment,
     ...(governing.name != null ? { name: fromGovernment } : {}),
     isGoverning: false,
