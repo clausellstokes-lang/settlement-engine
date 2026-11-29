@@ -9,6 +9,11 @@
  *   ARM 2. EVERY importer of `buildViewModel`, `SettlementPDF` or the campaign book outside `src/pdf/**` is one this file names, and each
  *          gates: it calls `printRecordOf(` itself, or (the Foundry module, which may not reach the tables) every
  *          file that imports IT calls `printRecordOf(`. A new importer is red until it is named here and gates.
+ *   ARM 3. S-E-1-b (the chair's ruling of 03:14 UTC, 2026-11-29; the survey's reader, finding 2): `printRecordOf` with NO audience
+ *          hands back the record AS STORED (it fails closed for the veil and OPEN for the gate), so a caller that drops its
+ *          audience turned the gate off on its surface and no test reddened (the PDF, Foundry, the campaign and world books, the
+ *          owner's search, and `OutputContainer` handing `TableView` none). Every `printRecordOf(` call under src/ states its
+ *          audience (the call names `audience`), and every `<TableView` mount passes `audience=`.
  */
 import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -63,5 +68,34 @@ describe('S-A-2: the PDF worker and Foundry carry no table', () => {
       }
     }
     expect(failures).toEqual([]);
+  });
+
+  it('ARM 3 (S-E-1-b): every printRecordOf( call states its audience, and every <TableView mount passes one', () => {
+    /** the text of the call (balanced parentheses) or the element (to its closing `>` at brace depth 0) starting at `at` */
+    const spanAt = (src, at) => {
+      if (src[at] === '<') { let d = 0; for (let k = at; k < src.length; k++) { const c = src[k]; if (c === '{') d++; else if (c === '}') d--; else if (c === '>' && d === 0) return src.slice(at, k + 1); } return src.slice(at, at + 600); }
+      let depth = 0;
+      for (let k = src.indexOf('(', at); k >= 0 && k < src.length; k++) { if (src[k] === '(') depth++; else if (src[k] === ')' && --depth === 0) return src.slice(at, k + 1); }
+      return src.slice(at, at + 600);
+    };
+    const missing = []; let calls = 0; let mounts = 0;
+    for (const f of srcFiles()) {
+      const r = rel(f);
+      if (r === 'src/domain/display/printRecord.js') continue; // the gate itself
+      const src = readFileSync(f, 'utf8');
+      for (const m of src.matchAll(/\bprintRecordOf\(|<TableView\b/g)) {
+        const lineStart = src.lastIndexOf('\n', m.index) + 1;
+        if (/^\s*(\*|\/\/)/.test(src.slice(lineStart, m.index))) continue; // a comment
+        if (/function\s$/.test(src.slice(Math.max(0, m.index - 9), m.index))) continue; // a definition
+        if (src.slice(Math.max(0, m.index - 1), m.index) === '`') continue; // a name quoted in prose
+        const span = spanAt(src, m.index);
+        if (m[0] === '<TableView') { mounts++; if (!/\baudience\s*=/.test(span)) missing.push(`${r}: ${span.slice(0, 90).replace(/\s+/g, ' ')}`); continue; }
+        calls++;
+        if (!span.includes('audience')) missing.push(`${r}: ${span.slice(0, 90).replace(/\s+/g, ' ')}`);
+      }
+    }
+    expect(calls, 'NOT VACUOUS: the callers (the PDF, Foundry, the campaign and world books, the search, Table View, Session Mode, the History tab)').toBeGreaterThanOrEqual(8);
+    expect(mounts, 'NOT VACUOUS: OutputContainer mounts Table View').toBeGreaterThanOrEqual(1);
+    expect(missing, 'state the audience: owner (the owner\'s surfaces and documents) or reader; none hands back the record as stored, the gate off').toEqual([]);
   });
 });
