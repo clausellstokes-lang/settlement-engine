@@ -775,3 +775,20 @@ the column's name reaches a generation or a page; no born town's tick moves, 600
 senior guild master), the senior guild master and First Magnate"): 39 lines on V's 6 sampled towns; counted on all C and V first.
 **K11 (measure only):** a map-imported town's tick re-derives from the RESOLVED config, which `assembleSettlement.js:182` calls
 never a valid generation input (PLAUSIBLE).
+
+### 124b HANDED OVER AND RESUMED; K3-2 (7) FINAL SHAPE: `dmFace` ALONE; 124c: K2-11 AMENDED BUILT, K10 RULED, K12 (05:37 UTC on 2026-11-29)
+**THE FIRST SEAT's LAST (e8a81a49b; it has ended):** (6)'s proof in distribution ("the local underworld" 0 | 0 | 0, it was 11 C and
+13 V; secrets naming a criminal guild inside the never-renamed spread); A REAL RED OF THE LANE: `tests/build/engineChunkLazy`
+(`/src/domain/facts/rulerKindLabel.js` unpinned since 952b66bd9): THE PIN in `vite.config.js`'s `manualChunks` (c03b448b8): first
+paint 1,202,242 / 383,686 / 322,061 before and after, delta 0; 124b against the join's tip +2,952 / +1,053 / +697 (the owner's to
+sign); `tests/build` whole: the base's 13. `HANDOVER-124b.md`, STATE.md, `K3-2-6-PROOF.md`.
+**"RENAME-BUILD 2"** (session_01ACmDYXyMZBYJ897XHWP6mF). It named the leaderless enum first and found: 13 of its 15 ids are one born
+name each and the id would stay served after the stress ends. RULED: the answer is OWNER-ONLY; THE SHARED PAGE DOES NOT PRINT THE
+LEADERLESS LINE (the surveyor does not know how a body runs itself inside). It then found `dmLeaderless` would have NO READER (the
+owner's page reaches the line through `dmFace`'s row). **FINAL SHAPE: `kind.dmFace` ALONE; no enum, no `dmLeaderless`; `face`
+leaves `TRAVELLING_KIND_KEYS`; NO LEGACY READER for a bare `face` (nothing released ever stored it); `dmArchetype` as ruled.**
+**124c:** K2-11 AMENDED BUILT at ce0a02d5c (the one reader carries the record's `name`, not `customName`: the seat's deviation,
+accepted; the gate exits 0; 600 of 600 born towns' ticks unmoved on each column shape; the door moved one row). K10 RULED TO BUILD:
+the doubled role (C 17 lines on 8 towns, V 42 on 12) by ONE view-time helper used by every composer of a name with a role. K12
+(measure): a bracket-stripped possessive stored at birth survives the person's rename. The preview road
+(`campaignContentBindingSession.js:48`) decided by execution.

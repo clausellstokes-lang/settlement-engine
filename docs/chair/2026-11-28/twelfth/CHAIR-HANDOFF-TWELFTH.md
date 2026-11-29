@@ -588,3 +588,18 @@ being executed; TOLD TO THE OWNER as not yet fully measured. On the prerelease l
   a role and a lever naming a hidden house) into revision 4; a like-named POWER is not hidden (the share lane's; the owner told);
   the chair's LL-9 (a) sentence corrected (no editor for the twin fields; 114 of 272 towns).** IDS-DESIGN's answer on K: the
   stretched K (a seed-knowing reader regenerates every born row anyway); the ruling reader's view awaited.
+
+## W11. THE CHECK-IN AT 05:37 UTC on 2026-11-29 (the full picture is `twelfth/RESUME-IF-THIS-ACCOUNT-RUNS-OUT.md`, written 05:2x on the owner's word to push everything)
+**THE LINE:** 45e4e1f93, unmoved. **PUSHED, tips on origin:** FINAL 6a50fe8c3 (05:10; its confirmation of the push owed); TABLE
+b232f0dfc; the survey's reader f9e44e3be (idle); VOICES e4e9342ab (WIP patches for (10) and items 7, 9; RESUME.md); READER VOICES 2
+d5575c682; 124b e8a81a49b (the handover; RENAME-BUILD 2 building on it); 124c ce0a02d5c (its confirmation owed); the leak's
+reader 529a49bff (its notes since 03:23 NOT pushed: asked); RANGE-BUILD 58bd0aeb3 (its STATE owed); IDS-DESIGN c514526b7.
+**NOTHING PUSHED YET:** READER RANGE-WORDS; READER IDS-DESIGN (both started within the hour; told to push as they go).
+**CANNOT BE PUSHED:** the leak's cure (the builder's commits refused): `/home/user/LEDGER-LEAK-STATE.txt` in its container holds
+the whole of it; the owner's four steps in that session are the way.
+**THIS HOUR's RULINGS, each in its lane's file:** the seed's oracle measured whole and ruled; "patch 7" (7a with the cure; the
+stretched id not for production); LL-7's names narrowed, LL-11, the account's corrections; V-9 (12) (the planner changes; the
+chair's ruling (i) reversed) and (13); the calm pool and C8; TABLE's four reds; K2-11 amended built; K10; point 125's plan (new
+lines for new births; the original at the head); the ids' design and its ruling reader; 124b's final shape (`dmFace` alone).
+**WITH THE OWNER:** the commit inside LEDGER-LEAK; later, as drafts: the typed-seed sentences, towns already public from a
+guessable seed, old towns' maps (the owner's and the reader's differ today; making them one changes one side once).
