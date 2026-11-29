@@ -1,0 +1,31 @@
+// Row 38-40 again, with the concentration lines told apart from the lines that agree.
+import { readFileSync } from 'node:fs';
+import { count, top, S } from './lib.mjs';
+const inj = JSON.parse(readFileSync(`${S}/probe/pp-inj.json`, 'utf8')); const facts = JSON.parse(readFileSync(`${S}/probe/facts.json`, 'utf8'));
+const CONC = /turns on the one thing|comes from a single source|the one source brings in|one source stands far above|depends on one source of income|lives largely on one source/;
+const SAME = /a bad year in any one of them would hurt without ruining it|could not stand losing several at once/;
+let reach = 0, conc = 0, same = 0, r38 = 0, r38conc = 0, r38same = 0; const exC = [], exS = []; const crafts = new Map(); let small = 0, noShop = 0; const exNo = []; let r40 = 0, r40no = 0; const ex40 = []; let r39small = 0, r39 = 0; const ex39 = [];
+for (const [id, tabs] of Object.entries(inj)) {
+  const eco = tabs.economics || {}; const post = eco['economics.exportPosture']; if (!post) continue;
+  // the established posture's own lines (the six ordinary ones and the three drafts that print)
+  if (!/sells more than one thing|no two of them are the same|not always the same thing|carry several kinds of goods|for more than one thing|usually leaves with two or three|has a bad year, the others help carry it|argue over which of them matters most|are not all of one kind|several trades selling outward before the siege|more than one trade sending goods out|every trade .* sells outward is judged/.test(post)) continue;
+  reach++; const f = facts[id]; const rest = Object.entries(eco).filter(([k]) => k !== 'economics.exportPosture').map(([, v]) => v).join(' ');
+  const c = CONC.test(rest), s = SAME.test(rest); if (c) conc++; if (s) same++;
+  const is38 = /has a bad year, the others help carry it/.test(post), is39 = /argue over which/.test(post), is40 = /are not all of one kind/.test(post);
+  if (is38) { r38++; if (c) { r38conc++; exC.push(id); } if (s) { r38same++; exS.push(id); } }
+  const shops = f.inst.filter(([n, cat]) => cat === 'Crafts' && !/^Access to/i.test(n)).map(([n]) => n);
+  if (['thorp', 'hamlet'].includes(f.tier)) { small++; for (const n of shops) count(crafts, n); }
+  if (!shops.length) { noShop++; if (exNo.length < 4) exNo.push(id); }
+  if (is40) { r40++; if (!shops.length) { r40no++; ex40.push(id); } }
+  if (is39) { r39++; if (f.pop <= 60) { r39small++; ex39.push(id); } }
+}
+const nm = (i) => `${i} ${facts[i].name} (${facts[i].tier}, pop ${facts[i].pop})`;
+console.log(`reach ${reach}; the same tab says the living leans on one source: ${conc}; the same tab already says a bad year in one trade would not ruin it: ${same}`);
+console.log(`R38 printed ${r38}: beside a one-source line ${r38conc} (${exC.slice(0, 3).map(nm).join('; ')}); beside the line that already says it ${r38same} (${exS.slice(0, 2).map(nm).join('; ')})`);
+for (const i of [exC[0], exS[0]]) console.log(`   ${i}: [commercialProfile] ${inj[i].economics['economics.commercialProfile']}\n      [exportPosture] ${inj[i].economics['economics.exportPosture']}`);
+console.log(`thorps and hamlets in reach ${small}; reach pages with no craft house of their own (only "Access to ..." rows or none): ${noShop} (${exNo.map(nm).join('; ')})`);
+console.log('   craft houses in the thorps and hamlets of reach: ' + top(crafts, 30).map(([a, b]) => `${a} ${b}`).join(' | '));
+console.log(`R40 printed ${r40}: on a page with no craft house of its own ${r40no} (${ex40.slice(0, 3).map(nm).join('; ')})`);
+for (const i of ex40.slice(0, 2)) console.log(`   ${i}: exports ${facts[i].exports.join(', ')}; roster: ${facts[i].inst.map(([n]) => n).join(', ')}`);
+console.log(`R39 printed ${r39}: in a place of sixty people or fewer ${r39small} (${ex39.slice(0, 3).map(nm).join('; ')})`);
+for (const i of ex39.slice(0, 2)) console.log(`   ${i}: exports ${facts[i].exports.join(', ')}; roster: ${facts[i].inst.map(([n]) => n).join(', ')}`);

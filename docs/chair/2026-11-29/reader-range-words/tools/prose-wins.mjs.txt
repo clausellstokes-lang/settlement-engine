@@ -1,0 +1,27 @@
+// The nine state-prose pools: reach on the base tree, and where each drafted line prints once placed (the scratch tree's own composer).
+import { readFileSync, writeFileSync } from 'node:fs';
+import { templateRe, count, S } from './lib.mjs';
+const C = JSON.parse(readFileSync(`${S}/drafts/C.json`, 'utf8'));
+const base = JSON.parse(readFileSync(`${S}/probe/pp-base.json`, 'utf8')), inj = JSON.parse(readFileSync(`${S}/probe/pp-inj.json`, 'utf8'));
+const mods = { economy: await import(`${S}/inj/src/data/dossierStateProse/economy.generated.js`), defense: await import(`${S}/inj/src/data/dossierStateProse/defense.generated.js`), general: await import(`${S}/inj/src/data/dossierStateProse/general.generated.js`) };
+// the composer speaks "the town" in the place's own noun, so a template's "town" may print as another tier word
+const tierRe = (text) => { const { re, slots } = templateRe(text); return { re: new RegExp(re.source.replace(/\btown\b/g, '(?:thorp|hamlet|village|town|city|metropolis)')), slots }; };
+const flat = (tabs) => Object.entries(tabs).flatMap(([tab, m]) => Object.entries(m).map(([mount, text]) => ({ mount, text })));
+const out = {};
+const rows = C.filter((r) => r.key.includes('dossierStateProse'));
+const pools = [...new Set(rows.map((r) => r.key))];
+for (const key of pools) {
+  const [, file, id, pool] = /dossierStateProse\/(\w+)\.generated\.js :: \w+\.(DS-[A-Z]+-\d+)\.pools\.(.*)$/.exec(key);
+  const block = Object.values(mods[file])[0][id]; const p = block.pools[pool]; const vs = (Array.isArray(p) ? p : p.variants).map((v) => ({ vid: v.vid, text: v.text, ...tierRe(v.text) }));
+  const mine = rows.filter((r) => r.key === key).map((r) => r['new line']);
+  const res = { reach: 0, bySize: {}, wins: {}, ex: {}, fills: {}, mounts: {} };
+  for (const id2 of Object.keys(base)) {
+    const size = id2.split('-')[1];
+    const bHit = flat(base[id2]).find((x) => vs.some((v) => !mine.includes(v.text) && v.re.test(x.text)));
+    if (bHit) { res.reach++; res.bySize[size] = (res.bySize[size] || 0) + 1; res.mounts[bHit.mount] = (res.mounts[bHit.mount] || 0) + 1; }
+    for (const x of flat(inj[id2])) for (const v of vs) { if (!mine.includes(v.text)) continue; const m = v.re.exec(x.text); if (!m) continue; const n = rows.find((r) => r.key === key && r['new line'] === v.text).n; res.wins[n] = (res.wins[n] || 0) + 1; (res.ex[n] ||= []); if (res.ex[n].length < 60) res.ex[n].push({ id: id2, mount: x.mount, text: x.text, said: m[0], fill: m.slice(1) }); (res.fills[n] ||= {}); for (const f of m.slice(1)) res.fills[n][f] = (res.fills[n][f] || 0) + 1; }
+  }
+  out[key] = res;
+  console.log(`\n${id} :: ${pool}\n  reach ${res.reach} ${JSON.stringify(res.bySize)} mounts ${JSON.stringify(res.mounts)}\n  wins ${JSON.stringify(res.wins)}`);
+}
+writeFileSync(`${S}/probe/prose-wins.json`, JSON.stringify(out));

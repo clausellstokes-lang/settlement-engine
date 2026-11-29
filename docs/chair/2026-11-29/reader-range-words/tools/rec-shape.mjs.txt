@@ -1,0 +1,24 @@
+import { towns } from './lib.mjs';
+const j = (v, n = 600) => (JSON.stringify(v) ?? 'undefined').slice(0, n);
+const want = process.argv[2] || 'dp-town-3';
+for (const t of towns(['C'])) {
+  if (t.seed !== want) continue;
+  const r = t.rec;
+  console.log('stress', j(r.stress, 900));
+  console.log('stressors', j(r.stressors, 900));
+  console.log('activeConditions', j(r.activeConditions, 900));
+  console.log('defenseProfile keys', Object.keys(r.defenseProfile || {}).join(', '));
+  console.log('defenseProfile', j(r.defenseProfile, 2500));
+  console.log('economicState keys', Object.keys(r.economicState || {}).join(', '));
+  console.log('primaryExports', j(r.economicState.primaryExports));
+  console.log('incomeSources', j(r.economicState.incomeSources, 900));
+  console.log('foodRecord', j(r.economicState.foodRecord ?? r.foodRecord, 900));
+  console.log('resourceAnalysis keys', Object.keys(r.resourceAnalysis || {}).join(', '));
+  console.log('strategicValue', j(r.resourceAnalysis?.strategicValue));
+  console.log('history keys', Object.keys(r.history || {}).join(', '));
+  console.log('history', j(r.history, 2500));
+  console.log('viability keys', Object.keys(r.economicViability || {}).join(', '));
+  console.log('viability', j(r.economicViability, 1500));
+  console.log('config rest', j(r.config, 3000).slice(900));
+  break;
+}

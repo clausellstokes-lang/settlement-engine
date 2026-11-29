@@ -1,0 +1,28 @@
+// inject-prose.mjs <scratch tree> : the 36 drafted state-prose lines added to the receipt's nine pools, as next rows, with the
+// draft's own marks (an angle supplied where the draft gives none). SCRATCH COPY ONLY; the projector is then run by its own door.
+import { readFileSync, writeFileSync } from 'node:fs';
+const TREE = process.argv[2];
+const C = JSON.parse(readFileSync(new URL('../drafts/C.json', import.meta.url), 'utf8'));
+const F = `${TREE}/docs/content/RECEIPT_POOLS_DOSSIER_STATE.md`;
+let lines = readFileSync(F, 'utf8').split('\n');
+const HEAD = {
+  'POSTURE: established': /^\*\*POSTURE: `established`\*\*/, "STRATEGIC VALUE: the generator's assessment, framed": /^\*\*STRATEGIC VALUE: the generator's assessment, framed\*\*/,
+  'FOOD SOURCES: one source': /^\*\*FOOD SOURCES: one source\*\*/, 'arcane defense ABSENT': /^\*\*arcane defense ABSENT\*\*/, 'FIXTURE: gates': /^\*\*FIXTURE: gates\*\*/,
+  'charter hall PRESENT (specialist monster response)': /^\*\*charter hall PRESENT \(specialist monster response\)\*\*/, 'charter hall ABSENT where the country warrants one': /^\*\*charter hall ABSENT where the country warrants one\*\*/,
+  'magicDependency false': /^\*\*`magicDependency` false\*\*/, 'LEGACY-UNRESOLVED': /^\*\*`LEGACY-UNRESOLVED`\*\*/,
+};
+const DEFAULT_ANGLES = ['street', 'ledger', 'visitor', 'counterforce'];
+const report = [];
+for (const [pool, re] of Object.entries(HEAD)) {
+  const rows = C.filter((r) => r.key.endsWith(`.pools.${pool}`)); if (rows.length !== 4) throw new Error(`${pool}: ${rows.length}`);
+  const at = lines.findIndex((l) => re.test(l)); if (at < 0) throw new Error(`no heading ${pool}`);
+  let last = at; let n = 0; for (let i = at + 1; i < lines.length; i++) { const m = /^(\d+)\. `\[/.exec(lines[i]); if (m) { last = i; n = Number(m[1]); } else if (lines[i].trim() === '' || /^\*\*/.test(lines[i])) break; }
+  const add = rows.map((r, i) => {
+    const raw = (r['marks / branch / twin'].match(/\[([^\]]*)\]/) || [, ''])[1].split('·').map((x) => x.trim()).filter(Boolean);
+    const known = ['street', 'ledger', 'visitor', 'counterforce', 'trade', 'local', 'elder', 'newcomer', 'unfolding', 'threshold'];
+    const angle = raw.find((x) => known.includes(x)) || DEFAULT_ANGLES[i]; const marks = raw.filter((x) => x !== angle);
+    return `${n + 1 + i}. \`[${[angle, ...marks].join(' · ')}]\` ${r['new line']}`;
+  });
+  lines.splice(last + 1, 0, ...add); report.push(`${pool}: rows ${n + 1}-${n + 4}`);
+}
+writeFileSync(F, lines.join('\n')); console.log(report.join('\n'));

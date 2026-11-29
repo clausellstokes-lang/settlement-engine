@@ -1,0 +1,29 @@
+// The reader's shipped forms composed on the second scratch tree: each kept or fixed line counted where it prints, and each named clash looked for again.
+import { readFileSync } from 'node:fs';
+import { templateRe, count, top, S } from './lib.mjs';
+import { SHIP } from './inject-prose-fixed.mjs';
+const fix = JSON.parse(readFileSync(`${S}/probe/pp-fix.json`, 'utf8')); const facts = JSON.parse(readFileSync(`${S}/probe/facts.json`, 'utf8')); const mc = JSON.parse(readFileSync(`${S}/probe/magic-census.json`, 'utf8'));
+const tierRe = (text) => new RegExp(templateRe(text).re.source.replace(/\btown\b/g, '(?:thorp|hamlet|village|town|city|metropolis)').replace(/^\(\.\+\?\)'s/, "(.+?)'s"));
+const flat = (id) => Object.values(fix[id]).flatMap((t) => Object.entries(t));
+const where = {};
+for (const rows of Object.values(SHIP)) for (const [n, , words] of rows) { const re = tierRe(words); where[n] = Object.keys(fix).filter((id) => flat(id).some(([, v]) => re.test(v))); }
+const nm = (i) => `${i} ${facts[i].name} (${facts[i].tier})`;
+const by = (ids, f) => { const m = new Map(); for (const i of ids) count(m, f(i)); return top(m, 12).map(([a, b]) => `${a} ${b}`).join(' | '); };
+for (const [n, ids] of Object.entries(where)) console.log(`R${n}: prints on ${ids.length}; tiers ${by(ids, (i) => facts[i].tier)}`);
+const chk = (label, ids) => console.log(`${ids.length === 0 ? 'CLEAR' : 'STILL ' + ids.length}  ${label}${ids.length ? ' e.g. ' + ids.slice(0, 3).map(nm).join('; ') : ''}`);
+chk('R75 where the census counts a practitioner', where[75].filter((i) => mc[i].practitioners > 0));
+chk('R76 where the census counts a practitioner', where[76].filter((i) => mc[i].practitioners > 0));
+chk('R97 under a plague', where[97].filter((i) => facts[i].stress.includes('plague_onset')));
+chk('R97 on an isolated route', where[97].filter((i) => facts[i].route === 'isolated'));
+chk('R98 under a plague', where[98].filter((i) => facts[i].stress.includes('plague_onset')));
+chk('R100 under a plague', where[100].filter((i) => facts[i].stress.includes('plague_onset')));
+chk('R139 beside "holds very little in the way of creatures" with the word creatures', where[139].filter((i) => /goes out after creatures/.test(fix[i].defense['defense.armedForces'])));
+chk('R151 behind a wall', where[151].filter((i) => facts[i].def.walls?.length > 0));
+chk('R151 beside fighters who face the creatures', where[151].filter((i) => /walls and fighters face the creatures|keeps both a wall and people to hold it/.test(fix[i].defense['defense.threatAssessment'] || '')));
+chk('R152 where a garrison stands', where[152].filter((i) => facts[i].def.garrison?.length > 0));
+chk('R152 above a village', where[152].filter((i) => ['town', 'city', 'metropolis'].includes(facts[i].tier)));
+for (const n of [269, 270, 271, 272]) { chk(`R${n} above a village`, where[n].filter((i) => ['town', 'city', 'metropolis'].includes(facts[i].tier))); chk(`R${n} in a famine`, where[n].filter((i) => facts[i].stress.includes('famine'))); }
+chk('a legacy line with "trials is" or "years is"', Object.keys(fix).filter((id) => /(?:heresy trials|plague years) is\b|(?:heresy trials|plague years), which is/.test(fix[id].history?.['history.legacy'] || '')));
+for (const n of [261, 262, 263]) { const pl = where[n].filter((i) => /heresy trials|plague years/.test(fix[i].history['history.legacy'])); console.log(`   R${n} with a plural calamity (${pl.length}): ${pl.slice(0, 1).map((i) => fix[i].history['history.legacy']).join('')}`); }
+const show = (n, k = 1, mount) => { for (const i of where[n].slice(0, k)) console.log(`   R${n} at ${nm(i)}: ${flat(i).filter(([m, v]) => tierRe(Object.values(SHIP).flat().find((r) => r[0] === n)[2]).test(v)).map(([m, v]) => v).join('').slice(0, 520)}`); };
+for (const n of [75, 100, 139, 150, 151, 152, 269, 272]) show(n);

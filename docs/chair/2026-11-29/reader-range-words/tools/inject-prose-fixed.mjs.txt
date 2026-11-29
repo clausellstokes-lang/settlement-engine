@@ -1,0 +1,67 @@
+// inject-prose-fixed.mjs <scratch tree> <product tree> : the state-prose drafts AS THE READER WOULD SHIP THEM (the keeps as drafted, the
+// fixes with the reader's words and marks, the drops left out), added to a fresh copy of the receipt in the SCRATCH tree only. The
+// projector is then run by its own door, and the print prose composed again, to prove each fix on the born towns.
+import { readFileSync, writeFileSync, copyFileSync } from 'node:fs';
+const TREE = process.argv[2]; const PRODUCT = process.argv[3];
+const REL = 'docs/content/RECEIPT_POOLS_DOSSIER_STATE.md';
+const HEAD = {
+  "STRATEGIC VALUE: the generator's assessment, framed": /^\*\*STRATEGIC VALUE: the generator's assessment, framed\*\*/,
+  'FOOD SOURCES: one source': /^\*\*FOOD SOURCES: one source\*\*/, 'arcane defense ABSENT': /^\*\*arcane defense ABSENT\*\*/, 'FIXTURE: gates': /^\*\*FIXTURE: gates\*\*/,
+  'charter hall PRESENT (specialist monster response)': /^\*\*charter hall PRESENT \(specialist monster response\)\*\*/, 'charter hall ABSENT where the country warrants one': /^\*\*charter hall ABSENT where the country warrants one\*\*/,
+  'magicDependency false': /^\*\*`magicDependency` false\*\*/, 'LEGACY-UNRESOLVED': /^\*\*`LEGACY-UNRESOLVED`\*\*/,
+};
+// [row n, marks, words]
+export const SHIP = {
+  'arcane defense ABSENT': [
+    [73, 'street', 'Against magic, {settlement} has only charms, prayers and locked doors.'],
+    [74, 'ledger', 'If magic were ever turned on {settlement}, help would have to be sent for, and paid for.'],
+    [75, 'visitor · magic reliance: none', 'A practitioner could walk into {settlement} and no one would know what they were.'],
+    [76, 'counterforce · magic reliance: none', 'Nobody at {settlement} is trained to tell a spell from a trick.'],
+  ],
+  "STRATEGIC VALUE: the generator's assessment, framed": [
+    [89, 'street · colour', "What {settlement}'s ground is worth depends on who is asking: a trader, a farmer or a raider."],
+  ],
+  'FIXTURE: gates': [
+    [97, 'street · no crisis: under_siege, plague_onset · no route: isolated', "In the mornings, carts wait in line at {settlement}'s gates."],
+    [98, 'ledger · no crisis: under_siege, plague_onset', "At {settlement}'s gates, loads are looked over before they come in."],
+    [100, 'visitor · no crisis: under_siege, plague_onset', 'News that comes by road reaches {settlement} first at its gates, from whoever has just come in.'],
+  ],
+  'charter hall PRESENT (specialist monster response)': [
+    [137, 'street', "Those who sign on at {settlement}'s charter hall carry arms, but they are hired hands, not a standing force."],
+    [138, 'ledger', 'The charter hall at {settlement} is paid by the job, not by the year.'],
+    [139, 'visitor', "{settlement}'s charter hall takes on dangers that come from outside. Keeping the peace at home is not its work."],
+    [140, 'counterforce', "Not everyone who sets out from {settlement}'s charter hall comes back."],
+  ],
+  'charter hall ABSENT where the country warrants one': [
+    [150, 'street', 'Those who live furthest out at {settlement} are on their own when something comes out of the country.'],
+    [151, 'street · no walls', 'At {settlement}, children are called in at dusk, because nobody here is kept to deal with what comes out of the country.'],
+    [152, 'counterforce · tier: ≤ village', 'When the creatures come close to {settlement}, everyone who can hold a spear is needed.'],
+  ],
+  'magicDependency false': [
+    [211, 'counterforce · no magic supply', "A curse or a failed spell at {settlement} would harm a person, not the town's living."],
+  ],
+  'LEGACY-UNRESOLVED': [
+    [261, 'street', 'In {settlement}, people still speak of the {calamity} as unfinished business, and that business is {timeband_age}.'],
+    [262, 'ledger', 'Some of what troubles {settlement} today began with the {calamity}, and that trouble is {timeband_age}.'],
+    [263, 'visitor', 'What the {calamity} left unmended in {settlement} is {timeband_age}, and it could still get worse.'],
+  ],
+  'FOOD SOURCES: one source': [
+    [269, 'street · tier: ≤ village · no crisis: famine · no source spent · no own plots', 'In {settlement}, talk at table often turns to the {good}.'],
+    [270, 'local · tier: ≤ village · no crisis: famine · no source spent · no own plots', 'Everyone in {settlement} lends a hand with the {good} when the work is heaviest.'],
+    [271, 'elder · tier: ≤ village · no crisis: famine · no source spent · no own plots', 'The year at {settlement} is planned around the {good}.'],
+    [272, 'street · tier: ≤ village · no crisis: famine · no source spent · no own plots', 'Children at {settlement} are put to work young, and they start with the {good}.'],
+  ],
+};
+if (TREE) {
+  copyFileSync(`${PRODUCT}/${REL}`, `${TREE}/${REL}`);
+  const F = `${TREE}/${REL}`;
+  const lines = readFileSync(F, 'utf8').split('\n');
+  const report = [];
+  for (const [pool, re] of Object.entries(HEAD)) {
+    const at = lines.findIndex((l) => re.test(l)); if (at < 0) throw new Error(`no heading ${pool}`);
+    let last = at; let n = 0; for (let i = at + 1; i < lines.length; i++) { const m = /^(\d+)\. `\[/.exec(lines[i]); if (m) { last = i; n = Number(m[1]); } else if (lines[i].trim() === '' || /^\*\*/.test(lines[i])) break; }
+    const add = SHIP[pool].map(([, marks, words], i) => `${n + 1 + i}. \`[${marks}]\` ${words}`);
+    lines.splice(last + 1, 0, ...add); report.push(`${pool}: rows ${n + 1}-${n + add.length}`);
+  }
+  writeFileSync(F, lines.join('\n')); console.log(report.join('\n'));
+}

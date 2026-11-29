@@ -1,0 +1,31 @@
+// Print the nine state-prose pools whole (the product tree, or the scratch tree with `inj` as the first argument).
+const root = process.argv[2] === 'inj' ? '/tmp/claude-0/-home-user-settlement-engine/5333dacc-854b-580b-8106-bcd21d3a3633/scratchpad/inj' : '/home/user/settlement-engine';
+const mods = {
+  economy: await import(`${root}/src/data/dossierStateProse/economy.generated.js`),
+  defense: await import(`${root}/src/data/dossierStateProse/defense.generated.js`),
+  general: await import(`${root}/src/data/dossierStateProse/general.generated.js`),
+};
+const want = [
+  ['economy', 'DS-ECO-10', 'POSTURE: established'],
+  ['defense', 'DS-DEF-5', 'arcane defense ABSENT'],
+  ['economy', 'DS-ECO-11', "STRATEGIC VALUE: the generator's assessment, framed"],
+  ['defense', 'DS-DEF-5', 'FIXTURE: gates'],
+  ['defense', 'DS-DEF-5', 'charter hall PRESENT (specialist monster response)'],
+  ['defense', 'DS-DEF-5', 'charter hall ABSENT where the country warrants one'],
+  ['defense', 'DS-DEF-9', 'magicDependency false'],
+  ['general', 'DS-GEN-16', 'LEGACY-UNRESOLVED'],
+  ['economy', 'DS-ECO-9', 'FOOD SOURCES: one source'],
+];
+const only = process.argv[3];
+for (const [f, id, pool] of want) {
+  if (only && !`${id} ${pool}`.includes(only)) continue;
+  const block = Object.values(mods[f])[0][id];
+  const p = block.pools[pool];
+  const vs = Array.isArray(p) ? p : p.variants;
+  console.log(`\n== ${id} :: ${pool} (${vs.length})${Array.isArray(p) ? '' : ` keys:${Object.keys(p).join(',')}`}`);
+  if (!Array.isArray(p)) { const { variants, ...rest } = p; console.log('  POOL: ' + JSON.stringify(rest)); }
+  for (const v of vs) { const { vid, text, ...rest } = v; console.log(`  [${vid}] ${text}  ${JSON.stringify(rest)}`); }
+}
+if (process.argv[4] === 'all') {
+  for (const [f, mod] of Object.entries(mods)) for (const [id, block] of Object.entries(Object.values(mod)[0])) console.log(f, id, Object.keys(block.pools || {}).length, 'pools:', Object.keys(block.pools || {}).join(' | '));
+}

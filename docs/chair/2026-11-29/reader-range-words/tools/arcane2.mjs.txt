@@ -1,0 +1,33 @@
+// The arcane-defence and magic-dependency pools crossed with the product's own practitioner census.
+import { readFileSync } from 'node:fs';
+import { count, top, S } from './lib.mjs';
+const inj = JSON.parse(readFileSync(`${S}/probe/pp-inj.json`, 'utf8')); const facts = JSON.parse(readFileSync(`${S}/probe/facts.json`, 'utf8')); const mc = JSON.parse(readFileSync(`${S}/probe/magic-census.json`, 'utf8'));
+const nm = (i) => `${i} ${facts[i].name} (${facts[i].tier})`;
+const ARC = [[0, /has no arcane defense: what arrives unseen|keeps no defence against anything it cannot see|keeps no wards or seers to notice it|a visitor would find nothing arcane in it|as far as ordinary eyes and hands reach|who would answer a threat worked by magic|none of them works with magic/], [73, /has only charms, prayers and locked doors/], [74, /help would have to be sent for, and paid for/], [75, /no one would know what they were/], [76, /is trained to tell a spell from a trick/]];
+const DEP = [[0, /Nothing structural at .* depends on arcane work|does not rest on it: nothing it lives by would stop|nothing it lives by waits on a spell|some of what it lives on is brought in by magic|nothing the place needs in order to live is waiting on it|Without any magic at all, .* would still keep its living|is done by ordinary labour, whatever magic is about the place|magic is not a thing any of them needs/], [209, /is bought for comfort or show, not for the work/], [210, /costs more than ordinary work, so people seldom pay for it/], [211, /would harm a person, not the/], [212, /has learned a trade that needs magic to do/]];
+for (const [label, mount, table] of [['arcane defense ABSENT', 'defense.armedForces', ARC], ['magicDependency false', 'viability.magicDependency', DEP]]) {
+  const reach = [], byRow = {};
+  for (const [id, tabs] of Object.entries(inj)) { const text = Object.values(tabs).map((m) => m[mount]).find(Boolean); if (!text) continue; const hit = table.find(([, re]) => re.test(text)); if (!hit) continue; reach.push(id); (byRow[hit[0]] ||= []).push(id); }
+  const pr = reach.filter((i) => mc[i].practitioners > 0);
+  console.log(`\n== ${label}: reach ${reach.length}; the product's census counts a practitioner on ${pr.length}; readings: ${[...new Set(reach.map((i) => mc[i].reading))].map((r) => `${r} ${reach.filter((i) => mc[i].reading === r).length}`).join(' | ')}`);
+  const who = new Map(); for (const i of pr) { for (const h of mc[i].houses) count(who, 'house: ' + h); for (const p of mc[i].people) count(who, 'person: ' + p); }
+  console.log('   who: ' + top(who, 30).map(([a, b]) => `${a} ${b}`).join(' | '));
+  console.log('   by tier: ' + ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'].map((t) => `${t} ${pr.filter((i) => facts[i].tier === t).length}/${reach.filter((i) => facts[i].tier === t).length}`).join(' | '));
+  for (const [n] of table.slice(1)) { const w = byRow[n] || []; const bad = w.filter((i) => mc[i].practitioners > 0); console.log(`   R${n} printed ${w.length}; where the census counts a practitioner ${bad.length}: ${bad.slice(0, 3).map((i) => `${nm(i)} [${[...mc[i].houses, ...mc[i].people].join(', ')}]`).join('; ')}`); }
+  // other trades of magic on the roster the census does not count (alchemists, druids, sages)
+  const other = reach.filter((i) => facts[i].inst.some(([n]) => /alchemist|druid|elder grove|sage's quarter/i.test(n)));
+  console.log(`   an alchemist, a druid circle, a grove council or a sage's quarter on the roster: ${other.length} (${other.slice(0, 3).map(nm).join('; ')})`);
+  for (const [n] of table.slice(1)) { const w = byRow[n] || []; const bad = w.filter((i) => facts[i].inst.some(([x]) => /alchemist|druid/i.test(x))); console.log(`   R${n} beside an alchemist or a druid circle: ${bad.length}: ${bad.slice(0, 3).map((i) => `${nm(i)} [${facts[i].inst.filter(([x]) => /alchemist|druid/i.test(x)).map(([x]) => x).join(', ')}]`).join('; ')}`); }
+  if (label.startsWith('arcane')) {
+    const both = reach.filter((i) => { const t = Object.values(inj[i]).map((m) => m[mount]).find(Boolean); return /hunters have to be sent for from elsewhere/.test(t) && /help would have to be sent for, and paid for/.test(t); });
+    console.log(`   "hunters have to be sent for" and "help would have to be sent for" in one paragraph: ${both.length} (${both.slice(0, 3).map(nm).join('; ')})`);
+    if (both[0]) console.log('      ' + Object.values(inj[both[0]]).map((m) => m[mount]).find(Boolean));
+    // pages where R149-R152 and R73-R76 both speak: what the pair reads like
+    const sp = reach.filter((i) => /spear is needed/.test(Object.values(inj[i]).map((m) => m[mount]).find(Boolean)) && /locked doors/.test(Object.values(inj[i]).map((m) => m[mount]).find(Boolean)));
+    if (sp[0]) console.log('   R152 + R73: ' + Object.values(inj[sp[0]]).map((m) => m[mount]).find(Boolean));
+  } else {
+    // what the Magic tab's census line would say beside it is not in print prose; show the healers and hospitals
+    const heal = reach.filter((i) => mc[i].houses.some((h) => /Healer/.test(h))); console.log(`   a divine healer counted: ${heal.length} (${heal.slice(0, 3).map(nm).join('; ')})`);
+    const w = byRow[209] || []; const b = w.filter((i) => mc[i].practitioners > 0); for (const i of b.slice(0, 2)) console.log(`      R209 at ${nm(i)}: ${Object.values(inj[i]).map((m) => m[mount]).find(Boolean)}`);
+  }
+}

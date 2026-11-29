@@ -1,0 +1,21 @@
+import { readFileSync } from 'node:fs';
+import { count, top, S } from './lib.mjs';
+const inj = JSON.parse(readFileSync(`${S}/probe/pp-inj.json`, 'utf8')); const facts = JSON.parse(readFileSync(`${S}/probe/facts.json`, 'utf8')); const sf = Object.fromEntries(Object.values(JSON.parse(readFileSync(`${S}/probe/safety.json`, 'utf8'))).map((x) => [x.id, x]));
+const nm = (i) => `${i} ${facts[i].name} (${facts[i].tier}, pop ${facts[i].pop})`;
+const A = /retains no specialists|needs specialists against the creatures|sends whoever it can against things|hunters have to be sent for from elsewhere|Outlying households at|children are kept close at dusk|everyone who can hold a spear is needed/;
+const P = /keeps a charter for specialist work|problems that are not soldiers' problems|keeps a chartered hall for trouble|hired hands, not a standing force|is paid by the job, not by the year|Keeping the peace at home is not its work|charter hall comes back/;
+const reachA = [], reachP = [];
+for (const [id, tabs] of Object.entries(inj)) { const t = tabs.defense?.['defense.armedForces'] || ''; if (A.test(t)) reachA.push(id); else if (P.test(t)) reachP.push(id); }
+const para = (i) => inj[i].defense['defense.armedForces'];
+const each = reachA.filter((i) => /each household for itself/.test(para(i))); const r150 = reachA.filter((i) => /Outlying households at/.test(para(i)));
+console.log(`ABSENT reach ${reachA.length}; "each household for itself" in the paragraph ${each.length}; R150 printed ${r150.length}, beside it ${r150.filter((i) => each.includes(i)).length} (${r150.filter((i) => each.includes(i)).slice(0, 3).map(nm).join('; ')})`);
+// the sentences before the charter sentence on the smallest pages
+const m = new Map(); for (const i of reachA.filter((x) => ['thorp', 'hamlet'].includes(facts[x].tier))) { const ss = para(i).split(/(?<=[.!?])\s+/); const k = ss.findIndex((s) => A.test(s)); if (k > 0) count(m, ss[k - 1].replaceAll(facts[i].name, 'X').replace(/\b(thorp|hamlet|village|town|city|metropolis)\b/g, 'TIER')); }
+console.log('the sentence before the charter sentence in the thorps and hamlets:'); for (const [k, v] of top(m, 16)) console.log(`   ${v}  ${k.slice(0, 230)}`);
+const notPolice = reachP.filter((i) => /Not a police force/.test(sf[i].guard || '')); const r139 = reachP.filter((i) => /Keeping the peace at home is not its work/.test(para(i)));
+console.log(`PRESENT reach ${reachP.length}; the safety line says "Not a police force." on ${notPolice.length}; R139 printed ${r139.length}, on such a page ${r139.filter((i) => notPolice.includes(i)).length} (${r139.filter((i) => notPolice.includes(i)).slice(0, 2).map(nm).join('; ')})`);
+for (const i of r139.filter((x) => notPolice.includes(x)).slice(0, 1)) console.log(`   [safety] ${sf[i].guard}\n   [forces] ${para(i).slice(0, 500)}`);
+// R137 beside "standing force" lines, R138 beside "retained"
+const m2 = new Map(); for (const i of reachP) for (const s of para(i).split(/(?<=[.!?])\s+/)) if (/standing force|hired|paid|contract|retain/i.test(s) && !P.test(s)) count(m2, s.replaceAll(facts[i].name, 'X').replace(/\b(thorp|hamlet|village|town|city|metropolis)\b/g, 'TIER'));
+console.log('PRESENT paragraphs: other sentences on standing, hired and paid:'); for (const [k, v] of top(m2, 22)) console.log(`   ${v}  ${k.slice(0, 250)}`);
+for (const [n, re] of [[137, /hired hands, not a standing force/], [138, /paid by the job, not by the year/], [140, /charter hall comes back/]]) { const w = reachP.filter((i) => re.test(para(i))); console.log(`R${n} ${w.length}: ${nm(w[0])}\n   ${para(w[0]).slice(0, 700)}`); }

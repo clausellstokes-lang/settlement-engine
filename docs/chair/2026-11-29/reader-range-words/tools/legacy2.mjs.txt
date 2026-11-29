@@ -1,0 +1,23 @@
+// The legacy drafts beside the record's own annotation and the page's live trouble; and the magic-dependency draft beside a magical legacy.
+import { readFileSync } from 'node:fs';
+import { towns, count, top, S } from './lib.mjs';
+const inj = JSON.parse(readFileSync(`${S}/probe/pp-inj.json`, 'utf8')); const facts = JSON.parse(readFileSync(`${S}/probe/facts.json`, 'utf8'));
+const L = /left a legacy of trouble in|has finished putting right the legacy|is still spoken of as unfinished business|Some of what troubles .* today began with|left unmended in|learned to live with it/;
+const clause = new Map(); const live = []; const r264live = []; const byKind = new Map(); let reach = 0; const ex = []; const magicLeg = [];
+const KIND = [[/succession crisis|interregnum/, /succession_void|politically_fractured/, /succession_crisis|leadership_vacuum|legitimacy_crisis/], [/religious conflict|schism|heresy trials/, /religious_conversion/, /religious_tension|heresy_trial/], [/siege/, /under_siege|wartime/, /external_threat/], [/plague years/, /plague_onset/, /plague_years/], [/occupation/, /occupied/, /occupation_legacy/], [/shortage|trade collapse|crash|debt crisis|economic divide/, /famine|indebted/, /resource_scarcity|trade_collapse|market_crash|outside_debt|economic_disparity/], [/uprising|tyranny|purge/, /insurgency/, /popular_uprising|tyranny/], [/arcane incident|wild magic/, /^$/, /wild_magic|magical_controversy/], [/migration/, /mass_migration/, /population_friction|demographic_pressure/], [/great fire|flood/, /^$/, /great_fire|great_flood/], [/guild war|iron dispute|land dispute/, /^$/, /guild_conflict|disputed_land|trade_dispute/]];
+for (const t of towns()) {
+  const text = inj[t.id]?.history?.['history.legacy']; if (!text || !L.test(text)) continue; reach++;
+  const top0 = t.rec.history?.legacyAnnotations?.[0]; const said = String(top0?.annotation || ''); const m = /(?:left trouble that has never been put right|created pressure that has not been fully resolved): (.*?)(?:\. What it lef|$)/.exec(said);
+  count(clause, (m ? m[1] : said).slice(0, 150));
+  const f = facts[t.id]; const cal = (/the ([a-z ]+?) (?:is still spoken|left a legacy|left unmended|left is|is (?:a |two |older|years))|legacy the ([a-z ]+?) left|began with the ([a-z ]+?),/.exec(text) || []).slice(1).find(Boolean) || '';
+  const k = KIND.find(([c]) => c.test(cal)); const now = k && (f.stress.some((s) => k[1].test(s)) || f.tensions.some((x) => k[2].test(x)));
+  if (now) { live.push(t.id); count(byKind, cal); if (/learned to live with it/.test(text)) r264live.push(t.id); }
+  if (ex.length < 6 && /learned to live with it/.test(text) && now) ex.push([t.id, text, said.slice(0, 330), f.stress.join(','), f.tensions.join(',')]);
+  if (/arcane incident|wild magic/.test(cal)) magicLeg.push([t.id, said.slice(0, 300), inj[t.id].viability?.['viability.magicDependency'] || '']);
+}
+console.log(`reach ${reach}; the legacy's own kind of trouble is live on the page today (a crisis or a current tension of the same kind): ${live.length}; by calamity: ${top(byKind, 12).map(([a, b]) => `${a} ${b}`).join(' | ')}`);
+console.log(`R264 printed on such a page: ${r264live.length}`);
+for (const [id, text, said, st, te] of ex) console.log(`   ${id} ${facts[id].name} (${facts[id].tier}) stress[${st}] tensions[${te}]\n      [legacy] ${text}\n      [record] ${said}`);
+console.log('\nthe record\'s own clause for the unresolved legacy (top):'); for (const [k, v] of top(clause, 24)) console.log(`   ${v}  ${k}`);
+console.log(`\nmagical legacies in reach: ${magicLeg.length}`); const r211 = magicLeg.filter(([, , v]) => /would harm a person, not the/.test(v)); console.log(`R211 printed beside one: ${r211.length}`);
+for (const [id, said, v] of r211.slice(0, 3)) console.log(`   ${id} ${facts[id].name}: [record] ${said}\n      [viability] ${v}\n      [legacy] ${inj[id].history['history.legacy']}`);

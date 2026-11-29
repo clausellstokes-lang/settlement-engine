@@ -1,0 +1,16 @@
+// The product's own practitioner census over every born town (magicReliance.js), saved beside the facts.
+import { writeFileSync } from 'node:fs';
+import { towns, count, top, S } from './lib.mjs';
+const R = '/home/user/settlement-engine';
+const { deriveMagicReliance, magicPractitioners, practisingInstitutions } = await import(`${R}/src/domain/magicReliance.js`);
+const dens = await import(`${R}/src/domain/density/densityCreateBoundary.js`); await dens.loadGenerationLawPayloads();
+const out = {}; const m = new Map(), who = new Map();
+for (const t of towns()) {
+  const rel = deriveMagicReliance(t.rec); const pr = magicPractitioners(t.rec); const houses = practisingInstitutions(t.rec).map((i) => i.name);
+  const people = (t.rec.npcs || []).filter((n) => pr.includes(n.name)).map((n) => `${n.role}`);
+  out[t.id] = { reading: rel.reading, practitioners: pr.length, houses, people };
+  count(m, rel.reading); for (const h of houses) count(who, 'house: ' + h); for (const p of people) count(who, 'person: ' + p);
+}
+console.log(top(m).map(([a, b]) => `${a} ${b}`).join(' | '));
+console.log(top(who, 50).map(([a, b]) => `${a} ${b}`).join(' | '));
+writeFileSync(`${S}/probe/magic-census.json`, JSON.stringify(out));

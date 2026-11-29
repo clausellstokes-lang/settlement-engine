@@ -1,0 +1,35 @@
+// Named pages for the charter-hall drafts: the hunter's and warden's lodges, the heartland, the siege, the fighters who face the creatures.
+import { readFileSync } from 'node:fs';
+import { count, top, S } from './lib.mjs';
+const inj = JSON.parse(readFileSync(`${S}/probe/pp-inj.json`, 'utf8')); const facts = JSON.parse(readFileSync(`${S}/probe/facts.json`, 'utf8')); const sf = Object.fromEntries(Object.values(JSON.parse(readFileSync(`${S}/probe/safety.json`, 'utf8'))).map((x) => [x.id, x]));
+const nm = (i) => `${i} ${facts[i].name} (${facts[i].tier}, pop ${facts[i].pop})`;
+const has = (i, re) => facts[i].inst.some(([n]) => re.test(n));
+const T = { 137: /carry arms, but they are hired hands, not a standing force/, 138: /is paid by the job, not by the year/, 139: /Keeping the peace at home is not its work/, 140: /charter hall comes back/, 149: /hunters have to be sent for from elsewhere/, 150: /Outlying households at .* look after themselves/, 151: /children are kept close at dusk/, 152: /everyone who can hold a spear is needed/ };
+const PRES = /keeps a charter for specialist work|problems that are not soldiers' problems|keeps a chartered hall for trouble/; const ABS = /retains no specialists|needs specialists against the creatures|sends whoever it can against things/;
+const pages = {}; const reachP = [], reachA = [];
+for (const [id, tabs] of Object.entries(inj)) { const text = tabs.defense?.['defense.armedForces']; if (!text) continue; let any = false; for (const [n, re] of Object.entries(T)) if (re.test(text)) { (pages[n] ||= []).push(id); any = true; if (n < 145) reachP.push(id); else reachA.push(id); } if (!any) { if (PRES.test(text)) reachP.push(id); else if (ABS.test(text)) reachA.push(id); } }
+const def = (i) => inj[i].defense || {}; const all = (i) => Object.values(inj[i]).flatMap((t) => Object.entries(t));
+console.log(`PRESENT reach ${reachP.length}; ABSENT reach ${reachA.length}`);
+// R139 on a heartland page
+const few = /holds very little in the way of creatures|Few beasts come out of the settled country|the settled country around .* holds few creatures/;
+const h = (pages[139] || []).filter((i) => few.test(def(i)['defense.threatAssessment'] || '')); console.log(`R139 printed ${pages[139].length}; on a page that says the country holds few creatures ${h.length}; in reach ${reachP.filter((i) => few.test(def(i)['defense.threatAssessment'] || '')).length}`);
+for (const i of h.slice(0, 2)) console.log(`   ${nm(i)}: [threat] ${(def(i)['defense.threatAssessment'] || '').split(/(?<=[.!?])\s+/).filter((s) => few.test(s)).join(' ')}\n      [forces] ${(def(i)['defense.armedForces'] || '').split(/(?<=[.!?])\s+/).filter((s) => /charter hall/.test(s)).join(' ')}`);
+const sg = reachP.filter((i) => facts[i].stress.includes('under_siege')); console.log(`PRESENT reach under siege ${sg.length}: ${sg.slice(0, 4).map(nm).join('; ')}`);
+for (const i of sg.slice(0, 1)) console.log('   ' + all(i).filter(([, v]) => /siege|gate|charter/i.test(v)).map(([k, v]) => `[${k}] ${v.slice(0, 330)}`).join('\n   '));
+// the safety line where the charter hall is the law
+const m = new Map(); for (const i of reachP) for (const s of `${sf[i].guard} ${sf[i].desc}`.split(/(?<=[.!?])\s+/)) if (/charter hall/i.test(s)) count(m, s);
+console.log('safety lines naming the charter hall on PRESENT pages:'); for (const [k, v] of top(m, 8)) console.log(`   ${v}  ${k.slice(0, 300)}`);
+// R149 beside a hunter's lodge; R151 beside a warden's lodge or fighters who face the creatures
+const hl = (pages[149] || []).filter((i) => has(i, /hunter's lodge/i)); console.log(`R149 printed ${pages[149].length}; beside a Hunter's lodge ${hl.length} (${hl.slice(0, 3).map(nm).join('; ')}); Hunter's lodge in ABSENT reach ${reachA.filter((i) => has(i, /hunter's lodge/i)).length}`);
+const wl = (pages[151] || []).filter((i) => has(i, /warden's lodge/i)); console.log(`R151 printed ${pages[151].length}; beside a Warden's Lodge ${wl.length} (${wl.slice(0, 3).map(nm).join('; ')}); Warden's Lodge in ABSENT reach ${reachA.filter((i) => has(i, /warden's lodge/i)).length}`);
+const face = /walls and fighters face the creatures|keeps both a wall and people to hold it/; const ff = (pages[151] || []).filter((i) => face.test(def(i)['defense.threatAssessment'] || '')); console.log(`R151 beside "fighters face the creatures": ${ff.length} (${ff.slice(0, 3).map(nm).join('; ')}); in ABSENT reach ${reachA.filter((i) => face.test(def(i)['defense.threatAssessment'] || '')).length}`);
+for (const i of ff.slice(0, 1)) console.log(`   [threat] ${(def(i)['defense.threatAssessment'] || '').slice(0, 260)}\n   [forces] ${(def(i)['defense.armedForces'] || '').slice(0, 520)}`);
+const walled = (i) => facts[i].def.walls?.length > 0; console.log(`ABSENT reach: walled ${reachA.filter(walled).length}; garrison by tier ${['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'].map((t) => `${t} ${reachA.filter((i) => facts[i].tier === t && facts[i].def.garrison?.length).length}/${reachA.filter((i) => facts[i].tier === t).length}`).join(' | ')}`);
+console.log(`   a watch, militia or garrison by tier ${['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'].map((t) => `${t} ${reachA.filter((i) => facts[i].tier === t && ['garrison', 'militia', 'watch'].some((k) => facts[i].def[k]?.length)).length}`).join(' | ')}`);
+const w151 = (pages[151] || []).filter(walled); console.log(`R151 printed behind a wall ${w151.length} (${w151.slice(0, 3).map(nm).join('; ')})`);
+for (const i of w151.filter((x) => ['city', 'metropolis', 'town'].includes(facts[x].tier)).slice(0, 1)) console.log(`   ${nm(i)} [forces] ${(def(i)['defense.armedForces'] || '').slice(0, 600)}`);
+const r152big = (pages[152] || []).filter((i) => facts[i].def.garrison?.length); console.log(`R152 printed ${pages[152].length}; where a garrison stands ${r152big.length} (${r152big.slice(0, 4).map(nm).join('; ')})`);
+for (const i of r152big.filter((x) => ['city', 'metropolis'].includes(facts[x].tier)).slice(0, 1)) console.log(`   ${nm(i)} [forces] ${(def(i)['defense.armedForces'] || '').slice(0, 600)}`);
+const tiny = reachA.filter((i) => facts[i].pop <= 10); const t150 = (pages[150] || []).filter((i) => facts[i].pop <= 10); console.log(`ABSENT reach with ten people or fewer ${tiny.length}; R150 printed there ${t150.length} (${t150.slice(0, 3).map(nm).join('; ')})`);
+// R150 beside R... same paragraph content
+for (const n of [150, 152]) for (const i of (pages[n] || []).slice(0, 1)) console.log(`   R${n} ${nm(i)} [forces] ${(def(i)['defense.armedForces'] || '').slice(0, 520)}`);

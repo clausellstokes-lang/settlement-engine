@@ -110,3 +110,59 @@ reaches it (46, 27 and 35 names), and the same tests and lints pass.
    speak of how much crime there is; one is dropped and one loses its claim.
 4. **A line the same tab already says** (rows 115, 131), or denies (rows 114, 286).
 5. **Small things:** three seat-holder lines lack their full stop; "the smith" stands where three to ten forges do.
+
+## 5. The nine state-prose pools (36 lines; rows 37-40, 73-76, 89-92, 97-100, 137-140, 149-152, 209-212, 261-264, 269-272; written 2026-11-29 06:31 UTC)
+
+**Counts: KEEP 7, FIX 16, DROP 13.**
+
+**How these were proved.** The 36 drafts were added to the receipt of a scratch copy of the tree and projected by the
+projector's own door there (exit 0, 3,219 variants). The print prose of all 1,800 born towns was composed on that copy, so
+each draft was read in the paragraph where it lands. DS-ECO-11 does not print in the print prose: it was run through the
+desk's own caller (`economyDeskRead`). Then my own forms (the keeps, the fixes with their marks, no drops) went into a
+second scratch copy, passed the same door (exit 0, 3,206 variants), and were composed again: every clash named in the
+table was looked for again and is gone (`tools/prose-verify.mjs.txt`).
+
+| pool | born pages of 1,800 | what I found |
+|---|---|---|
+| DS-ECO-10 `POSTURE: established` | 1,471 | 537 say on the same tab that one source carries the living; 265 already say a bad year in one trade would not ruin the place. 397 hold no craft house of their own. |
+| DS-DEF-5 `arcane defense ABSENT` | 1,238 | The product's own census counts a practitioner on 23 (a healer who works by prayer 15, a teleportation circle 8). Every roster holds a house of prayer. |
+| DS-ECO-11 `STRATEGIC VALUE` | 1,800 (Resources tab only) | One line of the pool on every page. The generator writes 14 assessments; none is printed on the screen any more. |
+| DS-DEF-5 `FIXTURE: gates` | 832 (towns, cities, metropolises) | 170 hold a harbour, docks or a ferry. 13 are under a plague, 21 on no trade road. 107 already print "only as good as its gates". |
+| DS-DEF-5 `charter hall PRESENT` | 722 | 83 say the country holds very few creatures. The safety line says "Not a police force." on 60. |
+| DS-DEF-5 `charter hall ABSENT` | 894 | 72 hold a hunter's lodge, 17 a warden's lodge. 328 are walled; 86 hold a garrison, all of them towns or larger. |
+| DS-DEF-9 `magicDependency false` | 1,136 | 47 count a practising house (a scroll scribe 18, an enchanter's shop 16, a healer 14, an academy 9). |
+| DS-GEN-16 `LEGACY-UNRESOLVED` | 517 | 28 calamities fill the slot; two are plural ("heresy trials", "plague years": 24 pages). The same kind of trouble is live today on 81. |
+| DS-ECO-9 `FOOD SOURCES: one source` | 628 | 310 are towns, cities or metropolises. Five fills: herds 192, grain harvest 188, fishing 149, hunting 95, mill 4. |
+
+**The kinds of fault here:**
+
+1. **A line that never prints** (row 37): its slot has no fill on any born town.
+2. **A line the same tab denies** (rows 38, 97, 139, 151, 271, 272) **or has just said** (rows 38, 99, 150).
+3. **A line that outruns what its pool knows.** The arcane pool knows there is no arcane defence; rows 75 and 76 say nobody
+   in the place knows magic. The dependency pool knows the living does not rest on magic; rows 209, 210 and 212 say how
+   magic is bought, priced and learned. The posture pool knows several things are sold; rows 39 and 40 invent a quarrel and
+   workshops.
+4. **A village picture drafted for every size** (rows 152, 269-272). Half of the food pool's pages are towns or larger.
+5. **A general judgment said of this town** (rows 39, 90, 91, 92, 99). All four strategic-value drafts are general
+   judgments; the ruling allows one in four, and I kept the one with a picture in it.
+6. **Agreement with a plural fill** (rows 261-263). The pool's own two lines hang the age on "that legacy" to avoid it.
+
+**Facts for the chair, not verdicts:**
+
+1. **With my marks the four food lines print on 51 pages together** (9, 17, 16, 9), because most small places with one
+   source also till their own plots and draw the own-plots lines. The key stays thin where it prints most: towns and
+   cities, 310 of 628 pages. A line true of a city with one food source of its own is still to be written.
+2. **The food pool's line 2 prints "its herds comes first" today** (59 born pages on the product tree).
+3. **The strategic-value pool's line 6 points at "the assessment below"**, and the screen prints no assessment any more
+   (the Resources tab's own note: the generator's rated line "LEFT"; the PDF prints the assessment and not the lens).
+   PLAUSIBLE: read in `ResourcesTab.jsx` and the PDF section, not rendered.
+4. **The gates pool's four standing lines carry no plague mark.** On the product tree today, C:dp-town-4 Langgate prints
+   "Nobody comes into Langgate and nobody leaves." and, on the same tab, "Road traffic in and out of Langgate goes through
+   its gates, and that is where anyone arriving by road is first seen." (13 born pages are under a plague with gates.)
+5. **The marks I ask for are all in use in the receipt already**, except `magic reliance: none`. It is an atom of the
+   vocabulary with a reader, and the projector took it (scratch, exit 0); no line carries it today.
+6. **The legacy line and Daily Life can speak of one event on one page** (the writer found it at Niederbach). It is so
+   today; the new lines do not make it worse and do not cure it.
+
+**JUDGMENT (mine, vetoable):** the food lines are kept to `tier: ≤ village`. A market town's year may well turn on the
+harvest; I chose the mark no born page can make false. The chair may loosen rows 270 and 271 to `tier: ≤ town`.

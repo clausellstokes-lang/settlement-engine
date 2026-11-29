@@ -1,0 +1,20 @@
+// DS-ECO-11's strategic-value lens prints on the Resources tab only (not in the print prose): the desk's own caller, run over every born town.
+import { writeFileSync } from 'node:fs';
+import { towns, count, top, S } from './lib.mjs';
+const T = ['inj', 'fix'].includes(process.argv[2]) ? `${S}/${process.argv[2]}` : '/home/user/settlement-engine';
+const { economyDeskRead } = await import(`${T}/src/components/new/economyDeskRead.js`);
+const dens = await import(`${T}/src/domain/density/densityCreateBoundary.js`); await dens.loadGenerationLawPayloads();
+const out = {}; const m = new Map(); let shown = 0; const bySV = new Map();
+for (const t of towns()) {
+  for (const view of ['dm', 'player']) {
+    let rung = null; try { rung = economyDeskRead(t.rec, { playerView: view === 'player', tier: t.rec.tier }).strategicValue; } catch (e) { rung = { ERR: String(e).slice(0, 120) }; }
+    if (shown++ < 1) console.log(JSON.stringify(rung).slice(0, 600));
+    const text = rung?.sentence ?? rung?.text ?? rung?.line?.text ?? null;
+    (out[t.id] ||= {})[view] = text;
+    if (view === 'dm') { count(m, String(text).replaceAll(t.rec.name, 'X').replace(/\b(thorp|hamlet|village|town|city|metropolis)\b/g, 'TIER')); }
+  }
+  out[t.id].sv = t.rec.resourceAnalysis?.strategicValue ?? null; count(bySV, String(out[t.id].sv));
+}
+for (const [k, v] of top(m, 20)) console.log(v, k);
+console.log('\nthe generator\'s own assessments:'); for (const [k, v] of top(bySV, 40)) console.log('  ', v, k);
+writeFileSync(`${S}/probe/strategic-${process.argv[2] || 'base'}.json`, JSON.stringify(out));

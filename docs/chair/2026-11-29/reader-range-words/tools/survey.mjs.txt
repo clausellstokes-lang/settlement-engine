@@ -1,0 +1,22 @@
+// A survey of the born records' fact vocabulary (crises, routes, magic, threat, institution categories), saved for the evidence probes.
+import { writeFileSync } from 'node:fs';
+import { towns, count, top, S } from './lib.mjs';
+const m = { stress: new Map(), route: new Map(), magic: new Map(), threat: new Map(), terrain: new Map(), cat: new Map(), magicInst: new Map(), advInst: new Map(), defInst: new Map(), tradAny: new Map(), strat: new Map(), tensions: new Map() };
+const facts = {};
+for (const t of towns()) {
+  const r = t.rec, c = r.config || {};
+  for (const s of (c.stressTypes || [])) count(m.stress, s);
+  if (!(c.stressTypes || []).length) count(m.stress, '(none)');
+  count(m.route, String(c.tradeRouteAccess)); count(m.magic, String(c.magicLevel)); count(m.threat, String(c.monsterThreat)); count(m.terrain, String(c.terrainType));
+  for (const i of r.institutions || []) { count(m.cat, i.category); if (i.category === 'Magic') count(m.magicInst, i.name); if (i.category === 'Adventuring') count(m.advInst, i.name); if (i.category === 'Defense') count(m.defInst, i.name); }
+  const tr = r.defenseProfile?.traditions || {}; count(m.tradAny, Object.entries(tr).filter(([, v]) => v).map(([k]) => k).join('+') || '(none)');
+  count(m.strat, String(r.resourceAnalysis?.strategicValue).split(' - ')[0]);
+  for (const x of r.history?.currentTensions || []) count(m.tensions, x.type);
+  facts[t.id] = { name: r.name, tier: r.tier, pop: r.population, stress: c.stressTypes || [], route: c.tradeRouteAccess, magicLevel: c.magicLevel, threat: c.monsterThreat, terrain: c.terrainType,
+    inst: (r.institutions || []).map((i) => [i.name, i.category]), def: Object.fromEntries(Object.entries(r.defenseProfile?.institutions || {}).map(([k, v]) => [k, (v || []).map((i) => i.name)])),
+    trad: tr, magicDep: r.defenseProfile?.magicDependency, exports: r.economicState?.primaryExports || [], income: (r.economicState?.incomeSources || []).map((s) => [s.source, s.percentage]),
+    strategicValue: r.resourceAnalysis?.strategicValue, safety: r.economicState?.safetyProfile?.safetyLabel, prosperity: typeof r.economicState?.prosperity === 'string' ? r.economicState.prosperity : r.economicState?.prosperity?.tier,
+    events: (r.history?.historicalEvents || []).map((e) => [e.name, e.type, e.yearsAgo, e.templateType]), tensions: (r.history?.currentTensions || []).map((x) => x.type), age: r.history?.age };
+}
+for (const [k, v] of Object.entries(m)) console.log(`\n${k}: ` + top(v, 60).map(([a, b]) => `${a} ${b}`).join(' | '));
+writeFileSync(`${S}/probe/facts.json`, JSON.stringify(facts));

@@ -1,0 +1,27 @@
+// The gates fixture's drafts beside the stored safety lines (the Defense tab's safety block) and under a plague.
+import { readFileSync } from 'node:fs';
+import { count, top, S } from './lib.mjs';
+const inj = JSON.parse(readFileSync(`${S}/probe/pp-inj.json`, 'utf8')); const facts = JSON.parse(readFileSync(`${S}/probe/facts.json`, 'utf8')); const sf = Object.fromEntries(Object.values(JSON.parse(readFileSync(`${S}/probe/safety.json`, 'utf8'))).map((x) => [x.id, x]));
+const nm = (i) => `${i} ${facts[i].name} (${facts[i].tier})`;
+const G = [[0, /goes through its gates, and that is where anyone arriving by road is first seen|entered by its gates, and the gate tolls are counted there|you come in by a gate, where someone sees you come|reaches it at a gate, and the gates can be closed against it|gates are shut and barred, and nothing has come through them since the siege began/], [97, /carts wait in line at/], [98, /loads are looked over before they come in/], [99, /guards its gates more closely than the rest/], [100, /News reaches .* first at its gates/]];
+const reach = [], byRow = {};
+for (const [id, tabs] of Object.entries(inj)) { const text = tabs.defense?.['defense.armedForces']; if (!text) continue; const hit = G.find(([, re]) => re.test(text)); if (!hit) continue; reach.push(id); (byRow[hit[0]] ||= []).push(id); }
+console.log('reach', reach.length);
+const m = new Map(); const under = [], past = [];
+for (const i of reach) { const s = sf[i]; for (const part of [s.guard, s.desc]) for (const sent of String(part || '').split(/(?<=[.!?])\s+/)) if (/gate|smuggl/i.test(sent)) { count(m, sent.replaceAll(facts[i].name, 'X')); if (/beneath the walls/.test(sent)) under.push(i); if (/get past the/.test(sent)) past.push(i); } }
+console.log('the stored safety lines of those pages that name the gates or smugglers:'); for (const [k, v] of top(m, 16)) console.log(`   ${v}  ${k.slice(0, 260)}`);
+console.log(`"smugglers have ways in beneath the walls": ${new Set(under).size} (${[...new Set(under)].slice(0, 3).map(nm).join('; ')})`);
+const r98 = byRow[98] || []; const b = r98.filter((i) => under.includes(i)); console.log(`R98 printed ${r98.length}; on a page whose safety line says smugglers come in beneath the walls ${b.length} (${b.slice(0, 3).map(nm).join('; ')})`);
+if (b[0]) console.log(`   ${b[0]}: [safety] ${sf[b[0]].guard}\n      [armedForces] ${inj[b[0]].defense['defense.armedForces'].slice(0, 300)}`);
+// under a plague, an occupation, a famine: what the page says of coming and going
+for (const kind of ['plague_onset', 'occupied', 'famine', 'mass_migration', 'wartime']) {
+  const ids = reach.filter((i) => facts[i].stress.includes(kind)); const w97 = (byRow[97] || []).filter((i) => ids.includes(i)); const w100 = (byRow[100] || []).filter((i) => ids.includes(i));
+  console.log(`${kind}: ${ids.length} in reach; R97 printed on ${w97.length} (${w97.slice(0, 2).map(nm).join('; ')}); R100 on ${w100.length}`);
+  for (const i of w97.slice(0, 1)) { const all = Object.values(inj[i]).flatMap((t) => Object.entries(t)); console.log('   ' + all.filter(([, v]) => /gate|road|come or go|quarantin|closed|shut|trade|cart/i.test(v)).map(([k, v]) => `[${k}] ${v.slice(0, 380)}`).join('\n   ')); }
+}
+// isolated
+const iso = reach.filter((i) => facts[i].route === 'isolated'); console.log(`isolated ${iso.length}; R97 printed on ${(byRow[97] || []).filter((i) => iso.includes(i)).map(nm).join('; ') || 'none'}`);
+for (const i of (byRow[97] || []).filter((x) => iso.includes(x)).slice(0, 1)) console.log('   ' + Object.values(inj[i]).flatMap((t) => Object.entries(t)).filter(([, v]) => /road|cart|trade|reach/i.test(v)).map(([k, v]) => `[${k}] ${v.slice(0, 300)}`).join('\n   '));
+// ports
+const port = reach.filter((i) => facts[i].inst.some(([n]) => /harbou?r|dock|port\b|shipyard|wharf|quay|ferry/i.test(n))); const w = (byRow[100] || []).filter((i) => port.includes(i));
+console.log(`a harbour, docks or port house: ${port.length}; R100 printed there on ${w.length} (${w.slice(0, 3).map((i) => `${nm(i)} [${facts[i].inst.filter(([n]) => /harbou?r|dock|port\b|shipyard|wharf|quay|ferry/i.test(n)).map(([n]) => n).join(', ')}; route ${facts[i].route}]`).join('; ')})`);

@@ -1,0 +1,148 @@
+// The evidence for the 36 state-prose drafts: each pool's reach (any line of the pool printing on the scratch tree, where the
+// drafts are placed) crossed with the born records' own facts and with what the same page prints.
+import { readFileSync } from 'node:fs';
+import { templateRe, count, top, S } from './lib.mjs';
+const C = JSON.parse(readFileSync(`${S}/drafts/C.json`, 'utf8'));
+const inj = JSON.parse(readFileSync(`${S}/probe/pp-inj.json`, 'utf8'));
+const facts = JSON.parse(readFileSync(`${S}/probe/facts.json`, 'utf8'));
+const mods = { economy: await import(`${S}/inj/src/data/dossierStateProse/economy.generated.js`), defense: await import(`${S}/inj/src/data/dossierStateProse/defense.generated.js`), general: await import(`${S}/inj/src/data/dossierStateProse/general.generated.js`) };
+const tierRe = (text) => { const { re, slots } = templateRe(text); return { re: new RegExp(re.source.replace(/\btown\b/g, '(?:thorp|hamlet|village|town|city|metropolis)')), slots }; };
+const rows = C.filter((r) => r.key.includes('dossierStateProse'));
+const pools = [...new Set(rows.map((r) => r.key))];
+const flat = (tabs) => Object.entries(tabs).flatMap(([tab, m]) => Object.entries(m).map(([mount, text]) => ({ tab, mount, text })));
+const P = {};
+for (const key of pools) {
+  const [, file, id, pool] = /dossierStateProse\/(\w+)\.generated\.js :: \w+\.(DS-[A-Z]+-\d+)\.pools\.(.*)$/.exec(key);
+  const p = Object.values(mods[file])[0][id].pools[pool]; const vs = (Array.isArray(p) ? p : p.variants).map((v) => ({ vid: v.vid, text: v.text, ...tierRe(v.text) }));
+  const mine = new Map(rows.filter((r) => r.key === key).map((r) => [r['new line'], r.n]));
+  const reach = new Map();   // id -> { n (row or 0), mount, para, tabText }
+  for (const tid of Object.keys(inj)) {
+    const mounts = flat(inj[tid]);
+    for (const x of mounts) for (const v of vs) { const m = v.re.exec(x.text); if (!m) continue; reach.set(tid, { n: mine.get(v.text) || 0, vid: v.vid, mount: x.mount, tab: x.tab, para: x.text, said: m[0], fill: m.slice(1), tabText: mounts.filter((y) => y.tab === x.tab).map((y) => `[${y.mount}] ${y.text}`).join('\n'), all: mounts }); }
+  }
+  P[pool] = { id, reach, vs };
+}
+const F = (tid) => facts[tid];
+const has = (tid, re) => F(tid).inst.some(([n]) => re.test(n));
+const say = (label, ids, total, show = 3) => console.log(`  ${label}: ${ids.length} of ${total}${ids.length ? '  e.g. ' + ids.slice(0, show).map((i) => `${i} ${F(i).name} (${F(i).tier})`).join('; ') : ''}`);
+const by = (ids, f) => { const m = new Map(); for (const i of ids) count(m, f(i)); return top(m, 30).map(([a, b]) => `${a} ${b}`).join(' | '); };
+const where = (pool, pred) => [...P[pool].reach.keys()].filter((i) => pred(i, P[pool].reach.get(i)));
+const ids = (pool) => [...P[pool].reach.keys()];
+const section = process.argv[2] || 'all';
+const on = (s) => section === 'all' || section === s;
+
+if (on('posture')) {
+  const pool = 'POSTURE: established'; const all = ids(pool); console.log(`\n== ${pool}: reach ${all.length}  tiers: ${by(all, (i) => F(i).tier)}`);
+  console.log('  crises in reach: ' + by(all.flatMap((i) => F(i).stress.length ? F(i).stress.map((s) => [i, s]) : [[i, '(none)']]).map(([, s]) => s), (s) => s));
+  // what else the Economics tab says of one source / one thing
+  const m = new Map(); const hit = [];
+  for (const i of all) { const r = P[pool].reach.get(i); const lines = r.all.filter((y) => y.tab === r.tab && y.mount !== r.mount).flatMap((y) => y.text.split(/(?<=[.!?])\s+/)); const one = lines.filter((s) => /single source|one source|one thing|one trade|more than half|a single|only one|one buyer|nearly all|most of what/i.test(s)); if (one.length) { hit.push(i); for (const s of one) count(m, s.replaceAll(F(i).name, 'X').replace(/\b(thorp|hamlet|village|town|city|metropolis)\b/g, 'TIER')); } }
+  say('R38: the same tab says the living leans on one thing', hit, all.length);
+  for (const [k, v] of top(m, 14)) console.log(`      ${v}  ${k}`);
+  say('R39/R40: thorps and hamlets in reach', where(pool, (i) => ['thorp', 'hamlet'].includes(F(i).tier)), all.length);
+  say('R40: no Crafts house at all', where(pool, (i) => !F(i).inst.some(([, c]) => c === 'Crafts')), all.length);
+  const rawOnly = where(pool, (i) => F(i).exports.filter((e) => !e.includes('(transit)')).every((e) => /grain|wool|timber|fish|livestock|hides|ore|stone|salt|honey|herbs|furs|game|fruit|vegetab|cattle|sheep|horses|wood|clay|peat|reeds|flax|hemp|wheat|barley|produce|crops|surplus|coal|iron ore|raw/i.test(e)));
+  say('R40: every export a raw good (by its word)', rawOnly, all.length);
+  for (const i of rawOnly.slice(0, 4)) console.log(`      ${i} ${F(i).name}: ${F(i).exports.join(', ')}`);
+  const ex = where(pool, (i, r) => r.n === 39 && F(i).tier === 'thorp').slice(0, 2); for (const i of ex) console.log(`      R39 prints at ${i} ${F(i).name} (pop ${F(i).pop}); exports: ${F(i).exports.join(', ')}; crafts: ${F(i).inst.filter(([, c]) => c === 'Crafts').map(([n]) => n).join(', ') || 'none'}`);
+  const ex40 = where(pool, (i, r) => r.n === 40 && !F(i).inst.some(([, c]) => c === 'Crafts')).slice(0, 3); for (const i of ex40) console.log(`      R40 prints at ${i} ${F(i).name} (pop ${F(i).pop}) with no Crafts house; exports: ${F(i).exports.join(', ')}`);
+  const ex38 = where(pool, (i, r) => r.n === 38 && hit.includes(i)); say('R38 printed on a page that says so', ex38, where(pool, (i, r) => r.n === 38).length);
+  for (const i of ex38.slice(0, 2)) console.log('      ' + i + '\n' + P[pool].reach.get(i).tabText.split('\n').filter((l) => /exportPosture|single source|one source|more than half/i.test(l)).map((l) => '        ' + l.slice(0, 420)).join('\n'));
+}
+
+if (on('arcane')) {
+  const pool = 'arcane defense ABSENT'; const all = ids(pool); console.log(`\n== ${pool}: reach ${all.length}  tiers: ${by(all, (i) => F(i).tier)}`);
+  console.log('  magic level: ' + by(all, (i) => F(i).magicLevel));
+  const magicInst = where(pool, (i) => F(i).inst.some(([, c]) => c === 'Magic')); say('a Magic house on the roster', magicInst, all.length);
+  console.log('      which: ' + by(magicInst.flatMap((i) => F(i).inst.filter(([, c]) => c === 'Magic').map(([n]) => n)), (n) => n));
+  const trad = where(pool, (i) => Object.values(F(i).trad).some(Boolean)); say('a magic tradition in the defence profile', trad, all.length);
+  console.log('      which: ' + by(trad.flatMap((i) => Object.entries(F(i).trad).filter(([, v]) => v).map(([k]) => k)), (k) => k));
+  const practising = where(pool, (i) => has(i, /alchemist|apothecary|healer|hedge|witch|druid|grove|temple|cathedral|monastery|shrine|priest|oracle|seer|teleport|planar|sage/i)); say('a house whose people may know a spell by its word (alchemist, healer, priest, druid, sage, teleport, planar)', practising, all.length);
+  console.log('      which: ' + by(practising.flatMap((i) => F(i).inst.filter(([n]) => /alchemist|healer|hedge|witch|druid|grove|oracle|seer|teleport|planar|sage/i.test(n)).map(([n]) => n)), (n) => n));
+  for (const n of [73, 74, 75, 76]) { const w = where(pool, (i, r) => r.n === n); const bad = w.filter((i) => F(i).inst.some(([nm, c]) => c === 'Magic' || /alchemist|healer|hedge|druid|teleport|planar|sage/i.test(nm))); say(`R${n} printed (${w.length}); on a page with such a house`, bad, w.length); for (const i of bad.slice(0, 2)) console.log(`      ${i} ${F(i).name}: ${F(i).inst.filter(([nm, c]) => c === 'Magic' || /alchemist|healer|hedge|druid|teleport|planar|sage/i.test(nm)).map(([nm]) => nm).join(', ')}`); }
+  // the same frame twice in one paragraph (R74 with R149)
+  const both = where(pool, (i, r) => /have to be sent for/.test(r.para) && /would have to be sent for/.test(r.para)); say('R74 and R149 in one paragraph ("sent for" twice)', both, all.length);
+  for (const i of both.slice(0, 1)) console.log('      ' + P[pool].reach.get(i).para);
+  const faith = where(pool, (i) => !F(i).inst.some(([, c]) => c === 'Religious')); say('R73: no Religious house on the roster ("prayers")', faith, all.length);
+  // other magic said on the page (the Magic tab / viability) beside "no one would know what they were"
+  const m = new Map(); for (const i of all) { const r = P[pool].reach.get(i); for (const y of r.all) if (/practition|wizard|mage|spell|arcane|magic/i.test(y.text) && y.mount !== r.mount) count(m, y.mount); }
+  console.log('  other mounts speaking of magic on those pages: ' + top(m, 12).map(([a, b]) => `${a} ${b}`).join(' | '));
+}
+
+if (on('gates')) {
+  const pool = 'FIXTURE: gates'; const all = ids(pool); console.log(`\n== ${pool}: reach ${all.length}  tiers: ${by(all, (i) => F(i).tier)}`);
+  console.log('  crises: ' + by(all.flatMap((i) => F(i).stress.length ? F(i).stress : ['(none)']), (s) => s));
+  console.log('  routes: ' + by(all, (i) => F(i).route) + '   terrain: ' + by(all, (i) => F(i).terrain));
+  say('R97: route isolated', where(pool, (i) => F(i).route === 'isolated'), all.length);
+  say('R97: plague_onset', where(pool, (i) => F(i).stress.includes('plague_onset')), all.length);
+  say('R100: a port or a river route, or a coastal or riverside place', where(pool, (i) => ['port', 'river'].includes(F(i).route) || ['coastal', 'riverside'].includes(F(i).terrain)), all.length);
+  say('R100: a harbour, docks or port house on the roster', where(pool, (i) => has(i, /harbou?r|dock|port\b|shipyard|wharf|quay|ferry/i)), all.length);
+  const noGuard = where(pool, (i) => !['garrison', 'militia', 'watch'].some((k) => (F(i).def[k] || []).length)); say('R99: no garrison, militia or watch on the roster', noGuard, all.length);
+  const dup = where(pool, (i, r) => /only as good as its gates/.test(r.para)); say('R99: the paragraph already says the wall is only as good as its gates', dup, all.length);
+  const dup99 = where(pool, (i, r) => r.n === 99 && /only as good as its gates/.test(r.para)); say('R99 printed right beside it', dup99, where(pool, (i, r) => r.n === 99).length); for (const i of dup99.slice(0, 1)) console.log('      ' + P[pool].reach.get(i).para.slice(0, 330));
+  // goods pass the gates unseen: every sentence on the page that names the gates
+  const m = new Map(); const unseen = [];
+  for (const i of all) { const r = P[pool].reach.get(i); const ss = r.all.filter((y) => y.mount !== r.mount || true).flatMap((y) => y.text.split(/(?<=[.!?])\s+/).map((s) => [y.mount, s])).filter(([, s]) => /\bgates?\b/i.test(s) && !P[pool].vs.some((v) => v.re.test(s))); for (const [mt, s] of ss) { const k = `${mt} :: ` + s.replaceAll(F(i).name, 'X').replace(/\b(thorp|hamlet|village|town|city|metropolis)\b/g, 'TIER'); count(m, k); if (/unseen|unwatched|smuggl|bribe|no one looks|nobody looks|without being|look the other|waved through|slip|past the gate|not counted|uncounted/i.test(s)) unseen.push(i); } }
+  console.log('  other sentences on those pages that name the gates:'); for (const [k, v] of top(m, 30)) console.log(`      ${v}  ${k.slice(0, 300)}`);
+  say('R98: a sentence on the page says loads pass the gates unseen', [...new Set(unseen)], all.length);
+  const m2 = new Map(); for (const i of all) for (const y of P[pool].reach.get(i).all) for (const s of y.text.split(/(?<=[.!?])\s+/)) if (/carts? wait|wait in line|queue/i.test(s)) count(m2, `${y.mount} :: ` + s.replaceAll(F(i).name, 'X'));
+  console.log('  carts waiting, said elsewhere on those pages:'); for (const [k, v] of top(m2, 8)) console.log(`      ${v}  ${k.slice(0, 260)}`);
+}
+
+if (on('charter')) {
+  for (const pool of ['charter hall PRESENT (specialist monster response)', 'charter hall ABSENT where the country warrants one']) {
+    const all = ids(pool); console.log(`\n== ${pool}: reach ${all.length}  tiers: ${by(all, (i) => F(i).tier)}`);
+    console.log('  crises: ' + by(all.flatMap((i) => F(i).stress.length ? F(i).stress : ['(none)']), (s) => s));
+    console.log('  threat: ' + by(all, (i) => F(i).threat) + '   route: ' + by(all, (i) => F(i).route));
+    console.log('  charter houses: ' + by(all.flatMap((i) => F(i).inst.filter(([n]) => /adventurers'/i.test(n)).map(([n]) => n)), (n) => n));
+    console.log('  other hired or warding houses: ' + by(all.flatMap((i) => F(i).inst.filter(([n]) => /hired blades|hireling|mercenary|free company|warden|veteran|hunter|ranger|trapper/i.test(n)).map(([n]) => n)), (n) => n));
+    say('under siege', where(pool, (i) => F(i).stress.includes('under_siege')), all.length);
+    say('monster_pressure', where(pool, (i) => F(i).stress.includes('monster_pressure')), all.length);
+    say('a garrison on the roster', where(pool, (i) => (F(i).def.garrison || []).length > 0), all.length);
+    say("a Warden's Lodge on the roster", where(pool, (i) => has(i, /warden/i)), all.length);
+    say('hired fighters on the roster (hired blades, mercenary, free company)', where(pool, (i) => has(i, /hired blades|mercenary|free company/i)), all.length);
+    const m = new Map(); for (const i of all) { const r = P[pool].reach.get(i); for (const s of r.para.split(/(?<=[.!?])\s+/)) if (/charter|adventur|creature|specialist|hunters|out of the (?:wild|country)/i.test(s) && !P[pool].vs.some((v) => v.re.test(s))) count(m, s.replaceAll(F(i).name, 'X').replace(/\b(thorp|hamlet|village|town|city|metropolis)\b/g, 'TIER')); }
+    console.log('  other sentences in the paragraph on the same matter:'); for (const [k, v] of top(m, 14)) console.log(`      ${v}  ${k.slice(0, 280)}`);
+    const m3 = new Map(); for (const i of all) { const r = P[pool].reach.get(i); for (const y of r.all) if (y.mount !== r.mount) for (const s of y.text.split(/(?<=[.!?])\s+/)) if (/charter hall|adventurer|creatures|monster|beasts? /i.test(s)) count(m3, `${y.mount} :: ` + s.replaceAll(F(i).name, 'X').replace(/\b(thorp|hamlet|village|town|city|metropolis)\b/g, 'TIER')); }
+    console.log('  elsewhere on those pages:'); for (const [k, v] of top(m3, 14)) console.log(`      ${v}  ${k.slice(0, 280)}`);
+    for (const n of rows.filter((r) => r.key.endsWith(pool)).map((r) => r.n)) { const w = where(pool, (i, r) => r.n === n); console.log(`  R${n} printed on ${w.length}: tiers ${by(w, (i) => F(i).tier)}; sieged ${w.filter((i) => F(i).stress.includes('under_siege')).map((i) => i + ' ' + F(i).name).slice(0, 3).join('; ') || 'none'}; garrisoned ${w.filter((i) => (F(i).def.garrison || []).length).length}; warden ${w.filter((i) => has(i, /warden/i)).length}`); }
+  }
+}
+
+if (on('magic')) {
+  const pool = 'magicDependency false'; const all = ids(pool); console.log(`\n== ${pool}: reach ${all.length}  tiers: ${by(all, (i) => F(i).tier)}`);
+  console.log('  magic level: ' + by(all, (i) => F(i).magicLevel));
+  const magicInst = where(pool, (i) => F(i).inst.some(([, c]) => c === 'Magic')); say('a Magic house on the roster', magicInst, all.length);
+  console.log('      which: ' + by(magicInst.flatMap((i) => F(i).inst.filter(([, c]) => c === 'Magic').map(([n]) => n)), (n) => n));
+  const trade = where(pool, (i) => has(i, /enchanter|scroll scribe|alchemist|wizard|mages|academy of magic|golem|teleport/i)); say('R212: a house whose trade is magic (enchanter, scroll scribe, alchemist, wizard, mages, academy, teleport)', trade, all.length);
+  const heal = where(pool, (i) => has(i, /healer \(divine|hospital|healing|temple|cathedral/i)); say('R209: a healer or a hospital on the roster', heal, all.length);
+  say('R211: a wild-magic or magical-controversy tension on the page', where(pool, (i) => F(i).tensions.some((t) => /wild_magic|magical_controversy/.test(t))), all.length);
+  say('R211: a magical event in the history', where(pool, (i) => F(i).events.some(([, ty, , tt]) => /magic|arcane/i.test(`${ty} ${tt}`))), all.length);
+  for (const n of [209, 210, 211, 212]) { const w = where(pool, (i, r) => r.n === n); const bad = w.filter((i) => trade.includes(i)); say(`R${n} printed (${w.length}); on a page with a magic trade`, bad, w.length, 2); for (const i of bad.slice(0, 2)) console.log(`      ${i} ${F(i).name}: ${F(i).inst.filter(([nm, c]) => c === 'Magic' || /alchemist/i.test(nm)).map(([nm]) => nm).join(', ')}`); }
+  const m = new Map(); for (const i of all) { const r = P[pool].reach.get(i); for (const y of r.all) if (y.mount !== r.mount) for (const s of y.text.split(/(?<=[.!?])\s+/)) if (/magic|spell|arcane|enchant|practition|wizard|mage/i.test(s)) count(m, `${y.mount} :: ` + s.replaceAll(F(i).name, 'X').replace(/\b(thorp|hamlet|village|town|city|metropolis)\b/g, 'TIER')); }
+  console.log('  what else those pages say of magic:'); for (const [k, v] of top(m, 26)) console.log(`      ${v}  ${k.slice(0, 300)}`);
+}
+
+if (on('legacy')) {
+  const pool = 'LEGACY-UNRESOLVED'; const all = ids(pool); console.log(`\n== ${pool}: reach ${all.length}  tiers: ${by(all, (i) => F(i).tier)}`);
+  const cal = new Map(), age = new Map();
+  for (const i of all) { const r = P[pool].reach.get(i); const v = P[pool].vs.find((x) => x.vid === r.vid); const f = Object.fromEntries(v.slots.map((s, k) => [s, r.fill[k]])); count(cal, f.calamity); count(age, f.timeband_age); }
+  console.log('  {calamity}: ' + top(cal, 80).map(([a, b]) => `${a} ${b}`).join(' | '));
+  console.log('  {timeband_age}: ' + top(age, 20).map(([a, b]) => `${a} ${b}`).join(' | '));
+  const m = new Map(); for (const i of all) { const r = P[pool].reach.get(i); for (const y of r.all) if (y.mount !== r.mount && y.tab === r.tab) count(m, y.mount); }
+  console.log('  other History mounts on those pages: ' + top(m, 12).map(([a, b]) => `${a} ${b}`).join(' | '));
+  for (const i of all.slice(0, 3)) console.log('  PAGE ' + i + '\n' + P[pool].reach.get(i).tabText.split('\n').map((l) => '      ' + l.slice(0, 500)).join('\n'));
+}
+
+if (on('food')) {
+  const pool = 'FOOD SOURCES: one source'; const all = ids(pool); console.log(`\n== ${pool}: reach ${all.length}  tiers: ${by(all, (i) => F(i).tier)}`);
+  console.log('  crises: ' + by(all.flatMap((i) => F(i).stress.length ? F(i).stress : ['(none)']), (s) => s));
+  const fill = new Map(); const byTierFill = new Map();
+  for (const i of all) { const r = P[pool].reach.get(i); const v = P[pool].vs.find((x) => x.vid === r.vid); const g = r.fill[v.slots.indexOf('good')]; count(fill, g); count(byTierFill, `${F(i).tier}/${g}`); }
+  console.log('  {good}: ' + top(fill).map(([a, b]) => `${a} ${b}`).join(' | '));
+  console.log('  tier/{good}: ' + top(byTierFill, 40).map(([a, b]) => `${a} ${b}`).join(' | '));
+  say('towns, cities and metropolises', where(pool, (i) => ['town', 'city', 'metropolis'].includes(F(i).tier)), all.length);
+  for (const n of [269, 270, 271, 272]) { const w = where(pool, (i, r) => r.n === n); console.log(`  R${n} printed on ${w.length}: tiers ${by(w, (i) => F(i).tier)}; crises ${by(w.flatMap((i) => F(i).stress.length ? F(i).stress : ['(none)']), (s) => s)}`); const big = w.filter((i) => ['city', 'metropolis'].includes(F(i).tier)); for (const i of big.slice(0, 2)) console.log(`      ${i} ${F(i).name} (${F(i).tier}, pop ${F(i).pop}): ${P[pool].reach.get(i).said}`); const cr = w.filter((i) => F(i).stress.some((s) => /siege|famine|plague|wartime|occupied/.test(s))); for (const i of cr.slice(0, 2)) console.log(`      ${i} ${F(i).name} [${F(i).stress.join(',')}]: ${P[pool].reach.get(i).para.slice(0, 400)}`); }
+  const m = new Map(); for (const i of all) { const r = P[pool].reach.get(i); for (const y of r.all) if (y.tab === r.tab) for (const s of y.text.split(/(?<=[.!?])\s+/)) if (/brought in|buys|bought|imports?|from outside|carted in|shipped in/i.test(s) && /food|grain|eat|fed|bread|table/i.test(s)) count(m, `${y.mount} :: ` + s.replaceAll(F(i).name, 'X').replace(/\b(thorp|hamlet|village|town|city|metropolis)\b/g, 'TIER')); }
+  console.log('  the same tab on food brought in:'); for (const [k, v] of top(m, 14)) console.log(`      ${v}  ${k.slice(0, 300)}`);
+}
