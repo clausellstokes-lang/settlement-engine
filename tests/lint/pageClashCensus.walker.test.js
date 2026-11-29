@@ -19,7 +19,9 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CLAIM_EXCLUSIONS } from '../../src/domain/facts/claimExclusions.js';
-import { registerRowIds } from '../../scripts/page-clash-census.mjs';
+import { REFUSED_ROW, countRows, registerRowIds } from '../../scripts/page-clash-census.mjs';
+import { refusedOnFinal } from '../../scripts/census/page-clash.shared.mjs'; // SURVEY JOIN (2026-11-29): S-E-3-c's reader, held in memory
+import * as V from '../../src/domain/facts/factVocabulary.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const REGISTER = JSON.parse(readFileSync(join(ROOT, 'scripts/.page-clash-census.json'), 'utf8'));
@@ -47,5 +49,23 @@ describe('the page clash census holds its register', () => {
     // the reader's scratch join both measured); the guild row's one banked instance is V dp-hamlet-84, added to the fixed sample
     // so the sample still carries a row. (It stood here as `C:dp-hamlet-26 toContain guild` from S-C (3) to the join.)
     expect([REGISTER.sample['C:dp-hamlet-26'], REGISTER.rows.guild.towns, REGISTER.sample['V:dp-hamlet-84']]).toEqual([[], ['V:dp-hamlet-84'], ['guild']]);
+  });
+  // SURVEY JOIN (the twelfth chair's ruling of 22:16 UTC, 2026-11-29, on the reader's attack 3): S-E-3-c's row is banked at 0 and the
+  // door refuses only a RISE, so a regression that BLINDS its reader (returns nothing, calls every refused note the table's own,
+  // or admits every note) would pass the door and the sample. These in-memory plants hold the reader itself: a note refused
+  // outside every row of the table counts in the row; the same note on a page the guild row already counts is the table's own;
+  // a note the record admits is no refusal. Each of the reader's three blinding mutants reds here, and so does its fourth
+  // (`own` always false).
+  test('S-E-3-c: the property row\'s reader is held by in-memory plants (refused outside, the table\'s own, admitted)', () => {
+    const line = 'The guild hall sets the price of every loaf sold in the market square.';
+    const note = { pool: 'PLANT', lineId: 1, drawKind: 'T', atoms: ['guild'], text: line };
+    const outside = refusedOnFinal([note], line, new Map(), V, { guild: false }, CLAIM_EXCLUSIONS, {});
+    expect(outside).toEqual([{ note: 'PLANT#1', refused: ['guild'], own: false }]);
+    const own = refusedOnFinal([note], line, new Map(), V, { guild: false }, CLAIM_EXCLUSIONS, { guild: { a: 'PLANT#1 (guild)', b: 'the record: no guild', confirmed: true } });
+    expect(own).toEqual([{ note: 'PLANT#1', refused: ['guild'], own: true }]);
+    expect(refusedOnFinal([note], line, new Map(), V, { guild: true }, CLAIM_EXCLUSIONS, {})).toEqual([]);
+    // and the door counts the page with the refusal outside the table in the row, not the page whose refusal is the table's own
+    const counted = countRows([{ corpus: 'C', seed: 'plant-out', clashes: {}, refused: outside }, { corpus: 'V', seed: 'plant-own', clashes: { guild: { a: '', b: '', confirmed: true } }, refused: own }]);
+    expect(counted[REFUSED_ROW]).toEqual({ pages: 1, C: 1, V: 0, unconfirmed: 0, towns: ['C:plant-out'] });
   });
 });
