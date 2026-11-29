@@ -900,3 +900,7 @@ here if the kind's alone, else listed for the veil); (b): the key travels, and v
 DEVIATION ACCEPTED: the coup's re-formed seat keeps A3's drop and gets NO kind.form. Its name is always a table form, so the fallback is exact by the per-form test; the first
 rename writes the full kind where absent; writing it at the coup would put the rename's writer into first paint (rulingPower.js). Condition: coup, then rename, then rename
 again, on C and V coup towns: pages equal the coup-only town except for the name, and a later coup re-forms as on the coup-only town.
+**21:00 UTC on 2026-11-29: THE SHIELD BUILT** (RENAME-TAIL): 84aeeed24 red (Vigil / Hollow / Landfall through the store, 3/3; the match test reds too); 3cadf6f5a cure (`storedNamesOf` walks the
+whole record for `name`, `faction`, `label`, `*Name`; not `title`, which may rightly hold the town's name); measure 96 two-step renames, 0 leaves moved; LIMIT 1,264 bare
+capitalised words in 18,608 leaves ("Clock" 616, "Ideal" 482: a town renamed to such a word rewrites them); births identical; gate 0. ACCEPTED. RENAME-TAIL is at its context stop (HANDOVER at 783384680);
+a fresh seat, RENAME-TAIL 2 (session_01ACmDYWYkRzTaSwNvYgDR3B, Opus 5.5 high, same branch), takes A to E.
