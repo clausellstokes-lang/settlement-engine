@@ -542,3 +542,8 @@ security file on the line and on the join: no case red on the line and green on 
   MEASURE FIRST, the tail seat's: render the campaign's surfaces after a rename; then the chair rules the cascade's reach.
   ALSO NAMED: a born person whose NAME holds its role in brackets ("Morning Star Kanil (the governor)") prints "Head · <name>, the
   governor" after a rename (2 V towns, 12 lines; a wording rule, no pick re-dealt).
+
+**01:33 UTC on 2026-11-29: K8 RE-AIMED BY W-10 (`docs/chair/2026-11-28/twelfth/RULING-IDS-AT-BIRTH.md`): EVERY HOUSE AND POWER GETS AN ID AT BIRTH, IN THIS
+RELEASE** (the owner deferred the decision to the chair in so many words). K8's options (a), (b) and (d) are withdrawn; its table
+is the id point's INVENTORY: the picks keyed on a power's name; every other place a power's or a house's name serves as its
+identity; which of K3's stored verdicts an id would make unneeded. Nothing is built for it in 124b.

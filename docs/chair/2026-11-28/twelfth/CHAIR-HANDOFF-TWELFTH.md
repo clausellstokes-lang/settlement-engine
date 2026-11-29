@@ -349,3 +349,8 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   THEN the corrected landing row (the local line, 45e4e1f93) is pushed.
 - OWED BY THE CHAIR: the rename tail's second seat (when READER 124 ends and TAIL-HANDOVER.md is pushed); the architecture and
   cut-line proposal for the owner. Next check-in 02:28 UTC (trig_01LqR9NMEPAgJifoymY5aLqs).
+- 01:33 UTC on 2026-11-29: **W-10, DECIDED ON THE OWNER's DEFERRAL ("Decide before release: whether powers and houses get real ids at birth … I defer to
+  you"): YES, IN THIS RELEASE** (`twelfth/RULING-IDS-AT-BIRTH.md`: a plain counter in birth order, never from the name; nothing
+  else moves; old towns get ids at their first load; a ruling reader on the design before any build; the goldens' signing stays
+  his). RENAME-BUILD's K8 table re-aimed as its inventory. A DESIGN SEAT IS OWED when a seat frees. It lands after 124b, before
+  the share veil. FOR THE CUT-LINE PROPOSAL: this is now IN.
