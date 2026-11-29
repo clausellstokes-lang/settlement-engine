@@ -1,0 +1,43 @@
+/** @vitest-environment jsdom */
+// READER 124c, (A) beyond the builder's two cases, on a CANON town, by the store's own action:
+//  mid:      a DM event under A; A -> Morrowfen; a SECOND DM event under Morrowfen; Morrowfen -> Ölbrück.
+//  contains: a DM event under A; A -> "<A> Vale" (a new name holding the old); "<A> Vale" -> A.
+// Each: the live log's lines, the save row's lines, and each rename record's targetId.
+import { it, vi } from 'vitest';
+import { appendFileSync } from 'node:fs';
+
+vi.mock('../src/lib/auth.js', () => ({ auth: new Proxy({}, { get: () => vi.fn(() => Promise.resolve({ data: { session: null } })) }), RECOVERY_RATE_LIMITED: 'x' }));
+vi.mock('../src/lib/sessionClient.js', () => ({ startValidation: vi.fn(() => () => {}), claimSession: vi.fn(() => Promise.resolve(null)) }));
+vi.mock('../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: new Proxy({}, { get: () => vi.fn() }), EVENTS: new Proxy({}, { get: (_t, k) => String(k) }), EVENT_CLASS: {}, markAnonGenerated: vi.fn(), hasPriorAnonGeneration: vi.fn(() => false) }));
+
+import { useStore } from '../src/store/index.js';
+import { generateSettlementPipeline } from '../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../src/domain/density/densityCreateBoundary.js';
+import { clone } from './lib.mjs';
+
+const settle = async (ms = 60) => { for (let i = 0; i < 6; i += 1) await new Promise((r) => setTimeout(r, 0)); await new Promise((r) => setTimeout(r, ms)); };
+
+it('the chronicle, mid and contains', async () => {
+  await loadGenerationLawPayloads();
+  const out = [];
+  for (const [seed, cfg] of JSON.parse(process.env.TOWNS)) {
+    const born = generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+    const A = born.name; const id = `back2-${seed}`;
+    const facs = (born.powerStructure?.factions || []).map((f) => f?.faction).filter(Boolean);
+    const fresh = async () => {
+      localStorage.clear(); await useStore.getState().loadCampaigns();
+      useStore.setState((s) => { s.savedSettlements = [{ id, name: A, settlement: clone(born), tier: born.tier, config: clone(born._config || null), campaignState: { phase: 'canon', eventLog: [], locks: {} } }]; s.campaigns = []; s.campaignsLoaded = true; s.activeSaveId = id; s.settlement = clone(born); s.phase = 'canon'; s.eventLog = []; s.auth = { ...s.auth, tier: 'premium', user: { id: 'u-reader' } }; });
+      useStore.getState().applyEvent({ id: `ev-${seed}`, type: 'CHANGE_RULING_POWER', targetId: facs[1] || facs[0], payload: { cause: 'coup' }, timestamp: '2026-01-02T00:00:00.000Z' });
+      await settle(0);
+    };
+    const read = () => { const st = useStore.getState(); const row = st.savedSettlements.find((x) => x.id === id); return { live: (st.eventLog || []).map((e) => e.narrativeSummary), row: (row?.campaignState?.eventLog || []).map((e) => e.narrativeSummary), targets: (st.eventLog || []).filter((e) => e.type === 'RENAME_SETTLEMENT').map((e) => e.targetId), name: st.settlement?.name }; };
+    await fresh(); useStore.getState().renameSettlement(id, 'Morrowfen'); await settle();
+    useStore.getState().applyEvent({ id: `ev2-${seed}`, type: 'CHANGE_RULING_POWER', targetId: facs[2] || facs[0], payload: { cause: 'coup' }, timestamp: '2026-01-03T00:00:00.000Z' }); await settle(0);
+    useStore.getState().renameSettlement(id, 'Ölbrück'); await settle();
+    const mid = read();
+    await fresh(); useStore.getState().renameSettlement(id, `${A} Vale`); await settle(); const vale = read(); useStore.getState().renameSettlement(id, A); await settle();
+    const contains = read();
+    out.push({ seed, A, mid, vale, contains });
+  }
+  appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+}, 900000);

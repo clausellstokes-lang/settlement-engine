@@ -1,0 +1,89 @@
+// READER 124c, check (c) ACROSS A RELOAD: the library road renamed by the real slice, then the saved entry through JSON and the
+// load's own normalize (`lib/saves.js :: migrateSettlementShape` = normalizeSettlement), into a fresh store: the tick and Apply
+// Saved, beside the same with no reload. (Was: K2-11 by execution.) A library-saved town (generated name, or named by the DM at creation) and the
+// same town imported from a gallery map (the served record by the net-current SQL sanitizer in pglite; the entry as
+// galleryImportMap.js builds it), each renamed through the REAL settlement slice's `renameSettlement`, then:
+//   (1) one tick with a staged add decree (`applyRosterDecreesAtTick`): the name the re-derived town carries;
+//   (2) the Library's "Apply Saved Configuration & Regenerate" as SettlementDetail + SettlementsPanel :: onLoad run it
+//       (`data.settlement?._config || data.config`, `migrateConfig`, then a birth from that config): the name it bears;
+//   (3) the born town's tick with NO rename, hashed, to compare the tip with d41511438.
+import { it, vi } from 'vitest';
+import { PGlite } from '@electric-sql/pglite';
+import { appendFileSync, readFileSync, readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { createHash } from 'node:crypto';
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+
+vi.mock('../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+
+import { generateSettlementPipeline } from '../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../src/domain/density/densityCreateBoundary.js';
+import { normalizeSettlement } from '../src/domain/normalizeSettlement.js';
+import { scrubImportedConfig, scrubImportedTreasury, scrubGalleryImportLivingContent, scrubImportedEditState } from '../src/lib/importScrub.js';
+import { applyDecreesToSaves } from '../src/domain/worldPulse/decreeHook.js';
+import { createSettlementSlice } from '../src/store/settlementSlice.js';
+import { addOpPayloadFor, applyRosterDecreesAtTick, selectDecrees, stageAddDecreeIntent } from '../src/store/editSlice.js';
+import { poolValues } from '../src/domain/edit/pools.js';
+import { migrateConfig, renameDetailSettlement } from '../src/components/settlements/helpers.js';
+import * as settlementsHelpers from '../src/components/settlements/helpers.js';
+
+const MIG = resolve(process.cwd(), 'supabase', 'migrations');
+function netCurrentFn(name) {
+  const files = readdirSync(MIG).filter((f) => /^\d.*\.sql$/.test(f)).sort();
+  const re = new RegExp(`^create\\s+or\\s+replace\\s+function\\s+public\\.${name}\\b[\\s\\S]*?\\$\\$;`, 'igm');
+  let last = null; for (const f of files) { const m = readFileSync(resolve(MIG, f), 'utf-8').match(re); if (m && m.length) last = m[m.length - 1]; }
+  return last;
+}
+const SAVE_ID = 'save-1'; const NOW = '2026-09-23T12:00:00.000Z'; const NEW = 'Morrowfen';
+const sha = (v) => createHash('sha1').update(JSON.stringify(v)).digest('hex');
+const stub = () => ({ auth: { user: null, tier: 'free', loading: false }, config: { settType: 'town' }, institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {}, customContent: {}, importedNeighbour: null, campaigns: [], campaignsLoaded: true, isTierAllowed: () => true, canSave: () => true, maxSaves: () => 50, setPurchaseModalOpen: () => {} });
+function storeOf(row) {
+  const store = create(immer((...a) => ({ ...stub(), ...createSettlementSlice(...a) })));
+  store.setState((s) => { s.settlement = structuredClone(row.settlement); s.savedSettlements = [{ ...structuredClone(row), id: SAVE_ID, campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' }]; s.activeSaveId = SAVE_ID; s.phase = 'draft'; });
+  return store;
+}
+async function tickOf(store) {
+  const world = store.getState().settlement;
+  const pools = Object.fromEntries(addOpPayloadFor('npc').filter((r) => typeof r.pool === 'string').map((r) => [r.pool, poolValues(r.pool, world)]));
+  const staged = stageAddDecreeIntent(store.getState, store.setState, { cardType: 'npc', values: { name: 'Alda', role: poolValues('npc.role', world)[0] }, pools, orderedAt: NOW });
+  if (!staged?.ok) return { staged: staged?.reason || 'refused' };
+  const applied = applyDecreesToSaves({ tick: 1 }, [{ id: SAVE_ID, settlement: { decrees: selectDecrees(store.getState()) } }], 'world_pulse.campaign-1.1', { now: NOW });
+  store.setState((s) => { s.settlement.decrees = applied.saves[0].settlement.decrees; });
+  const res = await applyRosterDecreesAtTick(store.getState, store.setState, { saveId: SAVE_ID });
+  const rec = store.getState().settlement;
+  if (process.env.DUMPDIR && store.__dumpAs) appendFileSync(`${process.env.DUMPDIR}/${store.__dumpAs}.json`, JSON.stringify(rec));
+  return { rederived: !!res?.rederived, name: rec?.name, sha: sha(rec), cfgName: rec?.config?.customName ?? null, rawName: rec?._config?.customName ?? null };
+}
+/** SettlementDetail's button and SettlementsPanel :: onLoad, then the birth the generate page runs from that config */
+function applySavedAndRegenerate(detail) {
+  const data = { settlement: detail.settlement, config: detail.config };
+  // the panel's own rule: the helper where the tree exports it (point 124c (D)), else `settlement._config || config` (d41511438)
+  const rawConfig = typeof settlementsHelpers.applySavedConfigOf === 'function' ? settlementsHelpers.applySavedConfigOf(data) : (data.settlement?._config || data.config);
+  if (!rawConfig) return { name: null, from: 'none' };
+  const { seed: _drop, ...cfg } = migrateConfig(rawConfig);
+  const s = generateSettlementPipeline(birthConfig(cfg), null, { seed: 'reader-regen-1', customContent: {} });
+  return { name: s.name, from: typeof settlementsHelpers.applySavedConfigOf === 'function' ? 'applySavedConfigOf' : (data.settlement?._config ? 'record _config' : 'row column'), customName: cfg.customName ?? null };
+}
+
+it('k2-11 across a reload', async () => {
+  await loadGenerationLawPayloads();
+  const towns = JSON.parse(process.env.TOWNS);
+  for (const [seed, cfg0, dmName] of towns) {
+    const cfg = dmName ? { ...cfg0, customName: dmName } : cfg0;
+    const born = generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+    const row = { name: born.name, tier: born.tier, settlement: structuredClone(born), config: born._config ? structuredClone(born._config) : null, seed };
+    const out = { seed, dmName: dmName || null, old: born.name };
+    for (const reload of [false, true]) {
+      const st = storeOf(row);
+      st.getState().renameSettlement(SAVE_ID, NEW);
+      let saved = st.getState().savedSettlements[0];
+      if (reload) { saved = JSON.parse(JSON.stringify(saved)); saved = { ...saved, settlement: normalizeSettlement(saved.settlement) }; }
+      const st2 = storeOf({ ...saved }); st2.getState().setState?.(() => {});
+      const keys = Object.keys(saved.settlement || {}).filter((k) => /name/i.test(k) && k !== 'name');
+      out[reload ? 'reloaded' : 'direct'] = { keys, mark: saved.settlement?.nameSetByOwner ?? null, columnName: saved.config?.customName ?? null, recordCfg: saved.settlement?.config?.customName ?? null, recordRaw: saved.settlement?._config?.customName ?? null,
+        applySaved: applySavedAndRegenerate({ settlement: saved.settlement, config: saved.config }), tick: await tickOf(st2) };
+    }
+    appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+  }
+}, 1800000);

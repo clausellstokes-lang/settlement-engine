@@ -197,3 +197,14 @@ The test: a canon town with a DM event, renamed by the store's own action. Towns
 - **The cause:** every entry is rewritten, the earlier RENAME_SETTLEMENT records included; only the record this rename appends is spared.
 - **The DM event's line is right** under today's name.
 - Sent to the chair as a STOPPER.
+
+## READY FOR THE NEXT TIP (21:58 UTC): TWO MORE PROBES, EACH TRIED AT d4a33ac51
+- **`probes/a-back2.test.js.txt`** (`results/a-back2-d4a33ac51.jsonl`): (A) beyond the builder's two cases.
+  - Case "mid": a second DM event under the middle name.
+  - Case "contains": a new name that holds the old one ("Koltun" -> "Koltun Vale" -> "Koltun").
+  - At d4a33ac51 both repeat the STOPPER. "mid" gives "Koltun is now known as Ölbrück." beside "Morrowfen is now known as Ölbrück.". "contains" gives "Koltun is now known as Koltun.".
+  - Both DM lines are right under today's name.
+- **`probes/c-reload.test.js.txt`** (`results/c-reload-d4a33ac51.jsonl`): (C/D) across a reload.
+  - The library road is renamed by the real slice. The saved entry then goes through JSON and the load's own normalize (`lib/saves.js :: migrateSettlementShape` = `normalizeSettlement`, which keeps unknown keys: `{ ...settlement }`).
+  - Then the tick and Apply Saved run, beside the same with no reload.
+  - At d4a33ac51 there is no mark yet. The name survives the reload by the record's `config`/`_config`.
