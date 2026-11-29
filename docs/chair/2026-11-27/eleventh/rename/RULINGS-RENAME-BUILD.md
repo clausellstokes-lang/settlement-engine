@@ -934,3 +934,6 @@ gallery-only step beside `scrubImportedEditState` (the account import keeps it);
 **22:26 UTC on 2026-11-29: RUNG 47's SCOPE ACCEPTED:** two new rows (`townRename.js`) and the four ordinary-debt reads of 'type on eventLog' (NarrativeArchivePanel.jsx, chronicleFeed.js x2,
 events/mutate.js) into the tagged bank (a declared identity tags every row; schema-23 precedent); bank 79/53 to 85/58. Condition: the complete writer set of `type`
 on eventLog entries confirmed by grep and declared whole; a permission refusal stands.
+**22:32 UTC on 2026-11-29: THE WRITER SET of a top-level `type` on eventLog entries (CONFIRMED by grep):** `store/settlementRenameHelpers.js` (renameSettlementImpl; recordCanonFlavorEntryImpl) and
+`store/settlementSlice.js :: destroySavedSettlement` ('DESTROY_SETTLEMENT'). applyEvent, drainQueuedEvents, prepareCanonEvent and appendRegionalEvent nest it, none at the top level.
+The instrument takes one `writer` per identity, so the entry names settlementRenameHelpers.js and its `why` lists the whole set (the neighbourNetwork precedent). ACCEPTED.
