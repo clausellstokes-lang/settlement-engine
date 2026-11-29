@@ -299,9 +299,9 @@ export const CAPTURE_RUNGS = Object.freeze(Object.keys(CAPTURE_LINES));
  * variants of its rung (or kind) whose rule-branch it is TRUE in (a line is offered only where the rule picks one of
  * them); `say` is a closure over the same facts as the variants it stands beside. Ids are the row's own (`C<n>`, `P<n>`),
  * never reused, never of the form `@<n>`.
- * @type {Readonly<Record<string, ReadonlyArray<Readonly<{ id: string, alternateOf: ReadonlyArray<number>, say: (f: any) => string }>>>>}
+ * @type {Readonly<Record<string, ReadonlyArray<Readonly<{ id: string, alternateOf: ReadonlyArray<number>, say: CaptureLine }>>>>}
  */
 export const CAPTURE_RANGE_LINES = Object.freeze({});
 
-/** The same, for the patrons' evidence sentences, by kind (`open`, `hidden`). @type {Readonly<Record<string, ReadonlyArray<Readonly<{ id: string, alternateOf: ReadonlyArray<number>, say: (f: any) => string }>>>>} */
+/** The same, for the patrons' evidence sentences, by kind (`open`, `hidden`). @type {Readonly<Record<string, ReadonlyArray<Readonly<{ id: string, alternateOf: ReadonlyArray<number>, say: PatronLine }>>>>} */
 export const PATRONAGE_RANGE_LINES = Object.freeze({});

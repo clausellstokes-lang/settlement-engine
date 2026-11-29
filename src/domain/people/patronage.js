@@ -317,9 +317,10 @@ export function dmPowerViewOf(settlement) {
  * THE ADDED LINE AT THE HEAD (point 125, RANGE; the twelfth chair's ruling of 2026-11-29), or null: of a rung's (or kind's)
  * added lines, those true in the rule's branch (`alternateOf` holds the variant the rule picked), ranked against the
  * rule's one line (`kernel/proseHash.js :: addedAtHead`) on the town's key and the row's.
- * @param {ReadonlyArray<{ id: string, alternateOf: ReadonlyArray<number>, say: (f: any) => string }> | undefined} lines
+ * @template {{ id: string, alternateOf: ReadonlyArray<number> }} L
+ * @param {ReadonlyArray<L> | undefined} lines
  * @param {number} variant @param {Rec} s @param {string} slot
- * @returns {{ id: string, say: (f: any) => string } | null}
+ * @returns {L | null}
  */
 function rangedLineOf(lines, variant, s, slot) {
   if (!Array.isArray(lines) || lines.length === 0) return null;
