@@ -733,3 +733,19 @@ describe('(v) the government\'s faith keeps through the DM\'s rename', () => {
     expect(divineMandateStatus(ticked(served(after))), 'the served').toEqual(divineMandateStatus(ticked(served(rec))));
   }, HEAVY);
 });
+
+// (w) R2 (the chair's ruling (2) of 20:17 UTC on 2026-11-29: `kind.sovereign`, per power): facts/sovereign.js :: sovereignOf
+// read SOVEREIGN_WORDS over the government label, the governing name and EVERY power's name, so a renamed power took the
+// town's overlord with it (C dp-city-54's Merchant Guild Council: true -> false). Each renamed power answers by its stored
+// `kind.sovereign` (the old name's verdict, which travels); its new name is read nowhere in the fact.
+import { sovereignOf } from '../../src/domain/facts/sovereign.js';
+
+describe('(w) the town\'s sovereign keeps through the DM\'s rename', () => {
+  test('C dp-city-54, every power renamed: the sovereign fact is the born one, owner\'s and served', async () => {
+    const rec = generateSettlementPipeline(birthConfig({ settType: 'city' }), null, { seed: 'dp-city-54', customContent: {} });
+    expect(sovereignOf(rec), 'the born town answers to a sovereign (not vacuous)').toBe(true);
+    const after = await renameEvery(rec);
+    expect(sovereignOf(after), 'the owner\'s').toBe(sovereignOf(rec));
+    expect(sovereignOf(served(after)), 'the served').toBe(sovereignOf(served(rec)));
+  }, HEAVY);
+});
