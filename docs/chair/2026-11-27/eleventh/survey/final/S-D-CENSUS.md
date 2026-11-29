@@ -26,5 +26,29 @@ the first harness did not open the collapsed "Criminal Architecture & Public Ord
 not 11 (the full render's count); an exclude on `crime wave` can move only a crime-wave town. Y1 (ii) moves 15 V pages, not
 the 19 `crime: organized` towns of S-D-SAFETY.md: the ruled condition is an organised criminal HOUSE on the live roster
 (`criminalStructureKeyOf` over the houses alone), and a town whose organised structure is a criminal POWER with no premises
-is not one. Not counted: the shared pages' other lines (the reader's safety line is counted, 0), the PDF and Foundry (none
-prints the Economics tail, the fare, the recent changes or the safety line).
+is not one. Not counted: the shared pages' other lines (the reader's safety line is counted, 0), and Foundry (it prints
+none of these lines).
+
+**CORRECTION (2026-11-29; the survey's reader, finding 7; CONFIRMED by this seat's own render):** the sentence above said "the
+PDF and Foundry (none prints the Economics tail, the fare, the recent changes or the safety line)". THAT WAS WRONG FOR THE PDF.
+The PDF's Identity & Daily Life chapter (`pdf/sections/IdentityDailyLife.jsx :: dailyLifeLinesOf`) derives the page's public
+slots itself (`domain/dailyLife.js :: deriveDailyLifeSlot` over `DAILY_LIFE_PAGE_SLOTS`, on the owner's gated print copy) and
+passes NO audience, so it prints what the Daily Life tab prints for every audience (the owner-only `commoner_resentments_dm`
+never prints in it): the fare's S4 and the recent change C3 among them. Counted by that function on every C and V birth
+(`tools/harness-pdf.jsx.txt`): S4 in the PDF chapter, 07b024fd8 C 30 | V 32, the tip C 6 | V 4 (F2 moved C 24 | V 28, as the
+tab); C3, 07b024fd8 C 18 | V 14, the tip C 17 | V 11 (Y2 moved C 1 | V 3, as the tab). The Economics tail (F1) and the safety
+line print on no PDF page (true as written).
+
+## THE CALM POOL BESIDE A CRIME WAVE (S-D-Y2-d, the chair's rulings of 04:03 and 04:39 UTC, 2026-11-29)
+
+| unit | what moves | C | V | examples |
+|---|---|---|---|---|
+| Y2-d | a wave town's calm recent change (C1, C2, C4 to C7, each now `no crime wave`, as C3) → C8 "Little has changed of late, except that people lock up more carefully than they used to." (the chair's words; `needs: crime wave`); the owner's page, a shared page and the PDF chapter alike | 17 | 22 | C dp-thorp-62, dp-hamlet-75, dp-town-20; V dp-thorp-24, dp-city-143, dp-metropolis-107 |
+| Y2-d | empties (a wave town left with no admitted calm line) | 0 | 0 | C8 admits every one |
+
+Counted on 07b024fd8 and the tip by the owner's derivation (`tools/harness-rd.jsx.txt`: C 17 of 119 wave towns, V 22 of 122,
+the same towns on both), then the 39 re-derived after the cure: 39 of 39 on C8 on all three surfaces. V dp-city-143, a Very
+Safe wave town, prints both new lines and they read as two sentences: the Defense tab's "Jingang is still a safe place by any
+fair count, but there has been more theft and trouble of late than people here are used to." and the Daily Life tab's "Little
+has changed of late, except that people lock up more carefully than they used to." The other four Very Safe wave towns take
+another branch for their recent change.
