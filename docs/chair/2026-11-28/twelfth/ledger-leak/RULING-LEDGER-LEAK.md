@@ -309,3 +309,15 @@ spelled join restored (pinned equal to the product's) and ONE site added to the 
 reason. Its proof: 34 of 34; labels of hidden houses printed 0; no chain a shown house works withheld; byte-equal with nothing
 hidden. Named, not patched: one renamed unstamped house's born name in a stamp no page reads.
 **THE READER's WHOLE WORD IS ASKED** on patch 6 (and 6c as its own thing), in a form the owner can act on.
+
+## PATCH 6 REVISION 3 AND "6c" RECEIVED; THE OWNER's "I approve" IN THE BUILDER's SESSION (04:40 UTC on 2026-11-29)
+**PATCH 6, revision 3 (docs only on revision 2: TIP's account names 6c as step 7 and the stamp line):** 262,092 bytes, sha256
+`05b86f02d9d22cb6b3e221f1a787bfea571e6d7976621856750575a7af7566e8`. **"6c":** 12,523 bytes, sha256
+`70a0118f313fc5280747155d3461405aa7301d1305cb8cd2604db0bf9e9e0327`, 4 files, +85 -16 (`veilWithheld.js`: `houseProcessesPattern`
+spells the join, a chain withheld when a hidden house works a processor and no shown house works any; `labelJoins.test.js`: ONE
+site; the equality pin; TIP). The builder's proof, 60 births: 34 of 34 hidden-only chains withheld; 0 chains a shown house works
+withheld; "Thieves' guild (powerful)" printed 0 on the 27 towns; byte-equal to patch 6 with every house shown, 60 of 60; the pin
+equal over more than 1,000 house-pattern pairs. Gates on the 6c tree: `tests/lint` the census alone; `tests/docs` 146 of 146.
+**THE OWNER TYPED "I approve" INTO THE BUILDER's SESSION, after its status line about 6c (the builder's report; the chair did not
+see it).** It names no object. THE BUILDER DID NOT READ IT AS A COMMIT AND DECLINED THE STOP HOOK AGAIN: RIGHT. THE CHAIR DOES NOT
+READ IT FOR HIM EITHER: it is not taken as a commit, a push, or the yes to 6c. THE CHAIR ASKS HIM IN ITS OWN SESSION what he meant.

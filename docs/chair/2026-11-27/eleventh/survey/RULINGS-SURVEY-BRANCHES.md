@@ -609,3 +609,21 @@ lane's (stale stamps). (b) **A SHARED PAGE AGAINST ITSELF:** the calm pool is in
 (V dp-city-143: "…without upset for some while now." beside #8's "…more theft and trouble of late…"). RULED TO FINAL: the calm
 pool's lines that say the town has been without upset declare `no crime wave`; measure first; red first on V dp-city-143; the
 census gains its row. (c) the join's three count-pin conflicts.
+
+### S-D-Y2-d (THE CALM POOL); RULE 1 DONE; TABLE's FOUR MORE REDS (04:40 UTC on 2026-11-29)
+**RULE 1 (FINAL, 7a4087fc6):** the proof holds: 241 wave towns, 921 hideable houses, 1,403 asks, 0 changed; pinned beside the
+walker; `samenessHideable`'s bank 251 to 247 (four "needs crime wave" rows left); vid 8 clean.
+**S-D-Y2-d, FINAL's measure:** `data/dailyLife/recentChanges.js :: RECENT_CHANGES.calm`, seven lines; C3 already excludes the
+wave; the other six say the place is without change or upset; C 17 | V 22 reproduced; with all six excluding the wave ALL 39 TOWNS
+ARE LEFT WITH AN EMPTY SLOT. RULED: the six declare `no crime wave`; ONE NEW LINE C8 needing `crime wave`, **THE CHAIR's WORDS
+(the owner's to veto): "Little has changed of late, except that people lock up more carefully than they used to."** (FINAL's own
+draft echoed vid 8's "than people here are used to": refused for a page that would print both.) The 39 land on C8; empties 0;
+FINAL's variant count 3,185; the join's figure then 3,193 (PLAUSIBLE).
+**TABLE (every pool walker alone, each red re-run on its base and the line):** `proseWaveGate`'s pin moved (31c0155e3). FOUR MORE
+REDS OF ITS OWN, from S-D, missed in its TIP: (2) `presumedThings`, two stale rows: dropped by its door: YES. (3)
+`presumptionClasses`, one stale row: `--shrink` by its door: YES, THE CHAIR AUTHORISES THIS ONE SHRINK over the header's "BG1: no
+other seat edits" (BG1 is not running). (4) `proseDrawnAnchors`: the two literal lines computed by `variantByVid`: YES. (1)
+**`factLayers` POOLS** ("declares place debt (layer 5)" on C1, PROSPEROUS, STRUGGLING, WEALTHY; "nothing laid by (layer 3)" on
+PROSPEROUS, WEALTHY; a shrink-only register): NOT RULED BLIND: TABLE measures (the rule's own words; where and when each pool's line
+is drawn; whether the pool's declared layer is out of date or the rule truly broken; what U2-b added; whether FINAL's DS-DEF-3
+declarations red there too) and proposes.

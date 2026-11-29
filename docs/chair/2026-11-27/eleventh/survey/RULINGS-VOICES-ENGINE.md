@@ -569,3 +569,13 @@ word: real keepers can say two inn lines (table: 8) and one watch line (table: 7
 shows a ruined house's card whole and unmarked, its slot empty: said in the head; the prerelease list holds it.
 THE READER HAS CONFIRMED SO FAR: every number of the builder's table on both corpora; 180 rendered towns, 0 quotes moved without a
 ruling; the shares silent; 17 voices files 171 of 171; the sizes.
+
+### V-9 (3) AND (4) BUILT, TIP fb28eb1f8 (04:40 UTC on 2026-11-29; the builder's report)
+(3) 7e51acb1b + 0644fa715: `crisis.rising.6`; its 150 two-rising towns: no-line 46 to 0; quotes 977 to 1,023; speakers moved 0;
+of 115 quotes moved, 46 are new and 69 old lines to `.6`, none old to another old; on the 1,800 `.6` takes 5 | 9 already-printed
+rising quotes. The limit's table: `crisis.rising`'s fewest 1 to 2; 14 of 54 pools still below the bound. (4) ee144b7bb +
+fb28eb1f8: `inn-ordinary.9` in the re-ruled words, each version read against the bathhouse and the toll bridge in the commit;
+its 1,800 count running. (2)'s audience question ANSWERED BY EXECUTION: the plan is empty for every audience but the owner (ruling
+12): no reader's page prints a quote; no cure. `.9`'s 26 prints: 10 kept (the two consensus ids), 16 moved to another secure-seat
+line; speakers 0. V-9 (10) (the seat's own card on split-seat towns: 418 | 369 towns; 68 | 68 false quotes) is ruled in direction
+(both rows are of the seat) and queued, measure first.

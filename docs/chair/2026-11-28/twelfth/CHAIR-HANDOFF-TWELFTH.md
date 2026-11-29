@@ -543,3 +543,8 @@ being executed; TOLD TO THE OWNER as not yet fully measured. On the prerelease l
   THE OWNER. IDS-DESIGN measures the cures (the content oracle; the config a reader's page reads; new towns against shared ones;
   what can go to production small); A RECOMMENDATION TO THE OWNER FOLLOWS; his decision where it touches typed seeds. Next
   check-in 05:36 UTC (trig_0127gnCEZ391sgRedBFPz3E3).
+- 04:40 UTC on 2026-11-29: **THE OWNER TYPED "I approve" INSIDE THE LEDGER-LEAK SESSION (the builder's report). NOT READ AS ANYTHING BY THE BUILDER OR
+  THE CHAIR; THE CHAIR ASKS HIM WHAT HE MEANT.** Patch 6 rev 3 (05b86f02…66e8, 262,092 B) and 6c (70a0118f…0327, 12,523 B) in.
+  SURVEY: the calm pool ruled (six lines exclude the wave; A NEW CHAIR's LINE C8 FOR THE VETO LIST: "Little has changed of late,
+  except that people lock up more carefully than they used to."); TABLE found four more reds of its own: three cured by their
+  doors, `factLayers` measured first. VOICES: (3) and (4) built at fb28eb1f8.
