@@ -656,3 +656,52 @@ TSV `C4-chair-lines.tsv`, the generator's head, `voicePlan.js`'s head paragraph,
 - 3,000 FRESH BIRTHS AT fb28eb1f8 (the same seeds as section 20, the tier alone): 0 errors, 16,068 quotes, `no-line` 0, a
   liar on 1,049, two crises on 19, on one pool 0. So the `no-line` of section 25 is 1 in V's 900, 0 in C's 900, 0 in these
   3,000.
+
+## 27. THE POOL NAMED `seat-contested` PRINTS WHERE THE PAGE's OWN WORD IS "HOLDING" (FINDING, a truth fault of section 18's class; predates the delta; sent with my `date -u` reading 05:16:45 UTC; written 05:17 UTC; the counts CONFIRMED, the falsity my reading with the page's own sentence beside it)
+After section 18 I asked the same question of every seat state: what does the PAGE call it? The stamped record carries the
+page's word (`publicProse … successionRisk`: a `glance` and a `sentence`, the dossier state prose `DS-POW`'s `riskLabel:`
+pools: "Stable (no challengers)", "Holding", "Contested", "Critical. The seat could fall").
+- THE CODE. `cardsOf.js`, the powers loop: `state = … doubted ? 'seat-doubted' : contenders > 0 ? 'seat-contested' :
+  'seat-secure'`, and `contenders` is `ruler.contenderCount`, every challenger of `coupContenders` (those the roster tags
+  "Could contest the seat" among them). Where one or more stand and none can move, the PAGE says Holding, in one of six
+  sentences: "Nobody at X has moved against the Guild Council, because nobody who wants the hall is heavy enough to take
+  it."; "Should a rival at X come to outweigh the Elder Council, the hall would be contested; none does."; "X has people
+  who would take the hall if they could. For now they cannot, and everyone involved knows it."; "…holds on, but has to
+  watch them."; "…holds because no rival yet outweighs…"; "A visitor at X hears more than one name spoken about the hall…".
+  The pool the card then draws from was written for a contest UNDER WAY: its 32 versions read off the data: "Nothing gets
+  decided while they fight over the seat, and trade waits."; "Everyone's picking a side."; "Some people are quietly
+  changing sides."; "Families who back the wrong side are losing work over it."; "People hope the losing side is treated
+  kindly when it's over."; "The longer this goes on, the more it costs to put right."; "Let them settle it and leave us
+  alone."; beside milder ones that only say rivals wait ("Rivals for the seat are meeting quietly, people say."; "They
+  all want the seat.").
+- THE RUN (`tools/holding.mjs`, the plan at fb28eb1f8 over my saved stamped records; C | V):
+  | the page's glance against the seat card's state: towns (quoted) | C | V |
+  |---|---|---|
+  | Holding, `seat-contested` | 414 (300) | 359 (242) |
+  | Stable, `seat-secure` | 206 (101) | 159 (79) |
+  | Contested or Critical, `seat-doubted` | 165 (56) | 126 (52) |
+  | Stable or Holding, `seat-doubted` (the doubt is of legitimacy, which the page also says) | 66 (5) | 178 (33) |
+  | Contested, `seat-contested` | 5 (4) | 5 (2) |
+  Of the 300 | 242 quoted `seat-contested` cards on a Holding page, by MY reading of the version printed: a contest under
+  way 225 | 183 (the rest say only that rivals exist: 75 | 59); sides, a losing side, a fight or "this goes on" 137 | 104;
+  and of those, on a page whose Holding sentence is one of the first two above ("Nobody … has moved against …", "…none
+  does": 101 | 91 pages) 42 | 40.
+- RENDERED (my 90 + 90 at f29c9bb6b, `tools/risklabel.mjs` matching the Power tab's own lines against the four pools): every
+  quoted `seat-contested` card of C sits on a Holding page, 31 of 31; V 25 of 27 (one Contested, one with no sentence found).
+  C dp-town-60 Koltun: the tab says "Nobody at Koltun has moved against the Guild Council, because nobody who wants the hall
+  is heavy enough to take it." and the seat's card holds “People hope the losing side is treated kindly when it's over.” C
+  dp-metropolis-120 Amarpuram: "Nobody at Amarpuram has moved against the Grand Merchant Oligarchy…" beside “Families who
+  back the wrong side are losing work over it.” C dp-village-0 Kaltenmoor (Stability: Stable; the one other power "Could
+  contend"): "Should a rival at Kaltenmoor come to outweigh the Elder Council, the hall would be contested; none does."
+  beside “Who promised what is being quietly written down.” V dp-city-40 Magnanovum: "The Merchant Guild Council at
+  Magnanovum holds because no rival yet outweighs [it]…" beside “Nothing gets decided while they fight over the seat, and
+  trade waits.” V dp-metropolis-30: "Nobody at Qaryahshahr has moved against the Grand Guild Consortium…" beside “The
+  longer this goes on, the more it costs to put right.”
+- ON ALL 1,800, the flattest: "Nothing gets decided while they fight over the seat, and trade waits." beside "Nobody at X has
+  moved against …": C dp-village-22 Devagram, C dp-town-34 Sanctafundus, V dp-village-22, V dp-village-88 Nordhavn.
+- A SECOND LOOK AT THE SAME CAUSE (`tools/contested.mjs`): the roster's own tag. Seat cards in the state `seat-contested`
+  where NO power is tagged "Contests the seat" and one or more are tagged "Could contest the seat": 257 | 110 towns, the
+  card quoted on 175 | 67.
+- NOTHING SAYS SO ANYWHERE THAT I FIND (grep at fb28eb1f8 and in the rulings file): neither names Holding, the risk label,
+  `successionRisk`, "could contend" or `powerBound`; `gated` is read in one line of `cardsOf.js` (the `critical` test that
+  makes a seat doubted). The writers' key was the word "contested".
