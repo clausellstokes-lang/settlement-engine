@@ -664,3 +664,7 @@ explained-writer identity (the stamp is written at the save boundary, as `neighb
 `--write --raise-explained-writer`, as the rename lane did at ce0a02d5c; (2) if not: no declaration; `isOwnWords` asks the one
 reader of the stamp the inventory already knows; never a signature chosen so the detector sees nothing; (3) else stop for a
 governed step. LESSON: a plain check that stops at an input drift can hide a new row behind it.
+
+## THE JOIN's tests/lint SWEEP — 19:13 UTC on 2026-11-29 (twelfth chair)
+TABLE (pushed through 1af285374): 236 files each alone, 9 red, each re-run on the line 45e4e1f93. THE LINE's (red there too): proseComposed, proseCorpusBytes, siteCoherenceRatchet. THE JOIN's, cured, each in its own commit, ACCEPTED: domainAnyCastBaseline (4e42aa486, `any` to `unknown`); negativeAssertionAnchor (f01e30edc); mutationCoverageManifest (714093b7b, two rationale entries); ledgerCitationIntegrity (the environment: the ledger branch fetched); writerReach (1af285374, one stale member folded out by `--write`, no growth).
+**wiringCensusDeclared: RULED (a).** `STRESS_TYPE_PRINT_SIBLINGS` (src/data/stressTypes.js:260) goes in DECLARATION_CHANNELS, kind siblings, by W2-FIX-DATA-6: its rows print on the Crisis tab and no other channel holds them. (b), NOT_TABLE_CHANNELS, refused: the twin would be held by no channel. The wiring census is re-taken by its door in the same commit, with before and after counts; only the new set's rows may move.
