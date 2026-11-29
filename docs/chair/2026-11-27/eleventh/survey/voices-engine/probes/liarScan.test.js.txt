@@ -1,0 +1,28 @@
+/** @vitest-environment node */
+import { it } from 'vitest';
+import { readFileSync } from 'node:fs';
+it('liarScan', async () => {
+  const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+  const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+  const vp = await import('../../src/domain/voices/voicePlan.js');
+  const { cardHouseOf } = await import('../../src/domain/people/cardPowers.js');
+  await dens.loadGenerationLawPayloads();
+  for (const corp of ['C', 'V']) {
+    const rows = JSON.parse(readFileSync(`/tmp/claude-0/sp/probe/plan-${corp}.json`, 'utf8'));
+    let found = 0; let tried = 0;
+    for (const row of rows) {
+      if (!['town', 'village', 'hamlet'].includes(row.size)) continue;
+      const s = pipe.generateSettlementPipeline(dens.birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const lq = (p) => [...p.quotes.values()].find((q) => q.liar);
+      const b = lq(vp.voicePlanOf(s, { audience: 'owner' }));
+      if (!b) continue;
+      tried += 1;
+      const house = cardHouseOf(s.npcs.find((n) => n.id === b.speaker.id));
+      const r = structuredClone(s); for (const i of r.institutions) if (i.name === house) i.status = 'ruined';
+      const a = lq(vp.voicePlanOf(r, { audience: 'owner' }));
+      if (a && a.speaker.id !== b.speaker.id) { console.log('FOUND', corp, row.seed, row.size, house, '->', a.id); if (++found >= 3) break; }
+      if (tried > 60) break;
+    }
+    console.log(corp, 'tried', tried, 'found', found);
+  }
+}, 900000);
