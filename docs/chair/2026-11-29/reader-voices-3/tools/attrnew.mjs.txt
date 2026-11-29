@@ -1,0 +1,34 @@
+// node attrnew.mjs : every card d9a411639 moves against 528efe8cd, with whether its town's seat is vacant (both readers), and
+// the agreement of the vacancy's readers on all 1,800 (seatKeeper.js :: isSeatVacant, powerStateProse.js :: seatVacantOf).
+import { readFileSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+const E = await import('/home/user/rv2/out/plansnew.bundle.mjs');
+const Vb = await import('/home/user/rv2/out/vacant.bundle.mjs');
+const A = E.TREES['528efe8cd']; const B = E.TREES.d9a411639;
+const out = [];
+for (const K of ['C', 'V']) {
+  const seeds = JSON.parse(readFileSync(`/home/user/rv2/plan-${K}.json`, 'utf8')).map((r) => r.seed);
+  const t = {}; let agree = 0; let disagree = 0; let vacantTowns = 0;
+  for (const seed of seeds) {
+    const s = JSON.parse(gunzipSync(readFileSync(`/home/user/rv2/out/records-${K}/${seed}.json.gz`)).toString());
+    const vacProse = Vb.seatVacantOf(s.powerStructure?.factions);
+    const pb = B.VP.voicePlanOf(JSON.parse(JSON.stringify(s)), { audience: 'owner' });
+    const vacCard = pb.cards.some((c) => c.silent === 'vacant-seat');
+    if (vacProse) vacantTowns += 1;
+    if (vacProse === vacCard) agree += 1; else disagree += 1;
+    const pa = A.VP.voicePlanOf(JSON.parse(JSON.stringify(s)), { audience: 'owner' });
+    for (const k of new Set([...pa.outcome.keys(), ...pb.outcome.keys()])) {
+      const qa = pa.quotes.get(k); const qb = pb.quotes.get(k);
+      if (pa.outcome.get(k) === pb.outcome.get(k) && pa.speakers.get(k) === pb.speakers.get(k) && JSON.stringify(qa) === JSON.stringify(qb)) continue;
+      const c = pb.cards.find((x) => `${x.kind}:${x.id}` === k);
+      const key = `${vacProse ? 'VACANT town' : 'held town'} | ${c.kind}${c.silent === 'vacant-seat' ? ' (the vacant seat card)' : ''} | ${pa.outcome.get(k)} -> ${pb.outcome.get(k)}`;
+      t[key] = (t[key] || 0) + 1;
+      out.push({ K, seed, k, vacant: vacProse, a: qa ? `${qa.lineId} "${qa.text}" — ${qa.speaker.name}` : pa.outcome.get(k), b: qb ? `${qb.lineId} "${qb.text}" — ${qb.speaker.name}` : pb.outcome.get(k) });
+    }
+  }
+  console.log(`== ${K}: vacant towns (prose's reader) ${vacantTowns}; the card's vacancy agrees with the prose's on ${agree}, differs on ${disagree}`);
+  for (const [k, n] of Object.entries(t).sort()) console.log(`  ${String(n).padStart(4)}  ${k}`);
+}
+writeFileSync('/home/user/rv2/out/attrnew.json', JSON.stringify(out, null, 1));
+for (const r of out.filter((x) => !/vacant-seat/.test(x.b))) console.log(`   ${r.K} ${r.seed} ${r.k}: ${r.a}  ->  ${r.b}`);
+process.exit(0);

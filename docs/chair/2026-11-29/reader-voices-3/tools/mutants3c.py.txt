@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+"""READER VOICES 3 scratch: V-9 (14)'s mutants on the builder's NEW tip d9a411639, each alone in /home/user/wt/mut2; and READER
+VOICES 2's 54 + mine re-run there only where a name is given on the command line."""
+import sys
+ns = {}; exec(open('/home/user/rv2/tools3/mutants3.py').read().split("\nif __name__ == '__main__':")[0], ns)
+ns['WT'] = '/home/user/wt/mut2'
+VP = ns['VP']; CO = ns['CO']; PS = ns['PS']; TESTS = ns['TESTS']; CHIP = ns['CHIP_TESTS']
+BOTH = TESTS + ['tests/components/powerStrata.test.jsx']
+ns['MUTANTS'][:] = [
+    ('V14:chip-reads-the-band-on-a-vacant-seat', PS, "  if (isSeatVacant(settlement)) return null;\n", "", CHIP),
+    ('V14:vacant-card-keeps-its-pool', CO, "pools: criminal || occupierPowers.has(name) || (isSeat && seatVacant) ? [] : [`power.${state}`],", "pools: criminal || occupierPowers.has(name) ? [] : [`power.${state}`],", BOTH),
+    ('V14:vacant-card-not-silent', CO, ": isSeat && seatVacant ? 'vacant-seat' : null,", ": null,", BOTH),
+    ('V14:only-the-ruling-row-silent', CO, "pools: criminal || occupierPowers.has(name) || (isSeat && seatVacant) ? [] : [`power.${state}`],", "pools: criminal || occupierPowers.has(name) || (isRuler && seatVacant) ? [] : [`power.${state}`],", BOTH),
+    ('V14:vacancy-never-read', CO, "  const seatVacant = isSeatVacant(/** @type {never} */ (s));", "  const seatVacant = false;", BOTH),
+]
+# the runner's own `sh` reads ns['WT'] at call time through the module globals
+ns['main'].__globals__['WT'] = '/home/user/wt/mut2'
+ns['main']()

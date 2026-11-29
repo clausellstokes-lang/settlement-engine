@@ -218,3 +218,61 @@ dp-village-63). 42 quotes on 1,800 pages. Predates the delta; the People tab pri
   135,948 B (134,796 at f29c9bb6b), `voicePlan` 28,431 B (27,383), `CardVoice` 3,422 B: THE OWNER's SIZE SIGNING. Only
   `voicePlan` and `generateSettlementPDF` import the lines' chunk; `data-lazy` 2,028,350 on both; the PDF render worker
   3,151,973 against the line's 3,150,676.
+
+## 8e. R3-3, STOPPER 2 (sent 22:23:16 UTC by `date -u`): `tests/lint` WHOLE IS RED BY THREE VOICES FILES (written 22:23 UTC; CONFIRMED)
+`sh scripts/gate-tail.sh -n 40 npx vitest run tests/lint` at 528efe8cd (worktree `/home/user/wt/tip`): exit 1, ended 22:11:28 UTC;
+Test Files 7 failed | 225 passed (232); Tests 7 failed | 3,421 passed (3,428). Each red file then run ALONE (`tools3/eachalone.sh`)
+on the line 45e4e1f93, on 528efe8cd and on the new tip d9a411639:
+| file | 45e4e1f93 (the line) | 528efe8cd | d9a411639 | whose |
+|---|---|---|---|---|
+| `proseComposed.walker` (over-claim 20 against 19) | red 1 of 87 | red | red | the line's |
+| `proseCorpusBytes` (RAW exact; GZIP band) | red 2 of 18 | red | red | the line's |
+| `siteCoherenceRatchet` (C1) | red 1 of 9 | red | red | the line's |
+| `negativeAssertionAnchor.walker` | green 9 of 9 | red | red 1 of 9 | THE VOICES': `voicePlan.test.js:745`, `.not.toMatch(/^SAID\.power\.seat-contested\./)` with no `// anchored:` marker, frozen ceiling 0 for the file; added by 0626c4255 ((13)-a) |
+| `rawColorLiteral` | green 18 of 18 | red, 1,201 against 1,200 | red 1 of 18 | THE VOICES': (13)-c's Holding gold `'#8b6a1a'` in `PowerStrata.jsx :: rulerRiskOf` (3feb54ee9); the ratchet: route an added colour through a token or `swatch['#HEX']` |
+| `sovereigntyLightingContract.walker` | green 34 of 34 | red, live titles 32,227 against 32,222 | red 1 of 34 | THE VOICES': the census last taken by its door at d9fcec972 (03:12 UTC); every V-9 build since added test titles |
+| `ledgerCitationIntegrity` | green 10 of 10 | green 10 of 10 alone | green 10 of 10 | none: red in my whole run only because the checkout lacked `review-fixes-2026-07-08` as a local ref (fetched to one, read-only) |
+So the builder's STATE ("NOT MINE (red on 003fd3b07): proseCorpusBytes, proseComposed, siteCoherenceRatchet") does not hold at
+either tip: three voices files are red, each small to cure, each owed before the import by V-7's rule.
+
+## 9. READER VOICES 2's SEVENTEEN FINDINGS, EACH RE-CHECKED BY EXECUTION AT 528efe8cd (written 21:42 UTC; CONFIRMED unless marked)
+| # | the finding (READER VOICES 2) | my run at the tip | verdict |
+|---|---|---|---|
+| 1 | V-4 (J)'s red-first quote false (no-one-body card, "Their people always turn out…") | `nobody.mjs`: no-one-body cards 5 \| 9, quoted 3 \| 5, every quote true of "every household with a full bin" (C dp-thorp-70 "They found work for some young ones who had none.") | CURED |
+| 2 | `seat-secure.9` on a one-man seat | `seat9.mjs`: 6 \| 4 prints, all on `head_of_household_consensus` / `informal_elder_consensus` | CURED |
+| 3 | V-6-a's list held half the gap cards | `gaps.mjs` + `gapcards.mjs`: the inn family's 13 \| 12 gap cards print `inn-ordinary.9`; `crisis.seat` 3 \| 1 `no-speaker` (V-2, meant). NEW, a reading: `tension.graft` cards pass from a first person of the seat, C 7 \| V 4, by V-9 (10)'s "of the seat by the set" (meant, as `crisis.seat`'s) | CURED |
+| 4 | `couldSay` without `taken` | `no-line` 0 \| 0 on 1,800; three two-crisis sets (150 each) 0, 0, 0; the builder's own set 0; reverting it gives V dp-village-80's `no-line` back (section 7) | CURED |
+| 5 | the old "STABLE UNDER A POOL EDIT" asserts the rule V-6 amended | restated (24daf213e) as the property in `tests/helpers/voicesStability.js`, read whole; my independent chain attack: 0 outside on 37,109 plants. Its reach: section 10 | CURED (the reach: section 10) |
+| 6 | V-6-b (ii) named neither the cap nor the floor | the test and the helper name five links; chain attack 0 outside | CURED |
+| 7 | `cardsOf.js`'s head: wrong cause, stale counts | the cause is now right (the power card keys on its name); the counts are READER VOICES 2's of f29c9bb6b; at the tip `rename-ruin.mjs` gives 425 \| 406 pages, the card 424 \| 404, another card 160 \| 151 towns, `{seat}`-only 14 \| 22 (the head: 433 \| 410, 175 \| 156, 31 \| 36) | CAUSE CURED; FIGURES STALE (a docs item) |
+| 8 | `fewestOf` read no card word | the frozen table is gone (`grep`) | MOOT |
+| 9 | what the Institutions tab shows of a ruined house, said nowhere | said in `voicePlan.js`'s head (8ff455b15) and STATE (read); the ruin plant at the tip: a ruined house quoted 0 \| 0, its people's cards 0, its liar 0, both ways | CURED as said (the tab itself unbuilt, on the prerelease list) |
+| 10 | form (C)'s back-door line in a seat member's mouth on insurgency cards (a reading) | `formc.mjs`: every quoted insurgency card is signed by one of the seat (C 10, V 20); `.2` T "With shutters closed all day, business happens at the back door." on C dp-metropolis-59, -97 (the governor) and V dp-town-137 | OPEN, a reading (unchanged) |
+| 11 | rules no test holds (the mutants) | section 11 | see section 11 |
+| 12 | the governing body's own card speaks as a bystander | on all 418 \| 369 split seats both rows share one seat state (C secure 332, doubted 71, captured 15; V 277, 77, contested 4, captured 11): no `lesser-standing` row | CURED |
+| 13 | V-4 (B) not held on split seats (`depends` signed by the seat) | `seatmouth.mjs`: every `depends` signer on a seat card is of neither row | CURED |
+| 14 | `seat-contested` prints where the page says Holding | `seatmouth.mjs` and section 3: 0 \| 0; Holding draws `seat-secure` (but see R3-1, vacant seats) | CURED |
+| 15 | the builder's test (i) "a copy moves no speaker" false since V-9 (12) | `copy-test.mjs`: the old sentence still fails only on V dp-village-80 (speakers moved C 0, V 2), and the test now states the property (a copy is a free line) | CURED |
+| 16 | readings for a writer (member-presuming lines on one-member cards, and five more) | `onemember.mjs`: C 290 one-member cards, 111 quoted, the same lines ("Our members stand together at every meeting." on a one-member card) | OPEN, readings (unchanged) |
+| 17 | `not-member` reads one row of a split seat | `seatmouth.mjs`: an outsider's rule signed by the other row 0 \| 0 (200 \| 156 at 9a8e6e450) | CURED |
+
+## 12. THE NEW TIP d9a411639 (V-9 (14), the cure of R3-1: 1124f77ac, register dfcadd6e8, STATE d9a411639), JUDGED (CONFIRMED unless marked)
+- READ WHOLE (the diff of `src` against 528efe8cd: `PowerStrata.jsx` 7 lines, `cardsOf.js` 11; the two test files; the STATE):
+  `rulerRiskOf` returns NO chip where `seatKeeper.js :: isSeatVacant` (the governing row's `vacant`); both seat cards of a vacant
+  seat take no pool and stand silent `vacant-seat`. The builder's own (3), "other pools print lines implying a holder on the
+  49 vacant towns", waits on the chair.
+- THE PLAN, 528efe8cd to d9a411639, all 1,800 saved records: C 13 towns, 28 quotes (16 appear, 10 go, 2 change speaker), quotes
+  4,788 to 4,794; V 11 towns, 22 quotes (7, 10, 5), 4,592 to 4,589; `no-line` 0 | 0; liar 314 | 243. EVERY moved card is on a
+  VACANT town (`tools3/attrnew.mjs`): the seat cards go silent (C 28: 20 not drawn, 6 quoted, 2 the floor's; V 21: 13, 8), and
+  the rest is their knock-on (a silent card is not live, so the tab's budget per card rises and lesser power cards win their
+  draw: C 11, V 5; freed mouths and places; C dp-thorp-112 and -140 the floor's one quote passes to a rite). Non-vacant towns
+  moved: 0 | 0. THE CARD's VACANCY = THE PROSE's (`isSeatVacant` against `powerStateProse.js :: seatVacantOf`): 900 | 900.
+- THE CHAIR's NARROWED PROOF (3), BY MY OWN READ (`tools3/vacquotes.mjs`): on the 49 vacant towns at d9a411639, 387 quotes, 213
+  distinct versions, every one read: NONE names or presumes a holder of the seat or calls it secure; no `seat-*` pool prints;
+  lesser-contender .3 W's `{seat}` prints the governing body as the page names it ("We'd get on fine with the Town Mayor, given a
+  fair share of the say.", C dp-town-81; the Free Elder Council, C dp-hamlet-56; the Merchant Guild Council, C dp-city-54).
+  A READING, not a fault: on 4 of the 49 pages a crisis line "…while nobody's in charge" / "…with nobody to stop them" stands
+  beside a power card's "They give orders." / "Some in charge are watching us more closely lately." (C dp-town-10,
+  dp-metropolis-74; V dp-town-133, dp-metropolis-81); the page itself says both ("No one holds the seat"; "the hall … still
+  gives them").
+- THE GATES AT d9a411639: the seven `tests/lint` files above (the three voices reds stand); the rest below (section 13).

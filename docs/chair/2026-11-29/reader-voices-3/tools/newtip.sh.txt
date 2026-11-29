@@ -1,0 +1,11 @@
+#!/bin/sh
+# READER VOICES 3: newtip.sh <sha> : the builder's next tip read against 528efe8cd at the plan level, on my saved records.
+SHA=$1; cd /home/user/settlement-engine || exit 9
+T=/home/user/rv2/trees
+mkdir -p $T/$SHA && git archive $SHA src package.json | tar -x -C $T/$SHA || exit 8
+echo "== src changed 528efe8cd..$SHA"; git diff --stat 528efe8cd $SHA -- src | cat
+cd /home/user/rv2/tools && node gen-plans-entry.mjs /home/user/rv2/tools/plansnew.entry.jsx $SHA 528efe8cd $SHA > /dev/null && node build.mjs /home/user/rv2/tools/plansnew.entry.jsx /home/user/rv2/out/plansnew.bundle.mjs || exit 7
+cd /home/user/rv2
+for k in C V; do node --max-old-space-size=3072 tools/run-plans-saved.mjs /home/user/rv2/out/plansnew.bundle.mjs $k out/pnew-$k.0.jsonl > logs/pnew-$k.log 2>&1 || exit 6; done
+for k in C V; do RV2_PREFIX=pnew node tools/an-plans.mjs $k out/detailnew-$k.json; done
+echo "newtip $SHA plans done $(date -u)"

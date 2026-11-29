@@ -1,0 +1,24 @@
+// node vacquotes.mjs : every quote printed at d9a411639 on the 49 vacant-seat towns, with its card and pool, for a reading
+import { readFileSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+const E = await import('/home/user/rv2/out/plansnew.bundle.mjs');
+const Vb = await import('/home/user/rv2/out/vacant.bundle.mjs');
+const B = E.TREES.d9a411639;
+const rows = []; const byLine = new Map();
+for (const K of ['C', 'V']) {
+  for (const seed of JSON.parse(readFileSync(`/home/user/rv2/plan-${K}.json`, 'utf8')).map((r) => r.seed)) {
+    const s = JSON.parse(gunzipSync(readFileSync(`/home/user/rv2/out/records-${K}/${seed}.json.gz`)).toString());
+    if (!Vb.seatVacantOf(s.powerStructure?.factions)) continue;
+    const p = B.VP.voicePlanOf(s, { audience: 'owner' });
+    for (const [k, q] of p.quotes) {
+      const c = p.cards.find((x) => `${x.kind}:${x.id}` === k);
+      const v = `${q.lineId}.${q.speaker.temper[0].toUpperCase()}`;
+      rows.push({ K, seed, town: s.name, k, pools: c.pools.join('+'), state: c.state, v, text: q.text, by: `${q.speaker.name}, ${q.speaker.role}`, liar: !!q.liar });
+      byLine.set(`${v} "${q.text.replace(/\b(the |)[A-Z][\w' ]+(Council|Mayor|Oligarchy|Stewardship|Appointee|Guidance|Senate|Authority|Consortium)\b/g, '{seat?}')}"`, (byLine.get(`${v} "${q.text.replace(/\b(the |)[A-Z][\w' ]+(Council|Mayor|Oligarchy|Stewardship|Appointee|Guidance|Senate|Authority|Consortium)\b/g, '{seat?}')}"`) || 0) + 1);
+    }
+  }
+}
+writeFileSync('/home/user/rv2/out/vacquotes.json', JSON.stringify(rows, null, 1));
+console.log(`quotes on the vacant towns: ${rows.length} (${new Set(rows.map((r) => r.K + r.seed)).size} towns); distinct versions ${byLine.size}`);
+for (const [k, n] of [...byLine].sort()) console.log(`  ${String(n).padStart(3)}  ${k}`);
+process.exit(0);

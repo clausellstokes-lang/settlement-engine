@@ -22,7 +22,8 @@ const view = (rec, deskOpts) => {
   const desk = deskOf(rec, deskOpts);
   const spoken = !!(desk && desk.sentence);
   const ruler = derivePowerStrata(rec, { audience: deskOpts.publicDossier || deskOpts.playerView ? 'reader' : 'owner' }).powers.find((p) => p.role === 'ruler') || null;
-  return { band: bandOf(rec), chip: rulerRiskOf(rec).label, chipShown: !!ruler && !spoken, ruler: !!ruler, desk, spoken };
+  const risk = rulerRiskOf(rec);
+  return { band: bandOf(rec), chip: risk ? risk.label : null, chipShown: !!ruler && !spoken && !!risk, ruler: !!ruler, desk, spoken };
 };
 
 export function run(corpus, out) {
