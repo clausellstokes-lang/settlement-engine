@@ -635,3 +635,7 @@ READER VOICES 3 judges it in its FINAL.
 **22:26 UTC on 2026-11-29: READER VOICES 3's STOPPER 2 (CONFIRMED): `tests/lint` red in three voices files** (each green on the line): negativeAssertionAnchor (voicePlan.test.js:745, 0626c4255),
 rawColorLiteral 1,201 of 1,200 ((13)-c's '#8b6a1a', 3feb54ee9), the lighting walker 32,227 of 32,222. STATE's "NOT MINE" withdrawn. RULED: each cured by its own door
 (an anchor by the walker's rule; the colour through a token or swatch, the ceiling not raised; the lighting census re-taken once); then `tests/lint` whole shows the line's three only.
+**23:21 UTC on 2026-11-29: "TIP? voices 6d8ce6472".** STOPPER 2 cured, each by its own door: a07e214c0 (the walker's own anchored form, plus a positive assertion; walker 9/9); 57ebea7aa (the chip
+uses the file's own `powerAccent('ruler')`, which is '#8b6a1a'; exactly 1,200 again, the ceiling not raised; renders rgb(139, 106, 26)); 55208466b (the lighting census
+re-taken once, 32,222 to 32,228; the +6 explained, including a looped `it` that had parked powerStrata.test, cured straight-line in c40be40e7, collected in 6151a1e05).
+`tests/lint` whole at 6151a1e05: 3 files red, the line's three only (the builder's run). READER VOICES 3 judges it in its FINAL.
