@@ -25,7 +25,8 @@
  * A rename back restores the record byte for byte where the new name was in none of the homes before, SAVE TWO THINGS the
  * rename keeps for good (point 124c): a record that held no `id` now holds the one it derived before the first rename (K6: the
  * id is stored, never re-derived), and `config.customName` and `_config.customName` hold the CURRENT name (K2-11: the name is
- * regen-surviving), so after a rename back they hold the born name where they held none (or the DM's old custom name).
+ * regen-surviving), so after a rename back they hold the born name where they held none (or the DM's old custom name); and
+ * the owner's mark `nameSetByOwner` holds the current name (point 124c (C)), where a born record holds none.
  * Pure: the record handed in is never mutated.
  */
 import { substituteWholeWord } from '../lib/wholeWord.js'; // K2-6: the leaf, never `narrativeMutations.js` (a lazy chunk)
@@ -47,6 +48,41 @@ export const TOWN_NAME_CRISIS_KEYS = Object.freeze(['stress', 'stressors']);
 
 /** @param {unknown} v @returns {string} */
 const text = (v) => (typeof v === 'string' ? v.trim() : '');
+
+/**
+ * THE OWNER's MARK, `nameSetByOwner` (point 124c (C); the twelfth chair's rulings of 20:17 and 21:20 UTC on 2026-11-29): a top-level key of the
+ * record holding the name the OWNER set by a rename. `renameTownInRecord` is its ONE writer, and every town rename passes
+ * there (`settlementRenameHelpers.js :: renameSettlementImpl`, the saved row and the open record; the pending edit's unsaved
+ * branch, `settlementPendingEdits.js`; the Library's detail copy, `components/settlements/helpers.js :: renameDetailSettlement`).
+ * No tick and no birth writes it (a guard pins the writers: `tests/store/renameSurvivesRegeneration.test.js`). It is not on
+ * the public top-level allowlist (`publicSafe.js :: PUBLIC_TOPLEVEL_KEYS`, its SQL twin), so no shared road carries it.
+ *
+ * THE NAME THE OWNER SET, while it is still the town's name (point 124c (C), the chair's condition (a) of 21:20): the mark
+ * where it EQUALS the record's current `name`, else null. A name a tick or a birth wrote (a born town's draw; the lifecycle
+ * resettle's "New X", `settlementLifecycleFirstClass.js`) carries no mark, and a mark that no longer names the town carries
+ * nothing.
+ * @param {unknown} settlement the town's record @returns {string | null}
+ */
+export function ownerSetNameOf(settlement) {
+  if (!settlement || typeof settlement !== 'object') return null;
+  const rec = /** @type {{ name?: unknown, nameSetByOwner?: unknown }} */ (settlement);
+  const mark = text(rec.nameSetByOwner);
+  return mark && mark === text(rec.name) ? mark : null;
+}
+
+/**
+ * THE ONE READER's NAME RULE (point 124c (C)/(D)): a stored generation config with the owner's name as its `customName`, where
+ * the owner set it by a rename (`ownerSetNameOf`); otherwise the config as stored. Read by the DM layer's re-derivation at a
+ * tick (`editSlice.js :: storedConfigFor`) and by the Library's "Apply Saved Configuration & Regenerate"
+ * (`components/settlements/helpers.js :: applySavedConfigOf`). Pure.
+ * @template {object} T
+ * @param {T} config the stored config @param {unknown} settlement the town's record @returns {T}
+ */
+export function configWithOwnerName(config, settlement) {
+  const owned = ownerSetNameOf(settlement);
+  if (!owned || !config || typeof config !== 'object' || Array.isArray(config)) return config;
+  return /** @type {{ customName?: unknown }} */ (config).customName === owned ? config : /** @type {T} */ ({ ...config, customName: owned });
+}
 
 /**
  * Every other proper name the record stores: its people, houses, powers and quarters (the keys a born record carries:
@@ -320,8 +356,9 @@ export function renameTownInRecord(settlement, oldName, newName) {
   // and draws the generated name either way, so a regeneration from the stored config (the DM layer's re-derivation at a tick;
   // the Library's apply-and-regenerate) named a renamed town by its BORN or its old custom name. Both config homes now hold the
   // new name, whether or not the DM named the town at creation. The save row's own `config` column is left as its creator wrote it
-  // (K2-11 amended): its one reader, `editSlice.js :: storedConfigFor`, carries the record's name over it.
+  // (K2-11 amended): its one reader, `editSlice.js :: storedConfigFor`, carries the OWNER's name over it (`configWithOwnerName`).
   if (to && to !== from) {
+    out = { ...out, nameSetByOwner: to }; // (C): THE OWNER's MARK, its one writer (an object-literal key: gate 0 reads it)
     for (const k of TOWN_NAME_CONFIG_KEYS) {
       const c = out[k];
       if (c && typeof c === 'object' && !Array.isArray(c)) out[k] = { .../** @type {Record<string, unknown>} */ (c), customName: to };

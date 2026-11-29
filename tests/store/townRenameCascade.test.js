@@ -75,7 +75,7 @@ function storeWith(rec, saved) {
  * of the name (`config.customName`, `_config.customName`) are homes now, the name made regen-surviving, so they leave the
  * comparison here and are asserted to hold the new name on their own. @param {any} s
  */
-const rest = (s) => { const r = clone(s); delete r.name; delete r.arrivalScene; delete r.pressureSentence; delete r.stress; delete r.stressors; for (const k of ['config', '_config']) if (r[k] && typeof r[k] === 'object') delete r[k].customName; return r; };
+const rest = (s) => { const r = clone(s); delete r.name; delete r.nameSetByOwner; delete r.arrivalScene; delete r.pressureSentence; delete r.stress; delete r.stressors; for (const k of ['config', '_config']) if (r[k] && typeof r[k] === 'object') delete r[k].customName; return r; }; // point 124c (C): the owner's mark is a home of the name
 /** K2-11: the config homes hold `name` (where the record has them). @param {any} s @param {string} name */
 const configHomesHold = (s, name) => ['config', '_config'].filter((k) => s[k] && typeof s[k] === 'object').every((k) => s[k].customName === name);
 /**
@@ -83,7 +83,7 @@ const configHomesHold = (s, name) => ['config', '_config'].filter((k) => s[k] &&
  * 2026-11-29): after a rename the config homes hold the current name for good, so after a rename back they hold the BORN name
  * where they held none. @param {any} rec @returns {any}
  */
-const backOf = (rec) => { const b = clone(rec); for (const k of ['config', '_config']) if (b[k] && typeof b[k] === 'object') b[k].customName = rec.name; return b; };
+const backOf = (rec) => { const b = clone(rec); for (const k of ['config', '_config']) if (b[k] && typeof b[k] === 'object') b[k].customName = rec.name; b.nameSetByOwner = rec.name; return b; }; // point 124c (C): and the owner's mark holds the name set last
 
 describe('(a) a saved town: the rename rewrites the stored sentences on the row, the live record and the write', () => {
   test('no home holds the old name; nothing else moved; a rename back restores the record', async () => {

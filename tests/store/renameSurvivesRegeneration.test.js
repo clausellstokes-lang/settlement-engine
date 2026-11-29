@@ -40,8 +40,14 @@ import * as editSlice from '../../src/store/editSlice.js';
 const { addOpPayloadFor, applyRosterDecreesAtTick, selectDecrees, stageAddDecreeIntent } = editSlice;
 import { poolValues } from '../../src/domain/edit/pools.js';
 import { migrateConfig, renameDetailSettlement } from '../../src/components/settlements/helpers.js';
-import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { PUBLIC_TOPLEVEL_KEYS, toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { ownerSetNameOf, renameTownInRecord } from '../../src/domain/townRename.js';
+import { buildAccountExport } from '../../src/lib/accountData.js';
+import { ensureNormalizeLoaded, prepareSettlementEntry } from '../../src/lib/accountImport.js';
+import { readFileSync, readdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import * as settlementsHelpers from '../../src/components/settlements/helpers.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { normalizeSettlement } from '../../src/domain/normalizeSettlement.js';
@@ -147,22 +153,78 @@ describe('(e) the Library\'s detail copy renames its record and leaves its confi
   } });
 });
 
-describe('(f) the reader carries the record\'s name over the column\'s', () => {
-  it('a column naming the town otherwise (a stale or legacy row) yields to the record\'s name', () => {
+describe('(f) the reader carries the OWNER\'s name over the column\'s, and no other (point 124c (C): the rule REWRITTEN from K2-11 amended)', () => {
+  it('a column naming the town otherwise (a stale or legacy row) yields to the name the owner set by a rename; an unrenamed record reads it as stored', () => {
     const { world } = WORLDS.generated;
     const state = { savedSettlements: [{ id: SAVE_ID, config: { ...CONFIG, customName: 'Fordwick' } }] };
-    expect(editSlice.storedConfigFor(state, SAVE_ID, world).customName).toBe(world.name);
+    expect(editSlice.storedConfigFor(state, SAVE_ID, world).customName, 'no rename: the column as stored').toBe('Fordwick');
+    const renamed = renameTownInRecord(structuredClone(world), world.name, NEW);
+    expect(renamed.nameSetByOwner, 'the rename writes the owner\'s mark').toBe(NEW);
+    expect(editSlice.storedConfigFor(state, SAVE_ID, renamed).customName, 'renamed: the owner\'s name').toBe(NEW);
   });
-  it('on a born town the reader\'s customName is the town\'s own name, and the town it re-derives is the same', () => {
+  it('on a born town the reader returns the column as stored, and the town it re-derives is the base\'s, byte for byte', () => {
     const { world } = WORLDS.generated;
     const state = { savedSettlements: [{ id: SAVE_ID, config: structuredClone(world._config) }] };
     const read = editSlice.storedConfigFor(state, SAVE_ID, world);
-    expect(read.customName).toBe(world.name);
-    const strip = (r) => { const o = structuredClone(r); for (const h of ['config', '_config']) if (o[h]) delete o[h].customName; return o; };
+    expect(read).toEqual(world._config);
     const viaReader = generateSettlementPipeline(read, null, { seed: world._seed, customContent: {} });
     const viaColumn = generateSettlementPipeline(structuredClone(world._config), null, { seed: world._seed, customContent: {} });
     expect(viaReader.name).toBe(world.name);
-    expect(JSON.stringify(strip(viaReader))).toBe(JSON.stringify(strip(viaColumn)));
+    expect(JSON.stringify(viaReader)).toBe(JSON.stringify(viaColumn));
+  });
+});
+
+describe('(i) the owner\'s mark: no shared road carries it, and every owner road keeps it (the chair\'s conditions (b) and (c), 21:20)', () => {
+  it('no public road: the top-level allowlist leaves it out, and the served document holds none; the DM-full share carries it, equal to the name', () => {
+    expect(PUBLIC_TOPLEVEL_KEYS.includes('nameSetByOwner'), 'publicSafe.js :: PUBLIC_TOPLEVEL_KEYS (the SQL sanitizer\'s twin, pinned by gallerySanitizeAllowlist.contract)').toBe(false);
+    for (const k of Object.keys(WORLDS)) {
+      const store = makeStore(WORLDS[k]);
+      store.getState().renameSettlement(SAVE_ID, NEW);
+      const rec = store.getState().savedSettlements[0].settlement;
+      expect(rec.nameSetByOwner, `${k}: the premise: the saved record holds the mark`).toBe(NEW);
+      const served = projectShareVeil(toPublicSafe(rec, { full: false, memberOverrides: null }), null);
+      expect('nameSetByOwner' in served, `${k}: the shared document`).toBe(false);
+      // THE DM-FULL SHARE CARRIES IT (the twelfth chair's ruling of 22:26 UTC: its value equals `name`, which that share
+      // prints; the owner's own `gallery_share_dm` opt-in), and the gallery import scrubs it (test (j))
+      const full = toPublicSafe(rec, { full: true, memberOverrides: null });
+      expect(full.nameSetByOwner === full.name, `${k}: the DM-full share: the mark, equal to the name it prints`).toBe(true);
+    }
+  });
+  it('it survives save, reload, normalize, the account export and its import', async () => {
+    await loadGenerationLawPayloads();
+    await ensureNormalizeLoaded();
+    for (const k of Object.keys(WORLDS)) {
+      saves.update.mockClear();
+      const store = makeStore(WORLDS[k]);
+      store.getState().renameSettlement(SAVE_ID, NEW);
+      await vi.waitFor(() => expect(saves.update).toHaveBeenCalled());
+      const written = saves.update.mock.calls.at(-1)[1].settlement;
+      expect(written.nameSetByOwner, `${k}: the persisted write (save)`).toBe(NEW);
+      const reloaded = JSON.parse(JSON.stringify(written));
+      expect(reloaded.nameSetByOwner, `${k}: reload`).toBe(NEW);
+      const normalized = normalizeSettlement(reloaded);
+      expect(normalized.nameSetByOwner, `${k}: normalize`).toBe(NEW);
+      const save = store.getState().savedSettlements[0];
+      const exported = JSON.parse(JSON.stringify(buildAccountExport({ auth: { user: { id: 'u-1', email: 'dm@example.test' }, displayName: 'DM', tier: 'premium' }, savedSettlements: [{ ...save, user_id: 'u-1' }], campaigns: [] })));
+      expect(exported.settlements[0].settlement.nameSetByOwner, `${k}: the account export`).toBe(NEW);
+      const imported = prepareSettlementEntry(exported.settlements[0]);
+      expect(imported.ok, `${k}: the import admits the entry`).toBe(true);
+      expect(imported.entry.settlement.nameSetByOwner, `${k}: the account import`).toBe(NEW);
+      expect(ownerSetNameOf(imported.entry.settlement), `${k}: the reader reads it after the import`).toBe(NEW);
+    }
+  }, 600_000);
+  it('THE GUARD: one writer writes the mark (renameTownInRecord), and the town renames that reach it are the four, by source', () => {
+    const SRC = join(dirname(fileURLToPath(import.meta.url)), '../../src');
+    /** @param {string} dir @returns {string[]} */
+    const files = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? files(join(dir, d.name)) : /\.(?:m?js|jsx)$/.test(d.name) ? [join(dir, d.name)] : []));
+    const all = files(SRC).map((f) => ({ rel: f.slice(SRC.length + 1).split('\\').join('/'), text: readFileSync(f, 'utf8') }));
+    const naming = all.filter(({ text }) => /nameSetByOwner/.test(text)).map(({ rel }) => rel);
+    expect(naming, 'the only source that spells the mark').toEqual(['domain/townRename.js']);
+    const writes = (all.find(({ rel }) => rel === 'domain/townRename.js')?.text.match(/nameSetByOwner\s*:/g) || []).length;
+    expect(writes, 'one write: the object-literal key inside renameTownInRecord').toBe(1);
+    const callers = all.flatMap(({ rel, text }) => (rel === 'domain/townRename.js' ? [] : (text.match(/renameTownInRecord\(/g) || []).map(() => rel))).sort();
+    // the four writers of a town's rename: renameSettlementImpl (the saved row, the open record), the pending edit's unsaved branch, the Library's detail copy (its record, its saveData)
+    expect(callers).toEqual(['components/settlements/helpers.js', 'components/settlements/helpers.js', 'store/settlementPendingEdits.js', 'store/settlementRenameHelpers.js', 'store/settlementRenameHelpers.js']);
   });
 });
 

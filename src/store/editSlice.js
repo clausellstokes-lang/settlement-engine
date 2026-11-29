@@ -54,6 +54,7 @@ import {
   resolveDecree, revertTick, stage, withdraw, WITHDRAWN_REASON_KINDS,
 } from '../domain/edit/registry.js';
 import { GENERATOR_VERSION } from '../domain/settlement.schema.js';
+import { configWithOwnerName } from '../domain/townRename.js'; // point 124c (C): the one reader's name rule
 
 /**
  * The closed transient vocabulary. VALUES, never a boolean. `decree` JOINS HERE (EM-C4b)
@@ -972,9 +973,8 @@ function recordDecrees(record) {
 /**
  * The generation config a save stored, read where the estate's own bridge reads it
  * (`campaignContentBindingSession.js:47`): the library row's `config` first, the record's own
- * `_config` second, an empty bag last; what it returns carries the record's name as `customName` (K2-11 amended, below).
- * WHY `name` AND NOT `customName`: the rename writes both, a born town's name is its seed's own draw, and `name on settlement` is a
- * key the generator writes, where `customName` on a config is one the observed-shape corpus never carries (a read it could not judge).
+ * `_config` second, an empty bag last; what it returns carries the OWNER's name as `customName` where the owner set one by a
+ * rename (point 124c (C), below), and nothing else.
  *
  * ⛔ THE EMBEDDED FALLBACK IS THE **NAMED RECORD'S** OWN (EM-E8b B): for the open save that is
  * `get().settlement`, byte-identically to before, and for any other member it is that member's
@@ -990,14 +990,13 @@ export function storedConfigFor(state, saveId, record) {
   const stored = isPlainObject(row) ? row.config : undefined;
   const embedded = /** @type {{_config?: unknown}} */ (record)?._config;
   const base = isPlainObject(stored) ? stored : (isPlainObject(embedded) ? embedded : {});
-  // ⭐ K2-11 AMENDED (point 124c; the twelfth chair, 04:30 UTC on 2026-11-29): A TOWN's NAME IS THE RECORD's; A STORED CONFIG
-  //    NEVER OVERRULES IT. The column is still preferred (a map import's inputs do not change), but what is returned carries the
-  //    record's own `name` as its `customName`: the rename writes the record (its name and both config homes) and leaves the
-  //    row's column as the caller wrote it at create, so a column naming the town otherwise yields here. On a born town the
-  //    name IS the seed's draw, and a generation with `customName` set to it is the same town (measured: 600 + 600 births,
-  //    three column shapes, byte-identical with the key set aside). `name on settlement` is a key the generator writes.
-  const name = /** @type {{name?: unknown}} */ (record)?.name;
-  return typeof name === 'string' && name.trim() !== '' && base.customName !== name ? { ...base, customName: name } : base;
+  // ⭐ POINT 124c (C) (the twelfth chair's rulings of 20:17 and 21:20 UTC on 2026-11-29; READER 124c's finding): THE READER
+  //    CARRIES A NAME ONLY WHERE THE OWNER SET IT BY A RENAME. K2-11 amended carried the record's `name` always, so a generated
+  //    town's first decree tick wrote its BORN name into `config` / `_config.customName`, and "Apply Saved Configuration &
+  //    Regenerate" then kept it where the base draws afresh (3 of 3). The rename writes its mark (`townRename.js ::
+  //    renameTownInRecord`, the owner's mark), and `configWithOwnerName` carries the name only while the mark EQUALS the
+  //    record's current name; a name a tick or a birth wrote is never carried, so a born town's tick reads the base's input.
+  return configWithOwnerName(base, record);
 }
 
 /**

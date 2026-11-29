@@ -148,8 +148,9 @@ describe('(e) the month after the rename is the month after no rename', () => {
     const c1 = st.getState().campaigns[0]; const s1 = st.getState().savedSettlements;
     const p0 = simulateCampaignWorldPulse({ campaign, saves, interval: 'one_month', commit: true, now: '2026-01-01T00:00:00.000Z' });
     const p1 = simulateCampaignWorldPulse({ campaign: c1, saves: s1, interval: 'one_month', commit: true, now: '2026-01-01T00:00:00.000Z' });
-    // `customName` aside: after a rename the config holds the current name for good (K2-11, regen-surviving)
-    const pick = (p) => JSON.stringify({ w: p?.worldState, n: p?.wizardNews, g: p?.regionalGraph, s: (p?.settlementUpdates || []).map((u) => u.settlement) }).replace(/,?"customName":"[^"]*"/g, '');
+    // `customName` aside: after a rename the config holds the current name for good (K2-11, regen-surviving); and the owner's
+    // mark (point 124c (C)), which the rename writes and the pulse carries
+    const pick = (p) => JSON.stringify({ w: p?.worldState, n: p?.wizardNews, g: p?.regionalGraph, s: (p?.settlementUpdates || []).map((u) => u.settlement) }).replace(/,?"customName":"[^"]*"/g, '').replace(/,?"nameSetByOwner":"[^"]*"/g, '');
     expect(pick(p1).split(NEW).join(town)).toBe(pick(p0));
   } }, HEAVY);
 });
