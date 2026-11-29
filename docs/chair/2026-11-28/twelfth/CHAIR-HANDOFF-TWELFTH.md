@@ -484,3 +484,8 @@ a shared page speaks as the surveyor, who does not know what is hidden. `PROPOSA
   `PROPOSAL-CUT-LINE.md` section 0. POINT 125 STANDS AT: `lane/range-lines-2026-11-28` 93a1bc3fd, documents only (288 drafted
   lines for the 72 most-printed paraphrase keys; "NEXT: the chair's read"); the import is not built. A RANGE BUILDER IS STARTED NOW
   (plan first); a reader of the lines when a reader's seat frees.
+- 03:37 UTC on 2026-11-29: **POINT 125 RESTARTED: "RANGE-BUILD"** (session_01ACmDYYNw9Vjenf2Sbmi1oZ, Opus 5.5 at high, from the line 45e4e1f93, branch
+  `lane/range-build-2026-11-29`). PLAN FIRST, nothing under `src` or `tests` until the chair rules: where each kind of line goes;
+  what moves (records 0 of 1,800; pages) proved on a one-key scratch import; every gate and register by its door (the count pins
+  the survey also moves); the batches; what is stale in the drafts since 003fd3b07. A SEPARATE READER judges the 288 lines' WORDS
+  before they land; the owner keeps his veto on every line. TEN SEATS until the survey's reader ends.
