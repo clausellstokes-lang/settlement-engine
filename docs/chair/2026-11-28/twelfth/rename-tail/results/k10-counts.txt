@@ -1,0 +1,25 @@
+== k10-C.jsonl: towns 61 (errors 0), people 126, lines naming them 2789
+   DOUBLED 17 lines, 8 towns, 8 people | CELL 124 lines, 61 towns | STRIPPED 40 lines, 15 towns, 18 people
+   124  cell | owner:Foundry/NPC Quick Reference
+   22  stripped | owner:World/Relationships
+   17  stripped | share:World/Relationships
+   5  doubled | owner:PDF/headlines
+   5  doubled | owner:Foundry/NPC Quick Reference
+   3  doubled | owner:World/Traditions
+   2  doubled | owner:Systems/Power
+   2  doubled | share:Systems/Power
+   1  stripped | owner:Foundry/NPC — Nadia al-Omani (the senior craft-guild master)
+== k10-V.jsonl: towns 67 (errors 0), people 137, lines naming them 3274
+   DOUBLED 42 lines, 12 towns, 12 people | CELL 132 lines, 65 towns | STRIPPED 73 lines, 30 towns, 33 people
+   132  cell | owner:Foundry/NPC Quick Reference
+   37  stripped | owner:World/Relationships
+   32  stripped | share:World/Relationships
+   12  doubled | owner:Systems/Power
+   12  doubled | share:Systems/Power
+   6  doubled | owner:PDF/headlines
+   6  doubled | owner:Foundry/NPC Quick Reference
+   6  doubled | owner:World/Traditions
+   1  stripped | owner:Summary/Overview
+   1  stripped | owner:Foundry/Relationships & Neighbours
+   1  stripped | share:Summary/Overview
+   1  stripped | owner:Foundry/NPC — Sigrid Þorkellsson
