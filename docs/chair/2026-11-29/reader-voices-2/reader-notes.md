@@ -200,3 +200,102 @@ I read every moved quote of my rendered sample at the tip, each against its card
 My two notes to the chair carried hours I typed from an estimate, against the rule: "written 03:32 UTC" (the readings on
 either side were 03:31:17 and 03:31:55) and "written 03:40 UTC" (03:38:50 and 03:39:41). Neither is off by a minute, and
 both are wrong in kind. From here every hour in a message is copied from a `date -u` printed in the command just before it.
+
+## 9. A TEST THAT STILL ASSERTS THE RULE V-6 AMENDED (FINDING; written 03:44 UTC; CONFIRMED)
+`tests/domain/voices/voicePlan.test.js` "STABLE UNDER A POOL EDIT: a line added to every pool moves no \"speaks\" and no speaker,
+only lines" is unchanged by the delta but for its seed-loop helper. It adds one `anyone` line to EVERY pool and expects every
+outcome (won or not) and every speaker equal, floor pages aside, on seven C towns. Since V-6 that is not the rule (ruling 6
+as amended: a pool's lines may move a speaker by who could say them). The test's own edit and its own comparison, run by me
+on all saved records at f29c9bb6b's source (`run-plant.mjs` mode `everypool`): IT FAILS ON 40 OF C's 900 TOWNS AND 32 OF V's
+(the towns of sections 3 and 4: the seat crises, the insurgencies, the inn family's houses without beds); none of its seven
+towns is among the 40. A pin on seeds that cannot fail: the first reader's question ("does any test still assert a line
+added to a pool moves no speaker, and where not?") answered: yes, this one, and it holds only by its sample. V-6-b (i) and
+(ii) say the amended rule; this title and its comment ("THE ONE EXCEPTION … the floor") say the old one.
+
+## 10. THE RENAMED RULING POWER AND THE RUIN PLANT, ON ALL 1,800 AT THE TIP (`tools/rename-ruin.mjs`; CONFIRMED)
+- THE RENAME, by the product's own writer (`domain/factionRename.js :: applyFactionRenameToSettlement`, the ruling power to
+  "The Copper Table"; 900 | 900 renamed): the owner's page moves in 433 | 410 towns; the renamed power's own card in 432 | 408;
+  ANOTHER card in 175 | 156 towns (211 | 200 cards: 118 | 107 gain or lose their quote, 89 | 91 change speaker, 4 | 2 change
+  line); liar quotes moved 0 | 0; 31 | 36 quotes change only by the name they print (`{seat}`), and the OLD name is printed
+  by 0 quotes after the rename.
+- So the head of `cardsOf.js` is not yet true as V-8 (5) (a) ruled it. It says the other cards move "PLAUSIBLY because the
+  seat's name fills {seat} on other cards' lines": by my run that fill changes words on 31 | 36 quotes and moves no card; the
+  other cards move by quotes gained and lost and by speakers (the mouths the re-keyed card spends, the tab's cap, the floor),
+  which is the sentence the chair ruled. Its counts (639 and 263) are the first reader's, at 732fd8451, by its own hand plant;
+  with the product's writer at the tip they are 433 and 175 (C).
+- THE RUIN PLANT (every house that speaks, by its own card, its people's cards or the liar: 2,241 | 2,206 houses in 709 | 698
+  towns, ruined by the world pulse's stamp and by a closed status alone): cards of a ruined house 0 | 0; a ruined house quoted
+  0 | 0; a person's own card speaking by a ruined house 0 | 0; a liar speaking for a ruined house 0 | 0, both ways. The first
+  reader's 1,005 of 1,045 is cured. 293 | 274 quotes are then signed by a ruined house's person on a crisis, power, rite or
+  tension card, as "anyone": lawful by V-8 (2) ("it lends no speaker as a house").
+
+## 11. THE RENDERED PAGES: 90 C + 90 V BIRTHS (every tenth row), 732fd8451 AGAINST f29c9bb6b (`tools/an-pages.mjs`; written 03:49 UTC; CONFIRMED)
+Each town walked as OWNER, PLAYER SHARE and DM SHARE at both commits, and as the in-app PLAYER VIEW at the tip; 0 errors.
+| | C (90) | V (90) |
+|---|---|---|
+| planned quotes at the tip = `card-voice` elements on the owner's tabs, each once, words and signature equal | 501 = 501 | 483 = 483 |
+| planned and not printed; printed and not planned; one quote twice; two slots in one card; a voice outside a tab panel | 0; 0; 0; 0; 0 | 0; 0; 0; 0; 0 |
+| a tab over three; a person twice; a line twice; the same words twice | 0; 0; 0; 0 | 0; 0; 0; 0 |
+| liar quotes, each with its DM note as planned | 30 of 30 | 19 of 19 |
+| the PDF's printed map = the plan less the liar | 90 of 90 | 90 of 90 |
+| voice elements on the player share, the DM share (both commits) and the player view | 0 | 0 |
+| a quote's words, a signature or a DM note in any line of those pages | 0 | 0 |
+| the plan's size for five reader audiences | 0 | 0 |
+| a seat-crisis quote signed by a member of the seat (my own reading of the record) | 0 | 0 |
+| a tension quote signed by a member of a power it names; a signer dead, gone or ousted | 0; 0 | 0; 0 |
+| born record, stamped record, served share projection, DM share's projection: differ base to tip | 0; 0; 0; 0 | 0; 0; 0; 0 |
+| towns whose lines OUTSIDE the slots differ: owner, player share, DM share | 0; 0; 0 | 0; 0; 0 |
+| printed quotes, base and tip | 501 and 501 | 479 and 483 |
+| cards whose printed quote differs (towns) | 39 (34) | 31 (21) |
+| by the commit that moved them | A3 + B3 19, V-8 (7) 15, V-6 4, re-wording 1 | A3 + B3 11, V-8 (7) 12, V-6 6, re-wording 2 |
+| MOVED WITH NO RULING | 0 | 0 |
+- Near-twin remarks on one page (a shared run of four words, or most content words shared; all 1,800 plans, `tools/twins.mjs`):
+  C 2 pairs at the base and 2 at the tip; V 5 and 4. The delta adds none.
+- The rest of the builder's table by my probe: the fractured seat's quotes 0 to 13 | 2 to 12; `seat-secure.5` 88 of 103 to 8 of
+  103 | 63 of 79 to 9 of 79 (the pool's top line now 15 of 103 | 13 of 79); the person kind's top line 63 to 38 | 72 to 51; the
+  most-printed sentence at the tip 32 towns | 28 towns. All as stated.
+- THE VEIL, (f): a shared page and the player view print no quote, no signer and no slot at either commit, so nothing there
+  can name what is hidden; the served projection is byte-equal base to tip.
+- THE RENAME ON A PAGE (six C towns rendered after the product's own rename, the tip's source): shares 0 voice elements; the
+  owner's page prints the new name and no line still prints the old one; the quotes re-deal: C dp-thorp-8's one quote leaves
+  the external-threat card on History ("People are buying what they can carry…") for the renamed power's card on Power
+  ("The late nights don't get paid for."), the same woman signing both.
+- FORM (C) ON A PAGE (the ten towns rendered at d9fcec972; DOM = plan): every insurgency card carries "With shutters closed
+  all day, business happens at the back door." signed by a member of the seat: C dp-metropolis-97 "Bharat Khanna, the
+  governor", V dp-city-59 "Thorvald Egilsson, the governor", four masters of the exchange or the guilds, a dairy farmer, a
+  quarry master, a mine captain.
+- THE TWO-CRISIS WITNESS ON A PAGE (d9fcec972): Rothafen (`rv2-two-insurgency-slave_revolt-hamlet-2`): the Crisis tab shows
+  the Insurgency with its quote and the Slave Revolt with none; the pack-animal trader spent on the silent card ALSO loses the
+  quote of their own card, which had won its draw (`no-speaker`): five cards won, two print (the insurgency and a tension),
+  and one of the three silent ones is silent only because its person's mouth went to the card that printed nothing.
+- A RUINED HOUSE ON A PAGE (V-8 (2) asked the seat to say what the Institutions tab SHOWS; I find it said nowhere in the
+  builder's files or commit bodies; rendered by me at the tip's source, written 03:50 UTC): C dp-village-5 with its Sawmill marked
+  `_worldPulseInactive: true, status: 'ruined'`, and again `status: 'removed'` alone. THE TAB STILL SHOWS THE HOUSE's CARD
+  WHOLE: "Sawmill · Crafts · Short of timber. Water- or ox-powered saw. … · Connection: Master Sawyer Widad al-Amin ·
+  Services: Lumber milling", with no mark of ruin; ITS QUOTE SLOT IS EMPTY (before: “Hands with nothing to do still have to
+  be paid each week.” — Widad al-Amin), and the tab's third quote passes to the carpenter's house. Services, Economics, Power
+  and NPCs still name the Sawmill too. So the voices are silent on a ruined house, as ruled; that the tab shows it as open
+  is the tab's (my plant is a fresh birth marked by hand, not a lived world).
+
+## 12. THE NO-LINE LIMIT's PINNED PRECONDITION UNDERCOUNTS (8f7440687; `tools/margin.mjs` on both corpora; written 03:50 UTC; CONFIRMED)
+`voicesNoLineLimit.test.js :: fewestOf` counts, a pool, the fewest lines one MOUTH and TEMPER can say, and the head of
+`voicePlan.js` states from it "the fewest is 1 in four pools … 14 of 54 pools sit below" the bound. It reads no card word, no
+need and no slot. What a real signer could say on a real card (my re-derivation of the door, every honest quote of the tip):
+- `institution.inn-ordinary` (the table: 8): a keeper of a stable yard, a stable master, a pack animal trader, a toll bridge or
+  a carriers' hiring hall can say exactly TWO lines (.2 and .5 transactional; .3 and .5 cautious) and NONE welcoming: the rest
+  carry `lodging`, `company` or `food and drink`. C dp-hamlet-28, -37, -64, -73, dp-village-1 and more; V the same.
+- `institution.watch-ordinary` (the table: 7): a DM-named or uncatalogued "Barracks" can say ONE line (V dp-town-26, dp-town-31:
+  `.4` alone) or two (C dp-town-37, dp-town-49; the Listening post, C dp-town-2).
+- `institution.care-ordinary` (the table: 5): the uncatalogued Midwife, two lines (C dp-village-4, V dp-village-91).
+- Signers with exactly ONE sayable line: C 10, V 23. A signer left with one free line after an earlier card had taken another
+  of theirs: C 1 (dp-hamlet-64, the stable yard), V 4 (dp-village-6, the maltster, among them). No-line: 0 | 0.
+So the 0 on C and V is a matter of four or five near misses in 1,800 towns, and the bound in the head is looser than the
+data: a house with no catalogue id answers no card word, so every DM-made house of the inn or watch family sits at one or two.
+
+## 13. THE CHAIR's MESSAGES, READ AT 03:52 UTC (three, queued 03:04, 03:19 and 03:41 UTC by the server's clock)
+(1) form (C) is 90c8662d7, its moved quotes to be checked on rendered pages: done (section 11). (2) 8f7440687 and d9fcec972 join
+my read, the builder's "fewest" numbers to be tested: done (section 12). (3) my two notes were taken as executed and sent to
+the builder as V-9 (1) to (4) (a sweep of the versions that presume an organised body, with the (J) test asserting the
+printed quote; the fact that tells a seat that decides round a table; one more `anyone` line for `crisis.rising`; the
+no-speaker cards into V-6-a's file and a welcoming line for the inn family's houses without beds). THE IMPORT WAITS ON THEM;
+my FINAL is owed on the tip that holds them. Until their hashes reach me: the gates and the mutants on d9fcec972.
