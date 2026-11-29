@@ -946,3 +946,8 @@ The structural cure belongs to W-10.
 New 2, corpus unmoved; bank 85/58; the gate exits 0). ACCEPTED. The rung supersedes ODQ §346.1's split for `type` only (§346.1 is a chair's collection ruling, so it is not vetoed);
 `targetId on eventLog` stays refused. Condition: a row-by-row answer, in the TIP and the rung's notes, on whether each of the four newly banked rows reads a TOP-LEVEL entry's `type`
 or the inner Event's (§346.1's mis-binding); no re-mint; any false sentence in the entry's `why` is named for a later instrument seat.
+**23:38 UTC on 2026-11-29: 124b PROGRESS (RENAME-BUILD 3, pushed through 4a7766e92).** The transfer cure is built (591cdf3cb red, 4a7766e92). CONFIRMED: births byte-equal 1,800 of 1,800 (912d98302 vs 4a7766e92);
+the key proof on 1,800 with every power renamed: 0 differences; the coup arm (every 6th birth, 146 so far): 37 of 37 second coups equal, 0 shared lines moved; only the pre-existing doubled
+article moves on the owner's page ("governed by the The Grey Lantern", 36 lines, 9 pages; READER 124b's item); the walker reds on the reader's six at 912d98302 (b7eaff569); guard (i3) reds on
+`occupiedBy` (053a5fe05); REGEN's LIMIT measured (`results/R2-regen-limit.txt`). R4 is running: the small births and towns done (1,200 of 1,200), cities 126 of 300, metropolises 0 of 300, several hours left.
+The builder corrected its own clock for the 22:4x message.
