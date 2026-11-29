@@ -1,7 +1,7 @@
 {
  "about": "THE PRESUMPTION-CLASSES WALKER'S REGISTER (tests/lint/presumptionClasses.walker.test.js; BAR6-GUARD, the chair's ruling BG1 of 2026-11-16). TODAY'S DEBT, SHRINK-ONLY: one row a (file, class, line) that held a presumption-class word and declared nothing that answers it at the base. A row is [class, status at the base, the line's first 120 characters, literalHash(the whole line)]. Written ONLY by scripts/presumption-classes-door.mjs: --shrink removes the rows a cure leaves stale and lowers the ceiling; --bank debt-at-base banks only a line whose whole literal stood in its file at the base. A NEW line is never banked: it declares. No other seat edits this file or the walker (BG1); the round's close re-banks it through its door.",
  "base": "afa46d644",
- "ceiling": 1773,
+ "ceiling": 1772,
  "rows": {
   "src/components/dossier/EngineSections.jsx": [
    ["office","none","Besieged by a coalition (${warStatus.besiegedBy.map(nameFor).join(', ')}). The garrison is thinning under sustained assa","548678a29a9134ec"],
@@ -197,7 +197,6 @@
    ["outside","other","Bread here is bought, not simply had. The fields do not cover the town and everyone knows which day the carts come.","e1fd388b204ad662"],
    ["plenty","one-kind","There is no trade out. Whatever surplus there is stays, and is eaten or worn here.","2686759e22feb27b"],
    ["plenty","any","The granary stands near its capacity going into {season}. The stores reach past the turn of the year with room to spare.","2b40a46a78cc0ace"],
-   ["plenty","one-kind","{settlement} lives on a {complexity} and ends each year with money to spare.","661b235f34a0dee4"],
    ["plenty","colour","Plenty of people at {settlement} have used its {institution}; few will say where it meets or who runs it.","bc948ee1314144d3"],
    ["plenty","other","The roads are busy. Caravans arrive thick and depart laden, and the markets are well-fed.","c6bb92c07a034b19"],
    ["size","none","What {settlement} is for is legible within a day, because the town does a small number of things and does them visibly.","5b6cc18052eeaf5c"]
