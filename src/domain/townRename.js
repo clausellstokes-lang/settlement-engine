@@ -19,8 +19,10 @@
  *     follows the rename through the ledger's own writer (`rekeyUserEditOriginal`), so a revert prints it under the new name
  *     (point 124's cure, the chair's ruling K2-3);
  *   - the AI narrative takes the same rewrite (`townNameRewrite`, read by `lib/narrativeMutations.js :: applyTownRenameToAiData`).
- * A rename back restores the record byte for byte where the new name was in none of the homes before, save that a record
- * that held no `id` now holds the one it derived before the first rename (K6, point 124c: the id is stored, never re-derived).
+ * A rename back restores the record byte for byte where the new name was in none of the homes before, SAVE TWO THINGS the
+ * rename keeps for good (point 124c): a record that held no `id` now holds the one it derived before the first rename (K6: the
+ * id is stored, never re-derived), and `config.customName` and `_config.customName` hold the CURRENT name (K2-11: the name is
+ * regen-surviving), so after a rename back they hold the born name where they held none (or the DM's old custom name).
  * Pure: the record handed in is never mutated.
  */
 import { substituteWholeWord } from '../lib/wholeWord.js'; // K2-6: the leaf, never `narrativeMutations.js` (a lazy chunk)
@@ -30,6 +32,8 @@ import { derivedSettlementIdOf } from './settlementId.js'; // K6: the id a recor
 
 /** The stored sentence homes of a town's own name, each a top-level key whose value is a sentence. */
 export const TOWN_NAME_SENTENCE_KEYS = Object.freeze(['arrivalScene', 'pressureSentence']);
+/** The generation config homes whose `customName` names the town at a regeneration (K2-11). */
+export const TOWN_NAME_CONFIG_KEYS = Object.freeze(['config', '_config']);
 /** The crisis containers whose entries' `summary` is a stored sentence (one entry or a list; `stressors` mirrors `stress`). */
 export const TOWN_NAME_CRISIS_KEYS = Object.freeze(['stress', 'stressors']);
 
@@ -157,6 +161,17 @@ export function renameTownInRecord(settlement, oldName, newName) {
   const heldId = /** @type {{ id?: unknown }} */ (settlement).id;
   if (to && to !== from && !(typeof heldId === 'string' && heldId !== '')) out.id = derivedSettlementIdOf(/** @type {Record<string, unknown>} */ (settlement));
   if (to || !('name' in out)) out.name = to || out.name;
+  // K2-11 (point 124c): THE NEW NAME IS REGEN-SURVIVING, ALWAYS (the lifecycle re-founding's own rule,
+  // `worldPulse/settlementLifecycleFirstClass.js`). The generator names a town from `customName` first (`assembleSettlement.js`)
+  // and draws the generated name either way, so a regeneration from the stored config (the DM layer's re-derivation at a tick;
+  // the Library's apply-and-regenerate) named a renamed town by its BORN or its old custom name. Both config homes now hold the
+  // new name, whether or not the DM named the town at creation; the save row's own `config` column is its writer's.
+  if (to && to !== from) {
+    for (const k of TOWN_NAME_CONFIG_KEYS) {
+      const c = out[k];
+      if (c && typeof c === 'object' && !Array.isArray(c)) out[k] = { .../** @type {Record<string, unknown>} */ (c), customName: to };
+    }
+  }
   const said = townNameRewrite(settlement, from, to);
   if (!said) return /** @type {T} */ (out);
   let copied = false;

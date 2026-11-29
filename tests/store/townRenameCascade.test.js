@@ -10,7 +10,8 @@
  *   (b) an UNSAVED town (the pending edit's unsaved branch, `settlementPendingEdits.js`);
  *   (c) the saved view's detail copy (`renameDetailSettlement`).
  * On born towns of every size: no stored home holds the old name afterwards, nothing else in the record moved, and a
- * rename back restores the record byte for byte.
+ * rename back restores the record byte for byte, save the config homes of the name, which then hold the born name (point
+ * 124c, K2-11: the name is regen-surviving).
  */
 import { describe, test, expect, beforeAll, vi } from 'vitest';
 import { create } from 'zustand';
@@ -69,8 +70,20 @@ function storeWith(rec, saved) {
   return store;
 }
 
-/** The record with its homes and name taken out: what the rename must leave as it was. @param {any} s */
-const rest = (s) => { const r = clone(s); delete r.name; delete r.arrivalScene; delete r.pressureSentence; delete r.stress; delete r.stressors; return r; };
+/**
+ * The record with its homes and name taken out: what the rename must leave as it was. K2-11 (point 124c): the two config homes
+ * of the name (`config.customName`, `_config.customName`) are homes now, the name made regen-surviving, so they leave the
+ * comparison here and are asserted to hold the new name on their own. @param {any} s
+ */
+const rest = (s) => { const r = clone(s); delete r.name; delete r.arrivalScene; delete r.pressureSentence; delete r.stress; delete r.stressors; for (const k of ['config', '_config']) if (r[k] && typeof r[k] === 'object') delete r[k].customName; return r; };
+/** K2-11: the config homes hold `name` (where the record has them). @param {any} s @param {string} name */
+const configHomesHold = (s, name) => ['config', '_config'].filter((k) => s[k] && typeof s[k] === 'object').every((k) => s[k].customName === name);
+/**
+ * THE ONE NAMED EXCEPTION to "a rename back restores the record byte for byte" (K2-11, the chair's ruling of 01:59 UTC on
+ * 2026-11-29): after a rename the config homes hold the current name for good, so after a rename back they hold the BORN name
+ * where they held none. @param {any} rec @returns {any}
+ */
+const backOf = (rec) => { const b = clone(rec); for (const k of ['config', '_config']) if (b[k] && typeof b[k] === 'object') b[k].customName = rec.name; return b; };
 
 describe('(a) a saved town: the rename rewrites the stored sentences on the row, the live record and the write', () => {
   test('no home holds the old name; nothing else moved; a rename back restores the record', async () => {
@@ -89,12 +102,13 @@ describe('(a) a saved town: the rename rewrites the stored sentences on the row,
         expect(s.name, seed).toBe(NEW);
         expect(homes(s).filter((t) => word(old).test(t)), `${seed}: a home still holds ${old}`).toEqual([]);
         expect(rest(s), `${seed}: nothing else moved`).toEqual(rest(rec));
+        expect(configHomesHold(s, NEW), `${seed}: the config homes hold the new name (K2-11)`).toBe(true);
       }
       await vi.waitFor(() => expect(saves.update).toHaveBeenCalled());
       const written = vi.mocked(saves.update).mock.calls.find((c) => c[0] === 'save-1')?.[1]?.settlement;
       expect(homes(written).filter((t) => word(old).test(t)), `${seed}: the persisted write`).toEqual([]);
       store.getState().renameSettlement('save-1', old);
-      expect(JSON.stringify(store.getState().savedSettlements[0].settlement), `${seed}: a rename back`).toBe(JSON.stringify(rec));
+      expect(JSON.stringify(store.getState().savedSettlements[0].settlement), `${seed}: a rename back (the config homes then hold the born name, K2-11)`).toBe(JSON.stringify(backOf(rec)));
     } catch (e) { failures.push(`${seed}: ${String(/** @type {Error} */ (e)?.message ?? e).split('\n')[0]}`); }
     expect(failures, 'the saved town\'s rename on every birth').toEqual([]);
     expect(homesSeen, 'the arm met stored sentences holding the name').toBeGreaterThan(0);
@@ -113,6 +127,7 @@ describe('(b) an unsaved town: the pending edit\'s rename rewrites them too', ()
       expect(live.name, seed).toBe(NEW);
       expect(homes(live).filter((t) => word(rec.name).test(t)), seed).toEqual([]);
       expect(rest(live), seed).toEqual(rest(rec));
+      expect(configHomesHold(live, NEW), `${seed}: the config homes hold the new name (K2-11)`).toBe(true);
     } catch (e) { failures.push(`${seed}: ${String(/** @type {Error} */ (e)?.message ?? e).split('\n')[0]}`); }
     expect(failures, 'the unsaved town\'s rename on every birth').toEqual([]);
   }, HEAVY);

@@ -16,7 +16,9 @@
  *   (a) the tick, end to end through the store, a generated-name town and a DM-named one: the name after it is the new name;
  *   (b) the Library's road: the form and the town born from it carry the new name;
  *   (c) the three homes and the row's persisted write hold the new name;
- *   (d) the served document's `config.customName` is the current name, never the old one.
+ *   (d) the served document's `config.customName` is the current name, never the old one;
+ *   (e) the Library's open detail copy (`renameDetailSettlement`) gives its row `config` the new name, as the store gives the
+ *       row's column (its "Apply Saved Configuration & Regenerate" reads `detail.config`).
  */
 import { describe, expect, it, vi } from 'vitest';
 import { create } from 'zustand';
@@ -30,7 +32,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { createSettlementSlice } from '../../src/store/settlementSlice.js';
 import { addOpPayloadFor, applyRosterDecreesAtTick, selectDecrees, stageAddDecreeIntent } from '../../src/store/editSlice.js';
 import { poolValues } from '../../src/domain/edit/pools.js';
-import { migrateConfig } from '../../src/components/settlements/helpers.js';
+import { migrateConfig, renameDetailSettlement } from '../../src/components/settlements/helpers.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
 
@@ -118,5 +120,15 @@ describe('(d) the served document names the town by its current name', () => {
     const served = projectShareVeil(toPublicSafe(store.getState().savedSettlements[0].settlement, { full: false, memberOverrides: null }), null);
     expect(served.config?.customName).toBe(NEW);
     expect(JSON.stringify(served).includes(WORLDS[k].world.name), 'the old name served nowhere').toBe(false);
+  });
+});
+
+describe('(e) the Library\'s detail copy gives its row config the new name', () => {
+  it.each(Object.keys(WORLDS))('%s town: detail.config and saveData.config', (k) => {
+    const { config, world } = WORLDS[k];
+    const d = renameDetailSettlement({ config: { ...config }, settlement: structuredClone(world), saveData: { name: world.name, config: { ...config }, settlement: structuredClone(world) } }, NEW);
+    expect(d.config.customName).toBe(NEW);
+    expect(d.saveData.config.customName).toBe(NEW);
+    expect(d.settlement.config.customName).toBe(NEW);
   });
 });
