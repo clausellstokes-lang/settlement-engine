@@ -33,6 +33,29 @@ TIP; the `own` rule ignores polarity (one row of two atoms); my one `--no-verify
   S-E-3-a's behaviour unchanged (`crisisHookPrintGate`, the twin on C and V dp-hamlet-58 and dp-thorp-147 by render); M1, M2 and
   M4 of `refusedOnFinal` now red; the byte figures named; births and the page sample again if any `src` moves.
 
+## (1) RE-RULED: THE REACH ACCEPTED AND NAMED; WHAT ELSE WENT DARK, MEASURED AHEAD OF THE DELTA (written 22:22 UTC by `date -u`)
+
+- THE CHAIR (22:19 UTC): TABLE's probes show every same-behaviour form of S-E-3-a's call reaches `factsOf`, and the scanner
+  resolves a parameter as the union of its call-site arguments; the detector is byte-frozen. RULED: the darker reach is ACCEPTED
+  and NAMED; 8050d76d6 stands; a new commit records the nine identities by name and why they are unresolved; the TIP names an
+  instrument LIMIT; a prerelease row to the instrument's seat. This seat checks, at the delta, that the nine named are exactly the
+  bisect's nine and that nothing else went dark with them.
+- MEASURED NOW, so that check is short (`rs/osr-reads.mjs`: the tree's own byte-frozen `legacy-reader-shape-scan.mjs ::
+  buildIndex / makeResolver`, fed the corpus and file list from each tree's own scan artifact, `MIN_ROWS` 40 as the gate's; it
+  records EVERY resolved read, not only findings; it reproduces each artifact exactly: J 152,873 reads / 13,354 resolved, X
+  152,871 / 13,424, L 152,674 / 13,378). X is J with only `crisisHookFor`'s body as on the line, so X against J is S-E-3-a's
+  cost alone:
+  - THE REGISTER: the inventory differs by EXACTLY the nine identities (X equals L identity for identity; J = X minus the nine).
+  - THE REACH: 60 reads in `src/pdf/lib/viewModel.js` go dark, ALL in three scopes: `summarySlice` (lines 222 to 275, its `s`, its
+    `npcs` sort comparator's `a`, its `top4` map's `npc`), `overviewSlice` (345 to 451, its `s` and its conflicts' `c` and
+    institutions' `inst` callbacks) and `characterSentence` (944 to 948, `npc`). NINE of the 60 are the findings; the other 51
+    read keys the corpus does write (`s?.powerStructure`, `s?.npcs`, `npc.name`, `npc.title`, `c?.parties`, `c?.stakes`,
+    `inst?.category`, `s?.history` ×8, …), so they are not findings today, but from now on no reader-with-no-writer in those three
+    scopes can be seen. Nothing outside `viewModel.js` goes dark (the three `crisisHooks.js` reads are the same reads two lines
+    down, resolved on J). No read resolves to a different shape.
+  - SO, FOR THE NAMING COMMIT: the nine identities are right for the REGISTER; the LIMIT itself is the three SCOPES (60 reads,
+    51 of them non-findings), and naming only nine identities would leave the other 51 dark reads unnamed.
+
 ## THE CENSUS ON ALL 1,800 OF THE JOIN, BY ITS OWN DOOR, READ-ONLY (CONFIRMED, written 22:07 UTC)
 
 - `node scripts/page-clash-census.mjs --workers=3 --out=<scratch>` on J (no `--write`): exit 0 in 33.6 min. Every row equals its
