@@ -18,12 +18,12 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1472
+    "producerIndexFiles": 1480
   },
   "totals": {
     "pools": 861,
     "blocks": 69,
-    "variants": 3191,
+    "variants": 3192,
     "resolved": 492,
     "unresolved": 369,
     "resolvedWithPredicate": 321,
@@ -2752,7 +2752,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 7,
+      "variants": 8,
       "grammars": 1,
       "predicate": [],
       "branchReads": [],
@@ -2787,11 +2787,13 @@
       "declares": [],
       "lineDeclares": {
         "court or gaol": 2,
-        "crisis: any": 7,
+        "crime wave": 1,
+        "crisis: any": 8,
         "guardPresence": 1,
-        "no crime wave": 1,
+        "no crime wave": 6,
         "no crisis: threat, unrest": 4,
         "no guardPresence": 1,
+        "no organised crime": 1,
         "no watch": 1,
         "tier: ≤ village": 1,
         "watch": 2
@@ -2848,7 +2850,7 @@
         "crime wave": 2,
         "crisis: any": 8,
         "guardPresence": 3,
-        "no crime wave": 2,
+        "no crime wave": 3,
         "no crisis: threat, unrest": 5,
         "no guardPresence": 2,
         "no prison": 1,
@@ -47520,7 +47522,8 @@
       "declares": [],
       "lineDeclares": {
         "colour": 2,
-        "institution: granary": 1
+        "institution: granary": 1,
+        "stores: < 3": 1
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -67743,7 +67746,7 @@
       "subject": "Very Safe",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "7 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "8 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
