@@ -316,7 +316,10 @@ export function cardsOf(settlement, options = {}) {
     let state = 'lesser-standing';
     if (isSeat) {
       const critical = band === 'Critical. The seat could fall';
-      const doubted = critical || legitimacyCrisisOf(s) === true || /contested|crisis/i.test(str(legit.label));
+      // V-9 (13)-b (ruled 16:52 UTC 2026-11-29): the legitimacy's doubt is read from the FLAGS its label is made from (the
+      // score's band: `isContested` 30 to 45, `isLegitimacyCrisis` under 30), never the label's wording; DOUBTED BEFORE
+      // CONTESTED (the public's consent fails before a rival weighs; the page says both)
+      const doubted = critical || legitimacyCrisisOf(s) === true || legit.isContested === true || legit.isLegitimacyCrisis === true;
       state = ['corrupted', 'capture'].includes(capture) ? 'seat-captured' : doubted ? 'seat-doubted'
         : band === 'Contested' ? 'seat-contested' : 'seat-secure';
     } else if (r.powerRole === 'contender') state = 'lesser-contender';

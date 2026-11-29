@@ -749,6 +749,26 @@ describe('V-9 (13)-a: the seat card\'s state is the page\'s own word for the sea
   }
 });
 
+describe('V-9 (13)-b: the seat\'s doubt reads the flags its legitimacy label is made from, never the label\'s wording', () => {
+  // the chair's ruling of 16:52 UTC 2026-11-29: `isContested` (30 to 45) or `isLegitimacyCrisis` (under 30), as the score
+  // sets them; the two agree with the wording on every born town of C and V (0 | 0), so the planted records make them disagree
+  const seatOf = (/** @type {any} */ s) => /** @type {any} */ (voicePlanOf(s, { audience: OWNER_AUDIENCE }).cards
+    .find((c) => c.kind === 'power' && /** @type {any} */ (c.pools).some((/** @type {string} */ p) => p.startsWith('power.seat-'))));
+  it('C dp-thorp-110 planted: the label says "Contested" but the flags say neither: the seat is NOT doubted by it', () => {
+    const s = generateBorn('dp-thorp-110', 'thorp');
+    const before = seatOf(structuredClone(s));
+    expect(before.state, 'the born seat is not doubted').not.toBe('seat-doubted');
+    const planted = structuredClone(s);
+    Object.assign(planted.powerStructure.publicLegitimacy, { label: 'Contested', isContested: false, isLegitimacyCrisis: false });
+    expect(seatOf(planted).state).toBe(before.state);
+  });
+  it('C dp-thorp-110 planted: the flags say contested but the label reads "Tolerated": the seat IS doubted', () => {
+    const planted = structuredClone(generateBorn('dp-thorp-110', 'thorp'));
+    Object.assign(planted.powerStructure.publicLegitimacy, { label: 'Tolerated', isContested: true, isLegitimacyCrisis: false });
+    expect(seatOf(planted).state).toBe('seat-doubted');
+  });
+});
+
 describe('THE LIAR (ruling 11)', () => {
   it('is at most one a town: a lawful person with a criminal tie, on their own house\'s card, with the DM\'s note', () => {
     let seen = 0;
