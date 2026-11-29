@@ -10,9 +10,13 @@
  *
  * OWNER-ONLY KEYS (the chair's ruling of 03:26 UTC on 2026-11-29): a key of the kind whose name begins `dm` is owner-only. The
  * `\bdm` deny token strips it on the public roads; the owner-opted DM share keeps it. Every other key travels (TRAVELLING_KIND_KEYS).
+ * THE SERVED KIND (K3-2 (7), 04:18 and 05:34 UTC): a served record holds no value from which the born name, or a born nature the
+ * page does not print, can be read back. So the crisis face's positions (keyed by power names) are `dmFace`, and an archetype
+ * that would say "criminal" where the category does not is `dmArchetype`. THE NAMED LIMIT: a stored "government" is one born
+ * name today (Elected Reeve); it travels, as the label the page prints.
  *
  * THE RULE (A1, A2). At the DM's FIRST rename of a power, its kind as the old name read it is written onto the power,
- * `kind: { ruler, body, families, face, archetype? }`, ONCE, only where absent. It holds VERDICTS, never a name: the old
+ * `kind: { ruler, body, families, dmFace, archetype? | dmArchetype? }`, ONCE, only where absent. It holds VERDICTS, never a name: the old
  * name never travels. The kind travels with the record: each verdict is one the reader's born page already derives from
  * public fields and prints. It is written by the DM's action only (`factionRename.js :: applyFactionRenameToSettlement`
  * behind its explicit `storeKind` option, passed only by `store/settlementRenameHelpers.js :: renameFactionImpl`), never by
@@ -20,11 +24,12 @@
  * re-formed seat (A3, `rulingPower.js :: transferRulingPower`).
  *
  * THE READ (A4). The kind is read where the name was read, never before a field a later writer owns:
- *   - `factionArchetype`: the category, then `kind.archetype`, then the name;
+ *   - `factionArchetype`: the category, then `kind.archetype` (or the owner's `kind.dmArchetype`), then the name;
  *   - `rulerKindOf`: the governing row's `kind.ruler`, else the government label (`facts/rulerKind.js`);
  *   - `rulingBodyOf`: the governing row's `kind.body`, else the government label (`facts/rulingBody.js`);
  *   - the families test: each power's `kind.families` ORed into the record-level test (`display/guardLineUnderTheLaw.js`);
- *   - the crisis face: `kind.face`, the faces table's rows the old name answered to (`people/stressPowerFaces.js`).
+ *   - the crisis face: `kind.dmFace` (`dmFaceOf`), the faces table's rows the old name answered to (`people/stressPowerFaces.js`),
+ *     owner-only: a served record answers by the new name, so the shared page prints no leaderless line under it.
  *   - occupier, craft, creditor (K3-2 (4)): crisisCast and powerStrata's occupation read, powerSupport and seatTable's craft
  *     read, seatCircumstances' creditor read: each `kind.<verdict>` (`occupier`, `craftPower`, `creditor`), else the name;
  *   - the office: `kind.office`, the office keys the old name held as a form of `SEAT_TABLE` (`facts/officeForms.js ::
@@ -33,7 +38,7 @@
  * ruler kind ("Elder Council" is elder AND a body; renamed, the label names no council), so it is stored with it.
  *
  * THE NAMED LIMIT (A4). A classifier added later has no stored verdict on a town renamed before it landed: it re-classes
- * there by the new name. Towns renamed before K3 landed keep their already-moved kind. `face` holds positions in the
+ * there by the new name. Towns renamed before K3 landed keep their already-moved kind. `dmFace` holds positions in the
  * frozen faces table (`data/stressPowerFaces.js`): a re-ordering of that table re-points a stored face. So the table is
  * APPEND-ONLY, pinned by `tests/data/stressPowerFacesAppendOnly.test.js` (each row's position and a digest of its names;
  * the chair's ruling K3-2, judgement (2)).
@@ -69,7 +74,7 @@ export const THIEVES_GUILD_NAMED = /thie|criminal guild/i;
 
 /** The keys of a stored kind that TRAVEL (each a verdict a reader's born page already derives and prints); every other key
  * begins `dm` and is owner-only. A guard pins it (tests/domain/powerKindKeepsOnRename.test.js (i)). */
-export const TRAVELLING_KIND_KEYS = Object.freeze(['ruler', 'body', 'families', 'face', 'archetype', 'office', 'occupier', 'craftPower', 'creditor']);
+export const TRAVELLING_KIND_KEYS = Object.freeze(['ruler', 'body', 'families', 'archetype', 'office', 'occupier', 'craftPower', 'creditor']);
 
 /**
  * THE OWNER-ONLY VERDICTS (the chair's rulings K3-2 (5) and (6), (a) at 03:00 and the shape at 03:26 UTC on 2026-11-29):
@@ -99,7 +104,7 @@ export function familiesNamedBy(name) {
 }
 
 /**
- * @typedef {{ ruler: string|null, body: boolean|null, families: boolean, face: number[], archetype?: string, office?: string[], occupier?: boolean, craftPower?: boolean, creditor?: boolean, dmGuild?: boolean, dmThievesGuild?: boolean }} PowerKind
+ * @typedef {{ ruler: string|null, body: boolean|null, families: boolean, dmFace?: number[], archetype?: string, dmArchetype?: string, office?: string[], occupier?: boolean, craftPower?: boolean, creditor?: boolean, dmGuild?: boolean, dmThievesGuild?: boolean }} PowerKind
  */
 
 /**
@@ -113,8 +118,19 @@ export function powerKindOf(power) {
   const kind = /** @type {{ kind?: unknown }} */ (power).kind;
   if (!kind || typeof kind !== 'object' || Array.isArray(kind)) return null;
   const k = /** @type {Record<string, unknown>} */ (kind);
-  if (typeof k.families !== 'boolean' || !Array.isArray(k.face)) return null;
+  if (typeof k.families !== 'boolean') return null;
   return /** @type {PowerKind} */ (/** @type {unknown} */ (k));
+}
+
+/**
+ * THE CRISIS FACE's POSITIONS (K3-2 (7)): the rows of the faces table the OLD name answered to, `kind.dmFace`, OWNER-ONLY; null
+ * where the power holds none (a power never renamed, a served record: the public roads strip it). A bare `kind.face` is not a
+ * shape the product reads (the chair's ruling of 05:34 UTC: nothing released ever stored it).
+ * @param {unknown} power a roster row @returns {number[]|null}
+ */
+export function dmFaceOf(power) {
+  const face = /** @type {{ dmFace?: unknown } | null} */ (powerKindOf(power))?.dmFace;
+  return Array.isArray(face) && face.every((i) => Number.isInteger(i)) ? /** @type {number[]} */ (face) : null;
 }
 
 /**
@@ -131,9 +147,11 @@ export function kindFromName(name, at) {
     ruler: rulerKindOfLabel(at.label),
     body: typeof at.body === 'boolean' ? at.body : null,
     families: familiesNamedBy(name),
-    face: [...at.face],
+    dmFace: [...at.face], // K3-2 (7): positions keyed by power names, so owner-only
   };
-  if (at.archetype) kind.archetype = at.archetype;
+  // K3-2 (7): the archetype travels as the label the page prints, but a "criminal" the category does not say is owner-only
+  if (at.archetype === 'criminal') kind.dmArchetype = at.archetype;
+  else if (at.archetype) kind.archetype = at.archetype;
   if (at.office) kind.office = [...at.office];
   // K3-2 (4): three verdicts more, each the OLD name's answer under its classifier's own words
   kind.occupier = typeof name === 'string' && OCCUPIER_NAMED.test(name);

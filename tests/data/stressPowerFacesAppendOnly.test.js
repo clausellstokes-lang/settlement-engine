@@ -3,7 +3,7 @@
  * K3-2, build judgement (2), 17:16 UTC on 2026-11-28).
  *
  * WHY. A power the DM renames keeps its crisis face as POSITIONS in `data/stressPowerFaces.js :: STRESS_POWER_FACES`
- * (`facts/powerKind.js`: `kind.face`, the rows the OLD name answered to, written at the first rename; read back by
+ * (`facts/powerKind.js`: `kind.dmFace` (owner-only since K3-2 (7)), the rows the OLD name answered to, written at the first rename; read back by
  * `people/stressPowerFaces.js :: stressPowerRowOf`). The rows are told apart only by their power names, so a stored face
  * cannot hold a name (the old name never travels). A STORED FACE POINTS AT A POSITION: remove a row or re-order the table
  * and every saved town renamed before the change reads another row's face. A new row may be APPENDED.
@@ -56,7 +56,7 @@ const breaches = (table) => PINNED.flatMap(([i, digest]) => {
 });
 
 const MESSAGE = 'data/stressPowerFaces.js is APPEND-ONLY: a renamed power stores its crisis face as POSITIONS in this table '
-  + '(facts/powerKind.js, kind.face), so a removed, re-ordered or renamed row re-points every stored face. Append new rows at the end.';
+  + '(facts/powerKind.js, kind.dmFace), so a removed, re-ordered or renamed row re-points every stored face. Append new rows at the end.';
 
 describe('K3-2 (2): the faces table keeps every pinned row at its position', () => {
   it('every pinned row stands at its position with its names; rows past the pin are appends', () => {

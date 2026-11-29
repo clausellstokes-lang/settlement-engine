@@ -119,7 +119,8 @@ export function factionArchetype(/** @type {Object|string|null|undefined} */ fac
   if (byCategory) return byCategory;
   // POINT 124b K3 (A4): after the category, the kind the DM's first rename wrote down (`facts/powerKind.js`), so a renamed
   // power whose category is unmapped (a village's "Elected Reeve", `other`) keeps the archetype its old name read as
-  const stored = powerKindOf(f)?.archetype;
+  // K3-2 (7): a stored "criminal" the category does not say is owner-only (`kind.dmArchetype`)
+  const stored = powerKindOf(f)?.archetype ?? powerKindOf(f)?.dmArchetype;
   if (stored) return stored;
 
   const oldName = boughtHallOldNameOfRow(faction);

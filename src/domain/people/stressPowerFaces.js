@@ -6,7 +6,7 @@
 import { STRESS_POWER_FACES } from '../../data/stressPowerFaces.js';
 import { nameOf } from '../rulingPower.js';
 import { membersByRank } from './membership.js';
-import { powerKindOf } from '../facts/powerKind.js';
+import { dmFaceOf } from '../facts/powerKind.js';
 
 /** The roster's own landed powers (stressFactions.js's succession_void arm lifts exactly these), never a claimant. */
 const LANDED_ROSTER = Object.freeze(['Noble Families', 'Noble Houses', 'Landed Gentry', 'Manor Household']);
@@ -38,8 +38,9 @@ export function stressPowerRowOf(settlement, faction) {
   const name = nameOfRow(f);
   if (!name || f.isGoverning === true) return null;
   const stresses = stressTypesOf(settlement);
-  // POINT 124b K3 (A4): a power the DM renamed answers by the rows its old name answered to (`facts/powerKind.js`)
-  const stored = powerKindOf(f)?.face;
+  // POINT 124b K3 (A4): a power the DM renamed answers by the rows its old name answered to (`facts/powerKind.js`); K3-2 (7):
+  // the positions are owner-only (`kind.dmFace`), so a served record answers by the new name
+  const stored = dmFaceOf(f);
   const named = stored ? new Set(stored) : faceRowsOfName(name);
   for (let i = 0; i < STRESS_POWER_FACES.length; i += 1) {
     const row = STRESS_POWER_FACES[i];
