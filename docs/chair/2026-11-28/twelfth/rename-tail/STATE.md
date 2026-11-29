@@ -1,4 +1,4 @@
-# RENAME-TAIL STATE (point 124c; branch lane/stack-124c-rename-tail-2026-11-29, cut at d41511438; at 06:35 UTC on 2026-11-29)
+# RENAME-TAIL STATE (point 124c; branch lane/stack-124c-rename-tail-2026-11-29, cut at d41511438; at 16:45 UTC on 2026-11-29)
 
 Written so a FRESH seat on another account can resume from this branch alone. The seat answers to the twelfth chair
 (session_01ACmDYYKmPYRrgSezWjBisz) by `mcp__claude-code-remote__send_message`: at most 300 words, CONFIRMED for what was run,
@@ -57,6 +57,8 @@ PLAUSIBLE for what was read. Every hour written comes from `date -u` in the same
   (cda67cfa7, K12-MEASURE.md): the person's rename rewrites no stored sentence, and the page prints the old name. That was
   reported to the chair as a surprise; THE TIP WAITS ON ITS RULING. typecheck:ratchet 167/167 and typecheck:domain:strict
   1113/1113 are green at cda67cfa7. The tests/lint pass each alone is HELD until the ruling: a K12 cure would move src.
+- K11's PROPOSAL is measured and filed (K11-MEASURE.md, "THE PROPOSAL", 7a8034520): only the gallery map import writes a
+  column unlike `_config`; the cure at the reader; it goes to the chair WITH the TIP. Nothing unpushed; no half-done work.
 
 ## OWED, IN THIS ORDER (the chair, 05:13)
 1. **K10's render proof** (above), then report.
