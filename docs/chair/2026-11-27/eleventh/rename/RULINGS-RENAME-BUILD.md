@@ -942,3 +942,7 @@ council"); the cascade does not rewrite it; `holderOfSeat.js :: transferTakerOf`
 lost. Pre-existing. RULED: an interim repair within today's design: ONE formatter for the {form} slot, used by the cascade and the matcher alike; a table form keeps today's
 lower case (births and coups byte-equal); an owner's name keeps its capitals; the rewrite reaches only the transfer's own wordings; red first; coup, rename, rename on the 28.
 The structural cure belongs to W-10.
+**23:07 UTC on 2026-11-29: 124c's C, D, THE GALLERY SCRUB AND RUNG 47 BUILT** (77db459ac, 1aa5d9204, 940d2e38d red + d82d4aa34 cure, daee9f00d act 1, e72bc7aae act 2 by the governed ritual: Same 1551,
+New 2, corpus unmoved; bank 85/58; the gate exits 0). ACCEPTED. The rung supersedes ODQ §346.1's split for `type` only (§346.1 is a chair's collection ruling, so it is not vetoed);
+`targetId on eventLog` stays refused. Condition: a row-by-row answer, in the TIP and the rung's notes, on whether each of the four newly banked rows reads a TOP-LEVEL entry's `type`
+or the inner Event's (§346.1's mis-binding); no re-mint; any false sentence in the entry's `why` is named for a later instrument seat.
