@@ -695,3 +695,21 @@ describe('(t) law and order keeps through the DM\'s rename', () => {
     expect(order(served(after))?.score, 'the served').toBe(order(served(rec))?.score);
   }, HEAVY);
 });
+
+// (u) the chair's ruling (3) of 20:35 UTC on 2026-11-29 (a rename may not move a simulation number; not A5):
+// worldPulse/militaryStrength.js read the government LABEL by MARTIAL_ / PACIFIST_GOVERNMENT_PATTERN (war will +14 / -10). The
+// governing row's stored `kind.form.war` answers first.
+import { deriveMilitaryCapacity } from '../../src/domain/worldPulse/militaryStrength.js';
+
+describe('(u) war will keeps through the DM\'s rename', () => {
+  test('V dp-town-48, whose government is built for war, every power renamed: the war will is the born one, owner\'s and served', async () => {
+    const config = { settType: 'town', population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null, settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [], customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true };
+    const rec = generateSettlementPipeline(birthConfig(config), null, { seed: 'dp-town-48', customContent: {} });
+    /** @param {any} s */
+    const will = (s) => /** @type {any} */ (deriveMilitaryCapacity(s))?.facets?.will;
+    expect(JSON.stringify(deriveMilitaryCapacity(rec)), 'the born government moves war will (not vacuous)').toContain('powerStructure.government');
+    const after = await renameEvery(rec);
+    expect(will(after), 'the owner\'s').toBe(will(rec));
+    expect(will(served(after)), 'the served').toBe(will(served(rec)));
+  }, HEAVY);
+});
