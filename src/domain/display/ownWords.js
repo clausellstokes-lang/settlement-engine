@@ -16,8 +16,10 @@
  *   isOwnWords(record, path, 'reader')  the stamp alone; a stamp with NO `ownWords` key (a save stamped before this) FAILS
  *                                       CLOSED: the DM's words are presumed, so both fields print AS STORED, no re-answer,
  *                                       until the record is stamped again. The owner's page never takes this arm.
- *   no audience stated                  the ledger alone (the owner's reading, as every caller read it before this cure;
- *                                       every reader surface states its audience: the Defense tab its page's)
+ *   no audience stated                  TRUE: FAILS CLOSED (the chair's ruling of 01:40 UTC, as `printRecordOf`'s default, S-E-1):
+ *                                       the field is the DM's, printed AS STORED, no re-answer; a caller that says nothing can
+ *                                       never rewrite a DM's words. An owner's surface says `owner`, a reader's `reader`
+ *                                       (`tests/lint/houseDescReader.walker.test.js` ARM 3 reds a display caller that says none).
  *
  * THE CLOSED LIST: only the paths a reader-surface rewrite asks (the reader retyped the settlement's other twelve editable
  * paths: no view-time re-answer exists for them). A path off the list is a caller's fault and throws.
@@ -56,7 +58,8 @@ export function ownWordsStampOf(settlement) {
 export function isOwnWords(record, path, audience) {
   const key = OWN_WORDS.get(path);
   if (!key) throw new Error(`ownWords: ${path} is not on the closed list`);
-  if (audience !== 'reader') return !!record && typeof record === 'object' && isEdited(/** @type {never} */ (record), path);
+  if (audience !== 'owner' && audience !== 'reader') return true; // no audience stated: fails closed, as stored
+  if (audience === 'owner') return !!record && typeof record === 'object' && isEdited(/** @type {never} */ (record), path);
   const stamp = /** @type {{ publicProse?: { ownWords?: unknown } | null } | null} */ (record)?.publicProse;
   const own = stamp && typeof stamp === 'object' ? stamp.ownWords : undefined;
   if (!own || typeof own !== 'object' || Array.isArray(own)) return true; // no key: fails closed, as stored

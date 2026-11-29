@@ -63,8 +63,8 @@ const OUTBID = /\bThe law here is slow and easily outbid\b/;
 const printed = (t) => {
   const structure = deriveCriminalStructure(t);
   return {
-    safety: String(deriveSafetyLine(t) ?? ''),
-    guard: String(deriveGuardAssessment(t) ?? ''),
+    safety: String(deriveSafetyLine(t, { audience: 'owner' }) ?? ''),
+    guard: String(deriveGuardAssessment(t, { audience: 'owner' }) ?? ''),
     structureKey: structure?.key ?? null,
     note: String(structure?.note ?? ''),
     reasons: deriveDefenseVulnerabilities(t).map((v) => String(v.reason ?? '')),
@@ -120,11 +120,11 @@ describe('BAR6-CRIME: crime and the force that keeps order have one reading', ()
     const m36 = town('bar0-metropolis-calm-rand-36');
     expect(criminalStructureKeyOf(m36)).toBe('organized');
     expect(m36.economicState.safetyProfile.safetyDesc, 'C131929: the draw is not moved').toMatch(LIMITED_ORG);
-    expect(deriveSafetyLine(m36)).toContain('organized crime answers to one ring.');
+    expect(deriveSafetyLine(m36, { audience: 'owner' })).toContain('organized crime answers to one ring.');
     // a DM's own line is printed as written
     const edited = structuredClone(m36);
     applyUserEdit(edited, 'economicState.safetyProfile.safetyDesc', m36.economicState.safetyProfile.safetyDesc);
-    expect(deriveSafetyLine(edited), 'a DM\'s own line').toBe(m36.economicState.safetyProfile.safetyDesc);
+    expect(deriveSafetyLine(edited, { audience: 'owner' }), 'a DM\'s own line').toBe(m36.economicState.safetyProfile.safetyDesc);
     // C154050 (9a.contested, HK1): the diffuse note beside the coordinated hook speaks of appearances
     // HOOKS-CURES-C2 step 6 (PAGE-12's ruling 13): reseated from bar0-thorp-calm-rand-34, whose stored hooks no longer hold
     // the coordinated line (the pool draws it by key, mixed since cure C); rand-8 is the first of thorp-calm 0..599 born
@@ -135,11 +135,11 @@ describe('BAR6-CRIME: crime and the force that keeps order have one reading', ()
     // C200637 (9a.watch): the stored guard line "exists on paper" beside a working rota watch
     const v28 = town('bar0-village-calm-rand-28');
     expect(v28.economicState.safetyProfile.guardEffectivenessDesc, 'C200637: the draw is not moved').toMatch(PAPER);
-    expect(deriveGuardAssessment(v28)).toMatch(/^The local watch is thinly kept\b/);
+    expect(deriveGuardAssessment(v28, { audience: 'owner' })).toMatch(/^The local watch is thinly kept\b/);
     // C199950 (9a.militia): the Safe line beside a militia alone
     const v27 = town('bar0-village-calm-rand-27');
     expect(v27.economicState.safetyProfile.safetyDesc).toMatch(MILITIA_PRESENT);
-    expect(deriveSafetyLine(v27)).toContain(MILITIA_TURNS_OUT);
+    expect(deriveSafetyLine(v27, { audience: 'owner' })).toContain(MILITIA_TURNS_OUT);
     // C51048 (9a.pay, 10e-pay): "well paid" beside the commander's own pay cut
     // BORN UNDER LAW 1 (THE FLIP, CLOSE-6 F-JOIN-2, 2026-11-23; the chair's ruling on the STOP, the bar4 (e2) form): this control's
     // case, a person under arms saying the pay is cut beside a stored "well paid" guard line, is extinct lit: it holds on none of
@@ -150,7 +150,7 @@ describe('BAR6-CRIME: crime and the force that keeps order have one reading', ()
     const w31 = generateSettlementPipeline({ ...cfgFor('bar0-city-wartime-rand-31'), _seatLawVersion: 1, _fortuneLawVersion: 1 }, null, { seed: 'bar0-city-wartime-rand-31', customContent: {} });
     expect(orderForceOf(w31).payCut, 'C51048: a person under arms says the pay is cut').toBe(true);
     expect(w31.economicState.safetyProfile.guardEffectivenessDesc).toMatch(WELL_PAID);
-    expect(deriveGuardAssessment(w31)).toContain('though the pay for keeping order is being cut');
+    expect(deriveGuardAssessment(w31, { audience: 'owner' })).toContain('though the pay for keeping order is being cut');
     // C203044 (6d-paid): "present and paid" where only volunteers stand
     const v31 = town('bar0-village-calm-rand-31');
     expect(FUNDED_EMBATTLED_SHOWN).toBe(FUNDED_EMBATTLED);

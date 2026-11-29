@@ -41,6 +41,9 @@ import { collectPlotHooksShown } from '../../src/domain/dossier/storedHookShown.
 import TableView from '../../src/components/TableView.jsx';
 import SessionMode from '../../src/components/session/SessionMode.jsx';
 import PlotHooksTab from '../../src/components/new/tabs/PlotHooksTab.jsx';
+import { verySafeLineShown } from '../../src/domain/display/verySafeLineShown.js';
+import { deriveSafetyLine } from '../../src/domain/display/defenseDisplay.js';
+import { crimeWaveStands } from '../../src/domain/facts/lawBand.js';
 
 beforeEach(() => useStore.__reset());
 afterEach(() => cleanup());
@@ -74,6 +77,26 @@ describe('S-E-1: the four gates, each held by a behaviour its mutant breaks', ()
     expect(institutionDescShown(house, t.house, { audience: undefined })).toBe(stored);
     expect(institutionDescShown(house, t.house, { audience: 'nobody' })).toBe(stored);
   });
+
+  // S-E-1-b (the chair's ruling of 00:40 UTC, 2026-11-29; the survey's reader by mutant): the Very Safe leaf's own default
+  // ("an audience not stated returns the line as handed") was held by no behaviour: read as the owner's, no case reddened.
+  it('F5-b: the Very Safe sentence with NO audience stated prints AS STORED, on a wave town and an organised-house town', () => {
+    const STORED = /^Visitors can walk anywhere at any hour, and there is little crime(?:; the [^.;]+? sees to that)?\./;
+    const failures = [];
+    for (const seed of ['dp-city-104', 'dp-city-26']) {
+      const town = born('V', seed);
+      const stored = String(town.economicState.safetyProfile.safetyDesc);
+      if (!STORED.test(stored)) { failures.push(`${seed}: not Very Safe`); continue; }
+      if (seed === 'dp-city-104' && !crimeWaveStands(town)) failures.push(`${seed}: no wave`);
+      // NOT VACUOUS: the owner's audience re-answers it (Y1 (i) on the wave town, (ii) on the house town)
+      if (verySafeLineShown(stored, town, { audience: 'owner' }) === stored) failures.push(`${seed}: the owner's line is the stored one`);
+      if (verySafeLineShown(stored, town) !== stored) failures.push(`${seed}: the leaf, no audience`);
+      if (verySafeLineShown(stored, town, { audience: undefined }) !== stored) failures.push(`${seed}: the leaf, audience undefined`);
+      if (verySafeLineShown(stored, town, { audience: 'nobody' }) !== stored) failures.push(`${seed}: the leaf, an unknown audience`);
+      if (deriveSafetyLine(town) !== stored) failures.push(`${seed}: deriveSafetyLine, no audience (S-D-Y1-e: the DM's words presumed, as stored)`);
+    }
+    expect(failures).toEqual([]);
+  }, 120000);
 
   it('printRecordOf takes the audience its caller states; none stated, the record as stored', () => {
     const house = (r) => r.institutions.find((i) => i.name === 'Customs house').desc.trim();

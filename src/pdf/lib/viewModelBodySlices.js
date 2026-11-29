@@ -195,7 +195,7 @@ export function defenseSlice(active) {
     threatReadiness,
     militaryStress,
     readiness:             dp.readiness || null,
-    guardAssessment:       deriveGuardAssessment(s),
+    guardAssessment:       deriveGuardAssessment(s, { audience: 'owner' }), // S-D-Y1-e: the owner's document (the default fails closed)
     institutions:          dp.institutions || {},
     armedForces,
     safetyLabel:           safetyShownOf(s).label,

@@ -7,6 +7,10 @@
  *   ARM 2. No print layer reads a house's `.desc` raw: every `.desc` read under src/components, src/pdf, src/foundry,
  *          src/domain/summary and src/utils is in the inventory below, each with why it is not a house's description
  *          printed raw; a new read (a file or a receiver, or one more of a known one) is red until it is justified here.
+ *   ARM 3. SURVEY S-D-Y1-e (the chair's ruling of 01:40 UTC, 2026-11-29): a DM's own words are never re-answered, and the one
+ *          helper (`display/ownWords.js :: isOwnWords`) FAILS CLOSED with no audience. Every call under src/ of `isOwnWords(`,
+ *          `deriveSafetyLine(`, `deriveGuardAssessment(` or `safetyLineSaidOnce(` states its audience (the span names
+ *          `audience`); a display caller that states none prints both safety fields as stored, so a new one is red here.
  */
 import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -58,6 +62,26 @@ describe('S-A-4: one reader for a house\'s description', () => {
       }
     }
     expect(missing, 'state the audience: owner (the owner\'s page, the whole-document surfaces) or reader (a shared page)').toEqual([]);
+  });
+
+  it('ARM 3 (S-D-Y1-e): every caller of the own-words helper and of the three safety rewriters states its audience', () => {
+    const missing = []; let calls = 0;
+    for (const file of walk(join(ROOT, 'src'))) {
+      const r = rel(file);
+      const src = readFileSync(file, 'utf8');
+      for (const m of src.matchAll(/\b(isOwnWords|deriveSafetyLine|deriveGuardAssessment|safetyLineSaidOnce)\(/g)) {
+        const before = src.slice(Math.max(0, m.index - 16), m.index);
+        if (/function\s$/.test(before)) continue; // a definition
+        const lineStart = src.lastIndexOf('\n', m.index) + 1;
+        if (/^\s*(\*|\/\/)/.test(src.slice(lineStart, m.index))) continue; // a comment
+        if (src.slice(Math.max(0, m.index - 1), m.index) === '`') continue; // a name quoted in prose
+        calls++;
+        const span = spanAt(src, m.index);
+        if (!span.includes('audience')) missing.push(`${r}: ${span.slice(0, 90).replace(/\s+/g, ' ')}`);
+      }
+    }
+    expect(calls, 'NOT VACUOUS: the walker finds the callers (the Defense tab, the PDF, the rewriters\' own reads)').toBeGreaterThanOrEqual(6);
+    expect(missing, 'state the audience: owner (the owner\'s page, the documents) or reader (a shared page); none fails closed').toEqual([]);
   });
 
   /** file → receiver → [count, why it is not a house's description printed raw] */

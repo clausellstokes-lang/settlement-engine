@@ -169,6 +169,24 @@ describe('S-D-Y1-e: a DM\'s own words on a reader\'s page', () => {
     }), 'one line, the DM\'s, under every hide');
   });
 
+  it('THE DEFAULT FAILS CLOSED (the chair, 01:40 UTC): with NO audience stated a caller can never rewrite a DM\'s words', () => {
+    const stored = String(t['V:dp-town-100'].economicState.safetyProfile.safetyDesc).trim();
+    const plain = withPublicProse(t['V:dp-town-100'], composePublicProse(t['V:dp-town-100']));
+    expect(deriveSafetyLine(plain, { audience: 'owner' })).not.toBe(stored); // NOT VACUOUS: the owner's page re-answers it
+    expect(isOwnWords(plain, SAFETY)).toBe(true);
+    expect(deriveSafetyLine(plain), 'unedited, no audience: as stored').toBe(stored);
+    const edited = editedAndStamped(t['V:dp-town-100'], SAFETY, `${stored} The DM adds a sentence.`);
+    expect(deriveSafetyLine(edited), 'edited, no audience: as typed').toBe(`${stored} The DM adds a sentence.`);
+    const guard = String(t['V:dp-thorp-41'].economicState.safetyProfile.guardEffectivenessDesc).trim();
+    const thorp = withPublicProse(t['V:dp-thorp-41'], composePublicProse(t['V:dp-thorp-41']));
+    expect(deriveGuardAssessment(thorp, { audience: 'owner' })).not.toBe(guard); // NOT VACUOUS
+    expect(deriveGuardAssessment(thorp), 'the guard line, no audience: as stored').toBe(guard);
+    const c13 = t['C:dp-thorp-13'];
+    const trimmed = 'No stable governing authority; whoever holds sway decides what rules apply, and that changes.';
+    expect(safetyLineSaidOnce(trimmed, c13, { audience: 'owner' })).not.toBe(trimmed); // NOT VACUOUS: the owner's page trims the engine's own clause
+    expect(safetyLineSaidOnce(trimmed, c13), 'safetyLineSaidOnce, no audience: as handed').toBe(trimmed);
+  });
+
   it('an unedited town moves nothing: its reader line is the stamped reading, as before', () => {
     const plain = withPublicProse(t['V:dp-city-104'], composePublicProse(t['V:dp-city-104']));
     expect(String(deriveSafetyLine(galleryPayloadFor(plain), { audience: 'reader' }))).toMatch(/keeps order in the streets, but crime is rising all the same\./); // Y1-d's (i), unmoved

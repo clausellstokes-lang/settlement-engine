@@ -30,6 +30,8 @@ import { COURT_AND_PRISON, COURT_NO_PRISON, NO_WATCH_SMALL } from '../../src/gen
 import { applyUserEdit } from '../../src/domain/userEdits.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { withPublicProse } from '../../src/domain/display/publicProse.js'; // S-D-Y1-e: the shared page as served, stamped
+import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -94,7 +96,7 @@ describe('BAR5-SAFETY: a line that says how a wrong is answered reads the law ba
     const failures = collectSeedFailures(SAMPLE, (seed) => {
       const t = town(seed);
       const row = rowPrinted(t);
-      const printed = deriveGuardAssessment(t);
+      const printed = deriveGuardAssessment(t, { audience: 'owner' }); // S-D-Y1-e: the owner's page states its audience (the default fails closed)
       expect(instances(row, printed), `${seed}`).toEqual([]);
       if (row === 'Law & order · Collapsed') expect(declaredHeld(String(printed ?? '')), `${seed}: a declared original beside Collapsed`).toEqual([]);
     });
@@ -132,12 +134,12 @@ describe('BAR5-SAFETY: a line that says how a wrong is answered reads the law ba
     expect(stored, 'C42116: the draw is not moved').toBe(NO_WATCH_SMALL[3]);
     expect(instances(rowPrinted(t), stored).length, 'the detector fires on the stored line').toBe(1);
     const twin = GUARD_LAW_SIBLINGS[NO_WATCH_SMALL[3]][1].text;
-    expect(deriveGuardAssessment(t), 'the twin prints instead').toBe(twin);
-    expect(instances(rowPrinted(t), deriveGuardAssessment(t))).toEqual([]);
+    expect(deriveGuardAssessment(t, { audience: 'owner' }), 'the twin prints instead').toBe(twin); // S-D-Y1-e: the owner's page states its audience
+    expect(instances(rowPrinted(t), deriveGuardAssessment(t, { audience: 'owner' }))).toEqual([]);
     // the same record with the field the DM's own (`userEdits.js`): the DM's words stand, even where the detector reads them
     const edited = structuredClone(t);
     applyUserEdit(edited, 'economicState.safetyProfile.guardEffectivenessDesc', stored);
-    expect(deriveGuardAssessment(edited), 'a DM\'s own line is printed as written').toBe(stored);
+    expect(deriveGuardAssessment(edited, { audience: 'owner' }), 'a DM\'s own line is printed as written').toBe(stored);
   }, 600_000);
 
   test('(d) KEEP: above Collapsed the drawn line prints as drawn; every original is a line the safety writer prints', () => {
@@ -178,13 +180,14 @@ describe('G6 #11 (WORDS-2): "no stable governing authority" is not told a third 
     for (const seed of ['dp-city-117', 'dp-city-124', 'dp-thorp-101']) {
       const s = C(seed);
       expect(governsLine(s), `${seed}: the identity line says it`).toMatch(/no stable governing authority/i);
-      const stored = deriveSafetyLine(s);
+      const stored = deriveSafetyLine(s, { audience: 'owner' }); // S-D-Y1-e: each page states its audience (the default fails closed)
       expect(stored, `${seed}: the stored line opens with it`).toMatch(/No stable governing authority[.;] /);
-      const owner = safetyLineSaidOnce(stored, s);
+      const owner = safetyLineSaidOnce(stored, s, { audience: 'owner' });
       expect(owner, `${seed}: the owner's Defense line`).not.toMatch(/no stable governing authority/i); // anchored: the stored line is proved to hold the words on the line above
       expect(owner?.length, `${seed}: the rest of the line stays`).toBeGreaterThan(20);
       // RULING CURE-118-5 (6): the shared page reads the same record the same way, so the two pages print the same line
-      expect(safetyLineSaidOnce(stored, s), `${seed}: the shared page prints the owner's line`).toBe(owner);
+      const sharedPage = toPublicSafe(withPublicProse(s, composePublicProse(s))); // S-D-Y1-e: the shared page as served (stamped), a reader's
+      expect(safetyLineSaidOnce(stored, sharedPage, { audience: 'reader' }), `${seed}: the shared page prints the owner's line`).toBe(owner);
     }
   });
 });
@@ -200,9 +203,9 @@ describe('CURE-118 (6b): an owner\'s own line is never trimmed, on either page',
       expect(String(s.powerStructure?.stability), 'the stored stability says it').toMatch(/no stable governing authority/i);
       applyUserEdit(s, 'economicState.safetyProfile.safetyDesc', own);
       const shared = projectShareVeil(toPublicSafe(structuredClone(s)), null);
-      expect(deriveSafetyLine(s), 'the owner\'s stored line').toContain(own);
-      expect(safetyLineSaidOnce(deriveSafetyLine(s), s), 'the owner\'s page').toContain(own);
-      expect(safetyLineSaidOnce(deriveSafetyLine(shared), shared), 'the shared page').toContain(own);
+      expect(deriveSafetyLine(s, { audience: 'owner' }), 'the owner\'s stored line').toContain(own); // S-D-Y1-e: each page states its audience
+      expect(safetyLineSaidOnce(deriveSafetyLine(s, { audience: 'owner' }), s, { audience: 'owner' }), 'the owner\'s page').toContain(own);
+      expect(safetyLineSaidOnce(deriveSafetyLine(shared, { audience: 'reader' }), shared, { audience: 'reader' }), 'the shared page').toContain(own);
     });
   }
 });
@@ -219,9 +222,9 @@ describe('CURE-118 (6c): the engine\'s two sentences are recognised whole (red i
     test(`the ${form} sentence: ${seeds.join(', ')}`, () => {
       for (const seed of seeds) {
         const s = C(seed);
-        const stored = String(deriveSafetyLine(s) ?? '');
+        const stored = String(deriveSafetyLine(s, { audience: 'owner' }) ?? ''); // S-D-Y1-e: the owner's page states its audience
         expect(stored, `${seed}: the stored line carries the sentence`).toContain(opening);
-        const said = String(safetyLineSaidOnce(stored, s) ?? '');
+        const said = String(safetyLineSaidOnce(stored, s, { audience: 'owner' }) ?? '');
         expect(said, `${seed}: recognised, and the remainder printed`).toContain(rest);
         expect(said, `${seed}: recognised, the opening clause dropped`).not.toContain(opening); // anchored: the stored line is proved to hold it above
       }
