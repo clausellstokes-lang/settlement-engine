@@ -26,3 +26,22 @@ master so that the cure can go to production FIRST if the owner says so, and be 
 together by the ruling reader.
 **WHAT THE OWNER IS ASKED:** whether this goes to production ahead of the release (his merge, his deploy, his migration), or rides
 the release with the share veil.
+
+## 00:06 UTC on 2026-11-29: THE SEAT's STEP 1 (queued 00:04 UTC, CONFIRMED by its execution on master, 60 towns, 7,574 plants) AND FOUR RULINGS
+- THE MEASURE: entries with original and date: the owner's record 9,541; `toPublicSafe` and its callers 5,754; `projectShareVeil`
+  5,542; `galleryPayloadFor` into `$veil.snapshot` 5,754; SQL 189 under PGlite 5,754. MORE HOMES THAN FOUR: a house's `backs`
+  (2,300), the crisis's `castRoles` (19), and the house copies under `defenseProfile.institutions.*` (199 + 199). With the eye
+  closed the entry stays on 2,892 of 2,892 cards. TWO READERS ON A READER's SURFACE READ `record.value` (`powerSupport.js ::
+  houseBacksOf`: CONFIRMED, 30 of 30 towns move without it; `crisisCast.js :: effectiveCastOf`: PLAUSIBLE). **THE SQL SANITIZES ON
+  READ ONLY, AND `get_gallery_dossier` RETURNS `gallery_member_overrides` RAW TO anon, WITH `$veil.snapshot`, WHICH THE CLIENT
+  WRITES WITH THE LEDGERS WHOLE.** A count query for the owner (PGlite-tested): `select count(*) from public.settlements where
+  is_public and jsonb_path_exists(gallery_member_overrides #> '{$veil,snapshot}', 'strict $.**._userEdits.*.originalValue');`
+  **AND A VEIL HOLE THAT IS NOT A LEDGER: the house copies under `defenseProfile` keep `desc` ITSELF when the eye closes.**
+- RULED: (1) the bare fact stands; the two readers fall back to the served field (the seat's (A)); proven byte-equal on the owner's
+  record and on a served one. (2) THE MIGRATION FILE ALSO CURES THE READ of a stored snapshot (`get_gallery_dossier` and every
+  function that returns a snapshot to a non-owner), so a stored row is clean without a re-stamp; the backfill is a SEPARATE file
+  the owner may run. (3) **THE CURE's FIFTH POINT IS WIDENED: WHEN A VEIL STATE HIDES A FIELD, ITS TEXT IS NOWHERE IN THE SERVED
+  RECORD** (not in the field, a ledger, or a copy of the entity elsewhere), held by a TOTALITY TEST over every address the curate
+  model offers; measure first (each address closed alone: does the hidden text occur anywhere?). A copy that cannot be told from
+  its house fails closed. (4) ITS COMMIT WAS REFUSED BY ITS PERMISSION CHECK: told the owner's word; one more plain try; a second
+  refusal stands.

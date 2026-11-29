@@ -458,3 +458,13 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   TABLE's count on its own tip is reproduced exactly (55 on 50). S-E-3-a narrows to the stress line.
 - FINAL's MACHINE (its message of 23:52): the third push's whole-suite hook has run an hour. RULED: FINAL runs its own work beside it
   at `nice 10`, one of its runs at a time. The reader, too, launched one empty push (it will not stop the hook).
+
+## 00:06 UTC on 2026-11-29: S-E-3-a RULED ON FINAL's READING (queued 00:03 UTC, CONFIRMED by its render of the owner's page, every tab)
+- The stress hook prints in all four towns (C and V dp-hamlet-58, dp-thorp-147), on the Crisis tab only (owner-only); no gate holds a
+  stress entry's `crisisHook`. THE DECLARATION IS TRUE TO THE WORDS ("…left a gap in the institutions that depended on it: records,
+  oaths, property, sanctuary" presumes a house of the faith; the four places have none: "The rite is held when a priest comes
+  through"). A twin in `STRESS_TYPE_SIBLINGS` would move births.
+- **RULED:** the `crisisHook` comes under the view gate on every surface that prints it, re-answered against a PRINT-ONLY set: the
+  stored set plus one twin that excludes `institution: temple`. THE TWIN's WORDS (FINAL's, taken by the chair, FOR THE OWNER's
+  VETO): "With the faith in dispute, nobody here is sure any more whose word settles a burial, an oath or a marriage. Someone is
+  about to exploit that." Red first: C dp-hamlet-58's Crisis tab. Measure: 8 notes on 4 pages to 0.

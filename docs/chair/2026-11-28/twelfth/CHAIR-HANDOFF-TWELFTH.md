@@ -249,3 +249,10 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   reader's simulation (#1 too; one new line of the chair's for the veto list: "{settlement} is still a safe place by any fair
   count, but there has been more theft and trouble of late than people here are used to."). S-E-3 on the join: 9 on 5 pages, the
   stress line alone left. FINAL may run beside its stuck hook. The LEDGER-LEAK seat has the reader's three facts.
+- 00:06 UTC on 2026-11-29: **READER 124's WORD ON THE JOIN: "6 findings; the join stands"** (on 37cb31dfb; filed `received/READER-124-JOIN-WORD-0004.txt`):
+  findings 1 and 2 cured in the join; 3 open until K1b-8's commit; 4, 5 are 124b's (K2-10, K2-11); 6 said in JOIN.md. NOT CHECKED by
+  it: the whole suite (the shards'), `tests/lint` whole on 37cb31dfb (running), K1b-8's commit. SHARD 2/4 IS IN (4 failing of
+  10,855, to be sorted against the list with the other three). LEDGER-LEAK's measure in: the leak has MORE homes, the SQL cleans
+  on read only and stored snapshots go out raw, and house copies keep a HIDDEN description itself: four rulings (the leak's ruling
+  file); its commit was refused by its permission check (one more try with the owner's word). S-E-3-a ruled (a print-only twin for
+  the stress hook; one more sentence for the veto list).

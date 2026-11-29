@@ -1,0 +1,40 @@
+RECEIVED BY THE CHAIR from READER 124, second seat (session_01ACmDYYkyxAhk4sC2A4TgoG), queued 00:04 UTC on 2026-11-29: ITS WORD ON
+THE JOIN (its (A)). Filed as received; the body is the reader's text, whole.
+
+READER 124 JOIN: 6 findings; the join stands; branch lane/reader-124-2026-11-28 at e06e626f2
+
+Nothing is pushed (the refusal of 22:30 UTC stands). On the final tip 37cb31dfb, 1fd9cf0de where said; all executed by me.
+
+FINDINGS
+1. `src/domain/townRename.js :: rewrite`: town "1" beside "Lot 1", "Gate 1" printed "meets <U+E000>Ford<U+E000>" on 1fd9cf0de. CURED
+   at 58f3a1595: my 38 variants meet 34 of 34 fixed expectations (18 before); back exact on all. CONFIRMED.
+2. `tests/lint/sovereigntyLightingContract.walker.test.js :: THE CENSUS IS AN ASSERTION`: blind on 1fd9cf0de to a deleted case of the
+   parked security file. CURED (K1b-7): one case deleted gives "expected 32200 to be 32201". CONFIRMED.
+3. `tests/security/traditionDescriptionSharedPage.test.js :: "TRAD-3 UNIT 4, THE SET ... the drawn rows are byte-identical ..."`
+   (trad-plant2-town-latin-0): red under M4 at the line, GREEN under M4 on 37cb31dfb. OPEN until K1b-8's commit. CONFIRMED.
+4. `src/store/aiSlice.js :: applyCosmeticRename`: C dp-thorp-0, two renames committed together: the record says Harrowmere, the AI
+   copy "Linyuan lies quiet; the Elder Council keeps Linyuan." K2-10. I AGREE it stops no landing: the record is right; on the line
+   no rename reaches the AI copy at all. CONFIRMED.
+5. `src/domain/townRename.js :: renameTownInRecord`: `config.customName` and `_config.customName` keep the old name, 12 of 12; served
+   12 of 12; printed 0. K2-11. CONFIRMED.
+6. K-REG-2's "five introductions": true by home (tradition 18 to 23); by entry 103 leave, 108 come (roads 85 for 85). CONFIRMED.
+
+(A) IN NUMBERS
+- K2-4: deepCloneHotPath 3 of 3. K2-5: the observed-shape door exit 0 on line, join, final tip. K2-7's mutant: 27 passed, 1 failed
+  (MODERATE 4 for 1).
+- K2-6, my fresh dists: `tests/build` 13 failed, 609 passed on base, line, join, final tip: one red list, title for title. First
+  paint, final tip: 1,199,290/382,633/321,364; on the line +2,843/+1,163/+1,068. Generation worker: one file name on all four.
+  JOIN-sizes-final.json equals my build. K2-9 moved one built file, +238.
+- The merge re-made: the same tree. Touched tests, 55 files: 927 of 927 (1fd9cf0de), 932 of 932 (37cb31dfb). `tests/lint` whole on
+  1fd9cf0de: the line's four reds, 3,426 of 3,430 on both.
+- K-REG-2: every figure reproduced by its own library; K1b off gives the line's corpus exactly. Five doors in check mode exit 0.
+- The 77 titles: 69 parked, 8 re-titled; on the final tip the 69 stand again (register 509/32,201/8,964 equals my dump). 49 changed
+  test files: expects 1,813 to 1,929; no file lost one.
+- Security: 96 of 96; M4 4 red; M5 1 red.
+- The rename across the join, 1,800 births: records moved 0 against the line; every rename hash equal on 864b6e493, 1fd9cf0de,
+  37cb31dfb; DM words rewritten 0 of 3,600; back byte for byte 1,800. Veil, 36,592 states: derived set against the owner's 0;
+  hidden-market plant 0 of 90.
+- Cures against keys: the line's nine files 189 of 189; without the line's cures all 16 red-first cases red.
+
+NOT CHECKED: the whole suite; `tests/lint` whole on 37cb31dfb (running); K1b-8's commit (not on the branch at 00:04 UTC); PDF bytes,
+Foundry zip, saves, AI: stubbed.
