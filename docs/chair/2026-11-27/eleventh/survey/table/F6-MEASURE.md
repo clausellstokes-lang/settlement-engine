@@ -50,3 +50,19 @@ v5 and v7 also declare `no nothing laid by`. Only marks change.
 | DS-ECO-1 C1 v2 | "…ends each year with money to spare." | 8 | 5 |
 | C1 v7 | "…nobody there counts the margin closely." | 12 | 9 |
 | DS-ECO-8 MODERATE v4 | "accounts still balance" | 35 | 9 |
+
+## RULED AND BUILT (the twelfth chair's ruling, received 03:41 UTC; built by 03:59 UTC on 2026-11-29)
+- **U2-b, 8f17e456e.**
+  - PROSPEROUS v5, v7 and WEALTHY v1 exclude `nothing laid by`.
+  - Red first: 6 of 6, using the four towns above and a PLANTED Wealthy town (V dp-town-6 with its Economic Survival score set to 25, Weak).
+  - Green after: 64 of 64.
+- **THE PROOF (CONFIRMED: executed).**
+  - Rendered on the 280 Prosperous towns, a money-in-hand line beside `nothing laid by` falls C 49 to 0 and V 19 to 0.
+  - The 68 towns land as measured: v6 29 | 11, v4 19 | 8, v2 1 | 0.
+  - The drawn line equals the measured cure in 280 of 280. Innocents 0. Empties 0.
+  - Births moved: 0 of 1,800, hashed on this tree and on cc39b20c6.
+  - Variant count: 3,191, unchanged.
+- **THE REGISTERS, each by its own door.**
+  - The wiring census moved because its marks moved: `no nothing laid by` in PROSPEROUS 2 to 4, in WEALTHY 1 to 2. In the same commit.
+  - The observed-shape baseline, dd9b388a3: 2,206 findings, unchanged.
+- **READ AND LEFT (the chair's ruling): DS-ECO-1 C1 v2 "money to spare", C1 v7 "nobody counts the margin", and DS-ECO-8 MODERATE v4 "accounts still balance".** These are not in the class. They speak of what comes in and whether it covers what goes out, not of what is laid by. PROSPEROUS v6 says the two together in so many words ("spends freely… keeps no great hoard"). No render was needed.
