@@ -456,3 +456,12 @@ measures; THESE GATES ARE OWED before the voices can join. Each its own commit, 
   `house: smuggling`, which `facts/causeHouses.js` answers by the catalogue NAME, so after the rename the line falls to `.2`.
   NOT THE VOICES' TO CURE: it is K7 of the rename lane (`rename/RULINGS-RENAME-BUILD.md`). The voices' case holds the kind there and
   the exact line elsewhere: taken.** Pushed and unread by the chair until "IMPORT?": 5bb61bdec, 86bbe25c8, bed10c709, 52eb5d64a.
+- **01:14 UTC on 2026-11-29: THE VOICES' V-8 ITEMS BUILT (VOICES-ENGINE, tip 168cff599; read by the chair at "IMPORT?"):** (8) the lines ride their own
+  `voices-lines` chunk (134,796 B: THE OWNER's SIZE SIGNING) and `data-lazy` is back to its base bytes (2,028,350) but for hashes, a
+  build test red first; (5) and (6) the heads say the truth; (3) `giveBack` CALLED 0 TIMES on all 1,800 (a counter at both sites;
+  the floor block entered C 47, V 72): removed, plans byte-identical, case 10 struck; V-6-b (i) green (a copy of every line moves no
+  speaks and no speaker on 12 towns, V-6's five among them).
+  **V-6-b (ii) AMENDED ON THE SEAT's FINDING (CONFIRMED on C dp-city-44): THE TEMPER HEARD ON A TAB IS A THIRD PATH** (the tier-first
+  order still varies tempers within a tier, so a moved card changes which temper a later card on its tab prefers). THE CASE NOW
+  SAYS: an added line moves a card's speaker only (a) to a person earlier in that card's own order who could say nothing before, or
+  (b) by a mouth spent, or (c) by a temper heard, on a card that moved under (a), (b) or (c); nothing outside such a chain.
