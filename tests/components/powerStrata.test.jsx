@@ -30,6 +30,7 @@ import { coupContenders } from '../../src/domain/rulingPowerCoup.js';
 import { factionArchetype } from '../../src/domain/factionArchetypes.js';
 import { factionIdFromName } from '../../src/lib/entities.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 
 afterEach(cleanup);
@@ -244,7 +245,7 @@ describe('V-9 (14): on a VACANT seat the chip gives no coup-risk band (the vacan
     const dens = await import('../../src/domain/density/densityCreateBoundary.js');
     const { isSeatVacant } = await import('../../src/domain/people/seatKeeper.js');
     await dens.loadGenerationLawPayloads();
-    for (const seed of ['dp-town-70', 'dp-town-118', 'dp-town-133', 'dp-town-144']) {
+    const failures = collectSeedFailures(['dp-town-70', 'dp-town-118', 'dp-town-133', 'dp-town-144'], (seed) => {
       const s = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town', population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null,
     settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50,
     priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [],
@@ -253,8 +254,8 @@ describe('V-9 (14): on a VACANT seat the chip gives no coup-risk band (the vacan
       expect(isSeatVacant(s), `${seed}: the seat is vacant`).toBe(true);
       render(<PowerStrata settlement={s} powerStructure={s.powerStructure} expandedFaction={null} setExpandedFaction={() => {}}
         focusIndex={-1} focusedRowRef={{ current: null }} showCoupChip />);
-      expect(screen.queryByLabelText(/^Coup risk:/), seed).toBeNull();
-      cleanup();
-    }
+      try { expect(screen.queryByLabelText(/^Coup risk:/), seed).toBeNull(); } finally { cleanup(); }
+    });
+    expectNoSeedFailures(failures, 'every vacant town: no coup-risk chip');
   }, 300_000);
 });
