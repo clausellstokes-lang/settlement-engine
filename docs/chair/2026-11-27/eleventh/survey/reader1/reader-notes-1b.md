@@ -1248,3 +1248,36 @@ Scratch: `scripts/an-orgtell.mjs` (function level, all 1,800), `tools/hYcore.jsx
 - (A note on my own tool: the function-level sentences carry the word "town" where a page prints the tier's own word; the
   explainer first listed 81 | 64 such lines as unexplained until it matched them by tier word. Every one was in a town already on
   the moved list.)
+
+## THE JOIN ON RENDERED PAGES, AGAINST BOTH SIDES (the scratch join 436129b01 + 3e182ebc9; the same 82 | 87 births; every surface; `scripts/an-join3.mjs <P> out/s-JE-<P> out/s-TB2-<P> out/r-FE-<P>`)
+- For every town and every view (6,313 | 6,757 views): A LINE OF THE JOIN's PAGE THAT NEITHER SIDE PRINTS: 0 | 0. A LINE BOTH SIDES
+  PRINT THAT THE JOIN LACKS: 0 | 0. Records differing among the three: 0 | 0. (Of the join's lines, 154 | 154 are on TABLE's side
+  alone and 107 | 81 on FINAL's alone: each side's own work.) THE JOIN PRINTS EACH SIDE's LINES AND NOTHING OF ITS OWN.
+- A FAULT OF MY OWN TOOL, FOUND AND CURED BEFORE THE NUMBER WAS USED: my first bundles of TABLE's two trees were built two minutes
+  before I changed the build's mocks; their pages lack two things every later bundle prints (the Power tab's "Patron deity"
+  prompt; "Elder," in an NPC's line). TABLE's base against TABLE's tip was like against like and stands; the join against
+  TABLE's tip was not, and first read 6,293 | 7,568 "FINAL-only" lines. TABLE's tip was rendered again with a fresh bundle
+  (`out/s-TB2-*`); the two zeroes above were zero both times.
+
+## THE MUTANTS, THE WHOLE TALLY (one edit a cure; the tests each cure's own files, then every file that names the leaf or the surface; every new red read for its message: an assertion counts, a timeout does not)
+- TABLE's S-D and S-E-6 (436129b01): 10 of 10 HELD, each by a town's page or the generator's printed line.
+- FINAL's S-D (c76b07c6d; Y1-d at 3e182ebc9): F1, F2, Y2's C3, Y2's Safe#4, Y1, Y1-b, the Defense tab's audience, Y1-c's two, Y1-d
+  (the reader ignores the wave: 4 of 13 cases red, among them the five wave towns and the shown-against-hidden arm): HELD BY A PAGE.
+  F3 and Y2's Very Safe#5: held by a pin of the mark alone (no page prints them). **NOT HELD: the leaf's own default (0 of 136).**
+- FINAL's S-E (c76b07c6d): S-E-1's two defaults, its three gates (Tonight, Plot Hooks, Session Mode) and Session Mode's audience;
+  S-E-2's two; S-E-4's two (C dp-hamlet-26 "expected 3 to be 2"); S-E-5's two (the Barracks; two houses of one name): 12 HELD.
+- **NOT HELD, FIVE OF S-E-1's CALLERS, each run on every test file that names `printRecordOf` or its surface, with a test timeout
+  of 300 s (the S-A census cases time out at 20 s on a loaded machine, which would have hidden a red):**
+  | the caller drops `{ audience: 'owner' }` | files | cases | reds before | NEW REDS |
+  |---|---|---|---|---|
+  | `utils/generateSettlementPDF.js` (the PDF) | 20 | 273 | 4 (`writerReach`, the register named for the join) | **0** |
+  | `components/SettlementDetail.jsx` (Foundry) | 15 | 94 | 0 | **0** |
+  | `components/settlements/CampaignFolder.jsx` (the campaign book and the world book) | 20 | 168 | 0 | **0** |
+  | `dossier/DossierSearchResults.jsx` and `DossierSearchBar.jsx` (the owner's search) | 14 | 528 | 0 | **0** |
+  | `components/OutputContainer.jsx` (hands `TableView` no audience) | 21 | 167 | 0 | **0** |
+  WHAT THE MUTANT DOES, RENDERED (the PDF's, V dp-metropolis-4, 3,950 lines): the unmutated PDF and the owner's tab print "Levies
+  charged on all trade in and out by road or harbour, collected by officials of crown or town."; with the audience dropped the PDF
+  prints "...in and out by road, collected..." (the stored line the final record refuses): one line, and no test reds. `printRecordOf`
+  with no audience hands back the record AS STORED (it "fails closed" for the veil and OPEN for the gate), and
+  `finalLinesPrintGate.walker` does not red a caller that states none. THE 19:55 RULING's S-E-1 SAYS "the walker reds a caller that
+  states none": for `printRecordOf`'s callers it does not: TOO NARROW AS BUILT.
