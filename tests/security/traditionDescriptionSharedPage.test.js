@@ -742,7 +742,27 @@ describe('TRAD-3 UNIT 4, THE SET (the chair\'s cure B): the rows drawn for the s
     }
   }, 120000);
 
+  // RE-KEYED BY IDENTITY (point 124, RULING K1b-8): this case reads a 0.10.0 town, whose founding draw keys on its id (K1b).
+  // Under the id key trad-plant2-town-latin-0 draws no market rite, so a draw over the full record (READER 124's mutant M4)
+  // left the case green: it could not fail. It takes trad-plant2-town-latin-1 (as RULING 122-T-2's block below, K1b-6), with
+  // the same plant; its two expects are word for word. The case above keeps -0: it pins the OLD draw's motifs on that town.
+  const t1 = (() => {
+    const b = born('town', 'latin', 'trad-plant2-town-latin-1');
+    return { ...b, institutions: [...b.institutions.filter((i) => !isMarketInstitution(i)), { name: 'The Lantern Exchange', category: 'Economy', tags: ['market'] }] };
+  })();
+  const stripped1 = { ...t1, institutions: t1.institutions.map((i) => (i.name === 'The Lantern Exchange' ? { name: i.name, category: i.category } : i)) };
+  const veiled1 = applyVeil(t1, new Set([`field:institution:${CARD_KINDS.institution.idOf({ name: 'The Lantern Exchange' })}:function`]));
+
   it('the drawn rows are byte-identical with the house\'s tags present, hidden by applyVeil, and removed by hand', () => {
+    const [t, stripped, veiled] = [t1, stripped1, veiled1];
+    // the premise (RULING K1b-8): the plant reaches the draw. The full record holds the market (the house's own tags) and the
+    // floor does not (its function eye stripped); and a market the floor DOES hold, a non-hideable catalogue market in the
+    // plant's place, draws a rite that stands on the market (the market element, or the fair act)
+    expect(t.generatorVersion).toBe('0.10.0');
+    expect(factsOf(t).market).toBe(true);
+    expect(factsOf(traditionFloorOf(t)).market).toBe(false);
+    const market = { ...t, institutions: [...t.institutions.filter((i) => i.name !== 'The Lantern Exchange'), { name: 'Weekly market', category: 'Economy' }] };
+    expect((sharedTraditionRowsOf(market) || []).filter((r) => r.element === 'market' || /\bFair\b/.test(`${r.name} ${r.chip}`)).length).toBeGreaterThan(0);
     const rows = JSON.stringify(sharedTraditionRowsOf(t));
     expect(JSON.stringify(sharedTraditionRowsOf(veiled)), 'applyVeil').toBe(rows);
     expect(JSON.stringify(sharedTraditionRowsOf(stripped)), 'by hand').toBe(rows);
