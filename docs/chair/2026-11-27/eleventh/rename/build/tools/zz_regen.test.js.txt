@@ -1,0 +1,45 @@
+// REGEN's LIMIT (RENAME-BUILD 3; scratch, excluded from git; the chair's ruling (4) of 20:17 UTC on 2026-11-29): the NPC regen
+// and the history regen, each with ONE seed, on the born town and on the town with every power renamed through the store.
+// Per field, the lines that differ beyond the names (each power's old and new name to one token).
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+import { createSettlementSlice } from '../../src/store/settlementSlice.js';
+import { generateSettlementPipeline, regenNPCsPipeline, regenHistoryPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { nameOf } from '../../src/domain/rulingPower.js';
+import { powerSentenceName, powerNameWithArticle } from '../../src/data/people/powerSentenceName.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const ADJ = ['Ashen', 'Cobalt', 'Umber', 'Vellum', 'Saffron', 'Pewter', 'Russet', 'Sable', 'Ochre', 'Indigo', 'Hazel', 'Tawny', 'Slate', 'Amber', 'Briar', 'Cinder', 'Dusk', 'Fallow', 'Gilt', 'Heron'];
+const stub = () => ({ auth: { user: null, tier: 'free', loading: false }, config: { settType: 'town' }, institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {}, customContent: {}, importedNeighbour: null, campaigns: [], campaignsLoaded: true, isTierAllowed: () => true, canSave: () => true, maxSaves: () => 50, setPurchaseModalOpen: () => {} });
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const forms = (n) => { try { return [n, powerSentenceName(n), powerNameWithArticle(n, true), powerNameWithArticle(n, false)].filter((x) => typeof x === 'string' && x.replace(/^the\s+/i, '').length > 2); } catch { return [n]; } };
+const canonOf = (pairs) => { const P = []; pairs.forEach(([o, n], i) => { for (const x of [...forms(o), ...forms(n)]) P.push([x, `§P${i}§`]); }); P.sort((a, b) => b[0].length - a[0].length);
+  return (t) => { let s = String(t); for (const [x, tok] of P) s = s.replace(new RegExp(`(?:the\\s+)?${esc(x.replace(/^the\s+/i, ''))}`, 'gi'), tok); return s; }; };
+const npcLines = (s, canon) => (s.npcs || []).map((n) => ({ key: canon(n.id || n.name), role: canon(n.role ?? ''), title: canon(n.title ?? ''), powers: canon(JSON.stringify((n.memberships || []).map((m) => [m.power, m.rank]))), goal: canon(JSON.stringify(n.goal ?? n.goals ?? '')), secret: canon(JSON.stringify(n.secret ?? n.secrets ?? '')), faction: canon(n.faction ?? n.factionAffiliation ?? '') }));
+it('regen', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8')); const step = Number(process.env.STEP || 3);
+  for (let i = Number(process.env.FROM || 0); i < plan.length; i += step) { const row = plan[i]; const o = { seed: row.seed, size: row.size };
+    try {
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const store = create(immer((...a) => ({ ...stub(), ...createSettlementSlice(...a) })));
+      store.setState((s) => { s.settlement = clone(born); s.savedSettlements = []; s.activeSaveId = null; s.phase = 'draft'; s.eventLog = []; s.systemState = {}; });
+      const k = (born.powerStructure?.factions || []).length; const pairs = [];
+      for (let j = 0; j < k; j += 1) { const to = `The ${ADJ[j % 20]} ${['Compact', 'Accord', 'Concord'][Math.floor(j / 20) % 3]}`; pairs.push([nameOf(born.powerStructure.factions[j]), to]); await store.getState().renameFaction(j, to); }
+      const ren = clone(store.getState().settlement); const canon = canonOf(pairs);
+      const cfgB = born.config || born._config || birthConfig(row.config); const cfgR = ren.config || ren._config || birthConfig(row.config);
+      const seed = `regen-${row.seed}`;
+      const un = (r) => (r && r.settlement && !r.npcs ? r.settlement : r); const nb = un(regenNPCsPipeline(clone(born), cfgB, { seed })); const nr = un(regenNPCsPipeline(clone(ren), cfgR, { seed }));
+      const A = npcLines(nb, canon); const B = npcLines(nr, canon); const byKey = new Map(B.map((x) => [x.key, x]));
+      o.npc = { people: A.length, missing: 0, fields: {} }; o.ex = [];
+      for (const a of A) { const b = byKey.get(a.key); if (!b) { o.npc.missing++; continue; } for (const f of Object.keys(a)) if (f !== 'key' && a[f] !== b[f]) { o.npc.fields[f] = (o.npc.fields[f] || 0) + 1; if (o.ex.length < 6) o.ex.push(`${f}: ${a[f].slice(0, 120)} => ${b[f].slice(0, 120)}`); } }
+      o.npc.extra = B.length - (A.length - o.npc.missing);
+      const hb = un(regenHistoryPipeline(clone(born), cfgB, { seed })); const hr = un(regenHistoryPipeline(clone(ren), cfgR, { seed }));
+      const ev = (s) => (s.history?.historicalEvents || s.history?.events || []).map((e) => canon(JSON.stringify(e)));
+      const eb = ev(hb); const er = ev(hr); o.history = { events: eb.length, moved: eb.filter((x, j) => x !== er[j]).length + Math.abs(eb.length - er.length) };
+      if (o.history.moved && o.ex.length < 8) { const j = eb.findIndex((x, jj) => x !== er[jj]); o.ex.push(`history: ${String(eb[j]).slice(0, 160)} => ${String(er[j]).slice(0, 160)}`); }
+    } catch (e) { o.error = String(e?.message || e).slice(0, 300); }
+    appendFileSync(process.env.OUT, JSON.stringify(o) + '\n'); }
+}, 7_200_000);

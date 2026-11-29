@@ -1,5 +1,12 @@
 # RENAME-BUILD STATE (point 124b: K3, K4 and the twelfth chair's units), current at the commit that holds it
 
+**RENAME-BUILD 3 (from 677d49091; seated 19:52 UTC on 2026-11-29): 124b REOPENED, R2 (the sweep) and R4 (the proof). Read `HANDOVER-124b-2.md`, then this section, then `R2-SWEEP.md`.**
+- The rulings: the chair's `rename/RULINGS-RENAME-BUILD.md` ("124b REOPENED", "KEYS RULED") and its messages of 20:12, 20:17, 20:35, 20:40, 20:41 and 22:39 (the chair's hours), summarised in `R2-SWEEP.md` (5).
+- BUILT, each red then cure (the table: `R2-SWEEP.md` (1)): families; kind.form (row, family, pairs, crown, household, order, war, faith; ONE writer `seat/formVerdicts.js`, patterns in `seat/formPatterns.js`) read by holderOf, keepsForm (R5), isCrownedForm, the caretaker, causalState (R8), militaryStrength, the religion modules; kind.sovereign; kind.claimant (R6); the regen's dual hat and `lordly`; the transfer's {form} slot by one formatter (`seatTable.js :: formSlotOf`, red 591cdf3cb, cure in the working tree when this was written). The walker widened (eb52acf63). The guard's reach (i3) (053a5fe05). The per-form proof `tests/domain/formVerdicts.test.js` (b192b979e).
+- R4 FINAL: running at ec7609175 (`scratchpad/r4f/`: `jobs.txt`, `job.sh <plan> <from> <to>` one fresh process per 10 towns, three workers; `r4f-harness.jsx` with the coup arm every 6th birth; `analyze-r4.mjs`). The coup arm needs the transfer-wording cure: re-run the coup arm on the tip after it.
+- OWED: the transfer cure's commit (its 97 dependents were running); REGEN's LIMIT counts (`tests/domain/zz_regen.test.js`, scratch); the reach of kind (`zz_reach.test.js`, scratch); births byte-equal against 912d98302; the key proof on all births (form, sovereign, claimant); the lighting census by its door; the gates; TIP-124b.md (the reader's three items, the ruled exceptions, the limits) and "TIP? 124b".
+- CORRECTION ON THE RECORD: the hours in my chair messages "20:31", "20:33", "20:45", "20:55", "22:4x" and in 770c55c14's and ee17a11fd's messages were not taken from date -u (they ran ahead of the clock).
+
 **HANDED OVER (05:18 UTC, 2026-11-29) to "RENAME-BUILD 2": read `HANDOVER-124b.md` first.**
 
 **RENAME-BUILD 2 (from e8a81a49b; this line taken at 09:33 UTC, 2026-11-29): "TIP? 124b" SENT; the record is `TIP-124b.md`.**

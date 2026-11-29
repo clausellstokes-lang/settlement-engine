@@ -1,0 +1,62 @@
+// THE KEY PROOF (RENAME-BUILD 3; scratch, excluded from git): every birth, every power renamed through the store. (a) each stored
+// key equals the name readers on the born town; (b) each routed reader answers the renamed town as the born one.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+import { createSettlementSlice } from '../../src/store/settlementSlice.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { governingFactionOf, nameOf } from '../../src/domain/rulingPower.js';
+import { formVerdicts } from '../../src/domain/seat/formVerdicts.js';
+import { holderOf, isCrownedForm } from '../../src/domain/seat/holderOfSeat.js';
+import { SOVEREIGN_WORDS, sovereignOf } from '../../src/domain/facts/sovereign.js';
+import { CLAIMANT_NAMED } from '../../src/domain/facts/powerKind.js';
+import { deriveSystemVariable } from '../../src/domain/causalState.js';
+import { deriveMilitaryCapacity } from '../../src/domain/worldPulse/militaryStrength.js';
+import { divineMandateStatus } from '../../src/domain/worldPulse/religionState.js';
+import { governmentFaithOf, governmentLawAffinity } from '../../src/domain/worldPulse/religionLegitimacy.js';
+import { rulingChainOf } from '../../src/domain/dossier/powerStrata.js';
+import { keeperFormOf } from '../../src/domain/people/seatKeeper.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const served = (s) => projectShareVeil(toPublicSafe(s, { full: false, memberOverrides: null }), null);
+const ADJ = ['Ashen', 'Cobalt', 'Umber', 'Vellum', 'Saffron', 'Pewter', 'Russet', 'Sable', 'Ochre', 'Indigo', 'Hazel', 'Tawny', 'Slate', 'Amber', 'Briar', 'Cinder', 'Dusk', 'Fallow', 'Gilt', 'Heron'];
+const stub = () => ({ auth: { user: null, tier: 'free', loading: false }, config: { settType: 'town' }, institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {}, customContent: {}, importedNeighbour: null, campaigns: [], campaignsLoaded: true, isTierAllowed: () => true, canSave: () => true, maxSaves: () => 50, setPurchaseModalOpen: () => {} });
+const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
+const ticked = (s) => ({ ...s, config: { ...s.config, faithProfile: { patronSecurity: 0.9, contested: false } } });
+const readers = (s) => { const g = governingFactionOf(s); const h = holderOf(s, { audience: 'owner' }); const r = holderOf(s, { audience: 'reader' });
+  const idx = (n) => (n == null ? null : (s.powerStructure?.factions || []).findIndex((f) => nameOf(f) === n));
+  let claim = null; try { claim = rulingChainOf(s)?.absence?.claimants?.length ?? 0; } catch { claim = 'ERR'; }
+  return { holder: [h.rule, h.kind, idx(h.holderName), h.personRule], reader: [r.rule, r.kind, idx(r.holderName)], order: deriveSystemVariable('law_order', s)?.score,
+    will: deriveMilitaryCapacity(s)?.facets?.will, mandate: JSON.stringify(divineMandateStatus(ticked(s))), law: governmentLawAffinity(governmentFaithOf(s, s.powerStructure?.government ?? s.powerStructure?.governingName)),
+    sovereign: sovereignOf(s) ?? null, claimants: claim, keeper: keeperFormOf(s) }; };
+it('keyproof', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  for (const row of plan) { const o = { seed: row.seed, size: row.size, keyDiff: [], readerDiff: [], servedDiff: [] };
+    try {
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const store = create(immer((...a) => ({ ...stub(), ...createSettlementSlice(...a) })));
+      store.setState((s) => { s.settlement = clone(born); s.savedSettlements = []; s.activeSaveId = null; s.phase = 'draft'; s.eventLog = []; s.systemState = {}; });
+      const bf = born.powerStructure?.factions || [];
+      for (let i = 0; i < bf.length; i += 1) await store.getState().renameFaction(i, `The ${ADJ[i % 20]} ${['Compact', 'Accord', 'Concord'][Math.floor(i / 20) % 3]}`);
+      const ren = store.getState().settlement; const rf = ren.powerStructure?.factions || [];
+      const g = governingFactionOf(born); o.powers = bf.length;
+      bf.forEach((f, i) => { const k = rf[i]?.kind; const n = nameOf(f);
+        if (!k) { o.keyDiff.push(`${i}: no kind`); return; }
+        if (k.sovereign !== SOVEREIGN_WORDS.test(n)) o.keyDiff.push(`${i} sovereign`);
+        if (k.claimant !== CLAIMANT_NAMED.test(n)) o.keyDiff.push(`${i} claimant`);
+        if (f === g) { const want = formVerdicts(n, born.powerStructure?.government || n);
+          if (JSON.stringify(k.form) !== JSON.stringify(want)) o.keyDiff.push(`${i} form`);
+          for (const t of TIERS) if (isCrownedForm('x', t, k.form) !== isCrownedForm(n, t)) o.keyDiff.push(`${i} crown@${t}`); }
+        else if ('form' in k) o.keyDiff.push(`${i} form on a non-governing power`); });
+      const a = readers(born); const b = readers(ren);
+      for (const key of Object.keys(a)) if (JSON.stringify(a[key]) !== JSON.stringify(b[key])) o.readerDiff.push([key, a[key], b[key]]);
+      const sa = readers(served(born)); const sb = readers(served(ren));
+      for (const key of Object.keys(sa)) if (JSON.stringify(sa[key]) !== JSON.stringify(sb[key])) o.servedDiff.push([key, sa[key], sb[key]]);
+      o.fires = { crown: TIERS.some((t) => g && isCrownedForm(nameOf(g), t)), order: a.order !== 50, sovereign: a.sovereign, claimants: a.claimants > 0 };
+    } catch (e) { o.error = String(e?.message || e).slice(0, 300); }
+    appendFileSync(process.env.OUT, JSON.stringify(o) + '\n'); }
+}, 7_200_000);

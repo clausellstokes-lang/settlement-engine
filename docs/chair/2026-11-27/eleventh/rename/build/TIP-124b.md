@@ -1,3 +1,69 @@
+# TIP? 124b, REOPENED: the record behind the chair's message (RENAME-BUILD 3; the lane from 912d98302)
+
+Every figure is a run's (CONFIRMED) unless marked PLAUSIBLE. Hours are date -u's, or the chair's own where they are the chair's.
+The sweep's table (each reader, its disposition, its red and cure commits): `R2-SWEEP.md`. STATE: `STATE.md`.
+
+## What the reopened lane cures (delta from 912d98302)
+R1 (RENAME-BUILD 2): governanceAccount's occupier line, guild.js's presence, the quick guide's clauses: kind.occupier (travels;
+dmOccupier withdrawn), kind.commerceGuild, kind.estate. R2-R8 (RENAME-BUILD 3), each red then cure: the families line (the new name
+read nowhere); kind.form = { row, family, pairs, crown, household, order, war, faith } on the governing power, VERDICTS by ONE writer
+(seat/formVerdicts.js, the patterns moved into seat/formPatterns.js), read by holderOf (office kind, R5/R4, R7), the coup's kept form
+(R5), the crown, the caretaker, law and order (R8), war will and the religion modules; kind.sovereign and kind.claimant (R6), per
+power, travelling; the NPC regen's dual hat and `lordly`; the transfer's {form} slot by one formatter (seatTable.js :: formSlotOf) and
+the DM's rename re-writing it in the transfer's own wordings (R1 keeps a coup's taker). The walker sees six forms more and reds on all
+six of READER 124b's list at 912d98302; the kind guard decides by every key the writer can emit (i3).
+
+## The proofs
+- THE KEY PROOF, all 1,800 births, every power renamed through the store (`results/R2-keyproof-C-V.jsonl.gz`): each stored key equals
+  the name readers on the born town (form against formVerdicts and isCrownedForm at every size; sovereign; claimant), and every routed
+  reader (holderOf owner and reader, law_order, war will, the divine mandate, the law affinity, sovereign, the claimants, the keeper)
+  answers the renamed town as the born one: **0 differences**, owner's and served. They fire: crown 30 towns, sovereign 1,247,
+  claimants 1.
+- THE PER-FORM PROOF (`tests/domain/formVerdicts.test.js`): every reader by name and by the stored verdicts agree on each of the 61 forms
+  of GOVERNMENT_FAMILY (its comment counts 58). Splits within a family: LAWFUL splits faith (Ecclesiastical / Church Council) and
+  military (Military Council / Militia Command); MARTIAL splits appointed|occupation; PACIFIST splits merchant.
+- BIRTHS BYTE-EQUAL: 1,800 of 1,800, 912d98302 vs 4a7766e92 (`results/R4-births-912-vs-4a7766e92.txt`).
+- R4: PENDING (below).
+- THE COUP ARM (the chair's condition of 20:41): PENDING totals.
+- THE GUARD's REACH: the reader's P2 planted into kindFromName: (i3) reds on "occupiedBy", (i) stays green
+  (`results/R2-guard-reach-plant.txt`). THE RULE: plain keys travel, `dm`-prefixed keys are owner-only, the guard decides by the prefix
+  over every key the writer can emit.
+- THE REACH OF `kind`: PENDING.
+
+## READER 124b's three items (its (g))
+1. The seat's one writer: the reader's (d) (after the world pulse's coup on all 1,800 renamed towns no row holds ruler, body or office).
+2. a33feb996's two removed negatives are harmless (the reader, by reading): (i2)'s exact sorted list subsumes `not.toContain('face')`;
+   (i)'s `"archetype":"criminal"` was vacuous on its births, and case (k) plants one and anchors the absence.
+3. writer-reach's cause, CONFIRMED by the reader's plant: at the tip the leaf is the noble pool's only reader, so the widening is the
+   move of the noble names into the leaf.
+And the stored kind survives every owner road on 900 of 900 C and 900 of 900 V (the reader's (e2): the local save and reload, the
+cloud's admit, the JSON export and import, normalizeSettlement; the gallery import keeps the served kind).
+
+## The ruled exceptions and the limits
+- "the name itself": the name's number and article (the verbs after it); the Tonight want's 18-word voiceable cap (the chair, 20:17).
+- K8's picks, LIMITS until W-10's ids (the chair, 20:17): A30 the honorific (Eldest / Elder, Governor / Military Governor, Elder / Head of
+  the Household, Master of the Guild / Guildmaster), A15 the conflict hook; each confirmed to change with the name CHOSEN
+  (`tools/pick-probe.jsx`).
+- The shared page's leaderless line under a renamed stress power (ruled 05:37). A5: the door id stays on the name (the PDF crisis
+  page's `doorId`).
+- A ruled exception to (1) of 20:17: the coup's re-formed seat keeps A3's drop and gets no kind.form (the chair, 20:41).
+- Transfer takers are matched by wording until W-10's ids (the chair, 22:39).
+- REGEN's LIMIT (the chair, 20:17 (4)): `results/R2-regen-limit.txt`: every 3rd birth, one seed on born and renamed: role C 92 | V 152
+  lines (officeTitleFor: OFFICE_TITLES[government]), title 3 | 12 (mintTitles: SEAT_MINT_TITLES / OTHER_MINT_ROWS), memberships 1,859 |
+  1,696 (the regen's filing by name substrings), goals 5,920 | 5,461 (dealGoals' draws), secrets 18 | 25, history 3 | 7 towns, people
+  whose id moved 103 | 77.
+- Pre-existing, not this class (READER 124b's list): a DM's name beginning "The" prints a doubled article in World/Faith and the
+  print prose; a name holding a digit silences the Power tab's desk blocks (R4 uses word names).
+- 05:58's office/ruler premise: the chair's ruling of 20:40 (the key travels; value pruning is the share veil's).
+
+## The gates, the registers, the sizes: PENDING
+
+## Corrections on the record
+The hours in RENAME-BUILD 3's chair messages "20:31", "20:33", "20:45", "20:55", "22:4x" and in 770c55c14's and ee17a11fd's messages were
+not taken from date -u (they ran ahead of the clock).
+
+---
+
 # TIP? 124b: the record behind the chair's message (RENAME-BUILD 2, filed at 09:33 UTC on 2026-11-29, the lane at da39403dc)
 
 Every figure is a run's (CONFIRMED) unless marked PLAUSIBLE. The proofs: `K3-2-7-PROOF.md`; the K3 page proof re-run: `results/K3-proof-at-tip.txt`.
