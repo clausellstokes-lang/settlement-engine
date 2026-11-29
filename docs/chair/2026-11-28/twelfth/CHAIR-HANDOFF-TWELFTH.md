@@ -552,3 +552,8 @@ being executed; TOLD TO THE OWNER as not yet fully measured. On the prerelease l
   REFUSED by its own check again; the refusal stands. 6c IS YES (the chair, under his deferral; vetoable). THE OWNER IS TOLD HOW TO
   DO IT BY HIS OWN HAND: that session's mode from Auto to "Accept edits", then name the act, then approve each git command.**
   Until then the cure is patch files in the builder's container and in the reader's transcript.
+- 04:52 UTC on 2026-11-29: **THE SEED's ORACLE MEASURED WHOLE; RULED AND TOLD TO THE OWNER** (`twelfth/seed-oracle/SEED-ORACLE.md`): the entropy raise
+  now (yes); in the release a random town id for new towns and stretched keys for every seed-made served value (yes); a typed seed
+  cannot be made secret (a sentence for his veto); towns already public: no cure short of telling their owners (his); "patch 7"
+  measured by the leak's builder, not built. SURVEY: TABLE's `factLayers` cured by the pool table (layer 6); three reds by their
+  doors. VOICES: V-9 (4) measured (26 gap cards voiced; net +21 quotes); V-9 (11): four surviving mutants get tests.
