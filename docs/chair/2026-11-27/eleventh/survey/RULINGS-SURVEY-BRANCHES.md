@@ -627,3 +627,23 @@ other seat edits" (BG1 is not running). (4) `proseDrawnAnchors`: the two literal
 PROSPEROUS, WEALTHY; a shrink-only register): NOT RULED BLIND: TABLE measures (the rule's own words; where and when each pool's line
 is drawn; whether the pool's declared layer is out of date or the rule truly broken; what U2-b added; whether FINAL's DS-DEF-3
 declarations red there too) and proposes.
+
+### FINAL's "TIP? 6c277c089"; THE JOIN STARTED (06:07 UTC on 2026-11-29)
+**FINAL's TIP (its report; `TIP-PROOF.md`, `S-E-CENSUS.md`, `survey/final/PAUSE-STATE.md`):** records moved against its base
+C 0 / V 0 of 900 each. Y1-e (edited fields rewritten on a reader page 17 + 2 to 0; no audience stated FAILS CLOSED; the reader's
+compose arm removed); S-E-1-b (every `printRecordOf(` call and Table View mount states its audience; each caller's audience pinned
+BY VALUE; the reader's five caller mutants, the swap mutants and the leaf default all red); S-E-3-a's reader held by ARM 4 (three
+mutants); Y2-b with Y2-c (1) (13 V towns, 0 empty); Y2-d (six calm lines exclude the wave; C8; 39 towns, 0 empty; its pick id by
+its door); RULE 1 (0 of 1,403 asks; the bank 251 to 247); findings 3 (28 | 25 to 0), 7 (`S-D-CENSUS.md` corrected), 8. `tests/lint`
+234 walkers alone: 8 red, the line's or the join's. NAMED: the observed-shape gate red on its tip on a drift named at 19:56 (the
+join with the line must clear it); `safetyReaderBytes` and `writerReach` the base's; the variant count 3,184, the join's 3,192
+(PLAUSIBLE: C8 lives in `recentChanges.js`, not in the dossier's prose).
+**THE CHAIR's READ of its source diff since the reader's last read (034b34f99..6c277c089: 5 files, +26 -27):** `ownWords.js`
+(`isOwnWords`: no audience stated returns true: fails closed; `owner` reads the ledger; `reader` the stamp); the PDF's guard
+assessment states `owner`; `recentChanges.js` (C1, C2, C4 to C7 exclude `crime wave`; C8 needs it); the reader's compose arm gone;
+`institutionDescShown.js`'s dead name gone. AS RULED.
+**THE JOIN: TABLE** (`lane/survey-join-2026-11-29`, cut from its tip): FINAL's 6c277c089, THEN THE LINE 45e4e1f93, then its twelve
+steps (pins by their doors; the two silent 719s to 720; every generated file; every count-pinned walker alone; the censuses once;
+S-E-3-b, -c); proofs: records 0 of 1,800 against the line; the observed-shape gate exit 0; `tests/lint` only the line's rows;
+`tests/build`; the sizes; "JOIN TIP?". **THE READER's LAST READ** in two parts: FINAL's unjudged commits and TABLE's U2-b now; the
+join when its hash exists; then one verdict.

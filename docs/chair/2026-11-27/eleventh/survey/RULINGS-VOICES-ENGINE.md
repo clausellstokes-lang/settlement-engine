@@ -597,3 +597,22 @@ widened (9 | 12 liar lines): one test each. The no-one-body count is 8 quoted (3
 **V-9 (4) measured (the builder, fb28eb1f8):** the inn's no-speaker cards 13 | 13 to 0; quotes 4,790 to 4,801 and 4,581 to 4,591;
 20 | 21 already-printed inn quotes now draw `.9`; 4 | 0 moved to another old line on a card whose speaker moved; 2 | 2 lost;
 speakers moved 19 | 15 (13 | 13 the gap cards). **V-9 (3) confirmed by the reader on its own 150:** no-line 29 to 0.
+
+### V-9 (10) BUILT AND FOUND INCOMPLETE BY ITS OWN BUILDER; (11) BUILT; (13) RULED (06:07 UTC on 2026-11-29)
+**(10) at 9a8e6e450:** `seatNames` the SET of the seat's rows; both cards take the seat's state, pools and `governments`; 'depends'
+signed by the seat 4 | 4 to 0 | 0; the whole move C 132 towns / 201 quotes / 193 speakers, V 122 / 185 / 178, all on split-seat
+towns. THE BUILDER THEN FOUND IT INCOMPLETE: on a seat card 'not-member' still asks "of THIS row's power": seat-card quotes on split
+towns signed by one of the seat: C 200 'not-member' + 2 'member', V 156 + 1 (V dp-hamlet-98: "The best jobs go to those close to
+the ones in charge." signed by one of the Household Council). RULED: build it: 'member' = of either row, 'not-member' = of
+neither, the tiers [not of the seat, of the seat]; a sweep of every speaker token for the same slip.
+**(11) at 48955255a:** the four surviving mutants each red on its own case.
+**(12) judged by the reader at 3fad8a1c6: HOLDS** (outside the chain 0 | 0 on 37,496 plants). Its test (i) of V-6-b is no longer
+true (a copy IS a free line): re-stated, run on all 1,800; the (b) guard reached by a test or proved unreachable.
+**(13), the builder's measure (bands by `coupRiskLabel(coupContenders(s))`: Stable 268 | 289, Holding 430 | 454, Contested 136 |
+129, Critical 66 | 28; on Holding 733 | 626 seat cards are `seat-contested`, 361 | 294 quoted; of `seat-secure`'s 56 versions 2 are
+false on Holding; of `seat-contested`'s 32 only 6 are true while nobody has moved):** RULED (13)-a: the seat card gains `band`,
+the page's own read; HOLDING DRAWS `seat-secure`; a power word 'no rival for the seat' holds only on Stable; `.1` W and `.3` W
+declare it; after (10)'s completion. (13)-b, measure first: the doubt test matches /contested/ IN THE LEGITIMACY LABEL's TEXT (154 |
+149 Contested-band cards are `seat-doubted` by it): a state is read from the value a label is made from. (13)-c, measure first:
+THE POWER TAB's OWN CHIP (`PowerStrata.jsx` `rulerRisk`) SAYS "Contested" FOR ANY CONTENDER beside prose that says nobody has
+moved: one page, two words: the chip reads the same band.

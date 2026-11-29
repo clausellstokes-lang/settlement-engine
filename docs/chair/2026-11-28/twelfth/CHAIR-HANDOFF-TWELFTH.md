@@ -616,3 +616,11 @@ guessable seed, old towns' maps (the owner's and the reader's differ today; maki
   MEASURED before it is deferred; the veil's addresses stay on names; **AN OLD TOWN's DM KEEPS HIS MAP (the mismatch a named
   limit; new towns seeded from one stored value on both pages): TOLD TO THE OWNER AS HIS TO OVERRULE.** Pushed and confirmed:
   READER VOICES 2 dd69ac6ac (tools, 48 mutants, data); 124c 67e1ea8fd (K10's cure 544c94545; STATE for a fresh seat).
+- 06:07 UTC on 2026-11-29: **THE SURVEY: FINAL's "TIP? 6c277c089" IN; THE CHAIR READ ITS SOURCE DIFF (as ruled); THE JOIN IS STARTED BY TABLE
+  (`lane/survey-join-2026-11-29`: TABLE + FINAL + THE LINE 45e4e1f93); the reader's last read in two parts.** VOICES: (10) built,
+  found incomplete by its own builder ('not-member' on a split seat: 200 | 156 quotes) and being completed; (11) built; (13)
+  ruled (Holding draws `seat-secure`; the chip and the legitimacy label's regex measured first). LEAK: revision 4 built; three
+  calls ruled (the tie line's dangling separator: one view file allowed; a name a SHOWN power bears is not a hidden name; LL-8 the
+  three composed fields); the reader: the census's door is the LAST code step; DEPLOY.md and the rehearsal's purpose brought to
+  what 204 does now. 124b: K3-2 (7) built (db469ade4: `dmFace`, `dmArchetype`); the travelling verdicts that are one born name in
+  the corpora stand as natures the shared page states. EVERY SEAT's PUSH IS CONFIRMED EXCEPT THE LEAK's BUILDER (cannot).
