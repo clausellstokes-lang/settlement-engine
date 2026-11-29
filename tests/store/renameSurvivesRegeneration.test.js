@@ -80,7 +80,7 @@ function stageAndTick(store) {
 }
 
 describe('(a) the DM layer\'s re-derivation at a tick keeps the new name', () => {
-  it.each(Object.keys(WORLDS))('%s town: renamed by the store, then the tick mints a newcomer: the name is the new one', async (k) => {
+  it('the generated town and the DM-named one: renamed by the store, then the tick mints a newcomer: the name is the new one', async () => { for (const k of Object.keys(WORLDS)) { // point 124c: the rows loop inside one plain test (the lighting census)
     const store = makeStore(WORLDS[k]);
     store.getState().renameSettlement(SAVE_ID, NEW);
     expect(store.getState().settlement.name, 'the premise: renamed').toBe(NEW);
@@ -89,22 +89,22 @@ describe('(a) the DM layer\'s re-derivation at a tick keeps the new name', () =>
     expect(staged.ok && out.ok && out.rederived, 'the premise: the tick re-derived the town').toBe(true);
     expect(store.getState().settlement.npcs.some((n) => n.name === 'Alda'), 'the premise: the newcomer stands').toBe(true);
     expect(store.getState().settlement.name).toBe(NEW);
-  });
+  } });
 });
 
 describe('(b) the Library\'s "Apply Saved Configuration & Regenerate" keeps the new name', () => {
-  it.each(Object.keys(WORLDS))('%s town: the form takes the new name, and the town born from it bears it', (k) => {
+  it('the generated town and the DM-named one: the form takes the new name, and the town born from it bears it', async () => { for (const k of Object.keys(WORLDS)) { // point 124c: the rows loop inside one plain test (the lighting census)
     const store = makeStore(WORLDS[k]);
     store.getState().renameSettlement(SAVE_ID, NEW);
     const save = store.getState().savedSettlements[0];
     const form = migrateConfig(save.settlement?._config || save.config); // SettlementsPanel.jsx :: onLoad, its own rule
     expect(form.customName).toBe(NEW);
     expect(generateSettlementPipeline(form, null, { seed: 'k211-regen', customContent: {} }).name).toBe(NEW);
-  });
+  } });
 });
 
 describe('(c) the record\'s two homes hold the new name; the row\'s column is left; the reader returns the new name', () => {
-  it.each(Object.keys(WORLDS))('%s town: config.customName, _config.customName, the row\'s column untouched, the reader', async (k) => {
+  it('the generated town and the DM-named one: config.customName, _config.customName, the row\'s column untouched, the reader', async () => { for (const k of Object.keys(WORLDS)) { // point 124c: the rows loop inside one plain test (the lighting census)
     saves.update.mockClear();
     const store = makeStore(WORLDS[k]);
     const columnBefore = structuredClone(store.getState().savedSettlements[0].config);
@@ -119,28 +119,28 @@ describe('(c) the record\'s two homes hold the new name; the row\'s column is le
     expect('config' in partial, 'the persisted partial writes no config column').toBe(false);
     expect(partial.settlement?.config?.customName, 'the persisted record').toBe(NEW);
     expect(editSlice.storedConfigFor(store.getState(), SAVE_ID, store.getState().settlement).customName, 'the reader').toBe(NEW);
-  });
+  } });
 });
 
 describe('(d) the served document names the town by its current name', () => {
-  it.each(Object.keys(WORLDS))('%s town: config.customName in the shared document is the new name', (k) => {
+  it('the generated town and the DM-named one: config.customName in the shared document is the new name', async () => { for (const k of Object.keys(WORLDS)) { // point 124c: the rows loop inside one plain test (the lighting census)
     const store = makeStore(WORLDS[k]);
     store.getState().renameSettlement(SAVE_ID, NEW);
     const served = projectShareVeil(toPublicSafe(store.getState().savedSettlements[0].settlement, { full: false, memberOverrides: null }), null);
     expect(served.config?.customName).toBe(NEW);
     expect(JSON.stringify(served).includes(WORLDS[k].world.name), 'the old name served nowhere').toBe(false);
-  });
+  } });
 });
 
 describe('(e) the Library\'s detail copy renames its record and leaves its config copies alone', () => {
-  it.each(Object.keys(WORLDS))('%s town: detail.config and saveData.config untouched; the record renamed', (k) => {
+  it('the generated town and the DM-named one: detail.config and saveData.config untouched; the record renamed', async () => { for (const k of Object.keys(WORLDS)) { // point 124c: the rows loop inside one plain test (the lighting census)
     const { config, world } = WORLDS[k];
     const d = renameDetailSettlement({ config: { ...config }, settlement: structuredClone(world), saveData: { name: world.name, config: { ...config }, settlement: structuredClone(world) } }, NEW);
     expect(d.config).toEqual(config);
     expect(d.saveData.config).toEqual(config);
     expect(d.settlement.config.customName).toBe(NEW);
     expect(d.saveData.settlement.config.customName).toBe(NEW);
-  });
+  } });
 });
 
 describe('(f) the reader carries the record\'s name over the column\'s', () => {

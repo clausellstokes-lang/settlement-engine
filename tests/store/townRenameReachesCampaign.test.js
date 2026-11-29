@@ -138,7 +138,7 @@ describe('(a)-(d) the rename reaches the campaign in the same act', () => {
 describe('(e) the month after the rename is the month after no rename', () => {
   // the two towns of the lived world whose next month a rename moved through the news metronome (K2-12-MEASURE, 16 renames:
   // 14 equal by the record's rename alone; these two only with the campaign renamed too)
-  it.each(['Cerrovilla', 'Fortemare'])('%s: the next month equals the un-renamed one, the name put back', (town) => {
+  it('Cerrovilla and Fortemare: the next month equals the un-renamed one, the name put back', async () => { for (const town of ['Cerrovilla', 'Fortemare']) { // point 124c: the rows loop inside one plain test (the lighting census)
     const { campaign, saves } = world;
     const save = saves.find((s) => s.settlement.name === town);
     expect(save, 'the premise: the corpus town').toBeTruthy();
@@ -151,7 +151,7 @@ describe('(e) the month after the rename is the month after no rename', () => {
     // `customName` aside: after a rename the config holds the current name for good (K2-11, regen-surviving)
     const pick = (p) => JSON.stringify({ w: p?.worldState, n: p?.wizardNews, g: p?.regionalGraph, s: (p?.settlementUpdates || []).map((u) => u.settlement) }).replace(/,?"customName":"[^"]*"/g, '');
     expect(pick(p1).split(NEW).join(town)).toBe(pick(p0));
-  }, HEAVY);
+  } }, HEAVY);
 });
 
 describe('(g) the shields: another town\'s person and house that hold the old name', () => {

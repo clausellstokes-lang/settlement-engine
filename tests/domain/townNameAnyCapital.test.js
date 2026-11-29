@@ -35,16 +35,16 @@ beforeAll(async () => {
 const linesOf = (s) => Object.entries(buildPrintProse(s)).flatMap(([tab, m]) => Object.entries(m).map(([k, v]) => `${tab}.${k}: ${v}`));
 
 describe('(a) a town whose name opens on Ö prints its desk lines', () => {
-  it.each(TOWNS)('%s (%s) is %s and prints the general desk\'s salt line', (seed, _t, name) => {
+  it('each town (dp-thorp-21, dp-hamlet-49) is the corpus town and prints the general desk\'s salt line', async () => { for (const [seed, _t, name] of TOWNS) { // point 124c: the rows loop inside one plain test (the lighting census)
     const s = born[seed];
     expect(s.name, 'the premise: the corpus name').toBe(name);
     expect(/^[A-Z]/.test(s.name), 'the premise: no ASCII capital').toBe(false);
     expect(linesOf(s).join('\n')).toContain(`Ask where ${name} gets its salt and somebody will point you at the carts.`);
-  });
+  } });
 });
 
 describe('(b) the first letter of the name lights no line', () => {
-  it.each(TOWNS)('%s: the print prose equals the ASCII twin\'s, the name put back', (seed, _t, name) => {
+  it('each town: the print prose equals the ASCII twin\'s, the name put back', async () => { for (const [seed, _t, name] of TOWNS) { // point 124c: the rows loop inside one plain test (the lighting census)
     const s = born[seed];
     const twin = `Q${name.slice(1)}`;
     const renamed = renameTownInRecord(s, name, twin);
@@ -52,7 +52,7 @@ describe('(b) the first letter of the name lights no line', () => {
     const back = linesOf(renamed).map((l) => l.split(twin).join(name));
     expect(back).toEqual(linesOf(s));
     expect(back.length, 'the premise: the desks speak').toBeGreaterThan(10);
-  });
+  } });
 });
 
 describe('(c) the critical-import row and its mirror read any capital alike', () => {
