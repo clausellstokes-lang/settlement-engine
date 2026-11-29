@@ -889,3 +889,10 @@ MARTIAL / PACIFIST splits). ACCEPTED: `row`, `family`, `pairs`, `crown`, `househ
 readers on 1,800 births and on each of the 58 forms alone. The form label itself is not stored. militaryStrength's war will and the religion
 modules' government affinities are routed (a simulation number). A needed verdict beyond the seven is proposed in one line, with its proof.
 `kind.sovereign` is per power (SOVEREIGN_WORDS reads every power's name).
+**20:29 UTC on 2026-11-29: READER 124b's FINAL: "DOES NOT STAND at 912d98302"** (`lane/reader-124b-2026-11-29` at fdde84baa). STANDS IF: THE LIST routed (R1, R2, R5, R6, and
+R7 holderOf on `formKindOf(nameOf(governing))`, R8 causalState law and order ±8; the walker saw none of the six); R4 on larger births; (b) measured: `office` decides one shared line
+(Daily Life's resentment slot), ruler "mayor" none, archetype and craftPower print; (c) the guard needs reach (`occupiedBy` passed); a hidden renamed
+power on a DM share still serves dmFace. HOLDS: client = SQL on 1,800 (0 dm keys); births equal the line (0 of 1,800 differ); born and coup pages 0 lines moved on 600; the kind survives every
+owner road on 1,800; gates as the line's; sizes +3,327 / +1,160 / +1,000. RULED: `kind.claimant` accepted (travels); R7 and R8 inside kind.form; R4
+on every larger birth with word names; the guard by the writer's reach, red on `occupiedBy`; `kind` never reaches a road its row does not (the DM-share case cured
+here if the kind's alone, else listed for the veil); (b): the key travels, and value pruning goes to the share veil's allow-list; the reader's three items go into TIP-124b.md.
