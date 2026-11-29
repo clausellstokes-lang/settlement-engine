@@ -694,3 +694,6 @@ a new commit records the nine identities by name ("not stale: unresolved since S
 **22:29 UTC on 2026-11-29: THE LIMIT MEASURED WHOLE (READER SURVEY JOIN, CONFIRMED by replaying the frozen scan, 782f81ec1):** the register differs by exactly the nine; the REACH lost is 60 reads, all in
 `src/pdf/lib/viewModel.js`, in three scopes (`summarySlice` 222-275, `overviewSlice` 345-451, `characterSentence` 944-948); 51 read keys the corpus writes (no findings today,
 but no future writerless read there can be seen); nothing outside `viewModel.js` went dark; no read changed shape. RULED: the TIP's LIMIT names the three scopes and the 60.
+**22:35 UTC on 2026-11-29: "JOIN TIP? 51893fdef"** (69524bb69 `survey/table/OSR-LIMIT.md`, the nine named; c58535959 the plants, M1 to M4 each red; 9330dc50b lighting 32,306 to 32,307; named for the
+owner: `proseCorpusBytes` +4,173 raw; lighting parked 509 to 512; the polarity LIMIT). The delta's walkers green, each alone; the gate exits 0 (2,197). Sent to READER SURVEY JOIN,
+with a check that the limit names the three scopes and the 60 reads.

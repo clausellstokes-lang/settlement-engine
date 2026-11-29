@@ -937,3 +937,8 @@ on eventLog entries confirmed by grep and declared whole; a permission refusal s
 **22:32 UTC on 2026-11-29: THE WRITER SET of a top-level `type` on eventLog entries (CONFIRMED by grep):** `store/settlementRenameHelpers.js` (renameSettlementImpl; recordCanonFlavorEntryImpl) and
 `store/settlementSlice.js :: destroySavedSettlement` ('DESTROY_SETTLEMENT'). applyEvent, drainQueuedEvents, prepareCanonEvent and appendRegionalEvent nest it, none at the top level.
 The instrument takes one `writer` per identity, so the entry names settlementRenameHelpers.js and its `why` lists the whole set (the neighbourNetwork precedent). ACCEPTED.
+**22:35 UTC on 2026-11-29: 124b's COUP ARM (RENAME-BUILD 3's STOPPER, CONFIRMED on 28 of 28 small coup towns):** the coup's edge sentence stores the form in lower case ("the power behind the elder
+council"); the cascade does not rewrite it; `holderOfSeat.js :: transferTakerOf` matches the wording against the seat's CURRENT name, finds no taker, and "Seat held by X" is
+lost. Pre-existing. RULED: an interim repair within today's design: ONE formatter for the {form} slot, used by the cascade and the matcher alike; a table form keeps today's
+lower case (births and coups byte-equal); an owner's name keeps its capitals; the rewrite reaches only the transfer's own wordings; red first; coup, rename, rename on the 28.
+The structural cure belongs to W-10.

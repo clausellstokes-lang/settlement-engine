@@ -120,3 +120,7 @@ STATE.md). THE BUILD's OWN READER JUDGES A4's mechanism on the built tree.
 124b's A30: an occupier person's honorific is drawn on the power's name, so a rename re-draws the title ("Governor" to "Military Governor").
 If 124b's builder confirms the draw is keyed on the name, the ids build gives that draw the power's `eid` as its key, and so does every other
 draw found keyed on a renameable name. The ids lane lists them.
+
+## ADDED 22:35 UTC on 2026-11-29: TRANSFER TAKERS ARE MATCHED BY WORDING
+`holderOfSeat.js :: transferTakerOf` finds a seat transfer's taker by matching the coup's stored sentence against the seat's name (124b's interim repair keeps one formatter
+for both sides). The ids build stores the transfer's taker and seat by `eid` and retires the wording match.
