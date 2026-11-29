@@ -431,3 +431,6 @@ are in the lanes' files (`rename/RULINGS-RENAME-BUILD.md`, `survey/RULINGS-*.md`
   keeps a person's roster originals: people's copies take role and personality from `npcs[]` by id, no ledger). PATCH 6 = LL-7 +
   LL-8 + LL-9 (b) + LL-10. **124c: K2-12 BUILT** on the lived world (e88337b02); (d) ruled: the campaign half waits for the loader.
   EIGHT SEATS (the voices' reader in READER 124's place, the voices builder kept for cures).
+- 02:56 UTC on 2026-11-29: **124c: K2-12 closed on the lived world** (old-name lines to 0 on every campaign surface; 2,087 leaves to 0). **Its STOP on
+  the observed-shape-readers gate ruled:** (1) by the explained-writer door; (2) THE CHAIR DECLARED `config on save` an
+  explained-writer exemption (save-time-writer, `lib/saves.js`): the product's rows carry it, the corpus's shape does not.

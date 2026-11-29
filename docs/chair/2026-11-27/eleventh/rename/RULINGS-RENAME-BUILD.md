@@ -657,3 +657,19 @@ times in its news, executed at the store). (1) The campaign half of the rename i
 record's rename stays synchronous; no store of pending renames. (2) Two renames before the load resolves leave the campaign at
 the last name. (3) A FAILED LOAD is a NAMED LIMIT with its repair executed once (campaigns loaded, rename back and forward).
 (4) Red first.
+
+### K2-12 CLOSED ON THE LIVED WORLD; THE TAIL's STOP ON THE OBSERVED-SHAPE-READERS GATE, RULED (02:56 UTC on 2026-11-29)
+**K2-12 ON LIVED RECORDS (the tail's execution, 16 renames, after f1c62858e and e88337b02):** old-name lines: WizardNewsPanel 973 to
+0, the chronicler's letter 733 to 0, the scrollback 18 to 0, the Advance Report 16 to 0, Timelapse / RealmDashboard / RealmStrip /
+WorldPulse 4 to 0, Rumors 16 to 0, the owner's page 600 to 0; line counts equal before, after and with the name fields left stale
+(so no reader joins on a name field: CONFIRMED); stored campaign leaves 2,087 to 0; the unrendered surfaces by leaf count 0.
+LIMITS NAMED: a campaign the town LEFT (PLAUSIBLE); an old name equal to another stored name: nothing rewritten in the campaign.
+**THE STOP:** `node scripts/check-observed-shape-readers.mjs` is red on the tail's tip 05e426274 (the lane hook does not run it).
+(1) `neighbourNetwork on settlement`: new in `settlementId.js`, stale in `normalizeSettlement.js` (K6 (a) moved the derivation
+verbatim): by the explained-writer door (`--raise-explained-writer` with the stale row's shrink), its own commit. (2)
+**`config on save` IS DECLARED AN EXPLAINED-WRITER EXEMPTION BY THE CHAIR** (save-time-writer, `src/lib/saves.js`): the product's
+save rows carry `config` (`lib/saves.js` writes it; `editSlice.js :: storedConfigFor` reads it first); the corpus's save shape has
+none; the rename's read of the row's `config` (K2-11) is a true read, and without it a DM-named town reverts. Then the same door.
+The four other files holding it as ordinary debt are not touched by hand; the tail reports what the door does to them. The gate
+is run before every report that names a tip. K9 gains a second blind spot of the instrument: what a product save row carries that
+the corpus's save shape lacks.
