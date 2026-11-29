@@ -31,3 +31,43 @@
   mis-merges are known: `defense.generated.js`'s header and `proseWaveGate`'s pin (720 on the join). The three count pins
   in conflict (`proseComposed`, `proseEntryContradiction`, `proseWiringCensus`) are re-derived by their doors; the reader's
   sums (3192; 3660/2952/2952; 3192 with histogram 7: 33, 8: 10) are only the check.
+
+## TO THIS MINUTE (2026-11-29 05:25 UTC; tip e9758f9f6 before this commit; written for a fresh seat on any account)
+- **BUILT SINCE THE S-D TIP 436129b01, all pushed with the hooks:**
+  - 7863d064a: Finding 6's measure (`F6-MEASURE.md`, tools `tools/f6*.txt`).
+  - 8f17e456e: U2-b. PROSPEROUS v5/v7 and WEALTHY v1 exclude `nothing laid by`. Rendered C 49 to 0, V 19 to 0. Births 0 of 1,800. 3,191 variants.
+  - dd9b388a3: U2-b's observed-shape baseline (2,206 findings).
+  - 31c0155e3: `proseWaveGate` pin 718 to 719 (S-B2's DS-DEF-2 STRONG v14).
+- **THE FOUR CURED REDS.** U1, U2 and U3 left these red in the 20:01 TIP; each is green on the line:
+  - d39aa72b6: `presumedThings` lost its 2 stale rows (--shrink).
+  - 4b3798f92: `presumptionClasses` lost its 1 stale row (--shrink; ceiling 1772; the chair's sentence quoted).
+  - 7a4e82955: `proseDrawnAnchors`, where the WEALTHY fill case now reads its lines by `variantByVid`.
+  - e9758f9f6: `factLayers`. C1, PROSPEROUS, STRUGGLING and WEALTHY are placed at layer 6 in `factLayers.poolTable.json`; the register is untouched.
+- **THE WALKERS ON e9758f9f6** (each alone; the set is the grep above plus `factLayers`): 31 of 34 green. Three are the line's, each run red on 14f4acfd7:
+  - `proseComposed` A0b, 20 against 19 (row 51, the owner's);
+  - `proseCorpusBytes`, the defense leaf over its committed figure;
+  - the projection contract, 3191 here and 3183 on the line, against the pin 3182 (rows 64 and 65, the owner's).
+- **HELD: TASK 2, THE SURVEY's JOIN, ON THE CHAIR's WORD ONLY,** with FINAL's hash from the chair (`lane/survey-final-wip-2026-11-28`). The steps, in order:
+  1. **Set up.** `npm ci` and `npx husky` in the checkout. If it is a shallow clone, `git fetch --unshallow origin lane/survey-table-wip-2026-11-28` (the observed-shape check needs its genesis commit). Then `git fetch origin <FINAL's branch>` and `git merge --no-edit <FINAL's hash>` on this branch.
+  2. **Resolve the three count pins only by their doors, never by hand:** `proseComposed`, `proseEntryContradiction`, `proseWiringCensus`.
+     - The reader's check sums are 3192 / 3660 / 2952: `proseEntryContradiction` 3660, 2952, 2952; `proseWiringCensus` 3192 three times, with its histogram at 7: 33, 8: 10.
+     - These hold BEFORE FINAL's C8, which adds one more line (so +1 on each count it touches). Use them only as the check.
+  3. **The two silent mis-merges (no conflict shown).** Both lanes moved 718 to 719 for their own DS-DEF line, so git keeps 719 where the join's truth is 720:
+     - `src/data/dossierStateProse/defense.generated.js`'s header: re-generated.
+     - `proseWaveGate`'s pin: re-measured by the walker.
+  4. **Re-generate every generated file** (`npm run gen:dossier-prose`).
+  5. **Write the wiring census ONCE, by its door, after both lanes:** `node scripts/wiring-census.mjs`. FINAL's tip also holds a stale census.
+  6. **Run EVERY count-pinned walker, each alone,** whether git showed a conflict or not. Every red is attributed by a run on each side.
+  7. **The observed-shape baseline:** `node scripts/check-observed-shape-readers.mjs --write`, its own commit, if the leaves moved. Then the check at exit 0.
+  8. **S-E-3-b: re-measure the property "every printed side is true on the final record" on the join, all 1,800.**
+     - Use `tools/se3-run.mjs.txt` and `tools/se3.census.jsx.txt`, with `tools/se3-plan.json` as `plan.json`. Set S in the runner to a scratch directory.
+     - The runner copies the instrument to `scripts/census/zz-se3.census.jsx` and removes it after. NEVER commit that file.
+     - About 33 minutes with 3 workers.
+     - Expected: 0 refused-and-printed notes outside the census's own rows. The reader's join had 9 on 5 pages, of which 8 were stress lines, cured by FINAL's S-E-3-a (7cef7df5d), and 1 the census's guild row.
+     - Whatever is left is cured before the join lands, or ruled by name.
+  9. **S-E-3-c: hold the property at its floor.** Add a row of the page-clash census (or a walker on its fixed sample) for that property. Record it at the join's measure after the cures (expected 0); it may only fall. Build it by the census's own door.
+  10. **The census by its door:** `node scripts/page-clash-census.mjs --write`, on a clean tree, about 35 minutes.
+      - Expected: presence 0, guild 1 (V dp-hamlet-84), prosperity 0, the fixed sample's C:dp-hamlet-26 `[]`.
+  11. **Records 0 of 1,800 on the join** (hash the births on the join and on each tip: `F6-MEASURE.md`'s method).
+  12. **Then "TIP?" to the chair.** It holds each count, the sweep, and the projection's new variant count for the OWNER's signing; no signed number is changed by a seat.
+- **NEVER:** `--no-verify`, a force push, a push to master, a pull request, a hosted database, the `supabase` command, an edge bundle rebuild, stopping a hook, an empty push (push only when `git rev-list --count FETCH_HEAD..HEAD` > 0), or reading a gate through a pipe (`sh scripts/gate-tail.sh`).
