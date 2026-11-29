@@ -98,11 +98,41 @@ function rewrite(sentence, oldName, newName, shields) {
  * @returns {((v: unknown) => unknown) | null} the rewrite of a text (a non-string is handed back), or null where nothing is rewritten
  */
 export function townNameRewrite(settlement, oldName, newName) {
+  if (!settlement || typeof settlement !== 'object') return null;
+  return ruleOver(otherNamesOf(/** @type {Parameters<typeof otherNamesOf>[0]} */ (settlement)), oldName, newName);
+}
+
+/**
+ * THE SAME RULE FOR A PERSON's RENAME (point 124c, K2-10: the person's rename reaches the AI copy, with the town's shields). The
+ * other stored names are the record's people, houses, powers and quarters, AND the town's own name, less the renamed person
+ * itself (its entry, under its new name where the record handed in is renamed already, else under its old one). Where the old
+ * name IS another stored name (two people of one name, a house of the same name, the town), nothing is rewritten (null).
+ * @param {object} settlement the town's record (before or after the person's rename)
+ * @param {string} oldName @param {string} newName
+ * @returns {((v: unknown) => unknown) | null}
+ */
+export function personNameRewrite(settlement, oldName, newName) {
+  if (!settlement || typeof settlement !== 'object') return null;
+  const from = text(oldName); const to = text(newName);
+  const rec = /** @type {Parameters<typeof otherNamesOf>[0] & { name?: unknown }} */ (settlement);
+  const people = Array.isArray(rec.npcs) ? rec.npcs.map((n) => text(n?.name)) : [];
+  const self = people.includes(to) ? people.indexOf(to) : people.indexOf(from);
+  const others = otherNamesOf({ ...rec, npcs: Array.isArray(rec.npcs) ? rec.npcs.filter((_n, i) => i !== self) : rec.npcs });
+  const town = text(rec.name);
+  return ruleOver(town ? [...others, town] : others, from, to);
+}
+
+/**
+ * The one rule over a list of other stored names: whole word, each name that holds the old one shielding, and nothing where
+ * the old name IS one of them.
+ * @param {string[]} others @param {string} oldName @param {string} newName
+ * @returns {((v: unknown) => unknown) | null}
+ */
+function ruleOver(others, oldName, newName) {
   const from = text(oldName);
   const to = text(newName);
-  if (!settlement || typeof settlement !== 'object' || !from || !to || from === to) return null;
+  if (!from || !to || from === to) return null;
   if (MASK_RANGE.test(from) || MASK_RANGE.test(to)) return null; // FAIL CLOSED (K2-9 (b)): a name holding the mask's range
-  const others = otherNamesOf(/** @type {Parameters<typeof otherNamesOf>[0]} */ (settlement));
   if (others.includes(from)) return null;
   const shields = others.filter((n) => n !== from && substituteWholeWord(n, from, '\uE001') !== n);
   return (v) => (typeof v === 'string' ? rewrite(v, from, to, shields) : v);

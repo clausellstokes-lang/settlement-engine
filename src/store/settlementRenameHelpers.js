@@ -440,5 +440,9 @@ export async function renameNpcImpl(get, set, npcIndex, newName) {
   // Persist so the rename survives reload instead of ghosting until some later
   // action happens to write the blob (§10.4). No-op without a hydrated save.
   if (changed) get().persistActiveSaveEdit?.();
+  // POINT 124c (K2-10): the AI narrative follows, as the town's and the power's do, by the one registered writer (in order
+  // with the other renames of the commit), with the town's shields (`townRename.js :: personNameRewrite`).
+  const activeSaveId = get().activeSaveId;
+  if (changed && activeSaveId != null) get().applyCosmeticRename?.({ saveId: activeSaveId, oldName, newName: trimmed, kind: 'person' });
   return changed;
 }
