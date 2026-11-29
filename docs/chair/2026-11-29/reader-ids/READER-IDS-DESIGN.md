@@ -1,3 +1,34 @@
+<!-- ======================================================================
+FOR A FRESH READER ON ANOTHER ACCOUNT — how to finish from this branch alone
+(the chair's ask, kept current). Branch: lane/reader-ids-design-2026-11-29.
+STATE: the review is COMPLETE. Verdict below = STANDS IF AMENDED; K = stretched key.
+
+HOW TO RUN THE PROBES (they live in probes/*.mjs.txt — drop the .txt to run):
+  1. `npm ci && npx husky` in the checkout.
+  2. Cut two scratch worktrees OUTSIDE the repo and symlink node_modules into each:
+       git worktree add --detach <SCRATCH>/wt-base HEAD
+       git worktree add --detach <SCRATCH>/wt-writer HEAD
+       ln -s <repo>/node_modules <SCRATCH>/wt-base/node_modules   (same for wt-writer)
+  3. In wt-writer, add src/domain/entityIds.js = probes/entityIds.js.txt, and splice
+     `stampBirthIds(finalCtx.settlement, seed)` as the LAST write of the birth in
+     generateSettlementPipeline.js (after withConflictRelations). IDS_MODE=stretch is the build's rule.
+  4. The plans: `git show origin/lane/chair-2026-11-08:docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-C.json` (and plan-V).
+  5. Runner: `node probes/run-corpus.mjs <wt> <plan.json> <probe.mjs> <out.jsonl> <k> <of>` shards k-of-`of`.
+     - probe-births.mjs  -> (a) opacity + (d) stripped-equal + the four shares. analyze-births.mjs / attack-a.mjs read the jsonl.
+     - seed-oracle.mjs <wt> <planDir> <C|V> <idx>  -> (b) the oracle end to end on one town.
+     - probe-life.mjs    -> (f) rename, coup, rederive, round trip, DM-full.
+     - views.mjs         -> (c) owner-vs-reader view-time draws (run with of=5 for a 1-in-5 sample).
+     - oldtown.mjs       -> (e) old-town mint == birth, two devices, unsaved rename.
+     - firstuse.mjs      -> (f) the honorific re-deal.
+  6. The gates (need a DEEP clone — `git fetch --deepen=1000` so the observed-shape genesis commit is present):
+       (cd wt-base|wt-writer && node scripts/check-observed-shape-readers.mjs; echo $?)
+       (cd wt-base|wt-writer && node scripts/check-writer-reach.mjs; echo $?)
+WHAT IS LEFT (all PLAUSIBLE, none blocks the verdict): the voices power card + conflict-hook re-deal
+counts (voices lane tip f3d2c0009, a tree I did not cut); people's-id leaks (design's zz_ids_people/
+zz_veiled_faces); the goldens re-record + edge-bundle rebuild (I build nothing); lineage + stored-veil-delta
+counts (no hosted database). GPU rates are ESTIMATE.
+====================================================================== -->
+
 # THE RULING READER ON IDS-DESIGN (W-10 as amended) — READER IDS-DESIGN, 2026-11-29
 
 > Independent reader, started by the twelfth chair. I built NOTHING under `src` or `tests`; I wrote only these
