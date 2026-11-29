@@ -1281,3 +1281,26 @@ Scratch: `scripts/an-orgtell.mjs` (function level, all 1,800), `tools/hYcore.jsx
   with no audience hands back the record AS STORED (it "fails closed" for the veil and OPEN for the gate), and
   `finalLinesPrintGate.walker` does not red a caller that states none. THE 19:55 RULING's S-E-1 SAYS "the walker reds a caller that
   states none": for `printRecordOf`'s callers it does not: TOO NARROW AS BUILT.
+
+### THE REPORT SENT; THE CHAIR'S NARROW ASK (written 03:20 UTC by `date -u`)
+
+- The report (`DELTA-READER-SURVEY.txt`) was pushed at e42f9040d (push 14, hook green, EXIT 0 03:12:36) and sent to the chair at
+  03:13. The chair's answer (queued 03:14:23, read 03:19): taken; findings 1 and 3 built by FINAL as S-D-Y1-e (6a62f9f4f), 2 to
+  FINAL (the default fails closed, one test per caller), 4 the leak lane's and the share lane's, 5 built at 034b34f99, 6 to TABLE,
+  7 and 8 to FINAL, 9 measured by FINAL first, 10 listed.
+- THE NARROW ASK: FINAL's commits after 3e182ebc9 (b4d31fc43 S-E-4-c, 7cef7df5d S-E-3-a, 6a62f9f4f S-D-Y1-e, 034b34f99 S-D-Y2-b
+  with Y2-c (1)); rendered pages, owner and reader, C and V; V dp-city-8 and C dp-thorp-13 first; S-D's verdict again in one line;
+  at least four Y1-e mutants of my own (the stamp's key dropped; `isOwnWords` always false; always true; the audience ignored);
+  at most 300 words; a stopper at once. Carried by this seat (answered 03:19); begun at 03:13 before the ask.
+- THE METHOD HERE: worktree `t/FG` at 034b34f99; `plan-GV.json` = the 75 V Very Safe towns (by the rendered sentence forms of
+  my full render of 3e182ebc9) + S-E-3-a's two + the Y1-e fixtures + every twentieth (124 towns); `plan-GC.json` = S-E-3-a's two,
+  dp-thorp-13, dp-hamlet-26, dp-town-2, dp-village-94 + every twentieth (51). Base = my FULL renders of 3e182ebc9 (`r-FE-C`,
+  `r-FE-V`). The render row's STALE page (the base's stamp on the tip's code) is here the reader's page of a save stamped
+  BEFORE S-D-Y1-e (no `ownWords` key): the fail-closed arm, measured. Then the plants (`tools/hE.jsx`: every editable field
+  typed over, appended and verbatim, saved by the tree's own stamp, every surface) on 19 towns; then the mutants (set G of
+  `scripts/mutants.mjs`, tree `t/mutG`).
+- THE JOIN, FIRST THING FOUND (executed 03:18): `git merge --no-commit 034b34f99` on 436129b01 CONFLICTS in three files, all
+  count pins: `tests/lint/proseComposed.walker.test.js` (3191 against 3184), `proseEntryContradiction.walker.test.js` (3659
+  against 3652; 2951 against 2944, twice), `proseWiringCensus.walker.test.js` (3191 against 3184, three times; the histogram).
+  The join with 3e182ebc9 merged clean. By sum the join's numbers are 3192 / 3660 / 2952 and the histogram TABLE's with
+  7: 33, 8: 10; resolved so in the scratch join `t/JG` (staged, not committed) and to be run. Sent to the chair 03:19.
