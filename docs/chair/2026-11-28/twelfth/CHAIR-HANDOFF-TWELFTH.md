@@ -548,3 +548,7 @@ being executed; TOLD TO THE OWNER as not yet fully measured. On the prerelease l
   SURVEY: the calm pool ruled (six lines exclude the wave; A NEW CHAIR's LINE C8 FOR THE VETO LIST: "Little has changed of late,
   except that people lock up more carefully than they used to."); TABLE found four more reds of its own: three cured by their
   doors, `factLayers` measured first. VOICES: (3) and (4) built at fb28eb1f8.
+- 04:46 UTC on 2026-11-29: **LEAK: the owner wrote "I defer all decisions to you" in the builder's session (its report); the builder's `git add` was
+  REFUSED by its own check again; the refusal stands. 6c IS YES (the chair, under his deferral; vetoable). THE OWNER IS TOLD HOW TO
+  DO IT BY HIS OWN HAND: that session's mode from Auto to "Accept edits", then name the act, then approve each git command.**
+  Until then the cure is patch files in the builder's container and in the reader's transcript.

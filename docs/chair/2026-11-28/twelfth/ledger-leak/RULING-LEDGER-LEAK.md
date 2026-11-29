@@ -321,3 +321,16 @@ equal over more than 1,000 house-pattern pairs. Gates on the 6c tree: `tests/lin
 **THE OWNER TYPED "I approve" INTO THE BUILDER's SESSION, after its status line about 6c (the builder's report; the chair did not
 see it).** It names no object. THE BUILDER DID NOT READ IT AS A COMMIT AND DECLINED THE STOP HOOK AGAIN: RIGHT. THE CHAIR DOES NOT
 READ IT FOR HIM EITHER: it is not taken as a commit, a push, or the yes to 6c. THE CHAIR ASKS HIM IN ITS OWN SESSION what he meant.
+
+## THE OWNER IN THE BUILDER's SESSION: "I defer all decisions to you"; THE COMMIT REFUSED AGAIN; 6c IS YES (04:46 UTC on 2026-11-29)
+**AS THE BUILDER REPORTS IT (the chair did not see the session):** the owner pasted the chair's three-option question into the
+builder's session and wrote "I defer all decisions to you". THE BUILDER's CALL, recorded as vetoable: (1) commit and push to
+`lane/ledger-leak-2026-11-28` only, no PR, no merge, never master; (2) 6c yes, as its own second commit on patch 6. It took 6c
+out (the tree equalled patch 6 byte for byte); `git add` of patch 6's 30 files WAS REFUSED BY THE SEAT's OWN PERMISSION CHECK
+(auto mode: "Destructive or Unwanted Actions"). THE REFUSAL STANDS; nothing tried in its place; 0 files staged; 6c reapplied; the
+worktree and both patch files as before.
+**THE CHAIR:** concurs with both calls under the owner's standing deferral ("I leave everything to your judgement"; "for the
+future I defer all judgement to you"): **6c IS YES**, its own commit, droppable at the landing; the one new `labelJoins` site
+carries its reason. NO PERMISSION SETTING IS CHANGED BY ANY SEAT OR BY THE CHAIR. TOLD TO THE OWNER, the one way that is his own
+hand: in the builder's session, the mode from Auto to "Accept edits", then words that name the act; each git command then asks him.
+The census stays the landing's step.
