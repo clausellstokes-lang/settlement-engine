@@ -1167,3 +1167,27 @@ Scratch: `scripts/an-orgtell.mjs` (function level, all 1,800), `tools/hYcore.jsx
   `DossierSearchBar.jsx`), E1-table (`OutputContainer.jsx` hands `TableView` no audience). Each is being run on every test file
   that names `printRecordOf` or its surface before I call it unheld.
 - E2-proj (a reader's description re-answered on the projection, not the floor): 2 new reds (13 files, 75 cases). HELD.
+
+## THE CENSUS BY ITS OWN DOOR ON THE SCRATCH JOIN OF THE TWO TIPS (436129b01 + 3e182ebc9, nothing resolved; `cd t/JE && node scripts/page-clash-census.mjs --workers=N --out=<scratch>`, read-only; finished 01:33 UTC, exit 0)
+| row | banked (TABLE's register) | the join | the pages |
+|---|---|---|---|
+| presence | 1 | **0** | (V dp-metropolis-136 banked: now clear) |
+| guild | 3 | **1** | V dp-hamlet-84 (C dp-hamlet-26 and V dp-hamlet-106: clear) |
+| prosperity | 0 | **0** | |
+| band, crisis, place debt, nothing laid by, the indebted crisis is a place debt, the four in-force / coming rows, empty solvency slot | 0 | 0 | |
+- 629,812 notes stand on an atom over the 1,800 pages; 150,200 (23.8 %) could not be confirmed printed and are counted as printed.
+- THE FIXED SAMPLE (`--sample --from=<the run>`): "SAMPLE C:dp-hamlet-26: register ["guild"], now []": DIFFERS, so the walker that holds
+  the sample exactly reds on the join until the register is re-taken by its door; the other seven sample births equal the register.
+- THE CHAIR's EXPECTATION (presence 0, guild 1, prosperity 0; C:dp-hamlet-26 `[]`): EXACTLY.
+- RECORDS ON THE JOIN, ALL 1,800: each census row carries the hash of the record the join bore; against the record hashes of TABLE's
+  tip (my `b-TB` run): equal in C 900 of 900 | V 900 of 900. THE JOIN MOVES NO RECORD.
+- The run was interrupted twice by restarts of this container (rows 581 and 1,672) and resumed by row (the door skips a row file
+  that exists; each file parsed again before it was trusted: 0 truncated).
+
+## THE SECOND RESTART (about 01:23 UTC, DURING A RUNNING TURN)
+- At 01:25 the machine read `up 0 min` again, this time while a command of mine was waiting (exit 137): every background run gone,
+  the disk whole. The first restart followed an ended turn; this one did not. The likeliest cause I can name, not proved (no
+  kernel log survives the restart): MEMORY, as the render's three workers and the census's two all reached the metropolises
+  together with a mutant's Vitest and a push hook. From here: the census finished ALONE; the renders run in chunks of 6 to 12
+  towns (a restart costs a few towns); an interrupted run's whole lines are salvaged (`scripts/salvage.mjs`,
+  `scripts/merge-parts.mjs`) instead of rendered again.
