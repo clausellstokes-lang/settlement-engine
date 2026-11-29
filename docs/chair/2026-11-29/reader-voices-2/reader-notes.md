@@ -733,3 +733,19 @@ pools were cured. The same question of the TENSION cards: 29 tensions print from
   resisted still lived as neighbours") prints the newcomer's lines ("Most people still welcome a newcomer who's open about
   their business."; "Every new face is wondered about, quietly.") on 4 of 37.
 - The crisis cards, read the same way (`tools/crises.mjs`: 14 kinds, the three shared pools are V-4 (E)'s): nothing new.
+
+## 29. EVERY HOUSE LINE AGAINST THE KINDS OF HOUSE IT PRINTS ON (a reading; `tools/byline.mjs`, the plan at fb28eb1f8 on all 1,800: 465 versions printed on house and person cards, each listed with the catalogue ids it sits on; written 05:22 UTC; counts CONFIRMED, judgments PLAUSIBLE)
+I read all 465. No fault of the weight of sections 18 and 27; the card words do their work (no record, clerk or
+letter on a thorp's consensus, though "Notices, notices." prints on an informal elder consensus twice; no bed on a stable;
+the company's lines on the hired houses alone). What I would hand a writer, small:
+- THE OFFICES IN THE MARKET FAMILY (the official mint, the customs house, the assay office) take the stall's curt lines:
+  "Haggling, all day long." prints 5 times and every one is on an office (customs house 2, assay office 2, mint 1), while
+  "Fixed prices. No haggling." prints on the mint 3 times; "Nobody's buying today." on the mint 2 and the customs house 2;
+  "Children underfoot all day." on the customs house 2 and the mint 1.
+- THE HALL FAMILY's PRISONS, WORKHOUSE AND TOWN CRIER take a court's lines: "Judgments here depend on who's asking, some
+  say." on a workhouse and a town crier; "Most quarrels brought here end with a handshake." on a town crier 2; "Fines here
+  fall hardest on those with least." on a massive prison 2.
+- THE FURRIER's DISTRICT, a city quarter in the field family, takes the fields' weather and paths 8 times ("Going far costs
+  days of work nobody can spare."; "Neighbours always pitch in when the weather turns.").
+- `inn-ordinary.9` on its houses reads true on every one (section 25); the watch family's `town watch` lines stay off the
+  hired companies, and the companies' five lines of B3 print on the five hired houses alone.
