@@ -28,6 +28,7 @@ import { STAKE_REASONS } from '../../../src/domain/crisis/crisisCast.js';
 import { crisisCardId } from '../../../src/domain/voices/cardIds.js';
 import { leaderlessLineOf } from '../../../src/domain/people/stressPowerFaces.js';
 import { rankRendezvous } from '../../../src/kernel/proseHash.js';
+import { stabilityOf } from '../../helpers/voicesStability.js';
 import { FAMILY_GROUPS } from '../../../src/domain/voices/houseFamily.js';
 import { isLiveInstitution } from '../../../src/domain/institutions/institutionRoster.js';
 
@@ -782,8 +783,24 @@ describe('THE SHARED PAGE SHOWS NO QUOTE (ruling 12): every audience but the own
   });
 });
 
-describe('STABLE UNDER A POOL EDIT: a line added to every pool moves no "speaks" and no speaker, only lines', () => {
-  it('keeps every outcome but the line, and every speaker', async () => {
+describe('THE STABILITY PROPERTY HAS TEETH (`tests/helpers/voicesStability.js`)', () => {
+  it('a speaker swapped on the page\'s first card, nothing else moved, stands outside every chain', () => {
+    let seen = 0;
+    for (const { s, plan } of plans()) {
+      const k = plan.order[0];
+      const c = /** @type {any} */ (plan.cards.find((x) => `${x.kind}:${x.id}` === k));
+      const other = c?.tiers.flat().find((/** @type {any} */ n) => String(n.id) !== String(plan.speakers.get(k)) && isLawfulSpeaker(n));
+      if (!other || plan.quotes.get(k)?.liar) continue;
+      const after = { ...plan, speakers: new Map([...plan.speakers].map(([x, id]) => [x, x === k ? String(other.id) : id])) };
+      expect(stabilityOf(s, plan, after).outside.map((m) => m.k)).toEqual([k]);
+      seen += 1;
+    }
+    expect(seen, 'the case ran').toBeGreaterThan(0);
+  });
+});
+
+describe('STABLE UNDER A POOL EDIT (restated, the reader\'s item 5): a line added to every pool moves a speaker only on a card whose first could say nothing free, and down its chain', () => {
+  it('every moved speaker is a root or reached from one by a named link; the added lines take some cards', async () => {
     const before = plans().map(({ seed, plan }) => ({ seed, plan }));
     vi.resetModules();
     vi.doMock('../../../src/data/voices/saidLines.js', async () => {
@@ -793,21 +810,15 @@ describe('STABLE UNDER A POOL EDIT: a line added to every pool moves no "speaks"
     });
     const edited = await import('../../../src/domain/voices/voicePlan.js');
     let moved = 0;
-    let floors = 0;
     const failures = collectSeedFailures(before, ({ seed, plan }) => {
       const s = born.get(seed);
       const after = edited.voicePlanOf(structuredClone(s), { audience: OWNER_AUDIENCE });
-      // THE ONE EXCEPTION, said in the leaf's head: a page the draw left silent, given its one quote by the floor (ruling
-      // 6), may move with the lines; it still speaks
-      if ([...plan.outcome.values()].includes('quote:floor')) { floors += 1; expect(after.quotes.size, seed).toBeGreaterThan(0); return; }
-      const won = (/** @type {string} */ o) => (o === 'not-drawn' || o === 'capped' || o.startsWith('silent:') || o === 'no-speaker' ? o : 'won');
-      expect([...after.outcome].map(([k, o]) => [k, won(o)]), seed).toEqual([...plan.outcome].map(([k, o]) => [k, won(o)]));
-      expect([...after.speakers], seed).toEqual([...plan.speakers]);
+      // the property (`tests/helpers/voicesStability.js`): no moved speaker outside every chain from a root
+      expect(stabilityOf(s, plan, after).outside.map((m) => `${m.k}: ${m.was || 'none'} -> ${m.now || 'none'}`), seed).toEqual([]);
       for (const [k, q] of after.quotes) if (plan.quotes.get(k)?.lineId !== q.lineId) moved += 1;
     });
     expectNoSeedFailures(failures, 'every town');
     expect(moved, 'the added lines do take some cards (the test has teeth)').toBeGreaterThan(0);
-    expect(floors, 'most of the towns are held whole').toBeLessThan(before.length / 2);
     vi.doUnmock('../../../src/data/voices/saidLines.js');
   }, 60_000);
 });
@@ -1157,17 +1168,19 @@ describe('V-6-b (the chair\'s ruling V-8, 22:14 UTC): the stability case says V-
   };
   afterEach(() => { vi.doUnmock('../../../src/data/voices/saidLines.js'); vi.resetModules(); });
 
-  it('(i) a COPY of every line under a new id moves no "speaks" and no speaker (the five fractured-seat towns among them)', async () => {
+  // RESTATED (the chair's 05:41 UTC item 1): since V-9 (12) a COPY is a FREE line, so a speaker passed by for want of one can
+  // now say it (V dp-village-80 on the 1,800). A sentence printed twice on such a page is the COPY and its original: the
+  // test's own data, never a product line (the product's ids are distinct and its taken set skips by id)
+  it('(i) a COPY of every line under a new id moves a speaker only on a card whose first could say nothing free, and down its chain', async () => {
     const towns = sample().map(({ seed, s }) => ({ seed, s, plan: voicePlanOf(structuredClone(s), { audience: OWNER_AUDIENCE }) }));
     const edited = await editedPlan((pools) => Object.fromEntries(Object.entries(pools).map(([k, rows]) => [k, [...rows, ...rows.map((l) => ({ ...structuredClone(l), id: `COPY.${l.id}` }))]])));
     let speakers = 0;
     const failures = collectSeedFailures(towns, ({ seed, s, plan }) => {
       const after = edited.voicePlanOf(structuredClone(s), { audience: OWNER_AUDIENCE });
-      expect([...after.outcome].map(([k, o]) => [k, won(o)]), seed).toEqual([...plan.outcome].map(([k, o]) => [k, won(o)]));
-      expect([...after.speakers], seed).toEqual([...plan.speakers]);
+      expect(stabilityOf(s, plan, after).outside.map((m) => `${m.k}: ${m.was || 'none'} -> ${m.now || 'none'}`), seed).toEqual([]);
       speakers += plan.speakers.size;
     });
-    expectNoSeedFailures(failures, 'every town keeps its speakers under a copy of every line');
+    expectNoSeedFailures(failures, 'every town: a copy moves a speaker only from a root, down its chain');
     expect(speakers, 'speakers were compared (the case has teeth)').toBeGreaterThan(30);
   }, 120_000);
 
