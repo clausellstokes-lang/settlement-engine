@@ -339,7 +339,8 @@ describe('(i) a stored kind holds only named travelling verdicts and dm (owner-o
   test('every power renamed in every birth of this file: each kind key is listed or begins dm; the owner-only keys never travel', async () => {
     /** @type {string[]} */ const strays = [];
     let kinds = 0;
-    for (const { seed, rec } of births) {
+    // seed-loop: collected — the store's rename is awaited: each seed's checks run in a try and push into `strays`, asserted once after the loop
+    for (const { seed, rec } of births) try {
       const store = storeWith(rec);
       for (let i = 0; i < (rec.powerStructure?.factions || []).length; i += 1) await store.getState().renameFaction(i, `The Ashen Compact ${i}`);
       const after = store.getState().settlement;
@@ -353,7 +354,7 @@ describe('(i) a stored kind holds only named travelling verdicts and dm (owner-o
       const dmKeys = [...new Set([...owner.matchAll(/"dm[A-Z][A-Za-z]*":/g)].map((m) => m[0]))];
       expect(dmKeys.length, `${seed}: the owner's record holds dm keys (not vacuous)`).toBeGreaterThan(0);
       for (const key of dmKeys) expectPresentThenAbsent(owner, JSON.stringify(served(after)), key, `${seed}: the served record`);
-    }
+    } catch (e) { strays.push(`${seed}: ${String(/** @type {Error} */ (e)?.message ?? e).split('\n')[0]}`); }
     expect(strays).toEqual([]);
     expect(kinds, 'the guard read kinds (not vacuous)').toBeGreaterThan(births.length);
   }, HEAVY);
