@@ -577,3 +577,8 @@ being executed; TOLD TO THE OWNER as not yet fully measured. On the prerelease l
   (the whole move 2 cards on V dp-village-80); V-9 (13) sent (the `seat-contested` pool on a Holding page: the card's state is the
   page's own word). 124c: K2-11 amended built (ce0a02d5c, the gate exits 0); K10 ruled to build (the doubled role: 17 | 42 lines);
   K12 measure. THIRTEEN SESSIONS OPEN.
+- 05:25 UTC on 2026-11-29: **THE OWNER: "Just for now push all current progress in case we run out and then continue".** DONE: every seat told to
+  commit its finished work, save half-done work as a patch file, write a STATE a fresh seat can resume from, and push;
+  `twelfth/RESUME-IF-THIS-ACCOUNT-RUNS-OUT.md` WRITTEN (every lane, branch, tip, session, ruling file, what is owed). THE ONE THING
+  THAT CANNOT BE PUSHED: the leak's cure (the builder's commits are refused; told to the owner again). IDS-DESIGN amended at
+  f09cb87e2 (a reader's v1 map equals the owner's on 0 of 180; the stretch is a margin, not a wall).

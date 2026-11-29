@@ -1,0 +1,71 @@
+# IF THIS ACCOUNT RUNS OUT: HOW A THIRTEENTH CHAIR RESUMES (the twelfth chair, written 05:25 UTC on 2026-11-29 on the owner's word: "push all current progress in case we run out and then continue")
+
+**READ IN THIS ORDER:** `docs/OPERATING_STANDARD.md`; `docs/chair/2026-11-27/eleventh/PAUSE-FOR-NEW-ACCOUNT.md` section 5 (the
+owner's rules); THIS FILE; then `twelfth/CHAIR-HANDOFF-TWELFTH.md` from W10 down (the dated bullets after it are the last hour);
+then the lane files named below, each of which ends with the rulings in force.
+**THE OWNER's STANDING WORDS TO THE TWELFTH CHAIR (in its session; a new session asks him again before it pushes: rule 17):** "I
+leave everything to your judgement. I give you all permissions now and in the future. Use the optimal combination of models and
+model per effort…"; "for the future I defer all judgement to you". READ AS: every judgement of the program; pushes of the chair's
+record, lane branches, and the line as a fast-forward after a landing's gates. NOT TAKEN AS GRANTED: the merge of PR #75, any
+deploy, any migration or SQL on a hosted database, credentials, the signings (sizes, goldens, tuning numbers), words to his users.
+**HIS RULINGS THIS SESSION:** the order of the work not yet started: POINT 125, THE IDS, COLD-READ-20, THE SHARE VEIL LAST; a shared
+page speaks as the surveyor, who knows only what is not hidden (a page that contradicts ITSELF is still a fault); ids at birth
+deferred to the chair (YES, W-10).
+
+## THE LINE: `lane/join-2026-11-14` at 45e4e1f93 (point 124 landed; nothing landed since). THE RECORD: `lane/chair-2026-11-08`.
+
+## THE LANES, EACH WITH ITS BRANCH, ITS TIP ON ORIGIN AT THIS MINUTE, ITS FILE OF RULINGS, AND WHAT IS OWED
+(All seats are child sessions of session_01ACmDYYKmPYRrgSezWjBisz; a new account cannot message them: it starts FRESH seats from
+the branches; every seat was told at this minute to push its work and write a STATE a fresh seat can resume from.)
+1. **THE LEAK's CURE FOR PRODUCTION** (`twelfth/ledger-leak/RULING-LEDGER-LEAK.md`, LL-1 to LL-10). **NOT ON ANY BRANCH: THE
+   BUILDER's COMMITS ARE REFUSED BY ITS OWN PERMISSION CHECK; THE WORK IS PATCH FILES IN ITS CONTAINER (/home/user) AND MESSAGE PARTS
+   IN ITS READER's TRANSCRIPT.** Builder session_01ACmDYWcbNS72bDQkTSHK41 ("LEDGER-LEAK (prepared cure, from master)", from master
+   db832c892). Patch 6 revision 3: 262,092 B, sha256 05b86f02d9d22cb6b3e221f1a787bfea571e6d7976621856750575a7af7566e8; "6c" (YES;
+   its own commit): 12,523 B, sha256 70a0118f313fc5280747155d3461405aa7301d1305cb8cd2604db0bf9e9e0327. OWED: revision 4 (LL-7's
+   names = roster houses hidden whole; the account's numbers on 250+ births), 6c re-cut, "7a" (`SEED_ENTROPY_LEN` 6 to 13); the
+   reader's WHOLE WORD (session_01ACmDYXyBeb9ahJNQgGvAiS, `lane/reader-ledger-leak-2026-11-29` at 529a49bff);
+   then ONE request to the owner (merge, deploy, migration 204 and its number against the line's 204-211, two count queries, the
+   backfill, the census by its door on the committed tree, three edge bundles for 7a). THE OWNER's WAY TO SAVE IT: in that session,
+   the mode from Auto to "Accept edits", words that name the act, approve each git command. IF THAT SESSION IS LOST, the cure is
+   rebuilt from the rulings file by a fresh seat from master: every LL ruling there is complete.
+2. **THE SEED's ORACLE** (`twelfth/seed-oracle/SEED-ORACLE.md`): production's; a born town regenerates from its served `id` and
+   `config`. Ruled: the entropy raise now (7a); in the release a random stored town id and no fast seed-made served value; a typed
+   seed cannot be made secret (two sentences drafted for the owner's veto, in the ids' design); towns already public: the owner's.
+3. **THE SURVEY** (`eleventh/survey/RULINGS-SURVEY-BRANCHES.md`). FINAL session_01ACmDYXK3i6S8ZyRpCKyz4T,
+   `lane/survey-final-wip-2026-11-28` at 6a50fe8c3: owes the reader's items (2, 5 with the calm pool and C8, 7, 8, 3),
+   the stress hook's guard, the per-caller audience tests, the re-sweep, "TIP?". TABLE session_01ACmDYZQfbWcu4j2RvRJtoc,
+   `lane/survey-table-wip-2026-11-28` at e9758f9f6: done; THE JOIN on FINAL's hash (count pins by their doors; two silent
+   mis-merges at 719 where the truth is 720; S-E-3-b, S-E-3-c; the census once). The reader session_01ACmDYZqeXRTGgJvU2nF1xo,
+   `lane/reader-survey-1b-2026-11-28` at f9e44e3be: S-D and S-E STAND; one last read on the join. THEN: the whole suite in four
+   Sonnet shards (`eleventh/shards/`), the landing by `LANDINGS-SIXTH.md`'s procedure.
+4. **THE VOICES** (`eleventh/survey/RULINGS-VOICES-ENGINE.md`, V-9 (1) to (13)). Builder session_01ACmDYYnfA8jrC3qc1vFqvV,
+   `lane/survey-voices-wip-2026-11-28` at 3fad8a1c6: built (1), (2), (3), (4), (12); owes (10) the seat's own card on
+   split-seat towns, (11) four mutants' tests, (13) the `seat-contested` pool on a Holding page (measure and proposal first), the
+   reader's items 5 to 9. Reader session_01ACmDYYFMVJms7Yc6riUtN6, `lane/reader-voices-2-2026-11-29` at c93b48da2: its FINAL on
+   the tip that holds them. THEN the join with the line (`pickKeyOf`), shards, landing; the owner's 60-quote sample.
+5. **124b, A POWER's STORED KIND** (`eleventh/rename/RULINGS-RENAME-BUILD.md`). Builder session_01ACmDYZf5H7Wm25sRmifNnm,
+   `lane/stack-124-rename-wip-2026-11-28` at e8a81a49b: HANDING OVER (`HANDOVER-124b.md`): the `engineChunkLazy` pin;
+   K3-2 (7) (`kind.dmFace`; `kind.leaderless` as WHICH line; `kind.dmArchetype`) NOT BUILT; "TIP? 124b"; its reader. A FRESH
+   SEAT "RENAME-BUILD 2" starts from that tip.
+6. **124c, THE RENAME's TAIL** (same file). Builder session_01ACmDYYbhbh69qncDHSp8Vy, `lane/stack-124c-rename-tail-2026-11-29` at
+   ce0a02d5c: built K5, K6, K2-10, K2-11 (amended: the one reader carries the record's name), K2-12 with (d), K7's
+   guard; owes K10's build (the doubled role), K12 and K11 measures, the preview road, "TIP? 124c", its reader; THEN "THE
+   INSTRUMENT LIVES" (K9: design first; the erosion of 81 rows is its question).
+7. **POINT 125, RANGE** (`twelfth/range/RULINGS-RANGE.md`). Builder session_01ACmDYYNw9Vjenf2Sbmi1oZ, `lane/range-build-2026-11-29`
+   at 58bd0aeb3: the plan ruled; building the two mechanisms with no new line. Words reader
+   session_01ACmDYWuU8bcWuWmoPTDkr2, `lane/reader-range-words-2026-11-29` at NOT ON ORIGIN: the 288 lines, Daily Life's 12 first.
+8. **THE IDS** (`twelfth/RULING-IDS-AT-BIRTH.md`). Design session_01ACmDYZnC9yjaQAjEwZJ6Qr, `lane/ids-design-2026-11-29` at
+   e51197af4 (`docs/chair/2026-11-29/ids/IDS-DESIGN.md`). Ruling reader session_01ACmDYZNLTiZXYciT6Eq2sE,
+   `lane/reader-ids-design-2026-11-29` at NOT ON ORIGIN. NOTHING BUILT BEFORE ITS WORD. Open with the owner later: for old towns, the
+   owner's map and the reader's map differ today; making them one changes one side once.
+9. **NOT STARTED:** COLD-READ-20; THE SHARE VEIL (`lane/veil-56-2026-11-27` 468fd902a; its list in
+   `eleventh/PRERELEASE-ADDED-ELEVENTH.md`: the served record built by allow-list; the stamp's door rule; stale stamps, 362 of 1,800
+   party links; the World Book; veiled faces counting hidden houses; people's ids spelling born names).
+
+## WITH THE OWNER AT THIS MINUTE
+The commit inside LEDGER-LEAK (above). HIS VETO LIST GAINED THIS SESSION: `crisis.rising.6` (four versions), `inn-ordinary.9`
+(four), the calm line C8 ("Little has changed of late, except that people lock up more carefully than they used to."), Very Safe
+vid 8, the stress hook's twin; the two "a stranger" re-wordings; the governments that "decide round a table". HIS SIGNINGS: the
+sizes (124's first paint; 124b's with the pin's delta; `voices-lines` 134,796 B; range's +21,142 raw), the goldens (with the ids'
+and range's re-record), the variant count (the join's figure, 3,193 PLAUSIBLE), K-REG-2's re-record. `PROPOSAL-CUT-LINE.md`:
+section 0 holds his words; "the instrument lives" and the seed's oracle are additions to its section 1.
