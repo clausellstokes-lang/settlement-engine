@@ -15,6 +15,5 @@
   88ea1646c, (ii) a22765492 (the chair's 01:16 wording: chain via mouth or temper). MEASURE-V8.md, V6A-FOR-A-WRITER.md.
 - "IMPORT? f29c9bb6b" SENT 02:47 (tests/lint whole: the line's three only). Since: V-6-a (1) 9d5ac6c21, (2) form (C) 90c8662d7.
   NEXT: a fresh reader reads 732fd8451..; stay for its questions and cures. Scratch probe: /tmp/claude-0/sp (lost on restart).
-- LESSON: a push the remote already holds gives the pre-push hook no ref lines, so it runs the WHOLE `npm run check` (a heavy
-  suite): `git fetch` first; never re-push a pushed tip.
+- LESSON: a push of a tip the remote holds runs the WHOLE `npm run check`: fetch, `git rev-list --count FETCH_HEAD..HEAD` first.
 - NOT MINE (red on 003fd3b07): proseCorpusBytes, proseComposed, siteCoherenceRatchet.
