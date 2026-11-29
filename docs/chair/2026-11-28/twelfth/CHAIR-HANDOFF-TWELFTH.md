@@ -438,3 +438,10 @@ are in the lanes' files (`rename/RULINGS-RENAME-BUILD.md`, `survey/RULINGS-*.md`
   `guild` and `thievesGuild` built under it). **124c: K7 NOT BUILT IN THIS RELEASE** (the product has no house rename; the class
   behind it, a house's kind read from its name in 56 files, is the cost of that door: a guard test and the condition recorded).
   READER VOICES 2 installed; base and tip build.
+- 03:04 UTC on 2026-11-29: **THE OWNER ASKED HOW COMPLEX THIS IS AND THE SHAPES OF THE FINDINGS. ANSWERED: six shapes, not growing:** (1) the served
+  record made by removing things; (2) one thing in two homes; (3) names as identity; (4) meaning by matching wording; (5) test
+  tools blind to what real use sees (producer 2; the corpus's save shape; walks that typed over a field first); (6) the chair's
+  rulings from reading. **THE STOP RULE SAID TO HIM: the leak's PATCH 6 is the last that adds a cure;** after it only a secret on a
+  page a reader can open today enters; the rest goes to the allow-list. THE LEAK's READER ON PATCH 5: LL-6 holds; five unsaid
+  things sent for patch 6 (two docs tests red; the backfill's second count 59 for 36; 9 of 19 mutants survive). VOICES: form (C)
+  at 90c8662d7; `couldSay` without `taken`: no planner change for now.

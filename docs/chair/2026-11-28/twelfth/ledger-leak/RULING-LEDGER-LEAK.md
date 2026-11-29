@@ -252,3 +252,20 @@ by the backfill. MEASURE FIRST: the identity on unedited births (the 60 and 200 
 in the faction, STOP and report. A copy whose person is absent from the served `npcs[]`: withheld. The reader's case as the test,
 red first. 204's header then says exactly what is true.
 **PATCH 6 = LL-7 + LL-8 + LL-9 (b) + LL-10.**
+
+## THE READER ON PATCH 5: LL-6 AMENDED HOLDS; FIVE THINGS THE ACCOUNT DID NOT SAY; PATCH 6 IS THE LAST THAT ADDS A CURE (03:04 UTC on 2026-11-29)
+**HOLDS, by the reader's execution:** LL-6's tests 65 of 65 (9 red on the patch 4 tree); through the screen: stopper 4's case sends
+the frozen copy itself, `at` kept; a mount with no town record keeps the copy; the switch on as master, off clamped. 72 towns: a
+DM-wide copy's 1,242 `secret` keys to 0, EQUAL to a fresh public freeze 72 of 72. The server's read EQUALS `clampHeldSnapshot` on
+96 of 96 rows of 8 shapes (master's chain, as anon). A TOWN NOBODY EDITED IS SERVED BYTE FOR BYTE AS MASTER SERVES IT, 72 of 72 on
+five channels. Its fuzz: the twins equal on 4,000 odd shapes; the sanitizer = `toPublicSafe` whole document 144 of 144.
+**NOT SAID BY THE BUILDER's ACCOUNT, all sent for PATCH 6:** (1) `tests/docs/architectureFreshness.test.js` (2) and
+`tests/docs/docCounts.test.js` (1) RED on patches 2 to 5 ("expected 203 to be 204": `ARCHITECTURE.md`, `docs/CURRENT_STATE.md`
+not moved with the migration). (2) THE BACKFILL's SECOND COUNT IS WRONG SINCE PATCH 4: `public_dm_wide_snapshots` answers 59 where
+36 DM-wide snapshots exist (a plain public copy now differs from its sanitized self too). (3) 9 OF 19 MUTANTS SURVIVE: the whole
+unmatched-copy branch, client and SQL; the SQL twin's `stressors` home and head-key guard. (4) LL-5 moves TWO reader views:
+Systems/Defense 21 lines and World/Relationships 50 lines on 6 towns; nothing else of 45,127 lines. (5) the read costs about 30%
+more than master under PGlite on a snapshot share (7.9 s to 10.3 s over 12 calls).
+**THE STOP RULE (the chair's, said to the owner at 03:0x):** PATCH 6 IS THE LAST PATCH THAT ADDS A CURE. After it a new find enters
+this patch only if it is a secret on a page a reader can open today; anything else is named for the line, where the served record
+is to be built by allow-list.

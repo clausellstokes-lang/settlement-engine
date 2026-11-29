@@ -491,3 +491,12 @@ on 732fd8451..f29c9bb6b: rendered pages at base and tip (the builder rendered no
 re-wording and (B) a new line. RULED FORM (C): `.2`'s transactional KEEPS ITS WORDS ("With shutters closed all day, business happens
 at the back door.") and its declaration is widened to both kinds: `.2`'s other tempers already say the closed-doors subject under
 both. No vetted quote moves; no new sentence; nothing new for the owner's list.
+
+### FORM (C) AT 90c8662d7; `couldSay` WITHOUT `taken` (03:04 UTC on 2026-11-29)
+`crisis.rising` `.2`'s transactional keeps its words; its declaration is the list `slave_revolt, insurgency` (the door reads
+either). The ten insurgency cards leave V-6-a's list (43 to 33, all `crisis.seat`); 8 quotes moved on 4 C towns, 11 on 6 V towns.
+"The slave revolt's `.2` quotes 0 to 0" is BY VACUITY: no slave-revolt card on C or V.
+**`couldSay` WITHOUT `taken`** (the builder, by READING): a speaker whose only sayable lines were all taken earlier on the page
+can be chosen and print nothing; 0 on C and V is by the corpora (pools of 5 or more; a tab speaks at most 3). RULED FOR NOW: no
+planner change (asking with `taken` couples a speaker to other cards' lines, against V-6-b); a planted test of today's behaviour
+(the card silent, the page whole) and the precondition pinned from the data. The second reader is asked for a real town.
