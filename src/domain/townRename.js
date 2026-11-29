@@ -19,12 +19,14 @@
  *     follows the rename through the ledger's own writer (`rekeyUserEditOriginal`), so a revert prints it under the new name
  *     (point 124's cure, the chair's ruling K2-3);
  *   - the AI narrative takes the same rewrite (`townNameRewrite`, read by `lib/narrativeMutations.js :: applyTownRenameToAiData`).
- * A rename back restores the record byte for byte where the new name was in none of the homes before.
+ * A rename back restores the record byte for byte where the new name was in none of the homes before, save that a record
+ * that held no `id` now holds the one it derived before the first rename (K6, point 124c: the id is stored, never re-derived).
  * Pure: the record handed in is never mutated.
  */
 import { substituteWholeWord } from '../lib/wholeWord.js'; // K2-6: the leaf, never `narrativeMutations.js` (a lazy chunk)
 import { isEdited, rekeyUserEditOriginal } from './userEdits.js';
 import { deepClone } from './clone.js';
+import { derivedSettlementIdOf } from './settlementId.js'; // K6: the id a record derives, one rule with the normalize
 
 /** The stored sentence homes of a town's own name, each a top-level key whose value is a sentence. */
 export const TOWN_NAME_SENTENCE_KEYS = Object.freeze(['arrivalScene', 'pressureSentence']);
@@ -119,6 +121,11 @@ export function renameTownInRecord(settlement, oldName, newName) {
   const from = text(oldName);
   const to = text(newName);
   let out = /** @type {Record<string, unknown>} */ ({ ...settlement });
+  // K6 (point 124c): A RECORD WITH NO STORED ID TAKES THE ID IT DERIVES BEFORE ITS NAME CHANGES. The normalize gives an id-less,
+  // seed-less record the hash of its NAME (`settlementId.js :: contentId`); renamed before that id was stored, every later
+  // normalize minted another, and every page keyed on it re-dealt. The four writers of a town's rename all pass here.
+  const heldId = /** @type {{ id?: unknown }} */ (settlement).id;
+  if (to && to !== from && !(typeof heldId === 'string' && heldId !== '')) out.id = derivedSettlementIdOf(/** @type {Record<string, unknown>} */ (settlement));
   if (to || !('name' in out)) out.name = to || out.name;
   const said = townNameRewrite(settlement, from, to);
   if (!said) return /** @type {T} */ (out);
