@@ -33,7 +33,7 @@
 
 import { hookTruthViolations, settlementHookFacts, speakHookTruthfully } from '../coherence/hookTruth.js';
 import { CAST_REASONS, STAND_IN_ROLE, STAND_IN_ROLE_FALLBACK, effectiveCastOf, requiredRolesOf } from './crisisCast.js';
-import { resolveDeclared, lineText } from '../facts/drawDeclared.js';
+import { resolveDeclared, resolveSibling, lineText } from '../facts/drawDeclared.js'; // S-E-3-a: resolveSibling, the print-only gate
 import { factsOf } from '../facts/factsOf.js';
 import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
 import { institutionHouseLabel } from '../display/institutionDisplayName.js';
@@ -395,5 +395,11 @@ export function crisisHookFor(settlement, entry) {
   if (!entry || typeof entry !== 'object') return '';
   const s = /** @type {HookSettlement} */ (settlement && typeof settlement === 'object' ? settlement : {});
   const { cast } = effectiveCastOf(/** @type {never} */ (s), /** @type {never} */ (entry));
-  return slotCrisisHook(str(entry.type), entry.crisisHook, cast, s.npcs);
+  // SURVEY S-E-3-a: the stored hook re-answered on the FINAL record against the print-only set (`stressTypes.js ::
+  // STRESS_TYPE_PRINT_SIBLINGS`): admitted, as stored; refused, its twin; with none admitted, as stored (the birth's rule)
+  const hook = typeof entry.crisisHook === 'string'
+    ? resolveSibling(entry.crisisHook, STRESS_TYPE_PRINT_SIBLINGS, { facts: () => factsOf(/** @type {never} */ (s)), poolId: 'stressTypes:STRESS_TYPE_PRINT_SIBLINGS', surface: 'crisis', drawKind: 'T' })
+    : entry.crisisHook;
+  return slotCrisisHook(str(entry.type), hook, cast, s.npcs);
 }
+import { STRESS_TYPE_PRINT_SIBLINGS } from '../../data/stressTypes.js'; // SURVEY S-E-3-a: the print-only set; at the END, so no cited line moves

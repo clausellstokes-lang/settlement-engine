@@ -784,7 +784,7 @@ function foodSentence(s, eco, fb, fbal, foodBar, foodDeficit, foodSurplus) {
   if (!foodDeficit) {
     if (!foodSurplus) return `What is grown here${fb.importCoverage > 0 && carriers ? ' and brought in' : ''} covers each day's food${Math.round(Number(eco?.foodSecurity?.foodRecord?.storageMonths)) >= 3 ? '.' : ', with nothing to spare against a bad year.'}`;
     const over = fb.surplus / Math.max(1, fb.dailyNeed);
-    return `${name} grows ${over < 0.1 ? 'a little more than it eats' : over < 0.3 ? 'more than it eats' : 'far more than it eats'}, with some to put by against a bad year.`;
+    return `${name} grows ${over < 0.1 ? 'a little more than it eats' : over < 0.3 ? 'more than it eats' : 'far more than it eats'}${storesHeld(s) ? ', with some to put by against a bad year.' : ', though little of it is kept for a bad year.'}`; // S-D F1: the tail reads the stores
   }
   const short = shortWords(fbal.deficitPct, famineOf(s).famine || tradeStoppedHere(s), eco?.foodSecurity?.foodRecord?.band); // 12961: a siege's hunger is here too; X31: the record's band
   if (!(fb.importCoverage > 0) || !carriers) return `No food comes into ${name} by trade.${magic} ${short}`;
@@ -883,3 +883,11 @@ import { factsOf } from '../../../domain/facts/factsOf.js'; import { complexityL
 import { setsWithMarkedHousesWorse } from '../../../domain/display/crisisStoppedRow.js'; // BAR7-ECON item 2 (8g): the service card reads the leaf's worse state of its house
 import { neededNamesShown } from '../../../domain/display/criticalImportsShown.js'; // BAR7-ECON item 7: one good, once, on the needs line
 import { ordinaryIncomeLineOf } from '../../../generators/economy/incomeLineSiblings.js'; // BAR7-ECON (the second reader's point 1): a short twin under no mark prints the trade's ordinary line
+
+// SURVEY S-D F1 (the chair's ruling of 15:45 UTC, 2026-11-28): the surplus tail is chosen by the same `stores` reading
+// `DS-ECO-8::COMFORTABLE#4` declares (`stores: < 3`): the months in store through the one reader, three or more keeps
+// "…, with some to put by against a bad year."; under three (or none of record) "…, though little of it is kept for a bad
+// year.". At the end of the file so no line-keyed register row above it moves.
+import { storesMonthsOf } from '../../../domain/facts/storesMonths.js';
+/** @param {unknown} s the record @returns {boolean} three months or more in store */
+function storesHeld(s) { const m = storesMonthsOf(s); return typeof m === 'number' && m >= 3; }

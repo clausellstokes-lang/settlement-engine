@@ -1,0 +1,25 @@
+/** Finding 7's measure: the lines the PDF's Identity & Daily Life chapter prints (`pdf/sections/IdentityDailyLife.jsx ::
+ * dailyLifeLinesOf`: the page's public slots, `deriveDailyLifeSlot`, no audience, on the record the chapter is handed: the
+ * owner's gated print copy), and whether S4 (the fare) or C3 (the calm recent change) is among them. */
+import { appendFileSync } from 'node:fs';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { withPublicProse } from 'TREE/src/domain/display/publicProse.js';
+import { composePublicProse } from 'TREE/src/components/new/publicProseCompose.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import { printRecordOf } from 'TREE/src/domain/display/printRecord.js';
+import { deriveDailyLifeSlot, DAILY_LIFE_PAGE_SLOTS, DAILY_LIFE_EMPTY_SLOT_TEXT } from 'TREE/src/domain/dailyLife.js';
+const S4 = 'Most households eat well, and what is left over is shared or put by.';
+const C3 = 'It has been a quiet stretch, with nothing out of the ordinary to report.';
+export async function run(plan, out) {
+  await loadGenerationLawPayloads();
+  for (const row of plan) {
+    let line;
+    try {
+      const b = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const s = printRecordOf(withPublicProse(b, composePublicProse(b)), { audience: 'owner' });
+      const lines = DAILY_LIFE_PAGE_SLOTS.map((k) => deriveDailyLifeSlot(k, s)?.text).filter((t) => typeof t === 'string' && t.trim() && t !== DAILY_LIFE_EMPTY_SLOT_TEXT);
+      line = { seed: row.seed, S4: lines.some((t) => t.includes(S4)), C3: lines.some((t) => t.includes(C3)) };
+    } catch (e) { line = { seed: row.seed, error: String(e?.stack || e).slice(0, 400) }; }
+    appendFileSync(out, `${JSON.stringify(line)}\n`);
+  }
+}

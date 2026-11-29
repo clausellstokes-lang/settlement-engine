@@ -101,11 +101,12 @@ const DEFENSE_VULNERABILITY_RE = /fort|milit|wall|garrison|defense|guard|structu
  * defenseProfile aliases.
  *
  * @param {DefenseDisplaySettlement | null | undefined} settlement
+ * @param {{ audience?: 'owner' | 'reader' }} [options] S-D-Y1-e: the page's audience (a DM's own words, `display/ownWords.js`)
  * @returns {string | null}
  */
-export function deriveGuardAssessment(settlement) {
+export function deriveGuardAssessment(settlement, options = {}) { // S-D-Y1-e: `options.audience`, the page's (a DM's own words by `display/ownWords.js`)
   const value = settlement?.economicState?.safetyProfile?.guardEffectivenessDesc;
-  return typeof value === 'string' && value.trim() ? guardLineAsPrinted(value.trim(), settlement) : null; // BAR5-SAFETY: below
+  return typeof value === 'string' && value.trim() ? guardLineAsPrinted(value.trim(), settlement, options.audience) : null; // BAR5-SAFETY: below
 }
 
 /**
@@ -954,26 +955,28 @@ function ringNoteAmongRivalGangs(row, settlement) {
 
 // ── BAR5-SAFETY (LAW 2's L2.law.collapsed, the audit's C42116; vetoable by the owner) ── at the END: no line above moves.
 import { diffuseNoteAsPrinted, fundingReasonAsPrinted, guardLineUnderTheForce, guardLineUnderTheLaw, safetyLineAsPrinted } from './guardLineUnderTheLaw.js'; // BAR6-CRIME: the four readers after the first
-import { isEdited } from '../userEdits.js';
+import { isOwnWords } from './ownWords.js'; // S-D-Y1-e: a DM's own words, the ledger on the owner's page, the stamp on a reader's
 /**
  * The guard assessment as printed: a line that says how a wrong is answered reads the law's band the page prints
  * (`guardLineUnderTheLaw.js`); a DM's own line (an edited field, `userEdits.js`) is returned as written.
- * @param {string} text @param {unknown} settlement @returns {string}
+ * @param {string} text @param {unknown} settlement @param {'owner' | 'reader' | undefined} [audience] S-D-Y1-e: the page's @returns {string}
  */
-function guardLineAsPrinted(text, settlement) {
-  return isEdited(/** @type {never} */ (settlement), 'economicState.safetyProfile.guardEffectivenessDesc') ? text : guardLineUnderTheForce(guardLineUnderTheLaw(text, settlement), settlement); // BAR6-CRIME (d) (h): the force that keeps order
+function guardLineAsPrinted(text, settlement, audience) {
+  return isOwnWords(settlement, 'economicState.safetyProfile.guardEffectivenessDesc', audience) ? text : guardLineUnderTheForce(guardLineUnderTheLaw(text, settlement), settlement); // BAR6-CRIME (d) (h): the force that keeps order
 }
 
 // ── BAR6-CRIME (BRIEF-BAR6 (a) (c) (d); vetoable by the owner) ── at the END: no line above moves.
 /**
  * THE SAFETY LINE AS PRINTED (the Defense tab's public-order paragraph, `safetyProfile.safetyDesc`): its foothold clause and
  * its force read the finished record (`guardLineUnderTheLaw.js :: safetyLineAsPrinted`); a DM's own line is returned as written.
- * @param {DefenseDisplaySettlement | null | undefined} settlement @returns {string | null}
+ * @param {DefenseDisplaySettlement | null | undefined} settlement
+ * @param {{ audience?: 'owner' | 'reader' }} [options] S-D-Y1: the audience (none stated: the Very Safe sentence as stored)
+ * @returns {string | null}
  */
-export function deriveSafetyLine(settlement) {
+export function deriveSafetyLine(settlement, options = {}) {
   const value = /** @type {{ safetyDesc?: unknown } | undefined} */ (settlement?.economicState?.safetyProfile)?.safetyDesc;
   if (typeof value !== 'string' || !value) return null;
-  return isEdited(/** @type {never} */ (settlement), 'economicState.safetyProfile.safetyDesc') ? value : safetyLineAsPrinted(value, settlement);
+  return isOwnWords(settlement, 'economicState.safetyProfile.safetyDesc', options.audience) ? value : /** @type {string} */ (verySafeLineShown(safetyLineAsPrinted(value, settlement), settlement, options)); // S-D-Y1: the Very Safe sentence, read on the record by the audience stated
 }
 /**
  * (f) LAW 8's 8e.crime (C8633): AN OPERATION THE DEFENSE BLOCK LISTS READS ITS HOUSE'S MARK. The block lists the safety
@@ -1004,3 +1007,4 @@ function diffuseUnderCoordinatedWave(row, settlement) {
   return note === row.note ? row : Object.freeze({ ...row, note });
 }
 import { beastsReadinessOf } from '../facts/beastsReadiness.js'; // P9 (RULING G22): the beasts grade read against the need; at the end of the file, so no cited line moves
+import { verySafeLineShown } from './verySafeLineShown.js'; // S-D-Y1: the Very Safe sentence on the finished record; at the end of the file, so no cited line moves

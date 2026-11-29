@@ -1,0 +1,66 @@
+/**
+ * S-E census harness. Per plan row: the born record's hash; the reader's description of every house a shared page shows
+ * (the party link, the default veil; and the gallery, every house shown); the owner's History open threads the gate closes
+ * (events whose stored record holds an open thread the gated record does not); the Defense copies matched to an edited house
+ * (catalogue id + name unique on the roster, the S-A-5 rule; and by name alone where the copy carries no catalogue id and one
+ * roster house holds the name, S-E-5). Run on the pre-S-E tree and the tip; S-E-2's count is their diff.
+ * (2026-11-28, the resumed seat) S-D-Y1-d: for a town that stores the Very Safe sentence, its safety line on the reader's
+ * party link and gallery page and on the owner's page (`deriveSafetyLine`, the audience stated), and whether a wave stands.
+ */
+import { createHash } from 'node:crypto';
+import { appendFileSync } from 'node:fs';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { withPublicProse } from 'TREE/src/domain/display/publicProse.js';
+import { composePublicProse } from 'TREE/src/components/new/publicProseCompose.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import { toPublicSafe } from 'TREE/src/domain/display/publicSafe.js';
+import { galleryPayloadFor, projectShareVeil, writeShareVeil } from 'TREE/src/domain/display/galleryVeil.js';
+import { institutionDescShown } from 'TREE/src/domain/display/institutionDescShown.js';
+import { printRecordOf } from 'TREE/src/domain/display/printRecord.js';
+import { eventHasOpenThread } from 'TREE/src/domain/display/historyOpenThreads.js';
+import { deriveSafetyLine } from 'TREE/src/domain/display/defenseDisplay.js';
+import { crimeWaveStands } from 'TREE/src/domain/facts/lawBand.js';
+
+import WATCH from './watch-lines.json';
+import { isHideableHouse } from 'TREE/src/domain/people/cardVeil.js';
+import { criminalStructureKeyOf } from 'TREE/src/domain/facts/criminalStructureKey.js';
+/** a corpus line as a pattern over the printed text: every {slot} any run of characters */
+const WATCH_RE = WATCH.map((l) => ({ id: l.id, re: new RegExp(l.text.split(/\{[a-z]+\}/i).map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[^.]*?')) }));
+const stringsOf = (v, out = []) => { if (typeof v === 'string') out.push(v); else if (Array.isArray(v)) v.forEach((x) => stringsOf(x, out)); else if (v && typeof v === 'object') Object.values(v).forEach((x) => stringsOf(x, out)); return out; };
+
+const VS = /Visitors can walk anywhere at any hour, and there is little crime/;
+
+const sha = (v) => createHash('sha256').update(JSON.stringify(v)).digest('hex');
+const descs = (served) => (served.institutions || []).map((i) => `${i.name}=${institutionDescShown(i, served, { audience: 'reader' })}`);
+
+export async function run(plan, out) {
+  await loadGenerationLawPayloads();
+  for (const row of plan) {
+    let line;
+    try {
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const recordHash = sha(born);
+      const s = withPublicProse(born, composePublicProse(born));
+      const link = projectShareVeil(toPublicSafe(s), writeShareVeil(null, []));
+      const gallery = galleryPayloadFor(s);
+      const gated = printRecordOf(s, { audience: 'owner' });
+      const ev = s.history?.historicalEvents || []; const gev = gated.history?.historicalEvents || [];
+      const histClosed = ev.filter((e, k) => eventHasOpenThread(e, s.history) && !eventHasOpenThread(gev[k] || e, gated.history)).length;
+      const roster = s.institutions || [];
+      const count = (key) => roster.reduce((m, h) => { const k = key(h); if (k) m.set(k, (m.get(k) || 0) + 1); return m; }, new Map());
+      const ids = count((h) => (h.catalogId && h.name ? `${h.catalogId}\u0000${h.name}` : null));
+      const names = count((h) => (typeof h.name === 'string' && h.name.trim() ? h.name.trim() : null));
+      const copies = Object.values(s.defenseProfile?.institutions || {}).flatMap((rows) => (Array.isArray(rows) ? rows : []));
+      const byId = copies.filter((c) => c.catalogId && c.name && ids.get(`${c.catalogId}\u0000${c.name}`) === 1).length;
+      const noCat = copies.filter((c) => !c.catalogId);
+      const byName = noCat.filter((c) => typeof c.name === 'string' && names.get(c.name.trim()) === 1).length;
+      const vs = VS.test(String(s.economicState?.safetyProfile?.safetyDesc || ''))
+        ? { wave: crimeWaveStands(s), reader: deriveSafetyLine(link, { audience: 'reader' }), readerGallery: deriveSafetyLine(gallery, { audience: 'reader' }), owner: deriveSafetyLine(s, { audience: 'owner' }) } : null;
+      const stamp = stringsOf(s.publicProse).join('\n');
+      const stampLines = WATCH_RE.filter((w) => w.re.test(stamp)).map((w) => w.id);
+      const crimeFacts = { structure: criminalStructureKeyOf(s) ?? 'none', hideableCriminal: (s.institutions || []).filter((i) => isHideableHouse(i)).map((i) => i.name), crimeWave: crimeWaveStands(s) };
+      line = { seed: row.seed, recordHash, vs, stampLines, crimeFacts, link: descs(link), gallery: descs(gallery), histClosed, copies: copies.length, noCat: noCat.length, matchedBefore: byId, matchedAfter: byId + byName };
+    } catch (e) { line = { seed: row.seed, error: String(e?.stack || e).slice(0, 800) }; }
+    appendFileSync(out, `${JSON.stringify(line)}\n`);
+  }
+}

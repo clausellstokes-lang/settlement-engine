@@ -94,7 +94,7 @@ describe('BAR7-ORDER: the siege\'s order clause reads the law band at print; the
       const t = town(seed);
       if (lawBandOf(t) !== 'collapsed') return;
       collapsed += 1;
-      const printed = String(deriveSafetyLine(t) ?? '');
+      const printed = String(deriveSafetyLine(t, { audience: 'owner' }) ?? '');
       expect(orderKept(printed), `${seed}: the audit's pattern`).toEqual([]);
       expect(SIEGE_ORDER_FRAME.frame.test(printed), `${seed}: the declared clause beside Collapsed`).toBe(false);
     });
@@ -109,11 +109,11 @@ describe('BAR7-ORDER: the siege\'s order clause reads the law band at print; the
     expect(stored, 'C5430: the draw is not moved').toContain(`${SUBJECTS[0]}${TAIL}`);
     const twin = SIEGE_ORDER_FRAME.twin(/** @type {RegExpExecArray} */ (SIEGE_ORDER_FRAME.frame.exec(stored))[1]);
     expect(twin, 'the garrison\'s own twin').toBe(`${SUBJECTS[0].split(' keeps ')[0]} holds out, but order among the people has gone, and things get worse as the food runs down`);
-    expect(deriveSafetyLine(t), 'the twin prints instead').toContain(twin);
-    expect(orderKept(String(deriveSafetyLine(t)))).toEqual([]);
+    expect(deriveSafetyLine(t, { audience: 'owner' }), 'the twin prints instead').toContain(twin);
+    expect(orderKept(String(deriveSafetyLine(t, { audience: 'owner' })))).toEqual([]);
     const edited = structuredClone(t);
     applyUserEdit(edited, 'economicState.safetyProfile.safetyDesc', stored);
-    expect(deriveSafetyLine(edited), 'a DM\'s own line is printed as written').toBe(stored);
+    expect(deriveSafetyLine(edited, { audience: 'owner' }), 'a DM\'s own line is printed as written').toBe(stored);
   }, 600_000);
 
   test('(c) KEEP: above Collapsed each siege clause prints as drawn', () => {
@@ -132,7 +132,7 @@ describe('BAR7-ORDER: the siege\'s order clause reads the law band at print; the
     const failures = collectSeedFailures(FAMILIES_UNHELD_TOWNS, (seed) => {
       const t = town(seed);
       expect(familiesHeld(t), `${seed}: the record holds no such party`).toBe(false);
-      expectPresentThenAbsent(String(t.economicState.safetyProfile.guardEffectivenessDesc), String(deriveGuardAssessment(t) ?? ''), 'The old families', `${seed}: stored, then printed`);
+      expectPresentThenAbsent(String(t.economicState.safetyProfile.guardEffectivenessDesc), String(deriveGuardAssessment(t, { audience: 'owner' }) ?? ''), 'The old families', `${seed}: stored, then printed`);
     });
     expectNoSeedFailures(failures);
     const drawn = Object.keys(GUARD_LAW_SIBLINGS)[0];
@@ -151,7 +151,7 @@ describe('BAR7-ORDER: the siege\'s order clause reads the law band at print; the
       const drawn = `${k}${TAIL}. People quarrel over rations.`;
       t.economicState.safetyProfile.safetyDesc = drawn;
       const verb = heads[i] === 'Those holding the place' ? 'hold' : 'holds';
-      const printed = String(deriveSafetyLine(t));
+      const printed = String(deriveSafetyLine(t, { audience: 'owner' }));
       expect(printed, k).toBe(`${heads[i]} ${verb} out, but order among the people has gone, and things get worse as the food runs down. People quarrel over rations.`);
       expectPresentThenAbsent(drawn, printed, `${k}${TAIL}`, `${heads[i]}: the drawn clause, then its twin`);
     }
@@ -202,8 +202,8 @@ describe('BAR7-ORDER: the siege\'s order clause reads the law band at print; the
       expect(familiesWordAnywhere(t), `${seed}: a families word on the record, hooks and all`).toBe(true);
       expect(familiesWordAnywhere(bare), `${seed}: the hook is the ONLY families word`).toBe(false);
       const stored = String(t.economicState.safetyProfile.guardEffectivenessDesc);
-      const printed = String(deriveGuardAssessment(t) ?? '');
-      expect(printed, `${seed}: prints as the place with no such hook prints`).toBe(String(deriveGuardAssessment(bare) ?? ''));
+      const printed = String(deriveGuardAssessment(t, { audience: 'owner' }) ?? '');
+      expect(printed, `${seed}: prints as the place with no such hook prints`).toBe(String(deriveGuardAssessment(bare, { audience: 'owner' }) ?? ''));
       expectPresentThenAbsent(stored, printed, /** @type {RegExpExecArray} */ (PARTY_WORDS.exec(stored))[0], `${seed}: stored, then printed`);
       expect(printed, `${seed}: every place's words`).toMatch(/\bThe neighbours\b|\bthe heads of households\b/);
     });
@@ -212,8 +212,8 @@ describe('BAR7-ORDER: the siege\'s order clause reads the law band at print; the
     const holder = town('r2r-village-58');
     expect(lawBandOf(holder)).toBe('collapsed');
     expect(holder.history.currentTensions.some((/** @type {any} */ x) => /\bold families\b/i.test(JSON.stringify([x?.description, x?.specificIssue, x?.factions]))), 'r2r-village-58: a tension\'s sides name the old families').toBe(true);
-    const printed = String(deriveGuardAssessment(holder) ?? '');
+    const printed = String(deriveGuardAssessment(holder, { audience: 'owner' }) ?? '');
     expect(printed, 'r2r-village-58: the families\' line').toMatch(PARTY_WORDS);
-    expect(String(deriveGuardAssessment(withoutHooks(holder)) ?? ''), 'r2r-village-58: the hooks do not hold it').toBe(printed);
+    expect(String(deriveGuardAssessment(withoutHooks(holder), { audience: 'owner' }) ?? ''), 'r2r-village-58: the hooks do not hold it').toBe(printed);
   }, 600_000);
 });

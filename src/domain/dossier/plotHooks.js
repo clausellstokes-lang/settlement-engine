@@ -473,7 +473,8 @@ const CRISIS_LINK_KINDS = new Set(['npc', 'faction']);
 
 /**
  * @param {PlotHookSettlement} [settlement]
- * @param {{ retention?: boolean }} [options] `retention: true` engages the HK-2
+ * @param {{ retention?: boolean, gate?: ((text: string, where: { kind: 'npc' } | { kind: 'event', type: unknown }) => string | null) | null }} [options]
+ *   `gate`: SURVEY S-A-2's re-answer of a stored hook, injected by the caller (none: as handed). `retention: true` engages the HK-2
  *   theme-retention layer (src/domain/dossier/hookRetention.js). It is OFF by
  *   default and every existing caller leaves it off, so this function's output
  *   is byte-identical to its pre-HK-2 output — see the seam note at the tail.
@@ -517,9 +518,14 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   // each card carries ONE, drawn at birth by its house's title (people/poolMap.js :: hookPoolFor);
   // its party is the person. `links` stays beside `parties` so the surfaces render until PEOPLE-5
   // reads `parties`.
+  // SURVEY S-A-2: a hook stored at birth is re-answered on the FINAL record by the gate the CALLER injects
+  // (`storedHookShown.js :: storedHookGate`, through `collectPlotHooksShown`); with none, the hooks print as handed (a
+  // reader's page; the PDF worker and the Foundry module, handed a record already gated: `display/printRecord.js`).
+  const gate = typeof options.gate === 'function' ? options.gate : null;
+  const onFinal = (/** @type {unknown} */ text, /** @type {{ kind: 'npc' } | { kind: 'event', type: unknown }} */ where) => (gate && typeof text === 'string' ? gate(text, where) : text);
   (settlement.npcs || []).forEach((npc) => {
     (npc.plotHooks || []).forEach((hook) => push(hooks, {
-      text: plotHookText(hook),
+      text: onFinal(plotHookText(hook), { kind: 'npc' }),
       source: npc.name || 'NPC',
       role: npc.role || npc.title || '',
       sub: [
@@ -607,7 +613,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   (settlement.history?.historicalEvents || []).forEach((event) => {
     const label = EVENT_LABELS[/** @type {keyof typeof EVENT_LABELS} */ (event.type)] || EVENT_LABELS.political;
     (event.plotHooks || []).forEach((hook) => push(hooks, {
-      text: plotHookText(hook),
+      text: onFinal(plotHookText(hook), { kind: 'event', type: event.type }),
       source: `${label} Event`,
       role: event.yearsAgo ? `${event.yearsAgo}y ago` : '',
       sub: event.anchored ? 'Still affecting this settlement' : null,

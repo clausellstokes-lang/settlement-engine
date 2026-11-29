@@ -118,13 +118,13 @@ describe('G56 (1): the engine\'s older safety sentence is trimmed as the current
   const record = { powerStructure: { stability: 'No stable governing authority' } };
   test('the older wording (written until 2026-11-09) drops its opening clause', () => {
     const old = 'No stable governing authority. Enforcement is inconsistent; which faction controls a district determines what rules apply.';
-    expect(safetyLineSaidOnce(old, record)).toBe('Enforcement is inconsistent; which faction controls a district determines what rules apply.');
+    expect(safetyLineSaidOnce(old, record, { audience: 'owner' })).toBe('Enforcement is inconsistent; which faction controls a district determines what rules apply.');
   });
   test('control: the current wording is trimmed as before, and an owner\'s own line is not', () => {
-    expect(safetyLineSaidOnce('No stable governing authority. Enforcement is inconsistent; which power controls a district determines what rules apply.', record))
+    expect(safetyLineSaidOnce('No stable governing authority. Enforcement is inconsistent; which power controls a district determines what rules apply.', record, { audience: 'owner' }))
       .toBe('Enforcement is inconsistent; which power controls a district determines what rules apply.');
     const own = 'No stable governing authority; the three farms each keep their own peace.';
-    expect(safetyLineSaidOnce(own, record)).toBe(own);
+    expect(safetyLineSaidOnce(own, record, { audience: 'owner' })).toBe(own);
   });
 });
 
