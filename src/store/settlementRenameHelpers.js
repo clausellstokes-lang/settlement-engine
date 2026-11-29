@@ -82,6 +82,8 @@ export function renameSettlementImpl(get, set, id, newName) {
   let recorded = false;
   let persist = null; let renamed = /** @type {{ saveId: string, oldName: string } | null} */ (null); // K2 (K2-1): the AI narrative follows, as the person's and the power's renames do
   /** @type {unknown[]} */ const renamedCampaignIds = []; // K2-12: the campaign rows the rename wrote
+  // K2-12 (d): where the campaigns are not in memory yet, the campaign half waits for the loader (below)
+  const campaignsInMemory = get().campaignsLoaded === true; let deferredCampaignRename = /** @type {{ saveId: unknown, oldName: string } | null} */ (null);
   set(state => {
     const idx = state.savedSettlements.findIndex(s => String(s.id) === String(id));
     const isActive = String(state.activeSaveId || '') === String(id);
@@ -146,22 +148,9 @@ export function renameSettlementImpl(get, set, id, newName) {
       };
     }
 
-    // POINT 124c (K2-12): THE CAMPAIGN's STORES FOLLOW IN THE SAME ACT. A DM's rename corrects the name; it is not an event in the
-    // world, so no campaign page may keep the old one (the news printed "Quillmarsh: In Spitzmark, …"), and the news's metronome
-    // matches a repeat by its stored headline. Every campaign the town is a MEMBER of (active or archived; one it left is not
-    // written) takes the record's own rule over all its towns' names (`townRename.js :: renameTownInCampaign`).
-    if (save && oldName) {
-      const sid = String(save.id);
-      const campaigns = Array.isArray(state.campaigns) ? state.campaigns : [];
-      for (let ci = 0; ci < campaigns.length; ci += 1) {
-        const c = campaigns[ci];
-        const memberIds = Array.isArray(c?.settlementIds) ? c.settlementIds.map(String) : [];
-        if (!memberIds.includes(sid)) continue;
-        const members = state.savedSettlements.filter((sv) => memberIds.includes(String(sv?.id))).map((sv) => (String(sv.id) === sid ? save.settlement : sv.settlement));
-        const next = renameTownInCampaign(c, oldName, trimmed, campaignOtherNames(members, oldName));
-        if (next !== c) { campaigns[ci] = next; renamedCampaignIds.push(c.id); }
-      }
-    }
+    // POINT 124c (K2-12): THE CAMPAIGN's STORES FOLLOW IN THE SAME ACT (`renameTownInMemberCampaigns`, below).
+    if (save && oldName && campaignsInMemory) renamedCampaignIds.push(...renameTownInMemberCampaigns(state, save.id, oldName, trimmed));
+    else if (save && oldName) deferredCampaignRename = { saveId: save.id, oldName };
 
     if (isActive && state.settlement) {
       state.settlement = renameTownInRecord(state.settlement, state.settlement.name || oldName, trimmed);
@@ -174,8 +163,47 @@ export function renameSettlementImpl(get, set, id, newName) {
   // R2: a change-queue flush replays renameSettlement and owns the single
   // atomic commit, so defer this row's cloud write while suppressed.
   if (renamedCampaignIds.length) persistCampaignState(get(), renamedCampaignIds.length === 1 ? renamedCampaignIds[0] : renamedCampaignIds); // K2-12
+  // K2-12 (d), the twelfth chair's ruling of 02:52 UTC: THE CAMPAIGN HALF WAITS FOR THE LOADER. The record's rename stays
+  // synchronous; the campaigns' rewrite is chained on `loadCampaigns()`'s own promise (the store's entry shares the load in flight,
+  // `campaignEntryDelegates.js`), so renames made before it resolves reach the campaign in their order. A FAILED load writes
+  // nothing (a named limit: with the campaigns loaded, renaming the town back and forward once rewrites the old name).
+  const pending = deferredCampaignRename; const loadCampaigns = get().loadCampaigns;
+  if (pending && get().auth?.tier !== 'anon' && typeof loadCampaigns === 'function') {
+    Promise.resolve(loadCampaigns()).then(() => {
+      if (get().campaignsLoaded !== true) return;
+      /** @type {unknown[]} */ let ids = [];
+      set((state) => { ids = renameTownInMemberCampaigns(state, pending.saveId, pending.oldName, trimmed); });
+      if (ids.length) persistCampaignState(get(), ids.length === 1 ? ids[0] : ids);
+    }).catch(() => {});
+  }
   if (persist && !get().flushSuppressPersist) persistSaveUpdate(id, persist); if (renamed?.oldName) get().applyCosmeticRename?.({ saveId: renamed.saveId, oldName: renamed.oldName, newName: trimmed, kind: 'town' });
   return recorded;
+}
+
+/**
+ * POINT 124c (K2-12): THE CAMPAIGN's STORES FOLLOW A TOWN's RENAME. A DM's rename corrects the name; it is not an event in the
+ * world, so no campaign page may keep the old one (the news printed "Quillmarsh: In Spitzmark, …"), and the news's metronome
+ * matches a repeat by its stored headline. Every campaign the town is a MEMBER of (active or archived; one it left is not
+ * written) takes the record's own rule over all its towns' names (`townRename.js :: renameTownInCampaign`). Run inside a store
+ * producer (an Immer draft); hands back the ids of the campaigns it rewrote, for the campaign store's own writer.
+ * @param {any} state the store's draft @param {unknown} saveId the renamed town's save @param {string} oldName @param {string} newName
+ * @returns {unknown[]}
+ */
+function renameTownInMemberCampaigns(state, saveId, oldName, newName) {
+  const sid = String(saveId);
+  /** @type {unknown[]} */ const ids = [];
+  const campaigns = Array.isArray(state.campaigns) ? state.campaigns : [];
+  for (let ci = 0; ci < campaigns.length; ci += 1) {
+    const c = campaigns[ci];
+    const memberIds = Array.isArray(c?.settlementIds) ? c.settlementIds.map(String) : [];
+    if (!memberIds.includes(sid)) continue;
+    // the renamed town's record speaks under its OLD name here (its other names are the same), so it shields nothing of its own
+    const members = (state.savedSettlements || []).filter((sv) => memberIds.includes(String(sv?.id)))
+      .map((sv) => (String(sv.id) === sid ? { ...sv.settlement, name: oldName } : sv.settlement));
+    const next = renameTownInCampaign(c, oldName, newName, campaignOtherNames(members, oldName));
+    if (next !== c) { campaigns[ci] = next; ids.push(c.id); }
+  }
+  return ids;
 }
 
 /**
