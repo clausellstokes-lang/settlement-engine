@@ -869,3 +869,11 @@ exact on 1,800 births, else `kind.sovereign` with the same proof. (3) causalStat
 simulation number): routed, red first. (4) The regen: route what a key answers; the rest is REGEN's LIMIT, with its readers and counts. R4:
 the Tonight want's 18-word cap counts as the name itself; A30's honorific is a LIMIT until W-10's ids give its draw a stable key (the ids lane
 to be told) unless it reads the form.
+**20:17 UTC on 2026-11-29: READER 124c's FIVE FURTHER FINDINGS (CONFIRMED; probe at 7aa8abe77), RULED:** (A) `campaignState.eventLog` (the line's too:
+"Merchant Guilds took power in Koltun by coup." keeps the old name, 18 of 18, on the Chronicle, the shared chronicle, the PDF, Foundry) IN SCOPE: the same shielded
+rewrite, the rename's own record ("X is now known as Y.") exempt; red first. (B) **K11 WITHDRAWN**: on the served road the map member has no
+`_config` and no `_seed` (sanitizer 210, pglite) and its tick is refused at staging (`no_seed`): 82b21595f reverted unless the corrected K2-11 needs part of it; its
+limit struck; the refused tick goes to the prerelease list as the line's. (C) K2-11 amended carried a name the TICK wrote (a born town's
+regeneration kept its name where the base draws afresh, 3 of 3): the one reader carries a name ONLY when the owner set it by a rename (a mark the rename writes);
+born regenerations 600 + 600 equal the base. (D) the map-imported road (column read) gets the same reader and mark. (E) K12's filed patch is NOT sound
+(ledger value and original not rewritten on DM-edited homes, 49 of 49; `NPC_NON_CASCADED_SURFACES` stale): amended on file, kept out of the tree, still the owner's.
