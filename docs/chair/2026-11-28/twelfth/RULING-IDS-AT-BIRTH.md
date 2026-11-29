@@ -115,3 +115,8 @@ power removed and born again (a new eid by rule); 0 on another entity, 0 duplica
 re-derived. The occurrence belt never fires on the corpora.
 **THE DESIGN IS FINAL FOR THE BUILD:** `lane/ids-design-2026-11-29` at 54fa60fd9 (`docs/chair/2026-11-29/ids/IDS-DESIGN.md`,
 STATE.md). THE BUILD's OWN READER JUDGES A4's mechanism on the built tree.
+
+## ADDED 20:14 UTC on 2026-11-29: A DRAW THAT IS KEYED ON A NAME
+124b's A30: an occupier person's honorific is drawn on the power's name, so a rename re-draws the title ("Governor" to "Military Governor").
+If 124b's builder confirms the draw is keyed on the name, the ids build gives that draw the power's `eid` as its key, and so does every other
+draw found keyed on a renameable name. The ids lane lists them.

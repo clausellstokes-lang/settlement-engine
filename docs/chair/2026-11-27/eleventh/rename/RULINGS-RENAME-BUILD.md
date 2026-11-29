@@ -860,3 +860,12 @@ on 1,800. Two more of the class, RULED TO ROUTE in R2: R5 the coup's kept form (
 NAME at tick time: born keeps C 381 of 647, V 279 of 630; renamed 0); R6 powerStrata's claimants by /claimant/i. K8's A30 (the occupier's
 person "Governor" to "Military Governor") routed or shown to be a ruled exception. (c) intended under R3: plain keys travel, dm-prefixed keys owner-only,
 the guard decides by prefix (one line in the TIP). (b) the 05:58 premise for office and ruler: HELD for the reader's drop numbers.
+**20:14 UTC on 2026-11-29: R2 RULINGS (RENAME-BUILD 3's question).** Families cure 524ed3ac3 / cc6f6e848 accepted. (1) `kind.form` = { row: formKindOf(born form),
+family: officeFamilyOfForm(born form) } on the governing power only: ACCEPTED, travels; `crowned` / `appointed` derived from the family by
+one reader; holderOf (officeKind, rule; 24 Feudal Stewardships, 6 Royal Authority cities), keepsForm / pairLicense, cardPowers' caretaker and the
+regen's APPOINTED_GOVERNMENTS / OFFICE_TITLES / mintTitles routed through it; a coup's re-formed seat gets its form from the coup's own writer
+(A3), never copied; proof: `kind.form` equals today's name readers at birth on C and V, 0 differences. (2) `sovereign` from the form's family if
+exact on 1,800 births, else `kind.sovereign` with the same proof. (3) causalState's law-and-order ±8 is NOT under A5 (a rename may not move a
+simulation number): routed, red first. (4) The regen: route what a key answers; the rest is REGEN's LIMIT, with its readers and counts. R4:
+the Tonight want's 18-word cap counts as the name itself; A30's honorific is a LIMIT until W-10's ids give its draw a stable key (the ids lane
+to be told) unless it reads the form.
