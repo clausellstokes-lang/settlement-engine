@@ -80,6 +80,7 @@ import { cardInstitutionVeilOf } from '../people/cardPowers.js';
 import { contestKindOf, formKindOf, isVeiledRow, ownKindOf } from './seatTable.js';
 import { officeFamilyOfForm, officeTitleOf, officeWordInfo } from '../../data/cultureOfficeTitles.js';
 import { storedFormOf } from '../facts/powerKind.js'; // R2: the governing row's stored form
+import { CROWN_SEAT_FORM } from './formPatterns.js';
 
 /** @typedef {import('../rulingPower.js').RulingFaction} RulingFaction */
 /** @typedef {import('../dossier/seatHolder.js').SeatNpc} SeatNpc */
@@ -108,8 +109,8 @@ export const APPOINTED_SEAT_FORMS = Object.freeze([
   'Noble Regency', 'Foreign Stewardship', 'Foreign Administration', 'Occupation Authority', 'Martial Administration',
 ]);
 
-/** The one form RULINGS (c) reads as the sovereign's own seat, and so the one form a crown sits on today. */
-const CROWN_SEAT_FORM = 'Royal Authority';
+// The one form RULINGS (c) reads as the sovereign's own seat (CROWN_SEAT_FORM) lives in `seat/formPatterns.js` (R2: one home with
+// the writer of the stored form, `seat/formVerdicts.js`).
 
 /** The kinds that make no seat "of a kind" (R3 reads none of them). @type {ReadonlyArray<string>} */
 const NO_SEAT_KIND = Object.freeze([A.GOVERNMENT, A.OTHER, A.CRIMINAL]);
@@ -123,12 +124,15 @@ const bareForm = (form) => String(form ?? '').trim().replace(/ Ascendant$/, '');
  * the sovereign row's word at that size is a crown word (`officeWordInfo(word).crown`, read on the base ladder: a
  * culture changes the WORD, never the hat, CS22 (e)). A size the ladder does not hold reads crowned (fail closed: the
  * keeper is then refused, never named).
- * @param {unknown} form @param {unknown} tier @returns {boolean}
+ * @param {unknown} form @param {unknown} tier
+ * @param {import('../facts/powerKind.js').SeatForm | null} [stored] the governing row's stored form (it answers first)
+ * @returns {boolean}
  */
-export function isCrownedForm(form, tier) {
+export function isCrownedForm(form, tier, stored = null) {
   const bare = bareForm(form);
-  if (officeFamilyOfForm(bare) === 'sovereign') return true;
-  if (bare !== CROWN_SEAT_FORM) return false;
+  // R2 (the chair's ruling of 20:35 UTC on 2026-11-29): a renamed seat answers the form's half by its stored verdicts
+  if (stored ? stored.family === 'sovereign' : officeFamilyOfForm(bare) === 'sovereign') return true;
+  if (stored ? stored.crown !== true : bare !== CROWN_SEAT_FORM) return false;
   const word = officeTitleOf({ family: 'sovereign', tier: String(tier ?? '').toLowerCase() });
   return word === null || officeWordInfo(word)?.crown === true;
 }
@@ -255,7 +259,7 @@ export function holderOf(settlement, options) {
 
   // THE PERSON: the seat's candidates, less the ousted, less (for the reader) a veiled face; on a crowned seat, never
   // its taker's keeper.
-  const crown = takerName !== null && isCrownedForm(form, settlement.tier);
+  const crown = takerName !== null && isCrownedForm(form, settlement.tier, stored);
   const person = seatCandidatesOf(settlement).find((npc) => !(/** @type {{ ousted?: unknown }} */ (npc)).ousted
     && !(reader && cardInstitutionVeilOf(npc) === 'veiled')
     && !(crown && takerName !== null && rankIn(npc, takerName) === 1)) || null;

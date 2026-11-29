@@ -79,7 +79,7 @@ const EXEMPT = Object.freeze({
   'src/domain/people/stressPowerFaces.js': { count: 2, reason: 'routed (K3-2 (7)) — the crisis face: kind.dmFace answers first (44); faceRowsOfName (64) is the name rule itself, the writer\'s input and the fallback for a power that holds no kind' },
   'src/domain/roles/roleClass.js': { count: 1, reason: IDENTITY },
   'src/domain/seat/seatCircumstances.js': { count: 1, reason: ROUTED4('an outside creditor by /creditor/: kind.creditor') },
-  'src/domain/seat/holderOfSeat.js': { count: 3, reason: `routed (R2, the chair's ruling (1) of 20:17 UTC on 2026-11-29) — the seat's FORM: the governing row's stored kind.form answers the office kind (formKindOf, 247) and R5 (the appointed family, APPOINTED_SEAT_FORMS, 294) first; ${ASKED('`crowned` (isCrownedForm, 258): Royal Authority, one form of the appointed family')}` },
+  'src/domain/seat/holderOfSeat.js': { count: 3, reason: 'routed (R2, the chair\'s rulings of 20:17 and 20:35 UTC on 2026-11-29) — the seat\'s FORM: the governing row\'s stored kind.form answers the office kind (row: formKindOf), R5 (family: the appointed family, APPOINTED_SEAT_FORMS) and the crown (family, crown: isCrownedForm) first; the name only where none is stored' },
   'src/domain/seat/seatTable.js': { count: 1, reason: ROUTED4('a craft power by /craft|artisan/: kind.craftPower') },
   'src/domain/spatial/cultureDistance.js': { count: 1, reason: `${IDENTITY} (two towns under one governing name)` },
   'src/domain/summary/settlementQuickGuide.js': { count: 1, reason: ROUTED_R1('the guide\'s guild and estate clauses (powersNamed): kind.commerceGuild, kind.estate') },
