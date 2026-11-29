@@ -28,6 +28,7 @@
  * @enforced-by tests/security/ownWordsStamp.test.jsx
  */
 import { isEdited } from '../userEdits.js';
+import { ownWordsOf } from './publicProse.js';
 
 /** The closed list: each field's ledger path → its fixed key on the stamp. */
 export const OWN_WORDS = /** @type {ReadonlyMap<string, string>} */ (new Map([
@@ -60,8 +61,7 @@ export function isOwnWords(record, path, audience) {
   if (!key) throw new Error(`ownWords: ${path} is not on the closed list`);
   if (audience !== 'owner' && audience !== 'reader') return true; // no audience stated: fails closed, as stored
   if (audience === 'owner') return !!record && typeof record === 'object' && isEdited(/** @type {never} */ (record), path);
-  const stamp = /** @type {{ publicProse?: { ownWords?: unknown } | null } | null} */ (record)?.publicProse;
-  const own = stamp && typeof stamp === 'object' ? stamp.ownWords : undefined;
+  const own = ownWordsOf(record); // the stamp's one reader (publicProse.js): SURVEY JOIN, the chair's try 2
   if (!own || typeof own !== 'object' || Array.isArray(own)) return true; // no key: fails closed, as stored
   return /** @type {Record<string, unknown>} */ (own)[key] === true;
 }

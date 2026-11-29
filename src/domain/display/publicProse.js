@@ -33,6 +33,28 @@
 export const PUBLIC_PROSE_VERSION = 'pp-1';
 
 /**
+ * THE STAMP's ONE READ (SURVEY JOIN, the twelfth chair's ruling of 2026-11-29 on the observed-shape gate, try 2): the owner's
+ * stamp is read off a record HERE and nowhere else, so every reader of it (the desks' sites through `publicProseOf`, the
+ * DM's-own-words fact through `ownWordsOf`) stands on the one banked read of `publicProse on settlement` (its writer the
+ * save boundary, `lib/saves.js`).
+ * @param {unknown} settlement @returns {any}
+ */
+function stampOf(settlement) {
+  return /** @type {{ publicProse?: unknown } | null | undefined} */ (settlement)?.publicProse;
+}
+
+/**
+ * The stamp's `ownWords` (S-D-Y1-e): the fixed keys of the DM-edited fields, as stamped at the owner's save, or undefined
+ * when the record carries no stamp or a stamp without the key (the caller fails closed). No version gate: a stamp's
+ * `ownWords` is read as stamped, as `ownWords.js :: isOwnWords` always read it.
+ * @param {unknown} settlement the record a page is handed @returns {unknown}
+ */
+export function ownWordsOf(settlement) {
+  const stamp = stampOf(settlement);
+  return stamp && typeof stamp === 'object' ? /** @type {{ ownWords?: unknown }} */ (stamp).ownWords : undefined;
+}
+
+/**
  * The shipped desk for one call site, or null (absent, mismatched version, or a site the save
  * did not compose). The caller turns null into its own SILENT shape.
  * @param {{publicProse?: {v?: unknown, blocks?: Record<string, unknown>|null}|null}|null|undefined} settlement the record the tab holds (the public projection on a public page)
@@ -40,7 +62,7 @@ export const PUBLIC_PROSE_VERSION = 'pp-1';
  * @returns {unknown}
  */
 export function publicProseOf(settlement, site) {
-  const projection = settlement?.publicProse;
+  const projection = stampOf(settlement);
   if (!projection || typeof projection !== 'object') return null;
   if (projection.v !== PUBLIC_PROSE_VERSION) return null;
   const blocks = projection.blocks;
