@@ -607,3 +607,27 @@ describe('(p) the seat\'s form keeps through the DM\'s rename of the governing p
     expect(seat(served(after), 'reader'), 'the served').toEqual(seat(served(rec), 'reader'));
   }, HEAVY);
 });
+
+// (q) R5 (READER 124b's list; the chair's rulings of 20:12 and 20:35 UTC on 2026-11-29): rulingPower.js :: keepsForm read the
+// incumbent's NAME as the seat table's form key (`pairLicense(contestKindOf(winner), fromGovernment)`), at the world pulse's
+// coup, after a rename can exist: a renamed seat was never kept (C: born keeps the form on 381 of 647 coup towns, renamed on 0).
+// The governing row's stored `kind.form.pairs` (the pair for each holder kind, as classes) answers first.
+
+describe('(q) the coup keeps the seat\'s form through the DM\'s rename', () => {
+  test('a birth whose born coup keeps the form, every power renamed: the world pulse\'s coup keeps it too', async () => {
+    /** @param {any} s */
+    const coup = (s) => {
+      const g = governingFactionOf(s);
+      const rival = (s.powerStructure?.factions || []).filter((/** @type {any} */ f) => f !== g && f?.isGoverning !== true && !f?.hidden)
+        .sort((/** @type {any} */ a, /** @type {any} */ b) => Number(b.power) - Number(a.power))[0];
+      if (!rival || !g) return null;
+      const handed = clone(s);
+      const co = transferRulingPower(handed, nameOf(rival), { cause: 'coup', tick: null, losers: [], seatCircumstances: () => seatCircumstancesOf(handed) });
+      return co.error ? null : nameOf(governingFactionOf(co.settlement)) === nameOf(g);
+    };
+    const pick = births.find(({ rec }) => coup(rec) === true);
+    expect(pick, 'a birth of this file whose born coup keeps the form (not vacuous)').toBeTruthy();
+    const after = await renameEvery(/** @type {{ seed: string, rec: any }} */ (pick).rec);
+    expect(coup(after), `${/** @type {{ seed: string }} */ (pick).seed}: the renamed seat is kept`).toBe(true);
+  }, HEAVY);
+});
