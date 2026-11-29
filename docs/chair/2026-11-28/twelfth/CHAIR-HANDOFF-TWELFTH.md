@@ -629,3 +629,13 @@ guessable seed, old towns' maps (the owner's and the reader's differ today; maki
   **RANGE: 40 more lines ruled by reference to the reader's table (02984b400); a fix that needs a fact waits for an atom.** THE
   SURVEY's JOIN goes on TABLE's OWN branch (`lane/survey-table-wip-2026-11-28`): its session may push nowhere else and asked first.
   The voices' reader on (10): the numbers hold; its two untruths are (13) and the 'not-member' slip, both in hand.
+- 06:24 UTC on 2026-11-29: **THE OWNER ASKED THE CHAIR's THOUGHTS ON A GENERATED SETTLEMENT AND ITS DOSSIER, THEN CORRECTED ONE OF THEM. HIS SECOND
+  PRINCIPLE, VERBATIM: "Why do you assume that a place has to have a throughline? It needs to be coherent but it is most likely
+  an accidental coherency of many different things?"** A PLACE NEEDS NO THROUGH-LINE; coherence = no page contradicts itself and
+  what is causally tied agrees. The chair's "little through-line" and its "lead" are WITHDRAWN (`PROPOSAL-CUT-LINE.md` section 0).
+  WHAT THE CHAIR TOLD HIM STANDS FROM ITS VIEW: a standing "does this page contradict itself" reader; houses printed under
+  catalogue labels ("Thieves' guild (powerful)", "Blacksmiths (3-10)"); the towns repeat (72 keys carry half the prints); his own
+  read. ALSO THIS HALF HOUR: the survey's JOIN merged on TABLE's branch (16870c52a; the pins by their walkers: 3192; 3660, 2952,
+  2952; 720) and the observed-shape re-freeze allowed by its door; 124b: `dmOccupier`, `dmCreditor`, and `ruler` / `body` /
+  `office` stored ONLY on the governing power (the drop measure: a key whose removal moves no shared line is not printed); IDS: A4,
+  the carry matches by the BORN name on both sides; the leak's reader: 11 of 25 mutants survive on patch 6: a test for each.

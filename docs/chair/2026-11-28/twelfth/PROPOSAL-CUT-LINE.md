@@ -13,6 +13,13 @@ re-ordered by this.
 **A PRINCIPLE, THE OWNER, about 03:22 UTC on 2026-11-29:** "I think this is fine … This example if we base it that the surveyor
 doesn't know yet.": A SHARED PAGE SPEAKS AS THE SURVEYOR, WHO KNOWS ONLY WHAT IS NOT HIDDEN (a claim of absence on a reader's page
 is right; the two pages may differ by design; a shared page that contradicts ITSELF is still a fault).
+**A SECOND PRINCIPLE, THE OWNER, VERBATIM, 06:24 UTC on 2026-11-29 (answering the chair's remark that a dossier "has little through-line"):** "Why do
+you assume that a place has to have a throughline? It needs to be coherent but it is most likely an accidental coherency of many
+different things?" RECORDED AS: A PLACE NEEDS NO THROUGH-LINE. IT NEEDS TO BE COHERENT, AND ITS COHERENCE IS THE ACCIDENTAL FIT OF
+MANY DIFFERENT THINGS: nothing on a page contradicts anything else on it, and what is causally tied agrees; everything else is
+free to be unrelated. THE CHAIR's criticism and its suggestion of a lead ("the three things that matter") ARE WITHDRAWN. EVERY
+READER JUDGES BY THIS (the cold read among them): no reader asks a town for a theme; a reader asks whether two sentences on one
+page can both be true.
 **ADDED BY THE CHAIR TO SECTION 1 SINCE (his to strike):** "THE INSTRUMENT LIVES" (K9): the observed-shape corpus's producer 2 never
 lived its records and its save shape holds 5 keys where a product row holds 15 and 29; its own unit after 124c. **TAKEN OUT:** K7
 (a house's kind by its name: the product has no house rename; a guard pins the door shut). **THE LEAK's STOP RULE:** patch 6 is the
