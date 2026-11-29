@@ -67,6 +67,43 @@ function otherNamesOf(s) {
   return out;
 }
 
+/**
+ * A NAME-BEARING FIELD of a stored record (READER 124c's stopper; the twelfth chair's ruling of 20:10 UTC on 2026-11-29): a
+ * key `name`, `faction` or `label`, or any key ending in `Name` (`npc1Name`, `npc2Name`, `holderName`, `eventName`,
+ * `governingName`, `typeName`, `neighbourName`, ...). Measured on the lived world: the traditions and festivals
+ * (`traditions[].name`), the houses, people, powers, quarters, services and chains (`label`), the history's events
+ * (`legacyAnnotations[].eventName`), the relationships' kinds and ends. `title` is NOT one: it holds a role ("the alewife")
+ * or a sentence, never a name.
+ */
+const NAME_BEARING_KEY = /^(?:name|faction|label)$|[a-z]Name$/;
+
+/**
+ * EVERY PROPER NAME A STORED RECORD HOLDS (the stopper's cure, in general form): a walker over the whole record that takes the
+ * string under every name-bearing key. Each is a SHIELD of a rename: a stored name that holds the old name as a word is left
+ * whole, so a rename never rewrites another town's festival, house or person ("The Great Greening Vigil" stays when a town
+ * named Vigil is renamed). The caller leaves out the values equal to the old name (the town or person itself and the
+ * references to it), which the rename sets by equality.
+ * @param {unknown} record @returns {string[]}
+ */
+export function storedNamesOf(record) {
+  /** @type {Set<string>} */
+  const out = new Set();
+  const seen = new WeakSet();
+  /** @param {unknown} v @param {string} key */
+  const walk = (v, key) => {
+    if (typeof v === 'string') { if (key && NAME_BEARING_KEY.test(key)) { const t = v.trim(); if (t) out.add(t); } return; }
+    if (!v || typeof v !== 'object' || seen.has(v)) return;
+    seen.add(v);
+    if (Array.isArray(v)) { for (const x of v) walk(x, key); return; }
+    for (const [k, x] of Object.entries(v)) walk(x, k);
+  };
+  walk(record, '');
+  return [...out];
+}
+
+/** The shields of one rename: the record's stored names less the old and the new name. @param {unknown} record @param {string} from @param {string} to */
+const storedShieldsOf = (record, from, to) => storedNamesOf(record).filter((n) => n !== from && n !== to);
+
 /** @param {string} str @returns {string} */
 const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -110,7 +147,8 @@ function rewrite(sentence, oldName, newName, shields) {
  */
 export function townNameRewrite(settlement, oldName, newName) {
   if (!settlement || typeof settlement !== 'object') return null;
-  return ruleOver(otherNamesOf(/** @type {Parameters<typeof otherNamesOf>[0]} */ (settlement)), oldName, newName);
+  const others = otherNamesOf(/** @type {Parameters<typeof otherNamesOf>[0]} */ (settlement));
+  return ruleOver([...others, ...storedShieldsOf(settlement, text(oldName), text(newName))], oldName, newName);
 }
 
 /**
@@ -130,7 +168,8 @@ export function personNameRewrite(settlement, oldName, newName) {
   const self = people.includes(to) ? people.indexOf(to) : people.indexOf(from);
   const others = otherNamesOf({ ...rec, npcs: Array.isArray(rec.npcs) ? rec.npcs.filter((_n, i) => i !== self) : rec.npcs });
   const town = text(rec.name);
-  return ruleOver(town ? [...others, town] : others, from, to);
+  const named = [...others, ...storedShieldsOf(rec, from, to)]; // the stopper: every stored name shields
+  return ruleOver(town ? [...named, town] : named, from, to);
 }
 
 /**
@@ -177,6 +216,7 @@ export function campaignOtherNames(memberRecords, oldName) {
     const own = text(rec.name);
     if (own && (own !== from || selfSkipped)) out.push(own); else if (own === from) selfSkipped = true;
     out.push(...otherNamesOf(rec));
+    out.push(...storedNamesOf(rec).filter((n) => n !== from)); // READER 124c's stopper: every member's every stored name shields
   }
   return out;
 }
