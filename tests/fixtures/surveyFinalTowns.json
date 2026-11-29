@@ -857,5 +857,12 @@
   "config": {
    "settType": "town"
   }
+ },
+ {
+  "plan": "C",
+  "seed": "dp-hamlet-58",
+  "config": {
+   "settType": "hamlet"
+  }
  }
 ]
