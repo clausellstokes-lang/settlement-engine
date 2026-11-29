@@ -1,0 +1,12 @@
+# READER VOICES 2 mutant `hired-force-word-emptied` against 3fad8a1c6 (src/domain/voices/cardWords.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/cardWords.js`
+--- a/src/domain/voices/cardWords.js
++++ b/src/domain/voices/cardWords.js
+@@ -72,7 +72,7 @@
+     'multiple_courthouses', 'palace_government_complex', 'multiple_court_buildings', 'lord_s_steward']),
+   // A HIRED COMPANY's HALL (writer B's B3, accepted 19:04 UTC; the ids named by VOICES-ENGINE): the Mercenary quarter, Hired
+   // blades, the Adventurers' charter hall, the Free company hall, the adventurers' guilds; the watch pool's hired-force lines
+-  'hired force': Object.freeze(['mercenary_quarter', 'hired_blades', 'adventurers_charter_hall', 'free_company_hall', 'multiple_adventurers_guilds']),
++  'hired force': Object.freeze(['mercenary_quarter', 'hired_blades', 'adventurers_charter_hall', 'free_company_hall', 'multiple_adventurers_guilds', 'town_watch']),
+   // THE OFFICE LINES' WORDS (the chair's ruling V-4 (H), its words ruled 18:16 UTC; VOICES-ENGINE's lists, and hall.3 / hall.4's
+   // two by the chair's word, their ids named by VOICES-ENGINE): a liar's office line names one office's work and declares it
+   // ON THE LINE (`gen-voices-lines.mjs :: LIAR_LINE_CARD`), so a garrison, a veterans' lodge, a mercenary quarter, a citadel or

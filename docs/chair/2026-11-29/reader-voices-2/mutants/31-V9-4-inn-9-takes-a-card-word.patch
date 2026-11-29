@@ -1,0 +1,12 @@
+# READER VOICES 2 mutant `V9-4:inn-9-takes-a-card-word` against 3fad8a1c6 (src/data/voices/saidLines.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/data/voices/saidLines.js`
+--- a/src/data/voices/saidLines.js
++++ b/src/data/voices/saidLines.js
+@@ -407,7 +407,7 @@
+       } },
+     { id: 'SAID.inst.inn-ordinary.9', speaker: ['keeper', 'works-there'],
+       versions: {
+-        welcoming: { text: 'Strangers get the same welcome as anyone else here.' },
++        welcoming: { text: 'Strangers get the same welcome as anyone else here.', card: ['lodging'] },
+         transactional: { text: 'Folk who only pass through rarely spend much.' },
+         cautious: { text: 'Not everyone passing through gives their real name.' },
+         dismissive: { text: 'In, out, and never a thank-you.' },

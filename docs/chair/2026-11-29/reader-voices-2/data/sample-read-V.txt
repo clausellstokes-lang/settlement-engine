@@ -1,0 +1,169 @@
+=== V dp-thorp-120 · Khirbetqala (thorp) · crises: indebted · the seat: Elder Council
+  Summary/Crisis · crisis:crisis.indebted [debt; weighty]
+     card: Indebted to Outside Power.Khirbetqala owes an outside power more than it can ever repay, and the debt now decides what it can and cannot do.Who it toucheswould treat: Har
+     “Still owing.” — Harun al-Aziz, the eldest (dismissive; SAID.crisis.debt.4)
+     signer: house -; powers Elder Council#1; tier 0; OF THE SEAT
+
+=== V dp-village-60 · Neadworth (village) · crises: monster_pressure · the seat: Elder Council
+  World/NPCs · person:npc_fisher_s_landing [water-crisisunmarked; weighty]
+     card: Fisher's landing · Elder, first of Elder CouncilBoat-Master
+     “Keeping busy helps take the mind off it.” — Eithne Larkin, the boat-master (welcoming; SAID.inst.any-crisisunmarked.3)
+     signer: house Fisher's landing; powers Elder Council#1; tier 0; OF THE SEAT
+
+=== V dp-town-0 · Nahrganj (town) · crises: mass_migration · the seat: Town Council
+  Systems/Institutions · institution:parish_churches_2_5 [temple-crisisunmarked; weighty]
+     card: Houses of worshipReligiousSeveral houses of worship within town.Connection: Dean Yusra ibn RashidBacksReligious AuthoritiesServicesLife ceremoniesReligious services
+     “Weddings here bring everyone out, even the grumblers.” — Yusra ibn Rashid, the dean (welcoming; SAID.inst.temple-ordinary.4)
+     signer: house Parish churches (2-5); powers Religious Authorities#1; tier 0
+
+=== V dp-town-60 · Hagiotopia (town) · crises: indebted · the seat: Guild Council
+  Systems/Power · power:faction.merchant_guilds [seat-contested; weighty]
+     card: Merchant Guilds↑ Holds powerMerchant22▼↳9 members · first Eirenaion Doukas · second Euphemia Gregoraios · third Konstantina Hexamilites
+     “Being on the losing side may cost a family for years.” — Emmanuel Doukas, the woodcarver (cautious; SAID.power.seat-contested.6)
+     signer: house Woodcarver; powers Craft Guilds#null; tier 0
+
+=== V dp-city-0 · Doiremere (city) · crises: none · the seat: City Council
+  Systems/Power · power:faction.merchant_guilds [seat-contested; weighty]
+     card: Merchant Guilds↑ Holds powerMerchant17▼↳13 members · first Clíodhna Thornton · second Seamus MacMillan · third Cnoc Lynch
+     “People are being extra friendly to anyone who might end up in charge.” — Eithne Flaherty, the senior charter master (welcoming; SAID.power.seat-contested.1)
+     signer: house Multiple adventurers' guilds; powers Military/Guard#null, City Council#null; tier 0; OF THE SEAT
+
+=== V dp-city-60 · Pianomunicipium (city) · crises: wartime · the seat: City Council
+  Systems/Power · power:faction.war_council [lesser-contender; weighty]
+     card: War CouncilContests the seatMilitary18▼↳1 member · first Fabius Piso
+     “Their people are everywhere now.” — Sempronia Geta, the master butcher (dismissive; SAID.power.lesser-contender.7)
+     signer: house Butchers (3-8); powers City Council#null; tier 1; OF THE SEAT
+
+=== V dp-city-120 · Palaiochori (city) · crises: insurgency · the seat: Council of Syndics
+  Summary/Crisis · crisis:crisis.insurgency [rising; weighty]
+     card: Insurgency.A strong power in Palaiochori has stopped obeying the government. Its people stall, its taxes go unpaid, and it waits.Who it touchesinstigator: Georgios Gabala
+     “Some people are taking food to both sides, just to keep the peace.” — Kassandra Comnenus, the chief administrator (welcoming; SAID.crisis.rising.2)
+     signer: house City administration; powers Council of Syndics#1; tier 0; OF THE SEAT
+
+=== V dp-metropolis-0 · Wubu (metropolis) · crises: indebted · the seat: Grand Guild Consortium
+  World/Traditions · tradition:founding.vigil [vigil; weighty]
+     card: ⌂The Moon VigilFoundingKept in Seedtime, the tenth week.A vigil kept through the night that remembers the founding days. The Grand Guild Consortium oversees it.
+     “Families who can't spare a night send one of the children instead.” — Ren Oh, the senior guild master (transactional; SAID.trad.vigil.5)
+     signer: house Merchant guilds (50-100+); powers Grand Guild Consortium#2; tier 0; OF THE SEAT
+
+=== V dp-metropolis-60 · Nahrpatan (metropolis) · crises: none · the seat: Ducal Governorship
+  Systems/Institutions · institution:butchers_3_8 [workshop-ordinary; lesser]
+     card: ButchersCraftsVulnerableShambles and meat markets under strict civic regulation.Connection: Butcher Saqr al-RahmanBacksCraft GuildsServicesFresh meat
+     “Nobody wants to learn a trade anymore.” — Saqr al-Rahman, the master butcher (dismissive; SAID.inst.workshop-ordinary.1)
+     signer: house Butchers (3-8); powers Craft Guilds#null; tier 0
+
+=== V dp-metropolis-90 · Altaiiin (metropolis) · crises: none · the seat: Democratic assembly
+  World/History · tension:heresy_trial [faith; lesser]
+     card: Heresy trialAn accusation of heresy against a prominent figure is splitting the faithful, and those in authority are being pressed to take a sideThe accusersThe accused a
+     “Too much arguing about faith.” — Muqali Ghaznavid, the workhouse master (dismissive; SAID.tension.faith.1)
+     signer: house Workhouse; powers Democratic assembly#null; tier 0; OF THE SEAT
+
+=== V dp-hamlet-10 · Amarpura (hamlet) · crises: famine · the seat: Headman's Authority
+  Summary/Crisis · crisis:crisis.famine [hunger; weighty]
+     card: Famine.Amarpura has gone short of food for a second season. Rationing has begun, the wealthy are hoarding, and the children are visibly hungry.Who it touchesbears the bru
+     “Families with stores are quietly sharing them.” — Vandana Acharya, the chief (welcoming; SAID.crisis.hunger.5)
+     signer: house Village headman; powers Headman's Authority#1; tier 0; OF THE SEAT
+
+=== V dp-village-70 · Terrasaltus (village) · crises: mass_migration · the seat: Priestly Guidance
+  Systems/Power · power:faction.priestly_guidance [seat-doubted; weighty]
+     card: Priestly Guidance↑ Holds powerReligious87▲↳7 members · first Zenobia Julianus · second Rufus Silanus · third Tacitus AureliusThe priest guides the community, and disputes
+     “They still take their share first, every time.” — Plotina Cicero, the newcomers' speaker (transactional; SAID.power.seat-doubted.4)
+     signer: house -; powers Newcomers' Settlement#1; tier 0
+
+=== V dp-town-40 · Saltovetum (town) · crises: none · the seat: Town Mayor
+  Systems/Power · power:faction.town_mayor [lesser-standing; lesser]
+     card: Town MayorOther47▼↳10 members · first Sabinus Plancus · second Gnaeus Brutus · third Cara Ursus
+     “Every side wants our help, and nobody wants to pay for it.” — Clodia Aquila, the granary reeve (transactional; SAID.power.lesser-standing.6)
+     signer: house Town granary; powers Town Mayor#null; tier 0; OF THE SEAT
+
+=== V dp-town-100 · Ioannochori (town) · crises: none · the seat: Merchant Council
+  World/NPCs · person:npc_barracks [watch-ordinary; weighty]
+     card: Barracks · first of Military/GuardCaptain
+     “The old hands look after the new recruits.” — Andronikos I Angelos, the garrison commander (welcoming; SAID.inst.watch-ordinary.4)
+     signer: house Barracks; powers Military/Guard#1; tier 0
+
+=== V dp-city-10 · Oberwiese (city) · crises: plague_onset · the seat: Noble Governorship
+  World/NPCs · person:npc_cooper [workshop-crisisunmarked; lesser]
+     card: Cooper · member of Noble GovernorshipMaster Cooper
+     “Every hour spent chatting at the door is an hour unpaid.” — Kaspar Lenz, the cooper (transactional; SAID.inst.workshop-ordinary.6)
+     signer: house Cooper; powers Noble Governorship#null; tier 0; OF THE SEAT
+
+=== V dp-city-70 · Beloino (city) · crises: none · the seat: Military City Council
+  World/Traditions · tradition:founding.fair [fair; weighty]
+     card: ⌂The Elder FairFoundingKept in Seedtime, the first and second weeks.A fair day that remembers the founding days. It falls to the Military City Council. It has been kept s
+     “The best spots always seem to go to the same few sellers.” — Dalibor Smirnov, the chief magistrate (cautious; SAID.trad.fair.7)
+     signer: house Multiple courthouses; powers Military City Council#3; tier 0; OF THE SEAT
+
+=== V dp-city-130 · Gerasphoros (city) · crises: mass_migration · the seat: Merchant oligarchy
+  World/NPCs · person:npc_mages_guild [learning-crisisunmarked; weighty]
+     card: Mages' guild · first of Arcane OrdersMaster of the Guild
+     “Once people see the work, they're usually less afraid of it.” — Podromissa Oinaios, the guild archmage (welcoming; SAID.inst.learning-ordinary.3)
+     signer: house Mages' guild; powers Arcane Orders#1; tier 0
+
+=== V dp-metropolis-40 · Kaantzin (metropolis) · crises: none · the seat: Democratic assembly
+  Systems/Power · power:faction.democratic_assembly [seat-contested; weighty]
+     card: Democratic assembly↑ Holds powerGovernment34▼↳35 members · first Wind Tun · second Snake Kanil · third Itzcuintli Caan
+     “Even families can't agree.” — Itzam Jalach, the sawyer (dismissive; SAID.power.seat-contested.5)
+     signer: house Sawmill (commercial); powers -; tier 0
+
+=== V dp-metropolis-70 · Achiltion (metropolis) · crises: wartime · the seat: Grand Military Council
+  World/Traditions · tradition:founding.feast [feast; weighty]
+     card: ⌂The Founding FeastFoundingKept in Seedtime, the second week.A feast day kept by custom that marks the founding. It falls to the Grand Military Council. It goes back 433 
+     “Someone has to replace the broken dishes, and it's never the guests.” — Roxane Nestongos, the ropemaker (transactional; SAID.trad.feast.7)
+     signer: house Ropemaker; powers Grand Military Council#3; tier 0; OF THE SEAT
+
+=== V dp-metropolis-130 · Mayanhuitz (metropolis) · crises: politically_fractured · the seat: Royal Authority
+  World/NPCs · person:npc_merchant_guilds_50_100 [market-crisisunmarked; weighty]
+     card: Merchant guilds · member of Royal AuthorityMaster of the Guild
+     “Nobody knows how long this place can keep going.” — Nezahualcoyotl Batab, the senior guild master (cautious; SAID.inst.any-crisisunmarked.1)
+     signer: house Merchant guilds (50-100+); powers Royal Authority#null; tier 0; OF THE SEAT
+
+=== V dp-village-20 · Terramunicipium (village) · crises: none · the seat: Elder Council
+  Systems/Power · power:faction.merchant_guilds [seat-contested; weighty]
+     card: Merchant Guilds↑ Holds powerMerchant28▼↳6 members · first Varro Julianus · second Blanda Varro · third Sabinus Aurelius
+     “Who promised what is being quietly written down.” — Baebia Aurelius, the tailor (cautious; SAID.power.seat-contested.4)
+     signer: house Tailor; powers Elder Council#null; tier 0; OF THE SEAT
+
+=== V dp-village-110 · Vallenovum (village) · crises: none · the seat: Elder Council
+  World/NPCs · person:npc_citizen_militia [watch-ordinary; weighty]
+     card: Citizen militia · third of Elder CouncilCaptain
+     “Certain doors never get a knock, however late it is.” — Quartica Nero, the militia captain (cautious; SAID.inst.watch-ordinary.6)
+     signer: house Citizen militia; powers Elder Council#3; tier 0; OF THE SEAT
+
+=== V dp-town-80 · Archopolis (town) · crises: wartime · the seat: Council of Aldermen
+  World/NPCs · person:npc_town_hall [hall-crisisunmarked; weighty]
+     card: Town hall · first of Council of AldermenFixer
+     “A small gift at the door moves a name up the list.” — Helene Niketas, the council's fixer (transactional; SAID.inst.hall-ordinary.8)
+     signer: house Town hall; powers Council of Aldermen#1; tier 0; OF THE SEAT
+
+=== V dp-town-140 · Langkirche (town) · crises: wartime · the seat: Guild Council
+  World/NPCs · person:npc_craft_guilds_5_15 [workshop-crisisunmarked; weighty]
+     card: Craft guilds · member of Merchant GuildsGuildmaster
+     “People lean on each other more since the war.” — Salome Fischbach, the senior craft-guild master (welcoming; SAID.inst.any-crisisunmarked.4)
+     signer: house Craft guilds (5-15); powers Merchant Guilds#null; tier 0
+
+=== V dp-city-50 · Fontemare (city) · crises: wartime · the seat: Democratic assembly
+  World/NPCs · person:npc_merchant_guilds_15_40 [market-crisisunmarked; weighty]
+     card: Merchant guilds · Speaker of the Assembly, first of Democratic assemblyWarden of the Guild
+     “Cheap goods from elsewhere undercut honest stock.” — Portia Albinus, the senior guild master (transactional; SAID.inst.market-ordinary.2)
+     signer: house Merchant guilds (15-40); powers Democratic assembly#1; tier 0; OF THE SEAT
+
+=== V dp-city-110 · Gorano (city) · crises: none · the seat: City Council
+  Systems/Power · power:faction.city_council [seat-contested; weighty]
+     card: City Council↑ Holds powerGovernment46▼↳30 members · first Anna Kovalev · second Artem Vinogradov · third Slavko Smirnov
+     “The longer this goes on, the more it costs to put right.” — Boleslav Solovyov, the midwife (transactional; SAID.power.seat-contested.6)
+     signer: house Midwife; powers The Faithful Assembly#2; tier 0
+
+=== V dp-metropolis-20 · Wadiabad (metropolis) · crises: none · the seat: Grand Council
+  World/NPCs · person:npc_multiple_garrisons [watch-ordinary; weighty]
+     card: Multiple garrisons · first of The Shield CompactQaid
+     “Training takes a season before anyone's any use.” — Noor al-Yafi, the garrison commander (transactional; SAID.inst.watch-ordinary.4)
+     signer: house Multiple garrisons; powers The Shield Compact#1; tier 0
+
+=== V dp-metropolis-110 · Kabahmul (metropolis) · crises: insurgency · the seat: Grand Guild Consortium
+  Systems/Institutions · institution:customs_house [market-crisisunmarked; weighty]
+     card: Customs houseEconomyLevies charged on all trade in and out by road, collected by officials of crown or town.Connection: Collector Acatl KinBacksGrand Guild ConsortiumServ
+     “Long days.” — Acatl Kin, the customs collector (dismissive; SAID.inst.any-crisisunmarked.7)
+     signer: house Customs house; powers Grand Guild Consortium#null; tier 0; OF THE SEAT
+
+V: quotes not moved 452; shown 28

@@ -1,0 +1,12 @@
+# READER VOICES 2 mutant `tier-key-dropped` against 3fad8a1c6 (src/domain/voices/voicePlan.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/voicePlan.js`
+--- a/src/domain/voices/voicePlan.js
++++ b/src/domain/voices/voicePlan.js
+@@ -355,7 +355,7 @@
+     // RULING 9 AS AMENDED BY V-8 (7) (22:14 UTC 2026-11-28): THE CARD's OWN TIER FIRST, then a temper not yet heard on the
+     // tab, then the rank (as built before, a later tier signed while a first-tier person stood unspent: C dp-city-32's
+     // Noble Families signed by a Merchant Guilds banker)
+-    pool.sort((a, b) => (a.tier - b.tier) || (Number(tempers.has(temperOf(a.npc))) - Number(tempers.has(temperOf(b.npc)))) || (a.rank - b.rank));
++    pool.sort((a, b) => (Number(tempers.has(temperOf(a.npc))) - Number(tempers.has(temperOf(b.npc)))) || (a.rank - b.rank));
+     return { npc: pool[0].npc, tier0: pool[0].tier === 0 };
+   };
+ 

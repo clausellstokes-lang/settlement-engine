@@ -1,0 +1,12 @@
+# READER VOICES 2 mutant `R1:crisis-not-first` against 3fad8a1c6 (src/domain/voices/cardsOf.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/cardsOf.js`
+--- a/src/domain/voices/cardsOf.js
++++ b/src/domain/voices/cardsOf.js
+@@ -54,7 +54,7 @@
+ import { stressPowerRowOf } from '../people/stressPowerFaces.js';
+ 
+ /** The tabs a quote can sit on, in the plan's order (ruling 8: the crisis card first, then tab order). */
+-export const VOICE_TABS = Object.freeze(['crisis', 'institutions', 'power', 'npcs', 'traditions', 'history']);
++export const VOICE_TABS = Object.freeze(['institutions', 'power', 'npcs', 'traditions', 'history', 'crisis']);
+ 
+ /** A current tension's type → the group its lines are keyed on (A-keys §3, with ruling L-1's merges). */
+ export const TENSION_GROUP = Object.freeze(/** @type {Record<string, string>} */ ({

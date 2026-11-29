@@ -1,0 +1,12 @@
+# READER VOICES 2 mutant `R1eq:session-dm-on` against 3fad8a1c6 (src/components/session/SessionMode.jsx); apply with `git apply`, run the voices test files, restore with `git checkout -- src/components/session/SessionMode.jsx`
+--- a/src/components/session/SessionMode.jsx
++++ b/src/components/session/SessionMode.jsx
+@@ -413,7 +413,7 @@
+                       </div>
+                       {(n?.role || n?.title) && <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, marginBottom: 3 }}>{n.role || n.title}</div>}
+                       {/* THE CARD'S ONE QUOTE (S-G1), as the dossier's person card carries it */}
+-                      <CardVoice kind="person" id={personCardId(n)} dm={false} />
++                      <CardVoice kind="person" id={personCardId(n)} />
+                       {temperament && <div style={{ fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.45 }}>{temperament}</div>}
+                       {/* "Wants" reads the same way here as on the dossier NPC card and
+                           as the SECRET label directly below: a bold inline label, no

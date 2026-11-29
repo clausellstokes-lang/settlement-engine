@@ -1,0 +1,11 @@
+# READER VOICES 2 mutant `tempers-never-heard` against 3fad8a1c6 (src/domain/voices/voicePlan.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/voicePlan.js`
+--- a/src/domain/voices/voicePlan.js
++++ b/src/domain/voices/voicePlan.js
+@@ -426,7 +426,6 @@
+     spoken.set(id, (spoken.get(id) || 0) + 1);
+     speakers.set(ck(card), id);
+     order.push(ck(card));
+-    tempers.add(temperOf(who.npc));
+     taken.add(q.lineId);
+     quotes.set(ck(card), q);
+     outcome.set(ck(card), 'quote');

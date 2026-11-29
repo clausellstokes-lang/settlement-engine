@@ -1,0 +1,12 @@
+# READER VOICES 2 mutant `V9-2:governments-on-every-card` against 3fad8a1c6 (src/domain/voices/cardsOf.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/cardsOf.js`
+--- a/src/domain/voices/cardsOf.js
++++ b/src/domain/voices/cardsOf.js
+@@ -320,7 +320,7 @@
+       tiers, power: name, exclude, fill: fillSeat ? { seat: fillSeat } : {},
+       // the power's KIND, read as its card-kind words read it (G1-9; `cardWords.js :: POWER_WORDS`): the stored category first
+       archetype: factionArchetype(r.faction || name),
+-      governments: isRuler ? governments : [],
++      governments,
+       // THE CHAIR'S RULING V-4 (J): whether the power is a BODY, by the record: the fact the page's own leaderless line
+       // reads (`people/stressPowerFaces.js :: stressPowerRowOf`'s `leaderless`: the Grain Holders' "It is no one body: …")
+       body: !/\bno one body\b/i.test(str(stressPowerRowOf(s, r.faction)?.leaderless)),

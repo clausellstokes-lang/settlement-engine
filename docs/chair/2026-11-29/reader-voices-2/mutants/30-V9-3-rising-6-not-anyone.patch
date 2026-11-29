@@ -1,0 +1,12 @@
+# READER VOICES 2 mutant `V9-3:rising-6-not-anyone` against 3fad8a1c6 (src/data/voices/saidLines.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/data/voices/saidLines.js`
+--- a/src/data/voices/saidLines.js
++++ b/src/data/voices/saidLines.js
+@@ -1841,7 +1841,7 @@
+         cautious: { text: 'The waiting can\'t last for ever.', crisis: ['insurgency'] },
+         dismissive: { text: 'Orders, and nobody obeying.', crisis: ['insurgency'] },
+       } },
+-    { id: 'SAID.crisis.rising.6', speaker: ['anyone'],
++    { id: 'SAID.crisis.rising.6', speaker: ['not-seat'],
+       versions: {
+         welcoming: { text: 'People still help whoever\'s hurt, whichever side they\'re on.' },
+         transactional: { text: 'Nobody\'s buying much until it\'s settled.' },

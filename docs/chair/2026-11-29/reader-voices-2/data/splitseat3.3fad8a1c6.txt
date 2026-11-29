@@ -1,0 +1,45 @@
+C 3fad8a1c6 {
+ "splitRulerQuoted": 296,
+ "bySpeakerRule": {
+  "not-member by one OF THE SEAT": 153,
+  "depends by one OF THE SEAT": 4,
+  "not-member by one not of the seat": 138,
+  "depends by one not of the seat": 1
+ },
+ "dependsBySeatMember": 4,
+ "dependsBySeatMemberLines": {
+  "SAID.power.seat-secure.1 \"Nobody complains about those in charge. Not in public, anyway.\"": 1,
+  "SAID.power.seat-secure.3 \"Grumbling stays at home, mostly.\"": 1,
+  "SAID.power.seat-secure.4 \"The ones in charge are teaching the next ones the work.\"": 1,
+  "SAID.power.seat-secure.6 \"People who fall out still take it to the ones in charge.\"": 1
+ },
+ "sameSeatDependsBySeatMember": 0,
+ "sameSeatQuoted": 187
+}
+    C dp-hamlet-85 Copanchihua: seat Feudal Stewardship; card Manor Household [seat-secure] "Nobody complains about those in charge. Not in public, anyway." — Lakin Chel, the horse-coper (undefined#; title the horse-coper)
+    C dp-village-8 Langholz: seat Elder Council; card Merchant Guilds [seat-secure] "Grumbling stays at home, mostly." — Gertrude Meyer, the peat-reeve (undefined#2; title the peat-reeve)
+    C dp-village-85 Karaksaray: seat Elder Council; card Merchant Guilds [seat-secure] "The ones in charge are teaching the next ones the work." — Ola al-Amin, the miller (undefined#2; title the miller)
+    C dp-village-114 Al-mela: seat Elder Council; card Merchant Guilds [seat-secure] "People who fall out still take it to the ones in charge." — Jamal al-Rashidi, the miller (undefined#2; title the miller)
+V 3fad8a1c6 {
+ "splitRulerQuoted": 235,
+ "bySpeakerRule": {
+  "depends by one OF THE SEAT": 4,
+  "member by one OF THE SEAT": 1,
+  "not-member by one OF THE SEAT": 119,
+  "not-member by one not of the seat": 109,
+  "depends by one not of the seat": 2
+ },
+ "dependsBySeatMember": 4,
+ "dependsBySeatMemberLines": {
+  "SAID.power.seat-secure.7 \"Their visits cost nothing, but everyone sends a gift after.\"": 1,
+  "SAID.power.seat-secure.1 \"Nobody complains about those in charge. Not in public, anyway.\"": 1,
+  "SAID.power.seat-secure.2 \"When the people in charge promise something, it usually gets done.\"": 1,
+  "SAID.power.seat-secure.1 \"Taxes get paid on time here, without a fuss.\"": 1
+ },
+ "sameSeatDependsBySeatMember": 0,
+ "sameSeatQuoted": 189
+}
+    V dp-hamlet-77 Achilvrysi: seat Headman's Authority; card Military/Guard [seat-secure] "Their visits cost nothing, but everyone sends a gift after." — Kyr Doukas, the salt master (undefined#2; title the salt master)
+    V dp-hamlet-85 Colleium: seat Feudal Stewardship; card Manor Household [seat-secure] "Nobody complains about those in charge. Not in public, anyway." — Tertulla Cicero, the horse-coper (undefined#; title the horse-coper)
+    V dp-village-133 Villafundus: seat Elder Council; card Merchant Guilds [seat-secure] "When the people in charge promise something, it usually gets done." — Prima Laenas, the miller (undefined#; title the miller)
+    V dp-town-34 Tlalich: seat Town Mayor; card Merchant Guilds [seat-secure] "Taxes get paid on time here, without a fuss." — Tepeu Ixim, the watch captain (undefined#; title the watch captain)

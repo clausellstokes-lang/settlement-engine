@@ -1,0 +1,175 @@
+=== C dp-hamlet-30 · Kulubtlan (hamlet) · crises: wartime · the seat: Elder Council
+  World/Traditions · tradition:founding.procession [procession; weighty]
+     card: ⌂The Jade ProcessionFoundingKept in Seedtime, the thirteenth week, into Highsun.A slow procession that marks the founding. It falls to the Elder Council. It has been kept
+     “Flowers picked that morning get thrown along the way.” — Uinal Chel, the dairy farmer (welcoming; SAID.trad.procession.6)
+     signer: house Dairy farmer; powers Elder Council#1; tier 0; OF THE SEAT
+
+=== C dp-village-90 · Zoltanüüd (village) · crises: none · the seat: Elected Reeve
+  World/History · tension:popular_uprising [rule; weighty]
+     card: Popular uprisingThe common people are pressing those in charge over better working conditions, and each dispute grows louder than the lastThose pressing their demandsThos
+     “People are afraid of breaking a rule they haven't heard of.” — Güyük Merkit, the priest (cautious; SAID.tension.rule.6)
+     signer: house Parish church; powers Religious Authorities#1; tier 0
+
+=== C dp-town-30 · Qingyuan (town) · crises: none · the seat: Town Council
+  Systems/Power · power:faction.religious_authorities [lesser-contender; lesser]
+     card: Religious AuthoritiesCould contest the seatReligious28▼↳2 members · first Fenghua Gao · second Li Wu
+     “Those of us who ask questions get told to be quiet.” — Fenghua Gao, the dean (cautious; SAID.power.lesser-contender.8)
+     signer: house Parish churches (2-5); powers Religious Authorities#1; tier 0
+
+=== C dp-town-90 · Miloichi (town) · crises: none · the seat: Town Council
+  World/NPCs · person:npc_craft_guilds_5_15 [workshop-ordinary; weighty]
+     card: Craft guilds · member of Merchant GuildsGuildmaster
+     “Every order waits on materials that cost more each time.” — Nataša Petrov, the senior craft-guild master (transactional; SAID.inst.workshop-ordinary.3)
+     signer: house Craft guilds (5-15); powers Merchant Guilds#null; tier 0
+
+=== C dp-city-30 · Lagofundus (city) · crises: none · the seat: Merchant Guild Council
+  Systems/Institutions · institution:beast_trainers [field-ordinary; lesser]
+     card: Beast trainersEconomyHorses, dogs, falcons, trained for the saddle, the hunt and the glove.Connection: Beastmaster Mamercus FlaccusBacksMerchant GuildsServicesAnimal trai
+     “Nobody's paid to be here after dark, so nobody is.” — Mamercus Flaccus, the beast master (transactional; LIE.front.other.2; LIE, in truth the criminal house uses it after dark)
+     signer: house Beast trainers; powers Merchant Guild Council#null; tier 0; OF THE SEAT
+
+=== C dp-city-60 · Zhongxian (city) · crises: wartime · the seat: City Council
+  World/Traditions · tradition:founding.fair [fair; weighty]
+     card: ⌂The Founding FairFoundingKept in Seedtime, the second and third weeks.A fair that honours the founding. It is overseen by the City Council. It goes back 159 years, to th
+     “The children save up all year for the fair.” — Jian Yoshida, the mint master (welcoming; SAID.trad.fair.2)
+     signer: house Mint (official); powers City Council#2; tier 0; OF THE SEAT
+
+=== C dp-city-120 · Belotsy (city) · crises: none · the seat: City Council
+  Systems/Power · power:faction.merchant_guilds [seat-contested; weighty]
+     card: Merchant Guilds↑ Holds powerMerchant16▼↳27 members · first Mirjana Bykov · second Hristo Kovačević · third Bozhena Kiselev
+     “Every promise they make now will have to be paid for later.” — Eva Frolov, the enchanter (transactional; SAID.power.seat-contested.4)
+     signer: house Enchanter's shop; powers Arcane Orders#2; tier 0
+
+=== C dp-metropolis-0 · Qaryahmandi (metropolis) · crises: indebted · the seat: Grand Guild Consortium
+  World/NPCs · person:npc_bardic_college [show-crisisunmarked; lesser]
+     card: Bardic college · member of Grand Guild Consortium · member of Arcane OrdersMaster
+     “Hard to say whether the crowds will keep coming.” — Fatima al-Rumi, the college master (cautious; SAID.inst.show-ordinary.4)
+     signer: house Bardic college; powers Grand Guild Consortium#null, Arcane Orders#null; tier 0; OF THE SEAT
+
+=== C dp-metropolis-60 · Nahrpatan (metropolis) · crises: none · the seat: Grand Council
+  Systems/Institutions · institution:luxury_goods_quarter [workshop-ordinary; lesser]
+     card: Luxury goods quarterCraftsVulnerableThe trade in silk, spice, and precious things.Connection: Merchant Prince Musa al-OmaniBacksMerchant GuildsServicesCustom commissionsH
+     “Nothing comes into this yard after dark.” — Musa al-Omani, the luxury merchant (cautious; LIE.front.trade.2; LIE, in truth loads for the criminal house come in after dark)
+     signer: house Luxury goods quarter; powers Merchant Guilds#null; tier 0
+
+=== C dp-metropolis-90 · Shripalli (metropolis) · crises: none · the seat: City-State Council
+  World/History · tension:great_flood [calamity; weighty]
+     card: Great floodRising water is the settlement's standing fear, and every wet season reopens the quarrel over who must dig the ditches, who keeps the low ground, and who pays 
+     “Neighbours have agreed who helps whom if it comes.” — Lopamudra Chakravarti, the dyer (welcoming; SAID.tension.calamity.2)
+     signer: house Dyer; powers Merchant Guilds#null; tier 0
+
+=== C dp-village-10 · Kolfjord (village) · crises: succession_void · the seat: Elder Council
+  Summary/Crisis · crisis:crisis.succession_void [seat; weighty]
+     card: Succession Void.Kolfjord's last strong leader died recently with no clear heir, and several people are racing to take the seat first.Who it touchesinstigator: Raud Njálss
+     “Nobody's collecting the dues, and nobody's paying for repairs.” — Ljot Gormsson, the lord (transactional; SAID.crisis.seat.4)
+     signer: house -; powers The Highborn Circle#1; tier 0
+
+=== C dp-village-130 · Nordfoss (village) · crises: none · the seat: Elected Reeve
+  Systems/Institutions · institution:village_reeve [hall-ordinary; lesser]
+     card: Village reeveGovernmentChosen from among the peasants to arrange the work owed, settle quarrels, and stand for the village before any outside power.Connection: Reeve Walp
+     “An answer can take weeks, and nobody can say how many.” — Walpurga Ljotsson, the fishmonger (cautious; SAID.inst.hall-ordinary.1)
+     signer: house Fishmonger; powers Elected Reeve#1; tier 0; OF THE SEAT
+
+=== C dp-town-70 · Naglby (town) · crises: succession_void · the seat: Guild Council
+  Summary/Crisis · crisis:crisis.succession_void [seat; weighty]
+     card: Succession Void.Naglby's last strong leader died recently with no clear heir, and several people are racing to take the seat first.Who it touchesinstigator: Eilif Thorsso
+     “People are careful not to be seen with any one side.” — Dalla Eindriðason, the master fishmonger (cautious; SAID.crisis.seat.2)
+     signer: house Fish market; powers Merchant Guilds#1; tier 0
+
+=== C dp-town-100 · Ioannochori (town) · crises: none · the seat: Town Council
+  World/NPCs · person:npc_bakers_5_15 [grain-ordinary; lesser]
+     card: Bakers · member of Craft GuildsBaker
+     “Work starts before dawn, and the pay doesn't change.” — Despoina Makrembolites, the master baker (transactional; SAID.inst.grain-ordinary.4)
+     signer: house Bakers (5-15); powers Craft Guilds#null; tier 0
+
+=== C dp-city-10 · Uaymtzal (city) · crises: plague_onset · the seat: Merchant Guild Council
+  World/Traditions · tradition:founding.procession [procession; weighty]
+     card: ⌂The Procession of the FoundingFoundingKept in Seedtime, the second and third weeks.A slow procession that honours the founding. It is overseen by the Merchant Guild Coun
+     “A family's place in the procession shows how much it matters.” — Hunab Dzul, the senior guild master (transactional; SAID.trad.procession.1)
+     signer: house Merchant guilds (15-40); powers Merchant Guild Council#1; tier 0; OF THE SEAT
+
+=== C dp-city-70 · Tlalac (city) · crises: none · the seat: City Council
+  World/History · tension:magical_controversy [arcane; lesser]
+     card: Magical ControversyThe question of how far magic should be permitted or controlled split the settlementPro-magicAnti-magicRegulation advocates
+     “People still thank whoever helped them, magic or not.” — Huitzilxochitl Kanil, the collier (welcoming; SAID.tension.arcane.5)
+     signer: house Charcoal burner; powers Merchant Guilds#null; tier 0
+
+=== C dp-city-130 · Burjchowk (city) · crises: monster_pressure · the seat: Merchant oligarchy
+  Systems/Power · power:faction.the_holy_compact [lesser-standing; weighty]
+     card: The Holy CompactReligious9▼↳1 member · first Fatima al-Dawla
+     “Quiet lot.” — Sawsan ibn Rushd, the prison warden (dismissive; SAID.power.lesser-standing.5)
+     signer: house Large prison; powers Merchant oligarchy#null, Military/Guard#null; tier 1; OF THE SEAT
+
+=== C dp-metropolis-40 · Svetodvor (metropolis) · crises: none · the seat: City-State Council
+  Systems/Institutions · institution:specialized_metalworkers [workshop-ordinary; lesser]
+     card: Specialized metalworkersCraftsSwordsmiths, armourers, jewellers. The trades kept to separate guilds.Connection: Master Metalworker Galina VukovićBacksCraft GuildsServices
+     “Every sale gets written down, however small.” — Galina Vuković, the master metalworker (transactional; LIE.front.trade.1; LIE, in truth the accounts hide the criminal house's money passing through)
+     signer: house Specialized metalworkers; powers Craft Guilds#null; tier 0
+
+=== C dp-metropolis-70 · Khutulunbaliq (metropolis) · crises: wartime · the seat: Grand Merchant Oligarchy
+  Systems/Power · power:faction.grand_merchant_oligarchy [lesser-standing; weighty]
+     card: Grand Merchant OligarchyMerchant11▼↳24 members · first Enkhjargal Qonggirad · second Jochi Arlat · third Jalayir Jirgin
+     “Fair taxes and no trouble. That's all we ask.” — Enkhjargal Qonggirad, the exchange master (transactional; SAID.power.lesser-standing.1)
+     signer: house International trade center; powers Merchant Guilds#1, Grand Merchant Oligarchy#1; tier 0; OF THE SEAT
+
+=== C dp-metropolis-130 · Karaknala (metropolis) · crises: politically_fractured · the seat: Ducal Governorship
+  Systems/Institutions · institution:mine [pit-short; weighty]
+     card: MineEconomyShort of iron ore. A mine of shafts and adits, with winding gear and ore carts at the head, worked whenever ore can be had.Connection: Mine-Master Nadia al-Mis
+     “Half-finished work is piling up in the back.” — Nadia al-Misri, the mine captain (cautious; SAID.inst.any-short.7)
+     signer: house Mine; powers The Highborn Circle#2, Merchant Guilds#2; tier 0
+
+=== C dp-village-50 · Spitzplatz (village) · crises: politically_fractured · the seat: Elder Council
+  Systems/Institutions · institution:peat_cutter [pit-short; weighty]
+     card: Peat cutterEconomyShort of peat. Cuts and dries peat blocks from nearby marshland for domestic fuel. Seasonal. Sells winter warmth.Connection: Peat-Reeve Eberhard WalterB
+     “Whoever still has some peat shares it with the rest.” — Eberhard Walter, the peat-reeve (welcoming; SAID.inst.any-short.5)
+     signer: house Peat cutter; powers Elder Council#2; tier 0; OF THE SEAT
+
+=== C dp-town-20 · Edznaco (town) · crises: none · the seat: Town Council
+  World/NPCs · person:npc_craft_guilds_5_15 [workshop-ordinary; weighty]
+     card: Craft guilds · member of Craft GuildsGuildmaster
+     “Good tools cost more than most people earn in a season.” — Patli Xib, the senior craft-guild master (transactional; SAID.inst.workshop-ordinary.2)
+     signer: house Craft guilds (5-15); powers Craft Guilds#null; tier 0
+
+=== C dp-town-80 · Niederburg (town) · crises: wartime · the seat: Town Mayor
+  World/History · tension:external_threat [threat; weighty]
+     card: External threatAn approaching danger set the community against itself over the right responsePrepare for warSeek diplomacyFlee/hide
+     “People pay for news, and most of it is wrong.” — Yolanda Neumann, the master weaver (transactional; SAID.tension.threat.5)
+     signer: house Weavers/Textile workers; powers Town Mayor#null; tier 0; OF THE SEAT
+
+=== C dp-city-20 · Dunshaw (city) · crises: none · the seat: City Council
+  Systems/Institutions · institution:multiple_courthouses [hall-ordinary; lesser]
+     card: Multiple courthousesInfrastructureSeparate courts for trade, for crime, and for the church.Connection: Chief Magistrate Vénus MacSweenBacksCity CouncilServicesCivil dispu
+     “Some names on the list never seem to get called.” — Vénus MacSween, the chief magistrate (cautious; SAID.inst.hall-ordinary.8)
+     signer: house Multiple courthouses; powers City Council#null; tier 0; OF THE SEAT
+
+=== C dp-city-50 · Tyrland (city) · crises: wartime · the seat: Democratic assembly
+  World/Traditions · tradition:founding.fair [fair; weighty]
+     card: ⌂The Fair of the FoundingFoundingKept in Seedtime, the eighth week.A fair day that marks the founding. It falls to the Democratic assembly. It goes back 341 years, to the
+     “Food at the fair costs far more than it does at home.” — Unnr Ljotsson, the master weaver (transactional; SAID.trad.fair.8)
+     signer: house Weavers/Textile workers; powers Democratic assembly#3; tier 0; OF THE SEAT
+
+=== C dp-city-110 · Hongyuan (city) · crises: none · the seat: Merchant oligarchy
+  World/NPCs · person:npc_garrison [watch-ordinary; weighty]
+     card: Garrison · member of Merchant oligarchyCaptain
+     “Nobody's sure the alarm would be heard at the far end.” — Liangjie Sun, the garrison commander (cautious; SAID.inst.watch-ordinary.8)
+     signer: house Garrison; powers Merchant oligarchy#null; tier 0; OF THE SEAT
+
+=== C dp-metropolis-20 · Zelenograd (metropolis) · crises: none · the seat: Grand Council
+  Systems/Institutions · institution:mine [pit-short; weighty]
+     card: MineEconomyShort of iron ore. A shaft driven into the deposits, with winding gear and ore carts at the pithead, worked whenever ore can be had.Connection: Mine-Master Rad
+     “Nothing to work with.” — Radmila Kovalyov, the mine captain (dismissive; SAID.inst.any-short.4)
+     signer: house Mine; powers Noble Houses#null, Merchant Guilds#null; tier 0
+
+=== C dp-metropolis-50 · Ulaangol (metropolis) · crises: none · the seat: Ducal Governorship
+  World/History · tension:corruption_scandal [graft; lesser]
+     card: Corruption scandalmajorCorruption among officials has been exposed, but those in power are stifling the investigationDucal GovernorshipReformersComplicit beneficiaries
+     “The officials' new clothes didn't come from their pay.” — Abu Said Jalayir, the apothecary (transactional; SAID.tension.crime.7)
+     signer: house Apothecary district; powers Merchant Guilds#null; tier 0
+
+=== C dp-metropolis-110 · Doireholme (metropolis) · crises: none · the seat: Grand Council
+  World/Traditions · tradition:market.fair [fair; lesser]
+     card: ⚖The Bright FairMarketKept in Highsun, the sixth week.A fair with traders from outside that celebrates the market. It is kept at the market squares and falls to the Merch
+     “Debts get settled at the fair, and new ones made.” — Peig Fitzgerald, the dyer (transactional; SAID.trad.fair.3)
+     signer: house Dyer; powers Merchant Guilds#3; tier 0
+
+C: quotes not moved 463; shown 29

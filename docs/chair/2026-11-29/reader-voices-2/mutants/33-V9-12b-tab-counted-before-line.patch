@@ -1,0 +1,19 @@
+# READER VOICES 2 mutant `V9-12b:tab-counted-before-line` against 3fad8a1c6 (src/domain/voices/voicePlan.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/voicePlan.js`
+--- a/src/domain/voices/voicePlan.js
++++ b/src/domain/voices/voicePlan.js
+@@ -420,13 +420,13 @@
+     // V-9 (12) (b): THE LINE IS DRAWN BEFORE THE TAB COUNTS THE CARD AND THE MOUTH IS SPENT: a card that still ends with no
+     // line is silent `no-line`, takes no place of the tab's three and spends nobody (since (a) the speaker drawn can always say
+     // a free line, so this is the guard)
+-    const q = chooseLine(card, who.npc, who.tier0);
+-    if (!q) { outcome.set(ck(card), 'no-line'); return false; }
+     const id = str(who.npc.id);
+     spoken.set(id, (spoken.get(id) || 0) + 1);
+     speakers.set(ck(card), id);
+     order.push(ck(card));
+     tempers.add(temperOf(who.npc));
++    const q = chooseLine(card, who.npc, who.tier0);
++    if (!q) { outcome.set(ck(card), 'no-line'); return true; }
+     taken.add(q.lineId);
+     quotes.set(ck(card), q);
+     outcome.set(ck(card), 'quote');

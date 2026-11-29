@@ -1,0 +1,281 @@
+[
+ {
+  "seed": "dp-hamlet-120",
+  "k": "power:faction.free_elder_council",
+  "was": "\"People only notice us when something goes wrong.\" — Kyriake Alexios",
+  "now": "\"Falling behind on our own work would soon be talked about.\" — Kyriake Alexios",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-city-0",
+  "k": "tradition:greening.fair",
+  "was": "\"The children save up all year for the fair.\" — Morrigan Byrne",
+  "now": "\"Nobody's sure what the children will come home with.\" — Cnoc Lynch",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-city-120",
+  "k": "power:faction.the_governing_council",
+  "was": "\"People are wondering what all the generosity is for.\" — Zosime Hexamilites",
+  "now": "\"Every decision made without us costs us something.\" — Demetrios Gabalas",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-city-120",
+  "k": "power:faction.people_s_council",
+  "was": "\"Their people always turn out to help when something's needed.\" — Vasileia Laskaris",
+  "now": "\"Not everyone on our side wants to say so openly.\" — Manasses Skleros",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-0",
+  "k": "tradition:harvest.vigil",
+  "was": "\"The vigil is the night everyone's quiet together.\" — Eun Mao",
+  "now": "\"Some slip away during the vigil, when nobody's looking.\" — Zhi Tian",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-30",
+  "k": "tradition:market.contest",
+  "was": "\"The losers get cheered nearly as loudly as the winner.\" — Rania al-Dimashqi",
+  "now": "\"Some say the contest isn't always won fairly.\" — Imad al-Andalusi",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-60",
+  "k": "person:npc_craft_guilds_100_150",
+  "was": "\"Nobody here shows a stranger how it's really done.\" — Fariha al-Misri",
+  "now": "\"Nobody here shows an outsider how it's really done.\" — Fariha al-Misri",
+  "why": [
+   "V-7 (13) re-wording"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-60",
+  "k": "person:npc_mercenary_quarter",
+  "was": "\"The old hands look after the new recruits.\" — Harun ibn Ali",
+  "now": "\"Old employers still send a greeting now and then.\" — Harun ibn Ali",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-town-10",
+  "k": "institution:free_company_hall",
+  "was": "\"The old hands look after the new recruits.\" — Cordus Serranus",
+  "now": "\"A fair employer gets the company's best work, and knows it.\" — Cordus Serranus",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-city-40",
+  "k": "person:npc_mercenary_quarter",
+  "was": "\"Not every weapon on the rack would last a real fight.\" — Antonius Moderatus",
+  "now": "\"Long gaps between jobs make some of the company restless.\" — Antonius Moderatus",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-city-40",
+  "k": "person:npc_hired_blades",
+  "was": "\"Years on guard teach a person when to keep quiet.\" — Vibia Rufus",
+  "now": "\"What the company's rules say stays inside the company.\" — Vibia Rufus",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-city-70",
+  "k": "tradition:the-dead.offering",
+  "was": "\"What a family gives shows how much money it had this year.\" — Klara Korolev",
+  "now": "\"Everyone notices what everyone else gives.\" — Rumena Saveliev",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-city-70",
+  "k": "tradition:market.offering",
+  "was": "\"Everyone gives something.\" — Daria Zaytsev",
+  "now": "\"The offering takes the last coins some families have.\" — Irina Osipov",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-10",
+  "k": "tradition:greening.contest",
+  "was": "\"The same few families always seem to decide who wins.\" — Lucia Cato",
+  "now": "\"First-timers get an extra cheer, win or lose.\" — Manlia Cato",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-100",
+  "k": "person:npc_hired_blades",
+  "was": "\"Rust ruins more weapons than fighting does.\" — Imix Koh",
+  "now": "\"Breaking the company's rules costs a share of the pay.\" — Imix Koh",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-100",
+  "k": "person:npc_mercenary_quarter",
+  "was": "\"The new recruits might not hold in a real fight.\" — Reed Quej",
+  "now": "\"Long gaps between jobs make some of the company restless.\" — Reed Quej",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-100",
+  "k": "tradition:market.procession",
+  "was": "\"Nothing moves until it's over.\" — Yohualli Ul",
+  "now": "\"Shops close for the procession and lose the day's trade.\" — Coatlicue Jalach",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-130",
+  "k": "tradition:founding.feast",
+  "was": "\"The old ones are helped along so they can still come.\" — Xaman Kakupacal",
+  "now": "\"The old ones are helped along so they can still come.\" — Xaman Tamalte",
+  "why": [
+   "V-6"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-130",
+  "k": "tradition:stone.offering",
+  "was": "\"Where it all ends up is never said out loud.\" — Xiuhcoatl Yaxche",
+  "now": "\"A good offering means the family eats plainer for a while.\" — Tao Cauac",
+  "why": [
+   "V-6"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-130",
+  "k": "crisis:crisis.politically_fractured",
+  "was": "(silent)",
+  "now": "\"Every side is asking where people stand.\" — Xiuhcoatl Yaxche",
+  "why": [
+   "V-6"
+  ]
+ },
+ {
+  "seed": "dp-thorp-80",
+  "k": "power:faction.feudal_stewardship",
+  "was": "\"Someone has to do it.\" — Genji Wu",
+  "now": "\"No time off for it.\" — Genji Wu",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-hamlet-20",
+  "k": "power:faction.elder_council",
+  "was": "\"Keeping things running costs more than people think.\" — Anton Fedorov",
+  "now": "\"Keeping old customs costs little, and saves a lot of arguing.\" — Anton Fedorov",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-village-50",
+  "k": "tension:occupation_legacy",
+  "was": "\"Most people still welcome a stranger who's open about their business.\" — Hlíf Ljotsson",
+  "now": "\"Most people still welcome a newcomer who's open about their business.\" — Hlíf Ljotsson",
+  "why": [
+   "V-7 (13) re-wording"
+  ]
+ },
+ {
+  "seed": "dp-village-80",
+  "k": "institution:stable_master",
+  "was": "(silent)",
+  "now": "\"Most of the news that comes in turns out wrong.\" — Kumar Basu",
+  "why": [
+   "V-6"
+  ]
+ },
+ {
+  "seed": "dp-town-20",
+  "k": "power:faction.religious_authorities",
+  "was": "\"Anyone who joins them seems to get the better jobs.\" — Jochi Merv",
+  "now": "\"We'd get on fine with the Merchant Council, given a fair share of the say.\" — Chino-Ujin Samarkand",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-town-20",
+  "k": "tradition:forge.contest",
+  "was": "\"People get angry at the contest, and it's not always in fun.\" — Vandansüren Besud",
+  "now": "\"Whoever loses gets a drink from the winner.\" — Mönkhtsetseg Tayichi'ud",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-city-20",
+  "k": "tradition:long-sun.offering",
+  "was": "\"What a family gives shows how much money it had this year.\" — Kilian Brandt",
+  "now": "\"Even the poorest give something at the offering.\" — Severin Haas",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-city-140",
+  "k": "person:npc_mercenary_quarter",
+  "was": "\"The old hands look after the new recruits.\" — Horatius Varro",
+  "now": "\"A fair employer gets the company's best work, and knows it.\" — Horatius Varro",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-80",
+  "k": "person:npc_mercenary_quarter",
+  "was": "\"Nobody wants to pay for guards until there's trouble.\" — Torquatus Tubertus",
+  "now": "\"Breaking the company's rules costs a share of the pay.\" — Torquatus Tubertus",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-110",
+  "k": "crisis:crisis.insurgency",
+  "was": "(silent)",
+  "now": "\"Everyone's waiting to see who moves first.\" — Tlacochcalco Ramillete",
+  "why": [
+   "V-6"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-110",
+  "k": "person:npc_international_trade_center",
+  "was": "(silent)",
+  "now": "\"Every price here is argued down to the last coin.\" — Thunder Zam",
+  "why": [
+   "V-6"
+  ]
+ }
+]

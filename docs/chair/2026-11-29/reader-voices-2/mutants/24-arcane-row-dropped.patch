@@ -1,0 +1,11 @@
+# READER VOICES 2 mutant `arcane-row-dropped` against 3fad8a1c6 (src/domain/voices/houseFamily.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/houseFamily.js`
+--- a/src/domain/voices/houseFamily.js
++++ b/src/domain/voices/houseFamily.js
+@@ -86,7 +86,6 @@
+   // two rows of one family, so no alternation mixes an arcane token with an ambiguous one (the arcane census's rule,
+   // tests/lint/arcaneClassifierCensus.walker.test.js; V-7 (1)): the same family either way, first match unchanged
+   ['learning', /library|sage|scribe|printing|cartographer|chronicler|academy/i],
+-  ['learning', /wizard|mage|enchanter|planar|teleportation/i],
+   ['watch', /watch\b|garrison|militia|levy|walls|citadel|barracks|warden|palisade|earthworks|gates|fortification|listening post|mercenar|free company|hired blades|adventurer|hireling|veteran/i],
+   ['temple', /church|cathedral|monaster|friary|shrine|grove|burial|graveyard|cemetery|charnel|priest|druid/i],
+   ['pit', /\bmine\b|quarry|salt works|peat|charcoal|woodcutter|sawmill|smelter/i],

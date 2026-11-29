@@ -1,0 +1,353 @@
+[
+ {
+  "seed": "dp-thorp-60",
+  "k": "power:faction.elder_council",
+  "was": "\"Keeping things running costs more than people think.\" — Connor Ryan",
+  "now": "\"Agreeing takes a long evening, but it saves a quarrel later.\" — Connor Ryan",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-thorp-90",
+  "k": "power:faction.elder_council",
+  "was": "\"People only notice us when something goes wrong.\" — Khatan Tayichi'ud",
+  "now": "\"Going easy once can look like going soft.\" — Khatan Tayichi'ud",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-hamlet-0",
+  "k": "power:faction.elder_council",
+  "was": "\"Keeping things running costs more than people think.\" — Dimitri Bykov",
+  "now": "\"A second chance costs us nothing, and usually pays back.\" — Dimitri Bykov",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-village-120",
+  "k": "power:faction.grain_holders",
+  "was": "\"Their meetings go on late, behind closed doors.\" — Terentius Crispus",
+  "now": "\"Our people turn out whenever there's work to be done.\" — Pudens Calvus",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-village-120",
+  "k": "power:faction.elder_council",
+  "was": "\"House by house, people are mending things themselves.\" — Pudens Calvus",
+  "now": "(silent)",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-city-0",
+  "k": "tradition:greening.fair",
+  "was": "\"The children save up all year for the fair.\" — Wafa al-Dimashqi",
+  "now": "\"Nobody's sure what the children will come home with.\" — Nawal al-Bukhari",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-city-30",
+  "k": "person:npc_mercenary_quarter",
+  "was": "\"The weapons get cleaned and oiled with care.\" — Decima Varro",
+  "now": "\"On the way to a job, everyone shares what food they have.\" — Decima Varro",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-0",
+  "k": "tradition:stone.vigil",
+  "was": "\"A light left burning all night could catch, and it has before.\" — Amir al-Misri",
+  "now": "\"The old ones are helped along so they can still come.\" — Jana al-Karimi",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-30",
+  "k": "tradition:stone.vigil",
+  "was": "\"Families who can't spare a night send one of the children instead.\" — Ji Bae",
+  "now": "\"The dark corners get avoided, even by the grown-ups.\" — Zong Zhang",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-60",
+  "k": "person:npc_craft_guilds_100_150",
+  "was": "\"Nobody here shows a stranger how it's really done.\" — Fariha al-Misri",
+  "now": "\"Nobody here shows an outsider how it's really done.\" — Fariha al-Misri",
+  "why": [
+   "V-7 (13) re-wording"
+  ]
+ },
+ {
+  "seed": "dp-thorp-10",
+  "k": "power:faction.elder_council",
+  "was": "\"Someone has to do it.\" — Rionach Kelly",
+  "now": "\"We argue, then we decide.\" — Rionach Kelly",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-thorp-40",
+  "k": "power:faction.elder_council",
+  "was": "\"We know a lot of the families here by name.\" — Vipsania Aquila",
+  "now": "\"A knock at night means someone needs help, and we go.\" — Vipsania Aquila",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-thorp-100",
+  "k": "power:faction.household_council",
+  "was": "\"Someone has to do it.\" — Tassilo Müller",
+  "now": "\"Old ways suit us.\" — Tassilo Müller",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-hamlet-10",
+  "k": "person:npc_adventurers_charter_hall",
+  "was": "\"The old hands look after the new recruits.\" — Corvus Bassus",
+  "now": "\"Old employers still send a greeting now and then.\" — Corvus Bassus",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-hamlet-40",
+  "k": "power:faction.headman_s_authority",
+  "was": "\"Keeping things running costs more than people think.\" — Aditya Bakshi",
+  "now": "\"A second chance costs us nothing, and usually pays back.\" — Aditya Bakshi",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-village-10",
+  "k": "power:faction.religious_authorities",
+  "was": "\"Their people are everywhere now.\" — Vifil Magnusson",
+  "now": "\"Those of us who ask questions get told to be quiet.\" — Raud Njálsson",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-village-10",
+  "k": "tradition:founding.procession",
+  "was": "\"It feels quieter this year, and nobody says why.\" — Raud Njálsson",
+  "now": "\"Quieter this year.\" — Vifil Magnusson",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-town-10",
+  "k": "institution:free_company_hall",
+  "was": "\"The old hands look after the new recruits.\" — Il Yamaguchi",
+  "now": "\"A fair employer gets the company's best work, and knows it.\" — Il Yamaguchi",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-town-70",
+  "k": "institution:adventurers_charter_hall",
+  "was": "\"The old hands look after the new recruits.\" — Gorm Flokason",
+  "now": "\"Between jobs, everyone helps mend each other's gear.\" — Gorm Flokason",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-city-10",
+  "k": "tradition:forge.offering",
+  "was": "\"The old ones are helped along so they can still come.\" — Huijatoo Puc",
+  "now": "\"Nobody can spare much time for it this year.\" — Xoc Zam",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-city-40",
+  "k": "person:npc_mercenary_quarter",
+  "was": "\"Not every weapon on the rack would last a real fight.\" — Sven Snorrason",
+  "now": "\"Long gaps between jobs make some of the company restless.\" — Sven Snorrason",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-40",
+  "k": "tradition:long-sun.offering",
+  "was": "\"Everyone gives something.\" — Dragomir Lazić",
+  "now": "\"Children are taught to give something, however small.\" — Kaloyan Dmitriev",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-100",
+  "k": "person:npc_mercenary_quarter",
+  "was": "\"Not every weapon on the rack would last a real fight.\" — Yaqub al-Yafi",
+  "now": "\"What the company's rules say stays inside the company.\" — Yaqub al-Yafi",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-130",
+  "k": "tradition:founding.feast",
+  "was": "\"Nobody can spare much time for it this year.\" — Bahija al-Dawla",
+  "now": "\"Holding it at all might draw the wrong kind of notice.\" — Suha al-Nuri",
+  "why": [
+   "V-6"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-130",
+  "k": "tradition:field.fair",
+  "was": "\"Some say it shouldn't be held at all this year.\" — Omar al-Misri",
+  "now": "\"Outside sellers undercut the locals for a few days.\" — Zainab ibn Ali",
+  "why": [
+   "V-6"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-130",
+  "k": "crisis:crisis.politically_fractured",
+  "was": "(silent)",
+  "now": "\"Every side is asking where people stand.\" — Abbas ibn Zuhr",
+  "why": [
+   "V-6"
+  ]
+ },
+ {
+  "seed": "dp-thorp-20",
+  "k": "power:faction.elder_council",
+  "was": "\"We know a lot of the families here by name.\" — Huitzil Chuc",
+  "now": "\"Round the table, we talk it through until all agree.\" — Huitzil Chuc",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-thorp-110",
+  "k": "power:faction.feudal_stewardship",
+  "was": "\"We know a lot of the families here by name.\" — Shiv Ahuja",
+  "now": "\"Round the table, we talk it through until all agree.\" — Shiv Ahuja",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-thorp-140",
+  "k": "power:faction.elder_council",
+  "was": "\"People only notice us when something goes wrong.\" — Ingrid Richter",
+  "now": "\"Falling behind on our own work would soon be talked about.\" — Ingrid Richter",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-hamlet-20",
+  "k": "power:faction.elder_council",
+  "was": "\"People only notice us when something goes wrong.\" — Barra Walsh",
+  "now": "\"Dropping an old custom could upset more people than we think.\" — Barra Walsh",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-hamlet-50",
+  "k": "power:faction.elder_council",
+  "was": "\"We know a lot of the families here by name.\" — Adnan al-Jabbar",
+  "now": "\"Old customs are kept because people like them.\" — Adnan al-Jabbar",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-village-140",
+  "k": "tradition:greening.contest",
+  "was": "\"Training for the contest takes time away from work.\" — Cassius Gallus",
+  "now": "\"Old champions love telling how they won.\" — Aemilius Gallus",
+  "why": [
+   "V-6"
+  ]
+ },
+ {
+  "seed": "dp-town-20",
+  "k": "power:faction.religious_authorities",
+  "was": "\"Anyone who joins them seems to get the better jobs.\" — Rain Goddess Itza",
+  "now": "\"We'd get on fine with the Town Council, given a fair share of the say.\" — Kaban Uoc",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-town-80",
+  "k": "tension:resource_scarcity",
+  "was": "\"Young ones fetch the shares of the old.\" — Leupold Bauer",
+  "now": "\"Some families have left to find what's missing elsewhere.\" — Agnes Schmitt",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-city-20",
+  "k": "tradition:greening.contest",
+  "was": "\"Same winner as last year.\" — Ualgarg Shaughnessy",
+  "now": "\"The same few families always seem to decide who wins.\" — Gareth MacBride",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-city-20",
+  "k": "tradition:long-sun.offering",
+  "was": "\"What a family gives shows how much money it had this year.\" — Giolla Whelan",
+  "now": "\"Everyone notices what everyone else gives.\" — Wulfric MacEwan",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-city-140",
+  "k": "power:faction.the_trade_compact",
+  "was": "\"Their meetings go on late, behind closed doors.\" — Erdenebayar Merkit",
+  "now": "\"Our people turn out whenever there's work to be done.\" — Liqian Merv",
+  "why": [
+   "V-8 (7)"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-80",
+  "k": "person:npc_mercenary_quarter",
+  "was": "\"Nobody wants to pay for guards until there's trouble.\" — Ratnakara Reddy",
+  "now": "\"Breaking the company's rules costs a share of the pay.\" — Ratnakara Reddy",
+  "why": [
+   "A3+B3 import"
+  ]
+ },
+ {
+  "seed": "dp-metropolis-110",
+  "k": "tradition:field.fair",
+  "was": "\"Greasy fingers on everything.\" — Tormod Gallagher",
+  "now": "\"The food at the fair has often sat out too long.\" — Una Grant",
+  "why": [
+   "V-8 (7)"
+  ]
+ }
+]

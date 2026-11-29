@@ -1,0 +1,12 @@
+# READER VOICES 2 mutant `ruin-filter-off` against 3fad8a1c6 (src/domain/voices/cardsOf.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/cardsOf.js`
+--- a/src/domain/voices/cardsOf.js
++++ b/src/domain/voices/cardsOf.js
+@@ -192,7 +192,7 @@
+   // roster stamped inactive (`institutions/institutionRoster.js`): it has no card, and lends no speaker by its house (its
+   // people's own cards fall silent `house-ruined`, no liar speaks for it (`voicePlan.js :: liarOf`), and no tradition keeps it
+   // (`traditions/traditionDescription.js` names the live houses alone)
+-  const institutions = /** @type {Record<string, unknown>[]} */ (liveInstitutions(s).filter((i) => i && typeof i === 'object'));
++  const institutions = /** @type {Record<string, unknown>[]} */ ((Array.isArray(s.institutions) ? s.institutions : []).filter((i) => i && typeof i === 'object'));
+   const instByName = new Map(institutions.map((i) => [str(i.name), i]));
+   // V-9 (2): the page's Government houses by catalogue id, the seat card's fact for "decides round a table" (the plan is the
+   // owner's alone, so the owner's record: every live house; a house with no catalogue id answers nothing)

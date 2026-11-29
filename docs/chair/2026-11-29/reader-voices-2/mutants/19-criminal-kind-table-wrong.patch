@@ -1,0 +1,12 @@
+# READER VOICES 2 mutant `criminal-kind-table-wrong` against 3fad8a1c6 (src/domain/voices/houseFamily.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/houseFamily.js`
+--- a/src/domain/voices/houseFamily.js
++++ b/src/domain/voices/houseFamily.js
+@@ -46,7 +46,7 @@
+ export const CRIMINAL_KINDS = Object.freeze({
+   smuggling_waypoint: 'smuggling', smuggling_operation: 'smuggling', smuggling_network: 'smuggling',
+   black_market: 'blackmarket', black_market_bazaar: 'blackmarket',
+-  local_fence: 'theft', fence_word_of_mouth: 'theft', thieves_guild_chapter: 'theft', thieves_guild_powerful: 'theft', rookery: 'theft',
++  local_fence: 'theft', fence_word_of_mouth: 'theft', thieves_guild_chapter: 'theft', thieves_guild_powerful: 'theft', rookery: 'extortion',
+   whisper_market: 'secrets',
+   contract_killer: 'killing', assassins_guild: 'killing',
+   street_gang: 'extortion', multiple_criminal_factions: 'extortion',

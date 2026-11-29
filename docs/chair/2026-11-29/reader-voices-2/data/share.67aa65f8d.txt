@@ -1,0 +1,63 @@
+groupings a veil may hide: tab:plot_hooks, block:services.criminal, block:defense.criminalStructure, block:power.criminalUnderside, block:defense.vulnerabilities, block:rumors.dmTruth, block:war.truthVsBelief, block:housekeeping.structuralIssues, block:housekeeping.coherenceNotes, block:housekeeping.firstSurvey, block:housekeeping.receipt, block:housekeeping.decrees
+C dp-thorp-20 Oxtepan: THE OWNER's page: governments ["informal_elder_consensus"]: "Round the table, we talk it through until all agree." — Huitzil Chuc
+     IF PLANNED AS AN OWNER on the player share, unmarked: Government houses served ["Informal elder consensus"]; governments ["informal_elder_consensus"]; seat quote "Round the table, we talk it through until all agree."; plan quotes 1
+     IF PLANNED AS AN OWNER on the DM share, unmarked: Government houses served ["Informal elder consensus"]; governments ["informal_elder_consensus"]; seat quote "Round the table, we talk it through until all agree."; plan quotes 1
+     IF PLANNED AS AN OWNER on the player share, default veil: Government houses served ["Informal elder consensus"]; governments ["informal_elder_consensus"]; seat quote "Round the table, we talk it through until all agree."; plan quotes 1
+     IF PLANNED AS AN OWNER on the DM share, default veil: Government houses served ["Informal elder consensus"]; governments ["informal_elder_consensus"]; seat quote "Round the table, we talk it through until all agree."; plan quotes 1
+     IF PLANNED AS AN OWNER on the served record WITHOUT its Government houses: governments []; seat quote "The young ones get let off easy the first time."
+C dp-thorp-28 Kallichori: THE OWNER's page: governments ["head_of_household_consensus"]: "We argue, then we decide." — Ioanna Attaleiates
+     IF PLANNED AS AN OWNER on the player share, unmarked: Government houses served ["Head-of-household consensus"]; governments ["head_of_household_consensus"]; seat quote "We argue, then we decide."; plan quotes 1
+     IF PLANNED AS AN OWNER on the DM share, unmarked: Government houses served ["Head-of-household consensus"]; governments ["head_of_household_consensus"]; seat quote "We argue, then we decide."; plan quotes 1
+     IF PLANNED AS AN OWNER on the player share, default veil: Government houses served ["Head-of-household consensus"]; governments ["head_of_household_consensus"]; seat quote "We argue, then we decide."; plan quotes 1
+     IF PLANNED AS AN OWNER on the DM share, default veil: Government houses served ["Head-of-household consensus"]; governments ["head_of_household_consensus"]; seat quote "We argue, then we decide."; plan quotes 1
+     IF PLANNED AS AN OWNER on the served record WITHOUT its Government houses: governments []; seat quote "Family makes it harder."
+C dp-thorp-42 Mingjin: THE OWNER's page: governments ["head_of_household_consensus"]: "Round the table, we talk it through until all agree." — Jiyeon Wu
+     IF PLANNED AS AN OWNER on the player share, unmarked: Government houses served ["Head-of-household consensus"]; governments ["head_of_household_consensus"]; seat quote "Round the table, we talk it through until all agree."; plan quotes 1
+     IF PLANNED AS AN OWNER on the DM share, unmarked: Government houses served ["Head-of-household consensus"]; governments ["head_of_household_consensus"]; seat quote "Round the table, we talk it through until all agree."; plan quotes 1
+     IF PLANNED AS AN OWNER on the player share, default veil: Government houses served ["Head-of-household consensus"]; governments ["head_of_household_consensus"]; seat quote "Round the table, we talk it through until all agree."; plan quotes 1
+     IF PLANNED AS AN OWNER on the DM share, default veil: Government houses served ["Head-of-household consensus"]; governments ["head_of_household_consensus"]; seat quote "Round the table, we talk it through until all agree."; plan quotes 1
+     IF PLANNED AS AN OWNER on the served record WITHOUT its Government houses: governments []; seat quote "We still do our own work, same as anyone."
+C dp-thorp-62 Al-bazaar: THE OWNER's page: governments ["informal_elder_consensus"]: "We argue, then we decide." — Faris al-Aziz
+     IF PLANNED AS AN OWNER on the player share, unmarked: Government houses served ["Informal elder consensus"]; governments ["informal_elder_consensus"]; seat quote "We argue, then we decide."; plan quotes 1
+     IF PLANNED AS AN OWNER on the DM share, unmarked: Government houses served ["Informal elder consensus"]; governments ["informal_elder_consensus"]; seat quote "We argue, then we decide."; plan quotes 1
+     IF PLANNED AS AN OWNER on the player share, default veil: Government houses served ["Informal elder consensus"]; governments ["informal_elder_consensus"]; seat quote "We argue, then we decide."; plan quotes 1
+     IF PLANNED AS AN OWNER on the DM share, default veil: Government houses served ["Informal elder consensus"]; governments ["informal_elder_consensus"]; seat quote "We argue, then we decide."; plan quotes 1
+     IF PLANNED AS AN OWNER on the served record WITHOUT its Government houses: governments []; seat quote "Old ways suit us."
+C dp-thorp-93 Nikephchorion: THE OWNER's page: governments ["head_of_household_consensus"]: "We argue, then we decide." — Apokaukos Alexios
+     IF PLANNED AS AN OWNER on the player share, unmarked: Government houses served ["Head-of-household consensus"]; governments ["head_of_household_consensus"]; seat quote "We argue, then we decide."; plan quotes 1
+     IF PLANNED AS AN OWNER on the DM share, unmarked: Government houses served ["Head-of-household consensus"]; governments ["head_of_household_consensus"]; seat quote "We argue, then we decide."; plan quotes 1
+     IF PLANNED AS AN OWNER on the player share, default veil: Government houses served ["Head-of-household consensus"]; governments ["head_of_household_consensus"]; seat quote "We argue, then we decide."; plan quotes 1
+     IF PLANNED AS AN OWNER on the DM share, default veil: Government houses served ["Head-of-household consensus"]; governments ["head_of_household_consensus"]; seat quote "We argue, then we decide."; plan quotes 1
+     IF PLANNED AS AN OWNER on the served record WITHOUT its Government houses: governments []; seat quote "Someone has to do it."
+C dp-hamlet-89 Bellavilla: THE OWNER's page: governments ["informal_elder_consensus"]: "Round the table, we talk it through until all agree." — Vetus Aurelius
+     IF PLANNED AS AN OWNER on the player share, unmarked: Government houses served ["Informal elder consensus"]; governments ["informal_elder_consensus"]; seat quote "Round the table, we talk it through until all agree."; plan quotes 1
+     IF PLANNED AS AN OWNER on the DM share, unmarked: Government houses served ["Informal elder consensus"]; governments ["informal_elder_consensus"]; seat quote "Round the table, we talk it through until all agree."; plan quotes 1
+     IF PLANNED AS AN OWNER on the player share, default veil: Government houses served ["Informal elder consensus"]; governments ["informal_elder_consensus"]; seat quote "Round the table, we talk it through until all agree."; plan quotes 1
+     IF PLANNED AS AN OWNER on the DM share, default veil: Government houses served ["Informal elder consensus"]; governments ["informal_elder_consensus"]; seat quote "Round the table, we talk it through until all agree."; plan quotes 1
+     IF PLANNED AS AN OWNER on the served record WITHOUT its Government houses: governments []; seat quote "We know a lot of the families here by name."
+C {"towns":900,"servedPlans":18000,"servedQuotes":0,"govHouses":874,"govHideable":0,"ownerTable":6}
+V dp-thorp-42 Stredgorod: THE OWNER's page: governments ["head_of_household_consensus"]: "Round the table, we talk it through until all agree." — Bojana Morozov
+     IF PLANNED AS AN OWNER on the player share, unmarked: Government houses served ["Head-of-household consensus"]; governments ["head_of_household_consensus"]; seat quote "Round the table, we talk it through until all agree."; plan quotes 1
+     IF PLANNED AS AN OWNER on the DM share, unmarked: Government houses served ["Head-of-household consensus"]; governments ["head_of_household_consensus"]; seat quote "Round the table, we talk it through until all agree."; plan quotes 1
+     IF PLANNED AS AN OWNER on the player share, default veil: Government houses served ["Head-of-household consensus"]; governments ["head_of_household_consensus"]; seat quote "Round the table, we talk it through until all agree."; plan quotes 1
+     IF PLANNED AS AN OWNER on the DM share, default veil: Government houses served ["Head-of-household consensus"]; governments ["head_of_household_consensus"]; seat quote "Round the table, we talk it through until all agree."; plan quotes 1
+     IF PLANNED AS AN OWNER on the served record WITHOUT its Government houses: governments []; seat quote "We still do our own work, same as anyone."
+V dp-thorp-62 Novavicus: THE OWNER's page: governments ["informal_elder_consensus"]: "We argue, then we decide." — Hadrian Aquila
+     IF PLANNED AS AN OWNER on the player share, unmarked: Government houses served ["Informal elder consensus"]; governments ["informal_elder_consensus"]; seat quote "We argue, then we decide."; plan quotes 1
+     IF PLANNED AS AN OWNER on the DM share, unmarked: Government houses served ["Informal elder consensus"]; governments ["informal_elder_consensus"]; seat quote "We argue, then we decide."; plan quotes 1
+     IF PLANNED AS AN OWNER on the player share, default veil: Government houses served ["Informal elder consensus"]; governments ["informal_elder_consensus"]; seat quote "We argue, then we decide."; plan quotes 1
+     IF PLANNED AS AN OWNER on the DM share, default veil: Government houses served ["Informal elder consensus"]; governments ["informal_elder_consensus"]; seat quote "We argue, then we decide."; plan quotes 1
+     IF PLANNED AS AN OWNER on the served record WITHOUT its Government houses: governments []; seat quote "Old ways suit us."
+V dp-thorp-93 Wuyuan: THE OWNER's page: governments ["head_of_household_consensus"]: "We don't always agree, but we never say so outside." — Wenhao Li
+     IF PLANNED AS AN OWNER on the player share, unmarked: Government houses served ["Head-of-household consensus"]; governments ["head_of_household_consensus"]; seat quote "We don't always agree, but we never say so outside."; plan quotes 1
+     IF PLANNED AS AN OWNER on the DM share, unmarked: Government houses served ["Head-of-household consensus"]; governments ["head_of_household_consensus"]; seat quote "We don't always agree, but we never say so outside."; plan quotes 1
+     IF PLANNED AS AN OWNER on the player share, default veil: Government houses served ["Head-of-household consensus"]; governments ["head_of_household_consensus"]; seat quote "We don't always agree, but we never say so outside."; plan quotes 1
+     IF PLANNED AS AN OWNER on the DM share, default veil: Government houses served ["Head-of-household consensus"]; governments ["head_of_household_consensus"]; seat quote "We don't always agree, but we never say so outside."; plan quotes 1
+     IF PLANNED AS AN OWNER on the served record WITHOUT its Government houses: governments []; seat quote "People only notice us when something goes wrong."
+V dp-hamlet-89 Deirnagar: THE OWNER's page: governments ["informal_elder_consensus"]: "Round the table, we talk it through until all agree." — Wajiha al-Hassan
+     IF PLANNED AS AN OWNER on the player share, unmarked: Government houses served ["Informal elder consensus"]; governments ["informal_elder_consensus"]; seat quote "Round the table, we talk it through until all agree."; plan quotes 2
+     IF PLANNED AS AN OWNER on the DM share, unmarked: Government houses served ["Informal elder consensus"]; governments ["informal_elder_consensus"]; seat quote "Round the table, we talk it through until all agree."; plan quotes 2
+     IF PLANNED AS AN OWNER on the player share, default veil: Government houses served ["Informal elder consensus"]; governments ["informal_elder_consensus"]; seat quote "Round the table, we talk it through until all agree."; plan quotes 2
+     IF PLANNED AS AN OWNER on the DM share, default veil: Government houses served ["Informal elder consensus"]; governments ["informal_elder_consensus"]; seat quote "Round the table, we talk it through until all agree."; plan quotes 2
+     IF PLANNED AS AN OWNER on the served record WITHOUT its Government houses: governments []; seat quote "We know a lot of the families here by name."
+V {"towns":900,"servedPlans":18000,"servedQuotes":0,"govHouses":832,"govHideable":0,"ownerTable":4}

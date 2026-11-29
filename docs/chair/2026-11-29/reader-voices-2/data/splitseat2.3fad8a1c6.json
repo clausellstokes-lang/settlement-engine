@@ -1,0 +1,3673 @@
+{
+ "tree": "3fad8a1c6",
+ "C": {
+  "towns": 900,
+  "split": 418,
+  "seatCardStates": {
+   "lesser-standing": 418
+  },
+  "seatCardQuoted": 95,
+  "read": {
+   "F": 68,
+   "O": 9,
+   "-": 18
+  },
+  "signerOfSeat": 95,
+  "signerFirstOfSeat": 7,
+  "byLine": {
+   "1.D F \"We don't want the seat.\"": 3,
+   "6.C F \"Saying no to the people in charge may cost us later.\"": 5,
+   "4.T O \"Every member's dues go to the sick and the old.\"": 6,
+   "3.T F \"Whoever rules, there's always work for us and someone to pay for it.\"": 6,
+   "8.D F \"None of our business.\"": 7,
+   "1.T F \"Fair taxes and no trouble. That's all we ask.\"": 6,
+   "3.W F \"Whoever's in charge, we'll still be here doing our work.\"": 6,
+   "8.W - \"Ordinary people still bring their troubles to us.\"": 8,
+   "4.C - \"Not everyone here is as content as they look.\"": 4,
+   "1.C F \"Better not to get mixed up in who runs things.\"": 3,
+   "4.W - \"When someone falls ill, the rest cover their work.\"": 3,
+   "3.C F \"We keep our heads down when the powers argue.\"": 6,
+   "6.D F \"Not our fight.\"": 10,
+   "8.T F \"Keeping out of it has kept our purse full.\"": 4,
+   "3.D F \"Rulers change. We don't.\"": 3,
+   "6.W - \"Anyone is welcome at our table, as long as they behave.\"": 3,
+   "8.C F \"Sooner or later someone will drag us into it.\"": 5,
+   "1.W F \"We look after our own and leave the rest alone.\"": 3,
+   "4.D O \"Dues, meetings, more dues.\"": 3,
+   "6.T F \"Every side wants our help, and nobody wants to pay for it.\"": 1
+  },
+  "list": [
+   {
+    "seed": "dp-hamlet-64",
+    "town": "Bailton",
+    "tier": "hamlet",
+    "seat": "Feudal Stewardship",
+    "ruler": "Manor Household [seat-secure]",
+    "text": "We don't want the seat.",
+    "by": {
+     "id": "npc_lord_s_steward",
+     "name": "Diarmuid Brennan",
+     "role": "the steward",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": true,
+    "code": "1.D",
+    "verdict": "F",
+    "role": "the steward"
+   },
+   {
+    "seed": "dp-hamlet-67",
+    "town": "Innisfield",
+    "tier": "hamlet",
+    "seat": "Feudal Stewardship",
+    "ruler": "Manor Household [seat-secure]",
+    "text": "Saying no to the people in charge may cost us later.",
+    "by": {
+     "id": "npc_dairy_farmer",
+     "name": "Murdoch Sullivan",
+     "role": "the dairy farmer",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.C",
+    "verdict": "F",
+    "role": "the dairy farmer"
+   },
+   {
+    "seed": "dp-village-38",
+    "town": "Bab-al-karez",
+    "tier": "village",
+    "seat": "Elder Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Every member's dues go to the sick and the old.",
+    "by": {
+     "id": "npc_bowyer_fletcher",
+     "name": "Imad al-Kindi",
+     "role": "the bowyer",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.T",
+    "verdict": "O",
+    "role": "the bowyer"
+   },
+   {
+    "seed": "dp-village-48",
+    "town": "Vatanserai",
+    "tier": "village",
+    "seat": "Elder Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Whoever rules, there's always work for us and someone to pay for it.",
+    "by": {
+     "id": "npc_fuller",
+     "name": "Berke Tayichi'ud",
+     "role": "the fuller",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.T",
+    "verdict": "F",
+    "role": "the fuller"
+   },
+   {
+    "seed": "dp-village-80",
+    "town": "Frosthavn",
+    "tier": "village",
+    "seat": "Elected Reeve",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "None of our business.",
+    "by": {
+     "id": "npc_tannery",
+     "name": "Jörunnaek Thorsson",
+     "role": "the tanner",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.D",
+    "verdict": "F",
+    "role": "the tanner"
+   },
+   {
+    "seed": "dp-village-82",
+    "town": "Chandragram",
+    "tier": "village",
+    "seat": "Elder Council",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Fair taxes and no trouble. That's all we ask.",
+    "by": {
+     "id": "npc_carpenter",
+     "name": "Jai Bhatt",
+     "role": "the carpenter",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "1.T",
+    "verdict": "F",
+    "role": "the carpenter"
+   },
+   {
+    "seed": "dp-village-100",
+    "town": "Uxmaloatl",
+    "tier": "village",
+    "seat": "Elder Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Whoever's in charge, we'll still be here doing our work.",
+    "by": {
+     "id": "npc_cooper",
+     "name": "Xochitecatl Coh",
+     "role": "the cooper",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.W",
+    "verdict": "F",
+    "role": "the cooper"
+   },
+   {
+    "seed": "dp-village-124",
+    "town": "Vysokoki",
+    "tier": "village",
+    "seat": "Elected Reeve",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "None of our business.",
+    "by": {
+     "id": "npc_brickmaker",
+     "name": "Vasyl Egorov",
+     "role": "the brickmaker",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.D",
+    "verdict": "F",
+    "role": "the brickmaker"
+   },
+   {
+    "seed": "dp-town-0",
+    "town": "Xiaxian",
+    "tier": "town",
+    "seat": "Town Council",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Ordinary people still bring their troubles to us.",
+    "by": {
+     "id": "npc_craft_guilds_5_15",
+     "name": "Nuan Liu",
+     "role": "the senior craft-guild master",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": true,
+    "code": "8.W",
+    "verdict": "-",
+    "role": "Mayor"
+   },
+   {
+    "seed": "dp-town-1",
+    "town": "Capovicus",
+    "tier": "town",
+    "seat": "Town Mayor",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Not everyone here is as content as they look.",
+    "by": {
+     "id": "npc_public_bathhouse",
+     "name": "Quartica Julianus",
+     "role": "the bath-keeper",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.C",
+    "verdict": "-",
+    "role": "the bath-keeper"
+   },
+   {
+    "seed": "dp-town-21",
+    "town": "Dungill",
+    "tier": "town",
+    "seat": "Guild Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Better not to get mixed up in who runs things.",
+    "by": {
+     "id": "npc_town_watch",
+     "name": "Saidhbhín Doyle",
+     "role": "the watch captain",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "1.C",
+    "verdict": "F",
+    "role": "the watch captain"
+   },
+   {
+    "seed": "dp-town-23",
+    "town": "Novoki",
+    "tier": "town",
+    "seat": "Feudal Appointee",
+    "ruler": "Landed Gentry [seat-doubted]",
+    "text": "When someone falls ill, the rest cover their work.",
+    "by": {
+     "id": "npc_town_watch",
+     "name": "Danilo Romanov",
+     "role": "the watch captain",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.W",
+    "verdict": "-",
+    "role": "the watch captain"
+   },
+   {
+    "seed": "dp-town-24",
+    "town": "Farovallis",
+    "tier": "town",
+    "seat": "Town Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "We keep our heads down when the powers argue.",
+    "by": {
+     "id": "npc_adventurers_charter_hall",
+     "name": "Laberia Publicola",
+     "role": "the charter master",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.C",
+    "verdict": "F",
+    "role": "the charter master"
+   },
+   {
+    "seed": "dp-town-32",
+    "town": "Megaambelos",
+    "tier": "town",
+    "seat": "Town Council",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Whoever's in charge, we'll still be here doing our work.",
+    "by": {
+     "id": "npc_mint",
+     "name": "Raoul Nikerites",
+     "role": "the mint master",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.W",
+    "verdict": "F",
+    "role": "the mint master"
+   },
+   {
+    "seed": "dp-town-37",
+    "town": "Deirtappa",
+    "tier": "town",
+    "seat": "Town Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Not our fight.",
+    "by": {
+     "id": "npc_butchers_3_8",
+     "name": "Reem al-Nuri",
+     "role": "the master butcher",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.D",
+    "verdict": "F",
+    "role": "the master butcher"
+   },
+   {
+    "seed": "dp-town-42",
+    "town": "Divoko",
+    "tier": "town",
+    "seat": "Town Mayor",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Keeping out of it has kept our purse full.",
+    "by": {
+     "id": "npc_carpenters_5_15",
+     "name": "Dmytro Bykov",
+     "role": "the master carpenter",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.T",
+    "verdict": "F",
+    "role": "the master carpenter"
+   },
+   {
+    "seed": "dp-town-46",
+    "town": "Neadsike",
+    "tier": "town",
+    "seat": "Merchant oligarchy",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Not everyone here is as content as they look.",
+    "by": {
+     "id": "npc_mills_2_5",
+     "name": "Órlaith O'Flaherty",
+     "role": "the miller",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.C",
+    "verdict": "-",
+    "role": "the miller"
+   },
+   {
+    "seed": "dp-town-51",
+    "town": "Dongguan",
+    "tier": "town",
+    "seat": "Town Mayor",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Not our fight.",
+    "by": {
+     "id": "npc_carpenters_5_15",
+     "name": "Isako Zhou",
+     "role": "the master carpenter",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.D",
+    "verdict": "F",
+    "role": "the master carpenter"
+   },
+   {
+    "seed": "dp-town-52",
+    "town": "Devahalli",
+    "tier": "town",
+    "seat": "Town Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Rulers change. We don't.",
+    "by": {
+     "id": "npc_cooper",
+     "name": "Hema Bakshi",
+     "role": "the cooper",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.D",
+    "verdict": "F",
+    "role": "the cooper"
+   },
+   {
+    "seed": "dp-town-55",
+    "town": "Deiroasis",
+    "tier": "town",
+    "seat": "Town Mayor",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Saying no to the people in charge may cost us later.",
+    "by": {
+     "id": "npc_craft_guilds_5_15",
+     "name": "Lina al-Aziz",
+     "role": "the senior craft-guild master",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": true,
+    "code": "6.C",
+    "verdict": "F",
+    "role": "Mayor"
+   },
+   {
+    "seed": "dp-town-59",
+    "town": "Agiosagio",
+    "tier": "town",
+    "seat": "Town Mayor",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Not our fight.",
+    "by": {
+     "id": "npc_tanners",
+     "name": "Platytera Bryennios",
+     "role": "the tanner",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.D",
+    "verdict": "F",
+    "role": "the tanner"
+   },
+   {
+    "seed": "dp-town-60",
+    "town": "Koltun",
+    "tier": "town",
+    "seat": "Guild Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Every member's dues go to the sick and the old.",
+    "by": {
+     "id": "npc_town_watch",
+     "name": "Jormundr Thorsson",
+     "role": "the watch captain",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.T",
+    "verdict": "O",
+    "role": "the watch captain"
+   },
+   {
+    "seed": "dp-town-62",
+    "town": "Glengarth",
+    "tier": "town",
+    "seat": "Town Mayor",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Keeping out of it has kept our purse full.",
+    "by": {
+     "id": "npc_town_watch",
+     "name": "Bebinn Walsh",
+     "role": "the watch captain",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.T",
+    "verdict": "F",
+    "role": "the watch captain"
+   },
+   {
+    "seed": "dp-town-63",
+    "town": "Balby",
+    "tier": "town",
+    "seat": "Town Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Anyone is welcome at our table, as long as they behave.",
+    "by": {
+     "id": "npc_small_prison_stocks",
+     "name": "Vortigen MacCormack",
+     "role": "the gaoler",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.W",
+    "verdict": "-",
+    "role": "the gaoler"
+   },
+   {
+    "seed": "dp-town-101",
+    "town": "Breitenfeld",
+    "tier": "town",
+    "seat": "Town Mayor",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Whoever's in charge, we'll still be here doing our work.",
+    "by": {
+     "id": "npc_craft_guilds_5_15",
+     "name": "Helena Hoffmann",
+     "role": "the senior craft-guild master",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": true,
+    "code": "3.W",
+    "verdict": "F",
+    "role": "Mayor"
+   },
+   {
+    "seed": "dp-town-102",
+    "town": "Buyanbash",
+    "tier": "town",
+    "seat": "Town Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "We keep our heads down when the powers argue.",
+    "by": {
+     "id": "npc_merchant_guilds_3_8",
+     "name": "Jochi Geniges",
+     "role": "the senior guild master",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": true,
+    "code": "3.C",
+    "verdict": "F",
+    "role": "Mayor"
+   },
+   {
+    "seed": "dp-town-121",
+    "town": "Shangan",
+    "tier": "town",
+    "seat": "Guild Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Whoever rules, there's always work for us and someone to pay for it.",
+    "by": {
+     "id": "npc_taverns_5_20",
+     "name": "Zhi Gao",
+     "role": "the tavern keeper",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.T",
+    "verdict": "F",
+    "role": "the tavern keeper"
+   },
+   {
+    "seed": "dp-town-128",
+    "town": "Madinatnala",
+    "tier": "town",
+    "seat": "Town Mayor",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Sooner or later someone will drag us into it.",
+    "by": {
+     "id": "npc_cobbler_s_guild",
+     "name": "Hasan al-Rumi",
+     "role": "the cobbler",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.C",
+    "verdict": "F",
+    "role": "the cobbler"
+   },
+   {
+    "seed": "dp-town-129",
+    "town": "Wadiqala",
+    "tier": "town",
+    "seat": "Guild Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Every member's dues go to the sick and the old.",
+    "by": {
+     "id": "npc_listening_post",
+     "name": "Badr al-Isfahani",
+     "role": "the watcher",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.T",
+    "verdict": "O",
+    "role": "the watcher"
+   },
+   {
+    "seed": "dp-town-134",
+    "town": "Velikoki",
+    "tier": "town",
+    "seat": "Town Mayor",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Sooner or later someone will drag us into it.",
+    "by": {
+     "id": "npc_adventurers_charter_hall",
+     "name": "Gleb Egorov",
+     "role": "the charter master",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.C",
+    "verdict": "F",
+    "role": "the charter master"
+   },
+   {
+    "seed": "dp-town-136",
+    "town": "Filopdion",
+    "tier": "town",
+    "seat": "Town Council",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "When someone falls ill, the rest cover their work.",
+    "by": {
+     "id": "npc_bakers_5_15",
+     "name": "Podromissa Akropolites",
+     "role": "the master baker",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.W",
+    "verdict": "-",
+    "role": "the master baker"
+   },
+   {
+    "seed": "dp-town-138",
+    "town": "Ononbuurt",
+    "tier": "town",
+    "seat": "Town Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "We look after our own and leave the rest alone.",
+    "by": {
+     "id": "npc_mills_2_5",
+     "name": "Organa Tanghud",
+     "role": "the miller",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "1.W",
+    "verdict": "F",
+    "role": "the miller"
+   },
+   {
+    "seed": "dp-town-139",
+    "town": "Tzulcalco",
+    "tier": "town",
+    "seat": "Town Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Not our fight.",
+    "by": {
+     "id": "npc_tanner_established",
+     "name": "Sky Woman Cohuoh",
+     "role": "the master tanner",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.D",
+    "verdict": "F",
+    "role": "the master tanner"
+   },
+   {
+    "seed": "dp-town-141",
+    "town": "Erdencaravansarai",
+    "tier": "town",
+    "seat": "Guild Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Whoever rules, there's always work for us and someone to pay for it.",
+    "by": {
+     "id": "npc_inn_multiple",
+     "name": "Hoelun Yorqin",
+     "role": "the innkeeper",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.T",
+    "verdict": "F",
+    "role": "the innkeeper"
+   },
+   {
+    "seed": "dp-town-149",
+    "town": "Neadgarth",
+    "tier": "town",
+    "seat": "Town Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Ordinary people still bring their troubles to us.",
+    "by": {
+     "id": "npc_mills_2_5",
+     "name": "Finn Burke",
+     "role": "the miller",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.W",
+    "verdict": "-",
+    "role": "the miller"
+   },
+   {
+    "seed": "dp-city-8",
+    "town": "Cobahuacan",
+    "tier": "city",
+    "seat": "Noble Governorship",
+    "ruler": "Noble Families [seat-doubted]",
+    "text": "Every member's dues go to the sick and the old.",
+    "by": {
+     "id": "npc_warehouse_district",
+     "name": "Maize Batab",
+     "role": "the warehouse factor",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.T",
+    "verdict": "O",
+    "role": "the warehouse factor"
+   },
+   {
+    "seed": "dp-city-9",
+    "town": "Xinkou",
+    "tier": "city",
+    "seat": "Merchant oligarchy",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Whoever rules, there's always work for us and someone to pay for it.",
+    "by": {
+     "id": "npc_listening_post",
+     "name": "Guo He",
+     "role": "the watcher",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.T",
+    "verdict": "F",
+    "role": "the watcher"
+   },
+   {
+    "seed": "dp-city-14",
+    "town": "Spitzheim",
+    "tier": "city",
+    "seat": "City Council",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Ordinary people still bring their troubles to us.",
+    "by": {
+     "id": "npc_brothel_red_light_district",
+     "name": "Sigrid Graf",
+     "role": "the madam",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.W",
+    "verdict": "-",
+    "role": "the madam"
+   },
+   {
+    "seed": "dp-city-18",
+    "town": "Evangeikon",
+    "tier": "city",
+    "seat": "Merchant oligarchy",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Not our fight.",
+    "by": {
+     "id": "npc_city_granaries",
+     "name": "Charis Kalojan",
+     "role": "the master of granaries",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.D",
+    "verdict": "F",
+    "role": "the master of granaries"
+   },
+   {
+    "seed": "dp-city-22",
+    "town": "Strathbury",
+    "tier": "city",
+    "seat": "Noble Governorship",
+    "ruler": "Noble Families [seat-doubted]",
+    "text": "Dues, meetings, more dues.",
+    "by": {
+     "id": "npc_citadel",
+     "name": "Finnuala Jordan",
+     "role": "the castellan",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.D",
+    "verdict": "O",
+    "role": "the castellan"
+   },
+   {
+    "seed": "dp-city-30",
+    "town": "Lagofundus",
+    "tier": "city",
+    "seat": "Merchant Guild Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "None of our business.",
+    "by": {
+     "id": "npc_mint_official",
+     "name": "Lavinia Capito",
+     "role": "the mint master",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.D",
+    "verdict": "F",
+    "role": "the mint master"
+   },
+   {
+    "seed": "dp-city-44",
+    "town": "Bjornbø",
+    "tier": "city",
+    "seat": "Merchant oligarchy",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "We don't want the seat.",
+    "by": {
+     "id": "npc_mint_official",
+     "name": "Halfdan Hrollasson",
+     "role": "the mint master",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "1.D",
+    "verdict": "F",
+    "role": "the mint master"
+   },
+   {
+    "seed": "dp-city-46",
+    "town": "Xigang",
+    "tier": "city",
+    "seat": "Royal Authority",
+    "ruler": "Noble Families [seat-doubted]",
+    "text": "Not our fight.",
+    "by": {
+     "id": "npc_tanner_established",
+     "name": "Chunhua Ma",
+     "role": "the master tanner",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.D",
+    "verdict": "F",
+    "role": "the master tanner"
+   },
+   {
+    "seed": "dp-city-51",
+    "town": "Dzibtlan",
+    "tier": "city",
+    "seat": "Merchant Guild Council",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Ordinary people still bring their troubles to us.",
+    "by": {
+     "id": "npc_banking_houses",
+     "name": "Tezozomoc Chuc",
+     "role": "the banker",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.W",
+    "verdict": "-",
+    "role": "the banker"
+   },
+   {
+    "seed": "dp-city-52",
+    "town": "Jinling",
+    "tier": "city",
+    "seat": "Democratic assembly",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Dues, meetings, more dues.",
+    "by": {
+     "id": "npc_brickmaker",
+     "name": "Lingling Lin",
+     "role": "the brickmaker",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.D",
+    "verdict": "O",
+    "role": "the brickmaker"
+   },
+   {
+    "seed": "dp-city-58",
+    "town": "Doirebridge",
+    "tier": "city",
+    "seat": "Noble Governorship",
+    "ruler": "Noble Families [seat-contested]",
+    "text": "We look after our own and leave the rest alone.",
+    "by": {
+     "id": "npc_butchers_3_8",
+     "name": "Maeve Kavanagh",
+     "role": "the master butcher",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "1.W",
+    "verdict": "F",
+    "role": "the master butcher"
+   },
+   {
+    "seed": "dp-city-61",
+    "town": "Belonick",
+    "tier": "city",
+    "seat": "Merchant oligarchy",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Saying no to the people in charge may cost us later.",
+    "by": {
+     "id": "npc_potter",
+     "name": "Zhanna Obradović",
+     "role": "the potter",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.C",
+    "verdict": "F",
+    "role": "the potter"
+   },
+   {
+    "seed": "dp-city-66",
+    "town": "Wuxian",
+    "tier": "city",
+    "seat": "City Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Sooner or later someone will drag us into it.",
+    "by": {
+     "id": "npc_professional_city_watch",
+     "name": "Ming Hayashi",
+     "role": "the watch commander",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.C",
+    "verdict": "F",
+    "role": "the watch commander"
+   },
+   {
+    "seed": "dp-city-75",
+    "town": "Sahldarya",
+    "tier": "city",
+    "seat": "Merchant Guild Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Anyone is welcome at our table, as long as they behave.",
+    "by": {
+     "id": "npc_caravan_masters_exchange",
+     "name": "Aisha al-Maghribi",
+     "role": "the exchange's steward",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.W",
+    "verdict": "-",
+    "role": "the exchange's steward"
+   },
+   {
+    "seed": "dp-city-85",
+    "town": "Novogorod",
+    "tier": "city",
+    "seat": "City Council",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "We don't want the seat.",
+    "by": {
+     "id": "npc_tanners",
+     "name": "Zina Sokolov",
+     "role": "the tanner",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "1.D",
+    "verdict": "F",
+    "role": "the tanner"
+   },
+   {
+    "seed": "dp-city-100",
+    "town": "Aberness",
+    "tier": "city",
+    "seat": "Merchant oligarchy",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "We keep our heads down when the powers argue.",
+    "by": {
+     "id": "npc_vintner",
+     "name": "Fergus O'Donnell",
+     "role": "the vintner",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.C",
+    "verdict": "F",
+    "role": "the vintner"
+   },
+   {
+    "seed": "dp-city-103",
+    "town": "Xochitlan",
+    "tier": "city",
+    "seat": "Merchant oligarchy",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Keeping out of it has kept our purse full.",
+    "by": {
+     "id": "npc_butchers_3_8",
+     "name": "Oc Yax",
+     "role": "the master butcher",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.T",
+    "verdict": "F",
+    "role": "the master butcher"
+   },
+   {
+    "seed": "dp-city-109",
+    "town": "Schwarzwalde",
+    "tier": "city",
+    "seat": "City Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Saying no to the people in charge may cost us later.",
+    "by": {
+     "id": "npc_customs_house",
+     "name": "Gertrud Maier",
+     "role": "the customs collector",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.C",
+    "verdict": "F",
+    "role": "the customs collector"
+   },
+   {
+    "seed": "dp-city-113",
+    "town": "Eismark",
+    "tier": "city",
+    "seat": "Royal Authority",
+    "ruler": "Noble Families [seat-doubted]",
+    "text": "Sooner or later someone will drag us into it.",
+    "by": {
+     "id": "npc_city_granaries",
+     "name": "Bodil Nidudsson",
+     "role": "the master of granaries",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.C",
+    "verdict": "F",
+    "role": "the master of granaries"
+   },
+   {
+    "seed": "dp-city-115",
+    "town": "Lundstrand",
+    "tier": "city",
+    "seat": "Democratic assembly",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Not our fight.",
+    "by": {
+     "id": "npc_tanner_established",
+     "name": "Hallgerd Ulfsson",
+     "role": "the master tanner",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.D",
+    "verdict": "F",
+    "role": "the master tanner"
+   },
+   {
+    "seed": "dp-city-121",
+    "town": "Frosthammer",
+    "tier": "city",
+    "seat": "City Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Fair taxes and no trouble. That's all we ask.",
+    "by": {
+     "id": "npc_citadel",
+     "name": "Heidrek Kolbeinsson",
+     "role": "the castellan",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "1.T",
+    "verdict": "F",
+    "role": "the castellan"
+   },
+   {
+    "seed": "dp-city-130",
+    "town": "Burjchowk",
+    "tier": "city",
+    "seat": "Merchant oligarchy",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Better not to get mixed up in who runs things.",
+    "by": {
+     "id": "npc_multiple_courthouses",
+     "name": "Alaa al-Bukhari",
+     "role": "the chief magistrate",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "1.C",
+    "verdict": "F",
+    "role": "the chief magistrate"
+   },
+   {
+    "seed": "dp-city-134",
+    "town": "Gangamandal",
+    "tier": "city",
+    "seat": "City Council",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Ordinary people still bring their troubles to us.",
+    "by": {
+     "id": "npc_merchant_guilds_15_40",
+     "name": "Rajani Naidu",
+     "role": "the senior guild master",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": true,
+    "code": "8.W",
+    "verdict": "-",
+    "role": "Lord Mayor"
+   },
+   {
+    "seed": "dp-city-136",
+    "town": "Magnacastra",
+    "tier": "city",
+    "seat": "Merchant Guild Council",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "When someone falls ill, the rest cover their work.",
+    "by": {
+     "id": "npc_bakers_5_15",
+     "name": "Salinator Piso",
+     "role": "the master baker",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.W",
+    "verdict": "-",
+    "role": "the master baker"
+   },
+   {
+    "seed": "dp-city-137",
+    "town": "Eldmo",
+    "tier": "city",
+    "seat": "City Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Ordinary people still bring their troubles to us.",
+    "by": {
+     "id": "npc_multiple_courthouses",
+     "name": "Nerthus Vargsson",
+     "role": "the chief magistrate",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.W",
+    "verdict": "-",
+    "role": "the chief magistrate"
+   },
+   {
+    "seed": "dp-city-140",
+    "town": "Bayarsaray",
+    "tier": "city",
+    "seat": "City Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Keeping out of it has kept our purse full.",
+    "by": {
+     "id": "npc_potter",
+     "name": "Samarkand Ongut",
+     "role": "the potter",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.T",
+    "verdict": "F",
+    "role": "the potter"
+   },
+   {
+    "seed": "dp-city-141",
+    "town": "Zhongling",
+    "tier": "city",
+    "seat": "City Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Every side wants our help, and nobody wants to pay for it.",
+    "by": {
+     "id": "npc_printing_house",
+     "name": "Jae Suzuki",
+     "role": "the printer",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.T",
+    "verdict": "F",
+    "role": "the printer"
+   },
+   {
+    "seed": "dp-city-146",
+    "town": "Großwalde",
+    "tier": "city",
+    "seat": "Merchant Guild Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "None of our business.",
+    "by": {
+     "id": "npc_citadel",
+     "name": "Ingrid Dietrich",
+     "role": "the castellan",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.D",
+    "verdict": "F",
+    "role": "the castellan"
+   },
+   {
+    "seed": "dp-city-148",
+    "town": "Balleigh",
+    "tier": "city",
+    "seat": "Democratic assembly",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "We look after our own and leave the rest alone.",
+    "by": {
+     "id": "npc_ropemaker",
+     "name": "Eithne Daly",
+     "role": "the ropemaker",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "1.W",
+    "verdict": "F",
+    "role": "the ropemaker"
+   },
+   {
+    "seed": "dp-city-149",
+    "town": "Wumiao",
+    "tier": "city",
+    "seat": "Merchant oligarchy",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Sooner or later someone will drag us into it.",
+    "by": {
+     "id": "npc_mint_official",
+     "name": "Zhu Hayashi",
+     "role": "the mint master",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.C",
+    "verdict": "F",
+    "role": "the mint master"
+   },
+   {
+    "seed": "dp-metropolis-0",
+    "town": "Qaryahmandi",
+    "tier": "metropolis",
+    "seat": "Grand Guild Consortium",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Not everyone here is as content as they look.",
+    "by": {
+     "id": "npc_workhouse",
+     "name": "Zayn ibn Khalid",
+     "role": "the workhouse master",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.C",
+    "verdict": "-",
+    "role": "the workhouse master"
+   },
+   {
+    "seed": "dp-metropolis-10",
+    "town": "Svetono",
+    "tier": "metropolis",
+    "seat": "City-State Council",
+    "ruler": "The Trade Compact [seat-contested]",
+    "text": "Fair taxes and no trouble. That's all we ask.",
+    "by": {
+     "id": "npc_brickmaker",
+     "name": "Hristina Lukić",
+     "role": "the brickmaker",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "1.T",
+    "verdict": "F",
+    "role": "the brickmaker"
+   },
+   {
+    "seed": "dp-metropolis-21",
+    "town": "Qaryatchowk",
+    "tier": "metropolis",
+    "seat": "Ducal Governorship",
+    "ruler": "Noble Houses [seat-doubted]",
+    "text": "Whoever rules, there's always work for us and someone to pay for it.",
+    "by": {
+     "id": "npc_toll_bridge",
+     "name": "Farid ibn Khaldun",
+     "role": "the toll-keeper",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.T",
+    "verdict": "F",
+    "role": "the toll-keeper"
+   },
+   {
+    "seed": "dp-metropolis-25",
+    "town": "Mayanac",
+    "tier": "metropolis",
+    "seat": "Grand Council",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Not our fight.",
+    "by": {
+     "id": "npc_elder_grove_council",
+     "name": "Chan Oc",
+     "role": "the grove elder",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.D",
+    "verdict": "F",
+    "role": "the grove elder"
+   },
+   {
+    "seed": "dp-metropolis-29",
+    "town": "Fionnham",
+    "tier": "metropolis",
+    "seat": "Grand Merchant Oligarchy",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Not everyone here is as content as they look.",
+    "by": {
+     "id": "npc_inns_and_taverns_district",
+     "name": "Vénus Kavanagh",
+     "role": "the innkeeper",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.C",
+    "verdict": "-",
+    "role": "the innkeeper"
+   },
+   {
+    "seed": "dp-metropolis-35",
+    "town": "Ioannochorion",
+    "tier": "metropolis",
+    "seat": "Ducal Governorship",
+    "ruler": "Noble Houses [seat-contested]",
+    "text": "Rulers change. We don't.",
+    "by": {
+     "id": "npc_citadel",
+     "name": "Achilles Philanthropenos",
+     "role": "the castellan",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.D",
+    "verdict": "F",
+    "role": "the castellan"
+   },
+   {
+    "seed": "dp-metropolis-39",
+    "town": "Loughness",
+    "tier": "metropolis",
+    "seat": "Democratic assembly",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Fair taxes and no trouble. That's all we ask.",
+    "by": {
+     "id": "npc_bakers_5_15",
+     "name": "Siobhan O'Halloran",
+     "role": "the master baker",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "1.T",
+    "verdict": "F",
+    "role": "the master baker"
+   },
+   {
+    "seed": "dp-metropolis-44",
+    "town": "Ribatzamin",
+    "tier": "metropolis",
+    "seat": "Grand Guild Consortium",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Ordinary people still bring their troubles to us.",
+    "by": {
+     "id": "npc_post_relay_station",
+     "name": "Rashid al-Mawsili",
+     "role": "the postmaster",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.W",
+    "verdict": "-",
+    "role": "the postmaster"
+   },
+   {
+    "seed": "dp-metropolis-45",
+    "town": "Muulkin",
+    "tier": "metropolis",
+    "seat": "Grand Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Better not to get mixed up in who runs things.",
+    "by": {
+     "id": "npc_multiple_court_buildings",
+     "name": "Muluc Sacapul",
+     "role": "the chief magistrate",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "1.C",
+    "verdict": "F",
+    "role": "the chief magistrate"
+   },
+   {
+    "seed": "dp-metropolis-55",
+    "town": "Satyagiri",
+    "tier": "metropolis",
+    "seat": "Democratic assembly",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "We keep our heads down when the powers argue.",
+    "by": {
+     "id": "npc_bakers_5_15",
+     "name": "Tribhuvan Chatterjee",
+     "role": "the master baker",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.C",
+    "verdict": "F",
+    "role": "the master baker"
+   },
+   {
+    "seed": "dp-metropolis-56",
+    "town": "Sundkvam",
+    "tier": "metropolis",
+    "seat": "Grand Merchant Oligarchy",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "None of our business.",
+    "by": {
+     "id": "npc_state_granary_complex",
+     "name": "Sigmund Eriksson",
+     "role": "the master of granaries",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.D",
+    "verdict": "F",
+    "role": "the master of granaries"
+   },
+   {
+    "seed": "dp-metropolis-58",
+    "town": "Loughbeck",
+    "tier": "metropolis",
+    "seat": "Grand Council",
+    "ruler": "The Commercial Circle [seat-captured]",
+    "text": "Not our fight.",
+    "by": {
+     "id": "npc_customs_house",
+     "name": "Hector Forbes",
+     "role": "the customs collector",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.D",
+    "verdict": "F",
+    "role": "the customs collector"
+   },
+   {
+    "seed": "dp-metropolis-59",
+    "town": "Radhamandal",
+    "tier": "metropolis",
+    "seat": "Grand Guild Consortium",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Whoever rules, there's always work for us and someone to pay for it.",
+    "by": {
+     "id": "npc_multiple_adventurers_guilds",
+     "name": "Amitabh Subramanian",
+     "role": "the senior charter master",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.T",
+    "verdict": "F",
+    "role": "the senior charter master"
+   },
+   {
+    "seed": "dp-metropolis-64",
+    "town": "Torrisaltus",
+    "tier": "metropolis",
+    "seat": "Grand Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "None of our business.",
+    "by": {
+     "id": "npc_customs_house",
+     "name": "Nasidia Caepio",
+     "role": "the customs collector",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.D",
+    "verdict": "F",
+    "role": "the customs collector"
+   },
+   {
+    "seed": "dp-metropolis-69",
+    "town": "Waldkirche",
+    "tier": "metropolis",
+    "seat": "Grand Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Saying no to the people in charge may cost us later.",
+    "by": {
+     "id": "npc_elder_grove_council",
+     "name": "Roswitha Wolf",
+     "role": "the grove elder",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.C",
+    "verdict": "F",
+    "role": "the grove elder"
+   },
+   {
+    "seed": "dp-metropolis-70",
+    "town": "Khutulunbaliq",
+    "tier": "metropolis",
+    "seat": "Grand Merchant Oligarchy",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Fair taxes and no trouble. That's all we ask.",
+    "by": {
+     "id": "npc_international_trade_center",
+     "name": "Enkhjargal Qonggirad",
+     "role": "the exchange master",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": true,
+    "code": "1.T",
+    "verdict": "F",
+    "role": "First Magnate"
+   },
+   {
+    "seed": "dp-metropolis-76",
+    "town": "Tzultzin",
+    "tier": "metropolis",
+    "seat": "Grand Merchant Oligarchy",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Not our fight.",
+    "by": {
+     "id": "npc_fuller",
+     "name": "Cipactli Kab",
+     "role": "the fuller",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.D",
+    "verdict": "F",
+    "role": "the fuller"
+   },
+   {
+    "seed": "dp-metropolis-89",
+    "town": "Naranjoahau",
+    "tier": "metropolis",
+    "seat": "Grand Merchant Oligarchy",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "None of our business.",
+    "by": {
+     "id": "npc_massive_prison",
+     "name": "Snake Oc",
+     "role": "the prison warden",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.D",
+    "verdict": "F",
+    "role": "the prison warden"
+   },
+   {
+    "seed": "dp-metropolis-90",
+    "town": "Shripalli",
+    "tier": "metropolis",
+    "seat": "City-State Council",
+    "ruler": "The Commercial Circle [seat-contested]",
+    "text": "Every member's dues go to the sick and the old.",
+    "by": {
+     "id": "npc_cobbler_s_guild",
+     "name": "Shiv Choudhry",
+     "role": "the cobbler",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.T",
+    "verdict": "O",
+    "role": "the cobbler"
+   },
+   {
+    "seed": "dp-metropolis-116",
+    "town": "Staromir",
+    "tier": "metropolis",
+    "seat": "Grand Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Ordinary people still bring their troubles to us.",
+    "by": {
+     "id": "npc_multiple_adventurers_guilds",
+     "name": "Vasyl Novikov",
+     "role": "the senior charter master",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.W",
+    "verdict": "-",
+    "role": "the senior charter master"
+   },
+   {
+    "seed": "dp-metropolis-121",
+    "town": "Hvaligrad",
+    "tier": "metropolis",
+    "seat": "Ducal Governorship",
+    "ruler": "Noble Houses [seat-contested]",
+    "text": "Every member's dues go to the sick and the old.",
+    "by": {
+     "id": "npc_professional_city_watch",
+     "name": "Yordan Kudryavtsev",
+     "role": "the watch commander",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.T",
+    "verdict": "O",
+    "role": "the watch commander"
+   },
+   {
+    "seed": "dp-metropolis-123",
+    "town": "Weipo",
+    "tier": "metropolis",
+    "seat": "Ducal Governorship",
+    "ruler": "Noble Houses [seat-contested]",
+    "text": "Anyone is welcome at our table, as long as they behave.",
+    "by": {
+     "id": "npc_post_relay_station",
+     "name": "Guo Yamamoto",
+     "role": "the postmaster",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.W",
+    "verdict": "-",
+    "role": "the postmaster"
+   },
+   {
+    "seed": "dp-metropolis-130",
+    "town": "Karaknala",
+    "tier": "metropolis",
+    "seat": "Ducal Governorship",
+    "ruler": "Noble Houses [seat-doubted]",
+    "text": "Rulers change. We don't.",
+    "by": {
+     "id": "npc_mint_official",
+     "name": "Ola al-Masri",
+     "role": "the mint master",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.D",
+    "verdict": "F",
+    "role": "the mint master"
+   },
+   {
+    "seed": "dp-metropolis-131",
+    "town": "Wadihaven",
+    "tier": "metropolis",
+    "seat": "Grand Guild Consortium",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "We keep our heads down when the powers argue.",
+    "by": {
+     "id": "npc_multiple_adventurers_guilds",
+     "name": "Noor al-Rumi",
+     "role": "the senior charter master",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.C",
+    "verdict": "F",
+    "role": "the senior charter master"
+   },
+   {
+    "seed": "dp-metropolis-135",
+    "town": "Dar-al-pur",
+    "tier": "metropolis",
+    "seat": "Ducal Governorship",
+    "ruler": "Noble Houses [seat-contested]",
+    "text": "Whoever's in charge, we'll still be here doing our work.",
+    "by": {
+     "id": "npc_professional_city_watch",
+     "name": "Ghulam al-Dimashqi",
+     "role": "the watch commander",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.W",
+    "verdict": "F",
+    "role": "the watch commander"
+   },
+   {
+    "seed": "dp-metropolis-138",
+    "town": "Teoticoatl",
+    "tier": "metropolis",
+    "seat": "Royal Authority",
+    "ruler": "Noble Houses [seat-contested]",
+    "text": "We keep our heads down when the powers argue.",
+    "by": {
+     "id": "npc_public_bathhouse",
+     "name": "Huana Acalan",
+     "role": "the bath-keeper",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.C",
+    "verdict": "F",
+    "role": "the bath-keeper"
+   },
+   {
+    "seed": "dp-metropolis-142",
+    "town": "Vishnuganj",
+    "tier": "metropolis",
+    "seat": "Grand Guild Consortium",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Fair taxes and no trouble. That's all we ask.",
+    "by": {
+     "id": "npc_tanner_established",
+     "name": "Archana Prasad",
+     "role": "the master tanner",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "1.T",
+    "verdict": "F",
+    "role": "the master tanner"
+   },
+   {
+    "seed": "dp-metropolis-143",
+    "town": "Fengshan",
+    "tier": "metropolis",
+    "seat": "Grand Council",
+    "ruler": "The Trade Compact [seat-contested]",
+    "text": "Dues, meetings, more dues.",
+    "by": {
+     "id": "npc_professional_city_watch",
+     "name": "Fang Kato",
+     "role": "the watch commander",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.D",
+    "verdict": "O",
+    "role": "the watch commander"
+   },
+   {
+    "seed": "dp-metropolis-146",
+    "town": "Qinggou",
+    "tier": "metropolis",
+    "seat": "City-State Council",
+    "ruler": "The Guild Alliance [seat-contested]",
+    "text": "Whoever's in charge, we'll still be here doing our work.",
+    "by": {
+     "id": "npc_colosseum_arena",
+     "name": "Li Zhao",
+     "role": "the arena master",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.W",
+    "verdict": "F",
+    "role": "the arena master"
+   },
+   {
+    "seed": "dp-metropolis-149",
+    "town": "Gantulgakotan",
+    "tier": "metropolis",
+    "seat": "Grand Merchant Oligarchy",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Whoever's in charge, we'll still be here doing our work.",
+    "by": {
+     "id": "npc_luxury_goods_quarter",
+     "name": "Sorqan Uighur",
+     "role": "the luxury merchant",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.W",
+    "verdict": "F",
+    "role": "the luxury merchant"
+   }
+  ]
+ },
+ "V": {
+  "towns": 900,
+  "split": 369,
+  "seatCardStates": {
+   "lesser-standing": 369
+  },
+  "seatCardQuoted": 94,
+  "read": {
+   "F": 68,
+   "O": 10,
+   "-": 16
+  },
+  "signerOfSeat": 93,
+  "signerFirstOfSeat": 10,
+  "byLine": {
+   "4.T O \"Every member's dues go to the sick and the old.\"": 6,
+   "2.T O \"They pay their bills on time, which is more than most do.\"": 1,
+   "3.T F \"Whoever rules, there's always work for us and someone to pay for it.\"": 15,
+   "3.D F \"Rulers change. We don't.\"": 3,
+   "8.C F \"Sooner or later someone will drag us into it.\"": 5,
+   "8.D F \"None of our business.\"": 1,
+   "1.C F \"Better not to get mixed up in who runs things.\"": 8,
+   "8.T F \"Keeping out of it has kept our purse full.\"": 6,
+   "3.W F \"Whoever's in charge, we'll still be here doing our work.\"": 9,
+   "1.W F \"We look after our own and leave the rest alone.\"": 2,
+   "6.W - \"Anyone is welcome at our table, as long as they behave.\"": 3,
+   "4.W - \"When someone falls ill, the rest cover their work.\"": 5,
+   "4.C - \"Not everyone here is as content as they look.\"": 7,
+   "1.D F \"We don't want the seat.\"": 1,
+   "6.T F \"Every side wants our help, and nobody wants to pay for it.\"": 3,
+   "3.C F \"We keep our heads down when the powers argue.\"": 7,
+   "4.D O \"Dues, meetings, more dues.\"": 3,
+   "1.T F \"Fair taxes and no trouble. That's all we ask.\"": 3,
+   "6.C F \"Saying no to the people in charge may cost us later.\"": 3,
+   "6.D F \"Not our fight.\"": 2,
+   "8.W - \"Ordinary people still bring their troubles to us.\"": 1
+  },
+  "list": [
+   {
+    "seed": "dp-hamlet-83",
+    "town": "Prabhagrad",
+    "tier": "hamlet",
+    "seat": "Elder Council",
+    "ruler": "Merchant Guilds [seat-secure]",
+    "text": "Every member's dues go to the sick and the old.",
+    "by": {
+     "id": "npc_mine_open_cast",
+     "name": "Aditi Chatterjee",
+     "role": "the mine captain",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": true,
+    "code": "4.T",
+    "verdict": "O",
+    "role": "Elder"
+   },
+   {
+    "seed": "dp-hamlet-98",
+    "town": "Nearema",
+    "tier": "hamlet",
+    "seat": "Household Council",
+    "ruler": "Merchant Guilds [seat-secure]",
+    "text": "They pay their bills on time, which is more than most do.",
+    "by": {
+     "id": "npc_alehouse",
+     "name": "Alexios II Argyros",
+     "role": "the brewster",
+     "temper": "transactional"
+    },
+    "ofSeat": false,
+    "first": false,
+    "code": "2.T",
+    "verdict": "O",
+    "role": "the brewster"
+   },
+   {
+    "seed": "dp-hamlet-126",
+    "town": "Edznatzin",
+    "tier": "hamlet",
+    "seat": "Feudal Stewardship",
+    "ruler": "Manor Household [seat-secure]",
+    "text": "Whoever rules, there's always work for us and someone to pay for it.",
+    "by": {
+     "id": "npc_lord_s_steward",
+     "name": "Huijatoo Coh",
+     "role": "the steward",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": true,
+    "code": "3.T",
+    "verdict": "F",
+    "role": "the steward"
+   },
+   {
+    "seed": "dp-village-21",
+    "town": "Chalpeten",
+    "tier": "village",
+    "seat": "Household Council",
+    "ruler": "Craft Guilds [seat-contested]",
+    "text": "Rulers change. We don't.",
+    "by": {
+     "id": "npc_peat_cutter",
+     "name": "Winal Kab",
+     "role": "the peat-reeve",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.D",
+    "verdict": "F",
+    "role": "the peat-reeve"
+   },
+   {
+    "seed": "dp-village-58",
+    "town": "Ioannotion",
+    "tier": "village",
+    "seat": "Household Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Sooner or later someone will drag us into it.",
+    "by": {
+     "id": "npc_bowyer_fletcher",
+     "name": "Pulcheria Argyros",
+     "role": "the bowyer",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.C",
+    "verdict": "F",
+    "role": "the bowyer"
+   },
+   {
+    "seed": "dp-village-80",
+    "town": "Chandragarh",
+    "tier": "village",
+    "seat": "Elected Reeve",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "None of our business.",
+    "by": {
+     "id": "npc_tannery",
+     "name": "Devayani Ahuja",
+     "role": "the tanner",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.D",
+    "verdict": "F",
+    "role": "the tanner"
+   },
+   {
+    "seed": "dp-village-82",
+    "town": "Chandragram",
+    "tier": "village",
+    "seat": "Elder Council",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Better not to get mixed up in who runs things.",
+    "by": {
+     "id": "npc_veteran_s_lodge",
+     "name": "Mandakini Bakshi",
+     "role": "the lodge master",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "1.C",
+    "verdict": "F",
+    "role": "the lodge master"
+   },
+   {
+    "seed": "dp-village-94",
+    "town": "Novavilla",
+    "tier": "village",
+    "seat": "Household Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Keeping out of it has kept our purse full.",
+    "by": {
+     "id": "npc_citizen_militia",
+     "name": "Postumia Lateranus",
+     "role": "the militia captain",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.T",
+    "verdict": "F",
+    "role": "the militia captain"
+   },
+   {
+    "seed": "dp-village-100",
+    "town": "Uxmaloatl",
+    "tier": "village",
+    "seat": "Elder Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Whoever's in charge, we'll still be here doing our work.",
+    "by": {
+     "id": "npc_adventurers_charter_hall",
+     "name": "Chan Chan",
+     "role": "the charter master",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.W",
+    "verdict": "F",
+    "role": "the charter master"
+   },
+   {
+    "seed": "dp-village-124",
+    "town": "Ardham",
+    "tier": "village",
+    "seat": "Elected Reeve",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Sooner or later someone will drag us into it.",
+    "by": {
+     "id": "npc_mill",
+     "name": "Credhe Hayes",
+     "role": "the miller",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.C",
+    "verdict": "F",
+    "role": "the miller"
+   },
+   {
+    "seed": "dp-village-142",
+    "town": "Izamtun",
+    "tier": "village",
+    "seat": "Priestly Guidance",
+    "ruler": "Religious Authorities [seat-secure]",
+    "text": "We look after our own and leave the rest alone.",
+    "by": {
+     "id": "npc_parish_church",
+     "name": "Uijah Chan",
+     "role": "the priest",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": true,
+    "code": "1.W",
+    "verdict": "F",
+    "role": "Elder Priest"
+   },
+   {
+    "seed": "dp-village-149",
+    "town": "Víkvoll",
+    "tier": "village",
+    "seat": "Household Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Anyone is welcome at our table, as long as they behave.",
+    "by": {
+     "id": "npc_mill",
+     "name": "Idunn Egilsson",
+     "role": "the miller",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.W",
+    "verdict": "-",
+    "role": "the miller"
+   },
+   {
+    "seed": "dp-town-6",
+    "town": "Quirigha",
+    "tier": "town",
+    "seat": "Merchant Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Whoever rules, there's always work for us and someone to pay for it.",
+    "by": {
+     "id": "npc_courthouse",
+     "name": "Quetzalxochitl Ox",
+     "role": "the magistrate",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.T",
+    "verdict": "F",
+    "role": "the magistrate"
+   },
+   {
+    "seed": "dp-town-17",
+    "town": "Llanham",
+    "tier": "town",
+    "seat": "Merchant Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "When someone falls ill, the rest cover their work.",
+    "by": {
+     "id": "npc_town_watch",
+     "name": "Giolla MacNamara",
+     "role": "the watch captain",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.W",
+    "verdict": "-",
+    "role": "the watch captain"
+   },
+   {
+    "seed": "dp-town-28",
+    "town": "Celonick",
+    "tier": "town",
+    "seat": "Merchant Council",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Better not to get mixed up in who runs things.",
+    "by": {
+     "id": "npc_docks_port_facilities",
+     "name": "Agata Lebedev",
+     "role": "the wharfinger",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": true,
+    "code": "1.C",
+    "verdict": "F",
+    "role": "Burgomaster"
+   },
+   {
+    "seed": "dp-town-32",
+    "town": "Xochipeten",
+    "tier": "town",
+    "seat": "Guild Council",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Better not to get mixed up in who runs things.",
+    "by": {
+     "id": "npc_post_relay_station",
+     "name": "Zaachila Ul",
+     "role": "the postmaster",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "1.C",
+    "verdict": "F",
+    "role": "the postmaster"
+   },
+   {
+    "seed": "dp-town-34",
+    "town": "Tlalich",
+    "tier": "town",
+    "seat": "Town Mayor",
+    "ruler": "Merchant Guilds [seat-secure]",
+    "text": "Not everyone here is as content as they look.",
+    "by": {
+     "id": "npc_tanners",
+     "name": "Bakab Yam",
+     "role": "the tanner",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.C",
+    "verdict": "-",
+    "role": "the tanner"
+   },
+   {
+    "seed": "dp-town-35",
+    "town": "Vysokosk",
+    "tier": "town",
+    "seat": "Guild Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "We don't want the seat.",
+    "by": {
+     "id": "npc_mint",
+     "name": "Milko Andreyev",
+     "role": "the mint master",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "1.D",
+    "verdict": "F",
+    "role": "the mint master"
+   },
+   {
+    "seed": "dp-town-40",
+    "town": "Saltovetum",
+    "tier": "town",
+    "seat": "Town Mayor",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Every side wants our help, and nobody wants to pay for it.",
+    "by": {
+     "id": "npc_town_granary",
+     "name": "Clodia Aquila",
+     "role": "the granary reeve",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.T",
+    "verdict": "F",
+    "role": "the granary reeve"
+   },
+   {
+    "seed": "dp-town-51",
+    "town": "Deirnagar",
+    "tier": "town",
+    "seat": "Town Mayor",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Not everyone here is as content as they look.",
+    "by": {
+     "id": "npc_mills_2_5",
+     "name": "Vidha al-Suri",
+     "role": "the miller",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.C",
+    "verdict": "-",
+    "role": "the miller"
+   },
+   {
+    "seed": "dp-town-58",
+    "town": "Devathal",
+    "tier": "town",
+    "seat": "Military Council",
+    "ruler": "Military/Guard [seat-doubted]",
+    "text": "We keep our heads down when the powers argue.",
+    "by": {
+     "id": "npc_customs_house",
+     "name": "Siddharth Joshi",
+     "role": "the customs collector",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.C",
+    "verdict": "F",
+    "role": "the customs collector"
+   },
+   {
+    "seed": "dp-town-60",
+    "town": "Hagiotopia",
+    "tier": "town",
+    "seat": "Guild Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Every member's dues go to the sick and the old.",
+    "by": {
+     "id": "npc_town_watch",
+     "name": "Nikon Alexios",
+     "role": "the watch captain",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.T",
+    "verdict": "O",
+    "role": "the watch captain"
+   },
+   {
+    "seed": "dp-town-77",
+    "town": "Rashaven",
+    "tier": "town",
+    "seat": "Feudal Appointee",
+    "ruler": "Landed Gentry [seat-contested]",
+    "text": "We look after our own and leave the rest alone.",
+    "by": {
+     "id": "npc_lord_s_appointee",
+     "name": "Maha ibn Zuhr",
+     "role": "the lord's appointee",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": true,
+    "code": "1.W",
+    "verdict": "F",
+    "role": "the lord's appointee"
+   },
+   {
+    "seed": "dp-town-78",
+    "town": "Strathham",
+    "tier": "town",
+    "seat": "Feudal Appointee",
+    "ruler": "Landed Gentry [seat-doubted]",
+    "text": "Whoever's in charge, we'll still be here doing our work.",
+    "by": {
+     "id": "npc_taverns_5_20",
+     "name": "Ciarán Flaherty",
+     "role": "the tavern keeper",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.W",
+    "verdict": "F",
+    "role": "the tavern keeper"
+   },
+   {
+    "seed": "dp-town-82",
+    "town": "Agiostion",
+    "tier": "town",
+    "seat": "Merchant Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Dues, meetings, more dues.",
+    "by": {
+     "id": "npc_pawnbroker",
+     "name": "Stylianos Comnenus",
+     "role": "the pawnbroker",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.D",
+    "verdict": "O",
+    "role": "the pawnbroker"
+   },
+   {
+    "seed": "dp-town-86",
+    "town": "Loughworth",
+    "tier": "town",
+    "seat": "Military Council",
+    "ruler": "Military/Guard [seat-doubted]",
+    "text": "Whoever rules, there's always work for us and someone to pay for it.",
+    "by": {
+     "id": "npc_tanners",
+     "name": "Orlaith Clifford",
+     "role": "the tanner",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.T",
+    "verdict": "F",
+    "role": "the tanner"
+   },
+   {
+    "seed": "dp-town-90",
+    "town": "Weiqiao",
+    "tier": "town",
+    "seat": "Feudal Appointee",
+    "ruler": "Landed Gentry [seat-captured]",
+    "text": "Whoever's in charge, we'll still be here doing our work.",
+    "by": {
+     "id": "npc_cooper",
+     "name": "Liang Suzuki",
+     "role": "the cooper",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.W",
+    "verdict": "F",
+    "role": "the cooper"
+   },
+   {
+    "seed": "dp-town-98",
+    "town": "Tyrmark",
+    "tier": "town",
+    "seat": "Church Council",
+    "ruler": "Religious Authorities [seat-contested]",
+    "text": "Whoever's in charge, we'll still be here doing our work.",
+    "by": {
+     "id": "npc_parish_churches_2_5",
+     "name": "Thordis Egilsson",
+     "role": "the dean",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": true,
+    "code": "3.W",
+    "verdict": "F",
+    "role": "Warden of the Council"
+   },
+   {
+    "seed": "dp-town-108",
+    "town": "Capoporta",
+    "tier": "town",
+    "seat": "Guild Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Whoever rules, there's always work for us and someone to pay for it.",
+    "by": {
+     "id": "npc_tailor_s_guild",
+     "name": "Tacitus Varro",
+     "role": "the tailor",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.T",
+    "verdict": "F",
+    "role": "the tailor"
+   },
+   {
+    "seed": "dp-town-114",
+    "town": "Gantulgaköl",
+    "tier": "town",
+    "seat": "Guild Council",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Dues, meetings, more dues.",
+    "by": {
+     "id": "npc_tanners",
+     "name": "Maghan Naiman",
+     "role": "the tanner",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.D",
+    "verdict": "O",
+    "role": "the tanner"
+   },
+   {
+    "seed": "dp-town-117",
+    "town": "Erdenordu",
+    "tier": "town",
+    "seat": "Merchant Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Every member's dues go to the sick and the old.",
+    "by": {
+     "id": "npc_toll_bridge",
+     "name": "Zümür Qatagin",
+     "role": "the toll-keeper",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.T",
+    "verdict": "O",
+    "role": "the toll-keeper"
+   },
+   {
+    "seed": "dp-town-122",
+    "town": "Bergtun",
+    "tier": "town",
+    "seat": "Guild Council",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Sooner or later someone will drag us into it.",
+    "by": {
+     "id": "npc_town_granary",
+     "name": "Inge Torvaldsson",
+     "role": "the granary reeve",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.C",
+    "verdict": "F",
+    "role": "the granary reeve"
+   },
+   {
+    "seed": "dp-town-124",
+    "town": "Andronchori",
+    "tier": "town",
+    "seat": "Feudal Appointee",
+    "ruler": "Landed Gentry [seat-doubted]",
+    "text": "Fair taxes and no trouble. That's all we ask.",
+    "by": {
+     "id": "npc_lord_s_appointee",
+     "name": "Demetrios Choniates",
+     "role": "the lord's appointee",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": true,
+    "code": "1.T",
+    "verdict": "F",
+    "role": "the lord's appointee"
+   },
+   {
+    "seed": "dp-town-127",
+    "town": "Kallition",
+    "tier": "town",
+    "seat": "Merchant Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Whoever rules, there's always work for us and someone to pay for it.",
+    "by": {
+     "id": "npc_town_granary",
+     "name": "Nikomedissa Argyros",
+     "role": "the granary reeve",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.T",
+    "verdict": "F",
+    "role": "the granary reeve"
+   },
+   {
+    "seed": "dp-town-140",
+    "town": "Langkirche",
+    "tier": "town",
+    "seat": "Guild Council",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "When someone falls ill, the rest cover their work.",
+    "by": {
+     "id": "npc_stable_district",
+     "name": "Siegfried Meyer",
+     "role": "the stable master",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.W",
+    "verdict": "-",
+    "role": "the stable master"
+   },
+   {
+    "seed": "dp-town-141",
+    "town": "Ribatkala",
+    "tier": "town",
+    "seat": "Guild Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "We keep our heads down when the powers argue.",
+    "by": {
+     "id": "npc_docks_port_facilities",
+     "name": "Samira al-Jabbar",
+     "role": "the wharfinger",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.C",
+    "verdict": "F",
+    "role": "the wharfinger"
+   },
+   {
+    "seed": "dp-town-145",
+    "town": "Ögedeinuur",
+    "tier": "town",
+    "seat": "Church Council",
+    "ruler": "Religious Authorities [seat-doubted]",
+    "text": "Saying no to the people in charge may cost us later.",
+    "by": {
+     "id": "npc_parish_churches_2_5",
+     "name": "Abu Said Jadaran",
+     "role": "the dean",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": true,
+    "code": "6.C",
+    "verdict": "F",
+    "role": "Warden of the Council"
+   },
+   {
+    "seed": "dp-town-148",
+    "town": "Indranand",
+    "tier": "town",
+    "seat": "Guild Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "We keep our heads down when the powers argue.",
+    "by": {
+     "id": "npc_mills_2_5",
+     "name": "Chandra Deshpande",
+     "role": "the miller",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.C",
+    "verdict": "F",
+    "role": "the miller"
+   },
+   {
+    "seed": "dp-city-8",
+    "town": "Erdenbulag",
+    "tier": "city",
+    "seat": "Noble Governorship",
+    "ruler": "Noble Families [seat-contested]",
+    "text": "When someone falls ill, the rest cover their work.",
+    "by": {
+     "id": "npc_river_ferry",
+     "name": "Lkhagvajav Kereit",
+     "role": "the ferry keeper",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.W",
+    "verdict": "-",
+    "role": "the ferry keeper"
+   },
+   {
+    "seed": "dp-city-10",
+    "town": "Oberwiese",
+    "tier": "city",
+    "seat": "Noble Governorship",
+    "ruler": "Noble Families [seat-doubted]",
+    "text": "Fair taxes and no trouble. That's all we ask.",
+    "by": {
+     "id": "npc_mercenary_quarter",
+     "name": "Conrad Brandt",
+     "role": "the company captain",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "1.T",
+    "verdict": "F",
+    "role": "the company captain"
+   },
+   {
+    "seed": "dp-city-11",
+    "town": "Dunholme",
+    "tier": "city",
+    "seat": "Merchant City Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Every member's dues go to the sick and the old.",
+    "by": {
+     "id": "npc_multiple_courthouses",
+     "name": "Aifric MacCulloch",
+     "role": "the chief magistrate",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.T",
+    "verdict": "O",
+    "role": "the chief magistrate"
+   },
+   {
+    "seed": "dp-city-12",
+    "town": "Gerasskala",
+    "tier": "city",
+    "seat": "City Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Every member's dues go to the sick and the old.",
+    "by": {
+     "id": "npc_professional_city_watch",
+     "name": "Angelina Oinaios",
+     "role": "the watch commander",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.T",
+    "verdict": "O",
+    "role": "the watch commander"
+   },
+   {
+    "seed": "dp-city-14",
+    "town": "Lykopolis",
+    "tier": "city",
+    "seat": "Merchant City Council",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "When someone falls ill, the rest cover their work.",
+    "by": {
+     "id": "npc_toll_bridge",
+     "name": "Zoe Palaiolagos",
+     "role": "the toll-keeper",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.W",
+    "verdict": "-",
+    "role": "the toll-keeper"
+   },
+   {
+    "seed": "dp-city-18",
+    "town": "Rossdale",
+    "tier": "city",
+    "seat": "Merchant oligarchy",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Not our fight.",
+    "by": {
+     "id": "npc_city_granaries",
+     "name": "Honor Ward",
+     "role": "the master of granaries",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.D",
+    "verdict": "F",
+    "role": "the master of granaries"
+   },
+   {
+    "seed": "dp-city-22",
+    "town": "Polako",
+    "tier": "city",
+    "seat": "City Council",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Better not to get mixed up in who runs things.",
+    "by": {
+     "id": "npc_customs_house",
+     "name": "Iskra Lebedev",
+     "role": "the customs collector",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "1.C",
+    "verdict": "F",
+    "role": "the customs collector"
+   },
+   {
+    "seed": "dp-city-23",
+    "town": "Monteplenum",
+    "tier": "city",
+    "seat": "City-State Council",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Saying no to the people in charge may cost us later.",
+    "by": {
+     "id": "npc_city_granaries",
+     "name": "Dentatus Crispus",
+     "role": "the master of granaries",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.C",
+    "verdict": "F",
+    "role": "the master of granaries"
+   },
+   {
+    "seed": "dp-city-36",
+    "town": "Yurtkher",
+    "tier": "city",
+    "seat": "Merchant Guild Council",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "We keep our heads down when the powers argue.",
+    "by": {
+     "id": "npc_river_ferry",
+     "name": "Purevdulam Geniges",
+     "role": "the ferry keeper",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.C",
+    "verdict": "F",
+    "role": "the ferry keeper"
+   },
+   {
+    "seed": "dp-city-45",
+    "town": "Ulaanbulag",
+    "tier": "city",
+    "seat": "Noble Governorship",
+    "ruler": "Noble Families [seat-contested]",
+    "text": "Every side wants our help, and nobody wants to pay for it.",
+    "by": {
+     "id": "npc_town_crier",
+     "name": "Rentsendorj Samarkand",
+     "role": "the crier",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.T",
+    "verdict": "F",
+    "role": "the crier"
+   },
+   {
+    "seed": "dp-city-46",
+    "town": "Ögedeikotan",
+    "tier": "city",
+    "seat": "Ecclesiastical Council",
+    "ruler": "Religious Authorities [seat-contested]",
+    "text": "When someone falls ill, the rest cover their work.",
+    "by": {
+     "id": "npc_theaters",
+     "name": "Dokuz Ilkhan",
+     "role": "the theatre manager",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.W",
+    "verdict": "-",
+    "role": "the theatre manager"
+   },
+   {
+    "seed": "dp-city-47",
+    "town": "Dar-al-oasis",
+    "tier": "city",
+    "seat": "Merchant Guild Council",
+    "ruler": "Merchant Guilds [seat-captured]",
+    "text": "Whoever's in charge, we'll still be here doing our work.",
+    "by": {
+     "id": "npc_bardic_college",
+     "name": "Jibril al-Kindi",
+     "role": "the college master",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.W",
+    "verdict": "F",
+    "role": "the college master"
+   },
+   {
+    "seed": "dp-city-61",
+    "town": "Fengpu",
+    "tier": "city",
+    "seat": "Merchant oligarchy",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Anyone is welcome at our table, as long as they behave.",
+    "by": {
+     "id": "npc_theaters",
+     "name": "Dan Lin",
+     "role": "the theatre manager",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.W",
+    "verdict": "-",
+    "role": "the theatre manager"
+   },
+   {
+    "seed": "dp-city-63",
+    "town": "Gerastopia",
+    "tier": "city",
+    "seat": "Merchant Guild Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Keeping out of it has kept our purse full.",
+    "by": {
+     "id": "npc_workhouse",
+     "name": "Kalliope Muzalon",
+     "role": "the workhouse master",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.T",
+    "verdict": "F",
+    "role": "the workhouse master"
+   },
+   {
+    "seed": "dp-city-66",
+    "town": "Fontemunicipium",
+    "tier": "city",
+    "seat": "Noble Governorship",
+    "ruler": "Noble Families [seat-contested]",
+    "text": "Keeping out of it has kept our purse full.",
+    "by": {
+     "id": "npc_cobbler_s_guild",
+     "name": "Gaius Geminus",
+     "role": "the cobbler",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.T",
+    "verdict": "F",
+    "role": "the cobbler"
+   },
+   {
+    "seed": "dp-city-84",
+    "town": "Baiji",
+    "tier": "city",
+    "seat": "Merchant Guild Council",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Fair taxes and no trouble. That's all we ask.",
+    "by": {
+     "id": "npc_mine",
+     "name": "Zhiwei Yang",
+     "role": "the mine captain",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "1.T",
+    "verdict": "F",
+    "role": "the mine captain"
+   },
+   {
+    "seed": "dp-city-85",
+    "town": "Dunford",
+    "tier": "city",
+    "seat": "Merchant City Council",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Whoever rules, there's always work for us and someone to pay for it.",
+    "by": {
+     "id": "npc_ropemaker",
+     "name": "Tighearnach MacGillivray",
+     "role": "the ropemaker",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.T",
+    "verdict": "F",
+    "role": "the ropemaker"
+   },
+   {
+    "seed": "dp-city-88",
+    "town": "Megavrysi",
+    "tier": "city",
+    "seat": "Royal Authority",
+    "ruler": "Noble Families [seat-contested]",
+    "text": "Whoever rules, there's always work for us and someone to pay for it.",
+    "by": {
+     "id": "npc_bardic_college",
+     "name": "Glykeria Skleros",
+     "role": "the college master",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.T",
+    "verdict": "F",
+    "role": "the college master"
+   },
+   {
+    "seed": "dp-city-90",
+    "town": "Maghbury",
+    "tier": "city",
+    "seat": "Military City Council",
+    "ruler": "Military/Guard [seat-contested]",
+    "text": "Better not to get mixed up in who runs things.",
+    "by": {
+     "id": "npc_red_light_district",
+     "name": "Muirenn MacSween",
+     "role": "the district madam",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "1.C",
+    "verdict": "F",
+    "role": "the district madam"
+   },
+   {
+    "seed": "dp-city-99",
+    "town": "Nokhoidavan",
+    "tier": "city",
+    "seat": "Military City Council",
+    "ruler": "Military/Guard [seat-contested]",
+    "text": "Whoever's in charge, we'll still be here doing our work.",
+    "by": {
+     "id": "npc_brothel_red_light_district",
+     "name": "Menggü Naiman",
+     "role": "the keeper of the house",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.W",
+    "verdict": "F",
+    "role": "the keeper of the house"
+   },
+   {
+    "seed": "dp-city-100",
+    "town": "Rajitala",
+    "tier": "city",
+    "seat": "Merchant oligarchy",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "We keep our heads down when the powers argue.",
+    "by": {
+     "id": "npc_vintner",
+     "name": "Krishna Naidu",
+     "role": "the vintner",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.C",
+    "verdict": "F",
+    "role": "the vintner"
+   },
+   {
+    "seed": "dp-city-115",
+    "town": "Cathsike",
+    "tier": "city",
+    "seat": "Democratic assembly",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Anyone is welcome at our table, as long as they behave.",
+    "by": {
+     "id": "npc_carpenters_5_15",
+     "name": "Rory MacCulloch",
+     "role": "the master carpenter",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.W",
+    "verdict": "-",
+    "role": "the master carpenter"
+   },
+   {
+    "seed": "dp-city-116",
+    "town": "Xiyuan",
+    "tier": "city",
+    "seat": "City-State Council",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Not our fight.",
+    "by": {
+     "id": "npc_city_granaries",
+     "name": "Shu Han",
+     "role": "the master of granaries",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.D",
+    "verdict": "F",
+    "role": "the master of granaries"
+   },
+   {
+    "seed": "dp-city-119",
+    "town": "Qaryahkot",
+    "tier": "city",
+    "seat": "Merchant oligarchy",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Rulers change. We don't.",
+    "by": {
+     "id": "npc_fuller",
+     "name": "Nabil al-Basri",
+     "role": "the fuller",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.D",
+    "verdict": "F",
+    "role": "the fuller"
+   },
+   {
+    "seed": "dp-city-130",
+    "town": "Gerasphoros",
+    "tier": "city",
+    "seat": "Merchant oligarchy",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Better not to get mixed up in who runs things.",
+    "by": {
+     "id": "npc_multiple_courthouses",
+     "name": "Matrona Oinaios",
+     "role": "the chief magistrate",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "1.C",
+    "verdict": "F",
+    "role": "the chief magistrate"
+   },
+   {
+    "seed": "dp-city-134",
+    "town": "Bergbø",
+    "tier": "city",
+    "seat": "Ecclesiastical Council",
+    "ruler": "Religious Authorities [seat-doubted]",
+    "text": "Not everyone here is as content as they look.",
+    "by": {
+     "id": "npc_weavers_textile_workers",
+     "name": "Drengr Bjarnarson",
+     "role": "the master weaver",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.C",
+    "verdict": "-",
+    "role": "the master weaver"
+   },
+   {
+    "seed": "dp-city-136",
+    "town": "Agioscastron",
+    "tier": "city",
+    "seat": "Ecclesiastical Council",
+    "ruler": "Religious Authorities [seat-doubted]",
+    "text": "Not everyone here is as content as they look.",
+    "by": {
+     "id": "npc_parish_churches_10_30",
+     "name": "Apokaukos Hexamilites",
+     "role": "the dean",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": true,
+    "code": "4.C",
+    "verdict": "-",
+    "role": "Lord Warden"
+   },
+   {
+    "seed": "dp-metropolis-0",
+    "town": "Wubu",
+    "tier": "metropolis",
+    "seat": "Grand Guild Consortium",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Not everyone here is as content as they look.",
+    "by": {
+     "id": "npc_workhouse",
+     "name": "Zhiwei Sun",
+     "role": "the workhouse master",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.C",
+    "verdict": "-",
+    "role": "the workhouse master"
+   },
+   {
+    "seed": "dp-metropolis-3",
+    "town": "Chichha",
+    "tier": "metropolis",
+    "seat": "Royal Authority",
+    "ruler": "Noble Houses [seat-doubted]",
+    "text": "Whoever rules, there's always work for us and someone to pay for it.",
+    "by": {
+     "id": "npc_fuller",
+     "name": "Tepeu Vukub",
+     "role": "the fuller",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.T",
+    "verdict": "F",
+    "role": "the fuller"
+   },
+   {
+    "seed": "dp-metropolis-17",
+    "town": "Goldwalde",
+    "tier": "metropolis",
+    "seat": "Ducal Governorship",
+    "ruler": "Noble Houses [seat-contested]",
+    "text": "Whoever's in charge, we'll still be here doing our work.",
+    "by": {
+     "id": "npc_brothel_red_light_district",
+     "name": "Dominik Reich",
+     "role": "the keeper of the house",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.W",
+    "verdict": "F",
+    "role": "the keeper of the house"
+   },
+   {
+    "seed": "dp-metropolis-19",
+    "town": "Ulfholm",
+    "tier": "metropolis",
+    "seat": "Arcane Senate",
+    "ruler": "Arcane Orders [seat-contested]",
+    "text": "We keep our heads down when the powers argue.",
+    "by": {
+     "id": "npc_undead_labor",
+     "name": "Hrolf Torvaldsson",
+     "role": "the necromancer-overseer",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.C",
+    "verdict": "F",
+    "role": "the necromancer-overseer"
+   },
+   {
+    "seed": "dp-metropolis-21",
+    "town": "Nokhoiserai",
+    "tier": "metropolis",
+    "seat": "Ducal Governorship",
+    "ruler": "Noble Houses [seat-doubted]",
+    "text": "Whoever rules, there's always work for us and someone to pay for it.",
+    "by": {
+     "id": "npc_toll_bridge",
+     "name": "Güchlüg Samarkand",
+     "role": "the toll-keeper",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.T",
+    "verdict": "F",
+    "role": "the toll-keeper"
+   },
+   {
+    "seed": "dp-metropolis-23",
+    "town": "Steinsee",
+    "tier": "metropolis",
+    "seat": "Royal Authority",
+    "ruler": "Noble Houses [seat-contested]",
+    "text": "Whoever's in charge, we'll still be here doing our work.",
+    "by": {
+     "id": "npc_public_bathhouse",
+     "name": "Judith Kern",
+     "role": "the bath-keeper",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.W",
+    "verdict": "F",
+    "role": "the bath-keeper"
+   },
+   {
+    "seed": "dp-metropolis-27",
+    "town": "Sahlmandi",
+    "tier": "metropolis",
+    "seat": "Grand Merchant Senate",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Whoever rules, there's always work for us and someone to pay for it.",
+    "by": {
+     "id": "npc_international_trade_center",
+     "name": "Samir al-Masri",
+     "role": "the exchange master",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": true,
+    "code": "3.T",
+    "verdict": "F",
+    "role": "Doge"
+   },
+   {
+    "seed": "dp-metropolis-37",
+    "town": "Baixian",
+    "tier": "metropolis",
+    "seat": "Ducal Governorship",
+    "ruler": "Noble Houses [seat-doubted]",
+    "text": "Not everyone here is as content as they look.",
+    "by": {
+     "id": "npc_great_library",
+     "name": "Yafang Xia",
+     "role": "the librarian",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.C",
+    "verdict": "-",
+    "role": "the librarian"
+   },
+   {
+    "seed": "dp-metropolis-39",
+    "town": "Celono",
+    "tier": "metropolis",
+    "seat": "Democratic assembly",
+    "ruler": "The Trade Compact [seat-doubted]",
+    "text": "Dues, meetings, more dues.",
+    "by": {
+     "id": "npc_customs_house",
+     "name": "Inna Davydov",
+     "role": "the customs collector",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.D",
+    "verdict": "O",
+    "role": "the customs collector"
+   },
+   {
+    "seed": "dp-metropolis-44",
+    "town": "Xinji",
+    "tier": "metropolis",
+    "seat": "Arcane Senate",
+    "ruler": "Arcane Orders [seat-contested]",
+    "text": "Keeping out of it has kept our purse full.",
+    "by": {
+     "id": "npc_massive_prison",
+     "name": "Sakura Kim",
+     "role": "the prison warden",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.T",
+    "verdict": "F",
+    "role": "the prison warden"
+   },
+   {
+    "seed": "dp-metropolis-51",
+    "town": "Suryamala",
+    "tier": "metropolis",
+    "seat": "Grand Merchant Senate",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Every member's dues go to the sick and the old.",
+    "by": {
+     "id": "npc_public_bathhouse",
+     "name": "Kavya Pandya",
+     "role": "the bath-keeper",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.T",
+    "verdict": "O",
+    "role": "the bath-keeper"
+   },
+   {
+    "seed": "dp-metropolis-53",
+    "town": "Khāndeh",
+    "tier": "metropolis",
+    "seat": "Grand Merchant Senate",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "We keep our heads down when the powers argue.",
+    "by": {
+     "id": "npc_mills_2_5",
+     "name": "Mustafa al-Bukhari",
+     "role": "the miller",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.C",
+    "verdict": "F",
+    "role": "the miller"
+   },
+   {
+    "seed": "dp-metropolis-54",
+    "town": "Khutulunköl",
+    "tier": "metropolis",
+    "seat": "High Theocratic Council",
+    "ruler": "Religious Authorities [seat-contested]",
+    "text": "Whoever rules, there's always work for us and someone to pay for it.",
+    "by": {
+     "id": "npc_workhouse",
+     "name": "Chimgee Qonggirad",
+     "role": "the workhouse master",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.T",
+    "verdict": "F",
+    "role": "the workhouse master"
+   },
+   {
+    "seed": "dp-metropolis-57",
+    "town": "Steinfurt",
+    "tier": "metropolis",
+    "seat": "Grand Merchant Senate",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Whoever rules, there's always work for us and someone to pay for it.",
+    "by": {
+     "id": "npc_mills_2_5",
+     "name": "Isidor Pfeiffer",
+     "role": "the miller",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.T",
+    "verdict": "F",
+    "role": "the miller"
+   },
+   {
+    "seed": "dp-metropolis-59",
+    "town": "Raaskarez",
+    "tier": "metropolis",
+    "seat": "Grand Merchant Oligarchy",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Whoever's in charge, we'll still be here doing our work.",
+    "by": {
+     "id": "npc_bardic_college",
+     "name": "Hana al-Najdi",
+     "role": "the college master",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.W",
+    "verdict": "F",
+    "role": "the college master"
+   },
+   {
+    "seed": "dp-metropolis-63",
+    "town": "Unterfurt",
+    "tier": "metropolis",
+    "seat": "Grand Guild Consortium",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Saying no to the people in charge may cost us later.",
+    "by": {
+     "id": "npc_multiple_adventurers_guilds",
+     "name": "Tangmar Lehmann",
+     "role": "the senior charter master",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.C",
+    "verdict": "F",
+    "role": "the senior charter master"
+   },
+   {
+    "seed": "dp-metropolis-64",
+    "town": "Lundbrekka",
+    "tier": "metropolis",
+    "seat": "Arcane Senate",
+    "ruler": "Arcane Orders [seat-doubted]",
+    "text": "Keeping out of it has kept our purse full.",
+    "by": {
+     "id": "npc_bakers_5_15",
+     "name": "Ljot Ragnarsson",
+     "role": "the master baker",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.T",
+    "verdict": "F",
+    "role": "the master baker"
+   },
+   {
+    "seed": "dp-metropolis-65",
+    "town": "Varanand",
+    "tier": "metropolis",
+    "seat": "Grand Military Council",
+    "ruler": "Military/Guard [seat-doubted]",
+    "text": "Every side wants our help, and nobody wants to pay for it.",
+    "by": {
+     "id": "npc_weavers_textile_workers",
+     "name": "Ratnakara Sinha",
+     "role": "the master weaver",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "6.T",
+    "verdict": "F",
+    "role": "the master weaver"
+   },
+   {
+    "seed": "dp-metropolis-75",
+    "town": "Spitzwalde",
+    "tier": "metropolis",
+    "seat": "Ducal Governorship",
+    "ruler": "Noble Houses [seat-doubted]",
+    "text": "Rulers change. We don't.",
+    "by": {
+     "id": "npc_mint_official",
+     "name": "Karl Ihle",
+     "role": "the mint master",
+     "temper": "dismissive"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.D",
+    "verdict": "F",
+    "role": "the mint master"
+   },
+   {
+    "seed": "dp-metropolis-79",
+    "town": "Morkbø",
+    "tier": "metropolis",
+    "seat": "Grand Merchant Oligarchy",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Better not to get mixed up in who runs things.",
+    "by": {
+     "id": "npc_great_library",
+     "name": "Bera Vifilsson",
+     "role": "the librarian",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "1.C",
+    "verdict": "F",
+    "role": "the librarian"
+   },
+   {
+    "seed": "dp-metropolis-105",
+    "town": "Aquaaltum",
+    "tier": "metropolis",
+    "seat": "Democratic assembly",
+    "ruler": "The Commercial Circle [seat-doubted]",
+    "text": "Whoever rules, there's always work for us and someone to pay for it.",
+    "by": {
+     "id": "npc_state_granary_complex",
+     "name": "Yelena Rutilius",
+     "role": "the master of granaries",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.T",
+    "verdict": "F",
+    "role": "the master of granaries"
+   },
+   {
+    "seed": "dp-metropolis-108",
+    "town": "Terrastagnum",
+    "tier": "metropolis",
+    "seat": "Grand Merchant Oligarchy",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Whoever rules, there's always work for us and someone to pay for it.",
+    "by": {
+     "id": "npc_bardic_college",
+     "name": "Zoilus Corvinus",
+     "role": "the college master",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.T",
+    "verdict": "F",
+    "role": "the college master"
+   },
+   {
+    "seed": "dp-metropolis-112",
+    "town": "Villalitus",
+    "tier": "metropolis",
+    "seat": "Ducal Governorship",
+    "ruler": "Noble Houses [seat-contested]",
+    "text": "Keeping out of it has kept our purse full.",
+    "by": {
+     "id": "npc_public_bathhouse",
+     "name": "Jovianus Corvinus",
+     "role": "the bath-keeper",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.T",
+    "verdict": "F",
+    "role": "the bath-keeper"
+   },
+   {
+    "seed": "dp-metropolis-117",
+    "town": "Ravenvik",
+    "tier": "metropolis",
+    "seat": "Grand Merchant Oligarchy",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Ordinary people still bring their troubles to us.",
+    "by": {
+     "id": "npc_midwife",
+     "name": "Raud Gunnarsson",
+     "role": "the midwife",
+     "temper": "welcoming"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.W",
+    "verdict": "-",
+    "role": "the midwife"
+   },
+   {
+    "seed": "dp-metropolis-118",
+    "town": "Staroburg",
+    "tier": "metropolis",
+    "seat": "Grand Guild Consortium",
+    "ruler": "Merchant Guilds [seat-captured]",
+    "text": "Sooner or later someone will drag us into it.",
+    "by": {
+     "id": "npc_inns_and_taverns_district",
+     "name": "Olena Korolev",
+     "role": "the innkeeper",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.C",
+    "verdict": "F",
+    "role": "the innkeeper"
+   },
+   {
+    "seed": "dp-metropolis-121",
+    "town": "Nishizhou",
+    "tier": "metropolis",
+    "seat": "Ducal Governorship",
+    "ruler": "Noble Houses [seat-contested]",
+    "text": "Not everyone here is as content as they look.",
+    "by": {
+     "id": "npc_multiple_adventurers_guilds",
+     "name": "Cheng Suzuki",
+     "role": "the senior charter master",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "4.C",
+    "verdict": "-",
+    "role": "the senior charter master"
+   },
+   {
+    "seed": "dp-metropolis-129",
+    "town": "Benburn",
+    "tier": "metropolis",
+    "seat": "Grand Merchant Oligarchy",
+    "ruler": "Merchant Guilds [seat-doubted]",
+    "text": "Better not to get mixed up in who runs things.",
+    "by": {
+     "id": "npc_opera_house",
+     "name": "Honor Drummond",
+     "role": "the impresario",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "1.C",
+    "verdict": "F",
+    "role": "the impresario"
+   },
+   {
+    "seed": "dp-metropolis-130",
+    "town": "Mayanhuitz",
+    "tier": "metropolis",
+    "seat": "Royal Authority",
+    "ruler": "Loyalist Noble Bloc [seat-doubted]",
+    "text": "Whoever rules, there's always work for us and someone to pay for it.",
+    "by": {
+     "id": "npc_carpenters_5_15",
+     "name": "Xibalta Paxbolon",
+     "role": "the master carpenter",
+     "temper": "transactional"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "3.T",
+    "verdict": "F",
+    "role": "the master carpenter"
+   },
+   {
+    "seed": "dp-metropolis-134",
+    "town": "Keshigkhand",
+    "tier": "metropolis",
+    "seat": "Grand Merchant Oligarchy",
+    "ruler": "Merchant Guilds [seat-contested]",
+    "text": "Sooner or later someone will drag us into it.",
+    "by": {
+     "id": "npc_multiple_garrisons",
+     "name": "Burmaa Karachay",
+     "role": "the garrison commander",
+     "temper": "cautious"
+    },
+    "ofSeat": true,
+    "first": false,
+    "code": "8.C",
+    "verdict": "F",
+    "role": "the garrison commander"
+   }
+  ]
+ }
+}

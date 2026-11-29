@@ -1,0 +1,20 @@
+{
+ "plants": 14361,
+ "plantsMoving": 25,
+ "moved": 54,
+ "roots": 25,
+ "inChain": 54,
+ "kinds": {
+  "mouth": 23,
+  "line": 2,
+  "cap": 2,
+  "temper": 2
+ },
+ "longest": 3,
+ "outside": 0,
+ "outsideWithLineOnlyUpstream": 0,
+ "outsideNoRootOnPage": 0,
+ "lineOnlyCards": 704,
+ "byPool": {},
+ "list": []
+}

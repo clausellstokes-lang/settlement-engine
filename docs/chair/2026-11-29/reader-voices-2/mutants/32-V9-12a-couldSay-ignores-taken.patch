@@ -1,0 +1,12 @@
+# READER VOICES 2 mutant `V9-12a:couldSay-ignores-taken` against 3fad8a1c6 (src/domain/voices/voicePlan.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/voicePlan.js`
+--- a/src/domain/voices/voicePlan.js
++++ b/src/domain/voices/voicePlan.js
+@@ -387,7 +387,7 @@
+    * @param {VoiceCard} card @param {Record<string, unknown>} npc @param {boolean} tier0
+    */
+   const couldSay = (card, npc, tier0) => {
+-    const domain = domainOf(card, npc, tier0).filter((d) => !taken.has(d.id));
++    const domain = domainOf(card, npc, tier0);
+     if (!domain.length) return false;
+     // the door's own reading of the facts object (`drawDeclared.js` casts it so): factsOf's record is the FactsLike it asks
+     if (factsNow === undefined) factsNow = /** @type {FactsLike} */ (/** @type {unknown} */ (facts()));

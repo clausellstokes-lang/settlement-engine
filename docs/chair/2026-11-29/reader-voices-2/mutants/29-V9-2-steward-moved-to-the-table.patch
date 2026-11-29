@@ -1,0 +1,16 @@
+# READER VOICES 2 mutant `V9-2:steward-moved-to-the-table` against 3fad8a1c6 (src/domain/voices/cardWords.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/cardWords.js`
+--- a/src/domain/voices/cardWords.js
++++ b/src/domain/voices/cardWords.js
+@@ -124,10 +124,10 @@
+  * Government shelf), and the ones that do not. Every Government id of the catalogue is on exactly one list (a lint reds an
+  * id on neither, so a new government is ruled, not defaulted); an id on neither list refuses.
+  */
+-export const TABLE_GOVERNMENTS = Object.freeze(['informal_elder_consensus', 'head_of_household_consensus', 'town_council', 'mayor_and_council',
++export const TABLE_GOVERNMENTS = Object.freeze(['informal_elder_consensus', 'head_of_household_consensus', 'town_council', 'mayor_and_council', 'lord_s_steward',
+   'guild_governance', 'guild_consortium', 'merchant_oligarchy', 'city_state_government', 'democratic_assembly']);
+ /** One elder by name does not talk it through until all agree (household_elder, village_elder). */
+-export const NOT_TABLE_GOVERNMENTS = Object.freeze(['lord_s_reeve', 'lord_s_steward', 'lord_s_appointee', 'noble_governor', 'village_headman',
++export const NOT_TABLE_GOVERNMENTS = Object.freeze(['lord_s_reeve', 'lord_s_appointee', 'noble_governor', 'village_headman',
+   'village_reeve', 'royal_seat', 'city_administration', 'town_crier', 'household_elder', 'village_elder']);
+ 
+ /**

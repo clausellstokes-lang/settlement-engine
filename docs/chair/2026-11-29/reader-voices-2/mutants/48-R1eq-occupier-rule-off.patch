@@ -1,0 +1,13 @@
+# READER VOICES 2 mutant `R1eq:occupier-rule-off` against 3fad8a1c6 (src/domain/voices/cardsOf.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/cardsOf.js`
+--- a/src/domain/voices/cardsOf.js
++++ b/src/domain/voices/cardsOf.js
+@@ -311,8 +311,7 @@
+       : ['seat-contested', 'seat-secure'].includes(state) ? [others, members] : [members, others];
+     // THE CHAIR'S READING V-1 (a): the power a crisis says GAINS by it (the occupier) is the doubt's cause, not a party
+     // aggrieved by it: its members never voice a doubted or captured seat
+-    const exclude = ['seat-doubted', 'seat-captured'].includes(state)
+-      ? new Set(npcs.filter((n) => [...gainers].some((p) => holdsMembership(n, p))).map((n) => str(n.id))) : new Set();
++    const exclude = new Set();
+     push({
+       kind: 'power', id, tab: 'power', label: name, state, pools: criminal || occupierPowers.has(name) ? [] : [`power.${state}`],
+       silent: criminal ? 'criminal-power' : occupierPowers.has(name) ? 'occupier' : null,

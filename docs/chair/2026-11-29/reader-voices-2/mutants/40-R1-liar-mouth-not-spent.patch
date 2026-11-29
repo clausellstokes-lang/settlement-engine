@@ -1,0 +1,11 @@
+# READER VOICES 2 mutant `R1:liar-mouth-not-spent` against 3fad8a1c6 (src/domain/voices/voicePlan.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/voicePlan.js`
+--- a/src/domain/voices/voicePlan.js
++++ b/src/domain/voices/voicePlan.js
+@@ -334,7 +334,6 @@
+   const liar = liarOf(s, npcs.filter((n) => !ctx.occupierPeople.has(str(n.id))), identity, ctx.instByName);
+   const liarCard = liar ? cards.find((c) => c.kind === 'institution' && c.house === liar.house && !c.silent) || null : null;
+   const liarId = liar && liarCard ? str(liar.npc.id) : '';
+-  if (liarId) spoken.set(liarId, T.personCap);
+ 
+   /** @param {VoiceCard} card @param {Set<string>} tempers @returns {{ npc: Record<string, unknown>, tier0: boolean } | null} */
+   const chooseSpeaker = (card, tempers) => {

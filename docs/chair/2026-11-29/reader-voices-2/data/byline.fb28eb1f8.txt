@@ -1,0 +1,930 @@
+   3  SAID.inst.any-crisismarked.1 | Since the siege, the savings are going fast.
+        "Stone quarry", brickmaker, stable_district
+   1  SAID.inst.any-crisismarked.1 | Since the war, the savings are going fast.
+        blacksmiths_3_10
+   4  SAID.inst.any-crisismarked.1 | The famine could keep things shut for a long while yet.
+        mill×2, hunter_s_lodge, mills_2_5
+   5  SAID.inst.any-crisismarked.1 | The kettle's still on, for anyone who drops by.
+        inn_multiple×2, cartographer_s_workshop, hunter_s_lodge, river_ferry
+   5  SAID.inst.any-crisismarked.1 | The siege could keep things shut for a long while yet.
+        shepherd_collective, coaching_inn, post_relay_station, fishing_community, river_ferry
+   2  SAID.inst.any-crisismarked.2 | Nobody's sure the work will come back after the outbreak.
+        caravan_masters_exchange, colosseum_arena
+   3  SAID.inst.any-crisismarked.2 | Nobody's sure the work will come back after the siege.
+        shepherd, "Fish market", fisher_s_landing
+   4  SAID.inst.any-crisismarked.2 | There'll be debts to pay once this is over.
+        carpenter, "Customs house", mill, smelter
+   1  SAID.inst.any-crisismarked.2 | There's talk of a celebration when the famine ends.
+        mill
+   1  SAID.inst.any-crisismarked.2 | There's talk of a celebration when the siege ends.
+        woodcarver
+   1  SAID.inst.any-crisismarked.2 | Waiting it out.
+        smelter
+   5  SAID.inst.any-crisismarked.3 | Maybe this place won't survive it.
+        "Stable yard", cartographer_s_workshop, mills_2_5, "Caravaneer's post", weavers_textile_workers
+   1  SAID.inst.any-crisismarked.3 | Nothing coming in.
+        blacksmiths_3_10
+   4  SAID.inst.any-crisismarked.3 | People still drop in, just to keep each other company.
+        carpenter_part_time, resident_smith_part_time, pack_animal_trader, brewer
+   6  SAID.inst.any-crisismarked.3 | The work has stopped, but the costs haven't.
+        inn_multiple×2, brewer, mill, river_ferry, potter
+   1  SAID.inst.any-crisismarked.4 | Everyone's gone home.
+        salt_works
+   1  SAID.inst.any-crisismarked.4 | Once good hands find other work, they stay there.
+        toll_bridge
+   4  SAID.inst.any-crisismarked.4 | There's no money to pay the hands, so they've been let go.
+        stone_quarry, "Potter", mill, traveling_performers
+   4  SAID.inst.any-crisismarked.4 | Those who worked here still come by to ask after the place.
+        pack_animal_trader, mill, fuller, specialized_metalworkers
+   4  SAID.inst.any-crisismarked.5 | A place left empty this long gets broken into, sooner or later.
+        mine_open_cast, mill, "Bakers (5-15)", toll_bridge
+   1  SAID.inst.any-crisismarked.5 | Locked till it's over.
+        fisher_s_landing
+   4  SAID.inst.any-crisismarked.5 | Neighbours look in on the place while it stands empty.
+        cartographer_s_workshop, stable_district, listening_post, river_ferry
+   3  SAID.inst.any-crisismarked.5 | The supplies left behind are spoiling.
+        carpenter, inns_and_taverns_district, inn_multiple
+  26  SAID.inst.any-crisisunmarked.1 | Nobody knows how long this place can keep going.
+        professional_city_watch×4, fish_market×2, parish_church×2, merchant_guilds_15_40×2, major_monasteries_5_10×2, weavers_textile_workers×2, mercenary_quarter×2, adventurers_charter_hall, maltster, merchant_guilds_50_100, shepherd, citizen_militia, apothecary_established, barracks, mine, hired_blades, "Merchant guilds (50-100+)"
+   1  SAID.inst.any-crisisunmarked.1 | People still need this work, the outbreak or not.
+        bowyers_fletchers_guild
+  20  SAID.inst.any-crisisunmarked.1 | This place is still running, which is more than most can say.
+        dairy_farmer×2, multiple_courthouses×2, weavers_textile_workers×2, scroll_scribe×2, craft_guilds_5_15, midwife, noble_governor, customs_house, craft_guilds_30_80, salt_works, "Barracks", "Public bathhouse", "Courthouse", teleportation_circle, almshouse, "Hireling hall"
+   9  SAID.inst.any-crisisunmarked.1 | Work goes on.
+        city_granaries×2, mages_district×2, mine, pawnbroker, veteran_s_lodge, fishing_community, blacksmiths_3_10
+   1  SAID.inst.any-crisisunmarked.2 | Always the famine.
+        informal_elder_consensus
+   2  SAID.inst.any-crisisunmarked.2 | Everyone holds on to their money with the famine on their minds.
+        informal_elder_consensus, cartographer_s_workshop
+   2  SAID.inst.any-crisisunmarked.2 | Everyone holds on to their money with the outbreak on their minds.
+        alehouse, sage_s_quarter
+   3  SAID.inst.any-crisisunmarked.2 | Everyone holds on to their money with the war on their minds.
+        garrison×2, dairy_farmer
+   2  SAID.inst.any-crisisunmarked.2 | Everyone wants to talk about the famine, and that's all right.
+        "Citizen militia", noble_governor
+   1  SAID.inst.any-crisisunmarked.2 | Everyone wants to talk about the outbreak, and that's all right.
+        fuller
+   2  SAID.inst.any-crisisunmarked.2 | Everyone wants to talk about the war, and that's all right.
+        fisher_s_landing×2
+  33  SAID.inst.any-crisisunmarked.2 | Some people have gone very quiet lately.
+        dairy_farmer×4, mercenary_quarter×3, craft_guilds_5_15×2, garrison×2, mages_district×2, shepherd, "Pack animal trader", barracks, "Hunter's lodge", "Merchant guilds (3-8)", town_hall, town_watch, royal_seat, veteran_s_lodge, mills_2_5, multiple_court_buildings, citizen_militia, parish_church, cartographer_s_workshop, merchant_guilds_3_8, "Elder Grove Council", salt_works, gambling_halls, noble_governor, customs_house
+  10  SAID.inst.any-crisisunmarked.3 | Just keep working.
+        mages_guild×3, professional_city_watch×2, salt_works, brickmaker, customs_house, ropemaker, massive_prison
+  29  SAID.inst.any-crisisunmarked.3 | Keeping busy helps take the mind off it.
+        hireling_hall×3, parish_church×2, tailor×2, town_watch×2, blacksmiths_3_10×2, great_cathedral×2, craft_guilds_100_150×2, fisher_s_landing×2, ale_house, cobbler_s_guild, hired_blades, hospital_network, "Carpenter (part-time)", caravanserai, shipyard, free_company_hall, mine, professional_city_watch, gladiatorial_school, parish_churches_50_100
+   1  SAID.inst.any-crisisunmarked.3 | Prices have gone up since the outbreak.
+        auction_house
+  35  SAID.inst.any-crisisunmarked.3 | Things could still get worse.
+        parish_churches_2_5×3, mine_open_cast×2, taverns_5_20×2, "Barracks"×2, public_bathhouse×2, coaching_inn×2, professional_city_watch×2, garrison×2, bakers_5_15×2, multiple_court_buildings×2, carpenter_part_time, travelers_inn, adventurers_charter_hall, free_company_hall, vintner, mages_guild, elder_grove_council, fisher_s_landing, town_hall, town_watch, "Merchant guilds (3-8)", city_granaries, craft_guilds_30_80, bardic_college
+  21  SAID.inst.any-crisisunmarked.4 | Payment comes late now, when it comes at all.
+        merchant_guilds_50_100×3, major_hospital×2, craft_guilds_100_150×2, brothel_red_light_district×2, stable_district×2, sawmill, ale_house, tailor, citizen_militia, bowyer_fletcher, "River boatyard", sage_s_quarter, midwife, butchers_3_8, "Merchant guilds (50-100+)"
+   1  SAID.inst.any-crisisunmarked.4 | People lean on each other more since the outbreak.
+        "Sage's quarter"
+   5  SAID.inst.any-crisisunmarked.4 | People lean on each other more since the war.
+        mill×2, craft_guilds_30_80×2, craft_guilds_5_15
+  26  SAID.inst.any-crisisunmarked.4 | Staying open through all this gets a place talked about.
+        parish_churches_2_5×3, garrison×3, craft_guilds_30_80×2, mint_official×2, multiple_court_buildings×2, charcoal_burner×2, shepherd_collective, apothecary_established, merchant_guilds_3_8, "Courthouse", gambling_den, craft_guilds_5_15, professional_city_watch, furrier_s_district, elder_grove_council, town_watch, multiple_courthouses, "Mercenary quarter"
+   8  SAID.inst.any-crisisunmarked.4 | Still open.
+        professional_city_watch×3, elder_grove_council×2, "Peat cutter", fighting_pits, tanners
+   2  SAID.inst.any-crisisunmarked.5 | People ask for help more often since the famine.
+        alehouse, town_granary
+   1  SAID.inst.any-crisisunmarked.5 | People ask for help more often since the siege.
+        "Citadel"
+   1  SAID.inst.any-crisisunmarked.5 | People ask for help more often since the war.
+        potter
+  19  SAID.inst.any-crisisunmarked.5 | People ask questions now that have nothing to do with the work.
+        parish_churches_10_30×3, craft_guilds_30_80×3, craft_guilds_5_15×2, shepherd_collective, mill, courthouse, town_council, "Fish market", apothecary_established, tailor_s_guild, garrison, free_company_hall, elder_grove_council, harbour_master_s_office
+  33  SAID.inst.any-crisisunmarked.5 | People stay longer now, just to have someone to talk to.
+        craft_guilds_30_80×3, mill×3, "Stable yard"×2, great_cathedral×2, merchant_guilds_50_100×2, multiple_court_buildings×2, stable_yard, beekeeper, village_scribe, travelers_inn, "Barracks", hireling_hall, town_hall, "Foundling home", glassmakers, "Midwife", adventurers_charter_hall, craft_guilds_5_15, potter, town_council, blacksmiths_3_10, foundling_home, auction_house, "Elder Grove Council", coaching_inn
+  10  SAID.inst.any-crisisunmarked.5 | Questions, all day.
+        fuller×2, shepherd_collective, veteran_s_lodge, alchemist_shop, butchers_3_8, mages_guild, fighting_pits, warehouse_district, smelter
+  24  SAID.inst.any-crisisunmarked.6 | If this goes on much longer, the supplies won't last.
+        town_watch×5, parish_church×2, city_granaries×2, professional_city_watch×2, mages_district×2, parish_churches_10_30×2, theaters, toll_bridge, pack_animal_trader, peat_cutter, "Elder Grove Council", taverns_5_20, hired_blades, enchanter_s_shop, multiple_garrisons
+  24  SAID.inst.any-crisisunmarked.6 | Nothing gets thrown away now, not even the scraps.
+        brewery×3, mine_open_cast×2, craft_guilds_30_80×2, sawmill_commercial×2, stable_yard, bowyers_fletchers_guild, craft_guilds_5_15, stable_district, inn_multiple, colosseum_arena, ale_house, travelers_inn, merchant_warehouses, town_watch, fuller, "Cooper", theaters, elder_grove_council, multiple_court_buildings
+   7  SAID.inst.any-crisisunmarked.6 | Saving everything.
+        mine×2, blacksmith, mages_guild, "Mages' district", "Customs house", mages_district
+  21  SAID.inst.any-crisisunmarked.6 | Spare supplies get lent to the house next door when they ask.
+        mercenary_quarter×3, parish_churches_2_5×2, mages_guild×2, garrison×2, craft_guilds_100_150×2, shepherd_collective, inn_multiple, hired_blades, butchers_3_8, apothecary_district, fisher_s_landing, parish_church, merchant_guilds_3_8, parish_churches_10_30, professional_city_watch
+  10  SAID.inst.any-crisisunmarked.7 | Better to be home before dark these days.
+        town_watch×2, multiple_garrisons×2, parish_church, merchant_guilds_15_40, barracks, "Barracks", weavers_textile_workers, apothecary_district
+   7  SAID.inst.any-crisisunmarked.7 | Everyone leaves together at the end of the day now.
+        mill×2, informal_elder_consensus, ale_house, "Ale house", potter, mages_guild
+   3  SAID.inst.any-crisisunmarked.7 | Long days.
+        salt_works, tanners, customs_house
+   6  SAID.inst.any-crisisunmarked.7 | The hours are longer, and the pay is the same.
+        chroniclers_exchange×2, cartographer_s_workshop, merchant_guilds_3_8, "Pack animal trader", courthouse
+  21  SAID.inst.any-crisisunmarked.8 | Every coin earned now gets put away against worse to come.
+        craft_guilds_5_15×2, multiple_courthouses×2, customs_house×2, "Stable yard", sawmill, bakers_5_15, taverns_5_20, stable_district, town_watch, mine, merchant_guilds_50_100, pawnbroker, town_council, cooper, city_granaries, professional_city_watch, mages_district, coaching_inn
+  30  SAID.inst.any-crisisunmarked.8 | Folk here count themselves lucky to still have the work.
+        parish_churches_2_5×2, merchant_guilds_3_8×2, town_watch×2, craft_guilds_30_80×2, multiple_garrisons×2, woodcarver×2, merchant_guilds_50_100×2, shepherd_collective, "Stable master", thatcher, "Courthouse", free_company_hall, mercenary_quarter, professional_city_watch, mages_district, "Merchant guilds (3-8)", cobbler_s_guild, brewery, "Barracks", mills_2_5, parish_churches_10_30, merchant_guilds_15_40, great_cathedral
+  27  SAID.inst.any-crisisunmarked.8 | Luck like this doesn't always last.
+        adventurers_charter_hall×3, lord_s_steward×2, parish_church×2, town_granary×2, merchant_guilds_3_8×2, potter, parish_churches_2_5, tailor_s_guild, hireling_hall, "Major hospital", gambling_halls, coaching_inn, international_trade_center, informal_elder_consensus, citizen_militia, bowyer_fletcher, docks_port_facilities, multiple_courthouses, elder_grove_council, "Vintner", mayor_and_council
+  10  SAID.inst.any-crisisunmarked.8 | Lucky, for now.
+        mages_guild×2, massive_prison×2, customs_house×2, town_council, "Mages' guild", professional_city_watch, great_library
+   1  SAID.inst.any-short.1 | Everyone's being patient about the game.
+        wildfowler
+   1  SAID.inst.any-short.1 | Everyone's being patient about the peat.
+        "Peat cutter"
+   1  SAID.inst.any-short.1 | Everyone's being patient about the stone.
+        stone_quarry
+   2  SAID.inst.any-short.1 | Nobody will say where the coal has gone.
+        mine, "Mine"
+   3  SAID.inst.any-short.1 | Nobody will say where the iron ore has gone.
+        mine×3
+   1  SAID.inst.any-short.1 | Nobody will say where the its materials has gone.
+        mine
+   6  SAID.inst.any-short.1 | Nobody will say where the stone has gone.
+        stone_quarry×6
+   1  SAID.inst.any-short.1 | Nobody will say where the timber has gone.
+        charcoal_burner
+   1  SAID.inst.any-short.1 | Still no hides.
+        tanners
+   2  SAID.inst.any-short.1 | Still no iron ore.
+        mine×2
+   1  SAID.inst.any-short.1 | Still no its materials.
+        mine
+   6  SAID.inst.any-short.1 | Still no stone.
+        stone_quarry×4, "Stone quarry"×2
+   1  SAID.inst.any-short.1 | With no coal, there's no work and no pay.
+        mine
+   1  SAID.inst.any-short.1 | With no fish, there's no work and no pay.
+        fish_market
+   1  SAID.inst.any-short.1 | With no hides, there's no work and no pay.
+        tanner_established
+   5  SAID.inst.any-short.1 | With no iron ore, there's no work and no pay.
+        mine×5
+   1  SAID.inst.any-short.1 | With no livestock, there's no work and no pay.
+        "Dairy farmer"
+   9  SAID.inst.any-short.1 | With no stone, there's no work and no pay.
+        stone_quarry×7, "Stone quarry"×2
+   2  SAID.inst.any-short.1 | With no timber, there's no work and no pay.
+        charcoal_burner, "Cooper"
+   1  SAID.inst.any-short.2 | Some say the iron is going elsewhere, for a better price.
+        blacksmith
+   2  SAID.inst.any-short.2 | The others help out where they can, until the hides comes.
+        cobbler_s_guild×2
+   1  SAID.inst.any-short.2 | Waiting on timber.
+        carpenters_5_15
+   1  SAID.inst.any-short.2 | Without clay, the work is worse and takes longer.
+        potter
+   1  SAID.inst.any-short.2 | Without game, the work is worse and takes longer.
+        wildfowler
+   2  SAID.inst.any-short.2 | Without hides, the work is worse and takes longer.
+        cobbler_s_guild×2
+   1  SAID.inst.any-short.2 | Without iron ore, the work is worse and takes longer.
+        mine
+   2  SAID.inst.any-short.2 | Without its materials, the work is worse and takes longer.
+        mine×2
+   4  SAID.inst.any-short.2 | Without stone, the work is worse and takes longer.
+        stone_quarry×4
+   1  SAID.inst.any-short.2 | Without wool, the work is worse and takes longer.
+        "Fuller"
+   4  SAID.inst.any-short.3 | Everything's getting a good clean while there's time.
+        carpenters_5_15, maltster, potter, "Vintner"
+   3  SAID.inst.any-short.3 | Making do.
+        stone_quarry×2, tanner_established
+  10  SAID.inst.any-short.3 | People have started to notice the difference.
+        peat_cutter, "Stone quarry", hunter_s_lodge, "Maltster", woodcutter_s_camp, "Salt works", alchemist_shop, stone_quarry, tanners, tanner_established
+   1  SAID.inst.any-short.3 | Substitutes for iron cost nearly as much and work worse.
+        blacksmith
+   2  SAID.inst.any-short.3 | Substitutes for timber cost nearly as much and work worse.
+        carpenters_5_15, woodcarver
+   3  SAID.inst.any-short.4 | Every empty trip still has to be paid for.
+        blacksmith, brickmaker, fuller
+   9  SAID.inst.any-short.4 | Nothing to work with.
+        stone_quarry×3, peat_cutter×2, mine×2, tanner_established, "Stone quarry"
+   7  SAID.inst.any-short.4 | The carters still stop by to say sorry, with nothing to bring.
+        weavers_textile_workers×2, charcoal_burner, brickmaker, glassmakers, cobbler_s_guild, fuller
+   1  SAID.inst.any-short.4 | The last load of hides was smaller than promised.
+        cobbler_s_guild
+   1  SAID.inst.any-short.5 | Out of coal again.
+        mine
+   6  SAID.inst.any-short.5 | Out of iron ore again.
+        mine×6
+   3  SAID.inst.any-short.5 | Out of stone again.
+        stone_quarry×3
+   1  SAID.inst.any-short.5 | There's clay put away nearby, but it isn't being sold.
+        "Potter"
+   1  SAID.inst.any-short.5 | There's hides put away nearby, but it isn't being sold.
+        cobbler_s_guild
+   3  SAID.inst.any-short.5 | There's iron ore put away nearby, but it isn't being sold.
+        mine×3
+   6  SAID.inst.any-short.5 | There's stone put away nearby, but it isn't being sold.
+        stone_quarry×6
+   1  SAID.inst.any-short.5 | There's timber put away nearby, but it isn't being sold.
+        woodcutter_s_camp
+   1  SAID.inst.any-short.5 | What coal there is goes to whoever pays the most.
+        mine
+   4  SAID.inst.any-short.5 | What iron ore there is goes to whoever pays the most.
+        mine×4
+   6  SAID.inst.any-short.5 | What stone there is goes to whoever pays the most.
+        stone_quarry×5, "Stone quarry"
+   3  SAID.inst.any-short.5 | What timber there is goes to whoever pays the most.
+        "Charcoal burner", woodcutter_s_camp, carpenters_5_15
+   2  SAID.inst.any-short.5 | What wool there is goes to whoever pays the most.
+        fuller, weavers_textile_workers
+   1  SAID.inst.any-short.5 | Whoever still has some clay shares it with the rest.
+        potter
+   8  SAID.inst.any-short.5 | Whoever still has some game shares it with the rest.
+        hunter_s_lodge×8
+   1  SAID.inst.any-short.5 | Whoever still has some hides shares it with the rest.
+        cobbler_s_guild
+   1  SAID.inst.any-short.5 | Whoever still has some peat shares it with the rest.
+        peat_cutter
+   1  SAID.inst.any-short.5 | Whoever still has some stone shares it with the rest.
+        stone_quarry
+   1  SAID.inst.any-short.5 | Whoever still has some timber shares it with the rest.
+        charcoal_burner
+   3  SAID.inst.any-short.5 | Whoever still has some wool shares it with the rest.
+        weavers_textile_workers×2, fuller
+  16  SAID.inst.any-short.6 | Hands with nothing to do still have to be paid each week.
+        stone_quarry×10, mine_open_cast×2, sawmill, cooper, potter, mine
+   1  SAID.inst.any-short.6 | If the fish doesn't come soon, people will be let go.
+        fish_market
+   1  SAID.inst.any-short.6 | If the game doesn't come soon, people will be let go.
+        hunter_s_lodge
+   2  SAID.inst.any-short.6 | If the iron ore doesn't come soon, people will be let go.
+        mine×2
+   1  SAID.inst.any-short.6 | If the its materials doesn't come soon, people will be let go.
+        mine
+   7  SAID.inst.any-short.6 | If the stone doesn't come soon, people will be let go.
+        stone_quarry×6, "Stone quarry"
+   2  SAID.inst.any-short.6 | If the wool doesn't come soon, people will be let go.
+        weavers_textile_workers×2
+  16  SAID.inst.any-short.6 | Sent home early.
+        mine×8, stone_quarry×5, mine_open_cast×2, cooper
+   7  SAID.inst.any-short.6 | The hands are kept on, even with nothing for them to do.
+        hunter_s_lodge×2, peat_cutter, charcoal_burner, cooper, glassmakers, potter
+   6  SAID.inst.any-short.7 | Behind on everything.
+        mine_open_cast×2, peat_cutter, "Shepherd", "Stone quarry", brickmaker
+  14  SAID.inst.any-short.7 | Half-finished work is piling up in the back.
+        stone_quarry×6, mine×6, peat_cutter, "Stone quarry"
+   6  SAID.inst.any-short.7 | People have been kind about the work running late.
+        hunter_s_lodge×2, peat_cutter, blacksmith, "Wildfowler", fuller
+   1  SAID.inst.any-short.7 | Some of the work can't be done for want of coal.
+        mine
+   2  SAID.inst.any-short.7 | Some of the work can't be done for want of game.
+        hunter_s_lodge×2
+   1  SAID.inst.any-short.7 | Some of the work can't be done for want of its materials.
+        mine
+   7  SAID.inst.any-short.7 | Some of the work can't be done for want of stone.
+        stone_quarry×7
+   1  SAID.inst.any-short.7 | Some of the work can't be done for want of timber.
+        woodcarver
+  10  SAID.inst.any-short.8 | Hardly any, and costly.
+        mine×5, stone_quarry×4, "Smelter"
+   2  SAID.inst.any-short.8 | The hides that does come in isn't the best.
+        cobbler_s_guild×2
+   1  SAID.inst.any-short.8 | The price of fish goes up every time there's any to buy.
+        fishmonger
+   2  SAID.inst.any-short.8 | The price of hides goes up every time there's any to buy.
+        tanner_established, tanners
+   2  SAID.inst.care-ordinary.1 | Medicines cost more every season, and people pay late.
+        apothecary_established, midwife
+   2  SAID.inst.care-ordinary.1 | Nobody rests.
+        alchemist_quarter×2
+   5  SAID.inst.care-ordinary.1 | Rest does more good than most medicine.
+        apothecary_district×4, major_hospital
+   3  SAID.inst.care-ordinary.1 | Rest usually works, if people stay in bed long enough.
+        apothecary, almshouse, "Almshouse"
+   6  SAID.inst.care-ordinary.2 | Coming late makes everything harder and costs more.
+        midwife×3, apothecary_district×2, "Almshouse"
+   4  SAID.inst.care-ordinary.2 | Neighbours often bring the sick ones in themselves.
+        small_hospital×2, apothecary_district×2
+   8  SAID.inst.care-ordinary.2 | The worst cases often come too late.
+        alchemist_quarter×3, hospital_network×2, apothecary_district, apothecary, midwife
+   5  SAID.inst.care-ordinary.3 | Nobody is turned away here.
+        healer_divine_1st_level, small_hospital, hospital_network, midwife, apothecary_district
+   1  SAID.inst.care-ordinary.3 | Some days there isn't room for everyone.
+        "Foundling home"
+   8  SAID.inst.care-ordinary.3 | Those who can pay help cover those who can't.
+        major_hospital×3, "Midwife"×2, apothecary, apothecary_established, hospital_network
+   6  SAID.inst.care-ordinary.4 | Clean cloths and herbs cost more every season.
+        apothecary_established×2, apothecary_district×2, midwife, hospital_network
+   6  SAID.inst.care-ordinary.4 | It's hard to say which medicines really help.
+        apothecary×3, hospital_network×2, apothecary_district
+   3  SAID.inst.care-ordinary.4 | There's always someone here to sit with the sick.
+        apothecary_district×2, apothecary
+   1  SAID.inst.care-ordinary.4 | Too many to look after.
+        alchemist_quarter
+   3  SAID.inst.care-ordinary.5 | Gifts of food don't pay for medicine.
+        apothecary_established×3
+   1  SAID.inst.care-ordinary.5 | No thanks, mostly.
+        alchemist_quarter
+   6  SAID.inst.care-ordinary.5 | People bring eggs or bread to say thanks.
+        apothecary_district×2, small_hospital, apothecary_established, alchemist_shop, almshouse
+   2  SAID.inst.care-ordinary.5 | Who knows how many get better at home.
+        midwife, "Foundling home"
+   8  SAID.inst.field-ordinary.1 | A wet spell can ruin a whole year's work.
+        "Dairy farmer"×2, hunter_s_lodge×2, dairy_farmer×2, shepherd, beast_trainers
+   4  SAID.inst.field-ordinary.1 | Everyone keeps one eye on the sky, just in case.
+        shepherd_collective×2, shepherd, dairy_farmer
+   1  SAID.inst.field-ordinary.1 | Mud. Always mud.
+        shepherd_collective
+   7  SAID.inst.field-ordinary.1 | Neighbours always pitch in when the weather turns.
+        furrier_s_district×2, dairy_farmer, "Dairy farmer", beast_trainers, beekeeper, "Furrier's district"
+   4  SAID.inst.field-ordinary.2 | Going far costs days of work nobody can spare.
+        hunter_s_lodge, furrier_s_district, dairy_farmer, "Furrier's district"
+   2  SAID.inst.field-ordinary.2 | Nobody goes far.
+        shepherd_collective×2
+  10  SAID.inst.field-ordinary.2 | Strangers on the paths get noticed quickly.
+        "Dairy farmer"×3, beast_trainers×2, shepherd_collective, dairy_farmer, "Shepherd", hunter_s_lodge, "Furrier's district"
+  11  SAID.inst.field-ordinary.2 | The children know every path by heart.
+        shepherd_collective×5, dairy_farmer×2, "Shepherd"×2, shepherd, beekeeper
+  10  SAID.inst.field-ordinary.3 | Even the best guesses about the weather go wrong.
+        dairy_farmer×3, "Shepherd"×2, "Beast trainers"×2, furrier_s_district, shepherd, "Dairy farmer"
+   9  SAID.inst.field-ordinary.3 | Reading the sky wrong can cost a whole season.
+        shepherd_collective×2, dairy_farmer×2, wildfowler×2, "Dairy farmer"×2, hunter_s_lodge
+  12  SAID.inst.field-ordinary.3 | The old hands teach the young ones to read the sky.
+        shepherd_collective×5, "Shepherd"×2, "Dairy farmer"×2, dairy_farmer, shepherd, "Wildfowler"
+   1  SAID.inst.field-ordinary.3 | The rain never stops when it should.
+        shepherd_collective
+   2  SAID.inst.field-ordinary.4 | Every broken fence costs a day of work.
+        shepherd_collective, dairy_farmer
+   6  SAID.inst.field-ordinary.4 | Neighbours mend each other's fences without being asked.
+        shepherd_collective×3, dairy_farmer×3
+   3  SAID.inst.field-ordinary.4 | These fences won't last another wet winter.
+        dairy_farmer×3
+   8  SAID.inst.field-ordinary.5 | A good season can turn bad very quickly.
+        shepherd_collective×4, dairy_farmer, shepherd, beast_trainers, furrier_s_district
+   8  SAID.inst.field-ordinary.5 | At the busy time of year, even the children help.
+        dairy_farmer×4, shepherd_collective×2, "Shepherd"×2
+   5  SAID.inst.field-ordinary.5 | In the busy season, nothing else gets mended.
+        dairy_farmer×4, hunter_s_lodge
+   4  SAID.inst.field-ordinary.5 | Too much work, not enough hands.
+        shepherd_collective×4
+   8  SAID.inst.grain-ordinary.1 | Damp and rats cost more grain than anyone admits.
+        mill×3, town_granary×2, mills_2_5×2, "Maltster"
+   9  SAID.inst.grain-ordinary.1 | People watch the scales very closely here.
+        town_granary×3, bakers_5_15×2, mills_2_5×2, "Bakers (5-15)", mill
+  13  SAID.inst.grain-ordinary.1 | The poorer families get a little extra flour, quietly.
+        mills_2_5×8, mill×4, bakers_5_15
+   9  SAID.inst.grain-ordinary.3 | A spoiled sack is a week's profit gone.
+        mills_2_5×4, mill×3, bakers_5_15×2
+  11  SAID.inst.grain-ordinary.3 | Mould is hard to spot until it's too late.
+        mill×5, mills_2_5×3, bakers_5_15×2, town_granary
+  15  SAID.inst.grain-ordinary.3 | The cats here earn their keep.
+        mill×9, town_granary×2, mills_2_5×2, "Bakers (5-15)"×2
+  11  SAID.inst.grain-ordinary.4 | Next year's harvest may not be as good.
+        mill×9, mills_2_5×2
+   2  SAID.inst.grain-ordinary.4 | Up before dawn, again.
+        city_granaries×2
+  20  SAID.inst.grain-ordinary.4 | Work starts before dawn, and the pay doesn't change.
+        mill×6, town_granary×4, bakers_5_15×4, maltster×2, mills_2_5×2, "Bakers (5-15)"×2
+  13  SAID.inst.grain-ordinary.5 | Every handful given away comes out of the profit.
+        mill×4, mills_2_5×4, town_granary×4, city_granaries
+  21  SAID.inst.grain-ordinary.5 | It's hard to know who really needs help.
+        mills_2_5×5, town_granary×5, mill×3, bakers_5_15×3, "Bakers (5-15)"×2, state_granary_complex×2, maltster
+   5  SAID.inst.grain-ordinary.5 | More asking than buying.
+        city_granaries×5
+  12  SAID.inst.grain-ordinary.5 | The sweepings go to whoever needs them.
+        mill×6, mills_2_5×3, bakers_5_15, "Maltster", "Bakers (5-15)"
+  21  SAID.inst.hall-ordinary.1 | An answer can take weeks, and nobody can say how many.
+        multiple_courthouses×4, noble_governor×4, informal_elder_consensus×3, town_hall×3, town_crier×2, "Courthouse"×2, household_elder, village_reeve, lord_s_appointee
+   2  SAID.inst.hall-ordinary.1 | Another pile of complaints.
+        town_hall, mayor_and_council
+   2  SAID.inst.hall-ordinary.1 | Every complaint gets read, however small.
+        multiple_court_buildings×2
+  11  SAID.inst.hall-ordinary.1 | Most complaints come down to money.
+        multiple_court_buildings×3, multiple_courthouses×2, informal_elder_consensus, mayor_and_council, royal_seat, workhouse, town_council, large_prison
+   2  SAID.inst.hall-ordinary.2 | Every paper needs a fee, and the fees keep rising.
+        noble_governor, multiple_courthouses
+  12  SAID.inst.hall-ordinary.2 | Petitioners learn not to complain where they can be overheard.
+        informal_elder_consensus×2, mayor_and_council×2, multiple_courthouses×2, lord_s_steward, guild_governance, village_headman, town_hall, workhouse, massive_prison
+  15  SAID.inst.hall-ordinary.2 | There's a bench for anyone who has to wait.
+        massive_prison×3, household_elder×2, village_headman×2, multiple_court_buildings×2, mayor_and_council×2, "Courthouse", multiple_courthouses, town_hall, democratic_assembly
+   5  SAID.inst.hall-ordinary.2 | Waiting, all day.
+        massive_prison×2, informal_elder_consensus, lord_s_steward, head_of_household_consensus
+  19  SAID.inst.hall-ordinary.3 | Every new rule posted means another fee for someone.
+        lord_s_appointee×5, town_crier×4, village_headman×3, multiple_courthouses×3, noble_governor×2, mayor_and_council, town_hall
+   3  SAID.inst.hall-ordinary.3 | Notices, notices.
+        informal_elder_consensus×2, village_headman
+   9  SAID.inst.hall-ordinary.3 | People gather to hear the news read out, and talk about it after.
+        multiple_court_buildings×4, lord_s_appointee, town_hall, noble_governor, household_elder, city_administration
+  10  SAID.inst.hall-ordinary.3 | The new rules may not last the year.
+        lord_s_reeve×3, "Courthouse", royal_seat, head_of_household_consensus, town_hall, courthouse, multiple_court_buildings, noble_governor
+  11  SAID.inst.hall-ordinary.4 | Fines here fall hardest on those with least.
+        multiple_court_buildings×3, massive_prison×2, village_headman, lord_s_steward, village_reeve, lord_s_appointee, informal_elder_consensus, noble_governor
+  12  SAID.inst.hall-ordinary.4 | Judgments here depend on who's asking, some say.
+        informal_elder_consensus×3, noble_governor×2, multiple_court_buildings×2, town_council, town_crier, workhouse, mayor_and_council, royal_seat
+   3  SAID.inst.hall-ordinary.4 | More fines.
+        lord_s_steward, lord_s_reeve, household_elder
+  14  SAID.inst.hall-ordinary.4 | Most quarrels brought here end with a handshake.
+        head_of_household_consensus×2, multiple_courthouses×2, town_crier×2, multiple_court_buildings×2, village_headman, informal_elder_consensus, village_elder, royal_seat, "Courthouse", town_council
+   4  SAID.inst.hall-ordinary.5 | Old records here have a way of going missing.
+        noble_governor×2, courthouse, town_hall
+   3  SAID.inst.hall-ordinary.5 | The clerks work late to get everyone seen.
+        multiple_court_buildings×3
+   4  SAID.inst.hall-ordinary.5 | The lights burn here long after dark, and someone pays for them.
+        noble_governor×2, courthouse, town_hall
+   1  SAID.inst.hall-ordinary.5 | The papers never stop coming.
+        merchant_oligarchy
+   4  SAID.inst.hall-ordinary.6 | Having a letter written here costs a day's wages.
+        multiple_court_buildings×2, lord_s_steward, mayor_and_council
+   2  SAID.inst.hall-ordinary.6 | Not everyone who signs here knows what they've signed.
+        royal_seat, noble_governor
+   1  SAID.inst.hall-ordinary.6 | Sign here. Wait there.
+        town_hall
+   5  SAID.inst.hall-ordinary.6 | Someone always reads the papers aloud for those who can't.
+        noble_governor×2, town_hall, multiple_courthouses, city_administration
+   4  SAID.inst.hall-ordinary.7 | In bad weather people may wait inside instead of out.
+        village_headman×2, noble_governor×2
+   5  SAID.inst.hall-ordinary.7 | The beams are rotten in places, and everyone knows it.
+        village_headman, "Courthouse", household_elder, large_prison, royal_seat
+   2  SAID.inst.hall-ordinary.7 | The roof needs mending, and nobody wants to pay for it.
+        multiple_court_buildings×2
+   3  SAID.inst.hall-ordinary.8 | A small gift at the door moves a name up the list.
+        lord_s_steward, royal_seat, town_hall
+   3  SAID.inst.hall-ordinary.8 | Long line. Short answers.
+        workhouse×2, village_reeve
+   6  SAID.inst.hall-ordinary.8 | Old people waiting get seen first, by custom.
+        household_elder, city_administration, informal_elder_consensus, head_of_household_consensus, town_hall, "Courthouse"
+   7  SAID.inst.hall-ordinary.8 | Some names on the list never seem to get called.
+        multiple_court_buildings×3, multiple_courthouses×2, lord_s_steward, mayor_and_council
+   2  SAID.inst.inn-ordinary.1 | Nobody arriving late is ever turned away.
+        waystation, wayside_inn
+   3  SAID.inst.inn-ordinary.1 | Plenty gets said here that shouldn't be repeated.
+        wayside_inn, waystation, public_bathhouse
+   5  SAID.inst.inn-ordinary.1 | The talk is free. Everything else goes on the bill.
+        wayside_inn×2, inns_and_taverns_district×2, ale_house
+  13  SAID.inst.inn-ordinary.2 | Keeping the lamps lit late costs a fair bit.
+        alehouse×3, "Pack animal trader"×2, stable_master×2, coaching_inn×2, pack_animal_trader, stable_yard, waystation, inns_and_taverns_district
+   3  SAID.inst.inn-ordinary.2 | New faces get watched until someone knows their business.
+        alehouse×2, inn_multiple
+   5  SAID.inst.inn-ordinary.2 | The regulars always make room for a new face.
+        alehouse×2, taverns_5_20×2, public_bathhouse
+  10  SAID.inst.inn-ordinary.3 | Most of the news that comes in turns out wrong.
+        stable_master×2, inn_multiple×2, coaching_inn×2, pack_animal_trader, travelers_inn, toll_bridge, waystation
+   5  SAID.inst.inn-ordinary.3 | News costs nothing here. Feeding the people who bring it does.
+        alehouse×2, ale_house, inn_multiple, coaching_inn
+   1  SAID.inst.inn-ordinary.3 | Travellers always bring a story, and someone's always glad to hear it.
+        inn_multiple
+   1  SAID.inst.inn-ordinary.4 | Some travellers leave before dawn, without a word.
+        coaching_inn
+   1  SAID.inst.inn-ordinary.4 | Wet travellers get a warm spot first.
+        wayside_inn
+   7  SAID.inst.inn-ordinary.5 | Hard to say who will ever pay what they owe.
+        inn_multiple×2, stable_yard, stable_master, taverns_5_20, wayside_inn, caravanserai
+   4  SAID.inst.inn-ordinary.5 | The regulars settle up when they can, and that's fine.
+        wayside_inn×2, travelers_inn×2
+  15  SAID.inst.inn-ordinary.5 | Unpaid bills grow longer every week.
+        stable_yard×2, alehouse×2, stable_master×2, coaching_inn×2, "Caravaneer's post"×2, carriers_hiring_hall, public_bathhouse, "Stable master", travelers_inn, "Toll bridge"
+   8  SAID.inst.inn-ordinary.6 | Every broken bench is paid for by the house, never the brawler.
+        ale_house×3, alehouse×2, travelers_inn×2, inn_multiple
+   7  SAID.inst.inn-ordinary.6 | Most quarrels here end with both sides sharing a drink.
+        inn_multiple×4, inns_and_taverns_district×2, ale_house
+   2  SAID.inst.inn-ordinary.6 | Some arguments started here get finished outside, later.
+        inns_and_taverns_district×2
+   3  SAID.inst.inn-ordinary.7 | A few bags left here were never claimed, and nobody looks inside.
+        coaching_inn, inn_multiple, inns_and_taverns_district
+  10  SAID.inst.inn-ordinary.7 | Some leave a coat instead of paying, and the coats pile up.
+        inn_multiple×5, taverns_5_20×2, public_bathhouse, alehouse, waystation
+   4  SAID.inst.inn-ordinary.7 | Things left behind get kept on a shelf until someone comes back.
+        inn_multiple×2, travelers_inn, inns_and_taverns_district
+   7  SAID.inst.inn-ordinary.8 | Clean bedding for every guest means washing every single day.
+        coaching_inn×4, travelers_inn×2, inn_multiple
+   2  SAID.inst.inn-ordinary.8 | The doors here don't lock properly, and everyone knows it.
+        travelers_inn, inns_and_taverns_district
+   2  SAID.inst.inn-ordinary.8 | The family give up their own beds when the place is full.
+        wayside_inn, inns_and_taverns_district
+  23  SAID.inst.inn-ordinary.9 | Folk who only pass through rarely spend much.
+        public_bathhouse×4, stable_yard×2, pack_animal_trader×2, taverns_5_20×2, stable_district×2, toll_bridge×2, "Stable yard", stable_master, ale_house, "Toll bridge", "Stable master", "Coaching inn", "Stable district", "Public bathhouse", coaching_inn
+  10  SAID.inst.inn-ordinary.9 | Not everyone passing through gives their real name.
+        toll_bridge×2, taverns_5_20×2, alehouse, carriers_hiring_hall, "Caravaneer's post", "Pack animal trader", inn_multiple, stable_district
+  33  SAID.inst.inn-ordinary.9 | Strangers get the same welcome as anyone else here.
+        "Stable master"×5, stable_master×4, inns_and_taverns_district×4, "Pack animal trader"×3, stable_yard×3, ale_house×2, carriers_guild×2, "Public bathhouse"×2, caravaneer_s_post×2, toll_bridge, carriers_hiring_hall, taverns_5_20, "Post relay station", coaching_inn, stable_district
+   9  SAID.inst.learning-ordinary.1 | Not everyone wants it known that they came here for help.
+        mages_district×3, enchanter_s_shop×2, "Mages' guild", great_library, mages_guild, teleportation_circle
+   6  SAID.inst.learning-ordinary.1 | People call it idle work.
+        mages_guild×3, mages_district×3
+  12  SAID.inst.learning-ordinary.1 | People who come with questions usually leave happier.
+        mages_district×3, mages_guild×2, great_library×2, village_scribe, cartographer_s_workshop, wizard_s_tower, "Mages' district", chroniclers_exchange
+   6  SAID.inst.learning-ordinary.1 | The materials for this work cost more than people think.
+        cartographer_s_guild×2, scroll_scribe×2, enchanter_s_shop, mages_district
+   9  SAID.inst.learning-ordinary.2 | Children who ask questions here always get an answer.
+        cartographer_s_guild×2, "Mages' guild"×2, hedge_wizard, cartographer_s_workshop, wizard_s_tower, mages_district, mages_guild
+   3  SAID.inst.learning-ordinary.2 | Most questions brought here could be answered for nothing, with patience.
+        sage_s_quarter×2, teleportation_circle
+  15  SAID.inst.learning-ordinary.2 | Not every question has an answer, however long it's studied.
+        mages_district×7, "Mages' guild"×2, academy_of_magic×2, village_scribe, cartographer_s_workshop, mages_guild, sage_s_quarter
+  14  SAID.inst.learning-ordinary.2 | Same questions, every week.
+        mages_district×7, mages_guild×4, "Mages' guild"×2, great_library
+   9  SAID.inst.learning-ordinary.3 | Odd stories get told about what goes on here.
+        mages_district×4, mages_guild×3, "Sage's quarter", sage_s_quarter
+  11  SAID.inst.learning-ordinary.3 | Once people see the work, they're usually less afraid of it.
+        mages_guild×7, village_scribe, mages_district, printing_house, great_library
+   4  SAID.inst.learning-ordinary.3 | People fear this work and still haggle over the price.
+        academy_of_magic×3, cartographer_s_workshop
+   1  SAID.inst.learning-ordinary.3 | People gossip.
+        teleportation_circle
+   3  SAID.inst.learning-ordinary.4 | A mistake can waste weeks of work and expensive materials.
+        sage_s_quarter, scroll_scribe, "Wizard's tower"
+   4  SAID.inst.learning-ordinary.4 | Beginners' mistakes are kept, for luck.
+        cartographer_s_workshop×2, mages_guild×2
+  10  SAID.inst.learning-ordinary.4 | Not every mistake here gets owned up to.
+        mages_district×7, "Mages' district"×2, scroll_scribe
+   7  SAID.inst.learning-ordinary.4 | That's a week's work gone.
+        mages_district×2, mages_guild, "Mages' district", "Teleportation circle", "Mages' guild", great_library
+  10  SAID.inst.learning-ordinary.5 | Lights burn here very late, and people wonder why.
+        mages_guild×2, "Mages' district"×2, "Printing house", "Wizard's tower", cartographer_s_guild, cartographer_s_workshop, planar_embassy, mages_district
+   7  SAID.inst.learning-ordinary.5 | Someone always brings food up for those working late.
+        mages_district×5, "Enchanter's shop", "Mages' district"
+  11  SAID.inst.learning-ordinary.5 | Tired eyes, every night.
+        mages_district×8, "Mages' guild"×2, mages_guild
+   5  SAID.inst.market-ordinary.1 | Everything costs a little more than it did last season.
+        merchant_guilds_50_100×2, pawnbroker, international_trade_center, warehouse_district
+  10  SAID.inst.market-ordinary.1 | People always count their change here, carefully.
+        merchant_guilds_3_8×4, merchant_guilds_15_40×4, assay_office, international_trade_center
+  18  SAID.inst.market-ordinary.1 | Regulars get the best of the stock put aside for them.
+        merchant_guilds_15_40×4, international_trade_center×4, merchant_guilds_50_100×4, merchant_guilds_3_8×3, "Merchant guilds (3-8)"×3
+   2  SAID.inst.market-ordinary.1 | Too noisy. Too crowded.
+        mint_official×2
+   6  SAID.inst.market-ordinary.2 | Cheap goods from elsewhere undercut honest stock.
+        merchant_guilds_15_40×3, merchant_warehouses×2, banking_district
+   7  SAID.inst.market-ordinary.2 | Fixed prices. No haggling.
+        mint_official×3, merchant_warehouses×2, customs_house, warehouse_district
+  26  SAID.inst.market-ordinary.2 | Good customers get a little extra, now and then.
+        merchant_guilds_15_40×9, international_trade_center×5, merchant_guilds_50_100×5, merchant_guilds_3_8×2, banking_houses×2, banking_district, caravan_masters_exchange, "Merchant guilds (50-100+)"
+  18  SAID.inst.market-ordinary.2 | Not everyone selling here is so particular about their stock.
+        merchant_guilds_15_40×6, merchant_guilds_50_100×5, merchant_guilds_3_8×4, mint, international_trade_center, dungeon_delving_supply_district
+   2  SAID.inst.market-ordinary.3 | Everyone owes someone.
+        pawnbroker×2
+  12  SAID.inst.market-ordinary.3 | Money lent out is money not earning.
+        international_trade_center×4, merchant_guilds_50_100×4, merchant_warehouses, merchant_guilds_15_40, merchant_guilds_3_8, "Merchant guilds (50-100+)"
+  15  SAID.inst.market-ordinary.3 | Not every debt will be paid, probably.
+        merchant_guilds_15_40×6, merchant_guilds_3_8×3, merchant_guilds_50_100×2, warehouse_district×2, international_trade_center, pawnbroker
+  30  SAID.inst.market-ordinary.3 | Plenty of people buy on trust here, and most pay it back.
+        merchant_guilds_15_40×12, merchant_guilds_50_100×5, international_trade_center×4, "Merchant guilds (3-8)"×3, merchant_guilds_3_8×2, dungeon_delving_supply_district×2, "Merchant guilds (15-40)", "Merchant guilds (50-100+)"
+  15  SAID.inst.market-ordinary.4 | A bad coin can cost a whole day's profit.
+        merchant_guilds_50_100×7, merchant_guilds_15_40×3, banking_houses×2, merchant_warehouses, merchant_guilds_3_8, mint_official
+   7  SAID.inst.market-ordinary.4 | Arguments over change, all day.
+        merchant_warehouses×3, pawnbroker×2, warehouse_district×2
+  14  SAID.inst.market-ordinary.4 | Honest weights are a matter of pride here.
+        merchant_guilds_15_40×6, merchant_guilds_3_8×2, banking_houses×2, international_trade_center×2, merchant_guilds_50_100×2
+   5  SAID.inst.market-ordinary.4 | Some coins get bitten before they're taken.
+        merchant_guilds_3_8×2, merchant_guilds_50_100×2, merchant_warehouses
+  16  SAID.inst.market-ordinary.5 | Every price here is argued down to the last coin.
+        merchant_guilds_15_40×6, banking_houses×2, merchant_warehouses, merchant_guilds_50_100, warehouse_district, international_trade_center, banking_district, "Merchant guilds (3-8)", merchant_guilds_3_8, customs_house
+   5  SAID.inst.market-ordinary.5 | Haggling, all day long.
+        customs_house×2, assay_office×2, mint_official
+  13  SAID.inst.market-ordinary.5 | People with money to spend don't always say where it came from.
+        merchant_guilds_50_100×4, merchant_guilds_3_8×3, merchant_warehouses×2, merchant_guilds_15_40×2, dungeon_delving_supply_district, international_trade_center
+  21  SAID.inst.market-ordinary.5 | Regulars are always greeted by name here.
+        merchant_guilds_3_8×8, merchant_guilds_15_40×6, banking_houses×2, banking_district×2, merchant_guilds_50_100×2, international_trade_center
+  10  SAID.inst.market-ordinary.6 | A wet day empties the place, and the rent stays the same.
+        merchant_guilds_50_100×4, merchant_guilds_15_40×3, merchant_guilds_3_8, warehouse_district, international_trade_center
+   1  SAID.inst.market-ordinary.6 | Early start. Every day.
+        pawnbroker
+  12  SAID.inst.market-ordinary.6 | Whatever's left out overnight isn't always there by morning.
+        merchant_guilds_15_40×3, caravan_masters_exchange×2, merchant_guilds_50_100×2, international_trade_center×2, pawnbroker, merchant_warehouses, "Merchant guilds (15-40)"
+  12  SAID.inst.market-ordinary.6 | Whoever opens first sweeps in front of the other doors too.
+        international_trade_center×4, merchant_guilds_3_8×2, merchant_guilds_50_100×2, merchant_guilds_15_40×2, banking_houses, banking_district
+   6  SAID.inst.market-ordinary.7 | Children underfoot all day.
+        pawnbroker×3, "Customs house"×2, mint_official
+   9  SAID.inst.market-ordinary.7 | Every extra hand behind the counter is another mouth to feed.
+        merchant_guilds_15_40×4, auction_house×2, merchant_guilds_50_100×2, international_trade_center
+  15  SAID.inst.market-ordinary.7 | Some sellers send their children round to learn the others' prices.
+        merchant_guilds_50_100×6, merchant_guilds_15_40×4, merchant_guilds_3_8×2, merchant_warehouses, "Merchant guilds (3-8)", international_trade_center
+  24  SAID.inst.market-ordinary.7 | The children learn their numbers counting coins here.
+        merchant_guilds_50_100×7, merchant_guilds_3_8×6, merchant_guilds_15_40×4, international_trade_center×3, dungeon_delving_supply_district×2, "Merchant guilds (3-8)", auction_house
+  11  SAID.inst.market-ordinary.8 | A few sellers always seem to know a price before it changes.
+        merchant_guilds_3_8×4, merchant_guilds_15_40×3, merchant_guilds_50_100×2, "Merchant guilds (3-8)", dungeon_delving_supply_district
+   6  SAID.inst.market-ordinary.8 | Nobody's buying today.
+        pawnbroker×2, mint_official×2, "Customs house", customs_house
+  27  SAID.inst.market-ordinary.8 | What doesn't sell by evening goes to whoever's short.
+        merchant_guilds_15_40×8, international_trade_center×7, merchant_guilds_50_100×6, merchant_guilds_3_8×3, "Merchant guilds (3-8)"×2, money_changers
+  16  SAID.inst.market-ordinary.8 | Whatever doesn't sell this week is worth less next week.
+        merchant_guilds_3_8×4, "Merchant guilds (3-8)"×3, auction_house×2, international_trade_center×2, merchant_warehouses, caravan_masters_exchange, "Merchant guilds (15-40)", warehouse_district, merchant_guilds_50_100
+  13  SAID.inst.pit-ordinary.1 | Nobody talks much about the accidents.
+        mine×4, salt_works×3, charcoal_burner×2, smelter×2, sawmill, stone_quarry
+   8  SAID.inst.pit-ordinary.1 | The dust never washes out.
+        salt_works×2, mine_open_cast×2, smelter×2, sawmill, mine
+   2  SAID.inst.pit-ordinary.1 | The old hands always check on the youngest.
+        charcoal_burner, sawmill
+  11  SAID.inst.pit-ordinary.1 | The pay's better than most, but backs wear out early.
+        mine×6, woodcutter_s_camp×3, mine_open_cast, sawmill_commercial
+   3  SAID.inst.pit-ordinary.2 | A good day's haul gets a cheer from the whole crew.
+        sawmill×2, charcoal_burner
+  11  SAID.inst.pit-ordinary.2 | Every year the work goes further for less.
+        charcoal_burner×2, mine_open_cast×2, smelter×2, mine, sawmill_commercial, stone_quarry, sawmill, salt_works
+   7  SAID.inst.pit-ordinary.2 | Less every year.
+        mine×3, mine_open_cast×2, stone_quarry, sawmill_commercial
+  11  SAID.inst.pit-ordinary.2 | Nobody likes to guess how long it'll last.
+        stone_quarry×2, smelter×2, "Stone quarry"×2, mine×2, peat_cutter, charcoal_burner, woodcutter_s_camp
+  16  SAID.inst.pit-ordinary.3 | Everyone wants what's made here, but nobody wants the dust and noise.
+        mine×5, stone_quarry×4, sawmill×2, salt_works, sawmill_commercial, smelter, woodcutter_s_camp, charcoal_burner
+   5  SAID.inst.pit-ordinary.3 | Families nearby are used to the noise by now.
+        "Sawmill"×2, woodcutter_s_camp×2, charcoal_burner
+  11  SAID.inst.pit-ordinary.3 | Noise all day.
+        mine×3, sawmill×2, smelter×2, peat_cutter, stone_quarry, "Sawmill", salt_works
+   3  SAID.inst.pit-ordinary.3 | The neighbours have started to complain about the dust.
+        salt_works, peat_cutter, stone_quarry
+   4  SAID.inst.pit-ordinary.4 | An injury means no pay until it heals.
+        charcoal_burner×2, "Mine (open cast)", smelter
+  11  SAID.inst.pit-ordinary.4 | Another bad hand.
+        sawmill_commercial×3, mine×3, mine_open_cast, "Mine", stone_quarry, salt_works, smelter
+  12  SAID.inst.pit-ordinary.4 | Everyone worries about the next accident.
+        charcoal_burner×3, mine×3, peat_cutter, stone_quarry, "Charcoal burner", woodcutter_s_camp, mine_open_cast, salt_works
+   4  SAID.inst.pit-ordinary.4 | When someone's hurt, everyone chips in to help the family.
+        charcoal_burner×3, peat_cutter
+  12  SAID.inst.pit-ordinary.5 | Another long shift.
+        mine×4, mine_open_cast×2, sawmill_commercial×2, smelter×2, stone_quarry, peat_cutter
+  16  SAID.inst.pit-ordinary.5 | Broken tools come out of the workers' own pay.
+        mine×9, mine_open_cast×3, salt_works, sawmill, sawmill_commercial, smelter
+   6  SAID.inst.pit-ordinary.5 | The old hands show the young ones how to work safely.
+        charcoal_burner×3, salt_works, "Charcoal burner", woodcutter_s_camp
+   3  SAID.inst.pit-ordinary.5 | The weather decides whether there's work tomorrow.
+        stone_quarry, mine_open_cast, smelter
+   3  SAID.inst.show-ordinary.1 | People come here to forget their troubles for an evening.
+        traveling_performers, brothel, brothel_red_light_district
+   7  SAID.inst.show-ordinary.1 | People spend money here they should keep for food.
+        red_light_district×3, charlatan_fortune_tellers×2, theaters, village_musician
+  10  SAID.inst.show-ordinary.1 | Some who come here would rather not be recognised.
+        traveling_performers×2, theaters×2, gambling_district×2, bardic_college, gladiatorial_school, opera_house, colosseum_arena
+   7  SAID.inst.show-ordinary.2 | Everyone's welcome here, even those who complain about it by day.
+        gladiatorial_school×2, charlatan_fortune_tellers×2, bardic_college, red_light_district, gambling_halls
+   6  SAID.inst.show-ordinary.2 | It's never certain how many will come tonight.
+        brothel×2, bardic_college×2, gladiatorial_school×2
+   2  SAID.inst.show-ordinary.2 | The ones who complain loudest by day spend the most at night.
+        red_light_district, charlatan_fortune_tellers
+   5  SAID.inst.show-ordinary.3 | A happy crowd lifts everyone's spirits.
+        colosseum_arena×2, brothel_red_light_district×2, gladiatorial_school
+   7  SAID.inst.show-ordinary.3 | A sour crowd spends nothing.
+        theaters×2, multiple_theaters×2, charlatan_fortune_tellers, village_musician, opera_house
+   5  SAID.inst.show-ordinary.3 | The crowd can turn quickly if the mood is wrong.
+        opera_house×2, gladiatorial_school×2, colosseum_arena
+   7  SAID.inst.show-ordinary.4 | Hard to say whether the crowds will keep coming.
+        red_light_district×3, theaters×2, bardic_college, colosseum_arena
+   5  SAID.inst.show-ordinary.4 | Lamps and upkeep eat most of the takings.
+        charlatan_fortune_tellers×2, traveling_performers, fighting_pits, bardic_college
+   6  SAID.inst.show-ordinary.4 | The ones who work here look after each other.
+        red_light_district×3, gambling_den, gladiatorial_school, theaters
+   1  SAID.inst.show-ordinary.5 | Lost sleep means slow work the next day.
+        "Bardic college"
+   7  SAID.inst.show-ordinary.5 | Not everyone who leaves here goes straight home.
+        gambling_halls×4, theaters, village_musician, brothel_red_light_district
+   2  SAID.inst.show-ordinary.5 | Out till all hours.
+        fighting_pits×2
+   2  SAID.inst.show-ordinary.5 | The late crowd walks home together, singing.
+        theaters, brothel
+  24  SAID.inst.temple-ordinary.1 | Anyone frightened finds the door open, any hour.
+        parish_church×8, parish_churches_2_5×6, elder_grove_council×3, "Monastery or friary"×2, parish_churches_10_30×2, major_monasteries_5_10, multiple_monasteries, "Elder Grove Council"
+   1  SAID.inst.temple-ordinary.1 | Keeping the place up costs more than the gifts bring in.
+        parish_church
+   4  SAID.inst.temple-ordinary.1 | Same faces at every rite.
+        "Elder Grove Council"×2, druid_circle, elder_grove_council
+  10  SAID.inst.temple-ordinary.1 | Some people only come at night, when nobody sees them.
+        parish_church×3, parish_churches_10_30×2, parish_churches_50_100×2, parish_churches_2_5×2, elder_grove_council
+  16  SAID.inst.temple-ordinary.2 | People bring their worries here, and they go no further.
+        parish_church×4, parish_churches_2_5×3, multiple_monasteries×3, elder_grove_council×3, monastery_or_friary, "Elder Grove Council", parish_churches_50_100
+   9  SAID.inst.temple-ordinary.2 | Some worries brought here have no easy answer.
+        parish_church×4, druid_circle×2, parish_churches_50_100×2, monastery_or_friary
+   1  SAID.inst.temple-ordinary.2 | Worries, all day long.
+        elder_grove_council
+   5  SAID.inst.temple-ordinary.3 | Nobody is buried here without someone to mourn them.
+        parish_churches_50_100×2, parish_church×2, parish_churches_2_5
+   9  SAID.inst.temple-ordinary.3 | Nobody likes to think about who might be next.
+        parish_church×2, cathedral_10_000_only×2, monastery_or_friary×2, elder_grove_council, parish_churches_2_5, parish_churches_10_30
+   2  SAID.inst.temple-ordinary.4 | Not every match made here will be a happy one.
+        parish_church, parish_churches_2_5
+   7  SAID.inst.temple-ordinary.4 | Weddings here bring everyone out, even the grumblers.
+        parish_church×3, great_cathedral×2, parish_churches_10_30, parish_churches_2_5
+   1  SAID.inst.temple-ordinary.5 | Fewer young people at the rites means fewer gifts.
+        parish_churches_2_5
+   1  SAID.inst.temple-ordinary.5 | Mostly old faces now.
+        elder_grove_council
+  14  SAID.inst.temple-ordinary.5 | The old ones never miss a rite, whatever the weather.
+        parish_church×4, parish_churches_2_5×4, parish_churches_10_30×3, multiple_monasteries, great_cathedral, "Elder Grove Council"
+   8  SAID.inst.temple-ordinary.5 | The young ones keep their own beliefs to themselves.
+        parish_church×3, multiple_monasteries×2, elder_grove_council, cathedral_10_000_only, parish_churches_2_5
+   4  SAID.inst.watch-ordinary.1 | Most nights are quiet, thank goodness.
+        citizen_militia×2, town_watch, garrison
+   4  SAID.inst.watch-ordinary.1 | Same troublemakers, every week.
+        professional_city_watch×4
+   9  SAID.inst.watch-ordinary.1 | The night rounds wear out boots faster than the pay replaces them.
+        multiple_garrisons×4, town_watch×2, citizen_militia, barracks, garrison
+  18  SAID.inst.watch-ordinary.1 | The watch keeps an eye on the same few houses.
+        town_watch×8, multiple_garrisons×8, barracks×2
+   4  SAID.inst.watch-ordinary.2 | Cold nights, every one.
+        professional_city_watch×2, citadel×2
+  11  SAID.inst.watch-ordinary.2 | Long nights on duty, and the pay stays the same.
+        town_watch×7, garrison×3, professional_city_watch
+  14  SAID.inst.watch-ordinary.2 | Night duty goes quicker with good company.
+        town_watch×5, garrison×5, citizen_militia×2, multiple_garrisons×2
+  40  SAID.inst.watch-ordinary.2 | Years on guard teach a person when to keep quiet.
+        mercenary_quarter×13, garrison×6, town_watch×4, multiple_garrisons×4, hired_blades×3, citizen_militia×3, "Barracks"×2, free_company_hall×2, adventurers_charter_hall, "Mercenary quarter", "Hireling hall"
+   1  SAID.inst.watch-ordinary.3 | Another long night.
+        professional_city_watch
+  32  SAID.inst.watch-ordinary.3 | Nobody wants to pay for guards until there's trouble.
+        mercenary_quarter×8, garrison×6, town_watch×3, free_company_hall×3, multiple_adventurers_guilds×3, "Barracks"×2, adventurers_charter_hall×2, professional_city_watch×2, citadel, citizen_militia, "Multiple adventurers' guilds"
+  10  SAID.inst.watch-ordinary.3 | On a bad night, people bring out hot food for the guards.
+        town_watch×5, garrison×2, multiple_garrisons×2, barracks
+  26  SAID.inst.watch-ordinary.3 | The guards notice who's out late, and remember.
+        town_watch×15, citizen_militia×3, professional_city_watch×3, garrison×2, multiple_garrisons×2, citadel
+   6  SAID.inst.watch-ordinary.4 | Boring, mostly.
+        professional_city_watch×3, "Citadel"×2, village_watch
+  31  SAID.inst.watch-ordinary.4 | The new recruits might not hold in a real fight.
+        town_watch×9, "Barracks"×6, garrison×4, mercenary_quarter×3, citizen_militia×2, multiple_garrisons×2, listening_post, barracks, multiple_adventurers_guilds, "Free company hall", professional_city_watch
+  29  SAID.inst.watch-ordinary.4 | The old hands look after the new recruits.
+        mercenary_quarter×6, garrison×4, multiple_garrisons×4, veteran_s_lodge×4, "Barracks"×4, town_watch×2, hired_blades×2, citizen_militia, "Citizen militia", listening_post
+  36  SAID.inst.watch-ordinary.4 | Training takes a season before anyone's any use.
+        hired_blades×6, mercenary_quarter×5, professional_city_watch×5, multiple_garrisons×5, citadel×3, garrison×3, town_watch×2, citizen_militia×2, "Barracks"×2, adventurers_charter_hall, free_company_hall, multiple_adventurers_guilds
+  38  SAID.inst.watch-ordinary.5 | Not every weapon on the rack would last a real fight.
+        hired_blades×6, mercenary_quarter×6, multiple_garrisons×6, town_watch×5, garrison×5, professional_city_watch×5, free_company_hall×2, citizen_militia×2, citadel
+   4  SAID.inst.watch-ordinary.5 | Rust eats everything here.
+        professional_city_watch×2, citadel×2
+  13  SAID.inst.watch-ordinary.5 | Rust ruins more weapons than fighting does.
+        mercenary_quarter×6, barracks×2, town_watch×2, citizen_militia, warden_s_lodge, garrison
+  25  SAID.inst.watch-ordinary.5 | The weapons get cleaned and oiled with care.
+        mercenary_quarter×11, town_watch×9, garrison×4, barracks
+  30  SAID.inst.watch-ordinary.6 | Certain doors never get a knock, however late it is.
+        garrison×10, professional_city_watch×5, multiple_garrisons×5, citizen_militia×4, town_watch×4, barracks×2
+   1  SAID.inst.watch-ordinary.6 | Drunks again.
+        professional_city_watch
+  10  SAID.inst.watch-ordinary.6 | Lost children get walked home, and lost dogs too.
+        garrison×6, town_watch×2, professional_city_watch, multiple_garrisons
+   3  SAID.inst.watch-ordinary.6 | Most of the night goes on drunks, and they never pay.
+        town_watch, professional_city_watch, garrison
+  14  SAID.inst.watch-ordinary.7 | A night off costs a favour owed to whoever covers it.
+        town_watch×7, multiple_garrisons×4, barracks×2, citizen_militia
+  25  SAID.inst.watch-ordinary.7 | Not everyone who waves is glad to see the rounds go by.
+        town_watch×8, garrison×8, multiple_garrisons×4, citadel×2, citizen_militia×2, barracks
+  13  SAID.inst.watch-ordinary.7 | People wave as the rounds go by.
+        town_watch×7, multiple_garrisons×4, garrison×2
+   2  SAID.inst.watch-ordinary.7 | Round and round, all night.
+        professional_city_watch×2
+  16  SAID.inst.watch-ordinary.8 | Every false alarm costs a whole night's sleep.
+        garrison×5, town_watch×4, professional_city_watch×4, multiple_garrisons×2, citizen_militia
+  20  SAID.inst.watch-ordinary.8 | Nobody's sure the alarm would be heard at the far end.
+        town_watch×5, garrison×5, multiple_garrisons×4, citizen_militia×3, professional_city_watch×3
+   4  SAID.inst.watch-ordinary.8 | When the alarm goes, people come running to help.
+        town_watch×2, citizen_militia, professional_city_watch
+  10  SAID.inst.watch-ordinary.9 | A fair employer gets the company's best work, and knows it.
+        mercenary_quarter×4, free_company_hall×3, hired_blades×2, adventurers_charter_hall
+  15  SAID.inst.watch-ordinary.9 | Not every contract says who is really paying for it.
+        mercenary_quarter×8, hired_blades×4, multiple_adventurers_guilds×2, adventurers_charter_hall
+   3  SAID.inst.watch-ordinary.9 | Some of the pay comes before the job, the rest after.
+        hired_blades×2, mercenary_quarter
+   8  SAID.inst.watch-ordinary.10 | Between jobs, everyone helps mend each other's gear.
+        mercenary_quarter×4, adventurers_charter_hall×2, free_company_hall, hired_blades
+   9  SAID.inst.watch-ordinary.10 | Long gaps between jobs make some of the company restless.
+        mercenary_quarter×5, hired_blades×2, free_company_hall, adventurers_charter_hall
+   7  SAID.inst.watch-ordinary.10 | No job this month means no pay this month.
+        mercenary_quarter×4, hired_blades×2, adventurers_charter_hall
+  17  SAID.inst.watch-ordinary.11 | A long job doesn't always bring everyone back.
+        mercenary_quarter×12, adventurers_charter_hall×2, free_company_hall×2, multiple_adventurers_guilds
+   6  SAID.inst.watch-ordinary.11 | Every day away costs food, and the pay waits till the end.
+        adventurers_charter_hall×2, mercenary_quarter×2, free_company_hall, hired_blades
+  15  SAID.inst.watch-ordinary.11 | On the way to a job, everyone shares what food they have.
+        mercenary_quarter×12, hired_blades×2, adventurers_charter_hall
+   9  SAID.inst.watch-ordinary.12 | Breaking the company's rules costs a share of the pay.
+        mercenary_quarter×7, adventurers_charter_hall, hired_blades
+   9  SAID.inst.watch-ordinary.12 | The company looks after its own, whatever happens on a job.
+        mercenary_quarter×8, hired_blades
+  14  SAID.inst.watch-ordinary.12 | What the company's rules say stays inside the company.
+        mercenary_quarter×6, hired_blades×5, free_company_hall×2, adventurers_charter_hall
+  11  SAID.inst.watch-ordinary.13 | Nobody asks the next employer too many questions.
+        mercenary_quarter×5, adventurers_charter_hall×4, hired_blades×2
+  12  SAID.inst.watch-ordinary.13 | Old employers still send a greeting now and then.
+        mercenary_quarter×9, adventurers_charter_hall×2, hired_blades
+  11  SAID.inst.watch-ordinary.13 | The next job goes to whoever asks the lowest price.
+        free_company_hall×4, mercenary_quarter×4, hired_blades×3
+   7  SAID.inst.water-ordinary.1 | Everyone helps haul in when the weather turns.
+        fishmonger×2, fisher_s_landing×2, fishing_community, docks_port_facilities, fish_market
+  12  SAID.inst.water-ordinary.1 | Nobody goes out on the water without telling someone first.
+        fish_market×4, fisher_s_landing×4, "Fish market", fishing_community, harbour_master_s_office, docks_port_facilities
+   5  SAID.inst.water-ordinary.1 | The water takes gear every season, and gear isn't cheap.
+        fish_market×2, "Fishmonger", fishmonger, river_ferry
+   1  SAID.inst.water-ordinary.1 | Wet feet, cold hands.
+        fishing_community
+   8  SAID.inst.water-ordinary.2 | Reading the water wrong costs gear, and sometimes worse.
+        fish_market×2, docks_port_facilities×2, river_ferry, river_boatyard, harbour_master_s_office, "River boatyard"
+   6  SAID.inst.water-ordinary.2 | The old hands can read tomorrow's weather off the water.
+        river_ferry×2, fisher_s_landing×2, fish_market, docks_port_facilities
+   5  SAID.inst.water-ordinary.2 | The water looks calm long before it really is.
+        fish_market×4, river_boatyard
+   2  SAID.inst.water-ordinary.2 | Too rough to go out today.
+        fisher_s_landing×2
+   2  SAID.inst.water-ordinary.3 | Fish stories.
+        fishing_community, fisher_s_landing
+   6  SAID.inst.water-ordinary.3 | Stories are free. Only the goods pay.
+        fish_market×2, river_boatyard×2, harbour_master_s_office, docks_port_facilities
+   5  SAID.inst.water-ordinary.3 | The old hands tell the best stories off the water.
+        fisher_s_landing×2, fishing_community, shipyard, barge_and_river_transport_company
+   7  SAID.inst.water-ordinary.3 | Who knows what the water will bring in next.
+        fish_market×5, "Fish market", fisher_s_landing
+   1  SAID.inst.water-ordinary.4 | Everything's damp.
+        fishing_community
+  13  SAID.inst.water-ordinary.4 | Some come in later than they said they would.
+        fish_market×5, fishing_community×4, fisher_s_landing×2, "River boatyard", "Harbour master's office"
+   4  SAID.inst.water-ordinary.4 | There's always a fire going for whoever comes in soaked.
+        shipyard×2, fish_market, river_ferry
+   5  SAID.inst.water-ordinary.4 | Wet gear rots fast, and it's costly to replace.
+        fishmonger×2, river_ferry, "River boatyard", docks_port_facilities
+   5  SAID.inst.water-ordinary.5 | Prices at the waterside change with every load.
+        fish_market×2, "River ferry", river_ferry, river_boatyard
+   3  SAID.inst.water-ordinary.5 | The day starts in the dark.
+        fisher_s_landing×3
+   8  SAID.inst.water-ordinary.5 | The first in each morning share the news of the water.
+        fisher_s_landing×5, fish_market×2, fishmonger
+  14  SAID.inst.water-ordinary.5 | The weather can change the whole day's work without warning.
+        fish_market×5, fisher_s_landing×3, river_ferry×3, "Fish market", docks_port_facilities, "Harbour master's office"
+  19  SAID.inst.workshop-ordinary.1 | An apprentice eats for years before earning anything.
+        craft_guilds_30_80×6, craft_guilds_5_15×3, blacksmith×2, ropemaker×2, craft_guilds_100_150×2, brewer, "Bowyers & fletchers (guild)", fuller, "Chandler"
+  31  SAID.inst.workshop-ordinary.1 | Every apprentice spoils a few pieces. That's how they learn.
+        craft_guilds_5_15×8, craft_guilds_30_80×5, craft_guilds_100_150×4, cooper×2, tailor×2, fuller×2, bowyer_fletcher, carpenter, dyer, "Bowyers & fletchers (guild)", luxury_goods_quarter, butchers_3_8, tanner_established, vintner
+   6  SAID.inst.workshop-ordinary.1 | Nobody wants to learn a trade anymore.
+        butchers_3_8×3, carpenter_part_time, "Thatcher", tanner_established
+  13  SAID.inst.workshop-ordinary.1 | Not every trick of the trade gets taught.
+        craft_guilds_100_150×6, tannery×2, vintner×2, dyer, specialized_metalworkers, bowyer_fletcher
+  29  SAID.inst.workshop-ordinary.2 | Good tools cost more than most people earn in a season.
+        craft_guilds_5_15×7, craft_guilds_100_150×6, "Cooper"×3, bowyers_fletchers_guild×2, carpenters_5_15×2, craft_guilds_30_80×2, tanners, ropemaker, brickmaker, cobbler_s_guild, "Blacksmiths (3-10)", "Fuller", dyer
+  20  SAID.inst.workshop-ordinary.2 | Nobody here shows an outsider how it's really done.
+        craft_guilds_30_80×9, craft_guilds_5_15×4, craft_guilds_100_150×4, bowyer_fletcher, tanners, tanner_established
+   3  SAID.inst.workshop-ordinary.2 | Sore hands, every day.
+        ropemaker×2, tanner_established
+  46  SAID.inst.workshop-ordinary.2 | The apprentices get the easy work first, so they don't lose heart.
+        craft_guilds_30_80×16, craft_guilds_5_15×10, blacksmiths_3_10×4, craft_guilds_100_150×3, glassblower×2, bowyers_fletchers_guild×2, potter×2, dyer×2, "Tailor's guild", "Carpenter", thatcher, cooper, glassmakers
+  37  SAID.inst.workshop-ordinary.3 | Every order waits on materials that cost more each time.
+        craft_guilds_5_15×6, craft_guilds_30_80×6, chandler×4, cobbler_s_guild×3, glassmakers×3, weavers_textile_workers×2, tanner_established×2, dyer×2, bowyers_fletchers_guild×2, carpenter_part_time, "Brickmaker", "Chandler", specialized_metalworkers, tailor_s_guild, tailor, blacksmiths_3_10
+  17  SAID.inst.workshop-ordinary.3 | The materials may not come in time.
+        craft_guilds_100_150×4, brewery×3, craft_guilds_5_15×2, craft_guilds_30_80×2, bowyers_fletchers_guild×2, cobbler, thatcher, "Dyer", weavers_textile_workers
+  39  SAID.inst.workshop-ordinary.3 | The neighbours get small repairs for free, for their patience.
+        craft_guilds_5_15×12, craft_guilds_30_80×9, craft_guilds_100_150×5, brewer×2, carpenter×2, luxury_goods_quarter×2, bowyers_fletchers_guild×2, dyer, woodcarver, blacksmiths_3_10, ropemaker, brickmaker
+   4  SAID.inst.workshop-ordinary.3 | Work starts at dawn and stops at dark.
+        brickmaker, carpenter_part_time, cooper, butchers_3_8
+  27  SAID.inst.workshop-ordinary.4 | Customers bring their broken things in like old friends.
+        craft_guilds_5_15×8, craft_guilds_30_80×5, jeweller×2, butchers_3_8×2, bowyers_fletchers_guild×2, potter×2, "Resident smith (part-time)", weavers_textile_workers, ropemaker, glassmakers, brewery, brickmaker
+  22  SAID.inst.workshop-ordinary.4 | Prices are hard to guess these days.
+        craft_guilds_30_80×4, "Tanners"×2, luxury_goods_quarter×2, craft_guilds_100_150×2, tailor_s_guild×2, cobbler, brewery, jeweller, weavers_textile_workers, cobbler_s_guild, dyer, tanners, "Bowyers & fletchers (guild)", vintner, "Chandler"
+  29  SAID.inst.workshop-ordinary.4 | Repairs pay less than new work, but they keep the doors open.
+        craft_guilds_30_80×5, craft_guilds_100_150×5, craft_guilds_5_15×4, tannery×2, carpenter×2, brickmaker×2, bowyer_fletcher, bowyers_fletchers_guild, brewery, "Cooper", blacksmith, fuller, glassmakers, woodcarver, carpenters_5_15
+   6  SAID.inst.workshop-ordinary.4 | Rush jobs, always rush jobs.
+        cooper×3, brickmaker×2, carpenter_part_time
+  24  SAID.inst.workshop-ordinary.5 | Lamp oil for late work eats into the pay.
+        craft_guilds_5_15×5, butchers_3_8×4, tanners×2, cobbler_s_guild×2, craft_guilds_30_80×2, craft_guilds_100_150×2, brickmaker×2, "Brewer", woodcarver, tanner_established, weavers_textile_workers, potter
+   9  SAID.inst.workshop-ordinary.5 | Late again tonight.
+        carpenter_part_time×2, tannery×2, cooper×2, "Fuller", carpenters_5_15, brickmaker
+  21  SAID.inst.workshop-ordinary.5 | Not every piece leaves here as good as it looks.
+        craft_guilds_5_15×7, craft_guilds_100_150×3, craft_guilds_30_80×2, dyer×2, tannery, brewer, chandler, "Potter", tanner_established, woodcarver, weavers_textile_workers
+  21  SAID.inst.workshop-ordinary.5 | The offcuts go to whoever needs them.
+        craft_guilds_5_15×8, craft_guilds_100_150×5, craft_guilds_30_80×2, cobbler_s_guild, potter, cobbler, "Carpenter", fuller, butchers_3_8
+  13  SAID.inst.workshop-ordinary.6 | Every hour spent chatting at the door is an hour unpaid.
+        craft_guilds_5_15×2, craft_guilds_30_80×2, blacksmiths_3_10×2, butchers_3_8, carpenters_5_15, dyer, tailor_s_guild, bowyers_fletchers_guild, "Cooper", cooper
+   4  SAID.inst.workshop-ordinary.6 | More talk than work.
+        resident_smith_part_time, tannery, blacksmiths_3_10, brickmaker
+  34  SAID.inst.workshop-ordinary.6 | Old folk come by to watch the work and give advice.
+        craft_guilds_5_15×10, craft_guilds_30_80×8, craft_guilds_100_150×5, tailor×2, bowyers_fletchers_guild×2, butchers_3_8, carpenters_5_15, weavers_textile_workers, potter, dyer, resident_smith_part_time, jeweller
+  28  SAID.inst.workshop-ordinary.6 | Talk at the bench stops when certain customers walk in.
+        craft_guilds_5_15×6, craft_guilds_30_80×5, tailor_s_guild×2, "Dyer"×2, brewery×2, cobbler_s_guild×2, weavers_textile_workers×2, tailor, "Potter", tanner_established, craft_guilds_100_150, cobbler, bowyer_fletcher, glassmakers
+   3  SAID.inst.workshop-ordinary.7 | Nobody looks at the mark anymore.
+        tanner_established, cooper, carpenter_part_time
+  25  SAID.inst.workshop-ordinary.7 | One badly made piece and the regular customers go elsewhere.
+        tanners×4, craft_guilds_5_15×3, carpenters_5_15×2, potter×2, chandler×2, craft_guilds_30_80×2, bowyer_fletcher, dyer, tailor, bowyers_fletchers_guild, weavers_textile_workers, woodcarver, cooper, brewery, craft_guilds_100_150, blacksmiths_3_10
+  32  SAID.inst.workshop-ordinary.7 | People like to show off a piece with this house's mark.
+        craft_guilds_5_15×8, craft_guilds_30_80×7, potter×3, carpenters_5_15×2, craft_guilds_100_150×2, bowyer_fletcher, weavers_textile_workers, resident_smith_part_time, blacksmith, tailor, cobbler, cobbler_s_guild, glassmakers, "Luxury goods quarter", woodcarver
+  28  SAID.inst.workshop-ordinary.7 | Someone has been selling poor copies with this mark on them.
+        craft_guilds_5_15×6, craft_guilds_100_150×6, cobbler_s_guild×2, craft_guilds_30_80×2, vintner×2, cobbler, bowyers_fletchers_guild, "Dyer", "Chandler", "Potter", tanners, tailor_s_guild, dyer, brewer, "Tanners"
+  17  SAID.inst.workshop-ordinary.8 | Fuel for the fire costs more than the rent.
+        craft_guilds_30_80×3, blacksmith×2, craft_guilds_5_15×2, cobbler_s_guild×2, butchers_3_8×2, bowyer_fletcher, tanner_established, brickmaker, "Chandler", "Cooper", cobbler
+  45  SAID.inst.workshop-ordinary.8 | Neighbours come in to light their lamps from the fire.
+        craft_guilds_30_80×9, craft_guilds_5_15×6, brickmaker×2, bowyer_fletcher×2, carpenter×2, cooper×2, carpenters_5_15×2, luxury_goods_quarter×2, brewery×2, fuller×2, glassmakers×2, woodcarver×2, butchers_3_8×2, bowyers_fletchers_guild×2, carpenter_part_time, "Bowyers & fletchers (guild)", weavers_textile_workers, blacksmith, potter, cobbler_s_guild
+  25  SAID.inst.workshop-ordinary.8 | One spark in the wrong place and the place could burn.
+        craft_guilds_5_15×4, craft_guilds_30_80×4, dyer×4, brewery×2, luxury_goods_quarter×2, chandler×2, vintner×2, craft_guilds_100_150×2, bowyers_fletchers_guild, tanner_established, bowyer_fletcher
+   6  SAID.inst.workshop-ordinary.8 | Smoke in everything.
+        carpenter_part_time×3, blacksmith×2, blacksmiths_3_10
+   6  SAID.person.powerface.1 | Every message carried for our people takes a day's work.
+        (no house)×6
+   2  SAID.person.powerface.1 | People come with favours to ask, and most are heard.
+        (no house)×2
+   1  SAID.person.powerface.1 | Some who come asking favours are really asking for someone else.
+        (no house)
+   3  SAID.person.powerface.2 | People are friendly, once they know who sent us.
+        (no house)×3
+   1  SAID.person.powerface.2 | People talk differently once they know who we answer to.
+        (no house)
+   2  SAID.person.powerface.2 | Standing for our people opens some doors and closes others.
+        (no house)×2
+   1  SAID.person.powerface.3 | Not every errand we're sent on is explained.
+        (no house)
+   1  SAID.person.powerface.3 | Sent here, sent there.
+        (no house)
+   2  SAID.person.powerface.3 | We go where we're sent, and the pay is fair.
+        (no house)×2
+   1  SAID.person.powerface.3 | Wherever we're sent, people usually make us welcome.
+        (no house)
+   4  SAID.person.powerface.4 | Every gift we're offered has to be turned down or handed in.
+        (no house)×4
+   4  SAID.person.powerface.4 | Not every smile we get is meant.
+        (no house)×4
+   2  SAID.person.powerface.4 | The children follow us about, hoping for a sweet.
+        (no house)×2
+   1  SAID.person.powerface.5 | Carrying bad news costs us friends.
+        (no house)
+   3  SAID.person.powerface.5 | News gets held back until the right moment.
+        (no house)×3
+   1  SAID.person.powerface.5 | Orders in, orders out.
+        (no house)
+   1  SAID.person.powerface.5 | People are glad when the news we carry is good.
+        (no house)

@@ -1,0 +1,30 @@
+QUEUE START Sun Nov 29 03:46:43 UTC 2026
+pages rename exit 0 Sun Nov 29 03:47:50 UTC 2026
+pages ruin exit 0 Sun Nov 29 03:48:59 UTC 2026
+pages ruin-status exit 0 Sun Nov 29 03:50:06 UTC 2026
+alone tests/domain/voices/voicePlan.test.js exit 0  Tests 88 passed (88)
+alone tests/domain/voices/voicesRulesHeld.test.js exit 0  Tests 10 passed (10)
+alone tests/domain/voices/voicesRuinFilter.test.js exit 0  Tests 2 passed (2)
+alone tests/domain/voices/voicesLiarKind.test.js exit 0  Tests 5 passed (5)
+alone tests/domain/voices/cardWordsMore.test.js exit 0  Tests 13 passed (13)
+alone tests/domain/voices/voicesIneligible.test.js exit 0  Tests 5 passed (5)
+alone tests/domain/voices/voicesNoLineLimit.test.js exit 0  Tests 3 passed (3)
+alone tests/security/voicesVeil.test.js exit 0  Tests 3 passed (3)
+alone tests/components/CardVoice.test.jsx exit 0  Tests 4 passed (4)
+alone tests/components/cardVoiceSession.test.jsx exit 0  Tests 2 passed (2)
+alone tests/components/cardVoiceSessionPlan.test.jsx exit 0  Tests 1 passed (1)
+alone tests/components/cardVoiceSites.test.jsx exit 0  Tests 7 passed (7)
+alone tests/components/voicesOnlyInTheSlot.test.jsx exit 0  Tests 3 passed (3)
+alone tests/components/voicesShareSilent.test.jsx exit 0  Tests 5 passed (5)
+alone tests/data/voicesLines.test.js exit 0  Tests 12 passed (12)
+alone tests/lint/voicesLinesImporters.test.js exit 0  Tests 3 passed (3)
+alone tests/pdf/cardVoicePdf.test.jsx exit 0  Tests 5 passed (5)
+dist tests/build/bootSmoke.test.js exit 0  Tests 9 passed | 2 skipped (11)
+dist tests/build/voicesLinesChunk.test.js exit 0  Tests 3 passed (3)
+dist tests/build/voicesLinesLazy.test.js exit 0  Tests 4 passed (4)
+dist tests/build/pdfWorkerNoVoices.test.js exit 0  Tests 2 passed (2)
+dist tests/build/engineChunkLazy.test.js exit 0  Tests 33 passed (33)
+dist tests/build/vendorPdfLazy.test.js exit 1  Tests 4 failed | 51 passed (55)
+lint whole exit 1  Test Files 3 failed | 229 passed (232) Sun Nov 29 04:17:36 UTC 2026
+mutants exit 0 Sun Nov 29 04:42:41 UTC 2026
+QUEUE END Sun Nov 29 04:42:41 UTC 2026

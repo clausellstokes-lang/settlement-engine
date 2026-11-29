@@ -1,0 +1,12 @@
+# READER VOICES 2 mutant `seat-says-not-seat` against 3fad8a1c6 (src/domain/voices/voicePlan.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/voicePlan.js`
+--- a/src/domain/voices/voicePlan.js
++++ b/src/domain/voices/voicePlan.js
+@@ -174,7 +174,7 @@
+       case 'keeper': case 'works-there': case 'watch-officer': return ofHouse || (card.kind === 'institution' && tier0);
+       case 'member': return ofPower;
+       case 'not-member': return !!card.power && !ofPower;
+-      case 'not-seat': return !ofSeat;
++      case 'not-seat': return true;
+       case 'wronged': return !card.exclude.has(id);
+       case 'wronged-not-officer': return !card.exclude.has(id) && !ofSeat && family !== 'watch';
+       case 'market-worker': return family === 'market';

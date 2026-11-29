@@ -1,0 +1,12 @@
+# READER VOICES 2 mutant `R1:temper-fixed` against 3fad8a1c6 (src/domain/voices/voicePlan.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/voicePlan.js`
+--- a/src/domain/voices/voicePlan.js
++++ b/src/domain/voices/voicePlan.js
+@@ -141,7 +141,7 @@
+ export function temperOf(npc) {
+   const presentation = npc?.presentation;
+   const d = str(presentation && typeof presentation === 'object' ? /** @type {{ disposition?: unknown }} */ (presentation).disposition : '');
+-  return TEMPERS.includes(d) ? d : DEFAULT_TEMPER;
++  return DEFAULT_TEMPER;
+ }
+ 
+ /** @param {Record<string, unknown>} npc @returns {{ id: string, name: string, role: string, temper: string }} */

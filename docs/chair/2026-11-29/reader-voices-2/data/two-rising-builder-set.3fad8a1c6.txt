@@ -1,0 +1,4 @@
+START Sun Nov 29 05:30:36 UTC 2026
+tree 3fad8a1c6
+insurgency + slave_revolt: towns 150 (errors 0); two crisis cards on one pool 150; both crisis cards quoted 66; cards no-line 0
+builder set exit 0 Sun Nov 29 05:31:28 UTC 2026

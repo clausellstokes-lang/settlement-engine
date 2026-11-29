@@ -1,0 +1,12 @@
+# READER VOICES 2 mutant `ruined-person-speaks` against 3fad8a1c6 (src/domain/voices/cardsOf.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/cardsOf.js`
+--- a/src/domain/voices/cardsOf.js
++++ b/src/domain/voices/cardsOf.js
+@@ -338,7 +338,7 @@
+     const pools = cond && !cond.silent ? cond.pools : powerFace ? ['person.powerface'] : [];
+     // V-7 (10): a house the ruin filter takes out lends its people no card of their own by it
+     const ruined = !!house && !inst;
+-    const silent = !isLawfulSpeaker(npc) ? 'not-lawful' : ruined ? 'house-ruined' : cond ? cond.silent : powerFace ? null : 'no-house';
++    const silent = !isLawfulSpeaker(npc) ? 'not-lawful' : cond ? cond.silent : powerFace ? null : 'no-house';
+     push({
+       kind: 'person', id, tab: 'npcs', label: str(npc.name), state: cond ? `${cond.family}-${cond.state}` : powerFace ? 'powerface' : '',
+       pools, silent, weight: WEIGHTY.person({ influence: str(npc.influence), inCast: castIds.has(id) }) ? 'weighty' : 'lesser',

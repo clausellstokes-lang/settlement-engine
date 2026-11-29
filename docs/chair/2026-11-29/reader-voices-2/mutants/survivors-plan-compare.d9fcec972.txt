@@ -1,0 +1,38 @@
+C m_liar_card_may_be_silent  {"towns":900,"townsMoved":0,"quotesA":4790,"quotesB":4790,"speakerMoved":0,"lineMovedSameSpeaker":0,"gained":0,"lost":0,"liarA":314,"liarB":314,"outcomeMoved":0}
+V m_liar_card_may_be_silent  {"towns":900,"townsMoved":0,"quotesA":4581,"quotesB":4581,"speakerMoved":0,"lineMovedSameSpeaker":0,"gained":0,"lost":0,"liarA":243,"liarB":243,"outcomeMoved":0}
+C m_ruined_person_speaks  {"towns":900,"townsMoved":0,"quotesA":4790,"quotesB":4790,"speakerMoved":0,"lineMovedSameSpeaker":0,"gained":0,"lost":0,"liarA":314,"liarB":314,"outcomeMoved":0}
+V m_ruined_person_speaks  {"towns":900,"townsMoved":0,"quotesA":4581,"quotesB":4581,"speakerMoved":0,"lineMovedSameSpeaker":0,"gained":0,"lost":0,"liarA":243,"liarB":243,"outcomeMoved":0}
+C m_family_group_trade_widened  {"towns":900,"townsMoved":9,"quotesA":4790,"quotesB":4790,"speakerMoved":0,"lineMovedSameSpeaker":9,"gained":0,"lost":0,"liarA":314,"liarB":314,"outcomeMoved":0}
+     C dp-city-30 institution:beast_trainers: "Nobody's paid to be here after dark, so nobody is." — Mamercus Flaccus [LIAR]  =>  "Every load here is bought and paid for in full." — Mamercus Flaccus [LIAR]
+     C dp-city-65 institution:beast_trainers: "Nothing goes on here after the doors are locked." — Yashodha Patil [LIAR]  =>  "Nobody's taken on here without someone vouching for them." — Yashodha Patil [LIAR]
+     C dp-city-67 institution:beast_trainers: "The house is quiet at night, and everyone goes home." — Nikolai Titov [LIAR]  =>  "Everything sold here came from honest hands." — Nikolai Titov [LIAR]
+     C dp-city-89 institution:beast_trainers: "Everyone who comes here comes for what the house offers." — Anna Akropolites [LIAR]  =>  "Business is slow, but the regulars keep it going." — Anna Akropolites [LIAR]
+     C dp-city-98 institution:furrier_s_district: "Nothing goes on here after the doors are locked." — Radha Nayak [LIAR]  =>  "Trade's been slow lately, nobody's sure why." — Radha Nayak [LIAR]
+     C dp-metropolis-33 institution:furrier_s_district: "No room here is rented out, not for any price." — Savita Seth [LIAR]  =>  "Prices here are fair because the stock is bought fair." — Savita Seth [LIAR]
+V m_family_group_trade_widened  {"towns":900,"townsMoved":12,"quotesA":4581,"quotesB":4581,"speakerMoved":0,"lineMovedSameSpeaker":12,"gained":0,"lost":0,"liarA":243,"liarB":243,"outcomeMoved":0}
+     V dp-city-30 institution:beast_trainers: "Nobody's paid to be here after dark, so nobody is." — Lifolf Halfdarson [LIAR]  =>  "Every load here is bought and paid for in full." — Lifolf Halfdarson [LIAR]
+     V dp-city-33 institution:furrier_s_district: "Every fee here goes on upkeep, and there's never any left." — Aleidis Bauer [LIAR]  =>  "Prices here are fair because the stock is bought fair." — Aleidis Bauer [LIAR]
+     V dp-city-65 institution:beast_trainers: "Nothing goes on here after the doors are locked." — Namsrai Samarkand [LIAR]  =>  "Nobody's taken on here without someone vouching for them." — Namsrai Samarkand [LIAR]
+     V dp-city-89 institution:Beast trainers: "Everyone who comes here comes for what the house offers." — Layla al-Din [LIAR]  =>  "Business is slow, but the regulars keep it going." — Layla al-Din [LIAR]
+     V dp-city-136 institution:Beast trainers: "Nobody comes here who doesn't belong here." — Angelos Iasites [LIAR]  =>  "The accounts here have never had a question asked of them." — Angelos Iasites [LIAR]
+     V dp-city-139 institution:beast_trainers: "Every fee here goes on upkeep, and there's never any left." — Dáirine MacSween [LIAR]  =>  "Every hand here is paid a fair wage, and earns it." — Dáirine MacSween [LIAR]
+C m_arcane_row_dropped  {"towns":900,"townsMoved":0,"quotesA":4790,"quotesB":4790,"speakerMoved":0,"lineMovedSameSpeaker":0,"gained":0,"lost":0,"liarA":314,"liarB":314,"outcomeMoved":0}
+V m_arcane_row_dropped  {"towns":900,"townsMoved":0,"quotesA":4581,"quotesB":4581,"speakerMoved":0,"lineMovedSameSpeaker":0,"gained":0,"lost":0,"liarA":243,"liarB":243,"outcomeMoved":0}
+C m_R1eq_D_own_card_speaks  {"towns":900,"townsMoved":0,"quotesA":4790,"quotesB":4790,"speakerMoved":0,"lineMovedSameSpeaker":0,"gained":0,"lost":0,"liarA":314,"liarB":314,"outcomeMoved":0}
+V m_R1eq_D_own_card_speaks  {"towns":900,"townsMoved":0,"quotesA":4581,"quotesB":4581,"speakerMoved":0,"lineMovedSameSpeaker":0,"gained":0,"lost":0,"liarA":243,"liarB":243,"outcomeMoved":0}
+C m_R1eq_C_losers_kept  {"towns":900,"townsMoved":0,"quotesA":4790,"quotesB":4790,"speakerMoved":0,"lineMovedSameSpeaker":0,"gained":0,"lost":0,"liarA":314,"liarB":314,"outcomeMoved":0}
+V m_R1eq_C_losers_kept  {"towns":900,"townsMoved":0,"quotesA":4581,"quotesB":4581,"speakerMoved":0,"lineMovedSameSpeaker":0,"gained":0,"lost":0,"liarA":243,"liarB":243,"outcomeMoved":0}
+C m_R1eq_occupier_rule_off  {"towns":900,"townsMoved":18,"quotesA":4790,"quotesB":4793,"speakerMoved":20,"lineMovedSameSpeaker":0,"gained":8,"lost":5,"liarA":314,"liarB":314,"outcomeMoved":13}
+     C dp-thorp-95 tradition:founding.feast: "Even the poorest family brings something to the feast." — Chac Chel Caan  =>  (none)
+     C dp-thorp-95 power:faction.elder_council: (none)  =>  "Those the rulers wronged are still helped by their neighbours." — Chac Chel Caan
+     C dp-village-14 power:faction.religious_authorities: "We pay as much as anyone and get no say." — Ergene Arulad  =>  (none)
+     C dp-village-14 power:faction.elder_council: (none)  =>  "We pay their taxes and get nothing back for it." — Ergene Arulad
+     C dp-village-41 power:faction.religious_authorities: "The older ones are proud of how keen the young ones are." — Alaqai Geniges  =>  "The young ones say too much in front of strangers." — Muqali Qonggirad
+     C dp-village-41 person:npc_parish_church: "Better to be home before dark these days." — Muqali Qonggirad  =>  (none)
+V m_R1eq_occupier_rule_off  {"towns":900,"townsMoved":7,"quotesA":4581,"quotesB":4581,"speakerMoved":11,"lineMovedSameSpeaker":0,"gained":1,"lost":1,"liarA":243,"liarB":243,"outcomeMoved":2}
+     V dp-hamlet-84 power:faction.the_independent_bloc: "Not everyone on our side wants to say so openly." — Natasha Ivanov  =>  "They found work for some young ones who had none." — Klara Popov
+     V dp-hamlet-84 tradition:founding.fair: "At the fair, old friends find each other again." — Klara Popov  =>  (none)
+     V dp-hamlet-84 power:faction.elder_council: (none)  =>  "They hardly show their faces in public anymore." — Natasha Ivanov
+     V dp-village-117 power:faction.elder_council: "They still take their share first, every time." — Giollachríost Jordan  =>  "People still nod to them politely, out of habit." — Siobhan Kelly
+     V dp-village-117 power:faction.religious_authorities: "Our members stand together at every meeting." — Siobhan Kelly  =>  "Every decision made without us costs us something." — Tadhg Jordan
+     V dp-village-117 tradition:stone.feast: "A match made at the feast means a wedding to pay for." — Tadhg Jordan  =>  "A match made at the feast means a wedding to pay for." — Giollachríost Jordan

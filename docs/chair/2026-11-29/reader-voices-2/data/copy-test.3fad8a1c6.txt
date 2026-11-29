@@ -1,0 +1,3 @@
+C {"towns":900,"fail":0,"failOutcome":0,"failSpeakers":0,"speakersMoved":0}
+V {"towns":900,"fail":1,"failOutcome":1,"failSpeakers":1,"speakersMoved":2}
+     V dp-village-80 Chandragarh: institution:stable_master [quote -> capped] ; institution:carriers_hiring_hall [no-speaker -> quote] "Strangers get the same welcome as anyone else here." (SAID.inst.inn-ordinary.9)

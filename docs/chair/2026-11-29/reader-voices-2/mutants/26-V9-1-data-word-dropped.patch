@@ -1,0 +1,12 @@
+# READER VOICES 2 mutant `V9-1:data-word-dropped` against 3fad8a1c6 (src/data/voices/saidLines.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/data/voices/saidLines.js`
+--- a/src/data/voices/saidLines.js
++++ b/src/data/voices/saidLines.js
+@@ -831,7 +831,7 @@
+       } },
+     { id: 'SAID.power.lesser-contender.4', speaker: ['not-member'],
+       versions: {
+-        welcoming: { text: 'Their people always turn out to help when something\'s needed.', power: ['an organised body'] },
++        welcoming: { text: 'Their people always turn out to help when something\'s needed.' },
+         transactional: { text: 'They\'re spending money like they mean to be in charge.' },
+         cautious: { text: 'Their meetings go on late, behind closed doors.', power: ['an organised body'] },
+         dismissive: { text: 'They want the seat.' },

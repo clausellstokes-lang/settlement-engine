@@ -1,0 +1,8 @@
+tests/lint/proseComposed.walker.test.js > A0b — the text claims every declared field and no other > ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY
+   body lines tip 1, base 1; only on the tip 0; only on the base 0
+tests/lint/proseCorpusBytes.test.js > the prose byte ratchet — the roster and the measurement (ARCH §10) > RAW is EXACT: above fails, below demands the row be lowered
+   body lines tip 12, base 12; only on the tip 0; only on the base 0
+tests/lint/proseCorpusBytes.test.js > the prose byte ratchet — the roster and the measurement (ARCH §10) > GZIP sits inside the 1 % band around its committed figure
+   body lines tip 10, base 10; only on the tip 0; only on the base 0
+tests/lint/siteCoherenceRatchet.test.js > site-coherence contradiction ratchet (Wave 0 — inventory freezing, never correctness) > C1 — the live row set equals the frozen baseline in both directions
+   body lines tip 11, base 11; only on the tip 0; only on the base 0

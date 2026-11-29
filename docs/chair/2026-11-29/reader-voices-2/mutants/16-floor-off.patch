@@ -1,0 +1,12 @@
+# READER VOICES 2 mutant `floor-off` against 3fad8a1c6 (src/domain/voices/voicePlan.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/voicePlan.js`
+--- a/src/domain/voices/voicePlan.js
++++ b/src/domain/voices/voicePlan.js
+@@ -455,7 +455,7 @@
+ 
+   // A THORP's QUIET (ruling 6): at least one quote where a lawful speaker and a card that can speak stand. Where the draw
+   // gave the page none, the cards are tried in weight, tab and draw order until one speaks.
+-  if (quotes.size === 0 && npcs.some((n) => isLawfulSpeaker(n))) {
++  if (false && quotes.size === 0 && npcs.some((n) => isLawfulSpeaker(n))) {
+     const tries = cards.filter((c) => !c.silent && outcome.get(ck(c)) !== 'no-line')
+       .sort((a, b) => (weightRank(a) - weightRank(b)) || (VOICE_TABS.indexOf(a.tab) - VOICE_TABS.indexOf(b.tab))
+         || (/** @type {number} */ (u.get(ck(a))) - /** @type {number} */ (u.get(ck(b)))));

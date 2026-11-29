@@ -1,0 +1,12 @@
+# READER VOICES 2 mutant `R1:criminal-house-speaks` against 3fad8a1c6 (src/domain/voices/cardsOf.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/cardsOf.js`
+--- a/src/domain/voices/cardsOf.js
++++ b/src/domain/voices/cardsOf.js
+@@ -260,7 +260,7 @@
+   /** The condition of a house: its pools and slot values, or why it is silent. @param {Record<string, unknown>} inst */
+   const conditionOf = (inst) => {
+     const family = houseFamilyOf(inst);
+-    if (!family || SILENT_FAMILIES.includes(family)) return { family, silent: `family-${family}`, pools: [], state: '', fill: {}, marked: false };
++    if (!family || SILENT_FAMILIES.filter((f) => f !== 'criminal').includes(family)) return { family, silent: `family-${family}`, pools: [], state: '', fill: {}, marked: false };
+     if (isHideableHouse(inst)) return { family, silent: 'hideable', pools: [], state: '', fill: {}, marked: false };
+     const stopped = rowStoppedBy(s, 'house', inst, stopping);
+     if (stopped) return { family, silent: null, pools: ['institution.any-crisismarked'], state: 'crisismarked', fill: { crisisNoun: voiceCrisisNounOf(stopped) || crisisNoun }, marked: true };

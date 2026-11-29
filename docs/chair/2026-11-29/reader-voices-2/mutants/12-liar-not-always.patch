@@ -1,0 +1,13 @@
+# READER VOICES 2 mutant `liar-not-always` against 3fad8a1c6 (src/domain/voices/voicePlan.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/voicePlan.js`
+--- a/src/domain/voices/voicePlan.js
++++ b/src/domain/voices/voicePlan.js
+@@ -440,8 +440,7 @@
+     const live = onTab.filter((c) => !c.silent);
+     /** @type {Record<string, number>} */ const n = { weighty: 0, lesser: 0 };
+     for (const c of live) n[c.weight] += 1;
+-    const winners = live.filter((c) => c === liarCard
+-      || /** @type {number} */ (u.get(ck(c))) < Math.min(T.odds[c.weight] * size, T.tabBudget[c.weight] / n[c.weight]));
++    const winners = live.filter((c) => /** @type {number} */ (u.get(ck(c))) < Math.min(T.odds[c.weight] * size, T.tabBudget[c.weight] / n[c.weight]));
+     for (const c of live) if (!winners.includes(c)) outcome.set(ck(c), 'not-drawn');
+     winners.sort((a, b) => (Number(b === liarCard) - Number(a === liarCard)) || (weightRank(a) - weightRank(b))
+       || (/** @type {number} */ (u.get(ck(a))) - /** @type {number} */ (u.get(ck(b)))));

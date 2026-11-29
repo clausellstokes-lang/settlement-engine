@@ -1,0 +1,12 @@
+# READER VOICES 2 mutant `silent-families-emptied` against 3fad8a1c6 (src/domain/voices/houseFamily.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/houseFamily.js`
+--- a/src/domain/voices/houseFamily.js
++++ b/src/domain/voices/houseFamily.js
+@@ -19,7 +19,7 @@
+ export const SPEAKING_FAMILIES = Object.freeze(['workshop', 'market', 'temple', 'inn', 'hall', 'watch', 'grain', 'learning',
+   'field', 'show', 'pit', 'care', 'water']);
+ /** The families whose cards stay the surveyor's alone. */
+-export const SILENT_FAMILIES = Object.freeze(['criminal', 'works', 'exotic', 'access']);
++export const SILENT_FAMILIES = Object.freeze(['works', 'exotic', 'access']);
+ /**
+  * Named groups of the speaking families, for a reader that asks "is this house's family one of these?" (the liar's way
+  * through their own house, the chair's reading V-1 (b): `voicePlan.js :: liarOf`). A family is the voices' own key of a

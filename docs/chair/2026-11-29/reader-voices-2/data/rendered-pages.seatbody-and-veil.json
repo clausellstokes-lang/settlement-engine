@@ -1,0 +1,1175 @@
+[
+ {
+  "file": "pages-seatbody-C.jsonl",
+  "seed": "dp-hamlet-64",
+  "town": "Bailton",
+  "planSeat": "Feudal Stewardship",
+  "ownerVoices": [
+   {
+    "view": "Systems/Institutions",
+    "kind": "institution",
+    "line": "SAID.inst.inn-ordinary.2",
+    "q": "“The regulars always make room for a new face.”",
+    "by": "— Oengus Murphy, the brewster",
+    "card": "AlehouseEconomyAle brewed at home and sold out of a back room. It doubles as the hamlet's common room. Every rumour, quarrel, and bargain passes through it.Conn"
+   },
+   {
+    "view": "Systems/Institutions",
+    "kind": "institution",
+    "line": "SAID.inst.inn-ordinary.5",
+    "q": "“Unpaid bills grow longer every week.”",
+    "by": "— Deirbhile Doherty, the stable keeper",
+    "card": "Stable yardEconomyA common stable for travellers to lodge their mounts; the stableman sees to basic shoeing and feed.Connection: Stablekeeper Deirbhile DohertyB"
+   },
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.lesser-standing.1",
+    "q": "“We don't want the seat.”",
+    "by": "— Diarmuid Brennan, the steward",
+    "card": "Feudal StewardshipGovernment76▲↳3 members · first Diarmuid Brennan · second Oengus Murphy · third Deirbhile DohertyA lord's steward administers the settlement; "
+   }
+  ],
+  "shareVoices": {},
+  "powerTabHead": [
+   "Who runs this place??Who holds power and how firmly.",
+   "The powerFeudal Stewardship (dominant)",
+   "Seat held byManor Household holds the governing seat.",
+   "The seatDiarmuid Brennan, the steward",
+   "Public legitimacy",
+   "58Tolerated",
+   "Stability",
+   "Stable",
+   "The Feudal Stewardship governs Bailton. Its seat is held by Diarmuid Brennan, the steward. Bailton tolerates the Feudal Stewardship, and no more. A dispute over rights on the marsh and access to water has run for two seasons, and those on each side of it no longer speak to one another.",
+   "The Seat▲"
+  ]
+ },
+ {
+  "file": "pages-seatbody-C.jsonl",
+  "seed": "dp-town-55",
+  "town": "Deiroasis",
+  "planSeat": "Town Mayor",
+  "ownerVoices": [
+   {
+    "view": "Systems/Institutions",
+    "kind": "institution",
+    "line": "SAID.inst.workshop-ordinary.4",
+    "q": "“Customers bring their broken things in like old friends.”",
+    "by": "— Hamid al-Din, the jeweller",
+    "card": "JewellerCraftsSets precious metal and gemstones into rings, necklaces, seals, and other luxuries. The work is to commission; stones are valued, and now and then"
+   },
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.lesser-standing.6",
+    "q": "“Saying no to the people in charge may cost us later.”",
+    "by": "— Lina al-Aziz, the senior craft-guild master",
+    "card": "Town MayorOther41▼↳4 members · first Lina al-Aziz · second Mazin al-Jabbar · third Maha al-Misri"
+   },
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.seat-contested.5",
+    "q": "“Brothers on different sides still eat at the same table.”",
+    "by": "— Mazin al-Jabbar, the granary reeve",
+    "card": "Merchant Guilds↑ Holds powerMerchant31▲↳6 members · first Lina al-Aziz · second Harun al-Rahman · third Zara al-RumiEstablished merchant community; fund civic w"
+   },
+   {
+    "view": "World/NPCs",
+    "kind": "person",
+    "line": "SAID.inst.watch-ordinary.7",
+    "q": "“Not everyone who waves is glad to see the rounds go by.”",
+    "by": "— Maha al-Misri, the watch captain",
+    "card": "Town watch · third of Town MayorCaptain"
+   }
+  ],
+  "shareVoices": {},
+  "powerTabHead": [
+   "Who runs this place??Who holds power and how firmly.",
+   "The powerTown Mayor (strong)",
+   "Seat held byMerchant Guilds holds the governing seat.",
+   "The seatLina al-Aziz, the senior craft-guild master and Mayor",
+   "Public legitimacy",
+   "50Tolerated",
+   "Stability",
+   "Stable",
+   "The Town Mayor governs Deiroasis. Its seat is held by Lina al-Aziz, the senior craft-guild master and Mayor. Deiroasis tolerates the Town Mayor, and no more. The Town Mayor has been debating market levies for three months. The merchants have argued against every one of them, and nothing has been settled yet.",
+   "The Seat and Its Contenders (2)▲"
+  ]
+ },
+ {
+  "file": "pages-seatbody-C.jsonl",
+  "seed": "dp-town-101",
+  "town": "Breitenfeld",
+  "planSeat": "Town Mayor",
+  "ownerVoices": [
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.lesser-standing.3",
+    "q": "“Whoever's in charge, we'll still be here doing our work.”",
+    "by": "— Helena Hoffmann, the senior craft-guild master",
+    "card": "Town MayorOther41▼↳6 members · first Helena Hoffmann · second Berchta Schenk · third Judith Krüger"
+   },
+   {
+    "view": "World/NPCs",
+    "kind": "person",
+    "line": "SAID.inst.watch-ordinary.6",
+    "q": "“Most of the night goes on drunks, and they never pay.”",
+    "by": "— Judith Krüger, the watch captain",
+    "card": "Town watch · third of Town MayorCaptain"
+   },
+   {
+    "view": "World/Traditions",
+    "kind": "tradition",
+    "line": "SAID.trad.feast.4",
+    "q": "“Some children eat too much and are sick by morning.”",
+    "by": "— Berchta Schenk, the granary reeve",
+    "card": "⌂The Long Founding FeastFoundingKept in Seedtime, the seventh week.A feast eaten in common that marks the founding. It is overseen by the Town Mayor. Breitenfel"
+   }
+  ],
+  "shareVoices": {},
+  "powerTabHead": [
+   "Who runs this place??Who holds power and how firmly.",
+   "The powerTown Mayor (strong)",
+   "Seat held byMerchant Guilds holds the governing seat.",
+   "The seatHelena Hoffmann, the senior craft-guild master and Mayor",
+   "Public legitimacy",
+   "50Tolerated",
+   "Stability",
+   "Stable",
+   "Helena Hoffmann, the senior craft-guild master and Mayor, holds the seat of the Town Mayor. The Town Mayor governs Breitenfeld. Breitenfeld tolerates the Town Mayor, and no more. The Town Mayor has been debating market levies for three months. The merchants have argued against every one of them, and nothing has been settled yet.",
+   "The Seat and Its Contenders (2)▲"
+  ]
+ },
+ {
+  "file": "pages-seatbody-C.jsonl",
+  "seed": "dp-metropolis-70",
+  "town": "Khutulunbaliq",
+  "planSeat": "Grand Merchant Oligarchy",
+  "ownerVoices": [
+   {
+    "view": "Summary/Crisis",
+    "kind": "crisis",
+    "line": "SAID.crisis.war.3",
+    "q": "“Soldiers listen.”",
+    "by": "— Jalayir Jirgin, the watch commander",
+    "card": "Wartime.Khutulunbaliq is fighting a war it may not win. Conscription has taken a third of the working-age men. Supply caravans pass through on army requisition."
+   },
+   {
+    "view": "Systems/Institutions",
+    "kind": "institution",
+    "line": "LIE.front.trade.6",
+    "q": "“Just storage.”",
+    "by": "— Namsrai Taichiud, the sawyer",
+    "card": "SawmillCraftsA water- or ox-powered mill producing planks and beams for the construction trade. Employs a permanent crew.Connection: Master Sawyer Namsrai Taich"
+   },
+   {
+    "view": "Systems/Institutions",
+    "kind": "institution",
+    "line": "SAID.inst.any-crisismarked.4",
+    "q": "“Those who worked here still come by to ask after the place.”",
+    "by": "— Naiman Qonggirad, the master metalworker",
+    "card": "Specialized metalworkersCraftsImpairedCurtailed by the war. Armourers, swordsmiths, and jewellers, each in its own guild.Connection: Master Metalworker Naiman Q"
+   },
+   {
+    "view": "Systems/Institutions",
+    "kind": "institution",
+    "line": "SAID.inst.any-crisisunmarked.1",
+    "q": "“This place is still running, which is more than most can say.”",
+    "by": "— Yanzhima Jadaran, the master weaver",
+    "card": "Weavers/Textile workersCraftsVulnerableThe making of cloth, usually under a guild.Connection: Master Weaver Yanzhima JadaranBacksCraft GuildsMerchant GuildsServ"
+   },
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.lesser-contender.3",
+    "q": "“We want our share.”",
+    "by": "— Menggü Salji'ud, the prison warden",
+    "card": "Military/GuardContests the seatMilitary21▼↳5 members · first Jalayir Jirgin · second Dokuz Taichiud · third Onggur Bashkir"
+   },
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.lesser-contender.5",
+    "q": "“More people join us every season.”",
+    "by": "— Zanabazar Barlas, the dean",
+    "card": "Religious AuthoritiesCould contest the seatReligious14▼↳7 members · first Zanabazar Barlas · second Ergene Olqunu'ud · third Jamukha Arulad"
+   },
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.lesser-standing.1",
+    "q": "“Fair taxes and no trouble. That's all we ask.”",
+    "by": "— Enkhjargal Qonggirad, the exchange master",
+    "card": "Grand Merchant OligarchyMerchant11▼↳24 members · first Enkhjargal Qonggirad · second Jochi Arlat · third Jalayir Jirgin"
+   },
+   {
+    "view": "World/NPCs",
+    "kind": "person",
+    "line": "SAID.inst.any-crisisunmarked.8",
+    "q": "“Folk here count themselves lucky to still have the work.”",
+    "by": "— Jochi Arlat, the senior guild master",
+    "card": "Merchant guilds · second of Grand Merchant OligarchyMaster of the Guild"
+   },
+   {
+    "view": "World/NPCs",
+    "kind": "person",
+    "line": "SAID.inst.any-crisisunmarked.6",
+    "q": "“Spare supplies get lent to the house next door when they ask.”",
+    "by": "— Altankhuyag Jadaran, the senior craft-guild master",
+    "card": "Craft guilds · first of Craft GuildsMaster of the Guild"
+   },
+   {
+    "view": "World/NPCs",
+    "kind": "person",
+    "line": "SAID.inst.learning-ordinary.1",
+    "q": "“People call it idle work.”",
+    "by": "— Jalayir Mangghud, the guild archmage",
+    "card": "Mages' district · first of The EnlightenedMaster of the Guild"
+   },
+   {
+    "view": "World/Traditions",
+    "kind": "tradition",
+    "line": "SAID.trad.feast.7",
+    "q": "“Everyone stays behind to help clear up after the feast.”",
+    "by": "— Senggum Merkit, the house boss",
+    "card": "⌂The Founding FeastFoundingKept in Seedtime, the second week.A feast day kept by custom that marks the founding. It falls to the Grand Merchant Oligarchy. It go"
+   },
+   {
+    "view": "World/Traditions",
+    "kind": "tradition",
+    "line": "SAID.trad.fair.3",
+    "q": "“Debts get settled at the fair, and new ones made.”",
+    "by": "— Alaqai Tayichi'ud, the master smith",
+    "card": "⚒The Old FairForgeKept in Deepwinter, the thirteenth week.A fair kept by custom that honours the smith's craft. Its keeping falls to the blacksmiths; Alaqai Tay"
+   },
+   {
+    "view": "World/Traditions",
+    "kind": "tradition",
+    "line": "SAID.trad.any-crisis.3",
+    "q": "“Same as every year.”",
+    "by": "— Toragana Olqunu'ud, the tanner",
+    "card": "▦The Furrow FairFieldKept in Seedtime, the sixth and seventh weeks.A fair kept as of old that blesses the fields. It is held at the market squares, in the keepi"
+   },
+   {
+    "view": "World/History",
+    "kind": "tension",
+    "line": "SAID.tension.threat.5",
+    "q": "“Rumours, all day.”",
+    "by": "— Enkhbold Ongut, the lodge master",
+    "card": "External threatWord of a gathering threat split the settlement over whether to fight, treat, or fleePrepare for warSeek diplomacyFlee/hide"
+   }
+  ],
+  "shareVoices": {},
+  "powerTabHead": [
+   "Who runs this place??Who holds power and how firmly.",
+   "The powerGrand Merchant Oligarchy (minor)",
+   "Seat held byMerchant Guilds holds the governing seat.",
+   "The seatEnkhjargal Qonggirad, the exchange master and First Magnate",
+   "Public legitimacy",
+   "38Contested",
+   "Stability",
+   "Tense (requisition and conscription)",
+   "Criminal capture",
+   "Criminal: Adversarial"
+  ]
+ },
+ {
+  "file": "pages-seatbody-V.jsonl",
+  "seed": "dp-village-142",
+  "town": "Izamtun",
+  "planSeat": "Priestly Guidance",
+  "ownerVoices": [
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.lesser-standing.1",
+    "q": "“We look after our own and leave the rest alone.”",
+    "by": "— Uijah Chan, the priest",
+    "card": "Priestly GuidanceReligious58▲↳3 members · first Uijah Chan · second Kinich Kab · third Chimalxochitl KohThe priest guides the community, and disputes are brough"
+   },
+   {
+    "view": "World/Traditions",
+    "kind": "tradition",
+    "line": "SAID.trad.feast.1",
+    "q": "“The feast costs some families more than they can afford.”",
+    "by": "— Kinich Kab, the alewife",
+    "card": "⌂The Sun FeastFoundingKept in Seedtime, the third week.A feast at long tables that honours the founding. It is overseen by the Priestly Guidance. Izamtun has ke"
+   }
+  ],
+  "shareVoices": {},
+  "powerTabHead": [
+   "Who runs this place??Who holds power and how firmly.",
+   "The powerPriestly Guidance (dominant)church guidance",
+   "Seat held byReligious Authorities holds the governing seat.",
+   "The seatUijah Chan, the priest",
+   "Public legitimacy",
+   "50Tolerated",
+   "Stability",
+   "Stable",
+   "Izamtun is governed by the Priestly Guidance. Uijah Chan, the priest, holds its seat. Izamtun tolerates the Priestly Guidance, and no more. A dispute over field rotation and grazing rights has divided the village for most of this season.",
+   "The Seat▲"
+  ]
+ },
+ {
+  "file": "pages-seatbody-V.jsonl",
+  "seed": "dp-town-124",
+  "town": "Andronchori",
+  "planSeat": "Feudal Appointee",
+  "ownerVoices": [
+   {
+    "view": "Summary/Crisis",
+    "kind": "crisis",
+    "line": "SAID.crisis.seat.3",
+    "q": "“Nobody's sure which orders will still count tomorrow.”",
+    "by": "— Euphemia Exazenos, the bloc's speaker",
+    "card": "Politically Fractured.Two or three powers each run part of Andronchori, and none will give way. Daily life goes on, but nothing is done without asking whose sid"
+   },
+   {
+    "view": "Systems/Institutions",
+    "kind": "institution",
+    "line": "SAID.inst.any-crisisunmarked.3",
+    "q": "“Keeping busy helps take the mind off it.”",
+    "by": "— Kyriake Angelos, the hiring master",
+    "card": "Hireling hallAdventuringA board where torchbearers and porters sign on by the session at a day labourer's wage.Connection: Hiring Master Kyriake AngelosBacksFeu"
+   },
+   {
+    "view": "Systems/Institutions",
+    "kind": "institution",
+    "line": "SAID.inst.workshop-ordinary.8",
+    "q": "“Neighbours come in to light their lamps from the fire.”",
+    "by": "— Theophylaktos Akropolites, the potter",
+    "card": "PotterCraftsA wheel and a small kiln for domestic pottery: plates, jugs, storage vessels, made whenever clay can be had.Connection: Master Potter Theophylaktos "
+   },
+   {
+    "view": "Systems/Institutions",
+    "kind": "institution",
+    "line": "SAID.inst.any-crisisunmarked.1",
+    "q": "“This place is still running, which is more than most can say.”",
+    "by": "— Euphrosyne Iasites, the magistrate",
+    "card": "CourthouseInfrastructureBorough court for local justice.Connection: Justice Euphrosyne IasitesBacksFeudal AppointeeServicesCivil disputesCriminal trialsNotary s"
+   },
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.lesser-standing.1",
+    "q": "“Fair taxes and no trouble. That's all we ask.”",
+    "by": "— Demetrios Choniates, the lord's appointee",
+    "card": "⚠Feudal AppointeeNoble15▼↳18 members · first Demetrios Choniates · second Kyriakos Doukas · third Kallinikos Hexamilites"
+   },
+   {
+    "view": "World/Traditions",
+    "kind": "tradition",
+    "line": "SAID.trad.procession.7",
+    "q": "“Whoever falls behind gets a hand from the ones beside them.”",
+    "by": "— Kyriakos Doukas, the miller",
+    "card": "⌂The Procession of the FoundingFoundingKept in Seedtime, the eleventh week.A walking procession that remembers the founding days. The Feudal Appointee oversees "
+   },
+   {
+    "view": "World/Traditions",
+    "kind": "tradition",
+    "line": "SAID.trad.vigil.2",
+    "q": "“The vigil is the night everyone's quiet together.”",
+    "by": "— Pulcheria Bryennios, the granary reeve",
+    "card": "❦The Quiet VigilHarvestKept in Harvest, the first week.A night's vigil that is held for what the fields give. It is held at the town granary, where Pulcheria Br"
+   },
+   {
+    "view": "World/History",
+    "kind": "tension",
+    "line": "SAID.tension.rule.2",
+    "q": "“Everyone has someone they'd like to see lead next.”",
+    "by": "— Charis Kurtikios, the beast master",
+    "card": "Leadership VacuumNo one holds a firm grip on the leadership, and those who would take it are each too weak to win itRival claimants, none strong enough to winPr"
+   },
+   {
+    "view": "World/History",
+    "kind": "tension",
+    "line": "SAID.tension.trade.1",
+    "q": "“It's best not to take sides over who may sell.”",
+    "by": "— Andronikos Choniates, the master tanner",
+    "card": "Guild ConflictGuild and non-guild traders are fighting over who may sell what, and over a say in how the place is runGuild membersThose who would trade outside "
+   }
+  ],
+  "shareVoices": {},
+  "powerTabHead": [
+   "Who runs this place??Who holds power and how firmly.",
+   "The powerFeudal Appointee (suppressed)",
+   "Seat held byLanded Gentry holds the governing seat.",
+   "The seatDemetrios Choniates, the lord's appointee",
+   "Public legitimacy",
+   "18Legitimacy Crisis",
+   "Governance fractured.",
+   "Stability",
+   "Fractured — no stable governing authority",
+   "Andronchori is governed by the Feudal Appointee. Demetrios Choniates, the lord's appointee, holds its seat. Few in Andronchori still accept the Feudal Appointee's right to rule. Poverty and insecurity have cost it its standing. The Independent Bloc claims the right to rule by other means, and no longer comes to the hall's meetings. Each side makes its own decisions now, and the others overturn them within days."
+  ]
+ },
+ {
+  "file": "pages-seatbody-V.jsonl",
+  "seed": "dp-metropolis-27",
+  "town": "Sahlmandi",
+  "planSeat": "Grand Merchant Senate",
+  "ownerVoices": [
+   {
+    "view": "Systems/Institutions",
+    "kind": "institution",
+    "line": "LIE.retainer.3",
+    "q": "“Nobody worth watching ever comes through here.”",
+    "by": "— Zayn al-Mawsili, the midwife",
+    "card": "MidwifeCraftsSees mothers through childbirth, works the difficult deliveries, and tends the ordinary complaints of women. The most-used healer anywhere.Connecti"
+   },
+   {
+    "view": "Systems/Institutions",
+    "kind": "institution",
+    "line": "SAID.inst.hall-ordinary.3",
+    "q": "“Every new rule posted means another fee for someone.”",
+    "by": "— Ahmed al-Rumi, the crier",
+    "card": "Town crierGovernmentOfficial announcer who reads proclamations, market prices, and news at fixed times in the market squares. Employed by the city or a guild.Co"
+   },
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.lesser-standing.3",
+    "q": "“Whoever rules, there's always work for us and someone to pay for it.”",
+    "by": "— Samir al-Masri, the exchange master",
+    "card": "Grand Merchant SenateMerchant28▼↳25 members · first Samir al-Masri · second Rabab ibn Hajar · third Wajiha al-Farabi"
+   },
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.lesser-contender.6",
+    "q": "“The young ones say too much in front of strangers.”",
+    "by": "— Saida al-Fasi, the senior abbess",
+    "card": "Religious AuthoritiesContests the seatReligious10▼↳7 members · first Irfan ibn Rushd · second Saida al-Fasi · third Lujain al-Umayyad"
+   },
+   {
+    "view": "World/NPCs",
+    "kind": "person",
+    "line": "SAID.inst.workshop-ordinary.2",
+    "q": "“The apprentices get the easy work first, so they don't lose heart.”",
+    "by": "— Badr al-Zubayri, the master smith",
+    "card": "Blacksmiths · member of Craft GuildsSmith-master"
+   },
+   {
+    "view": "World/Traditions",
+    "kind": "tradition",
+    "line": "SAID.trad.feast.1",
+    "q": "“The feast costs some families more than they can afford.”",
+    "by": "— Wajiha al-Farabi, the theatre manager",
+    "card": "⌂The Founding FeastFoundingKept in Seedtime, the thirteenth week, into Highsun.A feast shared among neighbours that remembers the founding days. The Grand Merch"
+   },
+   {
+    "view": "World/Traditions",
+    "kind": "tradition",
+    "line": "SAID.trad.feast.3",
+    "q": "“Neighbours lend each other pans and dishes for the feast.”",
+    "by": "— Rabab ibn Hajar, the banker",
+    "card": "⚖The Feast of the MarketMarketKept in Highsun, the second week.A feast at long tables that celebrates the market. It takes place at the market squares; it falls"
+   },
+   {
+    "view": "World/History",
+    "kind": "tension",
+    "line": "SAID.tension.trade.3",
+    "q": "“Some sellers are being watched for selling without leave.”",
+    "by": "— Wajiha al-Waqqas, the master weaver",
+    "card": "Guild ConflictGuild and non-guild traders are fighting over who may sell what, and over a say in how the place is runGuild membersThose who would trade outside "
+   },
+   {
+    "view": "World/History",
+    "kind": "tension",
+    "line": "SAID.tension.calamity.3",
+    "q": "“The old ones keep telling the children what to do if it comes.”",
+    "by": "— Imad al-Tabari, the senior guild master",
+    "card": "Great floodRising water is the settlement's standing fear, and every wet season reopens the quarrel over who must dig the ditches, who keeps the low ground, and"
+   },
+   {
+    "view": "World/History",
+    "kind": "tension",
+    "line": "SAID.tension.neighbours.6",
+    "q": "“Nobody talks freely now.”",
+    "by": "— Nabil al-Maghribi, the mint master",
+    "card": "Infiltration FearmajorTalk of enemy agents in the settlement, some of it true, spread suspicion and turned neighbours to informing on one anotherSecurity hardli"
+   }
+  ],
+  "shareVoices": {},
+  "powerTabHead": [
+   "Who runs this place??Who holds power and how firmly.",
+   "The powerGrand Merchant Senate (strong)",
+   "Seat held byMerchant Guilds holds the governing seat.",
+   "The seatSamir al-Masri, the exchange master and Doge",
+   "Public legitimacy",
+   "65Approved",
+   "Stability",
+   "Fragile (private security above the public law); monsters on the roads",
+   "Sahlmandi is governed by the Grand Merchant Senate. Samir al-Masri, the exchange master and Doge, holds its seat. The Grand Merchant Senate has the approval of Sahlmandi. Prosperity earned it. A guild's private soldiers arrested a rival's factor. The watch is refusing to intervene in what they call a 'merchant matter'.",
+   "The Seat and Its Contenders (4)▲"
+  ]
+ },
+ {
+  "file": "pages-veil-C.jsonl",
+  "seed": "dp-thorp-20",
+  "town": "Oxtepan",
+  "planSeat": "Elder Council",
+  "ownerVoices": [
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.seat-secure.9",
+    "q": "“Round the table, we talk it through until all agree.”",
+    "by": "— Huitzil Chuc, the head shepherd",
+    "card": "Elder Council↑ Holds powerGovernment100▲↳1 member · first Huitzil ChucRespected elders guide the community; authority is moral and traditional rather than forma"
+   }
+  ],
+  "shareVoices": {
+   "pshare": 0,
+   "dshare": 0,
+   "vshare": 0,
+   "vdshare": 0,
+   "pview": 0
+  },
+  "powerTabHead": [
+   "Who runs this place??Who holds power and how firmly.",
+   "The powerElder Council (dominant)",
+   "The seatHuitzil Chuc, the head shepherd and Elder",
+   "Public legitimacy",
+   "65Approved",
+   "Stability",
+   "Stable",
+   "Oxtepan is governed by the Elder Council. Huitzil Chuc, the head shepherd and Elder, holds its seat. The Elder Council has the approval of Oxtepan. Prosperity earned it. A dispute over rights on the marsh and access to water has run for two seasons, and those on each side of it no longer speak to one another.",
+   "The Seat▲",
+   "Who holds and who contests the seat. Open a power to see the institutions behind it."
+  ]
+ },
+ {
+  "file": "pages-veil-C.jsonl",
+  "seed": "dp-thorp-28",
+  "town": "Kallichori",
+  "planSeat": "Household Council",
+  "ownerVoices": [
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.seat-secure.9",
+    "q": "“We argue, then we decide.”",
+    "by": "— Ioanna Attaleiates, the head shepherd",
+    "card": "Household Council↑ Holds powerGovernment100▲↳1 member · first Ioanna AttaleiatesSettlement governed by heads of household; decisions by informal consensus among"
+   }
+  ],
+  "shareVoices": {
+   "pshare": 0,
+   "dshare": 0,
+   "vshare": 0,
+   "vdshare": 0,
+   "pview": 0
+  },
+  "powerTabHead": [
+   "Who runs this place??Who holds power and how firmly.",
+   "The powerHousehold Council (dominant)",
+   "The seatIoanna Attaleiates, the head shepherd and Household Elder",
+   "Public legitimacy",
+   "59Tolerated",
+   "Stability",
+   "Stable",
+   "Kallichori is governed by the Household Council. Ioanna Attaleiates, the head shepherd and Household Elder, holds its seat. Kallichori tolerates the Household Council, and no more. A dispute over grazing rights and water access has run for two seasons, and those on each side of it no longer speak to one another.",
+   "The Seat▲",
+   "Who holds and who contests the seat. Open a power to see the institutions behind it."
+  ]
+ },
+ {
+  "file": "pages-veil-C.jsonl",
+  "seed": "dp-thorp-42",
+  "town": "Mingjin",
+  "planSeat": "Household Council",
+  "ownerVoices": [
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.seat-secure.9",
+    "q": "“Round the table, we talk it through until all agree.”",
+    "by": "— Jiyeon Wu, the head shepherd",
+    "card": "Household Council↑ Holds powerGovernment100▲↳1 member · first Jiyeon WuSettlement governed by heads of household; decisions by informal consensus among property"
+   }
+  ],
+  "shareVoices": {
+   "pshare": 0,
+   "dshare": 0,
+   "vshare": 0,
+   "vdshare": 0,
+   "pview": 0
+  },
+  "powerTabHead": [
+   "Who runs this place??Who holds power and how firmly.",
+   "The powerHousehold Council (dominant)",
+   "The seatJiyeon Wu, the head shepherd and Household Elder",
+   "Public legitimacy",
+   "58Tolerated",
+   "Stability",
+   "Stable",
+   "Jiyeon Wu, the head shepherd and Household Elder, holds the seat of the Household Council. The Household Council governs Mingjin. Mingjin tolerates the Household Council, and no more.",
+   "The Seat▲",
+   "Who holds and who contests the seat. Open a power to see the institutions behind it."
+  ]
+ },
+ {
+  "file": "pages-veil-C.jsonl",
+  "seed": "dp-thorp-62",
+  "town": "Al-bazaar",
+  "planSeat": "Elder Council",
+  "ownerVoices": [
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.seat-secure.9",
+    "q": "“We argue, then we decide.”",
+    "by": "— Faris al-Aziz, the head shepherd",
+    "card": "Elder Council↑ Holds powerGovernment100▲↳1 member · first Faris al-AzizRespected elders guide the community; authority is moral and traditional rather than form"
+   }
+  ],
+  "shareVoices": {
+   "pshare": 0,
+   "dshare": 0,
+   "vshare": 0,
+   "vdshare": 0,
+   "pview": 0
+  },
+  "powerTabHead": [
+   "Who runs this place??Who holds power and how firmly.",
+   "The powerElder Council (dominant)",
+   "The seatFaris al-Aziz, the head shepherd and Elder",
+   "Public legitimacy",
+   "68Approved",
+   "Stability",
+   "Stable",
+   "Faris al-Aziz, the head shepherd and Elder, holds the seat of the Elder Council. The Elder Council governs Al-bazaar. The Elder Council has the approval of Al-bazaar. Prosperity earned it. Al-bazaar has endured for centuries, and its people give the Elder Council some of the credit.",
+   "The Seat▲",
+   "Who holds and who contests the seat. Open a power to see the institutions behind it."
+  ]
+ },
+ {
+  "file": "pages-veil-C.jsonl",
+  "seed": "dp-thorp-93",
+  "town": "Nikephchorion",
+  "planSeat": "Household Council",
+  "ownerVoices": [
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.seat-secure.9",
+    "q": "“We argue, then we decide.”",
+    "by": "— Apokaukos Alexios, the head shepherd",
+    "card": "Household Council↑ Holds powerGovernment100▲↳1 member · first Apokaukos AlexiosSettlement governed by heads of household; decisions by informal consensus among "
+   }
+  ],
+  "shareVoices": {
+   "pshare": 0,
+   "dshare": 0,
+   "vshare": 0,
+   "vdshare": 0,
+   "pview": 0
+  },
+  "powerTabHead": [
+   "Who runs this place??Who holds power and how firmly.",
+   "The powerHousehold Council (dominant)",
+   "The seatApokaukos Alexios, the head shepherd and Household Elder",
+   "Public legitimacy",
+   "65Approved",
+   "Stability",
+   "Stable",
+   "The Household Council governs Nikephchorion. Its seat is held by Apokaukos Alexios, the head shepherd and Household Elder. The Household Council has the approval of Nikephchorion. Prosperity earned it.",
+   "The Seat▲",
+   "Who holds and who contests the seat. Open a power to see the institutions behind it."
+  ]
+ },
+ {
+  "file": "pages-veil-C.jsonl",
+  "seed": "dp-hamlet-89",
+  "town": "Bellavilla",
+  "planSeat": "Free Elder Council",
+  "ownerVoices": [
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.seat-secure.9",
+    "q": "“Round the table, we talk it through until all agree.”",
+    "by": "— Vetus Aurelius, the eldest",
+    "card": "Free Elder Council↑ Holds powerGovernment100▲↳1 member · first Vetus AureliusThe elders of the hamlet decide things together, and none of them rules alone."
+   }
+  ],
+  "shareVoices": {
+   "pshare": 0,
+   "dshare": 0,
+   "vshare": 0,
+   "vdshare": 0,
+   "pview": 0
+  },
+  "powerTabHead": [
+   "Who runs this place??Who holds power and how firmly.",
+   "The powerFree Elder Council (dominant)",
+   "The seatVetus Aurelius, the eldest",
+   "Public legitimacy",
+   "50Tolerated",
+   "Stability",
+   "Stable",
+   "The Free Elder Council governs Bellavilla. Its seat is held by Vetus Aurelius, the eldest. Bellavilla tolerates the Free Elder Council, and no more. A dispute over grazing rights and water access has run for two seasons, and the families on each side no longer speak to one another.",
+   "The Seat▲",
+   "Who holds and who contests the seat. Open a power to see the institutions behind it."
+  ]
+ },
+ {
+  "file": "pages-veil-C.jsonl",
+  "seed": "dp-village-27",
+  "town": "Goraka",
+  "planSeat": "Elected Reeve",
+  "ownerVoices": [
+   {
+    "view": "Systems/Institutions",
+    "kind": "institution",
+    "line": "SAID.inst.inn-ordinary.9",
+    "q": "“Strangers get the same welcome as anyone else here.”",
+    "by": "— Aleksander Popov, the stable keeper",
+    "card": "Stable masterEconomyMaintains stabling, trains horses for riding and draft work. Essential for any settlement on a road.Connection: Stablekeeper Aleksander Popo"
+   },
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.seat-contested.8",
+    "q": "“Old stories about the rivals are being told again, and worse.”",
+    "by": "— Nikolai Lebedev, the priest",
+    "card": "Elected Reeve↑ Holds powerGovernment58▲↳6 members · first Nedko Gusev · second Aleksander Popov · third Vira DavydovOne of the peasantry, elected by the rest, m"
+   },
+   {
+    "view": "World/History",
+    "kind": "tension",
+    "line": "SAID.tension.money.4",
+    "q": "“Work gets done, and the pay comes weeks later, if at all.”",
+    "by": "— Radoslav Andreyev, the smith",
+    "card": "External DebtmajorThe settlement had borrowed heavily from a foreign power now ready to call the debt inDebtors who took the loansThose who will bear the costTh"
+   }
+  ],
+  "shareVoices": {
+   "pshare": 0,
+   "dshare": 0,
+   "vshare": 0,
+   "vdshare": 0,
+   "pview": 0
+  },
+  "powerTabHead": [
+   "Who runs this place??Who holds power and how firmly.",
+   "The powerElected Reeve (dominant)",
+   "The seatNedko Gusev, the fishmonger and Reeve",
+   "Public legitimacy",
+   "65Approved",
+   "Stability",
+   "Stable",
+   "Goraka is governed by the Elected Reeve. Nedko Gusev, the fishmonger and Reeve, holds its seat. The Elected Reeve has the approval of Goraka. Prosperity earned it. A dispute over rights on the marsh and access to water has run for two seasons, and those on each side of it no longer speak to one another.",
+   "The Seat and Its Contenders (2)▲",
+   "Who holds and who contests the seat. Open a power to see the institutions behind it."
+  ]
+ },
+ {
+  "file": "pages-veil-C.jsonl",
+  "seed": "dp-town-43",
+  "town": "Aryapeta",
+  "planSeat": "Town Mayor",
+  "ownerVoices": [
+   {
+    "view": "Systems/Institutions",
+    "kind": "institution",
+    "line": "SAID.inst.workshop-ordinary.3",
+    "q": "“Every order waits on materials that cost more each time.”",
+    "by": "— Jyoti Joshi, the cobbler",
+    "card": "Cobbler's guildCraftsOrganised shoemakers producing boots, shoes, and sandals for the urban population. Strictly regulated quality.Connection: Cobbler Jyoti Jos"
+   },
+   {
+    "view": "Systems/Institutions",
+    "kind": "institution",
+    "line": "SAID.inst.inn-ordinary.5",
+    "q": "“Hard to say who will ever pay what they owe.”",
+    "by": "— Dhara Jha, the innkeeper",
+    "card": "InnsEconomyBeds for merchants on the road.Connection: Host Dhara JhaBacksMerchant GuildsServicesAccommodationMeals and drink"
+   },
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.seat-contested.6",
+    "q": "“People hope the losing side is treated kindly when it's over.”",
+    "by": "— Yudhisthir Kumar, the cartographer",
+    "card": "Merchant Guilds↑ Holds powerMerchant21▼↳7 members · first Lalita Roy · second Harihara Joshi · third Sanjiv Gupta"
+   },
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.lesser-contender.5",
+    "q": "“We'll see how things stand after the next change.”",
+    "by": "— Amitabh Nayak, the watch captain",
+    "card": "Military/GuardCould contest the seatMilitary20▼↳2 members · first Kailash Naidu · second Amitabh Nayak"
+   },
+   {
+    "view": "World/NPCs",
+    "kind": "person",
+    "line": "SAID.inst.market-ordinary.7",
+    "q": "“The children learn their numbers counting coins here.”",
+    "by": "— Lalita Roy, the senior guild master",
+    "card": "Merchant guilds · Mayor, first of Town Mayor · first of Merchant GuildsMaster of the Guild"
+   },
+   {
+    "view": "World/NPCs",
+    "kind": "person",
+    "line": "SAID.inst.market-ordinary.4",
+    "q": "“Arguments over change, all day.”",
+    "by": "— Harihara Joshi, the pawnbroker",
+    "card": "Pawnbroker · second of Merchant GuildsPawnmaster"
+   },
+   {
+    "view": "World/NPCs",
+    "kind": "person",
+    "line": "SAID.inst.inn-ordinary.9",
+    "q": "“Strangers get the same welcome as anyone else here.”",
+    "by": "— Ananya Deshpande, the bath-keeper",
+    "card": "Public bathhouse · member of Town MayorBath-Keeper"
+   },
+   {
+    "view": "World/Traditions",
+    "kind": "tradition",
+    "line": "SAID.trad.procession.4",
+    "q": "“Who carries the big banner is decided quietly, by a few.”",
+    "by": "— Prakash Desai, the granary reeve",
+    "card": "▦The Monsoon ProcessionFieldKept in Seedtime, the eighth and ninth weeks.A walking procession that blesses the fields."
+   }
+  ],
+  "shareVoices": {
+   "pshare": 0,
+   "dshare": 0,
+   "vshare": 0,
+   "vdshare": 0,
+   "pview": 0
+  },
+  "powerTabHead": [
+   "Who runs this place??Who holds power and how firmly.",
+   "The powerTown Mayor (strong)",
+   "Seat held byMerchant Guilds holds the governing seat.",
+   "The seatLalita Roy, the senior guild master and Mayor",
+   "Public legitimacy",
+   "58Tolerated",
+   "Stability",
+   "Stable",
+   "The Town Mayor governs Aryapeta. Its seat is held by Lalita Roy, the senior guild master and Mayor. Aryapeta tolerates the Town Mayor, and no more. The Town Mayor has been debating market levies for three months. The merchants have argued against every one of them, and nothing has been settled yet.",
+   "The Seat and Its Contenders (4)▲"
+  ]
+ },
+ {
+  "file": "pages-veil-V.jsonl",
+  "seed": "dp-thorp-42",
+  "town": "Stredgorod",
+  "planSeat": "Household Council",
+  "ownerVoices": [
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.seat-secure.9",
+    "q": "“Round the table, we talk it through until all agree.”",
+    "by": "— Bojana Morozov, the head shepherd",
+    "card": "Household Council↑ Holds powerGovernment100▲↳1 member · first Bojana MorozovSettlement governed by heads of household; decisions by informal consensus among pro"
+   }
+  ],
+  "shareVoices": {
+   "pshare": 0,
+   "dshare": 0,
+   "vshare": 0,
+   "vdshare": 0,
+   "pview": 0
+  },
+  "powerTabHead": [
+   "Who runs this place??Who holds power and how firmly.",
+   "The powerHousehold Council (dominant)",
+   "The seatBojana Morozov, the head shepherd and Household Elder",
+   "Public legitimacy",
+   "58Tolerated",
+   "Stability",
+   "Stable",
+   "Bojana Morozov, the head shepherd and Household Elder, holds the seat of the Household Council. The Household Council governs Stredgorod. Stredgorod tolerates the Household Council, and no more. The most devout households want a say over who may trade and when, and not everyone here agrees.",
+   "The Seat▲",
+   "Who holds and who contests the seat. Open a power to see the institutions behind it."
+  ]
+ },
+ {
+  "file": "pages-veil-V.jsonl",
+  "seed": "dp-thorp-62",
+  "town": "Novavicus",
+  "planSeat": "Elder Council",
+  "ownerVoices": [
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.seat-secure.9",
+    "q": "“We argue, then we decide.”",
+    "by": "— Hadrian Aquila, the head shepherd",
+    "card": "Elder Council↑ Holds powerGovernment100▲↳1 member · first Hadrian AquilaRespected elders guide the community; authority is moral and traditional rather than for"
+   }
+  ],
+  "shareVoices": {
+   "pshare": 0,
+   "dshare": 0,
+   "vshare": 0,
+   "vdshare": 0,
+   "pview": 0
+  },
+  "powerTabHead": [
+   "Who runs this place??Who holds power and how firmly.",
+   "The powerElder Council (dominant)",
+   "The seatHadrian Aquila, the head shepherd and Elder",
+   "Public legitimacy",
+   "65Approved",
+   "Stability",
+   "Stable",
+   "Hadrian Aquila, the head shepherd and Elder, holds the seat of the Elder Council. The Elder Council governs Novavicus. The Elder Council has the approval of Novavicus. Prosperity earned it.",
+   "The Seat▲",
+   "Who holds and who contests the seat. Open a power to see the institutions behind it."
+  ]
+ },
+ {
+  "file": "pages-veil-V.jsonl",
+  "seed": "dp-thorp-93",
+  "town": "Wuyuan",
+  "planSeat": "Household Council",
+  "ownerVoices": [
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.seat-secure.9",
+    "q": "“We don't always agree, but we never say so outside.”",
+    "by": "— Wenhao Li, the eldest householder",
+    "card": "Household Council↑ Holds powerGovernment100▲↳1 member · first Wenhao LiSettlement governed by heads of household; decisions by informal consensus among property"
+   }
+  ],
+  "shareVoices": {
+   "pshare": 0,
+   "dshare": 0,
+   "vshare": 0,
+   "vdshare": 0,
+   "pview": 0
+  },
+  "powerTabHead": [
+   "Who runs this place??Who holds power and how firmly.",
+   "The powerHousehold Council (dominant)",
+   "The seatWenhao Li, the eldest householder",
+   "Public legitimacy",
+   "50Tolerated",
+   "Stability",
+   "Stable",
+   "The Household Council governs Wuyuan. Its seat is held by Wenhao Li, the eldest householder. Wuyuan tolerates the Household Council, and no more. A dispute over water access has run for two seasons, and those on each side of it no longer speak to one another.",
+   "The Seat▲",
+   "Who holds and who contests the seat. Open a power to see the institutions behind it."
+  ]
+ },
+ {
+  "file": "pages-veil-V.jsonl",
+  "seed": "dp-hamlet-89",
+  "town": "Deirnagar",
+  "planSeat": "Free Elder Council",
+  "ownerVoices": [
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.seat-secure.9",
+    "q": "“Round the table, we talk it through until all agree.”",
+    "by": "— Wajiha al-Hassan, the boat-master",
+    "card": "Free Elder Council↑ Holds powerGovernment100▲↳2 members · first Wajiha al-Hassan · second Nureddin ibn KhalidThe elders of the hamlet decide things together, an"
+   },
+   {
+    "view": "World/Traditions",
+    "kind": "tradition",
+    "line": "SAID.trad.feast.6",
+    "q": "“Feeding the lonely ones always falls on the same few houses.”",
+    "by": "— Nureddin ibn Khalid, the salt master",
+    "card": "⚓The Silk FeastFirst LandingKept in Seedtime, the ninth week.A feast shared among neighbours that honours the first boats to come ashore. It falls to the Free E"
+   }
+  ],
+  "shareVoices": {
+   "pshare": 0,
+   "dshare": 0,
+   "vshare": 0,
+   "vdshare": 0,
+   "pview": 0
+  },
+  "powerTabHead": [
+   "Who runs this place??Who holds power and how firmly.",
+   "The powerFree Elder Council (dominant)",
+   "The seatWajiha al-Hassan, the boat-master and Elder",
+   "Public legitimacy",
+   "65Approved",
+   "Stability",
+   "Stable",
+   "The Free Elder Council governs Deirnagar. Its seat is held by Wajiha al-Hassan, the boat-master and Elder. Prosperity has earned the Free Elder Council the approval of Deirnagar. A dispute over rights on the shore and access to water has run for two seasons, and those on each side of it no longer speak to one another.",
+   "The Seat▲",
+   "Who holds and who contests the seat. Open a power to see the institutions behind it."
+  ]
+ },
+ {
+  "file": "pages-veil-V.jsonl",
+  "seed": "dp-village-80",
+  "town": "Chandragarh",
+  "planSeat": "Elected Reeve",
+  "ownerVoices": [
+   {
+    "view": "Systems/Institutions",
+    "kind": "institution",
+    "line": "SAID.inst.any-short.1",
+    "q": "“Nobody will say where the coal has gone.”",
+    "by": "— Akash Jain, the mine captain",
+    "card": "MineEconomyShort of coal. A shaft or excavation to extract iron ore, coal, or stone. Requires capital and organisation a thorp cannot sustain, but a village nea"
+   },
+   {
+    "view": "Systems/Institutions",
+    "kind": "institution",
+    "line": "SAID.inst.inn-ordinary.9",
+    "q": "“Strangers get the same welcome as anyone else here.”",
+    "by": "— Mandakini Acharya, the horse-coper",
+    "card": "Pack animal traderEconomyBuys and sells mules, donkeys, and draft horses. Rents animals to travellers and merchants who need load-carrying capacity for the road"
+   },
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.lesser-standing.8",
+    "q": "“None of our business.”",
+    "by": "— Devayani Ahuja, the tanner",
+    "card": "Elected ReeveGovernment41▼↳5 members · first Akash Jain · second Sita Banerjee · third Devayani Ahuja"
+   },
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.seat-contested.5",
+    "q": "“Families are careful which side their young ones are seen with.”",
+    "by": "— Sita Banerjee, the miller",
+    "card": "Merchant Guilds↑ Holds powerMerchant32▲↳11 members · first Akash Jain · second Jatin Das · third Krishna DixitDominant commercial class at a trade nexus; they s"
+   },
+   {
+    "view": "World/NPCs",
+    "kind": "person",
+    "line": "SAID.inst.water-ordinary.1",
+    "q": "“Nobody goes out on the water without telling someone first.”",
+    "by": "— Shanti Ahuja, the master fishmonger",
+    "card": "Fish market · member of Merchant GuildsMaster Fishmonger"
+   },
+   {
+    "view": "World/Traditions",
+    "kind": "tradition",
+    "line": "SAID.trad.fair.1",
+    "q": "“The fair brings in as much as the rest of the season.”",
+    "by": "— Anita Ahuja, the alewife",
+    "card": "✒The Fair of the CharterCharterKept in Seedtime, the fifth week.A fair of stalls and trading that remembers the charter. It is overseen by the Elected Reeve. It"
+   }
+  ],
+  "shareVoices": {
+   "pshare": 0,
+   "dshare": 0,
+   "vshare": 0,
+   "vdshare": 0,
+   "pview": 0
+  },
+  "powerTabHead": [
+   "Who runs this place??Who holds power and how firmly.",
+   "The powerElected Reeve (strong)",
+   "Seat held byMerchant Guilds holds the governing seat.",
+   "The seatAkash Jain, the mine captain and Reeve",
+   "Public legitimacy",
+   "70Approved",
+   "Stability",
+   "Vulnerable (prosperous but underdefended)",
+   "The Elected Reeve governs Chandragarh. Its seat is held by Akash Jain, the mine captain and Reeve. Prosperity has earned the Elected Reeve the approval of Chandragarh. The church is demanding veto power over council appointments. The Elected Reeve has not yet refused publicly.",
+   "The Seat and Its Contenders (2)▲"
+  ]
+ },
+ {
+  "file": "pages-veil-V.jsonl",
+  "seed": "dp-town-17",
+  "town": "Llanham",
+  "planSeat": "Merchant Council",
+  "ownerVoices": [
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.lesser-standing.4",
+    "q": "“When someone falls ill, the rest cover their work.”",
+    "by": "— Giolla MacNamara, the watch captain",
+    "card": "Merchant CouncilMerchant42▼↳8 members · first Pól O'Flaherty · second Bé Bhinn O'Meara · third Kieran Byrne"
+   },
+   {
+    "view": "Systems/Power",
+    "kind": "power",
+    "line": "SAID.power.seat-contested.1",
+    "q": "“Rivals for the seat are meeting quietly, people say.”",
+    "by": "— Rory Roche, the innkeeper",
+    "card": "Merchant Guilds↑ Holds powerMerchant33▼↳5 members · first Moira O'Connor · second Malcolm Clifford · third Muirenn Roche"
+   },
+   {
+    "view": "World/NPCs",
+    "kind": "person",
+    "line": "SAID.inst.inn-ordinary.8",
+    "q": "“Clean bedding for every guest means washing every single day.”",
+    "by": "— Peig Byrne, the coaching-inn keeper",
+    "card": "Coaching inn · member of Merchant CouncilInnkeeper"
+   },
+   {
+    "view": "World/NPCs",
+    "kind": "person",
+    "line": "SAID.inst.inn-ordinary.9",
+    "q": "“Strangers get the same welcome as anyone else here.”",
+    "by": "— Credhe Hayes, the bath-keeper",
+    "card": "Public bathhouse · member of Merchant CouncilBath-Keeper"
+   },
+   {
+    "view": "World/Traditions",
+    "kind": "tradition",
+    "line": "SAID.trad.feast.1",
+    "q": "“Even the poorest family brings something to the feast.”",
+    "by": "— Bé Bhinn O'Meara, the granary reeve",
+    "card": "⌂The Long FeastFoundingKept in Seedtime, the eighth week.A feast shared among neighbours that honours the founding. It falls to the Merchant Council. Llanham ha"
+   },
+   {
+    "view": "World/Traditions",
+    "kind": "tradition",
+    "line": "SAID.trad.feast.2",
+    "q": "“Plenty of drink goes round, and someone always pays for it after.”",
+    "by": "— Étaín Sweetman, the master smith",
+    "card": "▦The Hallowed FeastFieldKept in Seedtime, the ninth week.A feast at long tables that blesses the furrows."
+   },
+   {
+    "view": "World/Traditions",
+    "kind": "tradition",
+    "line": "SAID.trad.feast.8",
+    "q": "“The families don't always like who paired off with whom.”",
+    "by": "— Dervla O'Gorman, the post's master",
+    "card": "✿The Greening FeastGreeningKept in the same week as The Long Feast.A feast at long tables that honours the first green of the year."
+   },
+   {
+    "view": "World/History",
+    "kind": "tension",
+    "line": "SAID.tension.rule.7",
+    "q": "“Speaking out has cost some people their living.”",
+    "by": "— Ruadh Murray, the cobbler",
+    "card": "Popular uprisingThe common people are pressing those in charge over guild recognition and fair wages, and each dispute grows louder than the lastThose pressing "
+   }
+  ],
+  "shareVoices": {
+   "pshare": 0,
+   "dshare": 0,
+   "vshare": 0,
+   "vdshare": 0,
+   "pview": 0
+  },
+  "powerTabHead": [
+   "Who runs this place??Who holds power and how firmly.",
+   "The powerMerchant Council (dominant)merchant sway",
+   "Seat held byMerchant Guilds holds the governing seat.",
+   "The seatPól O'Flaherty, the senior guild master and Burgomaster",
+   "Public legitimacy",
+   "67Approved",
+   "Stability",
+   "Vulnerable (prosperous but underdefended)",
+   "The Merchant Council governs Llanham. Its seat is held by Pól O'Flaherty, the senior guild master and Burgomaster. Prosperity has earned the Merchant Council the approval of Llanham. Two rival guilds are contesting control of the main trade route. Neither side will back down and the Merchant Council is avoiding the question.",
+   "The Seat and Its Contenders (3)▲"
+  ]
+ }
+]

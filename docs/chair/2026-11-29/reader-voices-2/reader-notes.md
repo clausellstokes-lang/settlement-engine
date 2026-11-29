@@ -3,6 +3,48 @@
 Every hour here is read from `date -u` in the command that wrote the line. CONFIRMED = I executed it; PLAUSIBLE = I read it.
 Started 2026-11-29 03:08 UTC.
 
+## THE STATE OF THIS READ, FOR A READER WHO PICKS IT UP FROM THE BRANCH ALONE (written 05:45 UTC, at the builder's tip 3fad8a1c6 on `lane/survey-voices-wip-2026-11-28`)
+THE VERDICT IS NOT GIVEN YET: the chair asked for my FINAL on the tip that holds every cure, and four are still to come.
+Beside these notes: `tools/` (every probe, with `tools/README.md`: the layout and how to run each), `mutants/` (48 mutants
+as patches against 3fad8a1c6, with my three result tables), `data/` (the lists of towns behind each finding and the
+outputs the sections quote).
+
+**THE FINDINGS SO FAR, BY NUMBER (the section that holds each; CONFIRMED by a run of mine unless marked):**
+| # | the finding | where | status at 3fad8a1c6 |
+|---|---|---|---|
+| 1 | V-4 (J) never cured its red-first quote: a power the page calls no one body printed "Their people always turn out…" (C dp-thorp-70) | 8 | CURED by V-9 (1), 7ea229152 + d4e37aa97. RE-CHECKED by me at the plan level at 67aa65f8d, fb28eb1f8, 3fad8a1c6 (the 14 cards read; the test reds on my mutant). Pages at the last tip: not rendered yet |
+| 2 | `seat-secure.9` ("Round the table…") on a one-man seat: 7 of 26 prints | 8 | CURED by V-9 (2), 67aa65f8d. RE-CHECKED at the plan level (10 prints, all on the two consensus houses). Two of its mutants survive and print the same (26) |
+| 3 | V-6-a's list held half the gap cards | 4 | CURED, 43204cf18: its 30 cards are my 30, card for card (24) |
+| 4 | `couldSay` asked the door without the lines taken: a speaker could be spent on nothing. By construction; my 150 two-rising towns: 29 `no-line` | 5, 15 | CURED in two steps: V-9 (3) `crisis.rising.6` (7e51acb1b; my 150 to 0, measured at fb28eb1f8), then, after V-9 (4)'s own line made V dp-village-80 `no-line` (25), V-9 (12) at 3fad8a1c6. RE-CHECKED (30) |
+| 5 | the old test "STABLE UNDER A POOL EDIT" asserts the rule V-6 amended (its own edit fails on 36 of 900, 26 of 900 at d9fcec972) | 9, 20 | OPEN (the chair's "items 5 to 9") |
+| 6 | V-6-b (ii) named neither the cap nor the floor; its third link was tab order | 3 | CURED in the test at 3fad8a1c6 (five links named). RE-CHECKED: 37,496 plants, no speaker outside the chain (30) |
+| 7 | `cardsOf.js`'s head gives a wrong cause for what a rename moves, and stale counts | 10 | OPEN |
+| 8 | `voicesNoLineLimit`'s `fewestOf` read no card word (a welcoming keeper of a bedless house: one line, the table said 8) | 12 | MOOT: the table is removed at 3fad8a1c6 |
+| 9 | V-8 (2) asked what the Institutions tab SHOWS of a ruined house: said nowhere (it shows the card whole, unmarked, the slot empty) | 11 | OPEN |
+| 10 | a reading: form (C) put "With shutters closed all day, business happens at the back door." in seat members' mouths on every insurgency card | 6, 11 | OPEN; `.6` T now takes its place on four (25) |
+| 11 | MUTANTS (g): 4 of my first 40 survive and are rules no test holds: the liar's standing-house clause (the brief's own), `couldSay`'s tier argument, V-1 (a)'s exclude, the `trade` family group | 23 | OPEN (sent 04:49 UTC). Of the cures' mutants: V-9 (12)'s guard (b) is reached by no test; 14 of the 20 table-government ids are held by no test (26, 30) |
+| 12 | THE GOVERNING BODY's OWN CARD SPEAKS AS A BYSTANDER where the ruler holds the seat of another named power: quoted on 95 and 94 towns, "We don't want the seat." signed by the steward who holds it. Predates the delta | 18 | OPEN: the chair's V-9 (10), "measure first". Unchanged at 3fad8a1c6 (`data/splitseat2.3fad8a1c6.json`) |
+| 13 | V-4 (B) is not held in those towns: a governed-side line signed by one of the seat on 4 and 4 cards | 18 | OPEN (with 12) |
+| 14 | THE POOL NAMED `seat-contested` PRINTS WHERE THE PAGE's OWN WORD IS "HOLDING": 300 and 242 quoted cards; 42 and 40 say sides or a fight beside "Nobody … has moved against …". Predates the delta; the falsity is my reading | 27 | OPEN: the chair's V-9 (13). Unchanged at 3fad8a1c6 (`data/holding.3fad8a1c6.list.json`) |
+| 15 | the builder's test (i) of V-6-b ("a COPY of every line … moves no speaker") is false since V-9 (12): V dp-village-80 fails it; green on its twelve C towns | 30 | OPEN (sent 05:39 UTC) |
+| 16 | READINGS, PLAUSIBLE, for a writer: member-presuming lines on a power the card prints with one member (22); `.6` W "whoever's hurt" on a rising whose card hurts no one (25); the tension pools shared by several tensions, flattest a new rule every day under a leadership vacuum (28); the offices in the market family, the prisons in the hall family (29); the builder's sweep leaves lesser-contender.6 W, C, D (24) | | OPEN, none a stopper |
+
+**CONFIRMED AND STANDING (the brief's claims):** (a) no-line 42 to 0 and 34 to 0, later-tier quotes 68 to 0 and 58 to 0, tabs
+repeating a temper 349 to 413 and 343 to 397, judged right on three pages (2, 7); (b) V-6-b's chain: 54 speakers on 25 C
+towns, longest 3 (3); (c) the ruin filter and the liar's kind move 0, the liar's rate 314 and 243 at every commit (2, 26);
+(d) by construction, then cured (5, 30); (e) and (f) the pages: 90 + 90 at 732fd8451 and f29c9bb6b, the DOM = the plan, every
+moved quote explained, no voice on any share (11), and the marked-veil shares on 14 towns at fb28eb1f8 (25); (h) the gates
+and sizes at d9fcec972: `tests/lint` whole red only by the line's three, the same bodies as 003fd3b07 (14, 19).
+
+**WHAT I HAVE NOT READ:** V-9 (10) (the seat's own card), V-9 (11) (I was not told what it is), V-9 (13) (the seat card's state
+as the page's own word), the chair's items 5 to 9: none was built when this was written.
+**WHAT I HAVE NOT RUN ON THE LAST TIP (3fad8a1c6), AND OWE BEFORE A FINAL:** the build; every voices test file alone; the dist
+tests; `tests/lint` whole; the sizes; the 48 mutants whole (seven were run there); the 90 + 90 pages in six views with every
+moved quote read (C was rendered at fb28eb1f8, not yet analysed; V was not); the 3,000 fresh births. `tools/README.md` gives
+the five commands.
+**WHAT I DID NOT RUN AT ALL:** the three other PDF variants and the PDF's own rendering (only its printed map against the plan); a
+real browser; a played world (only a fresh birth marked ruined by hand); SessionMode's page beyond its plan and its tests.
+
 ## 0. Setup
 - The chair's record: `lane/chair-2026-11-08` at 875b37b36. Read whole: `docs/OPERATING_STANDARD.md`; section 5 of
   `PAUSE-FOR-NEW-ACCOUNT.md`; `survey/RULINGS-VOICES-ENGINE.md`; the brief `prompts/START-VOICES-ENGINE.txt` (rulings 1 to 12);

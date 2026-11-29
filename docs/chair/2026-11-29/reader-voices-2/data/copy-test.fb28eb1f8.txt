@@ -1,0 +1,2 @@
+C {"towns":900,"fail":0,"failOutcome":0,"failSpeakers":0,"speakersMoved":0}
+V {"towns":900,"fail":0,"failOutcome":0,"failSpeakers":0,"speakersMoved":0}

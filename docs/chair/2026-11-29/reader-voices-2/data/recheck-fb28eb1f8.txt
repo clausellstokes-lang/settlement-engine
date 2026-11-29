@@ -1,0 +1,137 @@
+START Sun Nov 29 04:51:11 UTC 2026
+mk-tip exit 0
+== REPLAN d9fcec972 -> fb28eb1f8
+C d9fcec972 -> fb28eb1f8: {"towns":900,"moved":49,"quotes":55,"appeared":13,"gone":2,"speaker":4,"line":36,"words":0,"speakers":19}
+   at fb28eb1f8 {"quotes":4801,"noLine":0,"noSpeaker":729,"floor":47,"liar":314,"later":320,"laterUnspentAtDraw":16,"laterUnspentCouldAtDraw":0,"tabsRepeat":421}
+   by pool: {"power.seat-secure":9,"crisis.rising":5,"power.lesser-contender":2,"institution.inn-ordinary":32,"tension.money":1,"institution.temple-ordinary":1,"tension.faith":1,"tradition.fair":1,"tradition.feast":1,"tradition.contest":1,"institution.inn-ordinary+institution.any-crisisunmarked":1}
+    dp-thorp-10 power:faction.elder_council [power.seat-secure] | "We argue, then we decide." — Rionach Kelly => "No time off for it." — Rionach Kelly
+    dp-thorp-38 crisis:crisis.insurgency [crisis.rising] | "Some people are taking food to both sides, just to keep the peace." — Nora Fischer => "People still help whoever's hurt, whichever side they're on." — Nora Fischer
+    dp-thorp-59 power:faction.feudal_stewardship [power.seat-secure] | "Round the table, we talk it through until all agree." — Aristoteles Chomatenos => "Old customs are kept because people like them." — Aristoteles Chomatenos
+    dp-thorp-60 power:faction.elder_council [power.seat-secure] | "Agreeing takes a long evening, but it saves a quarrel later." — Connor Ryan => "Keeping things running costs more than people think." — Connor Ryan
+    dp-thorp-68 power:faction.elder_council [power.seat-secure] | "We argue, then we decide." — Seosamh Ryan => "Old ways suit us." — Seosamh Ryan
+    dp-thorp-70 power:faction.grain_holders [power.lesser-contender] | "Their people always turn out to help when something's needed." — Majid ibn Rashid => "They found work for some young ones who had none." — Majid ibn Rashid
+    dp-thorp-110 power:faction.feudal_stewardship [power.seat-secure] | "Round the table, we talk it through until all agree." — Shiv Ahuja => "The young ones get let off easy the first time." — Shiv Ahuja
+    dp-thorp-141 power:faction.elder_council [power.seat-secure] | "Round the table, we talk it through until all agree." — Altan-Gua Taichiud => "Strangers get the same fairness as our own." — Altan-Gua Taichiud
+    dp-hamlet-11 power:faction.headman_s_authority [power.seat-secure] | "Agreeing takes a long evening, but it saves a quarrel later." — Utzil Batab => "The late nights don't get paid for." — Utzil Batab
+    dp-hamlet-28 institution:stable_yard [institution.inn-ordinary] | "Keeping the lamps lit late costs a fair bit." — Itzel Hau => "Folk who only pass through rarely spend much." — Itzel Hau
+    dp-hamlet-54 crisis:crisis.insurgency [crisis.rising] | "With shutters closed all day, business happens at the back door." — Mazatl Dzul => "Nobody's buying much until it's settled." — Mazatl Dzul
+    dp-hamlet-62 power:faction.headman_s_authority [power.seat-secure] | "We argue, then we decide." — Lei Guo => "Never a whole night's sleep." — Lei Guo
+    dp-hamlet-106 person:npc_alehouse [institution.inn-ordinary] | "New faces get watched until someone knows their business." — Giselbert Braun => "Not everyone passing through gives their real name." — Giselbert Braun
+    dp-hamlet-136 person:npc_stable_yard [institution.inn-ordinary] | "Keeping the lamps lit late costs a fair bit." — Esha Choudhry => "Folk who only pass through rarely spend much." — Esha Choudhry
+    dp-hamlet-137 crisis:crisis.insurgency [crisis.rising] | "Nobody opens up." — Katharina Wolf => "Trouble, every day." — Katharina Wolf
+    dp-hamlet-141 person:npc_pack_animal_trader [institution.inn-ordinary] | "Keeping the lamps lit late costs a fair bit." — Ignatz Schulz => "Folk who only pass through rarely spend much." — Ignatz Schulz
+    dp-hamlet-147 power:faction.headman_s_authority [power.seat-secure] | "Agreeing takes a long evening, but it saves a quarrel later." — Tezozomoc Chuc => "Every hard choice we make, we hear about at home." — Tezozomoc Chuc
+    dp-village-1 institution:stable_master [institution.inn-ordinary] | "Unpaid bills grow longer every week." — Leontios Akropolites => "Folk who only pass through rarely spend much." — Leontios Akropolites
+    dp-village-7 institution:ale_house [institution.inn-ordinary] | "Unpaid bills grow longer every week." — Razan al-Farabi => "Folk who only pass through rarely spend much." — Razan al-Farabi
+    dp-village-25 person:npc_carriers_hiring_hall [institution.inn-ordinary] | "Hard to say who will ever pay what they owe." — Murdoch Murphy => "Not everyone passing through gives their real name." — Murdoch Murphy
+    dp-village-27 tension:outside_debt [tension.money] | "Masters who can't pay still feed their workers." — Aleksander Popov => "Work gets done, and the pay comes weeks later, if at all." — Radoslav Andreyev
+    dp-village-27 institution:stable_master [institution.inn-ordinary] | (silent) => "Strangers get the same welcome as anyone else here." — Aleksander Popov
+    dp-village-29 person:npc_parish_church [institution.temple-ordinary] | "Nobody is buried here without someone to mourn them." — Jabir ibn Ahmed => (silent)
+    dp-village-29 tension:religious_tension [tension.faith] | "Most people won't report a neighbour over prayers." — Hamid al-Dimashqi => "Most people won't report a neighbour over prayers." — Jabir ibn Ahmed
+    dp-village-29 person:npc_toll_bridge [institution.inn-ordinary] | (silent) => "Strangers get the same welcome as anyone else here." — Hamid al-Dimashqi
+    dp-village-47 person:npc_stable_master [institution.inn-ordinary] | (silent) => "Strangers get the same welcome as anyone else here." — Hamish Byrne
+    dp-village-55 crisis:crisis.insurgency [crisis.rising] | "With shutters closed all day, business happens at the back door." — Claudia Bassus => "Nobody's buying much until it's settled." — Claudia Bassus
+    dp-village-61 person:npc_toll_bridge [institution.inn-ordinary] | "Most of the news that comes in turns out wrong." — Talib al-Nuri => "Not everyone passing through gives their real name." — Talib al-Nuri
+    dp-village-88 person:npc_stable_master [institution.inn-ordinary] | (silent) => "Strangers get the same welcome as anyone else here." — Huitzilxochitl Kin
+    dp-village-112 tradition:long-sun.fair [tradition.fair] | "Everyone puts their best things out at the fair." — Gantuyaa Naiman => "The fair brings in as much as the rest of the season." — Onggur Borjigin
+    dp-village-112 person:npc_stable_master [institution.inn-ordinary] | (silent) => "Strangers get the same welcome as anyone else here." — Gantuyaa Naiman
+    dp-village-113 tradition:founding.feast [tradition.feast] | "Everyone stays behind to help clear up after the feast." — Athanasia Chrysoberges => (silent)
+    dp-village-113 institution:carriers_hiring_hall [institution.inn-ordinary] | (silent) => "Strangers get the same welcome as anyone else here." — Athanasia Chrysoberges
+    dp-village-114 institution:Pack animal trader [institution.inn-ordinary] | (silent) => "Strangers get the same welcome as anyone else here." — Ghalia ibn Rashid
+    dp-village-120 power:faction.grain_holders [power.lesser-contender] | "Our people turn out whenever there's work to be done." — Pudens Calvus => "We'd get on fine with the Elder Council, given a fair share of the say." — Pudens Calvus
+    dp-village-123 person:npc_ale_house [institution.inn-ordinary] | "Wet travellers get a warm spot first." — Tian Li => "Strangers get the same welcome as anyone else here." — Tian Li
+    dp-village-127 crisis:crisis.insurgency [crisis.rising] | "Doors only open to a known knock now." — Mandakini Jha => "People keep their voices down in the street now." — Mandakini Jha
+    dp-village-133 person:npc_stable_master [institution.inn-ordinary] | (silent) => "Strangers get the same welcome as anyone else here." — Qiong Tang
+    dp-village-140 tradition:greening.contest [tradition.contest] | "Old champions love telling how they won." — Aemilius Gallus => "Training for the contest takes time away from work." — Cassius Gallus
+    dp-village-140 person:npc_pack_animal_trader [institution.inn-ordinary] | (silent) => "Strangers get the same welcome as anyone else here." — Aemilius Gallus
+V d9fcec972 -> fb28eb1f8: {"towns":900,"moved":50,"quotes":52,"appeared":12,"gone":2,"speaker":0,"line":38,"words":0,"speakers":15}
+   at fb28eb1f8 {"quotes":4591,"noLine":1,"noSpeaker":724,"floor":72,"liar":243,"later":274,"laterUnspentAtDraw":10,"laterUnspentCouldAtDraw":0,"tabsRepeat":398}
+   by pool: {"power.seat-secure":7,"institution.inn-ordinary":31,"crisis.rising":9,"power.lesser-contender":1,"tradition.contest":1,"institution.inn-ordinary+institution.any-crisisunmarked":3}
+    dp-thorp-27 power:faction.household_council [power.seat-secure] | "Round the table, we talk it through until all agree." — Iosif Volkov => "We know a lot of the families here by name." — Iosif Volkov
+    dp-thorp-63 power:faction.elder_council [power.seat-secure] | "Round the table, we talk it through until all agree." — Ixquil Caan => "We know a lot of the families here by name." — Ixquil Caan
+    dp-thorp-99 power:faction.feudal_stewardship [power.seat-secure] | "Agreeing takes a long evening, but it saves a quarrel later." — Naya Kereit => "Keeping old customs costs little, and saves a lot of arguing." — Naya Kereit
+    dp-thorp-125 power:faction.elder_council [power.seat-secure] | "Round the table, we talk it through until all agree." — Drifa Haraldsson => "The young ones get let off easy the first time." — Drifa Haraldsson
+    dp-thorp-134 power:faction.household_council [power.seat-secure] | "We don't always agree, but we never say so outside." — Hanako Li => "Going easy once can look like going soft." — Hanako Li
+    dp-hamlet-5 person:npc_stable_yard [institution.inn-ordinary] | (silent) => "Strangers get the same welcome as anyone else here." — Yan Luo
+    dp-hamlet-26 power:faction.elder_council [power.seat-secure] | "Round the table, we talk it through until all agree." — Anna Müller => "Strangers get the same fairness as our own." — Anna Müller
+    dp-hamlet-27 power:faction.headman_s_authority [power.seat-secure] | "We don't always agree, but we never say so outside." — Hypatia Chomatenos => "People may think we favour our own families." — Hypatia Chomatenos
+    dp-hamlet-28 institution:stable_yard [institution.inn-ordinary] | "Keeping the lamps lit late costs a fair bit." — Alaa al-Dimashqi => "Folk who only pass through rarely spend much." — Alaa al-Dimashqi
+    dp-hamlet-54 crisis:crisis.insurgency [crisis.rising] | "Nobody opens up." — Manduhai Merkit => "Trouble, every day." — Manduhai Merkit
+    dp-hamlet-65 person:npc_stable_yard [institution.inn-ordinary] | (silent) => "Strangers get the same welcome as anyone else here." — Sabir al-Basri
+    dp-hamlet-104 institution:stable_yard [institution.inn-ordinary] | (silent) => "Strangers get the same welcome as anyone else here." — Alaqai Taichiud
+    dp-hamlet-137 crisis:crisis.insurgency [crisis.rising] | "With shutters closed all day, business happens at the back door." — Lateranus Gallus => "Nobody's buying much until it's settled." — Lateranus Gallus
+    dp-hamlet-138 institution:pack_animal_trader [institution.inn-ordinary] | "Keeping the lamps lit late costs a fair bit." — Klara Fischer => "Folk who only pass through rarely spend much." — Klara Fischer
+    dp-village-22 institution:toll_bridge [institution.inn-ordinary] | "Unpaid bills grow longer every week." — Khurelbaatar Noyakin => "Folk who only pass through rarely spend much." — Khurelbaatar Noyakin
+    dp-village-29 person:npc_stable_master [institution.inn-ordinary] | (silent) => "Strangers get the same welcome as anyone else here." — Ning Xu
+    dp-village-45 crisis:crisis.insurgency [crisis.rising] | "Some people are taking food to both sides, just to keep the peace." — Zdravko Golubev => "People still help whoever's hurt, whichever side they're on." — Zdravko Golubev
+    dp-village-55 crisis:crisis.insurgency [crisis.rising] | "Doors only open to a known knock now." — Uglješa Petrov => "People keep their voices down in the street now." — Uglješa Petrov
+    dp-village-57 power:faction.grain_holders [power.lesser-contender] | "The young ones would spend every coin we have at once." — Daud al-Aziz => "We pay as much as anyone and get no say." — Daud al-Aziz
+    dp-village-61 person:npc_toll_bridge [institution.inn-ordinary] | "Most of the news that comes in turns out wrong." — Kilian Tobin => "Not everyone passing through gives their real name." — Kilian Tobin
+    dp-village-80 institution:stable_master [institution.inn-ordinary] | "Most of the news that comes in turns out wrong." — Kumar Basu => (silent)
+    dp-village-80 institution:Pack animal trader [institution.inn-ordinary] | (silent) => "Strangers get the same welcome as anyone else here." — Mandakini Acharya
+    dp-village-85 person:npc_stable_master [institution.inn-ordinary] | "Keeping the lamps lit late costs a fair bit." — Agnes Herrmann => "Folk who only pass through rarely spend much." — Agnes Herrmann
+    dp-village-102 person:npc_stable_master [institution.inn-ordinary] | (silent) => "Strangers get the same welcome as anyone else here." — Laskaris Argyros
+    dp-village-123 person:npc_ale_house [institution.inn-ordinary] | "Wet travellers get a warm spot first." — Dimitra Attaleiates => "Strangers get the same welcome as anyone else here." — Dimitra Attaleiates
+    dp-village-132 institution:Pack animal trader [institution.inn-ordinary] | "Most of the news that comes in turns out wrong." — Xenia Aurelius => "Not everyone passing through gives their real name." — Xenia Aurelius
+    dp-village-133 person:npc_stable_master [institution.inn-ordinary] | (silent) => "Strangers get the same welcome as anyone else here." — Rabiria Denter
+    dp-village-145 tradition:founding.contest [tradition.contest] | "Old champions love telling how they won." — Meadhbh Larkin => (silent)
+    dp-village-145 person:npc_stable_master [institution.inn-ordinary] | (silent) => "Strangers get the same welcome as anyone else here." — Meadhbh Larkin
+    dp-town-17 person:npc_public_bathhouse [institution.inn-ordinary] | (silent) => "Strangers get the same welcome as anyone else here." — Credhe Hayes
+    dp-town-33 person:npc_inn_multiple [institution.inn-ordinary] | "Some arguments started here get finished outside, later." — Prashant Desai => "Not everyone passing through gives their real name." — Prashant Desai
+    dp-town-42 institution:Coaching inn [institution.inn-ordinary+institution.any-crisisunmarked] | "Payment comes late now, when it comes at all." — Loudovika Kontostephanos => "Folk who only pass through rarely spend much." — Loudovika Kontostephanos
+    dp-town-72 institution:taverns_5_20 [institution.inn-ordinary+institution.any-crisisunmarked] | "Some leave a coat instead of paying, and the coats pile up." — Olivija Korolev => "Folk who only pass through rarely spend much." — Olivija Korolev
+    dp-town-88 institution:carriers_guild [institution.inn-ordinary] | (silent) => "Strangers get the same welcome as anyone else here." — Vagn Randversson
+    dp-town-96 person:npc_stable_district [institution.inn-ordinary] | "Hard to say who will ever pay what they owe." — Folki Ingvarsson => "Not everyone passing through gives their real name." — Folki Ingvarsson
+    dp-town-97 institution:taverns_5_20 [institution.inn-ordinary] | "Plenty gets said here that shouldn't be repeated." — Darya Kovalev => "Not everyone passing through gives their real name." — Darya Kovalev
+    dp-town-119 person:npc_stable_district [institution.inn-ordinary] | "Unpaid bills grow longer every week." — Lakshmi Panda => "Folk who only pass through rarely spend much." — Lakshmi Panda
+    dp-town-129 crisis:crisis.insurgency [crisis.rising] | "With shutters closed all day, business happens at the back door." — Minjung Yang => "Nobody's buying much until it's settled." — Minjung Yang
+    dp-town-135 institution:caravaneer_s_post [institution.inn-ordinary] | (silent) => "Strangers get the same welcome as anyone else here." — Piso Vetus
+    dp-city-29 person:npc_public_bathhouse [institution.inn-ordinary] | "Unpaid bills grow longer every week." — Regina Ritter => "Folk who only pass through rarely spend much." — Regina Ritter
+== NO-ONE-BODY CARDS
+C: power cards the record calls no one body: 5; quoted: 3
+  1	SAID.power.lesser-contender.7 welcoming: "They found work for some young ones who had none."
+  1	SAID.power.lesser-contender.2 welcoming: "They've been very generous with everyone lately."
+  1	SAID.power.lesser-contender.3 welcoming: "We'd get on fine with the Elder Council, given a fair share of the say."
+dp-thorp-70 Grain Holders: "They found work for some young ones who had none." — Majid ibn Rashid, the head shepherd
+dp-thorp-94 Grain Holders: "They've been very generous with everyone lately." — Mikhail Morozov, the head shepherd
+dp-village-120 Grain Holders: "We'd get on fine with the Elder Council, given a fair share of the say." — Pudens Calvus, the brewster
+V: power cards the record calls no one body: 9; quoted: 5
+  1	SAID.power.lesser-contender.7 welcoming: "They found work for some young ones who had none."
+  1	SAID.power.lesser-contender.7 cautious: "They remember who turned them down."
+  1	SAID.power.lesser-contender.2 cautious: "People are wondering what all the generosity is for."
+  1	SAID.power.lesser-contender.3 transactional: "We pay as much as anyone and get no say."
+  1	SAID.power.lesser-contender.1 transactional: "We do more of the work, so we should have more say."
+dp-hamlet-2 Grain Holders: "They found work for some young ones who had none." — Jayanti Bhatt, the chief
+dp-hamlet-117 Grain Holders: "They remember who turned them down." — Zara ibn Khalid, the militia captain
+dp-village-54 Grain Holders: "People are wondering what all the generosity is for." — Evtim Davydov, the ferryman
+dp-village-57 Grain Holders: "We pay as much as anyone and get no say." — Daud al-Aziz, the brewer
+dp-village-120 Grain Holders: "We do more of the work, so we should have more say." — Walpurga Magnusson, the innkeeper
+== SEAT-SECURE.9
+C: seat-secure.9 prints 6: {"Household Council [head_of_household_consensus]":3,"Elder Council [informal_elder_consensus]":2,"Free Elder Council [informal_elder_consensus]":1}
+V: seat-secure.9 prints 4: {"Household Council [head_of_household_consensus]":2,"Elder Council [informal_elder_consensus]":1,"Free Elder Council [informal_elder_consensus]":1}
+== GAPS
+C: cards whose first person of their own order could say nothing: 23 = passed to a later person 20 + LEFT SILENT (no-speaker) 3
+ PASSED, by pool | first person's temper | why:
+   9	crisis.seat | welcoming | no line takes this mouth
+   5	crisis.seat | transactional | no line takes this mouth
+   5	crisis.seat | cautious | no line takes this mouth
+   1	crisis.seat | dismissive | no line takes this mouth
+ LEFT SILENT, by pool | first person's temper | why:
+   2	crisis.seat | welcoming | no line takes this mouth
+   1	crisis.seat | cautious | no line takes this mouth
+ examples of LEFT SILENT:
+V: cards whose first person of their own order could say nothing: 14 = passed to a later person 13 + LEFT SILENT (no-speaker) 1
+ PASSED, by pool | first person's temper | why:
+   7	crisis.seat | welcoming | no line takes this mouth
+   4	crisis.seat | transactional | no line takes this mouth
+   2	crisis.seat | cautious | no line takes this mouth
+ LEFT SILENT, by pool | first person's temper | why:
+   1	crisis.seat | welcoming | no line takes this mouth
+ examples of LEFT SILENT:
+== TWO CRISES ON ONE POOL
+tree fb28eb1f8
+insurgency + slave_revolt: towns 150 (errors 0); two crisis cards on one pool 150; both crisis cards quoted 62; cards no-line 0
+succession_void + politically_fractured: towns 150 (errors 0); two crisis cards on one pool 150; both crisis cards quoted 42; cards no-line 0
+wartime + occupied: towns 150 (errors 0); two crisis cards on one pool 150; both crisis cards quoted 49; cards no-line 0
+recheck-plan fb28eb1f8 done Sun Nov 29 04:55:05 UTC 2026
+EXIT 0 Sun Nov 29 04:55:05 UTC 2026

@@ -1,0 +1,12 @@
+# READER VOICES 2 mutant `R1eq:D-own-card-speaks` against 3fad8a1c6 (src/domain/voices/cardsOf.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/cardsOf.js`
+--- a/src/domain/voices/cardsOf.js
++++ b/src/domain/voices/cardsOf.js
+@@ -314,7 +314,7 @@
+     const exclude = ['seat-doubted', 'seat-captured'].includes(state)
+       ? new Set(npcs.filter((n) => [...gainers].some((p) => holdsMembership(n, p))).map((n) => str(n.id))) : new Set();
+     push({
+-      kind: 'power', id, tab: 'power', label: name, state, pools: criminal || occupierPowers.has(name) ? [] : [`power.${state}`],
++      kind: 'power', id, tab: 'power', label: name, state, pools: criminal ? [] : [`power.${state}`],
+       silent: criminal ? 'criminal-power' : occupierPowers.has(name) ? 'occupier' : null,
+       weight: WEIGHTY.power({ ruler: isRuler, stake: stakes.has(name) || stakes.has(id) }) ? 'weighty' : 'lesser',
+       tiers, power: name, exclude, fill: fillSeat ? { seat: fillSeat } : {},

@@ -1,0 +1,12 @@
+# READER VOICES 2 mutant `criminal-kind-ignores-id` against 3fad8a1c6 (src/domain/voices/houseFamily.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/houseFamily.js`
+--- a/src/domain/voices/houseFamily.js
++++ b/src/domain/voices/houseFamily.js
+@@ -73,7 +73,7 @@
+  * @returns {string | null}
+  */
+ export function criminalKindOf(catalogId, name) {
+-  const id = catalogId || (Object.hasOwn(CRIMINAL_CATALOGUE_IDS, String(name || '').trim().toLowerCase())
++  const id = (Object.hasOwn(CRIMINAL_CATALOGUE_IDS, String(name || '').trim().toLowerCase())
+     ? CRIMINAL_CATALOGUE_IDS[String(name || '').trim().toLowerCase()] : '');
+   return id && Object.hasOwn(CRIMINAL_KINDS, id) ? CRIMINAL_KINDS[id] : null;
+ }

@@ -1,0 +1,24 @@
+C: tip pages 90, base pages 90, errors 0
+TIP: towns 90; planned quotes 501; card-voice elements on the owner's tabs 501; stray (outside a tab panel) 0; the record written into by the page 0
+planned and not printed once: 0
+printed and not planned: 0
+one quote twice in one snapshot: 0
+two slots in one card box: 0
+a tab over three: 0
+a person twice: 0
+a line twice: 0
+the same words twice: 0
+liar quotes 30, each with its DM note as planned 30
+DM note faults: 0
+the PDF map differs from the plan less the liar: 0
+voice elements on player share + DM share + player view (tip and base) 0; the plan's size for five reader audiences, summed 0; the SHARED record planned as an owner would print 465 quotes (never asked)
+quote words, signatures or DM notes on a share or the player view: 0
+a seat crisis quote signed by a member of the seat (V-2): 0
+a tension quote signed by a member of a power it names (ruling 3): 0
+a signer not in town: 0
+BASE AGAINST TIP: towns 90; born record differs 0; stamped record 0; the served share projection 0; the DM share's 0
+towns whose OWNER lines outside the slots differ: 0
+PLAYER SHARE lines differ: 0
+DM SHARE lines differ: 0
+printed quotes: base 501, tip 501; cards whose printed quote differs 39 in 34 towns; by the commit that moved them: {"A3+B3 import":19,"V-8 (7)":15,"V-7 (13) re-wording":1,"V-6":4}
+MOVED WITH NO RULING: 0
