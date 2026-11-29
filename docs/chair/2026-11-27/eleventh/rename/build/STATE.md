@@ -2,12 +2,11 @@
 
 **HANDED OVER (05:18 UTC, 2026-11-29) to "RENAME-BUILD 2": read `HANDOVER-124b.md` first.**
 
-**RENAME-BUILD 2 (from e8a81a49b; this line taken at 05:57 UTC, 2026-11-29):**
-- K3-2 (7) BUILT as ruled at 04:18, 05:34 and 05:36 (no enum, no `dmLeaderless`): 9af13c52f RED (4 of 16), db469ade4 cure (`kind.dmFace`, `kind.dmArchetype`; `face` off `TRAVELLING_KIND_KEYS`; no legacy reader). Pushed.
-- The wiring census re-taken by its door: 06d960cfd (stamp only, producerIndexFiles 1,472 -> 1,474). Pushed.
-- PUT TO THE CHAIR (05:57): on all 900 + 900, travelling K3-2 (4) / K3-3 verdicts are given by ONE born name in these corpora (`occupier`/`ruler "occupier"` Occupation Authority; `office` reeve, mayor, headman, lord's steward; `craftPower`; `creditor`). Proposed: named limits.
-- RUNNING: the page proof (owner + shared, base e8a81a49b vs the cure, 150 + 150), the lost-line count on all of C and V.
-- OWED: the lighting census by its door (on a clean tree); the gates (the dependents each alone, tests/build whole under VERIFY_DIST=1, tests/lint each alone, the sizes); "TIP? 124b".
+**RENAME-BUILD 2 (from e8a81a49b; this line taken at 09:33 UTC, 2026-11-29): "TIP? 124b" SENT; the record is `TIP-124b.md`.**
+- K3-2 (7) BUILT as ruled (04:18 to 06:28): dmFace, dmArchetype (db469ade4); dmOccupier, dmCreditor; ruler, body and office on the governing power alone (c309b0d1d); the unseated house (1f41a63e8). Proofs: `K3-2-7-PROOF.md`.
+- Registers by their doors: wiring census 06d960cfd; lighting census d2e0752e8; mutation-coverage manifest fda119bda; writer-reach da39403dc.
+- Lint cures of the lane's own reds: a33feb996 (anchored negatives), e96d801a8 (seed loop), ec4732c76 (the parked kind test).
+- WAITING: the independent reader's findings.
 
 Branch `lane/stack-124-rename-wip-2026-11-28`. Rulings: chair's `rename/RULINGS-RENAME-BUILD.md` ("THE TWELFTH CHAIR") and the chair's messages. Point 124 LANDED (the line d41511438, its tip 6c270dcfb), merged here at eb1e5b990. The tail (K5, K6, K2-10/11/12, K7) went to a second seat: `TAIL-HANDOVER.md`.
 
