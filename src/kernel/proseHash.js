@@ -136,6 +136,47 @@ export function rankRendezvous(lines, slotKey, idOf) {
 }
 
 /**
+ * THE ORIGINAL AT THE HEAD (point 125, RANGE; the twelfth chair's ruling of 2026-11-29): the one way a line ADDED to a pool
+ * that already draws (by a modulus, by a rule, or not at all) may print, so that a pick moves only TO an added line and
+ * never between two of the pool's own.
+ *
+ * The site makes its own pick exactly as before, over its ORIGINAL lines (their count frozen per pool). Then each
+ * original competes in the rendezvous rank under a reserved id (`@0` … `@<n-1>`, never an added line's id) beside each
+ * ADDED line under its own id, on `<slotKey>::<id>`: where an added line ranks above every original, it is returned and
+ * the site prints it; else `null` and the site's own pick stands. So with no added line nothing is hashed and nothing
+ * moves; with k added lines a key takes one of them in about k of every n + k keys; adding a line moves only the keys
+ * it outranks; the order of the added list does not matter.
+ *
+ * The caller hands the added lines ALREADY ADMITTED by their declarations (a refused added line is skipped in the
+ * rank, and the next in rank is what counts: an original, or another admitted added line).
+ *
+ * Contract: no added line, or a falsy key → null; `originalCount` below 1 is read as 1 (a pool of one rule-picked
+ * line). Pure: zero PRNG draws, no clock.
+ * @template T
+ * @param {number} originalCount how many lines the pool held before it was ranged (frozen)
+ * @param {readonly T[] | null | undefined} added the admitted added lines
+ * @param {string | number | null | undefined} slotKey
+ * @param {(line: T) => string} idOf an added line's own id (never of the form `@<n>`)
+ * @returns {T | null} the added line at the head of the rank, or null (the original pick stands)
+ */
+export function addedAtHead(originalCount, added, slotKey, idOf) {
+  if (!Array.isArray(added) || added.length === 0 || !slotKey) return null;
+  const n = Math.max(1, Math.floor(Number(originalCount) || 0));
+  let best = rendezvousEntry(/** @type {T | null} */ (null), slotKey, () => '@0');
+  for (let i = 1; i < n; i += 1) {
+    const entry = rendezvousEntry(/** @type {T | null} */ (null), slotKey, () => `@${i}`);
+    if (rendezvousBefore(entry, best) < 0) best = entry;
+  }
+  for (const line of added) {
+    const id = String(idOf(line));
+    if (/^@\d+$/.test(id)) throw new Error(`addedAtHead: an added line may not take an original's id (${id})`);
+    const entry = rendezvousEntry(/** @type {T | null} */ (line), slotKey, () => id);
+    if (rendezvousBefore(entry, best) < 0) best = entry;
+  }
+  return best.line;
+}
+
+/**
  * @template T
  * @typedef {{ line: T, id: string, h: number }} RendezvousEntry
  */
