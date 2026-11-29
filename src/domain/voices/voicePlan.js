@@ -159,9 +159,11 @@ const speakerOf = (npc) => ({ id: str(npc.id), name: str(npc.name), role: str(np
 export function speakerAdmits(tokens, npc, card, ctx, tier0) {
   const id = str(npc.id);
   const ofHouse = !!card.house && cardHouseOf(npc) === card.house;
-  const ofPower = !!card.power && holdsMembership(npc, card.power);
   const ofSeat = ctx.seatMembers.has(id);
   const seatNames = ctx.seatNames || new Set(ctx.seatName ? [ctx.seatName] : []);
+  // V-9 (10): on a SEAT card (either row's) a person is "of the card's power" by the seat's set ('member', 'not-member',
+  // 'depends' alike); on any other power's card, by that power
+  const ofPower = !!card.power && (seatNames.has(card.power) ? ofSeat : holdsMembership(npc, card.power));
   const family = houseFamilyOf(ctx.instByName.get(cardHouseOf(npc) || '') || null);
   // V-4 D-2: an occupier's member (admitted only on their own house's card or their own person card, by the card's exclude)
   // speaks there by the house's own mouths, or as their own person; never by 'anyone' or another's mouth. D-2b (19:01 UTC):

@@ -596,6 +596,33 @@ describe('V-9 (10): where the ruling power holds the seat of another named power
     const lines = seats.map((c) => plan.quotes.get(`power:${c.id}`)?.lineId).filter(Boolean);
     expect(new Set(lines).size, 'no line said twice').toBe(lines.length);
   });
+  // the cure of 06:03 UTC (the builder's own measure of 9a8e6e450: 200 | 156 seat-card quotes on split towns were
+  // 'not-member' lines signed by one of the seat): on a seat card 'member' is of EITHER row, 'not-member' of neither, and
+  // the tiers are [not of the seat, of the seat]
+  const V_HAMLET = Object.freeze({ settType: 'hamlet', population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded',
+    contentBoundaries: null, settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50,
+    priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null,
+    nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [],
+    customResources: [], customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true });
+  for (const [seed, settType, extra] of /** @type {const} */ ([['dp-hamlet-98', 'hamlet', V_HAMLET], ['dp-village-4', 'village', {}]])) {
+    it(`${seed}: on a seat card, a 'member' line is said by one of the seat, a 'not-member' or 'depends' line by one of neither row`, () => {
+      const plan = voicePlanOf(generateBorn(seed, settType, extra), { audience: OWNER_AUDIENCE });
+      const ctx = /** @type {any} */ (plan.cards).context;
+      expect(ctx.seatNames.size, `${seed} is a split seat`).toBe(2);
+      let seen = 0;
+      for (const c of plan.cards.filter((x) => x.kind === 'power' && ctx.seatNames.has(x.power))) {
+        // every seat state's first tier is the governed (secure, contested: [others, members]; doubted, captured: [others])
+        for (const n of c.tiers[0]) expect(ctx.seatMembers.has(String(n.id)), `${seed} ${c.label}: its first tier is the governed`).toBe(false);
+        const q = plan.quotes.get(`power:${c.id}`);
+        if (!q) continue;
+        seen += 1;
+        const mouths = /** @type {any} */ (lineById.get(q.lineId))?.speaker || [];
+        if (mouths.includes('member')) expect(ctx.seatMembers.has(q.speaker.id), `${c.label} "${q.text}" — ${q.speaker.name}`).toBe(true);
+        if (mouths.every((/** @type {string} */ m) => m === 'not-member' || m === 'depends')) expect(ctx.seatMembers.has(q.speaker.id), `${c.label} "${q.text}" — ${q.speaker.name}`).toBe(false);
+      }
+      expect(seen, `${seed}: a seat card speaks`).toBeGreaterThan(0);
+    });
+  }
   it('C dp-village-8: a governed-side line on the seat\'s card is never signed by one of the seat', () => {
     const plan = voicePlanOf(generateBorn('dp-village-8', 'village'), { audience: OWNER_AUDIENCE });
     const ctx = /** @type {any} */ (plan.cards).context;

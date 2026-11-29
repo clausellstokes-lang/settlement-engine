@@ -294,12 +294,16 @@ export function cardsOf(settlement, options = {}) {
     const name = str(r.name);
     if (!name) continue;
     const id = powerCardId(name);
-    const members = membersByRank(npcs, name);
-    const memberIds = new Set(members.map((n) => str(n.id)));
-    const others = npcs.filter((n) => !memberIds.has(str(n.id)));
     const isRuler = r.powerRole === 'ruler';
     // V-9 (10): the row named by the seat (`seatOf`) is the governing body: of the seat as the ruler's own row is
     const isSeat = isRuler || seatNames.has(name);
+    // and on a seat card its people are THE SEAT's (either row: this row's own first, then the other's), its others of
+    // neither row (the cure of 06:03 UTC: the other row's members stood in the governed's tier)
+    const ownMembers = membersByRank(npcs, name);
+    const members = isSeat ? [...new Map([...ownMembers, ...[...seatNames].filter((p) => p !== name).flatMap((p) => membersByRank(npcs, p))]
+      .map((n) => [str(n.id), n])).values()] : ownMembers;
+    const memberIds = new Set(members.map((n) => str(n.id)));
+    const others = npcs.filter((n) => !memberIds.has(str(n.id)));
     const criminal = isCriminalPower(r.faction) || isVeiledPower(r.faction);
     let state = 'lesser-standing';
     if (isSeat) {
