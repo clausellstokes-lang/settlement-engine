@@ -69,3 +69,23 @@ vid 8, the stress hook's twin; the two "a stranger" re-wordings; the governments
 sizes (124's first paint; 124b's with the pin's delta; `voices-lines` 134,796 B; range's +21,142 raw), the goldens (with the ids'
 and range's re-record), the variant count (the join's figure, 3,193 PLAUSIBLE), K-REG-2's re-record. `PROPOSAL-CUT-LINE.md`:
 section 0 holds his words; "the instrument lives" and the seed's oracle are additions to its section 1.
+
+## UPDATE AT 16:45 UTC on 2026-11-29: EVERY LANE's STATE (on the owner's word "Record Push all progress for each lane"; this section supersedes the lane list above where they differ)
+**THE CHAIR's SESSION WAS DOWN FROM ABOUT 06:40 TO 16:43 UTC (worker restarts); THE CHAIR NOW RUNS ON OPUS 5.5 (the owner's /model).**
+All seats were idle at 16:43; the six that might hold unpushed work were told to push and answer in one line.
+| lane | branch | tip on origin | state | owed next |
+|---|---|---|---|---|
+| THE LINE | lane/join-2026-11-14 | 45e4e1f93 | point 124 landed | the survey's landing |
+| SURVEY-FINAL | lane/survey-final-wip-2026-11-28 | e6be56fda | "TIP? 6c277c089" in; done (PAUSE-STATE.md) | nothing; merged into the join |
+| SURVEY JOIN (TABLE) | lane/survey-table-wip-2026-11-28 | 16870c52a | FINAL + the line merged (16870c52a); records 0 of 1,800; S-E-3-b on the join: 1 note on 1 page (the census's guild row) | BLOCKED: the observed-shape gate (\`ownWords.js:63\`, \`publicProse on settlement\`): try 1 (raise the bank literal 79/53 to 80/54) was REFUSED by its session's permission check; try 2 (read through \`publicProse.js\`'s one reader) awaits the chair's ruling |
+| SURVEY READER | lane/reader-survey-1b-2026-11-28 | f9e44e3be | S-D and S-E STAND; PART 1 of its last read ran | push asked; PART 2 on the join's tip |
+| VOICES | lane/survey-voices-wip-2026-11-28 | 6a488cd49 | V-9 (1)-(4), (10) completed, (11) (a)-(e), (12), (13)-a, items 5, 7, 9, the (12)(b) guard (unreachable, by execution): ALL BUILT | the chair's rulings on (13)-b (the doubt read from \`publicLegitimacy\`'s flags; doubted before contested) and (13)-c (the Power tab chip reads the band) |
+| VOICES READER | lane/reader-voices-2-2026-11-29 | 67990ac92 | 17 findings; its session shows FAILED (likely a restart) | push asked; its FINAL on the builder's tip |
+| 124b | lane/stack-124-rename-wip-2026-11-28 | 912d98302 | "TIP? 124b 912d98302": every gate as the line's; sizes first paint +3,327 / +1,160 / +1,000 (the owner signs) | ITS OWN READER (not started); then the landing |
+| 124c | lane/stack-124c-rename-tail-2026-11-29 | 7a8034520 | K5, K6, K2-10, K2-11 amended, K2-12 (d), K7's guard, K10 built; K11 measured (a map-imported town's first tick changes it) | THE CHAIR's RULING ON K12 (the person's rename rewrites NO stored sentence: the old name stays printed, 465 leaves on 61 C towns); "TIP? 124c"; its reader |
+| THE LEAK's CURE | NONE (refused) | (patch files in the builder's container) | patch 6 revision 6 (7ab69de7…c2e5, 305,127 B), 6c (9b7514c9…730e), 7a (a601358b…102c); 17 of 17 mutants killed by the builder's count; a second red named (\`aiGroundingBundle.freshness\`: an edge bundle carries \`userEdits.js\`) | the reader's WHOLE WORD; the owner's four steps in that session |
+| THE LEAK's READER | lane/reader-ledger-leak-2026-11-29 | a2bf74b0f | its session shows FAILED | push asked; its whole word on revision 6 + 6c + 7a |
+| POINT 125 | lane/range-build-2026-11-29 | 7dc8d2663 | both mechanisms built with no new line (births 900 + 900 byte-equal; pages 0 moved); R1's eight lines imported (records 0; pages moved only to the eight; share = owner); the builder is at its context stop | A FRESH SEAT from STATE.md: R3a / R4a lines, the 79 mark pins, the parked eight, R5's measure |
+| RANGE WORDS READER | lane/reader-range-words-2026-11-29 | c9783083c | 52 of 288 judged; its session shows FAILED | push asked; the nine state-prose pools, then the 200 house lines |
+| THE IDS | lane/ids-design-2026-11-29 | 54fa60fd9 | DESIGN FINAL (A4) | the build after 124b lands |
+| IDS READER | lane/reader-ids-design-2026-11-29 | e77926ce4 | done: "stands if amended" | none |

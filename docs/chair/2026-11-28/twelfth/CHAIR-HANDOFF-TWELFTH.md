@@ -644,3 +644,16 @@ guessable seed, old towns' maps (the owner's and the reader's differ today; maki
   landing; a fresh seat from that branch. THE JOIN: the observed-shape door refused FINAL's read of the stamp
   (`ownWords.js:63`, `publicProse on settlement`): TABLE cures it on the join by the ruled order of tries. 124c: K10 built; K11 (a
   map-imported town's first tick changes it) confirmed, a proposal with the TIP.
+
+## W12. RESUMED AT 16:45 UTC on 2026-11-29 AFTER A TEN-HOUR GAP; THE OWNER: "Record Push all progress for each lane"
+The chair's session went down at about 06:40 UTC (repeated worker restarts) and came back at 16:43 on Opus 5.5 (the owner's
+/model). Sixteen messages had queued; all are read. THE PICTURE is `twelfth/RESUME-IF-THIS-ACCOUNT-RUNS-OUT.md`, its update at
+this hour (every lane, branch, tip, state, what is owed). Six seats told to push and answer in one line (124c, the join, the three
+readers whose sessions show FAILED, and the range words reader); the leak builder told to bring its state file to the minute.
+**OWED BY THE CHAIR, IN ORDER:** (1) the join's gate: try 2 or a governed step; (2) K12; (3) the voices' (13)-b and (13)-c; (4) a
+reader for 124b; (5) a fresh range builder; (6) the leak reader's whole word, then the owner's request.
+**ALSO RECEIVED IN THE GAP:** the survey's join merged (16870c52a: four count-pin conflicts by their walkers, three with the line);
+S-E-3-b on the join 1 note on 1 page; the voices' (13)-a built (C 315 towns / 361 quotes, V 261 / 294, all on Holding towns; no line
+over a third of a band); the stability cases restated on all 1,800 (outside the chain 0 | 0); 124b's TIP at 912d98302; the leak's
+revisions 4, 5 and 6 with 6c and 7a; range R1 built and its pages proved (C 285 of 900 pages moved, V 299, each only to one of the
+eight lines).
