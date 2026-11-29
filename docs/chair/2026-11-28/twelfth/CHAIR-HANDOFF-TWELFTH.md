@@ -499,3 +499,7 @@ a shared page speaks as the surveyor, who does not know what is hidden. `PROPOSA
   field composed from the hidden one is withheld. A reader's income shares summing to 82% is named for the line, not patched.
   THEN THE READER's WHOLE WORD, THEN ONE REQUEST TO THE OWNER. 124c: READER 124's four items ruled (two named limits, one on a
   condition, one closed); K5's pages in.
+- 03:55 UTC on 2026-11-29: **VOICES V-9 (2)-(4) RULED:** the seat card reads its Government houses' catalogue ids; the list of governments that "decide
+  round a table" ruled (one-elder and one-person seats refuse); TWO NEW CHAIR's LINES, EIGHT VERSIONS, FOR THE OWNER's VETO LIST:
+  `crisis.rising.6` ("People still help whoever's hurt, whichever side they're on." …) and `inn-ordinary.9` ("Anyone on the road
+  gets pointed the right way, and nothing charged for it." …): their words are in `survey/RULINGS-VOICES-ENGINE.md`.

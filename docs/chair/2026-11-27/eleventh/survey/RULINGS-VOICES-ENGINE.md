@@ -531,3 +531,22 @@ builder, the words ruled by the chair; the 150 re-run to 0.
 trader: every welcoming version carries a card word) and `crisis.seat` 3 | 1. The chair's "the inn pools are 0" was not so: they
 moved from no-line to no-speaker. RULED: the file gains them; ONE welcoming line for the inn family's houses without beds, drafted
 by the builder, ruled by the chair; `crisis.seat`'s stand by V-2.
+
+### V-9 (2), (3), (4): THE FACT, THE LIST AND THE WORDS, RULED (03:55 UTC on 2026-11-29)
+**(2)** `seat-secure.9`'s 26 prints by the page's Government house: household_elder 5, informal_elder_consensus 5,
+head_of_household_consensus 5, village_headman 4, lord_s_reeve 3, no Government house 4. THE FACT: the seat card gains its page's
+Government houses' catalogue ids, read from the record of the audience the page is printed for; a new power word, 'decides round a
+table'. THE LIST: HOLDS informal_elder_consensus, head_of_household_consensus, town_council, mayor_and_council, guild_governance,
+guild_consortium, merchant_oligarchy, city_state_government, democratic_assembly. REFUSES lord_s_reeve, lord_s_steward,
+lord_s_appointee, noble_governor, village_headman, village_reeve, royal_seat, city_administration, town_crier, household_elder,
+village_elder; an id on neither list refuses and reddens a lint. `seat-contested.7` dismissive takes the word only if its words
+speak of deciding or meeting together (the builder's call, its text in the commit).
+**(3) `crisis.rising.6`, anyone, no crisis gate, THE CHAIR's LINE (the owner's to veto):** W "People still help whoever's hurt,
+whichever side they're on." T "Nobody's buying much until it's settled." C "People keep their voices down in the street now."
+D "Trouble, every day."
+**(4) `inn-ordinary.9`, four tempers, no card word, THE CHAIR's LINE (the owner's to veto):** W "Anyone on the road gets pointed
+the right way, and nothing charged for it." T "Every traveller wants news of the road, and few pay for it." C "Not everyone on the
+road says where they're going." D "Travellers. Always more travellers." (A line with a missing temper THROWS at
+`voicePlan.js:377`: a lint pins that every line holds all four.) The builder says how many already-printed inn quotes move
+because the pool grew.
+**(1)** cured by the builder's report: 19 versions declare `body`; the (J) test asserts the printed quotes; table and hash owed.
