@@ -96,3 +96,22 @@ The corpora are the smallest sizes, as ruled: from each of C and V, thorps 0-99,
 - NAMED for the rename lane, pre-existing.
 
 **The analysis** (`tools/analyze-k3p.mjs`, `results/K3-proof.txt`). A line counts as moved by the name when it differs only by the old or new name: with or without its article, in any case, or as the door id's slug (`faction.<slug>`, A5).
+
+## K3-3 (d): THE PROOF RE-RUN AFTER K3-3 (11a2a0f61; 2026-11-29, 00:58-01:53 UTC; `results/K3-proof-after-K3-3.txt`)
+
+The same harness (`tools/k3p-harness.jsx`, bundled by `tools/build-k3.mjs` from the tree at 11a2a0f61), the same 300 + 300 small towns. The governing power is renamed by the DM's writer, then renamed again, then back, then a coup. CONFIRMED.
+
+| | C | V |
+|---|---|---|
+| births; errors | 300; 0 | 300; 0 |
+| born powers holding `kind`; towns never renamed whose page moved | 0; 0 / 0 | 0; 0 / 0 |
+| verdicts moved: owner's / served / second rename / rename back | **0 / 0 / 0 / 0** | **0 / 0 / 0 / 0** |
+| **pages moved beyond the name: owner's / shared** (it was 33 / 33 and 45 / 43 at 952b66bd9) | **0 / 0** | **7 / 5** |
+| coups: the seat kept the kind | 133 coups: 0 | 113 coups: 0 |
+| a rename back: records not byte for byte | 33 (pre-existing, the cascade's article) | 27 (the same) |
+
+**V's 7, each traced.** None is a kind. Both are picks keyed on the power's name, K8's inventory:
+- 5 towns: the honorific pick (A30, `people/cardDoor.js :: cardHonorificOf`, the key `${card id}::${inst.name}`). World/NPCs, owner's and shared: "Elder" -> "Head of the Household". These are dp-thorp-2, dp-thorp-20, dp-thorp-68, dp-hamlet-25 and dp-hamlet-86 (K3-4's five; withdrawn).
+- 2 towns: the conflict hook (A15, `dossier/hookLines.js`), owner's only: the Summary's Plot Hooks, Foundry's Tonight and Plot Hooks, the Tonight sheet. These are dp-hamlet-83 and dp-village-30.
+
+**K3-3 (b) answered.** No holder-law line moves. `holderOf`'s kind moves on 71 | 53 towns with every power renamed (K3c8-MEASURE), and on these governing-renamed towns it prints nothing beyond the attributed lines. So `kind.form` is NOT built.
