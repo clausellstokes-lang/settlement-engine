@@ -348,7 +348,7 @@ golden masters' own comparisons do not see `eid` (their failure is identical, by
 | **IDS-5** | A15: the conflict hook's draw key = the parties' rows' `eid` | K8's dp-hamlet-83, dp-village-30 | 4.2's counts |
 | **IDS-6** | the second homes: the ledger-leak's `carryCanonicalWords` matches a copy by `eid` first, by name where the copy holds none | a house rewritten and (by the ledger) renamed: its Defense copy matched by id, unmatched by name today | lands AFTER the leak's cure (it edits that cure's function) |
 | **IDS-8** (AS RULED, R5, section 9) | the six view-time seeders read `viewSeedOf(s)`: a NEW town's stored random id on both pages; an OLD town's `_seed ?? id` as today | a new town's owner v1 map equals its reader's | old towns: 0 of 1,260 owner views moved (C and V); new towns: owner = reader except what the veil hides |
-| **IDS-2b** (THE CARRY, R4, section 9) | `carryIds` after `rederive`: a surviving row (kind, name, occurrence) keeps its `eid`; a new row a fresh one | dp-thorp-5's terrain change: 8 ids on other houses by index | 540 + 540 runs: 0 ids on another entity, 0 duplicates, 0 removed ids reused; the honorific equal to the name key |
+| **IDS-2b** (THE CARRY, R4 and A4, section 9) | `carryIds` after `rederive`: a surviving row (kind, BORN name from the previous birth by position, occurrence) keeps its `eid`; a new row a fresh one | a governing power renamed, then a re-derivation that keeps it: carried (0 of 524 / 480 by the record's name); and dp-thorp-5's terrain change: 8 ids on other houses by index | 540 + 540 runs: 0 ids on another entity, 0 duplicates, 0 removed ids reused; the renamed power carried 524 / 480 of 524 / 480; the honorific equal to the name key |
 | **IDS-7** | the voices' power card (`powerCardId` from the row) | the ruling power's rename on C: 419 towns move by name, 13 by id (spellings) | lands with or after the voices lane, whichever is second |
 LANDS AFTER 124b (it reads K3's leaf for nothing; it shares `cardDoor.js` with K3-4's withdrawn row only) AND BEFORE THE
 SHARE VEIL. WHAT THE SHARE VEIL's ALLOW-LIST WANTS FROM THE IDS: `eid` allowed on `institutions[]`,
@@ -719,3 +719,38 @@ rounds) → IDS-2 (old towns at the owner's load) → **IDS-2b (THE CARRY, R4)**
 honorific) → IDS-5 (the conflict hook) → IDS-8 (the view seeders, R5: new towns only; old towns 0 moved) → IDS-6 (the
 second homes, after the leak's cure) → IDS-7 (the voices, after the voices lane). The entropy raise and the random new
 town id land first, on the leak's lane or the line, as ruled.
+
+### 9 (A4) THE CARRY MATCHES BY THE BORN NAME ON BOTH SIDES (the reader's second read, the chair's ruling of 06:18 UTC)
+**THE HOLE (the reader's, re-run by me, CONFIRMED):** `rederive` returns BORN names and does not re-apply a DM's rename,
+so a carry that matched the record's CURRENT names lost every renamed row. My run (`probes/zz_carry_a4.test.js.txt`,
+`results/carry-a4-born-name.txt`, `results/raw/a4-*.jsonl`; 180 C + 180 V towns × 3 world facts): the governing power
+renamed, then a re-derivation that keeps its born name (524 C runs on 180 towns, 480 V runs on 178): carried BY THE
+RECORD's NAME **0 of 524 | 0 of 480**; BY THE BORN NAME **524 of 524 | 480 of 480** (the reader: 85 of 85, 67 of 67).
+**WHERE THE BORN NAME COMES FROM.** The record does NOT hold a renamed row's born name: a name is not a ledger-editable
+field (`userEdits.js :: EDITABLE_FIELDS` holds `desc` for a power, `desc` and `backs` for a house, no name), a power's
+rename (`renameFactionImpl` → `applyFactionRenameToSettlement`) writes no ledger entry (it re-keys existing ledgers only),
+and K3-2 A1 rules that the old name is never stored. So "the ledger's original where the name was edited" exists for NO
+row today (CONFIRMED by reading). THE SOURCE IS THE PREVIOUS BIRTH: `rederive(record, config, THE LAYER BEFORE THE EDIT)`,
+read BY POSITION (a rename changes a row's name, never its place): row `i` of the record has the born name of row `i` of
+that birth. It costs one more birth per re-derivation (32 to 417 ms median by size), on the owner's device.
+**THE RULE, FINAL:** `carryIds(before, after, bornNames)`: a row of `after` takes the `eid` of the row of `before` with the
+same KIND, the same BORN NAME (`bornNames` of `before`; `after`'s names are born by construction) and the same
+OCCURRENCE of that name; every other row takes a fresh `eid` in the re-derivation's own domain, walking past every id
+`before` held and every id given; the write is on the row object (the Defense copies follow).
+**WHEN THE BORN NAME CANNOT BE HAD, AND WHAT THE CARRY DOES THEN:** (1) THE PRECONDITION FAILS: the record's roster and the
+previous birth differ in length or in a kind's place (a row the DM added or removed outside the layer: PLAUSIBLE, not met
+on the corpora: 540 of 540 and, at the chain's second step, 540 of 540 held, both corpora): the carry matches by the
+record's own names, so a renamed row takes a FRESH `eid` (its `eid`-keyed picks re-deal once, as today's name key would)
+and NEVER another row's. (2) A SERVED RECORD: never; the carry runs inside `rederive`, on the OWNER's record (a served
+record has no `_seed` and is never re-derived). (3) A RECORD WITH NO `_seed` (an import): it is never re-derived either
+(`rederive` reads the seed), so nothing is carried and nothing is lost.
+**PROVED:** 0 ids on another entity (by born name) and 0 duplicates, 540 + 540 runs. THE CHAIN (a second power renamed,
+then a second world fact changed): the governing power still carried on 509 of 511 C runs and 431 of 436 V; EVERY MISS (2
+| 5) is a power the first re-derivation removed and the second bore again, which takes a new `eid` by the rule (a removed
+row's id is never reused); the second renamed power carried on 370 of 370 | 351 of 351; 0 ids on another entity, 0
+duplicates.
+**THE OCCURRENCE IS A SAFETY BELT:** on the 1,800 births no town holds two houses of one name, nor two powers of one name
+(CONFIRMED by counting the births probe's rows, names included: `probes/zz_ids_births.test.js.txt`): the disambiguator never fires on the corpora and rests on
+unique names; it is kept for a DM's or a custom content's duplicate.
+**IDS-2b's RED-FIRST CASE:** a governing power renamed, then a re-derivation that keeps it (C dp-thorp-0's terrain change
+first): its `eid` carried (red under the record's-name match, 0 of 524 | 0 of 480).

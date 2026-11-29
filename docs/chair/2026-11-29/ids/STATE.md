@@ -23,9 +23,15 @@ met in section 9. **THE BUILD IS NOT THIS SEAT's**: it begins after 124b lands, 
   written on the row object (the Defense copies follow). Proved on 540 + 540 runs: 0 ids on another entity, 0 duplicates,
   0 removed ids reused; the honorific equal to the name key in every run (by index: 2,265 | 2,995 against 40 | 252). The
   voices' card under the carry: worse than the name key in 72 runs, better in 60, equal in 197 (a new row's key re-rolls
-  their shared ranking either way). THE RULE IS SUBJECT TO THE READER's NARROW READ (asked by the chair: a renamed row
-  re-derived; two rows of one name and kind when one is removed; a row removed and born again; a coup; an import): if it
-  finds a hole, this seat amends the rule.
+  their shared ranking either way).
+- **A4 (the reader's second read; ruled 06:18 UTC): THE CARRY MATCHES BY THE BORN NAME ON BOTH SIDES.** The record holds
+  no renamed row's born name (no name is ledger-editable; a power's rename writes no ledger entry; K3-2 A1), so the born
+  names come from THE PREVIOUS BIRTH (`rederive` under the layer before the edit), read by position; one more birth per
+  re-derivation. Where the positions do not line up the carry falls back to the record's names (a renamed row then takes a
+  fresh `eid`, never another's); a served or seedless record is never re-derived. CONFIRMED: the renamed governing power
+  carried 524 of 524 C / 480 of 480 V runs (by the record's name 0 / 0); the chain 509 / 511 and 431 / 436 (every miss a
+  power removed and born again: a new `eid` by the rule); 0 ids on another entity, 0 duplicates. The occurrence
+  disambiguator never fires on the corpora (no town holds two houses, or two powers, of one name): a safety belt.
 - **Q7. THE VEIL's ADDRESSES AND THE DOOR ID STAY ON NAMES** this release.
 - **R5. IDS-8 FOR NEW TOWNS ONLY**: `viewSeedOf(s) = isNewTownId(s.id) ? s.id : (s._seed ?? s.id)` (a new town's stored
   random id `t_` + 16 hex). Old towns' owner pages: 0 of 1,260 views moved (C and V). THE OLD-TOWN MAP MISMATCH (a
@@ -38,7 +44,7 @@ met in section 9. **THE BUILD IS NOT THIS SEAT's**: it begins after 124b lands, 
 1. The entropy raise and the random new-town id: first, on the leak's lane or the line, as ruled.
 2. **IDS-0** the guard (test only) → **IDS-1** the writer (`domain/entityIds.js`, the stretched key; writer-reach's eight
    DARK rows by its door; the fork census and the espionage fence re-recorded) → **IDS-2** old towns minted at the owner's
-   load where `_seed` is held → **IDS-2b** the carry → **IDS-3** the later writers (event rows by the event's id, a tier's
+   load where `_seed` is held → **IDS-2b** the carry by born name (A4) → **IDS-3** the later writers (event rows by the event's id, a tier's
    rows, a DM newcomer's random `eid`, the coup keeps, imports carry).
 3. The first uses: **IDS-4** the honorific → **IDS-5** the conflict hook → **IDS-8** the view seeders, new towns only →
    **IDS-6** the second homes (after the leak's cure) → **IDS-7** the voices' power card (after the voices lane).
@@ -69,6 +75,5 @@ residuals under the id key (spellings; the voices' kind-from-name, K3's); Q10 th
 the same values at load: the reader CONFIRMED 432 of 432).
 
 ## NEXT FOR THIS SEAT
-- Answer the ruling reader's narrow read of the carry rule (R4) if it finds a hole: amend the rule, re-run
-  `probes/zz_rederive_uses.test.js.txt` and `zz_rederive_voices.test.js.txt`, push.
-- Nothing else is this seat's: the build starts after 124b, by the chair's seat.
+- THIS SEAT IS DONE (the chair, 06:18 UTC). The build starts after 124b, by the chair's seat, from this branch: section 9
+  and this file are its brief; `probes/zz_carry_a4.test.js.txt` and `zz_rederive_uses.test.js.txt` are IDS-2b's proofs.

@@ -1,0 +1,4 @@
+C {"runs":540,"err":0,"precondition":540,"precondition2":540,"govSurvivesRuns":524,"govSurvivesTowns":180,"carriedByRecordName":0,"carriedByBornName":524,"otherEntity":0,"dup":0,"chainGovRuns":511,"chainGovCarried":509,"chainOtherRuns":370,"chainOtherCarried":370,"chainOtherEntity":0,"chainDup":0}
+V {"runs":540,"err":0,"precondition":540,"precondition2":540,"govSurvivesRuns":480,"govSurvivesTowns":178,"carriedByRecordName":0,"carriedByBornName":480,"otherEntity":0,"dup":0,"chainGovRuns":436,"chainGovCarried":431,"chainOtherRuns":351,"chainOtherCarried":351,"chainOtherEntity":0,"chainDup":0}
+C 2 of them gov absent after step 1 (removed, then born again): 2
+V 5 of them gov absent after step 1 (removed, then born again): 5

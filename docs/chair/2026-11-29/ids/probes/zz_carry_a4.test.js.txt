@@ -1,0 +1,88 @@
+// IDS-DESIGN A4: the carry by BORN name. The record never holds a renamed power's born name (a power's rename writes no ledger
+// entry; names are not ledger-editable), so the born names come from THE PREVIOUS BIRTH: `rederive` of the record under the
+// layer BEFORE the edit, read by position (a rename changes a row's name, never its place).
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import * as dm from '../../src/domain/edit/dmLayer.js';
+import * as fd from '../../src/domain/edit/fieldDeclarations.js';
+import * as wf from '../../src/domain/worldFactOptions.js';
+import * as mt from '../../src/data/monsterThreat.js';
+import * as st from '../../src/data/stressTypes.js';
+import * as rd from '../../src/data/resourceData.js';
+import * as pl from '../../src/generators/pipeline.js';
+import { nameOf, governingFactionOf } from '../../src/domain/rulingPower.js';
+import { applyFactionRenameToSettlement } from '../../src/domain/factionRename.js';
+import { stretchedKey, eidFor } from '../../src/domain/entityIds.js';
+const OPTION_SETS = { terrain: wf.TERRAINS, culture: wf.CULTURES, monsterThreat: mt.MONSTER_THREAT_TIERS, stressors: Object.keys(st.STRESS_TYPE_MAP), resources: Object.keys(rd.RESOURCE_DATA) };
+const DECL = Object.freeze({ declarationsFor: fd.declarationsFor, worldFactOptions: (f) => OPTION_SETS[f] ?? [] });
+const ENGINE = { run: generateSettlementPipeline, getStepMeta: pl.getStepMeta };
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const facs = (s) => (s?.powerStructure?.factions || []).filter(Boolean);
+const layerOf = (roots) => ({ roots: Object.fromEntries(Object.entries(roots).map(([f, v]) => [`worldFact:world:${f}`, v])), worldFacts: {}, minted: {}, phantoms: {} });
+const rows = (s) => [...(s.institutions || []).map((r) => ['house', r, String(r.name || '')]), ...facs(s).map((r) => ['power', r, nameOf(r)])];
+// the born name of each row of `before`, from the previous birth by position; null where the precondition fails
+function bornNamesOf(before, prev) {
+  const b = rows(before), p = rows(prev);
+  if (b.length !== p.length || b.some(([k], i) => k !== p[i][0])) return null;
+  return new Map(b.map(([, r], i) => [r, p[i][2]]));
+}
+function carry(before, after, seed, tag, bornOf) {
+  const K = stretchedKey(seed); const issued = new Set(rows(before).map(([, r]) => r.eid)); const taken = new Set(); let fresh = 0;
+  for (const kind of ['house', 'power']) {
+    const key = (r, isBefore) => `${kind}:${isBefore ? bornOf(r) : (kind === 'power' ? nameOf(r) : String(r.name || ''))}`;
+    const occ = (list, isBefore) => { const c = new Map(); const m = new Map(); list.forEach((r, i) => { const k = key(r, isBefore); const n = c.get(k) || 0; c.set(k, n + 1); m.set(`${k}#${n}`, i); }); return m; };
+    const B = rows(before).filter(([k]) => k === kind).map(([, r]) => r), A = rows(after).filter(([k]) => k === kind).map(([, r]) => r);
+    const bm = occ(B, true); const left = new Set(A.map((_, i) => i));
+    for (const [k, ai] of occ(A, false)) { const bi = bm.get(k); if (bi === undefined) continue; A[ai].eid = B[bi].eid; taken.add(B[bi].eid); left.delete(ai); }
+    for (const ai of left) { let id = eidFor(K, kind, `rederive|${tag}|${ai}`); for (let j = 2; taken.has(id) || issued.has(id); j += 1) id = eidFor(K, kind, `rederive|${tag}|${ai}`, `|${j}`); A[ai].eid = id; taken.add(id); fresh += 1; }
+  }
+  return fresh;
+}
+it('carry-a4', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const fields = [['terrain', OPTION_SETS.terrain], ['monsterThreat', OPTION_SETS.monsterThreat], ['culture', OPTION_SETS.culture]];
+  for (let i = 0; i < plan.length; i += 5) {
+    const row = plan[i]; const config = birthConfig(row.config);
+    const born = generateSettlementPipeline(clone(config), null, { seed: row.seed, customContent: {} });
+    const gov0 = governingFactionOf(born); if (!gov0) continue; const govBorn = nameOf(gov0), govEid = gov0.eid;
+    for (let f = 0; f < fields.length; f += 1) {
+      const [field, pool] = fields[f]; const out = { seed: row.seed, size: row.size, field };
+      try {
+        const cur = field === 'terrain' ? born.config?.terrainType : born.config?.[field];
+        const next = [...pool].find((v) => v !== cur && v !== 'auto');
+        // S1: the governing power renamed, then the world fact changed
+        const R = clone(born); applyFactionRenameToSettlement(R, govBorn, 'The Ashen Compact', { storeKind: true });
+        const prev = dm.rederive(clone(R), config, layerOf({}), ENGINE, DECL).record;
+        const born1 = bornNamesOf(R, prev); out.precondition = !!born1;
+        const d0 = dm.rederive(clone(R), config, layerOf({ [field]: next }), ENGINE, DECL).record;
+        const d1 = clone(d0);
+        const survives = facs(d0).some((p) => nameOf(p) === govBorn); out.govSurvivesByBornName = survives;
+        carry(R, d0, row.seed, `${field}:${next}`, (r) => (r === R.powerStructure.factions.find((p) => p.eid === r.eid) ? nameOf(r) : String(r.name || '')) && (rows(R).find(([, x]) => x === r)?.[0] === 'power' ? nameOf(r) : String(r.name || '')));
+        out.byRecordName = survives ? facs(d0).some((p) => nameOf(p) === govBorn && p.eid === govEid) : null;
+        carry(R, d1, row.seed, `${field}:${next}`, (r) => (born1 ? born1.get(r) : (rows(R).find(([, x]) => x === r)?.[0] === 'power' ? nameOf(r) : String(r.name || ''))));
+        out.byBornName = survives ? facs(d1).some((p) => nameOf(p) === govBorn && p.eid === govEid) : null;
+        // the proof on the born-name carry: an id now on another BORN name; duplicates; a removed row's id reused
+        const before = new Map(rows(R).map(([k, r]) => [r.eid, `${k}:${born1 ? born1.get(r) : r.name}`]));
+        const after = rows(d1).map(([k, r, n]) => [r.eid, `${k}:${n}`]);
+        out.otherEntity = after.filter(([e, n]) => before.has(e) && before.get(e) !== n).length;
+        out.dup = after.length - new Set(after.map(([e]) => e)).size;
+        // S3: the chain: the next field changed too, after a second power (the first other surviving one) is renamed
+        const g = fields[(f + 1) % 3]; const cur2 = g[0] === 'terrain' ? born.config?.terrainType : born.config?.[g[0]]; const next2 = [...g[1]].find((v) => v !== cur2 && v !== 'auto');
+        const R2 = clone(d1); const other = facs(R2).find((p) => nameOf(p) !== govBorn); const otherEid = other?.eid; const otherName = other ? nameOf(other) : null;
+        if (other) applyFactionRenameToSettlement(R2, otherName, 'The Quiet Hand', { storeKind: true });
+        const prev2 = dm.rederive(clone(R2), config, layerOf({ [field]: next }), ENGINE, DECL).record; const born2 = bornNamesOf(R2, prev2); out.precondition2 = !!born2;
+        const d2 = dm.rederive(clone(R2), config, layerOf({ [field]: next, [g[0]]: next2 }), ENGINE, DECL).record;
+        carry(R2, d2, row.seed, `${g[0]}:${next2}`, (r) => (born2 ? born2.get(r) : String(r.faction || r.name || '')));
+        out.chain = { govCarried: facs(d2).some((p) => nameOf(p) === govBorn) ? facs(d2).some((p) => nameOf(p) === govBorn && p.eid === govEid) : null,
+          otherCarried: otherName && facs(d2).some((p) => nameOf(p) === otherName) ? facs(d2).some((p) => nameOf(p) === otherName && p.eid === otherEid) : null };
+        const before2 = new Map(rows(R2).map(([k, r]) => [r.eid, `${k}:${born2 ? born2.get(r) : r.name}`]));
+        const after2 = rows(d2).map(([k, r, n]) => [r.eid, `${k}:${n}`]);
+        out.chain.otherEntity = after2.filter(([e, n]) => before2.has(e) && before2.get(e) !== n).length; out.chain.dup = after2.length - new Set(after2.map(([e]) => e)).size;
+      } catch (e) { out.err = String(e?.stack || e).slice(0, 300); }
+      appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+    }
+  }
+}, 7200000);
