@@ -570,6 +570,44 @@ describe('V-9 (12): "can say" means "can say a line still free on this page"; a 
   });
 });
 
+describe('V-9 (10): where the ruling power holds the seat of another named power, BOTH rows are of the seat', () => {
+  it('speakerAdmits: \'depends\' and \'not-seat\' answer by the SET of the seat\'s rows', () => {
+    const ctx = { seatName: 'Feudal Stewardship', seatNames: new Set(['Manor Household', 'Feudal Stewardship']), seatMembers: new Set(['st']), instByName: new Map() };
+    const npc = (/** @type {string} */ id, /** @type {string[]} */ powers) => ({ id, memberships: powers.map((p) => ({ power: p })) });
+    const power = (/** @type {string} */ p) => /** @type {any} */ ({ kind: 'power', power: p, house: null, exclude: new Set() });
+    expect(speakerAdmits(['depends'], npc('st', ['Feudal Stewardship']), power('Manor Household'), ctx, false), 'one of the seat on the ruling row\'s card').toBe(false);
+    expect(speakerAdmits(['depends'], npc('st', ['Feudal Stewardship']), power('Feudal Stewardship'), ctx, false)).toBe(false);
+    expect(speakerAdmits(['depends'], npc('o', []), power('Manor Household'), ctx, false)).toBe(true);
+    expect(speakerAdmits(['depends'], npc('st', ['Feudal Stewardship']), power('Guild'), ctx, false), 'on another power\'s card').toBe(true);
+    expect(speakerAdmits(['not-seat'], npc('st', ['Feudal Stewardship']), power('Guild'), ctx, false)).toBe(false);
+  });
+  it('C dp-hamlet-64: the Feudal Stewardship (the seat the Manor Household holds) takes the seat\'s state; the steward\'s "We don\'t want the seat." is gone', () => {
+    const plan = voicePlanOf(generateBorn('dp-hamlet-64', 'hamlet'), { audience: OWNER_AUDIENCE });
+    const ctx = /** @type {any} */ (plan.cards).context;
+    expect([...ctx.seatNames].sort()).toEqual(['Feudal Stewardship', 'Manor Household']);
+    const seats = plan.cards.filter((c) => c.kind === 'power' && ctx.seatNames.has(c.power));
+    expect(seats.map((c) => c.state), 'both rows hold the seat\'s one state').toEqual(['seat-secure', 'seat-secure']);
+    for (const c of seats) expect(c.pools, c.label).toEqual(['power.seat-secure']);
+    for (const c of seats) expect(c.governments, `${c.label}: the seat card's governments`).toEqual(seats[0].governments);
+    const q = plan.quotes.get('power:faction.feudal_stewardship');
+    expect(q?.text, 'the governing body never speaks as a bystander').not.toBe('We don\'t want the seat.');
+    const lines = seats.map((c) => plan.quotes.get(`power:${c.id}`)?.lineId).filter(Boolean);
+    expect(new Set(lines).size, 'no line said twice').toBe(lines.length);
+  });
+  it('C dp-village-8: a governed-side line on the seat\'s card is never signed by one of the seat', () => {
+    const plan = voicePlanOf(generateBorn('dp-village-8', 'village'), { audience: OWNER_AUDIENCE });
+    const ctx = /** @type {any} */ (plan.cards).context;
+    let seen = 0;
+    for (const c of plan.cards.filter((x) => x.kind === 'power' && ctx.seatNames.has(x.power))) {
+      const q = plan.quotes.get(`power:${c.id}`);
+      if (!q) continue;
+      seen += 1;
+      if ((/** @type {any} */ (lineById.get(q.lineId))?.speaker || []).includes('depends')) expect(ctx.seatMembers.has(q.speaker.id), `${c.label} "${q.text}" — ${q.speaker.name}`).toBe(false);
+    }
+    expect(seen, 'a seat card speaks').toBeGreaterThan(0);
+  });
+});
+
 describe('THE LIAR (ruling 11)', () => {
   it('is at most one a town: a lawful person with a criminal tie, on their own house\'s card, with the DM\'s note', () => {
     let seen = 0;

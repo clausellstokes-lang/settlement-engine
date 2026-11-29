@@ -151,7 +151,8 @@ const speakerOf = (npc) => ({ id: str(npc.id), name: str(npc.name), role: str(np
  * Whether a line's speaker rule takes this person on this card (the writer's `speaker` column; an unknown mouth takes no
  * one: fail-closed, and the leaf's test holds that every mouth of the data is known here).
  * @param {ReadonlyArray<string>} tokens @param {Record<string, unknown>} npc @param {VoiceCard} card
- * @param {{ seatName: string, seatMembers: Set<string>, instByName: Map<string, Record<string, unknown>>, occupierPeople?: Set<string> }} ctx
+ * @param {{ seatName: string, seatNames?: Set<string>, seatMembers: Set<string>, instByName: Map<string, Record<string, unknown>>, occupierPeople?: Set<string> }} ctx
+ *   `seatNames`: the seat's rows (V-9 (10): the ruling row and the row whose seat it holds); absent, the one `seatName`
  * @param {boolean} tier0 the person is of the card's own first tier
  * @returns {boolean}
  */
@@ -160,6 +161,7 @@ export function speakerAdmits(tokens, npc, card, ctx, tier0) {
   const ofHouse = !!card.house && cardHouseOf(npc) === card.house;
   const ofPower = !!card.power && holdsMembership(npc, card.power);
   const ofSeat = ctx.seatMembers.has(id);
+  const seatNames = ctx.seatNames || new Set(ctx.seatName ? [ctx.seatName] : []);
   const family = houseFamilyOf(ctx.instByName.get(cardHouseOf(npc) || '') || null);
   // V-4 D-2: an occupier's member (admitted only on their own house's card or their own person card, by the card's exclude)
   // speaks there by the house's own mouths, or as their own person; never by 'anyone' or another's mouth. D-2b (19:01 UTC):
@@ -181,9 +183,9 @@ export function speakerAdmits(tokens, npc, card, ctx, tier0) {
       case 'rite-keeper': return card.keeperTier0 === 'keeper' && tier0;
       case 'own-person': return !!card.npc && str(card.npc.id) === id;
       // V-4 (B), ruled 17:59 UTC: one who DEPENDS on the card, never one who governs or keeps it: on a power's card, not of
-      // that power (and on the seat's own card, not of the seat); on a house's card, not of the house (its customer), and
+      // that power (and on a seat card, either row's, not of the seat: V-9 (10)); on a house's card, not of the house (its customer), and
       // not its face; on any other card, no one
-      case 'depends': return card.power ? !ofPower && !(card.power === ctx.seatName && ofSeat)
+      case 'depends': return card.power ? !ofPower && !(seatNames.has(card.power) && ofSeat)
         : card.house ? !ofHouse && !(card.kind === 'institution' && tier0) : false;
       default: return false;
     }

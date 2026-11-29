@@ -75,8 +75,8 @@ export const OTHER_SHAPES = Object.freeze({
   // S-G1 V-7 (7) (2026-11-28): the voices' tension card reads a tension's faction names (ruling 3: never a member of a power the
   // tension names voices it), the shape HistoryTab's, plotHooks' and viewModel's rows hold; read by VOICES-ENGINE at the site;
   // re-keyed by identity 371 -> 373 (V-2's gate red, 20:08: the tension loop typed, `rec(tension)` above it); 373 -> 376
-  // (V-8 (5): three lines of the file's head on a power's rename, above it); 376 -> 382 (V-9 (2): the seat card's governments)
-  'src/domain/voices/cardsOf.js:382': 'a tension\'s faction names',
+  // (V-8 (5): three lines of the file's head on a power's rename, above it); 376 -> 382 (V-9 (2): the seat card's governments); 382 -> 388 (V-9 (10): the seat's rows)
+  'src/domain/voices/cardsOf.js:388': 'a tension\'s faction names',
   // density plan / ladder rows that PEOPLE-1 retires with the roster (kept so the draft is exact at the base):
   'src/generators/density/applyDensityLaw.js:269': 'the density plan', 'src/generators/density/applyDensityLaw.js:375': 'a powerStructure copy',
   'src/generators/density/applyDensityLaw.js:476': 'the density plan',

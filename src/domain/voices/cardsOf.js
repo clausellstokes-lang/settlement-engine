@@ -202,7 +202,11 @@ export function cardsOf(settlement, options = {}) {
   const strata = derivePowerStrata(/** @type {never} */ (s), { audience: 'owner' });
   const ruler = strata.powers.find((p) => p.role === 'ruler') || null;
   const seatName = ruler ? str(ruler.seatOf) || str(ruler.name) : '';
-  const seatMembers = seatName ? new Set(npcs.filter((n) => holdsMembership(n, seatName)).map((n) => str(n.id))) : new Set();
+  // THE CHAIR'S RULING V-9 (10) (04:19 UTC 2026-11-29): where the ruling power holds the seat of ANOTHER named power (the
+  // strata's ruler has `seatOf`: "Merchant Guilds holds the governing seat" of the Town Mayor), BOTH rows are of the seat:
+  // the governing body's card takes the seat's state, and every "of the seat" test answers by this set, never one name
+  const seatNames = new Set([ruler ? str(ruler.name) : '', seatName].filter(Boolean));
+  const seatMembers = new Set(npcs.filter((n) => [...seatNames].some((p) => holdsMembership(n, p))).map((n) => str(n.id)));
   const fillSeat = seatName ? powerNameWithArticle(seatName, false) : '';
   const stopping = stoppingCrisesOf(s);
   const lever = new Set(crises.flatMap((c) => [...c.levers.map((l) => str(l.institution)), ...c.cast.filter((r) => r.kind === 'institution').map((r) => str(r.id))]));
@@ -294,9 +298,11 @@ export function cardsOf(settlement, options = {}) {
     const memberIds = new Set(members.map((n) => str(n.id)));
     const others = npcs.filter((n) => !memberIds.has(str(n.id)));
     const isRuler = r.powerRole === 'ruler';
+    // V-9 (10): the row named by the seat (`seatOf`) is the governing body: of the seat as the ruler's own row is
+    const isSeat = isRuler || seatNames.has(name);
     const criminal = isCriminalPower(r.faction) || isVeiledPower(r.faction);
     let state = 'lesser-standing';
-    if (isRuler) {
+    if (isSeat) {
       const contenders = ruler ? Number(ruler.contenderCount) || 0 : 0;
       const critical = contenders > 0 && !!ruler && ruler.gated === false;
       const doubted = critical || legitimacyCrisisOf(s) === true || /contested|crisis/i.test(str(legit.label));
@@ -320,7 +326,7 @@ export function cardsOf(settlement, options = {}) {
       tiers, power: name, exclude, fill: fillSeat ? { seat: fillSeat } : {},
       // the power's KIND, read as its card-kind words read it (G1-9; `cardWords.js :: POWER_WORDS`): the stored category first
       archetype: factionArchetype(r.faction || name),
-      governments: isRuler ? governments : [],
+      governments: isSeat ? governments : [],
       // THE CHAIR'S RULING V-4 (J): whether the power is a BODY, by the record: the fact the page's own leaderless line
       // reads (`people/stressPowerFaces.js :: stressPowerRowOf`'s `leaderless`: the Grain Holders' "It is no one body: …")
       body: !/\bno one body\b/i.test(str(stressPowerRowOf(s, r.faction)?.leaderless)),
@@ -392,10 +398,10 @@ export function cardsOf(settlement, options = {}) {
   }
 
   for (const c of cards) c.fill = { ...c.fill, ...(fillSeat && !c.fill.seat ? { seat: fillSeat } : {}) };
-  return attachContext(cards, { seatName, seatMembers, instByName, occupierPeople });
+  return attachContext(cards, { seatName, seatNames, seatMembers, instByName, occupierPeople });
 }
 
-/** @typedef {{ seatName: string, seatMembers: Set<string>, instByName: Map<string, Record<string, unknown>>, occupierPeople: Set<string> }} VoiceContext */
+/** @typedef {{ seatName: string, seatNames: Set<string>, seatMembers: Set<string>, instByName: Map<string, Record<string, unknown>>, occupierPeople: Set<string> }} VoiceContext */
 /**
  * The page-level facts a line's speaker rule reads, carried on the list (not on each card).
  * @param {VoiceCard[]} cards @param {VoiceContext} ctx
