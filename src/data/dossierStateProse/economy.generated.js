@@ -3135,7 +3135,8 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         {
           "angle": "counterforce",
           "marks": [
-            "no place debt"
+            "no place debt",
+            "no nothing laid by"
           ],
           "text": "Nothing at {settlement} is left to fall into disrepair for want of money.",
           "slots": [
@@ -3157,7 +3158,8 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         {
           "angle": "unfolding",
           "marks": [
-            "no place debt"
+            "no place debt",
+            "no nothing laid by"
           ],
           "text": "Money keeps going into what {settlement} has built, and the upkeep never waits on it.",
           "slots": [
@@ -3172,7 +3174,8 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "crisis: any",
             "stores: ≥ 3",
-            "no place debt"
+            "no place debt",
+            "no nothing laid by"
           ],
           "text": "{settlement} has reserves deep enough to ride out most of what could happen to it.",
           "slots": [

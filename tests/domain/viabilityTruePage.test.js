@@ -552,6 +552,59 @@ describe('S-D U2: the money lines of the high rungs stand down beside a place de
   }
 });
 
+// SURVEY S-D U2-b (the twelfth chair's ruling of 2026-11-29 on READER SURVEY DELTA finding 6, `survey/table/F6-MEASURE.md`): U2 made
+// PROSPEROUS v1 and v3 exclude `nothing laid by`, and the towns it turned away landed on v5 or v7, which make THE SAME CLAIM (money in
+// hand for the town's works: "…left to fall into disrepair for want of money", "…the upkeep never waits on it"; C 49 | V 19 rendered).
+// EVERY LINE THAT MAKES THE CLAIM DECLARES THE SAME EXCLUSION: v5 and v7, and WEALTHY v1 ("reserves deep enough"), which moves no born
+// town today (no Wealthy town of the 1,800 holds `stores: ≥ 3` beside nothing laid by), so its case is a PLANTED record.
+// RED FIRST: v5, v7 and WEALTHY v1 excluded `place debt` alone.
+describe('S-D U2-b: every money-in-hand line of the high rungs stands down beside nothing laid by', () => {
+  const ECO = /** @type {any} */ (DOSSIER_STATE_PROSE_ECONOMY_SB);
+  /** @param {string} key `C:<seed>` or `V:<seed>` */
+  const bornAt = (key) => {
+    const [corpus, seed] = key.split(':'); const size = seed.split('-')[1];
+    return generateSettlementPipeline(birthConfig(corpus === 'C' ? { settType: size } : { ...DEFAULT_CONFIG, settType: size, _randomizePriorities: true }), null, { seed, customContent: {} });
+  };
+  /** @param {any} s @param {string} rung */
+  const tile = (s, rung) => {
+    const { ledger } = withPresumptionLedger(() => { economyDeskRead(s); });
+    const n = ledger.find((x) => x.drawKind === 'K' && x.pool === `DS-ECO-8::${rung}`);
+    return n ? `${rung}#${n.lineId}` : 'EMPTY';
+  };
+  test('PROSPEROUS v5, v7 and WEALTHY v1 exclude `nothing laid by` (and still `place debt`), as PROSPEROUS v1 and v3 do', () => {
+    const got = [['PROSPEROUS', 1], ['PROSPEROUS', 3], ['PROSPEROUS', 5], ['PROSPEROUS', 7], ['WEALTHY', 1]].map(([k, v]) => {
+      const d = variantFactDeclaration(ECO['DS-ECO-8'].pools[k].find((/** @type {any} */ x) => x.vid === v));
+      return [`${k}#${v}`, d.excludes.includes('nothing laid by'), d.excludes.includes('place debt')];
+    });
+    expect(got).toEqual([['PROSPEROUS#1', true, true], ['PROSPEROUS#3', true, true], ['PROSPEROUS#5', true, true], ['PROSPEROUS#7', true, true], ['WEALTHY#1', true, true]]);
+  });
+  // [the town (nothing laid by, no place debt), the line U2 left it on, the line it now prints (F6-MEASURE.md)]
+  const MOVED = /** @type {const} */ ([
+    ['C:dp-thorp-10', 'PROSPEROUS#5', 'PROSPEROUS#6'], ['C:dp-thorp-5', 'PROSPEROUS#7', 'PROSPEROUS#4'],
+    ['V:dp-thorp-39', 'PROSPEROUS#5', 'PROSPEROUS#6'], ['V:dp-thorp-11', 'PROSPEROUS#7', 'PROSPEROUS#4'],
+  ]);
+  for (const [key, was, now] of MOVED) {
+    test(`${key}: nothing laid by, so ${was} gives way to ${now}`, () => {
+      const s = bornAt(key);
+      const f = factsAnswered(s, {}).facts;
+      expect([atomHolds('nothing laid by', f), atomHolds('place debt', f), tile(s, 'PROSPEROUS')]).toEqual([true, false, now]);
+    }, 240000);
+  }
+  // A PLANTED record: V dp-town-6 is Wealthy, holds `stores: ≥ 3` and prints v1; its Economic Survival score is set into the Weak
+  // band, so `nothing laid by` holds beside the food stores. v1 is refused, and the tile still speaks (v4, the fill for that case).
+  test('WEALTHY#1 ("reserves deep enough") is refused by `nothing laid by` on a planted Wealthy town with stores of three months', () => {
+    const born = bornAt('V:dp-town-6');
+    const line = ECO['DS-ECO-8'].pools.WEALTHY.find((/** @type {any} */ x) => x.vid === 1);
+    expect([atomHolds('nothing laid by', factsAnswered(born, {}).facts), atomHolds('stores: ≥ 3', factsAnswered(born, {}).facts), tile(born, 'WEALTHY')]).toEqual([false, true, 'WEALTHY#1']);
+    const planted = { ...born, defenseProfile: { ...born.defenseProfile, scores: { ...born.defenseProfile.scores, economic: 25 } } };
+    const f = factsAnswered(planted, {}).facts;
+    const r = declarationAdmits(variantFactDeclaration(line), f);
+    const t = tile(planted, 'WEALTHY');
+    expect([economicSurvivalBandOf(planted), atomHolds('nothing laid by', f), atomHolds('stores: ≥ 3', f), atomHolds('place debt', f), r.refused.includes('no nothing laid by'), t === 'WEALTHY#1', t === 'EMPTY'])
+      .toEqual(['WEAK', true, true, false, true, false, false]);
+  }, 240000);
+});
+
 // SURVEY S-D U3 (the eleventh chair's ruling of 13:45 UTC on `survey/table/S-D-MONEY.md` §1): DS-ECO-8 STRUGGLING v5 says the town's
 // purse pays a debt ("…pays the most pressing debt each month…"), on 27 towns that owe nothing: it NEEDS `place debt` (its siblings
 // fill). A case (S-B-4): printed on a born town that owes, refused by `place debt` on one that owes nothing, whose tile still speaks.

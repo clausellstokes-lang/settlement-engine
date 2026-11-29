@@ -1274,12 +1274,12 @@ contradict** it (R-DST-C).
 2. `[visitor · walls]` {settlement} is visibly well off. The halls, the walls and the roads are all better than a town this size strictly requires.
 3. `[street · no place debt · no nothing laid by]` There is money here and it goes into the town. Nobody argues about whether a thing can be afforded, only about whether it should be done.
 4. `[visitor · no walls]` {settlement} is visibly well off. The halls, the houses and the roads are all better than a town this size strictly requires.
-5. `[counterforce · no place debt]` Nothing at {settlement} is left to fall into disrepair for want of money.
+5. `[counterforce · no place debt · no nothing laid by]` Nothing at {settlement} is left to fall into disrepair for want of money.
 6. `[threshold · colour]` {settlement} is well past getting by and short of the deepest wealth: it spends freely on itself, and keeps no great hoard.
-7. `[unfolding · no place debt]` Money keeps going into what {settlement} has built, and the upkeep never waits on it.
+7. `[unfolding · no place debt · no nothing laid by]` Money keeps going into what {settlement} has built, and the upkeep never waits on it.
 
 **WEALTHY** — *reserves deep enough to outlast most crises* {crisis-scoped}
-1. `[ledger · crisis: any · stores: ≥ 3 · no place debt]` {settlement} has reserves deep enough to ride out most of what could happen to it.
+1. `[ledger · crisis: any · stores: ≥ 3 · no place debt · no nothing laid by]` {settlement} has reserves deep enough to ride out most of what could happen to it.
 2. `[visitor · gate · market · crisis: any]` The wealth here is not the kind a stranger has to look for. It is in the scale of everything at once: the gates, the halls, the goods on ordinary stalls.
 3. `[street · no place debt · no nothing laid by]` The town is rich and behaves like it. What would be a crisis elsewhere is an expense here.
 4. `[street · crisis: any · nothing laid by]` {settlement} is rich, and spends what it has as fast as it comes in.
