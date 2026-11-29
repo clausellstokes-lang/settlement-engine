@@ -44,6 +44,8 @@ import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
 import * as settlementsHelpers from '../../src/components/settlements/helpers.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { normalizeSettlement } from '../../src/domain/normalizeSettlement.js';
+import { scrubImportedConfig, scrubImportedTreasury, scrubGalleryImportLivingContent, scrubImportedEditState } from '../../src/lib/importScrub.js';
 
 const SAVE_ID = 'save-1';
 const NOW = '2026-09-23T12:00:00.000Z';
@@ -211,4 +213,22 @@ describe('(g) a town NEVER renamed: its tick writes no name, and the Library\'s 
     const marked = { ...structuredClone(world), name: NEW, nameSetByOwner: NEW };
     expect(editSlice.storedConfigFor(state, SAVE_ID, marked).customName, 'the mark equals the name: carried').toBe(NEW);
   });
+});
+
+describe('(h) a MAP-IMPORTED town: the rename survives "Apply Saved Configuration & Regenerate" (point 124c (D))', () => {
+  it('the generated town and the DM-named one, imported as galleryImportMap.js builds the entry: the form and the town born from it bear the new name', async () => { for (const k of Object.keys(WORLDS)) { // point 124c: the rows loop inside one plain test (the lighting census)
+    const { world } = WORLDS[k];
+    // the served record (the gallery sanitizer drops `_config` and `_seed`, READER 124c in pglite at migration 210), then the entry
+    const served = structuredClone(world); delete served._config; delete served._seed; if (served.config) delete served.config._seed;
+    const settlement = scrubImportedEditState(scrubGalleryImportLivingContent(scrubImportedTreasury(normalizeSettlement({ ...served, neighbourNetwork: [], neighborRelationship: null, interSettlementRelationships: [] }))));
+    const imported = { config: scrubImportedConfig(served.config) || null, world: settlement };
+    expect(imported.world._config, `${k}: the premise: the imported record holds no _config`).toBeUndefined();
+    const store = makeStore(imported);
+    store.getState().renameSettlement(SAVE_ID, NEW);
+    const save = store.getState().savedSettlements[0];
+    const form = applySavedForm({ settlement: save.settlement, config: save.config });
+    expect(form.customName, `${k}: the form`).toBe(NEW);
+    const { seed: _s, ...cfg } = form;
+    expect(generateSettlementPipeline(birthConfig(cfg), null, { seed: 'k211-map-regen', customContent: {} }).name, `${k}: the town born from it`).toBe(NEW);
+  } }, 600_000);
 });
