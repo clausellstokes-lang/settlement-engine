@@ -11,14 +11,20 @@
  *   - THE LIBRARY's "Apply Saved Configuration & Regenerate" (`SettlementsPanel.jsx :: onLoad`: the form takes
  *     `settlement._config || save.config`): the form held the old name, and the town born from it bore it.
  * The rename now makes the new name REGEN-SURVIVING, ALWAYS, by the lifecycle re-founding's own rule
- * (`settlementLifecycleFirstClass.js`: "regen-surviving"): `config.customName`, `_config.customName` and the save row's `config`
- * column take the new name, whether or not the DM named the town at creation.
+ * (`settlementLifecycleFirstClass.js`: "regen-surviving"): the record's `config.customName` and `_config.customName` take the
+ * new name, whether or not the DM named the town at creation.
+ * K2-11 AMENDED (the twelfth chair, 04:30 UTC on 2026-11-29): THE RENAME LEAVES THE SAVE ROW's `config` COLUMN ALONE. The column
+ * is the caller's value at create (the record's `_config`, a map import's resolved config, or null), so no derivation from the
+ * record can rewrite it; instead THE ONE READER, `editSlice.js :: storedConfigFor`, still prefers the column and carries the
+ * RECORD's name as `customName` over the column's: a town's name is the record's, a stored config never overrules it.
  *   (a) the tick, end to end through the store, a generated-name town and a DM-named one: the name after it is the new name;
  *   (b) the Library's road: the form and the town born from it carry the new name;
- *   (c) the three homes and the row's persisted write hold the new name;
+ *   (c) the record's two homes hold the new name; the row's column and the persisted partial are left as they were; the
+ *       reader returns the new name;
  *   (d) the served document's `config.customName` is the current name, never the old one;
- *   (e) the Library's open detail copy (`renameDetailSettlement`) gives its row `config` the new name, as the store gives the
- *       row's column (its "Apply Saved Configuration & Regenerate" reads `detail.config`).
+ *   (e) the Library's open detail copy (`renameDetailSettlement`) renames its record and leaves its `config` copies alone;
+ *   (f) the reader's rule: a column naming the town otherwise yields to the record's name; on a born town the reader's
+ *       `customName` is the town's own name and the town it re-derives is the same.
  */
 import { describe, expect, it, vi } from 'vitest';
 import { create } from 'zustand';
@@ -30,7 +36,8 @@ import { saves } from '../../src/lib/saves.js';
 import { applyDecreesToSaves } from '../../src/domain/worldPulse/decreeHook.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { createSettlementSlice } from '../../src/store/settlementSlice.js';
-import { addOpPayloadFor, applyRosterDecreesAtTick, selectDecrees, stageAddDecreeIntent } from '../../src/store/editSlice.js';
+import * as editSlice from '../../src/store/editSlice.js';
+const { addOpPayloadFor, applyRosterDecreesAtTick, selectDecrees, stageAddDecreeIntent } = editSlice;
 import { poolValues } from '../../src/domain/edit/pools.js';
 import { migrateConfig, renameDetailSettlement } from '../../src/components/settlements/helpers.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
@@ -96,20 +103,22 @@ describe('(b) the Library\'s "Apply Saved Configuration & Regenerate" keeps the 
   });
 });
 
-describe('(c) the three homes and the row\'s write hold the new name', () => {
-  it.each(Object.keys(WORLDS))('%s town: config.customName, _config.customName, the row\'s config, and what is persisted', async (k) => {
+describe('(c) the record\'s two homes hold the new name; the row\'s column is left; the reader returns the new name', () => {
+  it.each(Object.keys(WORLDS))('%s town: config.customName, _config.customName, the row\'s column untouched, the reader', async (k) => {
     saves.update.mockClear();
     const store = makeStore(WORLDS[k]);
+    const columnBefore = structuredClone(store.getState().savedSettlements[0].config);
     store.getState().renameSettlement(SAVE_ID, NEW);
     const save = store.getState().savedSettlements[0];
     expect(save.settlement.config.customName, 'config.customName').toBe(NEW);
     if (WORLDS[k].world._config) expect(save.settlement._config.customName, '_config.customName').toBe(NEW);
     expect(store.getState().settlement.config.customName, 'the live record').toBe(NEW);
-    expect(save.config.customName, 'the row\'s config column').toBe(NEW);
+    expect(save.config, 'the row\'s config column, left as it was').toEqual(columnBefore);
     await vi.waitFor(() => expect(saves.update).toHaveBeenCalled());
     const partial = saves.update.mock.calls.at(-1)[1];
-    expect(partial.config?.customName, 'the persisted row config').toBe(NEW);
+    expect('config' in partial, 'the persisted partial writes no config column').toBe(false);
     expect(partial.settlement?.config?.customName, 'the persisted record').toBe(NEW);
+    expect(editSlice.storedConfigFor(store.getState(), SAVE_ID, store.getState().settlement).customName, 'the reader').toBe(NEW);
   });
 });
 
@@ -123,12 +132,32 @@ describe('(d) the served document names the town by its current name', () => {
   });
 });
 
-describe('(e) the Library\'s detail copy gives its row config the new name', () => {
-  it.each(Object.keys(WORLDS))('%s town: detail.config and saveData.config', (k) => {
+describe('(e) the Library\'s detail copy renames its record and leaves its config copies alone', () => {
+  it.each(Object.keys(WORLDS))('%s town: detail.config and saveData.config untouched; the record renamed', (k) => {
     const { config, world } = WORLDS[k];
     const d = renameDetailSettlement({ config: { ...config }, settlement: structuredClone(world), saveData: { name: world.name, config: { ...config }, settlement: structuredClone(world) } }, NEW);
-    expect(d.config.customName).toBe(NEW);
-    expect(d.saveData.config.customName).toBe(NEW);
+    expect(d.config).toEqual(config);
+    expect(d.saveData.config).toEqual(config);
     expect(d.settlement.config.customName).toBe(NEW);
+    expect(d.saveData.settlement.config.customName).toBe(NEW);
+  });
+});
+
+describe('(f) the reader carries the record\'s name over the column\'s', () => {
+  it('a column naming the town otherwise (a stale or legacy row) yields to the record\'s name', () => {
+    const { world } = WORLDS.generated;
+    const state = { savedSettlements: [{ id: SAVE_ID, config: { ...CONFIG, customName: 'Fordwick' } }] };
+    expect(editSlice.storedConfigFor(state, SAVE_ID, world).customName).toBe(world.name);
+  });
+  it('on a born town the reader\'s customName is the town\'s own name, and the town it re-derives is the same', () => {
+    const { world } = WORLDS.generated;
+    const state = { savedSettlements: [{ id: SAVE_ID, config: structuredClone(world._config) }] };
+    const read = editSlice.storedConfigFor(state, SAVE_ID, world);
+    expect(read.customName).toBe(world.name);
+    const strip = (r) => { const o = structuredClone(r); for (const h of ['config', '_config']) if (o[h]) delete o[h].customName; return o; };
+    const viaReader = generateSettlementPipeline(read, null, { seed: world._seed, customContent: {} });
+    const viaColumn = generateSettlementPipeline(structuredClone(world._config), null, { seed: world._seed, customContent: {} });
+    expect(viaReader.name).toBe(world.name);
+    expect(JSON.stringify(strip(viaReader))).toBe(JSON.stringify(strip(viaColumn)));
   });
 });
