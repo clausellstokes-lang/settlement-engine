@@ -882,3 +882,10 @@ born regenerations 600 + 600 equal the base. (D) the map-imported road (column r
 chronicle, the PDF and Foundry (16 of 16 lived, 30 of 30 canon born). RULED: the line stays (the line's intended behavior; removing it is a product change);
 the eventLog exemption (A) stands. Corrected ground: on a canon save the rename is recorded once as a chronicle event, and every other stored home calls the
 town by its new name. A chronicle telling old events in today's names and then recording the change is not a self-contradiction. The reader checks for any page that prints both names as two towns.
+**20:26 UTC on 2026-11-29: `kind.form` RE-RULED AS VERDICTS** (RENAME-BUILD 3's stopper, CONFIRMED over the 58 forms: `{row, family}` does not answer `crowned`
+(Royal Authority alone of 10 appointed), the Household Council caretaker (1 of 4 elders), pairLicense (form-keyed membership and licences), the LAWFUL /
+MARTIAL / PACIFIST splits). ACCEPTED: `row`, `family`, `pairs`, `crown`, `household`, `order`, `war`, all written by ONE pure
+`formVerdicts(formLabel)` built from the tables the name readers use today, called at birth and by the coup's writer (A3). Proof: equal to today's
+readers on 1,800 births and on each of the 58 forms alone. The form label itself is not stored. militaryStrength's war will and the religion
+modules' government affinities are routed (a simulation number). A needed verdict beyond the seven is proposed in one line, with its proof.
+`kind.sovereign` is per power (SOVEREIGN_WORDS reads every power's name).
