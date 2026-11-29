@@ -147,7 +147,7 @@ function placeOf(settlement, cards, relationships, worldLaw) {
   /** @type {ReturnType<typeof factsOf> | null} */ let facts = null;
   const order = powerOrderOf(record);
   const governing = governingNameOf(record);
-  const lordly = rulerKindOfLabel(rec(settlement.powerStructure).government) === 'lord';
+  const lordly = rulerKindOfLabel(rec(settlement.powerStructure).government) === 'lord'; // lordlyOf below (the test's door)
   /** the underworld's powers, by name (`domain/people/allegiance.js :: criminalPowersOf`, the goals' own reading) */
   const underworld = new Set(criminalPowersOf(record).map((x) => powerNameOf(x)));
   /** @type {Map<string, Set<string>>} */
@@ -172,6 +172,11 @@ function placeOf(settlement, cards, relationships, worldLaw) {
   };
 }
 /** @typedef {ReturnType<typeof placeOf>} Place */
+
+/** The place is a lord's (`placeOf`'s `lordly`), exported for its test. @param {Rec} settlement @returns {boolean} */
+export function lordlyOf(settlement) {
+  return rulerKindOfLabel(rec(settlement.powerStructure).government) === 'lord';
+}
 
 /** The card is first of the governing power. @param {Rec} card @param {Place} place */
 const isHead = (card, place) => !!place.governing && membershipIn(card, place.governing)?.rank === 1;

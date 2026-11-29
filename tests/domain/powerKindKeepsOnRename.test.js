@@ -765,3 +765,21 @@ describe('(x) a vacant seat\'s claimants keep through the DM\'s rename', () => {
     expect(counts(governanceAccountOf(served(after)), CONTEND), 'the served').toEqual(counts(governanceAccountOf(served(rec)), CONTEND));
   }, HEAVY);
 });
+
+// (y) R2, THE REGEN (the chair's ruling (4) of 20:17 UTC on 2026-11-29: route the regen's readers an existing key or kind.form
+// answers): the NPC regen re-runs the cast on the saved record. representatives.js :: dualHatHouseOf read APPOINTED_GOVERNMENTS
+// over the governing NAME (a seat sent by another has no dual-hat house), and rareSecrets.js read `lordly` off the government
+// LABEL. A renamed seat answers by its stored kind.form.family and kind.ruler.
+import { dualHatHouseOf } from '../../src/generators/people/representatives.js';
+import { lordlyOf } from '../../src/generators/people/rareSecrets.js';
+
+describe('(y) the regen\'s seat readers keep through the DM\'s rename', () => {
+  test('C dp-thorp-21\'s Feudal Stewardship renamed: no dual-hat house (an appointed seat), and the place is still lordly', async () => {
+    const rec = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-21', customContent: {} });
+    expect(dualHatHouseOf(rec.institutions, governingFactionOf(rec)), 'the born appointed seat has no dual-hat house').toBeNull();
+    expect(lordlyOf(rec), 'the born place is lordly (not vacuous)').toBe(true);
+    const after = await renameEvery(rec);
+    expect(dualHatHouseOf(after.institutions, governingFactionOf(after)), 'the dual hat').toBeNull();
+    expect(lordlyOf(after), 'lordly').toBe(true);
+  }, HEAVY);
+});
