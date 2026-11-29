@@ -27920,18 +27920,6 @@
     "30e15d57becf1306"
    ],
    [
-    "garrison",
-    "after-base: close-true",
-    "Hired swords back the garrison when the purse allows.",
-    "0cf783df9a059f04"
-   ],
-   [
-    "garrison",
-    "after-base: close-true",
-    "Hired swords back the garrison.",
-    "68c8744e982cf043"
-   ],
-   [
     "house: adventurers' charter",
     "after-base: close-true",
     "The adventurers' charter hall takes bounty work against threats, as far as the purse runs.",
