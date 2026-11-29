@@ -13,8 +13,7 @@
 - (11)'s SIX EQUIVALENT SURVIVORS (the reader's note, section 23: print the same on C and V): `ruined-person-speaks`; the
   occupier's card given its pool (still silent); V-4 (C)'s `losesPowers` delete; the arcane name row of houseFamily.js; the
   liar's card allowed silent; the session's `dm={false}`. And (12)(b) reverted: equivalent (its branch unreachable).
-- (9), WHAT THE TAB SHOWS (V-8 (2)): the Institutions tab shows a ruined house's card whole and unmarked, its slot empty
-  (on the prerelease list; not built).
+- (9) (V-8 (2)): the Institutions tab shows a ruined house's card whole, its slot empty (prerelease list; not built).
 - FINDING FOR THE IDS' LANE: a house with no catalogue id on the record holds no card word (11 of the 26 inn gap cards).
 - LESSON: a push of a tip the remote holds runs the WHOLE `npm run check`: fetch, `git rev-list --count FETCH_HEAD..HEAD` first.
 - NOT MINE (red on 003fd3b07, and the only reds of tests/lint whole at 6151a1e05): proseCorpusBytes, proseComposed,
