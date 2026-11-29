@@ -621,3 +621,38 @@ TSV `C4-chair-lines.tsv`, the generator's head, `voicePlan.js`'s head paragraph,
   of the test's inn towns, V dp-village-80, V dp-town-17; `tools/pages.tpl.jsx` now walks six views): the owner's
   `card-voice` elements = the plan on all 14; the player share, the DM share, each of them again with the default veil
   applied (its record differs from the unmarked one on all 14), and the in-app player view: 0 voice elements.
+
+## 26. MORE ON fb28eb1f8: THE WHOLE CHAIN BY COMMIT, THE NEW LINES AS PLANTS, THE CURES' MUTANTS, THE FRESH BIRTHS (written 05:11 UTC; CONFIRMED)
+- THE WHOLE CHAIN, 732fd8451 TO fb28eb1f8, 19 COMMITS' SOURCE OVER MY SAVED RECORDS (`tools/final-plans.sh`; it reproduces
+  section 2's figures, which were taken from fresh births; 0 errors; no plan writes into a record):
+  | step | C towns; quotes moved | V towns; quotes moved | of what kind |
+  |---|---|---|---|
+  | V-6 (13f7757cc) | 31; 63 | 21; 41 | speakers |
+  | A3 + B3 (a7e761584) | 157; 167 | 126; 134 | the line alone |
+  | the re-wordings (5bb61bdec) | 13; 13 | 10; 10 | words alone |
+  | V-8 (7) (90a0774db) | 63; 74 | 53; 66 | speakers |
+  | form (C) (to d9fcec972) | 4; 8 | 6; 11 | speakers |
+  | V-9 (1) (d4e37aa97) | 2; 2 | 1; 1 | the line alone |
+  | V-9 (2) (67aa65f8d) | 9; 9 | 7; 7 | the line alone |
+  | V-9 (3) (0644fa715) | 5; 5 | 9; 9 | the line alone |
+  | V-9 (4) (fb28eb1f8) | 33; 39 | 33; 35 | 13 and 12 appear, 2 and 2 go, 19 and 15 cards' speakers |
+  | every other step | 0 | 0 | |
+  | 732fd8451 to fb28eb1f8 | 270; 343 | 224; 281 | |
+  `no-line` by commit: C 42, 0 from V-6 on, 0 at fb28eb1f8; V 34, 0 from V-6 on, 1 at fb28eb1f8. Liar pages 314 | 243 at
+  every one of the 19. Tabs repeating a temper: C 349, 413 from V-8 (7), 414, 421; V 344 at the base (343 from V-6), 397,
+  399, 398.
+- THE TWO NEW LINES AS PLANTS ON fb28eb1f8 (`tools/cure-chain.mjs`: the tip's pools without the one line against the tip's
+  pools, my chain checker of section 3): `inn-ordinary.9` moves 19 | 15 cards' speakers on 13 | 12 towns: its own cards'
+  new speakers 13 | 13, a mouth passed on 5 | 1, the tab's cap 1 | 1; longest chain 1; UNEXPLAINED 0. `crisis.rising.6`
+  moves no speaker on C or V. So V-6-b holds for both cures; the cap's one move on V is the Stable master's lost quote of
+  section 25.
+- THE CURES' MUTANTS ON fb28eb1f8 (seven, each alone, the 17 voices files; `out/mutants-v9.fb28eb1f8.tsv`): RED: the word
+  'an organised body' dropped from lesser-contender.4 W (the (J) town now reds on the PRINTED quote: 3 of 155);
+  `powerWordHolds` without `body` (4); without `governments` (2); `crisis.rising.6` made `not-seat` (4); `inn-ordinary.9`
+  given a card word (3). TWO SURVIVE (185 of 185) AND PRINT THE SAME ON C AND V (0 | 0 by `tools/mut-compare.mjs`):
+  `governments` handed to every power card (the test's "only the seat card holds them" is asked on a town with one power
+  card); `lord_s_steward` moved from NOT_TABLE_GOVERNMENTS to TABLE_GOVERNMENTS (the lint holds "on exactly one list", the
+  unit case names six ids of the twenty, so fourteen can change lists unseen).
+- 3,000 FRESH BIRTHS AT fb28eb1f8 (the same seeds as section 20, the tier alone): 0 errors, 16,068 quotes, `no-line` 0, a
+  liar on 1,049, two crises on 19, on one pool 0. So the `no-line` of section 25 is 1 in V's 900, 0 in C's 900, 0 in these
+  3,000.
