@@ -426,3 +426,35 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   only #4: one audience mark on #4. If a class: ONE RULE OF THE DOOR for a reader's stamp (a need that reads a hideable thing is
   answered on the floor; an exclusion that reads one is refused), which goes to a ruling reader before it binds.
 - THIS IS THE SHARE VEIL's GROUND AS WELL: the measure is filed for VEIL-56 whatever it finds.
+
+## 00:02 UTC on 2026-11-29: **S-D-Y1-e BINDS, AS THE RULING READER AMENDED IT** ("RULING READER Y1-e: amend", the survey's reader, queued 23:51 UTC on 2026-11-28, executed on 3e182ebc9; its limit closed at 00:00 by the verbatim plant; its notes on its branch at 2b772c410)
+- THE READER's JUDGEMENT OF THE CHAIR's FIVE CONDITIONS: (1) the two paths are right (14 towns, 1,665 edited fields; the settlement's
+  other twelve paths retyped: no view-time re-answer of any exists); BUT THE CHAIR's LIST OF GUARDS WAS BLIND TO A THIRD REWRITE:
+  `guardLineUnderTheLaw.js :: safetyLineSaidOnce` (the line's own) asks no ledger: C dp-thorp-13, typed "No stable governing
+  authority; whoever holds sway…", prints "Whoever holds sway…" for owner AND reader (reach C 28 | V 25). (2) the old stamp's
+  direction is right ("as stored" is production today), but the helper cannot tell an owner's unedited record under an old stamp
+  from a projection: IT NEEDS THE AUDIENCE. (3) the stamp travels byte-equal through `toPublicSafe`, a fresh share, the gallery
+  payload, `full` (60 of 60), 16,877 curate addresses (0 moved) and SQL 210 under PGlite (20 of 20): no SQL change, no tell; BUT
+  PATH STRINGS ARE MASKED AS TEXT (a hidden power named "Desc" turns a path into "…safetyan unseen interest"); keys survive. (4) P2
+  now; P3 is the stamp's own law, wider; P1 buys nothing.
+- **THE RULING AS IT NOW BINDS (the reader's words in place of conditions 1, 3 and 4):** "1. `publicProse.ownWords`: fixed keys set
+  `true` (`safetyDesc`, `guardEffectivenessDesc`), never strings. 3. `isOwnWords(record, path, audience)`: an owner's page asks
+  the ledger alone, a reader's the stamp alone; every view-time rewrite of the two fields stands behind it, `safetyLineSaidOnce`
+  included. 4. The no-key arm is the reader's alone." Conditions 2 (the closed list) and 5 (the veil arm) stand. Red first: V
+  dp-city-8, V dp-town-100, V dp-thorp-41, and C dp-thorp-13 on the owner's page. SENT TO FINAL TO BUILD at 00:03 UTC.
+- FOR VEIL-56 AND THE LEDGER-LEAK SEAT (the same answer): on 1,800 towns' default shares 83,769 originals are readable (houses
+  64,587, powers 6,670, events 9,440, tensions 3,072); and the two ENTITY guards (a tension's description, a house's) work for a
+  reader today BY THE TRAVELLING LEDGER ALONE: the day the ledgers are stripped they go blind unless the bare fact stays. Told to
+  LEDGER-LEAK: the fact rides as a KEY, and `isEdited` answers from it.
+- **S-D-Y2-b AMENDED BEFORE IT IS BUILT (the reader's simulation on all 1,800, 23:59 UTC: C 0 towns, V 13): THE CHAIR's Y2-b WAS STILL TOO
+  NARROW.** With #2 and #3 excluded all five wave towns land on #1 ("Nothing much happens to people at {settlement}. The watch is
+  heavier than anything working against it, …") beside "…but crime is rising all the same." RULED: #1, #2 and #3 declare
+  `no crime wave`; THE POOL GAINS ONE LINE, THE CHAIR's WORDS, FOR THE OWNER's VETO, needing `crime wave`: "{settlement} is still a
+  safe place by any fair count, but there has been more theft and trouble of late than people here are used to." The projection's
+  variant count rises by one more (named for the owner's shift-register signing). Y2-c (1): `no organised crime` on #4 moves EIGHT
+  V towns (the atom reads the power roster too): 5 to #3, 3 to #1, no empties; it and its stamp form wait for FINAL's stamp counts.
+- **S-E-3 ON THE JOIN, BY THE READER (TABLE's instrument on its 50 pages and 40 controls): 9 refused notes on 5 pages:** the 8 stress
+  lines stand; the two NPC loyalty hooks are already not printed (FINAL's gate holds them); the ninth is the census's own guild row.
+  TABLE's count on its own tip is reproduced exactly (55 on 50). S-E-3-a narrows to the stress line.
+- FINAL's MACHINE (its message of 23:52): the third push's whole-suite hook has run an hour. RULED: FINAL runs its own work beside it
+  at `nice 10`, one of its runs at a time. The reader, too, launched one empty push (it will not stop the hook).

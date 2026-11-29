@@ -244,3 +244,8 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   (four real faults and three emptied veil proofs found in three hours); builders `claude-opus-5-5` at `high`; shards and
   mechanical helpers `claude-sonnet-5-5` at `medium`; the chair as he opened it. THE SAVING IS IN THE CHAIR's OWN OUTPUT: notes
   to him short; a reader's notes filed by the reader itself once it can commit.
+- 00:02 UTC on 2026-11-29: **THE RULING READER's WORD ON S-D-Y1-e: "amend"; THE AMENDED RULING BINDS; FINAL BUILDS IT** (fixed keys in the stamp, never path
+  strings; the helper takes the audience; a third rewrite the chair's list missed, `safetyLineSaidOnce`). S-D-Y2-b amended on the
+  reader's simulation (#1 too; one new line of the chair's for the veto list: "{settlement} is still a safe place by any fair
+  count, but there has been more theft and trouble of late than people here are used to."). S-E-3 on the join: 9 on 5 pages, the
+  stress line alone left. FINAL may run beside its stuck hook. The LEDGER-LEAK seat has the reader's three facts.
