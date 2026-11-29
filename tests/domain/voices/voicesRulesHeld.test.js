@@ -11,9 +11,10 @@
  *   the temper   the version is the speaker's stored disposition                    mutant `temper-fixed`
  *   the slots    a version with a slot the card cannot fill is refused              mutant `slot-fill-off`
  *   the liar     the liar's mouth is spent: they say nothing else on the page        mutant `liar-mouth-not-spent`
- *   ruling 6     the floor gives back a mouth a silent card spent                    mutant `floor-no-giveback`: EQUIVALENT
- *                since V-6 (a drawn speaker can always say a line on a page with nothing taken, so the floor spends no
- *                mouth on a silent card: 0 of 300 C towns under the mutant); the case holds the floor's outcome alone
+ *   ruling 6     STRUCK (the chair's ruling V-8 (3)): the floor's give-back was never called on C's and V's 1,800 towns
+ *                (counted by execution, both call sites), so it was removed as dead code with its mutant
+ *                `floor-no-giveback`; the floor's outcome (a page with a lawful speaker speaks) stays held by
+ *                tests/domain/voices/voicePlan.test.js "A THORP's QUIET (ruling 6)"
  *   D-2          an occupier's member is excluded from every card not their own     mutant `D-occupier-anywhere`
  *   (J)          "a body with members and meetings" refuses a card that is no body   mutant `J-body-off`
  *   case 14      an ousted person signs no quote (20:20 UTC)                        mutant `lawful-ousted-4`
@@ -217,19 +218,6 @@ describe('the liar: the liar\'s mouth is spent, so they say nothing else on the 
     });
     expectNoSeedFailures(failures, 'the liar, every town');
     expect(liars, 'liar towns (the case has teeth)').toBeGreaterThan(2);
-  });
-});
-
-describe('ruling 6: the floor gives back a mouth a silent card spent', () => {
-  it('every floor town speaks, and the floor never leaves a page with a lawful speaker and a card that can speak silent', () => {
-    let floors = 0;
-    const failures = collectSeedFailures(towns, ({ seed, s, plan }) => {
-      if (!s.npcs.some((/** @type {any} */ n) => isLawfulSpeaker(n))) return;
-      if (floorPage(plan)) floors += 1;
-      expect(plan.quotes.size, `${seed}: a page with lawful speakers is never silent`).toBeGreaterThan(0);
-    });
-    expectNoSeedFailures(failures, 'the floor, every town');
-    expect(floors, 'floor towns (the case has teeth)').toBeGreaterThan(3);
   });
 });
 

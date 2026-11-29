@@ -28,10 +28,12 @@
  *
  * THE CRISIS CARD FIRST (ruling 8), then tab order: Institutions, Power, NPCs, Traditions, History.
  * A THORP's QUIET (ruling 6): the size factor stands, but a page with a lawful speaker and a card that can speak shows at
- * least one quote: where the draw gave the page none, the cards are tried weightiest first (the draw's order among equals),
- * the mouths spent on silent cards given back, until one speaks. RULING 6 AS AMENDED BY V-6: a pool's lines may move a
- * speaker by WHO COULD SAY THEM (a line added for a mouth no line had answered can bring a new speaker), never by which were
- * taken earlier on the page; and the floor here is the one place a page's earlier draws give a mouth back.
+ * least one quote: where the draw gave the page none, the cards are tried weightiest first (the draw's order among equals)
+ * until one speaks. RULING 6 AS AMENDED BY V-6: a pool's lines may move a speaker by WHO COULD SAY THEM (a line added for a
+ * mouth no line had answered can bring a new speaker), never by which were taken earlier on the page. (The floor gave back
+ * no mouth: since V-6 a drawn speaker on a page with nothing taken always has a line, so no card the floor tries is silent
+ * and no earlier card is `no-line` when the page is empty; the give-back, never called on 1,800 towns, was removed by the
+ * chair's ruling V-8 (3).)
  *
  * THE LIAR (ruling 11): at most one a town ("at most one" is a CAP), the one person with a criminal tie who sits in a lawful house
  * (`people/allegiance.js :: allegianceOf`), chosen explicitly by rank on the town's key; the false line by the tie's way
@@ -443,17 +445,8 @@ function composePlan(s, options) {
   }
 
   // A THORP's QUIET (ruling 6): at least one quote where a lawful speaker and a card that can speak stand. Where the draw
-  // gave the page none, the speakers it spent on cards that printed nothing are given back, and the cards are tried in
-  // weight, tab and draw order until one speaks (THE ONE PLACE a pool's lines can move a speaker: said in the head).
+  // gave the page none, the cards are tried in weight, tab and draw order until one speaks.
   if (quotes.size === 0 && npcs.some((n) => isLawfulSpeaker(n))) {
-    const giveBack = (/** @type {string} */ k) => {
-      const id = speakers.get(k);
-      if (!id) return;
-      spoken.set(id, 0);
-      speakers.delete(k);
-      order.splice(order.indexOf(k), 1);
-    };
-    for (const k of [...speakers.keys()]) if (outcome.get(k) === 'no-line') giveBack(k);
     const tries = cards.filter((c) => !c.silent && outcome.get(ck(c)) !== 'no-line')
       .sort((a, b) => (weightRank(a) - weightRank(b)) || (VOICE_TABS.indexOf(a.tab) - VOICE_TABS.indexOf(b.tab))
         || (/** @type {number} */ (u.get(ck(a))) - /** @type {number} */ (u.get(ck(b)))));
@@ -461,7 +454,6 @@ function composePlan(s, options) {
       if (!chooseSpeaker(c, new Set())) continue;
       speak(c, new Set());
       if (quotes.has(ck(c))) { outcome.set(ck(c), 'quote:floor'); break; }
-      giveBack(ck(c)); // the card printed nothing: its mouth is given back for the next
     }
   }
   return { quotes, outcome, speakers, order, cards };
