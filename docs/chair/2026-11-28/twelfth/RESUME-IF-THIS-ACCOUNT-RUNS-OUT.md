@@ -89,3 +89,17 @@ All seats were idle at 16:43; the six that might hold unpushed work were told to
 | RANGE WORDS READER | lane/reader-range-words-2026-11-29 | c9783083c | 52 of 288 judged; its session shows FAILED | push asked; the nine state-prose pools, then the 200 house lines |
 | THE IDS | lane/ids-design-2026-11-29 | 54fa60fd9 | DESIGN FINAL (A4) | the build after 124b lands |
 | IDS READER | lane/reader-ids-design-2026-11-29 | e77926ce4 | done: "stands if amended" | none |
+
+## UPDATE AT 19:07 UTC on 2026-11-29: EVERY LANE's TIP ON ORIGIN AT THIS MINUTE (supersedes the 16:45 table where they differ)
+**THE ACCOUNT's FABLE LIMIT IS REACHED (resets 5 Dec 2026, 23:00 UTC): every new reader runs on Opus 5.5 at max. Four readers stopped by it (survey, voices 2, leak, range words); the owner was asked to switch them to Opus or let the chair start fresh ones from their pushed notes.**
+| lane | branch | tip on origin | state | owed next |
+|---|---|---|---|---|
+| THE LINE | lane/join-2026-11-14 | 45e4e1f93 | point 124 landed; nothing since | the survey's landing |
+| SURVEY JOIN | lane/survey-table-wip-2026-11-28 | 412c2543f | join try 2 (533ae58f9, one reader `stampOf`), re-freeze 2,206 to 2,197, S-E-3-c, the clash, lighting (3832 to 3862) and wiring censuses each by its door | tests/lint each alone, tests/build, sizes, "JOIN TIP?"; the survey reader's last read (STOPPED by the Fable limit); shards; landing |
+| VOICES | lane/survey-voices-wip-2026-11-28 | 528efe8cd | every V-9 ruling built, (13)-b and (13)-c included | the voices reader's FINAL (STOPPED by the Fable limit); the join with the line; shards; landing |
+| 124b | lane/stack-124-rename-wip-2026-11-28 | 912d98302 | "TIP? 124b 912d98302" | READER 124b (session_01ACmDYYV5EswqMGfEx2BxXU, Opus max, `lane/reader-124b-2026-11-29`): its FINAL; shards; landing; the owner signs the sizes |
+| 124c | lane/stack-124c-rename-tail-2026-11-29 | d69b20d97 (TIP 61336001e) | K5, K6, K2-10, K2-11, K2-12 (d), K7's guard, K10, K11 built; K12 HELD FOR THE OWNER (cure on file, not in the tree) | READER 124c (session_01ACmDYYNB1PKtZFvg1kLYr7, Opus max, `lane/reader-124c-2026-11-29`, installed 19:03); the owner's yes or no on K12; then "the instrument lives" (K9) |
+| THE LEAK's CURE | NONE (the builder's commits refused) | patch files in the builder's container | patch 6 revision 6, 6c, 7a | its reader's whole word (STOPPED by the Fable limit); then the owner's four steps in that session |
+| POINT 125 | lane/range-build-2026-11-29 | 7dc8d2663 | R1's eight lines in; builder at its context stop | a FRESH builder from STATE.md; the words reader (STOPPED by the Fable limit, 52 of 288) |
+| THE IDS | lane/ids-design-2026-11-29 | 54fa60fd9 | design FINAL (A4) | the build after 124b lands |
+| NOT STARTED | — | — | cold read of 20 towns; the share veil last | in the owner's order |
