@@ -239,14 +239,14 @@
  "digests": {
   "corpusMeta": "2fc0bed64cd75bee9bf307933c70806bddd7e3bca56bd43f6b10701001c26cf9",
   "inventory": "3a730c0c9a94096587a9981a632a4f66c3383cfcbe6a6360b9838e4a3800c2b7",
-  "manifests": "4beacb96ae2ece038b6bbd2532311cdfc1110d6c8a878cda63a00a42a58ba679",
+  "manifests": "67f7ec9650e6f515c9203a1aa665ee84d52269b86e963a80a418c72c2c6772f5",
   "migrationReview": "e534f083e0e955fdb22847606961f18e4bda1cb8092c131f84b753bdd672cf4e",
   "rowTags": "d980efe88e9faed55dad533e43ccf6d4e3ea3dae24aa236375965207828d96f7",
   "scanStats": "120c2d7dabf3204adfc87c8ba90c8f7b2fd133c4caa3059295a23113f6e2d9a2",
   "sentinel": "271a553c74c2a50d3ed2d67c644511122fc357cdbd8c7579b368371a14c6a2ac"
  },
- "frozen": "2026-11-28",
- "frozenAtSha": "8c92dc6171c958436418da81cbb24f6423f31981",
+ "frozen": "2026-11-29",
+ "frozenAtSha": "8f17e456ea49851989cee1e288671d091fdaa83c",
  "identities": 1551,
  "inventory": {
   "src/components/BuyThisDossier.jsx": {
@@ -2777,7 +2777,7 @@
   },
   "executionTree": {
    "algorithm": "sha256-canonical-path-type-mode-size-content-v2",
-   "digest": "6e7ea412904f921f45ad8d34113b18ecdd0032fcbaec9fdf24998be6bfd69b19",
+   "digest": "738745cca44cca4aee3e3e8b00c9b4082b897e5ca2fd25b2916d0ba42a78506c",
    "entries": [
     {
      "mode": "100644",
@@ -7507,8 +7507,8 @@
     {
      "mode": "100644",
      "path": "src/data/dossierStateProse/economy.generated.js",
-     "sha256": "ee6d632de93ff2a8fdc1b3b1b9d4f6e00e7118e2bfd5c8fdc8e3d54b9b3aa4af",
-     "size": 217181,
+     "sha256": "d3cfece32ccfe4d3f561067bd2eed0a4aed5f50c5f094585d04c2052591266cf",
+     "size": 217283,
      "type": "file"
     },
     {
@@ -40029,7 +40029,7 @@
   },
   "sourceTree": {
    "algorithm": "sha256-canonical-path-type-mode-size-content-v2",
-   "digest": "0f1771319b1ebc18fc69745c5e4e4fa98f906f96fda7181896ad6a5287e5a4ce",
+   "digest": "410e7b20255950e6d86b074478e1c9eccb3fa1f932946342011127b67241d9e6",
    "entries": [
     {
      "mode": "100644",
@@ -44689,8 +44689,8 @@
     {
      "mode": "100644",
      "path": "src/data/dossierStateProse/economy.generated.js",
-     "sha256": "ee6d632de93ff2a8fdc1b3b1b9d4f6e00e7118e2bfd5c8fdc8e3d54b9b3aa4af",
-     "size": 217181,
+     "sha256": "d3cfece32ccfe4d3f561067bd2eed0a4aed5f50c5f094585d04c2052591266cf",
+     "size": 217283,
      "type": "file"
     },
     {
@@ -59017,10 +59017,10 @@
  },
  "scannerProvenance": {
   "detectorDigest": "4510771aaad7171b24f7d28199255626c9dd37de9015d991904184b37a1fae76",
-  "executionTreeDigest": "6e7ea412904f921f45ad8d34113b18ecdd0032fcbaec9fdf24998be6bfd69b19",
+  "executionTreeDigest": "738745cca44cca4aee3e3e8b00c9b4082b897e5ca2fd25b2916d0ba42a78506c",
   "scanTreeDigest": "fb00c19cae9a076d38dc133a1636a04208e50b3958235c1bf6a5b32234f03ce6",
-  "sourceTreeDigest": "0f1771319b1ebc18fc69745c5e4e4fa98f906f96fda7181896ad6a5287e5a4ce",
-  "unscannedInputDigest": "aab9b20e79df04fbb37552bd6f4dd0b5badfe5bd68965365611c9d142847bd2a"
+  "sourceTreeDigest": "410e7b20255950e6d86b074478e1c9eccb3fa1f932946342011127b67241d9e6",
+  "unscannedInputDigest": "c140cad5081236b8686c29df2d5c177008e846419ed17505335b6d43ecdafc6a"
  },
  "schema": 46,
  "sentinel": {
