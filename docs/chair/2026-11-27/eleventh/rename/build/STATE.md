@@ -1,5 +1,7 @@
 # RENAME-BUILD STATE (point 124b: K3, K4 and the twelfth chair's units), current at the commit that holds it
 
+**HANDED OVER (05:18 UTC, 2026-11-29) to "RENAME-BUILD 2": read `HANDOVER-124b.md` first.**
+
 Branch `lane/stack-124-rename-wip-2026-11-28`. Rulings: chair's `rename/RULINGS-RENAME-BUILD.md` ("THE TWELFTH CHAIR") and the chair's messages. Point 124 LANDED (the line d41511438, its tip 6c270dcfb), merged here at eb1e5b990. The tail (K5, K6, K2-10/11/12, K7) went to a second seat: `TAIL-HANDOVER.md`.
 
 - **BUILT on 124b (each red first; the proofs are in K3-PROOF, K3-SIZES, K3c8-MEASURE, K3-2-7-MEASURE, K8-INVENTORY):**
@@ -12,7 +14,7 @@ Branch `lane/stack-124-rename-wip-2026-11-28`. Rulings: chair's `rename/RULINGS-
   - K3-2 (5)(6) kind.dmGuild and kind.dmThievesGuild, the pglite test and the guard (i): 159b534f1, c05a7a6bc. (6)'s proof in distribution was sent at 05:05.
   - K2-8 (a) the limit: 6767b2dd2. K3-4: withdrawn.
 - **OWED, in order:**
-  1. **engineChunkLazy red** (from 952b66bd9): `facts/rulerKindLabel.js` is unpinned and first-paint reachable. The cure awaits the chair's word (pin in vite.config.js manualChunks).
+  1. (DONE, c03b448b8) the engineChunkLazy red: `facts/rulerKindLabel.js` pinned to engine-core, 0 bytes moved; tests/build = the base's 13.
   2. **K3-2 (7) BUILD as ruled at 04:18:**
      - `kind.dmFace` (the positions, owner-only);
      - `kind.leaderless` as an ENUM / id of the leaderless line (never text), on TRAVELLING_KIND_KEYS;
