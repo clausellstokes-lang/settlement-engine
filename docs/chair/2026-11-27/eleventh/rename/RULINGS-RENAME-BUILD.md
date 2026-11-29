@@ -854,3 +854,9 @@ red first on the three; the shield built at rename time from EVERY proper name a
 the record, not a hand list), the renamed town's own name excepted; whole-word, case-sensitive, and a common noun is never rewritten, by
 test; the measure in the lived world (each town renamed to another member's stored word, then again: 0 leaves move outside the renamed
 town's references); a capitalised ordinary word in plain prose is stated as a LIMIT with its count. Sent to RENAME-TAIL.
+**20:10 UTC on 2026-11-29: READER 124b's 300 + 300 LIST** (`lane/reader-124b-2026-11-29` at 68b81c5cd): every power renamed, owner pages beyond the names
+C 27 towns / 67 lines, V 31 / 86; shared C 31, V 30; births and born pages equal the line on 600; renamed records equal the line less `kind`
+on 1,800. Two more of the class, RULED TO ROUTE in R2: R5 the coup's kept form (`keepsForm` to `seatTable` `pairLicense` on the seat's
+NAME at tick time: born keeps C 381 of 647, V 279 of 630; renamed 0); R6 powerStrata's claimants by /claimant/i. K8's A30 (the occupier's
+person "Governor" to "Military Governor") routed or shown to be a ruled exception. (c) intended under R3: plain keys travel, dm-prefixed keys owner-only,
+the guard decides by prefix (one line in the TIP). (b) the 05:58 premise for office and ruler: HELD for the reader's drop numbers.
