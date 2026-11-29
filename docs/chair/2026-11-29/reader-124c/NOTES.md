@@ -139,6 +139,12 @@ The road is the persisted anonymous draft, `mergePersistedState`; 3 towns, each 
   - The same happens with "Hollow" (Llanton) and "Landfall" (Brackenholt).
   - The shields omit traditions and festivals.
   - Introduced by K2-12. On the line, the campaign was never written. Sent as a STOPPER at 20:07 UTC.
+- **The K2-8 class across the lived world** (`probes/e-sweep.test.js.txt`; at 61336001e, the baseline for the cure):
+  - The test: every town T renamed to W then to "Quillmarsh" by the store, for 8 words W the other members' text holds. The measure counts leaves that differ from a direct T -> "Quillmarsh" rename.
+  - All 128 (T, W) pairs move other leaves:
+    - Vigil 16 per town; Hollow 4; Landfall 3; Greening 6; Feast 39; Guard 18; Founding 24;
+    - Clock 616: the clock labels, "Smuggling Rise Quillmarsh advanced to stage 1/6".
+  - Examples: "The Quillmarsh Procession came to nothing in Llanton"; "The Quillmarsh of the Founding was a triumph in Kleinhausen".
 - **A campaign the town LEFT** (re-homed by the product's `addToCampaign`): it keeps the old name in 580 leaves, and the new campaign has 0. True as stated.
 - **A failed load:** the campaign is not written. A later good load brings 580 old-name leaves, and the named repair (back and forward) clears them. True as stated.
 - **K2-9 (b):** 0 private-use leaves in the lived world (and 0 of 1,800 births, by the tail). True as stated.

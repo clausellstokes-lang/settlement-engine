@@ -1,0 +1,40 @@
+/** @vitest-environment jsdom */
+// READER 124c, the K2-8 class across the lived world, by the store's own action: for each town T and each capitalised word W
+// that the OTHER members' stored text holds (from a fixed list: festival words, clock words, plain words), rename T -> W -> Z.
+// A leaf is "moved outside T's references" when, after the two renames, it differs from what a rename of T to Z alone would
+// have written there (the same store action, T -> Z). Counted over the campaign and every member record but T's.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+
+vi.mock('../src/lib/auth.js', () => ({ auth: new Proxy({}, { get: () => vi.fn(() => Promise.resolve({ data: { session: null } })) }), RECOVERY_RATE_LIMITED: 'x' }));
+vi.mock('../src/lib/sessionClient.js', () => ({ startValidation: vi.fn(() => () => {}), claimSession: vi.fn(() => Promise.resolve(null)) }));
+vi.mock('../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: new Proxy({}, { get: () => vi.fn() }), EVENTS: new Proxy({}, { get: (_t, k) => String(k) }), EVENT_CLASS: {}, markAnonGenerated: vi.fn(), hasPriorAnonGeneration: vi.fn(() => false) }));
+
+import { useStore } from '../src/store/index.js';
+import { clone, leaves } from './lib.mjs';
+
+const OWNER = 'u-reader'; const Z = 'Quillmarsh';
+let booted = false;
+async function seed(world) {
+  if (!booted) { useStore.setState((s) => { s.auth = { ...s.auth, tier: 'premium', user: { id: OWNER }, loading: false }; }); await useStore.getState().loadCampaigns(); booted = true; }
+  localStorage.clear();
+  useStore.setState((s) => { s.campaigns = clone([world.campaign]); s.campaignsLoaded = true; s.savedSettlements = clone(world.saves); s.activeSaveId = null; s.settlement = null; s.phase = 'canon'; });
+}
+const snapshot = (idx) => { const st = useStore.getState(); return { campaign: { w: st.campaigns[0].wizardNews, s: st.campaigns[0].worldState, g: st.campaigns[0].regionalGraph }, others: st.savedSettlements.filter((_, j) => j !== idx).map((x) => x.settlement) }; };
+
+it('the sweep', async () => {
+  const world = JSON.parse(readFileSync(process.env.WORLD, 'utf8'));
+  const WORDS = JSON.parse(process.env.WORDS);
+  const towns = process.env.TOWNS_IDX ? JSON.parse(process.env.TOWNS_IDX) : world.saves.map((_, i) => i);
+  for (const idx of towns) {
+    const id = world.saves[idx].id; const T = world.saves[idx].settlement.name;
+    await seed(world); useStore.getState().renameSettlement(id, Z);
+    const direct = new Map(leaves(snapshot(idx)));
+    for (const W of WORDS) {
+      await seed(world);
+      useStore.getState().renameSettlement(id, W); useStore.getState().renameSettlement(id, Z);
+      const moved = leaves(snapshot(idx)).filter(([p, v]) => direct.get(p) !== v);
+      appendFileSync(process.env.OUT, `${JSON.stringify({ idx, T, W, moved: moved.length, ex: moved.slice(0, 3).map(([p, v]) => `${p.replace(/\[\d+\]/g, '[]').slice(0, 80)}: ${v.slice(0, 120)}`) })}\n`);
+    }
+  }
+}, 7200000);
