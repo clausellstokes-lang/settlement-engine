@@ -1,0 +1,37 @@
+// IDS-DESIGN (4): the first uses' picks, name key against id key, on the born town and on every power renamed.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { cardHonorificOf } from '../../src/domain/people/cardDoor.js';
+import { cardInstitutionOf } from '../../src/domain/people/cardPowers.js';
+import { collectPlotHooks } from '../../src/domain/dossier/plotHooks.js';
+import { applyFactionRenameToSettlement } from '../../src/domain/factionRename.js';
+import { nameOf } from '../../src/domain/rulingPower.js';
+const facs = (s) => (s?.powerStructure?.factions || []).filter(Boolean);
+const eidOfInst = (s, inst) => (inst.kind === 'power' ? facs(s).find((f) => nameOf(f) === inst.name)?.eid : (s.institutions || []).find((h) => String(h?.name || '') === inst.name)?.eid);
+const honorifics = (s, byId) => (s.npcs || []).map((c) => { const inst = cardInstitutionOf(c); if (!inst) return null; if (!byId) return cardHonorificOf(c, s); const eid = eidOfInst(s, inst); return cardHonorificOf(eid ? { ...c, institution: { ...c.institution, key: eid } } : c, s); });
+const hooks = (s, byId) => { globalThis.__IDS_KEY = byId ? new Map(facs(s).map((f) => [nameOf(f), f.eid])) : undefined; try { return JSON.stringify(collectPlotHooks(JSON.parse(JSON.stringify(s))).filter((h) => /conflict/i.test(JSON.stringify(h.source ?? h.kind ?? h.category ?? '')) || true).map((h) => h.text ?? h.hook ?? h.line ?? h)); } finally { globalThis.__IDS_KEY = undefined; } };
+it('ids-picks', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const [from, to] = (process.env.RANGE || '0-99999').split('-').map(Number);
+  for (const row of plan.slice(from, to)) {
+    const out = { seed: row.seed, size: row.size };
+    try {
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const r = JSON.parse(JSON.stringify(born));
+      facs(born).forEach((f, i) => { applyFactionRenameToSettlement(r, nameOf(f), `The Ashen Compact ${i}`, { storeKind: true }); });
+      const hN = honorifics(born, false), hI = honorifics(born, true), hNr = honorifics(r, false), hIr = honorifics(r, true);
+      const diff = (x, y) => x.reduce((k, v, i) => k + (v !== y[i] ? 1 : 0), 0);
+      out.hon = { cards: hN.filter((x) => x !== null).length, powerCards: (born.npcs || []).filter((c) => cardInstitutionOf(c)?.kind === 'power').length, bornNameVsId: diff(hN, hI), renameMovesByName: diff(hN, hNr), renameMovesById: diff(hI, hIr) };
+      // the conflicts' hooks: the whole Plot Hooks list as collectPlotHooks deals it
+      const kN = hooks(born, false), kI = hooks(born, true), kNr = hooks(r, false), kIr = hooks(r, true);
+      const esc = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const norm = (t, names) => names.reduce((x, n, i) => (n ? x.replace(new RegExp(`(the )?${esc(n)}`, 'gi'), `<P${i}>`) : x), t);
+      const bn = facs(born).map((f) => nameOf(f)), rn = facs(r).map((f) => nameOf(f));
+      out.hooks = { conflicts: (born.conflicts || []).length, bornNameVsId: kN !== kI ? 1 : 0, renameMovesByName: norm(kN, bn) !== norm(kNr, rn) ? 1 : 0, renameMovesById: norm(kI, bn) !== norm(kIr, rn) ? 1 : 0 };
+    } catch (e) { out.err = String(e?.stack || e).slice(0, 300); }
+    appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+  }
+}, 7200000);

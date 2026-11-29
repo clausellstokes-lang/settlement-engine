@@ -1,0 +1,13 @@
+[gate-tail] start:  04:42:34 up 38 min,  0 user,  load average: 11.18, 10.70, 8.39 · cores: 4
+WRWALKER HOLD — judged 12734 · LIT 705 · LIT-NAME 10615 · DARK 1414 (reviewable 404) · pending-surface debt: none
+  ✗ DARK and unregistered: eid on charter — the engine writes it on every world and no counting surface reads it. Ceiling 0: light it, add a row naming its door, or bank it through the governed door.
+  ✗ DARK and unregistered: eid on factions — the engine writes it on every world and no counting surface reads it. Ceiling 0: light it, add a row naming its door, or bank it through the governed door.
+  ✗ DARK and unregistered: eid on garrison — the engine writes it on every world and no counting surface reads it. Ceiling 0: light it, add a row naming its door, or bank it through the governed door.
+  ✗ DARK and unregistered: eid on institutions — the engine writes it on every world and no counting surface reads it. Ceiling 0: light it, add a row naming its door, or bank it through the governed door.
+  ✗ DARK and unregistered: eid on magicDef — the engine writes it on every world and no counting surface reads it. Ceiling 0: light it, add a row naming its door, or bank it through the governed door.
+  ✗ DARK and unregistered: eid on mercenary — the engine writes it on every world and no counting surface reads it. Ceiling 0: light it, add a row naming its door, or bank it through the governed door.
+  ✗ DARK and unregistered: eid on walls — the engine writes it on every world and no counting surface reads it. Ceiling 0: light it, add a row naming its door, or bank it through the governed door.
+  ✗ DARK and unregistered: eid on watch — the engine writes it on every world and no counting surface reads it. Ceiling 0: light it, add a row naming its door, or bank it through the governed door.
+[gate-tail] end:  04:43:27 up 39 min,  0 user,  load average: 11.49, 10.91, 8.60
+[gate-tail] full log: /tmp/gate-tail.7234.log
+[gate-tail] exit: 1 (the gate's own status, not a pipe's)

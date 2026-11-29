@@ -1,0 +1,4 @@
+import { sha256Hex } from '<scratch>/wt-base/src/domain/content/contentFingerprint.js';
+let x = 'mx1by68o000abcdef'; const N = 20000; const t0 = performance.now();
+for (let i = 0; i < N; i++) x = sha256Hex(x);
+const ms = performance.now() - t0; console.log(JSON.stringify({ iterations: N, ms: Math.round(ms), usPerHash: +(ms * 1000 / N).toFixed(2), x: x.slice(0, 8) }));

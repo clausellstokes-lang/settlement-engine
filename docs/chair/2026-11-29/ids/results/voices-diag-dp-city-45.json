@@ -1,0 +1,25 @@
+{
+ "g": "Royal Authority",
+ "d": [
+  [
+   "power:p_fab8308aadb80091",
+   "Every member's dues go to the sick and the old.",
+   "People still nod to them politely, out of habit."
+  ],
+  [
+   "power:p_c74fb2b10eff3393",
+   "More people join us every season.",
+   "Whoever rules, there's always work for us and someone to pay for it."
+  ],
+  [
+   "person:npc_beast_trainers",
+   "Spare supplies get lent to the house next door when they ask.",
+   "Neighbours always pitch in when the weather turns."
+  ],
+  [
+   "person:npc_mages_guild",
+   null,
+   "Spare supplies get lent to the house next door when they ask."
+  ]
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "names": [
+  "Military/Guard",
+  "Feudal Stewardship"
+ ],
+ "n": [
+  16,
+  16
+ ],
+ "diffs": [
+  [
+   "\"In the siege, Latifa al-Malik of The Guard leads the defence.\"",
+   "\"In the siege, Latifa al-Malik of The Ashen Compact 0 leads the defence.\""
+  ],
+  [
+   "\"The siege turns on the citizen militia, run by Latifa al-Malik: if it gives way, Feudal Stewardship loses most, because its own people feel the crisis first.\"",
+   "\"The siege turns on the citizen militia, run by Latifa al-Malik: if it gives way, The Ashen Compact 1 loses most, because its own people feel the crisis first.\""
+  ]
+ ]
+}

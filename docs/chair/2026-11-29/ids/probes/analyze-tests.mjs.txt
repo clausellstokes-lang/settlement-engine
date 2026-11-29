@@ -1,0 +1,12 @@
+import { readFileSync } from 'node:fs';
+const S = process.argv[2];
+const load = (f) => { const j = JSON.parse(readFileSync(`${S}/${f}`, 'utf8')); const m = new Map(); for (const t of j.testResults) { const file = t.name.replace(/^.*\/(tests\/)/, '$1'); for (const a of t.assertionResults) m.set(`${file} :: ${a.fullName || a.title}`, { status: a.status, msg: (a.failureMessages || []).join(' ').replace(/\s+/g, ' ').slice(0, 260) }); if (!t.assertionResults.length) m.set(`${file} :: <file>`, { status: t.status, msg: String(t.message || '').slice(0, 260) }); } return { j, m }; };
+const b = load('tests-base.json'), i = load('tests-ids.json');
+const sum = (x) => `files ${x.j.numTotalTestSuites ?? '?'} tests ${x.j.numTotalTests} passed ${x.j.numPassedTests} failed ${x.j.numFailedTests} pending ${x.j.numPendingTests}`;
+console.log('BASE', sum(b)); console.log('IDS ', sum(i));
+const newRed = [], fixed = [], bothRed = [];
+for (const [k, v] of i.m) { const w = b.m.get(k); if (v.status === 'failed' && (!w || w.status !== 'failed')) newRed.push([k, v.msg]); if (v.status === 'failed' && w && w.status === 'failed') bothRed.push(k); }
+for (const [k, v] of b.m) { const w = i.m.get(k); if (v.status === 'failed' && w && w.status === 'passed') fixed.push(k); }
+console.log(`RED ONLY WITH THE WRITER: ${newRed.length}`); for (const [k, m] of newRed) console.log(`  - ${k}\n      ${m}`);
+console.log(`RED ON BOTH: ${bothRed.length}`); for (const k of bothRed) console.log(`  - ${k}`);
+console.log(`RED ONLY AT THE TIP: ${fixed.length}`); for (const k of fixed) console.log(`  - ${k}`);

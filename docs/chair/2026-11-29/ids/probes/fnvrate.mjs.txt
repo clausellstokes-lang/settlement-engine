@@ -1,0 +1,4 @@
+function idFromSeed(s) { let h1 = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h1 ^= s.charCodeAt(i); h1 = Math.imul(h1, 0x01000193) >>> 0; } let h2 = h1 ^ 0xdeadbeef; for (let i = 0; i < s.length; i++) { h2 ^= s.charCodeAt(i) << ((i % 4) * 8); h2 = Math.imul(h2, 0x01000193) >>> 0; } return h1 * 4294967296 + h2; }
+const base = Date.now().toString(36) + '000'; const N = 20e6; let x = 0; const t0 = process.hrtime.bigint();
+for (let i = 0; i < N; i++) x ^= idFromSeed(base + (1e8 + i).toString(36).slice(-6));
+const dt = Number(process.hrtime.bigint() - t0) / 1e9; console.log(JSON.stringify({ evals: N, seconds: dt.toFixed(2), perSecondOneCore: Math.round(N / dt), sampleSeed: base + 'abcdef', len: (base + 'abcdef').length, x: x & 1 }));

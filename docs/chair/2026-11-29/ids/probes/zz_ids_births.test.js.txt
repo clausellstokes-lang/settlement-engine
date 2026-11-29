@@ -1,0 +1,65 @@
+// IDS-DESIGN probe: births of a plan, the record's digest with every `eid` stripped, the ids, two served shares.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { applyVeil, resolveVeil, defaultVeilFor, CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
+import { isHideableHouse } from '../../src/domain/people/cardVeil.js';
+import { applyFactionRenameToSettlement } from '../../src/domain/factionRename.js';
+import { nameOf } from '../../src/domain/rulingPower.js';
+import { slugify } from '../../src/kernel/slugify.js';
+const strip = (s) => { const c = JSON.parse(JSON.stringify(s)); for (const h of c.institutions || []) if (h && typeof h === 'object') delete h.eid; for (const p of c.powerStructure?.factions || []) if (p && typeof p === 'object') delete p.eid; return c; };
+const deepStrip = (v, path, paths) => { if (Array.isArray(v)) { v.forEach((x) => deepStrip(x, `${path}[]`, paths)); return v; } if (v && typeof v === 'object') { if ('eid' in v) { paths[path] = (paths[path] || 0) + 1; delete v.eid; } for (const [k, x] of Object.entries(v)) deepStrip(x, `${path}.${k}`, paths); } return v; };
+const sha = (t) => createHash('sha256').update(t).digest('hex');
+const facs = (s) => (s?.powerStructure?.factions || []).filter(Boolean);
+const slug = (n) => slugify(String(n || ''), { sep: '_', max: 60, fallback: 'x', empty: 'x' });
+it('ids-births', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const [from, to] = (process.env.RANGE || '0-99999').split('-').map(Number);
+  for (const row of plan.slice(from, to)) {
+    const out = { seed: row.seed, size: row.size };
+    try {
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const raw = JSON.stringify(born); const st = JSON.stringify(strip(born));
+      out.hash = sha(st); out.len = st.length; out.rawLen = raw.length; const paths = {}; const ds = JSON.stringify(deepStrip(JSON.parse(raw), '', paths)); out.hashDeep = sha(ds); out.lenDeep = ds.length; out.eidPaths = paths;
+      out.townId = born.id ?? null;
+      out.houses = (born.institutions || []).map((h, n) => [n, h.eid ?? null, isHideableHouse(h) ? 1 : 0, h.name, h.catalogId ?? null]);
+      out.powers = facs(born).map((p, n) => [n, p.eid ?? null, p.hidden === true ? 1 : 0, nameOf(p)]);
+      if (process.env.SHARES === '1') {
+        const pub = toPublicSafe(born);
+        const defaults = defaultVeilFor(born);
+        const A = applyVeil(pub, resolveVeil(defaults, []));
+        const firstHide = (born.institutions || []).find((h) => isHideableHouse(h));
+        const B = firstHide ? applyVeil(pub, resolveVeil(defaults, [{ address: `card:institution:${CARD_KINDS.institution.idOf(firstHide)}`, hidden: false }])) : A;
+        const view = (x) => ({ id: x.id ?? null, h: (x.institutions || []).map((h) => h.eid ?? null), p: facs(x).map((p) => p.eid ?? null), hn: (x.institutions || []).length, pn: facs(x).length, seedServed: '_seed' in x });
+        out.A = view(A); out.B = view(B);
+        // people: served person ids that spell a born house's or power's slug; the hidden ones among them
+        const bornHouseSlugs = new Map((born.institutions || []).map((h) => [slug(h.name), h]));
+        const bornPowerSlugs = new Map(facs(born).map((p) => [slug(nameOf(p)), p]));
+        const servedHouse = new Set((A.institutions || []).map((h) => h.name));
+        const servedPower = new Set(facs(A).map((p) => nameOf(p)));
+        const ppl = { served: 0, veiledForm: 0, spellsHouse: 0, spellsPower: 0, spellsHiddenHouse: 0, spellsHiddenPower: 0, ex: [] };
+        for (const n of A.npcs || []) {
+          const id = String(n?.id || ''); ppl.served += 1;
+          if (id.startsWith('npc_veiled_')) { ppl.veiledForm += 1; continue; }
+          const tail = id.replace(/^npc_(other_)?/, '').replace(/_\d+$/, '');
+          if (bornHouseSlugs.has(tail)) { ppl.spellsHouse += 1; const h = bornHouseSlugs.get(tail); if (!servedHouse.has(h.name)) { ppl.spellsHiddenHouse += 1; if (ppl.ex.length < 3) ppl.ex.push(id); } }
+          else if (bornPowerSlugs.has(tail)) { ppl.spellsPower += 1; const p = bornPowerSlugs.get(tail); if (!servedPower.has(nameOf(p))) { ppl.spellsHiddenPower += 1; if (ppl.ex.length < 3) ppl.ex.push(id); } }
+        }
+        out.people = ppl;
+        // every power renamed by the DM's writer: served person ids still spelling a born power name
+        const r = JSON.parse(JSON.stringify(born));
+        facs(born).forEach((f, i) => { applyFactionRenameToSettlement(r, nameOf(f), `The Ashen Compact ${i}`, { storeKind: true }); });
+        const RA = applyVeil(toPublicSafe(r), resolveVeil(defaultVeilFor(r), []));
+        let oldSpelled = 0; const oex = [];
+        for (const n of RA.npcs || []) { const id = String(n?.id || ''); if (id.startsWith('npc_veiled_')) continue; const tail = id.replace(/^npc_(other_)?/, '').replace(/_\d+$/, ''); if (bornPowerSlugs.has(tail)) { oldSpelled += 1; if (oex.length < 2) oex.push(`${id} (born ${nameOf(bornPowerSlugs.get(tail))})`); } }
+        out.renamedPeopleSpellBorn = oldSpelled; out.renamedEx = oex;
+        out.eidSurvivesPublic = (pub.institutions || []).every((h) => 'eid' in h) && facs(pub).every((p) => 'eid' in p);
+      }
+    } catch (e) { out.err = String(e?.stack || e).slice(0, 300); }
+    appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+  }
+}, 7200000);

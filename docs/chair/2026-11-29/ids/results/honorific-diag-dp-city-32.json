@@ -1,0 +1,22 @@
+[
+ {
+  "id": "npc_city_hall",
+  "kind": "house",
+  "name": [
+   "City hall",
+   "City hall"
+  ],
+  "title": [
+   "the head of Council of Syndics",
+   "the head of The Ashen Compact 0"
+  ],
+  "eid": [
+   "h_d219233b326a0095",
+   "h_d219233b326a0095"
+  ],
+  "hon": [
+   "Head of Council of Syndics",
+   "Head of The Ashen Compact 0"
+  ]
+ }
+]

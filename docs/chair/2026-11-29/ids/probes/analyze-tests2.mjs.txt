@@ -1,0 +1,7 @@
+import { readFileSync } from 'node:fs';
+const S = process.argv[2];
+const load = (f) => { const j = JSON.parse(readFileSync(`${S}/${f}`, 'utf8')); const m = new Map(); for (const t of j.testResults) { const file = t.name.replace(/^.*\/(tests\/)/, '$1'); for (const a of t.assertionResults) m.set(`${file} :: ${a.fullName || a.title}`, { status: a.status, msg: (a.failureMessages || []).join(' ').replace(/\/tmp\/\S+?\/wt-(base|osr)\//g, '').replace(/\s+/g, ' ') }); } return m; };
+const b = load('tests-base.json'), i = load('tests-ids.json');
+const files = new Map();
+for (const [k, v] of i) { const w = b.get(k); if (v.status === 'failed' && w?.status === 'failed') { const same = v.msg === w.msg; const f = k.split(' :: ')[0]; const e = files.get(f) || { n: 0, sameMsg: 0, ex: null }; e.n += 1; if (same) e.sameMsg += 1; else if (!e.ex) e.ex = [k.split(' :: ')[1].slice(0, 120), w.msg.slice(0, 220), v.msg.slice(0, 220)]; files.set(f, e); } }
+for (const [f, e] of files) { console.log(`${f}: red on both ${e.n}, identical failure ${e.sameMsg}`); if (e.ex) console.log(`   DIFFERS: ${e.ex[0]}\n     base: ${e.ex[1]}\n     ids:  ${e.ex[2]}`); }

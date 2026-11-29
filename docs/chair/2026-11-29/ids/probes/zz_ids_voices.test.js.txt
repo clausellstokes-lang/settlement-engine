@@ -1,0 +1,36 @@
+// IDS-DESIGN (4): the voices' power card keyed on the name against the id, born and with the ruling power renamed.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { printedQuotesOf } from '../../src/domain/voices/voicePlan.js';
+import { powerCardId } from '../../src/domain/voices/cardIds.js';
+import { applyFactionRenameToSettlement } from '../../src/domain/factionRename.js';
+import { nameOf, governingFactionOf } from '../../src/domain/rulingPower.js';
+const facs = (s) => (s?.powerStructure?.factions || []).filter(Boolean);
+const esc = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const canon = (s, byId) => {
+  globalThis.__IDS_VOICE = byId; let q; try { q = printedQuotesOf(JSON.parse(JSON.stringify(s))); } finally { globalThis.__IDS_VOICE = false; }
+  const names = facs(s).map((f) => nameOf(f)); const keyTo = new Map();
+  facs(s).forEach((f, i) => { keyTo.set(`power:${byId ? f.eid : powerCardId(nameOf(f))}`, `power#${i}`); });
+  const out = {}; let power = 0;
+  for (const [k, v] of Object.entries(q)) { const kk = keyTo.get(k) || k; if (kk.startsWith('power#')) power += 1; out[kk] = names.reduce((t, n, i) => (n ? t.replace(new RegExp(`(the )?${esc(n.replace(/^the /i, ''))}`, 'gi'), `<P${i}>`) : t), JSON.stringify(v)); }
+  return { out, power };
+};
+const cmp = (a, b) => { const ks = new Set([...Object.keys(a), ...Object.keys(b)]); let any = 0, other = 0, pw = 0; for (const k of ks) if (a[k] !== b[k]) { any += 1; if (k.startsWith('power#')) pw += 1; else other += 1; } return { any, pw, other }; };
+it('ids-voices', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const [from, to] = (process.env.RANGE || '0-99999').split('-').map(Number);
+  for (const row of plan.slice(from, to)) {
+    const out = { seed: row.seed, size: row.size };
+    try {
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const g = governingFactionOf(born); const r = JSON.parse(JSON.stringify(born));
+      if (g) applyFactionRenameToSettlement(r, nameOf(g), 'The Ashen Compact', { storeKind: true });
+      const N = canon(born, false), I = canon(born, true), Nr = canon(r, false), Ir = canon(r, true);
+      out.powerCards = N.power; out.born = cmp(N.out, I.out); out.renameByName = cmp(N.out, Nr.out); out.renameById = cmp(I.out, Ir.out); out.governing = !!g;
+    } catch (e) { out.err = String(e?.stack || e).slice(0, 300); }
+    appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+  }
+}, 7200000);

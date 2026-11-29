@@ -1,0 +1,38 @@
+// IDS-DESIGN (8)(c): every served string that looks like an identifier, by path, classified.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { applyVeil, resolveVeil, defaultVeilFor } from '../../src/domain/display/galleryVeil.js';
+import { veiledCardIdFor } from '../../src/domain/people/cardVeil.js';
+import { nameOf } from '../../src/domain/rulingPower.js';
+import { slugify } from '../../src/kernel/slugify.js';
+function idFromSeed(seed) { const s = String(seed); let h1 = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h1 ^= s.charCodeAt(i); h1 = Math.imul(h1, 0x01000193) >>> 0; } let h2 = h1 ^ 0xdeadbeef; for (let i = 0; i < s.length; i++) { h2 ^= s.charCodeAt(i) << ((i % 4) * 8); h2 = Math.imul(h2, 0x01000193) >>> 0; } return `s_${h1.toString(16).padStart(8, '0')}${h2.toString(16).padStart(8, '0')}`; }
+const facs = (s) => (s?.powerStructure?.factions || []).filter(Boolean);
+const sl = (n, fb) => slugify(String(n || ''), { sep: '_', max: 60, fallback: fb, empty: fb });
+it('served-hashes', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const classes = {};
+  const add = (cls, path, v) => { const c = (classes[cls] ||= { n: 0, paths: {}, ex: [] }); c.n += 1; c.paths[path] = (c.paths[path] || 0) + 1; if ((c.ex.length < 4 || (path.includes('relationships') && c.ex.length < 8)) && !c.ex.includes(v)) c.ex.push(v); };
+  for (const seed of process.env.SEEDS.split(',')) {
+    const row = plan.find((r) => r.seed === seed);
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const served = JSON.parse(JSON.stringify(applyVeil(toPublicSafe(born), resolveVeil(defaultVeilFor(born), []))));
+    const veiled = new Map(); for (const h of born.institutions || []) veiled.set(veiledCardIdFor(seed, sl(h.name, 'house')), `house:${h.name}`); for (const p of facs(born)) veiled.set(veiledCardIdFor(seed, `power_${sl(nameOf(p), 'power')}`), `power:${nameOf(p)}`);
+    const servedHouses = new Set((served.institutions || []).map((h) => h.name)); const servedPowers = new Set(facs(served).map((p) => nameOf(p)));
+    const walk = (v, p) => { if (Array.isArray(v)) return v.forEach((x) => walk(x, `${p}[]`)); if (v && typeof v === 'object') return Object.entries(v).forEach(([k, x]) => walk(x, `${p}.${k}`));
+      if (typeof v !== 'string') return;
+      if (v === idFromSeed(seed)) return add('A town id = FNV-1a(seed)', p, v);
+      if (v.startsWith('npc_veiled_')) { const base = v.replace(/_\d+$/, ''); const who = veiled.get(base); return add(who ? `B veiled face id = sha256(seed|slug of ${who.startsWith('house') ? (servedHouses.has(who.slice(6)) ? 'a SERVED house' : 'a HIDDEN house') : (servedPowers.has(who.slice(6)) ? 'a SERVED power' : 'a HIDDEN power')})` : 'B veiled face id, unmatched', p, v); }
+      if (/^[hp]_[0-9a-f]{16}$/.test(v)) return add('C eid (scratch)', p, v);
+      if (/^npc_power_/.test(v)) return add('D person id = a power name slug', p, v);
+      if (/^npc_/.test(v)) return add('E person id = a house name slug (or a role)', p, v);
+      if (/[0-9a-f]{8,}/.test(v) && !/\s/.test(v)) return add('F other hex token', p, v);
+      if (/^[a-z][a-zA-Z0-9_-]*(\.[a-zA-Z0-9_:-]+)+$/.test(v) && !/\s/.test(v) && v.length < 80) return add('G dotted id', p.replace(/\[\]/g, '[]'), v); };
+    walk(served, '');
+  }
+  for (const c of Object.values(classes)) c.paths = Object.entries(c.paths).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  appendFileSync(process.env.OUT, JSON.stringify(classes, null, 1));
+}, 1200000);

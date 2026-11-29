@@ -1,0 +1,12 @@
+import { readFileSync } from 'node:fs';
+const S = process.argv[2];
+for (const c of ['C', 'V']) {
+  const rows = readFileSync(`${S}/picks-${c}.jsonl`, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  const small = (r) => ['thorp', 'hamlet', 'village'].includes(r.size);
+  const t = { towns: rows.length, err: rows.filter((r) => r.err).length, hon_cards: 0, hon_cardsMovedBornNameVsId: 0, hon_townsMovedBorn: 0, hon_townsRenameMovesByName: 0, hon_townsRenameMovesById: 0, hon_smallRenameByName: 0,
+    hooks_townsWithConflicts: 0, hooks_townsMovedBorn: 0, hooks_townsRenameMovesByName: 0, hooks_townsRenameMovesById: 0, hooks_smallRenameByName: 0 };
+  for (const r of rows) { if (r.err) continue; const h = r.hon, k = r.hooks;
+    t.hon_cards += h.cards; t.hon_cardsMovedBornNameVsId += h.bornNameVsId; if (h.bornNameVsId) t.hon_townsMovedBorn += 1; if (h.renameMovesByName) { t.hon_townsRenameMovesByName += 1; if (small(r)) t.hon_smallRenameByName += 1; } if (h.renameMovesById) t.hon_townsRenameMovesById += 1;
+    if (k.conflicts) t.hooks_townsWithConflicts += 1; if (k.bornNameVsId) t.hooks_townsMovedBorn += 1; if (k.renameMovesByName) { t.hooks_townsRenameMovesByName += 1; if (small(r)) t.hooks_smallRenameByName += 1; } if (k.renameMovesById) t.hooks_townsRenameMovesById += 1; }
+  console.log(c, JSON.stringify(t));
+}

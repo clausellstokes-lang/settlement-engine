@@ -1,0 +1,13 @@
+diff --git a/src/domain/voices/cardsOf.js b/src/domain/voices/cardsOf.js
+index 50304dc88..6773b3556 100644
+--- a/src/domain/voices/cardsOf.js
++++ b/src/domain/voices/cardsOf.js
+@@ -284,7 +284,7 @@ export function cardsOf(settlement, options = {}) {
+   for (const r of strata.roster) {
+     const name = str(r.name);
+     if (!name) continue;
+-    const id = powerCardId(name);
++    const id = /** @type {any} */ (globalThis).__IDS_VOICE && typeof /** @type {any} */ (r.faction)?.eid === 'string' ? /** @type {any} */ (r.faction).eid : powerCardId(name); // SCRATCH (IDS-DESIGN)
+     const members = membersByRank(npcs, name);
+     const memberIds = new Set(members.map((n) => str(n.id)));
+     const others = npcs.filter((n) => !memberIds.has(str(n.id)));

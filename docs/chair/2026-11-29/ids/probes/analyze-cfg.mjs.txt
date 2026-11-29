@@ -1,0 +1,7 @@
+import { readFileSync, existsSync } from 'node:fs';
+const S = process.argv[2];
+for (const c of ['C', 'V']) { const f = `${S}/cfg-${c}.jsonl`; if (!existsSync(f)) continue; const r = readFileSync(f, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  const t = { towns: r.length, err: r.filter((x) => x.err).length, fromServedConfig: r.filter((x) => x.fromServedConfig).length, fromTierAlone: r.filter((x) => x.fromTierAlone).length, keyTowns: 0, keys: {} };
+  const ms = {}; for (const x of r) { if (x.err) continue; (ms[x.size] ||= []).push(x.birthMs); if (x.keysTheBirthNeeds) { t.keyTowns += 1; for (const k of x.keysTheBirthNeeds) t.keys[k] = (t.keys[k] || 0) + 1; } }
+  t.birthMsMedianBySize = Object.fromEntries(Object.entries(ms).map(([k, v]) => [k, v.sort((a, b) => a - b)[Math.floor(v.length / 2)]]));
+  console.log(c, JSON.stringify(t)); }

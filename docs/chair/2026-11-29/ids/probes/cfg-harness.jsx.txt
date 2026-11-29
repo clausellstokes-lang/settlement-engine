@@ -1,0 +1,26 @@
+// IDS-DESIGN (8) 2: which served `config` keys the SHARED page reads: strip each from the stamped record, render the shared page, diff.
+import { sharePage } from './rename-harness.jsx';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { withPublicProse } from 'TREE/src/domain/display/publicProse.js';
+import { composePublicProse } from 'TREE/src/components/new/publicProseCompose.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import { appendFileSync } from 'node:fs';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const stamp = (t) => withPublicProse(t, composePublicProse(t));
+const lines = (views) => { const s = new Map(); for (const [k, v] of Object.entries(views)) for (const l of v || []) s.set(`${k}\u0001${l}`, (s.get(`${k}\u0001${l}`) || 0) + 1); return s; };
+const diff = (a, b) => { let n = 0; const surf = new Set(); for (const [k, c] of a) { const d = c - (b.get(k) || 0); if (d > 0) { n += d; surf.add(k.split('\u0001')[0]); } } for (const [k, c] of b) { const d = c - (a.get(k) || 0); if (d > 0) { n += d; surf.add(k.split('\u0001')[0]); } } return { n, surf: [...surf].slice(0, 4) }; };
+export async function run(plan, out) {
+  await loadGenerationLawPayloads();
+  for (const row of plan) {
+    const t0 = Date.now(); const line = { seed: row.seed, size: row.size };
+    try {
+      const st = stamp(generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} }));
+      const base = lines((await sharePage(clone(st))).views); line.baseLines = [...base.values()].reduce((a, b) => a + b, 0);
+      const again = lines((await sharePage(clone(st))).views); line.noise = diff(base, again).n;
+      line.keys = Object.keys(st.config || {}).length; line.read = {};
+      for (const k of Object.keys(st.config || {})) { const t = clone(st); delete t.config[k]; const d = diff(base, lines((await sharePage(t)).views)); if (d.n) line.read[k] = d; }
+      const t = clone(st); t.config = {}; line.allStripped = diff(base, lines((await sharePage(t)).views));
+    } catch (e) { line.error = String(e?.stack || e).slice(0, 800); }
+    line.ms = Date.now() - t0; appendFileSync(out, `${JSON.stringify(line)}\n`); console.log(row.seed, line.ms);
+  }
+}

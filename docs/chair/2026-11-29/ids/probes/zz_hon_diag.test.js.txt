@@ -1,0 +1,22 @@
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { cardHonorificOf } from '../../src/domain/people/cardDoor.js';
+import { cardInstitutionOf } from '../../src/domain/people/cardPowers.js';
+import { applyFactionRenameToSettlement } from '../../src/domain/factionRename.js';
+import { nameOf } from '../../src/domain/rulingPower.js';
+const facs = (s) => (s?.powerStructure?.factions || []).filter(Boolean);
+const eidOf = (s, inst) => (inst.kind === 'power' ? facs(s).find((f) => nameOf(f) === inst.name)?.eid : (s.institutions || []).find((h) => String(h?.name || '') === inst.name)?.eid);
+it('hd', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const row = plan.find((r) => r.seed === process.env.SEED);
+  const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+  const r = JSON.parse(JSON.stringify(born)); facs(born).forEach((f, i) => { applyFactionRenameToSettlement(r, nameOf(f), `The Ashen Compact ${i}`, { storeKind: true }); });
+  const out = [];
+  (born.npcs || []).forEach((c, i) => { const c2 = r.npcs[i]; const a = cardInstitutionOf(c), b = cardInstitutionOf(c2); if (!a || !b) return; const ea = eidOf(born, a), eb = eidOf(r, b);
+    const ha = cardHonorificOf({ ...c, institution: { ...c.institution, key: ea || a.name } }, born), hb = cardHonorificOf({ ...c2, institution: { ...c2.institution, key: eb || b.name } }, r);
+    if (ha !== hb) out.push({ id: c.id, kind: a.kind, name: [a.name, b.name], title: [a.title, b.title], eid: [ea, eb], hon: [ha, hb] }); });
+  appendFileSync(process.env.OUT, JSON.stringify(out, null, 1));
+}, 600000);

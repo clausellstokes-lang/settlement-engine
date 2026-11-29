@@ -1,0 +1,65 @@
+// IDS-DESIGN (1)(a): attacks on the served ids. Input: ids-C/V.jsonl (the born ids, the two shares).
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+const S = process.argv[2];
+const sha = (t) => createHash('sha256').update(t).digest('hex');
+const eidFor = (seed, kind, n) => `${kind === 'house' ? 'h' : 'p'}_${sha(`${String(seed)}|eid|${kind}|${n}`).slice(0, 16)}`;
+// the tree's idFromSeed (normalizeSettlement.js), copied byte for byte: the SERVED town id
+function idFromSeed(seed) { const s = String(seed); let h1 = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h1 ^= s.charCodeAt(i); h1 = Math.imul(h1, 0x01000193) >>> 0; } let h2 = h1 ^ 0xdeadbeef; for (let i = 0; i < s.length; i++) { h2 ^= s.charCodeAt(i) << ((i % 4) * 8); h2 = Math.imul(h2, 0x01000193) >>> 0; } return `s_${h1.toString(16).padStart(8, '0')}${h2.toString(16).padStart(8, '0')}`; }
+const slug = (n) => String(n || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+const out = {};
+for (const c of ['C', 'V']) {
+  const rows = readFileSync(`${S}/ids-${c}.jsonl`, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  const r = { towns: rows.length, ids: 0, lengths: new Set(), collisionsInTown: 0, collisionsAcrossCorpus: 0,
+    townsWithHiddenHouseA: 0, hiddenHousesA: 0, townsWithHiddenPowerA: 0, hiddenPowersA: 0,
+    idOrderConcordantPairs: 0, idOrderPairs: 0, firstHexByBirthIndexBucket: {},
+    catalogueTrialHits: 0, catalogueTrialTries: 0, wrongKeyHits: 0, wrongKeyTries: 0,
+    seedKnown_servedIdsMapped: 0, seedKnown_servedIds: 0, seedKnown_hiddenCountExact: 0, seedKnown_townsWithHidden: 0,
+    counter_hiddenCountExact: 0, counter_hiddenLowerBoundOnly: 0,
+    twoShares_townsWithRestHidden: 0, twoShares_sameValueOfShown: 0, twoShares_shownPairs: 0,
+    dictionary_seedsRecoveredFromServedTownId: 0, townIdMatchesFnvOfSeed: 0, seedServed: 0 };
+  const all = new Map();
+  const dict = new Map(); for (const sz of ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']) for (let k = 0; k < 400; k++) { const sd = `dp-${sz}-${k}`; dict.set(idFromSeed(sd), sd); }
+  for (const t of rows) {
+    if (t.err) continue;
+    const ids = [...t.houses.map((h) => h[1]), ...t.powers.map((p) => p[1])];
+    r.ids += ids.length; ids.forEach((id) => r.lengths.add(id.length));
+    if (new Set(ids).size !== ids.length) r.collisionsInTown += 1;
+    for (const id of ids) { if (all.has(id)) r.collisionsAcrossCorpus += 1; all.set(id, t.seed); }
+    if (t.A.seedServed) r.seedServed += 1;
+    if (t.A.id === idFromSeed(t.seed)) r.townIdMatchesFnvOfSeed += 1;
+    if (dict.get(t.A.id) === t.seed) r.dictionary_seedsRecoveredFromServedTownId += 1;
+    // what is hidden on share A
+    const servedH = new Set(t.A.h), servedP = new Set(t.A.p);
+    const hiddenH = t.houses.filter((h) => !servedH.has(h[1])); const hiddenP = t.powers.filter((p) => !servedP.has(p[1]));
+    if (hiddenH.length) { r.townsWithHiddenHouseA += 1; r.hiddenHousesA += hiddenH.length; }
+    if (hiddenP.length) { r.townsWithHiddenPowerA += 1; r.hiddenPowersA += hiddenP.length; }
+    // sort order: does the ids' lexical order follow the born order? (pairs of served houses)
+    const sh = t.houses.filter((h) => servedH.has(h[1]));
+    for (let i = 0; i < sh.length; i++) for (let j = i + 1; j < sh.length; j++) { r.idOrderPairs += 1; if ((sh[i][1] < sh[j][1]) === (sh[i][0] < sh[j][0])) r.idOrderConcordantPairs += 1; }
+    for (const h of t.houses) { const b = Math.min(9, Math.floor(h[0] / 5)); const d = h[1][2]; (r.firstHexByBirthIndexBucket[b] ||= {}); r.firstHexByBirthIndexBucket[b][d] = (r.firstHexByBirthIndexBucket[b][d] || 0) + 1; }
+    // the catalogue tried against it: every born house's name, slug and catalogue id, every power's name, through the
+    // obvious keyless functions, against every served id of the town
+    const served = new Set([...t.A.h, ...t.A.p]);
+    const cands = [...t.houses.flatMap((h) => [h[3], slug(h[3]), h[4]]), ...t.powers.flatMap((p) => [p[3], slug(p[3])])].filter(Boolean);
+    for (const x of cands) for (const f of [(v) => sha(v), (v) => sha(`|${v}`), (v) => idFromSeed(v).slice(2)]) { r.catalogueTrialTries += 1; const d = f(x).slice(0, 16); if (served.has(`h_${d}`) || served.has(`p_${d}`)) r.catalogueTrialHits += 1; }
+    // the wrong keys a reader HAS: the served town id, the town's name-free fields; the counter with each
+    for (const key of [t.A.id, '', 'undefined', 'null']) for (let n = 0; n < t.houses.length + 5; n++) { r.wrongKeyTries += 2; if (served.has(eidFor(key, 'house', n))) r.wrongKeyHits += 1; if (served.has(eidFor(key, 'power', n))) r.wrongKeyHits += 1; }
+    // THE CEILING: an attacker who KNOWS the seed maps every served id to its counter, so counts the hidden
+    const nh = new Map(); for (let n = 0; n < 400; n++) nh.set(eidFor(t.seed, 'house', n), n);
+    const mapped = t.A.h.map((id) => nh.get(id)); r.seedKnown_servedIds += mapped.length; r.seedKnown_servedIdsMapped += mapped.filter((x) => x !== undefined).length;
+    if (hiddenH.length) { r.seedKnown_townsWithHidden += 1; const max = Math.max(...mapped); const gaps = max + 1 - mapped.length; const tail = t.houses.length - 1 - max; if (gaps === hiddenH.length) r.seedKnown_hiddenCountExact += 1;
+      // THE PLAIN COUNTER (W-10's first rule): the served numbers ARE the counters
+      if (gaps === hiddenH.length && tail === 0) r.counter_hiddenCountExact += 1; else r.counter_hiddenLowerBoundOnly += 1; }
+    // TWO SHARES (B reveals one hideable house more than A)
+    const sB = new Set(t.B.h); const restHidden = t.houses.filter((h) => !sB.has(h[1]));
+    if (restHidden.length) r.twoShares_townsWithRestHidden += 1;
+    for (const id of t.A.h) { r.twoShares_shownPairs += 1; if (sB.has(id)) r.twoShares_sameValueOfShown += 1; }
+  }
+  r.lengths = [...r.lengths];
+  r.idOrderConcordance = (r.idOrderConcordantPairs / r.idOrderPairs).toFixed(4);
+  const chi = Object.values(r.firstHexByBirthIndexBucket).map((m) => { const v = Object.values(m); const tot = v.reduce((a, b) => a + b, 0); const e = tot / 16; return +(v.reduce((a, b) => a + (b - e) ** 2 / e, 0) + (16 - v.length) * e).toFixed(1); });
+  r.firstHexChiSquareByBucket_df15 = chi; delete r.firstHexByBirthIndexBucket;
+  out[c] = r;
+}
+console.log(JSON.stringify(out, null, 1));

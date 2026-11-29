@@ -1,0 +1,20 @@
+import { readFileSync } from 'node:fs';
+const S = process.argv[2];
+const load = (f) => readFileSync(`${S}/${f}`, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+const tot = { n: 0, eq: 0 };
+for (const c of ['C', 'V']) {
+  const b = load(`base-${c}.jsonl`), i = load(`ids-${c}.jsonl`);
+  const bm = new Map(b.map((r) => [r.seed, r]));
+  let n = 0, eq = 0, err = 0, rawDiff = 0, houses = 0, powers = 0, copies = 0; const paths = {}; const ne = [];
+  for (const r of i) {
+    const x = bm.get(r.seed); if (!x) continue; n += 1; if (r.err || x.err) { err += 1; continue; }
+    if (x.hash === r.hashDeep && x.len === r.lenDeep) eq += 1; else ne.push(r.seed);
+    if (x.hash !== r.hash) rawDiff += 1;
+    houses += r.houses.length; powers += r.powers.length;
+    for (const [p, k] of Object.entries(r.eidPaths)) { const top = p === '.institutions[]' || p === '.powerStructure.factions[]'; if (!top) copies += k; paths[p] = (paths[p] || 0) + k; }
+  }
+  tot.n += n; tot.eq += eq;
+  console.log(JSON.stringify({ corpus: c, births: n, equalDeepStripped: eq, notEqual: ne.slice(0, 5), err, recordsHoldingCopiesBeyondTheTwoArrays: rawDiff, houses, powers, idCopiesBeyondTheTwoArrays: copies }));
+  console.log('  eid paths:', JSON.stringify(Object.entries(paths).sort((a, b) => b[1] - a[1])));
+}
+console.log('TOTAL', JSON.stringify(tot));

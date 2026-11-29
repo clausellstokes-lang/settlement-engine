@@ -1,0 +1,10 @@
+import { readFileSync, existsSync } from 'node:fs';
+const S = process.argv[2];
+const L = (f) => (existsSync(`${S}/${f}`) ? readFileSync(`${S}/${f}`, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
+const v = L('voices-C.jsonl');
+if (v.length) { const t = { towns: v.length, err: v.filter((r) => r.err).length, withPowerCard: 0, bornAny: 0, bornOther: 0, renameByNameAny: 0, renameByNameOther: 0, renameByIdAny: 0, renameByIdOther: 0, small_renameByName: 0 };
+  for (const r of v) { if (r.err) continue; if (r.powerCards) t.withPowerCard += 1; if (r.born.any) t.bornAny += 1; if (r.born.other) t.bornOther += 1; if (r.renameByName.any) { t.renameByNameAny += 1; if (['thorp','hamlet','village'].includes(r.size)) t.small_renameByName += 1; } if (r.renameByName.other) t.renameByNameOther += 1; if (r.renameById.any) t.renameByIdAny += 1; if (r.renameById.other) t.renameByIdOther += 1; }
+  console.log('voices C', JSON.stringify(t)); }
+for (const c of ['C', 'V']) { const p = L(`people-${c}.jsonl`); if (!p.length) continue; const t = { towns: p.length, err: p.filter((r) => r.err).length, served: 0, veiled: 0, seat: 0, house: 0, power: 0, hiddenHouse: 0, hiddenPower: 0, other: 0, renamedSpellBorn: 0, townsRenamedSpellBorn: 0 }; const ex = []; const oex = [];
+  for (const r of p) { if (r.err) continue; for (const k of ['served','veiled','seat','house','power','hiddenHouse','hiddenPower','other']) t[k] += r.c[k]; t.renamedSpellBorn += r.renamedSpellBorn; if (r.renamedSpellBorn) { t.townsRenamedSpellBorn += 1; if (ex.length < 3) ex.push(`${r.seed}: ${r.ex[0]}`); } if (r.c.otherEx.length && oex.length < 6) oex.push(...r.c.otherEx); }
+  console.log('people', c, JSON.stringify(t)); console.log('  renamed ex', JSON.stringify(ex)); console.log('  other ex', JSON.stringify(oex.slice(0, 6))); }

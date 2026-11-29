@@ -1,0 +1,121 @@
+{
+ "seed": "dp-city-149",
+ "servedIdUsed": "s_890bdc821c6b138b",
+ "recovered": "dp-city-149",
+ "tries": 1750,
+ "dictMs": 2,
+ "servedKeys": [
+  "activeConditions",
+  "arrivalScene",
+  "availableServices",
+  "config",
+  "conflicts",
+  "defenseProfile",
+  "economicState",
+  "economicViability",
+  "generatorVersion",
+  "history",
+  "id",
+  "institutions",
+  "name",
+  "neighborRelationship",
+  "npcs",
+  "population",
+  "powerStructure",
+  "pressureSentence",
+  "prominentRelationship",
+  "relationships",
+  "resourceAnalysis",
+  "schemaVersion",
+  "settlementReason",
+  "simulationVersion",
+  "spatialLayout",
+  "stress",
+  "stressors",
+  "tier"
+ ],
+ "servedConfigKeys": 50,
+ "regen": {
+  "served.config": {
+   "diffKeys": [
+    "stress",
+    "stressors",
+    "config",
+    "_config",
+    "simulationTrace",
+    "generationCoherenceReceipt"
+   ],
+   "cfgDiff": [
+    "_routeIntent",
+    "intendedStressTypes"
+   ],
+   "equalToBorn": false,
+   "housesEqual": true,
+   "powersEqual": true,
+   "npcsEqual": true
+  },
+  "birthConfig(served.config)": {
+   "diffKeys": [
+    "stress",
+    "stressors",
+    "config",
+    "_config",
+    "simulationTrace",
+    "generationCoherenceReceipt"
+   ],
+   "cfgDiff": [
+    "_routeIntent",
+    "intendedStressTypes"
+   ],
+   "equalToBorn": false,
+   "housesEqual": true,
+   "powersEqual": true,
+   "npcsEqual": true
+  }
+ },
+ "used": "served.config",
+ "recoveredHiddenHouses": [
+  "Smuggling network",
+  "Multiple criminal factions",
+  "Front businesses",
+  "Whisper market",
+  "Black market",
+  "Contract killer",
+  "Underground network"
+ ],
+ "recoveredHiddenPowers": [
+  "The Independent Bloc"
+ ],
+ "recoveredUnservedPeople": 0,
+ "peopleFieldsStripped": {
+  "gender": 74,
+  "goal": 74,
+  "secret": 74,
+  "plotHooks": 74,
+  "power": 74,
+  "importance": 74,
+  "structuralPosition": 4,
+  "activeConstraint": 4,
+  "settlementCondition": 4,
+  "structuralRank": 74,
+  "role": 8,
+  "title": 8,
+  "institution": 8,
+  "memberships": 8,
+  "allegiance": 5
+ },
+ "secretKeysServed": 7,
+ "secretKeysRegen": 175,
+ "stringsInRegenNotServed": 1169,
+ "examples": [
+  ".institutions[].desc: An organised trade in contraband.",
+  ".institutions[].desc: Rival gangs, forever disputing their turf.",
+  ".institutions[].desc: Criminal operations screened behind honest-looking warehouses, taverns, and shops.",
+  ".institutions[].desc: A hidden guild of information brokers. They sell by the piece, grade what they sell, and t",
+  ".institutions[].desc: Trade in forbidden goods, conducted out of sight.",
+  ".institutions[].desc: A lone hand or small cell with no assassins guild behind it. Work comes through criminal g",
+  ".institutions[].desc: An extensive warren of smuggling tunnels beneath the city.",
+  ".economicState.safetyProfile.crimeTypes[].desc: Practitioners misuse alchemical knowledge for profit. Identity alteration, scrying, alchem"
+ ],
+ "ms": 1645
+}

@@ -1,0 +1,20 @@
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { collectPlotHooks } from '../../src/domain/dossier/plotHooks.js';
+import { applyFactionRenameToSettlement } from '../../src/domain/factionRename.js';
+import { nameOf } from '../../src/domain/rulingPower.js';
+const facs = (s) => (s?.powerStructure?.factions || []).filter(Boolean);
+it('diag', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const row = plan.find((r) => r.seed === process.env.SEED);
+  const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+  const r = JSON.parse(JSON.stringify(born));
+  facs(born).forEach((f, i) => { applyFactionRenameToSettlement(r, nameOf(f), `The Ashen Compact ${i}`, { storeKind: true }); });
+  const t = (s) => { globalThis.__IDS_KEY = new Map(facs(s).map((f) => [nameOf(f), f.eid])); try { return collectPlotHooks(s).map((h) => JSON.stringify(h.text ?? h.hook ?? h)); } finally { globalThis.__IDS_KEY = undefined; } };
+  const a = t(born), b = t(r);
+  const names = facs(born).map((f) => nameOf(f));
+  appendFileSync(process.env.OUT, `${JSON.stringify({ names, n: [a.length, b.length], diffs: a.map((x, i) => [x, b[i]]).filter(([x, y]) => x !== y).slice(0, 4) }, null, 1)}\n`);
+}, 600000);

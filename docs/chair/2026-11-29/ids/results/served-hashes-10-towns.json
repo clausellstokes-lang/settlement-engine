@@ -1,0 +1,196 @@
+{
+ "A town id = FNV-1a(seed)": {
+  "n": 10,
+  "paths": [
+   [
+    ".id",
+    10
+   ]
+  ],
+  "ex": [
+   "s_80fa99f142d25057",
+   "s_52b6dd8b09a14077",
+   "s_c148733c477cbcf1",
+   "s_43523a3e837ad8f9"
+  ]
+ },
+ "C eid (scratch)": {
+  "n": 540,
+  "paths": [
+   [
+    ".institutions[].eid",
+    452
+   ],
+   [
+    ".powerStructure.factions[].eid",
+    45
+   ],
+   [
+    ".defenseProfile.institutions.magicDef[].eid",
+    13
+   ],
+   [
+    ".defenseProfile.institutions.walls[].eid",
+    10
+   ],
+   [
+    ".defenseProfile.institutions.watch[].eid",
+    6
+   ],
+   [
+    ".defenseProfile.institutions.garrison[].eid",
+    5
+   ],
+   [
+    ".defenseProfile.institutions.charter[].eid",
+    5
+   ],
+   [
+    ".defenseProfile.institutions.mercenary[].eid",
+    4
+   ]
+  ],
+  "ex": [
+   "h_bfa922e0e41832a1",
+   "h_bec86b12b10d5baa",
+   "h_389df36b2727c3aa",
+   "h_3b6368f5cf7bd4aa"
+  ]
+ },
+ "E person id = a house name slug (or a role)": {
+  "n": 1103,
+  "paths": [
+   [
+    ".npcs[].id",
+    373
+   ],
+   [
+    ".relationships[].from",
+    358
+   ],
+   [
+    ".relationships[].to",
+    354
+   ],
+   [
+    ".stress.cast.levers[].holderId",
+    5
+   ],
+   [
+    ".stressors.cast.levers[].holderId",
+    5
+   ],
+   [
+    ".stress.cast.roles[].id",
+    4
+   ],
+   [
+    ".stressors.cast.roles[].id",
+    4
+   ]
+  ],
+  "ex": [
+   "npc_shepherd_collective",
+   "npc_lord_s_steward",
+   "npc_dairy_farmer",
+   "npc_alehouse"
+  ]
+ },
+ "F other hex token": {
+  "n": 33,
+  "paths": [
+   [
+    ".relationships[].id",
+    23
+   ],
+   [
+    ".powerStructure.economyInputFingerprint",
+    10
+   ]
+  ],
+  "ex": [
+   "power-economy-v1:bcdb2178",
+   "power-economy-v1:35807f38",
+   "power-economy-v1:88cb9814",
+   "power-economy-v1:ded10d29"
+  ]
+ },
+ "G dotted id": {
+  "n": 4,
+  "paths": [
+   [
+    ".activeConditions[].id",
+    4
+   ]
+  ],
+  "ex": [
+   "condition.war_pressure.gb9cma",
+   "condition.regional_criminal_pressure.nwpp7h"
+  ]
+ },
+ "B veiled face id = sha256(seed|slug of a HIDDEN power)": {
+  "n": 7,
+  "paths": [
+   [
+    ".relationships[].to",
+    3
+   ],
+   [
+    ".npcs[].id",
+    2
+   ],
+   [
+    ".relationships[].from",
+    2
+   ]
+  ],
+  "ex": [
+   "npc_veiled_5659d82297f0c570",
+   "npc_veiled_ef2db3a5336492a3"
+  ]
+ },
+ "B veiled face id = sha256(seed|slug of a HIDDEN house)": {
+  "n": 68,
+  "paths": [
+   [
+    ".relationships[].to",
+    26
+   ],
+   [
+    ".npcs[].id",
+    21
+   ],
+   [
+    ".relationships[].from",
+    21
+   ]
+  ],
+  "ex": [
+   "npc_veiled_5bf519f0d638c009",
+   "npc_veiled_4fddb255ae0d0a75",
+   "npc_veiled_823042e9bf57cf39",
+   "npc_veiled_8ea798e31a893a67"
+  ]
+ },
+ "D person id = a power name slug": {
+  "n": 7,
+  "paths": [
+   [
+    ".npcs[].id",
+    3
+   ],
+   [
+    ".relationships[].from",
+    3
+   ],
+   [
+    ".relationships[].to",
+    1
+   ]
+  ],
+  "ex": [
+   "npc_power_noble_families",
+   "npc_power_noble_houses"
+  ]
+ }
+}

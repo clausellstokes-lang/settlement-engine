@@ -1,0 +1,51 @@
+// IDS-DESIGN (8)(a): from a SERVED record alone, recover the seed from the served town id and regenerate the born town.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { applyVeil, resolveVeil, defaultVeilFor } from '../../src/domain/display/galleryVeil.js';
+import { nameOf } from '../../src/domain/rulingPower.js';
+function idFromSeed(seed) { const s = String(seed); let h1 = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h1 ^= s.charCodeAt(i); h1 = Math.imul(h1, 0x01000193) >>> 0; } let h2 = h1 ^ 0xdeadbeef; for (let i = 0; i < s.length; i++) { h2 ^= s.charCodeAt(i) << ((i % 4) * 8); h2 = Math.imul(h2, 0x01000193) >>> 0; } return `s_${h1.toString(16).padStart(8, '0')}${h2.toString(16).padStart(8, '0')}`; }
+const facs = (s) => (s?.powerStructure?.factions || []).filter(Boolean);
+const leaves = (v, p = '', out = new Map()) => { if (Array.isArray(v)) v.forEach((x) => leaves(x, `${p}[]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); else if (typeof v === 'string' && v.length > 3) out.set(v, p); return out; };
+it('seed-oracle', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  for (const seed of process.env.SEEDS.split(',')) {
+    const row = plan.find((r) => r.seed === seed);
+    const t0 = Date.now();
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const served = JSON.parse(JSON.stringify(applyVeil(toPublicSafe(born), resolveVeil(defaultVeilFor(born), []))));
+    // THE ATTACKER, from `served` alone: the dictionary against served.id
+    const t1 = Date.now(); let found = null; let tries = 0;
+    for (const sz of ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']) { for (let k = 0; k < 400 && !found; k++) { tries += 1; const g = `dp-${sz}-${k}`; if (idFromSeed(g) === served.id) found = g; } }
+    const t2 = Date.now();
+    const out = { seed, servedIdUsed: served.id, recovered: found, tries, dictMs: t2 - t1, servedKeys: Object.keys(served).sort(), servedConfigKeys: Object.keys(served.config || {}).length };
+    // regenerate from the served config: as it is, and through birthConfig
+    const tries2 = {};
+    for (const [label, cfg] of [['served.config', served.config], ['birthConfig(served.config)', birthConfig(served.config)]]) {
+      try { const regen = generateSettlementPipeline(JSON.parse(JSON.stringify(cfg)), null, { seed: found, customContent: {} });
+        const diffKeys = [...new Set([...Object.keys(regen), ...Object.keys(born)])].filter((k) => JSON.stringify(regen[k]) !== JSON.stringify(born[k])); const cfgDiff = [...new Set([...Object.keys(regen.config || {}), ...Object.keys(born.config || {})])].filter((k) => JSON.stringify(regen.config?.[k]) !== JSON.stringify(born.config?.[k]));
+        tries2[label] = { diffKeys, cfgDiff, equalToBorn: JSON.stringify(regen) === JSON.stringify(born), housesEqual: JSON.stringify(regen.institutions) === JSON.stringify(born.institutions), powersEqual: JSON.stringify(facs(regen)) === JSON.stringify(facs(born)), npcsEqual: JSON.stringify(regen.npcs) === JSON.stringify(born.npcs), regen };
+      } catch (e) { tries2[label] = { err: String(e?.message || e).slice(0, 200) }; }
+    }
+    const best = Object.entries(tries2).find(([, v]) => v.housesEqual) || Object.entries(tries2)[0];
+    const regen = best[1].regen;
+    out.regen = Object.fromEntries(Object.entries(tries2).map(([k, v]) => [k, { ...v, regen: undefined }])); out.used = best[0];
+    if (regen) {
+      const sH = new Set((served.institutions || []).map((h) => h.name)); const sP = new Set(facs(served).map((p) => nameOf(p))); const sN = new Set((served.npcs || []).map((n) => n.id));
+      out.recoveredHiddenHouses = (regen.institutions || []).filter((h) => !sH.has(h.name)).map((h) => h.name);
+      out.recoveredHiddenPowers = facs(regen).filter((p) => !sP.has(nameOf(p))).map((p) => nameOf(p));
+      out.recoveredUnservedPeople = (regen.npcs || []).filter((n) => !sN.has(n.id)).length;
+      const servedNpc = new Map((served.npcs || []).map((n) => [n.id, n]));
+      out.peopleFieldsStripped = {}; for (const n of regen.npcs || []) { const s = servedNpc.get(n.id); if (!s) continue; for (const k of Object.keys(n)) if (!(k in s)) out.peopleFieldsStripped[k] = (out.peopleFieldsStripped[k] || 0) + 1; }
+      const secretKeys = (v, n = { c: 0 }) => { if (Array.isArray(v)) v.forEach((x) => secretKeys(x, n)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { if (/secret|dm|hook|private|truth/i.test(k)) n.c += 1; secretKeys(x, n); } return n.c; };
+      out.secretKeysServed = secretKeys(served); out.secretKeysRegen = secretKeys(regen);
+      const sl = leaves(served); const rl = leaves(regen); let hiddenStrings = 0; const ex = []; for (const [v, p] of rl) if (!sl.has(v)) { hiddenStrings += 1; if (ex.length < 8 && /secret|plotHook|dm|truth|hidden|desc/i.test(p)) ex.push(`${p}: ${v.slice(0, 90)}`); }
+      out.stringsInRegenNotServed = hiddenStrings; out.examples = ex;
+    }
+    out.ms = Date.now() - t0;
+    appendFileSync(process.env.OUT, `${JSON.stringify(out, null, 1)}\n`);
+  }
+}, 1200000);

@@ -1,0 +1,22 @@
+tests/build/engineBundleReplay.test.js: red on both 3, identical failure 2
+   DIFFERS: engine bundle replay — the bundle generates what the app generates the engine-generate birth: for the three service case
+tests/generators/generationForkCensus.test.js: red on both 2, identical failure 1
+   DIFFERS: EM-P2 — generation census by execution: the instrument, the classification, both channels A1 — the instrument reaches th
+tests/generators/nameHeldThroughAssembly.test.js: red on both 1, identical failure 1
+tests/generators/pipelinePinnedChoosers.test.js: red on both 2, identical failure 2
+tests/generators/pipelinePinnedMode.test.js: red on both 3, identical failure 3
+tests/generators/powerEconomyFreshness.test.js: red on both 1, identical failure 1
+tests/generators/rosterFinalUnderHeldRoster.test.js: red on both 1, identical failure 1
+tests/domain/editWorldFactResources.test.js: red on both 2, identical failure 2
+tests/domain/townCartographyCalibration.test.js: red on both 1, identical failure 1
+tests/domain/worldFactRederive.test.js: red on both 1, identical failure 1
+tests/lint/sovereigntyLightingContract.walker.test.js: red on both 1, identical failure 1
+tests/lint/writerReach.walker.test.js: red on both 1, identical failure 0
+   DIFFERS: writer-with-no-reader ratchet: the frozen register the surfaceReach grammar round-trips: parse(format(reach)) equals rea
+tests/property/dmLayerGoldenIsolation.test.js: red on both 1, identical failure 1
+tests/property/dossierProseManifest.test.js: red on both 3, identical failure 3
+tests/property/espionageDormancyFence.test.js: red on both 1, identical failure 0
+   DIFFERS: FENCE 1 (REPLACED) — the driven byte-identity golden, and the chain that terminates THE DRIVEN GOLDEN: 360 settlements a
+tests/property/generatorGoldenMaster.test.js: red on both 1, identical failure 1
+tests/property/generatorGoldenMasterLit.test.js: red on both 3, identical failure 3
+tests/property/heraldKnowledgeDeskGolden.test.js: red on both 1, identical failure 1

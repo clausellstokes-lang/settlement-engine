@@ -1,0 +1,26 @@
+// IDS-DESIGN (8) 4: what a reader's page shows differently when (i) the served town id is replaced, (ii) the served config keeps only KEEP.
+import { sharePage, ownerPage } from './rename-harness.jsx';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { withPublicProse } from 'TREE/src/domain/display/publicProse.js';
+import { composePublicProse } from 'TREE/src/components/new/publicProseCompose.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import { appendFileSync } from 'node:fs';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const stamp = (t) => withPublicProse(t, composePublicProse(t));
+const lines = (views) => { const s = new Map(); for (const [k, v] of Object.entries(views)) for (const l of v || []) s.set(`${k}\u0001${l}`, (s.get(`${k}\u0001${l}`) || 0) + 1); return s; };
+const diff = (a, b) => { let n = 0; const surf = {}; for (const [k, c] of a) { const d = c - (b.get(k) || 0); if (d > 0) { n += d; const s = k.split('\u0001')[0]; surf[s] = (surf[s] || 0) + d; } } return { gone: n, total: [...a.values()].reduce((x, y) => x + y, 0), surf: Object.entries(surf).sort((x, y) => y[1] - x[1]).slice(0, 6) }; };
+export async function run(plan, out) {
+  await loadGenerationLawPayloads();
+  const keep = String(process.env.KEEP || '').split(',').filter(Boolean);
+  for (const row of plan) {
+    const t0 = Date.now(); const line = { seed: row.seed, size: row.size };
+    try {
+      const st = stamp(generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} }));
+      const baseS = lines((await sharePage(clone(st))).views);
+      const t1 = clone(st); t1.id = 's_0123456789abcdef'; line.shareIdReplaced = diff(baseS, lines((await sharePage(t1)).views));
+      const baseO = lines((await ownerPage(clone(st))).views); const t2 = clone(st); t2.id = 's_0123456789abcdef'; line.ownerIdReplaced = diff(baseO, lines((await ownerPage(t2)).views));
+      if (keep.length) { const t3 = clone(st); t3.config = Object.fromEntries(Object.entries(st.config || {}).filter(([k]) => keep.includes(k))); line.shareConfigKept = diff(baseS, lines((await sharePage(t3)).views)); line.keptKeys = Object.keys(t3.config).length; }
+    } catch (e) { line.error = String(e?.stack || e).slice(0, 800); }
+    line.ms = Date.now() - t0; appendFileSync(out, `${JSON.stringify(line)}\n`); console.log(row.seed, line.ms);
+  }
+}

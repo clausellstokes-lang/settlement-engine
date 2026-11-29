@@ -1,0 +1,17 @@
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { printedQuotesOf } from '../../src/domain/voices/voicePlan.js';
+import { applyFactionRenameToSettlement } from '../../src/domain/factionRename.js';
+import { nameOf, governingFactionOf } from '../../src/domain/rulingPower.js';
+it('d2', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const row = plan.find((r) => r.seed === process.env.SEED);
+  const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+  const g = governingFactionOf(born); const r = JSON.parse(JSON.stringify(born)); applyFactionRenameToSettlement(r, nameOf(g), 'The Ashen Compact', { storeKind: true });
+  globalThis.__IDS_VOICE = true; const a = printedQuotesOf(JSON.parse(JSON.stringify(born))); const b = printedQuotesOf(JSON.parse(JSON.stringify(r))); globalThis.__IDS_VOICE = false;
+  const d = Object.keys({ ...a, ...b }).filter((k) => JSON.stringify(a[k]) !== JSON.stringify(b[k])).map((k) => [k, a[k]?.text, b[k]?.text]);
+  appendFileSync(process.env.OUT, JSON.stringify({ g: nameOf(g), d }, null, 1) + '\n');
+}, 600000);

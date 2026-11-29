@@ -1,0 +1,33 @@
+diff --git a/src/domain/dossier/hookLines.js b/src/domain/dossier/hookLines.js
+index 0591bb7fb..86f5a3804 100644
+--- a/src/domain/dossier/hookLines.js
++++ b/src/domain/dossier/hookLines.js
+@@ -250,8 +250,9 @@ export function createConflictHookDraw(facts = null) {
+     const parties = Array.isArray(conflict?.parties) ? conflict.parties : [];
+     const pa = hookPartyOf(parties[0], 'One power');
+     const pb = hookPartyOf(parties[1], 'another');
+-    const a = pa.key; // the draw's key: the record's spelling (BAR6-POWERS 10h: the printed name is `pa.name`)
+-    const b = pb.key;
++    const K = /** @type {any} */ (globalThis).__IDS_KEY; // SCRATCH (IDS-DESIGN)
++    const a = K ? (K.get(pa.key) ?? pa.key) : pa.key;
++    const b = K ? (K.get(pb.key) ?? pb.key) : pb.key;
+     const rawIssue = typeof conflict?.issue === 'string' ? conflict.issue : '';
+     // THE ISSUE RIDES MID-SENTENCE, so it is spoken the way the sentence needs it. The
+     // record stores it as a Title-Case label ("Control of the dock taxation authority");
+diff --git a/src/generators/generateSettlementPipeline.js b/src/generators/generateSettlementPipeline.js
+index 528f29e8d..e2329bcf2 100644
+--- a/src/generators/generateSettlementPipeline.js
++++ b/src/generators/generateSettlementPipeline.js
+@@ -1,3 +1,4 @@
++import { stampBirthIds } from '../domain/entityIds.js'; // SCRATCH (IDS-DESIGN)
+ import { keepOneDominant, withConflictRelations } from './factionDynamics.js'; // RECORD-MEASURE-2 G1; P19
+ import { settleArcaneToPractitioners, settleClergyToFinalRoster } from './power/claimStanding.js'; // TAIL-POWERS-B-4 P31 (1); TAIL-CONTENT-CLOSE-1
+ import { settleSeatHolderToRecord } from './power/factionStanding.js'; // SEAT-10 U6 (E65): the final-record pass
+@@ -208,6 +209,7 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
+   settleSeatHolderToRecord(finalCtx.settlement); // SEAT-10 U6 (E65): the holder known only on the final record (R2) holds the office in its rows; before withConflictRelations reads them
+   // TAIL-POWERS-B-2 (P19): a pair the conflicts hold at HIGH, called symbiotic or dependent, names the quarrel (draw-free)
+   if (finalCtx.settlement?.powerStructure) finalCtx.settlement.powerStructure = withConflictRelations(finalCtx.settlement.powerStructure, finalCtx.settlement.conflicts);
++  if (process.env.IDS_PROBE_WRITE !== '0') stampBirthIds(finalCtx.settlement, seed); // SCRATCH (IDS-DESIGN)
+   if (typeof options.onComplete === 'function') {
+     try { options.onComplete(finalCtx); } catch (e) { console.warn('[pipeline] onComplete threw:', e); }
+   }

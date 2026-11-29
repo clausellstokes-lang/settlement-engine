@@ -1,0 +1,28 @@
+// IDS-DESIGN probe: does a nested `eid` on a house and a power pass every road out, unchanged?
+import { describe, it, expect, beforeAll } from 'vitest';
+import { PGlite } from '@electric-sql/pglite';
+import { readFileSync, readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+const MIGRATIONS_DIR = resolve(process.cwd(), 'supabase', 'migrations');
+function netCurrentFn(name) {
+  const files = readdirSync(MIGRATIONS_DIR).filter((f) => /^\d.*\.sql$/.test(f)).sort();
+  const re = new RegExp(`^create\\s+or\\s+replace\\s+function\\s+public\\.${name}\\b[\\s\\S]*?\\$\\$;`, 'igm');
+  let last = null;
+  for (const f of files) { const m = readFileSync(resolve(MIGRATIONS_DIR, f), 'utf-8').match(re); if (m && m.length) last = m[m.length - 1]; }
+  return last;
+}
+const town = () => ({ name: 'Riverbend', institutions: [{ name: 'Weekly market', category: 'economy', eid: 'h_0123456789abcdef' }],
+  powerStructure: { government: 'Town Council', governingName: 'Town Council', factions: [{ faction: 'Town Council', category: 'government', isGoverning: true, power: 40, eid: 'p_fedcba9876543210' }] },
+  defenseProfile: { institutions: { watch: [{ name: 'Weekly market', eid: 'h_0123456789abcdef' }] } } });
+const ids = (o) => (JSON.stringify(o).match(/"eid":"[hp]_[0-9a-f]{16}"/g) || []).length;
+describe('eid on every road', () => {
+  let db;
+  beforeAll(async () => { db = new PGlite(); await db.exec('create schema if not exists public;'); await db.exec(netCurrentFn('_gallery_sanitize_public_json')); await db.exec(netCurrentFn('_gallery_dm_full_json')); }, 180000);
+  const run = async (fn, obj) => (await db.query(`select public.${fn}($1::jsonb) as out`, [JSON.stringify(obj)])).rows[0].out;
+  it('counts', async () => {
+    const r = { sqlPublic: ids(await run('_gallery_sanitize_public_json', town())), sqlDmFull: ids(await run('_gallery_dm_full_json', town())), clientDefault: ids(toPublicSafe(town(), { full: false, memberOverrides: null })), clientFull: ids(toPublicSafe(town(), { full: true, memberOverrides: null })), planted: ids(town()) };
+    (await import('node:fs')).appendFileSync(process.env.OUT, JSON.stringify(r) + '\n');
+    expect(r.planted).toBe(3);
+  });
+});

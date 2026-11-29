@@ -1,0 +1,7 @@
+voices C {"towns":900,"err":0,"withPowerCard":651,"bornAny":723,"bornOther":285,"renameByNameAny":419,"renameByNameOther":112,"renameByIdAny":13,"renameByIdOther":3,"small_renameByName":227}
+people C {"towns":900,"err":0,"served":27391,"veiled":1560,"seat":6,"house":22003,"power":302,"hiddenHouse":0,"hiddenPower":0,"other":3520,"renamedSpellBorn":302,"townsRenamedSpellBorn":243}
+  renamed ex ["dp-thorp-1: npc_power_occupation_authority <- Occupation Authority","dp-thorp-13: npc_power_the_independent_bloc <- The Independent Bloc","dp-thorp-14: npc_power_the_highborn_circle <- The Highborn Circle"]
+  other ex ["npc_temp_warden","npc_temp_healer","npc_temp_warden","npc_temp_warden","npc_temp_grain","npc_temp_warden"]
+people V {"towns":900,"err":0,"served":26218,"veiled":1370,"seat":26,"house":21269,"power":232,"hiddenHouse":0,"hiddenPower":0,"other":3321,"renamedSpellBorn":232,"townsRenamedSpellBorn":180}
+  renamed ex ["dp-thorp-1: npc_power_occupation_authority <- Occupation Authority","dp-thorp-13: npc_power_the_independent_bloc <- The Independent Bloc","dp-thorp-53: npc_power_occupation_authority <- Occupation Authority"]
+  other ex ["npc_temp_warden","npc_temp_warden","npc_temp_warden","npc_temp_grain","npc_temp_grain","npc_temp_grain"]

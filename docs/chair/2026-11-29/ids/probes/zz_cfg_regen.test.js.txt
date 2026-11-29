@@ -1,0 +1,33 @@
+// IDS-DESIGN (8): (i) regeneration from the served tier alone and from the served config; (ii) which served config keys the
+// born houses/powers/people depend on; (iii) the cost of checking ONE guessed seed against what the page shows.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { applyVeil, resolveVeil, defaultVeilFor } from '../../src/domain/display/galleryVeil.js';
+const facs = (s) => (s?.powerStructure?.factions || []).filter(Boolean);
+const core = (s) => JSON.stringify([s.institutions, facs(s), s.npcs]);
+const gen = (cfg, seed, opts = {}) => generateSettlementPipeline(JSON.parse(JSON.stringify(cfg)), null, { seed, customContent: {}, ...opts });
+it('cfg-regen', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const step = Number(process.env.STEP || 10); const keysFor = Number(process.env.KEYS_EVERY || 0);
+  for (let idx = 0; idx < plan.length; idx += step) {
+    const row = plan[idx]; const out = { seed: row.seed, size: row.size };
+    try {
+      const t0 = performance.now(); const born = gen(birthConfig(row.config), row.seed); out.birthMs = Math.round(performance.now() - t0);
+      const served = JSON.parse(JSON.stringify(applyVeil(toPublicSafe(born), resolveVeil(defaultVeilFor(born), []))));
+      const bc = core(born);
+      out.fromTierAlone = core(gen(birthConfig({ settType: served.tier }), row.seed)) === bc;
+      out.fromServedConfig = core(gen(served.config, row.seed)) === bc;
+      out.servedConfigKeys = Object.keys(served.config || {}).length;
+      if (keysFor && idx % keysFor === 0) { const matters = []; for (const k of Object.keys(served.config || {})) { const c = { ...served.config }; delete c[k]; let eq; try { eq = core(gen(c, row.seed)) === bc; } catch { eq = 'ERR'; } if (eq !== true) matters.push(k); } out.keysTheBirthNeeds = matters; }
+      // the check of a guessed seed, aborted at the first step after which every SHOWN house name is already drawn
+      const shown = new Set((served.institutions || []).map((h) => h.name)); let decided = null; const t1 = performance.now();
+      try { gen(birthConfig({ settType: served.tier }), row.seed, { onStep: (name, ctx) => { const names = new Set((ctx?.institutions || ctx?.settlement?.institutions || []).map((h) => h?.name)); if (shown.size && [...shown].every((n) => names.has(n))) { decided = name; throw new Error('ABORT'); } } }); } catch (e) { if (String(e?.message) !== 'ABORT') throw e; }
+      out.checkMs = Math.round((performance.now() - t1) * 10) / 10; out.checkDecidedAtStep = decided;
+    } catch (e) { out.err = String(e?.stack || e).slice(0, 300); }
+    appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+  }
+}, 7200000);

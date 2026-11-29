@@ -1,0 +1,5 @@
+[gate-tail] start:  04:38:15 up 34 min,  0 user,  load average: 9.37, 9.79, 7.44 · cores: 4
+WRWALKER HOLD — judged 12726 · LIT 705 · LIT-NAME 10615 · DARK 1406 (reviewable 396) · pending-surface debt: none
+[gate-tail] end:  04:39:06 up 35 min,  0 user,  load average: 10.16, 9.93, 7.62
+[gate-tail] full log: /tmp/gate-tail.6574.log
+[gate-tail] exit: 0 (the gate's own status, not a pipe's)
