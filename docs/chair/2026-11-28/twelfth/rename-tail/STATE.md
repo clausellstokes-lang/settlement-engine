@@ -1,4 +1,4 @@
-# RENAME-TAIL STATE (point 124c; branch lane/stack-124c-rename-tail-2026-11-29, cut at d41511438; at 18:47 UTC on 2026-11-29)
+# RENAME-TAIL STATE (point 124c; branch lane/stack-124c-rename-tail-2026-11-29, cut at d41511438; at 19:02 UTC on 2026-11-29)
 
 Written so a FRESH seat on another account can resume from this branch alone. The seat answers to the twelfth chair
 (session_01ACmDYYKmPYRrgSezWjBisz) by `mcp__claude-code-remote__send_message`: at most 300 words, CONFIRMED for what was run,
@@ -53,13 +53,13 @@ PLAUSIBLE for what was read. Every hour written comes from `date -u` in the same
 - **K10-MEASURE.md** (ruled built), and **K11-MEASURE.md** (measured, not yet reported).
 
 ## IN FLIGHT (at this minute)
-- NOTHING RUNS. "RENAME-TAIL TIP? 124c b2061bc64" is SENT (TIP-124c.md is the reader's record), and so is K11's proposal.
+- NOTHING RUNS. "RENAME-TAIL TIP? 124c 61336001e" is SENT with K11 BUILT (a2234966c red, 82b21595f cure; TIP-124c.md).
 - K12 awaits the OWNER's word on person prose; the chair has asked him. On a yes:
   - `git apply rename-tail/WIP-K12-person-sentences.patch` (the cure and its test);
   - rewrite the pin `tests/domain/npcRename.test.js:323` deliberately, quoting his words;
   - re-run the proofs: `tools/k12-probe.test.js.txt` on C and V; V's 6 pages with `tools/rolename-harness.jsx` and
     `tools/k12-pages-left.mjs`; births; the gate; the 24 touching test files.
-- NEXT AFTER THE TIP: K11's unit as the chair rules it; then "THE INSTRUMENT LIVES" (a one-page design first).
+- NEXT AFTER THE TIP: "THE INSTRUMENT LIVES" (a one-page design first), on the chair's word.
 
 ## OWED, IN THIS ORDER (the chair, 05:13)
 1. **K10's render proof** (above), then report.
