@@ -635,3 +635,28 @@ describe('(q) the coup keeps the seat\'s form through the DM\'s rename', () => {
     expect(coup(after), `${/** @type {{ seed: string }} */ (pick).seed}: the renamed seat is kept`).toBe(true);
   }, HEAVY);
 });
+
+// (r) R2 (the chair's ruling of 20:35 UTC on 2026-11-29: kind.form's `crown`): seat/holderOfSeat.js :: isCrownedForm read the
+// seat's form by name ("Royal Authority", the sovereign's own seat), so a renamed crown taken in a kept coup was no crown: its
+// taker's keeper could hold it. The stored `kind.form.crown` answers the form's half first (the size's crown word is read as before).
+import { contestKindOf } from '../../src/domain/seat/seatTable.js';
+
+describe('(r) a crown keeps its crown through the DM\'s rename', () => {
+  test('C dp-city-45\'s Royal Authority, every power renamed, taken by a merchant on trade wealth: the person rule is the crown\'s', async () => {
+    const rec = generateSettlementPipeline(birthConfig({ settType: 'city' }), null, { seed: 'dp-city-45', customContent: {} });
+    expect(nameOf(governingFactionOf(rec)), 'the born seat is the crown (not vacuous)').toBe('Royal Authority');
+    /** @param {any} s */
+    const takenRule = (s) => {
+      const g = governingFactionOf(s);
+      const merchant = (s.powerStructure.factions || []).find((/** @type {any} */ f) => f !== g && !f.hidden && contestKindOf(f) === 'merchant');
+      if (!merchant) return 'no merchant';
+      const co = transferRulingPower(clone(s), nameOf(merchant), { cause: 'coup', seatCircumstances: () => ['trade_wealth'] });
+      if (co.error) return co.error;
+      return [nameOf(governingFactionOf(co.settlement)) === nameOf(g), holderOf(co.settlement, { audience: 'owner' }).personRule];
+    };
+    expect(takenRule(rec), 'the born crown is kept and read as a crown (not vacuous)').toEqual([true, 'crown']);
+    const after = await renameEvery(rec);
+    expect(takenRule(after), 'the owner\'s').toEqual(takenRule(rec));
+    expect(takenRule(served(after)), 'the served').toEqual(takenRule(served(rec)));
+  }, HEAVY);
+});
