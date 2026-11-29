@@ -64,3 +64,27 @@ re-deal; a re-derivation with a changed roster; stored veil deltas; people's ids
 **THE RULING READER:** "READER IDS-DESIGN", session_01ACmDYZNLTiZXYciT6Eq2sE, Fable 5.2 at max, `lane/reader-ids-design-2026-11-29`.
 ASKED OF BOTH: is a stretched function of the seed the right K at all, or a per-town secret minted at birth and never served?
 NOTHING IS BUILT BEFORE ITS WORD.
+
+## THE RULING READER's VERDICT AND W-10's RULINGS FOR THE BUILD (05:54 UTC on 2026-11-29; `lane/reader-ids-design-2026-11-29` at 8da4d46c6, `docs/chair/2026-11-29/reader-ids/READER-IDS-DESIGN.md`; the design read at f09cb87e2)
+**"THE DESIGN STANDS IF AMENDED."** By its own runs, on its own writer built to the spec, K stretched: the eid opaque (0 collisions in
+74,184; order against birth 0.498; the catalogue 0 of 309,663; wrong keys 0 of 778,140; two and four shares keep one value
+101,663 of 101,663; a hidden eid served elsewhere 0; 16 hex enough; n leaks only through the seed); the seed's oracle end to end
+on towns it chose (C dp-metropolis-6: 8 hidden houses and 92 people's secrets from the served record alone); THE MAP FAULT REAL
+(owner's v1 map equal to the reader's on 0 of 360; substrate 0 of 360; interiors 0 of 360) and the fix working (reader equal to
+owner re-seeded from the id 99 of 99 C, 113 of 113 V); 1,800 of 1,800 with the eid stripped deep; an old town's mint equals its
+birth 432 of 432, two devices agree, an unsaved rename stable; a rename moves no eid 900 of 900; a coup loses and duplicates none;
+the honorific holds under the id key on a rename (0 moved against 6 of 24 by name); the Defense copies carry the eid; the
+observed-shape gate exit 0 with a writer; writer-reach: the 8 dark rows, a governed step there only.
+**ITS AMENDMENTS:** A1: a coup keeps the seat row's eid (266 | 351 rows relabelled under a kept id): state it. A2: a world-fact
+re-derivation re-stamps the eid BY INDEX: an eid names a different house (7,527 | 9,484 collisions over 540 field-runs): defer the
+carry only if the veil's addresses stay on names. A3: THE CONTENT ORACLE's FLOOR IS ABOUT 6 µs A GUESS (a first-step replay
+against the served population), NOT 2 ms: the stretch's rounds are not security-critical; the entropy raise is the wall.
+**RULED:** R1 K is the stretched key of the seed (the designer and the reader agree). R2 the designer re-runs A3 and re-states what
+an existing minted seed is worth (THE CHAIR's EARLIER "about 50 core-days" TO THE OWNER WAS TOO HIGH: CORRECTED TO HIM). R3 A1
+stated; the goldens' signing the owner's. R4 A2 IS NOT DEFERRED UNMEASURED: for each first use, pages moved across roster-changing
+re-derivations keyed by name against keyed by the eid-by-index; if the eid is worse anywhere THE CARRY IS IN THIS RELEASE before
+the first uses; THE VEIL's ADDRESSES AND THE DOOR ID STAY ON NAMES THIS RELEASE. R5 IDS-8: A NEW TOWN seeds every view-time draw
+from one stored opaque value on both pages; AN OLD TOWN's OWNER PAGE IS NOT RE-DEALT (its DM keeps the map he prepared with); the
+mismatch on old towns is A NAMED LIMIT, TOLD TO THE OWNER (his to overrule), an opt-in named for after. R6 the entropy raise, the
+random stored id for new towns, the two sentences, the count query: as before. THE BUILD: after 124b lands, IDS-0..7 in the
+design's order, the carry placed by R4.

@@ -610,3 +610,9 @@ guessable seed, old towns' maps (the owner's and the reader's differ today; maki
   the cure's originals are back by regeneration, 6,859 of 6,859: THE SENTENCE FOR THE OWNER BESIDE "THE CURE STANDS". PUSHED AND
   CONFIRMED SINCE W11: FINAL 6149699a7 (`survey/final/PAUSE-STATE.md`); the leak's reader fd35dd938 (notes; its tools refused by
   its check, kept in scratch); READER RANGE-WORDS bd86be8ac.
+- 05:54 UTC on 2026-11-29: **THE IDS' DESIGN: "STANDS IF AMENDED" (the ruling reader, 8da4d46c6). W-10 RULED FOR THE BUILD** (`RULING-IDS-AT-BIRTH.md`,
+  R1 to R6): K the stretched key; the content oracle about 6 µs a guess (THE OWNER CORRECTED: an existing minted seed is hours of
+  one core if its mint millisecond is known; the entropy raise is the wall); the carry across a roster-changing re-derivation
+  MEASURED before it is deferred; the veil's addresses stay on names; **AN OLD TOWN's DM KEEPS HIS MAP (the mismatch a named
+  limit; new towns seeded from one stored value on both pages): TOLD TO THE OWNER AS HIS TO OVERRULE.** Pushed and confirmed:
+  READER VOICES 2 dd69ac6ac (tools, 48 mutants, data); 124c 67e1ea8fd (K10's cure 544c94545; STATE for a fresh seat).

@@ -61,3 +61,12 @@ only. Master leaves 21 hidden catalogue ids in 10 towns' economy; patch 6 remove
 the map from the served id, the owner's from `_seed`): the players see another map than the DM. The line's, with the ids:
 IDS-DESIGN confirms and counts it; the requirement: whatever seeds a view-time draw is the same value on both pages and is not
 the seed.
+
+## CORRECTED BY THE IDS' RULING READER (05:54 UTC on 2026-11-29): THE CONTENT ORACLE COSTS ABOUT 6 µs A GUESS, NOT 2 ms
+A first-step replay against the served population, not a whole birth. So an existing minted seed (about 31 bits beyond its mint
+time) falls in hours of one core IF THE MINT MILLISECOND IS KNOWN; each unknown millisecond multiplies it. The stretch protects
+nobody much; THE ENTROPY RAISE (7a) IS THE WALL. The chair's "about 50 core-days" to the owner is corrected to him. Its own
+end-to-end run: C dp-metropolis-6, 8 hidden houses and 92 people's secrets from the served record alone. The leak's reader, by
+its own run on 72 towns served by patch 6 + 6c: the originals a DM typed over are back by regeneration, 6,859 of 6,859; 122 of
+122 hidden houses; 633 of 633 people's secrets: for a guessable-seed town the cure moves the originals from "served in plain
+sight" to "regenerable with skill".
