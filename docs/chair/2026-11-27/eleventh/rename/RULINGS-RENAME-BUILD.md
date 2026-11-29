@@ -837,3 +837,7 @@ WITHDRAWN. The drop measure could not see a reader that tests the name and never
 occupier's nature by its name, so the key travels with the power's row; `dmCreditor` stands unless the sweep finds a name-reader.
 (R4) the proof: every power renamed vs the born town, owner and shared, C and V, 0 lines moved except the name. Sent to RENAME-BUILD 2
 (session_01ACmDYXyMZBYJ897XHWP6mF). The 124b sizes are not signed until the new TIP.
+**19:33 UTC on 2026-11-29: KEYS RULED:** `kind.occupier` (travels), `kind.guild` (the commerce guild, criminal excluded: the set namesGuild / GUILD_POWER read at birth),
+`kind.estate` (ESTATE_POWER's set at birth); the criminal exclusion uses the schema's existing key if one exists, and no fourth key without the chair. The key writer's proof:
+the marked sets equal the name readers' sets at birth on C and V. RENAME-BUILD 2 (heavy context) writes HANDOVER-124b-2.md and does R1;
+a fresh seat, RENAME-BUILD 3, takes R2 and R4.
