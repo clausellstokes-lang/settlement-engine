@@ -136,3 +136,22 @@ the release with the share veil.
   the cure's `toPublicSafe` on 24 of 24 whole documents; only `get_gallery_dossier`'s search path moved; the backfill is
   idempotent but moves `updated_at`.
 - THE BUILDER's ORDER: LL-6; LL-5; the import; the reveal; `_authored`; LL-7's measure.
+
+## 01:41 UTC on 2026-11-29: LL-6 BUILT (PATCH 3); THE READER ON LL-5's QUESTION: THE SHARED DEFENSE TAB PRINTS THE ORIGINAL
+- **PATCH 3 (the builder, uncommitted; sha256 9f54eacb1c50948ba67eb646c29f4b44b5ed37d94649f667a641974cc00120a5, 131,110 bytes, 23 files,
+  +1895 / -37; PATCH 2 was 47e6cb97bb5b224fffd7788554897f28520a81fb840ed88b3e35c9be8b33be14, 108,589 bytes):** LL-6: in 204,
+  `_gallery_public_member_overrides` returns a snapshot that is not on a DM share through the cured public sanitizer, then the
+  member splice (a member revealed alone keeps its DM fields, bare as to edits; a DM share byte for byte); the client re-freezes the
+  snapshot when the switch changes or the details are saved with it off (`galleryVeil.js :: snapshotNeedsRefreeze`); the backfill
+  rewrites such rows, with two count queries; a PGlite arm loads the real 146, 147 and 204: freeze with the switch on, turn it off,
+  read as anon (red 3 of 13 before). CONFIRMED by the builder: the anon answer holds no key and no text the sanitizer removes but
+  the member revealed alone; the page moves 0 lines; only `get_gallery_dossier` returns a snapshot or the overrides.
+- **THE READER (01:37, by rendering 6 towns, 724 views, the store-route plant): YES, THE DEFENSE TAB PRINTS THE ORIGINAL OF A HOUSE THE DM
+  REWROTE, master and cure alike: 21 lines on the owner's tabs, a fresh gallery share, a snapshot share, the party link and the DM
+  share** (`DefenseTab.jsx :: ForceCard` draws `desc` from the defence buckets; the PDF's view model holds the same copies). So LL-5
+  moves a reader's Defense lines to the DM's words (the owner's own tab on master keeps the fault: it is cured on the line by the
+  survey's S-A-5, not by a production cure). Of stopper 1's 3,493 copies, the 246 house copies are reachable from the screen; the
+  3,247 on the faction roster only by a caller of the registry (no screen offers a person's role or personality): both are cured
+  by LL-5's one walk. ALSO CONFIRMED BY THE READER: the line's own 205, applied after the cure's 204, puts the ledgers back whole
+  (the number ruling's premise); the import's bare entries revert to `undefined` on PATCH 1 (the import ruling's premise); LL-6's
+  shape tried as a scratch query takes a frozen DM snapshot's 280 secrets down to the 12 of the one person revealed per member.

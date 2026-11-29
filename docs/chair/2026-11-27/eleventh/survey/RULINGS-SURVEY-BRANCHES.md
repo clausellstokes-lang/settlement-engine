@@ -518,3 +518,9 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   the fixed sample's C:dp-hamlet-26 now []: THE ELEVENTH CHAIR's EXPECTATION EXACTLY. RECORDS ON THE JOIN equal TABLE's tip's, C 900
   of 900 and V 900 of 900. TABLE's ten S-D mutants ALL HELD; FINAL's held but the Very Safe leaf's default (S-E-1-b); five S-E-1
   callers that drop their audience are being run before they are called unheld. Its container restarted a second time (memory).
+- **01:41 UTC on 2026-11-29: S-D-Y2-b AMENDED ONCE MORE ON FINAL's RENDER (its stop of 01:38, CONFIRMED): #4 ALSO DECLARES `no crime wave`.** With #1, #2 and
+  #3 excluded, two of the five wave towns (V dp-city-8, dp-city-104) drew #4 ("…no gang has formed: the watch is too strong to be
+  worth crossing.") beside "…but crime is rising all the same.": the chair's amendment had stopped one line short, as the reader's
+  simulation (which had not excluded #1) could not show. With #4 excluded all five print the chair's new line (vid 8) and no slot
+  empties. Red first held in all five on the owner's tab and on the reader's stamp. FINAL's census undercounts DS-DEF-3 #3 on
+  stamps (the tier noun is filled): the true count comes with its "TIP?".
