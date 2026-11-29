@@ -660,3 +660,21 @@ describe('(r) a crown keeps its crown through the DM\'s rename', () => {
     expect(takenRule(served(after)), 'the served').toEqual(takenRule(served(rec)));
   }, HEAVY);
 });
+
+// (s) R2 (the chair's ruling of 20:35 UTC on 2026-11-29: kind.form's `household`): people/cardPowers.js :: caretakerFormOf read
+// the governing power's NAME (`government === 'Household Council'`) for the eldest keeper's caretaker word, so a renamed
+// Household Council's keeper turned from "Acting Household Elder" to "Acting Elder". The stored `kind.form.household` answers first.
+import { keeperFormOf } from '../../src/domain/people/seatKeeper.js';
+
+describe('(s) the household\'s keeper keeps the household\'s word through the DM\'s rename', () => {
+  test('a Household Council standing empty whose keeper is the eldest: the "Acting Household Elder", owner\'s and served', async () => {
+    // hh-thorp-38: the one empty Household Council of 3,000 probed small births whose keeper's word is the eldest's honorific
+    // (V dp-village-10's keeper holds "Household Elder" as its own office, so it never reads the name)
+    const rec = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'hh-thorp-38', customContent: {} });
+    expect(keeperFormOf(rec), 'the born keeper (not vacuous)').toBe('Acting Household Elder');
+    const after = await renameEvery(rec);
+    expect(keeperFormOf(after), 'the owner\'s').toBe(keeperFormOf(rec));
+    expect(keeperFormOf(served(after)), 'the served').toBe(keeperFormOf(served(rec)));
+  }, HEAVY);
+});
+
