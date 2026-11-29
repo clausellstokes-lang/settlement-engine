@@ -1,0 +1,23 @@
+{
+ "patched": {
+  "towns": 60,
+  "people": 539,
+  "peopleWithOldNameLeft": 0,
+  "leavesLeft": 0,
+  "backByteForByte": 539,
+  "otherNamesMoved": 0,
+  "editedTowns": 49,
+  "editedFieldLedgerSplit": 49
+ },
+ "unpatched_tip": {
+  "towns": 60,
+  "people": 539,
+  "peopleWithOldNameLeft": 524,
+  "leavesLeft": 3381,
+  "backByteForByte": 539,
+  "otherNamesMoved": 0,
+  "editedTowns": 49,
+  "editedFieldLedgerSplit": 0
+ },
+ "editedExample": null
+}

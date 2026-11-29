@@ -1,0 +1,76 @@
+/** @vitest-environment jsdom */
+// READER 124c, check (d): the BORN pages of chosen towns on THIS tree (run on the tip and on d41511438, then diffed):
+// the owner's page (OutputContainer, every tab and disclosure, the census's mocked store), the shared page (stamped,
+// toPublicSafe -> projectShareVeil, readOnly playerView), the PDF (SettlementPDF's tree), the Foundry module's files and
+// the print prose. One jsonl line per town: every view's lines.
+import { it, vi, expect } from 'vitest';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
+import { appendFileSync, readFileSync } from 'node:fs';
+
+const mocks = vi.hoisted(() => ({ store: {} }));
+vi.mock('../src/store/index.js', () => {
+  const useStore = (selector) => (selector ? selector(mocks.store) : mocks.store);
+  useStore.subscribe = () => () => {}; useStore.getState = () => mocks.store; useStore.setState = () => {};
+  return { useStore, default: useStore };
+});
+vi.mock('../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false }));
+vi.mock('../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }));
+vi.mock('../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+
+import OutputContainer from '../src/components/OutputContainer.jsx';
+import { generateSettlementPipeline } from '../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../src/domain/density/densityCreateBoundary.js';
+import { withPublicProse } from '../src/domain/display/publicProse.js';
+import { composePublicProse } from '../src/components/new/publicProseCompose.js';
+import { toPublicSafe } from '../src/domain/display/publicSafe.js';
+import { projectShareVeil } from '../src/domain/display/galleryVeil.js';
+import { normalizeSettlement } from '../src/domain/normalizeSettlement.js';
+import { buildViewModel } from '../src/pdf/lib/viewModel.js';
+import { SettlementPDF } from '../src/pdf/SettlementPDF.jsx';
+import { buildPrintProse } from '../src/domain/display/stateProse/printProse.js';
+import { governanceStressTypesOf } from '../src/domain/display/governanceAccount.js';
+import { resolvePrimaryStress } from '../src/generators/stressPriority.js';
+import { buildFoundryModuleFiles } from '../src/foundry/moduleBuilder.js';
+import { storeFor, walkDossier, linesOf } from '../tests/components/pageCensusWalk.shared.mjs';
+
+const viewport = { matches: false, listeners: new Set() };
+window.matchMedia = Object.assign(vi.fn((q) => ({ media: q, get matches() { return viewport.matches; }, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {} })), { SF_CONTROLLED: true });
+if (!window.ResizeObserver) window.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
+if (!window.IntersectionObserver) window.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } };
+window.scrollTo = () => {}; window.HTMLElement.prototype.scrollIntoView = () => {};
+const fn = () => vi.fn();
+
+function collectText(node, out = []) {
+  if (node == null || typeof node === 'boolean') return out;
+  if (typeof node === 'string' || typeof node === 'number') { out.push(String(node)); return out; }
+  if (Array.isArray(node)) { for (const c of node) collectText(c, out); return out; }
+  if (typeof node === 'object') {
+    if (typeof node.type === 'function') { const r = node.type.prototype?.render ? new node.type(node.props).render() : node.type(node.props); return collectText(r, out); }
+    if (node.type && typeof node.type === 'object' && typeof node.type.type === 'function') return collectText(node.type.type(node.props), out);
+    return collectText(node.props?.children, out);
+  }
+  return out;
+}
+
+it('born pages', async () => {
+  await loadGenerationLawPayloads();
+  const rows = JSON.parse(readFileSync(process.env.ROWS, 'utf8'));
+  for (const row of rows) {
+    const t0 = Date.now(); let rec;
+    try {
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const town = withPublicProse(born, composePublicProse(born));
+      const views = {};
+      mocks.store = storeFor(town, fn);
+      { const r = render(<OutputContainer settlement={town} />); const v = await walkDossier(r.container, { fireEvent, waitFor, expect }); cleanup(); for (const [k, l] of Object.entries(v)) views[`owner:${k}`] = l; }
+      const pub = projectShareVeil(toPublicSafe(town, { full: false, memberOverrides: null }), null);
+      mocks.store = storeFor(pub, fn);
+      { const r = render(<OutputContainer settlement={pub} readOnly playerView />); const v = await walkDossier(r.container, { fireEvent, waitFor, expect }); cleanup(); for (const [k, l] of Object.entries(v)) views[`share:${k}`] = l; }
+      const nz = normalizeSettlement(born);
+      try { views['export:PDF'] = collectText(SettlementPDF({ settlement: nz, eventLog: [], phase: 'draft', campaign: null, faithUnlocked: true, variant: 'canon_dossier', primaryStress: resolvePrimaryStress(governanceStressTypesOf(nz)), stateProse: buildPrintProse(nz, { worldState: null, faithUnlocked: true }), now: '2026-01-01' })).join('\n').split(/\n+/); } catch (e) { views['export:PDF'] = [`[ERROR ${String(e).slice(0, 200)}]`]; }
+      try { const vm = buildViewModel({ settlement: nz, aiSettlement: null, aiDailyLife: null, narrativeMode: false, systemState: null, eventLog: [], phase: 'draft', campaign: null }); const { files } = buildFoundryModuleFiles({ settlement: nz, vm, variant: 'canon_dossier', faithUnlocked: true }); views['export:Foundry'] = files.flatMap((f) => (typeof f.content === 'string' ? f.content : JSON.stringify(f)).split(/\n|\\n/)); } catch (e) { views['export:Foundry'] = [`[ERROR ${String(e).slice(0, 200)}]`]; }
+      rec = { P: row.P, seed: row.seed, name: born.name, views, ms: Date.now() - t0 };
+    } catch (e) { try { cleanup(); } catch { /* */ } rec = { P: row.P, seed: row.seed, error: String(e?.stack || e).slice(0, 1200) }; }
+    appendFileSync(process.env.OUT, `${JSON.stringify(rec)}\n`);
+  }
+}, 14400000);

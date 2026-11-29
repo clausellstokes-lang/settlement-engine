@@ -1,0 +1,86 @@
+/** @vitest-environment jsdom */
+// READER 124c, check (e): the TIP's named limits, by the product's own store (real slices, local writers), on the lived world.
+//   E1 K2-8's reach in the CAMPAIGN: a town renamed to a word the campaign's stores already hold in OTHER towns' sentences,
+//      then renamed again: which other towns' stored sentences change.
+//   E2 a campaign the town LEFT (re-homed by the product's own `addToCampaign`): what its stores keep.
+//   E3 a FAILED campaign load (the loader rejects), then a later good load: what the campaign holds; then the named repair
+//      (rename back and forward once).
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+
+vi.mock('../src/lib/auth.js', () => ({ auth: new Proxy({}, { get: () => vi.fn(() => Promise.resolve({ data: { session: null } })) }), RECOVERY_RATE_LIMITED: 'x' }));
+vi.mock('../src/lib/sessionClient.js', () => ({ startValidation: vi.fn(() => () => {}), claimSession: vi.fn(() => Promise.resolve(null)) }));
+vi.mock('../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: new Proxy({}, { get: () => vi.fn() }), EVENTS: new Proxy({}, { get: (_t, k) => String(k) }), EVENT_CLASS: {}, markAnonGenerated: vi.fn(), hasPriorAnonGeneration: vi.fn(() => false) }));
+
+import { useStore } from '../src/store/index.js';
+import { bareLeaves, clone, namesOf, wordRe } from './lib.mjs';
+
+const settle = async (ms = 80) => { for (let i = 0; i < 8; i += 1) await new Promise((r) => setTimeout(r, 0)); await new Promise((r) => setTimeout(r, ms)); for (let i = 0; i < 8; i += 1) await new Promise((r) => setTimeout(r, 0)); };
+const OWNER = 'u-reader';
+async function seed(world, campaigns) {
+  localStorage.clear();
+  useStore.setState((s) => { s.auth = { ...s.auth, tier: 'premium', user: { id: OWNER }, loading: false }; });
+  await useStore.getState().loadCampaigns(); await settle(0);
+  useStore.setState((s) => { s.campaigns = clone(campaigns); s.campaignsLoaded = true; s.savedSettlements = clone(world.saves); s.activeSaveId = null; s.settlement = null; s.phase = 'canon'; });
+}
+/** the entries of the news, by the town they are about (settlementIds[0]), holding `word` */
+function newsHolding(campaign, word) {
+  const out = {};
+  for (const e of campaign?.wizardNews?.entries || []) { const t = JSON.stringify([e.headline, e.summary, e.reasons]); const n = (t.match(wordRe(word, 'gu')) || []).length; if (n) { const k = (e.settlementIds || []).join('+') || '?'; out[k] = (out[k] || 0) + n; } }
+  return out;
+}
+
+it('the limits', async () => {
+  const world = JSON.parse(readFileSync(process.env.WORLD, 'utf8'));
+  const out = {};
+  // E1
+  for (const W of ['Vigil', 'Hollow', 'Landfall']) {
+    await seed(world, [world.campaign]);
+    const id = world.saves[0].id; const A = world.saves[0].settlement.name;
+    const before = newsHolding(useStore.getState().campaigns[0], W);
+    const totalBefore = (JSON.stringify(useStore.getState().campaigns[0]).match(wordRe(W, 'gu')) || []).length;
+    useStore.getState().renameSettlement(id, W); await settle(60);
+    useStore.getState().renameSettlement(id, 'Quillmarsh'); await settle(60);
+    const c = useStore.getState().campaigns[0];
+    const after = newsHolding(c, W);
+    const pulse = (JSON.stringify(c.worldState?.pulseHistory).match(wordRe(W, 'gu')) || []).length;
+    const sample = (c.wizardNews.entries || []).map((e) => `${e.headline} | ${e.summary}`).find((t) => /Quillmarsh/.test(t) && !(e => 0)() && !t.includes(A)) || null;
+    out[`E1:${W}`] = { A, totalBefore, newsBefore: before, newsAfter: after, totalAfter: (JSON.stringify(c).match(wordRe(W, 'gu')) || []).length, pulseHistoryLeft: pulse, recordWordLeft: (JSON.stringify(useStore.getState().savedSettlements[0].settlement).match(wordRe(W, 'gu')) || []).length, sample: sample?.slice(0, 200) ?? null };
+  }
+  // E2: two campaigns; the town re-homed from A to B by the product's own action, then renamed
+  {
+    const cA = clone(world.campaign); const cB = { ...clone(world.campaign), id: 'r124c-B', name: 'Second Campaign', settlementIds: [world.saves[1].id] };
+    cB.wizardNews = clone(world.campaign.wizardNews);
+    await seed(world, [cA, cB]);
+    const id = world.saves[0].id; const A = world.saves[0].settlement.name;
+    const before = useStore.getState().campaigns.map((c) => ({ id: c.id, members: (c.settlementIds || []).length, holds: c.settlementIds.includes(id) }));
+    let moved = null; try { moved = await useStore.getState().addToCampaign('r124c-B', id); } catch (e) { moved = `threw ${String(e?.message || e).slice(0, 120)}`; }
+    await settle(60);
+    const mid = useStore.getState().campaigns.map((c) => ({ id: c.id, members: (c.settlementIds || []).length, holds: c.settlementIds.includes(id) }));
+    const others = namesOf(world.saves.map((s) => s.settlement)).filter((n) => n !== A);
+    useStore.getState().renameSettlement(id, 'Quillmarsh'); await settle(60);
+    const cs = useStore.getState().campaigns;
+    out.E2 = { A, before, moved: typeof moved === 'object' ? JSON.stringify(moved)?.slice(0, 120) : moved, mid,
+      after: cs.map((c) => ({ id: c.id, holds: c.settlementIds.includes(id), oldBare: Object.values(bareLeaves({ w: c.wizardNews, s: c.worldState, g: c.regionalGraph }, A, others)).reduce((a, b) => a + b, 0), newCount: (JSON.stringify(c).match(wordRe('Quillmarsh', 'gu')) || []).length })) };
+  }
+  // E3: a failed load, then a good one; then the named repair
+  {
+    await seed(world, []);
+    localStorage.setItem(`sf_campaigns:${OWNER}`, JSON.stringify([world.campaign]));
+    useStore.setState((s) => { s.campaigns = []; s.campaignsLoaded = false; });
+    const real = useStore.getState().loadCampaigns;
+    let failing = true;
+    useStore.setState({ loadCampaigns: () => (failing ? Promise.reject(new Error('network')) : real()) });
+    const id = world.saves[0].id; const A = world.saves[0].settlement.name;
+    const others = namesOf(world.saves.map((s) => s.settlement)).filter((n) => n !== A);
+    useStore.getState().renameSettlement(id, 'Quillmarsh'); await settle(120);
+    const afterFail = { loaded: useStore.getState().campaignsLoaded, n: useStore.getState().campaigns.length };
+    failing = false; await useStore.getState().loadCampaigns(); await settle(120);
+    const c1 = useStore.getState().campaigns[0];
+    const loadedOld = Object.values(bareLeaves({ w: c1?.wizardNews, s: c1?.worldState, g: c1?.regionalGraph }, A, others)).reduce((a, b) => a + b, 0);
+    useStore.getState().renameSettlement(id, A); await settle(60); useStore.getState().renameSettlement(id, 'Quillmarsh'); await settle(60);
+    const c2 = useStore.getState().campaigns[0];
+    out.E3 = { afterFail, loadedAfterGoodLoad: { loaded: useStore.getState().campaignsLoaded, oldBare: loadedOld }, afterRepair: { oldBare: Object.values(bareLeaves({ w: c2?.wizardNews, s: c2?.worldState, g: c2?.regionalGraph }, A, others)).reduce((a, b) => a + b, 0), newCount: (JSON.stringify(c2).match(wordRe('Quillmarsh', 'gu')) || []).length } };
+  }
+  appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+}, 3600000);

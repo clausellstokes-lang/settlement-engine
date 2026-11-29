@@ -1,0 +1,52 @@
+// READER 124c (d): diff the born pages of each town, base (d41511438) against tip (61336001e), view by view, and explain
+// every moved line: K10 (a doubled role dropped), K5 (a non-ASCII-initial town's desk fills now print), else UNEXPLAINED.
+import { readFileSync, writeFileSync } from 'node:fs';
+const SP = process.argv[2];
+const rd = (f) => readFileSync(`${SP}/${f}`, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const rows = JSON.parse(readFileSync(`${SP}/d-rows-all.json`, 'utf8'));
+const why = new Map(rows.map((r) => [`${r.P}:${r.seed}`, r.why]));
+const T = new Map(rd('d-tip.jsonl').map((r) => [`${r.P}:${r.seed}`, r]));
+const B = new Map(rd('d-base.jsonl').map((r) => [`${r.P}:${r.seed}`, r]));
+const commonPrefix = (a, b) => { let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i += 1; return i; };
+const commonSuffix = (a, b, p) => { let i = 0; while (i < a.length - p && i < b.length - p && a[a.length - 1 - i] === b[b.length - 1 - i]) i += 1; return i; };
+/** K10: the came line is the gone line with a role removed that the gone line also holds in brackets */
+function k10(g, c) {
+  if (g.length <= c.length) return false;
+  const p = commonPrefix(g, c); const s = commonSuffix(g, c, p);
+  if (p + s !== c.length) return false;
+  const removed = g.slice(p, g.length - s).replace(/^[,\s]+|[,\s]+$/g, '').replace(/\band\b\s*$/, '').trim();
+  if (!removed) return false;
+  const roles = [...g.matchAll(/\(([^()]+)\)/g)].map((m) => m[1]);
+  return roles.some((r) => removed.includes(r) || r.includes(removed.replace(/^(and|the)\s+/, '')));
+}
+const out = { towns: 0, moved: 0, byWhy: {}, k10: 0, k5: 0, unexplained: [], k5Lines: [], errors: [] };
+for (const [k, t] of T) {
+  const b = B.get(k); if (!b) continue;
+  if (t.error || b.error) { out.errors.push(`${k}: ${(t.error || b.error).slice(0, 160)}`); continue; }
+  out.towns += 1;
+  const w = why.get(k) || '?';
+  let townMoved = 0;
+  for (const view of new Set([...Object.keys(t.views), ...Object.keys(b.views)])) {
+    const TV = t.views[view] || []; const BV = b.views[view] || [];
+    const ts = new Set(TV); const bs = new Set(BV);
+    const gone = BV.filter((l) => !ts.has(l)); const came = TV.filter((l) => !bs.has(l));
+    if (!gone.length && !came.length) continue;
+    townMoved += gone.length + came.length;
+    const used = new Set();
+    for (const g of gone) {
+      const ci = came.findIndex((c, i) => !used.has(i) && k10(g, c));
+      if (ci >= 0) { used.add(ci); out.k10 += 1; continue; }
+      if (/K5/.test(w)) { out.k5 += 1; out.k5Lines.push(`${k} ${t.name} ${view} GONE: ${g.slice(0, 180)}`); continue; }
+      out.unexplained.push(`${k} [${w}] ${view} GONE: ${g.slice(0, 220)}`);
+    }
+    came.forEach((c, i) => {
+      if (used.has(i)) return;
+      if (/K5/.test(w)) { out.k5 += 1; out.k5Lines.push(`${k} ${t.name} ${view} CAME: ${c.slice(0, 180)}`); return; }
+      out.unexplained.push(`${k} [${w}] ${view} CAME: ${c.slice(0, 220)}`);
+    });
+  }
+  if (townMoved) { out.moved += 1; out.byWhy[w] = (out.byWhy[w] || 0) + 1; }
+}
+writeFileSync(`${SP}/d-analysis.json`, JSON.stringify(out, null, 1));
+console.log(JSON.stringify({ towns: out.towns, moved: out.moved, byWhy: out.byWhy, k10Pairs: out.k10, k5Lines: out.k5, unexplained: out.unexplained.length, errors: out.errors.length }));
+for (const u of out.unexplained.slice(0, 30)) console.log('UNEXPLAINED', u);
