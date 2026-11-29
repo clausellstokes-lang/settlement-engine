@@ -1467,3 +1467,52 @@ are the same kind as my finding 2: the cure lives in one reader, and a caller th
 it. Not yet run on every file that names the three surfaces.
 ALSO, a word more exact than the table above for Y2-b's #4 and #8: "the declarations alone" is in the two files that name the
 unit (`verySafeWaveLine`, `safetyCrimeWaveExcludes`); the prose walkers were not in that run.
+
+### THE NARROW READ, ITS TAIL: ALL 1,800 AT THE FUNCTION LEVEL; THE NEW JOIN (written 04:17 UTC by `date -u`)
+
+ALL 1,800 SAVED RECORDS, 3e182ebc9 AGAINST 034b34f99, EACH TREE'S OWN CODE (`scripts/an-laterfn.mjs`, `tools/hN.jsx`; the
+records are the births already on disk, equal by hash to my rendered tip's in 900 | 900; rows with an error 0 | 0):
+- UNEDITED: the Defense tab's safety line (said once) and guard line moved 0 | 0 on the owner's page and 0 | 0 on each of three
+  reader pages (a fresh projection, the party link, the gallery payload). THE STAMP, but for its new `ownWords` key ({} on all
+  1,800; it rides to the party link on all 1,800), moves in C 0 | V 13 towns, the two keys of DS-DEF-3's line
+  (`blocks.defense:state.publicOrder.beside` and `.rung.sentence`): #4 to #1 three, #3 to #8 four, #4 to #3 five, #2 to #8
+  one: the rendered list. The owner's defense desk and the reader's move in the same 13. CRISIS HOOKS as printed: C 2 of 297
+  entries | V 2 of 297 (dp-thorp-147, dp-hamlet-58, religious conversion); a reader's party link carries a hook for 0 entries.
+- EDITED (each field in turn: stored + one sentence, and the stored sentence retyped verbatim; saved by the tree's own stamp):
+  | NOT as typed | at 3e182ebc9 (C | V) | at 034b34f99 |
+  |---|---|---|
+  | the safety line, owner's page | 28 | 25 | 0 | 0 |
+  | the safety line, a fresh projection / the party link / the gallery payload | 32 / 32 / 32 | 145 / 125 / 145 | 0 | 0 |
+  | the guard line, owner's page | 0 | 0 | 0 | 0 |
+  | the guard line, the same three reader pages | 85 / 84 / 85 | 145 / 136 / 145 | 0 | 0 |
+  (the verbatim retype gives the same counts). At the tip the stamp says {safetyDesc: true} or {guardEffectivenessDesc: true}
+  on 900 | 900 and the settlement's own ledger is served on 0. MY FINDING 1 ON THE WHOLE CORPUS: 157 party links rewrote a DM's
+  safety line and 220 a DM's guard line at 3e182ebc9; 0 at the tip. FINDING 3: 53 owner pages; 0.
+- THE VEIL ON AN EDITED SAFETY LINE (every twentieth town, 45 | 45; every curate address alone, then all at once): 12,790 |
+  11,938 addresses, the reader's line still as typed on every one; all at once 45 | 45.
+- A SAVE STAMPED BEFORE THE CURE, read by a reader at the tip: both lines AS STORED on 900 | 900; against the freshly stamped
+  party link the safety line differs in C 32 | V 125 towns and the guard line in C 84 | V 136; either in C 114 | V 248: 362
+  of 1,800 shared pages wait for their owner's next save to get the line's re-answers.
+
+THE NEW SCRATCH JOIN (436129b01 + 034b34f99; the three conflicts resolved by sum; nothing committed):
+- THE FIVE COUNT-PINNED PROSE WALKERS (`scripts/join-walkers.mjs`; 318 cases a tree): TABLE's tip 4 red, FINAL's tip 5, the join
+  7. With the summed numbers the conflicted pins are GREEN on the join (`proseComposed` 3192; `proseEntryContradiction` 3660,
+  2952, 2952; `proseWiringCensus` 3192 three times, the histogram TABLE's with 7: 33, 8: 10).
+- TWO SILENT MIS-MERGES (both lanes changed one line the same way, 718 to 719, each for its own +1 line of DS-DEF: TABLE's S-B2
+  at 4c0d73d1c, FINAL's Y2-b v8; git shows no conflict and takes 719; the join's truth is 720): (i) the header of
+  `src/data/dossierStateProse/defense.generated.js`: a fresh generation on the join writes "12 blocks, 720 variants", and
+  `tests/data/dossierStateProseProjection.contract.test.js` ("... is not stale against the two authored annexes") reds on the
+  join ALONE; one run of the generator cures it (one line). (ii) `tests/lint/proseWaveGate.walker.test.js`: the pin merges to
+  719; the join fails "the units actually compared: expected 720 to be 719".
+- TABLE's TIP IS RED THERE ALREADY: on 436129b01, and on its S-D base 110c28820, `proseWaveGate.walker` fails "expected 719 to
+  be 718" (S-B2 added the line and left the pin; the line holds 718 and 718). No survey document of either lane names it.
+- INHERITED, unchanged by the join: the shift register's two cases (both tips), `proseComposed` A0b "expected 20 to be less
+  than or equal to 19" (both tips), `proseWiringCensus`'s committed census ("stale-bytes") and its dry read (FINAL's tip only).
+  Sent to the chair 04:09.
+- TABLE's S-E-3 INSTRUMENT on the new join (seven pages): C and V dp-hamlet-58 and dp-thorp-147 refuse 0 notes each (2 each on
+  the earlier join); V dp-hamlet-84 keeps its one (the guild sentence, the census's row); the controls C dp-hamlet-26 and V
+  dp-city-8 0. So 9 on 5 became 1 on 1.
+- THE CENSUS BY ITS DOOR on the new join (`node scripts/page-clash-census.mjs --workers=2 --out=...`; the 17 pages the later
+  commits move rendered on the join, the other 1,783 row files carried from the earlier join, whose records and pages do not
+  move by the count above): presence banked 1, now 0; guild 3, now 1 (V dp-hamlet-84); prosperity 0; every other row 0;
+  629,814 notes, 150,200 (23.8 %) unconfirmed.
