@@ -538,3 +538,8 @@ being executed; TOLD TO THE OWNER as not yet fully measured. On the prerelease l
 - RANGE-BUILD (point 125; not on origin yet): plan owed; its interim: 224 of the 288 lines are for BIRTH-drawn pools.
 - IDS-DESIGN (not on origin yet): the design, with section (8) the seed's oracle; (a)'s result at once.
 **THE OWNER's VETO LIST GAINED:** `crisis.rising.6` (four versions) and `inn-ordinary.9` (four; the words re-ruled once).
+- 04:35 UTC on 2026-11-29: **THE SEED's ORACLE IS CONFIRMED END TO END** (`twelfth/seed-oracle/SEED-ORACLE.md`): from the served `id` and `config`
+  alone, a born town regenerates with everything the veil hid (7 houses, 1 power, 74 people's secrets on V dp-city-149). TOLD TO
+  THE OWNER. IDS-DESIGN measures the cures (the content oracle; the config a reader's page reads; new towns against shared ones;
+  what can go to production small); A RECOMMENDATION TO THE OWNER FOLLOWS; his decision where it touches typed seeds. Next
+  check-in 05:36 UTC (trig_0127gnCEZ391sgRedBFPz3E3).
