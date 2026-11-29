@@ -276,3 +276,53 @@ either tip: three voices files are red, each small to cure, each owed before the
   dp-metropolis-74; V dp-town-133, dp-metropolis-81); the page itself says both ("No one holds the seat"; "the hall … still
   gives them").
 - THE GATES AT d9a411639: the seven `tests/lint` files above (the three voices reds stand); the rest below (section 13).
+
+## 11. THE MUTANTS ON 528efe8cd: 77, EACH ALONE (`tools3/mutants3.py`: READER VOICES 2's 54 as written, re-cut cleanly at the tip, and
+23 of mine; the 17 voices files in two stages, the chip's eight Power-tab files for the chip's own; ended 22:32:35 UTC; written 22:33 UTC; CONFIRMED)
+58 RED, 19 SURVIVE; no red is a timeout (every failing title read is its rule's own case).
+- EVERY V-9 ITEM's OWN MUTANT IS RED BY ITS TEST: (1) the word dropped from lesser-contender.4 W; (2) `governments` ignored, read off
+  the ruler's row only; (3) rising.6 not `anyone`; (4) inn.9 given a card word; (10) the body's card not of the seat, the seat's
+  names the body only, `ofPower` and the tiers read by the row (69bf03f47's two halves); (11) (a) the liar's live house, (b)
+  `couldSay` with the tier, (c) V-1 (a)'s exclude, (d) `FAMILY_GROUPS.trade` widened and `office` narrowed, (e) ruling 3's second
+  half; (12) (a) `couldSay` without `taken`; (13)-a Holding drawing `seat-contested` again, the band from the count, the bands
+  check off, 'no rival' holding on Holding, the word dropped from .1 W or .3 W, the band on the ruling row only; (13)-b the
+  label's regex back, `isContested` dropped, contested before doubted; (13)-c the chip's Holding word (two ways) and the chip by
+  the old count; THE STABILITY PROPERTY: the speaker's rank keyed on the pools' sizes; and every one of the first reader's
+  fourteen, and READER VOICES 2's own planner mutants (tier first, variety, `not-seat`, `couldSay` always true or mouth-only,
+  the liar's kind and its card, tempers, mouths, lines, the floor, the ruin filter, the criminal kinds, the silent families,
+  hired force).
+- THE 19 SURVIVORS: 14 EQUIVALENT OR THE TIP's OWN RULE: `couldSay` reading `taken` and `not-member` reading both rows (now the
+  tip's rules); `depends`'s extra clause (redundant since 69bf03f47's `ofPower` reads the set); (12) (b)'s order (0 | 0 on the
+  1,800, section 7); the six READER VOICES 2 and the builder name (ruined person, arcane row, the liar's card silent, the
+  session's `dm`, the occupier's own card, the losers kept); `governments` on every card and the steward on the table list
+  (READER VOICES 2: print the same); the band on every power card (only `seat-secure` .1 W and .3 W ask it); the crisis flag
+  dropped (`legitimacyCrisisOf` reads it).
+- R3-4, FIVE RULES OF THE DELTA NO TEST HOLDS (the build obeys them): (13)-a CONTESTED DRAWS `seat-contested` (the mutant
+  "Contested draws seat-secure" moves C 6 and V 4 towns' plans) and CRITICAL COUNTS AS DOUBTED (moves C 3, V 1); (13)-c's chip
+  words for CRITICAL, CONTESTED and STABLE ("Uncontested"): the one chip case is a Holding town, so these three survive (at
+  d9a411639 the chip prints "Uncontested" on C 1 page and "Contested" on V 2, "Critical" on none). Each wants a case, as V-9 (11)'s
+  four did.
+
+## 10. THE RESTATED STABILITY PROPERTY's REACH (findings 5, 15; written 22:40 UTC; CONFIRMED unless marked)
+`tests/helpers/voicesStability.js :: stabilityOf`, read whole. A ROOT is a moved card whose first of its own order differs from its
+speaker before (`first !== was`); a card with no speaker before (capped, not drawn) counts as a root whenever anyone stands
+first; the FLOOR link joins any moved card on a page that used the floor (READ: permissive in those two places, PLAUSIBLE).
+By execution it still bites: my mutant "the speaks draw keyed on the pools' sizes" (ruling 6: a line added moves no 'speaks')
+reds the restated "STABLE UNDER A POOL EDIT" case and both V-6-b cases (run alone under the mutant; the worktree restored); my
+"speaker rank keyed on the pools' sizes" reds too (section 11); the builder's own "HAS TEETH" case passes. Section 7's chain
+attack: 0 outside on 37,109 plants. Findings 5 and 15: CURED.
+
+## 13. THE GATES AND MUTANTS AT THE NEW TIP d9a411639 (written 22:40 UTC; CONFIRMED)
+- Each file ALONE through `gate-tail` (`/home/user/wt/tip2`): the 17 voices files (voicePlan 120 of 120, the rest as at 528efe8cd),
+  powerStrata 13, powerTabSupport 19, powerSeatRender 5, seatHolderOnThePage 3, proseNumerics 29, noLegacyFactionReaders 4,
+  stablePickIds 37, tuningRegister 76, writerReach 52, wiringCensusDeclared 9, proseWiringCensus 79: exit 0 each.
+  `rawColorLiteral`, `negativeAssertionAnchor`, `sovereigntyLightingContract`: red (R3-3), with the line's three.
+- THE BAND at the new tip (section 3's probe, all 1,800, six views): the chip is absent on exactly the 28 | 21 vacant towns and
+  nowhere else; elsewhere the chip's word is its view's band (0 | 0 otherwise); no seat card on a vacant town is quoted; the
+  chip stands alone on 8 | 9 pages (C "Uncontested" 1, "Holding" 7; V "Contested" 2, "Holding" 7), never beside a sentence.
+- RENDERED at d9a411639 (owner, player share, player view): V dp-town-70, -118, -133, -144 and C dp-thorp-14, dp-thorp-112,
+  dp-town-81, dp-city-39: no coup chip, no seat-pool quote; the seat row "Stands empty; the succession is unsettled".
+- V-9 (14)'s MUTANTS (`tools3/mutants3c.py`, each alone in `/home/user/wt/mut2`): the chip reading the band on a vacant seat RED
+  (powerStrata's four towns); the vacant card keeping its pool RED; not silent RED; the vacancy never read RED. ONE SURVIVES:
+  only the RULING row silenced (the governing body's row of a split seat left speaking): 0 of 220 fail. On C and V no vacant
+  seat is a split seat (0 of 49), so it prints the same here; the "both rows" half of the ruling is unheld (R3-4's sixth).
