@@ -5,6 +5,31 @@ under `src` or `tests` is changed by this seat. **Judged:** the builder's "JOIN 
 (code at 98b8a2923; f8cec9bd8 is docs), for the line `lane/join-2026-11-14` at 45e4e1f93.
 **Labels:** CONFIRMED = executed here, this session; PLAUSIBLE = read, not executed. Every hour is from `date -u` in the same command.
 
+## THE VERDICT (written 22:07 UTC by `date -u`): THE JOIN STANDS IF (1) to (3)
+
+Nothing the join prints is wrong that this read could find: births 0 of 1,800 moved; every moved line on 158 towns' owner and
+shared pages is a ruled unit's, with no interaction of the two lanes; the census on all 1,800 equals its register. Three things
+are owed, none of which moves a page:
+1. THE OBSERVED-SHAPE RE-FREEZE IS NOT A SHRINK (attack 4): nine reads still in `viewModel.js` are hidden from the detector by
+   FINAL's S-E-3-a (`crisisHookFor` → `factsOf(s)`), proven by one edit. Correct the record (builder's 8050d76d6, chair 17:20) and
+   rule: restore the reach, or accept it and name it in the register's history.
+2. THE S-E-3-c ROW's READER IS HELD BY NOTHING (attack 3): three of four mutants that blind `refusedOnFinal` leave the walker and
+   the door green. One in-memory plant.
+3. `proseCorpusBytes` IS THE LINE's RED DEEPENED BY THE SURVEY (+4,173 raw bytes on three leaves): name it beside the line's row.
+NOTES (no ruling needed unless the chair wants one): the lighting census's three newly parked files are FINAL's and unnamed in the
+TIP; the `own` rule ignores polarity (one row of two atoms); my one `--no-verify` scratch commit (local, never pushed).
+
+## THE CENSUS ON ALL 1,800 OF THE JOIN, BY ITS OWN DOOR, READ-ONLY (CONFIRMED, written 22:07 UTC)
+
+- `node scripts/page-clash-census.mjs --workers=3 --out=<scratch>` on J (no `--write`): exit 0 in 33.6 min. Every row equals its
+  bank: presence 0, band 0, crisis 0, place debt 0, nothing laid by 0, the indebted crisis 0, prosperity 0, guild 1 (V
+  dp-hamlet-84), the four crisis-coming rows 0, empty solvency slot 0, printed side refused on the final record 0. 629,771 notes
+  stand on an atom; 150,114 (23.8 %) cannot be confirmed printed and are counted as printed (the census's own blind share, as on
+  the first reader's join: 23.8 %).
+- S-E-3-b CROSS-CHECKED: over the 1,800 rows, exactly ONE refused note (V dp-hamlet-84, `historyData:HISTORY_DESC_SIBLINGS#0`,
+  refused on `guild`, `own: true`), 0 outside the rows, on 1 page. The census's `recordHash` equals my own birth hash on 1,800 of
+  1,800 (two independent births agree).
+
 ## SETUP (written 20:42 UTC by `date -u`)
 
 - Installed 20:33 UTC; the installed line sent to the chair. `npm ci` exit 0 and `npx husky` exit 0 in the checkout.
