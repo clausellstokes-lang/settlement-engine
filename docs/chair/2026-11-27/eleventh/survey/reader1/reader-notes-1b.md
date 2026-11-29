@@ -996,3 +996,28 @@ guards their fact.
   the branch after its hook), and I started `push-4` in the same command that printed "ahead: 0". The hook runs THE WHOLE CHECK
   on an empty push (`npm run check`). I have not stopped it (the chair's rule to FINAL: a hook is not stopped) and it can publish
   nothing. FROM HERE: the count is read in one command, the push launched in the next, and only above 0.
+
+### THE VERBATIM PLANT ON THE LINE 14f4acfd7 (`out/E/LN-v.json`), the same 16 towns
+- `guardEffectivenessDesc`: owner 11>16, reader 11>11 (the same five thorps blind): THE LINE's. `safetyDesc`: owner 14>15, reader
+  15>15 (only C dp-thorp-13's said-once): the reader's four on FINAL's tip are Y1-b's, Y1-c's and Y1-d's. A tension's scarcity
+  sentence 21>24 for both (the line has that guard and the travelling ledger). A house's `desc` 452>452 | 433>433: the line
+  re-answers no description (S-A is the survey's).
+- PRODUCTION, READ on the master worktree: `DefenseTab.jsx:477` prints `sp.safetyDesc` itself and `deriveGuardAssessment` returns
+  `guardEffectivenessDesc` "verbatim" (`DefenseTab.jsx:230`); no `guardLineUnderTheLaw.js` exists. Both fields print as stored.
+
+## WHAT THE COMMITS CHANGE AGAINST WHAT THEIR MESSAGES SAY (question (4); READ: `git show --stat` of every commit of both deltas, the non-doc files)
+- FINAL 07b024fd8..3e182ebc9, sixteen commits with code: each touches the files its message names (F1 `EconomicsTab.jsx`; F2
+  `foodCulture.js`; F3 `warFaith.generated.js`; Y2 `recentChanges.js`, `defense.generated.js`; Y1 `DefenseTab.jsx`,
+  `defenseDisplay.js`, `verySafeLineShown.js`; Y1-c and Y1-d `data/verySafeLines.js`; S-E-1 `printRecord.js` and its seven
+  callers; S-E-2 and S-E-5 `institutionDescShown.js`; S-E-4 `HistoryTab.jsx`). Test cases added 38, removed 5, `.skip` / `.only`
+  / `.todo` added 0. THE FIVE REMOVED are S-A-1's "a roster set prints AS STORED on the shared page" cases (V dp-metropolis-105's
+  search card, V dp-metropolis-4's customs house, the 62-birth walk, the control plant): the rule S-E-2 withdrew; its new
+  shown-against-hidden arm replaces the control (and my veil walk found 0 on the descriptions).
+- UNSAID IN S-E-2 (d5c3601e8): `institutionDescShown.js` keeps `SHARE_SAFE_SIBLINGS` and `readsOnlyShareSafe` as dead code, and
+  its header still states the withdrawn rule (a shared page prints a roster set as stored).
+- TABLE 110c28820..436129b01: U1 (`factLayers.js`, `factVocabulary.js`, `factsOf.js`, `nothingLaidBy.js`, `safetyProfile.js`,
+  `assembleSettlement.js`), U2 and U3 (`economy.generated.js` and the prose walkers' counts), the registers by their doors
+  (`.page-clash-census.json`, `.observed-shape-readers-baseline.json`). ONE COMMIT IN THE RANGE IS NOT AN S-D UNIT: f497ce65d
+  "fix(merge 122 and 123)": `factLayers.js`'s `placeDebt` row now names `['history', 'stress']` (122-B-5's reader) where it named
+  the withdrawn hook reader's ten strata; a walker's table, no behaviour; its `layer: 5` was set by the conflicts it no longer
+  reads (not re-derived; the walker's own check not run by me).
