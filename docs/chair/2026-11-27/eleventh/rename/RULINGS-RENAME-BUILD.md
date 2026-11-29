@@ -607,3 +607,15 @@ Council"), so THE BORN NAME IS READABLE FROM A SERVED RECORD after a DM renames 
 "criminal". RULE: a served record holds no value from which the born name, or a born nature the page does not print, can be read
 back. Measure first (who reads each on the shared page; one-to-one or a class), then: no shared reader, under `dmKind`; a shared
 reader, the power stores the ANSWER the page prints, never the row's position. Inside 124b, because 124b first stores them at birth.
+
+### K2-12, THE TAIL's PROBE BEFORE THE BUILD (02:34 UTC on 2026-11-29; its execution: 16 renames, one more month pulsed against the un-renamed)
+**A JOIN ON A NAME EXISTS:** 15 of 16 months equal; Weißworth's gains an extra rumor seed (war conscription).
+`worldPulseFeedCuration.js :: isMetronomeRepeat` suppresses a repeat only when `prior.headline === entry.headline`: the stored
+headline keeps the old name, so a rename breaks the cooldown. With the campaign's stored text renamed too the month is equal again.
+**RULED:** (a) the plan is taken: every MEMBER campaign, active and archived, rewritten in the same act by `ruleOver`; name fields
+by equality; `persistCampaignState` for each changed id; a campaign the town LEFT is not written and is named as a limit. (b) THE
+PREDICATE IS NOT TOUCHED in 124c; Weißworth's month is pinned as a test, red first; that a cooldown is decided by a sentence's
+wording is named for after the release. (c) "No reader joins on `settlementNames[]`" moves from PLAUSIBLE to CONFIRMED by one run
+(name fields left stale, sentences rewritten, the 16 × 10 line counts equal). (d) A rename before `campaignsLoaded`: executed
+before anything is built for it; reported; no queue invented. (e) The record's two homes stay OPEN: READER 124 is asked to send its
+"store's own apply" recipe to the tail directly.
