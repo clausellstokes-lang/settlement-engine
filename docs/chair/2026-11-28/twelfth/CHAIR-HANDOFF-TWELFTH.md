@@ -489,3 +489,9 @@ a shared page speaks as the surveyor, who does not know what is hidden. `PROPOSA
   what moves (records 0 of 1,800; pages) proved on a one-key scratch import; every gate and register by its door (the count pins
   the survey also moves); the batches; what is stale in the drafts since 003fd3b07. A SEPARATE READER judges the 288 lines' WORDS
   before they land; the owner keeps his veto on every line. TEN SEATS until the survey's reader ends.
+- 03:42 UTC on 2026-11-29: **VOICES: THE SECOND READER's FOUR (V-9); THE IMPORT WAITS:** a quote false of its own card in (J)'s own town (the `body` word
+  undeclared; the test vacuous); `seat-secure.9` on one-person rule; a REAL two-crisis town meets the no-line limit (one more
+  `anyone` line, no planner change); V-6-a's other half (no-speaker cards; one inn line). **SURVEY: U2-b ruled** (PROSPEROUS v5/v7
+  exclude `nothing laid by`; 68 pages; births 0). **124c: the row's config cannot go through a reader the gate sees; THE CORPUS's
+  SAVE ROW BECOMES THE PRODUCT's: the first rung of "the instrument lives" is pulled forward, measured first; 124c's TIP waits on
+  it.** RANGE-BUILD installed. The leak's reader: LL-10's shape is the identity 72 of 72.

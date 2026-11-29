@@ -269,3 +269,12 @@ more than master under PGlite on a snapshot share (7.9 s to 10.3 s over 12 calls
 **THE STOP RULE (the chair's, said to the owner at 03:0x):** PATCH 6 IS THE LAST PATCH THAT ADDS A CURE. After it a new find enters
 this patch only if it is a secret on a page a reader can open today; anything else is named for the line, where the served record
 is to be built by allow-list.
+
+## THE READER, EXECUTED SINCE, ON PATCH 5 (03:42 UTC on 2026-11-29; no stopper)
+Stopper 6's unmarked half is now executed: a public copy stored by master's client, read by the cure's client: tie roles 2,636 of
+2,636 stale; roster copies 632 of 632 (role and personality). THE NO-LEDGER SHAPE (LL-10), its scratch measure: the identity on
+unedited towns 72 of 72; on the stored copy the originals 3,247 to 0. Patch 5's 8 clamp mutants all killed; both type gates,
+eslint, the migration head, the shape readers green; 770 related files: the 3 docs-count tests the only reds; `tests/lint`: the
+census alone. THE LINE's RENUMBERED 205 PUTS 570 ORIGINALS BACK IN 12 TOWNS (so the line carries its own cure, as ruled). Its
+baselines for patch 6, by render on five unedited towns: with every `tension` eye closed the prominent tie's tension still prints
+on Summary/Overview 5 of 5; a house hidden whole is named on Systems/Economics in rd-77 and rd-225.

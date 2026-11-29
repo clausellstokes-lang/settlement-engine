@@ -578,3 +578,12 @@ WITHDRAWN: silence in exactly the towns that hide something would itself tell a 
 no build). The principle is applied to every later finding of this kind.
 **WHAT STILL HOLDS:** a shared page does not contradict ITSELF (no "no foothold" beside a served sentence that still speaks of the
 hidden house's trade): the share lane's, already listed (the stamp's class; the default veil's criminal-economy text).
+
+### U2-b RULED ON TABLE's MEASURE OF THE READER's FINDING 6 (03:42 UTC on 2026-11-29; `survey/table/F6-MEASURE.md`, 7863d064a)
+THE MEASURE (1,800 births; the 280 Prosperous towns rendered): the claim is `nothing laid by`, not `place debt`. U2 moved v1/v3
+off such towns: C 22 (15 landed on v5/v7), V 8 (6). Rendered at the tip, v5/v7 beside `nothing laid by`: C 49, V 19. v5 ("nothing
+falls into disrepair for want of money") and v7 ("the upkeep never waits on it") say money is in hand and exclude place debt only.
+**RULED:** v5 and v7 also declare the exclusion of `nothing laid by` (marks only); the 68 land on v6 29 | 11, v4 19 | 8, v2 1 | 0;
+empties 0; births 0; the variant count stays 3,191. WEALTHY v1 ("reserves deep enough") takes the same exclusion (moves 0 today; a
+planted red-first case). C1 v2 ("money to spare"), C1 v7 ("nobody counts the margin") and MODERATE v4 ("accounts still balance")
+are NOT in the class: they speak of what comes in, not of what is laid by; named as read and left.

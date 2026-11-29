@@ -724,3 +724,14 @@ red first: every key of a stored kind is on a named list of travelling verdicts 
 `K8-INVENTORY.md` is committed (55c60b1e3, local): the picks (A30: 0 | 5 pages, A15: 0 | 2; the voices' card named), the identity
 uses of a name (stored refs, door ids, veil addresses, joins, houses), and: no verdict becomes unneeded with an id, though `face`
 can take a birth-stored form. THE IDS' DESIGN SEAT STARTS WHEN IT IS PUSHED.
+
+### THE ROW's CONFIG AGAIN: RULING 2 CANNOT BE DONE; THE CORPUS's SAVE ROW BECOMES THE PRODUCT's (03:42 UTC on 2026-11-29)
+The tail lifted `storedConfigFor`'s row read into a leaf (`editSlice` is a lazy chunk; the rename runs at first paint): the gate
+refuses the leaf ("src/store/savedRowConfig.js: … NEW config on save — 1 read(s) … ceiling 0"): `editSlice.js` has NO such row
+today because its row comes from `savedSettlements.find(...)`, untyped to the gate: the "one reader" was invisible. The tail did
+NOT take the route that would keep it invisible (the leaf given `(state, saveId)`): RIGHT; REFUSED by the chair too. The tree is
+back at 906609cf2. **RULED:** the true cause is K9's blind spot 2 (the corpus's save row has no `config`); the cure is that the
+corpus's save row becomes the product's. A MEASURE FIRST in the K9 scratch tree: (A) `config` alone; (B) the row by
+`lib/saves.js`'s own writer (15 local keys): the gate's whole print, the other instruments, the governed bundle. Then the chair
+rules the width of THE FIRST RUNG OF "THE INSTRUMENT LIVES", PULLED FORWARD BEFORE 124c's TIP, with neighbourNetwork's re-address
+in the same pass. **124c's TIP WAITS ON THAT RUNG.**

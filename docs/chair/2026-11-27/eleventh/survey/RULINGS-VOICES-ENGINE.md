@@ -508,3 +508,26 @@ the test holds that; freeing a mouth by which lines were taken is what ruling 6 
 quote whole. THE PRECONDITION, a lint from the data: the fewest lines one mouth and temper can say is 1 in four pools against up to
 6 cards of a house pool on one page; 14 of 54 pools sit below the bound; C and V meet the limit 0 times on 1,800. The second
 reader is asked whether 0 is luck or structure (a born town beyond C and V).
+
+### V-9: THE SECOND READER's FOUR, BY ITS OWN RUNS; THE IMPORT WAITS ON THEM (03:42 UTC on 2026-11-29)
+**(1) A QUOTE FALSE OF ITS OWN CARD, IN V-4 (J)'s OWN RED-FIRST TOWN** (predates the delta: prints at 732fd8451 and at the tip).
+C dp-thorp-70 (Karakqala), Power tab: "Grain Holders · Contests the seat · It is no one body: it is every household and dealer
+with a full bin." holds “Their people always turn out to help when something's needed.” `SAID.power.lesser-contender.4` declares
+no power word, so `cardWords.js :: powerWordHolds`'s `body` test refuses nothing; `voicePlan.test.js` "V-4 (J)" asserts only that
+the printed version does not DECLARE the word: vacuous. 14 no-one-body power cards on the 1,800, 8 quoted. RULED: every version in
+the power pools that presumes an organised body declares `body` (a sweep, listed); the (J) test asserts the PRINTED quote, red
+first; the 14 re-tabled.
+**(2) THE SAME WORD FAILS THE OTHER WAY:** `seat-secure.9` ("Round the table, we talk it through until all agree.") prints on a
+feudal stewardship (C dp-thorp-110) and a headman's authority: 7 of its 26 prints; `POWER_WORDS` holds `government` for every
+seat. RULED: the builder measures the 26 by the catalogue's government id and proposes the fact that tells a seat that decides
+round a table; the chair rules the list; red first.
+**(3) TWO CRISES ON ONE POOL: A REAL BORN TOWN MEETS THE NO-LINE LIMIT.** 150 towns born with `selectedStresses: ['insurgency',
+'slave_revolt']` (a DM can tick both): 29 cards no-line (31 at the base: not a regression); Rothafen: the slave revolt's card
+spends Guta Neumann and prints nothing. Only `crisis.rising.2` is `anyone`. C and V hold 4 | 10 two-crisis towns, none on one
+pool. RULED: no planner change; ONE MORE `anyone` LINE for `crisis.rising`, four tempers, true of both kinds, drafted by the
+builder, the words ruled by the chair; the 150 re-run to 0.
+**(4) V-6-a WAS CLOSED ON HALF THE GAPS:** the file lists only cards that still won a speaker; V-6 leaves `institution.inn-ordinary`
+13 | 13 with NO speaker (a welcoming keeper of a stable master, stable yard, toll bridge, carriers' hiring hall, pack animal
+trader: every welcoming version carries a card word) and `crisis.seat` 3 | 1. The chair's "the inn pools are 0" was not so: they
+moved from no-line to no-speaker. RULED: the file gains them; ONE welcoming line for the inn family's houses without beds, drafted
+by the builder, ruled by the chair; `crisis.seat`'s stand by V-2.
