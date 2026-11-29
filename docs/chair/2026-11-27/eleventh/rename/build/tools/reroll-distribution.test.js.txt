@@ -1,0 +1,43 @@
+// K3-2 (4), crimeSignal: after the DM's rename of every criminal power, does a SECTION REROLL of the NPCs move an NPC line
+// that the never-renamed town's reroll does not? By the store's own actions (renameFaction, then regenSection('npcs')).
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+import { createSettlementSlice } from '../../src/store/settlementSlice.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { nameOf } from '../../src/domain/rulingPower.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const stubSlice = () => ({ auth: { user: null, tier: 'free', loading: false }, config: { settType: 'town', culture: 'germanic', terrain: 'grassland', tradeRouteAccess: 'road' },
+  institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {}, customContent: {}, importedNeighbour: null, campaigns: [], campaignsLoaded: true,
+  isTierAllowed: () => true, canSave: () => true, maxSaves: () => 50, setPurchaseModalOpen: () => {} });
+function storeWith(rec) {
+  const store = create(immer((...a) => ({ ...stubSlice(), ...createSettlementSlice(...a) })));
+  store.setState((s) => { s.settlement = clone(rec); s.savedSettlements = []; s.activeSaveId = null; s.phase = 'draft'; s.eventLog = []; s.systemState = {}; s.editedAt = null; });
+  return store;
+}
+it('reroll', async () => {
+  await loadGenerationLawPayloads();
+  const seeds = JSON.parse(readFileSync(process.env.SEEDS, 'utf8'))[process.env.CORPUS];
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  for (const seed of seeds.slice(0, Number(process.env.N || 40))) {
+    const row = plan.find((r) => r.seed === seed); const out = { seed };
+    try {
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed, customContent: {} });
+      const A = storeWith(born); const B = storeWith(born); const A2 = storeWith(born);
+      const facs = (born.powerStructure?.factions || []);
+      const renames = [];
+      for (let i = 0; i < facs.length; i += 1) if (facs[i]?.category === 'criminal') { const to = `The Ashen Compact ${i}`; renames.push([nameOf(facs[i]), to]); await B.getState().renameFaction(i, to); }
+      out.renamed = renames.length;
+      const GUILD = /thieves|criminal guild/i; const UW = /local underworld|powerful outside interest/i;
+      const tally = (st) => { const n = st.getState().settlement.npcs || []; return [n.filter((x) => GUILD.test(`${x?.secret?.what ?? ''}`)).length, n.filter((x) => UW.test(`${x?.secret?.what ?? ''}`)).length]; };
+      const sum = { A: [0, 0], A2: [0, 0], B: [0, 0] };
+      for (let k = 0; k < Number(process.env.K || 3); k += 1) {
+        for (const [key, st] of [['A', A], ['A2', A2], ['B', B]]) { await st.getState().regenSection('npcs'); const [g, u] = tally(st); sum[key][0] += g; sum[key][1] += u; }
+      }
+      Object.assign(out, sum);
+    } catch (e) { out.err = String(e?.message || e).slice(0, 200); }
+    appendFileSync(process.env.OUT, JSON.stringify(out) + '\n');
+  }
+}, 3_000_000);

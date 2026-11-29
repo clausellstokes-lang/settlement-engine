@@ -1150,6 +1150,14 @@ export default defineConfig({
           // ~4 kB mutation helper. A dynamic edge from an eager module is a lazy
           // boundary, not a first-paint risk, so this pin is safe in both
           // directions and cuts a real download on the AI path.
+          // ── The ruler-kind label table (EAGER LEAF, zero imports; point 124b, the chair's ruling of 05:06 UTC on 2026-11-29) ──
+          // `facts/rulerKindLabel.js` is EXCISED from the derived engine-core grouping (ENGINE_SHARED_DOMAIN_EXCISIONS), but since
+          // K3-2's cure (952b66bd9) the EAGER leaf `facts/powerKind.js` imports it, so first paint reaches it UNPINNED and Rollup
+          // would co-locate it into the lazy engine chunk (tests/build/engineChunkLazy.test.js). Pinned to engine-core, where
+          // its eager importer lands; it imports nothing, so engine-core gains no edge.
+          if (id.includes('/src/domain/facts/rulerKindLabel.js'))
+            return 'engine-core';
+
           // ── The whole-word substitution (EAGER LEAF, zero imports; point 124's K2-6) ──
           // `lib/wholeWord.js` is imported by the EAGER town rename (`domain/townRename.js`, on the store's path) and by
           // `narrativeMutations.js`. Left unmatched, Rollup folds it into the narrative-mutations manual chunk (a manual
