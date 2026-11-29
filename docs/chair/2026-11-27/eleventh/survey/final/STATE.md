@@ -7,4 +7,5 @@
 - FINDING 10 (named, not built): `economicViability.summary` is editable and prints on no surface (16 of 16).
 - FOR THE SHARE LANE: the pre-cure stamp, 362 of 1,800 party links (C 114 | V 248) print a line as stored where a fresh stamp
   re-answers it (safety 32 | 125; guard 84 | 136); Y2-c (2), the stamp's door rule: `Y2-c-STAMP-CLASS.md`.
-- NEXT: the re-sweep (running), `node scripts/check-observed-shape-readers.mjs`, the record hashes on 1,800, ONE "TIP?".
+- DONE 06:06 UTC (`date -u`): the re-sweep (8 reds, the line's and the join's), the observed-shape gate (the drift named at 19:56), records
+  moved 0 of 1,800 (`TIP-PROOF.md`); "SURVEY-FINAL TIP? 6c277c089" SENT. NEXT: the chair's word on the TIP; nothing in flight.
