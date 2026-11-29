@@ -877,3 +877,8 @@ limit struck; the refused tick goes to the prerelease list as the line's. (C) K2
 regeneration kept its name where the base draws afresh, 3 of 3): the one reader carries a name ONLY when the owner set it by a rename (a mark the rename writes);
 born regenerations 600 + 600 equal the base. (D) the map-imported road (column read) gets the same reader and mark. (E) K12's filed patch is NOT sound
 (ledger value and original not rewritten on DM-edited homes, 49 of 49; `NPC_NON_CASCADED_SURFACES` stale): amended on file, kept out of the tree, still the owner's.
+**20:21 UTC on 2026-11-29: K2-12's GROUND CORRECTED.** READER 124c: the ground said a rename is a correction, not an event, and that no sentence says a town was renamed; FALSE: on every canon save
+`renameSettlementImpl` writes "Hartstadt is now known as Morrowfen." (its comment: "a recorded line of in-world history"), printed on the owner's and the shared
+chronicle, the PDF and Foundry (16 of 16 lived, 30 of 30 canon born). RULED: the line stays (the line's intended behavior; removing it is a product change);
+the eventLog exemption (A) stands. Corrected ground: on a canon save the rename is recorded once as a chronicle event, and every other stored home calls the
+town by its new name. A chronicle telling old events in today's names and then recording the change is not a self-contradiction. The reader checks for any page that prints both names as two towns.
