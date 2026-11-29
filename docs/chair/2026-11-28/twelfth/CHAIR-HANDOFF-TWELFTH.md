@@ -570,3 +570,10 @@ being executed; TOLD TO THE OWNER as not yet fully measured. On the prerelease l
   a real red of the lane found (`engineChunkLazy`: `rulerKindLabel.js` unpinned): the pin ruled; THE BUILDER HANDS OVER (its
   context is heavy): `HANDOVER-124b.md`, then "RENAME-BUILD 2" from its tip for K3-2 (7) and the TIP.** TWELVE SESSIONS OPEN (two
   idle, one ending).
+- 05:19 UTC on 2026-11-29: **POINT 125: THE PLAN RULED (`twelfth/range/RULINGS-RANGE.md`): a house's description is NOT re-picked at view time; for
+  birth-drawn pools the new lines are for NEW births, "the original at the head" at birth, so a born town moves only TO a new
+  line and saved towns never ("no birth may move" yields for these batches alone); THE WORDS READER STARTED
+  (session_01ACmDYWuU8bcWuWmoPTDkr2, Fable at max): no line imported before its verdict.** VOICES: V-9 (12) built at 3fad8a1c6
+  (the whole move 2 cards on V dp-village-80); V-9 (13) sent (the `seat-contested` pool on a Holding page: the card's state is the
+  page's own word). 124c: K2-11 amended built (ce0a02d5c, the gate exits 0); K10 ruled to build (the doubled role: 17 | 42 lines);
+  K12 measure. THIRTEEN SESSIONS OPEN.
