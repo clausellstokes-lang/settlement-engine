@@ -1021,3 +1021,21 @@ guards their fact.
   "fix(merge 122 and 123)": `factLayers.js`'s `placeDebt` row now names `['history', 'stress']` (122-B-5's reader) where it named
   the withdrawn hook reader's ten strata; a walker's table, no behaviour; its `layer: 5` was set by the conflicts it no longer
   reads (not re-derived; the walker's own check not run by me).
+
+## THE MUTANTS, CONTINUED (FINAL at c76b07c6d; the Very Safe family first on the two files that name the leaf, `tests/security/verySafeLineFloor.test.jsx` and `tests/lint/ruinFilterRoster.walker.test.js`: 22 cases, baseline red 0)
+- Y2b (DS-DEF-3 Safe#4 without `no crime wave`): 2 new reds in `tests/domain/safetyCrimeWaveExcludes.test.jsx`: the rows'
+  declaration, and V:dp-town-100's Defense tab ("expected 'Defensive posture…' not to contain 'Visitors feel safe at
+  Ioannochori…'"). HELD BY BEHAVIOUR.
+- Y2c (Very Safe#5 without `no crime wave`): 1 new red, THE DECLARATION ONLY (the line prints on no page of C or V).
+- Y1 (the stored sentence never recognised): 8 new reds. Y1-b (the reader's arm removed): 5. Y1-tab (the Defense tab tells every
+  page `owner`): 4. Y1c-streets (the reader's "streets" loses `tier: ≥ village`): 1. Y1c-wave (the owner's wave "streets" loses
+  it): 1. ALL HELD, in `verySafeLineFloor.test.jsx`.
+- **Y1-open (no audience stated reads as the owner's): 0 NEW REDS on the two files.** Run again on the wide set (twelve files that
+  name `deriveSafetyLine`, the safety mounts and the BAR5 to BAR7 safety files); the result below when it is in.
+- THE REDS ALREADY THERE BEFORE ANY MUTATION, on the files these runs touch (c76b07c6d): the shift register's two
+  (`dossierStateProseProjection.contract`), `proseComposed` A0b, `proseWiringCensus`'s two (the dry read; the committed census
+  against a fresh build): each named by the chair for the join or the owner's signing. NOT NAMED ANYWHERE I CAN FIND (FINAL's
+  survey docs at c1fe70df9, the rulings): `tests/property/dossierProseManifest.test.js` (three cases: the drift corpus's four
+  seeds, the drift arm, the mixed-pool audience arm) and **`tests/ui/safetyReaderBytes.test.jsx` ("each town's every reader
+  surface hashes as pinned"; its door `SAFETY_READER_BYTES_RECORD=1`)**. Both are being run on 07b024fd8 and on 3e182ebc9 to
+  say which side reddens them.
