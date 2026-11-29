@@ -421,3 +421,7 @@ are in the lanes' files (`rename/RULINGS-RENAME-BUILD.md`, `survey/RULINGS-*.md`
   measure. The reader on patch 4: stopper 3 cured; marked copies 3,493 to 0. **K9: the observed-shape corpus's producer 2 never
   lives its records** (READER 124's recipe): the tail's K2-12 measure re-run on lived records; the registers' gain measured, nothing
   re-recorded.
+- 02:47 UTC on 2026-11-29: **LEAK: PATCH 5 IN** (sha256 a40648d0…8339, 183,053 B: LL-6 amended; the clamp equals the SQL read 60 of 60). **LL-7 RULED**
+  (hidden houses' names out of the served economy; a chain only hidden houses hold is withheld whole; the public Economics tab
+  prints 30 hidden names today). **THE CENSUS is run by its door at the landing, a named step** (the seat cannot commit).
+  PATCH 6 = LL-7 + LL-8 + LL-9 (b); then the reader's whole word; then ONE request to the owner.

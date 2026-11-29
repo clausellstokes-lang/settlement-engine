@@ -216,3 +216,24 @@ role for 28 people). (a) Where the other field is printed on the OWNER's own pag
 edit; the cure does not rewrite what he did not edit; THE ACCOUNT TO THE OWNER SAYS IT. (b) Where it is on the wire and no owner
 surface prints it, it is an original he cannot see and a reader can: it joins `FIELD_COPIES`. Each decided by execution.
 **PATCH 5 = LL-6 amended + LL-8 + LL-9 (b), with LL-7's measure.**
+
+## PATCH 5 RECEIVED; THE CENSUS; LL-7 RULED (02:47 UTC on 2026-11-29)
+**PATCH 5:** sha256 `a40648d041269f4a8e41cfb9685efe611691c170a598143580c0c7313fda8339`, 183,053 bytes, 24 files, +2,767/-36 (the
+4-to-5 incremental 34,189 bytes). LL-6 AMENDED, the builder's execution on its 60 births: `galleryVeil.js :: clampHeldSnapshot`
+(public copy identical 60 of 60; a DM-wide copy's `secret` keys 1,008 to 0 and equal to a fresh public freeze 60 of 60; a revealed
+member kept 60 of 60; `at` kept; never re-taken from the town); the switch turned ON writes `memberOverrides` as held, as master,
+no re-freeze; 9 arms red on patch 4, green now; THE SQL READ EQUALS THE CLIENT CLAMP BYTE FOR BYTE (jsonb) on three shapes, 60 of
+60, pinned through the real `get_gallery_dossier`. NOT YET THE READER's WORD.
+**THE CENSUS:** red on the patch's tree (+4/+0/+4/+53/+20; `tests/lint` 3,023 of 3,024). Its door refuses a dirty tree and the seat
+cannot commit. RULED: no commit by the seat, here or in a scratch clone (its refusal stands; a clone would be a way round it); no
+hand edit; THE LANDING RUNS THE CENSUS's DOOR ONCE ON THE COMMITTED TREE and commits the register with the cure: a named step in
+the patch's head, in TIP.md and in the owner's note.
+**LL-7, THE MEASURE (60 births, no cure):** no address hides a power whole; 106 houses hidden whole in 27 towns; exact names left:
+`activeChains[].processingInstitutions[]` 46, `.label` 9 (39 houses); pattern-only entries 11; chains existing only through
+hidden houses 34; `compound.inst.names[]` 6+6; prose 0. THE PUBLIC ECONOMICS TAB PRINTS 30 HIDDEN NAMES (by render).
+**LL-7 RULED:** (1) a hidden house's name stands nowhere in the served economy; (2) a chain whose `.label` holds a hidden house's
+exact name, or that exists only through hidden houses, is withheld whole (it tells a reader a house is hidden and what it does);
+a chain with a shown house stays; (3) pattern-only entries stay; (4) no figure is recomputed for the reader; a contradiction is
+reported; (5) a house renamed and then hidden is measured first (does the chain hold the born name); (6) proof by render on the
+27 towns: 0 hidden names, no empty heading; with nothing hidden byte-equal to patch 5.
+**PATCH 6 = LL-7 + LL-8 + LL-9 (b). THEN THE READER's WHOLE WORD, THEN ONE REQUEST TO THE OWNER.**
