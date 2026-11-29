@@ -180,3 +180,4 @@
 
 - (20:17 UTC on 2026-11-29, READER 124c) A gallery-map-imported town's decree tick is refused at staging with `no_seed`: the served map member carries no `_config` and no `_seed` (SQL sanitizer 210). The line's behavior; not point 124c's.
 - (20:29 UTC on 2026-11-29, READER 124b (b)) Served `kind` values that decide no shared line (ruler "mayor"; office values elsewhere; archetype "government") name the born power on the served record: pruned by the share veil's allow-list rebuild, by value.
+- (22:20 UTC on 2026-11-29, survey join) THE OBSERVED-SHAPE SCANNER GOES BLIND when a settlement flows into `factsOf` from a scanned function's callers: a parameter resolves as the union of its call-site arguments, so nine `viewModel.js` reads went unresolved after S-E-3-a (2,206 to 2,197). For the instrument's own seat: a governed rung that treats `factsOf` as a neutral callee, then re-mint by its door.

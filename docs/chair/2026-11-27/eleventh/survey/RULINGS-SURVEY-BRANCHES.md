@@ -687,3 +687,7 @@ STANDS IF, RULED: (1) **THE CHAIR's 17:20 RECORD IS CORRECTED: the re-freeze 805
 then revert 8050d76d6 so the register equals the line's 2,206; this restores the line's value and is not a raise. (2) S-E-3-c's floor gets three plants
 (refusedOnFinal empty, own forced true, every note admitted). (3) `proseCorpusBytes` deepened +4,173 raw: named for the owner's signing; lighting parked 509 to 512 and
 the own rule's polarity are named. DEVIATION: the reader made one local scratch commit with `--no-verify`, never pushed; recorded; the reader was told it is not used even locally.
+**22:20 UTC on 2026-11-29: (1) RE-RULED: THE DARKER REACH ACCEPTED AND NAMED.** TABLE's probes (CONFIRMED, scratch commits never pushed): every form of S-E-3-a's call with the same behaviour gives 2,197
+findings (a thunk, the raw param, the re-answer moved to its own module); only a diagnostic with no `factsOf` call gives 2,206. The scanner resolves a parameter as the union of
+its call-site arguments (`legacy-reader-shape-scan.mjs`). Widening the resolver is a detector change, a governed rung, and the detector is byte-frozen. RULED: 8050d76d6 stands;
+a new commit records the nine identities by name ("not stale: unresolved since S-E-3-a"); the TIP names the instrument LIMIT; a prerelease row goes to the instrument's seat.
