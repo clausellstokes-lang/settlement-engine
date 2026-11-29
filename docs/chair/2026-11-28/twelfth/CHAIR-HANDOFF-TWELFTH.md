@@ -668,3 +668,8 @@ eight lines).
   calls `ownWordsOf`; the bank 79 / 53 unmoved; S-D-Y1-e's tests green); the plain re-freeze by its door (2,206 to 2,197: a SHRINK of
   8 stale rows in `src/pdf/lib/viewModel.js`, 0 added, 0 raised); the check run again and read whole: exit 0. NEXT: S-E-3-c,
   `page-clash-census --write`, the two censuses, the sweep, the gates, "JOIN TIP?". The four readers' push confirmations still owed.
+- 17:24 UTC on 2026-11-29: **VOICES: EVERYTHING RULED IS BUILT** (tip 528efe8cd): (13)-b a6ac1c773 (the doubt from the flags; red on two planted records);
+  (13)-c 3feb54ee9 (the chip reads the band; chip word = band on all 1,800, owner and reader; every plan on the 1,800 identical to
+  0626c4255's: 0 towns differ); `proseNumerics` re-addressed by its scanner (be48d7fc3, line moves only). The builder waits for its
+  reader. **THE JOIN:** S-E-3-c built; RULED: V:dp-hamlet-84 joins the clash census's SAMPLE (the guild row's one banked instance)
+  so the anti-vacuity test still bites; the test is not relaxed.
