@@ -14,6 +14,11 @@
  *          audience turned the gate off on its surface and no test reddened (the PDF, Foundry, the campaign and world books, the
  *          owner's search, and `OutputContainer` handing `TableView` none). Every `printRecordOf(` call under src/ states its
  *          audience (the call names `audience`), and every `<TableView` mount passes `audience=`.
+ *   ARM 4. S-E-3-a's reader held (the chair's message of 04:21 UTC, 2026-11-29; the survey's reader's mutants): a stress entry's
+ *          stored crisis hook prints only through `crisis/crisisHooks.js :: crisisHookFor`, which re-answers it on the final
+ *          record against the print-only set. Every read of a `.crisisHook` field under src/, outside src/generators/ and
+ *          src/data/, is in the inventory below (the reader itself, and the catalogue's own definitions, no town's stored hook);
+ *          a new read (the Overview or Summary card, the Quick Guide, any surface reading the stored hook) is red here.
  */
 import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -97,5 +102,28 @@ describe('S-A-2: the PDF worker and Foundry carry no table', () => {
     expect(calls, 'NOT VACUOUS: the callers (the PDF, Foundry, the campaign and world books, the search, Table View, Session Mode, the History tab)').toBeGreaterThanOrEqual(8);
     expect(mounts, 'NOT VACUOUS: OutputContainer mounts Table View').toBeGreaterThanOrEqual(1);
     expect(missing, 'state the audience: owner (the owner\'s surfaces and documents) or reader; none hands back the record as stored, the gate off').toEqual([]);
+  });
+
+  /** file -> [reads of `.crisisHook`, why it is not a town's stored hook printed round the reader] */
+  const CRISIS_HOOK_READS = {
+    'src/domain/crisis/crisisHooks.js': [3, 'the one reader (`crisisHookFor`) re-answering the stored hook'],
+    'src/components/compendium/CatalogTabs.jsx': [3, 'a catalogue stress definition (the compendium: its search and its card, no town)'],
+    'src/domain/stressorPicker.js': [1, 'a catalogue stress definition (the generator\'s picker, no town)'],
+  };
+  it('ARM 4 (S-E-3-a): a stress entry\'s crisis hook is read only by the one reader and the catalogue', () => {
+    /** @type {Record<string, number>} */ const live = {};
+    for (const f of srcFiles()) {
+      const r = rel(f);
+      if (r.startsWith('src/generators/') || r.startsWith('src/data/')) continue;
+      const src = readFileSync(f, 'utf8');
+      for (const m of src.matchAll(/\.crisisHook\b|\[\s*['"]crisisHook['"]\s*\]|\{[^}]*\bcrisisHook\b[^}]*\}\s*=/g)) {
+        const lineStart = src.lastIndexOf('\n', m.index) + 1;
+        if (/^\s*(\*|\/\/)/.test(src.slice(lineStart, m.index))) continue; // a comment
+        live[r] = (live[r] || 0) + 1;
+      }
+    }
+    expect(Object.keys(live).length, 'NOT VACUOUS: the reader and the catalogue read it').toBeGreaterThanOrEqual(3);
+    const unexplained = Object.entries(live).filter(([r, n]) => !CRISIS_HOOK_READS[r] || n > CRISIS_HOOK_READS[r][0]).map(([r, n]) => `${r} x${n}${CRISIS_HOOK_READS[r] ? ` (inventory ${CRISIS_HOOK_READS[r][0]})` : ''}`);
+    expect(unexplained, 'a stored crisis hook prints through crisisHookFor; name any other read here with why it is not one').toEqual([]);
   });
 });
