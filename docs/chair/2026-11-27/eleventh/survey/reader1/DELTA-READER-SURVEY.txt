@@ -1,0 +1,20 @@
+READER SURVEY DELTA: 10 findings; S-D does not stand; S-E stands; branch lane/reader-survey-1b-2026-11-28 at this commit
+S-D falls on FINAL's Y1-b alone; TABLE's stands. TABLE 110c28820..436129b01, FINAL 07b024fd8..3e182ebc9, their join; executed unless READ.
+
+FINDINGS
+1. `display/defenseDisplay.js :: deriveSafetyLine` (FINAL): a DM's edited safety sentence replaced on a shared page; V dp-city-8 prints "The garrison and city watch keeps order…". Sent 22:53 (S-D-Y1-e). CONFIRMED.
+2. `display/printRecord.js :: printRecordOf`: five callers dropping their audience (PDF, Foundry, campaign book, search, `OutputContainer`) redden no test (0 of 273, 94, 168, 528, 167 cases); V dp-metropolis-4's PDF then prints "…by road, collected…". `verySafeLineShown.js:79`'s default: 0 of 136. CONFIRMED.
+3. `guardLineUnderTheLaw.js :: safetyLineSaidOnce` (the line's): rewrites an edited field on the OWNER's page; C dp-thorp-13 prints "Whoever holds sway…"; C 28 | V 25. CONFIRMED.
+4. `display/publicSafe.js :: toPublicSafe` (the line's, master's): edit ledgers travel whole (83,769 originals on the 1,800); the stamp's shadow-economy sentence moves with a hidden house (469 payloads). CONFIRMED.
+5. Y2 (1624b3a4e) too narrow: Very Safe #2, #3 beside a wave (5 V towns, rendered), #4 beside organised crime (8); Y2-b simulated lands all five on #1. Calm lines beside a wave: C 17 | V 22, before and after. CONFIRMED.
+6. U2 (4ff4979d7): PROSPEROUS v1/v3's towns land on v5/v7, the same claim (C 15 of 22 | V 6 of 7). CONFIRMED.
+7. `S-D-CENSUS.md`: "the PDF prints none of these lines"; it prints S4 (C 30 | V 32 towns), C3 (18 | 14). CONFIRMED.
+8. `institutionDescShown.js` (d5c3601e8): `SHARE_SAFE_SIBLINGS` dead; the header states the withdrawn rule. READ.
+9. BAR6's foothold clause (the line's): a reader's page says "organized crime has found no foothold", the owner's "a limited foothold" (V dp-town-100). CONFIRMED.
+10. `economicViability.summary`, editable, prints on no surface (16 of 16). CONFIRMED.
+
+(1) S-D. Records 0 of 1,800 on TABLE, FINAL and the join. TABLE: U1 0 of 69,480 banded combinations; rendered U2 33 | 25, U3 8 | 19 lines; controls 0; unexplained 0. FINAL, rendered: F1 408 | 283; F2 24 | 28; C3 1 | 3; Safe#4 0 | 2; Y1 owner 0 | 20, reader 0 | 75; unexplained 0. The join's census by its door: presence 0, guild 1 (V dp-hamlet-84), prosperity 0; C:dp-hamlet-26 []. Veil: 138,222 addresses, 0. Mutants: TABLE 10 of 10; FINAL's S-D 12 of 13.
+(2) S-E. Rendered: S-E-2 16 V descriptions; S-E-4 C dp-hamlet-26's dots 3 to 2; S-E-5 C dp-town-2; unexplained 0. Mutants 12 of 17 (finding 2). S-E-3: 55 on 50 reproduced (90 pages); the join 9 on 5; the property is the one ruled, for declared atoms on the owner's tabs.
+(3) RULINGS: 13:45 too narrow (6); 15:45 too narrow (5); 18:55 blind (1); 19:55 S-E-1 too narrow (2); 22:18 S-E-4-b wrong (withdrawn); 23:00 Y1-e: amend (sent); 23:13 Y2-b too narrow (#1). The others right.
+(4) Unsaid: finding 8; f497ce65d, a merge fix in TABLE's range.
+NOT CHECKED: e2e; deno; the whole check; S-E-3 on the join's other 1,710 pages; the deployed database; FINAL after 3e182ebc9 (four commits).
