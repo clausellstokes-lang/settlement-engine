@@ -634,3 +634,13 @@ sent to the tail (124c) to bring as a cure or a named limit, measure first: K1b-
 first ruled (widened since). W-10 rule 1 blind to the veil (amended: `twelfth/RULING-IDS-AT-BIRTH.md`).
 **K2-12's PROOF GAINS A PLANTED CASE** (its word: the corpus world does not exercise the shield; a campaign's sentence names other
 towns' people and houses): another member town's person and house whose names hold the renamed town's old name stay unmoved.
+
+### THE OBSERVED-SHAPE CORPUS's PRODUCER 2 NEVER LIVES ITS RECORDS: K9 (02:43 UTC on 2026-11-29; READER 124's recipe, pushed at 799ae11e4)
+`scripts/lib/observed-shape-corpus.mjs`, producer 2: `if (Array.isArray(out?.saves) && out.saves.length) curSaves = out.saves;` is
+never true, so after twelve pulses its sixteen records are the BORN ones (0 of 16 moved); the campaign's stores grow, the records do
+not. The reader's one difference: `applyWorldPulseResultToState` (`src/store/campaignPulseHelpers.js`) after each pulse, then
+`curSaves = state.savedSettlements` (192 updates, 16 of 16 records move). SO: (1) THE TAIL's K2-12 MEASURE RAN ON BORN RECORDS and
+is re-run on lived ones (the table, the leaf count, the Weißworth probe, the record's two homes: 33 leaves, ruled to pass through
+the same `rewrite` in `renameTownInRecord`, red first on osr000 Hartstadt). (2) **K9, A MEASURE ONLY:** K-REG-2's registers were
+recorded through a producer blind to lived records; the tail measures in scratch what the OSR walkers and registers would gain or
+lose with producer 2 made to live. NOTHING IS RE-RECORDED ON THE MEASURE; the chair rules after the table.

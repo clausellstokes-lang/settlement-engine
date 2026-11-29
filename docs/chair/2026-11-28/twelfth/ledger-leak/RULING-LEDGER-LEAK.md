@@ -196,3 +196,23 @@ NOT YET THE READER's WORD. PATCH 4 LEFT BEFORE LL-6's AMENDMENT ARRIVED: **PATCH
 **RULED OUT OF THIS CURE:** the owner's OWN Defense tab, PDF defence chapter and Foundry journal print the original of a house he
 rewrote (PLAUSIBLE). A true two-homes fault, not a leak; named on the line's list for a measure. The production patch stays the
 size of the leak. ASKED: whether the lighting census (+4/+0/+4/+46/+19) is moved by its door inside the patch; no register red.
+
+## LL-8 AND LL-9, ON THE READER's STOPPER 5 (02:43 UTC on 2026-11-29; its execution, 72 towns; master and patch 4 alike)
+**THE READER ON PATCH 4:** received whole, sha-equal; 58 of 58 tests; 7 new arms red on the patch 3 tree; STOPPER 3 CURED (the
+owner's Revert: 10,077 entries, 0 differ from master); marked copies 3,493 to 0 on every default channel by three routes; owner
+and `full: true` sha-equal; outside the ledgers only the second homes moved. SQL, pages, mutants, gates still to run.
+**LL-8 (IN THE CURE): A TEXT THE DM HID IS STILL SERVED FROM ANOTHER FIELD, ON BIRTHS NOBODY EDITED.** The relationship `tension`
+eye closed: its words are still at `prominentRelationship.phrasing` in 42 of 72 towns (14 word for word, 28 inside the sentence;
+`OverviewTab.jsx` line 510 PRINTS it) and inside `pressureSentence` in 16; a tension's `description` closed: inside
+`history.siegeNarrative` in 10. `galleryVeil.js :: TEXT_COPIES` lists `.tension` and `.full`, not `.phrasing`. No test saw it:
+both walks typed over `phrasing` and `pressureSentence` before looking. RULED: with a curate address closed, no served field
+holds the hidden words, whole or inside a sentence; a field that holds them is WITHHELD WHOLE (fail closed). Measure first: the
+builder's own NO-PLANT walk over EVERY curate address; that walk pinned as the test, red first; what each withheld field does to
+the page said.
+**LL-9 (A LEAK, OR A FIELD OF ITS OWN):** the generator puts one sentence in two fields (`powerStructure.recentConflict` IS the
+generated `pressureSentence` in 14 of 72 towns, PRINTED on Systems/Power on six pages, the owner's among them;
+`prominentRelationship.tension` and `relationships[].tension` are the generated `phrasing` in 14 each; `npcs[].title` the generated
+role for 28 people). (a) Where the other field is printed on the OWNER's own page it STANDS: a field of its own he can see and
+edit; the cure does not rewrite what he did not edit; THE ACCOUNT TO THE OWNER SAYS IT. (b) Where it is on the wire and no owner
+surface prints it, it is an original he cannot see and a reader can: it joins `FIELD_COPIES`. Each decided by execution.
+**PATCH 5 = LL-6 amended + LL-8 + LL-9 (b), with LL-7's measure.**

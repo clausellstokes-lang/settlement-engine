@@ -415,3 +415,9 @@ are in the lanes' files (`rename/RULINGS-RENAME-BUILD.md`, `survey/RULINGS-*.md`
   CLOSED WITH NO WRITER:** the seat's 33 cards are V-2's design; one transactional line for the slave revolt is drafted by the
   builder and ruled by the chair. K2-12: the tail found a JOIN on a headline's wording (`isMetronomeRepeat`); its plan taken.
   SEVEN SEATS NOW. THE IDS' DESIGN SEAT STARTS WHEN 124b's K8 TABLE IS IN.
+- 02:43 UTC on 2026-11-29: **LEAK, STOPPER 5: LL-8 (a text the DM hid is still served from another field on unedited births: `phrasing` 42 of 72 towns,
+  PRINTED; withheld whole, fail closed; IN the cure) and LL-9 (one sentence in two fields: stands where the owner's own page prints
+  it and the account says so; joins `FIELD_COPIES` where only the wire holds it).** PATCH 5 = LL-6 amended + LL-8 + LL-9 (b) + LL-7's
+  measure. The reader on patch 4: stopper 3 cured; marked copies 3,493 to 0. **K9: the observed-shape corpus's producer 2 never
+  lives its records** (READER 124's recipe): the tail's K2-12 measure re-run on lived records; the registers' gain measured, nothing
+  re-recorded.
