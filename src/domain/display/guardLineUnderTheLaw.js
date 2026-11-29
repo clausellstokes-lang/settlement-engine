@@ -220,18 +220,22 @@ const OLDEST_UNHELD = Object.freeze([
 function familiesHeldOf(record) {
   const r = /** @type {{ powerStructure?: { factions?: unknown[], recentConflict?: unknown }, conflicts?: unknown, history?: { currentTensions?: unknown }, stress?: unknown } | null | undefined} */ (record);
   const factions = Array.isArray(r?.powerStructure?.factions) ? r.powerStructure.factions : [];
-  const names = factions.map((f) => /** @type {{ faction?: unknown } | null} */ (f)?.faction);
+  // POINT 124b K3 (A4): a power the DM renamed answers by the kind its old name read as (`facts/powerKind.js`), ORed in;
+  // R2 (19:31 UTC on 2026-11-29): and by it ALONE: its current name is read nowhere below, nor in the prose that carries it
+  const renamed = factions.filter((f) => powerKindOf(f) !== null);
+  if (renamed.some((f) => powerKindOf(f)?.families === true)) return true;
+  const names = factions.filter((f) => !renamed.includes(f)).map((f) => /** @type {{ faction?: unknown } | null} */ (f)?.faction);
   if (names.some((n) => typeof n === 'string' && NOBLE_NAMES.has(n))) return true;
-  // POINT 124b K3 (A4): a power the DM renamed answers by the kind its old name read as (`facts/powerKind.js`), ORed in
-  if (factions.some((f) => powerKindOf(f)?.families === true)) return true;
+  const renamedNames = renamed.map((f) => /** @type {{ faction?: unknown } | null} */ (f)?.faction).filter((n) => typeof n === 'string' && n !== '');
   // the fields a tension states of the place, by name (a list, as the whole-tension read before it named none)
   const said = ['description', 'specificIssue', 'factions', 'lastingEffects'];
   const raw = r?.history?.currentTensions;
   const tensions = Array.isArray(raw)
     ? raw.map((t) => (t && typeof t === 'object' ? said.map((k) => /** @type {Record<string, unknown>} */ (t)[k]) : t))
     : raw;
-  const held = JSON.stringify([names, r?.conflicts, tensions, r?.stress, r?.powerStructure?.recentConflict]);
-  return FAMILIES_NAMED.test(held ?? '');
+  const held = JSON.stringify([names, r?.conflicts, tensions, r?.stress, r?.powerStructure?.recentConflict]) ?? '';
+  // the cascade wrote a renamed power's new name into the prose: those words are the DM's name, not the place's families
+  return FAMILIES_NAMED.test(renamedNames.reduce((t, n) => t.split(JSON.stringify(n).slice(1, -1)).join(' '), held));
 }
 
 /** @param {string} text @param {unknown} record @returns {string} */
