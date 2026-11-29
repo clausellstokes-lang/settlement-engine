@@ -8,7 +8,7 @@
  * the old label's VERDICTS (`kind.form`, `facts/powerKind.js`); a reader takes them first and reads the label here only where
  * the governing power holds none.
  *
- * Moved here: causalState.js's LAWFUL_ / ANARCHIC_GOVERNMENT_PATTERN (law and order +8 / -8), worldPulse/militaryStrength.js's
+ * Moved here: causalState.js's LAWFUL_ / ANARCHIC_GOVERNMENT_PATTERN (law and order +8 / -8), the war-capacity model's (worldPulse, militaryStrength)
  * MARTIAL_ / PACIFIST_GOVERNMENT_PATTERN (war will +14 / -10), worldPulse/religionLegitimacy.js's GOVERNMENT_LAW_AFFINITY and
  * its theocracy test, worldPulse/religionState.js's mandate classes; the two forms that are one born form each
  * (`seat/holderOfSeat.js`'s crown seat, `people/cardPowers.js`'s Household Council).
@@ -20,7 +20,7 @@
 export const LAWFUL_GOVERNMENT_PATTERN = /autocra|authoritarian|militar|junta|despot|tyrann|imperial|monarch|lordship|theocra|magocra|ecclesiastical|magistrat/i;
 export const ANARCHIC_GOVERNMENT_PATTERN = /anarch|commune|free city|free council|peasant|frontier|lawless|warlord|failed/i;
 
-/** War will (worldPulse/militaryStrength.js). */
+/** War will (the war-capacity model, worldPulse militaryStrength). */
 export const MARTIAL_GOVERNMENT_PATTERN = /militar|autocra|junta|warlord|imperial|martial/i;
 export const PACIFIST_GOVERNMENT_PATTERN = /commune|peasant|monastic|mercantile|merchant|free city/i;
 

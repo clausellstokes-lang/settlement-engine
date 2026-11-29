@@ -51,7 +51,6 @@ const ROUTED_K3 = (what) => `routed (K3, A4) — ${what}: the governing row's st
 const ROUTED_R1 = (what) => `routed (R1, the chair's keys of 19:33 UTC on 2026-11-29) — ${what}: each power's stored verdict answers first, its name only where none is stored`;
 /** @param {string} what */
 const ASKED = (what) => `classifier, PUT TO THE CHAIR (R2, 20:14 UTC on 2026-11-29) — ${what}: no key of the schema answers it`;
-const A5_LIMIT = 'A5\'s NAMED LIMIT (the chair\'s K3-2 judgement (5), 17:16 UTC on 2026-11-28) — the world pulse\'s government-label readers at simulation time';
 const THE_NAME = 'the name itself — the name is printed (its article and case: properFill), no kind is read';
 
 /** @type {Readonly<Record<string, { count: number, reason: string }>>} */
@@ -82,7 +81,6 @@ const EXEMPT = Object.freeze({
   'src/domain/seat/seatTable.js': { count: 1, reason: ROUTED4('a craft power by /craft|artisan/: kind.craftPower') },
   'src/domain/spatial/cultureDistance.js': { count: 1, reason: `${IDENTITY} (two towns under one governing name)` },
   'src/domain/summary/settlementQuickGuide.js': { count: 1, reason: ROUTED_R1('the guide\'s guild and estate clauses (powersNamed): kind.commerceGuild, kind.estate') },
-  'src/domain/worldPulse/militaryStrength.js': { count: 2, reason: A5_LIMIT },
   'src/domain/worldPulse/thievesGuild.js': { count: 1, reason: ROUTED4('a criminal power by CRIMINAL_NAME_RE (the world pulse): dmKind.guild, owner-only (K3-2 (5))') },
   'src/generators/density/applyDensityLaw.js': { count: 1, reason: GENERATION },
   'src/generators/factionDynamics.js': { count: 3, reason: GENERATION },
