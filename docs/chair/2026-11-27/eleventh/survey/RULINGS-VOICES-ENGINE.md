@@ -550,3 +550,22 @@ road says where they're going." D "Travellers. Always more travellers." (A line 
 `voicePlan.js:377`: a lint pins that every line holds all four.) The builder says how many already-printed inn quotes move
 because the pool grew.
 **(1)** cured by the builder's report: 19 versions declare `body`; the (J) test asserts the printed quotes; table and hash owed.
+
+### V-9 (4) AND (1) RE-RULED ON THE BUILDER's CATCHES; THE READER's ITEMS 5 TO 9 (03:59 UTC on 2026-11-29)
+**(4) THE ROAD WORDS ARE WITHDRAWN** (the 26 gap cards include the PUBLIC BATHHOUSE, C dp-town-43 and V dp-town-17; with no card
+word the line reaches every house of the family). **`inn-ordinary.9`, THE CHAIR's LINE AS IT NOW STANDS (the owner's to veto):**
+W "Strangers get the same welcome as anyone else here." T "Folk who only pass through rarely spend much." C "Not everyone passing
+through gives their real name." D "In, out, and never a thank-you."
+**(1) THE WORD:** the only power word holding `body: true` ('a body with members and meetings') also holds kinds (government,
+civic, merchant, craft, labor, religious, arcane): declared on eleven versions it moved 46 quotes on 44 C towns, only 2 of them the
+no-one-body cards (military, noble and watch powers lost lines true of them). RE-RULED: a new power word 'an organised body',
+`{ body: true }`, no kinds; all eleven take it; only the no-one-body cards move. By a new commit on 7ea229152.
+**THE READER's 5 TO 9 (its runs; none a stopper), sent to the builder:** (5) the test "STABLE UNDER A POOL EDIT … moves no speaks
+and no speaker" asserts the rule V-6 amended: on all saved records it fails on 40 of C's 900 and 32 of V's; re-stated as the true
+property and run on all 1,800. (6) V-6-b (ii)'s chains have three links (a temper heard; the tab's cap, 3 | 1; the floor, 2 | 1):
+the comment and the test say all three. (7) `cardsOf.js`'s head: the ruling power's rename moves the page in 433 | 410 towns and
+another card in 175 | 156; the `{seat}` fill moves no card: the head states the measured cause. (8) `fewestOf` reads no card
+word: real keepers can say two inn lines (table: 8) and one watch line (table: 7): corrected, re-printed. (9) the Institutions tab
+shows a ruined house's card whole and unmarked, its slot empty: said in the head; the prerelease list holds it.
+THE READER HAS CONFIRMED SO FAR: every number of the builder's table on both corpora; 180 rendered towns, 0 quotes moved without a
+ruling; the shares silent; 17 voices files 171 of 171; the sizes.

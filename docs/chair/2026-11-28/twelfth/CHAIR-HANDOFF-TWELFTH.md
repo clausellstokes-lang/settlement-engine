@@ -503,3 +503,10 @@ a shared page speaks as the surveyor, who does not know what is hidden. `PROPOSA
   round a table" ruled (one-elder and one-person seats refuse); TWO NEW CHAIR's LINES, EIGHT VERSIONS, FOR THE OWNER's VETO LIST:
   `crisis.rising.6` ("People still help whoever's hurt, whichever side they're on." …) and `inn-ordinary.9` ("Anyone on the road
   gets pointed the right way, and nothing charged for it." …): their words are in `survey/RULINGS-VOICES-ENGINE.md`.
+- 03:59 UTC on 2026-11-29: **VOICES: `inn-ordinary.9`'s WORDS CHANGED** (the road words false of a public bathhouse; now "Strangers get the same welcome
+  as anyone else here." …: TELL THE OWNER, his list held the road words); the `body` word re-ruled ('an organised body', no kinds);
+  the reader's items 5 to 9 sent (a test asserting the rule V-6 amended fails on 72 towns when run on all). **SURVEY:**
+  `samenessHideable` RULE 1 drops `crime wave` on a proof first. **POINT 125, RANGE-BUILD's INTERIM (plan to come): 56 of the 72
+  keys (224 of 288 lines) are BIRTH-drawn (`hash % len`, stored): appending to them MOVES BIRTHS; a view-time pick by rendezvous
+  rank moves about a quarter of the pages that print the branch, each only to a new line; records 0 of 1,200 so far.** No ruling
+  until its plan.

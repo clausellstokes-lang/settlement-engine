@@ -587,3 +587,11 @@ falls into disrepair for want of money") and v7 ("the upkeep never waits on it")
 empties 0; births 0; the variant count stays 3,191. WEALTHY v1 ("reserves deep enough") takes the same exclusion (moves 0 today; a
 planted red-first case). C1 v2 ("money to spare"), C1 v7 ("nobody counts the margin") and MODERATE v4 ("accounts still balance")
 are NOT in the class: they speak of what comes in, not of what is laid by; named as read and left.
+
+### `samenessHideable` RULE 1 AND THE CRIME WAVE (03:59 UTC on 2026-11-29; FINAL's sweep on eadebcbe2: 233 walkers each alone, 12 red: 8 the line's, 3 its own and cured, 1 for the chair)
+The walker counts `crime wave` among the crime facts a veil can hide, so Y2-b's vid 8 ("needs crime wave") is a hideable-house
+red; its bank must equal the reds exactly and its ceiling only falls. RULED (a) ON A PROOF FIRST: on every C and V town with a
+wave, each hideable house hidden in turn and all together, the door's answer to `crime wave` for the reader is unchanged; if any
+ask changes, STOP (the wave is hideable there; RULE 1 stands). If it holds: RULE 1 drops `crime wave`, the proof pinned beside the
+walker; the bank's existing "needs crime wave" rows leave by its own door, the ceiling falling. The ground: Y1-d (X-21b: a
+tension's existence is public) and the owner's surveyor principle.
