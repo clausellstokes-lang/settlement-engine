@@ -647,3 +647,20 @@ steps (pins by their doors; the two silent 719s to 720; every generated file; ev
 S-E-3-b, -c); proofs: records 0 of 1,800 against the line; the observed-shape gate exit 0; `tests/lint` only the line's rows;
 `tests/build`; the sizes; "JOIN TIP?". **THE READER's LAST READ** in two parts: FINAL's unjudged commits and TABLE's U2-b now; the
 join when its hash exists; then one verdict.
+
+### THE JOIN: MERGED AT 16870c52a; THE OBSERVED-SHAPE RE-FREEZE REFUSED; THE CURE ON THE JOIN (06:28 UTC on 2026-11-29)
+**MERGED (TABLE's own branch `lane/survey-table-wip-2026-11-28`, a fast-forward of b232f0dfc; the line 45e4e1f93 and FINAL's
+6c277c089 both ancestors):** 62d17b9cc (FINAL: four count-pin conflicts, each re-measured by its walker after `gen:dossier-prose`:
+`proseComposed` 3192; `proseEntryContradiction` 3660, 2952, 2952; `proseWiringCensus` 3192, histogram 7: 33, 8: 10; `proseWaveGate`
+720; the defense header 720) and 16870c52a (the line: three conflicts: `ruinFilterRoster`, both rows kept; `economicsTabFlow`,
+the line's `pickKeyOf` seed and the survey's `deskFactsOf`, each from its own side, 36 of 36: THE ONE PLACE THE TWO LANES' CODE MET
+BY HAND; the lighting register, re-taken by its door at the end). RECORDS ON THE JOIN AGAINST THE LINE: 0 of 1,800.
+`samenessHideable`'s bank as FINAL's, ceiling 247.
+**THE GATE:** the plain check stopped at an input drift (two generated leaves: FINAL's Very Safe v8, WAR-2 strained #2): the
+re-freeze by its door was ALLOWED by the chair; THE DOOR THEN REFUSED: "NEW publicProse on settlement — 1 read(s) … ceiling 0" at
+`src/domain/display/ownWords.js:63` (FINAL's S-D-Y1-e reading the stamp's `ownWords`): hidden behind the drift on FINAL's own tip.
+**RULED: TABLE cures it on the join, in this order of tries:** (1) if `publicProse on settlement` is already a declared
+explained-writer identity (the stamp is written at the save boundary, as `neighbourNetwork`), its own door
+`--write --raise-explained-writer`, as the rename lane did at ce0a02d5c; (2) if not: no declaration; `isOwnWords` asks the one
+reader of the stamp the inventory already knows; never a signature chosen so the detector sees nothing; (3) else stop for a
+governed step. LESSON: a plain check that stops at an input drift can hide a new row behind it.

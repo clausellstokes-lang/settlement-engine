@@ -792,3 +792,19 @@ accepted; the gate exits 0; 600 of 600 born towns' ticks unmoved on each column 
 the doubled role (C 17 lines on 8 towns, V 42 on 12) by ONE view-time helper used by every composer of a name with a role. K12
 (measure): a bracket-stripped possessive stored at birth survives the person's rename. The preview road
 (`campaignContentBindingSession.js:48`) decided by execution.
+
+### 124b: `dmOccupier`, `dmCreditor`; `ruler` / `body` / `office` ONLY ON THE GOVERNING POWER; THE UNSEATED ROW. 124c: K10 BUILT; K11 (06:28 UTC on 2026-11-29)
+**124b (RENAME-BUILD 2), THE DROP MEASURE** (the shared page rendered with one key dropped from every kind, on every town of C
+and V that holds it): `ruler`, `body`, `families`, `archetype`, `office`, `craftPower` each move a shared line; **`occupier`
+(12 | 9 towns) AND `creditor` (6 | 14) MOVE 0 LINES**: their shared-page readers run but print nothing they decide. RULED:
+`kind.dmOccupier`, `kind.dmCreditor`, owner-only (K3-2 (4)'s "read on the shared page" was true; "printed" was not). THEN: `ruler:
+"occupier"` replaced by the plain class on the 21 towns: 0 lines: on all 21 the occupier is not the governing power, and
+`rulerKindOf`, `rulingBodyOf`, `officesOf` read the GOVERNING row only: **`ruler`, `body` and `office` on a non-governing power
+have no reader at all, and travelled.** RULED: THE WRITER STORES THEM ONLY ON THE GOVERNING POWER. THE COUP: the seat row is
+re-formed and its kind dropped (A3); the winner stays non-governing; the new government is read from the seat's label before and
+after alike (A5's limit); BUT the unseated house's new row copied the kind whole: RULED: it keeps its kind less `ruler`, `body`,
+`office`. The lost leaderless line on shared pages: C 15 towns, V 9; owner pages 0 lines moved.
+**124c (RENAME-TAIL):** K10 BUILT (544c94545; proof 5d3b7352a): one leaf `domain/people/nameHoldsRole.js`; doubled lines C 17 to
+0, V 42 to 0; births identical. The preview road: after a rename the preview sample generates with the OLD name but a person sees
+neither: listed, left. **K11 CONFIRMED: A MAP-IMPORTED TOWN's FIRST TICK FORCES ITS EMERGENT STRESS AND OVERWRITES ITS RAW `_config`
+WITH THE RESOLVED ONE (4 keys to 32).** Not the rename's; a measured proposal with the TIP; its own small unit before 124c's reader.
