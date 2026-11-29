@@ -711,3 +711,11 @@ whole suite, the other ~220 tests/lint files, PDF, Foundry, gallery and fresh-sh
 Sonnet shards on 756a5bd6e0fe7c3832b4d5a41a9f9eb09f5ab4ad (SHARD LANDSURVEY 1 to 4: session_01ACmDYawyYoTCHKBtPfgo2h, _01ACmDYWfHbdPmzrk9SKDDnk, _01ACmDYZTo7w26hxvnNH3DQa,
 _01ACmDYXWcyCWH7HLuek5NDA; prompts `eleventh/shards/prompts/LANDSURVEY-k.txt`). They are compared against LAND124's shards (37cb31dfb, an ancestor of the line that differs from it in one
 test file). Then the fast-forward of `lane/join-2026-11-14` from 45e4e1f93 to 756a5bd6e (the line is an ancestor of the join), a LANDINGS row, and the CI read by name.
+
+## THE WHOLE SUITE ON 756a5bd6e — 23:56 UTC on 2026-11-29: THE LANDING IS HELD
+Four Sonnet shards: 1/4 21 failing of 10,227 (f227d0c67); 2/4 12 of 10,922 (171b31a20); 3/4 26 of 10,950 (308b22c84); 4/4 20 of 12,125 (6f74f071d). 79 distinct failing tests
+(`shards/LANDSURVEY/ALL-names.tsv`); 60 are LAND124's names; **19 are NEW** (`shards/LANDSURVEY/NEW-vs-LAND124.txt`): viabilityTruePage x8 (the survey's own file; draws
+moved), composeStateProse (variants 3192 vs 3191), corpusEcoTailGuards x2, tailCorpusDefGuards x2, dailyLifeAtoms (c), lastVariety item 1, stateProseKernel law 6,
+dossierPhoneFloorAllViews x2, saves.smoke. READER SURVEY JOIN's "STANDS" is SUSPENDED. TABLE is to find the cause (each file run alone on the join, the line and FINAL), cure
+each by its rule (legitimate pin moves by their doors with the reason; wrong index shifts fixed in code; no re-pinning to pass), send a new TIP, and run the four shards again.
+The chair's reading (PLAUSIBLE): a pool's variant count moved in the join (3192 vs 3191), so index-stable draws shift.
