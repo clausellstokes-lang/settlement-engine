@@ -1056,3 +1056,35 @@ guards their fact.
   Vitest already running on the machine (40 polls of 30 seconds, then "GAVE UP", exit 3). My own named-file Vitest runs (the
   mutants; two named files on 07b024fd8 and 3e182ebc9) are such runners. If it gives up, the whole suite never runs here and
   the push ends with nothing published; either way I do not touch it.
+
+## THE CHAIR's RULINGS, JUDGED WITH MY NUMBERS (question (3); each: RIGHT, WRONG, TOO WIDE, TOO NARROW or BLIND)
+- **13:45, PROSPERITY ("a line declares the atom its reader actually reads"; U1):** RIGHT. The guard line: 86,850 combinations, 0 of
+  the 69,480 with a band differ; records 0 of 1,800. `deep reserves` has one reader on the final record
+  (`nothingLaidBy.js :: deepReservesShown`, the Economic Survival row read Strong) and the assembly hands that same band to the
+  purse lines (`withSurvivalBand`); TABLE's own S-E-3 instrument finds 0 refused purse notes on its tip, and my 90-page sample agrees.
+- **13:45, MONEY:** C1#2, MODERATE#4, STRUGGLING#5, WEALTHY#3 and its fill line: RIGHT (v4 is the only line its nine towns admit; v5
+  is true in its three). **PROSPEROUS#1 AND #3: THE EXCLUSION DOES NOT CURE, TOO NARROW AS BUILT:** the towns it moved landed on v5
+  or v7, which say the same thing beside the same row, in C 15 of 22 | V 6 of 7; v5 and v7 print beside `nothing laid by` in C 49
+  | V 19 towns. (Or it was never needed: v1 says the money is SPENT, which a Weak row does not refuse.) BLIND to one pair:
+  WEALTHY v1 says "reserves deep enough" and declares the FOOD stores (`stores: ≥ 3`), not the new atom; 0 pages, reachable.
+- **15:45, FOOD:** RIGHT. F1's figures reproduce on the rendered base (408 | 283; 183 | 55); the stores reading agrees with the
+  atom in 1,800 of 1,800. "The PDF and Foundry do not print the tail": true; the builder's census stretched it to lines the PDF
+  does print (S4, C3, DS-DEF-3).
+- **15:45, SAFETY Y2:** TOO NARROW, twice. (a) DS-DEF-3 Very Safe: #2 and #3 beside a wave in all five V wave towns, #4 beside
+  organised crime (now Y2-b and Y2-c); and Y2-b as ruled leaves #1 (simulated: five of five land on it). (b) THE CALM POOL: C3
+  alone was excluded; a wave town prints a calm recent-change line in C 17 of 119 | V 22 of 122, before and after; the four pages
+  Y2 moved print a sibling that says the same.
+- **15:50, Y1's CONDITION (a tension hideable card by card):** WRONG in its premise (Y1-d, from my note of 20:06: 122 of 122).
+- **18:55 and 19:03, Y1-b:** BLIND to a DM's edit (the at-once of 22:53; Y1-e). Its words, for the owner's veto: 46 of 75 reader
+  lines read "The garrison and city watch keeps...".
+- **19:55, S-E-1 to S-E-6:** S-E-2 RIGHT (16 V descriptions; the veil walk 0 on them). S-E-4 RIGHT (C dp-hamlet-26: 3 open dots
+  to 2 on the owner's tab; a shared page 0). S-E-5 RIGHT (C dp-town-2 on eight surfaces; the 214 | 265 copies with no id are all
+  name-unique). S-E-6 RIGHT. S-E-3: the measure is the property ruled, for declared atoms the record alone answers, on the
+  OWNER's tabs (not a reader's page, not the PDF, not the 1,725 notes with a context atom); it reproduces. S-E-1: by the mutants,
+  below.
+- **19:56, Y1-c; 20:06, Y1-d:** RIGHT (the small places print "...keeps order here." / "Order holds here."; the five wave towns'
+  reader pages print (i); the veil walk 0).
+- **22:14, S-E-3's CURE:** RIGHT, and its count is right (8 stress lines stand on the join; the 2 NPC hooks are already held).
+- **22:18 and 22:32, S-E-4-b:** WRONG (no page mounts the state it cured); withdrawn at 23:13.
+- **23:00, S-D-Y1-e (P2):** AMEND (my answer of 23:51 and 00:00).
+- **23:13, Y2-b:** STILL TOO NARROW (#1). **Y2-c:** RIGHT in its two parts; its reach is 8 towns of V, not 2.
