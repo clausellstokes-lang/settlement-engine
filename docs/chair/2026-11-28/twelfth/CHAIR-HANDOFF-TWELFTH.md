@@ -639,3 +639,8 @@ guessable seed, old towns' maps (the owner's and the reader's differ today; maki
   2952; 720) and the observed-shape re-freeze allowed by its door; 124b: `dmOccupier`, `dmCreditor`, and `ruler` / `body` /
   `office` stored ONLY on the governing power (the drop measure: a key whose removal moves no shared line is not printed); IDS: A4,
   the carry matches by the BORN name on both sides; the leak's reader: 11 of 25 mutants survive on patch 6: a test for each.
+- 06:32 UTC on 2026-11-29: **THE IDS' DESIGN IS FINAL (54fa60fd9); the designer and its ruling reader are both done.** A4: the carry matches by the BORN
+  name, taken from the previous birth by position (the record holds no born name of a renamed row). THE BUILD waits for 124b's
+  landing; a fresh seat from that branch. THE JOIN: the observed-shape door refused FINAL's read of the stamp
+  (`ownWords.js:63`, `publicProse on settlement`): TABLE cures it on the join by the ruled order of tries. 124c: K10 built; K11 (a
+  map-imported town's first tick changes it) confirmed, a proposal with the TIP.

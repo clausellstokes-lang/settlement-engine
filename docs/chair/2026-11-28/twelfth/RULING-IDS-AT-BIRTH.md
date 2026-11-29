@@ -99,3 +99,19 @@ own domain; 0 ids on another entity, 0 duplicates, 0 removed ids reused (a match
 refused). The content oracle by the designer's own first-step check: about 10 µs a guess. Old towns' owner views: 0 of 1,260 moved.
 **RULED: the carry is IDS-2b, before the first uses; the match rule subject to the ruling reader's narrow read (asked).** The
 design seat ends when its STATE is pushed; THE BUILD STARTS AFTER 124b LANDS, by a fresh seat from `lane/ids-design-2026-11-29`.
+
+## A4: THE CARRY's MATCH ORDER (06:32 UTC on 2026-11-29; the ruling reader's second read at e77926ce4, "STANDS IF AMENDED: add A4"; the design amended at 54fa60fd9; BOTH SEATS ARE DONE)
+**THE READER's FINDING:** section 9's `carryIds` matched by kind, name and occurrence without saying WHICH name; the re-derive
+returns BORN names and a DM's rename is not re-applied by it, so a renamed governing power found no match and took a FRESH eid
+(85 of 85 C towns, 67 of 67 V); matching born names carries it 100%. Everything else in section 9 confirmed by its own runs.
+**RULED:** the carry matches by the BORN name on both sides.
+**THE DESIGNER's CORRECTION OF THE RULING's PREMISE, ACCEPTED:** the record holds NO renamed row's born name (no name is
+ledger-editable; a power's rename writes no ledger entry: K3-2 A1). So the born names come from THE PREVIOUS BIRTH (the re-derive
+under the layer before the edit), read by position: one more birth per re-derivation, on the owner's device. Its re-run (180 + 180
+towns, 3 world facts): the renamed governing power carried by the record's name 0 of 524 | 0 of 480; BY THE BORN NAME 524 of 524 |
+480 of 480; the precondition held 540 of 540 at both chain steps; where it fails the carry falls back to the record's names (a
+renamed row takes a fresh eid, never another's). A chain (second rename and second fact): 509 of 511 | 431 of 436, every miss a
+power removed and born again (a new eid by rule); 0 on another entity, 0 duplicates. Served or seedless records are never
+re-derived. The occurrence belt never fires on the corpora.
+**THE DESIGN IS FINAL FOR THE BUILD:** `lane/ids-design-2026-11-29` at 54fa60fd9 (`docs/chair/2026-11-29/ids/IDS-DESIGN.md`,
+STATE.md). THE BUILD's OWN READER JUDGES A4's mechanism on the built tree.
