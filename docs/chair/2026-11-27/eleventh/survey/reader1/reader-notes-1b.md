@@ -1516,3 +1516,29 @@ THE NEW SCRATCH JOIN (436129b01 + 034b34f99; the three conflicts resolved by sum
   commits move rendered on the join, the other 1,783 row files carried from the earlier join, whose records and pages do not
   move by the count above): presence banked 1, now 0; guild 3, now 1 (V dp-hamlet-84); prosperity 0; every other row 0;
   629,814 notes, 150,200 (23.8 %) unconfirmed.
+
+### AHEAD OF THE TIP: FINAL's S-E-1-b (9ba05e9cb) AND eadebcbe2, PRE-READ (written 04:39 UTC by `date -u`)
+
+Not asked yet (the chair's narrow ask named four commits; these two are after them). Done so the tip's read is short when it comes.
+- THE CHANGE (two source lines): `display/ownWords.js :: isOwnWords` answers TRUE for an audience that is neither `owner` nor
+  `reader` (the default fails closed: as stored); the PDF's guard line (`pdf/lib/viewModelBodySlices.js:198`) states `owner`.
+  A walker arm (`tests/lint/houseDescReader.walker.test.js` ARM 3): every call under src/ of `isOwnWords`, `deriveSafetyLine`,
+  `deriveGuardAssessment`, `safetyLineSaidOnce` must hold the word `audience`. eadebcbe2: three test timeouts only.
+- READ: the Defense tab is mounted once (`OutputContainer.jsx:738`, both props always passed) and `safetyAudienceOf` answers
+  `owner` only when both are exactly false, else `reader`: no page reaches the default.
+- FUNCTION LEVEL, EVERY SIXTH SAVED RECORD (150 | 150), 034b34f99 against eadebcbe2 (`scripts/an-laterfn-H.mjs`): unedited
+  safety and guard lines moved 0 on the owner's page and three reader pages; the stamp 0; the desk 0; crisis hooks 0; each
+  field edited and saved: NOT as typed 0 at both tips. No page moves.
+- THE PLANTS at eadebcbe2 (V dp-city-8, C dp-thorp-13, V dp-thorp-41, V dp-town-100): as at 034b34f99, both fields whole as
+  typed for owner and reader, the guard line in the PDF 4 of 4.
+- MUTANTS (set H, scratch tree at eadebcbe2):
+  | mutant | new reds | held by |
+  |---|---|---|
+  | `isOwnWords` with no audience answers FALSE | 1 of 451 | "THE DEFAULT FAILS CLOSED" (ownWordsStamp) |
+  | ... reads the ledger (the old default) | 1 of 451 | the same case |
+  | the PDF's guard line states NO audience | 1 of 63 | the walker's ARM 3 ALONE (no case reads the PDF's line) |
+  | the PDF's guard line states `reader` | 0 of 63 | NOT HELD: the walker asks that a caller say an audience, not which |
+  | the Very Safe leaf reads no audience as the owner's | 1 of 41 | F5-b (finalGatesHeld), V dp-city-104 and dp-city-26: my unheld mutant of the report is now held |
+  | the Defense tab hands `{ audience: undefined }` | 7 of 495 | verySafeLineFloor, by its towns (the walker itself would pass it) |
+  5 of 6. The one not held is small and of finding 2's kind: the owner's PDF would read the stamp of the last save in place
+  of the ledger.
