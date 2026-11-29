@@ -1355,3 +1355,30 @@ READ (no run):
   twice, for presence only.
 - `lib/saves.js`: every persisting path stamps from the record it writes (`publicProseForRow`); a compose that throws writes the
   row WITHOUT a stamp, and a reader's page then takes the fail-closed arm (as stored).
+
+### THE NARROW READ, SECOND RESULTS: ALL 19 PLANTS, THE SERVER, THE VERY SAFE POOL, THE CALM POOL (written 03:35 UTC by `date -u`)
+
+- THE PLANTS, ALL 19 TOWNS (V dp-city-8, dp-thorp-41, dp-town-100, dp-thorp-66, dp-thorp-4, dp-thorp-108, dp-metropolis-4,
+  dp-thorp-22, dp-village-58, dp-metropolis-89; C dp-thorp-12, dp-hamlet-26, dp-town-2, dp-village-0, dp-thorp-19, dp-thorp-13,
+  dp-thorp-32, dp-hamlet-33, dp-city-10), every editable field typed over, saved by the tree's own stamp, every surface:
+  the safety line WHOLE as typed on 19 of 19 owner pages and 19 of 19 reader pages; the guard line 19 | 19, and 19 of 19 PDFs.
+  THE VERBATIM PLANT (the stored sentence retyped through the ledger): "as typed for the owner, rewritten for a reader" 0 (at
+  3e182ebc9: 5); "rewritten on the owner's page though the ledger marks the field" 0. No other field of the fourteen settlement
+  paths or of an NPC, a house, a power, an event or a tension changes class against 3e182ebc9 (the Foundry's escaped apostrophes
+  and the Tonight sheet's shortened NPC goal are as before; a hidden criminal power's description and `economicDragDesc` are
+  not served to a reader, as before).
+- THROUGH THE SERVER (`scripts/an-serverown.mjs`: every twentieth saved record of C and V, 90 towns, both fields edited, saved by
+  the tree's stamp, six channels (the saved row, the gallery payload, a fresh share, the party link, the DM share, the full
+  projection), each run through `_gallery_sanitize_public_json` of `210_public_prose_text_projection.sql` in PGlite and then
+  read as a reader): `publicProse.ownWords` kept 90 of 90 on every channel; the safety line as typed 90 of 90 and the guard line
+  90 of 90, before the server and after it; the settlement's own ledger served after the server on 0.
+- THE VERY SAFE POOL AT THE TIP (the 75 V towns, rendered): one DS-DEF-3 line on every owner page and every reader page, the same
+  on both: #1 23, #2 13, #3 14, #4 7, #6 7, #7 6, #8 5; none empty. The five wave towns (dp-city-8, dp-city-104, dp-city-143,
+  dp-metropolis-8, dp-metropolis-89) all print #8, owner and reader.
+- THE CALM POOL, RE-MEASURED AT THE TIP (`an-calmwave` on the tip's own code, all saved records): `recentChanges.js` is not in
+  the four commits, and a wave town still prints a calm recent-change line in C 17 of 119 | V 22 of 122 (C1 2 | 1, C2 1 | 5,
+  C4 2 | 5, C5 5 | 5, C6 4 | 5, C7 3 | 1): the second half of my finding 5 is NOT BUILT. Rendered at the tip, V dp-city-143 (one
+  of the five), owner, reader and PDF alike: Daily Life "The place has gone about its business without upset for some while now."
+  and Defense "Jingang is still a safe place by any fair count, but there has been more theft and trouble of late than people
+  here are used to." (the new #8) and History "Crime is rising faster than those in charge can answer it". The new line makes
+  the old clash plainer on that page; it does not make it.
