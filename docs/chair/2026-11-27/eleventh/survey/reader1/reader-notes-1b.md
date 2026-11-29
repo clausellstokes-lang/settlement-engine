@@ -1141,3 +1141,29 @@ Scratch: `scripts/an-orgtell.mjs` (function level, all 1,800), `tools/hYcore.jsx
   "Merchant Guilds vs Thieves' Guild" (Overview), "Backs: Thieves' Guild ..." (Institutions). The line's page prints the like (C
   dp-city-3's chain row; "the criminal network" among dp-hamlet-76's powers; "Criminal opportunity: Elevated").
 - NOT RUN: any server path. A first run of the count ended after C with exit 0 and no V (not explained); V was run again alone.
+
+## THE MUTANTS OF TABLE's S-D (436129b01; `scripts/mutants.mjs T`; each cure's own files: 7 files, 397 cases for U2 and U3, baseline red 1, the line's; 4 files, 44 cases for U1, baseline red 0). TEN OF TEN HELD, EACH BY A CASE ON A TOWN OR ON THE GENERATOR's PRINTED LINE
+| mutant | the edit | new reds | the case that holds it |
+|---|---|---|---|
+| U2a | PROSPEROUS v3 loses `no place debt` (S-E-6) | 4 | `viabilityTruePage.test.js`: the declarations, and C dp-village-94's page |
+| U2b | WEALTHY v1 loses `no place debt` (S-E-6) | 5 | the declarations; V dp-city-126's page; WEALTHY#5's case |
+| U2c | C1 v2 loses `no place debt` | 4 | the declarations; C dp-thorp-113's page |
+| U2d | WEALTHY v5 loses `place debt` | 3 | WEALTHY#5's case |
+| U2e | WEALTHY v4 loses `nothing laid by` | 4 | WEALTHY#4's case and WEALTHY#5's (the town draws #4 where #3 stood) |
+| U2f | PROSPEROUS v1 loses `no nothing laid by` | 4 | the declarations; C dp-thorp-143's page |
+| U3 | STRUGGLING v5 back to colour | 3 | "printed on V dp-thorp-88 (owes), refused by `place debt` on C dp-..." |
+| U1a | the guard line resolved without the band | 5 | `upkeepHired.test.js`: the paid line; the charter hall's two; the purse lines |
+| U1b | `deep reserves` never answered | 3 | `census5bOffCensusDeclarations`; the charter hall's lead |
+| U1c | the short lines back on the prosperity rung | 4 | `upkeepHired.test.js`: the four purse lines |
+(Two of every U2 and U3 count are `proseWiringCensus`'s register cases, which red on any regenerated pool: not counted as holding.)
+
+## THE MUTANTS OF S-E-1 (FINAL at c76b07c6d), first on the gate's own three files (`finalGatesHeld.test.jsx`, `printRecord.test.js`, `finalLinesPrintGate.walker.test.js`: 14 cases, baseline red 0)
+- HELD: E1-F5 (`printRecordOf`, no audience read as the owner's) 1 new red; E1-F5b (the description reader's default) 1; E1-F9 (the
+  Tonight sheet from the stored record) 1; E1-F10 (the Plot Hooks tab ungated) 1; E1-F11 (Session Mode from the stored record) 1;
+  E1-session (Session Mode states no audience) 1.
+- **0 NEW REDS ON THE THREE FILES: the five callers that drop their stated audience** (so `printRecordOf` hands back the record AS
+  STORED and the gate is silently off on that surface): E1-pdf (`generateSettlementPDF.js`), E1-foundry (`SettlementDetail.jsx`),
+  E1-campaign (`CampaignFolder.jsx`, the campaign book and the world book), E1-search (`DossierSearchResults.jsx`,
+  `DossierSearchBar.jsx`), E1-table (`OutputContainer.jsx` hands `TableView` no audience). Each is being run on every test file
+  that names `printRecordOf` or its surface before I call it unheld.
+- E2-proj (a reader's description re-answered on the projection, not the floor): 2 new reds (13 files, 75 cases). HELD.
