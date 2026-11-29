@@ -7,7 +7,16 @@
  *
  * ── ⭐⭐ EIGHT IDENTITY DEFINITIONS LIVE HERE, AND ONLY ONE IS THE AUTHORITY ──
  *
- * `BASELINE_SCHEMA` is **46**: schema 45's tagged numeric heuristic-leaf envelope and tag law UNCHANGED, re-governed to
+ * `BASELINE_SCHEMA` is **47**: schema 46's tagged numeric heuristic-leaf envelope and tag law UNCHANGED, re-governed to
+ * THE RENAME TAIL's TWO SAVE-TIME WRITERS (point 124c; the twelfth chair's rulings of 21:28 and 21:33 UTC on 2026-11-29): TWO
+ * declarations of the save-time-writer class, `nameSetByOwner on settlement` (writer townRename.js :: renameTownInRecord, the
+ * owner's rename mark) and `type on eventLog` (writer store/settlementRenameHelpers.js, the canon chronicle's flavor rows,
+ * the rename's own record among them); the corpus never renames and never commits a flavor row. The roster 17 -> 19, the
+ * bank 79/53 -> 85/58: the two new rows (src/domain/townRename.js x1 each) and the identity's three ordinary rows
+ * (NarrativeArchivePanel.jsx x1, dossier/chronicleFeed.js x2, events/mutate.js x1) admitted TAGGED; nothing else moves. Its
+ * full rationale lives beside `RENAME_TAIL_TARGET_SCHEMA` in `migrate-observed-shape-readers.mjs`.
+ *
+ * `RETIRED_FORTUNE_MERITS_BASELINE_SCHEMA` is **46**: schema 45's tagged numeric heuristic-leaf envelope and tag law UNCHANGED, re-governed to
  * THE FORTUNE MERITS WRITER'S ADMISSION (the chair's ruling of 22:18 UTC 2026-11-20 on the fortune lane; FORTUNE U5a-CURE item 2, route B):
  * ONE declaration of the conditional-generator-branch class, `merits on breakdown` (writer fortune/fortuneMerits.js,
  * which writes the key only under the fortune law, `_fortuneLawVersion: 2`, which the corpus's CONFIGS never carry);
@@ -683,7 +692,10 @@ export const RETIRED_FINAL_PASS_BASELINE_SCHEMA = 44;
 /** The RETIRED last-close definition — schema 46's predecessor. Never redefined, never deleted, so a schema-45
  *  PREDECESSOR is still validated as schema 45. */
 export const RETIRED_LAST_CLOSE_BASELINE_SCHEMA = 45;
-export const BASELINE_SCHEMA = 46;
+/** The RETIRED fortune-merits definition — schema 47's predecessor. Never redefined, never deleted, so a schema-46
+ *  PREDECESSOR is still validated as schema 46. */
+export const RETIRED_FORTUNE_MERITS_BASELINE_SCHEMA = 46;
+export const BASELINE_SCHEMA = 47;
 /** The RETIRED exact per-site definition. Never redefined, never deleted. */
 export const RETIRED_EXACT_BASELINE_SCHEMA = 3;
 /** The RETIRED UNFILTERED heuristic-leaf definition — schema 5's predecessor.
@@ -1528,8 +1540,18 @@ export function validateSchema45Baseline(baseline) {
   );
 }
 
-/** The LIVE envelope validator, bound to `BASELINE_SCHEMA` (schema 46, the fortune merits writer's admission). */
+/** The RETIRED authority — schema 46's tagged envelope (the fortune merits writer's admission), re-governed by schema 47 to
+ *  the rename tail's two save-time writers. Re-bound to its own LITERAL. */
 export function validateSchema46Baseline(baseline) {
+  return validateLeafBaseline(
+    baseline,
+    RETIRED_FORTUNE_MERITS_BASELINE_SCHEMA,
+    { tagged: true },
+  );
+}
+
+/** The LIVE envelope validator, bound to `BASELINE_SCHEMA` (schema 47, the rename tail's two save-time writers). */
+export function validateSchema47Baseline(baseline) {
   return validateLeafBaseline(baseline, BASELINE_SCHEMA, { tagged: true });
 }
 
