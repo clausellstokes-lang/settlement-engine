@@ -773,3 +773,80 @@ an-dist.mjs, an-lighting.mjs, an-titles.mjs, q.sh: a serial queue, one heavy run
 ## 00:09 UTC on 2026-11-29: THE CHAIR's MESSAGE (queued 23:57 UTC on 2026-11-28) READ: the owner permits the commit my permission
 ## check refused at 22:30 UTC. ONE more try, in the plain form (the two paths staged by a plain `git add`, a plain `git commit`,
 ## then `git push`); if my permission check refuses again, THAT STANDS and I keep reporting by message.
+
+## 00:12 UTC on 2026-11-29: THE ONE PLAIN TRY PASSED: `git add` of the two paths, `git commit`: 732c9e077 (JOIN-READER-124.txt = (A)
+## as sent; reader-notes.md "THE SECOND SEAT" = these notes to this point). The lane pre-push hook runs three gates (about four
+## minutes): the queue is gated (gate1 at the head of batchP; f-lint and the mutant comparison moved behind it) so the push
+## runs alone after ren-fin-V. No pull request.
+
+## (C) DRAFT, THE CHAIR's RULINGS AGAINST WHAT I EXECUTED (written 00:16 UTC on 2026-11-29; K1b-8 waits for its commit)
+- K2-4 RIGHT: deepCloneHotPath 3 of 3; no rename hash of the 1,800 births moved against 864b6e493.
+- K2-5 RIGHT: the observed-shape door exit 0 on line, join and final tip; the frozen inventory byte-identical.
+- K2-6 RIGHT: preloads 7; every size reproduced on my builds (first paint, the four workers, the engine).
+- K2-7 RIGHT: the mutant reds the re-pointed case (27 passed, 1 failed); dp-thorp-13 is green with and without the line's cures.
+- K-REG-2 (1) RIGHT in its acceptance (every figure by its own library; K1b the only cause); its sentence too short: by entry
+  103 introductions leave and 108 come (roads 85 for 85). K-REG-2 (2) RIGHT on the cases, BLIND to the census's sight (K1b-7).
+- K1b-5 RIGHT: the floor arm is red under M4. K1b-6 TOO NARROW by one case (THE SET's second), as K1b-8 now says.
+- K1b-7 RIGHT: one deleted case reds the walker on 37cb31dfb (32200 against 32201); the register equals my dump.
+- K2-9 RIGHT: 34 of 34; (b)'s limit is that it is silent (the name changes, a home holding the range keeps the old name) and
+  no born record can reach it (0 files of the tree hold the range).
+- K2-10 RIGHT that it stops no landing (on the line no rename reaches the AI copy: executed). K2-11 RIGHT (on the line the old
+  name is served 12 of 12 AND printed 12 of 12; on the join served 12 of 12, printed 0).
+
+## THE QUEUE FROM 00:13 UTC on 2026-11-29 (how the rest runs; one heavy run at a time)
+- batchF ends with ren-fin-V (the renames on 200 V towns, final tip). The push's own gates then run ALONE (the queue holds at
+  gate1). After the push: tools/q2.sh on tools/batchQ.jobs (the same serial queue with a priority file, tools/prio.jobs, read
+  afresh before every job: the landing's tip jumps the line when its commit comes; tools/land.sh <sha> makes its four trees
+  and queues sec, M4, M5, the walker and the deleted case). The order: the pages of 120 C births on the line, T0j (every K1
+  and K1b key off) and T1j (K1b off); the wider mutant comparison; `tests/lint` whole on 37cb31dfb; K1b off on the 55 touched
+  test files (t1f = 37cb31dfb with the gate off); the five draw walkers with K1b off on the line's registers; the renames on
+  V on the LINE (the same harness, for what is new and what is old); then the pages of all 900 C births on the four trees.
+- A HARNESS ARTIFACT FOUND IN MY RENAME RUN (not a finding): a person whose name holds an apostrophe ("Caoilfhinn O'Brien")
+  shows 4 lines "moved" on Foundry's pages because my put-back wrote the apostrophe raw where Foundry prints `&#39;`. Fixed in
+  tools/h124r2.jsx (both sides unescaped, as the first seat did); those towns are re-run with it.
+
+## A QUESTION NO ONE HAS EXECUTED (raised 00:23 UTC on 2026-11-29): A TOWN THAT HAS LIVED
+- `build/M3-K2-stored.md` is titled "WHERE A BORN TOWN STORES ITS OWN NAME": K2's homes and its hazards (the name inside
+  another stored name: 0 of 1,800) were measured on BORN records, as K2-11's custom name showed for the config. The first
+  seat's runs and mine rename born towns too. A town at canon that the world pulse has advanced holds event prose no birth
+  holds. tools/adv-measure.mjs (plain node, the tree's own modules): the executed corpus's own producer 2
+  (`scripts/lib/observed-shape-corpus.mjs`: its CONFIGS x SEEDS = 16 towns at canon, every simulation flag lit but the epoch,
+  `simulateCampaignWorldPulse` one month x 12), then per advanced record: the leaves holding the town's own name, born
+  against advanced, by path; after `renameTownInRecord`: the leaves that still hold the old name, any stored name rewritten
+  inside a home, the rename back; and the campaign's own stores (wizardNews, worldState, the regional graph, the save's
+  campaignState). Queued first after the push, on the final tip and on the line.
+
+## (D) DRAFT: WHAT THE JOIN's COMMITS CHANGE THAT THEIR MESSAGES DO NOT SAY (written 00:28 UTC on 2026-11-29)
+- c5bf2d887 (the wiring census): "which two the producer index counts is not traced". TRACED: `producerCitations` walks
+  src/generators and src/domain: + `domain/display/pickKey.js` and `domain/townRename.js` (`lib/wholeWord.js` is outside it).
+- 06e333035 (the lighting census): names the five new test files for `files` 3,829 -> 3,834 and leaves "the other figures" to
+  the diff. They were: parked 509 -> 511 and titles 32,170 -> 32,123: TWO FILES' CASES LEFT THE CENSUS (K1b-7's subject;
+  cured at 31c45dbfb: 509 and 32,201).
+- 0b7ddf8c0 (writer-reach): says the six surface reaches and the scan stats; of its 156 moved leaves 141 are
+  `darkUnregistered[i].rows` COUNTS (42 up, 99 down), not said (no identity in or out; no verdict digest moved).
+- edc9dae70 (K-REG-2): "five introductions, all into one standing home": by entry 103 leave, 108 come (roads 85 for 85).
+- The delta 1fd9cf0de..37cb31dfb: no commit changes a file its message does not name.
+
+## THE LANDING's TIP IS ON THE JOIN BRANCH: 6c270dcfb (fetched 00:28 UTC on 2026-11-29; committed 00:15; parent 37cb31dfb)
+- READ WHOLE: six files: the security test (+20), JOIN.md (+8: my word on the re-record, the roads' 85), K1-REPOINTS.md (+13),
+  three results files. `git rev-parse <sha>:src` 7df2a41c40f2 on both, `:scripts` 95fec81255d3 on both: THE SOURCE IS
+  37cb31dfb's TO THE BYTE. The test change: THE SET's SECOND case reads trad-plant2-town-latin-1 with the same plant (its
+  own `t1`, `stripped1`, `veiled1`, bound to the case's old names inside it), its title unchanged, its three old lines
+  (the rows; applyVeil; by hand) word for word; four premise expects added (0.10.0; the full record holds the market; the
+  floor does not; a catalogue market in the plant's place draws a rite on the market). The first case untouched.
+- MY TREES AT 6c270dcfb: land (clean), l4 (+ M4), l5 (+ M5), lc (the denylist case deleted); their five runs are the first
+  priority jobs of the queue (the security files; M4; M5; the lighting walker with deepClone, the search file and the rename's
+  file; the walker with one case deleted).
+- THE QUEUED COMPARISONS NOW READ THE LANDING's TIP on their final side: the mutant comparison's clean, M4 and M5 runs on
+  land / l4 / l5, M6 and M7 on x6f / x7f moved to 6c270dcfb (the one-line patches kept); `tests/lint` whole on land
+  (6c270dcfb); K1b off on the 55 touched files on t1f moved to 6c270dcfb.
+
+## THE RENAMES ON V, PARTIAL (179 of 200 towns read at 00:32 UTC on 2026-11-29; final tip; tools/h124r.jsx)
+- T: beyond the name 0 on the ASCII-initial towns; the two non-ASCII-initial (dp-town-27 Ögedeiabad, dp-metropolis-1
+  Ögedeibash) gain their desk blocks (the older ASCII defect, K5). The old name printing 0; live = row 179; back 179.
+- P "moved" on 8 towns: 7 are my put-back's artifact (an apostrophe in the name against Foundry's `&#39;`); the eighth, V
+  dp-city-21 Yurtkul, is a born person NAMED "Senggum Chagatai (the senior guild master)": Foundry escapes the brackets (my
+  artifact again), AND on the owner's Institutions and Power tabs, the shared Institutions tab and the PDF the renamed person
+  gains ", the senior guild master" ("Head · <name>, the senior guild master"): the view leaves the role out while the name
+  itself holds it. A view's rule on the name's own words, not a pick. To be read on the line too (ren-line-V).
+- NOSEED 0 of 179. TBEFORE: the old name on the stale stamp 179 of 179; beyond the name 176 (the share lane's (10)).
