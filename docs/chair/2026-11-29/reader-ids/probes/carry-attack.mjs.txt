@@ -1,0 +1,82 @@
+// READER IDS-DESIGN (narrow read): attack the carry rule (kind+name+occurrence) with my OWN reimplementation.
+// Edge cases the chair named: (1) a DM-renamed row then re-derived; (2) two rows of one name+kind; (3) removed-then-reborn;
+// (4) occurrence stability on removal; plus R4's headline (0 on another entity, honorific carried==name) cross-checked.
+export async function setup({ imp }) {
+  const ei = await imp('src/domain/entityIds.js');               // my stretched writer (idsKeyOf/eidFor)
+  const dm = await imp('src/domain/edit/dmLayer.js');
+  const fd = await imp('src/domain/edit/fieldDeclarations.js');
+  const wf = await imp('src/domain/worldFactOptions.js');
+  const mt = await imp('src/data/monsterThreat.js');
+  const st = await imp('src/data/stressTypes.js');
+  const rd = await imp('src/data/resourceData.js');
+  const pl = await imp('src/generators/pipeline.js');
+  const rp = await imp('src/domain/rulingPower.js');
+  const fr = await imp('src/domain/factionRename.js');
+  const cd = await imp('src/domain/people/cardDoor.js');
+  const cp = await imp('src/domain/people/cardPowers.js');
+  const OPTION_SETS = { terrain: wf.TERRAINS, monsterThreat: mt.MONSTER_THREAT_TIERS, culture: wf.CULTURES, stressors: Object.keys(st.STRESS_TYPE_MAP), resources: Object.keys(rd.RESOURCE_DATA) };
+  const DECLARATIONS = { declarationsFor: fd.declarationsFor, worldFactOptions: (f) => OPTION_SETS[f] ?? [] };
+  return { ei, dm, pl, rp, fr, cd, cp, OPTION_SETS, DECLARATIONS };
+}
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const facs = (s) => (s?.powerStructure?.factions || []).filter(Boolean);
+// MY carry (independent): match surviving rows by kind+name+occurrence, carry eid; fresh for the rest in the rederive domain.
+function myCarry({ ei, rp }, before, after, seed, tag) {
+  const K = ei.idsKeyOf(seed);
+  const issued = new Set([...(before.institutions||[]).map(h=>h.eid), ...facs(before).map(p=>p.eid)].filter(Boolean));
+  const taken = new Set(); let matched = 0, fresh = 0;
+  const pass = (oldRows, newRows, kind, nameOf2) => {
+    const occ = (rows) => { const m = new Map(), c = new Map(); rows.forEach((r,i)=>{ const k=nameOf2(r); const n=c.get(k)||0; c.set(k,n+1); m.set(`${k}#${n}`, i); }); return m; };
+    const om = occ(oldRows), nm = occ(newRows); const usedOld = new Set();
+    for (const [k, ni] of nm) { const oi = om.get(k); if (oi===undefined || usedOld.has(oi)) continue; newRows[ni].eid = oldRows[oi].eid; taken.add(oldRows[oi].eid); usedOld.add(oi); matched++; }
+    newRows.forEach((r, ni) => { if (typeof r.eid === 'string' && taken.has(r.eid)) return; if (nm.size && [...nm.values()].includes(ni) && newRows[ni].eid && taken.has(newRows[ni].eid)) return;
+      // row unmatched if its eid wasn't set by a carry this pass
+      if (usedOldHas(newRows, ni, taken)) return; });
+    // simpler: mark fresh = rows whose eid is not in taken
+    newRows.forEach((r, ni) => { if (r.eid && taken.has(r.eid)) return; let id = ei.eidFor(K, kind, `rederive|${tag}|${ni}`); for (let k=2; taken.has(id)||issued.has(id); k++) id = ei.eidFor(K, kind, `rederive|${tag}|${ni}`, `|${k}`); r.eid = id; taken.add(id); fresh++; });
+  };
+  pass(before.institutions||[], after.institutions||[], 'house', (h)=>`h:${h.name}`);
+  pass(facs(before), facs(after), 'power', (p)=>`p:${rp.nameOf(p)}`);
+  return { matched, fresh };
+}
+function usedOldHas(){return false;}
+const honorByCard = ({ cd, cp, rp }, s) => new Map((s.npcs||[]).map((c)=>{ const inst = cp.cardInstitutionOf(c); if(!inst) return null; const e = inst.kind==='power' ? facs(s).find(f=>rp.nameOf(f)===inst.name)?.eid : (s.institutions||[]).find(h=>String(h?.name||'')===inst.name)?.eid; const card = e ? {...c, institution:{...c.institution, key:e}} : c; return [c.id, `${inst.kind}:${inst.name}\u0001${cd.cardHonorificOf(card, s)}`]; }).filter(Boolean));
+
+export default async function probe(ctx) {
+  const { born, row, i, generateSettlementPipeline, birthConfig, ei, dm, pl, rp, fr, OPTION_SETS, DECLARATIONS } = ctx;
+  const ENGINE = { run: generateSettlementPipeline, getStepMeta: pl.getStepMeta };
+  const config = birthConfig(row.config);
+  const out = { seed: row.seed, size: row.size };
+  const gov = rp.governingFactionOf(born); if (!gov) { out.noGov = true; return out; }
+  const govEidBorn = gov.eid, govNameBorn = rp.nameOf(gov);
+  // find a world-fact field that actually changes the roster
+  const pickField = () => { for (const [f, pool] of [['terrain', OPTION_SETS.terrain],['monsterThreat',OPTION_SETS.monsterThreat],['culture',OPTION_SETS.culture]]) { const cur = f==='terrain'?born.config?.terrainType:born.config?.[f]; const next=[...pool].find(v=>v!==cur&&v!=='auto'); if(next) return [f,next]; } return null; };
+  const fn = pickField(); if (!fn) { out.noField = true; return out; }
+  const [field, next] = fn; out.field = field; out.to = next;
+  const layer = { roots: { [`worldFact:world:${field}`]: next }, worldFacts: {}, minted: {}, phantoms: {} };
+  // ===== EDGE 1: a DM-RENAMED governing power, THEN a re-derivation. before = the renamed STORED record (keeps born eid). =====
+  const stored = clone(born); fr.applyFactionRenameToSettlement(stored, govNameBorn, 'The Ashen Compact', { storeKind: true });
+  const storedGov = facs(stored).find(f => f.eid === govEidBorn); out.renameKeptEid = !!storedGov && rp.nameOf(storedGov) === 'The Ashen Compact';
+  try {
+    const derived = dm.rederive(clone(stored), config, layer, ENGINE, DECLARATIONS).record;
+    if (derived) {
+      // the derived record has BORN names (rederive re-runs the pipeline; the rename is a plain root, not re-applied here)
+      const derivedGovByName = facs(derived).find(f => rp.nameOf(f) === govNameBorn);     // born name present?
+      const derivedGovRenamed = facs(derived).find(f => rp.nameOf(f) === 'The Ashen Compact');
+      out.derivedHasBornName = !!derivedGovByName; out.derivedHasRenamed = !!derivedGovRenamed;
+      // carry with before = the RENAMED stored record (the realistic rederive input), after = derived (born names)
+      const car = clone(derived); myCarry(ctx, stored, car, row.seed, `${field}:${next}`);
+      const carGovByBornName = facs(car).find(f => rp.nameOf(f) === govNameBorn);
+      out.renamedGovEidCarried = !!carGovByBornName && carGovByBornName.eid === govEidBorn;   // did the governing row keep its born eid?
+      out.renamedGovEidFresh = !!carGovByBornName && carGovByBornName.eid !== govEidBorn;
+      // compare: carry with before = the BORN record (if the rename were matched on born name instead)
+      const car2 = clone(derived); myCarry(ctx, born, car2, row.seed, `${field}:${next}`);
+      const car2Gov = facs(car2).find(f => rp.nameOf(f) === govNameBorn);
+      out.bornMatchGovEidCarried = !!car2Gov && car2Gov.eid === govEidBorn;
+    } else out.rederiveNone = true;
+  } catch (e) { out.err1 = String(e?.message||e).slice(0,160); }
+  // ===== EDGE 2/4: two rows of one name+kind (occurrence) and its stability on removal =====
+  const names = (born.institutions||[]).map(h=>h.name); const dupName = names.find((n,ix)=>names.indexOf(n)!==ix);
+  out.hasDupHouseName = !!dupName;
+  return out;
+}

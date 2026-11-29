@@ -228,3 +228,66 @@ after it. The order is sound.
 - The goldens' re-record and the edge-bundle rebuild (I build nothing) — PLAUSIBLE from the design's 5.2.
 - Lineage and the stored-veil-delta counts (no hosted database) — PLAUSIBLE / out of reach.
 - GPU rates are ESTIMATE (order of magnitude), not measured on hardware.
+
+---
+
+# SECOND READ — attacking the design's amending commit eed0ee5e6 (§9), 2026-11-29
+
+The chair ruled on my first verdict and the designer met it in §9 (R1–R6, incl. the carry as IDS-2b). The chair sent me
+to ATTACK §9's carry rule, not take it. I reimplemented the carry independently (`probes/carry-attack.mjs.txt`, my own
+`myCarry`, not the designer's) and ran the edge cases.
+
+## ONE NEW FINDING — the carry's match ORDER (a STANDS-IF-AMENDED item, not a stopper)
+§9's `carryIds` matches a surviving row by **kind + name + occurrence**. It does not say WHICH name (the born name or the
+DM's current one) nor WHERE the carry sits relative to the store re-applying the DM's name edits. The designer's own R4
+run used `before = the BORN record` (no DM rename), so it never hit this. W-10's whole premise (K8) is that a **rename**
+is the common case the ids exist to survive — so a DM who renames a power and THEN changes a world fact (re-derive) is
+exactly the path the ids must hold across.
+
+**CONFIRMED (`probes/carry-attack.mjs.txt`, 90 C + 90 V towns, every 10th, with a governing power):**
+- `rederive` re-runs the pipeline, so the re-derived roster carries the **born** names again; the DM's rename is a plain
+  root, not re-applied by `rederive` (my run: `derivedHasBornName` true, `derivedHasRenamed` false).
+- Carry with `before = the DM's RENAMED stored record` (the realistic rederive input) vs the born-name derived rows:
+  the renamed governing power **loses its eid — FRESH on 85 of 85 C, 67 of 67 V** of the towns whose roster kept the born
+  gov name (the rest are runs where the world-fact change itself replaced the governing power — genuinely new). Its
+  eid-keyed picks (honorific, voices) then re-deal — the "a rename keeps the page" guarantee **breaks** for a
+  renamed-then-reconfigured town.
+- Carry matched against the **born** record instead carries the eid on **85/85 C, 67/67 V**. So the mechanism is sound;
+  only the match ORDER is unstated.
+
+**THE AMENDMENT (numbered, continuing the first read):**
+- **A4 — state the carry's match order.** The carry must match on the name both records share at carry time: either
+  (a) run `carryIds` AFTER the store re-applies the DM's name edits to the re-derived record (both sides carry the
+  current name), or (b) match the carry against the record's ORIGINAL born names on both sides and re-apply renames
+  after. As §9 is written (carry inside `rederive`, before re-apply), every renamed surviving entity loses its eid.
+  Fix the spec to say which; the mechanism already works once the order is right.
+
+## §9's OTHER CLAIMS — CONFIRMED / corroborated
+- **R4 headline (0 ids on another entity carried; honorific carried == name):** the designer's committed raw
+  (`results/raw/rr-*.jsonl`, 540 runs/corpus) shows 0 on another entity, 0 dup, 0 removed-id reused; my independent
+  carry reproduces the born-match carry (gov eid carried 100% under born-match), so the mechanism is CONFIRMED for the
+  no-rename case. The honorific-by-index is ~50× worse than the name on C (2,265 vs 40) — so the carry genuinely must
+  land in this release, as §9 places it (IDS-2b before the first uses).
+- **The occurrence disambiguator never fires in practice:** 0 towns of 180 have two houses of one name (my run). It is a
+  safety belt, untested by real corpus data — fine, but note it rests on house names being unique.
+- **R2 (the content floor):** my first-step replay is **~5.5–5.9 µs/guess** (C-style no priority roll, V-style five
+  rolls); the designer measured ~9.5–10.6 µs (a fuller compare-and-reject over 20k seeds). Both µs-scale: SAME
+  conclusion — the entropy raise (2^67) is the wall, the stretch round-count is a performance choice. The designer's
+  owner-sentence table (5 min / 6 months / 32 yr … by what the attacker knows of the mint) follows; owner's to read.
+- **R3 (coup keeps the seat eid):** matches my first read (266 C / 351 V relabelled under a kept id, 0 lost, 0 dup);
+  stated for the owner's golden signing. OK.
+- **R5 (IDS-8 new vs old):** by construction `viewSeedOf` returns `_seed ?? id` for an old (`s_…`) town, identical to
+  today, so the owner's old-town views cannot move (the designer measured 1,260/1,260); a new (`t_…`) town seeds both
+  pages from its stored random id, so owner==reader exactly as my first read's `readerEqOwnerById` (99/180 C, 112/180 V,
+  the rest differ only by what the veil hides). The old-town reader≠owner map mismatch is the NAMED LIMIT — correct.
+- **Q7 (addresses on names):** `entityIdFor` takes `entity.id`; `eid` is not `id`; nothing moves. Confirmed; no stored
+  eid reference crosses a re-derivation this release, which is what makes the Q6 deferral (now IDS-2b) consistent.
+
+## WHAT I DID NOT RE-RUN (PLAUSIBLE)
+The voices "worse in 72 / better in 60" (voices tree `f3d2c0009`, not cut): the designer's shared-ranking explanation is
+consistent with a new row's fresh key perturbing the plan either way, and my data shows surviving-row keys are equal —
+but I did not independently run the voices tree, so whether a SURVIVING row's carried eid ever re-ranks for a reason
+other than a new row is PLAUSIBLE, not CONFIRMED. The removed-then-reborn and import edges I reasoned (a reborn row has
+no match in `before` → fresh id; an import drops `_seed` and carries its eids, mints nothing) but did not run to numbers.
+
+## SECOND-READ VERDICT: STANDS IF AMENDED (add A4 — state the carry's match order). The core and every other §9 claim hold.
