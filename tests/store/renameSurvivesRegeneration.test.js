@@ -42,6 +42,8 @@ import { poolValues } from '../../src/domain/edit/pools.js';
 import { migrateConfig, renameDetailSettlement } from '../../src/components/settlements/helpers.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
+import * as settlementsHelpers from '../../src/components/settlements/helpers.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 
 const SAVE_ID = 'save-1';
 const NOW = '2026-09-23T12:00:00.000Z';
@@ -159,5 +161,54 @@ describe('(f) the reader carries the record\'s name over the column\'s', () => {
     const viaColumn = generateSettlementPipeline(structuredClone(world._config), null, { seed: world._seed, customContent: {} });
     expect(viaReader.name).toBe(world.name);
     expect(JSON.stringify(strip(viaReader))).toBe(JSON.stringify(strip(viaColumn)));
+  });
+});
+
+/**
+ * "APPLY SAVED CONFIGURATION & REGENERATE"'s form (`SettlementsPanel.jsx :: onLoad`): the one reader's form where the helpers
+ * module exports it (point 124c (D)), else the panel's own rule as it stands at d41511438 (`settlement._config || config`).
+ * @param {{ settlement?: any, config?: any }} data
+ */
+const applySavedForm = (data) => migrateConfig(typeof settlementsHelpers.applySavedConfigOf === 'function'
+  ? settlementsHelpers.applySavedConfigOf(data) : (data.settlement?._config || data.config));
+
+describe('(g) a town NEVER renamed: its tick writes no name, and the Library\'s regeneration draws as the base does (point 124c (C))', () => {
+  // READER 124c's three generated towns (results/c-regen-unrenamed-tick-*.jsonl): a born library save, no rename, one tick.
+  it('the first decree tick leaves the config homes as born, and the form is the born form (3 towns)', async () => {
+    await loadGenerationLawPayloads();
+    const towns = [
+      { seed: 'golden-master-v3', config: { ...CONFIG } },
+      { seed: 'dp-town-2', config: birthConfig({ settType: 'town' }) },
+      { seed: 'dp-city-21', config: birthConfig({ settType: 'city' }) },
+    ];
+    /** @type {string[]} */ const failures = [];
+    // seed-loop: collected — the tick is awaited, so the helper (synchronous only) cannot hold it: each town's checks run in a try and push into `failures`, asserted once after the loop
+    for (const { seed, config } of towns) try {
+      const world = generateSettlementPipeline(config, null, { seed, customContent: {} });
+      const store = makeStore({ config: structuredClone(world._config), world });
+      const before = applySavedForm({ settlement: world, config: world._config });
+      const staged = stageAndTick(store);
+      const out = await applyRosterDecreesAtTick(store.getState, store.setState, { saveId: SAVE_ID });
+      expect(staged.ok && out.ok && out.rederived, `${seed}: the premise: the tick re-derived the town`).toBe(true);
+      const after = store.getState().settlement;
+      expect(after.name, `${seed}: the premise: the town keeps its born name`).toBe(world.name);
+      expect([after.config?.customName, after._config?.customName], `${seed}: the tick wrote no name into the config homes`).toEqual([world.config?.customName, world._config?.customName]);
+      const save = store.getState().savedSettlements[0];
+      expect(applySavedForm({ settlement: after, config: save.config }).customName, `${seed}: the form after the tick`).toBe(before.customName);
+    } catch (e) { failures.push(`${seed}: ${String(/** @type {Error} */ (e)?.message ?? e).split('\n')[0]}`); }
+    expect(failures, 'a never-renamed town on every one of the three').toEqual([]);
+  }, 600_000);
+  it('the reader carries no name for a born town', () => {
+    const { world } = WORLDS.generated;
+    const state = { savedSettlements: [{ id: SAVE_ID, config: structuredClone(world._config) }] };
+    expect(editSlice.storedConfigFor(state, SAVE_ID, world).customName, 'a born town: the base\'s own config').toBe(world._config.customName);
+  });
+  it('the reader carries the name only while the owner\'s mark equals the record\'s name (the chair\'s condition (a), 21:20)', () => {
+    const { world } = WORLDS.generated;
+    const state = { savedSettlements: [{ id: SAVE_ID, config: structuredClone(world._config) }] };
+    const stale = { ...structuredClone(world), name: 'Fordwick', nameSetByOwner: NEW };
+    expect(editSlice.storedConfigFor(state, SAVE_ID, stale).customName, 'the mark names another name: nothing carried').toBe(world._config.customName);
+    const marked = { ...structuredClone(world), name: NEW, nameSetByOwner: NEW };
+    expect(editSlice.storedConfigFor(state, SAVE_ID, marked).customName, 'the mark equals the name: carried').toBe(NEW);
   });
 });
