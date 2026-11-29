@@ -1,0 +1,23 @@
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { S, count } from './lib.mjs';
+const base = new Map(JSON.parse(readFileSync(`${S}/probe/dl-base.json`, 'utf8')).map((r) => [r.id, r]));
+const inj = JSON.parse(readFileSync(`${S}/probe/dl-inj.json`, 'utf8'));
+const ga = await import('/home/user/settlement-engine/src/domain/display/governanceAccount.js');
+const rec = (id) => { const [c, seed] = id.split(':'); return JSON.parse(gunzipSync(readFileSync(`${S}/corpus/${c}/${seed}.json.gz`)).toString('utf8')); };
+let reach = 0, wins = 0, reachP = 0, winsP = 0; const ex = []; const bySize = new Map();
+const labP = new Map(), labL = new Map(); const exP = [];
+for (const r of inj) {
+  const b = base.get(r.id); if (!b.legit && !b.power) continue;
+  const R = rec(r.id);
+  const sub = (R.economicState?.incomeSources || []).find((s) => /Barter and in-kind exchange/.test(String(s.desc)));
+  const label = R.powerStructure?.publicLegitimacy?.label;
+  if (b.legit) { count(labL, label); if (sub) { reach++; count(bySize, r.size); if (r.legit?.id === 'L16') { wins++; ex.push(`  ${r.id} ${r.size} ${r.name} (pop ${R.population}): "${r.legit.said}" | Economics tab, Income Sources: "${sub.source}: ${sub.desc}"`); } } }
+  if (b.power) { const topIsGov = b.governing.includes(b.topPower.name); if (topIsGov) count(labP, label); if (sub) { reachP++; if (r.power?.id === 'P16') winsP++; }
+    if (r.power?.id === 'P15' && topIsGov && (label === 'Legitimacy Crisis' || label === 'Contested') && exP.length < 5) exP.push(`  ${r.id} ${r.size} ${r.name} [${label}]: DAILY LIFE "${r.power.said}" | POWER TAB "${ga.governanceAccountOf(R).text}"`); }
+}
+console.log(`legitimacy branch reached with a printed "Barter and in-kind exchange" income row: ${reach} of 688 ${JSON.stringify([...bySize])}; L16 wins there: ${wins}`); console.log(ex.join('\n'));
+console.log(`power branch reached in such towns: ${reachP}; P16 wins there: ${winsP}`);
+console.log('legitimacy label where the legitimacy branch prints:', JSON.stringify([...labL]));
+console.log('legitimacy label where the power branch prints and the top power governs:', JSON.stringify([...labP]));
+console.log(exP.join('\n'));

@@ -1,0 +1,10 @@
+// The printed state prose of every born town (the tree's own buildPrintProse), saved once for the contradiction reads.
+import { writeFileSync } from 'node:fs';
+import { towns, S } from './lib.mjs';
+const T = process.argv[2]; const OUT = process.argv[3];
+const { buildPrintProse } = await import(`${T}/src/domain/display/stateProse/printProse.js`);
+const dens = await import(`${T}/src/domain/density/densityCreateBoundary.js`); await dens.loadGenerationLawPayloads();
+const out = {}; let err = 0;
+for (const t of towns()) { try { out[t.id] = buildPrintProse(t.rec, {}); } catch (e) { err++; out[t.id] = { ERR: String(e).slice(0, 200) }; } }
+writeFileSync(OUT, JSON.stringify(out));
+const one = out['C:dp-town-2']; console.log('errors', err); console.log(Object.entries(one).map(([tab, m]) => `${tab}: ${Object.keys(m).join(', ')}`).join('\n'));

@@ -1,0 +1,37 @@
+// Daily Life with the 12 drafted lines IN (scratch tree's own dailyLife.js over the saved born records).
+import { writeFileSync, readFileSync } from 'node:fs';
+import { towns, templateRe, count, top, S } from './lib.mjs';
+const T = process.argv[2];
+const dl = await import(`${T}/src/domain/dailyLife.js`);
+const { OUTSIDER_IMPRESSIONS } = await import(`${T}/src/data/dailyLife/outsiderImpressions.js`);
+const { RECENT_CHANGES } = await import(`${T}/src/data/dailyLife/recentChanges.js`);
+const { COMMONER_RESENTMENTS } = await import(`${T}/src/data/dailyLife/commonerResentments.js`);
+const { fillAgreement, powerNameWithArticle } = await import(`${T}/src/data/people/powerSentenceName.js`);
+const dens = await import(`${T}/src/domain/density/densityCreateBoundary.js`); await dens.loadGenerationLawPayloads();
+const base = new Map(JSON.parse(readFileSync(`${S}/probe/dl-base.json`, 'utf8')).map((r) => [r.id, r]));
+const pools = { power: OUTSIDER_IMPRESSIONS.power, beat: RECENT_CHANGES.beat, legitimacy: COMMONER_RESENTMENTS.legitimacy };
+const res = Object.fromEntries(Object.entries(pools).map(([k, ls]) => [k, ls.map((l) => ({ id: l.id, ...templateRe(l.text.replace(/\{Power\}/g, '{power}').replace(/\{Event\}/g, '{event}')) }))]));
+const find = (k, text) => { for (const l of res[k]) { const m = l.re.exec(text); if (m) return { id: l.id, fill: m[1] ?? null, said: m[0] }; } return null; };
+const NEW = new Set(['P15', 'P16', 'P17', 'P18', 'B9', 'B10', 'B11', 'B12', 'L16', 'L17', 'L18', 'L19']);
+const rows = [];
+for (const t of towns()) {
+  const d = dl.deriveDailyLife(t.rec, { audience: 'owner' }).slots;
+  const b = base.get(t.id);
+  const o = { id: t.id, size: t.size, name: t.rec.name, slots: Object.fromEntries(Object.entries(d).map(([k, v]) => [k, v.text])),
+    power: find('power', d.outsider_impressions.text), beat: find('beat', d.recent_changes.text), legit: find('legitimacy', d.commoner_resentments.text) };
+  // every drafted line FILLED for this town, where the town reaches the branch (as if it had won the pick)
+  o.filled = {};
+  if (b.power) { const name = b.topPower.name; for (const l of pools.power) if (NEW.has(l.id)) o.filled[l.id] = fillAgreement(l.text, { power: name }).replace(/\{Power\}/g, powerNameWithArticle(name, true)).replace(/\{power\}/g, powerNameWithArticle(name)); }
+  if (b.beat) { const bare = b.event.name.replace(/^the\s+/i, ''); for (const l of pools.beat) if (NEW.has(l.id)) o.filled[l.id] = l.text.replace(/\{Event\}/g, `The ${bare}`).replace(/\{event\}/g, `the ${bare}`); }
+  if (b.legit) { const gov = b.gov; for (const l of pools.legitimacy) if (NEW.has(l.id)) o.filled[l.id] = fillAgreement(l.text, { gov }).replace(/\{gov\}/g, powerNameWithArticle(gov)); }
+  rows.push(o);
+}
+writeFileSync(`${S}/probe/dl-inj.json`, JSON.stringify(rows));
+const wins = new Map(); const bySize = {};
+for (const r of rows) for (const k of ['power', 'beat', 'legit']) if (r[k] && NEW.has(r[k].id)) { count(wins, r[k].id); (bySize[r[k].id] ||= new Map()); count(bySize[r[k].id], r.size); }
+console.log('wins', JSON.stringify([...wins.entries()].sort()));
+for (const [id, m] of Object.entries(bySize)) console.log(' ', id, JSON.stringify([...m.entries()]));
+// pages moved vs base
+let moved = 0, movedOther = 0;
+for (const r of rows) { const b = base.get(r.id); for (const k of Object.keys(r.slots)) if (r.slots[k] !== b.slots[k]) { moved++; if (!['outsider_impressions', 'recent_changes', 'commoner_resentments'].includes(k)) movedOther++; } }
+console.log('slots moved', moved, 'in other slots', movedOther);

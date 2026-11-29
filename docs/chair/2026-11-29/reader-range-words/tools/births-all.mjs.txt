@@ -1,0 +1,25 @@
+// births-all.mjs <tree> <plan.json> <outdir> <w> <W> : births every W-th row of the plan (plain node), one gz record a town.
+// A MEASURE: it writes only under <outdir> (scratch). The record is born as the chair's births.census.jsx births it.
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
+import { join } from 'node:path';
+const [TREE, PLAN, OUT, w, W] = process.argv.slice(2);
+const plan = JSON.parse(readFileSync(PLAN, 'utf8')).filter((_, i) => i % Number(W) === Number(w));
+const pipe = await import(`${TREE}/src/generators/generateSettlementPipeline.js`);
+const dens = await import(`${TREE}/src/domain/density/densityCreateBoundary.js`);
+await dens.loadGenerationLawPayloads();
+const idx = [];
+for (const row of plan) {
+  const f = join(OUT, `${row.seed}.json.gz`);
+  let err = null, hash = null, name = null;
+  try {
+    const town = pipe.generateSettlementPipeline(row.raw ? row.config : dens.birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const j = JSON.stringify(town);
+    hash = createHash('sha256').update(j).digest('hex'); name = town.name;
+    writeFileSync(f, gzipSync(j, { level: 4 }));
+  } catch (e) { err = String(e && e.stack || e).slice(0, 400); }
+  idx.push({ seed: row.seed, size: row.size, name, recordHash: hash, err });
+}
+writeFileSync(join(OUT, `index.${w}.json`), JSON.stringify(idx));
+console.log(`part ${w}/${W}: ${idx.length} rows, ${idx.filter((x) => x.err).length} errors`);

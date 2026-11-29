@@ -1,0 +1,23 @@
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { S, count } from './lib.mjs';
+const base = new Map(JSON.parse(readFileSync(`${S}/probe/dl-base.json`, 'utf8')).map((r) => [r.id, r]));
+const inj = JSON.parse(readFileSync(`${S}/probe/dl-inj.json`, 'utf8'));
+const ga = await import('/home/user/settlement-engine/src/domain/display/governanceAccount.js');
+const rec = (id) => { const [c, seed] = id.split(':'); return JSON.parse(gunzipSync(readFileSync(`${S}/corpus/${c}/${seed}.json.gz`)).toString('utf8')); };
+let reach = 0, a = 0, b_ = 0, c = 0, any = 0; const exC = [];
+const posEv = /Great Harvest Compact|Great Construction|Pilgrimage/; const exB12 = []; let b12pos = 0, beatPos = 0, beatAll = 0;
+for (const r of inj) {
+  const b = base.get(r.id);
+  if (b.beat) { beatAll++; if (posEv.test(b.event.name)) { beatPos++; if (r.beat?.id === 'B12') { b12pos++; exB12.push(`  ${r.id} ${r.size} ${r.name}: "${r.beat.said}" | the record's event: ${b.event.name} (${b.event.yearsAgo} years ago): ${String(b.event.desc).slice(0, 170)}`); } } }
+  if (!b.power) continue; reach++;
+  const R = rec(r.id); const label = R.powerStructure?.publicLegitimacy?.label; const topGov = b.governing.includes(b.topPower.name);
+  const text = ga.governanceAccountOf(R)?.text || '';
+  const A = topGov && (label === 'Contested' || label === 'Legitimacy Crisis'); const B = b.uprising;
+  const C = topGov && /no longer (take|takes) its orders|orders no longer|can no longer make|decides? what the hall decides|What the hall decides|but not its decisions|no longer the hall's/.test(text);
+  if (A) a++; if (B) b_++; if (C) { c++; if (r.power?.id === 'P15' && exC.length < 3) exC.push(`  ${r.id} ${r.size} ${r.name}: DAILY LIFE "${r.power.said}" | POWER TAB "${text.slice(0, 420)}"`); }
+  if (A || B || C) any++;
+}
+console.log(`power branch pages ${reach}; top power governs under Contested or Legitimacy Crisis ${a}; uprising ${b_}; top power governs and the paragraph says its orders no longer hold or are not its own ${c}; any of the three ${any}`);
+console.log(exC.join('\n'));
+console.log(`beat pages ${beatAll}; with an event that was no loss (Compact, Construction, Pilgrimage) ${beatPos}; B12 wins there ${b12pos}`); console.log(exB12.slice(0, 4).join('\n'));

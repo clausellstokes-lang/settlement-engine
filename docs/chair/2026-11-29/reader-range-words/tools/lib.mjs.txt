@@ -1,0 +1,27 @@
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+export const S = '/tmp/claude-0/-home-user-settlement-engine/5333dacc-854b-580b-8106-bcd21d3a3633/scratchpad';
+export function* towns(corpora = ['C', 'V']) {
+  for (const c of corpora) {
+    const plan = JSON.parse(readFileSync(`${S}/rmeasure/plan-${c}.json`, 'utf8'));
+    for (const row of plan) {
+      const rec = JSON.parse(gunzipSync(readFileSync(`${S}/corpus/${c}/${row.seed}.json.gz`)).toString('utf8'));
+      yield { corpus: c, seed: row.seed, size: row.size, id: `${c}:${row.seed}`, rec };
+    }
+  }
+}
+export const esc = (v) => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** a template -> a RegExp with one capture a plain slot; {slot|a|b} matches either form */
+export function templateRe(text) {
+  let out = '', i = 0; const slots = [];
+  const re = /\{(\w+)(?:\|([^|{}]*)\|([^|{}]*))?\}/g; let m;
+  while ((m = re.exec(text))) {
+    out += esc(text.slice(i, m.index));
+    if (m[2] !== undefined) out += `(?:${esc(m[2])}|${esc(m[3])})`; else { out += '(.+?)'; slots.push(m[1]); }
+    i = m.index + m[0].length;
+  }
+  out += esc(text.slice(i));
+  return { re: new RegExp(out), slots };
+}
+export const count = (m, k, n = 1) => m.set(k, (m.get(k) || 0) + n);
+export const top = (m, n = 40) => [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, n);

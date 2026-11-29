@@ -1,0 +1,23 @@
+// inject-dl.mjs <scratch tree> : the 12 drafted Daily Life lines appended to their three branches, ids as PLAN.md (a) names them,
+// needs as the draft's "marks / branch / twin" column gives them. SCRATCH COPY ONLY.
+import { readFileSync, writeFileSync } from 'node:fs';
+const TREE = process.argv[2];
+const C = JSON.parse(readFileSync(new URL('../drafts/C.json', import.meta.url), 'utf8'));
+const jobs = [
+  ['src/data/dailyLife/outsiderImpressions.js', 'OUTSIDER_IMPRESSIONS.power', 'P', 15, "    { id: 'P14', text: 'Newcomers soon notice how often talk here comes round to {power}.', needs: [] },\n"],
+  ['src/data/dailyLife/recentChanges.js', 'RECENT_CHANGES.beat', 'B', 9, "    { id: 'B8', text: '{Event} is still remembered here, and not lightly.', needs: [] },\n"],
+  ['src/data/dailyLife/commonerResentments.js', 'COMMONER_RESENTMENTS.legitimacy', 'L', 16, "    { id: 'L15', text: 'People put up with {gov}, but they expect little of {gov|it|them}.', needs: ['government named'] },\n"],
+];
+for (const [file, key, pre, from, anchor] of jobs) {
+  const rows = C.filter((r) => r.key.endsWith(`:: ${key}`));
+  if (rows.length !== 4) throw new Error(`${key}: ${rows.length} rows`);
+  let src = readFileSync(`${TREE}/${file}`, 'utf8');
+  if (!src.includes(anchor)) throw new Error(`anchor missing in ${file}`);
+  const add = rows.map((r, i) => {
+    const needs = /government named/.test(r['marks / branch / twin']) ? "['government named']" : '[]';
+    return `    { id: '${pre}${from + i}', text: ${JSON.stringify(r['new line'])}, needs: ${needs} },\n`;
+  }).join('');
+  src = src.replace(anchor, anchor + add);
+  writeFileSync(`${TREE}/${file}`, src);
+  console.log(file, 'added', rows.map((r, i) => `${pre}${from + i}`).join(' '));
+}

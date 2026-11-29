@@ -1,0 +1,48 @@
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { S, count, top } from './lib.mjs';
+const base = new Map(JSON.parse(readFileSync(`${S}/probe/dl-base.json`, 'utf8')).map((r) => [r.id, r]));
+const inj = JSON.parse(readFileSync(`${S}/probe/dl-inj.json`, 'utf8'));
+const raw = (id) => { const [c, seed] = id.split(':'); return gunzipSync(readFileSync(`${S}/corpus/${c}/${seed}.json.gz`)).toString('utf8'); };
+const rec = (id) => JSON.parse(raw(id));
+const show = (r, keys) => keys.map((k) => `      ${k}: ${r.slots[k]}`).join('\n');
+// Q1
+console.log('== Q1 P15 winners beside an uprising or a legitimacy crisis');
+let n1 = 0, n1all = 0;
+for (const r of inj) {
+  const b = base.get(r.id); if (!b.power) continue;
+  const R = rec(r.id); const pl = R.powerStructure?.publicLegitimacy || {};
+  const crisis = pl.isLegitimacyCrisis === true; const sameGov = b.governing.includes(b.topPower.name);
+  if ((b.uprising || (crisis && sameGov))) { n1all++; if (r.power?.id === 'P15') { n1++; if (n1 <= 6) console.log(`  ${r.id} ${r.size} ${r.name} | legitimacy label="${pl.label}" score=${pl.score} crisis=${crisis} uprising=${b.uprising} topIsGov=${sameGov}\n${show(r, ['outsider_impressions', 'commoner_resentments'])}`); } }
+}
+console.log(`  P15 wins there: ${n1}; towns reaching the branch with uprising or (crisis and top=gov): ${n1all} of ${inj.filter((r) => base.get(r.id).power).length}`);
+// Q2
+console.log('== Q2 P17 winners whose page says "first thing" again');
+for (const r of inj) if (r.power?.id === 'P17') { const all = Object.values(r.slots).join(' '); const m = all.match(/first thing|first complaint|the first to|talk of|talks about/gi) || []; if (/first thing.*first thing/i.test(all) || m.length > 1) console.log(`  ${r.id} ${r.size}: ${r.slots.outsider_impressions} || ${r.slots.commoner_resentments} || ${r.slots.recent_changes}`); }
+let reach2 = 0; for (const r of inj) { const b = base.get(r.id); if (b.power && /The siege is the first thing|first thing a visitor hears/.test(Object.values(b.slots).join(' '))) reach2++; }
+console.log('  towns reaching the power branch whose page already says "the first thing":', reach2);
+// Q3
+console.log('== Q3 B9: the age of the event, and plural names');
+const ages = new Map(); let plural = 0, young = 0; const ex = [];
+for (const r of inj) { const b = base.get(r.id); if (!b.beat) continue; const y = b.event.yearsAgo; if (r.beat?.id === 'B9') { count(ages, y <= 6 ? '<=6' : y <= 10 ? '7-10' : '>10'); if (y <= 6 && ex.length < 4) ex.push(`  ${r.id} ${r.size} ${r.name}: "${r.beat.said}" (the event is ${y} years old)`); if (/s$/.test(b.event.name) && !/Crisis$/.test(b.event.name)) { plural++; if (plural <= 3) ex.push(`  PLURAL ${r.id}: "${r.beat.said}"`); } } }
+console.log('  B9 wins by age', JSON.stringify([...ages]), 'plural-name wins', plural); console.log(ex.join('\n'));
+const minAge = Math.min(...inj.map((r) => base.get(r.id)).filter((b) => b.beat).map((b) => b.event.yearsAgo)); console.log('  youngest beat event in 1,800 births:', minAge, 'years');
+// Q4
+console.log('== Q4 B11 winners: what the Unspoken topics slot says on the same page');
+let empty = 0, tot = 0; const ex4 = [];
+for (const r of inj) if (r.beat?.id === 'B11') { tot++; if (!r.slots.unspoken_topics) empty++; if (ex4.length < 5) ex4.push(`  ${r.id}: RECENT "${r.slots.recent_changes}" | UNSPOKEN "${r.slots.unspoken_topics}"`); }
+console.log(`  B11 wins ${tot}; unspoken slot empty on ${empty}`); console.log(ex4.join('\n'));
+// Q5
+console.log('== Q5 the events by name: kind, and one description');
+const evs = new Map();
+for (const r of inj) { const b = base.get(r.id); if (!b.beat) continue; const k = b.event.name; if (!evs.has(k)) evs.set(k, { n: 0, types: new Set(), desc: b.event.desc, id: r.id }); const e = evs.get(k); e.n++; e.types.add(b.event.type); }
+for (const [k, e] of [...evs].sort((a, b) => b[1].n - a[1].n)) console.log(`  ${k} (${e.n}; ${[...e.types].join(',')}): ${String(e.desc).slice(0, 150)}`);
+// Q6
+console.log('== Q6 L16 / P16 beside "Little coin changes hands" or "Barter and in-kind exchange"');
+let l16 = 0, l16reach = 0, p16 = 0; const ex6 = [];
+for (const r of inj) { const b = base.get(r.id); const txt = raw(r.id); const barter = /Little coin changes hands here|Barter and in-kind exchange/.test(txt); if (!barter) continue; if (b.legit) l16reach++; if (r.legit?.id === 'L16') { l16++; if (ex6.length < 4) ex6.push(`  ${r.id} ${r.size} ${r.name}: "${r.legit.said}" | page: ${(txt.match(/Little coin changes hands here[^"]*|Barter and in-kind exchange[^"]*/) || [''])[0]}`); } if (r.power?.id === 'P16') p16++; }
+console.log(`  legitimacy branch reached in barter towns: ${l16reach}; L16 wins there: ${l16}; P16 wins in barter towns: ${p16}`); console.log(ex6.join('\n'));
+// Q7
+console.log('== Q7 how many powers stand where the legitimacy branch prints');
+const np = new Map(); for (const r of inj) { const b = base.get(r.id); if (!b.legit) continue; const R = rec(r.id); count(np, (R.powerStructure?.factions || []).length); }
+console.log('  ', JSON.stringify([...np].sort((a, b) => a[0] - b[0])));

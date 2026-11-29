@@ -1,0 +1,20 @@
+// build-tsv.mjs <scratch> <out.tsv> : the verdict table from the verdict sources, in the drafts' own row order.
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+const [S, OUT] = process.argv.slice(2);
+const C = JSON.parse(readFileSync(`${S}/drafts/C.json`, 'utf8'));
+const V = {};
+for (const f of readdirSync(`${S}/out`).filter((n) => /^v-.*\.mjs$/.test(n)).sort()) Object.assign(V, (await import(`${S}/out/${f}`)).default);
+const clean = (s) => String(s ?? '').replace(/[\t\r\n]+/g, ' ').trim();
+const head = ['n', 'rank', 'key', 'line', 'verdict', 'reason', 'proposed words', 'proof'];
+const rows = [head];
+const tally = { KEEP: 0, FIX: 0, DROP: 0 };
+for (const r of C) {
+  const v = V[r.n]; if (!v) continue;
+  if (!(v[0] in tally)) throw new Error(`row ${r.n}: verdict ${v[0]}`);
+  if (v[0] === 'FIX' && !v[2]) throw new Error(`row ${r.n}: a FIX with no words`);
+  if (v[0] !== 'KEEP' && !/CONFIRMED|PLAUSIBLE/.test(v[3])) throw new Error(`row ${r.n}: no proof mark`);
+  tally[v[0]]++;
+  rows.push([r.n, r.rank, r.key, r['new line'], v[0], v[1], v[2], v[3]].map(clean));
+}
+writeFileSync(OUT, `${rows.map((r) => r.join('\t')).join('\n')}\n`);
+console.log(`rows ${rows.length - 1} of ${C.length}`, JSON.stringify(tally));
