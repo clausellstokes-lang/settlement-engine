@@ -1191,3 +1191,20 @@ Scratch: `scripts/an-orgtell.mjs` (function level, all 1,800), `tools/hYcore.jsx
   together with a mutant's Vitest and a push hook. From here: the census finished ALONE; the renders run in chunks of 6 to 12
   towns (a restart costs a few towns); an interrupted run's whole lines are salvaged (`scripts/salvage.mjs`,
   `scripts/merge-parts.mjs`) instead of rendered again.
+
+## FINAL's DELTA ON RENDERED PAGES, C (07b024fd8 against 3e182ebc9; all 900 births, every surface; `scripts/an-diff.mjs out/r-FA-C out/r-FE-C C final FB`)
+- RECORDS MOVED 0 of 900. A PAGE STAMPED ON THE BASE AND READ ON THE TIP: the stamp is the same in 900 of 900 (nothing to read again).
+- LINES THAT DIFFER, BY SURFACE AND BY UNIT:
+  | surface | F1 (the Economics tail) | F2 (the fare's S4) | Y2 (the calm C3) | anything else |
+  |---|---|---|---|---|
+  | the owner's tabs | 408 lines / 408 towns | 24 / 24 | 1 / 1 | 0 |
+  | a fresh shared page | 408 / 408 | 24 / 24 | 1 / 1 | 0 |
+  | the PDF's chapters | 0 | 24 / 24 | 1 / 1 | the cover's date, 900 (the base was rendered on the 28th, the tip on the 29th: the clock, not the code) |
+  | Foundry, the Tonight sheet, a reader's Tonight, Session Mode | 0 | 0 | 0 | 0 |
+- **LINES NO UNIT EXPLAINS: 0.** (C holds no Very Safe town and no Customs house beside docks: Y1, Y1-b, Y1-c, Y1-d and S-E-2 move
+  nothing here; S-E-4's open dot is not a text line of the walk and was read by its own render above; S-E-1 and S-E-5 move no
+  line on an unedited birth.)
+- THE TIP's C PAGES: the new tail "..., though little of it is kept for a bad year." in 408 towns and the old one in 57 (the stores
+  three months or more); S4 in 6 towns (30 less 24); C3 in 17 (18 less 1).
+- THE C RENDER WAS INTERRUPTED TWICE; its 900 rows are 773 from the interrupted run's whole lines and 127 rendered after
+  (`scripts/salvage.mjs`, `scripts/merge-parts.mjs`): every row parsed, 0 truncated, 0 errors.
