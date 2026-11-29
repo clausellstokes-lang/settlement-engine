@@ -208,3 +208,8 @@ The test: a canon town with a DM event, renamed by the store's own action. Towns
   - The library road is renamed by the real slice. The saved entry then goes through JSON and the load's own normalize (`lib/saves.js :: migrateSettlementShape` = `normalizeSettlement`, which keeps unknown keys: `{ ...settlement }`).
   - Then the tick and Apply Saved run, beside the same with no reload.
   - At d4a33ac51 there is no mark yet. The name survives the reload by the record's `config`/`_config`.
+- **`probes/c-served.test.js.txt`** (`results/c-served-d4a33ac51.jsonl`): a third road for (c), a RENAMED town served and then imported by another account.
+  - The source's library save is renamed by the real slice. Its record is served by the net-current SQL sanitizer (pglite). It is imported as `galleryImportMap.js` builds the entry.
+  - At d4a33ac51 the importer's Apply Saved keeps the new name by the served `config.customName`, read from the row column.
+  - The importer's decree tick is refused `no_seed`, as before.
+  - The new tip's mark, as served and as imported, is read there.
