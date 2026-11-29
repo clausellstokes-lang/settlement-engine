@@ -211,3 +211,56 @@ describe('(f) membership', () => {
     expect(storesText(c), 'the campaign it left: untouched').toBe(storesText(left));
   }, HEAVY);
 });
+
+describe('(i) a rename before the campaigns are in memory (the chair\'s ruling of 02:52 UTC: the campaign half waits for the loader)', () => {
+  /** A store whose campaigns are NOT loaded, its loader held until `release` (resolving to the stored campaigns, or failing). */
+  function notLoaded(campaigns, saves) {
+    const st = storeWith([], saves);
+    let release; const gate = new Promise((r) => { release = r; });
+    st.setState((s) => { s.campaignsLoaded = false; s.auth = { ...s.auth, tier: 'free' }; });
+    let calls = 0;
+    st.setState({ loadCampaigns: () => { calls += 1; return gate.then((ok) => { st.setState((s) => { if (ok) { s.campaigns = clone(campaigns); s.campaignsLoaded = true; s.campaignLoadError = null; } else { s.campaignLoadError = 'network'; } }); return st.getState().campaigns; }); } });
+    return { st, release: (ok = true) => release(ok), calls: () => calls };
+  }
+  const settle = () => new Promise((r) => setTimeout(r, 0));
+  it('renamed while the load is pending: once it resolves, the old name nowhere bare and the row saved', async () => {
+    const { campaign, saves } = world; const save = saves[0]; const old = save.settlement.name;
+    const others = namesOf(saves).filter((n) => n !== old);
+    const data = installLocalStorage();
+    const { st, release, calls } = notLoaded([campaign], saves);
+    st.getState().renameSettlement(save.id, NEW);
+    expect(calls(), 'the rename waits on the loader').toBe(1);
+    release(true); await settle(); await settle();
+    expect(bareOccurrences(storesText(st.getState().campaigns[0]), old, others), 'after the load').toBe(0);
+    expect([...data.values()].join('\n').includes(NEW), 'the campaign row saved').toBe(true);
+  });
+  it('two renames before the load resolves (A to B, then B to C): the campaign ends at C, no B anywhere', async () => {
+    const { campaign, saves } = world; const save = saves[0]; const A = save.settlement.name;
+    const others = namesOf(saves).filter((n) => n !== A);
+    installLocalStorage();
+    const { st, release } = notLoaded([campaign], saves);
+    st.getState().renameSettlement(save.id, 'Brindlemoor');
+    st.getState().renameSettlement(save.id, NEW);
+    release(true); await settle(); await settle();
+    const text = storesText(st.getState().campaigns[0]);
+    expect(bareOccurrences(text, A, others), 'no A').toBe(0);
+    expect((text.match(wordRe('Brindlemoor')) || []).length, 'no B').toBe(0);
+    expect((text.match(wordRe(NEW)) || []).length, 'C stands').toBeGreaterThan(0);
+  });
+  it('THE LOAD FAILS: nothing is invented; with the campaigns loaded, a rename back and forward once repairs it', async () => {
+    const { campaign, saves } = world; const save = saves[0]; const old = save.settlement.name;
+    const others = namesOf(saves).filter((n) => n !== old);
+    installLocalStorage();
+    const { st, release } = notLoaded([campaign], saves);
+    st.getState().renameSettlement(save.id, NEW);
+    release(false); await settle(); await settle();
+    expect(st.getState().campaignsLoaded, 'the premise: the load failed').toBe(false);
+    // the campaigns arrive later (a retry): IN BETWEEN, the campaign still names the town by its old name
+    st.setState((s) => { s.campaigns = clone([campaign]); s.campaignsLoaded = true; });
+    expect(bareOccurrences(storesText(st.getState().campaigns[0]), old, others), 'in between: the old name stands').toBeGreaterThan(0);
+    st.getState().renameSettlement(save.id, old);
+    st.getState().renameSettlement(save.id, NEW);
+    expect(bareOccurrences(storesText(st.getState().campaigns[0]), old, others), 'repaired').toBe(0);
+    expect(st.getState().savedSettlements.find((s) => s.id === save.id).settlement.name).toBe(NEW);
+  });
+});
