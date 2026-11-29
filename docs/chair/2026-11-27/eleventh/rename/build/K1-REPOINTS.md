@@ -47,3 +47,16 @@
 - **The sweep** (the rest of the file and `tests/security`, once; nothing else is an M4 case):
   - The only other "RED FIRST … over the full record" case is RULING 122-T-5 (the rite of the fields). Its read is a different line, `genesis.js:218`, `fieldRiteRefused`'s farmland atom.
   - Its own mutant M5 (that line over the full record) reds THE PROPERTY: it can fail. Unchanged.
+- **K1b-8, `tests/security/traditionDescriptionSharedPage.test.js` :: "TRAD-3 UNIT 4, THE SET (the chair's cure B) …" > "the drawn rows are byte-identical with the house's tags present, hidden by applyVeil, and removed by hand"**:
+  - **Why.** READER 124 found it: RED under M4 at the line, GREEN under M4 at the join. Its block stands on trad-plant2-town-latin-0, which under the id key draws no market rite. My K1b-6 sweep missed it: it went by the comments' words.
+  - **The re-point.** The SECOND case alone takes its own 0.10.0 town, trad-plant2-town-latin-1, as K1b-6 did, with the same plant (The Lantern Exchange, tagged market).
+  - **Kept.** Its title and its two expects word for word. The FIRST case is untouched: it pins the OLD draw's motifs on -0.
+  - **Added.** The premise asserts that the plant reaches the draw:
+    - the full record holds the market and the floor does not;
+    - a non-hideable catalogue market in its place draws a rite on the market.
+  - **The run** (CONFIRMED, never committed: scratch worktrees):
+    - the join: 64 of 64;
+    - M4 on the join: 5 red (the floor arm, PLANT 2 0.10.0, this case, 4b 0.10.0, 122-T-2);
+    - M4 on the line 14f4acfd7: 4 red of 61;
+    - RED ON THE LINE AND NOT ON THE JOIN: **0** (`results/K1b8-M4-compare.txt`, from the two JSON reports beside it).
+  - The lighting walker is green (the title unchanged).

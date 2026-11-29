@@ -112,3 +112,11 @@ The census counts only CREDITED files' titles; a parked file counts none. Here a
 | the engine chunk | 937,182 / 307,197 / 249,522 | 0 / 0 / +45 (raw and gzip equal; a new hash) | -65 / -27 / -275 |
 | the PDF render worker | 3,150,676 / 1,019,971 / 830,082 | 0 / 0 / 0 | +305 / +118 / +324 |
 | the advance worker | 3,007,219 / 972,512 / 757,415 | 0 / 0 / 0 | +148 / +20 / +101 |
+
+**K-REG-2 (1), the reader's word on the re-record (READER 124's second seat; the chair's message of 23:42 UTC).**
+- READER 124 reproduced every figure of edc9dae70 by the contract libraries, and proved K1b its ONLY cause: K1b's gate off gives the line's corpus exactly.
+- By the entries' own fields, 103 introductions leave and 108 come:
+  - `applied|tradition`: 18 out and 23 in;
+  - AND `applied|roads`: 85 out and 85 in, one for one. The year's travel follows the towns that now hold the rites.
+- The dated notes' "five introductions, all into applied|tradition" is true of the counts by home. The roads' 85 turned over as well.
+- The contract libraries' notes are not touched for it.
