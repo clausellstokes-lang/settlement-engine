@@ -19,6 +19,30 @@ are owed, none of which moves a page:
 NOTES (no ruling needed unless the chair wants one): the lighting census's three newly parked files are FINAL's and unnamed in the
 TIP; the `own` rule ignores polarity (one row of two atoms); my one `--no-verify` scratch commit (local, never pushed).
 
+## "JOIN TIP? 756a5bd6e" (judged 22:58 to 23:05 UTC by `date -u`): THE JOIN STANDS
+
+- THE DELTA since e64f9487a: 688bb9943 (`scripts/page-clash-census.mjs` +3: in `--sample` mode only, a `SAMPLE REFUSED <town>
+  <json>` line per sample page with refused notes, as the renderer wrote them; `tests/lint/pageClashCensus.walker.test.js` +5:
+  inside the existing sample test, `expect(refused).toEqual(['V:dp-hamlet-84 [{"note":"historyData:HISTORY_DESC_SIBLINGS#0",
+  "refused":["guild"],"own":true}]'])`) and 756a5bd6e (docs). NOTHING under `src` or `scripts/census`, and no register moved
+  (`git diff --stat` empty for them, the lighting register and the manifest included): births, pages and the 1,800 census stand as
+  measured. The door's full and `--write` runs are untouched (the new lines sit inside the `sampleOnly` branch).
+- (1) CURED: `OSR-LIMIT.md` now states the measurement and no wider rule: of `crisisHookFor`'s three `viewModel.js` callers,
+  `summarySlice` (242) and `overviewSlice` (346) go dark, `viabilitySlice` (663) keeps all 32 reads, `OverviewTab.jsx` (378)
+  loses nothing, `characterSentence` goes dark through `summarySlice` (273); three scopes, 60 reads, nine findings; "whether
+  another caller of `factsOf` would blind its function is not measured, and this note does not claim it". My numbers, exactly.
+- (2) CURED, CONFIRMED on worktree E at 756a5bd6e (the walker through `gate-tail`, one edit each, restored and `cmp`-checked):
+  clean 4/4; M1 red (2 cases: the plant and now the wire), M2 red, M3 red (2), M4 red (2), M6 red, **M7 red** ("expected [] to
+  deeply equal [ Array(1) ]"). Every mutant of this session is now held.
+- JOIN-PROOF (3) names the three parked files (by their own `measureCensus` run: CONFIRMED there too) and the level-9 gzip moves;
+  my own `gzipSync(level 9)` over both trees: defense 40,020 → 40,184 (+164), economy 28,973 → 29,292 (+319), warFaith 25,290 →
+  25,300 (+10), general, power, stressors 0: theirs exactly.
+- ALSO ON E: `sovereigntyLightingContract` 34/34 (no new title: the assertion is inside an existing test), `mutationCoverageManifest`
+  10/10, `negativeAssertionAnchor` 9/9, `claimExclusions` 6/6, the observed-shape gate "2197 finding(s), exactly matching the
+  frozen inventory", exit 0.
+- STILL NOT CHECKED BY THIS SEAT (as in the FINAL): `tests/build`, sizes, e2e, deno, the whole suite, the other ~220 `tests/lint`
+  files, PDF, Foundry, gallery and fresh-share renders, edited-town plants on the join, unit mutants on the join.
+
 ## THE TIP MOVED TO e64f9487a (docs only; the chair's note of 22:40 reached this seat at 22:48, after the word below was sent)
 
 - `git diff --stat 51893fdef e64f9487a`: `OSR-LIMIT.md` +14, `JOIN-PROOF.md` +6; nothing under `src`, `scripts` or `tests`. So every
