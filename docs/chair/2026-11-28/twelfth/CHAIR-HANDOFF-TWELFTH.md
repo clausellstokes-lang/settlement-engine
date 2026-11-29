@@ -354,3 +354,12 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   else moves; old towns get ids at their first load; a ruling reader on the design before any build; the goldens' signing stays
   his). RENAME-BUILD's K8 table re-aimed as its inventory. A DESIGN SEAT IS OWED when a seat frees. It lands after 124b, before
   the share veil. FOR THE CUT-LINE PROPOSAL: this is now IN.
+- 01:37 UTC on 2026-11-29: **THE RENAME TAIL's SECOND SEAT STARTED: "RENAME-TAIL (124c)"** (session_01ACmDYYbhbh69qncDHSp8Vy, opus-5-5 at high; branch
+  `lane/stack-124c-rename-tail-2026-11-29`, cut at the line d41511438; from RENAME-BUILD's `TAIL-HANDOVER.md` at 7e61fde66):
+  K5 (build), K6, K2-10, K2-11, K2-12, K7 (each measure first). **READER 124's REMAINDER NARROWED BY THE CHAIR (tokens):** it
+  finishes the C renames, the K1b-off splits, one 120-town V sample, its judgement of the rulings (W-10 among them) and ends; the
+  1,800-page runs on four trees are dropped. `tests/lint` whole on the landing's tip (its run): the line's four and nothing else.
+  LEDGER-LEAK: PATCH 2 (sha256 47e6cb97…33be14, 108,589 bytes: the reveal, `_authored`, the import, the revoke) sent to its reader;
+  it builds LL-6, LL-5, LL-7 next; STILL ON NO BRANCH. FINAL: S-E-3-a and Y1-e built; the helper's default ruled closed. The
+  survey's reader: the census on the join as expected; records 0 on the join. EIGHT WORKING SEATS AND ONE HELPER for about an hour
+  (READER 124 and the CI helper end soon): the chair's judgement, told to the owner.

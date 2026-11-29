@@ -503,3 +503,18 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   criminal economy shown: the share veil's own question of what its default means to hide: named for that lane.
 - THE RULING STANDS IN PLACE (the stamp's door rule is the share veil lane's first unit), with the fact corrected: it is a payload
   tell on the unreleased line, not a printed one, and not in production.
+
+## 01:37 UTC on 2026-11-29: FINAL: S-E-3-a BUILT (7cef7df5d) AND S-D-Y1-e BUILT (6a62f9f4f); ONE CHANGE RULED (the helper's default); THE READER's CENSUS ON THE JOIN
+- S-E-3-a (CONFIRMED by FINAL): `crisisHookFor`, the one reader, re-answers the stored hook against a print-only set (the birth set
+  plus the chair's twin) on the Crisis tab, the PDF, the Overview and Summary cards and the Quick Guide; C 2 and V 2 of 297 entries
+  move: exactly the four pages. S-D-Y1-e (CONFIRMED by FINAL): built as amended; on 35 fixture towns the edited fields rewritten on
+  a reader's page fall from 17 + 2 to 0; unedited lines moved 0; records 0.
+- **RULED ON FINAL's READING ("with no audience stated, the helper reads the ledger"): NO: THE DEFAULT FAILS CLOSED.** `isOwnWords` with
+  no audience answers TRUE (the field printed as stored, no re-answer), as `printRecordOf`'s default (S-E-1) and the Very Safe
+  leaf's (S-E-1-b). The BAR5, BAR6 and BAR7 tests' bare calls are re-pointed by stating `owner`; a caller that states no audience
+  can never rewrite a DM's words.
+- THE READER (01:35, executed): THE CENSUS BY ITS OWN DOOR ON THE SCRATCH JOIN OF THE TWO TIPS (436129b01 + 3e182ebc9): presence 1
+  banked, 0 on the join; guild 3 banked, 1 on the join (V dp-hamlet-84); prosperity 0; every other row 0; empty solvency slots 0;
+  the fixed sample's C:dp-hamlet-26 now []: THE ELEVENTH CHAIR's EXPECTATION EXACTLY. RECORDS ON THE JOIN equal TABLE's tip's, C 900
+  of 900 and V 900 of 900. TABLE's ten S-D mutants ALL HELD; FINAL's held but the Very Safe leaf's default (S-E-1-b); five S-E-1
+  callers that drop their audience are being run before they are called unheld. Its container restarted a second time (memory).
