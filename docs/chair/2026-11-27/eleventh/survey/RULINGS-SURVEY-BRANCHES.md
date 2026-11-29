@@ -691,3 +691,6 @@ the own rule's polarity are named. DEVIATION: the reader made one local scratch 
 findings (a thunk, the raw param, the re-answer moved to its own module); only a diagnostic with no `factsOf` call gives 2,206. The scanner resolves a parameter as the union of
 its call-site arguments (`legacy-reader-shape-scan.mjs`). Widening the resolver is a detector change, a governed rung, and the detector is byte-frozen. RULED: 8050d76d6 stands;
 a new commit records the nine identities by name ("not stale: unresolved since S-E-3-a"); the TIP names the instrument LIMIT; a prerelease row goes to the instrument's seat.
+**22:29 UTC on 2026-11-29: THE LIMIT MEASURED WHOLE (READER SURVEY JOIN, CONFIRMED by replaying the frozen scan, 782f81ec1):** the register differs by exactly the nine; the REACH lost is 60 reads, all in
+`src/pdf/lib/viewModel.js`, in three scopes (`summarySlice` 222-275, `overviewSlice` 345-451, `characterSentence` 944-948); 51 read keys the corpus writes (no findings today,
+but no future writerless read there can be seen); nothing outside `viewModel.js` went dark; no read changed shape. RULED: the TIP's LIMIT names the three scopes and the 60.
