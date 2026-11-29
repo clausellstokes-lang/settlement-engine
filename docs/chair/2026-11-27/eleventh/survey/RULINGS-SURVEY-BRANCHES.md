@@ -677,3 +677,13 @@ SIZES for the owner, line to join: raw +628, gzip +148, Brotli -104, engine +710
 Named, not re-recorded: variant count 3192; projection pin 3182 (the line reads 3183). The chair read the join-only code delta (412c2543f..98b8a2923: `publicProse.js` 2 lines; the
 writer-reach baseline re-frozen: dark 1,406 to 1,405, lit 705 to 706). The first survey reader stopped at the Fable limit, so a FRESH reader was started:
 READER SURVEY JOIN (session_01ACmDYavXUsdsxS1ZYQT4Zz, Opus 5.5 max, `lane/reader-survey-join-2026-11-29`). Then four Sonnet shards and the landing.
+
+## READER SURVEY JOIN's FINAL — 22:12 UTC on 2026-11-29: THE JOIN STANDS IF (1) TO (3) (`lane/reader-survey-join-2026-11-29` at 3c816f175)
+HOLDS (CONFIRMED): births 0 of 1,800 on every pair of trees; 158 towns, every tab, owner and shared: 734 lines moved against the line, each explained by TABLE or FINAL;
+the census equals its bank on 1,800; the hand merge's halves each red when reverted; try 2 equals FINAL on 3,000 + 990 cases; 719 to 720 fixed; writer reach +2
+identities, none lost; wiring only the new set; the nine reds as named.
+STANDS IF, RULED: (1) **THE CHAIR's 17:20 RECORD IS CORRECTED: the re-freeze 8050d76d6 was NOT a shrink.** The nine `viewModel.js` reads remain; S-E-3-a
+(`crisisHookFor` passing `factsOf(s)`) cut the gate's reach (bisected). RULED: restore the reach (reshape the call, or widen the resolver by the instrument's own door),
+then revert 8050d76d6 so the register equals the line's 2,206; this restores the line's value and is not a raise. (2) S-E-3-c's floor gets three plants
+(refusedOnFinal empty, own forced true, every note admitted). (3) `proseCorpusBytes` deepened +4,173 raw: named for the owner's signing; lighting parked 509 to 512 and
+the own rule's polarity are named. DEVIATION: the reader made one local scratch commit with `--no-verify`, never pushed; recorded; the reader was told it is not used even locally.
