@@ -687,6 +687,20 @@ describe('V-9 (11): the reader\'s four surviving mutants, each held by its own c
     if (q) expect(seat.exclude.has(q.speaker.id), `"${q.text}" — ${q.speaker.name}`).toBe(false);
     expect(q?.text).not.toBe('Those the rulers wronged are still helped by their neighbours.');
   });
+  // (e) RULING 3's SECOND HALF (the reader's mutant of 06:21 UTC): the seat's own never voice a quarrel over the rule (the
+  // `rule` tensions): every member of the seat (either row: V-9 (10)) is excluded. On C dp-hamlet-6 the mutant has one of
+  // the seat sign "Things cost less under the last ones in charge."
+  it('(e) C dp-hamlet-6: the rule tension card excludes every member of the seat, and none signs it', () => {
+    const plan = voicePlanOf(generateBorn('dp-hamlet-6', 'hamlet'), { audience: OWNER_AUDIENCE });
+    const ctx = /** @type {any} */ (plan.cards).context;
+    const card = /** @type {any} */ (plan.cards.find((c) => c.kind === 'tension' && c.pools.includes('tension.rule')));
+    expect(card, 'a rule tension card stands').toBeTruthy();
+    expect(ctx.seatMembers.size, 'the seat has members').toBeGreaterThan(0);
+    for (const m of ctx.seatMembers) expect(card.exclude.has(m), `${m}: one of the seat, excluded`).toBe(true);
+    const q = plan.quotes.get(`tension:${card.id}`);
+    if (q) expect(ctx.seatMembers.has(q.speaker.id), `"${q.text}" — ${q.speaker.name}`).toBe(false);
+    expect(q?.text).not.toBe('Things cost less under the last ones in charge.');
+  });
   // (d) the liar's ways by the house's family, as data (a widening reds), and a beast trainers' front: the other-front line
   it('(d) FAMILY_GROUPS as data, and C dp-city-30\'s beast trainers tell an other-front lie, never a yard\'s', () => {
     expect(FAMILY_GROUPS).toEqual({ office: ['hall', 'watch'], faith: ['temple', 'care', 'learning'], trade: ['market', 'inn', 'workshop', 'grain', 'pit', 'water'] });
