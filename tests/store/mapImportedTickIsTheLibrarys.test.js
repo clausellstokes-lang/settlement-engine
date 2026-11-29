@@ -81,7 +81,8 @@ describe('K11: a map-imported town\'s tick is the library\'s', () => {
       const mapImport = await tickWith(scrubImportedConfig(structuredClone(world.config)), world);
       const moved = [...new Set([...Object.keys(library), ...Object.keys(mapImport)])].filter((key) => JSON.stringify(library[key]) !== JSON.stringify(mapImport[key]));
       expect(moved, `${k}: the top-level keys that differ`).toEqual([]);
-      expect(Object.keys(mapImport._config || {}).length, `${k}: the record's raw _config is not overwritten resolved`).toBe(Object.keys(world._config || {}).length);
+      expect(Object.keys(mapImport._config || {}), `${k}: the record's raw _config is the library tick's (the born keys and the carried name), not the resolved one`).toEqual(Object.keys(library._config || {}));
+      expect(Object.keys(mapImport._config || {}).length, `${k}: not the resolved config`).toBeLessThan(10);
     }
   });
   it('the reader prefers the record\'s _config, then the column', () => {
