@@ -69,7 +69,8 @@
     "survey-final-s-e-1-mutants-2026-11-28": "SURVEY S-E-1's test tests/security/finalGatesHeld.test.jsx (lane/survey-final-wip-2026-11-28): the four gates READER SURVEY-1 found no test held, each MEASURED by its mutant planted in memory (cp backup, cp restore, md5 byte-identical after), 2026-11-28: F5 (institutionDescShown: no audience -> owner) reds exactly the F5 arm; F9 (TableView: the Tonight sheet from the stored record) reds exactly F9; F10 (PlotHooksTab: the stored hooks on the owner's tab) reds exactly F10; F11 (SessionMode: the sheet, and separately the hook panel, from the stored record) reds exactly F11 each; printRecordOf with no audience composing the owner's record reds exactly the audience arm. Clean: 6 of 6 green.",
     "survey-final-s-e-5-red-first-2026-11-28": "SURVEY S-E-5's test tests/security/dmEditDefenseCopyByName.test.jsx (lane/survey-final-wip-2026-11-28), shown RED on its base c34c45a26 before the cure: C dp-town-2's Barracks edited after a reopen, its Defense copy (no catalogue id) printing the generated line (1 of 3 red). The inverse edit is the base: matching a copy by catalogue id alone reds it; matching a name two roster houses hold reds the two-answer-neither arm.",
     "survey-final-s-e-3-a-red-first-2026-11-29": "SURVEY S-E-3-a's test tests/security/crisisHookPrintGate.test.jsx (lane/survey-final-wip-2026-11-28), shown RED on its base b4d31fc43 before the cure: 3 of 5 red (the one reader `crisisHookFor`, the Crisis tab and the PDF printing the religious conversion's refused hook on C dp-hamlet-58), 5 green after. The inverse edit is the base: `crisisHookFor` printing the stored hook without the print-only set reds it.",
-    "survey-final-s-d-y1-e-red-first-2026-11-29": "SURVEY S-D-Y1-e's test tests/security/ownWordsStamp.test.jsx (lane/survey-final-wip-2026-11-28), shown RED on its base 7cef7df5d with the helper in place and no caller wired: 7 of 8 red (a DM's edited safety or guard line re-answered on every reader page of V dp-city-8, V dp-town-100, V dp-thorp-41, the veil arm on V dp-city-104, C dp-thorp-13's trim, the stamp's closed list and the helper's arms); and its default case (9ba05e9cb) red before the default failed closed. The inverse edits are the bases: a rewrite that asks the page's record for the ledger, or a default that reads the ledger, reds it."
+    "survey-final-s-d-y1-e-red-first-2026-11-29": "SURVEY S-D-Y1-e's test tests/security/ownWordsStamp.test.jsx (lane/survey-final-wip-2026-11-28), shown RED on its base 7cef7df5d with the helper in place and no caller wired: 7 of 8 red (a DM's edited safety or guard line re-answered on every reader page of V dp-city-8, V dp-town-100, V dp-thorp-41, the veil arm on V dp-city-104, C dp-thorp-13's trim, the stamp's closed list and the helper's arms); and its default case (9ba05e9cb) red before the default failed closed. The inverse edits are the bases: a rewrite that asks the page's record for the ledger, or a default that reads the ledger, reds it.",
+    "survey-final-wave-public-proof-2026-11-29": "SURVEY S-D-Y2-b's ruling on samenessHideable RULE 1 (the chair, 03:58 UTC, 2026-11-29): tests/lint/samenessHideablePublicWave.test.js pins the proof the rule moved on (the atom `crime wave` on the reader's record never moves when a hideable house is hidden through the veil, alone or all together; 241 wave towns, 921 houses, 1,403 asks on the 1,800 births, 0 changed). The inverse edit is the fact it guards: a veil that hid a tension's type, or a wave read from a hideable field, reds it."
   },
   "invariants": {
     "tests/generators/powersStrongestFirstReaders.test.js": {
@@ -4915,6 +4916,10 @@
     "tests/security/ownWordsStamp.test.jsx": {
       "kind": "rationale",
       "ref": "survey-final-s-d-y1-e-red-first-2026-11-29"
+    },
+    "tests/lint/samenessHideablePublicWave.test.js": {
+      "kind": "rationale",
+      "ref": "survey-final-wave-public-proof-2026-11-29"
     }
   },
   "meta": {
