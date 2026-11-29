@@ -749,3 +749,46 @@ the company's lines on the hired houses alone). What I would hand a writer, smal
   days of work nobody can spare."; "Neighbours always pitch in when the weather turns.").
 - `inn-ordinary.9` on its houses reads true on every one (section 25); the watch family's `town watch` lines stay off the
   hired companies, and the companies' five lines of B3 print on the five hired houses alone.
+
+## 30. V-9 (12) AT 3fad8a1c6, JUDGED (the chair's message queued 05:17:59 UTC, read 05:22 UTC: `couldSay` asks with the page's `taken`; the line is drawn before the tab counts the card; sent with my `date -u` reading 05:39:09 UTC; written 05:39 UTC; CONFIRMED)
+I read the commit whole (`voicePlan.js` in two places and its head; `voicePlan.test.js`; `voicesNoLineLimit.test.js` re-pointed,
+its frozen table gone).
+- THE RE-PLAN (`tools/final-plans.sh 3fad8a1c6`: 20 commits' source over my saved records; `tools/recheck-plan.sh`): fb28eb1f8 to
+  3fad8a1c6: C 0 towns, 0 quotes, 0 speakers, 0 outcomes. V 1 town, V dp-village-80: one quote appears (the Stable master's
+  "Most of the news that comes in turns out wrong.", back), two cards' speakers and outcomes move (the Carriers' hiring hall
+  `no-line` to `no-speaker`, the Stable master `capped` to `quote`). At 3fad8a1c6: quotes 4,801 | 4,592, `no-line` 0 | 0,
+  `no-speaker` 729 | 725, liar 314 | 243, tabs repeating a temper 421 | 399. As the builder says.
+- BOTH SETS OF 150 TWO-RISING TOWNS: mine (`rv2-two-insurgency-slave_revolt-…`, V's config and the two stresses): `no-line` 0,
+  both cards quoted on 62. THE BUILDER's, re-made by me as its test births them (`tools/twocrises.mjs` with `RV2_SET=builder`:
+  seeds `dp-two-<size>-<i>`, the tier and the two stresses alone): 46 `no-line` at 67aa65f8d (the builder's own figure, so
+  the set is its set), 0 at fb28eb1f8, 0 at 3fad8a1c6 (both quoted 20, 66, 66). My other two pairs: 0 and 0.
+- THE NEW COUPLING, ATTACKED. I re-made the builder's chain test (V-6-b (ii) as it stands at 3fad8a1c6: speaker-moved cards
+  as nodes; roots the moved cards of the edited pool; links a mouth, the tab's cap, a temper, a line, the floor) as a tool
+  for ANY pool (`plant.entry.jsx :: chainByTest`, `tools/chain-attack.mjs`), and asked it of two kinds of plant on the
+  planted copy of 3fad8a1c6:
+  | plant | plants (C + V) | plants that move a speaker | speakers moved | outside the chain | links |
+  |---|---|---|---|---|---|
+  | one `anyone` line added to each pool in turn | 14,361 + 14,299 | 25 + 16 | 54 + 34 | 0 + 0 | mouth 39, cap 3, line 2, temper 2; longest 3 |
+  | each printed line removed from its pool in turn | 4,487 + 4,349 | 14 + 22 | 21 + 26 | 0 + 0 | mouth 6, cap 5; longest 1 |
+  Cards whose LINE changed while their speaker did not: 704 + 702 and 4,566 + 4,425; none of them moved a speaker off a
+  chain. So on C and V no line taken on one card moves a speaker on a card that is not down its chain. (By the code one
+  could: the chain's nodes are speaker moves, and a card that keeps its speaker and changes its line is no node, yet since
+  V-9 (12) it frees or takes a line for the cards after it. It needs a later card of ANOTHER pool whose first person has one
+  sayable line; I found none in 37,496 plants. PLAUSIBLE, read.)
+- WHAT BREAKS: THE BUILDER's OWN TEST (i) OF V-6-b. "a COPY of every line under a new id moves no 'speaks' and no speaker":
+  its own edit and its own comparison, asked of every town instead of its twelve (`tools/copy-test.mjs`): at fb28eb1f8 0 of
+  900 | 0 of 900 fail; at 3fad8a1c6 0 | 1: V dp-village-80, where the Carriers' hiring hall now speaks (`no-speaker` to
+  `quote`), the Stable master is `capped` again, and the tab prints "Strangers get the same welcome as anyone else here."
+  TWICE (the trader's card by the copy's id, the hall's by the line's own). The test is green in the tree because its twelve
+  towns are C's. Its sentence stopped being true with V-9 (12), whose own words are "a speaker now depends on the lines
+  drawn earlier on the page". The same shape as section 9's old test.
+- THE MUTANTS OF V-9 (12) ON 3fad8a1c6 (seven run, `out/mutants-v912.3fad8a1c6.tsv`): (a) reverted (`couldSay` without the
+  taken lines): RED (the V dp-village-80 case and the plant: 2 of 155). (b) reverted ALONE (the tab counted and the mouth
+  spent before the line is drawn): SURVIVES, 185 of 185: with (a) in place a drawn speaker always has a line, so no test
+  reaches the guard. `couldSay` always true: RED; a speaker not spent: RED; a line not taken: RED. My old mutant that MADE
+  `couldSay` read `taken` now changes nothing and survives (it is the tip's own rule; I retire it). `couldSay(card, n,
+  false)` still survives (section 23).
+- A FAULT OF MY OWN PROCESS, FOUND IN MY PUSH LOGS: my push of 05:17 UTC reported `6f831bb5d..7db365b0e`, and the fetch
+  before my next push found the remote at c93b48da2, the commit I made at 05:20 UTC while that push's hook was running. So a
+  commit made during a push can ride it. Notes only, nothing forced, the branch and its remote agree (d5575c682 then); I
+  commit no more while a push of mine is in flight.
