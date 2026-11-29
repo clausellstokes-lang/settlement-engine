@@ -18,3 +18,16 @@
 - MERGED the line (268961832; 14f4acfd7): records 0|0 vs the line; place debt 63|61; innocents 0; empties 0|0; census as banked.
   S-B-4 (431190cee, treaty rows 8bee6b492) ACCEPTED. S-D-MONEY §7: tribute beside a claim 5|12, all ADEQUATE (soft); treaty 0.
 - NEXT: S-D is built on the merged tree after the survey's reader reports (about 20:00 UTC); the chair sends the word.
+- (2026-11-29, 04:11 UTC, the twelfth chair) S-D U2-b BUILT (8f17e456e, baseline dd9b388a3, docs 66758188f): PROSPEROUS v5/v7 and
+  WEALTHY v1 exclude `nothing laid by`; C 49 -> 0, V 19 -> 0 rendered; births 0; 3,191 variants. Then `proseWaveGate`'s unit pin
+  718 -> 719 (S-B2's DS-DEF-2 STRONG v14; left unmoved since S-B2, named by the survey's reader).
+- **THE WALKERS RUN BEFORE EVERY REPORT (the chair's rule, 2026-11-29):** EVERY walker that holds a count of the pools a unit
+  touches, EACH ALONE, never a chosen list. The set, found by grep (`tests/lint/*.test.js` that read `dossierStateProse`,
+  `RECEIPT_POOLS_DOSSIER_STATE`, `wiring-census.json` or `stateProse`, plus `tests/data/dossierStateProseProjection.contract`):
+  34 files today; re-take the grep each time. Every red is attributed against its base by a run there (a red is the base's
+  only when it is run red on the base).
+- **AT THE JOIN (the chair, 2026-11-29):** after the merge, re-generate EVERY generated file (`npm run gen:dossier-prose`; the
+  wiring census once, by its door, after both) and run every count-pinned walker, conflict shown or not. Two silent
+  mis-merges are known: `defense.generated.js`'s header and `proseWaveGate`'s pin (720 on the join). The three count pins
+  in conflict (`proseComposed`, `proseEntryContradiction`, `proseWiringCensus`) are re-derived by their doors; the reader's
+  sums (3192; 3660/2952/2952; 3192 with histogram 7: 33, 8: 10) are only the check.
