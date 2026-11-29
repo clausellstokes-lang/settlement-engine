@@ -79,3 +79,48 @@ this seat's scratch probe (rmeasure's plan-C.json and plan-V.json, every row bor
 | V | dp-town-38 | crisis:crisis.politically_fractured | npc_craft_guilds_5_15 (0, cautious) | no line of the pool takes this mouth | - | npc_midwife (1, transactional) |
 | V | dp-town-42 | crisis:crisis.politically_fractured | npc_merchant_guilds_3_8 (0, welcoming) | no line of the pool takes this mouth | - | npc_smelter (1, transactional) |
 | V | dp-town-81 | crisis:crisis.succession_void | npc_docks_port_facilities (1, welcoming) | no line of the pool takes this mouth | - | npc_inn_multiple (1, welcoming) |
+
+## V-9 (4) (a): THE NO-SPEAKER CARDS THAT ARE LINE GAPS (C 16, V 14; 2026-11-29)
+
+The chair's V-9 (4): V-6-a was closed on the cards that WON a speaker; the cards that won NONE because a lawful person who
+could not say any line stood first are added here, by this seat's count on the 1,800 (scratch probe at 90c8662d7, every
+`no-speaker` card classified: a LINE GAP where the first lawful, unspent person of the card's order could say no line of the
+pool; C 313 / V 354 had no lawful person; C 413 / V 368 had every person who could speak already spent).
+
+| pool | C | V | why |
+|---|---|---|---|
+| institution.inn-ordinary | 13 | 13 | every welcoming version of the pool names a card word (lodging, company, food and drink) that the family's houses WITHOUT BEDS refuse: the welcoming keeper of a stable, toll bridge, carriers' hall or guild, pack animal trader, caravaneer's post, post relay, stable yard or district, and the public bathhouse. ONE LINE OWED (the chair's V-9 (4) (b)): a draft is with the chair |
+| crisis.seat | 3 | 1 | NO LINE TAKES THIS MOUTH: the first of the order is of the seat, and the pool takes `not-seat` alone. They stand, BY RULING V-2 (the chair's V-9 (4) (c)) |
+
+| corpus | town | card | pool | first (tier, temper) | stage | words refused |
+|---|---|---|---|---|---|---|
+| C | dp-thorp-101 | crisis:crisis.politically_fractured | crisis.seat | npc_shepherd_collective (0, welcoming) | no line takes this mouth | - |
+| C | dp-thorp-118 | crisis:crisis.politically_fractured | crisis.seat | npc_shepherd_collective (0, cautious) | no line takes this mouth | - |
+| C | dp-village-96 | crisis:crisis.politically_fractured | crisis.seat | npc_mill (0, welcoming) | no line takes this mouth | - |
+| V | dp-hamlet-56 | crisis:crisis.succession_void | crisis.seat | npc_informal_elder_consensus (1, welcoming) | no line takes this mouth | - |
+| C | dp-city-12 | institution:Post relay station | institution.inn-ordinary | npc_post_relay_station (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| C | dp-town-135 | institution:caravaneer_s_post | institution.inn-ordinary | npc_caravaneer_s_post (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| C | dp-town-43 | person:npc_public_bathhouse | institution.inn-ordinary | npc_public_bathhouse (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| C | dp-town-9 | institution:carriers_guild | institution.inn-ordinary | npc_carriers_guild (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| C | dp-village-112 | person:npc_stable_master | institution.inn-ordinary | npc_stable_master (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| C | dp-village-113 | institution:carriers_hiring_hall | institution.inn-ordinary | npc_carriers_hiring_hall (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| C | dp-village-114 | institution:Pack animal trader | institution.inn-ordinary | npc_pack_animal_trader (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| C | dp-village-133 | person:npc_stable_master | institution.inn-ordinary | npc_stable_master (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| C | dp-village-140 | person:npc_pack_animal_trader | institution.inn-ordinary | npc_pack_animal_trader (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| C | dp-village-27 | institution:stable_master | institution.inn-ordinary | npc_stable_master (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| C | dp-village-29 | person:npc_toll_bridge | institution.inn-ordinary | npc_toll_bridge (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| C | dp-village-47 | person:npc_stable_master | institution.inn-ordinary | npc_stable_master (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| C | dp-village-88 | person:npc_stable_master | institution.inn-ordinary | npc_stable_master (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| V | dp-hamlet-104 | institution:stable_yard | institution.inn-ordinary | npc_stable_yard (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| V | dp-hamlet-5 | person:npc_stable_yard | institution.inn-ordinary | npc_stable_yard (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| V | dp-hamlet-65 | person:npc_stable_yard | institution.inn-ordinary | npc_stable_yard (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| V | dp-metropolis-134 | institution:stable_district | institution.inn-ordinary | npc_stable_district (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| V | dp-town-135 | institution:caravaneer_s_post | institution.inn-ordinary | npc_caravaneer_s_post (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| V | dp-town-17 | person:npc_public_bathhouse | institution.inn-ordinary | npc_public_bathhouse (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| V | dp-town-88 | institution:carriers_guild | institution.inn-ordinary | npc_carriers_guild (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| V | dp-village-102 | person:npc_stable_master | institution.inn-ordinary | npc_stable_master (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| V | dp-village-133 | person:npc_stable_master | institution.inn-ordinary | npc_stable_master (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| V | dp-village-145 | person:npc_stable_master | institution.inn-ordinary | npc_stable_master (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| V | dp-village-29 | person:npc_stable_master | institution.inn-ordinary | npc_stable_master (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| V | dp-village-80 | institution:Pack animal trader | institution.inn-ordinary | npc_pack_animal_trader (0, welcoming) | a card word refuses | lodging, company, food and drink |
+| V | dp-village-80 | institution:carriers_hiring_hall | institution.inn-ordinary | npc_carriers_hiring_hall (0, welcoming) | a card word refuses | lodging, company, food and drink |
