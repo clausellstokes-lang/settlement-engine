@@ -750,3 +750,18 @@ describe('(w) the town\'s sovereign keeps through the DM\'s rename', () => {
   }, HEAVY);
 });
 
+// (x) R6 (READER 124b's list; the chair's ruling of 20:40 UTC on 2026-11-29: `kind.claimant`, travelling): dossier/powerStrata.js
+// found a vacant seat's claimants by `/claimant/i` on each power's NAME, so renamed claimants vanished from the governance
+// account ("The Senior Line and the Reform Line contend for it.", V dp-metropolis-128). Each power's stored `kind.claimant` answers first.
+describe('(x) a vacant seat\'s claimants keep through the DM\'s rename', () => {
+  test('V dp-metropolis-128, every power renamed: the claimants still contend for the seat, owner\'s and served', async () => {
+    const config = { settType: 'metropolis', population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null, settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [], customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true };
+    const rec = generateSettlementPipeline(birthConfig(config), null, { seed: 'dp-metropolis-128', customContent: {} });
+    const CONTEND = ['contend for it', 'contends for it'];
+    const born = counts(governanceAccountOf(rec), CONTEND);
+    expect(born[0] + born[1], 'the born account names the claimants (not vacuous)').toBeGreaterThan(0);
+    const after = await renameEvery(rec);
+    expect(counts(governanceAccountOf(after), CONTEND), 'the owner\'s').toEqual(born);
+    expect(counts(governanceAccountOf(served(after)), CONTEND), 'the served').toEqual(counts(governanceAccountOf(served(rec)), CONTEND));
+  }, HEAVY);
+});
