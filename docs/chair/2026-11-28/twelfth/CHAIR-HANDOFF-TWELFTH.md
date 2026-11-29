@@ -479,3 +479,8 @@ a shared page speaks as the surveyor, who does not know what is hidden. `PROPOSA
   lives", its own unit.
 **NOT STARTED:** the ids' design seat (on K8's push); the share veil (last); the cold read; point 125 (proposed out).
 **ENDED, to archive:** READER 124; the CI-read helper; the four LAND124 shards.
+- 03:33 UTC on 2026-11-29: **THE OWNER SET THE ORDER OF THE WORK NOT YET STARTED: 1. POINT 125 (in this release, first; the chair's proposal to move it
+  out is dropped); 2. the ids; 3. COLD-READ-20; 4. the share veil rebuild, last.** His words verbatim are in
+  `PROPOSAL-CUT-LINE.md` section 0. POINT 125 STANDS AT: `lane/range-lines-2026-11-28` 93a1bc3fd, documents only (288 drafted
+  lines for the 72 most-printed paraphrase keys; "NEXT: the chair's read"); the import is not built. A RANGE BUILDER IS STARTED NOW
+  (plan first); a reader of the lines when a reader's seat frees.

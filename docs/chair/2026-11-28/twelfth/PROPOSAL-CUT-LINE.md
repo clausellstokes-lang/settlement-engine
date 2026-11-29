@@ -1,5 +1,23 @@
 # THE CUT LINE AND THE ARCHITECTURE: A PROPOSAL FOR THE OWNER TO MARK UP (the twelfth chair, 02:05 UTC on 2026-11-29; nothing here is a ruling until he says so)
 
+## 0. THE OWNER's WORDS SINCE THIS WAS WRITTEN (they rule; where a section below says otherwise, this section stands)
+**THE ORDER OF THE WORK NOT YET STARTED, THE OWNER, VERBATIM, 03:33 UTC on 2026-11-29 (in the chair's session):** "For the following make sure they
+are in the following order as they appear: Point 125 (more lines in thin pools): I proposed moving it after release; that needs
+your word. Ids for houses and powers: a design seat starts when lane 5's list is in; a reader judges the design before any build.
+Cold read of 20 towns. Share veil rebuild: last before release. Shared data is built from a list of allowed fields instead of by
+removing things." (He quotes the chair's own four lines back, re-ordered.)
+**SO:** 1. POINT 125 (IN THIS RELEASE, FIRST: section 2's proposal to move it out is DROPPED). 2. THE IDS (W-10 as amended: opaque
+ids). 3. COLD-READ-20 (now BEFORE the share veil: it reads shared pages as they stand before the rebuild; the rebuild has its own
+reader). 4. THE SHARE VEIL REBUILD, LAST. The lanes already running (the leak's cure, the survey, the voices, 124b, 124c) are not
+re-ordered by this.
+**A PRINCIPLE, THE OWNER, about 03:22 UTC on 2026-11-29:** "I think this is fine … This example if we base it that the surveyor
+doesn't know yet.": A SHARED PAGE SPEAKS AS THE SURVEYOR, WHO KNOWS ONLY WHAT IS NOT HIDDEN (a claim of absence on a reader's page
+is right; the two pages may differ by design; a shared page that contradicts ITSELF is still a fault).
+**ADDED BY THE CHAIR TO SECTION 1 SINCE (his to strike):** "THE INSTRUMENT LIVES" (K9): the observed-shape corpus's producer 2 never
+lived its records and its save shape holds 5 keys where a product row holds 15 and 29; its own unit after 124c. **TAKEN OUT:** K7
+(a house's kind by its name: the product has no house rename; a guard pins the door shut). **THE LEAK's STOP RULE:** patch 6 is the
+last patch that adds a cure.
+
 **WHY A CUT LINE.** Between 22:00 UTC on 2026-11-28 and this hour the independent readers added about twenty units and two were
 withdrawn. Each addition was a true fault. But "before the release" grows faster than it lands, and four of the new items are the
 share veil's ground. Without a line, the release has no end.
