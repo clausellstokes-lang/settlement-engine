@@ -904,3 +904,6 @@ again, on C and V coup towns: pages equal the coup-only town except for the name
 whole record for `name`, `faction`, `label`, `*Name`; not `title`, which may rightly hold the town's name); measure 96 two-step renames, 0 leaves moved; LIMIT 1,264 bare
 capitalised words in 18,608 leaves ("Clock" 616, "Ideal" 482: a town renamed to such a word rewrites them); births identical; gate 0. ACCEPTED. RENAME-TAIL is at its context stop (HANDOVER at 783384680);
 a fresh seat, RENAME-TAIL 2 (session_01ACmDYWYkRzTaSwNvYgDR3B, Opus 5.5 high, same branch), takes A to E.
+**21:15 UTC on 2026-11-29: READER 124c on the shield (3cadf6f5a at 783384680): HOLDS** (CONFIRMED: the gate exits 0, typechecks 167 and 1,113, births 1,800 of 1,800 identical to d41511438; its sweep of
+16 towns x 6 words moved 0 leaves outside the town's own references, against 96 moved at 61336001e; no regression on every surface; 0 stored old-name leaves outside the eventLog).
+THE LIMIT's WORDING AMENDED: printed forms of stored names fall under it ("Military/Guard" printed as "The Guard": 18 leaves per town; "Guard" 320 of the 1,264).
