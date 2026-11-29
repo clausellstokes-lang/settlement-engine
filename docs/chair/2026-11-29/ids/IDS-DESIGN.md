@@ -680,7 +680,8 @@ holder's person id and the voices' kind words, still move). **"A coup that keeps
 THE EID BY INDEX IS WORSE (the honorific fifty times worse on C), SO THE CARRY LANDS IN THIS RELEASE. On the voices the
 carried key is neither better nor worse than the name in a systematic way: its plan ranks every card's key together, so
 a NEW row's key (a new name today, a new `eid` after) re-rolls the shared ranking either way (72 runs worse, 60 better);
-the surviving rows' keys are equal under both.
+the surviving rows' keys are equal under both. THE RULE IS SUBJECT TO THE READER's NARROW READ (the chair, 06:11 UTC: a renamed
+row re-derived; two rows of one name and kind when one is removed; a row removed and born again; a coup; an import).
 **THE CARRY's RULE** (`domain/entityIds.js :: carryIds(before, after, seed, tag)`, called by `edit/dmLayer.js :: rederive`
 on the record it returns, BEFORE the record is stored): a row of the re-derived roster that matches a row of the record
 before it, BY KIND, NAME AND THE OCCURRENCE OF THAT NAME in roster order, takes that row's `eid`; every other new row takes
