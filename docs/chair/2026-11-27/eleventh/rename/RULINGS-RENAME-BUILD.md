@@ -912,3 +912,9 @@ THE LIMIT's WORDING AMENDED: printed forms of stored names fall under it ("Milit
 its sentence ("is now known as") is REFUSED: meaning by matching wording. (2) C/D's owner-set mark `nameSetByOwner` (record top level; written by `renameTownInRecord` on the four rename
 writers; the tick's `config` / `_config.customName` writes, settlementLifecycleFirstClass.js:698,710, are why customName cannot be the mark) is ACCEPTED and declared the same way.
 Conditions: it is carried only while equal to the current name; it reaches no shared or public road; it survives every owner road; a guard pins its writers.
+**21:24 UTC on 2026-11-29: STOPPER 2 (RENAME-TAIL 2, CONFIRMED by reading the instrument): a declaration is not a door raise; every one was admitted by a governed schema rung
+(the last: 8bf91a7e0, 7541f4c87, a4ffa59fa, schema 45 to 46).** RULED, superseding (1) of the entry above: (A) no new identity: the rename's act rewrites the eventLog FIRST and
+appends its own new record AFTER, so nothing reads `type`; an earlier rename's record is rewritten to a statement that stays true ("Hartstadt is now known as Quillmarsh"), and
+the 'type on eventLog' declaration is withdrawn. (C/D) first a search for an already-declared identity that only the rename writers write; if there is none, rung 46 to 47 for
+the ONE identity 'nameSetByOwner on settlement', built here as its own unit in two acts like the last rung, with the manifest widened to the instrument and its pins only; a
+permission refusal stands and is reported word for word. B (fc50d6e10, K11 reverted) accepted.
