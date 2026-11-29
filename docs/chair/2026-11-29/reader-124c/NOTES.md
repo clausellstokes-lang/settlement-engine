@@ -131,6 +131,9 @@ The road is the persisted anonymous draft, `mergePersistedState`; 3 towns, each 
     - the other 232 lines that come are the headings and chips of the desk blocks that now print: "Rule and succession", "The shape of authority", "Crime and the hall", "The place", the ruler chip without "Contested";
     - the 90 lines that go are the unnamed fallbacks ("Debts run up in one house here ...", "Above everything else ...") and the coup chip.
 - **0 unexplained lines.**
+- **Doubled roles left on the rendered pages** (the regex `\(R\), R` and its near forms, every view of the 162 towns):
+  - the base: 55 ("Itzel Hau (the alewife), the alewife, second of Free Elder Council, comes first.");
+  - the tip: 0.
 
 ## (e) THE TIP's NAMED LIMITS (CONFIRMED unless marked)
 - **K2-8 is WIDER than stated.**
@@ -175,3 +178,13 @@ The road is the persisted anonymous draft, `mergePersistedState`; 3 towns, each 
   - It follows neither the town's rule (K2-3: the DM's words stay, the original follows) nor the power's (RUNG1B-F8 `rekeyUserEdit`: both homes move).
 - **It leaves `NPC_NON_CASCADED_SURFACES` stale** (12 of 14 entries become false).
 - **`interSettlementRelationships[].description` is not reached** (PLAUSIBLE: no birth carries it).
+
+## THE STOPPER's CURE AT 783384680 (3cadf6f5a: `storedNamesOf`, every stored name shields), JUDGED (CONFIRMED, 21:15 UTC)
+- **The gates:** the observed-shape gate exits 0; typechecks 167/167 and 1,113/1,113.
+- **Births:** 1,800 of 1,800 identical to d41511438.
+- **E1** (Vigil, Hollow, Landfall): the other towns' festival lines are unmoved.
+- **The sweep** (16 towns x 8 words):
+  - Vigil, Hollow, Landfall, Greening, Feast and Founding: 0 leaves moved outside the town's references (at 61336001e: all moved).
+  - **Clock:** 616 per town (the engine's clock labels). This is the named limit's figure.
+  - **Guard:** 18 per town. This is a POWER's printed form: Sanctacastra stores "Military/Guard", and the news prints "The Guard is pressing a challenge to the government". Inside the tail's count ("Guard" 320 of its 1,264), but the limit's sentence should say that printed forms of stored names fall under it, not only plain words.
+- **The lived 16 and the born 30 + 30, every surface:** identical to 61336001e's results, so the walker over-shields nothing. The old name is left only in the event log; owed (A).
