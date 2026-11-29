@@ -1,0 +1,51 @@
+# (a) every power renamed through the store's renameFaction, 300 + 300 small births (the builder's plan): owner and shared pages, born vs renamed
+# generated 2026-11-29 20:01 UTC from the tip 912d98302
+== C
+towns 300
+errors 0
+powersRenamed 469
+renameNotChanged 0
+ownerPagesMoved 27
+ownerLines 67
+ownerByView {"Systems/Power": 7, "World/NPCs": 10, "Summary/Overview": 19, "PDF/printProse": 21, "PDF/crisis": 8, "Systems/Economics": 2}
+sharePagesMoved 31
+shareLines 43
+shareByView {"Systems/Power": 12, "World/NPCs": 10, "Summary/Overview": 19, "Systems/Economics": 2}
+agreementOnlyLines {"owner": 70, "share": 30}
+coupTowns 135
+coupPagesMoved 46
+vsLine {"compared": 300, "bornShaDiffer": 0, "coupBornShaDiffer": 0, "bornOwnerPagesDiffer": 0, "bornShareDiffer": 0, "coupBornOwnerDiffer": 0, "lines": 0}
+ownerTowns ["dp-thorp-1", "dp-thorp-81", "dp-thorp-87", "dp-hamlet-12", "dp-hamlet-54", "dp-hamlet-98", "dp-village-8", "dp-village-11", "dp-village-28", "dp-village-29", "dp-village-33", "dp-village-37", "dp-village-38", "dp-village-39", "dp-village-48", "dp-village-49", "dp-village-56", "dp-village-59", "dp-village-62", "dp-village-67", "dp-village-79", "dp-village-80", "dp-village-82", "dp-village-85", "dp-village-86", "dp-village-94", "dp-village-98"]
+shareTowns ["dp-thorp-1", "dp-thorp-19", "dp-thorp-70", "dp-thorp-81", "dp-thorp-87", "dp-thorp-94", "dp-hamlet-12", "dp-hamlet-54", "dp-hamlet-83", "dp-hamlet-87", "dp-village-5", "dp-village-8", "dp-village-11", "dp-village-28", "dp-village-29", "dp-village-33", "dp-village-37", "dp-village-38", "dp-village-48", "dp-village-49", "dp-village-56", "dp-village-59", "dp-village-62", "dp-village-67", "dp-village-79", "dp-village-80", "dp-village-82", "dp-village-85", "dp-village-86", "dp-village-94", "dp-village-98"]
+== V
+towns 300
+errors 0
+powersRenamed 443
+renameNotChanged 0
+ownerPagesMoved 31
+ownerLines 86
+ownerByView {"Systems/Power": 4, "World/NPCs": 16, "Summary/Overview": 20, "PDF/printProse": 22, "Summary/Plot Hooks": 2, "Foundry/Tonight": 2, "Foundry/Plot Hooks": 2, "Tonight/sheet": 2, "Systems/Economics": 2, "PDF/crisis": 6, "Foundry/NPC Quick Reference": 1, "Foundry/NPC \u2014 Friedrich Kr\u00fcger": 5, "Foundry/Power": 2}
+sharePagesMoved 30
+shareLines 43
+shareByView {"Systems/Power": 5, "World/NPCs": 16, "Summary/Overview": 20, "Systems/Economics": 2}
+agreementOnlyLines {"owner": 72, "share": 12}
+coupTowns 114
+coupPagesMoved 41
+vsLine {"compared": 300, "bornShaDiffer": 0, "coupBornShaDiffer": 0, "bornOwnerPagesDiffer": 0, "bornShareDiffer": 0, "coupBornOwnerDiffer": 0, "lines": 0}
+ownerTowns ["dp-thorp-1", "dp-thorp-2", "dp-thorp-20", "dp-thorp-53", "dp-thorp-68", "dp-hamlet-25", "dp-hamlet-83", "dp-hamlet-86", "dp-hamlet-98", "dp-village-8", "dp-village-20", "dp-village-21", "dp-village-22", "dp-village-24", "dp-village-30", "dp-village-33", "dp-village-39", "dp-village-40", "dp-village-58", "dp-village-59", "dp-village-62", "dp-village-65", "dp-village-67", "dp-village-69", "dp-village-80", "dp-village-82", "dp-village-83", "dp-village-91", "dp-village-94", "dp-village-96", "dp-village-99"]
+shareTowns ["dp-thorp-1", "dp-thorp-2", "dp-thorp-20", "dp-thorp-53", "dp-thorp-68", "dp-hamlet-2", "dp-hamlet-25", "dp-hamlet-83", "dp-hamlet-86", "dp-hamlet-98", "dp-village-8", "dp-village-20", "dp-village-21", "dp-village-22", "dp-village-24", "dp-village-33", "dp-village-39", "dp-village-40", "dp-village-58", "dp-village-59", "dp-village-62", "dp-village-65", "dp-village-67", "dp-village-69", "dp-village-80", "dp-village-82", "dp-village-91", "dp-village-94", "dp-village-97", "dp-village-99"]
+== attribution of every moved owner and shared line (rows: A-list.tsv; the 3 V dp-village-96 rows left are the CAME halves of Foundry's markdown-escape artifact)
+C A5 LIMIT: the door id stays on the name :: lines 2 (owner 2, share 0); towns 1: dp-hamlet-98
+C K8 A30 honorific (cardHonorificOf, keyed on the power's name) :: lines 20 (owner 10, share 10); towns 5: dp-thorp-1 dp-thorp-81 dp-thorp-87 dp-hamlet-12 dp-village-86
+C NAME GRAMMAR / CANON (a plural born name's possessive or number; Foundry's markdown escapes): not a reader :: lines 7 (owner 7, share 0); towns 3: dp-village-38 dp-village-39 dp-village-49
+C R1 governanceAccount.js :: lineOf / :491 (the occupier by the name "Occupation Authority") :: lines 12 (owner 6, share 6); towns 6: dp-thorp-1 dp-thorp-81 dp-thorp-87 dp-hamlet-12 dp-village-67 dp-village-86
+C R2 facts/guild.js :: namesGuild (a guild power by /guilds?/ on the name): the Overview's guild line, and every desk line marked "guild" (Systems/Economics general pool vid 5) :: lines 63 (owner 42, share 21); towns 19: dp-hamlet-54 dp-village-8 dp-village-11 dp-village-28 dp-village-29 dp-village-33 dp-village-37 dp-village-38 dp-village-48 dp-village-49 dp-village-56 dp-village-59 dp-village-62 dp-village-79 dp-village-80 dp-village-82 dp-village-85 dp-village-94 dp-village-98
+C RULED LIMIT: the shared page prints no leaderless line under a renamed stress power :: lines 6 (owner 0, share 6); towns 6: dp-thorp-19 dp-thorp-70 dp-thorp-94 dp-hamlet-83 dp-hamlet-87 dp-village-5
+V A5 LIMIT: the door id stays on the name :: lines 2 (owner 2, share 0); towns 1: dp-village-83
+V K8 A15 conflict hook (keyed on the parties' names) :: lines 4 (owner 4, share 0); towns 1: dp-village-30
+V K8 A30 honorific (cardHonorificOf, keyed on the power's name) :: lines 32 (owner 16, share 16); towns 8: dp-thorp-1 dp-thorp-2 dp-thorp-20 dp-thorp-53 dp-thorp-68 dp-hamlet-25 dp-hamlet-86 dp-village-67
+V NAME GRAMMAR / CANON (a plural born name's possessive or number; Foundry's markdown escapes): not a reader :: lines 14 (owner 14, share 0); towns 5: dp-village-30 dp-village-58 dp-village-65 dp-village-69 dp-village-96
+V R1 governanceAccount.js :: lineOf / :491 (the occupier by the name "Occupation Authority") :: lines 6 (owner 3, share 3); towns 3: dp-thorp-1 dp-thorp-53 dp-village-67
+V R2 facts/guild.js :: namesGuild (a guild power by /guilds?/ on the name): the Overview's guild line, and every desk line marked "guild" (Systems/Economics general pool vid 5) :: lines 66 (owner 44, share 22); towns 20: dp-hamlet-83 dp-hamlet-98 dp-village-8 dp-village-20 dp-village-21 dp-village-22 dp-village-24 dp-village-33 dp-village-39 dp-village-40 dp-village-58 dp-village-59 dp-village-62 dp-village-65 dp-village-69 dp-village-80 dp-village-82 dp-village-91 dp-village-94 dp-village-99
+V RULED LIMIT: the shared page prints no leaderless line under a renamed stress power :: lines 2 (owner 0, share 2); towns 2: dp-hamlet-2 dp-village-97
+V UNATTRIBUTED :: lines 3 (owner 3, share 0); towns 1: dp-village-96

@@ -1,0 +1,3 @@
+# (e) every power renamed by the store on BOTH trees; the renamed record, every kind removed, tip vs the line d41511438
+C {'compared': 900, 'equal with the kind removed': 900, 'tip kinds': 3470} []
+V {'compared': 900, 'equal with the kind removed': 900, 'tip kinds': 3208} []

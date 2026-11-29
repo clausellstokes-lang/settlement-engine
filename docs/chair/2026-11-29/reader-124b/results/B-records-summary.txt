@@ -1,0 +1,67 @@
+# (b)(d)(e)(e2) all 900 + 900 births, no pages: births vs the line, the owner roads, the world pulse's coup, the served values
+== C
+{
+ "coup.bornKept": 381,
+ "coup.keptFlips": 381,
+ "coup.shapeDiffers": 547,
+ "coup.towns": 647,
+ "powers": 3470,
+ "renamesChanged": 3470,
+ "road.R1_cloud.kept": 900,
+ "road.R1_local.kept": 900,
+ "road.R2_export.kept": 900,
+ "road.R2_import.kept": 900,
+ "road.R4_gallery.kept": 900,
+ "road.R5_normalize.kept": 900,
+ "servedFull.kinds": 3470,
+ "servedHoldsOld": 80,
+ "towns": 900,
+ "vsLine.compared": 900
+}
+EX coup.keptFlips 381 [('dp-thorp-13', 'Elder Council', 'The Independent Bloc'), ('dp-thorp-14', 'Elder Council', 'The Highborn Circle'), ('dp-thorp-19', 'Household Council', "People's Council"), ('dp-thorp-70', 'Elder Council', 'Grain Holders'), ('dp-thorp-94', 'Household Council', 'Grain Holders'), ('dp-thorp-95', 'Elder Council', 'The Independent Bloc'), ('dp-thorp-101', 'Elder Council', 'The Independent Bloc'), ('dp-thorp-118', 'Elder Council', 'The Independent Bloc'), ('dp-hamlet-2', "Headman's Authority", 'The Highborn Circle'), ('dp-hamlet-42', 'Feudal Stewardship', 'Manor Household'), ('dp-hamlet-54', 'Elder Council', 'Merchant Guilds'), ('dp-hamlet-56', 'Free Elder Council', 'The Highborn Circle')]
+EX coup.shapeDiffers 547 ['dp-thorp-13', 'dp-thorp-14', 'dp-thorp-19', 'dp-thorp-70', 'dp-thorp-94', 'dp-thorp-95', 'dp-thorp-101', 'dp-thorp-118', 'dp-hamlet-2', 'dp-hamlet-3', 'dp-hamlet-17', 'dp-hamlet-23']
+EX servedHoldsOld 80 [('dp-town-10', ['Merchant oligarchy']), ('dp-town-11', ['Merchant oligarchy']), ('dp-town-33', ['Merchant oligarchy']), ('dp-town-39', ['Merchant oligarchy']), ('dp-town-46', ['Merchant oligarchy']), ('dp-town-58', ['Merchant oligarchy']), ('dp-town-61', ['Merchant oligarchy']), ('dp-town-68', ['Merchant oligarchy']), ('dp-town-91', ['Merchant oligarchy']), ('dp-town-116', ['Merchant oligarchy']), ('dp-town-127', ['Merchant oligarchy']), ('dp-town-137', ['Merchant oligarchy'])]
+SERVED KEY SETS [(('craftPower', 'families'), 2526), (('body', 'craftPower', 'families', 'office', 'ruler'), 836), (('archetype', 'body', 'craftPower', 'families', 'office', 'ruler'), 64), (('archetype', 'craftPower', 'families'), 42)]
+VALUES GIVEN BY ONE BORN NAME (served):
+   office ["lord's steward"] <- Feudal Stewardship towns 41
+   office ["headman"] <- Headman's Authority towns 54
+   office ["reeve"] <- Elected Reeve towns 17
+   office ["mayor"] <- Town Mayor towns 47
+   craftPower true <- Craft Guilds towns 128
+VALUES GIVEN BY A FEW (2-3) BORN NAMES:
+   ruler "mayor" <- ['Elected Reeve', 'Town Mayor'] towns 64
+   office ["elders"] <- ['Elder Council', 'Free Elder Council', 'Household Council'] towns 338
+   archetype "government" <- ['Elected Reeve', 'The Grey Council'] towns 19
+== V
+{
+ "coup.bornKept": 279,
+ "coup.keptFlips": 279,
+ "coup.shapeDiffers": 511,
+ "coup.towns": 630,
+ "powers": 3208,
+ "renamesChanged": 3208,
+ "road.R1_cloud.kept": 900,
+ "road.R1_local.kept": 900,
+ "road.R2_export.kept": 900,
+ "road.R2_import.kept": 900,
+ "road.R4_gallery.kept": 900,
+ "road.R5_normalize.kept": 900,
+ "servedFull.kinds": 3208,
+ "servedHoldsOld": 86,
+ "towns": 900,
+ "vsLine.compared": 900
+}
+EX coup.shapeDiffers 511 ['dp-thorp-1', 'dp-thorp-13', 'dp-thorp-53', 'dp-thorp-118', 'dp-thorp-132', 'dp-thorp-140', 'dp-thorp-142', 'dp-hamlet-0', 'dp-hamlet-2', 'dp-hamlet-15', 'dp-hamlet-16', 'dp-hamlet-57']
+EX coup.keptFlips 279 [('dp-thorp-13', 'Elder Council', 'The Independent Bloc'), ('dp-thorp-118', 'Elder Council', 'The Independent Bloc'), ('dp-thorp-140', 'Household Council', 'The Independent Bloc'), ('dp-thorp-142', 'Household Council', "People's Council"), ('dp-hamlet-2', "Headman's Authority", 'Grain Holders'), ('dp-hamlet-16', 'Elder Council', 'Grain Holders'), ('dp-hamlet-57', 'Free Elder Council', 'The Independent Bloc'), ('dp-hamlet-66', "Headman's Authority", 'The Independent Bloc'), ('dp-hamlet-80', "Headman's Authority", "People's Council"), ('dp-hamlet-83', 'Elder Council', 'Merchant Guilds'), ('dp-hamlet-84', 'Elder Council', 'The Independent Bloc'), ('dp-hamlet-85', 'Feudal Stewardship', 'Manor Household')]
+EX servedHoldsOld 86 [('dp-town-3', ['Merchant oligarchy']), ('dp-town-16', ['Merchant oligarchy']), ('dp-town-21', ['Merchant oligarchy']), ('dp-town-54', ['Merchant oligarchy']), ('dp-town-65', ['Merchant oligarchy']), ('dp-town-120', ['Merchant oligarchy']), ('dp-town-126', ['Merchant oligarchy']), ('dp-town-143', ['Merchant oligarchy']), ('dp-town-149', ['Merchant oligarchy']), ('dp-city-5', ['Democratic assembly']), ('dp-city-13', ['Merchant oligarchy']), ('dp-city-18', ['Merchant oligarchy'])]
+SERVED KEY SETS [(('craftPower', 'families'), 2236), (('body', 'craftPower', 'families', 'office', 'ruler'), 872), (('archetype', 'craftPower', 'families'), 66), (('archetype', 'body', 'craftPower', 'families', 'office', 'ruler'), 28)]
+VALUES GIVEN BY ONE BORN NAME (served):
+   office ["lord's steward"] <- Feudal Stewardship towns 30
+   office ["headman"] <- Headman's Authority towns 38
+   office ["reeve"] <- Elected Reeve towns 19
+   office ["mayor"] <- Town Mayor towns 9
+   archetype "government" <- Elected Reeve towns 19
+VALUES GIVEN BY A FEW (2-3) BORN NAMES:
+   ruler "mayor" <- ['Elected Reeve', 'Town Mayor'] towns 28
+   office ["elders"] <- ['Elder Council', 'Free Elder Council', 'Household Council'] towns 348
+   craftPower true <- ['Craft Guilds', 'The Independent Bloc'] towns 207

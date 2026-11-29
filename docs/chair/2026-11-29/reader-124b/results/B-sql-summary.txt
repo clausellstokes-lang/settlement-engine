@@ -1,0 +1,5 @@
+# (b) the SQL sanitizer in pglite on every renamed record (net-current across the tip's migrations)
+== C
+{"towns": 900, "powers": 3470, "sqlKinds": 3468, "sqlEqualsClient": 900, "sqlDiffersClient": 0, "sqlDmKeys": 0, "sqlKeysOffList": 0, "fullKinds": 3470, "fullDmKeys": 17350, "sqlHoldsOld": 80, "errors": 0}
+== V
+{"towns": 900, "powers": 3208, "sqlKinds": 3202, "sqlEqualsClient": 900, "sqlDiffersClient": 0, "sqlDmKeys": 0, "sqlKeysOffList": 0, "fullKinds": 3208, "fullDmKeys": 16040, "sqlHoldsOld": 86, "errors": 0}
