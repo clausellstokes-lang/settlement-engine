@@ -151,11 +151,19 @@ scanner stopped resolving them after S-E-3-a.
   - `characterSentence` (944-948: `npc`).
   The count is the reader's (782f81ec1). Nine are findings; 51 read written keys. Nothing outside `viewModel.js` went dark, and
   no read changed shape.
+  As measured, not as a rule (22:52 UTC): of `crisisHookFor`'s three `viewModel.js` callers, `summarySlice` (242) and
+  `overviewSlice` (346) go dark, `viabilitySlice` (663) keeps all 32 of its reads, `OverviewTab.jsx`'s caller loses nothing, and
+  `characterSentence` (not a caller) goes dark through `summarySlice`. The mechanism is the one observed here, not a general law.
 
 **(2) S-E-3-c's READER IS HELD (c58535959).**
 - In-memory plants on `refusedOnFinal`, and the door's `countRows`.
 - Each of the reader's mutants M1 to M4 reds the plant case, the file restored and cmp-checked after each.
 - The walker is 4 of 4.
+- **The wire held end to end (22:52 UTC ruling).** `--sample` now prints each sample page's refused notes as the renderer wrote
+  them (`SAMPLE REFUSED …`), and the walker expects exactly V dp-hamlet-84's one:
+  `{"note":"historyData:HISTORY_DESC_SIBLINGS#0","refused":["guild"],"own":true}`. CONFIRMED: the reader's M7
+  (`page-clash.render.census.jsx` writing `refused: []`) reds it ("expected [] to deeply equal [ Array(1) ]"), while the row list
+  stays green; then the file is restored, cmp-checked, and the walker is green, 4 of 4.
 - The lighting census by its door (9330dc50b): titles 32306 -> 32307.
 
 **(3) NAMED FOR THE OWNER's SIGNING, beside the line's rows:**
@@ -165,8 +173,13 @@ scanner stopped resolving them after S-E-3-a.
   - economy 214,399 -> 217,283, +2,884 (TABLE);
   - warFaith 181,969 -> 181,996, +27 (FINAL);
   - general, power and stressors unchanged.
-- **The lighting census's parked count** went 509 -> 512. These are three of FINAL's test files with looped titles (the reader's
-  attribution, PLAUSIBLE here).
+  - The level-9 gzip moves, CONFIRMED by the walker's own measure over both trees' bytes: defense 40,020 -> 40,184, **+164**;
+    economy 28,973 -> 29,292, **+319**; warFaith 25,290 -> 25,300, +10; the other three 0.
+- **The lighting census's parked count** went 509 -> 512. CONFIRMED by the walker's own `measureCensus`, run on the line and on the
+  join (the parked lists diff by exactly three files, each added by FINAL and absent on the line):
+  - `tests/lint/finalLinesPrintGate.walker.test.js`;
+  - `tests/security/dmEditDefenseCopies.test.jsx`;
+  - `tests/security/verySafeLineFloor.test.jsx`.
 - **A LIMIT of S-E-3-c's `own` rule.** It matches by atom and ignores polarity. So for the one table row with two different atoms,
   `the indebted crisis is a place debt` (`crisis: indebted` / `no place debt`), a note refused on `no crisis: indebted` on a page
   already counted in that row would be folded into it. It prints nowhere today.

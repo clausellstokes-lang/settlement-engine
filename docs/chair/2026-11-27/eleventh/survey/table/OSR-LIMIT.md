@@ -21,9 +21,8 @@ hand-edited ("never hand-edit this baseline"). So this note sits beside the surv
 | terrain on settlement | 3 | 1 |
 | warnings on settlement | 2 | 1 |
 
-**Not stale: unresolved since S-E-3-a, because the settlement flows into `factsOf` through `crisisHookFor`'s callers
-(`legacy-reader-shape-scan.mjs`: a parameter is the union of its call-site arguments); the reads stand byte-identical to the
-line.** `viewModel.js` is byte-identical on the line 45e4e1f93 and the join.
+**Not stale: unresolved since S-E-3-a; the reads stand byte-identical to the line.** The mechanism, AS OBSERVED HERE (not a
+general law): S-E-3-a's `factsOf` call in `crisisHookFor`, met through two of its callers (below, THE LIMIT). `viewModel.js` is byte-identical on the line 45e4e1f93 and the join.
 
 Commit 8050d76d6 called this "a SHRINK". It was not: the reads still stand, and the scanner stopped resolving them.
 
@@ -45,7 +44,14 @@ line's inventory identity for identity.
 
 ## THE LIMIT, STATED FOR THE INSTRUMENT
 
-Any settlement that flows into `factsOf` from a scanned function's callers blinds the scanner to that function's parameter reads.
+THE MEASUREMENT, not a wider rule (the twelfth chair's ruling of 22:52 UTC on READER SURVEY JOIN's notes at 650724b0e; the
+read counts are the reader's, PLAUSIBLE here; the call sites CONFIRMED by grep on the join):
+- `crisisHookFor` has three callers in `src/pdf/lib/viewModel.js`. **`summarySlice` (its call at 242) and `overviewSlice` (346)
+  go dark. `viabilitySlice` (663) keeps all 32 of its reads.**
+- **`OverviewTab.jsx`'s caller (378) loses nothing.**
+- **`characterSentence` (944-948) is not a caller. It goes dark through `summarySlice`, which calls it at 273.**
+- So the darkness OBSERVED is three scopes (222-275, 345-451, 944-948) and 60 reads, 9 of them findings (the section below).
+  Whether another caller of `factsOf` would blind its function is not measured, and this note does not claim it.
 - A later change that restores the resolution reds these nine as "growth" on a file it never touched. Read that red as the
   reach coming back, not as new debt.
 - The cure is the instrument's own governed rung (a resolver that follows `factsOf`), not a join step. The chair adds a
