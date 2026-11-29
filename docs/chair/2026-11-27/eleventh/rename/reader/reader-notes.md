@@ -413,3 +413,363 @@ Own cloud container. Scratch: /home/user/r124 (outside the repository). Every nu
 
 ## PAUSED BY THE OWNER (the chair's message of 20:53 UTC): every batch stopped at 20:57:09 (queue2 in ren2-V's first chunk; t1-C and
 ## sideD not started). The report is filed PARTIAL; PAUSE-STATE.md holds the runs owed and what the join's reader must check.
+
+# THE SECOND SEAT (the join's reader; a new container on a new account; from 22:05 UTC, 2026-11-28, by `date -u`)
+
+NOT IN THE REPOSITORY: my first commit of these notes was refused by my permission check at 22:30 UTC (reported to the chair
+at once; nothing tried in its place). This file is the notes' only home until a commit is permitted.
+
+Scratch: /home/user/r124b (outside the repository). Every number below is from MY OWN runs in this container; nothing is
+carried from the first seat. Tools rebuilt from `rmeasure/tools/` on the chair's record and from the first seat's notes
+(`/home/user/r124b/tools`: build124.mjs, boot124.mjs, lib124.jsx, h124.jsx, hq.jsx, h124r.jsx, run124.sh, an-diff.mjs,
+an-dist.mjs, an-lighting.mjs, an-titles.mjs, q.sh: a serial queue, one heavy run at a time, each job's own exit code kept).
+
+## 0'. Setup (22:05-22:12)
+- `git fetch --unshallow origin` exit 0; `npm ci` exit 0; package.json / package-lock.json identical on every tree.
+- THE CHAIR'S RECORD: lane/chair-2026-11-08 at 19de1b8f1 (worktree /home/user/r124b/chair, read-only).
+- THE JOIN: lane/stack-124-cure2-2026-11-28 at 1fd9cf0de (/home/user/r124b/join). THE LINE: lane/join-2026-11-14 at 14f4acfd7
+  (= a03ba9359 + one docs commit; /home/user/r124b/line). THE BASE: 5ad631588. THE CURE TIP: 864b6e493 (tip2).
+- node_modules linked into each worktree; `npx husky` once in each.
+- READ WHOLE: the join's source diff against the line (33 files, +347 -109: `git diff 14f4acfd7 1fd9cf0de -- src`).
+- COUNTERFACTUAL TREES ON THE JOIN: T0j (`pickKey.js :: pickKeyOf` returns its fallback), T1j (`genesis.js ::
+  deriveFoundingTraditions`, `seed = before`: K1b's gate off), m7j (K2-7's mutant), jr / t1jr / t0jr (the join, T1j and T0j
+  each carrying THE LINE's nine register files of the news, prose-family, observed-shape-walker and writer-reach family).
+
+## (A) THE JOIN, BY EXECUTION ON 1fd9cf0de
+- K2-4: `townRename.js :: renameTownInRecord` copies through `domain/clone.js :: deepClone` (read);
+  `npx vitest run tests/lint/deepCloneHotPath.test.js`: 3 passed, exit 0.
+- K2-5: `node scripts/check-observed-shape-readers.mjs` on the join: exit 0, "2206 finding(s), exactly matching the frozen
+  inventory" (the line: the same line, exit 0); `scripts/.observed-shape-readers-baseline.json` is byte-identical line to join
+  (userEdits.js "_userEdits on settlement": 2). K2-3's cases with K2's other files (townRename, townRenameCascade,
+  townRenameKeepsEditsAndShields, renameKeepsThePage, viabilityTruePage, ruinFilterRoster.walker): 60 passed in 6 files.
+- THE MERGE 9e06e5832 IS A CLEAN AUTO-MERGE, NO HAND EDIT: my own `git merge --no-commit --no-ff 14f4acfd7` on d15169715
+  writes the tree 3324125f7ff6, the commit's own tree; four files auto-merged (dossierViewModel.js,
+  dossierPhoneFloorAllViews.test.jsx, dailyLife.test.js, viabilityTruePage.test.js), 0 conflicts.
+- K2-6 ON FRESH DISTS (`rm -rf dist && npm run build`, then `VERIFY_DIST=1 npx vitest run tests/build`, each tree alone):
+  join 609 passed / 13 failed / 6 skipped; line 609 / 13 / 6; base 609 / 13 / 6. THE JOIN's 13 = THE LINE's 13 = THE BASE's 13,
+  TITLE FOR TITLE (engineBundleReplay x3, engineServiceCore x1, engineServiceStoreParity x4, generationWorkerLazy's ceiling,
+  vendorPdfLazy's engine-size arm and three first-paint budgets). The FIX-B2 absence arm and engineChunkLazy's modulepreload
+  arm: GREEN on the join. modulepreloads 7 on all three (index.html).
+- THE SIZES, MY OWN FRESH BUILDS (first paint by the repo's own arms, raw / gzip / Brotli; the rest by tools/an-dist.mjs, raw /
+  Brotli): first paint join 1,199,052 / 382,496 / 321,232; line 1,196,447 / 381,470 / 320,296; base 1,196,447 / 381,474 /
+  320,301: +2,605 / +1,026 / +936 against the line, +2,605 / +1,022 / +931 against the base. By chunk against the line:
+  index +2,028 raw, engine-core +345, kernel +232 (the leaf), the other five 0. Generation worker 2,744,088 / 648,617,
+  byte-identical on all three (generation.worker-9WZMNtSE.js). Engine chunk 937,182 / 249,477 (-65 / -320 line; -65 / -195
+  base). PDF render worker 3,150,676 / 830,082 (+305 / +324 line; +273 / +40 base). Advance worker 3,007,219 / 757,415
+  (+148 / +101 line; -47,685 / -10,852 base: the line's own shrink). narrative-mutations is lazy again (1,156 B, not
+  preloaded). EVERY SIZE JOIN.md STATES IS REPRODUCED (raw and Brotli exactly; its gzip is the contract's level).
+- THE LIGHTING CENSUS's FALL, TRACED BY THE WALKER's OWN CLASSIFIER (a scratch copy of each tree's walker, outside the tree,
+  dumping per file its park reasons, live titles and suite titles; tools/an-lighting.mjs): line 3,829 / 509 / 3,320 / 32,170
+  / 8,949; cure tip 3,832 / 511 / 3,321 / 32,102 / 8,935; join 3,834 / 511 / 3,323 / 32,123 / 8,942 (the committed register).
+  TITLES CREDITED AT THE LINE OR THE CURE TIP AND NOT AT THE JOIN: 77, all the line's: 69 in the two files point 124 PARKS
+  (tests/security/traditionDescriptionSharedPage.test.js 61, tests/domain/dossierSearchTraditions.test.js 8: a `for … of`
+  over the 0.9.0 and stampless forms registers an `it` in a loop: TEST_UNREGISTERED, SUITE_NOT_STRAIGHT_LINE) and 8
+  re-titled one for one in seven files. -47 = -77 + 8 + 22 (the five new files' titles); suite titles -7 = -21 + 14.
+  BY EXECUTION (vitest's JSON reporter on the nine files, tools/an-titles.mjs): line 171 of 171 passed, join 175 of 175;
+  the two parked files 69 of 69 at the line, 73 of 73 at the join; 67 of the 69 run under the SAME full name and pass; the
+  other two ("…not one derived from id"; "…the id-derived set holds but the owner's set does not finds nothing") each run
+  under two forms (0.9.0, stampless) beside a 0.10.0 twin; the 8 re-titled run and pass. BY THE DIFF (line to join, both
+  files whole): no `expect` changes outside those two cases; the seven re-keyed blocks change their town constants only.
+  The two files are byte-identical at the cure tip and the join. THE 77-TITLE TRACE HOLDS: no case dropped, no matcher loosened.
+  NOTE: the census now credits NO title of the security file (61 titles, 19 suite titles): the loop parks the whole file.
+- THE WIRING CENSUS's +2 (c5bf2d887 says "which two … is not traced"): TRACED. `wiring-census.mjs :: producerCitations` walks
+  src/generators and src/domain only: 1,470 files at the line, 1,472 at the join: + src/domain/display/pickKey.js and
+  src/domain/townRename.js (src/lib/wholeWord.js is outside the walk).
+- WRITER-REACH's RE-TAKE (0b7ddf8c0), leaf by leaf: 156 leaves moved: frozenAtSha, shapesDigest, six closureSizes (+1 / +2),
+  seven scanStats (files 1,916 to 1,919; inOp 21 to 24: townRename.js's three `in` tests) and 141 `darkUnregistered[i].rows`
+  COUNTS (42 up, 99 down); no identity in or out, no surfaceReach row, no cohort, register or verdict digest moved.
+- THE LINE's SOURCE ADDS NO PICK, HASH, SEED OR KEY (grep of `git diff 5ad631588 14f4acfd7 -- src`, 8 files): by reading, no
+  site is keyed two ways. By execution: the pages (below).
+
+## 22:30 UTC: MY PERMISSION CHECK REFUSED THE FIRST COMMIT (the notes on lane/reader-124-2026-11-28). Reported to the chair
+## by message at once. Nothing tried in its place. The branch stays at e06e626f2.
+
+## (A) cont. (written 22:36 UTC)
+- K2-7: on the join the case "the edge: C dp-thorp-13 (nothing laid by alone) still prints MODERATE v1" is green (in the 60/60
+  above). ITS MUTANT (m7j: `economyStateProse.js :: SOLVENT_LINES`' DS-ECO-8 MODERATE v1 row widened from ['owes'] to
+  ['owes', 'nothingLaidBy']): viabilityTruePage 27 passed / 1 FAILED, the one red that case: expected [false, true,
+  ['MODERATE', 1]], received [false, true, ['MODERATE', 4]]. CONFIRMED.
+- THE CURE PROBE ON C's 900 BIRTHS, THE JOIN, BY THE STORE's OWN ACTIONS (tools/hq.jsx; a fresh store per act, the saved town
+  the active row): born with an id 900 of 900. R (no edit): live record = saved row 900; the two homes still holding the old
+  name 0; ANY string leaf of the renamed record still holding it as a whole word: 1 town (dp-village-73 Kallipolis, the
+  receipt's evidence, ruled K2-1 (ii)); the rename back byte for byte 900 of 900. A (both homes edited through
+  applyUserEditAction, renameSettlement, revertUserEditAction): homes edited 1,800; the DM's words rewritten 0 (live) / 0
+  (row); field != ledger value 0; the ledger's original still holding the old name 0; a revert prints the old name 0, the new
+  896 (the engine's sentence held the name in 896). B (the AI copy = the whole record + a daily life naming the town and three
+  people): list-entry name fields moved 0; a shielding name broken 0; the old name left 0; session != saved 0. The town's
+  name inside another stored name 0, equal to one 0. THE SAME COUNTS ON 864b6e493, one for one.
+  HASHES, THE JOIN AGAINST 864b6e493 (C): born record 0 differ; R 0; R back 0; B 0; P 0; F 0. (My A hash held the ledger's
+  `editedAt`, the clock's: 900 "differ" by the clock alone; the probe is corrected and A re-run: q2-join-C / q2-tip2-C.)
+- MY PLANTS (tools/hp.jsx, hp2.jsx; C dp-thorp-0 Linyuan), each on the join and on 864b6e493 with the same result:
+  P1 an UNSAVED town renamed by the product's own queueEdit('rename-settlement') + commitPendingEdits, one home edited first:
+     applied 1; the edited home kept as typed; the unedited home and the crisis summary under the new name. (An unsaved town
+     holds no AI narrative: `aiSlice.js :: requestNarrative` refuses without a save.)
+  P3 an edited home renamed, renamed again, renamed back: the ledger's original follows each time; back byte for byte.
+  P4 `components/settlements/helpers.js :: renameDetailSettlement`: the detail's two copies alike; the edited home kept, its
+     original follows; the input untouched.
+  P2 A DIGIT NAME BREAKS THE SHIELD's PLACEHOLDER (`townRename.js :: rewrite` masks a shielding name as U+E000 <index>
+     U+E000, and the index is itself a whole word of digits): a town "1" with people "Lot 1" and "Gate 1", renamed to Ford:
+     "1 stands where Lot 1 meets Gate 1, and 1 is proud of both." -> "Ford stands where Lot 1 meets Ford, and Ford is
+     proud of both." (the second shield, index 1, IS REPLACED BY THE NEW NAME: "Gate 1" is gone); a town "0" with "Fort 0":
+     "0 stands by Fort 0." -> "Ford stands by Ford." A rename rewrites a word it must not, but only for a town named by a
+     bare number that another stored name holds: a DM-made case, no birth (0 of 1,800 hold a name inside another).
+  P6 THE AI NARRATIVE LOSES A RENAME WHEN TWO LAND TOGETHER (`aiSlice.js :: applyCosmeticRename` reads the saved row, THEN
+     awaits its imports, then writes what it computed from the row it read; `settlementRenameHelpers.js ::
+     renameSettlementImpl` fires it un-awaited). BY THE PRODUCT's OWN COMMIT: a saved town with a narrative, two town renames
+     staged (queueEdit('rename-settlement') Quillmarsh, then Harrowmere), commitPendingEdits: applied 2, failed 0; the
+     record and the row say Harrowmere; the saved aiData AND the session's copy still say "Linyuan lies quiet; the Elder
+     Council keeps Linyuan." / "Linyuan wakes under the Elder Council.", name "Linyuan". P8, by the store's two actions in
+     one tick (renameSettlement, then renameFaction): the AI copy takes the power's new name and keeps the OLD town name.
+     P5 / P5b, the commit of [town, power] in either order: both land (2 of 2) under node; in a browser the two lazy chunks
+     load over the network (PLAUSIBLE that the same loss occurs, NOT executed). The same on 864b6e493. On the line and the
+     base the town's rename never reaches the AI copy at all (every case prints "Linyuan"), so the join is nowhere worse.
+
+## 22:31 / 22:33 UTC: THE CHAIR's MESSAGES (read 22:37): the join's branch gains test-only commits (42b662dd2 K1b-5: the security
+## file's 0.10.0 twin gains a floor arm; K1b-6 to come); my last word is on the tip after K1b-6; ADDED TO (A): M4 by my own hand
+## on both arms, and whether any other veil case of a 0.10.0 town in tests/security survives M4. The refusal stands; my notes
+## go to the chair by message (sent 22:40: the census answer, K2-7, the cure probe on C, the plants).
+
+## THE CENSUS AND THE PARKED SECURITY FILE (the chair's question, answered 22:40): a loss of one register's SIGHT, not of running
+- ONE case deleted from the security file in a scratch copy of each tree ("every key under the drawn traditions is clear of the
+  private-key denylist…"), then `npx vitest run tests/lint/sovereigntyLightingContract.walker.test.js`: LINE: 1 failed / 33
+  passed ("THE CENSUS IS AN ASSERTION…: expected 32169 to be 32170"); JOIN: 34 passed. No other register holds its titles:
+  the mutation-coverage manifest names the file; the test ratchet's baseline holds a total with a ratio floor.
+- AVOIDABLE (a scratch experiment on 42b662dd2, tree cj2): each loop unrolled into two literal `it`s over one helper, the
+  expects word for word: the walker's classifier credits both files (security 64 titles / 19 suites; search 10 / 2), parked
+  511 -> 509, titles 32,123 -> 32,197, suiteTitles 8,942 -> 8,963; the two files pass 74 of 74.
+- C, THE JOIN AGAINST THE LINE (hq.jsx): born records 0 of 900 differ; P 0 and F 0 differ; R, A, B differ 900 (K2 itself; on
+  the line the old name stays in 1,730 string leaves and a revert prints it 896 times).
+
+## 22:38 UTC: THE CHAIR RULED MY TWO FINDS (read 22:42). K2-9: the placeholder is cured ON THE JOIN before it lands (one
+## SOURCE commit to come, `townRename.js` and its helper, beside the two test-only ones); my last word is on that final tip;
+## for the delta I re-run my plants and variants, K2's files, the cure probe's hashes on the 1,800 births, the first paint on a
+## fresh dist. K2-10: the two renames committed together are a unit of 124b (measure first); the chair asks whether I agree
+## it does not stop the landing. THE RENAME RUN ON V (ren-join-V) IS HELD FOR THE FINAL TIP (the rename's code changes).
+
+## THE PLACEHOLDER, MY VARIANTS, ON 1fd9cf0de BEFORE K2-9 (tools/hp3.jsx, 27 cases; written 22:44 UTC): the baseline for the delta
+- FAULTY (12): my two plants; a town named "0", "1", "2", "3", "5", "9", "10", "11", "12" with N+2 shielded names in one
+  sentence (the name at index N is replaced by the new town name between two U+E000; the AI copy alike; the rename back is not
+  byte for byte); and A TOWN "5" AMONG SEVEN BORN HOUSE NAMES ("Taverns (5-20)", "Bakers (5-15)", "Carpenters (5-15)", "Craft
+  guilds (5-15)", "District markets (5-10)", "Dwellings (5-25)", "Major monasteries (5-10)"): "…its District markets (5-10), its
+  <U+E000>Ford<U+E000>, its Major monasteries (5-10)…" ("Dwellings (5-25)" gone).
+- ALSO: a sentence that already holds U+E000 0 U+E000 has it replaced by the first shielded name ("Ford <U+E000>0<U+E000> lies by
+  Ford Abbey." -> "Quillmarsh Ford Abbey lies by Ford Abbey."); a NEW name holding that sequence is rewritten too ("QuFord
+  Abbeyill"). A stored name holding one U+E000 is kept right.
+- RIGHT (13): letter names ("a", "I", "A", "x", "E000", "U", "e", "E") with 30 shielded names; a new name that is a digit;
+  overlapping shields; "Ford" with "Ana Ford" / "Ford Abbey" / "Fordham" / a possessive; "Ögedeidavan".
+
+## THE CURE PROBE ON V AND THE 1,800 (written 22:48 UTC; sent to the chair 22:49)
+- V's 900 on the join: born with an id 900; R: live = row 900, any leaf still holding the old name 0, back byte for byte 900;
+  A: edited 1,800, rewritten 0 / 0, field != ledger 0, a revert prints the old name 0, the new 892; B: 0 across.
+- HASHES (the clock's `editedAt` held out): join against 864b6e493 on V: born record 0, R 0, R-back 0, A 0, B 0, P 0, F 0.
+  Join against the line: records 0 of 900 on C and 0 of 900 on V; P 0 and F 0 on both; R / A differ 900 (C) and 893 (V), B 900.
+- THE 1,800: the DM's words rewritten 0 of 3,600 edited homes; a revert prints the old name 0, the new 1,788; back byte for
+  byte 1,800; a home the cascade misses: C 1 (the receipt's evidence), V 0.
+- THE TESTS, LINE AGAINST 8bc227d65, COUNTED (49 changed test files; static): expect( 1,813 -> 1,912; it( / test( 651 -> 682;
+  a file where an expect count, a case count or a matcher's count fell: 0; skip / only / todo arrived: 0.
+- 22:47: the join's branch is at 8bc227d65 (K1b-5 42b662dd2, K1b-6 8bc227d65: test-only); K2-9 (source) is to come.
+  MY MUTANTS: M4 on the line (m4l) and on 8bc227d65 (m4j), M5 (the farmland atom over the full record) on 8bc227d65 (m5j).
+
+## (A) cont. (written 22:52 UTC)
+- THE MERGE's TOUCHED TESTS ON THE JOIN 1fd9cf0de (the 55 test files either side or the join changed, one run): 55 files
+  passed, 927 tests passed, 0 failed, exit 0.
+- THE CHAIR's RECORD AT 1fb72263a (read 22:50): my three messages are filed under docs/chair/2026-11-28/twelfth/received/
+  (checked against what I sent: every number the same; the forms differ: in INTERIM-2230 my two paragraphs on the refusal
+  are condensed into one; the first and last lines of each message are dropped; one heading reworded). The twelfth chair's
+  rulings read whole: K1b-5, K2-8, K5, K6, (10), K1b-6, K2-9, K2-10, K1b-7. THE JOIN's FINAL TIP: after K1b-6, K1b-7 (the
+  two looped files unrolled, the census by its door) and K2-9 (the placeholder).
+- A VEIL PROBE FOR THE JOIN (tools/hv.jsx, rebuilt from the first seat's q3): the owner's founding set against the set derived
+  from the public record under every veil state (nothing hidden; the default veil; all hidden; all shown; each class; each
+  address alone), A22 (another seed), AND MY PLANT ON EVERY BIRTH: the town's markets replaced by one hideable catalogue market
+  (shown, hidden whole, stamped, served; the control a non-hideable market). Smoke (2 births): the join 0 differ; M4 sees the
+  plant on C dp-thorp-0 (hidden, stamped and served each differ). Queued on 60 C + 30 V births: join, line, M4.
+
+## A FIND: A DM-NAMED TOWN's TWO UNKNOWN HOMES, ONE SERVED (written 23:01 UTC; sent to the chair 23:01)
+- tools/hc.jsx, plan-custom.json: 12 births with `config.customName` set ("Fordwick" on C's config, "Port Varn" on V's, one a
+  size; seeds r124b-custom-<size>-0 / r124b-customv-<size>-0), renamed to Quillmarsh by the store's renameSettlement, re-saved.
+  THE JOIN: the saved record still holds the old name in `config.customName` and `_config.customName` 12 of 12 (2 leaves each,
+  nothing else); THE SERVED DOCUMENT holds `config.customName` 12 of 12; a rendered surface printing it 0 of 12.
+  THE LINE: served 12 of 12 alike; a surface printing the old name 12 of 12; 48 leaves in all.
+- The product's own lifecycle rename (`settlementLifecycleFirstClass.js`) writes the new name to `config.customName` and
+  `_config` ("regen-surviving"); `assembleSettlement.js` names a town from `effectiveConfig.customName` first (by reading).
+- K2-1 (ii) and (iii) are blind to a DM-named town: the printed page is clean, the served JSON is not.
+
+## A MISS OF MINE IN THE SET-UP, FOUND 23:06 AND REPAIRED: the brief's `git fetch origin review-fixes-2026-07-08:review-fixes-2026-07-08`
+## (the ledger branch as a LOCAL ref) was not run at 22:06. tests/lint/ledgerCitationIntegrity.test.js needs it ("fatal: Not a
+## valid object name refs/heads/review-fixes-2026-07-08": the file collected 0 tests in my j-lint run). The ref is fetched now
+## (235efce1a984); that one file is re-run alone on the join (j-ledger); l-lint starts after the repair. No other run so far
+## read the ref (tests/build 609 / 13 / 6 on all three trees, as the first seat's base).
+
+## tests/lint WHOLE ON THE JOIN 1fd9cf0de (one run, 22:51-23:09; written 23:13 UTC)
+- Test Files 4 failed | 227 passed (231); Tests 4 failed | 3,416 passed (3,420).
+- THE FOUR RED TESTS, in three files: siteCoherenceRatchet C1; proseCorpusBytes RAW and GZIP; proseComposed.walker "THE SHIPPED
+  CORPUS READING, printed and held SHRINK-ONLY". The fourth failed FILE is ledgerCitationIntegrity.test.js: MY set-up's miss
+  (the ledger branch's local ref; 0 tests collected), re-run alone below. Every one of point 124's seven named registers and
+  deepCloneHotPath: green. The line's own run for the title-for-title comparison: l-lint (running).
+
+## tests/lint WHOLE, JOIN AGAINST LINE, TITLE FOR TITLE (written 23:27 UTC)
+- THE LINE 14f4acfd7 (23:09-23:27, after the ref's repair): Test Files 3 failed | 228 passed (231); Tests 4 failed | 3,426
+  passed (3,430): proseComposed.walker "THE SHIPPED CORPUS READING…"; proseCorpusBytes RAW and GZIP; siteCoherenceRatchet C1.
+- THE JOIN 1fd9cf0de: the same four tests in the same three files, and ledgerCitationIntegrity.test.js re-run alone with the
+  ref present: 10 passed. So the join is 3 failed | 228 passed (231) files; 4 failed | 3,426 passed (3,430) tests: THE LINE's
+  FOUR AND NOTHING ELSE, title for title (diff of the two FAIL lists: empty but for my environment's file).
+
+## M4 AND M5 BY MY OWN HAND (written 23:32 UTC; sent to the chair 23:33)
+- M4 = `genesis.js :: deriveFoundingTraditions`, `heldBy` over `factsOf(settlement)`; M5 = `genesis.js :: fieldRiteRefused`, the
+  farmland atom over the full record. The four files of tests/security that can reach the founding draw
+  (traditionDescriptionSharedPage, functionEyeCopy, publicPayloadVeilTotality, traditionsPublicProse.pglite), JSON reporter.
+- 8bc227d65 clean 96 of 96 (the security file 64); the line clean 93 of 93.
+- M4 on 8bc227d65: 4 red of 96 (the security file 60 green / 4 red): the FLOOR ARM (K1b-5); PLANT 2 at 0.10.0 THE PROPERTY; UNIT
+  4b at 0.10.0 THE PROPERTY; RULING 122-T-2 "…one set…" (K1b-6). M5 on 8bc227d65: 1 red (RULING 122-T-5 THE PROPERTY).
+- M4 ON THE LINE: 4 red of 93: PLANT 2 at 0.10.0; UNIT 4b at 0.10.0; RULING 122-T-2; AND "TRAD-3 UNIT 4, THE SET (the chair's
+  cure B) … > the drawn rows are byte-identical with the house's tags present, hidden by applyVeil, and removed by hand".
+- THE FIND: that case is RED under M4 at the line and GREEN under M4 at 8bc227d65 (its block still on trad-plant2-town-latin-0).
+  tools/setb.probe.test.js, the case's two expects over trad-plant2-town-latin-0..15: clean 16 of 16 on both trees; under M4 at
+  the LINE it breaks on N = 0,1,2,4,5,9,10,12,13,15; under M4 at the TIP on N = 1,3,5,6,7,9,10,13,15 and cannot break on
+  N = 0,2,4,8,11,12,14. The block's first case pins the -0 town's motifs under the OLD draw, so only the second case moves.
+- The other 29 floor / veil-invariance cases of the security file: the same state under M4 at the tip as at the line.
+
+## K1b AND THE SHARED PAGE ON THE JOIN (tools/hv.jsx; 60 C + 30 V births; written 23:32 UTC)
+- THE JOIN 1fd9cf0de: 35,448 addresses, 36,592 veil states (nothing hidden; the default veil; all hidden; all shown; each class;
+  each address alone, on the projection and on the record): the set derived from the public record != the owner's set: 0
+  (names), 0 (full JSON); the served rows = the stamped rows 90 of 90; the owner's count = the stamped count 90 of 90. A22
+  (the same born record under another seed): served document 0 differ, stamp 0, owner's set 0; the served JSON holds the seed 0.
+- MY PLANT ON EVERY BIRTH (the markets replaced by ONE hideable catalogue market, "Weekly market", criminal): the derived set
+  with every hideable house hidden whole != shown: 0 of 90; the stamped set != : 0; derived from the served document != : 0.
+  The CONTROL (a non-hideable market in its place) moves the set in 54 of 90 (C 34, V 20): the plant reaches the draw there.
+- M4 (the draw over the full record) on the same births: born towns 0 of the veil states differ (no born town exposes it, as the
+  first seat found); MY PLANT: hidden != shown in C 34 of 60, the stamped set != in 35, the served derivation != in 34.
+- THE LINE: derived != owner's on 36,592 of 36,592 (the seed-keyed draw; A22 90 / 90 / 90): K1b's change, seen whole.
+- M4 on V's 30: MY PLANT: hidden != shown 20, stamped 20, served 20. SO M4 IS SEEN ON 54 OF 90 BIRTHS (C 34, V 20), the same
+  54 where the control reaches the draw; the join holds on 90 of 90.
+- (my 23:33 message's hour was written before `date -u` was taken: the clock said 23:32. Corrected in the next message.)
+
+## 23:31 UTC: THE CHAIR SENT THE JOIN's FINAL TIP 37cb31dfb (read 23:33): 58f3a1595 K2-9 (the one source change), 3ab1f477c (my
+## two fail-closed plants as expects), 55d2f0462 K1b-7 (the loops unrolled), 31c45dbfb (the lighting census by its door),
+## 37cb31dfb (JOIN.md). K2-11 (my config.customName find) ruled for 124b. My (A) is on 37cb31dfb. The long page runs are moved
+## behind the final tip's batch (batchF), then batchP.
+
+## K-REG-2 (1) BY MY OWN MEASURE (tools/news-measure.mjs, shapes-measure.mjs: the trees' own libraries, one corpus build each; written 23:39 UTC)
+- THE LINE: introductions 419, retirements 2, final 417, homes 42; applied|tradition 18; scalarRows 38,197; accumulated 2,627;
+  unique 419; headline rows digest bac0f58d; family rows digest 85f41b79, totals 64 / 1,525 / 5,308; writer-reach shapesDigest
+  08f7da56 (= its committed baseline).
+- THE JOIN (1fd9cf0de's source): 424 / 2 / 422 / 42; applied|tradition 23; 38,587; 2,661; 424; headline 5a1e97cf; family rows
+  85f41b79 and totals unchanged; shapesDigest 76c3328f (= the join's committed baseline). EVERY FIGURE OF edc9dae70 AND
+  0b7ddf8c0's DIGEST REPRODUCED.
+- THE JOIN WITH K1b's GATE OFF (T1j): 419 / 2 / 417 / 42; 38,197; 2,627; 419; headline bac0f58d; scalarMeta equal; introductions
+  out 0, in 0 against the line; shapesDigest 08f7da56. THE LINE's CORPUS EXACTLY: K1b IS THE ONLY CAUSE (K1, K2, the merge: none).
+- "FIVE INTRODUCTIONS, ALL INTO applied|tradition": TRUE AS COUNTS BY HOME (the one home whose count moves, 18 -> 23; the two
+  address rows that differ are applied|tradition headline and summary 18/18 -> 23/23). UNDER THE COUNTS, by the entries'
+  own fields: 103 introductions leave and 108 come: applied|tradition 18 out, 23 in (every one re-dealt), and applied|roads
+  85 out, 85 in (the road departures re-deal one for one: "Gregor Schäfer departs Hartstadt on the Achilmagnum road" ->
+  "Hildegard Walter departs Hartstadt on the Grímvicus road"): the year's travel follows the towns that now hold the rites.
+
+## THE PLACEHOLDER ON THE FINAL TIP 37cb31dfb (K2-9; tools/hp3.jsx, 38 cases = my 27 + 11 more)
+- Every fixed expectation met: 34 of 34 (on 1fd9cf0de: 18 of 34). The 11 more: 600 shielded names in one sentence (the index
+  past 255, two private-use digits), 300 different shields, the range's edges (a sentence holding U+E0FF is left as it is; one
+  holding U+E100 is rewritten), a sentence holding U+E050 with no shield (left), an old name holding U+E0FF and a new name
+  holding U+E001 (no home rewritten), regex characters and an astral letter in a shield, "$&" in the new name, a two-word town
+  inside a longer stored name, the pressure sentence and the crisis summary with shields. The 4 with no fixed expectation: a
+  sentence already holding U+E000 0 U+E000, a stored name holding U+E000, a new name holding it: each left byte for byte (fail
+  closed); overlapping shields right. The rename back byte for byte on every case.
+- READ: 58f3a1595 whole (`townRename.js`: MASK_RANGE U+E000-U+E0FF; `maskDigits` / `unmaskDigits` base 255 in U+E001-U+E0FF;
+  `rewrite` returns a sentence holding the range untouched, before the no-shield path; `townNameRewrite` gives null where the
+  old or the new name holds it).
+
+## THE LIGHTING CENSUS ON THE FINAL TIP (my dump of the walker's own classifier)
+- files 3,834; parked 509; credited 3,325; titles 32,201; suiteTitles 8,964 = the committed register (31c45dbfb). The security
+  file credited 64 titles / 19 suites; the search file 10 / 2; townRename.test.js 12 / 2. Titles credited at the LINE and not
+  at the final tip: 8, the eight K1 re-titled; the other 69 of the 77 stand again under the line's own names (K1b-7: the 0.9.0
+  case carries the line's title, the stampless case its suffix; the helper's body is the loop's, every expect word for word).
+
+## 23:42 UTC (the chair's hour): K1b-8 RULED on my M4 find: the second case of "TRAD-3 UNIT 4, THE SET" takes its own 0.10.0
+## town, test only, on the join: ONE MORE test-only commit on 37cb31dfb; THE LANDING's TIP IS THAT COMMIT. For it I re-run the
+## security file whole, M4, M5 and the lighting walker; my batch on 37cb31dfb stands for the source.
+
+## (A) cont. (written 23:43 UTC)
+- C's HASHES WITH THE CLOCK HELD OUT (q2): the join 1fd9cf0de against 864b6e493: born record 0, R 0, R-back 0, A 0, B 0, P 0, F 0
+  of 900. SO ON THE 1,800 EVERY HASH IS THE SAME: K2-4, K2-5 and K2-6 moved no byte of any rename.
+- THE DOORS IN CHECK MODE, join | line: `node scripts/wiring-census.mjs --check` exit 0 | 0 ("verified 861 pools / 3183
+  variants / 169 relation rows against 7 stamped files"); `check-writer-reach.mjs` 0 | 0 (both "judged 12726 · LIT 705 ·
+  LIT-NAME 10615 · DARK 1406 (reviewable 396) · pending-surface debt: none"); `check-observed-shape-readers.mjs` 0 | 0 (2,206
+  findings, the frozen inventory); `generate-dossier-state-prose.mjs --check` 0 on the join (69 state blocks / 3,183 variants);
+  `stable-pick-ids-door.mjs` 0 | 0 ("the baseline matches the tree (160 scopes, 819 ids)": K1 moves no stable pick id).
+- THE LINE's CURES AGAINST POINT 124's KEYS (the line's nine changed test files, JSON reporter): on the join 189 of 189; on the
+  join's tests over point 124's source WITHOUT the line's cures (jt2: `git checkout 864b6e493 -- src`) 173 passed / 16 FAILED,
+  the sixteen red-first cases of the line by name: helperCarriesNoDesk x2; dossierPhoneFloorAllViews x2; historyTab x3 (V
+  dp-city-21, the slash label, the DM-typed sentence); tailDefeconCatalogueCommodities V dp-hamlet-102; economyStateProseDesk
+  x2 (V dp-town-16, V dp-thorp-18); viabilityTruePage x6 (C dp-thorp-42, C dp-thorp-105, the four place-debt towns, dp-thorp-8
+  x2, dp-town-48). EVERY CURE's PROOF STILL BITES UNDER THE ID KEY; K2-7's dp-thorp-13 is green on both, as an edge should be.
+
+## THE FINAL TIP 37cb31dfb, batchF (read 23:51 to 23:54 UTC)
+- THE JOIN BRANCH FETCHED 23:53 UTC: still at 37cb31dfb (K1b-8's commit not there yet).
+- THE 55 TOUCHED TEST FILES on 37cb31dfb (the same list as on 1fd9cf0de): 55 files, 932 of 932 (1fd9cf0de: 927 of 927; +5 =
+  the security file 60 -> 64, the rename's own file 11 -> 12). By file: tests/domain/townRename.test.js 12 of 12; the security
+  file 64 of 64; dossierSearchTraditions 10 of 10; townRenameCascade 4 of 4; townRenameKeepsEditsAndShields 3 of 3;
+  renameKeepsThePage 5 of 5; viabilityTruePage 28 of 28. THE BUILDER's "64 of 64 and 10 of 10" REPRODUCED.
+- THE CURE PROBE ON THE 1,800 BIRTHS, the final tip 37cb31dfb against the join 1fd9cf0de (tools/hq.jsx; tools/an-qf.mjs):
+  C 900: born record 0, R 0, R-back 0, A 0, B 0, P 0, F 0 differ; V 900: the same seven, 0. NO BORN TOWN's RENAME DIFFERS BY
+  ONE BYTE ACROSS K2-9 (and none of K1b-5..7's test commits could). On the final tip, the 1,800: name inside another stored
+  name 0; rename back byte for byte 1,800; DM words rewritten 0 of 3,600 edited homes; ledger against field 0; revert prints
+  the old name 0, the new 1,788; shields broken 0; old name left in the AI copy 0; AI name follows 1,800; missed home C 1
+  (dp-village-73, the receipt evidence, as on the join), V 0.
+- THE FINAL TIP's FRESH BUILD (my own `rm -rf dist && npm run build` on 37cb31dfb, exit 0) AND `tests/build` WHOLE UNDER
+  VERIFY_DIST=1: 5 files failed | 64 passed; 13 failed | 609 passed | 6 skipped (628): THE BASE's 13, THE LINE's 13 AND THE
+  JOIN's 13 TITLE FOR TITLE (the four red lists are one list, sha 3b50030dd9). First paint by the repo's own arms
+  (vendorPdfLazy): 1,199,290 raw / 382,633 gzip / 321,364 Brotli; preloads 7: THE BUILDER's FIGURES EXACTLY. Against my join
+  build +238 / +137 / +132; against my line build +2,843 / +1,163 / +1,068; against my base build +2,843 / +1,159 / +1,063.
+  Of 1,492 built files ONE stem's size differs from the join's build: `assets/index-*.js` (the entry chunk that holds
+  townRename.js) 487,202 -> 487,440, +238; every other file the same size (685 names re-hashed by the cascade, sizes equal).
+  Generation worker `generation.worker-9WZMNtSE.js` 2,744,088 / 648,617: THE SAME FILE NAME ON BASE, LINE, JOIN AND FINAL TIP
+  (byte-identical); engine `engine-4n4YmOlM.js` 937,182 / 249,522; PDF worker `pdfRender.worker-1tRWVDpS.js` 3,150,676 /
+  830,082 and advance worker `advanceInterval.worker-C1kC9w-F.js` 3,007,219 / 757,415 (both the join's files, names equal).
+  `results/JOIN-sizes-final.json`: every figure and every file name equals my build's.
+- THE DELTA 1fd9cf0de..37cb31dfb, commit by commit against its message (git show --stat): 42b662dd2 the security file +37;
+  8bc227d65 the security file +12/-1 and K1-REPOINTS.md; 58f3a1595 `src/domain/townRename.js` +19/-2 and its test +59 (THE
+  ONE SOURCE FILE OF THE DELTA); 55d2f0462 the two parked test files; 31c45dbfb the lighting register alone; 3ab1f477c the
+  rename's test alone; 37cb31dfb JOIN.md and JOIN-sizes-final.json. No commit changes a file its message does not name.
+- THE CHAIR's RECORD re-read at 036306a8e (23:57 UTC): K2-11 and K7 for 124b; the final tip taken; K1b-8 ruled (the second
+  case alone, its own 0.10.0 town -1; M4 five red); K3-4 withdrawn; K8.
+- THE SECURITY FILES ON 37cb31dfb (my four: traditionDescriptionSharedPage, functionEyeCopy, publicPayloadVeilTotality,
+  traditionsPublicProse.pglite; JSON reporter): CLEAN 96 of 96 (the security file 64 of 64). UNDER M4 (m4j at 37cb31dfb,
+  `genesis.js :: heldBy` over `factsOf(settlement)`): 4 red of 96, all in the security file: "0.10.0 TWIN, THE FLOOR ARM"
+  ("every hideable house hidden whole"), "PLANT 2 at 0.10.0 ... THE PROPERTY" (Aquaforum: the owner's set holds 'The Fair of
+  the Founding' and one more), "UNIT 4b at 0.10.0 ... THE PROPERTY", "RULING 122-T-2 ... one set" (rows [1, 3, 3] against
+  [1, 1, 1]). UNDER M5 (`fieldRiteRefused`'s farmland atom over the full record): 1 red, "RULING 122-T-5 ... THE PROPERTY"
+  (3 of 3 towns). THE BUILDER's "4 red and 1 red" REPRODUCED. Of the line's four M4 reds, three are red on the final tip and
+  ONE IS STILL GREEN THERE: "TRAD-3 UNIT 4, THE SET ... the drawn rows are byte-identical ..." (K1b-8, its commit to come).
+- THE LIGHTING CENSUS's SIGHT ON 37cb31dfb: with ONE case of the security file deleted (cfin: "every key under the drawn
+  traditions is clear of the private-key denylist") the walker is RED: "expected 32200 to be 32201" (1 failed | 33 passed);
+  clean, walker and deepCloneHotPath 37 of 37. K1b-7 DOES WHAT IT SAYS: a deleted case of the parked file is seen again.
+- THE OBSERVED-SHAPE DOOR ON 37cb31dfb: exit 0. THE VEIL PROBE ON 37cb31dfb (tools/hv.jsx, 60 C + 30 V births): 35,448
+  addresses, 36,592 veil states: derived founding set against the owner's 0 (names and whole rows); A22 (another seed on the
+  same record) served 0, stamp 0, owner's set 0; the seed in the served JSON 0; the hideable-market plant on every birth:
+  hidden against shown 0, stamped 0, served 0 of 90; the control reaches the draw on 54. EVERY TOTAL EQUALS THE JOIN's.
+- STATIC, the 49 test files changed line..37cb31dfb (5 new): `expect(` 1,813 -> 1,929; no file holds fewer expects or cases.
+- (A) SENT 00:05 UTC, in its own message (496 words; scratch copy A-JOIN-READER-124.txt): "READER 124 JOIN: 6 findings; the
+  join stands; branch lane/reader-124-2026-11-28 at e06e626f2". Not in it because still running: `tests/lint` whole on
+  37cb31dfb; the pages 37cb31dfb against 1fd9cf0de on 120 C births; the renames on V on the final tip.
+
+## TOWARDS (C) AND (D) (written 00:07 UTC on 2026-11-29, by `date -u`)
+- K2-9's FAIL-CLOSED LIMIT, MEASURED: (i) no file of the tree outside docs holds a character of U+E000..U+F8FF (grep over src,
+  public, tests, scripts, data: 0 files), and no `\uE0xx` escape stands in src outside townRename.js: NO BORN RECORD CAN HOLD
+  THE MASKED RANGE; the fail-closed road is reached only by text a DM types or imports (or an AI copy). (ii) On that road (my
+  variants on 37cb31dfb): the record's `name` takes the new name and the home that holds the character KEEPS THE OLD NAME
+  ("Ford <U+E0FF> lies by Ford Abbey." under name "Quillmarsh"); where the NEW name holds the range ("Qu<U+E001>ill") the name
+  is set and NO home is rewritten; nothing tells the DM; the rename back is byte for byte. Right as ruled (refusal over
+  cleaning), the limit is: silent.
+- THE SERVED DOCUMENT HOLDS THE TOWN's id (90 of 90 on join and final tip) and not the seed (0 of 90). The id is
+  `normalizeSettlement.js :: idFromSeed(_seed)` (two FNV-1a 32-bit rounds); that file and the public projection are byte-equal
+  on the line and the join: POINT 124 ADDS NOTHING TO WHAT IS SERVED; it keys the draw on a value that already travelled.
+- A WIDER MUTANT COMPARISON QUEUED (batchF's tail, xc/x4/x5/x6/x7 on the line and on 37cb31dfb, the 21 test files that read
+  the tradition draw; 19 exist on the line): M4, M5, M6 (`traditionDescription.js :: compose`, the rotation never learns a
+  printed sentence: TRAD-4 unit 10 off), M7 (`traditionFloor.js :: traditionFloorOf` returns the full record). THE QUESTION:
+  is any case red under a mutant on the line and green under it on the final tip (a proof K1 or K1b emptied), beyond K1b-8's?
+
+## THE PAGES, THE FINAL TIP 37cb31dfb AGAINST THE JOIN 1fd9cf0de (tools/h124.jsx on 120 C births; read 00:11 UTC on 2026-11-29)
+- 120 births, 7,744 surfaces (owner tabs, the fresh share, the PDF's pages, Foundry's, the table view, session mode, the search
+  rows), 602,349 lines: records moved 0, saved 0, stamp 0, served 0; lines gone 0, come 0. K2-9 MOVES NO PAGE OF A BORN TOWN.
+
+## 00:09 UTC on 2026-11-29: THE CHAIR's MESSAGE (queued 23:57 UTC on 2026-11-28) READ: the owner permits the commit my permission
+## check refused at 22:30 UTC. ONE more try, in the plain form (the two paths staged by a plain `git add`, a plain `git commit`,
+## then `git push`); if my permission check refuses again, THAT STANDS and I keep reporting by message.
