@@ -458,3 +458,24 @@ are in the lanes' files (`rename/RULINGS-RENAME-BUILD.md`, `survey/RULINGS-*.md`
   HE ALSO ASKED what every lane is working on: answered lane by lane. ALSO: the OSR rung and the chair's declaration of `config on
   save` WITHDRAWN (five misgrounded reads); "THE INSTRUMENT LIVES" (K9) ruled its own unit in this release after 124c's TIP: IT IS
   AN ADDITION TO `PROPOSAL-CUT-LINE.md`'s section 1, to be said to the owner with the next version of the proposal.
+
+## W9. THE CHECK-IN AT 03:30 UTC on 2026-11-29
+**THE LINE:** `lane/join-2026-11-14` at 45e4e1f93, unmoved (point 124). No landing this hour. **THE OWNER THIS HOUR:** asked how
+complex this is (six shapes; the leak's stop rule), asked what every lane works on (answered lane by lane), and RULED A PRINCIPLE:
+a shared page speaks as the surveyor, who does not know what is hidden. `PROPOSAL-CUT-LINE.md` is with him, unmarked.
+**THE SEATS (nine; tips on origin):**
+- LEDGER-LEAK builder (NOTHING ON ORIGIN; the owner's hand): patch 5 in; PATCH 6 owed = LL-7 + LL-8 + LL-9 (b) + LL-10 + the
+  reader's five; THE LAST PATCH THAT ADDS A CURE. Its reader (529a49bff): six stoppers taken; LL-6 holds; its whole word on patch 6.
+- SURVEY-FINAL (eadebcbe2): Y2-b and S-E-1-b built; owes the reader's items 1 to 4, 6, 7 (5 withdrawn by the owner's word), the
+  sweep, "TIP?". SURVEY-TABLE (restarted; cc39b20c6): U2's measure, then the join ON THE CHAIR's WORD: 436129b01 with 034b34f99
+  conflicts in three count pins (`proseComposed`, `proseEntryContradiction`, `proseWiringCensus`); the sums 3192 / 3660 / 2952
+  (the reader, executed). The survey's reader (e42f9040d): its narrow read of FINAL after 3e182ebc9, in flight.
+- VOICES builder (d9fcec972): "IMPORT?" in; form (C) and the no-line limit built; stays for cures. READER VOICES 2
+  (session_01ACmDYYFMVJms7Yc6riUtN6; nothing on origin yet): started 02:51, its word owed.
+- 124b RENAME-BUILD (ab5bd80a0 on origin; more local): `kind.dmGuild` / `kind.dmThievesGuild` ruled; K3-2 (7)'s measure running;
+  K8-INVENTORY.md local; "TIP? 124b" owed.
+- 124c RENAME-TAIL (f185a64ea): K2-10, K2-11, K2-12 (with (d)), K6, K7's guard built; the OSR rung WITHDRAWN: the rename is to
+  read the row's config through the one reader; K5's V pages; READER 124's four items; "TIP? 124c"; THEN K9, "the instrument
+  lives", its own unit.
+**NOT STARTED:** the ids' design seat (on K8's push); the share veil (last); the cold read; point 125 (proposed out).
+**ENDED, to archive:** READER 124; the CI-read helper; the four LAND124 shards.

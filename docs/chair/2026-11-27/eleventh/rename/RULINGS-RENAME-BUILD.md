@@ -713,3 +713,14 @@ one-page design first (the order of the governed rungs; which registers move by 
 erased rows and new introductions are true faults of the product on a lived town). Nothing of it before the TIP.
 **BUILT:** K2-12 (d) f185a64ea (the campaign half chained on `loadCampaigns()`'s promise; A to B to C ends at C; a failed load the
 named limit, its repair executed; 42 files 358 of 358). K7's head and guard a4949884c (no other road renames a house, executed).
+
+### K3-2 (5) AGAIN: THE OWNER-ONLY VERDICTS GO INSIDE THE KIND (03:30 UTC on 2026-11-29; 124b's stop on the observed-shape register, its execution)
+`power.dmKind` built in its tree reddens `node scripts/check-observed-shape-readers.mjs` ("NEW dmKind on factions — 1 read(s) …
+ceiling 0"): a shrink-only register, never raised, no identity added. A SHAPE THAT PASSES, confirmed in scratch: `kind.dmGuild`
+and `kind.dmThievesGuild` (the gate exits 0; pglite 5 of 5: the public SQL sanitizer and `toPublicSafe` default strip both nested
+keys; the DM-share roads keep them; the control under plain keys survives). RULED: YES. They are part of the power's stored kind
+(one object, one write where absent, one coup drop). Conditions: `powerKind.js`'s head says the `dm` rule in two lines; a guard,
+red first: every key of a stored kind is on a named list of travelling verdicts or begins `dm`; the gate exits 0 at every tip.
+`K8-INVENTORY.md` is committed (55c60b1e3, local): the picks (A30: 0 | 5 pages, A15: 0 | 2; the voices' card named), the identity
+uses of a name (stored refs, door ids, veil addresses, joins, houses), and: no verdict becomes unneeded with an id, though `face`
+can take a birth-stored form. THE IDS' DESIGN SEAT STARTS WHEN IT IS PUSHED.
