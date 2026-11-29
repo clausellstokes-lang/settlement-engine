@@ -277,3 +277,145 @@ master and cure alike.
 - NOT RUN ON PATCH 3: the gates and the mutants of its re-freeze rule (the rule is replaced in patch 4).
 - MY OWN LAPSE: the first push of these notes (928e26495) ran NO hook: the husky shims existed only in my first worktree. Not
   `--no-verify`; the same effect. Told to the chair at 02:06; `npx husky` run in the push worktree; recorded by the chair.
+
+## 02:47 UTC on 2026-11-29: PATCH 4 (LL-5, the second homes; ruling (iii) amended), received and judged so far; STOPPERS 5 and 6
+- RECEIVED as an incremental on patch 3 (a note and three parts): sha256 06b2b22b1364f8294b5ada8b3c8f80adb5ac0334ded0c0b22521aaaf981b85a0,
+  53,505 bytes: EQUAL as decoded mechanically (its 13 single-space lines came through; nothing restored by hand). Applied on
+  master + patch 3 (`git apply --check` 0); the whole regenerated: sha256
+  5a4b4d92538accf53d3779647677d0bedabda533534559c374f2e50995633391, 173,706 bytes: EQUAL. Beyond patch 3: `publicSafe.js`
+  (`carryCanonicalWords`, `SECOND_HOMES`, `FIELD_COPIES`, `SECOND_HOME_EDITABLE`), `userEdits.js :: revertUserEdit`, the
+  migration (the twin at the root of the sanitizer), one test file new, two changed, the manifest, its account.
+- ITS TESTS: 58 of 58 on its tree (5 files). Its new and changed files on the PATCH 3 tree: 7 red (the totality, the carried
+  words, the Defense tab render, the saved-record revert, the SQL twin; two of the seven are red for a missing export), 19 green.
+- THE CLIENT CHANNELS (`out/h1-cure4.json`, 72 towns, three routes): the owner's record, `full: true`, `galleryPayloadFor(shareDm)`
+  sha-equal to master's. Every default channel (`toPublicSafe`, the per-member reveal, the snapshot, the stored overrides, a
+  fresh share, the reader of a snapshot share, the party link): all entries bare; originals in a ledger 0; MARKED ORIGINALS
+  OUTSIDE LEDGERS 3,493 to 0 (stopper 1's count), on all three routes. The owner's DM share through the veil: as on patch 3.
+- WHAT MOVED, master against patch 4, outside the ledgers (`out/h2-cure4.json`): the owner's record NOTHING; `full: true` NOTHING;
+  the default channels: ONLY the second homes: `defenseProfile.institutions.<7 buckets>[].desc` 246, `factions[].members[].role`
+  632 and `.personality` 609, `relationships[].npc1Role` 1,318 and `npc2Role` 1,318 (and the 19 `_authored` marks of patch 2).
+- STOPPER 3 IS CURED (`work/h6-revert-owner.mjs`): the owner's Revert on his saved record, 10,077 entries: 0 differ from master
+  (patches 2 and 3: 3,147); the whole record after every revert equal. THE IMPORT (`work/h7-import-p2.mjs`): as on patch 2 (6,537
+  entries whole from the field; Revert keeps the field 6,537; the DM share's import equal to master's 72 of 72). THE TWO READERS:
+  moved 0 of 72 on the owner's record and on the served one.
+- THE HIDDEN-TEXT WALK on towns edited by the store's route (14,384 addresses, alone and at once): in a ledger 0; no row that
+  patch 1 did not have (the carry writes the DM's words into copies; a closed eye still closes them: a person's `personality` by
+  the kind's own lists, a house's `desc` by rule 5's); all at once 5,317 left (patch 2: 5,318), all other records' own text.
+- **STOPPER 5 (sent 02:38), master and patch 4 alike.** (A) UNDER A CLOSED EYE, on births NOBODY edited (the same walk with no
+  plant, `out/h2b-*-noplant.json`): the relationship `tension` eye closed: its words still at `prominentRelationship.phrasing` in
+  42 towns (14 word for word, 28 inside the sentence) and inside `pressureSentence` in 16 (2 and 14); a tension's `description`
+  closed: inside `history.siegeNarrative` in 10. `galleryVeil.js :: TEXT_COPIES` lists `.tension` and `.full` (42 to 0) and not
+  `.phrasing`, which `OverviewTab.jsx` prints. My planted walk and the builder's totality type over both sentences first, so
+  neither could see it. (B) BY VALUE AFTER AN EDIT (scratch `work/h11-by-value.mjs`: the generated words of every editable
+  field, as birth wrote them, looked for elsewhere in the born record; then every field typed over): `powerStructure.recentConflict`
+  is the generated `pressureSentence` in 14 of 72 towns and keeps it after the sentence is rewritten (14 of 14), PRINTED: rd-40,
+  Systems/Power, one line on each of six pages (master and patch 2 walks); `prominentRelationship.tension` and
+  `relationships[].tension` are the generated `prominentRelationship.phrasing` in 14 towns each (on the wire; not printed on
+  rd-77); `npcs[].title` is the generated role for 28 people. Both sentences are screen fields
+  (`settlementPendingEdits.js :: QUEUE_WIRED_PROSE_PATHS`). `FIELD_COPIES` holds the tie roles alone: 2,675 to 0 on patch 4.
+  The builder's totality cannot see (B): its plant skips the `settlement` kind and originals under 12 characters.
+- **STOPPER 6, NARROW (sent 02:47), patch 4.** A PUBLIC frozen copy stored before the cure keeps its roster copies' originals
+  after 204: as anon, 24 towns: `get_gallery_dossier.gallery_member_overrides`: 1,056 at `factions[].members[]` (`role` 200,
+  `personality.*` 856), the house copies 90 to 0; the same stored copy read by patch 4's client for the page, 72 towns: 3,058
+  (588 and 2,470), houses 246 to 0. The carry is told by the canonical entity's ledger and the public person carries none (633
+  served people, 0 with a ledger; 2,619 houses with one). The backfill goes through the same function. Registry-only fields.
+- PATCH 4's SQL (`out/h3-cure4.json`: master's chain, then its 204 as a file: no error; 24 towns as anon): EVERY ANSWER FROM THE
+  OWNER's ROW (`get_gallery_dossier.data`, `import_gallery_dossier`, `get_unlisted_dossier`, `get_gallery_map.members[]`, the
+  narrated base): marked originals outside ledgers 1,146 to 0, ledgers bare; the sanitizer = patch 4's `toPublicSafe`, WHOLE
+  DOCUMENT, 144 of 144; the owner's DM share byte-equal; the catalogue as on patch 3 (two bodies changed); the backfill as on
+  patch 3 (48 rows, `updated_at` moved on 48, a second run 0).
+
+## 02:50 UTC on 2026-11-29: PATCH 4, more: the twins fuzzed, the carry on real towns, the pages
+- THE TWO TWINS OF LL-5 AGAINST EACH OTHER ON SHAPES NO BIRTH MAKES (scratch `work/h12-ll5-fuzz2.mjs`: 4,000 seeded small records:
+  copies with and without ids, identities that collide, missing canonicals, odd ledgers, odd types; patch 4's `toPublicSafe`
+  against patch 4's `_gallery_sanitize_public_json`, with patch 3's pair as the baseline): whole document equal 2,685, differ
+  1,231, the client throws on 84: EXACTLY the baseline pair's figures (2,685 / 1,231 / 84); equal on the baseline and not on patch
+  4: 0; a throw on patch 4 alone: client 0, SQL 0 (master's client throws on the same 84: `npcs` holding a null: not the cure's).
+  The second homes alone compared: equal 3,870, differ 46, each the old odd shape (a ledger with an EMPTY path key: SQL keeps it,
+  the client drops it), none of LL-5's. The carry moved a copy in 2,025 of the cases, so the fuzz does reach it.
+- THE CARRY ON REAL TOWNS (scratch `work/h14-carry.mjs`, 72 towns): A TOWN NOBODY EDITED IS SERVED BYTE FOR BYTE AS MASTER SERVES
+  IT: `toPublicSafe` 72 of 72, a fresh share 72, the snapshot 72, a per-member reveal 72, `full: true` 72. On towns edited by
+  the store's route: 4,123 fields carried, 0 DROPPED (the fail-closed branch never fires: at birth no two people, houses or
+  crises are told alike, and no copy lacks its entity). ONE house's `desc` edited (53 towns): only that house's ledger and its
+  own defence copy move. No `secret` or `goal` key in any roster copy; a person revealed per member: 72 revealed, 0 roster
+  copies of them with a secret.
+- THE PAGES ON PATCH 4 (6 towns, 724 views, 45,127 lines; `out/pages6-cure4.json` against master's walk): THE OWNER's tabs: 0 lines
+  differ (5 lines of one lazily loaded block on Systems/Power come and go on both trees: the instrument's noise); the owner's DM
+  share: 0. ON A READER's PAGE (a fresh share, a snapshot share, the party link, each alike) TWO VIEWS MOVE: Systems/Defense, 21
+  lines in 5 towns (a rewritten house's original becomes the DM's words; with the description eyes closed they are gone), AND
+  World/Relationships, 50 lines in 6 towns (each party's role becomes the DM's words): ITS ACCOUNT NAMES THE DEFENSE TAB ALONE
+  ("the moved line"). Lines that print a marked original: a reader's pages 21 to 0; THE OWNER's OWN Defense tab 21 (its account
+  says so) and THE OWNER's DM SHARE 21 (`full: true` is left whole by rule: a reader of the DM share still reads the original of
+  a house the DM rewrote). Stopper 5 (B) on patch 4's own walk: rd-40's generated pressure sentence printed on Systems/Power on
+  all six pages.
+
+## 02:55 UTC on 2026-11-29: PATCH 4, its mutants; the chair's rulings on stopper 5 (LL-8, LL-9); PATCH 5 received
+- THE MUTANTS OF PATCH 4's NEW RULES (scratch `work/mutants4.mjs`: 19, each alone in a copy of the patch 4 tree, against the
+  builder's four files and master's `tests/domain/userEdits.test.js` for the revert): KILLED 10 (the carry not called; the carry
+  reading the copy; the client's head-key guard gone [by one arm only, the page built from the answer: with the guard gone the
+  DM's typed secret is written into public roster copies]; the crisis home unlisted; the second party of a tie unlinked; the
+  revert put back to patch 2's test, and to master's rule; SQL: the block never run, the ties block never run, a house matched
+  against the people). SURVIVE 9: P4-M4, P4-M5, P4-M6, P4-M9, P4-S3 (THE WHOLE UNMATCHED-COPY BRANCH, client and SQL: fail
+  closed gone, the first of several twins taken, the `kindEdited` guard gone, an unmatched tie keeping its role: no test holds a
+  copy with no twin or with two; on 72 real towns the branch fires 0 times); P4-S2 (the SQL twin's head-key guard: every copy in
+  a birth carries its fields); P4-S6 (the SQL twin's `stressors` home unlisted: the builder's SQL arm compares the members,
+  the defence houses and the ties, not the stressors; its client twin IS killed); P4-M10 (the `powerStructure` roster unlisted:
+  no birth has that home); P4-M13 (the revert deciding on a `value` key alone: equivalent, every stored record has one). My own
+  fuzz and whole-document differential hold what the survivors show unheld: SQL = client on 4,000 odd shapes and on 144 records.
+- THE CHAIR ON STOPPER 5 (02:43): LL-8 (A, IN the cure): with a curate address closed no served field holds the hidden words,
+  whole or inside a sentence; a field that holds them is withheld whole; the builder's own no-plant walk over every address,
+  pinned, red first. LL-9 (B): (a) where the other field is printed on the OWNER's own page (`recentConflict`) it stands as a
+  field of its own and the account says so; (b) where it is on the wire and no owner surface prints it, it joins `FIELD_COPIES`.
+  PATCH 6 is to carry LL-7 (ruled on the builder's measure), LL-8 and LL-9 (b); my whole word is asked on PATCH 6.
+  ON (a): I do not contest it. Executed: rd-40's generated sentence is on the OWNER's own Systems/Power as on the reader's, so
+  a reader reads nothing there that the owner's own page does not show him.
+- PATCH 5 RECEIVED (LL-6 amended on stopper 4: `galleryVeil.js :: clampHeldSnapshot`; LL-7's measure in its account): the
+  incremental sha256 62e3e77af3c8b07508eea6ba7872fb82b93e4c8925eef1fc81cfa5f151ee7a01, 34,189 bytes: EQUAL; the whole
+  a40648d041269f4a8e41cfb9685efe611691c170a598143580c0c7313fda8339, 183,053 bytes: EQUAL (its 18 single-space lines came
+  through). `snapshotNeedsRefreeze` and `heldShareDm` are gone.
+
+## 02:57 UTC on 2026-11-29: PATCH 5 (LL-6 amended: the held copy clamped), judged
+- ITS TESTS: 65 of 65 on its tree (5 files). Its three changed files on the PATCH 4 tree: 9 red (as its account says), 35 green.
+- THROUGH THE SCREEN (my probes of patch 3, on a copy of the patch 5 tree; master's screen beside): STOPPER 4's CASE (a public
+  frozen copy, the switch never on, the town changed since, Save gallery details with nothing touched): the copy sent IS the
+  frozen one, `at` kept: CURED. A mount with no town record: the copy kept as held (patch 3 dropped it); the same with a DM-wide
+  copy: clamped from the held copy itself (no secret, the frozen text, `at` kept). The switch turned ON: sent as held, as
+  master. On and unchanged: as held. A DM-wide copy, the switch turned off: clamped (no secret, the FROZEN text, `at` kept;
+  patch 3 sent today's town). A live share: no copy.
+- THE CLAMP ON 72 TOWNS (scratch `work/h16-clamp.mjs`): a public copy frozen by the cure's own client: the same object 72 of 72.
+  A DM-wide copy (frozen by master's client): `secret` keys 1,242 to 0, EQUAL to a fresh public freeze of the same record 72 of
+  72, `at`, the mode and the rest of the overrides kept 72 of 72; with a person revealed per member: equal 72 of 72, the secret
+  kept on that person (72); with a person explicitly hidden: equal 72 of 72. The switch on: the same object 72; a live share:
+  the same object 72; the input never written 72.
+  TWO THINGS ITS ACCOUNT DOES NOT SAY: (i) a public copy READ BACK FROM POSTGRES (jsonb orders keys its own way) is the same
+  object 0 of 72: the clamp compares by `JSON.stringify`, so it sends an equal copy in another key order (equal as jsonb 72 of
+  72; harmless; "byte for byte" is true of the client's own order only). (ii) a public copy frozen by MASTER's client (a row
+  stored before the cure) is NOT sent as held: the clamp bares its ledgers (6,537 whole entries to 0) and gives the house copies
+  the DM's words; the roster copies stay stale (3,247 marked originals: stopper 6's class), so it is not a fresh freeze either
+  (0 of 72).
+- `tests/docs/architectureFreshness.test.js` (2) and `tests/docs/docCounts.test.js` (1) ARE STILL RED ON THE PATCH 5 TREE
+  ("expected 203 to be 204": `ARCHITECTURE.md`, `docs/CURRENT_STATE.md` not moved with the new migration); its account names
+  the lighting census as its one red.
+
+## 03:23 UTC on 2026-11-29: PATCH 5, the SQL twin, the backfill's count, the gates
+- THE SERVER's READ AGAINST THE CLIENT's CLAMP (scratch `work/h9b-sql-clamp.mjs`: master's chain, patch 5's 204 [identical to
+  patch 4's], 12 towns, 8 shapes of a stored share, 96 rows, as anon): `get_gallery_dossier.gallery_member_overrides` EQUALS
+  `galleryVeil.js :: clampHeldSnapshot` of the held copy on 96 of 96. Against a FRESH freeze: the DM-wide shapes 36 of 36; the
+  public copies stored by master's client 0 of 24 (the roster copies: stopper 6). The owner's DM share = the stored row 36 of
+  36. The read twice = once 96 of 96; the rest of the overrides untouched 96 of 96.
+- **THE BACKFILL's SECOND COUNT IS WRONG SINCE PATCH 4** (`204_bare_user_edit_snapshots.backfill.sql`, the query it names
+  `public_dm_wide_snapshots`): of the 60 rows that are not DM shares, 36 hold a DM-wide copy; the query answered 36 on patch 3
+  and answers 59 on patches 4 and 5: the sanitizer now also carries words into house copies, so a plain public copy differs from
+  its bare-walked self too. `snapshots_to_rewrite` 60, right; after the backfill 0 and 0; a second run 0 rows.
+- COST: `get_gallery_dossier` as anon on a snapshot share, 12 calls under PGlite: 203: 7.9 s; patch 2: 8.2 s; patch 5: 10.3 s.
+- **THE GATES ON THE PATCH 5 TREE** (`work/gates-tree.sh`, each through `scripts/gate-tail.sh`): `npm run typecheck:ratchet` 0;
+  `npm run typecheck:domain:strict` 0; bare eslint on its 16 touched source and test files 0; `npm run
+  validate:migration-head` 0; `npm run check:observed-shape-readers` 0. THE 770 TEST FILES THAT NAME A TOUCHED MODULE OR THE
+  ECONOMY (outside tests/lint; 10,943 tests): 767 green, 1 skipped, 2 RED (3 tests): the two docs files above and nothing else.
+  `tests/lint` (198 files, 3,024 tests): 197 green, 1 red, the one its account names
+  (`sovereigntyLightingContract.walker.test.js`, the estate's file count 2944 against 2940: its four new test files).
+- THE CHANNELS, ONE MORE BY READING: `get_unlisted_map` and `get_gallery_map` return the realm's `gallery_world_snapshot`, an
+  allowlisted aggregate of the world state (`worldSnapshotPublic.js`), not settlement records: no entity ledger rides it (the
+  scanner of 202 and 203 refuses the edit-registry keys). Of the client's 42 gallery RPCs, the ones that return a settlement's
+  record to a non-owner are the four measured (`get_gallery_dossier`, `import_gallery_dossier`, `get_unlisted_dossier`,
+  `get_gallery_map`).
