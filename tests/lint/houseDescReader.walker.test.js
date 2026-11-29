@@ -84,6 +84,44 @@ describe('S-A-4: one reader for a house\'s description', () => {
     expect(missing, 'state the audience: owner (the owner\'s page, the documents) or reader (a shared page); none fails closed').toEqual([]);
   });
 
+
+/** The audience a call or a mount states: the expression after `audience:` / inside `audience={…}`, else the name it passes on. */
+const audienceOf = (span) => {
+  const m = /\baudience\s*:\s*([^,})\n]+)/.exec(span) || /\baudience\s*=\s*\{([^}\n]*)\}/.exec(span);
+  if (m) return m[1].trim();
+  if (/\boptions\.audience\b/.test(span)) return 'options.audience';
+  return /\baudience\b/.test(span) ? 'audience' : '(none)';
+};
+  /**
+   * S-D-Y1-e / S-E-1-b (the chair's message of 04:43 UTC, 2026-11-29; the survey's reader's surviving mutant: the PDF's guard
+   * line stating `reader` for `owner` reddened 0 of 63): ARM 3 asks that a caller STATE an audience; this pins WHICH, per file.
+   * An owner's surface states `owner`; the Defense tab its page's (`pageAudience`, from `safetyAudienceOf`); the rewriters pass
+   * on their own caller's (`audience`, `options.audience`).
+   */
+  const SAFETY_AUDIENCES = {
+    'src/components/new/tabs/DefenseTab.jsx': ['pageAudience', 'pageAudience', 'pageAudience'],
+    'src/pdf/lib/viewModelBodySlices.js': ["'owner'"],
+    'src/domain/display/defenseDisplay.js': ['audience', 'options.audience'],
+    'src/domain/display/guardLineUnderTheLaw.js': ['options.audience'],
+  };
+  it('ARM 3b (S-D-Y1-e): each caller of the own-words helper and the three rewriters states the audience its surface is', () => {
+    /** @type {Record<string, string[]>} */ const live = {};
+    for (const file of walk(join(ROOT, 'src'))) {
+      const r = rel(file);
+      const src = readFileSync(file, 'utf8');
+      for (const m of src.matchAll(/\b(isOwnWords|deriveSafetyLine|deriveGuardAssessment|safetyLineSaidOnce)\(/g)) {
+        if (/function\s$/.test(src.slice(Math.max(0, m.index - 16), m.index))) continue;
+        const lineStart = src.lastIndexOf('\n', m.index) + 1;
+        if (/^\s*(\*|\/\/)/.test(src.slice(lineStart, m.index))) continue;
+        if (src.slice(Math.max(0, m.index - 1), m.index) === '`') continue;
+        (live[r] ||= []).push(audienceOf(spanAt(src, m.index)));
+      }
+    }
+    for (const k of Object.keys(live)) live[k].sort();
+    const want = Object.fromEntries(Object.entries(SAFETY_AUDIENCES).map(([k, v]) => [k, [...v].sort()]));
+    expect(live, 'the audience each surface states (an owner\'s document `owner`; a page its page\'s); a swap reds here').toEqual(want);
+  });
+
   /** file → receiver → [count, why it is not a house's description printed raw] */
   const INVENTORY = {
     'src/components/ChroniclePanel.jsx': {

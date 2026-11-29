@@ -104,6 +104,51 @@ describe('S-A-2: the PDF worker and Foundry carry no table', () => {
     expect(missing, 'state the audience: owner (the owner\'s surfaces and documents) or reader; none hands back the record as stored, the gate off').toEqual([]);
   });
 
+
+/** The audience a call or a mount states: the expression after `audience:` / inside `audience={…}`, else the name it passes on. */
+const audienceOf = (span) => {
+  const m = /\baudience\s*:\s*([^,})\n]+)/.exec(span) || /\baudience\s*=\s*\{([^}\n]*)\}/.exec(span);
+  if (m) return m[1].trim();
+  if (/\boptions\.audience\b/.test(span)) return 'options.audience';
+  return /\baudience\b/.test(span) ? 'audience' : '(none)';
+};
+  /** S-E-1-b (the chair, 04:43 UTC): ARM 3 asks that a caller state an audience; this pins WHICH, per file (a swap reds). */
+  const PRINT_AUDIENCES = {
+    'src/utils/generateSettlementPDF.js': ["'owner'"],
+    'src/components/SettlementDetail.jsx': ["'owner'"],
+    'src/components/settlements/CampaignFolder.jsx': ["'owner'", "'owner'"],
+    'src/components/dossier/DossierSearchResults.jsx': ["'owner'"],
+    'src/components/dossier/DossierSearchBar.jsx': ["'owner'"],
+    'src/components/new/tabs/HistoryTab.jsx': ["'owner'"],
+    'src/components/session/SessionMode.jsx': ["'owner'"],
+    'src/components/TableView.jsx': ['audience'],
+    'src/components/OutputContainer.jsx': ["publicDossier || playerView ? 'reader' : 'owner'"],
+  };
+  it('ARM 3b (S-E-1-b): each printRecordOf( caller and each <TableView mount states the audience its surface is', () => {
+    const spanAt = (src, at) => {
+      if (src[at] === '<') { let d = 0; for (let k = at; k < src.length; k++) { const c = src[k]; if (c === '{') d++; else if (c === '}') d--; else if (c === '>' && d === 0) return src.slice(at, k + 1); } return src.slice(at, at + 600); }
+      let depth = 0;
+      for (let k = src.indexOf('(', at); k >= 0 && k < src.length; k++) { if (src[k] === '(') depth++; else if (src[k] === ')' && --depth === 0) return src.slice(at, k + 1); }
+      return src.slice(at, at + 600);
+    };
+    /** @type {Record<string, string[]>} */ const live = {};
+    for (const f of srcFiles()) {
+      const r = rel(f);
+      if (r === 'src/domain/display/printRecord.js') continue;
+      const src = readFileSync(f, 'utf8');
+      for (const m of src.matchAll(/\bprintRecordOf\(|<TableView\b/g)) {
+        const lineStart = src.lastIndexOf('\n', m.index) + 1;
+        if (/^\s*(\*|\/\/)/.test(src.slice(lineStart, m.index))) continue;
+        if (/function\s$/.test(src.slice(Math.max(0, m.index - 9), m.index))) continue;
+        if (src.slice(Math.max(0, m.index - 1), m.index) === '`') continue;
+        (live[r] ||= []).push(audienceOf(spanAt(src, m.index)));
+      }
+    }
+    for (const k of Object.keys(live)) live[k].sort();
+    const want = Object.fromEntries(Object.entries(PRINT_AUDIENCES).map(([k, v]) => [k, [...v].sort()]));
+    expect(live, 'the audience each surface states; a swap reds here').toEqual(want);
+  });
+
   /** file -> [reads of `.crisisHook`, why it is not a town's stored hook printed round the reader] */
   const CRISIS_HOOK_READS = {
     'src/domain/crisis/crisisHooks.js': [3, 'the one reader (`crisisHookFor`) re-answering the stored hook'],
