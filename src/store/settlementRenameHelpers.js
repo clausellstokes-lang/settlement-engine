@@ -125,14 +125,14 @@ export function renameSettlementImpl(get, set, id, newName) {
       const campaignState = isCanon
         ? { ...currentCampaignState, phase: currentCampaignState.phase || 'canon', eventLog, editedAt: now }
         : save.campaignState;
-      // K2-11 (point 124c): the row's own `config` column (the Library's apply-and-regenerate and the DM layer's re-derivation
-      // read it first) takes the new name too, as the record's two config homes do (`townRename.js`).
-      const rowConfig = save.config && typeof save.config === 'object' && !Array.isArray(save.config) ? { ...save.config, customName: trimmed } : null;
+      // K2-11 AMENDED (point 124c; the twelfth chair, 04:30 UTC on 2026-11-29): THE ROW's `config` COLUMN IS LEFT AS IT IS. It is
+      // the caller's value at create (the record's `_config`, a map import's resolved config, or null), so the rename neither
+      // reads nor writes it; the record's two config homes take the new name (`townRename.js`), and the one reader of the
+      // column, `editSlice.js :: storedConfigFor`, carries the record's name over the column's.
       state.savedSettlements[idx] = {
         ...save,
         name: trimmed,
         settlement: nextSettlement,
-        ...(rowConfig ? { config: rowConfig } : {}),
         ...(isCanon ? { campaignState, timestamp: now } : {}),
       };
       persist = {
@@ -143,7 +143,6 @@ export function renameSettlementImpl(get, set, id, newName) {
         // supabaseUpdate maps partial.name -> updates.name only when present.
         name: trimmed,
         settlement: cloneJson(nextSettlement),
-        ...(rowConfig ? { config: cloneJson(rowConfig) } : {}),
         ...(isCanon ? { campaignState: cloneJson(campaignState), timestamp: now } : {}),
       };
     }

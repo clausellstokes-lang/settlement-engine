@@ -171,14 +171,13 @@ export function computeBulkDelete(saves, ids) {
 export function renameDetailSettlement(detail, newName) {
   const trimmed = String(newName || '').trim();
   if (!detail || !trimmed) return detail;
-  /** K2-11 (point 124c): the row's `config` copy takes the new name, as the store's writer gives the row's column. @param {any} c */
-  const named = (c) => (c && typeof c === 'object' && !Array.isArray(c) ? { ...c, customName: trimmed } : c);
+  // K2-11 AMENDED (point 124c): the row's `config` copies are left as they are, as the store leaves the row's column; the record's
+  // config homes take the new name (`renameTownInRecord`), and "Apply Saved Configuration" reads the record's `_config` first.
   return {
     ...detail,
-    ...(detail.config !== undefined ? { config: named(detail.config) } : {}),
     settlement: renameTownInRecord(detail.settlement || {}, detail.settlement?.name, trimmed), // point 124 K2: the stored sentences follow
     saveData: detail.saveData
-      ? { ...detail.saveData, name: trimmed, ...(detail.saveData.config !== undefined ? { config: named(detail.saveData.config) } : {}), settlement: renameTownInRecord(detail.saveData.settlement || {}, detail.saveData.settlement?.name, trimmed) }
+      ? { ...detail.saveData, name: trimmed, settlement: renameTownInRecord(detail.saveData.settlement || {}, detail.saveData.settlement?.name, trimmed) }
       : detail.saveData,
   };
 }

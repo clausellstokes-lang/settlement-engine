@@ -972,7 +972,7 @@ function recordDecrees(record) {
 /**
  * The generation config a save stored, read where the estate's own bridge reads it
  * (`campaignContentBindingSession.js:47`): the library row's `config` first, the record's own
- * `_config` second, an empty bag last.
+ * `_config` second, an empty bag last; what it returns carries the record's name as `customName` (K2-11 amended, below).
  *
  * ⛔ THE EMBEDDED FALLBACK IS THE **NAMED RECORD'S** OWN (EM-E8b B): for the open save that is
  * `get().settlement`, byte-identically to before, and for any other member it is that member's
@@ -982,13 +982,20 @@ function recordDecrees(record) {
  * @param {object} state @param {string} saveId @param {unknown} record the save's own record
  * @returns {object}
  */
-function storedConfigFor(state, saveId, record) {
+export function storedConfigFor(state, saveId, record) {
   const row = (state?.savedSettlements || [])
     .find((entry) => String(/** @type {{id?: unknown}} */ (entry)?.id ?? '') === saveId);
   const stored = isPlainObject(row) ? row.config : undefined;
-  if (isPlainObject(stored)) return stored;
   const embedded = /** @type {{_config?: unknown}} */ (record)?._config;
-  return isPlainObject(embedded) ? embedded : {};
+  const base = isPlainObject(stored) ? stored : (isPlainObject(embedded) ? embedded : {});
+  // ⭐ K2-11 AMENDED (point 124c; the twelfth chair, 04:30 UTC on 2026-11-29): A TOWN's NAME IS THE RECORD's; A STORED CONFIG
+  //    NEVER OVERRULES IT. The column is still preferred (a map import's inputs do not change), but what is returned carries the
+  //    record's own `name` as its `customName`: the rename writes the record (its name and both config homes) and leaves the
+  //    row's column as the caller wrote it at create, so a column naming the town otherwise yields here. On a born town the
+  //    name IS the seed's draw, and a generation with `customName` set to it is the same town (measured: 600 + 600 births,
+  //    three column shapes, byte-identical with the key set aside). `name on settlement` is a key the generator writes.
+  const name = /** @type {{name?: unknown}} */ (record)?.name;
+  return typeof name === 'string' && name.trim() !== '' && base.customName !== name ? { ...base, customName: name } : base;
 }
 
 /**

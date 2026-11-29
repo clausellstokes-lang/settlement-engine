@@ -242,7 +242,8 @@ export function renameTownInRecord(settlement, oldName, newName) {
   // `worldPulse/settlementLifecycleFirstClass.js`). The generator names a town from `customName` first (`assembleSettlement.js`)
   // and draws the generated name either way, so a regeneration from the stored config (the DM layer's re-derivation at a tick;
   // the Library's apply-and-regenerate) named a renamed town by its BORN or its old custom name. Both config homes now hold the
-  // new name, whether or not the DM named the town at creation; the save row's own `config` column is its writer's.
+  // new name, whether or not the DM named the town at creation. The save row's own `config` column is left as its creator wrote it
+  // (K2-11 amended): its one reader, `editSlice.js :: storedConfigFor`, carries the record's name over it.
   if (to && to !== from) {
     for (const k of TOWN_NAME_CONFIG_KEYS) {
       const c = out[k];
