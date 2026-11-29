@@ -769,6 +769,34 @@ describe('V-9 (13)-b: the seat\'s doubt reads the flags its legitimacy label is 
   });
 });
 
+describe('V-9 (14): a VACANT seat\'s cards are silent: no pool says no one holds the seat', () => {
+  // READER VOICES 3's stopper (the chair's ruling of 21:45 UTC 2026-11-29): where the governing row carries `vacant` the page
+  // says "Stands empty; the succession is unsettled", and the seat card drew seat-secure ("People who fall out still take it
+  // to the ones in charge."). No pool for an empty seat exists (seat-contested's member lines presume a holder), so the card
+  // is silent `vacant-seat`; no new line without the chair
+  const V_BIRTH = Object.freeze({ population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null,
+    settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50,
+    priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [],
+    nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [],
+    customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true });
+  for (const seed of ['dp-town-70', 'dp-town-118', 'dp-town-133', 'dp-town-144']) {
+    it(`V ${seed}: the seat stands empty, and its seat cards draw no pool and print no quote`, async () => {
+      const { isSeatVacant } = await import('../../../src/domain/people/seatKeeper.js');
+      const s = generateBorn(seed, 'town', V_BIRTH);
+      expect(isSeatVacant(s), `${seed}: the seat is vacant`).toBe(true);
+      const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+      const ctx = /** @type {any} */ (plan.cards).context;
+      const seats = plan.cards.filter((c) => c.kind === 'power' && ctx.seatNames.has(c.power));
+      expect(seats.length, `${seed}: a seat card stands`).toBeGreaterThan(0);
+      for (const c of seats) {
+        expect(c.silent, `${seed} ${c.label}`).toBe('vacant-seat');
+        expect(c.pools, `${seed} ${c.label}`).toEqual([]);
+        expect(plan.quotes.has(`power:${c.id}`), `${seed} ${c.label}: no quote`).toBe(false);
+      }
+    });
+  }
+});
+
 describe('THE LIAR (ruling 11)', () => {
   it('is at most one a town: a lawful person with a criminal tie, on their own house\'s card, with the DM\'s note', () => {
     let seen = 0;

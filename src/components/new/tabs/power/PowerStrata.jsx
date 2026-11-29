@@ -34,6 +34,7 @@ import { factionIdFromName } from '../../../../lib/entities.js';
 import { deriveFactionSupport } from '../../../../domain/dossier/powerSupport.js';
 import { derivePowerStrata, groupRelationships, crisisNoteFor, withoutShownSentences } from '../../../../domain/dossier/powerStrata.js';
 import { coupContenders, coupRiskLabel } from '../../../../domain/rulingPowerCoup.js';
+import { isSeatVacant } from '../../../../domain/people/seatKeeper.js';
 import useIsMobile from '../../../../hooks/useIsMobile.js';
 import { membersByRank, rankIn } from '../../../../domain/people/membership.js';
 import { leaderlessLineOf } from '../../../../domain/people/stressPowerFaces.js';
@@ -84,10 +85,12 @@ const powerLabelColor = (lbl) =>
  * the succession prose makes (`printProse.js`, `powerDeskRead.js`: `coupRiskLabel(coupContenders(s))`), never re-derived
  * by a count of its own: before, any contender read "Contested", so a Holding seat (rivals stand, none outweighs it) was
  * called contested where the prose says nobody has moved. Stable "Uncontested", Holding "Holding", Contested "Contested",
- * Critical "Critical".
- * @param {any} settlement @returns {{ label: string, color: string }}
+ * Critical "Critical". ON A VACANT SEAT NONE (V-9 (14), ruled 21:45 UTC): the band ignores the vacancy, and the page says it
+ * once, by the seat row's "Stands empty" (DS-POW-4 is silent there by its own law); no chip word for an empty seat exists.
+ * @param {any} settlement @returns {{ label: string, color: string } | null}
  */
 export function rulerRiskOf(settlement) {
+  if (isSeatVacant(settlement)) return null;
   const read = coupContenders(settlement);
   const band = read ? coupRiskLabel(read) : 'Stable';
   if (band === 'Critical. The seat could fall') return { label: 'Critical', color: '#8b1a1a' };

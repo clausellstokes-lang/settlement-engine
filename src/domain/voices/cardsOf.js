@@ -36,6 +36,7 @@
 import { SILENT_FAMILIES, houseFamilyOf } from './houseFamily.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { coupContenders, coupRiskLabel } from '../rulingPowerCoup.js';
+import { isSeatVacant } from '../people/seatKeeper.js';
 import { cardHouseOf, facesByHouse, isHousePublic } from '../people/cardPowers.js';
 import { holdsMembership, membersByRank } from '../people/membership.js';
 import { isHideableHouse, isVeiledPower } from '../people/cardVeil.js';
@@ -212,6 +213,8 @@ export function cardsOf(settlement, options = {}) {
   // V-9 (13)-a (ruled 06:03 UTC 2026-11-29): THE SEAT CARD's STATE IS THE PAGE's OWN WORD FOR THE SEAT, read from the call
   // the prose makes (`printProse.js`: `coupRiskLabel(coupContenders(r))`), never re-derived by a count of its own: Stable,
   // Holding (rivals stand, none has moved: the secure seat's pool), Contested, Critical
+  // V-9 (14): the seat stands empty (the governing row's `vacant`, read by its one reader)
+  const seatVacant = isSeatVacant(/** @type {never} */ (s));
   const contendersRead = coupContenders(/** @type {never} */ (s));
   const band = contendersRead ? coupRiskLabel(contendersRead) : null;
   const seatMembers = new Set(npcs.filter((n) => [...seatNames].some((p) => holdsMembership(n, p))).map((n) => str(n.id)));
@@ -334,8 +337,12 @@ export function cardsOf(settlement, options = {}) {
     const exclude = ['seat-doubted', 'seat-captured'].includes(state)
       ? new Set(npcs.filter((n) => [...gainers].some((p) => holdsMembership(n, p))).map((n) => str(n.id))) : new Set();
     push({
-      kind: 'power', id, tab: 'power', label: name, state, pools: criminal || occupierPowers.has(name) ? [] : [`power.${state}`],
-      silent: criminal ? 'criminal-power' : occupierPowers.has(name) ? 'occupier' : null,
+      kind: 'power', id, tab: 'power', label: name, state,
+      pools: criminal || occupierPowers.has(name) || (isSeat && seatVacant) ? [] : [`power.${state}`],
+      // V-9 (14) (the chair's ruling of 21:45 UTC 2026-11-29): a VACANT seat's cards are silent. The page says "Stands
+      // empty; the succession is unsettled", and every seat pool says someone holds the seat (seat-contested's member lines
+      // presume a holder); no pool for an empty seat exists, and no new line is written without the chair
+      silent: criminal ? 'criminal-power' : occupierPowers.has(name) ? 'occupier' : isSeat && seatVacant ? 'vacant-seat' : null,
       weight: WEIGHTY.power({ ruler: isRuler, stake: stakes.has(name) || stakes.has(id) }) ? 'weighty' : 'lesser',
       tiers, power: name, exclude, fill: fillSeat ? { seat: fillSeat } : {},
       // the power's KIND, read as its card-kind words read it (G1-9; `cardWords.js :: POWER_WORDS`): the stored category first

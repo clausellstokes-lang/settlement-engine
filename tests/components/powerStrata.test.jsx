@@ -235,3 +235,24 @@ describe('V-9 (13)-c: the ruler\'s coup chip says the page\'s own band, the word
     expect(screen.queryByLabelText('Coup risk: Contested')).toBeNull();
   }, 120_000);
 });
+
+describe('V-9 (14): on a VACANT seat the chip gives no coup-risk band (the vacancy is said once, by the seat row\'s "Stands empty")', () => {
+  for (const seed of ['dp-town-70', 'dp-town-118', 'dp-town-133', 'dp-town-144']) {
+    it(`V ${seed}: no coup-risk chip, the chip standing alone`, async () => {
+      const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+      const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+      const { isSeatVacant } = await import('../../src/domain/people/seatKeeper.js');
+      await dens.loadGenerationLawPayloads();
+      const s = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town', population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null,
+    settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50,
+    priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [],
+    nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [],
+    customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true }), null, { seed, customContent: {} });
+      expect(isSeatVacant(s), `${seed}: the seat is vacant`).toBe(true);
+      render(<PowerStrata settlement={s} powerStructure={s.powerStructure} expandedFaction={null} setExpandedFaction={() => {}}
+        focusIndex={-1} focusedRowRef={{ current: null }} showCoupChip />);
+      expect(screen.queryByLabelText(/^Coup risk:/)).toBeNull();
+      cleanup();
+    }, 120_000);
+  }
+});
