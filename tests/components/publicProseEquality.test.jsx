@@ -125,7 +125,11 @@ beforeAll(async () => {
     const owner = birth(i).settlement;
     const stamped = withPublicProse(owner, composePublicProse(owner));
     towns[i] = {
-      owner,
+      // S-D-Y1-e (2026-11-29): A is the owner's record AS THE SAVE STAMPS IT (every save stamps it). Rendered as a reader
+      // (the player view), the unstamped record takes the reader's fail-closed arm for a DM's own words (`display/ownWords.js`:
+      // no `ownWords` on the stamp, both safety fields as stored), which no app page reaches: the player view is a public
+      // page's alone (S-E-4-c). The unstamped arm below (RULE 1) keeps the unstamped record.
+      owner: stamped,
       shared: projectShareVeil(toPublicSafe(stamped), null),
       unstamped: projectShareVeil(toPublicSafe(owner), null),
     };

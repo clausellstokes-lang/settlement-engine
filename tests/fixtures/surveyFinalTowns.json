@@ -864,5 +864,12 @@
   "config": {
    "settType": "hamlet"
   }
+ },
+ {
+  "plan": "C",
+  "seed": "dp-thorp-13",
+  "config": {
+   "settType": "thorp"
+  }
  }
 ]

@@ -358,8 +358,9 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   // T2-23: Economic Backing restated the Threat Assessment's Economic Survival row (one
   // economic-capacity read per page, R2); the row with prose under its bar stays.
   const caps = deriveSupportingCapabilities(r).filter((cap) => cap.label !== 'Economic Backing');
-  const guardAssessment = deriveGuardAssessment(r);
-  const safetyLine = safetyLineSaidOnce(deriveSafetyLine(r, { audience: safetyAudienceOf({ publicDossier: publicDossierPassed, playerView: playerViewPassed }) }), r); // BAR6-CRIME (a) (c) (d): the public-order line as printed (a DM's own line by identity); G6 #11: told once; S-D-Y1: the audience as passed
+  const pageAudience = safetyAudienceOf({ publicDossier: publicDossierPassed, playerView: playerViewPassed }); // S-D-Y1-e: the one audience of the three readers below
+  const guardAssessment = deriveGuardAssessment(r, { audience: pageAudience });
+  const safetyLine = safetyLineSaidOnce(deriveSafetyLine(r, { audience: pageAudience }), r, { audience: pageAudience }); // BAR6-CRIME (a) (c) (d): the public-order line as printed (a DM's own line by identity); G6 #11: told once; S-D-Y1: the audience as passed
   // X-52 FOOD ENDURANCE (lane DEFENSE-3): the one food record read for a siege, one sentence.
   const foodEndurance = foodEnduranceLine(r);
   const defViolations = deriveDefenseVulnerabilities(r);
