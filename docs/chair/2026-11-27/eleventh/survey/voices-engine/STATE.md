@@ -10,13 +10,10 @@
 - V-7 MORE (23:00-23:30): (13) styleLaw re-wordings 5bb61bdec + id door 86bbe25c8; (4) (b) the liar's criminal kind by
   catalogue id e4f0024b9 (finding sent: causeHouses reads `house:` by NAME, so LIE.smuggling.1 moves on a rename); (5) manifest
   93b6e0ccc; (6) thirteen negatives anchored 0bbe983ae. RULINGS: V-8 (the chair's 22:14 message, in the rulings file).
-- V-7 WHOLE DONE by 00:00: (11) 33 seed loops in 9 files collected (0a8a37bf8 .. d53904728; the awaiting ones by hand with
-  the walker's marker); (12) census 9838787c2 + 3e24c77a0 (voicesLiarKind's it.each reformatted ba4e5e70d); (8) proseNumerics
-  6e8f3c656 (14 pure line moves); (9) wiring census 84cb7f15b (0 rows). V-5 13 66db054cb, 14 9702397d0 (each red on its mutant
-  by the scratch runner /tmp/claude-0/sp/tools/mutate.py: LOST with this container, it is ten lines). V-8 (7) 90a0774db.
-- NEXT (the chair's order): V-8 (8) the lines' own chunk + a build test; (5) the heads of cardsOf/cardIds (ruling 7 untrue:
-  639 of 900 C towns move on a ruling-power rename); (6) the liar always speaks, said in voicePlan's head; (3) giveBack counted
-  on all 1,800, removed if 0; V-6-b; then the measures (harness from rmeasure/tools) with V-6-a's file; tests/lint whole.
+- V-7 WHOLE, V-5 13 + 14, V-8 (7) DONE by 00:05 (see the commits). V-8 (8) ef97bed0e (voices-lines chunk; data-lazy = base
+  bytes); (5) 9544ac9b8; (6) 8d873288b; (3) 23c6d4d15 (giveBack 0 calls on 1,800, removed, byte-identical); V-6-b (i)
+  88ea1646c, (ii) a22765492 (the chair's 01:16 wording: chain via mouth or temper). MEASURE-V8.md, V6A-FOR-A-WRITER.md.
+- NEXT: tests/lint whole, each file alone, every red attributed against 003fd3b07; then "IMPORT? <sha>".
 - LESSON: a push the remote already holds gives the pre-push hook no ref lines, so it runs the WHOLE `npm run check` (a heavy
   suite): `git fetch` first; never re-push a pushed tip.
 - NOT MINE (red on 003fd3b07): proseCorpusBytes, proseComposed, siteCoherenceRatchet.
