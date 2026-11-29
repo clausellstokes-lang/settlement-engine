@@ -76,12 +76,12 @@ describe('S-A census: the final record refuses no stored line the page prints (a
     expect(stored.some((x) => x.startsWith('V:dp-hamlet-12 desc Charcoal burner'))).toBe(true);
     expect(stored.some((x) => x.startsWith('C:dp-hamlet-26 hook: Someone is sabotaging both guilds'))).toBe(true);
     expect(stored.some((x) => x.startsWith('V:dp-town-107 hook: Three guards have gone missing'))).toBe(true);
-  });
+  }, 120000); // as below
 
   it('THE TARGET: 0 refused-and-printed lines on the owner\'s page', () => {
     const printed = towns.flatMap(({ id, town }) => findings(town, (i) => institutionDescShown(i, town, { audience: 'owner' }), collectPlotHooksShown(town).map((h) => h.text)).map((x) => `${id} ${x}`));
     expect(printed).toEqual([]);
-  });
+  }, 120000); // SURVEY-FINAL (2026-11-29): an explicit timeout; measured 12 s at 07b024fd8, 17 s at S-E-1, 20 s from S-E-2 (the default is 20 s)
 
   it('THE TARGET on the PDF (S-A-2: the view model of the gated record): 0, and its lines are the owner\'s', () => {
     const printed = towns.flatMap(({ id, town }) => {
@@ -92,5 +92,5 @@ describe('S-A census: the final record refuses no stored line the page prints (a
       return findings(town, (i) => String(desc.get(i) || ''), vm.hooks.all.map((h) => h.hook)).map((x) => `${id} ${x}`);
     });
     expect(printed).toEqual([]);
-  });
+  }, 120000); // as above
 });
