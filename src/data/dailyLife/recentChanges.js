@@ -342,13 +342,14 @@ export const RECENT_CHANGES = Object.freeze({
     { id: 'B8', text: '{Event} is still remembered here, and not lightly.', needs: [] },
   ]),
   calm: frozen([
-    { id: 'C1', text: 'Nothing much has changed here lately; the days go on as they always have.', needs: [] },
-    { id: 'C2', text: 'Life goes on as usual, and nobody can point to anything new.', needs: ['crisis: calm'] },
+    { id: 'C1', text: 'Nothing much has changed here lately; the days go on as they always have.', needs: [], excludes: ['crime wave'] }, // SURVEY S-D-Y2-d (the chair's 04:03 UTC, 2026-11-29): the place without change or upset is not a crime wave (Y1-d: the wave is public)
+    { id: 'C2', text: 'Life goes on as usual, and nobody can point to anything new.', needs: ['crisis: calm'], excludes: ['crime wave'] }, // SURVEY S-D-Y2-d (the chair's 04:03 UTC, 2026-11-29): the place without change or upset is not a crime wave (Y1-d: the wave is public)
     { id: 'C3', text: 'It has been a quiet stretch, with nothing out of the ordinary to report.', needs: [], excludes: ['crime wave'] }, // SURVEY S-D Y2 (the chair's 15:45): a crime wave is not a quiet stretch
-    { id: 'C4', text: 'Little has changed of late, and nobody is asking for it to.', needs: [] },
-    { id: 'C5', text: 'The place has gone about its business without upset for some while now.', needs: [] },
-    { id: 'C6', text: 'There is no news to speak of; things go on much as before.', needs: [] },
-    { id: 'C7', text: 'Nothing new has disturbed the ordinary run of things.', needs: [] },
+    { id: 'C4', text: 'Little has changed of late, and nobody is asking for it to.', needs: [], excludes: ['crime wave'] }, // SURVEY S-D-Y2-d (the chair's 04:03 UTC, 2026-11-29): the place without change or upset is not a crime wave (Y1-d: the wave is public)
+    { id: 'C5', text: 'The place has gone about its business without upset for some while now.', needs: [], excludes: ['crime wave'] }, // SURVEY S-D-Y2-d (the chair's 04:03 UTC, 2026-11-29): the place without change or upset is not a crime wave (Y1-d: the wave is public)
+    { id: 'C6', text: 'There is no news to speak of; things go on much as before.', needs: [], excludes: ['crime wave'] }, // SURVEY S-D-Y2-d (the chair's 04:03 UTC, 2026-11-29): the place without change or upset is not a crime wave (Y1-d: the wave is public)
+    { id: 'C7', text: 'Nothing new has disturbed the ordinary run of things.', needs: [], excludes: ['crime wave'] }, // SURVEY S-D-Y2-d (the chair's 04:03 UTC, 2026-11-29): the place without change or upset is not a crime wave (Y1-d: the wave is public)
+    { id: 'C8', text: 'Little has changed of late, except that people lock up more carefully than they used to.', needs: ['crime wave'] }, // SURVEY S-D-Y2-d (the chair's 04:39 UTC, 2026-11-29; the chair's words, for the owner's veto): the calm branch's line beside a crime wave
   ]),
 });
 
