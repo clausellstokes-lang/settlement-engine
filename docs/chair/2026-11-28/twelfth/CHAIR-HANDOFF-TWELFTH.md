@@ -372,3 +372,9 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   rename through the store never reaches the AI copy: ruled in). LEDGER-LEAK: LL-5's client half built (the second homes by a
   shared-reference walk: members of powers 546, defence copies 199, the stressors 17; originals readable 2,904 to 0 on the client);
   THE SQL SANITIZER STILL SERVES THEM: it builds the SQL twin, then PATCH 4.
+- 02:05 UTC on 2026-11-29: **THE CUT-LINE AND ARCHITECTURE PROPOSAL IS WRITTEN FOR THE OWNER: `twelfth/PROPOSAL-CUT-LINE.md`** (in: the leaks cured in
+  production first; 124b and 124c; the survey; the voices; ids at birth; THE SHARE VEIL AS ONE PIECE, the served record built by
+  allow-list; the cold read; his signings. Out, after the release: point 125; one home per entity; stored lines as id plus slots;
+  the ruined-house measure; the hook). NOTHING IN IT IS A RULING UNTIL HE SAYS SO. READER 124 (02:04): the renames on 200 C towns
+  by its own run: beyond the name 0 of 195 ASCII-initial towns, back 200 of 200: the landing row's sentence is now true of both
+  corpora by its own runs. 124c: K2-11 widened (a re-derivation undoes any rename).
