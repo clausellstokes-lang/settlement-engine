@@ -14,6 +14,7 @@
  *   (c) the critical-import row and its mirror admit a house whose name opens on a non-ASCII capital, the two alike.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { buildPrintProse } from '../../src/domain/display/stateProse/printProse.js';
@@ -35,24 +36,30 @@ beforeAll(async () => {
 const linesOf = (s) => Object.entries(buildPrintProse(s)).flatMap(([tab, m]) => Object.entries(m).map(([k, v]) => `${tab}.${k}: ${v}`));
 
 describe('(a) a town whose name opens on Ö prints its desk lines', () => {
-  it('each town (dp-thorp-21, dp-hamlet-49) is the corpus town and prints the general desk\'s salt line', async () => { for (const [seed, _t, name] of TOWNS) { // point 124c: the rows loop inside one plain test (the lighting census)
-    const s = born[seed];
-    expect(s.name, 'the premise: the corpus name').toBe(name);
-    expect(/^[A-Z]/.test(s.name), 'the premise: no ASCII capital').toBe(false);
-    expect(linesOf(s).join('\n')).toContain(`Ask where ${name} gets its salt and somebody will point you at the carts.`);
-  } });
+  it('each town (dp-thorp-21, dp-hamlet-49) is the corpus town and prints the general desk\'s salt line', () => {
+    // point 124c: every town is run and its failures collected (one plain test: the lighting census; the seed-loop totality)
+    expectNoSeedFailures(collectSeedFailures(TOWNS, ([seed, _t, name]) => {
+      const s = born[seed];
+      expect(s.name, 'the premise: the corpus name').toBe(name);
+      expect(/^[A-Z]/.test(s.name), 'the premise: no ASCII capital').toBe(false);
+      expect(linesOf(s).join('\n')).toContain(`Ask where ${name} gets its salt and somebody will point you at the carts.`);
+    }), 'every town prints its salt line');
+  });
 });
 
 describe('(b) the first letter of the name lights no line', () => {
-  it('each town: the print prose equals the ASCII twin\'s, the name put back', async () => { for (const [seed, _t, name] of TOWNS) { // point 124c: the rows loop inside one plain test (the lighting census)
-    const s = born[seed];
-    const twin = `Q${name.slice(1)}`;
-    const renamed = renameTownInRecord(s, name, twin);
-    expect(renamed.name).toBe(twin);
-    const back = linesOf(renamed).map((l) => l.split(twin).join(name));
-    expect(back).toEqual(linesOf(s));
-    expect(back.length, 'the premise: the desks speak').toBeGreaterThan(10);
-  } });
+  it('each town: the print prose equals the ASCII twin\'s, the name put back', () => {
+    // point 124c: every town is run and its failures collected (one plain test: the lighting census; the seed-loop totality)
+    expectNoSeedFailures(collectSeedFailures(TOWNS, ([seed, _t, name]) => {
+      const s = born[seed];
+      const twin = `Q${name.slice(1)}`;
+      const renamed = renameTownInRecord(s, name, twin);
+      expect(renamed.name).toBe(twin);
+      const back = linesOf(renamed).map((l) => l.split(twin).join(name));
+      expect(back).toEqual(linesOf(s));
+      expect(back.length, 'the premise: the desks speak').toBeGreaterThan(10);
+    }), 'every town equals its ASCII twin');
+  });
 });
 
 describe('(c) the critical-import row and its mirror read any capital alike', () => {

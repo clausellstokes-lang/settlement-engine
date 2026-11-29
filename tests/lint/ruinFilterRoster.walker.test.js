@@ -180,7 +180,7 @@ const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   'src/domain/events/batch.js': 'name-set — indexes institution ids/names for batch ops',
   'src/domain/events/affordanceManifest.js': 'affordance — enumerates the roster for edit affordances',
   'src/domain/events/targetRosters.js': 'affordance — the Session Ledger half of affordanceManifest\'s target pickers, and deliberately ruin-blind for the SAME reason: these rosters answer "what may a human name for this event", not "what capacity does this settlement have". A ruined institution is a legitimate target (mending one is a real table moment, and RESTORE_INSTITUTION\'s own gate counts destroyed/removed as impairable). Filtering ruins here would also break the composer-parity pins in tests/domain/tableLedger.test.js, which are what stop the two desks from offering different worlds. Credits nothing.',
-  'src/domain/normalizeSettlement.js': 'normalization — structural fingerprint reads the roster length',
+  'src/domain/settlementId.js': 'normalization — structural fingerprint reads the roster length (moved verbatim from normalizeSettlement.js by point 124c K6)',
   // ── graph/catalog build: builds an index/graph, not a live-provider sum ──────────
   'src/domain/inferSupplyChains.js': 'graph-build — supply-chain graph over a custom-content authoring bundle',
   'src/domain/canonStatus.js': 'graph/tally — canon-provenance tally by source/status',

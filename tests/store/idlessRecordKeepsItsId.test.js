@@ -26,6 +26,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { normalizeSettlement } from '../../src/domain/normalizeSettlement.js';
 import { pickKeyOf } from '../../src/domain/display/pickKey.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { deriveDailyLife } from '../../src/domain/dailyLife.js';
 
 const NEW = 'Quillmarsh';
@@ -50,23 +51,25 @@ const adopt = (settlement) => mergePersistedState({ anonDraft: { settlement, las
 
 describe('(a) the persisted draft is adopted holding its id', () => {
   it('an id-less, seed-less draft holds the id the normalize stamps, and the page keys on it', () => {
-    for (const { seed, born } of births) {
+    expectNoSeedFailures(collectSeedFailures(births, ({ seed, born }) => {
       const legacy = legacyOf(born);
       const adopted = adopt(clone(legacy));
       const minted = normalizeSettlement(clone(legacy)).id;
       expect(typeof minted, seed).toBe('string');
       expect(adopted.id, seed).toBe(minted);
       expect(pickKeyOf(adopted, adopted.name), `${seed}: the pick key is the id, not the name`).toBe(minted);
-    }
+    }), 'every id-less, seed-less draft is adopted holding its id');
   });
   it('an id-less draft that holds its seed takes the seed\'s id (the born id)', () => {
-    for (const { seed, born } of births) {
+    expectNoSeedFailures(collectSeedFailures(births, ({ seed, born }) => {
       const r = clone(born); delete r.id;
       expect(adopt(r).id, seed).toBe(born.id);
-    }
+    }), 'every seed-holding draft takes the born id');
   });
   it('a draft that holds an id is adopted as it was, byte for byte', () => {
-    for (const { seed, born } of births) expect(JSON.stringify(adopt(clone(born))), seed).toBe(JSON.stringify(born));
+    expectNoSeedFailures(collectSeedFailures(births, ({ seed, born }) => {
+      expect(JSON.stringify(adopt(clone(born))), seed).toBe(JSON.stringify(born));
+    }), 'every id-holding draft is adopted as it was');
   });
 });
 
@@ -88,7 +91,9 @@ const settle = () => new Promise((r) => setTimeout(r, 50));
 
 describe('(b) the rename stores the id the record derives before the name changes', () => {
   it('a hand-built id-less record renamed by the store keeps the OLD name\'s id through a reload, and Daily Life', async () => {
-    for (const { seed, born } of births) {
+    /** @type {string[]} */ const failures = [];
+    for (const { seed, born } of births) { // seed-loop: collected — async, so each seed's failure is caught and gathered below
+      try {
       const legacy = legacyOf(born);
       const minted = normalizeSettlement(clone(legacy)).id;
       localStorage.clear();
@@ -102,6 +107,8 @@ describe('(b) the rename stores the id the record derives before the name change
       expect(back?.settlement?.name, seed).toBe(NEW);
       expect(back?.settlement?.id, `${seed}: the id after the reload is the old name's`).toBe(minted);
       expect(lifeOf(back.settlement, NEW), `${seed}: Daily Life does not re-deal`).toBe(lifeOf(normalizeSettlement(clone(legacy)), born.name));
+      } catch (e) { failures.push(`${seed}: ${e instanceof Error ? e.message : String(e)}`); }
     }
+    expect(failures, 'every seed keeps its id through the rename and the reload').toEqual([]);
   });
 });
