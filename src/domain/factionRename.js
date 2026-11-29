@@ -102,8 +102,7 @@ import { ruledByBodyOfLabel } from './facts/rulingBody.js';
 import { categoryArchetypeOf, factionArchetype } from './factionArchetypes.js';
 import { faceRowsOfName } from './people/stressPowerFaces.js';
 import { officeKeysOfForm } from './facts/officeForms.js';
-import { formKindOf } from './seat/seatTable.js';
-import { officeFamilyOfForm } from '../data/cultureOfficeTitles.js';
+import { formVerdicts } from './seat/formVerdicts.js';
 import { rekeyUserEdit, walkUserEdits } from './userEdits.js';
 import { BACKS_PATH, CAST_EDIT_PATH, rekeyBacksLine, rekeyCastLine } from './userEditLines.js';
 
@@ -893,8 +892,8 @@ function kindOfRecordBefore(record, label, oldName, governing) {
     face: [...faceRowsOfName(oldName)],
     archetype: categoryArchetypeOf(record) ? null : factionArchetype(record),
     office: officeKeysOfForm(oldName), // K3-3: the office keys the old name held (officesOf reads them first)
-    // R2 (20:17 UTC): the seat's form, as classes (holderOf's reading: the form without the transfer's " Ascendant")
-    form: { row: formKindOf(oldName), family: officeFamilyOfForm(oldName.trim().replace(/ Ascendant$/, '')) },
+    // R2 (20:17 and 20:35 UTC): the seat's form, as verdicts, by the one writer (the old form and its government label)
+    form: formVerdicts(oldName, typeof label === 'string' && label.trim() !== '' ? label : oldName),
   });
 }
 

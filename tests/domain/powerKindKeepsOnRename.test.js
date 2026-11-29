@@ -137,7 +137,7 @@ describe('(c) a birth carries no kind', () => {
 describe('(d) a coup drops the kind from the re-formed seat', () => {
   test('after a coup on a renamed town the seat holds no kind and the ruler kind follows the new government', async () => {
     /** @type {string[]} */ const failures = [];
-    let coups = 0;
+    let coups = 0; let kept = 0;
     // seed-loop: collected — the store's rename is awaited: each seed's checks run in a try and push into `failures`, asserted once after the loop
     for (const { seed, rec } of births) try {
       const after = clone(await renameGoverning(storeWith(rec), NEW));
@@ -146,13 +146,17 @@ describe('(d) a coup drops the kind from the re-formed seat', () => {
       if (!rival) continue;
       const co = transferRulingPower(after, nameOf(rival), { cause: 'coup' });
       if (co.error) continue;
-      coups += 1;
       const seat = governingFactionOf(co.settlement);
+      // R5 (20:35 UTC on 2026-11-29): the coup reads the renamed seat's stored form, so it may now KEEP it (A3: the kept form keeps
+      // its kind); a re-formed seat drops it and reads the new government
+      if (nameOf(seat) === NEW) { kept += 1; expect(seat?.kind, `${seed}: the kept seat`).toEqual(g.kind); continue; }
+      coups += 1;
       expect(seat && 'kind' in seat ? seat.kind : undefined, `${seed}: the re-formed seat`).toBeUndefined();
       expect(rulerKindOf(co.settlement), `${seed}: the ruler kind`).toBe(rulerKindOf({ powerStructure: { government: co.settlement.powerStructure.government } }));
     } catch (e) { failures.push(`${seed}: ${String(/** @type {Error} */ (e)?.message ?? e).split('\n')[0]}`); }
     expect(failures).toEqual([]);
-    expect(coups, 'the arm met coups').toBeGreaterThan(0);
+    expect(coups, 'the arm met coups that re-form the seat').toBeGreaterThan(0);
+    expect(kept, 'the arm met coups that keep the renamed form').toBeGreaterThan(0);
   }, HEAVY);
 });
 

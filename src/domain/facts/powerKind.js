@@ -122,11 +122,14 @@ export function familiesNamedBy(name) {
  */
 
 /**
- * THE SEAT's FORM (R2; the chair's ruling (1) of 20:17 UTC on 2026-11-29): the classes the governing power's OLD name held as a
- * form of the seat table, `kind.form`, written on the governing power alone and TRAVELLING (it decides born shared lines):
- * `row`, the seat table's kind whose own rows hold the form (`seat/seatTable.js :: formKindOf`), and `family`, the title
- * family the form falls into (`data/cultureOfficeTitles.js :: officeFamilyOfForm`); each null for a form neither holds.
- * @typedef {{ row: string|null, family: string|null }} SeatForm
+ * THE SEAT's FORM (R2; the chair's rulings (1) of 20:17 and of 20:35 UTC on 2026-11-29): the VERDICTS the governing power's OLD
+ * name held as a seat's form, `kind.form`, written on the governing power alone and TRAVELLING (they decide born shared lines),
+ * never the form itself. ONE WRITER computes them (`seat/formVerdicts.js :: formVerdicts`, from the tables the readers read):
+ * `row` (the seat table's kind: `seat/seatTable.js :: formKindOf`), `family` (the title family:
+ * `data/cultureOfficeTitles.js :: officeFamilyOfForm`), `pairs` (`pairLicense` for each holder kind), `crown`, `household`,
+ * `order`, `war` and `faith` (the label patterns of `seat/formPatterns.js`). `crown` and `household` stand for one born form each,
+ * and travel (the chair's condition (4): the born shared page prints what they decide).
+ * @typedef {{ row: string|null, family: string|null, pairs?: Record<string, string>, crown?: boolean, household?: boolean, order?: string, war?: string, faith?: { law: number, mandate: string, rule: string } }} SeatForm
  */
 
 /**
@@ -138,7 +141,7 @@ export function storedFormOf(power) {
   if (!f || typeof f !== 'object' || Array.isArray(f)) return null;
   const { row, family } = /** @type {{ row?: unknown, family?: unknown }} */ (f);
   const cls = (/** @type {unknown} */ v) => (typeof v === 'string' || v === null);
-  return cls(row) && cls(family) ? { row: /** @type {string|null} */ (row), family: /** @type {string|null} */ (family) } : null;
+  return cls(row) && cls(family) ? /** @type {SeatForm} */ (f) : null;
 }
 
 /**
@@ -189,7 +192,7 @@ export function kindFromName(name, at) {
   else if (at.archetype) kind.archetype = at.archetype;
   if (at.governing && at.office) kind.office = [...at.office];
   // R2 (20:17 UTC): the seat's form, as classes, on the governing power alone
-  if (at.governing && at.form) kind.form = { row: at.form.row, family: at.form.family };
+  if (at.governing && at.form) kind.form = /** @type {SeatForm} */ (JSON.parse(JSON.stringify(at.form)));
   // K3-2 (4): three verdicts more, each the OLD name's answer under its classifier's own words
   // K3-2 (7) (06:17 UTC): the creditor is owner-only; R3 (about 19:35 UTC) withdrew dmOccupier: the born shared page states the
   // occupier's nature by its name (governanceAccount.js), so the verdict travels

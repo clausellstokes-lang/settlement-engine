@@ -44,6 +44,7 @@ import { boughtHallOldNameOfCriminalRow } from '../data/boughtHallNames.js';
 import { rollsRegisterVii } from './density/densityLaw.js';
 import { resolveSibling } from './facts/drawDeclared.js';
 import { alternateFormOf, contestKindOf, pairLicense, preferredFormOf } from './seat/seatTable.js';
+import { storedFormOf } from './facts/powerKind.js'; // R5: the seat's stored form (the leaf seatTable.js already imports)
 // THE SEAT LAW'S ONE READER (SEAT-1 train 1, U1): an import-free leaf, so it carries nothing behind it into first paint.
 // ⛔ NEVER `seat/seatCircumstances.js` or `seat/holderOfSeat.js` from here: both are pinned LAZY
 // (`vite.config.js :: FIRSTPAINT2_LAZY_DOMAIN`) and both import this module; a licence's circumstance is HANDED IN.
@@ -456,10 +457,17 @@ function resolveGovernmentLabel(archetype, tier, factions, governing, incumbentS
  * seatCircumstancesOf`'s answer); absent, it reads NOT held (fail closed). `fallback` and `none` never keep it.
  * @param {RulingFaction} winner @param {string} form
  * @param {ReadonlyArray<string> | (() => ReadonlyArray<string>) | null | undefined} circumstances
+ * @param {unknown} [incumbent] the seat's row (its stored form answers first)
  * @returns {boolean}
  */
-function keepsForm(winner, form, circumstances) {
-  const { pair, circumstance } = pairLicense(contestKindOf(winner), form);
+function keepsForm(winner, form, circumstances, incumbent = null) {
+  // R5 (READER 124b; the chair's ruling of 20:35 UTC on 2026-11-29): a renamed seat answers by the pairs its OLD form held
+  // (`kind.form.pairs`, classes: 'own' | 'civic' | 'fallback' | 'none' | 'licensed:<circumstance>'), never by its new name
+  const kind = contestKindOf(winner);
+  const stored = storedFormOf(incumbent)?.pairs?.[kind];
+  const { pair, circumstance } = typeof stored === 'string'
+    ? (stored.startsWith('licensed:') ? { pair: 'licensed', circumstance: stored.slice('licensed:'.length) } : { pair: stored, circumstance: null })
+    : pairLicense(kind, form);
   if (pair === 'own' || pair === 'civic') return true;
   const held = pair === 'licensed' && (typeof circumstances === 'function' ? circumstances() : circumstances);
   return Array.isArray(held) && held.includes(circumstance);
@@ -549,7 +557,7 @@ export function transferRulingPower(settlement, newPowerName, opts = {}) {
   const fromGovernment = nameOf(governing);
   // The seat law (U5). Old law: `kept` false and `law` false at every read below, so the function is today's.
   const law = seatsByHolder(settlement);
-  const kept = law && keepsForm(winner, fromGovernment, opts.seatCircumstances);
+  const kept = law && keepsForm(winner, fromGovernment, opts.seatCircumstances, governing);
   const demoted = !kept && demotesIncumbent(settlement, cause, opts.demoteIncumbent) && !!fromGovernment;
   const toGovernment = kept ? fromGovernment : resolveGovernmentLabel(archetype, settlement.tier, factions, governing, demoted);
   // A1.12 PART 2 — THE SEAT IS RETYPED, NOT MERELY RENAMED. A DECLARED FUTURE-TICK
