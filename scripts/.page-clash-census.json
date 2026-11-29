@@ -1,15 +1,13 @@
 {
- "_doc": "THE PAGE CLASH CENSUS'S REGISTER (SURVEY S-C; scripts/page-clash-census.mjs, its door --write). rows: per row of src/domain/facts/claimExclusions.js (and `empty solvency slot`, SURVEY S-B2: a page where one of the four solvency slots draws nothing), the owner pages of the corpora C and V (1,800) that print both sides, BANKED: SHRINK-ONLY (the door refuses a rise and writes nothing); every row's bar is 0. unconfirmed: pages whose pair holds a note the census cannot confirm printed (a table row drawn at birth). sample: the rows each birth of the fixed sample carries, held exactly by tests/lint/pageClashCensus.walker.test.js.",
+ "_doc": "THE PAGE CLASH CENSUS'S REGISTER (SURVEY S-C; scripts/page-clash-census.mjs, its door --write). rows: per row of src/domain/facts/claimExclusions.js (and `empty solvency slot`, SURVEY S-B2: a page where one of the four solvency slots draws nothing; and `printed side refused on the final record`, SURVEY S-E-3-c: a page that prints a note the final record refuses, outside the table's own rows), the owner pages of the corpora C and V (1,800) that print both sides, BANKED: SHRINK-ONLY (the door refuses a rise and writes nothing); every row's bar is 0. unconfirmed: pages whose pair holds a note the census cannot confirm printed (a table row drawn at birth). sample: the rows each birth of the fixed sample carries, held exactly by tests/lint/pageClashCensus.walker.test.js.",
  "pages": 1800,
  "rows": {
   "presence": {
-   "pages": 1,
+   "pages": 0,
    "C": 0,
-   "V": 1,
-   "unconfirmed": 1,
-   "towns": [
-    "V:dp-metropolis-136"
-   ]
+   "V": 0,
+   "unconfirmed": 0,
+   "towns": []
   },
   "band": {
    "pages": 0,
@@ -54,13 +52,11 @@
    "towns": []
   },
   "guild": {
-   "pages": 3,
-   "C": 1,
-   "V": 2,
+   "pages": 1,
+   "C": 0,
+   "V": 1,
    "unconfirmed": 0,
    "towns": [
-    "C:dp-hamlet-26",
-    "V:dp-hamlet-106",
     "V:dp-hamlet-84"
    ]
   },
@@ -98,17 +94,25 @@
    "V": 0,
    "unconfirmed": 0,
    "towns": []
+  },
+  "printed side refused on the final record": {
+   "pages": 0,
+   "C": 0,
+   "V": 0,
+   "unconfirmed": 0,
+   "towns": []
   }
  },
  "sample": {
   "C:dp-thorp-3": [],
   "C:dp-thorp-99": [],
   "C:dp-thorp-120": [],
-  "C:dp-hamlet-26": [
-   "guild"
-  ],
+  "C:dp-hamlet-26": [],
   "C:dp-hamlet-33": [],
   "C:dp-village-141": [],
+  "V:dp-hamlet-84": [
+   "guild"
+  ],
   "V:dp-town-7": [],
   "V:dp-city-12": []
  }
