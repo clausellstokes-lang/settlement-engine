@@ -265,13 +265,13 @@ describe('(g) craft, occupier and creditor keep through the DM\'s rename', () =>
     expect(stakeOf(after, NEW)?.reason, 'crisisCast').toBe(bornStake?.reason);
     expect(stakeOf(after, NEW)?.stake, 'crisisCast').toBe(bornStake?.stake);
     expect(deciderOf(after) === NEW ? old : deciderOf(after), 'powerStrata, the owner\'s').toBe(deciderOf(rec));
-    // K3-2 (7) (the chair's ruling of 06:17 UTC): no shared surface prints the occupier's nature (0 lines on every town of C and V
-    // holding it), so the verdict is OWNER-ONLY, `kind.dmOccupier`; the served record holds no occupier verdict
+    // R3 (the chair, about 19:35 UTC on 2026-11-29, amending 06:17): `kind.dmOccupier` WITHDRAWN: the born shared page states the
+    // occupier's nature by its name (governanceAccount.js, case (n)), so the verdict TRAVELS as `kind.occupier`
     const row = after.powerStructure.factions[index];
-    expect(row.kind?.dmOccupier, 'owner-only').toBe(true);
-    expect(row.kind && 'occupier' in row.kind, 'never the travelling key').toBe(false);
+    expect(row.kind?.occupier, 'the stored verdict').toBe(true);
+    expect(row.kind && 'dmOccupier' in row.kind, 'no owner-only twin').toBe(false);
     const srow = served(after).powerStructure.factions.find((/** @type {any} */ x) => nameOf(x) === NEW);
-    expectPresentThenAbsent(JSON.stringify(row.kind), JSON.stringify(srow?.kind ?? {}), 'ccupier', 'the served kind');
+    expect(srow?.kind?.occupier, 'the served kind holds it').toBe(true);
   }, HEAVY);
 
   test('creditor: C dp-village-39\'s Creditor\'s Representative renamed: the seat circumstances hold outside debt as born', async () => {
@@ -443,9 +443,9 @@ describe('(k) a criminal archetype the category does not say is stored owner-onl
 import { categoryArchetypeOf } from '../../src/domain/factionArchetypes.js';
 
 describe('(i2) the kind\'s travelling keys after K3-2 (7)', () => {
-  test('`face` (positions) does not travel; the unit adds no travelling key', () => {
-    // occupier and creditor left too (the chair's ruling of 06:17 UTC: no shared surface prints them)
-    expect([...TRAVELLING_KIND_KEYS].sort()).toEqual(['archetype', 'body', 'craftPower', 'families', 'office', 'ruler']);
+  test('`face` (positions) does not travel; the travelling keys are the named list', () => {
+    // creditor left (06:17 UTC); occupier came back and commerceGuild and estate came (R1, R3, about 19:35 UTC)
+    expect([...TRAVELLING_KIND_KEYS].sort()).toEqual(['archetype', 'body', 'commerceGuild', 'craftPower', 'estate', 'families', 'occupier', 'office', 'ruler']);
   });
 });
 

@@ -545,7 +545,7 @@ export function deciderOf(settlement, options) {
   const factions = /** @type {StrataFaction[]} */ (Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : []);
   const house = rulingHouseApartOf(settlement, options)?.holder || governing;
   const occupier = factions.find((f) => f !== governing && nameOf(f) !== nameOf(governing) && f !== house && nameOf(f) !== nameOf(house)
-    && (factionArchetype(f) === 'occupation' || (powerKindOf(f)?.dmOccupier ?? /occupation|occupying|imperial\s+presence|annex/i.test(nameOf(f) || '')))); // K3-2 (4): the stored verdict first
+    && (factionArchetype(f) === 'occupation' || (powerKindOf(f)?.occupier ?? /occupation|occupying|imperial\s+presence|annex/i.test(nameOf(f) || '')))); // K3-2 (4): the stored verdict first
   return occupier ? nameOf(occupier) || null : outrankingRivalOf(settlement, options);
 }
 

@@ -49,13 +49,13 @@ const townWith = (key) => ({
       { faction: 'Town Council', category: 'government', isGoverning: true, power: 40 },
       { faction: 'The Lantern Society', category: 'criminal', power: 22, kind: key === 'kind'
         ? { ruler: null, body: null, families: false, face: [6, 8, 22], archetype: 'criminal', guild: true, thievesGuild: true }
-        : { ruler: null, body: null, families: false, dmFace: [6, 8, 22], dmArchetype: 'criminal', dmOccupier: true, dmCreditor: true, dmGuild: true, dmThievesGuild: true } },
+        : { ruler: null, body: null, families: false, dmFace: [6, 8, 22], dmArchetype: 'criminal', dmCreditor: true, dmGuild: true, dmThievesGuild: true } },
     ],
   },
 });
 const SECRET = /"(?:dmGuild|guild)":true/;
 /** K3-2 (7) (the chair's rulings of 04:18 and 05:34 UTC): the face's positions and a criminal archetype are owner-only too */
-const DM_KEYS = ['"dmGuild":', '"dmThievesGuild":', '"dmFace":', '"dmArchetype":', '"dmOccupier":', '"dmCreditor":'];
+const DM_KEYS = ['"dmGuild":', '"dmThievesGuild":', '"dmFace":', '"dmArchetype":', '"dmCreditor":'];
 /** @param {unknown} served */
 const holdsVerdict = (served) => SECRET.test(JSON.stringify(served));
 

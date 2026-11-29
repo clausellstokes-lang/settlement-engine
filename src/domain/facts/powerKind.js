@@ -12,8 +12,8 @@
  * `\bdm` deny token strips it on the public roads; the owner-opted DM share keeps it. Every other key travels (TRAVELLING_KIND_KEYS).
  * THE SERVED KIND (K3-2 (7), 04:18 and 05:34 UTC): a served record holds no value from which the born name, or a born nature the
  * page does not print, can be read back. So the crisis face's positions (keyed by power names) are `dmFace`, an archetype
- * that would say "criminal" where the category does not is `dmArchetype`, and the occupier and creditor verdicts (printed by
- * no shared surface) are `dmOccupier` and `dmCreditor`. THE NAMED LIMIT: a stored "government" is one born
+ * that would say "criminal" where the category does not is `dmArchetype`, and the creditor verdict (printed by no shared
+ * surface) is `dmCreditor`. THE NAMED LIMIT: a stored "government" is one born
  * name today (Elected Reeve); it travels, as the label the page prints.
  *
  * THE RULE (A1, A2). At the DM's FIRST rename of a power, its kind as the old name read it is written onto the power,
@@ -33,9 +33,11 @@
  *   - the crisis face: `kind.dmFace` (`dmFaceOf`), the faces table's rows the old name answered to (`people/stressPowerFaces.js`),
  *     owner-only: a served record answers by the new name, so the shared page prints no leaderless line under it.
  *   - occupier, craft, creditor (K3-2 (4)): crisisCast and powerStrata's occupation read, powerSupport and seatTable's craft
- *     read, seatCircumstances' creditor read: each `kind.<verdict>` (`dmOccupier`, `craftPower`, `dmCreditor`), else the name.
- *     K3-2 (7): the occupier and the creditor are OWNER-ONLY (`dm`): their shared-page readers run but print nothing they
- *     decide (0 lines on every town of C and V holding them), so a served value would say what the page does not;
+ *     read, seatCircumstances' creditor read: each `kind.<verdict>` (`occupier`, `craftPower`, `dmCreditor`), else the name.
+ *     K3-2 (7): the creditor is OWNER-ONLY (`dm`): no shared surface prints its nature. The occupier TRAVELS (R3, about 19:35
+ *     UTC on 2026-11-29: governanceAccount.js's occupier line states it on the born shared page);
+ *   - the guild and the estate (R1): facts/guild.js :: guildOf and settlementQuickGuide.js :: powersNamed read
+ *     `kind.commerceGuild` / `kind.estate`, else the name; governanceAccount.js's occupier line reads `kind.occupier`;
  *   - the office: `kind.office`, the office keys the old name held as a form of `SEAT_TABLE` (`facts/officeForms.js ::
  *     officesOf`; the chair's ruling K3-3, a sixth verdict).
  * `body` is the fifth verdict beside the ruling's four: the ruling body is read off the same government label as the
@@ -75,10 +77,18 @@ export const CREDITOR_NAMED = /creditor/i;
 export const GUILD_NAMED = /thieves|criminal|gang|smuggl|fence|black\s*market|underworld|assassin|syndicate|racket|shadow|hidden\s*hand/i;
 /** crimeSignal.js :: crimeHasThievesGuild's words (the NPC reroll's thieves' guild; K3-2 (6)): `/thie/` or a criminal guild. */
 export const THIEVES_GUILD_NAMED = /thie|criminal guild/i;
+/**
+ * R1 (the chair, about 19:35 UTC on 2026-11-29, on READER 124b's stopper): two verdicts more, each the words its readers read:
+ *   - commerceGuild: a guild power that is no criminal one (facts/guild.js :: namesGuild; settlementQuickGuide.js GUILD_POWER);
+ *   - estate: a landed power that is no criminal one (settlementQuickGuide.js ESTATE_POWER).
+ */
+export const COMMERCE_GUILD_NAMED = /\bguilds?\b/i;
+export const ESTATE_NAMED = /\b(?:noble|gentry|landed|lord)/i;
+export const CRIMINAL_POWER_NAMED = /\b(?:thie(?:f|ves)|assassin|beggar|smuggler|criminal)/i;
 
 /** The keys of a stored kind that TRAVEL (each a verdict a reader's born page already derives and prints); every other key
  * begins `dm` and is owner-only. A guard pins it (tests/domain/powerKindKeepsOnRename.test.js (i)). */
-export const TRAVELLING_KIND_KEYS = Object.freeze(['ruler', 'body', 'families', 'archetype', 'office', 'craftPower']);
+export const TRAVELLING_KIND_KEYS = Object.freeze(['ruler', 'body', 'families', 'archetype', 'office', 'occupier', 'craftPower', 'commerceGuild', 'estate']);
 
 /**
  * THE OWNER-ONLY VERDICTS (the chair's rulings K3-2 (5) and (6), (a) at 03:00 and the shape at 03:26 UTC on 2026-11-29):
@@ -108,7 +118,7 @@ export function familiesNamedBy(name) {
 }
 
 /**
- * @typedef {{ ruler?: string|null, body?: boolean|null, families: boolean, dmFace?: number[], archetype?: string, dmArchetype?: string, office?: string[], dmOccupier?: boolean, craftPower?: boolean, dmCreditor?: boolean, dmGuild?: boolean, dmThievesGuild?: boolean }} PowerKind
+ * @typedef {{ ruler?: string|null, body?: boolean|null, families: boolean, dmFace?: number[], archetype?: string, dmArchetype?: string, office?: string[], occupier?: boolean, craftPower?: boolean, commerceGuild?: boolean, estate?: boolean, dmCreditor?: boolean, dmGuild?: boolean, dmThievesGuild?: boolean }} PowerKind
  */
 
 /**
@@ -159,9 +169,14 @@ export function kindFromName(name, at) {
   else if (at.archetype) kind.archetype = at.archetype;
   if (at.governing && at.office) kind.office = [...at.office];
   // K3-2 (4): three verdicts more, each the OLD name's answer under its classifier's own words
-  // K3-2 (7) (06:17 UTC): no shared surface prints the occupier's or the creditor's nature, so both are owner-only
-  kind.dmOccupier = typeof name === 'string' && OCCUPIER_NAMED.test(name);
-  kind.craftPower = typeof name === 'string' && CRAFT_NAMED.test(name);
-  kind.dmCreditor = typeof name === 'string' && CREDITOR_NAMED.test(name);
+  // K3-2 (7) (06:17 UTC): the creditor is owner-only; R3 (about 19:35 UTC) withdrew dmOccupier: the born shared page states the
+  // occupier's nature by its name (governanceAccount.js), so the verdict travels
+  const named = typeof name === 'string' ? name : '';
+  kind.occupier = OCCUPIER_NAMED.test(named);
+  kind.craftPower = CRAFT_NAMED.test(named);
+  kind.dmCreditor = CREDITOR_NAMED.test(named);
+  // R1: the guild and the estate, each never a criminal power
+  kind.commerceGuild = COMMERCE_GUILD_NAMED.test(named) && !CRIMINAL_POWER_NAMED.test(named);
+  kind.estate = ESTATE_NAMED.test(named) && !CRIMINAL_POWER_NAMED.test(named);
   return kind;
 }

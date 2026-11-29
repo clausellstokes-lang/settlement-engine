@@ -24,6 +24,7 @@ import { ACCESS_ONLY } from './institutions.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { isCommerceGuild } from '../institutions/institutionCategory.js';
 import { nativeSemanticName } from '../content/customContentSemanticAuthority.js';
+import { powerKindOf } from './powerKind.js'; // POINT 124b R1: a renamed power's stored guild verdict
 
 /** The word a guild POWER is named by (the power structure carries names, not catalogue rows). */
 const GUILD_RE = /\bguilds?\b/i;
@@ -46,7 +47,8 @@ export function guildOf(record) {
   // MERGE-CAR: the powers alone — the NPC grouping `record.factions` is no longer built (PEOPLE-LAND M-2, the
   // shim out), and its names were the powers' own, so reading the powers reads every name it held.
   const factions = Array.isArray(record?.powerStructure?.factions) ? record.powerStructure.factions : [];
-  return factions.some((/** @type {{ faction?: unknown, name?: unknown } | null | undefined} */ f) => namesGuild(f?.faction) || namesGuild(f?.name));
+  // POINT 124b R1: a power the DM renamed answers by the verdict its old name gave (`facts/powerKind.js`), else by its name
+  return factions.some((/** @type {{ faction?: unknown, name?: unknown } | null | undefined} */ f) => powerKindOf(f)?.commerceGuild ?? (namesGuild(f?.faction) || namesGuild(f?.name)));
 }
 
 /**
