@@ -1,4 +1,4 @@
-# RENAME-TAIL STATE (point 124c; branch lane/stack-124c-rename-tail-2026-11-29, cut at d41511438; at 16:45 UTC on 2026-11-29)
+# RENAME-TAIL STATE (point 124c; branch lane/stack-124c-rename-tail-2026-11-29, cut at d41511438; at 18:47 UTC on 2026-11-29)
 
 Written so a FRESH seat on another account can resume from this branch alone. The seat answers to the twelfth chair
 (session_01ACmDYYKmPYRrgSezWjBisz) by `mcp__claude-code-remote__send_message`: at most 300 words, CONFIRMED for what was run,
@@ -53,12 +53,13 @@ PLAUSIBLE for what was read. Every hour written comes from `date -u` in the same
 - **K10-MEASURE.md** (ruled built), and **K11-MEASURE.md** (measured, not yet reported).
 
 ## IN FLIGHT (at this minute)
-- Nothing runs. K10's render proof is DONE (5d3b7352a: C 17 -> 0, V 42 -> 0; moved lines = doubled lines). K12 is MEASURED
-  (cda67cfa7, K12-MEASURE.md): the person's rename rewrites no stored sentence, and the page prints the old name. That was
-  reported to the chair as a surprise; THE TIP WAITS ON ITS RULING. typecheck:ratchet 167/167 and typecheck:domain:strict
-  1113/1113 are green at cda67cfa7. The tests/lint pass each alone is HELD until the ruling: a K12 cure would move src.
-- K11's PROPOSAL is measured and filed (K11-MEASURE.md, "THE PROPOSAL", 7a8034520): only the gallery map import writes a
-  column unlike `_config`; the cure at the reader; it goes to the chair WITH the TIP. Nothing unpushed; no half-done work.
+- NOTHING RUNS. "RENAME-TAIL TIP? 124c b2061bc64" is SENT (TIP-124c.md is the reader's record), and so is K11's proposal.
+- K12 awaits the OWNER's word on person prose; the chair has asked him. On a yes:
+  - `git apply rename-tail/WIP-K12-person-sentences.patch` (the cure and its test);
+  - rewrite the pin `tests/domain/npcRename.test.js:323` deliberately, quoting his words;
+  - re-run the proofs: `tools/k12-probe.test.js.txt` on C and V; V's 6 pages with `tools/rolename-harness.jsx` and
+    `tools/k12-pages-left.mjs`; births; the gate; the 24 touching test files.
+- NEXT AFTER THE TIP: K11's unit as the chair rules it; then "THE INSTRUMENT LIVES" (a one-page design first).
 
 ## OWED, IN THIS ORDER (the chair, 05:13)
 1. **K10's render proof** (above), then report.
