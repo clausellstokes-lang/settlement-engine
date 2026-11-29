@@ -506,3 +506,65 @@ describe('(m) a renamed governing power unseated by a coup serves no ruler, body
     expect(unseated, 'the arm met unseated houses (not vacuous)').toBeGreaterThan(0);
   }, HEAVY);
 });
+
+// ── (n) EVERY POWER RENAMED (READER 124b's stopper; the chair's rulings R1 and R3, about 19:35 UTC on 2026-11-29): three readers
+// decided from a power's NAME and moved owner and shared lines when a NON-governing power was renamed:
+//   - display/governanceAccount.js: the occupier's line (`e.name === 'Occupation Authority'`): "is at odds with" became "takes
+//     its orders no longer" (C dp-thorp-1, -81, -87, dp-hamlet-12);
+//   - facts/guild.js :: guildOf: the guild presence off the powers' names (C dp-hamlet-54, dp-village-8: the town lost its guild);
+//   - summary/settlementQuickGuide.js :: powersNamed: the guild clause (V dp-town-49: its only guild power is Suppressed, so
+//     "under the temple"; renamed, "under temple and guild").
+// Each now reads the power's STORED kind (`occupier`, `commerceGuild`, `estate`), which travels: the shared page states them.
+import { governanceAccountOf } from '../../src/domain/display/governanceAccount.js';
+import { guildOf } from '../../src/domain/facts/guild.js';
+import { composeSettlementQuickGuide } from '../../src/domain/summary/settlementQuickGuide.js';
+
+/** The DM's rename of EVERY power, by the store's own action. @param {any} rec */
+const renameEvery = async (rec) => {
+  const store = storeWith(rec);
+  for (let i = 0; i < (rec.powerStructure?.factions || []).length; i += 1) await store.getState().renameFaction(i, `The Ashen Compact ${i}`);
+  return store.getState().settlement;
+};
+/** How often each phrase stands in a text. @param {unknown} v @param {string[]} phrases */
+const counts = (v, phrases) => { const t = JSON.stringify(v); return phrases.map((p) => t.split(p).length - 1); };
+
+describe('(n) every power renamed: the occupier\'s line, the guild presence and the quick guide\'s guild clause are the born ones', () => {
+  const ACCOUNT = ['at odds with', 'its orders', 'until the occupiers have approved it'];
+  test('the governance account: the occupier stays at odds with the hall (C dp-thorp-1, -81, -87, dp-hamlet-12)', async () => {
+    /** @type {string[]} */ const failures = [];
+    // seed-loop: collected — the store's rename is awaited: each seed's checks run in a try and push into `failures`, asserted once after the loop
+    for (const [seed, size] of [['dp-thorp-1', 'thorp'], ['dp-thorp-81', 'thorp'], ['dp-thorp-87', 'thorp'], ['dp-hamlet-12', 'hamlet']]) try {
+      const rec = generateSettlementPipeline(birthConfig({ settType: size }), null, { seed, customContent: {} });
+      const born = counts(governanceAccountOf(rec), ACCOUNT);
+      expect(born[0], `${seed}: the born account sets the occupier at odds with the hall (not vacuous)`).toBeGreaterThan(0);
+      const after = await renameEvery(rec);
+      expect(counts(governanceAccountOf(after), ACCOUNT), `${seed}: the owner's`).toEqual(born);
+      expect(counts(governanceAccountOf(served(after)), ACCOUNT), `${seed}: the served`).toEqual(counts(governanceAccountOf(served(rec)), ACCOUNT));
+    } catch (e) { failures.push(`${seed}: ${String(/** @type {Error} */ (e)?.message ?? e).split('\n')[0]}`); }
+    expect(failures).toEqual([]);
+  }, HEAVY);
+
+  test('the guild presence: the town keeps its guild (C dp-hamlet-54, dp-village-8)', async () => {
+    /** @type {string[]} */ const failures = [];
+    // seed-loop: collected — the store's rename is awaited: each seed's checks run in a try and push into `failures`, asserted once after the loop
+    for (const [seed, size] of [['dp-hamlet-54', 'hamlet'], ['dp-village-8', 'village']]) try {
+      const rec = generateSettlementPipeline(birthConfig({ settType: size }), null, { seed, customContent: {} });
+      expect(guildOf(rec), `${seed}: the born town holds a guild (not vacuous)`).toBe(true);
+      const after = await renameEvery(rec);
+      expect(guildOf(after), `${seed}: the owner's`).toBe(true);
+      expect(guildOf(served(after)), `${seed}: the served`).toBe(guildOf(served(rec)));
+    } catch (e) { failures.push(`${seed}: ${String(/** @type {Error} */ (e)?.message ?? e).split('\n')[0]}`); }
+    expect(failures).toEqual([]);
+  }, HEAVY);
+
+  test('the quick guide\'s guild clause: a Suppressed guild power still strikes "guild" (V dp-town-49)', async () => {
+    const config = { settType: 'town', population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null, settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [], customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true };
+    const rec = generateSettlementPipeline(birthConfig(config), null, { seed: 'dp-town-49', customContent: {} });
+    const CLAUSE = ['under temple and guild', 'under the temple', 'run by guild and estate', 'run by its estates'];
+    const born = counts(composeSettlementQuickGuide(rec), CLAUSE);
+    expect(born[1], 'the born guide strikes the guild (not vacuous)').toBeGreaterThan(0);
+    const after = await renameEvery(rec);
+    expect(counts(composeSettlementQuickGuide(after), CLAUSE), 'the owner\'s').toEqual(born);
+    expect(counts(composeSettlementQuickGuide(served(after)), CLAUSE), 'the served').toEqual(counts(composeSettlementQuickGuide(served(rec)), CLAUSE));
+  }, HEAVY);
+});
