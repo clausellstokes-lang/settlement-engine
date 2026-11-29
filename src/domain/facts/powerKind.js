@@ -84,11 +84,13 @@ export const THIEVES_GUILD_NAMED = /thie|criminal guild/i;
  */
 export const COMMERCE_GUILD_NAMED = /\bguilds?\b/i;
 export const ESTATE_NAMED = /\b(?:noble|gentry|landed|lord)/i;
+/** dossier/powerStrata.js :: the seat chain's claimants (R6). */
+export const CLAIMANT_NAMED = /claimant/i;
 export const CRIMINAL_POWER_NAMED = /\b(?:thie(?:f|ves)|assassin|beggar|smuggler|criminal)/i;
 
 /** The keys of a stored kind that TRAVEL (each a verdict a reader's born page already derives and prints); every other key
  * begins `dm` and is owner-only. A guard pins it (tests/domain/powerKindKeepsOnRename.test.js (i)). */
-export const TRAVELLING_KIND_KEYS = Object.freeze(['ruler', 'body', 'families', 'archetype', 'office', 'occupier', 'craftPower', 'commerceGuild', 'estate', 'form', 'sovereign']);
+export const TRAVELLING_KIND_KEYS = Object.freeze(['ruler', 'body', 'families', 'archetype', 'office', 'occupier', 'craftPower', 'commerceGuild', 'estate', 'form', 'sovereign', 'claimant']);
 
 /**
  * THE OWNER-ONLY VERDICTS (the chair's rulings K3-2 (5) and (6), (a) at 03:00 and the shape at 03:26 UTC on 2026-11-29):
@@ -118,7 +120,7 @@ export function familiesNamedBy(name) {
 }
 
 /**
- * @typedef {{ ruler?: string|null, body?: boolean|null, families: boolean, dmFace?: number[], archetype?: string, dmArchetype?: string, office?: string[], occupier?: boolean, craftPower?: boolean, commerceGuild?: boolean, estate?: boolean, dmCreditor?: boolean, dmGuild?: boolean, dmThievesGuild?: boolean, form?: SeatForm, sovereign?: boolean }} PowerKind
+ * @typedef {{ ruler?: string|null, body?: boolean|null, families: boolean, dmFace?: number[], archetype?: string, dmArchetype?: string, office?: string[], occupier?: boolean, craftPower?: boolean, commerceGuild?: boolean, estate?: boolean, dmCreditor?: boolean, dmGuild?: boolean, dmThievesGuild?: boolean, form?: SeatForm, sovereign?: boolean, claimant?: boolean }} PowerKind
  */
 
 /**
@@ -205,5 +207,7 @@ export function kindFromName(name, at) {
   kind.estate = ESTATE_NAMED.test(named) && !CRIMINAL_POWER_NAMED.test(named);
   // R2 (the chair's ruling (2) of 20:17 UTC on 2026-11-29): the sovereign's words in the old name (facts/sovereign.js's own), per power
   if (typeof at.sovereign === 'boolean') kind.sovereign = at.sovereign;
+  // R6 (the chair's ruling of 20:40 UTC on 2026-11-29): a claimant by powerStrata.js's own words, per power
+  kind.claimant = CLAIMANT_NAMED.test(named);
   return kind;
 }
