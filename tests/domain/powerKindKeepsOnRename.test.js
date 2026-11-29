@@ -470,3 +470,35 @@ describe('(l) ruler, body and office are stored on the governing power alone', (
     expect(governing, 'the governing kinds read (not vacuous)').toBeGreaterThanOrEqual(births.length);
   }, HEAVY);
 });
+
+// ── (m) THE UNSEATED HOUSE (the chair's ruling K3-2 (7), 06:28 UTC on 2026-11-29): a coup that demotes the incumbent builds the
+// house's NEW row from the old governing row's own fields, so it copied the kind WHOLE: `ruler`, `body` and `office` stood on a
+// row that no longer governs (read by no reader, served). Predates the governing-only writer (identical on 88d1f69b3). The house
+// keeps what a non-governing power holds: its identity verdicts and its dm keys.
+import { DEPOSED_MODIFIER } from '../../src/domain/rulingPower.js';
+
+describe('(m) a renamed governing power unseated by a coup serves no ruler, body or office', () => {
+  test('every birth of this file whose renamed seat falls to a coup that demotes it: the unseated house\'s kind', async () => {
+    /** @type {string[]} */ const strays = [];
+    let unseated = 0;
+    for (const { seed, rec } of births) {
+      const after = clone(await renameGoverning(storeWith(rec), NEW));
+      const g = governingFactionOf(after);
+      const rival = (after.powerStructure.factions || []).find((/** @type {any} */ f) => f && f !== g && !f.hidden && factionArchetype(f) !== factionArchetype(g));
+      if (!rival) continue;
+      const co = transferRulingPower(after, nameOf(rival), { cause: 'coup', demoteIncumbent: true });
+      if (co.error) continue;
+      const house = (co.settlement.powerStructure.factions || []).find((/** @type {any} */ f) => (f?.modifiers || []).includes(DEPOSED_MODIFIER));
+      if (!house?.kind) continue;
+      unseated += 1;
+      for (const [where, row] of [['owner', house], ['served', served(co.settlement).powerStructure.factions.find((/** @type {any} */ f) => nameOf(f) === nameOf(house) && f.isGoverning !== true)]]) {
+        const held = ['ruler', 'body', 'office'].filter((k) => row?.kind && k in row.kind);
+        if (held.length) strays.push(`${seed} (${where}): ${held.join(', ')}`);
+      }
+      if (typeof house.kind.families !== 'boolean') strays.push(`${seed}: the house lost its families verdict`);
+      if (house.kind.dmFace === undefined) strays.push(`${seed}: the house lost its dm keys`);
+    }
+    expect(strays).toEqual([]);
+    expect(unseated, 'the arm met unseated houses (not vacuous)').toBeGreaterThan(0);
+  }, HEAVY);
+});
