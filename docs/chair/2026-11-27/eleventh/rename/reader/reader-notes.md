@@ -1169,3 +1169,33 @@ an-dist.mjs, an-lighting.mjs, an-titles.mjs, q.sh: a serial queue, one heavy run
 ## Rumors & News, War, Faith and the three Notes tabs; their shared twins; twelve Foundry pages. K1b alone moves 5: the
 ## Traditions tab, its shared twin and the three search-row sets (I had said "three surfaces", counting the search rows as one).
 ## THE FINAL REPORT (500 words by `wc -w`) written 02:31 UTC: "READER 124 FINAL: 7 findings; 124 stands".
+
+## 02:35 UTC on 2026-11-29: ONE SMALL ASK OF THE CHAIR's (queued 02:34), AFTER MY FINAL: the rename tail's seat (124c) cannot reproduce
+## the 33 leaves: its road (producer 2's pulse, then `renameTownInRecord`) leaves 0. THE RECIPE, sent to that seat 02:36 UTC and
+## copied to the chair; here so the file holds it:
+- WHY THAT ROAD GIVES 0: producer 2 of `scripts/lib/observed-shape-corpus.mjs` never applies a pulse's updates to its saves (its
+  only line is `if (Array.isArray(out?.saves) && out.saves.length) curSaves = out.saves;`, never true), so after twelve pulses
+  its sixteen records are the BORN ones (0 of 16 moved). My own first pass made this miss.
+- THE WORLD: producer 2's set-up exactly (CONFIGS x SEEDS osr-a..osr-d = 16 towns by `generateSettlementPipeline(cfg, null,
+  { seed, customContent: {} })`; ids osr000..osr015; saves at canon with an empty event log; its pack, placements, edges and
+  channels; every discovered simulation flag true (92) but `advanceEpochEnabled`).
+- THE ONE DIFFERENCE, twelve times:
+    const out = simulateCampaignWorldPulse({ campaign, saves: curSaves, interval: 'one_month', commit: true, now: NOW });
+    const state = { savedSettlements: curSaves.map((x) => ({ ...x })), activeSaveId: null, settlement: null,
+                    systemState: null, editedAt: null, phase: 'canon', eventLog: [] };
+    applyWorldPulseResultToState(state, campaign, out, NOW);   // src/store/campaignPulseHelpers.js, the store's own applier
+    curSaves = state.savedSettlements;                         // the next pulse reads the lived records
+  (NOW = '2026-01-01T00:00:00.000Z'; `campaign` a plain mutable object: the applier sets its worldState, graph and news. The
+  record part alone: for each `u` of `out.settlementUpdates`, the save whose id is `u.saveId` takes `settlement: u.settlement`.)
+  16 updates a pulse, 192 in all; 16 of 16 records move; 452 news entries on the tip.
+- WHERE THE 33 SIT (string leaves holding the town's own name as a whole word):
+  `activeConditions[].causes[].reason` 21 on 5 towns: osr000 Hartstadt 6 ("Hartstadt mustered its army for an offensive."),
+  osr003 Kleinhausen 4 ("Kleinhausen is gearing for war."), osr006 Weißworth 2, osr012 Cerrovilla 4, osr015 Fortemare 5;
+  `populationHistory[].reason` 12 on 4 towns: Hartstadt 3 ("Hartstadt conscripts for the front"), Kleinhausen 2, Cerrovilla 3,
+  Fortemare 4.
+- THE RENAME: `renameTownInRecord(rec, rec.name, 'Quillmarsh')` on the LIVED record, or the store's action as I ran it (a
+  store of the tree's `createSettlementSlice` + `createAiSlice` holding the lived record as the active saved row at canon,
+  then `renameSettlement('save-1', 'Quillmarsh')`). After it the 33 leaves hold the old name; the served document
+  (`toPublicSafe(saved, { full: false, memberOverrides: null })`, then `projectShareVeil(pub, writeShareVeil(null, []))`)
+  holds it on 5 of 16 towns; my rendered surfaces print it on 0 lines.
+- THE FINAL REPORT WAS SENT 02:35 UTC AND PUSHED AT 6aedcf083 (origin). This recipe is the commit after it.
