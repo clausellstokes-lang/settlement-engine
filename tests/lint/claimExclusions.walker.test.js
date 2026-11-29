@@ -123,7 +123,7 @@ describe('the table of exclusions: a line that asserts a tabled claim declares i
       expect(line.marks, `${block}::${key}#${vid} carries the mark`).toContain('place debt');
       const mutant = { [block]: { ...entry, pools: { [key]: [{ ...line, marks: line.marks.filter((/** @type {string} */ m) => m !== 'place debt') }] } } };
       expect(undeclaredAssertions([mutant]), `${block}::${key}#${vid} without its mark`).toContain(`${block}::${key}#${vid} place debt a`);
-      expect(undeclaredAssertions([{ [block]: { ...entry, pools: { [key]: [line] } } }]), `${block}::${key}#${vid} as it stands`).not.toContain(`${block}::${key}#${vid} place debt a`);
+      expect(undeclaredAssertions([{ [block]: { ...entry, pools: { [key]: [line] } } }]), `${block}::${key}#${vid} as it stands`).not.toContain(`${block}::${key}#${vid} place debt a`); // anchored: the line above proves this member IS reported for the same line with its mark removed
     }
   });
   test('the walker is not vacuous: the S-B lines are read and found declared', () => {
