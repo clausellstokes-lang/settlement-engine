@@ -55,6 +55,7 @@
 
 import { factionArchetype, FACTION_ARCHETYPES as A } from '../factionArchetypes.js';
 import { BOUGHT_HALL_NAMES } from '../../data/boughtHallNames.js';
+import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored craft verdict
 
 /** @typedef {'small' | 'town' | 'large'} SeatBand */
 /** @typedef {Readonly<Record<string, number>>} WeightedForms  form -> weight, in draw order */
@@ -307,6 +308,6 @@ export function ownKindOf(power) {
   // The name is `.faction`, the one every writer stamps (the generator; `addFaction` mints the
   // legacy `.name` alias beside it): a `.name`-only read is dead on every generated world.
   const p = /** @type {{ faction?: unknown }} */ (power && typeof power === 'object' ? power : {});
-  if (/craft|artisan/i.test(String(p.faction || ''))) return A.CRAFT;
+  if (powerKindOf(p)?.craftPower ?? /craft|artisan/i.test(String(p.faction || ''))) return A.CRAFT; // K3-2 (4): the stored verdict first
   return kind === A.CIVIC ? A.GOVERNMENT : kind;
 }

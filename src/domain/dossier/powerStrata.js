@@ -334,6 +334,7 @@ import { cardHatsOf } from '../people/cardPowers.js';
 import { seatKeeperLineOf } from '../people/seatKeeper.js';
 import { membersByRank } from '../people/membership.js';
 import { hasLadder, ladderRungsOf, ladderFactionKeyOf } from '../townMap/ladderRead.js';
+import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored occupier verdict
 
 /**
  * The seat's candidates, best first (seatHolder.js :: seatCandidatesOf), less anyone
@@ -544,7 +545,7 @@ export function deciderOf(settlement, options) {
   const factions = /** @type {StrataFaction[]} */ (Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : []);
   const house = rulingHouseApartOf(settlement, options)?.holder || governing;
   const occupier = factions.find((f) => f !== governing && nameOf(f) !== nameOf(governing) && f !== house && nameOf(f) !== nameOf(house)
-    && (factionArchetype(f) === 'occupation' || /occupation|occupying|imperial\s+presence|annex/i.test(nameOf(f) || '')));
+    && (factionArchetype(f) === 'occupation' || (powerKindOf(f)?.occupier ?? /occupation|occupying|imperial\s+presence|annex/i.test(nameOf(f) || '')))); // K3-2 (4): the stored verdict first
   return occupier ? nameOf(occupier) || null : outrankingRivalOf(settlement, options);
 }
 

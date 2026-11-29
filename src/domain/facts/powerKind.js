@@ -22,6 +22,8 @@
  *   - `rulingBodyOf`: the governing row's `kind.body`, else the government label (`facts/rulingBody.js`);
  *   - the families test: each power's `kind.families` ORed into the record-level test (`display/guardLineUnderTheLaw.js`);
  *   - the crisis face: `kind.face`, the faces table's rows the old name answered to (`people/stressPowerFaces.js`).
+ *   - occupier, craft, creditor (K3-2 (4)): crisisCast and powerStrata's occupation read, powerSupport and seatTable's craft
+ *     read, seatCircumstances' creditor read: each `kind.<verdict>` (`occupier`, `craftPower`, `creditor`), else the name;
  *   - the office: `kind.office`, the office keys the old name held as a form of `SEAT_TABLE` (`facts/officeForms.js ::
  *     officesOf`; the chair's ruling K3-3, a sixth verdict).
  * `body` is the fifth verdict beside the ruling's four: the ruling body is read off the same government label as the
@@ -45,6 +47,19 @@ import { FACTION_DESCRIPTORS, FACTION_DESCRIPTORS_EXTRA } from '../../data/power
 
 /** The words that name the families as a party (the audit's own reading, `lowFamiliesI.mjs`, by whole words). */
 export const FAMILIES_NAMED = /\b(?:famil(?:y|ies)|nobles?|nobility|clans?|elders?)\b/i;
+/**
+ * THE NAME RULES OF THE K3-2 (4) VERDICTS (the chair's ruling of 01:13 UTC on 2026-11-29, on K3c8-MEASURE.md): the words
+ * each classifier read off a power's name, read here ONCE by the writer for the OLD name (the classifiers keep their own copy
+ * for a power that holds no kind).
+ *   - occupier: crisisCast.js :: isOccupier's words (powerStrata.js reads the same less `garrison rule`, which no generated
+ *     name carries);
+ *   - craft: powerSupport.js :: backingArchetypeOf's and seatTable.js :: ownKindOf's;
+ *   - creditor: seatCircumstances.js :: outside_debt's.
+ */
+export const OCCUPIER_NAMED = /occupation|occupying|garrison\s+rule|imperial\s+presence|annex/i;
+export const CRAFT_NAMED = /craft|artisan/i;
+export const CREDITOR_NAMED = /creditor/i;
+
 /** The noble pool's own names (`powerData.js`, the engine's): a power drawn from it is the families' kind. */
 export const NOBLE_NAMES = Object.freeze(new Set([...FACTION_DESCRIPTORS.noble, ...FACTION_DESCRIPTORS_EXTRA.noble]));
 
@@ -57,7 +72,7 @@ export function familiesNamedBy(name) {
 }
 
 /**
- * @typedef {{ ruler: string|null, body: boolean|null, families: boolean, face: number[], archetype?: string, office?: string[] }} PowerKind
+ * @typedef {{ ruler: string|null, body: boolean|null, families: boolean, face: number[], archetype?: string, office?: string[], occupier?: boolean, craftPower?: boolean, creditor?: boolean }} PowerKind
  */
 
 /**
@@ -93,5 +108,9 @@ export function kindFromName(name, at) {
   };
   if (at.archetype) kind.archetype = at.archetype;
   if (at.office) kind.office = [...at.office];
+  // K3-2 (4): three verdicts more, each the OLD name's answer under its classifier's own words
+  kind.occupier = typeof name === 'string' && OCCUPIER_NAMED.test(name);
+  kind.craftPower = typeof name === 'string' && CRAFT_NAMED.test(name);
+  kind.creditor = typeof name === 'string' && CREDITOR_NAMED.test(name);
   return kind;
 }

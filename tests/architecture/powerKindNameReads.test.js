@@ -42,26 +42,28 @@ const NOT_A_POWER = 'not a power — the name read is a house\'s';
 /** @param {string} what */
 const ROUTED = 'routed (K3-3) — the governing row\'s stored office keys answer first; the name only where none is stored';
 /** @param {string} what */
+const ROUTED4 = (what) => `routed (K3-2 (4), the chair's ruling of 01:13 UTC on 2026-11-29) — ${what}: the stored verdict answers first (facts/powerKind.js), the name only where none is stored`;
+/** @param {string} what */
 const NAMED = (what) => `classifier, NAMED — ${what}: a kind read off the name that K3-2 did not route; reached after the category (PLAUSIBLE)`;
 
 /** @type {Readonly<Record<string, { count: number, reason: string }>>} */
 const EXEMPT = Object.freeze({
   'src/domain/crimeSignal.js': { count: 1, reason: NAMED('a criminal seat by /thieve|criminal|smuggl|underworld/') },
-  'src/domain/crisis/crisisCast.js': { count: 2, reason: `${NAMED('an occupation by name, after its archetype (534)')}; ${IDENTITY} (699)` },
+  'src/domain/crisis/crisisCast.js': { count: 2, reason: `${ROUTED4('an occupation by name, after its archetype (534): kind.occupier')}; ${IDENTITY} (699)` },
   'src/domain/display/defenseDisplay.js': { count: 1, reason: IDENTITY },
   'src/domain/display/governanceAccount.js': { count: 1, reason: IDENTITY },
   'src/domain/display/stateProse/magicFlagTruth.js': { count: 1, reason: `${IDENTITY} (a backer's category, looked up by its name: the K3-3 key form)` },
   'src/domain/display/publicSafe.js': { count: 2, reason: `${IDENTITY} (the share's name shield and its hidden set)` },
-  'src/domain/dossier/powerStrata.js': { count: 1, reason: NAMED('an occupation by name, after its archetype') },
-  'src/domain/dossier/powerSupport.js': { count: 5, reason: `${NAMED('a craft power by /craft|artisan/ (152)')}; ${IDENTITY} (310, 313; the backing tallies keyed by name, 507 and 557, the K3-3 key form)` },
+  'src/domain/dossier/powerStrata.js': { count: 1, reason: ROUTED4('an occupation by name, after its archetype: kind.occupier') },
+  'src/domain/dossier/powerSupport.js': { count: 5, reason: `${ROUTED4('a craft power by /craft|artisan/ (152): kind.craftPower')}; ${IDENTITY} (310, 313; the backing tallies keyed by name, 507 and 557, the K3-3 key form)` },
   'src/domain/events/batch.js': { count: 3, reason: `${IDENTITY} (the event namespace)` },
   'src/domain/facts/crisisBody.js': { count: 1, reason: `${IDENTITY} (the crisis names its powers)` },
   'src/domain/facts/officeForms.js': { count: 1, reason: ROUTED },
   'src/domain/facts/tradeAtWork.js': { count: 1, reason: NOT_A_POWER },
-  'src/domain/people/allegiance.js': { count: 1, reason: NAMED('a criminal power by /thie/, after its category') },
+  'src/domain/people/allegiance.js': { count: 1, reason: 'EXEMPT by measure (K3-2 (4), K3c8-MEASURE.md) — a criminal power by /thie/, after its category: with every power of 900 + 900 towns renamed it fires on 36 | 128 powers and moves on 0 | 0 (the category decides)' },
   'src/domain/roles/roleClass.js': { count: 1, reason: IDENTITY },
-  'src/domain/seat/seatCircumstances.js': { count: 1, reason: NAMED('an outside creditor by /creditor/') },
-  'src/domain/seat/seatTable.js': { count: 1, reason: NAMED('a craft power by /craft|artisan/') },
+  'src/domain/seat/seatCircumstances.js': { count: 1, reason: ROUTED4('an outside creditor by /creditor/: kind.creditor') },
+  'src/domain/seat/seatTable.js': { count: 1, reason: ROUTED4('a craft power by /craft|artisan/: kind.craftPower') },
   'src/domain/worldPulse/thievesGuild.js': { count: 1, reason: NAMED('a criminal power by CRIMINAL_NAME_RE (the world pulse)') },
   'src/generators/density/applyDensityLaw.js': { count: 1, reason: GENERATION },
   'src/generators/factionDynamics.js': { count: 2, reason: GENERATION },
