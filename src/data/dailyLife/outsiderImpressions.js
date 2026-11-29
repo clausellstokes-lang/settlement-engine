@@ -73,6 +73,9 @@ export const OUTSIDER_IMPRESSIONS = Object.freeze({
     { id: 'P12', text: 'A visitor who wants anything settled here is told to speak to {power} first.', needs: [] },
     { id: 'P13', text: 'Nothing of weight is agreed here without the leave of {power}.', needs: [] },
     { id: 'P14', text: 'Newcomers soon notice how often talk here comes round to {power}.', needs: [] },
+    // POINT 125 (RANGE): the words ruled by the twelfth chair on the words reader's verdicts, 2026-11-29 (the owner's veto)
+    { id: 'P15', text: 'Those who fall out with {power} soon find doors closing to them.', needs: [] },
+    { id: 'P16', text: 'People here keep a close eye on what {power} {power|does|do} next.', needs: [] },
   ]),
   /** the top power, not veiled, NOT clearly leading (a lead over the second of 6 or less): no one named (ruling 15). */
   'power.level': frozen([

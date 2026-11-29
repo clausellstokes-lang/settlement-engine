@@ -340,6 +340,9 @@ export const RECENT_CHANGES = Object.freeze({
     { id: 'B6', text: 'The mark {event} left on the place has not faded.', needs: [] },
     { id: 'B7', text: 'Ask how things came to be as they are here, and {event} soon comes up.', needs: [] },
     { id: 'B8', text: '{Event} is still remembered here, and not lightly.', needs: [] },
+    // POINT 125 (RANGE): the words ruled by the twelfth chair on the words reader's verdicts, 2026-11-29 (the owner's veto)
+    { id: 'B9', text: 'People here still disagree about what {event} meant for them.', needs: [] },
+    { id: 'B10', text: 'Children here grow up hearing about {event}.', needs: [] },
   ]),
   calm: frozen([
     { id: 'C1', text: 'Nothing much has changed here lately; the days go on as they always have.', needs: [] },

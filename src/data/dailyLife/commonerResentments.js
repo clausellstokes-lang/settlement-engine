@@ -70,6 +70,11 @@ export const COMMONER_RESENTMENTS = Object.freeze({
     { id: 'L13', text: 'People say the council is slow to listen and quick to decide without them.', needs: ['ruling body'] },
     { id: 'L14', text: 'There is little trust here that {gov} will do right by ordinary people.', needs: ['government named'] },
     { id: 'L15', text: 'People put up with {gov}, but they expect little of {gov|it|them}.', needs: ['government named'] },
+    // POINT 125 (RANGE): the words ruled by the twelfth chair on the words reader's verdicts, 2026-11-29 (the owner's veto)
+    { id: 'L16', text: 'When the harvest or the weather goes wrong, {gov} {gov|gets|get} the blame for that too.', needs: ['government named'] },
+    { id: 'L17', text: 'Some here have started taking their troubles to someone other than {gov}.', needs: ['government named'] },
+    { id: 'L18', text: 'Jokes about {gov} go down well among neighbours here.', needs: ['government named'] },
+    { id: 'L19', text: 'People here grudge {gov} whatever is asked of them.', needs: ['government named'] },
   ]),
   /** the food band strained, critical or collapsed. */
   food: frozen([

@@ -108,6 +108,13 @@ const printings = () => births.flatMap((b) => NEW_LINES
   .filter((l) => templateRe(l.text).test(String(b.pub[l.slot]?.text ?? '')))
   .map((l) => ({ seed: b.seed, rec: b.rec, line: l })));
 
+/** the ids a later point appended to a branch the 34 close (point 125, R1): `<slot>|<branch>` -> ids */
+const LATER_POINTS = Object.freeze({
+  'outsider_impressions|power': Object.freeze(['P15', 'P16']),
+  'recent_changes|beat': Object.freeze(['B9', 'B10']),
+  'commoner_resentments|legitimacy': Object.freeze(['L16', 'L17', 'L18', 'L19']),
+});
+
 describe('D5C-2 phase B: the 34 sameness lines, built', () => {
   it('the brief names 34 lines, and the born places number 30, five a size', () => {
     expect(NEW_LINES).toHaveLength(34);
@@ -126,7 +133,11 @@ describe('D5C-2 phase B: the 34 sameness lines, built', () => {
       const [slot, branch] = k.split('|');
       const pool = poolOf(slot, branch);
       if (!pool) { bad.push(`${k}: no such branch`); continue; }
-      const tail = pool.slice(-lines.length).map((r) => r.id);
+      // POINT 125 (RANGE, R1; the twelfth chair's ruling of 2026-11-29): a later point's lines may follow the 34 in their
+      // branch; the 34 still close the branch as it stood, in the drafts' order, with nothing of their own point after them
+      const later = LATER_POINTS[k] ?? [];
+      const own = pool.filter((r) => !later.includes(r.id));
+      const tail = own.slice(-lines.length).map((r) => r.id);
       if (tail.join(',') !== lines.map((l) => l.id).join(',')) bad.push(`${k}: the branch ends [${tail.join(',')}], not [${lines.map((l) => l.id).join(',')}]`);
       for (const l of lines) {
         const row = pool.find((r) => r.id === l.id && r.text === l.text);
