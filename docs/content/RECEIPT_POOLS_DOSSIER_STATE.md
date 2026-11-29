@@ -3171,13 +3171,14 @@ reading rather than a settled one.
 **PDF PARITY:** parity.
 
 **`Very Safe`** {crisis-scoped}
-1. `[street · watch · crisis: any · no crisis: threat, unrest]` Nothing much happens to people at {settlement}. The watch is heavier than anything working against it, by a margin the town does not have to think about.
-2. `[visitor · crisis: any · no crisis: threat, unrest]` You can walk {settlement} at any hour without trouble, and the people who live there do the same without a second thought.
-3. `[ledger · guardPresence · court or gaol · crisis: any]` The town's record of crimes at {settlement} is short: enforcement far outweighs the criminals, and there is little to write down.
-4. `[counterforce · watch · crisis: any]` There is money at {settlement} and chances to take it, but no gang has formed: the watch is too strong to be worth crossing.
+1. `[street · watch · crisis: any · no crisis: threat, unrest · no crime wave]` Nothing much happens to people at {settlement}. The watch is heavier than anything working against it, by a margin the town does not have to think about.
+2. `[visitor · crisis: any · no crisis: threat, unrest · no crime wave]` You can walk {settlement} at any hour without trouble, and the people who live there do the same without a second thought.
+3. `[ledger · guardPresence · court or gaol · crisis: any · no crime wave]` The town's record of crimes at {settlement} is short: enforcement far outweighs the criminals, and there is little to write down.
+4. `[counterforce · watch · crisis: any · no organised crime · no crime wave]` There is money at {settlement} and chances to take it, but no gang has formed: the watch is too strong to be worth crossing.
 5. `[ledger · no guardPresence · court or gaol · crisis: any · no crime wave]` The town's record of crimes at {settlement} is short: there is little crime to write down, and neighbours settle what there is between themselves.
 6. `[street · tier: ≤ village · no crime wave · crisis: any · no crisis: threat, unrest]` What trouble {settlement} sees is mostly quarrels, and they seldom outlast the week.
 7. `[ledger · no watch · crisis: any · no crisis: threat, unrest]` {settlement} has no watch; its neighbours notice anything out of place, and are quick to say so.
+8. `[ledger · crime wave · crisis: any]` {settlement} is still a safe place by any fair count, but there has been more theft and trouble of late than people here are used to.
 
 **`Safe`** {crisis-scoped}
 1. `[street · crisis: any · no crisis: threat, unrest]` Crime at {settlement} stays small: things are taken occasionally and the taking does not spread, because the people who would spread it are known.
