@@ -19,6 +19,36 @@ are owed, none of which moves a page:
 NOTES (no ruling needed unless the chair wants one): the lighting census's three newly parked files are FINAL's and unnamed in the
 TIP; the `own` rule ignores polarity (one row of two atoms); my one `--no-verify` scratch commit (local, never pushed).
 
+## THE DELTA: "JOIN TIP? 51893fdef" (judged 22:35 to 22:43 UTC by `date -u`): THE JOIN STANDS IF (1) AND (2)
+
+THE DELTA since f8cec9bd8: c58535959 (the plants), 9330dc50b (the lighting census), 69524bb69 (`OSR-LIMIT.md`, JOIN-PROOF's
+rulings), 51893fdef (STATE). SIX FILES, NONE under `src`, `scripts/lib`, `scripts/census` or the detector, and the observed-shape
+baseline untouched (`git diff --stat` empty for all of them): so births, pages and the census on 1,800 stand as measured on
+98b8a2923 (same code). Worktree D at 51893fdef.
+1. **`OSR-LIMIT.md` NAMES THE NINE BUT NOT THE THREE SCOPES OR THE 60 READS (the chair's first check: a finding).** The nine are
+   exactly the bisect's (8 identities, the same counts). CONFIRMED on D: the gate exits 0; the scan's findings inventory equals J's
+   (0 identities differ); my replay (`rs/osr-reads.mjs`) gives D = J exactly (152,873 reads, 13,354 resolved, the same resolved
+   reads). But the note names no scope and no read count, and ITS LIMIT SENTENCE IS WIDER THAN THE MEASUREMENT: "Any settlement
+   that flows into `factsOf` from a scanned function's callers blinds the scanner to that function's parameter reads". Measured:
+   `crisisHookFor` has THREE callers in `viewModel.js`; `summarySlice` (242) and `overviewSlice` (346) go dark, but
+   `viabilitySlice` (663) keeps all 32 of its resolved reads (X 32, J 32); `OverviewTab.jsx`'s caller (378) loses nothing; and
+   `characterSentence`, which calls nothing of the kind, goes dark through `summarySlice`'s `npc`. The note should say the measured
+   thing: three scopes (`summarySlice` 222 to 275, `overviewSlice` 345 to 451, `characterSentence` 944 to 948), 60 reads, nine
+   of them findings, 51 reads of written keys; nothing else in the tree.
+2. **THE PLANTS HOLD THE READER; ONE WIRE IS STILL UNHELD (M7).** CONFIRMED on D (the walker through `gate-tail`, one edit each,
+   restored and `cmp`-checked): clean 4/4; M1 (returns nothing) red, M2 (own always true) red, M3 (own always false) red (2
+   cases), M4 (every note admitted) red, and my M6 (`own` ignoring which rows the page counts) red. **M7, the renderer's wire cut
+   (`page-clash.render.census.jsx`: `refused: []` in place of `refusedOnFinal(…)`), is GREEN 4/4**: the plants call the function
+   in memory, and the sample's one refused note (V dp-hamlet-84) is `own`, so nothing on the real path depends on the wire; the
+   door cannot see it either. One assertion closes it: the walker's `--sample` run reads V dp-hamlet-84's row and expects its
+   refused note `historyData:HISTORY_DESC_SIBLINGS#0`, `['guild']`, `own: true`.
+- HOLDS: JOIN-PROOF (3) names `proseCorpusBytes` +4,173 raw with the reader's split (my figures exactly), lighting parked 509 to
+  512, and the polarity limit. Two small omissions: the three parked files are not named (my attribution was by the walker's own
+  `measureCensus`, CONFIRMED, not PLAUSIBLE: `finalLinesPrintGate.walker`, `dmEditDefenseCopies`, `verySafeLineFloor`), and the
+  gzip moves (+164 defense, +319 economy) are not stated. The lighting re-take moves `titles` only (32,306 to 32,307: the plant
+  case); on D `sovereigntyLightingContract` 34/34, `mutationCoverageManifest` 10/10 (its rationale now names the plants and the
+  four mutants), `negativeAssertionAnchor` 9/9.
+
 ## THE CHAIR's WORD ON THE FINAL (received 22:12 UTC, recorded 22:12 UTC by `date -u`)
 
 - "FINAL received and accepted as filed." The three stands-if items are ruled to TABLE (session_01ACmDYZQfbWcu4j2RvRJtoc):
