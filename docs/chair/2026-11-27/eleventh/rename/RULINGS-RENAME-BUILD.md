@@ -907,3 +907,8 @@ a fresh seat, RENAME-TAIL 2 (session_01ACmDYWYkRzTaSwNvYgDR3B, Opus 5.5 high, sa
 **21:15 UTC on 2026-11-29: READER 124c on the shield (3cadf6f5a at 783384680): HOLDS** (CONFIRMED: the gate exits 0, typechecks 167 and 1,113, births 1,800 of 1,800 identical to d41511438; its sweep of
 16 towns x 6 words moved 0 leaves outside the town's own references, against 96 moved at 61336001e; no regression on every surface; 0 stored old-name leaves outside the eventLog).
 THE LIMIT's WORDING AMENDED: printed forms of stored names fall under it ("Military/Guard" printed as "The Guard": 18 leaves per town; "Guard" 320 of the 1,264).
+**21:18 UTC on 2026-11-29: RENAME-TAIL 2's STOPPER (the observed-shape gate, exit 1, CONFIRMED) RULED.** (1) A's exemption reads `e.type === 'RENAME_SETTLEMENT'`, a new identity
+'type on eventLog': DECLARED as an explained writer (`settlementRenameHelpers.js`; reason: the corpus never renames), by the door, in its own commit. Recognising the record by
+its sentence ("is now known as") is REFUSED: meaning by matching wording. (2) C/D's owner-set mark `nameSetByOwner` (record top level; written by `renameTownInRecord` on the four rename
+writers; the tick's `config` / `_config.customName` writes, settlementLifecycleFirstClass.js:698,710, are why customName cannot be the mark) is ACCEPTED and declared the same way.
+Conditions: it is carried only while equal to the current name; it reaches no shared or public road; it survives every owner road; a guard pins its writers.
