@@ -896,3 +896,7 @@ power on a DM share still serves dmFace. HOLDS: client = SQL on 1,800 (0 dm keys
 owner road on 1,800; gates as the line's; sizes +3,327 / +1,160 / +1,000. RULED: `kind.claimant` accepted (travels); R7 and R8 inside kind.form; R4
 on every larger birth with word names; the guard by the writer's reach, red on `occupiedBy`; `kind` never reaches a road its row does not (the DM-share case cured
 here if the kind's alone, else listed for the veil); (b): the key travels, and value pruning goes to the share veil's allow-list; the reader's three items go into TIP-124b.md.
+**20:39 UTC on 2026-11-29:** `kind.form.faith` = { law, mandate, rule } (governmentLawAffinity, mandateGovWeight, mandateAlignmentFit, each from its own regex table) ACCEPTED, with the same proof.
+DEVIATION ACCEPTED: the coup's re-formed seat keeps A3's drop and gets NO kind.form. Its name is always a table form, so the fallback is exact by the per-form test; the first
+rename writes the full kind where absent; writing it at the coup would put the rename's writer into first paint (rulingPower.js). Condition: coup, then rename, then rename
+again, on C and V coup towns: pages equal the coup-only town except for the name, and a later coup re-forms as on the coup-only town.
