@@ -1,0 +1,136 @@
+diff --git a/src/domain/factionRename.js b/src/domain/factionRename.js
+index 3dbc2c798..132930ee6 100644
+--- a/src/domain/factionRename.js
++++ b/src/domain/factionRename.js
+@@ -93,6 +93,7 @@
+  */
+ 
+ import { substituteWholeWord } from '../lib/narrativeMutations.js';
++import { personNameRewrite } from './townRename.js'; // K12 (point 124c): the person's stored sentences, the town's one rule
+ import { powerNameAfterArticle, powerSentenceName } from './display/powerSentenceName.js';
+ import { deepClone } from './clone.js';
+ import { nameOf } from './rulingPower.js';
+@@ -164,8 +165,25 @@ const NPC_CASCADE_BUCKETS = Object.freeze([
+   // RUNG1B-F7: the crisis cast names people (CRISIS_CAST_HOMES).
+   'stress',
+   'stressors',
++  // K12 (point 124c): the person's stored sentences outside those buckets (PERSON_SENTENCE_HOMES).
++  'prominentRelationship',
++  'pressureSentence',
+ ]);
+ 
++/**
++ * THE PERSON's STORED SENTENCE HOMES (K12, point 124c; the twelfth chair's ruling of 16:52 UTC on 2026-11-29). By a sweep of
++ * every birth of plan-C and plan-V (`docs/chair/2026-11-28/twelfth/rename-tail/K12-MEASURE.md`): every stored string that
++ * names a person outside the name keys. Each is passed through `townRename.js :: personNameRewrite`, the town's shielded,
++ * fail-closed whole-word rule (every other person's, house's and power's name and the town's shield it; nothing moves where
++ * the old name IS another stored name), which knows the full name and the bracketed name's stripped possessive.
++ */
++const PERSON_SENTENCE_HOMES = Object.freeze({
++  relationships: Object.freeze(['description', 'tension']),
++  npcGoal: Object.freeze(['short', 'long']),
++  npcSecret: Object.freeze(['what', 'stakes']),
++  prominentRelationship: Object.freeze(['full', 'phrasing', 'tension']),
++});
++
+ /**
+  * THE HOMES OF THE CRISIS CAST (RUNG1B-F7). `resolveCrisisCast` writes `cast` on
+  * every entry of the stress container, which is ONE entry object for a single
+@@ -1157,10 +1175,11 @@ export function applyFactionRenameToPartner(partnerSettlement, hostName, oldName
+  * @param {unknown} settlement  the settlement draft to rewrite
+  * @param {string} oldName  the character's current display name
+  * @param {string} newName  the new display name (already trimmed by the caller)
++ * @param {unknown} [namesFrom]  the whole record whose OTHER stored names shield the sentence rule (K12; default the draft)
+  * @returns {{ changed: boolean, touched: string[] }} `touched` names the
+  *   surfaces that actually moved, for receipts and for the cascade pin.
+  */
+-export function applyNpcRenameToSettlement(settlement, oldName, newName) {
++export function applyNpcRenameToSettlement(settlement, oldName, newName, namesFrom = settlement) {
+   /** @type {string[]} */
+   const touched = [];
+   if (!isRecord(settlement) || !oldName || !newName || oldName === newName) {
+@@ -1169,11 +1188,26 @@ export function applyNpcRenameToSettlement(settlement, oldName, newName) {
+   const mark = (/** @type {string} */ surface, /** @type {boolean} */ moved) => {
+     if (moved && !touched.includes(surface)) touched.push(surface);
+   };
++  // K12 (point 124c): the rule over the record's OTHER stored names, taken before any name key moves (`namesFrom`: the whole
++  // record, where the caller hands in only its cascade buckets)
++  const sentence = personNameRewrite(namesFrom, oldName, newName);
++  /** @param {unknown} host @param {readonly string[]} keys @param {string} surface */
++  const rewriteSentences = (host, keys, surface) => {
++    if (!sentence || !isRecord(host)) return;
++    for (const key of keys) {
++      const before = host[key];
++      if (typeof before !== 'string') continue;
++      const after = sentence(before);
++      if (after !== before) { host[key] = after; mark(surface, true); }
++    }
++  };
+ 
+   // 1. The canonical home.
+   for (const npc of listOf(settlement.npcs) || []) {
+     if (!isRecord(npc)) continue;
+     mark(`${NPC_HOMES[0]}.name`, rewriteKey(npc, 'name', oldName, newName));
++    rewriteSentences(npc.goal, PERSON_SENTENCE_HOMES.npcGoal, 'npcs[].goal'); // K12
++    rewriteSentences(npc.secret, PERSON_SENTENCE_HOMES.npcSecret, 'npcs[].secret'); // K12
+   }
+ 
+   // 3. The in-settlement relationship edges. Both ends are display names: miss
+@@ -1182,7 +1216,17 @@ export function applyNpcRenameToSettlement(settlement, oldName, newName) {
+     if (!isRecord(relationship)) continue;
+     mark('relationships[].npc1Name', rewriteKey(relationship, 'npc1Name', oldName, newName));
+     mark('relationships[].npc2Name', rewriteKey(relationship, 'npc2Name', oldName, newName));
++    rewriteSentences(relationship, PERSON_SENTENCE_HOMES.relationships, 'relationships[].sentences'); // K12
++  }
++
++  // K12: the town's one prominent tie (its two names by equality, its sentences by the rule) and its pressure sentence
++  const prominent = settlement.prominentRelationship;
++  if (isRecord(prominent)) {
++    mark('prominentRelationship.npc1', rewriteKey(prominent, 'npc1', oldName, newName));
++    mark('prominentRelationship.npc2', rewriteKey(prominent, 'npc2', oldName, newName));
++    rewriteSentences(prominent, PERSON_SENTENCE_HOMES.prominentRelationship, 'prominentRelationship.sentences');
+   }
++  rewriteSentences(settlement, ['pressureSentence'], 'pressureSentence');
+ 
+   // 4. This save's own neighbour contacts. Scoped to links whose `npcName` IS
+   // this character: on any save that field holds THAT save's own person, while
+@@ -1232,7 +1276,7 @@ export function npcRenameChanges(settlement, oldName, newName) {
+     if (settlement[bucket] === undefined) continue;
+     draft[bucket] = deepClone(settlement[bucket]);
+   }
+-  const { changed, touched } = applyNpcRenameToSettlement(draft, oldName, newName);
++  const { changed, touched } = applyNpcRenameToSettlement(draft, oldName, newName, settlement); // K12: the shields from the whole record
+   if (!changed) return { changed: false, touched: [], changes: {} };
+   return { changed: true, touched, changes: draft };
+ }
+diff --git a/src/domain/townRename.js b/src/domain/townRename.js
+index 19c4e04fd..8716a73ff 100644
+--- a/src/domain/townRename.js
++++ b/src/domain/townRename.js
+@@ -130,7 +130,25 @@ export function personNameRewrite(settlement, oldName, newName) {
+   const self = people.includes(to) ? people.indexOf(to) : people.indexOf(from);
+   const others = otherNamesOf({ ...rec, npcs: Array.isArray(rec.npcs) ? rec.npcs.filter((_n, i) => i !== self) : rec.npcs });
+   const town = text(rec.name);
+-  return ruleOver(town ? [...others, town] : others, from, to);
++  const names = town ? [...others, town] : others;
++  const full = ruleOver(names, from, to);
++  if (!full) return null;
++  // K12 (point 124c): THE SECOND FORM. The generator writes the possessive of a born name that holds its role in brackets
++  // STRIPPED ("Masao Deng the brewer's", never "Masao Deng (the brewer)'s"): that form is rewritten first, to the new name's
++  // own possessive (stripped again where the new name holds a bracket), so a rename back restores it byte for byte.
++  const fromStripped = strippedFormOf(from); const toStripped = strippedFormOf(to);
++  const possessive = fromStripped || toStripped ? ruleOver(names, `${fromStripped || from}'s`, `${toStripped || to}'s`) : null;
++  return possessive ? (v) => full(possessive(v)) : full;
++}
++
++/**
++ * The stripped form of a born name that holds its role in brackets (K12): "Masao Deng (the brewer)" -> "Masao Deng the
++ * brewer"; null for any other name.
++ * @param {string} name @returns {string | null}
++ */
++function strippedFormOf(name) {
++  const m = /^(.*\S)\s*\(([^()]+)\)$/.exec(name);
++  return m ? `${m[1]} ${m[2]}` : null;
+ }
+ 
+ /**
