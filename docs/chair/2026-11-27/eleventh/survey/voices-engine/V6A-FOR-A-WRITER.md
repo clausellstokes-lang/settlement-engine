@@ -25,7 +25,10 @@ this seat's scratch probe (rmeasure's plan-C.json and plan-V.json, every row bor
 - `crisis.rising` (10, all transactional, ALL ON THE INSURGENCY card `crisis.insurgency`): the first of the order is of the
   seat, so only the pool's one `anyone` line (`SAID.crisis.rising.2`) takes them, and its transactional version declares
   `crisis: slave_revolt` alone (V-4 (E)); so the record refuses it under the insurgency. ONE VERSION IS OWED (the chair,
-  02:38): a transactional version an `anyone` line can say under the insurgency; its words go to the chair.
+  02:38): a transactional version an `anyone` line can say under the insurgency. CURED by form (C), 90c8662d7: .2's
+  transactional keeps its words, its declaration widened to both kinds; the ten cards now speak by the first of their
+  order (C 4 -> 0, V 6 -> 0). The slave revolt's .2 quotes 0 -> 0 is BY VACUITY: C and V hold no slave-revolt card, so
+  that half is UNPROVED by the corpora.
 - The chair's known list named the inn pools (14) and crisis.rising 4: at this tip no inn pool appears (0), and
   crisis.rising 10; the tier-first sort of V-8 (7) and V-6 together change who stands first (a difference, said).
 

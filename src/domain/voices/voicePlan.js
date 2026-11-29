@@ -25,6 +25,13 @@
  * speaker is drawn only from those who could say one of the card's lines (their mouth, their temper's version, its card
  * words and slots, the record's needs, excludes and crisis kinds), the lines taken earlier on the page aside; so a card is
  * silent `no-line` only where every line its speaker could say was taken earlier on the page.
+ *   THE ONE LIMIT (the chair's ruling of 03:04 UTC 2026-11-29, no change to the planner): the draw asks the door WITHOUT the
+ *   lines taken (asking with them would move a speaker by other cards' lines, which V-6-b keeps out), so such a card is
+ *   drawn, its speaker spent, and it prints nothing. Its precondition in numbers, from the data: the fewest lines one mouth
+ *   and temper can say in a pool is 1 (crisis.rising, institution.grain-ordinary, institution.temple-ordinary,
+ *   power.seat-secure) against the most cards of a pool one page can draw, 6 for a house pool (3 a tab, on the
+ *   Institutions and NPCs tabs) and 3 for any other: 14 of 54 pools sit below it. C and V meet it 0 times on 1,800 towns.
+ *   @guarded-by tests/domain/voices/voicesNoLineLimit.test.js (a pool that shrinks below its frozen row reds)
  *
  * THE CRISIS CARD FIRST (ruling 8), then tab order: Institutions, Power, NPCs, Traditions, History.
  * A THORP's QUIET (ruling 6): the size factor stands, but a page with a lawful speaker and a card that can speak shows at
