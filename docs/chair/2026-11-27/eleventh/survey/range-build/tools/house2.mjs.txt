@@ -1,0 +1,17 @@
+import { readFileSync } from 'node:fs';
+const [tsv, root] = process.argv.slice(2);
+const { INSTITUTION_DESC_VARIANTS: V } = await import(`${root}/src/data/institutionDescVariants.js`);
+const rows = readFileSync(tsv, 'utf8').trim().split('\n').map((l) => l.split('\t'));
+const head = rows.shift(); const iKey = head.indexOf('key'), iNew = head.findIndex((h) => h.startsWith('new line'));
+const byPair = new Map(); const tierWord = [];
+for (const r of rows) {
+  if (!r[iKey].includes('institutionDescVariants')) continue;
+  const k = r[iKey].split('[joined] ')[1].trim(); const cur = V[k];
+  if (!byPair.has(cur)) byPair.set(cur, new Set()); byPair.get(cur).add(k);
+  const sharers = Object.keys(V).filter((x) => V[x] === cur).map((x) => x.split('|')[0]);
+  const words = (r[iNew].match(/\b(thorp|hamlet|village|town|city|metropolis|cities|towns|villages)\b/gi) || []);
+  const foreign = words.filter((w) => !sharers.some((t) => w.toLowerCase().startsWith(t.slice(0, 4))));
+  if (words.length && sharers.length > 1) tierWord.push(`${k} [${sharers.join(',')}] :: ${words.join(',')} :: ${r[iNew]}`);
+}
+for (const [p, ks] of byPair) if (ks.size > 1) console.log('TWO DRAFT KEYS ONE PAIR:', [...ks].join(' + '));
+console.log('house lines with a tier word, in a pair shared across tiers:', tierWord.length); for (const t of tierWord) console.log('  ' + t.slice(0, 260));

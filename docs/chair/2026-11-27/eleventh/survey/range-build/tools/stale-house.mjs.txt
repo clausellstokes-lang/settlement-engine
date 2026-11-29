@@ -1,0 +1,22 @@
+import { readFileSync } from 'node:fs';
+const [tsv, root] = process.argv.slice(2);
+const { INSTITUTION_DESC_VARIANTS: V } = await import(`${root}/src/data/institutionDescVariants.js`);
+const rows = readFileSync(tsv, 'utf8').trim().split('\n').map((l) => l.split('\t'));
+const head = rows.shift();
+const iKey = head.indexOf('key'), iEx = head.findIndex((h) => h.startsWith('existing'));
+const norm = (t) => t.replace(/\s+/g, ' ').trim();
+const seen = new Set(); const out = { keys: 0, absent: 0, variantsDiffer: 0, sharedBy: {} };
+for (const r of rows) {
+  if (!r[iKey].includes('institutionDescVariants') || seen.has(r[iKey])) continue; seen.add(r[iKey]); out.keys++;
+  const k = r[iKey].split('[joined] ')[1].trim();
+  const cur = V[k];
+  if (!cur) { out.absent++; console.log('ABSENT', k); continue; }
+  const ex = r[iEx].split('‖').map(norm).filter(Boolean);
+  const curN = cur.map(norm);
+  const missing = curN.filter((c) => !ex.includes(c));
+  if (missing.length) { out.variantsDiffer++; console.log('DIFFER', k, JSON.stringify(missing).slice(0, 200)); }
+  const sharers = Object.keys(V).filter((x) => V[x] === cur);
+  out.sharedBy[k] = sharers.length;
+}
+const dist = {}; for (const n of Object.values(out.sharedBy)) dist[n] = (dist[n] || 0) + 1;
+console.log({ keys: out.keys, absent: out.absent, variantsDiffer: out.variantsDiffer, keysSharingPairDist: dist });

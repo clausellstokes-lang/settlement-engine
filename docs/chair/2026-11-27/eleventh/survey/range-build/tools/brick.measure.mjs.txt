@@ -1,0 +1,4 @@
+export function measure(town) {
+  const b = (town.institutions || []).filter((i) => i && i.name === 'Brickmaker');
+  return { brick: b.map((i) => i.desc) };
+}

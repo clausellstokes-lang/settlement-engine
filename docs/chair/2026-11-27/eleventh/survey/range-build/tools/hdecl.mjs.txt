@@ -1,0 +1,9 @@
+import { readFileSync } from 'node:fs';
+const [tsv] = process.argv.slice(2);
+const { DESC_VARIANT_DECLARATIONS: DD, INSTITUTION_DESC_VARIANTS: V, DESC_VARIANT_SIBLINGS: SIB } = await import('/home/user/settlement-engine/src/data/institutionDescVariants.js');
+const keys = [...new Set(readFileSync(tsv, 'utf8').trim().split('\n').slice(1).map((l) => l.split('\t')[1]).filter((k) => k.includes('institutionDesc')).map((k) => k.split('[joined] ')[1].trim()))];
+for (const k of keys) {
+  const d = V[k].map((t) => DD[t] ? JSON.stringify({ n: DD[t].needs, x: DD[t].excludes, c: DD[t].crisis }) : null).filter(Boolean);
+  const s = V[k].filter((t) => SIB[t]).map((t) => SIB[t].map((l) => JSON.stringify(l.needs || l.excludes || l.crisis || '')).join('/'));
+  if (d.length || s.length) console.log(k, '| declared:', d.join(' '), '| siblings:', s.join(' ').slice(0, 160));
+}

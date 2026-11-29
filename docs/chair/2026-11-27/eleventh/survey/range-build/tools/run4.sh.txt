@@ -1,0 +1,10 @@
+#!/bin/sh
+# run4.sh <tree> <bundle> <plan> <out> : 900 births in chunks of 150, a fresh process each
+T=$1; B=$2; P=$3; O=$4
+rm -f $O
+for F in 0 150 300 450 600 750; do
+  TO=$((F + 150))
+  echo "$(date -u +%T) chunk $F..$TO"
+  nice -n 5 node --max-old-space-size=3072 /tmp/claude-0/-home-user-settlement-engine/9f7f4202-8702-5609-ae8a-d891e0fc067a/scratchpad/t/boot.mjs $T $B $P $O $F $TO || { echo "chunk exit $?"; exit 3; }
+done
+echo "done $(wc -l < $O) $(date -u +%T)"

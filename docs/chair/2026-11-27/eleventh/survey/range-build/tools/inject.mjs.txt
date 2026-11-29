@@ -1,0 +1,39 @@
+// node inject.mjs <tree> <C-range-lines.tsv> : append each drafted line to its pool where the pool is a plain array literal
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+const [TREE, TSV] = process.argv.slice(2);
+const acorn = createRequire(`${TREE}/package.json`)('acorn');
+const rows = readFileSync(TSV, 'utf8').trim().split('\n').slice(1).map((l) => l.split('\t'));
+const unwrap = (n) => { while (n && (n.type === 'CallExpression' || n.type === 'TSAsExpression')) n = n.arguments ? n.arguments[0] : n.expression; return n; };
+const prop = (obj, name) => { obj = unwrap(obj); if (!obj || obj.type !== 'ObjectExpression') return null; const p = obj.properties.find((q) => (q.key.name ?? q.key.value) === name); return p ? p.value : null; };
+const edits = new Map(); // file -> [{at, text}]
+const add = (file, at, text) => { if (!edits.has(file)) edits.set(file, []); edits.get(file).push({ at, text }); };
+const asts = {}; const srcs = {};
+const load = (f) => { if (!asts[f]) { srcs[f] = readFileSync(`${TREE}/${f}`, 'utf8'); asts[f] = acorn.parse(srcs[f], { ecmaVersion: 'latest', sourceType: 'module' }); } return asts[f]; };
+const topInit = (f, name) => { for (const n of load(f).body) { const d = (n.type === 'ExportNamedDeclaration' ? n.declaration : n); if (d?.type === 'VariableDeclaration') for (const v of d.declarations) if (v.id.name === name) return v.init; } return null; };
+const slotsOf = (t) => [...new Set([...t.matchAll(/\{([a-z_]+)[}|]/gi)].map((m) => m[1].toLowerCase()))];
+let placed = 0, skipped = []; const n = {};
+for (const r of rows) {
+  const [file, path] = r[1].split(' :: '); const text = r[8];
+  let arr = null, lit = null;
+  if (file.endsWith('institutionDescVariants.js')) {
+    const key = path.split('[joined] ')[1].trim();
+    const m = load(file) && srcs[file].match(new RegExp(`"${key.replace(/[|()'.]/g, '\\$&')}": PAIRS\\[(\\d+)\\]`));
+    arr = unwrap(topInit(file, 'PAIRS')).elements[Number(m[1])]; lit = JSON.stringify(text);
+  } else if (file.includes('/dailyLife/')) {
+    const [exp, branch] = path.split('.'); arr = unwrap(prop(topInit(file, exp), branch));
+    n[path] = (n[path] ?? 0) + 1; lit = `{ id: 'RANGE${n[path]}', text: ${JSON.stringify(text)}, needs: [] }`;
+  } else if (file.includes('dossierStateProse/')) {
+    const id = path.split('.')[1]; const pool = path.split('.pools.')[1];
+    const exp = path.split('.')[0]; arr = unwrap(prop(prop(prop(topInit(file, exp), id), 'pools'), pool));
+    if (!arr) { skipped.push(r[1]); continue; } n[path] = (n[path] ?? arr.elements.length) + 1; lit = `{ "angle": "range", "text": ${JSON.stringify(text)}, "slots": ${JSON.stringify(slotsOf(text))}, "vid": ${n[path]} }`;
+  } else if (file.endsWith('safetyDescLines.js')) {
+    arr = unwrap(topInit(file, path)); lit = `Object.freeze({ text: ${JSON.stringify(text)} })`;
+  } else if (file.endsWith('seatHolderLines.js')) {
+    arr = unwrap(prop(topInit(file, 'SEAT_HOLDER_LINES'), path.split('.')[1])); lit = JSON.stringify(text);
+  }
+  if (!arr || arr.type !== 'ArrayExpression' || !arr.elements.length) { skipped.push(`${r[1].slice(0, 80)}`); continue; }
+  add(file, arr.elements[arr.elements.length - 1].end, `,\n    ${lit}`); placed++;
+}
+for (const [f, list] of edits) { let s = srcs[f]; for (const e of list.sort((a, b) => b.at - a.at)) s = s.slice(0, e.at) + e.text + s.slice(e.at); writeFileSync(`${TREE}/${f}`, s); }
+console.log({ placed, skipped: skipped.length, skippedKeys: [...new Set(skipped)] });

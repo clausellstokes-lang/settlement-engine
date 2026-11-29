@@ -1,0 +1,38 @@
+// node compare.mjs <base.jsonl> <scr.jsonl> <oldTemplatesJSON> <newTemplatesJSON>
+import { readFileSync } from 'node:fs';
+const [B, X, OLD, NEW] = process.argv.slice(2);
+const read = (f) => new Map(readFileSync(f, 'utf8').trim().split('\n').map((l) => JSON.parse(l)).map((j) => [j.seed, j]));
+const base = read(B), scr = read(X);
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const rx = (t) => esc(t).replace(/\\\{[Pp]ower\\\}/g, '(.+?)').replace(/\\\{power\\\|([^}]*?)\\\|([^}]*?)\\\}/g, '(?:$1|$2)');
+const oldRx = JSON.parse(OLD).map((t) => new RegExp(rx(t)));
+const newRx = JSON.parse(NEW).map((t) => new RegExp(rx(t)));
+const strip = (line, list) => { for (const r of list) { const m = line.match(r); if (m) return line.replace(m[0], '\u0000'); } return null; };
+const out = { towns: 0, errors: 0, recordsMoved: 0, owner: { pages: 0, explained: 0, unexplained: 0, linesChanged: 0 }, share: { pages: 0, explained: 0, unexplained: 0 }, newPrints: 0, printsBranch: 0, unexplainedSamples: [] };
+const views = (j, k) => j[k] || {};
+for (const [seed, b] of base) {
+  const x = scr.get(seed); out.towns++;
+  if (!x || b.error || x.error) { out.errors++; continue; }
+  if (b.recordHash !== x.recordHash) out.recordsMoved++;
+  if (Object.values(b.views || {}).flat().some((l) => oldRx.some((r) => r.test(l)))) out.printsBranch++;
+  for (const [k, acc] of [['views', out.owner], ['shareViews', out.share]]) {
+    const bv = views(b, k), xv = views(x, k); let moved = false, bad = false;
+    for (const tab of new Set([...Object.keys(bv), ...Object.keys(xv)])) {
+      const bl = bv[tab] || [], xl = xv[tab] || [];
+      const bs = new Set(bl), xs = new Set(xl);
+      const onlyB = bl.filter((l) => !xs.has(l)), onlyX = xl.filter((l) => !bs.has(l));
+      if (!onlyB.length && !onlyX.length) continue;
+      moved = true;
+      if (k === 'views') out.owner.linesChanged += onlyX.length;
+      // explained: each new-tree line is an old-tree line with ONE old 'power' sentence replaced by ONE new sentence
+      const okPair = onlyB.length === onlyX.length && onlyX.every((xl1) => {
+        const sx = strip(xl1, newRx); if (sx === null) return false;
+        return onlyB.some((bl1) => strip(bl1, oldRx) === sx);
+      });
+      if (!okPair) { bad = true; if (out.unexplainedSamples.length < 8) out.unexplainedSamples.push({ seed, k, tab, onlyB: onlyB.slice(0, 3), onlyX: onlyX.slice(0, 3) }); }
+      else if (k === 'views') out.newPrints += onlyX.length;
+    }
+    if (moved) { acc.pages++; if (bad) acc.unexplained++; else acc.explained++; }
+  }
+}
+console.log(JSON.stringify(out, null, 1));

@@ -1,0 +1,12 @@
+const R = '/home/user/settlement-engine/src';
+const rows = [];
+const want = { economy: [['DS-ECO-10', 'POSTURE: established'], ['DS-ECO-11', "STRATEGIC VALUE: the generator's assessment, framed"], ['DS-ECO-9', 'FOOD SOURCES: one source']], defense: [['DS-DEF-5', 'arcane defense ABSENT'], ['DS-DEF-5', 'FIXTURE: gates'], ['DS-DEF-5', 'charter hall PRESENT (specialist monster response)'], ['DS-DEF-5', 'charter hall ABSENT where the country warrants one'], ['DS-DEF-9', 'magicDependency false']], general: [['DS-GEN-16', 'LEGACY-UNRESOLVED']] };
+for (const [f, list] of Object.entries(want)) { const o = Object.values(await import(`${R}/data/dossierStateProse/${f}.generated.js`))[0]; for (const [b, p] of list) { const pool = o[b].pools[p]; rows.push([`${b} ${p.slice(0, 28)}`, pool.length, pool.filter((v) => (v.marks || []).length).length, [...new Set(pool.flatMap((v) => v.marks || []))].join('; ').slice(0, 120)]); } }
+for (const [f, e, b] of [['outsiderImpressions', 'OUTSIDER_IMPRESSIONS', 'power'], ['recentChanges', 'RECENT_CHANGES', 'beat'], ['commonerResentments', 'COMMONER_RESENTMENTS', 'legitimacy']]) { const pool = (await import(`${R}/data/dailyLife/${f}.js`))[e][b]; rows.push([`${e}.${b}`, pool.length, pool.filter((l) => (l.needs || []).length || (l.excludes || []).length).length, [...new Set(pool.flatMap((l) => [...(l.needs || []), ...(l.excludes || []).map((x) => 'excl ' + x)]))].join('; ').slice(0, 120)]); }
+const sd = await import(`${R}/data/safetyDescLines.js`);
+for (const k of ['MIXED_CORNERS', 'MODERATE_WALLS']) rows.push([k, sd[k].length, sd[k].filter((l) => (l.needs || []).length || (l.excludes || []).length).length, [...new Set(sd[k].flatMap((l) => [...(l.needs || []), ...(l.excludes || [])]))].join('; ').slice(0, 120)]);
+const { DESC_VARIANT_DECLARATIONS: DD, INSTITUTION_DESC_VARIANTS: V, DESC_VARIANT_SIBLINGS: SIB } = await import(`${R}/data/institutionDescVariants.js`);
+const keys = Object.keys(V); let declared = 0, sib = 0, n = 0;
+for (const k of keys) for (const t of V[k]) { n++; if (DD[t]) declared++; if (SIB[t]) sib++; }
+rows.push(['HOUSE variants (all keys)', n, declared, `declared by DESC_VARIANT_DECLARATIONS; ${sib} in a sibling set`]);
+for (const r of rows) console.log(r.join('\t'));
