@@ -138,3 +138,29 @@ Every budget is already exceeded on the line.
 - `dossierStateProseProjection`'s pin, 3182 (the contract reads "expected 3192 to be 3182"; the line reads 3183);
 - `proseComposed` A0b's ceiling (row 51);
 - the words of the chair's lines added by both lanes.
+
+## AFTER READER SURVEY JOIN's FINAL (the twelfth chair's rulings of 22:16 and 22:23 UTC)
+
+**(1) THE OBSERVED-SHAPE RE-FREEZE WAS NOT A SHRINK.** The nine `viewModel.js` reads stand byte-identical to the line's. The
+scanner stopped resolving them after S-E-3-a.
+- RULED: accept the darker reach and name it. 8050d76d6 stands, and no resolver rung is made in this join.
+- The names, the probe table and the instrument's LIMIT are in `OSR-LIMIT.md`.
+
+**(2) S-E-3-c's READER IS HELD (c58535959).**
+- In-memory plants on `refusedOnFinal`, and the door's `countRows`.
+- Each of the reader's mutants M1 to M4 reds the plant case, the file restored and cmp-checked after each.
+- The walker is 4 of 4.
+- The lighting census by its door (9330dc50b): titles 32306 -> 32307.
+
+**(3) NAMED FOR THE OWNER's SIGNING, beside the line's rows:**
+- **`proseCorpusBytes`** is the line's red, DEEPENED on the join by +4,173 raw bytes (CONFIRMED, line against join, by `wc -c`
+  and the walker on both trees):
+  - defense 302,506 -> 303,768, +1,262 (TABLE +659, FINAL +603, the reader's split);
+  - economy 214,399 -> 217,283, +2,884 (TABLE);
+  - warFaith 181,969 -> 181,996, +27 (FINAL);
+  - general, power and stressors unchanged.
+- **The lighting census's parked count** went 509 -> 512. These are three of FINAL's test files with looped titles (the reader's
+  attribution, PLAUSIBLE here).
+- **A LIMIT of S-E-3-c's `own` rule.** It matches by atom and ignores polarity. So for the one table row with two different atoms,
+  `the indebted crisis is a place debt` (`crisis: indebted` / `no place debt`), a note refused on `no crisis: indebted` on a page
+  already counted in that row would be folded into it. It prints nowhere today.
