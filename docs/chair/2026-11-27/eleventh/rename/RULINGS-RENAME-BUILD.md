@@ -644,3 +644,16 @@ is re-run on lived ones (the table, the leaf count, the Weißworth probe, the re
 the same `rewrite` in `renameTownInRecord`, red first on osr000 Hartstadt). (2) **K9, A MEASURE ONLY:** K-REG-2's registers were
 recorded through a producer blind to lived records; the tail measures in scratch what the OSR walkers and registers would gain or
 lose with producer 2 made to live. NOTHING IS RE-RECORDED ON THE MEASURE; the chair rules after the table.
+
+### K2-12 BUILT; (d) RULED (02:52 UTC on 2026-11-29; the tail's report, its execution)
+**BUILT:** da4f760e6 (red), f1c62858e (`renameTownInCampaign`: `ruleOver` over every member town's names; name fields by equality;
+every member campaign, active and archived; `persistCampaignState` in the same act), eb3bf8186 (the test re-based on the LIVED
+world by the reader's recipe, 16 of 16 records live, with planted shields "Aldric of Hartstadt" and "Hartstadt Brewers" in another
+town: unmoved; rename-back byte for byte), e88337b02 (the record's two lived homes, `TOWN_NAME_LIVED_KEYS`: the 33 leaves). THE
+JOIN on the lived world: the month after a rename, the record alone 14 of 16 equal (Cerrovilla and Fortemare differ), with the
+campaign rewritten 16 of 16; pinned on those two; the predicate untouched.
+**(d) RULED:** a rename while `campaignsLoaded` is false writes no campaign row and the campaign then prints the old name (178
+times in its news, executed at the store). (1) The campaign half of the rename is chained on `loadCampaigns()`'s own promise; the
+record's rename stays synchronous; no store of pending renames. (2) Two renames before the load resolves leave the campaign at
+the last name. (3) A FAILED LOAD is a NAMED LIMIT with its repair executed once (campaigns loaded, rename back and forward).
+(4) Red first.

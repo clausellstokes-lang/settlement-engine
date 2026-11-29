@@ -472,3 +472,22 @@ the card passing to the next tier is the design. A line for a member's own side 
 `crisis.rising`, transactional, the slave revolt (10): ONE LINE owed; the builder drafts it beside its sisters, the chair rules
 the words, the owner's veto list takes it. (3) The inn pools are 0 at this tip and `crisis.rising` 10 (the chair's list said 14
 and 4): as measured.
+
+### "IMPORT? f29c9bb6b" RECEIVED; THE SECOND READER STARTED; THE ONE LINE RULED (02:52 UTC on 2026-11-29)
+**THE BUILDER's REPORT (52 commits since 732fd8451; its plan probe on all 1,800, pages NOT rendered):** no-line cards 42 to 0 (C)
+and 34 to 0 (V); the fractured seat's quotes 0 to 13 and 2 to 12; seat-secure .5's share 88/103 to 8/103 and 63/79 to 9/79; later
+-tier quotes beside an unspent first tier 68 to 0 and 58 to 0, AT A COST: tabs repeating a temper 349 to 413 and 343 to 397; the
+ruin filter and the liar's kind 0 quotes moved; V-7's true counts 13 negatives anchored and 33 bare seed loops (not the first
+reader's 3 and 6); V-6-b on 25 C towns: 54 speakers move, 0 outside a chain, longest 3. Sizes against 003fd3b07: first paint
+-4 / -5 / +111 B; the PDF worker +1,334; `voices-lines` 134,796 B and `voicePlan` 27,383 B for the owner's signing. `tests/lint`
+whole: the line's three only.
+**THE CHAIR's READ:** the planner's changed code (not the tests, not the lines): the sort is tier, temper, rank; `couldSay` asks the
+door's `declarationAdmits`; the give-back is gone; the liar's kind by `criminalKindOf` on the catalogue id. As ruled. ONE QUESTION
+RAISED: `couldSay` asks WITHOUT `taken`: can a chosen speaker's only line be already taken? (0 on the corpora: by construction?)
+**THE SECOND READER:** "READER VOICES 2", session_01ACmDYYFMVJms7Yc6riUtN6, Fable 5.2 at max, `lane/reader-voices-2-2026-11-29`,
+on 732fd8451..f29c9bb6b: rendered pages at base and tip (the builder rendered none), its own mutants, the veil, the gates.
+**THE ONE LINE (V-6-a (2)), CORRECTED BY THE BUILDER AND RULED:** the ten cards are all `crisis.insurgency`; only the pool's
+`anyone` line `.2` takes a seat's member, and `.2`'s transactional declares the slave revolt alone. The builder offered (A) a
+re-wording and (B) a new line. RULED FORM (C): `.2`'s transactional KEEPS ITS WORDS ("With shutters closed all day, business happens
+at the back door.") and its declaration is widened to both kinds: `.2`'s other tempers already say the closed-doors subject under
+both. No vetted quote moves; no new sentence; nothing new for the owner's list.

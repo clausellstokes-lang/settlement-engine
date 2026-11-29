@@ -237,3 +237,18 @@ a chain with a shown house stays; (3) pattern-only entries stay; (4) no figure i
 reported; (5) a house renamed and then hidden is measured first (does the chain hold the born name); (6) proof by render on the
 27 towns: 0 hidden names, no empty heading; with nothing hidden byte-equal to patch 5.
 **PATCH 6 = LL-7 + LL-8 + LL-9 (b). THEN THE READER's WHOLE WORD, THEN ONE REQUEST TO THE OWNER.**
+
+## LL-10, ON THE READER's STOPPER 6 (02:52 UTC on 2026-11-29; its execution on patch 4: master's whole chain, 204 as a file, 24 towns as anon)
+**THE FAULT:** a PUBLIC frozen copy stored before the cure keeps its roster copies' originals after 204: 1,056 readable at
+`$veil.snapshot.factions[].members[]` (`role` 200, `personality.*` 856); by patch 4's client as the page reads it, 72 towns:
+3,058. The backfill goes through the same function. WHY: `carryCanonicalWords` and its SQL twin are told what to carry by the
+canonical entity's LEDGER; a public person carries none (the NPC allow-list drops `_userEdits`), a public house does. WEIGHT: no
+screen offers a person's `role` or `personality` (the registry only). 204's header claim is true of the ledgers and the houses,
+not of the roster. Where the source is the owner's row everything is 0 on patch 4 (every SQL answer 1,146 to 0; client 3,493 to 0;
+the sanitizer equals `toPublicSafe` on the whole document 144 of 144).
+**RULED:** for PEOPLE the carry needs no ledger: inside one served record a roster copy takes its `role` and `personality` from its
+own person in `npcs[]` BY ID, always; the tie roles the same; client and SQL alike, so a copy already public is cured on read and
+by the backfill. MEASURE FIRST: the identity on unedited births (the 60 and 200 more); if a member's `role` is by design the role
+in the faction, STOP and report. A copy whose person is absent from the served `npcs[]`: withheld. The reader's case as the test,
+red first. 204's header then says exactly what is true.
+**PATCH 6 = LL-7 + LL-8 + LL-9 (b) + LL-10.**

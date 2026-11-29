@@ -425,3 +425,9 @@ are in the lanes' files (`rename/RULINGS-RENAME-BUILD.md`, `survey/RULINGS-*.md`
   (hidden houses' names out of the served economy; a chain only hidden houses hold is withheld whole; the public Economics tab
   prints 30 hidden names today). **THE CENSUS is run by its door at the landing, a named step** (the seat cannot commit).
   PATCH 6 = LL-7 + LL-8 + LL-9 (b); then the reader's whole word; then ONE request to the owner.
+- 02:52 UTC on 2026-11-29: **VOICES: "IMPORT? f29c9bb6b" in; the chair read the planner's code; "READER VOICES 2" STARTED
+  (session_01ACmDYYFMVJms7Yc6riUtN6, `lane/reader-voices-2-2026-11-29`, Fable at max); the import waits on its word.** The one
+  line ruled form (C): no new words, `.2`'s declaration widened. **LEAK, STOPPER 6: LL-10** (a public copy stored before the cure
+  keeps a person's roster originals: people's copies take role and personality from `npcs[]` by id, no ledger). PATCH 6 = LL-7 +
+  LL-8 + LL-9 (b) + LL-10. **124c: K2-12 BUILT** on the lived world (e88337b02); (d) ruled: the campaign half waits for the loader.
+  EIGHT SEATS (the voices' reader in READER 124's place, the voices builder kept for cures).
