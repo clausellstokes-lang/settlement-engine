@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `R1:slot-fill-off` against 3fad8a1c6 (src/domain/voices/voicePlan.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/voicePlan.js`
+diff --git a/src/domain/voices/voicePlan.js b/src/domain/voices/voicePlan.js
+index 983f8c7af..b6a35803a 100644
 --- a/src/domain/voices/voicePlan.js
 +++ b/src/domain/voices/voicePlan.js
-@@ -205,7 +205,7 @@
+@@ -207,7 +207,7 @@ export function filled(text, fill) {
      if (!v) ok = false;
      return v;
    });

@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `liar-card-may-be-silent` against 3fad8a1c6 (src/domain/voices/voicePlan.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/voicePlan.js`
+diff --git a/src/domain/voices/voicePlan.js b/src/domain/voices/voicePlan.js
+index 983f8c7af..bde846b0a 100644
 --- a/src/domain/voices/voicePlan.js
 +++ b/src/domain/voices/voicePlan.js
-@@ -332,7 +332,7 @@
+@@ -334,7 +334,7 @@ function composePlan(s, options) {
    // THE LIAR, chosen first so no ordinary card spends the liar's mouth; the holder's own house speaks for the lie
    // V-4 (D): the occupier's people tell no lie for the town either
    const liar = liarOf(s, npcs.filter((n) => !ctx.occupierPeople.has(str(n.id))), identity, ctx.instByName);

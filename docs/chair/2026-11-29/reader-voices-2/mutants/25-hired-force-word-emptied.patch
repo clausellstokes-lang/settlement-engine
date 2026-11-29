@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `hired-force-word-emptied` against 3fad8a1c6 (src/domain/voices/cardWords.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/cardWords.js`
+diff --git a/src/domain/voices/cardWords.js b/src/domain/voices/cardWords.js
+index 2a4ad118c..9c9520daa 100644
 --- a/src/domain/voices/cardWords.js
 +++ b/src/domain/voices/cardWords.js
-@@ -72,7 +72,7 @@
+@@ -72,7 +72,7 @@ export const CARD_WORDS = Object.freeze({
      'multiple_courthouses', 'palace_government_complex', 'multiple_court_buildings', 'lord_s_steward']),
    // A HIRED COMPANY's HALL (writer B's B3, accepted 19:04 UTC; the ids named by VOICES-ENGINE): the Mercenary quarter, Hired
    // blades, the Adventurers' charter hall, the Free company hall, the adventurers' guilds; the watch pool's hired-force lines

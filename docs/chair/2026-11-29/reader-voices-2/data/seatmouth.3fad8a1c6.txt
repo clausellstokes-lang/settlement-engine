@@ -1,0 +1,45 @@
+
+C 3fad8a1c6 {"towns":900,"splitTowns":418,"seatCards":900,"seatCardsQuoted":483,"holdingContestedCards":414,"holdingContestedQuoted":300,"X":225,"HARD":137,"explicitPage":101,"explicitPageX":75,"explicitPageHARD":42}
+   glance | state: cards (quoted): (none) | seat-captured: 2 (1); (none) | seat-contested: 6 (2); (none) | seat-doubted: 17 (3); (none) | seat-secure: 3 (2); Contested | seat-captured: 4 (2); Contested | seat-contested: 5 (4); Contested | seat-doubted: 118 (40); Critical. The seat could fall | seat-captured: 3 (2); Critical. The seat could fall | seat-doubted: 47 (16); Holding | seat-captured: 9 (5); Holding | seat-contested: 414 (300); Holding | seat-doubted: 7 (3); Stable | seat-doubted: 59 (2); Stable | seat-secure: 206 (101)
+   who signs, by the card's row and the line's rule:
+         1  faction card | rule depends | signer of neither
+         4  faction card | rule depends | signer of the OTHER row
+       138  faction card | rule not-member | signer of neither
+       153  faction card | rule not-member | signer of the OTHER row
+         8  sole card | rule depends | signer of neither
+        90  sole card | rule member | signer of this row
+        89  sole card | rule not-member | signer of neither
+   an outsider's rule signed by a member of the seat's OTHER row: {"otherRowOutsiderRule":157,"otherRowRanked":32,"otherRowFirst":2,"otherRowOUT":30,"otherRowOUTranked":3,"otherRowSTRICT":3,"namedRowSignsItsOwnName":7,"byCard":{"faction card":30},"rank":{"rank 2":2,"unranked":27,"rank 3":1},"rankAll":{"rank 2":19,"unranked":125,"rank 3":11,"rank 1":2}}
+        6  seat-contested 1.T "Nothing gets decided while they fight over the seat, and trade waits."
+        5  seat-contested 3.W "Everyone is courting support, and nobody more than {seat}."
+        5  seat-contested 4.T "Every promise they make now will have to be paid for later."
+        3  seat-doubted 4.T "They still take their share first, every time."
+        3  seat-contested 6.D "Let them settle it and leave us alone."
+        2  seat-doubted 3.C "Nobody says what they think of {seat}, not out loud."
+        2  seat-doubted 4.W "People still nod to them politely, out of habit."
+        1  seat-secure 8.W "Those who serve them well are looked after when they're old."
+        1  seat-doubted 4.D "Their word counts for nothing now."
+        1  seat-doubted 1.W "People still help each other, whatever the people in charge say."
+        1  seat-doubted 4.C "They hardly show their faces in public anymore."
+
+V 3fad8a1c6 {"towns":900,"splitTowns":369,"seatCards":900,"seatCardsQuoted":424,"holdingContestedCards":359,"holdingContestedQuoted":242,"X":183,"HARD":104,"explicitPage":91,"explicitPageX":70,"explicitPageHARD":40}
+   glance | state: cards (quoted): (none) | seat-captured: 1 (0); (none) | seat-contested: 8 (2); (none) | seat-doubted: 12 (6); Contested | seat-captured: 8 (1); Contested | seat-contested: 5 (2); Contested | seat-doubted: 107 (50); Critical. The seat could fall | seat-captured: 4 (1); Critical. The seat could fall | seat-doubted: 19 (2); Holding | seat-captured: 37 (6); Holding | seat-contested: 359 (242); Holding | seat-doubted: 54 (29); Stable | seat-captured: 3 (0); Stable | seat-doubted: 124 (4); Stable | seat-secure: 159 (79)
+   who signs, by the card's row and the line's rule:
+         2  faction card | rule depends | signer of neither
+         4  faction card | rule depends | signer of the OTHER row
+         1  faction card | rule member | signer of both rows
+       109  faction card | rule not-member | signer of neither
+       119  faction card | rule not-member | signer of the OTHER row
+         7  sole card | rule depends | signer of neither
+        64  sole card | rule member | signer of this row
+       118  sole card | rule not-member | signer of neither
+   an outsider's rule signed by a member of the seat's OTHER row: {"otherRowOutsiderRule":123,"otherRowRanked":27,"otherRowFirst":9,"otherRowOUT":20,"otherRowOUTranked":5,"otherRowSTRICT":3,"namedRowSignsItsOwnName":5,"byCard":{"faction card":20},"rank":{"unranked":15,"rank 2":4,"rank 3":1},"rankAll":{"rank 2":12,"unranked":96,"rank 3":6,"rank 1":9}}
+        5  seat-contested 3.W "Everyone is courting support, and nobody more than {seat}."
+        3  seat-contested 1.T "Nothing gets decided while they fight over the seat, and trade waits."
+        3  seat-doubted 2.W "People sort out their own troubles now, without asking the people in charge."
+        2  seat-doubted 4.W "People still nod to them politely, out of habit."
+        2  seat-doubted 1.W "People still help each other, whatever the people in charge say."
+        2  seat-contested 6.D "Let them settle it and leave us alone."
+        1  seat-doubted 4.T "They still take their share first, every time."
+        1  seat-doubted 1.D "We obey. That's all."
+        1  seat-contested 4.T "Every promise they make now will have to be paid for later."

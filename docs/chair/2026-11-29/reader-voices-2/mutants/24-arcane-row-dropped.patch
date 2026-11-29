@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `arcane-row-dropped` against 3fad8a1c6 (src/domain/voices/houseFamily.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/houseFamily.js`
+diff --git a/src/domain/voices/houseFamily.js b/src/domain/voices/houseFamily.js
+index 27c9ece15..406aa26e1 100644
 --- a/src/domain/voices/houseFamily.js
 +++ b/src/domain/voices/houseFamily.js
-@@ -86,7 +86,6 @@
+@@ -86,7 +86,6 @@ const BY_NAME = Object.freeze([
    // two rows of one family, so no alternation mixes an arcane token with an ambiguous one (the arcane census's rule,
    // tests/lint/arcaneClassifierCensus.walker.test.js; V-7 (1)): the same family either way, first match unchanged
    ['learning', /library|sage|scribe|printing|cartographer|chronicler|academy/i],

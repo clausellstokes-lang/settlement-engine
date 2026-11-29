@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `R1:tension-officers-off` against 3fad8a1c6 (src/domain/voices/cardsOf.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/cardsOf.js`
+diff --git a/src/domain/voices/cardsOf.js b/src/domain/voices/cardsOf.js
+index 94b77c024..57779d93d 100644
 --- a/src/domain/voices/cardsOf.js
 +++ b/src/domain/voices/cardsOf.js
-@@ -380,7 +380,7 @@
+@@ -386,7 +386,7 @@ export function cardsOf(settlement, options = {}) {
      // RULING 3: never a member of a power the tension names (a grievance is never voiced by an officer of the power it
      // complains of); a quarrel over the rule is never voiced by the seat's own
      const named = /** @type {unknown[]} */ (Array.isArray(t.factions) ? t.factions : []).map(str).filter((f) => rosterNames.has(f));

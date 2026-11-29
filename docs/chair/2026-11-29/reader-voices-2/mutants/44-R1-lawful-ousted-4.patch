@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `R1:lawful-ousted-4` against 3fad8a1c6 (src/domain/voices/cardsOf.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/cardsOf.js`
+diff --git a/src/domain/voices/cardsOf.js b/src/domain/voices/cardsOf.js
+index 94b77c024..863c45556 100644
 --- a/src/domain/voices/cardsOf.js
 +++ b/src/domain/voices/cardsOf.js
-@@ -144,7 +144,7 @@
+@@ -144,7 +144,7 @@ const UNAVAILABLE_SPEAKER_STATUSES = new Set([...NPC_UNAVAILABLE_STATUSES, 'miss
   */
  export function isLawfulSpeaker(npc) {
    const n = rec(npc);

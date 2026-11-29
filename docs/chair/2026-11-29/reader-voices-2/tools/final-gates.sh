@@ -14,5 +14,6 @@ for f in tests/build/bootSmoke.test.js tests/build/voicesLinesChunk.test.js test
   n=$(echo $f | tr '/' '_')
   VERIFY_DIST=1 sh scripts/gate-tail.sh -n 30 npx vitest run $f > $L/dist-$n.log 2>&1; echo "dist $f exit $? $(grep -E '^ +Tests ' $L/dist-$n.log | tr -s ' ')" >> $L/gates.log
 done
+[ -n "$RV2_SKIP_LINT" ] && { echo "lint whole SKIPPED (RV2_SKIP_LINT) $(date -u)" >> $L/gates.log; echo "GATES END $(date -u)" >> $L/gates.log; exit 0; }
 sh scripts/gate-tail.sh -n 60 npx vitest run tests/lint --reporter=default --reporter=json --outputFile.json=$O/lint-$SHA.json > $L/lint.log 2>&1; echo "lint whole exit $? $(grep -E '^ +(Test Files|Tests) ' $L/lint.log | tr -s ' ' | tr '\n' ' ') $(date -u)" >> $L/gates.log
 echo "GATES END $(date -u)" >> $L/gates.log

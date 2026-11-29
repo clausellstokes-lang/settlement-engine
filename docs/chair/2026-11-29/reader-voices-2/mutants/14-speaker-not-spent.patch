@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `speaker-not-spent` against 3fad8a1c6 (src/domain/voices/voicePlan.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/voicePlan.js`
+diff --git a/src/domain/voices/voicePlan.js b/src/domain/voices/voicePlan.js
+index 983f8c7af..29dd5d5e9 100644
 --- a/src/domain/voices/voicePlan.js
 +++ b/src/domain/voices/voicePlan.js
-@@ -423,7 +423,6 @@
+@@ -425,7 +425,6 @@ function composePlan(s, options) {
      const q = chooseLine(card, who.npc, who.tier0);
      if (!q) { outcome.set(ck(card), 'no-line'); return false; }
      const id = str(who.npc.id);

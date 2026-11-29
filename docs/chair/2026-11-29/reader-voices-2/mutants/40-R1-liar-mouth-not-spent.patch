@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `R1:liar-mouth-not-spent` against 3fad8a1c6 (src/domain/voices/voicePlan.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/voicePlan.js`
+diff --git a/src/domain/voices/voicePlan.js b/src/domain/voices/voicePlan.js
+index 983f8c7af..37cc4d2c0 100644
 --- a/src/domain/voices/voicePlan.js
 +++ b/src/domain/voices/voicePlan.js
-@@ -334,7 +334,6 @@
+@@ -336,7 +336,6 @@ function composePlan(s, options) {
    const liar = liarOf(s, npcs.filter((n) => !ctx.occupierPeople.has(str(n.id))), identity, ctx.instByName);
    const liarCard = liar ? cards.find((c) => c.kind === 'institution' && c.house === liar.house && !c.silent) || null : null;
    const liarId = liar && liarCard ? str(liar.npc.id) : '';

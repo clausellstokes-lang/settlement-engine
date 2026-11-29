@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `seat-says-not-seat` against 3fad8a1c6 (src/domain/voices/voicePlan.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/voicePlan.js`
+diff --git a/src/domain/voices/voicePlan.js b/src/domain/voices/voicePlan.js
+index 983f8c7af..581a0064a 100644
 --- a/src/domain/voices/voicePlan.js
 +++ b/src/domain/voices/voicePlan.js
-@@ -174,7 +174,7 @@
+@@ -176,7 +176,7 @@ export function speakerAdmits(tokens, npc, card, ctx, tier0) {
        case 'keeper': case 'works-there': case 'watch-officer': return ofHouse || (card.kind === 'institution' && tier0);
        case 'member': return ofPower;
        case 'not-member': return !!card.power && !ofPower;

@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `liar-kind-by-name-only` against 3fad8a1c6 (src/domain/voices/voicePlan.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/voicePlan.js`
+diff --git a/src/domain/voices/voicePlan.js b/src/domain/voices/voicePlan.js
+index 983f8c7af..fb6fe19b7 100644
 --- a/src/domain/voices/voicePlan.js
 +++ b/src/domain/voices/voicePlan.js
-@@ -286,7 +286,7 @@
+@@ -288,7 +288,7 @@ export function liarOf(settlement, npcs, identity, instByName) {
        : 'retainer';
    // the criminal house's KIND (the chair's ruling on V-7 (4) (b)): by its catalogue id through the live roster, its exact
    // catalogue name only where it is off the roster or holds no id (`houseFamily.js :: criminalKindOf`): a rename keeps the lie

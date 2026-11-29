@@ -3,45 +3,46 @@
 Every hour here is read from `date -u` in the command that wrote the line. CONFIRMED = I executed it; PLAUSIBLE = I read it.
 Started 2026-11-29 03:08 UTC.
 
-## THE STATE OF THIS READ, FOR A READER WHO PICKS IT UP FROM THE BRANCH ALONE (written 05:45 UTC, at the builder's tip 3fad8a1c6 on `lane/survey-voices-wip-2026-11-28`)
-THE VERDICT IS NOT GIVEN YET: the chair asked for my FINAL on the tip that holds every cure, and four are still to come.
-Beside these notes: `tools/` (every probe, with `tools/README.md`: the layout and how to run each), `mutants/` (48 mutants
-as patches against 3fad8a1c6, with my three result tables), `data/` (the lists of towns behind each finding and the
+## THE STATE OF THIS READ, FOR A READER WHO PICKS IT UP FROM THE BRANCH ALONE (written 06:17 UTC, at the builder's tip 9a8e6e450 on `lane/survey-voices-wip-2026-11-28`)
+THE VERDICT IS NOT GIVEN YET: the chair asked for my FINAL on the tip that holds every cure, and some are still to come.
+Beside these notes: `tools/` (every probe, with `tools/README.md`: the layout and how to run each), `mutants/` (54 mutants
+as patches against 9a8e6e450, with my four result tables), `data/` (the lists of towns behind each finding and the
 outputs the sections quote).
 
 **THE FINDINGS SO FAR, BY NUMBER (the section that holds each; CONFIRMED by a run of mine unless marked):**
-| # | the finding | where | status at 3fad8a1c6 |
+| # | the finding | where | status at 9a8e6e450 |
 |---|---|---|---|
-| 1 | V-4 (J) never cured its red-first quote: a power the page calls no one body printed "Their people always turn out…" (C dp-thorp-70) | 8 | CURED by V-9 (1), 7ea229152 + d4e37aa97. RE-CHECKED by me at the plan level at 67aa65f8d, fb28eb1f8, 3fad8a1c6 (the 14 cards read; the test reds on my mutant). Pages at the last tip: not rendered yet |
-| 2 | `seat-secure.9` ("Round the table…") on a one-man seat: 7 of 26 prints | 8 | CURED by V-9 (2), 67aa65f8d. RE-CHECKED at the plan level (10 prints, all on the two consensus houses). Two of its mutants survive and print the same (26) |
+| 1 | V-4 (J) never cured its red-first quote: a power the page calls no one body printed "Their people always turn out…" (C dp-thorp-70) | 8 | CURED by V-9 (1), 7ea229152 + d4e37aa97. RE-CHECKED by me at the plan level at each tip since (the 14 cards read; the test reds on my mutant). Pages at the last tip: not rendered yet |
+| 2 | `seat-secure.9` ("Round the table…") on a one-man seat: 7 of 26 prints | 8 | CURED by V-9 (2), 67aa65f8d. RE-CHECKED at the plan level (10 prints, all on the two consensus houses). Two of its mutants survive and print the same (26, 31) |
 | 3 | V-6-a's list held half the gap cards | 4 | CURED, 43204cf18: its 30 cards are my 30, card for card (24) |
-| 4 | `couldSay` asked the door without the lines taken: a speaker could be spent on nothing. By construction; my 150 two-rising towns: 29 `no-line` | 5, 15 | CURED in two steps: V-9 (3) `crisis.rising.6` (7e51acb1b; my 150 to 0, measured at fb28eb1f8), then, after V-9 (4)'s own line made V dp-village-80 `no-line` (25), V-9 (12) at 3fad8a1c6. RE-CHECKED (30) |
+| 4 | `couldSay` asked the door without the lines taken: a speaker could be spent on nothing. By construction; my 150 two-rising towns: 29 `no-line` | 5, 15 | CURED in two steps: V-9 (3) `crisis.rising.6` (7e51acb1b), then, after V-9 (4)'s own line made V dp-village-80 `no-line` (25), V-9 (12) at 3fad8a1c6. RE-CHECKED (30); my three pairs 0 at 9a8e6e450 (31) |
 | 5 | the old test "STABLE UNDER A POOL EDIT" asserts the rule V-6 amended (its own edit fails on 36 of 900, 26 of 900 at d9fcec972) | 9, 20 | OPEN (the chair's "items 5 to 9") |
 | 6 | V-6-b (ii) named neither the cap nor the floor; its third link was tab order | 3 | CURED in the test at 3fad8a1c6 (five links named). RE-CHECKED: 37,496 plants, no speaker outside the chain (30) |
 | 7 | `cardsOf.js`'s head gives a wrong cause for what a rename moves, and stale counts | 10 | OPEN |
-| 8 | `voicesNoLineLimit`'s `fewestOf` read no card word (a welcoming keeper of a bedless house: one line, the table said 8) | 12 | MOOT: the table is removed at 3fad8a1c6 |
+| 8 | `voicesNoLineLimit`'s `fewestOf` read no card word | 12 | MOOT: the table is removed at 3fad8a1c6 |
 | 9 | V-8 (2) asked what the Institutions tab SHOWS of a ruined house: said nowhere (it shows the card whole, unmarked, the slot empty) | 11 | OPEN |
 | 10 | a reading: form (C) put "With shutters closed all day, business happens at the back door." in seat members' mouths on every insurgency card | 6, 11 | OPEN; `.6` T now takes its place on four (25) |
-| 11 | MUTANTS (g): 4 of my first 40 survive and are rules no test holds: the liar's standing-house clause (the brief's own), `couldSay`'s tier argument, V-1 (a)'s exclude, the `trade` family group | 23 | OPEN (sent 04:49 UTC). Of the cures' mutants: V-9 (12)'s guard (b) is reached by no test; 14 of the 20 table-government ids are held by no test (26, 30) |
-| 12 | THE GOVERNING BODY's OWN CARD SPEAKS AS A BYSTANDER where the ruler holds the seat of another named power: quoted on 95 and 94 towns, "We don't want the seat." signed by the steward who holds it. Predates the delta | 18 | OPEN: the chair's V-9 (10), "measure first". Unchanged at 3fad8a1c6 (`data/splitseat2.3fad8a1c6.json`) |
-| 13 | V-4 (B) is not held in those towns: a governed-side line signed by one of the seat on 4 and 4 cards | 18 | OPEN (with 12) |
-| 14 | THE POOL NAMED `seat-contested` PRINTS WHERE THE PAGE's OWN WORD IS "HOLDING": 300 and 242 quoted cards; 42 and 40 say sides or a fight beside "Nobody … has moved against …". Predates the delta; the falsity is my reading | 27 | OPEN: the chair's V-9 (13). Unchanged at 3fad8a1c6 (`data/holding.3fad8a1c6.list.json`) |
+| 11 | MUTANTS (g): rules no test holds: the liar's standing-house clause (the brief's own), `couldSay`'s tier argument, V-1 (a)'s exclude, the `trade` family group (23); V-9 (12)'s guard (b), 14 of the 20 table-government ids (26, 30); ruling 3's second half, "a quarrel over the rule is never voiced by the seat's own": removed, 188 of 188 green, and 84 and 93 tension cards move (31) | 23, 26, 30, 31 | OPEN (the first four sent 04:49 UTC; the last with section 31) |
+| 12 | THE GOVERNING BODY's OWN CARD SPEAKS AS A BYSTANDER where the ruler holds the seat of another named power: quoted on 95 and 94 towns, "We don't want the seat." signed by the steward who holds it. Predates the delta | 18 | ITS POOL IS CURED by V-9 (10) at 9a8e6e450: both rows take the seat's state on all 418 and 369. RE-CHECKED on 27 pages rendered at both commits (31). What its card says NOW is findings 14 and 17 |
+| 13 | V-4 (B) is not held in those towns: a governed-side line signed by one of the seat on 4 and 4 cards | 18 | CURED for the `depends` lines (0 and 0). The same ruling's sentence fails on the `not-member` lines: finding 17 |
+| 14 | THE POOL NAMED `seat-contested` PRINTS WHERE THE PAGE's OWN WORD IS "HOLDING". Predates the delta; the falsity is my reading | 27, 31 | OPEN (the chair's V-9 (13)) and GROWN by V-9 (10), which gives the body's card that pool: quoted cards 300 and 242 at 3fad8a1c6, 361 and 293 at 9a8e6e450; a contest "under way" 225 and 183, now 271 and 229; both cards say it on 32 and 22 pages (`data/seatmouth.9a8e6e450.json`) |
 | 15 | the builder's test (i) of V-6-b ("a COPY of every line … moves no speaker") is false since V-9 (12): V dp-village-80 fails it; green on its twelve C towns | 30 | OPEN (sent 05:39 UTC) |
-| 16 | READINGS, PLAUSIBLE, for a writer: member-presuming lines on a power the card prints with one member (22); `.6` W "whoever's hurt" on a rising whose card hurts no one (25); the tension pools shared by several tensions, flattest a new rule every day under a leadership vacuum (28); the offices in the market family, the prisons in the hall family (29); the builder's sweep leaves lesser-contender.6 W, C, D (24) | | OPEN, none a stopper |
+| 16 | READINGS, PLAUSIBLE, for a writer: member-presuming lines on a power the card prints with one member (22); `.6` W "whoever's hurt" on a rising whose card hurts no one (25); the tension pools shared by several tensions (28); the offices in the market family, the prisons in the hall family (29); the builder's sweep leaves lesser-contender.6 W, C, D (24); "Old wrongs like that tend to come out again." on a card that names no wrong (31) | | OPEN, none a stopper |
+| 17 | `not-member` READS ONE ROW OF A SPLIT SEAT: an outsider's line on a seat's card signed by one the People tab calls member, or first, second or third, of the seat's OTHER row: 157 and 123 quotes at 3fad8a1c6, 200 and 156 at 9a8e6e450 (43 and 34 new, on the body's card); a ranked officer 47 and 42; the first 3 and 13. Rendered: the seat's holder signs "Some people are quietly changing sides." (V dp-city-63); a "member of Merchant Guild Council" signs "We pay the Merchant Guild Council what's asked and get nothing back but orders." (C dp-city-51). `voicePlan.js :: speakerAdmits`; the commit's own sentence says every "of the seat" test answers by the set. Predates the delta on the faction's card | 31 | OPEN (sent 06:07 UTC). The counts CONFIRMED; that the words are an outsider's, my reading: 48 and 33. A probe of the one-clause rule: 200 and 156 to 0, at the cost of six and five seat quotes |
 
 **CONFIRMED AND STANDING (the brief's claims):** (a) no-line 42 to 0 and 34 to 0, later-tier quotes 68 to 0 and 58 to 0, tabs
 repeating a temper 349 to 413 and 343 to 397, judged right on three pages (2, 7); (b) V-6-b's chain: 54 speakers on 25 C
-towns, longest 3 (3); (c) the ruin filter and the liar's kind move 0, the liar's rate 314 and 243 at every commit (2, 26);
-(d) by construction, then cured (5, 30); (e) and (f) the pages: 90 + 90 at 732fd8451 and f29c9bb6b, the DOM = the plan, every
-moved quote explained, no voice on any share (11), and the marked-veil shares on 14 towns at fb28eb1f8 (25); (h) the gates
-and sizes at d9fcec972: `tests/lint` whole red only by the line's three, the same bodies as 003fd3b07 (14, 19).
+towns, longest 3 (3); (c) the ruin filter and the liar's kind move 0, the liar's rate 314 and 243 at every commit to
+9a8e6e450 (2, 26, 31); (d) by construction, then cured (5, 30); (e) and (f) the pages: 90 + 90 at 732fd8451 and f29c9bb6b, the
+DOM = the plan, every moved quote explained, no voice on any share (11), and the marked-veil shares on 14 towns at fb28eb1f8
+(25); (h) the gates and sizes at d9fcec972: `tests/lint` whole red only by the line's three, the same bodies as 003fd3b07 (14, 19).
 
-**WHAT I HAVE NOT READ:** V-9 (10) (the seat's own card), V-9 (11) (I was not told what it is), V-9 (13) (the seat card's state
-as the page's own word), the chair's items 5 to 9: none was built when this was written.
-**WHAT I HAVE NOT RUN ON THE LAST TIP (3fad8a1c6), AND OWE BEFORE A FINAL:** the build; every voices test file alone; the dist
-tests; `tests/lint` whole; the sizes; the 48 mutants whole (seven were run there); the 90 + 90 pages in six views with every
-moved quote read (C was rendered at fb28eb1f8, not yet analysed; V was not); the 3,000 fresh births. `tools/README.md` gives
-the five commands.
+**WHAT I HAVE NOT READ:** V-9 (11) (I was not told what it is), V-9 (13) (the seat card's state as the page's own word), the
+chair's items 5 to 9, and whatever answers findings 11, 15 and 17: none was built when this was written.
+**WHAT I HAVE NOT RUN ON THE LAST TIP (9a8e6e450), AND OWE BEFORE A FINAL:** the build; every voices test file alone on the
+unmutated tree; the dist tests; `tests/lint` whole; the sizes; the 54 mutants whole (seven were run there); the 90 + 90 pages
+in six views with every moved quote read (27 split-seat towns were rendered there as owner); the 3,000 fresh births; the
+builder's own two-rising set; the chain attack and the copy test. `tools/README.md` gives the commands.
 **WHAT I DID NOT RUN AT ALL:** the three other PDF variants and the PDF's own rendering (only its printed map against the plan); a
 real browser; a played world (only a fresh birth marked ruined by hand); SessionMode's page beyond its plan and its tests.
 
@@ -834,3 +835,144 @@ its frozen table gone).
   before my next push found the remote at c93b48da2, the commit I made at 05:20 UTC while that push's hook was running. So a
   commit made during a push can ride it. Notes only, nothing forced, the branch and its remote agree (d5575c682 then); I
   commit no more while a push of mine is in flight.
+
+## 31. V-9 (10) AT 9a8e6e450, READ (the chair's message queued 05:44:03 UTC: "render your four towns and twenty more; is each of the two cards true of its town; did any false quote merely move from one card to the other?"; sent with my `date -u` reading 06:07:56 UTC; written 06:17 UTC; CONFIRMED unless marked)
+I read the commit whole: `cardsOf.js` (`seatNames`: the ruling row and the row whose seat it holds; `seatMembers`: the members
+of either; `isSeat`: either row takes the seat's state, pools and `governments`), `voicePlan.js :: speakerAdmits` (`depends`
+answers by the set), three tests, and one walker row re-keyed by identity 382 to 388 (`noLegacyFactionReaders.core.mjs`: the
+same row, "a tension's faction names"; line 388 of the tip's `cardsOf.js` is that read. Read, PLAUSIBLE: the walker's run is
+owed with `tests/lint` whole).
+
+**THE BUILDER's NUMBERS, EACH BY MY OWN RUN** (`tools/splitseat4.mjs` at 3fad8a1c6 and at the tip; `tools/final-plans.sh
+3fad8a1c6 9a8e6e450`; `tools/pairmoves.mjs`; C | V):
+| the builder's claim | my run |
+|---|---|
+| towns whose ruling power holds another named power's seat: 418, 369 | 418, 369 |
+| the body's card quoted on 95, 94 | 95, 94, at both commits |
+| a `depends` line signed by one of the seat: 4, 4 to 0, 0 | 4, 4 to 0, 0 |
+| both cards quoted on 58, 52, no line twice | 58, 52; the same line id on both 0, 0; the same words 0, 0 |
+| no seat card `no-line` or `no-speaker` on a split town | the body's: not-drawn 320, quote 95, capped 3 and 271, 94, 4; the faction's: not-drawn 120, quote 296 (one by the floor), capped 2 and 133, 235, 1 |
+| against 3fad8a1c6: C 132 towns, 201 quotes, 193 speakers; V 122, 185, 178; every one a split-seat town | the same six numbers; towns outside my list of split seats 0, 0 |
+| 638, 536 seat-contested cards on split towns | 319 x 2, 268 x 2 |
+| C dp-hamlet-64: the steward's "We don't want the seat." is now "No time off for it." | on the page I rendered at each commit |
+The whole plan at the tip, all 1,800: quotes 4,800 | 4,591 (one fewer in each), `no-line` 0 | 0, `no-speaker` 728 | 726, liar
+314 | 243, tabs repeating a temper 431 | 401.
+
+**WHAT ELSE IT MOVED** (`data/pairmoves.3fad8a1c6-9a8e6e450.json`: every card whose outcome, speaker or words differ, with the
+quote on each side). Power cards 119 | 117 (the body's 95 | 94, the faction's 9 | 10, other powers' 15 | 13), tension cards
+51 | 40, tradition 14 | 8, crisis 3 | 2, person 15 | 18. NINE TENSION CARDS LOST THEIR QUOTE (7 | 2, `quote` to `no-speaker`),
+all of the `rule` group: `cardsOf.js` keeps the seat's own out of a quarrel over the rule, and the seat's own are now both
+rows: C dp-town-8's "tyranny" has 22 of its 23 candidates shut out (14 before), C dp-town-142's "legitimacy crisis" 33 of 37
+(22 before). The nine: C dp-village-38, dp-town-8, dp-town-42, dp-town-103, dp-town-112, dp-town-130, dp-town-142; V dp-town-34,
+dp-town-126. EIGHT of the nine were signed, before, by a member of the ruling row (C dp-town-103's "The next ones in charge
+might be no better." by the second of the Merchant Guilds; C dp-town-112's "People help each other more, since nobody trusts
+the people in charge."): the rule now refuses them, rightly by its own sentence, and nobody else is left to speak. The ninth's
+speaker (V dp-town-34's dean, of neither row) now signs the body's card. Person cards: `quote` to `no-speaker` 3 | 8 and to
+`capped` 1 | 0 (two I checked: their person now speaks on the body's card: C dp-village-82's innkeeper, V dp-town-127's
+brewer), `no-speaker` to `quote` 10 | 9.
+
+**THE READ: 27 TOWNS RENDERED AS OWNER AT BOTH COMMITS** (`data/v910-{C,V}.json`: the four the chair names, the three others
+I rendered for section 18, and twenty by a fixed stride through the split-seat towns whose body's card is quoted;
+`tools/read-v910.py`; `data/read-v910-{C,V}.txt` holds every page's own words and both cards as printed before and after).
+On all 27 at both commits the page prints what the plan holds (`planNotOwner` 0, `stray` 0).
+
+WHAT EACH PAGE SAYS OF THE TWO ROWS, IN ITS OWN WORDS. The Power tab's head on all 27: "The power: Merchant Guild Council",
+"Seat held by: Merchant Guilds holds the governing seat.". The web, on three: "The Merchant Guild Council is the office
+here, and the Merchant Guilds hold it."; "The Elder Council's seats are filled by the Merchant Guilds.". The ruling row's own
+text, on eight: "They sit in the Merchant Guild Council themselves, and its rulings are their own.". And the People tab tags
+every person: "Ropemaker · member of Merchant Guild Council", "Midwife · first of Religious Authorities". So a reader can see,
+on the page, who is of which row, and the page says in so many words that the two rows are one government.
+
+THE BODY's CARD (quoted on all 27 at both commits). BEFORE: a lesser power's line in a member's mouth on all 27, false of
+the town by my reading on 23 (the four that pass: "Ordinary people still bring their troubles to us." three times, "When
+someone falls ill, the rest cover their work."); on nine the signer was the seat's holder ("Whoever rules, there's always
+work for us and someone to pay for it." signed by the Doge of V dp-metropolis-27). AFTER: none takes the lesser pool. By my
+reading of each beside its page (PLAUSIBLE, a reading; the sheet holds all 27):
+| my reading | towns | of the 27 |
+|---|---|---|
+| true of the town | C dp-hamlet-64 (the steward: "No time off for it."), dp-town-149, dp-metropolis-35; V dp-metropolis-27, dp-town-124, dp-town-78, dp-town-127, dp-city-14, dp-metropolis-21 | 9 |
+| true if the town holds such a wrong ("Old wrongs like that tend to come out again."; the card names none) | C dp-metropolis-70; V dp-metropolis-59 | 2 |
+| H: a contest under way beside a page sentence that says outright that none is ("Nobody at Breitenfeld has moved against the Town Mayor…" beside "Some people are quietly changing sides."; "…the hall would be contested; none does." beside "The longer this goes on, the more it costs to put right.") | C dp-town-101, dp-town-55; V dp-village-58 | 3 |
+| h: a contest under way on a "Holding" page of a softer sentence ("…holds because no rival yet outweighs…", "…would take the hall if they could. For now they cannot…") | C dp-town-37, dp-town-102, dp-city-109, dp-city-141, dp-metropolis-69, dp-metropolis-135; V dp-city-63, dp-metropolis-117 | 8 |
+| M: an outsider's words signed by one the People tab tags as of the ruling row | C dp-village-82 ("What was taken was never paid back.": the third of the Merchant Guilds), dp-city-51 ("People still help each other, whatever the people in charge say.": a member of the Merchant Guilds, whose row says "its rulings are their own"); V dp-village-142 ("Those who serve them well are looked after when they're old.": the FIRST of the Religious Authorities), dp-town-28 ("They hardly show their faces in public anymore."), dp-city-116 ("What was taken was never paid back.") | 5 |
+So the body's card went from 23 false of 27 to 16 by my reading: 11 of them are section 27's fault (the chair's V-9 (13)), 5
+are the mouth below. Four of the h rows are also signed by a ranked officer of the ruling row or carry outsider's words (C
+dp-town-37 the third, dp-town-102 the second, V dp-city-63 the FIRST of the Merchant Guilds: "Families who back the wrong
+side are losing work over it."; C dp-city-141 "Nothing gets decided while they fight over the seat, and trade waits." from a
+member of the row whose "rulings are their own").
+
+THE FACTION's CARD (quoted on 14 of the 27; unchanged by the commit on 12). Its faults were there before and are there
+still: C dp-city-51 "We pay the Merchant Guild Council what's asked and get nothing back but orders." signed by one the
+People tab calls "member of Merchant Guild Council"; V dp-city-63 "Some people are quietly changing sides." signed by
+Stylianos Photeinopoulos, whom the same page names as THE SEAT ("The seat: Stylianos Photeinopoulos, the senior guild master
+and Master of the Guilds"; People tab: "Master of the Guilds, first of Merchant Guild Council"), on a page that says Approved,
+Stable, "holds because no rival yet outweighs"; C dp-town-55 "Brothers on different sides still eat at the same table."
+signed by the second of the Town Mayor beside "…the hall would be contested; none does."; C dp-metropolis-69 "All the gifts
+and favours are costing everyone." signed by the third of the Grand Council.
+
+**DID A FALSE QUOTE MERELY MOVE FROM ONE CARD TO THE OTHER: YES, IN THREE WAYS.**
+1. LITERALLY, on 0 | 3 towns: the body's card now prints the very words the faction's card printed before, and the
+   faction's card takes the next line of the same pool. V dp-village-58 (rendered): "Brothers on different sides still eat at
+   the same table." was the Merchant Guilds' card's, is now the Household Council's, and the Merchant Guilds' card says "Being
+   on the losing side may cost a family for years."; the page: "Nobody at Ioannotion has moved against the Household
+   Council, because nobody who wants the hall is heavy enough to take it.", Approved. The other two: V dp-town-78 ("Taxes come
+   in later every season.", true on either card), V dp-city-66.
+2. SECTION 27's FAULT GROWS (the chair's V-9 (13): the pool named `seat-contested` on a page whose own word is "Holding").
+   `tools/seatmouth.mjs` reads EVERY card that takes a seat state (`holding.mjs` read the first); 3fad8a1c6 to the tip:
+   | on "Holding" pages, cards in the contest state | 3fad8a1c6 | 9a8e6e450 |
+   |---|---|---|
+   | cards | 414, 359 | 733, 623 |
+   | quoted | 300, 242 | 361, 293 |
+   | a contest under way, by my reading of the version (X of section 27) | 225, 183 | 271, 229 |
+   | sides, a losing side, a fight, "this goes on" | 137, 104 | 167, 131 |
+   | quoted beside a sentence that says outright that nobody has moved | 101, 91 | 124, 109 |
+   | of those, a contest under way | 75, 70 | 92, 85 |
+   The body's card alone: quoted on such pages 61, 51; a contest under way 46, 45; beside "nobody has moved" 17, 15. BOTH
+   cards quoted on such a page: 46, 33 towns; both saying a contest is under way: 32, 22. And the fault lives on the split
+   seats: of the 225, 183 before, 193, 147 were on a split seat's ruling row and 32, 36 on an undivided seat.
+3. THE MOUTH (FINDING 17, below): the body's card took 43, 34 outsider's lines signed by members of the ruling row.
+
+**FINDING 17: `not-member` READS ONE ROW; THE GOVERNED's LINES ARE SIGNED BY THE GOVERNING** (`voicePlan.js :: speakerAdmits`,
+`case 'not-member': return !!card.power && !ofPower;`; and `cardsOf.js`, the seat card's tiers: `others` = not of THAT row).
+The commit's own sentence in `cardsOf.js`: "BOTH rows are of the seat: … every 'of the seat' test answers by this set,
+never one name". `depends`, `not-seat`, `wronged-not-officer` and the `rule` tensions do. `not-member` does not, and it is
+the rule of every governed-side line of the contested, doubted and captured pools (the secure pool's take `depends`). So
+V-4 (B)'s sentence, "the governed's lines are never said by the governing", holds on a split seat for the secure pool only.
+`tools/seatmouth.mjs`, all 1,800 (C | V):
+| an outsider's rule (`not-member`, `depends`) signed by a member of the seat's OTHER row | 3fad8a1c6 | 9a8e6e450 |
+|---|---|---|
+| quotes | 157, 123 (all on the faction's card; 4, 4 of them `depends`) | 200, 156 (the body's card 43, 34; the faction's 157, 122) |
+| the signer is first, second or third of that row | 32, 27 | 47, 42 |
+| the signer is its FIRST | 2, 9 | 3, 13 |
+| the words set the speaker outside those who rule, by my reading (the versions are listed in the tool: "them", "the people in charge", the seat by name) | 30, 20 | 48, 33 |
+| the speaker says "we" of the ruled ("We pay their taxes and get nothing back for it.", "We obey. That's all.", "Let them settle it and leave us alone.") | 3, 3 | 4, 3 |
+| the line names the very row the signer is a member of | 7, 5 | 7, 5 |
+So the commit cured 4, 4 (`depends`) and added 43, 34 of the same kind on the card it re-pooled. The counts are CONFIRMED;
+that a reader takes them for false is my reading (PLAUSIBLE), strongest where the signer is ranked (47, 42) or the words say
+"them" (48, 33), weakest where an unranked member reports the contest ("Rivals for the seat are meeting quietly, people
+say."). It predates the delta on the faction's card; the delta's last commit grows it.
+WHAT THE ONE-NAME RULE WOULD COST IF IT ANSWERED BY THE SET (a probe on a scratch copy of the tip's tree, nothing in `src`:
+`not-member` refusing one of the seat on a seat's card, the same clause `depends` has; `tools/mut-plan.py`,
+`data/seatmouth.cure-not-member.txt`): the 200, 156 go to 0, 0; seat cards quoted 578, 518 to 572, 513 (six and five fall
+silent); speakers move on 237, 201 power cards; elsewhere person cards lose 19, 11 quotes and gain 16, 17, tension cards
+lose 4, 2 and gain 0, 1, one tradition card loses its quote.
+
+**THE MUTANTS OF V-9 (10) ON 9a8e6e450** (seven run, each alone, the 17 voices test files; `mutants/results.v9-10.9a8e6e450.tsv`;
+the patches are `mutants/49-…` to `54-…`):
+| mutant | verdict |
+|---|---|
+| the body's card not of the seat (`isSeat = isRuler`) | RED (the C dp-hamlet-64 test) |
+| `depends` reads the card's own row | RED (the unit test and C dp-village-8) |
+| the seat's names hold the body's alone | RED (both) |
+| `governments` on the ruling row's card alone | RED (C dp-hamlet-64) |
+| `not-member` reads both rows (the probe above) | RED by ONE test, and not one of the commit's: the old "STABLE UNDER A POOL EDIT" of section 9. No test asks who may sign a `not-member` line on a seat's card, either way |
+| THE SEAT's OWN MAY VOICE A QUARREL OVER THE RULE (`if (group === 'rule') for (const m of seatMembers) exclude.add(m);` removed) | SURVIVES, 188 of 188. It is ruling 3's second half ("a quarrel over the rule is never voiced by the seat's own"), the very rule this commit widened to both rows, and no test holds it: the mutant moves 84, 93 tension cards in the plan (18, 18 silent ones speak, 66, 73 change their speaker, 0, 2 take the floor's quote) |
+| V-9 (2)'s `governments` on every card (re-cut on the tip's text) | SURVIVES, as at fb28eb1f8 (section 26: it prints the same) |
+All 54 mutants are re-cut as patches against 9a8e6e450 (`tools/mk-patches.py`; each passes `git apply --check` there).
+
+**MY THREE TWO-CRISIS PAIRS AT THE TIP** (`tools/recheck-plan.sh 9a8e6e450`): `no-line` 0, 0, 0 (both cards quoted 62, 42, 49).
+The no-one-body cards, `seat-secure.9`, the gap cards: as at 3fad8a1c6.
+
+**NOT DONE ON THIS TIP:** the build, every voices test file alone on the unmutated tree, the dist tests, `tests/lint` whole,
+the sizes, the other 47 mutants, the 90 + 90 pages in six views, the 3,000 fresh births, the builder's own two-rising set,
+the chain attack and the copy test. They are owed on the tip that holds every cure.

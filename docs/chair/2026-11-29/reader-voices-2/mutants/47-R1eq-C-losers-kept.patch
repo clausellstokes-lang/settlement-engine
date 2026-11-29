@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `R1eq:C-losers-kept` against 3fad8a1c6 (src/domain/voices/cardsOf.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/cardsOf.js`
+diff --git a/src/domain/voices/cardsOf.js b/src/domain/voices/cardsOf.js
+index 94b77c024..190e379a4 100644
 --- a/src/domain/voices/cardsOf.js
 +++ b/src/domain/voices/cardsOf.js
-@@ -247,7 +247,6 @@
+@@ -251,7 +251,6 @@ export function cardsOf(settlement, options = {}) {
      // the cause powers (the cast's faction row, gainsOccupier, leadsRevolt) alone: an instigator's OTHER powers are not the
      // cause (V-4 (C): "the other powers an instigator also belongs to are NOT the cause"), and a power that loses never is
      const instigators = new Set(c.cast.filter((r) => r.kind === 'npc' && r.role === 'instigator').map((r) => str(r.id)));

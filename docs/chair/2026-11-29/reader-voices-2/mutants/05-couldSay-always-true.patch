@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `couldSay-always-true` against 3fad8a1c6 (src/domain/voices/voicePlan.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/voicePlan.js`
+diff --git a/src/domain/voices/voicePlan.js b/src/domain/voices/voicePlan.js
+index 983f8c7af..31305e427 100644
 --- a/src/domain/voices/voicePlan.js
 +++ b/src/domain/voices/voicePlan.js
-@@ -347,7 +347,7 @@
+@@ -349,7 +349,7 @@ function composePlan(s, options) {
          if (seen.has(id) || card.exclude.has(id) || (spoken.get(id) || 0) >= T.personCap) return;
          seen.add(id);
          // V-6: only one who could say one of the card's lines is drawn (else the card falls silent though another could speak)

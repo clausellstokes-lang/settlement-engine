@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `ruined-person-speaks` against 3fad8a1c6 (src/domain/voices/cardsOf.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/cardsOf.js`
+diff --git a/src/domain/voices/cardsOf.js b/src/domain/voices/cardsOf.js
+index 94b77c024..c00b4125e 100644
 --- a/src/domain/voices/cardsOf.js
 +++ b/src/domain/voices/cardsOf.js
-@@ -338,7 +338,7 @@
+@@ -344,7 +344,7 @@ export function cardsOf(settlement, options = {}) {
      const pools = cond && !cond.silent ? cond.pools : powerFace ? ['person.powerface'] : [];
      // V-7 (10): a house the ruin filter takes out lends its people no card of their own by it
      const ruined = !!house && !inst;

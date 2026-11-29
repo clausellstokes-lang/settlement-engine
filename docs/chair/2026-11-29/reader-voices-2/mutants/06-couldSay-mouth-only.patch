@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `couldSay-mouth-only` against 3fad8a1c6 (src/domain/voices/voicePlan.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/voicePlan.js`
+diff --git a/src/domain/voices/voicePlan.js b/src/domain/voices/voicePlan.js
+index 983f8c7af..74a01f165 100644
 --- a/src/domain/voices/voicePlan.js
 +++ b/src/domain/voices/voicePlan.js
-@@ -392,7 +392,7 @@
+@@ -394,7 +394,7 @@ function composePlan(s, options) {
      // the door's own reading of the facts object (`drawDeclared.js` casts it so): factsOf's record is the FactsLike it asks
      if (factsNow === undefined) factsNow = /** @type {FactsLike} */ (/** @type {unknown} */ (facts()));
      const now = factsNow;

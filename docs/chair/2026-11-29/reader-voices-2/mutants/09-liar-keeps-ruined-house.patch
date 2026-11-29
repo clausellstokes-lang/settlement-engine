@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `liar-keeps-ruined-house` against 3fad8a1c6 (src/domain/voices/voicePlan.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/voicePlan.js`
+diff --git a/src/domain/voices/voicePlan.js b/src/domain/voices/voicePlan.js
+index 983f8c7af..8c6bbd348 100644
 --- a/src/domain/voices/voicePlan.js
 +++ b/src/domain/voices/voicePlan.js
-@@ -275,7 +275,7 @@
+@@ -277,7 +277,7 @@ const liarCardOf = (l, temper) => {
   */
  export function liarOf(settlement, npcs, identity, instByName) {
    // V-7 (10): the holder's house stands (the ruin filter: `instByName` holds the live houses alone); a ruined house tells no lie

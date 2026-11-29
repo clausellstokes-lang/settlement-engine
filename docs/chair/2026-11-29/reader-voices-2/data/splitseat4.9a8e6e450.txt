@@ -1,0 +1,34 @@
+C 9a8e6e450 {"split":418,"bodyQuoted":95,"factionQuoted":296,"bothQuoted":58,"sameLineOnBoth":0,"sameWordsOnBoth":0,"states":{"body seat-secure":13,"faction seat-secure":13,"body seat-doubted":71,"faction seat-doubted":71,"body seat-contested":319,"faction seat-contested":319,"body seat-captured":15,"faction seat-captured":15},"bodyOutcomes":{"not-drawn":320,"quote":95,"capped":3},"factionOutcomes":{"not-drawn":120,"quote":295,"quote:floor":1,"capped":2},"dependsBySeat":0,"notMemberLineByOtherRow":200,"memberLineOnFactionByOneNotOfBody":0,"holdingContestedCards":638,"holdingContestedQuoted":314}
+      1  body card | seat-captured | rule not-member | signer of neither
+     33  body card | seat-contested | rule not-member | signer of neither
+     28  body card | seat-contested | rule not-member | signer of the faction
+     16  body card | seat-doubted | rule not-member | signer of neither
+     15  body card | seat-doubted | rule not-member | signer of the faction
+      1  body card | seat-secure | rule member | signer of both
+      1  body card | seat-secure | rule member | signer of the body
+      6  faction card | seat-captured | rule not-member | signer of neither
+      2  faction card | seat-captured | rule not-member | signer of the body
+    120  faction card | seat-contested | rule not-member | signer of neither
+    133  faction card | seat-contested | rule not-member | signer of the body
+     12  faction card | seat-doubted | rule not-member | signer of neither
+     17  faction card | seat-doubted | rule not-member | signer of the body
+      1  faction card | seat-secure | rule depends | signer of neither
+      5  faction card | seat-secure | rule not-member | signer of the body
+V 9a8e6e450 {"split":369,"bodyQuoted":94,"factionQuoted":235,"bothQuoted":52,"sameLineOnBoth":0,"sameWordsOnBoth":0,"states":{"body seat-secure":13,"faction seat-secure":13,"body seat-doubted":77,"faction seat-doubted":77,"body seat-contested":268,"faction seat-contested":268,"body seat-captured":11,"faction seat-captured":11},"bodyOutcomes":{"not-drawn":271,"quote":94,"capped":4},"factionOutcomes":{"quote":234,"not-drawn":133,"quote:floor":1,"capped":1},"dependsBySeat":0,"notMemberLineByOtherRow":156,"memberLineOnFactionByOneNotOfBody":0,"holdingContestedCards":528,"holdingContestedQuoted":239}
+      2  body card | seat-captured | rule not-member | signer of neither
+      1  body card | seat-captured | rule not-member | signer of the faction
+     32  body card | seat-contested | rule not-member | signer of neither
+     20  body card | seat-contested | rule not-member | signer of the faction
+     24  body card | seat-doubted | rule not-member | signer of neither
+     10  body card | seat-doubted | rule not-member | signer of the faction
+      2  body card | seat-secure | rule depends | signer of neither
+      3  body card | seat-secure | rule not-member | signer of the faction
+      2  faction card | seat-captured | rule not-member | signer of neither
+      5  faction card | seat-captured | rule not-member | signer of the body
+     90  faction card | seat-contested | rule not-member | signer of neither
+     99  faction card | seat-contested | rule not-member | signer of the body
+     18  faction card | seat-doubted | rule not-member | signer of neither
+     14  faction card | seat-doubted | rule not-member | signer of the body
+      2  faction card | seat-secure | rule depends | signer of neither
+      1  faction card | seat-secure | rule member | signer of both
+      4  faction card | seat-secure | rule not-member | signer of the body

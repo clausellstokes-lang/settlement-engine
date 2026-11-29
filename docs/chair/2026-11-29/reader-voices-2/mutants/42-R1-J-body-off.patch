@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `R1:J-body-off` against 3fad8a1c6 (src/domain/voices/cardWords.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/cardWords.js`
+diff --git a/src/domain/voices/cardWords.js b/src/domain/voices/cardWords.js
+index 2a4ad118c..210827924 100644
 --- a/src/domain/voices/cardWords.js
 +++ b/src/domain/voices/cardWords.js
-@@ -181,7 +181,6 @@
+@@ -181,7 +181,6 @@ export function cardNotHolds(word, catalogId) {
  export function powerWordHolds(word, archetype, body = true, governments = []) {
    if (!archetype || !Object.hasOwn(POWER_WORDS, word)) return false;
    const w = POWER_WORDS[word];

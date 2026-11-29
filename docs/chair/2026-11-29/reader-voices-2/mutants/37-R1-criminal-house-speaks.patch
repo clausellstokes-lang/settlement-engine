@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `R1:criminal-house-speaks` against 3fad8a1c6 (src/domain/voices/cardsOf.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/cardsOf.js`
+diff --git a/src/domain/voices/cardsOf.js b/src/domain/voices/cardsOf.js
+index 94b77c024..6968d4f21 100644
 --- a/src/domain/voices/cardsOf.js
 +++ b/src/domain/voices/cardsOf.js
-@@ -260,7 +260,7 @@
+@@ -264,7 +264,7 @@ export function cardsOf(settlement, options = {}) {
    /** The condition of a house: its pools and slot values, or why it is silent. @param {Record<string, unknown>} inst */
    const conditionOf = (inst) => {
      const family = houseFamilyOf(inst);

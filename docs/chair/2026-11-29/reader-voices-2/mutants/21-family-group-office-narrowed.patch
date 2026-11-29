@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `family-group-office-narrowed` against 3fad8a1c6 (src/domain/voices/houseFamily.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/houseFamily.js`
+diff --git a/src/domain/voices/houseFamily.js b/src/domain/voices/houseFamily.js
+index 27c9ece15..45b536860 100644
 --- a/src/domain/voices/houseFamily.js
 +++ b/src/domain/voices/houseFamily.js
-@@ -27,7 +27,7 @@
+@@ -27,7 +27,7 @@ export const SILENT_FAMILIES = Object.freeze(['criminal', 'works', 'exotic', 'ac
   */
  export const FAMILY_GROUPS = Object.freeze({
    /** a house of office: the seat's own hall, the watch */

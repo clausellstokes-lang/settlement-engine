@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `family-group-trade-widened` against 3fad8a1c6 (src/domain/voices/houseFamily.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/houseFamily.js`
+diff --git a/src/domain/voices/houseFamily.js b/src/domain/voices/houseFamily.js
+index 27c9ece15..4b97b422e 100644
 --- a/src/domain/voices/houseFamily.js
 +++ b/src/domain/voices/houseFamily.js
-@@ -31,7 +31,7 @@
+@@ -31,7 +31,7 @@ export const FAMILY_GROUPS = Object.freeze({
    /** a house of faith, care or learning */
    faith: Object.freeze(['temple', 'care', 'learning']),
    /** a house of trade: a front's honest face */

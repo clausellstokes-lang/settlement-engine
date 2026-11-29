@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `line-not-taken` against 3fad8a1c6 (src/domain/voices/voicePlan.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/voicePlan.js`
+diff --git a/src/domain/voices/voicePlan.js b/src/domain/voices/voicePlan.js
+index 983f8c7af..5d2852012 100644
 --- a/src/domain/voices/voicePlan.js
 +++ b/src/domain/voices/voicePlan.js
-@@ -427,7 +427,6 @@
+@@ -429,7 +429,6 @@ function composePlan(s, options) {
      speakers.set(ck(card), id);
      order.push(ck(card));
      tempers.add(temperOf(who.npc));

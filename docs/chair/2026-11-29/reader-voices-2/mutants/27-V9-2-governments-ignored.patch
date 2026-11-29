@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `V9-2:governments-ignored` against 3fad8a1c6 (src/domain/voices/cardWords.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/cardWords.js`
+diff --git a/src/domain/voices/cardWords.js b/src/domain/voices/cardWords.js
+index 2a4ad118c..5a7bd0aa9 100644
 --- a/src/domain/voices/cardWords.js
 +++ b/src/domain/voices/cardWords.js
-@@ -182,7 +182,6 @@
+@@ -182,7 +182,6 @@ export function powerWordHolds(word, archetype, body = true, governments = []) {
    if (!archetype || !Object.hasOwn(POWER_WORDS, word)) return false;
    const w = POWER_WORDS[word];
    if (w.body && body === false) return false;

@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `floor-off` against 3fad8a1c6 (src/domain/voices/voicePlan.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/voicePlan.js`
+diff --git a/src/domain/voices/voicePlan.js b/src/domain/voices/voicePlan.js
+index 983f8c7af..2c2edda2b 100644
 --- a/src/domain/voices/voicePlan.js
 +++ b/src/domain/voices/voicePlan.js
-@@ -455,7 +455,7 @@
+@@ -457,7 +457,7 @@ function composePlan(s, options) {
  
    // A THORP's QUIET (ruling 6): at least one quote where a lawful speaker and a card that can speak stand. Where the draw
    // gave the page none, the cards are tried in weight, tab and draw order until one speaks.

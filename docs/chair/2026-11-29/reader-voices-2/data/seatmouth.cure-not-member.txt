@@ -1,0 +1,31 @@
+
+C m_V9_10e_not_member_reads_both_rows {"towns":900,"splitTowns":418,"seatCards":1318,"seatCardsQuoted":572,"holdingContestedCards":733,"holdingContestedQuoted":361,"X":267,"HARD":175,"explicitPage":124,"explicitPageX":90,"explicitPageHARD":57}
+   glance | state: cards (quoted): (none) | seat-captured: 2 (1); (none) | seat-contested: 6 (2); (none) | seat-doubted: 17 (3); (none) | seat-secure: 3 (2); Contested | seat-captured: 8 (2); Contested | seat-contested: 5 (4); Contested | seat-doubted: 151 (52); Critical. The seat could fall | seat-captured: 5 (2); Critical. The seat could fall | seat-doubted: 77 (30); Holding | seat-captured: 18 (6); Holding | seat-contested: 733 (361); Holding | seat-doubted: 13 (3); Stable | seat-doubted: 61 (1); Stable | seat-secure: 219 (103)
+   who signs, by the card's row and the line's rule:
+         3  body card | rule member | signer of both rows
+         5  body card | rule member | signer of this row
+        84  body card | rule not-member | signer of neither
+         3  faction card | rule depends | signer of neither
+         1  faction card | rule member | signer of both rows
+         2  faction card | rule member | signer of this row
+       287  faction card | rule not-member | signer of neither
+         8  sole card | rule depends | signer of neither
+        90  sole card | rule member | signer of this row
+        89  sole card | rule not-member | signer of neither
+   an outsider's rule signed by a member of the seat's OTHER row: {"otherRowOutsiderRule":0,"otherRowRanked":0,"otherRowFirst":0,"otherRowOUT":0,"otherRowOUTranked":0,"otherRowSTRICT":0,"namedRowSignsItsOwnName":0,"byCard":{},"rank":{},"rankAll":{}}
+
+V m_V9_10e_not_member_reads_both_rows {"towns":900,"splitTowns":369,"seatCards":1269,"seatCardsQuoted":513,"holdingContestedCards":623,"holdingContestedQuoted":293,"X":230,"HARD":136,"explicitPage":109,"explicitPageX":88,"explicitPageHARD":49}
+   glance | state: cards (quoted): (none) | seat-captured: 1 (0); (none) | seat-contested: 8 (2); (none) | seat-doubted: 12 (6); Contested | seat-captured: 9 (2); Contested | seat-contested: 9 (3); Contested | seat-doubted: 145 (69); Critical. The seat could fall | seat-captured: 4 (1); Critical. The seat could fall | seat-doubted: 33 (3); Holding | seat-captured: 47 (8); Holding | seat-contested: 623 (293); Holding | seat-doubted: 78 (39); Stable | seat-captured: 3 (0); Stable | seat-doubted: 125 (4); Stable | seat-secure: 172 (83)
+   who signs, by the card's row and the line's rule:
+         1  body card | rule depends | signer of neither
+         1  body card | rule member | signer of both rows
+         3  body card | rule member | signer of this row
+        86  body card | rule not-member | signer of neither
+         5  faction card | rule depends | signer of neither
+         2  faction card | rule member | signer of both rows
+         1  faction card | rule member | signer of this row
+       225  faction card | rule not-member | signer of neither
+         7  sole card | rule depends | signer of neither
+        64  sole card | rule member | signer of this row
+       118  sole card | rule not-member | signer of neither
+   an outsider's rule signed by a member of the seat's OTHER row: {"otherRowOutsiderRule":0,"otherRowRanked":0,"otherRowFirst":0,"otherRowOUT":0,"otherRowOUTranked":0,"otherRowSTRICT":0,"namedRowSignsItsOwnName":0,"byCard":{},"rank":{},"rankAll":{}}

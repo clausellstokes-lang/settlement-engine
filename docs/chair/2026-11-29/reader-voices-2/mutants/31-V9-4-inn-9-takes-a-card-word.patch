@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `V9-4:inn-9-takes-a-card-word` against 3fad8a1c6 (src/data/voices/saidLines.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/data/voices/saidLines.js`
+diff --git a/src/data/voices/saidLines.js b/src/data/voices/saidLines.js
+index 71234376c..74bdd6e16 100644
 --- a/src/data/voices/saidLines.js
 +++ b/src/data/voices/saidLines.js
-@@ -407,7 +407,7 @@
+@@ -407,7 +407,7 @@ export const SAID_LINES = deepFreeze({
        } },
      { id: 'SAID.inst.inn-ordinary.9', speaker: ['keeper', 'works-there'],
        versions: {

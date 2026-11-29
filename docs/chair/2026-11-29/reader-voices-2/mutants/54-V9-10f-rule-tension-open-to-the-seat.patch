@@ -1,0 +1,12 @@
+diff --git a/src/domain/voices/cardsOf.js b/src/domain/voices/cardsOf.js
+index 94b77c024..d2b6c4c7d 100644
+--- a/src/domain/voices/cardsOf.js
++++ b/src/domain/voices/cardsOf.js
+@@ -387,7 +387,6 @@ export function cardsOf(settlement, options = {}) {
+     // complains of); a quarrel over the rule is never voiced by the seat's own
+     const named = /** @type {unknown[]} */ (Array.isArray(t.factions) ? t.factions : []).map(str).filter((f) => rosterNames.has(f));
+     const exclude = new Set(npcs.filter((n) => named.some((/** @type {string} */ p) => holdsMembership(n, p))).map((n) => str(n.id)));
+-    if (group === 'rule') for (const m of seatMembers) exclude.add(m);
+     const fit = group && Object.hasOwn(WRONGED_FIT, group) ? WRONGED_FIT[group] : [];
+     const fitted = fit.length ? npcs.filter((n) => fit.includes(houseFamilyOf(instByName.get(cardHouseOf(n) || '') || null) || '')) : [];
+     push({

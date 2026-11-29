@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `tempers-never-heard` against 3fad8a1c6 (src/domain/voices/voicePlan.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/voicePlan.js`
+diff --git a/src/domain/voices/voicePlan.js b/src/domain/voices/voicePlan.js
+index 983f8c7af..9f8630fec 100644
 --- a/src/domain/voices/voicePlan.js
 +++ b/src/domain/voices/voicePlan.js
-@@ -426,7 +426,6 @@
+@@ -428,7 +428,6 @@ function composePlan(s, options) {
      spoken.set(id, (spoken.get(id) || 0) + 1);
      speakers.set(ck(card), id);
      order.push(ck(card));

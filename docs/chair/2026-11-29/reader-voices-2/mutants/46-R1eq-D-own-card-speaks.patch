@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `R1eq:D-own-card-speaks` against 3fad8a1c6 (src/domain/voices/cardsOf.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/cardsOf.js`
+diff --git a/src/domain/voices/cardsOf.js b/src/domain/voices/cardsOf.js
+index 94b77c024..a1f93b277 100644
 --- a/src/domain/voices/cardsOf.js
 +++ b/src/domain/voices/cardsOf.js
-@@ -314,7 +314,7 @@
+@@ -320,7 +320,7 @@ export function cardsOf(settlement, options = {}) {
      const exclude = ['seat-doubted', 'seat-captured'].includes(state)
        ? new Set(npcs.filter((n) => [...gainers].some((p) => holdsMembership(n, p))).map((n) => str(n.id))) : new Set();
      push({

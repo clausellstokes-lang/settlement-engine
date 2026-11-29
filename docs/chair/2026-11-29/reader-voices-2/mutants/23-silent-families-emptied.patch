@@ -1,4 +1,5 @@
-# READER VOICES 2 mutant `silent-families-emptied` against 3fad8a1c6 (src/domain/voices/houseFamily.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/houseFamily.js`
+diff --git a/src/domain/voices/houseFamily.js b/src/domain/voices/houseFamily.js
+index 27c9ece15..d1e5a72f4 100644
 --- a/src/domain/voices/houseFamily.js
 +++ b/src/domain/voices/houseFamily.js
 @@ -19,7 +19,7 @@

@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `V9-1:data-word-dropped` against 3fad8a1c6 (src/data/voices/saidLines.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/data/voices/saidLines.js`
+diff --git a/src/data/voices/saidLines.js b/src/data/voices/saidLines.js
+index 71234376c..f325c9f1a 100644
 --- a/src/data/voices/saidLines.js
 +++ b/src/data/voices/saidLines.js
-@@ -831,7 +831,7 @@
+@@ -831,7 +831,7 @@ export const SAID_LINES = deepFreeze({
        } },
      { id: 'SAID.power.lesser-contender.4', speaker: ['not-member'],
        versions: {

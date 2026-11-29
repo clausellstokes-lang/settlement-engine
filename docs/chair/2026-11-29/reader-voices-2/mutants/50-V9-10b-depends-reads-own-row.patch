@@ -1,0 +1,13 @@
+diff --git a/src/domain/voices/voicePlan.js b/src/domain/voices/voicePlan.js
+index 983f8c7af..6e3d4e0d1 100644
+--- a/src/domain/voices/voicePlan.js
++++ b/src/domain/voices/voicePlan.js
+@@ -185,7 +185,7 @@ export function speakerAdmits(tokens, npc, card, ctx, tier0) {
+       // V-4 (B), ruled 17:59 UTC: one who DEPENDS on the card, never one who governs or keeps it: on a power's card, not of
+       // that power (and on a seat card, either row's, not of the seat: V-9 (10)); on a house's card, not of the house (its customer), and
+       // not its face; on any other card, no one
+-      case 'depends': return card.power ? !ofPower && !(seatNames.has(card.power) && ofSeat)
++      case 'depends': return card.power ? !ofPower
+         : card.house ? !ofHouse && !(card.kind === 'institution' && tier0) : false;
+       default: return false;
+     }

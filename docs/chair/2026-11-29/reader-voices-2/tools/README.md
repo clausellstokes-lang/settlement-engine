@@ -35,7 +35,7 @@ node tools/run-plans.mjs out/plans.bundle.mjs plan-V.json out/plans-V.0.jsonl 0 
 sh tools/recheck-plan.sh <sha>     # mk-tip.sh (three bundles), then replan d9fcec972 -> <sha>, the no-one-body cards, seat-secure.9, the gap cards, my 150 x 3 two-crisis towns
 sh tools/final-plans.sh <sha>      # the whole chain 732fd8451 .. <sha> by commit: out/an-plansF-{C,V}.txt, out/detailF-{C,V}.json
 sh tools/final-gates.sh <sha>      # /home/user/wt/tip: build, every voices test file alone, the dist tests, tests/lint whole
-git -C /home/user/wt/mut checkout --detach <sha> && python3 -I tools/mutants.py out/mutants.<sha>.tsv   # 48 mutants, each alone
+git -C /home/user/wt/mut checkout --detach <sha> && python3 -I tools/mutants.py out/mutants.<sha>.tsv   # 54 mutants, each alone
 sh tools/run-pages.sh finC <sha> sample-C.json owner,pshare,dshare,vshare,vdshare,pview   # then finV with sample-V.json
 RV2_TIP_LABEL=fin RV2_DETAIL=detailF node tools/an-pages.mjs C out/read-C.txt             # the base pages are label `base` (732fd8451)
 ```
@@ -59,7 +59,8 @@ THE PLAN, BY COMMIT
 - `town.mjs <plant bundle> <C|V> <seed> [kind|all]`: one town's cards: state, pools, outcome, quote.
 
 THE FINDINGS' PROBES (each prints its own head; the lists are in `../data/`)
-- `splitseat2.mjs <plans bundle> <tree key> <out.json>`: V-9 (10): the governing body's own card where the ruler holds the seat of another power. `splitseat3.mjs`: V-4 (B) on the ruler's card there.
+- `splitseat2.mjs <plans bundle> <tree key> <out.json>`: V-9 (10): the governing body's own card where the ruler holds the seat of another power. `splitseat3.mjs`: V-4 (B) on the ruler's card there. `splitseat4.mjs <plans bundle> <tree key> <out.json>`: the TWO cards of a split seat (the body's, the ruling faction's), before or after V-9 (10): state, quote, the line's rule, who signs.
+- `seatmouth.mjs <plans bundle> <tree key> [out.json]`: EVERY card that takes a seat state on all 1,800: the page's risk word against the state (V-9 (13)), and an outsider's rule signed by a member of the seat's other row (finding 17), with my reading's version lists in its head. `seatlines.mjs <plans bundle> <tree key>`: the four seat pools, line by line. `pairmoves.mjs <plans bundle> <from key> <to key> <out.json>`: every card two trees print differently, with the quote on each side. `read-v910.py <C|V> <before sha> <after sha>`: the reader's sheet of rendered split-seat towns (the page's own words, both cards before and after, each signer's tag from the People tab).
 - `holding.mjs <plans bundle> <tree key> [list.json]`: V-9 (13): the page's own risk word against the seat card's state and quote. `risklabel.mjs <power.generated.js> <pages label>`: the same on rendered pages. `contested.mjs <strata bundle>`: the roster's "Could contest the seat".
 - `nobody.mjs`, `seat9.mjs`, `govs.mjs`: V-9 (1) and (2). `gaps.mjs`, `gapcards.mjs`: V-6-a and V-9 (4). `margin.mjs`: how near each quote is to having no free line.
 - `twocrises.mjs <plans bundle> <n> [pair]` (env `TREE`, `RV2_SET=builder` for the builder's own seeds): two crises on one pool. `natural.mjs` (env `RV2_TREE`): 3,000 fresh births outside the corpora.
@@ -69,5 +70,5 @@ THE FINDINGS' PROBES (each prints its own head; the lists are in `../data/`)
 
 THE GATES AND THE MUTANTS
 - `final-gates.sh <sha>`, `queue.sh` (the same for d9fcec972, as I ran it), `sizes.mjs <dist>...` (first paint and chunks), `cmp-reds.mjs <tip gate log> <base gate log>...` (are the red bodies the base line's).
-- `mutants.py <out.tsv> [name...]`: each mutant alone in `/home/user/wt/mut`, the 17 voices test files in two stages, restored by git. `../mutants/NN-<name>.patch` is each one as a patch against 3fad8a1c6 (`git apply`; all 48 pass `git apply --check` there).
+- `mutants.py <out.tsv> [name...]`: each mutant alone in `/home/user/wt/mut`, the 17 voices test files in two stages, restored by git. `../mutants/NN-<name>.patch` is each one as a patch against 9a8e6e450 (`git apply`; all 54 pass `git apply --check` there). `mk-patches.py <out dir>` re-cuts them against the HEAD of `/home/user/wt/mut`.
 - `mut-plan.py <name...>` (env `RV2_BASE`), `mut-compare.mjs <bundle> <m_key> [ruin-liar|ruin-person]`: a surviving mutant as its own tree, planned beside the tip: does it change what prints?

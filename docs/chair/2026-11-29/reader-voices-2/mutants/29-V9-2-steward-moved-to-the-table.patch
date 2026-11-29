@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `V9-2:steward-moved-to-the-table` against 3fad8a1c6 (src/domain/voices/cardWords.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/cardWords.js`
+diff --git a/src/domain/voices/cardWords.js b/src/domain/voices/cardWords.js
+index 2a4ad118c..a0033b9ae 100644
 --- a/src/domain/voices/cardWords.js
 +++ b/src/domain/voices/cardWords.js
-@@ -124,10 +124,10 @@
+@@ -124,10 +124,10 @@ export const CARD_NOT_WORDS = Object.freeze({
   * Government shelf), and the ones that do not. Every Government id of the catalogue is on exactly one list (a lint reds an
   * id on neither, so a new government is ruled, not defaulted); an id on neither list refuses.
   */

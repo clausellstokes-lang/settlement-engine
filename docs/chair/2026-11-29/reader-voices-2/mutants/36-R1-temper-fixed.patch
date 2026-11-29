@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `R1:temper-fixed` against 3fad8a1c6 (src/domain/voices/voicePlan.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/voicePlan.js`
+diff --git a/src/domain/voices/voicePlan.js b/src/domain/voices/voicePlan.js
+index 983f8c7af..d165c00f6 100644
 --- a/src/domain/voices/voicePlan.js
 +++ b/src/domain/voices/voicePlan.js
-@@ -141,7 +141,7 @@
+@@ -141,7 +141,7 @@ const drawOf = (key, what) => mix32(fnv1a32(`${key}::${what}`)) / 4294967296;
  export function temperOf(npc) {
    const presentation = npc?.presentation;
    const d = str(presentation && typeof presentation === 'object' ? /** @type {{ disposition?: unknown }} */ (presentation).disposition : '');

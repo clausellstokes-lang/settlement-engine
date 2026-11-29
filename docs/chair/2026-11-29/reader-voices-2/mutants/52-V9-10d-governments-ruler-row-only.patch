@@ -1,0 +1,13 @@
+diff --git a/src/domain/voices/cardsOf.js b/src/domain/voices/cardsOf.js
+index 94b77c024..6ae8065b8 100644
+--- a/src/domain/voices/cardsOf.js
++++ b/src/domain/voices/cardsOf.js
+@@ -326,7 +326,7 @@ export function cardsOf(settlement, options = {}) {
+       tiers, power: name, exclude, fill: fillSeat ? { seat: fillSeat } : {},
+       // the power's KIND, read as its card-kind words read it (G1-9; `cardWords.js :: POWER_WORDS`): the stored category first
+       archetype: factionArchetype(r.faction || name),
+-      governments: isSeat ? governments : [],
++      governments: isRuler ? governments : [],
+       // THE CHAIR'S RULING V-4 (J): whether the power is a BODY, by the record: the fact the page's own leaderless line
+       // reads (`people/stressPowerFaces.js :: stressPowerRowOf`'s `leaderless`: the Grain Holders' "It is no one body: …")
+       body: !/\bno one body\b/i.test(str(stressPowerRowOf(s, r.faction)?.leaderless)),

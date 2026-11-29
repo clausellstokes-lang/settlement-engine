@@ -1,0 +1,187 @@
+
+=== V dp-metropolis-27 Sahlmandi (metropolis) | the body: Grand Merchant Senate | the ruling faction: Merchant Guilds | glance: Holding
+   PAGE The powerGrand Merchant Senate (strong)
+   PAGE Seat held byMerchant Guilds holds the governing seat.
+   PAGE The seatSamir al-Masri, the exchange master and Doge
+   PAGE Public legitimacy: 65Approved
+   PAGE Stability: Fragile (private security above the public law); monsters on the roads
+   PAGE Rule and succession: The Grand Merchant Senate outweighs everyone at Sahlmandi who wants its place, and the whole metropolis knows who they are. The Grand Merchant Senate holds on, but has to watch them.
+   BODY card "Grand Merchant Senate" [seat-contested at 9a8e6e450]
+      before: “Whoever rules, there's always work for us and someone to pay for it.” — Samir al-Masri, the exchange master   [People tab: Samir al-Masri: International trade center · Doge, first of Grand Merchant Senate · first of Merchant Guilds]
+      after : “Old stories about the rivals are being told again, and worse.” — Ghalib al-Sahli, the master fishmonger   [People tab: Ghalib al-Sahli: Fish market · member of Merchant Guilds]
+   FACTION card "Merchant Guilds" [seat-contested at 9a8e6e450]
+      before: (no quote)
+      after : (no quote)   (unchanged)
+
+=== V dp-town-124 Andronchori (town) | the body: Feudal Appointee | the ruling faction: Landed Gentry | glance: Contested
+   PAGE The powerFeudal Appointee (suppressed)
+   PAGE Seat held byLanded Gentry holds the governing seat.
+   PAGE The seatDemetrios Choniates, the lord's appointee
+   PAGE Public legitimacy: 18Legitimacy Crisis
+   PAGE Stability: Fractured — no stable governing authority
+   PAGE Rule and succession: The Independent Bloc could now take the hall from the Feudal Appointee at Andronchori; the Feudal Appointee keeps it only because the office is still its own.
+   PAGE row: Hereditary landowners behind the Feudal Appointee; military levies, land rents, and judicial rights all flow through noble title. Their word is law within their demesne. They hold more direct influence than the steward appointed to govern in their name, which raises questions about why the steward exists at all. They sit in the Feudal Appointee themselves, and its rulings are their own.
+   BODY card "Feudal Appointee" [seat-doubted at 9a8e6e450]
+      before: “Fair taxes and no trouble. That's all we ask.” — Demetrios Choniates, the lord's appointee   [People tab: Demetrios Choniates: Lord's appointee · first of Landed Gentry · first of Feudal Appointee]
+      after : “House by house, people are mending things themselves.” — Charis Kurtikios, the beast master   [People tab: Charis Kurtikios: Beast trainers]
+   FACTION card "Landed Gentry" [seat-doubted at 9a8e6e450]
+      before: (no quote)
+      after : (no quote)   (unchanged)
+
+=== V dp-village-142 Izamtun (village) | the body: Priestly Guidance | the ruling faction: Religious Authorities | glance: Stable
+   PAGE The powerPriestly Guidance (dominant)church guidance
+   PAGE Seat held byReligious Authorities holds the governing seat.
+   PAGE The seatUijah Chan, the priest
+   PAGE Public legitimacy: 50Tolerated
+   PAGE Stability: Stable
+   PAGE Rule and succession: Nobody at Izamtun is in a position to take the Priestly Guidance's place: whatever the village thinks of the Priestly Guidance, no contender stands ready to try.
+   PAGE row: Church holds substantial temporal power; tithes fund civic works and the clergy's opinion on appointments carries decisive weight. They sit in the Priestly Guidance themselves, and its rulings are their own.
+   BODY card "Priestly Guidance" [seat-secure at 9a8e6e450]
+      before: “We look after our own and leave the rest alone.” — Uijah Chan, the priest   [People tab: Uijah Chan: House of worship · Elder Priest, first of Priestly Guidance]
+      after : “Those who serve them well are looked after when they're old.” — Cipactli Koh, the midwife   [People tab: Cipactli Koh: Midwife · first of Religious Authorities]
+   FACTION card "Religious Authorities" [seat-secure at 9a8e6e450]
+      before: (no quote)
+      after : (no quote)   (unchanged)
+
+=== V dp-village-58 Ioannotion (village) | the body: Household Council | the ruling faction: Merchant Guilds | glance: Holding
+   PAGE The powerHousehold Council (strong)merchant sway
+   PAGE Seat held byMerchant Guilds holds the governing seat.
+   PAGE The seatGeorgios II Chomatenos, the boat-headman and Household Elder
+   PAGE Public legitimacy: 70Approved
+   PAGE Stability: Vulnerable (prosperous but underdefended)
+   PAGE Rule and succession: Nobody at Ioannotion has moved against the Household Council, because nobody who wants the hall is heavy enough to take it.
+   BODY card "Household Council" [seat-contested at 9a8e6e450]
+      before: “Sooner or later someone will drag us into it.” — Pulcheria Argyros, the bowyer   [People tab: Pulcheria Argyros: Bowyer & fletcher · member of Craft Guilds · member of Household Council]
+      after : “Brothers on different sides still eat at the same table.” — Thomas Exazenos, the master of the hunt   [People tab: Thomas Exazenos: Hunter's lodge · third of Merchant Guilds]
+   FACTION card "Merchant Guilds" [seat-contested at 9a8e6e450]
+      before: “Brothers on different sides still eat at the same table.” — Sophia Gregoraios, the cooper   [People tab: Sophia Gregoraios: Cooper · second of Craft Guilds]
+      after : “Being on the losing side may cost a family for years.” — Pulcheria Argyros, the bowyer   [People tab: Pulcheria Argyros: Bowyer & fletcher · member of Craft Guilds · member of Household Council]
+
+=== V dp-town-28 Celonick (town) | the body: Merchant Council | the ruling faction: Merchant Guilds | glance: Contested
+   PAGE The powerMerchant Council (minor)
+   PAGE Seat held byMerchant Guilds holds the governing seat.
+   PAGE The seatAgata Lebedev, the wharfinger and Burgomaster
+   PAGE Public legitimacy: 27Legitimacy Crisis
+   PAGE Stability: Anxious — people fear the sickness more than they heed orders
+   PAGE Rule and succession: The challenger at Celonick could now take the hall, but the Merchant Council has not changed hands yet. What happens next depends on who moves first.
+   BODY card "Merchant Council" [seat-doubted at 9a8e6e450]
+      before: “Better not to get mixed up in who runs things.” — Agata Lebedev, the wharfinger   [People tab: Agata Lebedev: Docks/port facilities · Burgomaster, first of Merchant Council · member of Merchant Guilds]
+      after : “They hardly show their faces in public anymore.” — Slavica Osipov, the boatwright   [People tab: Slavica Osipov: River boatyard · member of Merchant Guilds]
+   FACTION card "Merchant Guilds" [seat-doubted at 9a8e6e450]
+      before: “People sort out their own troubles now, without asking the people in charge.” — Vladislav Volkov, the bowyer   [People tab: Vladislav Volkov: Bowyers & fletchers (guild) · member of Merchant Council]
+      after : “People sort out their own troubles now, without asking the people in charge.” — Vladislav Volkov, the bowyer   [People tab: Vladislav Volkov: Bowyers & fletchers (guild) · member of Merchant Council]   (unchanged)
+
+=== V dp-town-78 Strathham (town) | the body: Feudal Appointee | the ruling faction: Landed Gentry | glance: Contested
+   PAGE The powerFeudal Appointee (minor)
+   PAGE Seat held byLanded Gentry holds the governing seat.
+   PAGE The seatSiobhan Sheridan, the lord's appointee
+   PAGE Public legitimacy: 15Legitimacy Crisis
+   PAGE Stability: Strained (people arriving)
+   PAGE Rule and succession: The Guard could now take the hall from the Feudal Appointee at Strathham; the Feudal Appointee keeps it only because the office is still its own.
+   BODY card "Feudal Appointee" [seat-doubted at 9a8e6e450]
+      before: “Whoever's in charge, we'll still be here doing our work.” — Ciarán Flaherty, the tavern keeper   [People tab: Ciarán Flaherty: Taverns · member of Feudal Appointee]
+      after : “Taxes come in later every season.” — Yves Tobin, the miller   [People tab: Yves Tobin: Mills · second of Landed Gentry]
+   FACTION card "Landed Gentry" [seat-doubted at 9a8e6e450]
+      before: “Taxes come in later every season.” — Garbhán Nolan, the granary reeve   [People tab: Garbhán Nolan: Town granary · member of Feudal Appointee]
+      after : “Those the rulers wronged are still helped by their neighbours.” — Gráinne Murphy, the senior craft-guild master   [People tab: Gráinne Murphy: Craft guilds]
+
+=== V dp-town-127 Kallition (town) | the body: Merchant Council | the ruling faction: Merchant Guilds | glance: Holding
+   PAGE The powerMerchant Council (significant)
+   PAGE Seat held byMerchant Guilds holds the governing seat.
+   PAGE The seatTrifena Niketas, the wharfinger and Burgomaster
+   PAGE Public legitimacy: 53Tolerated
+   PAGE Stability: Tense (requisition and conscription)
+   PAGE Rule and succession: Nobody at Kallition has moved against the Merchant Council, because nobody who wants the hall is heavy enough to take it.
+   BODY card "Merchant Council" [seat-contested at 9a8e6e450]
+      before: “Whoever rules, there's always work for us and someone to pay for it.” — Nikomedissa Argyros, the granary reeve   [People tab: Nikomedissa Argyros: Town granary · second of Merchant Council]
+      after : “Suddenly the old folk are getting visits from whoever wants the seat.” — Akakisa Kurtikios, the brewer   [People tab: Akakisa Kurtikios: Brewery · third of Merchant Guilds]
+   FACTION card "Merchant Guilds" [seat-contested at 9a8e6e450]
+      before: (no quote)
+      after : (no quote)   (unchanged)
+
+=== V dp-city-14 Lykopolis (city) | the body: Merchant City Council | the ruling faction: Merchant Guilds | glance: Holding
+   PAGE The powerMerchant City Council (strong)merchant sway
+   PAGE Seat held byMerchant Guilds holds the governing seat.
+   PAGE The seatIrini Laskaris, the senior guild master and Lord Burgomaster
+   PAGE Public legitimacy: 30Contested
+   PAGE Stability: Tense (monster pressure from surrounding region)
+   PAGE Rule and succession: Nobody at Lykopolis has moved against the Merchant City Council, because nobody who wants the hall is heavy enough to take it.
+   BODY card "Merchant City Council" [seat-doubted at 9a8e6e450]
+      before: “When someone falls ill, the rest cover their work.” — Zoe Palaiolagos, the toll-keeper   [People tab: Zoe Palaiolagos: Toll bridge · member of Merchant City Council]
+      after : “People obey, but nobody says whether they think it's right.” — Eirenika Kantakouzenos, the fortune teller   [People tab: Eirenika Kantakouzenos: Charlatan fortune tellers]
+   FACTION card "Merchant Guilds" [seat-doubted at 9a8e6e450]
+      before: (no quote)
+      after : (no quote)   (unchanged)
+
+=== V dp-city-63 Gerastopia (city) | the body: Merchant Guild Council | the ruling faction: Merchant Guilds | glance: Holding
+   PAGE The powerMerchant Guild Council (strong)
+   PAGE Seat held byMerchant Guilds holds the governing seat.
+   PAGE The seatStylianos Photeinopoulos, the senior guild master and Master of the Guilds
+   PAGE Public legitimacy: 70Approved
+   PAGE Stability: Stable
+   PAGE Rule and succession: The Merchant Guild Council at Gerastopia holds because no rival yet outweighs the Merchant Guild Council, and the weighing is done again every season.
+   BODY card "Merchant Guild Council" [seat-contested at 9a8e6e450]
+      before: “Keeping out of it has kept our purse full.” — Kalliope Muzalon, the workhouse master   [People tab: Kalliope Muzalon: Workhouse · member of Merchant Guild Council]
+      after : “Families who back the wrong side are losing work over it.” — Filippos Gabalas, the banker   [People tab: Filippos Gabalas: Banking houses · first of Merchant Guilds]
+   FACTION card "Merchant Guilds" [seat-contested at 9a8e6e450]
+      before: “Some people are quietly changing sides.” — Stylianos Photeinopoulos, the senior guild master   [People tab: Stylianos Photeinopoulos: Merchant guilds · Master of the Guilds, first of Merchant Guild Council]
+      after : “Some people are quietly changing sides.” — Stylianos Photeinopoulos, the senior guild master   [People tab: Stylianos Photeinopoulos: Merchant guilds · Master of the Guilds, first of Merchant Guild Council]   (unchanged)
+
+=== V dp-city-116 Xiyuan (city) | the body: City-State Council | the ruling faction: Merchant Guilds | glance: Holding
+   PAGE The powerCity-State Council (dominant)mage counsel
+   PAGE Seat held byMerchant Guilds holds the governing seat.
+   PAGE The seatJun Lu, the senior craft-guild master and First Councillor
+   PAGE Public legitimacy: 40Contested
+   PAGE Stability: Stable
+   PAGE Rule and succession: Nobody at Xiyuan has moved against the City-State Council, because nobody who wants the hall is heavy enough to take it.
+   BODY card "City-State Council" [seat-doubted at 9a8e6e450]
+      before: “Not our fight.” — Shu Han, the master of granaries   [People tab: Shu Han: City granaries · member of City-State Council]
+      after : “What was taken was never paid back.” — Xiao Dong, the master metalworker   [People tab: Xiao Dong: Specialized metalworkers · member of Merchant Guilds]
+   FACTION card "Merchant Guilds" [seat-doubted at 9a8e6e450]
+      before: “People obey, but nobody says whether they think it's right.” — Rong Tang, the tailor   [People tab: Rong Tang: Tailor's guild · member of City-State Council]
+      after : “People obey, but nobody says whether they think it's right.” — Rong Tang, the tailor   [People tab: Rong Tang: Tailor's guild · member of City-State Council]   (unchanged)
+
+=== V dp-metropolis-21 Nokhoiserai (metropolis) | the body: Ducal Governorship | the ruling faction: Noble Houses | glance: Contested
+   PAGE The powerDucal Governorship (significant)
+   PAGE Seat held byNoble Houses holds the governing seat.
+   PAGE The seatAltan Kazakh, the governor
+   PAGE Public legitimacy: 20Legitimacy Crisis
+   PAGE Stability: Tense (monster pressure from surrounding region)
+   PAGE Rule and succession: The challenger at Nokhoiserai could now take the hall, but the Ducal Governorship has not changed hands yet. What happens next depends on who moves first.
+   BODY card "Ducal Governorship" [seat-doubted at 9a8e6e450]
+      before: “Whoever rules, there's always work for us and someone to pay for it.” — Güchlüg Samarkand, the toll-keeper   [People tab: Güchlüg Samarkand: Toll bridge · member of Ducal Governorship]
+      after : “House by house, people are mending things themselves.” — Borchigid Bashkir, the theatre manager   [People tab: Borchigid Bashkir: Multiple theaters · member of Merchant Guilds · member of Noble Houses]
+   FACTION card "Noble Houses" [seat-doubted at 9a8e6e450]
+      before: (no quote)
+      after : (no quote)   (unchanged)
+
+=== V dp-metropolis-59 Raaskarez (metropolis) | the body: Grand Merchant Oligarchy | the ruling faction: Merchant Guilds | glance: Contested
+   PAGE The powerGrand Merchant Oligarchy (minor)merchant sway
+   PAGE Seat held byMerchant Guilds holds the governing seat.
+   PAGE The seatSamira al-Jabbar, the exchange master and First Magnate
+   PAGE Public legitimacy: 38Contested
+   PAGE Stability: Unstable (insurgency contests authority)
+   PAGE web: Grand Merchant Oligarchy×Merchant Guildsescalating :: The Grand Merchant Oligarchy's seats are filled by the Merchant Guilds.
+   PAGE Rule and succession: The Guard could now take the hall from the Grand Merchant Oligarchy at Raaskarez; the Grand Merchant Oligarchy keeps it only because the office is still its own.
+   PAGE row: Dominant commercial class; their capital and networks give them leverage even formal institutions must respect. The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not. They sit in the Grand Merchant Oligarchy themselves, and its rulings are their own.
+   BODY card "Grand Merchant Oligarchy" [seat-doubted at 9a8e6e450]
+      before: “Whoever's in charge, we'll still be here doing our work.” — Hana al-Najdi, the college master   [People tab: Hana al-Najdi: Bardic college · third of Grand Merchant Oligarchy · member of Arcane Orders]
+      after : “Old wrongs like that tend to come out again.” — Jamilah ibn Battuta, the senior abbess   [People tab: Jamilah ibn Battuta: Major monasteries · third of Religious Authorities]
+   FACTION card "Merchant Guilds" [seat-doubted at 9a8e6e450]
+      before: (no quote)
+      after : (no quote)   (unchanged)
+
+=== V dp-metropolis-117 Ravenvik (metropolis) | the body: Grand Merchant Oligarchy | the ruling faction: Merchant Guilds | glance: Holding
+   PAGE The powerGrand Merchant Oligarchy (strong)
+   PAGE Seat held byMerchant Guilds holds the governing seat.
+   PAGE The seatDomaldr Torvaldsson, the exchange master and First Magnate
+   PAGE Public legitimacy: 50Tolerated
+   PAGE Stability: Unstable (pervasive organized crime)
+   PAGE Rule and succession: The Grand Merchant Oligarchy at Ravenvik holds because no rival yet outweighs the Grand Merchant Oligarchy, and the weighing is done again every season.
+   PAGE row: Established merchant community; fund civic works. They sit in the Grand Merchant Oligarchy themselves, and its rulings are their own. The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not. The criminal network reaches further than the merchant guilds right now. Some merchants are paying for protection; others have become silent partners.
+   BODY card "Grand Merchant Oligarchy" [seat-contested at 9a8e6e450]
+      before: “Ordinary people still bring their troubles to us.” — Raud Gunnarsson, the midwife   [People tab: Raud Gunnarsson: Midwife · member of Grand Merchant Oligarchy]
+      after : “People hope the losing side is treated kindly when it's over.” — Ivar Grettisson, the luxury merchant   [People tab: Ivar Grettisson: Luxury goods quarter · member of Merchant Guilds]
+   FACTION card "Merchant Guilds" [seat-contested at 9a8e6e450]
+      before: (no quote)
+      after : (no quote)   (unchanged)

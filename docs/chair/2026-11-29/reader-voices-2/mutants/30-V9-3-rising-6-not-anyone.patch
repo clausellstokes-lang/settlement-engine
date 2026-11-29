@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `V9-3:rising-6-not-anyone` against 3fad8a1c6 (src/data/voices/saidLines.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/data/voices/saidLines.js`
+diff --git a/src/data/voices/saidLines.js b/src/data/voices/saidLines.js
+index 71234376c..8c846c880 100644
 --- a/src/data/voices/saidLines.js
 +++ b/src/data/voices/saidLines.js
-@@ -1841,7 +1841,7 @@
+@@ -1841,7 +1841,7 @@ export const SAID_LINES = deepFreeze({
          cautious: { text: 'The waiting can\'t last for ever.', crisis: ['insurgency'] },
          dismissive: { text: 'Orders, and nobody obeying.', crisis: ['insurgency'] },
        } },

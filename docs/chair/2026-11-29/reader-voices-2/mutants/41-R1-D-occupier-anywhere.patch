@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `R1:D-occupier-anywhere` against 3fad8a1c6 (src/domain/voices/cardsOf.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/cardsOf.js`
+diff --git a/src/domain/voices/cardsOf.js b/src/domain/voices/cardsOf.js
+index 94b77c024..75f582a42 100644
 --- a/src/domain/voices/cardsOf.js
 +++ b/src/domain/voices/cardsOf.js
-@@ -225,7 +225,7 @@
+@@ -229,7 +229,7 @@ export function cardsOf(settlement, options = {}) {
    const push = (c) => { const own = ownOccupiers(c); cards.push(/** @type {VoiceCard} */ ({
      label: '', state: '', pools: [], weight: 'lesser', silent: null, tiers: [], house: null, power: null,
      fill: {}, wrongedFit: [], npc: null, keeperTier0: null, catalogId: null, archetype: null, body: true, governments: [], ...c,

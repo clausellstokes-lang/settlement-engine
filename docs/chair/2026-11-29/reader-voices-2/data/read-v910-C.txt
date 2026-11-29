@@ -1,0 +1,202 @@
+
+=== C dp-hamlet-64 Bailton (hamlet) | the body: Feudal Stewardship | the ruling faction: Manor Household | glance: Stable
+   PAGE The powerFeudal Stewardship (dominant)
+   PAGE Seat held byManor Household holds the governing seat.
+   PAGE The seatDiarmuid Brennan, the steward
+   PAGE Public legitimacy: 58Tolerated
+   PAGE Stability: Stable
+   PAGE Rule and succession: People at Bailton may grumble, but nobody in the hamlet stands ready to lead them against the Feudal Stewardship.
+   BODY card "Feudal Stewardship" [seat-secure at 9a8e6e450]
+      before: “We don't want the seat.” — Diarmuid Brennan, the steward   [People tab: Diarmuid Brennan: Lord's steward · first of Manor Household · first of Feudal Stewardship]
+      after : “No time off for it.” — Diarmuid Brennan, the steward   [People tab: Diarmuid Brennan: Lord's steward · first of Manor Household · first of Feudal Stewardship]
+   FACTION card "Manor Household" [seat-secure at 9a8e6e450]
+      before: (no quote)
+      after : (no quote)   (unchanged)
+
+=== C dp-town-101 Breitenfeld (town) | the body: Town Mayor | the ruling faction: Merchant Guilds | glance: Holding
+   PAGE The powerTown Mayor (strong)
+   PAGE Seat held byMerchant Guilds holds the governing seat.
+   PAGE The seatHelena Hoffmann, the senior craft-guild master and Mayor
+   PAGE Public legitimacy: 50Tolerated
+   PAGE Stability: Stable
+   PAGE Rule and succession: Nobody at Breitenfeld has moved against the Town Mayor, because nobody who wants the hall is heavy enough to take it.
+   BODY card "Town Mayor" [seat-contested at 9a8e6e450]
+      before: “Whoever's in charge, we'll still be here doing our work.” — Helena Hoffmann, the senior craft-guild master   [People tab: Helena Hoffmann: Craft guilds · Mayor, first of Town Mayor · first of Merchant Guilds]
+      after : “Some people are quietly changing sides.” — Fastrada Becker, the jeweller   [People tab: Fastrada Becker: Jeweller · member of Merchant Guilds]
+   FACTION card "Merchant Guilds" [seat-contested at 9a8e6e450]
+      before: (no quote)
+      after : (no quote)   (unchanged)
+
+=== C dp-town-55 Deiroasis (town) | the body: Town Mayor | the ruling faction: Merchant Guilds | glance: Holding
+   PAGE The powerTown Mayor (strong)
+   PAGE Seat held byMerchant Guilds holds the governing seat.
+   PAGE The seatLina al-Aziz, the senior craft-guild master and Mayor
+   PAGE Public legitimacy: 50Tolerated
+   PAGE Stability: Stable
+   PAGE Rule and succession: Should a rival at Deiroasis come to outweigh the Town Mayor, the hall would be contested; none does.
+   BODY card "Town Mayor" [seat-contested at 9a8e6e450]
+      before: “Saying no to the people in charge may cost us later.” — Lina al-Aziz, the senior craft-guild master   [People tab: Lina al-Aziz: Craft guilds · Mayor, first of Town Mayor · first of Merchant Guilds]
+      after : “The longer this goes on, the more it costs to put right.” — Abdullah al-Baghdadi, the hiring master   [People tab: Abdullah al-Baghdadi: Hireling hall · member of Merchant Guilds]
+   FACTION card "Merchant Guilds" [seat-contested at 9a8e6e450]
+      before: “Brothers on different sides still eat at the same table.” — Mazin al-Jabbar, the granary reeve   [People tab: Mazin al-Jabbar: Town granary · second of Town Mayor]
+      after : “Brothers on different sides still eat at the same table.” — Mazin al-Jabbar, the granary reeve   [People tab: Mazin al-Jabbar: Town granary · second of Town Mayor]   (unchanged)
+
+=== C dp-metropolis-70 Khutulunbaliq (metropolis) | the body: Grand Merchant Oligarchy | the ruling faction: Merchant Guilds | glance: Critical. The seat could fall
+   PAGE The powerGrand Merchant Oligarchy (minor)
+   PAGE Seat held byMerchant Guilds holds the governing seat.
+   PAGE The seatEnkhjargal Qonggirad, the exchange master and First Magnate
+   PAGE Public legitimacy: 38Contested
+   PAGE Stability: Tense (requisition and conscription)
+   PAGE Rule and succession: Khutulunbaliq is waiting. The hall could change hands within the season and the metropolis has already begun arranging itself for both answers.
+   BODY card "Grand Merchant Oligarchy" [seat-doubted at 9a8e6e450]
+      before: “Fair taxes and no trouble. That's all we ask.” — Enkhjargal Qonggirad, the exchange master   [People tab: Enkhjargal Qonggirad: International trade center · First Magnate, first of Grand Merchant Oligarchy · first of Merchant Guilds]
+      after : “Old wrongs like that tend to come out again.” — Sorqan Kumyk, the miller   [People tab: Sorqan Kumyk: Mills · member of Noble Houses]
+   FACTION card "Merchant Guilds" [seat-doubted at 9a8e6e450]
+      before: (no quote)
+      after : (no quote)   (unchanged)
+
+=== C dp-village-82 Chandragram (village) | the body: Elder Council | the ruling faction: Merchant Guilds | glance: Contested
+   PAGE The powerElder Council (significant)
+   PAGE Seat held byMerchant Guilds holds the governing seat.
+   PAGE The seatAnanya Kapur, the master fishmonger and Elder
+   PAGE Public legitimacy: 42Contested
+   PAGE Stability: Tense (the creed is contested)
+   PAGE web: Elder Council×Merchant Guildsstable :: The Elder Council's seats are filled by the Merchant Guilds.
+   PAGE Rule and succession: The Religious Authorities could now take the hall from the Elder Council at Chandragram; the Elder Council keeps it only because the office is still its own.
+   BODY card "Elder Council" [seat-doubted at 9a8e6e450]
+      before: “Fair taxes and no trouble. That's all we ask.” — Jai Bhatt, the carpenter   [People tab: Jai Bhatt: Carpenter · third of Elder Council]
+      after : “What was taken was never paid back.” — Kailash Deshpande, the innkeeper   [People tab: Kailash Deshpande: Travelers' inn · third of Merchant Guilds]
+   FACTION card "Merchant Guilds" [seat-doubted at 9a8e6e450]
+      before: (no quote)
+      after : (no quote)   (unchanged)
+
+=== C dp-town-37 Deirtappa (town) | the body: Town Council | the ruling faction: Merchant Guilds | glance: Holding
+   PAGE The powerTown Council (strong)
+   PAGE Seat held byMerchant Guilds holds the governing seat.
+   PAGE The seatSelma al-Wahabi, the warehouse factor and Mayor
+   PAGE Public legitimacy: 58Tolerated
+   PAGE Stability: Stable
+   PAGE Rule and succession: The Town Council at Deirtappa holds because no rival yet outweighs the Town Council, and the weighing is done again every season.
+   BODY card "Town Council" [seat-contested at 9a8e6e450]
+      before: “Not our fight.” — Reem al-Nuri, the master butcher   [People tab: Reem al-Nuri: Butchers · member of Town Council]
+      after : “The longer this goes on, the more it costs to put right.” — Maha al-Yamani, the sawyer   [People tab: Maha al-Yamani: Sawmill · third of Merchant Guilds]
+   FACTION card "Merchant Guilds" [seat-contested at 9a8e6e450]
+      before: “Rivals for the seat are meeting quietly, people say.” — Rania al-Misri, the dean   [People tab: Rania al-Misri: Houses of worship]
+      after : “Rivals for the seat are meeting quietly, people say.” — Rania al-Misri, the dean   [People tab: Rania al-Misri: Houses of worship]   (unchanged)
+
+=== C dp-town-102 Buyanbash (town) | the body: Town Council | the ruling faction: Merchant Guilds | glance: Holding
+   PAGE The powerTown Council (strong)
+   PAGE Seat held byMerchant Guilds holds the governing seat.
+   PAGE The seatJochi Geniges, the senior guild master and Mayor
+   PAGE Public legitimacy: 58Tolerated
+   PAGE Stability: Stable
+   PAGE Rule and succession: The Town Council outweighs everyone at Buyanbash who wants its place, and the whole town knows who they are. The Town Council holds on, but has to watch them.
+   BODY card "Town Council" [seat-contested at 9a8e6e450]
+      before: “We keep our heads down when the powers argue.” — Jochi Geniges, the senior guild master   [People tab: Jochi Geniges: Merchant guilds · Mayor, first of Town Council · first of Merchant Guilds]
+      after : “Being on the losing side may cost a family for years.” — Otgonbayar Qonggirad, the banker   [People tab: Otgonbayar Qonggirad: Money changers · second of Merchant Guilds]
+   FACTION card "Merchant Guilds" [seat-contested at 9a8e6e450]
+      before: “Families who back the wrong side are losing work over it.” — Naiman Qonggirad, the charter master   [People tab: Naiman Qonggirad: Adventurers' charter hall · third of Military/Guard · member of Town Council]
+      after : “Families who back the wrong side are losing work over it.” — Naiman Qonggirad, the charter master   [People tab: Naiman Qonggirad: Adventurers' charter hall · third of Military/Guard · member of Town Council]   (unchanged)
+
+=== C dp-town-149 Neadgarth (town) | the body: Town Council | the ruling faction: Merchant Guilds | glance: Holding
+   PAGE The powerTown Council (strong)
+   PAGE Seat held byMerchant Guilds holds the governing seat.
+   PAGE The seatÉtaín Lynch, the senior guild master and Mayor
+   PAGE Public legitimacy: 65Approved
+   PAGE Stability: Stable
+   PAGE Rule and succession: Neadgarth has people who would take the hall if they could. For now they cannot, and everyone involved knows it.
+   PAGE row: Established merchant community; fund civic works. They sit in the Town Council themselves, and its rulings are their own. The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not.
+   BODY card "Town Council" [seat-contested at 9a8e6e450]
+      before: “Ordinary people still bring their troubles to us.” — Finn Burke, the miller   [People tab: Finn Burke: Mills · member of Town Council]
+      after : “People are being extra friendly to anyone who might end up in charge.” — Niamh O'Leary, the brewer   [People tab: Niamh O'Leary: Brewery · member of Craft Guilds]
+   FACTION card "Merchant Guilds" [seat-contested at 9a8e6e450]
+      before: “Families are careful which side their young ones are seen with.” — Peig O'Gorman, the garrison commander   [People tab: Peig O'Gorman: Barracks · third of Military/Guard]
+      after : “Families are careful which side their young ones are seen with.” — Peig O'Gorman, the garrison commander   [People tab: Peig O'Gorman: Barracks · third of Military/Guard]   (unchanged)
+
+=== C dp-city-51 Dzibtlan (city) | the body: Merchant Guild Council | the ruling faction: Merchant Guilds | glance: Critical. The seat could fall
+   PAGE The powerMerchant Guild Council (suppressed)
+   PAGE Seat held byMerchant Guilds holds the governing seat.
+   PAGE The seatHunab Ek, the senior guild master and Master of the Guilds
+   PAGE Public legitimacy: 38Contested
+   PAGE Stability: Fractured — no stable governing authority
+   PAGE web: Merchant Guild Council×Merchant Guilds :: The Merchant Guild Council is the office here, and the Merchant Guilds hold it.
+   PAGE Rule and succession: Everyone at Dzibtlan can see the Merchant Guild Council could lose the hall, and the Guard has not yet moved to take it.
+   PAGE row: Merchants with local reach; a consistent civic presence without yet being the dominant commercial voice. They sit in the Merchant Guild Council themselves, and its rulings are their own.
+   BODY card "Merchant Guild Council" [seat-doubted at 9a8e6e450]
+      before: “Ordinary people still bring their troubles to us.” — Tezozomoc Chuc, the banker   [People tab: Tezozomoc Chuc: Banking houses · member of Merchant Guild Council]
+      after : “People still help each other, whatever the people in charge say.” — Daniyya Chel, the innkeeper   [People tab: Daniyya Chel: Inns and taverns (district) · member of Merchant Guilds]
+   FACTION card "Merchant Guilds" [seat-doubted at 9a8e6e450]
+      before: “We pay the Merchant Guild Council what's asked and get nothing back but orders.” — Night Tun, the ropemaker   [People tab: Night Tun: Ropemaker · member of Merchant Guild Council]
+      after : “We pay the Merchant Guild Council what's asked and get nothing back but orders.” — Night Tun, the ropemaker   [People tab: Night Tun: Ropemaker · member of Merchant Guild Council]   (unchanged)
+
+=== C dp-city-109 Schwarzwalde (city) | the body: City Council | the ruling faction: Merchant Guilds | glance: Holding
+   PAGE The powerCity Council (significant)
+   PAGE Seat held byMerchant Guilds holds the governing seat.
+   PAGE The seatPetrissa Krause, the senior guild master and Lord Mayor
+   PAGE Public legitimacy: 68Approved
+   PAGE Stability: Stable
+   PAGE Rule and succession: Schwarzwalde has people who would take the hall if they could. For now they cannot, and everyone involved knows it.
+   BODY card "City Council" [seat-contested at 9a8e6e450]
+      before: “Saying no to the people in charge may cost us later.” — Gertrud Maier, the customs collector   [People tab: Gertrud Maier: Customs house · member of City Council]
+      after : “Everyone is courting support, and nobody more than the City Council.” — Quirinus Fuchs, the luxury merchant   [People tab: Quirinus Fuchs: Luxury goods quarter · member of Merchant Guilds]
+   FACTION card "Merchant Guilds" [seat-contested at 9a8e6e450]
+      before: “Families who back the wrong side are losing work over it.” — Radbot Vogel, the prison warden   [People tab: Radbot Vogel: Large prison · member of City Council · member of Military/Guard]
+      after : “Families who back the wrong side are losing work over it.” — Radbot Vogel, the prison warden   [People tab: Radbot Vogel: Large prison · member of City Council · member of Military/Guard]   (unchanged)
+
+=== C dp-city-141 Zhongling (city) | the body: City Council | the ruling faction: Merchant Guilds | glance: Holding
+   PAGE The powerCity Council (significant)
+   PAGE Seat held byMerchant Guilds holds the governing seat.
+   PAGE The seatXu Zheng, the senior guild master and Lord Mayor
+   PAGE Public legitimacy: 68Approved
+   PAGE Stability: Stable
+   PAGE Rule and succession: A visitor at Zhongling hears more than one name spoken about the hall, and the one with the most weight behind it is the City Council.
+   PAGE row: Established merchant community; fund civic works. They sit in the City Council themselves, and its rulings are their own.
+   BODY card "City Council" [seat-contested at 9a8e6e450]
+      before: “Every side wants our help, and nobody wants to pay for it.” — Jae Suzuki, the printer   [People tab: Jae Suzuki: Printing house · member of Merchant Guilds · member of City Council]
+      after : “Nothing gets decided while they fight over the seat, and trade waits.” — Xia Nakamura, the sawyer   [People tab: Xia Nakamura: Sawmill · member of Merchant Guilds]
+   FACTION card "Merchant Guilds" [seat-contested at 9a8e6e450]
+      before: “Brothers on different sides still eat at the same table.” — Hanako Yamaguchi, the senior abbess   [People tab: Hanako Yamaguchi: Multiple monasteries · second of Religious Authorities]
+      after : “Brothers on different sides still eat at the same table.” — Hanako Yamaguchi, the senior abbess   [People tab: Hanako Yamaguchi: Multiple monasteries · second of Religious Authorities]   (unchanged)
+
+=== C dp-metropolis-35 Ioannochorion (metropolis) | the body: Ducal Governorship | the ruling faction: Noble Houses | glance: Holding
+   PAGE The powerDucal Governorship (significant)
+   PAGE Seat held byNoble Houses holds the governing seat.
+   PAGE The seatMichael Kantakouzenos, the governor
+   PAGE Public legitimacy: 58Tolerated
+   PAGE Stability: Stable
+   PAGE Rule and succession: Nobody at Ioannochorion has moved against the Ducal Governorship, because nobody who wants the hall is heavy enough to take it.
+   PAGE row: Noble families with hereditary land rights and traditional privileges; active in civic politics and competitive with merchant capital. They sit in the Ducal Governorship themselves, and its rulings are their own. Still ahead of merchant interests in real influence, for now. They know the gap is narrowing and are arranging marriages accordingly.
+   BODY card "Ducal Governorship" [seat-contested at 9a8e6e450]
+      before: “Rulers change. We don't.” — Achilles Philanthropenos, the castellan   [People tab: Achilles Philanthropenos: Citadel · member of Military/Guard · member of Ducal Governorship]
+      after : “Rivals for the seat are meeting quietly, people say.” — Michael Zonoras, the collier   [People tab: Michael Zonoras: Charcoal burner · second of Craft Guilds]
+   FACTION card "Noble Houses" [seat-contested at 9a8e6e450]
+      before: (no quote)
+      after : (no quote)   (unchanged)
+
+=== C dp-metropolis-69 Waldkirche (metropolis) | the body: Grand Council | the ruling faction: Merchant Guilds | glance: Holding
+   PAGE The powerGrand Council (significant)
+   PAGE Seat held byMerchant Guilds holds the governing seat.
+   PAGE The seatFrieda Waldmann, the exchange master and Lord Mayor
+   PAGE Public legitimacy: 58Tolerated
+   PAGE Stability: Stable
+   PAGE Rule and succession: A visitor at Waldkirche hears more than one name spoken about the hall, and the one with the most weight behind it is the Grand Council.
+   BODY card "Grand Council" [seat-contested at 9a8e6e450]
+      before: “Saying no to the people in charge may cost us later.” — Roswitha Wolf, the grove elder   [People tab: Roswitha Wolf: Elder Grove Council · member of Religious Authorities · member of Grand Council]
+      after : “Families are careful which side their young ones are seen with.” — Elfriede Adler, the chancellor   [People tab: Elfriede Adler: Academy of magic · second of Arcane Orders]
+   FACTION card "Merchant Guilds" [seat-contested at 9a8e6e450]
+      before: “All the gifts and favours are costing everyone.” — Hildegard Neu, the arena master   [People tab: Hildegard Neu: Colosseum/arena · third of Grand Council · member of Noble Houses]
+      after : “All the gifts and favours are costing everyone.” — Hildegard Neu, the arena master   [People tab: Hildegard Neu: Colosseum/arena · third of Grand Council · member of Noble Houses]   (unchanged)
+
+=== C dp-metropolis-135 Dar-al-pur (metropolis) | the body: Ducal Governorship | the ruling faction: Noble Houses | glance: Holding
+   PAGE The powerDucal Governorship (significant)
+   PAGE Seat held byNoble Houses holds the governing seat.
+   PAGE The seatHassan al-Jabbar, the governor
+   PAGE Public legitimacy: 58Tolerated
+   PAGE Stability: Stable
+   PAGE Rule and succession: A visitor at Dar-al-pur hears more than one name spoken about the hall, and the one with the most weight behind it is the Ducal Governorship.
+   BODY card "Ducal Governorship" [seat-contested at 9a8e6e450]
+      before: “Whoever's in charge, we'll still be here doing our work.” — Ghulam al-Dimashqi, the watch commander   [People tab: Ghulam al-Dimashqi: Professional city watch · member of Military/Guard · member of Ducal Governorship]
+      after : “People hope the losing side is treated kindly when it's over.” — Saida al-Isfahani, the fortune teller   [People tab: Saida al-Isfahani: Charlatan fortune tellers]
+   FACTION card "Noble Houses" [seat-contested at 9a8e6e450]
+      before: “More promises. Nothing done.” — Razan ibn Battuta, the sawyer   [People tab: Razan ibn Battuta: Sawmill · member of Merchant Guilds]
+      after : “More promises. Nothing done.” — Razan ibn Battuta, the sawyer   [People tab: Razan ibn Battuta: Sawmill · member of Merchant Guilds]   (unchanged)

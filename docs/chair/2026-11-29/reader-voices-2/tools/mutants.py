@@ -46,7 +46,7 @@ MUTANTS = [
     # ── THE CURES OF V-9 (added at fb28eb1f8): each new rule must be held by a test ──
     ('V9-1:data-word-dropped', SD, "welcoming: { text: 'Their people always turn out to help when something\\'s needed.', power: ['an organised body'] },", "welcoming: { text: 'Their people always turn out to help when something\\'s needed.' },"),
     ('V9-2:governments-ignored', CW, "  if (w.governments && !governments.some((g) => /** @type {ReadonlyArray<string>} */ (w.governments).includes(g))) return false;\n", ""),
-    ('V9-2:governments-on-every-card', CO, "      governments: isRuler ? governments : [],\n", "      governments,\n"),
+    ('V9-2:governments-on-every-card', CO, "      governments: isSeat ? governments : [],\n", "      governments,\n"),
     ('V9-2:steward-moved-to-the-table', CW, "'mayor_and_council',\n  'guild_governance', 'guild_consortium', 'merchant_oligarchy', 'city_state_government', 'democratic_assembly']);\n/** One elder by name does not talk it through until all agree (household_elder, village_elder). */\nexport const NOT_TABLE_GOVERNMENTS = Object.freeze(['lord_s_reeve', 'lord_s_steward', ", "'mayor_and_council', 'lord_s_steward',\n  'guild_governance', 'guild_consortium', 'merchant_oligarchy', 'city_state_government', 'democratic_assembly']);\n/** One elder by name does not talk it through until all agree (household_elder, village_elder). */\nexport const NOT_TABLE_GOVERNMENTS = Object.freeze(['lord_s_reeve', "),
     ('V9-3:rising-6-not-anyone', SD, "    { id: 'SAID.crisis.rising.6', speaker: ['anyone'],", "    { id: 'SAID.crisis.rising.6', speaker: ['not-seat'],"),
     ('V9-4:inn-9-takes-a-card-word', SD, "        welcoming: { text: 'Strangers get the same welcome as anyone else here.' },", "        welcoming: { text: 'Strangers get the same welcome as anyone else here.', card: ['lodging'] },"),
@@ -70,6 +70,13 @@ MUTANTS = [
     ('R1eq:D-own-card-speaks', CO, "pools: criminal || occupierPowers.has(name) ? [] : [`power.${state}`],", "pools: criminal ? [] : [`power.${state}`],"),
     ('R1eq:C-losers-kept', CO, "    for (const p of losesPowers) causePowers.delete(p);\n", ""),
     ('R1eq:occupier-rule-off', CO, "const exclude = ['seat-doubted', 'seat-captured'].includes(state)\n      ? new Set(npcs.filter((n) => [...gainers].some((p) => holdsMembership(n, p))).map((n) => str(n.id))) : new Set();", "const exclude = new Set();"),
+    # V-9 (10) at 9a8e6e450: both rows of a split seat are of the seat
+    ('V9-10a:body-card-not-of-the-seat', CO, "const isSeat = isRuler || seatNames.has(name);", "const isSeat = isRuler;"),
+    ('V9-10b:depends-reads-own-row', VP, "case 'depends': return card.power ? !ofPower && !(seatNames.has(card.power) && ofSeat)", "case 'depends': return card.power ? !ofPower"),
+    ('V9-10c:seat-names-body-only', CO, "const seatNames = new Set([ruler ? str(ruler.name) : '', seatName].filter(Boolean));", "const seatNames = new Set([seatName].filter(Boolean));"),
+    ('V9-10d:governments-ruler-row-only', CO, "      governments: isSeat ? governments : [],\n", "      governments: isRuler ? governments : [],\n"),
+    ('V9-10e:not-member-reads-both-rows', VP, "case 'not-member': return !!card.power && !ofPower;", "case 'not-member': return !!card.power && !ofPower && !(seatNames.has(card.power) && ofSeat);"),
+    ('V9-10f:rule-tension-open-to-the-seat', CO, "    if (group === 'rule') for (const m of seatMembers) exclude.add(m);\n", ""),
 ]
 
 def sh(cmd, **kw):

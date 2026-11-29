@@ -1,7 +1,8 @@
-# READER VOICES 2 mutant `ruin-filter-off` against 3fad8a1c6 (src/domain/voices/cardsOf.js); apply with `git apply`, run the voices test files, restore with `git checkout -- src/domain/voices/cardsOf.js`
+diff --git a/src/domain/voices/cardsOf.js b/src/domain/voices/cardsOf.js
+index 94b77c024..3eb8a8e61 100644
 --- a/src/domain/voices/cardsOf.js
 +++ b/src/domain/voices/cardsOf.js
-@@ -192,7 +192,7 @@
+@@ -192,7 +192,7 @@ export function cardsOf(settlement, options = {}) {
    // roster stamped inactive (`institutions/institutionRoster.js`): it has no card, and lends no speaker by its house (its
    // people's own cards fall silent `house-ruined`, no liar speaks for it (`voicePlan.js :: liarOf`), and no tradition keeps it
    // (`traditions/traditionDescription.js` names the live houses alone)
