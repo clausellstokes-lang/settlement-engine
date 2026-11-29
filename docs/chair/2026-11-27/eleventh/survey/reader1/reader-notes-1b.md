@@ -1231,3 +1231,20 @@ Scratch: `scripts/an-orgtell.mjs` (function level, all 1,800), `tools/hYcore.jsx
   dp-metropolis-89: FIVE OF FIVE. (ii) beside #4 "...no gang has formed..." in dp-city-147 and dp-metropolis-120; (ii) beside #1
   "Nothing much happens to people..." in 8 towns, #2 in 2, #3 in 3. The stored sentence beside #4 in 13 towns (five of them hold
   an organised criminal POWER and no house: dp-city-3, -82, -90, -126, dp-metropolis-31).
+
+## TABLE's S-D DELTA ON RENDERED PAGES (110c28820 against 436129b01; EVERY town TABLE's S-D moves at the stamp, C 37 | V 41, and every twentieth town as a control: 82 | 87 births, every surface; `scripts/an-diff.mjs out/s-TA-<P> out/s-TB-<P> <P> table`)
+- RECORDS MOVED 0 of 82 | 0 of 87 (and 0 of 1,800 by the full births above).
+- LINES THAT DIFFER (lines / towns):
+  | surface | U2 | U3 | else |
+  |---|---|---|---|
+  | the owner's tabs | C 33 / 29, V 25 / 22 (one of V's the sentence of dp-village-58's tile, empty on the base) | C 8 / 8, V 19 / 19 | 0 |
+  | a fresh shared page | the same | the same | 0 |
+  | the PDF's chapters | the same, and the heading "The standing of living" that comes with dp-village-58's sentence | the same | 0 |
+  | Foundry, Tonight, a reader's Tonight, Session Mode | 0 | 0 | 0 |
+- THE CONTROLS (45 | 46 towns no unit moves): 0 lines differ. Every moved town shows its line; no moved town is silent.
+- **LINES NO UNIT EXPLAINS: 0.** TABLE's figures (U2 33 | 25, U3 8 | 19, empties 0, dp-village-58's tile filled) on every surface
+  that prints them. Where they print: the Daily Life tab (the standing of living) and the Economics tab's prosperity header, the
+  PDF's "Identity & Daily Life" chapter.
+- (A note on my own tool: the function-level sentences carry the word "town" where a page prints the tier's own word; the
+  explainer first listed 81 | 64 such lines as unexplained until it matched them by tier word. Every one was in a town already on
+  the moved list.)
