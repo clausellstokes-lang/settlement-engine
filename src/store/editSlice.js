@@ -970,8 +970,9 @@ function recordDecrees(record) {
 }
 
 /**
- * The generation config a save stored: the record's own `_config` first (K11, below), the library row's `config`
- * second (the estate's own bridge reads it, `campaignContentBindingSession.js:47`), an empty bag last; what it returns carries the record's name as `customName` (K2-11 amended, below).
+ * The generation config a save stored, read where the estate's own bridge reads it
+ * (`campaignContentBindingSession.js:47`): the library row's `config` first, the record's own
+ * `_config` second, an empty bag last; what it returns carries the record's name as `customName` (K2-11 amended, below).
  * WHY `name` AND NOT `customName`: the rename writes both, a born town's name is its seed's own draw, and `name on settlement` is a
  * key the generator writes, where `customName` on a config is one the observed-shape corpus never carries (a read it could not judge).
  *
@@ -988,12 +989,7 @@ export function storedConfigFor(state, saveId, record) {
     .find((entry) => String(/** @type {{id?: unknown}} */ (entry)?.id ?? '') === saveId);
   const stored = isPlainObject(row) ? row.config : undefined;
   const embedded = /** @type {{_config?: unknown}} */ (record)?._config;
-  // ⭐ K11 (point 124c; the twelfth chair, 18:48 UTC on 2026-11-29): THE RECORD's RAW `_config` FIRST, THEN THE COLUMN. The
-  //    gallery map import writes the column as the RESOLVED config, which is never a valid generation input
-  //    (`assembleSettlement.js`): a tick re-derived from it forced the emergent stress and wrote the resolved config into the
-  //    record's raw `_config`. On every other create road the column IS the record's `_config` (measured), so they read the
-  //    same; a row already imported is cured on read, never rewritten. A record with no `_config` reads the column.
-  const base = isPlainObject(embedded) ? embedded : (isPlainObject(stored) ? stored : {});
+  const base = isPlainObject(stored) ? stored : (isPlainObject(embedded) ? embedded : {});
   // ⭐ K2-11 AMENDED (point 124c; the twelfth chair, 04:30 UTC on 2026-11-29): A TOWN's NAME IS THE RECORD's; A STORED CONFIG
   //    NEVER OVERRULES IT. The column is still preferred (a map import's inputs do not change), but what is returned carries the
   //    record's own `name` as its `customName`: the rename writes the record (its name and both config homes) and leaves the
