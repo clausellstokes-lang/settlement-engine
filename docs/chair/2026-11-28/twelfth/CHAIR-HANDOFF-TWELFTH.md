@@ -561,3 +561,7 @@ being executed; TOLD TO THE OWNER as not yet fully measured. On the prerelease l
   `couldSay` asks with `taken`; `speak()` draws before it counts and spends.** **LEAK: the reader holds 6c part of the cure (9 of
   119 towns without it); LL-7's names narrowed to roster houses hidden whole (the patch withheld too much through default-hidden
   lists); PATCH 6 REVISION 4 owed; "patch 7" (the seed's oracle) measured after it.**
+- 05:01 UTC on 2026-11-29: **"PATCH 7" MEASURED: 7a (the entropy, one line) goes with the cure as its own delta; its landing step is the owner's (two
+  edge bundles go stale). The stretched served id is NOT built for production (it would change every shared page once, maps
+  among them). FOUND BY THE WAY: A SHARED TOWN's MAP IS NOT THE OWNER's MAP today (2 of 12 equal): TELL THE OWNER; on the prerelease
+  list; the ids' design takes it.** TABLE at e9758f9f6: its four reds cured; 31 of 34 pool walkers green, 3 the line's.

@@ -44,3 +44,20 @@ a finding of its own; the leak's builder measures whether production serves them
 towns already public from a guessable seed: no cure short of telling their owners; a count query without reading content.
 **"PATCH 7", A MEASURE ONLY** (the leak's builder, master's code, patch 6 and 6c untouched): 7a the entropy; the served id
 stretched on the public roads (what reads it; whether Postgres can; twins equal); the hidden face ids dropped with the house.
+
+## "PATCH 7" MEASURED ON MASTER BY THE LEAK's BUILDER (05:01 UTC on 2026-11-29; its own run on db832c892, a scratch copy); RULED
+**(1) 7a, the entropy:** one line, `prng.js` `SEED_ENTROPY_LEN` 6 to 13 (about 67 bits; a mint from 17 to 24 characters); 24
+fixed-seed births byte-equal; the seed, clock and entropy censuses green. RED: two edge bundles (`aiCharter`, `aiOutputSchema`)
+carry `prng.js` and go stale: rebuilding them is the landing's step, the owner's. No migration. **RULED: 7a GOES WITH THE CURE as
+its own tiny delta, after patch 6's revision 4.**
+**(2) the stretched served id: NOT BUILT FOR PRODUCTION.** No page prints the id, but IT SEEDS A READER's CONTENT wherever `_seed`
+is absent: Traditions 253 of 324 lines move, Defense 18 of 967, the town map v1 12 of 12 and v2 8 of 12, interiors 12 of 12 (24
+towns, 18 tabs): every shared town's reader page would change once. And 160 rounds cost an attacker 0.13 ms natively: about 2,560
+are needed to match a 2 ms regeneration (client 35 ms, SQL 3.8 ms). Links, slugs and likes ride the row's uuid and `public_slug`
+(PLAUSIBLE). It goes to W-10's design.
+**(3) face ids:** production serves NO id for a hidden house or power (60 births; 106 houses hidden): the trap is the line's tree
+only. Master leaves 21 hidden catalogue ids in 10 towns' economy; patch 6 removes them.
+**A FAULT OF TODAY's PRODUCT, FOUND BY THE WAY: A READER's v2 TOWN MAP EQUALS THE OWNER's ON 2 OF 12 TOWNS** (the reader's page seeds
+the map from the served id, the owner's from `_seed`): the players see another map than the DM. The line's, with the ids:
+IDS-DESIGN confirms and counts it; the requirement: whatever seeds a view-time draw is the same value on both pages and is not
+the seed.
