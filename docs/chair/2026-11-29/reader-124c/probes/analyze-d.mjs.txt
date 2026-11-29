@@ -2,11 +2,12 @@
 // every moved line: K10 (a doubled role dropped), K5 (a non-ASCII-initial town's desk fills now print), else UNEXPLAINED.
 import { readFileSync, writeFileSync } from 'node:fs';
 const SP = process.argv[2];
-const rd = (f) => readFileSync(`${SP}/${f}`, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const rd1 = (f) => { try { return readFileSync(`${SP}/${f}`, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)); } catch { return []; } };
+const rd = (f) => [...rd1(f), ...rd1(f.replace(/^d-/, 'd2-'))];
 const rows = JSON.parse(readFileSync(`${SP}/d-rows-all.json`, 'utf8'));
 const why = new Map(rows.map((r) => [`${r.P}:${r.seed}`, r.why]));
-const T = new Map(rd('d-tip.jsonl').map((r) => [`${r.P}:${r.seed}`, r]));
-const B = new Map(rd('d-base.jsonl').map((r) => [`${r.P}:${r.seed}`, r]));
+const T = new Map(); for (const r of rd('d-tip.jsonl')) if (!T.has(`${r.P}:${r.seed}`)) T.set(`${r.P}:${r.seed}`, r);
+const B = new Map(); for (const r of rd('d-base.jsonl')) if (!B.has(`${r.P}:${r.seed}`)) B.set(`${r.P}:${r.seed}`, r);
 const commonPrefix = (a, b) => { let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i += 1; return i; };
 const commonSuffix = (a, b, p) => { let i = 0; while (i < a.length - p && i < b.length - p && a[a.length - 1 - i] === b[b.length - 1 - i]) i += 1; return i; };
 /** K10: the came line is the gone line with a role removed that the gone line also holds in brackets */

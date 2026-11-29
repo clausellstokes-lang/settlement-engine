@@ -100,7 +100,37 @@ These run through the real `loadCampaigns` delegate and `runCampaignLoad`.
 - "Born towns' ticks unmoved" holds only with that key set aside.
 - **No third road** writes a save row's `config` differently. By grep of every `saves.save` caller, the lineage birth's column is its `_config`.
 
-## (d) K5 AND K10 ON RENDERED PAGES: see the end of this file (the run is in flight)
+## K6 AND K2-10 (CONFIRMED)
+### K6, on the product's own road
+The road is the persisted anonymous draft, `mergePersistedState`; 3 towns, each with its id and seed removed:
+- **The tip:** the draft is adopted holding the derived id, the rename keeps it, and the next load's normalize keeps it.
+  - Lines beyond the name: 0, 0 and 2.
+  - The 2 are a "Patron deity" block that my raw before-page lacks and the normalized after-page has: a normalize difference, not a re-deal (PLAUSIBLE).
+- **The base:** adopted id-less, re-identified after the rename: 39, 35 and 48 lines beyond the name.
+
+### K2-10, through the real store (a draft, active town with an AI copy; 3 towns)
+- **Two town renames back to back:** the copy ends at the last name (10 leaves), with no earlier name. The base loses both.
+- **A town rename and a power rename together:** both land. The base loses the town's.
+- **A person's rename by `renameNPC`:** the copy follows (2 of 2 towns where the rename applied). The base keeps the old name.
+
+### A NOTE
+`editSlice.js :: storedConfigFor`'s K2-11-amended block still says "The column is still preferred", and STATE.md says the same. Under K11 the record's `_config` comes first.
+
+## (d) K5 AND K10 ON RENDERED PAGES (CONFIRMED: 162 born towns, base against tip, 0 render errors)
+### The towns and the surfaces
+- **The towns:** every non-ASCII-initial town (17), every town with a bracketed person (128, 3 of them shared with the 17), and 20 controls.
+- **Per town:** the owner's page (every tab and disclosure), the shared page, the PDF's text and the Foundry files. The analyzer is `probes/analyze-d.mjs.txt`.
+
+### The result
+- **37 towns move:** all 17 K5 towns and 20 K10 towns (the tail's 8 + 12).
+- **125 towns are unmoved**, the 20 controls among them.
+- **Every moved line is explained:**
+  - **K10, 77 pairs:** each line that comes is the line that went with the duplicated role taken out.
+  - **K5, 667 lines on the 17 towns:**
+    - 345 lines that come carry the town's name;
+    - the other 232 lines that come are the headings and chips of the desk blocks that now print: "Rule and succession", "The shape of authority", "Crime and the hall", "The place", the ruler chip without "Contested";
+    - the 90 lines that go are the unnamed fallbacks ("Debts run up in one house here ...", "Above everything else ...") and the coup chip.
+- **0 unexplained lines.**
 
 ## (e) THE TIP's NAMED LIMITS (CONFIRMED unless marked)
 - **K2-8 is WIDER than stated.**

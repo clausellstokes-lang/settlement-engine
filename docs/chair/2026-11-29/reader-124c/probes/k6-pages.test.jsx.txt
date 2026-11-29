@@ -1,0 +1,57 @@
+/** @vitest-environment jsdom */
+// READER 124c, K6 by execution: an id-less, seed-less record (an old import's shape) renamed by the product's writer
+// (`renameTownInRecord`, the one place every town rename passes), its owner's page rendered before and after; the lines
+// that differ BEYOND THE NAME (the new name put back) are a re-deal. Run on the tip and on d41511438. Plus the persisted
+// anonymous draft's adoption (`mergePersistedState`): the id it is adopted with.
+import { it, vi, expect } from 'vitest';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
+import { appendFileSync } from 'node:fs';
+
+const mocks = vi.hoisted(() => ({ store: {} }));
+vi.mock('../src/store/index.js', () => {
+  const useStore = (selector) => (selector ? selector(mocks.store) : mocks.store);
+  useStore.subscribe = () => () => {}; useStore.getState = () => mocks.store; useStore.setState = () => {};
+  return { useStore, default: useStore };
+});
+vi.mock('../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false }));
+vi.mock('../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }));
+vi.mock('../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+
+import OutputContainer from '../src/components/OutputContainer.jsx';
+import { generateSettlementPipeline } from '../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../src/domain/density/densityCreateBoundary.js';
+import { renameTownInRecord } from '../src/domain/townRename.js';
+import { normalizeSettlement } from '../src/domain/normalizeSettlement.js';
+import { mergePersistedState } from '../src/store/persistMerge.js';
+import { storeFor, walkDossier } from '../tests/components/pageCensusWalk.shared.mjs';
+
+window.matchMedia = Object.assign(vi.fn((q) => ({ media: q, matches: false, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {} })), { SF_CONTROLLED: true });
+if (!window.ResizeObserver) window.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
+if (!window.IntersectionObserver) window.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } };
+window.scrollTo = () => {}; window.HTMLElement.prototype.scrollIntoView = () => {};
+const NEW = 'Morrowfen';
+async function page(town) { mocks.store = storeFor(town, () => vi.fn()); const r = render(<OutputContainer settlement={town} />); const v = await walkDossier(r.container, { fireEvent, waitFor, expect }); cleanup(); return v; }
+
+it('k6', async () => {
+  await loadGenerationLawPayloads();
+  for (const [seed, cfg] of JSON.parse(process.env.TOWNS)) {
+    const born = generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+    const { id: _i, _seed: _s, ...idless } = born; // no stored id, no seed: the content hash of the NAME is its id
+    const old = idless.name;
+    // THE PRODUCT's ROAD (K6-MEASURE): the persisted anonymous draft adopted by `mergePersistedState` (the one load road
+    // that did not normalize), the page as it opens; then the rename, then the NEXT LOAD (the normalize every load runs)
+    const adopted = mergePersistedState({ anonDraft: { settlement: idless, lastSeed: null } }, { settlement: null }).settlement;
+    const before = await page(adopted);
+    const renamed = renameTownInRecord(adopted, old, NEW);
+    const after = await page(normalizeSettlement(renamed));
+    let beyond = 0; const ex = [];
+    for (const k of new Set([...Object.keys(before), ...Object.keys(after)])) {
+      const B = new Set(before[k] || []); const A = (after[k] || []).map((l) => l.split(NEW).join(old));
+      for (const l of A) if (!B.has(l)) { beyond += 1; if (ex.length < 3) ex.push(`${k}: ${l.slice(0, 140)}`); }
+    }
+    // the persisted anonymous draft (an envelope holding the same id-less record)
+    let draftId = null;
+    try { const merged = mergePersistedState({ anonDraft: { settlement: idless, lastSeed: null, createdAt: Date.now() } }, { settlement: null }); draftId = merged?.settlement?.id ?? null; } catch (e) { draftId = `threw ${String(e).slice(0, 80)}`; }
+    appendFileSync(process.env.OUT, `${JSON.stringify({ seed, old, storedIdAfterRename: renamed.id ?? null, adoptedId: adopted?.id ?? null, normalizedBefore: normalizeSettlement(idless).id, normalizedAfter: normalizeSettlement(renamed).id, beyondTheName: beyond, ex, draftId })}\n`);
+  }
+}, 3600000);

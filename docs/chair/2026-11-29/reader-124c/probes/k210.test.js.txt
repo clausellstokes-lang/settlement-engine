@@ -1,0 +1,49 @@
+/** @vitest-environment jsdom */
+// READER 124c, K2-10 by execution through the real store: the AI copy of a saved, active, DRAFT town after (1) two town
+// renames issued back to back (A->B->C, as one commit's renames reach the store), (2) a town rename then a power rename in
+// the same tick, (3) a person's rename by the store's `renameNpc`: every name the copy holds afterwards.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+
+vi.mock('../src/lib/auth.js', () => ({ auth: new Proxy({}, { get: () => vi.fn(() => Promise.resolve({ data: { session: null } })) }), RECOVERY_RATE_LIMITED: 'x' }));
+vi.mock('../src/lib/sessionClient.js', () => ({ startValidation: vi.fn(() => () => {}), claimSession: vi.fn(() => Promise.resolve(null)) }));
+vi.mock('../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: new Proxy({}, { get: () => vi.fn() }), EVENTS: new Proxy({}, { get: (_t, k) => String(k) }), EVENT_CLASS: {}, markAnonGenerated: vi.fn(), hasPriorAnonGeneration: vi.fn(() => false) }));
+
+import { useStore } from '../src/store/index.js';
+import { generateSettlementPipeline } from '../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../src/domain/density/densityCreateBoundary.js';
+import { clone, wordRe } from './lib.mjs';
+
+const settle = async (ms = 150) => { for (let i = 0; i < 8; i += 1) await new Promise((r) => setTimeout(r, 0)); await new Promise((r) => setTimeout(r, ms)); for (let i = 0; i < 8; i += 1) await new Promise((r) => setTimeout(r, 0)); };
+const count = (v, n) => (JSON.stringify(v).match(wordRe(n, 'gu')) || []).length;
+
+it('k2-10', async () => {
+  await loadGenerationLawPayloads();
+  const out = [];
+  for (const [seed, cfg] of JSON.parse(process.env.TOWNS)) {
+    const born = generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+    const A = born.name; const person = born.npcs?.[1]?.name; const powerName = born.powerStructure?.factions?.[0]?.faction || born.powerStructure?.factions?.[0]?.name;
+    const ai = { aiSettlement: { name: A, summary: `${A} is quiet. ${person} keeps the ${A} ledger. ${powerName} rules ${A}.` }, aiDailyLife: { dawn: `${A} wakes; ${person} opens the gate.` } };
+    const row = { id: `k210-${seed}`, name: A, settlement: born, tier: born.tier, config: born._config ? clone(born._config) : null, campaignState: { phase: 'draft', eventLog: [], locks: {} }, aiData: ai };
+    const seedStore = async () => { localStorage.clear(); await useStore.getState().loadCampaigns(); useStore.setState((s) => { s.savedSettlements = [clone(row)]; s.campaigns = []; s.campaignsLoaded = true; s.activeSaveId = row.id; s.settlement = clone(born); s.phase = 'draft'; s.aiSettlement = clone(ai.aiSettlement); s.aiDailyLife = clone(ai.aiDailyLife); s.auth = { ...s.auth, tier: 'premium', user: { id: 'u-reader' } }; }); await settle(0); };
+    const aiOf = () => { const st = useStore.getState(); return { row: st.savedSettlements[0].aiData, view: { aiSettlement: st.aiSettlement, aiDailyLife: st.aiDailyLife } }; };
+    const rec = { seed, A, person, powerName };
+    // (1) two town renames back to back
+    await seedStore();
+    useStore.getState().renameSettlement(row.id, 'Morrowfen'); useStore.getState().renameSettlement(row.id, 'Ölbrück'); await settle();
+    rec.twoTown = { A: count(aiOf(), A), Morrowfen: count(aiOf(), 'Morrowfen'), Ölbrück: count(aiOf(), 'Ölbrück') };
+    // (2) a town rename and a power rename together
+    await seedStore();
+    useStore.getState().renameSettlement(row.id, 'Morrowfen');
+    let fr = null; try { fr = useStore.getState().renameFaction ? useStore.getState().renameFaction(0, 'The Ashen Compact') : 'no action'; } catch (e) { fr = `threw ${e}`; }
+    await settle(300);
+    rec.townPower = { A: count(aiOf(), A), Morrowfen: count(aiOf(), 'Morrowfen'), oldPower: count(aiOf(), powerName), newPower: count(aiOf(), 'The Ashen Compact'), renameFaction: typeof fr === 'object' ? 'called' : String(fr).slice(0, 40) };
+    // (3) a person's rename by the store
+    await seedStore();
+    let nr = null; try { nr = await useStore.getState().renameNPC(1, 'Odalric Venn'); } catch (e) { nr = `threw ${e}`; }
+    await settle(300);
+    rec.person = { renamed: nr, old: count(aiOf(), person), neu: count(aiOf(), 'Odalric Venn') };
+    out.push(rec);
+  }
+  appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+}, 1800000);
