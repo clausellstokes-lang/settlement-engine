@@ -13,9 +13,10 @@
  *
  * THE AUDIENCE IS STATED (S-A-4): every caller says whose page it prints (`owner` or `reader`), from the page's own
  * source (`OutputContainer`'s `publicDossier`); a caller that states none prints the description AS STORED.
- * THE SHARED PAGE (the chair's condition (3)): a reader's page re-answers ONLY a set whose every atom reads what no veil
- * address reaches (the config's terrain, the stress record's crisis: `SHARE_SAFE_DIMENSIONS`); a set that reads the
- * roster (the docks, the walls, a gate) prints there AS STORED, so no re-answer lets a reader count a hidden house.
+ * THE SHARED PAGE (S-E-2, the chair's ruling of 19:55 UTC, 2026-11-28, which replaced condition (3)'s share-safe sets): a
+ * READER's page re-answers EVERY sibling set, on the FLOOR (`traditions/traditionFloor.js :: traditionFloorOf`: the record
+ * less every house a DM can hide whole, X-21e), so the docks a page lists are read and no hidden house is: the floor never
+ * moves with the DM's hides, so no re-answer is a tell. The owner's page re-answers on the record itself.
  * Read by the Institutions tab, and once for the whole-document surfaces by `printRecord.js` (S-A-2): one leaf.
  *
  * Pure: no randomness, no clock, no write.
@@ -23,7 +24,6 @@
  * @enforced-by tests/domain/display/institutionDescShown.test.js
  */
 import { DESC_VARIANT_SIBLINGS } from '../../data/institutionDescVariants.js';
-import { atomsOf, declarationOf, parseAtom } from '../facts/factVocabulary.js';
 import { factsOf } from '../facts/factsOf.js';
 import { lineOnFinal } from '../facts/lineOnFinal.js';
 import { lineText } from '../facts/drawDeclared.js';
@@ -32,18 +32,12 @@ import { speakTierNoun } from './stateProse/stateProseKernel.js';
 import { tierNounFor } from './stateProse/weaveBlock.js';
 import { traditionFloorOf } from '../traditions/traditionFloor.js';
 
-/** The fact dimensions no veil address reaches: a shared page may re-answer a set that reads only these. */
+/**
+ * The fact dimensions no veil address reaches (the config's terrain, the stress record's crisis). Since S-E-2 no rule of this
+ * leaf reads it (a reader's page re-answers every set on the floor); kept as the name the shared-page security test classifies
+ * a set by (`tests/security/institutionDescSharedPage.test.js`).
+ */
 export const SHARE_SAFE_DIMENSIONS = Object.freeze(['terrain', 'crisis']);
-
-/** @param {ReadonlyArray<unknown>} set @returns {boolean} */
-const readsOnlyShareSafe = (set) => set.every((l) => atomsOf(declarationOf(l)).every((a) => {
-  const atom = parseAtom(a.replace(/^no\s+/i, ''));
-  return !!atom && SHARE_SAFE_DIMENSIONS.includes(atom.dimension);
-}));
-
-/** The sibling sets a shared page may re-answer (read once). */
-const SHARE_SAFE_SIBLINGS = Object.freeze(Object.fromEntries(Object.entries(DESC_VARIANT_SIBLINGS)
-  .filter(([, set]) => Array.isArray(set) && readsOnlyShareSafe(set))));
 
 /**
  * @param {{ desc?: unknown } | null | undefined} inst the house as the record holds it
