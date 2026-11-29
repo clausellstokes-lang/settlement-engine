@@ -844,3 +844,13 @@ a fresh seat, RENAME-BUILD 3, takes R2 and R4.
 **19:51 UTC on 2026-11-29: R1 BUILT** by RENAME-BUILD 2: 05beb30af (red), 3dddb781d (cure), 677d49091 (key proof 900 + 900, 0 differences; HANDOVER-124b-2.md; R2-SWEEP-DRAFT.md).
 Key named `kind.commerceGuild` (a plain `guild` is the guard's planted criminal key): ACCEPTED. RENAME-BUILD 3 started (session_01ACmDYYgjD3RhSzQSNMVk38,
 Opus 5.5 high, same branch) for R2, R4, the lighting census (+3 titles) by its door, and "TIP? 124b".
+
+### 124c REOPENED: K2-12's CAMPAIGN REWRITE REACHES OTHER TOWNS' FESTIVAL NAMES (20:07 UTC on 2026-11-29)
+READER 124c's STOPPER (CONFIRMED on the real store, lived world, 16 towns): Hartstadt to "Vigil" to "Quillmarsh" rewrote 16 leaves,
+other towns' festival lines among them ("The Great Greening Vigil" to "The Great Greening Quillmarsh"; "The Great Vigil"); the same with
+"Hollow" and "Landfall". Absent on the line. Cause: `renameTownInCampaign`'s `ruleOver` reaches every member's stored sentences, and
+the shields cover people, houses, powers and quarters only. RULED NOT A LIMIT (other towns' words). The cure is ruled in general form:
+red first on the three; the shield built at rename time from EVERY proper name any member's stored record holds (found by a walker over
+the record, not a hand list), the renamed town's own name excepted; whole-word, case-sensitive, and a common noun is never rewritten, by
+test; the measure in the lived world (each town renamed to another member's stored word, then again: 0 leaves move outside the renamed
+town's references); a capitalised ordinary word in plain prose is stated as a LIMIT with its count. Sent to RENAME-TAIL.
