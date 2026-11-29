@@ -1111,3 +1111,33 @@ guards their fact.
   BAR7 safety files (737 s; the one red there before and after is the line's `safetyReaderBytes`). It is S-E-1's F5 over again
   ("the default's own direction is pinned by no behaviour"), on the leaf S-D-Y1 added: S-E-1 held the description reader's
   default and `printRecordOf`'s, not this one.
+
+## THE CHAIR's CHECK OF 00:36 UTC (read 00:57; answered 01:07): DOES A DEFAULT SHARED PAGE PRINT A LINE THAT NEEDS ORGANISED CRIME WHILE THE CRIMINAL HOUSE IS HIDDEN
+Scratch: `scripts/an-orgtell.mjs` (function level, all 1,800), `tools/hYcore.jsx` with `hYline.jsx` / `hYmaster.jsx` and `bootY.mjs`
+(a fresh shared page rendered, every view walked; the served record searched string by string); `out/Y-run-LN.json`, `out/Y-run-M.json`.
+- THE LINES (the line's pools): DS-ECO-6 v5 `[street · organised crime]` "The shadow trade at {settlement} is small, but it is not
+  casual: somebody organises it."; v4 `[ledger · crime: ≥ organized]` "Little of {settlement}'s trade goes unrecorded, but what
+  does goes through the same organised hands each time."; v0 `[no organised crime ...]` "...It is a nuisance, nothing more.";
+  DS-DEF-4 semi-organized v3 `[... rival rings ...]` "Rival crews at {settlement} are fighting over who runs the streets...".
+- THE LINE 14f4acfd7, THREE TOWNS WHOSE ONE HIDDEN HOUSE IS CRIMINAL (C dp-hamlet-76 Smuggling waypoint; C dp-village-30 Underground
+  network; C dp-city-3 Front businesses), each in three states:
+  | state | still hidden whole | the page (18 or 19 views) | the served record |
+  |---|---|---|---|
+  | as born | yes | none of the lines; the house named nowhere | `publicProse.blocks["economy:economics"].shadowEconomy.sentence`: v5 (hamlet-76, village-30), v4 (city-3) |
+  | the house given a non-criminal category | yes | the same | the same |
+  | the house off the roster, stamped again | (gone) | the same | v0 "a nuisance, nothing more" (hamlet-76, village-30); v5 (city-3) |
+  So the Economics tab does not draw the shadow-economy block for a reader, the stamp ships its rung all the same, and the
+  rung moves with the hidden house in 3 of 3: the PAGE tells nothing; the PAYLOAD tells.
+- THE COUNT ON THE LINE (function level; a house hidden whole by the default veil and no criminal house shown): v5 C 230 | V 107
+  (337); v4 C 91 | V 41 (132): 469 payloads; FINAL's two figures exactly. DS-DEF-4 semi v3 C 37 | V 28 (FINAL's 65), v5 1 | 0, v6
+  4 | 9: in the OWNER's stamp, NOT in the default share's payload (the veil removes that block's rung): 0 served. v0 is served in
+  C 79 | V 192 payloads (13 + 7 of them with a hidden house that is not an organised one). Towns with a house hidden whole by
+  default: C 402 | V 363 (exactly one: 94 | 77).
+- `origin/master` db832c892 (its own births; 180 scanned: a house hidden whole in 136, exactly one in 23; rendered: C dp-town-15
+  Front businesses, C dp-town-60 Smuggling operation, C dp-city-20 Black market): no stamp exists, the page prints none of the
+  desk lines, the payload holds none. Master's shared page prints, the same in all three states (stored economy fields): "Black
+  market / Criminal economy / Operational" (dp-town-15, Economics); "Smuggling Network Revenue: An estimated 12% of economic
+  activity flows through unofficial channels: smuggling margins, contraband networks, and protection rackets..." (dp-town-60),
+  "Merchant Guilds vs Thieves' Guild" (Overview), "Backs: Thieves' Guild ..." (Institutions). The line's page prints the like (C
+  dp-city-3's chain row; "the criminal network" among dp-hamlet-76's powers; "Criminal opportunity: Elevated").
+- NOT RUN: any server path. A first run of the count ended after C with exit 0 and no V (not explained); V was run again alone.
