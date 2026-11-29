@@ -587,3 +587,23 @@ describe('(o) a power renamed to a families\' name keeps the families verdict it
     expect(guardLineUnderTheLaw(FAMILIES_LINE, served(after)), 'the served').toBe(guardLineUnderTheLaw(FAMILIES_LINE, served(rec)));
   }, HEAVY);
 });
+
+// (p) R2 (the chair's ruling (1), 20:17 UTC on 2026-11-29: `kind.form`): seat/holderOfSeat.js :: holderOf read the seat's FORM
+// (the governing power's name) as a key of the seat table: `formKindOf(form)` for the office's kind, and APPOINTED_SEAT_FORMS
+// for R5 (a seat sent by another). Renamed, a Feudal Stewardship read as no form: its office kind fell to the power's own
+// (noble -> government) and its rule from R5 to R4 (every Feudal Stewardship town, owner's and served). The governing power's
+// stored `kind.form` ({ row, family }: classes, never the name) answers first; it travels.
+import { holderOf } from '../../src/domain/seat/holderOfSeat.js';
+
+describe('(p) the seat\'s form keeps through the DM\'s rename of the governing power', () => {
+  test('C dp-thorp-21\'s Feudal Stewardship renamed: the seat holder\'s rule and office kind are the born ones, owner\'s and served', async () => {
+    const rec = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-21', customContent: {} });
+    expect(nameOf(governingFactionOf(rec)), 'the born seat is a Feudal Stewardship (not vacuous)').toBe('Feudal Stewardship');
+    const seat = (/** @type {any} */ s, /** @type {'owner'|'reader'} */ audience) => { const h = holderOf(s, { audience }); return [h.rule, h.kind]; };
+    expect(seat(rec, 'owner'), 'the born holding (not vacuous)').toEqual(['R5', 'noble']);
+    const after = await renameEvery(rec);
+    expect(seat(after, 'owner'), 'the owner\'s').toEqual(seat(rec, 'owner'));
+    expect(seat(after, 'reader'), 'the reader\'s').toEqual(seat(rec, 'reader'));
+    expect(seat(served(after), 'reader'), 'the served').toEqual(seat(served(rec), 'reader'));
+  }, HEAVY);
+});
