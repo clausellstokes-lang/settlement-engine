@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "ba4e5e70d87e606b0477c39dd18d392039c39e07",
+  "measuredAtSha": "90a0774dba766440a7b9ef6c5a281cb149847b6a",
   "measuredBy": "VOICES-ENGINE",
-  "date": "2026-11-28",
-  "note": "S-G1 V-7 (12): the voices seat adds eighteen test files since the base 003fd3b07 (its unit, ruin, liar-kind, veil, sites, session, PDF and build tests); no rule widened or narrowed",
+  "date": "2026-11-29",
+  "note": "S-G1 V-5 cases 13 and 14 and V-8 (7): three new test titles in two voices files (voicesVeil +1, voicesRulesHeld +2); no rule widened or narrowed",
   "files": 3845,
   "parked": 515,
   "credited": 3330,
-  "titles": 32217,
-  "suiteTitles": 8977
+  "titles": 32220,
+  "suiteTitles": 8979
 }
