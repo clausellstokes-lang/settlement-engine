@@ -33,12 +33,14 @@
  * speaker by WHO COULD SAY THEM (a line added for a mouth no line had answered can bring a new speaker), never by which were
  * taken earlier on the page; and the floor here is the one place a page's earlier draws give a mouth back.
  *
- * THE LIAR (ruling 11): at most one a town, the one person with a criminal tie who sits in a lawful house
+ * THE LIAR (ruling 11): at most one a town ("at most one" is a CAP), the one person with a criminal tie who sits in a lawful house
  * (`people/allegiance.js :: allegianceOf`), chosen explicitly by rank on the town's key; the false line by the tie's way
  * and the house's family FIRST, the criminal house's kind only where those give none (the chair's reading V-1 (b))
  * (`data/voices/liarLines.js`); it sits on the card of the
  * holder's own house, which speaks for it. It carries `liar: { inTruth }`: a surface that cannot show the DM's mark safely
- * shows nothing on that card (the plan does not decide the surface).
+ * shows nothing on that card (the plan does not decide the surface). THE LIAR's CARD ALWAYS SPEAKS (the chair's ruling V-8
+ * (6), named for the owner's veto): where a liar and their house's card stand, that card is drawn outside the odds and the
+ * tab budget, speaks first on its tab, and counts under the tab's cap.
  *
  * THE SHARED PAGE SHOWS NO QUOTE (ruling 12): the plan is EMPTY for every audience but the owner's own ('owner'). The
  * share strips the key (`_seed`) and whether a card speaks, and who, would tell a reader what is hidden. The player view
