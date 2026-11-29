@@ -225,10 +225,10 @@ import { deriveStakes, STAKE_REASONS } from '../../src/domain/crisis/crisisCast.
 import { seatCircumstancesOf } from '../../src/domain/seat/seatCircumstances.js';
 
 describe('(g) craft, occupier and creditor keep through the DM\'s rename', () => {
-  /** a born town of the C corpus, and the index of its first power the name reads as `test` @param {string} seed @param {string} size @param {RegExp} test */
-  const bornWith = (seed, size, test) => {
+  /** a born town of the C corpus, and the index of its first power the name reads as `named` @param {string} seed @param {string} size @param {RegExp} named */
+  const bornWith = (seed, size, named) => {
     const rec = generateSettlementPipeline(birthConfig({ settType: size }), null, { seed, customContent: {} });
-    const index = (rec.powerStructure?.factions || []).findIndex((/** @type {any} */ f) => test.test(nameOf(f) || ''));
+    const index = (rec.powerStructure?.factions || []).findIndex((/** @type {any} */ f) => named.test(nameOf(f) || ''));
     return { rec, index };
   };
   /** the DM's rename of power `index`, by the store's own action @param {any} rec @param {number} index @param {string} to */
