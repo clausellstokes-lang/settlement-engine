@@ -335,8 +335,98 @@ describe('(i) a stored kind holds only named travelling verdicts and dm (owner-o
         for (const k of Object.keys(f.kind)) if (!TRAVELLING_KIND_KEYS.includes(k) && !/^dm/.test(k)) strays.push(`${seed}: ${k}`);
       }
       expect(JSON.stringify(served(after)), `${seed}: the served record`).not.toMatch(/"dm[A-Z][A-Za-z]*":/);
+      expect(JSON.stringify(served(after)), `${seed}: no criminal archetype served (K3-2 (7))`).not.toMatch(/"archetype":"criminal"/);
     }
     expect(strays).toEqual([]);
     expect(kinds, 'the guard read kinds (not vacuous)').toBeGreaterThan(births.length);
   }, HEAVY);
+});
+
+// ── (j) THE CRISIS FACE NEVER SERVES THE BORN NAME (the chair's ruling K3-2 (7), 04:18 UTC, as ruled again at 05:34 UTC on
+// 2026-11-29, on K3-2-7-MEASURE.md): the face's POSITIONS in the faces table are keyed by power names ([6,8,22] is Quarantine
+// Council's alone), so a served `kind.face` gave a renamed stress power's born name away. The positions are stored as
+// `kind.dmFace`, OWNER-ONLY (the mint, the cast's faces, the leaderless line and its pointer read them on the owner's record).
+// The SHARED page then prints no leaderless line under a renamed stress power (the chair: the surveyor knows what is not
+// hidden; how a body runs itself inside is the DM's knowledge). A kind holding a bare `face` is not a shape the product reads.
+import { leaderlessLineOf, faceRowsOfName } from '../../src/domain/people/stressPowerFaces.js';
+
+describe('(j) a renamed stress power\'s served kind holds no position of the faces table', () => {
+  test('C dp-village-5\'s Quarantine Council renamed: the owner keeps the positions under dmFace and its line; the served kind holds none, the shared page no line', async () => {
+    const rec = generateSettlementPipeline(birthConfig({ settType: 'village' }), null, { seed: 'dp-village-5', customContent: {} });
+    const index = (rec.powerStructure?.factions || []).findIndex((/** @type {any} */ f) => nameOf(f) === 'Quarantine Council');
+    expect(index, 'the born town holds the Quarantine Council').toBeGreaterThanOrEqual(0);
+    const bornLine = leaderlessLineOf(rec, 'Quarantine Council');
+    expect(bornLine, 'the born page\'s leaderless line (not vacuous)').toBe('It has no one head: the households of each street keep the quarantine among themselves.');
+    const store = storeWith(rec); await store.getState().renameFaction(index, NEW);
+    const after = store.getState().settlement;
+    const row = after.powerStructure.factions[index];
+    expect(nameOf(row)).toBe(NEW);
+    // the owner's record: the positions, owner-only; the face's row and the line are the born ones
+    expect(row.kind?.dmFace, 'the positions under dmFace').toEqual([...faceRowsOfName('Quarantine Council')]);
+    expect(row.kind && 'face' in row.kind, 'no travelling positions').toBe(false);
+    expect(stressPowerRowOf(after, row)?.power, 'the owner\'s face row').toBe('Quarantine Council');
+    expect(leaderlessLineOf(after, NEW), 'the owner\'s page\'s leaderless line').toBe(bornLine);
+    // the served record: no position at any key, no line
+    const srow = served(after).powerStructure.factions.find((/** @type {any} */ x) => nameOf(x) === NEW);
+    expect(srow?.kind, 'the travelling kind is served').toBeTruthy();
+    expect(Object.keys(srow.kind).filter((k) => !TRAVELLING_KIND_KEYS.includes(k)), 'only travelling keys served').toEqual([]);
+    expect(Object.values(srow.kind).some((v) => Array.isArray(v) && v.some((x) => typeof x === 'number')), 'no array of positions served').toBe(false);
+    expect(stressPowerRowOf(served(after), srow), 'the served record answers no face row').toBe(null);
+    expect(leaderlessLineOf(served(after), NEW), 'the shared page prints no leaderless line').toBe('');
+  }, HEAVY);
+
+  test('THE PLANT: a kind holding a bare `face` is not read (the positions are read from dmFace alone)', async () => {
+    const rec = generateSettlementPipeline(birthConfig({ settType: 'village' }), null, { seed: 'dp-village-5', customContent: {} });
+    const index = (rec.powerStructure?.factions || []).findIndex((/** @type {any} */ f) => nameOf(f) === 'Quarantine Council');
+    const store = storeWith(rec); await store.getState().renameFaction(index, NEW);
+    const after = clone(store.getState().settlement);
+    const row = after.powerStructure.factions[index];
+    expect(stressPowerRowOf(after, row)?.power).toBe('Quarantine Council');
+    row.kind.face = [...faceRowsOfName('Quarantine Council')]; delete row.kind.dmFace;
+    expect(stressPowerRowOf(after, row), 'a bare face answers nothing').toBe(null);
+    expect(leaderlessLineOf(after, NEW)).toBe('');
+  }, HEAVY);
+});
+
+// ── (k) A STORED ARCHETYPE THAT WOULD SAY "criminal" IS OWNER-ONLY (the chair's ruling K3-2 (7), 04:18 UTC): where the category
+// does not decide the archetype and the old name reads as criminal, the writer stores `kind.dmArchetype`, never
+// `kind.archetype` (0 | 0 such powers in the measure's corpora: THE PLANT is a criminal name under an unmapped category).
+describe('(k) a criminal archetype the category does not say is stored owner-only', () => {
+  test('a planted "Smugglers\' Ring" of an unmapped category renamed: the owner reads criminal; the served kind holds no archetype', async () => {
+    const born = births.find(({ rec }) => (rec.powerStructure?.factions || []).length >= 2)?.rec;
+    expect(born, 'a birth with two powers').toBeTruthy();
+    const rec = clone(born);
+    const index = rec.powerStructure.factions.findIndex((/** @type {any} */ f) => f.isGoverning !== true);
+    rec.powerStructure.factions[index] = { ...rec.powerStructure.factions[index], faction: 'The Smugglers\' Ring', category: 'brotherhood' };
+    delete rec.powerStructure.factions[index].name;
+    const planted = rec.powerStructure.factions[index];
+    expect(categoryArchetypeOf(planted), 'the category does not decide').toBe(null);
+    expect(factionArchetype(planted), 'the old name reads as criminal').toBe('criminal');
+    const store = storeWith(rec); await store.getState().renameFaction(index, NEW);
+    const after = store.getState().settlement;
+    const row = after.powerStructure.factions[index];
+    expect(row.kind?.dmArchetype, 'owner-only').toBe('criminal');
+    expect(row.kind && 'archetype' in row.kind, 'never the travelling key').toBe(false);
+    expect(factionArchetype(row), 'the owner\'s archetype is the born one').toBe('criminal');
+    const srow = served(after).powerStructure.factions.find((/** @type {any} */ x) => nameOf(x) === NEW);
+    expect(JSON.stringify(srow.kind || {}), 'the served kind').not.toMatch(/criminal/);
+  }, HEAVY);
+
+  test('a non-criminal stored archetype still travels (C dp-village-90\'s Elected Reeve: "government", the label the page prints)', async () => {
+    const rec = generateSettlementPipeline(birthConfig({ settType: 'village' }), null, { seed: 'dp-village-90', customContent: {} });
+    const g = governingFactionOf(rec);
+    expect(nameOf(g)).toBe('Elected Reeve');
+    const after = await renameGoverning(storeWith(rec), NEW);
+    const srow = governingFactionOf(served(after));
+    expect(srow?.kind?.archetype).toBe('government');
+    expect(factionArchetype(srow)).toBe(factionArchetype(g));
+  }, HEAVY);
+});
+import { categoryArchetypeOf } from '../../src/domain/factionArchetypes.js';
+
+describe('(i2) the kind\'s travelling keys after K3-2 (7)', () => {
+  test('`face` (positions) does not travel; the unit adds no travelling key', () => {
+    expect(TRAVELLING_KIND_KEYS).not.toContain('face');
+    expect([...TRAVELLING_KIND_KEYS].sort()).toEqual(['archetype', 'body', 'craftPower', 'creditor', 'families', 'occupier', 'office', 'ruler']);
+  });
 });

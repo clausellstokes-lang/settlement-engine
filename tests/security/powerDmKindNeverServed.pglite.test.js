@@ -46,11 +46,15 @@ const townWith = (key) => ({
     governingName: 'Town Council',
     factions: [
       { faction: 'Town Council', category: 'government', isGoverning: true, power: 40 },
-      { faction: 'The Lantern Society', category: 'criminal', power: 22, kind: key === 'kind' ? { ruler: null, body: null, families: false, face: [], guild: true, thievesGuild: true } : { ruler: null, body: null, families: false, face: [], dmGuild: true, dmThievesGuild: true } },
+      { faction: 'The Lantern Society', category: 'criminal', power: 22, kind: key === 'kind'
+        ? { ruler: null, body: null, families: false, face: [6, 8, 22], leaderless: 'streets-keep-quarantine', archetype: 'criminal', guild: true, thievesGuild: true }
+        : { ruler: null, body: null, families: false, dmFace: [6, 8, 22], leaderless: 'streets-keep-quarantine', dmArchetype: 'criminal', dmGuild: true, dmThievesGuild: true } },
     ],
   },
 });
 const SECRET = /"(?:dmGuild|guild)":true/;
+/** K3-2 (7) (the chair's ruling of 04:18 UTC): the face's positions and a criminal archetype are owner-only too, the line's id travels */
+const DM_KEYS = /dmGuild|dmThievesGuild|dmFace|dmArchetype/;
 /** @param {unknown} served */
 const holdsVerdict = (served) => SECRET.test(JSON.stringify(served));
 
@@ -66,7 +70,9 @@ describe('a power\'s owner-only verdicts (dmKind) never leave the owner\'s recor
 
   it('SQL _gallery_sanitize_public_json: no dmKind at any depth; the power and its traveling kind stay', async () => {
     const out = await run('_gallery_sanitize_public_json', townWith('dmKind'));
-    expect(JSON.stringify(out)).not.toMatch(/dmGuild|dmThievesGuild/);
+    expect(JSON.stringify(out)).not.toMatch(DM_KEYS);
+    expect(JSON.stringify(out.powerStructure.factions[1].kind)).not.toMatch(/criminal|\[6,8,22\]/);
+    expect(out.powerStructure.factions[1].kind.leaderless, 'the line\'s id travels').toBe('streets-keep-quarantine');
     expect(holdsVerdict(out)).toBe(false);
     expect(out.powerStructure.factions[1].faction).toBe('The Lantern Society');
     expect(out.powerStructure.factions[1].kind).toBeTruthy();
@@ -74,7 +80,9 @@ describe('a power\'s owner-only verdicts (dmKind) never leave the owner\'s recor
 
   it('toPublicSafe default (the public road): no dmKind at any depth', () => {
     const out = toPublicSafe(townWith('dmKind'), { full: false, memberOverrides: null });
-    expect(JSON.stringify(out)).not.toMatch(/dmGuild|dmThievesGuild/);
+    expect(JSON.stringify(out)).not.toMatch(DM_KEYS);
+    expect(JSON.stringify(out.powerStructure.factions[1].kind)).not.toMatch(/criminal|\[6,8,22\]/);
+    expect(out.powerStructure.factions[1].kind.leaderless, 'the line\'s id travels').toBe('streets-keep-quarantine');
     expect(holdsVerdict(out)).toBe(false);
     expect(out.powerStructure.factions[1].faction).toBe('The Lantern Society');
   });
