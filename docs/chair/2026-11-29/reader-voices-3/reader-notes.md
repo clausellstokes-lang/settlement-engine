@@ -326,3 +326,12 @@ attack: 0 outside on 37,109 plants. Findings 5 and 15: CURED.
   (powerStrata's four towns); the vacant card keeping its pool RED; not silent RED; the vacancy never read RED. ONE SURVIVES:
   only the RULING row silenced (the governing body's row of a split seat left speaking): 0 of 220 fail. On C and V no vacant
   seat is a split seat (0 of 49), so it prints the same here; the "both rows" half of the ruling is unheld (R3-4's sixth).
+
+## 14. TWO MORE CHECKS (written 22:54 UTC; CONFIRMED)
+- THE PDF: on all 60 rendered towns (section 5) the PDF's printed map (`printedQuotesOf`) equals the plan less the liar, card for
+  card, words and signature (60 of 60); 17 liar quotes on those pages, none in the PDF's map.
+- THE TRIAL JOIN's OWN MEASURES (`tools3/joinmeasure.mjs`, READER VOICES 2's `measure`, the join tree on the line-stamped records,
+  beside the tip): `no-line` 0 | 0; liar pages 314 | 243 (as at the tip); a later tier signed while a first-tier person who could
+  speak stood unspent 0 | 0; quotes 4,758 | 4,566 (the tip 4,788 | 4,592); `no-speaker` 745 | 722; tabs repeating a temper
+  430 | 405. So K1b re-deals the pages and the planner's own rules still hold there; the sameness table and the owner's sample
+  are not re-taken by me.

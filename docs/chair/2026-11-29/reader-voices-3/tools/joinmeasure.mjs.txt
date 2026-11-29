@@ -1,0 +1,20 @@
+// node joinmeasure.mjs : the voices' own measures (READER VOICES 2's `measure`) on the trial join tree over the LINE-stamped
+// records, beside the tip's on the tip-stamped records
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+const E = await import('/home/user/rv2/out/plansjoin.bundle.mjs');
+const keys = ['quotes', 'noLine', 'noSpeaker', 'floor', 'capped', 'liar', 'later', 'laterUnspentCouldAtDraw', 'tabsRepeat', 'tabsWithQuotes'];
+for (const K of ['C', 'V']) {
+  const seeds = JSON.parse(readFileSync(`/home/user/rv2/plan-${K}.json`, 'utf8')).map((r) => r.seed);
+  const tot = { join: Object.fromEntries(keys.map((k) => [k, 0])), tip: Object.fromEntries(keys.map((k) => [k, 0])) };
+  for (const seed of seeds) {
+    const line = JSON.parse(gunzipSync(readFileSync(`/home/user/rv2/out/records-line-${K}/${seed}.json.gz`)).toString());
+    const tipRec = JSON.parse(gunzipSync(readFileSync(`/home/user/rv2/out/records-${K}/${seed}.json.gz`)).toString());
+    const mj = E.measure(E.TREES.join, line, E.TREES.join.VP.voicePlanOf(line, { audience: 'owner' }));
+    const mt = E.measure(E.TREES['528efe8cd'], tipRec, E.TREES['528efe8cd'].VP.voicePlanOf(tipRec, { audience: 'owner' }));
+    for (const k of keys) { tot.join[k] += mj[k]; tot.tip[k] += mt[k]; }
+  }
+  console.log(K, 'tip ', JSON.stringify(tot.tip));
+  console.log(K, 'join', JSON.stringify(tot.join));
+}
+process.exit(0);
