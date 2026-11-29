@@ -13,7 +13,8 @@
 - V-7 WHOLE, V-5 13 + 14, V-8 (7) DONE by 00:05 (see the commits). V-8 (8) ef97bed0e (voices-lines chunk; data-lazy = base
   bytes); (5) 9544ac9b8; (6) 8d873288b; (3) 23c6d4d15 (giveBack 0 calls on 1,800, removed, byte-identical); V-6-b (i)
   88ea1646c, (ii) a22765492 (the chair's 01:16 wording: chain via mouth or temper). MEASURE-V8.md, V6A-FOR-A-WRITER.md.
-- NEXT: tests/lint whole, each file alone, every red attributed against 003fd3b07; then "IMPORT? <sha>".
+- "IMPORT? f29c9bb6b" SENT 02:47 (tests/lint whole: the line's three only). Since: V-6-a (1) 9d5ac6c21, (2) form (C) 90c8662d7.
+  NEXT: a fresh reader reads 732fd8451..; stay for its questions and cures. Scratch probe: /tmp/claude-0/sp (lost on restart).
 - LESSON: a push the remote already holds gives the pre-push hook no ref lines, so it runs the WHOLE `npm run check` (a heavy
   suite): `git fetch` first; never re-push a pushed tip.
 - NOT MINE (red on 003fd3b07): proseCorpusBytes, proseComposed, siteCoherenceRatchet.
