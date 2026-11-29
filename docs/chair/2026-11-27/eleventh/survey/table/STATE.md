@@ -71,3 +71,41 @@
   11. **Records 0 of 1,800 on the join** (hash the births on the join and on each tip: `F6-MEASURE.md`'s method).
   12. **Then "TIP?" to the chair.** It holds each count, the sweep, and the projection's new variant count for the OWNER's signing; no signed number is changed by a seat.
 - **NEVER:** `--no-verify`, a force push, a push to master, a pull request, a hosted database, the `supabase` command, an edge bundle rebuild, stopping a hook, an empty push (push only when `git rev-list --count FETCH_HEAD..HEAD` > 0), or reading a gate through a pipe (`sh scripts/gate-tail.sh`).
+
+## THE JOIN, TO THIS MINUTE (2026-11-29 16:45 UTC; the chair moved the join onto THIS branch, a fast-forward of b232f0dfc)
+- **62d17b9cc, the merge of FINAL's 6c277c089.**
+  - Four count-pin conflicts, each re-measured by its own walker after `gen:dossier-prose`:
+    - proseComposed 3192;
+    - proseEntryContradiction 3660, 2952, 2952;
+    - proseWiringCensus 3192 (three pins), histogram 7: 33, 8: 10;
+    - proseWaveGate 720.
+  - The defense header was re-generated to 720.
+  - C8 is in `recentChanges.js`, not in the dossier's prose.
+- **16870c52a, the merge of the line's 45e4e1f93 (point 124). PUSHED.** Three conflicts:
+  - ruinFilterRoster: both rows kept, the scan reads 117.
+  - economicsTabFlow: the line's `pickKeyOf` seed and the survey's `deskFactsOf`, each from its own side; 36/36. NAME IT IN THE TIP: the one place the two lanes' code met by hand.
+  - The lighting register: TABLE's side taken, as its `_doc` directs. It is re-taken by its door at the end.
+- **Every generator re-run on 16870c52a** (all but `build:edge-shared`, which is forbidden): no diff.
+- **Measured on 16870c52a:**
+  - Records against the line: 0 of 1,800 (C 0, V 0).
+  - samenessHideable: the bank identical to FINAL's, ceiling 247, 31/31.
+  - S-E-3-b: 1 note on 1 page (V dp-hamlet-84, the census's guild row), 0 outside the census's rows (`S-E-3-b-JOIN.md`).
+- **THE OBSERVED-SHAPE GATE, RED on 16870c52a.** The plain check prints only the input drift: "observed-shape execution INPUT changed since the last re-freeze (2 path(s): src/data/dossierStateProse/defense.generated.js, src/data/dossierStateProse/warFaith.generated.js)…".
+  - Behind the drift sits a NEW row. `--write` refused: "src/domain/display/ownWords.js: … NEW publicProse on settlement — 1 read(s); this file has no frozen row for it (ceiling 0)". The site is FINAL's S-D-Y1-e (`ownWords.js:63`, `record?.publicProse`).
+  - LESSON: a plain check that stops at an input drift can hide a NEW row behind it. After any re-freeze, run the check again and read it whole.
+  - **TRY 1 (the chair's first):** `publicProse on settlement` IS a declared explained-writer identity (writer `lib/saves.js`). `--write --raise-explained-writer="<reason>"` refused on the bank fence: the bank literal must go 79/53 to 80/54 (`publicProse on settlement` 1/1 to 2/2) in `tests/lint/observedShapeBank.literal.js`, in the same commit. The session's PERMISSION CHECK REFUSED that edit-and-raise. The refusal stands; nothing was written.
+  - **TRY 2 (proposed, not built):** `publicProse.js` reads `settlement?.publicProse` once in a helper shared by `publicProseOf` and a new `ownWordsOf`. `isOwnWords` calls it, so the bank stays 79/53 with no read of its own in ownWords.js.
+    - Checks: S-D-Y1-e's tests unchanged and green; V dp-city-8 and C dp-thorp-13 print as typed.
+  - AWAITING THE CHAIR's RULING (or the owner's approval of try 1).
+  - Then: the plain re-freeze for the two leaves' input drift, its own commit; the check again, read whole, exit 0; the instrument's walkers each alone.
+- **LEFT, IN ORDER:**
+  1. S-E-3-c (the property's row, recorded at 1 = the guild row, or as the census rules it), by the census's door.
+  2. `node scripts/page-clash-census.mjs --write` on a clean tree (about 35 minutes). Expected: presence 0, guild 1 (V dp-hamlet-84), prosperity 0, C:dp-hamlet-26 [].
+  3. The lighting census (`LIGHTING_CENSUS_REFREEZE=SURVEY-TABLE LIGHTING_CENSUS_NOTE=… npx vitest run tests/lint/sovereigntyLightingContract.walker.test.js`, clean tree, then re-run plainly).
+  4. The wiring census (`node scripts/wiring-census.mjs`), each ONCE, after everything else.
+  5. Every `tests/lint` file alone, each red shown red on 45e4e1f93 too.
+  6. `tests/build` whole.
+  7. The two typechecks at their ceilings.
+  8. Sizes on a fresh dist against the line.
+  9. The projection's variant count (3192) and `dossierStateProseProjection`'s pin, NAMED, not re-recorded.
+  10. "JOIN TIP? <sha>" to the chair.
