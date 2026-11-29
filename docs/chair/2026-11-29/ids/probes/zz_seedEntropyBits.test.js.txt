@@ -1,0 +1,15 @@
+// IDS-DESIGN (8), THE ENTROPY RAISE's RED-FIRST CASE: a minted seed carries more host entropy than the served town id has
+// bits (`normalizeSettlement.js :: idFromSeed`, 64), so the id cannot single the seed out and its content cannot be searched.
+import { describe, test, expect } from 'vitest';
+import { SEED_ENTROPY_LEN, generateSeed } from '../../src/kernel/prng.js';
+const SERVED_ID_BITS = 64; // two FNV-1a 32-bit halves, 16 hex characters after `s_`
+describe('a minted seed outweighs the served id', () => {
+  test('the host entropy of a minted seed is more than 64 bits', () => {
+    expect(SEED_ENTROPY_LEN * Math.log2(36)).toBeGreaterThan(SERVED_ID_BITS);
+  });
+  test('every mint carries that much from the host entropy source, fixed-width', () => {
+    const tails = Array.from({ length: 200 }, () => generateSeed().slice(-SEED_ENTROPY_LEN));
+    expect(new Set(tails).size).toBe(200);
+    for (const t of tails) expect(t).toMatch(new RegExp(`^[0-9a-z]{${SEED_ENTROPY_LEN}}$`));
+  });
+});

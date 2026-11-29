@@ -1,0 +1,28 @@
+// IDS-DESIGN (8): served veiled faces, by what they stand for: a HIDDEN house, a HIDDEN power, or a SERVED (veiled) power/house.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { applyVeil, resolveVeil, defaultVeilFor } from '../../src/domain/display/galleryVeil.js';
+import { veiledCardIdFor } from '../../src/domain/people/cardVeil.js';
+import { nameOf } from '../../src/domain/rulingPower.js';
+import { slugify } from '../../src/kernel/slugify.js';
+const facs = (s) => (s?.powerStructure?.factions || []).filter(Boolean);
+const sl = (n, fb) => slugify(String(n || ''), { sep: '_', max: 60, fallback: fb, empty: fb });
+it('veiled', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const t = { towns: 0, served: 0, hiddenHouse: 0, hiddenPower: 0, servedHouse: 0, servedPower: 0, unmatched: 0, townsWithHiddenFace: 0, hiddenHousesAll: 0, hiddenHousesWithFace: 0 };
+  for (const row of plan) {
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const A = JSON.parse(JSON.stringify(applyVeil(toPublicSafe(born), resolveVeil(defaultVeilFor(born), []))));
+    const sH = new Set((A.institutions || []).map((h) => h.name)), sP = new Set(facs(A).map((p) => nameOf(p)));
+    const m = new Map(); for (const h of born.institutions || []) m.set(veiledCardIdFor(row.seed, sl(h.name, 'house')), ['house', h.name]); for (const p of facs(born)) m.set(veiledCardIdFor(row.seed, `power_${sl(nameOf(p), 'power')}`), ['power', nameOf(p)]);
+    t.towns += 1; let hid = 0; const facedHidden = new Set();
+    for (const n of A.npcs || []) { const id = String(n?.id || ''); if (!id.startsWith('npc_veiled_')) continue; t.served += 1; const w = m.get(id.replace(/_\d+$/, ''));
+      if (!w) { t.unmatched += 1; continue; } if (w[0] === 'house') { if (sH.has(w[1])) t.servedHouse += 1; else { t.hiddenHouse += 1; hid += 1; facedHidden.add(w[1]); } } else if (sP.has(w[1])) t.servedPower += 1; else { t.hiddenPower += 1; hid += 1; } }
+    if (hid) t.townsWithHiddenFace += 1; const hh = (born.institutions || []).filter((h) => !sH.has(h.name)); t.hiddenHousesAll += hh.length; t.hiddenHousesWithFace += hh.filter((h) => facedHidden.has(h.name)).length;
+  }
+  appendFileSync(process.env.OUT, `${JSON.stringify(t)}\n`);
+}, 7200000);

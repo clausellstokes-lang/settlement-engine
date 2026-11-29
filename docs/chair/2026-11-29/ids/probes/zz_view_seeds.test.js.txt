@@ -1,0 +1,39 @@
+// IDS-DESIGN (8): the view-time draws seeded `_seed ?? id`: the owner's page against the reader's (the served record) and against
+// the owner's record with its seed removed (the pure seed effect). Maps v1 and v2, interiors, the spatial substrate.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { applyVeil, resolveVeil, defaultVeilFor } from '../../src/domain/display/galleryVeil.js';
+import { buildTownMapModel } from '../../src/domain/townMap/townMapModel.js';
+import { buildTownLayoutV2 } from '../../src/domain/townMap/townLayoutV2.js';
+import { buildInteriorModel } from '../../src/domain/interior/interiorModel.js';
+import { substrateSignatureOf } from '../../src/lib/spatialSubstrateDerive.js';
+const h = (v) => { try { return createHash('sha1').update(JSON.stringify(v) ?? 'u').digest('hex').slice(0, 12); } catch (e) { return `ERR:${String(e?.message).slice(0, 40)}`; } };
+const safe = (f) => { try { return f(); } catch (e) { return { err: String(e?.message || e).slice(0, 80) }; } };
+it('view-seeds', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const step = Number(process.env.STEP || 10);
+  for (let i = 0; i < plan.length; i += step) {
+    const row = plan[i]; const out = { seed: row.seed, size: row.size };
+    try {
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const served = JSON.parse(JSON.stringify(applyVeil(toPublicSafe(born), resolveVeil(defaultVeilFor(born), []))));
+      const noSeed = JSON.parse(JSON.stringify(born)); delete noSeed._seed;
+      for (const [k, f] of [['v1', (s) => buildTownMapModel(s)], ['v2', (s) => buildTownLayoutV2(s)], ['substrate', (s) => substrateSignatureOf(s)]]) {
+        const o = h(safe(() => f(born))), r = h(safe(() => f(served))), n = h(safe(() => f(noSeed)));
+        out[k] = { ownerEqReader: o === r, ownerEqNoSeed: o === n, readerEqNoSeed: r === n };
+      }
+      const names = (served.institutions || []).slice(0, 4).map((x) => x.name);
+      let oe = 0, ne = 0, re = 0;
+      for (const nm of names) { const bi = born.institutions.find((x) => x.name === nm); const si = served.institutions.find((x) => x.name === nm);
+        const o = h(safe(() => buildInteriorModel(born, bi))), r = h(safe(() => buildInteriorModel(served, si))), n = h(safe(() => buildInteriorModel(noSeed, noSeed.institutions.find((x) => x.name === nm))));
+        if (o === r) oe += 1; if (o === n) ne += 1; if (r === n) re += 1; }
+      out.interiors = { n: names.length, ownerEqReader: oe, ownerEqNoSeed: ne, readerEqNoSeed: re };
+    } catch (e) { out.err = String(e?.stack || e).slice(0, 300); }
+    appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+  }
+}, 7200000);

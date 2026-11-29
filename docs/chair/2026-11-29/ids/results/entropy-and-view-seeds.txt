@@ -1,0 +1,5 @@
+entropy13 C 900 900
+entropy13 V 900 900
+TOTAL 1800 1800
+views C {"towns":180,"v1":{"ownerEqReader":0,"ownerEqNoSeed":0,"readerEqNoSeed":99},"v2":{"ownerEqReader":46,"ownerEqNoSeed":71,"readerEqNoSeed":99},"substrate":{"ownerEqReader":0,"ownerEqNoSeed":0,"readerEqNoSeed":99},"interiors":{"n":720,"oe":0,"ne":0,"re":678}}
+views V {"towns":180,"v1":{"ownerEqReader":0,"ownerEqNoSeed":0,"readerEqNoSeed":112},"v2":{"ownerEqReader":10,"ownerEqNoSeed":12,"readerEqNoSeed":112},"substrate":{"ownerEqReader":0,"ownerEqNoSeed":0,"readerEqNoSeed":113},"interiors":{"n":720,"oe":0,"ne":0,"re":693}}

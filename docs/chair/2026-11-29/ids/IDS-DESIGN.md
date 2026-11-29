@@ -48,8 +48,11 @@
   a power's rename 302 people on 243 C towns (232 on 180 V) still carry its BORN name in their id, and each served veiled
   face (1,560 | 1,370) shows that a hidden faced house exists: both to the share veil lane now (4.5).
 - **(8) THE SEED's ORACLE, RECOMMENDED:** raise the minted seed's entropy now (no record moves); in this release a new
-  town's id from WebCrypto and every served seed-made value from the stretched key; a typed seed cannot be made secret by
-  any transform (the owner's sentence); a town already public with a guessable seed has no cure short of telling its owner.
+  town's id from WebCrypto and every served seed-made value from the stretched key (about 2,560 rounds, paid once at birth, never at
+  a first paint; a margin against a CPU, not a wall: the wall is the entropy); a typed seed cannot be made secret by any
+  transform (the owner's sentence); a town already public with a guessable seed has no cure short of telling its owner.
+  ALSO FOUND (8 (h)): the reader's town map v1 equals the owner's on 0 of 360 towns (view draws seeded from `_seed` on one
+  page, the id on the other: IDS-8), and served veiled faces count the hidden houses (1,556 of 1,558 C, 1,361 of 1,361 V).
 
 ## 1. THE ID's MAKING
 
@@ -57,7 +60,7 @@
 | | |
 |---|---|
 | key | `eid` on the row itself (a house: `institutions[i].eid`; a power: `powerStructure.factions[i].eid`) |
-| value at birth | `${kind === 'house' ? 'h' : 'p'}_${sha256Hex(`${K}|eid|${kind}|${n}`).slice(0, 16)}`, where the MEASURED candidate had `K = _seed` and THE BUILD takes `K` = the seed's stretched key (8 (b) 2 (ii): `sha256Hex` iterated about 160 times over `"<seed>|ids"`, 2 ms, computed once a town): every property measured below holds for any key the reader lacks; the stretch only makes a guessed seed as dear to check through an id as through the page's content |
+| value at birth | `${kind === 'house' ? 'h' : 'p'}_${sha256Hex(`${K}|eid|${kind}|${n}`).slice(0, 16)}`, where the MEASURED candidate had `K = _seed` and THE BUILD takes `K` = the seed's stretched key (8 (h) (2): about 2,560 rounds over `"<seed>|ids"`, computed once a town): every property measured below holds for any key the reader lacks; the stretch only makes a guessed seed as dear to check through an id as through the page's content |
 | `n` | the row's index in its own roster when the birth closes (houses and powers counted apart) |
 | uniqueness | a walk past a taken value: `…|<n>|2`, `|3` (never met: 0 collisions in 74,184 ids, CONFIRMED) |
 | domain | `sha256Hex` (`content/contentFingerprint.js`, already in first paint through `cardVeil.js`); the `eid` segment keeps it apart from `mintDmId` (`<seed>|minted|<n>`, `<seed>|phantom|<n>`) and from `veiledCardIdFor` (`<seed>|<slug>`; a slug holds no `|`) |
@@ -339,6 +342,7 @@ golden masters' own comparisons do not see `eid` (their failure is identical, by
 | **IDS-4** | A30: `cardHonorificOf` keys on the row's `eid` (`pickKeyOf`'s rule: the id where the row holds one, else the name) | K8's five V towns: the power-seat face's honorific through its power's rename, equal under the id key | the pages: 11,538 / 10,670 cards re-deal once (4.1), a rename then moves 0 / 0 picks (the one V town that differs prints the power's name in its title: a spelling) |
 | **IDS-5** | A15: the conflict hook's draw key = the parties' rows' `eid` | K8's dp-hamlet-83, dp-village-30 | 4.2's counts |
 | **IDS-6** | the second homes: the ledger-leak's `carryCanonicalWords` matches a copy by `eid` first, by name where the copy holds none | a house rewritten and (by the ledger) renamed: its Defense copy matched by id, unmatched by name today | lands AFTER the leak's cure (it edits that cure's function) |
+| **IDS-8** | the six view-time seeders (8 (h) (6)) read the town's id through `pickKeyOf`, never `_seed` | the owner's v1 map equals the reader's on a born town (0 of 180 today) | the owner's maps, interiors, substrate and politics re-deal once (every town); the reader's unchanged |
 | **IDS-7** | the voices' power card (`powerCardId` from the row) | the ruling power's rename on C: 419 towns move by name, 13 by id (spellings) | lands with or after the voices lane, whichever is second |
 LANDS AFTER 124b (it reads K3's leaf for nothing; it shares `cardDoor.js` with K3-4's withdrawn row only) AND BEFORE THE
 SHARE VEIL. WHAT THE SHARE VEIL's ALLOW-LIST WANTS FROM THE IDS: `eid` allowed on `institutions[]`,
@@ -398,8 +402,8 @@ unedited town. A DM's edits, ledger entries and added rows are not in the seed a
 2. **IN THIS RELEASE, WITH W-10: no served value is a FAST function of the seed.** (i) A NEW town's `id` is minted from
    WebCrypto at its first normalize and stored (K6: the id follows the record); an old town keeps its id. (ii) Every
    served value made from the seed (the entities' `eid`, and in the share veil's cure the veiled faces' ids) is made from a
-   STRETCHED KEY of the seed, `K = sha256` iterated about 160 times over `"<seed>|ids"` (2 ms at the tree's 12.7 µs a hash,
-   CONFIRMED), never from the seed straight: deterministic (the same typed seed gives the same ids), nothing new stored, no
+   STRETCHED KEY of the seed, `K = sha256` iterated about 2,560 times over `"<seed>|ids"` (CORRECTED in 8 (h) (2): my first
+   "160 rounds, 2 ms" was the client's cost, not the attacker's), never from the seed straight: deterministic (the same typed seed gives the same ids), nothing new stored, no
    migration, and a guess checked through it costs what checking it through the page's own content already costs (one
    aborted birth, 2 ms on a thorp: (c)). Without (ii), closing the id would only move the fast oracle to `eid` (one
    SHA-256 a guess, 13 µs) and to the veiled faces' ids (today's `sha256(seed|slug)`, per catalogue slug).
@@ -448,7 +452,7 @@ describes; and a town made with the wizard's defaults needs nothing but its tier
 |---|---|---|---|
 | (1) the minted seed's entropy raised | `kernel/prng.js` | identical (nothing served changes) | the FNV oracle and the content search for every NEW minted town |
 | (2) the served config cut to the 7 read keys | `publicSafe.js` + its SQL twin (a migration: the owner's) | identical: 0 of 429 / 851 / 2,059 lines move | nothing material (8 (d)) |
-| (3) the served `id` replaced on the public roads only | the projection | the reader's Daily Life re-deals: 6 of 429, 7 of 851, 6 of 2,059 lines differ from the owner's page | the fast oracle, for every town incl. old ones; the content oracle stays |
+| (3) the served `id` replaced on the public roads only | the projection | the reader's Daily Life re-deals: 6 of 429, 7 of 851, 6 of 2,059 lines differ from the owner's page (TOO NARROW: lines only; maps and interiors and the builder's Traditions count, 8 (h) (6)) | the fast oracle, for every town incl. old ones; the content oracle stays |
 | (4) the record's `id` re-minted (old towns) | the record | the OWNER's page re-deals once: 55 of 714, 59 of 1,315, 72 of 3,177 lines (Traditions, the PDF's prose, Daily Life, Defense, Economics) | as (3), with owner and reader equal again |
 (3) is the smallest that closes the fast oracle on towns already shared, at the price of a reader's page that differs
 from the owner's on a handful of Daily Life lines; it does nothing against (c) and nothing for the veiled faces' ids. MY
@@ -482,3 +486,98 @@ ORDER: (1) now; (3) only if the chair accepts that difference, else nothing for 
   the EVENT's own id (deterministic for the pulse's replay; replaying it also needs the campaign's private inputs).
 - **DOES THE READER NEED THE VALUE?** For the picks, yes: a pick hashes the key's material, so both pages hold the same
   value. For the second-home match, only equality. Nothing a reader does needs the counter.
+
+### 8 (h) THE CHAIR's RULINGS ON 8 (04:51 UTC) AND THE LEAK BUILDER's THREE FACTS (05:01 UTC), each met by my own measure
+**(1) THE ENTROPY RAISE (`SEED_ENTROPY_LEN` 6 → 13), its red-first case and its proof** (CONFIRMED on a scratch tree at
+`c05a7a6bc`; `probes/zz_seedEntropyBits.test.js.txt`, `results/entropy-*.txt`):
+- RED FIRST, at 6: `a minted seed outweighs the served id > the host entropy of a minted seed is more than 64 bits` —
+  `AssertionError: expected 31.019550008653873 to be greater than 64`; its second case (200 mints, each tail
+  `SEED_ENTROPY_LEN` base36 characters, all distinct) green.
+- GREEN, at 13: that file and the kernel's own `tests/kernel/prngSeedEntropy.test.js` together, 9 of 9.
+- NO FIXED-SEED BIRTH MOVES: the 1,800 births of C and V on the raised tree against the tip's hashes: **1,800 of 1,800
+  byte-equal** (a birth with a seed never calls `generateSeed`).
+- THE LANDING STEP, NAMED: three committed edge bundles carry the constant (CONFIRMED by grep: `_shared/engineBundle.js`,
+  `_shared/aiOutputSchemaBundle.js`, `_shared/aiCharterBundle.js`), so their replay pins go stale: their rebuild is the
+  OWNER's hand (a seat never rebuilds an edge bundle). Old towns: nothing (their seeds are stored).
+
+**(2) RULE 1 IN ITS FINAL FORM, WITH THE STRETCH's ARITHMETIC FROM THE ATTACKER's SIDE** (CONFIRMED rates,
+`probes/nativesha.mjs.txt`, `probes/shabench.mjs.txt`):
+- THE RULE: an entity's `eid` (and, in the share veil's cure, a veiled face's id) is made from `K`, the seed's stretched
+  key, never from the seed straight; a NEW town's `id` is minted from WebCrypto and stored; WHATEVER SEEDS A VIEW-TIME DRAW
+  IS THE SAME VALUE ON BOTH PAGES AND IS NOT THE SEED (below, (6)).
+- THE ROUNDS: native SHA-256 here runs at 1.06 µs a hash (node's crypto, under load; the builder measured faster): to make
+  one guess cost what the cheapest content check costs (a thorp's aborted birth, 2.1 ms) the key needs about 1,900 to
+  2,560 rounds, NOT 160 (160 rounds cost the attacker 0.13 to 0.17 ms: MY FIRST FIGURE WAS THE CLIENT's COST, the builder is
+  right). The client pays 2,560 × 12.7 µs ≈ 33 ms with the sync `sha256Hex` (the builder: 35 ms), or about the attacker's
+  own 2 to 3 ms through WebCrypto's PBKDF2 if the key is derived before the sync pipeline runs and handed in (the birth
+  already passes an async door, the worker; PLAUSIBLE).
+- WHAT THE SLOWEST PAGE PAYS: NOTHING. No page derives a stretched value: the ids are STORED at birth and read back, a
+  reader never holds the seed, and the owner's page reads the stored ids. The key is paid once per birth (in the
+  generation worker) and once per old town at the owner's first load (IDS-2), memoised per seed.
+- THE PROOF THAT A GUESS IS THEN NO CHEAPER THAN THE CONTENT CHECK, AND ITS LIMIT: 2,560 native rounds ≈ 2.7 ms ≥ the
+  thorp's 2.1 ms aborted check, on a CPU (CONFIRMED by the two rates). ON A GPU an iterated SHA-256 is thousands of times
+  cheaper, and no stretch the client can afford matches it, while the content check runs the JS generator on a CPU. SO
+  THE STRETCH IS A MARGIN, NOT A WALL: the wall is the entropy (2^67 checks at any price), and a typed seed is lost to the
+  content check anyway.
+
+**(3) THE TWO SENTENCES, FOR THE OWNER's VETO:**
+- AT THE SEED FIELD: "A seed you type rebuilds this exact town for anyone who guesses it, with everything you hide when
+  you share it. Leave it empty and the seed is one no one can guess."
+- IN THE SHARE DIALOG (a town whose seed was typed): "You typed this town's seed. Anyone who guesses it can rebuild the
+  town and see what this share hides."
+
+**(4) COUNTING THE TOWNS ALREADY PUBLIC WITH A GUESSABLE SEED, WITHOUT READING THEIR CONTENT** (PLAUSIBLE until the owner
+runs it: the table `public.settlements` with the record in `data`, `visibility` and `unlisted_slug` as migrations 147 and
+the 2xx visibility rule read; a minted seed is 17 base36 characters since `2af4a03db` on 2026-08-30 and 14 before it):
+```sql
+select count(*)                                                                  as shared,
+       count(*) filter (where data->>'_seed' is null)                            as seedless,
+       count(*) filter (where data->>'_seed' like 'lineage:%')                   as lineage,
+       count(*) filter (where data->>'_seed' !~ '^[0-9a-z]{14}$'
+                          and data->>'_seed' !~ '^[0-9a-z]{17}$'
+                          and data->>'_seed' not like 'lineage:%')               as typed_shape
+from public.settlements
+where is_public or visibility in ('public', 'unlisted');
+```
+It reads the seed's SHAPE only (never its value out of the database, never the town).
+
+**(5) THE VEILED FACES, A FINDING OF ITS OWN IN TODAY's LINE** (CONFIRMED on all 1,800, `probes/zz_veiled_faces.test.js.txt`,
+`results/veiled-faces-C-V.jsonl`; NOT ON MASTER: the veiled id was introduced by `48bcc1f3e` on 2026-11-08,
+FIX-PUBLIC-VEIL's second seat, which is not an ancestor of master `db832c892`, CONFIRMED by `git merge-base`):
+| share A (the default veil), served people whose id is `npc_veiled_…` | C (900) | V (900) |
+|---|---|---|
+| served veiled faces | 1,560 | 1,370 |
+| ... of a HIDDEN house / a HIDDEN power | **1,556 / 2** | **1,361 / 6** |
+| ... of a served power / unmatched | 0 / 2 | 3 / 0 |
+| hidden houses that have a served veiled face | **1,556 of 1,558** | **1,361 of 1,361** |
+| towns where a served face stands for a hidden thing | 403 | 365 |
+THE ROAD: `toPublicSafe` default keeps every person and its `id` (a veiled face loses its title, role and house, not its
+id; CONFIRMED on the payload); the SQL sanitizer's person allow-list (033, 206) keeps `id` too (PLAUSIBLE, by reading);
+`relationships[].from/.to/.id` (`tie_npc_veiled_…`) repeat it (75 references in ten C towns, 8 (f)). THE READER: the people
+list and the relationships (PLAUSIBLE, which tab prints them not rendered here). SO A READER COUNTS THE HIDDEN HOUSES BY
+COUNTING `npc_veiled_` IDS, EXACTLY on 99.9 | 100% of them. The cure is the share veil's (a hidden house's people leave
+the served record with it, as its row does), not the ids'.
+
+**(6) THE VIEW-TIME DRAWS SEEDED FROM THE SEED: THE PLAYERS SEE ANOTHER MAP THAN THE DM** (CONFIRMED on the line's tree,
+`probes/zz_view_seeds.test.js.txt`, `results/entropy-and-view-seeds.txt`; 180 C and 180 V towns, every fifth):
+six view-time seeders read `_seed ?? id` RAW, not through `pickKeyOf` (`townMap/townMapModel.js:361` v1,
+`townMap/townLayoutV2.js:251` v2, `interior/interiorModel.js:200`, `lib/spatialSubstrateDerive.js:52`,
+`traditions/politics.js:90`, `traditions/genesis.js:387`'s pre-0.10.0 arm; the desks read `pickKeyOf(s, s._seed ?? s.id)`,
+which is the id on both pages). The owner's page holds `_seed`, the reader's does not, so:
+| the owner's view EQUALS the reader's | C (180) | V (180) |
+|---|---|---|
+| town map v1 | **0** | **0** |
+| town map v2 | 46 | 10 |
+| spatial substrate | 0 | 0 |
+| interiors (4 houses a town) | **0 of 720** | **0 of 720** |
+| the reader's EQUALS the owner's record seeded from its id (the rest: what the veil hides changes the map) | v1 99, v2 99, interiors 678 of 720 | v1 112, v2 112, interiors 693 of 720 |
+THE LEAK BUILDER's render (24 towns, 18 tabs, the served id replaced: Traditions 253 of 324 lines, Defense 18 of 967, maps
+v1 12 of 12, v2 8 of 12, interiors 12 of 12) stands beside mine: MY 8 (e) TABLE's "6 of 429, 7 of 851, 6 of 2,059" WAS TOO
+NARROW (my harness's walk counts lines, not maps or interiors, and saw Traditions move only on the owner's page).
+THE REQUIREMENT, IN THE DESIGN: every view-time draw is seeded by ONE value, the same on both pages and not the seed: the
+town's stored `id` through `pickKeyOf`'s rule. A STORED, OPAQUE, RANDOM PER-TOWN id FITS ALL THREE NEEDS AT ONCE (both
+pages hold it; it is no function of the seed; it shows no order or count) — for a NEW town. AN OLD TOWN keeps its FNV id:
+the same on both pages (so the six seeders moved onto it make the owner's maps equal the reader's: the OWNER's v1 map,
+interiors, substrate and politics re-deal once, on every town; the reader's stay as they are), but still a function of
+the seed (the oracle of 8 (a)); re-minting it would re-deal the owner's whole id-keyed page once more and close the oracle
+only for a town whose seed is not already guessed. A UNIT IN THE BUILD (IDS-8, below), before the share veil.

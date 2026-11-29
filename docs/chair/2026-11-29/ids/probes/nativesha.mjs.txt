@@ -1,0 +1,5 @@
+import { createHash } from 'node:crypto';
+let x = Buffer.from('mx1by68o000abcdefghijklm|ids'); const N = 200000; const t0 = performance.now();
+for (let i = 0; i < N; i++) x = createHash('sha256').update(x).digest();
+const ms = performance.now() - t0; const us = ms * 1000 / N;
+console.log(JSON.stringify({ iterations: N, ms: Math.round(ms), usPerHashNative: +us.toFixed(3), roundsFor2ms: Math.round(2000 / us), roundsFor32ms: Math.round(32000 / us) }));
