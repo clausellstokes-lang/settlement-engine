@@ -1,0 +1,19 @@
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { holderOf } from '../../src/domain/seat/holderOfSeat.js';
+it('the reader harness P pick, bracketed', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const small = plan.filter((_, i) => (i < 100) || (i >= 150 && i < 250) || (i >= 300 && i < 400));
+  const hits = [];
+  for (const row of [...plan]) {
+    const town = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    let who = null;
+    try { const h = holderOf(town, { audience: 'owner' }); const nm = h?.person?.name || (typeof h?.person === 'string' ? h.person : null); if (nm && (town.npcs || []).some((n) => n?.name === nm)) who = nm; } catch { /* */ }
+    if (!who) who = (town.npcs || []).find((n) => n?.name)?.name || null;
+    if (who && /\(.+\)/.test(who)) hits.push({ seed: row.seed, small: small.includes(row), who });
+  }
+  appendFileSync(process.env.OUT, `${JSON.stringify(hits)}\n`);
+}, 7_000_000);
