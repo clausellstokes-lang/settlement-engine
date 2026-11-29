@@ -27,6 +27,7 @@ import { composeCrisisPage } from '../../../src/domain/crisis/crisisPage.js';
 import { STAKE_REASONS } from '../../../src/domain/crisis/crisisCast.js';
 import { crisisCardId } from '../../../src/domain/voices/cardIds.js';
 import { leaderlessLineOf } from '../../../src/domain/people/stressPowerFaces.js';
+import { rankRendezvous } from '../../../src/kernel/proseHash.js';
 
 /** C's plan rows (`rmeasure/tools/plan-C.json`: the config is the tier alone). */
 const TOWNS = Object.freeze([
@@ -837,5 +838,78 @@ describe('V-6-b (the chair\'s ruling V-8, 22:14 UTC): the stability case says V-
     });
     expectNoSeedFailures(failures, 'every town keeps its speakers under a copy of every line');
     expect(speakers, 'speakers were compared (the case has teeth)').toBeGreaterThan(30);
+  }, 120_000);
+
+  // THE CHAIR's WORDING (01:16 UTC 2026-11-29): an added line moves a card's speaker only (a) to a person EARLIER in that
+  // card's own order (the tier, then a temper not yet heard on the tab, then the rank), or (b) by a mouth spent, or (c) by a
+  // temper heard, on a card that moved under (a), (b) or (c): a chain through any of the three, and nothing outside it
+  it('(ii) one `anyone` line added to crisis.seat moves a speaker only earlier in a seat card\'s own order, or along a chain of mouths spent and tempers heard', async () => {
+    const towns = sample().map(({ seed, s }) => ({ seed, s, plan: voicePlanOf(structuredClone(s), { audience: OWNER_AUDIENCE }) }));
+    const ANY = { welcoming: { text: 'People talk about the council.' }, transactional: { text: 'The council costs us all.' }, cautious: { text: 'The council may not last.' }, dismissive: { text: 'Councils.' } };
+    const edited = await editedPlan((pools) => ({ ...pools, 'crisis.seat': [...pools['crisis.seat'], { id: 'ADDED.crisis.seat', speaker: ['anyone'], versions: ANY }] }));
+    let seatCards = 0; let seatMoved = 0; let othersMoved = 0; let longest = 0;
+    const failures = collectSeedFailures(towns, ({ seed, s, plan }) => {
+      const after = edited.voicePlanOf(structuredClone(s), { audience: OWNER_AUDIENCE });
+      const key = pickKeyOf(s);
+      const npcs = new Map(s.npcs.map((/** @type {any} */ n) => [String(n.id), n]));
+      /** the card's own order as the plan's draw sorts it (the tier, then a temper not yet heard on the tab, then the
+       *  rank), the tempers heard read from the plan's order before the card @param {any} c @param {any} p */
+      const orderOf = (c, p) => {
+        const k = `${c.kind}:${c.id}`;
+        const heard = new Set(p.order.slice(0, p.order.indexOf(k)).filter((x) => p.cards.find((y) => `${y.kind}:${y.id}` === x)?.tab === c.tab)
+          .map((x) => temperOf(npcs.get(String(p.speakers.get(x))))));
+        /** @type {Map<string, [number, number, number]>} */ const at = new Map();
+        c.tiers.forEach((/** @type {any[]} */ people, /** @type {number} */ t) => {
+          rankRendezvous(people.filter((n) => isLawfulSpeaker(n)), `${key}::voices.who::${c.kind}:${c.id}`, (n) => String(n.id))
+            .forEach((n, r) => { if (!at.has(String(n.id))) at.set(String(n.id), [t, Number(heard.has(temperOf(n))), r]); });
+        });
+        return at;
+      };
+      const less = (/** @type {number[]} */ a, /** @type {number[]} */ b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+      /** @type {Array<{ k: string, seat: boolean, was: string, now: string }>} */ const moved = [];
+      for (const c of plan.cards) {
+        const k = `${c.kind}:${c.id}`;
+        const was = plan.speakers.get(k); const now = after.speakers.get(k);
+        const seat = c.pools.includes('crisis.seat');
+        if (seat && was) seatCards += 1;
+        if (was !== now) moved.push({ k, seat, was: String(was || ''), now: String(now || '') });
+        if (seat && was && now && was !== now) {
+          seatMoved += 1;
+          const spentEarlier = after.order.slice(0, after.order.indexOf(k)).some((x) => after.speakers.get(x) === was);
+          if (!spentEarlier) {
+            const o = orderOf(after.cards.find((y) => `${y.kind}:${y.id}` === k), after);
+            expect(less(/** @type {number[]} */ (o.get(now)), /** @type {number[]} */ (o.get(was))), `${seed} ${k}: ${now} drawn LATER than ${was} in the card's own order`).toBeLessThan(0);
+          }
+        }
+      }
+      // every other card whose speaker moved (from none, to none, or another) is reached from a moved seat card by a chain:
+      // (b) it shares a mouth with a card of the chain (a seat card that newly speaks spends a mouth too), or (c) a card of
+      // the chain stands before it on its tab (the plan's order, before or after), so the tempers heard there moved
+      const tabOf = new Map(plan.cards.map((c) => [`${c.kind}:${c.id}`, c.tab]));
+      const at = (/** @type {any} */ p, /** @type {string} */ k) => { const i = p.order.indexOf(k); return i < 0 ? Infinity : i; };
+      const before = (/** @type {string} */ a, /** @type {string} */ b) => at(plan, a) < at(plan, b) || at(after, a) < at(after, b);
+      const chain = new Map(moved.filter((m) => m.seat).map((m) => [m.k, 0]));
+      for (let grew = true; grew;) {
+        grew = false;
+        for (const m of moved) {
+          if (chain.has(m.k)) continue;
+          const link = [...chain].find(([k]) => {
+            const c = /** @type {any} */ (moved.find((x) => x.k === k));
+            const mouth = [m.was, m.now].filter(Boolean).some((x) => x === c.was || x === c.now);
+            const temper = tabOf.get(k) === tabOf.get(m.k) && before(k, m.k);
+            return mouth || temper;
+          });
+          if (link) { chain.set(m.k, /** @type {number} */ (chain.get(link[0])) + 1); grew = true; }
+        }
+      }
+      const others = moved.filter((m) => !m.seat && m.was && m.now);
+      othersMoved += others.length;
+      for (const m of moved) expect(chain.has(m.k), `${seed} ${m.k}: ${m.was || 'none'} -> ${m.now || 'none'} moved outside every chain from a seat card`).toBe(true);
+      longest = Math.max(longest, ...chain.values());
+    });
+    expectNoSeedFailures(failures, 'every town: a seat card\'s speaker moves only earlier, the others only along a chain from it');
+    expect(seatCards, 'seat cards with a speaker in the sample (the case has teeth)').toBeGreaterThan(3);
+    expect(seatMoved + othersMoved, 'the added line moves some speaker (it is not inert)').toBeGreaterThan(0);
+    expect(longest, 'a chain of at least two links stands in the sample (dp-city-44: the seat card, the Merchant Guilds by a mouth, the Merchant Oligarchy by a temper, the founding contest by a mouth)').toBeGreaterThanOrEqual(2);
   }, 120_000);
 });
