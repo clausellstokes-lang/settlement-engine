@@ -678,3 +678,20 @@ describe('(s) the household\'s keeper keeps the household\'s word through the DM
   }, HEAVY);
 });
 
+// (t) R8 (READER 124b's final; the chair's ruling (3) of 20:17 and of 20:35 UTC on 2026-11-29): causalState.js :: deriveLawOrder
+// read the government LABEL by LAWFUL_ / ANARCHIC_GOVERNMENT_PATTERN (+8 / -8), at view and at the pulse: a rename moved a
+// simulation number (V dp-metropolis-74's order Surplus -> Adequate). The governing row's stored `kind.form.order` answers first.
+import { deriveSystemVariable } from '../../src/domain/causalState.js';
+
+describe('(t) law and order keeps through the DM\'s rename', () => {
+  test('V dp-town-48, whose government lifts law and order, every power renamed: the score is the born one, owner\'s and served', async () => {
+    const config = { settType: 'town', population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null, settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [], customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true };
+    const rec = generateSettlementPipeline(birthConfig(config), null, { seed: 'dp-town-48', customContent: {} });
+    /** @param {any} s */
+    const order = (s) => deriveSystemVariable('law_order', s);
+    expect(JSON.stringify(order(rec)?.contributors), 'the born government moves law and order (not vacuous)').toContain('powerStructure.government');
+    const after = await renameEvery(rec);
+    expect(order(after)?.score, 'the owner\'s').toBe(order(rec)?.score);
+    expect(order(served(after))?.score, 'the served').toBe(order(served(rec))?.score);
+  }, HEAVY);
+});
