@@ -257,7 +257,7 @@ export function deriveMilitaryCapacity(itemOrSettlement, ctx = {}) {
   let will = 50;
   const governmentLabel = String(s?.powerStructure?.government || s?.config?.government || '');
   // the chair's ruling (3) of 20:35 UTC on 2026-11-29: the stored verdict of the old label, else the label's
-  const war = storedFormOf(governingFactionOf(/** @type {any} */ (s)))?.war ?? warOfLabel(governmentLabel);
+  const war = storedFormOf(governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (s)))?.war ?? warOfLabel(governmentLabel);
   if (war === 'martial') {
     will += 14; push('will', 'powerStructure.government', 'martial', +14, `${governmentLabel} is built for war.`);
   } else if (war === 'pacifist') {

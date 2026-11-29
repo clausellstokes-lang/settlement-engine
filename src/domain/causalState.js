@@ -898,7 +898,7 @@ function deriveLawOrder(s) {
   // returns it on powerStructure.government).
   const governmentLabel = String(s?.powerStructure?.government || s?.config?.government || '');
   // R8 (READER 124b; the chair's ruling (3), 20:17 UTC on 2026-11-29): the stored verdict of the old label, else the label's
-  const order = storedFormOf(governingFactionOf(/** @type {any} */ (s)))?.order ?? orderOfLabel(governmentLabel);
+  const order = storedFormOf(governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (s)))?.order ?? orderOfLabel(governmentLabel);
   if (governmentLabel) {
     if (order === 'lawful') {
       score += 8;

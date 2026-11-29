@@ -75,3 +75,12 @@ export function faithOfLabel(label) {
     rule: theocracy ? 'theocracy' : DESPOT_RULE.test(g) ? 'despot' : TRADITIONAL_RULE.test(g) ? 'traditional' : 'other',
   };
 }
+
+/**
+ * The faith verdict of a government, read from a stored verdict (`kind.form.faith`) where one is handed in, else from the label.
+ * @param {unknown} government a label, or a FormFaith @returns {FormFaith}
+ */
+export function faithOf(government) {
+  if (government && typeof government === 'object' && typeof (/** @type {{ law?: unknown }} */ (government)).law === 'number') return /** @type {FormFaith} */ (government);
+  return faithOfLabel(government);
+}

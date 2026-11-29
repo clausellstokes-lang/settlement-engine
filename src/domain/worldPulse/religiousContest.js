@@ -52,7 +52,7 @@ import { normalizeStressor } from './stressors.js';
 import { PANTHEON_TUNING, deityIdOf } from './pantheon.js';
 import { militaryCapacityScalar } from './militaryStrength.js';
 import { ensureReligionState, attemptEntry, advanceShares, applyUnaffiliatedSink, selectPatron, resolvePatronContest, patronSnapshot, RELIGION_TUNING, faithMass, neighbourFaithInfluence } from './religionState.js';
-import { rulerLens, deityLegitimacyTarget, stepDeityLegitimacy, deityGrowthFavor, chronicleMomentum, institutionBackingOf, governmentLawAffinity, conductFitSignal, RELIGION_LEGITIMACY_TUNING } from './religionLegitimacy.js';
+import { rulerLens, deityLegitimacyTarget, stepDeityLegitimacy, deityGrowthFavor, chronicleMomentum, institutionBackingOf, governmentLawAffinity, governmentFaithOf, conductFitSignal, RELIGION_LEGITIMACY_TUNING } from './religionLegitimacy.js';
 // WF-1a: the typed patron fall. A PURE leaf beside this, its only importer — the placement
 // is what keeps scanCrossLayerPairs at zero pairs against two zero-headroom ceilings.
 import { classifyPatronFall, recordPatronFall } from './patronFall.js';
@@ -192,7 +192,7 @@ function crisisDisorder01({ settlement, tier, cid, occupations, lens, worldState
   //    the explicit garrison state, folding the warbound pull toward the chaos axis).
   const war01 = occupations?.[String(cid)]?.occupierId ? 1 : 0;
   // 3. small-tier ladder, faded by the government's lawfulness.
-  const govLaw = clampTo(governmentLawAffinity(settlement?.powerStructure?.government ?? settlement?.powerStructure?.governingName), 0, 1);
+  const govLaw = clampTo(governmentLawAffinity(governmentFaithOf(settlement, settlement?.powerStructure?.government ?? settlement?.powerStructure?.governingName)), 0, 1);
   const tier01 = (T.TIER_LADDER[String(tier)] ?? 0) * (1 - T.TIER_LAW_FADE * govLaw);
   // 4. compromise depth (the rulerLens covert+revealed proxy).
   const comp01 = clamp01(Number(lens?.compromise) || 0);
@@ -942,7 +942,7 @@ export function advanceReligionStates({ snapshot, worldState = null, tick = 0, n
     // ruling. Both are 0/seed-at-target on the first measurement ⇒ byte-identical. The kernel
     // projects the record onto faithProfile.piety; NEXT tick's amplified sites read it.
     const conductFit = priorPiety
-      ? conductFitSignal(patronSnapshot(state), lens, settlement?.powerStructure?.government ?? settlement?.powerStructure?.governingName)
+      ? conductFitSignal(patronSnapshot(state), lens, governmentFaithOf(settlement, settlement?.powerStructure?.government ?? settlement?.powerStructure?.governingName))
       : 0;
     const rec = pietyRecord({
       authority01,
