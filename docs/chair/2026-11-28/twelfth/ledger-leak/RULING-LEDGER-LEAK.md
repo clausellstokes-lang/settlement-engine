@@ -155,3 +155,15 @@ the release with the share veil.
   by LL-5's one walk. ALSO CONFIRMED BY THE READER: the line's own 205, applied after the cure's 204, puts the ledgers back whole
   (the number ruling's premise); the import's bare entries revert to `undefined` on PATCH 1 (the import ruling's premise); LL-6's
   shape tried as a scratch query takes a frozen DM snapshot's 280 secrets down to the 12 of the one person revealed per member.
+
+## 01:48 UTC on 2026-11-29: THE READER's STOPPER 3, ON PATCH 2 (01:44 UTC, CONFIRMED): THE OWNER's OWN REVERT CHANGED ON HIS OWN SAVED RECORD. (iii) AMENDED.
+- `revertUserEdit` as built restores only where the record has an `originalValue` key; a save is JSON, and an edit of a field that
+  had no generated value is stored as `{ value, editedAt }`: so on every saved and reopened record such an entry looked bare and
+  Revert KEPT the DM's typed words where master removes the field: 3,147 of 10,077 entries (a house's `backs` 2,619; an event's
+  summary 387; the cast 39; a relationship's phrasing 30; a person's goal, secret and personality 24 each). THE CHAIR's RULING (iii)
+  WAS BLIND TO THE SAVED FORM, and the builder's test used a hand-made record.
+- **(iii) AS IT NOW STANDS (the reader's own narrower test): a bare record is one with NEITHER `value` NOR `originalValue`; Revert
+  keeps the field only for such a record;** a record with a value and no original reverts as on master. Red first by the store's
+  route and a save and reopen; THE OWNER's OWN RECORD byte-equal to master's through every action (edit, revert, save, reopen).
+- What holds in PATCH 2 (the reader): the per-member reveal all bare (9,069 entries); `_authored` with no ledger 0; the owner's
+  record and `full: true` sha-equal to master's.

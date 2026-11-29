@@ -363,3 +363,8 @@ NOT STARTED: a voices reader (after "IMPORT?"); the shards LAND124 (after the jo
   it builds LL-6, LL-5, LL-7 next; STILL ON NO BRANCH. FINAL: S-E-3-a and Y1-e built; the helper's default ruled closed. The
   survey's reader: the census on the join as expected; records 0 on the join. EIGHT WORKING SEATS AND ONE HELPER for about an hour
   (READER 124 and the CI helper end soon): the chair's judgement, told to the owner.
+- 01:48 UTC on 2026-11-29: **CI ON POINT 124's LANDING READ BY NAME (the helper, session_01ACmDYZEe75zKPSnxSBHYUN; its files taken into the record): run 1307:
+  74 FAILING ROWS, ALL ON THE LIST, NONE NEW, NO LISTED ROW GREEN** (the ratchet 52 of 43,406 tests; build and dist 13; coverage
+  floors 8; tr_TR 1). THE LANDING's PROCEDURE IS COMPLETE. The corrected row is pushed: THE LINE IS 45e4e1f93 (a docs commit on
+  d41511438). LINE-NOW brought up to it. LEDGER-LEAK's reader: STOPPER 3 (the owner's own revert changed on a saved record under
+  patch 2): (iii) amended; PATCH 3 (LL-6) is with the reader.
