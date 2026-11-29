@@ -238,6 +238,10 @@ export const CLASS_ANSWERS = Object.freeze(/** @type {Record<string, { needs?: s
   'SAID.power.seat-secure.9 cautious': { power: ['decides round a table'] },
   'SAID.power.seat-secure.9 dismissive': { power: ['decides round a table'] },
   'SAID.power.seat-contested.7 dismissive': { power: ['decides round a table'] },
+  // V-9 (13)-a, ruled 06:03 UTC 2026-11-29: the two secure-seat versions that deny ANY rival ("Nobody argues about who's in
+  // charge here"; "nobody would swap {seat} for anyone else") hold only where the page's band is Stable, never Holding
+  'SAID.power.seat-secure.1 welcoming': { power: ['no rival for the seat'] },
+  'SAID.power.seat-secure.3 welcoming': { power: ['no rival for the seat'] },
   'SAID.crisis.rising.1 transactional': { crisis: ['slave_revolt'] },
   // the chair's ruling of 02:51 UTC 2026-11-29 (V-6-a's ten insurgency cards, form (C)): .2's transactional keeps its words,
   // its declaration WIDENED to both kinds, as its other three tempers already say the same closed doors under both

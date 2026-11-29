@@ -696,6 +696,44 @@ describe('V-9 (11): the reader\'s four surviving mutants, each held by its own c
   });
 });
 
+describe('V-9 (13)-a: the seat card\'s state is the page\'s own word for the seat (the band the prose reads); Holding draws seat-secure', () => {
+  const NO_RIVAL = Object.freeze({
+    'SAID.power.seat-secure.1 welcoming': 'Nobody argues about who\'s in charge here, and that\'s a relief.',
+    'SAID.power.seat-secure.3 welcoming': 'People grumble, but nobody would swap {seat} for anyone else.',
+  });
+  it('the two versions that deny any rival hold their words and declare "no rival for the seat"', () => {
+    for (const [key, text] of Object.entries(NO_RIVAL)) {
+      const [id, temper] = key.split(' ');
+      const v = /** @type {any} */ (lineById.get(id))?.versions?.[temper];
+      expect(v?.text, key).toBe(text);
+      expect(v?.power || [], key).toContain('no rival for the seat');
+    }
+  });
+  const V_CITY = Object.freeze({ population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null,
+    settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50,
+    priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [],
+    nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [],
+    customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true });
+  // the reader's two pages: "Nobody at Koltun has moved against the Guild Council…" beside "People hope the losing side is
+  // treated kindly when it's over." (C dp-town-60); the seat "holds because no rival yet outweighs" it beside "Nothing gets
+  // decided while they fight over the seat, and trade waits." (V dp-city-40)
+  for (const [seed, settType, extra] of /** @type {const} */ ([['dp-town-60', 'town', {}], ['dp-city-40', 'city', V_CITY]])) {
+    it(`${seed}: a Holding seat's cards are seat-secure, and print neither a contest under way nor a denial of any rival`, () => {
+      const plan = voicePlanOf(generateBorn(seed, settType, extra), { audience: OWNER_AUDIENCE });
+      const ctx = /** @type {any} */ (plan.cards).context;
+      const seats = plan.cards.filter((c) => c.kind === 'power' && ctx.seatNames.has(c.power) && !['seat-doubted', 'seat-captured'].includes(c.state));
+      expect(seats.length, `${seed}: a seat card stands`).toBeGreaterThan(0);
+      for (const c of seats) {
+        expect(/** @type {any} */ (c).band, `${seed} ${c.label}: the page's band`).toBe('Holding');
+        expect(c.state, `${seed} ${c.label}`).toBe('seat-secure');
+        const q = plan.quotes.get(`power:${c.id}`);
+        expect(q?.lineId || '', `${seed} ${c.label}`).not.toMatch(/^SAID\.power\.seat-contested\./);
+        expect(Object.values(NO_RIVAL).includes(q?.text || ''), `${seed} ${c.label}: "${q?.text}"`).toBe(false);
+      }
+    });
+  }
+});
+
 describe('THE LIAR (ruling 11)', () => {
   it('is at most one a town: a lawful person with a criminal tie, on their own house\'s card, with the DM\'s note', () => {
     let seen = 0;

@@ -35,6 +35,7 @@
  */
 import { SILENT_FAMILIES, houseFamilyOf } from './houseFamily.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
+import { coupContenders, coupRiskLabel } from '../rulingPowerCoup.js';
 import { cardHouseOf, facesByHouse, isHousePublic } from '../people/cardPowers.js';
 import { holdsMembership, membersByRank } from '../people/membership.js';
 import { isHideableHouse, isVeiledPower } from '../people/cardVeil.js';
@@ -173,6 +174,8 @@ export function isLawfulSpeaker(npc) {
  *   line's power-kind words (`cardWords.js :: POWER_WORDS`); null on every other card
  * @property {ReadonlyArray<string>} governments the SEAT card's page's Government houses, by catalogue id (sorted; the owner's
  *   record, live houses only): what answers "decides round a table" (V-9 (2)); empty on every other card
+ * @property {string | null} band the SEAT card's band, the page's own read of the seat (`coupRiskLabel(coupContenders(s))`):
+ *   what sets its state and answers "no rival for the seat" (V-9 (13)-a); null on every other card
  */
 
 /**
@@ -206,6 +209,11 @@ export function cardsOf(settlement, options = {}) {
   // strata's ruler has `seatOf`: "Merchant Guilds holds the governing seat" of the Town Mayor), BOTH rows are of the seat:
   // the governing body's card takes the seat's state, and every "of the seat" test answers by this set, never one name
   const seatNames = new Set([ruler ? str(ruler.name) : '', seatName].filter(Boolean));
+  // V-9 (13)-a (ruled 06:03 UTC 2026-11-29): THE SEAT CARD's STATE IS THE PAGE's OWN WORD FOR THE SEAT, read from the call
+  // the prose makes (`printProse.js`: `coupRiskLabel(coupContenders(r))`), never re-derived by a count of its own: Stable,
+  // Holding (rivals stand, none has moved: the secure seat's pool), Contested, Critical
+  const contendersRead = coupContenders(/** @type {never} */ (s));
+  const band = contendersRead ? coupRiskLabel(contendersRead) : null;
   const seatMembers = new Set(npcs.filter((n) => [...seatNames].some((p) => holdsMembership(n, p))).map((n) => str(n.id)));
   const fillSeat = seatName ? powerNameWithArticle(seatName, false) : '';
   const stopping = stoppingCrisesOf(s);
@@ -228,7 +236,7 @@ export function cardsOf(settlement, options = {}) {
   /** @param {Partial<VoiceCard> & { kind: VoiceCard['kind'], id: string, tab: string }} c */
   const push = (c) => { const own = ownOccupiers(c); cards.push(/** @type {VoiceCard} */ ({
     label: '', state: '', pools: [], weight: 'lesser', silent: null, tiers: [], house: null, power: null,
-    fill: {}, wrongedFit: [], npc: null, keeperTier0: null, catalogId: null, archetype: null, body: true, governments: [], ...c,
+    fill: {}, wrongedFit: [], npc: null, keeperTier0: null, catalogId: null, archetype: null, body: true, governments: [], band: null, ...c,
     exclude: new Set([...(c.exclude || []), ...[...occupierPeople].filter((id) => !own.has(id))]),
   })); };
 
@@ -307,11 +315,10 @@ export function cardsOf(settlement, options = {}) {
     const criminal = isCriminalPower(r.faction) || isVeiledPower(r.faction);
     let state = 'lesser-standing';
     if (isSeat) {
-      const contenders = ruler ? Number(ruler.contenderCount) || 0 : 0;
-      const critical = contenders > 0 && !!ruler && ruler.gated === false;
+      const critical = band === 'Critical. The seat could fall';
       const doubted = critical || legitimacyCrisisOf(s) === true || /contested|crisis/i.test(str(legit.label));
       state = ['corrupted', 'capture'].includes(capture) ? 'seat-captured' : doubted ? 'seat-doubted'
-        : contenders > 0 ? 'seat-contested' : 'seat-secure';
+        : band === 'Contested' ? 'seat-contested' : 'seat-secure';
     } else if (r.powerRole === 'contender') state = 'lesser-contender';
     // whose mouth a power's lines want first (A-keys §2 and the lines' speaker rules): the aggrieved for a doubted or
     // captured seat; the rest of the town first for a contested one, and for a SECURE one (V-4 (B), ruled 17:59 UTC: seven
@@ -331,6 +338,7 @@ export function cardsOf(settlement, options = {}) {
       // the power's KIND, read as its card-kind words read it (G1-9; `cardWords.js :: POWER_WORDS`): the stored category first
       archetype: factionArchetype(r.faction || name),
       governments: isSeat ? governments : [],
+      band: isSeat ? band : null,
       // THE CHAIR'S RULING V-4 (J): whether the power is a BODY, by the record: the fact the page's own leaderless line
       // reads (`people/stressPowerFaces.js :: stressPowerRowOf`'s `leaderless`: the Grain Holders' "It is no one body: …")
       body: !/\bno one body\b/i.test(str(stressPowerRowOf(s, r.faction)?.leaderless)),

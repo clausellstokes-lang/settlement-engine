@@ -1058,7 +1058,7 @@ export const SAID_LINES = deepFreeze({
   'power.seat-secure': [
     { id: 'SAID.power.seat-secure.1', speaker: ['depends'],
       versions: {
-        welcoming: { text: 'Nobody argues about who\'s in charge here, and that\'s a relief.' },
+        welcoming: { text: 'Nobody argues about who\'s in charge here, and that\'s a relief.', power: ['no rival for the seat'] },
         transactional: { text: 'Taxes get paid on time here, without a fuss.' },
         cautious: { text: 'Nobody complains about those in charge. Not in public, anyway.' },
         dismissive: { text: 'Nothing ever changes up top.' },
@@ -1072,7 +1072,7 @@ export const SAID_LINES = deepFreeze({
       } },
     { id: 'SAID.power.seat-secure.3', speaker: ['depends'], slots: ['seat'],
       versions: {
-        welcoming: { text: 'People grumble, but nobody would swap {seat} for anyone else.' },
+        welcoming: { text: 'People grumble, but nobody would swap {seat} for anyone else.', power: ['no rival for the seat'] },
         transactional: { text: 'Changing who\'s in charge would cost more than it\'s worth.' },
         cautious: { text: 'Grumbling stays at home, mostly.' },
         dismissive: { text: 'Same old grumbling.' },

@@ -73,6 +73,10 @@ describe('the power-kind words of writer A, read through factionArchetype (the s
     expect(powerWordHolds('decides round a table', 'government', true, []), 'no Government house: refused').toBe(false);
     expect(powerWordHolds('decides round a table', 'government', true, ['an_unruled_government']), 'an id on neither list: refused').toBe(false);
   });
+  it('no rival for the seat (V-9 (13)-a, ruled 06:03 UTC 2026-11-29): holds only where the seat card\'s band, the page\'s own read, is Stable', () => {
+    expect(powerWordHolds('no rival for the seat', 'government', true, [], 'Stable')).toBe(true);
+    for (const band of ['Holding', 'Contested', 'Critical. The seat could fall', null]) expect(powerWordHolds('no rival for the seat', 'government', true, [], band), String(band)).toBe(false);
+  });
   it('every Government id of the catalogue is ruled: on exactly one list, and no list names an id the catalogue lacks', () => {
     const shelf = [...new Set(Object.values(institutionalCatalog).flatMap((tier) => Object.keys(/** @type {any} */ (tier || {})).filter((k) => k === 'Government')
       .flatMap((k) => Object.keys(/** @type {any} */ (tier)[k] || {}).map((n) => catalogIdForName(n)))))].sort();
@@ -91,7 +95,7 @@ describe('the power-kind words of writer A, read through factionArchetype (the s
   });
   it('the reader is factionArchetype, category first', () => {
     expect(factionArchetype({ name: 'Merchant Guilds', category: 'occupation' })).toBe('occupation');
-    expect(Object.keys(POWER_WORDS).sort()).toEqual(['a body with members and meetings', 'an old order', 'an organised body', 'decides round a table', 'not an occupier']);
+    expect(Object.keys(POWER_WORDS).sort()).toEqual(['a body with members and meetings', 'an old order', 'an organised body', 'decides round a table', 'no rival for the seat', 'not an occupier']);
   });
 });
 
