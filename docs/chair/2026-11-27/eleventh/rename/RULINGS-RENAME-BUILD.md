@@ -918,3 +918,7 @@ appends its own new record AFTER, so nothing reads `type`; an earlier rename's r
 the 'type on eventLog' declaration is withdrawn. (C/D) first a search for an already-declared identity that only the rename writers write; if there is none, rung 46 to 47 for
 the ONE identity 'nameSetByOwner on settlement', built here as its own unit in two acts like the last rung, with the manifest widened to the instrument and its pins only; a
 permission refusal stands and is reported word for word. B (fc50d6e10, K11 reverted) accepted.
+**21:31 UTC on 2026-11-29: A RE-RULED.** The search: none of the 21 declared identities is written only by the rename writers (CONFIRMED by grep). The "rewrite first, append after" design gives
+A to B to A as "A is now known as A." beside "B is now known as A.": a nonsense line on a shared chronicle. RULED: rung 46 to 47 carries BOTH identities ('type on eventLog',
+'nameSetByOwner on settlement'); A returns to the type-based exemption, so every rename record keeps the names it was written with; unless an already-declared identity
+(`event` / `deltas` on eventLog) names the record's kind without reading wording. Test: A to B to A gives "A is now known as B." and "B is now known as A."
