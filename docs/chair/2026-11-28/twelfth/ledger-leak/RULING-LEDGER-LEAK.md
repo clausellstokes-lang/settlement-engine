@@ -74,3 +74,24 @@ the release with the share veil.
   offered.
 - **W-9 (vetoable): SEVEN WORKING SEATS FOR A SHORT WHILE** (the leak's reader beside the six), because the leak outranks the rest and
   READER 124 ends at its last word.
+
+## 00:57 UTC on 2026-11-29: THE MIGRATION's NUMBER AND THE GALLERY IMPORT, RULED (the seat's two messages, queued 00:50 and 00:52 UTC)
+- **THE NUMBER (CONFIRMED by the seat's reading of the rules on master and on the line: `check-migration-head.mjs` and
+  `migrationRehearsalCore.mjs` refuse a gap and a duplicate; the version is the leading integer; the applied head is 203 on both):**
+  a name between 203 and 204 is impossible; a number above the line's head breaks master's gap check and lets the line's 210
+  overwrite the cure. **RULED: master's migration is 204; THE LINE RENUMBERS ITS 204 TO 211 AS 205 TO 212 AND CARRIES ITS OWN CURE AT
+  213** (8 files renamed, 25 citing files; the line's functions that return a served record since 203:
+  `_gallery_sanitize_public_json`, net-current at its 210, and `get_unlisted_dossier` at its 208; the client's `publicSafe.js`
+  and `galleryVeil.js`). THE LINE's RENUMBER IS NOT BUILT UNTIL THE OWNER SAYS HE WILL RUN 204 ON PRODUCTION; if he does not, the
+  line takes the cure at its own head with no renumber. HIS CHOICE, put to him with the cure.
+- **THE GALLERY IMPORT (the seat's stop, CONFIRMED on the cure): A CONSUMER THE MEASURE MISSED.** `import_gallery_dossier` returns the
+  sanitized projection and `scrubImportedEditState` keeps `_userEdits` on the importer's own copy: with bare ledgers,
+  `revertUserEdit` sets a field to a missing original (a description becomes `undefined`). On master the importer got the whole
+  ledger, so Revert restored the AUTHOR's generated words: the leak itself. **RULED: (iii) AND (ii), NOT THE SEAT's (i):**
+  `revertUserEdit` on a record with no original drops the record and keeps the field; the import turns each bare entry into
+  `{ value: field, originalValue: field }`, so the importer's copy keeps the author's edited cards as user canon as on master
+  today (a History reroll keeps them) and Revert is a no-op. THE REASON: a production cure moves nothing but the leak; (i) would
+  change what an importer's reroll keeps. The seat lists every consumer of a served or imported ledger again, by grep.
+- `_authored`: no reader-surface code reads it on a served record (PLAUSIBLE, by the seat's reading); cut as ruled, only where no
+  entry remains. The two SQL helpers get an explicit revoke from anon and authenticated.
+- READER 124's formal last word (queued 00:49): "the join at 6c270dcfb stands"; point 124 landed at 00:52 (W6).
