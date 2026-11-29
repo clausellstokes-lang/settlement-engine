@@ -927,3 +927,7 @@ rung 46 to 47 carries both 'type on eventLog' and 'nameSetByOwner on settlement'
 **21:48 UTC on 2026-11-29: READER 124c's STOPPER on d4a33ac51 (CONFIRMED through the real store) is the fault already ruled at 21:33:** A to B to A gives "Koltun is now known as Koltun.";
 A to B to C gives "Koltun is now known as Ölbrück." and "Morrowfen is now known as Ölbrück." (two towns renamed to one). Its probe (`a-back.test.js.txt`) joins A's red test.
 Every RENAME_SETTLEMENT record keeps its words.
+**22:23 UTC on 2026-11-29: STOPPER 3 (RENAME-TAIL 2).** Pushed bb7bdcc65: E filed (d65c981ec); A's red 0bd06d7ad (5 towns, both orders); A's cure by type (bb7bdcc65; the gate is red on 'type on eventLog'
+until rung 47). The mark reaches no public road and survives every owner road (CONFIRMED), BUT the DM-full share (`toPublicSafe(full:true)` and its server twin
+`_gallery_dm_full_json`) keeps it. RULED (1): the DM-full share carries it (its value equals the printed `name`; no migration); the GALLERY import scrubs it by a
+gallery-only step beside `scrubImportedEditState` (the account import keeps it); red first on import-then-regenerate.
