@@ -821,3 +821,31 @@ describe('(y) the regen\'s seat readers keep through the DM\'s rename', () => {
     expect(lordlyOf(after), 'lordly').toBe(true);
   }, HEAVY);
 });
+
+// (z) THE COUP ARM (the chair's conditions of 20:41 and 22:39 UTC on 2026-11-29): after a coup, the transfer's own sentences name
+// the seat's form ("Newcomers' Settlement is the power behind the elder council."), and seat/holderOfSeat.js :: transferTakerOf
+// (R1) matches them against the seat's CURRENT name. The rename's cascade left that wording, so a renamed re-formed seat lost
+// its taker ("Seat held by Newcomers' Settlement" gone). ONE formatter now renders the {form} slot for the coup's writer, R1's
+// matcher and the cascade's rewrite of the transfer's wordings (a table form in today's lower case; an owner's name with its
+// capitals). Transfer takers are matched by wording until W-10's ids.
+describe('(z) a coup\'s taker keeps the seat through the DM\'s renames of the re-formed seat', () => {
+  test('C dp-hamlet-122: coup, then the seat renamed twice by the store: R1\'s taker is the coup-only town\'s', async () => {
+    const rec = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-122', customContent: {} });
+    const g = governingFactionOf(rec);
+    const rival = (rec.powerStructure.factions || []).filter((/** @type {any} */ f) => f !== g && !f.hidden).sort((/** @type {any} */ a, /** @type {any} */ b) => Number(b.power) - Number(a.power))[0];
+    const handed = clone(rec);
+    const co = transferRulingPower(handed, nameOf(rival), { cause: 'coup', tick: null, losers: [], seatCircumstances: () => seatCircumstancesOf(handed) });
+    expect(co.error, 'the coup lands').toBeNull();
+    /** @param {any} s */
+    const held = (s) => { const h = holderOf(s, { audience: 'owner' }); return [h.rule, h.holderName]; };
+    const coupOnly = held(co.settlement);
+    expect(coupOnly, 'the coup-only seat is held by its taker (not vacuous)').toEqual(['R1', nameOf(rival)]);
+    const store = storeWith(co.settlement);
+    for (const to of ['The Quiet Lantern', 'The Grey Lantern']) {
+      const s = store.getState().settlement;
+      await store.getState().renameFaction((s.powerStructure.factions || []).indexOf(governingFactionOf(s)), to);
+      expect(held(store.getState().settlement), `renamed ${to}: the owner's`).toEqual(coupOnly);
+      expect(held(served(store.getState().settlement)), `renamed ${to}: the served`).toEqual(held(served(co.settlement)));
+    }
+  }, HEAVY);
+});
