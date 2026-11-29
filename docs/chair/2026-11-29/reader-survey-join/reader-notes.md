@@ -19,6 +19,20 @@ are owed, none of which moves a page:
 NOTES (no ruling needed unless the chair wants one): the lighting census's three newly parked files are FINAL's and unnamed in the
 TIP; the `own` rule ignores polarity (one row of two atoms); my one `--no-verify` scratch commit (local, never pushed).
 
+## THE CHAIR's WORD ON THE FINAL (received 22:12 UTC, recorded 22:12 UTC by `date -u`)
+
+- "FINAL received and accepted as filed." The three stands-if items are ruled to TABLE (session_01ACmDYZQfbWcu4j2RvRJtoc):
+  (1) restore the gate's reach, then revert 8050d76d6 so the register equals the line's 2,206; (2) the three plants; (3)
+  `proseCorpusBytes`' +4,173 named for the owner, with lighting 509 to 512 and the polarity limit. The chair's 17:20 record
+  ("a shrink") is corrected.
+- THE RULE FOR THIS SEAT: the local `--no-verify` scratch commit (035af0c5e, worktree X) is recorded as a deviation; never
+  pushed, no harm. `--no-verify` is not used in this program, not even locally; if a hook is in the way, this seat stops and
+  tells the chair. TAKEN.
+- NEXT FOR THIS SEAT: stay available to judge TABLE's delta. What that read will run, so it is short when it comes: the scan
+  (`--scan-only --scan-mode=legacy-leaf`) and the gate on the delta's tip, the inventory against the line's identity for identity;
+  S-E-3-a's behaviour unchanged (`crisisHookPrintGate`, the twin on C and V dp-hamlet-58 and dp-thorp-147 by render); M1, M2 and
+  M4 of `refusedOnFinal` now red; the byte figures named; births and the page sample again if any `src` moves.
+
 ## THE CENSUS ON ALL 1,800 OF THE JOIN, BY ITS OWN DOOR, READ-ONLY (CONFIRMED, written 22:07 UTC)
 
 - `node scripts/page-clash-census.mjs --workers=3 --out=<scratch>` on J (no `--write`): exit 0 in 33.6 min. Every row equals its
