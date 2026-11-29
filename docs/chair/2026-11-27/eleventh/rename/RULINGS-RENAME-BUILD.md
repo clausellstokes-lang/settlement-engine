@@ -743,3 +743,13 @@ holds its role (126 people on 61 C towns, 137 on 67 V): a named limit ON CONDITI
 once before and after; the reader's 12 lines accounted for). K1b-6: closed by K1b-8 on the line. K5's PAGES: C 8 towns (227 lines
 come, 36 go), V 9 (258, 54), every one a non-ASCII initial, 0 records moved; the lost lines are the unnamed fallbacks and the coup
 chip yielding to the sentence.
+
+### 124b AT c05a7a6bc: K3-2 (5) AND (6) BUILT; K8-INVENTORY.md PUSHED; THE IDS' DESIGN SEAT STARTED (04:04 UTC on 2026-11-29)
+`kind.dmGuild` (`isGuildRow`'s words) and `kind.dmThievesGuild` (crimeSignal's), written once with the kind, dropped at a coup;
+the readers read the stored verdict first; the guard (every kind key in `TRAVELLING_KIND_KEYS` or beginning `dm`; no `dm` key on
+the served record; a planted plain `kind.guild` reds it); pglite 5 of 5; `powerKindKeepsOnRename` 11 of 11; the observed-shape
+gate exit 0. OWED: (6)'s proof in distribution; the dependents' run; K3-2 (7)'s measure (`face`, `archetype`); "TIP? 124b".
+**"IDS-DESIGN"** (session_01ACmDYZnC9yjaQAjEwZJ6Qr, Opus 5.5 at high, from c05a7a6bc, `lane/ids-design-2026-11-29`): a measured
+design, no build: the id's making (opaque, attacked by the seat itself), nothing else moves (1,800 of 1,800 with ids stripped),
+old records, the first uses sized, the instruments (the shrink-only observed-shape register meets a new key), the build's order.
+A RULING READER (Fable at max) judges it before any build.

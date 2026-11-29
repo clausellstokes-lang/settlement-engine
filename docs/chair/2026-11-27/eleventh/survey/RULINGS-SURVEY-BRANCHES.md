@@ -595,3 +595,17 @@ wave, each hideable house hidden in turn and all together, the door's answer to 
 ask changes, STOP (the wave is hideable there; RULE 1 stands). If it holds: RULE 1 drops `crime wave`, the proof pinned beside the
 walker; the bank's existing "needs crime wave" rows leave by its own door, the ceiling falling. The ground: Y1-d (X-21b: a
 tension's existence is public) and the owner's surveyor principle.
+
+### THE READER's NARROW READ OF FINAL 3e182ebc9..034b34f99: "S-D STANDS ON A SAVE THE TIP STAMPS. NO STOPPER." (04:04 UTC on 2026-11-29)
+Y1-e, rendered, typed over and saved by the tree's stamp: V dp-city-8's safety line and C dp-thorp-13's "No stable governing
+authority; whoever holds sway…" print as typed on the owner's page and the reader's; 19 towns: both fields as typed 19 | 19; a
+verbatim retype rewritten for a reader 0 (was 5); through the server's sanitizer (PGlite), six channels, 90 of 90; mutants 11 of
+12 (the twelfth: the reader's-compose arm, which nothing under `src/` calls). Y2-b and Y2-c (1): 124 V and 51 C rendered, records
+0, unexplained 0; 13 V towns move on owner, reader and PDF, FINAL's list exactly; mutants 6 of 6. S-E-3-a's twin seen on the Crisis
+tab, PDF and Foundry; S-E-4-c's three mounts seen (READ). NOT JUDGED: 9ba05e9cb, eadebcbe2.
+**NOT STOPPERS:** (a) a share stamped BEFORE the cure prints both fields as stored: 85 of 124 V and 7 of 51 C sampled reader pages
+differ from a fresh stamp (V dp-city-8 reads "…there is little crime…" beside its History's "Crime is rising faster…"): the share
+lane's (stale stamps). (b) **A SHARED PAGE AGAINST ITSELF:** the calm pool is in none of the cures: C 17 | V 22 shared pages
+(V dp-city-143: "…without upset for some while now." beside #8's "…more theft and trouble of late…"). RULED TO FINAL: the calm
+pool's lines that say the town has been without upset declare `no crime wave`; measure first; red first on V dp-city-143; the
+census gains its row. (c) the join's three count-pin conflicts.

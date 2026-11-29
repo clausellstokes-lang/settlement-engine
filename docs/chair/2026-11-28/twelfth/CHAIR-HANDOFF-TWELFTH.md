@@ -510,3 +510,8 @@ a shared page speaks as the surveyor, who does not know what is hidden. `PROPOSA
   keys (224 of 288 lines) are BIRTH-drawn (`hash % len`, stored): appending to them MOVES BIRTHS; a view-time pick by rendezvous
   rank moves about a quarter of the pages that print the branch, each only to a new line; records 0 of 1,200 so far.** No ruling
   until its plan.
+- 04:04 UTC on 2026-11-29: **THE SURVEY's S-D NOW STANDS** (the reader's narrow read: Y1-e holds on both pages, 19 | 19; no stopper); one more cure
+  ruled to FINAL: the calm pool beside a wave puts a shared page against itself (C 17 | V 22). **THE IDS' DESIGN SEAT IS STARTED**
+  (session_01ACmDYZnC9yjaQAjEwZJ6Qr) on K8's inventory, pushed in 124b's c05a7a6bc; design only; a ruling reader after. 124b:
+  `kind.dmGuild` / `kind.dmThievesGuild` built. Voices: V-9 (1)'s table: exactly three quotes move. ELEVEN SESSIONS OPEN, two of
+  them near their end (the survey's reader; the voices builder between cures).
