@@ -213,3 +213,73 @@ describe('(f) the office verdict keeps through the DM\'s rename of the governing
     expect(failures).toEqual([]);
   }, HEAVY);
 });
+
+// ── (g) THE NEW VERDICTS craft, occupier, creditor (the chair's ruling on K3-2 (4), 01:13 UTC on 2026-11-29) ──────────────
+// Measured (K3c8-MEASURE.md): with every power renamed, the craft read of powerSupport and seatTable moved on 128 | 207
+// powers, the occupation read of crisisCast and powerStrata on 12 | 9, the creditor read of seatCircumstances on 6 | 14:
+// each on every power it fired on. They are read on the shared page too, so the three verdicts travel.
+import { backingArchetypeOf } from '../../src/domain/dossier/powerSupport.js';
+import { ownKindOf } from '../../src/domain/seat/seatTable.js';
+import { deciderOf } from '../../src/domain/dossier/powerStrata.js';
+import { deriveStakes, STAKE_REASONS } from '../../src/domain/crisis/crisisCast.js';
+import { seatCircumstancesOf } from '../../src/domain/seat/seatCircumstances.js';
+
+describe('(g) craft, occupier and creditor keep through the DM\'s rename', () => {
+  /** a born town of the C corpus, and the index of its first power the name reads as `test` @param {string} seed @param {string} size @param {RegExp} test */
+  const bornWith = (seed, size, test) => {
+    const rec = generateSettlementPipeline(birthConfig({ settType: size }), null, { seed, customContent: {} });
+    const index = (rec.powerStructure?.factions || []).findIndex((/** @type {any} */ f) => test.test(nameOf(f) || ''));
+    return { rec, index };
+  };
+  /** the DM's rename of power `index`, by the store's own action @param {any} rec @param {number} index @param {string} to */
+  const renamed = async (rec, index, to) => { const store = storeWith(rec); await store.getState().renameFaction(index, to); return store.getState().settlement; };
+
+  test('craft: C dp-town-16\'s Craft Guilds renamed: the backing archetype and the seat table\'s own kind stay craft', async () => {
+    const { rec, index } = bornWith('dp-town-16', 'town', /craft|artisan/i);
+    expect(index, 'the born town holds a craft power').toBeGreaterThanOrEqual(0);
+    const f = rec.powerStructure.factions[index];
+    expect(backingArchetypeOf(f)).toBe('craft');
+    expect(ownKindOf(f)).toBe('craft');
+    // anchored: the new name alone reads otherwise
+    expect(backingArchetypeOf({ ...f, faction: NEW })).not.toBe('craft');
+    const after = await renamed(rec, index, NEW);
+    const g = after.powerStructure.factions[index];
+    expect(nameOf(g)).toBe(NEW);
+    for (const row of [g, served(after).powerStructure.factions.find((/** @type {any} */ x) => nameOf(x) === NEW)]) {
+      expect(backingArchetypeOf(row), 'powerSupport').toBe('craft');
+      expect(ownKindOf(row), 'seatTable').toBe('craft');
+    }
+  }, HEAVY);
+
+  test('occupier: C dp-thorp-1\'s Occupation Authority renamed: the crisis cast\'s stake and the Power desk\'s decider are the born ones', async () => {
+    const { rec, index } = bornWith('dp-thorp-1', 'thorp', /occupation/i);
+    expect(index, 'the born town holds an occupier').toBeGreaterThanOrEqual(0);
+    const old = nameOf(rec.powerStructure.factions[index]);
+    // a stake is addressed by the power's NAME (its `factionId` holds the name), so it is found by the name; its reason is the verdict
+    const stakeOf = (/** @type {any} */ s, /** @type {string} */ name) => deriveStakes(s, 'occupied').find((/** @type {any} */ x) => x.factionId === name) ?? null;
+    const bornStake = stakeOf(rec, old);
+    expect(bornStake, 'the occupier holds a stake').toBeTruthy();
+    expect(bornStake?.reason, 'the occupier\'s own reason (not vacuous)').toBe(STAKE_REASONS.gainsOccupier);
+    const after = await renamed(rec, index, NEW);
+    expect(stakeOf(after, NEW)?.reason, 'crisisCast').toBe(bornStake?.reason);
+    expect(stakeOf(after, NEW)?.stake, 'crisisCast').toBe(bornStake?.stake);
+    expect(deciderOf(after) === NEW ? old : deciderOf(after), 'powerStrata, the owner\'s').toBe(deciderOf(rec));
+    expect(deciderOf(served(after)) === NEW ? old : deciderOf(served(after)), 'powerStrata, the served').toBe(deciderOf(served(rec)));
+  }, HEAVY);
+
+  test('creditor: C dp-village-39\'s Creditor\'s Representative renamed: the seat circumstances hold outside debt as born', async () => {
+    // THE PLANT: the town's own `indebted` stress also holds outside debt (in every born town that holds a creditor, by the
+    // measure), so it is taken off: the creditor's name is then the circumstance's only ground, as for a DM-made creditor
+    const born = bornWith('dp-village-39', 'village', /creditor/i);
+    const index = born.index;
+    expect(index, 'the born town holds a creditor').toBeGreaterThanOrEqual(0);
+    const notIndebted = (/** @type {unknown} */ v) => (Array.isArray(v) ? v.filter((e) => e?.type !== 'indebted') : v && typeof v === 'object' && /** @type {any} */ (v).type === 'indebted' ? null : v);
+    const rec = { ...born.rec, stress: notIndebted(born.rec.stress), stressors: notIndebted(born.rec.stressors), config: { ...born.rec.config, stressTypes: (born.rec.config?.stressTypes || []).filter((/** @type {string} */ t) => t !== 'indebted') } };
+    expect(seatCircumstancesOf(rec)).toContain('outside_debt');
+    // anchored: the new name alone holds no outside debt
+    expect(seatCircumstancesOf({ ...rec, powerStructure: { ...rec.powerStructure, factions: rec.powerStructure.factions.map((/** @type {any} */ f, /** @type {number} */ i) => (i === index ? { ...f, faction: NEW } : f)) } })).not.toContain('outside_debt');
+    const after = await renamed(rec, index, NEW);
+    expect(seatCircumstancesOf(after), 'the owner\'s').toEqual(seatCircumstancesOf(rec));
+    expect(seatCircumstancesOf(served(after)), 'the served').toEqual(seatCircumstancesOf(served(rec)));
+  }, HEAVY);
+});
