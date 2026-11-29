@@ -290,3 +290,18 @@ export const CAPTURE_LINES = Object.freeze({
 
 /** The rungs, in CAPTURE_LADDER's order. */
 export const CAPTURE_RUNGS = Object.freeze(Object.keys(CAPTURE_LINES));
+
+/**
+ * THE LINES ADDED TO THE HALL's AND THE PATRONS' SENTENCES (point 125, RANGE; the twelfth chair's ruling of 2026-11-29).
+ * EMPTY until the words are ruled. The view keeps its rule-picked line (`people/patronage.js :: hallOf`, `patronLine`) and
+ * an added line takes the place only where it outranks that one line (`kernel/proseHash.js :: addedAtHead`, keyed on the
+ * town and the row): a page moves only TO an added line. A row is `{ id, alternateOf, say }`: `alternateOf` lists the
+ * variants of its rung (or kind) whose rule-branch it is TRUE in (a line is offered only where the rule picks one of
+ * them); `say` is a closure over the same facts as the variants it stands beside. Ids are the row's own (`C<n>`, `P<n>`),
+ * never reused, never of the form `@<n>`.
+ * @type {Readonly<Record<string, ReadonlyArray<Readonly<{ id: string, alternateOf: ReadonlyArray<number>, say: (f: any) => string }>>>>}
+ */
+export const CAPTURE_RANGE_LINES = Object.freeze({});
+
+/** The same, for the patrons' evidence sentences, by kind (`open`, `hidden`). @type {Readonly<Record<string, ReadonlyArray<Readonly<{ id: string, alternateOf: ReadonlyArray<number>, say: (f: any) => string }>>>>} */
+export const PATRONAGE_RANGE_LINES = Object.freeze({});

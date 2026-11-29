@@ -29,7 +29,9 @@ import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { factsOf } from '../facts/factsOf.js';
 import { membershipsOf } from './membership.js';
 import { allegianceOf, criminalPowersOf, hiddenMembershipOf, isCriminalPower } from './allegiance.js';
-import { CAPTURE_LINES, CAPTURE_RUNG_LABELS, PATRONAGE_LINES } from '../../data/people/dmPowerLines.js';
+import { CAPTURE_LINES, CAPTURE_RANGE_LINES, CAPTURE_RUNG_LABELS, PATRONAGE_LINES, PATRONAGE_RANGE_LINES } from '../../data/people/dmPowerLines.js';
+import { addedAtHead } from '../../kernel/proseHash.js';
+import { pickKeyOf } from '../display/pickKey.js';
 import { keeperFormOf } from './seatKeeper.js';
 import { styledTitleOf } from '../../data/faceHonorifics.js';
 
@@ -224,7 +226,9 @@ function hallOf(s, ruler, three) {
   const syndicate = rung === 'none' && factsOf(s).crime === 'organized';
   const ranks = new Set(three.map((x) => x.rank));
   const variant = rung === 'capture' && !agents.length ? 2 : syndicate ? (ranks.has(2) && ranks.has(3) ? 1 : 2) : 0;
-  return { rung, label: CAPTURE_RUNG_LABELS[rung], line: CAPTURE_LINES[rung][variant](facts), source: 'hallCapture.js :: writeHallCapture' };
+  // POINT 125 (RANGE): an added line true in this rule-branch takes the place only where it outranks the rule's one line
+  const added = rangedLineOf(CAPTURE_RANGE_LINES[rung], variant, s, `hallCapture::${rung}`);
+  return { rung, label: CAPTURE_RUNG_LABELS[rung], line: (added ? added.say : CAPTURE_LINES[rung][variant])(facts), source: 'hallCapture.js :: writeHallCapture' };
 }
 
 /**
@@ -251,7 +255,10 @@ export function dmPowerViewOf(settlement) {
   };
 
   /** the evidence sentence for one patron of one power @param {Patron} pt @param {string} power @param {number} variant */
-  const patronLine = (pt, power, variant) => PATRONAGE_LINES[pt.kind][variant]({ name: pt.name, rank: pt.rank, ruler, power, share: pt.share, boost: pt.boost });
+  // POINT 125 (RANGE): an added line true in this rule-branch takes the place only where it outranks the rule's one line,
+  // keyed on the town, the row (the patron and the power) and the branch
+  const patronLine = (pt, power, variant) => (rangedLineOf(PATRONAGE_RANGE_LINES[pt.kind], variant, s, `patronage::${pt.kind}::${variant}::${pt.id}::${power}`)?.say
+    ?? PATRONAGE_LINES[pt.kind][variant])({ name: pt.name, rank: pt.rank, ruler, power, share: pt.share, boost: pt.boost });
 
   const rulingThree = three.map(({ card, rank }) => {
     const a = allegianceOf(card);
@@ -304,4 +311,19 @@ export function dmPowerViewOf(settlement) {
   // the panel's title names the settlement by its own tier ("who really runs this thorp"), never a fixed "town"
   const tierNoun = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'].includes(String(s.tier)) ? String(s.tier) : 'place';
   return { ruler, tierNoun, rulingThree, answers, fronts, hall: hallOf(s, ruler, three), boosts, hunts: null };
+}
+
+/**
+ * THE ADDED LINE AT THE HEAD (point 125, RANGE; the twelfth chair's ruling of 2026-11-29), or null: of a rung's (or kind's)
+ * added lines, those true in the rule's branch (`alternateOf` holds the variant the rule picked), ranked against the
+ * rule's one line (`kernel/proseHash.js :: addedAtHead`) on the town's key and the row's.
+ * @param {ReadonlyArray<{ id: string, alternateOf: ReadonlyArray<number>, say: (f: any) => string }> | undefined} lines
+ * @param {number} variant @param {Rec} s @param {string} slot
+ * @returns {{ id: string, say: (f: any) => string } | null}
+ */
+function rangedLineOf(lines, variant, s, slot) {
+  if (!Array.isArray(lines) || lines.length === 0) return null;
+  const town = pickKeyOf(s, typeof s.name === 'string' && s.name ? s.name : null);
+  if (!town) return null;
+  return addedAtHead(1, lines.filter((l) => l.alternateOf.includes(variant)), `${town}::${slot}`, (l) => l.id);
 }

@@ -91,6 +91,9 @@ import {
   IRON, WORKING_ANIMALS, INPUT_IMPORTED_AS, INCOME_REMEDY_HOUSES, INCOME_CLOTH_HOUSES,
 } from '../../data/crisisDependence.js';
 import { canonImports } from '../canonicalAccessors.js';
+import { CRISIS_MARK_RANGE } from '../../data/viewRangeLines.js'; // point 125 (RANGE): the marks' added lines
+import { addedAtHead } from '../../kernel/proseHash.js';
+import { pickKeyOf } from './pickKey.js';
 
 /** The crises this leaf reads, in the order a row's mark takes them. @type {ReadonlyArray<string>} */
 export const STOPPING_CRISES = Object.freeze(['under_siege', 'plague_onset', 'famine', 'wartime']); // BAR5-MARKS (WM1): the war, last
@@ -159,7 +162,27 @@ export function crisisMarkText(settlement, crisis) {
     ADMITTED.set(settlement, admitted);
   }
   const line = admitted.find((l) => l.kind === crisis);
-  return line ? lineText(line) : null;
+  if (!line) return null;
+  // POINT 125 (RANGE; the twelfth chair's ruling of 2026-11-29): ONE WORDING A TOWN for each kind, ranked on the town's key:
+  // an added mark the place admits takes the kind's place only where it outranks the kind's one line (`addedAtHead`)
+  const added = rangeMarksOf(settlement).filter((l) => l.kind === crisis);
+  const town = pickKeyOf(settlement, typeof (/** @type {{ name?: unknown }} */ (settlement)).name === 'string' ? /** @type {{ name: string }} */ (settlement).name : null);
+  const head = added.length && town ? addedAtHead(1, added, `${town}::crisisMark::${crisis}`, (l) => l.id) : null;
+  return head ? head.text : lineText(line);
+}
+
+/** The added marks the door admits for one record, read once a record. @type {WeakMap<object, ReadonlyArray<{ id: string, text: string, kind: string }>>} */
+const ADMITTED_RANGE = new WeakMap();
+
+/** @param {object} settlement @returns {ReadonlyArray<{ id: string, text: string, kind: string }>} */
+function rangeMarksOf(settlement) {
+  if (CRISIS_MARK_RANGE.length === 0) return CRISIS_MARK_RANGE;
+  let admitted = ADMITTED_RANGE.get(settlement);
+  if (!admitted) {
+    admitted = filterDeclared(CRISIS_MARK_RANGE, { facts: () => factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (settlement)), poolId: 'crisisStoppedRow:markRange', surface: 'services', drawKind: 'A' });
+    ADMITTED_RANGE.set(settlement, admitted);
+  }
+  return admitted;
 }
 
 /** The same, as one word after a service's name where no description prints (the Institutions tab's doors). VETOABLE. @type {Readonly<Record<string, string>>} */

@@ -32,7 +32,8 @@ import { factsOf } from '../facts/factsOf.js';
 import { textOf } from '../facts/textOf.js';
 import { meritsOf, weatheredCatastrophe } from '../fortune/fortuneMerits.js';
 import { FORTUNE_LAW_TUNING } from '../fortune/fortuneLaw.js';
-import { pickRendezvous } from '../../kernel/proseHash.js'; import { pickKeyOf } from './pickKey.js';
+import { addedAtHead, pickRendezvous } from '../../kernel/proseHash.js'; import { pickKeyOf } from './pickKey.js';
+import { SEAT_SENTENCE_RANGE } from '../../data/viewRangeLines.js';
 import { FORTUNE_MERIT_LINES, FORTUNE_MERIT_RECENT_YEARS, FORTUNE_MERIT_TIME_WORDS } from '../../data/fortuneMeritLines.js';
 import { FORTUNE_LASTING_CENTURIES_YEARS, FORTUNE_LASTING_LINES, FORTUNE_LASTING_TIME_WORDS } from '../../data/fortuneLastingLines.js';
 
@@ -334,7 +335,16 @@ export function governanceAccountOf(settlement, opts = {}) {
     const who = role ? `${text(chain.npc.name)}, ${role},` : text(chain.npc.name);
     const whoEnd = role ? `${text(chain.npc.name)}, ${role}` : text(chain.npc.name);
     const i = pick('seat', 3);
-    sentences.push(underOccupation(i, { ...slots, who, whoEnd }) ?? [
+    // POINT 125 (RANGE): an added seat sentence takes the place only where it outranks all three arrangements
+    // (`addedAtHead`); its occupied twin as the three's. With none added, the arrangement stands, unhashed.
+    const added = addedAtHead(3, SEAT_SENTENCE_RANGE, `${seed}::seat::range`, (l) => l.id);
+    const seatSlots = { ...slots, who, whoEnd };
+    /** @param {string} t */
+    const fill = (t) => t.replace(/\{(\w+)\}/g, (_m, k) => /** @type {Record<string, string>} */ (seatSlots)[k] ?? '');
+    if (added) {
+      const { line } = resolveDeclared({ text: added.occupied, crisis: ['occupied'] }, { facts, poolId: `governanceAccount:SEAT_SENTENCE_RANGE.${added.id}`, surface: 'power', drawKind: 'T' });
+      sentences.push(fill(line ? textOf(line) : added.text));
+    } else sentences.push(underOccupation(i, seatSlots) ?? [
       `${place} is governed by ${ruler}. ${who} holds its seat.`,
       `${who} holds the seat of ${ruler}. ${capFirst(ruler)} governs ${place}.`,
       `${capFirst(ruler)} governs ${place}. Its seat is held by ${whoEnd}.`,
