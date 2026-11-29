@@ -1446,3 +1446,24 @@ eadebcbe2: both fields whole as typed on the owner's page and the reader's, 4 of
 verbatim retype rewritten for a reader 0. THE FIXTURE (`tests/fixtures/surveyFinalTowns.json`, 38 rows at 034b34f99): every
 row's birth config equals the corpus plan's (38 of 38); four added since 3e182ebc9 (C dp-hamlet-58, C dp-thorp-13, V
 dp-city-147, V dp-metropolis-120).
+
+### THE NARROW READ: S-E-3-a's AND S-E-4-c's MUTANTS (written 04:07 UTC by `date -u`)
+
+| mutant | new reds | held by |
+|---|---|---|
+| S-E-3-a: the print gate off (`crisisHookFor` hands the stored hook) | 3 of 59 | C dp-hamlet-58: the one reader, the Crisis tab, the PDF |
+| the PDF cover reads the stored hook (`viewModel.js:242`) | 1 | C dp-hamlet-58's PDF, by its printed strings |
+| the PDF crisis chapter reads it (`:346`) | 1 | the same case |
+| the PDF daily chapter reads it (`:663`) | 1 | the same case |
+| the Overview card reads it (`OverviewTab.jsx:378`) | 0 of 59 | NOT HELD in the seven files that name the reader |
+| the Summary card reads it (`SummaryTab.jsx:215`) | 0 of 59 | NOT HELD there |
+| the Quick Guide reads it (`settlementQuickGuide.js:1123`) | 0 of 59 | NOT HELD there |
+| S-E-4-c: the wizard's mount passes `playerView` | 1 of 3 | the walker |
+| S-E-4-c: `publicDossier` from `readOnly` alone | 4 of 97 | the pin, and three ROUTER cases (tests/ui/defenseTabFlow, economicsTabFlow, generalDeskTabFlow) |
+S-E-3-a 4 of 7; S-E-4-c 2 of 2. THE THREE NOT HELD are callers that already read the hook through the one reader before this
+commit (for the holder's name), and none of the three prints the hook on the four pages as walked (the Overview card stands
+down where the Crisis tab exists; the rendered twin is on the Crisis tab, PDF page 2 and Foundry's Overview page only). They
+are the same kind as my finding 2: the cure lives in one reader, and a caller that goes round it is held by no case that names
+it. Not yet run on every file that names the three surfaces.
+ALSO, a word more exact than the table above for Y2-b's #4 and #8: "the declarations alone" is in the two files that name the
+unit (`verySafeWaveLine`, `safetyCrimeWaveExcludes`); the prose walkers were not in that run.
