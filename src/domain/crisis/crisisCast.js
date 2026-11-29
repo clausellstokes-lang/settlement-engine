@@ -533,7 +533,7 @@ function rosterOf(s) {
  */
 function isOccupier(f) {
   // POINT 124b K3-2 (4): the stored verdict where the DM renamed the power (facts/powerKind.js), else the name
-  return factionArchetype(f) === A.OCCUPATION || (powerKindOf(f)?.occupier ?? /occupation|occupying|garrison\s+rule|imperial\s+presence|annex/i.test(factionName(f)));
+  return factionArchetype(f) === A.OCCUPATION || (powerKindOf(f)?.dmOccupier ?? /occupation|occupying|garrison\s+rule|imperial\s+presence|annex/i.test(factionName(f)));
 }
 
 /**

@@ -880,11 +880,12 @@ function renameFactionFieldsOnLink(relationship, oldName, newName) {
  * POINT 124b K3: the kind a roster record's OLD name reads as, each verdict from its own home: the ruler kind and the ruling
  * body off `label` (the government label for the governing power, which the ruler-kind home reads; else the name), the
  * families off the name, the crisis face's rows off the name, and the archetype only where the category does not decide it.
- * @param {Record<string, unknown>} record @param {unknown} label @param {string} oldName
+ * @param {Record<string, unknown>} record @param {unknown} label @param {string} oldName @param {boolean} governing
  * @returns {import('./facts/powerKind.js').PowerKind}
  */
-function kindOfRecordBefore(record, label, oldName) {
+function kindOfRecordBefore(record, label, oldName, governing) {
   return kindFromName(oldName, {
+    governing, // K3-2 (7): ruler, body and office on the governing power alone
     label,
     body: typeof label === 'string' && label.trim() !== '' ? ruledByBodyOfLabel(label) : null,
     face: [...faceRowsOfName(oldName)],
@@ -935,7 +936,7 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
     if (!isRecord(record)) continue;
     // K3: the kind as the old name reads it, taken before the blurb below moves (the archetype's name fallback reads it)
     const kind = opts.storeKind && factionLabel(record) === oldName && !('kind' in record)
-      ? kindOfRecordBefore(record, record === governing ? power?.government : oldName, oldName)
+      ? kindOfRecordBefore(record, record === governing ? power?.government : oldName, oldName, record === governing)
       : null;
     const dmKind = opts.storeKind && factionLabel(record) === oldName && !('kind' in record)
       ? { guild: GUILD_NAMED.test(oldName) || ((/** @type {string | null} */ (hallOld) => hallOld !== null && GUILD_NAMED.test(hallOld))(boughtHallOldNameOfCriminalRow(record))), thievesGuild: THIEVES_GUILD_NAMED.test(oldName) }

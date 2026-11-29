@@ -25,6 +25,6 @@ export { RULER_KINDS, rulerKindOfLabel } from './rulerKindLabel.js';
  */
 export function rulerKindOf(record) {
   const kind = powerKindOf(governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (record)));
-  if (kind) return kind.ruler;
+  if (kind && kind.ruler !== undefined) return kind.ruler; // K3-2 (7): a kind holds `ruler` on the governing power alone
   return rulerKindOfLabel(record?.powerStructure?.government);
 }

@@ -153,7 +153,7 @@ const READS = Object.freeze({
       || stress.has('succession_void') || stress.has('politically_fractured');
   },
   // the indebted stress, or an open power named for creditors
-  outside_debt: (_s, open, stress) => stress.has('indebted') || open.some((f) => powerKindOf(f)?.creditor ?? /creditor/i.test(nameOf(f))), // K3-2 (4): the stored verdict first
+  outside_debt: (_s, open, stress) => stress.has('indebted') || open.some((f) => powerKindOf(f)?.dmCreditor ?? /creditor/i.test(nameOf(f))), // K3-2 (4): the stored verdict first
   // the occupied stress, or an open power carrying the `occupied` modifier
   occupation: (_s, open, stress) => stress.has('occupied') || open.some((f) => modifiersOf(f).includes('occupied')),
 });

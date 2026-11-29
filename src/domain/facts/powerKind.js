@@ -11,8 +11,9 @@
  * OWNER-ONLY KEYS (the chair's ruling of 03:26 UTC on 2026-11-29): a key of the kind whose name begins `dm` is owner-only. The
  * `\bdm` deny token strips it on the public roads; the owner-opted DM share keeps it. Every other key travels (TRAVELLING_KIND_KEYS).
  * THE SERVED KIND (K3-2 (7), 04:18 and 05:34 UTC): a served record holds no value from which the born name, or a born nature the
- * page does not print, can be read back. So the crisis face's positions (keyed by power names) are `dmFace`, and an archetype
- * that would say "criminal" where the category does not is `dmArchetype`. THE NAMED LIMIT: a stored "government" is one born
+ * page does not print, can be read back. So the crisis face's positions (keyed by power names) are `dmFace`, an archetype
+ * that would say "criminal" where the category does not is `dmArchetype`, and the occupier and creditor verdicts (printed by
+ * no shared surface) are `dmOccupier` and `dmCreditor`. THE NAMED LIMIT: a stored "government" is one born
  * name today (Elected Reeve); it travels, as the label the page prints.
  *
  * THE RULE (A1, A2). At the DM's FIRST rename of a power, its kind as the old name read it is written onto the power,
@@ -27,11 +28,14 @@
  *   - `factionArchetype`: the category, then `kind.archetype` (or the owner's `kind.dmArchetype`), then the name;
  *   - `rulerKindOf`: the governing row's `kind.ruler`, else the government label (`facts/rulerKind.js`);
  *   - `rulingBodyOf`: the governing row's `kind.body`, else the government label (`facts/rulingBody.js`);
+ *     (K3-2 (7): `ruler`, `body` and `office` are written on the governing power alone, their readers' scope);
  *   - the families test: each power's `kind.families` ORed into the record-level test (`display/guardLineUnderTheLaw.js`);
  *   - the crisis face: `kind.dmFace` (`dmFaceOf`), the faces table's rows the old name answered to (`people/stressPowerFaces.js`),
  *     owner-only: a served record answers by the new name, so the shared page prints no leaderless line under it.
  *   - occupier, craft, creditor (K3-2 (4)): crisisCast and powerStrata's occupation read, powerSupport and seatTable's craft
- *     read, seatCircumstances' creditor read: each `kind.<verdict>` (`occupier`, `craftPower`, `creditor`), else the name;
+ *     read, seatCircumstances' creditor read: each `kind.<verdict>` (`dmOccupier`, `craftPower`, `dmCreditor`), else the name.
+ *     K3-2 (7): the occupier and the creditor are OWNER-ONLY (`dm`): their shared-page readers run but print nothing they
+ *     decide (0 lines on every town of C and V holding them), so a served value would say what the page does not;
  *   - the office: `kind.office`, the office keys the old name held as a form of `SEAT_TABLE` (`facts/officeForms.js ::
  *     officesOf`; the chair's ruling K3-3, a sixth verdict).
  * `body` is the fifth verdict beside the ruling's four: the ruling body is read off the same government label as the
@@ -74,7 +78,7 @@ export const THIEVES_GUILD_NAMED = /thie|criminal guild/i;
 
 /** The keys of a stored kind that TRAVEL (each a verdict a reader's born page already derives and prints); every other key
  * begins `dm` and is owner-only. A guard pins it (tests/domain/powerKindKeepsOnRename.test.js (i)). */
-export const TRAVELLING_KIND_KEYS = Object.freeze(['ruler', 'body', 'families', 'archetype', 'office', 'occupier', 'craftPower', 'creditor']);
+export const TRAVELLING_KIND_KEYS = Object.freeze(['ruler', 'body', 'families', 'archetype', 'office', 'craftPower']);
 
 /**
  * THE OWNER-ONLY VERDICTS (the chair's rulings K3-2 (5) and (6), (a) at 03:00 and the shape at 03:26 UTC on 2026-11-29):
@@ -104,7 +108,7 @@ export function familiesNamedBy(name) {
 }
 
 /**
- * @typedef {{ ruler: string|null, body: boolean|null, families: boolean, dmFace?: number[], archetype?: string, dmArchetype?: string, office?: string[], occupier?: boolean, craftPower?: boolean, creditor?: boolean, dmGuild?: boolean, dmThievesGuild?: boolean }} PowerKind
+ * @typedef {{ ruler?: string|null, body?: boolean|null, families: boolean, dmFace?: number[], archetype?: string, dmArchetype?: string, office?: string[], dmOccupier?: boolean, craftPower?: boolean, dmCreditor?: boolean, dmGuild?: boolean, dmThievesGuild?: boolean }} PowerKind
  */
 
 /**
@@ -138,24 +142,26 @@ export function dmFaceOf(power) {
  * `label` (for the governing power, the government label the ruler-kind home reads; else the name), the families off the
  * name; the body, archetype and face verdicts come from their homes.
  * @param {string} name the power's name before the rename
- * @param {{ label: unknown, body: boolean|null|undefined, face: readonly number[], archetype?: string|null, office?: readonly string[] }} at
+ * K3-2 (7) (the chair's ruling of 06:21 UTC): `ruler`, `body` and `office` are stored ONLY on the GOVERNING power (`at.governing`):
+ * their readers (`rulerKindOf`, `rulingBodyOf`, `officesOf`) read the governing row's kind alone, so on any other power they
+ * would be a value no reader reads, served as a label no page states.
+ * @param {{ governing: boolean, label: unknown, body: boolean|null|undefined, face: readonly number[], archetype?: string|null, office?: readonly string[] }} at
  * @returns {PowerKind}
  */
 export function kindFromName(name, at) {
   /** @type {PowerKind} */
-  const kind = {
-    ruler: rulerKindOfLabel(at.label),
-    body: typeof at.body === 'boolean' ? at.body : null,
-    families: familiesNamedBy(name),
-    dmFace: [...at.face], // K3-2 (7): positions keyed by power names, so owner-only
-  };
+  const kind = at.governing
+    ? { ruler: rulerKindOfLabel(at.label), body: typeof at.body === 'boolean' ? at.body : null, families: familiesNamedBy(name) }
+    : { families: familiesNamedBy(name) };
+  kind.dmFace = [...at.face]; // K3-2 (7): positions keyed by power names, so owner-only
   // K3-2 (7): the archetype travels as the label the page prints, but a "criminal" the category does not say is owner-only
   if (at.archetype === 'criminal') kind.dmArchetype = at.archetype;
   else if (at.archetype) kind.archetype = at.archetype;
-  if (at.office) kind.office = [...at.office];
+  if (at.governing && at.office) kind.office = [...at.office];
   // K3-2 (4): three verdicts more, each the OLD name's answer under its classifier's own words
-  kind.occupier = typeof name === 'string' && OCCUPIER_NAMED.test(name);
+  // K3-2 (7) (06:17 UTC): no shared surface prints the occupier's or the creditor's nature, so both are owner-only
+  kind.dmOccupier = typeof name === 'string' && OCCUPIER_NAMED.test(name);
   kind.craftPower = typeof name === 'string' && CRAFT_NAMED.test(name);
-  kind.creditor = typeof name === 'string' && CREDITOR_NAMED.test(name);
+  kind.dmCreditor = typeof name === 'string' && CREDITOR_NAMED.test(name);
   return kind;
 }
