@@ -65,3 +65,30 @@ campaigns then, so an in-act rewrite has nothing to write; the loaded campaign w
 **(5) THE RECORD's TWO HOMES**: NOT REPRODUCED. READER 124's 33 leaves came "by the store's own apply"; its notes on
 `lane/reader-124-2026-11-28` (ad52bffe9, unchanged since) describe the producer-2 pulse this harness runs, which leaves 0 such
 leaves. The recipe is asked of the chair.
+
+## AFTER THE BUILD (02:52 UTC on 2026-11-29): f1c62858e + e88337b02, ON THE LIVED WORLD (READER 124's recipe: each month applied by `campaignPulseHelpers.js :: applyWorldPulseResultToState`)
+CONFIRMED by execution (`results/k212-after-lived.jsonl`; the born world's re-run: `results/k212-after-born.jsonl`, the same zeros):
+| surface (16 renames summed) | old-name lines before -> after | new name after | line count before = after = with the name FIELDS stale |
+|---|---|---|---|
+| WizardNewsPanel | 973 -> 0 | 973 | 30,848 = 30,848 = 30,848 |
+| ChroniclersLetterPanel | 733 -> 0 | 733 | 13,104 (all three) |
+| ChronicleScrollback | 18 -> 0 | 18 | 656 |
+| AdvanceReport | 16 -> 0 | 16 | 1,456 |
+| WorldPulsePanel, Timelapse, RealmDashboard, RealmStrip | 4 -> 0 | 4 | 448 |
+| RumorsTab | 16 -> 0 | 16 | 32 |
+| the town's owner page | 600 -> 0 | 600 | 15,731 |
+THE CAMPAIGN's STORED LEAVES holding the renamed town's old name: 2,087 -> 0 (READER 124 on the tip: 2,085, 0 left). THE SURFACES NOT
+RENDERED (the Herald bodies, RealmInspector, the map canvas, the campaign export) read these stores: proved by leaf count 0, named.
+(c) THE NAME FIELDS: with every sentence rewritten and every town name FIELD left stale (`sourceSettlementName`, `settlementNames`,
+`*SettlementName`, `townName`), all 16 x 10 line counts equal and no old name prints: no surface reads those fields for its lines.
+(b) THE JOIN on the lived world (`results/k212-join-lived.jsonl`): the month after a rename, the record renamed alone: 14 of 16
+equal (Cerrovilla and Fortemare differ through the metronome; Weißworth equal here); with the campaign renamed in the same act:
+16 of 16 (`customName` set aside: K2-11's home holds the current name). Pinned by tests/store/townRenameReachesCampaign.test.js (e).
+FOR AFTER THE RELEASE (named, not built): a cooldown decided by a sentence's wording (`isMetronomeRepeat`'s `headline` test)
+belongs on the stored line's id and slots.
+LIMITS A PERSON CAN MEET: (1) A CAMPAIGN THE TOWN LEFT keeps the old name in its stores (its news, its letters), and its pages print
+those lines as stored, while their id-resolved labels take the town's current name (PLAUSIBLE: the stores are untouched by
+construction, `(f)`; not rendered). (2) A RENAME BEFORE THE CAMPAIGNS ARE IN MEMORY (`campaignsLoaded` false) writes no campaign;
+the campaign loaded afterwards prints the old name (178 news lines on Hartstadt's: `tools/k212-before-loaded.test.js.txt`): the
+chair's ruling on whether the rename awaits `loadCampaigns()`. (3) Where the old name IS another stored name of the campaign (two
+towns of one name; a person named as the town), nothing in the campaign is rewritten (the record's own do-nothing rule).
