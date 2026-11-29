@@ -31,6 +31,8 @@
  *   @guarded-by tests/domain/voices/voicesNoLineLimit.test.js (the plant: every pool cut to one line)
  *
  * THE CRISIS CARD FIRST (ruling 8), then tab order: Institutions, Power, NPCs, Traditions, History.
+ * A RUINED HOUSE (V-7 (10), the ruin filter; what the tab shows, V-8 (2)): it has no card here, so no quote, and lends no
+ * speaker; the Institutions tab still shows its card WHOLE AND UNMARKED, its slot empty (on the prerelease list; not built).
  * A THORP's QUIET (ruling 6): the size factor stands, but a page with a lawful speaker and a card that can speak shows at
  * least one quote: where the draw gave the page none, the cards are tried weightiest first (the draw's order among equals)
  * until one speaks. RULING 6 AS AMENDED BY V-6 AND V-9 (12): a pool's lines may move a speaker by WHO COULD SAY THEM (a line
