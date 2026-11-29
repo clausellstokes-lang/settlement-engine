@@ -705,3 +705,31 @@ pools: "Stable (no challengers)", "Holding", "Contested", "Critical. The seat co
 - NOTHING SAYS SO ANYWHERE THAT I FIND (grep at fb28eb1f8 and in the rulings file): neither names Holding, the risk label,
   `successionRisk`, "could contend" or `powerBound`; `gated` is read in one line of `cardsOf.js` (the `critical` test that
   makes a seat doubted). The writers' key was the word "contested".
+
+## 28. THE TENSION POOLS SHARED BY SEVERAL TENSIONS (a reading by type, predates the delta; `tools/tensions.mjs`, the plan at fb28eb1f8 on all 1,800; written 05:20 UTC; the counts CONFIRMED, the falsity my reading: PLAUSIBLE)
+V-4 (E) ruled that a pool shared by two CRISIS kinds says only what is true of the kind it prints under, and three crisis
+pools were cured. The same question of the TENSION cards: 29 tensions print from 12 pools; nine pools are shared.
+- `tension.rule` serves FIVE tensions, and its lines are of three subjects: new rules and fees ("Another rule today.";
+  "Every new rule seems to come with a new fee."; "People are afraid of breaking a rule they haven't heard of."; "Whoever
+  can read takes the new rules round to those who can't."), who leads next ("Everyone has a candidate."; "Everyone has
+  someone they'd like to see lead next."; "Nobody says their favourite too loudly."; "Every name for the next leader comes
+  with friends who want rewarding."), and the silencing of those who speak out. Under each tension's own words on the page:
+  | tension (the page's words) | quoted | lines of a subject the page does not give it |
+  |---|---|---|
+  | leadership vacuum ("No one holds a firm grip on the leadership, and those who would take it are each too weak to win it") | 39 | 12 of the new-rules lines; 4 of the silencing ones |
+  | popular uprising ("…pressing those in charge over better working conditions") | 48 | 9 of who-leads-next; 12 of new rules |
+  | tyranny ("Whether one person is taking more power than anyone granted…") | 47 | 9 of who-leads-next |
+  | succession crisis ("Who will lead next is the quarrel of the day…") | 42 | 7 of new rules |
+  | legitimacy crisis | 70 | none I would strike |
+  The flattest: a new rule every day where the page says no one holds the leadership.
+- `tension.neighbours` (disputed land, generational divide, population friction): the generational divide ("The old defend
+  tradition while the young press for change") prints "Families are paying more just to buy from their own side." on 3 of
+  its 12; the disputed land "People only trade with their own kind now, and everyone loses business." on 1 of 17.
+- `tension.calamity` (great fire, great flood, plague years): the plague years ("Fear of sickness runs through the
+  settlement, and every fever reopens the quarrel over who is shut indoors") print the bundle by the door ("Every house
+  keeps a bundle ready, and filling it costs."; "Bundles by every door."; "Every family knows what to grab first if it
+  comes.") on 9 of 47.
+- `tension.mistrust` (infiltration fear, occupation legacy): the occupation's legacy ("those who collaborated and those who
+  resisted still lived as neighbours") prints the newcomer's lines ("Most people still welcome a newcomer who's open about
+  their business."; "Every new face is wondered about, quietly.") on 4 of 37.
+- The crisis cards, read the same way (`tools/crises.mjs`: 14 kinds, the three shared pools are V-4 (E)'s): nothing new.
