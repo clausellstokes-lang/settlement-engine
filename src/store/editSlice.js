@@ -973,6 +973,8 @@ function recordDecrees(record) {
  * The generation config a save stored, read where the estate's own bridge reads it
  * (`campaignContentBindingSession.js:47`): the library row's `config` first, the record's own
  * `_config` second, an empty bag last; what it returns carries the record's name as `customName` (K2-11 amended, below).
+ * WHY `name` AND NOT `customName`: the rename writes both, a born town's name is its seed's own draw, and `name on settlement` is a
+ * key the generator writes, where `customName` on a config is one the observed-shape corpus never carries (a read it could not judge).
  *
  * ⛔ THE EMBEDDED FALLBACK IS THE **NAMED RECORD'S** OWN (EM-E8b B): for the open save that is
  * `get().settlement`, byte-identically to before, and for any other member it is that member's
