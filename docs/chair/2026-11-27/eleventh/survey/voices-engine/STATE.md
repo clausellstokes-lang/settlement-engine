@@ -1,14 +1,13 @@
 # VOICES-ENGINE STATE (S-G1; branch lane/survey-voices-wip-2026-11-28, cut at 003fd3b07; the SECOND seat, from 22:07 UTC 2026-11-28)
-- AT 07:02 UTC 2026-11-29 (`date -u`). A FRESH SEAT READS `RESUME.md` beside this first: built, owed, the probes.
+- AT 17:12 UTC 2026-11-29 (`date -u`). A FRESH SEAT READS `RESUME.md` beside this first: built, owed, the probes.
 - RULINGS: ONE file on the chair's record (lane/chair-2026-11-08): `docs/chair/2026-11-27/eleventh/survey/RULINGS-VOICES-ENGINE.md`.
   Chair: session_01ACmDYYKmPYRrgSezWjBisz. The first seat's PAUSE-STATE.md beside this is history.
 - V-9 PUSHED, each red first, each 1,800 move sent with its hash: (1) 7ea229152 + d4e37aa97; (4)(a) 43204cf18; (2) 67aa65f8d;
   (3) 7e51acb1b + 0644fa715; (4) ee144b7bb + fb28eb1f8; (12) 3fad8a1c6; (10) 9a8e6e450 + 69bf03f47; (11) 48955255a +
-  cb3d8af5f; (13)-a 0626c4255; items 7, 9 8ff455b15; item 5 / the restated stability 24daf213e; (12)(b) guard fe1f40009.
-- MEASURED, NOT BUILT, WITH THE CHAIR: (13)-b (the legitimacy doubt read from `isContested` / `isLegitimacyCrisis`, not the
-  label's text: agree on every town, a hardening; doubted-before-contested proposed); (13)-c (the Power tab chip reads the
-  band: Stable "Uncontested", Holding "Holding", Contested, Critical; differs today on exactly the Holding towns, 430 | 454).
-- OWED: the chair's rulings on (13)-b and (13)-c; then whatever the reader returns.
+  cb3d8af5f; (13)-a 0626c4255; items 7, 9 8ff455b15; item 5 / the restated stability 24daf213e; (12)(b) guard fe1f40009;
+  (13)-b a6ac1c773 (the doubt reads the legitimacy flags; a hardening); (13)-c 3feb54ee9 + register be48d7fc3 (the Power tab
+  chip reads the band: chip word = band on all 1,800, owner and reader).
+- OWED: nothing ruled is open; stay for the reader's next findings.
 - (11)'s SIX EQUIVALENT SURVIVORS (the reader's note, section 23: print the same on C and V): `ruined-person-speaks`; the
   occupier's card given its pool (still silent); V-4 (C)'s `losesPowers` delete; the arcane name row of houseFamily.js; the
   liar's card allowed silent; the session's `dm={false}`. And (12)(b) reverted: equivalent (its branch unreachable).
