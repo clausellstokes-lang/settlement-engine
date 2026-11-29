@@ -704,3 +704,10 @@ note closes it. JOIN-PROOF names the three parked files and the gzip moves (+164
 **22:58 UTC on 2026-11-29: "JOIN TIP? 756a5bd6e"** (TABLE): the LIMIT states the measurement (two of three callers dark; viabilitySlice keeps 32; characterSentence through summarySlice:273; three scopes, 60 reads, 9 findings);
 688bb9943 closes M7 (the `--sample` refused note on V dp-hamlet-84; M7 red; walker 4/4); JOIN-PROOF names the parked files (finalLinesPrintGate.walker, dmEditDefenseCopies, verySafeLineFloor)
 and gzip +164 / +319 / +10. The gate exits 0 (2,197); no src, register or birth moved. Sent to READER SURVEY JOIN.
+
+## THE JOIN STANDS — 23:12 UTC on 2026-11-29 (READER SURVEY JOIN on 756a5bd6e, notes at 8c30a81e1)
+(1) and (2) cured, CONFIRMED (M1 to M4, M6, M7 each red; clean 4/4; the gzip moves equal the reader's own measure). The reader did NOT check: tests/build, sizes, e2e, deno, the
+whole suite, the other ~220 tests/lint files, PDF, Foundry, gallery and fresh-share renders, edited-town plants, or unit mutants on the join. THE WHOLE SUITE now runs in four
+Sonnet shards on 756a5bd6e0fe7c3832b4d5a41a9f9eb09f5ab4ad (SHARD LANDSURVEY 1 to 4: session_01ACmDYawyYoTCHKBtPfgo2h, _01ACmDYWfHbdPmzrk9SKDDnk, _01ACmDYZTo7w26hxvnNH3DQa,
+_01ACmDYXWcyCWH7HLuek5NDA; prompts `eleventh/shards/prompts/LANDSURVEY-k.txt`). They are compared against LAND124's shards (37cb31dfb, an ancestor of the line that differs from it in one
+test file). Then the fast-forward of `lane/join-2026-11-14` from 45e4e1f93 to 756a5bd6e (the line is an ancestor of the join), a LANDINGS row, and the CI read by name.
