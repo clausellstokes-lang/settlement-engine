@@ -224,7 +224,8 @@ function familiesHeldOf(record) {
   // R2 (19:31 UTC on 2026-11-29): and by it ALONE: its current name is read nowhere below, nor in the prose that carries it
   const renamed = factions.filter((f) => powerKindOf(f) !== null);
   if (renamed.some((f) => powerKindOf(f)?.families === true)) return true;
-  const names = factions.filter((f) => !renamed.includes(f)).map((f) => /** @type {{ faction?: unknown } | null} */ (f)?.faction);
+  const bornRows = factions.filter((f) => !renamed.includes(f));
+  const names = bornRows.map((f) => /** @type {{ faction?: unknown } | null} */ (f)?.faction);
   if (names.some((n) => typeof n === 'string' && NOBLE_NAMES.has(n))) return true;
   const renamedNames = renamed.map((f) => /** @type {{ faction?: unknown } | null} */ (f)?.faction).filter((n) => typeof n === 'string' && n !== '');
   // the fields a tension states of the place, by name (a list, as the whole-tension read before it named none)

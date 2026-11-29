@@ -45,12 +45,24 @@ const ROUTED = 'routed (K3-3) — the governing row\'s stored office keys answer
 const ROUTED4 = (what) => `routed (K3-2 (4), the chair's ruling of 01:13 UTC on 2026-11-29) — ${what}: the stored verdict answers first (facts/powerKind.js), the name only where none is stored`;
 /** @param {string} what */
 const NAMED = (what) => `classifier, NAMED — ${what}: a kind read off the name that K3-2 did not route; reached after the category (PLAUSIBLE)`;
+/** @param {string} what */
+const ROUTED_K3 = (what) => `routed (K3, A4) — ${what}: the governing row's stored verdict answers first (facts/powerKind.js), the label only where none is stored`;
+/** @param {string} what */
+const ROUTED_R1 = (what) => `routed (R1, the chair's keys of 19:33 UTC on 2026-11-29) — ${what}: each power's stored verdict answers first, its name only where none is stored`;
+/** @param {string} what */
+const ASKED = (what) => `classifier, PUT TO THE CHAIR (R2, 20:14 UTC on 2026-11-29) — ${what}: no key of the schema answers it`;
+const A5_LIMIT = 'A5\'s NAMED LIMIT (the chair\'s K3-2 judgement (5), 17:16 UTC on 2026-11-28) — the world pulse\'s government-label readers at simulation time';
+const THE_NAME = 'the name itself — the name is printed (its article and case: properFill), no kind is read';
 
 /** @type {Readonly<Record<string, { count: number, reason: string }>>} */
 const EXEMPT = Object.freeze({
+  'src/components/GenerateWizard.jsx': { count: 1, reason: 'not a power — a draft settlement\'s name against the untitled default' },
+  'src/domain/causalState.js': { count: 2, reason: ASKED('law and order +8 / -8 off the government label (LAWFUL_ / ANARCHIC_GOVERNMENT_PATTERN), read at view and at the pulse') },
   'src/domain/crimeSignal.js': { count: 1, reason: `${ROUTED4('a criminal seat named a thieves\' guild (/thie|criminal guild/): dmKind.thievesGuild, owner-only (K3-2 (6))')}` },
   'src/domain/crisis/crisisCast.js': { count: 2, reason: `${ROUTED4('an occupation by name, after its archetype (534): kind.occupier')}; ${IDENTITY} (699)` },
   'src/domain/display/defenseDisplay.js': { count: 1, reason: IDENTITY },
+  'src/domain/display/stateProse/defenseStateProse.js': { count: 1, reason: THE_NAME },
+  'src/domain/display/stateProse/generalStateProse.js': { count: 1, reason: THE_NAME },
   'src/domain/display/governanceAccount.js': { count: 1, reason: IDENTITY },
   'src/domain/display/stateProse/magicFlagTruth.js': { count: 1, reason: `${IDENTITY} (a backer's category, looked up by its name: the K3-3 key form)` },
   'src/domain/display/publicSafe.js': { count: 2, reason: `${IDENTITY} (the share's name shield and its hidden set)` },
@@ -58,40 +70,136 @@ const EXEMPT = Object.freeze({
   'src/domain/dossier/powerSupport.js': { count: 5, reason: `${ROUTED4('a craft power by /craft|artisan/ (152): kind.craftPower')}; ${IDENTITY} (310, 313; the backing tallies keyed by name, 507 and 557, the K3-3 key form)` },
   'src/domain/events/batch.js': { count: 3, reason: `${IDENTITY} (the event namespace)` },
   'src/domain/facts/crisisBody.js': { count: 1, reason: `${IDENTITY} (the crisis names its powers)` },
+  'src/domain/facts/guild.js': { count: 1, reason: ROUTED_R1('the town\'s guild presence (namesGuild): kind.commerceGuild') },
   'src/domain/facts/officeForms.js': { count: 1, reason: ROUTED },
+  'src/domain/facts/rulerKind.js': { count: 1, reason: ROUTED_K3('the ruler kind (rulerKindOfLabel): kind.ruler') },
+  'src/domain/facts/rulingBody.js': { count: 2, reason: `${ROUTED_K3('the ruling body (ruledByBodyOfLabel, 49): kind.body')}; a presence check (46): a blank label names no government, no word is read` },
   'src/domain/facts/tradeAtWork.js': { count: 1, reason: NOT_A_POWER },
   'src/domain/people/allegiance.js': { count: 1, reason: 'EXEMPT by measure (K3-2 (4), K3c8-MEASURE.md) — a criminal power by /thie/, after its category: with every power of 900 + 900 towns renamed it fires on 36 | 128 powers and moves on 0 | 0 (the category decides)' },
+  'src/domain/people/stressPowerFaces.js': { count: 2, reason: 'routed (K3-2 (7)) — the crisis face: kind.dmFace answers first (44); faceRowsOfName (64) is the name rule itself, the writer\'s input and the fallback for a power that holds no kind' },
   'src/domain/roles/roleClass.js': { count: 1, reason: IDENTITY },
   'src/domain/seat/seatCircumstances.js': { count: 1, reason: ROUTED4('an outside creditor by /creditor/: kind.creditor') },
+  'src/domain/seat/holderOfSeat.js': { count: 3, reason: ASKED('the seat\'s FORM (the governing name) as a key of SEAT_TABLE and GOVERNMENT_FAMILY: formKindOf (245), isCrownedForm (255), APPOINTED_SEAT_FORMS (291)') },
   'src/domain/seat/seatTable.js': { count: 1, reason: ROUTED4('a craft power by /craft|artisan/: kind.craftPower') },
+  'src/domain/spatial/cultureDistance.js': { count: 1, reason: `${IDENTITY} (two towns under one governing name)` },
+  'src/domain/summary/settlementQuickGuide.js': { count: 1, reason: ROUTED_R1('the guide\'s guild and estate clauses (powersNamed): kind.commerceGuild, kind.estate') },
+  'src/domain/worldPulse/militaryStrength.js': { count: 2, reason: A5_LIMIT },
   'src/domain/worldPulse/thievesGuild.js': { count: 1, reason: ROUTED4('a criminal power by CRIMINAL_NAME_RE (the world pulse): dmKind.guild, owner-only (K3-2 (5))') },
   'src/generators/density/applyDensityLaw.js': { count: 1, reason: GENERATION },
-  'src/generators/factionDynamics.js': { count: 2, reason: GENERATION },
+  'src/generators/factionDynamics.js': { count: 3, reason: GENERATION },
   'src/generators/historyGenerator.js': { count: 2, reason: GENERATION },
   'src/generators/legacyGenerator.js': { count: 1, reason: GENERATION },
   'src/generators/narrativeGenerator.js': { count: 1, reason: GENERATION },
   'src/generators/npcGenerator.js': { count: 3, reason: `${GENERATION}; the assignment tallies keyed by name (922, 955, the K3-3 key form)` },
   'src/generators/people/castPowers.js': { count: 2, reason: `${GENERATION}; the roster's members joined by name (291, the K3-3 key form)` },
+  'src/generators/people/rareSecrets.js': { count: 1, reason: ASKED('the NPC regen re-runs it on the saved record: `lordly` off the government label (150)') },
+  'src/generators/people/representatives.js': { count: 1, reason: ASKED('the NPC regen re-runs it on the saved record: the dual hat\'s APPOINTED_GOVERNMENTS over the governing name (208)') },
   'src/generators/power/claimStanding.js': { count: 1, reason: GENERATION },
   'src/generators/power/conflictIssues.js': { count: 1, reason: GENERATION },
   'src/generators/power/conflicts.js': { count: 1, reason: GENERATION },
-  'src/generators/power/factionStanding.js': { count: 3, reason: GENERATION },
+  'src/generators/power/factionStanding.js': { count: 4, reason: GENERATION },
   'src/generators/power/governanceNarrative.js': { count: 3, reason: GENERATION },
   'src/generators/power/rulerKin.js': { count: 4, reason: GENERATION },
-  'src/generators/power/stressFactions.js': { count: 14, reason: GENERATION },
+  'src/generators/power/stressFactions.js': { count: 24, reason: GENERATION },
 });
 
-const NAME = String.raw`(?:\.faction\b|\bnameOf\(|\bfactionName\(|\bnameOfRow\(|\bfactionLabel\(|\b(?:faction|power|governing|gov|seat|rival|holder)\??\.name\b)`;
-/** A line that reads a power's name by a regex or a name table. */
-const READS = Object.freeze([
-  new RegExp(String.raw`\.(?:test|exec|has|includes)\(\s*[^;]{0,80}?` + NAME),
-  new RegExp(NAME + String.raw`[^;=]{0,40}?\)?\s*\.(?:match|search|startsWith|endsWith)\(`),
+/**
+ * R2 (the chair, 19:31 UTC on 2026-11-29, on READER 124b's stopper: an equality and a called helper the K3 walker could not
+ * see): THE NAME is widened to the government label (`.government`, `.governingName`: it is the governing power's name at
+ * birth and the rename rewrites it) and to `f.name` (the roster loops' spelling), and three FORMS more are seen:
+ *   - F2 EQUALITY: a name compared (`===`, `!==`, `==`, `!=`) with a string literal, not a typeof check; or any `<x>.name`
+ *     compared with a literal of two Title-case words (a power's name, a seat's form: `e.name === 'Occupation Authority'`);
+ *   - F3 A CALLED WORD HELPER: a call, with a name as its argument, of a helper (defined in the file, or imported by name from
+ *     the file that exports it) whose own body tests its first parameter against WORDS: a regex literal, a CONSTANT table, a
+ *     regex loop variable (`re`), or a non-empty literal (`namesGuild(f?.faction)`);
+ *   - F4 A BOUND NAME: a variable bound to a name (`const form = nameOf(governing)`), tested against words within 60 lines
+ *     (the same shapes, or a whole-match key reader of the seat table, or a word helper of the file).
+ * Its scope stays a source scan: a name passed through more than one variable, or a word test in a helper of another
+ * module not imported by name, is not seen. The sweep (`rename/build/R2-SWEEP.md`) lists the readers it found by reading.
+ */
+const NAME = String.raw`(?:\.faction\b|\.government\b|\.governingName\b|\bnameOf\(|\bfactionName\(|\bnameOfRow\(|\bfactionLabel\(|\b(?:f|faction|power|governing|gov|seat|rival|holder)\??\.name\b)`;
+/** @param {string} n @returns {RegExp[]} the K3 shapes over a name pattern */
+const shapesOf = (n) => [
+  new RegExp(String.raw`\.(?:test|exec|has|includes)\(\s*[^;]{0,80}?` + n),
+  new RegExp(n + String.raw`[^;=]{0,40}?\)?\s*\.(?:match|search|startsWith|endsWith)\(`),
   // K3-3 (c): a name as a whole-match KEY of a name-keyed table
-  new RegExp(String.raw`(?:\.get\(|\b(?:formKindOf|officeKeysOfForm|catalogIdForName|seatRowOf|bareForm)\()\s*(?:String\()?\s*[\w$]*` + NAME),
-  new RegExp(String.raw`[\w$)\]]\[\s*(?:String\()?\s*[\w$]*` + NAME),
-]);
-/** @param {string} source @returns {number} */
-const readsIn = (source) => codeOnly(source).split('\n').filter((line) => READS.some((re) => re.test(line))).length;
+  new RegExp(String.raw`(?:\.get\(|\b(?:formKindOf|officeKeysOfForm|catalogIdForName|seatRowOf|bareForm)\()\s*(?:String\()?\s*[\w$]*` + n),
+  new RegExp(String.raw`[\w$)\]]\[\s*(?:String\()?\s*[\w$]*` + n),
+];
+/** A line that reads a power's name by a regex or a name table (F1). */
+const READS = Object.freeze(shapesOf(NAME));
+/** F2: a name compared with a literal; `typeof` checks are not reads. */
+const EQUALS = Object.freeze([new RegExp(NAME + String.raw`[\w$.?()\]]*\s*[!=]==?\s*['"\x60]`), new RegExp(String.raw`['"\x60]\s*[!=]==?\s*[\w$.?(]*` + NAME)]);
+const TITLE = String.raw`'[A-Z][\w']*(?: (?:of |the )?[A-Z][\w']*)+'`;
+/** F2, read on the RAW line (the literal's words are blanked in the code-only one). */
+const EQUALS_TITLE = new RegExp(String.raw`\b[\w$\]]+\??\.name\s*[!=]==?\s*${TITLE}|${TITLE}\s*[!=]==?\s*[\w$]+\??\.name\b`);
+/** @param {string} v @returns {RegExp[]} a variable tested against WORDS */
+const wordTestsOf = (v) => [
+  new RegExp(String.raw`(?:\/[gimsuy]*|\b[A-Z][A-Z0-9_]{2,}|\b(?:re|rx|regex|pattern))\.(?:test|exec|has|includes)\(\s*(?:String\()?\s*${v}\b`),
+  new RegExp(String.raw`\b${v}\b\s*\)?\s*\.(?:match|search|startsWith|endsWith|includes)\(\s*(?:\/|['"]|[A-Z][A-Z0-9_]{2,})`),
+  new RegExp(String.raw`(?<!typeof\s+(?:[\w$]+\.)*)\b${v}\s*[!=]==?\s*['"] |['"] [^'"]*['"]\s*[!=]==?\s*${v}\b`),
+  new RegExp(String.raw`\b[A-Z][A-Z0-9_]{2,}\[\s*${v}\s*\]`),
+];
+const KEY_READERS = 'formKindOf|officeKeysOfForm|catalogIdForName|seatRowOf|bareForm|isCrownedForm|officeFamilyOfForm|faceRowsOfName';
+const BOUND = new RegExp(String.raw`\b(?:const|let)\s+([\w$]+)\s*=\s*(?:String\(|text\(|str\(|clean\w*\()?\s*[\w$?.]*${NAME}`);
+
+/**
+ * F3's helpers in one source: name -> exported? Each a helper whose first parameter its own body tests against words.
+ * @param {string} code a code-only source @returns {Map<string, boolean>}
+ */
+function wordHelpersIn(code) {
+  /** @type {Map<string, boolean>} */
+  const out = new Map();
+  const L = code.split('\n');
+  L.forEach((l, i) => {
+    /** @type {string} */ let fn; /** @type {string} */ let p; let body = '';
+    const arrow = /^\s*(?:export\s+)?(?:const|let)\s+([\w$]+)\s*=\s*\(?\s*([\w$]+)\s*(?:,[^)]*)?\)?\s*=>(.*)$/.exec(l);
+    if (arrow) {
+      [, fn, p, body] = arrow;
+      for (let k = i; !/;\s*$/.test(L[k] ?? ';') && k < i + 8; k++) body += `\n${L[k + 1] ?? ''}`;
+    } else {
+      const decl = /^(\s*)(?:export\s+)?function\s+([\w$]+)\s*\(\s*([\w$]+)/.exec(l);
+      if (!decl) return;
+      fn = decl[2]; p = decl[3];
+      const close = new RegExp(`^${decl[1]}\\}`);
+      for (let k = i + 1; k < L.length && !close.test(L[k]); k++) body += `\n${L[k]}`;
+    }
+    if (p.length < 2 || !wordTestsOf(p).some((re) => re.test(body))) return;
+    out.set(fn, /^\s*export\b/.test(l));
+  });
+  return out;
+}
+
+/**
+ * The reads of one source (F1 to F4), as line numbers (1-based).
+ * @param {string} source the raw source
+ * @param {ReadonlySet<string>} [imported] names this source imports that are word helpers exported elsewhere
+ * @returns {number[]}
+ */
+function readLinesIn(source, imported = new Set()) {
+  const code = codeOnly(source);
+  const L = code.split('\n'); const raw = source.split('\n');
+  const helpers = [...wordHelpersIn(code).keys(), ...imported].filter((n) => /^[\w$]+$/.test(n));
+  const called = helpers.length ? new RegExp(String.raw`(?<![.\w$])(?:${helpers.join('|')})\(\s*(?:String\()?\s*[^;,)]{0,40}?` + NAME) : null;
+  const keyed = (v) => new RegExp(String.raw`\b(?:${[KEY_READERS, ...helpers].join('|')})\(\s*(?:String\()?\s*${v}\b`);
+  /** @type {Array<[number, string]>} */
+  const bound = [];
+  L.forEach((l, i) => { const m = BOUND.exec(l); if (m) bound.push([i, m[1]]); });
+  /** @type {number[]} */
+  const lines = [];
+  L.forEach((l, i) => {
+    if (/\bfunction\s+[\w$]+\s*\(/.test(l)) return;
+    const f1 = READS.some((re) => re.test(l));
+    const f2 = EQUALS.some((re) => { const m = re.exec(l); return !!m && !/typeof\s*[^=&|]*$/.test(l.slice(0, m.index + m[0].length).replace(/[!=]==?\s*['"`][^]*$/, '')); })
+      || (EQUALS_TITLE.test(raw[i] ?? '') && !/typeof/.test(l));
+    const f3 = !!called && called.test(l);
+    const f4 = bound.some(([at, v]) => i > at && i <= at + 60 && (wordTestsOf(v).some((re) => re.test(l)) || keyed(v).test(l)));
+    if (f1 || f2 || f3 || f4) lines.push(i + 1);
+  });
+  return lines;
+}
+/** @param {string} source @param {ReadonlySet<string>} [imported] @returns {number} */
+const readsIn = (source, imported) => readLinesIn(source, imported).length;
 
 /** @returns {Record<string, number>} */
 function scan() {
@@ -106,12 +214,20 @@ function scan() {
     }
   };
   walk(join(ROOT, 'src'));
+  const sources = new Map(files.map((abs) => [abs, readFileSync(abs, 'utf8')]));
+  /** the word helpers some module exports (F3 across an import by name) */
+  const exported = new Set();
+  for (const source of sources.values()) for (const [fn, isExported] of wordHelpersIn(codeOnly(source))) if (isExported) exported.add(fn);
   /** @type {Record<string, number>} */
   const found = {};
-  for (const abs of files) {
+  for (const [abs, source] of sources) {
     const rel = relative(ROOT, abs).split(/[\\/]/).join('/');
     if (rel === LEAF) continue;
-    const n = readsIn(readFileSync(abs, 'utf8'));
+    const imported = new Set();
+    for (const m of source.matchAll(/import\s*\{([^}]*)\}/g)) {
+      for (const id of m[1].split(',')) { const [from, as] = id.trim().split(/\s+as\s+/); if (from && exported.has(from)) imported.add(as || from); }
+    }
+    const n = readsIn(source, imported);
     if (n) found[rel] = n;
   }
   return found;
@@ -146,6 +262,19 @@ describe('a power\'s kind is read off its name only in the leaf, or where listed
     expect(readsIn('const kind = KIND_BY_NAME.get(g.faction);')).toBe(1);
     expect(readsIn('const names = [nameOf(a), nameOf(b)];')).toBe(0);
     expect(readsIn('// /merchant/i.test(f.faction)\nconst s = "/merchant/i.test(f.faction)";')).toBe(0);
+    // R2: the three forms READER 124b's stopper found unseen (each as it stood at 912d98302)
+    expect(readsIn("const lineOf = (e) => (e.tie === 'competitive' && e.name === 'Occupation Authority' ? 'tense' : e.tie);")).toBe(1);
+    expect(readsIn("const namesGuild = (name) => typeof name === 'string' && GUILD_RE.test(name);\nreturn factions.some((f) => namesGuild(f?.faction));")).toBe(1);
+    expect(readsIn('return list.filter((f) => !!f.name && re.test(f.name));')).toBe(1);
+    expect(readsIn("if (nameOf(governing) === 'Household Council') return 'caretaker';")).toBe(1);
+    expect(readsIn("const label = String(s?.powerStructure?.government || '');\nif (LAWFUL_PATTERN.test(label)) score += 8;")).toBe(1);
+    expect(readsIn('const form = nameOf(governing);\nconst kind = formKindOf(form);')).toBe(1);
+    // an imported word helper is seen only when this source imports it by name
+    expect(readsIn('const kind = rulerKindOfLabel(ps.government);', new Set(['rulerKindOfLabel']))).toBe(1);
+    expect(readsIn('const kind = rulerKindOfLabel(ps.government);')).toBe(0);
+    // not reads: a typeof check, an empty-string guard, an identity join between two names
+    expect(readsIn("if (typeof f.faction === 'string') out.push(f);")).toBe(0);
+    expect(readsIn("const g = factions.find((f) => nameOf(f) === target);")).toBe(0);
     // the leaf itself holds the families' name rule and is not scanned
     expect(found[LEAF]).toBeUndefined();
   });
