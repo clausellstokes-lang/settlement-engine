@@ -104,15 +104,15 @@ index 3dbc2c798..132930ee6 100644
    return { changed: true, touched, changes: draft };
  }
 diff --git a/src/domain/townRename.js b/src/domain/townRename.js
-index 19c4e04fd..8716a73ff 100644
+index 9e179953b..d37cee636 100644
 --- a/src/domain/townRename.js
 +++ b/src/domain/townRename.js
-@@ -130,7 +130,25 @@ export function personNameRewrite(settlement, oldName, newName) {
-   const self = people.includes(to) ? people.indexOf(to) : people.indexOf(from);
+@@ -169,7 +169,25 @@ export function personNameRewrite(settlement, oldName, newName) {
    const others = otherNamesOf({ ...rec, npcs: Array.isArray(rec.npcs) ? rec.npcs.filter((_n, i) => i !== self) : rec.npcs });
    const town = text(rec.name);
--  return ruleOver(town ? [...others, town] : others, from, to);
-+  const names = town ? [...others, town] : others;
+   const named = [...others, ...storedShieldsOf(rec, from, to)]; // the stopper: every stored name shields
+-  return ruleOver(town ? [...named, town] : named, from, to);
++  const names = town ? [...named, town] : named;
 +  const full = ruleOver(names, from, to);
 +  if (!full) return null;
 +  // K12 (point 124c): THE SECOND FORM. The generator writes the possessive of a born name that holds its role in brackets
