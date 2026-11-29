@@ -88,7 +88,7 @@ export const CRIMINAL_POWER_NAMED = /\b(?:thie(?:f|ves)|assassin|beggar|smuggler
 
 /** The keys of a stored kind that TRAVEL (each a verdict a reader's born page already derives and prints); every other key
  * begins `dm` and is owner-only. A guard pins it (tests/domain/powerKindKeepsOnRename.test.js (i)). */
-export const TRAVELLING_KIND_KEYS = Object.freeze(['ruler', 'body', 'families', 'archetype', 'office', 'occupier', 'craftPower', 'commerceGuild', 'estate']);
+export const TRAVELLING_KIND_KEYS = Object.freeze(['ruler', 'body', 'families', 'archetype', 'office', 'occupier', 'craftPower', 'commerceGuild', 'estate', 'form']);
 
 /**
  * THE OWNER-ONLY VERDICTS (the chair's rulings K3-2 (5) and (6), (a) at 03:00 and the shape at 03:26 UTC on 2026-11-29):
@@ -118,8 +118,28 @@ export function familiesNamedBy(name) {
 }
 
 /**
- * @typedef {{ ruler?: string|null, body?: boolean|null, families: boolean, dmFace?: number[], archetype?: string, dmArchetype?: string, office?: string[], occupier?: boolean, craftPower?: boolean, commerceGuild?: boolean, estate?: boolean, dmCreditor?: boolean, dmGuild?: boolean, dmThievesGuild?: boolean }} PowerKind
+ * @typedef {{ ruler?: string|null, body?: boolean|null, families: boolean, dmFace?: number[], archetype?: string, dmArchetype?: string, office?: string[], occupier?: boolean, craftPower?: boolean, commerceGuild?: boolean, estate?: boolean, dmCreditor?: boolean, dmGuild?: boolean, dmThievesGuild?: boolean, form?: SeatForm }} PowerKind
  */
+
+/**
+ * THE SEAT's FORM (R2; the chair's ruling (1) of 20:17 UTC on 2026-11-29): the classes the governing power's OLD name held as a
+ * form of the seat table, `kind.form`, written on the governing power alone and TRAVELLING (it decides born shared lines):
+ * `row`, the seat table's kind whose own rows hold the form (`seat/seatTable.js :: formKindOf`), and `family`, the title
+ * family the form falls into (`data/cultureOfficeTitles.js :: officeFamilyOfForm`); each null for a form neither holds.
+ * @typedef {{ row: string|null, family: string|null }} SeatForm
+ */
+
+/**
+ * The governing row's stored form, or null where it holds none (a born power, a power never renamed, a seat a coup re-formed).
+ * @param {unknown} power a roster row @returns {SeatForm|null}
+ */
+export function storedFormOf(power) {
+  const f = /** @type {{ form?: unknown } | null} */ (powerKindOf(power))?.form;
+  if (!f || typeof f !== 'object' || Array.isArray(f)) return null;
+  const { row, family } = /** @type {{ row?: unknown, family?: unknown }} */ (f);
+  const cls = (/** @type {unknown} */ v) => (typeof v === 'string' || v === null);
+  return cls(row) && cls(family) ? { row: /** @type {string|null} */ (row), family: /** @type {string|null} */ (family) } : null;
+}
 
 /**
  * THE READER: a power's stored kind, or null where it holds none (a born power, a power never renamed by the DM, a seat a
@@ -155,7 +175,7 @@ export function dmFaceOf(power) {
  * K3-2 (7) (the chair's ruling of 06:21 UTC): `ruler`, `body` and `office` are stored ONLY on the GOVERNING power (`at.governing`):
  * their readers (`rulerKindOf`, `rulingBodyOf`, `officesOf`) read the governing row's kind alone, so on any other power they
  * would be a value no reader reads, served as a label no page states.
- * @param {{ governing: boolean, label: unknown, body: boolean|null|undefined, face: readonly number[], archetype?: string|null, office?: readonly string[] }} at
+ * @param {{ governing: boolean, label: unknown, body: boolean|null|undefined, face: readonly number[], archetype?: string|null, office?: readonly string[], form?: SeatForm }} at
  * @returns {PowerKind}
  */
 export function kindFromName(name, at) {
@@ -168,6 +188,8 @@ export function kindFromName(name, at) {
   if (at.archetype === 'criminal') kind.dmArchetype = at.archetype;
   else if (at.archetype) kind.archetype = at.archetype;
   if (at.governing && at.office) kind.office = [...at.office];
+  // R2 (20:17 UTC): the seat's form, as classes, on the governing power alone
+  if (at.governing && at.form) kind.form = { row: at.form.row, family: at.form.family };
   // K3-2 (4): three verdicts more, each the OLD name's answer under its classifier's own words
   // K3-2 (7) (06:17 UTC): the creditor is owner-only; R3 (about 19:35 UTC) withdrew dmOccupier: the born shared page states the
   // occupier's nature by its name (governanceAccount.js), so the verdict travels

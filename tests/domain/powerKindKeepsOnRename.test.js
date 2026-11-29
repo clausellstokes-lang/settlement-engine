@@ -444,8 +444,8 @@ import { categoryArchetypeOf } from '../../src/domain/factionArchetypes.js';
 
 describe('(i2) the kind\'s travelling keys after K3-2 (7)', () => {
   test('`face` (positions) does not travel; the travelling keys are the named list', () => {
-    // creditor left (06:17 UTC); occupier came back and commerceGuild and estate came (R1, R3, about 19:35 UTC)
-    expect([...TRAVELLING_KIND_KEYS].sort()).toEqual(['archetype', 'body', 'commerceGuild', 'craftPower', 'estate', 'families', 'occupier', 'office', 'ruler']);
+    // creditor left (06:17 UTC); occupier came back and commerceGuild and estate came (R1, R3, about 19:35 UTC); form came (R2, 20:17 UTC)
+    expect([...TRAVELLING_KIND_KEYS].sort()).toEqual(['archetype', 'body', 'commerceGuild', 'craftPower', 'estate', 'families', 'form', 'occupier', 'office', 'ruler']);
   });
 });
 

@@ -79,6 +79,7 @@ import { rankIn } from '../people/membership.js';
 import { cardInstitutionVeilOf } from '../people/cardPowers.js';
 import { contestKindOf, formKindOf, isVeiledRow, ownKindOf } from './seatTable.js';
 import { officeFamilyOfForm, officeTitleOf, officeWordInfo } from '../../data/cultureOfficeTitles.js';
+import { storedFormOf } from '../facts/powerKind.js'; // R2: the governing row's stored form
 
 /** @typedef {import('../rulingPower.js').RulingFaction} RulingFaction */
 /** @typedef {import('../dossier/seatHolder.js').SeatNpc} SeatNpc */
@@ -242,7 +243,9 @@ export function holderOf(settlement, options) {
   }
   const factions = Array.isArray(settlement.powerStructure?.factions) ? settlement.powerStructure.factions : [];
   const form = nameOf(governing);
-  const officeKind = formKindOf(form) ?? contestKindOf(governing);
+  // R2 (the chair's ruling (1), 20:17 UTC on 2026-11-29): a renamed seat answers by its stored form (classes, never the name)
+  const stored = storedFormOf(governing);
+  const officeKind = (stored ? stored.row : formKindOf(form)) ?? contestKindOf(governing);
   /** @param {string} name @returns {RulingFaction | null} */
   const rowOf = (name) => factions.find((f) => !!f && f !== governing && nameOf(f) === name) || null;
 
@@ -288,5 +291,6 @@ export function holderOf(settlement, options) {
   }
 
   // R4 / R5: nobody outside.
-  return answer(APPOINTED_SEAT_FORMS.includes(bareForm(form)) ? 'R5' : 'R4', null);
+  const appointed = stored ? stored.family === 'appointed' : APPOINTED_SEAT_FORMS.includes(bareForm(form));
+  return answer(appointed ? 'R5' : 'R4', null);
 }
