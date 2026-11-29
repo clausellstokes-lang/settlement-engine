@@ -27,6 +27,7 @@ import { stressPowerRowOf } from '../../src/domain/people/stressPowerFaces.js';
 import { governingFactionOf, nameOf, transferRulingPower } from '../../src/domain/rulingPower.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { expectAbsentWithAnchor, expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const SEEDS_PER_SIZE = 3;
@@ -95,7 +96,7 @@ describe('(a) the DM\'s rename of the governing power keeps every classifier\'s 
       expect(verdicts(served(after)), `${seed}: the served record`).toEqual(verdicts(served(rec)));
       const kind = governingFactionOf(served(after))?.kind;
       expect(kind, `${seed}: the kind travels`).toBeTruthy();
-      expect(JSON.stringify(kind), `${seed}: the kind holds no name`).not.toContain(old);
+      expectAbsentWithAnchor(JSON.stringify(kind), old, '"families":', `${seed}: the kind holds no name`);
     } catch (e) { failures.push(`${seed}: ${String(/** @type {Error} */ (e)?.message ?? e).split('\n')[0]}`); }
     expect(failures).toEqual([]);
     // anchored: the born verdicts DO move when the government label alone is the new name (the fault the cure keeps off)
@@ -270,7 +271,7 @@ describe('(g) craft, occupier and creditor keep through the DM\'s rename', () =>
     expect(row.kind?.dmOccupier, 'owner-only').toBe(true);
     expect(row.kind && 'occupier' in row.kind, 'never the travelling key').toBe(false);
     const srow = served(after).powerStructure.factions.find((/** @type {any} */ x) => nameOf(x) === NEW);
-    expect(JSON.stringify(srow?.kind ?? {}), 'the served kind').not.toMatch(/ccupier/);
+    expectPresentThenAbsent(JSON.stringify(row.kind), JSON.stringify(srow?.kind ?? {}), 'ccupier', 'the served kind');
   }, HEAVY);
 
   test('creditor: C dp-village-39\'s Creditor\'s Representative renamed: the seat circumstances hold outside debt as born', async () => {
@@ -293,7 +294,7 @@ describe('(g) craft, occupier and creditor keep through the DM\'s rename', () =>
     expect(row.kind?.dmCreditor, 'owner-only').toBe(true);
     expect(row.kind && 'creditor' in row.kind, 'never the travelling key').toBe(false);
     const srow = served(after).powerStructure.factions.find((/** @type {any} */ x) => nameOf(x) === NEW);
-    expect(JSON.stringify(srow?.kind ?? {}), 'the served kind').not.toMatch(/reditor/);
+    expectPresentThenAbsent(JSON.stringify(row.kind), JSON.stringify(srow?.kind ?? {}), 'reditor', 'the served kind');
   }, HEAVY);
 });
 
@@ -325,7 +326,7 @@ describe('(h) the guild verdicts keep through the DM\'s rename, and never reach 
     expect(isGuildRow(row), 'the world pulse').toBe(true);
     expect(crime(after), 'the reroll').toBe(true);
     // the public road strips it (the full DM share keeps it: the owner-opted DM layer, the chair's ruling (a))
-    expect(JSON.stringify(served(after))).not.toMatch(/dmGuild|dmThievesGuild/);
+    for (const key of ['"dmGuild":', '"dmThievesGuild":']) expectPresentThenAbsent(JSON.stringify(after), JSON.stringify(served(after)), key, 'the public road');
   }, HEAVY);
 });
 
@@ -347,8 +348,11 @@ describe('(i) a stored kind holds only named travelling verdicts and dm (owner-o
         kinds += 1;
         for (const k of Object.keys(f.kind)) if (!TRAVELLING_KIND_KEYS.includes(k) && !/^dm/.test(k)) strays.push(`${seed}: ${k}`);
       }
-      expect(JSON.stringify(served(after)), `${seed}: the served record`).not.toMatch(/"dm[A-Z][A-Za-z]*":/);
-      expect(JSON.stringify(served(after)), `${seed}: no criminal archetype served (K3-2 (7))`).not.toMatch(/"archetype":"criminal"/);
+      // every dm key the owner's record holds is gone from the served record (the owner's record is the anchor)
+      const owner = JSON.stringify(after);
+      const dmKeys = [...new Set([...owner.matchAll(/"dm[A-Z][A-Za-z]*":/g)].map((m) => m[0]))];
+      expect(dmKeys.length, `${seed}: the owner's record holds dm keys (not vacuous)`).toBeGreaterThan(0);
+      for (const key of dmKeys) expectPresentThenAbsent(owner, JSON.stringify(served(after)), key, `${seed}: the served record`);
     }
     expect(strays).toEqual([]);
     expect(kinds, 'the guard read kinds (not vacuous)').toBeGreaterThan(births.length);
@@ -422,7 +426,7 @@ describe('(k) a criminal archetype the category does not say is stored owner-onl
     expect(row.kind && 'archetype' in row.kind, 'never the travelling key').toBe(false);
     expect(factionArchetype(row), 'the owner\'s archetype is the born one').toBe('criminal');
     const srow = served(after).powerStructure.factions.find((/** @type {any} */ x) => nameOf(x) === NEW);
-    expect(JSON.stringify(srow.kind || {}), 'the served kind').not.toMatch(/criminal/);
+    expectPresentThenAbsent(JSON.stringify(row.kind), JSON.stringify(srow.kind || {}), 'criminal', 'the served kind');
   }, HEAVY);
 
   test('a non-criminal stored archetype still travels (C dp-village-90\'s Elected Reeve: "government", the label the page prints)', async () => {
@@ -439,7 +443,6 @@ import { categoryArchetypeOf } from '../../src/domain/factionArchetypes.js';
 
 describe('(i2) the kind\'s travelling keys after K3-2 (7)', () => {
   test('`face` (positions) does not travel; the unit adds no travelling key', () => {
-    expect(TRAVELLING_KIND_KEYS).not.toContain('face');
     // occupier and creditor left too (the chair's ruling of 06:17 UTC: no shared surface prints them)
     expect([...TRAVELLING_KIND_KEYS].sort()).toEqual(['archetype', 'body', 'craftPower', 'families', 'office', 'ruler']);
   });

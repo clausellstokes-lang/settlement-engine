@@ -22,6 +22,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil, writeShareVeil, CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
+import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget — never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 const MIGRATIONS_DIR = resolve(process.cwd(), 'supabase', 'migrations');
@@ -54,7 +55,7 @@ const townWith = (key) => ({
 });
 const SECRET = /"(?:dmGuild|guild)":true/;
 /** K3-2 (7) (the chair's rulings of 04:18 and 05:34 UTC): the face's positions and a criminal archetype are owner-only too */
-const DM_KEYS = /dmGuild|dmThievesGuild|dmFace|dmArchetype|dmOccupier|dmCreditor/;
+const DM_KEYS = ['"dmGuild":', '"dmThievesGuild":', '"dmFace":', '"dmArchetype":', '"dmOccupier":', '"dmCreditor":'];
 /** @param {unknown} served */
 const holdsVerdict = (served) => SECRET.test(JSON.stringify(served));
 
@@ -70,8 +71,9 @@ describe('a power\'s owner-only verdicts (dmKind) never leave the owner\'s recor
 
   it('SQL _gallery_sanitize_public_json: no dmKind at any depth; the power and its traveling kind stay', async () => {
     const out = await run('_gallery_sanitize_public_json', townWith('dmKind'));
-    expect(JSON.stringify(out)).not.toMatch(DM_KEYS);
-    expect(JSON.stringify(out.powerStructure.factions[1].kind)).not.toMatch(/criminal|\[6,8,22\]/);
+    // the fixture's own record holds each dm key and value: it is the anchor of each absence
+    for (const key of DM_KEYS) expectPresentThenAbsent(JSON.stringify(townWith('dmKind')), JSON.stringify(out), key);
+    for (const value of ['criminal', '[6,8,22]']) expectPresentThenAbsent(JSON.stringify(townWith('dmKind').powerStructure.factions[1].kind), JSON.stringify(out.powerStructure.factions[1].kind), value);
     expect(out.powerStructure.factions[1].kind.families, 'the travelling kind stays').toBe(false);
     expect(holdsVerdict(out)).toBe(false);
     expect(out.powerStructure.factions[1].faction).toBe('The Lantern Society');
@@ -80,8 +82,9 @@ describe('a power\'s owner-only verdicts (dmKind) never leave the owner\'s recor
 
   it('toPublicSafe default (the public road): no dmKind at any depth', () => {
     const out = toPublicSafe(townWith('dmKind'), { full: false, memberOverrides: null });
-    expect(JSON.stringify(out)).not.toMatch(DM_KEYS);
-    expect(JSON.stringify(out.powerStructure.factions[1].kind)).not.toMatch(/criminal|\[6,8,22\]/);
+    // the fixture's own record holds each dm key and value: it is the anchor of each absence
+    for (const key of DM_KEYS) expectPresentThenAbsent(JSON.stringify(townWith('dmKind')), JSON.stringify(out), key);
+    for (const value of ['criminal', '[6,8,22]']) expectPresentThenAbsent(JSON.stringify(townWith('dmKind').powerStructure.factions[1].kind), JSON.stringify(out.powerStructure.factions[1].kind), value);
     expect(out.powerStructure.factions[1].kind.families, 'the travelling kind stays').toBe(false);
     expect(holdsVerdict(out)).toBe(false);
     expect(out.powerStructure.factions[1].faction).toBe('The Lantern Society');

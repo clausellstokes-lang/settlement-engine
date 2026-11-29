@@ -32,6 +32,7 @@ import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil, writeShareVeil, readShareVeil, CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
 import { governingFactionOf } from '../../src/domain/rulingPower.js';
 import { PowerTab } from '../../src/components/new/tabs/PowerTab.jsx';
+import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 
 afterEach(cleanup);
 const SIZES = ['thorp', 'village', 'town'];
@@ -93,15 +94,14 @@ describe('(a) a hide made before a power\'s rename still hides on the shared pag
       const oldId = CARD_KINDS.faction.idOf(governingFactionOf(rec));
       const hide = `field:faction:${oldId}:description`;
       const ov = writeShareVeil(null, [{ address: hide, hidden: true }]);
-      // anchored: the description prints on the shared page with no hide, and the hide takes it before the rename
-      expect(sharedPower(rec, writeShareVeil(null, [])), `${seed}: unveiled`).toContain(SECRET);
-      expect(sharedPower(rec, ov), `${seed}: hidden before`).not.toContain(SECRET);
+      // the description prints on the shared page with no hide, and the hide takes it before the rename
+      expectPresentThenAbsent(sharedPower(rec, writeShareVeil(null, [])), sharedPower(rec, ov), SECRET, `${seed}: hidden before`);
       const store = storeWith(rec, ov);
       const g = governingFactionOf(store.getState().settlement);
       await store.getState().renameFaction(store.getState().settlement.powerStructure.factions.indexOf(g), NEW);
       const after = store.getState().settlement;
       const ovAfter = store.getState().savedSettlements[0].gallery_member_overrides;
-      expect(sharedPower(after, ovAfter), `${seed}: hidden after the rename`).not.toContain(SECRET);
+      expectPresentThenAbsent(sharedPower(after, writeShareVeil(null, [])), sharedPower(after, ovAfter), SECRET, `${seed}: hidden after the rename`);
       const addresses = readShareVeil(ovAfter).deltas.filter((d) => d.hidden).map((d) => d.address);
       const newId = CARD_KINDS.faction.idOf(governingFactionOf(after));
       expect(addresses, `${seed}: the new key`).toContain(`field:faction:${newId}:description`);
