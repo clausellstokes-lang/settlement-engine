@@ -1,0 +1,46 @@
+import { it, vi } from 'vitest';
+import { appendFileSync } from 'node:fs';
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+import { createSettlementSlice } from '../../src/store/settlementSlice.js';
+import { createAiSlice } from '../../src/store/aiSlice.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { nameOf } from '../../src/domain/rulingPower.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const stub = () => ({ auth: { user: null, tier: 'free', loading: false }, config: { settType: 'town' }, institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {}, customContent: {}, importedNeighbour: null, campaigns: [], campaignsLoaded: true, isTierAllowed: () => true, canSave: () => true, maxSaves: () => 50, setPurchaseModalOpen: () => {} });
+const wait = () => new Promise((r) => setTimeout(r, 100));
+it('k2-10', async () => {
+  await loadGenerationLawPayloads();
+  const rows = (process.env.SEEDS || 'dp-thorp-0:thorp,dp-hamlet-1:hamlet,dp-village-2:village').split(',').map((x) => x.split(':'));
+  for (const [seed, settType] of rows) {
+    const born = generateSettlementPipeline(birthConfig({ settType }), null, { seed, customContent: {} });
+    const facs = (born.powerStructure?.factions || []).filter(Boolean);
+    const npcs = (born.npcs || []).filter((n) => n?.name && n?.id);
+    const T = born.name; const F0 = nameOf(facs[0]); const F1 = facs[1] ? nameOf(facs[1]) : null; const P0 = npcs[0]?.name; const P1 = npcs[1]?.name;
+    const ai = { aiSettlement: { overview: `${T} lies quiet; the ${F0} keeps ${T}.`, powers: `${F0} and ${F1} contend.`, people: `${P0} speaks with ${P1}.` }, aiDailyLife: { morning: `${T} wakes; ${P0} opens the gate for the ${F0}.` }, narrativeMode: 'narrated', narrativeGeneratedAt: '2020-01-01T00:00:00.000Z' };
+    const ops = {
+      town: (n) => ['rename-settlement', { newName: n }], power0: (n) => ['rename-faction', { factionIndex: 0, newName: n }], power1: (n) => ['rename-faction', { factionIndex: 1, newName: n }],
+      person0: (n) => ['rename-npc', { npcId: npcs[0].id, newName: n }], person1: (n) => ['rename-npc', { npcId: npcs[1].id, newName: n }],
+    };
+    const olds = { town: T, power0: F0, power1: F1, person0: P0, person1: P1 };
+    const NEWS = { town: ['Quillmarsh', 'Harrowmere'], power0: ['The Ashen Compact', 'The Quiet Hand'], power1: ['The Grey Bench'], person0: ['Odalric Venn'], person1: ['Maud Ashby'] };
+    const cases = [['town', 'town'], ['power0', 'power1'], ['power0', 'power0'], ['person0', 'person1'], ['person0', 'power0'], ['power0', 'person0'], ['town', 'power0'], ['power0', 'town'], ['town', 'person0'], ['person0', 'town'], ['town'], ['power0'], ['person0']];
+    for (const c of cases) {
+      if (c.some((k) => !olds[k])) continue;
+      const st = create(immer((...a) => ({ ...stub(...a), ...createAiSlice(...a), ...createSettlementSlice(...a) })));
+      st.setState((s) => { s.settlement = clone(born); s.savedSettlements = [{ id: 'save-1', name: T, tier: born.tier, settlement: clone(born), aiData: clone(ai), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' }]; s.activeSaveId = 'save-1'; s.phase = 'draft'; s.eventLog = []; s.systemState = {}; s.aiSettlement = clone(ai.aiSettlement); s.aiDailyLife = clone(ai.aiDailyLife); });
+      const used = {}; const want = [];
+      for (const k of c) { used[k] = (used[k] ?? -1) + 1; const nn = NEWS[k][used[k]]; want.push([k, nn]); const [kind, p] = ops[k](nn); await st.getState().queueEdit(kind, p); }
+      const r = await st.getState().commitPendingEdits(); await wait(); await wait();
+      const g = st.getState(); const saved = JSON.stringify(g.savedSettlements[0].aiData); const sess = JSON.stringify({ a: g.aiSettlement, d: g.aiDailyLife });
+      const finalNew = {}; for (const [k, nn] of want) finalNew[k] = nn;
+      const rec = { seed, case: c.join('+'), applied: r?.applied ?? r?.summary?.applied ?? JSON.stringify(r).slice(0, 80) };
+      rec.record = Object.entries(finalNew).map(([k, nn]) => `${k}:${JSON.stringify(g.settlement).includes(nn) ? 'new' : 'MISSING'}`).join(' ');
+      rec.saved = Object.entries(finalNew).map(([k, nn]) => `${k}:${saved.includes(nn) ? 'new' : 'no'}${saved.includes(olds[k]) ? '+OLD' : ''}`).join(' ');
+      rec.session = Object.entries(finalNew).map(([k, nn]) => `${k}:${sess.includes(nn) ? 'new' : 'no'}${sess.includes(olds[k]) ? '+OLD' : ''}`).join(' ');
+      appendFileSync(process.env.OUT, `${JSON.stringify(rec)}\n`);
+    }
+  }
+}, 600000);
