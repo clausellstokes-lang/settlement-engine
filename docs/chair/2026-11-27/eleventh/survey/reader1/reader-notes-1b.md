@@ -1039,3 +1039,20 @@ guards their fact.
   seeds, the drift arm, the mixed-pool audience arm) and **`tests/ui/safetyReaderBytes.test.jsx` ("each town's every reader
   surface hashes as pinned"; its door `SAFETY_READER_BYTES_RECORD=1`)**. Both are being run on 07b024fd8 and on 3e182ebc9 to
   say which side reddens them.
+
+## F1's FIGURES ON THE RENDERED BASE (07b024fd8, all 1,800; `scripts/an-f1.mjs`, `scripts/grep-surfaces.mjs out/r-FA-V`)
+- THE TAIL "...with some to put by against a bad year" prints on the owner's Economics tab in C 465 | V 296 towns (a shared page
+  the same; the PDF 0; Foundry 0): the record's stores are UNDER THREE MONTHS IN C 408 | V 283 (three or more: 57 | 13; no figure:
+  0 | 0). On the same page as COMFORTABLE#4 "nobody here keeps more in store than the coming season needs": C 183 | V 55, every
+  one under three months. THE 15:45 RULING's FOUR FIGURES (408 | 283; 183 | 55) REPRODUCE EXACTLY.
+- THE PDF ON THE BASE, V (C was above): the fare's S4 in 32 towns ("Identity & Daily Life"), the calm C3 in 14, and the DS-DEF-3
+  lines in its "Defense & Security" chapter (Very Safe #2 14, #3 13, #4 15; Safe#4 11). FOUNDRY PRINTS NONE OF THEM. The stored
+  Very Safe sentence: the Defense tab alone, owner 75 | reader 75; no PDF, no Foundry. So `S-D-CENSUS.md`'s "the PDF and Foundry
+  print none of these lines" is right for the tail and the safety sentence, right for Foundry, and WRONG FOR THE PDF's fare,
+  recent change and public-order lines in both corpora.
+
+## THE EMPTY PUSH's HOOK, WHAT IT DID (for the record; nothing of mine stopped it)
+- Its `npm run check` reached `test:ratchet` at about 00:05 UTC and stands in `scripts/gate-mutex.sh --run`, which waits out any
+  Vitest already running on the machine (40 polls of 30 seconds, then "GAVE UP", exit 3). My own named-file Vitest runs (the
+  mutants; two named files on 07b024fd8 and 3e182ebc9) are such runners. If it gives up, the whole suite never runs here and
+  the push ends with nothing published; either way I do not touch it.
