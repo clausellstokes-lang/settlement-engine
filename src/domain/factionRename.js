@@ -100,6 +100,7 @@ import { kindFromName } from './facts/powerKind.js';
 import { ruledByBodyOfLabel } from './facts/rulingBody.js';
 import { categoryArchetypeOf, factionArchetype } from './factionArchetypes.js';
 import { faceRowsOfName } from './people/stressPowerFaces.js';
+import { officeKeysOfForm } from './facts/officeForms.js';
 import { rekeyUserEdit, walkUserEdits } from './userEdits.js';
 import { BACKS_PATH, CAST_EDIT_PATH, rekeyBacksLine, rekeyCastLine } from './userEditLines.js';
 
@@ -887,6 +888,7 @@ function kindOfRecordBefore(record, label, oldName) {
     body: typeof label === 'string' && label.trim() !== '' ? ruledByBodyOfLabel(label) : null,
     face: [...faceRowsOfName(oldName)],
     archetype: categoryArchetypeOf(record) ? null : factionArchetype(record),
+    office: officeKeysOfForm(oldName), // K3-3: the office keys the old name held (officesOf reads them first)
   });
 }
 

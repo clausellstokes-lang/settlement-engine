@@ -21,6 +21,7 @@
  */
 import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { formKindOf } from '../seat/seatTable.js';
+import { powerKindOf } from './powerKind.js'; // POINT 124b K3-3: the governing row's stored office keys
 
 /** @typedef {{ readonly row: string, readonly forms: ReadonlyArray<string> }} OfficeRow */
 
@@ -46,14 +47,29 @@ export const OFFICE_KEYS = Object.freeze(Object.keys(OFFICE_FORMS));
 const bareForm = (form) => form.replace(/ Ascendant$/, '');
 
 /**
- * THE ONE READER: key -> does the office hold (all false where no unhidden governing row stands).
+ * THE OFFICE KEYS A FORM HOLDS (the map's order): each key whose row of `SEAT_TABLE` is the form's (`formKindOf`) and whose
+ * forms hold it, matched whole. The one reading of a form's offices: `officesOf` reads it off the governing row's name, and
+ * the DM's rename (`factionRename.js`, POINT 124b K3-3) stores its answer for the OLD name as `kind.office`.
+ * @param {unknown} form a power's name @returns {string[]}
+ */
+export function officeKeysOfForm(form) {
+  if (typeof form !== 'string' || form === '') return [];
+  const kind = formKindOf(form);
+  const bare = bareForm(form);
+  return OFFICE_KEYS.filter((k) => kind !== null && kind === OFFICE_FORMS[k].row && OFFICE_FORMS[k].forms.includes(bare));
+}
+
+/**
+ * THE ONE READER: key -> does the office hold (all false where no unhidden governing row stands). The governing row's
+ * STORED office keys answer where the DM renamed it (`facts/powerKind.js :: powerKindOf(g).office`, POINT 124b K3-3: the
+ * keys the old name held), else its name's.
  * @param {unknown} record a settlement record, or its shared document
  * @returns {Readonly<Record<string, boolean>>}
  */
 export function officesOf(record) {
   const g = governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (record && typeof record === 'object' ? record : null));
-  const form = g && /** @type {{ hidden?: unknown }} */ (g).hidden !== true ? nameOf(g) : '';
-  const kind = form ? formKindOf(form) : null;
-  const bare = form ? bareForm(form) : '';
-  return Object.freeze(Object.fromEntries(OFFICE_KEYS.map((k) => [k, kind !== null && kind === OFFICE_FORMS[k].row && OFFICE_FORMS[k].forms.includes(bare)])));
+  const live = g && /** @type {{ hidden?: unknown }} */ (g).hidden !== true ? g : null;
+  const stored = live ? powerKindOf(live)?.office : undefined;
+  const held = new Set(!live ? [] : Array.isArray(stored) ? stored : officeKeysOfForm(nameOf(live)));
+  return Object.freeze(Object.fromEntries(OFFICE_KEYS.map((k) => [k, held.has(k)])));
 }

@@ -22,6 +22,8 @@
  *   - `rulingBodyOf`: the governing row's `kind.body`, else the government label (`facts/rulingBody.js`);
  *   - the families test: each power's `kind.families` ORed into the record-level test (`display/guardLineUnderTheLaw.js`);
  *   - the crisis face: `kind.face`, the faces table's rows the old name answered to (`people/stressPowerFaces.js`).
+ *   - the office: `kind.office`, the office keys the old name held as a form of `SEAT_TABLE` (`facts/officeForms.js ::
+ *     officesOf`; the chair's ruling K3-3, a sixth verdict).
  * `body` is the fifth verdict beside the ruling's four: the ruling body is read off the same government label as the
  * ruler kind ("Elder Council" is elder AND a body; renamed, the label names no council), so it is stored with it.
  *
@@ -55,7 +57,7 @@ export function familiesNamedBy(name) {
 }
 
 /**
- * @typedef {{ ruler: string|null, body: boolean|null, families: boolean, face: number[], archetype?: string }} PowerKind
+ * @typedef {{ ruler: string|null, body: boolean|null, families: boolean, face: number[], archetype?: string, office?: string[] }} PowerKind
  */
 
 /**
@@ -78,7 +80,7 @@ export function powerKindOf(power) {
  * `label` (for the governing power, the government label the ruler-kind home reads; else the name), the families off the
  * name; the body, archetype and face verdicts come from their homes.
  * @param {string} name the power's name before the rename
- * @param {{ label: unknown, body: boolean|null|undefined, face: readonly number[], archetype?: string|null }} at
+ * @param {{ label: unknown, body: boolean|null|undefined, face: readonly number[], archetype?: string|null, office?: readonly string[] }} at
  * @returns {PowerKind}
  */
 export function kindFromName(name, at) {
@@ -90,5 +92,6 @@ export function kindFromName(name, at) {
     face: [...at.face],
   };
   if (at.archetype) kind.archetype = at.archetype;
+  if (at.office) kind.office = [...at.office];
   return kind;
 }
