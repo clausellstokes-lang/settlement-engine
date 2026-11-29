@@ -1,0 +1,30 @@
+// READER 124c on K12's amended patch: ONE person's card with two DM edits naming them (goal.short, a sentence home; personality,
+// an editable path outside the homes), and the pressure sentence edited to name the person AND the town; then (1) the person
+// renamed (the patch), (2) on a fresh copy the town renamed (renameTownInRecord). Read back.
+import { it } from 'vitest';
+import { appendFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../src/domain/density/densityCreateBoundary.js';
+import { applyNpcRenameToSettlement } from '../src/domain/factionRename.js';
+import { applyUserEdit } from '../src/domain/userEdits.js';
+import { renameTownInRecord } from '../src/domain/townRename.js';
+import { clone } from './lib.mjs';
+
+const NEW = 'Odalric Venn';
+it('k12 one card', async () => {
+  await loadGenerationLawPayloads();
+  for (const [seed, cfg] of [['dp-town-2', { settType: 'town' }], ['dp-city-21', { settType: 'city' }]]) {
+    const born = generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+    const target = born.npcs[0].name; const town = born.name;
+    const rec = clone(born); const npc = rec.npcs[0];
+    applyUserEdit(npc, 'goal.short', `${target} wants the mine back.`, { editedAt: '2026-01-01' });
+    applyUserEdit(npc, 'personality', `${target} trusts nobody.`, { editedAt: '2026-01-01' });
+    applyUserEdit(rec, 'pressureSentence', `${target} holds ${town} together.`, { editedAt: '2026-01-01' });
+    const p = clone(rec); applyNpcRenameToSettlement(p, target, NEW);
+    const pn = p.npcs.find((n) => n.name === NEW);
+    const t = renameTownInRecord(clone(rec), town, 'Morrowfen');
+    appendFileSync(process.env.OUT, `${JSON.stringify({ seed, target, town,
+      personRenamed: { goal: pn.goal.short, personality: pn.personality, pressure: p.pressureSentence, pressureLedger: p._userEdits?.pressureSentence?.value },
+      townRenamed: { pressure: t.pressureSentence, pressureLedger: t._userEdits?.pressureSentence?.value } })}\n`);
+  }
+}, 600000);

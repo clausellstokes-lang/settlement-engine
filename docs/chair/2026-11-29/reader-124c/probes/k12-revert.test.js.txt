@@ -1,0 +1,42 @@
+// READER 124c on K12's amended patch: the DM-EDITED homes, then the person renamed, then each edit REVERTED by the ledger's own
+// writer (revertUserEdit): the field read back (it should be the engine's sentence under the new name, no old name).
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../src/domain/density/densityCreateBoundary.js';
+import { applyNpcRenameToSettlement } from '../src/domain/factionRename.js';
+import { applyUserEdit, revertUserEdit } from '../src/domain/userEdits.js';
+import { clone } from './lib.mjs';
+
+const NEW = 'Odalric Venn';
+it('k12 revert', async () => {
+  await loadGenerationLawPayloads();
+  for (const P of ['C', 'V']) {
+    const plan = JSON.parse(readFileSync(`${process.env.PLANS}/plan-${P}.json`, 'utf8'));
+    for (let i = 0; i < plan.length; i += 30) {
+      const row = plan[i];
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const people = [...new Set((born.npcs || []).map((n) => n?.name).filter(Boolean))].slice(0, 14);
+      const target = people.find((p) => (born.relationships || []).some((x) => String(x.description || '').includes(p)));
+      if (!target) continue;
+      const rec = clone(born);
+      const npc = rec.npcs.find((n) => n.name === target);
+      const mine = `The DM's own words: ${target} answers to no one.`;
+      const homes = [[npc, 'goal.short'], [npc, 'secret.what'], [rec, 'pressureSentence']];
+      if (rec.prominentRelationship && typeof rec.prominentRelationship === 'object') homes.push([rec, 'prominentRelationship.phrasing']);
+      const get = (ent, path) => path.split('.').reduce((o, k) => o?.[k], ent);
+      const bornText = homes.map(([ent, path]) => get(ent === npc ? born.npcs.find((n) => n.name === target) : born, path));
+      for (const [ent, path] of homes) applyUserEdit(ent, path, mine, { editedAt: '2026-01-01' });
+      applyNpcRenameToSettlement(rec, target, NEW);
+      const n2 = rec.npcs.find((n) => n.name === NEW);
+      const res = homes.map(([ent, path], j) => {
+        const e2 = ent === npc ? n2 : rec;
+        revertUserEdit(e2, path);
+        const after = get(e2, path);
+        const expect = typeof bornText[j] === 'string' ? bornText[j].split(target).join(NEW) : bornText[j];
+        return { path, heldOld: typeof after === 'string' && after.includes(target), equalsBornUnderNewName: after === expect, bornNamed: typeof bornText[j] === 'string' && bornText[j].includes(target), stillEdited: !!e2?._userEdits?.[path] };
+      });
+      appendFileSync(process.env.OUT, `${JSON.stringify({ P, seed: row.seed, target, res })}\n`);
+    }
+  }
+}, 3600000);

@@ -213,3 +213,54 @@ The test: a canon town with a DM event, renamed by the store's own action. Towns
   - At d4a33ac51 the importer's Apply Saved keeps the new name by the served `config.customName`, read from the row column.
   - The importer's decree tick is refused `no_seed`, as before.
   - The new tip's mark, as served and as imported, is read there.
+
+## (A)'s SECOND CURE AT bb7bdcc65 HOLDS (CONFIRMED 22:24 UTC; the TIP is still owed)
+The cure: `renameTownInEventLog` passes over every `type === 'RENAME_SETTLEMENT'` row.
+- **a-back, 4 canon towns** (dp-town-60, dp-city-30, dp-village-52, golden-master-v3): 4/4 as ruled.
+  - A>B>A leaves "A is now known as Morrowfen." and "Morrowfen is now known as A.".
+  - A>B>C leaves "A is now known as Morrowfen." and "Morrowfen is now known as Ölbrück.".
+  - The DM's line reads today's name: A after the rename back, Ölbrück after the rename on.
+  - The coup line exists on 2 of the 4 towns; on the other two the event wrote no line.
+- **a-back2**:
+  - "mid": a second DM event under Morrowfen reads "... took power in Ölbrück by coup." after Morrowfen>Ölbrück. The first event does too.
+  - "contains": Koltun>Koltun Vale>Koltun leaves "Koltun is now known as Koltun Vale." and "Koltun Vale is now known as Koltun.". The DM line is right at each step.
+  - The save row's log equals the live log in every case.
+- **BOTH NAMES** (the chair's question): outside the rename records no stored line holds an old name. The records read as one chain.
+- **Also at bb7bdcc65:** the K12 patch is amended (d65c981ec). Its re-sweep is running: tip+patch and the tip alone.
+
+## (E) THE AMENDED K12 PATCH (d65c981ec), JUDGED ON bb7bdcc65 + THE PATCH (CONFIRMED 22:33-22:44 UTC)
+`git apply` is clean. Results are in `results/k12-sweep-bb7bdcc65.json`.
+- **The sweep** (C and V, STEP=30, 60 towns, 539 people):
+  - Patched: 0 people leave the old name, 539/539 rename back byte for byte, other names move 0.
+  - Unpatched: 524/539 people leave the old name, 3,381 leaves. The held K12 is unchanged in the tree.
+- **DM-edited homes** (49 towns, 174 homes: goal.short, secret.what, pressureSentence, prominentRelationship.phrasing):
+  - Field, ledger value and original all moved: 174/174 each. Splits: 0, where the filed patch at 61336001e had 49/49 towns.
+  - In the 4 homes whose engine sentence named the person, the original takes the new name.
+- **Revert** (`probes/k12-revert.test.js.txt`, the ledger's own `revertUserEdit`): 174/174 print the engine's sentence under the new name. None holds the old name and none stays marked edited.
+- **The patch's own files, each alone on the patched tree:**
+  - npcRename 16/16;
+  - crisisRenameCascade 9/9;
+  - personRenameReachesSentences 4/4;
+  - editCorpusRatchet: running.
+- **THE EDITED-HOME RULE: THE PATCH TAKES THE POWER'S, THE TOWN TAKES K2-3** (CONFIRMED; `probes/k12-card.test.js.txt`, `probes/k12-other-edits.test.js.txt`, 2/2 towns each).
+  - **The two rules:**
+    - The patch moves the DM's own words: field and value, by `rekeyUserEdit` (the power's rule, RUNG1B-F8).
+    - `townRename.js` keeps the DM's words on every edited home and moves only the original (K2-3 (A)).
+  - **The patch's reach:** it does this on four editable paths only (goal.short, secret.what, pressureSentence, prominentRelationship.phrasing). The DM's words on the other registered editable paths that name the person keep the old name: another person's `personality`, `arrivalScene`, `history.founding.reason`.
+  - **One card reads both names.** Li Yang's DM-edited goal and personality become "Odalric Venn wants the mine back." beside "Li Yang trusts nobody.".
+  - **One edited line, two rules.** "Li Yang holds Qingan together." becomes "Odalric Venn holds Qingan together." under the person's rename. Under the town's rename it stays as typed.
+  - **For the owner's yes:** either rule is coherent alone. The patch mixes them, and its own rule runs on 4 of the paths a DM can write.
+
+## (C)/(D) THE OWNER's MARK AT 1aa5d9204 (77db459ac + 1aa5d9204), CONFIRMED 22:49 UTC (the TIP and its rung still owed)
+- **The code:**
+  - The mark is `nameSetByOwner: <the new name>`. Its one writer is `townRename.js :: renameTownInRecord`.
+  - `configWithOwnerName` carries it only while it equals `name`.
+  - It is read by `editSlice.js :: storedConfigFor` and by `settlements/helpers.js :: applySavedConfigOf`. `SettlementsPanel.jsx :: onLoad` now calls the latter.
+- **c-regen, 6 towns** (`results/c-regen-1aa5d9204.jsonl`):
+  - Never renamed: the born tick's hash equals the base's on 6/6 (08169a1ddf, 84e13d1b19, a54ae8f7c7, f76e2fb2f8, 9e8b440110, 5806c14a6c). No name is written into config/_config on the 3 generated towns.
+  - Apply Saved after the tick draws fresh, as on the base (Langmark, Qaryahhaven, Qaryahhaven). At 61336001e it wrote the born name.
+  - Renamed, library road: the tick, Apply Saved (the detail's copy) and Apply Saved (the store's row) all keep the new name, 6/6.
+  - Renamed, map import: Apply Saved keeps the new name (D cured, 6/6). The tick is refused `no_seed`, as at base.
+- **c-ticks** (`probes/c-ticks.test.js.txt`): three decree ticks in a row on a renamed town. The name, the mark (live and row) and Apply Saved hold after each tick, 2/2. A never-renamed town gets no mark and no written name, and Apply Saved draws fresh after each tick.
+- **c-reload:** after JSON and the load's normalize the mark is still there, and the tick and Apply Saved keep the name (6/6).
+- **c-served:** the source's mark is written, but the served record carries NO mark. The code says this is the public top-level allowlist and its SQL twin, and the pglite sanitizer confirms it. The importer's Apply Saved still keeps the new name through the served `config.customName` (K2-11's write); its tick is `no_seed`.

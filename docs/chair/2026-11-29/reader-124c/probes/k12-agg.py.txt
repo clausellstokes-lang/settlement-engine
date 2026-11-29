@@ -1,0 +1,40 @@
+# READER 124c: aggregate a k12.test.js run (one line per town).
+import json, sys
+NEW = 'Odalric Venn'
+def agg(path):
+    out = {'towns': 0, 'people': 0, 'peopleWithOldNameLeft': 0, 'leavesLeft': 0, 'leftByHome': {}, 'strippedLeft': 0, 'backByteForByte': 0, 'otherNamesMoved': 0,
+           'editedTowns': 0, 'editedHomes': 0, 'fieldMoved': 0, 'valueMoved': 0, 'originalHeldOld': 0, 'originalMoved': 0, 'fieldLedgerSplit': 0, 'fieldNotValue': 0, 'ex': []}
+    for line in open(path):
+        line = line.strip()
+        if not line: continue
+        t = json.loads(line); out['towns'] += 1
+        for r in t['rows']:
+            out['people'] += 1
+            n = sum(r['left'].values()) if isinstance(r['left'], dict) else 0
+            if n: out['peopleWithOldNameLeft'] += 1
+            out['leavesLeft'] += n
+            if isinstance(r['left'], dict):
+                for h, c in r['left'].items():
+                    if c: out['leftByHome'][h] = out['leftByHome'].get(h, 0) + c
+            if r.get('strippedLeft'): out['strippedLeft'] += 1
+            if r['back']: out['backByteForByte'] += 1
+            if r['otherNamesMoved']: out['otherNamesMoved'] += 1
+        e = t.get('edited')
+        if not e: continue
+        out['editedTowns'] += 1; tgt = e['target']; split = False
+        for k in ['goal', 'secret', 'pressure', 'phrasing']:
+            h = e.get(k)
+            if not h: continue
+            out['editedHomes'] += 1
+            f, v, o = h.get('field'), h.get('value'), h.get('original')
+            fm = isinstance(f, str) and NEW in f and tgt not in f.replace(NEW, '')
+            vm = isinstance(v, str) and NEW in v and tgt not in v.replace(NEW, '')
+            out['fieldMoved'] += fm; out['valueMoved'] += vm
+            if f != v: out['fieldNotValue'] += 1; split = True
+            if isinstance(o, str) and tgt in o.replace(NEW, ''): out['originalHeldOld'] += 1; split = True
+            if isinstance(o, str) and NEW in o: out['originalMoved'] += 1
+            if (f != v or (isinstance(o, str) and tgt in o.replace(NEW, ''))) and len(out['ex']) < 4: out['ex'].append({'seed': t['seed'], 'home': k, 'target': tgt, 'field': f, 'value': v, 'original': (o or '')[:160]})
+        out['fieldLedgerSplit'] += split
+    return out
+for p in sys.argv[1:]:
+    print(p.split('/')[-1], json.dumps(agg(p), ensure_ascii=False))
