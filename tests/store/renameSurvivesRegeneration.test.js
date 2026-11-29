@@ -293,4 +293,10 @@ describe('(h) a MAP-IMPORTED town: the rename survives "Apply Saved Configuratio
     const { seed: _s, ...cfg } = form;
     expect(generateSettlementPipeline(birthConfig(cfg), null, { seed: 'k211-map-regen', customContent: {} }).name, `${k}: the town born from it`).toBe(NEW);
   } }, 600_000);
+  it('the panel\'s onLoad takes its form from the one reader (SettlementsPanel.jsx, by source)', () => {
+    const panel = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../src/components/SettlementsPanel.jsx'), 'utf8');
+    const onLoad = panel.slice(panel.indexOf('const onLoad = (data) =>'), panel.indexOf('onNavigate?.(\'generate\');', panel.indexOf('const onLoad = (data) =>')));
+    expect(onLoad).toMatch(/const rawConfig = applySavedConfigOf\(data\);/);
+    expect(onLoad.includes('_config ||'), 'no second spelling of the form\'s rule').toBe(false);
+  });
 });
