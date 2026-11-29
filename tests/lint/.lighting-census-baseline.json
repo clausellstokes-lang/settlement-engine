@@ -24,12 +24,12 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "0dff4f08271b7d73e14364ba47bb4f640fe8b76f",
-  "measuredBy": "RANGE-BUILD (point 125)",
+  "measuredAtSha": "851706694485546bb4cf19256433a5a0eb811ac9",
+  "measuredBy": "RANGE-BUILD (point 125, R1)",
   "date": "2026-11-29",
-  "note": "point 125: three new test files (addedAtHead, institutionDescRange, rangeAtView), the no-new-line mechanisms",
-  "files": 3837,
-  "parked": 509,
+  "note": "point 125 R1: one new test file (dailyLifeRange125, 16 titles)",
+  "files": 3838,
+  "parked": 510,
   "credited": 3328,
   "titles": 32215,
   "suiteTitles": 8970
