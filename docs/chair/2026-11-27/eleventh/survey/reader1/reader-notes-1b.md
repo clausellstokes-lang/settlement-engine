@@ -1542,3 +1542,37 @@ Not asked yet (the chair's narrow ask named four commits; these two are after th
   | the Defense tab hands `{ audience: undefined }` | 7 of 495 | verySafeLineFloor, by its towns (the walker itself would pass it) |
   5 of 6. The one not held is small and of finding 2's kind: the owner's PDF would read the stamp of the last save in place
   of the ledger.
+
+### THE CHAIR's WORD OF 04:21 (read 04:39): RUN NOTHING; ONE LAST READ WHEN THE JOIN's HASH EXISTS (written 04:39 UTC by `date -u`)
+
+- TAKEN by the chair at b6f338598: S-D stands; an edited field prints as typed on 1,800 of 1,800; the three unheld callers of
+  the stress hook go to FINAL as a guard; the 362 pre-cure party links go to the share lane's list; the join's two silent
+  mis-merges and TABLE's own `proseWaveGate` red went to TABLE, which also built U2-b for my finding 6 at 66758188f (PROSPEROUS
+  v5/v7 and WEALTHY v1 exclude `nothing laid by`; C 49 to 0, V 19 to 0 by its render). NOT READ BY ME.
+- THIS SEAT: runs nothing now. The wide run of the three unheld caller mutants (every file that names the Overview tab, the
+  Summary tab, the Quick Guide) was started at 04:38, before the word was read, and STOPPED at 04:39 with no result; the
+  scratch tree is clean. Nothing is in flight.
+- THE LAST READ, WHEN ASKED (the join = TABLE's tip with FINAL's "TIP?" merged), FOR THIS SEAT OR A FRESH ONE. Everything is in
+  the scratch directory of this container (`/home/user/rs`, lost if the container is replaced; the scripts are small and are
+  described in these notes):
+  1. RECORDS: a births run of the join on both plans (`plan-C.json`, `plan-V.json`: the survey's 900 + 900) against the saved
+     record hashes (`out/b-TA-{C,V}/all.stamp`); expect 0 moved, or exactly the towns a unit names.
+  2. RENDERED PAGES: `tools/build.mjs <tree> out/bundle-X.mjs` then `tools/runR.mjs --tree --bundle --plan --out [--base]`; my
+     full renders of FINAL at 3e182ebc9 are `out/r-FE-{C,V}`, the samples at 034b34f99 `out/s-FG-{C,V}` (`plan-G{C,V}.json`), of
+     TABLE's tip `out/s-TB2-{C,V}` (`plan-S{C,V}.json`); the line-by-line diff `scripts/an-diffG.mjs` (each moved line to
+     one unit, or listed); the three-way check of a join against both sides `scripts/an-join3.mjs`.
+  3. THE PLANTS: `tools/hE.jsx` by `tools/bootE.mjs` (absolute paths), read by `scripts/an-E.mjs` and `an-Ev.mjs`; V dp-city-8 and
+     C dp-thorp-13 first.
+  4. FUNCTION LEVEL ON ALL SAVED RECORDS: `tools/hN.jsx` bundled for each tree, `scripts/an-laterfn.mjs <C|V>` (about 50
+     minutes a corpus on this container; every sixth record in 9), read by `an-laterfn-read.mjs`.
+  5. THE SERVER: `scripts/an-serverown.mjs` (the tree's net-current `_gallery_sanitize_public_json` in PGlite).
+  6. THE JOIN's OWN CHECKS: `scripts/join-walkers.mjs` (the five count-pinned prose walkers on both sides and the join: expect
+     the pins at 3192 / 3660 / 2952 / 2952 / 3192 and the wave gate's at 720, plus whatever TABLE's U2-b adds; the generator's
+     `--check` green); TABLE's S-E-3 instrument `se3/run.mjs <tree> <tag> 1 <pages>` (expect 1 note on 1 page, V dp-hamlet-84);
+     the census by its door (`node scripts/page-clash-census.mjs --workers=2 --out=<dir>`, rows resumable: expect presence 0,
+     guild 1, prosperity 0).
+  7. MUTANTS: `scripts/mutants.mjs <F|T|G|H> [ids]` (sets F and T the first report's; G the four commits of the narrow read; H
+     S-E-1-b), each on a scratch worktree, named files only.
+  8. STILL OPEN IN THE RECORD, for that read to re-measure: the calm recent-change pool beside a wave (C 17 | V 22 shared
+     pages; `scripts/an-calm-share.mjs`, `an-calmwave.mjs`); the three callers of the stress hook and the PDF's audience
+     (not held by a case); the 362 pre-cure party links (as ruled).
