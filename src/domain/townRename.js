@@ -18,7 +18,8 @@
  *     the field and the ledger's `value` are the DM's words, as typed; the ledger's `originalValue` (the engine's sentence)
  *     follows the rename through the ledger's own writer (`rekeyUserEditOriginal`), so a revert prints it under the new name
  *     (point 124's cure, the chair's ruling K2-3);
- *   - the AI narrative takes the same rewrite (`townNameRewrite`, read by `lib/narrativeMutations.js :: applyTownRenameToAiData`).
+ *   - the AI narrative takes the same rewrite (`townNameRewrite`, read by `lib/narrativeMutations.js :: applyTownRenameToAiData`);
+ *   - the campaign's stores take it too, over every member town's names (`renameTownInCampaign`, point 124c K2-12).
  * A rename back restores the record byte for byte where the new name was in none of the homes before, SAVE TWO THINGS the
  * rename keeps for good (point 124c): a record that held no `id` now holds the one it derived before the first rename (K6: the
  * id is stored, never re-derived), and `config.customName` and `_config.customName` hold the CURRENT name (K2-11: the name is
@@ -140,6 +141,76 @@ function ruleOver(others, oldName, newName) {
   if (others.includes(from)) return null;
   const shields = others.filter((n) => n !== from && substituteWholeWord(n, from, '\uE001') !== n);
   return (v) => (typeof v === 'string' ? rewrite(v, from, to, shields) : v);
+}
+
+/**
+ * THE CAMPAIGN's STORES THAT NAME ITS TOWNS (point 124c, K2-12: measured on observed-shape-corpus.mjs producer 2's campaign,
+ * `docs/chair/2026-11-28/twelfth/rename-tail/K2-12-MEASURE.md`): the news, the pulse history and the proposals and the
+ * relationships (`worldState`), the regional graph's event log and channels, and the chronicles. The campaign's own `name`
+ * is the DM's words and is never touched.
+ */
+export const CAMPAIGN_TOWN_NAME_STORES = Object.freeze(['wizardNews', 'worldState', 'regionalGraph', 'chronicles']);
+/** A NAME FIELD of a town (set by equality, never by the sentence rule): `settlementName`, `sourceSettlementName`, `townName`, … */
+const TOWN_NAME_FIELD = /^(?:settlementName|townName)$|[a-z](?:SettlementName|TownName)$/;
+
+/**
+ * Every other stored proper name of a campaign's member towns, for the shields of one town's rename: each member town's name
+ * and its people, houses, powers and quarters (the renamed town's own other names among them), less the renamed town's name.
+ * @param {ReadonlyArray<object | null | undefined>} memberRecords the member saves' records
+ * @param {string} oldName the renamed town's name before the rename
+ * @returns {string[]}
+ */
+export function campaignOtherNames(memberRecords, oldName) {
+  const from = text(oldName);
+  /** @type {string[]} */
+  const out = [];
+  let selfSkipped = false;
+  for (const r of memberRecords || []) {
+    if (!r || typeof r !== 'object') continue;
+    const rec = /** @type {Parameters<typeof otherNamesOf>[0] & { name?: unknown }} */ (r);
+    const own = text(rec.name);
+    if (own && (own !== from || selfSkipped)) out.push(own); else if (own === from) selfSkipped = true;
+    out.push(...otherNamesOf(rec));
+  }
+  return out;
+}
+
+/**
+ * THE CAMPAIGN UNDER A TOWN's NEW NAME (K2-12): every string of its stores by the record's own rule (`ruleOver` over the
+ * campaign's other stored names: whole word, each name holding the old one shielding, fail closed), and each town NAME FIELD
+ * (`TOWN_NAME_FIELD`, and the news's `settlementNames`, a list or a map by id) set by equality. Where the old name IS another
+ * stored name of the campaign (two towns of one name; a person named as the town), NOTHING in the campaign is rewritten.
+ * Pure: the campaign handed in is never mutated; it is handed back where nothing changes.
+ * @template {object} T
+ * @param {T} campaign @param {string} oldName @param {string} newName @param {string[]} others `campaignOtherNames(...)`
+ * @returns {T}
+ */
+export function renameTownInCampaign(campaign, oldName, newName, others) {
+  if (!campaign || typeof campaign !== 'object') return campaign;
+  const from = text(oldName); const to = text(newName);
+  const said = ruleOver(others, from, to);
+  if (!said) return campaign;
+  /** @param {unknown} v @param {string} key @returns {unknown} */
+  const walk = (v, key) => {
+    if (typeof v === 'string') return TOWN_NAME_FIELD.test(key) ? (v === from ? to : v) : said(v);
+    if (Array.isArray(v)) return key === 'settlementNames' ? v.map((x) => (x === from ? to : x)) : v.map((x) => walk(x, ''));
+    if (v && typeof v === 'object') {
+      /** @type {Record<string, unknown>} */ const o = {};
+      for (const [k, x] of Object.entries(v)) o[k] = key === 'settlementNames' ? (x === from ? to : x) : walk(x, k);
+      return o;
+    }
+    return v;
+  };
+  const c = /** @type {Record<string, unknown>} */ (campaign);
+  let out = /** @type {Record<string, unknown> | null} */ (null);
+  for (const k of CAMPAIGN_TOWN_NAME_STORES) {
+    if (!(k in c)) continue;
+    const next = walk(c[k], k);
+    if (JSON.stringify(next) === JSON.stringify(c[k])) continue;
+    out = out || { ...c };
+    out[k] = next;
+  }
+  return /** @type {T} */ (out || campaign);
 }
 
 /**
