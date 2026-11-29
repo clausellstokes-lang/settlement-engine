@@ -24,6 +24,7 @@ import { createSettlementSlice } from '../src/store/settlementSlice.js';
 import { addOpPayloadFor, applyRosterDecreesAtTick, selectDecrees, stageAddDecreeIntent } from '../src/store/editSlice.js';
 import { poolValues } from '../src/domain/edit/pools.js';
 import { migrateConfig, renameDetailSettlement } from '../src/components/settlements/helpers.js';
+import * as settlementsHelpers from '../src/components/settlements/helpers.js';
 
 const MIG = resolve(process.cwd(), 'supabase', 'migrations');
 function netCurrentFn(name) {
@@ -55,11 +56,12 @@ async function tickOf(store) {
 /** SettlementDetail's button and SettlementsPanel :: onLoad, then the birth the generate page runs from that config */
 function applySavedAndRegenerate(detail) {
   const data = { settlement: detail.settlement, config: detail.config };
-  const rawConfig = data.settlement?._config || data.config;
+  // the panel's own rule: the helper where the tree exports it (point 124c (D)), else `settlement._config || config` (d41511438)
+  const rawConfig = typeof settlementsHelpers.applySavedConfigOf === 'function' ? settlementsHelpers.applySavedConfigOf(data) : (data.settlement?._config || data.config);
   if (!rawConfig) return { name: null, from: 'none' };
   const { seed: _drop, ...cfg } = migrateConfig(rawConfig);
   const s = generateSettlementPipeline(birthConfig(cfg), null, { seed: 'reader-regen-1', customContent: {} });
-  return { name: s.name, from: data.settlement?._config ? 'record _config' : 'row column', customName: cfg.customName ?? null };
+  return { name: s.name, from: typeof settlementsHelpers.applySavedConfigOf === 'function' ? 'applySavedConfigOf' : (data.settlement?._config ? 'record _config' : 'row column'), customName: cfg.customName ?? null };
 }
 
 it('k2-11 regenerations', async () => {

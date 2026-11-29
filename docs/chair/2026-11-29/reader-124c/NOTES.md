@@ -188,3 +188,12 @@ The road is the persisted anonymous draft, `mergePersistedState`; 3 towns, each 
   - **Clock:** 616 per town (the engine's clock labels). This is the named limit's figure.
   - **Guard:** 18 per town. This is a POWER's printed form: Sanctacastra stores "Military/Guard", and the news prints "The Guard is pressing a challenge to the government". Inside the tail's count ("Guard" 320 of its 1,264), but the limit's sentence should say that printed forms of stored names fall under it, not only plain words.
 - **The lived 16 and the born 30 + 30, every surface:** identical to 61336001e's results, so the walker over-shields nothing. The old name is left only in the event log; owed (A).
+
+## (A)'s CURE AT d4a33ac51 (`renameTownInEventLog`): A SECOND STOPPER (CONFIRMED, 21:48 UTC; `probes/a-back.test.js.txt`)
+The test: a canon town with a DM event, renamed by the store's own action. Towns: dp-town-60 Koltun and dp-city-30 Lagofundus.
+- **A -> B -> A:** the chronicle reads "Merchant Guilds took power in Koltun by coup.", "Koltun is now known as Koltun." and "Morrowfen is now known as Koltun.".
+- **A -> B -> C:** it reads "Koltun is now known as Ölbrück." and "Morrowfen is now known as Ölbrück.". That is two old names, each "now known as" the one town: it reads as two towns.
+- **Where it prints:** the owner's Chronicle, the shared chronicle, the PDF and Foundry.
+- **The cause:** every entry is rewritten, the earlier RENAME_SETTLEMENT records included; only the record this rename appends is spared.
+- **The DM event's line is right** under today's name.
+- Sent to the chair as a STOPPER.
