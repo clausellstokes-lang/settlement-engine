@@ -559,3 +559,15 @@ identity; which of K3's stored verdicts an id would make unneeded. Nothing is bu
   the library lane does). K2-1's "as the person's and the power's do" WAS WRONG OF THE PERSON's. RULED: one place applies a save's
   renames to the AI copy in order, each reading what the one before wrote; THE PERSON's RENAME IS RULED IN, with the town's
   shields; the order is a property of the code (a test delays the first writer).
+
+**01:57 UTC on 2026-11-29: K2-11 WIDENED ON RENAME-TAIL's MEASURE (CONFIRMED by its execution on 12 DM-named and 6 other births; `rename-tail/K2-11-MEASURE.md`): A RE-DERIVATION UNDOES ANY RENAME.**
+- A section reroll after a rename is clean. BUT: "Apply Saved Configuration & Regenerate" names a DM-named town by its OLD name (12 of
+  12), and THE DM LAYER's RE-DERIVATION (`editSlice :: applyRosterDecreesAtTick`: rederive and carry forward, run with an empty
+  layer) re-draws the generated name from the seed: the OLD name on 12 of 12, AND THE BORN NAME ON 6 OF 6 TOWNS THAT NEVER HAD A
+  CUSTOM NAME. A third home: the save row's `config` column. PLAUSIBLE, not yet executed: the tick end to end in the product.
+- **RULED: A RENAME MAKES THE NEW NAME REGEN-SURVIVING, ALWAYS** (the lifecycle re-founding's own rule): it writes
+  `config.customName`, `_config.customName` and the save row's `config` column, DM-named or not. Red first is the product's own
+  road end to end (the tick with a decree; apply-and-regenerate); if the tick does not revert in the product, the reach narrows to
+  what executes. PROOF: a regeneration with `customName` set to the born name equals one without it, byte for byte (300 + 300).
+  **K2-1's "A RENAME BACK IS BYTE FOR BYTE" IS NARROWED AND SAID:** in every home but these three, which then hold the born name where
+  they held none.
