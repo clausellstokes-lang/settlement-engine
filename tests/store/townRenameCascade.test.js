@@ -161,3 +161,41 @@ describe('(d) the AI narrative follows too (the chair\'s ruling K2-1): the town\
     expect(cosmetic).toHaveBeenCalledTimes(1);
   }, HEAVY);
 });
+
+describe('(e) the town\'s event log follows (READER 124c\'s finding (A); the twelfth chair, 20:17 UTC on 2026-11-29)', () => {
+  test('a DM\'s canon event that names the town says the new name after the rename; the rename\'s own record keeps both', async () => {
+    /** @param {unknown} v @param {string} name @returns {number} the string leaves holding the name as a word */
+    const leaves = (v, name) => { let n = 0; const walk = (x) => { if (typeof x === 'string') { if (word(name).test(x)) n += 1; } else if (x && typeof x === 'object') for (const y of Object.values(x)) walk(y); }; walk(v); return n; };
+    const isRecord = (e) => e?.type === 'RENAME_SETTLEMENT';
+    let applied = 0;
+    /** @type {string[]} */ const failures = [];
+    // seed-loop: collected — the store's write is awaited, so the helper (synchronous only) cannot hold it: each seed's checks run in a try and push into `failures`, asserted once after the loop
+    for (const { seed, rec } of births) try {
+      const old = rec.name;
+      const store = storeWith(rec, true);
+      store.setState((s) => { s.phase = 'canon'; s.savedSettlements[0].campaignState.phase = 'canon'; });
+      const fac = rec.powerStructure?.factions?.[1]?.faction || rec.powerStructure?.factions?.[0]?.faction;
+      const res = store.getState().applyEvent({ id: `ev-${seed}`, type: 'CHANGE_RULING_POWER', targetId: fac, payload: { cause: 'coup' }, timestamp: '2026-01-02T00:00:00.000Z' });
+      if (!res?.ok) continue; // the coup is refused on this birth (no other power to take the seat)
+      applied += 1;
+      const logBefore = clone(store.getState().savedSettlements[0].campaignState.eventLog);
+      expect(leaves(logBefore, old), `${seed}: the premise: the event's line names the town`).toBeGreaterThan(0);
+      vi.mocked(saves.update).mockClear();
+      store.getState().renameSettlement('save-1', NEW);
+      const st = store.getState();
+      for (const [home, log] of [['the row', st.savedSettlements[0].campaignState.eventLog], ['the live log', st.eventLog]]) {
+        expect(log.filter((e) => !isRecord(e)).filter((e) => leaves(e, old) > 0).map((e) => e.narrativeSummary), `${seed}: ${home}: an event still names ${old}`).toEqual([]);
+        expect(log.filter((e) => !isRecord(e)).some((e) => word(NEW).test(String(e.narrativeSummary))), `${seed}: ${home}: the event says the new name`).toBe(true);
+        expect(log.filter(isRecord).map((e) => e.narrativeSummary), `${seed}: ${home}: the rename's own record keeps both names`).toEqual([`${old} is now known as ${NEW}.`]);
+      }
+      await vi.waitFor(() => expect(saves.update).toHaveBeenCalled());
+      const written = vi.mocked(saves.update).mock.calls.find((c) => c[0] === 'save-1')?.[1]?.campaignState?.eventLog;
+      expect((written || []).filter((e) => !isRecord(e)).filter((e) => leaves(e, old) > 0).length, `${seed}: the persisted log`).toBe(0);
+      store.getState().renameSettlement('save-1', old);
+      const back = store.getState().savedSettlements[0].campaignState.eventLog;
+      expect(JSON.stringify(back.filter((e) => !isRecord(e))), `${seed}: a rename back restores the events byte for byte`).toBe(JSON.stringify(logBefore));
+    } catch (e) { failures.push(`${seed}: ${String(/** @type {Error} */ (e)?.message ?? e).split('\n')[0]}`); }
+    expect(failures, 'the event log follows on every birth the coup applies to').toEqual([]);
+    expect(applied, 'the arm met applied events').toBeGreaterThan(0);
+  }, HEAVY);
+});
