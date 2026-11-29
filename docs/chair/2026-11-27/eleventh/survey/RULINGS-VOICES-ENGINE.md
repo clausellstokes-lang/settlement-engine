@@ -616,3 +616,8 @@ declare it; after (10)'s completion. (13)-b, measure first: the doubt test match
 149 Contested-band cards are `seat-doubted` by it): a state is read from the value a label is made from. (13)-c, measure first:
 THE POWER TAB's OWN CHIP (`PowerStrata.jsx` `rulerRisk`) SAYS "Contested" FOR ANY CONTENDER beside prose that says nobody has
 moved: one page, two words: the chip reads the same band.
+
+## THE FINAL READ — 20:36 UTC on 2026-11-29 (twelfth chair)
+The builder: every V-9 ruling built, tip 528efe8cd. READER VOICES 2 (67990ac92: 17 findings, 54 mutants) stopped at the account's Fable limit before its FINAL.
+A FRESH reader was started on Opus 5.5 max: READER VOICES 3 (session_01ACmDYaZN1imAABbkkQ5FU7, `lane/reader-voices-3-2026-11-29`). It starts from the old notes, re-cuts the
+mutants against the tip, and marks each of the 17 findings cured or open. Then: the join with the line (`pickKeyOf`), shards, landing.

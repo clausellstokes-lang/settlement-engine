@@ -697,3 +697,4 @@ eight lines).
 - 19:51 UTC on 2026-11-29 — 124b R1 built (3dddb781d; keys occupier, commerceGuild, estate); RENAME-BUILD 3 started for R2/R4.
 - 20:07 UTC on 2026-11-29 — 124c REOPENED on READER 124c's stopper (campaign rewrite hits other towns' festival names); general shield ruled; to RENAME-TAIL.
 - 20:33 UTC on 2026-11-29 — survey: JOIN TIP? f8cec9bd8; fresh Opus reader started (session_01ACmDYavXUsdsxS1ZYQT4Zz).
+- 20:36 UTC on 2026-11-29 — voices: fresh Opus reader READER VOICES 3 (session_01ACmDYaZN1imAABbkkQ5FU7) on 528efe8cd. The leak's reader is NOT restarted: the cure is not on any branch, so only the old session can read it (the owner's switch to Opus).
