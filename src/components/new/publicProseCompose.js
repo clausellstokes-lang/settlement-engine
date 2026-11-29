@@ -167,7 +167,8 @@ export function composePublicProse(settlement, { publicDossier = false } = {}) {
       // The site prints SILENT on the public page; the owner's own view is untouched.
     }
   }
-  // S-D-Y1-e: the DM's own words, as fixed keys (`display/ownWords.js`); never on a reader's compose (no ledger: it fails closed)
-  return publicDossier ? { v: PUBLIC_PROSE_VERSION, blocks: aliasRepeatedRungs(blocks) } : { v: PUBLIC_PROSE_VERSION, blocks: aliasRepeatedRungs(blocks), ownWords: ownWordsStampOf(settlement) };
+  // S-D-Y1-e: the DM's own words, as fixed keys (`display/ownWords.js`), read from the owner's ledger (the save boundary is the
+  // one caller: `lib/saves.js`; no caller composes on a reader's record, so the reader's-compose arm was dead and is gone)
+  return { v: PUBLIC_PROSE_VERSION, blocks: aliasRepeatedRungs(blocks), ownWords: ownWordsStampOf(settlement) };
 }
 import { ownWordsStampOf } from '../../domain/display/ownWords.js'; // S-D-Y1-e: the stamp's ownWords; at the END, so no cited line moves
