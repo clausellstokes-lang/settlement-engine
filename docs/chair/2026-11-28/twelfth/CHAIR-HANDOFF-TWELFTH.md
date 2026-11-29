@@ -698,3 +698,4 @@ eight lines).
 - 20:07 UTC on 2026-11-29 — 124c REOPENED on READER 124c's stopper (campaign rewrite hits other towns' festival names); general shield ruled; to RENAME-TAIL.
 - 20:33 UTC on 2026-11-29 — survey: JOIN TIP? f8cec9bd8; fresh Opus reader started (session_01ACmDYavXUsdsxS1ZYQT4Zz).
 - 20:36 UTC on 2026-11-29 — voices: fresh Opus reader READER VOICES 3 (session_01ACmDYaZN1imAABbkkQ5FU7) on 528efe8cd. The leak's reader is NOT restarted: the cure is not on any branch, so only the old session can read it (the owner's switch to Opus).
+- 20:41 UTC on 2026-11-29 — RENAME-BUILD 3 reported its own clock fault: the hours in its four messages (20:31, 20:33, 20:45, 20:55) and in the messages of commits 770c55c14 and ee17a11fd were not from `date -u` (they ran ahead). History is not rewritten; the TIP will name it. The chair's records quote those hours as the seat's, not the clock's.
