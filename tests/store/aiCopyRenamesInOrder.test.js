@@ -9,7 +9,7 @@
  *   (1) ONE PLACE applies a save's renames to the AI copy, in the order they are called, each reading what the one before
  *       wrote (town, power, person; any mix, any count, in one commit);
  *   (2) the person's rename through the store calls it, with the town's shields: the old name inside another stored name is
- *       left as it is; where the old name IS another stored name (two people of one name), nothing is rewritten;
+ *       left as it is; where the old name IS another stored name (a house of that very name), nothing is rewritten;
  *   (3) each case ends with every new name in the saved copy and the session's, no old one, and no other stored name moved;
  *   (4) THE ORDER IS THE CODE's, NOT THE TIMING's: with the rename's lazy module held back (as a browser fetches it), the
  *       second rename still reads the first's result.
@@ -99,7 +99,7 @@ async function commit(rec, steps) {
 function expectLanded(out, renamed) {
   const { n } = out;
   const olds = { town: n.T, power0: n.F0, power1: n.F1, person0: n.P0, person1: n.P1 };
-  const base = `${n.T} ${n.T} ${n.T} ${n.F0} ${n.F0} ${n.F1} ${n.P0} ${n.P0} ${n.P1}`; // the narrative's own counts
+  const base = `${n.T} ${n.T} ${n.T} ${n.F0} ${n.F0} ${n.F0} ${n.F1} ${n.P0} ${n.P0} ${n.P1}`; // the narrative's own counts
   for (const copy of ['saved', 'session']) {
     for (const [k, nn] of Object.entries(renamed)) {
       expect(count(out[copy], nn), `${copy}: ${k} new "${nn}"`).toBeGreaterThan(0);
@@ -154,12 +154,15 @@ describe('(2) the person\'s rename takes the town\'s shields', () => {
     await st.getState().commitPendingEdits(); await settle();
     expect(st.getState().savedSettlements[0].aiData.aiSettlement.overview).toBe(`${P0} Hall stands, and ${NEW.person0} keeps it.`);
   });
-  it('where the old name IS another stored name (two people of one name), nothing is rewritten', async () => {
+  it('where the old name IS another stored name (a house of that very name), nothing is rewritten', async () => {
+    // (two people of one name cannot stand here: the record's own cascade, `applyNpcRenameToSettlement`, renames by name, so
+    // both are renamed in the record and the AI copy rightly follows; a HOUSE of the person's name is left by that cascade)
     const rec = clone(born); const { P0 } = namesOf(rec);
-    rec.npcs = [...rec.npcs, { id: 'npc.twin', name: P0, role: 'Farmer' }];
+    rec.institutions = [...(rec.institutions || []), { name: P0, category: 'Civic' }];
     const st = storeWith(rec, { aiSettlement: { overview: `${P0} keeps the gate.` }, narrativeMode: 'narrated' });
     await st.getState().queueEdit('rename-npc', { npcId: namesOf(rec).P0id, newName: NEW.person0 });
     await st.getState().commitPendingEdits(); await settle();
+    expect(st.getState().settlement.npcs.find((p) => p.id === namesOf(rec).P0id)?.name, 'the premise: the person is renamed').toBe(NEW.person0);
     expect(st.getState().savedSettlements[0].aiData.aiSettlement.overview).toBe(`${P0} keeps the gate.`);
   });
 });
