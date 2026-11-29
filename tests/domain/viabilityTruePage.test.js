@@ -536,14 +536,17 @@ describe('S-D U2: the money lines of the high rungs stand down beside a place de
   }
   // THE WEALTHY TILE'S TWO FILL LINES (the chair's words, for the owner's veto; S-B-4: a case per new line): each PRINTS where its
   // atom holds, and is REFUSED by that atom on a Wealthy town that holds neither (which prints v3, as it did)
+  // The words are COMPUTED from the leaf by vid (proseDrawnAnchors: a literal state-prose sentence is never a test anchor; the
+  // twelfth chair's word of 2026-11-29), so this case holds each fill line's vid, its declaration and its draw, not its text.
   const FILLS = /** @type {const} */ ([
-    [4, 'nothing laid by', 'V:dp-hamlet-130', '{settlement} is rich, and spends what it has as fast as it comes in.'],
-    [5, 'place debt', 'V:dp-city-126', '{settlement} is wealthy, but it owes a great deal.'],
+    [4, 'nothing laid by', 'V:dp-hamlet-130'],
+    [5, 'place debt', 'V:dp-city-126'],
   ]);
-  for (const [vid, atom, where, text] of FILLS) {
+  for (const [vid, atom, where] of FILLS) {
+    const text = variantByVid({ leaf: 'economy', blockId: 'DS-ECO-8', poolKey: 'WEALTHY', vid, slots: { settlement: 'X' } });
     test(`WEALTHY#${vid} ("${text}") prints on ${where} (${atom}) and is refused by \`${atom}\` on V dp-thorp-24 (neither)`, () => {
       const line = ECO['DS-ECO-8'].pools.WEALTHY.find((/** @type {any} */ x) => x.vid === vid);
-      expect([line.text, [...variantFactDeclaration(line).needs]]).toEqual([text, [atom]]);
+      expect([...variantFactDeclaration(line).needs]).toEqual([atom]);
       const on = bornAt(where); const off = bornAt('V:dp-thorp-24');
       expect([atomHolds(atom, factsAnswered(on, {}).facts), drawnAt(on, /^DS-ECO-8::WEALTHY$/)]).toEqual([true, `WEALTHY#${vid}`]);
       const r = declarationAdmits(variantFactDeclaration(line), factsAnswered(off, {}).facts);
