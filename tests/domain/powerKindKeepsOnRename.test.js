@@ -264,7 +264,13 @@ describe('(g) craft, occupier and creditor keep through the DM\'s rename', () =>
     expect(stakeOf(after, NEW)?.reason, 'crisisCast').toBe(bornStake?.reason);
     expect(stakeOf(after, NEW)?.stake, 'crisisCast').toBe(bornStake?.stake);
     expect(deciderOf(after) === NEW ? old : deciderOf(after), 'powerStrata, the owner\'s').toBe(deciderOf(rec));
-    expect(deciderOf(served(after)) === NEW ? old : deciderOf(served(after)), 'powerStrata, the served').toBe(deciderOf(served(rec)));
+    // K3-2 (7) (the chair's ruling of 06:17 UTC): no shared surface prints the occupier's nature (0 lines on every town of C and V
+    // holding it), so the verdict is OWNER-ONLY, `kind.dmOccupier`; the served record holds no occupier verdict
+    const row = after.powerStructure.factions[index];
+    expect(row.kind?.dmOccupier, 'owner-only').toBe(true);
+    expect(row.kind && 'occupier' in row.kind, 'never the travelling key').toBe(false);
+    const srow = served(after).powerStructure.factions.find((/** @type {any} */ x) => nameOf(x) === NEW);
+    expect(JSON.stringify(srow?.kind ?? {}), 'the served kind').not.toMatch(/ccupier/);
   }, HEAVY);
 
   test('creditor: C dp-village-39\'s Creditor\'s Representative renamed: the seat circumstances hold outside debt as born', async () => {
@@ -280,7 +286,14 @@ describe('(g) craft, occupier and creditor keep through the DM\'s rename', () =>
     expect(seatCircumstancesOf({ ...rec, powerStructure: { ...rec.powerStructure, factions: rec.powerStructure.factions.map((/** @type {any} */ f, /** @type {number} */ i) => (i === index ? { ...f, faction: NEW } : f)) } })).not.toContain('outside_debt');
     const after = await renamed(rec, index, NEW);
     expect(seatCircumstancesOf(after), 'the owner\'s').toEqual(seatCircumstancesOf(rec));
-    expect(seatCircumstancesOf(served(after)), 'the served').toEqual(seatCircumstancesOf(served(rec)));
+    // K3-2 (7) (the chair's ruling of 06:17 UTC): no shared surface prints the creditor's nature (0 lines on every town of C and V
+    // holding it), so the verdict is OWNER-ONLY, `kind.dmCreditor`; the served record holds no creditor verdict (the served seat
+    // circumstances, printed by no shared line, then read the new name: RE-POINTED from "as born", said in the commit)
+    const row = after.powerStructure.factions[index];
+    expect(row.kind?.dmCreditor, 'owner-only').toBe(true);
+    expect(row.kind && 'creditor' in row.kind, 'never the travelling key').toBe(false);
+    const srow = served(after).powerStructure.factions.find((/** @type {any} */ x) => nameOf(x) === NEW);
+    expect(JSON.stringify(srow?.kind ?? {}), 'the served kind').not.toMatch(/reditor/);
   }, HEAVY);
 });
 
@@ -427,6 +440,7 @@ import { categoryArchetypeOf } from '../../src/domain/factionArchetypes.js';
 describe('(i2) the kind\'s travelling keys after K3-2 (7)', () => {
   test('`face` (positions) does not travel; the unit adds no travelling key', () => {
     expect(TRAVELLING_KIND_KEYS).not.toContain('face');
-    expect([...TRAVELLING_KIND_KEYS].sort()).toEqual(['archetype', 'body', 'craftPower', 'creditor', 'families', 'occupier', 'office', 'ruler']);
+    // occupier and creditor left too (the chair's ruling of 06:17 UTC: no shared surface prints them)
+    expect([...TRAVELLING_KIND_KEYS].sort()).toEqual(['archetype', 'body', 'craftPower', 'families', 'office', 'ruler']);
   });
 });
