@@ -735,3 +735,11 @@ corpus's save row becomes the product's. A MEASURE FIRST in the K9 scratch tree:
 `lib/saves.js`'s own writer (15 local keys): the gate's whole print, the other instruments, the governed bundle. Then the chair
 rules the width of THE FIRST RUNG OF "THE INSTRUMENT LIVES", PULLED FORWARD BEFORE 124c's TIP, with neighbourNetwork's re-address
 in the same pass. **124c's TIP WAITS ON THAT RUNG.**
+
+### READER 124's FOUR ITEMS, RULED ON THE TAIL's PROBE (03:51 UTC on 2026-11-29; `K5-PAGES.md`, `ITEMS-READER-124.md`; every birth, 900 + 900)
+K2-8 STANDS AS A NAMED LIMIT (met only when a DM renames a town to a word its own record already holds as a name; 4,159 of 5,898
+such words on C would print so, 4,376 of 6,016 on V). K2-9 (b): the silent arm reached 0 | 0; stands. THE PERSON whose born name
+holds its role (126 people on 61 C towns, 137 on 67 V): a named limit ON CONDITION of one run on V dp-city-21 (the role printed
+once before and after; the reader's 12 lines accounted for). K1b-6: closed by K1b-8 on the line. K5's PAGES: C 8 towns (227 lines
+come, 36 go), V 9 (258, 54), every one a non-ASCII initial, 0 records moved; the lost lines are the unnamed fallbacks and the coup
+chip yielding to the sentence.

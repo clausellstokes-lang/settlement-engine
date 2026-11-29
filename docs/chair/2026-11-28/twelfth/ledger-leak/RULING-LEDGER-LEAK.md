@@ -278,3 +278,17 @@ eslint, the migration head, the shape readers green; 770 related files: the 3 do
 census alone. THE LINE's RENUMBERED 205 PUTS 570 ORIGINALS BACK IN 12 TOWNS (so the line carries its own cure, as ruled). Its
 baselines for patch 6, by render on five unedited towns: with every `tension` eye closed the prominent tie's tension still prints
 on Summary/Overview 5 of 5; a house hidden whole is named on Systems/Economics in rd-77 and rd-225.
+
+## PATCH 6 BUILT (its gates running; sha owed); LL-8 SAID NARROWLY (03:51 UTC on 2026-11-29; the builder's report, its execution)
+LL-7: hidden houses out of the served economy (60 births: names left 0; 34 chains withheld; renamed-then-hidden 0; reader pages
+print 0 hidden names, 30 on patch 5). LL-8: three composed fields withheld (12,333 addresses). LL-9 (b):
+`prominentRelationship.tension`, client and SQL; (a) stands. LL-10: roster copies from their person by id (the identity on 260
+births; the reader's case 0 after read and after backfill). The reader's five: the doc counts moved; the DM-view count 36 of 60;
+mutants 6 of 7 killed, the 7th equivalent; the two moved views counted; the read's cost measured.
+**RULED:** (1) the pins moved with the cure are said in the patch's head (`factionMemberPublicParity`; `wiring-census.json`
+`producerIndexFiles` 1,260 to 1,261 by its script). (2) The veil spells the processor join itself, pinned equal to the product's
+(the price of `domainGeneratorsBoundary`). (3) **LL-8 IS NARROW: it withholds a field COMPOSED FROM the hidden field. Another
+card's own field holding the same stock words (other people's `physical.*`, up to 40 towns; other houses' catalogue service
+lines, up to 60; conflicts sharing stakes, 11) is not a copy of the hidden thing and is NOT withheld.** (4) NOT PATCHED, named for
+the line: with two income rows naming a hidden house withheld, a reader's income shares sum to 82% and 93% in two towns: a tell,
+not a secret. TIP.md is to be the whole plain account for the owner, with the landing's steps in order.

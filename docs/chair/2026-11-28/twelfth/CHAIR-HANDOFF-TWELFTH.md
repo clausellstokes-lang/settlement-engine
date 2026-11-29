@@ -495,3 +495,7 @@ a shared page speaks as the surveyor, who does not know what is hidden. `PROPOSA
   exclude `nothing laid by`; 68 pages; births 0). **124c: the row's config cannot go through a reader the gate sees; THE CORPUS's
   SAVE ROW BECOMES THE PRODUCT's: the first rung of "the instrument lives" is pulled forward, measured first; 124c's TIP waits on
   it.** RANGE-BUILD installed. The leak's reader: LL-10's shape is the identity 72 of 72.
+- 03:51 UTC on 2026-11-29: **LEAK: PATCH 6 BUILT** (LL-7, LL-8, LL-9 (b), LL-10, the reader's five; gates running; sha owed). LL-8 said narrowly: only a
+  field composed from the hidden one is withheld. A reader's income shares summing to 82% is named for the line, not patched.
+  THEN THE READER's WHOLE WORD, THEN ONE REQUEST TO THE OWNER. 124c: READER 124's four items ruled (two named limits, one on a
+  condition, one closed); K5's pages in.
