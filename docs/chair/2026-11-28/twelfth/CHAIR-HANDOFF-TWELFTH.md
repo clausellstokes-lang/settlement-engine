@@ -690,3 +690,5 @@ eight lines).
 - 18:51 UTC on 2026-11-29: **"READER 124b" STARTED ON OPUS 5.5 AT MAX** (session_01ACmDYYV5EswqMGfEx2BxXU, `lane/reader-124b-2026-11-29`): readers are on
   Opus until the Fable reset (5 December 23:00 UTC). The owner is asked to switch the four stopped Fable readers to Opus himself
   (their scratch is kept), or the chair starts fresh Opus readers from their pushed notes.
+
+- 19:04 UTC on 2026-11-29 — 124c: RENAME-TAIL "TIP? 124c 61336001e", re-sent with K11 built (a2234966c red 2/2; 82b21595f cure: `storedConfigFor` takes the record's `_config` first, then the column; the record's `name` still carried; proofs 0 keys moved; 600+600; gate 0; lighting 3841→3842). LIMIT named: a map-imported town that has ALREADY ticked keeps the resolved `_config` in its record. K12 still held for the owner (cure on file `rename-tail/WIP-K12-person-sentences.patch`, not in the tree). READER 124c started on Opus 5.5 max: session_01ACmDYYNB1PKtZFvg1kLYr7, branch `lane/reader-124c-2026-11-29`, judges the tree without K12 and gives one paragraph on the patch as filed.

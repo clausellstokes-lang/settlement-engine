@@ -820,3 +820,7 @@ correction). THE CURE ON FILE (`rename-tail/WIP-K12-person-sentences.patch`): br
 possessive 0; other names unmoved 263 of 263; rename back byte for byte 260 of 263 (the generator's three full possessives);
 V's 6 pages' old-name lines 77 to 0; births identical; the gate 0. The red test moves into the patch; the lane stays green;
 "TIP? 124c" names K12 as awaiting the owner.
+
+## K11 BUILT — 19:04 UTC on 2026-11-29 (twelfth chair)
+
+TIP? 124c 61336001e. a2234966c (red, 2/2) then 82b21595f (cure): `storedConfigFor` prefers the record's `_config`, then the column; the record's `name` is still carried. Named limit: a gallery-map-imported town that already ticked keeps its resolved `_config`. Not landed: waits for READER 124c (session_01ACmDYYNB1PKtZFvg1kLYr7, Opus 5.5 max). K12 stays with the owner.
