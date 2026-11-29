@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+"""READER VOICES 3 scratch: the second batch (after mutants3.py): the stability property's reach. Same runner."""
+import sys
+ns = {}; exec(open('/home/user/rv2/tools3/mutants3.py').read().split("\nif __name__ == '__main__':")[0], ns)
+VP = ns['VP']; TESTS = ns['TESTS']
+ns['MUTANTS'][:] = [
+    # "does the card speak?" made line-aware: the draw reads the card's pools' sizes (ruling 6: a line added moves no "speaks")
+    ('STAB:speaks-draw-reads-pool-size', VP, "const u = new Map(cards.map((c) => [ck(c), drawOf(identity, `voices.speaks::${c.kind}:${c.id}`)]));",
+     "const u = new Map(cards.map((c) => [ck(c), drawOf(identity, `voices.speaks::${c.kind}:${c.id}::${c.pools.map((p) => (/** @type {Record<string, unknown[]>} */ (SAID_LINES)[p] || []).length).join()}`)]));", TESTS),
+]
+ns['main']()

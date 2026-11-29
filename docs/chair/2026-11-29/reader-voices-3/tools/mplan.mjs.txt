@@ -1,0 +1,23 @@
+// READER VOICES 3 scratch: node mplan.mjs <bundle> <base key> <key>... : every tree of the bundle planned on the saved records of C
+// and V, each against the base tree: towns whose plan differs, quotes, no-line cards, no-speaker cards, capped cards.
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+const [BUNDLE, BASE, ...KEYS] = process.argv.slice(2);
+const E = await import(BUNDLE);
+for (const K of ['C', 'V']) {
+  const seeds = JSON.parse(readFileSync(`/home/user/rv2/plan-${K}.json`, 'utf8')).map((r) => r.seed);
+  const agg = Object.fromEntries([BASE, ...KEYS].map((k) => [k, { differ: 0, quotes: 0, noLine: 0, noSpeaker: 0, capped: 0, ex: [] }]));
+  for (const seed of seeds) {
+    const json = gunzipSync(readFileSync(`/home/user/rv2/out/records-${K}/${seed}.json.gz`)).toString();
+    let base = null;
+    for (const k of [BASE, ...KEYS]) {
+      const p = E.TREES[k].VP.voicePlanOf(JSON.parse(json), { audience: 'owner' });
+      const js = JSON.stringify(E.compactPlan(p));
+      const a = agg[k]; a.quotes += p.quotes.size;
+      for (const o of p.outcome.values()) { if (o === 'no-line') a.noLine += 1; else if (o === 'no-speaker') a.noSpeaker += 1; else if (o === 'capped') a.capped += 1; }
+      if (k === BASE) base = js; else if (js !== base) { a.differ += 1; if (a.ex.length < 4) a.ex.push(seed); }
+    }
+  }
+  for (const [k, a] of Object.entries(agg)) console.log(K, k.padEnd(9), `differ ${a.differ}  quotes ${a.quotes}  no-line ${a.noLine}  no-speaker ${a.noSpeaker}  capped ${a.capped}  ${a.ex.join(' ')}`);
+}
+process.exit(0);

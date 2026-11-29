@@ -1,0 +1,5 @@
+// READER VOICES 3 scratch: the VACANT SEAT (the governing row's `vacant` modifier: the page's "Stands empty"), at the tip.
+export { seatVacantOf } from 'TREE:528efe8cd/src/domain/display/stateProse/powerStateProse.js';
+export { rulerRiskOf } from 'TREE:528efe8cd/src/components/new/tabs/power/PowerStrata.jsx';
+export { derivePowerStrata, rulingChainOf } from 'TREE:528efe8cd/src/domain/dossier/powerStrata.js';
+export { coupContenders, coupRiskLabel } from 'TREE:528efe8cd/src/domain/rulingPowerCoup.js';

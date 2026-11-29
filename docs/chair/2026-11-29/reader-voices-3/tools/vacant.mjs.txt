@@ -1,0 +1,32 @@
+// node vacant.mjs : on every saved record, where the governing row is VACANT (the page's "The seat · Stands empty"): the band,
+// the chip at the tip and by the rule before (13)-c, the seat card's state and quote at 69bf03f47 (before (13)-a) and the tip.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+const V = await import('/home/user/rv2/out/vacant.bundle.mjs');
+const E = await import('/home/user/rv2/out/plans528.bundle.mjs');
+const TIP = E.TREES['528efe8cd']; const PRE = E.TREES['69bf03f47'];
+const oldChip = (s) => { const p = V.derivePowerStrata(s).powers.find((x) => x.role === 'ruler'); return !p ? null : !p.contenderCount ? 'Uncontested' : p.gated === false ? 'Critical' : 'Contested'; };
+const all = [];
+for (const K of ['C', 'V']) {
+  const seeds = JSON.parse(readFileSync(`/home/user/rv2/plan-${K}.json`, 'utf8')).map((r) => r.seed);
+  const t = {}; let vac = 0;
+  for (const seed of seeds) {
+    const s = JSON.parse(gunzipSync(readFileSync(`/home/user/rv2/out/records-${K}/${seed}.json.gz`)).toString());
+    if (!V.seatVacantOf(s.powerStructure?.factions)) continue;
+    vac += 1;
+    const band = V.coupRiskLabel(V.coupContenders(s));
+    const chip = V.rulerRiskOf(s).label; const chipBefore = oldChip(s);
+    const seatOf = (M) => { const p = M.VP.voicePlanOf(JSON.parse(JSON.stringify(s)), { audience: 'owner' }); return p.cards.filter((c) => c.kind === 'power' && p.cards.context.seatNames?.has?.(c.power) || (c.kind === 'power' && c.power === p.cards.context.seatName)).map((c) => { const q = p.quotes.get(`power:${c.id}`); return { label: c.label, state: c.state, q: q ? `${q.lineId}.${q.speaker.temper[0].toUpperCase()} "${q.text}"` : null }; }); };
+    const before = seatOf(PRE); const after = seatOf(TIP);
+    const k = `band ${band} | chip ${chipBefore} -> ${chip} | card ${before.map((c) => c.state).join('+')} -> ${after.map((c) => c.state).join('+')}`;
+    t[k] = (t[k] || 0) + 1;
+    all.push({ K, seed, name: s.name, band, chipBefore, chip, before, after });
+  }
+  console.log(`== ${K}: vacant seats ${vac}`);
+  for (const [k, n] of Object.entries(t).sort((a, b) => b[1] - a[1])) console.log(`  ${String(n).padStart(4)}  ${k}`);
+}
+writeFileSync('/home/user/rv2/out/vacant.json', JSON.stringify(all, null, 1));
+const quoted = all.filter((r) => r.after.some((c) => c.q) || r.before.some((c) => c.q));
+console.log(`\nvacant seats whose seat card is quoted before or after: ${quoted.length}`);
+for (const r of quoted) console.log(`  ${r.K} ${r.seed} ${r.name} [${r.band}; chip ${r.chipBefore} -> ${r.chip}]  BEFORE ${r.before.map((c) => `${c.state} ${c.q || '(silent)'}`).join(' / ')}  AFTER ${r.after.map((c) => `${c.state} ${c.q || '(silent)'}`).join(' / ')}`);
+process.exit(0);

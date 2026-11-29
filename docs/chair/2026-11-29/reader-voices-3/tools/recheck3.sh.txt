@@ -1,0 +1,19 @@
+#!/bin/sh
+# READER VOICES 3: recheck3.sh <step> : READER VOICES 2's per-finding probes at 528efe8cd (the plant bundle of the tip; the plans
+# bundle plans528 with TREE=528efe8cd), one step at a time so the heavy ones can be scheduled. Every output under out/rc3-*.
+cd /home/user/rv2
+P=/home/user/rv2/out/plant.528efe8cd.bundle.mjs; B=/home/user/rv2/out/plans528.bundle.mjs
+case "$1" in
+  nobody) for c in C V; do node --max-old-space-size=3072 tools/nobody.mjs $P $c; done ;;
+  seat9) node --max-old-space-size=3072 tools/seat9.mjs $P ;;
+  gaps) for c in C V; do node --max-old-space-size=3072 tools/gaps.mjs $P $c | grep -v '^    {'; done; node --max-old-space-size=3072 tools/gapcards.mjs $P ;;
+  two) TREE=528efe8cd node --max-old-space-size=3072 tools/twocrises.mjs $B 25; RV2_SET=builder TREE=528efe8cd node --max-old-space-size=3072 tools/twocrises.mjs $B 25 insurgency+slave_revolt ;;
+  copy) node --max-old-space-size=3072 tools/copy-test.mjs $P ;;
+  chain) for c in C V; do node --max-old-space-size=3072 tools/chain-attack.mjs $P $c out/rc3-chain-$c.json; done ;;
+  chainrm) for c in C V; do RV2_MODE=remove node --max-old-space-size=3072 tools/chain-attack.mjs $P $c out/rc3-chainrm-$c.json; done ;;
+  natural) RV2_TREE=528efe8cd node --max-old-space-size=3072 tools/natural.mjs $B 500 out/rc3-natural.json ;;
+  rename) for c in C V; do node --max-old-space-size=3072 tools/rename-ruin.mjs $P $c; done ;;
+  onemember) node --max-old-space-size=3072 tools/onemember.mjs $B 528efe8cd ;;
+  margin) for c in C V; do node --max-old-space-size=3072 tools/margin.mjs $P $c 2>&1 | tail -30; done ;;
+esac
+echo "recheck3 $1 done $(date -u)"

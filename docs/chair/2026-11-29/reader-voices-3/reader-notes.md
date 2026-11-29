@@ -137,3 +137,48 @@ Not a fault of the voices; a forecast for the join seat, measured.
 - WHAT IT MEANS FOR THE JOIN: every voices measure of this lane and the readers (the sameness, the caps, no-line, the rendered
   pages, the owner's 60-quote sample) was taken on pre-K1b pages; at the join nearly every page re-deals, so they are re-taken
   there. I did not re-take them on the trial tree.
+
+## 7. THE PLANNER's RULES, BY EXECUTION (written 21:28 UTC; CONFIRMED unless marked)
+- `couldSay` ASKS WITH `taken` (`voicePlan.js :: couldSay`, read: `domainOf(...).filter((d) => !taken.has(d.id))` before the
+  door's admission). By plants on all 1,800 (`tools3/mplan.mjs`; each tree the tip with READER VOICES 2's mutant text applied):
+  reverting it alone (`couldSay` without `taken`) gives V dp-village-80 its `no-line` card back (V 1 town, C 0); the tip:
+  `no-line` 0 | 0.
+- `speak()` DRAWS THE LINE BEFORE IT COUNTS THE TAB OR SPENDS THE MOUTH (read: `chooseLine` first, then `spoken`, `order`,
+  `tempers`, `taken`). Reverting the order ALONE changes no plan on 1,800 (0 | 0 towns: the builder's "unreachable by
+  construction" holds on the corpora). With `couldSay` loosened (always true) the order matters: C 4,764 quotes with the guard,
+  4,754 without; V 4,576 and 4,568; `no-speaker` 732 to 744 and 723 to 731. So the guard protects 10 | 8 quotes against a
+  future fault of (a), and no test can red its loss today (equivalent; the builder's comment says so).
+- THE SEAT CARD READS THE PAGE's BAND (`cardsOf.js`: `band = coupRiskLabel(coupContenders(s))`, the call `printProse.js` and
+  `powerDeskRead.js` make); HOLDING DRAWS `seat-secure`; Critical counts as doubted; the doubt reads
+  `legitimacyCrisisOf(s) === true || legit.isContested === true || legit.isLegitimacyCrisis === true`; doubted before
+  contested. Sections 1 and 3: every (13)-a move is `seat-contested` to `seat-secure` on a Holding page; no seat card's band
+  differs from its page's; a `seat-contested` line off a Contested band 0 | 0. (13)-b moves no plan (0 | 0, as the builder
+  measured: the flags and the label's wording agree on every born town). On the Critical seats whose legitimacy is not
+  doubted (C 14, V 2: every one "Tolerated", score 46) the four quotes printed read true of a tolerated seat ("People still help
+  each other, whatever the people in charge say."; "They still take their share first, every time."): no finding.
+- THE CHIP READS THE BAND (`PowerStrata.jsx :: rulerRiskOf`: Stable "Uncontested", Holding, Contested, Critical): sections 3 and
+  5, every view.
+- V-6-b's PROPERTY, ATTACKED INDEPENDENTLY (READER VOICES 2's own chain checker, `chain-attack.mjs`, one `anyone` line added to
+  each pool in turn, re-run at the tip): C 14,183 plants, 32 move a speaker, 60 speakers moved, every one inside a chain (mouth
+  21, line 3, cap 2, temper 2; longest 2), outside 0. (V and the removal mode: section 9.)
+
+## 8. FINDING R3-1, STOPPER-CLASS, IN THE DELTA: ON A VACANT SEAT THE CHIP SAYS "HOLDING" BESIDE "STANDS EMPTY" (sent to the chair at 21:40:33 UTC by `date -u`; written 21:40 UTC; CONFIRMED by render)
+- THE PAGE's OWN WORD FOR A VACANT SEAT (the governing row's `vacant` modifier, `powerStateProse.js :: seatVacantOf`): the ruling
+  chain's row "The seat · Stands empty; the succession is unsettled. Acting <title> <name> … keeps the seat meanwhile." and the
+  governance paragraph "No one holds the seat at X. … Alone, the hall can no longer make its orders hold, though it still gives
+  them. Two candidates for the vacant position each held separate public assemblies on the same day. Both claimed the other was
+  illegal." DS-POW-4's coup-risk sentence is SILENT there by its own law ("Every risk pool speaks of a HOLDER …, and an empty
+  seat has none, so the block is silent there rather than contradict the chain an inch above it"), so the chip stands alone.
+- `coupRiskLabel(coupContenders(s))` does not read the vacancy (the incumbent is the governing row itself). Since (13)-c the chip
+  prints that band's word, and since (13)-a the seat card draws that band's pool.
+- MEASURED (`tools3/vacant.mjs`, all 1,800): vacant seats C 28, V 21. Bands: C Stable 3, Contested 9, Critical 16; V Stable 3,
+  Contested 9, Holding 4, Critical 5. The delta moves only V's four Holding ones (dp-town-70, -118, -133, -144): the chip
+  "Contested" (before (13)-c) becomes "Holding"; three seat cards `seat-contested` become `seat-secure` (the fourth is captured).
+- RENDERED (owner and player share, all four): "Coup risk: Holding" beside "The seat · Stands empty; the succession is unsettled"
+  and "Alone, the hall can no longer make its orders hold". V dp-town-133 (Terracolonia): the seat card's quote moved from
+  “People are being extra friendly to anyone who might end up in charge.” (`seat-contested.1` W, true of the vacancy) to
+  “People who fall out still take it to the ones in charge.” (`seat-secure.6` W), signed by the brewer.
+- "Uncontested" on the six Stable vacant seats predates the delta and reads with "No one has stepped forward to take that role"
+  (C dp-thorp-112, rendered); "Critical" and "Contested" on vacant seats predate it too.
+- Not built by me; the cure is the chair's to rule (e.g. the chip silent or "Vacant" where the seat is vacant, as the sentence
+  is; the seat card not `seat-secure` there).

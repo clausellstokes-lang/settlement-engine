@@ -1,0 +1,25 @@
+// READER VOICES 3 scratch: node formc.mjs : finding 10 at the tip: every quote of crisis.rising on C and V, by line and temper,
+// and whether its signer is of the seat the rising defies (the context's seatMembers).
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+const E = await import('/home/user/rv2/out/plans528.bundle.mjs');
+const T = E.TREES['528efe8cd'];
+for (const K of ['C', 'V']) {
+  const seeds = JSON.parse(readFileSync(`/home/user/rv2/plan-${K}.json`, 'utf8')).map((r) => r.seed);
+  const t = {}; const ex = [];
+  for (const seed of seeds) {
+    const s = JSON.parse(gunzipSync(readFileSync(`/home/user/rv2/out/records-${K}/${seed}.json.gz`)).toString());
+    const p = T.VP.voicePlanOf(s, { audience: 'owner' });
+    const ctx = p.cards.context;
+    for (const c of p.cards.filter((x) => x.kind === 'crisis' && x.pools.includes('crisis.rising'))) {
+      const q = p.quotes.get(`crisis:${c.id}`); if (!q) { t[`${c.label} silent (${p.outcome.get(`crisis:${c.id}`)})`] = (t[`${c.label} silent (${p.outcome.get(`crisis:${c.id}`)})`] || 0) + 1; continue; }
+      const ofSeat = ctx.seatMembers.has(q.speaker.id);
+      const key = `${c.label} | ${q.lineId} ${q.speaker.temper} | ${ofSeat ? 'of the seat' : 'not of the seat'}`;
+      t[key] = (t[key] || 0) + 1;
+      if (ofSeat && ex.length < 12) ex.push(`${seed} ${s.name}: "${q.text}" — ${q.speaker.name}, ${q.speaker.role}`);
+    }
+  }
+  console.log(`== ${K}`); for (const [k, n] of Object.entries(t).sort()) console.log(`  ${String(n).padStart(4)}  ${k}`);
+  for (const e of ex) console.log('    ', e);
+}
+process.exit(0);
