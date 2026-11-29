@@ -1,0 +1,31 @@
+// (d) nothing else moves: base vs writer, per seed. (a) first pass on the ids.
+import { readFileSync } from 'node:fs';
+const S = process.argv[2];
+const load = (tree, P) => { const m = new Map(); for (const k of [0, 1]) for (const l of readFileSync(`${S}/out/births-${tree}-${P}-${k}.jsonl`, 'utf8').split('\n').filter(Boolean)) { const o = JSON.parse(l); m.set(o.seed, o); } return m; };
+for (const P of ['C', 'V']) {
+  const base = load('base', P), wr = load('writer', P);
+  let n = 0, eqDeep = 0, eqRaw = 0, errs = 0, baseHasEid = 0, houses = 0, powers = 0, beyondTowns = 0; const pathTot = {};
+  let idsTotal = 0; const lens = new Set(); const all = new Map(); let collTown = 0, collCorpus = 0, shape = 0;
+  for (const [seed, b] of base) {
+    const w = wr.get(seed); n += 1;
+    if (!w || b.err || w.err) { errs += 1; continue; }
+    if (Object.keys(b.eidPaths).length) baseHasEid += 1;
+    if (b.hashDeep === w.hashDeep) eqDeep += 1;
+    if (b.hashRaw === w.hashRaw) eqRaw += 1;
+    houses += w.houses.length; powers += w.powers.length;
+    let beyond = false;
+    for (const [p, c] of Object.entries(w.eidPaths)) { pathTot[p] = (pathTot[p] || 0) + c; if (p !== '.institutions[]' && p !== '.powerStructure.factions[]') beyond = true; }
+    if (beyond) beyondTowns += 1;
+    const inTown = new Set();
+    for (const id of [...w.houses.map((h) => h[1]), ...w.powers.map((p) => p[1])]) {
+      idsTotal += 1; lens.add(String(id).length); if (/^[hp]_[0-9a-f]{16}$/.test(id)) shape += 1;
+      if (inTown.has(id)) collTown += 1; inTown.add(id);
+      if (all.has(id)) collCorpus += 1; all.set(id, seed);
+    }
+  }
+  console.log(`== ${P}: births ${n}, errors ${errs}, base records holding any eid ${baseHasEid}`);
+  console.log(`   equal with eid stripped DEEP: ${eqDeep} of ${n}; equal RAW (must be 0 unless a town has no rows): ${eqRaw}`);
+  console.log(`   houses ${houses}, powers ${powers}, ids ${idsTotal}, of the shape ^[hp]_[0-9a-f]{16}$ ${shape}, lengths ${[...lens]}, collisions in a town ${collTown}, across the corpus ${collCorpus}`);
+  console.log(`   towns holding eid beyond the two rosters: ${beyondTowns}`);
+  console.log('   eid by path:', JSON.stringify(pathTot));
+}

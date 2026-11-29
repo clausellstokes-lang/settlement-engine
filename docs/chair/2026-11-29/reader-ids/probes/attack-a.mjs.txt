@@ -1,0 +1,83 @@
+// READER IDS-DESIGN (a): attacks on the served ids, from my own births (writer = the design's rule, K stretched 160 rounds).
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+const S = process.argv[2];
+const sha = (t) => createHash('sha256').update(t).digest('hex');
+const load = (tree, P) => { const m = new Map(); for (const k of [0, 1]) for (const l of readFileSync(`${S}/out/births-${tree}-${P}-${k}.jsonl`, 'utf8').split('\n').filter(Boolean)) { const o = JSON.parse(l); m.set(o.seed, o); } return m; };
+const idFromSeed = (seed) => { const s = String(seed); let h1 = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h1 ^= s.charCodeAt(i); h1 = Math.imul(h1, 0x01000193) >>> 0; } let h2 = h1 ^ 0xdeadbeef; for (let i = 0; i < s.length; i++) { h2 ^= s.charCodeAt(i) << ((i % 4) * 8); h2 = Math.imul(h2, 0x01000193) >>> 0; } return `s_${h1.toString(16).padStart(8, '0')}${h2.toString(16).padStart(8, '0')}`; };
+const stretch = (seed, rounds) => { let k = `${seed}|ids`; for (let i = 0; i < rounds; i++) k = sha(k); return k; };
+const eidFor = (K, kind, n) => `${kind === 'house' ? 'h' : 'p'}_${sha(`${K}|eid|${kind}|${n}`).slice(0, 16)}`;
+const report = {};
+const data = { C: load('writer', 'C'), V: load('writer', 'V') };
+for (const P of ['C', 'V']) {
+  const R = report[P] = {};
+  let towns = 0, townsHiding = 0, hiddenHouses = 0, townsHidingPower = 0, hiddenPowers = 0;
+  let conc = 0, pairs = 0; const chi = Array.from({ length: 10 }, () => new Array(16).fill(0));
+  let seedServed = 0, mangled = 0; const beyond = {}; let beyondNotServedTowns = 0;
+  let sameAcross = 0, sameAcrossOf = 0, wrongKeyTries = 0, wrongKeyHits = 0, catTries = 0, catHits = 0;
+  let seedKnownMapped = 0, seedKnownOf = 0, gapsExact = 0, gapsLower = 0, verified = 0;
+  let idEqFnv = 0;
+  for (const [seed, w] of data[P]) {
+    towns += 1;
+    const A = w.shares.A, D = w.shares.D;
+    if (w.townId === idFromSeed(seed)) idEqFnv += 1;
+    const hid = w.houses.length - A.h.length; if (hid > 0) { townsHiding += 1; hiddenHouses += hid; }
+    const hp = w.powers.length - A.p.length; if (hp > 0) { townsHidingPower += 1; hiddenPowers += hp; }
+    for (const k of 'ABCD') { if (w.shares[k].seedServed) seedServed += 1; mangled += w.shares[k].mangled; }
+    let leak = false;
+    for (const [path, [tot, notServed]] of Object.entries(A.beyond)) { const b = beyond[path] ||= [0, 0]; b[0] += tot; b[1] += notServed; if (notServed) leak = true; }
+    if (leak) beyondNotServedTowns += 1;
+    // order: lexical order of served ids against the served (= born) order
+    for (let i = 0; i < A.h.length; i++) for (let j = i + 1; j < A.h.length; j++) { pairs += 1; if (A.h[i] < A.h[j]) conc += 1; }
+    // first hex digit by born-index decile
+    w.houses.forEach(([n, id]) => { chi[Math.min(9, Math.floor((n / w.houses.length) * 10))][parseInt(id[2], 16)] += 1; });
+    // the same row keeps one value across the four shares
+    const bornByEid = new Map(w.houses.map((h) => [h[1], h]));
+    for (const k of 'BCD') for (const id of w.shares[k].h) { sameAcrossOf += 1; if (bornByEid.has(id)) sameAcross += 1; }
+    // WRONG KEYS a reader holds: the served town id, '', the name-ish constants, each straight and stretched
+    const served = new Set([...A.h, ...A.p]);
+    for (const K0 of [A.id, '', 'undefined', 'null', String(w.townId).slice(2)]) for (const K of [K0, stretch(K0, 160)]) for (let n = 0; n <= w.houses.length + 4; n++) for (const kind of ['house', 'power']) { wrongKeyTries += 1; if (served.has(eidFor(K, kind, n))) wrongKeyHits += 1; }
+    // THE CATALOGUE: every born name / catalogue id through the id's own construction with no key
+    for (const h of w.houses) for (const x of [h[3], h[4], String(h[3]).toLowerCase().replace(/[^a-z0-9]+/g, '_')]) for (const f of [(v) => `h_${sha(String(v)).slice(0, 16)}`, (v) => `h_${sha(`|eid|house|${v}`).slice(0, 16)}`, (v) => `h_${sha(`${v}|eid|house|0`).slice(0, 16)}`]) { catTries += 1; if (served.has(f(x))) catHits += 1; }
+    // WITH THE SEED KNOWN: each served id maps to its counter; the gaps count the hidden houses
+    const K = stretch(seed, 160);
+    const byId = new Map(); for (let n = 0; n < w.houses.length + 8; n++) byId.set(eidFor(K, 'house', n), n);
+    if (w.houses.every(([n, id]) => eidFor(K, 'house', n) === id)) verified += 1;
+    const ns = A.h.map((id) => byId.get(id)); seedKnownOf += ns.length; seedKnownMapped += ns.filter((n) => n !== undefined).length;
+    if (hid > 0) { const maxN = Math.max(-1, ...ns.filter((n) => n !== undefined)); const gaps = (maxN + 1) - ns.length; if (gaps === hid) gapsExact += 1; else gapsLower += 1; }
+  }
+  const chis = chi.map((row) => { const t = row.reduce((a, b) => a + b, 0); const e = t / 16; return Math.round(row.reduce((a, o) => a + ((o - e) ** 2) / e, 0) * 10) / 10; });
+  Object.assign(R, { towns, townIdIsFnvOfSeed: idEqFnv, townsHidingHousesOnA: townsHiding, housesHiddenOnA: hiddenHouses, townsHidingPower, hiddenPowers,
+    seedServedInAnyOf4Shares: seedServed, eidChangedByTheProjection: mangled,
+    orderConcordance: `${conc} of ${pairs} = ${(conc / pairs).toFixed(4)}`, chiSquareFirstHexByIndexDecile_15df: chis,
+    sameValueAcrossShares: `${sameAcross} of ${sameAcrossOf}`, wrongKey: `${wrongKeyHits} of ${wrongKeyTries}`, catalogue: `${catHits} of ${catTries}`,
+    writerVerifiedAgainstMyOwnSha: `${verified} of ${towns}`, withSeedKnown_mapped: `${seedKnownMapped} of ${seedKnownOf}`, withSeedKnown_gapsCountHiddenExactly: `${gapsExact} of ${townsHiding} (lower bound on ${gapsLower})`,
+    eidBeyondRostersOnShareA_path_total_notInServedRoster: beyond, townsWhereAHiddenHousesEidIsServedElsewhere: beyondNotServedTowns });
+}
+// ── THE CROSS-TOWN ALIGNMENT: C and V are born from THE SAME 900 SEEDS with different configs. K reads the seed alone, so
+// eid(kind, n) is one sequence for both towns. A reader holding share A of both towns needs no seed.
+{
+  let pairsN = 0, seqEqual = 0, commonTot = 0, lbTownsC = 0, lbTownsV = 0, lbSumC = 0, lbSumV = 0, hidTownsC = 0, hidTownsV = 0, exactC = 0, exactV = 0, wrongLB = 0;
+  const ex = [];
+  for (const [seed, c] of data.C) {
+    const v = data.V.get(seed); if (!v) continue; pairsN += 1;
+    const m = Math.min(c.houses.length, v.houses.length);
+    if (c.houses.slice(0, m).every((h, i) => h[1] === v.houses[i][1])) seqEqual += 1;
+    const pc = new Map(c.shares.A.h.map((id, i) => [id, i])), pv = new Map(v.shares.A.h.map((id, i) => [id, i]));
+    const nOf = (w) => new Map(w.houses.map((h) => [h[1], h[0]]));
+    const nc = nOf(c), nv = nOf(v);
+    let lbC = 0, lbV = 0;
+    for (const [id, i] of pc) { if (!pv.has(id)) continue; commonTot += 1; const j = pv.get(id); if (j > i) lbC = Math.max(lbC, j - i); if (i > j) lbV = Math.max(lbV, i - j);
+      // truth: hidden before this row in each town
+      const hbC = nc.get(id) - i, hbV = nv.get(id) - j; if (j - i > hbC || i - j > hbV) wrongLB += 1; }
+    const hidC = c.houses.length - c.shares.A.h.length, hidV = v.houses.length - v.shares.A.h.length;
+    if (hidC > 0) hidTownsC += 1; if (hidV > 0) hidTownsV += 1;
+    if (lbC > 0) { lbTownsC += 1; lbSumC += lbC; if (lbC === hidC) exactC += 1; if (ex.length < 3) ex.push({ seed, town: 'C', readerLowerBound: lbC, truthHidden: hidC }); }
+    if (lbV > 0) { lbTownsV += 1; lbSumV += lbV; if (lbV === hidV) exactV += 1; }
+  }
+  report.crossTown = { pairs: pairsN, idSequenceEqualOnTheSharedPrefix: seqEqual, commonServedIds: commonTot,
+    C: { townsHiding: hidTownsC, townsWhereTheReaderProvesHiddenHouses: lbTownsC, housesProved: lbSumC, ofThemTheExactCount: exactC },
+    V: { townsHiding: hidTownsV, townsWhereTheReaderProvesHiddenHouses: lbTownsV, housesProved: lbSumV, ofThemTheExactCount: exactV }, boundsThatOverstate: wrongLB, examples: ex };
+}
+writeFileSync(`${S}/out/attack-a.json`, JSON.stringify(report, null, 1));
+console.log(JSON.stringify(report, null, 1));

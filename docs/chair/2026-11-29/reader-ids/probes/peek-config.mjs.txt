@@ -1,0 +1,20 @@
+import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+const wt = process.argv[2];
+const imp = (rel) => import(pathToFileURL(`${wt}/${rel}`).href);
+const { generateSettlementPipeline } = await imp('src/generators/generateSettlementPipeline.js');
+const { birthConfig, loadGenerationLawPayloads } = await imp('src/domain/density/densityCreateBoundary.js');
+const gv = await imp('src/domain/display/galleryVeil.js');
+await loadGenerationLawPayloads();
+const quiet = console.warn; console.warn = () => {};
+for (const [P, i] of [['C', 0], ['V', 0], ['V', 700]]) {
+  const plan = JSON.parse(readFileSync(`${process.argv[3]}/plan-${P}.json`, 'utf8'));
+  const row = plan[i];
+  const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+  const served = gv.projectShareVeil(gv.galleryPayloadFor(born, {}), gv.writeShareVeil(null, []));
+  console.log(P, row.seed, 'INPUT', JSON.stringify(birthConfig(row.config)).slice(0, 900));
+  console.log('  SERVED config', JSON.stringify(served.config));
+  console.log('  served top keys', Object.keys(served).join(','));
+  console.log('  served population', served.population, 'tier', served.tier, 'name', served.name, 'id', served.id);
+  console.log('  born top keys', Object.keys(born).join(','));
+}

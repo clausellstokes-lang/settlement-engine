@@ -1,0 +1,31 @@
+// SCRATCH (READER IDS-DESIGN, not for landing): the id writer AS THE DESIGN SPECIFIES IT (IDS-DESIGN 1.1 + 8 (b) 2 (ii)).
+// eid = <h|p>_ + 16 hex of sha256(`<K>|eid|<kind>|<n>`); K = sha256 iterated ROUNDS times over `<seed>|ids`.
+// IDS_MODE: 'stretch' (the build's rule, default) | 'seed' (K = _seed, what the design MEASURED) | 'off'.
+import { sha256Hex } from './content/contentFingerprint.js';
+export const EID_KEY = 'eid';
+const env = (typeof process !== 'undefined' && process.env) ? process.env : {};
+export const IDS_ROUNDS = Number(env.IDS_ROUNDS || 160);
+export function idsKeyOf(seed, rounds = IDS_ROUNDS) {
+  let k = `${String(seed)}|ids`;
+  for (let i = 0; i < rounds; i += 1) k = sha256Hex(k);
+  return k;
+}
+export function eidFor(K, kind, n, salt = '') {
+  return `${kind === 'house' ? 'h' : 'p'}_${sha256Hex(`${String(K)}|eid|${kind}|${n}${salt}`).slice(0, 16)}`;
+}
+export function stampIds(settlement, K, { onlyMissing = false } = {}) {
+  if (!settlement || typeof settlement !== 'object') return settlement;
+  const taken = new Set();
+  const mint = (kind, n) => { let id = eidFor(K, kind, n); for (let k = 2; taken.has(id); k += 1) id = eidFor(K, kind, n, `|${k}`); taken.add(id); return id; };
+  const houses = Array.isArray(settlement.institutions) ? settlement.institutions : [];
+  const powers = Array.isArray(settlement.powerStructure?.factions) ? settlement.powerStructure.factions : [];
+  if (onlyMissing) for (const r of [...houses, ...powers]) if (r && typeof r === 'object' && typeof r[EID_KEY] === 'string') taken.add(r[EID_KEY]);
+  houses.forEach((h, n) => { if (h && typeof h === 'object' && !(onlyMissing && typeof h[EID_KEY] === 'string')) h[EID_KEY] = mint('house', n); });
+  powers.forEach((p, n) => { if (p && typeof p === 'object' && !(onlyMissing && typeof p[EID_KEY] === 'string')) p[EID_KEY] = mint('power', n); });
+  return settlement;
+}
+export function stampBirthIds(settlement, seed) {
+  const mode = env.IDS_MODE || 'stretch';
+  if (mode === 'off') return settlement;
+  return stampIds(settlement, mode === 'seed' ? String(seed) : idsKeyOf(seed));
+}

@@ -1,0 +1,10 @@
+WRWALKER HOLD — judged 12734 · LIT 705 · LIT-NAME 10615 · DARK 1414 (reviewable 404) · pending-surface debt: none
+  ✗ DARK and unregistered: eid on charter — the engine writes it on every world and no counting surface reads it. Ceiling 0: light it, add a row naming its door, or bank it through the governed door.
+  ✗ DARK and unregistered: eid on factions — the engine writes it on every world and no counting surface reads it. Ceiling 0: light it, add a row naming its door, or bank it through the governed door.
+  ✗ DARK and unregistered: eid on garrison — the engine writes it on every world and no counting surface reads it. Ceiling 0: light it, add a row naming its door, or bank it through the governed door.
+  ✗ DARK and unregistered: eid on institutions — the engine writes it on every world and no counting surface reads it. Ceiling 0: light it, add a row naming its door, or bank it through the governed door.
+  ✗ DARK and unregistered: eid on magicDef — the engine writes it on every world and no counting surface reads it. Ceiling 0: light it, add a row naming its door, or bank it through the governed door.
+  ✗ DARK and unregistered: eid on mercenary — the engine writes it on every world and no counting surface reads it. Ceiling 0: light it, add a row naming its door, or bank it through the governed door.
+  ✗ DARK and unregistered: eid on walls — the engine writes it on every world and no counting surface reads it. Ceiling 0: light it, add a row naming its door, or bank it through the governed door.
+  ✗ DARK and unregistered: eid on watch — the engine writes it on every world and no counting surface reads it. Ceiling 0: light it, add a row naming its door, or bank it through the governed door.
+exit=1

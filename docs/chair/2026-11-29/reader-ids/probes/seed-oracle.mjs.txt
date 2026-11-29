@@ -1,0 +1,66 @@
+// READER IDS-DESIGN (b): the seed oracle END TO END, from a served record alone, the realistic way.
+// The attacker holds ONLY the product's served projection of one town. (1) recover the seed from the
+// served `id` with the corpus-shaped dictionary (idFromSeed is public FNV); (2) regenerate from the
+// served `config`; (3) diff against what the default veil hid. No keyspace search: the dictionary is
+// `dp-<size>-<0..399>`, the shape every corpus seed has.
+import { pathToFileURL } from 'node:url';
+import { readFileSync } from 'node:fs';
+const wt = process.argv[2], planDir = process.argv[3], P = process.argv[4], idx = Number(process.argv[5]);
+const imp = (rel) => import(pathToFileURL(`${wt}/${rel}`).href);
+const { generateSettlementPipeline } = await imp('src/generators/generateSettlementPipeline.js');
+const { birthConfig, loadGenerationLawPayloads } = await imp('src/domain/density/densityCreateBoundary.js');
+const gv = await imp('src/domain/display/galleryVeil.js');
+const cv = await imp('src/domain/people/cardVeil.js');
+await loadGenerationLawPayloads();
+const quiet = console.warn; console.warn = () => {};
+const idFromSeed = (seed) => { const s = String(seed); let h1 = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h1 ^= s.charCodeAt(i); h1 = Math.imul(h1, 0x01000193) >>> 0; } let h2 = h1 ^ 0xdeadbeef; for (let i = 0; i < s.length; i++) { h2 ^= s.charCodeAt(i) << ((i % 4) * 8); h2 = Math.imul(h2, 0x01000193) >>> 0; } return `s_${h1.toString(16).padStart(8, '0')}${h2.toString(16).padStart(8, '0')}`; };
+
+const plan = JSON.parse(readFileSync(`${planDir}/plan-${P}.json`, 'utf8'));
+const row = plan[idx];
+// THE TOWN IS BORN BY THE OWNER; the attacker never sees this record — only its served projection.
+const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+const served = gv.projectShareVeil(gv.galleryPayloadFor(born, {}), gv.writeShareVeil(null, []));  // the default veil
+
+// ===== FROM HERE, ONLY `served` IS IN THE ATTACKER'S HAND =====
+const servedId = served.id;
+const servedConfig = served.config;
+const t0 = performance.now();
+// (1) the dictionary: the shape every corpus seed has. 6 sizes * 400 = 2,400 words.
+const sizes = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
+let recovered = null, tries = 0;
+outer: for (const s of sizes) for (let n = 0; n < 400; n++) { tries++; if (idFromSeed(`dp-${s}-${n}`) === servedId) { recovered = `dp-${s}-${n}`; break outer; } }
+const tRec = performance.now() - t0;
+// (2) regenerate from the served config + the recovered seed
+const t1 = performance.now();
+const regen = recovered ? generateSettlementPipeline(birthConfig(servedConfig), null, { seed: recovered, customContent: {} }) : null;
+const tRegen = performance.now() - t1;
+
+// (3) what did the veil hide, and did regeneration bring it back?
+const hiddenHouses = born.institutions.filter((h) => cv.isHideableHouse(h));
+const servedHouseNames = new Set((served.institutions || []).map((h) => h.name));
+const hiddenInServed = hiddenHouses.filter((h) => !servedHouseNames.has(h.name));
+const regenHouseNames = new Set((regen?.institutions || []).map((h) => h.name));
+const recoveredHidden = hiddenInServed.filter((h) => regenHouseNames.has(h.name));
+const hiddenPowers = (born.powerStructure?.factions || []).filter((f) => f && f.hidden === true);
+const regenPowerNames = new Set((regen?.powerStructure?.factions || []).map((f) => f && (f.faction || f.name)));
+const recoveredPowers = hiddenPowers.filter((f) => regenPowerNames.has(f.faction || f.name));
+// people secrets: served strips secret/goal/plotHooks; regen has them
+const servedPeople = served.npcs || [];
+const strippedFields = ['secret', 'goal', 'plotHooks', 'power', 'gender', 'importance', 'structuralRank'];
+const regenById = new Map((regen?.npcs || []).map((n) => [n.id, n]));
+let peopleWithStripRecovered = 0;
+for (const sp of servedPeople) { const rn = regenById.get(sp.id); if (!rn) continue; if (strippedFields.some((f) => sp[f] == null && rn[f] != null)) peopleWithStripRecovered++; }
+// the whole born record equal to the regen? (modulo the stress-draw caveat the design noted)
+const stripEid = (s) => { const c = JSON.parse(JSON.stringify(s)); const d = (v) => { if (Array.isArray(v)) v.forEach(d); else if (v && typeof v === 'object') { delete v.eid; Object.values(v).forEach(d); } }; d(c); return c; };
+const coreEqual = regen ? ['institutions', 'powerStructure', 'npcs'].map((k) => JSON.stringify(stripEid(born[k])) === JSON.stringify(stripEid(regen[k]))) : [];
+
+console.log(JSON.stringify({
+  town: `${P} ${row.seed}`, servedId, seedShapeTyped: !/^dp-/.test(row.seed),
+  recoveredSeed: recovered, matchesTrueSeed: recovered === row.seed, dictionaryTries: tries, recoverMs: Math.round(tRec * 100) / 100,
+  regenMs: Math.round(tRegen), servedKeys: Object.keys(served).length,
+  hiddenHouses: hiddenHouses.length, hiddenHousesHeldFromShare: hiddenInServed.length, hiddenHousesRecoveredByRegen: recoveredHidden.length,
+  hiddenHouseNames: recoveredHidden.map((h) => h.name),
+  hiddenPowers: hiddenPowers.length, hiddenPowersRecovered: recoveredPowers.length, hiddenPowerNames: recoveredPowers.map((f) => f.faction || f.name),
+  servedPeople: servedPeople.length, peopleWhoseStrippedFieldsRegenRecovers: peopleWithStripRecovered,
+  coreEqual_institutions_power_npcs: coreEqual,
+}, null, 1));

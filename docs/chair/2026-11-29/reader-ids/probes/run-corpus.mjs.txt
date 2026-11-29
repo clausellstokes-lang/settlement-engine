@@ -1,0 +1,27 @@
+// READER IDS-DESIGN: corpus runner. node run-corpus.mjs <worktree> <plan.json> <probe.mjs> <out.jsonl> <k> <of>
+import { readFileSync, appendFileSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+const [wt, planPath, probePath, outPath, kArg = '0', ofArg = '1'] = process.argv.slice(2);
+const imp = (rel) => import(pathToFileURL(`${wt}/${rel}`).href);
+const { generateSettlementPipeline } = await imp('src/generators/generateSettlementPipeline.js');
+const { birthConfig, loadGenerationLawPayloads } = await imp('src/domain/density/densityCreateBoundary.js');
+await loadGenerationLawPayloads();
+const probe = (await import(pathToFileURL(probePath).href));
+const ctx0 = probe.setup ? await probe.setup({ wt, imp }) : {};
+const plan = JSON.parse(readFileSync(planPath, 'utf8'));
+const k = Number(kArg), of = Number(ofArg);
+writeFileSync(outPath, '');
+const quiet = console.warn; console.warn = () => {};
+for (let i = 0; i < plan.length; i += 1) {
+  if (i % of !== k) continue;
+  const row = plan[i];
+  let line;
+  try {
+    const t0 = performance.now();
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const ms = performance.now() - t0;
+    line = { i, seed: row.seed, size: row.size, ms: Math.round(ms * 10) / 10, ...(await probe.default({ ...ctx0, wt, imp, born, row, i, generateSettlementPipeline, birthConfig })) };
+  } catch (e) { line = { i, seed: row.seed, size: row.size, err: String(e?.stack || e).slice(0, 600) }; }
+  appendFileSync(outPath, `${JSON.stringify(line)}\n`);
+}
+console.warn = quiet;

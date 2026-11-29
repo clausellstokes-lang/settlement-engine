@@ -1,0 +1,2 @@
+C: births 900, ids 37877, corpus-wide collisions 0, deep-stripped-equal-to-base see analyze-births
+V: births 900, ids 36307, corpus-wide collisions 0, deep-stripped-equal-to-base see analyze-births

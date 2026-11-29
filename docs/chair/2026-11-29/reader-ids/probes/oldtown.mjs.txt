@@ -1,0 +1,35 @@
+// READER IDS-DESIGN (e): old-town minting. normalizeSettlement would mint ids where _seed is held and a row has none,
+// in STORED-ROSTER order. Test the design's IDS-2 claim: a born record with ids stripped, re-minted by stored-roster
+// index from the stretched key, gives ids EQUAL to a fresh birth's. And two "devices" loading the same old record
+// mint the SAME ids (determinism). And a reload after an unsaved rename/delete re-mints the same ids.
+export async function setup({ wt, imp }) {
+  const ei = await imp('src/domain/entityIds.js');   // the scratch writer (stretch + stampIds onlyMissing)
+  const fr = await imp('src/domain/factionRename.js');
+  const rp = await imp('src/domain/rulingPower.js');
+  return { ei, fr, rp };
+}
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const ids = (s) => [...(s.institutions || []).map((h) => h.eid ?? null), ...((s.powerStructure?.factions) || []).map((p) => p.eid ?? null)];
+const stripEid = (s) => { for (const h of s.institutions || []) if (h) delete h.eid; for (const p of (s.powerStructure?.factions) || []) if (p) delete p.eid; return s; };
+export default async function probe({ born, ei, fr, rp }) {
+  const bornIds = ids(born);
+  const K = ei.idsKeyOf(born._seed);
+  // (1) an "old" record: a born record saved before ids, i.e. eids stripped. Mint at load by stored-roster index.
+  const old1 = ei.stampIds(stripEid(clone(born)), K, {});   // device 1
+  const old2 = ei.stampIds(stripEid(clone(born)), K, {});   // device 2 (same stored record, same seed)
+  const d1 = ids(old1), d2 = ids(old2);
+  const eqBirth = JSON.stringify(d1) === JSON.stringify(bornIds);     // IDS-2: equal to a fresh birth's
+  const eqDevices = JSON.stringify(d1) === JSON.stringify(d2);        // two devices agree
+  // (2) a reload after an UNSAVED rename (the stored roster is unchanged until a save): re-mint reads index not name
+  const renamed = stripEid(clone(born));
+  const fs = (renamed.powerStructure?.factions) || []; if (fs[0]) { const nm = rp.nameOf(fs[0]); fr.applyFactionRenameToSettlement(renamed, nm, 'The Renamed Power'); }
+  const afterRename = ei.stampIds(renamed, K, {});
+  const eqAfterUnsavedRename = JSON.stringify(ids(afterRename)) === JSON.stringify(d1);
+  // (3) a reload after an UNSAVED delete of the first house: the STORED roster is the truth, but if the delete is in memory
+  // the index shifts. Model the in-memory delete then re-mint: ids shift (the hazard the design's rule 3 names: stored is truth)
+  const del = stripEid(clone(born)); if ((del.institutions || []).length > 1) del.institutions.splice(0, 1);
+  const afterDelete = ei.stampIds(del, K, {});
+  const delShifted = JSON.stringify(ids(afterDelete).filter(Boolean)) !== JSON.stringify(d1.filter(Boolean).slice(1 /* skip old h0 */).concat(d1.filter(Boolean).slice(0,0)));
+  return { bornHasEid: bornIds.some(Boolean), rows: bornIds.length, eqBirth, eqDevices, eqAfterUnsavedRename,
+    firstBornHouseEid: (born.institutions||[])[0]?.eid, firstOldHouseEid: (old1.institutions||[])[0]?.eid };
+}

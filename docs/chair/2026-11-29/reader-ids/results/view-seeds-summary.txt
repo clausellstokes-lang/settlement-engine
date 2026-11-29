@@ -1,0 +1,3 @@
+owner==reader TODAY (the fault): v1 0/180 C, 0/180 V; substrate 0/180 both; interiors 0/180 both; v2 46/180 C, 10/180 V; traditions 180/180 (already id-keyed).
+reader==owner-reseeded-from-id (the fix): v1/v2/substrate/traditions/interiors all = 99/99 C, 112-113/113 V on unhidden towns.
+owner re-deals once (IDS-8): owner==owner-by-id v1 0/180, interiors 0/180 -> the owner's maps/interiors/substrate re-deal on every town.

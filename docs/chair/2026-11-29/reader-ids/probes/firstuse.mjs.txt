@@ -1,0 +1,54 @@
+// READER IDS-DESIGN (f): the honorific (A30) first use, by MY own execution. For each card with a house/power, the
+// honorific keyed `${cardId}::${inst.name}` (today) vs `${cardId}::<the row's eid>` (IDS-4). Count (1) the one-time
+// re-deal (the switch changes the pick), (2) a power renamed -> the id-keyed honorific stays, the name-keyed moves.
+export async function setup({ imp }) {
+  const cp = await imp('src/domain/people/cardPowers.js');
+  const fh = await imp('src/data/faceHonorifics.js');
+  const wa = await imp('src/domain/facts/water.js');
+  const rc = await imp('src/domain/resolveCulture.js');
+  const rp = await imp('src/domain/rulingPower.js');
+  const fr = await imp('src/domain/factionRename.js');
+  return { cp, fh, wa, rc, rp, fr };
+}
+const clone = (v) => JSON.parse(JSON.stringify(v));
+export default async function probe({ born, cp, fh, wa, rc, rp, fr }) {
+  const place = { coastal: wa.waterOf(born).coast, culture: rc.resolveSettlementCulture(born) };
+  const houseEid = new Map((born.institutions || []).map((h) => [h.name, h.eid]));
+  const powerEid = new Map((born.powerStructure?.factions || []).filter(Boolean).map((p) => [rp.nameOf(p), p.eid]));
+  const hon = (title, gender, key) => fh.honorificOfTitle(title, gender, key, place);
+  let cards = 0, switchRedeals = 0;
+  for (const card of born.npcs || []) {
+    const inst = cp.cardInstitutionOf(card); if (!inst || !inst.title) continue;
+    const eid = inst.kind === 'power' ? powerEid.get(inst.name) : houseEid.get(inst.name);
+    if (!eid) continue; cards += 1;
+    const cardId = String(card.id || card.name || '');
+    const byName = hon(inst.title, card.gender, `${cardId}::${inst.name}`);
+    const byEid = hon(inst.title, card.gender, `${cardId}::${eid}`);
+    if (byName !== byEid) switchRedeals += 1;
+  }
+  // rename every power, then compare the power-seat cards' honorific by name-key and by id-key, born vs renamed
+  const r = clone(born);
+  (born.powerStructure?.factions || []).filter(Boolean).forEach((f, k) => fr.applyFactionRenameToSettlement(r, rp.nameOf(f), `Ashen Compact ${k}`, { storeKind: true }));
+  const rHouseEid = new Map((r.institutions || []).map((h) => [h.name, h.eid]));
+  const rPowerEid = new Map((r.powerStructure?.factions || []).filter(Boolean).map((p) => [rp.nameOf(p), p.eid]));
+  const rPlace = { coastal: wa.waterOf(r).coast, culture: rc.resolveSettlementCulture(r) };
+  // map born power-seat cards to their renamed counterpart by card id
+  const rById = new Map((r.npcs || []).map((c) => [String(c.id || ''), c]));
+  let powerCards = 0, nameMovedOnRename = 0, idMovedOnRename = 0;
+  for (const card of born.npcs || []) {
+    const inst = cp.cardInstitutionOf(card); if (!inst || inst.kind !== 'power' || !inst.title) continue;
+    const eid = powerEid.get(inst.name); if (!eid) continue;
+    const rc2 = rById.get(String(card.id || '')); if (!rc2) continue;
+    const rinst = cp.cardInstitutionOf(rc2); if (!rinst) continue;
+    powerCards += 1;
+    const cardId = String(card.id || card.name || '');
+    const bornByName = hon(inst.title, card.gender, `${cardId}::${inst.name}`);
+    const renByName = fh.honorificOfTitle(rinst.title, rc2.gender, `${cardId}::${rinst.name}`, rPlace);
+    if (bornByName !== renByName) nameMovedOnRename += 1;
+    const reid = rPowerEid.get(rinst.name) || eid;
+    const bornByEid = hon(inst.title, card.gender, `${cardId}::${eid}`);
+    const renByEid = fh.honorificOfTitle(rinst.title, rc2.gender, `${cardId}::${reid}`, rPlace);
+    if (bornByEid !== renByEid) idMovedOnRename += 1;
+  }
+  return { cards, switchRedeals, powerCards, nameMovedOnRename, idMovedOnRename };
+}

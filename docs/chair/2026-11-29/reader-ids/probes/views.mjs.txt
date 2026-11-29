@@ -1,0 +1,39 @@
+// READER IDS-DESIGN (c): the view-time draws. Owner page (born, has _seed) vs reader page (served, no _seed).
+// Then the design's fix: reseed the owner's record from its id (pickKeyOf) -> equals the reader on an unhidden town.
+import { createHash } from 'node:crypto';
+const sha = (v) => createHash('sha256').update(JSON.stringify(v)).digest('hex').slice(0, 16);
+export async function setup({ imp }) {
+  const tm = await imp('src/domain/townMap/townMapModel.js');
+  const tv = await imp('src/domain/townMap/townLayoutV2.js');
+  const io = await imp('src/domain/interior/interiorModel.js');
+  const ss = await imp('src/lib/spatialSubstrateDerive.js');
+  const ge = await imp('src/domain/traditions/genesis.js');
+  const gv = await imp('src/domain/display/galleryVeil.js');
+  const cv = await imp('src/domain/people/cardVeil.js');
+  return { tm, tv, io, ss, ge, gv, cv };
+}
+export default async function probe({ born, tm, tv, io, ss, ge, gv, cv }) {
+  // owner record (has _seed); reader record (served, no _seed, id = FNV(_seed))
+  const owner = born;
+  const reader = gv.projectShareVeil(gv.galleryPayloadFor(born, {}), gv.writeShareVeil(null, []));
+  // owner reseeded from its id, same institutions (the design's fix on a born town): clone, drop _seed so id leads
+  const ownerById = JSON.parse(JSON.stringify(born)); delete ownerById._seed;
+  const unhidden = (owner.institutions || []).length === (reader.institutions || []).length;
+  const insts = owner.institutions || [];
+  const inst0 = insts[0];
+  const readerInst0 = (reader.institutions || [])[0];
+  const mapV1 = (s) => { try { return sha(tm.buildTownMapModel(s)); } catch (e) { return 'ERR:' + String(e.message).slice(0, 40); } };
+  const mapV2 = (s) => { try { return sha(tv.buildTownLayoutV2(s)); } catch (e) { return 'ERR:' + String(e.message).slice(0, 40); } };
+  const intr = (s, i) => { try { return i ? sha(io.buildInteriorModel(s, i)) : null; } catch (e) { return 'ERR:' + String(e.message).slice(0, 40); } };
+  const sub = (s) => { try { return ss.substrateSignatureOf(s); } catch (e) { return 'ERR'; } };
+  const trad = (s) => { try { return sha(ge.deriveFoundingTraditions(s)); } catch (e) { return 'ERR:' + String(e.message).slice(0, 40); } };
+  const o = { v1: mapV1(owner), v2: mapV2(owner), sub: sub(owner), trad: trad(owner), int: intr(owner, inst0) };
+  const r = { v1: mapV1(reader), v2: mapV2(reader), sub: sub(reader), trad: trad(reader), int: intr(reader, readerInst0) };
+  const f = { v1: mapV1(ownerById), v2: mapV2(ownerById), sub: sub(ownerById), trad: trad(ownerById), int: intr(ownerById, inst0) };
+  return {
+    unhidden, hasSeedOwner: '_seed' in owner, hasSeedReader: '_seed' in reader, ownerSeed: owner._seed, ownerId: owner.id,
+    ownerEqReader: { v1: o.v1 === r.v1, v2: o.v2 === r.v2, sub: o.sub === r.sub, trad: o.trad === r.trad, int: o.int != null && o.int === r.int },
+    readerEqOwnerById: { v1: r.v1 === f.v1, v2: r.v2 === f.v2, sub: r.sub === f.sub, trad: r.trad === f.trad, int: r.int != null && r.int === f.int },
+    ownerEqOwnerById: { v1: o.v1 === f.v1, v2: o.v2 === f.v2, trad: o.trad === f.trad, int: o.int != null && o.int === f.int },
+  };
+}

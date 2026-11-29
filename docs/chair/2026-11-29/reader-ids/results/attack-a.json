@@ -1,0 +1,160 @@
+{
+ "C": {
+  "towns": 900,
+  "townIdIsFnvOfSeed": 900,
+  "townsHidingHousesOnA": 402,
+  "housesHiddenOnA": 1558,
+  "townsHidingPower": 2,
+  "hiddenPowers": 2,
+  "seedServedInAnyOf4Shares": 0,
+  "eidChangedByTheProjection": 0,
+  "orderConcordance": "500755 of 1005903 = 0.4978",
+  "chiSquareFirstHexByIndexDecile_15df": [
+   15.6,
+   22.3,
+   6.3,
+   21.2,
+   9.6,
+   23.2,
+   15.3,
+   24.4,
+   11.1,
+   12.1
+  ],
+  "sameValueAcrossShares": "101663 of 101663",
+  "wrongKey": "0 of 778140",
+  "catalogue": "0 of 309663",
+  "writerVerifiedAgainstMyOwnSha": "900 of 900",
+  "withSeedKnown_mapped": "32849 of 32849",
+  "withSeedKnown_gapsCountHiddenExactly": "338 of 402 (lower bound on 64)",
+  "eidBeyondRostersOnShareA_path_total_notInServedRoster": {
+   ".defenseProfile.institutions.militia[]": [
+    25,
+    0
+   ],
+   ".defenseProfile.institutions.walls[]": [
+    707,
+    0
+   ],
+   ".defenseProfile.institutions.charter[]": [
+    378,
+    0
+   ],
+   ".defenseProfile.institutions.watch[]": [
+    454,
+    0
+   ],
+   ".defenseProfile.institutions.magicDef[]": [
+    870,
+    0
+   ],
+   ".defenseProfile.institutions.garrison[]": [
+    335,
+    0
+   ],
+   ".defenseProfile.institutions.mercenary[]": [
+    262,
+    0
+   ]
+  },
+  "townsWhereAHiddenHousesEidIsServedElsewhere": 0
+ },
+ "V": {
+  "towns": 900,
+  "townIdIsFnvOfSeed": 900,
+  "townsHidingHousesOnA": 363,
+  "housesHiddenOnA": 1361,
+  "townsHidingPower": 6,
+  "hiddenPowers": 6,
+  "seedServedInAnyOf4Shares": 0,
+  "eidChangedByTheProjection": 0,
+  "orderConcordance": "468063 of 939729 = 0.4981",
+  "chiSquareFirstHexByIndexDecile_15df": [
+   17.7,
+   22.1,
+   14.2,
+   14.5,
+   12.7,
+   18.6,
+   21.8,
+   16.8,
+   7.9,
+   12.3
+  ],
+  "sameValueAcrossShares": "97936 of 97936",
+  "wrongKey": "0 of 751980",
+  "catalogue": "0 of 297891",
+  "writerVerifiedAgainstMyOwnSha": "900 of 900",
+  "withSeedKnown_mapped": "31738 of 31738",
+  "withSeedKnown_gapsCountHiddenExactly": "283 of 363 (lower bound on 80)",
+  "eidBeyondRostersOnShareA_path_total_notInServedRoster": {
+   ".defenseProfile.institutions.militia[]": [
+    117,
+    0
+   ],
+   ".defenseProfile.institutions.walls[]": [
+    754,
+    0
+   ],
+   ".defenseProfile.institutions.charter[]": [
+    344,
+    0
+   ],
+   ".defenseProfile.institutions.watch[]": [
+    458,
+    0
+   ],
+   ".defenseProfile.institutions.magicDef[]": [
+    745,
+    0
+   ],
+   ".defenseProfile.institutions.garrison[]": [
+    352,
+    0
+   ],
+   ".defenseProfile.institutions.mercenary[]": [
+    205,
+    0
+   ]
+  },
+  "townsWhereAHiddenHousesEidIsServedElsewhere": 0
+ },
+ "crossTown": {
+  "pairs": 900,
+  "idSequenceEqualOnTheSharedPrefix": 900,
+  "commonServedIds": 28998,
+  "C": {
+   "townsHiding": 402,
+   "townsWhereTheReaderProvesHiddenHouses": 141,
+   "housesProved": 341,
+   "ofThemTheExactCount": 83
+  },
+  "V": {
+   "townsHiding": 363,
+   "townsWhereTheReaderProvesHiddenHouses": 190,
+   "housesProved": 566,
+   "ofThemTheExactCount": 119
+  },
+  "boundsThatOverstate": 0,
+  "examples": [
+   {
+    "seed": "dp-village-20",
+    "town": "C",
+    "readerLowerBound": 1,
+    "truthHidden": 1
+   },
+   {
+    "seed": "dp-town-14",
+    "town": "C",
+    "readerLowerBound": 2,
+    "truthHidden": 3
+   },
+   {
+    "seed": "dp-town-20",
+    "town": "C",
+    "readerLowerBound": 2,
+    "truthHidden": 3
+   }
+  ]
+ }
+}

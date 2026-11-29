@@ -1,0 +1,61 @@
+// READER IDS-DESIGN probe 1: the born record's digests (raw, eid stripped deep), the ids, and four served shares.
+import { createHash } from 'node:crypto';
+const sha = (t) => createHash('sha256').update(t).digest('hex');
+const deepStrip = (v, path, paths) => {
+  if (Array.isArray(v)) { v.forEach((x) => deepStrip(x, `${path}[]`, paths)); return v; }
+  if (v && typeof v === 'object') { if ('eid' in v) { paths[path] = (paths[path] || 0) + 1; delete v.eid; } for (const [k, x] of Object.entries(v)) deepStrip(x, `${path}.${k}`, paths); }
+  return v;
+};
+const deepEids = (v, path, out) => {
+  if (Array.isArray(v)) { v.forEach((x) => deepEids(x, `${path}[]`, out)); return out; }
+  if (v && typeof v === 'object') { if (typeof v.eid === 'string') (out[path] ||= []).push(v.eid); for (const [k, x] of Object.entries(v)) deepEids(x, `${path}.${k}`, out); }
+  return out;
+};
+export async function setup({ imp }) {
+  const gv = await imp('src/domain/display/galleryVeil.js');
+  const cv = await imp('src/domain/people/cardVeil.js');
+  const rp = await imp('src/domain/rulingPower.js');
+  return { gv, cv, rp };
+}
+export default async function probe({ born, gv, cv, rp }) {
+  const out = {};
+  const raw = JSON.stringify(born);
+  out.hashRaw = sha(raw); out.rawLen = raw.length;
+  const paths = {};
+  const ds = JSON.stringify(deepStrip(JSON.parse(raw), '', paths));
+  out.hashDeep = sha(ds); out.eidPaths = paths; out.townId = born.id ?? null;
+  const facs = (s) => (s?.powerStructure?.factions || []).filter(Boolean);
+  const houses = born.institutions || [];
+  out.houses = houses.map((h, n) => [n, h.eid ?? null, cv.isHideableHouse(h) ? 1 : 0, h.name, h.catalogId ?? null]);
+  out.powers = facs(born).map((p, n) => [n, p.eid ?? null, p.hidden === true ? 1 : 0, String(p.category || '').toLowerCase() === 'criminal' ? 1 : 0, rp.nameOf(p)]);
+  if (!houses.some((h) => typeof h.eid === 'string')) return out;
+  // THE PRODUCT'S OWN SHARE ROAD: galleryPayloadFor -> projectShareVeil(writeShareVeil(deltas)).
+  const pub = gv.galleryPayloadFor(born, {});
+  const hideable = houses.filter((h) => cv.isHideableHouse(h));
+  const addr = (h) => `card:institution:${gv.CARD_KINDS.institution.idOf(h)}`;
+  const shareOf = (shown) => gv.projectShareVeil(pub, gv.writeShareVeil(null, shown.map((h) => ({ address: addr(h), hidden: false }))));
+  const shares = {
+    A: shareOf([]),
+    B: shareOf(hideable.filter((_, i) => i % 2 === 0)),
+    C: shareOf(hideable.filter((_, i) => i % 2 === 1)),
+    D: shareOf(hideable),
+  };
+  const bornEidByName = new Map(houses.map((h) => [h.name, h.eid]));
+  out.shares = {};
+  for (const [key, s] of Object.entries(shares)) {
+    const h = (s.institutions || []).map((x) => x.eid ?? null);
+    const p = facs(s).map((x) => x.eid ?? null);
+    const all = deepEids(s, '', {});
+    const roster = new Set([...h, ...p]);
+    const beyond = {};
+    for (const [path, vals] of Object.entries(all)) {
+      if (path === '.institutions[]' || path === '.powerStructure.factions[]') continue;
+      const notServed = vals.filter((v) => !roster.has(v));
+      beyond[path] = [vals.length, notServed.length, notServed.slice(0, 4)];
+    }
+    const mangled = (s.institutions || []).filter((x) => bornEidByName.has(x.name) && bornEidByName.get(x.name) !== x.eid).length;
+    out.shares[key] = { h, p, beyond, mangled, seedServed: '_seed' in s || JSON.stringify(s).includes(String(born._seed)), id: s.id ?? null, hn: (s.institutions || []).length };
+  }
+  out.hideableN = hideable.length;
+  return out;
+}

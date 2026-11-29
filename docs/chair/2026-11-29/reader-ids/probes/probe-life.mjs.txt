@@ -1,0 +1,68 @@
+// READER IDS-DESIGN probe 2 (the writer tree): what the ids do through the product's own later writers.
+// rename (every power), coup (transferRulingPower), a world-fact re-derivation (rederive -> the pipeline, same seed), JSON round trip.
+const clone = (v) => JSON.parse(JSON.stringify(v));
+export async function setup({ imp }) {
+  const dm = await imp('src/domain/edit/dmLayer.js');
+  const fd = await imp('src/domain/edit/fieldDeclarations.js');
+  const wf = await imp('src/domain/worldFactOptions.js');
+  const mt = await imp('src/data/monsterThreat.js');
+  const st = await imp('src/data/stressTypes.js');
+  const rd = await imp('src/data/resourceData.js');
+  const pl = await imp('src/generators/pipeline.js');
+  const rp = await imp('src/domain/rulingPower.js');
+  const fr = await imp('src/domain/factionRename.js');
+  const gv = await imp('src/domain/display/galleryVeil.js');
+  const cv = await imp('src/domain/people/cardVeil.js');
+  const ns = await imp('src/domain/normalizeSettlement.js');
+  const OPTION_SETS = { terrain: wf.TERRAINS, culture: wf.CULTURES, monsterThreat: mt.MONSTER_THREAT_TIERS, stressors: Object.keys(st.STRESS_TYPE_MAP), resources: Object.keys(rd.RESOURCE_DATA) };
+  const DECLARATIONS = Object.freeze({ declarationsFor: fd.declarationsFor, worldFactOptions: (f) => OPTION_SETS[f] ?? [] });
+  return { dm, pl, rp, fr, gv, cv, ns, OPTION_SETS, DECLARATIONS };
+}
+const facs = (s) => (s?.powerStructure?.factions || []).filter(Boolean);
+export default async function probe({ born, row, i, generateSettlementPipeline, birthConfig, dm, pl, rp, fr, gv, cv, ns, OPTION_SETS, DECLARATIONS }) {
+  const out = {};
+  const eidsH = (s) => (s.institutions || []).map((h) => h.eid ?? null);
+  const eidsP = (s) => facs(s).map((p) => p.eid ?? null);
+  // 1. every power renamed by the DM's writer
+  { const r = clone(born); facs(born).forEach((f, k) => fr.applyFactionRenameToSettlement(r, rp.nameOf(f), `The Ashen Compact ${k}`, { storeKind: true }));
+    out.rename = { same: JSON.stringify(eidsP(r)) === JSON.stringify(eidsP(born)) && JSON.stringify(eidsH(r)) === JSON.stringify(eidsH(born)) }; }
+  // 2. a coup by each rival in turn (the first that the writer accepts)
+  { const gov = rp.governingFactionOf(born); out.coup = { tried: 0 };
+    for (const f of facs(born)) { if (f === gov) continue; out.coup.tried += 1; const r = clone(born); const res = rp.transferRulingPower(r, rp.nameOf(f), { cause: 'coup' }); if (res.error) { out.coup.err = res.error; continue; }
+      const after = facs(res.settlement); const ids = after.map((p) => p.eid ?? null); const set = new Set(ids.filter(Boolean));
+      const before = new Map(facs(born).map((p) => [p.eid, rp.nameOf(p)]));
+      out.coup = { tried: out.coup.tried, rowsBefore: facs(born).length, rowsAfter: after.length, noEid: ids.filter((x) => !x).length, dup: ids.filter(Boolean).length - set.size,
+        kept: [...set].filter((e) => before.has(e)).length, renamedUnderId: after.filter((p) => p.eid && before.has(p.eid) && before.get(p.eid) !== rp.nameOf(p)).map((p) => `${before.get(p.eid)} -> ${rp.nameOf(p)}`).slice(0, 3),
+        dupNames: after.filter((p, k) => p.eid && ids.indexOf(p.eid) !== k).map((p) => rp.nameOf(p)).slice(0, 3) };
+      break; } }
+  // 3. JSON round trip, normalize, the DM-full share
+  { const rt = ns.normalizeSettlement(clone(born)); out.roundTrip = JSON.stringify(eidsH(rt)) === JSON.stringify(eidsH(born)) && JSON.stringify(eidsP(rt)) === JSON.stringify(eidsP(born));
+    const full = gv.galleryPayloadFor(born, { shareDm: true }); out.full = { eidKept: JSON.stringify(eidsH(full)) === JSON.stringify(eidsH(born)), seed: '_seed' in full, config_: '_config' in full, hiddenHousesServed: (full.institutions || []).filter((h) => cv.isHideableHouse(h)).length, hiddenPowersServed: facs(full).filter((p) => p.hidden === true).length }; }
+  // 4. a world-fact re-derivation (the DM changes the terrain, then the monster threat): the product's rederive, same seed
+  if (i % 5 === 0) {
+    const ENGINE = { run: generateSettlementPipeline, getStepMeta: pl.getStepMeta };
+    const config = birthConfig(row.config);
+    out.rederive = {};
+    const nameByEid = (s) => new Map((s.institutions || []).map((h) => [h.eid, h.name]));
+    const hideSet = (s) => new Set((s.institutions || []).filter((h) => cv.isHideableHouse(h)).map((h) => h.eid));
+    const shareA = (s) => gv.projectShareVeil(gv.galleryPayloadFor(s, {}), gv.writeShareVeil(null, []));
+    for (const [field, pool] of [['terrain', OPTION_SETS.terrain], ['monsterThreat', OPTION_SETS.monsterThreat], ['culture', OPTION_SETS.culture]]) {
+      const cur = field === 'terrain' ? born.config?.terrainType : born.config?.[field];
+      const next = [...pool].find((v) => v !== cur && v !== 'auto');
+      try {
+        const layer = { roots: { [`worldFact:world:${field}`]: next }, worldFacts: {}, minted: {}, phantoms: {} };
+        const res = dm.rederive(born, config, layer, ENGINE, DECLARATIONS);
+        const d = res.record; if (!d) { out.rederive[field] = { none: true, unapplied: res.unapplied?.length }; continue; }
+        const b = nameByEid(born), a = nameByEid(d);
+        let both = 0, otherHouse = 0; for (const [e, n] of a) if (b.has(e)) { both += 1; if (b.get(e) !== n) otherHouse += 1; }
+        // the reader, holding share A before and after: positions of equal ids
+        const sb = shareA(born).institutions.map((h) => h.eid), sa = shareA(d).institutions.map((h) => h.eid);
+        const pb = new Map(sb.map((e, k) => [e, k])); let lbBefore = 0, lbAfter = 0;
+        sa.forEach((e, k) => { if (!pb.has(e)) return; const j = pb.get(e); if (k > j) lbBefore = Math.max(lbBefore, k - j); if (j > k) lbAfter = Math.max(lbAfter, j - k); });
+        out.rederive[field] = { to: next, rowsBefore: b.size, rowsAfter: a.size, sameRoster: JSON.stringify((born.institutions || []).map((h) => h.name)) === JSON.stringify((d.institutions || []).map((h) => h.name)),
+          idsInBoth: both, idNowNamesAnotherHouse: otherHouse, hiddenBefore: hideSet(born).size, hiddenAfter: hideSet(d).size, readerProvesHiddenBefore: lbBefore, readerProvesHiddenAfter: lbAfter };
+      } catch (e) { out.rederive[field] = { err: String(e?.message || e).slice(0, 160) }; }
+    }
+  }
+  return out;
+}
