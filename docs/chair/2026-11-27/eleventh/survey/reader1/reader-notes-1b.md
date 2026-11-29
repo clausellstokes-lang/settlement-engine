@@ -1034,11 +1034,13 @@ guards their fact.
   name `deriveSafetyLine`, the safety mounts and the BAR5 to BAR7 safety files); the result below when it is in.
 - THE REDS ALREADY THERE BEFORE ANY MUTATION, on the files these runs touch (c76b07c6d): the shift register's two
   (`dossierStateProseProjection.contract`), `proseComposed` A0b, `proseWiringCensus`'s two (the dry read; the committed census
-  against a fresh build): each named by the chair for the join or the owner's signing. NOT NAMED ANYWHERE I CAN FIND (FINAL's
-  survey docs at c1fe70df9, the rulings): `tests/property/dossierProseManifest.test.js` (three cases: the drift corpus's four
-  seeds, the drift arm, the mixed-pool audience arm) and **`tests/ui/safetyReaderBytes.test.jsx` ("each town's every reader
-  surface hashes as pinned"; its door `SAFETY_READER_BYTES_RECORD=1`)**. Both are being run on 07b024fd8 and on 3e182ebc9 to
-  say which side reddens them.
+  against a fresh build): each named by the chair for the join or the owner's signing. ALSO RED BEFORE MUTATION:
+  `tests/property/dossierProseManifest.test.js` (three cases) and `tests/ui/safetyReaderBytes.test.jsx` ("each town's every
+  reader surface hashes as pinned"). I first wrote that nobody names them: WRONG, CORRECTED. Run on 07b024fd8 they are red
+  there too (the manifest's drift arm 1,050 rows, its mixed-pool arm 213 against 214; the reader bytes 3,139 hashes), and the
+  chair's record lists both among THE LINE's own reds (`CHAIR-HANDOFF-ELEVENTH.md:1066`; `ci/run-14f4acfd7.tsv` rows 51 to 53,
+  63, 71). Not the delta's. One remark only: while the reader-bytes pin stands red on the line it cannot show what a unit moves
+  for a reader (Y1-b's 75 lines pass under it unseen); the veil walk and the render are what hold that here.
 
 ## F1's FIGURES ON THE RENDERED BASE (07b024fd8, all 1,800; `scripts/an-f1.mjs`, `scripts/grep-surfaces.mjs out/r-FA-V`)
 - THE TAIL "...with some to put by against a bad year" prints on the owner's Economics tab in C 465 | V 296 towns (a shared page
