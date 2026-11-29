@@ -57,8 +57,9 @@ behind each finding), at the foot of these notes; and every section below names 
 before (red first); `h25` (at rest against patch 5: only LL-7's own fields may move); `h20` and `h23` (every house opened =
 patch 5; every address closed alone: only the three composed fields); `h22` and `h26` (the chains by the product's join; the
 spelled join); `h29`; `h1`, `h14`, `h6`, `h5` (the channels, the owner's record byte for byte, the readers); `h27`; `h3`,
-`h9c`, `h12-ll5-fuzz2` (the SQL, if 204 moved); the page walks; `mutants6` (written, never run); `gates-tree.sh` (the related
-tests and `tests/lint` were never run on patch 6); and the census figures the landing's step 2 names.
+`h9c`, `h12-ll5-fuzz2` (the SQL, if 204 moved); the page walks; `h31` (LL-11) and `h30` (the seed's oracle); `mutants6` (run on patch 6: 11 of 25 survive); `gates-tree.sh` / `rel-chunks.sh` (the related
+tests and `tests/lint` are green on patch 6 but for the census); and the census figures the landing's step 2 names (by
+`CENSUS_STASIS=1`, no commit: +4/+0/+4/+73/+29 on patch 6, +74 titles with 6c).
 
 ## 00:59 UTC on 2026-11-29: H1, the client channels (72 towns, my own births)
 - BIRTHS: master's own generator, master's own config sweep (`scripts/deep-profile-generations.mjs :: configForIndex`), indices 3+37k
@@ -670,6 +671,78 @@ All scratch, the judged trees untouched. 72 births (and 272 where said), master'
   built ("patch 7": the served `id` is a hash of the seed, and a born town regenerates from the served `id` and `config`).
 - THE PATCH FILES: I hold every patch as a file in scratch, each sha256 equal to the builder's (patches 1 to 6, revision 3, 6c);
   they are the builder's and are not on this branch.
+
+## 05:39 UTC on 2026-11-29: THE SEED's ORACLE ON THE LEDGER LEAK's OWN TERMS (my own run; the find is IDS-DESIGN's, on the chair's record)
+- The chair's record (`lane/chair-2026-11-08` 6ba13b9f7, `docs/chair/2026-11-28/twelfth/seed-oracle/SEED-ORACLE.md`): the served
+  town `id` is a hash of `_seed` (`normalizeSettlement.js :: idFromSeed`), and a born town regenerates from the served `id` and
+  `config`. Ruled there: "7a" (`prng.js` `SEED_ENTROPY_LEN` 6 to 13) goes with the cure as its own delta after revision 4; the
+  rest is the line's and the owner's.
+- MINE, INDEPENDENT (scratch `work/h30-seed-oracle.mjs`; 72 towns; every editable field typed over through `applyUserEdit`,
+  UNMARKED: 7,419 edits, 6,859 over generated words; served by PATCH 6 + 6c as a fresh share at the resting veil; then ONLY the
+  served `id` and `config` are used):
+  the served record holds `id` 72 of 72 and `config` 72 of 72 (31 keys), and no seed key anywhere (0); the `id` is the hash of
+  the seed 72 of 72; a dictionary of my seeds' shape (`rd-<n>`) finds the seed from the id alone 72 of 72 (median 1,336 tries);
+  master's generator on the SERVED config and that seed gives houses, people and powers EQUAL to the born record's, 72 of 72 each.
+  THE ORIGINALS THE DM TYPED OVER: in the served ledgers 0 (the cure holds); BACK BY REGENERATION 6,859 of 6,859 (every kind:
+  2,619 house descriptions, 633 roles, 609 personalities, 609 secrets, 609 goals, 387 events, 358 powers, 128 tensions, the
+  settlement's sentences). THE HOUSES THE VEIL HIDES WHOLE: 122 of 122 back by name and description. THE GENERATED SECRET AND
+  GOAL OF EVERY PERSON (never served): 633 of 633 back.
+- WHAT THAT MEANS FOR THE WHOLE WORD: the cure takes the originals out of what is served; it does not stop a reader who can
+  guess the seed from regenerating them. MY SEEDS ARE OF A TYPED SHAPE (a dictionary finds them at once). A minted seed is the
+  chair's bound (time + about 31 bits: days of compute, not measured by me). A DM's own typed words are never in the seed.
+
+## 05:42 UTC on 2026-11-29: THE CHAIR's RULING ON THE NAMES STILL LEFT (LL-11); what revision 4 is to carry; my probes made ready for it
+- RULED (the chair's message queued 05:30; its record 6ba13b9f7): LL-11 (a) a PERSON's ROLE naming a house hidden whole
+  (`Black Market Fence`) is withheld on the person, the roster copies and the tie roles, by LL-7's own set and a whole-word
+  rule: IN. LL-11 (b) `stress.cast.levers[].institution` and its `stressors` twin: IN, two named addresses, nothing wider.
+  A POWER carrying the hidden house's name (`Thieves' Guild`, 9 of 272 towns; the income row `Thieves' Guild Revenue`): NOT IN
+  THIS CURE (the veil's own shape; the share lane's; the account to say so plainly). LL-9 (a) stays out of the patch; the
+  account to say it as it is (no editor for `recentConflict` or `relationships[].tension`; 114 of 272). The Outlook line swept
+  through `structuralSuggestions[]` returns with LL-7's narrowing.
+  REVISION 4 = LL-7 narrowed + LL-11 + a true account; then 6c re-cut, and 7a (the seed's entropy) as its own delta.
+- MADE READY, NOT RUN ON REVISION 4 (it is not here): `work/h31-ll11.mjs` (every role and lever the cure withholds at rest
+  against patch 5: does it name a hidden house by whole words; does one naming a hidden house remain; every hideable house
+  opened = patch 5; a DM-TYPED role naming the hidden house, naming a SHOWN house, and holding the name inside a longer word).
+  Smoke on patch 6, 36 towns: nothing withheld, as expected (LL-11 is not built there). `work/rev-battery.sh <label> <tree>
+  <tree before> <tree + 6c>` runs every probe of Appendix A one after another, each with its own log and exit file, and skips
+  what is done (my worker restarted twice tonight). `work/rel-chunks.sh` runs the related tests in chunks the same way.
+  `work/mutants6.mjs` now takes `WT`, `PR`, `OUT` and resumes.
+
+## 06:02 UTC on 2026-11-29: THE GATES ON PATCH 6 (revision 3's tree), whole; the census figures of the landing's step 2, executed without a commit
+- THE FAST GATES (before the restart): `npm run typecheck:ratchet` 0, `npm run typecheck:domain:strict` 0, eslint on the touched
+  files 0, `npm run validate:migration-head` 0, `npm run check:observed-shape-readers` 0.
+- THE RELATED TESTS, my wide set (every test file naming a touched module: 780 paths, run in six chunks through
+  `scripts/gate-tail.sh`, each chunk's own exit kept: `work/rel-chunks.sh`): 0, 0, 0, 0, 0, 0. 769 files passed and 1 skipped;
+  10,929 tests passed, 34 skipped; NO RED. (Patch 5 had three reds here, the docs counts; patch 6 moved the docs.)
+- `tests/docs` whole: 19 files, 146 of 146. `tests/lint` whole: 197 of 198 files, 3,023 of 3,024 tests; THE ONE RED IS THE
+  LIGHTING CENSUS ("the estate's file count moved … expected 2944 to be 2940"), as the account says.
+- THE CENSUS FIGURES, read by the walker's own switch (`CENSUS_STASIS=1 npx vitest run
+  tests/lint/sovereigntyLightingContract.walker.test.js`: it prints live, frozen and delta and asserts nothing; no commit and
+  no write): PATCH 6: live 2944/368/2576/27941/7443 against frozen 2940/368/2572/27868/7414: delta +4/+0/+4/+73/+29, EXACTLY
+  the account's figures for step 2. WITH 6c: +4/+0/+4/+74/+29 (one title more: 6c's own test). So the door of step 2 must be
+  run AFTER 6c is applied, or twice: as written (step 2 the census, step 7 6c) the landing ends with `tests/lint` red by one
+  title. THE DOOR ITSELF (the refreeze, which refuses a dirty tree and writes the register) I did not run: it needs a commit.
+- `work/mutants6.mjs` (25 mutants of LL-7, LL-8, LL-9 (b), LL-10, client and SQL) started on a copy of the patch 6 tree; its
+  LL-7 and LL-8 mutants will be run again on revision 4.
+
+## 06:18 UTC on 2026-11-29: PATCH 6's MUTANTS (scratch `work/mutants6.mjs`: 25 mutants, each alone in a copy of the patch 6 tree, against the builder's five test files)
+- KILLED 14: LL-7 never runs; a chain only hidden houses work stays; the two name stamps keep the names; a house found by name
+  only; LL-8 never withholds; LL-8 a whole leaf only; a name or role counted as hidden text; LL-10 not called (client); a roster
+  copy with no person keeps its role (client and SQL); LL-10's roster block never runs (SQL); LL-9 (b) not carried (client and
+  SQL); LL-9 (b) too wide.
+- SURVIVE 11 (no test of the builder's reds):
+  LL-10: `P6-L4` the tie roles never taken from their person (client), `P6-S3` the same in 204, `P6-L3` a tie whose party is
+  absent keeps the role, `P6-L5` personality not among the fields;
+  LL-7: `P6-V2` a chain whose LABEL names a hidden house stays, `P6-V4` a kept chain keeps the hidden houses' entries, `P6-V6`
+  an entry a shown house also answers to is taken for hidden, `P6-V8` the lowercased name not matched;
+  LL-8: `P6-V11` a row of a derived list is never withheld, `P6-V12` TOO WIDE: another card's own field holding the words is
+  withheld too (the edge of the chair's narrow ruling), `P6-V14` the rows another house is named on are walked too.
+- MY PROBES AGAINST TWO OF THEM (each mutant applied to a scratch copy of the patch's source, then `work/h18-ties-in-stored-copy.mjs`,
+  72 towns, a public copy stored by master's client and read by the client): `P6-L4`: tie roles stale 2,636 of 2,636 (the patch:
+  0); `P6-L5`: roster personalities stale 632 of 632, 2,620 marked originals (the patch: 0). So the cure does both; NO TEST
+  HOLDS THEM: the tie-role half and the personality half of LL-10, the halves behind stopper 6's 2,636 and 2,470, can be undone
+  with every test green. `P6-S3` (the tie roles not taken, in 204) against `work/h9c-sql-clamp.mjs`, 96 stored rows: the SQL read = a fresh public
+  freeze 0 of 24 on the two public-copy shapes (the patch: 24 of 24): killed by my probe, green on the builder's tests.
 
 ## APPENDIX A: every probe, what it asks, its command, its last answer
 The probes are scratch tools of the reader, kept OUTSIDE the repository; none is product code and none changes a tree it
