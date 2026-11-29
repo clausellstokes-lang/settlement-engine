@@ -1,98 +1,65 @@
-# SURVEY-FINAL — PAUSE STATE (the owner paused all work, 2026-11-28 ~20:53 UTC; written 21:00 UTC by `date -u`)
+# SURVEY-FINAL — RESUME STATE (written 2026-11-29 05:41 UTC (`date -u`) by the resumed seat, at the owner's request via the chair)
 
-Branch `lane/survey-final-wip-2026-11-28`. **Last finished step: c76b07c6d** (S-E-5), pushed with the hooks at 20:58 UTC
-(typecheck and lint green in the pre-push hook). This file is a docs commit after it.
-Accepted by the chair: S-D b99b16928 and S-D-Y1-b dd944d83b. The five units below are pushed and NOT yet accepted (no "TIP?" sent).
+A FRESH SEAT RESUMES FROM THIS BRANCH ALONE. Branch `lane/survey-final-wip-2026-11-28`. The chair: session_01ACmDYYKmPYRrgSezWjBisz
+(the twelfth). Read first, on the chair's record (`git fetch origin lane/chair-2026-11-08`; `git worktree add --detach ../chair
+FETCH_HEAD`): `docs/chair/2026-11-27/eleventh/prompts/START-SURVEY-COMMON.txt` and `START-SURVEY-FINAL.txt` (with the twelfth
+chair's changes: the chair's session id; setup `npm ci`, `npx husky`, `git fetch --unshallow origin <branch> lane/join-2026-11-14
+lane/chair-2026-11-08`, and `git fetch origin review-fixes-2026-07-08:review-fixes-2026-07-08` (ledgerCitationIntegrity needs
+it)), then `docs/chair/2026-11-27/eleventh/survey/RULINGS-SURVEY-BRANCHES.md` from "## THE TWELFTH CHAIR" on.
 
-**HALF-DONE / NOT BUILT: S-D-Y1-d** (the chair's ruling of 20:07 UTC, in the rulings file's section "20:07 UTC"; it reached this
-seat at 21:03, after the pause, so it was NOT built). It AMENDS Y1-b: a tension card is never hidden whole (X-21b; only a
-criminal or clandestine HOUSE hides whole, X-21e; the crime wave's card has `whole: null`), so on a READER's page a Very Safe
-town WITH A CRIME WAVE prints the owner's (i) ("The {force} keeps order in the streets, but crime is rising all the same.", or
-its twin below a village); EVERY OTHER Very Safe town keeps Y1-b's claim-free sentence (an organised house can be hidden whole,
-so it is not read). The reader's floor for tensions KEEPS each tension's identity fields and strips only the hideable ones:
-CHECK that `facts/lawBand.js :: crimeWaveStands` reads identity fields alone (it reads `history.currentTensions[].type`), and
-say so in the TIP. Red first: a V wave town's reader page with every History address hidden prints (i); extend the
-shown-against-hidden arm of `tests/security/verySafeLineFloor.test.jsx` (the reader's line byte-identical under every hide).
-Where: `src/domain/display/verySafeLineShown.js` (the reader branch, now `said(force ? 'reader' : 'readerNoForce', ...)`); the
-cells `wave` / `waveNoForce` of `src/data/verySafeLines.js` already hold (i) and its twins. S-E-2's house floor is untouched.
+## STANDING RULES IN FORCE (the chair's messages tonight)
+- No pull request; no force-push; never `--no-verify`; never master; NO BIRTH MAY MOVE; red first, every unit its own commit.
+- BEFORE EVERY PUSH: `git fetch origin <branch>` and `git rev-list --count FETCH_HEAD..HEAD`; push only when above 0 (an empty push
+  runs the WHOLE check, about an hour). Never stop a hook (a permission refusal stands; the chair recorded a pkill).
+- Do NOT end a turn while a run is in flight; wait in pieces under ten minutes and read `ReadNotifications` about every 15 minutes.
+- One heavy run at a time (`nice -n 10`); a gate is never read through a pipe (`sh scripts/gate-tail.sh <cmd>`).
+- Messages to the chair: `mcp__claude-code-remote__send_message`, at most 300 words, the hour from `date -u` just before sending.
 
-## The five units since the last "TIP?" (each red first, its own commit, all pushed)
-
-| unit | sha | what it changed |
+## BUILT AND PUSHED SINCE THE RESUME (each red first; `git log d543e078d..`), the tip 6a50fe8c3
+| unit | sha | the ruling |
 |---|---|---|
-| S-D-Y1-c | a5aa779cf | The Very Safe sentences became a declared table (`src/data/verySafeLines.js`), drawn through the door (`resolveDeclared`) in `display/verySafeLineShown.js`: the "streets" forms declare `tier: ≥ village`, the chair's twins below a village (reader "The {force} keeps order here." / "Order holds here."; owner (i) "The {force} keeps order, but crime is rising all the same." / "Order holds, but crime is rising all the same."; (ii) "…keeps to the back rooms; the {force} sees to the rest."). Moves the 8 small V Very Safe towns' reader lines (dp-thorp-41, -66, -138, dp-hamlet-77, -109, -120, -124, -148). `presumedThings` and `presumptionClasses` green. |
-| S-E-1 | 644b22e66 | `tests/security/finalGatesHeld.test.jsx` holds F5 (no audience → as stored), F9 (Table View's Tonight sheet gated, V dp-town-107), F10 (owner's Plot Hooks tab gated, C dp-hamlet-26), F11 (Session Mode's sheet and hook panel gated). Each mutant planted in memory reds exactly its arm (cp backup / restore, md5 byte-identical). `printRecordOf(settlement, { audience })`: owner as before; reader = descriptions a reader's way, hooks as stored; none stated = as stored (fails closed). Every caller states it (PDF, Foundry, both books, dossier search, Session Mode `owner`; Table View the audience OutputContainer hands it). |
-| S-E-2 | d5c3601e8 | A reader's house description is re-answered on the FLOOR (`traditionFloorOf`) over every sibling set, not only terrain/crisis. Red first V dp-metropolis-4, -19, -29. The security file's arms updated (the docks-removal control replaced by "every hideable house hidden"; the S-A-4 tavern plant and the search card hold the floor's line, same hidden and shown). |
-| S-E-4 | c34c45a26 | The owner's History tab takes its history from `printRecordOf(r, { audience: 'owner' })` (the reader's as stored). Red first C dp-hamlet-26, V dp-hamlet-106. |
-| S-E-5 | c76b07c6d | A Defense copy with no catalogue id matches its house by NAME where exactly one roster house holds the name (two answer neither). Red first C dp-town-2's Barracks edited after a reopen. |
+| S-D-Y1-d: a reader's Very Safe line reads the public wave | 3e182ebc9 | 20:06 UTC |
+| S-E census on 1,800 (records 0), `S-E-CENSUS.md` | 2ae9a4c53 | — |
+| S-E-4-c: playerView only on a public mount (S-E-4-b WITHDRAWN) | b4d31fc43 | 23:15 |
+| S-E-3-a: the crisis hook through a print-only set | 7cef7df5d | 00:08 |
+| S-D-Y1-e: the stamp's `ownWords` (17 + 2 edited fields to 0) | 6a62f9f4f | 00:03 (amended) |
+| S-D-Y2-b with Y2-c (1): Very Safe #1-#4 `no crime wave`, #4 `no organised crime`, vid 8 | 034b34f99 | 23:15, 00:03, 00:36, 01:44 |
+| `Y2-c-STAMP-CLASS.md` (the share lane's start) | b3e4136d4 | 00:36 |
+| S-E-1-b with the Y1-e default (fails closed; F5-b; houseDescReader ARM 3) | 9ba05e9cb | 00:40, 01:40 |
+| finalRecordCensus explicit timeouts | eadebcbe2 | — |
+| printRecordOf ARM 3 (the five callers) | b87b4bb1c | 03:14 (finding 2) |
+| the sweep's three reds of this lane | afecc85ea | — |
+| samenessHideable RULE 1 drops `crime wave` (proof: 241 towns, 921 houses, 1,403 asks, 0 changed; bank 251 -> 247) | 7a4087fc6 | 03:58 |
+| finding 8: dead SHARE_SAFE_SIBLINGS | 38cfacf22 | 03:14 |
+| the dead reader's-compose arm | 4c07a30f6 | 04:03 |
+| ARM 4: the crisis hook read only by its reader | 67db607a9 | 04:21 |
+| S-D-Y2-d: the calm pool (six lines `no crime wave`, C8 the chair's; 39 towns, 0 empty) | 41473b219 | 04:03, 04:39 |
+| stablePickIds banks C8 by its door | 20f1a5862 | — |
+| ARM 3b x2: each caller's audience pinned by value | 03ea8cd4f | 04:43 |
+| S-D-CENSUS.md corrected (finding 7), the calm row, harnesses | 6a50fe8c3 | 03:14 |
 
-## UNMEASURED (the S-E census was stopped at the owner's pause)
+## IN FLIGHT AT THIS WRITING (nothing uncommitted)
+- THE RE-SWEEP of every tests/lint walker alone on 6a50fe8c3 (`tools/sweep.sh.txt`: `sh sweep.sh <tree> <outdir>`; one line per file
+  in `<outdir>/results.tsv`). The first sweep (eadebcbe2) gave 12 red: 8 the line's/the join's (proseComposed, proseCorpusBytes,
+  siteCoherenceRatchet, proseWiringCensus, sovereigntyLightingContract, writerReach, observedShapeReaders, wiringCensusDeclared)
+  and 4 of this lane, cured (ledgerCitationIntegrity: fetch the ledger branch; mutationCoverageManifest; negativeAssertionAnchor;
+  samenessHideable). Expect the 8 only; any other red is this lane's until it is run red on the line (`lane/join-2026-11-14` at
+  14f4acfd7) and on 07b024fd8.
 
-The census (`tools/harness-se.jsx.txt`, `tools/run-se.sh.txt`; bundled by `tools/build2.mjs.txt`, run under jsdom by
-`tools/boot.mjs.txt`) re-births all 1,800 towns on the PRE-S-E tree and the tip, and diffs. Finished before the stop:
-C 900 of 900, V 623 of 900 on the tip (V rows 623–899, the cities and metropolises, NOT measured; the figures as printed in
-`S-E-CENSUS-PARTIAL.txt`):
+## OWED, IN ORDER
+1. Finish the re-sweep; run `node scripts/check-observed-shape-readers.mjs` (the chair: before the TIP; the lane hook does not).
+2. RECORDS MOVED on 1,800 at the tip: `tools/harness-hash.jsx.txt` (births only, sha256 of the born record), compared against the S-E
+   census's 07b024fd8 hashes (`recordHash` in its base rows; re-run `tools/harness-se.jsx.txt` on 07b024fd8 if the scratch is gone).
+3. ONE "TIP?" to the chair, first line `SURVEY-FINAL TIP? <sha>` from `git log`, with: every unit's count (above and in each commit
+   message); Y1-e's no-audience default (fails closed); Y2-c (2) named for the share lane; safetyReaderBytes (tests/ui, a register
+   with its own door) red on the line 14f4acfd7 and 07b024fd8 with 3,139, the tip 3,137: the base's; writerReach's four assertions
+   (red on the clean tip and the line: the join's register); the census's DS-DEF-3 #3 undercount (true V 13, census 3); the variant
+   count 3,184 (the join's 3,192 with TABLE's 8, PLAUSIBLE); finding 10 named (`economicViability.summary`, editable, prints nowhere).
 
-- records moved: C 0, V 0 (of 623); errors 0
-- S-E-2 reader description lines moved: C 0; V 0 in rows 0–622. **The 16 V towns the reader named are metropolises (rows ≥ 750):
-  unmeasured.**
-- S-E-4 open threads the gate closes on the owner's History tab: C 1 in 1 town; V 1 in 1 town (of 623)
-- S-E-5 Defense copies: C 3,031, of them 214 without a catalogue id; matched to a unique house before 2,817, after 3,031;
-  V (of 623) 835, 92 without; before 743, after 835
-
-**The exact command** (on a tree where node_modules is installed; the pre-S-E tree is a worktree at 07b024fd8):
-
-```sh
-git worktree add --detach ../sdbase 07b024fd8 && ln -s "$PWD/node_modules" ../sdbase/node_modules
-S=<a scratch dir>; mkdir -p $S/out $S/tools
-cp docs/chair/2026-11-27/eleventh/survey/final/tools/harness-se.jsx.txt $S/tools/harness-se.jsx
-cp docs/chair/2026-11-27/eleventh/survey/final/tools/build2.mjs.txt $S/tools/build2.mjs
-cp docs/chair/2026-11-27/eleventh/survey/final/tools/boot.mjs.txt $S/tools/boot.mjs
-cp docs/chair/2026-11-27/eleventh/survey/final/tools/plan-C.json.txt $S/tools/plan-C.json   # the 900-row C plan
-cp docs/chair/2026-11-27/eleventh/survey/final/tools/plan-V.json.txt $S/tools/plan-V.json   # the 900-row V plan
-cp docs/chair/2026-11-27/eleventh/survey/final/tools/run-se.sh.txt $S/tools/run-se.sh
-node $S/tools/build2.mjs ../sdbase $S/bundle-se-base.mjs harness-se.jsx
-node $S/tools/build2.mjs "$PWD" $S/bundle-se-tip.mjs harness-se.jsx
-sh $S/tools/run-se.sh          # edit its S= line and tree paths first; it runs base then tip, 300 towns a chunk
-```
-The diff (records moved, S-E-2 lines by `link` / `gallery` index, `histClosed`, `copies` / `noCat` / `matchedBefore` /
-`matchedAfter`) is the node one-liner of this seat's transcript; each field is named in `harness-se.jsx`.
-
-## THE SCRATCH THAT WILL BE LOST (not on the branch)
-
-`/tmp/claude-0/-home-user-settlement-engine/3dbfe5cb-53ed-50c9-9ca0-c7f58079be72/scratchpad/` — `tools/` (the bundlers, every
-harness, `plan-C.json`, `plan-V.json`, `plan-wave-*.json`), `out/` (the owner renders `owner-C/V.jsonl` at b2a9010fe, the atoms
-`atoms-C/V.jsonl`, the S-D census `sdc-*`, the S-E census `sec-*`, every sweep log). Worktrees `/home/user/sdbase` (07b024fd8),
-`/home/user/line14f` (14f4acfd7), `/home/user/base777`, `/home/user/chair`. The census harnesses for S-D are on the branch
-(`tools/harness-sd.jsx`, `harness-sd2.jsx`, `run-sd.sh`); S-E's as `.txt` here.
-
-## NEXT, IN ORDER
-
-0. BUILD S-D-Y1-d (above), red first, its own commit; measure the reader lines it moves (every Very Safe V town with a wave: the
-   five of Y1-b's test, dp-city-8, dp-city-104, dp-city-143, dp-metropolis-8, dp-metropolis-89).
-1. The S-E census on all 1,800 (the command above): records moved (expect 0), S-E-2's reader lines moved (the 16 V towns),
-   S-E-4's open threads, S-E-5's copies matched before and after.
-2. The `tests/lint` sweep on the tip, EVERY walker file ALONE (`npx vitest run <file>` each; never a whole directory). Expected
-   red: the base's three (`proseComposed`, `proseCorpusBytes`, `siteCoherenceRatchet`, confirmed red on the line 14f4acfd7) and
-   the registers named for the join (`proseWiringCensus`, `sovereigntyLightingContract`, `writerReach`, `observedShapeReaders`'
-   input drift, `wiringCensusDeclared`'s three rows). Anything else red is this lane's: run it on the line before calling it the base's.
-3. ONE "TIP?" to the chair with each cure's count (Y1-c: 8 small V reader lines; S-E-1: the mutant measure; S-E-2, S-E-4,
-   S-E-5 from the census).
-
-## OPEN FOR THE CHAIR
-
-None, beyond the "TIP?" itself (which must say whether `crimeWaveStands` reads identity fields alone, for Y1-d). The small-place wordings were RULED at 19:56 UTC ("YOUR TWINS ARE TAKEN as proposed") and are built in a5aa779cf; they
-are on the owner's veto list with the rest of Y1's words. S-E-3 is SURVEY-TABLE's measure first (the chair may give its cure
-to this gate after it).
-
-## DO NOT REPEAT
-
-- Do not re-record any register (writer-reach, the lighting and wiring censuses, observed-shape, wiringCensusDeclared): they
-  are named for the join.
-- Do not type a hash from memory: copy it from `git log` (two wrong hashes were sent today and corrected).
-- Do not call a red the base's without running it red on the line first (the chair's rule, 17:35).
-- Do not run `npx vitest run` with no file, nor a whole directory; one heavy run at a time.
-- Do not render `DefenseTab` bare in a test of the OWNER's safety line: its safety audience is read from the props AS PASSED
-  (omitted = reader); pass `publicDossier={false} playerView={false}`. Its public-order paragraph sits in a collapsed section.
-- `vitest run --root /` scans the filesystem and was killed for memory: keep debug tests inside the repo and delete them.
-- No pull request, no force-push, no `--no-verify`, never `master`.
+## THE HARNESSES (all as `.txt` under `tools/`; copy to a scratch dir, drop `.txt`)
+- Bundle: `node build2.mjs <tree> <out-bundle.mjs> <harness.jsx>` (esbuild, the tree's node_modules); run: `node
+  --max-old-space-size=3072 boot.mjs <tree> <bundle> <plan.json> <out.jsonl> <from> <to> noshare` in chunks of 300 (jsdom).
+  Plans: `plan-C.json.txt`, `plan-V.json.txt` (900 each). Run scripts: `run-se.sh.txt`, `run-se3a.sh.txt`, `run-rd.sh.txt` (edit `S=`).
+- harness-se (the S-E census + stamp lines), harness-se3a (crisis hooks), harness-rd (calm, PDF, safety, the said-once trim),
+  harness-pdf (the PDF chapter's S4/C3), harness-wave (the RULE 1 proof), harness-hash (records).
+- Worktrees used: `../sdbase` at 07b024fd8, `../line14f` at 14f4acfd7, `../tipclean` (any clean tip); each `ln -s` node_modules.
