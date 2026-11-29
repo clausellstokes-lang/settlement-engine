@@ -524,3 +524,35 @@ Earlier rulings: S-A-1, S-B-1, S-B-2 in `CHAIR-HANDOFF-ELEVENTH.md` (V30 to V35)
   simulation (which had not excluded #1) could not show. With #4 excluded all five print the chair's new line (vid 8) and no slot
   empties. Red first held in all five on the owner's tab and on the reader's stamp. FINAL's census undercounts DS-DEF-3 #3 on
   stamps (the tier noun is filled): the true count comes with its "TIP?".
+
+### THE SURVEY's READER, ITS DELTA FINAL (03:14 UTC on 2026-11-29; `lane/reader-survey-1b-2026-11-28` at e42f9040d): "10 FINDINGS; S-D DOES NOT STAND; S-E STANDS"
+**ITS RANGE:** TABLE 110c28820..436129b01, FINAL 07b024fd8..3e182ebc9, and their join. NOT CHECKED: FINAL after 3e182ebc9 (Y1-e
+6a62f9f4f, Y2-b 034b34f99, S-E-3-a 7cef7df5d, S-E-4-c b4d31fc43); e2e; deno; the whole check; S-E-3 on the join's other 1,710
+pages; the deployed database.
+**ITS NUMBERS:** records 0 of 1,800 on TABLE, FINAL and the join. TABLE: U1 0 of 69,480 banded combinations; rendered U2 33 | 25,
+U3 8 | 19 lines; mutants 10 of 10. FINAL, rendered: F1 408 | 283; F2 24 | 28; C3 1 | 3; Safe#4 0 | 2; Y1 owner 0 | 20, reader
+0 | 75; unexplained 0; S-D mutants 12 of 13. The join's census by its door: presence 0, guild 1 (V dp-hamlet-84), prosperity 0.
+The veil: 138,222 addresses, 0. S-E: mutants 12 of 17; S-E-3: 55 on 50 reproduced; the join 9 on 5.
+**THE FINDINGS AND WHERE EACH GOES:**
+1. `defenseDisplay.js :: deriveSafetyLine`: a DM's edited safety sentence replaced on a shared page (V dp-city-8): S-D FALLS ON THIS
+   ALONE. Ruled as Y1-e, built at 6a62f9f4f; THE READER IS ASKED TO READ IT.
+2. `printRecordOf`: five callers dropping their audience redden no test (PDF 0 of 273, Foundry 0 of 94, the campaign book 0 of
+   168, search 0 of 528, `OutputContainer` 0 of 167); V dp-metropolis-4's PDF prints "…by road, collected…". TO FINAL (S-E-1-b:
+   the default fails closed; one test per caller; the surviving mutants caught).
+3. `safetyLineSaidOnce` rewrites an edited field on the OWNER's page (C 28 | V 25; C dp-thorp-13). In Y1-e; FINAL says by render.
+4. The edit ledgers travel whole (83,769 originals on the 1,800) and the stamp's sentence moves with a hidden house (469): the
+   leak lane's (patch 6) and the share lane's.
+5. Y2 too narrow (calm lines beside a wave C 17 | V 22): amended as Y2-b and Y2-c (1), built at 034b34f99; FINAL re-measures to 0.
+6. **U2 (4ff4979d7): PROSPEROUS v1/v3's towns land on v5/v7, THE SAME CLAIM (C 15 of 22 | V 6 of 7).** TO SURVEY-TABLE, RESTARTED
+   (session_01ACmDYZQfbWcu4j2RvRJtoc, Opus 5.5 at high): measure, a table of every variant by its money claim, the cure proposed
+   (every variant that makes the claim declares the exclusion), the chair rules, then the build.
+7. `S-D-CENSUS.md` says the PDF prints none of these lines; it prints S4 (C 30 | V 32) and C3 (18 | 14): FINAL corrects it.
+8. `institutionDescShown.js`: `SHARE_SAFE_SIBLINGS` dead, the header states the withdrawn rule (READ): FINAL cleans it.
+9. **BAR6's foothold clause: a reader's page says "organized crime has found no foothold" where the owner's says "a limited
+   foothold" (V dp-town-100).** RULE STATED: a reader's page must not ASSERT THE ABSENCE of what the veil hides. FINAL measures
+   first (owner against reader, the clause and its sisters); built here if the door can answer it (fail closed), else the share
+   lane's.
+10. `economicViability.summary` is editable and prints on no surface (16 of 16): listed.
+**ITS VERDICTS ON THE RULINGS:** too narrow: 13:45 (6), 15:45 (5), 19:55 S-E-1 (2), 23:13 Y2-b; blind: 18:55 (1); wrong: 22:18
+S-E-4-b (withdrawn); amend: 23:00 Y1-e (sent). The others right.
+**THE LANDING OF THE SURVEY WAITS ON:** the reader's read of FINAL after 3e182ebc9; FINAL's items and "TIP?"; TABLE's U2; the join.

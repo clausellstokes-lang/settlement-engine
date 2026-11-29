@@ -445,3 +445,10 @@ are in the lanes' files (`rename/RULINGS-RENAME-BUILD.md`, `survey/RULINGS-*.md`
   page a reader can open today enters; the rest goes to the allow-list. THE LEAK's READER ON PATCH 5: LL-6 holds; five unsaid
   things sent for patch 6 (two docs tests red; the backfill's second count 59 for 36; 9 of 19 mutants survive). VOICES: form (C)
   at 90c8662d7; `couldSay` without `taken`: no planner change for now.
+- 03:14 UTC on 2026-11-29: **THE SURVEY's READER: "10 findings; S-D does not stand; S-E stands"** (e42f9040d). S-D falls on finding 1 alone (a DM's
+  edited safety sentence replaced on a shared page), ruled as Y1-e and built at 6a62f9f4f, which the reader had not read: IT IS
+  ASKED TO READ FINAL's COMMITS AFTER 3e182ebc9. Seven items sent to FINAL. **SURVEY-TABLE RESTARTED**
+  (session_01ACmDYZQfbWcu4j2RvRJtoc, Opus at high) for finding 6 (U2: turned-away towns land on a variant with the same claim),
+  then the join on the chair's word. The dispositions: `survey/RULINGS-SURVEY-BRANCHES.md`. ALSO THIS HOUR: 124c builds the OSR
+  rung 46 to 47 (`config on save`) by the precedent's two acts; voices: a no-line card's speaker IS spent today, the test holds
+  that (i). NINE SEATS.

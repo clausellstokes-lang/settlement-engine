@@ -169,3 +169,4 @@
   LANE: under the default veil the shared page prints stored criminal-economy text the veil does not reach ("Black market /
   Criminal economy / Operational"; "Merchant Guilds vs Thieves' Guild"; "Backs: Thieves' Guild…"), on master and on the line.
 | (twelfth, 02:22 UTC on 2026-11-29) THE OWNER's OWN SECOND HOMES AFTER AN EDIT | his own Defense tab, PDF defence chapter and Foundry journal read the house's copy under `defenseProfile` and print the ORIGINAL of a description he rewrote (the leak builder, PLAUSIBLE; S-A-5's family) | a measure on the line first; not in the production leak cure |
+| (twelfth, 03:14 UTC on 2026-11-29) AN EDITABLE FIELD THAT PRINTS NOWHERE | `economicViability.summary` is editable and prints on no surface (the survey's reader, 16 of 16) | listed; print it or stop offering it |
