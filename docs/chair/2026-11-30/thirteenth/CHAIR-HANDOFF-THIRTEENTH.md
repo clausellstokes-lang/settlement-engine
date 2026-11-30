@@ -236,3 +236,14 @@ Each seat's start prompt is its session's first message (`list_events` on the se
 | 128 | 173b9a42f | the base measure whole done 09:01 (party-placing line on the owner's page in 283 | 324 of 900 towns; the players' trust grade's band differs from the owner's in 443 | 253); U2's run in flight, then U1, U4 |
 | 127 | a075cff66 | the census running; the table not yet sent |
 | LEAK | local 5f3015f1c (NOT on origin) | the whole check run directly since 09:32, in the test ratchet; the branch and tree untouched so far |
+- 10:06 UTC on 2026-11-30: **K12-S3, ON READER 124d's INTERIM** (1,769 towns, 7,074 renames through the real store). Beyond stoppers 1 and 2
+  the builder's claims HOLD on the reader's own runs (full name 35,636 to 2 shielded; possessive 122 to 0; keyed bare base
+  153 to 0; 240,684 goals keyed to another person 0 moved; DM lines 3,662 of 3,662; rename back all but the named 3).
+  **NOT CLAIMED AND LEFT: THE LATER MENTION** (the surname alone, after the full name, in a home with no editor): 617 of 617
+  left, in 442 towns. **RULED: CURE in the same tip:** it follows within the same text where that person's full-name
+  mention is rewritten, in the generator's own later-mention form; fail closed where the text names another of that
+  surname, or the surname is a house's, power's or town's word there; measured first. The TIP's L0 and L2 corrected (L0's
+  116 | 162 are the other namesake's, rightly unmoved; L2 is the line's). NAMED LIMITS: a rename INTO a held name moves no
+  sentence; a rename to a house's, power's or town's name and back leaves the sentences under that name.
+  **INBOX, THE LEAK CURE's ARRIVAL ON THE LINE:** a share that is not full, then imported, carries no ledger, so the
+  importer's rename rewrites the first DM's typed line (not 124d's code; the import's bare ledger entries decide it).
