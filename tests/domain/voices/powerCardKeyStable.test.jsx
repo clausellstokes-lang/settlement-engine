@@ -9,7 +9,10 @@
  * coup, save and reload, the imports); a power the roster does not hold keeps today's key.
  *   (a) every power of six corpus births renamed through the store's own action: no quote moves on the owner's page (its
  *       speaker, its line, its words once the new names are put back) nor in the printed document's plan;
- *   (b) the key itself: the position, never the name; the fallback for a power outside the roster;
+ *   (b) the key itself: the position, never the name; the fallback for a power outside the roster; and THE NAMED LIMIT (the
+ *       chair's signature 124e-4): a row REMOVED from the roster shifts every position after it, so those cards re-deal once.
+ *       No product road removes a power's row today (a DM's event impairs or restores a power in place; ADD_FACTION appends
+ *       and its undo drops that row, the newest of its kind); a stored id is the ids point's;
  *   (c) the printed document's power cards ask the plan by the same key: every power quote the plan deals is printed in
  *       chapter 02 on its card, before and after the renames (the slot's id is the record's, `PowerStructure.jsx`).
  */
@@ -98,6 +101,15 @@ describe('(b) the key', () => {
     names.forEach((/** @type {string} */ n, /** @type {number} */ i) => expect(powerCardId(n, rec)).toBe(`power.${i}`));
     const renamed = clone(rec); renamed.powerStructure.factions[0].faction = 'The Quiet Lantern';
     expect(powerCardId('The Quiet Lantern', renamed)).toBe(powerCardId(names[0], rec));
+  });
+  test('THE NAMED LIMIT: a row removed from the roster shifts the positions after it (their cards re-deal once)', () => {
+    const rec = births.find((b) => b.rec.powerStructure.factions.length >= 3)?.rec;
+    expect(rec, 'a birth with three powers').toBeTruthy();
+    const names = rec.powerStructure.factions.map((/** @type {any} */ f) => f.faction);
+    const removed = clone(rec); removed.powerStructure.factions.splice(0, 1);
+    expect(powerCardId(names[1], rec)).toBe('power.1');
+    expect(powerCardId(names[1], removed)).toBe('power.0');
+    expect(powerCardId(names[2], removed)).toBe('power.1');
   });
   test('a power the roster does not hold keeps today\'s key (its roster key, read from its name)', () => {
     expect(powerCardId('Merchant Guilds', null)).toBe('faction.merchant_guilds');
