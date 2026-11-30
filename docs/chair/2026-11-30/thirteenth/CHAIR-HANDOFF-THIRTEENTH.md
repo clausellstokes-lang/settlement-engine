@@ -880,3 +880,17 @@ RULING LL-17 (F7b ii; the OWNER'S VETO, a fourth sentence): the share screen say
 copies the town as it is today, not the frozen copy." Fact behind it (the reader read three places): the screen
 offers import ONLY on a frozen page, so every import is of a frozen page and every import receives today's town.
 The F7b split stands (the re-stated function is the line's unit).
+
+## 15:10 UTC: 6k JUDGED; RULING K12-S6 (124d)
+LEAK: READER LEDGER-LEAK 2 judged 6k on cddc8419e: HOLDS (the three moved functions byte-identical; eager source
+over master +3,567 before 6k, +1,037 after; no behaviour moved). Built bytes not measured by the reader (the builder:
++107 over the first-paint budget, +191 over the worker's ceiling: for 6s and the third whole check's `verify:dist`).
+124d: READER 124d's early count on the builder's head f8f6258c3, 263 bracketed people by the ids. Holds: S1, S2's
+five rows, T2, the voices, other people's sentences 0/0 moved (the old tip: 117/148). LEFT: after a drop, the
+put-back or a later rename leaves 949 of the person's own 1,008 edge sentences under the BARE base (246 people, 113
+towns); the put-back byte for byte 16 of 263 (the line: 262). 933 of the 949 stand on an edge holding the person and
+no namesake.
+RULING K12-S6 (vetoable): the edges' ids AT THIS LANDING, not a named limit: a landing may not make the put-back
+worse than the line. Where an edge holds the person and no namesake, the edge's own `from`/`to` say whom the base
+means and the sentence moves with the person; the 16 beside a namesake are left alone, named for the ids point.
+Only edge sentences, only by the edge's ids, no new matcher by name; red-first for both acts.
