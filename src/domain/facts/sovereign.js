@@ -93,7 +93,7 @@ export function sovereignOf(record) {
     // CULTURE-TRUE 127 (U3 (i), the thirteenth chair's 127-3): a face's printed words are its holder's FORM ("the reeve" prints
     // "the overseer"); this leaf imports nothing (EG1), so it reads the FACE itself beside the role and the title, and a card
     // whose face is a sovereign word ("the reeve") answers as it did before the forms
-    ...(Array.isArray(record.npcs) ? record.npcs.flatMap((/** @type {SovereignPerson & { institution?: { title?: unknown } | null }} */ n) => { const face = text(n?.institution?.title); return [text(n?.role), text(n?.title), CULTURE_TRUE_127_SOVEREIGN_FACE.test(face) ? face : '']; }) : []),
+    ...(Array.isArray(record.npcs) ? record.npcs.flatMap((/** @type {SovereignPerson & { institution?: { title?: unknown } | null }} */ n) => [text(n?.role), text(n?.title), CULTURE_TRUE_127_SOVEREIGN_FACE.exec(text(n?.institution?.title))?.input ?? '']) : []),
     text(record.history?.founding),
   ].map(unnamed);
   return sources.some((s) => s.trim() !== '' && SOVEREIGN_WORDS.test(s));

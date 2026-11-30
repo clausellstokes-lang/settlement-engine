@@ -75,6 +75,7 @@ const EXEMPT = Object.freeze({
   'src/domain/crisis/crisisCast.js': { count: 1, reason: 'not a title: a cast row\'s role ("brunt")' },
   'src/domain/crisis/crisisHooks.js': { count: 1, reason: 'not a title: a cast row\'s role against the slot\'s role (the holder\'s own office is read through the door on the next line)' },
   'src/domain/display/viabilityFilter.js': { count: 1, reason: 'not a person: an item\'s title' },
+  'src/domain/display/dossierViewModel.js': { count: 1, reason: 'not a person: an import entry\'s title ("Imports …")' },
   'src/domain/dossier/seatHolder.js': { count: 1, reason: 'inert: TITLE_WORDS (Governor, Mayor, Elder): "the elder priest" and "the elder priestess" alike' },
   'src/domain/events/factionResponses.js': { count: 1, reason: 'inert: a DM\'s assigned role tested for captain|commander|sheriff' },
   'src/domain/entities/npcs.js': { count: 3, reason: 'inert, and in first paint (so it imports no forms table): inferImportance returns the card\'s stamped importance before it reads a role, and every born card carries one (C 900 + V 900: 53,609 cards, 0 without); the role is read only for a DM\'s own person (no face) or a save older than the stamp (its words older than 127\'s forms)' },
@@ -83,6 +84,7 @@ const EXEMPT = Object.freeze({
   'src/domain/roles/roleClass.js': { count: 3, reason: 'inert: exact role keys (ROLE_CLASS, SEAT_ROLE), case-sensitive HOLDS_OFFICE, and a class compared to "other"; measured 0 differ face against form' },
   'src/domain/worldPulse/envoyCasting.js': { count: 1, reason: 'inert: the envoy words (envoy, legate, steward, council, mayor, lord, lady …) hold none of 127\'s words' },
   'src/generators/economy/foodBalance.js': { count: 1, reason: 'not a person: a warning\'s title' },
+  'src/generators/generationCoherence.js': { count: 1, reason: 'not a person: an import entry\'s title ("Imports …")' },
   'src/generators/generationContext.js': { count: 2, reason: 'inert: the sea words (fisher, ship\'s captain, sailor) and MAGIC_ROLE_PATTERN' },
   'src/generators/people/castPowers.js': { count: 1, reason: 'F6, an older form as before 127: ofTheLine holds "the lord" and "the monarch", no face of 127' },
 });
@@ -102,7 +104,7 @@ describe('127-17 / 127-18 (2): THE GUARD: no rule reads a person\'s printed role
         const c = l.replace(/\s\/\/ .*$/, '').trim(); if (c.startsWith('*') || c.startsWith('//')) return;
         const b = /(?:const|let|var)\s+([\w$]+)\s*=\s*(.*)$/.exec(c);
         if (b && READ.test(b[2])) { if (DOOR.test(b[2])) doored += 1; else bound.push([i, b[1]]); }
-        const direct = READ.test(c) && /\.(?:test|match|includes|startsWith|endsWith|search)\(/.test(c);
+        const direct = READ.test(c) && /\.(?:test|exec|match|includes|startsWith|endsWith|search)\(/.test(c);
         const viaVar = bound.some(([at, v]) => i > at && i <= at + 60 && TESTV(v).test(c));
         if (!(direct || viaVar)) return;
         if (DOOR.test(c)) { doored += 1; return; } // the test itself reads through a door (directly, or keying a bound read on the face)
