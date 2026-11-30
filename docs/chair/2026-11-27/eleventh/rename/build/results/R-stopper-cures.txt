@@ -23,3 +23,32 @@ M-FORM (the stripper keeps form: withoutGoverningVerdictsOf passes 'form' throug
    -t 'unseated':  Tests 1 failed | 37 skipped (38) exit: 1
      × every birth of this file whose renamed seat falls to a coup that demotes it: the unseated house's kind
    -t 'i3':  Tests 3 passed | 35 skipped (38) exit: 0
+
+## (1) STRENGTHENED (the chair's ruling (1) of 06:08 UTC, on READER 124b's read of the cures at 89830a326): (i4) stays the tripwire; (i5) the behavioural guard (a82e565e0)
+- (i5): (i)'s every-key check over one birth per kind the writer tells apart (occupier C dp-thorp-1, creditor V dp-hamlet-136, craft V dp-village-58, guild C dp-hamlet-54, thieves' guild V dp-hamlet-141, claimant V dp-metropolis-128, crown C dp-city-46, household C dp-thorp-28), every power renamed, owner's and served; kind.form's keys pinned to its eight verdicts. Green; each kind held.
+- THE SIX MUTANTS, executed at a82e565e0 (each planted in a scratch worktree, the tests run, reverted): all six red (i5); (i4) reds P4 alone; (i3) does not see M4:
+  P4 at a82e565e0, src/domain/factionRename.js: +    if (kind && kind.occupier) kind.occupiedBy = 'occupier'; 
+     -t 'i5':  Failed Tests 1 
+   Tests 1 failed | 38 skipped (39) exit: 1
+     -t 'i4':  Failed Tests 1 
+   Tests 1 failed | 1 passed | 37 skipped (39) exit: 1
+  M1b at a82e565e0, src/domain/factionRename.js: +    if (kind && kind.occupier) record.kind = { ...record.kind, occupiedBy: 'occupier' }; 
+     -t 'i5':  Failed Tests 1 
+   Tests 1 failed | 38 skipped (39) exit: 1
+     -t 'i4':  Tests 2 passed | 37 skipped (39) exit: 0
+  M2 at a82e565e0, src/domain/factionRename.js: +    if (kind) { const k2 = kind; if (k2.occupier) k2.occupiedBy = 'occupier'; } 
+     -t 'i5':  Failed Tests 1 
+   Tests 1 failed | 38 skipped (39) exit: 1
+     -t 'i4':  Tests 2 passed | 37 skipped (39) exit: 0
+  M3 at a82e565e0, src/domain/factionRename.js: +    if (kind && kind.occupier) Object.assign(kind, { occupiedBy: 'occupier' }); 
+     -t 'i5':  Failed Tests 1 
+   Tests 1 failed | 38 skipped (39) exit: 1
+     -t 'i4':  Tests 2 passed | 37 skipped (39) exit: 0
+  M4 at a82e565e0, src/domain/facts/powerKind.js: +  return kind.occupier ? { ...kind, occupiedBy: 'occupier' } : kind; 
+     -t 'i5':  Failed Tests 1 
+   Tests 1 failed | 38 skipped (39) exit: 1
+     -t 'i3':  Tests 3 passed | 36 skipped (39) exit: 0
+     -t 'i4':  Tests 2 passed | 37 skipped (39) exit: 0
+  M5 at a82e565e0, src/domain/seat/formVerdicts.js: +    occupied: /occupation/i.test(String(form)), 
+     -t 'i5':  Tests 1 failed | 38 skipped (39) exit: 1
+     -t 'i4':  Tests 2 passed | 37 skipped (39) exit: 0
