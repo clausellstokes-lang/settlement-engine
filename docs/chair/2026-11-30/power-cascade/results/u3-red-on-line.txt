@@ -1,0 +1,84 @@
+[gate-tail] start:  15:11:11 up 51 min,  0 user,  load average: 2.33, 1.63, 1.85 · cores: 4
+
+ RUN  v4.1.8 /home/user/line
+
+ ❯ tests/domain/voices/powerCardKeyStable.test.js (3 tests | 2 failed) 3480ms
+     × the owner's page and the printed plan hold the born quotes, card for card 580ms
+     × a power in the roster is keyed by its position, the same before and after its rename 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/domain/voices/powerCardKeyStable.test.js > (a) every power renamed through the store: no power card re-deals > the owner's page and the printed plan hold the born quotes, card for card
+AssertionError: expected [ 'dp-village-3 page power@1', …(29) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "dp-village-3 page power@1",
++   "dp-village-3 page power@0",
++   "dp-village-3 printed power@1",
++   "dp-village-3 printed power@0",
++   "dp-town-6 page power@2",
++   "dp-town-6 printed power@2",
++   "dp-city-9 page power@1",
++   "dp-city-9 page power@3",
++   "dp-city-9 page power@0",
++   "dp-city-9 page power@5",
++   "dp-city-9 page power@4",
++   "dp-city-9 printed power@1",
++   "dp-city-9 printed power@3",
++   "dp-city-9 printed power@0",
++   "dp-city-9 printed power@5",
++   "dp-city-9 printed power@4",
++   "dp-town-12 page power@1",
++   "dp-town-12 page power@2",
++   "dp-town-12 page power@0",
++   "dp-town-12 printed power@1",
++   "dp-town-12 printed power@2",
++   "dp-town-12 printed power@0",
++   "dp-city-15 page power@2",
++   "dp-city-15 page power@1",
++   "dp-city-15 printed power@2",
++   "dp-city-15 printed power@1",
++   "dp-metropolis-3 page power@1",
++   "dp-metropolis-3 page power@3",
++   "dp-metropolis-3 printed power@1",
++   "dp-metropolis-3 printed power@3",
++ ]
+
+ ❯ tests/domain/voices/powerCardKeyStable.test.js:81:19
+     79|       for (const k of new Set([...Object.keys(born.printed), ...Object…
+     80|     }
+     81|     expect(moved).toEqual([]);
+       |                   ^
+     82|     // anchored: the births carry quotes, power cards among them (a pl…
+     83|     expect(quotes).toBeGreaterThan(30);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/domain/voices/powerCardKeyStable.test.js > (b) the key > a power in the roster is keyed by its position, the same before and after its rename
+AssertionError: expected 'faction.religious_authorities' to be 'power.0' // Object.is equality
+
+Expected: "power.0"
+Received: "faction.religious_authorities"
+
+ ❯ tests/domain/voices/powerCardKeyStable.test.js:92:101
+     90|     const rec = births[0].rec;
+     91|     const names = rec.powerStructure.factions.map((/** @type {any} */ …
+     92|     names.forEach((/** @type {string} */ n, /** @type {number} */ i) =…
+       |                                                                                                     ^
+     93|     const renamed = clone(rec); renamed.powerStructure.factions[0].fac…
+     94|     expect(powerCardId('The Quiet Lantern', renamed)).toBe(powerCardId…
+ ❯ tests/domain/voices/powerCardKeyStable.test.js:92:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  15:11:12
+   Duration  8.96s (transform 3.99s, setup 70ms, import 5.27s, tests 3.48s, environment 0ms)
+
+[gate-tail] end:  15:11:21 up 51 min,  0 user,  load average: 2.51, 1.69, 1.86

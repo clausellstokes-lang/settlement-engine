@@ -1,0 +1,82 @@
+diff --git a/src/components/new/tabs/power/PowerStrata.jsx b/src/components/new/tabs/power/PowerStrata.jsx
+index 04909571eb..ad487db784 100644
+--- a/src/components/new/tabs/power/PowerStrata.jsx
++++ b/src/components/new/tabs/power/PowerStrata.jsx
+@@ -375,7 +375,7 @@ export function FactionRow({ settlement, r, i, last = false, isExp, onToggle, ro
+       )}
+ 
+       {/* THE CARD'S ONE QUOTE (S-G1; ruling 4: the roster row, never the seat card): under the members line */}
+-      <CardVoice kind="power" id={powerCardId(r.name)} inset={24} />
++      <CardVoice kind="power" id={powerCardId(r.name, settlement)} inset={24} />
+ 
+       {isExp && expandable && (
+         <div id={`roster-faction-${i}-detail`} style={{ padding: '4px 12px 8px 26px', background: swatch['#FAF8F4'] }}>
+diff --git a/src/domain/voices/cardIds.js b/src/domain/voices/cardIds.js
+index e859f02337..972afdf63b 100644
+--- a/src/domain/voices/cardIds.js
++++ b/src/domain/voices/cardIds.js
+@@ -18,8 +18,18 @@ const str = (v) => (typeof v === 'string' ? v.trim() : '');
+ 
+ /** @param {{ catalogId?: unknown, name?: unknown } | null | undefined} inst @returns {string} */
+ export const institutionCardId = (inst) => str(inst?.catalogId) || str(inst?.name);
+-/** @param {unknown} name the power's roster name @returns {string} */
+-export const powerCardId = (name) => (str(name) ? factionIdFromName(str(name)) || str(name) : '');
++/**
++ * @param {unknown} name the power's roster name
++ * @param {{ powerStructure?: { factions?: unknown } | null } | null | undefined} [settlement] the record the power stands in
++ * @returns {string}
++ */
++export const powerCardId = (name, settlement) => {
++  const n = str(name);
++  if (!n) return '';
++  const roster = Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : [];
++  const at = roster.findIndex((/** @type {any} */ f) => str(f?.faction) === n || (!str(f?.faction) && str(f?.name) === n));
++  return at >= 0 ? `power.${at}` : factionIdFromName(n) || n;
++};
+ /** @param {{ type?: unknown } | null | undefined} tension @returns {string} */
+ export const tensionCardId = (tension) => str(tension?.type);
+ /**
+diff --git a/src/domain/voices/cardsOf.js b/src/domain/voices/cardsOf.js
+index ac993086ac..c1a0ad3f56 100644
+--- a/src/domain/voices/cardsOf.js
++++ b/src/domain/voices/cardsOf.js
+@@ -304,7 +304,7 @@ export function cardsOf(settlement, options = {}) {
+   for (const r of strata.roster) {
+     const name = str(r.name);
+     if (!name) continue;
+-    const id = powerCardId(name);
++    const id = powerCardId(name, s);
+     const isRuler = r.powerRole === 'ruler';
+     // V-9 (10): the row named by the seat (`seatOf`) is the governing body: of the seat as the ruler's own row is
+     const isSeat = isRuler || seatNames.has(name);
+diff --git a/src/pdf/sections/PowerStructure.jsx b/src/pdf/sections/PowerStructure.jsx
+index 43b3c3c18f..e0566dcfe0 100644
+--- a/src/pdf/sections/PowerStructure.jsx
++++ b/src/pdf/sections/PowerStructure.jsx
+@@ -153,7 +153,7 @@ export function PowerStructure({ settlement, narrativeMode, vm, stateProse, prim
+         POWERS
+       </Text>
+       {p.factions.map((f, i) => (
+-        <FactionCard key={`f-${i}`} faction={f} index={i} entityIndex={index} voices={voices} />
++        <FactionCard key={`f-${i}`} faction={f} index={i} entityIndex={index} voices={voices} settlement={settlement} />
+       ))}
+ 
+       {/* Current tensions and active conflicts print in the History and Relationships
+@@ -213,7 +213,7 @@ function RuleAndSuccession({ lineage, occupied }) {
+   );
+ }
+ 
+-function FactionCard({ faction, index, entityIndex, voices = null }) {
++function FactionCard({ faction, index, entityIndex, voices = null, settlement = null }) {
+   const f = faction;
+   const accent = factionColors[f.category] || (f.isGoverning ? palette.gold : palette.muted);
+   // Phase-D: this card is the anchor TARGET for any faction id reference.
+@@ -271,7 +271,7 @@ function FactionCard({ faction, index, entityIndex, voices = null }) {
+         />
+       )}
+       {/* THE CARD'S ONE QUOTE (S-G1), as the screen's roster row carries it */}
+-      <CardVoice quotes={voices} kind="power" id={powerCardId(f.name)} />
++      <CardVoice quotes={voices} kind="power" id={powerCardId(f.name, settlement)} />
+       {f.modifiers?.length > 0 && (
+         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 3, marginTop: 3 }}>
+           {f.modifiers.map((m, mi) => (

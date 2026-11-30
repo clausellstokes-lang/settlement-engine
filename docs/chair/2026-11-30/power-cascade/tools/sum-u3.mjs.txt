@@ -1,0 +1,18 @@
+// compares two U3 birth runs (line vs a re-keyed tree), birth for birth: towns and quotes that move at birth
+import { readFileSync } from 'node:fs';
+const load = (f) => new Map(readFileSync(f, 'utf8').trim().split('\n').map(JSON.parse).map((r) => [`${r.K}|${r.seed}`, r]));
+const A = load(process.argv[2]); const B = load(process.argv[3]);
+for (const K of ['C', 'V']) {
+  let births = 0, townsPage = 0, townsPrinted = 0, quotes = 0, movedPage = 0, movedPower = 0, movedOther = 0, movedPrinted = 0, quotesPrinted = 0; const ex = [];
+  for (const [k, a] of A) {
+    if (!k.startsWith(K)) continue; const b = B.get(k); if (!b) continue; births++;
+    const keys = new Set([...Object.keys(a.page), ...Object.keys(b.page)]); let m = 0;
+    for (const q of keys) { quotes++; if (a.page[q] !== b.page[q]) { m++; if (q.startsWith('power@')) movedPower++; else movedOther++; if (ex.length < 4) ex.push([a.seed, q, (a.page[q] || '').slice(0, 90), (b.page[q] || '').slice(0, 90)]); } }
+    movedPage += m; if (m) townsPage++;
+    const pk = new Set([...Object.keys(a.printed), ...Object.keys(b.printed)]); let mp = 0;
+    for (const q of pk) { quotesPrinted++; if (a.printed[q] !== b.printed[q]) mp++; }
+    movedPrinted += mp; if (mp) townsPrinted++;
+  }
+  console.log(K, { births, townsPage, quotes, movedPage, movedPower, movedOther, townsPrinted, quotesPrinted, movedPrinted });
+  for (const e of ex) console.log('  ', JSON.stringify(e));
+}
