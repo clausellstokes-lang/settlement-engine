@@ -18,6 +18,10 @@ Every ruling, verbatim: RULINGS-127.md (beside this file).
 ## NEXT
 Arm B walks the voices' quotes (after the line's merge). U6b on the chair's ruling. Then: ask the chair for the line's hash and merge it; arm B walks the voices' quotes; first paint at the tip against 1,205,770 B; goldens named; `TIP? 127 <sha>`.
 
+## LESSONS (by the chair's order)
+- 127-10: the presumed-things door's `--check` (`node scripts/presumed-things-door.mjs --check`) runs at EVERY unit that adds a literal of three words or more. U3 added four fresh hits unseen, because I had not run it.
+- U2: run the slice of every test that imports the changed module's exports, not only the tests naming its file. styledTitleOnRows sat red from U2 until U3's slice found it.
+
 ## MEASURED
 - First paint at b340f50a0: 1,205,770 B raw (my BFS over dist, which is `vendorPdfLazy.test.js`'s own; tool `closure.mjs` in the scratchpad).
 - Births holding a woman headman, "the chief" (127-8, named, not built): 7 (C 1 hamlet, V 6 hamlets).
