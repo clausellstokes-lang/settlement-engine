@@ -36,11 +36,11 @@ function classOf(side, view, g, c) {
 }
 const mid = (a, b) => { const A = a.split(/(\s+)/); const B = b.split(/(\s+)/); let i = 0; while (i < A.length && i < B.length && A[i] === B[i]) i++; let j = 0; while (j < A.length - i && j < B.length - i && A[A.length - 1 - j] === B[B.length - 1 - j]) j++; return { same: i + j, of: Math.max(A.length, B.length) }; };
 const R = { births: 0, errors: 0, powers: 0, unchanged: 0, owner: { lines: 0, pages: 0 }, share: { lines: 0, pages: 0 }, classes: {}, residual: 0, residualTowns: new Set() };
-const res = []; const SIG = {};
+const res = []; const SIG = {}; const ITEMS = []; const BIRTHS = [];
 for (const FILE of FILES) { const corpus = /(?:^|[-/])(?:out-)?(C|V)\d/.exec(FILE.split('/').pop())?.[1] || '?';
   const rl = readline.createInterface({ input: createReadStream(FILE), crlfDelay: Infinity });
   for await (const l of rl) { if (!l) continue; const j = JSON.parse(l); const seed = `${corpus}:${j.seed}`; if (j.skipped) continue; if (j.error) { R.errors++; res.push(`${seed} ERROR ${j.error.slice(0, 200)}`); continue; }
-    R.births++; j.names ||= []; R.powers += j.names.length; R.unchanged += j.names.filter((x) => !x[2]).length; const canon = canonizer(j.names);
+    R.births++; j.names ||= []; if (process.env.ITEMS) BIRTHS.push(JSON.stringify({ seed, size: j.size, bornSha: j.bornSha, names: j.names.map((x) => [x[0], x[1], x[2]]), kinds: j.kinds })); R.powers += j.names.length; R.unchanged += j.names.filter((x) => !x[2]).length; const canon = canonizer(j.names);
     for (const side of ['owner', 'share']) { let moved = 0;
       for (const [view, d] of Object.entries(j[side] || {})) { const came = (d.came || []).map(canon); const gone = [];
         for (const g of d.gone || []) { const cg = canon(g); const i = came.indexOf(cg); if (i >= 0) came.splice(i, 1); else gone.push(cg); }
@@ -48,11 +48,11 @@ for (const FILE of FILES) { const corpus = /(?:^|[-/])(?:out-)?(C|V)\d/.exec(FIL
         const items = [];
         for (const cg of gone) { const fe = came.findIndex((c) => fold(c) === fold(cg)); if (fe >= 0) { items.push([cg, came[fe]]); came.splice(fe, 1); continue; } let best = -1, bs = 0.5; came.forEach((c, k) => { const m = mid(cg, c); if (m.same / m.of > bs) { best = k; bs = m.same / m.of; } }); if (best >= 0) { items.push([cg, came[best]]); came.splice(best, 1); } else items.push([cg, null]); }
         for (const c of came) { if (stay.has(c)) continue; items.push([null, c]); }
-        for (const [g, c] of items) { moved++; R[side].lines++; const k = classOf(side, view, g, c); if (k) { R.classes[k] = (R.classes[k] || 0) + 1; if (process.env.SIGS) { const dw = (a, b) => { const A = (a || '').split(/\s+/), B = (b || '').split(/\s+/); const ca = A.filter((w) => !B.includes(w)), cb = B.filter((w) => !A.includes(w)); return `${ca.join(' ')} -> ${cb.join(' ')}`; }; const s = `${k} | ${g == null || c == null ? (g == null ? 'CAME ' + c : 'GONE ' + g).slice(0, 120) : dw(g, c)}`; SIG[s] = (SIG[s] || 0) + 1; } } else { R.residual++; R.residualTowns.add(seed); res.push(`${seed} ${side} ${view}\n   - ${g}\n   + ${c}`); } }
+        for (const [g, c] of items) { moved++; R[side].lines++; const k = classOf(side, view, g, c); if (process.env.ITEMS) ITEMS.push(JSON.stringify({ seed, side, view, class: k || 'RESIDUAL', gone: g, came: c })); if (k) { R.classes[k] = (R.classes[k] || 0) + 1; if (process.env.SIGS) { const dw = (a, b) => { const A = (a || '').split(/\s+/), B = (b || '').split(/\s+/); const ca = A.filter((w) => !B.includes(w)), cb = B.filter((w) => !A.includes(w)); return `${ca.join(' ')} -> ${cb.join(' ')}`; }; const s = `${k} | ${g == null || c == null ? (g == null ? 'CAME ' + c : 'GONE ' + g).slice(0, 120) : dw(g, c)}`; SIG[s] = (SIG[s] || 0) + 1; } } else { R.residual++; R.residualTowns.add(seed); res.push(`${seed} ${side} ${view}\n   - ${g}\n   + ${c}`); } }
       }
       if (moved) R[side].pages++;
     }
   }
 }
 R.residualTowns = R.residualTowns.size;
-console.log(JSON.stringify(R, null, 1)); if (process.env.SIGS) writeFileSync(process.env.SIGS, Object.entries(SIG).sort((a, b) => b[1] - a[1]).map(([s, n]) => `${String(n).padStart(5)} ${s}`).join('\n') + '\n'); writeFileSync(OUT, res.join('\n') + '\n');
+console.log(JSON.stringify(R, null, 1)); if (process.env.ITEMS) { writeFileSync(process.env.ITEMS, ITEMS.join('\n') + '\n'); writeFileSync(process.env.ITEMS.replace(/\.jsonl$/, '-births.jsonl'), BIRTHS.join('\n') + '\n'); } if (process.env.SIGS) writeFileSync(process.env.SIGS, Object.entries(SIG).sort((a, b) => b[1] - a[1]).map(([s, n]) => `${String(n).padStart(5)} ${s}`).join('\n') + '\n'); writeFileSync(OUT, res.join('\n') + '\n');

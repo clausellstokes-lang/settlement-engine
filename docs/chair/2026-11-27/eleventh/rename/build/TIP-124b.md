@@ -23,7 +23,12 @@ six of READER 124b's list at 912d98302; the kind guard decides by every key the 
   of GOVERNMENT_FAMILY (its comment counts 58). Splits within a family: LAWFUL splits faith (Ecclesiastical / Church Council) and
   military (Military Council / Militia Command); MARTIAL splits appointed|occupation; PACIFIST splits merchant.
 - BIRTHS BYTE-EQUAL: 1,800 of 1,800, 912d98302 vs 4a7766e92 and vs 9385512e5 (`results/R4-births-912-vs-tip.txt`).
-- R4: PENDING (below).
+- R4 (`results/R4-final.txt`): all 1,800 births of C and V, EVERY power renamed through the store (6,678 powers, 0 unchanged, 0
+  errors), digit-free word names, owner page and shared page against the BORN town. Lines moved: owner 4,070 (1,104 pages), shared 225
+  (179 pages). **Every one is in a ruled class; 0 residual**: the name itself (its number and article) 2,117; the doubled article
+  (pre-existing) 1,866; A30 the honorific pick 112; A15 the conflict-hook pick 86; A5 the door id 54; the Tonight want's 18-word cap
+  36; the shared page's leaderless line 24. Run at ec7609175; the later commits on the same harness at 9385512e5 (152 births, every
+  size): 152 of 152 equal. Every moved line with its class: `results/R4-moved-C-V.jsonl.gz`.
 - THE COUP ARM (the chair's condition of 20:41) at 4a7766e92, every 6th birth (360): 124 arms (on 138 the coup left the seat's name as it was, on 98 no coup could run);
   coup + rename + rename against the coup alone: shared pages 0 moved; 35 owner pages move 140 lines, every one the doubled article
   ("governed by the The ...", READER 124b's pre-existing item); the SECOND coup re-forms the same seat on 124 of 124
