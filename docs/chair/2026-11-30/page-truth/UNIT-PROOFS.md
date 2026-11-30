@@ -162,6 +162,36 @@ THE MEASURE AT THE MERGE: the line (an archive of 08bbea4e7) against the merged 
   OutputContainer's memo reds arm 1, from SessionMode's reds arm 2; each file restored byte for byte.
 - The governing suites for U3 and U5 (85 files naming a changed module): 85 of 85 green, 913 tests, 17:44 UTC.
 
+## 128b (CONFIRMED)
+- MEASURE FIRST (19:05–20:06 UTC, `measure/b128`, scratch = HEAD + the 26 rows + the walker, nothing else by `diff -rq`):
+  against the merged tip, births 0 / 0, the owner's page, the session view, the players' page and every grade 0 / 0,
+  dealing repeats 18 / 13 unchanged. The lines print past birth only: a lit town's tradition plot hook after a keeping
+  (`traditions/prose.js`), the event composer's preview (`PreviewPanel.jsx`) and the PDF's Timeline (`hookSeed`).
+- The rows at 64ad52b94 (`tools/pt-128b-apply.py`: each old line once, replaced as written); OWNER-VETO-128b.md: the 26 as
+  they print, 26 of 26 checked against the tree.
+- The OWED list by its own door at c3ec68855, 28 → 2: red first (the old register on the reworded source, 2 of 4), green
+  4 of 4, the mutant (F1's party clause back) 2 of 4; the tree then byte-equal to the measured scratch tree.
+
+## tests/lint whole, ONCE at the tip (CONFIRMED, 20:08–20:28 UTC, `sh scripts/gate-tail.sh`, exit 1)
+238 files, 7 red. The line's three (proseComposed 20 > 19; proseCorpusBytes raw and gzip, the SAME rows as at the merge,
+neither 128b file in its roster; siteCoherenceRatchet C1); the lighting census (its door, last); and three registers,
+SIGNED by the chair as 128-S3 (20:38 UTC), each its own commit, each walker green after:
+- 010404331 entropyRootCensus pins 36 → 35 (src/domain) and 47 → 46 (whole src): a fall, U3 (a)'s one removed
+  `createPRNG(` in `customFounding.js`; 31 of 31;
+- b50d1a46f presumedThings widened register, 9 rows re-keyed (128b; thing and reason unchanged, 0 added, 0 dropped);
+  43 of 43;
+- e5f53f13b presumptionClasses register, 5 rows re-keyed (T8, T10, F6, F7, F12); 17 of 17.
+Each old hash reproduces from the old line; each new one is the walker's own `literalHash` of the reworded line
+(`tools/pt-128b-rekey.mjs`, `pt-128b-rekey.json`); first proven in scratch, the three walkers 91 of 91.
+
+## The sizes at the tip (CONFIRMED, 20:47–20:56 UTC; the line 08bbea4e7 against the tip e5f53f13b, scratch archives)
+`npm run build`, `tools/pt-first-paint.js` (run as `.cjs`: the package is an ES module) and `VERIFY_DIST=1` tests/build.
+- First paint raw 1,211,785 → 1,211,561 (−224 B), gzip 386,830 → 386,815 (−15 B), Brotli 324,619 → 324,704 (+85 B).
+  Under the signed +300 B raw.
+- The worker 2,752,903 → 2,752,938 (+35 B); the lazy engine chunk 938,024 → 938,330 (+306 B): as before the merge.
+- Lazy chunks of U3 and U5: SessionMode +1,226 B, customCategoryDefs split out as its own chunk 1,114 B (CompendiumPanel
+  −914 B), SettlementPDF +422 B, generateSettlementPDF +280 B, SettlementsPanel +187 B. All builds' chunks: +1,590 B.
+- tests/build: the SAME 13 tests red on both (27 lines, `diff` empty), none new.
+
 ## Next (UNVERIFIED until done)
-128b: measure first on 900 + 900 (scratch b128 = HEAD + the 26 rows), births byte-equal or STOP; then into the tree as its
-own commit with OWNER-VETO-128b.md; tests/lint whole once; the lighting census last; ONE `TIP? 128`.
+The lighting census by its door, LAST, on a clean tree; then ONE `TIP? 128 <sha>`.

@@ -1,4 +1,4 @@
-# PAGE-TRUTH 128: STATE (PAGE-TRUTH 2, seated 07:56 UTC on 2026-11-30; this file updated 20:36 UTC, `date -u`)
+# PAGE-TRUTH 128: STATE (PAGE-TRUTH 2, seated 07:56 UTC on 2026-11-30; this file updated 20:57 UTC, `date -u`)
 
 The predecessor's STATE at the stop is at 82e20ba4e (`git show 82e20ba4e:docs/chair/2026-11-30/page-truth/STATE.md`): the
 rulings it built under, the units' design, and the measure-first finding for U4. This file carries the seat's state now.
@@ -49,18 +49,10 @@ typecheck:ratchet 167 of a ceiling of 167, typecheck:domain:strict 1113 of 1113,
 ## The chair, 15:36 UTC: 128-S2 SIGNED (rows 4 and 5 done at 7fcdc5016, 42a7a4673); NO re-record of the golden master,
 fence or x46 (the per-row proof stays in `governing/`). T-11 (15:24): one report a finished unit, no interim messages.
 
-## Running / next (20:36 UTC)
-1. U1, U2, U4; the merge and its measure; U3 (a)(b)(c), (d) by (a), (e) a NAMED RESIDUE; U5; U6 (a test only): DONE and
-   CONFIRMED (UNIT-PROOFS.md).
-2. 128b: DONE and CONFIRMED. Measure first (19:05–20:06 UTC, `measure/b128`): births 0 / 0 and every page and grade 0 / 0
-   against the merged tip; the lines print past birth only. The rows at 64ad52b94 (OWNER-VETO-128b.md, 26 of 26 checked
-   against the tree); OWED 28 → 2 by its door at c3ec68855 (red 2 of 4 on the old register, green 4 of 4, the mutant 2 of 4).
-3. tests/lint whole (20:08–20:28 UTC, exit 1): 7 files red. The line's three (unchanged by 128b: same rows, same 20 > 19),
-   the lighting census (its door, LAST), and THREE REGISTERS SENT FOR SIGNATURE as 128-S3 (20:33 UTC):
-   - entropyRootCensus pins 36 → 35 / 47 → 46 (U3 (a) removed `createPRNG(` from customFounding.js);
-   - presumedThings widened: 9 rows re-keyed (128b);
-   - presumptionClasses: 5 rows re-keyed (128b).
-   Proven in scratch b128 (HEAD + the rows): the three walkers 91 of 91. Tools: `tools/pt-128b-rekey.mjs` (the
-   table), `pt-128b-rekey.json`, `pt-128b-rekey-classes.py`, `pt-128b-rekey-widened.py` (the writers).
-4. NEXT: on the signature, each register its own commit; then the lighting census LAST on a clean tree; then ONE
-   `TIP? 128 <sha>`.
+## Running / next (20:57 UTC)
+1. U1, U2, U4; the merge and its measure; U3 (a)(b)(c), (d) by (a), (e) a NAMED RESIDUE; U5; U6 (a test only); 128b with
+   its measure first and the OWED door: DONE and CONFIRMED (UNIT-PROOFS.md).
+2. 128-S3 SIGNED (20:38 UTC) and done: 010404331, b50d1a46f, e5f53f13b, each walker green.
+3. tests/lint whole at the tip: the line's three and the census only remain. The sizes re-taken at the tip: first paint
+   −224 B raw, under the signed +300 B; tests/build the same 13 reds as the line.
+4. NEXT: the lighting census by its door, LAST, on a clean tree; then ONE `TIP? 128 <sha>`.
