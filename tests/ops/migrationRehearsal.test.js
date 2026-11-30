@@ -105,8 +105,8 @@ describe('bounded migration rehearsal plan', () => {
 
   it('covers the exact applied-head to repository-head gap in semantic waves', () => {
     expect(plan.appliedHead).toBe(121);
-    expect(plan.repoHead).toBe(203);
-    expect(plan.pendingCount).toBe(82);
+    expect(plan.repoHead).toBe(204);
+    expect(plan.pendingCount).toBe(83);
     expect(plan.waves.map(({ from, to }) => [from, to])).toEqual([
       [122, 136],
       [137, 156],
@@ -130,13 +130,14 @@ describe('bounded migration rehearsal plan', () => {
       [201, 201],
       [202, 202],
       [203, 203],
+      [204, 204],
     ]);
     expect(MIGRATION_WAVES.at(-1).to).toBe(MIGRATION_TRAIN_REPO_HEAD);
 
     const covered = plan.waves.flatMap((wave) =>
       wave.migrations.map((migration) => migration.number));
     expect(covered).toEqual(
-      Array.from({ length: 82 }, (_, index) => 122 + index),
+      Array.from({ length: 83 }, (_, index) => 122 + index),
     );
     expect(new Set(covered).size).toBe(covered.length);
 
@@ -375,6 +376,23 @@ describe('bounded migration rehearsal plan', () => {
         name: '_gallery_world_snapshot_is_safe',
       }],
     });
+    // ⭐ THE NEW TAIL WAVE (204, the ledger-leak cure): three re-stated read projections and
+    // seven helpers; a non-owner read serves each DM edit as the bare fact and a stored
+    // snapshot no wider than its row's switch. No table, no column, no policy, no row, no
+    // stored data changed. Its own @rollback annotation spells the reversal out.
+    expect(plan.waves.find((wave) => wave.id === 'ledger-leak-bare-public-ledgers')).toMatchObject({
+      id: 'ledger-leak-bare-public-ledgers',
+      from: 204,
+      to: 204,
+      expectedObjects: [{ kind: 'function', name: 'get_gallery_dossier' },
+        { kind: 'function', name: '_gallery_sanitize_public_json' },
+        { kind: 'function', name: '_gallery_bare_user_edits' },
+        { kind: 'function', name: '_gallery_public_member_overrides' }],
+    });
+    expect(plan.waves.flatMap((wave) => wave.migrations).find((m) => m.number === 204).rollback).toMatchObject({
+      mode: 'documented-manual-reversal',
+      source: 'migration-annotation',
+    });
     // …and 199, like 197, takes its posture from its OWN annotation rather than the wave
     // policy — but for the opposite reason: 197's data half is deliberately unscripted,
     // while 199's whole reversal IS one scripted statement. Both are
@@ -516,11 +534,12 @@ describe('bounded migration rehearsal plan', () => {
       rollbackDirectory: ROLLBACK,
       appliedHead: 200,
     });
-    expect(fromWave200).toMatchObject({ appliedHead: 200, repoHead: 203, pendingCount: 3 });
+    expect(fromWave200).toMatchObject({ appliedHead: 200, repoHead: 204, pendingCount: 4 });
     expect(fromWave200.waves.map(({ id, from, to }) => [id, from, to])).toEqual([
       ['staff-unlock-surveyor-entitlement', 201, 201],
       ['edit-registry-public-denylist', 202, 202],
       ['gallery-scanner-client-mirror-totality', 203, 203],
+      ['ledger-leak-bare-public-ledgers', 204, 204],
     ]);
     // ⭐⭐ THE LEDGER'S OWN HEAD IS ASSERTED RELATIONALLY AND MUST NEVER BE A LITERAL AGAIN.
     // `supabase/applied-head.json` is bumped in the same act as the owner's `supabase db
@@ -558,7 +577,7 @@ describe('bounded migration rehearsal plan', () => {
     );
     // ANTI-VACUITY. With the ledger at the repository head both sides of the comparison
     // above are empty, so the SAME derivation is run once more at the worked example's head,
-    // where it must reproduce the three waves pinned at the top of this arm. An empty match
+    // where it must reproduce the four waves pinned at the top of this arm. An empty match
     // at the ledger's head is therefore a measured emptiness rather than an expression that
     // can only ever compare [] with [].
     expect(
@@ -570,7 +589,7 @@ describe('bounded migration rehearsal plan', () => {
       migrationDirectory: MIGRATIONS,
       rollbackDirectory: ROLLBACK,
       appliedHead: 150,
-    })).toThrow(/wave boundaries are 121, 136, 156, .*200, 201, 202, 203, but the ledger says 150/);
+    })).toThrow(/wave boundaries are 121, 136, 156, .*200, 201, 202, 203, 204, but the ledger says 150/);
   });
 
   it('stages no migration beyond the selected wave boundary', () => {
@@ -580,8 +599,8 @@ describe('bounded migration rehearsal plan', () => {
     const numbers = staged.copied.map((name) => Number(name.split('_')[0]));
 
     expect(snapshot).toMatchObject({
-      repoHead: 203,
-      migrationCount: 203,
+      repoHead: 204,
+      migrationCount: 204,
       configSha256: expect.stringMatching(/^[a-f0-9]{64}$/),
       workspaceSourceSha256: expect.stringMatching(/^[a-f0-9]{64}$/),
     });
@@ -703,7 +722,7 @@ describe('clone admission is positive and source-bound', () => {
     const liveAppliedHead = JSON.parse(readFileSync(join(ROOT, 'supabase', 'applied-head.json'), 'utf8')).appliedHead;
     expect(JSON.parse(result.stdout)).toMatchObject({
       appliedHead: liveAppliedHead,
-      repoHead: 203,
+      repoHead: MIGRATION_TRAIN_REPO_HEAD,
     });
   });
 });

@@ -45,8 +45,12 @@
 -- _gallery_dm_full_json path) travels whole, by rule; every function not named above.
 -- STORED ROWS: a stored snapshot is clean ON READ by (5); the optional rewrite at rest is a
 -- separate file the owner may run (supabase/backfills/204_bare_user_edit_snapshots.backfill.sql).
--- @rollback: forward-only `create or replace` of read projections; no table, column or data
--- statement. To revert, re-apply 189, 093 and 147's function bodies; drop the three helpers.
+-- @rollback: a manual reversal, nothing stored to undo: re-apply the bodies of 189
+-- (_gallery_sanitize_public_json), 093 (_gallery_apply_member_overrides) and 147
+-- (get_gallery_dossier) verbatim, then drop the seven helpers 204 creates
+-- (_gallery_bare_user_edits, _gallery_only_match, _gallery_carry_key, _gallery_carry_roster,
+-- _gallery_carry_tie_role, _gallery_carry_canonical_words, _gallery_public_member_overrides).
+-- No table, column, policy or row is created or changed, so a reversal destroys nothing.
 -- Guarded by: tests/security/ledgerLeakSql.pglite.test.js (the real chain, as anon) and
 -- tests/security/ledgerLeak.test.js (the client twin).
 
