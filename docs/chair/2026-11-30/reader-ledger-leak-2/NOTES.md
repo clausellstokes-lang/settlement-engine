@@ -1167,3 +1167,28 @@ then what is withheld, and R29's town now hides nothing else that names the hous
   that fact; and the screen's own sentence ("An import copies the public dossier as the server sends it, which still
   includes what you hide from visitors.") gains, client-only, "It copies the town as it is today, not the frozen copy."
 
+## 14:57 to 15:01 UTC: THE CHAIR's RULINGS LL-16 AND LL-17; UNIT 6k JUDGED ON cddc8419e (cfb4c94f0 and its two register commits; a detached worktree `/home/user/cure5`)
+- **LL-16 (m1), 14:57:** accepted as I lean; the builder's record says plainly that Done AND Refresh both rest on the saved
+  switch travelling store, parent, dialog (R8 named), and that after 204 the server clamps at the read; filed for the line:
+  the hook holds the saved switch itself, and the dialog must not ignore the store's refusal of a whole patch. J2 and J4:
+  one hand-built case each goes in. RIGHT, by my reading. TO CHECK ON THE FINAL TIP: the two cases exist and my J2, J4 die.
+- **LL-17 (F7b ii), 14:57:** the sentence "It copies the town as it is today, not the frozen copy." is added after the
+  import sentence, client-only, in 6n, with its copy walker and one test; it goes into the owner's note as a fourth sentence
+  for his veto; item 24 carries the fact that every import the product allows is of a frozen page. The split stands.
+
+**6k (the eager bytes bought back).** Read whole: `editedValueOf`, `fillBareEditRecords` and `isBareRecord` moved from
+`domain/userEdits.js` to the new `domain/servedEditRecords.js`; four importers re-pointed; `vite.config.js ::
+FIRSTPAINT2_LAZY_DOMAIN` gains that file and `criminalIncome.js`.
+
+| asked | by my own run | |
+|---|---|---|
+| did the moved code change? | the three functions extracted from the old file and the new one and compared: **byte-identical** (218, 1,264 and 168 characters) | HOLDS |
+| what is eager now (`d2-eager-closure.mjs`: a walk of static imports from `src/main.jsx`, 236 files in each tree) | master 3,087,134 source bytes; the tip before 6k 3,090,701 (+3,567: `userEdits.js` +3,134, `prng.js` +433); **6k 3,088,171 (+1,037: `userEdits.js` +604, the bare Revert; `prng.js` +433, 7a)**; `servedEditRecords.js` is in no eager closure | HOLDS |
+| the import, the two readers, the old client's three record shapes (`c5`, `c9`, 48 towns) | every figure as before 6k: the new client's backs and cast right 48 of 48, its import Revert keeps 4,446 of 4,446; the reader's page 0 originals; `{ value }` still breaks the new client's Revert; the old client on the new server as named (backs 0 of 48, cast 23 of 48, Revert wipes 4,446) | NO BEHAVIOUR MOVED |
+
+WHAT I DID NOT MEASURE: the BUILT bytes (the builder: first paint 1,042,140 B, +107 over the budget, from +2,250; the worker
+1,575,029 B, +191 over its ceiling; 6s re-records what is still over). My walk reads source, not chunks: it could not see
+that `criminalIncome.js` rode an eager chunk before 6k (the builder found that in the build's own chunk map; my earlier line
+"the 867 eager bytes are `userEdits.js`" was true of f0bbb6b49 and blind to 6d's file, added after it). The chair's third
+whole check runs `verify:dist`; I read its result with the final tip.
+

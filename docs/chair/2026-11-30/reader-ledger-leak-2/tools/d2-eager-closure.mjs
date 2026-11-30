@@ -14,7 +14,7 @@
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
-const FILES = ['src/kernel/prng.js', 'src/domain/crisis/crisisCast.js', 'src/domain/dossier/powerSupport.js', 'src/domain/display/veilWithheld.js', 'src/domain/display/galleryVeil.js', 'src/domain/display/publicSafe.js', 'src/domain/criminalIncome.js', 'src/domain/userEdits.js', 'src/lib/importScrub.js', 'src/lib/gallery.js', 'src/hooks/useGalleryShareControls.js', 'src/components/ShareToGallery.jsx', 'src/data/institutionalCatalog.js', 'src/domain/content/customContentSemanticAuthority.js'];
+const FILES = ['src/domain/servedEditRecords.js', 'src/domain/criminalIncome.js', 'src/kernel/prng.js', 'src/domain/crisis/crisisCast.js', 'src/domain/dossier/powerSupport.js', 'src/domain/display/veilWithheld.js', 'src/domain/display/galleryVeil.js', 'src/domain/display/publicSafe.js', 'src/domain/criminalIncome.js', 'src/domain/userEdits.js', 'src/lib/importScrub.js', 'src/lib/gallery.js', 'src/hooks/useGalleryShareControls.js', 'src/components/ShareToGallery.jsx', 'src/data/institutionalCatalog.js', 'src/domain/content/customContentSemanticAuthority.js'];
 const res = (from, spec) => {
   if (!spec.startsWith('.')) return null;
   const base = resolve(dirname(from), spec);
