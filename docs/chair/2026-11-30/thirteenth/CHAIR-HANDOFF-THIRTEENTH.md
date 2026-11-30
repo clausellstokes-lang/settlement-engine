@@ -603,3 +603,13 @@ SEATS: seven active. WAITING FOR A SEAT: 127b's builder; 124e's (after 124b land
   session_01FbPLbeMNSsdYgaig1NGssC, 3/4 session_01FbPLbemvKh8QkavyFThfd9, 4/4 session_01FbPLbc6Pyvo1a34oDnvtES; branches
   `lane/shard-land124b-<k>of4-2026-11-27`; compared by name and message with the line's own 60 (LANDVOICES = LANDSURVEY2).
   READER 124b 2 has the tip for its delta and FINAL. TO LAND: the FINAL; the shards' comparison; the fast-forward; the row.
+- 12:54 UTC on 2026-11-30: **127-8: U3's PROOF, AS IT ENDS.** Step (i): 11 matcher sites re-pointed to the face key, births 1,800 of 1,800
+  byte-equal (the 11th, `stressInstitutionEffects.js :: crisisHolderAdmits`, reads 127's six faces only, since the general
+  `faceOfRole` would have moved 2 births). Step (ii), the six forms on: 984 births move; beyond the phrases 551, then 14,
+  now 5 towns, all relationship-prose variants: the ties' draw door reads the PRINTED sentence, "(the chief priest)" names
+  the registered word `clergy` where "(the dean)" named nothing, and the door re-draws. **RULED (r1): the five stand** (the
+  door is doing its job; it is not changed and the forms are not bent to dodge it); each of the five is listed with its
+  line before and after; a test asserts the door's REASON. INBOX: a woman headman's role "the chief" is no head word in the
+  crisis-secret deal though her face is "the headman" (2 births; it looks like a fault of the line).
+- 12:54 UTC on 2026-11-30: 124b's tip is now eff69dc72 (71b7c451f plus two docs files, nine lines; no `src`, `tests`, `scripts` or package
+  change: checked by the chair); the shards stay on 71b7c451f; the reader's FINAL is asked on eff69dc72.
