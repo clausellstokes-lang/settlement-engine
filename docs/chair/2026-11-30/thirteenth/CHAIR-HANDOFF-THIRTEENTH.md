@@ -635,3 +635,15 @@ SEATS: seven active. WAITING FOR A SEAT: 127b's builder; 124e's (after 124b land
   answer the row's veil record; the unlisted state gets the curate door) is the line's share-veil work. Third road, as the
   screen itself says: an import of a shared town or map carries the record unveiled. The reader's queue had delayed seven
   of the chair's messages to 12:55 (nothing lost).
+- 13:07 UTC on 2026-11-30: **LL-12 COMPLETED (unit 6i), ON THE READER's JUDGMENT OF THE BUILT 6d AT bff347e11** (its tool
+  `c8-income-row-6d.mjs`, 300 births). RIGHT AT REST (house-labelled rows served 32 to 1; every labelling house opened:
+  the row back as born 53 of 53; births equal to master 300). **TWO HOLES, RULED IN:** (a) THE MIXED CASE: one labelling
+  house opened alone, another flag's every house still hidden: the row is served and tells of the hidden one (63 of 80 on
+  99 single openings; r2-11: "Criminal Syndicate Revenue … guild-organised fencing…" with the Assassins' guild hidden): the
+  row is served only if the label the one labelling function gives for the SHOWN houses equals the stored label. (b) THE
+  BLOCK: X-21c's default closes `power.criminalUnderside`, which deletes the capture figure and the Shadow Economy section,
+  but the GENERIC criminal row quotes that figure (31 of 300 resting towns): every criminal income row, any label, belongs
+  to that block: withheld while it is closed (at rest a shared page shows no criminal income row); with the block open,
+  (a) and 6d's rule decide. The reader refused its own fallback on the chair's reason and carried it further than the
+  chair had. Also by the reader: the page with a row gone prints no empty heading and no total; client-only is true of
+  LL-7 and LL-11 as built.
