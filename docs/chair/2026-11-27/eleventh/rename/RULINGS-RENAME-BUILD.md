@@ -1052,3 +1052,17 @@ CONFIRMED by the chair: the line 8b450f0a5 and 912d98302 are both ancestors; 165
 - **The gates:** all at their ceilings, or 0.
 **A PRE-EXISTING finding, routed (identical at the line on all 52 towns it hits):** a power's rename does not reach three stored strings on the PUBLIC road. These are `economicState.safetyProfile.criminalInstitutions[]` (C 18 towns, V 33), `economicState.incomeSources[].source` (C 5, V 4) and `relationships[].tension` (V 1). So V dp-metropolis-3's Defense tab says "Thieves' Guild (Powerful)" on the owner's AND the shared page, under a power renamed to "The … Compact", and the Defense tab contradicts the Power tab.
 **RULED:** this is the rename cascade's ground (124/124c), not 124b's kind, so it does NOT hold 124b. It is **point 124e**, built after 124b lands by the same seat (RENAME-BUILD 3), on its own branch `lane/stack-124e-power-cascade-2026-11-30`. The cure goes through the power rename cascade, by the shield rules, with the reader's census as its measure and a red-first test per surface. The owner-only, unprinted simulationTrace reasons and targets are named, and no cure is owed there.
+
+**06:05 UTC on 2026-11-30: READER 124b on the cures at 89830a326 (CONFIRMED by mutants in a scratch tree).**
+**(1) The one writer:** P4 reds, but the source scan (i4) is syntactic. Five other spellings of the same key pass 43/43, and each reaches the owner's record, the public road and the DM-full share on 4 of 4 occupier towns:
+- M1b, a spread re-assignment;
+- M2, an alias;
+- M3, Object.assign;
+- M4, kindFromName's own spread return;
+- M5, a nested verdict in formVerdicts.
+**RULED, as the reader proposes:** the scan stays as a tripwire, and a BEHAVIOURAL guard is added beside it.
+- (i)'s every-key check runs over births that together hold one power of EVERY kind the writer tells apart: occupier, creditor, craft, guild, thieves' guild, claimant, crown and household. C dp-thorp-1 alone reds M1b to M4.
+- kind.form's nested keys are PINNED to the eight named verdicts, so M5 reds.
+- All six mutants are recorded red.
+**(2) GOVERNING_VERDICTS holds:** M6 reds 9 tests, and the writer and the stripper read one list. The reader checks next tip that the new key order moves no page or record value.
+**(3) TCD-1 is still wrong at 89830a326:** it reads :260 "by meaning", not the 05:10 ruling. The builder is re-told: both cites read `rulingPower.js:225 at eca65c8a`, and the false sentence "It reported all three: TCD-1 at …:260" is corrected to what the instrument reported at eca65c8a.
