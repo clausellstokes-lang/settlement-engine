@@ -19,6 +19,8 @@ are owed, none of which moves a page:
 NOTES (no ruling needed unless the chair wants one): the lighting census's three newly parked files are FINAL's and unnamed in the
 TIP; the `own` rule ignores polarity (one row of two atoms); my one `--no-verify` scratch commit (local, never pushed).
 
+## CLOSED (the chair, 04:40 UTC on 2026-11-30, read here 04:40): THE SURVEY LANDED AS POINT 126 (line b340f50a0). This seat is done.
+
 ## "JOIN TIP? 50dacb283", THE RE-JOIN ONTO THE LINE 8b450f0a5, THE MERGE ONLY (read 03:13 to 03:40 UTC on 2026-11-30 by `date -u`): THE MERGE STANDS
 
 THE CHAIR (02:49 and 03:14, chair e3cff299a recorded the df4a0d3b9 FINAL): read the merge 8253c6264 (parents df4a0d3b9 and
