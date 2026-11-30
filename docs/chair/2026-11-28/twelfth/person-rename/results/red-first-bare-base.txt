@@ -1,0 +1,17 @@
+# 124d bare-base keyed goal: RED at e15e32ece's src (tests only), 04:15 UTC 2026-11-30
+     × a DM-EDITED home keeps its field and its ledger value as typed; the engine's original follows (both towns) 23ms
+     × the goal keyed to the renamed person moves; the goal keyed to the other Pradeep Kapur and the unkeyed home do not; back byte for byte 4ms
+     × a renamed name that holds a bracket writes its own bare base into the keyed goal 1ms
+     × a keyed goal that holds the person's FULL bracketed form, or its stripped possessive, takes the sentence rule there, never a half-renamed bracket 1ms
+     × the bare rule's own do-nothing: null where two people share the name, or where a stored name IS the bare base 0ms
+     × a keyed goal the DM edited keeps the DM's words; its original (the engine's) takes the bare rule 1ms
+     × V dp-village-99 (the measured case): the militia captain's keyed goal moves; the boat-headman's keyed goals do not; back byte for byte 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: V goal.long: the original says the new name: expected false to be true // Object.is equality
+AssertionError: keyed to the renamed person, by id: expected 'Clear the debt to Pradeep Kapur witho…' to be 'Clear the debt to Odalric Venn withou…' // Object.is equality
+AssertionError: expected 'Clear the debt to Pradeep Kapur witho…' to be 'Clear the debt to Odalric Venn withou…' // Object.is equality
+AssertionError: expected 'Watch Odalric Venn closely, and Odalr…' to be 'Watch Odalric Venn closely, and Odalr…' // Object.is equality
+TypeError: personBareNameRewrite is not a function
+AssertionError: expected 'Clear the debt to Pradeep Kapur witho…' to be 'Clear the debt to Odalric Venn withou…' // Object.is equality
+AssertionError: the renamed person's keyed goals: expected [ Array(1) ] to deeply equal []
+      Tests  7 failed | 11 passed (18)

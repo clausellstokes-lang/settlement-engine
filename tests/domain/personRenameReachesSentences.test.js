@@ -22,7 +22,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { applyNpcRenameToSettlement, npcRenameChanges } from '../../src/domain/factionRename.js';
 import { applyUserEdit, getOriginalValue, isEdited, revertUserEdit } from '../../src/domain/userEdits.js';
-import { ownerSetNameOf, renameTownInRecord } from '../../src/domain/townRename.js';
+import { ownerSetNameOf, personBareNameRewrite, renameTownInRecord } from '../../src/domain/townRename.js';
 import { applySettlementLifecycleOutcomeToSettlement } from '../../src/domain/worldPulse/settlementLifecycleFirstClass.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 
@@ -34,6 +34,7 @@ beforeAll(async () => {
   await loadGenerationLawPayloads();
   born.V = generateSettlementPipeline(birthConfig(V_CONFIG), null, { seed: 'dp-city-21', customContent: {} });
   born.C = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
+  born.V99 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-99', customContent: {} }); // the bare base (the chair's BUILD, 03:09)
 }, HEAVY);
 
 /** @param {unknown} v @returns {string[]} */
@@ -135,7 +136,12 @@ describe('K12: the DM\'s own words are never rewritten (the town\'s rule, K2-3 (
         expect(owner._userEdits[path].editedAt, `${k} ${path}: the edit's stamp is kept`).toBe('2026-11-30T00:00:00.000Z');
         const original = String(getOriginalValue(owner, path));
         expect(original.includes(who), `${k} ${path}: the engine's original follows the rename`).toBe(false);
-        if (was?.original.includes(who)) expect(original.includes(NEW), `${k} ${path}: the original says the new name`).toBe(true);
+        // the original names the person by the full name, or (a goal keyed to the person by id) by the bare base
+        const self = rec.npcs.find((/** @type {any} */ n) => n.name === NEW);
+        const which = path.startsWith('goal.') ? path.slice(5) : null;
+        const keyedToSelf = which && owner.goal?.intent?.[which]?.target?.kind === 'npc' && owner.goal.intent[which].target.id === self?.id;
+        const bareBase = who.replace(/\s*\([^()]+\)$/, '');
+        if (was?.original.includes(who) || (keyedToSelf && was?.original.includes(bareBase))) expect(original.includes(NEW), `${k} ${path}: the original says the new name`).toBe(true);
         else expect(original, `${k} ${path}: an original that never named the person is unmoved`).toBe(was?.original);
       }
     }
@@ -216,5 +222,75 @@ describe('K12: the cases READER 124c named NOT CHECKED', () => {
         expect(page.includes(NEW), `${k} full=${full}: the new name`).toBe(true);
       }
     }
+  });
+});
+
+describe('K12: THE BARE BASE IN A KEYED GOAL (the chair\'s ruling of 03:09 UTC on 2026-11-30: BUILD)', () => {
+  // The generator names a bracketed person in a goal by the BARE BASE ("Clear the debt to Pradeep Kapur ..."), and the base is
+  // shared by a second person ("Pradeep Kapur (the boat-headman)"), so the text alone cannot say who is meant. A goal whose keyed
+  // intent targets the renamed person BY ID (`goal.intent[w].target` {kind: 'npc', id}) names that person: its bare base moves,
+  // to the new name's own bare form. A goal keyed to ANOTHER person never moves; every other home of the bare base is a NAMED
+  // LIMIT under the do-nothing rule (the text cannot say which of the two it means).
+  const WHO = 'Pradeep Kapur (the militia captain)';
+  const fixture = () => ({ name: 'Bramblewatch', npcs: [
+    { id: 'm', name: WHO },
+    { id: 'b', name: 'Pradeep Kapur (the boat-headman)' },
+    { id: 't', name: 'Tukaram Kapoor', goal: { long: 'Clear the debt to Pradeep Kapur without anyone ever learning there was one.', short: 'Learn what Pradeep Kapur has been saying about them.',
+      intent: { long: { kind: 'debtor', target: { kind: 'npc', id: 'm' } }, short: { kind: 'rival', target: { kind: 'npc', id: 'b' } } } } },
+  ], relationships: [{ npc1Name: WHO, npc2Name: 'Tukaram Kapoor', description: 'Pradeep Kapur keeps a boat on the reach.' }] });
+  it('the goal keyed to the renamed person moves; the goal keyed to the other Pradeep Kapur and the unkeyed home do not; back byte for byte', () => {
+    const rec = fixture(); const base = clone(rec);
+    applyNpcRenameToSettlement(rec, WHO, NEW);
+    expect(rec.npcs[2].goal.long, 'keyed to the renamed person, by id').toBe(`Clear the debt to ${NEW} without anyone ever learning there was one.`);
+    expect(rec.npcs[2].goal.short, 'keyed to ANOTHER person: never moves').toBe(base.npcs[2].goal.short);
+    expect(rec.relationships[0].description, 'unkeyed: the named limit (the do-nothing rule)').toBe(base.relationships[0].description);
+    expect(rec.npcs[1].name, 'the other person').toBe('Pradeep Kapur (the boat-headman)');
+    applyNpcRenameToSettlement(rec, NEW, WHO);
+    expect(JSON.stringify(rec), 'and back, the bare base restored').toBe(JSON.stringify(base));
+  });
+  it('a renamed name that holds a bracket writes its own bare base into the keyed goal', () => {
+    const rec = fixture();
+    applyNpcRenameToSettlement(rec, WHO, 'Odalric Venn (the reeve)');
+    expect(rec.npcs[2].goal.long).toBe('Clear the debt to Odalric Venn without anyone ever learning there was one.');
+  });
+  it('a keyed goal that holds the person\'s FULL bracketed form, or its stripped possessive, takes the sentence rule there, never a half-renamed bracket', () => {
+    const rec = fixture();
+    rec.npcs[2].goal.long = `Watch ${WHO} closely, and Pradeep Kapur the militia captain's men, and Pradeep Kapur.`;
+    applyNpcRenameToSettlement(rec, WHO, NEW);
+    expect(rec.npcs[2].goal.long).toBe(`Watch ${NEW} closely, and ${NEW}'s men, and ${NEW}.`);
+  });
+  it('the bare rule\'s own do-nothing: null where two people share the name, or where a stored name IS the bare base', () => {
+    const twins = { name: 'Bramblewatch', npcs: [{ id: 'm', name: WHO }, { id: 'n', name: WHO }] };
+    expect(personBareNameRewrite(twins, WHO, NEW), 'two people of one name').toBe(null);
+    const plain = { name: 'Bramblewatch', npcs: [{ id: 'm', name: WHO }, { id: 'p', name: 'Pradeep Kapur' }] };
+    expect(personBareNameRewrite(plain, WHO, NEW), 'a person named the bare base').toBe(null);
+    const rec = fixture(); rec.npcs.push({ id: 'p', name: 'Pradeep Kapur' }); const base = clone(rec);
+    applyNpcRenameToSettlement(rec, WHO, NEW);
+    expect(rec.npcs[2].goal.long, 'the keyed goal cannot say which: it stays').toBe(base.npcs[2].goal.long);
+    expect(rec.npcs[0].name).toBe(NEW);
+  });
+  it('a keyed goal the DM edited keeps the DM\'s words; its original (the engine\'s) takes the bare rule', () => {
+    const rec = fixture();
+    applyUserEdit(rec.npcs[2], 'goal.long', 'Pradeep Kapur owes me, says the DM.');
+    applyNpcRenameToSettlement(rec, WHO, NEW);
+    expect(rec.npcs[2].goal.long).toBe('Pradeep Kapur owes me, says the DM.');
+    expect(rec.npcs[2]._userEdits['goal.long'].value).toBe('Pradeep Kapur owes me, says the DM.');
+    expect(getOriginalValue(rec.npcs[2], 'goal.long')).toBe(`Clear the debt to ${NEW} without anyone ever learning there was one.`);
+  });
+  it('V dp-village-99 (the measured case): the militia captain\'s keyed goal moves; the boat-headman\'s keyed goals do not; back byte for byte', () => {
+    const s = born.V99; const who = 'Pradeep Kapur (the militia captain)';
+    const person = s.npcs.find((/** @type {any} */ n) => n.name === who);
+    expect(person && s.npcs.some((/** @type {any} */ n) => n.name === 'Pradeep Kapur (the boat-headman)'), 'the premise: two people of one base').toBeTruthy();
+    /** @param {any} r @param {(id: string) => boolean} pick */
+    const keyed = (r, pick) => r.npcs.flatMap((/** @type {any} */ n) => ['short', 'long'].filter((w) => n.goal?.intent?.[w]?.target?.kind === 'npc' && pick(n.goal.intent[w].target.id)).map((w) => String(n.goal[w])));
+    const mine = keyed(s, (id) => id === person.id);
+    const others = keyed(s, (id) => id !== person.id);
+    expect(mine.some((g) => /Pradeep Kapur(?! \()/.test(g)), 'the premise: a keyed goal names the bare base').toBe(true);
+    const rec = clone(s);
+    applyNpcRenameToSettlement(rec, who, NEW);
+    expect(keyed(rec, (id) => id === person.id).filter((g) => g.includes('Pradeep Kapur')), 'the renamed person\'s keyed goals').toEqual([]);
+    expect(keyed(rec, (id) => id !== person.id), 'every goal keyed to another person, unmoved').toEqual(others);
+    applyNpcRenameToSettlement(rec, NEW, who);
+    expect(JSON.stringify(rec), 'and back, byte for byte').toBe(JSON.stringify(s));
   });
 });
