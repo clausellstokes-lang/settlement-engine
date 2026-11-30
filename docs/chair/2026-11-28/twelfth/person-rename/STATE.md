@@ -1,3 +1,11 @@
+# PERSON-RENAME 2 — LIVE STATE, updated 19:45 UTC on 2026-11-30: K12-S9, S10 AND S11 BUILT; THE TIP IS THIS COMMIT
+
+- **K12-S10:** N21 and N9 closed by tests (01caddced), V7 shown red; probe 17 named (TIP rule 3, L2b, L2c; 128b4e24c).
+- **K12-S11:** the copy's own edge by its name keys (red 5f86a0b01 with the measure, cure 728fb6ccf); the copy's stale 1,010 -> 77 (the record's 77; the line 0 but 75 pointing at the namesake); card 0 differ; put-back 253 of 263 (13 re-counted).
+- **Gates at the tip:** `results/s11/gates.txt`. "TIP? 124d <sha>" goes with the push of this commit.
+
+---
+
 # PERSON-RENAME 2 — LIVE STATE, updated 18:31 UTC on 2026-11-30: K12-S8 AND K12-S9 BUILT ON THE TIP 8f3883ada; THE TIP IS THIS COMMIT
 
 - **K12-S8** (two lint ratchets on personRenameLazy, cured in the test): cb981a96c; tests/lint 3,458 of 3,462, the 4 the line's.
