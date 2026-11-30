@@ -80,3 +80,5 @@ Every live seat was told at the minute above to stop, write its STATE and push. 
   - STATE.md: a4422deec3af5b97ba8968a3cc9d3d13e875ce707b59bcd3fc56f6834a6de9ba
   - OWNER-REQUEST.md: 41735f19e34a65d4f60b5102ad8bdb18eb7b5febf1cfd51066e64181f1163b7a. It carries a section "TWO NAMED LIMITS OF THIS CURE".
   - HOLDING for the owner's hand. NOT stopped beyond that, so the container is kept.
+- **128** PAGE-TRUTH: RECORDED `lane/page-truth-128-2026-11-30` at 82e20ba4ece096e9ae2d3305eb3638b010af3667 (the chair checked it on origin at 06:58 UTC). STOPPED.
+- **124b** RENAME-BUILD 3: RECORDED `lane/stack-124-rename-wip-2026-11-28` at 3095329bdec1b30d9c841841eddc7e980d98a334 (checked on origin at 06:58 UTC). STOPPED.
