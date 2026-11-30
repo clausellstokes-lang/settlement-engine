@@ -1,0 +1,6 @@
+# K12-S3 PROOF through the writer (tools/k12s3-prove.test.js.txt), every person whose sentence names them in full (or in the stripped possessive) and later by a word the generator gives the name; renamed to Odalric Venn and back. tip = 8b640c383's src; uncured = ae0488ccc's src (the control). 13:16 UTC
+tip C: towns 900, people renamed 243 (towns 243), candidate sentences 352, LEFT 0 (people 0), back byte for byte 243 of 243
+tip V: towns 900, people renamed 210 (towns 210), candidate sentences 285, LEFT 0 (people 0), back byte for byte 210 of 210
+uncured C: towns 900, people renamed 243 (towns 243), candidate sentences 352, LEFT 352 (people 243), back byte for byte 243 of 243
+uncured V: towns 900, people renamed 210 (towns 210), candidate sentences 285, LEFT 285 (people 210), back byte for byte 210 of 210
+# the reader's F2 count: 352 / 285 in 243 / 210 towns. My measure-first (12:20) gave C 351: its one missing C sentence is C dp-metropolis-98's, whose FIRST mention is the stripped possessive ('Hildigunn Illugason the exchange master's surety ...; Illugason would like ...'), which that probe did not take as a first mention; the cure's own proof found it (red first fae010741, cure 8b640c383).
