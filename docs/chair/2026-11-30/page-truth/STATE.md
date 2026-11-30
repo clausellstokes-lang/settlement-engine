@@ -1,4 +1,4 @@
-# PAGE-TRUTH 128: STATE (PAGE-TRUTH 2, seated 07:56 UTC on 2026-11-30; this file updated 14:22 UTC, `date -u`)
+# PAGE-TRUTH 128: STATE (PAGE-TRUTH 2, seated 07:56 UTC on 2026-11-30; this file updated 15:27 UTC, `date -u`)
 
 The predecessor's STATE at the stop is at 82e20ba4e (`git show 82e20ba4e:docs/chair/2026-11-30/page-truth/STATE.md`): the
 rulings it built under, the units' design, and the measure-first finding for U4. This file carries the seat's state now.
@@ -48,8 +48,12 @@ typecheck:ratchet 167 of a ceiling of 167, typecheck:domain:strict 1113 of 1113,
 
 ## Running / next (UNVERIFIED until done)
 1. The measure: the base, U2, U1 and U4 are all DONE (UNIT-PROOFS.md; runs in `measure/`).
-2. The governing suites. BASE DONE (12:15–13:32 UTC, CONFIRMED): 36 of 833 files / 76 tests red on b340f50a0 (the line's own reds; the list is in scratch `G-base.fails.txt`, to be committed with the tip's diff). TIP running from 13:33 UTC. The set is every test naming a changed module, plus the golden / byte-identity readers: 833
-   files. Run on base and on the tip, then the tip's new reds on each unit archive, to attribute them.
+2. The governing suites, DONE (CONFIRMED). Base 36 files / 76 tests red, tip 41 / 84 (`governing/G-*.fails.txt`).
+   No test green on the base reds on the tip except EIGHT, all in `tests/lint` (registers). Attribution is running on the
+   unit archives (from 15:22 UTC). The goldens were red on the line already (525 of 525 etc.), so the rows were probed per
+   tree (`governing/rows-*.json.gz`, `tools/ptRows.probe.test.js.txt`). Per cause, golden 525: U1 519, U4 12, both 11, U2 0.
+   Espionage fence 360: U1 94, U4 17, both 5. x46 60: U1 12, U4 4, both 2. Tip = union, nothing unexplained.
+   U4's test lost its `it.each` (413c4ba11, re-proven), which cures the lighting each-park red.
 3. Both typechecks; the sizes (build + `tests/build` under VERIFY_DIST=1, base and tip).
 4. The goldens table per cause to the chair. Re-record on the chair's signature only.
 5. The registers by their doors, the lighting census last; `tests/lint` whole once; `128 U1 U2 U4 BUILT <sha>`.

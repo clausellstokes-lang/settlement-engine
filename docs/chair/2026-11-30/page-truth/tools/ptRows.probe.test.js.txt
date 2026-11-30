@@ -1,0 +1,32 @@
+// PAGE-TRUTH 2 scratch probe (never committed): per-row hashes of the golden corpora, written to PT_OUT.
+import { it, beforeAll } from 'vitest';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { goldenCorpus, keyOf } from '../helpers/goldenMasterCorpus.js';
+const sha = (s) => createHash('sha256').update(s).digest('hex');
+function stable(v) {
+  if (v === null || typeof v !== 'object') return JSON.stringify(v) ?? 'null';
+  if (Array.isArray(v)) return `[${v.map(stable).join(',')}]`;
+  return `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${stable(v[k])}`).join(',')}}`;
+}
+beforeAll(async () => { await loadGenerationLawPayloads(); });
+it('rows', () => {
+  const out = { golden: {}, lit: {}, fence: {}, x46: {} };
+  for (const c of goldenCorpus()) {
+    const { _seed, ...cfg } = c; const k = keyOf(c);
+    out.golden[k] = sha(JSON.stringify(generateSettlementPipeline(cfg, null, { seed: _seed, customContent: {} })));
+    out.lit[k] = sha(JSON.stringify(generateSettlementPipeline(birthConfig(cfg), null, { seed: _seed, customContent: {} })));
+  }
+  for (const tier of ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'])
+    for (const route of ['road', 'isolated', 'port', 'crossroads'])
+      for (let i = 0; i < 15; i += 1) {
+        const seed = `SUBw4-fence1-${tier}-${route}-${String(i).padStart(3, '0')}`;
+        out.fence[seed] = sha(stable(generateSettlementPipeline({ settType: tier, tier, tradeRouteAccess: route, culture: 'germanic' }, null, { seed })));
+      }
+  const dark = JSON.parse(readFileSync('tests/fixtures/x46-npc-band-dark-digests.json', 'utf8'));
+  for (const seed of Object.keys(dark)) { const tier = seed.split('-')[2];
+    out.x46[seed] = sha(JSON.stringify(generateSettlementPipeline({ settType: tier, tier }, null, { seed, customContent: {} }))); }
+  writeFileSync(process.env.PT_OUT, JSON.stringify(out));
+}, 1_800_000);
