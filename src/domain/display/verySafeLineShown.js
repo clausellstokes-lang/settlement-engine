@@ -97,3 +97,14 @@ export function verySafeLineShown(text, record, options = {}) {
       : null;
   return sentence ? text.replace(m[0], sentence) : text;
 }
+
+/**
+ * THE CRIME WAVE AS THE PAGE's AUDIENCE SEES IT (THE SURVEY'S JOIN, the twelfth chair's ruling E of 2026-11-30: the SURVEYOR principle,
+ * a shared page reads only what it does not hide). The wave read over the reader's floor alone (`tensionFloorOf`: each live tension
+ * stripped to `TENSION_IDENTITY`, the veil's tension floor, held equal by `tests/security/verySafeLineFloor.test.jsx`), so the reading can
+ * never rest on a field a share may hide. A gate that turns on `crime wave` on a public surface reads it here.
+ * @param {unknown} record the record the page is handed @returns {boolean}
+ */
+export function crimeWaveOnTheFloor(record) {
+  return crimeWaveStands(tensionFloorOf(record));
+}
