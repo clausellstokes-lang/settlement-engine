@@ -194,3 +194,12 @@ Each seat's start prompt is its session's first message (`list_events` on the se
   beside `warPoliticalLoop.js`, for the ids point; both into K8-INVENTORY (iv); the builder re-scans every name comparison
   that picks or truncates; R4's run in flight stands only where an order probe over 1,800 shows 0 towns reaching the tie.
   The reader is asked to judge the split and the inference.
+- 09:48 UTC on 2026-11-30: **K8-13's REACH (READER 124b 2's order probe, all 1,800, 91b09b12e):** `coupContenders`'s first three hang on
+  the name on C 0 and V 2 births (dp-city-34, dp-metropolis-83); `challengers[0]` changes on 1; on the corpora only the two
+  "Contender" rows of the Power tab swap, no sentence moves (the sentence is CONFIRMED on the planted town). The limit's
+  count for `legitimateRemnantOf`: C 83, V 27. Born position holds on every road (0 rows out of place). The six mutants red
+  as ruled. **PRE-RULED to the builder:** the cure may move those two V births (name order against position at birth): if
+  only they move, and only by the contenders' order, it goes on and names them (the chair signs the re-record at the TIP,
+  cause K8-13, 2 of 1,800); any other birth moving stops it.
+- 09:48 UTC on 2026-11-30: (the stop hook) the main checkout has NO uncommitted change (read by an explicit work tree); the hook's warning comes
+  from `core.bare=true`, which waits on the owner's word.
