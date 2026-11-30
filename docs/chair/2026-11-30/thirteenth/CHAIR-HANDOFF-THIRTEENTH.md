@@ -330,3 +330,15 @@ Each seat's start prompt is its session's first message (`list_events` on the se
   SEVENTH active seat, one over the owner's six, by the chair's judgment: the cure of a live leak does not wait behind the
   titles (vetoable). 127b's builder waits for a free seat.
 - CI ON THE LANDING: to be read by job name (the line's four red-by-design jobs expected; the browser job green).
+- 10:48 UTC on 2026-11-30: **K8-14, ON READER 124b 2's INTERIM** (the code of 3095329bd; NOTES-3.md at c5efe6a19). STANDS by its own runs: the
+  six mutants red; TCD-1; the survey merge no evil merge; C dp-city-126's coup arm 0 lines at the tip; born position holds
+  on all 1,800 on every road; no unseated house holds ruler, body, office or form after six passages; its R4 sample of 600
+  births 0 lines outside a class. **TWO HOLES IN THE GUARD (i5), RULED AS TESTS BEFORE "LAND TIP?":** a stray key inside
+  `kind.form.faith` or `.pairs` passes 62 of 62 and reaches the public road (both nested shapes pinned); the eight pinned
+  keys are not every kind the writer tells apart (a table check of the writer's keys over the 61 forms; four mutants red).
+  K8-INVENTORY (iv) gains both sites; at `warPoliticalLoop.js` a stable key exists (the row index): leaving it is the
+  chair's CHOICE for the ids point (the reader's correction of T-6's reason, accepted). The identity class: 29 C towns on
+  the first reader's whole read; 18 of 600 on this one's sample (the "16" was a partial run's). A named R4 class: a new
+  name whose word begins an event's word silences that rite's cause under TRAD-4's word rule.
+  **A SLIP, RECORDED AS THE READER REPORTED IT:** on one commit of its notes branch a pre-commit hook did not run (a
+  mistyped flag); it then ran the hook's own program over that commit: exit 0, no change.
