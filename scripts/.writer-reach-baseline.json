@@ -8,7 +8,7 @@
   "The reviewable slice is computed by RULE (reviewableDark), never hand-listed."
  ],
  "schema": 1,
- "frozenAtSha": "a6471899a404b67f3ce1491dba8ab4b9c72de487",
+ "frozenAtSha": "6fae8bd16da34326df5fe8ebcc5b8f64cfc9c061",
  "charter": "§18.1 WRWALKER Car 1 (HORIZON) — chair-signed vetoably at the INSTR-WRW pre-stage",
  "minRows": 40,
  "corpusMeta": {
@@ -73,11 +73,11 @@
  ],
  "closureSizes": {
   "web-display": 751,
-  "web-transitive": 959,
-  "dossier-pdf": 465,
-  "campaign-pdf": 104,
-  "world-book": 121,
-  "foundry": 364,
+  "web-transitive": 960,
+  "dossier-pdf": 466,
+  "campaign-pdf": 105,
+  "world-book": 122,
+  "foundry": 365,
   "json-export": 10,
   "news": 29
  },
@@ -91,14 +91,14 @@
   "knownShapes": 355
  },
  "scanStats": {
-  "files": 1711,
-  "sites": 40577,
-  "propRead": 38408,
+  "files": 1712,
+  "sites": 40584,
+  "propRead": 38415,
   "elemRead": 0,
   "destructure": 2153,
   "inOp": 16,
   "rGrades": 6262,
-  "nGrades": 981035,
+  "nGrades": 981182,
   "resolvedReceivers": 7037
  },
  "registerDigest": "a22cf1c82bd7f65a70ae86fdcdb40259fb7f88e8ab8f5fa6f3cb76fa828e0290",
