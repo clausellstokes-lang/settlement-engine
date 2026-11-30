@@ -727,3 +727,15 @@ SEATS: seven child seats active and four shard helpers; the leak builders run in
   town, 0 exceptions, with a mutant; said in the TIP as different in kind from 127-4 and 127-6. A word chosen to dodge the
   registry refused again. The seat's miss, owned: the door's `--check` was not run at U3.
 - 13:34 UTC on 2026-11-30: LAND124B 1/4 (058a78fe3: 12 failing of 10,320) and 3/4 (6f09bd26e: 26 of 11,091) are in; 2/4 and 4/4 running.
+- 13:39 UTC on 2026-11-30: **"LAND TIP? 124b 2277c2281"** (K8-18: tests only over eff69dc72; two cases, the reader's two mutants red; the
+  lighting register by its door, titles 32,511 to 32,513): to READER 124b 2 for its FINAL. Shards 2/4 and 4/4 still running.
+- 13:39 UTC on 2026-11-30: **THE BUILT 6h HOLDS THE LEAK READER's OWN TEST** (86ef32033): the campaign member page through the real
+  `fetchGalleryMap` and `CampaignWorldView` on four towns (2, 4, 8, 6 default-hidden houses): names and descriptions
+  printed 0; the FETCH still returns all 20 (the projection is in the view: a map import carries what it carried); the
+  party link 0; a marked gallery share 0; a share older than the veil unchanged. Its 4 mutants killed; 5 of the reader's 6.
+  **THE SENTENCES AS THEY PRINT** are in `UNITS-REMAINING.md` item 21 (the party link bar gains "Players who open this link
+  do not see the houses the town hides by default, such as criminal houses."; the campaign option gains two sentences).
+  **TWO CORRECTIONS BY THE READER TO THE CHAIR's BRIEF, taken (items 19, 20):** the old site on 204 does NOT break the
+  gallery (only the named window); what breaks every read is undoing 204 with the helpers dropped before the three old
+  bodies are re-applied. And 6h is NOT revertable by one commit: its revert reds the lighting census, which every later unit
+  refreezes: the recipe is "revert, then refreeze the census by its door", proven on the final tip.

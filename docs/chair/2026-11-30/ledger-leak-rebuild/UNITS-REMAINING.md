@@ -143,3 +143,30 @@ clean temporary worktree of the commit and removed it after). No edge bundle reb
 18. Hold 6h to the reader's test: the projection must sit in the VIEW, not inside `fetchGalleryMap`
     (`store/galleryImportMap.js` calls the same fetch: a map import must still carry what it carried). If the reader finds
     it inside the fetch, that is a cure for the seat that holds 6f.
+
+## ADDED 13:40 UTC, FOR 6f (the reader's corrections to this brief, each executed; they SUPERSEDE items 5, 7 and 15 where they differ)
+19. **ITEM 7 CORRECTED: TWO DIFFERENT THINGS WERE JOINED.** (a) THE OLD SITE ON 204 (the site rolled back while 204 stays;
+    or a tab left open) does NOT break the gallery: every read works; what goes wrong is item 2's window (the engine's
+    "backed by" line and crisis cast printed where the DM typed his own; an importer's Revert wiping an imported edited
+    field). (b) WHAT BREAKS EVERY GALLERY READ is undoing 204 ITSELF in the wrong order: its `@rollback` says re-apply the
+    three old bodies (of 189, 093 and 147) FIRST, THEN drop the seven helpers; dropped first, the sanitizer and
+    `get_gallery_dossier` fail on every call ("function public._gallery_carry_canonical_words(jsonb, jsonb) does not
+    exist"). THE NOTE's UNDO, in plain words: to undo the SITE, redeploy the previous build and leave 204 where it is:
+    nothing breaks, readers see the two lines wrong until the cure's site is back, the wire stays clean. To undo 204 (only
+    if a function itself fails): the three old bodies first, the seven drops last, never the reverse; after it the frozen
+    DM-wide copies are readable again.
+20. **6h IS NOT REVERTABLE BY ONE COMMIT (items 5 and 15 corrected).** Reverting 7399f1b54 alone reds the lighting census
+    (1 of 240); with its census commit 86ef32033 it is green; and every later unit refreezes that same baseline on top. So
+    the note says: "to drop 6h: revert its commit, then refreeze the lighting census by its own door (the command), then
+    run these tests", and the seat PROVES that recipe on a scratch copy of the FINAL tip. 6i's and 6m's cases stay out of
+    6h's test file (`ledgerLeakPartyAndCampaign.test.jsx`).
+21. THE TWO SENTENCES AS 6h SHIPPED THEM (rendered by the reader), for "NEW WORDS ON THE SHARE SCREEN": the party link bar:
+    "Only people with this exact link can open it. It never appears in the public gallery. Rotate the link to revoke every
+    copy you've shared. Players who open this link do not see the houses the town hides by default, such as criminal
+    houses." (the last sentence is new). "Map and campaign", under its old helper: "Anyone who opens the shared map can
+    open the public page of every settlement on it, including ones you have not published. Visitors who open a settlement
+    on the shared map do not see the houses it hides by default, such as criminal houses." (both new). Item 11's extra
+    sentence is therefore ALREADY SHIPPED. Say also that more than houses is hidden there (criminal services, the shadow
+    economy, a criminal faction's depth).
+22. ALSO GAINED BY 6h, say it: the campaign member page now passes the client's `toPublicSafe`, so it no longer prints the
+    server's answer raw before 204 is applied.
