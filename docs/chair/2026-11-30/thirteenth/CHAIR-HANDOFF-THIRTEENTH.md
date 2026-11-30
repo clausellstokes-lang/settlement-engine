@@ -1205,3 +1205,12 @@ priest" once). The builder's births bound was false on the page (the record diff
 RULING 127-20: `cardHatsOf` decides by the face key; the title guard widened to see a variable compared through a
 helper; the bound re-measured on the rendered page for every woman holder of a minted title. Then one more tip, the
 shards a third time, the reader's delta.
+
+## 19:50 UTC: `TIP? 124d` 83a2faaa2 (K12-S9, S10, S11); TO READER 124d FOR THE DELTA AND FOUR SHARDS LAND124D2
+The AI copy on the 263, line / tip / record: the card differs from the record 0/0/0 after each act; sentences with
+no key pointing at the namesake 75/0/0 on the line, 0/0/0 at the tip; stale under the old bracketed name after the
+drop and a free name: the line 0, the tip 77 (K12-S9's tip: 1,010), the record 77; put-back byte for byte: the line
+52, the tip 253, the record 262. K12-S11 as measured: 935 of the 1,010 were the person's own edges, now moved by
+the edge's own keys (`personRename.js :: personAiCopyRules`); 0 were goals, so that arm was not built. K12-S10:
+probe 17 named (L2c), rule 3 and L2b corrected; N21, N9, V7 red. tests/lint whole 3,458 of 3,462 (the line's 4).
+First paint against the line +947 raw / +591 gzip / +526 Brotli (the reader re-measures; the chair signs after).
