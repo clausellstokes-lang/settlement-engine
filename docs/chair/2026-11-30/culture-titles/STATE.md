@@ -1,24 +1,29 @@
-# CULTURE-TITLES 2: STATE at 12:58 UTC on 2026-11-30 (`date -u`). BUILDING 127 PROPER (rulings 127-2 to 127-5)
+# CULTURE-TITLES 2: STATE at 13:35 UTC on 2026-11-30 (`date -u`). BUILDING 127 PROPER (rulings 127-2 to 127-8)
+
+Every ruling, verbatim: RULINGS-127.md (beside this file).
 
 ## LANDED AND PUSHED (CONFIRMED: red first, mutant run red, pins re-pointed by meaning and named)
 - **U1**, arm A and arm B (75a2b3356, 394022c68), plus arm B's shrink-only allowances (103b52dc8): 17 entries; 127b 1, 127c 16.
-- **U2**, the honorific pools (6621eab35).
+- **U2**, the honorific pools (6621eab35). NOT display only: 132 villages move, every moved line a woman priest's tie row "the priest" -> "the priestess". Its pin was red since U2; re-pointed and declared at c39b3d464.
 - **U4**, the Faith tab (c53514eec). The register was moved by hand under 127-4: 4 out, 3 in.
 - **U5**, the house-name seam (89d87abda; its phone-floor pin 09eb932d5). 199 births.
-- **U6a**, the income seam (464e608a4).
-- **U3 (i)**, the birth matchers read the face key (9d0eb9b1c, 69cbc5d42). 11 sites. With the forms unchanged, births are byte-equal 1,800/1,800.
+- **U6a**, the income seam (464e608a4). Its walker row was banked by hand under 127-6 (5f9cb40e0): the widened register is 4 out and 4 in against b340f50a0.
+- **U3 (i)**, the birth matchers read the face key (9d0eb9b1c, 69cbc5d42; and the tie draw's key, 1058b9c47). 12 sites. With the forms unchanged, births are byte-equal 1,800/1,800.
+- **U3 (ii)**, the six forms (e1c7c5ddc). 984 births move, 0 towns beyond the phrases. 127-8's diagnosis (`clergy`) was MINE and wrong (it was the tie key); the chair has been told.
+
+## IN THE TREE, NOT COMMITTED
+- `CULTURE_TRUE_127_FACES` becomes the keys of one `CULTURE_TRUE_127_FORMS` block. This cures the walker's fresh hit "the granary reeve" honestly; births and tests are being proved.
 
 ## HELD, waiting on the chair
-- **U3 (ii), the six forms.** Uncommitted in the tree (`holderTitleForms.js`). 984 births move. 5 towns move beyond the phrases, all relationship prose, because the ties' draw door reads the printed "(the chief priest)" (`clergy`). STOP sent at about 12:55; I recommend r1.
-- **U6b, the government names: STOP.** "Church Council" and "Ecclesiastical Council" are inside 4 edge bundles (`supabase/functions/_shared/*Bundle.js`). Sent at about 12:30.
-- **U6a's walker row** ("Temple Tithes & Rents") was asked at about 12:05.
+- **The walker's 3 fresh hits**, U3's form values "the senior priest", "the chief priest", "the granary keeper": presumedThings.walker is RED on the branch until ruled. I recommend r1: bank them by hand with a named births test. Asked at about 13:30.
+
+## NEXT
+U6b (g1) under 127-5 and 127-7 (the alias table in a module the edge entries include; a test per door; the four bundle lines; the release line). Then: ask the chair for the line's hash and merge it; arm B walks the voices' quotes; first paint at the tip against 1,205,770 B; goldens named; `TIP? 127 <sha>`.
 
 ## MEASURED
 - First paint at b340f50a0: 1,205,770 B raw (my BFS over dist, which is `vendorPdfLazy.test.js`'s own; tool `closure.mjs` in the scratchpad).
+- Births holding a woman headman, "the chief" (127-8, named, not built): 7 (C 1 hamlet, V 6 hamlets).
 - Pre-existing reds at b340f50a0 (not mine): goldens, pinned corpora, hookThemeDraws, institutionBudgetPromise, proseComposed, the lighting census, dossierProseManifest, safetyReaderBytes.
-
-## NEXT
-The rulings. Then: merge the line (ask the chair for its hash); arm B walks the voices' quotes; first paint at the tip; `TIP? 127 <sha>`.
 
 ---
 
