@@ -1,0 +1,24 @@
+# K8-13: WHICH BIRTHS REACH coupContenders' TIE, AND THE BIRTHS AT THE CURE (RENAME-BUILD 4; taken Mon Nov 30 10:23:50 UTC 2026)
+# THE PROBE (tools/tieprobe-harness.jsx, bundled by tools/build-tie.mjs at 15752960f): the coup field computed twice, its last key (the
+# born position) read forward and REVERSED; where the two fields differ (rows or order), a tie among the first three decides, so the
+# name order could have. On the born town and after the world pulse's coup by the strongest open power (R4's coup).
+# Its negative control: the reader's plant (C dp-metropolis-7, C dp-town-21, the two leaders made to tie): reached on both, born and after the coup.
+# All 1,800 (K8-13-order-probe.jsonl.gz):
+#   C: 900 births, 0 errors; born 0 reach; after the coup (647 coups) 0 reach.
+#   V: 900 births, 0 errors; born 2 reach (dp-city-34, dp-metropolis-83); after the coup (630 coups) the same 2; challengers[0] itself
+#      changes on 1 (dp-city-34). The same towns and figures as READER 124b 2's order probe (the chair's addendum of 09:48 UTC).
+#
+# BIRTHS (tools/births-harness.jsx, the born record's sha1, R4's bornSha), 1,800 each:
+#   the cure 15752960f vs the line b340f50a0: 0 of 1,800 differ (C 0, V 0; dp-city-34 and dp-metropolis-83 included).
+#   the R4 tip 3095329bd (R4's own bornSha) vs the line b340f50a0: 0 of 1,800 differ.
+#   So the cure moves no born record and no golden: on both tie towns the born roster's position order equals its name order.
+#
+# R4 RE-RUN ON THE TWO TOWNS at 15752960f (tools/r4f-harness.jsx, the same harness), against the same rows at 3095329bd:
+#   V dp-city-34: the main arm byte-equal to 3095329bd's (and to the R4 run's line); its coup arm here 'kept' on both trees.
+#   V dp-metropolis-83: the moved lines are the SAME SET on both trees (owner and shared Systems/Power; classified: 6 owner lines,
+#   the name itself 4, the doubled article 2; 0 residual), and only their ORDER differs: the renamed page's two tied Contender rows
+#   print, at 3095329bd, 'The Pewter Compact' (born The Clergy Alliance) before 'The Vellum Compact' (born People's Council), the
+#   name order; at the cure, Vellum before Pewter, the born page's order (People's Council, The Clergy Alliance). That is the cure,
+#   on a corpus birth: the owner's and the shared Power tab keep the contenders' order under the rename. R4's set comparison could not
+#   see an order, so R4's figures are unchanged by it.
+#   R4's lines on 3095329bd stand for the other 1,798 births (the probe names no other).
