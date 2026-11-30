@@ -1,0 +1,62 @@
+/** @vitest-environment jsdom */
+// POINT 124e U3 PROOF PROBE (POWER-CASCADE): the voices' lines on the owner's page (voicePlanOf, owner) and in the printed
+// document's plan (printedQuotesOf), on each birth and on the same town with EVERY power renamed through the store's own
+// action (renameFactionImpl over an immer store, the names of RENAME-BUILD 4's voiceset harness). A town MOVES when any card's
+// quote differs: its speaker, its line, or its words once each new name is put back to the born one. Every STEP-th birth.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { produce } from 'immer';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { withPublicProse } from '../../src/domain/display/publicProse.js';
+import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
+import { resolveFactionForRename } from '../../src/domain/factionRename.js';
+import { renameFactionImpl } from '../../src/store/settlementRenameHelpers.js';
+import { voicePlanOf, printedQuotesOf } from '../../src/domain/voices/voicePlan.js';
+import { powerNameAfterArticle, powerSentenceName } from '../../src/data/people/powerSentenceName.js';
+
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const stamp = (t) => withPublicProse(t, composePublicProse(t));
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const ADJ = ['Ashen', 'Cobalt', 'Umber', 'Vellum', 'Saffron', 'Pewter', 'Russet', 'Sable', 'Ochre', 'Indigo', 'Hazel', 'Tawny', 'Slate', 'Amber', 'Briar', 'Cinder', 'Dusk', 'Fallow', 'Gilt', 'Heron'];
+const NOUN = ['Compact', 'Accord', 'Concord', 'Covenant'];
+const wordName = (i) => `The ${ADJ[i % ADJ.length]} ${NOUN[Math.floor(i / ADJ.length) % NOUN.length]}`;
+function storeOf(rec) { let state = { settlement: clone(rec), phase: 'draft', savedSettlements: [], activeSaveId: null }; return { get: () => state, set: (fn) => { state = produce(state, fn); } }; }
+async function renameEvery(rec) {
+  const st = storeOf(rec); const n = (rec.powerStructure?.factions || []).length; const pairs = [];
+  for (let i = 0; i < n; i++) { const r = resolveFactionForRename(st.get().settlement, i); if (!r) continue; await renameFactionImpl(st.get, st.set, i, wordName(i)); pairs.push([r.currentName, wordName(i)]); }
+  return { rec: st.get().settlement, pairs };
+}
+/** a power's card under the power it stands for (its position), whichever id the tree gives it */
+const linesOf = (rec) => {
+  const vp = voicePlanOf(rec, { audience: 'owner' });
+  const roster = (rec.powerStructure?.factions || []).map((f) => String(f.faction ?? f.name ?? ''));
+  const posOf = new Map(vp.cards.filter((c) => c.kind === 'power').map((c) => [c.id, roster.indexOf(String(c.label ?? ''))]));
+  const key = (kind, id) => (kind === 'power' ? `power@${posOf.get(id)}` : `${kind}:${id}`);
+  const page = {}; for (const q of vp.quotes.values()) page[key(q.kind, q.id)] = { who: q.speaker.id, line: q.lineId, text: q.text, liar: q.liar ? q.liar.inTruth : null };
+  const printed = {}; for (const [k, v] of Object.entries(printedQuotesOf(rec))) { const at = k.indexOf(':'); printed[key(k.slice(0, at), k.slice(at + 1))] = `${v.name}|${v.text}`; }
+  return { page, printed };
+};
+/** every printed form of each new name back to the old one's */
+const back = (t, pairs) => { let s = String(t ?? ''); for (const [o, n] of pairs) for (const [fo, fn] of [[`the ${powerNameAfterArticle(o)}`, `the ${powerNameAfterArticle(n)}`], [`The ${powerNameAfterArticle(o)}`, `The ${powerNameAfterArticle(n)}`], [o, n], [powerSentenceName(o), powerSentenceName(n)]]) s = s.split(fn).join(fo); return s; };
+
+it('u3r', async () => {
+  await loadGenerationLawPayloads();
+  const STEP = Number(process.env.STEP || 3); const FROM = Number(process.env.FROM || 0); const TO = Number(process.env.TO || 1e9);
+  for (const K of (process.env.KS || 'C,V').split(',')) {
+    const plan = JSON.parse(readFileSync(K === 'C' ? process.env.PLANC : process.env.PLANV, 'utf8'));
+    for (let i = FROM; i < plan.length && i < TO; i += STEP) {
+      const born = generateSettlementPipeline(birthConfig(plan[i].config), null, { seed: plan[i].seed, customContent: {} });
+      const B = linesOf(stamp(born));
+      const { rec, pairs } = await renameEvery(born);
+      const R = linesOf(stamp(rec));
+      const moved = []; const movedPrinted = [];
+      for (const k of new Set([...Object.keys(B.page), ...Object.keys(R.page)])) {
+        const a = B.page[k]; const b = R.page[k];
+        if (!a || !b || a.who !== b.who || a.line !== b.line || a.text !== back(b.text, pairs) || a.liar !== (b.liar === null ? null : back(b.liar, pairs))) moved.push([k, a ? `${a.who}|${a.text}`.slice(0, 120) : null, b ? `${b.who}|${b.text}`.slice(0, 120) : null]);
+      }
+      for (const k of new Set([...Object.keys(B.printed), ...Object.keys(R.printed)])) if (B.printed[k] !== back(R.printed[k], pairs)) movedPrinted.push(k);
+      say({ K, seed: plan[i].seed, quotes: Object.keys(B.page).length, moved: moved.length, movedPrinted: movedPrinted.length, ex: moved.slice(0, 3) });
+    }
+  }
+}, 7_200_000);

@@ -1,0 +1,33 @@
+// POINT 124e U3 MEASURE (POWER-CASCADE): the voices' quotes of every birth of plan-C and plan-V (the owner's plan: the page's
+// cards and the printed document's `printedQuotesOf`), one line a birth, each quote under a key that names its card by
+// what it IS (a power card by its born position and its name, every other card by its own id), so two trees whose power
+// card ids differ can be compared card for card. Run on the line and on a tree whose power card id is re-keyed.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { voicePlanOf, printedQuotesOf, OWNER_AUDIENCE } from '../../src/domain/voices/voicePlan.js';
+
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+
+it('u3', async () => {
+  await loadGenerationLawPayloads();
+  const STEP = Number(process.env.STEP || 1); const FROM = Number(process.env.FROM || 0); const TO = Number(process.env.TO || 1e9);
+  for (const K of (process.env.KS || 'C,V').split(',')) {
+    const plan = JSON.parse(readFileSync(K === 'C' ? process.env.PLANC : process.env.PLANV, 'utf8'));
+    for (let i = FROM; i < plan.length && i < TO; i += STEP) {
+      const born = generateSettlementPipeline(birthConfig(plan[i].config), null, { seed: plan[i].seed, customContent: {} });
+      const roster = (born.powerStructure?.factions || []).map((f) => String(f.faction ?? f.name ?? ''));
+      const vp = voicePlanOf(born, { audience: OWNER_AUDIENCE });
+      // a power card's key: the power it stands for, whichever id the tree gives it
+      const powerOfId = new Map(vp.cards.filter((c) => c.kind === 'power').map((c) => [c.id, String(c.label ?? '')]));
+      const keyOf = (kind, id) => (kind === 'power' ? `power@${roster.indexOf(powerOfId.get(id) ?? '')}:${powerOfId.get(id)}` : `${kind}:${id}`);
+      const page = {};
+      for (const q of vp.quotes.values()) page[keyOf(q.kind, q.id)] = `${q.speaker.id}|${q.lineId}|${q.text}${q.liar ? '|LIAR' : ''}`;
+      const printed = {};
+      for (const [k, v] of Object.entries(printedQuotesOf(born))) { const at = k.indexOf(':'); printed[keyOf(k.slice(0, at), k.slice(at + 1))] = `${v.name}|${v.text}`; }
+      const powerIds = vp.cards.filter((c) => c.kind === 'power').map((c) => c.id);
+      say({ K, seed: plan[i].seed, roster, powerIds, page, printed });
+    }
+  }
+}, 7_200_000);
