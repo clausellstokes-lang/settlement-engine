@@ -1014,3 +1014,21 @@ NOT CURED, named in the note: the server answers the live chronicle to a direct 
 import show today's town; a house's name in prose (the narration half unverified); the hook does not hold the saved
 switch itself; the old-tab window after a deploy; hand-set eyes do not reach the party link or the campaign map;
 NEW named limit: the printed-name matcher can over-withhold a line where a cut name is a common word.
+
+## 16:35 UTC: 127: RULING 127-15 SIGNED; THE FOUR SHARDS ON 78bb04c47: 35 NEW REDS
+127-13 delta (the builder's 6d7d81fa6, superseded): the eight classifiers through `governmentMatchName`; a ninth
+found (`voices/cardIds.js :: powerCardId`); the guard; births 17, all inside the 45.
+SIGNED 127-15 (the words under 127-14; THE OWNER'S VETO): the dean and the bishop as now (the senior / chief priest,
+priestess); the priest gains the mint form "the priestess" (140 births: C 70, V 70); the elder priest gains "the
+elder priestess"; the ladders' neutral words (Druid, Imam, Tlamacazqui, Purohit, Shaman) and the Norse Godi / Gydja.
+The honorific's sex is read from the STORED title only; the veil untouched. SCOPE (s1): the older faces whose pool
+is gendered and whose title is not (innkeeper Landlord/Landlady, monarch, midwife, and others) pre-date 127: a
+named, shrink-only list in arm B with counts, for a later point.
+THE SHARDS LAND127 on 78bb04c47 (branches lane/shard-land127-{1..4}of4-2026-11-27): 17+1 suite error, 12, 31+1, 33
+= 95 lines. By name against the line's 60: all 60 present, 0 gone, 35 NEW: LAND127-NEW-REDS.tsv beside this file.
+Registers not current (writerReach 9, proseFamilyContract 4, proseWiringCensus 2, lighting, observed-shape,
+factLayers, mutation manifest), two walker suites that fail to load (newsHeadlineContract, newsVoiceContract), and
+behaviour tests (sessionMode "church", bar8People, goalSentencesOnceInTown 3, resolveCrisisCast TypeError,
+tailTies4Batch2, dossierPhoneFloorAllViews 2, pageCensus, journalPrintsTheTabsLeaf, worldFactRederive,
+negativeAssertionAnchor 2). The builder's tip table did not show them. RULING 127-16: every one is answered before
+the next tip (cured, a register moved by its own door, or a pin re-pointed with its reason put to the chair once).
