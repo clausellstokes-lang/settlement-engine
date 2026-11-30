@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-07T00:23:34.529Z",
+  "generatedAt": "2026-11-30T09:23:40.671Z",
   "entry": "src/domain/aiGrounding.js",
-  "sourceHash": "2fb1ca77d8257327",
+  "sourceHash": "ccc95aa8bc13e9da",
   "inputs": [
     "src/data/constants.js",
     "src/data/entityTags.js",
