@@ -1527,6 +1527,13 @@ export default defineConfig({
           // sample tables, …) ride 'data-lazy' and are fetched with whichever
           // lazy chunk first imports them. Derived, not curated — see
           // computeEagerDataModules above. @enforced-by vendorPdfLazy.test.js.
+          // S-G1, THE CHAIR's RULING V-8 (8) (22:14 UTC 2026-11-28): THE VOICES' LINES RIDE A CHUNK OF THEIR OWN. As
+          // unpinned data they fell through to 'data-lazy' (+130 kB), which 140-odd lazy chunks statically import, so every
+          // one of them fetched the quoted speech with it. Pinned here, only the plan's chunk (`domain/voices/voicePlan.js`,
+          // the one importer the importers' guard allows) imports them; the two files import nothing, so no unassigned
+          // module folds in. @guarded-by tests/build/voicesLinesChunk.test.js
+          if (id.includes('/src/data/voices/'))
+            return 'voices-lines';
           if (id.includes('/src/data/'))
             return isEagerData(id) ? 'data' : 'data-lazy';
         },

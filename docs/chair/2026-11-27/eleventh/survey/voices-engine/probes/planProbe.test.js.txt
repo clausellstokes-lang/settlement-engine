@@ -1,0 +1,29 @@
+/** @vitest-environment node */
+// SCRATCH (VOICES-ENGINE, never committed): birth each plan row as the record's harness does and plan it; one JSON line
+// a town. env: PLAN (json path), FROM, TO (row slice), OUT (jsonl path, appended).
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+it('probe', async () => {
+  const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+  const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+  const vp = await import('../../src/domain/voices/voicePlan.js');
+  await dens.loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8')).slice(Number(process.env.FROM || 0), Number(process.env.TO || 1e9));
+  for (const row of plan) {
+    const g = (globalThis.__giveBack = { pre: 0, preEffective: 0, loop: 0, loopEffective: 0 });
+    let line;
+    try {
+      const s = pipe.generateSettlementPipeline(dens.birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const p = vp.voicePlanOf(s, { audience: vp.OWNER_AUDIENCE });
+      const npcById = new Map((s.npcs || []).map((n) => [String(n.id), n]));
+      line = {
+        seed: row.seed, size: row.size, giveBack: { ...g },
+        quotes: [...p.quotes].map(([k, q]) => ({ k, tab: q.tab, lineId: q.lineId, text: q.text, sp: q.speaker.id, temper: q.speaker.temper, liar: !!q.liar,
+          disp: npcById.get(q.speaker.id)?.presentation?.disposition || null })),
+        outcome: Object.fromEntries(p.outcome), speakers: Object.fromEntries(p.speakers), order: p.order,
+        cards: p.cards.map((c) => ({ k: `${c.kind}:${c.id}`, kind: c.kind, tab: c.tab, state: c.state, pools: c.pools, weight: c.weight, power: c.power, label: c.label })),
+      };
+    } catch (e) { line = { seed: row.seed, error: String(e?.stack || e).slice(0, 400) }; }
+    appendFileSync(process.env.OUT, JSON.stringify(line) + '\n');
+  }
+}, 7_200_000);

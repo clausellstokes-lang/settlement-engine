@@ -1,0 +1,18 @@
+# usage: collect.py FILE LINE ITEMS ITEMVAR PRELUDE LABEL
+# Converts the `for (...) {` loop at LINE (1-based) into collectSeedFailures(ITEMS, (ITEMVAR) => { PRELUDE ... });
+# then expectNoSeedFailures(...). The loop's closing brace is the first later line at the same indent that is exactly '}'.
+import sys
+f, line, items, itemvar, prelude, label = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5], sys.argv[6]
+L = open(f).read().split('\n')
+i = line - 1
+head = L[i]
+assert head.lstrip().startswith('for (') and head.rstrip().endswith('{'), head
+ind = head[:len(head) - len(head.lstrip())]
+j = next(k for k in range(i + 1, len(L)) if L[k] == ind + '}')
+name = sys.argv[7] if len(sys.argv) > 7 else f"failures{line}"
+L[j] = ind + '});\n' + ind + f"expectNoSeedFailures({name}, {label!r});"
+new = [ind + f'const {name} = collectSeedFailures({items}, ({itemvar}) => {{']
+if prelude: new.append(ind + '  ' + prelude)
+L[i:i + 1] = new
+open(f, 'w').write('\n'.join(L))
+print('converted', f, line, '->', j + 1)

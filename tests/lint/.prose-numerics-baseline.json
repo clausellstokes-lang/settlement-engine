@@ -13,7 +13,7 @@
   },
   {
     "path": "src/components/OutputContainer.jsx",
-    "line": 986,
+    "line": 995,
     "category": "floatInterpolation",
     "snippet": "{displayProgress || 'Regenerating\\u2026'}"
   },
@@ -319,13 +319,13 @@
   },
   {
     "path": "src/components/new/npcComponents.jsx",
-    "line": 165,
+    "line": 167,
     "category": "floatInterpolation",
     "snippet": "{rel.strength}"
   },
   {
     "path": "src/components/new/npcComponents.jsx",
-    "line": 171,
+    "line": 173,
     "category": "floatInterpolation",
     "snippet": "{rel.tension}"
   },
@@ -409,25 +409,25 @@
   },
   {
     "path": "src/components/new/tabs/power/PowerStrata.jsx",
-    "line": 285,
+    "line": 301,
     "category": "floatInterpolation",
     "snippet": "`${r.name}: ${pct} percent (power ${r.power})`"
   },
   {
     "path": "src/components/new/tabs/power/PowerStrata.jsx",
-    "line": 285,
+    "line": 301,
     "category": "percentToken",
     "snippet": "`${r.name}: ${pct} percent (power ${r.power})`"
   },
   {
     "path": "src/components/new/tabs/power/PowerStrata.jsx",
-    "line": 287,
+    "line": 303,
     "category": "floatInterpolation",
     "snippet": "{pct}"
   },
   {
     "path": "src/components/new/tabs/power/PowerStrata.jsx",
-    "line": 339,
+    "line": 355,
     "category": "floatInterpolation",
     "snippet": "{r.power}"
   },
@@ -523,7 +523,7 @@
   },
   {
     "path": "src/components/session/SessionMode.jsx",
-    "line": 404,
+    "line": 412,
     "category": "floatInterpolation",
     "snippet": "{n?.power || 0}"
   },
@@ -1033,7 +1033,7 @@
   },
   {
     "path": "src/pdf/sections/HistoryFounding.jsx",
-    "line": 388,
+    "line": 392,
     "category": "floatInterpolation",
     "snippet": "{Math.round(min + span * p)}"
   },
@@ -1045,19 +1045,19 @@
   },
   {
     "path": "src/pdf/sections/NotableNPCs.jsx",
-    "line": 184,
+    "line": 186,
     "category": "floatInterpolation",
     "snippet": "{npc.power}"
   },
   {
     "path": "src/pdf/sections/NotableNPCs.jsx",
-    "line": 332,
+    "line": 336,
     "category": "floatInterpolation",
     "snippet": "{npc.power}"
   },
   {
     "path": "src/pdf/sections/NotableNPCs.jsx",
-    "line": 385,
+    "line": 389,
     "category": "floatInterpolation",
     "snippet": "{npc.power}"
   },
@@ -1081,13 +1081,13 @@
   },
   {
     "path": "src/pdf/sections/PowerStructure.jsx",
-    "line": 103,
+    "line": 105,
     "category": "floatInterpolation",
     "snippet": "{p.criminalCapture.score}"
   },
   {
     "path": "src/pdf/sections/PowerStructure.jsx",
-    "line": 237,
+    "line": 239,
     "category": "floatInterpolation",
     "snippet": "{f.power}"
   },

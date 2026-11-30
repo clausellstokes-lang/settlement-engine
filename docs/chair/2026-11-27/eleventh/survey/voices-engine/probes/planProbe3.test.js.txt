@@ -1,0 +1,56 @@
+/** @vitest-environment node */
+// SCRATCH (VOICES-ENGINE): per town: (a) every no-speaker card classified: no lawful unexcluded person at all / someone
+// could say a line (so spent) / candidates but none could say (a LINE GAP: the first candidate's temper, mouths, stage);
+// (b) every seat power card's Government houses' catalogue ids and the quote; (c) every power card that is no one body
+// and its quote. env: PLAN, OUT.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+it('probe3', async () => {
+  const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+  const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+  const vp = await import('../../src/domain/voices/voicePlan.js');
+  const { isLawfulSpeaker } = await import('../../src/domain/voices/cardsOf.js');
+  const { cardAdmits } = await import('../../src/domain/voices/cardWords.js');
+  const { SAID_LINES } = await import('../../src/data/voices/saidLines.js');
+  const { declarationAdmits, declarationOf } = await import('../../src/domain/facts/factVocabulary.js');
+  const { factsOf } = await import('../../src/domain/facts/factsOf.js');
+  await dens.loadGenerationLawPayloads();
+  const STAGES = ['no line takes this mouth', 'no version in this temper', 'a card word refuses', 'a slot the card cannot fill', 'the record refuses a need', 'could say a line'];
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8')).slice(Number(process.env.FROM || 0), Number(process.env.TO || 1e9));
+  for (const row of plan) {
+    let line;
+    try {
+      const s = pipe.generateSettlementPipeline(dens.birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const p = vp.voicePlanOf(s, { audience: vp.OWNER_AUDIENCE });
+      const ctx = p.cards.context; const facts = factsOf(s);
+      const reach = (c, n, tier0) => {
+        let stage = 0; const mouths = new Set(); const words = new Set(); const refused = new Set();
+        for (const l of c.pools.flatMap((x) => SAID_LINES[x] || [])) {
+          for (const t of l.speaker || []) if (vp.speakerAdmits([t], n, c, ctx, tier0)) mouths.add(t);
+          if (!vp.speakerAdmits(l.speaker || [], n, c, ctx, tier0)) continue; stage = Math.max(stage, 1);
+          const v = l.versions[vp.temperOf(n)]; if (l.ineligible || !v || v.ineligible) continue; stage = Math.max(stage, 2);
+          if (!cardAdmits(v, c)) { for (const w of [...(v.card || []), ...(v.cardNot || []).map((x) => `not ${x}`), ...(v.power || [])]) words.add(w); continue; } stage = Math.max(stage, 3);
+          if (vp.filled(v.text, c.fill) === null) continue; stage = Math.max(stage, 4);
+          const d = declarationAdmits(declarationOf({ needs: [...(l.needs || []), ...(v.needs || [])], excludes: [...(l.excludes || []), ...(v.excludes || [])], crisis: [...(l.crisis || []), ...(v.crisis || [])] }), facts);
+          if (!d.admitted) { for (const r of d.refused || []) refused.add(String(r)); continue; } stage = 5;
+        }
+        return { stage, mouths: [...mouths], words: [...words], refused: [...refused] };
+      };
+      const noSpeaker = [];
+      for (const c of p.cards) {
+        const k = `${c.kind}:${c.id}`;
+        if (p.outcome.get(k) !== 'no-speaker') continue;
+        const cand = []; const seen = new Set();
+        c.tiers.forEach((people, t) => people.forEach((n) => { const id = String(n.id); if (seen.has(id) || !isLawfulSpeaker(n) || c.exclude.has(id)) return; seen.add(id); cand.push({ id, tier: t, temper: vp.temperOf(n), ...reach(c, n, t === 0) }); }));
+        const could = cand.filter((x) => x.stage >= 5);
+        noSpeaker.push({ k, pools: c.pools, label: c.label, catalogId: c.catalogId, kind: !cand.length ? 'no lawful person' : could.length ? 'spent (someone could say a line)' : 'LINE GAP',
+          first: !could.length && cand[0] ? { ...cand[0], stage: STAGES[cand[0].stage] } : null, candidates: cand.length });
+      }
+      const gov = (s.institutions || []).filter((i) => i && i.category === 'Government').map((i) => String(i.catalogId || `(no id) ${i.name}`));
+      const seat = p.cards.filter((c) => c.kind === 'power' && /^seat-/.test(c.state)).map((c) => { const q = p.quotes.get(`power:${c.id}`); return { k: `power:${c.id}`, state: c.state, label: c.label, gov, lineId: q?.lineId || null, text: q?.text || null }; });
+      const noBody = p.cards.filter((c) => c.kind === 'power' && c.body === false).map((c) => { const q = p.quotes.get(`power:${c.id}`); return { k: `power:${c.id}`, state: c.state, label: c.label, outcome: p.outcome.get(`power:${c.id}`), lineId: q?.lineId || null, text: q?.text || null }; });
+      line = { seed: row.seed, noSpeaker, seat, noBody };
+    } catch (e) { line = { seed: row.seed, error: String(e?.stack || e).slice(0, 500) }; }
+    appendFileSync(process.env.OUT, JSON.stringify(line) + '\n');
+  }
+}, 7_200_000);

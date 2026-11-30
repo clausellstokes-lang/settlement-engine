@@ -1,0 +1,13 @@
+#!/bin/sh
+# chain.sh : for each COMMIT:PROBE, check the scratch worktree out at COMMIT and run PROBE on C and V
+cd /home/user/scratch
+for spec in "$@"; do
+  c=${spec%%:*}; pr=${spec##*:}
+  git checkout -q -- . 2>/dev/null; git checkout -q --detach "$c" || { echo "CHECKOUT FAIL $c"; continue; }
+  for corp in C V; do
+    out=/tmp/claude-0/sp/probe/m-$c-$corp.jsonl; rm -f "$out"
+    PLAN=/tmp/claude-0/sp/probe/plan-$corp.json OUT=$out npx vitest run tests/zz/$pr.test.js > /tmp/claude-0/sp/probe/m-$c-$corp.log 2>&1
+    echo "$c $corp $pr exit $? lines $(wc -l < $out) errors $(grep -c '"error"' $out)"
+  done
+done
+echo CHAIN DONE

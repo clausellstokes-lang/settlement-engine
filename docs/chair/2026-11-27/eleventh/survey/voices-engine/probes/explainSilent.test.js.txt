@@ -1,0 +1,36 @@
+/** @vitest-environment node */
+import { it } from 'vitest';
+import { readFileSync } from 'node:fs';
+it('explain', async () => {
+  const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+  const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+  const vp = await import('../../src/domain/voices/voicePlan.js');
+  const { isLawfulSpeaker } = await import('../../src/domain/voices/cardsOf.js');
+  const { cardAdmits } = await import('../../src/domain/voices/cardWords.js');
+  const { SAID_LINES } = await import('../../src/data/voices/saidLines.js');
+  const { declarationAdmits, declarationOf } = await import('../../src/domain/facts/factVocabulary.js');
+  const { factsOf } = await import('../../src/domain/facts/factsOf.js');
+  await dens.loadGenerationLawPayloads();
+  const want = JSON.parse(readFileSync('/tmp/claude-0/sp/probe/silent10.json', 'utf8'));
+  for (const corp of ['C', 'V']) {
+    const rows = new Map(JSON.parse(readFileSync(`/tmp/claude-0/sp/probe/plan-${corp}.json`, 'utf8')).map((r) => [r.seed, r]));
+    const items = [...want[corp].map((x) => [x[0], x[1]]), ...want[corp + 'seat']];
+    for (const [seed, k] of items) {
+      const row = rows.get(seed);
+      const s = pipe.generateSettlementPipeline(dens.birthConfig(row.config), null, { seed, customContent: {} });
+      const p = vp.voicePlanOf(s, { audience: 'owner' });
+      const ctx = p.cards.context; const facts = factsOf(s);
+      const c = p.cards.find((x) => `${x.kind}:${x.id}` === k);
+      const taken = new Set([...p.quotes.values()].map((q) => q.lineId));
+      const spent = new Set([...p.speakers.values()].map(String));
+      const people = [...new Map(c.tiers.flat().map((n) => [String(n.id), n])).values()].filter((n) => isLawfulSpeaker(n) && !c.exclude.has(String(n.id)));
+      const report = people.map((n) => {
+        const t = vp.temperOf(n);
+        const lines = c.pools.flatMap((x) => SAID_LINES[x] || []).filter((l) => vp.speakerAdmits(l.speaker || [], n, c, ctx, false) && !l.ineligible && l.versions[t] && !l.versions[t].ineligible && cardAdmits(l.versions[t], c)
+          && declarationAdmits(declarationOf({ needs: [...(l.needs || []), ...(l.versions[t].needs || [])], excludes: [...(l.excludes || []), ...(l.versions[t].excludes || [])], crisis: [...(l.crisis || []), ...(l.versions[t].crisis || [])] }), facts).admitted);
+        return `${n.id}${ctx.seatMembers.has(String(n.id)) ? '[seat]' : ''}${spent.has(String(n.id)) ? '[spent]' : ''}:${lines.length}${lines.length && lines.every((l) => taken.has(l.id)) ? '(all taken)' : ''}`;
+      });
+      console.log('EXPLAIN', corp, seed, k, c.state, 'excluded', c.exclude.size, '| lawful unexcluded:', report.join(' ') || '(none)');
+    }
+  }
+}, 900000);

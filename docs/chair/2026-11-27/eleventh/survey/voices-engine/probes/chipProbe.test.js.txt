@@ -1,0 +1,26 @@
+/** @vitest-environment node */
+// SCRATCH (VOICES-ENGINE): V-9 (13)-c proof: on every row of C and V, the ruler's chip word (`rulerRiskOf`) against the
+// page's band, for the owner and a reader (the chip prints where the strata hold a ruler for that audience).
+import { it } from 'vitest';
+import { readFileSync } from 'node:fs';
+it('chip', async () => {
+  const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+  const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+  const coup = await import('../../src/domain/rulingPowerCoup.js');
+  const { derivePowerStrata } = await import('../../src/domain/dossier/powerStrata.js');
+  const { rulerRiskOf } = await import('../../src/components/new/tabs/power/PowerStrata.jsx');
+  await dens.loadGenerationLawPayloads();
+  const WORD = { Stable: 'Uncontested', Holding: 'Holding', Contested: 'Contested', 'Critical. The seat could fall': 'Critical' };
+  for (const corp of ['C', 'V']) {
+    const n = { rows: 0, owner: 0, reader: 0, mismatch: 0, byBand: {} };
+    for (const row of JSON.parse(readFileSync(`/tmp/claude-0/sp/probe/plan-${corp}.json`, 'utf8'))) {
+      const s = pipe.generateSettlementPipeline(dens.birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const c = coup.coupContenders(s); const band = c ? coup.coupRiskLabel(c) : 'Stable';
+      const word = rulerRiskOf(s).label;
+      n.rows += 1; n.byBand[band] = (n.byBand[band] || 0) + 1;
+      if (word !== WORD[band]) n.mismatch += 1;
+      for (const a of ['owner', 'reader']) if (derivePowerStrata(s, { audience: a }).powers.some((p) => p.role === 'ruler')) n[a] += 1;
+    }
+    console.log('CHIP', corp, JSON.stringify(n));
+  }
+}, 7200000);

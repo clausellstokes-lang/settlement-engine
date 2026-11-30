@@ -19,6 +19,10 @@
  *   (b) free / anon → faithUnlocked:false, and the threaded value keeps
  *       faithChapterVisible shut. The gate stays load-bearing.
  *
+ * R3-5 (d) (READER VOICES 4; the thirteenth chair's V-R3-5b): the DM's custom rites in the store reach the
+ * export's options bag (V-4 (F): one plan on every LIVE surface). No case here held a rite in the store, so
+ * handlePdfExport dropping `customTraditions` survived every test; the case at the end pins the bag.
+ *
  * Idioms follow tests/ui/settlementdetail.smoke.test.jsx: mocked store
  * singleton + mocked analytics; ExportSheet is mocked down to a button that
  * fires onExport so the export path runs without the picker chrome.
@@ -304,5 +308,20 @@ describe('an export click reports intent (the funnel denominator)', () => {
     // would inflate the denominator against COMPLETED.
     expect(clicked).toHaveLength(1);
     expect(clicked[0][1]).toMatchObject({ scope: 'settlement' });
+  });
+});
+
+describe('R3-5 (d): the saved town\'s export plans its quotes with the DM\'s rites in the store (V-4 (F))', () => {
+  test('a custom rite in the store: the options bag is pinned, and its customTraditions is exactly the store\'s rites', async () => {
+    const CUSTOM = Object.freeze([{ id: 'lantern-night', name: 'Lantern Night', motifElement: 'harvest', motifAct: 'feast' }]);
+    storeState.auth = { tier: 'premium', user: { id: 'u1' } };
+    storeState.customContent = { traditions: CUSTOM };
+    const [settlementArg, options] = await mountAndExport();
+    expect(settlementArg).toBe(detail.settlement);
+    // THE BAG, key for key: a dropped or renamed key reds here
+    expect(Object.keys(options).sort()).toEqual(['aiDailyLife', 'aiSettlement', 'campaign', 'customTraditions', 'eventLog',
+      'faithUnlocked', 'isFounder', 'narrativeMode', 'phase', 'systemState', 'variant']);
+    // the store's own rites, the very array the screen's provider reads (OutputContainer.jsx :: voicesAudience)
+    expect(options.customTraditions).toBe(CUSTOM);
   });
 });
