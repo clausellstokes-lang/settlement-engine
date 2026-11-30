@@ -961,3 +961,11 @@ pointing at the namesake may not).
 124e-5: U3 is built (cure 2172241b7 on its branch). The signed birth move emptied two pinned witnesses; re-pointed,
 each in its own commit: V-6-b (ii) gains C dp-city-34 (nothing removed); ruling 9 moves to C dp-city-26 only after
 the mutants `tier-order-off` and `variety-off` are shown red there.
+
+## 15:36 UTC: 128'S GOLDENS TABLE, SIGNED 128-S2
+PAGE-TRUTH 2 (its branch fd974821a, `governing/`): 833 governing files; base 36 files / 76 tests red, tip 41 / 84;
+the eight new reds all in tests/lint (its next step). Every golden row hashed on each tree: tip = U1 ∪ U4 on every
+corpus, U2 moves 0, 0 rows unexplained (golden master 525: U1 519, U4 12; fence 360: 94, 17; x46 60: 12, 4).
+SIGNED: the presumed-things row `stressTypes occupation` re-keyed by hand (hash only); the proseEntryContradiction
+pin 392 to 391 (DS-POW-6 cured). ACCEPTED: no re-record of the golden master, the fence or x46 (red on the line from
+other causes). Registers by their own doors, lighting last.
