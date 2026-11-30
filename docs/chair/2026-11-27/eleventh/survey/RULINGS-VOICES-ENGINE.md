@@ -685,3 +685,13 @@ One commit on the join, then "JOIN TIP? voices <hash>". The reader's wider sweep
 Waiting on the reader's sweep, then the 8b450f0a5 merge.
 
 **04:45 UTC on 2026-11-30: READER VOICES 3's SWEEP IS IN** (join 9acd8ae1f against the line 45e4e1f93): 3,852 of 3,855 test files run, every red file also run alone on the line. The three not run are ops scripts that read only `api/`, `scripts/` and `supabase/`; no edge bundle's inputs name a voices file. **The voices' reds are EXACTLY R3-6, R3-7 and R3-8, all cured on the join (943a984b2).** Every other red, 36 files, is the line's own, with contents compared where it matters (safetyReaderBytes, worker bytes, the PDF lazy titles). **Ruled since:** the b340f50a0 merge goes ahead now (registers by their own doors; the manifest takes the union; both PDF imports stay). The PDF's quotes are planned on the SCREEN's record, with a 60-town parity check, so the two cannot drift. Then "JOIN TIP?", the reader's FINAL, and the shards.
+
+**05:55 UTC on 2026-11-30: "JOIN TIP? voices ae67d51a5"** (the merge of the line b340f50a0, at 7899fea82). CONFIRMED by the chair: b340f50a0 and fd856c69c are both ancestors; 122 files, +12,242 / -100 against the line. Reported:
+- **The merge:** the manifest takes the union; both PDF imports are kept.
+- **The doors:** wiring 1,488; writer-reach measured on each side's own tree; lighting 3,890.
+- **The PDF record:** the quotes on 60 towns equal the screen's (413 quotes, 0 differ), so it is left as it is, with the real exporter's 60-town guard (53b0c2bd0) and its mutant red.
+- **No voice moves** on 1,800 births after the merge.
+- **The share:** the share files and the survey's shared-page files pass.
+- **The checks:** tests/lint, the walker and tests/build all equal the line's.
+- **Sizes against the line:** first paint Brotli +150, gzip -15, raw +2. These go to the owner as (9); by the chair's proposed rule they would be within it (raw +2 B is not byte-identical, so the rule does not cover it).
+**Running in parallel, to save the hours:** READER VOICES 3 reads what is new since 9acd8ae1f. The four shards LANDVOICES on ae67d51a5: 1/4 session_01ACmDYY1326SK1eGpspxkb3, 2/4 session_01ACmDYWWHML23xahdidZtVh, 3/4 session_01ACmDYZXsw2DQunRsaJmSG7, 4/4 session_01ACmDYXMa1cCLvopHVzj8ob.
