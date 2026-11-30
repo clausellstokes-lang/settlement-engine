@@ -64,5 +64,48 @@ C and V, 900 + 900 births (the rename-tail plans). All exit codes are 0, and all
   - EVERY moved birth (124 of 124) is a town that held a repeat on the base, so a town with no repeat is byte-identical on
     all 1,800 (the guard's claim, CONFIRMED).
 
+## The governing suites (CONFIRMED, 12:15–15:00 UTC; `governing/`)
+833 test files (`governing/G.files.txt`: every test naming a changed module, plus the golden, byte-identity and pinned-hash
+readers), run whole on the base and on the tip scratch archives. Base: 36 files / 76 tests red (the line's own, listed in
+`G-base.fails.txt`). Tip: 41 / 84 (`G-tip.fails.txt`). No base red is cured, and no test goes red on the tip except EIGHT,
+all in `tests/lint`. Their causes, by re-running the five files on each unit's archive:
+
+| Red at the tip | U1 | U2 | U4 | Door / ruling |
+|---|---|---|---|---|
+| observedShapeReaders: an execution input drifted since the mint | red | – | – | `--write` (shrink-only re-freeze) |
+| presumedThings arm 1, fresh + stale (the occupation crisisHook reworded) | red | – | – | re-key by hand, 128-S2 row 4 (7fcdc5016) |
+| proseEntryContradiction, the trailing-coordinate pin 392 | 391 | – | – | 392 → 391, 128-S2 row 5 (42a7a4673) |
+| proseWiringCensus (2 arms): the committed census is stale | – | – | red | its writer: `--dry` reads the STAMP only, 0 rows |
+| sovereigntyLighting: the estate's file count | +1 | +1 | +1 | the refreeze, last |
+| sovereigntyLighting: each-family park debt 107 > 106 | – | – | red | CURED at 413c4ba11 (U4's `it.each` became three plain tests; re-proven red 3 of 6 / green / mutant 3 of 6) |
+
+## The goldens by cause (CONFIRMED by per-row hashes; 128-S2: NO re-record, the proof stays here)
+The golden master, its lit twin, the espionage fence and x46 are red on the line already (525 of 525; the fence's STOP;
+60 of 60), so a pass/fail diff cannot see these units. Every row was hashed on five trees (`governing/rows-*.json.gz`,
+the probe `tools/ptRows.probe.test.js.txt`, the comparison `tools/pt-rows-cmp.js`):
+
+| Corpus | Rows | U1 alone moves | U4 alone moves | Both move | U2 | Tip moves | Unexplained |
+|---|---|---|---|---|---|---|---|
+| golden master (also dmLayer isolation, the bundle replay: the same corpus) | 525 | 519 | 12 | 11 | 0 | 520 | 0 |
+| lit golden (birthConfig) | 525 | 519 | 12 | 11 | 0 | 520 | 0 |
+| espionage fence (driven) | 360 | 94 | 17 | 5 | 0 | 106 | 0 |
+| x46 band | 60 | 12 | 4 | 2 | 0 | 14 | 0 |
+
+The rows both causes move: golden metropolis|{latin,celtic,slavic,steppe,mediterranean}|forest|isolated and
+metropolis|{latin,celtic,norse,slavic,steppe,mediterranean}|mountain|road (all civilized, golden-master-v3); fence
+city-port-005, metropolis-road-002, -009, metropolis-port-000, metropolis-crossroads-004; x46 dark-town-002, dark-city-005.
+Leaf diffs: U1 moves only the party clauses (`stress.crisisHook`, `stressors.crisisHook`, history `plotHooks`); U4 moves
+one card's `presentation` row (impression, disposition, behaviour) and nothing else.
+
+## Both typechecks (CONFIRMED, the pre-push hook on the tip worktree, 13:35 UTC)
+typecheck:ratchet 167 of 167; typecheck:domain:strict 1113 of 1113; `eslint src/ tests/ scripts/` exit 0.
+
+## The sizes (CONFIRMED, 15:30–15:42 UTC: `npm run build` then `VERIFY_DIST=1 npx vitest run tests/build`, base and tip archives)
+First paint (vendorPdfLazy's own entry static closure, the same figures by `tools`' recount):
+raw 1,205,770 → 1,205,546 (−224 B); gzip 384,763 → 384,692 (−71 B); Brotli 322,918 → 323,066 (+148 B). Under the signed
++300 B raw. The worker 2,746,240 → 2,746,275 (+35 B); the lazy engine chunk 937,894 → 938,200 (+306 B). `tests/build`: the
+SAME 13 tests red on both (the line's: bundle replay and service parity, the worker and engine ceilings, the first-paint
+budgets), none new.
+
 ## Still to come (UNVERIFIED until filled in)
-The governing suites per unit; both typechecks; the goldens by cause; the sizes.
+The two register doors (the wiring census, the observed shape), the lighting refreeze last, `tests/lint` once.
