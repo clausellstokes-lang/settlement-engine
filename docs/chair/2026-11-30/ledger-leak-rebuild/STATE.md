@@ -23,3 +23,11 @@ started Mon Nov 30 07:57:10 UTC 2026
   levers 3 -> 0 (houses); SQL = client 544/544; RPC as anon on the whole chain 24 towns: originals 2,345/2,524/4,483 -> 0, secret keys 402 -> 0,
   clamp equal 24/24, DM share as stored 24/24; 7a fixed-seed births equal 24/24. Q1 limit: 2 roles (rd-299, rd-2297, "Thieves' Guild Master").
 - Named red: the three edge bundles (owner's `npm run build:edge-shared`).
+
+## Final gates on ec3c16eab (10:25 UTC)
+- typecheck:ratchet 0 (167/167); typecheck:domain:strict 0 (1113/1113); check:observed-shape-readers 0; validate:migration-head 0
+  (head 204, pending deploy); eslint on every touched file 0; package.json and package-lock.json byte-identical to master.
+- tests/lint + tests/docs + tests/joins + every test file naming a changed module (537 files, 8,987 tests): 6 red, ALL the three
+  edge bundles (three freshness tests and three reproducibility arms), the owner's step. Nothing else red.
+- NOT checked: the page render (LL-7: no empty heading), the phone layout, LL-7 (5) renamed-then-hidden re-measured, the deployed database.
+- The seat STOPS here: units 6, 6c, 7a and the measure are committed; nothing is pushed.

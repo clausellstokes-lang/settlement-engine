@@ -55,10 +55,11 @@ branch. Nothing has been merged, deployed or run against your database.
 7. **Rebuild the three edge bundles** for 7a. Three AI edge-function bundles include a copy of the seed code
    (`src/kernel/prng.js`) and are now out of date: `supabase/functions/_shared/aiCharterBundle.js`,
    `aiGroundingBundle.js` and `aiOutputSchemaBundle.js`. Rebuild them with `npm run build:edge-shared` and commit
-   the result. Then deploy the edge functions that use them. Until you do, four freshness tests fail. These are
-   the only failing tests on this branch, and they are left that way on purpose because rebuilding is your step:
-   `tests/edgeFunctions/aiCharterBundle.freshness.test.js`, `aiGroundingBundle.freshness.test.js`,
-   `aiOutputSchemaBundle.freshness.test.js`, and `edgeSharedBundleReproducibility.test.js` (the aiGrounding meta).
+   the result. Then deploy the edge functions that use them. Until you do, six tests in four files fail. These are
+   the only failing tests the branch's gates found, and they are left that way on purpose because rebuilding is
+   your step: `tests/edgeFunctions/aiCharterBundle.freshness.test.js`, `aiGroundingBundle.freshness.test.js`,
+   `aiOutputSchemaBundle.freshness.test.js`, and three checks in `edgeSharedBundleReproducibility.test.js` (one
+   for each bundle's recorded source hash).
 
 ## TWO NAMED LIMITS OF THIS CURE
 
