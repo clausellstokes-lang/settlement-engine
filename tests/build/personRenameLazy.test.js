@@ -9,12 +9,15 @@
  */
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
-import { relative, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { EAGER_FIRST_PAINT_MODULES } from '../../vite.config.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const PERSON_RULES = ['personNameRewrite', 'personBareNameRewrite', 'personStepsOf', 'personShieldsOf'];
 const HOME = 'src/domain/personRename.js';
-const eager = [...EAGER_FIRST_PAINT_MODULES].map((abs) => relative(process.cwd(), abs)).filter((f) => /\.(?:m?js|jsx)$/.test(f));
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
+const eager = [...EAGER_FIRST_PAINT_MODULES].map((abs) => relative(ROOT, abs).replace(/\\/g, '/')).filter((f) => /\.(?:m?js|jsx)$/.test(f));
 /** @param {string} src @param {string} name */
 const defines = (src, name) => new RegExp(`(?:function\\s+|(?:const|let)\\s+)${name}\\b`).test(src);
 
@@ -23,13 +26,13 @@ describe('K12-SIZE: the person\'s rename rules ride the lazy side', () => {
     expect(eager).toContain('src/domain/townRename.js');
   });
   it('NO eager first-paint module defines a person-only rule', () => {
-    const hits = eager.flatMap((f) => { const src = readFileSync(resolve(process.cwd(), f), 'utf8'); return PERSON_RULES.filter((n) => defines(src, n)).map((n) => `${f} :: ${n}`); });
+    const hits = eager.flatMap((f) => { const src = readFileSync(resolve(ROOT, f), 'utf8'); return PERSON_RULES.filter((n) => defines(src, n)).map((n) => `${f} :: ${n}`); });
     expect(hits, 'a person-only rule rides first paint').toEqual([]);
   });
   it(`${HOME} is no eager module, and it defines every person-only rule (the one home)`, () => {
-    expect(eager, 'the person rules\' module is eager').not.toContain(HOME);
-    expect(existsSync(resolve(process.cwd(), HOME)), 'the module exists').toBe(true);
-    const src = readFileSync(resolve(process.cwd(), HOME), 'utf8');
+    expectAbsentWithAnchor(eager, HOME, 'src/domain/townRename.js', 'the person rules\' module is eager');
+    expect(existsSync(resolve(ROOT, HOME)), 'the module exists').toBe(true);
+    const src = readFileSync(resolve(ROOT, HOME), 'utf8');
     expect(PERSON_RULES.filter((n) => !defines(src, n)), 'rules defined elsewhere').toEqual([]);
   });
 });
