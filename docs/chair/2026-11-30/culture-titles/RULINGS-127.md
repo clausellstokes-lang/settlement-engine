@@ -89,3 +89,15 @@ CHAIR to CULTURE-TITLES 2 (15:54 UTC): READER 127 HAS A STOPPER ON 78bb04c47, CO
     THE CURE: every classifier of a government by its name resolves through ONE door (the alias table's key), old name and new name giving the same answer. Red-first for each of the eight. A guard that finds a government classified by a raw name pattern outside that door (so a ninth cannot be added), in place of the "closed set" test. A twin test like the reader's: the same record with only the name swapped gives the same page.
     BOUNDS: the six birth classifiers may move births ONLY inside the 45 already re-dealt towns; show 0 beyond, and the new counts for (1) of your tip table. View-time readers move no birth. A saved old-named town and a new one must read the same.
     Then merge nothing new, and send ONE `TIP? 127` with the delta table. One report, no interim. The four shards on 78bb04c47 finish; I run them again on your new tip.
+
+---
+
+CHAIR to CULTURE-TITLES 2 (16:08 UTC): READER 127's SECOND STOPPER, CONFIRMED BY RENDER; RULING 127-14, to cure in the same tip as 127-13.
+    THE FAULT: 127 turned neutral honorific pools into gendered pairs ("the dean": Dean to {Senior Priest, Senior Priestess}; "the bishop" to {Chief Priest, Chief Priestess}; "the priest" to {Priest, Priestess}). `publicSafe.js :: toPublicSafe` keeps no `gender` on a public card, so `faceHonorifics.js :: honorificOfTitle` picks the masculine half on the players' page. Rendered: C dp-town-14 Floria Strabo, owner "Senior Priestess", players "Senior Priest"; V dp-city-2 Walburga Berger "Chief Priestess" / "Chief Priest"; C dp-village-0 "Priestess Wilhelmina Huber" / "Priest Wilhelmina Huber". Women holders on C+V: deans 496, bishops 177, priests 140. Arm B judged only the frozen words, not sex. ALSO (U2, the owner's page): a woman priest's card keeps "the priest" while her tie rows say "the priestess" (C dp-village-103 Zolzaya Ongirad).
+    THE RULE, by outcome:
+    (a) owner's and players' pages print the SAME title and honorific for every person; arm B is widened to judge it by sex.
+    (b) the veil's allowlist in `toPublicSafe` is NOT widened in 127 (the share veil is its own later point; the leak cure moves that file on master).
+    (c) so the honorific must be derivable from what the public card already holds: `honorificOfTitle` reads the STORED TITLE alone. Where the culture's word is gendered, the sex is minted into the stored title at birth ("the priestess"), or the pool's honorific is one sex-neutral word.
+    (d) a person's card and tie rows print one form.
+    (e) a saved town keeps its stored words and still prints the same on both pages.
+    BEFORE YOU BUILD, send me ONCE, short: the words table for dean, bishop, priest per culture ladder under (c) (the mint title by sex, the honorific), and the count of births it moves. The words are the owner's to veto; I sign the table. Then build 127-13 and 127-14 together, red-first, and ONE `TIP? 127`.
