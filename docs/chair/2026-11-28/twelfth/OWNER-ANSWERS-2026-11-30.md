@@ -20,3 +20,6 @@ The question was reserved to the owner by the code itself (`src/domain/factionRe
 
 ## Still the owner's
 (2) The leak cure's steps in the LEDGER-LEAK session. (4) The leak cure's reader, which cannot be replaced until the Fable limit resets on 5 Dec 2026 at 23:00 UTC.
+
+## Filed for the owner, 02:16 UTC on 2026-11-30
+(5) **A lapsed plan's frozen card PDF does not print the custom rites the DM wrote.** The floor's own words are "the lapsed-plan owner gets out exactly what they made". Should a lapsed plan's frozen export include rites they authored? Until he says, the floor stays as it is: the stored settlement and the phase, nothing else.

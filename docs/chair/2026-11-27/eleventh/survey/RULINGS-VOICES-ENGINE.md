@@ -665,3 +665,11 @@ pairing "nobody's in charge" with "They give orders". NOT CHECKED by the reader:
 (3) A plant makes the floor bite with real rites: mount the frozen card with non-null custom traditions in the store, and assert the options bag stays exactly `{ phase }` and the printed quotes equal those of the stored record without them. Its mutant (the line put back) must red.
 (4) If the stored save turns out to carry its own rites, that is NOT for this lane: it is a question for the owner, so write it down and do not build it.
 One commit on the join, then "JOIN TIP? voices <hash>". The reader's wider sweep of the suite's folders goes on.
+
+**02:16 UTC on 2026-11-30: R3-6 CURED on the join (VOICES-ENGINE, 9046861a4, with the census door 0d6e4c925 in its own commit).** Reported:
+- (1) The frozen export is `{ phase }` again, byte-identical to the line's SettlementCard.jsx, and the floor file is untouched.
+- (2) No V-4 (F) test claimed the rites on the frozen card.
+- (3) The plant `tests/ui/frozenExportNoLiveRites.test.jsx` puts a real rite in the store, on stored C dp-city-4, where the rite's own card speaks. The options are exactly `{ phase }` and the quotes are the record's own. Its mutant reds it, and reds AUDIT-2.2's floor as well.
+- (4) The stored record never carries the DM's rites: customFounding.js merges them at view only, and livingContentRoster.js forbids writing `settlement.traditions`. So nothing is built.
+**The three checks at 9acd8ae1f**, each diffed against the line: tests/lint has 3 files and 4 cases, all the line's; tests/build has 8 reds, all the line's; with VERIFY_DIST there are 13, the line's same cases, with first paint Brotli -18, gzip +26, raw -10 against the line; the walker is 24/24. Being re-run on 0d6e4c925. The voices branch fd856c69c still carries the old threading; only the join is cured, as ruled.
+**AN OWNER QUESTION, filed:** the converse. A lapsed plan's frozen PDF does not print rites the DM authored, though the floor's words are "gets out exactly what they made". Should it? That is paid-surface behaviour, so it is the owner's, and nothing is built. Until he answers, the floor stays as it is.
