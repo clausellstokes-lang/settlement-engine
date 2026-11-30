@@ -14,6 +14,9 @@ test('the sentences as they print', async () => {
   const { default: ShareToGallery } = await import('../../src/components/ShareToGallery.jsx');
   render(<ShareToGallery saveId="sb-1" campaignState={{ phase: 'canon', eventLog: [], locks: {} }} settlement={town} galleryTags={['town']} isPublic={false} visibility="unlisted" unlistedSlug="party-slug" />);
   OUT.partyLinkBar = { buttons: screen.getAllByRole('button').map(b => b.textContent.trim()), italic: italics() };
+  // (LL-17) the import box's own words, as the same dialog prints them (a share not live: the box is offered)
+  const importBox = document.getElementById('share-to-gallery-importable');
+  OUT.importSentence = importBox ? { disabled: importBox.disabled, text: (importBox.closest('label')?.textContent || '').replace(/\s+/g, ' ').trim() } : 'the import box is not on this mount';
   cleanup();
   storeRef.current = { auth: { tier: 'premium', role: 'user', user: { id: 'user-1' } }, updateSavedCampaign: vi.fn() };
   const { default: MapShareEditor } = await import('../../src/components/gallery/MapShareEditor.jsx');

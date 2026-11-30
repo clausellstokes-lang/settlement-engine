@@ -200,4 +200,10 @@ describe('the roads to a frozen copy', () => {
     await curateDone();
     record('R13 switch off->on unsaved, curate Done, DM-wide copy held', describeSent(await nextCall(1)));
   });
+  // (LL-17) the import box's own words on a frozen share, as the same dialog prints them.
+  test('W1 the words of the import box (a frozen share)', async () => {
+    await mount({ shareDm: false, overrides: heldPublic() });
+    const box = screen.getByLabelText('Allow others to import this settlement');
+    record('W1 the import box, a frozen share', { disabled: box.disabled, text: (box.closest('label')?.textContent || '').replace(/\s+/g, ' ').trim() });
+  });
 });
