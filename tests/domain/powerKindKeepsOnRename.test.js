@@ -1149,3 +1149,33 @@ describe('(i6) the writer\'s keys, form by form: each stored kind holds exactly 
     }
   });
 });
+
+// ── (z4) THE DEBT CRISIS's OWN POWER IS READ BY ITS STORED KIND (the chair's ruling K8-17 of 12:19 UTC on 2026-11-30, on READER 124b 2's
+// find): facts/crisisBody.js :: crisisBodyOf found the debt crisis's power by its BORN NAME (NO_FACE: "Creditor's Representative")
+// although kind.dmCreditor is stored. The voices ask "crisis body: indebted" at VIEW time (the crisis card's lines), so a renamed
+// creditor turned the fact false and the crisis card's quote changed (all 1,800 measured: C dp-town-60, C dp-metropolis-0, V dp-city-86;
+// the fact flipped on C 5 | V 14 debt towns). The crisis card's id is its page section's (crisis.<type>), never a power's name.
+import { crisisBodyOf } from '../../src/domain/facts/crisisBody.js';
+import { voicePlanOf } from '../../src/domain/voices/voicePlan.js';
+
+describe('(z4) the debt crisis\'s own power is read by its stored kind, never by its name alone', () => {
+  test('C dp-town-60, every power renamed through the store: "crisis body: indebted" stays true and the crisis card\'s quote does not move', async () => {
+    const born = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-60', customContent: {} });
+    expect((born.powerStructure.factions || []).some((/** @type {any} */ f) => nameOf(f) === 'Creditor\'s Representative'), 'the debt crisis\'s own power stands (not vacuous)').toBe(true);
+    expect(crisisBodyOf(born, 'indebted'), 'born: the fact holds').toBe(true);
+    const store = storeWith(born);
+    for (let i = 0; i < (born.powerStructure?.factions || []).length; i += 1) await store.getState().renameFaction(i, `The Ashen Compact ${i}`);
+    const after = store.getState().settlement;
+    expect(crisisBodyOf(after, 'indebted'), 'renamed: the stored kind keeps the fact').toBe(true);
+    const crisisQuotes = (/** @type {any} */ rec) => [...voicePlanOf(rec, { audience: 'owner' }).quotes.values()].filter((q) => q.kind === 'crisis').map((q) => `${q.id}: ${q.text}`);
+    expect(crisisQuotes(born).length, 'the crisis card speaks (not vacuous)').toBeGreaterThan(0);
+    expect(crisisQuotes(after), 'the crisis card\'s quote').toEqual(crisisQuotes(born));
+  }, HEAVY);
+
+  test('a record that holds no kind keeps today\'s answer: the name, read as before', () => {
+    const s = { powerStructure: { factions: [{ faction: 'Elder Council', isGoverning: true }, { faction: 'Creditor\'s Representative', category: 'merchant' }] } };
+    expect(crisisBodyOf(/** @type {any} */ (s), 'indebted')).toBe(true);
+    const renamedNoKind = clone(s); renamedNoKind.powerStructure.factions[1].faction = 'The Ashen Compact';
+    expect(crisisBodyOf(/** @type {any} */ (renamedNoKind), 'indebted'), 'no kind stored: the name answers').toBe(false);
+  });
+});
