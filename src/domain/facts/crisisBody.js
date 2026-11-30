@@ -19,6 +19,7 @@
  * @enforced-by tests/domain/crisisNamesWhatItHolds.test.js
  */
 import { stressPowerRowOf } from '../people/stressPowerFaces.js';
+import { powerKindOf } from './powerKind.js';
 
 /** The crisis powers with no face row, by name (`power/stressFactions.js`, at the base). */
 export const NO_FACE = Object.freeze({
@@ -41,6 +42,9 @@ export function crisisBodyOf(record, kind) {
   if (!Array.isArray(factions) || !kind) return undefined;
   const alone = { stress: [{ type: kind }] };
   const named = /** @type {Readonly<Record<string, ReadonlyArray<string>>>} */ (NO_FACE)[kind] || [];
+  // K8-17 (the chair's ruling of 12:19 UTC on 2026-11-30): the debt crisis's own power by its STORED verdict first (kind.dmCreditor,
+  // the old name's answer, `facts/powerKind.js`), its name only where no kind is stored (a born power, a record before the kind)
+  const creditor = (/** @type {unknown} */ f) => { const k = kind === 'indebted' ? powerKindOf(f) : null; return k && typeof k.dmCreditor === 'boolean' ? k.dmCreditor : null; };
   return factions.some((/** @type {{ isGoverning?: unknown, faction?: unknown } | null | undefined} */ f) =>
-    !!f && f.isGoverning !== true && (!!stressPowerRowOf(alone, f) || named.includes(String(f.faction ?? ''))));
+    !!f && f.isGoverning !== true && (!!stressPowerRowOf(alone, f) || (creditor(f) ?? named.includes(String(f.faction ?? '')))));
 }
