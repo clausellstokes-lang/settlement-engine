@@ -258,7 +258,7 @@ export const createTieProseDraw = (force, facts = null) => {
     const archetypeKey = archetypeKeyOf(archetype);
     let draw = draws.get(archetype);
     if (!draw) {
-      draw = { base: fnv1a32(`${npc?.name ?? ''}>${partner?.name ?? ''}::${archetypeKey ?? archetype?.label}`), used: 0, printed: new Set(), cards: new Map() };
+      draw = { base: fnv1a32(`${tieKeyName(npc)}>${tieKeyName(partner)}::${archetypeKey ?? archetype?.label}`), used: 0, printed: new Set(), cards: new Map() }; // CULTURE-TRUE 127: the face key
       draws.set(archetype, draw);
     }
     // GOALS-1 (GR3): THE HEAD IS FROZEN. The cycle's modulus, the two-name lines and the pool today's resolution reads
@@ -275,7 +275,7 @@ export const createTieProseDraw = (force, facts = null) => {
     const pool = tieHeadPool(archetype);
     /** @param {{ draw: (p: ReadonlyArray<any>) => any, held?: Set<string>, heldKey?: (l: any) => string }} how @param {ReadonlyArray<any>} [over] */
     const resolveAt = (how, over = pool) => drawDeclared(over, {
-      ...how, facts, ctx: { pair: [npc, partner] }, key: `${npc?.name ?? ''}>${partner?.name ?? ''}::${archetypeKey ?? archetype?.label}`,
+      ...how, facts, ctx: { pair: [npc, partner] }, key: `${tieKeyName(npc)}>${tieKeyName(partner)}::${archetypeKey ?? archetype?.label}`, // CULTURE-TRUE 127: the face key
       poolId: `npcData:${archetypeKey && Object.hasOwn(HANDLER_TIE_ARCHETYPES, archetypeKey) ? 'HANDLER_TIE_ARCHETYPES' : 'STRESS_ECONOMIC_EFFECTS'}.${archetypeKey ?? archetype?.label}`, surface: 'relationships', drawKind: 'H',
     });
     // R2-CODE-A-14: WITHOUT REPLACEMENT HOLDS THROUGH THE RESOLUTION. In the head of the cycle (the first `size` ties
@@ -354,3 +354,21 @@ export const createTieProseDraw = (force, facts = null) => {
     };
   };
 };
+
+/**
+ * CULTURE-TRUE 127 (U3 (ii), the thirteenth chair's 127-3/127-8): THE TIE DRAW'S KEY READS THE FACE, NEVER ITS PRINTED FORM.
+ * At the draw a card whose name another card shares carries its title as a disambiguator ("Safiya al-Tusi (the dean)"),
+ * and the cycle's base and the door's key hash that name; 127's forms ("(the senior priestess)") would move the hash, so
+ * the cycle of every later tie of the archetype in the town (measured: 5 of 1,800 C+V towns). The key maps the bracketed
+ * FORM of one of 127's six faces back to its face (`cultureTrueFaceOfRole`: 127's faces only, so every key today's older
+ * forms make, "(the abbess)" and the rest, stands byte for byte). The printed name keeps the form.
+ * @param {{ name?: unknown, role?: unknown } | null | undefined} card @returns {string}
+ */
+function tieKeyName(card) {
+  const name = String(card?.name ?? '');
+  const role = card?.role;
+  if (typeof role !== 'string' || !name.endsWith(`(${role})`)) return name;
+  const face = cultureTrueFaceOfRole(card);
+  return typeof face === 'string' && face !== role ? `${name.slice(0, name.length - role.length - 2)}(${face})` : name;
+}
+import { cultureTrueFaceOfRole } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (U3 (ii)): the tie draw's key reads the face
