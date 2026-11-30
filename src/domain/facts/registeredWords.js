@@ -625,7 +625,7 @@ const ROLE_FAMILIES = /** @type {Record<string, RegisteredWord>} */ ({
  * priest"). @param {WordRecord | null | undefined} record @param {RegExp} words
  */
 const peopleHold = (record, words) => (Array.isArray(/** @type {{ npcs?: unknown }} */ (record)?.npcs) ? /** @type {unknown[]} */ (/** @type {{ npcs: unknown[] }} */ (record).npcs) : [])
-  .some((c) => { const card = /** @type {{ role?: unknown, title?: unknown }} */ (c); return words.test(String(card?.role ?? '')) || words.test(String(card?.title ?? '')); });
+  .some((c) => { const card = /** @type {{ role?: unknown, title?: unknown }} */ (c); return words.test(titleWordKey(String(card?.role ?? ''))) || words.test(titleWordKey(String(card?.title ?? ''))); }); // CULTURE-TRUE 127 (127-17): a rule reads 127's printed forms as their faces (the title door)
 // THE LEAF OF A ROLE (the third seat, item 1: the precision read): the role is false only where its house or force is
 // absent AND no one among the town's people holds it — "the elder priest" on the relationships page is a person who stands
 for (const w of Object.values(ROLE_FAMILIES)) {
@@ -917,3 +917,5 @@ export function newWordsNamedIn(sentence) {
 export function newWordsDeniedIn(sentence) {
   return NEW_WORD_IDS.filter((id) => NEW_WORDS[id].kind === 'state' && NEW_WORDS[id].words.test(sentence) && deniesExistence(sentence, NEW_WORDS[id].words));
 }
+
+import { titleWordKey } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-17)

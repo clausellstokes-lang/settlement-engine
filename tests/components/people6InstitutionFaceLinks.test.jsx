@@ -43,7 +43,10 @@ const MILLER = {
   institution: { kind: 'house', key: 'Mill', family: 'mills', title: 'the miller', veiled: false }, memberships: [],
 };
 const REEVE = {
-  id: 'npc_seat', name: 'Osric Vane', role: 'the reeve', title: 'the reeve', category: 'government',
+  // CULTURE-TRUE 127 (127-17 (6), re-pointed by meaning): a reeve born since 127 holds the mint form "the overseer" (its face
+  // stays "the reeve"); a card still holding "the reeve" is a town saved before 127 and prints its old "Reeve"
+  // (tests/domain/storedTitleHonorific127.test.js)
+  id: 'npc_seat', name: 'Osric Vane', role: 'the overseer', title: 'the overseer', category: 'government',
   institution: { kind: 'power', key: 'Village Moot', family: null, title: 'the reeve', veiled: false }, memberships: [{ power: 'Village Moot', rank: 1 }],
 };
 const STRANGER = { id: 'npc_dm', name: 'Wynn Tallow', role: 'traveller', category: 'other', institution: null };

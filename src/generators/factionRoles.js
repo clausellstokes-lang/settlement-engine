@@ -60,7 +60,7 @@ export const FACTION_ROLES = {
     { role: 'Archmagister',   importance: 'pillar', linkToInst: /tower|academy|college|magisterium/ },
   ],
 };
-import { faceOfRole } from '../data/holderTitleForms.js'; // CULTURE-TRUE 127 (U3 (i))
+import { cultureTrueFaceOfRole } from '../data/holderTitleForms.js'; // CULTURE-TRUE 127 (U3 (i))
 
 // ── THE LORD MAYOR'S CIVIC-HALL NARROWING, 2026-08-11 (owner-approved, ────────
 // OWNER_DECISION_QUEUE §17.1) ────────────────────────────────────────────────
@@ -348,7 +348,7 @@ export function ensureFactionStructuralNpcs(
     // `valueOf` - each TRUTHY, so a FUNCTION entered the covered-office set as if it were
     // a role key. Nothing downstream compares it successfully, which is exactly why this
     // would have sat here unnoticed.
-    const roleKeyOf = normalizeRoleKey(faceOfRole(npc)); // CULTURE-TRUE 127 (U3 (i), the thirteenth chair's 127-3): a face's printed words are its holder's FORM; a matcher reads the FACE KEY (faceOfRole/faceOfTitle, TAIL-TITLES K-C's law), today's answers kept
+    const roleKeyOf = normalizeRoleKey(cultureTrueFaceOfRole(npc)); // CULTURE-TRUE 127 (U3 (i), the thirteenth chair's 127-3): a face's printed words are its holder's FORM; a matcher reads the FACE KEY (cultureTrueFaceOfRole/cultureTrueFaceOfTitle, TAIL-TITLES K-C's law), today's answers kept
     const byRole = Object.hasOwn(ROLE_KEY_SYNONYMS, roleKeyOf) ? ROLE_KEY_SYNONYMS[roleKeyOf] : undefined;
     if (byRole) coveredRoleKeys.add(byRole);
   }

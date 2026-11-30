@@ -30,6 +30,7 @@ import { HOLDER_KEYS } from '../../src/data/rareSecrets.js';
 import { honorificOfTitle } from '../../src/data/faceHonorifics.js';
 import { cardHonorificOf } from '../../src/domain/people/cardDoor.js';
 import { GOAL_LINE_MIN_MEMBERS } from '../../src/data/people/goalFamilies.js';
+import { titleWordKey } from '../../src/data/holderTitleForms.js';
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -93,7 +94,7 @@ describe('BAR8 K-PEOPLE (14f) · a crisis secret of command is dealt only to its
   });
 
   it('THE POSITIVE: the watch captain\'s sortie and the granary reeve\'s stores are still dealt', () => {
-    const holds = (/** @type {string} */ seed, /** @type {RegExp} */ re, /** @type {RegExp} */ role) => (born(seed).npcs || []).some((/** @type {any} */ n) => re.test(String(n?.secret?.what || '')) && role.test(String(n.role || '')));
+    const holds = (/** @type {string} */ seed, /** @type {RegExp} */ re, /** @type {RegExp} */ role) => (born(seed).npcs || []).some((/** @type {any} */ n) => re.test(String(n?.secret?.what || '')) && role.test(titleWordKey(String(n.role || '')))); // 127-17 (3): the office asked through the title door (the holder prints "the granary keeper")
     expect(holds('r2s-under_siege-town-2', /illegal sortie/, /watch captain/)).toBe(true);
     expect(holds('r2s-famine-town-1', /emergency stores/, /granary reeve/)).toBe(true);
   });

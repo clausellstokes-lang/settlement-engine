@@ -36,7 +36,7 @@ import { seatCandidatesOf } from '../domain/dossier/seatHolder.js';
 import { isSeatVacant } from '../domain/people/seatKeeper.js';
 import { cardOfficeOf } from '../domain/people/cardPowers.js';
 import { CLAIMANT_FACE } from '../data/stressPowerFaces.js';
-import { faceOfRole } from '../data/holderTitleForms.js'; // CULTURE-TRUE 127 (U3 (i))
+import { cultureTrueFaceOfRole } from '../data/holderTitleForms.js'; // CULTURE-TRUE 127 (U3 (i))
 
 // Shared phrases hoisted once (train EM-T16's worker buy-back, judgment 214c): each is spelled here and referenced below; every emitted value is byte-identical.
 const GOVERNANCE_FRACTURED = 'governance_fractured';
@@ -511,7 +511,7 @@ const STANDING_WEIGHT = Object.freeze({ [STANDING.head]: 1000, [STANDING.inner]:
 function npcRelevanceScore(npc, powerFactions, standing) {
   const fac = powerFactions.find(f => f.faction === standing.power);
   let score = (STANDING_WEIGHT[standing.standing] || 0) + (fac?.power || 0);
-  const role = String(faceOfRole(npc) || '').toLowerCase(); // CULTURE-TRUE 127 (U3 (i), the thirteenth chair's 127-3): a face's printed words are its holder's FORM; a matcher reads the FACE KEY (faceOfRole/faceOfTitle, TAIL-TITLES K-C's law), today's answers kept
+  const role = String(cultureTrueFaceOfRole(npc) || '').toLowerCase(); // CULTURE-TRUE 127 (U3 (i), the thirteenth chair's 127-3): a face's printed words are its holder's FORM; a matcher reads the FACE KEY (cultureTrueFaceOfRole/cultureTrueFaceOfTitle, TAIL-TITLES K-C's law), today's answers kept
   if (role.includes('mayor') || role.includes('governor') || role.includes('elder')) score += 25;
   if (role.includes('captain') || role.includes('commander'))                        score += 15;
   if (role.includes('merchant') || role.includes('guild master'))                    score += 12;

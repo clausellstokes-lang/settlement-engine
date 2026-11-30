@@ -53,7 +53,7 @@ import { criminalPowersOf } from '../../domain/people/allegiance.js';
 import { membersByRank, membershipIn, powerOrderOf, powersByRankOf } from '../../domain/people/membership.js';
 import { fnv1a32 } from '../../kernel/proseHash.js';
 import { resolveGenerationWorldLaw } from '../generationContext.js';
-import { faceOfRole, faceOfTitle } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (U3 (i))
+import { cultureTrueFaceOfRole, cultureTrueFaceOfTitle } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (U3 (i))
 
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {{ key: string, what: string, stakes: string, owner?: boolean, magic?: boolean, needs?: readonly string[], excludes?: readonly string[], holder?: Readonly<Holder>, names?: 'superior' | 'other' | 'younger' }} RareRow */
@@ -189,14 +189,14 @@ export function lordlyOf(settlement) {
 const isHead = (card, place) => !!place.governing && membershipIn(card, place.governing)?.rank === 1;
 /** A title of blood or a noble of the page. @param {Rec} card @param {Place} place */
 function isHereditary(card, place) {
-  if (BLOOD_TITLE.test(str(faceOfRole(card)).trim()) || BLOOD_TITLE.test(str(faceOfTitle(card)).trim())) return true; // CULTURE-TRUE 127 (U3 (i), the thirteenth chair's 127-3): a face's printed words are its holder's FORM; a matcher reads the FACE KEY (faceOfRole/faceOfTitle, TAIL-TITLES K-C's law), today's answers kept
+  if (BLOOD_TITLE.test(str(cultureTrueFaceOfRole(card)).trim()) || BLOOD_TITLE.test(str(cultureTrueFaceOfTitle(card)).trim())) return true; // CULTURE-TRUE 127 (U3 (i), the thirteenth chair's 127-3): a face's printed words are its holder's FORM; a matcher reads the FACE KEY (cultureTrueFaceOfRole/cultureTrueFaceOfTitle, TAIL-TITLES K-C's law), today's answers kept
   if (place.lordly && isHead(card, place)) return true;
   return powersByRankOf(card, place.order).some((m) => NOBLE_POWER.test(str(m.power)));
 }
 /** AMENDMENT 2: first of a power the engine reads as the underworld's (`allegiance.js`'s one reading). @param {Rec} card @param {Place} place */
 const isUnderworldHead = (card, place) => arr(card.memberships).some((m) => rec(m).rank === 1 && place.underworld.has(str(rec(m).power)));
 /** @param {Rec} card */
-const isElder = (card) => ELDER_OFFICE.test(str(faceOfRole(card))) || ELDER_OFFICE.test(str(faceOfTitle(card))); // CULTURE-TRUE 127 (U3 (i)): the face key
+const isElder = (card) => ELDER_OFFICE.test(str(cultureTrueFaceOfRole(card))) || ELDER_OFFICE.test(str(cultureTrueFaceOfTitle(card))); // CULTURE-TRUE 127 (U3 (i)): the face key
 /** Kin on the page, an elder's office, or a title of blood. @param {Rec} card @param {Place} place */
 function knownFromBirth(card, place) {
   if (isElder(card) || isHereditary(card, place)) return true;
@@ -258,7 +258,7 @@ function holderAdmits(h, card, place) {
   }
   for (const o of h.office || []) if (o === 'head' && !isHead(card, place)) return false;
   if (h.keepsHouse && rec(card.institution).kind !== 'house') return false;
-  const role = ` ${str(faceOfRole(card)).toLowerCase()} `; // CULTURE-TRUE 127 (U3 (i)): the face key
+  const role = ` ${str(cultureTrueFaceOfRole(card)).toLowerCase()} `; // CULTURE-TRUE 127 (U3 (i)): the face key
   const category = str(card.category).toLowerCase();
   if (h.roles || h.category) {
     const byRole = !!h.roles && wordsTest(h.roles).test(role);

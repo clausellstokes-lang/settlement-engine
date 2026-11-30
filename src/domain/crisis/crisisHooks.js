@@ -373,7 +373,7 @@ export function slotCrisisHook(kind, text, cast, roster = []) {
   const named = new Set();
   for (const slot of slots) {
     const row = roles.find((r) => r.role === slot.role && slot.kinds.includes(r.kind) && !!str(r.name)
-      && (!slot.holds || slot.holds.test(rosterRoleOf(r))));
+      && (!slot.holds || slot.holds.test(titleWordKey(rosterRoleOf(r))))); // CULTURE-TRUE 127 (127-17): a rule reads 127's printed forms as their faces (the title door)
     if (!row || named.has(`${row.kind}:${row.id}`) || !line.includes(slot.phrase)) continue;
     named.add(`${row.kind}:${row.id}`);
     const filled = slot.fill.split('{holder}').join(row.name);
@@ -403,3 +403,5 @@ export function crisisHookFor(settlement, entry) {
   return slotCrisisHook(str(entry.type), hook, cast, s.npcs);
 }
 import { STRESS_TYPE_PRINT_SIBLINGS } from '../../data/stressTypes.js'; // SURVEY S-E-3-a: the print-only set; at the END, so no cited line moves
+
+import { titleWordKey } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-17 (3))

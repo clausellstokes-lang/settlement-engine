@@ -23,12 +23,31 @@ The priest's old pool was Pastor, Father/Mother, Vicar and Reverend. On C + V, V
 | Connection: Bishop Sigurd Nidudsson; Lord Bishop X | Chief Priest X / Chief Priestess X | the bishop |
 | Connection: Dean Zayd al-Rahman | Senior Priest X / Senior Priestess X | the dean |
 | Connection: Hospitaller Ola al-Hassan; Brother/Sister Hospitaller X | Infirmarian X; Keeper of the Sick X | the hospitaller |
-| Connection: Goodman Donal MacQuarrie (a man who is a midwife) | Birth-Attendant X | the midwife (a woman stays "Midwife") |
+| Connection: Goodman Donal MacQuarrie (a man who is a midwife) | Birth-Attendant X | the midwife (CORRECTED, 127-17 (8): at the pinned pick a woman prints "Birth-Attendant" too, so "Midwife" never prints; see 2a) |
 | Connection: Goodwife Thuraya al-Iraqi (the midwife's second form) | Birth-Attendant X | the midwife |
 | Goodman / Goodwife X (the eldest householder) | Householder X (or Elder X, as before) | the eldest householder |
 | Connection: Reeve X | Overseer X | the reeve |
 | Connection: Granary Reeve Narae Hayashi | Granary Keeper X (or Granger X, as before) | the granary reeve |
 | Connection: Peat-Reeve Manouel Alexios; Reeve X | Peat-Master X | the peat-reeve |
+
+## 2a. THE HONORIFICS AT THE PINNED PICK (127-17 (8), 127-18: "the words table is judged at the pinned pick")
+
+The pick's seed is the card's id and its house (`cardDoor.js :: cardHonorificOf`), and a face's card id is the same in every town, so each face prints ONE place of its pool everywhere. This is what C 900 + V 900 print, measured on every card held at both trees (53,385 cards): the line 08bbea4e7's own births and code against the tip's. Every face that differs is a row of section 2; **0 cards of any other face differ** (127-17 (8)).
+
+| the face | the line printed | the tip prints | cards (man / woman) |
+|---|---|---|---|
+| the dean | Dean | Senior Priest / Senior Priestess | 404 / 496 |
+| the midwife | Goodman / Goodwife | Birth-Attendant (both sexes) | 292 / 260 |
+| the senior abbot | Lord Abbot / Lady Abbess | Abbot / Abbess (never "Senior Abbot") | 224 / 215 |
+| the bishop | Bishop | Chief Priest / Chief Priestess | 131 / 177 |
+| the granary reeve | Granary Reeve | Granary Keeper (never "Granger") | 145 / 140 |
+| the priest | Vicar | Priest / Priestess | 70 / 69 |
+| the abbot | Father Abbot / Mother Abbess | Abbot / Abbess | 39 / 23 |
+| the peat-reeve | Peat-Reeve | Peat-Master | 37 / 17 |
+| the reeve | Reeve | Overseer | 15 / 15 |
+| the hospitaller | Hospitaller | Infirmarian (never "Keeper of the Sick") | 14 / 13 |
+
+**A saved town (127-17 (6), 127-18).** A card born before 127 keeps its stored title, and the honorific follows that title's own form (`faceHonorifics.js :: savedFaceHonorific`): "the dean" prints "Dean", "the bishop" "Bishop", "the reeve" "Reeve", as before 127. A gendered pick of the old pool prints its sex-free word ("Hospitaller"). Measured on the line's 1,800 births read by the tip's code: the six re-worded faces differ on **0 cards**; what differs is the pool words section 2 replaces under titles 127 did not re-word (the midwife 553, the senior abbot 439, the priest 139 ("Vicar" to "Priest", 127-15's signed "Priest X"), the abbot 62), and **8 Norse women priests ("Gydja" to "Godi")**: a saved "the priest" holds no sex, so the owner's page now prints the man's half, as the players' page already did.
 
 ## 3. THE FAITH TAB (display only; LANDED, U4)
 

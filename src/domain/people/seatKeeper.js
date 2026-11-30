@@ -11,7 +11,7 @@
 import { nameHoldsRole } from './nameHoldsRole.js'; // point 124c K10: a name that already holds its role
 import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { caretakerFormOf, cardOfficeOf } from './cardPowers.js';
-import { honorificOfTitle } from '../../data/faceHonorifics.js';
+import { honorificOfTitle, savedFaceHonorific } from '../../data/faceHonorifics.js';
 import { storedFormOf } from '../facts/powerKind.js';
 import { HOUSEHOLD_FORM } from '../seat/formPatterns.js';
 
@@ -68,7 +68,8 @@ export function keeperHonorificOf(card, settlement) {
   const inst = c.institution && typeof c.institution === 'object' ? c.institution : null;
   if (!inst?.title) return '';
   const culture = /** @type {KeeperSettlement | null} */ (settlement)?.culturalIdentity?.key ?? null;
-  const honorific = honorificOfTitle(inst.title, honorificSexOf(c), `${String(c.id || c.name || '')}::${String(inst.key || '')}`, { culture }); // 127-14: the sex from the stored title
+  const seed = `${String(c.id || c.name || '')}::${String(inst.key || '')}`;
+  const honorific = savedFaceHonorific(inst.title, c.title, seed) ?? honorificOfTitle(inst.title, honorificSexOf(c), seed, { culture }); // 127-14: the sex from the stored title; 127-17 (6): a saved town's old title, its old honorific
   return caretakerFormOf(honorific, governmentOf(settlement));
 }
 

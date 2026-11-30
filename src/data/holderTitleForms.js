@@ -122,3 +122,25 @@ export function honorificSexOf(card) {
   if (t === face && !forms.any) return forms.female && !forms.male ? 'male' : forms.male && !forms.female ? 'female' : null;
   return null;
 }
+
+/** CULTURE-TRUE 127 (127-17 (7)): `faceOfTitle`'s twin for 127's faces ONLY, else the title as it stands (an older holder form
+ *  keeps the answer it gives today). @param {unknown} card @returns {any} */
+export function cultureTrueFaceOfTitle(card) {
+  const face = faceOfTitle(card);
+  return CULTURE_TRUE_127_FACES.includes(face) ? face : /** @type {Record<string, any> | null} */ (card && typeof card === 'object' ? card : null)?.title;
+}
+
+/** 127's printed form (lower-cased) -> its face. @type {ReadonlyMap<string, string>} */
+const FORM_TO_FACE = new Map(Object.entries(CULTURE_TRUE_127_FORMS).flatMap(([face, f]) => Object.values(f).filter((x) => x !== face).map((form) => /** @type {[string, string]} */ ([form, face]))));
+const FORM_RE = new RegExp(`\\b(${[...FORM_TO_FACE.keys()].sort((a, b) => b.length - a.length).map((f) => f.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&')).join('|')})\\b`, 'gi');
+
+/**
+ * THE TITLE DOOR (127-17 (3), (4), (7) and 127-18, 2026-11-30): a RULE that reads a person's role or title by its printed
+ * words (an archetype, a slot, a tier, a class) reads it through here: each of 127's printed forms in the text ("the senior
+ * priestess", "the overseer", "the priestess") reads as its FACE ("the dean", "the reeve", "the priest"), so a rule answers
+ * for 127's forms exactly as it answered for the faces before them; every other word, an older holder form included, is
+ * returned UNCHANGED. Only for rules: a print never reads this. @param {unknown} text @returns {string}
+ */
+export function titleWordKey(text) {
+  return String(text ?? '').replace(FORM_RE, (m) => FORM_TO_FACE.get(m.toLowerCase()) ?? m);
+}

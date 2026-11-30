@@ -12,7 +12,7 @@
  * those precedence rules explicit when adding new narrative cases.
  */
 
-import { FAILED_SOURCE_WORDS } from '../economy/foodBalance.js'; import { defenceOf } from '../../domain/facts/defence.js'; import { resolveGenerationWorldLaw } from '../generationContext.js'; import { migrationDirectionOfConfig } from '../../domain/migrationDirection.js'; import { resolveSibling } from '../../domain/facts/drawDeclared.js'; import { factsOf } from '../../domain/facts/factsOf.js'; import { BASELINE_CONFLICT_SIBLINGS } from '../../data/powerSiblings.js'; export { BASELINE_CONFLICT_SIBLINGS }; import { buildInsurgencyNarrative, buildMigrationNarrative, buildReligiousConversionNarrative, buildWartimeNarrative } from './governingStressVignettes.js'; import { migrationDirectionOf } from '../../domain/crisis/migrationDirection.js'; import { powerNameAfterArticle, powerNameWithArticle, powerPossessive } from '../../domain/display/powerSentenceName.js'; // NAMES-1 (CN1, the seventh chair's ruling of 2026-11-20, vetoable by the owner): a power in a sentence takes its article // F10, CENSUS-1c, CENSUS-5c (R-AB: the table moved to data/powerSiblings.js, re-exported): one line, so no cited line moves — LANDING-R2 (ODQ §934.105): the four governing-faction stress vignettes moved verbatim to power/governingStressVignettes.js, imported on this line, so no cited line moves — W3 POW (WAVE-RULINGS item 8): the label reads the entry's direction through F13's reader, imported on this line // BAR3-POWERS (C36418): the failed source's words, first on this line
+import { FAILED_SOURCE_WORDS } from '../economy/foodBalance.js'; import { defenceOf } from '../../domain/facts/defence.js'; import { resolveGenerationWorldLaw } from '../generationContext.js'; import { migrationDirectionOfConfig } from '../../domain/migrationDirection.js'; import { resolveSibling } from '../../domain/facts/drawDeclared.js'; import { factsOf } from '../../domain/facts/factsOf.js'; import { BASELINE_CONFLICT_SIBLINGS } from '../../data/powerSiblings.js'; export { BASELINE_CONFLICT_SIBLINGS }; import { buildInsurgencyNarrative, buildMigrationNarrative, buildReligiousConversionNarrative, buildWartimeNarrative } from './governingStressVignettes.js'; import { migrationDirectionOf } from '../../domain/crisis/migrationDirection.js'; import { powerNameAfterArticle, powerNameWithArticle, powerPossessive } from '../../domain/display/powerSentenceName.js'; import { governmentMatchName } from '../../data/governmentNameAliases.js'; // NAMES-1 (CN1, the seventh chair's ruling of 2026-11-20, vetoable by the owner): a power in a sentence takes its article // F10, CENSUS-1c, CENSUS-5c (R-AB: the table moved to data/powerSiblings.js, re-exported): one line, so no cited line moves — LANDING-R2 (ODQ §934.105): the four governing-faction stress vignettes moved verbatim to power/governingStressVignettes.js, imported on this line, so no cited line moves — W3 POW (WAVE-RULINGS item 8): the label reads the entry's direction through F13's reader, imported on this line // BAR3-POWERS (C36418): the failed source's words, first on this line (127-18: governmentMatchName, CULTURE-TRUE 127)
 
 const SMALL_SETTLEMENT_TIERS = new Set(['thorp', 'hamlet', 'village']);
 
@@ -688,9 +688,10 @@ export const buildGovernanceLabels = ({
   // TAIL-POWERS-3 P16 (G3, RECORD-MEASURE-2): a theocracy's word only under a religious seat or beside a religious power
   // of weight (25 and over); measured: 8 towns said it with neither (a royal, guild or city-state seat, no church power).
   const RELIGIOUS = /theocra|relig|church|temple|clerg|eccles|priest|faith|holy/i;
-  const theocraticSeat = RELIGIOUS.test(String(configuredGoverningFaction || ''))
-    || RELIGIOUS.test(String(factions.find((f) => f?.isGoverning)?.faction || ''))
-    || factions.some((f) => (RELIGIOUS.test(String(f?.faction || '')) || f?.category === 'religious') && (f?.power || 0) >= 25);
+  // CULTURE-TRUE 127 (127-18): each name through the one door (an old and a new government name read alike)
+  const theocraticSeat = RELIGIOUS.test(governmentMatchName(String(configuredGoverningFaction || '')))
+    || RELIGIOUS.test(governmentMatchName(String(factions.find((f) => f?.isGoverning)?.faction || '')))
+    || factions.some((f) => (RELIGIOUS.test(governmentMatchName(String(f?.faction || ''))) || f?.category === 'religious') && (f?.power || 0) >= 25);
   const baselineStability = deriveBaselineStability({
     stressFlags,
     institutionFlags,

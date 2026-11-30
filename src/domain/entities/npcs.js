@@ -144,7 +144,7 @@ const IMPORTANCE_WEIGHT = {
 export function inferImportance(npc) {
   if (npc?.importance && IMPORTANCE_WEIGHT[npc.importance] !== undefined) return npc.importance;
   // Power, leadership, or named-role NPCs are more likely "key"
-  const role = String(npc?.role || npc?.title || '').toLowerCase();
+  const role = titleWordKey(String(npc?.role || npc?.title || '')).toLowerCase(); // CULTURE-TRUE 127 (127-17): a rule reads 127's printed forms as their faces (the title door)
   if (/high priest|patriarch|matriarch|archmage|dragon|lord mayor|noble lord|baron|baroness|duke|duchess/.test(role)) return 'pillar';
   if (/captain|priest|guildmaster|master|magister|sheriff|warden|abbot|seneschal/.test(role)) return 'key';
   if (/lieutenant|clerk|sergeant|deputy|apprentice|councilor|merchant|smith/.test(role))     return 'notable';
@@ -397,3 +397,5 @@ function shortHash(s) {
 function dedupeIds(arr) {
   return [...new Set(arr.filter(Boolean))];
 }
+
+import { titleWordKey } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-17)

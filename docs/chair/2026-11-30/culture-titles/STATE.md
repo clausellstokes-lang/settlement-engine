@@ -73,7 +73,7 @@ The reader's record: FINAL-READER-127.md (a copy beside this file). The 35 reds:
    - "Mass": its 1.1% was "Mass Migration", a false hit; the regex has since been corrected.
 
 ## THE SOURCE MAP (CONFIRMED by reading the code; counts not yet taken)
-1. **Clergy honorifics (display only: no birth byte moves).** `src/data/faceHonorifics.js :: FACE_HONORIFICS`, the culture-blind registry:
+1. **Clergy honorifics (display only: no birth byte moves).** [CORRECTED on 2026-11-30 by the chair's 127-17: WRONG. U2 moved 132 births (a woman priest's tie row, "the priest" to "the priestess"); declared at c39b3d464.] `src/data/faceHonorifics.js :: FACE_HONORIFICS`, the culture-blind registry:
    - "the priest": Pastor, Father/Mother, Vicar, Reverend.
    - "the abbot": Abbot/Abbess, Father Abbot/Mother Abbess.
    - "the senior abbot": Lord Abbot/Lady Abbess.

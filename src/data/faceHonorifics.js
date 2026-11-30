@@ -370,6 +370,35 @@ export const ownOfficeForms = (title, pool) => { const kept = pool.filter((h) =>
 const HEAD_OF = /^the head of (.+)$/i;
 
 /**
+ * A SAVED TOWN'S OLD TITLE KEEPS ITS OLD HONORIFIC (CULTURE-TRUE 127: the thirteenth chair's 127-17 (6) and 127-18, reader
+ * 127's F5). A card born before 127 stores its face's own word ("the dean"); a birth since 127 never does (each of these
+ * faces has its mint forms, holderTitleForms.js :: CULTURE_TRUE_127_FORMS). Under that stored word the honorific is the one
+ * the town printed before 127: these pools as they stood at b340f50a0, picked as `honorificOfTitle` picks, at the same seed.
+ * The stored word holds no sex and the honorific reads no gender, so a gendered pick prints the pool's sex-free word
+ * ("Hospitaller"). Read only through `savedFaceHonorific`; a new birth never meets these words.
+ */
+const FACE_HONORIFICS_SAVED_BEFORE_127 = Object.freeze({
+  'the dean': Object.freeze(['Dean']),
+  'the bishop': Object.freeze(['Bishop', 'Lord Bishop']),
+  'the hospitaller': Object.freeze(['Hospitaller', Object.freeze({ male: 'Brother Hospitaller', female: 'Sister Hospitaller' })]),
+  'the reeve': Object.freeze(['Reeve']),
+  'the granary reeve': Object.freeze(['Granary Reeve', 'Granger']),
+  'the peat-reeve': Object.freeze(['Peat-Reeve', 'Reeve']),
+});
+
+/**
+ * The honorific of a card whose STORED title is its face's own pre-127 word; null for every other card (a 127 birth, any
+ * other face), which reads `honorificOfTitle`. @param {unknown} face the card's `institution.title` @param {unknown} storedTitle
+ * the card's own `title` @param {string} seed `honorificOfTitle`'s seed @returns {string | null}
+ */
+export function savedFaceHonorific(face, storedTitle, seed) {
+  if (typeof face !== 'string' || storedTitle !== face || !Object.hasOwn(FACE_HONORIFICS_SAVED_BEFORE_127, face)) return null;
+  const pool = /** @type {Honorific[]} */ ([...FACE_HONORIFICS_SAVED_BEFORE_127[face]]);
+  const h = /** @type {Honorific} */ (pickVariant(ownOfficeForms(face, pool), seed));
+  return typeof h === 'string' ? h : /** @type {string} */ (pool.find((x) => typeof x === 'string'));
+}
+
+/**
  * THE HONORIFIC OF A TITLE: the form `seed` picks from the title's pool (index 0 for no seed), by
  * gender; "the head of X" → "Head of X"; a title the registry does not name (a DM's own, a future
  * row) → the title without its article, capitalised. '' for no title. `place.culture` (the settlement's

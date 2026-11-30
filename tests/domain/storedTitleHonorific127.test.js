@@ -1,0 +1,67 @@
+/**
+ * storedTitleHonorific127.test.js — CULTURE-TRUE 127 (the thirteenth chair's rulings 127-17 (6) and 127-18 of 2026-11-30,
+ * reader 127's F5 and its addendum): THE HONORIFIC FOLLOWS THE STORED TITLE, AND NO READER PASSES A GENDER.
+ *   (1) A SAVED TOWN: a card born before 127 stores its face's own word ("the dean"); it prints the honorific it printed
+ *       before 127 ("Dean"), never the new one beside the old title ("Senior Priest" over "the dean": 37 of reader 127's
+ *       60 saved towns). The stored word holds no sex, so a gendered pick of the old pool prints its sex-free word. A 127
+ *       birth (the mint form) prints the new words. Read by all three readers: `cardHonorificOf`, `keeperHonorificOf` (the
+ *       seat keeper) and patronage's face (`styledTitleOf` with the sex from the stored title).
+ *   (2) THE GUARD: no reader of a card (src outside the generators, which MINT the holder's form by sex at birth) passes a
+ *       gender to a title or honorific function; the sex reaches them only through `honorificSexOf` (the stored title).
+ */
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, test } from 'vitest';
+import { cardHonorificOf } from '../../src/domain/people/cardDoor.js';
+import { savedFaceHonorific, styledTitleOf } from '../../src/data/faceHonorifics.js';
+import { honorificSexOf } from '../../src/data/holderTitleForms.js';
+
+/** A card of a face, as a town saved before 127 stores it (title = the face) or as 127 births it (the mint form). */
+const card = (/** @type {string} */ face, /** @type {string} */ title, /** @type {string} */ gender, id = 'npc_x') => ({ id, name: 'Ayla Varn', title, role: title, gender, institution: { kind: 'house', title: face, name: 'House', key: 'House' } });
+const SAVED = /** @type {const} */ ([['the dean', ['Dean']], ['the bishop', ['Bishop', 'Lord Bishop']], ['the hospitaller', ['Hospitaller']],
+  ['the reeve', ['Reeve']], ['the granary reeve', ['Granary Reeve', 'Granger']], ['the peat-reeve', ['Peat-Reeve', 'Reeve']]]);
+
+describe('127-17 (6): a saved town\'s old title prints its old honorific; a 127 birth prints the new', () => {
+  test('every face whose word 127 changed: the stored face word gives a pre-127 honorific, for either sex, on both pages', () => {
+    for (const [face, old] of SAVED) for (const gender of ['female', 'male', undefined]) for (const id of ['npc_a', 'npc_b', 'npc_c', 'npc_d']) {
+      const h = cardHonorificOf(card(face, face, /** @type {any} */ (gender), id), {});
+      expect(old, `${face} (${gender}, ${id}): ${h}`).toContain(h);
+    }
+    expect(cardHonorificOf(card('the dean', 'the dean', 'female'), {})).toBe('Dean'); // the chair's own case: a woman's "the dean"
+  });
+  test('a 127 birth: the mint form gives the new honorific', () => {
+    expect(cardHonorificOf(card('the dean', 'the senior priestess', 'female'), {})).toBe('Senior Priestess');
+    expect(cardHonorificOf(card('the reeve', 'the overseer', 'male'), {})).toBe('Overseer');
+    expect(savedFaceHonorific('the dean', 'the senior priest', 'x')).toBeNull();
+    expect(savedFaceHonorific('the midwife', 'the midwife', 'x')).toBeNull(); // a face 127 did not re-word keeps its own pool
+  });
+  test('patronage\'s face: the title styled by the stored title\'s sex (a saved woman dean stays "the dean"; a woman lord "the lady")', () => {
+    const dean = card('the dean', 'the dean', 'female');
+    expect(styledTitleOf(dean.title, honorificSexOf(dean))).toBe('the dean');
+    const lady = card('the lord', 'the lady', 'female');
+    expect(styledTitleOf(lady.title, honorificSexOf(lady))).toBe('the lady');
+  });
+});
+
+describe('127-18: THE GUARD: no reader passes a gender to a title or honorific function', () => {
+  test('outside the generators (the mint), every call reads the sex through the stored title', () => {
+    const FN = /\b(?:honorificOfTitle|styledTitleOf|titleForHolder|savedFaceHonorific)\(/g;
+    /** @param {string} dir @returns {string[]} */
+    const files = (dir) => readdirSync(dir).flatMap((f) => { const p = join(dir, f); return statSync(p).isDirectory() ? files(p) : /\.(js|jsx)$/.test(f) ? [p] : []; });
+    const bad = []; let calls = 0;
+    for (const f of files('src')) {
+      if (f.startsWith(join('src', 'generators'))) continue; // the mint: a birth writes the holder's form by sex (the stored title)
+      if (f === join('src', 'data', 'faceHonorifics.js') || f === join('src', 'data', 'holderTitleForms.js')) continue; // the functions themselves
+      const src = readFileSync(f, 'utf8');
+      for (const m of src.matchAll(FN)) {
+        if (/function\s+$/.test(src.slice(Math.max(0, (m.index ?? 0) - 9), m.index))) continue; // the definition itself
+        let depth = 0; let i = (m.index ?? 0) + m[0].length - 1; const start = i;
+        for (; i < src.length; i += 1) { if (src[i] === '(') depth += 1; else if (src[i] === ')' && --depth === 0) break; }
+        const args = src.slice(start, i + 1); calls += 1;
+        if (/\bgender\b/.test(args)) bad.push(`${f}: ${src.slice(m.index, i + 1).replace(/\s+/g, ' ').slice(0, 140)}`);
+      }
+    }
+    expect(calls, 'anti-vacuity: the readers\' calls are seen').toBeGreaterThanOrEqual(5);
+    expect(bad).toEqual([]);
+  });
+});

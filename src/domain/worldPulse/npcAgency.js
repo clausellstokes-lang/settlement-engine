@@ -1,4 +1,4 @@
-import { clamp01 } from '../../kernel/math.js';
+import { titleWordKey } from '../../data/holderTitleForms.js'; import { clamp01 } from '../../kernel/math.js';
 import { stablePart } from './worldState.js';
 import { relationshipRoles } from './relationshipEvolution.js';
 import {
@@ -282,7 +282,7 @@ function dotRankFor(npc = {}) {
  * @param {import('../settlement.schema.js').SimNpc} npc
  */
 export function inferRoleArchetype(npc = {}) {
-  const text = `${npc.name || ''} ${npc.label || ''} ${npc.role || ''} ${npc.title || ''} ${npc.description || ''}`.toLowerCase();
+  const text = titleWordKey(`${npc.name || ''} ${npc.label || ''} ${npc.role || ''} ${npc.title || ''} ${npc.description || ''}`).toLowerCase(); // CULTURE-TRUE 127 (127-17): a rule reads 127's printed forms as their faces (the title door)
   for (const [role, def] of Object.entries(NPC_ROLE_ARCHETYPES)) {
     if ((def.labels || []).some(label => text.includes(label))) return role;
   }

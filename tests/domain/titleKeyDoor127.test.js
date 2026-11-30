@@ -1,0 +1,123 @@
+/**
+ * titleKeyDoor127.test.js — CULTURE-TRUE 127 (the thirteenth chair's rulings 127-17 (3), (4), (7) and 127-18 of 2026-11-30, on
+ * reader 127's FINAL F3, F6, F9 and its addendum): A RULE THAT READS A PERSON'S ROLE OR TITLE BY ITS PRINTED WORDS READS IT
+ * THROUGH THE FACE-KEY DOOR. 127 prints a face's holder form ("the senior priestess" of "the dean", "the overseer" of "the
+ * reeve"); a rule (an archetype, a crisis slot, a tier, a faction lock, a class) that read those words answered differently
+ * than for the face (every bishop became a ruler by "chief"; a hospitaller could not fill the healer slot). THE DOORS
+ * (`data/holderTitleForms.js`): `titleWordKey(text)` (each of 127's printed forms reads as its face; every other word, an
+ * older holder form included, unchanged), `cultureTrueFaceOfRole` / `cultureTrueFaceOfTitle` (127's faces ONLY, so an older
+ * form, "the lady" of "the lord", "the chief" of "the headman", answers as before 127).
+ *   (1) the door itself; the import-free leaf's copy of 127's faces equal to the table's;
+ *   (2) THE GUARD: every line of src that tests a person's `.role` / `.title` by words, directly or through a variable bound
+ *       from it (60 lines), reads it through a door, or is listed below with its reason (shrink-only: a row whose file no
+ *       longer reads reds, a count that grows reds). MUTANTS M12, M14, M15 of reader 127 (each a door reverted to the printed
+ *       role) red here;
+ *   (3) the rules, each way: the campaign archetype (worldPulse/npcAgency.js), the importance tier (entities/npcs.js), the
+ *       hook's origin (hookEscalation.js), the crisis holder (M12), and the older forms unmoved (sovereignOf, F6).
+ */
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, test } from 'vitest';
+import { CULTURE_TRUE_127_FACES, HOLDER_TITLE_FORMS, cultureTrueFaceOfRole, cultureTrueFaceOfTitle, titleWordKey } from '../../src/data/holderTitleForms.js';
+import { inferRoleArchetype } from '../../src/domain/worldPulse/npcAgency.js';
+import { inferImportance } from '../../src/domain/entities/npcs.js';
+import { deriveHookOrigin } from '../../src/domain/hookEscalation.js';
+import { crisisHolderAdmits } from '../../src/data/stressInstitutionEffects.js';
+import { sovereignOf } from '../../src/domain/facts/sovereign.js';
+
+/** every (face, form) pair of 127 */
+const PAIRS = CULTURE_TRUE_127_FACES.flatMap((face) => Object.values(HOLDER_TITLE_FORMS[face]).filter((f) => f !== face).map((form) => [face, form]));
+
+describe('127-17 (1): the door', () => {
+  test('each of 127\'s forms reads as its face; an older form and every other word as it stands', () => {
+    expect(PAIRS.length).toBeGreaterThanOrEqual(9);
+    for (const [face, form] of PAIRS) expect(titleWordKey(form), form).toBe(face);
+    expect(titleWordKey('Ayla, The Senior Priestess of the shrine')).toBe('Ayla, the dean of the shrine');
+    expect(titleWordKey('the camp overseer')).toBe('the camp overseer');
+    expect(titleWordKey('the lady')).toBe('the lady');
+    expect(titleWordKey(undefined)).toBe('');
+    expect(cultureTrueFaceOfRole({ role: 'the lady', institution: { title: 'the lord' } })).toBe('the lady');
+    expect(cultureTrueFaceOfTitle({ title: 'the chief', institution: { title: 'the headman' } })).toBe('the chief');
+    expect(cultureTrueFaceOfTitle({ title: 'the overseer', institution: { title: 'the reeve' } })).toBe('the reeve');
+  });
+  test('the import-free sovereign leaf\'s copy of 127\'s faces equals the table\'s', () => {
+    const src = readFileSync('src/domain/facts/sovereign.js', 'utf8');
+    const copy = /CULTURE_TRUE_127_FACES_HERE = Object\.freeze\((\[[^\]]*\])\.map\(\(w\) => `the \$\{w\}`\)\)/.exec(src);
+    expect(copy && JSON.parse(copy[1].replace(/'/g, '"')).map((/** @type {string} */ w) => `the ${w}`)).toEqual([...CULTURE_TRUE_127_FACES]);
+  });
+});
+
+/**
+ * THE LISTED READS (shrink-only), each with its reason: a person's role/title tested by words that hold none of 127's forms or
+ * faces (so the form and the face answer alike: measured, roleClass's classifiers 0 differ face against form), a read of an
+ * older form kept as before 127 (F6), or a read that is no person's title at all. A NEW word-test of a role or a title, in any
+ * file, reds here until it reads through the door or is listed with its reason.
+ */
+const EXEMPT = Object.freeze({
+  'src/components/new/npcComponents.jsx': { count: 2, reason: 'the people list\'s search box matches what the page prints (no rule); NPC_ROLE_ARCHETYPES holds role KEYS ("Mayor"), never a face or a form' },
+  'src/data/people/personMention.js': { count: 1, reason: 'inert: /^the\\s/ and role-to-role equality (every face and every form begins "the ")' },
+  'src/domain/coherence/readerBattery.js': { count: 1, reason: 'inert: ENFORCEMENT_ROLE (Guard, Watch, Captain …) holds none of 127\'s words' },
+  'src/domain/crisis/crisisCast.js': { count: 1, reason: 'not a title: a cast row\'s role ("brunt")' },
+  'src/domain/crisis/crisisHooks.js': { count: 1, reason: 'not a title: a cast row\'s role against the slot\'s role (the holder\'s own office is read through the door on the next line)' },
+  'src/domain/display/viabilityFilter.js': { count: 1, reason: 'not a person: an item\'s title' },
+  'src/domain/dossier/seatHolder.js': { count: 1, reason: 'inert: TITLE_WORDS (Governor, Mayor, Elder): "the elder priest" and "the elder priestess" alike' },
+  'src/domain/events/factionResponses.js': { count: 1, reason: 'inert: a DM\'s assigned role tested for captain|commander|sheriff' },
+  'src/domain/facts/magic.js': { count: 1, reason: 'inert: MAGE_ROLE (mage, wizard, sorcerer …)' },
+  'src/domain/npc/npcBank.js': { count: 1, reason: 'not a word test: a typeof check' },
+  'src/domain/roles/roleClass.js': { count: 3, reason: 'inert: exact role keys (ROLE_CLASS, SEAT_ROLE), case-sensitive HOLDS_OFFICE, and a class compared to "other"; measured 0 differ face against form' },
+  'src/domain/worldPulse/envoyCasting.js': { count: 1, reason: 'inert: the envoy words (envoy, legate, steward, council, mayor, lord, lady …) hold none of 127\'s words' },
+  'src/generators/economy/foodBalance.js': { count: 1, reason: 'not a person: a warning\'s title' },
+  'src/generators/generationContext.js': { count: 2, reason: 'inert: the sea words (fisher, ship\'s captain, sailor) and MAGIC_ROLE_PATTERN' },
+  'src/generators/people/castPowers.js': { count: 1, reason: 'F6, an older form as before 127: ofTheLine holds "the lord" and "the monarch", no face of 127' },
+});
+
+describe('127-17 / 127-18 (2): THE GUARD: no rule reads a person\'s printed role or title outside the door', () => {
+  test('every such line reads through a door, or is listed with its reason (the list shrinks with the code)', () => {
+    const READ = /\b[\w$]+(?:\?\.|\.)(?:role|title)\b(?!\s*[:(])|\brosterRoleOf\(/;
+    const DOOR = /cultureTrueFaceOf|faceOfRole|faceOfTitle|titleWordKey|CULTURE_TRUE_127_FACES_HERE/;
+    const TESTV = (/** @type {string} */ v) => new RegExp(String.raw`\b${v}\b\s*(?:\?\.|\.)(?:includes|match|startsWith|endsWith|search)\(|\.(?:test|exec)\(\s*${v}\b|\b${v}\s*===\s*['"]`);
+    /** @param {string} dir @returns {string[]} */
+    const files = (dir) => readdirSync(dir).flatMap((f) => { const p = join(dir, f); return statSync(p).isDirectory() ? files(p) : /\.(js|jsx)$/.test(f) ? [p] : []; });
+    /** @type {Record<string, number>} */ const found = {}; let doored = 0;
+    for (const f of files('src')) {
+      if (f === join('src', 'data', 'holderTitleForms.js')) continue; // the doors themselves
+      const L = readFileSync(f, 'utf8').split('\n'); /** @type {Array<[number, string]>} */ const bound = [];
+      L.forEach((l, i) => {
+        const c = l.replace(/\s\/\/ .*$/, '').trim(); if (c.startsWith('*') || c.startsWith('//')) return;
+        const b = /(?:const|let|var)\s+([\w$]+)\s*=\s*(.*)$/.exec(c);
+        if (b && READ.test(b[2])) { if (DOOR.test(b[2])) doored += 1; else bound.push([i, b[1]]); }
+        const direct = READ.test(c) && /\.(?:test|match|includes|startsWith|endsWith|search)\(/.test(c);
+        const viaVar = bound.some(([at, v]) => i > at && i <= at + 60 && TESTV(v).test(c));
+        if (!(direct || viaVar)) return;
+        if (direct && DOOR.test(c)) { doored += 1; return; }
+        found[f] = (found[f] ?? 0) + 1;
+      });
+    }
+    expect(doored, 'anti-vacuity: the door\'s reads are seen').toBeGreaterThanOrEqual(9);
+    const extra = Object.entries(found).filter(([f, n]) => (EXEMPT[f]?.count ?? 0) < n).map(([f, n]) => `${f}: ${n} read(s), listed ${EXEMPT[f]?.count ?? 0}`);
+    const stale = Object.entries(EXEMPT).filter(([f, e]) => (found[f] ?? 0) !== e.count).map(([f, e]) => `${f}: listed ${e.count}, found ${found[f] ?? 0}`);
+    expect(extra, 'a rule reading printed words outside the door').toEqual([]);
+    expect(stale, 'a listed row the code no longer holds (shrink the list)').toEqual([]);
+  });
+});
+
+describe('127-17 (3): the rules answer for 127\'s forms as for their faces; the older forms as before', () => {
+  test('the campaign archetype, the importance tier and a hook\'s origin, form against face', () => {
+    for (const [face, form] of PAIRS) {
+      expect(inferRoleArchetype({ role: form, title: form }), form).toBe(inferRoleArchetype({ role: face, title: face }));
+      expect(inferImportance({ role: form }), form).toBe(inferImportance({ role: face }));
+      expect(deriveHookOrigin(`Ask ${form} about the stores.`), form).toBe(deriveHookOrigin(`Ask ${face} about the stores.`));
+    }
+    expect(inferRoleArchetype({ role: 'the chief priest', title: 'the chief priest' })).not.toBe('ruler'); // F3: every bishop had become a ruler by "chief"
+  });
+  test('the crisis holder admits a reeve in her form (M12) and keeps the woman headman as before (F7)', () => {
+    expect(crisisHolderAdmits({ roles: ['reeve'] }, { role: 'the overseer', title: 'the overseer', institution: { kind: 'house', title: 'the reeve' } })).toBe(true);
+    expect(crisisHolderAdmits({ roles: ['headman'] }, { role: 'the chief', title: 'the chief', institution: { kind: 'house', title: 'the headman' } })).toBe(false);
+  });
+  test('F6: an older holder form gives the answer it gave before 127 (the woman lord is no sovereign word by her face)', () => {
+    const lady = { role: 'the lady', title: 'the lady', institution: { kind: 'power', title: 'the lord' } };
+    expect(sovereignOf({ npcs: [lady] })).toBe(sovereignOf({ npcs: [{ role: 'the lady', title: 'the lady' }] }));
+    const reeve = { role: 'the overseer', title: 'the overseer', institution: { kind: 'house', key: 'Village reeve', title: 'the reeve' } };
+    expect(sovereignOf({ npcs: [reeve] })).toBe(true); // 127's own face still read (U3 (i))
+  });
+});
