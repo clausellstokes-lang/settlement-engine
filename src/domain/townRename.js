@@ -274,7 +274,8 @@ function personShieldsOf(settlement, from, to) {
   const forms = [];
   people.forEach((n, i) => { if (i !== self && n) forms.push(qualifiedPossessiveOf(n) || '', bareNameOf(n), ...laterMentionWords(n)); });
   for (const f of Array.isArray(rec.powerStructure?.factions) ? rec.powerStructure.factions : []) {
-    for (const n of [text(f?.name), text(f?.faction)]) if (n) forms.push(powerSentenceName(n), powerNameWithArticle(n), powerNameWithArticle(n, true), powerNameAfterArticle(n), powerPossessive(n));
+    const n = text(f?.faction); // the power's label as the generator writes it (a legacy `name` shields by its stored letters, in `names`)
+    if (n) forms.push(powerSentenceName(n), powerNameWithArticle(n), powerNameWithArticle(n, true), powerNameAfterArticle(n), powerPossessive(n));
   }
   const printed = [...new Set(forms)].filter((n) => n && !others.includes(n) && n !== town);
   return { names: town ? [...named, town] : named, forms: printed, held: [...others, ...(town ? [town] : []), ...printed] };

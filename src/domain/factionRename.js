@@ -1192,7 +1192,7 @@ function withLaterMentions(rule, record, oldName, newName) {
   if (!rule) return rule;
   const words = laterMentionWords(oldName);
   // the cards as the record holds them BEFORE the rename (a snapshot: the cascade renames the records it walks)
-  const cards = (listOf(record.npcs) || []).filter((n) => isRecord(n) && typeof n.name === 'string' && n.name).map((n) => ({ name: n.name, gender: n.gender, role: n.role }));
+  const cards = (listOf(record.npcs) || []).filter(isRecord).filter((n) => typeof n.name === 'string' && n.name).map((n) => ({ name: String(n.name), gender: n.gender, role: n.role }));
   const renamed = cards.map((n) => (isSameName(n.name, oldName) ? { ...n, name: newName } : n));
   const held = storedNamesOf(record).filter((n) => n !== oldName);
   const esc = (/** @type {string} */ t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
