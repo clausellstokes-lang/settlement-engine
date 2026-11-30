@@ -13,6 +13,7 @@ DONE AND PROVEN (CONFIRMED = executed; each with its record in `TIP-124b.md`):
 - The key order page run (300 births: 0 moved); the 43 dependents each alone (green).
 - K8-17: crisisBodyOf reads kind.dmCreditor first (red c3769f9ab, cure f4f71a655, the mutant red); the debt fact and the crisis quote
   0 moved on 1,800; births 1,800 equal to fce944924's; the walker's identity rows re-read (4d15c91ef); lighting 1b31b80a2; +0 B raw.
+- K8-18: (z4)'s two cases (0b332b221), the reader's mutants K17or and K17anykind red; tests only; lighting by its door.
 - The merge of fce944924 (76bce5285) and its registers by their doors (wiring 6ce271f0c, lighting 5f9c58a7f, writer-reach cd4a07f19);
   births 1,800/1,800 equal to the line's; the R4 sample (300) 0 residual; the walker's voices read listed (8a147b654); tests/lint whole
   (the line's three, its messages); both typechecks; OSR, writer-reach, wiring exit 0; tests/build the line's 13 on both dists; the sizes

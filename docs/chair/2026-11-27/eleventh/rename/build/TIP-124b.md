@@ -25,6 +25,9 @@ this one as written; where a figure there is superseded, this section says so.
   equal to fce944924's. The kind walker's rows corrected (4d15c91ef): crisisBody.js routed (it said identity), cultureDistance.js identity
   across TWO records (a limit), every other identity row re-read, one line each (K8-INVENTORY (vi)). First paint +0 B raw
   (`results/K8-17-proof.txt`).
+- K8-18 (the chair's 13:29): two cases added to (z4), TESTS ONLY (`git diff --stat eff69dc72 HEAD -- src`: empty): a stored `dmCreditor: false`
+  wins over a later name, and the stored verdict answers the debt crisis alone; READER 124b 2's mutants K17or and K17anykind each red one
+  (`results/K8-18-mutants.txt`); lighting by its door (titles 32,511 -> 32,513).
 
 ## The proofs
 | what | where it ran | result | record |
