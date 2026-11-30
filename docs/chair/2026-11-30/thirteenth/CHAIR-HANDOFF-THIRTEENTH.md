@@ -180,3 +180,17 @@ Each seat's start prompt is its session's first message (`list_events` on the se
   not run for this push. THIS IS A DEPARTURE IN FORM from "every push through its own hook", taken because that hook
   corrupts the repository it runs in, and only after the same whole check has passed outside it. Vetoable; told to the
   owner. (4) Pull request #74 should be merged before anyone pushes a master-based branch through the hook again (his hand).
+- 09:39 UTC on 2026-11-30: **"JOIN TIP? voices e35d9ec12"** (VOICES-ENGINE 3; V-R3-5b done: all five threading lines, tests only; the chair
+  checked on origin that `src` against ae67d51a5 is EMPTY). (c) the real OutputContainer walked with a rite in the store
+  (`voicesShareSilent`), (d) `settlementDetailPdfThreading`, (e) `exportDraftButton`, each red under only its own
+  mutant; the lighting census by its door (titles 32,442 to 32,444); tests/lint whole the line's three. Sent to READER
+  VOICES 4 for its plants and the FINAL. If it stands, the line is fast-forwarded to e35d9ec12.
+- 09:39 UTC on 2026-11-30: **K8-13, ON READER 124b 2's STOPPER (the code of 3095329bd): `rulingPowerCoup.js :: coupContenders` BREAKS A TIE
+  BY NAME AT VIEW TIME** (CONFIRMED by the reader's plant on C dp-metropolis-7: the owner's Power tab, the PDF prose and the
+  SHARED Power tab name another power after a flip-rename; no C birth reaches it today, 0 of 900; V running; K8-INVENTORY
+  did not list it). **RULED, by the 05:20 ruling as written:** it routes NOW on born position, red first, its mutant red,
+  births compared again over 1,800; `rulingPowerSeat.js :: legitimateRemnantOf` (pulse time; 83 of 900 C births hold such a
+  tie) is NOT routed (it would re-deal played worlds on every tie town, renamed or not): a NAMED LIMIT with its count,
+  beside `warPoliticalLoop.js`, for the ids point; both into K8-INVENTORY (iv); the builder re-scans every name comparison
+  that picks or truncates; R4's run in flight stands only where an order probe over 1,800 shows 0 towns reaching the tie.
+  The reader is asked to judge the split and the inference.
