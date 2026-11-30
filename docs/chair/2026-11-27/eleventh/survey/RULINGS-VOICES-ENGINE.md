@@ -649,3 +649,12 @@ scratch merge; V-4 (F)'s premise re-pointed; measures and the owner's sample re-
 head figures. Readings to the prerelease list: R3-2 the roster's "Contests the seat" beside "none does" (C 66 | V 112); a signature saying the role twice (42 quotes); 4 vacant pages
 pairing "nobody's in charge" with "They give orders". NOT CHECKED by the reader: the PDF's variants, a real browser, played worlds, the whole suite.
 **00:11 UTC on 2026-11-30:** R3-4's sixth (V-9 (14)'s 'both rows'): a vacant split seat cannot exist (`powerStrata.js :: rulingHouseApartOf` returns null on `vacant`; planted C dp-hamlet-64 reads one row). RULED (a): the case pins the precondition (one row, silent `vacant-seat`), and the mutant is the fifteenth equivalent; (b), mocking strata into an unreachable state, refused.
+
+**01:19 UTC on 2026-11-30: "JOIN TIP? voices 9acd8ae1f"** (VOICES-ENGINE, `lane/survey-voices-join-2026-11-30`). CONFIRMED by the chair (`merge-base --is-ancestor`): the line 45e4e1f93 and the voices tip fd856c69c are both ancestors; 120 files, +11,980 / -94 against the line. Reported:
+- R3-4: each case's mutant red, then the tree green.
+- (3): the docs figures, with no line shifted.
+- (2): the merge b82e74c02, with no src file changed on both sides. Four registers were each re-taken by their own door: wiring, writer-reach, tuning (no value moved) and lighting.
+- V-4 (F) re-pointed (8d432eeb5). At dp-city-59 the rite is not drawn under K1b, so it moves 0 quotes; at C dp-city-4 the rite's own card speaks.
+- MEASURE-JOIN.md: 1,800 records with no errors; the reader's figures matched.
+- The 34 voice test files pass, each run alone.
+**The sample rule is ACCEPTED as filed:** sixty quotes as they print, 30 C and 30 V, drawn by a fixed sha256 rule, liars marked. It is deterministic and nobody chose the quotes. **Not yet run:** tests/lint whole, the build tests, the suite. Next: READER VOICES 3 judges the join. Then the four shards, the comparison against LAND124's names, and the landing. The sizes go to the owner.
