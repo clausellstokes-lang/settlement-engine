@@ -1,0 +1,181 @@
+== VOICES-new-C.jsonl: errors 0; quotes on the SERVED record: read as the owner 1501, read as the reader 0; the owner's record read as the reader 0
+   coup cards born: 483
+   coup crisis: same: 15
+   coup institution: same: 128
+   coup person: quote gained: 4
+   coup person: quote lost: 6
+   coup person: same: 121
+   coup power: quote gained: 60
+   coup power: quote lost: 59
+   coup power: re-dealt: other speaker: 1
+   coup power: re-dealt: other words: 32
+   coup power: same: 3
+   coup tension: re-dealt: other speaker: 2
+   coup tension: re-dealt: other words: 3
+   coup tension: same: 43
+   coup towns: 74
+   coup towns where a person card moves: 8
+   coup towns where a power card moves: 62
+   coup towns where a tension card moves: 5
+   coup towns where a tradition card moves: 1
+   coup towns where the plan moves: 62
+   coup tradition: re-dealt: other words: 1
+   coup tradition: same: 69
+   main cards born: 1577
+   main crisis: re-dealt: other words: 2
+   main crisis: same: 63
+   main institution: same: 378
+   main person: quote gained: 16
+   main person: quote lost: 24
+   main person: same: 369
+   main power: quote gained: 184
+   main power: quote lost: 167
+   main power: re-dealt: other speaker: 3
+   main power: re-dealt: other words: 156
+   main power: same: 16
+   main power: same (the name inside the words): 1
+   main tension: quote gained: 3
+   main tension: quote lost: 4
+   main tension: re-dealt: other speaker: 6
+   main tension: re-dealt: other words: 14
+   main tension: same: 131
+   main towns: 300
+   main towns where a crisis card moves: 2
+   main towns where a person card moves: 32
+   main towns where a power card moves: 240
+   main towns where a tension card moves: 27
+   main towns where a tradition card moves: 15
+   main towns where the plan moves: 240
+   main tradition: quote gained: 3
+   main tradition: quote lost: 1
+   main tradition: re-dealt: other speaker: 2
+   main tradition: re-dealt: other words: 9
+   main tradition: same: 231
+   dp-thorp-144 main person quote lost: ["person","npc_shepherd_collective","A good season can turn bad very quickly.","Malcolm O'Connor","the head shepherd",false] -> null
+   dp-village-24 main tension re-dealt: other words: ["tension","legitimacy_crisis","People grumble behind closed doors, never in the street.","Varvara Aleksandrov","the priest",false] -> ["tension","legitimacy_crisis","People help each other more, since nobody trusts the people in charge.","Marek Korolev","the musician",false]
+   dp-village-96 main person quote gained: null -> ["person","npc_parish_church","People bring their worries here, and they go no further.","Chimalli Ahau","the priest",false]
+   dp-town-90 main tension re-dealt: other speaker: ["tension","tyranny","Quiet meetings at night have the older people worried.","Zorya Orlov","the hospitaller",false] -> ["tension","tyranny","Quiet meetings at night have the older people worried.","Anton Kudryavtsev","the dean",false]
+   dp-town-90 coup tension re-dealt: other speaker: ["tension","tyranny","Quiet meetings at night have the older people worried.","Zorya Orlov","the hospitaller",false] -> ["tension","tyranny","Quiet meetings at night have the older people worried.","Anton Kudryavtsev","the dean",false]
+   dp-town-126 coup tradition re-dealt: other words: ["tradition","founding.fair","It'll be smaller this year, with the outbreak.","Rabab ibn Battuta","the miller",false] -> ["tradition","founding.fair","We'll keep it this year, the outbreak or not.","Jibril al-Dimashqi","the gaoler",false]
+   dp-city-120 main tension re-dealt: other speaker: ["tension","legitimacy_crisis","Every name for the next leader comes with friends who want rewarding.","Lubomír Lazić","the dean",false] -> ["tension","legitimacy_crisis","Every name for the next leader comes with friends who want rewarding.","Eva Frolov","the enchanter",false]
+   dp-town-63 main person quote lost: ["person","npc_craft_guilds_5_15","Repairs pay less than new work, but they keep the doors open.","Waitling O'Brien","the senior craft-guild master",f -> null
+   dp-town-63 main person quote gained: null -> ["person","npc_town_watch","Years on guard teach a person when to keep quiet.","Bronwyn O'Mahony","the watch captain",false]
+   dp-town-63 coup person quote gained: null -> ["person","npc_town_watch","Years on guard teach a person when to keep quiet.","Bronwyn O'Mahony","the watch captain",false]
+   dp-town-99 main tension re-dealt: other words: ["tension","guild_conflict","Somebody is stirring this up, and doing well from it.","Marina Kudryavtsev","the vintner",false] -> ["tension","guild_conflict","Traders on both sides still drink together, some nights.","Emilia Kuznetsov","the tailor",false]
+   dp-town-135 main person quote lost: ["person","npc_bakers_5_15","People watch the scales very closely here.","Rekha Dixit","the master baker",false] -> null
+   dp-town-135 main tension re-dealt: other words: ["tension","corruption_scandal","The hearing keeps getting put off, and people wonder why.","Shiv Kumar","the abbot",false] -> ["tension","corruption_scandal","People are standing behind the ones who spoke up.","Shiv Iyer","the alchemist",false]
+   dp-town-135 main person quote gained: null -> ["person","npc_barracks","Nobody wants to pay for guards until there's trouble.","Yudhisthir Gupta","the garrison commander",false]
+== VOICES-new-V.jsonl: errors 0; quotes on the SERVED record: read as the owner 1456, read as the reader 0; the owner's record read as the reader 0
+   coup cards born: 440
+   coup crisis: same: 11
+   coup institution: same: 102
+   coup person: quote gained: 11
+   coup person: quote lost: 9
+   coup person: same: 115
+   coup power: quote gained: 47
+   coup power: quote lost: 48
+   coup power: re-dealt: other speaker: 8
+   coup power: re-dealt: other words: 38
+   coup power: same: 2
+   coup tension: quote gained: 2
+   coup tension: re-dealt: other speaker: 1
+   coup tension: re-dealt: other words: 3
+   coup tension: same: 36
+   coup towns: 67
+   coup towns where a person card moves: 16
+   coup towns where a power card moves: 59
+   coup towns where a tension card moves: 5
+   coup towns where a tradition card moves: 4
+   coup towns where the plan moves: 59
+   coup tradition: re-dealt: other speaker: 2
+   coup tradition: re-dealt: other words: 2
+   coup tradition: same: 63
+   main cards born: 1521
+   main crisis: quote gained: 1
+   main crisis: same: 61
+   main institution: quote gained: 1
+   main institution: same: 331
+   main person: quote gained: 23
+   main person: quote lost: 25
+   main person: same: 392
+   main power: quote gained: 171
+   main power: quote lost: 170
+   main power: re-dealt: other speaker: 2
+   main power: re-dealt: other words: 147
+   main power: same: 12
+   main tension: quote gained: 3
+   main tension: quote lost: 3
+   main tension: re-dealt: other speaker: 4
+   main tension: re-dealt: other words: 17
+   main tension: same: 129
+   main towns: 300
+   main towns where a crisis card moves: 1
+   main towns where a institution card moves: 1
+   main towns where a person card moves: 36
+   main towns where a power card moves: 228
+   main towns where a tension card moves: 25
+   main towns where a tradition card moves: 12
+   main towns where the plan moves: 228
+   main tradition: quote gained: 3
+   main tradition: quote lost: 3
+   main tradition: re-dealt: other speaker: 2
+   main tradition: re-dealt: other words: 4
+   main tradition: same: 219
+   dp-hamlet-30 main crisis quote gained: null -> ["crisis","crisis.wartime","The worst may still be to come.","Viktoriya Fedorov","the master of the hunt",false]
+   dp-village-60 main tradition quote lost: ["tradition","harvest.offering","Nobody can spare much time for it this year.","Caoilfhinn Reilly","the boatwright",false] -> null
+   dp-village-96 main tradition re-dealt: other speaker: ["tradition","founding.vigil","The vigil is the night everyone's quiet together.","Clemens Walter","the thatcher",false] -> ["tradition","founding.vigil","The vigil is the night everyone's quiet together.","Hedwig Richter","the miller",false]
+   dp-village-96 main tension re-dealt: other words: ["tension","leadership_vacuum","The next ones in charge might be no better.","Aleidis Maier","the musician",false] -> ["tension","leadership_vacuum","Things cost less under the last ones in charge.","Waltraud Hartmann","the sawyer",false]
+   dp-village-96 coup person quote gained: null -> ["person","npc_parish_church","People bring their worries here, and they go no further.","Friedrich Müller","the priest",false]
+   dp-town-18 coup person quote lost: ["person","npc_docks_port_facilities","Reading the water wrong costs gear, and sometimes worse.","Larisa Orlov","the wharfinger",false] -> null
+   dp-city-48 main person quote lost: ["person","npc_mages_guild","Not every question has an answer, however long it's studied.","Jovianus Cicero","the guild archmage",false] -> null
+   dp-city-48 main person quote gained: null -> ["person","npc_garrison","Not every weapon on the rack would last a real fight.","Sempronia Cicero","the garrison commander",false]
+   dp-metropolis-114 main person quote lost: ["person","npc_state_granary_complex","People ask questions now that have nothing to do with the work.","Zhi Xia","the master of granaries",false] -> null
+   dp-metropolis-114 main person quote gained: null -> ["person","npc_power_the_highborn_circle","Every gift we're offered has to be turned down or handed in.","Mei Feng","the lady",false]
+   dp-metropolis-114 coup person quote lost: ["person","npc_state_granary_complex","People ask questions now that have nothing to do with the work.","Zhi Xia","the master of granaries",false] -> null
+   dp-metropolis-114 coup person quote gained: null -> ["person","npc_power_the_highborn_circle","Every gift we're offered has to be turned down or handed in.","Mei Feng","the lady",false]
+   dp-thorp-45 main tension quote lost: ["tension","great_fire","Bundles by every door.","Yi Zhang","the boat-headman",false] -> null
+   dp-hamlet-3 main person quote gained: null -> ["person","npc_traveling_hedge_wizard","Children who ask questions here always get an answer.","Credhe Kelly","the hedge wizard",false]
+== VOICES-ctl-C.jsonl: errors 0; quotes on the SERVED record: read as the owner 1489, read as the reader 0; the owner's record read as the reader 0
+   coup cards born: 484
+   coup crisis: same: 15
+   coup institution: same: 128
+   coup person: same: 127
+   coup power: same: 87
+   coup power: same (the name inside the words): 10
+   coup tension: same: 47
+   coup towns: 74
+   coup tradition: same: 70
+   main cards born: 1575
+   main crisis: re-dealt: other words: 2
+   main crisis: same: 63
+   main institution: same: 378
+   main person: same: 392
+   main power: same: 328
+   main power: same (the name inside the words): 14
+   main tension: same: 155
+   main towns: 300
+   main towns where a crisis card moves: 2
+   main towns where the plan moves: 2
+   main tradition: same: 243
+   dp-town-60 main crisis re-dealt: other words: ["crisis","crisis.indebted","People hide what they can before the collectors come round.","Sigyn Dagsson","the senior guild master",false] -> ["crisis","crisis.indebted","People wonder who agreed to the debt in the first place.","Sigyn Dagsson","the senior guild master",false]
+   dp-metropolis-0 main crisis re-dealt: other words: ["crisis","crisis.indebted","People share what they have left after the collectors go.","Hasan al-Nuri","the exchange master",false] -> ["crisis","crisis.indebted","Parents still find a treat for the children, somehow.","Hasan al-Nuri","the exchange master",false]
+== VOICES-ctl-V.jsonl: errors 0; quotes on the SERVED record: read as the owner 1435, read as the reader 0; the owner's record read as the reader 0
+   coup cards born: 437
+   coup crisis: same: 11
+   coup institution: same: 102
+   coup person: same: 129
+   coup power: same: 82
+   coup power: same (the name inside the words): 5
+   coup tension: same: 41
+   coup towns: 67
+   coup tradition: same: 67
+   main cards born: 1501
+   main crisis: same: 61
+   main institution: same: 332
+   main person: same: 421
+   main power: same: 295
+   main power: same (the name inside the words): 14
+   main tension: same: 151
+   main towns: 300
+   main tradition: same: 227
+

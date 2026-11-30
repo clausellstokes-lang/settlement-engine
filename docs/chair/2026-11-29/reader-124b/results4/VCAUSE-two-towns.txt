@@ -1,0 +1,60 @@
+# READER 124b 2: tools4/r124b-vcause.jsx on C dp-town-60 and C dp-metropolis-0. FIRST under the control plant alone (the power card's key = born position);
+# THEN under the control plant plus one clause in facts/crisisBody.js :: crisisBodyOf (|| (kind === 'indebted' && powerKindOf(f)?.dmCreditor === true)).
+== CONTROL (stable card key)
+  dp-town-60
+   old names ['Guild Council', 'Merchant Guilds', 'Religious Authorities', "Creditor's Representative"]
+   new names ['The Cedar Compact', 'The Birch Compact', 'The Alder Compact', 'The Damson Compact']
+   card crisis.indebted | Indebted to Outside Power | pools ['crisis.debt'] | outcome quote -> quote
+     quote born    ['SAID.crisis.debt.1', 'People hide what they can before the collectors come round.', 'npc_merchant_guilds_3_8', 'Sigyn Dagsson']
+     quote renamed ['SAID.crisis.debt.5', 'People wonder who agreed to the debt in the first place.', 'npc_merchant_guilds_3_8', 'Sigyn Dagsson']
+     exclude equal born and renamed: True
+     tiers equal born and renamed: True
+     weight equal born and renamed: True
+     silent equal born and renamed: True
+     pools equal born and renamed: True
+     fill born {'crisisNoun': '', 'seat': 'the Guild Council'} | renamed {'crisisNoun': '', 'seat': 'the Cedar Compact'}
+     atoms that differ (born, renamed): {'crisis body: indebted': (True, False)}
+   the order the cards spoke in, equal born and renamed: True
+  dp-metropolis-0
+   old names ['Grand Guild Consortium', 'Merchant Guilds', 'Military/Guard', 'Religious Authorities', "Thieves' Guild", 'Arcane Orders', "Creditor's Representative", 'Craft Guilds', 'The Tower Alliance']
+   new names ['The Fir Compact', 'The Elm Compact', 'The Damson Compact', 'The Cedar Compact', 'The Alder Compact', 'The Ivy Compact', 'The Gorse Compact', 'The Hawthorn Compact', 'The Birch Compact']
+   card crisis.indebted | Indebted to Outside Power | pools ['crisis.debt'] | outcome quote -> quote
+     quote born    ['SAID.crisis.debt.2', 'People share what they have left after the collectors go.', 'npc_international_trade_center', 'Hasan al-Nuri']
+     quote renamed ['SAID.crisis.debt.5', 'Parents still find a treat for the children, somehow.', 'npc_international_trade_center', 'Hasan al-Nuri']
+     exclude equal born and renamed: True
+     tiers equal born and renamed: True
+     weight equal born and renamed: True
+     silent equal born and renamed: True
+     pools equal born and renamed: True
+     fill born {'crisisNoun': '', 'seat': 'the Grand Guild Consortium'} | renamed {'crisisNoun': '', 'seat': 'the Fir Compact'}
+     atoms that differ (born, renamed): {'crisis body: indebted': (True, False)}
+   the order the cards spoke in, equal born and renamed: True
+== CONTROL + the stored creditor verdict read
+  dp-town-60
+   old names ['Guild Council', 'Merchant Guilds', 'Religious Authorities', "Creditor's Representative"]
+   new names ['The Cedar Compact', 'The Birch Compact', 'The Alder Compact', 'The Damson Compact']
+   card crisis.indebted | Indebted to Outside Power | pools ['crisis.debt'] | outcome quote -> quote
+     quote born    ['SAID.crisis.debt.1', 'People hide what they can before the collectors come round.', 'npc_merchant_guilds_3_8', 'Sigyn Dagsson']
+     quote renamed ['SAID.crisis.debt.1', 'People hide what they can before the collectors come round.', 'npc_merchant_guilds_3_8', 'Sigyn Dagsson']
+     exclude equal born and renamed: True
+     tiers equal born and renamed: True
+     weight equal born and renamed: True
+     silent equal born and renamed: True
+     pools equal born and renamed: True
+     fill born {'crisisNoun': '', 'seat': 'the Guild Council'} | renamed {'crisisNoun': '', 'seat': 'the Cedar Compact'}
+     atoms that differ (born, renamed): {}
+   the order the cards spoke in, equal born and renamed: True
+  dp-metropolis-0
+   old names ['Grand Guild Consortium', 'Merchant Guilds', 'Military/Guard', 'Religious Authorities', "Thieves' Guild", 'Arcane Orders', "Creditor's Representative", 'Craft Guilds', 'The Tower Alliance']
+   new names ['The Fir Compact', 'The Elm Compact', 'The Damson Compact', 'The Cedar Compact', 'The Alder Compact', 'The Ivy Compact', 'The Gorse Compact', 'The Hawthorn Compact', 'The Birch Compact']
+   card crisis.indebted | Indebted to Outside Power | pools ['crisis.debt'] | outcome quote -> quote
+     quote born    ['SAID.crisis.debt.2', 'People share what they have left after the collectors go.', 'npc_international_trade_center', 'Hasan al-Nuri']
+     quote renamed ['SAID.crisis.debt.2', 'People share what they have left after the collectors go.', 'npc_international_trade_center', 'Hasan al-Nuri']
+     exclude equal born and renamed: True
+     tiers equal born and renamed: True
+     weight equal born and renamed: True
+     silent equal born and renamed: True
+     pools equal born and renamed: True
+     fill born {'crisisNoun': '', 'seat': 'the Grand Guild Consortium'} | renamed {'crisisNoun': '', 'seat': 'the Fir Compact'}
+     atoms that differ (born, renamed): {}
+   the order the cards spoke in, equal born and renamed: True

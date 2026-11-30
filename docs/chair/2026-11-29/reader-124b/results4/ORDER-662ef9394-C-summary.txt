@@ -1,0 +1,15 @@
+{"births":900,"errors":0,"notInPlace":0,"coupNotInPlace":0,"withTies":199,"coupTowns":647,"coupDemotedOrMoved":0,"coupOnRenamedOtherRows":0}
+born remnant: 83 births: C dp-village-82, C dp-town-1, C dp-town-7, C dp-town-21, C dp-town-22, C dp-town-44, C dp-town-105, C dp-town-123, C dp-town-149, C dp-city-3, C dp-city-11, C dp-city-43, C dp-city-45, C dp-city-51, C dp-city-70, C dp-city-84, C dp-city-92, C dp-city-108, C dp-city-125, C dp-city-132, C dp-city-133, C dp-city-138, C dp-city-140, C dp-metropolis-1, C dp-metropolis-4, C dp-metropolis-8, C dp-metropolis-15, C dp-metropolis-16, C dp-metropolis-20, C dp-metropolis-23, C dp-metropolis-26, C dp-metropolis-27, C dp-metropolis-29, C dp-metropolis-30, C dp-metropolis-33, C dp-metropolis-34, C dp-metropolis-36, C dp-metropolis-38, C dp-metropolis-39, C dp-metropolis-41
+roads: local 900 | cloud 900 | exported 900 | imported 900 | normalize 900 | gallery 900 | coup.local 647 | coup.cloud 647 | coup.exported 647 | coup.imported 647 | coup.normalize 647 | coup.gallery 647
+C dp-village-82 BORN remnant: ["P0","P1"] ties=[[0,1,36,"merchant","religious"]] contW=[[36,36]]
+C dp-town-1 BORN remnant: ["P0","P1"] ties=[[0,1,37,"merchant","religious"]] contW=[[37,37]]
+C dp-town-7 BORN remnant: ["P2","P1"] ties=[[1,2,33,"merchant","noble"]] contW=[[31.35,33]]
+C dp-town-21 BORN remnant: ["P1","P2"] ties=[[1,2,19,"merchant","military"]] contW=[[23.75,19],[17,17],[11.9,14]]
+C dp-town-22 BORN remnant: ["P2","P1"] ties=[[1,2,25,"merchant","noble"]] contW=[[23.75,25],[23,23]]
+C dp-town-44 BORN remnant: ["P2","P1"] ties=[[1,2,33,"merchant","noble"]] contW=[[31.35,33]]
+C dp-town-105 BORN remnant: ["P2","P1"] ties=[[1,2,33,"merchant","noble"]] contW=[[31.35,33]]
+C dp-town-123 BORN remnant: ["P1","P2"] ties=[[1,2,19,"merchant","military"]] contW=[[23.75,19],[17,17],[11.9,14]]
+C dp-town-149 BORN remnant: ["P1","P2"] ties=[[1,2,19,"merchant","military"]] contW=[[23.75,19],[17,17],[11.9,14]]
+C dp-city-3 BORN remnant: ["P1","P2"] ties=[[1,2,22,"merchant","military"],[3,4,12,"merchant","military"]] contW=[[27.5,22],[15,12],[11.4,12]]
+C dp-city-11 BORN remnant: ["P1","P2"] ties=[[1,2,14,"merchant","military"]] contW=[[17.5,14],[13,13],[11.55,11]]
+C dp-city-43 BORN remnant: ["P1","P2"] ties=[[1,2,22,"merchant","military"],[3,4,12,"merchant","military"]] contW=[[27.5,22],[15,12],[11.4,12]]

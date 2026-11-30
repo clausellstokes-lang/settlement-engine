@@ -1,0 +1,118 @@
+# READER 124b 2: the voices under an every-power rename, THE LINE ALONE (A = fce944924) against 124b's MERGED TIP (B = b203990cb): tools4/r124b-voices.jsx on the same 300 + 300 births and names; tools4/compare-voices.mjs
+== C
+main: towns 300; the BORN plan differs between the two trees on 0; the plan moves under both 240, under A only 0 (), under B only 0 (); cards that move: A 598, B 594; towns where B moves more cards than A 0, fewer 3
+coup: towns 74; the BORN plan differs between the two trees on 0; the plan moves under both 62, under A only 4 (dp-village-132 dp-hamlet-57 dp-village-87 dp-village-123), under B only 0 (); cards that move: A 204, B 168; towns where B moves more cards than A 4, fewer 26
+== V
+main: towns 300; the BORN plan differs between the two trees on 0; the plan moves under both 228, under A only 0 (), under B only 0 (); cards that move: A 579, B 579; towns where B moves more cards than A 0, fewer 0
+coup: towns 67; the BORN plan differs between the two trees on 0; the plan moves under both 59, under A only 3 (dp-village-132 dp-village-33 dp-village-123), under B only 0 (); cards that move: A 189, B 171; towns where B moves more cards than A 6, fewer 16
+
+# the line alone, card by card (tools4/analyze-voices.mjs):
+== VOICES-line2-C.jsonl: errors 0; quotes on the SERVED record: read as the owner 1499, read as the reader 0; the owner's record read as the reader 0
+   coup cards born: 483
+   coup crisis: same: 15
+   coup institution: same: 128
+   coup person: quote gained: 5
+   coup person: quote lost: 12
+   coup person: same: 115
+   coup power: quote gained: 80
+   coup power: quote lost: 71
+   coup power: re-dealt: other words: 23
+   coup power: same: 1
+   coup tension: quote gained: 1
+   coup tension: quote lost: 1
+   coup tension: re-dealt: other speaker: 1
+   coup tension: re-dealt: other words: 8
+   coup tension: same: 38
+   coup towns: 74
+   coup towns where a person card moves: 14
+   coup towns where a power card moves: 66
+   coup towns where a tension card moves: 10
+   coup towns where a tradition card moves: 2
+   coup towns where the plan moves: 66
+   coup tradition: re-dealt: other speaker: 1
+   coup tradition: re-dealt: other words: 1
+   coup tradition: same: 68
+   main cards born: 1577
+   main crisis: re-dealt: other words: 2
+   main crisis: same: 63
+   main institution: same: 378
+   main person: quote gained: 16
+   main person: quote lost: 24
+   main person: same: 369
+   main power: quote gained: 186
+   main power: quote lost: 171
+   main power: re-dealt: other speaker: 3
+   main power: re-dealt: other words: 153
+   main power: same: 16
+   main tension: quote gained: 3
+   main tension: quote lost: 4
+   main tension: re-dealt: other speaker: 6
+   main tension: re-dealt: other words: 15
+   main tension: same: 130
+   main towns: 300
+   main towns where a crisis card moves: 2
+   main towns where a person card moves: 32
+   main towns where a power card moves: 240
+   main towns where a tension card moves: 28
+   main towns where a tradition card moves: 15
+   main towns where the plan moves: 240
+   main tradition: quote gained: 3
+   main tradition: quote lost: 1
+   main tradition: re-dealt: other speaker: 2
+   main tradition: re-dealt: other words: 9
+   main tradition: same: 231
+== VOICES-line2-V.jsonl: errors 0; quotes on the SERVED record: read as the owner 1456, read as the reader 0; the owner's record read as the reader 0
+   coup cards born: 440
+   coup crisis: same: 11
+   coup institution: same: 102
+   coup person: quote gained: 11
+   coup person: quote lost: 9
+   coup person: same: 115
+   coup power: quote gained: 57
+   coup power: quote lost: 62
+   coup power: re-dealt: other speaker: 1
+   coup power: re-dealt: other words: 33
+   coup tension: quote gained: 2
+   coup tension: re-dealt: other speaker: 1
+   coup tension: re-dealt: other words: 8
+   coup tension: same: 31
+   coup towns: 67
+   coup towns where a person card moves: 16
+   coup towns where a power card moves: 62
+   coup towns where a tension card moves: 9
+   coup towns where a tradition card moves: 4
+   coup towns where the plan moves: 62
+   coup tradition: re-dealt: other speaker: 1
+   coup tradition: re-dealt: other words: 4
+   coup tradition: same: 62
+   main cards born: 1521
+   main crisis: quote gained: 1
+   main crisis: same: 61
+   main institution: quote gained: 1
+   main institution: same: 331
+   main person: quote gained: 23
+   main person: quote lost: 25
+   main person: same: 392
+   main power: quote gained: 171
+   main power: quote lost: 170
+   main power: re-dealt: other speaker: 2
+   main power: re-dealt: other words: 147
+   main power: same: 12
+   main tension: quote gained: 3
+   main tension: quote lost: 3
+   main tension: re-dealt: other speaker: 4
+   main tension: re-dealt: other words: 17
+   main tension: same: 129
+   main towns: 300
+   main towns where a crisis card moves: 1
+   main towns where a institution card moves: 1
+   main towns where a person card moves: 36
+   main towns where a power card moves: 228
+   main towns where a tension card moves: 25
+   main towns where a tradition card moves: 12
+   main towns where the plan moves: 228
+   main tradition: quote gained: 3
+   main tradition: quote lost: 3
+   main tradition: re-dealt: other speaker: 2
+   main tradition: re-dealt: other words: 4
+   main tradition: same: 219

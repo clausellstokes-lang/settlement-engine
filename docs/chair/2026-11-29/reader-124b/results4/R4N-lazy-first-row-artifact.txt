@@ -1,0 +1,20 @@
+# READER 124b 2: A FAULT OF MY PAGE HARNESS (tools4/r124b-s2.jsx under t/rboot-plain.mjs): CardVoice loads the plan lazily, so the FIRST town a process renders shows its born crisis quote late: the born Summary/Crisis view is captured without it, and the renamed page's quote reads as a line that CAME.
+# In the sample at b203990cb (chunks of five rows, a fresh process each) the towns with a Summary/Crisis voices line:
+C	dp-thorp-0	owner	CAME	“Parents still find a treat for the children, somehow.”
+C	dp-thorp-0	owner	CAME	Zhong Wu, the head shepherd
+C	dp-village-78	owner	CAME	“The new teaching may lead somewhere nobody wants.”
+C	dp-village-78	owner	CAME	Unn Gormsson, the quarry master
+V	dp-thorp-0	owner	CAME	“Parents still find a treat for the children, somehow.”
+V	dp-thorp-0	owner	CAME	Majid al-Qadir, the head shepherd
+V	dp-hamlet-30	owner	CAME	“The worst may still be to come.”
+V	dp-hamlet-30	owner	CAME	Viktoriya Fedorov, the master of the hunt
+V	dp-city-120	owner	CAME	“People still help whoever's hurt, whichever side they're on.”
+V	dp-city-120	owner	CAME	Kassandra Comnenus, the chief administrator
+V	dp-town-99	owner	CAME	“Boiling everything takes fuel nobody can spare.”
+V	dp-town-99	owner	CAME	Kunizza Meyer, the apothecary
+# Each is the first row of its chunk. RE-RUN as rows that are not first (plan-lazy-C: dp-thorp-9, dp-thorp-0, dp-village-78; plan-lazy-V: dp-thorp-9, dp-thorp-0, dp-city-120, dp-town-99, dp-hamlet-30), the Summary/Crisis lines that move:
+== C
+== V
+dp-hamlet-30 owner Summary/Crisis CAME “The worst may still be to come.”
+dp-hamlet-30 owner Summary/Crisis CAME Viktoriya Fedorov, the master of the hunt
+# So C dp-thorp-0, C dp-village-78, V dp-thorp-0, V dp-city-120, V dp-town-99 move nothing there (10 lines of the 1,705 are no move); V dp-hamlet-30's crisis quote does come (the plan says so too: the thorp's floor).

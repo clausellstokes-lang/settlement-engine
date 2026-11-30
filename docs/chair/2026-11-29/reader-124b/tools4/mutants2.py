@@ -33,6 +33,7 @@ P = {
  'K_nonGoverning': alias("!('ruler' in k2)"),
  'N_faith': (FV, "    faith: faithOfLabel(label),\n", "    faith: { ...faithOfLabel(label), occupied: /occupation/i.test(String(form)) },\n"),
  'N_pairs': (FV, "    pairs,\n", "    pairs: { ...pairs, occupied: String(/occupation/i.test(String(form))) },\n"),
+ 'Z3name': ('src/domain/rulingPowerCoup.js', "  return a.at - b.at;\n", "  return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;\n"),
  'N_faithName': (FV, "    faith: faithOfLabel(label),\n", "    faith: { ...faithOfLabel(label), was: String(form) },\n"),
 }
 f, old, new = P[name]

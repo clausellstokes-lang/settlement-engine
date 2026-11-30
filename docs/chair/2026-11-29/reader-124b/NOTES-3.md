@@ -3,8 +3,15 @@
 This seat resumes READER 124b (NOTES.md, NOTES-2.md), which stopped for the account move with no FINAL sent. Its scratch is lost; its tools
 are in `tools/`, `tools2/`, `tools3/`. This seat's tools are in `tools4/`, its results in `results4/`. STATE.md holds the state.
 
+**WHERE IT STANDS (12:36 UTC on 2026-11-30).** S1 to S13 judge the code of 3095329bd. The lane has since moved, on my stopper and
+my two guard findings: the pre-merge tip 662ef9394 (S14), the merge of the voices 76bce5285 (S15) and the merged tip b203990cb
+(S16, S17). A second cause of the voices' move under a rename, found by this seat (S17), is ruled a cure before the landing
+(K8-17). The LAND TIP is not yet received; no FINAL is sent (S18).
+
 - **CONFIRMED** means I executed it in this container; **PLAUSIBLE** means I read it.
 - Every hour comes from `date -u`.
+- Since S14 more trees stand outside the repository: 662ef9394 (`/home/user/wt-pm`), b203990cb (`/home/user/wt-new`), the new line
+  fce944924 (`/home/user/wt-line2`); the scratch copies for plants are at 662ef9394 and b203990cb.
 - What NOTES-2 lists as CONFIRMED is not repeated, except where the chair's start message names it (the merge re-made).
 - The trees, all outside the repository: the code judged, 3095329bd (`/home/user/wt-tip`); the line b340f50a0 (`/home/user/wt-line`); the
   merge of the survey 2b3267b21, which is the code before the stopper cures (`/home/user/wt-merge`); two scratch copies of the tip for
@@ -426,7 +433,258 @@ builder's next commit, 95052b19d (which changes that register and nothing else i
 
 NOT RUN by this seat: the whole suite (the chair's shards); `tests/lint` whole (the builder's step; I ran the ten walkers above).
 
-(S14 onward: the old code under the probes (their teeth), the key probe, as each run is read.)
+## S14. THE PRE-MERGE TIP 662ef9394: K8-13's cure and K8-14's tests, judged (CONFIRMED unless marked)
+
+The chair ruled my stopper at 09:38 UTC (K8-13: `coupContenders` routed on born position; `legitimateRemnantOf` a named limit) and
+K8-14 at 10:48 UTC (my two guard findings as tests). I read those four messages late: see "A fourth slip" at the foot.
+
+**The delta read whole.** `git diff 3095329bd 662ef9394 -- src` is two files: `src/domain/rulingPowerCoup.js` (15752960f: the
+comparator `byWeightDescThenName` now ends `return a.at - b.at;`, each contender carries `at: factions.indexOf(f)`, and after
+`.slice(0, 3)` the key is dropped again by `.map(({ at: _at, ...c }) => c)`, so the returned rows have the shape they had) and
+`src/domain/seat/holderOfSeat.js` (1bc22278d: a comment's sentence corrected, no code). The tests: (z3) 16550e2f4, red first, on my
+plant's town; (i6) and the nested pins 206610300. The registers: 95052b19d, 5f614133d, 295e66d9f, each the lighting census alone.
+
+| what I ran at 662ef9394 | result | file |
+|---|---|---|
+| my plant (S1's three towns: C dp-town-21, dp-city-7, dp-metropolis-7; two contenders tied in weight, then renamed so the name order flips) | the contenders are the same before and after the rename on all three ([2,3,4], [1,3,4], [3,5,2] by born position; at 3095329bd the rename turned them to [3,2,4], [3,1,4], and [5,3,2] to [3,5,2]); owner lines 2, both the plural name's own (`atOddsMany` to `atOdds`, PDF/crisis); shared 0 | `results4/CONTPLANT-662ef9394-summary.txt` |
+| the order probe, all 1,800, order-flipping names, every road | `coupContenders`, `derivePowerStrata`, `holderOf` (owner and served), `describeTraditions`: 0 births on C and on V, born and after the coup (the two V births of S6 are cured); `legitimateRemnantOf` still C 83, V 27 (the named limit); born position in place on every road, 900 and 900 | `results4/ORDER-662ef9394-{C,V}-summary.txt`, `.jsonl.gz` |
+| fifteen mutants against the lane's six test files (clean: 65 of 65) | ALL RED: P4 (3 failed), M1b, M2, M3, M4, M5 (2 each), M6 (12), N_faith (2), N_pairs (2), K_dmArchetype, K_anarchic, K_lawful, K_martial (1 each: the new (i6)), Z3name (the cure's tie put back on the name: 2) | `results4/MUTANTS-662ef9394-fifteen.txt` |
+| first paint from a fresh dist, against b340f50a0 | 1,211,806 / 386,883 / 324,612 = +6,036 / +2,120 / +1,694: K8-13 adds 0 raw to the first paint (`rulingPowerCoup.js` rides a lazy chunk) | `results4/SIZES-662ef9394-b203990cb-fresh-dists.txt` |
+
+So the four mutants that passed 62 of 62 at 3095329bd (S3) and the two nested ones are red now, and the cure has a mutant of its own.
+
+**THE CHAIR'S RULINGS OF 09:38 AND 10:59 UTC, JUDGED.**
+- **K8-13 (1), the cure: STANDS.** The plant, the probe on 1,800 and the mutant above.
+- **K8-13 (2), the split (`legitimateRemnantOf` not routed, a named limit): STANDS, but not on the ground given.** The ground given
+  ("routing it would re-deal played worlds on every tie town, renamed or not") is as true of the cure the chair ordered:
+  `coupContenders` is read at pulse time too (`worldPulse/coup.js`, `stressorDynamics.js:878` takes `contest.challengers[0]`,
+  `stressorGates.js`, `convergence.js`, `irregularForce.js`), so on a played world where two contenders tie and their born order is
+  not their name order, the pulse now takes the other one. At birth that is 0 of 1,800 (the two V tie births have born order equal
+  to name order: the builder's births, and my S10b at the cure's tree by the order probe). The ground that does divide the two:
+  `coupContenders` is read by PAGES, the shared one among them (S1), and `legitimateRemnantOf` by no page: its one reader is
+  `worldPulse/occupation.js:1042`, behind `rules.foreignSeatEnabled === true`, a rule a campaign opts into. A DM sees it only in such
+  a campaign, at an occupation, on a tie: the count where the name decides the tie at birth is C 83, V 27 of 900 and 900. I do not
+  hold that it must be routed before the ids point.
+- **K8-13 (4), the inference ("R4 in flight stands for the new code where the order probe shows 0 towns reaching the changed
+  tie"): HOLDS for the pages.** The order-flipping names reverse the name order of every pair of powers. So wherever a tie in weight
+  touches the first three or the cut, the old code's output differs between the born and the renamed record, and the probe sees it:
+  that is V dp-city-34 and V dp-metropolis-83 and no other birth, born or after the coup. On the other 1,798 births the comparator's
+  last key is never consulted with two different answers, so the old and the new code return the same rows for every record R4
+  walks. The cure's commit changes nothing else. (It is also shown directly: S16's page sample at the merged tip, which holds the cure.)
+- **K8-15 (`brokeragePatronage.js :: genesisPatronOf / capturedPatronOf` a named limit): STANDS as a limit; READ, not run.** The key
+  there is the name's slug itself (`factionStateKey`), an identity of the ids point's own kind; the builder's count is "prints
+  nowhere today: HousesBlock has no importer; 0 of 1,800" (its K8-INVENTORY (v); PLAUSIBLE, by its grep, which I did not repeat).
+- **My own scan for a third site (the chair's ask of 09:53):** one more view-time pick by name, NOT in the builder's 54-row scan
+  (`results/K8-13-name-picks-scan.tsv`): `src/components/new/deskHostArgs.js :: impairedInstitutionOf` takes the codepoint-first
+  impaired HOUSE name (read by `ServicesTab.jsx` and `publicProseCompose.js`). It is a house's name, not a power's; no house rename
+  is wired in src, and a power's rename leaves house names. A NOTE for K8-INVENTORY (iv), not a finding against 124b.
+
+## S15. THE MERGE OF THE VOICES 76bce5285, re-made (CONFIRMED)
+
+`git merge-tree --write-tree 662ef9394 fce944924` (no worktree touched; merge base b340f50a0) gives tree 570a5856a and three
+conflicts, all registers: `docs/content/wiring-census.json`, `scripts/.writer-reach-baseline.json`,
+`tests/lint/.lighting-census-baseline.json`. `git diff 570a5856a 76bce5285` is those three files and nothing else: no evil merge.
+Each was resolved to the line's side (blob equal to fce944924's), then re-taken by its own door in its own commit (6ce271f0c the
+wiring census, stamp only; 5f9c58a7f the lighting census; cd4a07f19 writer-reach). Files touched on BOTH sides since b340f50a0:
+those three, plus `scripts/mutation-coverage-manifest.json` and `vite.config.js`, both merged by git with no conflict. **No src
+file and no test file is touched on both sides.** `git diff 76bce5285 b203990cb -- src tests scripts vite.config.js package.json`:
+the two re-taken registers only. So `git diff 3095329bd b203990cb -- src` is S14's two files plus the line's 27 (the voices).
+
+**First paint at the merged tip, fresh dists (CONFIRMED; `results4/SIZES-662ef9394-b203990cb-fresh-dists.txt`):** the line
+fce944924 1,205,772 / 384,748 / 323,068; b203990cb 1,211,785 / 386,877 / 324,763 = **+6,013 / +2,129 / +1,695** (index +992 /
++323 / +284; engine-core +5,021 / +1,806 / +1,411). The builder's figures of 32ae5a0f1 are the same to the byte. It is 23 raw
+bytes UNDER the signed +6,036, not "exactly +6,036 plus K8-13's raw" as the chair's 11:13 message expected: the same 124b source
+costs 5 B less in index and 18 B less in engine-core beside the voices. Inside the signature; said so the figure is not misread.
+
+## S16. THE R4 PAGE SAMPLE AT THE MERGED TIP b203990cb (the cure and the voices in it)
+
+**Size and why.** Every 9th birth of C and of V (100 + 100, the sizes equal), the coup arm on ALL 200, the order-flipping names,
+the owner's page and the shared page: the births of S9's coup arm, so each town compares with its own run at 3095329bd. Not the 600
+of S9: against 3095329bd this tip's src differs by the tie cure (measured on all 1,800 by the order probe, S14) and by the voices
+(the line's code; what a rename does to them is a property of the PLAN, measured without pages on 600 births and under a control
+on all 1,800, S17). The pages are needed for two things only: that what the plan says moved is what the page prints, and that
+nothing else moves. A second tranche (400 more births, main arm) was cut and not run, for the machine: the doors and the gates.
+
+**The figures (CONFIRMED; `results4/R4N-b203990cb-summary.txt`, `R4N-b203990cb-lines-C-V.tsv` every moved line with its class,
+`R4N-b203990cb-C-then-V.jsonl.gz` the run).** 200 births, 0 errors, 743 powers renamed (C 390, V 353), 0 unchanged, 0 not in place;
+the coup arm ran on C 74 and V 67 (no coup could run on 26 and 33); the SECOND coup re-forms the same seat on 141 of 141.
+
+| lines moved beyond the names | C owner | C shared | C coup owner | C coup shared | V owner | V shared | V coup owner | V coup shared |
+|---|---|---|---|---|---|---|---|---|
+| all | 481 (77 pages) | 9 (7) | 407 (62) | 5 (5) | 517 (78) | 13 (10) | 432 (59) | 6 (6) |
+| the name itself (a plural name's number and possessive) | 22 | 0 | 18 | 0 | 26 | 1 | 25 | 1 |
+| the identity class (S9b) | 3 | 3 | 3 | 3 | 5 | 5 | 4 | 4 |
+| A30 the honorific pick | 4 | 4 | 0 | 0 | 6 | 6 | 0 | 0 |
+| the leaderless line (ruled 05:37) | 0 | 2 | 0 | 2 | 0 | 1 | 0 | 1 |
+| A5 the door id | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 |
+| **THE VOICES: a quote or a byline the plan prints, same town, same arm** | **452** | **0** | **386** | **0** | **472** | **0** | **395** | **0** |
+| in no class | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+- **Every line outside the old classes is one the voices print:** 1,705 lines (C 838, V 867), each found, after the analyser's own
+  folding of the names, among the quotes (“text”) and bylines ("Name, role") of `voicePlanOf` for the born or the renamed record of
+  the SAME town in the SAME arm. 0 left over. By view: Systems/Power 1,421, World/NPCs 130, World/History 100, World/Traditions 40,
+  Summary/Crisis 12, Systems/Institutions 2. Towns: C 76 of 100 (coup arm 62 of 74), V 76 of 100 (59 of 67).
+- **A FAULT OF MY HARNESS IN THOSE FIGURES, found and re-run (`results4/R4N-lazy-first-row-artifact.txt`).** `CardVoice` loads the
+  plan lazily, and my runner starts a fresh process every five rows: the first town a process renders has its born Summary/Crisis
+  view captured before the plan arrives, so its crisis quote reads as a line that CAME with the rename. Five towns (C dp-thorp-0,
+  dp-village-78; V dp-thorp-0, dp-city-120, dp-town-99), each the first row of its chunk, 10 lines. Re-run as rows that are not
+  first, none of the five moves a Summary/Crisis line; V dp-hamlet-30, the sixth town with such a line, does (the thorp's floor,
+  as the plan says). So the true figures are 1,695 lines on C 75 and V 75 towns, which are exactly the towns whose PLAN moves
+  (below): plan-only 0, page-only 0 once the five are struck; the coup arm 62 and 59 by both. The same fault can HIDE a crisis
+  quote LOST by a rename on a first row's first view (40 of the 200 rows are first rows); the plan probe, which renders nothing,
+  covers every card of all 600. The answers to (1) and (2) do not rest on those 10 lines.
+- **Owner-only: TRUE.** No shared line is in the voices' class, in either arm, on either corpus.
+- **Nothing else moved against 3095329bd.** For these same 200 births the moved lines outside the voices are 164 at 3095329bd (S9)
+  and 165 here: every one of the 164 is here, word for word, page, view and direction; the one more is V dp-metropolis-87's coup
+  arm, "Leupold Steiner, §P4' broker", a voices byline whose role holds the power's plural name (the name itself, new with the
+  voices). So the tie cure and the merge move no line of 124b's own on the sample: the direct form of K8-13 (4)'s inference.
+- NOT WALKED: the PDF's chapters. The print twin (`pdf/primitives/CardVoice.jsx`) takes the same plan through
+  `voicePlan.js :: printedQuotesOf` and keys the power card by `powerCardId(f.name)` as the screen does (`pdf/sections/PowerStructure.jsx:274`),
+  so the class reaches the owner's printed document too (PLAUSIBLE, by reading; the line's own test holds "the PDF's quotes are the
+  screen's" on sixty towns).
+
+## S17. THE VOICES UNDER A POWER's RENAME (K8-16), judged: TWO causes, and the second is not the card id
+
+The chair's ruling of 11:39 UTC: the builder's R4 sample at the merge has 0 residual "once ONE class is added: THE VOICES' POWER
+CARD ID"; a named limit of 126b (V-8 (5)); its cure the second unit of 124e. Asked of me: (1) is every moved line outside the old
+classes one the voices print; (2) is "owner-only, shared 0" true on my sample; (3) may 124b land with the limit open.
+
+**The plan, without pages (`tools4/r124b-voices.jsx`, `analyze-voices.mjs`; `results4/VOICES-plan-tip-and-control-600.txt`).** For
+each of the 600 births of S9 (every third), the owner's plan (`voices/voicePlan.js :: voicePlanOf`, the record stamped as the page
+stamps it) of the born town and of the town with every power renamed through the real store; on the 200 coup rows, of the coup-only
+town and of the town renamed twice after it. Power cards are paired by roster position, every other card by its key.
+
+| b203990cb, every power renamed | C 300 | V 300 | C coup arms 74 | V coup arms 67 |
+|---|---|---|---|---|
+| towns whose plan moves | **240** | **228** | 62 | 59 |
+| power cards: quote gained / lost / other words / other speaker / same | 184 / 167 / 156 / 3 / 17 | 171 / 170 / 147 / 2 / 12 | 60 / 59 / 32 / 1 / 3 | 47 / 48 / 38 / 8 / 2 |
+| towns where ANOTHER kind of card moves: person / tension / tradition / crisis / institution | 32 / 27 / 15 / 2 / 0 | 36 / 25 / 12 / 1 / 1 | 8 / 5 / 1 / 0 / 0 | 16 / 5 / 4 / 0 / 0 |
+| quotes on the SERVED record read as a reader; on the owner's record read as a reader | 0; 0 | 0; 0 | | |
+
+So a rename re-deals nearly every power card (of C's 527 power-card events 17 keep their quote), and through the page's shared
+state (one quote a person, one use a line, a temper not yet heard on the tab, the tab's cap, the thorp's floor) it moves other
+cards too: a person's, a tension's, a rite's, on about one town in six. V dp-hamlet-30's crisis card GAINS a quote by the floor.
+
+**THE CONTROL (a scratch plant in a scratch tree, restored; the plant is in `tools4/r124b-voices.jsx`'s record, S17's foot).** One
+line of `voices/cardsOf.js`: the power card's `id` taken from the power's born position (`faction.at<i>`) and not from
+`powerCardId(name)`. Same births, same names:
+
+| the control: a card key a rename does not move | C 300 | V 300 | C coup 74 | V coup 67 |
+|---|---|---|---|---|
+| towns whose plan moves | **2** | **0** | 0 | 0 |
+| what moves | the `crisis.indebted` card's words, the same speaker: dp-town-60, dp-metropolis-0 | | | |
+
+So the card key IS the cause of every other move, on all 600 and on the 141 coup arms: V-8 (5)'s reading is right as far as it goes.
+
+**THE SECOND CAUSE (CONFIRMED by a second plant; `tools4/r124b-vcause.jsx`; `results4/VCAUSE-two-towns.txt`).** On the two towns
+the crisis card's key, speaker, tiers, excluded people and pools are the same born and renamed; ONE fact differs:
+`crisis body: indebted` is true born and false renamed. `src/domain/facts/crisisBody.js :: crisisBodyOf(record, 'indebted')` finds
+the debt crisis's own power by `stressPowerRowOf` (which answers by the stored `kind.dmFace` after a rename) or, for a power with
+no face row, BY ITS BORN NAME in a constant table: `NO_FACE.indebted = ["Creditor's Representative"]`,
+`named.includes(String(f.faction ?? ''))`. Rename the creditor and the roster "holds no creditor". The voices ask that fact at view
+time (`data/voices/saidLines.js`: SAID.crisis.debt.1 (cautious, welcoming), .2 (welcoming), .3 (dismissive) need it), so the card
+passes to a line that does not need it: dp-town-60 "People hide what they can before the collectors come round." becomes "People
+wonder who agreed to the debt in the first place."; dp-metropolis-0 "People share what they have left after the collectors go."
+becomes "Parents still find a treat for the children, somehow." With one clause more in `crisisBodyOf`
+(`|| (kind === 'indebted' && powerKindOf(f)?.dmCreditor === true)`, the verdict 124b already stores) both towns keep their line.
+- **Why 124b's own guard does not hold it.** The K3 walker (`tests/architecture/powerKindNameReads.test.js`) exempts
+  `src/domain/facts/crisisBody.js` as `IDENTITY (the crisis names its powers)`, and its IDENTITY means "a set or join of names the
+  rename moves on both sides". That is untrue of this row: one side is a constant table of born names. It is a verdict about a
+  power's nature read off its name, the class K3 routes; and `kind.dmCreditor` exists for exactly this power
+  (`seatCircumstances.js`'s creditor read is routed to it).
+- **Why no R4 before the merge met it.** Before the voices the atom was asked at birth only: its other declarers are
+  `generators/narrativeText.js` and `data/powerSiblings.js :: CRISIS_BODY_SIBLINGS`, resolved once in
+  `generators/steps/assembleSettlement.js` and stored. The voices made it a view-time read; the merge joined the two.
+- **The other atom of that home, `crisis body: religious_conversion`** (SAID.crisis.faith.2): its powers hold a face row, so the
+  stored `dmFace` answers on the owner's record: true born and true renamed on the 2 births of 1,800 that hold it.
+- **Owner-only:** the voices print on the owner's page alone, and `dmCreditor` is owner-only by K3-2 (7); no shared surface asks.
+
+**THE CONTROL ON THE WHOLE CORPUS (CONFIRMED; `tools4/r124b-voices2.jsx`, `analyze-voices2.mjs`; `results4/VOICES-control-1800.txt`,
+`VOICES-control-1800-C-then-V.jsonl.gz`).** All 1,800 births, the main arm, the card key held still, every power renamed:
+
+| the control, all 1,800 | C 900 | V 900 |
+|---|---|---|
+| towns whose plan moves | 2: dp-town-60, dp-metropolis-0 | 1: dp-city-86 (and dp-city-32's byline, the name itself: "the head of Council of Syndics" to "the head of The Elm Compact") |
+| what moves | the `crisis.indebted` card's words | the `crisis.indebted` card's words |
+| births where `crisis body: indebted` turns from true to false | 5 (dp-village-39, dp-town-60, dp-city-42, dp-metropolis-0, dp-metropolis-18) | 14 |
+| births holding a power `NO_FACE` names | Creditor's Representative 5, Newcomers' Settlement 3, The Inquiry 1 | Creditor's Representative 14, The Inquiry 7, Reform Movement 4, Newcomers' Settlement 2 |
+| births where it stays true (a face row, `dmFace`) | 1 | 0 |
+
+So over 1,800 births the two causes are ALL the causes with these names: once the card key holds, 3 towns move a quote, all three by
+the creditor's fact, which flips on 19 births (every born "Creditor's Representative", C 5 and V 14). The other `NO_FACE` names
+(The Inquiry, Newcomers' Settlement, Reform Movement and the rest) are behind crisis kinds the vocabulary gives no `crisis body:`
+key to (`factVocabulary.js`: keys `indebted`, `religious_conversion` alone), so no line can ask them today.
+(Every fact the voices ask, born against renamed, all 1,800: `tools4/r124b-vatoms.jsx`; read below.)
+
+**THE CHAIR RULED IT AT 12:19 UTC, K8-17:** `crisisBodyOf` is routed now, before the landing (the stored `kind.dmCreditor` first,
+the name only where no kind is stored; red first; a mutant; the walker's row corrected by its door; the walker's other IDENTITY
+exemptions re-read for the same error). I judge that ruling RIGHT: it is 124b's own class and its own stored verdict; the cure
+is one clause; and the alternative, a second named limit that 124e's card key would not cure, would have left the TIP saying
+"the card id" of lines the card id does not explain. Owed by me at the LAND TIP: the clause read, the two C towns and V dp-city-86
+re-run, a mutant of my own, births.
+- **For that re-read, one more row whose reason is not true as written:** `src/domain/spatial/cultureDistance.js:184`
+  (`sameOverlord`: `String(va.governingName) === String(vb.governingName)`), exempt as "IDENTITY (two towns under one governing
+  name)". The two sides are two TOWNS; a DM's rename moves one. It is read at pulse time (`worldPulse/migrationKernel.js:171` builds
+  the vector from `powerStructure.governingName`; the supply, sacred-claim, migration and smuggling kernels read the distance), not
+  by a page. Two generated towns that both happen to be governed by a "Town Council" count as one overlord until one is renamed.
+  It is the ids point's class (a pulse-time read keyed on a name), like `warPoliticalLoop.js`; I name it, I did not measure it.
+- The other IDENTITY rows I read line by line (`crisisCast.js:701`, `defenseDisplay.js:928`, `governanceAccount.js:139, 285`,
+  `magicFlagTruth.js:32-36`, `publicSafe.js:328, 418`, `powerSupport.js` 236 to 508, `events/batch.js:459-463`,
+  `roles/roleClass.js:121`): each joins the roster's name to a name the record stores or derives from the roster at the same
+  time (stakes, `contestsNiche`, the backing lists, the hidden set, the event namespace), which the cascade moves with it
+  (PLAUSIBLE, by reading; S9's page sample of 600 found no line of theirs).
+
+**THE LINE ALONE AGAINST 124b's TIP (CONFIRMED; `tools4/compare-voices.mjs`; `results4/VOICES-line-against-tip-600.txt`,
+`VOICES-plan-{line2,new,ctl}-C-then-V.jsonl.gz`).** The same probe at the line fce944924 (the voices landed, no 124b), the same
+births and names. This is the test I gave the chair for question 3 ("right if the line alone moves no less").
+
+| every power renamed, plan level | C main 300 | C coup 74 | V main 300 | V coup 67 |
+|---|---|---|---|---|
+| towns whose plan moves: the line / 124b's tip | 240 / 240 | 66 / 62 | 228 / 228 | 62 / 59 |
+| towns moving under the tip only | 0 | 0 | 0 | 0 |
+| cards that move: the line / the tip | 598 / 594 | 204 / 168 | 579 / 579 | 189 / 171 |
+| towns where the tip moves more cards than the line / fewer | 0 / 3 | 4 / 26 | 0 / 0 | 6 / 16 |
+| born plans that differ between the two trees | 0 | 0 | 0 | 0 |
+
+- 124b moves no born voice (741 born plans equal), and no town that the line does not move.
+- In sum the line alone moves no less on any count. Town by town, the main arm never moves more under the tip; the coup arm does
+  on 10 of 141 arms (C dp-town-18, dp-town-27, dp-town-108, dp-city-138 and six of V), one card each, and moves fewer on 42. Read
+  on the four of C: a renamed card draws afresh under either tree, and under 124b the renamed seat keeps its kind, so its card can
+  win a quote where the line's stays silent. Sent to the chair at once, as it asked (12:34 UTC).
+
+**THE CHAIR'S THREE QUESTIONS.**
+
+**THE CHAIR'S THREE QUESTIONS.**
+1. *Is every moved line outside the old classes one the voices print?* YES on my sample (S16). But the builder's class is named for
+   a cause its matcher does not test: `classify-r4v.mjs` puts in "the voices' power card id" ANY moved owner line that equals a
+   line the plan prints on the born or the renamed record. The second cause's lines are in it under the wrong name.
+2. *Owner-only, shared 0?* YES: S16 (shared lines in the class 0, both arms) and the table above (a reader's plan is empty).
+3. *May 124b land with the limit open ("a rename keeps the page")?* **YES, in my judgement.** The limit is the line's own, whole,
+   today: at fce944924, with no 124b, the same rename moves the same 240 and 228 towns. 124b does not make it and does not widen it
+   in sum; with the card key held still 124b's tip moves 3 towns of 1,800 and 0 of 141 coup arms, and those 3 are K8-17's, routed
+   before the landing. Holding 124b back for the card key would keep, meanwhile, every re-class of a renamed power that 124b cures,
+   on the shared page too, to spare the owner's page nothing. What the landing owes the promise is the plain statement: after 124b
+   a DM's rename of a power still re-deals the quotes of the owner's page (and of the owner's printed document) on about four towns
+   in five, until 124e's second unit; the TIP should carry these counts and not only "the card id".
+
+
+**The two plants, word for word (a scratch worktree at b203990cb outside the repository; each file copied aside first and copied
+back; the tree read clean after; no source of the lane or of my branch was changed):**
+```js
+// src/domain/voices/cardsOf.js, the power card's key (in place of `const id = powerCardId(name);`): THE CONTROL
+const id = `faction.at${(Array.isArray(s?.powerStructure?.factions) ? s.powerStructure.factions : []).findIndex((f) => String(f?.faction ?? f?.name ?? '') === name)}`;
+// src/domain/facts/crisisBody.js :: crisisBodyOf, the last line's test: THE SECOND PLANT (with `import { powerKindOf } from './powerKind.js'`)
+!!f && f.isGoverning !== true && (!!stressPowerRowOf(alone, f) || named.includes(String(f.faction ?? '')) || (kind === 'indebted' && powerKindOf(f)?.dmCreditor === true))
+```
+The control is a measuring key, not a proposal: 124e's builder chooses the key (the chair: "born position, or the stored kind's
+key; measured first"). It changes which cards speak at birth (the key is in the draw), so its born plans are not the tip's.
+
+## S18. WHAT IS OWED ON THE LAND TIP (not yet received at this writing)
+
+`git diff --stat 3095329bd <tip> -- src`: S14's two files, the line's 27, and K8-17's `facts/crisisBody.js` (every hunk of 124b's to
+be read). The builder's R4 classes against S9's and S16's, the identity class by name (S9b: C 29, V 33). The registers at the merge
+by their doors (6ce271f0c, 5f9c58a7f, cd4a07f19, and whatever K8-17 moves). Births against fce944924. tests/build under
+`VERIFY_DIST=1` against the new line. The lane's test files and the K3 walker. Then the FINAL.
 
 ## A slip of mine, corrected the same minute (09:32 UTC)
 Commit 91b09b12e was made with `-c core.hooksPath=.husky`, which I typed by mistake: the repository's hooks path is `.husky/_`, so git
@@ -437,3 +695,8 @@ A second slip, harmless: I edited `tools4/mutants2.sh` while a batch was running
 A third, on the clock: the hours I wrote into my three messages to the chair were the last `date -u` reading plus my estimate, not
 a reading taken in the same command. By the commits beside them: the STOPPER's "09:32" was sent at 09:31; the addendum's "09:48" at
 09:47 to 09:48; the INTERIM's "10:41" at 10:40. From here on each hour in a message is read first.
+A fourth, the costliest: the chair's messages of 09:38, 09:53, 10:59 and 11:13 UTC waited behind one long turn of mine and were
+read at 11:31. For two hours I worked on 3095329bd while the stopper was ruled, cured and re-tested. Nothing was run against a
+ruling, and nothing had to be redone; but the chair's "judge the cure now" was answered late. Since then the queue is read at
+every step.
+A fifth, in my own measure: S16's first-row fault (the lazy plan), found by setting the pages against the plan town by town.

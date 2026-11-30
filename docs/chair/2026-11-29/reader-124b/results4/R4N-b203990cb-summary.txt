@@ -1,0 +1,62 @@
+# READER 124b 2: the R4 page sample at the merged tip b203990cb: every 9th birth of C and V (100 + 100), the coup arm on all, order-flipping names (tools4/r124b-s2.jsx; analyze-r4s2.mjs; attribute-r4s2.mjs; attribute-voices.mjs with the plans of tools4/r124b-voices.jsx)
+== C: the analyser's summary
+{'towns': 100, 'errors': 0, 'powersRenamed': 390, 'renameNotChanged': 0, 'ownerPagesMoved': 77, 'ownerLines': 481, 'ownerByView': {'Summary/Crisis': 4, 'Systems/Power': 385, 'World/NPCs': 38, 'World/History': 30, 'PDF/crisis': 16, 'World/Traditions': 8}, 'sharePagesMoved': 7, 'shareLines': 9, 'shareByView': {'Systems/Power': 5, 'World/NPCs': 4}, 'coupTowns': 74, 'coupNone': 26, 'coupPagesMoved': 62, 'coupLines': 407, 'coupByView': {'Systems/Power': 352, 'World/History': 16, 'World/Traditions': 4, 'PDF/crisis': 15, 'World/NPCs': 20}, 'coupSharePagesMoved': 5, 'coupShareLines': 5, 'secondCoups': 74, 'notInPlace': 0}
+== V: the analyser's summary
+{'towns': 100, 'errors': 0, 'powersRenamed': 353, 'renameNotChanged': 0, 'ownerPagesMoved': 78, 'ownerLines': 517, 'ownerByView': {'Summary/Crisis': 8, 'World/NPCs': 42, 'Systems/Power': 380, 'World/Traditions': 16, 'World/History': 38, 'Foundry/NPC Quick Reference': 2, 'Foundry/NPC — Friedrich Krüger': 5, 'Foundry/Power': 4, 'PDF/crisis': 20, 'Systems/Institutions': 2}, 'sharePagesMoved': 10, 'shareLines': 13, 'shareByView': {'World/NPCs': 6, 'Systems/Power': 7}, 'coupTowns': 67, 'coupNone': 33, 'coupPagesMoved': 59, 'coupLines': 432, 'coupByView': {'Systems/Power': 333, 'World/NPCs': 40, 'Foundry/NPC Quick Reference': 2, 'Foundry/NPC — Friedrich Krüger': 5, 'Foundry/Power': 4, 'PDF/crisis': 20, 'World/History': 16, 'World/Traditions': 12}, 'coupSharePagesMoved': 6, 'coupShareLines': 6, 'secondCoups': 67, 'notInPlace': 0}
+== the old classes (attribute-r4s2.mjs), before the voices' lines are matched:
+C IDENTITY JOIN (K8's inventory class, the ids' cure): a power born with its house's name ("Merchant oligarchy") is no longer ambiguous with the house once renamed, so the mention linker makes its name a door (a bare §P line) :: lines 12 (owner 3, share 3, coup owner 3, coup share 3); towns 3: dp-city-48 dp-city-21 dp-town-144
+C K8 A30 the honorific pick (LIMIT until W-10) :: lines 8 (owner 4, share 4, coup owner 0, coup share 0); towns 2: dp-hamlet-120 dp-metropolis-132
+C RULED (05:37): the shared page prints no leaderless line under a renamed stress power :: lines 4 (owner 0, share 2, coup owner 0, coup share 2); towns 2: dp-thorp-117 dp-thorp-126
+C THE NAME ITSELF: a plural born name's number or possessive (stake atOddsMany, §P' -> §P's); Foundry's markdown escapes :: lines 40 (owner 22, share 0, coup owner 18, coup share 0); towns 15: dp-town-126 dp-city-12 dp-city-120 dp-metropolis-42 dp-metropolis-114 dp-city-129 dp-metropolis-87 dp-town-108 dp-town-144 dp-city-66 dp-metropolis-96 dp-metropolis-132 dp-town-81 dp-metropolis-69
+C UNATTRIBUTED :: lines 838 (owner 452, share 0, coup owner 386, coup share 0); towns 77: dp-thorp-0 dp-thorp-144 dp-hamlet-66 dp-village-24 dp-village-60 dp-village-96 dp-town-18 dp-town-54 dp-town-90 dp-town-126 dp-city-12 dp-city-48 dp-city-84 dp-city-120
+V A5 LIMIT: the door id stays on the name :: lines 16 (owner 8, share 0, coup owner 8, coup share 0); towns 4: dp-metropolis-78 dp-metropolis-114 dp-city-39 dp-metropolis-105
+V IDENTITY JOIN (K8's inventory class, the ids' cure): a power born with its house's name ("Merchant oligarchy") is no longer ambiguous with the house once renamed, so the mention linker makes its name a door (a bare §P line) :: lines 18 (owner 5, share 5, coup owner 4, coup share 4); towns 5: dp-town-54 dp-town-126 dp-city-48 dp-city-21 dp-city-138
+V K8 A30 the honorific pick (LIMIT until W-10) :: lines 12 (owner 6, share 6, coup owner 0, coup share 0); towns 3: dp-thorp-36 dp-thorp-18 dp-hamlet-93
+V RULED (05:37): the shared page prints no leaderless line under a renamed stress power :: lines 2 (owner 0, share 1, coup owner 0, coup share 1); towns 1: dp-metropolis-132
+V THE NAME ITSELF: a plural born name's number or possessive (stake atOddsMany, §P' -> §P's); Foundry's markdown escapes :: lines 53 (owner 26, share 1, coup owner 25, coup share 1); towns 10: dp-village-96 dp-city-120 dp-metropolis-42 dp-village-69 dp-metropolis-87 dp-town-108 dp-town-144 dp-metropolis-60 dp-metropolis-132 dp-town-81
+V UNATTRIBUTED :: lines 867 (owner 472, share 0, coup owner 395, coup share 0); towns 77: dp-thorp-0 dp-hamlet-30 dp-hamlet-66 dp-hamlet-138 dp-village-24 dp-village-60 dp-village-96 dp-town-18 dp-town-54 dp-town-90 dp-town-126 dp-city-12 dp-city-48 dp-city-84
+== the voices' class (attribute-voices.mjs): every UNATTRIBUTED line looked up among the lines the plan prints, same town, same arm:
+C coup by card: person: 28
+C coup by card: power: 360
+C coup by card: tension: 21
+C coup by card: tradition: 5
+C main by card: crisis: 4
+C main by card: person: 47
+C main by card: power: 402
+C main by card: tension: 40
+C main by card: tradition: 11
+C owner coup Systems/Power: 346
+C owner coup World/History: 16
+C owner coup World/NPCs: 20
+C owner coup World/Traditions: 4
+C owner main Summary/Crisis: 4
+C owner main Systems/Power: 376
+C owner main World/History: 30
+C owner main World/NPCs: 34
+C owner main World/Traditions: 8
+C towns coup: 62
+C towns main: 76
+V coup by card: person: 58
+V coup by card: power: 352
+V coup by card: tension: 21
+V coup by card: tradition: 18
+V main by card: crisis: 9
+V main by card: institution: 3
+V main by card: person: 50
+V main by card: power: 404
+V main by card: tension: 49
+V main by card: tradition: 23
+V owner coup Systems/Power: 327
+V owner coup World/History: 16
+V owner coup World/NPCs: 40
+V owner coup World/Traditions: 12
+V owner main Summary/Crisis: 8
+V owner main Systems/Institutions: 2
+V owner main Systems/Power: 372
+V owner main World/History: 38
+V owner main World/NPCs: 36
+V owner main World/Traditions: 16
+V towns coup: 59
+V towns main: 76
+towns with no voices plan on file: 0 
+STILL UNATTRIBUTED: 0

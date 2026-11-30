@@ -1,31 +1,40 @@
 # READER 124b 2: STATE (the seat that resumes READER 124b; the record is NOTES-3.md beside this file)
 
-Written 11:30 UTC on 2026-11-30 (`date -u`). Branch `lane/reader-124b-2026-11-29`. CONFIRMED = executed by me here; UNVERIFIED = not yet.
-What is judged: point 124b at the code of 3095329bd (`lane/stack-124-rename-wip-2026-11-28`) against the line b340f50a0.
-The chair's LAND TIP is not yet received. No FINAL is sent.
+Written 12:36 UTC on 2026-11-30 (`date -u`). Branch `lane/reader-124b-2026-11-29`. CONFIRMED = executed by me here; UNVERIFIED = not yet.
+What is judged: point 124b, `lane/stack-124-rename-wip-2026-11-28`, for a landing. The code I judged first stood at 3095329bd against
+the line b340f50a0; the lane is now merged with the new line fce944924 (the voices): code tip b203990cb (docs since: 32ae5a0f1).
+**The chair's LAND TIP is not yet received. No FINAL is sent.** My context was summarised once (12:03 UTC); COMMON, the start
+message and this file were re-read then.
 
-## Sent to the chair
-- 09:31 UTC, STOPPER: `rulingPowerCoup.js :: coupContenders` breaks a tie on the NAME and is read at view time (NOTES-3 S1). No ruling received yet.
-- 09:48 UTC, the addendum: V's count (NOTES-3 S6). 10:40 UTC, the INTERIM (five findings).
-- 11:07 UTC, THE SIZE: +6,036 / +2,143 / +1,823 against b340f50a0 at 3095329bd; the signed +5,721 / +2,030 / +1,787 is 2b3267b21's
-  (before the cures); a new signing is the chair's (NOTES-3 S11). No answer received yet.
+## Sent to the chair (each hour read from `date -u` first, since 11:07)
+- 09:31 STOPPER (`coupContenders` ties on the name at view time; ruled K8-13, cured 15752960f). 09:48 its reach. 10:40 the INTERIM
+  (ruled K8-14: two guard holes as tests, 206610300). 11:07 THE SIZE (signed by the chair, K-SIZE-2). 11:31 the size's cause.
+- 12:16 K8-16 judged so far: the voices' class has TWO causes; the second, `facts/crisisBody.js :: crisisBodyOf` reading the
+  creditor by its born name, is not the card id. **RULED at 12:19, K8-17: routed before the landing** (the builder's, red first).
+- 12:34 the line alone against 124b's tip (the line moves no less in sum; 10 of 141 coup arms move one card more under the tip);
+  my judgement that 124b may land with K8-16 open; K8-17's reach (19 births, 3 quotes of 1,800); a fault of my page harness.
 
 ## Done (CONFIRMED; NOTES-3 by section)
-- S1, S6: the stopper by plant; the order probe on all 1,800; born position holds through rename, coup, every owner road, the gallery import.
-- S2: the six mutants red. S3: six mutants of this seat pass all six lane test files (N_faith, N_pairs, K_dmArchetype, K_lawful, K_anarchic, K_martial).
-- S4: TCD-1 as ruled. S5: the survey merge re-made, no evil merge.
-- S7: C dp-city-126's coup arm: 0 lines at the tip; it moves at 2b3267b21 under the same names.
-- S8: the unseated house holds no governing verdict, all 1,800, six passages, three roads.
-- S9: the R4 sample, 600 births, order-flipping names, the coup arm on 200: 0 lines in no class. S9b: the identity class over 1,800: C 29, V 33, by name.
-- S10: the key order moves no page (68 births, every view) and no stored or served value (1,800 records); births equal the line's, 1,800.
-- S11: the sizes from fresh dists. S12: tests/build, the same 13 as the line by name and by message.
-- S13: the gates at 3095329bd (42 exit 0; the lighting walker red by the title count, re-frozen at 95052b19d); the registers by their doors.
+- S1 to S13: the code of 3095329bd (the stopper; the six mutants; the guard's reach; TCD-1; the survey merge; born position on every
+  road; C dp-city-126; the unseated house; the R4 sample of 600; the identity class C 29, V 33; the key order; births; the sizes;
+  tests/build; the gates; the registers by their doors).
+- S14: the pre-merge tip 662ef9394: the delta read whole; my plant 0; the order probe on 1,800 (contenders 0 | 0, remnant 83 | 27);
+  fifteen mutants red; first paint. The chair's K8-13 (1), (2), (4) and K8-15 judged; one more view-time pick by a house's name.
+- S15: the merge 76bce5285 re-made (three registers conflict; no src or test file touched on both sides); first paint at
+  b203990cb +6,013 / +2,129 / +1,695 against fce944924 (the builder's figure to the byte; 23 raw under the signed +6,036).
+- S16: the R4 page sample at b203990cb, 200 births with the coup arm: every line outside the old classes is a voices line (1,695,
+  and 10 that are my harness's fault), shared 0; the 164 lines of 124b's own equal 3095329bd's word for word.
+- S17: the voices' plan under a rename on 600 births (C 240, V 228 towns move); under a stable card key 2 and 0; the second cause
+  by plant; the control on all 1,800 (3 towns, all the creditor's fact; the fact flips on 19 births); the line alone (240, 228).
 
-## Running (UNVERIFIED until read): `/home/user/s/slot4b.sh`, one process
-- The unseated-house probe at 2b3267b21 on C (its teeth), the order probe at 2b3267b21 (its teeth; the tie births), the key probe at the tip.
+## Running (UNVERIFIED until read)
+- `/home/user/s/vc/VATOMS-new-{C,V}.jsonl`: every fact the voices' lines ask (24 atoms, 7 crisis declarations), born against
+  renamed, all 1,800 (`tools4/r124b-vatoms.jsx`). So far (C 620 rows): `crisis body: indebted` alone.
 
 ## The very next step
-1. Read those three; then nothing more is owed on 3095329bd.
-2. On the chair's LAND TIP: `git diff --stat 3095329bd <tip> -- src` (if the chair rules the stopper routed, read every hunk and re-run the
-   order probe, the contenders plant, births, the sizes and the six mutants at that tip); the builder's R4 classes against S9's (the
-   identity class against S9b's list); each register commit by its door; then the FINAL.
+1. Read VATOMS; write it under S17; push.
+2. Without waiting for the LAND TIP, at b203990cb: births against fce944924 (bundles built: `/home/user/s/bundle-bornsha-{new,line2}.mjs`);
+   the registers of the merge by their doors in the scratch tree `/home/user/wt-plant2` (6ce271f0c, 5f9c58a7f, cd4a07f19);
+   tests/build under `VERIFY_DIST=1`, the merged tip against fce944924 (dists: `/home/user/s/b2/`); the lane's six test files and
+   the K3 walker. One heavy run at a time.
+3. On the chair's LAND TIP: S18's list (K8-17's clause read, the three towns re-run, a mutant of my own, births), then the FINAL.

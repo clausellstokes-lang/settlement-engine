@@ -1,0 +1,52 @@
+# READER 124b 2: my contenders plant (S1) re-run at 662ef9394 (tools4/r124b-contplant.jsx): three towns
+{
+ "towns": 3,
+ "errors": 0,
+ "renamedTowns": 3,
+ "powersRenamed": 22,
+ "renameNotChanged": 0,
+ "ownerPagesMoved": 1,
+ "ownerLines": 2,
+ "ownerByView": {
+  "PDF/crisis": 2
+ },
+ "sharePagesMoved": 0,
+ "shareLines": 0,
+ "shareByView": {},
+ "coupTowns": 0,
+ "coupPagesMoved": 0,
+ "coupLines": 0,
+ "coupByView": {},
+ "servedHoldsOld": 0,
+ "vsLine": {
+  "compared": 0,
+  "bornShaDiffer": 0,
+  "coupBornShaDiffer": 0,
+  "bornOwnerPagesDiffer": 0,
+  "bornShareDiffer": 0,
+  "coupBornOwnerDiffer": 0,
+  "lines": 0
+ },
+ "agreementOnlyLines": {
+  "owner": 14,
+  "share": 1,
+  "coupOwner": 0,
+  "coupShare": 0
+ },
+ "coupShareTowns": [],
+ "notInPlace": 0,
+ "doubledArticleOwnerLines": 2,
+ "doubledArticleTowns": 1,
+ "ownerTowns": [
+  "dp-metropolis-7"
+ ],
+ "shareTowns": [],
+ "coupTownsMoved": []
+}
+# the moved lines:
+dp-metropolis-7 owner PDF/crisis GONE stake":"atOddsMany
+dp-metropolis-7 owner PDF/crisis CAME stake":"atOdds
+# the contenders, by born position, before and after the plant's names:
+dp-town-21 {'bornContenders': [[2, 23.75, 19], [3, 17, 17], [4, 11.9, 14]], 'contP': [[2, 23.75, 19], [3, 23.75, 19], [4, 11.9, 14]], 'contR': [[2, 23.75, 19], [3, 23.75, 19], [4, 11.9, 14]], 'contendersMove': False}
+dp-city-7 {'bornContenders': [[1, 20, 16], [3, 13, 13], [4, 11, 10]], 'contP': [[1, 20, 16], [3, 20, 16], [4, 11, 10]], 'contR': [[1, 20, 16], [3, 20, 16], [4, 11, 10]], 'contendersMove': False}
+dp-metropolis-7 {'bornContenders': [[3, 13, 13], [5, 12.5, 10], [2, 12.35, 13]], 'contP': [[3, 13, 13], [5, 13, 13], [2, 12.35, 13]], 'contR': [[3, 13, 13], [5, 13, 13], [2, 12.35, 13]], 'contendersMove': False}
