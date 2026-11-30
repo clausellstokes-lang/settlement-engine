@@ -1,0 +1,159 @@
+# SIZING TABLES — towns joined: C 900, V 900 (owner rows 1800, player rows 1800)
+ ## (a) CULTURE LEAKS
+ Towns by culture (C/V): germanic 87/75, latin 76/96, celtic 95/71, arabic 100/83, norse 66/82, slavic 85/89, east_asian 73/86, mesoamerican 86/75, south_asian 86/75, steppe 74/81, greek 72/87; unknown 0
+ ### (a1) BASE vocabulary on the OWNER page: share of each culture's towns printing a word of the family (C+V pooled; n per culture)
+| family | germanic | latin | celtic | arabic | norse | slavic | east_asian | mesoamerican | south_asian | steppe | greek |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| clergy (Christian) | 40.7% | 48.8% | 25.9% | 31.7% | 37.8% | 44.3% | 44.0% | 34.2% | 28.6% | 29.7% | 45.9% |
+| buildings (Christian) | 82.1% | 84.9% | 86.7% | 82.0% | 83.1% | 82.8% | 84.9% | 90.7% | 83.9% | 87.1% | 84.9% |
+| church (the word) | 95.1% | 96.5% | 98.2% | 96.7% | 98.0% | 96.0% | 96.9% | 98.1% | 96.3% | 96.1% | 99.4% |
+| civic (English) | 32.1% | 30.8% | 30.1% | 35.0% | 33.1% | 30.5% | 28.9% | 26.1% | 33.5% | 32.3% | 34.6% |
+ ### (a1) by corpus (all cultures), owner page and players' page
+| family | C owner | V owner | C players | V players |
+|---|---:|---:|---:|---:|
+| clergy (Christian) | 40.6% | 34.3% | 40.6% | 34.3% |
+| buildings (Christian) | 87.1% | 82.4% | 48.3% | 43.7% |
+| church (the word) | 98.6% | 95.4% | 42.0% | 44.8% |
+| civic (English) | 33.3% | 29.8% | 33.3% | 29.8% |
+ ### (a1) the words, by share of towns (owner page), with the record fields that hold them (top 3 by count)
+- **church**: C 98.6%, V 95.4%; in 11 cultures; fields: simulationTrace[].causes[].reason (2581); institutions[].tags[] (2054); economicState.activeChains[].processingInstitutions[] (1979)
+- **parish**: C 81.3%, V 75.3%; in 11 cultures; fields: economicState.compound.inst.names[] (1410); economicState.safetyProfile.compound.inst.names[] (1410); economicState.activeChains[].chainId (1410)
+- **churches**: C 50.0%, V 50.0%; in 11 cultures; fields: availableServices.healing[].institution (1200); simulationTrace[].causes[].reason (907); institutions[].name (900)
+- **monasteries**: C 27.1%, V 21.7%; in 11 cultures; fields: economicState.activeChains[].processingInstitutions[] (501); institutions[].name (439); economicState.compound.inst.names[] (439)
+- **Reeve**: C 23.6%, V 22.9%; in 11 cultures; fields: npcs[].memberships[].power (192); publicProse.blocks.power:governance.text (128); powerStructure.factionRelationships[].narrative (64)
+- **cathedral**: C 21.2%, V 17.7%; in 11 cultures; fields: availableServices.healing[].institution (468); economicState.compound.inst.names[] (308); economicState.safetyProfile.compound.inst.names[] (308)
+- **Bishop**: C 18.9%, V 15.3%; in 11 cultures; fields: institutions[].desc (23)
+- **Mayor**: C 20.4%, V 12.7%; in 11 cultures; fields: relationships[].npc2Role (597); npcs[].memberships[].power (535); publicProse.blocks.power:governance.text (414)
+- **Abbot**: C 16.2%, V 13.0%; in 11 cultures; fields: (not a record field: page copy)
+- **Abbess**: C 14.7%, V 11.8%; in 11 cultures; fields: (not a record field: page copy)
+- **Vicar**: C 7.9%, V 7.6%; in 5 cultures; fields: (not a record field: page copy)
+- **monastery**: C 8.2%, V 6.6%; in 11 cultures; fields: institutions[].tags[] (120); institutions[].desc (71); economicState.compound.inst.names[] (62)
+- **parishes**: C 5.3%, V 5.3%; in 11 cultures; fields: institutions[].desc (96)
+- **parishioner**: C 3.6%, V 3.7%; in 11 cultures; fields: npcs[].plotHooks[] (65)
+- **friary**: C 3.8%, V 3.1%; in 11 cultures; fields: institutions[].name (62); economicState.compound.inst.names[] (62); economicState.safetyProfile.compound.inst.names[] (62)
+- **Alderman**: C 2.9%, V 3.3%; in 11 cultures; fields: relationships[].npc2Role (97); npcs[].role (56); relationships[].npc1Role (56)
+- **Nun**: C 1.9%, V 1.0%; in 1 cultures; fields: relationships[].tension (71); relationships[].description (68); npcs[].name (31)
+- **Bailiff**: C 1.4%, V 1.1%; in 11 cultures; fields: (not a record field: page copy)
+- **Aldermen**: C 0.0%, V 2.0%; in 8 cultures; fields: npcs[].memberships[].power (210); npcs[].goal.long (79); npcs[].goal.short (70)
+- Vicar in east_asian towns: C 9/73, V 11/86
+    e.g. C dp-village-106 (east_asian, village) [Systems/Institutions] "Connection: Vicar Zong Liang"
+    e.g. C dp-village-106 (east_asian, village) [World/NPCs] "Vicar"
+    e.g. C dp-village-117 (east_asian, village) [Systems/Institutions] "Connection: Vicar Wen Zhao"
+- Abbot in arabic towns: C 12/100, V 7/83
+    e.g. C dp-city-0 (arabic, city) [Systems/Institutions] "Connection: Lord Abbot Ziyad al-Hassan"
+    e.g. C dp-city-0 (arabic, city) [World/NPCs] "Lord Abbot"
+    e.g. C dp-city-119 (arabic, city) [Systems/Institutions] "Connection: Lord Abbot Nasser al-Masri"
+- Alderman in arabic towns: C 2/100, V 3/83
+    e.g. C dp-town-129 (arabic, town) [Systems/Institutions] "Connection: Alderman Reem ibn Rashid, the senior guild master"
+    e.g. C dp-town-129 (arabic, town) [Systems/Power] "The seatReem ibn Rashid, the senior guild master and Alderman"
+    e.g. C dp-town-129 (arabic, town) [Systems/Power] "Wadiqala is governed by the Guild Council. Reem ibn Rashid, the senior guild master and Alderman, holds its seat. Wadiqala tolerates the Guild Council, and no more. The Guild Council has been debating market levies for three mont…"
+- Abbot in mesoamerican towns: C 18/86, V 6/75
+    e.g. C dp-city-1 (mesoamerican, city) [Systems/Institutions] "Connection: Lord Abbot Maize Tec"
+    e.g. C dp-city-1 (mesoamerican, city) [World/NPCs] "Lord Abbot"
+    e.g. C dp-city-103 (mesoamerican, city) [Systems/Institutions] "Connection: Lord Abbot Jaguar Zam"
+- parish in south_asian towns: C 70/86, V 51/75
+    e.g. C dp-city-125 (south_asian, city) [Systems/Services] "Every parish served. Religious observance accessible to all."
+    e.g. C dp-city-65 (south_asian, city) [World/Faith] "A cathedral and parish churches keep the faith in the city. A small voice in the city’s affairs belongs to the Religious Authorities. Most folk attend the rites through the year."
+    e.g. C dp-hamlet-111 (south_asian, hamlet) [World/Faith] "The hamlet has no church of its own; its people walk to the next village’s parish church for the rites. Most folk attend the rites through the year."
+- friary in steppe towns: C 3/74, V 3/81
+    e.g. C dp-town-110 (steppe, town) [Systems/Services] "Monastery or friary"
+    e.g. C dp-town-110 (steppe, town) [Systems/Economics] "Houses of worship · Monastery or friary"
+    e.g. C dp-town-110 (steppe, town) [Systems/Economics] "Via:monastery or friary"
+ ### (a2) CROSS-CULTURE: a word from another culture's rows of CULTURE_OFFICE_TITLES (and in no row of the town's own culture), printed on the owner page
+5 words leak across cultures; any cross-culture word: C 5.4%
+- Queen (of celtic/norse): C 2.7%, V 1.6%; into mesoamerican 30, steppe 2, east_asian 1, germanic 1, slavic 2, latin 1, greek 1; e.g. C dp-city-1 (mesoamerican) [Summary/Plot Hooks] "Underworld Queen Jalach"
+- Burgomaster (of germanic): C 0.0%, V 2.7%; into celtic 3, mesoamerican 2, greek 5, latin 4, norse 2, steppe 3, south_asian 2, east_asian 1, slavic 2; e.g. V dp-city-11 (celtic) [Systems/Institutions] "Connection: Lord Burgomaster Aoife MacRae, the senior guild master"
+- Wali (of arabic): C 1.4%, V 1.0%; into south_asian 22; e.g. C dp-metropolis-112 (south_asian) [Summary/Plot Hooks] "Rajani Wali"
+- Regina (of latin): C 0.9%, V 0.9%; into germanic 16; e.g. C dp-city-3 (germanic) [Summary/Plot Hooks] "Regina Lange"
+- King (of celtic/norse): C 0.4%, V 0.6%; into arabic 2, slavic 2, steppe 3, germanic 1, greek 1; e.g. C dp-city-76 (arabic) [Systems/Institutions] "Connection: King Ahmed al-Ghazali"
+ ## (b) LINES THAT PLACE THE PARTY (owner page, session screen, players' page)
+| surface | C | V |
+|---|---:|---:|
+| any party-placing line, owner | 31.4% | 36.0% |
+| any party-placing line, session | 12.6% | 16.2% |
+| any party-placing line, player | 0.0% | 0.0% |
+| **any surface** | 31.4% | 36.0% |
+    e.g. C dp-city-1 (mesoamerican, city) [Summary/Crisis] "Something is slightly wrong: a decision that doesn't make sense, a face seen in too many places, a piece of information that reached the wrong hands. The players can notice if they pay attention."
+    e.g. C dp-city-10 (mesoamerican, city) [Summary/Plot Hooks] "The agents' handler is someone the city trusts, and the players have already met them"
+    e.g. C dp-city-10 (mesoamerican, city) [Systems/Power] "A share of what arrives at Uaymtzal never appears at the gate, and the dues on it are never paid. Some officials of the Merchant Guild Council at Uaymtzal have an understanding with the Thieves' Guild, and each owes it something …"
+ | family (source) | C | V |
+|---|---:|---:|
+| siege hook (stressTypes.js under_siege) | 2.6% | 1.7% |
+| succession hook (stressTypes.js succession_void) | 3.1% | 2.3% |
+| occupation hook (stressTypes.js occupied; crisisHooks.js collaborator fill) | 1.3% | 1.0% |
+| famine hook (stressTypes.js famine and its twin) | 1.2% | 3.8% |
+| fracture hook (stressTypes.js politically_fractured) | 3.1% | 2.8% |
+| betrayal hook (stressTypes.js recently_betrayed) | 3.1% | 2.9% |
+| infiltration hook (stressTypes.js infiltrated) | 1.8% | 2.1% |
+| history hook (historyData.js infiltration fear) | 16.0% | 16.0% |
+| other (none of the above) | 1.8% | 8.9% |
+    e.g. C dp-city-10 (mesoamerican, city) [Systems/Power] "A share of what arrives at Uaymtzal never appears at the gate, and the dues on it are never paid. Some officials of the Merchant Guild Council at Uaymtzal have an understanding with the Thieves' Guild, and each owes it something …"
+    e.g. C dp-city-113 (norse, city) [Systems/Power] "Some of the goods that reach Eismark pay none of the dues owed on them. Some officials of the Royal Authority at Eismark have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a …"
+    e.g. C dp-city-42 (east_asian, city) [Systems/Power] "Someone has bought a member of the City Council at Qingfeng: news of the City Council's business now goes where it should not. Some of the goods that reach Qingfeng pay none of the dues owed on them. Some officials of the City Co…"
+| (not counted) the DM-facing caption "What the players see/test first" | 32.6% | 31.9% |
+ ## (c) DM-FACING OR TOOL TEXT ON THE PLAYERS' PAGE (party link, default veil)
+| family (source) | C | V |
+|---|---:|---:|
+| War tab instructions (WarTab.jsx) | 100.0% | 100.0% |
+    e.g. C dp-city-0 (arabic, city) [World/War] "From here you raise Markazpur's troops, send them out, call them home, and read what they report back."
+    e.g. C dp-city-1 (mesoamerican, city) [World/War] "From here you raise Oxteco's troops, send them out, call them home, and read what they report back."
+    e.g. C dp-city-10 (mesoamerican, city) [World/War] "From here you raise Uaymtzal's troops, send them out, call them home, and read what they report back."
+| "Available at launch" teaser (OutputContainer.jsx) | 100.0% | 100.0% |
+    e.g. C dp-city-0 (arabic, city) [World/Rumors & News] "Available at launch"
+| "first survey" captions (DefenseTab, MagicTab, ViabilityTab; copy/sectionHelp.js) | 100.0% | 100.0% |
+    e.g. C dp-city-0 (arabic, city) [Summary/Overview] "Safety, viability and defense, read side by side. As judged at the first survey · Food Security is re-judged as your campaign goes on."
+    e.g. C dp-city-0 (arabic, city) [Systems/Defense] "Each bar shows how ready the settlement is for that threat, as judged at the first survey; Disasters & Famine is re-judged as your campaign goes on. A longer bar is safer."
+    e.g. C dp-city-0 (arabic, city) [Systems/Magic] "Reliance on magic, as judged at the first survey"
+| "your campaign" (DefenseTab; copy/sectionHelp.js) | 100.0% | 100.0% |
+    e.g. C dp-city-0 (arabic, city) [Summary/Overview] "Safety, viability and defense, read side by side. As judged at the first survey · Food Security is re-judged as your campaign goes on."
+    e.g. C dp-city-0 (arabic, city) [Systems/Defense] "Each bar shows how ready the settlement is for that threat, as judged at the first survey; Disasters & Famine is re-judged as your campaign goes on. A longer bar is safer."
+| "How this was simulated" (PublicSimulationBand / OutputContainer) | 0.0% | 0.0% |
+| the DM named (any) | 0.0% | 0.0% |
+| tool chrome (Reroll, Save, Generate, Upgrade, premium, unlock, export) | 42.0% | 58.0% |
+    e.g. C dp-city-0 (arabic, city) [Systems/Services] "Assessment and collection of import and export duties on all goods."
+    e.g. C dp-city-1 (mesoamerican, city) [Systems/Institutions] "A formal house for the sale of costly goods: estates, livestock, art, and now and then a whole household's goods. It takes a premium from buyer and seller both."
+    e.g. C dp-city-1 (mesoamerican, city) [Systems/Resources] "Export Potential▲"
+| siege coherence note (Overview) | 0.0% | 0.0% |
+| machine words (simulat-, generat-, engine, seed, score, survey) | 100.0% | 100.0% |
+    e.g. C dp-city-0 (arabic, city) [Summary/Overview] "Safety, viability and defense, read side by side. As judged at the first survey · Food Security is re-judged as your campaign goes on."
+    e.g. C dp-city-0 (arabic, city) [Systems/Institutions] "A guild of professional cartographers producing regional maps, property surveys, and military reconnaissance maps. Sells off-the-shelf maps and takes commissions. The city's maps are the most accurate in the region."
+    e.g. C dp-city-0 (arabic, city) [Systems/Defense] "Each bar shows how ready the settlement is for that threat, as judged at the first survey; Disasters & Famine is re-judged as your campaign goes on. A longer bar is safer."
+| **any of the first eight families** | 100.0% | 100.0% |
+ ### discovery: the 25 commonest players'-page lines that speak of the DM, the campaign, the tool or its judging (share of all towns)
+- 100.0% "Safety, viability and defense, read side by side. As judged at the first survey · Food Security is re-judged as your campaign goes on."
+- 100.0% "Each bar shows how ready the settlement is for that threat, as judged at the first survey; Disasters & Famine is re-judged as your campaign goes on. A longer bar is safer."
+- 100.0% "Reliance on magic, as judged at the first survey"
+- 100.0% "Judged at the first survey; not re-run since."
+- 100.0% "Available at launch"
+- 30.1% "Assessment and collection of import and export duties on all goods."
+- 26.2% "Export Potential▲"
+- 18.6% "Premium candles. Cleaner burn, better light."
+- 15.8% "Survey expeditions"
+- 15.0% "A formal house for the sale of costly goods: estates, livestock, art, and now and then a whole household's goods. It takes a premium from buyer and seller both."
+- 11.4% "Train next generation"
+- 10.4% "How they deal Sells copies at a fair rate; a fresh survey costs a great deal and takes a season."
+- 6.6% "Consecrated ground beside the house of worship, on its own plot, with a resident priest to close it. The rite is held on the day of the death, with no wait for a travelling clergyman, and the congreg…"
+- 5.9% "The grounds inside the walls filled generations back, so the dead are lifted when their term is up and their bones stacked to make room. New ground lies outside the gates."
+- 5.1% "The old grounds inside the walls filled generations ago, so the dead are lifted once their term is up and their bones stacked in the charnel house to make room for the next. New ground has been bough…"
+- 4.8% "Generational divideminor"
+- 4.2% "Established custom and new thinking pull the generations into open conflict"
+- 4.1% "Port Duties Import and export taxes, anchorage fees, and customs inspection on all cargo."
+- 3.9% "Entrepôt Trade Transit duties, warehouse fees, and re-export premiums from goods passing through the crossroads."
+- 3.4% "After years of disputed grain prices, the major farming families and the guilds negotiated a formal compact regulating grain sale and storage. It held for a generation."
+- 3.4% "Founded by:a small religious community whose members drifted into secular life over two generations"
+- 2.8% ""Beside whatever else divides it, its oldest quarrels are the domestic kind (inheritances, boundaries, precedence at the festival), and they are managed rather than resolved, passed down like the dis…"
+- 2.6% "Fish & Maritime Produce Catch landed and sold fresh or preserved; salt fish are a major regional export commodity."
+- 2.0% "After years of disputed grain prices, the major farming families agreed a formal compact regulating grain sale and storage. It held for a generation."
+- 1.6% "A formal house for the sale of costly goods: estates, ships, livestock, art, and now and then a whole household's goods. It takes a premium from buyer and seller both."
+ ## (d) OWNER-VS-PLAYERS FOUNDATIONS GRADES (Summary/Foundations, printed)
+Towns with both pages' Foundations printed: C 900, V 900. **Any row differs: C 68.9%, V 59.7%.**
+| row | C | V | owner → players (count) |
+|---|---:|---:|---|
+| Criminal opportunity | 40.0% | 41.7% | Elevated → Contained (731); Acute → Elevated (4) |
+| Social trust | 49.2% | 28.1% | Adequate → Strained (583); Strained → Critical (112); Critical → Collapsed (1) |
+| Law & order | 8.8% | 6.6% | Adequate → Surplus (76); Strained → Adequate (27); Critical → Strained (20); Collapsed → Critical (15) |
+| Strength of the powers | 0.0% | 0.2% | Strained → Adequate (2) |
+ ### the inputs (deriveCausalState on the owner's record vs the players' sanitized record)
+- social trust: the players' record takes "npcs: -4" ("No one here stands out as a leader people look to.") and the owner's does not: C 100.0%, V 100.0%
+- criminal opportunity: the owner's record reads a non-zero safetyProfile.blackMarketCapture and the players' record has none: C 54.0%, V 62.6%
+- causal SCORES that differ between the two records, by variable: social_trust C 100.0% V 100.0%; criminal_opportunity C 54.0% V 62.6%; law_order C 54.0% V 62.6%; faction_power C 0.1% V 0.3%
