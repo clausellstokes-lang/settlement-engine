@@ -101,7 +101,8 @@ it('unbracket', async () => {
       const s9 = { card: { drop: [cardOf(c1), cardOf(r1)], back: [cardOf(c2), cardOf(r2)], dropThenNew: [cardOf(ca1), cardOf(a1)], second: [cardOf(ca2), cardOf(a2)] },
         copyEqualBack: JSON.stringify(c2) === JSON.stringify(clone(born)),
         drop: diffs(lcb, leaves(c1), pre, selfId, sakeIds, bareAlone), back: diffs(lcb, leaves(c2), pre, selfId, sakeIds, bareAlone), second: diffs(lcb, leaves(ca2), pre, selfId, sakeIds, bareAlone),
-        staleAfterSecond: leaves(ca2).filter(([q, t]) => !NAMEBEARING.test(q) && (t.includes(name) || t.includes(stripped))).length };
+        staleAfterSecond: leaves(ca2).filter(([q, t]) => !NAMEBEARING.test(q) && (t.includes(name) || t.includes(stripped))).length,
+        staleHomes: leaves(ca2).filter(([q, t]) => !NAMEBEARING.test(q) && (t.includes(name) || t.includes(stripped))).map(([q]) => { const m = /^\.relationships\[(\d+)\]/.exec(q); const g = /^\.npcs\[(\d+)\]\.goal/.exec(q); let tag = ''; if (m) { const e = ca2.relationships[Number(m[1])]; const ks = [e?.npc1Name, e?.npc2Name]; tag = ks.includes(NEW) ? (ks.some((k) => sakes.includes(k)) ? 'edge:self+sake' : 'edge:self') : 'edge:not-self'; tag += [e?.from, e?.to].includes(selfId) ? ' ids:self' : ''; } else if (g) { const n = ca2.npcs[Number(g[1])]; const w = /goal\.(short|long)/.exec(q)?.[1]; tag = n?.id === selfId ? 'goal:own-card' : (n?.goal?.intent?.[w]?.target?.id === selfId ? 'goal:keyed-to-self' : 'goal:other'); } return `${gen(q)} ${tag}`; }) };
       const s7 = { drop: diffs(lp, l1, pre, selfId, sakeIds, bareAlone), back: diffs(lp, l2, pre, selfId, sakeIds, bareAlone), second: diffs(lp, la2, pre, selfId, sakeIds, bareAlone) };
       out.people.push({ name, base, namesakes: sakes, ok, nameNow: r1.npcs[i]?.name, s7, s9,
         fullBefore: fullBefore.length, fullBeforeInSentences: fullBefore.filter(([q]) => PROSE.test(gen(q))).length, fullLeft: fullLeft.length, fullLeftInSentences: fullLeftSent.length,
