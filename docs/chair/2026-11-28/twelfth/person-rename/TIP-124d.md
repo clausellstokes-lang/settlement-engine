@@ -1,7 +1,7 @@
 # TIP? 124d — K12: a person's rename moves the GENERATED sentences about that person, by the town's rule (PERSON-RENAME 2)
 
 > Written by PERSON-RENAME 2, a seat of the thirteenth chair (session_01FbPLbfwr9Z4QGmaBvzwqyi), resumed at 95f42f101. **The tip is the commit that carries this file.**
-> - **Its code:** 124d (K12, then K12-S1 to K12-S5 and T2, after READER 124d's stoppers), merged onto 124b's landing tip **eff69dc72** in **007f2c857** (registers by their doors, 68c843ee0 and f8f6258c3); the person's rules moved to the lazy `personRename.js` (K12-SIZE, 15bf4757a) with its `vite.config.js` row (K12-VITE, e8b055ce1); an edge sentence says whom it means by the edge's own ids (K12-S6, 44e3207b8); then the landed line **08bbea4e7** merged in **6d02bfe99** (the lighting census by its door, 82c9325cc); then a leaf with no id is never half-rewritten (K12-S7, red acbaafb79, cure 635c34cd9). Every later commit is docs and results only.
+> - **Its code:** 124d (K12, then K12-S1 to K12-S5 and T2, after READER 124d's stoppers), merged onto 124b's landing tip **eff69dc72** in **007f2c857** (registers by their doors, 68c843ee0 and f8f6258c3); the person's rules moved to the lazy `personRename.js` (K12-SIZE, 15bf4757a) with its `vite.config.js` row (K12-VITE, e8b055ce1); an edge sentence says whom it means by the edge's own ids (K12-S6, 44e3207b8); then the landed line **08bbea4e7** merged in **6d02bfe99** (the lighting census by its door, 82c9325cc); then a leaf with no id is never half-rewritten (K12-S7, red acbaafb79, cure 635c34cd9); the two lint ratchets on a test (K12-S8, cb981a96c); the AI copy follows every act (K12-S9, red 6a16725fc, cure d7468471f; lighting census d0fb75e01). Every later commit is docs and results only.
 > - **It supersedes** the TIPs at ae0488ccc (it did not stand: READER 124d's stoppers) and at 8483c6dee (withdrawn: K12-S1 only).
 > - **CONFIRMED** means executed by a seat of this lane, with its raw rows under `results/`. **PLAUSIBLE** means read, not executed.
 
@@ -40,6 +40,7 @@ A person's rename (`factionRename.js :: applyNpcRenameToSettlement`; the Library
 | K12-S6: an edge sentence says whom it means by the edge's own ids (the put-back and the second rename after a drop) | 9f709ba20 | 44e3207b8 | S6-M1 to S6-M3 (`results/s6/mutants.txt`; M2 and M3 survived the first run, each reds on a new arm of the fixture) |
 | K12-S7: a leaf with no id is never half-rewritten (a secret, the pressure sentence, an edge holding both) | acbaafb79 | 635c34cd9 (K12-S5's step 1 narrowed to the leaf left as born: named) | S7-M1 to S7-M3 (`results/s7/mutants.txt`; M2 survived the first run, reds on the S6 fixture's drop case) |
 | K12-S8: two lint ratchets on `tests/build/personRenameLazy.test.js` (moduleScopeCwdRatchet A4, negativeAssertionAnchor), cured in the test (root from `import.meta.url`; `expectAbsentWithAnchor`); no bank, no baseline, no src | red on 8f3883ada (the chair's four shards) | cb981a96c | tests/lint 3,458 of 3,462; the 4 are the line's (`results/s8/lint.txt`) |
+| K12-S9: the AI copy follows every act (a name key by equality; each leaf whole or as it stood) | 6a16725fc (the drop then a free name; "Gregor Weber" to "Schneider") | d7468471f (`lib/narrativeMutations.js`) | S9-M1 to S9-M3 (`results/s9/mutants.txt`) |
 | the merge of the landed line 08bbea4e7 | | 6d02bfe99; the lighting census 82c9325cc | |
 
 **One behaviour made consistent, accepted by the chair (11:51 UTC):** where the old and new bare bases are equal ("Minghao Ma" -> "Minghao Ma (the elder)"), a keyed goal keeps the bare base, as any bracketed new name writes its bare base into a keyed goal.
@@ -103,6 +104,20 @@ A person's rename (`factionRename.js :: applyNpcRenameToSettlement`; the Library
 
 - **The put-back's remainder, home by home:** 3 leaves, all name KEYS, one person (V dp-city-143, L2: the plain Rong Xu's card name and its edge's two name keys read "Rong Xu (the lady)"). It is the line's own join by name: the line leaves the same 3. No sentence differs from birth, so no leaf is worse than the line's outcome.
 - **Left as born (stale under a name no one then holds; allowed, named for the ids point):** after the drop the old bracketed name stands in 77 sentence leaves (2 at K12-S6): the person's own edge sentences on an edge that also holds the namesake (16), L2's (2), and the no-id homes (another person's `secret`, `pressureSentence`, `prominentRelationship`). After a second rename they still read the old bracketed name, never the namesake.
+
+### K12-S9: the AI copy follows every act (`results/s9/`)
+- **The stopper** (READER 124d on 8f3883ada): `applyPersonRenameToAiData` returned a narrated save's AI copy WHOLE where the person rule is null, so after a drop the copy's card kept the old bracketed name (38 of 38), and "Gregor Weber" to "Schneider" left the copy's card behind.
+- **Red first** (6a16725fc, through the real store with a narrated save): C dp-town-2, the drop then "Odalric Venn": the copy's card equals the record's after each act, its sentences as they stood, never "Odalric Venn the brewer's"; C dp-thorp-109, "Gregor Weber" to "Schneider" and back. Both red; green at d7468471f. The test's sentence helper was narrowed before the cure to the ruling's (a): a name KEY is not a sentence. Mutants S9-M1 (no key by equality), S9-M2 (the copy whole where the rule is null), S9-M3 (the line's whole-word fallback) each red; K2-10's `aiCopyRenamesInOrder` 7 of 7.
+- **The 263 with a narrated copy** (`results/s9/census-summary.md`):
+
+| the AI copy | the drop | the put-back | the drop, then a free name |
+|---|---|---|---|
+| the copy's card differs from the record's | **0** | **0** | **0** |
+| copy SENTENCES pointing at the namesake | **0** | **0** | **0** |
+| the copy byte for byte | | **253 of 263** | |
+
+- **The remainder after the put-back, home by home (13 leaves):** 3 name keys (V dp-city-143, L2, as the record and the line); 10 goals keyed to the person, 9 people with NO namesake, where the goal printed the bare base and the put-back writes the full name (the line's copy writes the same; the record's keyed bare-base rule is record-only, L6).
+- **Stale, named (L6):** after the drop and a free name, 1,010 copy leaves (247 people) still read the old bracketed name: the copy's own edge sentences and keyed goals, which the record moves by ids. Never the namesake.
 
 ### K12-S3: the later mention (`results/s3/`)
 - **Measure first** (12:20 UTC, sent before the build): every person of C and V gave 351 / 285 sentences, all attributable by the generator's own gate, 0 ambiguous, back byte for byte in the simulation.
