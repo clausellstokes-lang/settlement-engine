@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "ab709ad765f8339d825f63002b4c7ffd1509c338",
-  "measuredBy": "PERSON-RENAME 2 (point 124d, K12-S7)",
+  "measuredAtSha": "61f115cc856e22690be2356c9f5c366ebd8d9f52",
+  "measuredBy": "PERSON-RENAME 2 (point 124d, K12-S9)",
   "date": "2026-11-30",
-  "note": "124d K12-S7: its four new cases (personRenameHeldForms 3, personRenameReachesSentences 1)",
-  "files": 3902,
+  "note": "124d K12-S9: its new test file tests/store/personRenameAiCopy.test.js and its two cases",
+  "files": 3903,
   "parked": 521,
-  "credited": 3381,
-  "titles": 32555,
-  "suiteTitles": 9116
+  "credited": 3382,
+  "titles": 32557,
+  "suiteTitles": 9117
 }
