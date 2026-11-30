@@ -1,17 +1,20 @@
-# PERSON-RENAME 2 — LIVE STATE, updated 11:50 UTC on 2026-11-30: K12-S1 CURED; "TIP? 124d" SENT AGAIN at the commit that adds this update
+# PERSON-RENAME 2 — LIVE STATE, updated 13:55 UTC on 2026-11-30: K12-S1 TO S5 AND T2 BUILT; MERGED ONTO 124b (eff69dc72); the TIP is being finished
 
-- **READER 124d's STOPPER (the chair's ruling K12-S1, 09:53 UTC):** 124d did not stand at ae0488ccc. A new name that holds the old one wrote a doubled or broken name. **CURED before the landing.** `TIP-124d.md` (rewritten; its K12-S1 section first) supersedes the TIP at ae0488ccc.
-- **BUILT (CONFIRMED):** red first 1e94208f8; the cure 89f8c61a8 (one pass per text in `townRename.js :: rewrite`, with what a step writes masked from later steps; `personBareNameRewrite` is the keyed goal's whole rule); the lighting census by its door 387d7923b.
-- **PROVEN (CONFIRMED, rows in `results/s1/`):**
-  - mutants S1-M1, S1-M2, S1-M3 red; M4, M5 and M8 re-run on the cure, red;
-  - the reader's 36 renames: 0 wrong, 36 back;
-  - the corpus probe: C 9,276 and V 9,220 containing-name renames, 0 wrong, all back; the control at ae0488ccc on C: 7,718 wrong;
-  - the measure identical to the merge's; bare rows byte-identical; births 1,800 equal to b340f50a0;
-  - first paint 1,206,656 raw (+886 against b340f50a0; signed up to 1,500), gzip +379, Brotli +534; tests/build the same 13;
-  - the 92 touching files 2,014 of 2,018 (the line's 4); the typechecks 167 and 1,113; observed shape exit 0.
-- **THE LINE's (measured, not cured):** a power's rename doubles: C 6,268 of 6,940, V 5,668 of 6,416; identical on b340f50a0. The cause as read: `factionRename.js :: substituteName`'s three sequential passes. The town's rename writes 0 wrong.
-- **NEXT:** wait for READER 124d's finding, or the chair's line hash to MERGE (the voices join); then a plain merge, the registers by their doors, the births and the headline figures re-taken.
-- Scratch worktrees: /home/user/k12d-base (b340f50a0), /home/user/k12d-uncured (ae0488ccc, node_modules symlinked), /home/user/chair (read only).
+- **The TIP:** `TIP-124d.md` (rewritten whole). "TIP? 124d" goes to the chair once the merge's sizes and gates are in.
+- **The merge:** 007f2c857, a plain merge of 124b's landing tip eff69dc72 (the line fce944924 is inside it), per the chair's word of 12:59 UTC.
+  - One conflict hunk (the factionRename.js import line), resolved as the union.
+  - Registers by their doors: writer-reach 68c843ee0 (--write), lighting census f8f6258c3.
+  - On the merged tree, 124b's walker and its eight kind/rename tests with 124d's person-rename files: 154 of 154.
+- **CONFIRMED at the merge tip (code = 007f2c857):**
+  - the whole measure: headline lines identical to the first merge's (31,493 / 31,141 -> 0; DM lines 22,877 / 22,571 as typed; others unmoved; back 4,621 of 4,624);
+  - births 1,800 of 1,800 equal to eff69dc72's (`results/merge124b/`).
+- **CONFIRMED before the merge:**
+  - K12-S1 (36 renames 0 wrong; corpus 18,496 0 wrong);
+  - K12-S2 / S4 / S5 and T2 (the reader's acts; the bracket-drop census: 999 to 2, another person's 0; `results/s5/`);
+  - K12-S3 (later mentions 352 / 285 to 0, with the control at 352 / 285; `results/s3/`);
+  - L8 rows filed under `results/L8/` for point 124e.
+- **RUNNING:** the build and tests/build at the merge tip and on eff69dc72 (the sizes). **NEXT:** the touching files, typechecks and observed-shape at the merge tip; then fill the TIP's MERGE_* sections, push, and send "TIP? 124d <sha>".
+- **Scratch worktrees:** /home/user/k12d-base (now eff69dc72), /home/user/k12d-uncured (ae0488ccc), /home/user/k12d-merge (an aborted trial), /home/user/chair.
 
 ---
 
