@@ -1,0 +1,15 @@
+/src/domain/seat/formVerdicts.js: before ['assets/engine-core'] | row ['assets/coherence-lazy']
+/src/domain/factionRename.js: before ['assets/coherence-lazy'] | row ['assets/coherence-lazy']
+/src/domain/seat/formPatterns.js: before ['assets/engine-core'] | row ['assets/engine-core']
+/src/data/cultureOfficeTitles.js: before ['assets/data'] | row ['assets/data-lazy']
+/src/data/officeTitles.js: before ['assets/data'] | row ['assets/data-lazy']
+modules that change chunk: 3
+    /src/data/cultureOfficeTitles.js ['assets/data'] -> ['assets/data-lazy']
+    /src/data/officeTitles.js ['assets/data'] -> ['assets/data-lazy']
+    /src/domain/seat/formVerdicts.js ['assets/engine-core'] -> ['assets/coherence-lazy']
+engine chunk before ['assets/engine-DMbwdspj.js'] | row ['assets/engine-C_5JcUeH.js']
+chunks with a STATIC import of the engine chunk: before 45 | row 45; gained: []; lost: []
+chunks: before 601 | row 601; names on one side only: []; duplicate names 5|5; RE-HASHED: 461 of 596
+chunks whose STATIC import set changed: 1: [('assets/seatKeeperDisplay', ['assets/data'], [])]
+before first paint 8 files raw 1216397 gzip 386682 {'assets/index': (488444, '8c1d8b7d3aa2'), 'assets/vendor-react': (193176, '3a7e9bb1a831'), 'assets/vendor-state': (17046, '9bb19e51d5ec'), 'assets/kernel': (5647, '6d325446645b'), 'assets/data': (174602, '142c6a15a248'), 'assets/content-identity': (5362, 'd5316b4fe83a'), 'assets/engine-core': (328541, '6cb9f1ee7ac0'), 'assets/vendor-icons': (3579, '811125932417')}
+row first paint 8 files raw 1205010 gzip 383674 {'assets/index': (488443, 'b56f86b02e23'), 'assets/vendor-react': (193176, '3a7e9bb1a831'), 'assets/vendor-state': (17046, '9bb19e51d5ec'), 'assets/kernel': (5647, '6d325446645b'), 'assets/data': (163585, 'e008de802c64'), 'assets/content-identity': (5362, 'd5316b4fe83a'), 'assets/engine-core': (328172, '4cc70debc857'), 'assets/vendor-icons': (3579, '811125932417')}

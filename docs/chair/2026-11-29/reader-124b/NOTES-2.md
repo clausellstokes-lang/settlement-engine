@@ -73,6 +73,112 @@ My key probe is `tools2/r124b-keys.jsx`. It found:
 - **Partial renames** (the governing power alone; every power but the governing one) give 0 differences.
 - **After the world pulse's coup** (born vs renamed): 0 reader differences.
 
+## Results since the STOPPER (05:04 UTC)
+
+### S5. The key probe on all 1,800 births: CONFIRMED
+The summary is `results2/S5-keys-tip-summary.txt`; the per-birth lines are `S5-keys-tip-{C,V}.jsonl.gz`.
+
+| | C | V |
+|---|---|---|
+| births | 900 | 900 |
+| powers renamed through the store (every one changed) | 3,470 | 3,208 |
+| `kind.form` | 900, the governing power alone | 900, the governing power alone |
+
+- **The stored keys:** 0 differences against 912d98302's own patterns.
+- **The routed readers**, on the owner's and the served record: 0 differences beyond the name itself. V shows `law_order` differences on 32
+  towns, but each is only the contributor's source id, `faction.<the name's slug>`, which follows the name. The score, the tag and the
+  delta are identical on every one.
+- **Partial renames** (162 + 162 births; the governing power alone; every power but it): 0 differences, again beyond the source id.
+- **The pulse coup:**
+  - kept on both sides: C 381, V 279. At 912d98302 the renamed side kept 0 (my first read), so R5 is cured;
+  - re-formed on both sides: C 266, V 351, with the same label;
+  - the readers after the coup: 0 differences.
+- **Elections under law 2 that demote** (C 266, V 351, 617 in all): the deposed house holds `kind.form` on every one, on the owner's
+  record, the public road and the DM-full share. This is STOPPER (2).
+- **The readers do fire** on these births (not vacuous):
+
+  | reader | C | V |
+  |---|---|---|
+  | sovereign | 665 | 582 |
+  | guild | 484 | 486 |
+  | mandate | 70 | 60 |
+  | crown | 16 | 14 |
+  | household caretaker | 38 | 107 |
+  | war will off 50 | 110 | 143 |
+  | claimants (vacant seat planted) | 0 | 1 |
+
+### S5. The per-form probe through the real store: CONFIRMED
+The file is `results2/S5-forms-61x6-tip.jsonl.gz` (`tools2/r124b-forms.jsx`). For each of GOVERNMENT_FAMILY's 61 forms, on a host birth of
+each size (C dp-<size>-0), I made the host's governing row that form: its name, the government label and governingName. Then every power
+was renamed through the store.
+
+- 366 towns, 0 errors.
+- The stored form is on the governing row on 366 of 366, and on no other row.
+- 0 reader differences, on the owner's record and on the served record.
+- The pulse coup: kept on both sides 37, re-formed on both sides 207, with the same labels. The readers after the coup: 0 differences.
+- Not vacuous: across the forms the readers take many values. law_order takes 12, holder 28, will 3, law affinity 3, and mandate, crown,
+  caretaker and sovereign 2 each.
+- The regen's two routed readers (the dual hat, `lordly`) are not in this probe: PLAUSIBLE, by reading.
+
+### S1. The walker reds on each of THE LIST's six: CONFIRMED by plant at the tip
+The file is `results2/S1-walker-plants.txt`. I planted each read in its 912d98302 shape, alone, in a new unlisted file in the scratch tree:
+- R1's `e.name === 'Occupation Authority'` (two shapes);
+- R2's `namesGuild(f?.faction)`;
+- R5's `pairLicense(contestKindOf(winner), fromGovernment)`, with `fromGovernment = nameOf(governing)`;
+- R6's `.map(nameOf).filter(/claimant/i)`;
+- R7's `const form = nameOf(governing); formKindOf(form)`;
+- R8's label regex.
+
+Each of the seven plants reds: "zzReaderPlant.js: 1 read(s), not listed". The clean tree passes 3 of 3.
+
+The walker is a ratchet of counts per file. It catches a new read; it cannot see a routed read in a listed file turned back to the name at
+the same count. Those six reads are held instead by the key probe and R4, by execution.
+
+### S6. The merge 12f70f4ca: CONFIRMED
+I re-made the merge (8728626bf + 8b450f0a5) in a scratch tree:
+- **The conflicts:** the same three, townRename.js, docs/content/wiring-census.json and the lighting baseline.
+- **Every path that did not conflict** equals 12f70f4ca: no evil merge.
+- **The resolutions:**
+  - the census and the baseline are the line's copies (12f70f4ca equals 8b450f0a5 on both);
+  - townRename.js differs from the line by the K2-8 named-limit paragraph alone, inside the head comment.
+- **proseWiringCensus.walker.test.js:**
+  - at cd57d136b, the merge plus its registers: 1 failed (5b: "piety -> religionState.js:645", "unaffiliated -> ...:644") | 78 passed,
+    the builder's figure;
+  - at 12f70f4ca itself: 3 failed (5b twice; car 0, the census stamp, re-taken at cd57d136b);
+  - at the tip (6d050bd79 changes the two cite strings 644 -> 647 and 645 -> 648; :647 and :648 hold the two producer writes): 79 of 79.
+- **R4 on the births 124c reaches** is covered by my R4 on all 1,800 at the tip, which holds the merge (running).
+
+### S7. The vite row 252d2e985 against the five conditions (fresh dists, my own dump plugin of the emitted graph)
+The files are `results2/S7-*.txt`; the tools are `tools2/mkwrap.sh`, `build-one.sh`, `fp-sizes.mjs` and `analyze-graph.py`.
+
+**(1) The importers and chunks: CONFIRMED.**
+- formVerdicts.js has 1 static importer in src, `domain/factionRename.js`, and no dynamic one (by search and by the bundled graph).
+- Without the row it sits in engine-core (eager). With it, it moves to coherence-lazy, the chunk factionRename.js lands in, so no pin is
+  needed.
+- 3 modules change chunk: formVerdicts.js, and cultureOfficeTitles.js and officeTitles.js (data -> data-lazy).
+- Chunks with a static import of the lazy engine chunk: 45 before and 45 after; 0 gain one, 0 lose one.
+- 601 chunks on each side, none on one side only. 461 of the 596 chunks with a unique name re-hash. The builder counts 466 of 601; 5 names
+  are duplicated on each side, so the two counts agree if those 5 re-hash.
+- One chunk's static import set changes: seatKeeperDisplay drops `data`.
+
+**(2) The note: CONFIRMED by reading.** It gives why, the measure both ways and `@guarded-by tests/build/engineChunkLazy.test.js`. The
+row itself has a pointer comment on factionRename.js's line.
+
+**(3) No cited address moves: CONFIRMED.** There are 26 citations of `vite.config.js:<line>` outside docs/chair, naming 22 distinct lines
+(34 ... 1138). Each reads the same at 252d2e985^, at 252d2e985 and at the tip.
+
+**(4) The measure: CONFIRMED.**
+- First paint, raw / gzip -9 / Brotli:
+  - 912d98302: 1,202,617 / 383,793 / 322,364;
+  - before the row: 1,216,397 / 387,746 / 325,391;
+  - with the row: 1,205,010 / 384,731 / 323,054, which is +2,393 / +938 / +690 over 912.
+- The `data` chunk is 163,585 B with sha1 e008de802c64 at 912 and with the row: byte-equal.
+- The eager set, read as the src modules of the first-paint chunks (not vite.config.js's own derivation): 912's plus
+  `seat/formPatterns.js` alone. Before the row it was that plus cultureOfficeTitles.js, officeTitles.js and formVerdicts.js.
+- tests/build under VERIFY_DIST=1, the line and the tip: running.
+
+**(5) Its own commit: CONFIRMED.** 252d2e985 touches vite.config.js alone.
+
 ## Running (04:34 UTC on)
 - **R4 at the tip** on all 1,800 births. Owner and shared pages, born vs every power renamed. Three workers (`tools2/worker.sh`),
   `r124b-r4.jsx`.

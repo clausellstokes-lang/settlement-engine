@@ -1,0 +1,22 @@
+== KEYS-tip-C.jsonl: {'births': 900, 'powers': 3470, 'changed': 3470, 'formKinds': 900, 'partialBirths': 162, 'coupBirths': 647}
+   keyDiff {}
+   owner readerDiff {}
+   served readerDiff {}
+   partial {}
+   pulse coup {'kept born=False renamed=False': 266, 'kept born=True renamed=True': 381}
+   election under law 2 {'births': 647, 'kept born=False renamed=False': 266, 'deposed holds kind.form (owner)': 266, '... served (public road)': 266, '... DM-full share': 266, 'kept born=True renamed=True': 381}
+   fires {'law_order moved off 50 by the label': 896, 'sovereign': 665, 'household caretaker': 38, 'mandate': 70, 'guild': 484, 'war will off 50': 110, 'crown': 16}
+== KEYS-tip-V.jsonl: {'births': 900, 'powers': 3208, 'changed': 3208, 'formKinds': 900, 'partialBirths': 162, 'coupBirths': 630}
+   keyDiff {}
+   owner readerDiff {'law_order': 32}
+   served readerDiff {'law_order': 32}
+   partial {'govAlone:law_order': 5, 'govAloneServed:law_order': 5, 'othersAlone:law_order': 1}
+   pulse coup {'kept born=False renamed=False': 351, 'kept born=True renamed=True': 279, 'after-coup law_order': 14}
+   election under law 2 {'births': 630, 'kept born=False renamed=False': 351, 'deposed holds kind.form (owner)': 351, '... served (public road)': 351, '... DM-full share': 351, 'kept born=True renamed=True': 279, 'after-election law_order': 23}
+   fires {'law_order moved off 50 by the label': 892, 'sovereign': 582, 'household caretaker': 107, 'mandate': 60, 'guild': 486, 'war will off 50': 143, 'crown': 14, 'claimants (vacant plant)': 1}
+   towns coup law_order: 14: dp-town-7 dp-town-44 dp-town-47 dp-town-101 dp-town-118 dp-town-129 dp-town-132 dp-city-32 dp-city-44 dp-city-87 dp-city-117 dp-city-119
+   towns owner law_order: 32: dp-hamlet-141 dp-town-7 dp-town-9 dp-town-19 dp-town-36 dp-town-41 dp-town-44 dp-town-47 dp-town-57 dp-town-75 dp-town-80 dp-town-92
+   towns partial govAlone law_order: 5: dp-town-36 dp-town-80 dp-town-92 dp-town-106 dp-metropolis-36
+   towns partial govAloneServed law_order: 5: dp-town-36 dp-town-80 dp-town-92 dp-town-106 dp-metropolis-36
+   towns partial othersAlone law_order: 1: dp-city-148
+   towns served law_order: 32: dp-hamlet-141 dp-town-7 dp-town-9 dp-town-19 dp-town-36 dp-town-41 dp-town-44 dp-town-47 dp-town-57 dp-town-75 dp-town-80 dp-town-92

@@ -1,0 +1,8 @@
+R1a: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ zzReaderPlant.js: 1 read(s), not listed
+R1b: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ zzReaderPlant.js: 1 read(s), not listed
+R2: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ zzReaderPlant.js: 1 read(s), not listed
+R5: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ zzReaderPlant.js: 1 read(s), not listed
+R6: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ zzReaderPlant.js: 1 read(s), not listed
+R7: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ zzReaderPlant.js: 1 read(s), not listed
+R8: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ zzReaderPlant.js: 1 read(s), not listed
+clean:       Tests  3 passed (3) 

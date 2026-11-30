@@ -1,0 +1,11 @@
+eager 912 -> row
+210a211
+> /src/domain/seat/formPatterns.js
+eager 912 -> before
+28a29
+> /src/data/cultureOfficeTitles.js
+39a41
+> /src/data/officeTitles.js
+210a213,214
+> /src/domain/seat/formPatterns.js
+> /src/domain/seat/formVerdicts.js
