@@ -316,6 +316,19 @@ describe('LL-8: a composed field holding a hidden text is withheld whole, and no
     expect(none.history).toEqual(pub.history);
   });
 
+  it('a floor key inside a closed field is never a hidden text; nor are the words of another card in a closed list', () => {
+    const s = { name: 'X', pressureSentence: 'Iskra Volkovna taps the table twice before speaking, then votes.',
+      npcs: [{ id: 'i', name: 'Iskra Volkovna', secret: { what: 'She sold the harbour charter.', name: 'Iskra Volkovna' } }],
+      factions: [{ name: 'Ring', members: [{ id: 'i', name: 'Iskra Volkovna', personality: { tell: 'taps the table twice before speaking' } }] }] };
+    const full = toPublicSafe(s, { full: true });
+    const secretClosed = applyVeil(full, resolveVeil([], [{ address: 'class:npc:secret', hidden: true }]));
+    expect(secretClosed.npcs[0].secret).toBeUndefined();
+    expect(secretClosed.pressureSentence).toBe(s.pressureSentence);
+    const membersClosed = applyVeil(full, resolveVeil([], [{ address: 'class:faction:members', hidden: true }]));
+    expect(membersClosed.factions[0].members).toBeUndefined();
+    expect(membersClosed.pressureSentence).toBe(s.pressureSentence);
+  });
+
   it('a name is never a hidden text (a closed member list does not withhold a sentence naming its people)', () => {
     const pub = toPublicSafe({ name: 'X', pressureSentence: 'Iskra Volkovna and Darya Morozova meet.',
       powerStructure: { factions: [{ faction: 'Ring', category: 'criminal', members: [{ id: 'i', name: 'Iskra Volkovna' }] }] }, npcs: [{ id: 'i', name: 'Iskra Volkovna' }] });

@@ -116,7 +116,8 @@ describe.runIf(hasCure)('the ledger leak under the whole chain, as anon', () => 
   it('the twins agree on the shapes no birth makes: unmatched copies, absent parties, the crisis alias, LL-9 (b)', async () => {
     const odd = {
       name: 'X', tier: 'town',
-      institutions: [{ name: 'Gate', desc: 'new gate' }, { name: 'Twin', desc: 'a' }, { name: 'Twin', desc: 'b' }],
+      institutions: [{ name: 'Gate', desc: 'new gate', _authored: true, _userEdits: { desc: { value: 'new gate' }, gone: { value: 'x' } } },
+        { name: 'Twin', desc: 'a', _authored: true, _userEdits: { gone: { value: 'x' } } }, { name: 'Twin', desc: 'b' }],
       defenseProfile: { institutions: { walls: [{ name: 'Gate', desc: 'old' }, { name: 'Twin', desc: 'old' }, { name: 'Gone', desc: 'old' }], watch: 'not a list' } },
       npcs: [{ id: 'n1', name: 'Ana', role: 'Smith', personality: { dominant: 'kind' } }, { id: 'n1', name: 'Dup', role: 'Dup' }, { id: 'n2', name: 'Bo', role: 'Guard' }],
       factions: [{ name: 'F', members: [{ id: 'n2', role: 'OLD', personality: { dominant: 'OLD' } }, { id: 'n1', role: 'twice' }, { name: 'no id', role: 'x' }] }],
@@ -128,6 +129,8 @@ describe.runIf(hasCure)('the ledger leak under the whole chain, as anon', () => 
     const [{ j }] = await q('select public._gallery_sanitize_public_json($1::jsonb) j', [JSON.stringify(odd)]);
     expect(sorted(j)).toBe(sorted(json(toPublicSafe(odd))));
     expect(j.prominentRelationship.tension).toBe('DM words');
+    expect(j.institutions[0]._userEdits).toEqual({ desc: {} }); // an entry whose field is not served leaves
+    expect(j.institutions[1]._authored).toBeUndefined();
     expect(j.stressors.castRoles).toBe('new');
     expect(j.factions[0].members[0].role).toBe('Guard');
   });
