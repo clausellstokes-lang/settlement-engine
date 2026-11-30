@@ -1169,3 +1169,20 @@ to C dp-city-39, not dp-city-26 (the builder: dp-city-26 was green under both mu
 Births 1,800 of 1,800 equal; first paint +275 B raw. Slip named by the builder: one docs commit during a push.
 SEATED: READER 124e (Opus, max; prompts/START-READER-124E.txt; pushes lane/reader-124e-2026-11-30) and four
 Sonnet shards LAND124E (prompts/SHARD-LAND124E-k.txt).
+
+## 19:10 UTC: 127's TIP 1b7a66266 (RULING 127-19); A STOPPER ON 124e (RULING 124e-6)
+127: the builder's tip answers 127-16, 17, 18 red-first (the reds by kind; finding 3 through the door; archetype 0
+of 53,385 cards differ from the line; an old stored title prints its old honorific; M12, M14, M15 red; the three
+readers of sex on the stored title; 108 women of the culture pools cured; births byte-equal to the 127-14 tip;
+first paint +992 B). Named and accepted: 8 Norse women priests in saved towns print "Godi"; the woman boat-master
+73 cards, the woman headman 7. RULING 127-19: the factLayers register's 15 re-worded lines go out by the door and
+in by hand on a one-to-one table (the same fact at the same layer); the 1 new line only if it is the door's own
+read. The final sha is owed; then READER 127's delta and four shards LAND127B.
+124e: READER 124e (session_01FbPLbfN5999pSmfanpf5D8, Opus max) sent a STOPPER 23 minutes in, confirmed by render:
+U1's cure for the AI copy runs the sentence substitution over the copy's NAME fields, so "The Independent Bloc"
+renamed "Ashen Hand" prints "The Ashen Hand" on the narrated page (C dp-hamlet-66; reach: 478 of 3,470 C powers
+born with "The"). The line's own sibling: the record's tension roster already does the same. The chair's 124e-2
+was too wide as built. RULING 124e-6: a text that IS the old name takes the new name whole, as typed, for every
+rename, in the record and the AI copy; the sentence forms only inside longer text. Shards LAND124E (on 47a15c909):
+session_01FbPLbc4h3Ec2vfrFNHRJTc, session_01FbPLbdD6bPSAn1MDA5Sxzf, session_01FbPLbcr2pAWHAYxnUh9fA1,
+session_01FbPLbbvbPPRUPvwrtBu3KN; they finish as a baseline and are run again on the cured tip.
