@@ -65,4 +65,21 @@ record). Base: the line `lane/join-2026-11-14` at 08bbea4e7 (it has not moved si
 
 ## BIRTHS: 1,800 of 1,800 byte-equal to the line, the branch with all three units (`results/births-and-r4rec.txt`).
 
-## THE GATES (filled at the end)
+## THE GATES (CONFIRMED; logs in `/home/user/scratch/gates`, summaries in `results/`)
+| gate | result |
+|---|---|
+| typecheck:ratchet / typecheck:domain:strict | 167 (ceiling 167) / 1,113 (ceiling 1,113), exit 0 (15:56 UTC; and every lane push since) |
+| check-observed-shape-readers, check-writer-reach, wiring-census --check | exit 0, exit 0, exit 0 (15:55 UTC) |
+| tests/lint whole (final, 18:37 UTC) | 3 files / 4 tests red: proseComposed, proseCorpusBytes (2), siteCoherenceRatchet: THE LINE's THREE, the assertions identical word for word to the line's own run (`results/lint-reds-{line,branch}.txt`). The first run (16:59) showed four more of mine, cured at d57e0dc5c (cardsOf.js keeps its line count for the legacy-reader walker's `:410` pin; two ledger reasons name no house as a literal; one negative assertion anchored) and the lighting census by its own door (95334cbc2: files 3,897 -> 3,901, credited 3,378 -> 3,382, titles 32,513 -> 32,527, suiteTitles 9,105 -> 9,116; green after) |
+| tests/architecture whole | 24 files, 355 tests, green |
+| every other test file naming a changed module (81) | green but `tests/property/editCorpusRatchet.test.js`: A3, A4, A7 red with the LINE's own figures (run alone on both trees); A8's ledger count moved by import, [21, 14] -> [22, 14] (the ruled income row; 8e166d9da), green |
+| births | C and V 1,800 of 1,800 byte-equal; the edit corpus's 63 base births byte-equal |
+| sizes, fresh dists (08bbea4e7 vs 3d0ed7698's src) | first paint 1,211,785 -> 1,212,060 B raw (+275; gzip +101, Brotli +79): inside the signed 500 B; generation worker +1,163 raw, PDF worker +224, engine 0, advance worker 0 (`results/sizes-{line,branch}.json`; tool `tools/sizes.sh.txt`, 124b's `sizes.mjs`) |
+
+## WHAT IS NOT CHECKED
+- The whole suite (the chair's four shards). Pages rendered after a rename (the record-level R4 stands for them: an equal record
+  draws an equal page). The PDF bytes and the Foundry zip. Master on V (C every 5th only). A house's rename (no road: K7).
+- The AI copy's raw label at a sentence's head under "The P" and back (named above, PLAUSIBLE where the AI wrote one).
+
+## PROCESS NOTE (the chair's rule of 14:42)
+One docs-only commit (40e3c095f) was made while a push of 39c9d1a62 was in flight; the push carried only its own ref. No other.
