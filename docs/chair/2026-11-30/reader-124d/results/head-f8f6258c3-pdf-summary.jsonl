@@ -1,0 +1,5 @@
+{"case": "c21", "seed": "dp-city-21", "who": "Onggur Uighur (the senior craft-guild master)", "new": "Odalric Venn", "ok": true, "full": [26, 0], "new_after": 29, "stripped": [2, 0], "surname_alone": [6, 6]}
+{"case": "t109", "seed": "dp-thorp-109", "who": "Gregor Weber", "new": "Odalric Venn", "ok": true, "full": [17, 0], "new_after": 17, "surname_alone": [1, 0]}
+{"case": "v98elder", "seed": "dp-village-98", "who": "Minghao Ma", "new": "Minghao Ma (the elder)", "ok": true, "full": [29, 29], "new_after": 25, "surname_alone": [0, 0]}
+{"case": "v98old", "seed": "dp-village-98", "who": "Minghao Ma", "new": "Old Minghao Ma", "ok": true, "full": [29, 29], "new_after": 29, "surname_alone": [0, 0]}
+{"case": "v99", "seed": "dp-village-99", "who": "Pradeep Kapur (the militia captain)", "new": "Odalric Venn", "ok": true, "full": [20, 0], "new_after": 23, "stripped": [1, 0], "surname_alone": [0, 0]}

@@ -1,0 +1,149 @@
+{
+ "ub-head": {
+  "people": 263,
+  "towns": 128,
+  "theDrop": {
+   "sentencesUnderTheOldBracketedName": [
+    999,
+    2
+   ],
+   "ownEdgeSentences": 1008,
+   "ownUnderTheOldBracketedName": 2,
+   "ownUnderTheBareBase": 999,
+   "othersEdgesMoved": 0,
+   "othersGoalsMoved": 0
+  },
+  "thePutBack": {
+   "byteForByte": 16,
+   "leavesDiffering": 1011,
+   "ownAtBirth": 1001,
+   "ownRestoredUnderTheBracketedName": 52,
+   "ownLeftUnderTheBareBase": 949,
+   "peopleWithOwnLeft": 246,
+   "othersEdgesMoved": 0,
+   "othersGoalsMoved": 0,
+   "peopleWithOthersMoved": 0,
+   "ex": "C dp-hamlet-118 (Oxtetzin), Itzel Hau (the alewife), beside Itzel Hau (the innkeeper): .relationships[].description: Itzel Hau (the alewife) and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both. => Itzel Hau and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both."
+  },
+  "theSecondRename": {
+   "taken": 263,
+   "othersEdgesMoved": 0,
+   "othersGoalsMoved": 0,
+   "goalsKeyedToTheNamesakeMoved": 0,
+   "theNamesakesPossessiveUnderTheNewName": 0,
+   "peopleWithOthersMoved": 0,
+   "townsWithOthersMoved": 0,
+   "ownEdgeSentences": 1008,
+   "ownUnderTheOldBracketedName": 2,
+   "ownUnderTheBareBase": 949,
+   "ownUnderTheBareBaseWhereTheEdgeHoldsNoNamesake": 933,
+   "peopleWithOwnLeftUnderTheBareBase": 246,
+   "townsWithThat": 113,
+   "ownUnderTheNewName": 50,
+   "ownGoalsKeyed_underTheBaseBefore_after_underTheNewName": [
+    158,
+    0,
+    158
+   ],
+   "ex": "C dp-hamlet-118 (Oxtetzin), Itzel Hau (the alewife), beside Itzel Hau (the innkeeper): Itzel Hau and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both."
+  }
+ },
+ "unbracket-line-fce944924-2": {
+  "people": 263,
+  "towns": 128,
+  "theDrop": {
+   "sentencesUnderTheOldBracketedName": [
+    999,
+    999
+   ],
+   "ownEdgeSentences": 1008,
+   "ownUnderTheOldBracketedName": 1001,
+   "ownUnderTheBareBase": 0,
+   "othersEdgesMoved": 0,
+   "othersGoalsMoved": 0
+  },
+  "thePutBack": {
+   "byteForByte": 262,
+   "leavesDiffering": 3,
+   "ownAtBirth": 1001,
+   "ownRestoredUnderTheBracketedName": 1001,
+   "ownLeftUnderTheBareBase": 0,
+   "peopleWithOwnLeft": 0,
+   "othersEdgesMoved": 0,
+   "othersGoalsMoved": 0,
+   "peopleWithOthersMoved": 0,
+   "ex": "V dp-city-143 (Jingang), Rong Xu (the lady), beside Rong Xu: .npcs[].name: Rong Xu => Rong Xu (the lady)"
+  },
+  "theSecondRename": {
+   "taken": 263,
+   "othersEdgesMoved": 0,
+   "othersGoalsMoved": 0,
+   "goalsKeyedToTheNamesakeMoved": 0,
+   "theNamesakesPossessiveUnderTheNewName": 0,
+   "peopleWithOthersMoved": 0,
+   "townsWithOthersMoved": 0,
+   "ownEdgeSentences": 1008,
+   "ownUnderTheOldBracketedName": 1001,
+   "ownUnderTheBareBase": 0,
+   "ownUnderTheBareBaseWhereTheEdgeHoldsNoNamesake": 0,
+   "peopleWithOwnLeftUnderTheBareBase": 0,
+   "townsWithThat": 0,
+   "ownUnderTheNewName": 0,
+   "ownGoalsKeyed_underTheBaseBefore_after_underTheNewName": [
+    158,
+    158,
+    0
+   ],
+   "ex": null
+  }
+ },
+ "unbracket-tip-ae0488ccc-4": {
+  "people": 263,
+  "towns": 128,
+  "theDrop": {
+   "sentencesUnderTheOldBracketedName": [
+    999,
+    2
+   ],
+   "ownEdgeSentences": 1008,
+   "ownUnderTheOldBracketedName": 2,
+   "ownUnderTheBareBase": 999,
+   "othersEdgesMoved": 0,
+   "othersGoalsMoved": 0
+  },
+  "thePutBack": {
+   "byteForByte": 50,
+   "leavesDiffering": 561,
+   "ownAtBirth": 1001,
+   "ownRestoredUnderTheBracketedName": 1001,
+   "ownLeftUnderTheBareBase": 0,
+   "peopleWithOwnLeft": 0,
+   "othersEdgesMoved": 117,
+   "othersGoalsMoved": 148,
+   "peopleWithOthersMoved": 136,
+   "ex": "C dp-hamlet-118 (Oxtetzin), Itzel Hau (the alewife), beside Itzel Hau (the innkeeper): .relationships[].tension: Venus Woman Balam has recently secured something that makes Itzel Hau the alewife's hold obsolete. The politeness continues, for now. => Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the alewife's hold obsolete. The politeness continues, for now."
+  },
+  "theSecondRename": {
+   "taken": 263,
+   "othersEdgesMoved": 117,
+   "othersGoalsMoved": 148,
+   "goalsKeyedToTheNamesakeMoved": 148,
+   "theNamesakesPossessiveUnderTheNewName": 122,
+   "peopleWithOthersMoved": 136,
+   "townsWithOthersMoved": 93,
+   "ownEdgeSentences": 1008,
+   "ownUnderTheOldBracketedName": 2,
+   "ownUnderTheBareBase": 0,
+   "ownUnderTheBareBaseWhereTheEdgeHoldsNoNamesake": 0,
+   "peopleWithOwnLeftUnderTheBareBase": 0,
+   "townsWithThat": 0,
+   "ownUnderTheNewName": 999,
+   "ownGoalsKeyed_underTheBaseBefore_after_underTheNewName": [
+    158,
+    0,
+    158
+   ],
+   "ex": null
+  }
+ }
+}

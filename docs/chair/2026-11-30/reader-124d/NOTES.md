@@ -42,6 +42,7 @@
 | 9. the two headings the chair handed on (the share that is not full, then imported; L2's count) | DONE, their own sections below |
 | 9b. while waiting: the born names (probe 13) and the bracket drop as a census (probe 14) | DONE (CONFIRMED 12:26 and 12:34 UTC): 0 stored names hold the town's name in 1,800 births; a bracket drop on the line leaves 999 sentences under the old name; at ae0488ccc S2 reaches 136 of 263 bracketed people |
 | 9c. while waiting: the moved line's own controls, the voices, the bracket drop by the ids, odd new names | DONE (CONFIRMED 12:59 to 13:57 UTC): the new line fce944924 has the old line's births and reds; a person's rename moves no voice there; the baselines K12-S5's counts are set beside |
+| 9d. an early look at the builder's head f8f6258c3 (not a passed tip) | DONE (CONFIRMED 15:02 UTC): S1, S2, F2 and T2 hold there; K12-S5's corner leaves 949 of the person's 1,008 edge sentences under the bare base, and the put-back restores 16 of 263. Sent to the chair as a count, not a verdict |
 | 10. the delta read and the second final | **WAITING for the chair's new tip.** The plan is the section "THE DELTA READ ON THE NEW TIP"; its runners are written. The container and the harness are kept |
 
 **Ended after the final went, and agreeing with it (CONFIRMED 11:47 UTC; `tools/run-after-queue.sh.txt`):**
@@ -590,8 +591,55 @@ Rows: `results/unbracket-{line-b340f50a0,tip-ae0488ccc}-{C,V}.jsonl`; sums by `t
 - **The merge brought in 124b's own changes and nothing else, in the rename files (CONFIRMED):** for `factionRename.js` (64 changed lines), `townRename.js` (5), `settlementRenameHelpers.js` (26) and the two generator files (0), the changed lines of `git diff 85c91efa22 f8f6258c3` (the builder's last commit before the merge, to its head) are the changed lines of `git diff b340f50a0 eff69dc72` (124b's own), hash for hash. One conflict, the import line of `userEdits.js`, taken as the union.
 - **Scratch worktrees made ready, each with its own `npm ci`:** `/home/user/n124d` (the head), `/home/user/base124b` (eff69dc72), `/home/user/line2` (fce944924); `/home/user/mut124d` moved to the head for the mutants.
 - **The mutants for the new text:** `tools/mutants2.py.txt`, 40 of them: the builder's first thirteen, my six survivors (R10 in two forms), the four homes skipped, and sixteen that each undo one cure (N1 to N14). `--check` finds every one plantable at f8f6258c3. NOT RUN yet.
-- **The base's own controls** (`prerun-line.sh` on eff69dc72) were started at 14:02 UTC; their rows go under the delta's section.
+- **The base's own controls** (`prerun-line.sh` on eff69dc72, 14:02 to 14:45 UTC, CONFIRMED; clean before and after):
+
+| the control | the line fce944924 | 124b's landing tip eff69dc72, the base |
+|---|---|---|
+| the births' sha1, C and V | equal to b340f50a0's, 1,800 of 1,800 | **equal to the line's, 900 of 900 and 900 of 900** (`results/births-base-eff69dc72-*.jsonl`) |
+| the first paint, raw / gzip / Brotli | 1,205,772 / 384,748 / 323,068 | **1,211,785 / 386,830 / 324,619** (124b's own +6,013 B raw; `results/first-paint-base-eff69dc72.txt`) |
+| `tests/build` under `VERIFY_DIST=1` | 13 failed, 618 passed, 6 skipped | 13 failed, 618 passed, 6 skipped: the same 13 titles (`diff` empty) |
+| `tests/lint` whole | 3 of 237 files, 4 of 3,462 tests fail | 3 of 237 files, 4 of 3,462 tests fail: the same messages (`diff` empty) |
+| the edit-corpus ratchet | 3 failed, 5 passed | 3 failed, 5 passed: the same messages (`diff` empty) |
+
+  So a tip on this base owes: these births; a first paint counted from 1,211,785; these reds and no other.
 - The builder's TIP file at this head is still the K12-S1 text of 11:44 UTC (its title says "TIP?"). Nothing is judged until the chair passes a tip.
+
+## AN EARLY LOOK AT THE BUILDER's HEAD f8f6258c3 (14:49 to 15:02 UTC; NOT YET A TIP THE CHAIR PASSED; every row CONFIRMED by a run)
+
+**How run.** `tools/delta-probes.sh.txt` whole on a scratch worktree of f8f6258c3 (`/home/user/n124d`, its own `npm ci`): 14 probes back to back, every exit 0, the worktree clean after. The base's controls by the same runner, `short`, on eff69dc72. Rows: `results/head-f8f6258c3-*.jsonl`, `results/base-eff69dc72-*.jsonl`. If the tip the chair passes holds the same `src` and `tests`, these rows are its rows; else they are run again.
+
+| the item, as first run | the old tip ae0488ccc | the head f8f6258c3 |
+|---|---|---|
+| **S1**, 36 renames to a name that holds the old one: wrong leaves / back byte for byte | 23 / 28 | **0 / 36**. My detector marks 5, all of one kind and all right: a goal keyed to the person under "Sir X (the elder)" prints the new bare base, "Sir X", which is the generator's own form for a bracketed name in a goal |
+| S1 in the AI copy, the PDF and the Foundry zip | "Tukaram Kapoor (the elder) the elder's town."; "Old Old Minghao Ma" | "Tukaram Kapoor the elder's town. Tukaram Kapoor (the elder) rules it."; neither form in the PDF or the zip |
+| **S2**, the five rows: the other man's possessive; the goals keyed to another; the power's article form; the other man's later mention | each rewritten | **each unmoved** (in probe 5's row for C dp-hamlet-139 the one "moved" line is my own label, which holds the goal OWNER's name: the goal's text is equal) |
+| S2 as a census (probe 14, the 263): other people's edge sentences / goals moved by the put-back and by a second rename | 117 / 148, for 136 people | **0 / 0** |
+| **F2**, the later mention, C dp-thorp-109 | "...; Weber needs ..." | "Florentin Schneider needs Odalric Venn's seal on certain papers; **Venn** needs the fence's silence ..." (the record, the PDF, the Foundry zip) |
+| F2 on the shared page: the old surname or given name alone | 28 and 20, in 15 and 11 towns | 2 and 1, in 2 towns and 1 |
+| **F3**, the lived town | 15 leaves; 821 mentions in the campaign | the same 17 rows, letter for letter (named by the chair: point 124f) |
+| a rename to a house's, a power's or the town's name, and back | 10 sentences moved out, 10 left after the back | **0 moved, back byte for byte** (K12-S4) |
+| **T2**, the town's rename and a power's article form (set beside the BASE eff69dc72) | the base: 4 of 4 rewritten | **0 of 4** |
+| T1 and T3 (set beside the base) | | equal to the base's row for row: T1 0 written twice; T3 336 of 400, the line's own unit |
+| the share that is not full, imported, then the importer's rename of the person | the typed words rewritten | rewritten, as before (the base keeps them; filed against the leak cure's arrival) |
+| the voices (the head holds the line's point 126b) | | **60 of 60 rows equal to the line's**: the same cards, speakers by id, lines and text; the new name signed |
+| the base's own controls, `short` | | on eff69dc72 a person's rename moves keys only: probe 3's rows are the first line's letter for letter |
+
+**K12-S5's counts on the head** (probe 14 by the ids; `results/head-f8f6258c3-unbracket-analysis2.json`):
+
+| 263 bracketed people, 128 towns | the line fce944924 | the old tip | **the head f8f6258c3** |
+|---|---|---|---|
+| the drop: sentences under the old bracketed name, of 999 | 999 | 2 | **2** |
+| other people's edge sentences / goals moved: by the drop, the put-back, a second rename | 0 / 0 | 117 / 148 | **0 / 0, all three** |
+| the put-back: byte for byte | 262 | 50 | **16** |
+| the put-back: the person's own 1,001 edge sentences under the bracketed name again / left under the bare base | 1,001 / 0 | 1,001 / 0 | **52 / 949, for 246 people** |
+| a second rename: the person's own 1,008 edge sentences under the old bracketed name / the bare base / the new name | 1,001 / 0 / 0 | 2 / 0 / 999 | **2 / 949 / 50** (246 people, 113 towns) |
+| of those 949, on an edge that holds the person and NO namesake | | | **933** |
+| a second rename: the 158 goals keyed to the person, under the new name | 0 | 158 | **158** |
+
+- **What it says, before the tip (provisional).** S2's rule holds on all 263: nothing of another person's moves. The drop runs. But after a drop, the put-back or any later rename leaves 949 of the person's 1,008 edge sentences behind under the BARE base: "Itzel Hau and Venus Woman Balam deal with each other slowly and politely ..." where the woman is now "Odalric Venn" and the only Itzel Hau left is the innkeeper. The line leaves them under the bracketed name no one else holds, and its put-back is whole (262 of 263).
+- **The same class outside the brackets** (probe 16, C dp-thorp-109): "Gregor Weber" renamed "Schneider" (another man's surname alone), then renamed back: the sentences stay "Florentin Schneider needs Schneider's seal on certain papers; Schneider needs the fence's silence ...", the card "Gregor Weber" again. The same after "Florentin" (another's given name alone).
+- **The count that may decide it: 933 of the 949 stand on an edge that holds the person and no namesake.** There the edge's own ids (`from`, `to`) say whom the base means, as a goal's keyed target does. By the chair's own principle ("the durable id says who is meant, so nothing is guessed") those could move, and 16 would be left.
+- **One more thing seen, small:** a new name with a parenthesis that is not a trailing role is cut at its first parenthesis in a goal keyed to the person, because the goal's spelling is the generator's (`personMention.js :: bareNameOf`, "the name before any parenthetical"): "Na(me" prints "Na" there; "X (a (b))" prints "X". At ae0488ccc the first printed whole. The generator would print a born name of that shape the same way.
 
 ## READ AHEAD: THE BUILDER's BRANCH AT 8b640c383 (13:03 UTC; NOT THE TIP; NOTHING HERE IS A FINDING)
 

@@ -1,0 +1,36 @@
+{"seed":"dp-village-98","A":"Minghao Ma","B":"Old Minghao Ma","ok":true,"changed":22,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-98","A":"Minghao Ma","B":"Minghao Ma II","ok":true,"changed":22,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-98","A":"Minghao Ma","B":"Minghao Ma (the elder)","ok":true,"changed":20,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-98","A":"Minghao Ma","B":"Sir Minghao Ma (the elder)","ok":true,"changed":22,"wrong":2,"wrongEx":[".npcs[2].goal.short: Make sure no one else learns how much is owed to Minghao Ma. => Make sure no one else learns how much is owed to Sir Minghao Ma.",".npcs[3].goal.short: Do Minghao Ma one useful favour this season, unasked. => Do Sir Minghao Ma one useful favour this season, unasked."],"back":true,"backEqual":true}
+{"seed":"dp-village-98","A":"Gwon Wei","B":"Old Gwon Wei","ok":true,"changed":7,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-98","A":"Gwon Wei","B":"Gwon Wei II","ok":true,"changed":7,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-98","A":"Gwon Wei","B":"Gwon Wei (the elder)","ok":true,"changed":7,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-98","A":"Gwon Wei","B":"Sir Gwon Wei (the elder)","ok":true,"changed":7,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-98","A":"Daiyu Li","B":"Old Daiyu Li","ok":true,"changed":13,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-98","A":"Daiyu Li","B":"Daiyu Li II","ok":true,"changed":13,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-98","A":"Daiyu Li","B":"Daiyu Li (the elder)","ok":true,"changed":13,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-98","A":"Daiyu Li","B":"Sir Daiyu Li (the elder)","ok":true,"changed":13,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-98","A":"Juan Zhu","B":"Old Juan Zhu","ok":true,"changed":6,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-98","A":"Juan Zhu","B":"Juan Zhu II","ok":true,"changed":6,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-98","A":"Juan Zhu","B":"Juan Zhu (the elder)","ok":true,"changed":6,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-98","A":"Juan Zhu","B":"Sir Juan Zhu (the elder)","ok":true,"changed":6,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-99","A":"Gopal Banerjee","B":"Old Gopal Banerjee","ok":true,"changed":9,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-99","A":"Gopal Banerjee","B":"Gopal Banerjee II","ok":true,"changed":9,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-99","A":"Gopal Banerjee","B":"Gopal Banerjee (the elder)","ok":true,"changed":7,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-99","A":"Gopal Banerjee","B":"Sir Gopal Banerjee (the elder)","ok":true,"changed":9,"wrong":2,"wrongEx":[".npcs[1].goal.short: Be the one Gopal Banerjee sends whenever something must be done for the Elder Council this season. => Be the one Sir Gopal Banerjee sends whenever something must be done for the Elder Council this season.",".npcs[5].goal.long: Become someone Gopal Banerjee needs as much as they are needed. => Become someone Sir Gopal Banerjee needs as much as they are needed."],"back":true,"backEqual":true}
+{"seed":"dp-village-99","A":"Nalini Desai","B":"Old Nalini Desai","ok":true,"changed":4,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-99","A":"Nalini Desai","B":"Nalini Desai II","ok":true,"changed":4,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-99","A":"Nalini Desai","B":"Nalini Desai (the elder)","ok":true,"changed":4,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-99","A":"Nalini Desai","B":"Sir Nalini Desai (the elder)","ok":true,"changed":4,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-99","A":"Gopal Desai","B":"Old Gopal Desai","ok":true,"changed":5,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-99","A":"Gopal Desai","B":"Gopal Desai II","ok":true,"changed":5,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-99","A":"Gopal Desai","B":"Gopal Desai (the elder)","ok":true,"changed":5,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-99","A":"Gopal Desai","B":"Sir Gopal Desai (the elder)","ok":true,"changed":5,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-99","A":"Nalini Choudhry","B":"Old Nalini Choudhry","ok":true,"changed":4,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-99","A":"Nalini Choudhry","B":"Nalini Choudhry II","ok":true,"changed":4,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-99","A":"Nalini Choudhry","B":"Nalini Choudhry (the elder)","ok":true,"changed":4,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-99","A":"Nalini Choudhry","B":"Sir Nalini Choudhry (the elder)","ok":true,"changed":4,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-99","A":"Tukaram Kapoor","B":"Old Tukaram Kapoor","ok":true,"changed":15,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-99","A":"Tukaram Kapoor","B":"Tukaram Kapoor II","ok":true,"changed":15,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-99","A":"Tukaram Kapoor","B":"Tukaram Kapoor (the elder)","ok":true,"changed":14,"wrong":0,"wrongEx":[],"back":true,"backEqual":true}
+{"seed":"dp-village-99","A":"Tukaram Kapoor","B":"Sir Tukaram Kapoor (the elder)","ok":true,"changed":15,"wrong":1,"wrongEx":[".npcs[3].goal.long: Protect Tukaram Kapoor from anyone who would bring them down. => Protect Sir Tukaram Kapoor from anyone who would bring them down."],"back":true,"backEqual":true}
