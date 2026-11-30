@@ -3,10 +3,10 @@
 This seat resumes READER 124b (NOTES.md, NOTES-2.md), which stopped for the account move with no FINAL sent. Its scratch is lost; its tools
 are in `tools/`, `tools2/`, `tools3/`. This seat's tools are in `tools4/`, its results in `results4/`. STATE.md holds the state.
 
-**WHERE IT STANDS (12:36 UTC on 2026-11-30).** S1 to S13 judge the code of 3095329bd. The lane has since moved, on my stopper and
-my two guard findings: the pre-merge tip 662ef9394 (S14), the merge of the voices 76bce5285 (S15) and the merged tip b203990cb
-(S16, S17). A second cause of the voices' move under a rename, found by this seat (S17), is ruled a cure before the landing
-(K8-17). The LAND TIP is not yet received; no FINAL is sent (S21).
+**WHERE IT STANDS (14:09 UTC on 2026-11-30): THE FINAL IS "124b STANDS" at the last land tip 2277c2281 (S24).** S1 to S13 judge the
+code of 3095329bd. The lane then moved four times on this seat's findings: the pre-merge tip 662ef9394 (K8-13, K8-14: S14), the
+merge of the voices 76bce5285 and the merged tip b203990cb (S15 to S20), the land tip eff69dc72 (K8-17: S21, S22), and the last
+land tip 2277c2281 (K8-18, tests only: S23). The verdict, the open limits and what was not run are in S24.
 
 - **CONFIRMED** means I executed it in this container; **PLAUSIBLE** means I read it.
 - Every hour comes from `date -u`.
@@ -831,7 +831,88 @@ card's key, and the name itself.
 - And it is K8-16 said exactly: the key is the whole of the limit.
 
 **THE CONTROL AT THE LAND TIP (the card key held still in the scratch tree; `results4/VOICES-control-eff69dc72-1800.txt`).** C, all
-900: towns whose plan moves 0; the debt fact true born and true renamed on its 6 births, 0 flips. (V: below, when read.)
+900: towns whose plan moves 0; the debt fact true born and true renamed on its 6 births, 0 flips. V, all 900: no quote moves; one
+byline holds the renamed power's own name (dp-city-32, "the head of Council of Syndics"); the debt fact true and true on its 14
+births. **So with the card key held still, the land tip keeps every quote of the owner's page under an every-power rename, on all
+1,800:** K8-17 was the last of what is 124b's own in the voices, and K8-16's key is all that is left.
+
+## S23. THE LAST LAND TIP: 2277c2281 (received 13:42 UTC; K8-18, tests only)
+
+- **The delta over eff69dc72 (CONFIRMED):** three commits (0b332b221 the test; c1e0a3889 the lighting census by its door; 2277c2281
+  the TIP and STATE), seven files: `tests/domain/powerKindKeepsOnRename.test.js` (+12), `tests/lint/.lighting-census-baseline.json`,
+  five docs. `git diff --stat eff69dc72 2277c2281 -- src`: EMPTY. Nothing outside `docs/` and `tests/`. So every run of S21 and S22
+  that reads `src` (births, the atoms, the pages, the plans, the cards, the control, the sizes, tests/build, the doors) is of this
+  tip's code.
+- **The two cases, read:** (1) a record whose second power is named "Creditor's Representative" and holds
+  `kind: { families: false, dmCreditor: false }`: `crisisBodyOf(s, 'indebted')` is false; (2) a power named "The Ashen Compact"
+  holding `dmCreditor: true`: `crisisBodyOf(s, 'religious_conversion')` is false AND `crisisBodyOf(s, 'indebted')` is true, so the
+  case is not vacuous. They are the two records of S22.
+- **My mutants at 2277c2281 (CONFIRMED; the scratch tree, each alone, restored, clean; `results4/MUTANTS-2277c2281-K17.txt`):**
+  clean 79 of 79; **K17or RED** (1 failed: case 1); **K17anykind RED** (1 failed: case 2); K17name RED (3 failed: dp-town-60 and
+  both new cases). With S22's fourteen (their files are unchanged since eff69dc72): seventeen mutants of this seat, seventeen red.
+- **The lighting census by its door:** titles 32,511 to 32,513, suiteTitles 9,105 unchanged: two tests more in a describe that
+  stood, the arithmetic exact; the walker at this tip is in the run below.
+
+- **The gates the delta can move, at 2277c2281, each alone through gate-tail (CONFIRMED; `results4/GATES-2277c2281.txt`):**
+  typecheck:ratchet 167 (ceiling 167), exit 0; typecheck:domain:strict 1113 (ceiling 1113), exit 0; eslint on the test file,
+  exit 0; powerKindKeepsOnRename 49 of 49; crisisNamesWhatItHolds 10 of 10; `tests/architecture`, the directory, 355 of 355.
+- **`tests/lint` WHOLE, ONCE, at 2277c2281** (the chair's four shards run on 71b7c451f and do not read these twelve lines, and the
+  walkers of `tests/lint` read test files): exit 1, **3 files failed | 234 passed (237); 4 tests failed | 3,458 passed.** The four:
+  proseComposed's A0b ("expected 20 to be less than or equal to 19"), proseCorpusBytes' RAW and GZIP, siteCoherenceRatchet's C1.
+  **They are the line's.** The same three files run at fce944924 (one run, the three named): 3 failed, 4 failed | 110 passed; and
+  the fourteen lines after each FAIL (the name, the message, its figures, the diff's own lines), compared as lists, are EQUAL
+  between the tip and the line. So 124b moves none of the three, by a figure or by a word. The lighting walker, the negative-anchor
+  walker, the seed-loop walker and the mutation-coverage manifest are among the 234 green.
+
+## S24. THE VERDICT (the FINAL sent to the chair is its short form)
+
+**124b STANDS at 2277c2281**, by what this seat ran and read. In one place:
+
+| | at the last land tip (its `src` is 71b7c451f's and eff69dc72's) |
+|---|---|
+| the delta | `src` since 3095329bd: the line's 27 files, byte for byte, and three of the lane's (`rulingPowerCoup.js`, `holderOfSeat.js`, `facts/crisisBody.js`), each read whole; the merge re-made, no evil merge, no src or test file touched on both sides |
+| births, all 1,800 | 0 differ from the line's |
+| first paint | +6,013 / +2,082 / +1,551 against fce944924; signed +6,036 / +2,143 / +1,823 |
+| tests/build, `VERIFY_DIST=1` | 13 failed on the tip and on the line, the same names and messages |
+| the gates | 43 of 43 exit 0 at eff69dc72; at 2277c2281 the ones its delta can move, and tests/lint whole: the line's three files, the line's figures; tests/architecture 355 of 355 |
+| my mutants | seventeen, seventeen red |
+| R4 | 600 births at 3095329bd, 0 lines in no class; 200 at the merge, the voices' class alone added, shared 0; the 164 lines of 124b's own word for word the same |
+| a rename and the voices, all 1,800 | of the 24 atoms the lines ask, none turns; of 137,043 cards no field differs; the card key held still, no quote moves |
+
+**What this seat found, and how each ended:** K8-13 (a tie broken on the name, read by the shared page: routed, red first); K8-14
+(two holes in the guard: tests); the size (+315 B past the owner's signed raw: signed anew by the chair); K8-17 (the debt crisis's
+power read by its born name, woken by the voices: routed, red first); K8-18 (two holes in that cure's guard: tests); and the one
+red of the merge, the kind walker on the voices' `cardsOf.js`, which the builder met and listed on its own.
+
+**What stays open, named, and why I hold each rightly left:**
+- **K8-16, the voices' power card key.** A DM's rename of a power re-deals the quotes of the owner's page on about four towns in
+  five (C 240, V 228 of 300), shared 0; the printed document too (read, not run). It is the line's own limit, whole, with or
+  without 124b; the key is all of it (S22); its cure is 124e's second unit. 124's promise, "a rename keeps the page", is not kept
+  for the owner's quotes until then, and the TIP says so.
+- `rulingPowerSeat.js :: legitimateRemnantOf` (C 83, V 27 births hold a tie the name decides; pulse time, behind a rule a campaign
+  opts into; no page); `warPoliticalLoop.js` (pulse; a stable key exists, the chair's choice); K8-15, `brokeragePatronage.js` (its
+  view-time pick prints nowhere: `HousesBlock.jsx` has no importer, my grep at the tip; its other readers are the pulse's);
+  `spatial/cultureDistance.js:184` (two towns' governing names, pulse time).
+- **The other `NO_FACE` kinds: inert.** The builder's row says "asked at birth only"; NO reader asks them. `crisisBodyOf` has one
+  caller, the fact's getter, reached only through the atom `crisis body:`, and the vocabulary admits two keys, `indebted` and
+  `religious_conversion`; every declaration in src is one of the two (`powerSiblings.js` 6, `saidLines.js` 7, `narrativeText.js` 2).
+  So no view-time, print-time or share-time reader exists, and no birth-time one either. It wakes only if the vocabulary gains a key.
+- A30 and A15 (picks keyed on a name), A5 (the door id), the identity class (C 29, V 33 towns, by name, S9b), a new name's own
+  word under TRAD-4's word rule, the doubled article: the ids point's, or the name itself.
+- A note, not 124b's: `components/new/deskHostArgs.js :: impairedInstitutionOf` picks by a HOUSE's name (S14).
+
+**What this seat did not run:** the whole suite (the chair's four shards, on 71b7c451f); the PDF's chapters by execution; the
+world pulse on a renamed world.
+
+**Two figures the TIP carries that should be read with a caution:** its "1,309 voices lines on 216 of 300 towns" holds the page
+harness's first-row fault (S18: up to 20 lines and 4 towns), as my own first count did; and the generation worker, over its ceiling
+at the line already, is 2,752,903 B at the tip, +6,663 over the line and +121 since 3095329bd.
+
+**The chair's rulings this seat met, judged:** the V remainder not wanted: right. The size's 10% packing rule: sound, its bound
+fitted to its first case. `warPoliticalLoop` a named limit: right as scope; a key exists. K8-13 (1) the cure: right; (2) the split:
+right, on another ground than the one given (S14); (4) the inference: holds. K8-14, K8-17, K8-18 (holes and causes as tests and
+cures before the landing): right each time. K8-15: right. K8-16 a named limit and 124b landing with it open: right (S17). The
+chair's "8a147b654 routed and listed": it listed; nothing was routed there (S20).
 
 ## A slip of mine, corrected the same minute (09:32 UTC)
 Commit 91b09b12e was made with `-c core.hooksPath=.husky`, which I typed by mistake: the repository's hooks path is `.husky/_`, so git

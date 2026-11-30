@@ -1,0 +1,29 @@
+# READER 124b 2: THE CONTROL AT THE LAND TIP eff69dc72: the power card's key held still (the scratch plant of NOTES-3 S17 in voices/cardsOf.js, restored), every power renamed, all 1,800, the main arm (tools4/r124b-voices2.jsx, analyze-voices2.mjs)
+== V2-ctl-land-C.jsonl: towns 900, errors 0; towns whose plan moves 0 (an atom flipped there: 0); towns where an atom flips and no quote moves: 0
+   crisis: same: 197
+   institution: same: 1054
+   person: same: 1223
+   power: same: 1033
+   tension: same: 485
+   tradition: same: 753
+   ATOM crisis body: indebted: born false -> renamed false: 894
+   ATOM crisis body: indebted: born true -> renamed true: 6
+   ATOM crisis body: religious_conversion: born false -> renamed false: 899
+   ATOM crisis body: religious_conversion: born true -> renamed true: 1
+   powers on the born rosters that facts/crisisBody.js :: NO_FACE names: {"The Inquiry":1,"Newcomers' Settlement":3,"Creditor's Representative":5}
+   towns where an atom flips (0): 
+== V2-ctl-land-V.jsonl: towns 900, errors 0; towns whose plan moves 1 (an atom flipped there: 0); towns where an atom flips and no quote moves: 0
+   crisis: same: 198
+   institution: same: 998
+   person: same: 1239
+   power: same: 944
+   tension: same: 446
+   tradition: other speaker: 1
+   tradition: same: 721
+   ATOM crisis body: indebted: born false -> renamed false: 886
+   ATOM crisis body: indebted: born true -> renamed true: 14
+   ATOM crisis body: religious_conversion: born false -> renamed false: 899
+   ATOM crisis body: religious_conversion: born true -> renamed true: 1
+   powers on the born rosters that facts/crisisBody.js :: NO_FACE names: {"Reform Movement":4,"Creditor's Representative":14,"Newcomers' Settlement":2,"The Inquiry":7}
+   towns where an atom flips (0): 
+   MOVED dp-city-32 tradition tradition:founding.vigil other speaker: ["Not many sit through the whole vigil.","Chang Hu"] -> ["Not many sit through the whole vigil.","Chang Hu"]

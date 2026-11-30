@@ -1,0 +1,126 @@
+# READER 124b 2: THE LAST LAND TIP 2277c2281 (K8-18: tests only over eff69dc72): the gates its delta can move, each alone through gate-tail (its own exit code), and tests/lint WHOLE once (the chair's shards run on 71b7c451f and do not read the twelve new lines; the walkers of tests/lint read test files)
+AT 2277c2281 chair(eleventh): RENAME-BUILD 4: LAND TIP? 124b af started 13:43:06
+tests-lint | exit=1 | 13:43:06-14:02:56 |  Test Files 3 failed | 234 passed (237); Tests 4 failed | 3458 passed (3462);
+typecheck-ratchet | exit=0 | 14:02:56-14:03:35 | 
+domain-strict | exit=0 | 14:03:35-14:04:08 | 
+eslint-the-test | exit=0 | 14:04:08-14:04:09 | 
+t-powerKindKeepsOnRename | exit=0 | 14:04:09-14:04:42 |  Test Files 1 passed (1); Tests 49 passed (49);
+t-crisisNamesWhatItHolds | exit=0 | 14:04:42-14:04:49 |  Test Files 1 passed (1); Tests 10 passed (10);
+tests-architecture | exit=0 | 14:04:49-14:05:03 |  Test Files 24 passed (24); Tests 355 passed (355);
+LAST CHAIN DONE 14:05:03
+line-three at fce944924 | exit=1 | 14:05:05-14:08:03 |  Test Files 3 failed (3); Tests 4 failed | 110 passed (114);
+LINE THREE DONE 14:08:03
+# typecheck: [typecheck-ratchet] OK — no type regressions (167 error(s), ceiling 167). | [domain-strict] ✓ no strict-type regressions (1113 errors, ceiling 1113).
+# tests/lint's four red tests at the tip (tools4/fails-of.py, digits masked):
+tests/lint/proseComposed.walker.test.js > A0b — the text claims every declared field and no other > ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY
+    AssertionError: expected N to be less than or equal to N
+tests/lint/proseCorpusBytes.test.js > the prose byte ratchet — the roster and the measurement (ARCH §10) > GZIP sits inside the 1 % band around its committed figure
+    AssertionError: expected [ …(N) ] to deeply equal []
+tests/lint/proseCorpusBytes.test.js > the prose byte ratchet — the roster and the measurement (ARCH §10) > RAW is EXACT: above fails, below demands the row be lowered
+    AssertionError: expected [ …(N) ] to deeply equal []
+tests/lint/siteCoherenceRatchet.test.js > site-coherence contradiction ratchet (Wave 0 — inventory freezing, never correctness) > C1 — the live row set equals the frozen baseline in both directions
+    AssertionError: THE CONTRADICTION INVENTORY MOVED. `added` = new (terrain, siteKind, decisiveToken) identities, a regression until proven otherwise. `grown` = a frozen row rose. `shrunk` / `vanished` = a row FELL or DISAPPEARED: that is a W
+# THE SAME THREE FILES RUN AT THE LINE fce944924 (one run, the three named): 3 files failed, 4 tests failed | 110 passed. The fourteen lines after each FAIL (names, messages, figures, the diff's own lines; timing lines struck) compared as lists, the tip's against the line's: EQUAL (50 lines each).
+# those lines, the tip's then the line's:
+=== tests-lint-full.log
+ FAIL  tests/lint/proseComposed.walker.test.js > A0b — the text claims every declared field and no other > ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY
+AssertionError: expected 20 to be less than or equal to 19
+ ❯ tests/lint/proseComposed.walker.test.js:663:33
+    661|     // SHRINK-ONLY, and NOT an exact pin. The rewrite wave pays this d…
+    662|     // ADDS a claim the census does not license reds here on the day i…
+    663|     expect(tally['over-claim']).toBeLessThanOrEqual(OVER_CLAIM_CEILING…
+       |                                 ^
+    664|     expect(tally['under-claim']).toBeLessThanOrEqual(UNDER_CLAIM_CEILI…
+    665|     expect(tally['implicit-negation']).toBeLessThanOrEqual(13);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+ FAIL  tests/lint/proseCorpusBytes.test.js > the prose byte ratchet — the roster and the measurement (ARCH §10) > RAW is EXACT: above fails, below demands the row be lowered
+AssertionError: expected [ …(6) ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   "src/data/dossierStateProse/defense.generated.js: grew to 303768 raw bytes, over the committed 287394. Append a declared row to scripts/.prose-byte-baseline.json naming the car and the delta, and move this number onto 303768.",
++   "src/data/dossierStateProse/economy.generated.js: grew to 217283 raw bytes, over the committed 196627. Append a declared row to scripts/.prose-byte-baseline.json naming the car and the delta, and move this number onto 217283.",
++   "src/data/dossierStateProse/general.generated.js: grew to 312480 raw bytes, over the committed 307568. Append a declared row to scripts/.prose-byte-baseline.json naming the car and the delta, and move this number onto 312480.",
++   "src/data/dossierStateProse/power.generated.js: grew to 139998 raw bytes, over the committed 136414. Append a declared row to scripts/.prose-byte-baseline.json naming the car and the delta, and move this number onto 139998.",
++   "src/data/dossierStateProse/stressors.generated.js: grew to 149042 raw bytes, over the committed 148435. Append a declared row to scripts/.prose-byte-baseline.json naming the car and the delta, and move this number onto 149042.",
++   "src/data/dossierStateProse/warFaith.generated.js: grew to 181996 raw bytes, over the committed 180478. Append a declared row to scripts/.prose-byte-baseline.json naming the car and the delta, and move this number onto 181996.",
++ ]
+--
+ FAIL  tests/lint/proseCorpusBytes.test.js > the prose byte ratchet — the roster and the measurement (ARCH §10) > GZIP sits inside the 1 % band around its committed figure
+AssertionError: expected [ …(4) ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   "src/data/dossierStateProse/defense.generated.js: gzip is 40184 against the committed 37962, a move of 2222 bytes, outside the 1 % band. A payload change reds the RAW arm first, so a gzip-only move this large means the zlib build changed: re-measure and move the row, saying so.",
++   "src/data/dossierStateProse/economy.generated.js: gzip is 29292 against the committed 26784, a move of 2508 bytes, outside the 1 % band. A payload change reds the RAW arm first, so a gzip-only move this large means the zlib build changed: re-measure and move the row, saying so.",
++   "src/data/dossierStateProse/general.generated.js: gzip is 39474 against the committed 38822, a move of 652 bytes, outside the 1 % band. A payload change reds the RAW arm first, so a gzip-only move this large means the zlib build changed: re-measure and move the row, saying so.",
++   "src/data/dossierStateProse/power.generated.js: gzip is 19239 against the committed 18762, a move of 477 bytes, outside the 1 % band. A payload change reds the RAW arm first, so a gzip-only move this large means the zlib build changed: re-measure and move the row, saying so.",
++ ]
+ ❯ tests/lint/proseCorpusBytes.test.js:174:19
+--
+ FAIL  tests/lint/siteCoherenceRatchet.test.js > site-coherence contradiction ratchet (Wave 0 — inventory freezing, never correctness) > C1 — the live row set equals the frozen baseline in both directions
+AssertionError: THE CONTRADICTION INVENTORY MOVED. `added` = new (terrain, siteKind, decisiveToken) identities, a regression until proven otherwise. `grown` = a frozen row rose. `shrunk` / `vanished` = a row FELL or DISAPPEARED: that is a WIN, and it reds until you bank it by lowering or removing the row in tests/lint/.site-cohe
+- Expected
++ Received
+  {
+    "added": [],
+-   "grown": [],
+-   "shrunk": [],
++   "grown": [
++     "desert|mountain-flank|ore: 14 → 15",
++   ],
++   "shrunk": [
++     "desert|mountain-flank|iron: 2 → 1 — LOWER the row to 1 in the same change that earned the shrink, so the win is BANKED rather than absorbed into slack",
+=== line-three-full.log
+ FAIL  tests/lint/proseComposed.walker.test.js > A0b — the text claims every declared field and no other > ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY
+AssertionError: expected 20 to be less than or equal to 19
+ ❯ tests/lint/proseComposed.walker.test.js:663:33
+    661|     // SHRINK-ONLY, and NOT an exact pin. The rewrite wave pays this d…
+    662|     // ADDS a claim the census does not license reds here on the day i…
+    663|     expect(tally['over-claim']).toBeLessThanOrEqual(OVER_CLAIM_CEILING…
+       |                                 ^
+    664|     expect(tally['under-claim']).toBeLessThanOrEqual(UNDER_CLAIM_CEILI…
+    665|     expect(tally['implicit-negation']).toBeLessThanOrEqual(13);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+ FAIL  tests/lint/proseCorpusBytes.test.js > the prose byte ratchet — the roster and the measurement (ARCH §10) > RAW is EXACT: above fails, below demands the row be lowered
+AssertionError: expected [ …(6) ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   "src/data/dossierStateProse/defense.generated.js: grew to 303768 raw bytes, over the committed 287394. Append a declared row to scripts/.prose-byte-baseline.json naming the car and the delta, and move this number onto 303768.",
++   "src/data/dossierStateProse/economy.generated.js: grew to 217283 raw bytes, over the committed 196627. Append a declared row to scripts/.prose-byte-baseline.json naming the car and the delta, and move this number onto 217283.",
++   "src/data/dossierStateProse/general.generated.js: grew to 312480 raw bytes, over the committed 307568. Append a declared row to scripts/.prose-byte-baseline.json naming the car and the delta, and move this number onto 312480.",
++   "src/data/dossierStateProse/power.generated.js: grew to 139998 raw bytes, over the committed 136414. Append a declared row to scripts/.prose-byte-baseline.json naming the car and the delta, and move this number onto 139998.",
++   "src/data/dossierStateProse/stressors.generated.js: grew to 149042 raw bytes, over the committed 148435. Append a declared row to scripts/.prose-byte-baseline.json naming the car and the delta, and move this number onto 149042.",
++   "src/data/dossierStateProse/warFaith.generated.js: grew to 181996 raw bytes, over the committed 180478. Append a declared row to scripts/.prose-byte-baseline.json naming the car and the delta, and move this number onto 181996.",
++ ]
+--
+ FAIL  tests/lint/proseCorpusBytes.test.js > the prose byte ratchet — the roster and the measurement (ARCH §10) > GZIP sits inside the 1 % band around its committed figure
+AssertionError: expected [ …(4) ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   "src/data/dossierStateProse/defense.generated.js: gzip is 40184 against the committed 37962, a move of 2222 bytes, outside the 1 % band. A payload change reds the RAW arm first, so a gzip-only move this large means the zlib build changed: re-measure and move the row, saying so.",
++   "src/data/dossierStateProse/economy.generated.js: gzip is 29292 against the committed 26784, a move of 2508 bytes, outside the 1 % band. A payload change reds the RAW arm first, so a gzip-only move this large means the zlib build changed: re-measure and move the row, saying so.",
++   "src/data/dossierStateProse/general.generated.js: gzip is 39474 against the committed 38822, a move of 652 bytes, outside the 1 % band. A payload change reds the RAW arm first, so a gzip-only move this large means the zlib build changed: re-measure and move the row, saying so.",
++   "src/data/dossierStateProse/power.generated.js: gzip is 19239 against the committed 18762, a move of 477 bytes, outside the 1 % band. A payload change reds the RAW arm first, so a gzip-only move this large means the zlib build changed: re-measure and move the row, saying so.",
++ ]
+ ❯ tests/lint/proseCorpusBytes.test.js:174:19
+--
+ FAIL  tests/lint/siteCoherenceRatchet.test.js > site-coherence contradiction ratchet (Wave 0 — inventory freezing, never correctness) > C1 — the live row set equals the frozen baseline in both directions
+AssertionError: THE CONTRADICTION INVENTORY MOVED. `added` = new (terrain, siteKind, decisiveToken) identities, a regression until proven otherwise. `grown` = a frozen row rose. `shrunk` / `vanished` = a row FELL or DISAPPEARED: that is a WIN, and it reds until you bank it by lowering or removing the row in tests/lint/.site-cohe
+- Expected
++ Received
+  {
+    "added": [],
+-   "grown": [],
+-   "shrunk": [],
++   "grown": [
++     "desert|mountain-flank|ore: 14 → 15",
++   ],
++   "shrunk": [
++     "desert|mountain-flank|iron: 2 → 1 — LOWER the row to 1 in the same change that earned the shrink, so the win is BANKED rather than absorbed into slack",
