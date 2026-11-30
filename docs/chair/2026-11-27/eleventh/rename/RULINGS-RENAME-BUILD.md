@@ -1044,3 +1044,11 @@ CONFIRMED by the chair: the line 8b450f0a5 and 912d98302 are both ancestors; 165
 4. Only if NO stable key exists without W-10 does a site become a LIMIT until W-10, as A30 was, with its count over the 1,800.
 5. Either way, every site goes into K8-INVENTORY.md.
 **ATTRIBUTED, not a finding:** on 16 C towns a power born with its house's name becomes a link once renamed. The words are equal and only the link is new; it is the identity class. It is ADDED to R4's ruled classes by name and count.
+
+**05:50 UTC on 2026-11-30: READER 124b, more CONFIRMED on b0df67792:**
+- **The coup arm, whole:** 105 arms; every moved page line is in a ruled class except dp-city-126, which is stopper 2.
+- **The kind's reach and the SQL twin:** all 1,800 exact on their rows; the 8 hidden rows' kinds appear nowhere; SQL public equals client, row for row, with 0 dm keys.
+- **Sovereign and claimant names that try to fool it:** 0 towns move.
+- **The gates:** all at their ceilings, or 0.
+**A PRE-EXISTING finding, routed (identical at the line on all 52 towns it hits):** a power's rename does not reach three stored strings on the PUBLIC road. These are `economicState.safetyProfile.criminalInstitutions[]` (C 18 towns, V 33), `economicState.incomeSources[].source` (C 5, V 4) and `relationships[].tension` (V 1). So V dp-metropolis-3's Defense tab says "Thieves' Guild (Powerful)" on the owner's AND the shared page, under a power renamed to "The … Compact", and the Defense tab contradicts the Power tab.
+**RULED:** this is the rename cascade's ground (124/124c), not 124b's kind, so it does NOT hold 124b. It is **point 124e**, built after 124b lands by the same seat (RENAME-BUILD 3), on its own branch `lane/stack-124e-power-cascade-2026-11-30`. The cure goes through the power rename cascade, by the shield rules, with the reader's census as its measure and a red-first test per surface. The owner-only, unprinted simulationTrace reasons and targets are named, and no cure is owed there.
