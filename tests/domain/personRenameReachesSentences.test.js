@@ -39,6 +39,7 @@ beforeAll(async () => {
   born.C109 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-109', customContent: {} }); // K12-S3 (READER 124d's F2)
   born.C87 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-87', customContent: {} }); // K12-S3
   born.V78 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'city' }), null, { seed: 'dp-city-78', customContent: {} }); // K12-S3 (a bracketed later possessive)
+  born.C_M98 = generateSettlementPipeline(birthConfig({ settType: 'metropolis' }), null, { seed: 'dp-metropolis-98', customContent: {} }); // K12-S3 (a first mention in the stripped possessive)
 }, HEAVY);
 
 /** @param {unknown} v @returns {string[]} */
@@ -463,6 +464,15 @@ describe('K12-S3: THE GENERATOR\'s LATER MENTION FOLLOWS THE RENAME (the thirtee
     expect(line, 'the premise').toBeTruthy();
     const rec = clone(s); applyNpcRenameToSettlement(rec, who, NEW);
     expect(lineWith(rec, 'as Venn\'s own'), 'the new surname\'s possessive').toBeTruthy();
+    applyNpcRenameToSettlement(rec, NEW, who);
+    expect(JSON.stringify(rec)).toBe(JSON.stringify(s));
+  });
+  it('C dp-metropolis-98: a FIRST mention in the stripped possessive ("Hildigunn Illugason the exchange master\'s surety ...; Illugason would like ...") follows too, and back byte for byte', () => {
+    const s = born.C_M98; const who = 'Hildigunn Illugason (the exchange master)';
+    const line = lineWith(s, 'and Illugason would like');
+    expect(line && line.includes('Hildigunn Illugason the exchange master\'s'), 'the premise').toBe(true);
+    const rec = clone(s); applyNpcRenameToSettlement(rec, who, NEW);
+    expect(lineWith(rec, 'would like to be released')).toBe(String(line).replace('Hildigunn Illugason the exchange master\'s', `${NEW}'s`).replace('and Illugason would', 'and Venn would'));
     applyNpcRenameToSettlement(rec, NEW, who);
     expect(JSON.stringify(rec)).toBe(JSON.stringify(s));
   });
