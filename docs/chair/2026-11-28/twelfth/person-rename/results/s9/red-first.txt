@@ -1,0 +1,6 @@
+# K12-S9 RED at ef023f007's src (tests only), 18:07 UTC 2026-11-30
+     × C dp-town-2: the factor's bracket DROPPED, then a FREE name: the copy's card equals the record's after each act; its sentences as they stood; never "Odalric Venn the brewer's" 125ms
+     × C dp-thorp-109: "Gregor Weber" renamed "Schneider" (another man's surname alone): the copy's card follows, as the record's does; then back, byte for byte 33ms
+AssertionError: after the drop: the copy's card is the record's: expected 'Masao Deng (the warehouse factor)' to be 'Masao Deng' // Object.is equality
+AssertionError: the copy's card: expected 'Gregor Weber' to be 'Schneider' // Object.is equality
+      Tests  2 failed (2)
