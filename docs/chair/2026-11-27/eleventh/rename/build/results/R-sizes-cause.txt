@@ -19,3 +19,32 @@
 # CAUSE: ENGINE_SHARED_DOMAIN (the domain closure of src/generators) reaches seat/formVerdicts.js through generators/power/factionLabelClose.js -> domain/factionRename.js (EXCISED: rides coherence-lazy). formVerdicts.js is not excised, so it seeds the eager graph and its imports data/cultureOfficeTitles.js -> data/officeTitles.js join the eager 'data' chunk (+11,017 B). No first-paint module imports formVerdicts.js (who.mjs over the eager set: 0 importers).
 # tests/build (VERIFY_DIST=1) on the excised dist: 13 failed, the same 13 tests as 9385512e5's (the base's 13; the Brotli budget 313,994 is among them at 912d98302 too).
 # vendorPdfLazy.test.js alone (VERIFY_DIST=1), taken Mon Nov 30 01:04:38 UTC 2026: 4 failed at 912d98302, 9385512e5 and the excised dist alike; first-paint Brotli 322,364 | 325,391 | 323,054 against the budget 313,994; the engine chunk 937,184 | 937,321 | 937,313 against 909,928.
+
+# ── THE ROW COMMITTED (252d2e985, the chair's grant recorded at 98816f59e), its proof taken Mon Nov 30 01:38:14 UTC 2026 on the committed vite.config.js (built in a scratch worktree at 9385512e5 with that file) ──
+# The row is FIRSTPAINT2_LAZY_DOMAIN's (factionRename.js's list: it excises from ESD, vite.config.js:610, and pins coherence-lazy, :1316). RENAME-BUILD 3's message of 01:04 UTC named it ENGINE_SHARED_DOMAIN_EXCISIONS: wrong; the row measured above (9385512e5+excision) was this list's.
+# (4a) the eager set: 912d98302's plus seat/formPatterns.js:
+214a215
+> /src/domain/seat/formPatterns.js
+# (4b) the data chunk: e008de802c642a3d854cd517c56bdc52b71b4be8 at 912d98302, e008de802c642a3d854cd517c56bdc52b71b4be8 with the row: byte-equal (163,585 B)
+# first paint with the row: {"n":8,"raw":1205010,"gz":384731,"br":323054,"per":{"assets/  (against 912d98302: +2,393 / +938 / +690, for the owner to sign)
+# (4c) tests/build (VERIFY_DIST=1): 13 failed, the same 13 by name as 9385512e5's:
+#   tests/build/engineBundleReplay.test.js > engine bundle replay — the bundle generates what the app generates > every golden-corpus config: the committed bundle's settlement JSON equals the in-process pipeline's, byte for byte
+#   tests/build/engineBundleReplay.test.js > engine bundle replay — the bundle generates what the app generates > the engine-generate birth: for the three service cases, the bundle's stamped birth equals the in-process birth under the STORE's runtime
+#   tests/build/engineBundleReplay.test.js > engine bundle replay — the bundle generates what the app generates > the espionage fence's 360-settlement driven corpus: bundle equals in-process byte for byte, and its hash meets the fence constant (known-stale rule)
+#   tests/build/engineServiceCore.test.js > the service runs the same core as the worker > the bundle's runGenerationRequest equals the in-process core for the service's request
+#   tests/build/engineServiceStoreParity.test.js > the engine service answers the store's own requests with the store's own records > derive: the remote re-derivation of a store-born world equals the local one
+#   tests/build/engineServiceStoreParity.test.js > the engine service answers the store's own requests with the store's own records > generate: an account that may customize, with custom content turned off — neither side stamps
+#   tests/build/engineServiceStoreParity.test.js > the engine service answers the store's own requests with the store's own records > generate: the bundle's birth for the wire body equals the local core on the store's request, stamp included
+#   tests/build/engineServiceStoreParity.test.js > the engine service answers the store's own requests with the store's own records > regenSection: the bundle's passes over the wire body equal the local passes over the store-born world
+#   tests/build/generationWorkerLazy.test.js > generation worker — production boundary > the generation worker bundle stays under its measured ceiling (monotone-down; WORKER_BUNDLE_CEILING_BYTES)
+#   tests/build/vendorPdfLazy.test.js > Tier 9.7 — vendor-pdf lazy load contract > entry static closure Brotli bytes stay under 313994
+#   tests/build/vendorPdfLazy.test.js > Tier 9.7 — vendor-pdf lazy load contract > entry static closure gzip bytes stay under 373999
+#   tests/build/vendorPdfLazy.test.js > Tier 9.7 — vendor-pdf lazy load contract > entry static closure raw bytes stay under the first-paint budget (1175492)
+#   tests/build/vendorPdfLazy.test.js > Tier 9.7 — vendor-pdf lazy load contract > the engine chunk still exists (lazy) and remains large
+#   engineChunkLazy and customContentCharsetLazy PASS (with factHomesLazy, engineCoreLazyEdge, close7SickCare, dailyLifeOffice: 6 files, 119 of 119).
+# (4d) red at 912d98302 already, NOT cured here: the first-paint Brotli budget 313,994 (322,364 at 912), the gzip 373,999 and raw 1,175,492 budgets, the engine chunk's 909,928 ceiling (937,184 at 912), the generation worker's 2,579,708 ceiling (its bundle 2,746,933 B at 912d98302).
+# (1) THE FIX-B2 COUNT (the emitted graph by a generateBundle plugin over each tree's own config, 601 chunks):
+#   static importers of formVerdicts.js in src: 1, domain/factionRename.js -> coherence-lazy; formVerdicts.js -> coherence-lazy (before: engine-core). The same chunk: no pin needed.
+#   chunks with a static import of the lazy engine chunk: 45 before, the same 45 after (0 gain one).
+#   modules that change chunk: 3 (formVerdicts.js engine-core -> coherence-lazy; cultureOfficeTitles.js, officeTitles.js data -> data-lazy); import sets changed: 1 chunk (seatKeeperDisplay: drops data); re-hashed: 466 of 601; chunks on one side only: 0.
+# (3) the cited addresses: the row shares factionRename.js's line (452) and the note follows the last line (1606): the 22 cited lines (34 ... 1138) hash the same before and after.

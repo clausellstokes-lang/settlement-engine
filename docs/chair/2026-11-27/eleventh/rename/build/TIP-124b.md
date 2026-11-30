@@ -62,7 +62,19 @@ cloud's admit, the JSON export and import, normalizeSettlement; the gallery impo
   print prose; a name holding a digit silences the Power tab's desk blocks (R4 uses word names).
 - 05:58's office/ruler premise: the chair's ruling of 20:40 (the key travels; value pruning is the share veil's).
 
-## The gates, the registers, the sizes: PENDING
+## The sizes (fresh dists; raw / gzip -9 / Brotli q11; `results/R-sizes-cause.txt`)
+- First paint against 912d98302 (1,202,617 / 383,793 / 322,364): **+2,393 / +938 / +690** at the tip, for the owner to sign. The `data`
+  chunk is byte-equal to 912's; engine-core +2,393 (the routed readers and seat/formPatterns.js, the import-free leaf causalState reaches).
+- THE CAUSE OF THE REST, and its cure (the chair's grant recorded at 98816f59e, its own commit 252d2e985): seat/formVerdicts.js seeded the
+  eager graph through the excised factionRename.js, so cultureOfficeTitles.js and officeTitles.js rode the eager `data` chunk
+  (+13,780 / +3,953 / +3,027 before the row). The row is FIRSTPAINT2_LAZY_DOMAIN's (factionRename.js's list, which excises and pins);
+  my message of 01:04 UTC named it ENGINE_SHARED_DOMAIN_EXCISIONS, which was wrong. THE FIX-B2 COUNT: the one importer and formVerdicts.js
+  land in coherence-lazy; 45 chunks import the lazy `engine` chunk before and after (0 gain one); 3 modules change chunk; 466 of 601 chunks
+  re-hash. No cited `vite.config.js:<line>` moves (the row shares factionRename.js's line; the note is at the file's foot).
+- Red at 912d98302 already, not cured here: the first-paint budgets (Brotli 313,994, gzip 373,999, raw 1,175,492), the engine chunk's
+  909,928, the generation worker's 2,579,708.
+
+## The gates, the registers: PENDING
 
 ## Corrections on the record
 The hours in RENAME-BUILD 3's chair messages "20:31", "20:33", "20:45", "20:55", "22:4x" and in 770c55c14's and ee17a11fd's messages were
