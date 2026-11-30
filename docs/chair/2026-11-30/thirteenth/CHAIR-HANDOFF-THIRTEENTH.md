@@ -949,3 +949,15 @@ SIGNED 124e-4 (vetoable): the one-time birth move, as the brief foresaw; a store
 | REBUILD 7 | inside the chair's session | Opus | 6n, 6f, 6s from /home/user/leak-briefs/RESUME-REBUILD-7.md; ONE report |
 Told at 15:24: both Fable readers do no work until their tip; every builder one report a finished unit. The hourly
 check-in was deleted; the next is at 18:29 UTC (three-hourly). Seat messages still wake the chair.
+
+## 15:34 UTC: RULINGS K12-S7 AND 124e-5
+K12-S7 (124d; READER 124d corrected the chair's "whole except the 16"): about 62 more leaves name a bracketed person
+outside any edge and hold no id (another person's `secret.what`/`.stakes`, `pressureSentence`,
+`prominentRelationship.phrasing`). The rule, by outcome: in a home with no id a leaf is never half-rewritten: it
+moves whole and returns whole (the full bracketed name is its own key) or is left as born, as the line leaves it. At
+the tip: other people's 0/0; after the put-back every leaf equal to birth except a remainder counted by home, each
+no worse than the line's outcome for that leaf (stale under a name no one holds may be named for the ids point;
+pointing at the namesake may not).
+124e-5: U3 is built (cure 2172241b7 on its branch). The signed birth move emptied two pinned witnesses; re-pointed,
+each in its own commit: V-6-b (ii) gains C dp-city-34 (nothing removed); ruling 9 moves to C dp-city-26 only after
+the mutants `tier-order-off` and `variety-off` are shown red there.
