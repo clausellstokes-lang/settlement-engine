@@ -12,7 +12,7 @@
  * Imports the shared helpers (num/round2/nameOf/governingFactionOf) back from
  * rulingPower.js — the safe lazy → eager import direction (this leaf is lazy;
  * rulingPower is first-paint). Pure + deterministic: the verdict threads an
- * injected rng; sorts tiebreak on plain codepoint order (never localeCompare).
+ * injected rng; the coup field's ties break on born position, never the name.
  *
  * @enforced-by tests/build/vendorPdfLazy.test.js (first-paint byte budget).
  */
@@ -55,14 +55,14 @@ export const COUP_COERCION = Object.freeze({
 const MIN_CONTENDER_POWER = 5;
 
 /**
- * @param {{name: string, power: number, weight: number}} a
- * @param {{name: string, power: number, weight: number}} b
+ * @param {{name: string, power: number, weight: number, at: number}} a  `at`: the power's born position in the roster (ranks, never returned)
+ * @param {{name: string, power: number, weight: number, at: number}} b  K8-13 (READER 124b 2): a tie breaks on born position, never the name
  * @returns {number}
  */
-function byWeightDescThenName(a, b) {
+function byWeightDescThenName(a, b) { // the identifier is pinned by statBandsOverDigits.test.jsx; the last key is the born position
   if (b.weight !== a.weight) return b.weight - a.weight;
   if (b.power !== a.power) return b.power - a.power;
-  return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
+  return a.at - b.at;
 }
 
 /**
@@ -112,7 +112,7 @@ export function coupContenders(settlement) {
       const factor = ladderEffectivePowerFactor(/** @type {{ npcLadder?: unknown }} */ (/** @type {unknown} */ (settlement)), f);
       const power = factor === 1 ? num(f.power) : round2(num(f.power) * factor);
       return {
-        name: nameOf(f),
+        name: nameOf(f), at: factions.indexOf(f),
         archetype,
         power,
         weight: round2(power * (COUP_COERCION[archetype] ?? COUP_COERCION[A.OTHER])
@@ -123,7 +123,7 @@ export function coupContenders(settlement) {
     // their path. Powerless factions can't field a coup at all.
     .filter(c => c.archetype !== A.CRIMINAL && c.power >= MIN_CONTENDER_POWER && c.name)
     .sort(byWeightDescThenName)
-    .slice(0, 3);
+    .slice(0, 3).map(({ at: _at, ...c }) => c); // the born position ranks the field and is never returned
 
   const incFactor = ladderEffectivePowerFactor(/** @type {{ npcLadder?: unknown }} */ (/** @type {unknown} */ (settlement)), governing);
   const incumbentPower = incFactor === 1 ? num(governing?.power) : round2(num(governing?.power) * incFactor);
