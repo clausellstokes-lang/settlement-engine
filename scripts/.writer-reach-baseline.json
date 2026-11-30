@@ -8,7 +8,7 @@
   "The reviewable slice is computed by RULE (reviewableDark), never hand-listed."
  ],
  "schema": 1,
- "frozenAtSha": "6c8651f00e523fc6350fa9e5c61a0bd459acba7c",
+ "frozenAtSha": "714093b7b2907617cde8e60a59976504e337cb94",
  "charter": "§18.1 WRWALKER Car 1 (HORIZON) — chair-signed vetoably at the INSTR-WRW pre-stage",
  "minRows": 40,
  "corpusMeta": {
@@ -23,8 +23,8 @@
   "transitionCount": 23097
  },
  "shapesDigest": "76c3328f29b5839fe75ce216097da837ec7fc19a477210d6826a37ed0c525173",
- "detectorDigest": "214200f1f4fc1927fcd3df9df5c549500e9b758eb2eae8b6ddeb7e82b1937730",
- "verdictDigest": "67c933ddfeaed0a40a82709b2fde00c47d625a99baa9f9fca94b9ca7c819cee7",
+ "detectorDigest": "ef804a6642b3a2a2045c233036156113bf391d135a8edd59ff81c061bde34893",
+ "verdictDigest": "636be0dfb37b348e6adfe791ff15ae1b9b0231740d66964efe8e62d0b0d1bde4",
  "surfaceRoots": {
   "web": [
    "src/main.jsx"
@@ -72,38 +72,38 @@
   "json-export"
  ],
  "closureSizes": {
-  "web-display": 809,
-  "web-transitive": 1111,
-  "dossier-pdf": 667,
-  "campaign-pdf": 232,
-  "world-book": 247,
-  "foundry": 538,
-  "json-export": 13,
+  "web-display": 813,
+  "web-transitive": 1119,
+  "dossier-pdf": 679,
+  "campaign-pdf": 233,
+  "world-book": 248,
+  "foundry": 541,
+  "json-export": 12,
   "news": 29
  },
  "population": {
   "judged": 12726,
-  "lit": 705,
+  "lit": 706,
   "litName": 10615,
-  "dark": 1406,
+  "dark": 1405,
   "thinKeys": 16769,
   "thinShapes": 1203,
   "knownShapes": 545
  },
  "scanStats": {
-  "files": 1921,
-  "sites": 44991,
-  "propRead": 42703,
+  "files": 1933,
+  "sites": 46226,
+  "propRead": 43936,
   "elemRead": 2,
-  "destructure": 2262,
+  "destructure": 2264,
   "inOp": 24,
-  "rGrades": 8148,
-  "nGrades": 1905390,
-  "resolvedReceivers": 9049
+  "rGrades": 8216,
+  "nGrades": 2215315,
+  "resolvedReceivers": 9116
  },
  "registerDigest": "66919206e4d932964430d33786b44f7d6de17566cc52e83fc5ee83647e2cfbf5",
  "pendingSurfaceCeiling": 0,
- "reviewableDarkCount": 396,
+ "reviewableDarkCount": 395,
  "darkUnregistered": [
   {
    "identity": "Bulk grain and flour on reasons",
@@ -5698,12 +5698,6 @@
    "rows": 497
   },
   {
-   "identity": "religious on stocks",
-   "key": "religious",
-   "shape": "stocks",
-   "rows": 6215
-  },
-  {
    "identity": "religious_authorities on leaderNpcIds",
    "key": "religious_authorities",
    "shape": "leaderNpcIds",
@@ -9632,8 +9626,8 @@
   "type on institutions": "campaign-pdf=R dossier-pdf=R foundry=R json-export=N news=N web-display=R web-transitive=R world-book=R",
   "walls on institutions": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
   "watch on institutions": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
-  "long on intent": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=R world-book=N",
-  "short on intent": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=R world-book=N",
+  "long on intent": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
+  "short on intent": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
   "agent_protege on internalSeats": "",
   "leader_champion on internalSeats": "dossier-pdf=N foundry=N web-transitive=N",
   "lieutenant_operator on internalSeats": "",
@@ -9700,7 +9694,7 @@
   "family on long": "campaign-pdf=N dossier-pdf=N foundry=N news=N web-display=N web-transitive=N world-book=N",
   "key on long": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N web-display=N web-transitive=N world-book=N",
   "kind on long": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
-  "target on long": "dossier-pdf=N foundry=N web-display=N web-transitive=R",
+  "target on long": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
   "desc on magic": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
   "institution on magic": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N web-display=N web-transitive=N world-book=N",
   "name on magic": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
@@ -20079,7 +20073,7 @@
   "crimMultiplier on publicLegitimacy": "campaign-pdf=R dossier-pdf=R foundry=R web-transitive=R world-book=R",
   "govMultiplier on publicLegitimacy": "campaign-pdf=R dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=R",
   "governanceFractured on publicLegitimacy": "campaign-pdf=N dossier-pdf=R foundry=N web-display=R web-transitive=N world-book=N",
-  "isApproved on publicLegitimacy": "campaign-pdf=N dossier-pdf=N foundry=N web-transitive=N world-book=N",
+  "isApproved on publicLegitimacy": "campaign-pdf=N dossier-pdf=R foundry=N web-transitive=R world-book=N",
   "isContested on publicLegitimacy": "campaign-pdf=R dossier-pdf=R foundry=R web-transitive=R world-book=R",
   "isEndorsed on publicLegitimacy": "campaign-pdf=R dossier-pdf=R foundry=R web-transitive=R world-book=R",
   "isLegitimacyCrisis on publicLegitimacy": "campaign-pdf=R dossier-pdf=R foundry=R web-transitive=R world-book=R",
@@ -20660,7 +20654,7 @@
   "populationHistory on settlement": "dossier-pdf=R foundry=R json-export=A web-display=R web-transitive=R",
   "powerStructure on settlement": "campaign-pdf=R dossier-pdf=R foundry=R json-export=A news=R web-display=R web-transitive=R world-book=R",
   "pressureSentence on settlement": "campaign-pdf=R dossier-pdf=R foundry=R json-export=A web-display=R web-transitive=R world-book=R",
-  "prominentRelationship on settlement": "dossier-pdf=R foundry=R json-export=A web-display=R web-transitive=R",
+  "prominentRelationship on settlement": "dossier-pdf=R foundry=R json-export=A web-display=R web-transitive=N",
   "relationships on settlement": "campaign-pdf=R dossier-pdf=R foundry=R json-export=A web-display=R web-transitive=R world-book=R",
   "resourceAnalysis on settlement": "campaign-pdf=R dossier-pdf=R foundry=R json-export=A web-display=R web-transitive=R world-book=R",
   "schemaVersion on settlement": "campaign-pdf=R dossier-pdf=R foundry=R json-export=A web-display=N web-transitive=R world-book=R",
@@ -20687,7 +20681,7 @@
   "family on short": "campaign-pdf=N dossier-pdf=N foundry=N news=N web-display=N web-transitive=N world-book=N",
   "key on short": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N web-display=N web-transitive=N world-book=N",
   "kind on short": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
-  "target on short": "dossier-pdf=N foundry=N web-display=N web-transitive=R",
+  "target on short": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
   "causes on simulationTrace": "campaign-pdf=R dossier-pdf=R foundry=N web-display=N web-transitive=R world-book=R",
   "downstreamEffects on simulationTrace": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
   "result on simulationTrace": "campaign-pdf=R dossier-pdf=R foundry=N web-display=N web-transitive=R world-book=R",
@@ -20749,7 +20743,7 @@
   "merchant on stocks": "",
   "military on stocks": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
   "noble on stocks": "dossier-pdf=N foundry=N web-display=N",
-  "religious on stocks": "",
+  "religious on stocks": "dossier-pdf=N web-transitive=N",
   "residential on stocks": "",
   "since on stocks": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
   "v on stocks": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
@@ -20844,8 +20838,8 @@
   "settlementId on supplyShipments": "campaign-pdf=N dossier-pdf=N foundry=N news=N web-display=N web-transitive=N world-book=N",
   "sourceId on supplyShipments": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
   "starving on supplyShipments": "dossier-pdf=N foundry=N web-transitive=N",
-  "id on target": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=R world-book=N",
-  "kind on target": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=R world-book=N",
+  "id on target": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
+  "kind on target": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
   "op on test": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=R world-book=N",
   "value on test": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=R world-book=N",
   "osr000 on tiers": "",

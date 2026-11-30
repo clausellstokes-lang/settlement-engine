@@ -358,8 +358,9 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   // T2-23: Economic Backing restated the Threat Assessment's Economic Survival row (one
   // economic-capacity read per page, R2); the row with prose under its bar stays.
   const caps = deriveSupportingCapabilities(r).filter((cap) => cap.label !== 'Economic Backing');
-  const guardAssessment = deriveGuardAssessment(r);
-  const safetyLine = safetyLineSaidOnce(deriveSafetyLine(r), r); // BAR6-CRIME (a) (c) (d): the public-order line as printed (a DM's own line by identity); G6 #11: told once
+  const pageAudience = safetyAudienceOf({ publicDossier: publicDossierPassed, playerView: playerViewPassed }); // S-D-Y1-e: the one audience of the three readers below
+  const guardAssessment = deriveGuardAssessment(r, { audience: pageAudience });
+  const safetyLine = safetyLineSaidOnce(deriveSafetyLine(r, { audience: pageAudience }), r, { audience: pageAudience }); // BAR6-CRIME (a) (c) (d): the public-order line as printed (a DM's own line by identity); G6 #11: told once; S-D-Y1: the audience as passed
   // X-52 FOOD ENDURANCE (lane DEFENSE-3): the one food record read for a siege, one sentence.
   const foodEndurance = foodEnduranceLine(r);
   const defViolations = deriveDefenseVulnerabilities(r);
@@ -375,7 +376,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   const ForceCard = ({inst:i,accent}) => (
     <div style={{background:swatch['#FAF8F4'],border:'1px solid #e0d0b0',borderLeft:`3px solid ${accent||'#6b5340'}`,padding:'9px 12px',marginBottom:6}}>
       <div style={{fontSize:FS.md,fontWeight:700,color:swatch.inkMag,marginBottom:i.desc?2:0}}>{institutionDisplayName(i)}</div>
-      {i.desc&&<div style={{fontSize: proseFontSize(FS['11.5'], isMobile),color:swatch.inkMag3,lineHeight:1.4}}>{i.desc}</div>}
+      {i.desc&&<div style={{fontSize: proseFontSize(FS['11.5'], isMobile),color:swatch.inkMag3,lineHeight:1.4}}>{institutionDescShown(i, r, { audience: publicDossierPassed ? 'reader' : 'owner' })}</div>}
     </div>
   );
 
@@ -737,3 +738,4 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
 
 export default React.memo(DefenseTab);
 import { beastsReadinessOf } from '../../../domain/facts/beastsReadiness.js'; // P9 (RULING G22): the beasts grade read against the need; at the end of the file, so no cited line moves
+import { institutionDescShown } from '../../../domain/display/institutionDescShown.js'; // SURVEY S-A-4: the one reader of a house's description; at the END, so no cited line moves

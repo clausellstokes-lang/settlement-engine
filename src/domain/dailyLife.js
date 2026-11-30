@@ -884,7 +884,7 @@ const recentBranch = (branch) => (Object.hasOwn(RECENT_CHANGES, branch) ? /** @t
 function deriveRecentChanges(s, ctx) {
   /** @type {SlotReference[]} */
   const refs = [];
-  const facts = factsFor(s);
+  const facts = withCrimeWaveOnTheFloor(factsFor(s), s); // SURVEY JOIN ruling E: Y2-d's `crime wave` gate, read through the audience's floor
   const house = houseFinder(s);
   /** @type {string[]} */
   const said = [];
@@ -1141,3 +1141,16 @@ export function compareDailyLife(before, after) {
   }
   return out;
 }
+
+/**
+ * SURVEY JOIN, the twelfth chair's ruling E of 2026-11-30 (the SURVEYOR principle): the recent changes' calm lines turn on `crime wave`
+ * (S-D-Y2-d), and the slot is public, so its gate reads the wave AS THE PAGE's AUDIENCE SEES IT: over the tensions' identity fields
+ * alone (`verySafeLineShown.js :: crimeWaveOnTheFloor`), never a field a share may hide. Every other fact reads as `factsOf` reads it.
+ * @param {FactsLike} facts @param {DailyLifeSettlement} s @returns {FactsLike}
+ */
+function withCrimeWaveOnTheFloor(facts, s) {
+  const out = Object.create(facts);
+  Object.defineProperty(out, 'crimeWave', { get: () => crimeWaveOnTheFloor(s), enumerable: true });
+  return /** @type {FactsLike} */ (out);
+}
+import { crimeWaveOnTheFloor } from './display/verySafeLineShown.js'; // SURVEY JOIN ruling E: at the END, so no cited line moves

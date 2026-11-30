@@ -1,0 +1,20 @@
+import { readFileSync } from 'node:fs';
+const rows = JSON.parse(readFileSync('/tmp/claude-0/f6/rows.json', 'utf8'));
+for (const rung of ['PROSPEROUS', 'WEALTHY']) for (const c of ['C', 'V']) {
+  const R = rows.filter((r) => r.c === c && r.rung === rung);
+  const mismatch = R.filter((r) => r.led.length !== 1 || r.led[0] !== r.tip.v).length;
+  const moved = R.filter((r) => r.base.v !== r.tip.v);
+  const land = {}; for (const r of moved) { const k = `v${r.base.v}->v${r.tip.v}`; land[k] = (land[k] || 0) + 1; }
+  const claim = new Set(rung === 'PROSPEROUS' ? [1, 3, 5, 7] : [1, 3]);
+  const nlbClaim = R.filter((r) => r.nlb && claim.has(r.tip.v));
+  const byV = {}; for (const r of nlbClaim) byV['v' + r.tip.v] = (byV['v' + r.tip.v] || 0) + 1;
+  const pdClaim = R.filter((r) => r.pd && claim.has(r.tip.v)).length;
+  const cureMoved = R.filter((r) => r.cure.v !== r.tip.v); const cl = {}; for (const r of cureMoved) { const k = `v${r.tip.v}->v${r.cure.v}`; cl[k] = (cl[k] || 0) + 1; }
+  const empt = R.filter((r) => r.cure.v === null).length, emptTip = R.filter((r) => r.tip.v === null).length;
+  const nlbAfter = R.filter((r) => r.nlb && claim.has(r.cure.v)).length;
+  const minEl = Math.min(...R.map((r) => r.cure.el.length));
+  console.log(rung, c, 'towns', R.length, 'nlb', R.filter((r) => r.nlb).length, 'pd', R.filter((r) => r.pd).length, 'ledgerMismatch', mismatch);
+  console.log('  U2 moved', moved.length, JSON.stringify(land), ' of which landed on v5/v7:', moved.filter((r) => [5, 7].includes(r.tip.v)).length);
+  console.log('  tip: claim beside NLB', nlbClaim.length, JSON.stringify(byV), ' claim beside place debt', pdClaim, ' tip empties', emptTip);
+  console.log('  cure moves', cureMoved.length, JSON.stringify(cl), ' claim beside NLB after', nlbAfter, ' empties after', empt, ' min admitted after', minEl);
+}

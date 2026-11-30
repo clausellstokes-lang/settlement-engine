@@ -14,7 +14,7 @@ import { institutionCategoryFlags } from './roleCategory.js';
 import { CRIMINAL_GOVERNANCE_TYPE, crimeSignalOf } from '../domain/crimeSignal.js';
 import { runningCriminalChains } from '../domain/facts/criminalStructureKey.js'; // BAR6-CRIME: the crime fact's leaf (defenseDisplay re-exports it), so the engine core reaches no display
 import { defenceOf } from '../domain/facts/defence.js';
-import { factsOf } from '../domain/facts/factsOf.js';
+import { factsOf, withSurvivalBand } from '../domain/facts/factsOf.js'; // S-D: withSurvivalBand, the purse lines' band atoms (nothingLaidBy.js)
 import { drawDeclared, lineText, resolveSibling } from '../domain/facts/drawDeclared.js';
 
 /**
@@ -926,29 +926,29 @@ export const SAFETY_LINE_SIBLINGS = Object.freeze({
   // place's own line (the tier test that chose between them, now the declaration). No new text.
   'The streets are unusually quiet.': Object.freeze([Object.freeze({ text: 'The streets are unusually quiet.', needs: Object.freeze(['tier: ≥ village']) }), Object.freeze({ text: 'The place is unusually quiet.', twinOf: 'The streets are unusually quiet.', excludes: Object.freeze(['tier: ≥ village']) })]),
   // COHERENCE-UPKEEP (the chair's ruling 7 of 2026-11-12): what the place can pay for its hired
-  // force, said in the guard assessment. Resolved AFTER prosperity by `keptGuardLine` (below), by the
-  // `prosperity` atom (`prosperity: ≥ moderate` is `keepOf().bought` ≥ 0.6); each twin is today's
+  // force, said in the guard assessment. Resolved by `keptGuardLine` (below) on the Economic Survival band's atoms (S-D, the
+  // chair's ruling of 13:45: `nothing laid by`, the row Weak or Critical; `deep reserves`, the row Strong); each twin is today's
   // line. The hired company, the garrison and the charter hall each line names are the branch's own
   // guarantee (`keptGuardLine` reads them off the defence home), so a twin excludes the purse alone.
   // The hired company (`mercenary`) and the garrison a pair BOTH name, both declare (the chair's
   // ruling P6 of 2026-11-12, the complement rule narrowed in fd10c7dc6): the branch guarantees
   // them, so the declaration moves no line.
-  'There is no standing guard; a hired company is paid to keep the peace, and gives what it is paid for.': declaredSet(
-    'There is no standing guard; a hired company is paid to keep the peace, and gives what it is paid for.', ['prosperity: ≥ moderate'],
-    'A mercenary company provides enforcement: professional and effective, but loyal to the contract, not the community.', ['mercenary']),
+  'There is no standing guard; a hired company is paid to keep the peace, and gives what it is paid for.': Object.freeze([Object.freeze({ text: 'There is no standing guard; a hired company is paid to keep the peace, and gives what it is paid for.', needs: Object.freeze(['mercenary']), excludes: Object.freeze(['nothing laid by']) }), // S-D: the band's atom
+    Object.freeze({ text: 'A mercenary company provides enforcement: professional and effective, but loyal to the contract, not the community.',
+      twinOf: 'There is no standing guard; a hired company is paid to keep the peace, and gives what it is paid for.', needs: Object.freeze(['mercenary', 'nothing laid by']) })]),
   'A hired company is on the books, but the coin to keep it runs short; it comes when called and leaves when the coin does.': declaredSet(
-    'A hired company is on the books, but the coin to keep it runs short; it comes when called and leaves when the coin does.', ['prosperity: ≤ poor'],
+    'A hired company is on the books, but the coin to keep it runs short; it comes when called and leaves when the coin does.', ['nothing laid by'],
     'A mercenary company provides enforcement: professional and effective, but loyal to the contract, not the community.', ['mercenary']),
-  'Hired swords back the garrison when the purse allows.': declaredSet(
-    'Hired swords back the garrison when the purse allows.', ['prosperity: ≤ comfortable'],
-    'Hired swords back the garrison.', ['garrison']),
-  "The adventurers' charter hall takes bounty work against threats, as far as the purse runs.": declaredSet(
-    "The adventurers' charter hall takes bounty work against threats, as far as the purse runs.", ['prosperity: ≤ comfortable'],
-    "The adventurers' charter hall coordinates emergency response to threats."),
+  'Hired swords back the garrison when the purse allows.': Object.freeze([Object.freeze({ text: 'Hired swords back the garrison when the purse allows.',
+    needs: Object.freeze(['garrison']), excludes: Object.freeze(['deep reserves']) }), // S-D: the band not Strong
+    Object.freeze({ text: 'Hired swords back the garrison.', twinOf: 'Hired swords back the garrison when the purse allows.', needs: Object.freeze(['garrison', 'deep reserves']) })]),
+  "The adventurers' charter hall takes bounty work against threats, as far as the purse runs.": Object.freeze([Object.freeze({ text: "The adventurers' charter hall takes bounty work against threats, as far as the purse runs.",
+    excludes: Object.freeze(['deep reserves']) }), Object.freeze({ text: "The adventurers' charter hall coordinates emergency response to threats.", // S-D: the band not Strong
+      twinOf: "The adventurers' charter hall takes bounty work against threats, as far as the purse runs.", needs: Object.freeze(['deep reserves']) })]),
   // COHERENCE-UPKEEP-6 (the review's F7): the charter hall's two true readings, as the hired company's pair:
-  // the coin for bounties short (Poor and below); its twin, the purse line above (Moderate and Comfortable).
+  // the coin for bounties short (nothing laid by); its twin, the purse line above (the row Adequate: no deep reserves).
   "The adventurers' charter hall takes bounty work against threats, but the coin for bounties runs short.": declaredSet(
-    "The adventurers' charter hall takes bounty work against threats, but the coin for bounties runs short.", ['prosperity: ≤ poor'],
+    "The adventurers' charter hall takes bounty work against threats, but the coin for bounties runs short.", ['nothing laid by'],
     "The adventurers' charter hall takes bounty work against threats, as far as the purse runs."),
   // COHERENCE-UPKEEP-6 (the chair's ruling 1(b) on REVIEW-UPKEEP-2): the crisis lines that stood here ("paid
   // from what the hunger leaves", and the siege's) are RETIRED. They were written because a famine or a siege
@@ -1078,12 +1078,12 @@ export function purseWordOfBand(band, standing) {
 }
 
 /** @param {string} desc @param {Array<{ name?: string }>} institutions @param {unknown} prosperity
- * @param {{ forceScore?: unknown, tradeDependencies?: unknown, militaryGate?: unknown }} [read] the record's readings after the defence profile (BAR2-LABELS-2 LB4: `militaryGate`, `defenseProfile.economicGates.military`) @returns {string} */
+ * @param {{ forceScore?: unknown, tradeDependencies?: unknown, militaryGate?: unknown, survivalBand?: string | null }} [read] the record's readings after the defence profile (BAR2-LABELS-2 LB4: `militaryGate`, `defenseProfile.economicGates.military`; S-D: `survivalBand`, the Economic Survival band the purse lines' atoms are answered from) @returns {string} */
 export function keptGuardLine(desc, institutions, prosperity, read = {}) {
   const text = payTruth(rotaTruth(patrolTruth(paperTruth(String(desc || ''), prosperity, read), read, STANDARD_PATROL), institutions), read.militaryGate); // BAR4-SAFETY (F1, C44796): an unpaid rota takes no wage; UPKEEP-8 (#713 #1201, #459); BAR2-LABELS-2 LB4: the pay by the record's military gate
   /** @type {Omit<import('../domain/facts/drawDeclared.js').DrawDeclaredOptions, 'draw'>} */
   const opts = {
-    facts: () => factsOf({ institutions, economicState: { prosperity } }),
+    facts: () => withSurvivalBand(factsOf({ institutions, economicState: { prosperity } }), read.survivalBand, prosperity), // S-D: the band's atoms (nothingLaidBy.js)
     poolId: 'safetyProfile:SAFETY_LINE_SIBLINGS', surface: 'defense', drawKind: 'T',
   };
   const said = (/** @type {string} */ line) => resolveSibling(line, SAFETY_LINE_SIBLINGS, opts);

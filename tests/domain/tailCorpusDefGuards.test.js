@@ -132,7 +132,12 @@ beforeAll(async () => {
   const boundary = await import('../../src/domain/density/densityCreateBoundary.js');
   const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
   const { DEFAULT_CONFIG } = await import('../../src/store/configSlice.js');
-  const { factsOf } = await import('../../src/domain/facts/factsOf.js');
+  // THE DESK's FACTS (THE SURVEY'S JOIN, the twelfth chair's ruling of 2026-11-30 00:00 UTC; red on the survey's lane b232f0dfc before
+  // the join): the Defense desk draws DS-DEF-2 through `factsAnswered` (the view-time answers: `place debt` among them, SURVEY S-B-1),
+  // and SURVEY S-B2 (4c0d73d1c) made Economic Survival STRONG v1 and v8 exclude `place debt`. Read through bare `factsOf` (birth facts,
+  // where `place debt` is never answered) the exclusion refuses both lines in every town, so the guard read a draw no desk makes.
+  // Read as the desk reads it, every row holds (73 of 73; probed on the join).
+  const { factsAnswered } = await import('../../src/domain/facts/factsAnswered.js');
   const kernel = await import('../../src/domain/display/stateProse/stateProseKernel.js');
   const vocabulary = await import('../../src/domain/facts/factVocabulary.js');
   RULE.variantFactDeclaration = kernel.variantFactDeclaration;
@@ -144,7 +149,7 @@ beforeAll(async () => {
   await boundary.loadGenerationLawPayloads();
   for (const seed of new Set([...DECLARED, ...KEEP].map((g) => g.seed))) {
     const town = generateSettlementPipeline(boundary.birthConfig({ ...DEFAULT_CONFIG, ...configOf(seed) }), null, { seed, customContent: {} });
-    FACTS.set(seed, factsOf(town));
+    FACTS.set(seed, factsAnswered(town, {}).facts);
   }
 }, 300000);
 

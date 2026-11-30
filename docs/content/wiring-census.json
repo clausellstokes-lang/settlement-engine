@@ -4,7 +4,7 @@
     "files": {
       "src/domain/display/stateProse/generalStateProse.js": "0b122d7f61c133b7f3362d2e07d2c7c43b61fe6e10cf09daa14ddbebae91db2b",
       "src/domain/display/stateProse/powerStateProse.js": "23a1d992dc07ec813d5c8608484bae97dede845c1200653a71b50a3367f255b1",
-      "src/domain/display/stateProse/economyStateProse.js": "9e0134ba99fadb67b3cb74005057f8d01b5780c9a71cc95721ed3a65a30527e0",
+      "src/domain/display/stateProse/economyStateProse.js": "2914d7d5a7c2f2295ece2b9b7a096a9a89e2f4d18ce62706566da338ea3b8842",
       "src/domain/display/stateProse/defenseStateProse.js": "38e43f8ccbf0efd6a32da2b3eef4512863eead2a511f9d83d554cd24fd682e53",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
       "src/domain/display/stateProse/warFaithStateProse.js": "e3c17afb8e07d402d4fb8b3a342d9d2c03bc958151b3bb3e0bcbe199eaedeac9",
@@ -18,19 +18,19 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1474
+    "producerIndexFiles": 1482
   },
   "totals": {
     "pools": 861,
     "blocks": 69,
-    "variants": 3183,
+    "variants": 3192,
     "resolved": 492,
     "unresolved": 369,
     "resolvedWithPredicate": 321,
     "resolvedWithCleanPredicate": 321,
     "keyFunctions": 151,
     "keyFunctionsConsulted": 151,
-    "keyTables": 41,
+    "keyTables": 40,
     "slotless": 69,
     "bagless": 129,
     "predicatesOverUnreadFields": 108,
@@ -1879,7 +1879,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 13,
+      "variants": 14,
       "grammars": 3,
       "predicate": [
         {
@@ -1935,7 +1935,10 @@
         "no crisis": 2,
         "no crisis: debt": 4,
         "no crisis: famine": 3,
+        "no crisis: indebted": 1,
         "no crisis: occupied": 3,
+        "no place debt": 9,
+        "place debt": 1,
         "prosperity: ≥ moderate": 1,
         "prosperity: ≥ poor": 1
       },
@@ -2749,7 +2752,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 7,
+      "variants": 8,
       "grammars": 1,
       "predicate": [],
       "branchReads": [],
@@ -2784,11 +2787,13 @@
       "declares": [],
       "lineDeclares": {
         "court or gaol": 2,
-        "crisis: any": 7,
+        "crime wave": 1,
+        "crisis: any": 8,
         "guardPresence": 1,
-        "no crime wave": 1,
+        "no crime wave": 6,
         "no crisis: threat, unrest": 4,
         "no guardPresence": 1,
+        "no organised crime": 1,
         "no watch": 1,
         "tier: ≤ village": 1,
         "watch": 2
@@ -2845,7 +2850,7 @@
         "crime wave": 2,
         "crisis: any": 8,
         "guardPresence": 3,
-        "no crime wave": 2,
+        "no crime wave": 3,
         "no crisis: threat, unrest": 5,
         "no guardPresence": 2,
         "no prison": 1,
@@ -11987,8 +11992,9 @@
       "lineDeclares": {
         "crisis: any": 4,
         "crisis: indebted": 1,
-        "no crisis: indebted": 4,
-        "no hunger": 1
+        "no crisis: indebted": 2,
+        "no hunger": 1,
+        "no place debt": 2
       },
       "undeclared": 0,
       "crisisScoped": true
@@ -12079,7 +12085,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 3,
+      "variants": 5,
       "grammars": 1,
       "predicate": [],
       "branchReads": [
@@ -12124,9 +12130,11 @@
       },
       "declares": [],
       "lineDeclares": {
-        "crisis: any": 1,
+        "crisis: any": 3,
         "market": 1,
-        "no crisis": 1
+        "no crisis": 1,
+        "no place debt": 2,
+        "place debt": 2
       },
       "undeclared": 0,
       "crisisScoped": true
@@ -14768,9 +14776,10 @@
       },
       "declares": [],
       "lineDeclares": {
-        "colour": 5,
+        "colour": 4,
         "market": 2,
-        "no crisis: hunger": 1
+        "no crisis: hunger": 1,
+        "place debt": 1
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -14851,8 +14860,8 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 4,
-      "grammars": 1,
+      "variants": 5,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -14887,8 +14896,11 @@
       "declares": [],
       "lineDeclares": {
         "crisis": 1,
-        "crisis: any": 2,
-        "no crisis": 2
+        "crisis: any": 3,
+        "no crisis": 2,
+        "no nothing laid by": 1,
+        "no place debt": 3,
+        "place debt": 1
       },
       "undeclared": 0,
       "crisisScoped": true
@@ -14908,7 +14920,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 4,
+      "variants": 6,
       "grammars": 1,
       "predicate": [],
       "branchReads": [],
@@ -14943,9 +14955,12 @@
       },
       "declares": [],
       "lineDeclares": {
-        "colour": 1,
         "food: ≥ secure": 2,
         "no crisis: indebted": 1,
+        "no nothing laid by": 2,
+        "no place debt": 2,
+        "nothing laid by": 1,
+        "place debt": 1,
         "stores: < 3": 1,
         "stores: ≥ 3": 1
       },
@@ -15002,8 +15017,9 @@
       },
       "declares": [],
       "lineDeclares": {
-        "colour": 4,
-        "no crisis: indebted": 1,
+        "colour": 1,
+        "no nothing laid by": 4,
+        "no place debt": 4,
         "no walls": 1,
         "walls": 1
       },
@@ -15025,7 +15041,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 3,
+      "variants": 5,
       "grammars": 1,
       "predicate": [],
       "branchReads": [],
@@ -15060,9 +15076,13 @@
       },
       "declares": [],
       "lineDeclares": {
-        "crisis: any": 2,
+        "crisis: any": 4,
         "gate": 1,
         "market": 1,
+        "no nothing laid by": 2,
+        "no place debt": 2,
+        "nothing laid by": 1,
+        "place debt": 1,
         "stores: ≥ 3": 1
       },
       "undeclared": 0,
@@ -47502,7 +47522,8 @@
       "declares": [],
       "lineDeclares": {
         "colour": 2,
-        "institution: granary": 1
+        "institution: granary": 1,
+        "stores: < 3": 1
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -56464,7 +56485,7 @@
         "DS-DEF-2 :: Economic Survival: WEAK",
         "DS-DEF-2 :: Economic Survival: CRITICAL"
       ],
-      "variants": 25,
+      "variants": 26,
       "grammars": 6,
       "blocks": [
         "DS-DEF-2"
@@ -67605,7 +67626,7 @@
         "scoreBand(economicScore) (via ECONOMIC_ROW_POOL in defenseStateProse.js)"
       ],
       "readingFunction": "ECONOMIC_ROW_POOL",
-      "count": "13 variant(s) · 3 grammar(s) · slots {settlement}"
+      "count": "14 variant(s) · 3 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -67725,7 +67746,7 @@
       "subject": "Very Safe",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "7 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "8 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -69029,7 +69050,7 @@
       "subject": "COMBINATION C3: the middle rungs",
       "fields": [],
       "readingFunction": "prosperityHeaderPoolKey",
-      "count": "3 variant(s) · 1 grammar(s) · slots {access, complexity, settlement}"
+      "count": "5 variant(s) · 1 grammar(s) · slots {access, complexity, settlement}"
     },
     {
       "tier": "COVERED",
@@ -69401,7 +69422,7 @@
       "subject": "MODERATE",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "4 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "5 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -69409,7 +69430,7 @@
       "subject": "COMFORTABLE",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "4 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "6 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -69425,7 +69446,7 @@
       "subject": "WEALTHY",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "5 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",

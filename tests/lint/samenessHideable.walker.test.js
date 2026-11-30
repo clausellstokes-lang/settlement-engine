@@ -72,13 +72,22 @@ const EXISTING_REL = 'tests/lint/samenessHideable.existingReds.json';
 const HOUSES_REL = 'tests/lint/samenessHideable.houseReadings.json';
 const HAND_REL = 'tests/lint/samenessHideable.handPools.json';
 /** Shrink-only: today's counts on the base. Lower them as rows go; never raise them. */
-const EXISTING_CEILING = 251; // 96 + 155 (SAME-2 brief H4, the chair's 20:31: the garden fence, "moving a fence", released, fence reds only as a person; 147 by key (1 declared), 6 by word, 2 by house, 0 by atom. H3 stood at 252: 151 + the granary reeve by its declared key + a bribe, that fence and the slave market's two "trafficked")
+const EXISTING_CEILING = 247; // SURVEY S-D-Y2-b's ruling on RULE 1 (the chair, 03:58 UTC, 2026-11-29): 251 -> 247, the four rows that red only for `needs crime wave` leave the bank (the wave is public, proven; two "crime pool; needs crime wave" rows stay as "crime pool"); earlier: 96 + 155 (SAME-2 brief H4, the chair's 20:31: the garden fence, "moving a fence", released, fence reds only as a person; 147 by key (1 declared), 6 by word, 2 by house, 0 by atom. H3 stood at 252: 151 + the granary reeve by its declared key + a bribe, that fence and the slave market's two "trafficked")
 const HAND_CEILING = 83; // 42 + 2 (SAME-2's unit 0, the join's point 84: GOALS' two key lists, read by `.includes`, on the hand list as TIER_ORDER is) + 27 (SAME-3, the join's points 88 to 91: TRAD-5's 14 tables, PLACE-2's 9, DAILY-2's 4, as point 84's were) + 2 (the join's point 93: the people lane's position and constraint pools, PEOPLE-1's POSITION_VARIANTS and CONSTRAINT_VARIANTS) + 1 (PAGE-12, the trouble half, on the chair's second form of 03:25 UTC 2026-11-22: its pool `troubleHooks.js :: TROUBLE_HOOKS`, registered by the lane that adds it, as LINE-NOW says) + 1 (FORTUNE-6, U5b: the merit's sentence, FORTUNE_MERIT_LINES; the chair's ruling of 03:23 UTC 2026-11-22) + 1 (FORTUNE-7, U7b: LASTING's sentence, FORTUNE_LASTING_LINES, one row for its four lines; the chair's word E57 of 08:21 UTC 2026-11-22) + 1 (SEAT-10's U6, CS12: the holder's lines, SEAT_HOLDER_LINES, one table a row) + 1 (DAILY-3's B3 E1: the owner-only slot's pool, COMMONER_RESENTMENTS_DM, quiet by construction as DM_BY_CONSTRUCTION names it) + 2 (DAILY-3's B3 E2: the public slots' pools, COMMONER_RESENTMENTS and FOOD_CULTURE, read by their declared atoms) + 3 (DAILY-3's B3 E3: the public slots' pools, OUTSIDER_IMPRESSIONS, RECENT_CHANGES and UNSPOKEN_TOPICS, read by their declared atoms)
 const COVERT = 'dm-only';
 
 // ── THE VOCABULARY, CLASSED ──────────────────────────────────────────────────────────────────────
 /** The fact homes that answer a fact about crime (`factVocabulary.js :: FACT_DIMENSIONS`). */
-const CRIME_HOMES = Object.freeze(['crime', 'rivalRings', 'criminalIncome', 'crimeWave']);
+const CRIME_HOMES = Object.freeze(['crime', 'rivalRings', 'criminalIncome']);
+/**
+ * SURVEY S-D-Y2-b's ruling on RULE 1 (the chair, 03:58 UTC, 2026-11-29: "(a), ON ONE PROOF FIRST"): the crime wave is a crime
+ * fact a veil does NOT hide. A tension card is never hidden whole (X-21b; S-D-Y1-d): its identity fields stay, and the wave is
+ * read from one of them (`lawBand.js :: crimeWaveStands`, `currentTensions[].type`), so hiding a house cannot change whether a
+ * reader's record holds a wave. PROVEN by execution before the rule moved (241 wave towns of C and V, 921 hideable houses,
+ * 1,403 asks of the atom `crime wave` on the reader's projection, each house hidden alone and all together: 0 changed) and
+ * PINNED beside this walker (`samenessHideablePublicWave.test.js`), so the rule cannot drift from the fact.
+ */
+export const PUBLIC_CRIME_HOMES = Object.freeze(['crimeWave']);
 /** The fact homes whose atom names a house of the place (rule 2's houses). */
 const HOUSE_HOMES = Object.freeze(['defence', 'courtSits', 'courtOrGaol', 'legalHouse', 'paidWatch', 'guardPresence', 'soldiers',
   'commander', 'market', 'guild', 'faith', 'sacredHouse', 'hasInstitution']);
@@ -717,7 +726,7 @@ describe(`the hideable-house walker of the sameness pools (base ${BASE})`, async
   test('the classes stand on the live vocabulary: every home named is a home, every crime-like dimension is a crime home', () => {
     const homes = new Set(Object.values(FACT_DIMENSIONS).map((d) => d.home));
     expect([...CRIME_HOMES, ...HOUSE_HOMES].filter((h) => !homes.has(h))).toEqual([]);
-    const crimeLike = Object.entries(FACT_DIMENSIONS).filter(([name, d]) => /crim|rings/i.test(`${name} ${d.home}`) && !CRIME_HOMES.includes(d.home));
+    const crimeLike = Object.entries(FACT_DIMENSIONS).filter(([name, d]) => /crim|rings/i.test(`${name} ${d.home}`) && !CRIME_HOMES.includes(d.home) && !PUBLIC_CRIME_HOMES.includes(d.home)); // S-D-Y2-b: the wave is a public crime home
     expect(crimeLike.map(([name]) => name)).toEqual([]);
     expect(isHideableHouse(houseOfKind('criminal'))).toBe(true);
   });
