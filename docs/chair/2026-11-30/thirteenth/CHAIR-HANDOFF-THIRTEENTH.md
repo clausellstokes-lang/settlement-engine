@@ -304,3 +304,29 @@ Each seat's start prompt is its session's first message (`list_events` on the se
   ITS OWN POINT 124f AFTER 124d:** a LIVED town (advanced, not canonized) keeps the old name in lived homes (15 leaves on 16
   towns) and in the campaign's stores (821 mentions); the builder's L3 and L4 rested on the opposite and are corrected.
   The later mention's final count: 637 of 637 left, in 453 towns (cured under K12-S3).
+
+## THE VOICES LANDED: THE LINE IS fce944924 (pushed 10:42 UTC on 2026-11-30; a fast-forward of b340f50a0)
+- **READER VOICES 4's FINAL (10:34 UTC): "VOICES STANDS" at e35d9ec12, no condition** (`lane/reader-voices-3-2026-11-29` at
+  65cb732f7, notes sections 20 to 34): the five threading mutants each red by its own case; nothing in `src`, scripts,
+  package files, the vite config, e2e, .github or docs/content moved over ae67d51a5; the lighting census alone by its door;
+  `tests/lint` whole the line's three with whole messages identical; the 60 red tests are the line's 60 with ALL whole
+  messages identical (its own run of the 34 files); Chromium end to end 144 passed, 0 failed; a PDF exported in the browser
+  prints the screen's quotes; 226 voices tests pass under tr_TR; the shards need no re-run. NOT CHECKED: WebKit's phone
+  audit, the Deno tests, CI's own image.
+- **THE LANDING (the chair, in the clean clone `/home/user/line2`):** `git merge --ff-only` to e35d9ec12 (194 commits, 124
+  files); the row "126b" in `docs/chair/2026-11-17/sixth/LANDINGS-SIXTH.md` and the standard's FOURTH AMENDMENT on seat
+  models (T-7) in one docs commit, fce944924; `tests/docs` and `holderCitesBySymbol` 149 of 149 on it; pushed through the
+  line's hook (the three fast gates). The voices have no point number in the record: named 126b (the survey's second half).
+- **THE SIZES SIGNED BY THE CHAIR (T-2):** first paint raw +2 B, gzip -15 B, Brotli +150 B against b340f50a0.
+- **ROUTED:** the reader's note (1) (the provider's and the session's memo ignore a CHANGE of the rites) to point 128 as
+  unit U6; notes (2) to (4) named in the row. INBOX FOR THE LINE's CLOSE: the shift register's five pins (+10 variants);
+  the reader-bytes record (3,172).
+- **THE SEATS TOLD:** PAGE-TRUTH 2: U3, U5 released, to merge fce944924 first, U6 added. RENAME-BUILD 4: merge the new
+  line before "LAND TIP?" (124b lands next if its reader stands). PERSON-RENAME 2 and CULTURE-TITLES 2: merge the line as it
+  then is before their TIPs. VOICES-ENGINE 3 and READER VOICES 4: DONE.
+- **READER LEDGER-LEAK 2 SEATED** (session_01FbPLbc9n9BPxt7UUL6UZZX, fable-5-2 max, `lane/reader-ledger-leak-2026-11-29`):
+  the whole word on the cure at f0bbb6b49 (on origin), the first reader's six stoppers and 11 survivors as requirements,
+  the builder's own calls, 6w's truth, the chair's bundle commit and OWNER-REQUEST.md among what it judges. It is the
+  SEVENTH active seat, one over the owner's six, by the chair's judgment: the cure of a live leak does not wait behind the
+  titles (vetoable). 127b's builder waits for a free seat.
+- CI ON THE LANDING: to be read by job name (the line's four red-by-design jobs expected; the browser job green).
