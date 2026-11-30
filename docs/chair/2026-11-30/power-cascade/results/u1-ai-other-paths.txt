@@ -1,0 +1,4 @@
+# AI COPY'S OTHER PATHS (ruling 124e-2's bound; tools/zz_124e_aipaths.test.js.txt): every 15th birth of C and V (120 saves, each narrated)
+# the town renamed, then a person, through the real store; the saved AI copy's sha after each, line 08bbea4e7 vs the branch:
+town 120 of 120 equal; person 120 of 120 equal; the person's rename moved the copy in 120 of 120 (the comparison is not vacuous).
+CONFIRMED (runs ended 16:17 and 16:18 UTC).
