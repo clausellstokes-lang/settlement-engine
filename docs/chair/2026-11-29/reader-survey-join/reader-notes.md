@@ -19,6 +19,52 @@ are owed, none of which moves a page:
 NOTES (no ruling needed unless the chair wants one): the lighting census's three newly parked files are FINAL's and unnamed in the
 TIP; the `own` rule ignores polarity (one row of two atoms); my one `--no-verify` scratch commit (local, never pushed).
 
+## TABLE's CURES AS LANDED AT d096fb351, CHECKED BEFORE THE TIP IS NAMED (written 01:06 UTC on 2026-11-30 by `date -u`)
+
+The chair (00:55, chair 3df792055): A widened to 19 as this seat recommended; "at TABLE's next JOIN TIP ... check the mutants case
+by case: each red with its cure off, on the join's own tip". TABLE's lane had landed A to E (tests and docs only since 756a5bd6e:
+6e661b9c7 .. d096fb351, ten files) but named no tip yet, and the widened nine are not in it. Checked on scratch worktrees G and G2
+at d096fb351 (node_modules symlinked):
+- THE NINE FILES, EACH ALONE (CONFIRMED, `rs/nine.sh`, 00:57 to 01:02): all green. viabilityTruePage 64/64, composeStateProse
+  51/51, corpusEcoTailGuards 137/137, tailCorpusDefGuards 73/73, dailyLifeAtoms 25/25, lastVariety 9/9, stateProseKernel 39/39,
+  saves.smoke 16/16, dossierPhoneFloorAllViews 2/2.
+- B, THE GUARD's READER (CONFIRMED by read of the diff, 4d88c9e7c): `tailCorpusDefGuards` now reads `factsAnswered(town, {}).facts`,
+  the desks' door: exactly the cure by meaning read above (no town re-keyed, no expectation flipped).
+- B, THE PHONE FLOOR (CONFIRMED, `rs/floor.census.js`, the fixture city `phone-floor-all-views` born as the test births it, its
+  Economics desk read under the presumption ledger): on L the header's sentence is `null` (owes, no DS-ECO-1 draw); on d096fb351
+  it is C3 v5, "Varaghat earns a middling living, and what is left at the year's end goes to pay what it owes." The +1 (desktop
+  43 → 44, mobile prose 37 → 38) is that one line, as the re-record says.
+- C AND D (CONFIRMED by read of the diffs): composeStateProse `toBe(3192)`; law 6 n=7 33, n=8 10, nothing else moved; lastVariety's
+  `LATER` = Very Safe 1, v8's marks pinned `['crime wave', 'crisis: any']`; saves.smoke `publicProse: { v, blocks, ownWords: {} }`.
+  Each equals this seat's own measurement above.
+- E, THE PROOF (CONFIRMED, `rs/run-mutE.sh` on G2, 01:04 to 01:05; every file restored and cmp-checked, `git status` clean):
+  | run | dailyLifeAtoms | bar6CrimeOneReading (b) "ONE exported reading" |
+  |---|---|---|
+  | clean | 25/25 green | green |
+  | (b) the READER `crimeWaveStands` also needs the tension's `description` (a hideable field) | 2 RED | RED |
+  | (c) the ATOM's getter `factsOf.crimeWave` also needs the tension's `plotHooks` (hideable), `crimeWaveStands` untouched | 25/25 GREEN | GREEN |
+  | (c) with the proof also reading the ATOM on the share (`atomHolds('crime wave', factsOf(shared)) === true`, a scratch edit) | 2 RED | — |
+  | that hardened proof alone | 25/25 green | — |
+  The proof holds the FUNCTION, not the ATOM: it calls `crimeWaveStands(shared)` directly, while the daily-life draw reads the atom
+  through `dailyLife.js :: factsFor` = `factsOf(s)` (`.crimeWave`). An atom that reads a hideable field passes both guards. The
+  one-line hardening above closes it. (E STANDS IF the proof reads the atom.)
+- A, THE RE-POINTED CASES, EACH WITH ITS CURE OFF (CONFIRMED, `rs/run-mut-G.sh` on G, from 01:03): every clean run green and every
+  mutant RED so far: the EDGE at C dp-thorp-13 (MODERATE v1 gains `no nothing laid by`); S-B-4 STRONG v14 at dp-town-16, COMFORTABLE
+  v5 at dp-village-141, C3 v4 at dp-thorp-0 (each loses `place debt`); U2-b C dp-thorp-18, C dp-thorp-5, V dp-thorp-39, V dp-thorp-11,
+  each both ways (the case's own line's `no nothing laid by` off, and U2-b's three off together); U3 at V dp-thorp-311 (STRUGGLING v5
+  loses `place debt`); corpusEco STRUGGLING at r2r-thorp-23 (v6 loses `market`); corpusEco PROSPEROUS at r2s-indebted-city-120 (v1
+  loses `no place debt`); and tailCorpusDefGuards' DECLARED v8 at r2r-town-42 (v8 loses `food: ≥ secure`: red, so the row bites
+  again through the desks' door, where through `factsOf` it had been true in every town). 16 OF 16: every clean run green, every
+  mutant RED, ended 01:10:26 (`mut/results-G.tsv`; the run's exit 1 is the trailing `grep -v node_modules` finding nothing).
+  TABLE's own A table (SUITE-19.md) says the same, case for case.
+- THE WALKERS THAT READ THE TEST TREE (CONFIRMED, `rs/walkers.sh` on G2, 01:07 to 01:09): the tip moves no source (`git diff
+  756a5bd6e d096fb351 -- src scripts` is empty), so every file outside the ten edited ones behaves exactly as on 756a5bd6e,
+  except a file that READS test sources. The 57 files under tests/lint, tests/docs and tests/architecture that name the test
+  tree, in one named run: 51 test files, 813 tests, all green (the other six are helpers).
+- A NOTE, NO RULING NEEDED: the vacuity class found above (a draw-position negative, `d === line` → `false`, emptied by a key
+  change) is outside `negativeAssertionAnchor.walker`'s habitat (it reads `not.toContain|not.toMatch|not.toHaveProperty` only).
+  The per-case mutant is its only guard today.
+
 ## THE CURE, READ AHEAD OF TABLE's TIP (the chair's rulings A to E of 00:26 UTC; written 00:33 UTC on 2026-11-30 by `date -u`)
 
 The chair: "Judge the cure: re-points by meaning, pins by measurement, and v8's reading." What each cure must meet, read on
