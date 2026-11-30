@@ -65,6 +65,7 @@ export function TraditionRow({ rec, preview, sameWindowAs = null, description = 
   // already end in it (every generated name does; an authored one may not).
   // A shared-page row (CTR9) carries its chip as the owner's save drew it.
   const motifChip = typeof rec.chip === 'string' ? rec.chip : motifChipOf(rec);
+  const when = calendarLine ?? calendarLineOf(rec, sameWindowAs);
   // Rule-framed plate (the composite kill-list reconciliation): the card and its
   // motif stamp fell to the flat idiom — radius struck, the gold tinted wash now a
   // gold-ruled ink stamp (the ResumeChip precedent). The motif tooltip is struck
@@ -91,9 +92,12 @@ export function TraditionRow({ rec, preview, sameWindowAs = null, description = 
           {motifChip}
         </span>
       </div>
-      <div style={{ marginTop: 5, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5 }}>
-        {calendarLine ?? calendarLineOf(rec, sameWindowAs)}
-      </div>
+      {/* none for a DM's rite (no window: the form has no date, POINT 128 U3 (a)) */}
+      {when !== null && (
+        <div style={{ marginTop: 5, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5 }}>
+          {when}
+        </div>
+      )}
       {/* THE DESCRIPTION (TRAD-1): two or three plain sentences from the town's own record
           (domain/traditions/traditionDescription.js), composed for this page's audience. */}
       {description && (

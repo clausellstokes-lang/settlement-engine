@@ -5,8 +5,9 @@
  *
  * The load-bearing invariant: with no custom traditions the wrapper returns the
  * base set UNCHANGED (byte-identical), so traditionsDormancyGolden can never drift
- * from this lane. Also pins the adapter shape (campaign-time fields null; a seeded,
- * stable window in place of the absent authored date) and the lane wiring.
+ * from this lane. Also pins the adapter shape (campaign-time fields null; NO window, since the
+ * form has no date: POINT 128 U3 (a), the chair's ruling of 2026-11-30 06:42 UTC, which replaced
+ * the seeded window that printed an invented season) and the lane wiring.
  */
 import { describe, it, expect } from 'vitest';
 import { adaptCustomTradition, mergeCustomFoundingTraditions } from '../../src/domain/traditions/customFounding.js';
@@ -58,15 +59,14 @@ describe('adaptCustomTradition — the founding-record adapter', () => {
     expect(rec.custom).toBe(true);
   });
 
-  it('gives each tradition a stable, in-range seeded window (no authored date)', () => {
-    const a = adaptCustomTradition({ id: 'abc', name: 'X' });
-    const b = adaptCustomTradition({ id: 'abc', name: 'X' });
-    expect(a.window).toEqual(b.window); // deterministic per id
-    expect(a.window.startWeekOfYear).toBeGreaterThanOrEqual(1);
-    expect(a.window.startWeekOfYear).toBeLessThanOrEqual(52);
-    // a different tradition seeds a (generally) different week
-    const c = adaptCustomTradition({ id: 'xyz', name: 'Y' });
-    expect(typeof c.window.startWeekOfYear).toBe('number');
+  // MOVED BY ITS MEANING (POINT 128 U3 (a), the chair's ruling of 2026-11-30 06:42 UTC): this arm pinned a seeded window,
+  // the invented season the card printed. The authoring form has no date, so the adapted row carries none, for every id.
+  it('gives each tradition NO window (the form has no date; no season is invented)', () => {
+    for (const input of [{ id: 'abc', name: 'X' }, { id: 'xyz', name: 'Y' }, { name: 'bare name' }]) {
+      const rec = adaptCustomTradition(input);
+      expect(rec).toHaveProperty('window');
+      expect(rec.window).toBeNull();
+    }
   });
 
   it('tolerates a bare-name tradition (motif optional)', () => {

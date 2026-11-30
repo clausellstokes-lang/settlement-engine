@@ -120,6 +120,8 @@ export function sameWindowPlan(traditions) {
   /** @type {Map<string, string>} */
   const lastBy = new Map();
   for (const rec of Array.isArray(traditions) ? traditions : []) {
+    // A row with no window (a DM's rite, POINT 128 U3 (a)) has no season: it neither names nor is named.
+    if (rec?.window == null) continue;
     const phrase = describeTraditionWindow(/** @type {import('./genesis.js').TraditionWindow|null|undefined} */ (rec?.window));
     const name = String(rec?.name ?? '');
     const prev = lastBy.get(phrase);
@@ -129,8 +131,12 @@ export function sameWindowPlan(traditions) {
   return plan;
 }
 
-/** The card's calendar line. @param {AnyRec} rec @param {string|null} sameWindowAs @returns {string} */
+/**
+ * The card's calendar line; none for a row with no window (a DM's rite: the form has no date, so no season is invented,
+ * POINT 128 U3 (a)). @param {AnyRec} rec @param {string|null} sameWindowAs @returns {string|null}
+ */
 export function calendarLineOf(rec, sameWindowAs) {
+  if (rec?.window == null) return null;
   if (sameWindowAs) return `Kept in the same ${(Number(rec?.window?.weeks) || 1) >= 2 ? 'weeks' : 'week'} as ${sameWindowAs}.`;
   return `Kept in ${describeTraditionWindow(/** @type {import('./genesis.js').TraditionWindow|null|undefined} */ (rec?.window))}.`;
 }
