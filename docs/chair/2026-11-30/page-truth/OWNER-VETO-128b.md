@@ -1,0 +1,38 @@
+# OWNER-VETO 128b: the 26 rewordings, as they print (PAGE-TRUTH 2, 2026-11-30)
+
+The chair accepted the wording at 128b-1 (08:10 UTC): T1–T12 and F1–F14, with F3 and F13 AMENDED (marked below). The rule
+(the chair's Q3, 06:30 UTC): where the rest of the line stands, the party clause is deleted; where the party is the object,
+the act becomes the town's own; no new fact. Each line below is the text as it prints; `${x.name}` is the rite's name and
+`${x.town}` the town's. The old text of each is in `INBOX-128b-WORDING.md`. The owner may veto any line; a veto restores
+nothing automatically (the walker's OWED list would red on the old line): it comes back to the chair as its own question.
+
+| # | Where | As it prints now |
+|---|---|---|
+| T1 | TRAD_HOOKS (`src/data/traditionProse.js`) | ${x.name} failed badly this year, and the townsfolk are looking for someone to blame. |
+| T2 | TRAD_HOOKS (`src/data/traditionProse.js`) | The failure of ${x.name} has soured the mood in ${x.town}; muttered blame is hardening into sides. |
+| T3 | TRAD_HOOKS (`src/data/traditionProse.js`) | ${x.name} came apart this year. Someone profited from the disgrace, or arranged it. |
+| T4 | TRAD_HOOKS (`src/data/traditionProse.js`) | ${x.town} set aside ${x.name} this year, and the older folk call it an ill omen. |
+| T5 | TRAD_HOOKS (`src/data/traditionProse.js`) | The setting-aside of ${x.name} has emboldened those who always resented it and alarmed those who need it kept. |
+| T6 | TRAD_HOOKS (`src/data/traditionProse.js`) | ${x.name} was a triumph this year, and ${x.town} is thick with visitors, coin, and the cut-purses who follow both. |
+| T7 | TRAD_HOOKS (`src/data/traditionProse.js`) | The triumph of ${x.name} has made ${x.town} the envy of its neighbours; someone means to spoil it. |
+| T8 | TRAD_HOOKS (`src/data/traditionProse.js`) | ${x.name} was traded away under the overlord and now survives only in secret. |
+| T9 | TRAD_HOOKS (`src/data/traditionProse.js`) | The banned rite of ${x.name} is still kept behind closed doors in ${x.town}, and word of it has reached the wrong ears. |
+| T10 | TRAD_HOOKS (`src/data/traditionProse.js`) | ${x.name} has returned to ${x.town} now the overlord is gone, but the first free keeping stirs up who collaborated and who resisted. |
+| T11 | TRAD_HOOKS (`src/data/traditionProse.js`) | ${x.name}, brought by newcomers, has taken root in ${x.town}, and it chafes against the older custom. |
+| T12 | TRAD_HOOKS (`src/data/traditionProse.js`) | The settlers' rite of ${x.name} has grown too large for the old families of ${x.town} to ignore. |
+| F1 | hookSeed (`src/domain/events/factionResponses.js`) | A junior factor is offering a fast-money proposition involving 'reorganized' goods. |
+| F2 | hookSeed (`src/domain/events/factionResponses.js`) | A young acolyte is begging for someone to escort relief carts past hostile checkpoints. |
+| F3 **(AMENDED by the chair)** | hookSeed (`src/domain/events/factionResponses.js`) | A cleric is quietly offering evidence of similar corruption inside the temple itself. |
+| F4 | hookSeed (`src/domain/events/factionResponses.js`) | A captain is offering gold to whoever identifies the one who set the fire: accuracy not strictly required. |
+| F5 | hookSeed (`src/domain/events/factionResponses.js`) | A rookie watch member is begging for help. They have evidence pointing higher up than anyone wants to look. |
+| F6 | hookSeed (`src/domain/events/factionResponses.js`) | A wrongly-accused merchant is offering a fortune to whoever clears their name before the watch makes the charge stick. |
+| F7 | hookSeed (`src/domain/events/factionResponses.js`) | A refugee family is offering shelter in exchange for help getting past the watch checkpoint. |
+| F8 | hookSeed (`src/domain/events/factionResponses.js`) | The captain is offering a contract: track the raiders to their hideout. |
+| F9 | hookSeed (`src/domain/events/factionResponses.js`) | A senior officer wants the new captain's background looked into. |
+| F10 | hookSeed (`src/domain/events/factionResponses.js`) | A shop owner who used to be untouchable will pay anything for protection. |
+| F11 | hookSeed (`src/domain/events/factionResponses.js`) | A cell leader is offering a cut to whoever silences a witness who saw too much during the granary fire. |
+| F12 | hookSeed (`src/domain/events/factionResponses.js`) | A guild fixer is offering impossible coin for someone to escort a caravan along the secret route. |
+| F13 **(AMENDED by the chair)** | hookSeed (`src/domain/events/factionResponses.js`) | A guild contact is looking for someone to make sure a specific candidate becomes the next watch captain. |
+| F14 | hookSeed (`src/domain/events/factionResponses.js`) | A refugee elder is looking for help to free a young relative from the guild's grip. |
+
+UNVERIFIED until the 128b commit carries it: the measure (no birth may move) and the walker at 2 OWED rows.
