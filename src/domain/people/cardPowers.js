@@ -141,7 +141,7 @@ export function cardHatsOf(card) {
   // CULTURE-TRUE 127 (127-20): "the same office" is decided by the title's FACE KEY (the house's own `institution.title`, which a
   // holder's form leaves unmoved), never by its printed word: a woman priest born "the priestess" beside Elder Priest prints her
   // one form once ("…, the priestess, holds its seat"), and so does a woman boat-headman "the boat-master" beside Headman
-  if (office && lastWordOf(c.institution?.title || title) === lastWordOf(office)) return held ? '' : title;
+  if (office && lastWordOf(cardInstitutionOf(card)?.title || title) === lastWordOf(office)) return held ? '' : title;
   if (office) return held ? office : `${title} and ${office}`;
   const role = String(c.role || '').trim();
   return nameHoldsRole(c.name, role) || (held && role === title) ? '' : role;
