@@ -278,7 +278,155 @@ and the doubled article (owner 372 lines on 186 towns | 242 on 121; coup arm 120
 - **Nothing of the survey's.** The merge brought the surveyor's pages into both sides of every comparison; no class above is new but
   the word rule, and that one is the name's.
 
-(S10 onward: the key order, the gates and the sizes, as each run is read.)
+### S9b. THE IDENTITY CLASS, counted over all 1,800 by name (CONFIRMED; `results4/IDENTITY-class-1800.tsv`, `R4IDC-tip-C-then-V.jsonl.gz`)
+Only a birth where a power shares its born name with a house can hold the class: C 62, V 54, counted at the tip on all 1,800
+(`tools4/r124b-idcand.jsx`: a power's born name equal to an institution's). 31 of them fall in the sample; the other 85 were run with
+pages (main arm), with the sample's harness, and V dp-city-32 with them (a stale stored string of NOTES-2's census; it shows no door).
+
+| | C | V |
+|---|---|---|
+| births where a power is born with a house's name | 62 | 54 |
+| **of which the renamed power's name becomes a door (one owner's line and one shared line each)** | **29** | **33** |
+| the born name: Merchant oligarchy / Democratic assembly | 27 / 2 | 25 / 8 |
+| other lines of the 86 births run outside a class | 0 | 0 |
+
+- **C, 29:** dp-town-10, -11, -33, -39, -46, -58, -61, -68, -91, -116, -127, -137, -143, -144, -148; dp-city-17, -18, -21, -23, -27,
+  -48, -50, -95, -98, -107, -130, -142, -144; dp-metropolis-31.
+- **V, 33:** dp-town-3, -16, -21, -54, -65, -120, -126, -143, -149; dp-city-5, -21, -28, -38, -44, -48, -50, -52, -55, -56, -61, -67,
+  -89, -98, -100, -107, -119, -132, -137, -138; dp-metropolis-18, -40, -55, -103.
+- C's 29 is NOTES-2's own count at b0df67792 under other names: the class does not hang on the names chosen. 62 towns of 1,800.
+
+## S10. The new key order of a stored governing kind moves no page and no stored or served value
+71c9d87b2 writes a governing kind as ruler, body, office, form, families, ... where it was ruler, body, families, dmFace, [archetype],
+office, form, .... The tip is laid against 2b3267b21, which is the same code less the stopper cures (c4c30f90b, 71c9d87b2, 419fad84d).
+
+**The pages (CONFIRMED; `results4/KEYORDER-pages-68.txt`, `R4K27-merge.jsonl.gz`; `tools4/compare-pv.mjs`).** Every 27th birth of C and
+V (34 + 34) with the coup arm, the sample's harness and names on both trees; every view of every page as a fingerprint.
+
+| page | births compared | pages that differ |
+|---|---|---|
+| born, owner's and shared | 68 | 0 |
+| every power renamed, owner's and shared | 68 | 0 |
+| the coup-only town, owner's | 47 | 0 |
+| the coup-only town, shared | 47 | 1: C dp-city-21, World/Traditions |
+| coup, renamed, renamed again: owner's and shared | 47 | 0 |
+| the renamed record as stored (raw bytes) | 68, and 47 on the coup arm | all: the key order |
+| the renamed record, the served record and the DM-full share with every object's keys sorted | 68, and 47 | 0 |
+
+The one page is the tie-break cure itself, on a town NOT renamed: after the coup the seat (Merchant oligarchy, position 0, power 23)
+and Merchant Guilds (position 1, 17 + 6 = 23) tie; the shared rite read "it falls to the Merchant Guilds" by name order and reads "it
+falls to the Merchant oligarchy" by born position (`tools4/r124b-c1pages.jsx`, both trees). The builder counts 11 such picks on 1,800.
+No born page differs, as the builder measured.
+
+**The records, all 1,800:** see S10c, when 2b3267b21's fingerprints are read.
+
+### S10b. Births, all 1,800 (CONFIRMED)
+- The tip against THE LINE b340f50a0, the born record's sha1 on each tree (`tools4/r124b-bornsha.jsx` at the line,
+  `results4/BORNSHA-line-b340f50a0.tsv`; `tools4/r124b-recfp.jsx` at the tip): 0 of 900 C and 0 of 900 V differ. No born power holds a
+  kind at the line.
+- The tip against b0df67792 (NOTES-2's saved `bornSha`, `results2/S5-keys-tip-{C,V}.jsonl.gz`): 0 of 1,800 differ. So neither the
+  merge of the survey nor the three cures moves a birth, the tie-break's read at birth included (`holderOf` runs in
+  `generators/factionDynamics.js`).
+
+### S10c. The records, all 1,800: the tip against 2b3267b21 (CONFIRMED; `tools4/r124b-recfp.jsx`, `tools4/compare-recfp.mjs`; `results4/KEYORDER-records-1800.txt`, `RECFP-{tip,merge}-C-then-V.jsonl.gz`)
+Per birth, on each tree: R = every power renamed through the store; K = the pulse's coup on R; D = a coup on R with
+`demoteIncumbent: true`. Each as stored (raw), with every object's keys sorted (canon), and the served record and the DM-full share
+with keys sorted; and again with every `form` of a row that does not govern removed.
+
+| | C | V |
+|---|---|---|
+| births; born record differs | 900; 0 | 900; 0 |
+| R: the raw bytes differ (the key order) | 900 | 900 |
+| R: stored, served or DM-full differs once keys are sorted | 0 | 0 |
+| K (647 | 630 towns): the raw bytes differ (the kept seats keep their kind) | 381 | 279 |
+| K: stored, served or DM-full differs once keys are sorted | 0 | 0 |
+| D: stored, served and DM-full differ once keys are sorted | 266 | 351 |
+| D: still differ once the form of a row that does not govern is removed | 0 | 0 |
+
+- The governing row's keys, in stored order, on every one of the 1,800: `ruler, body, office, form, families, dmFace, [archetype,] …`
+  at the tip, where 2b3267b21 stored `ruler, body, families, dmFace, [archetype,] office, form, …`; the tail is the same on both
+  (`occupier, craftPower, dmCreditor, commerceGuild, estate, sovereign, claimant, dmGuild, dmThievesGuild`), so the two guild verdicts
+  the one writer now writes stand where the rename wrote them. A stored `archetype` on the governing row: 64 | 28 births.
+- D's 266 | 351 are exactly the demoted houses of S8: the one stored difference there is the unseated house's `kind.form`, shed.
+- **So the three cures change a stored, a served or a DM-full record in two ways only: the order of a governing kind's keys, and the
+  unseated house's form.** A scan of `src` finds no reader that walks a stored kind's keys in order (PLAUSIBLE); the pages agree (S10).
+
+## S11. THE SIZE: the signed raw figure does not hold at 3095329bd (CONFIRMED; sent to the chair at 11:07 UTC)
+Fresh dists (the tree's own `npm run build`, `dist` removed first) of the line b340f50a0, of 2b3267b21 and of the tip
+(`tools4/builds.sh`, `tools4/fp-sizes2.mjs`; `results4/SIZES-fresh-dists.txt`). First paint is the entry and its 7 modulepreloads; gzip
+-9; Brotli q11: the builder's `sizes.mjs` measure.
+
+| first paint | raw | gzip | Brotli |
+|---|---|---|---|
+| the line b340f50a0 (equal to the builder's record) | 1,205,770 | 384,763 | 322,918 |
+| 2b3267b21, the merge of the survey, before the stopper cures | 1,211,491 | 386,793 | 324,705 |
+| 3095329bd | 1,211,806 | 386,906 | 324,741 |
+| 2b3267b21 over the line: the SIGNED figure, reproduced | +5,721 | +2,030 | +1,787 |
+| **3095329bd over the line** | **+6,036** | **+2,143** | **+1,823** |
+| the cures (c4c30f90b, 71c9d87b2, 419fad84d) | +315 | +113 | +36 |
+
+- Per chunk, the tip over the line: `index` +997 (as signed); `engine-core` +5,039 (signed at +4,724; 329,356 at the merge, 329,671 at
+  the tip); `data` byte-equal (sha1 cd94ea76be66 on all three); `vendor-react`, `vendor-state`, `kernel`, `content-identity`,
+  `vendor-icons` equal.
+- The cause: the builder took +5,721 at 216b4be53, before the cures. 71c9d87b2 put GOVERNING_VERDICTS, governingVerdictsOf and
+  withoutGoverningVerdictsOf into `facts/powerKind.js`, an eager module, and `rulingPower.js` imports the stripper.
+- **Against the chair's standing rule** ("when the raw bytes a lane adds are byte-identical to the signed build, a change in compressed
+  size caused only by its neighbours' bytes is inside the signature, up to 10% ...; anything raw, or past 10%, is a new signing"): the
+  raw bytes are NOT those of the signed build, so the packing rule does not reach this, and (8) is not the tip's figure. What would be
+  signed is +6,036 / +2,143 / +1,823 against b340f50a0. It is the chair's to sign (T-1); I name it and move nothing.
+- Red at the line already, and moved by 124b: the engine chunk 937,894 -> 938,024 (ceiling 909,928; equal at the merge and the tip);
+  the generation worker 2,746,240 -> 2,752,638 at the merge -> 2,752,782 at the tip (ceiling 2,579,708).
+
+**On the rule itself.** It is sound in what it says (the same raw bytes compress differently beside other neighbours: the merge shows
+it, gzip +7 and Brotli +153 on equal raw bytes). Its bound was set the day it was needed: 153 B is 9.4% of the signed 1,634, under a
+10% bound adopted in the same decision. One measured case is its whole basis.
+
+## S12. tests/build under VERIFY_DIST=1, each tree on its own fresh dist (CONFIRMED)
+`results4/BUILDS-and-testsbuild-summary.txt`, `TESTSBUILD-{tip,line}-13.txt`, `TESTSBUILD-{tip,line}-messages.txt`.
+
+| | test files | tests |
+|---|---|---|
+| the line b340f50a0 | 5 failed, 64 passed | 13 failed, 609 passed, 6 skipped |
+| 3095329bd | 5 failed, 64 passed | 13 failed, 609 passed, 6 skipped |
+
+- The 13 names are the same (and the same as NOTES-2's list at 8b450f0a5): engineBundleReplay x3, engineServiceCore x1,
+  engineServiceStoreParity x4, generationWorkerLazy x1, vendorPdfLazy x4.
+- The messages too (`tools4/fails-of.py`): the eight that compare the committed edge bundle with the in-process pipeline read the same
+  on both trees, counts included (525 of 525 rows, 360 of 360 fence settlements, 3 of 3 and 3 of 3 cases, 2 seeds); the five size reds
+  differ in their measured figures alone (S11's).
+
+## S13. The gates at 3095329bd, each alone, each read by its own exit code through the tree's gate-tail (CONFIRMED; `tools4/gates.sh`, `results4/GATES-3095329bd.txt`)
+| gate | exit |
+|---|---|
+| typecheck:ratchet (167 errors, ceiling 167) | 0 |
+| typecheck:domain:strict (1,113, ceiling 1,113) | 0 |
+| check-observed-shape-readers (on the unshallowed history) | 0 |
+| check-writer-reach (cohort 1,365; judged 12,726) | 0 |
+| wiring-census --check | 0 |
+| eslint over the 54 js files the lane changes against b340f50a0 | 0 |
+| the lane's own ten test files (the kind test 42 of 42, the pglite test 5 of 5, the walker 3 of 3, formVerdicts 8 of 8, and six more) | 0, each |
+| the lint walkers its registers and cites feed: observedShapeReaders, mutationCoverageManifest, writerReach, proseWiringCensus, negativeAssertionAnchor, netCurrentExtractorAnchor, ledgerCitationIntegrity, stablePickIds, seedLoopTotality | 0, each |
+| the 17 other test files that name traditionDescription.js or holderOfSeat.js | 0, each |
+| sovereigntyLightingContract.walker | **1**: "expected 32419 to be 32415", the live title count |
+
+42 lines exit 0. The one red is the lighting census, stale at 3095329bd by the four titles of (i5) and (z2), and re-frozen by the
+builder's next commit, 95052b19d (which changes that register and nothing else in src, tests or scripts).
+
+**The registers, each by its own door, re-run by me in a scratch tree at 3095329bd (CONFIRMED):**
+- **the lighting census:** the door (`LIGHTING_CENSUS_REFREEZE=… LIGHTING_CENSUS_NOTE=…` on the walker, with 95052b19d's own two strings)
+  reports "files 3875 -> 3875, parked 512 -> 512, credited 3363 -> 3363, titles 32415 -> 32419, suiteTitles 9055 -> 9057" and writes
+  a file BYTE-EQUAL to the one committed at 95052b19d. With that file on 3095329bd's tree the walker is 34 of 34, exit 0.
+- **writer-reach:** `check-writer-reach.mjs --write` reports "cohort 1365 -> 1365; 0 stale folded out; 0 registered rows now lit" and
+  moves one line, the stamp `frozenAtSha` (89830a326 -> the sha it runs at). Every row is the committed one.
+- **the wiring census:** `wiring-census.mjs --dry` reports "the committed register is CURRENT … sections that would move: (none) …
+  ROWS that would move: 0".
+- **the mutation-coverage manifest and the walker's comment (TCD-1):** S4; mutationCoverageManifest.test.js exit 0.
+- Each register commit of the lane after the merge (05d0ed999, 216b4be53, 32bd6a707, 4dc332743, fbd71b462, 95052b19d) touches its own
+  register and the builder's record of the run, nothing else (PLAUSIBLE, by `git show --stat`).
+
+NOT RUN by this seat: the whole suite (the chair's shards); `tests/lint` whole (the builder's step; I ran the ten walkers above).
+
+(S14 onward: the old code under the probes (their teeth), the key probe, as each run is read.)
 
 ## A slip of mine, corrected the same minute (09:32 UTC)
 Commit 91b09b12e was made with `-c core.hooksPath=.husky`, which I typed by mistake: the repository's hooks path is `.husky/_`, so git
@@ -286,3 +434,6 @@ ignored the pre-commit hook ("not set as executable"). I ran the hook's own prog
 (`npx lint-staged --diff="HEAD~1...HEAD"`, its exit code read with no pipe): exit 0, no file changed. No flag was passed on any other commit.
 A second slip, harmless: I edited `tools4/mutants2.sh` while a batch was running from it; the shell read a torn line after the loop
 ("Syntax error"), after all thirteen mutants had run and been restored (the tree clean).
+A third, on the clock: the hours I wrote into my three messages to the chair were the last `date -u` reading plus my estimate, not
+a reading taken in the same command. By the commits beside them: the STOPPER's "09:32" was sent at 09:31; the addendum's "09:48" at
+09:47 to 09:48; the INTERIM's "10:41" at 10:40. From here on each hour in a message is read first.

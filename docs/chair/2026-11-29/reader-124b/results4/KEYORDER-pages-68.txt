@@ -1,0 +1,21 @@
+the tip 3095329bd against 2b3267b21 (the code before the stopper cures), every 27th birth of C and V with the coup arm, the same harness and names
+{"both":68,"errors":0,"coupBoth":47}
+{
+ "main.B pages compared": 68,
+ "main.SB pages compared": 68,
+ "main.O pages compared": 68,
+ "main.S pages compared": 68,
+ "main.rec.raw differs": 68,
+ "coup.P1o pages compared": 47,
+ "coup.P1s pages compared": 47,
+ "coup.P2o pages compared": 47,
+ "coup.P2s pages compared": 47,
+ "coup.RR.rec.raw differs": 47,
+ "coup.P1s pages differ": 1
+}
+C dp-city-21 coup.P1s: World/Traditions
+
+C dp-city-21, the coup-only town's shared World/Traditions (no rename):
+  2b3267b21: A fair that gives thanks for what the fields have given. It takes place at the city granaries; it falls to the Merchant Guilds. Market taxes bring Uaxacich more than anything else.
+  3095329bd: A fair that gives thanks for what the fields have given. It takes place at the city granaries; it falls to the Merchant oligarchy. Market taxes bring Uaxacich more than anything else.
+  the roster after the coup: [0] Merchant oligarchy 23 (the seat), [1] Merchant Guilds 23 (17 + 6)

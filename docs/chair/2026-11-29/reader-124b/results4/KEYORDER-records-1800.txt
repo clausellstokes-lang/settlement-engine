@@ -1,0 +1,52 @@
+== C: the tip 3095329bd against 2b3267b21
+{"births":900,"errors":0,"bornDiffer":0}
+{
+ "R compared": 900,
+ "R.raw differs": 900,
+ "K compared": 647,
+ "D compared": 647,
+ "D.raw differs": 647,
+ "D.canon differs": 266,
+ "D.served differs": 266,
+ "D.dm differs": 266,
+ "K.raw differs": 381
+}
+the governing row's kind keys, in stored order (count of births):
+   836 tip ruler,body,office,form,families,dmFace,occupier,craftPower,dmCreditor,commerceGuild,estate,sovereign,claimant,dmGuild,dmThievesGuild
+   836 other ruler,body,families,dmFace,office,form,occupier,craftPower,dmCreditor,commerceGuild,estate,sovereign,claimant,dmGuild,dmThievesGuild
+    64 tip ruler,body,office,form,families,dmFace,archetype,occupier,craftPower,dmCreditor,commerceGuild,estate,sovereign,claimant,dmGuild,dmThievesGuild
+    64 other ruler,body,families,dmFace,archetype,office,form,occupier,craftPower,dmCreditor,commerceGuild,estate,sovereign,claimant,dmGuild,dmThievesGuild
+dp-thorp-1 D.canon
+dp-thorp-1 D.served
+dp-thorp-1 D.dm
+dp-thorp-81 D.canon
+dp-thorp-81 D.served
+dp-thorp-81 D.dm
+dp-thorp-87 D.canon
+dp-thorp-87 D.served
+== V: the tip 3095329bd against 2b3267b21
+{"births":900,"errors":0,"bornDiffer":0}
+{
+ "R compared": 900,
+ "R.raw differs": 900,
+ "K compared": 630,
+ "D compared": 630,
+ "D.raw differs": 630,
+ "D.canon differs": 351,
+ "D.served differs": 351,
+ "D.dm differs": 351,
+ "K.raw differs": 279
+}
+the governing row's kind keys, in stored order (count of births):
+   872 tip ruler,body,office,form,families,dmFace,occupier,craftPower,dmCreditor,commerceGuild,estate,sovereign,claimant,dmGuild,dmThievesGuild
+   872 other ruler,body,families,dmFace,office,form,occupier,craftPower,dmCreditor,commerceGuild,estate,sovereign,claimant,dmGuild,dmThievesGuild
+    28 tip ruler,body,office,form,families,dmFace,archetype,occupier,craftPower,dmCreditor,commerceGuild,estate,sovereign,claimant,dmGuild,dmThievesGuild
+    28 other ruler,body,families,dmFace,archetype,office,form,occupier,craftPower,dmCreditor,commerceGuild,estate,sovereign,claimant,dmGuild,dmThievesGuild
+dp-thorp-1 D.canon
+dp-thorp-1 D.served
+dp-thorp-1 D.dm
+dp-thorp-53 D.canon
+dp-thorp-53 D.served
+dp-thorp-53 D.dm
+dp-thorp-95 D.canon
+dp-thorp-95 D.served

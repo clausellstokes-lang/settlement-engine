@@ -1,0 +1,10 @@
+AssertionError: 2 of the seeds failed; every seed ran: expected [ …(2) ] to deeply equal []
+AssertionError: 360 of 360 fence settlements differ bundle vs in-process: expected [ …(360) ] to deeply equal []
+AssertionError: 525 of 525 rows differ between supabase/functions/_shared/engineBundle.js and the in-process pipeline. If src/ changed, the bundle is stale: run `npm run build
+AssertionError: expected 938024 to be less than 909928
+AssertionError: first-paint Brotli transfer = 324741 B (budget 313994):
+AssertionError: first-paint gzip transfer = 386906 B (budget 373999):
+AssertionError: first-paint static closure = 1211806 bytes (budget 1175492):
+AssertionError: generation worker bundle generation.worker-DjOVZ1x1.js is 2752782 B; the ceiling is 2579708 B (re-recorded at the measured figure by the chair's ruling B3, 202
+AssertionError: the bundle's birth equals the in-process birth — 3 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and st
+AssertionError: the bundle's core answers the in-process core's settlement and step list — 3 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop wo
