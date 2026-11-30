@@ -20486,8 +20486,8 @@
    [
     "temple",
     "root",
-    "A cleric quietly approaches the party with evidence of similar corruption inside the temple itself.",
-    "2c1fbe3432ce6a86"
+    "A cleric is quietly offering evidence of similar corruption inside the temple itself.",
+    "774a6a54e4955494"
    ],
    [
     "temple",
@@ -20510,14 +20510,14 @@
    [
     "watch",
     "root",
-    "A wrongly-accused merchant offers the party a fortune to clear their name before the watch makes the charge stick.",
-    "614e5a93978d2384"
+    "A wrongly-accused merchant is offering a fortune to whoever clears their name before the watch makes the charge stick.",
+    "688acf72f1a4b878"
    ],
    [
     "watch",
     "root",
-    "A refugee family offers the party shelter in exchange for help getting past the watch checkpoint.",
-    "679b4d0c5c46d24f"
+    "A refugee family is offering shelter in exchange for help getting past the watch checkpoint.",
+    "29db9fed8c536a68"
    ],
    [
     "market",
@@ -20528,14 +20528,14 @@
    [
     "granary",
     "root",
-    "A cell leader offers the party a cut to silence a witness who saw too much during the granary fire.",
-    "ca4f76c21d2f8284"
+    "A cell leader is offering a cut to whoever silences a witness who saw too much during the granary fire.",
+    "0faf0299b65244b9"
    ],
    [
     "watch",
     "root",
-    "A guild contact wants the party to make sure a specific candidate becomes the next watch captain.",
-    "b649c0e716e32865"
+    "A guild contact is looking for someone to make sure a specific candidate becomes the next watch captain.",
+    "a484203cebf136dd"
    ],
    [
     "refugees",
@@ -20546,8 +20546,8 @@
    [
     "refugees",
     "word",
-    "A refugee family offers the party shelter in exchange for help getting past the watch checkpoint.",
-    "679b4d0c5c46d24f"
+    "A refugee family is offering shelter in exchange for help getting past the watch checkpoint.",
+    "29db9fed8c536a68"
    ],
    [
     "refugees",
@@ -20558,8 +20558,8 @@
    [
     "refugees",
     "word",
-    "A refugee elder asks the party to help free a young relative from the guild's grip.",
-    "2eb83e922b5f74dc"
+    "A refugee elder is looking for help to free a young relative from the guild's grip.",
+    "70f8c27210b25dc5"
    ],
    [
     "house: warehouse",
@@ -20594,8 +20594,8 @@
    [
     "clergy",
     "family",
-    "A cleric quietly approaches the party with evidence of similar corruption inside the temple itself.",
-    "2c1fbe3432ce6a86"
+    "A cleric is quietly offering evidence of similar corruption inside the temple itself.",
+    "774a6a54e4955494"
    ],
    [
     "clergy",
@@ -20618,8 +20618,8 @@
    [
     "guardCaptain",
     "family",
-    "A guild contact wants the party to make sure a specific candidate becomes the next watch captain.",
-    "b649c0e716e32865"
+    "A guild contact is looking for someone to make sure a specific candidate becomes the next watch captain.",
+    "a484203cebf136dd"
    ]
   ],
   "src/domain/events/mutateWorld.js": [
