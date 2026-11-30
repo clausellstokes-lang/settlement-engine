@@ -1014,3 +1014,13 @@ LAND124C2's four shards at 4dfc6c1cd give **60 failing names, exactly LAND124's 
 - **Passing on BOTH:** Gate / lint; Gate / type ratchets; Gate / validation; Edge function Deno tests; Chromium end-to-end; Production-build browser performance; test-ratchet shards 1 to 6 (source phase).
 - **Skipped on both:** the weekly soaks, the deploy and the Vercel retrigger.
 **No job newly fails at the 124c landing.** The line is red by design until the close (LANDINGS-SIXTH "What a later reader should know").
+
+## 04:25 UTC on 2026-11-30: "TIP? 124b b0df67792" (RENAME-BUILD 3): recorded; to READER 124b
+
+CONFIRMED by the chair: the line 8b450f0a5 and 912d98302 are both ancestors; 165 files, +8,901 / -166 against the line. The record is `rename/build/TIP-124b.md`. Reported:
+- **kind.form verdicts** {row, family, pairs, crown, household, order, war, faith} by ONE writer (formVerdicts.js), exact on all 61 forms, with the readers named. kind.sovereign and kind.claimant, per power. The guard decides by the writer's keys.
+- **R4:** 1,800 births, 6,678 powers renamed through the store. Owner pages 4,070 lines moved and shared pages 225, every one in a ruled class, 0 residual. The coup arm: shared 0. Births byte-equal. 0 kind off a row.
+- **The merge 12f70f4ca:** two comment and register conflicts, each settled by its own door. R4 on the 300 births 124c reaches: 0 residual. One lane red (proseWiringCensus), cured at 6d050bd79.
+- **Gates:** both typechecks, OSR, writer-reach and wiring all exit 0; the walker and kind tests are 46/46; tests/lint has the line's 3 reds; tests/build has the base's 13.
+**RULED, the 15 moved line-citations** (`results/R-merge-124c.txt`): those in src and tests comments are re-pointed in ONE commit, each before and after listed, since this repository reads line addresses. Those in docs records are history and stay as written.
+**THE SIZE GOES BACK TO THE OWNER, with numbers:** against the line, +5,721 raw / +2,023 gzip / +1,634 Brotli, which is ALL of 124b. That is the earlier 124b figure on his list (+3,327 / +1,160 / +1,000) plus the excision cure's (+2,393 / +938 / +690); the sum would be +5,720 / +2,098 / +1,690. So it is 1 raw byte over the sum and under it in gzip and Brotli. His "I agree" was recorded against the +2,393 figure only, so the whole number is put to him; the chair recommends YES. **Next:** READER 124b judges b0df67792 against its stands-if items, then the four shards, then the owner's word, then the landing.
