@@ -7,7 +7,7 @@
  *   ruling 3     a tension card never takes a member of a power it names            mutant `tension-officers-off`
  *   ruling 8     the crisis card speaks first                                       mutant `crisis-not-first`
  *   ruling 9     AS AMENDED BY V-8 (7): the card's own tier first, then an unheard   mutants `variety-off`,
- *                temper on the tab (C dp-city-32: a member signs its power)         `tier-order-off`
+ *                temper on the tab (C dp-city-39: a member signs its power)         `tier-order-off`
  *   the temper   the version is the speaker's stored disposition                    mutant `temper-fixed`
  *   the slots    a version with a slot the card cannot fill is refused              mutant `slot-fill-off`
  *   the liar     the liar's mouth is spent: they say nothing else on the page        mutant `liar-mouth-not-spent`
@@ -44,7 +44,7 @@ const TOWNS = /** @type {const} */ ([
   ['dp-town-79', 'town'], ['dp-city-70', 'city'], ['dp-town-97', 'town'],
 ]);
 /** @type {Array<{ seed: string, s: Record<string, any>, plan: ReturnType<typeof voicePlanOf> }>} */ const towns = [];
-/** @type {Record<string, any> | null} */ let born32 = null;
+/** @type {Record<string, any> | null} */ let born32 = null; // the witness's record (C dp-city-39 since point 124e U3; the name kept)
 beforeAll(async () => {
   const pipe = await import('../../../src/generators/generateSettlementPipeline.js');
   const dens = await import('../../../src/domain/density/densityCreateBoundary.js');
@@ -53,7 +53,7 @@ beforeAll(async () => {
     const s = pipe.generateSettlementPipeline(dens.birthConfig({ settType }), null, { seed, customContent: {} });
     towns.push({ seed, s, plan: voicePlanOf(s, { audience: OWNER_AUDIENCE }) });
   }
-  born32 = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'city' }), null, { seed: 'dp-city-32', customContent: {} });
+  born32 = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'city' }), null, { seed: 'dp-city-39', customContent: {} }); // 124e U3 (ruling 124e-5): dp-city-32's Noble Families' card is silent under the born-position card key
 }, 300_000);
 
 const ck = (/** @type {any} */ c) => `${c.kind}:${c.id}`;
@@ -167,7 +167,7 @@ describe('ruling 9 AS AMENDED BY V-8 (7) (22:14 UTC): the card\'s own tier first
     expect(tierChoices, 'draws where a later tier stood beside the first (the tier order has teeth)').toBeGreaterThan(5);
   });
 
-  it('C dp-city-32 (the reader\'s town): the Noble Families\' card is signed by one of its own members, not a Merchant Guilds banker', () => {
+  it('C dp-city-39 (the reader\'s dp-city-32 re-pointed, point 124e U3): the Noble Families\' card is signed by one of its own members, not another power\'s', () => {
     const s = /** @type {Record<string, any>} */ (born32);
     const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
     const card = plan.cards.find((c) => c.kind === 'power' && /noble families/i.test(String(c.power)));

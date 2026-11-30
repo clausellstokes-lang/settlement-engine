@@ -1,0 +1,16 @@
+import subprocess
+import os
+R='/home/user/u3'; P=f'{R}/src/domain/voices/voicePlan.js'
+orig=open(P).read()
+A="    pool.sort((a, b) => (a.tier - b.tier) || (Number(tempers.has(temperOf(a.npc))) - Number(tempers.has(temperOf(b.npc)))) || (a.rank - b.rank));"
+assert A in orig
+M={'none (control)':A,
+ 'variety-off':"    pool.sort((a, b) => (a.tier - b.tier) || (a.rank - b.rank));",
+ 'tier-order-off':"    pool.sort((a, b) => (Number(tempers.has(temperOf(a.npc))) - Number(tempers.has(temperOf(b.npc)))) || (a.rank - b.rank));"}
+for name,b in M.items():
+    open(P,'w').write(orig.replace(A,b))
+    r=subprocess.run(['npx','vitest','run','tests/domain/voices/voicesRulesHeld.test.js','-t',__import__('os').environ['T']],cwd=R,capture_output=True,text=True)
+    out=r.stdout+r.stderr
+    t=[l.strip() for l in out.splitlines() if 'Tests ' in l]
+    print(name,'->','RED' if r.returncode else 'green', t[-1] if t else '', [l.strip()[:150] for l in out.splitlines() if 'AssertionError' in l][:1])
+open(P,'w').write(orig)

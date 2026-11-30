@@ -1,0 +1,22 @@
+// scratch: candidate towns for ruling 9's witness: the Noble Families' card speaks and its signer is its member
+import { it } from 'vitest';
+import { appendFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { voicePlanOf, OWNER_AUDIENCE } from '../../src/domain/voices/voicePlan.js';
+const ofPower = (n, p) => (n?.memberships || []).some((m) => m.power === p);
+it('w9', async () => {
+  await loadGenerationLawPayloads();
+  const out = [];
+  for (let i = 0; i < 150; i += 1) {
+    const seed = `dp-city-${i}`;
+    const s = generateSettlementPipeline(birthConfig({ settType: 'city' }), null, { seed, customContent: {} });
+    const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+    const card = plan.cards.find((c) => c.kind === 'power' && /noble families/i.test(String(c.power)));
+    if (!card) continue;
+    const q = plan.quotes.get(`power:${card.id}`);
+    const signer = q && s.npcs.find((n) => String(n.id) === q.speaker.id);
+    out.push(`${seed} ${q ? (ofPower(signer, String(card.power)) ? 'MEMBER' : 'other') : 'silent'}`);
+  }
+  appendFileSync(process.env.LOG, `${out.join('\n')}\n`);
+}, 1_200_000);
