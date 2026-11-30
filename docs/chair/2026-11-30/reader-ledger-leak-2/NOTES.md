@@ -1063,3 +1063,15 @@ note must say plainly that the chronicle is public, written for the DM, and outs
 WHAT A CLIENT-ONLY CURE WOULD NOT REACH (to be named with it): a line that tells of a hidden house without spelling its
 roster name (LL-7 (5)'s limit again: "A cult of <name> takes root" names a deity, not a house); the wire.
 
+### 14:24 UTC: ROW B OF F8 IS REFUTED BY THE STORE's OWN GUARDS (by reading; sent to the chair): THE CHRONICLE SERVES NO LEDGER ORIGINAL BY A ROAD OF THE PRODUCT
+I had read "draft edits stay authorial and immediate" as "a draft event is logged". It is not:
+`store/settlementSlice.js :: applyEvent` says "Only canon-mode events go into the timeline. Draft edits produce the same
+state delta + entity mutation but don't persist as in-world history" (`if (s.phase === 'canon') s.eventLog.push(logEntry)`),
+and canonizing empties the log. A person's or a power's name is frozen from that same moment (`renameNpcImpl`,
+`renameFactionImpl`: "names freeze at canonization", the guard on the mutation itself). So an event line can never name a
+person or a power whose name was replaced afterwards: lines exist only where names no longer move. A house cannot be renamed
+on master at all (my c4). The town's own rename in canon writes its line on purpose ("<old> is now known as <new>.": "a
+recorded line of in-world history"). F8 THEREFORE STAYS WHAT ROWS A AND C SHOW: a HIDDEN thing named by a line (a house the
+veil hides; by the same path a person whose card the DM closed), and a FROZEN page printing later lines. It is not a road
+for the ledger's originals; the builder's claim "every default channel serves 0 originals" is not touched by it.
+
