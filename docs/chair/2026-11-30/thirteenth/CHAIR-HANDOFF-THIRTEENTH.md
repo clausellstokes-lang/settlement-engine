@@ -430,3 +430,11 @@ SEAT: 127b's builder. NEXT LANDING: 124b.
   3095329bd: tests/build 13 failed on tip and line alike, by name and message; the gates each alone exit 0 (the lighting
   walker's red is re-frozen by 95052b19d); the cures change two things only on 1,800 stored records (the key order and the
   unseated house's form).
+- 11:39 UTC on 2026-11-30: **K8-16: 124b AT THE MERGE OF fce944924 (cd4a07f19; registers by their doors; births 1,800 of 1,800 equal to the
+  line's).** Its R4 sample (300 births, the coup arm 20): the moved lines outside the voices identical to R4-at-tip's (662 =
+  662), 0 residual once ONE class is added: **THE VOICES' POWER CARD ID** (a power's quote card keys on its roster key, read
+  from its name: a power's rename re-deals that card's quote on the owner's page; 1,309 owner lines on 216 of 300 towns;
+  shared 0; each matched by execution to a line the voices' plan prints). RULED ALREADY by V-8 (5) (the code's own head in
+  `src/domain/voices/cardIds.js`: "the cure is a unit after point 124b"): a NAMED LIMIT OF 126b in 124b's TIP.
+  **ITS CURE IS ASSIGNED: THE SECOND UNIT OF POINT 124e** (the card id on a key a rename does not move: born position, or
+  the stored kind's key; measured first). The reader is asked whether 124b may land with it open ("a rename keeps the page").
