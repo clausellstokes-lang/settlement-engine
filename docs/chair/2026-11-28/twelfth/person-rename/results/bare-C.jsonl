@@ -287,7 +287,7 @@
 {"seed":"dp-hamlet-136","people":[]}
 {"seed":"dp-hamlet-137","people":[]}
 {"seed":"dp-hamlet-138","people":[]}
-{"seed":"dp-hamlet-139","people":[{"name":"Fang Sun (the dairy farmer)","sharers":1,"before":{"goalSelf":3,"goalOther":0,"elsewhere":0,"ex":["Make Fang Sun admit, in public, that they were wrong.","Show the rest of the Feudal Stewardship that Fang Sun can be wrong, without ever saying so aloud."]},"after":{"goalSelf":3,"goalOther":0,"elsewhere":0}},{"name":"Fang Sun (the stable keeper)","sharers":1,"before":{"goalSelf":0,"goalOther":3,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":3,"elsewhere":0}}]}
+{"seed":"dp-hamlet-139","people":[{"name":"Fang Sun (the dairy farmer)","sharers":1,"before":{"goalSelf":3,"goalOther":0,"elsewhere":0,"ex":["Make Fang Sun admit, in public, that they were wrong.","Show the rest of the Feudal Stewardship that Fang Sun can be wrong, without ever saying so aloud."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}},{"name":"Fang Sun (the stable keeper)","sharers":1,"before":{"goalSelf":0,"goalOther":3,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":3,"elsewhere":0}}]}
 {"seed":"dp-hamlet-140","people":[]}
 {"seed":"dp-hamlet-141","people":[]}
 {"seed":"dp-hamlet-142","people":[]}
@@ -450,7 +450,7 @@
 {"seed":"dp-village-149","people":[]}
 {"seed":"dp-town-0","people":[]}
 {"seed":"dp-town-1","people":[]}
-{"seed":"dp-town-2","people":[{"name":"Masao Deng (the warehouse factor)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":2,"ex":["Fix a problem Masao Deng has left standing in the Merchant Guilds, and make sure everyone knows who fixed it."]},"after":{"goalSelf":1,"goalOther":0,"elsewhere":2}},{"name":"Masao Deng (the brewer)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}}]}
+{"seed":"dp-town-2","people":[{"name":"Masao Deng (the warehouse factor)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":2,"ex":["Fix a problem Masao Deng has left standing in the Merchant Guilds, and make sure everyone knows who fixed it."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":2}},{"name":"Masao Deng (the brewer)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}}]}
 {"seed":"dp-town-3","people":[]}
 {"seed":"dp-town-4","people":[]}
 {"seed":"dp-town-5","people":[]}
@@ -602,24 +602,24 @@
 {"seed":"dp-city-1","people":[]}
 {"seed":"dp-city-2","people":[]}
 {"seed":"dp-city-3","people":[]}
-{"seed":"dp-city-4","people":[{"name":"Muluc Zam (the sage)","sharers":1,"before":{"goalSelf":3,"goalOther":0,"elsewhere":0,"ex":["Take over one of Muluc Zam's duties in the Tower Alliance this season, and be seen to do it well.","Learn what Muluc Zam has been saying about them, and to whom."]},"after":{"goalSelf":3,"goalOther":0,"elsewhere":0}},{"name":"Muluc Zam (the bath-keeper)","sharers":1,"before":{"goalSelf":0,"goalOther":3,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":3,"elsewhere":0}}]}
+{"seed":"dp-city-4","people":[{"name":"Muluc Zam (the sage)","sharers":1,"before":{"goalSelf":3,"goalOther":0,"elsewhere":0,"ex":["Take over one of Muluc Zam's duties in the Tower Alliance this season, and be seen to do it well.","Learn what Muluc Zam has been saying about them, and to whom."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}},{"name":"Muluc Zam (the bath-keeper)","sharers":1,"before":{"goalSelf":0,"goalOther":3,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":3,"elsewhere":0}}]}
 {"seed":"dp-city-5","people":[]}
 {"seed":"dp-city-6","people":[]}
 {"seed":"dp-city-7","people":[]}
-{"seed":"dp-city-8","people":[{"name":"Noh Ek Kab (the master furrier)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Rise together with Noh Ek Kab, and share what they win."]},"after":{"goalSelf":1,"goalOther":0,"elsewhere":0}},{"name":"Noh Ek Kab (the innkeeper)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":1,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":1}}]}
+{"seed":"dp-city-8","people":[{"name":"Noh Ek Kab (the master furrier)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Rise together with Noh Ek Kab, and share what they win."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}},{"name":"Noh Ek Kab (the innkeeper)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":1,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":1}}]}
 {"seed":"dp-city-9","people":[]}
 {"seed":"dp-city-10","people":[]}
 {"seed":"dp-city-11","people":[]}
 {"seed":"dp-city-12","people":[]}
 {"seed":"dp-city-13","people":[]}
-{"seed":"dp-city-14","people":[{"name":"Ottilia Steinberg (the lodge master)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}},{"name":"Ottilia Steinberg (the master furrier)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Keep out of Ottilia Steinberg's way this season, and get on with their own work in peace."]},"after":{"goalSelf":1,"goalOther":0,"elsewhere":0}}]}
-{"seed":"dp-city-15","people":[{"name":"Panteleimon Nikerites (the brickmaker)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":1,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":1}},{"name":"Panteleimon Nikerites (the college master)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":1,"ex":["Turn the debt to Panteleimon Nikerites into a friendship between equals."]},"after":{"goalSelf":1,"goalOther":0,"elsewhere":1}}]}
+{"seed":"dp-city-14","people":[{"name":"Ottilia Steinberg (the lodge master)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}},{"name":"Ottilia Steinberg (the master furrier)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Keep out of Ottilia Steinberg's way this season, and get on with their own work in peace."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}}]}
+{"seed":"dp-city-15","people":[{"name":"Panteleimon Nikerites (the brickmaker)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":1,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":1}},{"name":"Panteleimon Nikerites (the college master)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":1,"ex":["Turn the debt to Panteleimon Nikerites into a friendship between equals."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":1}}]}
 {"seed":"dp-city-16","people":[]}
 {"seed":"dp-city-17","people":[]}
 {"seed":"dp-city-18","people":[]}
-{"seed":"dp-city-19","people":[{"name":"Iovita Sabinus (the tailor)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":1,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":1}},{"name":"Iovita Sabinus (the apothecary)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":1,"ex":["Keep out of Iovita Sabinus's way this season, and get on with their own work in peace."]},"after":{"goalSelf":1,"goalOther":0,"elsewhere":1}}]}
+{"seed":"dp-city-19","people":[{"name":"Iovita Sabinus (the tailor)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":1,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":1}},{"name":"Iovita Sabinus (the apothecary)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":1,"ex":["Keep out of Iovita Sabinus's way this season, and get on with their own work in peace."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":1}}]}
 {"seed":"dp-city-20","people":[]}
-{"seed":"dp-city-21","people":[{"name":"Pakal Dzunum (the senior craft-guild master)","sharers":1,"before":{"goalSelf":2,"goalOther":0,"elsewhere":0,"ex":["Reach the head of the Craft Guilds and run them the way Pakal Dzunum never would.","Become someone Pakal Dzunum needs as much as they are needed."]},"after":{"goalSelf":2,"goalOther":0,"elsewhere":0}},{"name":"Pakal Dzunum (the cartographer)","sharers":1,"before":{"goalSelf":0,"goalOther":2,"elsewhere":3,"ex":[]},"after":{"goalSelf":0,"goalOther":2,"elsewhere":3}}]}
+{"seed":"dp-city-21","people":[{"name":"Pakal Dzunum (the senior craft-guild master)","sharers":1,"before":{"goalSelf":2,"goalOther":0,"elsewhere":0,"ex":["Reach the head of the Craft Guilds and run them the way Pakal Dzunum never would.","Become someone Pakal Dzunum needs as much as they are needed."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}},{"name":"Pakal Dzunum (the cartographer)","sharers":1,"before":{"goalSelf":0,"goalOther":2,"elsewhere":3,"ex":[]},"after":{"goalSelf":0,"goalOther":2,"elsewhere":3}}]}
 {"seed":"dp-city-22","people":[]}
 {"seed":"dp-city-23","people":[]}
 {"seed":"dp-city-24","people":[{"name":"Eirik Olafsson (the potter)","sharers":0,"before":{"goalSelf":0,"goalOther":1,"elsewhere":9,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":9}}]}
@@ -627,7 +627,7 @@
 {"seed":"dp-city-26","people":[]}
 {"seed":"dp-city-27","people":[]}
 {"seed":"dp-city-28","people":[]}
-{"seed":"dp-city-29","people":[{"name":"Zümür Kazakh (the cobbler)","sharers":1,"before":{"goalSelf":1,"goalOther":1,"elsewhere":0,"ex":["Never end up in Zümür Kazakh's shadow."]},"after":{"goalSelf":1,"goalOther":1,"elsewhere":0}},{"name":"Zümür Kazakh (the pit boss)","sharers":1,"before":{"goalSelf":1,"goalOther":1,"elsewhere":1,"ex":["Leave the family stronger, with Zümür Kazakh on the same side."]},"after":{"goalSelf":1,"goalOther":1,"elsewhere":1}}]}
+{"seed":"dp-city-29","people":[{"name":"Zümür Kazakh (the cobbler)","sharers":1,"before":{"goalSelf":1,"goalOther":1,"elsewhere":0,"ex":["Never end up in Zümür Kazakh's shadow."]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}},{"name":"Zümür Kazakh (the pit boss)","sharers":1,"before":{"goalSelf":1,"goalOther":1,"elsewhere":1,"ex":["Leave the family stronger, with Zümür Kazakh on the same side."]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":1}}]}
 {"seed":"dp-city-30","people":[]}
 {"seed":"dp-city-31","people":[]}
 {"seed":"dp-city-32","people":[]}
@@ -635,10 +635,10 @@
 {"seed":"dp-city-34","people":[]}
 {"seed":"dp-city-35","people":[]}
 {"seed":"dp-city-36","people":[]}
-{"seed":"dp-city-37","people":[{"name":"Muluc Puc (the innkeeper)","sharers":1,"before":{"goalSelf":2,"goalOther":0,"elsewhere":0,"ex":["Outlast Muluc Puc, and be the one still standing.","Take Muluc Puc's place in the Merchant Guilds, and keep it longer than Muluc Puc did."]},"after":{"goalSelf":2,"goalOther":0,"elsewhere":0}},{"name":"Muluc Puc (the master of granaries)","sharers":1,"before":{"goalSelf":0,"goalOther":2,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":2,"elsewhere":0}}]}
+{"seed":"dp-city-37","people":[{"name":"Muluc Puc (the innkeeper)","sharers":1,"before":{"goalSelf":2,"goalOther":0,"elsewhere":0,"ex":["Outlast Muluc Puc, and be the one still standing.","Take Muluc Puc's place in the Merchant Guilds, and keep it longer than Muluc Puc did."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}},{"name":"Muluc Puc (the master of granaries)","sharers":1,"before":{"goalSelf":0,"goalOther":2,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":2,"elsewhere":0}}]}
 {"seed":"dp-city-38","people":[]}
 {"seed":"dp-city-39","people":[]}
-{"seed":"dp-city-40","people":[{"name":"Mist Finsson (the master carpenter)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":1,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":1}},{"name":"Mist Finsson (the cartographer)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Keep the alliance with Mist Finsson strong for as long as both live."]},"after":{"goalSelf":1,"goalOther":0,"elsewhere":0}}]}
+{"seed":"dp-city-40","people":[{"name":"Mist Finsson (the master carpenter)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":1,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":1}},{"name":"Mist Finsson (the cartographer)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Keep the alliance with Mist Finsson strong for as long as both live."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}}]}
 {"seed":"dp-city-41","people":[]}
 {"seed":"dp-city-42","people":[]}
 {"seed":"dp-city-43","people":[]}
@@ -664,7 +664,7 @@
 {"seed":"dp-city-63","people":[]}
 {"seed":"dp-city-64","people":[]}
 {"seed":"dp-city-65","people":[]}
-{"seed":"dp-city-66","people":[{"name":"Qinglong Liang (the garrison commander)","sharers":1,"before":{"goalSelf":3,"goalOther":1,"elsewhere":0,"ex":["Keep Qinglong Liang in debt for as long as it is useful.","Win over one of Qinglong Liang's friends."]},"after":{"goalSelf":3,"goalOther":1,"elsewhere":0}},{"name":"Qinglong Liang (the chief magistrate)","sharers":1,"before":{"goalSelf":1,"goalOther":3,"elsewhere":1,"ex":["Prove what Qinglong Liang answers to."]},"after":{"goalSelf":1,"goalOther":3,"elsewhere":1}}]}
+{"seed":"dp-city-66","people":[{"name":"Qinglong Liang (the garrison commander)","sharers":1,"before":{"goalSelf":3,"goalOther":1,"elsewhere":0,"ex":["Keep Qinglong Liang in debt for as long as it is useful.","Win over one of Qinglong Liang's friends."]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}},{"name":"Qinglong Liang (the chief magistrate)","sharers":1,"before":{"goalSelf":1,"goalOther":3,"elsewhere":1,"ex":["Prove what Qinglong Liang answers to."]},"after":{"goalSelf":0,"goalOther":3,"elsewhere":1}}]}
 {"seed":"dp-city-67","people":[]}
 {"seed":"dp-city-68","people":[]}
 {"seed":"dp-city-69","people":[]}
@@ -675,7 +675,7 @@
 {"seed":"dp-city-74","people":[]}
 {"seed":"dp-city-75","people":[]}
 {"seed":"dp-city-76","people":[]}
-{"seed":"dp-city-77","people":[{"name":"Hunab Ucan (the watch commander)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":2,"ex":["Outlast Hunab Ucan in the Guard, and be ready when the place falls empty."]},"after":{"goalSelf":1,"goalOther":0,"elsewhere":2}},{"name":"Hunab Ucan (the scroll scribe)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}},{"name":"Iztli Chel (the workhouse master)","sharers":1,"before":{"goalSelf":0,"goalOther":0,"elsewhere":1,"ex":[]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":1}}]}
+{"seed":"dp-city-77","people":[{"name":"Hunab Ucan (the watch commander)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":2,"ex":["Outlast Hunab Ucan in the Guard, and be ready when the place falls empty."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":2}},{"name":"Hunab Ucan (the scroll scribe)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}},{"name":"Iztli Chel (the workhouse master)","sharers":1,"before":{"goalSelf":0,"goalOther":0,"elsewhere":1,"ex":[]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":1}}]}
 {"seed":"dp-city-78","people":[]}
 {"seed":"dp-city-79","people":[]}
 {"seed":"dp-city-80","people":[]}
@@ -696,7 +696,7 @@
 {"seed":"dp-city-95","people":[]}
 {"seed":"dp-city-96","people":[]}
 {"seed":"dp-city-97","people":[]}
-{"seed":"dp-city-98","people":[{"name":"Santosh Chaudhary (the senior charter master)","sharers":0,"before":{"goalSelf":1,"goalOther":0,"elsewhere":10,"ex":["Settle one quarrel inside the Garrison Bloc before Santosh Chaudhary can settle it and take the credit."]},"after":{"goalSelf":1,"goalOther":0,"elsewhere":10}}]}
+{"seed":"dp-city-98","people":[{"name":"Santosh Chaudhary (the senior charter master)","sharers":0,"before":{"goalSelf":1,"goalOther":0,"elsewhere":10,"ex":["Settle one quarrel inside the Garrison Bloc before Santosh Chaudhary can settle it and take the credit."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":10}}]}
 {"seed":"dp-city-99","people":[]}
 {"seed":"dp-city-100","people":[]}
 {"seed":"dp-city-101","people":[]}
@@ -720,9 +720,9 @@
 {"seed":"dp-city-119","people":[]}
 {"seed":"dp-city-120","people":[]}
 {"seed":"dp-city-121","people":[]}
-{"seed":"dp-city-122","people":[{"name":"Sohee Jang (the master tanner)","sharers":0,"before":{"goalSelf":1,"goalOther":1,"elsewhere":9,"ex":["Keep Sohee Jang paid well enough to stay loyal to the rookery."]},"after":{"goalSelf":1,"goalOther":1,"elsewhere":9}}]}
+{"seed":"dp-city-122","people":[{"name":"Sohee Jang (the master tanner)","sharers":0,"before":{"goalSelf":1,"goalOther":1,"elsewhere":9,"ex":["Keep Sohee Jang paid well enough to stay loyal to the rookery."]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":9}}]}
 {"seed":"dp-city-123","people":[]}
-{"seed":"dp-city-124","people":[{"name":"Iman al-Bukhari (the senior craft-guild master)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}},{"name":"Iman al-Bukhari (the crier)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":1,"ex":["Repay Iman al-Bukhari in full, and owe nobody anything again."]},"after":{"goalSelf":1,"goalOther":0,"elsewhere":1}}]}
+{"seed":"dp-city-124","people":[{"name":"Iman al-Bukhari (the senior craft-guild master)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}},{"name":"Iman al-Bukhari (the crier)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":1,"ex":["Repay Iman al-Bukhari in full, and owe nobody anything again."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":1}}]}
 {"seed":"dp-city-125","people":[]}
 {"seed":"dp-city-126","people":[]}
 {"seed":"dp-city-127","people":[]}
@@ -733,9 +733,9 @@
 {"seed":"dp-city-132","people":[]}
 {"seed":"dp-city-133","people":[]}
 {"seed":"dp-city-134","people":[]}
-{"seed":"dp-city-135","people":[{"name":"Storm Zaz (the watch commander)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Get so far ahead of Storm Zaz that no one remembers they were ever rivals."]},"after":{"goalSelf":1,"goalOther":0,"elsewhere":0}},{"name":"Storm Zaz (the master baker)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}}]}
+{"seed":"dp-city-135","people":[{"name":"Storm Zaz (the watch commander)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Get so far ahead of Storm Zaz that no one remembers they were ever rivals."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}},{"name":"Storm Zaz (the master baker)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}}]}
 {"seed":"dp-city-136","people":[]}
-{"seed":"dp-city-137","people":[{"name":"Rorik Þorkellsson (the master weaver)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Help Rorik Þorkellsson with one thing this season, as family should."]},"after":{"goalSelf":1,"goalOther":0,"elsewhere":0}},{"name":"Rorik Þorkellsson (the cartographer)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}}]}
+{"seed":"dp-city-137","people":[{"name":"Rorik Þorkellsson (the master weaver)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Help Rorik Þorkellsson with one thing this season, as family should."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}},{"name":"Rorik Þorkellsson (the cartographer)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}}]}
 {"seed":"dp-city-138","people":[]}
 {"seed":"dp-city-139","people":[]}
 {"seed":"dp-city-140","people":[]}
@@ -744,7 +744,7 @@
 {"seed":"dp-city-143","people":[]}
 {"seed":"dp-city-144","people":[]}
 {"seed":"dp-city-145","people":[]}
-{"seed":"dp-city-146","people":[{"name":"Felix Meyer (the midwife)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Quietly learn one thing this season from watching Felix Meyer at work."]},"after":{"goalSelf":1,"goalOther":0,"elsewhere":0}},{"name":"Felix Meyer (the cartographer)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}}]}
+{"seed":"dp-city-146","people":[{"name":"Felix Meyer (the midwife)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Quietly learn one thing this season from watching Felix Meyer at work."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}},{"name":"Felix Meyer (the cartographer)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}}]}
 {"seed":"dp-city-147","people":[]}
 {"seed":"dp-city-148","people":[]}
 {"seed":"dp-city-149","people":[]}
@@ -753,9 +753,9 @@
 {"seed":"dp-metropolis-2","people":[]}
 {"seed":"dp-metropolis-3","people":[]}
 {"seed":"dp-metropolis-4","people":[]}
-{"seed":"dp-metropolis-5","people":[{"name":"Yohan Treue (the senior guild master)","sharers":1,"before":{"goalSelf":4,"goalOther":3,"elsewhere":0,"ex":["Make Yohan Treue the first of many who owe them.","Rise past Yohan Treue in the Merchant Guilds on their own merit, owing no one for the climb."]},"after":{"goalSelf":4,"goalOther":3,"elsewhere":0}},{"name":"Yohan Treue (the guild archmage)","sharers":1,"before":{"goalSelf":3,"goalOther":4,"elsewhere":1,"ex":["Reach the head of the Arcane Orders and run them the way Yohan Treue never would.","Keep the bond with Yohan Treue as the work and the years change them both."]},"after":{"goalSelf":3,"goalOther":4,"elsewhere":1}}]}
+{"seed":"dp-metropolis-5","people":[{"name":"Yohan Treue (the senior guild master)","sharers":1,"before":{"goalSelf":4,"goalOther":3,"elsewhere":0,"ex":["Make Yohan Treue the first of many who owe them.","Rise past Yohan Treue in the Merchant Guilds on their own merit, owing no one for the climb."]},"after":{"goalSelf":0,"goalOther":3,"elsewhere":0}},{"name":"Yohan Treue (the guild archmage)","sharers":1,"before":{"goalSelf":3,"goalOther":4,"elsewhere":1,"ex":["Reach the head of the Arcane Orders and run them the way Yohan Treue never would.","Keep the bond with Yohan Treue as the work and the years change them both."]},"after":{"goalSelf":0,"goalOther":4,"elsewhere":1}}]}
 {"seed":"dp-metropolis-6","people":[]}
-{"seed":"dp-metropolis-7","people":[{"name":"Chimgee Jalayir (the bath-keeper)","sharers":1,"before":{"goalSelf":1,"goalOther":1,"elsewhere":1,"ex":["Be remembered alongside Chimgee Jalayir as one of the best at the work."]},"after":{"goalSelf":1,"goalOther":1,"elsewhere":1}},{"name":"Chimgee Jalayir (the brickmaker)","sharers":1,"before":{"goalSelf":1,"goalOther":1,"elsewhere":1,"ex":["Get so far ahead of Chimgee Jalayir that no one remembers they were ever rivals."]},"after":{"goalSelf":1,"goalOther":1,"elsewhere":1}}]}
+{"seed":"dp-metropolis-7","people":[{"name":"Chimgee Jalayir (the bath-keeper)","sharers":1,"before":{"goalSelf":1,"goalOther":1,"elsewhere":1,"ex":["Be remembered alongside Chimgee Jalayir as one of the best at the work."]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":1}},{"name":"Chimgee Jalayir (the brickmaker)","sharers":1,"before":{"goalSelf":1,"goalOther":1,"elsewhere":1,"ex":["Get so far ahead of Chimgee Jalayir that no one remembers they were ever rivals."]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":1}}]}
 {"seed":"dp-metropolis-8","people":[]}
 {"seed":"dp-metropolis-9","people":[]}
 {"seed":"dp-metropolis-10","people":[]}
@@ -767,11 +767,11 @@
 {"seed":"dp-metropolis-16","people":[]}
 {"seed":"dp-metropolis-17","people":[{"name":"Maryam al-Andalusi (the master baker)","sharers":0,"before":{"goalSelf":0,"goalOther":2,"elsewhere":9,"ex":[]},"after":{"goalSelf":0,"goalOther":2,"elsewhere":9}}]}
 {"seed":"dp-metropolis-18","people":[]}
-{"seed":"dp-metropolis-19","people":[{"name":"Aneta Lebedev (the cooper)","sharers":1,"before":{"goalSelf":0,"goalOther":3,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":3,"elsewhere":0}},{"name":"Aneta Lebedev (the house boss)","sharers":1,"before":{"goalSelf":3,"goalOther":0,"elsewhere":0,"ex":["Outlast Aneta Lebedev, and be the one still standing.","Keep out of Aneta Lebedev's way this season, and get on with their own work in peace."]},"after":{"goalSelf":3,"goalOther":0,"elsewhere":0}}]}
+{"seed":"dp-metropolis-19","people":[{"name":"Aneta Lebedev (the cooper)","sharers":1,"before":{"goalSelf":0,"goalOther":3,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":3,"elsewhere":0}},{"name":"Aneta Lebedev (the house boss)","sharers":1,"before":{"goalSelf":3,"goalOther":0,"elsewhere":0,"ex":["Outlast Aneta Lebedev, and be the one still standing.","Keep out of Aneta Lebedev's way this season, and get on with their own work in peace."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}}]}
 {"seed":"dp-metropolis-20","people":[]}
 {"seed":"dp-metropolis-21","people":[]}
 {"seed":"dp-metropolis-22","people":[]}
-{"seed":"dp-metropolis-23","people":[{"name":"Crispus Eques (the librarian)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":1,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":1}},{"name":"Crispus Eques (the master smith)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":1,"ex":["Take over one of Crispus Eques's duties in the Craft Guilds this season, and be seen to do it well."]},"after":{"goalSelf":1,"goalOther":0,"elsewhere":1}}]}
+{"seed":"dp-metropolis-23","people":[{"name":"Crispus Eques (the librarian)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":1,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":1}},{"name":"Crispus Eques (the master smith)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":1,"ex":["Take over one of Crispus Eques's duties in the Craft Guilds this season, and be seen to do it well."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":1}}]}
 {"seed":"dp-metropolis-24","people":[]}
 {"seed":"dp-metropolis-25","people":[]}
 {"seed":"dp-metropolis-26","people":[]}
@@ -798,9 +798,9 @@
 {"seed":"dp-metropolis-47","people":[]}
 {"seed":"dp-metropolis-48","people":[]}
 {"seed":"dp-metropolis-49","people":[]}
-{"seed":"dp-metropolis-50","people":[{"name":"Nomun Cumans (the postmaster)","sharers":1,"before":{"goalSelf":0,"goalOther":2,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":2,"elsewhere":0}},{"name":"Nomun Cumans (the prison warden)","sharers":1,"before":{"goalSelf":2,"goalOther":0,"elsewhere":0,"ex":["Call in one part of what Nomun Cumans owes this season.","Show Nomun Cumans how far they have both come since the lessons ended."]},"after":{"goalSelf":2,"goalOther":0,"elsewhere":0}}]}
+{"seed":"dp-metropolis-50","people":[{"name":"Nomun Cumans (the postmaster)","sharers":1,"before":{"goalSelf":0,"goalOther":2,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":2,"elsewhere":0}},{"name":"Nomun Cumans (the prison warden)","sharers":1,"before":{"goalSelf":2,"goalOther":0,"elsewhere":0,"ex":["Call in one part of what Nomun Cumans owes this season.","Show Nomun Cumans how far they have both come since the lessons ended."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}}]}
 {"seed":"dp-metropolis-51","people":[]}
-{"seed":"dp-metropolis-52","people":[{"name":"Wen Shin (the impresario)","sharers":1,"before":{"goalSelf":2,"goalOther":0,"elsewhere":0,"ex":["Hand the Noble Houses on to an heir of their own choosing, and not to Wen Shin.","Show the rest of the Noble Houses that Wen Shin can be wrong, without ever saying so aloud."]},"after":{"goalSelf":2,"goalOther":0,"elsewhere":0}},{"name":"Wen Shin (the master fishmonger)","sharers":1,"before":{"goalSelf":0,"goalOther":2,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":2,"elsewhere":0}}]}
+{"seed":"dp-metropolis-52","people":[{"name":"Wen Shin (the impresario)","sharers":1,"before":{"goalSelf":2,"goalOther":0,"elsewhere":0,"ex":["Hand the Noble Houses on to an heir of their own choosing, and not to Wen Shin.","Show the rest of the Noble Houses that Wen Shin can be wrong, without ever saying so aloud."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}},{"name":"Wen Shin (the master fishmonger)","sharers":1,"before":{"goalSelf":0,"goalOther":2,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":2,"elsewhere":0}}]}
 {"seed":"dp-metropolis-53","people":[]}
 {"seed":"dp-metropolis-54","people":[]}
 {"seed":"dp-metropolis-55","people":[]}
@@ -815,13 +815,13 @@
 {"seed":"dp-metropolis-64","people":[]}
 {"seed":"dp-metropolis-65","people":[]}
 {"seed":"dp-metropolis-66","people":[]}
-{"seed":"dp-metropolis-67","people":[{"name":"Chandrasekhar Srinivasan (the senior guild master)","sharers":1,"before":{"goalSelf":3,"goalOther":0,"elsewhere":1,"ex":["Beat Chandrasekhar Srinivasan at something this season, in front of people who matter.","Find out what Chandrasekhar Srinivasan really wants in return."]},"after":{"goalSelf":3,"goalOther":0,"elsewhere":1}},{"name":"Chandrasekhar Srinivasan (the master fishmonger)","sharers":1,"before":{"goalSelf":0,"goalOther":3,"elsewhere":1,"ex":[]},"after":{"goalSelf":0,"goalOther":3,"elsewhere":1}}]}
+{"seed":"dp-metropolis-67","people":[{"name":"Chandrasekhar Srinivasan (the senior guild master)","sharers":1,"before":{"goalSelf":3,"goalOther":0,"elsewhere":1,"ex":["Beat Chandrasekhar Srinivasan at something this season, in front of people who matter.","Find out what Chandrasekhar Srinivasan really wants in return."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":1}},{"name":"Chandrasekhar Srinivasan (the master fishmonger)","sharers":1,"before":{"goalSelf":0,"goalOther":3,"elsewhere":1,"ex":[]},"after":{"goalSelf":0,"goalOther":3,"elsewhere":1}}]}
 {"seed":"dp-metropolis-68","people":[]}
 {"seed":"dp-metropolis-69","people":[]}
 {"seed":"dp-metropolis-70","people":[]}
 {"seed":"dp-metropolis-71","people":[]}
 {"seed":"dp-metropolis-72","people":[]}
-{"seed":"dp-metropolis-73","people":[{"name":"Pavlos Attaleiates (the bishop)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Check that Pavlos Attaleiates does the work they are paid for by the front businesses, and nothing on the side."]},"after":{"goalSelf":1,"goalOther":0,"elsewhere":0}},{"name":"Pavlos Attaleiates (the senior charter master)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":1,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":1}}]}
+{"seed":"dp-metropolis-73","people":[{"name":"Pavlos Attaleiates (the bishop)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Check that Pavlos Attaleiates does the work they are paid for by the front businesses, and nothing on the side."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}},{"name":"Pavlos Attaleiates (the senior charter master)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":1,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":1}}]}
 {"seed":"dp-metropolis-74","people":[]}
 {"seed":"dp-metropolis-75","people":[]}
 {"seed":"dp-metropolis-76","people":[]}
@@ -829,7 +829,7 @@
 {"seed":"dp-metropolis-78","people":[]}
 {"seed":"dp-metropolis-79","people":[]}
 {"seed":"dp-metropolis-80","people":[]}
-{"seed":"dp-metropolis-81","people":[{"name":"Wolfhard Lehmann (the dean)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}},{"name":"Wolfhard Lehmann (the company captain)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":2,"ex":["Collect everything Wolfhard Lehmann owes, in full."]},"after":{"goalSelf":1,"goalOther":0,"elsewhere":2}}]}
+{"seed":"dp-metropolis-81","people":[{"name":"Wolfhard Lehmann (the dean)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}},{"name":"Wolfhard Lehmann (the company captain)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":2,"ex":["Collect everything Wolfhard Lehmann owes, in full."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":2}}]}
 {"seed":"dp-metropolis-82","people":[]}
 {"seed":"dp-metropolis-83","people":[]}
 {"seed":"dp-metropolis-84","people":[{"name":"Cordus Scipio (the brewer)","sharers":0,"before":{"goalSelf":0,"goalOther":2,"elsewhere":9,"ex":[]},"after":{"goalSelf":0,"goalOther":2,"elsewhere":9}}]}
@@ -837,7 +837,7 @@
 {"seed":"dp-metropolis-86","people":[]}
 {"seed":"dp-metropolis-87","people":[]}
 {"seed":"dp-metropolis-88","people":[]}
-{"seed":"dp-metropolis-89","people":[{"name":"Kaban May (the chancellor)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":1,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":1}},{"name":"Kaban May (the mine captain)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Outlast Kaban May, and be the one still standing."]},"after":{"goalSelf":1,"goalOther":0,"elsewhere":0}}]}
+{"seed":"dp-metropolis-89","people":[{"name":"Kaban May (the chancellor)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":1,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":1}},{"name":"Kaban May (the mine captain)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Outlast Kaban May, and be the one still standing."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}}]}
 {"seed":"dp-metropolis-90","people":[]}
 {"seed":"dp-metropolis-91","people":[]}
 {"seed":"dp-metropolis-92","people":[]}
@@ -846,10 +846,10 @@
 {"seed":"dp-metropolis-95","people":[]}
 {"seed":"dp-metropolis-96","people":[]}
 {"seed":"dp-metropolis-97","people":[]}
-{"seed":"dp-metropolis-98","people":[{"name":"Hildigunn Illugason (the exchange master)","sharers":1,"before":{"goalSelf":2,"goalOther":0,"elsewhere":0,"ex":["Be remembered alongside Hildigunn Illugason as one of the best at the work.","Ask Hildigunn Illugason for advice on one hard decision this season."]},"after":{"goalSelf":2,"goalOther":0,"elsewhere":0}},{"name":"Hildigunn Illugason (the miller)","sharers":1,"before":{"goalSelf":0,"goalOther":2,"elsewhere":2,"ex":[]},"after":{"goalSelf":0,"goalOther":2,"elsewhere":2}}]}
+{"seed":"dp-metropolis-98","people":[{"name":"Hildigunn Illugason (the exchange master)","sharers":1,"before":{"goalSelf":2,"goalOther":0,"elsewhere":0,"ex":["Be remembered alongside Hildigunn Illugason as one of the best at the work.","Ask Hildigunn Illugason for advice on one hard decision this season."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}},{"name":"Hildigunn Illugason (the miller)","sharers":1,"before":{"goalSelf":0,"goalOther":2,"elsewhere":2,"ex":[]},"after":{"goalSelf":0,"goalOther":2,"elsewhere":2}}]}
 {"seed":"dp-metropolis-99","people":[]}
-{"seed":"dp-metropolis-100","people":[{"name":"Nadia al-Omani (the senior craft-guild master)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Reach the head of the Craft Guilds and run them the way Nadia al-Omani never would."]},"after":{"goalSelf":1,"goalOther":0,"elsewhere":0}},{"name":"Omar al-Najdi (the banker)","sharers":1,"before":{"goalSelf":2,"goalOther":0,"elsewhere":0,"ex":["Give Omar al-Najdi one task this season that will show whether they can be trusted.","Settle things with Omar al-Najdi for good, one way or another."]},"after":{"goalSelf":2,"goalOther":0,"elsewhere":0}},{"name":"Omar al-Najdi (the mint master)","sharers":1,"before":{"goalSelf":0,"goalOther":2,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":2,"elsewhere":0}},{"name":"Nadia al-Omani (the dyer)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":2,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":2}}]}
-{"seed":"dp-metropolis-101","people":[{"name":"Alfhild Leidolfsson (the dean)","sharers":1,"before":{"goalSelf":2,"goalOther":0,"elsewhere":0,"ex":["Get one person close to Alfhild Leidolfsson to talk, quietly.","Win over one of Alfhild Leidolfsson's friends."]},"after":{"goalSelf":2,"goalOther":0,"elsewhere":0}},{"name":"Alfhild Leidolfsson (the chandler)","sharers":1,"before":{"goalSelf":0,"goalOther":2,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":2,"elsewhere":0}}]}
+{"seed":"dp-metropolis-100","people":[{"name":"Nadia al-Omani (the senior craft-guild master)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Reach the head of the Craft Guilds and run them the way Nadia al-Omani never would."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}},{"name":"Omar al-Najdi (the banker)","sharers":1,"before":{"goalSelf":2,"goalOther":0,"elsewhere":0,"ex":["Give Omar al-Najdi one task this season that will show whether they can be trusted.","Settle things with Omar al-Najdi for good, one way or another."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}},{"name":"Omar al-Najdi (the mint master)","sharers":1,"before":{"goalSelf":0,"goalOther":2,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":2,"elsewhere":0}},{"name":"Nadia al-Omani (the dyer)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":2,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":2}}]}
+{"seed":"dp-metropolis-101","people":[{"name":"Alfhild Leidolfsson (the dean)","sharers":1,"before":{"goalSelf":2,"goalOther":0,"elsewhere":0,"ex":["Get one person close to Alfhild Leidolfsson to talk, quietly.","Win over one of Alfhild Leidolfsson's friends."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}},{"name":"Alfhild Leidolfsson (the chandler)","sharers":1,"before":{"goalSelf":0,"goalOther":2,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":2,"elsewhere":0}}]}
 {"seed":"dp-metropolis-102","people":[]}
 {"seed":"dp-metropolis-103","people":[]}
 {"seed":"dp-metropolis-104","people":[]}
@@ -865,11 +865,11 @@
 {"seed":"dp-metropolis-114","people":[]}
 {"seed":"dp-metropolis-115","people":[]}
 {"seed":"dp-metropolis-116","people":[]}
-{"seed":"dp-metropolis-117","people":[{"name":"Astrid Ubbason (the postmaster)","sharers":1,"before":{"goalSelf":1,"goalOther":1,"elsewhere":0,"ex":["Learn what Astrid Ubbason has been saying about them, and to whom."]},"after":{"goalSelf":1,"goalOther":1,"elsewhere":0}},{"name":"Ranveig Leidolfsson (the cooper)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}},{"name":"Astrid Ubbason (the potter)","sharers":1,"before":{"goalSelf":1,"goalOther":1,"elsewhere":1,"ex":["Keep the old lessons between them and Astrid Ubbason private."]},"after":{"goalSelf":1,"goalOther":1,"elsewhere":1}},{"name":"Ranveig Leidolfsson (the dyer)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Win over one of Ranveig Leidolfsson's friends."]},"after":{"goalSelf":1,"goalOther":0,"elsewhere":0}}]}
+{"seed":"dp-metropolis-117","people":[{"name":"Astrid Ubbason (the postmaster)","sharers":1,"before":{"goalSelf":1,"goalOther":1,"elsewhere":0,"ex":["Learn what Astrid Ubbason has been saying about them, and to whom."]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}},{"name":"Ranveig Leidolfsson (the cooper)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}},{"name":"Astrid Ubbason (the potter)","sharers":1,"before":{"goalSelf":1,"goalOther":1,"elsewhere":1,"ex":["Keep the old lessons between them and Astrid Ubbason private."]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":1}},{"name":"Ranveig Leidolfsson (the dyer)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Win over one of Ranveig Leidolfsson's friends."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}}]}
 {"seed":"dp-metropolis-118","people":[]}
 {"seed":"dp-metropolis-119","people":[]}
 {"seed":"dp-metropolis-120","people":[]}
-{"seed":"dp-metropolis-121","people":[{"name":"Gordanka Alexeyev (the house boss)","sharers":0,"before":{"goalSelf":1,"goalOther":1,"elsewhere":9,"ex":["Keep out of Gordanka Alexeyev's way this season, and get on with their own work in peace."]},"after":{"goalSelf":1,"goalOther":1,"elsewhere":9}}]}
+{"seed":"dp-metropolis-121","people":[{"name":"Gordanka Alexeyev (the house boss)","sharers":0,"before":{"goalSelf":1,"goalOther":1,"elsewhere":9,"ex":["Keep out of Gordanka Alexeyev's way this season, and get on with their own work in peace."]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":9}}]}
 {"seed":"dp-metropolis-122","people":[]}
 {"seed":"dp-metropolis-123","people":[]}
 {"seed":"dp-metropolis-124","people":[]}
@@ -878,21 +878,21 @@
 {"seed":"dp-metropolis-127","people":[]}
 {"seed":"dp-metropolis-128","people":[]}
 {"seed":"dp-metropolis-129","people":[]}
-{"seed":"dp-metropolis-130","people":[{"name":"Nada ibn Battuta (the smelt master)","sharers":1,"before":{"goalSelf":1,"goalOther":1,"elsewhere":1,"ex":["Outlast Nada ibn Battuta, and be the one still standing."]},"after":{"goalSelf":1,"goalOther":1,"elsewhere":1}},{"name":"Nada ibn Battuta (the district madam)","sharers":1,"before":{"goalSelf":1,"goalOther":1,"elsewhere":0,"ex":["Win over one of Nada ibn Battuta's friends."]},"after":{"goalSelf":1,"goalOther":1,"elsewhere":0}}]}
+{"seed":"dp-metropolis-130","people":[{"name":"Nada ibn Battuta (the smelt master)","sharers":1,"before":{"goalSelf":1,"goalOther":1,"elsewhere":1,"ex":["Outlast Nada ibn Battuta, and be the one still standing."]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":1}},{"name":"Nada ibn Battuta (the district madam)","sharers":1,"before":{"goalSelf":1,"goalOther":1,"elsewhere":0,"ex":["Win over one of Nada ibn Battuta's friends."]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}}]}
 {"seed":"dp-metropolis-131","people":[]}
-{"seed":"dp-metropolis-132","people":[{"name":"Nott Hrollasson (the blade captain)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}},{"name":"Eilif Sigvaldsson (the hospital's master)","sharers":1,"before":{"goalSelf":0,"goalOther":0,"elsewhere":1,"ex":[]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":1}},{"name":"Nott Hrollasson (the woodcarver)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":3,"ex":["Use what Nott Hrollasson owes to bind them as an ally for life."]},"after":{"goalSelf":1,"goalOther":0,"elsewhere":3}}]}
+{"seed":"dp-metropolis-132","people":[{"name":"Nott Hrollasson (the blade captain)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}},{"name":"Eilif Sigvaldsson (the hospital's master)","sharers":1,"before":{"goalSelf":0,"goalOther":0,"elsewhere":1,"ex":[]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":1}},{"name":"Nott Hrollasson (the woodcarver)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":3,"ex":["Use what Nott Hrollasson owes to bind them as an ally for life."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":3}}]}
 {"seed":"dp-metropolis-133","people":[]}
 {"seed":"dp-metropolis-134","people":[]}
 {"seed":"dp-metropolis-135","people":[]}
 {"seed":"dp-metropolis-136","people":[]}
-{"seed":"dp-metropolis-137","people":[{"name":"Ioanna Makrembolites (the watch commander)","sharers":1,"before":{"goalSelf":2,"goalOther":0,"elsewhere":0,"ex":["Keep the alliance with Ioanna Makrembolites strong for as long as both live.","Do Ioanna Makrembolites one useful favour this season, unasked."]},"after":{"goalSelf":2,"goalOther":0,"elsewhere":0}},{"name":"Ioanna Makrembolites (the beast master)","sharers":1,"before":{"goalSelf":0,"goalOther":2,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":2,"elsewhere":0}}]}
-{"seed":"dp-metropolis-138","people":[{"name":"Chimalli Itza (the dean)","sharers":1,"before":{"goalSelf":0,"goalOther":2,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":2,"elsewhere":0}},{"name":"Chimalli Itza (the librarian)","sharers":1,"before":{"goalSelf":2,"goalOther":0,"elsewhere":0,"ex":["Keep Chimalli Itza busy with real work for the Religious Authorities, too busy to gather friends of their own.","Lead the Arcane Orders so long and so well that no one, Chimalli Itza included, thinks of replacing them."]},"after":{"goalSelf":2,"goalOther":0,"elsewhere":0}}]}
+{"seed":"dp-metropolis-137","people":[{"name":"Ioanna Makrembolites (the watch commander)","sharers":1,"before":{"goalSelf":2,"goalOther":0,"elsewhere":0,"ex":["Keep the alliance with Ioanna Makrembolites strong for as long as both live.","Do Ioanna Makrembolites one useful favour this season, unasked."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}},{"name":"Ioanna Makrembolites (the beast master)","sharers":1,"before":{"goalSelf":0,"goalOther":2,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":2,"elsewhere":0}}]}
+{"seed":"dp-metropolis-138","people":[{"name":"Chimalli Itza (the dean)","sharers":1,"before":{"goalSelf":0,"goalOther":2,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":2,"elsewhere":0}},{"name":"Chimalli Itza (the librarian)","sharers":1,"before":{"goalSelf":2,"goalOther":0,"elsewhere":0,"ex":["Keep Chimalli Itza busy with real work for the Religious Authorities, too busy to gather friends of their own.","Lead the Arcane Orders so long and so well that no one, Chimalli Itza included, thinks of replacing them."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}}]}
 {"seed":"dp-metropolis-139","people":[]}
-{"seed":"dp-metropolis-140","people":[{"name":"Waheed al-Jabiri (the bath-keeper)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Leave Waheed al-Jabiri with no power left to do them harm."]},"after":{"goalSelf":1,"goalOther":0,"elsewhere":0}},{"name":"Waheed al-Jabiri (the apothecary)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}}]}
-{"seed":"dp-metropolis-141","people":[{"name":"Rajani Hazra (the librarian)","sharers":1,"before":{"goalSelf":4,"goalOther":3,"elsewhere":1,"ex":["Keep Rajani Hazra in second place by giving them enough to want and nothing to take.","Keep the family trouble with Rajani Hazra from reaching anyone outside the family."]},"after":{"goalSelf":4,"goalOther":3,"elsewhere":1}},{"name":"Rajani Hazra (the chancellor)","sharers":1,"before":{"goalSelf":3,"goalOther":4,"elsewhere":3,"ex":["Keep watching Rajani Hazra until they make one mistake.","Keep Rajani Hazra paid well enough to stay loyal to the front businesses."]},"after":{"goalSelf":3,"goalOther":4,"elsewhere":3}}]}
+{"seed":"dp-metropolis-140","people":[{"name":"Waheed al-Jabiri (the bath-keeper)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Leave Waheed al-Jabiri with no power left to do them harm."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}},{"name":"Waheed al-Jabiri (the apothecary)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}}]}
+{"seed":"dp-metropolis-141","people":[{"name":"Rajani Hazra (the librarian)","sharers":1,"before":{"goalSelf":4,"goalOther":3,"elsewhere":1,"ex":["Keep Rajani Hazra in second place by giving them enough to want and nothing to take.","Keep the family trouble with Rajani Hazra from reaching anyone outside the family."]},"after":{"goalSelf":0,"goalOther":3,"elsewhere":1}},{"name":"Rajani Hazra (the chancellor)","sharers":1,"before":{"goalSelf":3,"goalOther":4,"elsewhere":3,"ex":["Keep watching Rajani Hazra until they make one mistake.","Keep Rajani Hazra paid well enough to stay loyal to the front businesses."]},"after":{"goalSelf":0,"goalOther":4,"elsewhere":3}}]}
 {"seed":"dp-metropolis-142","people":[]}
 {"seed":"dp-metropolis-143","people":[]}
-{"seed":"dp-metropolis-144","people":[{"name":"Ek Chuah Kin (the lodge master)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Turn the bargain with Ek Chuah Kin into real trust over the years."]},"after":{"goalSelf":1,"goalOther":0,"elsewhere":0}},{"name":"Ek Chuah Kin (the chronicler)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}}]}
+{"seed":"dp-metropolis-144","people":[{"name":"Ek Chuah Kin (the lodge master)","sharers":1,"before":{"goalSelf":1,"goalOther":0,"elsewhere":0,"ex":["Turn the bargain with Ek Chuah Kin into real trust over the years."]},"after":{"goalSelf":0,"goalOther":0,"elsewhere":0}},{"name":"Ek Chuah Kin (the chronicler)","sharers":1,"before":{"goalSelf":0,"goalOther":1,"elsewhere":0,"ex":[]},"after":{"goalSelf":0,"goalOther":1,"elsewhere":0}}]}
 {"seed":"dp-metropolis-145","people":[]}
 {"seed":"dp-metropolis-146","people":[]}
 {"seed":"dp-metropolis-147","people":[]}
