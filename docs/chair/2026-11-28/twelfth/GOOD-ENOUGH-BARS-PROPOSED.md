@@ -1,0 +1,12 @@
+# "Good enough" bars for the DM's experience: PROPOSED by the chair (03:28 UTC on 2026-11-30), not yet the owner's
+
+Asked by the owner: "what are the 'good enough benchmarks'? Be honest and holistic", about the six weaker points of the chair's view of a dossier. Only bar 6 is an industry standard (web performance). The other numbers are the chair's judgement, for the owner to accept or change.
+
+1. **Table use (time to a hook).** A fresh reader acting as DM finds, within 2 minutes, five things: a live conflict (who wants what, from whom); one thing that can go wrong tonight; three named people, each with a reason to meet them; one detail to say aloud; and where the trouble is. Good enough: 18 of 20 towns; the session card alone holds all five in 20 of 20. NOT MEASURED; the cold read measures it.
+2. **Sameness.** With names and numbers masked, no prose sentence in more than 5% of towns of one tier; two towns of a tier share at most about 10% of their masked sentences; no quote shape in more than 5%; a 20-town reader flags at most 2 repeats that pull them out. Labels and headings are excluded. PARTLY MEASURED; the sameness instruments exist, but not against these numbers.
+3. **Flat (ledger) wording.** Of 10 sampled lines a town, at least 8 read as a place; at least 3 concrete specifics a town; zero bookkeeping phrases on the player's page (a pinned list). NOT MEASURED.
+4. **Contradictions.** Across 20 towns: 0 a player could notice on the shared page, and at most 1 minor one on the owner's page; every fixed class keeps its guard. Good enough: two consecutive reading rounds with no new contradiction. TRACKED by each round; not yet met.
+5. **Hooks (no story handed over).** At least 3 hooks per town, each with a person, a want and an obstacle; at least two hooks that touch. Good enough: 20 of 20, and 18 of 20 judged runnable for a three-hour session with improvisation only. NOT MEASURED.
+6. **Phone (industry standard).** Main content visible within 2.5 s and a tap answered within 200 ms, on a mid-range phone over mobile data (Google's "good" LCP and INP thresholds). Status: CI's lower-end mobile profile PASSES; the app's own first-paint Brotli budget (313,994) is EXCEEDED on the line (about 322,364).
+
+The instrument for 1, 3 and 5 is the cold read, with a scoring sheet built from these bars. The chair recommended a 5-town pilot first, to test the sheet; that is the owner's call.
