@@ -821,7 +821,11 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // read-site census above is UNMOVED at twenty-two and `COMPOSITIONS` is untouched,
     // because this is a seed-keyed ROOT and not a tick- or year-anchored composition.
     // Re-read from EM-A2a's own red run (queue window 28, section c1), never carried forward.
-    expect(count((f) => f.startsWith('src/domain/'), /createPRNG\(/)).toBe(36);
+    // ⭐ RE-RECORDED 2026-11-30 BY PAGE-TRUTH 2 (POINT 128 U3 (a), signed by the chair as 128-S3): 36 → 35 in src/domain
+    // and 47 → 46 whole-src, ONE site and nothing else, the two halves together because the site is inside src/domain.
+    // A FALL: src/domain/traditions/customFounding.js's createPRNG(`${id}::custom:window`) is gone, because a DM's rite
+    // no longer gets an invented week (its window is null: the DM wrote no season). Re-read from this file's own red run.
+    expect(count((f) => f.startsWith('src/domain/'), /createPRNG\(/)).toBe(35);
     // 45 → 46 on 2026-09-19: the store's size-gate draw (src/store/settlementGenerateAction.js,
     // lane 35 car 11) aims a capped account's 'random' size on its OWN stream —
     // createPRNG(`${seed}:size-gate`) — before the pipeline runs, so not one draw of the
@@ -829,7 +833,8 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // 46 → 47 on 2026-09-21 for the SAME single reason as the domain figure above, which is
     // why this one may not be re-read on its own: the new site is IN src/domain, so a
     // whole-src move without a domain move would mean a second site nobody named.
-    expect(count(() => true, /createPRNG\(/)).toBe(47);
+    // 47 → 46 on 2026-11-30 for the SAME single site as the domain figure above (128-S3).
+    expect(count(() => true, /createPRNG\(/)).toBe(46);
     // ⚠ THE INSTRUCTIVE ONE: a bare hit count over a symbol that also appears in prose and in
     // its own definition over-reports by 60%. HITS and CALL SITES are recorded separately.
     const hits = ALL_FILES.reduce((n, f) => n + read(f).split('\n').filter((l) => l.includes('generateSeed()')).length, 0);
