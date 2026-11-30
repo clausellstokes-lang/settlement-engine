@@ -551,3 +551,21 @@ SEATS: seven active. WAITING FOR A SEAT: 127b's builder; 124e's (after 124b land
   `substituteName`** (so production's code does not carry those passes; PLAUSIBLE that production is free of the doubling;
   124e's builder measures master). T1: the town writes no name twice (180 of 180 back). T4 (the importer's town rename
   rewrites a typed line of a share that is not full): filed against the leak cure's arrival on the line.
+- 12:35 UTC on 2026-11-30: **LL-14 AMENDED ON THE BUILDER's EXECUTION: THE PARTY ("UNLISTED") LINK RUNS NO VEIL AT ALL** (LEDGER-LEAK REBUILD
+  3's probe on r2-8279, `/home/user/leak3-scratch/partylink.mjs`: `sanitizeDossier` is given no
+  `gallery_member_overrides` there, so `projectShareVeil` sees an UNMARKED share and projects as if no veil existed; the
+  party link names "Thieves' guild (powerful)" and "Whisper market"). The reader had it, by reading, as "the default veil
+  only": asked to confirm by execution. So the chair's first LL-14 ("the same door as the party link") would have put no
+  veil on the map. **RE-RULED (unit 6h): on the two roads where the server never answers a veil mark (`get_gallery_map`'s
+  members; `get_unlisted_dossier`), BOTH project the DEFAULT veil at rest (the marked-empty veil), through the gallery
+  page's one door; client-only; a truly legacy share (an exported JSON) projects as before; the owner's own views
+  untouched.** THIS CHANGES WHAT A DM's PLAYERS SEE (houses hidden by default no longer show on a party link or a campaign
+  map; hand-set eyes still do not reach those pages): said plainly in OWNER-REQUEST.md; he may veto 6h by reverting its
+  one commit; the reader judges whether it breaks anything a DM relies on. VETOABLE, AND TOLD TO THE OWNER.
+- 12:35 UTC on 2026-11-30: LEDGER-LEAK REBUILD 3 STOPPED at its context limit: 6d, 6e, 6g committed with their gates (tests/lint 3,024 of
+  3,024; joins 417; security 1,885 + 1 skipped; ops and docs 266; both typechecks; observed-shape; migration head; eslint
+  0; no edge bundle includes a touched file); 6d's measure on 572 births: 57 house-labelled rows withheld (the remaining
+  shares then sum to 72 to 95%), 3 kept beside a visible "Thieves' Guild", 59 generic rows kept; 6e red first 2 of 4 by
+  the screen (stored secrets 400 to 0); 6g red first 2 of 3 (born towns at rest unchanged 572 of 572). Its 6f sits
+  UNCOMMITTED in `/home/user/leak2`'s tree (query (b) lax; both queries run under PGlite, each counts 1). The tip on
+  origin: bff347e11. **LEDGER-LEAK REBUILD 4** (a fresh Opus builder inside this session) takes 6h, 6f, 6s.
