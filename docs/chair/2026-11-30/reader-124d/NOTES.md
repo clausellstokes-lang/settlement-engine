@@ -41,6 +41,7 @@
 | 8. the landed rules (the chair's asks of 09:53 and 09:58 UTC) | DONE (CONFIRMED 12:11 UTC), its own section below: the town's rename writes no name twice; it DOES rewrite a power's article form; the POWER's rename writes the new name twice in every sentence that names the power. All three the line's |
 | 9. the two headings the chair handed on (the share that is not full, then imported; L2's count) | DONE, their own sections below |
 | 9b. while waiting: the born names (probe 13) and the bracket drop as a census (probe 14) | DONE (CONFIRMED 12:26 and 12:34 UTC): 0 stored names hold the town's name in 1,800 births; a bracket drop on the line leaves 999 sentences under the old name; at ae0488ccc S2 reaches 136 of 263 bracketed people |
+| 9c. while waiting: the moved line's own controls, the voices, the bracket drop by the ids, odd new names | DONE (CONFIRMED 12:59 to 13:57 UTC): the new line fce944924 has the old line's births and reds; a person's rename moves no voice there; the baselines K12-S5's counts are set beside |
 | 10. the delta read and the second final | **WAITING for the chair's new tip.** The plan is the section "THE DELTA READ ON THE NEW TIP"; its runners are written. The container and the harness are kept |
 
 **Ended after the final went, and agreeing with it (CONFIRMED 11:47 UTC; `tools/run-after-queue.sh.txt`):**
@@ -550,6 +551,37 @@ Rows: `results/unbracket-{line-b340f50a0,tip-ae0488ccc}-{C,V}.jsonl`; sums by `t
 | the old name left in a quote or a signature; in the printed quotes (`printedQuotesOf`, the PDF's data: 1,161 read) | 0; 0 |
 
 - So on the line a person's rename moves no voice and the signature follows it. The new tip must show the same row for row: it is in `delta-probes.sh`.
+
+## THE NEW LINE fce944924: ITS OWN CONTROLS, AND THE BASELINES THE TIP IS SET BESIDE (CONFIRMED 13:03 to 13:57 UTC)
+
+**How run.** A scratch worktree of fce944924 (`/home/user/line2`, its own `npm ci`, exit 0), by `tools/prerun-line.sh.txt`, one heavy run after another; clean before and after.
+
+| the line's own control | b340f50a0 (run 10:23 to 11:47 UTC) | fce944924 |
+|---|---|---|
+| the births' sha1, C and V | | **900 of 900 and 900 of 900 equal to b340f50a0's**: the voices moved no birth (`results/births-line-fce944924-*.jsonl`) |
+| `npm run build` | exit 0 | exit 0 |
+| the first paint, raw / gzip / Brotli | 1,205,770 / 384,763 / 322,918 | 1,205,772 / 384,748 / 323,068 (`results/first-paint-line-fce944924.txt`) |
+| `tests/build` under `VERIFY_DIST=1` | 13 failed, 609 passed, 6 skipped (69 files) | 13 failed, 618 passed, 6 skipped (72 files): the SAME 13 titles |
+| `tests/lint` whole | 3 of 236 files and 4 of 3,454 tests fail | 3 of 237 files and 4 of 3,462 tests fail: the same 4, their whole messages equal (`diff` empty) |
+| the edit-corpus ratchet | 3 failed, 5 passed | 3 failed, 5 passed: the same messages (`diff` empty) |
+
+- So a tip that merges fce944924 owes: the births equal to these, the first paint's growth counted from 1,205,772, and these reds and no other.
+
+**The bracket drop, counted by the ids** (probe 14 as extended for K12-S5; `tools/analyze-unbracket2.mjs.txt`; `results/unbracket-analysis2.json`; rows `results/unbracket-{line-fce944924,tip-ae0488ccc}-{C,V}.jsonl`). "Other people's" is counted two ways that need no reading of the text: the sentences of an edge that does not hold the renamed person as an end, and the goals keyed by id to anyone else. "Own" is the 1,008 sentences of the edges that do hold the person.
+
+| 263 people, 128 towns | the line fce944924 | the old tip ae0488ccc | K12-S5 asks of the new tip |
+|---|---|---|---|
+| the drop: sentences under the old bracketed name, of 999 | 999 | 2 | about 0 |
+| the drop: other people's edge sentences / goals moved | 0 / 0 | 0 / 0 | 0 / 0 |
+| the put-back: byte for byte | 262 | 50 | COUNTED |
+| the put-back: other people's edge sentences / goals moved | 0 / 0 | **117 / 148**, for 136 people | **0 / 0** |
+| the second rename: other people's edge sentences / goals moved | 0 / 0 | **117 / 148**, for 136 people in 93 towns | **0 / 0** |
+| the second rename: the person's own 1,008 edge sentences: under the old bracketed name / the bare base alone / the new name | 1,001 / 0 / 0 | 2 / 0 / 999 | COUNTED: what stays under the bare base is what K12-S5 calls left behind |
+| the second rename: the 158 goals keyed to the person: still under the base / under the new name | 158 / 0 | 0 / 158 | 0 / 158 |
+
+- **What I will judge with it** (the chair's words: "whether what is left behind in that corner is still a fault a DM sees more than the line's"). On the line the person's sentences stay under the old BRACKETED name, which no one else holds: stale, but it still names one person. A sentence left under the BARE BASE names a base the namesake still carries ("Itzel Hau and Venus Woman Balam ..." beside "Itzel Hau (the innkeeper)"), so a reader may take it for the other woman. If the tip leaves many own sentences so, it is worse than the line's in kind, though the edge's own ids say whom it means (the column "the bare base alone" where the edge holds no namesake).
+
+**The later mention under odd new names** (probe 16, `tools/zz_r124d_odd.test.js.txt`: eleven renames on C dp-thorp-109 through the store; `results/odd-{line-fce944924,tip-ae0488ccc}.jsonl`). The old tip's rows are the faults already sent, seen again: the later mention stays in all eleven ("...; Weber needs the fence's silence ..."); "Old Gregor Weber" writes "Leave Old Old Gregor Weber with no power left to do them harm."; "Gregor Weber (the elder)" writes "Gregor Weber (the elder) the elder's seal". ONE MORE FORM of S1, on the way BACK: "Gregor Weber" renamed "Weber" and back writes "Leave **Gregor Gregor Weber** with no power left to do them harm." The line moves no sentence and comes back byte for byte in all eleven.
 
 ## READ AHEAD: THE BUILDER's BRANCH AT 8b640c383 (13:03 UTC; NOT THE TIP; NOTHING HERE IS A FINDING)
 
