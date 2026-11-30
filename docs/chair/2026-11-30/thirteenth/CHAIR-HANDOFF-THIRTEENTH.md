@@ -583,3 +583,12 @@ SEATS: seven active. WAITING FOR A SEAT: 127b's builder; 124e's (after 124b land
   1,800: the fact flips on 19 births (every "Creditor's Representative"), a quote moves on 3. A fault of its own page
   harness found and re-run (10 of 1,705 lines were no move). For the identity re-read: `spatial/cultureDistance.js`
   compares two towns' `governingName` at pulse time (to K8-INVENTORY, a pulse-time limit).
+- 12:41 UTC on 2026-11-30: **K12-S5: K12-S4's DO-NOTHING RULE NARROWED, on READER 124d's census** (probe 14, notes 6f2a5fc7c: every bracketed
+  person of C and V, 263 people in 128 towns, the bracket dropped through the store). The commonest rename into "a name
+  another entity holds in a printed form" is a DM DROPPING A BRACKET beside a bracketed namesake; with the do-nothing rule
+  there the DM would read the removed bracket in 999 sentences (the line's column), and it is not needed for safety (the
+  drop moved 0 of the namesake's at ae0488ccc; the NEXT run broke: S2, there 136 of 263 people in 93 towns, not two towns).
+  **RULED:** the do-nothing rule fires only where the new name equals another entity's FULL stored name; a bracket drop
+  runs the cascade; after it S2's fail-closed rule governs later renames (another person's sentences rewritten must be 0;
+  the renamed person's own ambiguous leaves left behind and the put-back's restored share are counted and named for the ids
+  point, not promised). The reader's own permission check refused one command of its own (a script with `rm -f`): it stands.
