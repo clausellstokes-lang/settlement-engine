@@ -1,27 +1,24 @@
-# CULTURE-TITLES 2: STATE at 11:47 UTC on 2026-11-30 (`date -u`). BUILDING 127 PROPER under the chair's ruling 127-2 (10:16 UTC)
+# CULTURE-TITLES 2: STATE at 13:05 UTC on 2026-11-30 (`date -u`). BUILDING 127 PROPER (rulings 127-2 to 127-5)
 
-## LANDED AND PUSHED (CONFIRMED: each red first, each mutant run and red, each pin re-pointed by meaning and named)
-- **U1, the red tests** (75a2b3356, 394022c68). Arm A: `tests/data/cultureTrueFallbacks.test.js`. Arm B: `tests/components/cultureTrueGrid.{owner,players}.test.jsx` plus `.shared.mjs`. The frozen words: `tests/helpers/cultureTrueWords.js`.
-  - Arm A was red at its base: 14 assertions.
-  - Arm B was red on the owner's page in 24/24 towns, and on the players' page in 16 towns plus 1 warm-up flake (since fixed).
-- **U2, the honorific pools** (6621eab35). 0 births. The mutant ("Vicar" restored) reds arm A (1).
-- **U5, the house-name seam** (89d87abda; its phone-floor pin is 09eb932d5).
-  - 199 births, all NPC goal text.
-  - Two words differ from the ruling, forced by the collision guard: "Lord's overseer" and "Monastic house".
-- **U6a, the income seam** (464e608a4). 0 births, 4 print sites.
+## LANDED AND PUSHED (CONFIRMED: red first, mutant run red, pins re-pointed by meaning and named)
+- **U1**, arm A and arm B (75a2b3356, 394022c68), plus arm B's shrink-only allowances (103b52dc8): 17 entries; 127b 1, 127c 16.
+- **U2**, the honorific pools (6621eab35).
+- **U4**, the Faith tab (c53514eec). The register was moved by hand under 127-4: 4 out, 3 in.
+- **U5**, the house-name seam (89d87abda; its phone-floor pin 09eb932d5). 199 births.
+- **U6a**, the income seam (464e608a4).
+- **U3 (i)**, the birth matchers read the face key (9d0eb9b1c, 69cbc5d42). 11 sites. With the forms unchanged, births are byte-equal 1,800/1,800.
 
-## BUILT, NOT COMMITTED, waiting on a ruling
-- **U4, the Faith tab.** `faithReading.js` and `registeredWords.js`, plus 8 re-pointed pins and a new spare test. Green except the presumed-things register: 4 stale rows and 3 fresh re-worded lines, which the door will not bank. A by-hand bank was asked of the chair at about 11:15.
+## HELD, waiting on the chair
+- **U3 (ii), the six forms.** Uncommitted in the tree (`holderTitleForms.js`). 984 births move. 5 towns move beyond the phrases, all relationship prose, because the ties' draw door reads the printed "(the chief priest)" (`clergy`). STOP sent at about 12:55; I recommend r1.
+- **U6b, the government names: STOP.** "Church Council" and "Ecclesiastical Council" are inside 4 edge bundles (`supabase/functions/_shared/*Bundle.js`). Sent at about 12:30.
+- **U6a's walker row** ("Temple Tithes & Rents") was asked at about 12:05.
 
-## STOPPED / ASKED
-- **U3, the mint forms (Q-F): STOP.**
-  - 984 births move, as predicted, but 551 towns move BEYOND the phrase.
-  - Cause: birth matchers read `card.role` ("priest" scores +10 in `npcStructure.js:517`; `crisisCast.js`; `roleCategory.js`).
-  - The patch is in the scratchpad (`u3-mintforms.patch`). Options a1–c were sent; I recommend a1.
-- **U6b, the government names.** They print in 526 line shapes in 45 towns. I recommend a key rename at birth with aliases (g1). Sent at 11:45.
+## MEASURED
+- First paint at b340f50a0: 1,205,770 B raw (my BFS over dist, which is `vendorPdfLazy.test.js`'s own; tool `closure.mjs` in the scratchpad).
+- Pre-existing reds at b340f50a0 (not mine): goldens, pinned corpora, hookThemeDraws, institutionBudgetPromise, proseComposed, the lighting census, dossierProseManifest, safetyReaderBytes.
 
 ## NEXT
-Arm B on the current tree (running). The chair's three rulings. Then: goldens named, first paint against b340f50a0, `TIP? 127 <sha>`.
+The rulings. Then: merge the line (ask the chair for its hash); arm B walks the voices' quotes; first paint at the tip; `TIP? 127 <sha>`.
 
 ---
 
