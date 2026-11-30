@@ -647,3 +647,16 @@ SEATS: seven active. WAITING FOR A SEAT: 127b's builder; 124e's (after 124b land
   (a) and 6d's rule decide. The reader refused its own fallback on the chair's reason and carried it further than the
   chair had. Also by the reader: the page with a row gone prints no empty heading and no total; client-only is true of
   LL-7 and LL-11 as built.
+- 13:11 UTC on 2026-11-30: **THREE ANSWERS FROM THE LEAK's READER, RULED.** (1) **THE ORDER OF THE OWNER's STEPS (its execution, 48 edited
+  towns): THE SITE FIRST, THEN MIGRATION 204, NEVER THE REVERSE, back to back.** The new site on the old functions is never
+  worse than today. The OLD site on the new functions cannot read 204's bare edit records: it prints the ENGINE's line where
+  the DM typed his own (the "backed by" line 48 of 48 towns; the crisis cast 25 of 25) and an importer's Revert wipes an
+  imported edited field (4,446 of 4,446): a tab left open across the deploy shows this until reloaded. Into OWNER-REQUEST;
+  the reader is asked whether a small change to the bare record would let an old client print the DM's line without any
+  original or date. (2) **LL-SIZE-1 AMENDED: THE BYTES ARE BOUGHT BACK FIRST (unit 6k).** The +867 B of first paint are not
+  the veil (all lazy) but `domain/userEdits.js` (+68 lines, eager through the store); only the bare Revert must be eager:
+  `fillBareEditRecords` and `editedValueOf` move to a module only lazy code imports; 6s then re-records only what is
+  still over (the worker's +1 B). `userEdits.js` is an edge bundle's input: the bundles are rebuilt ONCE MORE by the chair
+  at the branch's true end. (3) "Published or not" on a campaign share is the share's meaning, under-told: one sentence on
+  the share's option and a line in the note. **THE OWNER's VETO LIST GAINS TWO NEW SENTENCES ON THE SHARE SCREEN** (the
+  party link's; the campaign share's), as they ship, in OWNER-REQUEST.md.
