@@ -845,3 +845,10 @@ SEATS: seven child seats active and four shard helpers; the leak builders run in
 SEATS: six child seats active (PERSON-RENAME 2, READER 124d, PAGE-TRUTH 2, CULTURE-TITLES 2, POWER-CASCADE, READER
 LEDGER-LEAK 2); the leak builder inside this session. WAITING FOR A SEAT: 127b's builder (it also waits for 127's
 re-pointed matchers to land). WITH THE OWNER, FIRST: the matter put to him at 13:52 and 14:08 (asked again each report).
+
+## 14:42 UTC: THE EMPTY-PUSH TRAP (READER LEDGER-LEAK 2's finding; the chair read the hook and it is so)
+A lane push with nothing to push hands the hook no ref and runs the WHOLE check inside it. The reader fell in at
+14:27, killed it at 14:35, found nothing damaged. The rule is in COMMON-THIRTEENTH.md (compare `ls-remote` with HEAD
+before every push; no commit during a push) and was sent to every seat. FILED FOR THE LINE (a later unit, the owner's
+veto): the hook should exit 0 on a push with no ref; today's text says "a push with no ref at all" takes the whole
+check on purpose (the owner's word of 2026-11-12), so the chair does not change it without him.

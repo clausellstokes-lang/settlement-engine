@@ -31,3 +31,13 @@ You need not read `docs/OPERATING_STANDARD.md` or the handoff files CLAUDE.md po
 10. **A refusal by your own permission check stands:** say which command and the reason, and try nothing in its place.
 11. A READER changes no source and no test, gets no reasons beyond its files, and also judges the chair's rulings it meets
     (say plainly where a ruling is wrong).
+
+## RULE ADDED 14:42 UTC 2026-11-30 (found by READER LEDGER-LEAK 2; read by the chair in `.husky/pre-push`)
+THE EMPTY PUSH RUNS THE WHOLE SUITE INSIDE THE HOOK. The hook takes the fast lane path only when git hands it at
+least one ref and every ref is `refs/heads/lane/*`. A push that is ALREADY UP TO DATE hands it no ref, so it runs
+`npm run check` whole, inside the hook. And a commit made WHILE a push's hook runs can be carried by that push, so
+the next push is empty. THEREFORE, every seat and the chair:
+ 1. before every push: `git ls-remote origin <my branch>` against `git rev-parse HEAD`; if they are equal, DO NOT PUSH;
+ 2. no commit while a push is in flight;
+ 3. if you fell in: kill the push and its children, then check HEAD, the refs, `git config --list --local`
+    (`core.bare`, `user.name`) and the tree, and tell the chair what you found. Change no config yourself.
