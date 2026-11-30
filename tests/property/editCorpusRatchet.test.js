@@ -748,7 +748,12 @@ describe('the edit corpus ratchet: the re-entry seam and the merge over the 63-r
     // ALLEGIANCE-CAR4 (2026-11-09, 03ff59084 THE GOALS REBUILT, measured by import): [21, 12] -> [21, 14], the card's
     // `goal.short` and `goal.long` rows (npcs[].goal.*: the goal families name the people a goal binds; the durable join is
     // goal.intent.*.target.id) declared non-cascaded for a PERSON rename, owner-gated prose; neither declares `readable`.
-    expect([FACTION_NON_CASCADED.length, NPC_NON_CASCADED_SURFACES.length]).toEqual([21, 14]);
+    // K12 (point 124d, 2026-11-30: the owner left K12 to the chair by name, and the chair decided the town's rule,
+    // docs/chair/2026-11-28/twelfth/OWNER-ANSWERS-2026-11-30.md on lane/chair-2026-11-08): [21, 14] -> [21, 2], a SHRINK. The
+    // person's generated sentences and the prominent tie (twelve paths) cascade by `townRename.js :: personNameRewrite` (the
+    // town's shields and do-nothing rule; the DM's own words never) and move to NPC_SENTENCE_SURFACES; the contact sentence
+    // and the coherence receipt stay non-cascaded.
+    expect([FACTION_NON_CASCADED.length, NPC_NON_CASCADED_SURFACES.length]).toEqual([21, 2]);
     expect(declaring(FACTION_NON_CASCADED).length + declaring(NPC_NON_CASCADED_SURFACES).length).toBe(0);
     const importers = srcModules()
       .map((rel) => ({ rel, clause: /import\s*\{([^}]*)\}\s*from\s*'[^']*factionRename\.js'/s.exec(readFileSync(resolve(ROOT, 'src', rel), 'utf8')) }))

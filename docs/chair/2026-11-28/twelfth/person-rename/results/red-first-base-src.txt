@@ -1,0 +1,45 @@
+# 124d RED at 8b450f0a5's src (tests only), 02:34 UTC 2026-11-30
+     × (a) the written record still holds the person: the rename lands on it, its sentences moved, in one act 74ms
+     × (c) the DM's words on the written record stay as typed; the engine's original follows 2ms
+     × V dp-city-21, a bracketed name: no stored sentence keeps the old name, in either form 21ms
+     × C dp-town-2, a plain name: no stored sentence keeps the old name 4ms
+     × THE NAMED EXCEPTION to the byte-for-byte rename back: a sentence that wrote a bracketed name's FULL possessive comes back STRIPPED 2ms
+     × a DM-EDITED home keeps its field and its ledger value as typed; the engine's original follows (both towns) 13ms
+     × a revert prints the engine's sentence under the new name; the DM's words name the old one until the DM changes them 1ms
+     × the Library's immutable form keeps the DM's words too, and moves the settlement root's originals on a copy 1ms
+     × a LIFECYCLE "New X" after the owner's rename of the town: a person's rename moves the person's sentences and none of the town's 8ms
+     × the SHARED page's projection (toPublicSafe, both modes) of the renamed town carries no old name 236ms
+     × C: the old name prints nowhere; the new one prints 137ms
+     × V: the old name prints nowhere; the new one prints 197ms
+     × every path holding a faction, house or person name is declared by its ledger 7ms
+ FAIL  tests/domain/npcRename.test.js [ tests/domain/npcRename.test.js ]
+TypeError: NPC_SENTENCE_SURFACES is not iterable
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/foundry/personRenamePrints.test.js > K12: a renamed person's town prints the new name in the PDF's view model and the Foundry zip > C: the old name prints nowhere; the new one prints
+AssertionError: C: the view model the PDF draws: expected true to be false // Object.is equality
+ FAIL  tests/foundry/personRenamePrints.test.js > K12: a renamed person's town prints the new name in the PDF's view model and the Foundry zip > V: the old name prints nowhere; the new one prints
+AssertionError: V: the view model the PDF draws: expected true to be false // Object.is equality
+ FAIL  tests/domain/crisisRenameCascade.test.js > the whole-record walk: a future writer cannot add an undeclared name path > every path holding a faction, house or person name is declared by its ledger
+TypeError: NPC_SENTENCE_SURFACES is not iterable
+ FAIL  tests/domain/personRenameReachesSentences.test.js > K12: the person's rename reaches the generated sentences (the town's rule) > V dp-city-21, a bracketed name: no stored sentence keeps the old name, in either form
+AssertionError: V: the full old name left: expected [ …(7) ] to deeply equal []
+ FAIL  tests/domain/personRenameReachesSentences.test.js > K12: the person's rename reaches the generated sentences (the town's rule) > C dp-town-2, a plain name: no stored sentence keeps the old name
+AssertionError: C: the full old name left: expected [ …(5) ] to deeply equal []
+ FAIL  tests/domain/personRenameReachesSentences.test.js > K12: the person's rename reaches the generated sentences (the town's rule) > THE NAMED EXCEPTION to the byte-for-byte rename back: a sentence that wrote a bracketed name's FULL possessive comes back STRIPPED
+AssertionError: expected 'Mira Solt keeps Masao Deng (the brewe…' to be 'Mira Solt keeps Odalric Venn\'s books.' // Object.is equality
+ FAIL  tests/domain/personRenameReachesSentences.test.js > K12: the DM's own words are never rewritten (the town's rule, K2-3 (A)) > a DM-EDITED home keeps its field and its ledger value as typed; the engine's original follows (both towns)
+AssertionError: V secret.what: the engine's original follows the rename: expected true to be false // Object.is equality
+ FAIL  tests/domain/personRenameReachesSentences.test.js > K12: the DM's own words are never rewritten (the town's rule, K2-3 (A)) > a revert prints the engine's sentence under the new name; the DM's words name the old one until the DM changes them
+AssertionError: the generated sentence on the same card follows: expected 'Aldis Vane sells manifests.' to be 'Odalric Venn sells manifests.' // Object.is equality
+ FAIL  tests/domain/personRenameReachesSentences.test.js > K12: the DM's own words are never rewritten (the town's rule, K2-3 (A)) > the Library's immutable form keeps the DM's words too, and moves the settlement root's originals on a copy
+AssertionError: expected 'Aldis Vane holds the granary keys.' to be 'Odalric Venn holds the granary keys.' // Object.is equality
+ FAIL  tests/domain/personRenameReachesSentences.test.js > K12: the cases READER 124c named NOT CHECKED > a LIFECYCLE "New X" after the owner's rename of the town: a person's rename moves the person's sentences and none of the town's
+AssertionError: the person's old name left: expected [ …(5) ] to deeply equal []
+ FAIL  tests/domain/personRenameReachesSentences.test.js > K12: the cases READER 124c named NOT CHECKED > the SHARED page's projection (toPublicSafe, both modes) of the renamed town carries no old name
+AssertionError: V full=false: the old name: expected true to be false // Object.is equality
+ FAIL  tests/store/personRenameDuringAdvance.test.js > K12: a person's rename that meets an advance's write in its await > (a) the written record still holds the person: the rename lands on it, its sentences moved, in one act
+AssertionError: expected 'Outlast every rival of Aldis Vane' to be 'Outlast every rival of Wren Ashdown' // Object.is equality
+ FAIL  tests/store/personRenameDuringAdvance.test.js > K12: a person's rename that meets an advance's write in its await > (c) the DM's words on the written record stay as typed; the engine's original follows
+AssertionError: expected 'Aldis Vane holds the granary keys aft…' to be 'Wren Ashdown holds the granary keys a…' // Object.is equality
+ Test Files  5 failed (5)
+      Tests  13 failed | 13 passed (26)

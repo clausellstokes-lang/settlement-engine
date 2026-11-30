@@ -21,6 +21,7 @@ import {
   FACTION_RENAME_SURFACES,
   NON_CASCADED_SURFACES,
   NPC_NON_CASCADED_SURFACES,
+  NPC_SENTENCE_SURFACES,
   NPC_RENAME_SURFACES,
   applyFactionRenameToSettlement,
   applyNpcRenameToSettlement,
@@ -283,7 +284,7 @@ describe('the whole-record walk: a future writer cannot add an undeclared name p
     const ledgers = {
       faction: new Set([...FACTION_RENAME_SURFACES, ...NON_CASCADED_SURFACES].map((row) => row.path)),
       house: new Set([...INSTITUTION_RENAME_SURFACES, ...INSTITUTION_NON_CASCADED].map((row) => row.path)),
-      person: new Set([...NPC_RENAME_SURFACES, ...NPC_NON_CASCADED_SURFACES].map((row) => row.path)),
+      person: new Set([...NPC_RENAME_SURFACES, ...NPC_SENTENCE_SURFACES, ...NPC_NON_CASCADED_SURFACES].map((row) => row.path)), // K12: and the person's sentences
     };
     /** @type {Map<string, string>} */
     const undeclared = new Map();
