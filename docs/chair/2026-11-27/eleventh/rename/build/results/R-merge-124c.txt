@@ -65,3 +65,9 @@
 - FOUND, NOT MOVED: TCD-1's cite was already stale before this lane. The `faction?.id` read it describes stood at rulingPower.js:236
   at 8b450f0a5 and :259 at 912d98302, and stands at :260 now; 225 named a comment line on every tree. The same holds for the TCD-1
   comment in tests/lint/observedShapeReaders.walker.test.js:57 (re-pointed 225 -> 226 in f4049080b). For the chair: point both at :260?
+
+## TCD-1 RE-POINTED BY MEANING (the chair's ruling of 04:44 UTC: "a citation names the read, not the line number it once had")
+- The faction?.id read TCD-1 describes: rulingPower.js:236 at 8b450f0a5, :259 at 912d98302, :260 now (and at 71c9d87b2, whose edit of
+  rulingPower.js keeps its line count). The cite named :225 on every tree (a comment line), then :226 after 522ff930b / f4049080b.
+- scripts/mutation-coverage-manifest.json, the row rationales["observed-shape-readers-controls-executed-2026-08-07"], by its door
+  (the row edited, its test): ":226" -> ":260"; tests/lint/observedShapeReaders.walker.test.js:57 (comment): ":226" -> ":260".
