@@ -685,3 +685,37 @@ SEATS: seven active. WAITING FOR A SEAT: 127b's builder; 124e's (after 124b land
   each as ruled). **LEDGER-LEAK REBUILD 5** (a fresh Opus builder inside this session) builds 6i and 6m; a sixth seat takes
   6k, 6f, 6s; then the chair: the edge bundles once more if an input moved, the third whole check run directly, the push,
   the reader's whole word.
+
+## FOUR REPORTS RULED AND THE CHECK-IN AT 13:29 UTC on 2026-11-30
+- **THE OLD-CLIENT WINDOW STAYS NAMED** (the leak's reader executed three record shapes on 24 edited towns: the one that
+  lets an old client print the DM's line and not wipe on Revert puts the `originalValue` key back on every channel, 2,131
+  keys, and changes what "bare" means through the whole cure). The site first, then 204, back to back; reload.
+- **6h AGAINST X-21, KNOWINGLY (the reader's finding; the chair's reason for LL-14 WEAKENED AND SAID SO).** X-21, the
+  owner's ruling, in the code's words: "no defaults are imposed on a page the owner already published": a gallery share
+  older than the veil runs NO veil on the public page (r2-8279: both default-hidden houses printed with descriptions),
+  by design; and an unlisted link never showed its DM a curate screen. So 6h does not mend a broken promise on a pure
+  party link: it IMPOSES the defaults on two roads where the server can never answer a mark, links and maps shared before
+  the veil included. **RULED: 6h stays in the branch as a knowing departure, put to the owner at the top of his note** (why
+  the chair recommends it: a campaign map's member towns are public shares whose curate screen shows the defaults closed;
+  hiding errs safe; what a DM loses; how to drop it: revert its one commit, proven revertable alone), with a third count
+  query (public shares with no `$veil` key). The reader holds the built 6h to its own tests (the projection in the view,
+  not inside `fetchGalleryMap`, which the map import also calls). `UNITS-REMAINING.md` items 15 to 18.
+- **K8-18: two holes in K8-17's guard, tests before the landing** (READER 124b 2's mutants: `??` to `||` passes 77 of
+  77; the kind read for any crisis passes): a stored `dmCreditor: false` under the born creditor's name is not the body;
+  a stored `true` asked of `religious_conversion` does not answer; tests only. THE CURE HOLDS AT eff69dc72 by the
+  reader's runs (none of the 24 view-time atoms turns under a rename on 1,800; births 0 of 1,800 differ; sizes to the byte).
+- **127-9: 127-8 WITHDRAWN on the seat's own correction.** The five towns were not the draw door: the tie draw hashes a
+  card's NAME, and a shared name carries its title; `tieKeyName` maps the six forms back to the face (1058b9c47, births
+  byte-equal); with the forms 984 births move and 0 towns move beyond the phrases. U2 declared birth-moving (132 villages,
+  a woman priest's tie role "the priestess", nothing else; its pin had been red since U2 and was missed).
+
+| lane | tip on origin | state |
+|---|---|---|
+| THE LINE | fce944924 | 126b landed; CI read: no job newly fails |
+| 124b | eff69dc72 | LAND TIP; K8-18's two tests owed (tests only); shards LAND124B running on 71b7c451f (no result branch yet); READER 124b 2 (54135e795) on the delta and FINAL |
+| 124d | 85c91efa2 | S1 to S4 built; S5 and T2 owed; then the merge onto eff69dc72 (or 124b's last tip), ONE tip |
+| READER 124d | e47e5a37d | FINAL on ae0488ccc given; holds for the new tip |
+| 128 | f55ac1bc2 | U4's run and the governing suites; "128 U1 U2 U4 BUILT" expected about 13:30 UTC |
+| 127 | e1c7c5ddc | U1, U2, U4 to U6a, U3 (i) and the tie key done; the forms commit, 127-6's row, U6b (g1) next |
+| LEAK | 86ef32033 | 6h built; REBUILD 5 on 6i and 6m; a sixth seat for 6k, 6f, 6s; READER LEDGER-LEAK 2 (3dc62658d): its list whole, judging the built units |
+SEATS: seven child seats active and four shard helpers; the leak builders run inside this session, one at a time.

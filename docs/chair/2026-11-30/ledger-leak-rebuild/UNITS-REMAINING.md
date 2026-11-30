@@ -123,3 +123,23 @@ never from inside a git hook. Your files; every test file naming a module you ch
 `npm run typecheck:domain:strict`; eslint on your files; the observed-shape readers gate; the migration-head check;
 registers by their OWN doors in their own commits (the lighting census needs a CLEAN tree: earlier seats refroze it in a
 clean temporary worktree of the commit and removed it after). No edge bundle rebuilt by a seat.
+
+## ADDED 13:30 UTC, FOR 6f (the reader's later findings, each executed; ruled by the chair)
+15. **6h GOES AGAINST THE OWNER's OWN RULE X-21, KNOWINGLY: SAY IT AT THE TOP OF THE NOTE.** X-21, in the code's words
+    (`galleryVeil.js :: readShareVeil`): "no defaults are imposed on a page the owner already published". A gallery share
+    older than the veil (its `gallery_member_overrides` holds no `$veil` key) therefore runs NO veil on the public gallery
+    page, by his ruling: every default-hidden house prints there with its description until its owner opens Manage and
+    saves. 6h imposes the defaults on two roads where the server can never answer a mark (the party link; a shared campaign
+    map's member page), INCLUDING links and maps shared before the veil. The note says, in plain words: that this one commit
+    departs from X-21; why the chair recommends it anyway (a campaign map's member towns are public shares whose curate
+    screen shows the defaults closed; hiding errs safe); what a DM loses (no door to show such a house to his players until
+    the share-veil work); and HOW TO DROP IT: revert 6h's one commit (give the command; prove it reverts alone with 6i and
+    6m on top: run its neighbours' tests on a scratch copy).
+16. The note's "the page itself hides them" gains the exception: a PUBLIC share older than the veil hides nothing by
+    default. A third read-only count for the owner: `select count(*) from public.settlements where is_public and not
+    (gallery_member_overrides ? '$veil');` (run under PGlite first).
+17. THE OLD-CLIENT WINDOW IS NAMED, NOT CURED (the reader executed three record shapes; the one that helps an old client
+    puts the `originalValue` key back on every channel): item 2's text stands.
+18. Hold 6h to the reader's test: the projection must sit in the VIEW, not inside `fetchGalleryMap`
+    (`store/galleryImportMap.js` calls the same fetch: a map import must still carry what it carried). If the reader finds
+    it inside the fetch, that is a cure for the seat that holds 6f.
