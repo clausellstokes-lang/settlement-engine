@@ -862,3 +862,21 @@ C dp-town-60, dp-metropolis-0, dp-metropolis-75). V not run on master. Rows on t
 docs/chair/2026-11-30/power-cascade/results/u1-master-db832c892-C-step5.jsonl.gz.
 RULING 124e-1 (vetoable): U1 on the line cures both, each held red-first; no separate master patch (cosmetic,
 undone by renaming back, no data lost); production is cured when the line reaches master.
+
+## 14:58 UTC: RULINGS ON THREE REPORTS
+124e U1 MEASURE (POWER-CASCADE, its branch af576962d): the LINE doubles. C all 900 births, 3,470 powers, 13,402
+renames: 9,954 written twice (100,507 leaves, 742 towns); 3,038 renames back not byte-equal. Cause: the four passes
+of `substituteName` run in sequence. Cure accepted as the shape: ONE regex over the text as it stood.
+RULING 124e-2: the AI copy's power rename (`applyRenameToAiData`) is cured IN U1 by the same substitution, held
+red-first; only the power kind moves there, the town and person paths byte for byte.
+LEAK, READER LEDGER-LEAK 2 ON 95ec470b3: 6i HOLDS (300 towns births equal master; 0 criminal rows at rest; by render
+exactly the criminal row's lines leave); m1 and m2 HOLD (12 of 12 mutants killed). Leak branch on origin cddc8419e (6k).
+RULING LL-16 (m1): accepted. After m1, curate Done and Refresh both rest on the saved switch reaching the dialog
+(road R8: 0 secrets stored before m1, 2 after, where the entry does not reach it); the three real mount sites are
+reactive; after 204 the server clamps at the read. Said plainly in the owner's note. For the line: the hook holds the
+saved switch itself; the dialog must not ignore the store's refusal of a whole patch. Two hand-built test cases
+(no `safetyProfile`; no `powerStructure`) go in 6n.
+RULING LL-17 (F7b ii; the OWNER'S VETO, a fourth sentence): the share screen says, after the import sentence, "It
+copies the town as it is today, not the frozen copy." Fact behind it (the reader read three places): the screen
+offers import ONLY on a frozen page, so every import is of a frozen page and every import receives today's town.
+The F7b split stands (the re-stated function is the line's unit).
