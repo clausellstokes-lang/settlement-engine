@@ -389,7 +389,10 @@ const NEW_WORDS_OPEN = /** @type {Record<string, RegisteredWord>} */ ({
   // in a shrine-only town)
   religiousHouses: {
     kind: 'thing', layer: 'P', leaf: 'faithReading.js :: faithReadingOf (hasChurch; pattern 8)',
-    words: /\breligious houses?\b|\bhouses? of worship\b/i,
+    // CULTURE-TRUE 127 (the chair's 127-2, C1): the invitation now reads "… the name of its house of worship are yours to set"
+    // (faithReading.js :: FAITH_YOURS_LINE), so ITS spare lives here, with the same scope as `temple`'s: only the invitation
+    // (a lookahead on "are/is yours/theirs to set") is spared; a claim about a house of worship still names one
+    words: /\breligious houses?\b|\bhouses? of worship\b(?! (?:are|is) (?:yours|theirs) to set\b)/i,
     atoms: ['church'], sufficient: ['institution: monastery'],
     absent: (f) => f?.faith?.hasChurch !== true,
   },

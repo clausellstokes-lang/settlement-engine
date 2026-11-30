@@ -129,7 +129,7 @@ describe('the line names the church the reading found (acceptance 2)', () => {
         const where = `${seed} · ${view.label}`;
         if (r.hasChurch && !text.toLowerCase().includes(r.churchWords.toLowerCase())) misses.push(`${where}: church "${r.churchWords}"`);
         // TAIL-CRISIS K2: re-keyed by identity: under a siege or a quarantine the access line says what keeps them from the walk
-        if (r.accessOnly && !(r.roadBarred || r.quarantined ? /the next village/ : /walk to the next village’s parish church/).test(text)) misses.push(`${where}: access`);
+        if (r.accessOnly && !(r.roadBarred || r.quarantined ? /the next village/ : /walk to the next village’s house of worship/).test(text)) misses.push(`${where}: access`);
         if (r.religiousFaction && !text.includes(r.religiousFaction.name)) misses.push(`${where}: faction ${r.religiousFaction.name}`);
         if (r.seniorCleric && !text.includes(r.seniorCleric.role)) misses.push(`${where}: cleric ${r.seniorCleric.role}`);
         // re-keyed by identity (SW-9b-B row 2c): the DM line is the owner's; the shared dossier prints it 0 times
@@ -213,7 +213,7 @@ describe('a thorp with access only (acceptance 3)', () => {
     const s = accessThorp();
     for (const view of VIEWS) {
       const text = faithText(s, view);
-      expect(text).toMatch(/has no church of its own; its people walk to the next village’s parish church/);
+      expect(text).toMatch(/has no house of worship of its own; its people walk to the next village’s house of worship/); // CULTURE-TRUE 127 (the chair's 127-2, B1/C1; re-pointed by meaning: the Faith tab says 'house of worship', the facts pinned are unchanged)
       for (const re of DENIALS) expect(text, view.label).not.toMatch(re); // anchored: the walk line above is asserted in the same text
       expect(text).not.toMatch(/keeps? the faith in the thorp/); // anchored: the walk line above is asserted in the same text
     }
@@ -296,7 +296,7 @@ describe('the one faith reading, by hand', () => {
     const r = faithReadingOf({ institutions: [
       { name: 'Wayside shrine' }, { name: 'Multiple monasteries' }, { name: 'Parish churches (10-30)' }, { name: 'Cathedral (10,000+ only)' },
     ] });
-    expect(r.churchWords).toBe('a cathedral, parish churches and monasteries');
+    expect(r.churchWords).toBe('a great temple, houses of worship and monasteries'); // CULTURE-TRUE 127 (the chair's 127-2, B1/C1; re-pointed by meaning: the Faith tab says 'house of worship', the facts pinned are unchanged)
     expect(r.hasChurch).toBe(true);
     expect(r.shrine).toBe(true);
   });

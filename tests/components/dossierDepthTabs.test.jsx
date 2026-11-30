@@ -589,7 +589,7 @@ describe('FaithTab — the faith half of the warFaith desk (DESK-4)', () => {
     // The line alone: the PRIVATE DOSSIER lens is not drawn.
     expect(screen.getByTestId('faith-line').textContent).toBe(faithPanelModel(town).line.join(' '));
     // The standing message carries no call to action (chair ruling F8) and no denial.
-    expectAbsentWithAnchor(container.textContent, 'Assign a patron deity', 'A parish church keeps the faith in the village.', 'F8 call to action');
+    expectAbsentWithAnchor(container.textContent, 'Assign a patron deity', 'A house of worship keeps the faith in the village.', 'F8 call to action'); // CULTURE-TRUE 127 (the chair's 127-2, B1/C1; re-pointed by meaning: the Faith tab says 'house of worship', the facts pinned are unchanged)
     expect(faithDenialFindings(town, container.textContent)).toEqual([]);
     // And the honest-absence guarantee holds: the seat, the niches and the creed lines are
     // all absent, because there is no creed to name.
