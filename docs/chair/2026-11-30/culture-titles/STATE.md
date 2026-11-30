@@ -1,4 +1,4 @@
-# CULTURE-TITLES 2: STATE at 13:05 UTC on 2026-11-30 (`date -u`). BUILDING 127 PROPER (rulings 127-2 to 127-5)
+# CULTURE-TITLES 2: STATE at 12:58 UTC on 2026-11-30 (`date -u`). BUILDING 127 PROPER (rulings 127-2 to 127-5)
 
 ## LANDED AND PUSHED (CONFIRMED: red first, mutant run red, pins re-pointed by meaning and named)
 - **U1**, arm A and arm B (75a2b3356, 394022c68), plus arm B's shrink-only allowances (103b52dc8): 17 entries; 127b 1, 127c 16.
