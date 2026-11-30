@@ -623,3 +623,15 @@ SEATS: seven active. WAITING FOR A SEAT: 127b's builder; 124e's (after 124b land
   8a147b654 (routed by `kind.dmFace` and listed); the reader judges it there. Its own run: births at the merge against
   fce944924 0 of 1,800 differ; of the 24 atoms the voices ask at view time, `crisis body: indebted` alone turns under a
   rename (19 births): K8-17.
+- 13:02 UTC on 2026-11-30: **THE PARTY LINK, CONFIRMED BY THE READER's OWN EXECUTION through the real road** (`fetchPublicDossier`,
+  `get_unlisted_dossier`, `sanitizeDossier`, the page walked; master and the cure alike): r2-8279 prints both
+  default-hidden houses' names (4 and 3 views) AND descriptions; r2-7696 all four; the gallery page of the same towns 0 on
+  the cure. Its earlier "the default veil only" was by reading and wrong. **LL-14 (6h) STANDS. THE READER's JUDGMENT, RULED:**
+  after 6h a DM has NO door to show a default-hidden house to his own players on a party link or a campaign member page
+  (unlisted, the dialog shows the link bar alone; the server answers no overrides): a LOSS, not a leak: ACCEPTED AS THE
+  PRICE (a DM who touched nothing is today showing his players the thieves' guild and its description while his own curate
+  screen shows it closed). **THE LINK BAR MUST SAY SO:** one plain sentence at the unlisted link bar (and the campaign
+  share's), pinned by a test, listed in OWNER-REQUEST.md as NEW WORDS FOR THE OWNER's VETO. The whole fix (both functions
+  answer the row's veil record; the unlisted state gets the curate door) is the line's share-veil work. Third road, as the
+  screen itself says: an import of a shared town or map carries the record unveiled. The reader's queue had delayed seven
+  of the chair's messages to 12:55 (nothing lost).
