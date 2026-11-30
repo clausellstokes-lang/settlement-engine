@@ -1040,3 +1040,21 @@ namesake 0 after the drop, the put-back and the second rename; put-back 262 of 2
 other people 0/0; births 1,800 of 1,800 equal to the line's; first paint +892 raw / +547 gzip / +273 Brotli;
 77 stale leaves keep the old bracketed name after a drop (named for the ids point).
 PASSED to READER 124d (Fable; its one judgement) and to four Sonnet shards LAND124D (prompts/SHARD-LAND124D-k.txt).
+
+## 16:42 UTC: READER 127's FINAL: DOES NOT STAND ON 78bb04c47. RULING 127-17.
+Its record: lane/reader-127-2026-11-30 at 38deead58, reader-127/FINAL-READER-127.md. Eight findings, all confirmed:
+1 and 2 (the stoppers, 127-13/14/15); 3 rules that read the PRINTED role (`crisisHooks.js:371-376`: a hospitaller
+cannot fill the healer slot; bar8People); 4 `npcAgency.js :: inferRoleArchetype` not re-pointed (1,493 cards in 937
+towns change campaign archetype; every bishop becomes a ruler); 5 the woman priest's card against her ties; 6 saved
+towns print the new honorific beside the old title (37 of 60); 7 the general face key moves older forms
+(`sovereignOf` false to true on C dp-hamlet-2); 8 all 553 midwives print "Birth-Attendant". Mutants 15 of 18 killed
+(M12, M14, M15 survive). Births (1) re-derived: 1,107 / 43 / 0 as the builder said. Edge functions (8): nothing
+rejects a new name.
+THE READER ON THE CHAIR'S RULINGS: 127-3 too narrow; 127-5's condition unmet; 127-11 too wide (part of the move is
+semantic); 127-2 Q-F blind to findings 2, 6, 8. ACCEPTED.
+RULING 127-17: findings 3, 4, 6, 7, 8 and the three mutants cured in the ONE tip with 127-13 to 127-16, red-first:
+every rule that asks an office asks the FACE KEY, never printed words (one guard); 0 cards change archetype against
+the line; a saved title prints its own old honorific; no older form's class moves; an untabled face prints as at
+the base. Then READER 127 judges the delta and four shards run again.
+124d: its tip went to READER 124d at 16:40; shards LAND124D seated: session_01FbPLbfYdPzyMHL9hetnSJF,
+session_01FbPLbcEJk552jVWwxMAoZh, session_01FbPLbctozrwYewPyD67omE, session_01FbPLbc5CJmTpC9c3RegGZ3 (Sonnet).
