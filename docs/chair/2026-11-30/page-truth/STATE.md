@@ -1,4 +1,4 @@
-# PAGE-TRUTH 128: STATE (PAGE-TRUTH 2, seated 07:56 UTC on 2026-11-30; this file updated 13:34 UTC, `date -u`)
+# PAGE-TRUTH 128: STATE (PAGE-TRUTH 2, seated 07:56 UTC on 2026-11-30; this file updated 14:22 UTC, `date -u`)
 
 The predecessor's STATE at the stop is at 82e20ba4e (`git show 82e20ba4e:docs/chair/2026-11-30/page-truth/STATE.md`): the
 rulings it built under, the units' design, and the measure-first finding for U4. This file carries the seat's state now.
@@ -38,6 +38,13 @@ The order after BUILT:
 - (4) U6, from READER VOICES 4 §34 (`origin/lane/reader-voices-3-2026-11-29`): `OutputContainer.jsx :: voicesAudience` and
   the session's plan memoise without the rites. Red first (edit a rite with the page mounted), the cure, the mutant.
 - Then 128b, then `TIP? 128 <sha>`.
+
+## The chair, 14:20 UTC: THE LINE MOVED AGAIN
+`lane/join-2026-11-14` = 08bbea4e7253a926ee1124e162387717fe0ac5a8 (the voices, 126b and 124b). The merge for U3, U5 and U6
+takes 08bbea4e7, NOT fce944924.
+
+## Typechecks (CONFIRMED, the pre-push hook at 13:35 UTC on the tip worktree)
+typecheck:ratchet 167 of a ceiling of 167, typecheck:domain:strict 1113 of 1113, `eslint src/ tests/ scripts/` exit 0.
 
 ## Running / next (UNVERIFIED until done)
 1. The measure: the base, U2, U1 and U4 are all DONE (UNIT-PROOFS.md; runs in `measure/`).
