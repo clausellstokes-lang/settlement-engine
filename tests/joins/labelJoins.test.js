@@ -67,6 +67,14 @@ const SCAN_DIRS = ['src/generators', 'src/domain'];
 // de-obfuscated reality; these revealed sites remain id-join conversion
 // candidates, and the shrink-only rule holds from the new baseline.
 const FROZEN_LABEL_JOINS = Object.freeze({
+  // ONE SITE ADDED 2026-11-30, "6c" of the ledger-leak cure (the chair's ruling: one site, with
+  // its reason). The gallery veil must withhold a chain that only a hidden house works, by the
+  // PRODUCT's own processor join — whose legacy branch IS the frozen 12-character-prefix rule —
+  // and the domain may not import src/generators (domainGeneratorsBoundary). So the join is
+  // spelled once in the veil (veilWithheld.js :: houseWorksProcessor) and pinned EQUAL to
+  // institutionMatchesProcessor by tests/security/veilProcessorJoin.test.js: it adds no new
+  // join LOGIC, it mirrors the one this register already banks in computeActiveChains.js.
+  'src/domain/display/veilWithheld.js': 1,
   'src/domain/worldPulse/institutionLifecycle.js': 1,
   'src/generators/aiLayer.js': 2,
   'src/generators/cascadeGenerator.js': 2,

@@ -29,7 +29,8 @@
  * Pure over a projection the caller owns (it mutates that copy and nothing else).
  */
 
-import { catalogIdForName } from '../../data/institutionalCatalog.js';
+import { catalogIdForName, institutionalCatalog } from '../../data/institutionalCatalog.js';
+import { isMaterializedCustomContent } from '../content/customContentSemanticAuthority.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 
@@ -126,6 +127,61 @@ export function withholdComposedFields(s, removedTexts, minLength) {
 function patternNamesHouse(p, h) {
   if (typeof h.name === 'string' && p.toLowerCase() === h.name.toLowerCase()) return true;
   return typeof h.catalogId === 'string' && !!h.catalogId && catalogIdForName(p) === h.catalogId;
+}
+
+// ── 6c: THE PRODUCT's PROCESSOR JOIN, SPELLED HERE ───────────────────────────────────
+// A chain's processors are catalogue PATTERNS, not roster names: a hidden "Thieves' guild
+// chapter" works the pattern "Thieves' guild (powerful)" by catalogue id. The product's join
+// is `src/generators/computeActiveChains.js :: institutionMatchesProcessor`, which the
+// domain may not import (tests/lint/domainGeneratorsBoundary); it is spelled here, the same
+// three steps, and pinned EQUAL to the product's by tests/security/veilProcessorJoin.test.js.
+// The 12-character prefix is the product's frozen fuzzy rule (one site banked in
+// tests/joins/labelJoins.test.js, with its reason).
+
+/** Every catalogue house name, once. */
+const CATALOG_NAMES = (() => {
+  /** @type {Set<string>} */
+  const names = new Set();
+  for (const tier of Object.values(institutionalCatalog)) {
+    for (const group of Object.values(/** @type {Record<string, Record<string, unknown>>} */ (tier))) {
+      for (const name of Object.keys(group)) names.add(name);
+    }
+  }
+  return [...names];
+})();
+
+/** @type {Map<string, Set<string>>} */
+const PATTERN_IDS = new Map();
+
+/** @param {string} lowerName @param {unknown} pattern @returns {boolean} */
+function prefixMatch(lowerName, pattern) {
+  return lowerName.includes(String(pattern || '').toLowerCase().slice(0, 12));
+}
+
+/** The catalogue ids a processor pattern resolves to (the product's processorPatternIdSet). @param {string} pattern */
+function patternCatalogIds(pattern) {
+  let set = PATTERN_IDS.get(pattern);
+  if (!set) {
+    set = new Set();
+    for (const name of CATALOG_NAMES) {
+      if (!prefixMatch(name.toLowerCase(), pattern)) continue;
+      const id = catalogIdForName(name);
+      if (id) set.add(id);
+    }
+    PATTERN_IDS.set(pattern, set);
+  }
+  return set;
+}
+
+/**
+ * Does this house work this chain processor pattern? The product's join, spelled (6c).
+ * @param {Rec} house @param {string} pattern @returns {boolean}
+ */
+export function houseWorksProcessor(house, pattern) {
+  if (typeof house.catalogId === 'string' && house.catalogId) return patternCatalogIds(pattern).has(house.catalogId);
+  const name = String(house.name || '');
+  if (isMaterializedCustomContent(house)) return false;
+  return prefixMatch(name.toLowerCase(), pattern);
 }
 
 const WITHHELD = Symbol('withheld');

@@ -68,7 +68,7 @@ import { deepClone } from '../clone.js';
 import { factionIdFromName } from '../../lib/entities.js';
 import { brokerageLegalityOf } from '../../data/informationBrokerageTuning.js';
 import { pruneUserEdits } from './publicSafe.js';
-import { withholdComposedFields, withholdHiddenHousesInEconomy, withholdRolesAndLevers } from './veilWithheld.js';
+import { houseWorksProcessor, withholdComposedFields, withholdHiddenHousesInEconomy, withholdRolesAndLevers } from './veilWithheld.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {{ address: string, hidden: boolean }} VeilDelta */
@@ -791,7 +791,8 @@ export function applyVeil(publicSettlement, veil) {
 
   // What the record ALSO states of what was just hidden (LL-8, LL-7, LL-11; veilWithheld.js).
   withholdComposedFields(s, removedTexts, VEIL_LIMITS.hiddenTextMin);
-  withholdHiddenHousesInEconomy(s, hiddenHouses, recs(s.institutions));
+  // 6c: a chain a hidden house works (by the product's join) and no shown house works goes too.
+  withholdHiddenHousesInEconomy(s, hiddenHouses, recs(s.institutions), { worksProcessor: houseWorksProcessor });
   withholdRolesAndLevers(s, hiddenHouses, cardsOf(s, 'npc'));
 
   // Groupings last (a tab remover sees the cards already trimmed).

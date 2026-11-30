@@ -397,6 +397,21 @@ describe('LL-7 and LL-11: the names of roster houses hidden whole, and nothing e
     expect(out.economicState.incomeSources.map(r => r.source)).toContain("Thieves' Guild Revenue");
   });
 
+  it('6c: a chain a hidden house works by the product\'s join (no name in common) goes; one a shown house also works stays', () => {
+    const town = (extra = []) => ({
+      name: 'X', tier: 'metropolis',
+      institutions: [{ name: "Thieves' guild chapter", category: 'criminal', catalogId: 'thieves_guild_chapter' },
+        { name: 'Black market bazaar', category: 'criminal', catalogId: 'black_market_bazaar' }, ...extra],
+      economicState: { activeChains: [
+        { label: 'Organised Crime', processingInstitutions: ["Thieves' guild (powerful)"] },
+        { label: 'Black market', processingInstitutions: ['Black market'] },
+      ] },
+    });
+    expect(atRest(town()).economicState.activeChains).toEqual([]);
+    const shown = atRest(town([{ name: "Thieves' guild (powerful)", category: 'trade', catalogId: 'thieves_guild_powerful' }]));
+    expect(shown.economicState.activeChains.map(c => c.label)).toEqual(['Organised Crime']);
+  });
+
   it('carryCanonicalWords and the veil passes never touch a record with nothing to carry or hide', () => {
     const s = { name: 'Plain', tier: 'hamlet', npcs: [{ id: 'a', name: 'A', role: 'r' }], economicState: { activeChains: [] } };
     const pub = toPublicSafe(s);
