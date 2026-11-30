@@ -27,8 +27,9 @@ six of READER 124b's list at 912d98302; the kind guard decides by every key the 
   errors), digit-free word names, owner page and shared page against the BORN town. Lines moved: owner 4,070 (1,104 pages), shared 225
   (179 pages). **Every one is in a ruled class; 0 residual**: the name itself (its number and article) 2,117; the doubled article
   (pre-existing) 1,866; A30 the honorific pick 112; A15 the conflict-hook pick 86; A5 the door id 54; the Tonight want's 18-word cap
-  36; the shared page's leaderless line 24. Run at ec7609175; the later commits on the same harness at 9385512e5 (152 births, every
-  size): 152 of 152 equal. Every moved line with its class: `results/R4-moved-C-V.jsonl.gz`.
+  36; the shared page's leaderless line 24. Run at ec7609175. A sample of 152 births on the same harness: 152 of 152 equal; it ran at
+  4a7766e92, NOT at 9385512e5 as I first wrote (CORRECTED in `results/R4-final.txt`). The later commits and the merge are covered by R4
+  at the merge (below). Every moved line with its class: `results/R4-moved-C-V.jsonl.gz`.
 - THE COUP ARM (the chair's condition of 20:41) at 4a7766e92, every 6th birth (360): 124 arms (on 138 the coup left the seat's name as it was, on 98 no coup could run);
   coup + rename + rename against the coup alone: shared pages 0 moved; 35 owner pages move 140 lines, every one the doubled article
   ("governed by the The ...", READER 124b's pre-existing item); the SECOND coup re-forms the same seat on 124 of 124
@@ -94,7 +95,29 @@ cloud's admit, the JSON export and import, normalizeSettlement; the gallery impo
 - Red at 912d98302 already, not cured here: the first-paint budgets (Brotli 313,994, gzip 373,999, raw 1,175,492), the engine chunk's
   909,928, the generation worker's 2,579,708.
 
-## The gates, the registers: PENDING
+## The merge of 124c (the chair, 02:24 UTC): 8b450f0a5 into the lane at 12f70f4ca (`results/R-merge-124c.txt`)
+- CONFLICTS: townRename.js's head comment only (124c's bullets and rename-back sentence taken, this lane's K2-8 (a) named limit kept);
+  wiring-census.json and the lighting baseline (the line's copies taken, each re-taken by its door: lighting 45a6ba0c7, files 3,841 ->
+  3,847, the lane's six test files; wiring cd57d136b, stamp only, 0 rows). Auto-merged: seatKeeper.js, seatKeeperDisplay.js,
+  settlementRenameHelpers.js (renameFactionImpl untouched by 124c).
+- WHAT IT MOVES: births 1,800 of 1,800 byte-equal. 124c's K10/K5 reach 277 births (a scan of every born record); R4 at the merge on
+  those and 23 others: pages equal to ec7609175's on 270; the 30 others are all K10/K5 births, moved on the born and renamed sides alike
+  (the doubled role dropped); every moved line in a ruled class, **0 residual**.
+- A LANE RED THE MERGE SHOWED: proseWiringCensus 5b (holderTable.js cites religionState.js by line; R2's three imports moved them),
+  green at 8b450f0a5; cured 6d050bd79 (79 of 79). Fifteen more comment/record citations by line moved by the lane's insertions are LISTED,
+  not re-pointed (outside the manifest): the chair's to rule.
+
+## The gates (at the merge: cd57d136b, the cure 6d050bd79)
+- typecheck:ratchet 167 (ceiling 167); typecheck:domain:strict 1113 (1113); check-observed-shape-readers, check-writer-reach,
+  wiring-census --check: exit 0. eslint over the lane's 29 changed files: clean. The walker and the kind tests: 46 of 46.
+- tests/lint whole: 8b450f0a5 four files red (proseComposed A0b, proseCorpusBytes GZIP and RAW, siteCoherenceRatchet C1); the merge the
+  same four, each alone on both trees the same tests and figures; plus proseWiringCensus (cured above). EACH FILE ALONE at 6d050bd79: below.
+- REGISTERS, each by its own door: before the merge, lighting 045ee88d8 (files 3,839 -> 3,840) and wiring d7a5e3951 (stamp); at the
+  merge, lighting 45a6ba0c7 and wiring cd57d136b (above). No shrink-only register raised.
+- tests/build (VERIFY_DIST=1) at the row: the base's 13 by name; engineChunkLazy and customContentCharsetLazy pass.
+- Dependents of the lane's src at 9385512e5 (453 files, each alone): 4 red, each pre-existing: worldFactRederive, hookThemeDraws,
+  generationForkCensus (on the earlier list) and dossierProseManifest (3 tests, identical at 677d49091 and 912d98302).
+- Alone, pre-existing: siteCoherenceRatchet C1 (the same at 677d49091 and 912d98302); exportTokenCoverage green alone (5 of 5).
 
 ## Corrections on the record
 The hours in RENAME-BUILD 3's chair messages "20:31", "20:33", "20:45", "20:55", "22:4x" and in 770c55c14's and ee17a11fd's messages were
