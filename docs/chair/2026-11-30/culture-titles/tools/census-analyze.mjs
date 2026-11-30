@@ -5,7 +5,10 @@
  * render files' own attribution, size.vocab.mjs :: attribute), and a sample of printed lines for the false-hit read.
  * A READER: imports nothing from src/.
  *
- *   node census-analyze.mjs <run dir> [samples file] > CENSUS-TABLES.txt
+ *   node census-analyze.mjs <run dir> [samples file] [held.jsonl] > CENSUS-TABLES.txt
+ *
+ * [held.jsonl]: u12-births.mjs's output with ATTRIB=1 on today's tree (the case-blind attribution of the same towns' born
+ * records); where given, the "held" columns read it instead of the render files' case-exact attribution.
  *
  * The words: census.words.mjs. A word is counted once per town per surface (a town "prints" it).
  * CULTURE-TITLES 2 (the resuming seat, 2026-11-30): added the players' page by culture, the record-field columns (a word a
@@ -19,6 +22,7 @@ import { CENSUS_WORDS } from './census.words.mjs';
 
 const DIR = process.argv[2];
 const SAMPLES = process.argv[3] || null;
+const HELD = process.argv[4] ? new Map(readFileSync(process.argv[4], 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).map((j) => [`${j.corpus}:${j.seed}`, j.held || {}])) : null;
 const readJsonl = (prefix) => readdirSync(DIR).filter((f) => f.startsWith(prefix) && f.endsWith('.jsonl')).sort()
   .flatMap((f) => readFileSync(join(DIR, f), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)));
 const owners = readJsonl('owner.').sort((a, b) => `${a.corpus}:${a.seed}`.localeCompare(`${b.corpus}:${b.seed}`));
@@ -59,16 +63,19 @@ for (const o of owners) {
     let printedOwner = false;
     for (const [surf, lines] of Object.entries(surfaces)) {
       let hit = false;
-      for (const [line, tab] of lines) {
+      for (let li = 0; li < lines.length; li++) {
+        const [line, tab] = lines[li];
+        // a "Connection:" line names a face; the line before names its house (the samples show it, to tell the house)
+        const ctx = /^Connection:/.test(line) && li > 0 ? ` ⟵ house: "${String(lines[li - 1][0]).slice(0, 70)}"` : '';
         w.re.lastIndex = 0;
         if (!w.re.test(line)) continue;
         if (surf === 'owner') {
           s.tabs.set(tab, (s.tabs.get(tab) || 0) + 1);
-          if (!hit) s.samples.push({ town: `${o.corpus} ${o.seed} (${o.culture})`, tab, text: windowOf(line, w.re) });
+          if (!hit) s.samples.push({ town: `${o.corpus} ${o.seed} (${o.culture})`, tab, text: windowOf(line, w.re) + ctx });
         }
         if (surf === 'player') {
           s.ptabs.set(tab, (s.ptabs.get(tab) || 0) + 1);
-          if (!hit) s.psamples.push({ town: `${o.corpus} ${o.seed} (${o.culture})`, tab, text: windowOf(line, w.re) });
+          if (!hit) s.psamples.push({ town: `${o.corpus} ${o.seed} (${o.culture})`, tab, text: windowOf(line, w.re) + ctx });
         }
         hit = true;
       }
@@ -81,6 +88,12 @@ for (const o of owners) {
     if (!printedOwner) continue;
     // THE RECORD'S FIELDS: the attribution's words (case-exact) that this census word's regex reads.
     let held = false;
+    if (HELD) {
+      const h = HELD.get(`${o.corpus}:${o.seed}`)?.[w.word];
+      if (h) { held = true; for (const f of Object.keys(h)) s.fields.set(f, (s.fields.get(f) || 0) + 1); }
+      if (held) s.heldTowns++;
+      continue;
+    }
     for (const [aw, fields] of Object.entries(attribBase)) {
       w.re.lastIndex = 0;
       if (!w.re.test(aw)) continue;
@@ -96,7 +109,7 @@ out.push(`# CULTURE-TITLES 127 CENSUS — towns: C ${n.C}, V ${n.V}; player rows
 out.push(`Towns by culture (C+V): ${CULTURES.map((c) => `${c} ${nByCulture.get(c) || 0}`).join(', ')}; other ${[...nByCulture].filter(([c]) => !CULTURES.includes(c)).map(([c, k]) => `${c} ${k}`).join(', ') || 0}`);
 out.push('');
 out.push('## 1. Share of towns printing the word, by surface and corpus');
-out.push('"held" = of the towns whose OWNER page prints the word, the share whose RECORD holds it in a string field (BORN); the rest print it from a display leaf only. The fields: section 4.');
+out.push(`"held" = of the towns whose OWNER page prints the word, the share whose born RECORD holds it in a string field (${HELD ? 'case-blind: u12-births.mjs ATTRIB=1' : 'the render files\' case-exact attribution: a lower-case form reads as not held'}). Held is necessary for a birth to move, not proof that the PRINTED line comes from the record: a display leaf can print a word the record also holds (section 4 names the fields).`);
 out.push('');
 out.push('| family | word | C owner | V owner | C session | V session | C players | V players | cultures (owner, of 11) | held in record | top tabs (owner, line hits) |');
 out.push('|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|');

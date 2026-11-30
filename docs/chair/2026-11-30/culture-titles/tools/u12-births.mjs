@@ -9,6 +9,10 @@
  *
  * `legacy`: each row's config is born WITHOUT a seat-law marker (`_seatLawVersion` deleted after birthConfig), the town a
  * save from before the seat law would be regenerated as.
+ * ATTRIB=1 (env): also the census's attribution, CASE-BLIND (census.words.mjs's own regexes over every string leaf of the
+ * born record, path folded), as `held: { word: { path: n } }`: the render files' attribution matched only the cased forms
+ * of size.vocab.mjs, so a lower-case "the dean" or "sexton" read as not held. The public-prose stamp is NOT included
+ * (composePublicProse imports .jsx, which plain node cannot load): `held` is the generator's own record.
  */
 import { createHash } from 'node:crypto';
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
@@ -19,6 +23,22 @@ const { birthConfig, loadGenerationLawPayloads } = await import(`${L}/src/domain
 const { resolveSeatLawVersion } = await import(`${L}/src/domain/seat/seatLaw.js`);
 const { resolveSettlementCulture } = await import(`${L}/src/domain/resolveCulture.js`);
 await loadGenerationLawPayloads();
+const ATTRIB = process.env.ATTRIB === '1';
+const { CENSUS_WORDS } = ATTRIB ? await import('./census.words.mjs') : { CENSUS_WORDS: [] };
+const REs = CENSUS_WORDS.map((w) => [w.word, new RegExp(w.re.source, w.re.flags.replace('g', ''))]);
+/** Every string leaf of the record whose text a census word's regex reads: word -> folded path -> count. */
+const heldOf = (town) => {
+  const out = {}; const seen = new Set();
+  const walk = (v, path, depth) => {
+    if (v == null || depth > 16) return;
+    if (typeof v === 'string') { for (const [w, re] of REs) if (re.test(v)) { const b = (out[w] ||= {}); b[path] = (b[path] || 0) + 1; } return; }
+    if (typeof v !== 'object' || seen.has(v)) return; seen.add(v);
+    if (Array.isArray(v)) { for (const x of v) walk(x, `${path}[]`, depth + 1); return; }
+    for (const k of Object.keys(v)) walk(v[k], path ? `${path}.${k}` : k, depth + 1);
+  };
+  walk(town, '', 0);
+  return out;
+};
 const done = new Set(existsSync(OUT) ? readFileSync(OUT, 'utf8').split('\n').filter(Boolean).map((l) => { const j = JSON.parse(l); return `${j.corpus}:${j.seed}`; }) : []);
 const rows = ['C', 'V'].flatMap((c) => JSON.parse(readFileSync(`${PLANS}/plan-${c}.json`, 'utf8')).map((r) => ({ ...r, corpus: c })));
 for (const row of rows) {
@@ -31,6 +51,7 @@ for (const row of rows) {
     corpus: row.corpus, seed: row.seed, tier: t.tier, culture: resolveSettlementCulture(t) ?? null,
     law: resolveSeatLawVersion(t), government: t.powerStructure?.government ?? null,
     hash: createHash('sha256').update(JSON.stringify(t)).digest('hex').slice(0, 16), cards,
+    ...(ATTRIB ? { held: heldOf(t) } : {}),
   })}\n`);
 }
 console.log('done', rows.length);

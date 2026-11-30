@@ -19,7 +19,11 @@ export const CENSUS_WORDS = Object.freeze([
     'Prioress', 'Friars?', 'Chaplains?', 'Under-Chaplain', 'Cardinal', 'Prelate', 'Canoness', 'Hospitaller', 'Almoner', 'Sexton', 'Verger', 'Patriarch', 'Pope', 'Monsignor'].map((w) => word(CLERGY, w)),
   titled(CLERGY, 'Prior (title)', /\bPrior\b(?! to)/),
   titled(CLERGY, 'Dean (title)', /\b(?:Dean|the dean)\b/),
-  titled(CLERGY, 'Father/Mother (honorific before a name)', /\b(?:Father|Mother)(?: Abbot| Abbess)? [A-Z][a-z]/),
+  // CULTURE-TITLES 2: split. "Father Abbot"/"Mother Abbess" is a clergy pool form ("the abbot"); a bare "Father X"/"Mother X"
+  // is the priest's or the elder priest's pool form ({ male: 'Father', female: 'Mother' }) OR the foundling-mother's
+  // ("Mother", a house-mother, not clergy): the samples tell the house (a false hit for clergy where it is the foundling home).
+  titled(CLERGY, 'Father Abbot/Mother Abbess', /\b(?:Father Abbot|Mother Abbess)\b/),
+  titled(CLERGY, 'Father/Mother before a name (priest, elder priest; or the foundling-mother)', /\b(?:Father|Mother) (?!Abbot|Abbess)[A-Z][a-z]/),
   titled(CLERGY, 'Brother/Sister (honorific)', /\b(?:Brother|Sister) (?:Hospitaller|[A-Z][a-z]+ [A-Z])/),
   ...['parish', 'parishes', 'parishioners?', 'cathedrals?', 'chapels?', 'abbeys?', 'priory', 'priories', 'friary', 'friaries', 'nunnery', 'convents?',
     'minster', 'chantry', 'rectory', 'vicarage', 'deanery', 'diocese', 'bishopric', 'cloisters?', 'churchyards?', 'ecclesiastical'].map((w) => word(BUILD, w)),
@@ -28,5 +32,7 @@ export const CENSUS_WORDS = Object.freeze([
   ...['Burgomaster', 'Lord Burgomaster', 'Doge'].map((w) => word(NATION, w)),
   ...['monks?', 'nuns?', 'monaster(?:y|ies)', 'monastic'].map((w) => word(MONASTIC, w)),
   titled(CAL, 'Mass (the rite)', /\bMass\b(?! [A-Z])/),
-  ...['Easter', 'Christmas', 'Lent', 'Vespers', 'Matins', 'Saint', 'Sabbath', 'Gospel', 'Bible', 'Christ', 'Christian', 'crusades?', 'Inquisition', 'Inquisitor'].map((w) => titled(CAL, w, new RegExp(`\\b${w}\\b`))),
+  // CULTURE-TITLES 2: "Lent" read "Lent money" in every sampled line (a false hit); only the season is counted now.
+  titled(CAL, 'Lent (the season)', /\b(?:during|before|after|in|through|of|for) Lent\b/),
+  ...['Easter', 'Christmas', 'Vespers', 'Matins', 'Saint', 'Sabbath', 'Gospel', 'Bible', 'Christ', 'Christian', 'crusades?', 'Inquisition', 'Inquisitor'].map((w) => titled(CAL, w, new RegExp(`\\b${w}\\b`))),
 ]);
