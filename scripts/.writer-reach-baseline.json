@@ -8,7 +8,7 @@
   "The reviewable slice is computed by RULE (reviewableDark), never hand-listed."
  ],
  "schema": 1,
- "frozenAtSha": "1b31eaf6be2ec6ce94519f45de3b32c7ed570162",
+ "frozenAtSha": "a6471899a404b67f3ce1491dba8ab4b9c72de487",
  "charter": "§18.1 WRWALKER Car 1 (HORIZON) — chair-signed vetoably at the INSTR-WRW pre-stage",
  "minRows": 40,
  "corpusMeta": {
@@ -24,7 +24,7 @@
  },
  "shapesDigest": "782dcd97c1f8dc63870232f1660c255dfb5f6065c2cf0496e3e66b45823d9d03",
  "detectorDigest": "f7d2d719dc63a615e810a2469bb67fbf54bfe1919b32d0081b1d380e8b5dd576",
- "verdictDigest": "226e51982bcaabab5b9faf50a9d3ff0474269efd77f95775ed2488d7ecba3312",
+ "verdictDigest": "e3c4c8ef6814f3ac50f1942cbafe0d347fc03d2a4b4c2ea2544bbb997e39d615",
  "surfaceRoots": {
   "web": [
    "src/main.jsx"
@@ -73,7 +73,7 @@
  ],
  "closureSizes": {
   "web-display": 751,
-  "web-transitive": 958,
+  "web-transitive": 959,
   "dossier-pdf": 465,
   "campaign-pdf": 104,
   "world-book": 121,
@@ -91,15 +91,15 @@
   "knownShapes": 355
  },
  "scanStats": {
-  "files": 1710,
-  "sites": 40553,
-  "propRead": 38386,
+  "files": 1711,
+  "sites": 40577,
+  "propRead": 38408,
   "elemRead": 0,
-  "destructure": 2151,
+  "destructure": 2153,
   "inOp": 16,
-  "rGrades": 6253,
-  "nGrades": 980803,
-  "resolvedReceivers": 7031
+  "rGrades": 6262,
+  "nGrades": 981035,
+  "resolvedReceivers": 7037
  },
  "registerDigest": "a22cf1c82bd7f65a70ae86fdcdb40259fb7f88e8ab8f5fa6f3cb76fa828e0290",
  "pendingSurfaceCeiling": 3,
@@ -8812,7 +8812,7 @@
   "hasGarrison on inst": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
   "hasGates on inst": "",
   "hasGranary on inst": "campaign-pdf=N dossier-pdf=R foundry=R web-display=R web-transitive=N world-book=N",
-  "hasGuild on inst": "",
+  "hasGuild on inst": "web-transitive=N",
   "hasHospital on inst": "campaign-pdf=N dossier-pdf=R foundry=R web-display=R web-transitive=N world-book=N",
   "hasMagesGuild on inst": "",
   "hasMagicInst on inst": "dossier-pdf=R web-display=R",
@@ -8825,7 +8825,7 @@
   "hasNavy on inst": "dossier-pdf=R foundry=R web-display=R",
   "hasPort on inst": "dossier-pdf=R foundry=R web-display=R",
   "hasPrison on inst": "dossier-pdf=R foundry=R web-display=R",
-  "hasSmuggling on inst": "",
+  "hasSmuggling on inst": "web-transitive=N",
   "hasThievesGuild on inst": "",
   "hasWalls on inst": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
   "hasWarehouse on inst": "",
