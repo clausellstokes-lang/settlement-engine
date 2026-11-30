@@ -1,0 +1,33 @@
+## READER 124d: the record's rows on the tip 83a2faaa2 set beside FINAL 2's (8f3883ada), letter for letter (tools/compare-rows.mjs.txt)
+{"a":"probes/contains.jsonl","b":"contains.jsonl","linesA":36,"linesB":36,"equal":36}
+{"a":"probes/hazards.jsonl","b":"hazards.jsonl","linesA":37,"linesB":37,"equal":36,"firstUnequalLine":14,"keysDiffering":["reverted"],"example":"reverted: {\"ok\":true,\"action\":\"revertToSnapshot\",\"before\":{\"targetSaveId\":\"save-r124d\",\"snapshotId\":\"snap_1796068958953_vl03oy\",\"timeline\":\"saved\"},\"after\":{\"restoredSnap | {\"ok\":true,\"acti
+{"a":"probes/hazards2.jsonl","b":"hazards2.jsonl","linesA":11,"linesB":11,"equal":11}
+{"a":"probes/hazards3.jsonl","b":"hazards3.jsonl","linesA":26,"linesB":26,"equal":26}
+{"a":"probes/landed.jsonl","b":"landed.jsonl","linesA":684,"linesB":684,"equal":684}
+{"a":"probes/unbracket-C.jsonl","b":"unbracket-C.jsonl","linesA":61,"linesB":61,"equal":61}
+{"a":"probes/unbracket-V.jsonl","b":"unbracket-V.jsonl","linesA":67,"linesB":67,"equal":67}
+{"a":"probes/odd.jsonl","b":"odd.jsonl","linesA":14,"linesB":14,"equal":14}
+{"a":"probes/voices.jsonl","b":"voices.jsonl","linesA":60,"linesB":60,"equal":60}
+{"a":"probes/foundry.jsonl","b":"foundry.jsonl","linesA":3,"linesB":3,"equal":3}
+{"a":"probes/lived.jsonl","b":"lived.jsonl","linesA":17,"linesB":17,"equal":17}
+{"a":"probes/share-C.jsonl","b":"share-C.jsonl","linesA":150,"linesB":150,"equal":150}
+{"a":"probes/share-V.jsonl","b":"share-V.jsonl","linesA":150,"linesB":150,"equal":150}
+{"a":"probes/pdf-summary.jsonl","b":"pdf-summary.jsonl","linesA":5,"linesB":5,"equal":5}
+{"a":"delta2-queue/sake-C.jsonl","b":"sake-C.jsonl","linesA":61,"linesB":61,"equal":61}
+{"a":"delta2-queue/sake-V.jsonl","b":"sake-V.jsonl","linesA":67,"linesB":67,"equal":67}
+## the probes' own progress
+20:02:32 contains exit=0 rows=36
+20:02:40 hazards exit=0 rows=37
+20:02:46 hazards2 exit=0 rows=11
+20:02:58 hazards3 exit=0 rows=26
+20:03:57 landed exit=0 rows=684
+20:05:23 unbracket-C exit=0 rows=61
+20:06:55 unbracket-V exit=0 rows=67
+20:07:03 foundry exit=0 rows=3
+20:07:11 odd exit=0 rows=14
+20:08:15 lived exit=0 rows=17
+20:08:51 voices exit=0 rows=60
+20:10:29 share-C exit=0 rows=150
+20:12:01 share-V exit=0 rows=150
+20:12:32 pdf exit=0 rows=
+20:12:33 status after: []

@@ -1,0 +1,28 @@
+--- gate-typecheck-ratchet.log
+
+[typecheck-ratchet] OK — no type regressions (167 error(s), ceiling 167).
+exit=0
+--- gate-domain-strict.log
+
+[domain-strict] ✓ no strict-type regressions (1113 errors, ceiling 1113).
+exit=0
+--- gate-observed-shape.log
+M8/M9 explained-writer bank (H26 / CR-OSR-FREEZE-6-R2): 19 declared identit(ies) whose writer the GENERATION corpus never runs; banked and enforced 85 read(s) across 18 of them on this scan. Each entry names its writer and its key must still be written there, in one of the four measured write shapes, or the scan refuses. No class-(a) TRUE POSITIVE may be exempted.
+CR-OSR-FREEZE-7 UNREVIEWED-UI cohort (src/components/): 49 file(s) / 129 identit(ies) / 190 read(s), banked in the frozen inventory and PER-ROW TRIAGED under CR-OSR-FREEZE-7 (the dispositions live in the chair's record, not here). These are ENFORCED, not excluded: CR-OSR-SCOPE-1 removes them from EXACT resolution only.
+exit=0
+--- gate-writer-reach.log
+WRWALKER HOLD — judged 12726 · LIT 707 · LIT-NAME 10614 · DARK 1405 (reviewable 395) · pending-surface debt: none
+exit=0
+--- gate-eslint.log
+exit=0
+--- progress
+20:29:26 build exit=0
+20:33:11 tests/build exit=1
+20:33:40 typecheck:ratchet exit=0
+20:34:06 typecheck:domain:strict exit=0
+20:34:44 observed shape exit=0
+20:35:24 writer reach exit=0
+20:35:26 eslint exit=0
+20:35:26 status after: []
+ Test Files  5 failed | 68 passed (73)
+      Tests  13 failed | 621 passed | 6 skipped (640)

@@ -1,0 +1,25 @@
+// READER 124d PROBE 25 (THE KEY HOMES OF A BORN RECORD; for S11-M4's equivalence and for S4's reach). Births only, no store. For the
+// towns of SEEDS: every leaf path (indices cut) whose key is one the copy's pass reads as a person's key (npc1Name, npc2Name, npc1,
+// npc2, holderName, npcName), with whether its holder is a list's entry; and every list home whose entries carry a `name`, with
+// how many of those names EQUAL a person's stored name of the same town (another entity of a person's very name, at birth).
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const leaves = (v, p = '', out = [], inList = false) => { if (typeof v === 'string') out.push([p, v, inList]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out, true)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out, Array.isArray(v) ? true : /\]$/.test(p)); return out; };
+const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+it('the key homes of born records', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8')); const seeds = process.env.SEEDS ? new Set(JSON.parse(readFileSync(process.env.SEEDS, 'utf8'))) : null;
+  const keyHomes = {}; const nameHomes = {}; let towns = 0; const sameName = [];
+  for (const row of plan) {
+    if (seeds && !seeds.has(row.seed)) continue;
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} }); towns += 1;
+    const people = new Set((born.npcs || []).map((n) => String(n?.name || '')).filter(Boolean));
+    for (const [q, t, inList] of leaves(born)) { const g = gen(q); const k = g.split('.').pop();
+      if (['npc1Name', 'npc2Name', 'npc1', 'npc2', 'holderName', 'npcName'].includes(k)) { const h = `${g} (${inList ? 'its holder is a list entry' : 'its holder is NO list entry'})`; keyHomes[h] = (keyHomes[h] || 0) + 1; }
+      if (/\[\]\.name$/.test(g)) { nameHomes[g] = (nameHomes[g] || 0) + 1; if (g !== '.npcs[].name' && people.has(t)) sameName.push(`${row.seed}: ${g} = "${t}"`); } }
+  }
+  say({ plan: process.env.PLAN.split('/').pop(), towns, keyHomes, listHomesWhoseEntriesCarryAName: nameHomes, anotherListEntryOfAPersonsVeryName: sameName.length, ex: sameName.slice(0, 12) });
+}, 3600000);

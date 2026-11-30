@@ -1,0 +1,60 @@
+## BASE (no mutant), the seven near files: exit 0; ['Test Files  7 passed (7)', 'Tests  88 passed (88)']
+## BASE (no mutant), the other fourteen files: exit 0; ['Test Files  14 passed (14)', 'Tests  135 passed (135)']
+## N18 (K12-S7) a text with no id moves where the NEW name is another's printed form: exit 1; ['Test Files  3 failed | 4 passed (7)', 'Tests  7 failed | 81 passed (88)']
+  × K12-S10 (READER 124d's N21): the PROMINENT TIE holds no id: after the drop its sentences are left as born, and the put-back is byte for byte 14ms
+  × K12-S7: THE DROP itself ("Masao Deng (the warehouse factor)" to "Masao Deng", beside the brewer): an edge holding both is left as born, his own edge moves, and the put-back is byte for byte 2ms
+  × C dp-hamlet-139: "Fang Sun (the stable keeper)" dropped to "Fang Sun", then put back: another person's SECRET that names him is as born after each act 30ms
+  × C dp-hamlet-118: "Itzel Hau (the innkeeper)" dropped to "Itzel Hau", then put back: the town's PRESSURE SENTENCE is as born after each act 32ms
+  × C dp-town-2: the factor's bracket DROPPED, then a FREE name: the copy's card equals the record's after each act; its sentences as they stood; never "Odalric Venn the brewer's" 181ms
+  × C dp-thorp-109: "Gregor Weber" renamed "Schneider" (another man's surname alone): the copy's card follows, as the record's does; then back, byte for byte 39ms
+  × the drop ("Masao Deng (the warehouse factor)" to "Masao Deng", beside the brewer): his own edge moves; an edge that also holds the brewer, the brewer's own edge, an edge holding neither and the prominent tie stay as they stood; 
+## N21 (K12-S7) the prominent tie's sentences take the keyed rule (no id read): exit 1; ['Test Files  1 failed | 6 passed (7)', 'Tests  1 failed | 87 passed (88)']
+  × K12-S10 (READER 124d's N21): the PROMINENT TIE holds no id: after the drop its sentences are left as born, and the put-back is byte for byte 22ms
+## N9 (K12-S3) no later mention follows (the sentence rule alone): exit 1; ['Test Files  1 failed | 6 passed (7)', 'Tests  1 failed | 87 passed (88)']
+  × K12-S10 (READER 124d's N9): a later mention OUTSIDE an edge (the pressure sentence, the prominent tie) follows by the sentence rule; back byte for byte 12ms
+## N9b (K12-S3) no later mention follows in a keyed goal: stage 1 exit 0 ['Test Files  7 passed (7)', 'Tests  88 passed (88)']; the other fourteen files: exit 0; ['Test Files  14 passed (14)', 'Tests  135 passed (135)']
+## V5 the AI copy takes no person rule (the power's unshielded path): exit 1; ['Test Files  2 failed | 5 passed (7)', 'Tests  4 failed | 84 passed (88)']
+  × the old name inside another stored name is left; the person's own name moves 439ms
+  × where the old name IS another stored name (a house of that very name), nothing is rewritten 418ms
+  × C dp-town-2: the factor's bracket DROPPED, then a FREE name: the copy's card equals the record's after each act; its sentences as they stood; never "Odalric Venn the brewer's" 173ms
+  × C dp-thorp-109: "Gregor Weber" renamed "Schneider" (another man's surname alone): the copy's card follows, as the record's does; then back, byte for byte 39ms
+## V7 the copy's sentence rule is the keyed one: exit 1; ['Test Files  1 failed | 6 passed (7)', 'Tests  3 failed | 85 passed (88)']
+  × C dp-town-2: the factor's bracket DROPPED, then a FREE name: the copy's card equals the record's after each act; its sentences as they stood; never "Odalric Venn the brewer's" 171ms
+  × C dp-thorp-109: "Gregor Weber" renamed "Schneider" (another man's surname alone): the copy's card follows, as the record's does; then back, byte for byte 34ms
+  × the drop ("Masao Deng (the warehouse factor)" to "Masao Deng", beside the brewer): his own edge moves; an edge that also holds the brewer, the brewer's own edge, an edge holding neither and the prominent tie stay as they stood; 
+## S9-a no name key moves by equality: exit 1; ['Test Files  1 failed | 6 passed (7)', 'Tests  4 failed | 84 passed (88)']
+  × C dp-town-2: the factor's bracket DROPPED, then a FREE name: the copy's card equals the record's after each act; its sentences as they stood; never "Odalric Venn the brewer's" 121ms
+  × K12-S11: C dp-town-2, the drop then a free name: the copy's EDGE that holds the factor and not the brewer (by its own name keys) follows, as the record's does by ids; an edge holding both stays as it stood 149ms
+  × C dp-thorp-109: "Gregor Weber" renamed "Schneider" (another man's surname alone): the copy's card follows, as the record's does; then back, byte for byte 30ms
+  × the drop ("Masao Deng (the warehouse factor)" to "Masao Deng", beside the brewer): his own edge moves; an edge that also holds the brewer, the brewer's own edge, an edge holding neither and the prominent tie stay as they stood; 
+## S9-b the copy returned whole where the sentence rule is null (the line before the cure): exit 1; ['Test Files  1 failed | 6 passed (7)', 'Tests  4 failed | 84 passed (88)']
+  × C dp-town-2: the factor's bracket DROPPED, then a FREE name: the copy's card equals the record's after each act; its sentences as they stood; never "Odalric Venn the brewer's" 163ms
+  × K12-S11: C dp-town-2, the drop then a free name: the copy's EDGE that holds the factor and not the brewer (by its own name keys) follows, as the record's does by ids; an edge holding both stays as it stood 191ms
+  × C dp-thorp-109: "Gregor Weber" renamed "Schneider" (another man's surname alone): the copy's card follows, as the record's does; then back, byte for byte 31ms
+  × the drop ("Masao Deng (the warehouse factor)" to "Masao Deng", beside the brewer): his own edge moves; an edge that also holds the brewer, the brewer's own edge, an edge holding neither and the prominent tie stay as they stood; 
+## S9-c a name key is rewritten by the sentence rule too (whole word, not equality): stage 1 exit 0 ['Test Files  7 passed (7)', 'Tests  88 passed (88)']; the other fourteen files: exit 0; ['Test Files  14 passed (14)', 'Tests  135 passed (135)']
+## S9-d a new blob is returned where nothing moved: stage 1 exit 0 ['Test Files  7 passed (7)', 'Tests  88 passed (88)']; the other fourteen files: exit 0; ['Test Files  14 passed (14)', 'Tests  135 passed (135)']
+## S9-e the daily life is not walked: exit 1; ['Test Files  1 failed | 6 passed (7)', 'Tests  2 failed | 86 passed (88)']
+  × a person alone reaches the AI copy 448ms
+  × person + person, and person + power: all land 457ms
+## S9-f the name of ANY object is a key, a list entry or not (the town's own top-level name among them): stage 1 exit 0 ['Test Files  7 passed (7)', 'Tests  88 passed (88)']; the other fourteen files: exit 0; ['Test Files  14 passed (14)', 'Tests  135 passed (135)']
+## S11-M1 the copy's edge rule never taken: exit 1; ['Test Files  1 failed | 6 passed (7)', 'Tests  2 failed | 86 passed (88)']
+  × K12-S11: C dp-town-2, the drop then a free name: the copy's EDGE that holds the factor and not the brewer (by its own name keys) follows, as the record's does by ids; an edge holding both stays as it stood 135ms
+  × the drop ("Masao Deng (the warehouse factor)" to "Masao Deng", beside the brewer): his own edge moves; an edge that also holds the brewer, the brewer's own edge, an edge holding neither and the prominent tie stay as they stood; 
+## S11-M2 the namesake check dropped (an edge holding both takes the keyed rule): exit 1; ['Test Files  1 failed | 6 passed (7)', 'Tests  2 failed | 86 passed (88)']
+  × C dp-thorp-109: "Gregor Weber" renamed "Schneider" (another man's surname alone): the copy's card follows, as the record's does; then back, byte for byte 45ms
+  × the drop ("Masao Deng (the warehouse factor)" to "Masao Deng", beside the brewer): his own edge moves; an edge that also holds the brewer, the brewer's own edge, an edge holding neither and the prominent tie stay as they stood; 
+## S11-M3 namesakes by the old name only: exit 1; ['Test Files  1 failed | 6 passed (7)', 'Tests  2 failed | 86 passed (88)']
+  × C dp-thorp-109: "Gregor Weber" renamed "Schneider" (another man's surname alone): the copy's card follows, as the record's does; then back, byte for byte 44ms
+  × the drop ("Masao Deng (the warehouse factor)" to "Masao Deng", beside the brewer): his own edge moves; an edge that also holds the brewer, the brewer's own edge, an edge holding neither and the prominent tie stay as they stood; 
+## S11-M4 the prominent tie's npc1 / npc2 read as an edge's keys (inside ownEdge): stage 1 exit 0 ['Test Files  7 passed (7)', 'Tests  88 passed (88)']; the other fourteen files: exit 0; ['Test Files  14 passed (14)', 'Tests  135 passed (135)']
+## S11-M4b the prominent tie takes the keyed rule (an object that is no list entry is asked too): exit 1; ['Test Files  1 failed | 6 passed (7)', 'Tests  1 failed | 87 passed (88)']
+  × the drop ("Masao Deng (the warehouse factor)" to "Masao Deng", beside the brewer): his own edge moves; an edge that also holds the brewer, the brewer's own edge, an edge holding neither and the prominent tie stay as they stood; 
+## S11-M5 the self check dropped (every keyed edge without a namesake): exit 1; ['Test Files  1 failed | 6 passed (7)', 'Tests  1 failed | 87 passed (88)']
+  × the drop ("Masao Deng (the warehouse factor)" to "Masao Deng", beside the brewer): his own edge moves; an edge that also holds the brewer, the brewer's own edge, an edge holding neither and the prominent tie stay as they stood; 
+## S11-a the copy's edge rule is the unkeyed one: exit 1; ['Test Files  1 failed | 6 passed (7)', 'Tests  2 failed | 86 passed (88)']
+  × K12-S11: C dp-town-2, the drop then a free name: the copy's EDGE that holds the factor and not the brewer (by its own name keys) follows, as the record's does by ids; an edge holding both stays as it stood 141ms
+  × the drop ("Masao Deng (the warehouse factor)" to "Masao Deng", beside the brewer): his own edge moves; an edge that also holds the brewer, the brewer's own edge, an edge holding neither and the prominent tie stay as they stood; 
+## S11-b the store hands the copy no edge rule and no namesakes: exit 1; ['Test Files  1 failed | 6 passed (7)', 'Tests  1 failed | 87 passed (88)']
+  × K12-S11: C dp-town-2, the drop then a free name: the copy's EDGE that holds the factor and not the brewer (by its own name keys) follows, as the record's does by ids; an edge holding both stays as it stood 153ms
+restored; git status of the scratch worktree: ?? node_modules
