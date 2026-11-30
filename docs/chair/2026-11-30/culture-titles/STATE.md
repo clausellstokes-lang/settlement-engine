@@ -1,4 +1,4 @@
-# CULTURE-TITLES 2: STATE at 17:56 UTC on 2026-11-30 (`date -u`). 127-17/18 PUSHED (13a2e58f4); 127-16 (the 35 reds) IN HAND
+# CULTURE-TITLES 2: STATE at 19:00 UTC on 2026-11-30 (`date -u`). 127-16/17/18 PUSHED (cc71a3d83); the TIP record's last section is the ONE TIP
 
 Every ruling, verbatim: RULINGS-127.md (beside this file).
 
@@ -19,7 +19,7 @@ Every ruling, verbatim: RULINGS-127.md (beside this file).
 The reader's record: FINAL-READER-127.md (a copy beside this file). The 35 reds: LAND127-NEW-REDS.tsv (a copy beside this file).
 
 ## AT 13a2e58f4 (pushed): 127-17 AND 127-18 BUILT, each red first, its mutants run red
-- **F3, F9, F7 (the title door):** `holderTitleForms.js :: titleWordKey` at npcAgency.js (archetype), crisisHooks.js (healer slot), hookEscalation.js, entities/npcs.js, registeredWords.js, npcGenerator.js. The general faceOfRole/faceOfTitle re-points narrowed to `cultureTrueFaceOfRole/Title` (127's faces only). THE TITLE GUARD: tests/domain/titleKeyDoor127.test.js (19 listed reads, each with its reason). Red at 391042207. Mutants M12, M14, M15 and three door reverts: each red.
+- **F3, F9, F7 (the title door):** `holderTitleForms.js :: titleWordKey` at npcAgency.js (archetype), crisisHooks.js (healer slot), hookEscalation.js, registeredWords.js, npcGenerator.js (entities/npcs.js: inert, listed; first paint). The general faceOfRole/faceOfTitle re-points narrowed to `cultureTrueFaceOfRole/Title` (127's faces only). THE TITLE GUARD: tests/domain/titleKeyDoor127.test.js (19 listed reads, each with its reason). Red at 391042207. Mutants M12, M14, M15 and three door reverts: each red.
 - **Measured on C 900 + V 900 against 08bbea4e7** (the births tool's ARCH=1 arm): 53,385 cards held at both trees; archetype 0 differ, crisis head test 0, sovereignOf 0 towns; every re-pointed reader's input equals the line's word on every card. Births byte-equal to the 127-14 tip (1,800/1,800); against the line 1,115 move, 43 beyond the phrases, all holding a name.
 - **F5 / 127-18 saved towns:** `faceHonorifics.js :: savedFaceHonorific` (the six re-worded faces' pre-127 pools, sex-free), read by cardHonorificOf and keeperHonorificOf. The line's births read by the tip's code: 0 cards of the six faces differ; 8 Norse women priests print "Godi" (the stored "the priest" holds no sex). tests/domain/storedTitleHonorific127.test.js.
 - **F8:** the words table at the pinned pick, measured: OWNER-VETO-127.md section 2a. Every face that differs is a row there; 0 cards of any other face differ. The midwife row corrected (every midwife prints "Birth-Attendant").
@@ -27,6 +27,10 @@ The reader's record: FINAL-READER-127.md (a copy beside this file). The 35 reds:
 - **127-18 classifiers:** tests/domain/governmentRenameStores127.test.js (the DM rename stores the old twin's kind; red at f6239cf56; door mutants red). The government guard follows names through variables and regex consts; governanceNarrative.js's RELIGIOUS through the door (mutant red).
 - **Named:** the woman boat-master "the boat-master", 73 cards in 73 V towns; the woman headman "the chief", 7 (C 1, V 6).
 - **127-16 so far:** mutation manifest (8 rationale rows); worldFactRederive A4 roster (+5 files joined by the door's NAME); sessionMode and people6 re-pointed by meaning; bar8People 14f and resolveCrisisCast green by the cure.
+
+## AFTER 13a2e58f4
+- 127-16 answered (TIP-127.md, the last section). factLayers cannot move by its door: sent as a measure.
+- First paint +992 B (cc71a3d83): holderTitleForms kept out of first paint; sovereign reads the reeve's three by a test.
 
 ## THE PLAN FOR THE ONE TIP (each red-first; the TIP table holds one row per item)
 1. **127-16, the 35 reds.** Each answered. Each by its kind: the registers by their own doors (lighting last); the two walker suites that fail to load; the behaviour (cause found; a pin re-pointed only with its reason, in ONE table). Prove which come from the merge by running the same test on 08bbea4e7 alone (the worktree at `$S/linewt`).
