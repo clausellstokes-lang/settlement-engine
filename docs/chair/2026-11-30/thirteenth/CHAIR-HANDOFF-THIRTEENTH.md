@@ -719,3 +719,11 @@ SEATS: seven active. WAITING FOR A SEAT: 127b's builder; 124e's (after 124b land
 | 127 | e1c7c5ddc | U1, U2, U4 to U6a, U3 (i) and the tie key done; the forms commit, 127-6's row, U6b (g1) next |
 | LEAK | 86ef32033 | 6h built; REBUILD 5 on 6i and 6m; a sixth seat for 6k, 6f, 6s; READER LEDGER-LEAK 2 (3dc62658d): its list whole, judging the built units |
 SEATS: seven child seats active and four shard helpers; the leak builders run inside this session, one at a time.
+- 13:34 UTC on 2026-11-30: **127-10:** U3 (ii) landed on the lane (e1c7c5ddc: 984 births, 0 beyond the phrases); 127-6 banked (5f9cb40e0: 4
+  out, 4 in). The presumed-things walker then showed three FRESH hits in U3's own forms ("the senior priest", "the chief
+  priest", "the granary keeper"); the old titles presumed the same but stood under the walker's three-word floor, so no
+  row existed. **RULED (r1), ON PROOF, NOT ON A PRECEDENT ROW:** banked by hand under "after-base: culture-true-127" (4
+  out, 7 in) on a births test: on 900 + 900 every card that bears a form has its face and its face's house stands in the
+  town, 0 exceptions, with a mutant; said in the TIP as different in kind from 127-4 and 127-6. A word chosen to dodge the
+  registry refused again. The seat's miss, owned: the door's `--check` was not run at U3.
+- 13:34 UTC on 2026-11-30: LAND124B 1/4 (058a78fe3: 12 failing of 10,320) and 3/4 (6f09bd26e: 26 of 11,091) are in; 2/4 and 4/4 running.
