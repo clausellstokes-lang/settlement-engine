@@ -39,11 +39,17 @@ afterEach(cleanup);
 
 /** @type {any} */ let town;
 /** @type {string[]} */ let quoteTexts = [];
+/** @type {any} */ let voicesMod;
+/** R3-8 (chair 2d243dac6): a quote as it prints, signed: the line in quotation marks, then on its own line its byline
+ *  `Name, role` (no dash); the walk breaks a line at each block @param {any} s @returns {string[]} */
+const signedOf = (s) => [...voicesMod.voicePlanOf(s, { audience: 'owner' }).quotes.values()]
+  .map((q) => `“${q.text}”\n${q.speaker.role ? `${q.speaker.name}, ${q.speaker.role}` : q.speaker.name}`);
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   const born = generateSettlementPipeline(birthConfig({ settType: 'village' }), null, { seed: 'dp-village-5', customContent: {} });
   town = withPublicProse(born, composePublicProse(born));
   const voices = await loadVoices();
+  voicesMod = voices;
   quoteTexts = [...voices.voicePlanOf(town, { audience: 'owner' }).quotes.values()].map((q) => `“${q.text}”`);
 }, 120_000);
 
@@ -62,8 +68,8 @@ describe('the shared page and the player view print no quote; the owner\'s page 
     const page = await pageOf(<OutputContainer settlement={town} />, town);
     const printed = quoteTexts.filter((q) => page.includes(q));
     expect(printed.length, 'the owner\'s walked page prints the plan\'s quotes').toBeGreaterThan(0);
-    // the signature's form, which the shared page and the player view below must not print
-    expect(page, 'the owner\'s page prints the signature').toMatch(/” — /);
+    // the signed form (R3-8: the quote, then its byline), which the shared page and the player view below must not print
+    expect(signedOf(town).filter((q) => page.includes(q)).length, 'the owner\'s page prints a quote signed by its byline').toBeGreaterThan(0);
   }, 180_000);
 
   const someNpc = () => town.npcs[0].id;
@@ -78,8 +84,9 @@ describe('the shared page and the player view print no quote; the owner\'s page 
       const page = await pageOf(<OutputContainer settlement={shared} readOnly playerView />, shared);
       expect(page, 'the shared page was walked and printed').toContain(String(town.name));
       expect(quoteTexts.filter((q) => page.includes(q))).toEqual([]);
-      // anchored: the page holds the town's name (above), and THE PLANT holds the owner's page printing this signature
-      expect(page).not.toMatch(/” — /);
+      // anchored: the page holds the town's name (above), and THE PLANT holds the owner's page printing this signed form;
+      // the shared record's own plan's signed quotes too (R3-8 re-pointed from "” — ")
+      expect([...signedOf(town), ...signedOf(shared)].filter((q) => page.includes(q))).toEqual([]);
     }, 180_000);
   }
 
@@ -87,7 +94,7 @@ describe('the shared page and the player view print no quote; the owner\'s page 
     const page = await pageOf(<OutputContainer settlement={town} saveId="save-1" playerView />, town);
     expect(page, 'the player view was walked and printed').toContain(String(town.name));
     expect(quoteTexts.filter((q) => page.includes(q))).toEqual([]);
-    // anchored: the page holds the town's name (above), and THE PLANT holds the owner's page printing this signature
-    expect(page).not.toMatch(/” — /);
+    // anchored: the page holds the town's name (above), and THE PLANT holds the owner's page printing this signed form
+    expect(signedOf(town).filter((q) => page.includes(q))).toEqual([]);
   }, 180_000);
 });

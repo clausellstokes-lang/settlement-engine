@@ -379,8 +379,10 @@ const ROUTE_BASELINE = Object.freeze({
   // U4a), brings two FLOORED sizes, the quote's `proseFontSize(FS.xs, mobile)` and the DM's line's `chromeFontSize(FS.xxs,
   // mobile)`: `floored` +2 on /create, /settlements, /gallery, 620 -> 622, 863 -> 865, 665 -> 667 (files +1 on each); `bare`
   // unmoved on every surface (the one bare entry that differs is ExportDraftButton.jsx's alert, moved :104 -> :105 by V-4
-  // (F)'s one line); re-measured by this census at the join, against the line at 45e4e1f93.
-  '/create':                { roots: 1, files: 162, floored: 622, ruled: 5, bare: 97, owner: 'lane 28 — the create page + the tier picker' },
+  // (F)'s one line); re-measured by this census at the join, against the line at 45e4e1f93. Then R3-8 (chair 2d243dac6): the
+  // slot's attribution becomes a byline on its own line, one more `chromeFontSize(FS.xxs, mobile)` site: `floored` +1 on
+  // the three, 622 -> 623, 865 -> 866, 667 -> 668; `bare` unmoved; re-measured by this census.
+  '/create':                { roots: 1, files: 162, floored: 623, ruled: 5, bare: 97, owner: 'lane 28 — the create page + the tier picker' },
   '/home':                  { roots: 1, files: 19, floored: 8, ruled: 4, bare: 19, owner: 'lane 28 — the landing' },
   // The Realm lazily mounts the create flow's ClerkNote for its one advisory
   // line, so lane 28's file lands on a route it does not own. One site.
@@ -437,7 +439,7 @@ const ROUTE_BASELINE = Object.freeze({
   // unmoved; re-measured by this census at the build's tip.
   // 2026-11-20, PAGE-4's merge of CARD (-2) and MAGIC (+1): 864 -> 863, re-measured by this census at the merged tree.
   // 2026-11-20, PAGE-4's merge of OUTPUT (-1, its Output chip): 863 -> 862, re-measured by this census at the merged tree.
-  '/settlements':           { roots: 1, files: 206, floored: 865, ruled: 4, bare: 0 },
+  '/settlements':           { roots: 1, files: 206, floored: 866, ruled: 4, bare: 0 },
   // /compendium files 51 -> 50 with the same T6 cut: the size grid's one helper module left the
   // compendium's import closure when ConfigurationPanel stopped importing it; floored 211 -> 206.
   // floored 208 -> 206 (2026-11-10, COMPENDIUM-HUB H1, the owner's word "Rather than a horizontal
@@ -475,7 +477,7 @@ const ROUTE_BASELINE = Object.freeze({
   // unmoved; re-measured by this census at the build's tip.
   // 2026-11-20, PAGE-4's merge of CARD (-2) and MAGIC (+1): 666 -> 665, re-measured by this census at the merged tree.
   // 2026-11-20, PAGE-4's merge of OUTPUT (-1, its Output chip): 665 -> 664, re-measured by this census at the merged tree.
-  '/gallery':               { roots: 1, files: 151, floored: 667, ruled: 4, bare: 0 },
+  '/gallery':               { roots: 1, files: 151, floored: 668, ruled: 4, bare: 0 },
   '/founders':              { roots: 1, files: 13, floored: 8, ruled: 1, bare: 0 },
   '/first-hundred':         { roots: 1, files: 6, floored: 4, ruled: 1, bare: 0 },
   '/roadmap':               { roots: 1, files: 6, floored: 3, ruled: 1, bare: 0 },

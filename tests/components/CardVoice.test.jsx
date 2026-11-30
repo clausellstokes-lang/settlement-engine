@@ -35,8 +35,37 @@ describe('CardVoice', () => {
     mount(<CardVoice settlement={town} kind={q.kind} id={q.id} />);
     const node = await screen.findByTestId('card-voice');
     expect(node.getAttribute('data-voice-line')).toBe(q.lineId);
-    expect(node.textContent).toBe(`“${q.text}” — ${q.speaker.name}, ${q.speaker.role}`);
+    // R3-8 (the chair's ruling at 2d243dac6): the quote, then the attribution as a BYLINE on its own line, no dash
+    const by = screen.getByTestId('card-voice-by');
+    expect(by.tagName, 'the byline is its own line').toBe('DIV');
+    expect(by.textContent).toBe(`${q.speaker.name}, ${q.speaker.role}`);
+    expect(node.textContent).toBe(`“${q.text}”${q.speaker.name}, ${q.speaker.role}`);
     expect(screen.getAllByTestId('card-voice')).toHaveLength(1);
+  });
+
+  it('R3-8: the byline says the PDF\'s words, for every quote the owner\'s page prints but the liar\'s; a speaker with no role is signed by name alone', async () => {
+    const { default: CardVoicePdf } = await import('../../src/pdf/primitives/CardVoice.jsx');
+    const { printedQuotesOf } = await import('../../src/domain/voices/voicePlan.js');
+    /** the strings a print element holds, in order @param {any} n @param {string[]} [acc] @returns {string[]} */
+    const textsOf = (n, acc = []) => {
+      if (n == null || typeof n === 'boolean') return acc;
+      if (typeof n === 'string' || typeof n === 'number') { acc.push(String(n)); return acc; }
+      if (Array.isArray(n)) { for (const x of n) textsOf(x, acc); return acc; }
+      return textsOf(n.props?.children, acc);
+    };
+    const map = printedQuotesOf(town);
+    const keys = Object.keys(map);
+    expect(keys.length, 'the town prints quotes').toBeGreaterThan(0);
+    for (const key of keys) {
+      const [kind, ...rest] = key.split(':');
+      const id = rest.join(':');
+      const { unmount } = mount(<CardVoice settlement={town} kind={kind} id={id} />);
+      const screenBy = (await screen.findByTestId('card-voice-by')).textContent;
+      unmount();
+      const print = textsOf(CardVoicePdf({ quotes: map, kind, id }));
+      expect(print, key).toEqual([`“${map[key].text}”`, screenBy]);
+    }
+    expect(textsOf(CardVoicePdf({ quotes: { 'person:x': { text: 'Hm.', name: 'Ada', role: '' } }, kind: 'person', id: 'x' }))).toEqual(['“Hm.”', 'Ada']);
   });
 
   it('mounts no node at all for a silent card', async () => {

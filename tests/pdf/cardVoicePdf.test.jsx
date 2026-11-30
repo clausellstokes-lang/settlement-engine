@@ -109,7 +109,9 @@ describe('the Tonight sheet holds no quote in print (ruling 5, G1-7)', () => {
     const page = textsOf(el).join('');
     expect(page.length, 'chapter 02 printed').toBeGreaterThan(0);
     expect(page.includes(`“${said.text}”`)).toBe(false);
-    expect(page).not.toMatch(/” — /); // anchored: chapter 02 printed (above), and the screen's crisis card speaks (the plant)
+    // R3-8 re-pointed (the signature has no dash now, so "” — " would match nothing): no quote of the page's plan prints in
+    // chapter 02. Anchored: chapter 02 printed (above), and the screen's crisis card speaks (the plant)
+    for (const q of voicePlanOf(s, { audience: 'owner' }).quotes.values()) expect(page.includes(`“${q.text}”`), q.lineId).toBe(false);
   }, 120_000);
 });
 

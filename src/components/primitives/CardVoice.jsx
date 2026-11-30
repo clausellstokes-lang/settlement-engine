@@ -4,7 +4,7 @@
  *
  *   <CardVoice kind="institution" id={institutionCardId(inst)} />     (the ids: `domain/voices/cardIds.js`)
  *
- * One italic line in quotation marks and its signature, "— <Name>, <role>", placed and styled by this component alone,
+ * One italic line in quotation marks and, on its own line, its byline "<Name>, <role>" (R3-8: no dash), styled here alone,
  * the same on every card and every tab. It RENDERS NOTHING when the card is silent (no reserved height: the NPCs tab's
  * collapsed rows do not grow), when the page is not the owner's own, and until the lines have loaded.
  *
@@ -78,7 +78,9 @@ export default function CardVoice({ settlement: own = null, kind, id, dm = true,
     <div data-testid="card-voice" data-voice-line={quote.lineId} data-voice-kind={kind}
       style={{ marginTop: 4, paddingLeft: inset, fontSize: proseFontSize(FS.xs, mobile), color: swatch.inkMag3, lineHeight: 1.4 }}>
       <span style={{ fontStyle: 'italic' }}>{`“${quote.text}”`}</span>
-      <span data-testid="card-voice-by" style={{ color: MUTED }}>{` — ${name}${role ? `, ${role}` : ''}`}</span>
+      {/* R3-8 (the chair's ruling at 2d243dac6): the attribution is a BYLINE on its own line, `Name, role`, no dash; the
+          print twin says the same words (`pdf/primitives/CardVoice.jsx`) */}
+      <div data-testid="card-voice-by" style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>{role ? `${name}, ${role}` : name}</div>
       {quote.liar && (
         <div data-testid="card-voice-dm" data-layer="dm" style={{ ...DM_LINE, fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>
           <span style={{ fontWeight: 800, color: DM_INK, letterSpacing: '0.04em' }}>DM</span>{` In truth, ${quote.liar.inTruth}.`}

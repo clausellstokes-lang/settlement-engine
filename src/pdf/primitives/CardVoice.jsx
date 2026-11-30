@@ -2,7 +2,7 @@
  * pdf/primitives/CardVoice.jsx — THE QUOTE SLOT'S PRINT TWIN (S-G1; VOICES-CARDS' F, "PDF (5)"; the chair's rulings E28
  * points 5 and 11, and G1-5). The same plan as the screen's slot (`domain/voices/voicePlan.js`, the owner's audience: the
  * PDF is the owner's own document, built `dmView`), so a card the PDF prints carries the same quote the screen does: one
- * italic line in quotation marks and its signature. A card the PDF does not print (a person on a name row, a tradition of a
+ * italic line in quotation marks and, on its own line, its byline (`Name, role`; R3-8). A card the PDF does not print (a person on a name row, a tradition of a
  * town not lit) has no slot, and so no quote (ruling 5). THE TONIGHT SHEET HOLDS NONE, in print as on screen (ruling 5;
  * the chair's G1-7): the print's crisis block lives only in chapter 02, the Tonight sheet, so the crisis card's quote is
  * the screen's alone (Summary/Crisis) and the print, by design, carries fewer.
@@ -19,7 +19,7 @@
  *   <CardVoice quotes={voices} kind="power" id={powerCardId(name)} />   inside a card
  * @enforced-by tests/pdf/cardVoicePdf.test.jsx, tests/build/pdfWorkerNoVoices.test.js
  */
-import { Text } from '@react-pdf/renderer';
+import { Text, View } from '@react-pdf/renderer';
 import { palette, type, pt } from '../theme.js';
 
 /** @typedef {Record<string, { text: string, name: string, role: string }>} PrintedQuotes */
@@ -42,9 +42,10 @@ export default function CardVoice({ quotes, kind, id }) {
   const q = printedQuoteOf(quotes, kind, id);
   if (!q) return null;
   return (
-    <Text style={{ ...type.body, fontSize: pt['8.5'], color: palette.second, marginTop: 2, lineHeight: 1.35 }}>
-      <Text style={{ fontStyle: 'italic' }}>{`“${q.text}”`}</Text>
-      <Text style={{ color: palette.muted }}>{` — ${q.name}${q.role ? `, ${q.role}` : ''}`}</Text>
-    </Text>
+    <View style={{ marginTop: 2 }}>
+      <Text style={{ ...type.body, fontSize: pt['8.5'], color: palette.second, lineHeight: 1.35, fontStyle: 'italic' }}>{`“${q.text}”`}</Text>
+      {/* R3-8: the attribution is a BYLINE on its own line, `Name, role`, no dash; the screen's slot says the same words */}
+      <Text style={type.caption}>{q.role ? `${q.name}, ${q.role}` : q.name}</Text>
+    </View>
   );
 }
