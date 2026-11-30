@@ -4,7 +4,7 @@
 // edge costs no closure. (It sits above the module docblock because that block is
 // also `scrubImportedConfig`'s JSDoc and must abut its function.)
 import { LIVING_CONTENT_LAW_CONFIG_KEY } from '../domain/content/livingContentLawVersion.js';
-import { fillBareEditRecords } from '../domain/userEdits.js';
+import { fillBareEditRecords } from '../domain/servedEditRecords.js';
 
 /**
  * importScrub.js — the SINGLE writer for the imported-settlement dormancy strip.
@@ -217,7 +217,7 @@ export function scrubGalleryImportLivingContent(settlement) {
 export function scrubImportedEditState(settlement) {
   if (!settlement || typeof settlement !== 'object' || Array.isArray(settlement)) return settlement;
   // THE LEDGER-LEAK CURE: a served record carries each edit bare (`{}`); the importer's copy
-  // makes each whole from its field (domain/userEdits.js :: fillBareEditRecords), so the
+  // makes each whole from its field (domain/servedEditRecords.js :: fillBareEditRecords), so the
   // author's edited cards stay user canon and Revert is a no-op. Identity when none is bare.
   return dropEditorState(fillBareEditRecords(settlement));
 }

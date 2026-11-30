@@ -50,7 +50,8 @@
 import { institutionBackingFactionName } from '../display/institutionProfile.js';
 import { factionArchetype, FACTION_ARCHETYPES as A } from '../factionArchetypes.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
-import { editedValueOf, walkUserEdits } from '../userEdits.js';
+import { walkUserEdits } from '../userEdits.js';
+import { editedValueOf } from '../servedEditRecords.js';
 import { BACKS_SEPARATOR, formatBacksValue, parseBacksValue } from '../userEditLines.js';
 import { backingRowFor } from '../../data/institutionBacking.js';
 

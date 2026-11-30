@@ -35,7 +35,7 @@ import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { defenseFactsOf } from '../defense/defenseFacts.js';
 import { defenceTwinLine } from '../../data/defenceTwinLines.js';
 import { CAST_EDIT_PATH, CAST_EDIT_SEPARATOR } from '../userEditLines.js';
-import { editedValueOf } from '../userEdits.js';
+import { editedValueOf } from '../servedEditRecords.js';
 import { nativeSemanticName } from '../content/customContentSemanticAuthority.js';
 
 // ── The tuning (the owner's dials; docs/DESIGN_CRISIS_TAB.md "Open for the owner's veto") ──

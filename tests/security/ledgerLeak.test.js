@@ -23,9 +23,8 @@ import {
   galleryPayloadFor, projectShareVeil, applyVeil, resolveVeil, defaultVeilFor, clampHeldSnapshot,
   writeShareVeil, readShareMode, VEIL_OVERRIDE_KEY,
 } from '../../src/domain/display/galleryVeil.js';
-import {
-  EDITABLE_FIELDS, applyUserEdit, revertUserEdit, fillBareEditRecords, editedValueOf,
-} from '../../src/domain/userEdits.js';
+import { EDITABLE_FIELDS, applyUserEdit, revertUserEdit } from '../../src/domain/userEdits.js';
+import { fillBareEditRecords, editedValueOf } from '../../src/domain/servedEditRecords.js';
 import { scrubImportedEditState } from '../../src/lib/importScrub.js';
 import { collectSeedFailures } from '../helpers/seedFailures.js';
 import { houseBacksOf } from '../../src/domain/dossier/powerSupport.js';
