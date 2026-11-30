@@ -1,0 +1,14 @@
+{
+  "label": "LANDVOICES",
+  "shard": "2/4",
+  "commit": "ae67d51a5e056482fde75542822b22facc5ded54",
+  "files": 973,
+  "tests": 10992,
+  "passed": 10973,
+  "failed": 4,
+  "skipped": 15,
+  "suiteErrors": 0,
+  "exit": 1,
+  "startedUtc": "2026-11-30T05:56:07Z",
+  "endedUtc": "2026-11-30T06:16:49Z"
+}
