@@ -1,0 +1,5 @@
+# U3 mutants (tools/mutants-u3.py.txt) on 2172241b7 + the case (c), scratch tree; tests: powerCardKeyStable, cardVoiceSites, cardVoicePdf, powerStrata, voicesOnlyInTheSlot
+M1 the key read from the name again -> RED Tests  2 failed | 30 passed (32) ['tests/domain/voices/powerCardKeyStable.test.jsx']
+M2 the owner page site passes no record -> RED Tests  2 failed | 30 passed (32) ['tests/components/voicesOnlyInTheSlot.test.jsx']
+M3 the printed site passes no record -> RED Tests  1 failed | 31 passed (32) []
+M3 reds tests/domain/voices/powerCardKeyStable.test.jsx (c) (the list parse printed none; 1 failed)

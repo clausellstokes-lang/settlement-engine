@@ -1,0 +1,17 @@
+import subprocess
+R='/home/user/u3'
+M={
+ 'M1 the key read from the name again': ('src/domain/voices/cardIds.js', "  return at >= 0 ? `power.${at}` : factionIdFromName(n) || n;", "  return factionIdFromName(n) || n;"),
+ 'M2 the owner page site passes no record': ('src/components/new/tabs/power/PowerStrata.jsx', "id={powerCardId(r.name, settlement)}", "id={powerCardId(r.name)}"),
+ 'M3 the printed site passes no record': ('src/pdf/sections/PowerStructure.jsx', "id={powerCardId(f.name, settlement)}", "id={powerCardId(f.name)}"),
+}
+TESTS=['tests/domain/voices/powerCardKeyStable.test.jsx','tests/components/cardVoiceSites.test.jsx','tests/pdf/cardVoicePdf.test.jsx','tests/components/powerStrata.test.jsx','tests/components/voicesOnlyInTheSlot.test.jsx']
+for name,(f,a,b) in M.items():
+    p=f'{R}/{f}'; orig=open(p).read(); assert a in orig, name
+    open(p,'w').write(orig.replace(a,b))
+    r=subprocess.run(['sh','scripts/gate-tail.sh','npx','vitest','run',*TESTS],cwd=R,capture_output=True,text=True)
+    out=r.stdout+r.stderr
+    fails=sorted(set(l.split('>')[0].replace('FAIL','').strip() for l in out.splitlines() if l.strip().startswith('FAIL')))
+    tests=[l.strip() for l in out.splitlines() if 'Tests ' in l]
+    print(name,'->','RED' if r.returncode else 'SURVIVED',tests[-1] if tests else '',fails)
+    open(p,'w').write(orig)

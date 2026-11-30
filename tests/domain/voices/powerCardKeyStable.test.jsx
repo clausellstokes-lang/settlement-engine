@@ -1,5 +1,6 @@
+/** @vitest-environment jsdom */
 /**
- * tests/domain/voices/powerCardKeyStable.test.js — POINT 124e U3 (V-8 (5); K8-16): A POWER's QUOTE CARD IS KEYED ON A KEY A
+ * tests/domain/voices/powerCardKeyStable.test.jsx — POINT 124e U3 (V-8 (5); K8-16): A POWER's QUOTE CARD IS KEYED ON A KEY A
  * RENAME DOES NOT MOVE.
  *
  * `cardIds.js :: powerCardId` read the card's key from the power's NAME (its roster key), so a DM's rename re-dealt that
@@ -8,7 +9,9 @@
  * coup, save and reload, the imports); a power the roster does not hold keeps today's key.
  *   (a) every power of six corpus births renamed through the store's own action: no quote moves on the owner's page (its
  *       speaker, its line, its words once the new names are put back) nor in the printed document's plan;
- *   (b) the key itself: the position, never the name; the fallback for a power outside the roster.
+ *   (b) the key itself: the position, never the name; the fallback for a power outside the roster;
+ *   (c) the printed document's power cards ask the plan by the same key: every power quote the plan deals is printed in
+ *       chapter 02 on its card, before and after the renames (the slot's id is the record's, `PowerStructure.jsx`).
  */
 import { describe, test, expect, beforeAll } from 'vitest';
 import { produce } from 'immer';
@@ -19,6 +22,9 @@ import { renameFactionImpl } from '../../../src/store/settlementRenameHelpers.js
 import { voicePlanOf, printedQuotesOf, OWNER_AUDIENCE } from '../../../src/domain/voices/voicePlan.js';
 import { powerCardId } from '../../../src/domain/voices/cardIds.js';
 import { powerNameAfterArticle, powerSentenceName } from '../../../src/domain/display/powerSentenceName.js';
+import CardVoicePdf, { printedQuoteOf } from '../../../src/pdf/primitives/CardVoice.jsx';
+import { PowerStructure } from '../../../src/pdf/sections/PowerStructure.jsx';
+import { buildViewModel } from '../../../src/pdf/lib/viewModel.js';
 
 const HEAVY = 600_000;
 /** @param {unknown} v @returns {any} */ const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -98,4 +104,33 @@ describe('(b) the key', () => {
     expect(powerCardId('Merchant Guilds', { powerStructure: { factions: [] } })).toBe('faction.merchant_guilds');
     expect(powerCardId('', births[0].rec)).toBe('');
   });
+});
+
+/** Every element under a react(-pdf) tree, function components executed (the PDF tests' own walk). @param {any} node @param {(n: any) => boolean} pred @param {any[]} [acc] @returns {any[]} */
+const find = (node, pred, acc = []) => {
+  if (node == null || typeof node !== 'object') return acc;
+  if (Array.isArray(node)) { for (const n of node) find(n, pred, acc); return acc; }
+  if (pred(node)) acc.push(node);
+  if (typeof node.type === 'function') return find(node.type(node.props), pred, acc);
+  return find(node.props?.children, pred, acc);
+};
+
+describe('(c) the printed power cards ask the plan by the record\'s key', () => {
+  test('every power quote the plan deals prints on its card in chapter 02, born and renamed', async () => {
+    /** @type {string[]} */ const missing = [];
+    let dealt = 0;
+    for (const { seed, rec } of births) {
+      const { rec: renamed } = await renameEvery(rec);
+      for (const [when, s] of /** @type {const} */ ([['born', rec], ['renamed', renamed]])) {
+        const voices = printedQuotesOf(s);
+        const vm = buildViewModel({ settlement: s, dmView: true });
+        const slots = find(<PowerStructure settlement={s} narrativeMode={false} vm={vm} voices={voices} />, (n) => n.type === CardVoicePdf);
+        const printed = new Set(slots.map((n) => printedQuoteOf(n.props.quotes, n.props.kind, n.props.id)?.text).filter(Boolean));
+        for (const [k, q] of Object.entries(voices)) if (k.startsWith('power:')) { dealt += 1; if (!printed.has(q.text)) missing.push(`${seed} ${when} ${k}`); }
+      }
+    }
+    expect(missing).toEqual([]);
+    // anchored: power quotes were dealt (a plan that dealt none would pass vacuously)
+    expect(dealt).toBeGreaterThan(3);
+  }, HEAVY);
 });
