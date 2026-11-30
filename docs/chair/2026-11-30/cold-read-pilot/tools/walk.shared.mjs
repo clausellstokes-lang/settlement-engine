@@ -150,3 +150,46 @@ export function plainText(root) {
   for (const [l, h] of linesWithHeading(root)) { if (h !== head) { head = h; if (h) out.push(`## ${h}`); } out.push(l); }
   return `${out.join('\n')}\n`;
 }
+
+/**
+ * SIZING (the chair's follow-up, 2026-11-30): the census's own walkDossier (scripts/census/sameness-census.render.census.jsx),
+ * copied but for vitest's expect: every group, sub-tab and disclosure, each tab's lines de-duplicated, no taps. Cheaper than
+ * walkDossierTaps, for 1,800 towns. @returns {Promise<Record<string, string[]>>}
+ */
+export async function walkCensus(container) {
+  const groupTabs = () => [...container.querySelectorAll('[aria-label="Dossier sections"] [role="tab"]')];
+  const subTabs = () => [...container.querySelectorAll('[aria-label="Dossier tabs"] [role="tab"]')];
+  await until(() => groupTabs().length > 0);
+  const views = {};
+  for (let g = 0; g < groupTabs().length; g++) {
+    const groupName = (groupTabs()[g].textContent || '').trim();
+    fireEvent.click(groupTabs()[g]);
+    await until(() => subTabs().length > 0);
+    for (let i = 0; i < subTabs().length; i++) {
+      const tab = subTabs()[i]; const tabName = (tab.textContent || '').trim(); const id = (tab.id || '').replace(/^sf-tab-/, '');
+      fireEvent.click(tab);
+      try { await until(() => { const p = container.querySelector(`#sf-panel-${id}`); return !!p && (p.textContent || '').length > 15; }); } catch { /* an empty panel is read as it is */ }
+      const panel = container.querySelector(`#sf-panel-${id}`);
+      const name = `${groupName}/${tabName}`;
+      if (!panel) { views[name] = []; continue; }
+      const seen = new Set(); const acc = [];
+      const snap = () => { for (const [l] of linesWithHeading(panel)) if (!seen.has(l)) { seen.add(l); acc.push(l); } };
+      const disclosures = () => [...panel.querySelectorAll('[aria-expanded]')].filter((e) => !e.hasAttribute('aria-haspopup'));
+      for (let pass = 0; pass < 4; pass++) {
+        const closed = disclosures().filter((e) => e.getAttribute('aria-expanded') === 'false');
+        if (!closed.length) break;
+        for (const e of closed) fireEvent.click(e);
+      }
+      snap();
+      const n = disclosures().length;
+      for (let k = 0; k < n; k++) {
+        const e = disclosures()[k];
+        if (!e || e.getAttribute('aria-expanded') !== 'false') continue;
+        fireEvent.click(e);
+        if (e.getAttribute('aria-expanded') === 'true') snap();
+      }
+      views[name] = acc;
+    }
+  }
+  return views;
+}

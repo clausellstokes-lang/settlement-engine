@@ -41,3 +41,24 @@ export async function bornAndStamped(row) {
   const fingerprint = createHash('sha256').update(JSON.stringify(born)).digest('hex').slice(0, 16);
   return { born, town, config, options, fingerprint };
 }
+
+/**
+ * SIZING (the chair's follow-up): the SAMENESS-MEASURE seat's birth of a C or V plan row, exactly as its harness births it
+ * (docs/chair/2026-11-30/sameness/tools/harness.jsx on lane/sameness-measure-2026-11-30: generateSettlementPipeline(
+ * birthConfig(row.config), null, { seed, customContent: {} }), then the public prose stamped), so the corpora are its corpora.
+ */
+export async function bornAsSameness(row) {
+  await loadGenerationLawPayloads();
+  const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+  const town = withPublicProse(born, composePublicProse(born));
+  return { born, town };
+}
+
+/** The culture the town was born with (a profile key), read from wherever the record keeps it. */
+export function cultureOf(t) {
+  const KEYS = ['germanic', 'latin', 'celtic', 'arabic', 'norse', 'slavic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe', 'greek'];
+  for (const v of [t?.culture, t?.cultureProfileKey, t?.config?.cultureProfileKey, t?.config?.culture, t?.cultureProfile?.key, t?.identity?.culture]) {
+    if (typeof v === 'string' && KEYS.includes(v)) return v;
+  }
+  return 'unknown';
+}
