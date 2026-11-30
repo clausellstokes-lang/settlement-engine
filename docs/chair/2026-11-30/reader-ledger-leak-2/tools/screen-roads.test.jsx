@@ -139,13 +139,17 @@ describe('the roads to a frozen copy', () => {
     fireEvent.click(screen.getByRole('button', { name: /^snapshot$/i }));
     record('R7 mode live, then snapshot', { toLive: live, backToSnapshot: describeSent(await nextCall(2)) });
   });
-  test('R8 Save details with the switch turned off, THEN curate Done in the same dialog', async () => {
-    await mount({ shareDm: true, overrides: heldDmWide() });
-    toggleSwitch(); saveDetails();
-    const saved = describeSent(await nextCall(1));
-    await curateDone();
-    record('R8 switch off + Save details, then curate Done', { saveDetails: saved, thenCurateDone: describeSent(await nextCall(2)) });
-  });
+  // R8, both parents (added for unit 6m (m1): curate Done now clamps by the SAVED switch, which the dialog is handed
+  // as a prop; so this road holds only where the parent re-renders the dialog from the saved entry after the save).
+  for (const reactive of [false, true]) {
+    test(`R8 Save details with the switch turned off, THEN curate Done in the same dialog (${reactive ? 'the parent re-renders from the saved entry' : 'the saved entry does NOT move'})`, async () => {
+      await mount({ shareDm: true, overrides: heldDmWide(), reactive });
+      toggleSwitch(); saveDetails();
+      const saved = describeSent(await nextCall(1));
+      await curateDone();
+      record(`R8 switch off + Save details, then curate Done${reactive ? ' (reactive parent)' : ''}`, { saveDetails: saved, thenCurateDone: describeSent(await nextCall(2)) });
+    });
+  }
   test('R9 Save details, the switch off, NO town record on the mount (a row that is not active)', async () => {
     await mount({ shareDm: false, overrides: heldDmWide(), settlement: { ...today(), npcs: undefined, institutions: undefined } });
     saveDetails();

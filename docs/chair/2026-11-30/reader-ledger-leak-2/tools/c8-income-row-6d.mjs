@@ -87,6 +87,14 @@ for (let k = 0; k < TOWNS; k += 1) {
     const r = crimRow(page);
     if (!r) continue;
     R.blockOpen.mixed.rowServed += 1;
+    // 8. (added for 6i) the row served in the mixed case: what it is, and does its LABEL spell the roster name, less
+    //    its rank, of a house STILL hidden (two houses raise one flag: a thieves' guild hidden, another guild opened)?
+    const stillHidden = labelling.filter(x => !shownAt(page).has(x.name));
+    const bare = (n) => norm(n).replace(/\s*\([^)]*\)\s*$/, '');
+    const spelt = stillHidden.filter(x => norm(r.source).includes(bare(x.name)));
+    (R.blockOpen.mixed.servedByLabel ||= {})[r.source] = (R.blockOpen.mixed.servedByLabel[r.source] || 0) + 1;
+    if (spelt.length) { (R.blockOpen.mixed.labelSpellsAStillHiddenHouse ||= []).push({ town: seedOf(k), row: r.source, opened: h.name, stillHiddenAndSpelt: spelt.map(x => x.name) }); }
+    if ((R.blockOpen.mixed.examples ||= []).length < 6) R.blockOpen.mixed.examples.push({ town: seedOf(k), row: r.source, opened: h.name, stillHidden: stillHidden.map(x => x.name), desc: String(r.desc).slice(0, 110) });
     const t = tells(page, r);
     if (t.length) { const key = `${r.source} | opened: ${h.name} | wholly hidden: ${t.join('+')}`; R.blockOpen.mixed.telling[key] = (R.blockOpen.mixed.telling[key] || 0) + 1; }
   }

@@ -1075,3 +1075,95 @@ recorded line of in-world history"). F8 THEREFORE STAYS WHAT ROWS A AND C SHOW: 
 veil hides; by the same path a person whose card the DM closed), and a FROZEN page printing later lines. It is not a road
 for the ledger's originals; the builder's claim "every default channel serves 0 originals" is not touched by it.
 
+## 14:27 to 14:38 UTC: A TRAP IN THE PRE-PUSH HOOK, WALKED INTO AND STOPPED (nothing damaged; sent to the chair 14:38; now a rule of the common file)
+At 14:27:06 I pushed this branch with nothing left to push, and the hook ran `npm run check`: the whole suite INSIDE the
+hook, the very hazard of my brief. I killed the push and its children at 14:35 (vitest had run about four minutes). Checked
+after: HEAD, the reflog, the refs, the config, the index, the stash and the tree as I left them; the only dangling commits
+are lint-staged's own backups, none later than 14:23. WHY, two facts:
+1. `.husky/pre-push` takes its fast lane path only when git hands it at least one ref and every ref is `refs/heads/lane/*`;
+   "a push with no ref at all" takes the whole check (its own comment says so). A lane push that is ALREADY UP TO DATE
+   hands it none.
+2. A commit made while a push's hook runs is pushed BY THAT PUSH: my push of 14:23 printed `8ec86e5a3..ed97a01be`, yet
+   origin then stood at 5c25b20e5, the commit I made at 14:24 during its hook (observed by `git ls-remote`; over HTTPS the
+   ref is read again when the pack is sent). So the next push was up to date and fell into 1.
+THE RULE I KEEP: before every push, `git ls-remote origin <my branch>` against `git rev-parse HEAD`; if equal, no push; and
+no commit while a push is in flight.
+
+## 14:27 to 14:55 UTC: UNITS 6i AND 6m JUDGED ON 95ec470b3 (6i 53076bb24, m1 a0a418fbc, m2 b858427ef and their two census commits; a detached worktree `/home/user/cure4`, a scratch copy for my probes; sent 14:55)
+BOTH HOLD. The builder's account (the chair's 14:27) agrees with my own runs on my own towns.
+
+**6i (LL-12 completed).** Read whole: `criminalIncome.js :: criminalIncomeRowUnlabelled` now withholds unless the ONE
+labelling function gives the row's own label for the SHOWN houses; `galleryVeil.js`'s remover of
+`block:power.criminalUnderside` also takes every `isCriminal` income row (any label).
+
+| measure (tool) | on 95ec470b3 |
+|---|---|
+| births against master (`c8-income-row-6d.mjs`, 300 of my towns) | equal 300 of 300 |
+| criminal income rows | 84 born (25 Syndicate, 26 Smuggling, 2 Thieves' Guild, 27 Black Market, 4 Shadow Economy); **0 served at rest**; resting pages that print "An estimated N%...": 0; that hold `blackMarketCapture`: 0 |
+| the block CLOSED, every labelling house opened by the DM | 0 of 53 towns serve the row (the block decides) |
+| the block OPENED, the houses as they rest | 31 generic rows (27 + 4) and the 1 row beside a visible power (r2-3827: LL-11 (2)) |
+| the block OPENED, each labelling house opened ALONE (99 openings in 41 towns) | 17 rows served, every one "Smuggling Network Revenue" where the opened house itself raises the smuggling flag; **0 telling of a flag whose every house is hidden** (before 6i: 63 of 80) |
+| the block OPENED, every labelling house opened | the row back exactly as born, 53 of 53 |
+| the channels (`a1-channels.mjs`, 48 towns, 6,818 plants) | the owner's record, Revert, `full: true` and the DM share = master 48 of 48; every default channel: all entries bare, 0 originals, 0 dates, 0 marks outside a ledger |
+| THE PAGE BY RENDER (`pages-walk.test.jsx`, the tip before against this one) | r2-117 (Shadow Economy), r2-382 (Black Market), r2-3827 (Thieves' Guild beside the visible power): exactly the criminal row's lines leave (its label, the "Criminal" tag, its sentence, its share); nothing new; **no empty heading**. r2-11, r2-700, r2-8279 (their rows already withheld by 6d): not a line moves |
+| the two roads of 6h (`map-member.test.jsx`, `party-link.test.jsx`) | the campaign member page and the party link: 0 criminal rows, 0 "Shadow Economy: N% capture", 0 hidden houses named |
+
+WHAT THE RULE MEANS IN THE ONE CASE THAT STILL SERVES A ROW BESIDE A HIDDEN HOUSE (said, not a fault): the block opened, "Front
+businesses" opened alone, "Smuggling operation" still hidden (r2-5205): "Smuggling Network Revenue" is served, because a town
+whose only criminal house were the fronts would be born with this very row (the generator's own stems: `smuggl` or `front`).
+The page then reads as such a town reads. It is the chair's rule (a) exactly.
+MY MUTANTS OF 6i (`m4-mutants-6i-6m.mjs`, five, none a copy of the builder's seven): J1 (the shown houses need only give
+SOME house label), J3 (the provenance test dropped), J5 (the visible power no longer keeps the row with the block open):
+KILLED by an assertion. **J2 and J4 SURVIVE**: the block's row removal hung on the record holding a `safetyProfile` (J2), or
+a `powerStructure` (J4). Equivalent on every generated record (the row and the capture field are born in the same function;
+every town holds a `powerStructure`); a hand-built record without them is held by no test. One case each would hold them.
+
+**6m (m1): curate "Done" clamps by the SAVED switch.** Read whole: one line of the hook
+(`clampHeldSnapshot(..., savedShareDm)`), and `persistShare` writes only `memberOverrides` and `importable`, never the
+switch (read). MY SCREEN, 18 roads through the real dialog and the real hook, the tip before against this one
+(`screen-roads.test.jsx`; secrets found in what the road stores):
+
+| road | 86ef32033 (before m1) | 95ec470b3 (m1) |
+|---|---|---|
+| R13: the row off, a DM-wide copy held, the box ticked and NOT saved, Done | 2 | **0** |
+| R2: a DM share, the box unticked and NOT saved, Done | 0 (the DM share's copy clamped: wrong) | **2 (kept: the row IS a DM share)** |
+| R1, R3 (Done, the row off) | 0, 0 | 0, 0 |
+| R12 (a DM share, Done) | 2 | 2 |
+| R14: a DM share, untick, SAVE details, Refresh; the parent re-renders from the saved entry | 0 | 0 |
+| R14, the saved entry does NOT move | 2 | 2 (6e's named dependency) |
+| R8: a DM share, untick, SAVE details, then curate Done; the parent re-renders | 0 | 0 |
+| **R8, the saved entry does NOT move** | **0** | **2: NEW WITH m1** |
+
+WHAT m1 ADDS (put to the chair): before m1, Done clamped by the form's tick, so "untick, save, Done" was safe under any
+mount; now Done joins Refresh in resting on the saved switch travelling store, parent, dialog. THE THREE REAL MOUNT SITES ARE
+REACTIVE, by reading: `OutputContainer.jsx` and `SettlementDetail.jsx` hand `liveSaveEntry?.gallery_share_dm` from
+`useStore(s => s.savedSettlements.find(...))`; `GalleryDetail.jsx` hands `ownedSave.gallery_share_dm` from
+`useStore(s => s.savedSettlements)`; the dialog itself calls the store's `updateSavedSettlement`, and the nine keys of its
+patch are all on the store's list (`SAVED_SETTLEMENT_PATCH_KEYS`). TWO THINGS THAT WOULD BREAK IT SILENTLY: the store
+refuses a WHOLE patch that names one unknown key and the dialog ignores the refusal (a tenth key added to the patch and not
+to the list makes the saved switch stale); a fourth mount site that does not read the store. THE BACKSTOP: after 204 the
+server clamps a stored copy at the read by the row's switch (LL-6; my b1), so a copy stored wide is not SERVED wide; before
+204 is applied it would be. My lean: accept, said plainly in the builder's record (its "not cured" names Refresh only);
+for the line, the hook holds the saved switch itself.
+MUTANTS (mine and my survivors re-planted, 12): R13 and R14 on the new line, m1 undone, N04 (the cache patch), N05 (the
+hook handed the unsaved tick), N06 (the saved switch read as on); R21, R28, R29, R31, R33, R34 word for word as they
+survived: **12 of 12 KILLED by an assertion**. m2's six tests read whole: each anchors what is served before the veil and
+then what is withheld, and R29's town now hides nothing else that names the house.
+
+## 14:32 UTC: THE CHAIR's RULINGS ON F8 AND F7b, AND MY JUDGEMENT OF THE SPLIT (sent 14:56)
+- **F8 IS IN THIS CURE: unit 6n (LL-15), client-only, after 6k:** a chronicle line that names a thing the page hides is
+  withheld (a house hidden whole, by LL-7's matcher; a person whose card is closed, if a matcher exists, else named); for a
+  snapshot share the lines later than the copy are dropped; the same seam on the campaign member page; the owner's note says
+  the server still answers the live chronicle to a direct call. RIGHT, by my reading. TO JUDGE WHEN BUILT: `b7-chronicle.mjs`
+  and `chronicle.test.jsx` again (A and C must print nothing; the house opened, its line back; a live share's later lines
+  kept), `map-member.test.jsx` with `READER_CHRONICLE=1`, and what a line that tells without naming still shows.
+- **F7b IS NOT IN THIS CURE: the line's unit, now three functions** (the tile helper, the dossier function, the import); the
+  owner's note says it (item 24). MY JUDGEMENT: the split is right as scope. ONE FACT RAISES ITS WEIGHT (read, master and the
+  cure alike): THE SCREEN OFFERS IMPORT ONLY ON A FROZEN PAGE (`ShareToGallery.jsx`: the box is disabled in live mode, "A live
+  page is view only: import stays off."; export and the mode switch force it off when live). So every import the product
+  allows is an import of a frozen share, and every one receives today's town: the freeze governs no import at all. What
+  rides on an import beyond the frozen page: every house and field the veil hides (the screen says so), everything after
+  the freeze, the per-person import flags; nothing a DM marked private (b1, c5). WHAT I PUT TO THE CHAIR: item 24 carries
+  that fact; and the screen's own sentence ("An import copies the public dossier as the server sends it, which still
+  includes what you hide from visitors.") gains, client-only, "It copies the town as it is today, not the frozen copy."
+
