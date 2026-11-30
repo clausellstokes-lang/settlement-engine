@@ -613,3 +613,13 @@ SEATS: seven active. WAITING FOR A SEAT: 127b's builder; 124e's (after 124b land
   crisis-secret deal though her face is "the headman" (2 births; it looks like a fault of the line).
 - 12:54 UTC on 2026-11-30: 124b's tip is now eff69dc72 (71b7c451f plus two docs files, nine lines; no `src`, `tests`, `scripts` or package
   change: checked by the chair); the shards stay on 71b7c451f; the reader's FINAL is asked on eff69dc72.
+- 12:58 UTC on 2026-11-30: **124d at 8b640c383: K12-S1 to S4 BUILT** (every mutant red, the reader's six survivors among them; one more form
+  found by the builder's own proof, a first mention in the stripped possessive, cured red first). STILL OWED before its
+  merge: K12-S5 and T2. **RULED, THE HASH TO MERGE: 124b's landing tip eff69dc72 as THE LINE AS IT WILL BE** (provisional;
+  both lanes edit `factionRename.js` and `townRename.js`, so 124d merges ONCE, onto 124b); then ONE "TIP? 124d"; its
+  shards after 124b has landed.
+- 12:58 UTC on 2026-11-30: READER 124b 2 found the kind walker red at the first merge tip b203990cb (`cardsOf.js`: one read, not listed; a
+  red of the merge that the lane's push gate does not run: `tests/architecture`): ALREADY CURED in the land tip at
+  8a147b654 (routed by `kind.dmFace` and listed); the reader judges it there. Its own run: births at the merge against
+  fce944924 0 of 1,800 differ; of the 24 atoms the voices ask at view time, `crisis body: indebted` alone turns under a
+  rename (19 births): K8-17.
