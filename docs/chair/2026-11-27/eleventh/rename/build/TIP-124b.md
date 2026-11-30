@@ -77,7 +77,8 @@ cloud's admit, the JSON export and import, normalizeSettlement; the gallery impo
 - 05:58's office/ruler premise: the chair's ruling of 20:40 (the key travels; value pruning is the share veil's).
 
 ## The sizes (fresh dists; raw / gzip -9 / Brotli q11; `results/R-sizes-cause.txt`)
-- First paint against 912d98302 (1,202,617 / 383,793 / 322,364): **+2,393 / +938 / +690** at the tip, for the owner to sign. The `data`
+- First paint against 912d98302 (1,202,617 / 383,793 / 322,364): **+2,393 / +938 / +690** at the tip (before the merge), the figure the owner
+  SIGNED (twelfth/OWNER-ANSWERS-2026-11-30.md at chair ae335d482). The `data`
   chunk is byte-equal to 912's; engine-core +2,393 (the routed readers and seat/formPatterns.js, the import-free leaf causalState reaches).
 - THE CAUSE OF THE REST, and its cure (the chair's grant recorded at 98816f59e, its own commit 252d2e985): seat/formVerdicts.js seeded the
   eager graph through the excised factionRename.js, so cultureOfficeTitles.js and officeTitles.js rode the eager `data` chunk
@@ -85,6 +86,11 @@ cloud's admit, the JSON export and import, normalizeSettlement; the gallery impo
   my message of 01:04 UTC named it ENGINE_SHARED_DOMAIN_EXCISIONS, which was wrong. THE FIX-B2 COUNT: the one importer and formVerdicts.js
   land in coherence-lazy; 45 chunks import the lazy `engine` chunk before and after (0 gain one); 3 modules change chunk; 466 of 601 chunks
   re-hash. No cited `vite.config.js:<line>` moves (the row shares factionRename.js's line; the note is at the file's foot).
+- **AFTER THE MERGE, AGAINST THE LINE 8b450f0a5 (1,205,148 / 384,604 / 323,001): +5,721 / +2,023 / +1,634, ABOVE the signed figure in
+  all three: it goes back to the owner.** The line descends from d41511438, not 912d98302, so this is ALL of 124b over the line:
+  912d98302's own +3,327 / +1,160 / +1,000 over d41511438 (RENAME-BUILD 2's TIP, READER 124b's measure) plus the reopened lane's
+  +2,393 / +938 / +690. The eager set over the line: facts/powerKind.js and facts/rulerKindLabel.js (912d98302's) and seat/formPatterns.js
+  (this lane's); the `data` chunk byte-equal to the line's. The size register's re-recording moves by its own door (not this lane's).
 - Red at 912d98302 already, not cured here: the first-paint budgets (Brotli 313,994, gzip 373,999, raw 1,175,492), the engine chunk's
   909,928, the generation worker's 2,579,708.
 
