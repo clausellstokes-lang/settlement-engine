@@ -1,0 +1,47 @@
+## M1 the edited home rewritten in place (no ledger branch): exit 1; ['Tests  5 failed | 41 passed (46)']
+  × a DM-EDITED home keeps its field and its ledger value as typed; the engine's original follows (both towns) 18ms
+  × a revert prints the engine's sentence under the new name; the DM's words name the old one until the DM changes them 2ms
+  × the Library's immutable form keeps the DM's words too, and moves the settlement root's originals on a copy 1ms
+  × K12 (the town's rule, K2-3 (A)): a DM-EDITED home keeps the DM's words in its field and its ledger value; the engine's original follows 17ms
+  × (c) the DM's words on the written record stay as typed; the engine's original follows 6ms
+## M2 the power's rule: the DM's words move (rekeyUserEdit): exit 1; ['Tests  5 failed | 41 passed (46)']
+  × (c) the DM's words on the written record stay as typed; the engine's original follows 8ms
+  × a DM-EDITED home keeps its field and its ledger value as typed; the engine's original follows (both towns) 125ms
+  × a revert prints the engine's sentence under the new name; the DM's words name the old one until the DM changes them 2ms
+  × the Library's immutable form keeps the DM's words too, and moves the settlement root's originals on a copy 1ms
+  × K12 (the town's rule, K2-3 (A)): a DM-EDITED home keeps the DM's words in its field and its ledger value; the engine's original follows 11ms
+## M3 the original does not follow: exit 1; ['Tests  5 failed | 41 passed (46)']
+  × (c) the DM's words on the written record stay as typed; the engine's original follows 13ms
+  × K12 (the town's rule, K2-3 (A)): a DM-EDITED home keeps the DM's words in its field and its ledger value; the engine's original follows 19ms
+  × a DM-EDITED home keeps its field and its ledger value as typed; the engine's original follows (both towns) 65ms
+  × a revert prints the engine's sentence under the new name; the DM's words name the old one until the DM changes them 3ms
+  × the Library's immutable form keeps the DM's words too, and moves the settlement root's originals on a copy 9ms
+## M4 the stripped possessive form dropped: exit 1; ['Tests  1 failed | 45 passed (46)']
+  × THE NAMED EXCEPTION to the byte-for-byte rename back: a sentence that wrote a bracketed name's FULL possessive comes back STRIPPED 13ms
+## M5 the do-nothing rule dropped: exit 1; ['Tests  2 failed | 44 passed (46)']
+  × where the old name IS another stored name (a house called Ford), only `name` changes: the rename does not guess 22ms
+  × TWO PEOPLE OF ONE NAME: both keys move (the join cannot tell them apart), and no sentence moves (the do-nothing rule) 44ms
+## M6 the town ledger left out of the immutable form: exit 1; ['Tests  1 failed | 45 passed (46)']
+  × the Library's immutable form keeps the DM's words too, and moves the settlement root's originals on a copy 8ms
+## M7 the relationship sentences skipped: exit 1; ['Tests  13 failed | 33 passed (46)']
+  × C: the old name prints nowhere; the new one prints 578ms
+  × V: the old name prints nowhere; the new one prints 598ms
+  × renaming any character on any seed leaves no KEY join holding the dead name 3989ms
+  × TOTALITY: a fixture holding the name at every declared surface moves all of them 13ms
+  × K12 (point 124d): the person's generated sentences follow; the contact sentence and the receipt keep the old name 1ms
+  × V dp-city-21, a bracketed name: no stored sentence keeps the old name, in either form 50ms
+  × C dp-town-2, a plain name: no stored sentence keeps the old name 18ms
+  × THE NAMED EXCEPTION to the byte-for-byte rename back: a sentence that wrote a bracketed name's FULL possessive comes back STRIPPED 8ms
+## M8 the shields dropped (no other stored name masks): exit 1; ['Tests  5 failed | 41 passed (46)']
+  × an occurrence inside another stored proper name is masked ("Ford Abbey", "Ana Ford") 10ms
+  × READER 124's plant 1: the town "1", people "Lot 1" and "Gate 1", renamed Ford 2ms
+  × READER 124's plant 2: the town "0", "Fort 0", renamed Ford 1ms
+  × THE PROPERTY: a town named each of "0" to "12", "a" and "I", with thirteen shielded names in one sentence: no private-use character, every shield byte for byte, in the record and the AI copy; a rename back is byte for byte 1ms
+  × a town named Vigil: the name moves; the common noun "vigil", a plural "Vigils" and a festival named for it do not 2ms
+## M9 the prominent tie keys left: exit 1; ['Tests  3 failed | 43 passed (46)']
+  × renaming any character on any seed leaves no KEY join holding the dead name 2960ms
+  × TOTALITY: a fixture holding the name at every declared surface moves all of them 6ms
+  × C: the old name prints nowhere; the new one prints 335ms
+restored:  src/domain/factionRename.js | 142 +++++++++++++++++++++++++++++++++-----------
+ src/domain/townRename.js    |  20 ++++++-
+ 2 files changed, 125 insertions(+), 37 deletions(-)

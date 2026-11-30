@@ -1,0 +1,73 @@
+// 124d K12 MEASURE (PERSON-RENAME): over plan-C and plan-V (900 + 900 births), every bracketed person and the three plain
+// people the record's sentences name most, each renamed alone by the product's writer (applyNpcRenameToSettlement).
+// Per person: generated old-name leaves before / after (whole word; the shielded, the do-nothing and the exempted rows
+// counted apart); other names unmoved; the rename back byte for byte (each exception's first differing leaf named); and the
+// DM's words: every person-sentence home that names the person, edited to DM words that name them, kept as typed (counted).
+// Per town: the birth's sha1 (compared tip vs 8b450f0a5 by tools/compare-births.mjs).
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { applyNpcRenameToSettlement } from '../../src/domain/factionRename.js';
+import { applyUserEdit } from '../../src/domain/userEdits.js';
+import * as townRename from '../../src/domain/townRename.js';
+const NEW = 'Odalric Venn';
+const EXEMPT = /^\.(interSettlementRelationships\[\]\.description|generationCoherenceReceipt\.)/;
+const sha = (v) => createHash('sha1').update(JSON.stringify(v)).digest('hex');
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const ww = (n) => new RegExp(`(?<![\\p{L}\\p{N}\\p{M}_])${esc(n)}(?![\\p{L}\\p{N}\\p{M}_])`, 'u');
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x) => leaves(x, `${p}[]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const NAMEKEY = /(?:^|\.)(?:name|faction|label|[a-z]+Name|npc1|npc2|holderName)$/;
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const at = (o, path) => path.split('.').reduce((x, k) => x?.[k], o);
+it('k12d', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const from = Number(process.env.FROM || 0); const to = Number(process.env.TO || plan.length);
+  for (let i = from; i < to && i < plan.length; i += 1) {
+    const row = plan[i];
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const rec0 = { seed: row.seed, bornSha: sha(born), people: [] };
+    if (process.env.BIRTHS_ONLY) { appendFileSync(process.env.OUT, `${JSON.stringify(rec0)}\n`); continue; }
+    const all = (born.npcs || []).map((n) => String(n?.name || '')).filter(Boolean);
+    const before = leaves(born);
+    const sentenceLeaves = (name, ls) => ls.filter(([p, t]) => !NAMEKEY.test(p) && ww(name).test(t));
+    const bracketed = all.filter((n) => /\([^)]+\)\s*$/.test(n));
+    const plain = all.filter((n) => !bracketed.includes(n)).map((n) => [n, sentenceLeaves(n, before).length]).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([n]) => n);
+    const otherNames = (x, self) => JSON.stringify([...(x.npcs || []).map((n) => n.name).filter((n) => n !== self), ...(x.institutions || []).map((h) => h.name), ...((x.powerStructure?.factions) || []).map((f) => f.faction ?? f.name)]);
+    for (const name of [...bracketed, ...plain]) {
+      const twin = all.filter((n) => n === name).length > 1;
+      const doNothing = typeof townRename.personNameRewrite === 'function' ? townRename.personNameRewrite(born, name, NEW) === null : null;
+      const shields = [...new Set(leaves(born).filter(([p]) => NAMEKEY.test(p)).map(([, t]) => t.trim()))].filter((n) => n !== name && ww(name).test(n));
+      const genBefore = sentenceLeaves(name, before);
+      const rec = clone(born); const r = applyNpcRenameToSettlement(rec, name, NEW);
+      const after = leaves(rec);
+      const left = sentenceLeaves(name, after);
+      const leftExempt = left.filter(([p]) => EXEMPT.test(p));
+      const masked = (t) => shields.reduce((x, sh) => x.split(sh).join('\uE000'), t);
+      const leftShielded = left.filter(([p, t]) => !EXEMPT.test(p) && !ww(name).test(masked(t)));
+      const leftOther = left.filter((l) => !leftExempt.includes(l) && !leftShielded.includes(l));
+      const base = name.replace(/\s*\([^)]*\)\s*$/, ''); const role = (name.match(/\(([^)]+)\)\s*$/) || [])[1];
+      const stripped = role ? `${base} ${role}'s` : null;
+      const strippedBefore = stripped ? before.filter(([, t]) => t.includes(stripped)).length : 0;
+      const strippedLeft = stripped ? after.filter(([, t]) => t.includes(stripped)).length : 0;
+      const othersUnmoved = otherNames(rec, NEW) === otherNames(born, name);
+      const back = clone(rec); applyNpcRenameToSettlement(back, NEW, name);
+      const backEqual = JSON.stringify(back) === JSON.stringify(born);
+      let backDiff = null; if (!backEqual) { const a = leaves(born), b = leaves(back); const k = a.findIndex(([p, t], j) => !b[j] || b[j][1] !== t || b[j][0] !== p); backDiff = k >= 0 ? `${a[k][0]}: ${a[k][1].slice(0, 140)} => ${(b[k] || ['', ''])[1].slice(0, 140)}` : 'shape'; }
+      // THE DM's WORDS: every person-sentence home naming the person, edited by the ledger's one writer
+      const dm = clone(born); const homes = [[dm, 'pressureSentence'], [dm, 'prominentRelationship.phrasing'], [dm, 'prominentRelationship.full'], [dm, 'prominentRelationship.tension']];
+      for (const n of dm.npcs || []) homes.push([n, 'goal.short'], [n, 'goal.long'], [n, 'secret.what'], [n, 'secret.stakes']);
+      for (const e of dm.relationships || []) homes.push([e, 'description'], [e, 'tension']);
+      const edited = homes.filter(([o, p]) => typeof at(o, p) === 'string' && ww(name).test(at(o, p)));
+      const typed = edited.map(([o, p]) => { const w = `${at(o, p)} So says ${name}.`; applyUserEdit(o, p, w, { editedAt: 'x' }); return w; });
+      applyNpcRenameToSettlement(dm, name, NEW);
+      let dmKept = 0; let dmOrigMoved = 0;
+      edited.forEach(([o, p], j) => { if (at(o, p) === typed[j] && o._userEdits[p].value === typed[j]) dmKept += 1; if (!ww(name).test(String(o._userEdits[p].originalValue))) dmOrigMoved += 1; });
+      rec0.people.push({ name, twin, doNothing, bracketed: !!role, changed: !!r?.changed, genBefore: genBefore.length, left: left.length, leftExempt: leftExempt.length, leftShielded: leftShielded.length, leftOther: leftOther.length,
+        leftOtherEx: leftOther.slice(0, 2).map(([p, t]) => `${p}: ${t.slice(0, 160)}`), strippedBefore, strippedLeft, othersUnmoved, backEqual, backDiff, dmLines: edited.length, dmKept, dmOrigMoved });
+    }
+    appendFileSync(process.env.OUT, `${JSON.stringify(rec0)}\n`);
+  }
+}, 7_200_000);
