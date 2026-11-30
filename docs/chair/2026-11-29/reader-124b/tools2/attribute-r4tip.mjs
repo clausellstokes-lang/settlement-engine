@@ -14,14 +14,17 @@ const RULES = [
   ['IDENTITY JOIN (K8\'s inventory class, the ids\' cure): a power born with its house\'s name ("Merchant oligarchy") is no longer ambiguous with the house once renamed, so the mention linker makes its name a door (a bare §P line)', (v, t) => /^§P\d+$/.test(t.trim())],
 ];
 const rows = [];
+const escapedGone = new Set();
 for (const [corpus, f] of [['C', EXC], ['V', EXV]]) {
   let text = ''; try { text = readFileSync(f, 'utf8'); } catch { continue; }
   for (const l of text.split('\n')) {
     const m = /^(\S+) (owner|share|coup) (\S+(?: [^ ]+)*?) (CHANGED @\d+:|GONE|CAME) (.*)$/.exec(l);
     if (!m) continue;
     const [, seed, page, view, kind, body] = m;
+    if (kind === 'GONE' && /\\\(/.test(body)) escapedGone.add(`${corpus} ${seed} ${page} ${view}`);
     let reader = 'UNATTRIBUTED';
     for (const [name, test] of RULES) if (test(view, body)) { reader = name; break; }
+    if (reader === 'UNATTRIBUTED' && kind === 'CAME' && escapedGone.has(`${corpus} ${seed} ${page} ${view}`)) reader = 'THE NAME ITSELF: a plural born name\'s number or possessive (stake atOddsMany, §P\' -> §P\'s); Foundry\'s markdown escapes';
     rows.push([corpus, seed, page, view, kind.replace(/:$/, ''), reader, body.replace(/\t/g, ' ').slice(0, 400)]);
   }
 }

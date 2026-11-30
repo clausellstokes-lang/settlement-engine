@@ -323,6 +323,30 @@ V; every line of the renamed owner's and shared pages holding a born name or its
   With the ref fetched (`origin/review-fixes-2026-07-08`, 235efce1a), it passes 10 of 10 alone at the tip and at the line.
 - So the reds are the line's three. The line's whole run is next.
 
+### The chair's rulings at 05:23 and 05:53 UTC
+- **STOPPER 2: ACCEPTED.** Name-ordered ties route now to a stable key, a stored id or the born position, at powerFor, holderOf R3
+  and every site a scan finds. Each gets a plant that flips the order. A site is a LIMIT until W-10 only if no such key exists.
+- **The identity class** (the link-door towns) joins R4's ruled classes.
+- **The stale-name find** is ROUTED to point 124e, after 124b lands; it does not hold 124b.
+- **TCD-1:** "rulingPower.js:225 at eca65c8a", both cites. The builder pushed it at fbd71b462.
+
+### R4 on C, complete (CONFIRMED; 900 births, 3,470 powers renamed through the real store, 0 not changed, 0 errors)
+Lines beyond the name, under my canon (the doubled article and the agreement that follows a plural born name are folded and counted
+apart): owner 288 lines on 154 pages, shared 66 on 54. Every line is in a ruled class:
+
+| class | lines | owner | shared | towns |
+|---|---|---|---|---|
+| the name itself (a plural born name's number or possessive; Foundry's escapes) | 198 | 198 | 0 | 125 |
+| the identity class (a power born with its house's name becomes a door) | 58 | 29 | 29 | 29 |
+| K8 A30, the honorific pick (LIMIT) | 44 | 22 | 22 | 11 |
+| K8 A15, the conflict-hook pick (LIMIT) | 31 | 31 | 0 | 6 |
+| the shared page's leaderless line (ruled 05:37) | 15 | 0 | 15 | 15 |
+| A5, the door id | 8 | 8 | 0 | 4 |
+
+- 0 unattributed. dp-city-113's Foundry line is the escaped born name `Crown Creditors \(Noble Coalition\)` paired with its new name.
+- Counted apart: agreement only, owner 1,010 and shared 92; the doubled article, owner 1,092 lines on 546 towns.
+- V: running (8 parts).
+
 ## THE NEXT TIP, read early (the cures at 89830a326; `results3/MUTANTS-89830a326.txt`, `tools3/`)
 The builder's commits:
 - **5c7e352e6:** (i4), red first.

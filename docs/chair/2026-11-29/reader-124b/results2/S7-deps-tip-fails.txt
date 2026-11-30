@@ -1,0 +1,6 @@
+ FAIL  tests/domain/worldFactRederive.test.js > EM-B2b — world facts by consequence: the route, the refusals and the stated radius > A7 — THE GOLDENS CANNOT SEE ANY OF IT: both fixtures are byte-i
+ FAIL  tests/generators/generationForkCensus.test.js > EM-P2 — generation census by execution: the instrument, the classification, both channels > A1 — the instrument reaches the generator graph: 
+ FAIL  tests/generators/hookThemeDraws.test.js > HK-3 draws — the corpus, through the real pipeline > pin:no-hook-is-lost — the count the DM sees is byte-for-byte what it was
+ FAIL  tests/property/dossierProseManifest.test.js > the composed-prose manifest — the DRIFT corpus, both audiences > ⭐ THE DRIFT ARM: no row added, no row removed, no row moved
+ FAIL  tests/property/dossierProseManifest.test.js > the composed-prose manifest — the DRIFT corpus, both audiences > ⭐⭐ THE DRIFT CORPUS CARRIES FOUR SEEDS, and the tally is derived rather than
+ FAIL  tests/property/dossierProseManifest.test.js > the two controls no one-audience manifest can see > ⭐ THE MIXED-POOL AUDIENCE ARM: the two faces differ only where a pool is mixed
