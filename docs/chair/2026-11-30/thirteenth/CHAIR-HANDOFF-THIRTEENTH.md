@@ -1241,3 +1241,17 @@ K12-S12's patch and keeps its outcome): the copy is a SECOND TARGET of the recor
 by the copy's ids and keys. The builder sends ONE measure first (does the copy carry the record's ids and keyed
 targets in every home). THE BAR: on the 263, for each act, the copy's rows equal the record's rows.
 SHARD LAND127B 2/4 on e0b8bb8fa: 4 failing, the line's own four (the first round had 12 there).
+
+## 20:10 UTC: READER 127's DELTA: DOES NOT STAND ON e0b8bb8fa (its record 8e2cbc759, §DELTA); RULING 127-21
+CONFIRMED CURED: F1 the government names (rendered; Law & order as the line on 9 towns; twins 1 of 45, a quote's
+re-deal; a DM rename stores priest/lawful); arm B by sex for 127's faces (53,538 cards: 702 differ, all on the
+named list; deans, bishops, priests 0; the line 1,855); archetypes 0 of 52,332; sovereignOf 0; crisis holders 0 of
+523,320; the pinned picks; factLayers one to one. Births against the line 1,115 / 43 / 0, exact on the record.
+NOT CURED: the seat phrase (127-20) in THREE lines on 8 V villages, the third from `officeTitles.js` ("Connection:
+Elder Priest Eadgyth Klein, the priestess"); three surviving mutants (a ninth classifier through `?.` in
+governanceAccount.js; rulingStructure.js:588 with the door removed; seatKeeper.js reading gender through a
+variable). RULING 127-21: the office's printed word takes the holder's form from her stored title in all three
+lines; each mutant killed. NAMED with the TRUE counts (the builder's "8" was wrong): saved women priests printed by
+the man's word: 77 (69 "Vicar" to "Priest", 8 "Gydja" to "Godi"); a DM-edited woman dean prints "Senior Priest":
+both follow from 127-15 (a saved title holds no sex; saved words are not rewritten); in the limits and the RELEASE
+LIST with the DM's way out. Named: goalSentencesOnceInTown is blind to 127's words. FOR THE OWNER'S VETO with 127-15.
