@@ -55,6 +55,9 @@ const ADDED = { 'Very Safe': 2, Safe: 3, Moderate: 2, Unsafe: 3 };
 /** appended after this seat, by the same law (appended, nothing renumbered): SURVEY-FINAL's S-D-Y2-b (034b34f99) gave `Very Safe`
  * its v8, the line beside a crime wave (THE SURVEY'S JOIN, the twelfth chair's ruling of 2026-11-30 00:00 UTC; red on FINAL alone) */
 const LATER = /** @type {Record<string, number>} */ ({ 'Very Safe': 1 });
+/** the lines the later ruling appended, with their declaration (the vids law's case extends to them, the twelfth chair's ruling of
+ * 2026-11-30 00:32 UTC; their print towns are that seat's to hold, not this file's) */
+const LATER_LINES = [{ pool: 'Very Safe', vid: 8, marks: ['crime wave', 'crisis: any'] }];
 const variantOf = (/** @type {string} */ pool, /** @type {number} */ vid) => (BLOCK.pools[pool] || []).find((/** @type {any} */ v) => v.vid === vid);
 
 /** the bar0- arm of the census probe's seed map (as `faultsDesks.test.js`), and the census's own plan for the 720 */
@@ -129,6 +132,7 @@ describe('LAST-VARIETY item 1: two lines at the end of each DS-DEF-3 safety pool
     });
     expectNoSeedFailures(failures, 'the vids law: appended, nothing renumbered');
     for (const { pool, vid, marks } of NEW_LINES) expect(variantOf(pool, vid)?.marks, `${pool} v${vid}`).toEqual(marks);
+    for (const { pool, vid, marks } of LATER_LINES) expect(variantOf(pool, vid)?.marks, `${pool} v${vid} (appended later)`).toEqual(marks);
   });
 
   it('the towns that admitted one or two lines at the base admit three or more, on all three forms', () => {
