@@ -70,3 +70,13 @@ A new account cannot message these seats. It starts FRESH seats from the branche
 
 ## EACH SEAT'S RECORD AT THE MOVE
 Every live seat was told at the minute above to stop, write its STATE and push. Replies:
+- **124d** PERSON-RENAME: RECORDED `lane/stack-124d-person-rename-2026-11-30` at 95f42f101d8645fe638d8abc7488239583ccec6f (the chair checked it on origin at 06:55 UTC). STOPPED.
+- **127** CULTURE-TITLES: RECORDED `lane/culture-titles-127-2026-11-30` at 32081200ce6c371770c9a6010269e9ff6bbe98f8 (checked on origin at 06:55 UTC). STOPPED.
+- **LEDGER-LEAK REBUILD**: RECORDED UNCOMMITTED, in its container only. Base db832c89; apply order 6 → 6c → 7a → measure.
+  - unit6-rev4: 2d3eb341e1c0512f2347c0c32d7fc030ffb4a95e8c114d60db21d788182d512e
+  - unit6c: c477f3b09a611a206922bee255811cc2b99f59ca88637edb555493b1df71f58d
+  - unit7a: 35a6228c00163cf9e408e05c54d491b3aa26907d391e9982afe4c6c95ea7ec8a
+  - unit-measure: 342d96818e73b700fffb6c2319983c3db36be45bd75623a68f0a9862350bafcc (86,681 B)
+  - STATE.md: a4422deec3af5b97ba8968a3cc9d3d13e875ce707b59bcd3fc56f6834a6de9ba
+  - OWNER-REQUEST.md: 41735f19e34a65d4f60b5102ad8bdb18eb7b5febf1cfd51066e64181f1163b7a. It carries a section "TWO NAMED LIMITS OF THIS CURE".
+  - HOLDING for the owner's hand. NOT stopped beyond that, so the container is kept.
