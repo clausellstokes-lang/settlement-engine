@@ -449,7 +449,7 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   '/src/domain/display/numberWords.js',
   '/src/domain/display/threatAssessment.js',
   '/src/domain/display/warStatus.js',
-  '/src/domain/factionRename.js', '/src/domain/seat/formVerdicts.js', // 124b: formVerdicts.js rides with its one importer (the note at this file's foot)
+  '/src/domain/factionRename.js', '/src/domain/seat/formVerdicts.js', '/src/domain/personRename.js', // 124b: formVerdicts.js rides with its one importer (the note at this file's foot); 124d K12-SIZE: personRename.js too
   '/src/domain/facts/bareLine.js',
   '/src/domain/facts/crisisKind.js',
   '/src/domain/facts/defence.js',
@@ -1633,3 +1633,19 @@ export default defineConfig({
 // data-lazy) and one chunk's import set narrows (seatKeeperDisplay's drops `data`); 466 of 601 chunks re-hash.
 // @guarded-by tests/build/engineChunkLazy.test.js (no first-paint-reachable excision is left unpinned) and
 //   tests/build/vendorPdfLazy.test.js (the first-paint byte budget).
+
+// ── POINT 124d (PERSON-RENAME 2, the thirteenth chair's grant K12-VITE of 14:32 UTC on 2026-11-30): domain/personRename.js in
+// FIRSTPAINT2_LAZY_DOMAIN ── Written here, below every cited line of this file, so that no `vite.config.js:<line>` the repository
+// cites moves; the row itself shares factionRename.js's line above. WHY: personRename.js (the person's rename rules, moved out of the
+// eager townRename.js by the chair's ruling K12-SIZE) has ONE static importer in src, domain/factionRename.js, itself in this list
+// (coherence-lazy); the AI copy reaches it by a dynamic import (store/aiSlice.js). The ESD derivation reaches it through
+// generators/power/factionLabelClose.js -> factionRename.js, and without the row it seeded the eager graph and sat in EAGER
+// engine-core, although no module of the first-paint graph imports it. MEASURED both ways (npm run build at the split; raw / gzip -9 /
+// Brotli q11 of the entry's static closure; PERSON-RENAME 2's results/size/): first paint 1,213,741 / 387,771 / 325,393 B without the
+// row, 1,212,677 / 387,374 / 325,026 B with it (eff69dc72: 1,211,785 / 386,830 / 324,619). THE FIX-B2 COUNT (the emitted graph, both
+// builds): the one static importer and personRename.js land in the same chunk, coherence-lazy; no chunk gains a static import of the
+// lazy `engine` chunk (its 48 static importers the same in both builds and at eff69dc72); 614 chunks in both, 468 re-hash; the `data`
+// chunk is byte-equal with and without the row; the eager set with the row equals eff69dc72's.
+// @guarded-by tests/build/engineChunkLazy.test.js (no first-paint-reachable excision is left unpinned),
+//   tests/build/personRenameLazy.test.js (the person's rules in no eager module) and tests/build/vendorPdfLazy.test.js (the
+//   first-paint byte budget).
