@@ -83,3 +83,11 @@ Every live seat was told at the minute above to stop, write its STATE and push. 
 - **128** PAGE-TRUTH: RECORDED `lane/page-truth-128-2026-11-30` at 82e20ba4ece096e9ae2d3305eb3638b010af3667 (the chair checked it on origin at 06:58 UTC). STOPPED.
 - **124b** RENAME-BUILD 3: RECORDED `lane/stack-124-rename-wip-2026-11-28` at 3095329bdec1b30d9c841841eddc7e980d98a334 (checked on origin at 06:58 UTC). STOPPED.
 - **READER 124b**: RECORDED `lane/reader-124b-2026-11-29` at 941789f10faec5ee40a3e962132c08dcbafe05e6, NOT FINAL (the chair checked it on origin at 07:02 UTC). STOPPED.
+- **READER VOICES 3**: RECORDED `lane/reader-voices-3-2026-11-29` at 159b26bd11209685dd9103f4a7bb0fdb9c22976b, NOT FINAL (checked on origin). STOPPED.
+
+## ALL RECORDED (07:05 UTC on 2026-11-30)
+- Every live seat is recorded and pushed, and the chair checked each sha on origin. Every seat but one is stopped.
+- The one exception: LEDGER-LEAK REBUILD. It is uncommitted by its standing refusal and holds for the owner's hand.
+- Shard seats, the earlier readers and the earlier builders were already finished, with their branches pushed.
+- **The first thing a new chair does:** ask the owner whether the leak cure was saved (`lane/ledger-leak-rebuild-2026-11-30` on origin). If it was not, rebuild it from the rulings files with a fresh seat from master.
+- The twelfth chair stops here.
