@@ -109,10 +109,15 @@ VIEW TIME (a page or a served read):
   page only, in a campaign world with `simulationRules.counterIntelEnabled` (opt-in) and beliefs active. A DIFFERENT SHAPE: it is not a
   tie; any rename that changes the eligible powers' name order can move the index pick. Its key is the identity the faction ledger
   itself uses (`factionStates` is keyed by the name slug), so it is the ids point's ground (W-10), not a born-position cure: routing
-  the order alone would leave the ledger's key on the name. NOT MEASURED on the corpora (R4's single-town pages carry no world).
-- UNWIRED TODAY (a view-time pick once wired; no production caller): `undercity/colonization.js:336` (the syndicate order that
-  `connectivity.js :: strongestSyndicate` reads: standing, then the name); `edit/guardRules.js :: totalityRule` (`named[0]`, the
-  codepoint-first power, edit time); `ai/personaSlicer.js :: resolveVoice` (the dominant bloc's tie falls to the bloc id built from
+  the order alone would leave the ledger's key on the name. ACCEPTED AS A NAMED LIMIT for the ids point (the chair's ruling K8-15 of
+  10:59 UTC on 2026-11-30). WHERE IT CAN PRINT TODAY: NOWHERE, 0 of 1,800 (C 0, V 0) and 0 of any page: `HousesBlock.jsx` has no
+  importer in `src` (grep of `HousesBlock` outside its own file: none, at cd4a07f19), and even mounted it renders only with a campaign
+  `worldState` whose beliefs are active and whose `simulationRules.counterIntelEnabled === true` (`worldPulse/suspicion.js ::
+  counterIntelActive`); the corpora's births are single towns with no world. So it is an UNWIRED view-time pick as well, beside the three below.
+- UNWIRED TODAY (a view-time pick once wired; no production caller; WHOEVER WIRES ONE MEETS THE RULE: a tie among powers breaks on born
+  position, never the name, red first): `src/domain/undercity/colonization.js :: syndicateStandingOf` (:336; the order that
+  `src/domain/undercity/connectivity.js :: strongestSyndicate` reads: standing, then the name); `src/domain/edit/guardRules.js :: totalityRule` (`named[0]`, the
+  codepoint-first power, edit time); `src/domain/ai/personaSlicer.js :: resolveVoice` (the dominant bloc's tie falls to the bloc id built from
   member power-name slugs; no `src` importer, read by the parley edge function and two scripts).
 
 PULSE TIME (written into the record by the simulation; LIMITS beside `warPoliticalLoop.js` and `legitimateRemnantOf`, for the ids
