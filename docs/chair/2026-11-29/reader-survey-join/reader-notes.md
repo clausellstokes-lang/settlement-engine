@@ -44,6 +44,16 @@ at df4a0d3b9, every file restored and cmp-checked, `git status` clean after:
   observed-shape 2197 exact, output identical to d096fb351's.
 - NOT CHECKED: as below (the whole suite; births and the page census at the tip, PLAUSIBLE by the view-time scope; TABLE's U3
   scan; the typecheck ratchets on the tip).
+- THE CHAIR's QUESTION (02:34, read 02:46; chair 112b770c9 recorded the cc98b5598 FINAL): with the atom line out, does a DESK-side
+  guard hold `factsOf`'s `crimeWave` getter (the one `factsAnswered.js :: deskFactsOf` copies, read for DS-DEF-3 Very Safe v8's
+  `crime wave`)? CONFIRMED YES (`rs/wave-mut.sh K2`, 02:47 to 03:08; the 71 test files that name the crime wave, Very Safe or the
+  tension floor, one named run clean and one under mutant (c): the getter also needs the tension's `plotHooks`; restored, `git
+  status` clean): clean 2 files / 3 tests red, all the line's (the owner's data contract x2, proseComposed A0b); under the mutant
+  FOUR MORE red, in three desk-side files: `bar6DefDeskGuards` (b) "the atoms answer from their leaves, through the vocabulary's
+  own reading" (expected false to be true); `lastVariety` "each new line prints in a town of the 900, on the record, its public
+  projection and the share veil" (2 of 10 cases) and "the towns that admitted one or two lines at the base admit three or more,
+  on all three forms"; `samenessHideablePublicWave` "every hideable house hidden alone, and all together: the answer to `crime
+  wave` never moves" (9 moved). So the line out is fine: the desks hold the getter, the share veil among their forms.
 
 ## "JOIN TIP? cc98b5598" (judged 02:04 to 02:26 UTC on 2026-11-30 by `date -u`): THE JOIN STANDS (SUPERSEDED by df4a0d3b9 above)
 
