@@ -71,3 +71,11 @@
   rulingPower.js keeps its line count). The cite named :225 on every tree (a comment line), then :226 after 522ff930b / f4049080b.
 - scripts/mutation-coverage-manifest.json, the row rationales["observed-shape-readers-controls-executed-2026-08-07"], by its door
   (the row edited, its test): ":226" -> ":260"; tests/lint/observedShapeReaders.walker.test.js:57 (comment): ":226" -> ":260".
+
+## TCD-1 RE-RULED (the chair's re-ruling of 05:10 UTC, which crossed 89830a326): a HISTORY cite keeps its sha's line and names it
+- TCD-1 records what the instrument REPORTED at eca65c8a, where rulingPower.js:225 holds `faction?.id` (checked: `git show
+  eca65c8a:src/domain/rulingPower.js`, line 225). So :226 (f4049080b / 522ff930b) and :260 (89830a326) both misstated it.
+- Both cites now read `rulingPower.js:225 at eca65c8a`: the manifest row (by its door, its test 10 of 10; the sentence "It reported
+  ALL THREE: TCD-1 at src/domain/rulingPower.js:225 at eca65c8a") and tests/lint/observedShapeReaders.walker.test.js:57.
+- THE RULE from now on (the chair's): a cite that records an instrument's report at a named sha keeps that sha's line and names the
+  sha; only live addresses are re-pointed.
