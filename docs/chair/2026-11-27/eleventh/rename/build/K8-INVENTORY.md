@@ -72,7 +72,9 @@ position and the name never pick differently, so no born page moves; after the w
 |---|---|---|
 | `traditions/traditionDescription.js :: powerFor` | the merchantry or faith power a rite is "in the keeping of" (World/Traditions, owner's and shared) | ROUTED: ties by born position (red 6e94dd19b, cure 419fad84d) |
 | `seat/holderOfSeat.js :: holderOf` R3 | the leading open power of the seat's kind | ROUTED: ties by born position (same commits; it runs at birth too, factionDynamics.js:521: births compared) |
-| `worldPulse/warPoliticalLoop.js` (the opposition deposits' order) | which powers deposit war opposition first, at PULSE time | NOT ROUTED (pulse-time, not a view-time pick; its tie key is `id \|\| name`): for the chair |
+| `worldPulse/warPoliticalLoop.js` (the opposition deposits' order) | which powers deposit war opposition first, at PULSE time | NAMED LIMIT for the ids point, BY THE CHAIR's CHOICE (K8-14 (3), 10:49 UTC on 2026-11-30): a stable key DOES exist there (the row index, READER 124b 2's word), so leaving it is not the 05:20 test's "no key"; its tie key is `id \|\| name` |
+| `rulingPowerCoup.js :: coupContenders` (`byWeightDescThenName`) | the coup field's first three (view time: the Power desk, derivePowerStrata, EngineSections, the print prose; birth; pulse) | ROUTED (K8-13): born position (red 16550e2f4, cure 15752960f); (v) below |
+| `rulingPowerSeat.js :: legitimateRemnantOf` | the power that keeps the seat's legitimacy when a seat falls, PULSE time only | NAMED LIMIT for the ids point (K8-13 (2)): C 83 of 900, V 27 of 900 births hold a name-ordered tie there; (v) below |
 | `people/allegiance.js :: criminalPowersOf` | the criminal powers' order | already by position (`x.at - y.at`) |
 | `worldPulse/religionLegitimacy.js` (the strongest power, a stable sort by power) | a fallback patron power | already by roster order (a stable sort) |
 | `dossier/linkMentions.js`, the components' list sorts (EventComposer, edgeAnnotations, HeraldGazetteer) | which name to link first; the order a list prints | not a pick among powers (the name itself, or a list's order) |
