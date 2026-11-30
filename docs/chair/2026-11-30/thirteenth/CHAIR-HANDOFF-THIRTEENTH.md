@@ -125,3 +125,8 @@ Each seat's start prompt is its session's first message (`list_events` on the se
 | 128 | 173b9a42f | UNIT-PROOFS.md opened; the base measure running; 128b after U1, U2, U4 |
 | 127 | 7f9b63278 | the census running; false hits corrected (Lent, Mother) |
 | LEAK | local 7ff6a2479 (NOT pushed) | **THIS SESSION's CHECK ALLOWED THE COMMITS** (T-3's reading held): unit 6 (+ the dead roster arm), 6c, 7a committed, each with its census door; the measure and OWNER-REQUEST.md next |
+- 09:01 UTC on 2026-11-30: **V-R3-5b: R3-5 IS FIVE LINES, NOT TWO (READER VOICES 4, by plants at ae67d51a5 against 50 files / 541 tests).**
+  The DM's rites dropped at three more of V-4 (F)'s threading lines survive every test: `OutputContainer.jsx :: voicesAudience`
+  (the screen's provider), `SettlementDetail.jsx :: handlePdfExport`, `ExportDraftButton.jsx`. Not a source fault; a test
+  gap. **RULED: all five red under their mutants before the landing,** the three new ones through the real surfaces, tests
+  only. Sent to VOICES-ENGINE 3 (its (a) and (b) at 184377a9b stand). The landing waits on its next tip and the FINAL.
