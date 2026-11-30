@@ -1111,3 +1111,23 @@ STILL THE RULE: work in the clean clones (chair2, line2, leak2). The CAUSE is no
 exports GIT_DIR to the whole check (PR #74, unmerged), and an empty lane push runs the whole check too.
 NOTED, not touched: two old fixture commits ("fixture base", "packet authority") sit in the record branch's own
 history on origin from an earlier chair's incident; a history rewrite is not the chair's.
+
+## 18:25 UTC: THE WHOLE WORD ON THE LEAK CURE: STANDS WITH NAMED LIMITS (READER LEDGER-LEAK 2, on e6f51cc11)
+"The owner may merge this and run his steps, in the note's order (the site, then migration 204, back to back). I
+hold no stopper." Its own runs: 48 towns, 6,818 planted edits: 0 originals and 0 dates on a default channel, the
+owner's record untouched; PGlite as anon: 1,098 originals and 208 secrets before 204, 0 after; 300 towns: 84
+criminal income lines born, 0 at rest; 6n by render, every row as ruled; its 17 earlier mutants all killed (J2 and
+J4 now die), 5 of 6 for 6n (K2 survives: a missing test arm, the real code right); the four new sentences print as
+quoted; 6s's sums close. NOT MEASURED by the reader: the hosted database (PGlite throughout), a real browser, a
+real narration, the built bytes.
+FIVE CORRECTIONS TO THE OWNER'S NOTE, made by the chair (docs only, 97e89c14e, the leak branch's tip; the whole
+check ran green on e6f51cc11): how to merge (no pull request exists; the owner opens one or tells the chair to);
+the 6h drop recipe gains the revert of e6f51cc11 (the reader's run without it left the phone census red) and says
+which run fails by design; the amended recipe has not been run end to end; step 7 (the bundles are rebuilt); a
+visible power carrying a hidden house's name brings the line back; a frozen share with no freeze time (hand-built
+rows only) prints later chronicle lines.
+THE LEAK CURE IS NOW THE OWNER'S: his merge (a pull request, which the chair opens only if he says so), the site's
+deploy, migration 204, the backfill, the edge deploy. READER LEDGER-LEAK 2's seat is done.
+ALSO TODAY, 18:17: the owner asked what a finished town should give a DM against other generators; the chair's
+answer and its correction (sentence variety: the pool is in the thousands of templates and long-tailed; the narrow
+weak spot is slotless plot hooks) are in the session, not a ruling.
