@@ -275,9 +275,14 @@ describe('AUDIT-2.2 — the frozen card export is a floor, not a doorway', () =>
     expect(settlementArg).not.toBe(LIVE_SETTLEMENT);
     expect(settlementArg.name).toBe('Stoneford');
 
-    // The options bag is EXACTLY the phase. An exact-equality pin, not a subset check:
+    // The options bag is EXACTLY the phase and the DM's authored rites. An exact-equality pin, not a subset check:
     // a subset check is what let this floor be prose for so long.
-    expect(options).toEqual({ phase: 'canon' });
+    // AMENDED BY ITS OWN DOOR (POINT 128 U5; the owner's decision (5), OWNER-ANSWERS-2026-11-30.md, 04:34 UTC: "A lapsed
+    // plan's frozen card PDF DOES print the custom rites the DM authored (their own content, read-only), and still never
+    // live campaign or world state"; the chair's U5 option (a), RULINGS-128 06:26 UTC): was `{ phase: 'canon' }`. This
+    // mount's store holds no library, so the rites key is null; tests/ui/frozenExportNoLiveRites.test.jsx plants a real
+    // rite beside every live value and proves the rite prints and nothing live crosses.
+    expect(options).toEqual({ phase: 'canon', customTraditions: null });
   });
 
   test('no live world, no campaign resolution and no faith unlock cross the frozen seam', async () => {
