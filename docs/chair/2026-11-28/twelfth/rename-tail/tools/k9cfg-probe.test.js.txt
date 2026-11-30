@@ -1,0 +1,10 @@
+import { it } from 'vitest';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+it('config vs _config', async () => {
+  await loadGenerationLawPayloads();
+  const b = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'k9-cfg', customContent: {} });
+  const c = Object.keys(b.config || {}).sort(), u = Object.keys(b._config || {}).sort();
+  console.log('CONFIG', c.length, JSON.stringify(c)); console.log('_CONFIG', u.length, JSON.stringify(u));
+  console.log('ONLY_IN__CONFIG', JSON.stringify(u.filter((k) => !c.includes(k))));
+});

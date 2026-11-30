@@ -150,7 +150,8 @@ function properFill(value) {
   if (/[.!?]\s|[.!?]$/.test(value)) return undefined;
   if (/[0-9]/.test(value)) return undefined;
   if (/[a-z]+_[a-z]+/.test(value)) return undefined;
-  return /^[A-Z]/.test(value) ? value : undefined;
+  // K5 (point 124c): a capital in any script opens a proper name, as `defenseStateProse.js :: properFill` reads it since L3.
+  return /^\p{Lu}/u.test(value) ? value : undefined;
 }
 
 /**

@@ -1,0 +1,17 @@
+import { it, vi } from 'vitest';
+import { appendFileSync } from 'node:fs';
+vi.mock('../../src/lib/auth.js', () => ({ auth: { getSession: vi.fn(), onAuthChange: vi.fn(() => () => {}) } }));
+vi.mock('../../src/lib/sessionClient.js', () => ({ startValidation: vi.fn(() => () => {}) }));
+import { createStore } from 'zustand/vanilla';
+import { immer } from 'zustand/middleware/immer';
+import { createAuthSlice } from '../../src/store/authSlice.js';
+import { createCampaignSlice } from '../../src/store/campaignSlice.js';
+it('membership', async () => {
+  const data = new Map(); globalThis.localStorage = { getItem: (k) => data.get(String(k)) ?? null, setItem: (k, v) => { data.set(String(k), String(v)); }, removeItem: (k) => { data.delete(String(k)); } };
+  const st = createStore(immer((set, get) => ({ ...createAuthSlice(set, get), ...createCampaignSlice(set, get), savedSettlements: [{ id: 's1', name: 'Ford' }] })));
+  const mk = (id, ids, accessState) => ({ id, name: id, settlementIds: ids, worldState: {}, ...(accessState ? { accessState } : {}) });
+  st.setState((s) => { s.campaigns = [mk('A', ['s1']), mk('B', []), mk('C', ['s1'], 'archived')]; s.campaignsLoaded = true; });
+  const r = st.getState().addToCampaign('B', 's1');
+  const holders = st.getState().campaigns.filter((c) => (c.settlementIds || []).map(String).includes('s1')).map((c) => `${c.id}${c.accessState ? `(${c.accessState})` : ''}`);
+  appendFileSync(process.env.OUT, `${JSON.stringify({ addResult: r, holdersAfterAddToB: holders, loadedFlag: st.getState().campaignsLoaded })}\n`);
+}, 60000);

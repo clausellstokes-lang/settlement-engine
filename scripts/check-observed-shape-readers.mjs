@@ -119,11 +119,12 @@ import {
   RETIRED_CLOSE_ROUND_BASELINE_SCHEMA,
   RETIRED_FINAL_PASS_BASELINE_SCHEMA,
   RETIRED_LAST_CLOSE_BASELINE_SCHEMA,
+  RETIRED_FORTUNE_MERITS_BASELINE_SCHEMA,
   RETIRED_EXACT_BASELINE_SCHEMA,
   RETIRED_FILTERED_LEAF_BASELINE_SCHEMA,
   RETIRED_SURFACE_FILTERED_LEAF_BASELINE_SCHEMA,
   RETIRED_UNFILTERED_LEAF_BASELINE_SCHEMA,
-  validateSchema46Baseline,
+  validateSchema47Baseline,
 } from './lib/observed-shape-baseline.mjs';
 import {
   parseExactFlags,
@@ -320,7 +321,13 @@ const BASELINE = join(ROOT, 'scripts/.observed-shape-readers-baseline.json');
  *     of the conditional-generator-branch class, `merits on breakdown` (writer fortune/fortuneMerits.js, which
  *     writes the key only under the fortune law, `_fortuneLawVersion: 2`, which the corpus's CONFIGS never
  *     carry); the roster 16 -> 17, the bank 78/52 -> 79/53, and the one new row
- *     (src/domain/fortune/fortuneMerits.js x1) admitted TAGGED. THE LIVE AUTHORITY.
+ *     (src/domain/fortune/fortuneMerits.js x1) admitted TAGGED (RETIRED).
+ * 47 = schema 46's topology, tag law and corpus definition, re-governed to THE RENAME TAIL's TWO SAVE-TIME WRITERS (point
+ *     124c; the twelfth chair's rulings of 21:28 and 21:33 UTC on 2026-11-29): TWO declarations of the save-time-writer
+ *     class, `nameSetByOwner on settlement` (writer townRename.js :: renameTownInRecord, the owner's rename mark) and
+ *     `type on eventLog` (writer store/settlementRenameHelpers.js, the canon chronicle's flavor rows); the roster 17 -> 19,
+ *     the bank 79/53 -> 85/58: the two new rows (src/domain/townRename.js x1 each) and the identity's three ordinary rows
+ *     admitted TAGGED. THE LIVE AUTHORITY.
  * ⚠ THIS LIST WENT STALE FOR EIGHT RUNGS — it marked 10 as "THE LIVE AUTHORITY" while
  *   the number stood at 18 — so it is filled in here rather than extended by one. Each
  *   rung's full rationale lives beside its own target constant in
@@ -362,6 +369,7 @@ export {
   RETIRED_CLOSE_ROUND_BASELINE_SCHEMA,
   RETIRED_FINAL_PASS_BASELINE_SCHEMA,
   RETIRED_LAST_CLOSE_BASELINE_SCHEMA,
+  RETIRED_FORTUNE_MERITS_BASELINE_SCHEMA,
   RETIRED_EXACT_BASELINE_SCHEMA, RETIRED_FILTERED_LEAF_BASELINE_SCHEMA,
   RETIRED_SURFACE_FILTERED_LEAF_BASELINE_SCHEMA,
   RETIRED_UNFILTERED_LEAF_BASELINE_SCHEMA,
@@ -1613,6 +1621,41 @@ export const EXPLAINED_WRITER_EXEMPTIONS = Object.freeze([
       + ' Once the laws are lit by default, the corpus should observe lit births (one governed migration adding lit'
       + ' configs) and this row is retired.',
   }),
+  // ⭐⭐ THE SCHEMA-47 RUNG'S TWO DECLARATIONS — the rename tail's two save-time writers (point 124c, lane
+  // stack-124c-rename-tail; READER 124c's findings (A) and (C)), under the twelfth chair's rulings of 21:28 and 21:33 UTC on
+  // 2026-11-29. The save-time-writer class, the `decrees on settlement` precedent: both keys are written by a DM's act on a
+  // SAVED town (a rename; a canon chronicle line), and the corpus executes generation and the domain pulse alone, never the
+  // store, so no generated world can carry either.
+  // ⚠ `type on eventLog` ALREADY STOOD AS ORDINARY DEBT in three files (NarrativeArchivePanel.jsx x1, dossier/chronicleFeed.js
+  // x2, events/mutate.js x1). Declaring an identity tags every row of it (`assertExplainedWriterRowTags`), so those four
+  // reads move into the bank with the new one. Priced, not discovered (the chair, 22:3x): they read the SAME rows' `type`,
+  // written by the same file (renameSettlementImpl's RENAME_SETTLEMENT, recordCanonFlavorEntryImpl's flavor types), the
+  // schema-23 posture rather than rungs 21/22's refusal.
+  Object.freeze({
+    identity: 'nameSetByOwner on settlement',
+    mechanism: 'save-time-writer',
+    writer: 'src/domain/townRename.js',
+    ruling: 'point 124c (C) — the twelfth chair\'s rulings of 21:20 and 21:28 UTC on 2026-11-29',
+    why: 'The owner\'s rename mark, written by renameTownInRecord (the object-literal key) on every town rename a DM makes'
+      + ' (the saved row, the open record, the unsaved draft, the Library\'s detail copy) and on nothing else: no birth and no'
+      + ' tick writes it. The corpus executes generation and never a rename, so the read has no observed writer by'
+      + ' construction. Read once by townRename.js :: ownerSetNameOf.',
+  }),
+  Object.freeze({
+    identity: 'type on eventLog',
+    mechanism: 'save-time-writer',
+    writer: 'src/store/settlementRenameHelpers.js',
+    // the eventLog bank names ONE ruling (the sentinel's pin): the M9 eventLog precedent this row is admitted under; the
+    // rung's own authority, the twelfth chair's ruling of 21:33 UTC on 2026-11-29 (point 124c (A)), is named in `why`
+    ruling: 'CR-OSR-SCHEMA-9 / M9 — ODQ §346.1 Ruling-B eventLog precedent',
+    why: 'Point 124c (A), the twelfth chair\'s ruling of 21:33 UTC on 2026-11-29. The kind of a FLAT canon chronicle row.'
+      + ' THE COMPLETE WRITER SET (grep, 2026-11-29): this file\'s renameSettlementImpl (type: RENAME_SETTLEMENT) and'
+      + ' recordCanonFlavorEntryImpl (its type), and store/settlementSlice.js :: destroySavedSettlement (type:'
+      + ' DESTROY_SETTLEMENT, spread into the row); applyEvent\'s, the drain\'s and the regional graph\'s rows nest it'
+      + ' (event.type, sourceEvent.type). All are a DM\'s act on a saved canon town; the corpus runs no store, so its'
+      + ' eventLog is the world-state log, which has no such key. Read by townRename.js :: renameTownInEventLog (every'
+      + ' rename record keeps its words), chronicleFeed.js, mutate.js and NarrativeArchivePanel.jsx.',
+  }),
 ]);
 
 /** The mechanisms an entry may claim. TOTAL positive predicate: an unlisted
@@ -1735,7 +1778,7 @@ export function assertExplainedWriterRowTags(
   baseline,
   entries = EXPLAINED_WRITER_EXEMPTIONS,
 ) {
-  validateSchema46Baseline(baseline);
+  validateSchema47Baseline(baseline);
   assertExplainedWriterExemptions(entries);
   const declarations = new Map(entries.map((entry) => [entry.identity, entry]));
   const genesis = baseline.frozenAtSha === baseline.migrationReview.subjectSha;
@@ -3309,8 +3352,14 @@ export function baselineOf({
       'writes `breakdown.merits` only under the fortune law (`_fortuneLawVersion: 2`), which the corpus\'s CONFIGS never',
       'carry, and its one guarded read has no observed writer by construction. The conditional-generator-branch class',
       'explains it: ONE declaration, `merits on breakdown`, the roster 16 -> 17; the one new row is admitted TAGGED and',
+      'nothing else moves (RETIRED).',
+      'SCHEMA 47 = schema 46\'s topology, tag law and corpus definition, re-governed to THE RENAME TAIL\'S TWO SAVE-TIME',
+      'WRITERS (point 124c; the twelfth chair\'s rulings of 21:28 and 21:33 UTC on 2026-11-29): townRename.js writes the',
+      'owner\'s rename mark `nameSetByOwner` and settlementRenameHelpers.js writes the canon chronicle\'s flavor rows\' `type`,',
+      'both on a DM\'s act on a saved town, which the corpus never runs. The save-time-writer class explains them: TWO',
+      'declarations, the roster 17 -> 19; the two new rows and the identity\'s three ordinary rows are admitted TAGGED and',
       'nothing else moves.',
-      'Of the seventeen declared bank entries SIXTEEN bank reads today; `isCriminal on incomeSources`',
+      'Of the nineteen declared bank entries EIGHTEEN bank reads today; `isCriminal on incomeSources`',
       'has banked nothing since schema 17 made its writer observable, and banked is always a',
       `subset of declared. This envelope banks ${bankPhrase(bankOf(inventory, rowTags))}.`,
       'The byte-frozen detector is unchanged; its output is narrowed by THREE clearing filters —',
@@ -3320,7 +3369,7 @@ export function baselineOf({
       'An untagged row means: a guarded read, of a real record rather than browser or language surface,',
       'of a key no writer the corpus runs produces and no declared out-of-corpus writer explains.',
       'A tagged row stays visible as governed explained-writer debt under its numeric ceiling and reason.',
-      'Schemas 4–45 are the RETIRED numeric predecessors.',
+      'Schemas 4–46 are the RETIRED numeric predecessors.',
     ],
     schema: BASELINE_SCHEMA,
     frozen: new Date().toISOString().slice(0, 10),
@@ -3494,7 +3543,7 @@ export async function run(argv = [], overrides = {}) {
     createScanArtifact,
     validateScanArtifact,
     assertFindingSourceEvidence,
-    validateBaseline: validateSchema46Baseline,
+    validateBaseline: validateSchema47Baseline,
     // ⭐ THE BANK FENCE'S TWO HAND-OWNED SIDES, overridable so the sentinel can drive
     // every refusal: the literal module and the migration script's declared post-bank.
     readBankLiteral: readBankLiteralModule,

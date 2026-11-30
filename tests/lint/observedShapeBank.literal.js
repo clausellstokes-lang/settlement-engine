@@ -36,8 +36,8 @@
  * figures live here.
  */
 export const OBSERVED_SHAPE_BANK_LITERAL = Object.freeze({
-  reads: 79,
-  addresses: 53,
+  reads: 85,
+  addresses: 58,
   // Keyed BY THE ROSTER (EXPLAINED_WRITER_EXEMPTIONS). A declaration that banks nothing is
   // written 0/0 rather than omitted — "declared and unexercised" and "retired" are
   // different facts, and the walker refuses a map whose keys are not the roster.
@@ -80,5 +80,11 @@ export const OBSERVED_SHAPE_BANK_LITERAL = Object.freeze({
     // ⭐ THE SCHEMA-46 RUNG'S ONE (the fortune merits; FORTUNE U5a-CURE item 2, route B, the chair's ruling of
     // 2026-11-20 22:18 UTC): the one read in src/domain/fortune/fortuneMerits.js :: baseScoreOf.
     'merits on breakdown': Object.freeze({ reads: 1, addresses: 1 }),
+    // ⭐ THE SCHEMA-47 RUNG'S TWO (point 124c, the twelfth chair's rulings of 21:28 and 21:33 UTC on 2026-11-29): the owner's
+    // rename mark's one read (src/domain/townRename.js :: ownerSetNameOf), and the flavor rows' kind, read five times on four
+    // addresses (townRename.js :: renameTownInEventLog x1, and the identity's ordinary rows: NarrativeArchivePanel.jsx x1,
+    // dossier/chronicleFeed.js x2, events/mutate.js x1).
+    'nameSetByOwner on settlement': Object.freeze({ reads: 1, addresses: 1 }),
+    'type on eventLog': Object.freeze({ reads: 5, addresses: 4 }),
   }),
 });

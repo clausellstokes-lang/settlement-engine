@@ -1,0 +1,27 @@
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { generateSettlementPipeline, regenNPCsPipeline, regenHistoryPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { renameTownInRecord } from '../../src/domain/townRename.js';
+const sha = (v) => createHash('sha1').update(JSON.stringify(v)).digest('hex');
+const strip = (s) => { const r = JSON.parse(JSON.stringify(s)); for (const k of ['config', '_config']) if (r[k] && typeof r[k] === 'object') delete r[k].customName; return r; };
+const SMALL = (i) => (i < 100) || (i >= 150 && i < 250) || (i >= 300 && i < 400);
+it('k211 proof', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  for (let i = 0; i < plan.length; i += 1) {
+    if (!SMALL(i)) continue;
+    const row = plan[i];
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const named = generateSettlementPipeline(birthConfig({ ...row.config, customName: born.name }), null, { seed: row.seed, customContent: {} });
+    const equal = sha(strip(born)) === sha(strip(named));
+    const r = renameTownInRecord(JSON.parse(JSON.stringify(born)), born.name, 'Quillmarsh');
+    const cfg = r.config || r._config;
+    const { _preservation, ...np } = regenNPCsPipeline(JSON.parse(JSON.stringify(r)), cfg, { seed: `${row.seed}-n` });
+    const hist = regenHistoryPipeline(JSON.parse(JSON.stringify(r)), cfg, { seed: `${row.seed}-h` }).history;
+    const w = new RegExp(`(?<![\\p{L}\\p{N}])${born.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'u');
+    const oldIn = (v) => { let n = 0; const f = (x) => { if (typeof x === 'string') { if (w.test(x)) n += 1; } else if (Array.isArray(x)) x.forEach(f); else if (x && typeof x === 'object') Object.values(x).forEach(f); }; f(v); return n; };
+    appendFileSync(process.env.OUT, `${JSON.stringify({ seed: row.seed, name: born.name, equal, bornSha: sha(born), npcOld: oldIn(np), histOld: oldIn(hist) })}\n`);
+  }
+}, 7_000_000);
