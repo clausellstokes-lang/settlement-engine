@@ -19,6 +19,30 @@ are owed, none of which moves a page:
 NOTES (no ruling needed unless the chair wants one): the lighting census's three newly parked files are FINAL's and unnamed in the
 TIP; the `own` rule ignores polarity (one row of two atoms); my one `--no-verify` scratch commit (local, never pushed).
 
+## E AS TABLE ROUTED IT: 02d22234d (d42556225 + docs), CHECKED BY EXECUTION (written 01:47 UTC on 2026-11-30 by `date -u`)
+
+TABLE's d42556225 (committed 01:01:51, before the chair's 01:10 word) took another road than "the proof reads the atom": it moves
+SOURCE. `verySafeLineShown.js` exports `crimeWaveOnTheFloor(record) = crimeWaveStands(tensionFloorOf(record))` (each tension stripped
+to `TENSION_IDENTITY`); `dailyLife.js :: deriveRecentChanges` reads its facts as `withCrimeWaveOnTheFloor(factsFor(s), s)` (an
+`Object.create` over `factsOf` whose own `crimeWave` getter is the floor reader); rule 6 admits `crime wave` only on paths
+`recentChanges.js:RECENT_CHANGES.` and only while the proof holds (the floor equals the veil's and is unhideable; a shown wave is
+seen on the record, its projection and an all-hidden share; a wave resting on hideable fields alone, `veiled`, is not; the gate's
+line and getter read off the source, `routed`). Still no tip named; the widened nine are not in it.
+- BYTE-SAME (CONFIRMED, `rs/dl.census.js`, 1,800 towns born as the census births them, two workers a tree, 01:40 to 01:46):
+  `deriveDailyLife` on the owner's record (`audience: 'owner'`), on the default share and on a share hiding every hideable tension
+  field by class, hashed, and the recent changes' text: 0 of 1,800 rows differ between 02d22234d and d096fb351. 241 of the 1,800
+  carry a live crime wave. (A first smoke run read the slots as an array and printed null; the slots are a Record: fixed and
+  re-run before the census. C and V dp-thorp-0 print the same Daily Life: two towns, one seed-derived id.)
+- THE MUTANTS ON THE ROUTED GATE (CONFIRMED, `rs/run-mutE2.sh` on 02d22234d, 01:46 to 01:47; restored and cmp-checked, `git status`
+  clean): clean 25/25; (b) `crimeWaveStands` also needs `description` RED (2 failed); (c) `factsOf`'s getter also needs `plotHooks`
+  GREEN 25/25; the gate unrouted (`const facts = factsFor(s);`, the one line of five that changed) RED (the proof false, the eight
+  calm lines faults again); unrouted and (c) together RED; the floor reader not stripping GREEN.
+  Read: (c) is green because on this road the gate no longer reads that getter, so the recent changes cannot rest on it; the
+  binding the old (c) probed is now the routing, and its mutant reds. The unstripped floor is harmless alone (the reader reads
+  `type`, on the floor); any harmful pairing with a reader that reads a hidden field reds through the share or the veiled plant.
+  Sent to the chair 01:47: accept the road as meeting E, the checklist's "(c) red" read as "unrouted plus (c) red"; adding
+  `atomHolds('crime wave', factsOf(shared))` would pin a reader the gate no longer uses.
+
 THE CHAIR (01:10 UTC, read here 01:17; chair 6a067b7ac): the 01:07 E finding ACCEPTED: TABLE adds `atomHolds('crime wave',
 factsOf(shared)) === true` to the proof, mutants (b) and (c) named. At the JOIN TIP this seat checks: mutant (c) red; the clean
 tree 25/25; each of the 19 A cases red with its cure off ON THE TIP ITSELF; then the FINAL. (`rs/tipcheck.sh <letter> <sha>`
