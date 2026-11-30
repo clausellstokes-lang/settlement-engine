@@ -729,3 +729,90 @@ pdf.overview 22, overview.gallery 1, overview.revealShare 1.
 - Both files pass alone at ae67d51a5 (voicePlan 123 of 123, powerStrata 13 of 13, my run of 08:09 UTC). R3-4 STANDS AS JUDGED
   AT 9acd8ae1f: five cases each red under its mutant, the sixth's precondition red, its own mutant the fifteenth equivalent as
   the chair ruled at 00:11 UTC. (PLAUSIBLE for the mutants at this tip, by the unchanged files; CONFIRMED at 9acd8ae1f.)
+
+## 24. WHICH LANDING OF THE LINE TOOK 3174 TO 3172: THE SURVEY's (written 08:35 UTC 2026-11-30; CONFIRMED)
+The same probe (section 21) at four commits, the 3,300 hashes of each written to scratch and compared:
+| commit | surfaces differing from the pinned record | hashes changed since the row above |
+|---|---|---|
+| 45e4e1f93 (the old line) | 3,174 | |
+| 8b450f0a5 (point 124c landed) | 3,174 (the same set) | 1: one town's `foundry` |
+| b340f50a0 (the survey landed) | 3,172 | 109: defense.gallery 34, defense.revealShare 34, defense.playerShare 41 |
+| ae67d51a5 (the join) | 3,172 (the same set) | 0 |
+The two surfaces that left the list at the survey are `hxd-village-1 defense.gallery` and `hxd-village-1 defense.revealShare`:
+the survey's change to the Defense tab's reader text returned them to the bytes recorded on 2026-11-20. So the chair's
+"the survey's landing moved them" holds for BOTH messages by execution: the +9 variants are survey commits (section 21) and
+the two surfaces moved between 8b450f0a5 and b340f50a0. The voices: 0 of 3,300.
+
+## 23. STEP 2: THE FOUR SHARDS COVER THE STOPPED WIDE GROUP; IT IS NOT RE-RUN (written 08:47 UTC 2026-11-30; CONFIRMED unless marked)
+THE DECISION: YES. The stopped wide group (182 consumer files of `tools/run-consumers2.txt`, `tests/ui`, `tests/pdf`: 445
+distinct files) is a subset of what LANDVOICES ran on the SAME commit, and nothing in the shards' records puts a shard in
+doubt. The reasons, each by my own run:
+- THE SHARDS ARE THE WHOLE TREE. The shard seats ran `npx vitest run --shard=k/4` (their prompt, `shards/prompts/LANDVOICES-3.txt`,
+  read). vitest 4.1.8's split (`node_modules/vitest/dist/chunks/coverage.DM_a_rWm.js :: BaseSequencer.shard`, read): the
+  sha1 of each file's path below the root, sorted, cut into four contiguous ranges, the remainder to the first shards. The
+  tree's test files by vitest's own glob (`npx vitest list --filesOnly`): 3,891 at ae67d51a5, 3,869 at b340f50a0; cut by that
+  rule (`tools/rv4-shardsplit.mjs`): 973 / 973 / 973 / 972 and 968 / 967 / 967 / 967, the eight `files` figures exactly.
+- MY SPLIT IS THE SHARDS' SPLIT: every one of the 60 failing lines of each label names a file that sits in the shard I
+  compute for it (60 of 60, both labels; failing files a shard 6 / 3 / 13 / 12 on both).
+- NO SUITE ERROR in any of the eight; each exit 1 with failed tests only; the 445 files of the wide group are all among the
+  3,891 (0 missing), spread 49 / 40 / 49 / 44 (consumers) and 61 / 80 / 60 / 62 (`tests/ui` 181, `tests/pdf` 82).
+- THE DIFFERENCES BETWEEN THE TWO LABELS, EXPLAINED TO THE LAST TEST:
+  FILES +22: the join holds 22 test files the line does not (the voices' own, `rv4-data/added-22.txt`), and the line none the
+  join lacks. Four files common to both sit in another shard on the join because the 22 moved the cut points
+  (`rv4-data/shard-moved-4.txt`: two from shard 1 to 2, two from 3 to 4).
+  TESTS +234, by my own counts (the 22 new, the 4 modified and the 4 moved files run on the join, the 8 on the line, one run a
+  tree through `gate-tail`, exit 0 each, 320 and 88 tests; `rv4-data/count.*.tsv.txt`):
+  | shard | reported (tests, passed, skipped) | measured | made of |
+  |---|---|---|---|
+  | 1 | +17, +17, 0 | +17 | 7 new files 28; 2 files moved out 11 |
+  | 2 | +47, +47, 0 | +47 | 4 new files 30; 2 moved in 11; powerStrata 8 to 13; fontGlyphCoverage 61 to 62 |
+  | 3 | +142, +140, +2 | +142 | 8 new files 153 (2 of them skipped); 2 moved out 11 |
+  | 4 | +28, +28, 0 | +28 | 3 new files 11; 2 moved in 11; presumptionClasses 16 to 17; stablePickIds 33 to 37; componentModulesLoad 510 to 511 |
+  So 222 in the 22 new files, 10 in three modified files, and TWO IN FILES THE JOIN DID NOT CHANGE, each a test that file
+  generates per source file: `tests/pdf/fontGlyphCoverage.test.js` "src/pdf/primitives/CardVoice.jsx renders no non-embeddable
+  codepoint" and `tests/smoke/componentModulesLoad.test.jsx` "loads ../../src/components/primitives/CardVoice.jsx". Found by a
+  collect-only listing (`npx vitest list`, no test run) of the 387 unchanged files of shards 2 and 4 whose titles are generated
+  (an `.each`, a template or a variable title; `tests/ops` left out), on both trees: 8,322 against 8,320 tests; the other 383
+  files list the same titles on both. Both new tests pass (the shards' `passed`).
+  SKIPPED +2: `tests/build/voicesLinesChunk.test.js`, 1 passed and 2 skipped with no `dist` (my run); with `VERIFY_DIST=1` on the
+  join's own build the predecessor ran it 3 of 3.
+  FAILED 0: section 21.
+- WHAT THE SHARDS DO NOT HOLD, said plainly: (a) they ran with no build, so the dist-gated tests of `tests/build` skip there;
+  those the predecessor ran on each tree's own build at ae67d51a5 (72 against 69 files, the same 13 red). (b) The shards'
+  per-file results are not on record (each `result.json` stayed in its container). A file that did not run is excluded BY
+  COUNT: the file totals equal the tree's own list on both trees and the test totals reconcile exactly, shard by shard. (c) A
+  full collect-only listing of either tree would take about an hour (started, stopped at ten minutes); the targeted one above
+  closed the count.
+
+## 26. STEP 4: WHAT ELSE A LANDING NEEDS: THE JOIN's TIP HAS NO CI RUN; THE BROWSER JOB, RUN HERE, IS GREEN (written 08:52 UTC 2026-11-30)
+- THE GAP (CONFIRMED, `gh api …/commits/<sha>/check-runs`): b340f50a0 carries 25 check runs (run 46354710631: validation, type
+  ratchets, lint, Chromium end-to-end, browser performance and the Deno tests GREEN; build and dist, the test ratchet, the
+  coverage floors and the golden master under tr_TR RED, the line's classes); ae67d51a5 carries ONE, Cloudflare Pages.
+  `.github/workflows/ci.yml` (read) runs on a push to `master` and `claude/**` and on a pull request to master; a `lane/**`
+  branch triggers nothing. The line's run exists because it is pull request #75's head. So until the line is fast-forwarded
+  NOTHING of CI runs on the join's tree, and the four shards run vitest alone: the browser job, the Deno tests, the validation
+  job, the locale job, the floors and the performance job were unread on the voices before a landing. The voices change the
+  owner's page on six tabs, the session sheet and the exporter, so the browser job is the one I ran.
+- CHROMIUM END-TO-END AT ae67d51a5, RUN BY ME (08:46:57 to 08:51:55 UTC; `/home/user/wt/je2e`; the tree's own
+  `playwright.config.js`, specs, three dev servers and timeouts, through an UNTRACKED wrapper,
+  `tools/rv4-playwright.rv4.config.js.txt`: the `chromium` project alone, the container's Chromium launched by its path, no
+  video, no trace): exit 0; expected 144, skipped 8, unexpected 0, flaky 0 (Playwright's own JSON). Among the 144:
+  `flow-d-export` "generate → save → export triggers a .pdf download of non-trivial size" (the merged exporter, in a real
+  browser), `flow-a` 13, `phone-horizontal-overflow` 54, `pinned-footer` 21, `visual-polish` 7. The 8 skipped are skipped by
+  their own guards on this project (four WebKit phone cases, two "live" checkout cases, the landing capture, the phone
+  pointer audit). The join changes no file under `e2e`, no Playwright config and no workflow (`git diff --stat`, empty), so
+  the line's run counted the same 152.
+  ITS LIMITS, said plainly: (a) the container's Chromium is 158.0.8127.36 and the project pins Playwright 1.60.0's 148 (its
+  revision 1223 is not installed here and `playwright install` is not mine to run): CONFIRMED on this browser, PLAUSIBLE for
+  CI's image. (b) WebKit is not installed, so the `mobile-safari` pointer audit did not run; the slot adds no control
+  (`CardVoice.jsx` read whole: one `div` of text, no button, no link). (c) No spec asserts a quote: the run shows nothing ELSE
+  broke in a browser; a direct look at the quotes in a browser is section 27.
+- THE VALIDATION JOB's ELEVEN SCRIPTS AT ae67d51a5 (`npm run validate:<name>`, each alone, 08:52 UTC): exit 0 each
+  (hazard-registry, premortem, packets 257 valid, data, custom-content-manifest, migration-head, edge, map, tuning-bands
+  "9 ratified soak bands, all valid", foundry-module, mcp-server). Its two `npm audit` steps not run (the package files are the
+  line's, byte-equal).
+- THE DENO TESTS: not run (no `deno` here). The join touches nothing under `supabase` or `api` (`git diff --stat`, empty), and
+  the predecessor found no edge bundle's recorded inputs name a voices file: the line's green stands (PLAUSIBLE).
+- THE LOCALE JOB (red on the line): the voices' added source holds no `localeCompare`, `toLocale*`, `Intl`, `Date` or
+  `Math.random` (one code-unit `.sort()` of catalogue ids; `toLowerCase` on a catalogue name): READ by grep of the added lines.
+  Their tests under the job's own locale and zone: section 27.

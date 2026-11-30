@@ -1,0 +1,15 @@
+// READER VOICES 4's wrapper (an UNTRACKED file copied into a scratch worktree's root; nothing of the repository changes):
+// the tree's own playwright.config.js, the `chromium` project alone, launched with the container's pre-installed Chromium by
+// its path (the project's Playwright 1.60.0 expects revision 1223, which is not installed here, and `playwright install` is
+// not mine to run), no video (its ffmpeg revision is not installed either) and no trace. The specs, the three dev servers,
+// the timeouts and the worker count are the tree's own.
+import base from './playwright.config.js';
+
+export default {
+  ...base,
+  reporter: [['list'], ['json', { outputFile: process.env.RV4_E2E_JSON }]],
+  use: { ...base.use, trace: 'off', video: 'off' },
+  projects: base.projects
+    .filter((p) => p.name === 'chromium')
+    .map((p) => ({ ...p, use: { ...p.use, launchOptions: { executablePath: '/opt/pw-browsers/chromium' } } })),
+};

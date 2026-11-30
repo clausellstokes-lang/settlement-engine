@@ -1,0 +1,23 @@
+// usage: node failblocks.mjs <vitest default-reporter log> <worktree root> <out.json>
+// Cuts the log's "Failed Tests" part into one block a failing test (from its " FAIL  <file> > <title>" line to the next
+// separator), with the worktree's path replaced by <ROOT>, so two trees' whole failure messages can be compared by text.
+import { readFileSync, writeFileSync } from 'node:fs';
+const [log, root, out] = process.argv.slice(2);
+const text = readFileSync(log, 'utf8').split(root).join('<ROOT>').replace(/\x1b\[[0-9;]*m/g, '');
+const lines = text.split('\n');
+const start = lines.findIndex((l) => /Failed Tests \d+/.test(l));
+const blocks = {};
+if (start >= 0) {
+  let key = null; let buf = [];
+  const flush = () => { if (key) { let k = key; let i = 2; while (k in blocks) k = `${key} #${i++}`; blocks[k] = buf.join('\n').trimEnd(); } key = null; buf = []; };
+  for (const l of lines.slice(start + 1)) {
+    const m = /^ FAIL {2}(.*)$/.exec(l);
+    if (m) { flush(); key = m[1].trim(); continue; }
+    if (/^⎯+\[\d+\/\d+\]⎯+$/.test(l.trim()) || /^⎯{10,}$/.test(l.trim())) { flush(); continue; }
+    if (/^ Test Files /.test(l)) { flush(); break; }
+    if (key) buf.push(l);
+  }
+  flush();
+}
+writeFileSync(out, JSON.stringify(blocks, null, 1));
+console.log(`${Object.keys(blocks).length} failing blocks; ${Object.values(blocks).reduce((n, b) => n + b.length, 0)} characters`);
