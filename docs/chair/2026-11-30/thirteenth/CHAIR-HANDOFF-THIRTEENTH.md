@@ -592,3 +592,14 @@ SEATS: seven active. WAITING FOR A SEAT: 127b's builder; 124e's (after 124b land
   runs the cascade; after it S2's fail-closed rule governs later renames (another person's sentences rewritten must be 0;
   the renamed person's own ambiguous leaves left behind and the put-back's restored share are counted and named for the ids
   point, not promised). The reader's own permission check refused one command of its own (a script with `rm -f`): it stands.
+- 12:48 UTC on 2026-11-30: **"LAND TIP? 124b 71b7c451f"** (checked on origin: fce944924 an ancestor; 156 commits, 230 files, 44 under `src`).
+  K8-17 on top of ae32b48b8: red c3769f9ab, cure f4f71a655 (`kind.dmCreditor` first, the name only where no kind is
+  stored), its mutant red; on all 1,800 renamed the debt fact flips C 5 | V 14 to 0 | 0 and the crisis quote moves on three
+  towns to 0; births 1,800 of 1,800 equal to the line's; the walker's rows corrected (4d15c91ef: 8 identity rows truly
+  identity; `cultureDistance.js` a limit); first paint +6,013 / +2,082 / +1,551 (K8-17 adds 0 raw). NAMED: the other
+  NO_FACE crisis powers hold no stored key (their fact flips on C 4 | V 13 towns under a rename; only birth-time readers
+  ask it, by the builder's reading): a limit, for the reader to judge.
+  **THE FOUR SHARDS LAND124B STARTED 12:48 UTC on 71b7c451f** (Sonnet): 1/4 session_01FbPLbcWW5RLDZzSxsKtf71, 2/4
+  session_01FbPLbeMNSsdYgaig1NGssC, 3/4 session_01FbPLbemvKh8QkavyFThfd9, 4/4 session_01FbPLbc6Pyvo1a34oDnvtES; branches
+  `lane/shard-land124b-<k>of4-2026-11-27`; compared by name and message with the line's own 60 (LANDVOICES = LANDSURVEY2).
+  READER 124b 2 has the tip for its delta and FINAL. TO LAND: the FINAL; the shards' comparison; the fast-forward; the row.
