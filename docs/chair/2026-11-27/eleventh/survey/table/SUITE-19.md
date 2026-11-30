@@ -168,20 +168,29 @@ Each mutant ran in a scratch tree on its case alone (`-t`), and each leaf was re
 - So `ownWords` sits at `row.data.publicProse.ownWords`, and the row's columns are unchanged. No migration is needed. Only the mock's
   expectation was stale.
 
-### E. dailyLifeAtoms: the audience's reader exists, named and proved (11b7cece3)
+### E. dailyLifeAtoms: the audience's reader, routed and admitted alone (11b7cece3, narrowed by d42556225)
 
-**The reader.** `lawBand.js :: crimeWaveStands` is the vocabulary's `crimeWave` home, behind the `crime wave` atom. It reads a live
-tension's `type` alone, on the record the page is handed: the owner's record on the owner's page, the projection on a share.
+**The reader.** READER SURVEY JOIN pointed to it (00:37 UTC): `verySafeLineShown.js :: tensionFloorOf`. It strips each live tension to
+`TENSION_IDENTITY`, which equals the veil's `CARD_KINDS.tension.floor` (held by `verySafeLineFloor.test.jsx`), and `isHideable` refuses
+every one of those fields. It is exported now as `crimeWaveOnTheFloor(record)`, which is `crimeWaveStands` over that floor.
 
-**Why no share can hide what it reads.**
-- `type` is on the veil's identity floor (`galleryVeil.js :: CARD_KINDS.tension.floor`).
-- `isHideable` refuses a floor field.
-- `publicSafe` keeps `history.currentTensions`.
+**The route (d42556225).** `dailyLife.js :: deriveRecentChanges` reads its facts through `withCrimeWaveOnTheFloor`: the `crimeWave` home
+comes from the floor reader, and every other fact is read as `factsOf` reads it. This is byte-same today, because the wave was already
+read off a tension's `type`, an identity field. Now the reading cannot rest on a hideable field.
 
-Y2-d's lines already read through that reader (`dailyLife.js` uses `factsOf` → `crimeWaveStands`).
+**The test.** Rule 6's walker admits `crime wave` ONLY in `RECENT_CHANGES`, and ONLY while its computed proof holds:
+- the floor equals the veil's and is unhideable;
+- PLANT: a wave that rests on hideable fields alone (description, hook, lasting effect, but no `type`) is not seen;
+- PLANT: a shown wave is seen on the record, on its projection, and on a share that hides all it may;
+- the gate is routed.
 
-**The amendment.** Rule 6's walker admits `crime wave` ONLY while that proof holds, and computes it live: the floor, `isHideable`, and a
-share that hides every tension field it may still reads the wave. Every other crime atom stays a fault, and a planted case holds both.
+Every other crime atom, and `crime wave` in any other pool, stays a fault, and a planted case holds all three.
 
-**Red first.** The walker was red on FINAL's Y2-d lines. The mutant (`type` taken off the tension floor) reds it again, 2 failed. It
-is 25 of 25 restored.
+**Red first.** The walker was red on FINAL's Y2-d lines. Three mutants, each red (2 failed):
+- the floor without `type`;
+- the gate unrouted;
+- the reader resting on a hideable field.
+
+Restored, it is 25 of 25.
+
+**Proofs.** The 20 daily-life and Very Safe test files are each green alone. `typecheck:domain:strict` and `typecheck:ratchet` exit 0.
