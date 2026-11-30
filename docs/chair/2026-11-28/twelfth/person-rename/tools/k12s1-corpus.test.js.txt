@@ -1,0 +1,53 @@
+// K12-S1 CORPUS PROBE (PERSON-RENAME 2): over plan-C and plan-V (FROM..TO), the measure's people (every bracketed person and
+// the three plain people the sentences name most), each renamed to FOUR NEW NAMES THAT HOLD THE OLD ONE, judged against the
+// neutral oracle (the same rename to a name of the same shape that holds no old name, its forms swapped textually for the new
+// name's: the stripped possessive, the full name, the bare base); and each rename back, byte for byte.
+import { appendFileSync, readFileSync } from 'node:fs';
+import { it } from 'vitest';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { applyNpcRenameToSettlement } from '../../src/domain/factionRename.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const strip = (n) => { const m = BR.exec(n); return m ? `${m[1]} ${m[2]}` : null; };
+const bare = (n) => { const m = BR.exec(n); return m ? m[1] : n; };
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const ww = (n) => new RegExp(`(?<![\\p{L}\\p{N}\\p{M}_])${esc(n)}(?![\\p{L}\\p{N}\\p{M}_])`, 'u');
+const NAMEKEY = /(?:^|\.)(?:name|faction|label|[a-z]+Name|npc1|npc2|holderName)$/;
+function swap(text, Z, B) {
+  const pairs = [[strip(Z) && `${strip(Z)}'s`, strip(B) ? `${strip(B)}'s` : `${B}'s`], [Z, B], [bare(Z), bare(B)]].filter(([a]) => a);
+  return text.replace(new RegExp(pairs.map(([a]) => esc(a)).join('|'), 'g'), (m) => pairs.find(([a]) => a === m)[1]);
+}
+const shapes = (who) => {
+  const m = BR.exec(who);
+  if (!m) return [[`Old ${who}`, 'Odalric Venn'], [`${who} II`, 'Odalric Venn'], [`${who} (the elder)`, 'Odalric Venn (the elder)'], [`Sir ${who} (the elder)`, 'Odalric Venn (the elder)']];
+  return [[`Old ${who}`, 'Odalric Venn (the reeve)'], [`${m[1]} II (${m[2]})`, 'Odalric Venn (the reeve)'], [`Sir ${who}`, 'Odalric Venn (the reeve)'], [`${m[1]} (the elder)`, 'Odalric Venn (the elder)']];
+};
+it('k12s1 corpus', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const from = Number(process.env.FROM || 0); const to = Number(process.env.TO || plan.length);
+  for (let i = from; i < to && i < plan.length; i += 1) {
+    const row = plan[i];
+    const s = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const all = (s.npcs || []).map((n) => String(n?.name || '')).filter(Boolean);
+    const before = leaves(s);
+    const bracketed = all.filter((n) => BR.test(n));
+    const plain = all.filter((n) => !bracketed.includes(n)).map((n) => [n, before.filter(([p, t]) => !NAMEKEY.test(p) && ww(n).test(t)).length]).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([n]) => n);
+    const rows = [];
+    for (const who of [...bracketed, ...plain]) {
+      for (const [B, Z] of shapes(who)) {
+        const got = clone(s); applyNpcRenameToSettlement(got, who, B);
+        const ora = clone(s); applyNpcRenameToSettlement(ora, who, Z);
+        const g = leaves(got); const o = leaves(ora);
+        const wrong = g.length !== o.length ? [['LEN', '']] : g.filter(([, v], j) => v !== swap(o[j][1], Z, B));
+        const back = clone(got); applyNpcRenameToSettlement(back, B, who);
+        const backEqual = JSON.stringify(back) === JSON.stringify(s);
+        let backDiff = null; if (!backEqual) { const a = leaves(s), b = leaves(back); const k = a.findIndex(([p, t], j) => !b[j] || b[j][1] !== t); backDiff = k >= 0 ? `${a[k][0]}: ${a[k][1].slice(0, 140)} => ${(b[k] || ['', ''])[1].slice(0, 140)}` : 'shape'; }
+        rows.push({ who, B, wrong: wrong.length, ex: wrong.slice(0, 1).map(([p, v]) => `${p}: ${v.slice(0, 180)}`), backEqual, backDiff });
+      }
+    }
+    appendFileSync(process.env.OUT, `${JSON.stringify({ seed: row.seed, rows })}\n`);
+  }
+}, 7_200_000);

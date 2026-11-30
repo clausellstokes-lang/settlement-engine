@@ -1,0 +1,36 @@
+{"seed":"dp-village-98","who":"Minghao Ma","B":"Old Minghao Ma","wrong":2,"sample":[{"p":".npcs[2].goal.short","v":"Make sure no one else learns how much is owed to Old Old Minghao Ma."},{"p":".npcs[3].goal.short","v":"Do Old Old Minghao Ma one useful favour this season, unasked."}],"back":true,"lenEq":true}
+{"seed":"dp-village-98","who":"Minghao Ma","B":"Minghao Ma II","wrong":2,"sample":[{"p":".npcs[2].goal.short","v":"Make sure no one else learns how much is owed to Minghao Ma II II."},{"p":".npcs[3].goal.short","v":"Do Minghao Ma II II one useful favour this season, unasked."}],"back":true,"lenEq":true}
+{"seed":"dp-village-98","who":"Minghao Ma","B":"Minghao Ma (the elder)","wrong":4,"sample":[{"p":".npcs[2].goal.short","v":"Make sure no one else learns how much is owed to Minghao Ma (the elder)."},{"p":".npcs[3].goal.short","v":"Do Minghao Ma (the elder) one useful favour this season, unasked."}],"back":false,"lenEq":true}
+{"seed":"dp-village-98","who":"Minghao Ma","B":"Sir Minghao Ma (the elder)","wrong":4,"sample":[{"p":".npcs[2].goal.short","v":"Make sure no one else learns how much is owed to Sir Sir Minghao Ma (the elder)."},{"p":".npcs[3].goal.short","v":"Do Sir Sir Minghao Ma (the elder) one useful favour this season, unasked."}],"back":false,"lenEq":true}
+{"seed":"dp-village-98","who":"Gwon Wei","B":"Old Gwon Wei","wrong":0,"sample":[],"back":true,"lenEq":true}
+{"seed":"dp-village-98","who":"Gwon Wei","B":"Gwon Wei II","wrong":0,"sample":[],"back":true,"lenEq":true}
+{"seed":"dp-village-98","who":"Gwon Wei","B":"Gwon Wei (the elder)","wrong":0,"sample":[],"back":true,"lenEq":true}
+{"seed":"dp-village-98","who":"Gwon Wei","B":"Sir Gwon Wei (the elder)","wrong":0,"sample":[],"back":true,"lenEq":true}
+{"seed":"dp-village-98","who":"Daiyu Li","B":"Old Daiyu Li","wrong":0,"sample":[],"back":true,"lenEq":true}
+{"seed":"dp-village-98","who":"Daiyu Li","B":"Daiyu Li II","wrong":0,"sample":[],"back":true,"lenEq":true}
+{"seed":"dp-village-98","who":"Daiyu Li","B":"Daiyu Li (the elder)","wrong":1,"sample":[{"p":".relationships[1].description","v":"Gwon Wei vouched for Daiyu Li (the elder) when nobody else would. Daiyu Li (the elder) the elder's first post came from that word."}],"back":false,"lenEq":true}
+{"seed":"dp-village-98","who":"Daiyu Li","B":"Sir Daiyu Li (the elder)","wrong":1,"sample":[{"p":".relationships[1].description","v":"Gwon Wei vouched for Sir Daiyu Li (the elder) when nobody else would. Sir Sir Daiyu Li (the elder) the elder's first post came from that word."}],"back":false,"lenEq":true}
+{"seed":"dp-village-98","who":"Juan Zhu","B":"Old Juan Zhu","wrong":0,"sample":[],"back":true,"lenEq":true}
+{"seed":"dp-village-98","who":"Juan Zhu","B":"Juan Zhu II","wrong":0,"sample":[],"back":true,"lenEq":true}
+{"seed":"dp-village-98","who":"Juan Zhu","B":"Juan Zhu (the elder)","wrong":0,"sample":[],"back":true,"lenEq":true}
+{"seed":"dp-village-98","who":"Juan Zhu","B":"Sir Juan Zhu (the elder)","wrong":0,"sample":[],"back":true,"lenEq":true}
+{"seed":"dp-village-99","who":"Gopal Banerjee","B":"Old Gopal Banerjee","wrong":2,"sample":[{"p":".npcs[1].goal.short","v":"Be the one Old Old Gopal Banerjee sends whenever something must be done for the Elder Council this season."},{"p":".npcs[5].goal.long","v":"Become someone Old Old Gopal Banerjee needs as much as they are needed."}],"back":true,"lenEq":true}
+{"seed":"dp-village-99","who":"Gopal Banerjee","B":"Gopal Banerjee II","wrong":2,"sample":[{"p":".npcs[1].goal.short","v":"Be the one Gopal Banerjee II II sends whenever something must be done for the Elder Council this season."},{"p":".npcs[5].goal.long","v":"Become someone Gopal Banerjee II II needs as much as they are needed."}],"back":true,"lenEq":true}
+{"seed":"dp-village-99","who":"Gopal Banerjee","B":"Gopal Banerjee (the elder)","wrong":2,"sample":[{"p":".npcs[1].goal.short","v":"Be the one Gopal Banerjee (the elder) sends whenever something must be done for the Elder Council this season."},{"p":".npcs[5].goal.long","v":"Become someone Gopal Banerjee (the elder) needs as much as they are needed."}],"back":true,"lenEq":true}
+{"seed":"dp-village-99","who":"Gopal Banerjee","B":"Sir Gopal Banerjee (the elder)","wrong":2,"sample":[{"p":".npcs[1].goal.short","v":"Be the one Sir Sir Gopal Banerjee (the elder) sends whenever something must be done for the Elder Council this season."},{"p":".npcs[5].goal.long","v":"Become someone Sir Sir Gopal Banerjee (the elder) needs as much as they are needed."}],"back":false,"lenEq":true}
+{"seed":"dp-village-99","who":"Nalini Desai","B":"Old Nalini Desai","wrong":0,"sample":[],"back":true,"lenEq":true}
+{"seed":"dp-village-99","who":"Nalini Desai","B":"Nalini Desai II","wrong":0,"sample":[],"back":true,"lenEq":true}
+{"seed":"dp-village-99","who":"Nalini Desai","B":"Nalini Desai (the elder)","wrong":0,"sample":[],"back":true,"lenEq":true}
+{"seed":"dp-village-99","who":"Nalini Desai","B":"Sir Nalini Desai (the elder)","wrong":0,"sample":[],"back":true,"lenEq":true}
+{"seed":"dp-village-99","who":"Gopal Desai","B":"Old Gopal Desai","wrong":0,"sample":[],"back":true,"lenEq":true}
+{"seed":"dp-village-99","who":"Gopal Desai","B":"Gopal Desai II","wrong":0,"sample":[],"back":true,"lenEq":true}
+{"seed":"dp-village-99","who":"Gopal Desai","B":"Gopal Desai (the elder)","wrong":0,"sample":[],"back":true,"lenEq":true}
+{"seed":"dp-village-99","who":"Gopal Desai","B":"Sir Gopal Desai (the elder)","wrong":0,"sample":[],"back":true,"lenEq":true}
+{"seed":"dp-village-99","who":"Nalini Choudhry","B":"Old Nalini Choudhry","wrong":0,"sample":[],"back":true,"lenEq":true}
+{"seed":"dp-village-99","who":"Nalini Choudhry","B":"Nalini Choudhry II","wrong":0,"sample":[],"back":true,"lenEq":true}
+{"seed":"dp-village-99","who":"Nalini Choudhry","B":"Nalini Choudhry (the elder)","wrong":1,"sample":[{"p":".relationships[5].description","v":"Gopal Banerjee paid Nalini Choudhry (the elder) the elder's bail eleven years ago and has never mentioned it. Nalini Choudhry (the elder) mentions it to no one."}],"back":false,"lenEq":true}
+{"seed":"dp-village-99","who":"Nalini Choudhry","B":"Sir Nalini Choudhry (the elder)","wrong":1,"sample":[{"p":".relationships[5].description","v":"Gopal Banerjee paid Sir Sir Nalini Choudhry (the elder) the elder's bail eleven years ago and has never mentioned it. Sir Nalini Choudhry (the elder) mentions it to no one."}],"back":false,"lenEq":true}
+{"seed":"dp-village-99","who":"Tukaram Kapoor","B":"Old Tukaram Kapoor","wrong":1,"sample":[{"p":".npcs[3].goal.long","v":"Protect Old Old Tukaram Kapoor from anyone who would bring them down."}],"back":true,"lenEq":true}
+{"seed":"dp-village-99","who":"Tukaram Kapoor","B":"Tukaram Kapoor II","wrong":1,"sample":[{"p":".npcs[3].goal.long","v":"Protect Tukaram Kapoor II II from anyone who would bring them down."}],"back":true,"lenEq":true}
+{"seed":"dp-village-99","who":"Tukaram Kapoor","B":"Tukaram Kapoor (the elder)","wrong":1,"sample":[{"p":".npcs[3].goal.long","v":"Protect Tukaram Kapoor (the elder) from anyone who would bring them down."}],"back":true,"lenEq":true}
+{"seed":"dp-village-99","who":"Tukaram Kapoor","B":"Sir Tukaram Kapoor (the elder)","wrong":1,"sample":[{"p":".npcs[3].goal.long","v":"Protect Sir Sir Tukaram Kapoor (the elder) from anyone who would bring them down."}],"back":false,"lenEq":true}

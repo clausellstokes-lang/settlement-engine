@@ -1,3 +1,21 @@
+# PERSON-RENAME 2 — K12-S1 IN PROGRESS, updated 11:20 UTC on 2026-11-30
+
+- **READER 124d's STOPPER, the chair's ruling K12-S1 (09:53 UTC):** 124d did not stand at ae0488ccc. A new name that holds the old one wrote a doubled or broken name. CURE BEFORE THE LANDING.
+- **BUILT and CONFIRMED:**
+  - red first 1e94208f8 (2 of 3 new tests red at ae0488ccc's src; `results/s1/red-first.txt`);
+  - the cure 89f8c61a8: one pass per text in `townRename.js :: rewrite`, with what a step writes masked from later steps; `personBareNameRewrite` is the keyed goal's whole rule;
+  - mutants S1-M1 to S1-M3 each red (`results/s1/mutants.txt`);
+  - the lighting census by its door: 387d7923b.
+- **PROVEN (CONFIRMED):**
+  - the reader's 36 renames: 0 wrong, 36 back byte for byte;
+  - the whole measure at 387d7923b: summary identical to the merge's; births 1,800 of 1,800 equal to b340f50a0;
+  - bare-base rows byte-identical to the merge's;
+  - the corpus probe: C 9,276 and V 9,220 containing-name renames, 0 wrong, all back;
+  - the line's power rename doubles (C 6,268 of 6,940, V 5,668 of 6,416); its town rename does not. The base control on 400 towns is identical.
+- **NEXT:** the uncured control of the corpus probe (running); build plus tests/build (sizes); the 92 touching files; TIP; send.
+
+---
+
 # PERSON-RENAME 2 (resumed seat, thirteenth chair session_01FbPLbfwr9Z4QGmaBvzwqyi) — LIVE STATE, updated 09:25 UTC on 2026-11-30
 
 - Resumed at 95f42f101. The chair's rulings for this seat: `npm run check:tail` WITHDRAWN (the chair runs four shards on the TIP); a first-paint growth of at most 1,500 B raw is SIGNED.

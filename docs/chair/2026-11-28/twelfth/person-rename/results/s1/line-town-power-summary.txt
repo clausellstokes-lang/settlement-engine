@@ -1,0 +1,10 @@
+C town: renames 1800 (towns 900); wrong against the oracle 0 renames, 0 leaves, by shape {}; towns with a wrong one 0; back byte for byte 0
+C power: renames 6940 (towns 900); wrong against the oracle 6268 renames, 55392 leaves, by shape {'prefix': 3134, 'suffix': 3134}; towns with a wrong one 742; back byte for byte 4097
+   e.g. dp-thorp-1 Occupation Authority -> Old Occupation Authority | .powerStructure.factionRelationships[0].narrative: The Elder Council carries out what the Old Old Occupation Authority decides.
+   e.g. dp-thorp-1 Occupation Authority -> Occupation Authority Reformed | .powerStructure.factionRelationships[0].narrative: The Elder Council carries out what the Occupation Authority Reformed Reformed decides.
+   e.g. dp-thorp-1 Elder Council -> Old Elder Council | .powerStructure.factions[1].desc: The Old Old Elder Council keeps the seat, but under the occupation nothing it decides stands without the occupiers' approval.
+V town: renames 1800 (towns 900); wrong against the oracle 0 renames, 0 leaves, by shape {}; towns with a wrong one 0; back byte for byte 0
+V power: renames 6416 (towns 900); wrong against the oracle 5668 renames, 54786 leaves, by shape {'prefix': 2834, 'suffix': 2834}; towns with a wrong one 737; back byte for byte 3809
+   e.g. dp-thorp-1 Household Council -> Old Household Council | .powerStructure.factions[0].desc: The Old Old Household Council keeps the seat, but under the occupation nothing it decides stands without the occupiers' approval.
+   e.g. dp-thorp-1 Household Council -> Household Council Reformed | .powerStructure.factions[0].desc: The Household Council Reformed Reformed keeps the seat, but under the occupation nothing it decides stands without the occupiers' approval.
+   e.g. dp-thorp-1 Occupation Authority -> Old Occupation Authority | .powerStructure.factionRelationships[0].narrative: The Household Council carries out what the Old Old Occupation Authority decides.
