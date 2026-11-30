@@ -20,6 +20,16 @@
  *   whose every processor is one, is withheld whole; a chain a shown house works stays and
  *   loses only the hidden houses' entries. No figure is recomputed for the reader.
  *
+ *   LL-12, THE CRIMINAL INCOME ROW (6d). The generator LABELS that row from the roster's
+ *   criminal houses (`domain/criminalIncome.js`, the generator's own rule, one spelling): a
+ *   guild gives "Thieves' Guild Revenue", a guild and a market "Criminal Syndicate Revenue",
+ *   smuggling or fronts "Smuggling Network Revenue". The SAME rule judges the row over the
+ *   houses the audience is shown: when no shown house raises a flag that gives the row its
+ *   label (every house that labelled it is hidden whole) and no visible power carries the
+ *   name (LL-11 (2): a power is never hidden), the row is withheld whole. A row no house
+ *   labels (the generic black-market and shadow-economy rows) stays; a label two flags give
+ *   stays while a shown house raises either (the mixed case). No percentage is recomputed.
+ *
  *   LL-11, ROLES AND LEVERS. A person's `role` (on the person, the roster copies and the
  *   tie roles) and a crisis lever's `institution` that name such a house (the name, or the
  *   name less its tier parenthesis; any case; whole words) are withheld. A name that cannot
@@ -31,6 +41,7 @@
 
 import { catalogIdForName, institutionalCatalog } from '../../data/institutionalCatalog.js';
 import { isMaterializedCustomContent } from '../content/customContentSemanticAuthority.js';
+import { criminalIncomeRowUnlabelled } from '../criminalIncome.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 
@@ -206,6 +217,29 @@ function sweep(v, names, inList) {
 }
 
 /**
+ * LL-12 (6d): the criminal income row whose label only hidden houses give leaves, unless a
+ * visible power carries the name. Judged on the criminal house labels AS SERVED BEFORE LL-7's
+ * sweep (the sweep then removes the hidden ones from the list).
+ * @param {Rec} s @param {Rec} es @param {(label: string) => boolean} hiddenEntry
+ *   a criminal house label that names a house hidden whole and no shown house
+ */
+function withholdHouseLabelledIncome(s, es, hiddenEntry) {
+  if (!Array.isArray(es.incomeSources)) return;
+  const sp = isRec(es.safetyProfile) ? es.safetyProfile : {};
+  const all = Array.isArray(sp.criminalInstitutions) ? sp.criminalInstitutions : [];
+  const shownInsts = all.filter(p => !(typeof p === 'string' && hiddenEntry(p)));
+  if (shownInsts.length === all.length) return;
+  const ps = isRec(s.powerStructure) ? s.powerStructure : {};
+  // a power's name: `powerStructure.factions[].faction` and the served roster's `factions[].name`
+  const powers = [...recordsOf(ps.factions), ...recordsOf(s.factions)].flatMap(f => [f.faction, f.name]);
+  es.incomeSources = es.incomeSources.filter((row) => {
+    if (!isRec(row) || !criminalIncomeRowUnlabelled(row, all, shownInsts, sp.blackMarketCapture)) return true;
+    const carriesName = namesAnyOf([String(row.source).replace(/\s+Revenue$/, '')]);
+    return powers.some(carriesName);
+  });
+}
+
+/**
  * The served economy without the hidden houses (LL-7).
  * @param {Rec} s @param {ReadonlyArray<Rec>} hidden @param {ReadonlyArray<Rec>} shown
  * @param {{ worksProcessor?: (house: Rec, pattern: string) => boolean }} [join]
@@ -217,6 +251,7 @@ export function withholdHiddenHousesInEconomy(s, hidden, shown, join = {}) {
   /** @param {string} p */
   const hiddenEntry = (p) => (names(p) || hidden.some(h => patternNamesHouse(p, h)))
     && !shown.some(h => patternNamesHouse(p, h));
+  withholdHouseLabelledIncome(s, es, hiddenEntry);
   const works = join.worksProcessor;
   if (Array.isArray(es.activeChains)) {
     es.activeChains = es.activeChains.filter((chain) => {

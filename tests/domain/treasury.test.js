@@ -775,11 +775,17 @@ describe('the criminal-income vocabulary is closed and TOTAL over the generator'
   // exclusion resting on the flag ALONE is dead on every world anyone has generated, and
   // the racket would be taxed as if it paid tax with no test able to see it.
   it('names exactly the labels the generator can author, and no others', () => {
-    const src = fs.readFileSync(path.join(ROOT, 'src/generators/economy/economicState.js'), 'utf8');
-    // The label ternary sits directly above the one `isCriminal: true` push.
-    const push = src.indexOf('isCriminal: true');
+    const gen = fs.readFileSync(path.join(ROOT, 'src/generators/economy/economicState.js'), 'utf8');
+    // RE-POINTED 2026-11-30 (the ledger-leak cure, unit 6d, LL-12): the label ternary moved
+    // VERBATIM to the domain (src/domain/criminalIncome.js :: criminalIncomeLabel), which the
+    // generator's one `isCriminal: true` push calls and the gallery veil also reads. The scan
+    // reads the label function there, and pins that the push still takes its label from it.
+    const push = gen.indexOf('isCriminal: true');
     expect(push, 'the criminal income push moved — re-point this scan').toBeGreaterThan(-1);
-    const block = src.slice(Math.max(0, push - 1400), push);
+    expect(gen.slice(Math.max(0, push - 400), push), 'the push no longer takes its label from the domain rule')
+      .toMatch(/source: criminalIncomeLabel\(/);
+    const src = fs.readFileSync(path.join(ROOT, 'src/domain/criminalIncome.js'), 'utf8');
+    const block = src.slice(src.indexOf('export function criminalIncomeLabel'), src.indexOf('export function criminalIncomeDesc'));
     const authored = [...block.matchAll(/(?:'([^']*Revenue|[^']*untaxed\))'|"([^"]*Revenue)")/g)]
       .map((m) => m[1] ?? m[2]).filter(Boolean);
     expect(authored.length, 'the label scan found nothing — it has drifted off its subject')

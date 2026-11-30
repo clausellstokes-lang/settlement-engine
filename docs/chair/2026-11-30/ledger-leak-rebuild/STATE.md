@@ -19,7 +19,11 @@ started Mon Nov 30 07:57:10 UTC 2026
 - Mutants: 60 of 60 killed on de9cdbdcd (unit 6: 56, 6c: 4); the first run left 3 survivors (M20, M21, S02), each now has an arm.
 - The measure, 272 births (tools/measure-272.json): every default channel 0 originals and 0 dates (master 13,382 to 22,604 originalValue
   per channel); owner record and Revert equal to master 272/272; full and DM share equal 272/272; unedited towns byte-equal 272/272 on
-  four channels and 153/153 fresh shares with nothing hidden; every house opened equal 272/272; hidden names economy 456 -> 0, roles 4 -> 0,
+  four channels and 153/153 fresh shares with nothing hidden; every house opened equal 272/272; hidden names economy 456 -> 0
+  [RE-STATED by 6d: 456 -> 0 counts Q2's EXACT names only (roster house names, any case, whole words, tier parenthesis kept);
+  the criminal income row whose label a hidden house GIVES ("Thieves' Guild Revenue", "Criminal Syndicate Revenue",
+  "Smuggling Network Revenue") was still served: on f0bbb6b49 60 of 572 births, 6d withholds 57, 3 stay beside a visible power
+  of the name (LL-11 (2))], roles 4 -> 0,
   levers 3 -> 0 (houses); SQL = client 544/544; RPC as anon on the whole chain 24 towns: originals 2,345/2,524/4,483 -> 0, secret keys 402 -> 0,
   clamp equal 24/24, DM share as stored 24/24; 7a fixed-seed births equal 24/24. Q1 limit: 2 roles (rd-299, rd-2297, "Thieves' Guild Master").
 - Named red: the three edge bundles (owner's `npm run build:edge-shared`).
@@ -39,3 +43,49 @@ started Mon Nov 30 07:57:10 UTC 2026
   census vacuity pin (the helper-name law); no exemption row. The docs measure tool constructs no PGlite and is outside the scan by design.
 - After both: tests/ops 15/15 files, tests/security 150 + 1 skipped of 151, tests/docs 19/19 (all exit 0); both typechecks 0; eslint 0.
   The lighting census unmoved (no title added).
+
+## 6d (LL-12, client-only): the criminal income row a hidden house labels. LEDGER-LEAK REBUILD 3 (11:20 UTC on)
+- Seat: LEDGER-LEAK REBUILD 3, inside the thirteenth chair's session; `/home/user/leak2` written only after check2.log said `exit=`
+  (exit=1, the chair's matter); author identity checked: Claude. Scratch: `/home/user/leak3-scratch` (master db832c89 and f0bbb6b49
+  as `git archive` copies, node_modules linked).
+- THE MEASURE (`tools/measure-6d.mjs`; `tools/measure-6d-before.json` on f0bbb6b49, `tools/measure-6d-after.json` on 6d): 572
+  births, the rebuild's 272 (`rd-<3+37k>`) and the reader's 300 (`r2-<11+53k>`, r2-8279 among them); the reader's page
+  (`gallery.js :: sanitizeDossier`'s expression), live and the frozen copy, at the resting veil. 160 born with a criminal row:
+
+  | label | born | master serves | f0 serves | labelling houses all hidden whole | + a visible power of the name | 6d withholds |
+  |---|---|---|---|---|---|---|
+  | Criminal Syndicate Revenue | 42 | 42 | 36 | 42 | 0 | 36 |
+  | Smuggling Network Revenue | 55 | 55 | 20 | 55 | 0 | 20 |
+  | Thieves' Guild Revenue | 4 | 4 | 4 | 4 | 3 (rd-1187, rd-2297, r2-3827: "Thieves' Guild") | 1 (r2-8279) |
+  | Black Market Revenue / Shadow Economy (untaxed) | 47 / 12 | 47 / 12 | 47 / 12 | no house labels them | | 0 |
+
+  - THE SCALE IS THE RULING's, NOT ONE TOWN: the default veil hides EVERY criminal house whole, so every house-labelled row has
+    all its labelling houses hidden at rest (101 of 101); the only rows that stay are those beside a visible power of the name.
+    The reader's own 300 alone: Syndicate 21, Smuggling 9, Thieves' 1 withheld (its table: the cure served 21, 9, 2).
+  - THE MIXED CASE (a label two flags give, one raised only by hidden houses, the other by a shown one): 0 at rest (no criminal
+    house is shown at rest); also 0 a needed flag raised by a hidden AND a shown house. THE RULE: the row STAYS while any shown
+    house raises any flag that gives its label (a Syndicate row stays with the guild hidden and the market opened); its sentence
+    then still says "guild-organised fencing" (a generic phrase, no house name). Pinned by the test, not met in the births.
+  - THE PAGE when withheld: no empty heading (0 of 57 Income Sources sections emptied); the label nowhere else on the page (0);
+    the percentages are not recomputed (LL-7 (4)): the rows left sum to 72% to 95% (mean 88.4%), each bar keeps its own width
+    (`EconomicsTab.jsx` draws each bar against 100%, not against the total), and a chain's "Contributes to" line reads the row
+    by source, so it is not printed for the withheld row.
+- THE BUILD: `src/domain/criminalIncome.js` (new pure leaf: the flags, the label, the sentence, the flags each label needs, and
+  `criminalIncomeRowUnlabelled`); `src/generators/economy/economicState.js` calls it (one spelling; the block keeps its LINE
+  COUNT because holderTable.js cites the return object's lines; the import at the END); `veilWithheld.js ::
+  withholdHouseLabelledIncome`, called first in `withholdHiddenHousesInEconomy` (before LL-7's sweep removes the hidden labels
+  from `criminalInstitutions`), with LL-7's own `hiddenEntry` (a label naming a hidden house and no shown house); a power is
+  read at `powerStructure.factions[].faction` AND the served roster's `factions[].name` (a first cut read `name` only and
+  missed every born power: the measure caught it, 3 rows). No SQL, no migration (client-only, as LL-7 and LL-11).
+- AFTER (CONFIRMED, executed): the tree agrees with the measure's independent model 119 of 119 served rows, live and frozen;
+  the page equals f0's less exactly that row 57 of 57 (live and frozen); every other town byte-equal to f0 515 of 515 (both
+  channels); nothing hidden: equal to f0 and to master 319 of 319; births byte-equal to master 572 of 572; every house opened
+  equal to master 572 of 572; full: true, the DM share's payload, the owner's record and Revert equal to master 572 of 572.
+- Red first: `tests/security/ledgerLeakCriminalIncome.test.js` on f0bbb6b49 plus the inert leaf: 6 of 15 red (the found town,
+  four branches, the one-spelling pin); green on 6d 15 of 15.
+- ONE TEST OUTSIDE THE FILE MOVED WITH THE RULE: `tests/domain/treasury.test.js` ("the criminal-income vocabulary is closed and
+  TOTAL over the generator") scanned the generator's text above `isCriminal: true` for the labels; the labels moved, the scan
+  went empty (red, "drifted off its subject"); it is RE-POINTED to `criminalIncome.js :: criminalIncomeLabel` and now also pins
+  that the push takes its label from it (75 of 75 green). Every test file naming a changed module (55 files outside
+  joins/lint/security, galleryVeil's readers and the generator golden master among them): 879 of 880 green before that
+  re-point, the one red being this scan.

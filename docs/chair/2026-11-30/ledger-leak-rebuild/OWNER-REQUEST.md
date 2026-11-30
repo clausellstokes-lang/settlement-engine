@@ -3,7 +3,8 @@
 **From:** the ledger-leak rebuild (branch `lane/ledger-leak-rebuild-2026-11-30`, cut from master `db832c89`).
 **What it fixes:** on the site today, words a DM replaced or hid can still be read by people who should not see them.
 Players and gallery visitors can read the original text a DM typed over, and the time it was changed. They can read
-a hidden house's name in the economy. And after "Reveal DM-private content" has been switched on and then off, the
+a hidden house's name in the economy, and the criminal income line that is named after a hidden house (for example
+"Thieves' Guild Revenue" when the thieves' guild is hidden). And after "Reveal DM-private content" has been switched on and then off, the
 whole DM view of a frozen gallery copy is still sent to anyone. The cure is built, tested and committed on this
 branch. Nothing has been merged, deployed or run against your database.
 
@@ -11,9 +12,13 @@ branch. Nothing has been merged, deployed or run against your database.
 
 1. **Merge the branch into master.** Its commits, oldest first:
    unit 6 (the cure), its follow-up fix, three register refreshes (each by its own script), 6c (one more kind of
-   economy line hidden), its census refresh, 7a (longer random seeds), and the measure.
+   economy line hidden), its census refresh, 7a (longer random seeds), the measure, and 6d (the criminal income line
+   named after a hidden house), with its register refreshes.
    6c and 7a are separate commits, so either one can be left out if you choose. Leaving out 6c leaves 9 economy
-   lines in 272 test towns that still point at a hidden house.
+   lines in 272 test towns that still point at a hidden house. Leaving out 6d leaves 57 criminal income lines in 572
+   test towns that are named after a hidden house ("Criminal Syndicate Revenue" 36, "Smuggling Network Revenue" 20,
+   "Thieves' Guild Revenue" 1). With 6d, players no longer see that line, and the other income lines keep their own
+   percentages, so the lines shown add up to less than 100% (72% to 95% in those towns).
 
 2. **Before you deploy, count what is stored today.** Run these two read-only queries on the production database
    (the Supabase SQL editor is fine). Write the two numbers down.
@@ -83,5 +88,7 @@ branch. Nothing has been merged, deployed or run against your database.
 - After you rewrite the pressure sentence or a relationship's wording, two generated fields that you have no
   editor for still show the old generated sentence: `powerStructure.recentConflict` and `relationships[].tension`.
 - A visible power with the same name as a hidden house is still shown (for example "Thieves' Guild").
+- When a visible power carries that name, the criminal income line named after it ("Thieves' Guild Revenue") is still shown
+  too: 3 of 572 test towns.
 - If a seed can be guessed, a reader can regenerate the town and see the original text. 7a makes newly created
   seeds impossible to guess. Towns already public with a typed or guessable seed are not protected.
