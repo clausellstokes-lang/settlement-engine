@@ -730,19 +730,6 @@ pdf.overview 22, overview.gallery 1, overview.revealShare 1.
   AT 9acd8ae1f: five cases each red under its mutant, the sixth's precondition red, its own mutant the fifteenth equivalent as
   the chair ruled at 00:11 UTC. (PLAUSIBLE for the mutants at this tip, by the unchanged files; CONFIRMED at 9acd8ae1f.)
 
-## 24. WHICH LANDING OF THE LINE TOOK 3174 TO 3172: THE SURVEY's (written 08:35 UTC 2026-11-30; CONFIRMED)
-The same probe (section 21) at four commits, the 3,300 hashes of each written to scratch and compared:
-| commit | surfaces differing from the pinned record | hashes changed since the row above |
-|---|---|---|
-| 45e4e1f93 (the old line) | 3,174 | |
-| 8b450f0a5 (point 124c landed) | 3,174 (the same set) | 1: one town's `foundry` |
-| b340f50a0 (the survey landed) | 3,172 | 109: defense.gallery 34, defense.revealShare 34, defense.playerShare 41 |
-| ae67d51a5 (the join) | 3,172 (the same set) | 0 |
-The two surfaces that left the list at the survey are `hxd-village-1 defense.gallery` and `hxd-village-1 defense.revealShare`:
-the survey's change to the Defense tab's reader text returned them to the bytes recorded on 2026-11-20. So the chair's
-"the survey's landing moved them" holds for BOTH messages by execution: the +9 variants are survey commits (section 21) and
-the two surfaces moved between 8b450f0a5 and b340f50a0. The voices: 0 of 3,300.
-
 ## 23. STEP 2: THE FOUR SHARDS COVER THE STOPPED WIDE GROUP; IT IS NOT RE-RUN (written 08:47 UTC 2026-11-30; CONFIRMED unless marked)
 THE DECISION: YES. The stopped wide group (182 consumer files of `tools/run-consumers2.txt`, `tests/ui`, `tests/pdf`: 445
 distinct files) is a subset of what LANDVOICES ran on the SAME commit, and nothing in the shards' records puts a shard in
@@ -783,6 +770,39 @@ doubt. The reasons, each by my own run:
   COUNT: the file totals equal the tree's own list on both trees and the test totals reconcile exactly, shard by shard. (c) A
   full collect-only listing of either tree would take about an hour (started, stopped at ten minutes); the targeted one above
   closed the count.
+
+## 24. WHICH LANDING OF THE LINE TOOK 3174 TO 3172: THE SURVEY's (written 08:35 UTC 2026-11-30; CONFIRMED)
+The same probe (section 21) at four commits, the 3,300 hashes of each written to scratch and compared:
+| commit | surfaces differing from the pinned record | hashes changed since the row above |
+|---|---|---|
+| 45e4e1f93 (the old line) | 3,174 | |
+| 8b450f0a5 (point 124c landed) | 3,174 (the same set) | 1: one town's `foundry` |
+| b340f50a0 (the survey landed) | 3,172 | 109: defense.gallery 34, defense.revealShare 34, defense.playerShare 41 |
+| ae67d51a5 (the join) | 3,172 (the same set) | 0 |
+The two surfaces that left the list at the survey are `hxd-village-1 defense.gallery` and `hxd-village-1 defense.revealShare`:
+the survey's change to the Defense tab's reader text returned them to the bytes recorded on 2026-11-20. So the chair's
+"the survey's landing moved them" holds for BOTH messages by execution: the +9 variants are survey commits (section 21) and
+the two surfaces moved between 8b450f0a5 and b340f50a0. The voices: 0 of 3,300.
+
+## 25. THE 60 RED TESTS: THEIR WHOLE MESSAGES, THE JOIN AGAINST THE LINE (begun 10:12 UTC 2026-11-30; CONFIRMED where a figure is given)
+Section 21's limit: the shards' lists compare the first 300 characters of a first line. To see whether any red test fails on
+OTHER CONTENTS at the join (a voices move hidden inside a test the line already reds), the 34 red files were run by me on each
+tree with the default reporter's whole log kept, each failing test's block cut out, the worktree's path replaced, and the two
+texts compared (`tools/rv4-failblocks.mjs.txt`).
+- THE JOIN, ae67d51a5, the 34 files in one run (09:11 to 09:34 UTC, 3 workers; other runs of mine beside it): exit 1; 556 tests,
+  496 passed, 60 failed. THE 60 ARE THE SHARDS' 60, file and title, and all 60 first lines equal LANDVOICES's (0 extra, 0
+  missing): the four cloud shards' result is reproduced in this container. 1,248,876 characters of failing blocks.
+- THE LINE, b340f50a0: my first run of the 34 was cut by the harness's thirty-minute limit on a background task before it
+  ended (it left no report; said plainly). Compared whole so far: dossierStateProseProjection 2 and safetyReaderBytes 1
+  (section 21: 3 of 3 identical, 116,632 characters), and lint's three files, 4 blocks (section 33: 4 of 4 identical). The
+  other 29 files, 53 tests: a second run on the line, the result below.
+- THE OTHER 29 FILES ON THE LINE (10:11 to 10:32 UTC; written 10:32 UTC): exit 1; 361 tests, 308 passed, 53 failed, the same 53
+  titles; THE 53 BLOCKS, WHOLE, ARE IDENTICAL TO THE JOIN's (53 of 53; 1,127,232 characters on each side).
+- SO ALL 60: EVERY RED TEST OF THE JOIN FAILS WITH THE SAME WHOLE MESSAGE AS ON THE LINE (3 + 4 + 53; 1,248,876 characters
+  equal in total), the golden hashes, the corpus rows, the bundle hashes and the 3,172 names among them. No voices move hides
+  inside a test the line already reds. The chair's reading holds at the level of contents, not only of the first 300
+  characters. (A limit that stays: an assertion that prints only a count, "[ …(6) ]", is compared by the diff lines vitest
+  prints under it, which these logs hold in full.)
 
 ## 26. STEP 4: WHAT ELSE A LANDING NEEDS: THE JOIN's TIP HAS NO CI RUN; THE BROWSER JOB, RUN HERE, IS GREEN (written 08:52 UTC 2026-11-30)
 - THE GAP (CONFIRMED, `gh api …/commits/<sha>/check-runs`): b340f50a0 carries 25 check runs (run 46354710631: validation, type
@@ -835,6 +855,34 @@ doubt. The reasons, each by my own run:
 > today can carry that, but the standard's text does not yet say so.
 (The message's table is given here as running text; its figures are the sections' own.)
 
+## 28. THE QUOTES IN A REAL BROWSER, AND UNDER THE LOCALE JOB's LOCALE (written 09:12 UTC 2026-11-30; CONFIRMED)
+Neither was ever checked (the earlier finals' "NOT CHECKED: a real browser").
+- A REAL BROWSER (`tools/rv4-voices.probe.spec.js.txt`: an untracked spec in `/home/user/wt/je2e/e2e`, run through the same
+  wrapper as section 26; the join's own dev server in its `e2e` mode; Chromium 158; 09:10 to 09:11 UTC; exit 0, 2 passed):
+  a town generated as the anonymous hero generates one (`flow-a`'s own steps), each of the dossier's 8 groups and their
+  sub-tabs clicked (39 a width), every visible `card-voice` read.
+  | | 1280 px (Ráðland, a town, in a crisis) | 375 px (Aristochori, a town) |
+  |---|---|---|
+  | quotes shown | 7: Institutions 2, Power 2, NPCs 3 | 4: Institutions 2, Power 1, History 1 |
+  | the quote and its byline | italic 11 px; byline 10 px, on its own line, "Name, role", no dash | italic 14 px; byline 12 px (the phone floor) |
+  | a slot past the right edge; the page scrolling sideways | 0; no | 0; no (slots 287 to 323 px wide) |
+  | console errors and page errors | 0 | 0 |
+  | the liar | the Mills card: “Prices here are fair because the stock is bought fair.” Eivor Eindriðason, the miller, with the DM line "In truth, some of the stock is stolen or smuggled and sold on through the house." | none on this town |
+  The nine voices modules load when the dossier mounts (the dev server serves each file; the built chunk's laziness is the dist
+  tests' and stays the predecessor's CONFIRMED). The words, as printed: “Petitioners learn not to complain where they can be
+  overheard.” (Dag Magnusson, the magistrate); “Not everyone on our side wants to say so openly.” (the master weaver);
+  “Weddings here bring everyone out, even the grumblers.” (Irene Doukas, the dean); “People wait longer and pay more for the
+  same things.” (the granary reeve). A READING, not a finding: “Folk here count themselves lucky to still have the work.”
+  printed twice in two towns, once signed by an abbot on the Monastery's card (`SAID.inst.any-crisisunmarked.8`): true of a
+  house in a crisis, plain of a monastery; for the writers' list with READER VOICES 2's item 16.
+  LIMIT: two towns, one browser, the anonymous owner's page; the shared page and the player view are held by the tests
+  (voicesShareSilent, voicesVeil) and by section 21's 3,300 hashes, not by this look.
+- THE LOCALE JOB's ENVIRONMENT (`LANG=tr_TR.UTF-8 LC_ALL=tr_TR.UTF-8 TZ=Pacific/Chatham`, the job's own three variables; node
+  then reports locale tr-TR and zone Pacific/Chatham, and `localeCompare` orders "cçıiz" where en-US orders "cçiız"): the
+  voices' 19 test files outside `tests/build` and `powerStrata.test.jsx`, one run through `gate-tail` at ae67d51a5 (09:07 to
+  09:08 UTC): exit 0, 226 of 226. The plan's pinned quotes and speakers do not move with the locale or the zone. (The CI job
+  itself runs a fixed list of golden suites, the line's own red; no voices file is on it.)
+
 ## 29. FINDING R4-1: R3-5 IS FIVE LINES, NOT TWO (sent to the chair at 09:00 UTC 2026-11-30; written 09:06 UTC; CONFIRMED)
 V-4 (F), "ONE PLAN ON EVERY SURFACE", as the chair narrowed it at R3-6 (2) ("SettlementDetail, ExportDraftButton and SessionMode
 keep their threading"): the DM's own rites (the store's `customContent.traditions`) reach the plan by SEVEN lines of source.
@@ -865,34 +913,6 @@ survivors. No red is a timeout (each failing title read: its rule's own case).
   all five (OutputContainer mounted with a rite in the store, the rite's own card speaking: C dp-city-4 is the town where it
   does; each export button clicked with a rite in the store, the option bag pinned); two unit cases would leave three open.
   I plant all five on the builder's tip either way.
-
-## 28. THE QUOTES IN A REAL BROWSER, AND UNDER THE LOCALE JOB's LOCALE (written 09:12 UTC 2026-11-30; CONFIRMED)
-Neither was ever checked (the earlier finals' "NOT CHECKED: a real browser").
-- A REAL BROWSER (`tools/rv4-voices.probe.spec.js.txt`: an untracked spec in `/home/user/wt/je2e/e2e`, run through the same
-  wrapper as section 26; the join's own dev server in its `e2e` mode; Chromium 158; 09:10 to 09:11 UTC; exit 0, 2 passed):
-  a town generated as the anonymous hero generates one (`flow-a`'s own steps), each of the dossier's 8 groups and their
-  sub-tabs clicked (39 a width), every visible `card-voice` read.
-  | | 1280 px (Ráðland, a town, in a crisis) | 375 px (Aristochori, a town) |
-  |---|---|---|
-  | quotes shown | 7: Institutions 2, Power 2, NPCs 3 | 4: Institutions 2, Power 1, History 1 |
-  | the quote and its byline | italic 11 px; byline 10 px, on its own line, "Name, role", no dash | italic 14 px; byline 12 px (the phone floor) |
-  | a slot past the right edge; the page scrolling sideways | 0; no | 0; no (slots 287 to 323 px wide) |
-  | console errors and page errors | 0 | 0 |
-  | the liar | the Mills card: “Prices here are fair because the stock is bought fair.” Eivor Eindriðason, the miller, with the DM line "In truth, some of the stock is stolen or smuggled and sold on through the house." | none on this town |
-  The nine voices modules load when the dossier mounts (the dev server serves each file; the built chunk's laziness is the dist
-  tests' and stays the predecessor's CONFIRMED). The words, as printed: “Petitioners learn not to complain where they can be
-  overheard.” (Dag Magnusson, the magistrate); “Not everyone on our side wants to say so openly.” (the master weaver);
-  “Weddings here bring everyone out, even the grumblers.” (Irene Doukas, the dean); “People wait longer and pay more for the
-  same things.” (the granary reeve). A READING, not a finding: “Folk here count themselves lucky to still have the work.”
-  printed twice in two towns, once signed by an abbot on the Monastery's card (`SAID.inst.any-crisisunmarked.8`): true of a
-  house in a crisis, plain of a monastery; for the writers' list with READER VOICES 2's item 16.
-  LIMIT: two towns, one browser, the anonymous owner's page; the shared page and the player view are held by the tests
-  (voicesShareSilent, voicesVeil) and by section 21's 3,300 hashes, not by this look.
-- THE LOCALE JOB's ENVIRONMENT (`LANG=tr_TR.UTF-8 LC_ALL=tr_TR.UTF-8 TZ=Pacific/Chatham`, the job's own three variables; node
-  then reports locale tr-TR and zone Pacific/Chatham, and `localeCompare` orders "cçıiz" where en-US orders "cçiız"): the
-  voices' 19 test files outside `tests/build` and `powerStrata.test.jsx`, one run through `gate-tail` at ae67d51a5 (09:07 to
-  09:08 UTC): exit 0, 226 of 226. The plan's pinned quotes and speakers do not move with the locale or the zone. (The CI job
-  itself runs a fixed list of golden suites, the line's own red; no voices file is on it.)
 
 ## 30. OLD SAVED TOWNS: THE PLANNER NEVER THROWS ON THEM, AND THEY GAIN ALMOST NO QUOTE (written 09:13 UTC 2026-11-30; CONFIRMED; a reading, not a condition)
 `voicePlan.js`'s head says "VIEW TIME, NOTHING STORED: … a saved town gains its quotes". The repository's own saved towns
@@ -1033,19 +1053,6 @@ their census door and the STATE. I judge e35d9ec12; 184377a9b is its ancestor.
   hand the rites on, and each does and is held; a re-render case (the store's rites changed after mount, the page re-planned)
   would hold this too. The session's memo: below.
 
-## 25. THE 60 RED TESTS: THEIR WHOLE MESSAGES, THE JOIN AGAINST THE LINE (begun 10:12 UTC 2026-11-30; CONFIRMED where a figure is given)
-Section 21's limit: the shards' lists compare the first 300 characters of a first line. To see whether any red test fails on
-OTHER CONTENTS at the join (a voices move hidden inside a test the line already reds), the 34 red files were run by me on each
-tree with the default reporter's whole log kept, each failing test's block cut out, the worktree's path replaced, and the two
-texts compared (`tools/rv4-failblocks.mjs.txt`).
-- THE JOIN, ae67d51a5, the 34 files in one run (09:11 to 09:34 UTC, 3 workers; other runs of mine beside it): exit 1; 556 tests,
-  496 passed, 60 failed. THE 60 ARE THE SHARDS' 60, file and title, and all 60 first lines equal LANDVOICES's (0 extra, 0
-  missing): the four cloud shards' result is reproduced in this container. 1,248,876 characters of failing blocks.
-- THE LINE, b340f50a0: my first run of the 34 was cut by the harness's thirty-minute limit on a background task before it
-  ended (it left no report; said plainly). Compared whole so far: dossierStateProseProjection 2 and safetyReaderBytes 1
-  (section 21: 3 of 3 identical, 116,632 characters), and lint's three files, 4 blocks (section 33: 4 of 4 identical). The
-  other 29 files, 53 tests: a second run on the line, the result below.
-
 ### 33b. THE DELTA's VARIANTS, THE TYPE CHECKS, AND WHETHER THE SHARDS RUN AGAIN (written 10:20 UTC 2026-11-30; CONFIRMED unless marked)
 - ALL SEVENTEEN MUTANTS AT e35d9ec12 (`rv4-data/mut.delta.e35d9ec12.tsv.txt`, 09:38 to 10:20 UTC): the seven of the table above
   RED; of my ten variants EIGHT RED (the provider handing an empty list, its key dropped; the slot planning with `null`; the
@@ -1075,3 +1082,59 @@ texts compared (`tools/rv4-failblocks.mjs.txt`).
   counts as doubted, where no legitimacy flag says so (C dp-town-108)"; "C dp-town-42, a Critical seat: the chip reads
   'Critical'"; "C dp-thorp-1, a Contested seat: the chip reads 'Contested'"; "C dp-thorp-0, a Stable seat: the chip reads
   'Uncontested'"; "C dp-hamlet-64 planted vacant: the split seat reads as ONE row, and that row is silent `vacant-seat`".
+
+## 34. THE FINAL (sent to the chair at 10:33 UTC 2026-11-30 by `date -u`): VOICES STANDS, ON e35d9ec12
+THE VERDICT: the voices join `lane/survey-voices-join-2026-11-30` at e35d9ec126abd831cb26b8b5c602f2b45f86c795 stands against
+the line `lane/join-2026-11-14` at b340f50a0 (both read on origin at 10:33 UTC), for a landing by fast-forward. No condition.
+| judged | result | where |
+|---|---|---|
+| V-R3-5b, the five threading lines, each mutant alone at the tip | 5 of 5 RED, each by its own case (a) to (e); the two older kills RED; 8 of my 10 variants RED | 33, 33b |
+| nothing in `src` moved | empty diff over src, scripts, the package files, vite.config.js, e2e, .github, docs/content; six test files, one register, the builder's STATE | 33 |
+| the register by its door | the lighting census alone, in two commits of its own; its walker 34 of 34 at the tip | 33 |
+| `tests/lint` whole at the tip | exit 1; 3 of 237 files, 4 of 3,462 tests: the line's three, each whole message identical to b340f50a0's | 33 |
+| (c) and the park | (c) mounts the real OutputContainer (its mutant reds it); "parked" is the census's crediting, no gate chooses tests by it | 33 |
+| the changed files and their readers; the type ratchets; eslint | 60 of 60; 167 of 167; 1,113 of 1,113; 0 errors | 33, 33b |
+| R3-4 at the tip | its six mutants RED | 33b |
+| the 60 red tests | the line's 60; reproduced by my own run of the 34 files; ALL 60 whole messages identical on the two trees | 21, 25 |
+| 3192 and 3172 | the line's (+1 point 119, +9 the survey; the survey took 3174 to 3172); 3,300 of 3,300 reader hashes join = line | 21, 24 |
+| the shards | cover the stopped wide group; counts reconciled to the last test; no re-run owed for the delta | 23, 33b |
+| a real browser | Chromium end-to-end 144 passed, 0 failed; 11 quotes seen at two widths; a PDF exported there prints the screen's 6 quotes | 26, 28, 32 |
+| the locale job's locale and zone | the voices' 226 tests pass | 28 |
+
+### WHAT THE LINE OWES BY ITS OWN DOORS (not the voices', not conditions)
+- The shift register's five pins (`docs/content/prose-shift-register.json`, its `_pinIdiom`): +10 variants since its last re-take.
+- The reader-bytes record (`tests/ui/safetyReaderBytes.base.json`, its door `SAFETY_READER_BYTES_RECORD=1`): 3,172 of 3,300 stale.
+- The committed writer-reach baseline lags the line's own tree (the predecessor's open question 3; not re-measured by me).
+
+### NOTES FOR THE CHAIR's LIST (none a condition)
+1. TWO VARIANTS SURVIVE, ONE FAULT: the provider's memo and the session's memo ignoring a CHANGE of the store's rites; eslint
+   warns only (33b). A re-render case would hold it.
+2. `voicesShareSilent` mounts no share that reveals the DM's content; that page's silence is held by the phone floors' line
+   count alone (31). One more row would hold ruling 12 by name.
+3. Old saved towns gain almost no quote (33 on 66 saved towns; none on the three of April), and a person the DM adds by hand
+   never signs one: the veil's fail-closed rule (30).
+4. `voicePlan.js` keeps its local `pickKeyOf`; its head and its comment at `composePlan` say the join makes it the line's
+   `domain/display/pickKey.js :: pickKeyOf`. The key is the same today (the id, else the seed, else the name; READ). Either the
+   one-line change (a source unit of its own, proven by "no plan moves on 1,800") or the head re-worded.
+5. A reading for the writers: “Folk here count themselves lucky to still have the work.” on a monastery's card (28).
+
+### THE CHAIR's RULINGS I MET, EACH JUDGED
+- "LANDVOICES = LANDSURVEY2, 60 of 60; the survey's landing moved the two messages" (07:57 UTC): RIGHT, by contents (21, 24, 25).
+- T-2 (9), the size signing (raw +2, gzip -15, Brotli +150): the figures are the predecessor's own measure at ae67d51a5 and no
+  source byte has moved since (PLAUSIBLE at the tip by the empty diff; not re-measured). Its own caveat is right: raw +2 is
+  outside the packing rule. A remark on the rule: its bound, 10% of the signed compressed figure, is some two hundred times
+  the largest shift seen (150 B of 322,918 B is 0.05%); a tighter bound would hold the same cases.
+- R3-6 (2) named two export surfaces as "keeping their threading" when no test held either; the chair has said so itself (09:01 UTC).
+- V-R3-5b, "five now": RIGHT, and met.
+- "Tests and one register only, so the shards on ae67d51a5 stand": RIGHT (33b).
+- T-7, the models: my point was taken; the standard's text gains the amendment at the next landing's docs commit.
+
+### WHAT I HAVE NOT JUDGED
+1. WebKit's phone pointer audit (the `mobile-safari` project): no WebKit here. The slot adds no control (read).
+2. The Deno tests: no `deno` here; nothing under `supabase` or `api` moved.
+3. CI's own image: my browser runs used Chromium 158, the project pins 148. The first CI run on this tree follows the
+   fast-forward (pull request #75's head): expect the line's four red jobs (build and dist, the test ratchet, the coverage
+   floors, the golden master under tr_TR) and the browser job green.
+4. `tests/build` under `VERIFY_DIST=1` and the first-paint sizes at e35d9ec12: the predecessor's at ae67d51a5; no source byte
+   and no `tests/build` file has moved since.
+5. Played worlds beyond the planted statuses and the 69 old saves; a share whose veil hides a challenger (none in C or V).
