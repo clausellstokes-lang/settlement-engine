@@ -6,6 +6,11 @@
  * quote and signature; a silent card mounts NO node (no reserved height); a page with no audience given, a reader's
  * page and the player view show nothing; the liar's card shows the DM mark and the note on the owner's screen, and
  * nothing where the surface may not show the mark.
+ *
+ * R3-5 (b) (READER VOICES 3; the thirteenth chair's unit): no case gave the slot the DM's rites, so its planning WITH them
+ * was held by no test (the mutant planning without them survived 280). The last case mounts every card's slot of C
+ * dp-city-4, where the DM's rite's own card speaks, under the dossier's provider with the rite and without it: the slots
+ * show other quotes, and each set is the screen's plan on the record with the same inputs.
  */
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
@@ -98,4 +103,42 @@ describe('CardVoice', () => {
     await loadVoices();
     expect(container.querySelector('[data-testid="card-voice"]')).toBeNull();
   });
+});
+
+describe('R3-5 (b): the slot plans with the DM\'s rites the dossier hands it', () => {
+  const CUSTOM = Object.freeze([{ id: 'lantern-night', name: 'Lantern Night', motifElement: 'harvest', motifAct: 'feast' }]);
+  it('C dp-city-4, every card\'s slot under the provider with one custom rite and without it: the shown quotes differ, and each set is the screen plan\'s with the same inputs', async () => {
+    const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+    const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+    const rt = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'city' }), null, { seed: 'dp-city-4', customContent: {} });
+    const planWith = voices.voicePlanOf(rt, { audience: 'owner', customTraditions: CUSTOM });
+    const planWithout = voices.voicePlanOf(rt, { audience: 'owner' });
+    /** a plan's quotes as the slots show them @param {any} plan */
+    const expected = (plan) => Object.fromEntries([...plan.quotes.values()].map((q) => [`${q.kind}:${q.id}`, `${q.lineId} “${q.text}”`]));
+    // THE CASE BITES: the rite moves the plan, because its own card speaks
+    expect(expected(planWith), 'the DM\'s rite moves dp-city-4\'s plan').not.toEqual(expected(planWithout));
+    const lantern = planWith.cards.find((c) => c.kind === 'tradition' && c.label === 'Lantern Night');
+    expect(planWith.quotes.has(`tradition:${lantern?.id}`), 'why: the rite\'s own card speaks').toBe(true);
+    const cards = [...new Map([...planWith.cards, ...planWithout.cards].map((c) => [`${c.kind}:${c.id}`, c])).values()];
+    /** every card's slot mounted under the dossier's provider; what each shows @param {Record<string, unknown>} value */
+    const shown = (value) => {
+      const { container, unmount } = render(
+        <VoicesAudience value={/** @type {any} */ (value)}>
+          {cards.map((c) => <div key={`${c.kind}:${c.id}`} data-card={`${c.kind}:${c.id}`}><CardVoice kind={c.kind} id={c.id} /></div>)}
+        </VoicesAudience>,
+      );
+      /** @type {Record<string, string>} */ const out = {};
+      for (const host of container.querySelectorAll('[data-card]')) {
+        const node = host.querySelector('[data-testid="card-voice"]');
+        if (node) out[String(host.getAttribute('data-card'))] = `${node.getAttribute('data-voice-line')} ${node.querySelector('span')?.textContent}`;
+      }
+      unmount();
+      return out;
+    };
+    const shownWith = shown({ audience: 'owner', settlement: rt, customTraditions: CUSTOM });
+    const shownWithout = shown({ audience: 'owner', settlement: rt });
+    expect(shownWith, 'the slots with the rite show other quotes than without it').not.toEqual(shownWithout);
+    expect(shownWith, 'with the rite: the screen\'s plan with the rite').toEqual(expected(planWith));
+    expect(shownWithout, 'without: the screen\'s plan without it').toEqual(expected(planWithout));
+  }, 120_000);
 });

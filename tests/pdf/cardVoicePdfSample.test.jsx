@@ -11,6 +11,12 @@
  * would pass it. THIS case reads the quotes the REAL exporter hands the document (the renderer's `pdf` captured, as
  * `fullPdf.smoke.test.js` does), on the sixty towns of the owner's sample (MEASURE-JOIN.md: thirty of C, thirty of V),
  * against the screen's plan on the record itself, every quote but the liar's (print never carries it).
+ *
+ * R3-5 (a) (READER VOICES 3; the thirteenth chair's unit): the sixty towns run the exporter WITHOUT the DM's rites, so the
+ * live export's forwarding of `customTraditions` into the quote plan was held by no test (its mutant, the plan handed `{}`,
+ * survived 280). The second case runs the REAL exporter on C dp-city-4, where the DM's rite's own card speaks, with the
+ * rite and without it: the two documents' quotes differ, and each equals the screen's plan on the record with the same
+ * inputs.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
@@ -84,4 +90,37 @@ describe('the PDF prints the screen\'s quotes on every town of the owner\'s samp
     expect(failures).toEqual([]);
     expect(quotes, 'the sample prints quotes (non-vacuity)').toBeGreaterThan(300);
   }, 600_000);
+});
+
+describe('R3-5 (a): the live export plans its quotes with the DM\'s rites, as the screen does', () => {
+  const CUSTOM = Object.freeze([{ id: 'lantern-night', name: 'Lantern Night', motifElement: 'harvest', motifAct: 'feast' }]);
+  it('C dp-city-4 with one custom rite: the quotes the real exporter hands the document differ from those without it, and each equals the screen plan\'s on the record with the same inputs', async () => {
+    const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+    const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+    const { voicePlanOf } = await import('../../src/domain/voices/voicePlan.js');
+    const { generateSettlementPDF } = await import('../../src/utils/generateSettlementPDF.js');
+    await dens.loadGenerationLawPayloads();
+    const s = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'city' }), null, { seed: 'dp-city-4', customContent: {} });
+    /** the screen's quotes as the document's map holds them @param {Record<string, unknown>} opts */
+    const screenOf = (opts) => Object.fromEntries([...voicePlanOf(s, { audience: 'owner', ...opts }).quotes.values()].filter((q) => !q.liar)
+      .map((q) => [`${q.kind}:${q.id}`, { text: q.text, name: q.speaker.name, role: q.speaker.role }]));
+    const screenWith = screenOf({ customTraditions: CUSTOM });
+    const screenWithout = screenOf({});
+    // THE CASE BITES: the rite moves this town's printed page, because its own card speaks
+    expect(screenWith, 'the DM\'s rite moves dp-city-4\'s printed quotes').not.toEqual(screenWithout);
+    const lantern = voicePlanOf(s, { audience: 'owner', customTraditions: CUSTOM }).cards.find((c) => c.kind === 'tradition' && c.label === 'Lantern Night');
+    expect(Object.keys(screenWith), 'why: the rite\'s own card prints a quote').toContain(`tradition:${lantern?.id}`);
+    /** the quotes the real exporter hands the document @param {Record<string, unknown>} [options] */
+    const exported = async (options) => {
+      renderedElements.length = 0;
+      await generateSettlementPDF(s, options);
+      expect(renderedElements, 'one document rendered').toHaveLength(1);
+      return renderedElements[0].props.voiceQuotes;
+    };
+    const printedWith = await exported({ customTraditions: CUSTOM });
+    const printedWithout = await exported();
+    expect(printedWith, 'the export with the rite prints other quotes than the export without it').not.toEqual(printedWithout);
+    expect(printedWith, 'with the rite: the screen\'s plan with the rite').toEqual(screenWith);
+    expect(printedWithout, 'without: the screen\'s plan without it').toEqual(screenWithout);
+  }, 120_000);
 });
