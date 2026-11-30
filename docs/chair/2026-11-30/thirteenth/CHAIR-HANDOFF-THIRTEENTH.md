@@ -76,3 +76,8 @@ Each seat's start prompt is its session's first message (`list_events` on the se
   message, the two questioned ones included ("expected 3192 to be 3182"; "expected [ …(3172) ] to deeply equal []"): the
   survey's landing moved them, not the voices. READER VOICES 4 verifies this itself before its FINAL. WHAT THE VOICES STILL
   OWE: R3-5's two cases (VOICES-ENGINE 3) and the reader's FINAL; then the line is fast-forwarded, the LANDINGS row, CI.
+- 07:59 UTC on 2026-11-30: **128-S1: PAGE-TRUTH 2's split was REFUSED by its own permission check (reverting the WIP's code in its tree);
+  the refusal stands. RULED option (a):** the WIP commit 82e20ba4e stays the code commit of U1, U2, U4; each unit is proven
+  ALONE on a scratch archive (b340f50a0 plus one unit's file list), recorded in `page-truth/UNIT-PROOFS.md`; the goldens are
+  attributed per cause from the archives, and a file both causes move is re-recorded in ONE commit carrying the two-cause
+  table: a departure in FORM from "one cause per moved golden", for 128's reader to judge. Vetoable.
