@@ -959,3 +959,64 @@ describe('(z) a coup\'s taker keeps the seat through the DM\'s renames of the re
     }
   }, HEAVY);
 });
+
+// ── (z2) A TIE AMONG POWERS BREAKS ON BORN POSITION, NEVER ON THE NAME (READER 124b's STOPPER 2; the chair's ruling of 05:23 UTC on
+// 2026-11-30): traditionDescription.js :: powerFor and holderOfSeat.js :: holderOf's R3 broke an equal-power tie BY NAME, so a
+// rename that flips the alphabetical order moved the pick (C dp-city-126: a coup's +6 makes 24 vs 18 + 6, and "in the keeping of
+// the Merchant Guild Council" became "in the keeping of the Garnet Accord", owner's and shared). No power stores an id; its BORN
+// POSITION in the roster is the key a rename (in place), a coup (rows mapped in place, a demoted house appended) and the pulse
+// (rows mapped, a new power appended) keep, in relative order. Each plant: a rename that flips the alphabetical order of the tied
+// powers must not move the pick.
+import { describeTraditions } from '../../src/domain/traditions/traditionDescription.js';
+import { descriptionSetOf } from '../../src/domain/traditions/shownTraditions.js';
+import { applyFactionRenameToSettlement } from '../../src/domain/factionRename.js';
+
+/** The world pulse's coup (applyWorldPulse's options) by the strongest open power, as R4's coup arm takes it. @param {any} rec */
+const coupByStrongest = (rec) => {
+  const g = governingFactionOf(rec);
+  const rival = (rec.powerStructure?.factions || []).filter((/** @type {any} */ f) => f && f !== g && f.isGoverning !== true && !f.hidden).sort((/** @type {any} */ a, /** @type {any} */ b) => Number(b.power) - Number(a.power))[0];
+  const handed = clone(rec);
+  const co = transferRulingPower(handed, nameOf(rival), { cause: 'coup', tick: null, losers: [], seatCircumstances: () => seatCircumstancesOf(handed) });
+  return co.settlement;
+};
+
+describe('(z2) a tie among powers breaks on born position, never on the name', () => {
+  test('powerFor: C dp-city-126 after the coup, the tied merchant powers renamed so their alphabetical order flips: the traditions keep the same power, owner\'s and shared', async () => {
+    const co = coupByStrongest(generateSettlementPipeline(birthConfig({ settType: 'city' }), null, { seed: 'dp-city-126', customContent: {} }));
+    const rows = (co.powerStructure.factions || []).map((/** @type {any} */ f, /** @type {number} */ at) => ({ f, at }));
+    const merchants = rows.filter(({ f }) => ['merchant', 'craft'].includes(factionArchetype(f)) && !f.hidden);
+    const top = Math.max(...merchants.map(({ f }) => Number(f.power) || 0));
+    const tied = merchants.filter(({ f }) => (Number(f.power) || 0) === top);
+    expect(tied.length, 'the coup makes a tie among the merchant powers (not vacuous)').toBeGreaterThan(1);
+    // the new names reverse the tied powers' alphabetical order; every other power keeps its name
+    const byName = [...tied].sort((a, b) => (nameOf(a.f) < nameOf(b.f) ? -1 : 1));
+    const NEW = byName.map((_, i) => `The ${String.fromCharCode(90 - i)}ircon Accord`); // Z..., Y..., so the first by name sorts last
+    let after = clone(co);
+    byName.forEach(({ f }, i) => { applyFactionRenameToSettlement(after, nameOf(f), NEW[i], { storeKind: true }); });
+    for (const audience of ['owner', 'reader']) {
+      const named = (/** @type {any} */ s, /** @type {string[]} */ names) => {
+        const text = JSON.stringify(describeTraditions(descriptionSetOf(s, audience), s, { audience }));
+        return names.map((n) => text.includes(String(n).replace(/^The /, '')));
+      };
+      const before = named(co, byName.map(({ f }) => nameOf(f)));
+      expect(before.some(Boolean), `${audience}: the traditions name a tied merchant power (not vacuous)`).toBe(true);
+      expect(named(after, NEW), `${audience}: the same power, under its new name`).toEqual(before);
+    }
+  }, HEAVY);
+
+  test('holderOf R3: two merchant powers tied under a merchant seat, the first by name renamed to sort last: the holder is the same row', () => {
+    const s = { powerStructure: { government: 'Merchant Council', governingName: 'Merchant Council', factions: [
+      { faction: 'Merchant Council', isGoverning: true, category: 'government', power: 60 },
+      { faction: 'Amber Traders', category: 'merchant', power: 30 },
+      { faction: 'Zinc Traders', category: 'merchant', power: 30 },
+    ] } };
+    for (const audience of ['owner', 'reader']) {
+      const born = holderOf(/** @type {any} */ (s), { audience });
+      expect(born.rule, `${audience}: R3 answers (not vacuous)`).toBe('R3');
+      expect(born.holderName, `${audience}: the born pick (the first by position, and by name)`).toBe('Amber Traders');
+      const after = clone(s);
+      applyFactionRenameToSettlement(after, 'Amber Traders', 'Zircon Compact', { storeKind: true });
+      expect(holderOf(/** @type {any} */ (after), { audience }).holderName, `${audience}: the same row, renamed`).toBe('Zircon Compact');
+    }
+  });
+});
