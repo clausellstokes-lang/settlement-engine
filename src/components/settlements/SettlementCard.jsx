@@ -155,7 +155,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
       // HERE, before the exporter's dynamic import, so a chunk that never loads
       // still counts as an export the user asked for.
       track(EVENTS.PDF_EXPORT_CLICKED, { scope: 'settlement' });
-      await generateSettlementPDF(s.settlement, { phase: canonPhaseOf(s), customTraditions: useStore.getState().customContent?.traditions ?? null });
+      await generateSettlementPDF(s.settlement, { phase: canonPhaseOf(s) });
     } catch (err) {
       setExportError(err?.message ? `PDF export failed: ${err.message}` : 'PDF export failed. Please try again.');
     } finally {

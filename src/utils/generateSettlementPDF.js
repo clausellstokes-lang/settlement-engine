@@ -282,8 +282,8 @@ export async function generateSettlementPDF(settlement, options = {}) {
     // Both default to null ⇒ wall clock, exactly as before.
     now = null,
     creationDate = null,
-    // ONE PLAN ON EVERY SURFACE (S-G1 V-4 (F)): the custom traditions the screen's voice plan reads (the store's
-    // `customContent.traditions`), so the printed card's quote is the screen's. Null ⇒ the born traditions alone.
+    // ONE PLAN ON EVERY LIVE SURFACE (S-G1 V-4 (F), R3-6): the store's `customContent.traditions` the screen plans with;
+    // the FROZEN card never passes it (AUDIT-2.2: the stored record alone). Null ⇒ the born traditions alone.
     customTraditions = null,
   } = options;
 
