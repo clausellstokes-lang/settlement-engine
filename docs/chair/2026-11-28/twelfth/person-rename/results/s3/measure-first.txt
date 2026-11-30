@@ -1,0 +1,3 @@
+# K12-S3.1 MEASURE FIRST (tools/k12s3-measure.test.js.txt, ALL=1: every person of plan-C and plan-V), 12:20 UTC 2026-11-30
+C towns 900 | people with a later mention 243 in 243 towns | sentences 351 attributable 351 ambiguous 0 | the simulated cure followed 351 | back byte for byte 351 of 351
+V towns 900 | people with a later mention 210 in 210 towns | sentences 285 attributable 285 ambiguous 0 | the simulated cure followed 285 | back byte for byte 285 of 285

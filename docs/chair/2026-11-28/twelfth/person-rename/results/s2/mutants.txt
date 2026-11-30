@@ -22,3 +22,4 @@
      × V dp-village-99: a power the DM named "The Tukaram Kapoor Company", then Tukaram Kapoor renamed: the power's name moves in NO form
 ## S2-M8 a keyed goal skipped where the text rule does nothing: exit 1; Tests  1 failed | 33 passed (34)
      × C dp-town-2: the warehouse factor's bracket dropped, then renamed: the BREWER's possessive and the brewer's keyed goals never move
+## S2-M1 re-run with the new case (another person's stripped possessive, the old name inside the role): exit 1 (red); the same case is red at ae0488ccc's src

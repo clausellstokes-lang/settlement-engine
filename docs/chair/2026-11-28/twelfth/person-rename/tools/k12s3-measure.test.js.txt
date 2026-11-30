@@ -1,0 +1,75 @@
+// K12-S3.1 MEASURE FIRST (PERSON-RENAME 2): THE GENERATOR's LATER MENTION. Over plan-C and plan-V, the measure's people (every
+// bracketed person and the three plain people the sentences name most), renamed to "Odalric Venn". In every string leaf outside
+// the name keys, every sentence (secondMentions' own splitter) that names the person in full and LATER by the surname or the
+// given name (personMention.js :: bareWords) is a CANDIDATE. ATTRIBUTABLE: expanding that later word back to the full name and
+// running the generator's own `secondMentions` over the record's cards gives the stored sentence exactly, and the word is no word
+// of another stored name the sentence holds. AMBIGUOUS otherwise (fail closed). The CURE SIMULATED: the expanded sentence through
+// the person's sentence rule, then `secondMentions` over the renamed cards; and the RENAME BACK the same way, compared byte for byte.
+import { appendFileSync, readFileSync } from 'node:fs';
+import { it } from 'vitest';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { qualifiedPossessiveOf, secondMentions } from '../../src/data/people/personMention.js';
+import { personNameRewrite, storedNamesOf } from '../../src/domain/townRename.js';
+const NEW = 'Odalric Venn';
+const NAMEKEY = /(?:^|\.)(?:name|faction|label|[a-z]+Name|npc1|npc2|holderName)$/;
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const ww = (n) => new RegExp(`(?<![\\p{L}\\p{N}])${esc(n)}(?![\\p{L}\\p{N}])`, 'gu');
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x) => leaves(x, `${p}[]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const bareWords = (name) => name.replace(/\s+\([^()]+\)$/, '').split(/\s+/);
+const SPLIT = /((?<=[.!?…]["”')]?)\s+(?=["“'(]?\p{Lu}))/u;
+/** the later mention of `who` in sentence `s`, expanded: [expanded, word] or null; `held`: other stored names */
+function expand(s, who, cards, held) {
+  const first = ww(who).exec(s); if (!first) return { state: 'none' };
+  const words = bareWords(who); if (words.length < 2) return { state: 'none' };
+  const fulls = []; for (const c of cards) for (const f of [String(c.name), qualifiedPossessiveOf(String(c.name))]) { if (!f) continue; const re = ww(f); let m; while ((m = re.exec(s))) fulls.push([m.index, m.index + m[0].length]); }
+  let candidate = false;
+  for (const w of [words[words.length - 1], words[0]]) {
+    const re = ww(w); const at = []; let m;
+    while ((m = re.exec(s))) { const a = m.index, b = a + w.length; if (a >= first.index + who.length && !fulls.some(([x, y]) => a < y && b > x)) at.push(a); }
+    if (!at.length) continue;
+    candidate = true;
+    if (held.some((h) => h !== who && ww(w).test(h) && ww(h).test(s))) return { state: 'ambiguous', why: 'held' };
+    let x = s; let tok = s; for (const a of [...at].reverse()) { x = x.slice(0, a) + who + x.slice(a + w.length); tok = tok.slice(0, a) + '\uF8FF' + tok.slice(a + w.length); }
+    if (secondMentions(x, cards) === s) return { state: 'attributable', x, tok, w };
+  }
+  return candidate ? { state: 'ambiguous', why: 'gate' } : { state: 'none' };
+}
+it('k12s3 measure', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  for (const row of plan) {
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const npcs = (born.npcs || []).filter((n) => n && typeof n.name === 'string' && n.name);
+    const all = npcs.map((n) => n.name);
+    const ls = leaves(born).filter(([p]) => !NAMEKEY.test(p));
+    const plain = all.filter((n) => !/\(/.test(n)).map((n) => [n, ls.filter(([, t]) => ww(n).test(t)).length]).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([n]) => n);
+    const people = process.env.ALL ? [...new Set(all)] : [...all.filter((n) => /\(/.test(n)), ...plain];
+    const held = [...new Set(storedNamesOf(born))];
+    const out = { seed: row.seed, people: [] };
+    for (const who of people) {
+      const rule = personNameRewrite(born, who, NEW);
+      const r = { who, candidates: 0, attributable: 0, ambiguous: 0, why: {}, cured: 0, back: 0, ex: [] };
+      const cardsNew = npcs.map((n) => (n.name === who ? { ...n, name: NEW } : n));
+      for (const [p, t] of ls) {
+        for (const s of t.split(SPLIT).filter((_x, i) => i % 2 === 0)) {
+          const e = expand(s, who, npcs, held);
+          if (e.state === 'none') continue;
+          r.candidates += 1;
+          if (e.state === 'ambiguous') { r.ambiguous += 1; r.why[e.why] = (r.why[e.why] || 0) + 1; if (r.ex.length < 2) r.ex.push(`AMB ${p}: ${s.slice(0, 160)}`); continue; }
+          r.attributable += 1;
+          if (!rule) continue;
+          const after = secondMentions(String(rule(e.tok)).split('\uF8FF').join(NEW), cardsNew);
+          if (!ww(e.w).test(after) || bareWords(NEW).includes(e.w)) r.cured += 1;
+          const ruleBack = personNameRewrite({ ...born, npcs: cardsNew }, NEW, who);
+          const e2 = expand(after, NEW, cardsNew, held.map((h) => (h === who ? NEW : h)));
+          const backS = e2.state === 'attributable' && ruleBack ? secondMentions(String(ruleBack(e2.tok)).split('\uF8FF').join(who), npcs) : (ruleBack ? ruleBack(after) : after);
+          if (backS === s) r.back += 1; else if (r.ex.length < 4) r.ex.push(`BACK ${p}: ${s.slice(0, 120)} => ${after.slice(0, 120)} => ${backS.slice(0, 120)}`);
+          if (r.ex.length < 1) r.ex.push(`OK ${p}: ${s.slice(0, 140)} => ${after.slice(0, 140)}`);
+        }
+      }
+      if (r.candidates) out.people.push(r);
+    }
+    appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+  }
+}, 7_200_000);
