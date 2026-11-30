@@ -1,0 +1,7 @@
+C dp-city-126 with its coup arm, the same harness and names on both trees
+== tip
+dp-city-126 share World/Traditions CHANGED @78: «at remembers the dead. Its keeping falls to the monasteries. It has been kept in memory of the great fire since then, 97 years ago.» -> «at remembers the dead. Its keeping falls to the monasteries.»
+== merge
+dp-city-126 share World/Traditions CHANGED @78: «at remembers the dead. Its keeping falls to the monasteries. It has been kept in memory of the great fire since then, 97 years ago.» -> «at remembers the dead. Its keeping falls to the monasteries.»
+dp-city-126 coupowner World/Traditions CHANGED @104: «rade. It is held at the market squares, in the keeping of §P0. Nothing brings Naglholm more than market taxes.» -> «rade. It is held at the market squares, in the keeping of §P1. Nothing brings Naglholm more than market taxes.»
+dp-city-126 coupshare World/Traditions CHANGED @104: «rade. It is held at the market squares, in the keeping of §P0. Nothing brings Naglholm more than market taxes.» -> «rade. It is held at the market squares, in the keeping of §P1. Nothing brings Naglholm more than market taxes.»

@@ -1,0 +1,16 @@
+== DEPOSED2-tip-C.jsonl: {"births":900,"errors":0,"kindsBefore":3470,"nonGovBefore":0} GOVERNING_VERDICTS as the tree exports them: ["ruler","body","office","form"]
+   pulse: {"ran":647,"kept":381,"appended":0,"deposed":0,"owner":0,"pub":0,"full":0,"keys":{},"depKeys":{}}
+   demote: {"ran":647,"kept":381,"appended":266,"deposed":266,"owner":0,"pub":0,"full":0,"keys":{},"depKeys":{"(none)":266}}
+   succession2: {"ran":647,"kept":381,"appended":266,"deposed":266,"owner":0,"pub":0,"full":0,"keys":{},"depKeys":{"(none)":266}}
+   election2: {"ran":647,"kept":381,"appended":266,"deposed":266,"owner":0,"pub":0,"full":0,"keys":{},"depKeys":{"(none)":266}}
+   appointment2: {"ran":647,"kept":381,"appended":266,"deposed":266,"owner":0,"pub":0,"full":0,"keys":{},"depKeys":{"(none)":266}}
+   conquest2: {"ran":647,"kept":381,"appended":0,"deposed":0,"owner":0,"pub":0,"full":0,"keys":{},"depKeys":{}}
+
+== DEPOSED2-tip-V.jsonl: {"births":900,"errors":0,"kindsBefore":3208,"nonGovBefore":0} GOVERNING_VERDICTS as the tree exports them: ["ruler","body","office","form"]
+   pulse: {"ran":630,"kept":279,"appended":0,"deposed":0,"owner":0,"pub":0,"full":0,"keys":{},"depKeys":{}}
+   demote: {"ran":630,"kept":279,"appended":351,"deposed":351,"owner":0,"pub":0,"full":0,"keys":{},"depKeys":{"(none)":351}}
+   succession2: {"ran":630,"kept":279,"appended":351,"deposed":351,"owner":0,"pub":0,"full":0,"keys":{},"depKeys":{"(none)":351}}
+   election2: {"ran":630,"kept":279,"appended":351,"deposed":351,"owner":0,"pub":0,"full":0,"keys":{},"depKeys":{"(none)":351}}
+   appointment2: {"ran":630,"kept":279,"appended":351,"deposed":351,"owner":0,"pub":0,"full":0,"keys":{},"depKeys":{"(none)":351}}
+   conquest2: {"ran":630,"kept":279,"appended":0,"deposed":0,"owner":0,"pub":0,"full":0,"keys":{},"depKeys":{}}
+

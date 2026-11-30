@@ -1,0 +1,10 @@
+{"births":900,"errors":0,"notInPlace":0,"coupNotInPlace":0,"withTies":181,"coupTowns":630,"coupDemotedOrMoved":0,"coupOnRenamedOtherRows":0}
+born remnant: 27 births: V dp-village-100, V dp-village-126, V dp-village-131, V dp-town-2, V dp-town-43, V dp-town-135, V dp-town-136, V dp-town-141, V dp-city-15, V dp-city-85, V dp-city-93, V dp-city-110, V dp-metropolis-0, V dp-metropolis-2, V dp-metropolis-4, V dp-metropolis-7, V dp-metropolis-40, V dp-metropolis-42, V dp-metropolis-67, V dp-metropolis-74, V dp-metropolis-81, V dp-metropolis-97, V dp-metropolis-102, V dp-metropolis-104, V dp-metropolis-122, V dp-metropolis-124, V dp-metropolis-126
+born contenders: 2 births: V dp-city-34, V dp-metropolis-83
+born strata: 2 births: V dp-city-34, V dp-metropolis-83
+coup contenders: 2 births: V dp-city-34, V dp-metropolis-83
+coup strata: 2 births: V dp-city-34, V dp-metropolis-83
+roads: local 900 | cloud 900 | exported 900 | imported 900 | normalize 900 | gallery 900 | coup.local 630 | coup.cloud 630 | coup.exported 630 | coup.imported 630 | coup.normalize 630 | coup.gallery 630
+V dp-city-34 BORN contenders: [["P0","P2","P3"],["P0","P3","P2"]] ties=[[2,3,23,"noble","noble"]] contW=[[27.55,29],[25.3,23],[25.3,23]]
+V dp-city-34 BORN strata: [[[["P1","ruler"],["P0","contender"],["P2","contender"],["P3","contender"]],["P0","P1","P2","P3"]],[[["P1","ruler"],["P0","contender"],["P3","contender"],["P2","contender"]],["P0","P1","P2","P3"]]] ties=[[2,3,23,"noble","noble"]] contW=[[27.55,29],[25.3,23],[25.3,23]]
+V dp-city-34 COUP contenders: [["P2","P3"],["P3","P2"]] ties=[[2,3,23,"noble","noble"]] contW=[[25.3,23],[25.3,23]]
