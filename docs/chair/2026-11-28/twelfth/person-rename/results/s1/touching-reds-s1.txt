@@ -1,0 +1,7 @@
+× tests/lint/proseComposed.walker.test.js > A0b — the text claims every declared field and no other > ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY
+× tests/property/editCorpusRatchet.test.js > the edit corpus ratchet: the re-entry seam and the merge over the 63-row corpus > A3 no merged object mixes a taken leaf with a settled leaf outside a declared consistency group
+× tests/property/editCorpusRatchet.test.js > the edit corpus ratchet: the re-entry seam and the merge over the 63-row corpus > A4 the town keeps its invariants, the layer channel escalates nothing, and the config channel is named
+× tests/property/editCorpusRatchet.test.js > the edit corpus ratchet: the re-entry seam and the merge over the 63-row corpus > A7 the honesty figures are re-measured and the ride-along has its first population in the chain
+AssertionError: the instrument is not idle: expected 328 to be 327 // Object.is equality
+AssertionError: expected { E7: 29, E8: 10 } to deeply equal { E7: 29, E8: 9 }
+AssertionError: the edits that DO reach a reading: expected [ 697, 282, 2791 ] to deeply equal [ 695, 275, 2179 ]

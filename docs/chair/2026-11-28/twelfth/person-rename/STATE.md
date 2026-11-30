@@ -1,18 +1,17 @@
-# PERSON-RENAME 2 — K12-S1 IN PROGRESS, updated 11:20 UTC on 2026-11-30
+# PERSON-RENAME 2 — LIVE STATE, updated 11:50 UTC on 2026-11-30: K12-S1 CURED; "TIP? 124d" SENT AGAIN at the commit that adds this update
 
-- **READER 124d's STOPPER, the chair's ruling K12-S1 (09:53 UTC):** 124d did not stand at ae0488ccc. A new name that holds the old one wrote a doubled or broken name. CURE BEFORE THE LANDING.
-- **BUILT and CONFIRMED:**
-  - red first 1e94208f8 (2 of 3 new tests red at ae0488ccc's src; `results/s1/red-first.txt`);
-  - the cure 89f8c61a8: one pass per text in `townRename.js :: rewrite`, with what a step writes masked from later steps; `personBareNameRewrite` is the keyed goal's whole rule;
-  - mutants S1-M1 to S1-M3 each red (`results/s1/mutants.txt`);
-  - the lighting census by its door: 387d7923b.
-- **PROVEN (CONFIRMED):**
-  - the reader's 36 renames: 0 wrong, 36 back byte for byte;
-  - the whole measure at 387d7923b: summary identical to the merge's; births 1,800 of 1,800 equal to b340f50a0;
-  - bare-base rows byte-identical to the merge's;
-  - the corpus probe: C 9,276 and V 9,220 containing-name renames, 0 wrong, all back;
-  - the line's power rename doubles (C 6,268 of 6,940, V 5,668 of 6,416); its town rename does not. The base control on 400 towns is identical.
-- **NEXT:** the uncured control of the corpus probe (running); build plus tests/build (sizes); the 92 touching files; TIP; send.
+- **READER 124d's STOPPER (the chair's ruling K12-S1, 09:53 UTC):** 124d did not stand at ae0488ccc. A new name that holds the old one wrote a doubled or broken name. **CURED before the landing.** `TIP-124d.md` (rewritten; its K12-S1 section first) supersedes the TIP at ae0488ccc.
+- **BUILT (CONFIRMED):** red first 1e94208f8; the cure 89f8c61a8 (one pass per text in `townRename.js :: rewrite`, with what a step writes masked from later steps; `personBareNameRewrite` is the keyed goal's whole rule); the lighting census by its door 387d7923b.
+- **PROVEN (CONFIRMED, rows in `results/s1/`):**
+  - mutants S1-M1, S1-M2, S1-M3 red; M4, M5 and M8 re-run on the cure, red;
+  - the reader's 36 renames: 0 wrong, 36 back;
+  - the corpus probe: C 9,276 and V 9,220 containing-name renames, 0 wrong, all back; the control at ae0488ccc on C: 7,718 wrong;
+  - the measure identical to the merge's; bare rows byte-identical; births 1,800 equal to b340f50a0;
+  - first paint 1,206,656 raw (+886 against b340f50a0; signed up to 1,500), gzip +379, Brotli +534; tests/build the same 13;
+  - the 92 touching files 2,014 of 2,018 (the line's 4); the typechecks 167 and 1,113; observed shape exit 0.
+- **THE LINE's (measured, not cured):** a power's rename doubles: C 6,268 of 6,940, V 5,668 of 6,416; identical on b340f50a0. The cause as read: `factionRename.js :: substituteName`'s three sequential passes. The town's rename writes 0 wrong.
+- **NEXT:** wait for READER 124d's finding, or the chair's line hash to MERGE (the voices join); then a plain merge, the registers by their doors, the births and the headline figures re-taken.
+- Scratch worktrees: /home/user/k12d-base (b340f50a0), /home/user/k12d-uncured (ae0488ccc, node_modules symlinked), /home/user/chair (read only).
 
 ---
 
