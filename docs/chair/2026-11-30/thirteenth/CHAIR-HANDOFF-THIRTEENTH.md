@@ -247,3 +247,23 @@ Each seat's start prompt is its session's first message (`list_events` on the se
   sentence; a rename to a house's, power's or town's name and back leaves the sentences under that name.
   **INBOX, THE LEAK CURE's ARRIVAL ON THE LINE:** a share that is not full, then imported, carries no ledger, so the
   importer's rename rewrites the first DM's typed line (not 124d's code; the import's bare ledger entries decide it).
+- 10:15 UTC on 2026-11-30: **127-2: "127 TABLE 59996e1c0" (`docs/chair/2026-11-30/culture-titles/TABLE-127.md` on the lane, read whole by the
+  chair) RULED.** THE CENSUS (C 900 + V 900, the seat's execution): a Christian or English word prints on the OWNER's page
+  of 98.8% | 95.9% of towns and on the PLAYERS' page of 75.3% | 72.7%, flat across the eleven cultures; 27 of the 35
+  printing words are held in the born record; the cultures' own rows never leak.
+  **127 PROPER, BUILT NOW by CULTURE-TITLES 2:** the clergy honorifics replaced at display (Priest/Priestess, Elder Priest,
+  Abbot/Abbess and Senior Abbot, Chief Priest/Priestess for the bishop, Senior Priest/Priestess for the dean, Infirmarian,
+  Keeper of the Sick); the Faith tab's "parish" and "church" to "house(s) of worship"; "Great temple", "Grand temple",
+  "Monastery" (the births three generators move through the label, measured first); "church" is NOT kept as generic
+  English; two display seams for the government and income NAMES (Temple Council, High Temple Council, Council of
+  Notables, Temple Tithes); Goodman/Goodwife, the reeve honorifics and names as proposed; **Q-F (a): the stored face titles
+  by the mint form (984 of 1,800 births move, one word each; keys kept).** KEPT: Abbot/Abbess, Almoner, the foundling
+  Mother, Bailiff, Mayor, monastery, monk, nun. Arms A (a pure scan) and B (a rendered grid with a shrink-only list).
+  **127b (U12, the culture's office ladders wired; the owner's word of 2026-11-20): TO BE BUILT, by a fresh builder when a
+  seat frees** (the seat's measure: 758 of 1,800 births move; 232 towns ripple through matchers that misread the new word:
+  seatHolder's ranks, rareSecrets' elder tests, crisisCast's regexes; one writer, 33 matchers, about 22 to
+  `officeWordInfo`; a pre-law town moves 0 of 300; SEAT-4 item 39's band arm owed). **127c: one birth pass over the stored
+  prose** (Sexton, ecclesiastical, parishes, prelate, chaplain, parishioner, the service lines, "church" in prose: up to 977
+  towns), after 127 and 127b, its wording to the chair first.
+  **THE OWNER's VETO LIST GAINS** every new word of 127 (`OWNER-VETO-127.md` on the lane), first of them "Pastor", his own
+  example of 2026-11-07, replaced by Priest/Priestess on his "setting agnostic" of 2026-11-30.
