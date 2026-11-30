@@ -28,6 +28,7 @@ import { resolveGenerationWorldLaw } from '../generationContext.js'; import { ha
 
 import { renormalizeFactionPower } from './renormalizeFactionPower.js'; export { renormalizeFactionPower }; // LANDING-R2 (ODQ §934.105): moved verbatim to power/renormalizeFactionPower.js, re-exported for its importers
 import { normalizeAndAnnotateFactions } from './normalizeAndAnnotateFactions.js';
+import { governmentMatchName } from '../../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (127-19): the name through the one door
 import { forceLineOf, COUNCIL_BODIES, marketDayLineOf } from './militaryForceLine.js'; // BAR5-POWERS (1c-force): the military description reads the settled roster; BAR6-POWERS (10f-kind, 10f-tier): the seat's card by its kind, the merchants' by the tier
 import { settleClaimsToLabel } from './claimStanding.js'; // COHERENCE-POWERS-8: the claim table in its own module (F31's ceiling: a split, never a raise)
 export { settleClaimsToLabel };
@@ -584,10 +585,10 @@ export const generatePowerStructure = (
         ? 'Clergy operate here but the church holds little civic authority; organised crime has crowded out most formal moral influence.'
         : governingFaction && governingFaction.includes('Theocratic Council')
           ? 'Religious law governs directly; clergy are administrators as much as priests, and doctrine shapes civic ordinance.'
-          : governingFaction && /(?<!High )Temple Council/.test(governingFaction) // CULTURE-TRUE 127 (U6b): "Church Council"'s place (never the High one, as before)
+          : governingFaction && governmentMatchName(governingFaction).includes('Church Council') // CULTURE-TRUE 127 (127-19): the name through the one door ("Temple Council" reads as "Church Council"; the High one does not)
             ? 'Church authority is the formal source of governing legitimacy here; clergy hold both spiritual and temporal jurisdiction.'
             : religiousPower > 24
-              ? factsOf({ institutions: nativeInstitutions }).faith.hasChurch && /High Temple Council/.test(String(governingFaction || '')) /* CULTURE-TRUE 127 (U6b): "Ecclesiastical Council"'s place */ // TAIL-POWERS-4 (04923): "all ecclesiastical" only under the church's own seat; TAIL-CLOSE-SRC-3: the church is the vocabulary's `church` atom
+              ? factsOf({ institutions: nativeInstitutions }).faith.hasChurch && /ecclesiastical/i.test(governmentMatchName(String(governingFaction || ''))) /* CULTURE-TRUE 127 (127-19): the line's own test, through the one door ("High Temple Council" reads as "Ecclesiastical Council") */ // TAIL-POWERS-4 (04923): "all ecclesiastical" only under the church's own seat; TAIL-CLOSE-SRC-3: the church is the vocabulary's `church` atom
                 ? 'Church institutions hold direct temporal power; tithes, land, and courts are all ecclesiastical.'
                 : "Church holds substantial temporal power; tithes fund civic works and the clergy's opinion on appointments carries decisive weight."
               : religiousPower > 17
