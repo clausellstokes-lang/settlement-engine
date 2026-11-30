@@ -23,6 +23,8 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { DECREE_PARTY_DEED_POOLS } from '../../src/domain/display/stateProse/decreeProsePools.js';
+import { STATE_LEAVES } from '../helpers/drawnProse.js';
 
 const ROOT = join(__dirname, '..', '..');
 const TREES = ['src/data', 'src/generators', 'src/domain'];
@@ -69,6 +71,19 @@ function partyLines() {
   return hits.sort();
 }
 
+/**
+ * Three EXEMPT spans are lines of the prose corpus, so they are COMPUTED from the shipped pools by key and vid, never quoted
+ * (proseDrawnAnchors: a literal state-prose sentence in a test reds; the wording follows the corpus). A missing vid throws by name.
+ * The decree pools are single-quoted in their source, so the span is the text with each apostrophe written `\\'`.
+ */
+const vidOf = (pool, vid, where) => {
+  const found = (pool || []).filter((v) => v && v.vid === vid);
+  if (found.length !== 1) throw new Error(`${where}: vid ${vid} not found exactly once (a vid is never renumbered)`);
+  return found[0].text;
+};
+const deedLine = (poolKey, vid) => vidOf(DECREE_PARTY_DEED_POOLS[poolKey], vid, `DECREE_PARTY_DEED_POOLS.${poolKey}`).replace(/'/g, "\\'");
+const stateLine = (leaf, blockId, poolKey, vid) => vidOf(STATE_LEAVES[leaf]?.[blockId]?.pools?.[poolKey], vid, `${leaf} ${blockId} ${poolKey}`);
+
 /** EXEMPT: [file, why, span]. A line here never placed the party. */
 const EXEMPT = [
   // the DM recorded it (a party impact, said back)
@@ -83,7 +98,7 @@ const EXEMPT = [
   ["src/domain/display/stateProse/decreeProsePools.js", "the DM recorded it (a party impact, said back)", "It began as a Surveyor\\'s proposal and ended in the party\\'s hands."],
   ["src/domain/display/stateProse/decreeProsePools.js", "the DM recorded it (a party impact, said back)", "A power\\'s standing here was raised by the party\\'s hand."],
   ["src/domain/display/stateProse/decreeProsePools.js", "the DM recorded it (a party impact, said back)", "One of the town\\'s powers walks taller since the party took its side."],
-  ["src/domain/display/stateProse/decreeProsePools.js", "the DM recorded it (a party impact, said back)", "The quarrel between the two places was cooled by the party\\'s hand."],
+  ["src/domain/display/stateProse/decreeProsePools.js", "the DM recorded it (a party impact, said back)", deedLine('broker_relationship', 75)],
   ["src/domain/display/stateProse/decreeProsePools.js", "the DM recorded it (a party impact, said back)", "The party stood between the two of them until the shouting stopped."],
   ["src/domain/display/stateProse/decreeProsePools.js", "the DM recorded it (a party impact, said back)", "What the town had been living under was lifted by the party\\'s hand."],
   ["src/domain/display/stateProse/decreeProsePools.js", "the DM recorded it (a party impact, said back)", "The thing everyone had learned to live with is simply gone, and the party saw to it."],
@@ -92,7 +107,7 @@ const EXEMPT = [
   ["src/domain/display/stateProse/decreeProsePools.js", "the DM recorded it (a party impact, said back)", "Somebody here stands further along than they did, and the party carried them."],
   ["src/domain/display/stateProse/decreeProsePools.js", "the DM recorded it (a party impact, said back)", "Something new settled on the town by the party\\'s hand."],
   ["src/domain/display/stateProse/decreeProsePools.js", "the DM recorded it (a party impact, said back)", "The town is living under something it was not living under before, and it arrived with the party."],
-  ["src/domain/display/stateProse/decreeProsePools.js", "the DM recorded it (a party impact, said back)", "The quarrel between the two places was sharpened by the party\\'s hand."],
+  ["src/domain/display/stateProse/decreeProsePools.js", "the DM recorded it (a party impact, said back)", deedLine('inflame_relationship', 85)],
   ["src/domain/display/stateProse/decreeProsePools.js", "the DM recorded it (a party impact, said back)", "Whatever the party did out there, the two of them stand further apart for it."],
   ["src/domain/display/stateProse/decreeProsePools.js", "the DM recorded it (a party impact, said back)", "The force behind the trouble was named at last, by the party\\'s hand."],
   ["src/domain/display/stateProse/decreeProsePools.js", "the DM recorded it (a party impact, said back)", "Somebody finally put a name to whoever is doing this, and the name came from the party."],
@@ -118,7 +133,7 @@ const EXEMPT = [
   ["src/domain/worldPulse/partyImpactKinds.js", "the DM recorded it (a party impact, said back)", "The party removed a key NPC (killed, exiled, captured)."],
   // another sense of the word (a party to a treaty, a side, gamblers, a holder)
   ["src/data/dossierCausalProse.generated.js", "another sense of the word (a party to a treaty, a side, gamblers, a holder)", "Terms were agreed at {settlement} for a place that had already changed hands, and the correction is still walking. The town will honour a clause about a town that no longer answers to the party that promised it."],
-  ["src/data/dossierStateProse/warFaith.generated.js", "another sense of the word (a party to a treaty, a side, gamblers, a holder)", "The town's temper is known. When something goes wrong at a border, {settlement} is not the party that waits."],
+  ["src/data/dossierStateProse/warFaith.generated.js", "another sense of the word (a party to a treaty, a side, gamblers, a holder)", stateLine('warFaith', 'DS-WAR-4', 'Belligerent', 2)],
   ["src/data/people/titleSecretsPresentations.js", "another sense of the word (a party to a treaty, a side, gamblers, a holder)", "The players who lost the most would want their money back, and some of them would want more than money"],
   ["src/domain/display/settlementRumors.js", "another sense of the word (a party to a treaty, a side, gamblers, a holder)", "a court opening its books to the party it signed with"],
   ["src/domain/worldPulse/habitForkRegistry.js", "another sense of the word (a party to a treaty, a side, gamblers, a holder)", "grade a compromised payer against whether the leverage it minted ever produced anything for the party that holds it - HBF-40\\'s question over a yielded will, word for word, so the two close together"],
