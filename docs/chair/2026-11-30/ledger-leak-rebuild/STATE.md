@@ -138,3 +138,66 @@ started Mon Nov 30 07:57:10 UTC 2026
   Revert equal to master 572; nothing hidden equal to master 319 of 319; 272 births (measure.mjs): every default channel 0
   originals and 0 dates, hidden names economy/roles/levers 0/0/0, SQL = client 544 of 544. Gates: eslint 0;
   typecheck:domain:strict 0 (ceiling 1113).
+
+## 6h (LL-14 as amended): THE PARTY LINK AND THE SHARED CAMPAIGN MAP PROJECT THE DEFAULT VEIL AT REST. LEDGER-LEAK REBUILD 4
+- Seat: LEDGER-LEAK REBUILD 4 (inside the thirteenth chair's session), author identity checked: Claude. Scratch
+  `/home/user/leak4-scratch` (`git archive` copies of master db832c89 and the tip bff347e11, node_modules linked).
+- THE ROADS (read whole): the party link is `src/lib/gallery.js :: fetchPublicDossier`, whose public lookup misses and whose
+  unlisted fallback hands `get_unlisted_dossier`'s dossier to `sanitizeDossier` with NO `gallery_member_overrides`, so
+  `galleryVeil.js :: projectShareVeil` read it as a share exported before the veil and returned it unveiled. The campaign map is
+  `fetchGalleryMap` (`get_gallery_map`: every ACTIVE member town of the shared campaign, by the server sanitizer, the LIVE row,
+  published or not) and `CampaignWorldView.jsx`, which handed `member.settlement` to `PublicDossierView` with no client
+  projection at all. Neither database function returns a veil mark.
+- THE MEASURE FIRST (`tools/measure-6h.measure.jsx`, run as a vitest file in each tree; `tools/measure-6h-{master,tip,cure}.json`):
+  121 births (`rd-<3+37k>` and `r2-<11+53k>`, k < 60, and r2-8279). THE SERVER IS REAL: each tree's whole migration chain under
+  PGlite, each birth stored as an UNLISTED row, a PUBLIC row marked with the resting veil, a PUBLIC row UNMARKED (exported before
+  the veil) and the one member of a public map_with_campaign share; `supabase.rpc` answered by the chain's own functions. THE
+  CLIENT IS REAL: `fetchPublicDossier` for the party link and both gallery rows; `fetchGalleryMap` then `CampaignWorldView`
+  RENDERED, the member opened by its rail button, the `dossier` it hands `PublicDossierView` recorded. 54 of the 121 towns hide a
+  house whole at rest (212 houses).
+
+  | page | master: houses named / described / withheld strings printed | tip bff347e11 | 6h |
+  |---|---|---|---|
+  | party link | 212 / 212 / 2,066 (106 towns) | 212 / 212 / 2,837 (106 towns) | 0 / 0 / 0 |
+  | campaign map member page | 212 / 212 / 2,066 | 212 / 212 / 2,837 | 0 / 0 / 0 |
+  | gallery page at rest (marked) | 212 named (the economy, master's), 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+  | unmarked gallery share (pre-veil) | 212 / 212 / 2,066 | 212 / 212 / 2,837 | 212 / 212 / 2,837 (unchanged) |
+
+  ("withheld strings": every string of 12 characters or more the unveiled public projection carries and the gallery page at rest
+  withholds: hooks, a criminal faction's depth, the criminal blocks, the hidden houses.) Before 6h the party link and the member
+  page were BYTE-EQUAL to the unmarked share 121 of 121 on master and on the tip. r2-8279: both roads print "Thieves' guild
+  (powerful)" and "Whisper market", master and tip; 6h neither.
+- THE CURE (client-only; no SQL; migration 204 unchanged; 22 changed lines in two files): `gallery.js :: atRestDossier(row)` =
+  `sanitizeDossier({ ...row, gallery_member_overrides: writeShareVeil({}, []) })`, the gallery page's own door with the
+  marked-empty veil; the party fallback calls it; `CampaignWorldView.jsx :: selectedPage` hands the member page
+  `atRestDossier({ name, tier, data: member.settlement }).settlement`. The import road (`galleryImportMap.js` reads
+  `fetchGalleryMap`) is NOT touched: the cure sits in the view, not the fetch.
+- AFTER (CONFIRMED, executed, 121 births): party link and member page each BYTE-EQUAL to the gallery page at rest 121 of 121; the
+  gallery page at rest byte-equal to the tip's 121 of 121; the unmarked (pre-veil) share byte-equal to the tip's 121 of 121 and
+  still prints all 212 houses with their descriptions (a truly legacy share projects exactly as before); births equal master's
+  121 of 121.
+- THE OWNER's OWN VIEWS never pass this door: his campaign map is the owner map stack (`WorldMap.jsx`, `src/components/map/`), his
+  town is `OutputContainer` from the store; `PublicDossierView` is mounted only by `GalleryDetail.jsx` and `CampaignWorldView.jsx`;
+  `CampaignWorldView` only by `GalleryCampaigns.jsx`; `fetchPublicDossier` only by `useGalleryPageState.js`; `atRestDossier` only
+  by the two roads (grep, executed). No owner component is in the diff.
+- RED FIRST (`tests/security/ledgerLeakPartyAndCampaign.test.jsx`, both roads through the real client functions, the campaign
+  road RENDERED): on the tip 5 of 8 red (r2-8279 on each road; LL-7, LL-11, 6c, LL-8 on each road; the campaign road's DM-only
+  field), the 3 anchors green; on 6h 8 of 8. ON BOTH ROADS NOW, one case each: LL-7 (a hidden house's name leaves
+  `compound.inst.names`), LL-11 (the role "Black Market Fence" withheld), 6c (the chain a hidden guild works by the join, no name
+  in common, withheld), LL-8 (a pressure sentence holding a criminal faction's closed description withheld), 6d (r2-8279's
+  "Thieves' Guild Revenue" withheld). MUTANTS (`tools/mutants-6h.sh`): 4 of 4 killed (party road unveiled: 2 red; member handed
+  raw: 3; unmarked `{}` for the resting veil: 4; the DM door opened: 2, killed only after the arm gained a goal: a secret alone
+  is closed by the default veil anyway).
+- THE SCREENS SAY SO (the chair's addition, on the reader's judgment): `UnlistedShareBar.jsx` (the unlisted state of
+  `ShareToGallery.jsx`): "Players who open this link do not see the houses the town hides by default, such as criminal houses."
+  `MapShareEditor.jsx :: KindPicker`, when "Map and campaign" is chosen: "Visitors who open a settlement on the shared map do not
+  see the houses it hides by default, such as criminal houses." Pinned by `tests/components/gallery/shareHiddenHousesNotice.test.jsx`
+  (each shows only in its state; red on the tip 2 of 3, the absent-state arm green).
+- ONE TEST OUTSIDE THE FILES MOVED: `tests/components/gallery/galleryCampaignsTab.test.jsx` mocks gallery.js whole and renders
+  CampaignWorldView; its mock gains `atRestDossier` as a pass-through (the file stays about layout).
+- GATES on the 6h tree: eslint 0 on the seven changed files; every test naming a changed module (gallery.js, CampaignWorldView,
+  UnlistedShareBar, MapShareEditor, ShareToGallery: 45 files) green; tests/joins 0, tests/security 0, tests/ops 0, tests/docs 0;
+  tests/lint 3,023 of 3,024, the one red the lighting census (files 2945 -> 2947: the two new test files), refrozen by its own
+  door in its own commit; the mutation-coverage manifest gains a rationale entry (`ledger-leak-cure-6h-mutants-executed-2026-11-30`);
+  typecheck:ratchet 0 (167 of 167); typecheck:domain:strict 0 (1113 of 1113); check:observed-shape-readers 0;
+  validate:migration-head 0. No edge-bundle input touched (gallery.js and the components are in no bundle's meta inputs).

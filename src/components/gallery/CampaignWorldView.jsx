@@ -39,6 +39,7 @@ import IconButton from '../primitives/IconButton.jsx';
 // viewer actually selects a settlement, and the gallery chunk stays light.
 const PublicDossierView = lazy(() => import('../PublicDossierView.jsx'));
 import { navigate } from '../../hooks/useRoute.js';
+import { atRestDossier } from '../../lib/gallery.js';
 import {
   BORDER, BORDER2, CARD, CARD_ALT, FS, MUTED, PARCH, SECOND, SP, sans,
 } from '../theme.js';
@@ -188,6 +189,9 @@ export default function CampaignWorldView({ detail }) {
     () => members.find((m) => String(m.old_id) === String(selectedId)) || null,
     [members, selectedId],
   );
+  // 6h: get_gallery_map answers no veil mark, so the member page is the gallery page at rest.
+  const selectedPage = useMemo(() => (selected && selected.settlement
+    ? atRestDossier({ name: selected.name, tier: selected.tier, data: selected.settlement }).settlement : null), [selected]);
 
   const selectMember = useCallback((memberId) => {
     const member = members.find((m) => String(m.old_id) === String(memberId));
@@ -280,7 +284,7 @@ export default function CampaignWorldView({ detail }) {
               key={String(selected.old_id)}
               showHeader={false}
               dossier={{
-                settlement: selected.settlement,
+                settlement: selectedPage,
                 name: selected.name,
                 tier: selected.tier,
                 chronicle: selected.chronicle,

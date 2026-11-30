@@ -15,7 +15,7 @@
 
 import { supabase, isConfigured } from './supabase.js';
 import { toPublicSafe, veilPublicPayload } from '../domain/display/publicSafe.js';
-import { projectShareVeil, clampVeilDeltas, clampShareMode, readShareMode, VEIL_OVERRIDE_KEY, VEIL_VERSION } from '../domain/display/galleryVeil.js';
+import { projectShareVeil, clampVeilDeltas, clampShareMode, readShareMode, writeShareVeil, VEIL_OVERRIDE_KEY, VEIL_VERSION } from '../domain/display/galleryVeil.js';
 import { sanitizeGalleryHtml } from './sanitizeGalleryHtml.js';
 import { getDeviceToken } from './deviceToken.js';
 import { track, EVENTS } from './analytics.js';
@@ -472,7 +472,7 @@ export async function fetchPublicDossier(slug) {
     const unlisted = await fetchUnlistedDossier(slug);
     if (!unlisted) return null;
     return {
-      ...sanitizeDossier({
+      ...atRestDossier({
         id: unlisted.id,
         name: unlisted.name,
         tier: unlisted.tier,
@@ -803,6 +803,18 @@ function sanitizeChronicleEntry(raw) {
 function sanitizeChronicle(entries) {
   if (!Array.isArray(entries)) return [];
   return entries.map(sanitizeChronicleEntry).filter(Boolean).slice(-CHRONICLE_LIMIT);
+}
+
+/**
+ * 6h (LL-14 as amended): a road whose server answers NO veil mark (the party link's
+ * get_unlisted_dossier; a shared campaign map's members from get_gallery_map). Unmarked there
+ * is not a share exported before the veil, so the page projects the DEFAULT veil at rest (the
+ * marked-empty veil, what a gallery share prints when its DM has touched no eye) through this
+ * same door. A gallery row with no mark never comes here and projects exactly as before.
+ * @param {Object} row  a sanitizeDossier row; its own overrides, if any, are not read
+ */
+export function atRestDossier(row) {
+  return sanitizeDossier({ ...row, gallery_member_overrides: writeShareVeil({}, []) });
 }
 
 function sanitizeDossier(row) {

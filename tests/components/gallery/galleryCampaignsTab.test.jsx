@@ -45,6 +45,9 @@ const mocks = vi.hoisted(() => ({
     reportGalleryDossier: vi.fn(),
     fetchGalleryMaps: vi.fn().mockResolvedValue({ items: [] }),
     fetchGalleryMap: vi.fn(),
+    // 6h: the member page's projection (pinned by tests/security/ledgerLeakPartyAndCampaign.test.jsx);
+    // a pass-through here, so this file stays about the view's layout.
+    atRestDossier: vi.fn((row) => ({ settlement: row.data })),
     GALLERY_SORT_OPTIONS: [['relevant', 'Most relevant']],
   },
   storeState: {
