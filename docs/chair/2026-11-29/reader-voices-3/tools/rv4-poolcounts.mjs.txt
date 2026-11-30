@@ -1,0 +1,22 @@
+// usage: node poolcounts.mjs <worktree>  -> JSON {"BLOCK :: pool": {n, len, vids, texts}} on stdout
+// A reader's probe: imports the six generated state-prose leaves of a worktree and prints every (block, pool) with its
+// poolMeta.variantCount, its variants' vids and texts. Nothing in the repository is written.
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+const [wt] = process.argv.slice(2);
+const desks = ['economy', 'power', 'defense', 'warFaith', 'stressors', 'general'];
+const res = {}; let sum = 0; let pools = 0; let blocksN = 0;
+for (const d of desks) {
+  const mod = await import(pathToFileURL(join(wt, 'src/data/dossierStateProse', `${d}.generated.js`)).href);
+  const blocks = Object.values(mod)[0];
+  for (const [id, block] of Object.entries(blocks)) {
+    blocksN += 1;
+    for (const [pool, variants] of Object.entries(block.pools || {})) {
+      const meta = (block.poolMeta || {})[pool];
+      res[`${id} :: ${pool}`] = { desk: d, n: meta ? meta.variantCount : null, len: variants.length, vids: variants.map((v) => v.vid), texts: variants.map((v) => v.text) };
+      sum += meta ? meta.variantCount : 0; pools += 1;
+    }
+  }
+}
+process.stderr.write(`${wt}: blocks ${blocksN}, pools ${pools}, sum of poolMeta.variantCount ${sum}\n`);
+process.stdout.write(JSON.stringify(res));

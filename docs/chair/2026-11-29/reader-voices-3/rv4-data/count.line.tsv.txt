@@ -1,0 +1,8 @@
+tests/components/phoneChromeFloor.census.test.js	9	9	0	0	0	0	passed	
+tests/components/powerStrata.test.jsx	8	8	0	0	0	0	passed	
+tests/lint/barePopulationComparison.walker.test.js	6	6	0	0	0	0	passed	
+tests/lint/customContentCharsetWiring.test.js	8	8	0	0	0	0	passed	
+tests/lint/presumptionClasses.walker.test.js	16	16	0	0	0	0	passed	
+tests/lint/stablePickIds.walker.test.js	33	33	0	0	0	0	passed	
+tests/soak-harness/checkpointRestoreParity.test.js	5	5	0	0	0	0	passed	
+tests/store/commitPendingEditsTotality.walker.test.js	3	3	0	0	0	0	passed	

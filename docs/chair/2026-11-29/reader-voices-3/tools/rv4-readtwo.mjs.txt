@@ -1,0 +1,16 @@
+// usage: node readtwo.mjs <report.json> <label> <outdir>  -> prints each failing test's first message line; writes the drift list and the moved list to files
+import { readFileSync, writeFileSync } from 'node:fs';
+const [file, label, outdir] = process.argv.slice(2);
+const r = JSON.parse(readFileSync(file, 'utf8'));
+console.log(`${label}: files ${r.numTotalTestSuites !== undefined ? r.testResults.length : '?'} | tests ${r.numTotalTests} passed ${r.numPassedTests} failed ${r.numFailedTests} pending ${r.numPendingTests} todo ${r.numTodoTests}`);
+for (const f of r.testResults) {
+  const per = { passed: 0, failed: 0, pending: 0, other: 0 };
+  for (const t of f.assertionResults) per[t.status] !== undefined ? per[t.status]++ : per.other++;
+  console.log(`  ${f.name.replace(/^.*\/(tests\/)/, '$1')}: ${JSON.stringify(per)}`);
+  for (const t of f.assertionResults.filter((x) => x.status === 'failed')) {
+    const msg = (t.failureMessages || []).join('\n');
+    console.log(`   RED ${t.title.slice(0, 90)} :: ${msg.split('\n')[0].slice(0, 160)} [message ${msg.length} chars]`);
+    const key = /recomputes every pin/.test(t.title) ? 'drift' : /hashes as pinned/.test(t.title) ? 'moved' : /MUTANT: a mechanism/.test(t.title) ? 'mutant' : 'other';
+    writeFileSync(`${outdir}/two.${label}.${key}.txt`, msg);
+  }
+}

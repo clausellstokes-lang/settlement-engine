@@ -1,0 +1,13 @@
+// usage: node percount.mjs <report.json> <worktree root>  -> one line a file: path TAB tests TAB passed TAB failed TAB pending TAB todo
+import { readFileSync } from 'node:fs';
+const [file, root] = process.argv.slice(2);
+const r = JSON.parse(readFileSync(file, 'utf8'));
+const rows = [];
+for (const f of r.testResults) {
+  const c = { passed: 0, failed: 0, pending: 0, todo: 0, skipped: 0, other: 0 };
+  for (const t of f.assertionResults) (t.status in c) ? c[t.status]++ : c.other++;
+  rows.push([f.name.slice(root.length + 1), f.assertionResults.length, c.passed, c.failed, c.pending + c.skipped, c.todo, c.other, f.status, (f.message || '').split('\n')[0].slice(0, 80)].join('\t'));
+}
+rows.sort();
+console.log(rows.join('\n'));
+console.error(`total: files ${r.testResults.length} tests ${r.numTotalTests} passed ${r.numPassedTests} failed ${r.numFailedTests} pending ${r.numPendingTests} todo ${r.numTodoTests} | suites failed ${r.numFailedTestSuites}`);

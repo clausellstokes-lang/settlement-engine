@@ -627,3 +627,105 @@ screen's slot planning with them, `CardVoice.jsx:74`).
 ### WHERE THE SCRATCH IS
 `/home/user/rv2` (tools3, out, logs) and the worktrees under `/home/user/wt` (jtip2 ae67d51a5, line2 b340f50a0, jpre 943a984b2,
 jmut2 ae67d51a5, and the earlier ones): this container's, ephemeral. Every tool is copied here as `tools/*.txt`.
+
+# READER VOICES 4 (this seat resumes READER VOICES 3; the thirteenth chair's reader on the voices join)
+
+Session session_01FbPLbfu7SeGk7TbzLx5EFC, started 07:54 UTC on 2026-11-30 by the chair session_01FbPLbfwr9Z4QGmaBvzwqyi (this
+seat's model and effort are the chair's to record: its handoff's section 0 names the readers' seats). Every hour below is from
+`date -u` in the command that wrote it. CONFIRMED = I executed it; PLAUSIBLE = I read it. Sections continue the numbering.
+THE SUBJECT: the join `lane/survey-voices-join-2026-11-30` at ae67d51a5 against the line `lane/join-2026-11-14` at b340f50a0,
+for a landing (the line fast-forwarded to the join). What sections 18 to 19 and "WHAT I HAVE JUDGED ON ae67d51a5" list as
+CONFIRMED is not repeated.
+
+## 20. Setup (written 08:12 UTC 2026-11-30; CONFIRMED)
+- READ WHOLE: `COMMON-THIRTEENTH.md` and `CHAIR-HANDOFF-THIRTEENTH.md` (chair 59d36fd44); this file, sections 0 to 19 and the
+  stop section; `RULINGS-VOICES-ENGINE.md` V-9 and every entry dated 2026-11-30; `docs/OPERATING_STANDARD.md`.
+- `npm ci` exit 0; `git fetch --unshallow origin` exit 0; the ledger branch a local ref. The package files are equal at my
+  branch, ae67d51a5, b340f50a0, 8b450f0a5 and 45e4e1f93 (`git diff --stat`, empty).
+- Worktrees: `/home/user/chair` (the record, 59d36fd44), `/home/user/wt/jtip` (ae67d51a5), `/home/user/wt/line` (b340f50a0),
+  `/home/user/wt/oldline` (45e4e1f93, later 8b450f0a5), `node_modules` linked to the main checkout's. Scratch `/home/user/rv4`
+  (a link into the session scratchpad). NO `dist` in any of them (the shards' own condition).
+- My tools are beside the predecessor's as `tools/rv4-*.txt`; small data as `rv4-data/*`.
+
+## 21. STEP 1: THE CHAIR's READING OF THE EIGHT SHARDS: VERIFIED (written 08:12 UTC; CONFIRMED unless marked)
+THE EIGHT BRANCHES (`lane/shard-landvoices-{1..4}of4-2026-11-27` at 83a3303cf, ddb2550d6, aaaf01576, 234837f41;
+`lane/shard-landsurvey2-{1..4}of4-2026-11-27` at f2c292c51, b52578d30, c6c6afe7e, 9c162f825), each `summary.json`:
+| label, commit | shard | files | tests | passed | failed | skipped | suite errors | exit |
+|---|---|---|---|---|---|---|---|---|
+| LANDSURVEY2, 50dacb283 | 1 / 2 / 3 / 4 | 968 / 967 / 967 / 967 | 10,248 / 10,945 / 10,945 / 12,137 | 10,199 / 10,926 / 10,905 / 12,051 | 12 / 4 / 26 / 18 | 37 / 15 / 14 / 68 | 0 each | 1 each |
+| LANDVOICES, ae67d51a5 | 1 / 2 / 3 / 4 | 973 / 973 / 973 / 972 | 10,265 / 10,992 / 11,087 / 12,165 | 10,216 / 10,973 / 11,045 / 12,079 | 12 / 4 / 26 / 18 | 37 / 15 / 16 / 68 | 0 each | 1 each |
+| sums | | 3,869 against 3,891 | 44,275 against 44,509 | 44,081 against 44,313 | 60 against 60 | 134 against 136 | 0 | |
+50dacb283 differs from b340f50a0 by one docs line (`docs/chair/2026-11-17/sixth/LANDINGS-SIXTH.md`, +1).
+- THE 60 ARE THE SAME 60. As a sorted set of (file, title, the message's first line cut to 300), LANDVOICES's 60 lines are
+  BYTE-EQUAL to LANDSURVEY2's (sha256 5d5b958cad89b4f8 of each sorted list; `rv4-data/LANDVOICES.60.sorted.tsv.txt`), and each
+  shard's set equals its counterpart's. Unsorted, the files of shards 1 and 4 differ, by the ORDER of one line each
+  (siteCoherenceRatchet; proseComposed): the order the report listed them. 34 distinct files; no suite error on either side.
+- AGAINST THE OLDER LIST LAND124 (37cb31dfb): 58 lines equal, exactly two messages differ, the two the twelfth chair saw:
+  dossierStateProseProjection "expected 3183 to be 3182" against "expected 3192 to be 3182", and safetyReaderBytes
+  "[ …(3174) ]" against "[ …(3172) ]". LANDSURVEY2 already holds 3192 and 3172.
+- A LIMIT OF THAT COMPARISON, said plainly: a message cut to 300, or one vitest prints as "[ …(N) ]", compares the COUNT and
+  not the contents. So equal lists do not by themselves show that a red test fails on the same CONTENTS on both trees (a
+  voices move inside a test the line already reds would hide there). For the two moved messages I compared the contents
+  (below). For the other 58: section 25.
+- THE TWO FILES, EACH RUN BY ME ON BOTH TREES (one run a tree, the two files named, through `gate-tail`; 07:59 to 08:04 UTC):
+  ae67d51a5 and b340f50a0 each: exit 1; dossierStateProseProjection 77 passed, 2 failed of 79; safetyReaderBytes 1 passed,
+  1 failed of 2; the same three titles; "expected 3192 to be 3182", "[ …(5) ]", "[ …(3172) ]" on both.
+
+**WHAT 3192 COUNTS.** `tests/data/dossierStateProseProjection.contract.test.js` :: "MUTANT: a mechanism that moves without its
+row moving reds naming the mechanism" ends `expect(META_ROWS.reduce((n, r) => n + r.meta.variantCount, 0)).toBe(pinned)`:
+3192 is the LIVE sum of `poolMeta.variantCount` over the 861 pools of the six generated state-prose leaves
+(`src/data/dossierStateProse/*.generated.js`: economy 527, power 325, defense 720, warFaith 455, stressors 396, general 769);
+3182 is pin 0 of the row `variant-count-per-pool` of `docs/content/prose-shift-register.json` (last re-taken 2026-11-23,
+eee231071, "3185 -> 3182"). THE LIST OF 5 ("⭐ recomputes every pin from the leaves themselves") is that row's two pins
+(the sum; the per-pool digest), `face-count-per-variant` pins 0 and 2 (the sum 3182 against 3192; the digest) and `vids` pin 0
+(the digest): the five pins every earlier variant move re-took together ("the shift register's five pins re-pinned (its
+_pinIdiom)"). The five strings are BYTE-EQUAL at ae67d51a5 and b340f50a0 (`rv4-data/drift5.join-and-line.txt`).
+- WHOSE SIDE MOVED IT: THE LINE's, ALL OF IT. The sum by commit (each leaf's own header count, and `tools/rv4-poolcounts.mjs`
+  importing the leaves of three worktrees): 3182 at eee231071; 3183 from 2a4271dac (2026-11-26, merge(119), C4-SECOND-LINE,
+  +1); 3183 at the voices' base 003fd3b07, at 37cb31dfb (LAND124's commit), at 45e4e1f93 and on the voices' side 943a984b2;
+  3189 from 4c0d73d1c (survey S-B2, "six new lines say the debt"), 3191 from 4ff4979d7 (survey S-D U2, "the WEALTHY tile's
+  two fill lines"), 3192 from 62d17b9cc (the merge of SURVEY-FINAL: Very Safe v8); 3192 at 50dacb283, b340f50a0 and ae67d51a5.
+- WHICH POOLS GAIN THE +9 (45e4e1f93 to b340f50a0; every old vid kept in place, the new ones appended): DS-ECO-1
+  `COMBINATION C3: the middle rungs` 3 to 5; DS-ECO-8 `MODERATE` 4 to 5, `COMFORTABLE` 4 to 6, `WEALTHY` 3 to 5; DS-DEF-2
+  `Economic Survival: STRONG` 13 to 14; DS-DEF-3 `Very Safe` 7 to 8. Economy +7, defence +2. No pool added or removed (861);
+  no pool re-worded with its count unchanged.
+- THE VOICES MOVE NONE OF IT: every pool's count, vids and texts at the join equal the line's (861 of 861, one JSON compare);
+  `git diff --stat b340f50a0 ae67d51a5` and `45e4e1f93 943a984b2` over the six leaves, the two annexes, the register, the
+  projector and `scripts/lib` are empty.
+- THE PREDECESSOR's OPEN QUESTION 1, ANSWERED: the wiring census's `totals.variants` IS this quantity. Each of its 861 rows'
+  `variants` equals that pool's `poolMeta.variantCount` (861 of 861), sum 3,192. So the wiring census was moved by its own door
+  on the line (3,183 to 3,192) and re-taken at the join (34854b723), and the SHIFT REGISTER was not.
+- IS A REGISTER OWED A MOVE BY ITS OWN DOOR: YES, ONE, AND BY THE LINE, NOT BY THE VOICES. The shift register's five pins are
+  owed their re-take (its `_pinIdiom`, one `chore(registers)` commit, the row's note naming what moved) for +10 variants: point
+  119's +1 and the survey's +9. The row's own text asks for it "IN THE SAME COMMIT". The debt was on the line before the
+  voices' base and is byte-equal on the join; the voices' landing neither adds to it nor can pay it. It is the line's seat's
+  (the survey's) to do, in its own commit, whenever the chair orders it.
+
+**WHAT 3172 COUNTS.** `tests/ui/safetyReaderBytes.test.jsx` :: "each town's every reader surface hashes as pinned": 300 towns
+(`hxd-<size>-<i>`, 50 a size) by 11 reader surfaces (the Overview and Defense tabs as the gallery, the reveal share and the
+player share read them; the print view model with no DM view, its cover, overview and defence text; the Foundry journal's
+pages) = 3,300 hashes; 3172 is the number that differ from the record `tests/ui/safetyReaderBytes.base.json` (its door
+`SAFETY_READER_BYTES_RECORD=1`; last re-taken 2026-11-20, e6d7db124). The test prints "READER BYTES: 300 towns, 3300 reader
+surfaces hashed, 3172 moved" on both trees. The 128 unmoved: pdf.defense 40, defense.gallery 32, defense.revealShare 32,
+pdf.overview 22, overview.gallery 1, overview.revealShare 1.
+- THE JOIN's LIST IS THE LINE's: the 3,172 names, in order, byte-equal (sha256 d1d45f7b655f8748 of each list).
+- STRONGER, AND NEW: EVERY ONE OF THE 3,300 HASHES AT THE JOIN EQUALS THE LINE's (`tools/rv4-mkreaderprobe.mjs`: an untracked
+  probe made from each tree's own test file, its imports, `readerHashes` and `beforeAll` word for word, writing `now` to
+  scratch; removed after; both worktrees clean). So on these 300 towns the voices change no byte of any reader, share,
+  print-without-DM or Foundry surface the test reads.
+- WHOSE SIDE MOVED 3174 TO 3172: the line's (the join equals the line hash for hash). Which landing of the line: section 24.
+- IS A REGISTER OWED A MOVE BY ITS OWN DOOR: the record `safetyReaderBytes.base.json` is stale against the line on 3,172 of
+  3,300 surfaces (3,139 already at the voices' base 003fd3b07, section 18's table). It is a reference record, the chair's or
+  the owner's to re-take by its door on the line; nothing of it is the voices', and the join does not touch the file or the test.
+
+## 22. STEP 3: R3-4 AT ae67d51a5 (written 08:12 UTC; CONFIRMED by `git diff --stat 9acd8ae1f ae67d51a5`)
+- ITS TEST FILES ARE UNCHANGED: `tests/domain/voices/voicePlan.test.js` and `tests/components/powerStrata.test.jsx`, empty
+  diff. (Of the voices' and Power-tab test files only CardVoice.test.jsx, voicesShareSilent.test.jsx and cardVoicePdf.test.jsx
+  changed: R3-8's byline.) By the chair's rule no re-run is owed.
+- ITS SOURCE: `src/domain/voices`, `src/data/voices`, `PowerStrata.jsx`, `powerStrata.js`, `rulingPowerCoup.js` unchanged.
+  ONE FILE OF ITS CLOSURE MOVED, the line's own: `src/domain/people/seatKeeper.js` (544c94545, point 124c K10: `seatKeeperLineOf`
+  names the keeper through `nameHoldsRole`); `isSeatVacant`, the function (14) and the sixth case read, is untouched (READ, the
+  diff's two hunks). `tests/helpers/calmFactsDouble.js` (+8, the survey's) is imported by no voices test.
+- Both files pass alone at ae67d51a5 (voicePlan 123 of 123, powerStrata 13 of 13, my run of 08:09 UTC). R3-4 STANDS AS JUDGED
+  AT 9acd8ae1f: five cases each red under its mutant, the sixth's precondition red, its own mutant the fifteenth equivalent as
+  the chair ruled at 00:11 UTC. (PLAUSIBLE for the mutants at this tip, by the unchanged files; CONFIRMED at 9acd8ae1f.)

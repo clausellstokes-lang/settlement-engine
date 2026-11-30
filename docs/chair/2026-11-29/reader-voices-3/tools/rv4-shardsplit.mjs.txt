@@ -1,0 +1,19 @@
+// usage: node shardsplit.mjs <files.json from `vitest list --filesOnly --json`> <worktree root> <out.json>
+// Reproduces vitest 4.1.8's BaseSequencer.shard (read in node_modules/vitest/dist: sha1 of the path below the root, sorted,
+// sliced into `count` contiguous ranges, the remainder spread over the first shards) for count = 4, and writes each file's shard.
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
+const [filesJson, root, out] = process.argv.slice(2);
+const files = JSON.parse(readFileSync(filesJson, 'utf8')).map((f) => f.file);
+const count = 4;
+const hashed = files.map((f) => ({ rel: f.slice(root.length + 1), hash: createHash('sha1').update(f.slice(root.length)).digest('hex') }))
+  .sort((a, b) => (a.hash < b.hash ? -1 : a.hash > b.hash ? 1 : 0));
+const base = Math.floor(files.length / count); const rem = files.length % count;
+const range = (index) => {
+  if (rem >= index) { const size = base + 1; return [size * (index - 1), size * index]; }
+  const start = rem * (base + 1) + (index - rem - 1) * base; return [start, start + base];
+};
+const res = {}; const sizes = [];
+for (let k = 1; k <= count; k++) { const [a, b] = range(k); sizes.push(b - a); for (const h of hashed.slice(a, b)) res[h.rel] = k; }
+writeFileSync(out, JSON.stringify(res));
+console.log(`${files.length} files; shard sizes ${sizes.join(' / ')}`);

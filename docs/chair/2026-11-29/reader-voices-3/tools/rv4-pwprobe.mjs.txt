@@ -1,0 +1,10 @@
+// A launch probe: the PROJECT's own @playwright/test (1.60.0) with the container's pre-installed Chromium by executablePath.
+import { createRequire } from 'node:module';
+const require = createRequire('/home/user/wt/jtip/package.json');
+const { chromium } = require('@playwright/test');
+const exe = process.argv[2];
+const b = await chromium.launch({ executablePath: exe });
+const p = await b.newPage();
+await p.setContent('<p id="probe">probe</p>');
+console.log('launched', exe, '| version', b.version(), '| text', await p.textContent('#probe'));
+await b.close();

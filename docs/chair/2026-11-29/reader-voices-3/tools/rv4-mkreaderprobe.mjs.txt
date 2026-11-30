@@ -1,0 +1,17 @@
+// usage: node mkreaderprobe.mjs <worktree> <out.json>
+// Writes an UNTRACKED probe beside tests/ui/safetyReaderBytes.test.jsx, made from that tree's own test file: its imports,
+// its readerHashes and its beforeAll, word for word; the pinned-file write is replaced by a write of `now` to <out.json>,
+// and the two assertions by one that only says the 300 towns were hashed. The tracked test and its pinned record are untouched.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+const [wt, out] = process.argv.slice(2);
+const src = readFileSync(join(wt, 'tests/ui/safetyReaderBytes.test.jsx'), 'utf8');
+const cut = src.indexOf("describe('every reader");
+if (cut < 0) throw new Error('describe not found');
+let head = src.slice(0, cut);
+const recLine = "  if (RECORD) writeFileSync(PINNED, `${JSON.stringify(now, null, 1)}\\n`);";
+if (!head.includes(recLine)) throw new Error('record line not found');
+head = head.replace(recLine, `  writeFileSync(${JSON.stringify(out)}, \`\${JSON.stringify(now, null, 1)}\\n\`);`);
+const tail = "describe('rv4 probe: the reader hashes of the 300', () => {\n  test('300 towns hashed', () => { expect(Object.keys(now).length).toBe(300); });\n});\n";
+writeFileSync(join(wt, 'tests/ui/rv4ReaderHashes.probe.test.jsx'), head + tail);
+console.log('probe written');
