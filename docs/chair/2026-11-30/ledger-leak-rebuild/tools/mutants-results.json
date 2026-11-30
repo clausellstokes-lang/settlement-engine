@@ -1,0 +1,308 @@
+{
+ "tree": "scratch worktree at de9cdbdcd (the tip before the measure commit)",
+ "unit": "all",
+ "killed": 60,
+ "of": 60,
+ "results": [
+  {
+   "id": "M01 ledger entries not bared",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M02 an entry whose field is gone kept",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M03 an emptied ledger left as {}",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M04 a ledger that is not an object passed through",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M05 the carry never runs",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M06 the defence copy not carried",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M07 the first of several twins taken",
+   "reader": "P4-M5",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M08 a copy with no canonical keeps its words",
+   "reader": "P4-M4",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M09 personality not among the carried fields",
+   "reader": "P6-L5",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M10 the roster role not carried",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M11 tie roles never taken from their person",
+   "reader": "P6-L4",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M12 a tie whose party is absent keeps the role",
+   "reader": "P6-L3",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M13 the stressors home not carried",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M14 LL-9 (b) not carried",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M15 a house hidden whole kept in the defence buckets",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M16 the defence copies not an institution home",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M17 the veil never prunes a ledger",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M18 LL-8 never withholds",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M19 LL-8 a whole leaf only",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M20 a name counted as hidden text",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M21 a list record counted as hidden text",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M22 LL-8 too wide: another card's own field withheld",
+   "reader": "P6-V12",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M23 LL-7 never runs",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M24 a chain whose label names a hidden house stays",
+   "reader": "P6-V2",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M25 a chain only hidden houses work stays",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M26 a kept chain keeps the hidden houses' entries",
+   "reader": "P6-V4",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M27 an entry a shown house also answers to taken for hidden",
+   "reader": "P6-V6",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M28 the name matched in one case only",
+   "reader": "P6-V8",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M29 a row naming a hidden house kept nameless (not withheld whole)",
+   "reader": "P6-V11",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M30 the economy sweep walks every string, not only the hidden names",
+   "reader": "P6-V14",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M31 Q2 broken: the economy matches the name less its tier",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M32 LL-11 never runs",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M33 LL-11 levers kept",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M34 LL-11 not by whole words",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M35 the clamp never acts",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M36 the clamp acts with the switch on",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M37 the clamp takes the time of the save",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M38 the clamp loses the per-member overrides",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M39 the dialog does not clamp",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M40 the import overwrites records already whole",
+   "reader": "P2-M11",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M41 the import does not fill",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M42 Revert writes a missing original",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M43 Revert keeps a value-only record",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "M44 the readers read the value only",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "S01 SQL: ledgers not bared",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "S02 SQL: an entry whose field is gone kept",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "S03 SQL: the roster never carried",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "S04 SQL: tie roles never taken from their person",
+   "reader": "P6-S3",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "S05 SQL: the stressors home unlisted",
+   "reader": "P4-S6",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "S06 SQL: a member revealed alone keeps its ledger whole",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "S07 SQL: the stored overrides returned raw",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "S08 SQL: get_gallery_dossier without security definer",
+   "reader": "S11 (patch 1)",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "S09 SQL: a helper left executable by anon",
+   "reader": "S10 / P2-S5",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "S10 SQL: LL-9 (b) not carried",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "S11 SQL: the defence copy not carried",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "S12 SQL: the first of several twins taken",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "C01 6c never runs",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "C02 6c withholds a chain a shown house works",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "C03 6c join by name only",
+   "reader": null,
+   "verdict": "KILLED"
+  },
+  {
+   "id": "C04 6c join prefix of 11",
+   "reader": null,
+   "verdict": "KILLED"
+  }
+ ]
+}

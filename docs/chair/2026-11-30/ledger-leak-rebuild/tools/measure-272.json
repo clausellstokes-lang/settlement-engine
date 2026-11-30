@@ -1,0 +1,165 @@
+{
+ "towns": 272,
+ "edits": 38384,
+ "channels": {
+  "master": {
+   "toPublicSafe": {
+    "entries": 25048,
+    "originalValue": 13382,
+    "editedAt": 25048,
+    "value": 25048,
+    "originals": 26475
+   },
+   "snapshot": {
+    "entries": 25048,
+    "originalValue": 13382,
+    "editedAt": 25048,
+    "value": 25048,
+    "originals": 26475
+   },
+   "freshShare": {
+    "entries": 24136,
+    "originalValue": 12926,
+    "editedAt": 24136,
+    "value": 24136,
+    "originals": 25226
+   },
+   "perMemberReveal": {
+    "entries": 34576,
+    "originalValue": 22604,
+    "editedAt": 34576,
+    "value": 34576,
+    "originals": 43222
+   }
+  },
+  "cure": {
+   "toPublicSafe": {
+    "entries": 25048,
+    "originalValue": 0,
+    "editedAt": 0,
+    "value": 0,
+    "originals": 0
+   },
+   "snapshot": {
+    "entries": 25048,
+    "originalValue": 0,
+    "editedAt": 0,
+    "value": 0,
+    "originals": 0
+   },
+   "freshShare": {
+    "entries": 24054,
+    "originalValue": 0,
+    "editedAt": 0,
+    "value": 0,
+    "originals": 0
+   },
+   "perMemberReveal": {
+    "entries": 34576,
+    "originalValue": 0,
+    "editedAt": 0,
+    "value": 0,
+    "originals": 0
+   }
+  }
+ },
+ "ownerRecordEqual": 272,
+ "ownerRevertEqual": 272,
+ "fullEqual": 272,
+ "shareDmEqual": 272,
+ "unedited": {
+  "toPublicSafe": 272,
+  "snapshot": 272,
+  "perMemberReveal": 272,
+  "full": 272,
+  "freshShareNothingHidden": 153,
+  "townsNothingHidden": 153
+ },
+ "everyHouseOpenedEqual": 272,
+ "townsHiding": 119,
+ "housesHiddenWhole": 456,
+ "hiddenNames": {
+  "master": {
+   "economy": 456,
+   "roles": 4,
+   "levers": 3
+  },
+  "cure": {
+   "economy": 0,
+   "roles": 0,
+   "levers": 0
+  }
+ },
+ "q1Limit": {
+  "rolesWithheldByBareNameOnly": 2,
+  "towns": [
+   "rd-299: Thieves' Guild Master",
+   "rd-2297: Thieves' Guild Master"
+  ]
+ },
+ "ll7Rest": {
+  "chainsWithheld": 160,
+  "incomeRowsWithheld": 20,
+  "compoundNamesWithheld": 456
+ },
+ "sqlEqualsClient": {
+  "records": 544,
+  "equal": 544
+ },
+ "rpc": {
+  "towns": 24,
+  "master203": {
+   "liveData": {
+    "entries": 2269,
+    "originalValue": 1207,
+    "editedAt": 2269,
+    "value": 2269,
+    "originals": 2345
+   },
+   "revealData": {
+    "entries": 2365,
+    "originalValue": 1303,
+    "editedAt": 2365,
+    "value": 2365,
+    "originals": 2524
+   },
+   "heldSnapshotSwitchOff": {
+    "entries": 3413,
+    "originalValue": 2339,
+    "editedAt": 3413,
+    "value": 3413,
+    "originals": 4483
+   },
+   "secretKeysInHeldSnapshot": 402,
+   "clampEqual": 0,
+   "dmShareAsStored": 24
+  },
+  "cure204": {
+   "liveData": {
+    "entries": 2269,
+    "originalValue": 0,
+    "editedAt": 0,
+    "value": 0,
+    "originals": 0
+   },
+   "revealData": {
+    "entries": 2365,
+    "originalValue": 0,
+    "editedAt": 0,
+    "value": 0,
+    "originals": 0
+   },
+   "heldSnapshotSwitchOff": {
+    "entries": 2269,
+    "originalValue": 0,
+    "editedAt": 0,
+    "value": 0,
+    "originals": 0
+   },
+   "secretKeysInHeldSnapshot": 0,
+   "clampEqual": 24,
+   "dmShareAsStored": 24
+  }
+ },
+ "fixedSeedBirthsEqual": 24
+}
