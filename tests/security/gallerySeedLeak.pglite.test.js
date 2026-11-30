@@ -28,7 +28,7 @@ import { describe, it, expect, vi, beforeAll, afterEach } from 'vitest';
 import { PGlite } from '@electric-sql/pglite';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { netCurrentFunctionsSql } from '../helpers/migrationChainPglite.js';
+import { netCurrentFunctionsSql } from './migrationChainPglite.js';
 
 vi.mock('../../src/lib/supabase.js', () => ({
   supabase: {

@@ -1,5 +1,5 @@
 /**
- * tests/helpers/migrationChainPglite.js — the WHOLE migration chain under PGlite, statement
+ * tests/security/migrationChainPglite.js — the WHOLE migration chain under PGlite, statement
  * by statement (the ledger-leak cure's SQL proof: the real tables, triggers and net-current
  * functions stand, then `get_gallery_dossier` is called as anon).
  *

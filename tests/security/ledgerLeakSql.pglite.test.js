@@ -17,7 +17,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { chainDb, MIGRATIONS_DIR, splitStatements } from '../helpers/migrationChainPglite.js';
+import { chainDb, MIGRATIONS_DIR, splitStatements } from './migrationChainPglite.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { toPublicSafe, galleryMemberKey } from '../../src/domain/display/publicSafe.js';
 import { galleryPayloadFor, clampHeldSnapshot, writeShareVeil, readShareMode } from '../../src/domain/display/galleryVeil.js';

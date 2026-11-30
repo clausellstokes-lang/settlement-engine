@@ -140,7 +140,7 @@ console.log('client measured', JSON.stringify(R.channels));
 // every birth (edited and as born); then a subset through the REAL get_gallery_dossier as
 // anon, on master's chain (through 203) and the cure's (through 204).
 process.chdir(CURE);
-const { chainDb } = await load(CURE, 'tests/helpers/migrationChainPglite.js');
+const { chainDb } = await load(CURE, 'tests/security/migrationChainPglite.js');
 const { db } = await chainDb();
 let eq = 0; let n = 0;
 for (const { rec, clean } of births) for (const doc of [rec, clean]) {

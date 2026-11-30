@@ -19,7 +19,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { PGlite } from '@electric-sql/pglite';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
-import { netCurrentFunctionsSql } from '../helpers/migrationChainPglite.js';
+import { netCurrentFunctionsSql } from './migrationChainPglite.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget — never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
