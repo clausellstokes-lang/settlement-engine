@@ -768,3 +768,10 @@ The reader's message on the atom line crossed the chair's "out" ruling, and the 
 - The sweep: 5 failing files, all the line's, four of them in tests/lint.
 - Observed-shape: 2197.
 **Still open, and run in parallel with TABLE's re-join:** the desk side of factsOf's crimeWave getter (the chair's 02:33 question: which desk test, if any, reds when that getter needs a hideable field). If none reds, the smallest guard goes on the desk side before the shards. **THE SURVEY STANDS FOR LANDING** once its re-join of 8b450f0a5 is sent, the desk answer is in, and the four shards match.
+
+**03:11 UTC on 2026-11-30: "JOIN TIP? 50dacb283", the re-join onto 8b450f0a5** (TABLE; `survey/table/REJOIN-PROOF.md`). CONFIRMED by the chair: 8b450f0a5 and df4a0d3b9 are both ancestors. Reported:
+- **The merge (8253c6264):** plain. Three conflicts, all registers, each re-taken by its own door as the sum of the two sides: wiring 1,482; observed-shape 2,199 (bank 85/58); lighting 3,869 / 512 / 3,357 / 32,357 / 9,020. No shrink-only register raised.
+- **Lint and walkers:** tests/lint has 3 reds, all the line's. The walker is 24/24. The nine files are green.
+- **tests/build** (VERIFY_DIST): the same 13 reds on both trees.
+- **SIZES against the owner's signature:** raw +622 (signed +628) held; proseCorpusBytes and the 3,192 held. **gzip +159 against the signed +148 (+11 B over) and Brotli -83 against the signed -104 (+21 B over): ABOVE THE SIGNATURE.** TABLE's reading, PLAUSIBLE: the same bytes compress differently beside 124c, and the survey's own bytes did not move.
+**RULED:** by the signing page's own limit, the excess goes BACK TO THE OWNER, and the survey does not land until he answers it. The four shards run now, so the landing waits only on his word and the names. Shards LANDSURVEY2 on 50dacb283: 1/4 session_01ACmDYZaTDPc8HycXwNWWiy, 2/4 session_01ACmDYZs3cVSuPNTn8DNgEu, 3/4 session_01ACmDYWxg6edYZZZSUPjsX8, 4/4 session_01ACmDYb4q3viQyRBd9G78wR. READER SURVEY JOIN reads the merge only. The desk-getter answer is still owed.

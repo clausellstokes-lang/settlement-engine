@@ -23,3 +23,6 @@ The question was reserved to the owner by the code itself (`src/domain/factionRe
 
 ## Filed for the owner, 02:16 UTC on 2026-11-30
 (5) **A lapsed plan's frozen card PDF does not print the custom rites the DM wrote.** The floor's own words are "the lapsed-plan owner gets out exactly what they made". Should a lapsed plan's frozen export include rites they authored? Until he says, the floor stays as it is: the stored settlement and the phase, nothing else.
+
+## Back to the owner, 03:11 UTC on 2026-11-30
+(6) **The survey's sizes after its re-join with 124c's line:** gzip +159 B against the signed +148 (+11 B over), and Brotli -83 against the signed -104 (+21 B over); raw +622, within the signed +628. The survey's own bytes did not change; the same bytes compress slightly differently next to 124c's. The survey waits for his yes or no on these 11 and 21 bytes.
