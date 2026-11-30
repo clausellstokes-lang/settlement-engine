@@ -1,0 +1,17 @@
+// PERSON-RENAME 2, K12-S7: the 263 by home. usage: node analyze-s7.mjs <dir with unbracket-{C,V}.jsonl>
+import { readFileSync } from 'node:fs';
+const dir = process.argv[2];
+const P = ['C', 'V'].flatMap((K) => readFileSync(`${dir}/unbracket-${K}.jsonl`, 'utf8').trim().split('\n').map((l) => JSON.parse(l)).flatMap((r) => r.people.map((p) => ({ ...p, seed: `${K} ${r.seed}`, town: r.town }))));
+const act = (w) => {
+  // a leaf POINTS at the namesake where it now holds the bare base alone, did not at birth, AND a namesake holds that base
+  const all = P.flatMap((p) => p.s7[w].map((d) => ({ ...d, points: d.points && p.namesakes.length > 0, who: `${p.seed} ${p.name}` })));
+  const byHome = {}; for (const d of all) { const k = `${d.home} [${d.id || 'no id'}]`; byHome[k] = byHome[k] || { leaves: 0, pointAtTheNamesake: 0 }; byHome[k].leaves += 1; if (d.points) byHome[k].pointAtTheNamesake += 1; }
+  const noIdPoint = all.filter((d) => !d.id && d.points);
+  return { leavesDiffering: all.length, people: new Set(all.map((d) => d.who)).size, shape: all.filter((d) => d.shape).length, noIdLeavesPointingAtTheNamesake: noIdPoint.length, byHome, noIdPointEx: noIdPoint.slice(0, 3) };
+};
+const out = { people: P.length, peopleWithANamesake: P.filter((p) => p.namesakes.length > 0).length, towns: new Set(P.map((p) => p.seed)).size,
+  putBackByteForByte: P.filter((p) => p.backEqual).length,
+  othersMoved: { drop: P.reduce((a, p) => a + p.othersMovedByTheDrop.edgesNotHoldingThePerson + p.othersMovedByTheDrop.goalsKeyedToAnyoneElse, 0), dropAndPutBack: P.reduce((a, p) => a + p.othersMovedByTheDropAndThePutBack.edgesNotHoldingThePerson + p.othersMovedByTheDropAndThePutBack.goalsKeyedToAnyoneElse, 0), second: P.reduce((a, p) => a + p.second.othersMoved.edgesNotHoldingThePerson + p.second.othersMoved.goalsKeyedToAnyoneElse, 0) },
+  theDrop: act('drop'), thePutBack: act('back'), theSecondRename: act('second') };
+out.thePutBack.remainder = P.flatMap((p) => p.s7.back.map((d) => ({ who: `${p.seed} (${p.town}) ${p.name}`, ...d })));
+console.log(JSON.stringify(out, null, 1));

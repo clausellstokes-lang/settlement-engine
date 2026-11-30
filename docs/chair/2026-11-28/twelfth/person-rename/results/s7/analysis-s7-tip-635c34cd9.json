@@ -1,0 +1,188 @@
+{
+ "people": 263,
+ "peopleWithANamesake": 247,
+ "towns": 128,
+ "putBackByteForByte": 262,
+ "othersMoved": {
+  "drop": 0,
+  "dropAndPutBack": 0,
+  "second": 0
+ },
+ "theDrop": {
+  "leavesDiffering": 1773,
+  "people": 263,
+  "shape": 0,
+  "noIdLeavesPointingAtTheNamesake": 0,
+  "byHome": {
+   ".npcs[].name [key]": {
+    "leaves": 263,
+    "pointAtTheNamesake": 246
+   },
+   ".relationships[].description [edge]": {
+    "leaves": 495,
+    "pointAtTheNamesake": 469
+   },
+   ".relationships[].tension [edge]": {
+    "leaves": 488,
+    "pointAtTheNamesake": 464
+   },
+   ".relationships[].npc1Name [key]": {
+    "leaves": 263,
+    "pointAtTheNamesake": 246
+   },
+   ".relationships[].npc2Name [key]": {
+    "leaves": 241,
+    "pointAtTheNamesake": 231
+   },
+   ".prominentRelationship.npc2 [key]": {
+    "leaves": 5,
+    "pointAtTheNamesake": 5
+   },
+   ".prominentRelationship.npc1 [key]": {
+    "leaves": 3,
+    "pointAtTheNamesake": 3
+   },
+   ".stress.cast.levers[].holderName [key]": {
+    "leaves": 2,
+    "pointAtTheNamesake": 2
+   },
+   ".stressors.cast.levers[].holderName [key]": {
+    "leaves": 2,
+    "pointAtTheNamesake": 2
+   },
+   ".stress.cast.roles[].name [key]": {
+    "leaves": 4,
+    "pointAtTheNamesake": 3
+   },
+   ".stressors.cast.roles[].name [key]": {
+    "leaves": 4,
+    "pointAtTheNamesake": 3
+   },
+   ".npcs[].secret.what [no id]": {
+    "leaves": 2,
+    "pointAtTheNamesake": 0
+   },
+   ".npcs[].secret.stakes [no id]": {
+    "leaves": 1,
+    "pointAtTheNamesake": 0
+   }
+  },
+  "noIdPointEx": []
+ },
+ "thePutBack": {
+  "leavesDiffering": 3,
+  "people": 1,
+  "shape": 0,
+  "noIdLeavesPointingAtTheNamesake": 0,
+  "byHome": {
+   ".npcs[].name [key]": {
+    "leaves": 1,
+    "pointAtTheNamesake": 0
+   },
+   ".relationships[].npc1Name [key]": {
+    "leaves": 1,
+    "pointAtTheNamesake": 0
+   },
+   ".relationships[].npc2Name [key]": {
+    "leaves": 1,
+    "pointAtTheNamesake": 0
+   }
+  },
+  "noIdPointEx": [],
+  "remainder": [
+   {
+    "who": "V dp-city-143 (Jingang) Rong Xu (the lady)",
+    "home": ".npcs[].name",
+    "id": "key",
+    "points": false,
+    "born": "Rong Xu",
+    "now": "Rong Xu (the lady)"
+   },
+   {
+    "who": "V dp-city-143 (Jingang) Rong Xu (the lady)",
+    "home": ".relationships[].npc1Name",
+    "id": "key",
+    "points": false,
+    "born": "Rong Xu",
+    "now": "Rong Xu (the lady)"
+   },
+   {
+    "who": "V dp-city-143 (Jingang) Rong Xu (the lady)",
+    "home": ".relationships[].npc2Name",
+    "id": "key",
+    "points": false,
+    "born": "Rong Xu",
+    "now": "Rong Xu (the lady)"
+   }
+  ]
+ },
+ "theSecondRename": {
+  "leavesDiffering": 1934,
+  "people": 263,
+  "shape": 0,
+  "noIdLeavesPointingAtTheNamesake": 0,
+  "byHome": {
+   ".npcs[].name [key]": {
+    "leaves": 264,
+    "pointAtTheNamesake": 0
+   },
+   ".relationships[].description [edge]": {
+    "leaves": 495,
+    "pointAtTheNamesake": 0
+   },
+   ".relationships[].tension [edge]": {
+    "leaves": 488,
+    "pointAtTheNamesake": 0
+   },
+   ".relationships[].npc1Name [key]": {
+    "leaves": 264,
+    "pointAtTheNamesake": 0
+   },
+   ".relationships[].npc2Name [key]": {
+    "leaves": 242,
+    "pointAtTheNamesake": 0
+   },
+   ".npcs[].goal.long [goal]": {
+    "leaves": 78,
+    "pointAtTheNamesake": 0
+   },
+   ".npcs[].goal.short [goal]": {
+    "leaves": 80,
+    "pointAtTheNamesake": 0
+   },
+   ".prominentRelationship.npc2 [key]": {
+    "leaves": 5,
+    "pointAtTheNamesake": 0
+   },
+   ".prominentRelationship.npc1 [key]": {
+    "leaves": 3,
+    "pointAtTheNamesake": 0
+   },
+   ".stress.cast.levers[].holderName [key]": {
+    "leaves": 2,
+    "pointAtTheNamesake": 0
+   },
+   ".stressors.cast.levers[].holderName [key]": {
+    "leaves": 2,
+    "pointAtTheNamesake": 0
+   },
+   ".stress.cast.roles[].name [key]": {
+    "leaves": 4,
+    "pointAtTheNamesake": 0
+   },
+   ".stressors.cast.roles[].name [key]": {
+    "leaves": 4,
+    "pointAtTheNamesake": 0
+   },
+   ".npcs[].secret.what [no id]": {
+    "leaves": 2,
+    "pointAtTheNamesake": 0
+   },
+   ".npcs[].secret.stakes [no id]": {
+    "leaves": 1,
+    "pointAtTheNamesake": 0
+   }
+  },
+  "noIdPointEx": []
+ }
+}
