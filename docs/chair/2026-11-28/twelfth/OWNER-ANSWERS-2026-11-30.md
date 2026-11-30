@@ -39,3 +39,6 @@ The question was reserved to the owner by the code itself (`src/domain/factionRe
   The 5-town pilot cold read: started now.
   The stuck LEDGER-LEAK cure: its seat's permission refusal stands and is not routed round. A FRESH builder rebuilds the cure from the record and its old reader's notes (`lane/reader-ledger-leak-2026-11-29` at 529a49bff), and a fresh Opus reader replaces the Fable reader.
   The owner's order of work is unchanged: Point 125, the IDs, the cold read, the share veil.
+
+## Back to the owner, 04:54 UTC on 2026-11-30
+(8) **124b after merging the landed survey (2b3267b21):** against the line b340f50a0, raw +5,721 (unchanged), gzip +2,030 (+7 B over his signature) and Brotli +1,787 (+153 B over). The raw bytes 124b adds are IDENTICAL to before (index +997, engine-core +4,724). Only their compression changed, because the survey's code now sits in the same two chunks. The eager set and the data chunk are unchanged. **The chair proposes a standing rule, to end these small asks:** when the raw bytes a lane adds are byte-identical to the signed build, a change in compressed size caused only by its neighbours' bytes is within the signature, up to 10% of the signed compressed figure. That would cover this (+0.3% gzip, +9.4% Brotli). Anything raw, or past 10%, still comes back. The chair recommends YES to both.
