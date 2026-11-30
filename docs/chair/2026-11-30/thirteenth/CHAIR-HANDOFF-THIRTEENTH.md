@@ -758,3 +758,9 @@ SEATS: seven child seats active and four shard helpers; the leak builders run in
   the kernel refused. From 127-7 (a), measured: no enum in the AI entries validates a government name; an old deployed AI
   function would not reject a new name, only not recognise the seat's form until the edge functions deploy. "The
   Ecclesiastical Council" (a religious faction-pool name) goes to 127c.
+- 14:05 UTC on 2026-11-30: **K12-SIZE: 124d AT ITS MERGE ONTO 124b (007f2c857) IS +1,673 raw / +746 gzip / +800 Brotli OF FIRST PAINT over
+  eff69dc72, PAST THE 1,500 SIGNED.** The growth is K12-S2, S4, S5 in the eager `townRename.js`. **NOT SIGNED: THE BYTES ARE
+  BOUGHT BACK:** the person-only rules move to a new lazy module `src/domain/personRename.js` (granted), red first by a
+  lazy-boundary test, one spelling, the whole measure and every K12-S mutant re-proven, births against eff69dc72; a growth
+  up to +1,000 raw is signed, past it the figure comes back. tests/build the same 13 on both trees. 124d then merges
+  124b's last tip 2277c2281 (tests only over eff69dc72).
