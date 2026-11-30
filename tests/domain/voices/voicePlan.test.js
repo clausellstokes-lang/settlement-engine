@@ -820,6 +820,26 @@ describe('V-9 (14): a VACANT seat\'s cards are silent: no pool says no one holds
       }
     });
   }
+  // R3-4's sixth (the chair's (a), 00:11 UTC 2026-11-30): "both rows" of an EMPTY seat is unreachable. The strata name no
+  // house beside a vacant seat (`powerStrata.js :: rulingHouseApartOf` returns null on `vacant`), so `seatNames` is one row
+  // and the mutant "only the ruling row silenced" is equivalent. This case pins that PRECONDITION on a plant: if the strata
+  // ever name a house beside an empty seat, it reds, and the mutant is live and caught here
+  it('C dp-hamlet-64 planted vacant: the split seat reads as ONE row, and that row is silent `vacant-seat`', async () => {
+    const { isSeatVacant } = await import('../../../src/domain/people/seatKeeper.js');
+    const { governingFactionOf } = await import('../../../src/domain/rulingPower.js');
+    const born = generateBorn('dp-hamlet-64', 'hamlet');
+    expect([.../** @type {any} */ (voicePlanOf(born, { audience: OWNER_AUDIENCE }).cards).context.seatNames].sort(), 'born, a split seat (V-9 (10))')
+      .toEqual(['Feudal Stewardship', 'Manor Household']);
+    const s = structuredClone(born);
+    const governing = /** @type {any} */ (governingFactionOf(s));
+    governing.modifiers = [...(governing.modifiers || []), 'vacant'];
+    expect(isSeatVacant(s), 'the plant empties the seat').toBe(true);
+    const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+    expect([.../** @type {any} */ (plan.cards).context.seatNames], 'the empty seat is one row: no house beside it').toEqual(['Feudal Stewardship']);
+    const seats = plan.cards.filter((c) => c.kind === 'power' && c.power === 'Feudal Stewardship');
+    expect(seats.length, 'its card').toBe(1);
+    expect([seats[0].silent, seats[0].pools, plan.quotes.has(`power:${seats[0].id}`)]).toEqual(['vacant-seat', [], false]);
+  });
 });
 
 describe('THE LIAR (ruling 11)', () => {
