@@ -719,3 +719,12 @@ moved), composeStateProse (variants 3192 vs 3191), corpusEcoTailGuards x2, tailC
 dossierPhoneFloorAllViews x2, saves.smoke. READER SURVEY JOIN's "STANDS" is SUSPENDED. TABLE is to find the cause (each file run alone on the join, the line and FINAL), cure
 each by its rule (legitimate pin moves by their doors with the reason; wrong index shifts fixed in code; no re-pinning to pass), send a new TIP, and run the four shards again.
 The chair's reading (PLAUSIBLE): a pool's variant count moved in the join (3192 vs 3191), so index-stable draws shift.
+**00:26 UTC on 2026-11-30: THE 19 ATTRIBUTED (READER SURVEY JOIN, CONFIRMED on six trees, fd4fe856e) AND RULED.** None is red on the line; none comes from the join's own steps.
+A, 10 are TABLE's pins meeting point 124's id key (viabilityTruePage x8, corpusEcoTailGuards x2): re-pointed BY MEANING (K2-7's method), a mutant per case; THE EDGE to dp-thorp-13.
+B, 4 are red on TABLE's own tip: the phone-floor counts (37 to 38, 43 to 44; the sub-floor counts unchanged) re-recorded by their door; tailCorpusDefGuards' STRONG v8 at r2r-town-42 and -16 is READ first
+(an S-B2 debt refusal means a re-point; a wrong refusal is a stopper). C, 5 are red on FINAL's own tip: composeStateProse is a THIRD count-pin mis-merge (re-measured, "never merged");
+lastVariety extended by the vids law; stateProseKernel law 6 re-recorded by measurement. D, saves.smoke (`ownWords: {}` on the row): if it is a top-level ROW column, a hosted save needs a migration
+(the owner's), so it moves inside the record; if it is only a stale mock, it is re-recorded with proof; TABLE says which before committing. **E, dailyLifeAtoms (c): two rulings in conflict
+(LINES-COMMON rule 6 against Y2-d's crime-wave gate and C8). RULED by the surveyor principle:** Y2-d's gate reads the crime wave THROUGH THE AUDIENCE, by the product's existing
+audience-aware reader, if there is one, with rule 6 amended to admit only that reader; if there is none, C8 and the excludes move to the owner-only table and the share's gap
+(a calm line beside a VISIBLE crime wave) is a named LIMIT.
