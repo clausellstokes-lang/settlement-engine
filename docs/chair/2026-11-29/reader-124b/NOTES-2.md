@@ -1,5 +1,92 @@
 # READER 124b, the second read: "TIP? 124b b0df67792" (lane/stack-124-rename-wip-2026-11-28)
 
+## NOT FINAL: STOPPED FOR ACCOUNT MOVE (06:57 UTC on 2026-11-30, the chair's order, which is the owner's own)
+I stopped every run at 06:57 UTC. NO FINAL has been sent on b0df67792.
+
+In this section, **CONFIRMED** means I executed it and **UNVERIFIED** means I did not. The sections below hold every run, its files and
+its tools.
+
+### What I judged, and at which sha
+At **b0df67792** (the TIP the chair sent at 04:27 UTC):
+- **Ancestry** (CONFIRMED): 8b450f0a5, 912d98302, 12f70f4ca, 6d050bd79 and 252d2e985 are ancestors.
+- **STOPPER 1, sent 04:47, ruled cures at 04:50:**
+  - CONFIRMED: P4, a plain key at factionRename.js:982, passed 40 of 40 and reached every road.
+  - CONFIRMED: kind.form stays on the deposed house after an election under law 2, or a coup with demoteIncumbent.
+  - UNVERIFIED (by reading only): that road is dormant under law 1.
+- **The key probe on 1,800** (CONFIRMED):
+  - 0 key differences against 912's own patterns;
+  - 0 reader differences, owner's and served, under partial renames and after the coup. V's law_order moves its contributor source id
+    only;
+  - the 912 baseline moves R5 to R8 and the rest.
+- **The 61 forms × 6 sizes through the store** (CONFIRMED): 0 differences.
+- **The walker** (CONFIRMED): it reds on each of the six reads planted alone.
+- **The merge 12f70f4ca, re-made** (CONFIRMED): the same 3 conflicts, no evil merge. proseWiringCensus is 1/79 red at cd57d136b and
+  79/79 at the tip.
+- **The vite row 252d2e985** (CONFIRMED): all five conditions; sizes +2,393 / +938 / +690 over 912 and +5,721 / +2,023 / +1,634 over
+  the line; the data chunk byte-equal; the eager set 912's + formPatterns.js.
+- **The citation re-point** (CONFIRMED): f4049080b's 9 addresses each land on the same window they held at 912. TCD-1 is history at
+  eca65c8a (ruled at 05:10).
+- **Gates** (CONFIRMED):
+  - typecheck:ratchet 167 and domain strict 1113; OSR, writer-reach and wiring all 0; eslint over 44 files 0; the kind tests 46/46;
+  - tests/build: the same 13 by name at the line, the row and the tip;
+  - tests/lint: the line's three, with my environment's ledger ref fetched;
+  - the dependents: 4 files / 6 tests, the same at the line and the tip.
+- **STOPPER 2, sent 05:17, ruled at 05:23:**
+  - CONFIRMED: powerFor's name tie-break moves C dp-city-126's shared tradition line on the coup arm.
+  - UNVERIFIED (by reading): holderOf R3 has the same shape.
+- **The coup arm** (CONFIRMED): 105 arms; the second coup is the same on 105.
+- **The kind's reach and the SQL twin on 1,800** (CONFIRMED): the kind is served exactly where its row is; SQL equals the client.
+- **Sovereign and claimant, the other direction** (CONFIRMED): 360 births, 0 moved.
+- **The stale-name census** (CONFIRMED): pre-existing; identical at the line on the 52 towns that hit. Routed to 124e.
+- **R4:**
+  - CONFIRMED: **C complete**, 900 births and 3,470 powers renamed; every moved line is in a ruled class, 0 residual.
+  - UNVERIFIED: **V partial**, 736 of 900 births written and NOT analysed (Vs0 to Vs7: 113, 113, 103, 91, 89, 86, 70, 71). 164 larger
+    births are not run. The raw lines and plans are saved in `results2/R4-raw/`; each file's last line may be torn by the stop.
+
+At **89830a326** (the cures, read early):
+- CONFIRMED: P4 reds (i4).
+- CONFIRMED: M1b, M2, M3, M4 and M5 passed 43 of 43 and reached every road. Sent at 06:05; the chair accepted at 06:08: M1b to M5 must
+  red.
+- CONFIRMED: the survey merge 2b3267b21 re-made: the same 3 register conflicts, no evil merge.
+
+### What I have NOT judged
+- R4 on V's last 164 births, and the V analysis, so no FINAL on b0df67792.
+- THE NEXT TIP. The builder's branch stood at **9f386f9ee** at 06:57 UTC. I have not read or run these, beyond their titles (all
+  UNVERIFIED):
+  - fbd71b462: TCD-1 as `rulingPower.js:225 at eca65c8a`;
+  - a82e565e0 and ae5d151ad: (i5), the behavioural guard over every kind, with kind.form pinned to its eight;
+  - 6e94dd19b, 419fad84d and 3683817df: ties broken on born position, at powerFor and holderOf R3, with (z2);
+  - 9f386f9ee: K8-INVENTORY (iv);
+  - the registers 32bd6a707 and 4dc332743;
+  - the survey merge's sizes (+5,721 / +2,030 / +1,787 against b340f50a0, the builder's figure).
+
+### The exact next step
+1. Ask the chair whether R4's V remainder at b0df67792 is still wanted, now that the next tip supersedes it.
+   - If yes: gunzip `results2/R4-raw/*.gz` into a scratch dir. Rebuild the bundle at b0df67792 (`tools2/r124b-r4.jsx` through the
+     builder's `build-k3.mjs`, with `rename-harness.jsx`, as `tools/README.md` says). Resume each part with `tools/run-chunks.sh`, which
+     resumes from each file's line count.
+   - Then aggregate with `tools2/analyze-r4tip.mjs` and `tools2/attribute-r4tip.mjs`.
+   - Then send the FINAL on b0df67792: STANDS IF the three ruled cures, which the next tip carries.
+2. Judge the next tip, at the builder's sha then:
+   - re-run the six mutants (`tools3/mutants.py`: P4 and M1b to M5 must red);
+   - check that the new key order moves no page and no record value (the key probe and an R4 sample against b0df67792);
+   - run the deposed-house probe (`tools2/r124b-deposed.jsx`, `tools2/r124b-keys.jsx`): no non-governing kind.form;
+   - run the flip coup arm (`tools2/r124b-couparm-flip.jsx`) and a flip R4 sample (`tools2/r124b-r4flip.jsx`): C dp-city-126 must not
+     move;
+   - measure the survey merge's sizes from fresh dists;
+   - run the gates and tests/build, and read the TCD-1 text.
+
+   A runner is drafted at `tools3/next-tip.sh` (UNVERIFIED: never run).
+
+### Open questions
+- Is R4's V remainder at b0df67792 still needed? (for the chair)
+- holderOf R3's name tie-break: read, never seen moving. The builder's 419fad84d says it routes it (UNVERIFIED).
+- The dormant law-2 road: dormant by reading only (UNVERIFIED).
+- The identity class: my walker splits a link into its own line; the builder's walker does not. So the line counts differ between
+  harnesses, while the records are byte-equal (CONFIRMED).
+- At about 06:15 the kernel killed a vitest worker of the line's tests/lint run for lack of memory. siteCoherenceRatchet C5, red in
+  that run, is green alone (CONFIRMED). Keep at most 4 page workers and no heavy vitest beside them.
+
 The chair's message was read at 04:27 UTC on 2026-11-30. The TIP's record is
 `docs/chair/2026-11-27/eleventh/rename/build/TIP-124b.md` at b0df67792, with `R2-SWEEP.md` and `results/` beside it.
 
