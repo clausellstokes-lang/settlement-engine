@@ -1,0 +1,49 @@
+# READER 124b 2: tests/build under VERIFY_DIST=1, each tree on its own fresh dist, one run at a time (gate-tail; the exit code is the gate's own)
+build land at eff69dc72 | exit=0 | 13:00:30-13:01:36
+tests/build land at eff69dc72 | exit=1 | 13:01:36-13:07:21 |  Test Files 5 failed | 67 passed (72); Tests 13 failed | 618 passed | 6 skipped (637);
+tests/build line2 at fce944924 | exit=1 | 13:07:21-13:13:19 |  Test Files 5 failed | 67 passed (72); Tests 13 failed | 618 passed | 6 skipped (637);
+# the line's dist was built at 11:57 UTC from fce944924 by tools4/builds.sh (b2/SUMMARY.txt): build line2notb at fce944924 do | exit=0 | 11:57:40-11:59:10
+== the 13 failing tests at THE LAND TIP eff69dc72 (tools4/fails-of.py: name, and the first line of the message with digits masked):
+tests/build/engineBundleReplay.test.js > engine bundle replay — the bundle generates what the app generates > every golden-corpus config: the committed bundle's settlement JSON equals the in-process pipeline's, byte for byte
+    AssertionError: N of N rows differ between supabase/functions/_shared/engineBundle.js and the in-process pipeline. If src/ changed, the bundle is stale: run `npm run build:edge-shared` and commit the bundle with its inputs.: expected [ …(N)
+tests/build/engineBundleReplay.test.js > engine bundle replay — the bundle generates what the app generates > the engine-generate birth: for the three service cases, the bundle's stamped birth equals the in-process birth under the STORE's runtime
+    AssertionError: the bundle's birth equals the in-process birth — N of N case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported N and stopped at the first one.
+tests/build/engineBundleReplay.test.js > engine bundle replay — the bundle generates what the app generates > the espionage fence's 360-settlement driven corpus: bundle equals in-process byte for byte, and its hash meets the fence constant (known-stale rule)
+    AssertionError: N of N fence settlements differ bundle vs in-process: expected [ …(N) ] to deeply equal []
+tests/build/engineServiceCore.test.js > the service runs the same core as the worker > the bundle's runGenerationRequest equals the in-process core for the service's request
+    AssertionError: the bundle's core answers the in-process core's settlement and step list — N of N case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported N and stopped at the first one.
+tests/build/engineServiceStoreParity.test.js > the engine service answers the store's own requests with the store's own records > derive: the remote re-derivation of a store-born world equals the local one
+    AssertionError: expected '{"record":{"name":"Morkås","tier":"to…' to be '{"record":{"name":"Morkås","tier":"to…' // Object.is equality
+tests/build/engineServiceStoreParity.test.js > the engine service answers the store's own requests with the store's own records > generate: an account that may customize, with custom content turned off — neither side stamps
+    AssertionError: expected '{"name":"Kulubtepec","tier":"hamlet",…' to be '{"name":"Kulubtepec","tier":"hamlet",…' // Object.is equality
+tests/build/engineServiceStoreParity.test.js > the engine service answers the store's own requests with the store's own records > generate: the bundle's birth for the wire body equals the local core on the store's request, stamp included
+    AssertionError: N of the seeds failed; every seed ran: expected [ …(N) ] to deeply equal []
+tests/build/engineServiceStoreParity.test.js > the engine service answers the store's own requests with the store's own records > regenSection: the bundle's passes over the wire body equal the local passes over the store-born world
+    AssertionError: expected '{"npcs":[{"id":"npc_barracks","name":…' to be '{"npcs":[{"id":"npc_barracks","name":…' // Object.is equality
+tests/build/generationWorkerLazy.test.js > generation worker — production boundary > the generation worker bundle stays under its measured ceiling (monotone-down; WORKER_BUNDLE_CEILING_BYTES)
+    AssertionError: generation worker bundle generation.worker-BzxeTgfo.js is N B; the ceiling is N B (re-recorded at the measured figure by the chair's ruling BN N-N-N the close of the round BARN as at the close of BARN; before it WBN ODQ §N).
+tests/build/vendorPdfLazy.test.js > Tier 9.7 — vendor-pdf lazy load contract > entry static closure Brotli bytes stay under 313994
+    AssertionError: first-paint Brotli transfer = N B (budget N):
+tests/build/vendorPdfLazy.test.js > Tier 9.7 — vendor-pdf lazy load contract > entry static closure gzip bytes stay under 373999
+    AssertionError: first-paint gzip transfer = N B (budget N):
+tests/build/vendorPdfLazy.test.js > Tier 9.7 — vendor-pdf lazy load contract > entry static closure raw bytes stay under the first-paint budget (1175492)
+    AssertionError: first-paint static closure = N bytes (budget N):
+tests/build/vendorPdfLazy.test.js > Tier 9.7 — vendor-pdf lazy load contract > the engine chunk still exists (lazy) and remains large
+    AssertionError: expected N to be less than N
+== diff against the line fce944924's 13 (names and masked messages):
+18c18
+<     AssertionError: generation worker bundle generation.worker-BzxeTgfo.js is N B; the ceiling is N B (re-recorded at the measured figure by the chair's ruling BN N-N-N the close of the round BARN as at the close of BARN; before it WBN ODQ §N).
+---
+>     AssertionError: generation worker bundle generation.worker-OLnFQNNc.js is N B; the ceiling is N B (re-recorded at the measured figure by the chair's ruling BN N-N-N the close of the round BARN as at the close of BARN; before it WBN ODQ §N).
+(end of diff: the one line is the worker bundle's hashed file name)
+== the size figures inside those reds, unmasked:
+-- land
+AssertionError: first-paint Brotli transfer = 324619 B (budget 313994):
+AssertionError: first-paint gzip transfer = 386830 B (budget 373999):
+AssertionError: first-paint static closure = 1211785 bytes (budget 1175492):
+AssertionError: generation worker bundle generation.worker-BzxeTgfo.js is 2752903 B; the ceiling is 2579708 B (re-recorded at the measured figure by the chair's
+-- line2
+AssertionError: first-paint Brotli transfer = 323068 B (budget 313994):
+AssertionError: first-paint gzip transfer = 384748 B (budget 373999):
+AssertionError: first-paint static closure = 1205772 bytes (budget 1175492):
+AssertionError: generation worker bundle generation.worker-OLnFQNNc.js is 2746240 B; the ceiling is 2579708 B (re-recorded at the measured figure by the chair's

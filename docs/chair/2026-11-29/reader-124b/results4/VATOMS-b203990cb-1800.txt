@@ -1,0 +1,6 @@
+# READER 124b 2: every fact the voices' lines ask of the record at view time (tools4/r124b-vatoms.jsx at b203990cb): the atoms of every said and liar line's needs and excludes (the line's and each version's) and every crisis declaration, answered for the born record and for the record with every power renamed through the store (order-flipping names). (atoms, crisis declarations) asked: [(24, 7)]
+births: C 900, V 900; errors 0
+C: `crisis body: indebted` born True -> renamed False: 5 births
+V: `crisis body: indebted` born True -> renamed False: 14 births
+C `crisis body: indebted` (5): dp-village-39 dp-town-60 dp-city-42 dp-metropolis-0 dp-metropolis-18
+V `crisis body: indebted` (14): dp-hamlet-136 dp-village-2 dp-village-92 dp-town-23 dp-town-72 dp-town-84 dp-town-103 dp-town-104 dp-city-86 dp-city-92 dp-city-142 dp-metropolis-0 dp-metropolis-18 dp-metropolis-75

@@ -1,0 +1,17 @@
+# READER 124b 2: the voices' plans at THE LAND TIP eff69dc72 (tools4/r124b-voices.jsx, the 300 + 300 births of S9 and their coup arms; results4/VOICES-plan-land-C-then-V.jsonl.gz)
+# (1) against b203990cb (A = b203990cb, B = the land tip; tools4/compare-voices.mjs), then every plan that is not equal card for card:
+== C
+main: towns 300; the BORN plan differs between the two trees on 0; the plan moves under both 240, under A only 0 (), under B only 0 (); cards that move: A 594, B 592; towns where B moves more cards than A 0, fewer 2
+coup: towns 74; the BORN plan differs between the two trees on 0; the plan moves under both 62, under A only 0 (), under B only 0 (); cards that move: A 168, B 168; towns where B moves more cards than A 0, fewer 0
+== V
+main: towns 300; the BORN plan differs between the two trees on 0; the plan moves under both 228, under A only 0 (), under B only 0 (); cards that move: A 579, B 579; towns where B moves more cards than A 0, fewer 0
+coup: towns 67; the BORN plan differs between the two trees on 0; the plan moves under both 59, under A only 0 (), under B only 0 (); cards that move: A 171, B 171; towns where B moves more cards than A 0, fewer 0
+   C: towns 300, coup arms 74; plans not equal card for card between b203990cb and the land tip: [('dp-town-60', 'main', 'the RENAMED plan', [(('crisis', 'crisis.indebted'), ['People wonder who agreed to the debt in the first place.', 'Sigyn Dagsson'], ['People hide what they can before the collectors come round.', 'Sigyn Dagsson'])]), ('dp-metropolis-0', 'main', 'the RENAMED plan', [(('crisis', 'crisis.indebted'), ['Parents still find a treat for the children, somehow.', 'Hasan al-Nuri'], ['People share what they have left after the collectors go.', 'Hasan al-Nuri'])])]
+   V: towns 300, coup arms 67; plans not equal card for card between b203990cb and the land tip: NONE
+# (2) the line fce944924 alone (A) against the land tip (B):
+== C
+main: towns 300; the BORN plan differs between the two trees on 0; the plan moves under both 240, under A only 0 (), under B only 0 (); cards that move: A 598, B 592; towns where B moves more cards than A 0, fewer 5
+coup: towns 74; the BORN plan differs between the two trees on 0; the plan moves under both 62, under A only 4 (dp-village-132 dp-hamlet-57 dp-village-87 dp-village-123), under B only 0 (); cards that move: A 204, B 168; towns where B moves more cards than A 4, fewer 26
+== V
+main: towns 300; the BORN plan differs between the two trees on 0; the plan moves under both 228, under A only 0 (), under B only 0 (); cards that move: A 579, B 579; towns where B moves more cards than A 0, fewer 0
+coup: towns 67; the BORN plan differs between the two trees on 0; the plan moves under both 59, under A only 3 (dp-village-132 dp-village-33 dp-village-123), under B only 0 (); cards that move: A 189, B 171; towns where B moves more cards than A 6, fewer 16

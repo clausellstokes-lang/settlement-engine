@@ -37,4 +37,4 @@ message and this file were re-read then.
    the registers of the merge by their doors in the scratch tree `/home/user/wt-plant2` (6ce271f0c, 5f9c58a7f, cd4a07f19);
    tests/build under `VERIFY_DIST=1`, the merged tip against fce944924 (dists: `/home/user/s/b2/`); the lane's six test files and
    the K3 walker. One heavy run at a time.
-3. On the chair's LAND TIP: S18's list (K8-17's clause read, the three towns re-run, a mutant of my own, births), then the FINAL.
+3. On the chair's LAND TIP: NOTES-3 S21's list (K8-17's clause read, the three towns re-run, a mutant of my own, births), then the FINAL.

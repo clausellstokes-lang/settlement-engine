@@ -1,0 +1,13 @@
+# READER 124b 2: the registers' doors re-run at THE LAND TIP eff69dc72 in a scratch tree (restored after)
+== node scripts/wiring-census.mjs --dry
+[wiring-census --dry] the committed register is CURRENT; nothing was written
+  bytes committed 2658869 · fresh 2658869 · delta 0
+  sections that would move: (none)
+  stamped shas that would move: (none) · candidate leaves unmoved
+  ROWS that would move: 0
+wiring --dry exit=0
+== node scripts/check-writer-reach.mjs --write
+writer-reach WRITE — cohort 1365 → 1365; 0 stale folded out; 0 registered rows now lit.
+WRWALKER HOLD — judged 12726 · LIT 707 · LIT-NAME 10614 · DARK 1405 (reviewable 395) · pending-surface debt: none
+writer-reach --write exit=0
+   git diff after it: one line of scripts/.writer-reach-baseline.json, the stamp frozenAtSha (5f9c58a7f... -> the sha it ran at); every row the committed one

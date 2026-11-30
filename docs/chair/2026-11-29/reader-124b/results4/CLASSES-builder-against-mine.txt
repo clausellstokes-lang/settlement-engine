@@ -1,0 +1,40 @@
+# READER 124b 2: THE BUILDER's R4 CLASSES AGAINST MINE (step 3 of the start message).
+# The builder's: results/R4-tip-moved-C-V.jsonl.gz (R4 at 3095329bd, all 1,800 births, its own word names) and results/MERGE-voices-R4-sample-moved.jsonl.gz (at the merge, every 6th birth).
+# Mine: S9's sample at 3095329bd (600 births: every third; results4/R4S-lines-C-V.tsv) and S16's at b203990cb (200: every ninth; results4/R4N-b203990cb-lines-C-V.tsv). Order-flipping names. Main arm only below.
+== the builder's classes at 3095329bd, all 1,800 births: lines / towns
+   A15 the conflict-hook pick (LIMIT until W-10): 86 / 14
+   A30 the honorific pick (LIMIT until W-10): 112 / 30
+   A5 the door id stays on the name: 54 / 26
+   the Tonight want's 18-word cap (the name itself): 36 / 8
+   the doubled article (pre-existing, READER 124b's list): 1866 / 933
+   the name itself (its number and article): 2117 / 688
+   the shared page's leaderless line (ruled 05:37): 24 / 24
+== my classes at 3095329bd, 600 births, main arm: lines / towns
+   A5 LIMIT: the door id stays on the name: 18 / 9
+   IDENTITY JOIN (K8's inventory class, the ids' cure): a power born with its house's name ("Merchant oligarchy") is no longer ambiguous with the house o: 36 / 18
+   K8 A15 the conflict-hook pick (LIMIT until W-10): 10 / 2
+   K8 A30 the honorific pick (LIMIT until W-10): 32 / 8
+   RULED (05:37): the shared page prints no leaderless line under a renamed stress power: 7 / 7
+   THE NAME ITSELF, THE NEW NAME'S OWN WORD: the reader's dead-cause word rule (traditionDescription.js :: holdsAName, TRAD-4 unit 7) reads a word of the: 1 / 1
+   THE NAME ITSELF: a plural born name's number or possessive (stake atOddsMany, §P' -> §P's); Foundry's markdown escapes: 113 / 68
+   the Tonight want's 18-word cap (the name itself): 11 / 3
+== class by class on MY 600 births: the builder's towns there | mine | in both | the builder's only | mine only
+   A30 the honorific pick (LIMIT until W-10): 10 | 8 | 1 | C:dp-hamlet-12 C:dp-thorp-132 C:dp-thorp-81 C:dp-thorp-87 V:dp-hamlet-141 V:dp-metropolis-132 V:dp-thorp-132 V:dp-town-75 V:dp-village-105 | C:dp-hamlet-105 C:dp-hamlet-120 V:dp-hamlet-93 V:dp-thorp-12 V:dp-thorp-18 V:dp-thorp-36 V:dp-thorp-48
+   the shared page's leaderless line (ruled 05:37): 7 | 7 | 7 |  | 
+   A5 the door id stays on the name: 9 | 9 | 9 |  | 
+   A15 the conflict-hook pick (LIMIT until W-10): 2 | 2 | 2 |  | 
+   the Tonight want's 18-word cap (the name itself): 4 | 3 | 3 | V:dp-village-30 | 
+   READING: where the class does not hang on the letters of the NEW name (the leaderless line, the door id, the conflict hook's towns) the two runs name the SAME towns; where it does (A30's pick is keyed on the name; the Tonight cap counts the name's words) each run's names re-deal other towns, as a pick keyed on a name must.
+   The builder's 'name itself' and 'doubled article' (a DM name beginning 'The') are one family in my analyser: it folds the article and the name's own number before it compares, and counts what is left (a plural born name's number and possessive).
+   THE IDENTITY CLASS is in no class of the builder's: its views flatten a link into its line's text (its own note in R4-tip.txt). The count is this seat's, by name: C 29 towns, V 33 (results4/IDENTITY-class-1800.tsv); on S9's 600: 18 towns (C 8, V 10).
+== the builder's classes at the merge (its sample: every 6th birth, 300), main and coup arm lines as its file holds them: lines / towns
+   A15 the conflict-hook pick (LIMIT until W-10): 4 / 1
+   A30 the honorific pick (LIMIT until W-10): 20 / 5
+   A5 the door id stays on the name: 8 / 4
+   the Tonight want's 18-word cap (the name itself): 9 / 2
+   the doubled article (pre-existing, READER 124b's list): 314 / 157
+   the name itself (its number and article): 305 / 105
+   the shared page's leaderless line (ruled 05:37): 2 / 2
+   the voices' power card id (V-8 (5): a unit after 124b): 1309 / 216
+== the voices' class on the births both samples hold (every 18th: 100): the builder's towns 75 | mine (the five first-row towns struck) 73 | both 68 | the builder's only C:dp-city-138 C:dp-thorp-0 C:dp-thorp-126 C:dp-village-78 V:dp-city-120 V:dp-hamlet-120 V:dp-thorp-0 | mine only C:dp-hamlet-66 C:dp-thorp-144 C:dp-town-0 V:dp-city-138 V:dp-hamlet-66
+   READING: the names differ between the two runs, and the card's key is the name, so each run re-deals its own towns; the share of towns is the same (about three in four).

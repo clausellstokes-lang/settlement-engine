@@ -34,6 +34,11 @@ P = {
  'N_faith': (FV, "    faith: faithOfLabel(label),\n", "    faith: { ...faithOfLabel(label), occupied: /occupation/i.test(String(form)) },\n"),
  'N_pairs': (FV, "    pairs,\n", "    pairs: { ...pairs, occupied: String(/occupation/i.test(String(form))) },\n"),
  'Z3name': ('src/domain/rulingPowerCoup.js', "  return a.at - b.at;\n", "  return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;\n"),
+ # K8-17 (facts/crisisBody.js :: crisisBodyOf, f4f71a655), this seat's three: the name alone again; the name answering where a stored
+ # kind says no (?? turned to ||); the creditor verdict answering for every crisis kind
+ 'K17name': ('src/domain/facts/crisisBody.js', "(creditor(f) ?? named.includes(String(f.faction ?? '')))", "(named.includes(String(f.faction ?? '')))"),
+ 'K17or': ('src/domain/facts/crisisBody.js', "(creditor(f) ?? named.includes(String(f.faction ?? '')))", "(creditor(f) || named.includes(String(f.faction ?? '')))"),
+ 'K17anykind': ('src/domain/facts/crisisBody.js', "const k = kind === 'indebted' ? powerKindOf(f) : null;", "const k = powerKindOf(f);"),
  'N_faithName': (FV, "    faith: faithOfLabel(label),\n", "    faith: { ...faithOfLabel(label), was: String(form) },\n"),
 }
 f, old, new = P[name]

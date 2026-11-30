@@ -6,7 +6,7 @@ are in `tools/`, `tools2/`, `tools3/`. This seat's tools are in `tools4/`, its r
 **WHERE IT STANDS (12:36 UTC on 2026-11-30).** S1 to S13 judge the code of 3095329bd. The lane has since moved, on my stopper and
 my two guard findings: the pre-merge tip 662ef9394 (S14), the merge of the voices 76bce5285 (S15) and the merged tip b203990cb
 (S16, S17). A second cause of the voices' move under a rename, found by this seat (S17), is ruled a cure before the landing
-(K8-17). The LAND TIP is not yet received; no FINAL is sent (S18).
+(K8-17). The LAND TIP is not yet received; no FINAL is sent (S21).
 
 - **CONFIRMED** means I executed it in this container; **PLAUSIBLE** means I read it.
 - Every hour comes from `date -u`.
@@ -614,7 +614,14 @@ So over 1,800 births the two causes are ALL the causes with these names: once th
 the creditor's fact, which flips on 19 births (every born "Creditor's Representative", C 5 and V 14). The other `NO_FACE` names
 (The Inquiry, Newcomers' Settlement, Reform Movement and the rest) are behind crisis kinds the vocabulary gives no `crisis body:`
 key to (`factVocabulary.js`: keys `indebted`, `religious_conversion` alone), so no line can ask them today.
-(Every fact the voices ask, born against renamed, all 1,800: `tools4/r124b-vatoms.jsx`; read below.)
+
+**EVERY FACT THE VOICES ASK, born against renamed, all 1,800 (CONFIRMED; `tools4/r124b-vatoms.jsx`;
+`results4/VATOMS-b203990cb-1800.txt`, `.jsonl.gz`).** The voices draw at view time, so every atom a said or a liar line declares
+(`needs`, `excludes`, the line's and each version's: 24 atoms) and every crisis declaration (7) is now asked of the record as it
+stands after a rename. Asked of each born record and of the same record with every power renamed: ONE atom differs anywhere,
+`crisis body: indebted`, true to false, on C 5 and V 14 births (the same 19). So among the facts, K8-17's clause is the whole cure;
+no other fact the voices ask hangs on a power's name on these 1,800. (The card-level words, `cardWords.js`'s house and power-kind
+words, are not atoms; the control above covers them by result: nothing else moves.)
 
 **THE CHAIR RULED IT AT 12:19 UTC, K8-17:** `crisisBodyOf` is routed now, before the landing (the stored `kind.dmCreditor` first,
 the name only where no kind is stored; red first; a mutant; the walker's row corrected by its door; the walker's other IDENTITY
@@ -679,12 +686,127 @@ const id = `faction.at${(Array.isArray(s?.powerStructure?.factions) ? s.powerStr
 The control is a measuring key, not a proposal: 124e's builder chooses the key (the chair: "born position, or the stored kind's
 key; measured first"). It changes which cards speak at birth (the key is in the draw), so its born plans are not the tip's.
 
-## S18. WHAT IS OWED ON THE LAND TIP (not yet received at this writing)
+## S18. THE BUILDER's R4 CLASSES AGAINST MINE (CONFIRMED; `results4/CLASSES-builder-against-mine.txt`)
 
-`git diff --stat 3095329bd <tip> -- src`: S14's two files, the line's 27, and K8-17's `facts/crisisBody.js` (every hunk of 124b's to
-be read). The builder's R4 classes against S9's and S16's, the identity class by name (S9b: C 29, V 33). The registers at the merge
-by their doors (6ce271f0c, 5f9c58a7f, cd4a07f19, and whatever K8-17 moves). Births against fce944924. tests/build under
-`VERIFY_DIST=1` against the new line. The lane's test files and the K3 walker. Then the FINAL.
+The builder's R4 at 3095329bd is all 1,800 births under its own word names (`results/R4-tip-moved-C-V.jsonl.gz`, 4,295 lines, seven
+classes, 0 residual); mine is S9's 600 under order-flipping names. On my 600 births, main arm:
+
+| class | the builder's towns | mine | in both |
+|---|---|---|---|
+| the shared page's leaderless line (ruled 05:37) | 7 | 7 | 7 |
+| A5 the door id stays on the name | 9 | 9 | 9 |
+| A15 the conflict-hook pick | 2 | 2 | 2 |
+| the Tonight want's 18-word cap | 4 | 3 | 3 |
+| A30 the honorific pick | 10 | 8 | 1 |
+| the name itself; the doubled article | 688 and 933 of its 1,800 | 68 of my 600 (the article and the name's own number folded first) | one family |
+| THE IDENTITY CLASS | none: its views flatten a link into the line's text (its own note) | 18 of 600; **C 29, V 33 of 1,800, by name** (S9b) | the count is this seat's |
+| a new name's own word under TRAD-4's word rule | none (its names hold no such word) | 1 (C dp-city-126) | named by the chair, K8-14 (5) |
+
+Where a class does not hang on the letters of the new name, the two runs name the SAME towns. Where it does (A30's pick is keyed
+on the name; the Tonight cap counts the name's words), each run's names re-deal other towns, which is what a pick keyed on a name
+must do, and is why those are limits until the ids point. No class of the builder's is missing from mine, and mine adds two that
+its views or its names cannot meet.
+
+**At the merge: the builder's count of the voices' class holds the same first-row fault as mine, and K8-17's lines under the wrong
+name (CONFIRMED on its own file, `results/MERGE-voices-R4-sample-moved.jsonl.gz`).** Its 1,309 voices lines hold 24 on
+Summary/Crisis, on 12 towns. Ten of the twelve are the FIRST ROW of one of its chunks of ten (a fresh process each) and show only
+lines that CAME, a quote and its byline: the lazy plan's signature (S16). Four of its 216 towns hold nothing else in the class
+(C dp-thorp-0, V dp-thorp-0, V dp-thorp-120, V dp-hamlet-90). The other two towns are C dp-town-60 and C dp-metropolis-0, a quote
+GONE and a quote CAME on the crisis card: K8-17's two towns, counted as "the voices' power card id". So "1,309 lines on 216 towns"
+is over by up to 20 lines and 4 towns (its own plans, `tools/voiceset-harness.jsx`, can say which), and 4 of its lines belong to
+the cause now routed. No ruling hangs on those figures; the TIP should not carry them unqualified.
+
+## S19. Births at the merged tip (CONFIRMED; `results4/BORNSHA-b203990cb-against-fce944924.tsv`)
+
+All 1,800 born records, sha1 of the whole record: b203990cb against the new line fce944924, 0 differ (C 900, V 900, 0 errors). The
+new line's against the old line's (S10b's file): 0 of 1,800 differ too, so the voices moved no birth and 124b moves none on top.
+
+## S20. The gates at the merged tip b203990cb: ONE RED, a red of the merge (CONFIRMED; sent to the chair at 12:55 UTC)
+
+`tools4/gates.sh` at b203990cb against fce944924, each gate alone through the tree's `gate-tail` (`/home/user/s/g-new`; the land
+tip's run, S22, supersedes it in the record): 42 lines exit 0 (typecheck:ratchet, typecheck:domain:strict, observed-shape-readers,
+writer-reach, wiring-census --check, eslint on the changed files, 36 test files: powerKindKeepsOnRename 45 of 45, the lighting
+walker 34 of 34, writerReach's walker 52 of 52, proseWiringCensus's 79 of 79, and the rest). ONE exit 1:
+
+`tests/architecture/powerKindNameReads.test.js`, 1 failed | 2 passed: **"src/domain/voices/cardsOf.js: 1 read(s), not listed"**.
+
+- It is a red of the MERGE: the line holds no such walker, the lane held no `cardsOf.js`; at 3095329bd the walker was green.
+- The line it counts, found with the walker's own first shape on the code-only source: `src/domain/voices/cardsOf.js:354`,
+  `body: !/\bno one body\b/i.test(str(stressPowerRowOf(s, r.faction)?.leaderless)),` (a regex `.test(` with `.faction` inside 80
+  characters). The regex tests the face row's `leaderless` TEXT; the row comes through `stressPowerRowOf`, which K3-2 (7) routed
+  (`kind.dmFace` first). So it is not a kind read off a name; the walker's rule is "listed with its reason, or red".
+- The lane's push gate (typecheck, strict, eslint) does not run `tests/architecture`, so a push of the merge was green with it.
+- **The builder had met it on its own by then, after b203990cb:** 8a147b654 (a test commit: the walker lists `cardsOf.js`, count 1,
+  "routed (K3-2 (7)) — a power card's body by its stress face row's leaderless text (354): stressPowerRowOf reads kind.dmFace
+  first"; its measure, `tools/cardbody-harness.jsx`: 6,678 power cards on 1,800 births, 0 change their body, 14 are not a body).
+  The chair's word of 12:59 said "routed and listed"; the commit changes no src: the read was routed already, it is LISTED. I judge
+  the row's reason TRUE (it is what I read at :354), and my own whole-card probe (S22) is the check of "inert".
+
+## S21. THE LAND TIP: eff69dc72 (received 12:59 UTC; the chair's messages of 12:49, 12:52 and 12:59)
+
+"LAND TIP? 124b 71b7c451f"; the builder's last tip eff69dc72 is 71b7c451f plus docs.
+- **`git diff 71b7c451f eff69dc72`: two files, both docs** (`K8-INVENTORY.md`, `TIP-124b.md`); nothing outside `docs/` (CONFIRMED).
+- **`git diff --stat 3095329bd eff69dc72 -- src`: 30 files.** 27 are byte for byte the line's own blobs at fce944924 (the voices).
+  Three are the lane's: `rulingPowerCoup.js` and `seat/holderOfSeat.js`, unchanged since 662ef9394 (S14, read whole), and
+  `facts/crisisBody.js` (K8-17, f4f71a655, read whole):
+  ```js
+  const creditor = (f) => { const k = kind === 'indebted' ? powerKindOf(f) : null; return k && typeof k.dmCreditor === 'boolean' ? k.dmCreditor : null; };
+  … (!!stressPowerRowOf(alone, f) || (creditor(f) ?? named.includes(String(f.faction ?? ''))))
+  ```
+  The stored verdict answers where a kind is stored (true or false); the name only where none is. That is 124b's own rule, and
+  stricter than my plant (which let the new name answer too). 44 src files differ between the line and the tip, as the chair counted.
+- Since b203990cb the tests moved in three files: the walker's table (8a147b654 the `cardsOf.js` row; 4d15c91ef `crisisBody.js`
+  "routed (K8-17)", `cultureDistance.js` "identity ACROSS TWO RECORDS … a limit for the ids point"), (z4) in
+  `powerKindKeepsOnRename.test.js` (c3769f9ab, two tests), and the lighting census by its door (1b31b80a2: titles 32,509 to 32,511,
+  suiteTitles 9,104 to 9,105: (z4)'s two tests and one suite, the arithmetic exact).
+- **One note on K8-17's verdict (READ; no birth reaches it):** `kind.dmCreditor` is the old name's answer to `/creditor/i`
+  (`powerKind.js :: CREDITOR_NAMED`, written for `seatCircumstances.js`), while `crisisBodyOf`'s own born classifier is the exact
+  table `NO_FACE.indebted` or a face row. The generator mints two creditor names (`power/stressFactions.js:125`): "Creditor's
+  Representative" (in `NO_FACE`) and "Crown Creditors (Noble Coalition)" (a face row, `data/stressPowerFaces.js:75`), so for every
+  born power the two classifiers agree. They would part only for a power the generator does not mint whose own name holds
+  "creditor" and is neither: false born, true once renamed. Named; the atoms probe below is the measure (0 of 1,800).
+
+## S22. THE RUNS AT THE LAND TIP eff69dc72 (CONFIRMED, each my own; a clean worktree `/home/user/wt-land`, a scratch one for plants)
+
+| what | result | record |
+|---|---|---|
+| births, all 1,800, against the line fce944924 | 0 differ, 0 errors | `results4/BORNSHA-eff69dc72-against-fce944924.tsv` |
+| every fact the voices ask (24 atoms, 7 crisis declarations), born against renamed, all 1,800 | NONE differs (at b203990cb: `crisis body: indebted` on 19 births) | `results4/VATOMS-eff69dc72-1800.txt` |
+| K8-17 on the PAGES: C dp-town-60, C dp-metropolis-0, V dp-city-86, each not the first row of its process | at b203990cb the owner's Summary/Crisis quote is GONE and another CAME on all three; at the land tip no Summary/Crisis line moves on any | `results4/K17-three-towns-pages.txt` |
+| the voices' plans, 600 births and 141 coup arms, against b203990cb's | equal card for card, born and renamed, on every town and arm but two: the RENAMED plans of C dp-town-60 and C dp-metropolis-0, whose crisis card keeps its born quote now | `results4/VOICES-land-against-b203990cb-and-line.txt` |
+| the line alone against the land tip (S17's test) | towns whose plan moves, the line / the tip: C 240 / 240, V 228 / 228; coup arms 66 / 62 and 62 / 59; cards 598 / 592, 579 / 579, 204 / 168, 189 / 171; under the tip only 0; the tip moves more cards on 10 of 141 coup arms, as before | same |
+| first paint, a fresh dist, against fce944924 | 1,211,785 / 386,830 / 324,619 = **+6,013 / +2,082 / +1,551** (the builder's to the byte; under the signed +6,036 / +2,143 / +1,823). Against b203990cb: raw 0; the index chunk has the same length and other bytes (the hashed names it carries), so gzip -47, Brotli -144 | `results4/SIZES-662ef9394-b203990cb-fresh-dists.txt` |
+| tests/build under `VERIFY_DIST=1`, the tip on its fresh dist, then the line on its own | both exit 1: 5 files, **13 failed | 618 passed | 6 skipped**; the SAME 13 names; the messages equal with digits masked, one hashed file name apart | `results4/TESTSBUILD-eff69dc72-and-fce944924.txt` |
+| the registers' doors, re-run in a scratch tree | `wiring-census --dry`: "the committed register is CURRENT … ROWS that would move: 0"; `check-writer-reach --write`: "cohort 1365 → 1365; 0 stale folded out; 0 registered rows now lit", and one line moves, the stamp `frozenAtSha`; the lighting census: its walker in the gates below | `results4/DOORS-eff69dc72.txt` |
+
+- The figures inside tests/build's own reds agree with my measure: first paint 1,211,785 / 386,830 / 324,619 at the tip, 1,205,772 /
+  384,748 / 323,068 at the line. **The generation worker, over its ceiling at the line already (2,746,240 against 2,579,708), is
+  2,752,903 at the tip: +6,663 B over the line; it was 2,752,782 at 3095329bd (the chair's K-SIZE-2 note), so K8-13 and K8-17 add
+  121 B there.** The engine chunk is 938,024, as at 3095329bd. Named for the chair with the figures; no budget is mine to move.
+- S14's probes at 662ef9394 (my plant, the order probe on 1,800) are not re-run: between 662ef9394 and the land tip the engine
+  (`src/domain`, `generators`, `store`, `lib`, `kernel`, `data`) differs in `facts/crisisBody.js` and the voices' new files alone
+  (CONFIRMED by `git diff --stat`), so those probes ran the code the tip holds. Z3name, the cure's mutant, is red at the tip (below).
+
+**MY MUTANTS AT THE LAND TIP (`tools4/mutants2.py`, the scratch tree, each alone, restored, the tree checked clean; against the
+lane's six test files and `tests/domain/crisisNamesWhatItHolds.test.js`; clean: 77 of 77; `results4/MUTANTS-eff69dc72.txt`).**
+
+| mutant | result |
+|---|---|
+| K17name: `crisisBodyOf` by the name alone again | **RED**, 1 failed: (z4), C dp-town-60 |
+| **K17or**: `creditor(f) ?? named.includes(…)` to `creditor(f) \|\| named.includes(…)` | **PASSES 77 of 77** |
+| **K17anykind**: `kind === 'indebted' ? powerKindOf(f) : null` to `powerKindOf(f)` | **PASSES 77 of 77** |
+| Z3name: the coup field's tie back on the name | RED, 2 failed |
+| (the other fourteen: below, when the run ends) | |
+
+**TWO HOLES IN K8-17's GUARD (sent to the chair at 13:18 UTC).** The clause holds two rules that no test holds: "the name only
+where no kind is stored", and "the debt crisis alone". K17or lets a power whose stored kind says it is NOT the creditor become the
+debt crisis's body once it is named "Creditor's Representative"; K17anykind lets a renamed creditor answer
+`crisis body: religious_conversion` as well. The code at the tip is right on both, shown on two records (`crisisBodyOf` run at the
+tip): a stored `dmCreditor: false` under the born creditor's name answers `indebted` false; a stored `dmCreditor: true` asked of
+`religious_conversion` answers false (and `indebted` true). Those two records are the two missing cases. By the chair's K8-14
+precedent (holes in the guard ruled as tests before the landing) I put it to the chair: tests now, or named.
+
+(the gates, the other mutants, the whole-card probe and the control at the land tip: below, as each is read)
 
 ## A slip of mine, corrected the same minute (09:32 UTC)
 Commit 91b09b12e was made with `-c core.hooksPath=.husky`, which I typed by mistake: the repository's hooks path is `.husky/_`, so git

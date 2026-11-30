@@ -1,0 +1,13 @@
+# READER 124b 2: K8-17 ON THE PAGES (tools4/r124b-s2.jsx; each town run as a row that is NOT the first of its process; main arm; order-flipping names). The owner's Summary/Crisis lines that move:
+== b203990cb (before the cure) C
+dp-town-60 owner Summary/Crisis GONE “People hide what they can before the collectors come round.”
+dp-town-60 owner Summary/Crisis CAME “People wonder who agreed to the debt in the first place.”
+dp-metropolis-0 owner Summary/Crisis GONE “People share what they have left after the collectors go.”
+dp-metropolis-0 owner Summary/Crisis CAME “Parents still find a treat for the children, somehow.”
+== b203990cb (before the cure) V
+dp-city-86 owner Summary/Crisis GONE “People hide what they can before the collectors come round.”
+dp-city-86 owner Summary/Crisis CAME “People seem to work harder for less, and wonder how long.”
+== THE LAND TIP eff69dc72 C
+   (none)
+== THE LAND TIP eff69dc72 V
+   (none)

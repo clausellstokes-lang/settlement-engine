@@ -1,0 +1,3 @@
+# READER 124b 2: every fact the voices' lines ask at view time, born against renamed, at THE LAND TIP eff69dc72 (tools4/r124b-vatoms.jsx; plans C and V, 900 + 900; order-flipping names). At b203990cb: results4/VATOMS-b203990cb-1800.txt (one atom, 19 births).
+C: births 900, errors 0; (atoms, crisis declarations) asked [(24, 7)]; atoms that differ: NONE
+V: births 900, errors 0; (atoms, crisis declarations) asked [(24, 7)]; atoms that differ: NONE
