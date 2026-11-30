@@ -144,13 +144,7 @@ const IMPORTANCE_WEIGHT = {
 export function inferImportance(npc) {
   if (npc?.importance && IMPORTANCE_WEIGHT[npc.importance] !== undefined) return npc.importance;
   // Power, leadership, or named-role NPCs are more likely "key"
-  // CULTURE-TRUE 127 (127-17): a rule reads a face's printed holder form as the FACE (the face-key door). This module is in first
-  // paint, so it keys on the card's own face (127's eight, the local copy below) and never imports data/holderTitleForms.js,
-  // which TAIL-TIES-8 moved out of first paint: on 127's faces a role beginning "the " other than the face is its form (C 900 +
-  // V 900: 3,840 cards, 0 exceptions; an office title is capitalised), and no other card holds a 127 form (103,307 words, 0).
-  const said = String(npc?.role || npc?.title || '');
-  const face = npc?.institution?.title;
-  const role = (typeof face === 'string' && CULTURE_TRUE_127_FACES_HERE.includes(face) && /^the /.test(said) ? face : said).toLowerCase();
+  const role = String(npc?.role || npc?.title || '').toLowerCase();
   if (/high priest|patriarch|matriarch|archmage|dragon|lord mayor|noble lord|baron|baroness|duke|duchess/.test(role)) return 'pillar';
   if (/captain|priest|guildmaster|master|magister|sheriff|warden|abbot|seneschal/.test(role)) return 'key';
   if (/lieutenant|clerk|sergeant|deputy|apprentice|councilor|merchant|smith/.test(role))     return 'notable';
@@ -403,6 +397,3 @@ function shortHash(s) {
 function dedupeIds(arr) {
   return [...new Set(arr.filter(Boolean))];
 }
-
-/** 127's eight faces (data/holderTitleForms.js :: CULTURE_TRUE_127_FACES, held equal by tests/domain/titleKeyDoor127.test.js), local so first paint reads no forms table. */
-const CULTURE_TRUE_127_FACES_HERE = Object.freeze(['dean', 'bishop', 'hospitaller', 'reeve', 'granary reeve', 'peat-reeve', 'priest', 'elder priest'].map((w) => `the ${w}`));
