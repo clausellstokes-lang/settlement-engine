@@ -56,3 +56,12 @@
 - tests/domain/mandateTemperReach.test.js:87  religionLegitimacy.js:54 -> religionLegitimacy.js:56
 - tests/domain/occupationLiberationUninstall.test.js:238  rulingPower.js:402 -> rulingPower.js:403
 - NOT re-pointed: scripts/mutation-coverage-manifest.json:26 (a register, neither src/ nor tests/); docs/content/RECEIPT_POOLS_DOSSIER_STATE.md:2908 and :4027 (docs records, history).
+
+## THE REGISTER ROW (the chair's word of 04:33 UTC): scripts/mutation-coverage-manifest.json, by its own door
+- Its door: a row-keyed register (scripts/implementation-packets.mjs :: ROW_KEYED_REGISTERS) moved by editing its row, proved by
+  tests/lint/mutationCoverageManifest.test.js (its last two moves, fda119bda and c5845b771, so). No writer script exists.
+- The row `rationales["observed-shape-readers-controls-executed-2026-08-07"]`: "TCD-1 at src/domain/rulingPower.js:225" -> ":226"
+  (the text it named at 912d98302 now stands one line lower). The test: 10 of 10 before, 10 of 10 after.
+- FOUND, NOT MOVED: TCD-1's cite was already stale before this lane. The `faction?.id` read it describes stood at rulingPower.js:236
+  at 8b450f0a5 and :259 at 912d98302, and stands at :260 now; 225 named a comment line on every tree. The same holds for the TCD-1
+  comment in tests/lint/observedShapeReaders.walker.test.js:57 (re-pointed 225 -> 226 in f4049080b). For the chair: point both at :260?
