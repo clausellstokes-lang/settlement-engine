@@ -1,0 +1,156 @@
+# U12 MEASURE — C + V births, today's tree against the scratch-wired tree (officeTitleIn at castPowers.js's one birth site, under seatsByHolder)
+towns paired 1800; births moved (record hash) 758/1800 (42.1%); towns with a card whose role moved 758/1800 (42.1%); moved with no role moved 0
+by tier: thorp 99/300 (33.0%) · hamlet 128/300 (42.7%) · village 153/300 (51.0%) · town 153/300 (51.0%) · city 113/300 (37.7%) · metropolis 112/300 (37.3%)
+by culture: germanic 38/162 (23.5%) · latin 44/172 (25.6%) · celtic 41/166 (24.7%) · arabic 128/183 (69.9%) · norse 33/148 (22.3%) · slavic 132/174 (75.9%) · east_asian 34/159 (21.4%) · mesoamerican 82/161 (50.9%) · south_asian 105/161 (65.2%) · steppe 81/155 (52.3%) · greek 40/159 (25.2%)
+THE RIPPLE (sections moved with every role copy taken out: role, npc1Role, npc2Role): towns 232; npcs 223 · relationships 204 · prominentRelationship 39 · pressureSentence 37 · powerStructure 25 · conflicts 25 · generationCoherenceReceipt 15 · stress 5 · stressors 5 · institutions 1
+
+## The words, before -> after (cards)
+- Elder -> Starosta: 46
+- Elder -> Sarpanch: 45
+- Elder -> Biy: 35
+- Elder -> Ilama: 28
+- Elder -> Sheikh: 24
+- Elder -> Sheikha: 24
+- Elder -> Huehue: 23
+- Mayor -> Ra'is: 22
+- Household Elder -> Starosta: 19
+- First Magnate -> Shahbandar: 14
+- Lord Mayor -> Consul: 14
+- First Magnate -> Nagarsheth: 14
+- Headman -> Calpullec: 12
+- Household Elder -> Biy: 11
+- Mayor -> Posadnik: 11
+- Lord Mayor -> Golova: 11
+- First Magnate -> Gost: 11
+- Mayor -> Toshiyori: 10
+- Mayor -> Archon: 10
+- Lord Mayor -> Biy: 10
+- Master of the Guilds -> Shahbandar: 10
+- Alderman -> Zunftmeister: 9
+- Lord Mayor -> Ra'is: 9
+- Lord Mayor -> Vergobret: 9
+- Lord Mayor -> Lawspeaker: 9
+- Alderman -> Jetthaka: 8
+- Master of the Guilds -> Gost: 8
+- Lord Mayor -> Burgomaster: 8
+- Master of the Guilds -> Nagarsheth: 8
+- Mayor -> Praetor: 7
+- Mayor -> Burgomaster: 7
+- Mayor -> Biy: 7
+- Headman -> Mukhiya: 7
+- Speaker of the Assembly -> Epistates: 7
+- Household Elder -> Sarpanch: 7
+- Mayor -> Vergobret: 7
+- Household Elder -> Sheikha: 7
+- Household Elder -> Huehue: 6
+- Headman -> Nanushi: 6
+- Headman -> Mukhtar: 6
+- Lord Mayor -> Toshiyori: 6
+- Reeve -> Schultheiss: 6
+- Headman -> Pencenedl: 6
+- Headman -> Komarch: 5
+- Headman -> Bauermeister: 5
+- Reeve -> Begim: 5
+- Headman -> Starosta: 5
+- Mayor -> Chieftain: 5
+- Mayor -> Calpullec: 5
+- Lord Mayor -> Archon: 5
+- First Councillor -> Golova: 5
+- Lord Mayor -> Tairo: 5
+- Lord Mayor -> First Consul: 5
+- Speaker of the Assembly -> Tribune of the People: 5
+- Headman -> Begim: 4
+- Reeve -> Jarl: 4
+- Reeve -> Starosta: 4
+- Headman -> Chieftain: 4
+- Mayor -> Golova: 4
+- Captain-Mayor -> Hersir: 4
+- First Councillor -> First Consul: 4
+- Lord Marshal -> Polemarch: 4
+- Reeve -> Demarch: 4
+- Mayor -> Sarpanch: 4
+- Speaker of the Assembly -> Sabhapati: 4
+- Household Elder -> Sheikh: 4
+- Speaker of the Assembly -> Lawspeaker: 4
+- Mayor -> Jarl: 3
+- Mayor -> Lawspeaker: 3
+- First Councillor -> Tairo: 3
+- Reeve -> Chieftain: 3
+- Captain-Mayor -> Centurion: 3
+- First Councillor -> Toshiyori: 3
+- Lord Marshal -> Stallari: 3
+- First Councillor -> Biy: 3
+- First Councillor -> Vergobret: 3
+- Reeve -> Mukhtar: 3
+- Lord Marshal -> Penteulu: 3
+- Lord Marshal -> Voivode: 3
+- Lord Marshal -> Tlacateccatl: 3
+- First Councillor -> Ra'is: 2
+- Headman -> Jarl: 2
+- Reeve -> Beg: 2
+- Captain-Mayor -> Senapati: 2
+- Lord Marshal -> Dux: 2
+- Doge -> Nagarsheth: 2
+- Headman -> Schultheiss: 2
+- Mayor -> Demarch: 2
+- First Councillor -> Archon: 2
+- Captain-Mayor -> Tlacateccatl: 2
+- Burgomaster -> Nagarsheth: 2
+- Doge -> Shahbandar: 2
+- Doge -> Gost: 2
+- Household Elder -> Ilama: 2
+- Mayor -> Consul: 2
+- Burgomaster -> Gost: 2
+- Lord Marshal -> Noyan: 2
+- Mayor -> Beg: 1
+- First Councillor -> Lawspeaker: 1
+- Reeve -> Mukhiya: 1
+- Captain-Mayor -> Penteulu: 1
+- Reeve -> Nanushi: 1
+- Reeve -> Calpullec: 1
+- Captain-Mayor -> Qaid: 1
+- Archmage of the Council -> Magister: 1
+- Captain-Mayor -> Polemarch: 1
+- Headman -> Beg: 1
+- Captain-Mayor -> Voivode: 1
+- First Councillor -> Consul: 1
+- First Councillor -> Burgomaster: 1
+- Lord Marshal -> Senapati: 1
+
+## (iv) After U12: leaders still holding a TODAY office word, by culture (cards; the English/Christian ones starred)
+| word | germanic | latin | celtic | arabic | norse | slavic | east_asian | mesoamerican | south_asian | steppe | greek | all |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Elder | 46 | 51 | 54 | 0 | 33 | 0 | 31 | 0 | 0 | 0 | 39 | 254 |
+| First Magnate | 12 | 6 | 10 | 0 | 11 | 0 | 17 | 12 | 0 | 8 | 13 | 89 |
+| Master of the Guilds | 11 | 9 | 8 | 0 | 12 | 0 | 11 | 14 | 0 | 8 | 8 | 81 |
+| Household Elder | 12 | 11 | 13 | 0 | 6 | 0 | 10 | 0 | 0 | 0 | 11 | 63 |
+| **Alderman** * | 0 | 3 | 4 | 5 | 6 | 3 | 5 | 2 | 0 | 5 | 6 | 39 |
+| **Burgomaster** * | 17 | 2 | 1 | 0 | 2 | 0 | 1 | 1 | 0 | 3 | 3 | 30 |
+| Warden of the Council | 2 | 1 | 2 | 3 | 1 | 0 | 1 | 1 | 4 | 2 | 2 | 19 |
+| Archmage of the Senate | 1 | 0 | 1 | 3 | 4 | 3 | 2 | 1 | 1 | 0 | 1 | 17 |
+| Headman | 0 | 8 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 16 |
+| **Lord Mayor** * | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 10 | 0 | 0 | 16 |
+| Elder Priest | 1 | 2 | 0 | 3 | 2 | 1 | 2 | 1 | 0 | 2 | 1 | 15 |
+| Speaker of the Assembly | 0 | 0 | 3 | 2 | 0 | 2 | 3 | 3 | 0 | 1 | 0 | 14 |
+| Archmage of the Council | 2 | 0 | 2 | 2 | 1 | 3 | 1 | 0 | 0 | 1 | 0 | 12 |
+| **Mayor** * | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 6 | 0 | 0 | 11 |
+| Lord Warden | 2 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 2 | 2 | 8 |
+| **Lord Burgomaster** * | 0 | 2 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 2 | 7 |
+| Lord Protector of the Faith | 0 | 0 | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 2 | 0 | 6 |
+| First Councillor | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 4 | 0 | 0 | 5 |
+| **Doge** * | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| **Reeve** * | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+
+## (iv) The English/Christian words left after U12, by tier (cards)
+| word | thorp | hamlet | village | town | city | metropolis |
+|---|---:|---:|---:|---:|---:|---:|
+| Reeve | 0 | 0 | 2 | 0 | 0 | 0 |
+| Mayor | 0 | 0 | 0 | 11 | 0 | 0 |
+| Lord Mayor | 0 | 0 | 0 | 0 | 7 | 9 |
+| Alderman | 0 | 0 | 0 | 39 | 0 | 0 |
+| Burgomaster | 0 | 0 | 0 | 21 | 6 | 3 |
+| Lord Burgomaster | 0 | 0 | 0 | 0 | 7 | 0 |
+| Doge | 0 | 0 | 0 | 0 | 0 | 2 |
+
+## A town born with NO seat-law marker (a save from before the law, regenerated): today vs wired
+towns 300; births moved 0/300 (0.0%); the law they read: v1 300

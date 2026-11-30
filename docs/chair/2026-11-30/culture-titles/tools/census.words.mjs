@@ -30,7 +30,9 @@ export const CENSUS_WORDS = Object.freeze([
   word(CHURCH, 'church'), word(CHURCH, 'churches'),
   ...['Aldermen', 'Alderman', 'Reeves?', 'Sheriff', 'Mayor', 'Lord Mayor', 'Burgess(?:es)?', 'Bailiffs?', 'Beadle', 'Squire', 'Yeoman', 'Goodman', 'Goodwife', 'Shire'].map((w) => word(CIVIC, w)),
   ...['Burgomaster', 'Lord Burgomaster', 'Doge'].map((w) => word(NATION, w)),
-  ...['monks?', 'nuns?', 'monaster(?:y|ies)', 'monastic'].map((w) => word(MONASTIC, w)),
+  ...['monks?', 'monaster(?:y|ies)', 'monastic'].map((w) => word(MONASTIC, w)),
+  // CULTURE-TITLES 2: "Dhul-Nun al-Bukhari" (an Arabic personal name) read as "nun"; a hyphen before it is a name.
+  titled(MONASTIC, 'nuns?', /(?<!-)\bnuns?\b/i),
   titled(CAL, 'Mass (the rite)', /\bMass\b(?! [A-Z])/),
   // CULTURE-TITLES 2: "Lent" read "Lent money" in every sampled line (a false hit); only the season is counted now.
   titled(CAL, 'Lent (the season)', /\b(?:during|before|after|in|through|of|for) Lent\b/),

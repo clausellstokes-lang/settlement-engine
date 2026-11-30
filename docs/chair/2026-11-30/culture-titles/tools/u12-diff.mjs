@@ -44,6 +44,15 @@ out.push(`# U12 MEASURE — C + V births, today's tree against the scratch-wired
 out.push(`towns paired ${n}; births moved (record hash) ${pct(moved, n)}; towns with a card whose role moved ${pct(rolesMoved, n)}; moved with no role moved ${onlyElsewhere}`);
 out.push(`by tier: ${TIERS.map((t) => `${t} ${pct(byTier.get(t)?.m || 0, byTier.get(t)?.n || 0)}`).join(' · ')}`);
 out.push(`by culture: ${CULTURES.map((c) => `${c} ${pct(byCulture.get(c)?.m || 0, byCulture.get(c)?.n || 0)}`).join(' · ')}`);
+// THE RIPPLE: the sections that moved with the role copies taken out (u12-births.mjs :: keys)
+const ripple = new Map(); let rippleTowns = 0;
+for (const [k, x] of a) {
+  const y = b.get(k); if (!y || !x.keys || !y.keys) continue;
+  const moved = Object.keys({ ...x.keys, ...y.keys }).filter((s) => x.keys[s] !== y.keys[s]);
+  if (moved.length) rippleTowns++;
+  for (const s of moved) ripple.set(s, (ripple.get(s) || 0) + 1);
+}
+out.push(`THE RIPPLE (sections moved with every role copy taken out: role, npc1Role, npc2Role): towns ${rippleTowns}; ${[...ripple].sort((p, q) => q[1] - p[1]).map(([s, c]) => `${s} ${c}`).join(' · ') || 'none'}`);
 out.push('');
 out.push('## The words, before -> after (cards)');
 for (const [w, c] of [...words].sort((p, q) => q[1] - p[1])) out.push(`- ${w}: ${c}`);

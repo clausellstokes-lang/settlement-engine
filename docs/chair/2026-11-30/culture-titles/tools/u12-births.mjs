@@ -51,6 +51,9 @@ for (const row of rows) {
     corpus: row.corpus, seed: row.seed, tier: t.tier, culture: resolveSettlementCulture(t) ?? null,
     law: resolveSeatLawVersion(t), government: t.powerStructure?.government ?? null,
     hash: createHash('sha256').update(JSON.stringify(t)).digest('hex').slice(0, 16), cards,
+    // the record's top-level sections, each hashed WITHOUT the keys that copy a card's role (role, npc1Role, npc2Role):
+    // a section that still moves moved for another reason (a matcher of the role word at birth: goals, secrets, ties)
+    keys: Object.fromEntries(Object.keys(t).map((k) => [k, createHash('sha256').update(JSON.stringify(t[k], (kk, v) => (kk === 'role' || kk === 'npc1Role' || kk === 'npc2Role' ? undefined : v)) ?? '').digest('hex').slice(0, 10)])),
     ...(ATTRIB ? { held: heldOf(t) } : {}),
   })}\n`);
 }
