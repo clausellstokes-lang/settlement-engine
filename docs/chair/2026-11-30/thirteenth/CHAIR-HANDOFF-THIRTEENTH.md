@@ -1274,3 +1274,21 @@ declared on proof; the writer-reach cause found before any register moves).
 removed one `createPRNG(` site); presumedThings widened: 9 rows re-keyed by hand; presumptionClasses: 5 rows
 re-keyed; each its own commit with the old/new hash table. Its merge measure: the line to the merge moves exactly
 U1∪U2∪U4's towns; 128b births 0/0, OWED 28 to 2. Its tip is next; then an Opus max reader and four shards.
+
+## 20:57 UTC: READER 124e's FINAL: DOES NOT STAND ON 47a15c909 (its record e45c71719); RULING 124e-7
+CONFIRMED good: records 1,800 of 1,800 equal; the voices' plan moves by the signed table only (players' pages
+identical); 6,678 powers × 16 shapes: 0 written twice; U3: 0 of 600 towns re-deal (base 469); the builder's reason
+for dp-city-39 right (the chair's dp-city-26 condition in 124e-5 was impossible); first paint +275/+101/+79 to the
+byte; 19 of 23 mutants killed. Shards LAND124D2 on 83a2faaa2: 12, 4, 26, 18 = 60 (a baseline).
+FINDINGS: F1 the stopper (the AI copy's name fields; 115 of 115 sampled powers born with "The"); F2 the same path
+on the rename back ("Military supply" becomes "The Guard supply", C dp-town-14); F3 a NEIGHBOUR's text rewritten by
+name (`renameFactionImpl`, C dp-town-14 to dp-town-15); F4 under `foreignSeatEnabled` the occupation lift removes a
+row and a DM-added power's card re-deals (46 tip / 23 base of 120 plants); F5 mutants M5, M8, M12 survive; F6 the
+line's own (party roster "The Q"; a carried possessive; a shared name gives two cards one id); F7 U2's tension
+rewrites a PERSON's tension lines when a power is renamed to a person's name and back (1,204 new back failures).
+THE READER ON THE CHAIR: 124e-2 too wide; 124e-3 blind to F7; 124e-4 too narrow (F4); 124e-5's condition
+impossible. ACCEPTED.
+RULING 124e-7: the AI copy becomes a second target of the record's own power cascade (as K12-S13 for the person);
+a rename reaches a neighbour only through a keyed reference; the tension follows only on a relationship whose own
+keys hold the power; M5, M8, M12 killed; F6's possessive cured or named; F4 NAMED in the limits (124e-4 amended:
+the pulse's occupation lift also shifts positions, once, under a gated feature).
