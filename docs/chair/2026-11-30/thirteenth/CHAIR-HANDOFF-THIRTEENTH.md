@@ -203,3 +203,14 @@ Each seat's start prompt is its session's first message (`list_events` on the se
   cause K8-13, 2 of 1,800); any other birth moving stops it.
 - 09:48 UTC on 2026-11-30: (the stop hook) the main checkout has NO uncommitted change (read by an explicit work tree); the hook's warning comes
   from `core.bare=true`, which waits on the owner's word.
+- 09:52 UTC on 2026-11-30: **"K8-13 CURED 15752960f"** (RENAME-BUILD 4: red 16550e2f4, the mutant red, lighting by its door 5f614133d); the
+  inventory rows, the re-scan, the order probe and the births at the new tip still owed; sent to READER 124b 2 to judge.
+- 09:52 UTC on 2026-11-30: **K12-S1, ON READER 124d's STOPPER: 124d DOES NOT STAND at ae0488ccc.** A person's rename whose NEW name holds the
+  OLD one writes a doubled or broken name into generated sentences (CONFIRMED through the real store on V dp-village-98 and
+  -99; 0 on the line): "Old Old Minghao Ma", "Minghao Ma II II", "Minghao Ma (the elder) the elder's side", "Sir Sir Daiyu
+  Li (the elder) the elder's"; of 36 such renames 14 write a wrong sentence (23 leaves) and 8 do not come back byte for
+  byte. The cause as read: two rules run in sequence over one text (`factionRename.js :: applyNpcRenameToSettlement`'s
+  goal rule; `townRename.js :: personNameRewrite`), the second finding the old name inside what the first wrote.
+  **RULED: cured before the landing:** each form rewritten once (the K2-9 shield idiom, or one pass), red first on the four
+  renames and the class with each rename back, a mutant, the whole measure and the sizes re-taken. Also MEASURED, not cured:
+  whether the line's own town rename or a power's rename has the same class ("Ford" to "Old Ford"); if so, its own unit.
