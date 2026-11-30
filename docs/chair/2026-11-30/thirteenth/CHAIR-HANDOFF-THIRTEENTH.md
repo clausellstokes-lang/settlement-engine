@@ -1099,3 +1099,15 @@ renders that copy. The chair's K12-S7 was right for the record and its premise f
 RULING K12-S9: cured at this tip. In the AI copy a card's NAME is a key and always moves; the copy is never
 returned whole; each leaf by the record's per-leaf rule; the line's own S2-class fault there not re-introduced.
 It moves src, so four shards run again on the next tip and the reader judges the delta.
+
+## 18:15 UTC: THE GIT CONFIG REPAIR, BY THE OWNER'S WORD ("Do this", quoting the chair's ask)
+In /home/user/settlement-engine/.git/config (a copy of the damaged file kept at /home/user/git-config-before-repair.bak):
+`core.bare` set false; the local `[user]` section (name Fixture, email fixture@example.test) removed; the local
+`commit.gpgsign = false` removed. Nothing else touched. After: `git status` works, the tree is clean on
+claude/intelligent-ritchie-5n2yri at db832c892 (master's tip, no commit of the session's own); the effective
+identity and signing are the machine's own again. The linked worktrees /home/user/wt/* share that config and are
+repaired with it.
+STILL THE RULE: work in the clean clones (chair2, line2, leak2). The CAUSE is not cured: master's pre-push hook
+exports GIT_DIR to the whole check (PR #74, unmerged), and an empty lane push runs the whole check too.
+NOTED, not touched: two old fixture commits ("fixture base", "packet authority") sit in the record branch's own
+history on origin from an earlier chair's incident; a history rewrite is not the chair's.
