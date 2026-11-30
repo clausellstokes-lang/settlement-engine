@@ -1,0 +1,365 @@
+distinct (face|sex|honorific|stored title): 364
+the abbot | female | Abbess | the abbess  x5  cultures:4  e.g. C/dp-town-100 Evanthia Choniates
+the abbot | male | Abbot | the abbot  x8  cultures:6  e.g. C/dp-town-118 Imad al-Dimashqi
+the alchemist | female | Alchemist | the alchemist  x12  cultures:9  e.g. C/dp-city-100 Dervla Sheridan
+the alchemist | male | Alchemist | the alchemist  x9  cultures:7  e.g. C/dp-city-103 Tao Ixim
+the alewife | female | Alewife | the alewife  x1  cultures:1  e.g. C/dp-village-0 Waltrada Lange
+the alewife | male | Brewster | the brewster  x4  cultures:4  e.g. C/dp-hamlet-110 Peadar Doherty
+the almoner | female | Almoner | the almoner  x2  cultures:2  e.g. V/dp-city-113 Wajiha al-Rumi
+the almoner | male | Almoner | the almoner  x5  cultures:4  e.g. C/dp-town-136 Demetrios Iasites
+the apothecary | female | Apothecary | the apothecary  x13  cultures:10  e.g. C/dp-city-10 Chan Moo
+the apothecary | female | Master Apothecary | the apothecary  x12  cultures:7  e.g. C/dp-town-118 Intisar al-Tabari
+the apothecary | male | Apothecary | the apothecary  x10  cultures:9  e.g. C/dp-city-100 Maolmhuire MacQuarrie
+the apothecary | male | Master Apothecary | the apothecary  x8  cultures:5  e.g. C/dp-town-100 Sarantenos Attaleiates
+the archdruid | female | Archdruid | the archdruid  x1  cultures:1  e.g. C/dp-village-111 Sawsan al-Aziz
+the arena master | female | Master of the Games | the arena master  x4  cultures:4  e.g. C/dp-metropolis-107 Yaretzi Xib
+the arena master | male | Master of the Games | the arena master  x1  cultures:1  e.g. V/dp-metropolis-124 Ghulam ibn Arabi
+the assayer | female | Assayer | the assayer  x6  cultures:4  e.g. C/dp-town-140 Tian Lu
+the assayer | male | Assayer | the assayer  x1  cultures:1  e.g. C/dp-city-105 Aischylos Laskaris
+the auctioneer | female | Auctioneer | the auctioneer  x10  cultures:7  e.g. C/dp-city-103 Lamat Kanil
+the auctioneer | male | Auctioneer | the auctioneer  x3  cultures:3  e.g. V/dp-city-102 Gorm Randversson
+the bandit contact | male | Go-Between | the bandit contact  x1  cultures:1  e.g. V/dp-hamlet-67 Ögedei Tayichi'ud
+the banker | female | Banker | the banker  x14  cultures:9  e.g. C/dp-city-10 Chimalxochitl Uc
+the banker | male | Banker | the banker  x10  cultures:8  e.g. C/dp-city-100 Veradach Farrell
+the barge master | female | Master of Barges | the barge master  x3  cultures:3  e.g. V/dp-city-10 Ermintrude Steinberg
+the barge master | male | Master of Barges | the barge master  x3  cultures:3  e.g. V/dp-city-46 Sübetei Samarkand
+the bath-keeper | female | Bath-Keeper | the bath-keeper  x15  cultures:8  e.g. C/dp-town-1 Quartica Julianus
+the bath-keeper | male | Bath-Keeper | the bath-keeper  x14  cultures:8  e.g. C/dp-town-118 Rafiq ibn Rushd
+the beast master | female | Beastmaster | the beast master  x13  cultures:7  e.g. C/dp-town-118 Hana al-Nuri
+the beast master | male | Beastmaster | the beast master  x14  cultures:10  e.g. C/dp-city-106 Vadim Krylov
+the bishop | female | Chief Priestess | the chief priestess  x7  cultures:6  e.g. C/dp-city-10 Yax Koh
+the bishop | male | Chief Priest | the chief priest  x3  cultures:2  e.g. V/dp-metropolis-106 Seosamh Reilly
+the black marketeer | female | Black Marketeer | the black marketeer  x6  cultures:5  e.g. C/dp-city-103 Ixquil Xoc
+the black marketeer | male | Black Marketeer | the black marketeer  x11  cultures:9  e.g. C/dp-city-100 Proinsias Murray
+the blade captain | female | Captain | the blade captain  x7  cultures:6  e.g. C/dp-city-101 Yue Im
+the blade captain | male | Captain | the blade captain  x4  cultures:4  e.g. C/dp-city-100 Eamon Farrell
+the bloc's speaker | female | Speaker | the bloc's speaker  x1  cultures:1  e.g. V/dp-metropolis-106 Mongfhind MacNamara
+the bloc's speaker | male | Speaker | the bloc's speaker  x3  cultures:3  e.g. C/dp-town-108 Murugan Jha
+the boat-headman | female | Boat-Master | the boat-master  x1  cultures:1  e.g. V/dp-village-103 Jiyeon Song
+the boat-headman | male | Boat-Master | the boat-headman  x1  cultures:1  e.g. V/dp-village-101 Simeon Alexios
+the boatwright | female | Boatwright | the boatwright  x5  cultures:4  e.g. V/dp-city-46 Tuyaa Yorqin
+the boatwright | male | Boatwright | the boatwright  x6  cultures:5  e.g. V/dp-town-113 Ulugh Chagatai
+the bowyer | female | Bowyer | the bowyer  x25  cultures:11  e.g. C/dp-town-136 Eirenaion Hexamilites
+the bowyer | male | Bowyer | the bowyer  x21  cultures:9  e.g. C/dp-town-118 Musa al-Hakim
+the brewer | female | Master Brewer | the brewer  x20  cultures:11  e.g. C/dp-town-100 Irene Gabalas
+the brewer | male | Master Brewer | the brewer  x14  cultures:6  e.g. C/dp-city-10 Acamapichtli Tun
+the brickmaker | female | Master Brickmaker | the brickmaker  x20  cultures:11  e.g. C/dp-village-103 Khongorzul Ongut
+the brickmaker | male | Master Brickmaker | the brickmaker  x13  cultures:8  e.g. C/dp-city-104 Qubilai Yorqin
+the caravanserai keeper | female | Host | the caravanserai keeper  x2  cultures:2  e.g. V/dp-town-145 Walun Jadaran
+the caravanserai keeper | male | Host | the caravanserai keeper  x3  cultures:3  e.g. V/dp-city-113 Husayn al-Bukhari
+the carpenter | female | Wright | the carpenter  x3  cultures:3  e.g. C/dp-hamlet-110 Aoife Doyle
+the carpenter | male | Wright | the carpenter  x1  cultures:1  e.g. C/dp-village-10 Vifil Magnusson
+the carriers' master | female | Carriers' Master | the carriers' master  x4  cultures:4  e.g. C/dp-town-140 Zhi Yamamoto
+the carriers' master | male | Carriers' Master | the carriers' master  x6  cultures:5  e.g. C/dp-town-118 Bilal ibn Ali
+the cartographer | female | Cartographer | the cartographer  x19  cultures:10  e.g. C/dp-village-101 Luitgard Lehmann
+the cartographer | male | Cartographer | the cartographer  x15  cultures:8  e.g. C/dp-town-14 Varus Macer
+the castellan | female | Constable | the castellan  x12  cultures:9  e.g. C/dp-city-106 Yelena Loginov
+the castellan | male | Constable | the castellan  x10  cultures:8  e.g. C/dp-city-100 Malcolm Murray
+the chancellor | female | Lord Chancellor | the chancellor  x4  cultures:4  e.g. C/dp-metropolis-107 Xochiquetzal Dzul
+the chancellor | male | Lord Chancellor | the chancellor  x1  cultures:1  e.g. V/dp-metropolis-124 Umar al-Rahman
+the chandler | female | Master Chandler | the chandler  x13  cultures:6  e.g. C/dp-town-118 Rabab al-Rahman
+the chandler | male | Master Chandler | the chandler  x12  cultures:8  e.g. C/dp-town-14 Pacuvius Tacitus
+the charter master | female | Chartermaster | the charter master  x10  cultures:7  e.g. C/dp-hamlet-112 Ughul Qonggirad
+the charter master | male | Chartermaster | the charter master  x5  cultures:4  e.g. C/dp-village-103 Gantulga Suldus
+the chief magistrate | female | Chief Justice | the chief magistrate  x2  cultures:2  e.g. C/dp-metropolis-105 Chunhua Sasaki
+the chief magistrate | female | Chief Magistrate | the chief magistrate  x13  cultures:10  e.g. C/dp-city-100 Una Doyle
+the chief magistrate | male | Chief Justice | the chief magistrate  x3  cultures:3  e.g. V/dp-metropolis-124 Zayn ibn Khaldun
+the chief magistrate | male | Chief Magistrate | the chief magistrate  x7  cultures:6  e.g. C/dp-city-103 Hunab Kanil
+the chronicler | female | Chronicler | the chronicler  x5  cultures:5  e.g. C/dp-city-106 Vera Fedorov
+the chronicler | male | Chronicler | the chronicler  x3  cultures:3  e.g. C/dp-city-101 Jian Kato
+the circle-keeper | female | Circle-Keeper | the circle-keeper  x1  cultures:1  e.g. V/dp-city-134 Asdis Asgersson
+the circle-keeper | male | Circle-Keeper | the circle-keeper  x2  cultures:2  e.g. V/dp-city-10 Liutgar Goldstein
+the coaching-inn keeper | female | Innkeeper | the coaching-inn keeper  x16  cultures:9  e.g. C/dp-town-136 Anna Kamytzes
+the coaching-inn keeper | male | Innkeeper | the coaching-inn keeper  x16  cultures:9  e.g. C/dp-city-100 Irial Lynch
+the cobbler | female | Cobbler | the cobbler  x12  cultures:7  e.g. C/dp-city-103 Venus Woman Dzul
+the cobbler | male | Cobbler | the cobbler  x22  cultures:11  e.g. C/dp-city-100 Gawain Ryan
+the cobbler | male | Master Cobbler | the cobbler  x1  cultures:1  e.g. C/dp-village-101 Peppo Neumann
+the college master | female | Master | the college master  x6  cultures:6  e.g. V/dp-city-113 Nawal al-Yamani
+the college master | male | Master | the college master  x8  cultures:6  e.g. C/dp-city-100 Eochaidh Treacy
+the collier | female | Collier | the collier  x15  cultures:10  e.g. C/dp-city-10 Xoc Batab
+the collier | male | Collier | the collier  x8  cultures:7  e.g. C/dp-hamlet-109 Michael Doukas
+the company captain | female | Captain | the company captain  x10  cultures:8  e.g. C/dp-city-100 Mongfhind O'Halloran
+the company captain | female | Company Captain | the company captain  x2  cultures:2  e.g. V/dp-town-19 Zixuan Zhou
+the company captain | male | Captain | the company captain  x9  cultures:6  e.g. C/dp-city-10 Ahuitzotl Zaz
+the cooper | female | Master Cooper | the cooper  x18  cultures:9  e.g. C/dp-city-100 Rónán Sweetman
+the cooper | male | Master Cooper | the cooper  x16  cultures:9  e.g. C/dp-town-140 Wen Zhao
+the council's fixer | female | Fixer | the council's fixer  x7  cultures:5  e.g. V/dp-town-104 Suha ibn Tufayl
+the council's fixer | male | Fixer | the council's fixer  x6  cultures:4  e.g. V/dp-town-101 Rashid al-Yamani
+the creditor's agent | female | Agent | the creditor's agent  x1  cultures:1  e.g. V/dp-town-104 Suhad al-Andalusi
+the crier | female | Crier | the crier  x9  cultures:5  e.g. C/dp-city-104 Mönkhtsetseg Kyrgyz
+the crier | male | Crier | the crier  x13  cultures:7  e.g. C/dp-town-118 Rashid al-Suri
+the customs collector | female | Collector | the customs collector  x10  cultures:6  e.g. C/dp-city-104 Altan-Gua Bukhara
+the customs collector | male | Collector | the customs collector  x17  cultures:9  e.g. C/dp-city-103 Nezahualcoyotl Kab
+the dairy farmer | female | Dairy Farmer | the dairy farmer  x2  cultures:2  e.g. C/dp-village-103 Enkhtuya Jadaran
+the dairy farmer | male | Dairyman | the dairy farmer  x1  cultures:1  e.g. C/dp-village-111 Sharif al-Jazari
+the dean | female | Senior Priestess | the senior priestess  x40  cultures:11  e.g. C/dp-town-14 Floria Strabo
+the dean | male | Senior Priest | the senior priest  x37  cultures:11  e.g. C/dp-town-118 Adel ibn Battuta
+the district madam | female | Madam | the district madam  x4  cultures:4  e.g. V/dp-city-102 Grima Illugason
+the district madam | male | Master | the keeper of the houses  x7  cultures:5  e.g. C/dp-city-10 Yum Zaz
+the dragon | male | Dragon | the dragon  x1  cultures:1  e.g. C/dp-metropolis-105 Gang Tang
+the dream-keeper | male | Dream-Keeper | the dream-keeper  x2  cultures:2  e.g. V/dp-metropolis-124 Abbas al-Tamimi
+the dyer | female | Master Dyer | the dyer  x14  cultures:9  e.g. C/dp-city-100 Moira O'Mahony
+the dyer | male | Master Dyer | the dyer  x13  cultures:10  e.g. C/dp-city-10 Itzcoatl Nah
+the eldest householder | female | Elder | the eldest householder  x2  cultures:2  e.g. V/dp-thorp-101 Saidhbhín Sullivan
+the enchanter | female | Enchanter | the enchanter  x3  cultures:3  e.g. C/dp-city-100 Morrigan Shaughnessy
+the enchanter | male | Enchanter | the enchanter  x8  cultures:6  e.g. C/dp-city-10 Jaguar Claw Jalach
+the exchange master | female | Master of the Exchange | the exchange master  x2  cultures:2  e.g. C/dp-metropolis-107 Yaxal Bacab
+the exchange master | male | Master of the Exchange | the exchange master  x2  cultures:2  e.g. V/dp-metropolis-106 Malcolm Flaherty
+the exchange's steward | female | Steward | the exchange's steward  x13  cultures:10  e.g. C/dp-city-10 Teyacapan Ahau
+the exchange's steward | male | Steward | the exchange's steward  x3  cultures:3  e.g. C/dp-city-100 Vortigen O'Mahony
+the fence | female | Fence | the fence  x3  cultures:2  e.g. C/dp-town-14 Floria Macer
+the fence | male | Fence | the fence  x1  cultures:1  e.g. V/dp-hamlet-79 Philipp Schneider
+the ferryman | female | Ferry Keeper | the ferry keeper  x9  cultures:6  e.g. V/dp-town-113 Tuyaa Barlas
+the ferryman | male | Ferryman | the ferryman  x7  cultures:7  e.g. V/dp-city-10 Ottmar Keller
+the first councillor | female | First Councillor | the first councillor  x1  cultures:1  e.g. V/dp-town-44 Justa Silanus
+the first councillor | male | First Councillor | the first councillor  x1  cultures:1  e.g. V/dp-town-115 Sigvald Ketilsson
+the fishmonger | female | Fishmonger | the fishmonger  x1  cultures:1  e.g. C/dp-village-101 Sophia Neumann
+the fishmonger | male | Fishmonger | the fishmonger  x1  cultures:1  e.g. C/dp-village-111 Idris al-Hassan
+the fortune teller | female | Seer | the fortune teller  x7  cultures:6  e.g. V/dp-metropolis-124 Maryam al-Mawsili
+the fortune teller | male | Seer | the fortune teller  x9  cultures:6  e.g. C/dp-town-126 Latif al-Jabbar
+the foundling-mother | female | Mother | the foundling-mother  x3  cultures:3  e.g. C/dp-city-10 Teyacapan Puc
+the foundling-mother | male | Keeper | the foundling-keeper  x9  cultures:6  e.g. C/dp-city-104 Ögedei Salji'ud
+the front man | female | Nominal Owner | the nominal owner  x13  cultures:8  e.g. C/dp-town-118 Bahija ibn Battuta
+the front man | male | Frontman | the front man  x13  cultures:7  e.g. C/dp-city-100 Declan MacBride
+the fuller | female | Master Fuller | the fuller  x13  cultures:7  e.g. C/dp-town-136 Theodora Melas
+the fuller | male | Master Fuller | the fuller  x13  cultures:8  e.g. C/dp-city-106 Marek Frolov
+the gang boss | female | Boss | the gang boss  x12  cultures:8  e.g. C/dp-town-118 Oula ibn Rushd
+the gang boss | male | Boss | the gang boss  x14  cultures:9  e.g. C/dp-town-100 Dionysios Nikerites
+the gaoler | female | Gaoler | the gaoler  x2  cultures:2  e.g. V/dp-town-101 Wajiha ibn Battuta
+the gaoler | male | Gaoler | the gaoler  x5  cultures:3  e.g. C/dp-town-126 Jibril al-Dimashqi
+the garrison commander | female | Captain | the garrison commander  x12  cultures:7  e.g. C/dp-city-100 Rónnat O'Meara
+the garrison commander | female | Commander | the garrison commander  x2  cultures:2  e.g. C/dp-metropolis-107 Hunahpu Koh
+the garrison commander | female | Prefect | the garrison commander  x1  cultures:1  e.g. C/dp-city-114 Manlia Rutilius
+the garrison commander | female | Qaid | the garrison commander  x2  cultures:1  e.g. V/dp-city-113 Duha al-Halabi
+the garrison commander | male | Captain | the garrison commander  x15  cultures:7  e.g. C/dp-city-103 Xipe Yam
+the garrison commander | male | Commander | the garrison commander  x2  cultures:2  e.g. V/dp-metropolis-106 Seamus O'Dwyer
+the garrison commander | male | Qaid | the garrison commander  x3  cultures:1  e.g. V/dp-metropolis-124 Aziz al-Fasi
+the garrison commander | male | Voivode | the garrison commander  x1  cultures:1  e.g. C/dp-city-106 Dragomir Lebedev
+the glassmaker | female | Master Glazier | the glassmaker  x10  cultures:7  e.g. C/dp-town-14 Tullia Nerva
+the glassmaker | male | Master Glazier | the glassmaker  x13  cultures:9  e.g. C/dp-town-136 Xristos Botaneiates
+the golem-master | female | Golem-Master | the golem-master  x2  cultures:2  e.g. V/dp-metropolis-116 Járnsaxa Bjornsson
+the golem-master | male | Golem-Master | the golem-master  x1  cultures:1  e.g. V/dp-metropolis-124 Samir ibn Musa
+the governor | male | Governor | the governor  x2  cultures:2  e.g. C/dp-city-101 Jae Zhang
+the granary reeve | female | Granary Keeper | the granary keeper  x23  cultures:10  e.g. C/dp-town-1 Postumia Aquila
+the granary reeve | male | Granary Keeper | the granary keeper  x29  cultures:10  e.g. C/dp-town-118 Hassan al-Yamani
+the grove elder | female | Grove-Warden | the grove elder  x4  cultures:3  e.g. C/dp-city-114 Hostidia Pacuvius
+the grove elder | male | Grove-Warden | the grove elder  x8  cultures:6  e.g. C/dp-city-103 Zuma Moo
+the guild archmage | female | Master of the Guild | the guild archmage  x3  cultures:3  e.g. V/dp-city-102 Hildr Illugason
+the guild archmage | male | Master of the Guild | the guild archmage  x11  cultures:9  e.g. C/dp-city-10 Acamapichtli Yam
+the guild's master | female | Master of the Guild | the guild's master  x3  cultures:3  e.g. V/dp-metropolis-124 Wijdan al-Karimi
+the guild's master | male | Master of the Guild | the guild's master  x2  cultures:2  e.g. C/dp-metropolis-107 Pakal Bacab
+the guildmaster of thieves | female | Guildmaster | the guildmaster of thieves  x5  cultures:4  e.g. C/dp-city-100 Brigid O'Sullivan
+the guildmaster of thieves | male | Guildmaster | the guildmaster of thieves  x1  cultures:1  e.g. V/dp-metropolis-124 Hilal al-Jazari
+the guildmaster | female | Guildmaster | the guildmaster  x1  cultures:1  e.g. V/dp-town-75 Pompeia Scaeva
+the harbour master | female | Dockmaster | the harbour master  x7  cultures:4  e.g. V/dp-metropolis-124 Rabab al-Rumi
+the harbour master | female | Master of the Harbour | the harbour master  x3  cultures:3  e.g. V/dp-city-10 Hildegard Lange
+the harbour master | male | Dockmaster | the harbour master  x2  cultures:2  e.g. V/dp-town-132 Dayaram Goswami
+the head shepherd | female | Head Shepherd | the head shepherd  x2  cultures:2  e.g. C/dp-thorp-102 Eirenaion Angelos
+the head shepherd | female | Master Shepherd | the head shepherd  x1  cultures:1  e.g. C/dp-village-107 Vira Golubev
+the head shepherd | male | Head Shepherd | the head shepherd  x2  cultures:2  e.g. C/dp-thorp-110 Shiv Ahuja
+the head shepherd | male | Master Shepherd | the head shepherd  x1  cultures:1  e.g. C/dp-village-111 Jibril al-Malik
+the headman | female | Chief | the chief  x4  cultures:3  e.g. V/dp-hamlet-105 Lingling Zhou
+the headman | female | Mukhiya | the chief  x2  cultures:1  e.g. V/dp-hamlet-10 Vandana Acharya
+the headman | female | Sheikh | the chief  x1  cultures:1  e.g. C/dp-hamlet-119 Wafa al-Aziz
+the hedge wizard | female | Hedge Wizard | the hedge wizard  x1  cultures:1  e.g. V/dp-city-134 Ljot Leidolfsson
+the hiring master | female | Hiring Master | the hiring master  x4  cultures:4  e.g. C/dp-town-106 Huitzilxochitl Puc
+the hiring master | male | Hiring Master | the hiring master  x2  cultures:2  e.g. C/dp-town-100 Achilles Doukas
+the horse-coper | male | Horse-Dealer | the horse-coper  x3  cultures:3  e.g. C/dp-village-101 Isidor Richter
+the hospital's master | female | Master | the hospital's master  x11  cultures:8  e.g. C/dp-city-100 Áine MacBride
+the hospital's master | male | Master | the hospital's master  x7  cultures:5  e.g. C/dp-city-106 Jordanka Kuznetsov
+the hospitaller | female | Infirmarian | the keeper of the sick  x4  cultures:4  e.g. C/dp-town-118 Ola al-Hassan
+the hospitaller | male | Infirmarian | the keeper of the sick  x7  cultures:6  e.g. C/dp-town-14 Moderatus Metellus
+the house boss | female | Boss | the house boss  x10  cultures:6  e.g. C/dp-town-136 Nikomedissa Hyaleas
+the house boss | male | Boss | the house boss  x15  cultures:8  e.g. C/dp-town-100 Thodoros Gregoraios
+the impresario | female | Impresario | the impresario  x3  cultures:3  e.g. V/dp-metropolis-124 Salma al-Baghdadi
+the innkeeper | female | Host | the innkeeper  x25  cultures:8  e.g. C/dp-town-118 Fariha al-Nuri
+the innkeeper | female | Landlady | the innkeeper  x15  cultures:11  e.g. C/dp-city-100 Saoirse Whelan
+the innkeeper | male | Host | the innkeeper  x27  cultures:11  e.g. C/dp-town-14 Moderatus Capito
+the innkeeper | male | Landlord | the innkeeper  x10  cultures:8  e.g. C/dp-city-103 Bakab Xul
+the jeweller | female | Master Jeweller | the jeweller  x5  cultures:4  e.g. V/dp-town-17 Fionnuala Larkin
+the jeweller | male | Master Jeweller | the jeweller  x6  cultures:5  e.g. C/dp-town-14 Pulvillus Cordus
+the killer | female | Killer | the killer  x2  cultures:2  e.g. C/dp-city-104 Zulzaga Cumans
+the killer | male | Killer | the killer  x4  cultures:4  e.g. C/dp-city-106 Filip Marković
+the lanista | female | Lanista | the lanista  x3  cultures:3  e.g. C/dp-city-101 Peiyun Tang
+the lanista | male | Lanista | the lanista  x4  cultures:4  e.g. C/dp-city-106 Ruslan Popov
+the librarian | female | Librarian | the librarian  x3  cultures:3  e.g. C/dp-metropolis-107 Tun Kin
+the librarian | male | Librarian | the librarian  x2  cultures:2  e.g. V/dp-metropolis-124 Ghulam al-Bukhari
+the lodge master | female | Lodgemaster | the lodge master  x8  cultures:7  e.g. C/dp-city-106 Olena Kovalyov
+the lodge master | male | Lodgemaster | the lodge master  x8  cultures:6  e.g. C/dp-city-10 Zuma Yam
+the lord | female | Boyarina | the lady  x1  cultures:1  e.g. C/dp-city-106 Anastasia Karpov
+the lord | female | Daimyo | the lady  x1  cultures:1  e.g. C/dp-metropolis-105 Yoshiko Suzuki
+the lord | female | Domina | the lady  x1  cultures:1  e.g. C/dp-city-114 Octavia Sabinus
+the lord | female | Emira | the lady  x4  cultures:1  e.g. V/dp-city-113 Oula al-Iraqi
+the lord | female | Lady | the lady  x2  cultures:1  e.g. V/dp-town-147 Irini Botaneiates
+the lord | female | Tlatoani | the lady  x3  cultures:1  e.g. C/dp-city-103 Owl Chan
+the lord | male | Emir | the lord  x1  cultures:1  e.g. V/dp-metropolis-124 Ahmed al-Masri
+the lord | male | Jarl | the lord  x1  cultures:1  e.g. C/dp-village-10 Ljot Gormsson
+the lord | male | Khan | the lord  x2  cultures:1  e.g. V/dp-city-128 Chinggis Merkit
+the lord | male | Lord | the lord  x1  cultures:1  e.g. C/dp-city-100 Laoghaire Kennedy
+the luxury merchant | female | Merchant Princess | the luxury merchant  x13  cultures:8  e.g. C/dp-city-103 Chimalli Xul
+the luxury merchant | male | Merchant Prince | the luxury merchant  x9  cultures:7  e.g. C/dp-city-100 Aengus Kavanagh
+the madam | female | Madam | the madam  x8  cultures:7  e.g. C/dp-city-100 Maeve Quinn
+the madam | male | Master | the keeper of the house  x9  cultures:6  e.g. C/dp-town-118 Jabir al-Rumi
+the magistrate | female | Justice | the magistrate  x7  cultures:5  e.g. C/dp-town-140 Jiangli He
+the magistrate | male | Justice | the magistrate  x13  cultures:7  e.g. C/dp-town-100 Filippos Muzalon
+the maltster | female | Master Maltster | the maltster  x1  cultures:1  e.g. C/dp-village-0 Barbara Walter
+the master baker | female | Baker | the master baker  x20  cultures:10  e.g. C/dp-town-136 Podromissa Akropolites
+the master baker | male | Baker | the master baker  x20  cultures:10  e.g. C/dp-town-14 Valens Aquila
+the master butcher | female | Butcher | the master butcher  x17  cultures:8  e.g. C/dp-town-136 Irini Makrembolites
+the master butcher | male | Butcher | the master butcher  x30  cultures:11  e.g. C/dp-town-118 Bilal al-Yamani
+the master carpenter | female | Master Wright | the master carpenter  x27  cultures:10  e.g. C/dp-town-118 Wajiha ibn Jubayr
+the master carpenter | male | Master Wright | the master carpenter  x13  cultures:9  e.g. C/dp-town-100 Georgios II Comnenus
+the master fishmonger | female | Master Fishmonger | the master fishmonger  x15  cultures:7  e.g. C/dp-town-118 Soha al-Din
+the master fishmonger | male | Master Fishmonger | the master fishmonger  x17  cultures:11  e.g. C/dp-town-100 Pavlos Chortasmenos
+the master furrier | female | Master Furrier | the master furrier  x7  cultures:6  e.g. C/dp-city-10 Yaxal Jalach
+the master furrier | male | Master Furrier | the master furrier  x5  cultures:5  e.g. C/dp-city-103 Yohualli Xiu
+the master metalworker | female | Master Metalworker | the master metalworker  x8  cultures:6  e.g. C/dp-city-103 Coatlicue Nauat
+the master metalworker | male | Master Metalworker | the master metalworker  x11  cultures:8  e.g. C/dp-city-100 Ronan O'Halloran
+the master of granaries | female | Granger | the master of granaries  x5  cultures:5  e.g. V/dp-metropolis-124 Waad al-Wahabi
+the master of granaries | female | Master of Granaries | the master of granaries  x12  cultures:9  e.g. C/dp-city-100 Muirenn MacGillivray
+the master of granaries | male | Master of Granaries | the master of granaries  x8  cultures:6  e.g. C/dp-city-10 Kisin Yax
+the master of the hunt | female | Huntmaster | the master of the hunt  x5  cultures:5  e.g. C/dp-hamlet-112 Yesülün Barlas
+the master of the hunt | male | Huntmaster | the master of the hunt  x5  cultures:5  e.g. C/dp-town-0 Wenhao Xiao
+the master shipwright | female | Shipwright | the master shipwright  x2  cultures:2  e.g. V/dp-town-44 Tertulla Silanus
+the master smith | female | Smith-master | the master smith  x21  cultures:9  e.g. C/dp-city-100 Fiona O'Sullivan
+the master smith | male | Smith-master | the master smith  x17  cultures:9  e.g. C/dp-city-101 Hyun Jang
+the master tanner | female | Tanner | the master tanner  x11  cultures:9  e.g. C/dp-town-140 Fang Nakamura
+the master tanner | male | Tanner | the master tanner  x11  cultures:7  e.g. V/dp-town-17 Illann Daly
+the master weaver | female | Master Weaver | the master weaver  x27  cultures:9  e.g. C/dp-town-136 Charis Lekapenos
+the master weaver | male | Master Weaver | the master weaver  x18  cultures:7  e.g. C/dp-town-118 Hakim al-Andalusi
+the mayor | female | Archon | the mayor  x1  cultures:1  e.g. V/dp-town-11 Manuela Melas
+the mayor | male | Lord Mayor | the mayor  x2  cultures:2  e.g. V/dp-town-7 Donal Murphy
+the message-master | female | Message-Master | the message-master  x1  cultures:1  e.g. V/dp-metropolis-124 Khulood al-Qurashi
+the message-master | male | Message-Master | the message-master  x1  cultures:1  e.g. V/dp-metropolis-116 Conan Sigvaldsson
+the midwife | female | Birth-Attendant | the midwife  x11  cultures:9  e.g. C/dp-village-101 Klara Bauer
+the midwife | male | Birth-Attendant | the midwife  x11  cultures:8  e.g. C/dp-city-100 Donal MacQuarrie
+the militia captain | male | Captain | the militia captain  x4  cultures:4  e.g. V/dp-hamlet-2 Ashoka Basu
+the miller | female | Master Miller | the miller  x51  cultures:11  e.g. C/dp-town-118 Huda al-Baghdadi
+the miller | male | Master Miller | the miller  x38  cultures:11  e.g. C/dp-town-136 Philippos Choniates
+the mine captain | female | Mine Captain | the mine captain  x1  cultures:1  e.g. C/dp-hamlet-110 Lasairfhiona Byrne
+the mine captain | female | Mine-Master | the mine captain  x7  cultures:4  e.g. C/dp-town-126 Ola al-Zahir
+the mine captain | male | Mine-Master | the mine captain  x7  cultures:6  e.g. C/dp-city-100 Eochaidh MacCarthy
+the mint master | female | Master of the Mint | the mint master  x13  cultures:9  e.g. C/dp-city-100 Scáthach Sheridan
+the mint master | male | Master of the Mint | the mint master  x8  cultures:6  e.g. C/dp-city-10 Hunab Chan
+the monarch | male | King | the monarch  x1  cultures:1  e.g. V/dp-city-113 Zayn ibn Jubayr
+the musician | male | Minstrel | the musician  x2  cultures:2  e.g. C/dp-village-0 Wigbert Weber
+the necromancer-overseer | male | Overseer | the necromancer-overseer  x1  cultures:1  e.g. V/dp-city-102 Magnus Flokason
+the network's head | female | Spymaster | the network's head  x11  cultures:8  e.g. C/dp-city-100 Órlaith MacLachlan
+the network's head | male | Spymaster | the network's head  x9  cultures:7  e.g. C/dp-city-103 Rain Nah
+the network's spider | female | Spider | the network's spider  x2  cultures:1  e.g. C/dp-city-103 Acna Yam
+the network's spider | male | Spider | the network's spider  x3  cultures:3  e.g. V/dp-city-113 Sabir al-Maghribi
+the neutrals' broker | female | Broker | the neutrals' broker  x1  cultures:1  e.g. V/dp-metropolis-106 Sadhbh Kavanagh
+the outfitter | female | Outfitter | the outfitter  x7  cultures:5  e.g. C/dp-city-103 Coatlicue Puc
+the outfitter | male | Outfitter | the outfitter  x9  cultures:7  e.g. C/dp-city-10 Zaachila Kakupacal
+the outlaw host | female | Outlaw Chief | the outlaw host  x1  cultures:1  e.g. V/dp-thorp-103 Clodia Maximus
+the pawnbroker | female | Pawnmaster | the pawnbroker  x8  cultures:5  e.g. C/dp-city-10 Dzizib Chan
+the pawnbroker | male | Pawnmaster | the pawnbroker  x6  cultures:4  e.g. C/dp-town-126 Latif al-Amin
+the peat-reeve | female | Peat-Master | the peat-master  x1  cultures:1  e.g. C/dp-hamlet-112 Ariun Naiman
+the peat-reeve | male | Peat-Master | the peat-master  x2  cultures:2  e.g. C/dp-hamlet-109 Manouel Alexios
+the pit boss | female | Pit Boss | the pit boss  x5  cultures:4  e.g. V/dp-city-102 Böðvildr Raudsson
+the pit boss | male | Pit Boss | the pit boss  x8  cultures:6  e.g. C/dp-city-100 Seamus Roche
+the post's master | female | Master of the Post | the post's master  x4  cultures:3  e.g. C/dp-town-126 Samira al-Suri
+the post's master | male | Master of the Post | the post's master  x8  cultures:7  e.g. C/dp-town-140 Min Wei
+the postmaster | female | Master of the Post | the postmaster  x7  cultures:7  e.g. V/dp-city-113 Maha ibn Tufayl
+the postmaster | male | Master of the Post | the postmaster  x10  cultures:7  e.g. C/dp-town-140 Daisuke Zhou
+the potter | female | Master Potter | the potter  x15  cultures:8  e.g. C/dp-town-14 Pompeia Bassus
+the potter | male | Master Potter | the potter  x29  cultures:11  e.g. C/dp-town-100 Michail Laskaris
+the priest | female | Imam | the priest  x1  cultures:1  e.g. C/dp-village-111 Rand al-Hassan
+the priest | female | Priestess | the priest  x5  cultures:4  e.g. C/dp-village-0 Wilhelmina Huber
+the priest | female | Purohit | the priest  x1  cultures:1  e.g. C/dp-village-127 Shakuntala Khanna
+the priest | female | Shaman | the priest  x1  cultures:1  e.g. C/dp-village-103 Zolzaya Ongirad
+the priest | male | Druid | the priest  x1  cultures:1  e.g. C/dp-village-102 Daigh Gallagher
+the priest | male | Godi | the priest  x1  cultures:1  e.g. C/dp-village-10 Raud Njálsson
+the priest | male | Priest | the priest  x1  cultures:1  e.g. C/dp-village-107 Egor Karpov
+the priest | male | Tlamacazqui | the priest  x1  cultures:1  e.g. V/dp-village-100 Ome Koh
+the printer | female | Printer | the printer  x4  cultures:4  e.g. C/dp-town-118 Asma ibn Ali
+the printer | male | Printer | the printer  x7  cultures:5  e.g. C/dp-city-101 Hao Guo
+the prison warden | female | Warden | the prison warden  x7  cultures:5  e.g. C/dp-city-106 Rumena Kuznetsov
+the prison warden | male | Warden | the prison warden  x12  cultures:9  e.g. C/dp-city-100 Rory O'Leary
+the quarry master | female | Quarrymaster | the quarry master  x9  cultures:7  e.g. C/dp-city-10 Muluc Xiu
+the quarry master | male | Quarrymaster | the quarry master  x10  cultures:6  e.g. C/dp-town-136 Kyr Makrembolites
+the reeve | female | Overseer | the overseer  x2  cultures:2  e.g. C/dp-thorp-102 Konstantina Bryennios
+the reeve | male | Overseer | the overseer  x2  cultures:2  e.g. C/dp-thorp-127 Cuauhtli Balam
+the rookery boss | female | Boss | the rookery boss  x1  cultures:1  e.g. V/dp-city-128 Alaqai Önggirad
+the rookery boss | male | Boss | the rookery boss  x3  cultures:2  e.g. C/dp-city-103 Huitzil Tzuc
+the ropemaker | female | Master Roper | the ropemaker  x17  cultures:10  e.g. C/dp-town-118 Wijdan ibn Rashid
+the ropemaker | male | Master Roper | the ropemaker  x7  cultures:6  e.g. C/dp-city-103 Balam Bacab
+the sage | female | Sage | the sage  x9  cultures:7  e.g. C/dp-city-100 Olwen MacMillan
+the sage | male | Sage | the sage  x8  cultures:6  e.g. C/dp-city-10 Acatl Holpop
+the salt master | female | Saltmaster | the salt master  x5  cultures:4  e.g. V/dp-city-46 Selmeg Mangghud
+the salt master | male | Saltmaster | the salt master  x6  cultures:4  e.g. V/dp-city-10 Klaus Engel
+the sawyer | female | Master Sawyer | the sawyer  x10  cultures:8  e.g. C/dp-city-100 Mugain O'Mahony
+the sawyer | male | Master Sawyer | the sawyer  x20  cultures:10  e.g. C/dp-village-101 Viktor Müller
+the scribe | female | Scribe | the scribe  x1  cultures:1  e.g. C/dp-village-127 Saraswati Basu
+the scribe | male | Scribe | the scribe  x1  cultures:1  e.g. C/dp-village-0 Dietmar Lange
+the scroll scribe | female | Scribe | the scroll scribe  x6  cultures:6  e.g. V/dp-city-113 Arwa al-Yamani
+the scroll scribe | male | Scribe | the scroll scribe  x8  cultures:6  e.g. C/dp-city-100 Teague Ward
+the senior abbot | female | Abbess | the senior abbess  x9  cultures:7  e.g. C/dp-city-10 Huana Nah
+the senior abbot | male | Abbot | the senior abbot  x10  cultures:7  e.g. C/dp-city-103 Jaguar Zam
+the senior charter master | female | Chartermaster | the senior charter master  x6  cultures:4  e.g. C/dp-city-104 Zolzaya Nogai
+the senior charter master | male | Chartermaster | the senior charter master  x16  cultures:10  e.g. C/dp-city-100 Veradach Ward
+the senior craft-guild master | female | Guildmaster | the senior craft-guild master  x39  cultures:11  e.g. C/dp-town-14 Plotina Nero
+the senior craft-guild master | female | Master of the Guild | the senior craft-guild master  x3  cultures:3  e.g. C/dp-metropolis-107 Dzizib Maceual
+the senior craft-guild master | male | Guildmaster | the senior craft-guild master  x33  cultures:9  e.g. C/dp-town-118 Ghulam al-Suri
+the senior craft-guild master | male | Master of the Guild | the senior craft-guild master  x2  cultures:2  e.g. V/dp-metropolis-124 Kamil al-Najdi
+the senior guild master | female | Master of the Guild | the senior guild master  x17  cultures:7  e.g. C/dp-town-140 Hyunji Lin
+the senior guild master | female | Warden of the Guild | the senior guild master  x9  cultures:6  e.g. C/dp-city-104 Vangchug Ghaznavid
+the senior guild master | male | Master of the Guild | the senior guild master  x17  cultures:9  e.g. C/dp-town-118 Farid al-Basri
+the senior guild master | male | Warden of the Guild | the senior guild master  x10  cultures:7  e.g. C/dp-city-100 Naoise Treacy
+the skydock master | female | Skydock Master | the skydock master  x1  cultures:1  e.g. V/dp-metropolis-116 Asdis Ragnarsson
+the skydock master | male | Skydock Master | the skydock master  x1  cultures:1  e.g. V/dp-metropolis-124 Laith al-Qadir
+the smelt master | female | Master Smelter | the smelt master  x17  cultures:10  e.g. C/dp-town-136 Eleni Melas
+the smelt master | male | Master Smelter | the smelt master  x13  cultures:8  e.g. C/dp-town-140 Tianhao Dong
+the smith | female | Blacksmith | the smith  x1  cultures:1  e.g. C/dp-village-107 Natasha Fedorov
+the smith | male | Blacksmith | the smith  x2  cultures:2  e.g. C/dp-village-101 Wolfhard Zimmermann
+the smuggler | female | Smuggler | the smuggler  x3  cultures:3  e.g. C/dp-hamlet-112 Vangchug Kiyad
+the smuggler | male | Smuggler | the smuggler  x2  cultures:2  e.g. V/dp-town-101 Qasim al-Yamani
+the stable keeper | female | Stablekeeper | the stable keeper  x2  cultures:2  e.g. C/dp-hamlet-110 Caoimhe MacCarthy
+the stable keeper | male | Stablekeeper | the stable keeper  x2  cultures:2  e.g. C/dp-village-0 Gebhard Koch
+the stable master | female | Stablemaster | the stable master  x12  cultures:8  e.g. C/dp-town-14 Octavia Aurelius
+the stable master | male | Stablemaster | the stable master  x12  cultures:9  e.g. C/dp-city-106 Andrei Zhukov
+the tailor | female | Tailor | the tailor  x10  cultures:7  e.g. C/dp-town-140 Huilan Ma
+the tailor | male | Tailor | the tailor  x27  cultures:11  e.g. C/dp-town-136 Kyr Kataphloron
+the tanner | female | Tanner | the tanner  x14  cultures:9  e.g. C/dp-city-10 Xib Batab
+the tanner | male | Tanner | the tanner  x16  cultures:9  e.g. C/dp-town-118 Arif ibn Ali
+the tavern keeper | female | Host | the tavern keeper  x35  cultures:10  e.g. C/dp-town-118 Iman al-Hakim
+the tavern keeper | male | Host | the tavern keeper  x17  cultures:9  e.g. C/dp-town-126 Daud ibn Jubayr
+the thatcher | female | Master Thatcher | the thatcher  x1  cultures:1  e.g. C/dp-village-107 Karolina Aleksandrov
+the theatre manager | female | Manager | the theatre manager  x9  cultures:6  e.g. C/dp-city-100 Vénus Reilly
+the theatre manager | female | Theatre Manager | the theatre manager  x2  cultures:2  e.g. V/dp-metropolis-124 Reem al-Hakim
+the theatre manager | male | Manager | the theatre manager  x8  cultures:5  e.g. C/dp-city-101 Zong Tanaka
+the theatre manager | male | Theatre Manager | the theatre manager  x3  cultures:3  e.g. C/dp-metropolis-107 Rain Zuyua
+the toll-keeper | female | Toll-Keeper | the toll-keeper  x15  cultures:10  e.g. C/dp-town-100 Evdokia Melas
+the toll-keeper | male | Toll-Keeper | the toll-keeper  x13  cultures:7  e.g. C/dp-village-101 Berenger Neumann
+the troupe leader | female | Troupe Leader | the troupe leader  x6  cultures:3  e.g. C/dp-town-100 Angelina Bryennios
+the troupe leader | male | Troupe Leader | the troupe leader  x5  cultures:5  e.g. C/dp-town-140 Hao Yoshida
+the undercity boss | female | Boss | the undercity boss  x1  cultures:1  e.g. V/dp-metropolis-124 Umayma al-Nuri
+the undercity boss | male | Boss | the undercity boss  x2  cultures:2  e.g. C/dp-metropolis-105 Sheng Yamazaki
+the vintner | female | Master Vintner | the vintner  x10  cultures:8  e.g. C/dp-city-103 Ahulane Kakupacal
+the vintner | male | Master Vintner | the vintner  x15  cultures:8  e.g. C/dp-town-140 Kang Lu
+the warden | female | Warden | the warden  x2  cultures:1  e.g. C/dp-town-126 Layla al-Zahir
+the warden | male | Warden | the warden  x1  cultures:1  e.g. V/dp-town-11 Filippos Akropolites
+the warehouse factor | female | Factor | the warehouse factor  x22  cultures:10  e.g. C/dp-town-118 Haneen al-Nuri
+the warehouse factor | male | Factor | the warehouse factor  x17  cultures:9  e.g. C/dp-city-103 Xochitl Puc
+the watch captain | female | Captain | the watch captain  x25  cultures:9  e.g. C/dp-town-118 Zara ibn Jubayr
+the watch captain | female | Tribune | the watch captain  x2  cultures:1  e.g. C/dp-town-14 Tertulla Aurelius
+the watch captain | male | Captain | the watch captain  x21  cultures:8  e.g. C/dp-town-136 Kyriakos Kalojan
+the watch captain | male | Tribune | the watch captain  x4  cultures:1  e.g. C/dp-town-1 Plancus Denter
+the watch commander | female | Commander of the Watch | the watch commander  x12  cultures:9  e.g. C/dp-city-100 Liber MacGillivray
+the watch commander | female | Prefect | the watch commander  x1  cultures:1  e.g. C/dp-city-114 Floria Geta
+the watch commander | male | Commander of the Watch | the watch commander  x12  cultures:7  e.g. C/dp-city-10 Chan Chan
+the watcher | female | Watcher | the watcher  x2  cultures:2  e.g. C/dp-city-10 Rain Lahun
+the watcher | male | Watcher | the watcher  x3  cultures:3  e.g. C/dp-city-100 Owen Gallagher
+the waystation keeper | female | Host | the waystation keeper  x2  cultures:2  e.g. V/dp-village-100 Imix Moo
+the wharfinger | female | Wharfinger | the wharfinger  x11  cultures:7  e.g. V/dp-metropolis-124 Iman ibn Umar
+the wharfinger | male | Wharfinger | the wharfinger  x7  cultures:6  e.g. V/dp-city-10 Tobias Brauer
+the whisper broker | female | Broker | the whisper broker  x7  cultures:5  e.g. C/dp-city-100 Inghean MacEwan
+the whisper broker | male | Broker | the whisper broker  x5  cultures:5  e.g. C/dp-city-104 Abaqa Olqunu'ud
+the wildfowler | female | Wildfowler | the wildfowler  x1  cultures:1  e.g. C/dp-village-101 Kunizza Hoffmann
+the wildfowler | male | Wildfowler | the wildfowler  x1  cultures:1  e.g. C/dp-village-103 Möngke Noyakin
+the wizard | female | Wizard | the wizard  x1  cultures:1  e.g. V/dp-town-102 Therese Walter
+the wizard | male | Wizard | the wizard  x5  cultures:4  e.g. C/dp-city-104 Güchlüg Oirat
+the woodcarver | female | Master Carver | the woodcarver  x9  cultures:5  e.g. C/dp-city-100 Muirenn Clifford
+the woodcarver | male | Master Carver | the woodcarver  x8  cultures:6  e.g. C/dp-city-101 Xiao Yoshida
+the workhouse master | female | Master of the Workhouse | the workhouse master  x7  cultures:6  e.g. C/dp-town-140 Fang Xie
+the workhouse master | male | Master of the Workhouse | the workhouse master  x6  cultures:5  e.g. C/dp-city-10 Atl Ucan

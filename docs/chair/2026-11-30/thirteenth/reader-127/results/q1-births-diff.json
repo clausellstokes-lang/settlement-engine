@@ -1,0 +1,338 @@
+{
+ "born": {
+  "moved": 1107,
+  "phraseOnly": 1062,
+  "govOnly": 2,
+  "beyond": 43,
+  "beyondGov": 43,
+  "beyondNoGov": 0,
+  "beyondNoGovTowns": [],
+  "beyondGovTowns": [
+   {
+    "seed": "V/dp-city-128",
+    "n": 423,
+    "gov": 39,
+    "phrase": 14
+   },
+   {
+    "seed": "V/dp-city-134",
+    "n": 459,
+    "gov": 43,
+    "phrase": 2
+   },
+   {
+    "seed": "V/dp-city-136",
+    "n": 5,
+    "gov": 39,
+    "phrase": 2
+   },
+   {
+    "seed": "V/dp-city-2",
+    "n": 659,
+    "gov": 42,
+    "phrase": 6
+   },
+   {
+    "seed": "V/dp-city-20",
+    "n": 492,
+    "gov": 41,
+    "phrase": 2
+   },
+   {
+    "seed": "V/dp-city-35",
+    "n": 149,
+    "gov": 42,
+    "phrase": 2
+   },
+   {
+    "seed": "V/dp-city-46",
+    "n": 903,
+    "gov": 71,
+    "phrase": 8
+   },
+   {
+    "seed": "V/dp-city-69",
+    "n": 666,
+    "gov": 69,
+    "phrase": 2
+   },
+   {
+    "seed": "V/dp-town-101",
+    "n": 291,
+    "gov": 42,
+    "phrase": 9
+   },
+   {
+    "seed": "V/dp-town-104",
+    "n": 475,
+    "gov": 21,
+    "phrase": 6
+   },
+   {
+    "seed": "V/dp-town-106",
+    "n": 688,
+    "gov": 26,
+    "phrase": 6
+   },
+   {
+    "seed": "V/dp-town-11",
+    "n": 463,
+    "gov": 42,
+    "phrase": 4
+   },
+   {
+    "seed": "V/dp-town-115",
+    "n": 327,
+    "gov": 22,
+    "phrase": 8
+   },
+   {
+    "seed": "V/dp-town-12",
+    "n": 422,
+    "gov": 29,
+    "phrase": 6
+   },
+   {
+    "seed": "V/dp-town-121",
+    "n": 211,
+    "gov": 23,
+    "phrase": 8
+   },
+   {
+    "seed": "V/dp-town-123",
+    "n": 473,
+    "gov": 14,
+    "phrase": 6
+   },
+   {
+    "seed": "V/dp-town-125",
+    "n": 133,
+    "gov": 43,
+    "phrase": 6
+   },
+   {
+    "seed": "V/dp-town-13",
+    "n": 258,
+    "gov": 20,
+    "phrase": 6
+   },
+   {
+    "seed": "V/dp-town-132",
+    "n": 549,
+    "gov": 27,
+    "phrase": 3
+   },
+   {
+    "seed": "V/dp-town-145",
+    "n": 255,
+    "gov": 16,
+    "phrase": 7
+   },
+   {
+    "seed": "V/dp-town-147",
+    "n": 162,
+    "gov": 41,
+    "phrase": 5
+   },
+   {
+    "seed": "V/dp-town-19",
+    "n": 315,
+    "gov": 41,
+    "phrase": 4
+   },
+   {
+    "seed": "V/dp-town-26",
+    "n": 147,
+    "gov": 25,
+    "phrase": 6
+   },
+   {
+    "seed": "V/dp-town-36",
+    "n": 216,
+    "gov": 22,
+    "phrase": 4
+   },
+   {
+    "seed": "V/dp-town-41",
+    "n": 2,
+    "gov": 29,
+    "phrase": 9
+   },
+   {
+    "seed": "V/dp-town-44",
+    "n": 187,
+    "gov": 36,
+    "phrase": 9
+   },
+   {
+    "seed": "V/dp-town-46",
+    "n": 3,
+    "gov": 32,
+    "phrase": 9
+   },
+   {
+    "seed": "V/dp-town-47",
+    "n": 165,
+    "gov": 32,
+    "phrase": 8
+   },
+   {
+    "seed": "V/dp-town-49",
+    "n": 201,
+    "gov": 37,
+    "phrase": 7
+   },
+   {
+    "seed": "V/dp-town-50",
+    "n": 3,
+    "gov": 28,
+    "phrase": 12
+   },
+   {
+    "seed": "V/dp-town-55",
+    "n": 127,
+    "gov": 29,
+    "phrase": 7
+   },
+   {
+    "seed": "V/dp-town-57",
+    "n": 138,
+    "gov": 24,
+    "phrase": 6
+   },
+   {
+    "seed": "V/dp-town-64",
+    "n": 597,
+    "gov": 34,
+    "phrase": 2
+   },
+   {
+    "seed": "V/dp-town-67",
+    "n": 908,
+    "gov": 37,
+    "phrase": 5
+   },
+   {
+    "seed": "V/dp-town-7",
+    "n": 312,
+    "gov": 27,
+    "phrase": 7
+   },
+   {
+    "seed": "V/dp-town-75",
+    "n": 347,
+    "gov": 26,
+    "phrase": 5
+   },
+   {
+    "seed": "V/dp-town-80",
+    "n": 279,
+    "gov": 23,
+    "phrase": 3
+   },
+   {
+    "seed": "V/dp-town-87",
+    "n": 808,
+    "gov": 29,
+    "phrase": 2
+   },
+   {
+    "seed": "V/dp-town-89",
+    "n": 194,
+    "gov": 24,
+    "phrase": 6
+   },
+   {
+    "seed": "V/dp-town-92",
+    "n": 232,
+    "gov": 33,
+    "phrase": 8
+   },
+   {
+    "seed": "V/dp-town-94",
+    "n": 205,
+    "gov": 24,
+    "phrase": 2
+   },
+   {
+    "seed": "V/dp-town-96",
+    "n": 594,
+    "gov": 40,
+    "phrase": 4
+   },
+   {
+    "seed": "V/dp-town-98",
+    "n": 423,
+    "gov": 50,
+    "phrase": 7
+   }
+  ],
+  "phraseTowns": []
+ },
+ "stamp": {
+  "moved": 384,
+  "faithOnly": 281,
+  "phraseOnly": 92,
+  "other": 11,
+  "otherTowns": [
+   "V/dp-city-136",
+   "V/dp-city-35",
+   "V/dp-city-69",
+   "V/dp-town-106",
+   "V/dp-town-115",
+   "V/dp-town-13",
+   "V/dp-town-134",
+   "V/dp-town-64",
+   "V/dp-town-80",
+   "V/dp-town-87",
+   "V/dp-town-89"
+  ]
+ },
+ "holdsGov": [
+  "V/dp-city-128",
+  "V/dp-city-134",
+  "V/dp-city-136",
+  "V/dp-city-2",
+  "V/dp-city-20",
+  "V/dp-city-35",
+  "V/dp-city-46",
+  "V/dp-city-69",
+  "V/dp-town-101",
+  "V/dp-town-104",
+  "V/dp-town-106",
+  "V/dp-town-11",
+  "V/dp-town-115",
+  "V/dp-town-12",
+  "V/dp-town-121",
+  "V/dp-town-123",
+  "V/dp-town-125",
+  "V/dp-town-13",
+  "V/dp-town-132",
+  "V/dp-town-134",
+  "V/dp-town-145",
+  "V/dp-town-147",
+  "V/dp-town-19",
+  "V/dp-town-26",
+  "V/dp-town-36",
+  "V/dp-town-41",
+  "V/dp-town-44",
+  "V/dp-town-46",
+  "V/dp-town-47",
+  "V/dp-town-49",
+  "V/dp-town-50",
+  "V/dp-town-55",
+  "V/dp-town-57",
+  "V/dp-town-59",
+  "V/dp-town-64",
+  "V/dp-town-67",
+  "V/dp-town-7",
+  "V/dp-town-75",
+  "V/dp-town-80",
+  "V/dp-town-87",
+  "V/dp-town-89",
+  "V/dp-town-92",
+  "V/dp-town-94",
+  "V/dp-town-96",
+  "V/dp-town-98"
+ ]
+}

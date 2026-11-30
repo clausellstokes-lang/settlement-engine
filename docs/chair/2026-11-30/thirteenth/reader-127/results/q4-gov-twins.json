@@ -1,0 +1,331 @@
+{
+ "pairs": 45,
+ "differing": 17,
+ "byTab": {
+  "views Summary/Foundations": 4,
+  "views Systems/Power": 13,
+  "views World/NPCs": 1,
+  "views World/Traditions": 1,
+  "shareViews Summary/Foundations": 4,
+  "views Summary/Overview": 6,
+  "views Systems/Defense": 2,
+  "views Summary/Crisis": 1
+ },
+ "examples": [
+  {
+   "t": "V/dp-city-134",
+   "k": "views Summary/Foundations",
+   "onlyA": [
+    "Law & orderStrained"
+   ],
+   "onlyB": [
+    "Law & orderAdequate"
+   ]
+  },
+  {
+   "t": "V/dp-city-134",
+   "k": "views Systems/Power",
+   "onlyA": [
+    "“We pay as much as anyone and get no say.”",
+    "Verdandi Haraldsson, the castellan",
+    "“Those of us who ask questions get told to be quiet.”",
+    "Walpurga Karason, the garrison commander"
+   ],
+   "onlyB": [
+    "“Nobody says what they think of the ⟦g_eccl⟧, not out loud.”",
+    "Lofn Asgautsson, the apothecary",
+    "“Nobody asks us anything.”",
+    "Orm Ulfsson, the lodge master"
+   ]
+  },
+  {
+   "t": "V/dp-city-134",
+   "k": "views World/NPCs",
+   "onlyA": [],
+   "onlyB": [
+    "“Staying open through all this gets a place talked about.”",
+    "Walpurga Karason, the garrison commander"
+   ]
+  },
+  {
+   "t": "V/dp-city-134",
+   "k": "views World/Traditions",
+   "onlyA": [
+    "“Quietest night of the year.”",
+    "Orm Ulfsson, the lodge master"
+   ],
+   "onlyB": [
+    "“A night without work means a busier morning.”",
+    "Asa Bjarnarson, the sage"
+   ]
+  },
+  {
+   "t": "V/dp-city-134",
+   "k": "shareViews Summary/Foundations",
+   "onlyA": [
+    "Law & orderStrained"
+   ],
+   "onlyB": [
+    "Law & orderAdequate"
+   ]
+  },
+  {
+   "t": "V/dp-city-136",
+   "k": "views Summary/Overview",
+   "onlyA": [
+    "Greek-inspired: built around the agora, on hillside ground, and run by civic association. Governed by ⟦g_eccl⟧ · Tense (monster pressure from surrounding region)"
+   ],
+   "onlyB": [
+    "Greek-inspired: built around the agora, on hillside ground. Governed by ⟦g_eccl⟧ · Tense (monster pressure from surrounding region)"
+   ]
+  },
+  {
+   "t": "V/dp-city-136",
+   "k": "views Systems/Power",
+   "onlyA": [],
+   "onlyB": [
+    "“What was taken was never paid back.”",
+    "Hypatia Argyros, the master smith"
+   ]
+  },
+  {
+   "t": "V/dp-city-2",
+   "k": "views Summary/Overview",
+   "onlyA": [],
+   "onlyB": [
+    "Moderate day to day; the law is strong."
+   ]
+  },
+  {
+   "t": "V/dp-city-2",
+   "k": "views Summary/Foundations",
+   "onlyA": [
+    "Law & orderAdequate"
+   ],
+   "onlyB": [
+    "Law & orderSurplus"
+   ]
+  },
+  {
+   "t": "V/dp-city-2",
+   "k": "views Systems/Power",
+   "onlyA": [
+    "“People who cross them don't get much help afterwards.”",
+    "Wolfger Fischbach, the beast master"
+   ],
+   "onlyB": []
+  },
+  {
+   "t": "V/dp-city-2",
+   "k": "views Systems/Defense",
+   "onlyA": [],
+   "onlyB": [
+    "Moderate day to day; the law is strong."
+   ]
+  },
+  {
+   "t": "V/dp-city-2",
+   "k": "shareViews Summary/Foundations",
+   "onlyA": [
+    "Law & orderAdequate"
+   ],
+   "onlyB": [
+    "Law & orderSurplus"
+   ]
+  },
+  {
+   "t": "V/dp-city-20",
+   "k": "views Systems/Power",
+   "onlyA": [
+    "“The best jobs go to those close to the ones in charge.”",
+    "Megingoz Huber, the dyer"
+   ],
+   "onlyB": []
+  },
+  {
+   "t": "V/dp-city-35",
+   "k": "views Summary/Foundations",
+   "onlyA": [
+    "Law & orderAdequate"
+   ],
+   "onlyB": [
+    "Law & orderSurplus"
+   ]
+  },
+  {
+   "t": "V/dp-city-35",
+   "k": "shareViews Summary/Foundations",
+   "onlyA": [
+    "Law & orderAdequate"
+   ],
+   "onlyB": [
+    "Law & orderSurplus"
+   ]
+  },
+  {
+   "t": "V/dp-city-46",
+   "k": "views Summary/Overview",
+   "onlyA": [],
+   "onlyB": [
+    "Moderate day to day; the law is strong."
+   ]
+  },
+  {
+   "t": "V/dp-city-46",
+   "k": "views Summary/Foundations",
+   "onlyA": [
+    "Law & orderAdequate"
+   ],
+   "onlyB": [
+    "Law & orderSurplus"
+   ]
+  },
+  {
+   "t": "V/dp-city-46",
+   "k": "views Systems/Power",
+   "onlyA": [
+    "“We'll see how things stand after the next change.”",
+    "Yesukhei Besud, the senior charter master"
+   ],
+   "onlyB": [
+    "“Few would dare argue with a ruling, even a bad one.”",
+    "Sorghaghtani Kereit, the chandler"
+   ]
+  },
+  {
+   "t": "V/dp-city-46",
+   "k": "views Systems/Defense",
+   "onlyA": [],
+   "onlyB": [
+    "Moderate day to day; the law is strong."
+   ]
+  },
+  {
+   "t": "V/dp-city-46",
+   "k": "shareViews Summary/Foundations",
+   "onlyA": [
+    "Law & orderAdequate"
+   ],
+   "onlyB": [
+    "Law & orderSurplus"
+   ]
+  },
+  {
+   "t": "V/dp-city-69",
+   "k": "views Summary/Overview",
+   "onlyA": [
+    "Greek-inspired; people here live in a place built around the agora, on riverside ground, and run by civic association. Governed by ⟦g_eccl⟧ · Shaken — nobody trusts those in charge; monsters on the roads"
+   ],
+   "onlyB": [
+    "Greek-inspired; people here live in a place built around the agora, on riverside ground. Governed by ⟦g_eccl⟧ · Shaken — nobody trusts those in charge; monsters on the roads"
+   ]
+  },
+  {
+   "t": "V/dp-town-11",
+   "k": "views Summary/Crisis",
+   "onlyA": [
+    "“At night families sit together, so nobody's alone.”",
+    "Dimitra Doukas, ⟦dean⟧"
+   ],
+   "onlyB": []
+  },
+  {
+   "t": "V/dp-town-13",
+   "k": "views Systems/Power",
+   "onlyA": [
+    "“They still take their share first, every time.”",
+    "Nalini Pandey, the innkeeper"
+   ],
+   "onlyB": [
+    "“Old wrongs like that tend to come out again.”",
+    "Gopal Banerjee, the apothecary"
+   ]
+  },
+  {
+   "t": "V/dp-town-134",
+   "k": "views Summary/Overview",
+   "onlyA": [
+    "Greek-inspired. Ask about the place and you are told it is built around the agora, in forest country, and run by civic association. Governed by ⟦g_church⟧ · Stable"
+   ],
+   "onlyB": [
+    "Greek-inspired. Ask about the place and you are told it is built around the agora, in forest country. Governed by ⟦g_church⟧ · Stable"
+   ]
+  },
+  {
+   "t": "V/dp-town-134",
+   "k": "views Systems/Power",
+   "onlyA": [],
+   "onlyB": [
+    "“Changing who's in charge would cost more than it's worth.”",
+    "Pavlos Hyaleas, the apothecary"
+   ]
+  },
+  {
+   "t": "V/dp-town-145",
+   "k": "views Systems/Power",
+   "onlyA": [],
+   "onlyB": [
+    "“People still help each other, whatever the people in charge say.”",
+    "Arslankhan Kiyad, the senior guild master"
+   ]
+  },
+  {
+   "t": "V/dp-town-55",
+   "k": "views Systems/Power",
+   "onlyA": [
+    "“Who takes over after this lot hasn't been said.”",
+    "Hari Mehta, the wizard"
+   ],
+   "onlyB": []
+  },
+  {
+   "t": "V/dp-town-59",
+   "k": "views Systems/Power",
+   "onlyA": [],
+   "onlyB": [
+    "“A ruling costs a day's wait, and it sticks.”",
+    "Naoise Larkin, the apothecary"
+   ]
+  },
+  {
+   "t": "V/dp-town-64",
+   "k": "views Systems/Power",
+   "onlyA": [
+    "“Changing who's in charge would cost more than it's worth.”",
+    "Fatima ibn Jubayr, the woodcarver"
+   ],
+   "onlyB": []
+  },
+  {
+   "t": "V/dp-town-87",
+   "k": "views Summary/Overview",
+   "onlyA": [
+    "Greek-inspired, and it shows: built around the agora, on riverside ground, and run by civic association. Governed by ⟦g_church⟧ · Ordered (strong military presence)"
+   ],
+   "onlyB": [
+    "Greek-inspired, and it shows: built around the agora, on riverside ground. Governed by ⟦g_church⟧ · Ordered (strong military presence)"
+   ]
+  },
+  {
+   "t": "V/dp-town-89",
+   "k": "views Systems/Power",
+   "onlyA": [
+    "“People obey, but nobody says whether they think it's right.”",
+    "Zaid al-Tabari, the senior craft-guild master"
+   ],
+   "onlyB": [
+    "“People sort out their own troubles now, without asking the people in charge.”",
+    "Nureddin ibn Battuta, the carriers' master"
+   ]
+  },
+  {
+   "t": "V/dp-town-98",
+   "k": "views Systems/Power",
+   "onlyA": [],
+   "onlyB": [
+    "“Taxes get paid on time here, without a fuss.”",
+    "Katla Dagsson, the carriers' master"
+   ]
+  }
+ ]
+}
