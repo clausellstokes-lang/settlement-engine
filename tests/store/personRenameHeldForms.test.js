@@ -26,6 +26,7 @@ beforeAll(async () => {
   await loadGenerationLawPayloads();
   born.town2 = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
   born.hamlet139 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-139', customContent: {} });
+  born.hamlet118 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-118', customContent: {} });
   born.hamlet8 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-8', customContent: {} });
   born.village99 = generateSettlementPipeline(birthConfig(V_CONFIG), null, { seed: 'dp-village-99', customContent: {} });
 }, 120_000);
@@ -199,5 +200,48 @@ describe('K12-S6: an EDGE sentence says whom it means by the edge\'s own ids (th
     expect(after.filter((t) => /Masao Deng(?! \()/.test(t.replace(new RegExp(BREWER.replace(/[()]/g, '\\$&'), 'g'), '').replace(/Masao Deng the brewer's/g, ''))), 'the factor\'s own edge sentences left under the bare base').toEqual([]);
     expect(after.some((t) => t.includes(NEW)), 'they say the new name').toBe(true);
     expect(both(live(), factor.id, brewer.id), 'an edge holding both: never moved').toEqual(both(pre, factor.id, brewer.id));
+  });
+});
+
+describe('K12-S7: in a home with NO id, a leaf is never half-rewritten (the thirteenth chair\'s ruling of 15:34 UTC)', () => {
+  // Outside an edge and a keyed goal a leaf holds no id: another person's `secret`, the town's `pressureSentence`. It either moves
+  // WHOLE and returns WHOLE (the full bracketed name is itself the key), or it is left exactly as born, as the line leaves it. No
+  // act may leave it under a bare base a namesake holds ("Owes Fang Sun a debt", beside "Fang Sun (the dairy farmer)").
+  /** every no-id leaf of `rec` that names `name` in full: the other people's secrets and the town's pressure sentence @param {any} rec @param {string} name @param {number} self */
+  const noIdLeaves = (rec, name, self) => [
+    ...(rec.npcs || []).flatMap((/** @type {any} */ n, /** @type {number} */ i) => (i === self ? [] : ['what', 'stakes'].map((k) => [`npcs[${i}].secret.${k}`, n.secret?.[k]]))),
+    ['pressureSentence', rec.pressureSentence],
+  ].filter(([, t]) => typeof t === 'string' && t.includes(name));
+  /** the same paths' text now @param {any} rec @param {any[]} leaves */
+  const now = (rec, leaves) => leaves.map(([path]) => [path, path === 'pressureSentence' ? rec.pressureSentence : rec.npcs[Number(path.match(/\d+/)[0])].secret[path.split('.').pop()]]);
+  it('C dp-hamlet-139: "Fang Sun (the stable keeper)" dropped to "Fang Sun", then put back: another person\'s SECRET that names him is as born after each act', async () => {
+    const KEEPER = 'Fang Sun (the stable keeper)';
+    open(born.hamlet139); const pre = live(); const self = idx(pre, KEEPER);
+    const leaves = noIdLeaves(pre, KEEPER, self).filter(([path]) => path.includes('secret'));
+    expect(leaves.length, 'the premise: another person\'s secret names the stable keeper in full').toBeGreaterThan(0);
+    await S().renameNPC(self, 'Fang Sun');
+    expect(now(live(), leaves), 'after the drop: as born, never "Fang Sun" alone beside the dairy farmer').toEqual(leaves);
+    await S().renameNPC(idx(live(), 'Fang Sun'), KEEPER);
+    expect(now(live(), leaves), 'after the put-back: as born').toEqual(leaves);
+  });
+  it('C dp-hamlet-118: "Itzel Hau (the innkeeper)" dropped to "Itzel Hau", then put back: the town\'s PRESSURE SENTENCE is as born after each act', async () => {
+    const INNKEEPER = 'Itzel Hau (the innkeeper)';
+    open(born.hamlet118); const pre = live(); const self = idx(pre, INNKEEPER);
+    const leaves = noIdLeaves(pre, INNKEEPER, self).filter(([path]) => path === 'pressureSentence');
+    expect(leaves.length, 'the premise: the pressure sentence names the innkeeper in full').toBe(1);
+    await S().renameNPC(self, 'Itzel Hau');
+    expect(now(live(), leaves), 'after the drop: as born').toEqual(leaves);
+    await S().renameNPC(idx(live(), 'Itzel Hau'), INNKEEPER);
+    expect(now(live(), leaves), 'after the put-back: as born').toEqual(leaves);
+  });
+  it('C dp-hamlet-118: "Itzel Hau (the innkeeper)" renamed to a FREE name, then back: the pressure sentence moves WHOLE and returns WHOLE', async () => {
+    const INNKEEPER = 'Itzel Hau (the innkeeper)';
+    open(born.hamlet118); const pre = live(); const self = idx(pre, INNKEEPER);
+    const leaves = noIdLeaves(pre, INNKEEPER, self).filter(([path]) => path === 'pressureSentence');
+    await S().renameNPC(self, NEW);
+    const moved = String(live().pressureSentence);
+    expect(moved.includes(NEW) && !moved.includes('Itzel Hau (the innkeeper)'), 'moved whole').toBe(true);
+    await S().renameNPC(idx(live(), NEW), INNKEEPER);
+    expect(now(live(), leaves), 'returned whole').toEqual(leaves);
   });
 });
