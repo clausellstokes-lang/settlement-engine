@@ -28,3 +28,14 @@ The question was reserved to the owner by the code itself (`src/domain/factionRe
 (6) **The survey's sizes after its re-join with 124c's line:** gzip +159 B against the signed +148 (+11 B over), and Brotli -83 against the signed -104 (+21 B over); raw +622, within the signed +628. The survey's own bytes did not change; the same bytes compress slightly differently next to 124c's. The survey waits for his yes or no on these 11 and 21 bytes.
    **Evidence (TABLE, by chunk, CONFIRMED):** the survey's own data chunk is byte-equal across both joins; the excess is the minifier renaming imported names beside 124c, so the same bytes compress differently; an earlier rebuild of the same survey bytes was already off by a similar amount. The chair recommends YES.
 (7) **124b's whole size against the line, 04:25 UTC on 2026-11-30:** +5,721 raw / +2,023 gzip / +1,634 Brotli. That is the earlier 124b figure (+3,327 / +1,160 / +1,000) plus the cure's (+2,393 / +938 / +690): 1 raw byte over the sum, and under it in the compressed sizes. His yes was recorded against the second part only, so the whole is asked. The chair recommends YES.
+
+## The owner's answers, 04:34 UTC on 2026-11-30, in the current chat
+**Verbatim:** "Yes and yes / I leave all judgement to you on any remaining questions" (answering (6), the survey's +11 B gzip / +21 B Brotli over his signature, and (7), 124b's whole size of +5,721 / +2,023 / +1,634 against the line).
+- **(6) SIGNED.** **(7) SIGNED.** Both for those figures only; a figure that grows again comes back to him.
+- **The remaining questions are LEFT TO THE CHAIR BY NAME, and DECIDED:**
+  (5) A lapsed plan's frozen card PDF DOES print the custom rites the DM authored (their own content, read-only), and still never live campaign or world state. This keeps the floor's words "gets out exactly what they made". It is built as its own small point after the current landings, and AUDIT-2.2's floor is amended by its own door, citing this page.
+  The "How they deal" line gets a town-scoped no-repeat guard (a repair), queued after the landings.
+  Own-fact slots in the plot hooks: a DESIGN seat now, with no build.
+  The 5-town pilot cold read: started now.
+  The stuck LEDGER-LEAK cure: its seat's permission refusal stands and is not routed round. A FRESH builder rebuilds the cure from the record and its old reader's notes (`lane/reader-ledger-leak-2026-11-29` at 529a49bff), and a fresh Opus reader replaces the Fable reader.
+  The owner's order of work is unchanged: Point 125, the IDs, the cold read, the share veil.
