@@ -31,3 +31,11 @@ started Mon Nov 30 07:57:10 UTC 2026
   edge bundles (three freshness tests and three reproducibility arms), the owner's step. Nothing else red.
 - NOT checked: the page render (LL-7: no empty heading), the phone layout, LL-7 (5) renamed-then-hidden re-measured, the deployed database.
 - The seat STOPS here: units 6, 6c, 7a and the measure are committed; nothing is pushed.
+
+## The chair's whole check: two reds, cured in /home/user/leak2 (author identity checked: Claude)
+- 6w bf6c4295a: the migration train carries 204 (`migrationRehearsalCore.mjs`: head 204, wave
+  `ledger-leak-bare-public-ledgers`); 204's @rollback annotation rewritten to spell the whole reversal (documented-manual-reversal, pinned).
+- 6p 783963202: the whole-chain PGlite helper moved to `tests/security/migrationChainPglite.js`; `chainDb` in BOOT_MARKER_RE and the
+  census vacuity pin (the helper-name law); no exemption row. The docs measure tool constructs no PGlite and is outside the scan by design.
+- After both: tests/ops 15/15 files, tests/security 150 + 1 skipped of 151, tests/docs 19/19 (all exit 0); both typechecks 0; eslint 0.
+  The lighting census unmoved (no title added).
