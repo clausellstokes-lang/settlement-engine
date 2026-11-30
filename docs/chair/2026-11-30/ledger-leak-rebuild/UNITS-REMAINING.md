@@ -179,3 +179,34 @@ clean temporary worktree of the commit and removed it after). No edge bundle reb
     after 204). Example for the note: a DM froze the town before a coup; every visitor of the gallery list reads the new
     name, the new government and the new stability on the tile. Its cure is a later unit on the working line (the tile
     helper and the dossier function read the copy), not this cure.
+
+## ADDED 14:30 UTC: UNIT 6n (code, client-only), AFTER 6k AND BEFORE 6f; AND TWO MORE LINES FOR 6f
+**6n, LL-15: THE PUBLIC CHRONICLE.** The reader's F8 (its tools `b7-chronicle.mjs`, `chronicle.test.jsx`, `map-member.test.jsx`
+with `READER_CHRONICLE=1`, on `origin/lane/reader-ledger-leak-2026-11-29`; master and the cure alike): `get_gallery_dossier`
+answers every public row with `chronicle`: the newest 50 lines of the LIVE event log (`narrativeSummary`; migration 032; 204
+does not touch it), and `get_gallery_map` answers one for every member town. The veil never reads it. EXECUTED BY RENDER:
+(A) a live share at rest, the DM damaged "Smuggling network" (hidden whole by the default veil): the house is absent from
+the page and the Notes/Chronicle tab PRINTS "The Smuggling network was damaged."; on the campaign member page (where 6h hides
+the house) it prints "The Thieves' guild (powerful) was damaged.", the only view of 18 that names it. (C) a share frozen on
+2026-01-04, a riot applied on 2026-02-01: the frozen page prints "A riot broke out." (NOT a case: a renamed name: names
+freeze at canonization and only canon events are logged, so the chronicle serves no ledger original.)
+RULE (client-only, in the page's projection; no SQL): (a) a chronicle line that NAMES A THING THE PAGE HIDES FOR THE AUDIENCE
+is WITHHELD: a house hidden whole (LL-7's own matcher and its `hiddenHouses` set: one spelling), and by the same path a
+person whose card is closed for the audience (measure whether that case exists on births and plants; if the matcher for a
+person is not already there, say so and cure the house case only, naming the person case); (b) for a SNAPSHOT share the
+lines applied AFTER the copy's time are dropped (the copy's own time field: find it; if the copy holds no time, drop
+nothing and say so); (c) the same seam on the campaign member page (6h's road), and say what the party link does (its
+function answers no chronicle, by the reader's reading: confirm). Measure first (how many of your births, with the product's
+own `applyEvent` on a hidden house, print such a line before and after); red first by render or by the roads' real
+functions; a mutant per branch; the owner's own view untouched; a share with nothing hidden and no freeze byte-equal to
+before. Its road cases for the member page go in a file that is deleted with 6h (not in 6h's own test file). If it is not a
+small change in the projection, STOP and send its size.
+**FOR 6f:**
+24. Item 23 gains F7b: AND ANYONE WHO MAY IMPORT THE FROZEN PAGE RECEIVES TODAY's TOWN, NOT THE FROZEN ONE
+    (`import_gallery_dossier`, its live body migration 131's, reads the live record and never the copy; executed by the
+    reader: frozen "Vatanhan, 77,800, Arcane Senate"; the importer's account receives the renamed town, 99,999, the junta).
+    NOT CURED HERE (it needs the import function re-stated): the later unit on the working line takes the tile helper, the
+    dossier function AND the import.
+25. After 6n, the note says what the chronicle now does (a line naming a hidden house is withheld; a frozen page drops
+    later lines) and what it still does not (the server still answers the live chronicle to anyone who calls the function
+    directly; it is public and DM-facing by its registry's own word).

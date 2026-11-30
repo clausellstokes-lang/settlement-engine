@@ -809,3 +809,26 @@ SEATS: seven child seats active and four shard helpers; the leak builders run in
   skipped; ops; docs; both typechecks; observed-shape; migration head; eslint). 6i's road cases live in their own file
   (deleted if 6h is reverted). NOT CHECKED: the rendered page after 6i. **LEDGER-LEAK REBUILD 6** (inside this session)
   builds 6k, 6f, 6s from `UNITS-REMAINING.md`; the reader judges 6i and 6m on 95ec470b3.
+
+## SIX REPORTS RULED AT 14:29 UTC on 2026-11-30
+- **LL-15 (the leak cure, unit 6n), ON THE READER's F8: THE PUBLIC CHRONICLE PRINTS A HIDDEN HOUSE's NAME, AND A FROZEN PAGE
+  PRINTS EVENTS AFTER ITS FREEZE** (master and the cure alike; by render: "The Smuggling network was damaged." on a page
+  whose default veil hides that house; on the campaign member page the only view of 18 that names the hidden guild; a share
+  frozen 2026-01-04 prints a riot of 2026-02-01). The veil never read the chronicle. **RULED IN, client-only:** a line
+  naming a thing the page hides is withheld (LL-7's own matcher); a snapshot share drops the lines later than its copy; the
+  same seam on the member page. The reader refuted its own row B (the chronicle serves no ledger original: only canon
+  events are logged and names freeze at canon).
+- **F7b (the reader): THE IMPORT OF A FROZEN SHARE CLONES TODAY's TOWN** (`import_gallery_dossier` reads the live record,
+  never the copy). **NOT IN THIS CURE** (it needs the import function re-stated; it is the freeze's meaning): with F7 to
+  the line's unit, which now holds three functions (the tile helper, the dossier function, the import); said plainly in
+  the owner's note (the brief's item 24).
+- **K12-VITE:** one row for `personRename.js` in `vite.config.js :: FIRSTPAINT2_LAZY_DOMAIN` GRANTED under the same five
+  conditions as 124b's row (the lazy split is built; the boundary test 3 of 3 with it).
+- **127-12:** U6b's proofs taken (45 = 45 towns re-dealt, the other 1,755 byte-equal; the 45 towns' receipts coherent before
+  and after; the doors each way; 13 matchers through one alias reader). "High Temple Council" (three words) is a fresh
+  TEMPLE claim in three files: banked by hand ON PROOF (every corpus town that prints it holds a church: 8 of 8), the
+  caveat named (a transfer could install it where no church stands, as the old name could below the walker's floor). The
+  widened register's hand-banked rows are now ten: all listed in one table in the TIP.
+- **128:** U1, U2, U4's proofs, measures and manifest rows are done and pushed (8b1945ab2); the governing suites (833
+  files, about 77 minutes a tree) are done on the base (36 files / 76 tests red, the line's) and running on the tip; the
+  goldens table for signing about 15:30 UTC.
