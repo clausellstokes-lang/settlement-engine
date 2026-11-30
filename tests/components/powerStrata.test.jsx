@@ -237,6 +237,20 @@ describe('V-9 (13)-c: the ruler\'s coup chip says the page\'s own band, the word
     expect(getComputedStyle(screen.getByLabelText('Coup risk: Holding')).color).toBe('rgb(139, 106, 26)');
     expect(screen.queryByLabelText('Coup risk: Contested')).toBeNull();
   }, 120_000);
+  // R3-4 (READER VOICES 3 FINAL, the chair's 00:10 UTC 2026-11-30 ruling (1)): the chip's other words, each its own case
+  /** the chip a born town of C shows, the chip standing alone @param {string} seed @param {string} settType */
+  const chipOf = async (seed, settType) => {
+    const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+    const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+    await dens.loadGenerationLawPayloads();
+    const s = pipe.generateSettlementPipeline(dens.birthConfig({ settType }), null, { seed, customContent: {} });
+    render(<PowerStrata settlement={s} powerStructure={s.powerStructure} expandedFaction={null} setExpandedFaction={() => {}}
+      focusIndex={-1} focusedRowRef={{ current: null }} showCoupChip />);
+    return { band: coupRiskLabel(/** @type {any} */ (coupContenders(s))), chips: screen.queryAllByLabelText(/^Coup risk:/).map((c) => c.textContent) };
+  };
+  it('C dp-town-42, a Critical seat: the chip reads "Critical"', async () => {
+    expect(await chipOf('dp-town-42', 'town')).toEqual({ band: 'Critical. The seat could fall', chips: ['Critical'] });
+  }, 120_000);
 });
 
 describe('V-9 (14): on a VACANT seat the chip gives no coup-risk band (the vacancy is said once, by the seat row\'s "Stands empty")', () => {
