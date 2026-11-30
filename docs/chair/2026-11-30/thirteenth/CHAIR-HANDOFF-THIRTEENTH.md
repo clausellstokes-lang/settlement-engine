@@ -485,3 +485,25 @@ SEAT: 127b's builder. NEXT LANDING: 124b.
   the first register's "Church Tithes & Rents" row in a new spelling; the widened register's diff 4 out, 4 in; a test that
   the label prints only where the income row stands, with its mutant). The seat refused, rightly, to split the label to
   dodge the walker. It has read 127-3, 4, 5 and builds U4's register, U3 (a1), U6b's measure.
+- 12:12 UTC on 2026-11-30: **LL-13, ON READER LEDGER-LEAK 2's SECOND FIND (master and the cure alike; 12 births, its tool
+  `c6-custom-facet-house.mjs`): A HOUSE HIDDEN WHOLE ONLY BY A DECLARED FACET IS SHOWN CLOSED ON THE CURATE SCREEN AND IS ON
+  THE READER's PAGE BY NAME** (`galleryVeil.js :: applyVeil` asks `isHideableHouse` again at the removal, after the default
+  set's `function` eye has deleted the tags and facets the test reads; a born criminal house survives by its category; a
+  CUSTOM institution declared clandestine by the documented tag does not: 12 of 12 on the page). The reader leaned to name
+  it. **RULED: IN THE CURE IF SMALL (unit 6g):** the class "goes whole" is decided once, before any eye acts, and that set
+  alone drives the removal and feeds `hiddenHouses`; if it is not a small change inside `applyVeil`, or it moves what a
+  born town serves, the builder stops and it is named with a read-only query for the owner. The reason: the DM's own
+  curate screen says CLOSED while the page shows the house.
+
+## THE CHECK-IN AT 12:12 UTC on 2026-11-30
+| lane | tip on origin | state |
+|---|---|---|
+| THE LINE | fce944924 | **CI ON THE VOICES' LANDING, COMPLETE, READ BY JOB NAME: the failing jobs are exactly b340f50a0's five** (coverage floors; build and dist; the golden master under tr_TR; and the two aggregates "test ratchet" and "Validate, test, build"); **no job newly fails**; Chromium end to end, the Deno tests, lint, the type ratchets, validation, browser performance and all six ratchet shards GREEN |
+| 124b | 32ae5a0f1 | at the merge of fce944924; sizes under the signature; tests/build and lint whole running; "LAND TIP?" next |
+| READER 124b 2 | 6ce2dde8f | judging 662ef9394 and K8-15, K8-16; the delta and FINAL on the LAND TIP |
+| 124d | 8483c6dee | K12-S1 proven; S2, S3 (one line first), S4 in work; then the line's hash, the merge, ONE tip |
+| READER 124d | 4ea4fbc80 | FINAL on ae0488ccc given (does not stand); holds its harness for the new tip |
+| 128 | a4028a546 | U4's run; then the governing suites, the sizes, the goldens table (about 13:30 UTC) |
+| 127 | 103b52dc8 | U4's register, U3 (a1), U6b's measure in work |
+| LEAK | f0bbb6b49 (local: 90f0b7bee) | LEDGER-LEAK REBUILD 3 has committed 6d and 6e locally in `/home/user/leak2` (each with its census door); 6g, 6f, 6s owed; then the chair's third whole check and the push; READER LEDGER-LEAK 2: 43 of 115 mutants run, all killed so far |
+SEATS: seven active. WAITING FOR A SEAT: 127b's builder; 124e's (after 124b lands).
