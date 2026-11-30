@@ -40,10 +40,21 @@ describe('127-17 (1): the door', () => {
     expect(cultureTrueFaceOfTitle({ title: 'the chief', institution: { title: 'the headman' } })).toBe('the chief');
     expect(cultureTrueFaceOfTitle({ title: 'the overseer', institution: { title: 'the reeve' } })).toBe('the reeve');
   });
-  test('the import-free sovereign leaf\'s copy of 127\'s faces equals the table\'s', () => {
-    const src = readFileSync('src/domain/facts/sovereign.js', 'utf8');
-    const copy = /CULTURE_TRUE_127_FACES_HERE = Object\.freeze\((\[[^\]]*\])\.map\(\(w\) => `the \$\{w\}`\)\)/.exec(src);
-    expect(copy && JSON.parse(copy[1].replace(/'/g, '"')).map((/** @type {string} */ w) => `the ${w}`)).toEqual([...CULTURE_TRUE_127_FACES]);
+  test('the local copies of 127\'s faces (the import-free sovereign leaf; first paint\'s entities/npcs.js) equal the table\'s', () => {
+    for (const f of ['src/domain/facts/sovereign.js', 'src/domain/entities/npcs.js']) {
+      const copy = /CULTURE_TRUE_127_FACES_HERE = Object\.freeze\((\[[^\]]*\])\.map\(\(w\) => `the \$\{w\}`\)\)/.exec(readFileSync(f, 'utf8'));
+      expect(copy && JSON.parse(copy[1].replace(/'/g, '"')).map((/** @type {string} */ w) => `the ${w}`), f).toEqual([...CULTURE_TRUE_127_FACES]);
+    }
+  });
+  test('first paint reads no forms table: nothing reachable from src/main.jsx by static imports imports data/holderTitleForms.js', () => {
+    const RE = /(?:^|[;\s])import\s+(?:[^'"()]*?\sfrom\s+)?['"]([^'"]+)['"]|export\s+[^'"()]*?\sfrom\s+['"]([^'"]+)['"]/gm;
+    /** @param {string} from @param {string} spec @returns {string | null} */
+    const res = (from, spec) => { if (!spec.startsWith('.')) return null; const b = join(from, '..', spec); for (const c of [b, `${b}.js`, `${b}.jsx`, join(b, 'index.js')]) { try { if (statSync(c).isFile()) return c; } catch { /* next */ } } return null; };
+    const seen = new Set(['src/main.jsx']); const queue = ['src/main.jsx'];
+    while (queue.length) { const f = /** @type {string} */ (queue.shift()); for (const m of readFileSync(f, 'utf8').matchAll(RE)) { const r = res(f, m[1] || m[2]); if (r && !seen.has(r)) { seen.add(r); queue.push(r); } } }
+    expect(seen.size, 'anti-vacuity: the static walk reaches the store').toBeGreaterThan(50);
+    expect(seen.has(join('src', 'domain', 'entities', 'npcs.js')), 'anti-vacuity: the importance reader is in first paint').toBe(true);
+    expect(seen.has(join('src', 'data', 'holderTitleForms.js'))).toBe(false);
   });
 });
 
@@ -89,7 +100,7 @@ describe('127-17 / 127-18 (2): THE GUARD: no rule reads a person\'s printed role
         const direct = READ.test(c) && /\.(?:test|match|includes|startsWith|endsWith|search)\(/.test(c);
         const viaVar = bound.some(([at, v]) => i > at && i <= at + 60 && TESTV(v).test(c));
         if (!(direct || viaVar)) return;
-        if (direct && DOOR.test(c)) { doored += 1; return; }
+        if (DOOR.test(c)) { doored += 1; return; } // the test itself reads through a door (directly, or keying a bound read on the face)
         found[f] = (found[f] ?? 0) + 1;
       });
     }
@@ -105,7 +116,7 @@ describe('127-17 (3): the rules answer for 127\'s forms as for their faces; the 
   test('the campaign archetype, the importance tier and a hook\'s origin, form against face', () => {
     for (const [face, form] of PAIRS) {
       expect(inferRoleArchetype({ role: form, title: form }), form).toBe(inferRoleArchetype({ role: face, title: face }));
-      expect(inferImportance({ role: form }), form).toBe(inferImportance({ role: face }));
+      expect(inferImportance({ role: form, institution: { title: face } }), form).toBe(inferImportance({ role: face, institution: { title: face } }));
       expect(deriveHookOrigin(`Ask ${form} about the stores.`), form).toBe(deriveHookOrigin(`Ask ${face} about the stores.`));
     }
     expect(inferRoleArchetype({ role: 'the chief priest', title: 'the chief priest' })).not.toBe('ruler'); // F3: every bishop had become a ruler by "chief"
