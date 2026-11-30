@@ -21,3 +21,4 @@ by their `build.mjs`). Nothing here builds in `src` or `tests`.
 - THE JOIN (9acd8ae1f): `joinplanJ.mjs` (its plans against `trees/join6`), `movedtj.mjs` and `samejoin.mjs` (MEASURE-JOIN.md's rows
   by my own run), `sample60.mjs` (the owner's sample re-drawn by its rule), `customcensus.mjs` and `v4fprobe.mjs` (V-4 (F)'s rite,
   on the corpus and on the test's own births), `mutants3e.py` and `mutants3f.py` (R3-4, its precondition, V-4 (F)'s plumbing).
+- `classifywatch.sh`: every file a live run reports red, run ALONE on the line as it appears (the sweep, section 19).

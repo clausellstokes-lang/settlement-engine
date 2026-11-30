@@ -488,3 +488,36 @@ The builder's "JOIN TIP? voices 9acd8ae1f" (01:16 UTC) and the chair's list (01:
   `migrationRehearsal`, `backupRestoreDrill` (they spawn the deploy, migration and backup scripts); they read `api/`, `scripts/`
   and `supabase/`, which the voices do not touch (the voices' diff names nothing under them; no edge bundle's recorded inputs,
   896 over the six bundles, name a voices file).
+
+## 19. THE SWEEP OF THE WHOLE SUITE, THE JOIN AGAINST THE LINE (sent 04:44 UTC 2026-11-30; written 04:46 UTC; CONFIRMED unless marked)
+The chair's 02:03 UTC word: "carry on with the sweep of the other folders on the join against the line, and send every voices red
+by name". At `/home/user/wt/jtip` (9acd8ae1f), each group one run through `gate-tail` with a JSON report; every red file then run
+ALONE on the line (`/home/user/wt/line`, `tools3/classifywatch.sh`), and where it passed there, alone on the base and the voices tip.
+| group | files | tests | red tests (files) | the voices' | the line's |
+|---|---|---|---|---|---|
+| `tests/lint` whole (section 18) | 232 | 3,438 | 4 (3) | none | 3: identical messages |
+| the consumers, with `tests/ui` and `tests/pdf` whole (section 18) | 431 | 4,049 | 10 (8) | R3-6, R3-7 | 6 |
+| the rest outside domain, generators and build | 1,315 | 12,691 | 22 (11) | R3-8 | 10 |
+| `tests/domain` | 1,364 | 20,116 | 10 (5) | none | 5 |
+| `tests/generators` | 438 | 3,297 | 9 (7) | none | 7 |
+| `tests/build`, `VERIFY_DIST=1` on the join's own build | 63 + 9 alone | 516 + 121 | 9 (4) + 4 (1) | none | 5 |
+3,852 of the 3,855 test files ran. NOT RUN, BY MY RULES: `tests/ops/postDeployVerify`, `migrationRehearsal`,
+`backupRestoreDrill` (section 18). THE VOICES' REDS, three, each green on 003fd3b07 and 45e4e1f93 and red on fd856c69c and
+9acd8ae1f, alone:
+- R3-6 `tests/ui/frozenExportRightsFloor.test.jsx:280` (AUDIT-2.2: `{ phase: 'canon', customTraditions: null }`; ed5a322536);
+  RULED by the chair at 02:03 UTC.
+- R3-7 `tests/components/phoneChromeFloor.census.test.js:666` (ROUTE_BASELINE: /create 620 to 622, /settlements 863 to 865,
+  /gallery 665 to 667, `floored`; `CardVoice.jsx`'s two helper-wired sizes, cec3642330); sent 02:20 UTC.
+- R3-8 `tests/copy/voiceMechanics.test.js:802` (the shrink-only JSX copy ratchet: `src/components/primitives/CardVoice.jsx` and
+  `src/pdf/primitives/CardVoice.jsx` em 0 to 1, the signature's " — "; cec3642330, 4baa555939); sent 02:43 UTC.
+THE LINE's 36 (each red ALONE on the line, the same count): lint's three (messages identical); vendorPdfLazy (the four titles);
+safetyReaderBytes (the join's 3,174 surfaces are the line's, line for line; the voices tip's 3,139 the base's); generationWorkerLazy
+(the worker bundle 2,744,088 B, the same chunk, on both); generatorGoldenMaster, generatorGoldenMasterLit, espionageDormancyFence,
+dmLayerGoldenIsolation (525 golden rows on the line), heraldKnowledgeDeskGolden, pipelinePinnedChoosers, pipelinePinnedMode,
+powerEconomyFreshness, rosterFinalUnderHeldRoster, nameHeldThroughAssembly; the edge bundles' freshness (aiCharter, aiGrounding,
+aiOutputSchema, intentAtlas) and reproducibility; engineBundleReplay, engineServiceCore, engineServiceStoreParity;
+editWorldFactResources, faithObservationFloorWf0, mergeLadderHeldKeys, townCartographyCalibration, worldFactRederive;
+generationForkCensus, hookThemeDraws, institutionBudgetPromise, x46NpcBand; dossierProseManifest, dossierStateProseProjection,
+editCorpusRatchet. (Same contents read only where named; the rest by the same count and title: PLAUSIBLE beyond that.)
+R3-5 (section 18), BY THE WIDER RUN: the V-4 (F) mutants on the PDF caller and the card slot survive the voices' files and the PDF
+and UI files that call `generateSettlementPDF`; their one red there was `frozenExportRightsFloor`, red unmutated (R3-6).

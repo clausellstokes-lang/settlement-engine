@@ -1,0 +1,20 @@
+#!/bin/sh
+# READER VOICES 3: classifywatch.sh <live gate-tail log> <the run's own log (GATE_EXIT)> <out> : each file the live run reports
+# red is run ALONE on the line (/home/user/wt/line) as soon as it appears; one line a file in <out>; ends when the run has ended
+# and every red file is classified
+LIVE=$1; RUN=$2; OUT=$3; touch "$OUT"
+while :; do
+  ended=0; grep -q GATE_EXIT "$RUN" 2>/dev/null && ended=1
+  for f in $(grep -E "❯ tests/.*failed" "$LIVE" | sed -E 's/^ *❯ (tests\/[^ ]+) .*/\1/' | sort -u); do
+    grep -q "^$f	" "$OUT" && continue
+    sh /home/user/rv2/tools3/eachalone.sh /home/user/wt/line /tmp/claude-0/cw.$$.log "$f" > /dev/null 2>&1
+    head -1 /tmp/claude-0/cw.$$.log >> "$OUT"
+  done
+  if [ $ended = 1 ]; then
+    n=$(grep -E "❯ tests/.*failed" "$LIVE" | sed -E 's/^ *❯ (tests\/[^ ]+) .*/\1/' | sort -u | wc -l)
+    c=$(grep -c . "$OUT")
+    [ "$c" -ge "$n" ] && break
+  fi
+  sleep 20
+done
+echo "CLASSIFY DONE $(date -u)" >> "$OUT"
