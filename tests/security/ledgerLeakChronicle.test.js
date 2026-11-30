@@ -145,8 +145,9 @@ describe('6n (a), the line as the registry PRINTS it (the chair\'s ruling D)', (
     const t = institutionTargets(dotted).find(o => o.name === 'St. Ives smugglers');
     const r = applyEvent({ settlement: json(dotted), systemState: null, event: { id: 'd1', type: 'DAMAGE_INSTITUTION', targetId: t.id, payload: {}, cause: 'world_event' }, now: '2026-01-01T00:00:00.000Z' });
     const printed = r.logEntry.narrativeSummary;
+    expect(printed).toBe('The  Ives smugglers was damaged.');
+    // anchored: the exact line is pinned just above; this names why the roster matcher alone misses it
     expect(printed, 'the registry does not print the roster name').not.toMatch(/St\. Ives smugglers/);
-    expect(printed).toMatch(/Ives smugglers/);
     const log = [json(r.logEntry), { id: 'e2', appliedAt: '2026-01-02T00:00:00.000Z', narrativeSummary: 'The Harbour mill was damaged.' }];
     const d = await page(json(r.nextSettlement), writeShareVeil({}, []), log);
     expect(d.settlement.institutions.map(h => h.name)).toEqual(['Harbour mill']);
