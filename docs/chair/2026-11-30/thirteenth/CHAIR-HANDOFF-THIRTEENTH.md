@@ -1032,3 +1032,11 @@ behaviour tests (sessionMode "church", bar8People, goalSentencesOnceInTown 3, re
 tailTies4Batch2, dossierPhoneFloorAllViews 2, pageCensus, journalPrintsTheTabsLeaf, worldFactRederive,
 negativeAssertionAnchor 2). The builder's tip table did not show them. RULING 127-16: every one is answered before
 the next tip (cured, a register moved by its own door, or a pin re-pointed with its reason put to the chair once).
+
+## 16:38 UTC: `TIP? 124d` 8f3883ada (PERSON-RENAME 2)
+K12-S6, K12-S7, the lazy split and the merge of 08bbea4e7 done; TIP-124d.md on its branch. The builder's figures:
+put-back of the person's own edges 1,001 / 0 (the reader's count before: 52 / 949); no-id leaves pointing at the
+namesake 0 after the drop, the put-back and the second rename; put-back 262 of 263 (the 1 is the line's own);
+other people 0/0; births 1,800 of 1,800 equal to the line's; first paint +892 raw / +547 gzip / +273 Brotli;
+77 stale leaves keep the old bracketed name after a drop (named for the ids point).
+PASSED to READER 124d (Fable; its one judgement) and to four Sonnet shards LAND124D (prompts/SHARD-LAND124D-k.txt).
