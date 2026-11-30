@@ -418,3 +418,15 @@ SEAT: 127b's builder. NEXT LANDING: 124b.
   merges this branch himself):** the bytes are SIGNED, not bought back; unit 6s re-records those two ceilings at the
   measured figures by their own doors AFTER 6d, citing the ruling; OWNER-REQUEST.md gains a plain section. The reader is
   asked to judge it (867 eager bytes a first paint may not need).
+- 11:34 UTC on 2026-11-30: **READER 124d's FINAL ON ae0488ccc: "DOES NOT STAND"** (S1 a new name that holds the old one is written twice or
+  broken; S2 the shield knows another name only by its stored letters; notes b77c301b1). The builder's other claims HOLD on
+  its runs (9,620 renames, 1,800 births; the sizes +597 / +246 / +331; tests/build the same 13; tests/lint the same 4; the
+  register 14 to 2; 13 of 13 mutants red). Every "to stand" item is already ruled (K12-S1 to S4) and with PERSON-RENAME 2
+  for one new tip; the reader keeps its harness for a delta read and a second FINAL. Its judgment of the chair's rulings:
+  the town's rule is right, but its premise (a name prints by its stored letters) is false of a person: hence F2 and S2.
+  **INBOX, THE IDS POINT:** L2 (one twin's rename moves both people, and the AI copy's sentences) is the LINE's fault.
+- 11:34 UTC on 2026-11-30: READER 124b 2 CONFIRMED the size's cause: a fresh dist of 2b3267b21 (before the cures) is +5,721 / +2,030 / +1,787
+  over the line, the owner's signed figure to the byte; the three cures add +315 / +113 / +36, all in engine-core. At
+  3095329bd: tests/build 13 failed on tip and line alike, by name and message; the gates each alone exit 0 (the lighting
+  walker's red is re-frozen by 95052b19d); the cures change two things only on 1,800 stored records (the key order and the
+  unseated house's form).
