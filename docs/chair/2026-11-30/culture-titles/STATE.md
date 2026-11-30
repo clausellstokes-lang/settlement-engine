@@ -1,4 +1,4 @@
-# CULTURE-TITLES 2: STATE at 13:35 UTC on 2026-11-30 (`date -u`). BUILDING 127 PROPER (rulings 127-2 to 127-8)
+# CULTURE-TITLES 2: STATE at 14:28 UTC on 2026-11-30 (`date -u`). BUILDING 127 PROPER (rulings 127-2 to 127-8)
 
 Every ruling, verbatim: RULINGS-127.md (beside this file).
 
@@ -11,12 +11,15 @@ Every ruling, verbatim: RULINGS-127.md (beside this file).
 - **U3 (i)**, the birth matchers read the face key (9d0eb9b1c, 69cbc5d42; and the tie draw's key, 1058b9c47). 12 sites. With the forms unchanged, births are byte-equal 1,800/1,800.
 - **U3 (ii)**, the six forms (e1c7c5ddc). 984 births move, 0 towns beyond the phrases. 127-8's diagnosis (`clergy`) was MINE and wrong (it was the tie key); the chair has been told.
 
+## LANDED SINCE 13:35
+- **127-10:** the three forms banked on their proof (4bb7f2588): 1,620 cards, 0 exceptions. The walker went green then.
+- **U6b (k1), 127-11 (bf9ea0064):** births move exactly the 45 towns holding a name, 1,755 byte-equal; receipts coherent 45/45; doors and matchers tested with mutants; 14 pins re-pointed; edge src test.
+
 ## HELD, waiting on the chair
-- **U6b (g1), STOPPED at 127-5 (3).** Built: the alias leaf, every keyed reader, and the red test green. Saved as U6B-WIP.patch (applies on 02b823b3b), not committed. 45 V towns move and 41 move beyond the names. Even with the prose hash and 13 word matchers re-pointed (a scratch experiment), 41 remain: name-keyed sorts and tie-breaks re-order the stream. Options sent at about 13:50: (k1) accept (my recommendation), (k2) chase, (k3) defer to 127c. 127-7 (a) is measured: no bundle validates a name, so an old AI function would not reject one, only fail to recognise it.
-- **The walker's 3 fresh hits**, U3's form values "the senior priest", "the chief priest", "the granary keeper": presumedThings.walker is RED on the branch until ruled. I recommend r1: bank them by hand with a named births test. Asked at about 13:30.
+- **"High Temple Council"** is a fresh walker hit in 3 files (asked at about 14:15; I recommend b1, bank on proof: 8/8 towns printing it hold a church). The walker's arm 1 is RED until ruled.
 
 ## NEXT
-Arm B walks the voices' quotes (after the line's merge). U6b on the chair's ruling. Then: ask the chair for the line's hash and merge it; arm B walks the voices' quotes; first paint at the tip against 1,205,770 B; goldens named; `TIP? 127 <sha>`.
+MERGE the line at 08bbea4e7 (a plain merge; registers by their doors as the sum of both sides). Meet 124b's walker `tests/architecture/powerKindNameReads.test.js` (my name reads go through the stored kind, or are listed by its door). Re-take births against 08bbea4e7's own with the canonical diffs. Run arm B on the voices' bylines and `tests/architecture` whole. Then: ask the chair for the line's hash and merge it; arm B walks the voices' quotes; first paint at the tip against 1,205,770 B; goldens named; `TIP? 127 <sha>`.
 
 ## LESSONS (by the chair's order)
 - 127-10: the presumed-things door's `--check` (`node scripts/presumed-things-door.mjs --check`) runs at EVERY unit that adds a literal of three words or more. U3 added four fresh hits unseen, because I had not run it.
