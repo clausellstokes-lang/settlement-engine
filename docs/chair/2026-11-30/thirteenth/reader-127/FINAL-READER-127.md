@@ -262,3 +262,45 @@ nowhere per 127-1) and `FACE_HONORIFICS_BY_CULTURE`.
 - A whole-suite census of other tests 127 turns red (F9 was found by the mutant controls; the shards run the rest).
 - `deriveHookOrigin`'s effect.
 - Towns outside C and V, except where named.
+
+## ADDENDUM (16:40 UTC): THE CHAIR'S 127-13 AND 127-14
+
+The chair's two messages (sent 15:54 and 16:08 UTC) reached me only after this FINAL had been sent at 16:36. These are
+their two asks.
+
+**127-13: which of my findings the cure must also answer**
+- **The DM's rename (F1).** `facts/powerKind.js:193` writes `ruler: rulerKindOfLabel(at.label)`, and `seat/formVerdicts.js`
+  writes `orderOfLabel`. So the stored verdict copies whatever the classifier says.
+  - Put the door inside the classifiers, not at their callers.
+  - Test it: renaming a NEW-named seat must store `priest` / `lawful`, exactly as its old-named twin does.
+- **The guard against a ninth.** It must see regex literals, case-sensitive `includes('Church')` (`conflicts.js:79`), raw
+  `includes('temple')` that newly FIRES on "High Temple Council", and `factionArchetype(nameString)`.
+  `governmentMatchers127.test.js` today sees only `.includes('church'|'ecclesiast')`.
+- **The TITLE twin of the same rule (F3, F9, F6).** These readers take the printed form as if it were the face:
+  - `worldPulse/npcAgency.js :: inferRoleArchetype`;
+  - `domain/crisis/crisisHooks.js` (371-376, the healer slot);
+  - `hookEscalation.js :: deriveHookOrigin`.
+  - The two red tests (`bar8People.test.js:98`, `resolveCrisisCast.test.js:162`) must be green at the next tip.
+  - The repo's own five-classifier law (`tests/generators/roleCategory.test.js`) should cover 127's six forms.
+  - The general `faceOfRole` re-point must not move the older forms' answers: sovereignOf on C dp-hamlet-2, and
+    rareSecrets' elder test on the woman headman. Otherwise each must be named.
+- **The words table (F8).** The honorific pick is pinned: one card id per face, in every town. Test each pool at its
+  pinned index, not over varied seeds. At the pinned index every midwife reads "Birth-Attendant".
+
+**127-14: holes in "owner's and players' pages print the same honorific; the veil not widened; `honorificOfTitle` reads the stored title alone"**
+1. **A second caller.** `domain/people/seatKeeper.js:71` also passes `c.gender` to `honorificOfTitle` (the seat keeper's
+   honorific). If the cure lives in `cardHonorificOf` alone, this caller stays a hole.
+2. **A third reader of sex.** `domain/people/patronage.js:196 :: faceOf` = `styledTitleOf(card.title, card.gender)`, read
+   by `dmPowerViewOf` (WhoRunsThisTownPanel, the PDF's view model).
+   - Executed: a woman priest is styled "the priestess" there with her sex and "the priest" without it.
+   - Today, on the owner's own page, that disagrees with her card's stored "the priest". So the woman priest's title
+     must be minted with her sex ("the priestess", a birth move beyond U2's tie rows), or the styling dropped.
+3. **The culture pools.** Executed with no sex, as the players' page reads: norse "Gydja" → "Godi", arabic "Emira" →
+   "Emir", slavic "Boyarina" → "Boyar", steppe "Khatun" → "Khan", south_asian "Rani" → "Raja", latin "Domina" →
+   "Dominus". These are pre-existing, but "every person" includes them.
+4. **Saved towns (F5).** A saved town's stored title is the OLD face with no sex in it: "the dean" for a woman.
+   - Read alone, it needs a sex-neutral honorific for each old face. Otherwise the saved town falls to the masculine on
+     both pages, or keeps F5's new-honorific-over-old-title mix.
+   - The words table should name the honorific of each old face.
+5. **Not a title.** The PDF prints a "Sex" row from the owner's view model (`NotableNPCs.jsx:196`, `NPCQuickRef.jsx:72`).
+   It is not on the players' page.
