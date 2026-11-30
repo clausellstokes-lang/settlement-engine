@@ -951,3 +951,8 @@ the key proof on 1,800 with every power renamed: 0 differences; the coup arm (ev
 article moves on the owner's page ("governed by the The Grey Lantern", 36 lines, 9 pages; READER 124b's item); the walker reds on the reader's six at 912d98302 (b7eaff569); guard (i3) reds on
 `occupiedBy` (053a5fe05); REGEN's LIMIT measured (`results/R2-regen-limit.txt`). R4 is running: the small births and towns done (1,200 of 1,200), cities 126 of 300, metropolises 0 of 300, several hours left.
 The builder corrected its own clock for the 22:4x message.
+**00:34 UTC on 2026-11-30: "TIP? 124c fa8aca216"** (RENAME-TAIL 2; code at 67bca37e7). The shield; A by kind (records exempt; A to B to C and A to B to A leave two true records); B (K11 reverted);
+C, the owner-set mark (900 + 900 born towns byte-equal, 0 names carried); the gallery scrub; D; E filed (the K12 patch applies at 67bca37e7 in a scratch tree; its reds there are
+editCorpusRatchet A3/A4/A7, red identically on the line); rung 47 (bank 85/58), whose rows are answered: NarrativeArchivePanel hit.type and chronicleFeed raw.type read the TOP-LEVEL type,
+chronicleFeed inner.type reads the INNER Event (the mis-binding), and mutate.js event.type reads both; the false `why` sentence is named. Gates: observed-shape 0; typechecks 167 and 1,113; births 1,800 equal;
+tests/lint each alone 228/231 (the line's). Limits as listed. Sent to READER 124c for its FINAL.
