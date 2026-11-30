@@ -38,9 +38,17 @@ it('contains', async () => {
         const m = /^(.*\S)\s*\(([^()]+)\)$/.exec(B);
         const once = (t) => { let x = t; if (m) x = x.replace(new RegExp(`(?<![\\p{L}\\p{N}\\p{M}_])${esc(A)}'s(?![\\p{L}\\p{N}\\p{M}_])`, 'gu'), () => ''); x = x.replace(new RegExp(`(?<![\\p{L}\\p{N}\\p{M}_])${esc(A)}(?![\\p{L}\\p{N}\\p{M}_])`, 'gu'), () => B); return m ? x.split('').join(`${m[1]} ${m[2]}'s`) : x; };
         const wrong = changed.filter(([q, t, u]) => !/\.(name|npc1Name|npc2Name|npc1|npc2|holderName)$/.test(q) && u !== once(t));
+        // SET ASIDE AS RIGHT (added for the delta read): a goal keyed by id to the renamed person prints a bracketed name's BARE
+        // BASE, the generator's own form (generators/people/goals.js :: personName); so under a bracketed NEW name such a goal
+        // reads the new bare base, not the whole new name.
+        const bareB = B.replace(/\s*\(.*$/, '').trim(); const selfId = live().npcs[pi]?.id;
+        const keyedToMe = new Set(live().npcs.flatMap((n, k) => ['short', 'long'].filter((w) => n.goal?.intent?.[w]?.target?.kind === 'npc' && n.goal.intent[w].target.id === selfId).map((w) => `.npcs[${k}].goal.${w}`)));
+        const bareOnce = (t) => t.replace(new RegExp(`(?<![\\p{L}\\p{N}\\p{M}_])${esc(A)}(?![\\p{L}\\p{N}\\p{M}_])`, 'gu'), () => bareB);
+        const rightByTheBareBase = wrong.filter(([q, t, u]) => keyedToMe.has(q) && u === bareOnce(t));
+        const left = wrong.filter((x) => !rightByTheBareBase.includes(x));
         const back = await useStore.getState().renameNPC(pi, A);
         const backEqual = JSON.stringify(leaves(live())) === JSON.stringify(pre);
-        say({ seed: row.seed, A, B, ok, changed: changed.length, wrong: wrong.length, wrongEx: wrong.slice(0, 2).map(([q, t, u]) => `${q}: ${t.slice(0, 130)} => ${u.slice(0, 170)}`), back, backEqual });
+        say({ seed: row.seed, A, B, ok, changed: changed.length, wrong: wrong.length, keyedGoalsUnderTheNewBareBase: rightByTheBareBase.length, wrongLeft: left.length, wrongEx: left.slice(0, 2).map(([q, t, u]) => `${q}: ${t.slice(0, 130)} => ${u.slice(0, 170)}`), bareEx: rightByTheBareBase.slice(0, 1).map(([q, t, u]) => `${q}: ${t.slice(0, 130)} => ${u.slice(0, 170)}`), back, backEqual });
       }
     }
   }

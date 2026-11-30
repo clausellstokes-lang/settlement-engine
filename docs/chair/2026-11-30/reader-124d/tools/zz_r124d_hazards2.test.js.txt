@@ -97,7 +97,7 @@ it('hazards2', async () => {
   // Q. THE DM REMOVES THE BRACKET from one of two people of one base, then renames that person
   for (const [T, drop, keep] of [[T3, 'Masao Deng (the brewer)', 'Masao Deng (the warehouse factor)'], [T3, 'Masao Deng (the warehouse factor)', 'Masao Deng (the brewer)'], [T4, 'Fang Sun (the stable keeper)', 'Fang Sun (the dairy farmer)']]) {
     open(T); const pre = live(); const di = idx(pre, drop); const keepP = pre.npcs.find((n) => n.name === keep); const base = BR.exec(drop)[1]; const keepStripped = `${BR.exec(keep)[1]} ${BR.exec(keep)[2]}'s`;
-    const keyedToKeep = (rec) => rec.npcs.flatMap((n) => ['short', 'long'].filter((w) => n.goal?.intent?.[w]?.target?.kind === 'npc' && n.goal.intent[w].target.id === keepP.id).map((w) => `${n.name}.${w}: ${n.goal[w]}`));
+    const keyedToKeep = (rec) => rec.npcs.flatMap((n) => ['short', 'long'].filter((w) => n.goal?.intent?.[w]?.target?.kind === 'npc' && n.goal.intent[w].target.id === keepP.id).map((w) => `${n.id}.${w}: ${n.goal[w]}`)); // the goal's owner by its id (the owner's NAME moved the label when the owner was the renamed person)
     const strippedOfKeep = (rec) => leaves(rec).filter(([, t]) => t.includes(keepStripped)).length;
     const ok1 = await S().renameNPC(di, base); const r1 = live();
     const ok2 = await S().renameNPC(di, NEW); const r2 = live(); await settle();

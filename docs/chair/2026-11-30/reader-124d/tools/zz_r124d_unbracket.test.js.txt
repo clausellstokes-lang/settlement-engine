@@ -70,6 +70,11 @@ it('unbracket', async () => {
       const fullBefore = holdFull(lp); const strippedBefore = lp.filter(([, t]) => t.includes(stripped)).length;
       const kSelf0 = keyed(pre, selfIds); const kSake0 = keyed(pre, sakeIds); const sake0 = forms(lp);
       const ownOf = (rec) => edgeSent(rec, selfId, sakeIds).filter((x) => x.mine);
+      // BY HOME (added for K12-S6): the leaves that named the person AT BIRTH, told by the bracketed forms no one else holds (the
+      // full bracketed name, its stripped possessive), each classed by where it stands; an edge by its own ids
+      const atBirth = lp.filter(([q, t]) => PROSE.test(gen(q)) && (t.includes(name) || t.includes(stripped)));
+      const classOf = (q) => { const e = /^\.relationships\[(\d+)\]\./.exec(q); if (e) { const edge = pre.relationships[Number(e[1])]; const ends = [edge?.from, edge?.to]; return !ends.includes(selfId) ? 'an edge that does not hold the person' : ends.some((x) => sakeIds.has(x)) ? 'an edge that holds the person and a namesake' : 'an edge that holds the person and no namesake'; } const g = /^\.npcs\[(\d+)\]\.(goal|secret)\./.exec(q); if (g) return `${Number(g[1]) === i ? 'the person\'s own' : 'another person\'s'} ${g[2]}`; return q.startsWith('.prominentRelationship') ? 'the prominent tie' : q.startsWith('.pressureSentence') ? 'the pressure sentence' : 'other'; };
+      const byHome = (rec, test) => { const m = new Map(leaves(rec)); const out = {}; for (const [q, t0] of atBirth) { const t = m.get(q); if (typeof t === 'string' && test(t, t0)) { const c = classOf(q); out[c] = (out[c] || 0) + 1; } } return out; };
       const ok = await S().renameNPC(i, base); await settle(); const r1 = live(); const l1 = leaves(r1);
       const moved = lp.filter(([q, t], k) => l1[k] && l1[k][0] === q && l1[k][1] !== t);
       const fullLeft = holdFull(l1); const fullLeftSent = fullLeft.filter(([q]) => PROSE.test(gen(q)));
@@ -89,6 +94,7 @@ it('unbracket', async () => {
         keyedToSelf: kSelf0.length, keyedToSelfMoved: changed(kSelf0, kSelf1).length, keyedToNamesake: kSake0.length, keyedToNamesakeMoved: changed(kSake0, kSake1).length,
         namesakeFormsBefore: sake0, namesakeFormsAfter: forms(l1), okBack, backEqual: JSON.stringify(r2) === JSON.stringify(pre), backLeavesDiffering: backDiff.length, backEx: backDiff.slice(0, 3).map(([q, t, u]) => `${gen(q)}: ${t.slice(0, 150)} => ${u.slice(0, 170)}`),
         othersMovedByTheDrop: othersMoved(pre, r1, selfId, sakeIds), othersMovedByTheDropAndThePutBack: othersMoved(pre, r2, selfId, sakeIds),
+        byHome: { atBirth: byHome(pre, () => true), afterTheDrop_stillUnderTheOldBracketedForm: byHome(r1, (t) => oldForm(t)), afterThePutBack_notAsAtBirth: byHome(r2, (t, t0) => t !== t0), afterTheSecondRename_underTheBareBase: byHome(a2, (t) => bareAlone(t)), afterTheSecondRename_underTheNewName: byHome(a2, (t) => t.includes(NEW)) },
         // the person's OWN edge sentences by the ids: after the drop, and after the put-back (under the old bracketed name again = restored; under the bare base alone = left)
         ownAfterTheDrop: { sentences: ownOf(r1).length, underTheOldBracketedName: ownOf(r1).filter((x) => oldForm(x.t)).length, underTheBareBase: ownOf(r1).filter((x) => bareAlone(x.t)).length },
         ownAfterThePutBack: { underTheOldBracketedName: ownOf(r2).filter((x) => oldForm(x.t)).length, underTheBareBase: ownOf(r2).filter((x) => bareAlone(x.t)).length, atBirth: ownOf(pre).filter((x) => oldForm(x.t)).length },
