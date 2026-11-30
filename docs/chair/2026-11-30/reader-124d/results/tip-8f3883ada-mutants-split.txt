@@ -1,0 +1,27 @@
+## BASE (no mutant): exit 0; ['Test Files  2 passed (2)', 'Tests  22 passed | 14 skipped (36)']
+## V1 the vite row removed (personRename.js not pinned to the lazy list): exit 1; ['Test Files  1 failed | 1 passed (2)', 'Tests  2 failed | 20 passed | 14 skipped (36)']
+  × NO eager first-paint module defines a person-only rule 51ms
+  × src/domain/personRename.js is no eager module, and it defines every person-only rule (the one home) 1ms
+  FAIL  tests/build/personRenameLazy.test.js > K12-SIZE: the person's rename rules ride the lazy side > NO eager first-paint module defines a person-only rule
+  AssertionError: a person-only rule rides first paint: expected [ …(4) ] to deeply equal []
+  FAIL  tests/build/personRenameLazy.test.js > K12-SIZE: the person's rename rules ride the lazy side > src/domain/personRename.js is no eager module, and it defines every person-only rule (the one home)
+  AssertionError: the person rules' module is eager: expected [ 'src/main.jsx', …(344) ] to not include 'src/domain/personRename.js'
+## V2 the AI copy imports the person rules statically (aiSlice.js): exit 1; ['Test Files  1 failed | 1 passed (2)', 'Tests  2 failed | 20 passed | 14 skipped (36)']
+  × NO eager first-paint module defines a person-only rule 51ms
+  × src/domain/personRename.js is no eager module, and it defines every person-only rule (the one home) 2ms
+  FAIL  tests/build/personRenameLazy.test.js > K12-SIZE: the person's rename rules ride the lazy side > NO eager first-paint module defines a person-only rule
+  AssertionError: a person-only rule rides first paint: expected [ …(4) ] to deeply equal []
+  FAIL  tests/build/personRenameLazy.test.js > K12-SIZE: the person's rename rules ride the lazy side > src/domain/personRename.js is no eager module, and it defines every person-only rule (the one home)
+  AssertionError: the person rules' module is eager: expected [ 'src/main.jsx', …(344) ] to not include 'src/domain/personRename.js'
+## V3 the eager townRename.js re-exports a person rule from personRename.js: exit 1; ['Test Files  1 failed | 1 passed (2)', 'Tests  2 failed | 20 passed | 14 skipped (36)']
+  × NO eager first-paint module defines a person-only rule 49ms
+  × src/domain/personRename.js is no eager module, and it defines every person-only rule (the one home) 1ms
+  FAIL  tests/build/personRenameLazy.test.js > K12-SIZE: the person's rename rules ride the lazy side > NO eager first-paint module defines a person-only rule
+  AssertionError: a person-only rule rides first paint: expected [ …(4) ] to deeply equal []
+  FAIL  tests/build/personRenameLazy.test.js > K12-SIZE: the person's rename rules ride the lazy side > src/domain/personRename.js is no eager module, and it defines every person-only rule (the one home)
+  AssertionError: the person rules' module is eager: expected [ 'src/main.jsx', …(344) ] to not include 'src/domain/personRename.js'
+## V4 a person-only rule defined again in the eager townRename.js: exit 1; ['Test Files  1 failed | 1 passed (2)', 'Tests  1 failed | 21 passed | 14 skipped (36)']
+  × NO eager first-paint module defines a person-only rule 50ms
+  FAIL  tests/build/personRenameLazy.test.js > K12-SIZE: the person's rename rules ride the lazy side > NO eager first-paint module defines a person-only rule
+  AssertionError: a person-only rule rides first paint: expected [ Array(1) ] to deeply equal []
+## the scratch worktree after: '?? node_modules'

@@ -1,0 +1,14 @@
+// READER 124d: the sums of probe 17 (the namesake's turn). usage: node analyze-sake.mjs <dir with sake-{C,V}.jsonl>
+import { readFileSync } from 'node:fs';
+const dir = process.argv[2];
+const P = ['C', 'V'].flatMap((K) => readFileSync(`${dir}/sake-${K}.jsonl`, 'utf8').trim().split('\n').map((l) => JSON.parse(l)).flatMap((r) => r.pairs.map((p) => ({ ...p, seed: `${K} ${r.seed}`, town: r.town }))));
+const out = {};
+for (const side of ['a', 'b']) {
+  const X = P.map((p) => ({ ...p[side], P: p.P, Q: p.Q, seed: p.seed, town: p.town })); const sum = (k) => X.reduce((a, x) => a + (x[k] || 0), 0); const n = (f) => X.filter(f).length;
+  out[X[0]?.order || side] = { pairs: X.length, towns: new Set(X.map((x) => x.seed)).size, bothTaken: n((x) => x.first === true && x.second === true),
+    goalsKeyedToQ: sum('goalsKeyedToQ'), underTheBareBaseAtBirth: sum('ofThemUnderTheBareBaseAtBirth'), afterBothStillUnderTheBareBase: sum('afterBothStillUnderTheBareBase'), pairsWithOneLeft: n((x) => x.afterBothStillUnderTheBareBase > 0), townsWithOneLeft: new Set(X.filter((x) => x.afterBothStillUnderTheBareBase > 0).map((x) => x.seed)).size, afterBothUnderTheNewName: sum('afterBothUnderTheNewName'),
+    qOwnEdgeSentences: sum('qOwnEdgeSentences'), qOwnUnderTheNewName: sum('qOwnUnderTheNewName'), qOwnUnderTheOldBracketedName: sum('qOwnUnderTheOldBracketedName'),
+    pEdgesMovedByTheSecondAct: sum('pEdgesMovedByTheSecondAct'), pGoalsMovedByTheSecondAct: sum('pGoalsMovedByTheSecondAct'), thirdPeoplesEdgesMoved: sum('thirdPeoplesEdgesMoved'), thirdPeoplesGoalsMoved: sum('thirdPeoplesGoalsMoved'),
+    ex: (() => { const x = X.find((y) => y.afterBothStillUnderTheBareBase > 0); return x ? `${x.seed} (${x.town}): P ${x.P}, Q ${x.Q}; names after ${JSON.stringify(x.names)}; a goal keyed to Q: ${x.ex[0]}` : null; })() };
+}
+console.log(JSON.stringify(out, null, 1));

@@ -131,10 +131,10 @@ it('measure', async () => {
       // and names me again by one word of my name. Counted after the rename: the new name stands first, the old word after it.
       const words = me.base.split(/\s+/); const sur = words[words.length - 1]; const given = words[0];
       const maskAll = (t) => { let x = t.split(NEW).join(''); for (const f of forms) for (const s of [f.full, f.stripped, f.base].filter(Boolean)) if (s !== NEW) x = x.split(s).join(f.full === A ? '' : ''); return x; };
-      let partialAfter = 0, partialBefore = 0; const partialEx = [];
+      let partialAfter = 0, partialBefore = 0; const partialEx = []; const partialHomes = {}; // partialHomes: added for the second final, the later mentions by home
       const partialsIn = (t, selfMark) => { let n = 0; for (const s of sentencesOf(t)) { const m = maskAll(s); const at = m.indexOf(selfMark); if (at < 0) continue; const rest = m.slice(at + 1); for (const wd of words.length > 1 ? [...new Set([sur, given])] : []) n += count(rest, wd); } return n; };
-      preLeaves.forEach(([q, t], k) => { if (!PROSE_SURF.test(gen(q))) return; const b = partialsIn(t, ''); if (!b) return; partialBefore += b; const a = sameShape ? partialsIn(postLeaves[k][1], '') : 0; partialAfter += a; if (a && partialEx.length < 2) partialEx.push(`${q}: ${postLeaves[k][1].slice(0, 260)}`); });
-      Object.assign(p, { partialBefore, partialAfter }); if (partialEx.length) p.partialEx = partialEx;
+      preLeaves.forEach(([q, t], k) => { if (!PROSE_SURF.test(gen(q))) return; const b = partialsIn(t, ''); if (!b) return; partialBefore += b; const a = sameShape ? partialsIn(postLeaves[k][1], '') : 0; partialAfter += a; const hh = partialHomes[gen(q)] = partialHomes[gen(q)] || [0, 0]; hh[0] += b; hh[1] += a; if (a && partialEx.length < 2) partialEx.push(`${q}: ${postLeaves[k][1].slice(0, 260)}`); });
+      Object.assign(p, { partialBefore, partialAfter }); if (partialBefore) p.partialHomes = partialHomes; if (partialEx.length) p.partialEx = partialEx;
       // (h) an edge that changed and does not hold me as an end
       let thirdParty = 0; const thirdEx = [];
       changed.forEach(([q, t, u]) => { const e = /^\.relationships\[(\d+)\]\.(description|tension)$/.exec(q); if (!e) return; const edge = pre.relationships[Number(e[1])]; if (![edge.from, edge.to].includes(myId)) { thirdParty += 1; if (thirdEx.length < 2) thirdEx.push(`${q} (${edge.from}/${edge.to}): ${t.slice(0, 150)} => ${u.slice(0, 150)}`); } });

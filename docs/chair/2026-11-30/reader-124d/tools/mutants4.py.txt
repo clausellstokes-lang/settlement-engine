@@ -1,0 +1,41 @@
+# READER 124d, THE SECOND FINAL: five more mutants on the TIP 8f3883ada, for the homes K12-S7 names and for the AI copy's person branch
+# (the lazy split's other importer). Each is planted alone in the scratch worktree of the tip. Stage 1 runs the six files nearest the
+# person's rename; a mutant that survives stage 1 is run against all nineteen files of mutants3.py before it is called a survivor.
+# usage: python3 mutants4.py <out file>
+import subprocess, sys
+W='/home/user/mut124d'
+FR=f'{W}/src/domain/factionRename.js'; AI=f'{W}/src/store/aiSlice.js'
+M=[
+ ('N21 (K12-S7) the prominent tie\'s sentences take the keyed rule (no id read)', [(FR, "    rewriteSentences(prominent, PERSON_SENTENCE_HOMES.prominentRelationship, 'prominentRelationship', settlement, 'prominentRelationship'); // the town's ledger (phrasing is editable)", "    rewriteSentences(prominent, PERSON_SENTENCE_HOMES.prominentRelationship, 'prominentRelationship', settlement, 'prominentRelationship', () => edgeRule || sentence);")]),
+ ('N22 (K12-S7) a secret takes the keyed rule', [(FR, "    rewriteSentences(npc.secret, PERSON_SENTENCE_HOMES.npcSecret, `${NPC_HOMES[0]}.secret`, npc, 'secret'); // K12 (the card's ledger)", "    rewriteSentences(npc.secret, PERSON_SENTENCE_HOMES.npcSecret, `${NPC_HOMES[0]}.secret`, npc, 'secret', () => edgeRule || sentence);")]),
+ ('N23 (K12-S7) the pressure sentence takes the keyed rule', [(FR, "  rewriteSentences(settlement, ['pressureSentence'], '', settlement, ''); // the town's ledger (pressureSentence is editable)", "  rewriteSentences(settlement, ['pressureSentence'], '', settlement, '', () => edgeRule || sentence);")]),
+ ('V5 (K12-SIZE) the AI copy takes no person rule (the power\'s unshielded path)', [(AI, "      const personRules = kind === 'person' ? await import('../domain/personRename.js') : null; // K12-SIZE: the person's rule, its own lazy module", "      const personRules = null;")]),
+ ('V7 (K12-S2) the AI copy\'s person rule is the keyed one', [(AI, "personRules.personNameRewrite(entry.settlement, oldName, newName))", "personRules.personNameRewrite(entry.settlement, oldName, newName, true))")]),
+]
+near=['tests/store/personRenameHeldForms.test.js','tests/domain/personRenameReachesSentences.test.js','tests/domain/npcRename.test.js','tests/foundry/personRenamePrints.test.js','tests/store/personRenameDuringAdvance.test.js','tests/store/aiCopyRenamesInOrder.test.js']
+rest=['tests/domain/townRename.test.js','tests/domain/townNameAnyCapital.test.js','tests/store/townRenameCascade.test.js','tests/store/townRenameKeepsEditsAndShields.test.js','tests/store/townRenameReachesCampaign.test.js','tests/domain/crisisRenameCascade.test.js','tests/domain/dmEditKeysFollowRename.test.js','tests/domain/editOperations.test.js','tests/domain/renameKeepsThePage.test.js','tests/components/editNamesFactionRoster.test.jsx','tests/domain/personMention.test.js','tests/domain/factionRename.test.js','tests/store/factionRenameConvergence.test.js']
+SRC=['src/domain/factionRename.js','src/store/aiSlice.js']
+def restore(): subprocess.run(['git','checkout','--',*SRC],cwd=W,check=True)
+def run(tests):
+    r=subprocess.run(['npx','vitest','run','--maxWorkers=2',*tests],cwd=W,capture_output=True,text=True)
+    log=r.stdout+r.stderr
+    fails=[l.strip() for l in log.splitlines() if l.strip().startswith('×')]
+    summ=[l.strip() for l in log.splitlines() if l.strip().startswith('Tests ') or l.strip().startswith('Test Files ')]
+    return r.returncode, summ, fails
+out=open(sys.argv[1],'w')
+restore(); rc,summ,fails=run(near); out.write(f'## BASE (no mutant), the six near files: exit {rc}; {summ}\n'+''.join(f'  {x}\n' for x in fails[:8])); out.flush()
+for name, edits in M:
+    ok=True
+    for f, old, new in edits:
+        src=open(f).read()
+        if src.count(old)!=1: out.write(f'## {name}: NOT PLANTED (the text occurs {src.count(old)} times)\n'); ok=False; break
+        open(f,'w').write(src.replace(old,new))
+    if ok:
+        rc,summ,fails=run(near)
+        if rc==0:
+            rc2,summ2,fails2=run(rest)
+            out.write(f'## {name}: stage 1 exit 0 {summ}; the other thirteen files: exit {rc2}; {summ2}\n'+''.join(f'  {x}\n' for x in fails2[:10]))
+        else:
+            out.write(f'## {name}: exit {rc}; {summ}\n'+''.join(f'  {x}\n' for x in fails[:10]))
+    out.flush(); restore()
+r=subprocess.run(['git','status','--short'],cwd=W,capture_output=True,text=True); out.write('restored; git status of the scratch worktree: '+(r.stdout.strip() or 'clean')+'\n')

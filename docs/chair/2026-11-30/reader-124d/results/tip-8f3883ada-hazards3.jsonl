@@ -1,0 +1,26 @@
+{"scenario":"M a one-word name that is another person's later mention, then renamed","seed":"dp-hamlet-8","Q":"Vasili Petrov","R":"Vesna Aleksandrov","word":"Petrov","ok1":true,"ok2":true,"atBirth":["Evtim Fedorov wants Vasili Petrov's position, and Petrov wants the smith's reputation. They are civil in public and unforgiving in private."],"afterNamingR":["Evtim Fedorov wants Vasili Petrov's position, and Petrov wants the smith's reputation. They are civil in public and unforgiving in private."],"afterRenamingR":["Evtim Fedorov wants Vasili Petrov's position, and Petrov wants the smith's reputation. They are civil in public and unforgiving in private."],"QStillNamed":true}
+{"scenario":"M","seed":"dp-hamlet-31","Q":"Liber Quinn","word":"Quinn","skipped":true,"people":3,"lines":6}
+{"scenario":"M","seed":"dp-hamlet-32","Q":"Vigdis Bjornsson","word":"Bjornsson","skipped":true,"people":2,"lines":1}
+{"scenario":"T two people of one bracketed name, then one renamed","ok1":true,"ok2":true,"namesNow":["Odalric Venn","Odalric Venn"],"strippedPossessive":[3,3,3],"fullInSentences":[10,10,10],"proseMovedByTheSecond":0}
+{"scenario":"U two people of one name and the AI copy","ok1":true,"ok2":true,"aiAfterTheFirst":"Tukaram Kapoor rules. Gopal Banerjee mills.","aiAfterTheSecond":"Tukaram Kapoor rules. Gopal Banerjee mills.","recordSentencesNamingA":[10,10,10],"recordSentencesNamingOther":[6,6,6]}
+{"scenario":"V the Library's road against the store's, on an edited record","K":"V","seed":"dp-village-99","A":"Pradeep Kapur (the boat-headman)","edits":1,"equal":true,"differ":0,"ex":[]}
+{"scenario":"V the Library's road against the store's, on an edited record","K":"V","seed":"dp-village-99","A":"Pradeep Kapur (the militia captain)","edits":1,"equal":true,"differ":0,"ex":[]}
+{"scenario":"V the Library's road against the store's, on an edited record","K":"V","seed":"dp-village-99","A":"Gopal Banerjee","edits":1,"equal":true,"differ":0,"ex":[]}
+{"scenario":"V the Library's road against the store's, on an edited record","K":"V","seed":"dp-village-99","A":"Nalini Desai","edits":0,"equal":true,"differ":0,"ex":[]}
+{"scenario":"V the Library's road against the store's, on an edited record","K":"V","seed":"dp-village-99","A":"Gopal Desai","edits":1,"equal":true,"differ":0,"ex":[]}
+{"scenario":"V the Library's road against the store's, on an edited record","K":"V","seed":"dp-village-99","A":"Nalini Choudhry","edits":0,"equal":true,"differ":0,"ex":[]}
+{"scenario":"V the Library's road against the store's, on an edited record","K":"C","seed":"dp-town-2","A":"Li Yang","edits":1,"equal":true,"differ":0,"ex":[]}
+{"scenario":"V the Library's road against the store's, on an edited record","K":"C","seed":"dp-town-2","A":"Jun Sun","edits":1,"equal":true,"differ":0,"ex":[]}
+{"scenario":"V the Library's road against the store's, on an edited record","K":"C","seed":"dp-town-2","A":"Masao Deng (the warehouse factor)","edits":1,"equal":true,"differ":0,"ex":[]}
+{"scenario":"V the Library's road against the store's, on an edited record","K":"C","seed":"dp-town-2","A":"Min Watanabe","edits":0,"equal":true,"differ":0,"ex":[]}
+{"scenario":"V the Library's road against the store's, on an edited record","K":"C","seed":"dp-town-2","A":"Ming Hu","edits":1,"equal":true,"differ":0,"ex":[]}
+{"scenario":"V the Library's road against the store's, on an edited record","K":"C","seed":"dp-town-2","A":"Oh Xu","edits":2,"equal":true,"differ":0,"ex":[]}
+{"scenario":"V the Library's road against the store's, on an edited record","K":"V","seed":"dp-city-21","A":"Senggum Chagatai (the senior guild master)","edits":1,"equal":true,"differ":0,"ex":[]}
+{"scenario":"V the Library's road against the store's, on an edited record","K":"V","seed":"dp-city-21","A":"Berke Olqunu'ud","edits":2,"equal":true,"differ":0,"ex":[]}
+{"scenario":"V the Library's road against the store's, on an edited record","K":"V","seed":"dp-city-21","A":"Onggur Uighur (the senior craft-guild master)","edits":0,"equal":true,"differ":0,"ex":[]}
+{"scenario":"V the Library's road against the store's, on an edited record","K":"V","seed":"dp-city-21","A":"Unurtsetseg Noyakin","edits":1,"equal":true,"differ":0,"ex":[]}
+{"scenario":"V the Library's road against the store's, on an edited record","K":"V","seed":"dp-city-21","A":"Ügedei Tayichi'ud","edits":2,"equal":true,"differ":0,"ex":[]}
+{"scenario":"V the Library's road against the store's, on an edited record","K":"V","seed":"dp-city-21","A":"Barlas Salji'ud","edits":1,"equal":true,"differ":0,"ex":[]}
+{"scenario":"X a person renamed, then the lifecycle's resettle","K":"C","seed":"dp-town-2","A":"Takeshi Huang","townName":["Qingan","New Qingan"],"peopleKept":true,"oldNameAfterResettle":0,"newNameSentences":[13,13],"personHomesEqual":false}
+{"scenario":"X a person renamed, then the lifecycle's resettle","K":"V","seed":"dp-village-99","A":"Pradeep Kapur (the militia captain)","townName":["Kamalaabad","New Kamalaabad"],"peopleKept":true,"oldNameAfterResettle":0,"newNameSentences":[11,11],"personHomesEqual":false}
+{"scenario":"X2 a bracketed person renamed on a reborn town","seed":"dp-village-99","who":"Pradeep Kapur (the militia captain)","ok":true,"fullLeft":0,"strippedLeft":0,"townName":["New Kamalaabad","New Kamalaabad"],"okBack":true,"backEqual":true}

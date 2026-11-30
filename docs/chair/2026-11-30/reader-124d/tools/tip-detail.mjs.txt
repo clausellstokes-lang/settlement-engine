@@ -1,0 +1,23 @@
+// READER 124d: the tip's detail (the bracket drop's remainder; the landed rules beside the base; the odd names).
+import { readFileSync } from 'node:fs';
+const rd = (f) => readFileSync(f, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+const [T, BASE] = process.argv.slice(2);
+const P = ['C', 'V'].flatMap((K) => rd(`${T}/unbracket-${K}.jsonl`).flatMap((r) => r.people.map((p) => ({ ...p, seed: `${K} ${r.seed}`, town: r.town }))));
+const sumOf = (o) => Object.values(o || {}).reduce((a, b) => a + b, 0);
+const SECRET = "another person's secret";
+const moved = P.filter((p) => (p.byHome.afterTheDrop_underTheBareBase[SECRET] || 0) > 0);
+console.log(`people whose drop moved another person's secret: ${moved.length}: ${moved.map((p) => `${p.seed} ${p.name} (namesakes: ${p.namesakes.length})`).join('; ')}`);
+console.log(`people with a namesake ${P.filter((p) => p.namesakes.length > 0).length} | without ${P.filter((p) => p.namesakes.length === 0).length}`);
+const stale = P.filter((p) => sumOf(p.byHome.afterTheDrop_stillUnderTheOldBracketedForm) > 0);
+console.log(`people with a stale leaf after the drop: ${stale.length}, in ${new Set(stale.map((p) => p.seed)).size} towns; leaves ${stale.reduce((a, p) => a + sumOf(p.byHome.afterTheDrop_stillUnderTheOldBracketedForm), 0)}`);
+const ex = stale.flatMap((p) => p.leftEx.map((e) => `${p.seed} | ${p.name} | ${e}`));
+for (const re of [/pressureSentence/, /secret/, /prominentRelationship/, /relationships/]) console.log('  ', String(ex.find((e) => re.test(e))).slice(0, 340));
+const H = rd(`${T}/landed.jsonl`); const B = rd(`${BASE}/landed.jsonl`);
+const key = (r) => [r.q, r.K, r.seed, r.shape || '', r.power || '', r.act || '', r.shareFull ?? ''].join('|');
+const bm = new Map(B.map((r) => [key(r), r])); const diffs = {}; let same = 0;
+for (const r of H) { const t = bm.get(key(r)); const ks = Object.keys(r).filter((k) => JSON.stringify(r[k]) !== JSON.stringify(t?.[k])); if (!ks.length) { same += 1; continue; } const sig = `${r.q}: ${ks.join(',')}`; diffs[sig] = (diffs[sig] || 0) + 1; }
+const sum = (R, q, f) => R.filter((r) => r.q === q).reduce((a, r) => a + (f(r) || 0), 0);
+console.log(`LANDED RULES, the tip beside the base: rows equal ${same} of ${H.length} ${JSON.stringify(diffs)}`);
+console.log(`  tip: T1 twice ${sum(H, 'T1', (r) => r.writtenTwice)}, back unequal ${H.filter((r) => r.q === 'T1' && r.backLeavesDiffering > 0).length} | T2 rewritten ${sum(H, 'T2', (r) => r.powerNameRewrittenInSentences)} of ${H.filter((r) => r.q === 'T2' && r.ofThemInTheTownsSentenceHomes > 0).length} | T3 twice ${H.filter((r) => r.q === 'T3' && r.writtenTwice > 0).length} renames, ${sum(H, 'T3', (r) => r.writtenTwice)} leaves | T4: ${H.filter((r) => r.q === 'T4').map((r) => `${r.shareFull ? 'full' : 'notfull'}/${r.act.includes('town') ? 'town' : 'person'}=${r.typedKept ? 'kept' : 'REWRITTEN'}`).join(' ')}`);
+console.log('ODD NAMES on the tip:');
+for (const r of rd(`${T}/odd.jsonl`)) { console.log(`[${r.who} -> ${JSON.stringify(r.to)}] ${r.why}`); console.log(`   ok ${r.ok} | broken ${r.brokenLeaves} | old full name left ${r.oldFullNameLeft} | back ${r.backEqual}`); console.log('   after:', String(r.after[0] || '(no leaf holds the sentence)').replace('.relationships[].description: ', '').slice(0, 190)); if (r.brokenEx.length) console.log('   broken:', r.brokenEx[0].slice(0, 200)); if (!r.backEqual && r.backEx[0]) console.log('   back:', r.backEx[0].slice(0, 280)); }

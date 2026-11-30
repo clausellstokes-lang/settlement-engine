@@ -1,0 +1,12 @@
+// READER 124d: the sums of probe 19 (the narrated page and the bracket drop). usage: node analyze-aiclone.mjs <file>...
+import { readFileSync } from 'node:fs';
+// a town is told by its file AND its seed (corpora C and V share seed names)
+const P = process.argv.slice(2).flatMap((f) => readFileSync(f, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)).flatMap((r) => r.people.map((p) => ({ ...p, seed: `${/-([CV])\.jsonl$/.exec(f)?.[1] ?? f} ${r.seed}`, town: r.town }))));
+const n = (f) => P.filter(f).length; const sum = (f) => P.reduce((a, p) => a + f(p), 0);
+const towns = new Set(P.map((p) => p.seed)).size;
+const stale = P.filter((p) => p.drop.aiCard === p.name);
+console.log(JSON.stringify({ people: P.length, towns, withANamesake: n((p) => p.hasNamesake),
+  theDrop: { taken: n((p) => p.drop.taken === true), recordCardIsTheBase: n((p) => p.drop.recordCard !== p.name), aiCardStillTheOldBracketedName: stale.length, inTowns: new Set(stale.map((p) => p.seed)).size, aiCopyUntouched: n((p) => p.drop.aiUntouched), leavesStillOld: { record: sum((p) => p.drop.recordStillOld), aiCopy: sum((p) => p.drop.aiStillOld), atBirth: sum((p) => p.leavesHoldingTheNameAtBirth) } },
+  thenAFreeName: { taken: n((p) => p.then.taken === true), recordCardIsTheNewName: n((p) => p.then.recordCard === 'Odalric Venn'), aiCardIsTheNewName: n((p) => p.then.aiCard === 'Odalric Venn'), aiCardStillTheOldBracketedName: n((p) => p.then.aiCard === p.name), aiCopyUntouched: n((p) => p.then.aiUntouched), leavesStillOld: { record: sum((p) => p.then.recordStillOld), aiCopy: sum((p) => p.then.aiStillOld) }, leavesUnderTheNewName: { record: sum((p) => p.then.recordNew), aiCopy: sum((p) => p.then.aiNew) } },
+  theControl_aFreeNameAtOnce: { aiCardIsTheNewName: n((p) => p.control.aiCard === 'Odalric Venn'), leavesStillOld: { record: sum((p) => p.control.recordStillOld), aiCopy: sum((p) => p.control.aiStillOld) }, leavesUnderTheNewName: { record: sum((p) => p.control.recordNew), aiCopy: sum((p) => p.control.aiNew) }, leavesWhereTheAiCopyDiffersFromTheRecord: sum((p) => p.control.leavesWhereTheAiCopyDiffersFromTheRecord), ex: P.find((p) => p.control.ex.length)?.control.ex },
+  ex: stale[0] ? `${stale[0].seed} (${stale[0].town}): ${stale[0].name}: after the drop the record's card "${stale[0].drop.recordCard}", the AI copy's card "${stale[0].drop.aiCard}"; after the free name the record's "${stale[0].then.recordCard}", the AI copy's "${stale[0].then.aiCard}"` : null }, null, 1));

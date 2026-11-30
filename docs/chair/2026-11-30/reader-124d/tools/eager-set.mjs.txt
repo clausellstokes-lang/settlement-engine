@@ -1,0 +1,10 @@
+// READER 124d: the eager first-paint module set of a tree, read from its own vite.config.js. usage: node eager-set.mjs <tree> <out>
+import { relative, resolve } from 'node:path';
+import { writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+const tree = resolve(process.argv[2]);
+process.chdir(tree);
+const m = await import(pathToFileURL(resolve(tree, 'vite.config.js')).href);
+const list = [...m.EAGER_FIRST_PAINT_MODULES].map((abs) => relative(tree, abs)).sort();
+writeFileSync(process.argv[3], list.join('\n') + '\n');
+console.log(tree, 'eager modules', list.length, 'lazy rows', m.FIRSTPAINT2_LAZY_DOMAIN.length);

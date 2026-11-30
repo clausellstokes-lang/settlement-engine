@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+# READER 124d: four mutants of the lazy split (K12-SIZE, K12-VITE), planted in a scratch worktree of the tip and restored after each.
+# usage: python3 mutants-split.py <scratch worktree> <out file>
+import subprocess, sys, pathlib
+W = pathlib.Path(sys.argv[1]); OUT = open(sys.argv[2], 'w')
+TESTS = ['tests/build/personRenameLazy.test.js', 'tests/build/engineChunkLazy.test.js']
+def run():
+    p = subprocess.run(['npx', 'vitest', 'run', *TESTS], cwd=W, capture_output=True, text=True)
+    lines = [l.strip() for l in (p.stdout + p.stderr).splitlines()]
+    return p.returncode, [l for l in lines if l.startswith('Test Files') or l.startswith('Tests ')], [l for l in lines if l.startswith('×') or l.startswith('FAIL') or 'AssertionError' in l][:12]
+def say(*a):
+    print(*a); print(*a, file=OUT); OUT.flush()
+code, sums, _ = run(); say(f'## BASE (no mutant): exit {code}; {sums}')
+M = [
+ ('V1 the vite row removed (personRename.js not pinned to the lazy list)', 'vite.config.js',
+  "'/src/domain/factionRename.js', '/src/domain/seat/formVerdicts.js', '/src/domain/personRename.js',", "'/src/domain/factionRename.js', '/src/domain/seat/formVerdicts.js',"),
+ ('V2 the AI copy imports the person rules statically (aiSlice.js)', 'src/store/aiSlice.js', None, None),
+ ('V3 the eager townRename.js re-exports a person rule from personRename.js', 'src/domain/townRename.js', None, None),
+ ('V4 a person-only rule defined again in the eager townRename.js', 'src/domain/townRename.js', None, None),
+]
+for name, rel, a, b in M:
+    f = W / rel; src = f.read_text()
+    if a is not None:
+        if src.count(a) != 1: say(f'## {name}: NOT PLANTABLE ({src.count(a)} matches)'); continue
+        new = src.replace(a, b)
+    elif name.startswith('V2'):
+        new = "import * as __personRulesStatic from '../domain/personRename.js';\nexport const __keepPersonRules = __personRulesStatic;\n" + src
+    elif name.startswith('V3'):
+        new = src + "\nexport { personNameRewrite as __personNameRewriteEager } from './personRename.js';\n"
+    else:
+        new = src + "\nexport function personStepsOf() { return null; }\n"
+    f.write_text(new)
+    try:
+        code, sums, reds = run()
+    finally:
+        f.write_text(src)
+    say(f'## {name}: exit {code}; {sums}')
+    for r in reds: say('  ' + r[:240])
+st = subprocess.run(['git', 'status', '--short'], cwd=W, capture_output=True, text=True).stdout.strip()
+say(f'## the scratch worktree after: {st!r}')

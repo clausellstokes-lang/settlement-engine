@@ -1,0 +1,40 @@
+{
+ "P first": {
+  "pairs": 246,
+  "towns": 113,
+  "bothTaken": 246,
+  "goalsKeyedToQ": 150,
+  "underTheBareBaseAtBirth": 148,
+  "afterBothStillUnderTheBareBase": 148,
+  "pairsWithOneLeft": 102,
+  "townsWithOneLeft": 83,
+  "afterBothUnderTheNewName": 0,
+  "qOwnEdgeSentences": 938,
+  "qOwnUnderTheNewName": 933,
+  "qOwnUnderTheOldBracketedName": 0,
+  "pEdgesMovedByTheSecondAct": 0,
+  "pGoalsMovedByTheSecondAct": 0,
+  "thirdPeoplesEdgesMoved": 0,
+  "thirdPeoplesGoalsMoved": 0,
+  "ex": "C dp-hamlet-139 (Qingxian): P Fang Sun (the stable keeper), Q Fang Sun (the dairy farmer); names after [\"Fang Sun\",\"Odalric Venn\"]; a goal keyed to Q: Make Fang Sun admit, in public, that they were wrong."
+ },
+ "Q first": {
+  "pairs": 246,
+  "towns": 113,
+  "bothTaken": 246,
+  "goalsKeyedToQ": 150,
+  "underTheBareBaseAtBirth": 148,
+  "afterBothStillUnderTheBareBase": 0,
+  "pairsWithOneLeft": 0,
+  "townsWithOneLeft": 0,
+  "afterBothUnderTheNewName": 148,
+  "qOwnEdgeSentences": 938,
+  "qOwnUnderTheNewName": 933,
+  "qOwnUnderTheOldBracketedName": 0,
+  "pEdgesMovedByTheSecondAct": 0,
+  "pGoalsMovedByTheSecondAct": 0,
+  "thirdPeoplesEdgesMoved": 0,
+  "thirdPeoplesGoalsMoved": 0,
+  "ex": null
+ }
+}

@@ -1,0 +1,57 @@
+/** @vitest-environment jsdom */
+// READER 124d PROBE 19 (THE NARRATED PAGE AND THE BRACKET DROP, AS A COUNT). The narrative view renders the save's AI copy
+// (`OutputContainer.jsx`: activeSettlement = showNarrative ? aiSettlement : rawSettlement), and that copy starts as a deep clone of
+// the record. So here the save carries `aiData.aiSettlement = clone(born)`, the least AI copy there can be. Through the REAL store,
+// for EVERY bracketed person of the towns in SEEDS, each from a fresh open: (1) the bracket dropped; (2) then renamed to a name no
+// one holds; (3) the control, from a fresh open: renamed to that name at once. One row of FACTS per person (no assertion): the
+// card's name in the record and in the AI copy, and the string leaves of each that still hold the old bracketed name.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+
+const NEW = 'Odalric Venn';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const S = () => useStore.getState();
+let SAVE = 'save-0'; let seq = 0;
+const live = () => clone(S().settlement);
+const ai = () => clone(S().savedSettlements.find((x) => x.id === SAVE)?.aiData?.aiSettlement ?? null);
+function open(born) {
+  seq += 1; SAVE = `save-aiclone-${seq}`;
+  const entry = { id: SAVE, name: born.name, tier: born.tier, settlement: clone(born), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: { narrativeMode: 'narrated', aiSettlement: clone(born) } };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  S().hydrateFromSave(entry);
+}
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+const holding = (rec, t) => leaves(rec).filter(([, x]) => x.includes(t)).length;
+
+it('the narrated page and the bracket drop', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const seeds = new Set(JSON.parse(readFileSync(process.env.SEEDS, 'utf8')));
+  for (const row of plan) {
+    if (!seeds.has(row.seed)) continue;
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const people = (born.npcs || []).map((n) => String(n?.name || ''));
+    const bornJson = JSON.stringify(born);
+    const out = { seed: row.seed, town: born.name, people: [] };
+    for (let i = 0; i < people.length; i += 1) {
+      const name = people[i]; const m = BR.exec(name); if (!m) continue; const base = m[1];
+      const hasNamesake = people.some((q, j) => j !== i && (q === base || BR.exec(q)?.[1] === base));
+      open(born); const atBirth = holding(live(), name);
+      const ok1 = await S().renameNPC(i, base); await settle(); const r1 = live(); const a1 = ai();
+      const drop = { taken: ok1, recordCard: r1.npcs[i]?.name, aiCard: a1?.npcs?.[i]?.name, recordStillOld: holding(r1, name), aiStillOld: holding(a1, name), aiUntouched: JSON.stringify(a1) === bornJson };
+      const ok2 = await S().renameNPC(i, NEW); await settle(); const r2 = live(); const a2 = ai();
+      const then = { taken: ok2, recordCard: r2.npcs[i]?.name, aiCard: a2?.npcs?.[i]?.name, recordStillOld: holding(r2, name), aiStillOld: holding(a2, name), recordNew: holding(r2, NEW), aiNew: holding(a2, NEW), aiUntouched: JSON.stringify(a2) === bornJson };
+      open(born); const ok3 = await S().renameNPC(i, NEW); await settle(); const r3 = live(); const a3 = ai(); const l3 = leaves(r3); const la3 = new Map(leaves(a3));
+      const control = { taken: ok3, recordCard: r3.npcs[i]?.name, aiCard: a3?.npcs?.[i]?.name, recordStillOld: holding(r3, name), aiStillOld: holding(a3, name), recordNew: holding(r3, NEW), aiNew: holding(a3, NEW), leavesWhereTheAiCopyDiffersFromTheRecord: l3.filter(([q, t]) => la3.get(q) !== t).length, ex: l3.filter(([q, t]) => la3.get(q) !== t).slice(0, 2).map(([q, t]) => `${q}: record "${t.slice(0, 110)}" | AI copy "${String(la3.get(q)).slice(0, 110)}"`) };
+      out.people.push({ name, hasNamesake, leavesHoldingTheNameAtBirth: atBirth, drop, then, control });
+    }
+    say(out);
+  }
+}, 3600000);

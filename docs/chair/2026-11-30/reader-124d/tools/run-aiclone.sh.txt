@@ -1,0 +1,10 @@
+#!/bin/bash
+# READER 124d: probe 19 (the narrated page and the bracket drop) on every town that holds a bracketed person (61 of C, 67 of V),
+# one process, one worker. usage: bash run-aiclone.sh <worktree> <tag>     It writes into a fresh directory and stops if it is there.
+WT="$1"; TAG="$2"; PL=/home/user/settlement-engine/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans
+D="/home/user/r124d/out/aiclone-${TAG:?}"; mkdir "$D" || { echo "the run directory is there already: $D" >&2; exit 7; }
+cd "$WT" || exit 9
+cp /home/user/r124d/probes/zz_r124d_aiclone.test.js tests/domain/
+for K in C V; do SEEDS=/home/user/r124d/out/bracket-seeds-$K.json PLAN=$PL/plan-$K.json OUT="$D/aiclone-$K.jsonl" npx vitest run --maxWorkers=1 tests/domain/zz_r124d_aiclone.test.js > "$D/aiclone-$K.log" 2>&1; echo "exit=$?" >> "$D/aiclone-$K.log"; echo "$(date -u +%H:%M:%S) $K $(tail -n 1 "$D/aiclone-$K.log")" >> "$D/progress"; done
+rm -f tests/domain/zz_r124d_aiclone.test.js
+date -u > "$D/DONE"

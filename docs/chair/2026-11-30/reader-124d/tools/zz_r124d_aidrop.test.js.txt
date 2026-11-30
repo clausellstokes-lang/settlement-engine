@@ -1,0 +1,54 @@
+/** @vitest-environment jsdom */
+// READER 124d PROBE 18 (THE AI COPY AND THE BRACKET DROP). Through the REAL store, on born towns that hold two bracketed people of
+// one base (P and Q): the save carries an AI copy that names P in full, P by the stored name's possessive, Q in full, Q by the
+// generator's stripped possessive, and the bare base alone. Then, each from a fresh open: (a) P's bracket dropped; (b) dropped and
+// put back; (c) dropped, then P renamed to a name no one holds; (d) the control, P renamed to that name at once. One JSON row of
+// FACTS per act (no assertion): the AI copy's text after, and whether the DM's notes are as typed.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+
+const NEW = 'Odalric Venn';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const S = () => useStore.getState();
+let SAVE = 'save-0'; let seq = 0;
+const live = () => clone(S().settlement);
+const row = () => clone(S().savedSettlements.find((x) => x.id === SAVE));
+function open(born, extra = {}) {
+  seq += 1; SAVE = `save-aidrop-${seq}`;
+  const entry = { id: SAVE, name: born.name, tier: born.tier, settlement: clone(born), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', ...extra };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  S().hydrateFromSave(entry);
+}
+const idx = (rec, name) => (rec.npcs || []).findIndex((n) => n.name === name);
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+
+it('the AI copy and the bracket drop', async () => {
+  await loadGenerationLawPayloads();
+  const want = JSON.parse(process.env.WANT); // [[plan file, seed], ...]
+  for (const [planFile, seed] of want) {
+    const pr = JSON.parse(readFileSync(planFile, 'utf8')).find((r) => r.seed === seed);
+    const born = generateSettlementPipeline(birthConfig(pr.config), null, { seed: pr.seed, customContent: {} });
+    const people = (born.npcs || []).map((n) => String(n?.name || ''));
+    let P = null; let Q = null;
+    for (const a of people) { const m = BR.exec(a); if (!m) continue; const b = people.find((x) => x !== a && BR.exec(x)?.[1] === m[1]); if (b) { P = a; Q = b; break; } }
+    if (!P) { say({ seed, note: 'no bracketed pair' }); continue; }
+    const base = BR.exec(P)[1]; const roleQ = BR.exec(Q)[2];
+    const aiOf = () => ({ narrativeMode: 'narrated',
+      aiSettlement: { overview: `${P} keeps the ledgers; ${P}'s seal is on them. ${Q} minds a stall. People speak of ${base} in the market, and of ${base} ${roleQ}'s debts.`, npcs: [{ name: P, blurb: `${P} is feared.` }, { name: Q, blurb: `${Q} is liked.` }] },
+      dossierNotes: { dmNotes: `${P} is the twist. ${base} must not die.` } });
+    const acts = { 'a the drop': [base], 'b the drop, then the put-back': [base, P], 'c the drop, then a free name': [base, NEW], 'd the control: a free name at once': [NEW] };
+    for (const [act, names] of Object.entries(acts)) {
+      const aiData = aiOf(); open(born, { aiData });
+      let cur = P; const oks = [];
+      for (const next of names) { oks.push(await S().renameNPC(idx(live(), cur), next)); await settle(); cur = next; }
+      const got = row().aiData;
+      say({ seed, P, Q, act, oks, cardNow: live().npcs[idx(born, P)]?.name, overview: got?.aiSettlement?.overview, aiNpcs: (got?.aiSettlement?.npcs || []).map((n) => `${n.name}: ${n.blurb}`), notesKept: JSON.stringify(got?.dossierNotes) === JSON.stringify(aiData.dossierNotes) });
+    }
+  }
+}, 600000);

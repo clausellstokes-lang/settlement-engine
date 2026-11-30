@@ -1,0 +1,71 @@
+/** @vitest-environment jsdom */
+// READER 124d PROBE 17 (THE NAMESAKE's TURN; a third pair of acts beside K12-S6's four rows). Through the REAL store, for every
+// bracketed person P that has a bracketed namesake Q in its town: from a fresh open, P's bracket is DROPPED (P is then "X"), and
+// then Q, still "X (role)", is renamed to a name no one holds. Counted by the ids: the goals keyed to Q (the generator prints
+// them under the bare base "X", which is now P's FULL name), Q's own edge sentences, and whether anything of P's or of any
+// third person's moved by Q's rename. The same two acts in the other order (Q renamed first, then P's drop) are the control.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+
+const NEW = 'Odalric Venn';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const W = '[\\p{L}\\p{N}\\p{M}_]';
+const ww = (n) => new RegExp(`(?<!${W})${esc(n)}(?!${W})`, 'u');
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const S = () => useStore.getState();
+let SAVE = 'save-0'; let seq = 0;
+const live = () => clone(S().settlement);
+function open(rec) {
+  seq += 1; SAVE = `save-sake-${seq}`;
+  const entry = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  S().hydrateFromSave(entry);
+}
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+const keyedTo = (rec, id) => rec.npcs.flatMap((n) => ['short', 'long'].filter((w) => n.goal?.intent?.[w]?.target?.kind === 'npc' && n.goal.intent[w].target.id === id).map((w) => String(n.goal[w])));
+const keyedNotTo = (rec, ids) => rec.npcs.flatMap((n) => ['short', 'long'].filter((w) => n.goal?.intent?.[w]?.target?.kind === 'npc' && !ids.has(n.goal.intent[w].target.id)).map((w) => String(n.goal[w])));
+const edges = (rec, has) => (rec.relationships || []).flatMap((e) => ['description', 'tension'].map((w) => ({ on: has([e?.from, e?.to]), t: String(e?.[w] ?? '') })));
+
+it('the namesake\'s turn', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const seeds = process.env.SEEDS ? new Set(JSON.parse(readFileSync(process.env.SEEDS, 'utf8'))) : null;
+  for (const row of plan) {
+    if (seeds && !seeds.has(row.seed)) continue;
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const people = (born.npcs || []).map((n) => String(n?.name || ''));
+    const out = { seed: row.seed, town: born.name, pairs: [] };
+    for (let i = 0; i < people.length; i += 1) {
+      const m = BR.exec(people[i]); if (!m) continue; const base = m[1];
+      for (let j = 0; j < people.length; j += 1) {
+        if (j === i) continue; const mq = BR.exec(people[j]); if (!mq || mq[1] !== base) continue;
+        const run = async (order) => {
+          open(born); const pre = live(); const pid = pre.npcs[i].id; const qid = pre.npcs[j].id;
+          const first = order === 'P first' ? await S().renameNPC(i, base) : await S().renameNPC(j, NEW); await settle(); const a1 = live();
+          const second = order === 'P first' ? await S().renameNPC(j, NEW) : await S().renameNPC(i, base); await settle(); const a2 = live();
+          const kq0 = keyedTo(pre, qid); const kq2 = keyedTo(a2, qid);
+          const qEdges2 = edges(a2, (ends) => ends.includes(qid) && !ends.includes(pid)).filter((x) => x.on);
+          const pEdges1 = edges(a1, (ends) => ends.includes(pid) && !ends.includes(qid)); const pEdges2 = edges(a2, (ends) => ends.includes(pid) && !ends.includes(qid));
+          const third1 = edges(a1, (ends) => !ends.includes(pid) && !ends.includes(qid)); const third2 = edges(a2, (ends) => !ends.includes(pid) && !ends.includes(qid));
+          const other1 = keyedNotTo(a1, new Set([pid, qid])); const other2 = keyedNotTo(a2, new Set([pid, qid]));
+          const kp1 = keyedTo(a1, pid); const kp2 = keyedTo(a2, pid);
+          return { order, first, second, names: [a2.npcs[i]?.name, a2.npcs[j]?.name],
+            goalsKeyedToQ: kq0.length, ofThemUnderTheBareBaseAtBirth: kq0.filter((t) => ww(base).test(t)).length, afterBothStillUnderTheBareBase: kq2.filter((t) => ww(base).test(t.split(people[j]).join('#'))).length, afterBothUnderTheNewName: kq2.filter((t) => t.includes(NEW)).length,
+            qOwnEdgeSentences: qEdges2.length, qOwnUnderTheNewName: qEdges2.filter((x) => x.t.includes(NEW)).length, qOwnUnderTheOldBracketedName: qEdges2.filter((x) => x.t.includes(people[j])).length,
+            // moved by the SECOND act alone (a1 to a2): P's own edges and goals where Q was renamed second; third people's always
+            pEdgesMovedByTheSecondAct: order === 'P first' ? pEdges1.filter((x, k) => x.on && pEdges2[k].t !== x.t).length : null, pGoalsMovedByTheSecondAct: order === 'P first' ? kp1.filter((t, k) => kp2[k] !== t).length : null,
+            thirdPeoplesEdgesMoved: third1.filter((x, k) => x.on && third2[k].t !== x.t).length, thirdPeoplesGoalsMoved: other1.filter((t, k) => other2[k] !== t).length,
+            ex: kq2.filter((t) => ww(base).test(t.split(people[j]).join('#'))).slice(0, 1) };
+        };
+        out.pairs.push({ P: people[i], Q: people[j], a: await run('P first'), b: await run('Q first') });
+      }
+    }
+    say(out);
+  }
+}, 7_200_000);

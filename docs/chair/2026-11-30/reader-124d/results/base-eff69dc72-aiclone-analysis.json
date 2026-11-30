@@ -1,0 +1,49 @@
+{
+ "people": 263,
+ "towns": 128,
+ "withANamesake": 247,
+ "theDrop": {
+  "taken": 263,
+  "recordCardIsTheBase": 263,
+  "aiCardStillTheOldBracketedName": 0,
+  "inTowns": 0,
+  "aiCopyUntouched": 0,
+  "leavesStillOld": {
+   "record": 1007,
+   "aiCopy": 0,
+   "atBirth": 1786
+  }
+ },
+ "thenAFreeName": {
+  "taken": 263,
+  "recordCardIsTheNewName": 263,
+  "aiCardIsTheNewName": 263,
+  "aiCardStillTheOldBracketedName": 0,
+  "aiCopyUntouched": 0,
+  "leavesStillOld": {
+   "record": 1007,
+   "aiCopy": 0
+  },
+  "leavesUnderTheNewName": {
+   "record": 782,
+   "aiCopy": 2281
+  }
+ },
+ "theControl_aFreeNameAtOnce": {
+  "aiCardIsTheNewName": 263,
+  "leavesStillOld": {
+   "record": 1007,
+   "aiCopy": 0
+  },
+  "leavesUnderTheNewName": {
+   "record": 779,
+   "aiCopy": 1786
+  },
+  "leavesWhereTheAiCopyDiffersFromTheRecord": 1007,
+  "ex": [
+   ".relationships[1].description: record \"Itzel Hau (the alewife) and Venus Woman Balam deal with each other slowly and politely, each knowing one slip \" | AI copy \"Odalric Venn and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin \"",
+   ".relationships[2].description: record \"Venus Woman Balam and Itzel Hau (the alewife) have each watched the other do good work. They argue, but each t\" | AI copy \"Venus Woman Balam and Odalric Venn have each watched the other do good work. They argue, but each trusts the o\""
+  ]
+ },
+ "ex": null
+}

@@ -1,0 +1,28 @@
+#!/bin/bash
+# READER 124d, THE SECOND FINAL: the tip's own build and gates, ONE after another, each with its log and its exit code: a fresh
+# dist, the first paint by my walk and by the builder's tool, tests/build under VERIFY_DIST, the two type gates, the shape gate,
+# eslint on the landing diff's files; then, with "lint", tests/lint whole and the edit-corpus ratchet.
+# usage: bash tip-gates.sh <tip worktree> <tag> "<the diff's source and test files>" [lint]     A fresh directory, as the others.
+N="$1"; TAG="$2"; FILES="$3"; LINT="$4"
+mkdir -p "/home/user/r124d/out/delta-${TAG:?}"; D="/home/user/r124d/out/delta-${TAG:?}/gates${LINT:+-lint}"
+mkdir "$D" || { echo "the run directory is there already: $D" >&2; exit 7; }
+step() { echo "$(date -u +%H:%M:%S) $1" >> "$D/progress"; }
+cd "$N" || exit 9
+[ -z "$(git status --short)" ] || { echo "not clean" >> "$D/progress"; exit 8; }
+if [ "$LINT" = lint ]; then
+  npx vitest run tests/lint > "$D/lint-whole.log" 2>&1; echo "exit=$?" >> "$D/lint-whole.log"; step "tests/lint $(tail -n 1 "$D/lint-whole.log")"
+  npx vitest run tests/property/editCorpusRatchet.test.js > "$D/ecr.log" 2>&1; echo "exit=$?" >> "$D/ecr.log"; step "edit-corpus ratchet $(tail -n 1 "$D/ecr.log")"
+else
+  rm -rf dist
+  npm run build > "$D/build.log" 2>&1; echo "exit=$?" >> "$D/build.log"; step "build $(tail -n 1 "$D/build.log")"
+  node /home/user/r124d/firstpaint-reader.mjs dist > "$D/firstpaint.txt" 2>&1
+  [ -f docs/chair/2026-11-28/twelfth/person-rename/tools/firstpaint.mjs ] && node docs/chair/2026-11-28/twelfth/person-rename/tools/firstpaint.mjs dist > "$D/firstpaint-builder-tool.txt" 2>&1
+  VERIFY_DIST=1 npx vitest run tests/build > "$D/tests-build.log" 2>&1; echo "exit=$?" >> "$D/tests-build.log"; step "tests/build $(tail -n 1 "$D/tests-build.log")"
+  npm run typecheck:ratchet > "$D/gate-typecheck-ratchet.log" 2>&1; echo "exit=$?" >> "$D/gate-typecheck-ratchet.log"; step "typecheck:ratchet $(tail -n 1 "$D/gate-typecheck-ratchet.log")"
+  npm run typecheck:domain:strict > "$D/gate-domain-strict.log" 2>&1; echo "exit=$?" >> "$D/gate-domain-strict.log"; step "typecheck:domain:strict $(tail -n 1 "$D/gate-domain-strict.log")"
+  node scripts/check-observed-shape-readers.mjs > "$D/gate-observed-shape.log" 2>&1; echo "exit=$?" >> "$D/gate-observed-shape.log"; step "observed shape $(tail -n 1 "$D/gate-observed-shape.log")"
+  node scripts/check-writer-reach.mjs > "$D/gate-writer-reach.log" 2>&1; echo "exit=$?" >> "$D/gate-writer-reach.log"; step "writer reach $(tail -n 1 "$D/gate-writer-reach.log")"
+  npx eslint $FILES > "$D/gate-eslint.log" 2>&1; echo "exit=$?" >> "$D/gate-eslint.log"; step "eslint $(tail -n 1 "$D/gate-eslint.log")"
+fi
+step "status after: [$(git status --short | head -3)]"
+date -u > "$D/DONE"

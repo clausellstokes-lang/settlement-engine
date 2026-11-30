@@ -1,0 +1,49 @@
+{
+ "people": 263,
+ "towns": 128,
+ "withANamesake": 247,
+ "theDrop": {
+  "taken": 263,
+  "recordCardIsTheBase": 263,
+  "aiCardStillTheOldBracketedName": 247,
+  "inTowns": 114,
+  "aiCopyUntouched": 247,
+  "leavesStillOld": {
+   "record": 77,
+   "aiCopy": 1693,
+   "atBirth": 1786
+  }
+ },
+ "thenAFreeName": {
+  "taken": 263,
+  "recordCardIsTheNewName": 263,
+  "aiCardIsTheNewName": 16,
+  "aiCardStillTheOldBracketedName": 247,
+  "aiCopyUntouched": 247,
+  "leavesStillOld": {
+   "record": 77,
+   "aiCopy": 1693
+  },
+  "leavesUnderTheNewName": {
+   "record": 1934,
+   "aiCopy": 107
+  }
+ },
+ "theControl_aFreeNameAtOnce": {
+  "aiCardIsTheNewName": 263,
+  "leavesStillOld": {
+   "record": 0,
+   "aiCopy": 0
+  },
+  "leavesUnderTheNewName": {
+   "record": 2008,
+   "aiCopy": 1850
+  },
+  "leavesWhereTheAiCopyDiffersFromTheRecord": 164,
+  "ex": [
+   ".npcs[0].goal.long: record \"Make Odalric Venn admit, in public, that they were wrong.\" | AI copy \"Make Fang Sun admit, in public, that they were wrong.\"",
+   ".npcs[1].goal.short: record \"Show the rest of the Feudal Stewardship that Odalric Venn can be wrong, without ever saying so aloud.\" | AI copy \"Show the rest of the Feudal Stewardship that Fang Sun can be wrong, without ever saying so aloud.\""
+  ]
+ },
+ "ex": "C dp-hamlet-118 (Oxtetzin): Itzel Hau (the alewife): after the drop the record's card \"Itzel Hau\", the AI copy's card \"Itzel Hau (the alewife)\"; after the free name the record's \"Odalric Venn\", the AI copy's \"Itzel Hau (the alewife)\""
+}

@@ -1,0 +1,36 @@
+/** @vitest-environment jsdom */
+// READER 124d PROBE 20 (THE NARRATED CARD's NAME, OTHER NEW NAMES). The save carries `aiData.aiSettlement = clone(born)`. Through the
+// REAL store, one rename per row of WANT ([plan file, seed, the person's name, the new name]), each from a fresh open: the card's name
+// in the record and in the AI copy after, and whether the AI copy was touched at all. FACTS only.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const S = () => useStore.getState();
+let SAVE = 'save-0'; let seq = 0;
+const live = () => clone(S().settlement);
+const ai = () => clone(S().savedSettlements.find((x) => x.id === SAVE)?.aiData?.aiSettlement ?? null);
+function open(born) {
+  seq += 1; SAVE = `save-aicard-${seq}`;
+  const entry = { id: SAVE, name: born.name, tier: born.tier, settlement: clone(born), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: { narrativeMode: 'narrated', aiSettlement: clone(born) } };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  S().hydrateFromSave(entry);
+}
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+const holding = (rec, t) => leaves(rec).filter(([, x]) => x.includes(t)).length;
+it('the narrated card\'s name', async () => {
+  await loadGenerationLawPayloads();
+  const cache = new Map();
+  for (const [planFile, seed, who, to] of JSON.parse(process.env.WANT)) {
+    if (!cache.has(seed)) { const pr = JSON.parse(readFileSync(planFile, 'utf8')).find((r) => r.seed === seed); cache.set(seed, generateSettlementPipeline(birthConfig(pr.config), null, { seed: pr.seed, customContent: {} })); }
+    const born = cache.get(seed); const i = born.npcs.findIndex((n) => n.name === who);
+    if (i < 0) { say({ seed, who, note: 'no such person', people: born.npcs.map((n) => n.name).slice(0, 12) }); continue; }
+    open(born); const ok = await S().renameNPC(i, to); await settle(); const r = live(); const a = ai();
+    say({ seed, who, to, taken: ok, recordCard: r.npcs[i]?.name, aiCard: a?.npcs?.[i]?.name, aiUntouched: JSON.stringify(a) === JSON.stringify(born), leavesHoldingTheOldName: { atBirth: holding(born, who), record: holding(r, who), aiCopy: holding(a, who) } });
+  }
+}, 600000);

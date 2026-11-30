@@ -1,0 +1,13 @@
+AssertionError: 2 of the seeds failed; every seed ran: expected [ …(2) ] to deeply equal []
+AssertionError: 360 of 360 fence settlements differ bundle vs in-process: expected [ …(360) ] to deeply equal []
+AssertionError: 525 of 525 rows differ between supabase/functions/_shared/engineBundle.js and the in-process pipeline. If src/ changed, the bundle is stale: run `npm run build:edge-shared` and commit the bundle with its inputs.: expected [ …(525) ] to deeply equal []
+AssertionError: expected '{"name":"Kulubtepec","tier":"hamlet",…' to be '{"name":"Kulubtepec","tier":"hamlet",…' // Object.is equality
+AssertionError: expected '{"npcs":[{"id":"npc_barracks","name":…' to be '{"npcs":[{"id":"npc_barracks","name":…' // Object.is equality
+AssertionError: expected '{"record":{"name":"Morkås","tier":"to…' to be '{"record":{"name":"Morkås","tier":"to…' // Object.is equality
+AssertionError: expected 938006 to be less than 909928
+AssertionError: first-paint Brotli transfer = 324892 B (budget 313994):
+AssertionError: first-paint gzip transfer = 387377 B (budget 373999):
+AssertionError: first-paint static closure = 1212677 bytes (budget 1175492):
+AssertionError: generation worker bundle generation.<file>.js is 2752252 B; the ceiling is 2579708 B (re-recorded at the measured figure by the chair's ruling B3, 2026-11-15, the close of the round BAR3, as at the close of BAR2; before it WB1, ODQ §934.105). A RISE IS NEVER A LANE'S EDIT: buy the bytes back, or take the ruling.: expected 2752252 to be less than or equal to 2579708
+AssertionError: the bundle's birth equals the in-process birth — 3 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one.
+AssertionError: the bundle's core answers the in-process core's settlement and step list — 3 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one.

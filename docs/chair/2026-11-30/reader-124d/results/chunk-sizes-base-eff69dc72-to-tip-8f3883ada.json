@@ -1,0 +1,22 @@
+{
+ "chunksBase": 607,
+ "chunksTip": 607,
+ "totalJsBase": 26452946,
+ "totalJsTip": 26456137,
+ "delta": 3191,
+ "moved": [
+  "engine-core: 329713 -> 335366 (+5653)",
+  "index: 578236 -> 573272 (-4964)",
+  "coherence-lazy: 304851 -> 308419 (+3568)",
+  "customContentPreview.worker: 2943814 -> 2943163 (-651)",
+  "generation.worker: 2752903 -> 2752252 (-651)",
+  "data: 163954 -> 164157 (+203)",
+  "AccountPage: 127365 -> 127398 (+33)",
+  "engine: 938024 -> 938006 (-18)",
+  "importScrub: 1108 -> 1114 (+6)",
+  "editSlice: 16941 -> 16946 (+5)",
+  "treasury: 11108 -> 11113 (+5)",
+  "CompendiumPanel: 156214 -> 156215 (+1)",
+  "realmManifest: 108079 -> 108080 (+1)"
+ ]
+}

@@ -1,0 +1,18 @@
+// READER 124d (a check of probe 17's denominator): for a named person of a born town, the sentences on that person's edges
+// (the edges that do not also hold the named other person) which do NOT hold the person's full stored name. Births only; no store.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+it('the sentences on the person\'s edges that do not name the person in full', async () => {
+  await loadGenerationLawPayloads();
+  const want = JSON.parse(process.env.WANT); // [[plan file, seed, Q, P], ...]
+  for (const [planFile, seed, Q, P] of want) {
+    const row = JSON.parse(readFileSync(planFile, 'utf8')).find((r) => r.seed === seed);
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const q = born.npcs.find((n) => n.name === Q); const p = born.npcs.find((n) => n.name === P);
+    const all = (born.relationships || []).filter((e) => [e.from, e.to].includes(q.id) && ![e.from, e.to].includes(p.id)).flatMap((e) => ['description', 'tension'].map((w) => [w, String(e?.[w] ?? '')]));
+    say({ seed, Q, sentences: all.length, withTheFullName: all.filter(([, t]) => t.includes(Q)).length, without: all.filter(([, t]) => !t.includes(Q)) });
+  }
+}, 600000);

@@ -1,0 +1,11 @@
+## BASE (no mutant), the six near files: exit 0; ['Test Files  6 passed (6)', 'Tests  82 passed (82)']
+## N21 (K12-S7) the prominent tie's sentences take the keyed rule (no id read): stage 1 exit 0 ['Test Files  6 passed (6)', 'Tests  82 passed (82)']; the other thirteen files: exit 0; ['Test Files  13 passed (13)', 'Tests  130 passed (130)']
+## N22 (K12-S7) a secret takes the keyed rule: exit 1; ['Test Files  1 failed | 5 passed (6)', 'Tests  1 failed | 81 passed (82)']
+  × C dp-hamlet-139: "Fang Sun (the stable keeper)" dropped to "Fang Sun", then put back: another person's SECRET that names him is as born after each act 29ms
+## N23 (K12-S7) the pressure sentence takes the keyed rule: exit 1; ['Test Files  1 failed | 5 passed (6)', 'Tests  1 failed | 81 passed (82)']
+  × C dp-hamlet-118: "Itzel Hau (the innkeeper)" dropped to "Itzel Hau", then put back: the town's PRESSURE SENTENCE is as born after each act 37ms
+## V5 (K12-SIZE) the AI copy takes no person rule (the power's unshielded path): exit 1; ['Test Files  1 failed | 5 passed (6)', 'Tests  2 failed | 80 passed (82)']
+  × the old name inside another stored name is left; the person's own name moves 448ms
+  × where the old name IS another stored name (a house of that very name), nothing is rewritten 426ms
+## V7 (K12-S2) the AI copy's person rule is the keyed one: stage 1 exit 0 ['Test Files  6 passed (6)', 'Tests  82 passed (82)']; the other thirteen files: exit 0; ['Test Files  13 passed (13)', 'Tests  130 passed (130)']
+restored; git status of the scratch worktree: ?? node_modules
