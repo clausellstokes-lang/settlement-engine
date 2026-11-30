@@ -1,0 +1,32 @@
+// READER 124d: the queue's results, read from its logs and rows. usage: node analyze-queue.mjs <part>
+import { readFileSync, existsSync } from 'node:fs';
+const OUT = '/home/user/r124d/out'; const part = process.argv[2];
+const rows = (f) => (existsSync(f) ? readFileSync(f, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
+const fails = (f) => (existsSync(f) ? readFileSync(f, 'utf8').split('\n').filter((l) => /^\s+(×|✗)\s/.test(l)).map((l) => l.trim().replace(/\s+\d+ms$/, '')) : null);
+const tail = (f) => (existsSync(f) ? readFileSync(f, 'utf8').split('\n').filter((l) => /^\s+(Test Files|Tests)\s|^exit=/.test(l)).map((l) => l.trim()).join(' | ') : 'MISSING');
+if (part === 'share') for (const K of ['C', 'V']) {
+  const R = rows(`${OUT}/share-${K}.jsonl`).filter((r) => r.who); const sum = (tag, where, k) => R.reduce((a, r) => a + r[tag][where][k], 0);
+  console.log(K, 'towns', R.length, 'ok', R.filter((r) => r.ok).length, tail(`${OUT}/share-${K}.log`));
+  for (const where of ['stamp', 'page']) console.log(`  ${where}: full ${sum('before', where, 'full')} -> ${sum('after', where, 'full')} | stripped ${sum('before', where, 'stripped')} -> ${sum('after', where, 'stripped')} | bare ${sum('before', where, 'bare')} -> ${sum('after', where, 'bare')} | surname alone ${sum('before', where, 'surname')} -> ${sum('after', where, 'surname')} | given alone ${sum('before', where, 'given')} -> ${sum('after', where, 'given')} | new name after ${sum('after', where, 'newName')}`);
+  const ex = R.filter((r) => r.after.page.surname + r.after.page.given + r.after.page.bare > 0).slice(0, 5).map((r) => `${r.seed} ${r.who}: page surname ${r.after.page.surname} given ${r.after.page.given} bare ${r.after.page.bare}`); console.log('  left on the page:', R.filter((r) => r.after.page.surname + r.after.page.given + r.after.page.bare > 0).length, 'towns;', ex.join(' ; '));
+}
+if (part === 'lived') { const R = rows(`${OUT}/lived.jsonl`); console.log(tail(`${OUT}/lived.log`)); console.log(JSON.stringify(R[0]));
+  for (const r of R.slice(1)) console.log(JSON.stringify({ town: r.town, people: r.people, inLived: r.peopleNamedInALivedHome, inCampaign: r.peopleNamedInTheCampaign, newPeople: r.newPeopleSinceBirth, renamed: r.renamed.map((x) => [x.name, x.ok, x.sentenceHomesBefore, x.livedHomesBefore, x.inCampaignBefore, x.leftInRecord, x.leftPaths]) }).slice(0, 700));
+  const ex = R.slice(1).flatMap((r) => r.renamed).filter((x) => x.leftInRecord || x.inCampaignBefore); for (const x of ex.slice(0, 5)) console.log('EX', x.name, JSON.stringify(x.leftEx).slice(0, 400), JSON.stringify(x.campaignEx).slice(0, 400)); }
+if (part === 'births') for (const K of ['C', 'V']) {
+  const L = rows(`${OUT}/births-line-${K}.jsonl`); const T = rows(`${OUT}/births-tip-${K}.jsonl`); const lm = new Map(L.map((r) => [r.seed, r.bornSha]));
+  console.log(K, 'line', L.length, tail(`${OUT}/births-line-${K}.log`), '| tip', T.length, tail(`${OUT}/births-tip-${K}.log`), '| equal', T.filter((r) => lm.get(r.seed) === r.bornSha).length);
+  const flat = (k) => T.flatMap((r) => (r[k] || []).map((x) => `${r.seed}: ${typeof x === 'string' ? x : JSON.stringify(x)}`));
+  console.log('  plain beside bracketed:', flat('plainBesideBracketed').length, flat('plainBesideBracketed').slice(0, 6).join(' ; '));
+  console.log('  epithets:', flat('epithets').length, '| one-word names:', flat('oneWord').length, '| twins:', flat('twins').length);
+  const be = T.flatMap((r) => (r.bareElsewhere || []).map((x) => ({ seed: r.seed, ...x }))); console.log('  bracketed people whose bare base stands outside goals (every person masked):', be.length, 'leaves', be.reduce((a, x) => a + x.n, 0), JSON.stringify(be.slice(0, 3)).slice(0, 700));
+  const paths = {}; for (const x of be) for (const p of x.paths) paths[p] = (paths[p] || 0) + 1; console.log('  by path:', JSON.stringify(paths));
+  if (existsSync(`${OUT}/births-tip-${K}.jsonl.vocab.json`)) { const v = JSON.parse(readFileSync(`${OUT}/births-tip-${K}.jsonl.vocab.json`, 'utf8').trim().split('\n').pop()); console.log('  capital words of the sentence homes outside every stored name:', v.length, 'distinct;', v.slice(0, 60).map(([w, n]) => `${w} ${n}`).join(', ')); }
+}
+if (part === 'dists') {
+  for (const T of ['line', 'w124d']) { console.log(T, 'build', tail(`${OUT}/build-${T}.log`), '| tests/build', tail(`${OUT}/tests-build-${T}.log`)); console.log('  mine:', readFileSync(`${OUT}/firstpaint-${T}.txt`, 'utf8').trim().split('\n').pop(), '| the builder\'s tool:', readFileSync(`${OUT}/firstpaint-builder-tool-${T}.txt`, 'utf8').trim().split('\n').pop()); }
+  const a = fails(`${OUT}/tests-build-line.log`), b = fails(`${OUT}/tests-build-w124d.log`); console.log('tests/build reds: line', a?.length, 'tip', b?.length, '| only on the tip:', JSON.stringify(b?.filter((x) => !a.includes(x))), '| only on the line:', JSON.stringify(a?.filter((x) => !b.includes(x))));
+  console.log(a?.join('\n'));
+}
+if (part === 'gates') for (const g of ['typecheck-ratchet', 'domain-strict', 'observed-shape', 'eslint-touched']) { const f = `${OUT}/gate-${g}-tip.log`; const t = existsSync(f) ? readFileSync(f, 'utf8').trim().split('\n') : ['MISSING']; console.log(g, '|', t.slice(-4).join(' / ').slice(0, 400)); }
+if (part === 'lint') { const a = fails(`${OUT}/lint-whole-line.log`), b = fails(`${OUT}/lint-whole-tip.log`); console.log('line', tail(`${OUT}/lint-whole-line.log`)); console.log('tip ', tail(`${OUT}/lint-whole-tip.log`)); console.log('reds: line', a?.length, 'tip', b?.length, '| only on the tip:', JSON.stringify(b?.filter((x) => !(a || []).includes(x))), '| only on the line:', JSON.stringify(a?.filter((x) => !(b || []).includes(x)))); console.log((b || []).join('\n')); }

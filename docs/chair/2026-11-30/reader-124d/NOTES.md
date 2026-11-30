@@ -98,6 +98,45 @@
 - **One process fault of mine, cured, with no effect on the rows:** the stub `vi.fn` kept every persisted record, so two shards grew past 6 GB (one died, one I stopped). Their remaining 37 metropolises were run one town per process with a plain stub; every exit is 0.
 - **The rows:** `results/measure-{C,V}-{all,special}-tip-ae0488ccc.jsonl` (one line per town, one array per renamed person: name, bracketed, keys moved, sentences moved, moved outside, full before and after, stripped before and after, goals keyed to the person, their bare base before and after, goals keyed to another that moved, later mentions before and after, back equal, DM homes, kept, original follows, revert). `results/measure-analysis-tip-ae0488ccc.json` holds the sums and the examples.
 
+## THE BIRTHS, THE SHARED PAGE AND THE PDF (CONFIRMED; the queue, 10:23 to 10:33 UTC)
+
+**The births** (`tools/zz_r124d_births.test.js.txt`, by `tools/run-births.sh.txt`; the line in `/home/user/line`, the tip in `/home/user/w124d`).
+
+| | C | V |
+|---|---|---|
+| births whose record's sha1 is equal on b340f50a0 and ae0488ccc (my two runs) | 900 / 900 | 900 / 900 |
+| the builder's own file of the line's births (`results/merge/births-b340f50a0-*.jsonl` on its branch) against my tip's | 900 / 900 | 900 / 900 |
+| a plain person beside a bracketed one of the same base | 0 | 1 (dp-city-143, "Rong Xu" beside "Rong Xu (the lady)") |
+| epithet names; one-word names; two people of one name | 8; 0; 0 | 10; 0; 0 |
+| a bracketed person's bare base anywhere in the record outside the goals and the name keys, every person's full name and possessive masked (L0, strictly) | 0 | 0 |
+
+- So the builder's L0 (116 and 162 leaves "left") is empty. Its pattern leaves out only the renamed person's own role, and what it counts is the other namesake's stripped possessive.
+- The one natural plain namesake: renaming "Rong Xu" through the store moved nothing of "Rong Xu (the lady)" (she has no possessive and no keyed goal there). S2's rows 1 to 3 need a possessive or a keyed goal of the other person, which a DM's two acts reach on C dp-town-2 and C dp-hamlet-139.
+- **A common word as a name.** The capital words the generator writes in the person's sentence homes outside every stored name: 712 and 720 distinct (`results/capital-words-tip-{C,V}.json`), led by "The", "Has", "Be", "They", "Neither", "Someone", "Each". Of the one-word names a DM might plausibly give, the generator writes "Will" 4 and 2 times, "May" 1 and 0, "Elder" 4 and 7, "Old" 12 and 6, "Black" 2 and 23, in 900 towns each. So a real name meets this limit in a handful of sentences.
+
+**The shared page** (`tools/zz_r124d_share.test.js.txt`: the person a town's sentences name most, renamed through the store, in every sixth town; then `publicProseCompose.js :: composePublicProse` over the live record, and `publicSafe.js :: toPublicSafe`, not full, with that stamp). Rows: `results/share-{C,V}-tip-ae0488ccc.jsonl`.
+
+| | C (150 towns) | V (150 towns) |
+|---|---|---|
+| the stamp: the old full name, before -> after | 53 -> 0 | 58 -> 0 |
+| the served projection: the old full name | 2,170 -> 0 | 2,163 -> 0 |
+| the stripped possessive; the bare base | 0; 0 | 0; 0 |
+| the old surname or given name standing alone on the page (every other person masked), after | 28, in 15 towns | 20, in 11 towns |
+
+- The builder's claim holds for the full name. The last row is F2 on the shared page (a looser count than the measure's: any place on the page, not only after the person's first mention in a sentence).
+
+**The PDF's bytes** (`tools/zz_r124d_pdf.test.jsx.txt`: the whole `SettlementPDF` rendered from the store's live record before and after a store rename; `pdftotext -layout`; `results/pdf-summary-tip-ae0488ccc.jsonl`).
+
+| town, person, new name | the old full name | what the PDF prints |
+|---|---|---|
+| V dp-village-99, Pradeep Kapur (the militia captain), "Odalric Venn" (one of the builder's six) | 20 -> 0; the stripped possessive 1 -> 0 | the new name 23 times |
+| V dp-city-21, Onggur Uighur (the senior craft-guild master), "Odalric Venn" (one of the six) | 26 -> 0; the stripped possessive 2 -> 0 | the new name 29 times |
+| C dp-thorp-109, Gregor Weber, "Odalric Venn" | 17 -> 0 | **F2:** "Florentin Schneider needs Odalric Venn's seal on certain papers; Weber needs the fence's silence about certain others." |
+| V dp-village-98, Minghao Ma, "Old Minghao Ma" | | **S1:** "Do Old Old Minghao Ma one useful favour this season, unasked." |
+| V dp-village-98, Minghao Ma, "Minghao Ma (the elder)" | | **S1:** "Daiyu Li spent seven years at Minghao Ma (the elder) the elder's side." |
+
+- The builder's claim (0 old forms on six towns) holds on the two of its six that I rendered, for the forms it counted.
+
 ## S1. STOPPER (sent 09:49 UTC): A NEW NAME THAT HOLDS THE OLD ONE IS WRITTEN TWICE, OR BROKEN (CONFIRMED)
 
 **The finding.** A rename whose new name holds the old name as a whole word writes a doubled or malformed name into generated sentences. It is 124d's own code: on the line a person's rename moves keys only.
@@ -138,6 +177,26 @@ Examples, through the store's `renameNPC`, the new name "Odalric Venn" (C births
 - **The count (the measure above):** C 352 of 352 left, V 285 of 285; one person in each of 243 and 210 towns. No rename moved one.
 - **It reaches the printed page.** The PDF of C dp-thorp-109 after the rename, read by pdftotext (`results/pdf-summary-tip-ae0488ccc.jsonl`): "Florentin Schneider needs Odalric Venn's seal on certain papers; Weber needs the fence's silence about certain others."
 - **My judgement:** cure it in 124d, by the generator's own rule (a later mention takes the new name's surname or given name, or the whole new name where it has one word). If the chair names it instead, it is a limit a DM will see in about one town in four.
+
+## F3. A LIVED TOWN: THE OLD NAME STAYS IN THE LIVED HOMES AND IN THE CAMPAIGN (CONFIRMED 10:27 UTC; not in L0 to L7)
+
+**Why it is reachable.** The builder measured births. A person's rename refuses on a canon TOWN (`renameNpcImpl`, the town's own `phase`). The world advance asks for a canon WORLD (`campaignAdvanceSession.js`, `world_not_canonized`). The two are apart: `canonizeCampaignWorld` (called by `WorldPulsePanel.jsx` and `HeraldAdjudication.jsx`) canonizes the world's state and no member town, and the pulse has no test of a member's phase (read: `src/store/campaign*.js`, `src/domain/worldPulse/*.js`). So a DRAFT town of a canonized world lives through the ticks, and its people can still be renamed. READ, not driven through the product's own advance.
+
+**How run.** `tools/zz_r124d_lived.test.js.txt`: the earlier rename lane's lived world (its recipe `rename-tail/tools/k212-lived.test.js.txt`: 16 towns, twelve monthly pulses, each applied by `campaignPulseHelpers.js :: applyWorldPulseResultToState`; 452 news items). Then, in each town opened in the store as a draft, the three people the lived record and the campaign name most, each renamed by `renameNPC`. Rows: `results/lived-tip-ae0488ccc.jsonl`.
+
+| | count |
+|---|---|
+| towns / renames (all `true`) | 16 / 48 |
+| the born sentence homes naming them, before -> after | 314 -> 0 |
+| **the old full name left in the town's record, in lived homes** | **15 leaves, 6 of the 48 people** (a seventh person's 2 are the exempt receipt) |
+| the homes | `institutions[].impairments[].description` (3 people), `powerStructure.factions[].impairments[].description` (4), `activeConditions[].causes[].reason` (2) |
+| **the old full name in the campaign's stores (news, pulse history, the regional graph), which the person's rename never opens** | **821 mentions, 47 of the 48 people** |
+| across all 524 people of the 16 towns: named in a lived home of the record / named in the campaign | 25 / 182 |
+
+- Examples left in the record: "Wigbert Steiner's corruption scandal tarnished Craft Guilds."; "Exposure of Shanti Coh disrupted Smuggling network.".
+- Examples in the campaign: the headline "Xantippa Zimmermann rallies supporters"; "In Hartstadt, the rivalry over defense readiness between Xantippa Zimmermann and Leupold Hoffmann closed without a victor.".
+- The same is true on the line (it moves keys only). So this is no regression. It is what "the old name goes to 0" leaves out, and the builder's claim says "on births".
+- **For the chair to rule.** For a TOWN the chair ruled that the lived homes and the campaign's stores follow the rename (point 124c, K2-12: "a DM's rename corrects the name; it is not an event in the world"). K12 says one rule for town and person. By that, the person's lived homes and the campaign's mentions are owed the same, or a named limit. **My judgement:** name it at this landing and build it as its own point; it is K2-12's twin and larger than these two files.
 
 ## S2. STOPPER 2 (sent 09:58 UTC): THE SHIELD KNOWS ANOTHER NAME ONLY BY ITS STORED LETTERS (CONFIRMED)
 
@@ -192,13 +251,13 @@ Examples, through the store's `renameNPC`, the new name "Odalric Venn" (C births
 
 | limit | what I found | a limit a DM can live with, or a fault? |
 |---|---|---|
-| **L0** a bare base outside a keyed goal: 116 and 162 leaves left | MISCOUNTED. The builder's pattern (`tools/k12d-bare.test.js.txt` on its branch) leaves out only the renamed person's own role, so it counts the OTHER namesake's stripped possessive. V dp-village-99: the boat-headman's "3 elsewhere" are the militia captain's 3 possessives. Counted with every person's full name and possessive masked, the person's sentence homes hold 0 (the measure, every bracketed person) | not a limit at all, if the births scan confirms 0 outside the sentence homes too. The TIP should say so |
-| **L1** a bracketed twin's stripped possessive, held by construction | CONFIRMED by a run through the store (probe 8, row T): both keys move, 0 sentences, the possessive 3 of 3 kept | a DM can live with it. A guard test costs little and should come with the cures (the mutant R3 says whether any test holds it today) |
+| **L0** a bare base outside a keyed goal: 116 and 162 leaves left | MISCOUNTED. The builder's pattern (`tools/k12d-bare.test.js.txt` on its branch) leaves out only the renamed person's own role, so it counts the OTHER namesake's stripped possessive. V dp-village-99: the boat-headman's "3 elsewhere" are the militia captain's 3 possessives. Counted with every person's full name and possessive masked, the person's sentence homes hold 0 (the measure, every bracketed person) | not a limit at all: the births scan confirms 0 anywhere in the record, in all 1,800 births. The TIP should say so |
+| **L1** a bracketed twin's stripped possessive, held by construction | CONFIRMED by a run through the store (probe 8, row T): both keys move, 0 sentences, the possessive 3 of 3 kept. And a test DOES hold it: the mutant R3 (the possessive run though the full rule is null) reds "the bare rule's own do-nothing ..." | a DM can live with it; nothing is owed |
 | **L2** renaming one of two people of one name moves both | CONFIRMED through the store (probe 4, row A; probe 8, row U). The RECORD: both name keys and every join move, on the line and at the tip alike; no sentence moves at either. The AI COPY: both people's sentences move ("Third Person rules. Third Person mills."), on the line and at the tip alike. No act of the product parts the two again: renaming either moves both | a FAULT, but the LINE's (the join by name, and 124c's K2-10), which 124d neither makes nor worsens. It breaks the letter of the owner's rule where the other person's name was typed by the DM. It needs its own point (refuse a name another person holds, or join by id). It need not hold 124d |
 | (unnamed) a rename INTO a name another person holds | CONFIRMED: the keys move and NO sentence moves, 10 of 10 keep the old name. Cause (read): `townRename.js :: personShieldsOf` takes "the new name is among the people" to mean the record is renamed already, so the old name stays among the shields and the rule is null | the rule's do-nothing by accident. Safe (nothing wrong is written), and the sentences keep the one name that still tells the two people apart. TO NAME |
-| **L3** a rename during an advance | The builder's three store cases stand (read; not re-run by me). Its premise is wrong in one word: the advance asks that the WORLD be canonized (`campaignAdvanceSession.js`, `world_not_canonized`), and the rename refuses on a canon TOWN (`renameNpcImpl`, the town's own `phase`). `campaignWorldPulseDeferred.js` canonizes the world's state and writes no member town's phase. So an open DRAFT town of a canonized world can be written by an advance: the case is reachable, not only plausible. PLAUSIBLE (read, not run): a stale advance that commits after the rename overwrites it, keys and sentences together, as it would on the line | a limit a DM can live with for 124d: the cascade is one producer over one record, so a rename lands whole or not at all. The lost update is the line's |
+| **L3** a rename during an advance | The builder's three store cases are green at the tip (in the mutants' base run, 111 of 111), and two of them are red on the line's source. Its premise is wrong in one word: the advance asks that the WORLD be canonized (`campaignAdvanceSession.js`, `world_not_canonized`), and the rename refuses on a canon TOWN (`renameNpcImpl`, the town's own `phase`). `campaignWorldPulseDeferred.js` canonizes the world's state and writes no member town's phase. So an open DRAFT town of a canonized world can be written by an advance: the case is reachable, not only plausible. PLAUSIBLE (read, not run): a stale advance that commits after the rename overwrites it, keys and sentences together, as it would on the line | a limit a DM can live with for 124d: the cascade is one producer over one record, so a rename lands whole or not at all. The lost update is the line's |
 | **L4** a lifecycle "New X" | CONFIRMED for both gaps the builder named (probe 8, rows X and X2): a person renamed and then a resettle keeps every renamed sentence; a bracketed person renamed on a reborn town leaves 0 old forms and comes back byte for byte. One word of its text is wrong for the same reason as L3: a resettle is a canon-WORLD outcome, and a person's rename refuses on a canon TOWN | holds; no limit left |
-| **L5** the PDF's bytes inside a test | see the PDF run below | a limit a DM can live with (a test gap, not a product fault) |
+| **L5** the PDF's bytes inside a test | my own pdftotext run above: the full name and the possessive 0 on two of the builder's six towns. The Foundry test is green at the tip and red on the line's source | a limit a DM can live with (a test gap, not a product fault) |
 | **L6** the AI copy shares the rule | S1 reaches it (probe 5, rows F): "Tukaram Kapoor (the elder) the elder's town." | cured with S1 |
 | **L7** cloud rows, the hosted database, the edge bundle | not reached by me either (no hosted database, by the chair's rule 1) | stands as named |
 
