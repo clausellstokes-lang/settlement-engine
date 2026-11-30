@@ -100,12 +100,20 @@ describe('BAR3-PEOPLE-2 · one debt, a sentence name, the holder\'s honorific, (
     });
   }
   it('P6: every gendered personal honorific gives a woman no word that names a man; an office stays the office\'s', () => {
-    for (const [title, form, plain] of /** @type {Array<[string, string, string]>} */ ([['the dairy farmer', 'Dairyman', 'Dairy Farmer'], ['the eldest householder', 'Goodman', 'Elder'], ['the toll-keeper', 'Tollman', 'Toll-Keeper'], ['the hospitaller', 'Brother Hospitaller', 'Hospitaller'], ['the luxury merchant', 'Merchant Prince', 'Merchant']])) {
+    for (const [title, form, plain] of /** @type {Array<[string, string, string]>} */ ([['the dairy farmer', 'Dairyman', 'Dairy Farmer'], ['the toll-keeper', 'Tollman', 'Toll-Keeper'], ['the luxury merchant', 'Merchant Prince', 'Merchant']])) {
       const pool = FACE_HONORIFICS[title];
       expectAbsentWithAnchor(pool.filter((h) => typeof h === 'string'), form, plain, `${title}: no plain-string ${form}; the pool's neutral word`);
       expect(pool.some((h) => typeof h === 'object' && h.male === form), title).toBe(true);
     }
     expect(FACE_HONORIFICS['the mayor']).toContain('Lord Mayor');
+    // CULTURE-TRUE 127 (the chair's 127-2, D1 and A9; re-pointed by meaning): the eldest householder's "Goodman" and the
+    // hospitaller's "Brother Hospitaller" are gone from their pools altogether (English and one order's forms), so P6 holds
+    // there more strictly: neither pool names a sex at all, in any form, and each keeps a plain word for every holder
+    for (const [title, gone] of /** @type {Array<[string, string]>} */ ([['the eldest householder', 'Goodman'], ['the hospitaller', 'Brother Hospitaller']])) {
+      const pool = FACE_HONORIFICS[title];
+      expect(pool.every((h) => typeof h === 'string'), `${title}: every form a plain word`).toBe(true);
+      expectAbsentWithAnchor(pool, gone, pool[0], `${title}: no "${gone}"`);
+    }
   });
   for (const [seed, name, flaw, refused, held] of TEMPERAMENTS) {
     it(`${seed}: ${name} keeps the flaw "${flaw}" and is no longer "${refused}"; holds "${held}"`, () => {
