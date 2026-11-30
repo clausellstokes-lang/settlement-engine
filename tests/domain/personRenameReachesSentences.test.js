@@ -22,7 +22,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { applyNpcRenameToSettlement, npcRenameChanges } from '../../src/domain/factionRename.js';
 import { applyUserEdit, getOriginalValue, isEdited, revertUserEdit } from '../../src/domain/userEdits.js';
-import { ownerSetNameOf, personBareNameRewrite, renameTownInRecord } from '../../src/domain/townRename.js';
+import { ownerSetNameOf, personBareNameRewrite, personNameRewrite, renameTownInRecord } from '../../src/domain/townRename.js';
 import { applySettlementLifecycleOutcomeToSettlement } from '../../src/domain/worldPulse/settlementLifecycleFirstClass.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 
@@ -371,5 +371,47 @@ describe('K12-S1: A NEW NAME THAT HOLDS THE OLD ONE writes each form of the old 
       if (!back) faults.push(`${B}: the rename back is not byte for byte`);
     }
     expect(faults).toEqual([]);
+  });
+});
+
+describe('K12-S4 (2): THE FIVE TEST HOLES READER 124d\'s surviving mutants found (R2, R9, R10, R11, R15 / R16)', () => {
+  const WHO = 'Aldis Vane';
+  /** a record whose sentences name the person beside stored names that hold the person's name */
+  const fixture = () => ({ name: 'Aldis Vane Crossing', npcs: [{ id: 'a', name: WHO, goal: { short: `Outlast every rival of ${WHO}.` } }, { id: 'm', name: 'Mira Solt' }],
+    institutions: [{ name: 'Aldis Vane Hall' }], powerStructure: { factions: [{ faction: 'Aldis Vane Company' }] }, spatialLayout: { quarters: [{ name: 'Aldis Vane Row' }] },
+    traditions: [{ name: 'The Aldis Vane Vigil' }],
+    relationships: [{ npc1Name: WHO, npc2Name: 'Mira Solt', description: `${WHO} owes Mira Solt.` }],
+    prominentRelationship: { npc1: WHO, npc2: 'Mira Solt', full: `${WHO} and Mira Solt share a debt.`, phrasing: `${WHO} owes Mira Solt`, tension: `${WHO} has not paid.` },
+    pressureSentence: `${WHO} keeps the keys of Aldis Vane Hall, pays the Aldis Vane Company, walks Aldis Vane Row in Aldis Vane Crossing and leads The Aldis Vane Vigil.` });
+  const PRESSURE_AFTER = `${NEW} keeps the keys of Aldis Vane Hall, pays the Aldis Vane Company, walks Aldis Vane Row in Aldis Vane Crossing and leads The Aldis Vane Vigil.`;
+  it('R2: the Library\'s road (npcRenameChanges) is shielded by the WHOLE record: the house, the power, the quarter, the town and every stored name', () => {
+    const { changes } = npcRenameChanges(fixture(), WHO, NEW);
+    expect(/** @type {any} */ (changes).pressureSentence).toBe(PRESSURE_AFTER);
+  });
+  it('R11: every stored name shields a person\'s rename, not the people, houses, powers and quarters alone (a tradition\'s name)', () => {
+    const rec = fixture(); applyNpcRenameToSettlement(rec, WHO, NEW);
+    expect(rec.pressureSentence).toBe(PRESSURE_AFTER);
+  });
+  it('R15 / R16: the Library\'s road moves an unedited pressure sentence and the prominent tie\'s three sentences', () => {
+    const { changes } = /** @type {{ changes: any }} */ (npcRenameChanges(fixture(), WHO, NEW));
+    expect(changes.pressureSentence).toBe(PRESSURE_AFTER);
+    expect([changes.prominentRelationship?.npc1, changes.prominentRelationship?.full, changes.prominentRelationship?.phrasing, changes.prominentRelationship?.tension])
+      .toEqual([NEW, `${NEW} and Mira Solt share a debt.`, `${NEW} owes Mira Solt`, `${NEW} has not paid.`]);
+  });
+  it('R9: the stripped possessive\'s pass is shielded too (a stored name that holds that form stays whole)', () => {
+    const who = 'Masao Deng (the brewer)';
+    const rec = { name: 'Bramblewatch', npcs: [{ id: 'b', name: who }, { id: 'm', name: 'Mira Solt' }], institutions: [{ name: 'Masao Deng the brewer\'s Yard' }],
+      pressureSentence: 'Mira Solt keeps Masao Deng the brewer\'s books beside Masao Deng the brewer\'s Yard.' };
+    applyNpcRenameToSettlement(rec, who, NEW);
+    expect(rec.pressureSentence).toBe(`Mira Solt keeps ${NEW}'s books beside Masao Deng the brewer's Yard.`);
+  });
+  it('R10: a rename INTO a name another person holds moves no sentence; and the AI copy\'s road (a record renamed already) still takes the rule', () => {
+    const rec = fixture(); const base = clone(rec);
+    applyNpcRenameToSettlement(rec, WHO, 'Mira Solt');
+    expect(rec.npcs[0].name, 'the card\'s name moves').toBe('Mira Solt');
+    expect([rec.pressureSentence, rec.relationships[0].description, rec.npcs[0].goal.short], 'no sentence moves').toEqual([base.pressureSentence, base.relationships[0].description, base.npcs[0].goal.short]);
+    const renamed = fixture(); applyNpcRenameToSettlement(renamed, WHO, NEW);
+    const rule = personNameRewrite(renamed, WHO, NEW);
+    expect(rule && rule(`${WHO} rules.`), 'the AI copy reads the renamed record').toBe(`${NEW} rules.`);
   });
 });
