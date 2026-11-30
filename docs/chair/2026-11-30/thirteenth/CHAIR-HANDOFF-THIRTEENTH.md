@@ -969,3 +969,16 @@ corpus, U2 moves 0, 0 rows unexplained (golden master 525: U1 519, U4 12; fence 
 SIGNED: the presumed-things row `stressTypes occupation` re-keyed by hand (hash only); the proseEntryContradiction
 pin 392 to 391 (DS-POW-6 cured). ACCEPTED: no re-record of the golden master, the fence or x46 (red on the line from
 other causes). Registers by their own doors, lighting last.
+
+## 15:54 UTC: A STOPPER ON 127 (READER 127, Opus at max, 24 minutes in); RULING 127-13
+CONFIRMED BY RENDER on 78bb04c47: U6b's new government names are classified BY NAME by readers the alias table
+never reaches, and a newborn town stores no kind. `rulerKindLabel.js :: rulerKindOfLabel` reads "Temple Council"
+and "High Temple Council" as `council` (four V towns now print "run by civic association. Governed by Temple
+Council"); `formPatterns.js :: orderOfLabel` misreads "Ecclesiastical Council" and "High Temple Council" (the Law
+& order band drops on four V cities). 8 of 13 name classifiers differ old against new; six sit at birth. So the
+chair's 127-5 ("one alias table at every door") did not hold as built.
+RULING 127-13: cured before the landing. Every classifier of a government by name resolves through ONE door (the
+alias key); red-first for each of the eight; a guard against a ninth in place of the "closed set" test; a twin test
+(name swapped, same page). The six birth classifiers may move births only inside the 45 re-dealt towns. Then ONE new
+tip; READER 127 judges the delta; the four shards are run again on the new tip (those on 78bb04c47 finish as a
+baseline). NOTE FOR T-11: the first Opus reader found a stopper the builder's own proof and the chair missed.
