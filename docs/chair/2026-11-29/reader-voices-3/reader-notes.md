@@ -390,3 +390,22 @@ attack: 0 outside on 37,109 plants. Findings 5 and 15: CURED.
   6d8ce6472`: the same four registers conflict; nothing committed, nothing pushed), the voices' 17 files with powerStrata and
   powerTabSupport, one run through `gate-tail`: exit 1, 234 of 236 pass (voicePlan 120 of 120); the two reds are V-4 (F)'s premise
   "the custom tradition moves dp-city-59" in cardVoiceSessionPlan and cardVoicePdf, as at 528efe8cd.
+
+## 16. THE FINAL, AS SENT TO THE CHAIR (00:06 UTC 2026-11-30 by `date -u`; delivered; 499 words)
+
+> READER VOICES 3 FINAL (00:06 UTC, `date -u`) on 6d8ce6472 (7b4c92f1e plus one STATE line), read from 528efe8cd. Notes: lane/reader-voices-3-2026-11-29 18156318e, docs/chair/2026-11-29/reader-voices-3/reader-notes.md (§15).
+> 
+> VERDICT: VOICES STANDS IF
+> 1. R3-4: six rules of the delta each get a case (their mutants survive every voices and chip test): (13)-a Contested draws seat-contested (the mutant moves C 6 | V 4 towns), Critical counts as doubted (C 3 | V 1); (13)-c's chip words Critical, Contested, "Uncontested" (only Holding is pinned); V-9 (14)'s "both rows" (no split vacant seat on C or V: a plant).
+> 2. THE JOIN, tried at the final tip (a scratch merge): the line's K1b (`genesis.js`, founding rites keyed on the id) re-deals the voices on 882 | 888 of 900 pages (isolated at 528efe8cd); the planner's rules hold there (no-line 0 | 0, liar 314 | 243, later tier 0 | 0). 234 of 236 voices and Power-tab tests pass; the reds are V-4 (F)'s premise "the custom tradition moves dp-city-59" (cardVoiceSessionPlan, cardVoicePdf): re-point it. Re-take the voices' measures and owner's sample there.
+> 3. Docs: `cardsOf.js`'s head quotes f29c9bb6b's rename figures; at the tip: 425 | 406 pages, another card 160 | 151, `{seat}` alone 14 | 22.
+> 
+> STOPPER 2 (R3-3) CURED: `tests/lint` whole at 7b4c92f1e exits 1 on 3 of 232 files, only the line's three (proseComposed, proseCorpusBytes, siteCoherenceRatchet; red alike on 45e4e1f93). The anchor reds an emptied Holding pool, the colour pin a moved colour; d9a411639's own cases passed both. Census re-taken once; no ceiling moved. Plan moves 0 | 0; chip word and colour unchanged, six views, all 1,800.
+> 
+> CONFIRMED BY MY RUNS: births and stamps equal the base on all 1,800; every move explained by commit ((10) only split-seat towns; (13)-a only Holding seat cards; (14) only the 49 vacant towns). couldSay asks with taken; speak() draws first. ONE BAND ON EVERY VIEW: chip = sentence glance = seat card, six views, all 1,800; never chip and sentence together; 68 rendered towns agree. R3-1 (vacant seat): cured at d9a411639; the chair's narrowed (3) holds on 387 quotes. Finding 17: 0 | 0 (was 200 | 156). Chain attack: 37,109 plants, 0 outside. No-line 0 on 1,800 and three fresh sets of 150. 85 mutants: every V-9 item's own red; 14 equivalent.
+> 
+> READER VOICES 2's 17: 1-6 cured; 7 cause cured, figures stale (item 3); 8 moot; 9 cured as said (tab unbuilt); 10 open (a reading); 11 its four now red, R3-4 new; 12-15 cured; 16 open (readings); 17 cured.
+> 
+> READINGS, not conditions: R3-2 the roster's "Contests the seat" beside "none does" (C 66 | V 112; outside the delta); a signature saying the role twice (42 quotes); 4 vacant pages pair "nobody's in charge" with "They give orders".
+> 
+> NOT CHECKED: the PDF's three variants and render; a real browser; played worlds; SessionMode beyond its tests; a veil hiding a challenger (none in C or V); the sameness table at the join; the full suite beyond the voices, Power-tab, lint and dist files.
