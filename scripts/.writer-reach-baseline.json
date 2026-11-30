@@ -8,7 +8,7 @@
   "The reviewable slice is computed by RULE (reviewableDark), never hand-listed."
  ],
  "schema": 1,
- "frozenAtSha": "06e3330355d2c95d5a041a74e1536bfa1809a88d",
+ "frozenAtSha": "a859f70ca7e137609ef67f9689a338be5badf53e",
  "charter": "§18.1 WRWALKER Car 1 (HORIZON) — chair-signed vetoably at the INSTR-WRW pre-stage",
  "minRows": 40,
  "corpusMeta": {
@@ -23,8 +23,8 @@
   "transitionCount": 23097
  },
  "shapesDigest": "76c3328f29b5839fe75ce216097da837ec7fc19a477210d6826a37ed0c525173",
- "detectorDigest": "ef804a6642b3a2a2045c233036156113bf391d135a8edd59ff81c061bde34893",
- "verdictDigest": "8adc4394c35b4cb34211656d0525815c57464dda4cd0057448b1ecaa39df96f1",
+ "detectorDigest": "214200f1f4fc1927fcd3df9df5c549500e9b758eb2eae8b6ddeb7e82b1937730",
+ "verdictDigest": "ce9b4b7de6d74aeaf3925439ab2b6a81ac8db97fd0942a1ad26900b1b25f27e4",
  "surfaceRoots": {
   "web": [
    "src/main.jsx"
@@ -73,12 +73,12 @@
  ],
  "closureSizes": {
   "web-display": 809,
-  "web-transitive": 1109,
-  "dossier-pdf": 665,
-  "campaign-pdf": 231,
-  "world-book": 246,
-  "foundry": 536,
-  "json-export": 12,
+  "web-transitive": 1111,
+  "dossier-pdf": 667,
+  "campaign-pdf": 232,
+  "world-book": 247,
+  "foundry": 538,
+  "json-export": 13,
   "news": 29
  },
  "population": {
@@ -91,15 +91,15 @@
   "knownShapes": 545
  },
  "scanStats": {
-  "files": 1919,
-  "sites": 44939,
-  "propRead": 42651,
+  "files": 1921,
+  "sites": 44976,
+  "propRead": 42688,
   "elemRead": 2,
   "destructure": 2262,
   "inOp": 24,
-  "rGrades": 8113,
-  "nGrades": 1901310,
-  "resolvedReceivers": 9015
+  "rGrades": 8131,
+  "nGrades": 1904132,
+  "resolvedReceivers": 9034
  },
  "registerDigest": "66919206e4d932964430d33786b44f7d6de17566cc52e83fc5ee83647e2cfbf5",
  "pendingSurfaceCeiling": 0,
@@ -20660,7 +20660,7 @@
   "populationHistory on settlement": "dossier-pdf=R foundry=R json-export=A web-display=R web-transitive=R",
   "powerStructure on settlement": "campaign-pdf=R dossier-pdf=R foundry=R json-export=A news=R web-display=R web-transitive=R world-book=R",
   "pressureSentence on settlement": "campaign-pdf=R dossier-pdf=R foundry=R json-export=A web-display=R web-transitive=R world-book=R",
-  "prominentRelationship on settlement": "dossier-pdf=R foundry=R json-export=A web-display=R web-transitive=N",
+  "prominentRelationship on settlement": "dossier-pdf=R foundry=R json-export=A web-display=R web-transitive=R",
   "relationships on settlement": "campaign-pdf=R dossier-pdf=R foundry=R json-export=A web-display=R web-transitive=R world-book=R",
   "resourceAnalysis on settlement": "campaign-pdf=R dossier-pdf=R foundry=R json-export=A web-display=R web-transitive=R world-book=R",
   "schemaVersion on settlement": "campaign-pdf=R dossier-pdf=R foundry=R json-export=A web-display=N web-transitive=R world-book=R",
