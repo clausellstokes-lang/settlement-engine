@@ -1,4 +1,4 @@
-# PAGE-TRUTH 128: STATE (PAGE-TRUTH 2, seated 07:56 UTC on 2026-11-30; this file updated 17:45 UTC, `date -u`)
+# PAGE-TRUTH 128: STATE (PAGE-TRUTH 2, seated 07:56 UTC on 2026-11-30; this file updated 19:06 UTC, `date -u`)
 
 The predecessor's STATE at the stop is at 82e20ba4e (`git show 82e20ba4e:docs/chair/2026-11-30/page-truth/STATE.md`): the
 rulings it built under, the units' design, and the measure-first finding for U4. This file carries the seat's state now.
@@ -49,19 +49,15 @@ typecheck:ratchet 167 of a ceiling of 167, typecheck:domain:strict 1113 of 1113,
 ## The chair, 15:36 UTC: 128-S2 SIGNED (rows 4 and 5 done at 7fcdc5016, 42a7a4673); NO re-record of the golden master,
 fence or x46 (the per-row proof stays in `governing/`). T-11 (15:24): one report a finished unit, no interim messages.
 
-## Running / next (17:45 UTC)
+## Running / next (19:06 UTC)
 1. U1, U2, U4: DONE and CONFIRMED (UNIT-PROOFS.md).
-2. THE MERGE of the line 08bbea4e7: DONE at 39e025732 (two register conflicts, each resolved to the line's side and then
-   re-taken by its own door in its own commit: the wiring census 04a01277f, the lighting census 5658d7f35). tests/lint whole
-   at the merge: the line's three + the census (then cured). The measure at the merge: RUNNING (scratch m-mtip, then
-   m-line: births and headline figures re-taken).
-3. U3: (a) 72efaa5fb + 5ea57831c, (b) e066ed859, (c) cc230cb6e + the numerics re-address 9a748f61a. (d) covered by (a);
-   (e) a NAMED RESIDUE, not built. Each red first on the tip / green / mutant red (in the commits).
-4. U5: 3cfa0cb61 (the card, the plant moved by its meaning) and 936fc364f (AUDIT-2.2's floor by its own door).
-5. U6: 3c9edb1ba, a test only: both memos already list the rites (no source cure owed); red = the defect planted, each arm.
-6. The U3/U5 governing suites (85 files): RUNNING from 17:44 UTC.
-7. 128b: built in a SCRATCH tree only (tools/pt-128b-apply.py, tools/pt-128b-walker.py): the walker red first (26 stale
-   OWED rows), green at OWED 2, the mutant (F1's party clause back) red; 17 governing files 240 of 240 there. MEASURE FIRST
-   is next (after the merge measures): births must be byte-equal on 900 + 900, or STOP. Only then into the tree, with
-   OWNER-VETO-128b.md (drafted).
-8. Then: tests/lint whole once, the lighting census last (four new test files), and ONE `TIP? 128 <sha>`.
+2. THE MERGE of the line 08bbea4e7: DONE at 39e025732, the registers by their doors (04a01277f, 5658d7f35). The measure at
+   the merge: DONE and CONFIRMED (16:49–19:05 UTC; `measure/line`, `measure/mtip`): the line moves no birth; line → merge
+   moves EXACTLY the towns U1 ∪ U2 ∪ U4 moved on the base (births 636, pages 667 / 259 / 1,473, players' grades 1,798); the
+   headline figures re-taken equal the pre-merge ones (UNIT-PROOFS "The merge").
+3. U3 (a)(b)(c), (d) by (a), (e) a NAMED RESIDUE; U5; U6 (a test only, no source cure owed): DONE and CONFIRMED; the 85
+   governing files 85 of 85, 913 tests (17:44 UTC).
+4. 128b: built in a SCRATCH tree only (b128 = HEAD + the 26 rows + the walker; nothing else differs, `diff -rq`, 18:50
+   UTC). MEASURE FIRST: RUNNING since 19:05 UTC (scratch m-b128 against m-mtip): births must be byte-equal on 900 + 900, or
+   STOP and send it. Only then into the tree as its own commit, with OWNER-VETO-128b.md.
+5. Then: tests/lint whole once, the lighting census last (four new test files), and ONE `TIP? 128 <sha>`.

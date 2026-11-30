@@ -128,6 +128,40 @@ lane's own new test files, which the governing set had not walked:
 Both re-proven: U1 red 2 of 4 / green 4 of 4 / siege mutant 2 of 4; U2 red 1 of 3 / green 3 of 3 / M1 and M2 1 of 3 each.
 At the tip, the two walkers, the U1 walker, the U2 test, the lighting census and the manifest: green (22 of 22, 44 of 44).
 
+## The merge of the line 08bbea4e7 (CONFIRMED, 16:49–19:05 UTC; runs `measure/line`, `measure/mtip`)
+39e025732 merges `lane/join-2026-11-14` at 08bbea4e7253a926ee1124e162387717fe0ac5a8, plainly. Two conflicted paths, both
+registers, each taken at the line's side and then re-taken by its own door in its own commit: the wiring census 04a01277f
+(1492 → 1493, the new `npc/dealingGuard.js` on the line's count), the lighting census 5658d7f35 (3897 → 3900). tests/lint
+whole at the merge: the line's three (above) and the census, then cured.
+THE MEASURE AT THE MERGE: the line (an archive of 08bbea4e7) against the merged tip 5658d7f35, 900 + 900, all exit 0.
+- births on the line equal the base's on all 1,800 (the line moves no birth; it moves pages: the voices);
+- line → merge, the towns that move are EXACTLY the towns U1 ∪ U2 ∪ U4 moved on the base (`tools/pt-merge-sets.mjs`):
+  births 636, owner's page 667, session view 259, players' page 1,473, players' grades 1,798, owner's grades 0; not one
+  town in either direction differs;
+- the headline figures re-taken at the merge: party-placing lines on the owner's page C 283 → 0 / V 324 → 0, on the
+  session view 113 → 0 / 146 → 0, the players' page 0 / 0; "npcs:-4" on the players' grade C 0 / V 2 (the two towns named
+  under U2); "How they deal" repeats C 84 → 18 / V 65 → 13. The same figures as before the merge.
+
+## U3, U5, U6 on the merged tip (CONFIRMED; each red first on 5658d7f35, green, a mutant red; the commits carry each)
+- U3 (a) 72efaa5fb + 5ea57831c: a DM's rite has `window: null`; no "Kept in" line and no same-window plan is invented for
+  it. `tests/components/customRiteNoInventedSeason.test.jsx`: red 3 of 4 on the tip, green 4 of 4, mutant 3 of 4.
+  `customFoundingTraditions.test.js`'s seeded-window arm moved by its meaning to `window` null. 5ea57831c is the strict
+  typecheck's `?? ''` in `sharedTraditionRowsOf` (the pre-push hook refused the first push; the refusal stood).
+- U3 (b) e066ed859: an UNLIT town's PDF prints the Traditions chapter with the DM's rites ONLY (no headline, no "Kept in",
+  no generated row); a lit town unchanged. `tests/pdf/customRitesPdfChapter.test.jsx`: red 2 of 3, green 3 of 3, the
+  mutant (the rows not handed on) 1 of 3.
+- U3 (c) cc230cb6e + 9a748f61a (proseNumerics' SessionMode row 412 → 444, re-addressed by its scanner): the session view
+  lists the DM's rites where the tab shows them, titled with the form's own name ("Traditions").
+  `tests/components/sessionModeCustomRites.test.jsx`: red 1 of 3, green 3 of 3, both mutants red.
+- U3 (d): covered by (a). U3 (e): lit towns, a NAMED RESIDUE, not built (the tab shows a lit town's mirror alone).
+- U5 3cfa0cb61 + 936fc364f: the frozen card exports `{ phase, customTraditions }`, the latter read ONLY from
+  `customContent.traditions`. `tests/ui/frozenExportNoLiveRites.test.jsx` moved by its meaning: red 3 of 3, green, each
+  mutant 3 of 3. AUDIT-2.2's floor `tests/ui/frozenExportRightsFloor.test.jsx` by its own door, its own commit.
+- U6 3c9edb1ba: A TEST ONLY. At the merged tip both memos (OutputContainer's `voicesAudience`, SessionMode's) already list
+  the store's rites, so the page follows an edit; no source cure is owed. RED = the defect planted: the rites struck from
+  OutputContainer's memo reds arm 1, from SessionMode's reds arm 2; each file restored byte for byte.
+- The governing suites for U3 and U5 (85 files naming a changed module): 85 of 85 green, 913 tests, 17:44 UTC.
+
 ## Next (UNVERIFIED until done)
-The merge of the line 08bbea4e7 (`git merge-tree` reads it clean: no conflicted path), the registers by their doors at the
-merge, births and headline figures re-taken; then U3, U5, U6, 128b and ONE `TIP? 128`.
+128b: measure first on 900 + 900 (scratch b128 = HEAD + the 26 rows), births byte-equal or STOP; then into the tree as its
+own commit with OWNER-VETO-128b.md; tests/lint whole once; the lighting census last; ONE `TIP? 128`.
