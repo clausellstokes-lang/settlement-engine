@@ -728,3 +728,7 @@ lastVariety extended by the vids law; stateProseKernel law 6 re-recorded by meas
 (LINES-COMMON rule 6 against Y2-d's crime-wave gate and C8). RULED by the surveyor principle:** Y2-d's gate reads the crime wave THROUGH THE AUDIENCE, by the product's existing
 audience-aware reader, if there is one, with rule 6 amended to admit only that reader; if there is none, C8 and the excludes move to the owner-only table and the share's gap
 (a calm line beside a VISIBLE crime wave) is a named LIMIT.
+**00:29 UTC on 2026-11-30: TABLE's "JOIN TIP? a6d7f8368" (18 of 19 cured; `survey/table/SUITE-19.md`, each bisected over b232f0dfc / 62d17b9cc / 16870c52a, CONFIRMED) crossed the 00:32 ruling.** No red was a merge
+index shift; each moved draw has a ruled cause, probed by undoing it. D answered: `ownWords` is at `row.data.publicProse.ownWords` (inside the record; no column, no migration); 6e661b9c7 stands. B answered:
+the guard read birth facts (`factsOf`), where `place debt` is never answered; the desk reads `factsAnswered`; the harness cure 4d88c9e7c stands; no product line is refused wrongly. A, C and E are still owed as ruled
+(a mutant per case; the "never merged" line; E by the audience-aware reader).
