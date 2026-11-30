@@ -1,0 +1,120 @@
+{
+ "people": 9620,
+ "peopleWithALaterMention": 453,
+ "byLane": {
+  "C-all": {
+   ".relationships[].tension": [
+    29,
+    0
+   ],
+   ".prominentRelationship.phrasing": [
+    2,
+    0
+   ],
+   ".prominentRelationship.tension": [
+    2,
+    0
+   ],
+   ".relationships[].description": [
+    21,
+    0
+   ],
+   ".pressureSentence": [
+    1,
+    0
+   ]
+  },
+  "C-special": {
+   ".relationships[].tension": [
+    153,
+    0
+   ],
+   ".relationships[].description": [
+    126,
+    0
+   ],
+   ".prominentRelationship.phrasing": [
+    5,
+    0
+   ],
+   ".prominentRelationship.tension": [
+    5,
+    0
+   ],
+   ".prominentRelationship.full": [
+    5,
+    0
+   ],
+   ".pressureSentence": [
+    3,
+    0
+   ]
+  },
+  "V-all": {
+   ".relationships[].description": [
+    25,
+    0
+   ],
+   ".relationships[].tension": [
+    34,
+    0
+   ],
+   ".prominentRelationship.full": [
+    1,
+    0
+   ]
+  },
+  "V-special": {
+   ".relationships[].tension": [
+    109,
+    0
+   ],
+   ".relationships[].description": [
+    104,
+    0
+   ],
+   ".prominentRelationship.full": [
+    3,
+    0
+   ],
+   ".prominentRelationship.phrasing": [
+    4,
+    0
+   ],
+   ".prominentRelationship.tension": [
+    4,
+    0
+   ],
+   ".pressureSentence": [
+    1,
+    0
+   ]
+  }
+ },
+ "total_beforeAndAfter": {
+  ".relationships[].tension": [
+   325,
+   0
+  ],
+  ".prominentRelationship.phrasing": [
+   11,
+   0
+  ],
+  ".prominentRelationship.tension": [
+   11,
+   0
+  ],
+  ".relationships[].description": [
+   276,
+   0
+  ],
+  ".pressureSentence": [
+   5,
+   0
+  ],
+  ".prominentRelationship.full": [
+   9,
+   0
+  ]
+ }
+}

@@ -27,6 +27,21 @@
 
 **The builder's limits:** L1, L4, L5 and L7 a DM can live with. L6 is cured with S1. L2 is a fault, and the line's: its own point, not 124d's.
 
+## THE SECOND VERDICT: 124d AT 8f3883ada DOES NOT STAND, BY ONE ITEM (the tip the chair passed at 16:40 UTC; judged 16:38 to 18:27 UTC)
+
+- **The one item, S3** (sent alone 18:04 UTC; taken by the chair at 18:07 UTC as CONFIRMED; RULING K12-S9 is with the builder). On the tip a rename that the rule for a text with no id refuses never reaches a narrated save's AI copy, the card's own name included. After a bracket drop: 247 of 263 people, in 114 towns; the line 0. Its own section, S3, below.
+- **Everything else the chair asked for stands, by this seat's own counts** (the section "THE SECOND FINAL" below):
+  - the four rows of K12-S6 are the builder's figures: the put-back 262 of 263; the person's own edges 1,001 / 0; a second rename 18 / 0 / 983; other people 0 / 0;
+  - the remainder by K12-S7's bar: 77 leaves stale under a name no one holds (40 people, 33 towns); 0 pointing at the namesake after the drop, the put-back and the second rename;
+  - the lazy split holds: the move is whole; first paint +892 / +547 / +273 B from my own dist; the person's rules stand in one lazy file; four mutants of the boundary each red, on 8f3883ada and on the landing tip ef023f007;
+  - births 1,800 of 1,800; the measure again: 192,400 cells, ONE column differs from the first run's, the later mention, 637 left then and 0 now; the DM's lines 4,617 of 4,617 kept;
+  - 55 mutants planted, 50 red.
+- **For the chair to rule, beyond S3:**
+  1. **The namesake's turn** (probe 17): after P's bracket is dropped, a goal keyed BY ID to the namesake Q does not follow Q's rename: 148 of 150 goals, 102 pairs, 83 towns. It then reads P's full name. The line's outcome is the same text. The TIP's rule 3 and its L2b say more than is true. Name it for the ids point, or cure it with K12-S9's tip.
+  2. **Three test holes** (mutants that survive): N21 (the prominent tie under K12-S7 has no unit), N9 (the later mention outside an edge: 36 of the 637 stand in the prominent tie and the pressure sentence), V7 (the AI road's rule; K12-S9's tests will hold it).
+- **Named limits I would accept:** the 77 stale leaves; L2 (two people of one name: V dp-city-143 in one act); a new name that is another person's surname or given name alone leaves the no-id leaves and that one edge stale; the three born secrets that come back in the generator's stripped form; F3 (point 124f); T3 (point 124e); the share that is not full, then imported (the leak cure); a goal keyed to the person cut at a parenthesis in the new name ("Na(me" prints "Na").
+- **One thing this seat did NOT run on the tip:** `tests/lint` whole. The chair's shards did, and found two new reds on the builder's own new test. Both are red on 8f3883ada and green on ef023f007 by my own run of those two files.
+
 ## LIVE STATE (updated at every push)
 
 | step | state |
@@ -43,7 +58,8 @@
 | 9b. while waiting: the born names (probe 13) and the bracket drop as a census (probe 14) | DONE (CONFIRMED 12:26 and 12:34 UTC): 0 stored names hold the town's name in 1,800 births; a bracket drop on the line leaves 999 sentences under the old name; at ae0488ccc S2 reaches 136 of 263 bracketed people |
 | 9c. while waiting: the moved line's own controls, the voices, the bracket drop by the ids, odd new names | DONE (CONFIRMED 12:59 to 13:57 UTC): the new line fce944924 has the old line's births and reds; a person's rename moves no voice there; the baselines K12-S5's counts are set beside |
 | 9d. an early look at the builder's head f8f6258c3 (not a passed tip) | DONE (CONFIRMED 15:02 UTC): S1, S2, F2 and T2 hold there; K12-S5's corner leaves 949 of the person's 1,008 edge sentences under the bare base, and the put-back restores 16 of 263. Sent to the chair as a count, not a verdict |
-| 10. the delta read and the second final | **THE TIP CAME 16:40 UTC: 8f3883adaf10d7bcb80ada8e589395663c28eb0a.** DONE on it (CONFIRMED, 16:38 to 18:09 UTC): ancestry and the diff read whole; the store probes; probe 14's four rows (equal to the builder's claims); 55 mutants planted; the births (1,800 of 1,800); a fresh dist, the first paint, `tests/build`, the type gates; probe 17 (the namesake's turn); probes 18 to 20 (the AI copy). **STOPPER 3 SENT 18:04 UTC** (its own section, S3, below). RUNNING: the measure (the queue's last part). OWED: the second final's section in these notes and the ONE report |
+| 10. the delta read and the second final | **DONE (CONFIRMED, 16:38 to 18:27 UTC) on the tip the chair passed at 16:40 UTC, 8f3883adaf10d7bcb80ada8e589395663c28eb0a: 124d DOES NOT STAND THERE, BY ONE ITEM.** STOPPER 3 sent alone 18:04 UTC, taken by the chair 18:07 UTC (RULING K12-S9, with the builder). All else stands by my counts: the section "THE SECOND FINAL" below. The test-only delta ef023f007 (K12-S8) judged in its part 4 |
+| 11. the delta on K12-S9's tip | **IDLE BY THE OWNER's WORD (T-11) UNTIL THE CHAIR PASSES THE NEW TIP.** Then: ancestry and the `src` diff against 8f3883ada read whole; probe 19 on all 263, tip and base (`tools/run-aiclone.sh.txt`: the copy's card must equal the record's name after every act); probes 18 and 20; my mutants N18 and V7 re-planted, and one for each new rule; probe 14's four rows and probe 17 again (nothing of the record may move); births, first paint and `tests/build` beside the base's rows; `tests/lint` whole this time; ONE report |
 
 **Ended after the final went, and agreeing with it (CONFIRMED 11:47 UTC; `tools/run-after-queue.sh.txt`):**
 - **The edit-corpus ratchet alone** (`tests/property/editCorpusRatchet.test.js`): 3 failed, 5 passed on the tip and on the line; the same three titles (A3, A4, A7) and the same assertion messages (`results/editCorpusRatchet-reds-*.txt`; `diff` empty). They are the line's, as the builder says.
@@ -51,7 +67,7 @@
 
 **If this seat is resumed:** every probe is under `tools/` as a `.txt`; copy one to `tests/domain/<name>.test.js` (the PDF one `.test.jsx`) in a scratch worktree of the tree to judge and run it by name. `tools/run-queue.sh.txt` runs the whole second half in order.
 
-**This seat's context was summarized once (about 12:00 UTC).** It re-read `COMMON-THIRTEENTH.md`, its start message and these notes before it went on, and said so to the chair.
+**This seat's context was summarized twice (about 12:00 and about 17:42 UTC).** Each time it re-read `COMMON-THIRTEENTH.md` (the second time at the chair's record 14dcfc47d, which holds the rule of 14:42 UTC on the empty push), its start message and its state before it went on, and said so to the chair.
 
 ## SET UP (CONFIRMED)
 
@@ -648,6 +664,146 @@ Rows: `results/unbracket-{line-b340f50a0,tip-ae0488ccc}-{C,V}.jsonl`; sums by `t
 - **The mutant rehearsal on the head, as far as it went** (`results/head-f8f6258c3-mutants-partial.txt`; 19 test files, 205 tests green with no mutant): the builder's thirteen each RED; my first-read survivors R2, R9, R11, R15 and R16 each RED now, and R10 in the form "looked for under the old name only" RED; the four homes skipped each RED; N1 to N4 (S1's mask, S2's printed forms, S2's unkeyed do-nothing, S4's held new name) each RED. ONE SURVIVES: **R10b**, the first read's order (the renamed person looked for under the NEW name first). Read, it is equivalent wherever a rename can reach: the two orders differ only where the record holds both names, which is a rename into a held name, and that does nothing under either. N5 to N14 were NOT run. All forty are owed on the tip.
 - **One more thing seen, small:** a new name with a parenthesis that is not a trailing role is cut at its first parenthesis in a goal keyed to the person, because the goal's spelling is the generator's (`personMention.js :: bareNameOf`, "the name before any parenthetical"): "Na(me" prints "Na" there; "X (a (b))" prints "X". At ae0488ccc the first printed whole. The generator would print a born name of that shape the same way.
 
+## THE SECOND FINAL, ON THE TIP 8f3883ada (the chair's message of 16:40 UTC; every row CONFIRMED by this seat's own run unless marked)
+
+**What was passed.** `lane/stack-124d-person-rename-2026-11-30` at 8f3883adaf10d7bcb80ada8e589395663c28eb0a. Its ancestors, checked: the first tip ae0488ccc, the early head f8f6258c3, 124b's landing tip eff69dc72, the line 08bbea4e7. `git diff eff69dc72 08bbea4e7` holds no `src` change (one test file and the lighting census), so my base controls on eff69dc72 are the line's. The builder's account is `docs/chair/2026-11-28/twelfth/person-rename/TIP-124d.md` on that branch, read whole.
+
+**How run.** Scratch worktrees of the tip: `/home/user/n124d` (its own `npm ci`; the probes, the gates, the births, the measure) and `/home/user/mut124d` (the mutants). The base eff69dc72 in `/home/user/base124b`. One heavy run at a time, by `tools/delta-probes.sh.txt`, `tools/run-unbracket.sh.txt`, `tools/mutants3.py.txt`, then `tools/final2-queue.sh.txt` (probe 17, `tools/tip-gates.sh.txt`, the births, `tools/delta-measure.sh.txt`); every exit code in its own log; every worktree clean after. Rows: `results/tip-8f3883ada-*`, `results/*-tip-8f3883ada*`.
+
+### 1. The four rows of K12-S6, counted again (probe 14, by the ids; `results/tip-8f3883ada-unbracket-analysis2.json`)
+
+| 263 bracketed people, 128 towns | the line fce944924 | the early head f8f6258c3 | **the tip 8f3883ada** | the builder's claim |
+|---|---|---|---|---|
+| the drop: sentences under the old bracketed name, of 999 | 999 | 2 | **77** | 77 |
+| other people's edge sentences / goals moved, by the drop, the put-back and a second rename | 0 / 0 | 0 / 0 | **0 / 0, all three** | 0 / 0 |
+| the put-back: byte for byte | 262 | 16 | **262** | 262 of 263 |
+| the put-back: the person's own 1,001 edge sentences under the bracketed name again / left under the bare base | 1,001 / 0 | 52 / 949 | **1,001 / 0** | 1,001 / 0 |
+| a second rename: the person's own 1,008 edge sentences under the old bracketed name / the bare base / the new name | 1,001 / 0 / 0 | 2 / 949 / 50 | **18 / 0 / 983** | 18 / 0 / 983 |
+| a second rename: the 158 goals keyed to the person, under the new name | 0 | 158 | **158** | |
+
+- The one put-back that is not byte for byte is V dp-city-143, "Rong Xu (the lady)" beside a plain Rong Xu: three name KEYS differ (`npcs[].name`, `relationships[].npc1Name`, `relationships[].npc2Name`: the plain Rong Xu is written "Rong Xu (the lady)"), no sentence. It is L2, the join by name, and the line leaves the same three.
+- The 18 are 16 sentences on an edge that holds the person AND the namesake, and Rong Xu's 2 (a rename INTO a full stored name, K12-S4). The other 7 of the 1,008 never named the person in full.
+- **Every figure is the builder's.**
+
+### 2. The remainder, classed by K12-S7's bar (the same rows, home by home)
+
+| the leaves that named the person at birth | at birth | after the drop: still the old bracketed name | after the drop: the bare base | after the put-back: not as at birth | after a second rename: the old bracketed name (stale; no one holds it) | after a second rename: the bare base (the namesake's) |
+|---|---|---|---|---|---|---|
+| an edge that holds the person and no namesake | 985 | 2 | 983 | 0 | 2 | 0 |
+| an edge that holds the person and a namesake | 16 | 16 | 0 | 0 | 16 | 0 |
+| another person's secret | 29 | 26 | 3 | 0 | 26 | 0 |
+| the prominent tie | 24 | 24 | 0 | 0 | 24 | 0 |
+| the pressure sentence | 9 | 9 | 0 | 0 | 9 | 0 |
+| **all** | 1,063 | **77** | 986 | **0** | **77** | **0** |
+
+- **Stale under a name no one holds: 77 leaves, 40 people, 33 towns.** After a drop and after a second rename alike. Each is the text the line leaves in that leaf, so none is worse than the line's outcome. By the bar they may be named.
+- **Pointing at the namesake: 0**, after the drop, after the put-back, after the second rename.
+- The 983 "under the bare base" after the drop stand on edges whose own ids hold the person and no namesake: there the base IS the person's new full name (K12-S6). The 3 secrets belong to two people who have no namesake at all (C dp-metropolis-149, Arslankhan Borjigin (the master weaver); V dp-metropolis-65, Sumitra Subramanian (the crier)): their base is theirs alone, and the leaf moves whole.
+- Examples of the 77: `pressureSentence`, C dp-hamlet-118: "Itzel Hau (the innkeeper) and Jade Ahau respect each other, and it is real. ..."; a secret, C dp-hamlet-139: "Was present when Fang Sun (the dairy farmer) did something they've never accounted for publicly. ..."; `prominentRelationship.phrasing`, C dp-town-3: "Egor Sidorov has begun to count the debt Ruslan Tretyakov (the master weaver) owes ..."; an edge that holds both: "Fang Sun (the stable keeper) taught Fang Sun (the dairy farmer) everything, ...".
+- **The same class outside the brackets** (probe 16, C dp-thorp-109, 14 new names; `results/tip-8f3883ada-odd.jsonl`): "Gregor Weber" renamed "Schneider" or "Florentin" (another man's surname or given name alone) leaves 4 leaves under "Gregor Weber", a name no one then holds; the rename back is byte for byte. Every other odd name moves and returns byte for byte, 0 broken leaves, the later mention following ("...; Venn needs ...", "...; Odalric needs ...", "...; the Fence needs ..."). One does not return: a new name that holds U+F8FF, the rule's own placeholder (it fails closed; the later mention comes back as the full name). No DM types it.
+
+### 3. The namesake's turn (probe 17; NEW at this read; `tools/zz_r124d_sake.test.js.txt`, `results/tip-8f3883ada-sake-*`)
+
+K12-S6 and K12-S7 cure the renamed person's side. This probe asks about the OTHER one. For every bracketed P that has a bracketed namesake Q (246 pairs, 113 towns), from a fresh open: P's bracket is dropped, then Q is renamed to a name no one holds. The same two acts in the other order are the control.
+
+| 246 pairs, 113 towns | P's drop, then Q's rename | the control: Q's rename, then P's drop |
+|---|---|---|
+| the goals keyed BY ID to Q (150; 148 of them under the bare base at birth): under the new name after both | **0** | 148 |
+| still under the bare base, which is now P's FULL name | **148, in 102 pairs and 83 towns** | 0 |
+| Q's own 938 edge sentences: under the new name / under the old bracketed name | 933 / 0 | 933 / 0 |
+| P's edges and goals moved by Q's rename; any third person's | 0 / 0; 0 / 0 | 0 / 0 |
+
+- The 5 of the 938 never named Q: four read "... is about to call it in.", one "... could end it with one blow, and keeps holding back. ..." (`results/tip-8f3883ada-sake-qedges.jsonl`).
+- **Example.** C dp-hamlet-139: P "Fang Sun (the stable keeper)", Q "Fang Sun (the dairy farmer)". After both acts the cards read "Fang Sun" and "Odalric Venn", and a goal keyed by id to Q still reads "Make Fang Sun admit, in public, that they were wrong."
+- **The cause (read).** `personRename.js :: personBareNameRewrite` builds the bare step by `stepOver([...names, ...own], bareNameOf(from), ...)`, and `townRename.js :: stepOver` returns null where a stored name IS that base (`if (others.includes(from)) return null;`). The rule's own comment says so. So once P holds the base as a full name, a goal keyed to Q cannot move.
+- **Set beside the line.** The line moves no goal, so its text for these 148 is the same. No leaf is worse than the line's. In born towns the case is one in 1,800 (V dp-city-143).
+- **Judged.** It does not break K12-S7's bar as ruled: that bar is about a home with no id, and the cascade writes nothing wrong here. But it is a leaf that says by ID whom it means, does not follow, and then reads the namesake's name. The TIP says more than is true in two places: rule 3 ("A goal KEYED BY ID to the renamed person moves") and L2b ("no leaf after any act points at the namesake"). By the chair's own principle under K12-S6 (the id says who is meant) these could move. **For the chair:** name it for the ids point with this count, or cure it with K12-S9's tip. I would name it, with the two sentences of the TIP corrected.
+
+### 4. The lazy split (K12-SIZE, K12-VITE), and the test-only delta ef023f007 (K12-S8)
+
+- **The move is whole.** At 15bf4757ab, 76 of the 82 lines taken out of `townRename.js` stand letter for letter in `src/domain/personRename.js`; the other 6 are the six declarations that gained `export`.
+- **First paint, from my own fresh dist of the tip** (17:41 UTC; `results/firstpaint-tip-8f3883ada.txt`; my reader and the builder's tool agree): 1,212,677 raw / 387,377 gzip / 324,892 Brotli. The base: 1,211,785 / 386,830 / 324,619. **+892 / +547 / +273, the builder's figures, inside the +1,000 raw the chair signed at K12-SIZE.**
+- By file: `data` +203; `engine-core` +5,653; `index` -4,964 (`townRename.js` changed chunk inside the first paint); the other five equal.
+- **The emitted files.** The person's shields object (`names:…,forms:…,held:[…]`) stands in ONE file, `coherence-lazy-*.js`, and in none of the eight first-paint files. No first-paint file imports `coherence-lazy` statically.
+- **The eager set by the config's own derivation** (`tools/eager-set.mjs.txt`): 348 modules at the tip and at the base, equal (`results/eager-set-*.txt`); the lazy rows 75 to 76.
+- Other chunks (`results/chunk-sizes-base-eff69dc72-to-tip-8f3883ada.json`): `coherence-lazy` +3,568; the lazy `engine` chunk 938,024 to 938,006; the generation worker 2,752,903 to 2,752,252; all JS +3,191 B.
+- **`tests/build` under the dist:** 13 failed, 621 passed, 6 skipped. The base: 13 / 618 / 6. The same 13 titles; 8 messages equal letter for letter, 5 differ in a size figure only (`results/tests-build-messages-*.txt`).
+- **The boundary test** (`tests/build/personRenameLazy.test.js`, 3 cases) and four mutants (`tools/mutants-split.py.txt`): V1 the vite row taken out; V2 the store's AI slice imports the module statically; V3 the eager `townRename.js` re-exports from it; V4 a person rule defined again in an eager module. **Each RED on 8f3883ada.**
+- **One thing the foot comment of `vite.config.js` names as a guard is not one today.** "@guarded-by ... tests/build/vendorPdfLazy.test.js (the first-paint byte budget)": that budget is red on the line already (1,211,785 against 1,175,492), so it catches no further rise. The size is held by the chair's signing. Not 124d's doing.
+- Small: the same comment's "with it" figures (387,374 gzip, 325,026 Brotli) are the split commit's; the tip's are 387,377 and 324,892, and the TIP file has them right.
+- **THE DELTA ef023f007** (the chair's message of 17:57 UTC; RULING K12-S8; a scratch worktree, `/home/user/land124d`): `git diff --stat 8f3883ada ef023f007` is 15 lines of that one test and two docs files, nothing under `src`. The test now takes its root from `import.meta.url` and asserts by the repository's own helper, `expectAbsentWithAnchor(eager, HOME, 'src/domain/townRename.js', ...)`.
+  - **The anchored assertion is a real witness.** V1, V2 and V3 each red it on ef023f007: "EXCLUSION [the person rules' module is eager]: the member is present in a collection that is supposed to exclude it". V4 reds the other case (`results/landing-ef023f007-mutants-split.txt`).
+  - The two lint walkers the shards found red: on 8f3883ada 2 failed, 13 passed, by my run ("1 un-anchored negative assertion(s) at line(s) 30"; A4, `tests/build/personRenameLazy.test.js:17`); on ef023f007 15 passed (`results/lint-two-walkers-8f3883ada-and-ef023f007.txt`).
+  - K12-S8 judged: right. The two reds were about the test's own form, and the cure makes the test stronger, not weaker.
+
+### 5. What else changed since f8f6258c3
+
+- `src`: `factionRename.js` (+21: `namesakeIds`, `edgeRule`, `edgeRuleOf`), `personRename.js` (new, 113), `townRename.js` (the person's rules out; six exports), `aiSlice.js` (the person's branch awaits `personRename.js`), `vite.config.js` (one row, one foot comment). Each read whole.
+- Tests: `personRenameLazy` (new); `personRenameReachesSentences` (+35); `personRenameHeldForms` (+80); `powerKindKeepsOnRename` (the line's, by the merge).
+- **Three test lines were taken out, and one of them is an assertion narrowed.** K12-S5's step 1 asserted the old bracketed name "left nowhere" after a drop. It now asserts it nowhere outside a leaf that is exactly as born, and fewer than at birth. K12-S7 forces that, the chair named it, and K12-S7's own cases pin the same leaves "as born". The other two are the import line and the case's title.
+- Registers, each in its own commit, by its door: the lighting census twice (82c9325cc, 432a93503), the wiring census once (c87f10359: 1,492 to 1,493 producer files). The three walkers that read them are green on the tip (3 files, 122 tests; `results/gates-tip-8f3883ada.txt`).
+
+### 6. Every S and F item, re-attacked as first run
+
+| the item | the first tip ae0488ccc | **the tip 8f3883ada** |
+|---|---|---|
+| **S1**, 36 renames to a name that holds the old one: wrong leaves / back byte for byte | 23 / 28 | **0 / 36** (5 goals keyed to the person print the new bare base, the generator's own form) |
+| S1 in the AI copy, the PDF, the Foundry zip | "Old Old Minghao Ma"; "... (the elder) the elder's" | "Tukaram Kapoor the elder's town. Tukaram Kapoor (the elder) rules it."; neither bad form in the PDF or the zip |
+| **S2**, the five rows | each rewritten | each unmoved (`hazards` 36 of 37 rows equal to the early head's, the one a snapshot id with the clock; `hazards2` row Q: 0 / 0; `hazards3` 26 of 26) |
+| **F2**, the later mention (the measure) | 637 of 637 left, 453 towns | **0 left** |
+| F2 on the shared page (300 towns): the old surname or given name alone | 28 and 20 | 4, in 3 towns, each there before the rename too; the measure attributes none to the renamed person |
+| **F3**, the lived town | 15 leaves; 821 mentions | the same 17 rows, letter for letter (named: point 124f) |
+| a rename to a house's, a power's or the town's name, and back | 10 moved; 10 left | 0 moved; back byte for byte |
+| the landed rules beside the base (684 rows) | | 679 equal. **T2: 0 of 4** (the base 4 of 4): cured. T1: 0 written twice. T3: 336 of 400, 4,492 leaves (the line's; point 124e) |
+| the share that is not full, imported, then the importer's rename (T4) | the typed words rewritten | rewritten, by the town's rename on the base too, by the person's at the tip (filed against the leak cure; the builder's L10) |
+| the voices (the line's point 126b) | | 60 of 60 rows equal to the line's |
+| the shared page: the full old name in the stamp and the projection | 0 after | C 53 to 0 and 2,170 to 0; V 58 to 0 and 2,163 to 0 |
+
+### 7. The mutants (55 planted on the tip; 50 RED, 5 survive)
+
+`tools/mutants3.py.txt` (46, against 19 test files, 212 tests green with none), `tools/mutants-split.py.txt` (4), `tools/mutants4.py.txt` (5). Results: `results/tip-8f3883ada-mutants*.txt`.
+
+- **RED:** the builder's thirteen; my first-read survivors R2, R9, R10a, R11, R15, R16; the four homes each skipped; N1 to N8, N10 to N20 and N14 (each cure undone, K12-S6's and K12-S7's among them); N22 and N23 (a secret, the pressure sentence handed the keyed rule); V1 to V4 (the split); V5 (the AI copy handed no person rule).
+- **SURVIVE:**
+  - **R10b** (the renamed person looked for under the NEW name first): equivalent wherever a rename can reach, by reading.
+  - **N21** (the prominent tie's sentences handed the keyed rule): no unit holds K12-S7 for its third home. On my census the tip itself is right there (24 of 24 as born). **A test hole.**
+  - **N9** (the sentence rule with no later mention): since K12-S6 every tested later mention rides the edge's own rule. Of the 637 later mentions on my sample, 31 stand in the prominent tie and 5 in the pressure sentence (`results/measure-later-mentions-by-home-tip-8f3883ada.json`), and the tip moves all 36. **A test hole.**
+  - **N9b** (the keyed goal's rule with no later mention): no goal on my sample holds a later mention (0 of 637). Nothing born reaches it.
+  - **V7** (the AI copy handed the KEYED rule): no unit holds the AI road's rule. K12-S9's red-first cases should.
+
+### 8. The measure again, on my sample (1,800 towns, 9,620 renames by the store; 17:53 to 18:27 UTC)
+
+`results/measure-analysis-tip-8f3883ada.json` beside `results/measure-analysis-tip-ae0488ccc.json`. The compact rows of the two runs, set cell by cell (192,400 cells, 20 to a person): **ONE column differs, the later mentions left, for 453 people.** Every other cell is equal, person for person.
+
+| | C (900 towns, 4,931 renames) | V (900 towns, 4,689 renames) |
+|---|---|---|
+| the old full name in the sentence homes | 24,617 to 0 | 23,010 to 2 (V dp-city-143, L2) |
+| the stripped possessive | 49 to 0 | 78 to 0 |
+| the bare base in a goal keyed to the person | 79 to 0 | 79 to 0 |
+| goals keyed to another person that moved | 0 of 199,305 | 0 of 170,179 |
+| leaves moved outside the declared homes | 0 | 0 |
+| **the later mention left** | **0 of 352** (first run: 352) | **0 of 285** (first run: 285) |
+| the DM's lines kept as typed; the engine's original follows; a revert prints the new name | 2,382 of 2,382, each | 2,235 of 2,235, each |
+| the rename back byte for byte | 4,929 of 4,931 | 4,688 of 4,689 |
+
+- The three that do not come back are the builder's three, as before: a born secret holds the unstripped form ("Has been reading Mist Finsson (the cartographer)'s correspondence ...") and comes back in the generator's own ("... Mist Finsson the cartographer's correspondence ...").
+- The later mentions by home: edges 601 (tension 325, description 276), the prominent tie 31, the pressure sentence 5, a goal or a secret 0.
+
+### 9. The births and the gates (on the tip, beside the base eff69dc72)
+
+- **Births:** 1,800 of 1,800 equal by seed and sha1 (`results/births-tip-8f3883ada-{C,V}.jsonl`; the two files are byte-equal to the base's and to the line fce944924's).
+- **Gates** (`results/gates-tip-8f3883ada.txt`): `typecheck:ratchet` "no type regressions (167 error(s), ceiling 167)", exit 0; `typecheck:domain:strict` "no strict-type regressions (1113 errors, ceiling 1113)", exit 0; the observed shape gate exit 0; writer reach "WRWALKER HOLD ... pending-surface debt: none", exit 0; eslint on the diff's files exit 0; a fresh `npm run build` exit 0.
+- NOT RUN by this seat on the tip: `tests/lint` whole and the edit-corpus ratchet. The shards ran the whole suite.
+
+### 10. The chair's rulings met at this read, judged
+
+- **K12-S5** (a bracket drop runs the cascade; "held" is a full stored name only): right, and met in the record: 77 of 999 left, nothing of another person's moved. NOT met in the AI copy (S3).
+- **K12-S6** (the edges' ids at this landing): right, and met: 1,001 / 0, and 18 / 0 / 983.
+- **K12-S7** (a leaf with no id is never half-rewritten): right for the record, and met. Its premise is false for the AI copy (S3). It is silent on a goal keyed to the NAMESAKE (probe 17).
+- **K12-SIZE, K12-VITE:** right, and met by my own dist.
+- **K12-S8** (the two lint reds cured in the test): right; the witness holds.
+- **K12-S9** (the chair's answer to S3, 18:07 UTC): the copy's card is a key and always moves; the copy is never returned whole because one rule is null; each leaf by the record's per-leaf rule; the line's "Odalric Venn the brewer's debts" not brought back; red first for the drop then a free name and for "Gregor Weber" to "Schneider"; on the 263 the copy's card equals the record's name after every act. I judge it right. Probe 19 and my mutant N18 are the delta's rows when the new tip comes.
+
 ## S3. STOPPER 3, ON THE PASSED TIP 8f3883ada (sent 18:04 UTC, alone): A RENAME THE NO-ID RULE REFUSES NEVER REACHES A NARRATED SAVE's AI COPY, THE CARD's OWN NAME INCLUDED (CONFIRMED)
 
 **What a DM meets.** A save that carries an AI narrative holds a second copy of the town, `aiData.aiSettlement`, which starts as a deep clone of the record. The narrative lens renders the page from that copy (`src/components/OutputContainer.jsx:364`, `activeSettlement = showNarrative ? aiSettlement : rawSettlement`; every tab takes it at line 703. READ, not rendered by this seat). On the tip, a DM who drops the bracket of "Itzel Hau (the alewife)" beside "Itzel Hau (the innkeeper)" finds the card in that copy still named "Itzel Hau (the alewife)", and every sentence with it. The record's card reads "Itzel Hau". A later rename to any name changes nothing in the copy either. On the line the copy follows both acts.
@@ -685,6 +841,8 @@ With the clause of case 3 taken out (my mutant N18 planted, the 18 small towns; 
 
 **NOT CHECKED here:** the page as React renders it in the narrative lens (read from `OutputContainer.jsx` only); a real AI narrative (the copy here is the bare clone the AI starts from).
 
+**THE CHAIR's ANSWER (18:07 UTC, read 18:16): "your stopper is taken as CONFIRMED; K12-S7's premise was false for the AI copy, and the record says so."** RULING K12-S9, with the builder: in the AI copy a card's name is a key and always moves (by equality on the person's own card); the copy is never returned whole because one rule is null: each leaf by the record's per-leaf rule; the line's "Odalric Venn the brewer's debts" not re-introduced; red first for the drop then a free name, and for "Gregor Weber" to "Schneider"; on the 263 the copy's card equals the record's name after every act. "Finish your FINAL 2 on 8f3883ada for everything else. Then idle; I pass you the new tip for the delta (your N18 and the AI copy's rows), and four shards run again."
+
 ## READ AHEAD: THE BUILDER's BRANCH AT 8b640c383 (13:03 UTC; NOT THE TIP; NOTHING HERE IS A FINDING)
 
 The builder's branch stood 12 commits past ae0488ccc, still building, before K12-S5 reached it. Its `src` diff was read whole so that the delta read starts with questions. Each line below is a thing to RUN on the tip the chair passes, not a judgement.
@@ -707,6 +865,8 @@ The builder's branch stood 12 commits past ae0488ccc, still building, before K12
 ## NOT CHECKED BY THIS SEAT
 
 - The whole suite (the chair's, in four shards). `npm run check:tail`.
+- **On the tip 8f3883ada: `tests/lint` whole and the edit-corpus ratchet.** I ran both on the first tip and on the base; on 8f3883ada I left them to the shards, and the shards found two new lint reds on the builder's own new test (cured at ef023f007, K12-S8; red and green by my own run of those two files). On the next tip I run `tests/lint` whole myself.
+- On the tip: the PDF and the Foundry zip for the AI copy's road; the page as React renders it in the narrative lens (S3 rests on the stored AI copy and on a read of `OutputContainer.jsx`).
 - Cloud rows, the hosted database, the edge bundle (the chair's rule 1 forbids the first two; the edge bundle is stale on the line).
 - The product's own advance, driven: a rename during it (L3) is judged by reading and by the builder's three store cases, which are green at the tip.
 - A lived town of the product's own making: F3 is run on the earlier rename lane's lived world, opened in the store as a draft; that a draft town of a canonized world lives is read from the code, not driven through the screens.

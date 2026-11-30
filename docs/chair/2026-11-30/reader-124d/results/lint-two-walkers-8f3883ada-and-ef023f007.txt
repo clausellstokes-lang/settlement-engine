@@ -1,0 +1,14 @@
+## the two lint walkers the chair's shards found red on 8f3883ada (tests/lint/moduleScopeCwdRatchet.test.js, tests/lint/negativeAssertionAnchor.walker.test.js), by this seat's own run
+--- on the tip 8f3883ada
+     × no NEW un-anchored negative assertion anywhere in the test corpus 21ms
+     × A4 — NO GUARDED DIRECTORY CARRIES MORE MODULE-SCOPE WORKING-DIRECTORY ROOTS THAN BANKED 8ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  2 failed (2)
+      Tests  2 failed | 13 passed (15)
+exit=1
+  tests/build/personRenameLazy.test.js:17
++   "tests/build/personRenameLazy.test.js: 1 un-anchored negative assertion(s) at line(s) 30 (frozen ceiling 0). A bare not.toContain/not.toMatch/not.toHaveProperty passes just as happily when the COLLECTION drifted away as when the member was correctly excluded — it outlives the regression it was written to catch. Pair it with a liveness anchor: expectPresentThenAbsent(before, after, member) fo
+--- on the landing tip ef023f007
+ Test Files  2 passed (2)
+      Tests  15 passed (15)
+exit=0

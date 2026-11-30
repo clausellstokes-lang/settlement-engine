@@ -1,0 +1,10 @@
+// READER 124d: the generator's later mentions by home, before and after the rename, summed over the measure's raw rows.
+// usage: node later-by-home.mjs <measure dir> <tag>
+import { readFileSync, readdirSync } from 'node:fs';
+const [dir, tag] = process.argv.slice(2); const out = {}; let people = 0, withLater = 0;
+for (const f of readdirSync(dir).filter((x) => x.startsWith(`m-${tag}-`) && x.endsWith('.jsonl'))) {
+  const K = /-([CV])-(all|special)\.jsonl$/.exec(f); const lane = `${K[1]}-${K[2]}`; out[lane] = out[lane] || {};
+  for (const l of readFileSync(`${dir}/${f}`, 'utf8').trim().split('\n')) { const r = JSON.parse(l); for (const p of r.people || []) { people += 1; if (!p.partialHomes) continue; withLater += 1; for (const [h, [b, a]] of Object.entries(p.partialHomes)) { const o = out[lane][h] = out[lane][h] || [0, 0]; o[0] += b; o[1] += a; } } }
+}
+const total = {}; for (const lane of Object.values(out)) for (const [h, [b, a]] of Object.entries(lane)) { const o = total[h] = total[h] || [0, 0]; o[0] += b; o[1] += a; }
+console.log(JSON.stringify({ people, peopleWithALaterMention: withLater, byLane: out, total_beforeAndAfter: total }, null, 1));
