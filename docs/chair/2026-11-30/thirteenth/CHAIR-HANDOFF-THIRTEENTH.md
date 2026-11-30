@@ -349,3 +349,12 @@ Each seat's start prompt is its session's first message (`list_events` on the se
   form stands and those matchers read the FACE KEY (`faceOfRole`), today's answers kept: first the re-point alone with
   births byte-equal (1,800), then the six forms with 0 towns moving beyond the phrases. Whether a dean should count as a
   priest for relevance is named, not built. 127b builds on the re-pointed matchers.
+- 10:58 UTC on 2026-11-30: **124b's PRE-MERGE TIP 662ef9394** (RENAME-BUILD 4): K8-13's owed items done (the order probe C 0 | V 2, the
+  reader's two; births at the cure 1,800 of 1,800 byte-equal against b340f50a0, the two V towns included: their born order
+  equals their name order; R4 on the two: dp-city-34 equal, dp-metropolis-83 the same lines with the Contender rows now in
+  born order; 43 dependents green). K8-14's table (i6: 61 forms and 3 anarchic labels by every word class, owner / public /
+  DM-full) and the nested pins: the reader's six mutants red, no `src` change (206610300). **K8-15:** the re-scan found
+  `brokeragePatronage.js :: genesisPatronOf / capturedPatronOf`, a view-time pick by an index into a name-slug-sorted list
+  (owner-only, a campaign world with counterIntelEnabled): ACCEPTED AS A NAMED LIMIT for the ids point (its key is the
+  name-slug identity itself: the 05:20 ruling's item 4); three more view-time picks are unwired and listed. The builder is
+  merging fce944924; then "LAND TIP?", the reader's delta and FINAL, the four shards.
