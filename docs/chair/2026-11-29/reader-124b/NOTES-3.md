@@ -796,7 +796,8 @@ lane's six test files and `tests/domain/crisisNamesWhatItHolds.test.js`; clean: 
 | **K17or**: `creditor(f) ?? named.includes(…)` to `creditor(f) \|\| named.includes(…)` | **PASSES 77 of 77** |
 | **K17anykind**: `kind === 'indebted' ? powerKindOf(f) : null` to `powerKindOf(f)` | **PASSES 77 of 77** |
 | Z3name: the coup field's tie back on the name | RED, 2 failed |
-| (the other fourteen: below, when the run ends) | |
+| P4 (3 failed); M1bspread, M2alias, M3assign, M4return, M5nested (2 each); M6list (12) | RED, all seven |
+| N_faith, N_pairs (2 each); K_dmArchetype, K_anarchic, K_lawful, K_martial (1 each) | RED, all six |
 
 **TWO HOLES IN K8-17's GUARD (sent to the chair at 13:18 UTC).** The clause holds two rules that no test holds: "the name only
 where no kind is stored", and "the debt crisis alone". K17or lets a power whose stored kind says it is NOT the creditor become the
@@ -806,7 +807,31 @@ tip): a stored `dmCreditor: false` under the born creditor's name answers `indeb
 `religious_conversion` answers false (and `indebted` true). Those two records are the two missing cases. By the chair's K8-14
 precedent (holes in the guard ruled as tests before the landing) I put it to the chair: tests now, or named.
 
-(the gates, the other mutants, the whole-card probe and the control at the land tip: below, as each is read)
+**RULED BY THE CHAIR AT 13:29 UTC, K8-18:** the two holes are tests NOW, before the landing (a stored `dmCreditor: false` under the
+born creditor's name is not the body; a stored `true` asked of `religious_conversion` does not answer); tests only, the census by
+its door, `src` equal to eff69dc72's; the builder's new tip comes for the delta, and my FINAL is on it. I judge the ruling right.
+
+**THE GATES AT THE LAND TIP (CONFIRMED; `results4/GATES-eff69dc72.txt`).** `tools4/gates.sh` against fce944924, each gate alone,
+its own exit code: **43 of 43 exit 0.** typecheck:ratchet 167 (ceiling 167); typecheck:domain:strict 1113 (ceiling 1113);
+observed-shape-readers; writer-reach; wiring-census --check; eslint on the 56 changed js files; 37 test files, among them
+powerKindKeepsOnRename 47 of 47, the kind walker 3 of 3 (S20's red is gone), the lighting walker 34 of 34 (the census of
+1b31b80a2 is the live one), writerReach's walker 52 of 52, proseWiringCensus's walker. And `tests/architecture`, the directory in
+one run: 24 files, 355 of 355, exit 0. NOT RUN by this seat: the whole suite (the chair's four shards, on 71b7c451f, whose code
+is the tip's) and `tests/lint` whole (the builder's run at the merge: the line's three files, the line's messages).
+
+**THE VOICES' CARDS THEMSELVES, born against renamed, all 1,800 (CONFIRMED; `tools4/r124b-vcards.jsx`;
+`results4/VCARDS-eff69dc72-1800.txt`, `.jsonl.gz`).** Not the draw but its inputs: every card `cardsOf` builds for the born record
+and for the record with every power renamed, paired by roster position (a power card) or by its key (every other): state, pools,
+silent, weight, body, archetype, governments, band, the tiers and the excluded people (ids, in order), house, catalogId,
+keeperTier0, the slots and the label with the names folded. **137,043 cards (C 69,899, V 67,144); 6,678 power cards, 14 of them
+not a body; NO field of any card differs.** So at the land tip a DM's rename changes two things of a card and no third: the power
+card's key, and the name itself.
+- That is my check of 8a147b654 (the chair's ask of 12:59): the walker's row for `cardsOf.js` says the true reason, and the read is
+  inert: 6,678 power cards, 0 change their body, 14 are not a body, the builder's own three figures, found again by another tool.
+- And it is K8-16 said exactly: the key is the whole of the limit.
+
+**THE CONTROL AT THE LAND TIP (the card key held still in the scratch tree; `results4/VOICES-control-eff69dc72-1800.txt`).** C, all
+900: towns whose plan moves 0; the debt fact true born and true renamed on its 6 births, 0 flips. (V: below, when read.)
 
 ## A slip of mine, corrected the same minute (09:32 UTC)
 Commit 91b09b12e was made with `-c core.hooksPath=.husky`, which I typed by mistake: the repository's hooks path is `.husky/_`, so git

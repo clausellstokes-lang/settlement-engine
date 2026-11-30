@@ -1,0 +1,57 @@
+# READER 124b 2: the gates at THE LAND TIP eff69dc72 (tools4/gates.sh against fce944924): each gate alone, read by its own exit code through the tree's scripts/gate-tail.sh
+GATES at eff69dc72 chair(eleventh): RENAME-BUILD 4: K8-INVENTORY (v)  started 13:13:19
+typecheck-ratchet | exit=0 | 13:13:19-13:14:15 | 
+domain-strict | exit=0 | 13:14:15-13:15:03 | 
+observed-shape-readers | exit=0 | 13:15:03-13:16:04 | 
+writer-reach | exit=0 | 13:16:04-13:17:10 | 
+wiring-census | exit=0 | 13:17:10-13:17:15 | 
+eslint-changed | exit=0 | 13:17:15-13:17:20 | 
+t-powerKindKeepsOnRename | exit=0 | 13:17:20-13:17:59 |  Test Files 1 passed (1); Tests 47 passed (47);
+t-powerDmKindNeverServed.pglite | exit=0 | 13:17:59-13:18:06 |  Test Files 1 passed (1); Tests 5 passed (5);
+t-powerKindNameReads | exit=0 | 13:18:06-13:18:17 |  Test Files 1 passed (1); Tests 3 passed (3);
+t-formVerdicts | exit=0 | 13:18:17-13:18:21 |  Test Files 1 passed (1); Tests 8 passed (8);
+t-stressPowerFacesAppendOnly | exit=0 | 13:18:21-13:18:22 |  Test Files 1 passed (1); Tests 2 passed (2);
+t-mandateTemperReach | exit=0 | 13:18:22-13:18:24 |  Test Files 1 passed (1); Tests 15 passed (15);
+t-militaryStrength | exit=0 | 13:18:24-13:18:27 |  Test Files 1 passed (1); Tests 13 passed (13);
+t-occupationLiberationUninstall | exit=0 | 13:18:27-13:18:30 |  Test Files 1 passed (1); Tests 21 passed (21);
+t-faithUnseatingDormancyFence | exit=0 | 13:18:30-13:18:33 |  Test Files 1 passed (1); Tests 9 passed (9);
+t-renameKeepsTheVeil | exit=0 | 13:18:33-13:18:46 |  Test Files 1 passed (1); Tests 2 passed (2);
+t-observedShapeReaders.walker | exit=0 | 13:18:46-13:21:07 |  Test Files 1 passed (1); Tests 47 passed (47);
+t-mutationCoverageManifest | exit=0 | 13:21:07-13:21:09 |  Test Files 1 passed (1); Tests 10 passed (10);
+t-writerReach.walker | exit=0 | 13:21:09-13:23:10 |  Test Files 1 passed (1); Tests 52 passed (52);
+t-sovereigntyLightingContract.walker | exit=0 | 13:23:10-13:23:22 |  Test Files 1 passed (1); Tests 34 passed (34);
+t-proseWiringCensus.walker | exit=0 | 13:23:22-13:23:50 |  Test Files 1 passed (1); Tests 79 passed (79);
+t-negativeAssertionAnchor.walker | exit=0 | 13:23:50-13:23:52 |  Test Files 1 passed (1); Tests 9 passed (9);
+t-netCurrentExtractorAnchor.walker | exit=0 | 13:23:52-13:23:56 |  Test Files 1 passed (1); Tests 7 passed (7);
+t-ledgerCitationIntegrity | exit=0 | 13:23:56-13:23:58 |  Test Files 1 passed (1); Tests 10 passed (10);
+t-helperCarriesNoDesk | exit=0 | 13:23:58-13:23:59 |  Test Files 1 passed (1); Tests 2 passed (2);
+t-dossierPhoneFloorAllViews | exit=0 | 13:23:59-13:24:40 |  Test Files 1 passed (1); Tests 2 passed (2);
+t-dossierSearchTraditions | exit=0 | 13:24:40-13:24:56 |  Test Files 1 passed (1); Tests 10 passed (10);
+t-nameHoldsItsRole | exit=0 | 13:24:56-13:25:09 |  Test Files 1 passed (1); Tests 3 passed (3);
+t-renameKeepsThePage | exit=0 | 13:25:09-13:25:27 |  Test Files 1 passed (1); Tests 5 passed (5);
+t-holderOfSeat | exit=0 | 13:25:27-13:25:32 |  Test Files 1 passed (1); Tests 51 passed (51);
+t-seatChainHolder | exit=0 | 13:25:32-13:26:07 |  Test Files 1 passed (1); Tests 13 passed (13);
+t-seatContest | exit=0 | 13:26:07-13:26:11 |  Test Files 1 passed (1); Tests 25 passed (25);
+t-seatLawSavedTown | exit=0 | 13:26:11-13:26:25 |  Test Files 1 passed (1); Tests 2 passed (2);
+t-seatTransfer | exit=0 | 13:26:25-13:26:34 |  Test Files 1 passed (1); Tests 39 passed (39);
+t-traditionDescription | exit=0 | 13:26:34-13:27:05 |  Test Files 1 passed (1); Tests 57 passed (57);
+t-traditionDescriptionIds | exit=0 | 13:27:05-13:27:06 |  Test Files 1 passed (1); Tests 2 passed (2);
+t-seatHolderLines | exit=0 | 13:27:06-13:27:56 |  Test Files 1 passed (1); Tests 19 passed (19);
+t-traditionDescriptionFrames.walker | exit=0 | 13:27:56-13:28:11 |  Test Files 1 passed (1); Tests 36 passed (36);
+t-traditionsSection | exit=0 | 13:28:11-13:28:18 |  Test Files 1 passed (1); Tests 5 passed (5);
+t-functionEyeCopy | exit=0 | 13:28:18-13:28:27 |  Test Files 1 passed (1); Tests 2 passed (2);
+t-traditionDescriptionSharedPage | exit=0 | 13:28:27-13:29:13 |  Test Files 1 passed (1); Tests 64 passed (64);
+t-seedLoopTotality.walker | exit=0 | 13:29:13-13:29:15 |  Test Files 1 passed (1); Tests 9 passed (9);
+t-stablePickIds.walker | exit=0 | 13:29:15-13:29:17 |  Test Files 1 passed (1); Tests 37 passed (37);
+GATES DONE 13:29:17
+# typecheck figures:
+> settlementforge@1.0.0 typecheck:ratchet
+[typecheck-ratchet] OK — no type regressions (167 error(s), ceiling 167).
+> settlementforge@1.0.0 typecheck:domain:strict
+> node scripts/check-domain-strict.mjs
+[domain-strict] ✓ no strict-type regressions (1113 errors, ceiling 1113).
+# eslint on the changed files: [gate-tail] exit: 0 (the gate's own status, not a pipe's)
+ Test Files  24 passed (24)
+      Tests  355 passed (355)
+[gate-tail] exit: 0 (the gate's own status, not a pipe's)
+tests/architecture (the directory, one run): tests/architecture land | exit=0 | 13:29:17-13:29:42 |  Test Files 24 passed (24); Tests 355 passed (355);

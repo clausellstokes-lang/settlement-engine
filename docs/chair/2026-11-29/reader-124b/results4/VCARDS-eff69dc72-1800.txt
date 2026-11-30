@@ -1,0 +1,4 @@
+# READER 124b 2: THE VOICES' CARDS THEMSELVES at THE LAND TIP eff69dc72, born against renamed (tools4/r124b-vcards.jsx; plans C and V, 900 + 900; order-flipping names): every card of cardsOf, paired by roster position (a power card) or by its key: state, pools, silent, weight, body, archetype, governments, band, tiers and excluded people (ids, in order), house, catalogId, keeperTier0, the slots and the label with the names folded.
+C: births 900, errors 0; cards 69899; power cards 3470, of which not a body 5; fields that differ born against renamed (card kind, field) -> count: NONE
+V: births 900, errors 0; cards 67144; power cards 3208, of which not a body 9; fields that differ born against renamed (card kind, field) -> count: NONE
+TOTAL: cards 137043; power cards 6678 (the builder's cardbody-harness: 6,678), not a body 14 (the builder's: 14)
