@@ -1,10 +1,26 @@
-# CULTURE-TITLES 2 (the resuming seat, thirteenth chair session_01FbPLbfwr9Z4QGmaBvzwqyi): STATE at 08:05 UTC on 2026-11-30 (`date -u`)
+# CULTURE-TITLES 2 (the resuming seat, thirteenth chair session_01FbPLbfwr9Z4QGmaBvzwqyi): STATE at 09:39 UTC on 2026-11-30 (`date -u`)
 
-**Now.** The baseline render (`size-run.sh <scratch> 2`) is RUNNING in the background, started 07:58 UTC; 1,052 of 3,600 rows at 08:04. Its output is in the session scratchpad (not in git). Next: `census-analyze.mjs <run> <samples>` into `CENSUS-TABLES.txt` and `CENSUS-SAMPLES.txt`, the false-hit read, the neutral table, the plan of the red test, then the message `127 TABLE <sha>` and WAIT. Nothing in `src/` or `tests/` changed. CONFIRMED.
+**Where it stands.** Steps 1–3 of the brief are DONE as documents; step 4 (the message `127 TABLE <sha>`) follows the U12 test arm. Then WAIT for the chair's ruling: build nothing. Nothing in `src/` or `tests/` changed. CONFIRMED (`git status`).
 
-**Built (docs only).** `tools/census-analyze.mjs` extended: players' page by culture; the record fields that hold each word (the render files' attribution); a samples file (ten owner's lines a word, three players'). Ran on a partial corpus of 355 C towns (exit 0). UNVERIFIED over the full corpora.
+## DONE AND PROVEN (CONFIRMED = executed)
+- **The census**: `size-run.sh`, C 900 + V 900, 07:58–09:00 UTC, all four exit codes 0, 900 rows each; `census-analyze.mjs` into `CENSUS-TABLES.txt` and `CENSUS-SAMPLES.txt`. CONFIRMED.
+  - 98.8% / 95.9% of owner's pages print some Christian or English word; 75.3% / 72.7% of players' pages.
+  - False hits found and corrected: Lent, the foundling home's "Mother", "Dhul-Nun".
+- **The neutral table**: `TABLE-127.md` §3, with the five open questions and a new Q-F (the stored clergy face titles). PROPOSALS.
+- **The ruling 127-1 (the chair, 08:05)**: the office roles go to 127b (U12). Measured in `TABLE-127.md` §5, `U12-MATCHERS.md` (33 matchers, 3 spot-checked) and `U12-DIFF.txt`:
+  - 758 / 1,800 births move;
+  - the ripple reaches 232 towns;
+  - a pre-law town moves 0 / 300 (all CONFIRMED).
+- **The scratch wiring**: a worktree in the session scratchpad (never pushed), `castPowers.js:436` under `seatsByHolder`.
 
-**SURPRISE, sent to the chair at about 08:03 UTC:** the TITLES-1 to 3 culture office ladders (`cultureOfficeTitles.js`) print nowhere. `officeTitleIn` has no caller, and `git log --all -S "officeTitleIn("` over src/generators and src/domain finds no commit on any ref. The leader's role is born from `officeTitles.js :: OFFICE_TITLES` alone (`castPowers.js:436`). 0 hits for 17 ladder words in ~1,000 rendered small towns. CONFIRMED. Asked: does 127 stay neutral fallbacks only (proposed), or take "U12"?
+## RUNNING / PENDING
+- **The U12 test arm.** 115 named test files on the wired tree (started 09:38 UTC). Today's tree reds 18 of them already (32 tests), all goldens or pinned-corpus tests ("525 of 525 rows differ"; "41 of 41 golden rows moved").
+  - The golden master fixture was last recorded on 2026-11-19 (a7a25bd39); the generators have changed since (7cf78d72f, 2026-11-28).
+  - So the lane's goldens are stale pending the owner's signed door: pre-existing, NOT repaired, NOT re-recorded.
+  - Next: compare the failing ASSERTIONS between the trees into `U12-TESTS.txt`, fill `TABLE-127.md` §5's last row, push, then send the chair `127 TABLE <sha>`.
+
+## THE VERY NEXT STEP
+The U12 test arm, then the message, then WAIT.
 
 ---
 
