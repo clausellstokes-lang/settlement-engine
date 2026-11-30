@@ -24,4 +24,5 @@ NOTES FOR THE CHAIR's LIST (none a condition): the two stale-memo variants; the 
 a line count only; old saved towns gain almost no quote; `voicePlan.js`'s local `pickKeyOf` against its own head.
 NOT JUDGED: WebKit's phone audit; the Deno tests; CI's own image; the dist tests and sizes at the tip (the predecessor's at
 ae67d51a5, no source byte moved since); played worlds beyond the plants and the old saves.
-THE VERY NEXT STEP: none owed. If the chair asks: read the first CI run on the landed line against section 34's expectation.
+THE SEAT IS DONE (10:43 UTC 2026-11-30): the chair took the FINAL and landed the voices; the line `lane/join-2026-11-14` is fce944924
+(e35d9ec12 fast-forwarded, plus the landing's docs commit; read on origin). Nothing is owed by this seat (section 35).

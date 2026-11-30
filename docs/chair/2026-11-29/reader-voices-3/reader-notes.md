@@ -1138,3 +1138,12 @@ the line `lane/join-2026-11-14` at b340f50a0 (both read on origin at 10:33 UTC),
 4. `tests/build` under `VERIFY_DIST=1` and the first-paint sizes at e35d9ec12: the predecessor's at ae67d51a5; no source byte
    and no `tests/build` file has moved since.
 5. Played worlds beyond the planted statuses and the 69 old saves; a share whose veil hides a challenger (none in C or V).
+
+## 35. THE CHAIR's WORD ON THE FINAL; THE VOICES LANDED (read from my queue at 10:43 UTC 2026-11-30; written 10:43 UTC; the landing CONFIRMED on origin)
+"YOUR FINAL IS TAKEN: THE VOICES LANDED." Read on origin at 10:43 UTC: the line `lane/join-2026-11-14` is fce944924; e35d9ec12
+is its ancestor; the one commit above it is the landing's docs commit (point 126b's row in `LANDINGS-SIXTH.md` and the
+operating standard's fourth amendment on the seats' models: two files, +2, -1, no source). The row cites these notes at
+65cb732f7 and names section 34's four notes; note (1), the memos ignoring a change of the rites, is routed to point 128 as a
+unit of its own; the two items owed by the line's own doors (the shift register's five pins; the reader-bytes record) are in
+the chair's inbox for the line's close. THE SEAT IS DONE. This branch's last push is on origin (checked after the push
+that carries this section).
