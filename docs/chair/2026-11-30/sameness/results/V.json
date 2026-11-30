@@ -1,0 +1,2938 @@
+{
+ "label": "V",
+ "files": [
+  "V-a.jsonl",
+  "V-b.jsonl",
+  "V-c.jsonl",
+  "V-d.jsonl"
+ ],
+ "towns": 900,
+ "errors": 0,
+ "sizes": {
+  "thorp": 150,
+  "hamlet": 150,
+  "village": 150,
+  "town": 150,
+  "city": 150,
+  "metropolis": 150
+ },
+ "within": {
+  "all": {
+   "share": 1,
+   "exactSentenceShare": 1,
+   "acrossTwoTabsShare": 1,
+   "worst10": [
+    {
+     "tpl": "Save this settlement to keep your notes with it.",
+     "towns": 900,
+     "share": 1,
+     "meanTimes": 2,
+     "maxTimes": 2,
+     "cls": "X",
+     "fams": "caption(X teaser)",
+     "tabs": "Notes/DM Notes + Notes/AI Notes",
+     "ex": "Save this settlement to keep your notes with it."
+    },
+    {
+     "tpl": "Institutions behind this power (0)",
+     "towns": 572,
+     "share": 0.636,
+     "meanTimes": 2.79,
+     "maxTimes": 4,
+     "cls": "X",
+     "fams": "label",
+     "tabs": "Systems/Power",
+     "ex": "Institutions behind this power (9)"
+    },
+    {
+     "tpl": "⟨N⟩ holds a tie to them: Outstanding Debt",
+     "towns": 566,
+     "share": 0.629,
+     "meanTimes": 8.56,
+     "maxTimes": 24,
+     "cls": "X",
+     "fams": "label,npc-label",
+     "tabs": "World/NPCs",
+     "ex": "Röðla Ragnarsson holds a tie to them: Outstanding Debt"
+    },
+    {
+     "tpl": "⟨N⟩ holds a tie to them: Mentor and Successor",
+     "towns": 547,
+     "share": 0.608,
+     "meanTimes": 7.46,
+     "maxTimes": 21,
+     "cls": "X",
+     "fams": "label,npc-label",
+     "tabs": "World/NPCs",
+     "ex": "Dietrich Becker holds a tie to them: Mentor and Successor"
+    },
+    {
+     "tpl": "⟨N⟩ holds a tie to them: Professional Rivalry",
+     "towns": 487,
+     "share": 0.541,
+     "meanTimes": 7.32,
+     "maxTimes": 20,
+     "cls": "X",
+     "fams": "label,npc-label",
+     "tabs": "World/NPCs",
+     "ex": "Clodia Maximus holds a tie to them: Professional Rivalry"
+    },
+    {
+     "tpl": "↳0 members · first ⟨N⟩ · second ⟨N⟩ · third ⟨N⟩",
+     "towns": 469,
+     "share": 0.521,
+     "meanTimes": 4.67,
+     "maxTimes": 9,
+     "cls": "X",
+     "fams": "power-row,label",
+     "tabs": "Systems/Power",
+     "ex": "↳7 members · first Lakin Chan · second Ix Chup Dzul (the head shepherd) · third Ix Chup Dzul (the alewife)"
+    },
+    {
+     "tpl": "⟨N⟩ holds a tie to them: Mutual Leverage",
+     "towns": 468,
+     "share": 0.52,
+     "meanTimes": 8.21,
+     "maxTimes": 23,
+     "cls": "X",
+     "fams": "label,npc-label",
+     "tabs": "World/NPCs",
+     "ex": "Svetlana Volkov holds a tie to them: Mutual Leverage"
+    },
+    {
+     "tpl": "⟨N⟩ holds a tie to them: Pragmatic Alliance",
+     "towns": 439,
+     "share": 0.488,
+     "meanTimes": 6.67,
+     "maxTimes": 19,
+     "cls": "X",
+     "fams": "label,npc-label",
+     "tabs": "World/NPCs",
+     "ex": "Jade Balam holds a tie to them: Pragmatic Alliance"
+    },
+    {
+     "tpl": "⟨N⟩ holds a tie to them: Genuine Respect",
+     "towns": 396,
+     "share": 0.44,
+     "meanTimes": 5.41,
+     "maxTimes": 14,
+     "cls": "X",
+     "fams": "label,npc-label",
+     "tabs": "World/NPCs",
+     "ex": "Shu Yang holds a tie to them: Genuine Respect"
+    },
+    {
+     "tpl": "⟨I⟩ · member of ⟨I⟩ · member of ⟨I⟩",
+     "towns": 324,
+     "share": 0.36,
+     "meanTimes": 7.15,
+     "maxTimes": 18,
+     "cls": "X",
+     "fams": "npc-label,label",
+     "tabs": "World/NPCs",
+     "ex": "Bowyer & fletcher · member of Craft Guilds · member of Household Council"
+    }
+   ]
+  },
+  "prose": {
+   "share": 1,
+   "exactSentenceShare": 1,
+   "acrossTwoTabsShare": 1,
+   "worst10": [
+    {
+     "tpl": "⟨N⟩ has refused ⟨N⟩ a small favour for the first time in years.",
+     "towns": 155,
+     "share": 0.172,
+     "meanTimes": 2.2,
+     "maxTimes": 6,
+     "cls": "BS",
+     "fams": "overview-desc,relationship",
+     "tabs": "Summary/Overview + World/Relationships",
+     "ex": "Genji Wu has refused Setsuko Yang a small favour for the first time in years."
+    },
+    {
+     "tpl": "⟨N⟩ has begun to act like someone who considers the debt paid.",
+     "towns": 145,
+     "share": 0.161,
+     "meanTimes": 2.23,
+     "maxTimes": 5,
+     "cls": "BS",
+     "fams": "overview-desc,relationship",
+     "tabs": "Summary/Overview + World/Relationships",
+     "ex": "Credhe Kelly has begun to act like someone who considers the debt paid."
+    },
+    {
+     "tpl": "⟨N⟩ has offered to clear what is left of the debt in one payment.",
+     "towns": 141,
+     "share": 0.157,
+     "meanTimes": 2.31,
+     "maxTimes": 7,
+     "cls": "BS",
+     "fams": "overview-desc,relationship",
+     "tabs": "Summary/Overview + World/Relationships",
+     "ex": "Lakin Chan has offered to clear what is left of the debt in one payment."
+    },
+    {
+     "tpl": "⟨N⟩ would rather be repaid in favours.",
+     "towns": 141,
+     "share": 0.157,
+     "meanTimes": 2.31,
+     "maxTimes": 7,
+     "cls": "BS",
+     "fams": "overview-desc,relationship",
+     "tabs": "Summary/Overview + World/Relationships",
+     "ex": "Uijah Cohuoh would rather be repaid in favours."
+    },
+    {
+     "tpl": "The balance between ⟨N⟩ and ⟨N⟩ has recently shifted.",
+     "towns": 141,
+     "share": 0.157,
+     "meanTimes": 2.3,
+     "maxTimes": 6,
+     "cls": "BS",
+     "fams": "overview-desc,relationship",
+     "tabs": "Summary/Overview + World/Relationships",
+     "ex": "The balance between Ashoka Basu and Jayanti Bhatt has recently shifted."
+    },
+    {
+     "tpl": "⟨N⟩ has noticed; ⟨N⟩ has not, yet.",
+     "towns": 141,
+     "share": 0.157,
+     "meanTimes": 2.3,
+     "maxTimes": 6,
+     "cls": "BS",
+     "fams": "overview-desc,relationship",
+     "tabs": "Summary/Overview + World/Relationships",
+     "ex": "Jayanti Bhatt has noticed; Ashoka Basu has not, yet."
+    },
+    {
+     "tpl": "⟨N⟩ nursed ⟨N⟩ through a winter fever when no one else would come.",
+     "towns": 134,
+     "share": 0.149,
+     "meanTimes": 2.2,
+     "maxTimes": 5,
+     "cls": "B",
+     "fams": "relationship",
+     "tabs": "World/Relationships",
+     "ex": "Gertrud Keller nursed Theodelinde Gärtner through a winter fever when no one else would come."
+    },
+    {
+     "tpl": "⟨N⟩ still owes the debt and still knows it.",
+     "towns": 134,
+     "share": 0.149,
+     "meanTimes": 2.2,
+     "maxTimes": 5,
+     "cls": "B",
+     "fams": "relationship",
+     "tabs": "World/Relationships",
+     "ex": "Theodelinde Gärtner still owes the debt and still knows it."
+    },
+    {
+     "tpl": "⟨N⟩ and ⟨N⟩ each hold information or resources the other needs.",
+     "towns": 133,
+     "share": 0.148,
+     "meanTimes": 2.29,
+     "maxTimes": 6,
+     "cls": "B",
+     "fams": "relationship",
+     "tabs": "World/Relationships",
+     "ex": "Qinglong Zhao and Enlai Chen each hold information or resources the other needs."
+    },
+    {
+     "tpl": "They cooperate efficiently and neither trusts the other at all.",
+     "towns": 133,
+     "share": 0.148,
+     "meanTimes": 2.29,
+     "maxTimes": 6,
+     "cls": "B",
+     "fams": "relationship",
+     "tabs": "World/Relationships",
+     "ex": "They cooperate efficiently and neither trusts the other at all."
+    }
+   ]
+  },
+  "strict": {
+   "share": 1,
+   "exactSentenceShare": 1,
+   "acrossTwoTabsShare": 1,
+   "worst10": [
+    {
+     "tpl": "Hidden allegiance answers to ⟨I⟩, through ⟨N⟩",
+     "towns": 127,
+     "share": 0.141,
+     "meanTimes": 4.82,
+     "maxTimes": 10,
+     "cls": "SX",
+     "fams": "label,npc-situation",
+     "tabs": "World/NPCs",
+     "ex": "Hidden allegiance answers to Thieves' Guild, through Niamhan MacNamara"
+    },
+    {
+     "tpl": "Crime is rising faster than those in charge can answer it, and some talk of taking the law into their own hands",
+     "towns": 122,
+     "share": 0.136,
+     "meanTimes": 2,
+     "maxTimes": 2,
+     "cls": "BS",
+     "fams": "overview-desc,history-tension",
+     "tabs": "Summary/Overview + World/History",
+     "ex": "Crime is rising faster than those in charge can answer it, and some talk of taking the law into their own hands"
+    },
+    {
+     "tpl": "Guild and non-guild traders are fighting over who may sell what, and over a say in how the place is run",
+     "towns": 113,
+     "share": 0.126,
+     "meanTimes": 2,
+     "maxTimes": 2,
+     "cls": "BS",
+     "fams": "overview-desc,history-tension",
+     "tabs": "Summary/Overview + World/History",
+     "ex": "Guild and non-guild traders are fighting over who may sell what, and over a say in how the place is run"
+    },
+    {
+     "tpl": "The right of the current authority to rule is openly and widely questioned, and no one can agree on who, if anyone, holds a legitimate claim",
+     "towns": 59,
+     "share": 0.066,
+     "meanTimes": 2,
+     "maxTimes": 2,
+     "cls": "BS",
+     "fams": "overview-desc,history-tension",
+     "tabs": "Summary/Overview + World/History",
+     "ex": "The right of the current authority to rule is openly and widely questioned, and no one can agree on who, if anyone, holds a legitimate claim"
+    },
+    {
+     "tpl": "What exists now was built after, by different people, with different assumptions, over different rubble\"",
+     "towns": 58,
+     "share": 0.064,
+     "meanTimes": 2,
+     "maxTimes": 2,
+     "cls": "SX",
+     "fams": "overview-desc,history-row",
+     "tabs": "Summary/Overview + World/History",
+     "ex": "What exists now was built after, by different people, with different assumptions, over different rubble\""
+    },
+    {
+     "tpl": "\"An ordinary place that has outlasted grander neighbours by getting the small things right, year after year\"",
+     "towns": 55,
+     "share": 0.061,
+     "meanTimes": 2,
+     "maxTimes": 2,
+     "cls": "S",
+     "fams": "quote",
+     "tabs": "Summary/Overview + World/History",
+     "ex": "\"An ordinary place that has outlasted grander neighbours by getting the small things right, year after year\""
+    },
+    {
+     "tpl": "The settlement owes a heavy debt to an outside power, and the power is preparing to collect",
+     "towns": 53,
+     "share": 0.059,
+     "meanTimes": 2,
+     "maxTimes": 2,
+     "cls": "BS",
+     "fams": "overview-desc,history-tension",
+     "tabs": "Summary/Overview + World/History",
+     "ex": "The settlement owes a heavy debt to an outside power, and the power is preparing to collect"
+    },
+    {
+     "tpl": "Wants Be in the room the next time the ⟨I⟩ must decide something that matters.",
+     "towns": 48,
+     "share": 0.053,
+     "meanTimes": 2,
+     "maxTimes": 2,
+     "cls": "S",
+     "fams": "npc-goal",
+     "tabs": "World/NPCs",
+     "ex": "Wants Be in the room the next time the Craft Guilds must decide something that matters."
+    },
+    {
+     "tpl": "Wants Bring the ⟨I⟩ a piece of news before anyone else does.",
+     "towns": 48,
+     "share": 0.053,
+     "meanTimes": 2,
+     "maxTimes": 2,
+     "cls": "S",
+     "fams": "npc-goal",
+     "tabs": "World/NPCs",
+     "ex": "Wants Bring the Craft Guilds a piece of news before anyone else does."
+    },
+    {
+     "tpl": "The most devout households want a say over who may trade and when, and not everyone here agrees.",
+     "towns": 47,
+     "share": 0.052,
+     "meanTimes": 2,
+     "maxTimes": 2,
+     "cls": "S",
+     "fams": "overview-desc,headline",
+     "tabs": "Summary/Overview + Systems/Power",
+     "ex": "The most devout households want a say over who may trade and when, and not everyone here agrees."
+    }
+   ]
+  }
+ },
+ "withinNoOverviewEcho": {
+  "all": {
+   "share": 1,
+   "exactSentenceShare": 1,
+   "acrossTwoTabsShare": 1,
+   "worst10": [
+    {
+     "tpl": "Save this settlement to keep your notes with it.",
+     "towns": 900,
+     "share": 1,
+     "meanTimes": 2,
+     "maxTimes": 2,
+     "cls": "X",
+     "fams": "caption(X teaser)",
+     "tabs": "Notes/DM Notes + Notes/AI Notes",
+     "ex": "Save this settlement to keep your notes with it."
+    },
+    {
+     "tpl": "Institutions behind this power (0)",
+     "towns": 572,
+     "share": 0.636,
+     "meanTimes": 2.79,
+     "maxTimes": 4,
+     "cls": "X",
+     "fams": "label",
+     "tabs": "Systems/Power",
+     "ex": "Institutions behind this power (9)"
+    },
+    {
+     "tpl": "⟨N⟩ holds a tie to them: Outstanding Debt",
+     "towns": 566,
+     "share": 0.629,
+     "meanTimes": 8.56,
+     "maxTimes": 24,
+     "cls": "X",
+     "fams": "label,npc-label",
+     "tabs": "World/NPCs",
+     "ex": "Röðla Ragnarsson holds a tie to them: Outstanding Debt"
+    },
+    {
+     "tpl": "⟨N⟩ holds a tie to them: Mentor and Successor",
+     "towns": 547,
+     "share": 0.608,
+     "meanTimes": 7.46,
+     "maxTimes": 21,
+     "cls": "X",
+     "fams": "label,npc-label",
+     "tabs": "World/NPCs",
+     "ex": "Dietrich Becker holds a tie to them: Mentor and Successor"
+    },
+    {
+     "tpl": "⟨N⟩ holds a tie to them: Professional Rivalry",
+     "towns": 487,
+     "share": 0.541,
+     "meanTimes": 7.32,
+     "maxTimes": 20,
+     "cls": "X",
+     "fams": "label,npc-label",
+     "tabs": "World/NPCs",
+     "ex": "Clodia Maximus holds a tie to them: Professional Rivalry"
+    },
+    {
+     "tpl": "↳0 members · first ⟨N⟩ · second ⟨N⟩ · third ⟨N⟩",
+     "towns": 469,
+     "share": 0.521,
+     "meanTimes": 4.67,
+     "maxTimes": 9,
+     "cls": "X",
+     "fams": "power-row,label",
+     "tabs": "Systems/Power",
+     "ex": "↳7 members · first Lakin Chan · second Ix Chup Dzul (the head shepherd) · third Ix Chup Dzul (the alewife)"
+    },
+    {
+     "tpl": "⟨N⟩ holds a tie to them: Mutual Leverage",
+     "towns": 468,
+     "share": 0.52,
+     "meanTimes": 8.21,
+     "maxTimes": 23,
+     "cls": "X",
+     "fams": "label,npc-label",
+     "tabs": "World/NPCs",
+     "ex": "Svetlana Volkov holds a tie to them: Mutual Leverage"
+    },
+    {
+     "tpl": "⟨N⟩ holds a tie to them: Pragmatic Alliance",
+     "towns": 439,
+     "share": 0.488,
+     "meanTimes": 6.67,
+     "maxTimes": 19,
+     "cls": "X",
+     "fams": "label,npc-label",
+     "tabs": "World/NPCs",
+     "ex": "Jade Balam holds a tie to them: Pragmatic Alliance"
+    },
+    {
+     "tpl": "⟨N⟩ holds a tie to them: Genuine Respect",
+     "towns": 396,
+     "share": 0.44,
+     "meanTimes": 5.41,
+     "maxTimes": 14,
+     "cls": "X",
+     "fams": "label,npc-label",
+     "tabs": "World/NPCs",
+     "ex": "Shu Yang holds a tie to them: Genuine Respect"
+    },
+    {
+     "tpl": "⟨I⟩ · member of ⟨I⟩ · member of ⟨I⟩",
+     "towns": 324,
+     "share": 0.36,
+     "meanTimes": 7.15,
+     "maxTimes": 18,
+     "cls": "X",
+     "fams": "npc-label,label",
+     "tabs": "World/NPCs",
+     "ex": "Bowyer & fletcher · member of Craft Guilds · member of Household Council"
+    }
+   ]
+  },
+  "prose": {
+   "share": 0.751,
+   "exactSentenceShare": 0.75,
+   "acrossTwoTabsShare": 0.75,
+   "worst10": [
+    {
+     "tpl": "⟨N⟩ has refused ⟨N⟩ a small favour for the first time in years.",
+     "towns": 135,
+     "share": 0.15,
+     "meanTimes": 2.23,
+     "maxTimes": 6,
+     "cls": "BS",
+     "fams": "relationship,overview-desc",
+     "tabs": "World/Relationships + Summary/Overview",
+     "ex": "Theodelinde Gärtner has refused Gertrud Keller a small favour for the first time in years."
+    },
+    {
+     "tpl": "⟨N⟩ nursed ⟨N⟩ through a winter fever when no one else would come.",
+     "towns": 134,
+     "share": 0.149,
+     "meanTimes": 2.2,
+     "maxTimes": 5,
+     "cls": "B",
+     "fams": "relationship",
+     "tabs": "World/Relationships",
+     "ex": "Gertrud Keller nursed Theodelinde Gärtner through a winter fever when no one else would come."
+    },
+    {
+     "tpl": "⟨N⟩ still owes the debt and still knows it.",
+     "towns": 134,
+     "share": 0.149,
+     "meanTimes": 2.2,
+     "maxTimes": 5,
+     "cls": "B",
+     "fams": "relationship",
+     "tabs": "World/Relationships",
+     "ex": "Theodelinde Gärtner still owes the debt and still knows it."
+    },
+    {
+     "tpl": "⟨N⟩ and ⟨N⟩ each hold information or resources the other needs.",
+     "towns": 133,
+     "share": 0.148,
+     "meanTimes": 2.29,
+     "maxTimes": 6,
+     "cls": "B",
+     "fams": "relationship",
+     "tabs": "World/Relationships",
+     "ex": "Qinglong Zhao and Enlai Chen each hold information or resources the other needs."
+    },
+    {
+     "tpl": "They cooperate efficiently and neither trusts the other at all.",
+     "towns": 133,
+     "share": 0.148,
+     "meanTimes": 2.29,
+     "maxTimes": 6,
+     "cls": "B",
+     "fams": "relationship",
+     "tabs": "World/Relationships",
+     "ex": "They cooperate efficiently and neither trusts the other at all."
+    },
+    {
+     "tpl": "The balance between ⟨N⟩ and ⟨N⟩ has recently shifted.",
+     "towns": 132,
+     "share": 0.147,
+     "meanTimes": 2.32,
+     "maxTimes": 6,
+     "cls": "BS",
+     "fams": "relationship,overview-desc",
+     "tabs": "World/Relationships + Summary/Overview",
+     "ex": "The balance between Qinglong Zhao and Enlai Chen has recently shifted."
+    },
+    {
+     "tpl": "⟨N⟩ has noticed; ⟨N⟩ has not, yet.",
+     "towns": 132,
+     "share": 0.147,
+     "meanTimes": 2.32,
+     "maxTimes": 6,
+     "cls": "BS",
+     "fams": "relationship,overview-desc",
+     "tabs": "World/Relationships + Summary/Overview",
+     "ex": "Enlai Chen has noticed; Qinglong Zhao has not, yet."
+    },
+    {
+     "tpl": "⟨N⟩ has never asked for it back.",
+     "towns": 128,
+     "share": 0.142,
+     "meanTimes": 2.2,
+     "maxTimes": 5,
+     "cls": "B",
+     "fams": "relationship",
+     "tabs": "World/Relationships",
+     "ex": "Lidija Borisov has never asked for it back."
+    },
+    {
+     "tpl": "Hidden allegiance answers to ⟨I⟩, through ⟨N⟩",
+     "towns": 127,
+     "share": 0.141,
+     "meanTimes": 4.82,
+     "maxTimes": 10,
+     "cls": "SX",
+     "fams": "label,npc-situation",
+     "tabs": "World/NPCs",
+     "ex": "Hidden allegiance answers to Thieves' Guild, through Niamhan MacNamara"
+    },
+    {
+     "tpl": "⟨N⟩ owes ⟨N⟩ a large sum in coin, borrowed in a bad year and repaid in small amounts ever since.",
+     "towns": 127,
+     "share": 0.141,
+     "meanTimes": 2.31,
+     "maxTimes": 6,
+     "cls": "B",
+     "fams": "relationship",
+     "tabs": "World/Relationships",
+     "ex": "Intisar ibn Khaldun owes Rashid al-Yamani a large sum in coin, borrowed in a bad year and repaid in small amounts ever since."
+    }
+   ]
+  },
+  "strict": {
+   "share": 0.35,
+   "exactSentenceShare": 0.143,
+   "acrossTwoTabsShare": 0.143,
+   "worst10": [
+    {
+     "tpl": "Hidden allegiance answers to ⟨I⟩, through ⟨N⟩",
+     "towns": 127,
+     "share": 0.141,
+     "meanTimes": 4.82,
+     "maxTimes": 10,
+     "cls": "SX",
+     "fams": "label,npc-situation",
+     "tabs": "World/NPCs",
+     "ex": "Hidden allegiance answers to Thieves' Guild, through Niamhan MacNamara"
+    },
+    {
+     "tpl": "Wants Be in the room the next time the ⟨I⟩ must decide something that matters.",
+     "towns": 48,
+     "share": 0.053,
+     "meanTimes": 2,
+     "maxTimes": 2,
+     "cls": "S",
+     "fams": "npc-goal",
+     "tabs": "World/NPCs",
+     "ex": "Wants Be in the room the next time the Craft Guilds must decide something that matters."
+    },
+    {
+     "tpl": "Wants Bring the ⟨I⟩ a piece of news before anyone else does.",
+     "towns": 48,
+     "share": 0.053,
+     "meanTimes": 2,
+     "maxTimes": 2,
+     "cls": "S",
+     "fams": "npc-goal",
+     "tabs": "World/NPCs",
+     "ex": "Wants Bring the Craft Guilds a piece of news before anyone else does."
+    },
+    {
+     "tpl": "Wants Take on the work in the ⟨I⟩ that no one else wants, and do it without complaint.",
+     "towns": 42,
+     "share": 0.047,
+     "meanTimes": 2.02,
+     "maxTimes": 3,
+     "cls": "S",
+     "fams": "npc-goal",
+     "tabs": "World/NPCs",
+     "ex": "Wants Take on the work in the Religious Authorities that no one else wants, and do it without complaint."
+    },
+    {
+     "tpl": "Wants Be asked for an opinion by those who lead the ⟨I⟩, once, this season.",
+     "towns": 41,
+     "share": 0.046,
+     "meanTimes": 2,
+     "maxTimes": 2,
+     "cls": "S",
+     "fams": "npc-goal",
+     "tabs": "World/NPCs",
+     "ex": "Wants Be asked for an opinion by those who lead the Craft Guilds, once, this season."
+    },
+    {
+     "tpl": "Wants Learn what ⟨N⟩ has been saying about them, and to whom.",
+     "towns": 31,
+     "share": 0.034,
+     "meanTimes": 2,
+     "maxTimes": 2,
+     "cls": "S",
+     "fams": "npc-goal",
+     "tabs": "World/NPCs",
+     "ex": "Wants Learn what Diebold Schmitt has been saying about them, and to whom."
+    },
+    {
+     "tpl": "Wants Win over one of ⟨N⟩'s friends.",
+     "towns": 28,
+     "share": 0.031,
+     "meanTimes": 2.04,
+     "maxTimes": 3,
+     "cls": "S",
+     "fams": "npc-goal",
+     "tabs": "World/NPCs",
+     "ex": "Wants Win over one of Pandit Acharya's friends."
+    },
+    {
+     "tpl": "Wants Learn how decisions are really made in the ⟨I⟩, and whose word settles them.",
+     "towns": 26,
+     "share": 0.029,
+     "meanTimes": 2,
+     "maxTimes": 2,
+     "cls": "S",
+     "fams": "npc-goal",
+     "tabs": "World/NPCs",
+     "ex": "Wants Learn how decisions are really made in the Merchant Guilds, and whose word settles them."
+    },
+    {
+     "tpl": "Wants Keep ⟨N⟩ from getting the thing they want most this season.",
+     "towns": 25,
+     "share": 0.028,
+     "meanTimes": 2.04,
+     "maxTimes": 3,
+     "cls": "S",
+     "fams": "npc-goal",
+     "tabs": "World/NPCs",
+     "ex": "Wants Keep Omkara Reddy from getting the thing they want most this season."
+    },
+    {
+     "tpl": "Wants Find the weak spot in what ⟨N⟩ is doing, and press on it.",
+     "towns": 25,
+     "share": 0.028,
+     "meanTimes": 2,
+     "maxTimes": 2,
+     "cls": "S",
+     "fams": "npc-goal",
+     "tabs": "World/NPCs",
+     "ex": "Wants Find the weak spot in what Niamh Kelly is doing, and press on it."
+    }
+   ]
+  }
+ },
+ "window": {
+  "seed": 20261130,
+  "prng": "mulberry32",
+  "windows": 1000,
+  "size": 10,
+  "rejectedOneSize": 0,
+  "meanSizesPerWindow": 5.09,
+  "firstWindows": [
+   [
+    "dp-town-8",
+    "dp-village-109",
+    "dp-village-147",
+    "dp-hamlet-120",
+    "dp-village-59",
+    "dp-town-37",
+    "dp-thorp-144",
+    "dp-village-113",
+    "dp-village-57",
+    "dp-town-117"
+   ],
+   [
+    "dp-village-6",
+    "dp-city-124",
+    "dp-city-139",
+    "dp-hamlet-84",
+    "dp-village-70",
+    "dp-hamlet-20",
+    "dp-city-128",
+    "dp-thorp-64",
+    "dp-town-83",
+    "dp-city-76"
+   ],
+   [
+    "dp-city-54",
+    "dp-village-15",
+    "dp-village-92",
+    "dp-thorp-127",
+    "dp-hamlet-130",
+    "dp-city-55",
+    "dp-thorp-142",
+    "dp-town-125",
+    "dp-city-64",
+    "dp-metropolis-22"
+   ]
+  ],
+  "signature": {
+   "repeated": {
+    "buckets": {
+     "zero": 0,
+     "one": 0,
+     "two": 0,
+     "threePlus": 1
+    },
+    "mean": 733.89,
+    "p10": 449,
+    "median": 725,
+    "p90": 1018,
+    "max": 1362
+   },
+   "readsTheSame": {
+    "buckets": {
+     "zero": 0,
+     "one": 0,
+     "two": 0,
+     "threePlus": 1
+    },
+    "mean": 482.55,
+    "p10": 267,
+    "median": 476,
+    "p90": 709,
+    "max": 990
+   },
+   "inThreePlusTowns": {
+    "buckets": {
+     "zero": 0,
+     "one": 0,
+     "two": 0,
+     "threePlus": 1
+    },
+    "mean": 307.14,
+    "p10": 143,
+    "median": 297,
+    "p90": 488,
+    "max": 801
+   }
+  },
+  "signatureStrict": {
+   "repeated": {
+    "buckets": {
+     "zero": 0,
+     "one": 0,
+     "two": 0,
+     "threePlus": 1
+    },
+    "mean": 376.62,
+    "p10": 227,
+    "median": 374,
+    "p90": 528,
+    "max": 705
+   },
+   "readsTheSame": {
+    "buckets": {
+     "zero": 0,
+     "one": 0,
+     "two": 0,
+     "threePlus": 1
+    },
+    "mean": 287.08,
+    "p10": 155,
+    "median": 284,
+    "p90": 423,
+    "max": 591
+   },
+   "inThreePlusTowns": {
+    "buckets": {
+     "zero": 0,
+     "one": 0,
+     "two": 0,
+     "threePlus": 1
+    },
+    "mean": 135.88,
+    "p10": 54,
+    "median": 126,
+    "p90": 233,
+    "max": 405
+   }
+  },
+  "structural": {
+   "repeated": {
+    "buckets": {
+     "zero": 0,
+     "one": 0,
+     "two": 0,
+     "threePlus": 1
+    },
+    "mean": 919.82,
+    "p10": 564,
+    "median": 923,
+    "p90": 1255,
+    "max": 1584
+   },
+   "readsTheSame": {
+    "buckets": {
+     "zero": 0,
+     "one": 0,
+     "two": 0,
+     "threePlus": 1
+    },
+    "mean": 692.97,
+    "p10": 401,
+    "median": 693,
+    "p90": 970,
+    "max": 1233
+   },
+   "inThreePlusTowns": {
+    "buckets": {
+     "zero": 0,
+     "one": 0,
+     "two": 0,
+     "threePlus": 1
+    },
+    "mean": 451.9,
+    "p10": 228,
+    "median": 433,
+    "p90": 695,
+    "max": 974
+   }
+  }
+ },
+ "hot": {
+  "strict": {
+   "list": [
+    {
+     "rank": 1,
+     "tpl": "Secret: Has been reading ⟨N⟩'s correspondence through an intermediary.",
+     "share": 0.589,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.21,
+      "village": 0.43,
+      "town": 0.91,
+      "city": 0.98,
+      "metropolis": 0.99
+     },
+     "cls": "S",
+     "fams": "npc-secret",
+     "ex": "Secret: Has been reading Theodelinde Wagner's correspondence through an intermediary."
+    },
+    {
+     "rank": 2,
+     "tpl": "Secret: Was present when ⟨N⟩ did something they've never accounted for publicly.",
+     "share": 0.583,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.19,
+      "village": 0.45,
+      "town": 0.87,
+      "city": 0.98,
+      "metropolis": 1
+     },
+     "cls": "S",
+     "fams": "npc-secret",
+     "ex": "Secret: Was present when Naresh Basu did something they've never accounted for publicly."
+    },
+    {
+     "rank": 3,
+     "tpl": "Secret: Owes ⟨N⟩ a debt from before either of them held their current position: one that ⟨N⟩ has never formally called in",
+     "share": 0.581,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.17,
+      "village": 0.45,
+      "town": 0.9,
+      "city": 0.99,
+      "metropolis": 0.97
+     },
+     "cls": "S",
+     "fams": "npc-secret",
+     "ex": "Secret: Owes Widad ibn Ahmed a debt from before either of them held their current position: one that Widad ibn Ahmed has never formally called in"
+    },
+    {
+     "rank": 4,
+     "tpl": "Secret: Knows something about ⟨N⟩ that ⟨N⟩ believes no one else knows, and has been deciding for months whether to use it",
+     "share": 0.571,
+     "bySize": {
+      "thorp": 0.03,
+      "hamlet": 0.17,
+      "village": 0.45,
+      "town": 0.87,
+      "city": 0.95,
+      "metropolis": 0.95
+     },
+     "cls": "S",
+     "fams": "npc-secret",
+     "ex": "Secret: Knows something about Saba al-Din that Saba al-Din believes no one else knows, and has been deciding for months whether to use it"
+    },
+    {
+     "rank": 5,
+     "tpl": "Someone keeps paying off their small debts around the place before they can, and has left no name.",
+     "share": 0.501,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.03,
+      "village": 0.19,
+      "town": 0.78,
+      "city": 1,
+      "metropolis": 1
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "Someone keeps paying off their small debts around the place before they can, and has left no name."
+    },
+    {
+     "rank": 6,
+     "tpl": "They have promised the same order to two buyers, and both are due to collect on the same morning.",
+     "share": 0.476,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.01,
+      "village": 0.07,
+      "town": 0.78,
+      "city": 0.99,
+      "metropolis": 0.99
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "They have promised the same order to two buyers, and both are due to collect on the same morning."
+    },
+    {
+     "rank": 7,
+     "tpl": "Wants Take on the work in the ⟨I⟩ that no one else wants, and do it without complaint.",
+     "share": 0.41,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.04,
+      "village": 0.1,
+      "town": 0.55,
+      "city": 0.81,
+      "metropolis": 0.96
+     },
+     "cls": "S",
+     "fams": "npc-goal",
+     "ex": "Wants Take on the work in the Headman's Authority that no one else wants, and do it without complaint."
+    },
+    {
+     "rank": 8,
+     "tpl": "Wants Be asked for an opinion by those who lead the ⟨I⟩, once, this season.",
+     "share": 0.404,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.02,
+      "village": 0.09,
+      "town": 0.49,
+      "city": 0.85,
+      "metropolis": 0.97
+     },
+     "cls": "S",
+     "fams": "npc-goal",
+     "ex": "Wants Be asked for an opinion by those who lead the Free Elder Council, once, this season."
+    },
+    {
+     "rank": 9,
+     "tpl": "Two neighbours have each asked them to stand witness in the same dispute, on opposite sides.",
+     "share": 0.402,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.05,
+      "village": 0.21,
+      "town": 0.51,
+      "city": 0.73,
+      "metropolis": 0.91
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "Two neighbours have each asked them to stand witness in the same dispute, on opposite sides."
+    },
+    {
+     "rank": 10,
+     "tpl": "Wants Bring the ⟨I⟩ a piece of news before anyone else does.",
+     "share": 0.402,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.03,
+      "village": 0.13,
+      "town": 0.44,
+      "city": 0.85,
+      "metropolis": 0.97
+     },
+     "cls": "S",
+     "fams": "npc-goal",
+     "ex": "Wants Bring the Elder Council a piece of news before anyone else does."
+    },
+    {
+     "rank": 11,
+     "tpl": "Wants Be in the room the next time the ⟨I⟩ must decide something that matters.",
+     "share": 0.4,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.03,
+      "village": 0.09,
+      "town": 0.47,
+      "city": 0.85,
+      "metropolis": 0.97
+     },
+     "cls": "S",
+     "fams": "npc-goal",
+     "ex": "Wants Be in the room the next time the Headman's Authority must decide something that matters."
+    },
+    {
+     "rank": 12,
+     "tpl": "Their spouse has been making payments to someone every month for years, and will not say who.",
+     "share": 0.384,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.04,
+      "village": 0.22,
+      "town": 0.41,
+      "city": 0.74,
+      "metropolis": 0.9
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "Their spouse has been making payments to someone every month for years, and will not say who."
+    },
+    {
+     "rank": 13,
+     "tpl": "Their son has been seen at night with people who do not work, and comes home with coin.",
+     "share": 0.376,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.04,
+      "village": 0.17,
+      "town": 0.47,
+      "city": 0.69,
+      "metropolis": 0.88
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "Their son has been seen at night with people who do not work, and comes home with coin."
+    },
+    {
+     "rank": 14,
+     "tpl": "A family they look after has stopped answering the door, and the shutters have stayed closed for a week.",
+     "share": 0.366,
+     "bySize": {
+      "thorp": 0.02,
+      "hamlet": 0.02,
+      "village": 0.16,
+      "town": 0.33,
+      "city": 0.79,
+      "metropolis": 0.88
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "A family they look after has stopped answering the door, and the shutters have stayed closed for a week."
+    },
+    {
+     "rank": 15,
+     "tpl": "Their landlord has doubled the rent and will lower it only if they report on the family next door.",
+     "share": 0.366,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.04,
+      "village": 0.13,
+      "town": 0.43,
+      "city": 0.67,
+      "metropolis": 0.92
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "Their landlord has doubled the rent and will lower it only if they report on the family next door."
+    },
+    {
+     "rank": 16,
+     "tpl": "Wants Keep ⟨N⟩ from getting the thing they want most this season.",
+     "share": 0.36,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.05,
+      "village": 0.13,
+      "town": 0.37,
+      "city": 0.73,
+      "metropolis": 0.89
+     },
+     "cls": "S",
+     "fams": "npc-goal",
+     "ex": "Wants Keep Jun Chen from getting the thing they want most this season."
+    },
+    {
+     "rank": 17,
+     "tpl": "Wants Learn what ⟨N⟩ has been saying about them, and to whom.",
+     "share": 0.358,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.01,
+      "village": 0.11,
+      "town": 0.35,
+      "city": 0.77,
+      "metropolis": 0.9
+     },
+     "cls": "S",
+     "fams": "npc-goal",
+     "ex": "Wants Learn what Alexei Bogdanov has been saying about them, and to whom."
+    },
+    {
+     "rank": 18,
+     "tpl": "Their apprentice has been talking to a rival, and came back with an offer to buy them out.",
+     "share": 0.356,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.04,
+      "village": 0.2,
+      "town": 0.43,
+      "city": 0.62,
+      "metropolis": 0.83
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "Their apprentice has been talking to a rival, and came back with an offer to buy them out."
+    },
+    {
+     "rank": 19,
+     "tpl": "They found something hidden in a place it shouldn't be.",
+     "share": 0.347,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.01,
+      "village": 0.11,
+      "town": 0.39,
+      "city": 0.67,
+      "metropolis": 0.88
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "They found something hidden in a place it shouldn't be."
+    },
+    {
+     "rank": 20,
+     "tpl": "They haven't told anyone.",
+     "share": 0.347,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.01,
+      "village": 0.11,
+      "town": 0.39,
+      "city": 0.67,
+      "metropolis": 0.88
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "They haven't told anyone."
+    },
+    {
+     "rank": 21,
+     "tpl": "They overheard two people they know settle a bribe, and do not know whom to tell.",
+     "share": 0.346,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.03,
+      "village": 0.17,
+      "town": 0.32,
+      "city": 0.7,
+      "metropolis": 0.85
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "They overheard two people they know settle a bribe, and do not know whom to tell."
+    },
+    {
+     "rank": 22,
+     "tpl": "A regular customer has stopped coming.",
+     "share": 0.343,
+     "bySize": {
+      "thorp": 0.02,
+      "hamlet": 0.05,
+      "village": 0.18,
+      "town": 0.23,
+      "city": 0.69,
+      "metropolis": 0.9
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "A regular customer has stopped coming."
+    },
+    {
+     "rank": 23,
+     "tpl": "The reason they've been given doesn't make sense.",
+     "share": 0.343,
+     "bySize": {
+      "thorp": 0.02,
+      "hamlet": 0.05,
+      "village": 0.18,
+      "town": 0.23,
+      "city": 0.69,
+      "metropolis": 0.9
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "The reason they've been given doesn't make sense."
+    },
+    {
+     "rank": 24,
+     "tpl": "None of them knew each other.",
+     "share": 0.341,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.02,
+      "village": 0.2,
+      "town": 0.31,
+      "city": 0.65,
+      "metropolis": 0.87
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "None of them knew each other."
+    },
+    {
+     "rank": 25,
+     "tpl": "Someone has been asking the neighbours what time they leave in the morning and when they come home.",
+     "share": 0.341,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.01,
+      "village": 0.12,
+      "town": 0.3,
+      "city": 0.75,
+      "metropolis": 0.86
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "Someone has been asking the neighbours what time they leave in the morning and when they come home."
+    },
+    {
+     "rank": 26,
+     "tpl": "Three different people have asked them the same unusual question.",
+     "share": 0.341,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.02,
+      "village": 0.2,
+      "town": 0.31,
+      "city": 0.65,
+      "metropolis": 0.87
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "Three different people have asked them the same unusual question."
+    },
+    {
+     "rank": 27,
+     "tpl": "The competitor hasn't noticed yet.",
+     "share": 0.339,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.02,
+      "village": 0.07,
+      "town": 0.33,
+      "city": 0.75,
+      "metropolis": 0.87
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "The competitor hasn't noticed yet."
+    },
+    {
+     "rank": 28,
+     "tpl": "They have been slowly acquiring a controlling interest in a competitor through intermediaries.",
+     "share": 0.339,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.02,
+      "village": 0.07,
+      "town": 0.33,
+      "city": 0.75,
+      "metropolis": 0.87
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "They have been slowly acquiring a controlling interest in a competitor through intermediaries."
+    },
+    {
+     "rank": 29,
+     "tpl": "Wants Win over one of ⟨N⟩'s friends.",
+     "share": 0.339,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.03,
+      "village": 0.11,
+      "town": 0.29,
+      "city": 0.7,
+      "metropolis": 0.89
+     },
+     "cls": "S",
+     "fams": "npc-goal",
+     "ex": "Wants Win over one of Trude Bauer's friends."
+    },
+    {
+     "rank": 30,
+     "tpl": "A traveller passed through asking which nights their door is left unbarred, and was gone by morning.",
+     "share": 0.336,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.03,
+      "village": 0.15,
+      "town": 0.27,
+      "city": 0.65,
+      "metropolis": 0.89
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "A traveller passed through asking which nights their door is left unbarred, and was gone by morning."
+    },
+    {
+     "rank": 31,
+     "tpl": "Someone left an item in their care and hasn't returned.",
+     "share": 0.334,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.04,
+      "village": 0.15,
+      "town": 0.31,
+      "city": 0.67,
+      "metropolis": 0.84
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "Someone left an item in their care and hasn't returned."
+    },
+    {
+     "rank": 32,
+     "tpl": "The absence is now suspicious.",
+     "share": 0.334,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.04,
+      "village": 0.15,
+      "town": 0.31,
+      "city": 0.67,
+      "metropolis": 0.84
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "The absence is now suspicious."
+    },
+    {
+     "rank": 33,
+     "tpl": "They have seen the same unmarked cart pass their door three nights running, and have not wondered why.",
+     "share": 0.334,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.03,
+      "village": 0.16,
+      "town": 0.25,
+      "city": 0.7,
+      "metropolis": 0.87
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "They have seen the same unmarked cart pass their door three nights running, and have not wondered why."
+    },
+    {
+     "rank": 34,
+     "tpl": "They saw an accident that was no accident, and the person responsible knows they saw it.",
+     "share": 0.327,
+     "bySize": {
+      "thorp": 0.02,
+      "hamlet": 0.02,
+      "village": 0.12,
+      "town": 0.25,
+      "city": 0.67,
+      "metropolis": 0.88
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "They saw an accident that was no accident, and the person responsible knows they saw it."
+    },
+    {
+     "rank": 35,
+     "tpl": "Secret: Secretly receives what they believe are genuine divine visions, which terrifies them",
+     "share": 0.324,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.09,
+      "village": 0.1,
+      "town": 0.39,
+      "city": 0.66,
+      "metropolis": 0.7
+     },
+     "cls": "S",
+     "fams": "npc-secret",
+     "ex": "Secret: Secretly receives what they believe are genuine divine visions, which terrifies them"
+    },
+    {
+     "rank": 36,
+     "tpl": "They've been offered money to not ask questions about something they hadn't even started asking about.",
+     "share": 0.324,
+     "bySize": {
+      "thorp": 0.02,
+      "hamlet": 0.05,
+      "village": 0.19,
+      "town": 0.24,
+      "city": 0.6,
+      "metropolis": 0.85
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "They've been offered money to not ask questions about something they hadn't even started asking about."
+    },
+    {
+     "rank": 37,
+     "tpl": "Wants Find the weak spot in what ⟨N⟩ is doing, and press on it.",
+     "share": 0.324,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.03,
+      "village": 0.11,
+      "town": 0.34,
+      "city": 0.66,
+      "metropolis": 0.8
+     },
+     "cls": "S",
+     "fams": "npc-goal",
+     "ex": "Wants Find the weak spot in what Melane Argyros is doing, and press on it."
+    },
+    {
+     "rank": 38,
+     "tpl": "A cousin has arrived to stay without warning, and spends every day watching one particular house.",
+     "share": 0.323,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.05,
+      "village": 0.13,
+      "town": 0.31,
+      "city": 0.63,
+      "metropolis": 0.82
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "A cousin has arrived to stay without warning, and spends every day watching one particular house."
+    },
+    {
+     "rank": 39,
+     "tpl": "Their predecessor left something behind (in a place where it shouldn't have been), and they haven't reported finding it.",
+     "share": 0.32,
+     "bySize": {
+      "thorp": 0.02,
+      "hamlet": 0.02,
+      "village": 0.12,
+      "town": 0.27,
+      "city": 0.61,
+      "metropolis": 0.88
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "Their predecessor left something behind (in a place where it shouldn't have been), and they haven't reported finding it."
+    },
+    {
+     "rank": 40,
+     "tpl": "A customer paid them with a ring that someone else has reported stolen.",
+     "share": 0.319,
+     "bySize": {
+      "thorp": 0.03,
+      "hamlet": 0.03,
+      "village": 0.17,
+      "town": 0.29,
+      "city": 0.55,
+      "metropolis": 0.85
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "A customer paid them with a ring that someone else has reported stolen."
+    },
+    {
+     "rank": 41,
+     "tpl": "Someone close to them has been ill in a way nobody can name, and recovers whenever one particular visitor stays away.",
+     "share": 0.319,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.02,
+      "village": 0.1,
+      "town": 0.33,
+      "city": 0.58,
+      "metropolis": 0.89
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "Someone close to them has been ill in a way nobody can name, and recovers whenever one particular visitor stays away."
+    },
+    {
+     "rank": 42,
+     "tpl": "An old letter of theirs, written in anger years ago, has been shown to the person it was about.",
+     "share": 0.318,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.03,
+      "village": 0.11,
+      "town": 0.21,
+      "city": 0.66,
+      "metropolis": 0.89
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "An old letter of theirs, written in anger years ago, has been shown to the person it was about."
+    },
+    {
+     "rank": 43,
+     "tpl": "A child they took in as a favour has family who want the child back, and want paying for the years.",
+     "share": 0.317,
+     "bySize": {
+      "thorp": 0.02,
+      "hamlet": 0.02,
+      "village": 0.11,
+      "town": 0.21,
+      "city": 0.64,
+      "metropolis": 0.89
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "A child they took in as a favour has family who want the child back, and want paying for the years."
+    },
+    {
+     "rank": 44,
+     "tpl": "A neighbour has accused them of moving a fence, and the neighbour has witnesses who were not there.",
+     "share": 0.314,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.03,
+      "village": 0.15,
+      "town": 0.25,
+      "city": 0.6,
+      "metropolis": 0.85
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "A neighbour has accused them of moving a fence, and the neighbour has witnesses who were not there."
+    },
+    {
+     "rank": 45,
+     "tpl": "Something they were told had been burned has turned up for sale.",
+     "share": 0.312,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.03,
+      "village": 0.09,
+      "town": 0.28,
+      "city": 0.62,
+      "metropolis": 0.85
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "Something they were told had been burned has turned up for sale."
+    },
+    {
+     "rank": 46,
+     "tpl": "⟨T⟩ is governed by the ⟨I⟩.",
+     "share": 0.312,
+     "bySize": {
+      "thorp": 0.33,
+      "hamlet": 0.32,
+      "village": 0.28,
+      "town": 0.29,
+      "city": 0.33,
+      "metropolis": 0.32
+     },
+     "cls": "S",
+     "fams": "headline",
+     "ex": "Steindorf is governed by the Elder Council."
+    },
+    {
+     "rank": 47,
+     "tpl": "They found a name scratched into their door overnight, and it belongs to someone who died last winter.",
+     "share": 0.31,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.02,
+      "village": 0.12,
+      "town": 0.25,
+      "city": 0.56,
+      "metropolis": 0.89
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "They found a name scratched into their door overnight, and it belongs to someone who died last winter."
+    },
+    {
+     "rank": 48,
+     "tpl": "They have been invited to the wedding of someone who once ruined their family, and refusing would be noticed.",
+     "share": 0.309,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.01,
+      "village": 0.11,
+      "town": 0.2,
+      "city": 0.66,
+      "metropolis": 0.87
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "They have been invited to the wedding of someone who once ruined their family, and refusing would be noticed."
+    },
+    {
+     "rank": 49,
+     "tpl": "A young trader has been undercutting them in ways that shouldn't be possible on their claimed capital.",
+     "share": 0.308,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.03,
+      "village": 0.08,
+      "town": 0.42,
+      "city": 0.46,
+      "metropolis": 0.85
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "A young trader has been undercutting them in ways that shouldn't be possible on their claimed capital."
+    },
+    {
+     "rank": 50,
+     "tpl": "They know which of the current leadership will be the next to fall from grace.",
+     "share": 0.307,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0,
+      "village": 0.09,
+      "town": 0.24,
+      "city": 0.65,
+      "metropolis": 0.86
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "They know which of the current leadership will be the next to fall from grace."
+    }
+   ],
+   "repeatsTotal": 376623,
+   "distinctRepeatedTemplates": 5168,
+   "explained": {
+    "top10": 0.026,
+    "top20": 0.051,
+    "top50": 0.122
+   },
+   "explainedBestK": {
+    "top10": 0.026,
+    "top20": 0.051,
+    "top50": 0.122
+   }
+  },
+  "signature": {
+   "list": [
+    {
+     "rank": 1,
+     "tpl": "The seat is not in criminal hands.",
+     "share": 0.818,
+     "bySize": {
+      "thorp": 1,
+      "hamlet": 0.97,
+      "village": 1,
+      "town": 0.75,
+      "city": 0.61,
+      "metropolis": 0.57
+     },
+     "cls": "B",
+     "fams": "power-state",
+     "ex": "The seat is not in criminal hands."
+    },
+    {
+     "rank": 2,
+     "tpl": "Nobody at the head of the ⟨I⟩ answers to a criminal house, and no criminal power here is strong enough to push it.",
+     "share": 0.711,
+     "bySize": {
+      "thorp": 1,
+      "hamlet": 0.97,
+      "village": 1,
+      "town": 0.71,
+      "city": 0.33,
+      "metropolis": 0.26
+     },
+     "cls": "B",
+     "fams": "power-state",
+     "ex": "Nobody at the head of the Elder Council answers to a criminal house, and no criminal power here is strong enough to push it."
+    },
+    {
+     "rank": 3,
+     "tpl": "No arcane practitioners on the rolls.",
+     "share": 0.611,
+     "bySize": {
+      "thorp": 1,
+      "hamlet": 0.99,
+      "village": 0.72,
+      "town": 0.67,
+      "city": 0.21,
+      "metropolis": 0.08
+     },
+     "cls": "B",
+     "fams": "defense-desc",
+     "ex": "No arcane practitioners on the rolls."
+    },
+    {
+     "rank": 4,
+     "tpl": "Wards, detection and counterspell are beyond this settlement.",
+     "share": 0.611,
+     "bySize": {
+      "thorp": 1,
+      "hamlet": 0.99,
+      "village": 0.72,
+      "town": 0.67,
+      "city": 0.21,
+      "metropolis": 0.08
+     },
+     "cls": "B",
+     "fams": "defense-desc",
+     "ex": "Wards, detection and counterspell are beyond this settlement."
+    },
+    {
+     "rank": 5,
+     "tpl": "Secret: Has been reading ⟨N⟩'s correspondence through an intermediary.",
+     "share": 0.589,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.21,
+      "village": 0.43,
+      "town": 0.91,
+      "city": 0.98,
+      "metropolis": 0.99
+     },
+     "cls": "S",
+     "fams": "npc-secret",
+     "ex": "Secret: Has been reading Theodelinde Wagner's correspondence through an intermediary."
+    },
+    {
+     "rank": 6,
+     "tpl": "Secret: Was present when ⟨N⟩ did something they've never accounted for publicly.",
+     "share": 0.583,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.19,
+      "village": 0.45,
+      "town": 0.87,
+      "city": 0.98,
+      "metropolis": 1
+     },
+     "cls": "S",
+     "fams": "npc-secret",
+     "ex": "Secret: Was present when Naresh Basu did something they've never accounted for publicly."
+    },
+    {
+     "rank": 7,
+     "tpl": "Secret: Owes ⟨N⟩ a debt from before either of them held their current position: one that ⟨N⟩ has never formally called in",
+     "share": 0.581,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.17,
+      "village": 0.45,
+      "town": 0.9,
+      "city": 0.99,
+      "metropolis": 0.97
+     },
+     "cls": "S",
+     "fams": "npc-secret",
+     "ex": "Secret: Owes Widad ibn Ahmed a debt from before either of them held their current position: one that Widad ibn Ahmed has never formally called in"
+    },
+    {
+     "rank": 8,
+     "tpl": "Secret: Knows something about ⟨N⟩ that ⟨N⟩ believes no one else knows, and has been deciding for months whether to use it",
+     "share": 0.571,
+     "bySize": {
+      "thorp": 0.03,
+      "hamlet": 0.17,
+      "village": 0.45,
+      "town": 0.87,
+      "city": 0.95,
+      "metropolis": 0.95
+     },
+     "cls": "S",
+     "fams": "npc-secret",
+     "ex": "Secret: Knows something about Saba al-Din that Saba al-Din believes no one else knows, and has been deciding for months whether to use it"
+    },
+    {
+     "rank": 9,
+     "tpl": "No deterrence beyond force.",
+     "share": 0.556,
+     "bySize": {
+      "thorp": 1,
+      "hamlet": 1,
+      "village": 1,
+      "town": 0.33,
+      "city": 0,
+      "metropolis": 0
+     },
+     "cls": "B",
+     "fams": "defense-desc",
+     "ex": "No deterrence beyond force."
+    },
+    {
+     "rank": 10,
+     "tpl": "⟨N⟩ has begun to act like someone who considers the debt paid.",
+     "share": 0.51,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.07,
+      "village": 0.39,
+      "town": 0.67,
+      "city": 0.93,
+      "metropolis": 0.99
+     },
+     "cls": "BS",
+     "fams": "relationship,overview-desc",
+     "ex": "Helena Richter has begun to act like someone who considers the debt paid."
+    },
+    {
+     "rank": 11,
+     "tpl": "Neither mentions it, and both know exactly how much is still owed.",
+     "share": 0.508,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.1,
+      "village": 0.32,
+      "town": 0.69,
+      "city": 0.92,
+      "metropolis": 1
+     },
+     "cls": "B",
+     "fams": "relationship",
+     "ex": "Neither mentions it, and both know exactly how much is still owed."
+    },
+    {
+     "rank": 12,
+     "tpl": "⟨N⟩ has refused ⟨N⟩ a small favour for the first time in years.",
+     "share": 0.508,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.12,
+      "village": 0.27,
+      "town": 0.7,
+      "city": 0.95,
+      "metropolis": 1
+     },
+     "cls": "BS",
+     "fams": "relationship,overview-desc",
+     "ex": "Dhara Bhat has refused Anusaya Bhat a small favour for the first time in years."
+    },
+    {
+     "rank": 13,
+     "tpl": "⟨N⟩ owes ⟨N⟩ a large sum in coin, borrowed in a bad year and repaid in small amounts ever since.",
+     "share": 0.508,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.12,
+      "village": 0.25,
+      "town": 0.76,
+      "city": 0.92,
+      "metropolis": 1
+     },
+     "cls": "B",
+     "fams": "relationship",
+     "ex": "Ollin Batab owes Axayacatl Hau a large sum in coin, borrowed in a bad year and repaid in small amounts ever since."
+    },
+    {
+     "rank": 14,
+     "tpl": "⟨N⟩ owes ⟨N⟩ for an old kindness.",
+     "share": 0.508,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.1,
+      "village": 0.32,
+      "town": 0.69,
+      "city": 0.92,
+      "metropolis": 1
+     },
+     "cls": "B",
+     "fams": "relationship",
+     "ex": "Knud Bjornsson owes Folki Haraldsson for an old kindness."
+    },
+    {
+     "rank": 15,
+     "tpl": "⟨N⟩ has offered to clear what is left of the debt in one payment.",
+     "share": 0.507,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.12,
+      "village": 0.25,
+      "town": 0.76,
+      "city": 0.91,
+      "metropolis": 1
+     },
+     "cls": "BS",
+     "fams": "relationship,overview-desc",
+     "ex": "Ollin Batab has offered to clear what is left of the debt in one payment."
+    },
+    {
+     "rank": 16,
+     "tpl": "⟨N⟩ would rather be repaid in favours.",
+     "share": 0.507,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.12,
+      "village": 0.25,
+      "town": 0.76,
+      "city": 0.91,
+      "metropolis": 1
+     },
+     "cls": "BS",
+     "fams": "relationship,overview-desc",
+     "ex": "Axayacatl Hau would rather be repaid in favours."
+    },
+    {
+     "rank": 17,
+     "tpl": "⟨N⟩ is about to call it in.",
+     "share": 0.506,
+     "bySize": {
+      "thorp": 0.02,
+      "hamlet": 0.09,
+      "village": 0.34,
+      "town": 0.64,
+      "city": 0.94,
+      "metropolis": 1
+     },
+     "cls": "BS",
+     "fams": "relationship,overview-desc",
+     "ex": "Ki Yang is about to call it in."
+    },
+    {
+     "rank": 18,
+     "tpl": "⟨N⟩ nursed ⟨N⟩ through a winter fever when no one else would come.",
+     "share": 0.506,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.12,
+      "village": 0.27,
+      "town": 0.7,
+      "city": 0.93,
+      "metropolis": 1
+     },
+     "cls": "B",
+     "fams": "relationship",
+     "ex": "Anusaya Bhat nursed Dhara Bhat through a winter fever when no one else would come."
+    },
+    {
+     "rank": 19,
+     "tpl": "⟨N⟩ owes ⟨N⟩ a great deal, and neither has ever said so aloud.",
+     "share": 0.506,
+     "bySize": {
+      "thorp": 0.02,
+      "hamlet": 0.09,
+      "village": 0.34,
+      "town": 0.64,
+      "city": 0.94,
+      "metropolis": 1
+     },
+     "cls": "B",
+     "fams": "relationship",
+     "ex": "Bao Huang owes Ki Yang a great deal, and neither has ever said so aloud."
+    },
+    {
+     "rank": 20,
+     "tpl": "⟨N⟩ still owes the debt and still knows it.",
+     "share": 0.506,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.12,
+      "village": 0.27,
+      "town": 0.7,
+      "city": 0.93,
+      "metropolis": 1
+     },
+     "cls": "B",
+     "fams": "relationship",
+     "ex": "Dhara Bhat still owes the debt and still knows it."
+    },
+    {
+     "rank": 21,
+     "tpl": "Someone keeps paying off their small debts around the place before they can, and has left no name.",
+     "share": 0.501,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.03,
+      "village": 0.19,
+      "town": 0.78,
+      "city": 1,
+      "metropolis": 1
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "Someone keeps paying off their small debts around the place before they can, and has left no name."
+    },
+    {
+     "rank": 22,
+     "tpl": "⟨N⟩ has never asked for it back.",
+     "share": 0.488,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.07,
+      "village": 0.29,
+      "town": 0.64,
+      "city": 0.92,
+      "metropolis": 1
+     },
+     "cls": "B",
+     "fams": "relationship",
+     "ex": "Killian Fitzgerald has never asked for it back."
+    },
+    {
+     "rank": 23,
+     "tpl": "⟨N⟩ borrowed ⟨N⟩'s good name to win a post.",
+     "share": 0.487,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.07,
+      "village": 0.29,
+      "town": 0.63,
+      "city": 0.92,
+      "metropolis": 1
+     },
+     "cls": "B",
+     "fams": "relationship",
+     "ex": "Orla O'Connor borrowed Killian Fitzgerald's good name to win a post."
+    },
+    {
+     "rank": 24,
+     "tpl": "They have promised the same order to two buyers, and both are due to collect on the same morning.",
+     "share": 0.476,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.01,
+      "village": 0.07,
+      "town": 0.78,
+      "city": 0.99,
+      "metropolis": 0.99
+     },
+     "cls": "S",
+     "fams": "hook",
+     "ex": "They have promised the same order to two buyers, and both are due to collect on the same morning."
+    },
+    {
+     "rank": 25,
+     "tpl": "It is the first time a debt between teacher and student has run that way.",
+     "share": 0.459,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.07,
+      "village": 0.2,
+      "town": 0.59,
+      "city": 0.91,
+      "metropolis": 0.97
+     },
+     "cls": "BS",
+     "fams": "relationship,overview-desc",
+     "ex": "It is the first time a debt between teacher and student has run that way."
+    },
+    {
+     "rank": 26,
+     "tpl": "⟨N⟩ has asked ⟨N⟩ for a loan.",
+     "share": 0.459,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.07,
+      "village": 0.2,
+      "town": 0.59,
+      "city": 0.91,
+      "metropolis": 0.97
+     },
+     "cls": "BS",
+     "fams": "relationship,overview-desc",
+     "ex": "Sükhbaatar Borjigin has asked Naya Kereit for a loan."
+    },
+    {
+     "rank": 27,
+     "tpl": "Neither discusses the divergence directly.",
+     "share": 0.454,
+     "bySize": {
+      "thorp": 0.02,
+      "hamlet": 0.09,
+      "village": 0.23,
+      "town": 0.5,
+      "city": 0.91,
+      "metropolis": 0.98
+     },
+     "cls": "BS",
+     "fams": "overview-desc,relationship",
+     "ex": "Neither discusses the divergence directly."
+    },
+    {
+     "rank": 28,
+     "tpl": "⟨N⟩ now operates in ways ⟨N⟩ would not approve of.",
+     "share": 0.454,
+     "bySize": {
+      "thorp": 0.02,
+      "hamlet": 0.09,
+      "village": 0.23,
+      "town": 0.5,
+      "city": 0.91,
+      "metropolis": 0.98
+     },
+     "cls": "BS",
+     "fams": "overview-desc,relationship",
+     "ex": "Liqian Taichiud now operates in ways Otgontuya Tayichi'ud would not approve of."
+    },
+    {
+     "rank": 29,
+     "tpl": "The two of them remember it differently.",
+     "share": 0.452,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.07,
+      "village": 0.28,
+      "town": 0.55,
+      "city": 0.83,
+      "metropolis": 0.99
+     },
+     "cls": "B",
+     "fams": "relationship",
+     "ex": "The two of them remember it differently."
+    },
+    {
+     "rank": 30,
+     "tpl": "⟨N⟩ owes their place to ⟨N⟩ and has kept others from climbing the same way.",
+     "share": 0.452,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.07,
+      "village": 0.28,
+      "town": 0.55,
+      "city": 0.83,
+      "metropolis": 0.99
+     },
+     "cls": "B",
+     "fams": "relationship",
+     "ex": "Bao Chen owes their place to Fengyi Gao and has kept others from climbing the same way."
+    },
+    {
+     "rank": 31,
+     "tpl": "⟨N⟩ has one favour left to call in, and is saving it.",
+     "share": 0.448,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.07,
+      "village": 0.28,
+      "town": 0.54,
+      "city": 0.81,
+      "metropolis": 0.99
+     },
+     "cls": "BS",
+     "fams": "relationship,overview-desc",
+     "ex": "Fengyi Gao has one favour left to call in, and is saving it."
+    },
+    {
+     "rank": 32,
+     "tpl": "⟨N⟩ knows, and is watching for it.",
+     "share": 0.448,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.07,
+      "village": 0.28,
+      "town": 0.54,
+      "city": 0.81,
+      "metropolis": 0.99
+     },
+     "cls": "BS",
+     "fams": "relationship,overview-desc",
+     "ex": "Bao Chen knows, and is watching for it."
+    },
+    {
+     "rank": 33,
+     "tpl": "A third party has asked ⟨N⟩, quietly, whether ⟨N⟩ can be trusted.",
+     "share": 0.446,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.08,
+      "village": 0.22,
+      "town": 0.59,
+      "city": 0.81,
+      "metropolis": 0.97
+     },
+     "cls": "BS",
+     "fams": "overview-desc,relationship",
+     "ex": "A third party has asked Bao Chen, quietly, whether Saburo Guo can be trusted."
+    },
+    {
+     "rank": 34,
+     "tpl": "The answer took too long.",
+     "share": 0.446,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.08,
+      "village": 0.22,
+      "town": 0.59,
+      "city": 0.81,
+      "metropolis": 0.97
+     },
+     "cls": "BS",
+     "fams": "overview-desc,relationship",
+     "ex": "The answer took too long."
+    },
+    {
+     "rank": 35,
+     "tpl": "⟨N⟩ corrected ⟨N⟩ in public last month, and was right.",
+     "share": 0.446,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.06,
+      "village": 0.19,
+      "town": 0.57,
+      "city": 0.87,
+      "metropolis": 0.98
+     },
+     "cls": "BS",
+     "fams": "relationship,overview-desc",
+     "ex": "Byung Wang corrected Uto Huang in public last month, and was right."
+    },
+    {
+     "rank": 36,
+     "tpl": "⟨N⟩ vouched for ⟨N⟩ when nobody else would.",
+     "share": 0.446,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.06,
+      "village": 0.19,
+      "town": 0.57,
+      "city": 0.87,
+      "metropolis": 0.98
+     },
+     "cls": "B",
+     "fams": "relationship",
+     "ex": "Uto Huang vouched for Byung Wang when nobody else would."
+    },
+    {
+     "rank": 37,
+     "tpl": "⟨N⟩'s first post came from that word.",
+     "share": 0.444,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.06,
+      "village": 0.19,
+      "town": 0.57,
+      "city": 0.87,
+      "metropolis": 0.98
+     },
+     "cls": "B",
+     "fams": "relationship",
+     "ex": "Byung Wang's first post came from that word."
+    },
+    {
+     "rank": 38,
+     "tpl": "⟨N⟩ has taken on a client ⟨N⟩ turned away on principle.",
+     "share": 0.441,
+     "bySize": {
+      "thorp": 0.02,
+      "hamlet": 0.04,
+      "village": 0.22,
+      "town": 0.57,
+      "city": 0.81,
+      "metropolis": 0.98
+     },
+     "cls": "BS",
+     "fams": "relationship,overview-desc",
+     "ex": "Orla O'Connor has taken on a client Killian Fitzgerald turned away on principle."
+    },
+    {
+     "rank": 39,
+     "tpl": "The politeness continues, for now.",
+     "share": 0.439,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.09,
+      "village": 0.21,
+      "town": 0.41,
+      "city": 0.96,
+      "metropolis": 0.95
+     },
+     "cls": "BS",
+     "fams": "overview-desc,relationship",
+     "ex": "The politeness continues, for now."
+    },
+    {
+     "rank": 40,
+     "tpl": "⟨N⟩ and ⟨N⟩ deal with each other slowly and politely, each knowing one slip could ruin them both.",
+     "share": 0.439,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.09,
+      "village": 0.21,
+      "town": 0.41,
+      "city": 0.96,
+      "metropolis": 0.95
+     },
+     "cls": "B",
+     "fams": "relationship",
+     "ex": "Bakab Chi and Thunder Batab deal with each other slowly and politely, each knowing one slip could ruin them both."
+    },
+    {
+     "rank": 41,
+     "tpl": "⟨N⟩ has recently secured something that makes ⟨N⟩'s hold obsolete.",
+     "share": 0.438,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.09,
+      "village": 0.21,
+      "town": 0.41,
+      "city": 0.96,
+      "metropolis": 0.95
+     },
+     "cls": "BS",
+     "fams": "overview-desc,relationship",
+     "ex": "Thunder Batab has recently secured something that makes Bakab Chi's hold obsolete."
+    },
+    {
+     "rank": 42,
+     "tpl": "Half of the people ⟨N⟩ deals with first came through ⟨N⟩'s door.",
+     "share": 0.427,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.08,
+      "village": 0.25,
+      "town": 0.55,
+      "city": 0.79,
+      "metropolis": 0.89
+     },
+     "cls": "B",
+     "fams": "relationship",
+     "ex": "Half of the people Dietrich Becker deals with first came through Gunter Becker's door."
+    },
+    {
+     "rank": 43,
+     "tpl": "⟨N⟩ spent seven years at ⟨N⟩'s side.",
+     "share": 0.427,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.08,
+      "village": 0.25,
+      "town": 0.55,
+      "city": 0.79,
+      "metropolis": 0.89
+     },
+     "cls": "B",
+     "fams": "relationship",
+     "ex": "Dietrich Becker spent seven years at Gunter Becker's side."
+    },
+    {
+     "rank": 44,
+     "tpl": "A document ⟨N⟩ and ⟨N⟩ each believed only they possessed has turned up in someone else's hands.",
+     "share": 0.426,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.04,
+      "village": 0.15,
+      "town": 0.45,
+      "city": 0.93,
+      "metropolis": 0.98
+     },
+     "cls": "BS",
+     "fams": "overview-desc,relationship",
+     "ex": "A document Zafar ibn Ahmed and Uzma al-Dimashqi each believed only they possessed has turned up in someone else's hands."
+    },
+    {
+     "rank": 45,
+     "tpl": "Neither has ever been more than one favour ahead.",
+     "share": 0.426,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.07,
+      "village": 0.17,
+      "town": 0.42,
+      "city": 0.92,
+      "metropolis": 0.97
+     },
+     "cls": "B",
+     "fams": "relationship",
+     "ex": "Neither has ever been more than one favour ahead."
+    },
+    {
+     "rank": 46,
+     "tpl": "⟨N⟩ and ⟨N⟩ trade favours on a strict count.",
+     "share": 0.426,
+     "bySize": {
+      "thorp": 0,
+      "hamlet": 0.07,
+      "village": 0.17,
+      "town": 0.42,
+      "city": 0.92,
+      "metropolis": 0.97
+     },
+     "cls": "B",
+     "fams": "relationship",
+     "ex": "Rain Chi and Bakab Dzul trade favours on a strict count."
+    },
+    {
+     "rank": 47,
+     "tpl": "The balance between ⟨N⟩ and ⟨N⟩ has recently shifted.",
+     "share": 0.424,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.09,
+      "village": 0.14,
+      "town": 0.46,
+      "city": 0.89,
+      "metropolis": 0.95
+     },
+     "cls": "BS",
+     "fams": "relationship,overview-desc",
+     "ex": "The balance between Intisar ibn Ahmed and Widad ibn Ahmed has recently shifted."
+    },
+    {
+     "rank": 48,
+     "tpl": "They cooperate efficiently and neither trusts the other at all.",
+     "share": 0.424,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.09,
+      "village": 0.14,
+      "town": 0.46,
+      "city": 0.89,
+      "metropolis": 0.95
+     },
+     "cls": "B",
+     "fams": "relationship",
+     "ex": "They cooperate efficiently and neither trusts the other at all."
+    },
+    {
+     "rank": 49,
+     "tpl": "⟨N⟩ and ⟨N⟩ each hold information or resources the other needs.",
+     "share": 0.424,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.09,
+      "village": 0.14,
+      "town": 0.46,
+      "city": 0.89,
+      "metropolis": 0.95
+     },
+     "cls": "B",
+     "fams": "relationship",
+     "ex": "Intisar ibn Ahmed and Widad ibn Ahmed each hold information or resources the other needs."
+    },
+    {
+     "rank": 50,
+     "tpl": "⟨N⟩ has noticed; ⟨N⟩ has not, yet.",
+     "share": 0.424,
+     "bySize": {
+      "thorp": 0.01,
+      "hamlet": 0.09,
+      "village": 0.14,
+      "town": 0.46,
+      "city": 0.89,
+      "metropolis": 0.95
+     },
+     "cls": "BS",
+     "fams": "relationship,overview-desc",
+     "ex": "Widad ibn Ahmed has noticed; Intisar ibn Ahmed has not, yet."
+    }
+   ],
+   "repeatsTotal": 733892,
+   "distinctRepeatedTemplates": 8751,
+   "explained": {
+    "top10": 0.014,
+    "top20": 0.027,
+    "top50": 0.067
+   },
+   "explainedBestK": {
+    "top10": 0.014,
+    "top20": 0.027,
+    "top50": 0.067
+   }
+  }
+ },
+ "readsAs": {
+  "strict": {
+   "top20": [
+    {
+     "tpl": "Secret: Has been reading ⟨N⟩'s correspondence through an intermediary.",
+     "pairs": 15561,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 1,
+     "diffNotTown": 1
+    },
+    {
+     "tpl": "Secret: Was present when ⟨N⟩ did something they've never accounted for publicly.",
+     "pairs": 15167,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 1,
+     "diffNotTown": 1
+    },
+    {
+     "tpl": "Secret: Owes ⟨N⟩ a debt from before either of them held their current position: one that ⟨N⟩ has never formally called in",
+     "pairs": 15106,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 1,
+     "diffNotTown": 1
+    },
+    {
+     "tpl": "Secret: Knows something about ⟨N⟩ that ⟨N⟩ believes no one else knows, and has been deciding for months whether to use it",
+     "pairs": 14693,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 1,
+     "diffNotTown": 1
+    },
+    {
+     "tpl": "Someone keeps paying off their small debts around the place before they can, and has left no name.",
+     "pairs": 11117,
+     "ownSlot": false,
+     "ownSlotNotTown": false,
+     "diffAny": 0,
+     "diffNotTown": 0
+    },
+    {
+     "tpl": "They have promised the same order to two buyers, and both are due to collect on the same morning.",
+     "pairs": 10104,
+     "ownSlot": false,
+     "ownSlotNotTown": false,
+     "diffAny": 0,
+     "diffNotTown": 0
+    },
+    {
+     "tpl": "Wants Take on the work in the ⟨I⟩ that no one else wants, and do it without complaint.",
+     "pairs": 7604,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 0.91,
+     "diffNotTown": 0.91
+    },
+    {
+     "tpl": "Wants Be asked for an opinion by those who lead the ⟨I⟩, once, this season.",
+     "pairs": 7223,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 0.91,
+     "diffNotTown": 0.91
+    },
+    {
+     "tpl": "Two neighbours have each asked them to stand witness in the same dispute, on opposite sides.",
+     "pairs": 7048,
+     "ownSlot": false,
+     "ownSlotNotTown": false,
+     "diffAny": 0,
+     "diffNotTown": 0
+    },
+    {
+     "tpl": "Wants Bring the ⟨I⟩ a piece of news before anyone else does.",
+     "pairs": 7229,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 0.903,
+     "diffNotTown": 0.903
+    },
+    {
+     "tpl": "Wants Be in the room the next time the ⟨I⟩ must decide something that matters.",
+     "pairs": 6964,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 0.911,
+     "diffNotTown": 0.911
+    },
+    {
+     "tpl": "Their spouse has been making payments to someone every month for years, and will not say who.",
+     "pairs": 6807,
+     "ownSlot": false,
+     "ownSlotNotTown": false,
+     "diffAny": 0,
+     "diffNotTown": 0
+    },
+    {
+     "tpl": "Their son has been seen at night with people who do not work, and comes home with coin.",
+     "pairs": 6032,
+     "ownSlot": false,
+     "ownSlotNotTown": false,
+     "diffAny": 0,
+     "diffNotTown": 0
+    },
+    {
+     "tpl": "A family they look after has stopped answering the door, and the shutters have stayed closed for a week.",
+     "pairs": 6186,
+     "ownSlot": false,
+     "ownSlotNotTown": false,
+     "diffAny": 0,
+     "diffNotTown": 0
+    },
+    {
+     "tpl": "Their landlord has doubled the rent and will lower it only if they report on the family next door.",
+     "pairs": 5995,
+     "ownSlot": false,
+     "ownSlotNotTown": false,
+     "diffAny": 0,
+     "diffNotTown": 0
+    },
+    {
+     "tpl": "Wants Keep ⟨N⟩ from getting the thing they want most this season.",
+     "pairs": 5657,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 1,
+     "diffNotTown": 1
+    },
+    {
+     "tpl": "Wants Learn what ⟨N⟩ has been saying about them, and to whom.",
+     "pairs": 5730,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 1,
+     "diffNotTown": 1
+    },
+    {
+     "tpl": "Their apprentice has been talking to a rival, and came back with an offer to buy them out.",
+     "pairs": 5603,
+     "ownSlot": false,
+     "ownSlotNotTown": false,
+     "diffAny": 0,
+     "diffNotTown": 0
+    },
+    {
+     "tpl": "They found something hidden in a place it shouldn't be.",
+     "pairs": 5211,
+     "ownSlot": false,
+     "ownSlotNotTown": false,
+     "diffAny": 0,
+     "diffNotTown": 0
+    },
+    {
+     "tpl": "They haven't told anyone.",
+     "pairs": 5211,
+     "ownSlot": false,
+     "ownSlotNotTown": false,
+     "diffAny": 0,
+     "diffNotTown": 0
+    }
+   ],
+   "pooled": {
+    "pairs": 170248,
+    "diffAny": 0.577,
+    "diffNotTown": 0.577
+   },
+   "withOwnSlot": 10,
+   "withOwnSlotNotTown": 10
+  },
+  "signature": {
+   "top20": [
+    {
+     "tpl": "The seat is not in criminal hands.",
+     "pairs": 30100,
+     "ownSlot": false,
+     "ownSlotNotTown": false,
+     "diffAny": 0,
+     "diffNotTown": 0
+    },
+    {
+     "tpl": "Nobody at the head of the ⟨I⟩ answers to a criminal house, and no criminal power here is strong enough to push it.",
+     "pairs": 22523,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 0.853,
+     "diffNotTown": 0.853
+    },
+    {
+     "tpl": "No arcane practitioners on the rolls.",
+     "pairs": 16781,
+     "ownSlot": false,
+     "ownSlotNotTown": false,
+     "diffAny": 0,
+     "diffNotTown": 0
+    },
+    {
+     "tpl": "Wards, detection and counterspell are beyond this settlement.",
+     "pairs": 16781,
+     "ownSlot": false,
+     "ownSlotNotTown": false,
+     "diffAny": 0,
+     "diffNotTown": 0
+    },
+    {
+     "tpl": "Secret: Has been reading ⟨N⟩'s correspondence through an intermediary.",
+     "pairs": 15561,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 1,
+     "diffNotTown": 1
+    },
+    {
+     "tpl": "Secret: Was present when ⟨N⟩ did something they've never accounted for publicly.",
+     "pairs": 15167,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 1,
+     "diffNotTown": 1
+    },
+    {
+     "tpl": "Secret: Owes ⟨N⟩ a debt from before either of them held their current position: one that ⟨N⟩ has never formally called in",
+     "pairs": 15106,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 1,
+     "diffNotTown": 1
+    },
+    {
+     "tpl": "Secret: Knows something about ⟨N⟩ that ⟨N⟩ believes no one else knows, and has been deciding for months whether to use it",
+     "pairs": 14693,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 1,
+     "diffNotTown": 1
+    },
+    {
+     "tpl": "No deterrence beyond force.",
+     "pairs": 13674,
+     "ownSlot": false,
+     "ownSlotNotTown": false,
+     "diffAny": 0,
+     "diffNotTown": 0
+    },
+    {
+     "tpl": "⟨N⟩ has begun to act like someone who considers the debt paid.",
+     "pairs": 11831,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 1,
+     "diffNotTown": 1
+    },
+    {
+     "tpl": "Neither mentions it, and both know exactly how much is still owed.",
+     "pairs": 11509,
+     "ownSlot": false,
+     "ownSlotNotTown": false,
+     "diffAny": 0,
+     "diffNotTown": 0
+    },
+    {
+     "tpl": "⟨N⟩ has refused ⟨N⟩ a small favour for the first time in years.",
+     "pairs": 11283,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 1,
+     "diffNotTown": 1
+    },
+    {
+     "tpl": "⟨N⟩ owes ⟨N⟩ a large sum in coin, borrowed in a bad year and repaid in small amounts ever since.",
+     "pairs": 11433,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 1,
+     "diffNotTown": 1
+    },
+    {
+     "tpl": "⟨N⟩ owes ⟨N⟩ for an old kindness.",
+     "pairs": 11509,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 1,
+     "diffNotTown": 1
+    },
+    {
+     "tpl": "⟨N⟩ has offered to clear what is left of the debt in one payment.",
+     "pairs": 11363,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 1,
+     "diffNotTown": 1
+    },
+    {
+     "tpl": "⟨N⟩ would rather be repaid in favours.",
+     "pairs": 11363,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 1,
+     "diffNotTown": 1
+    },
+    {
+     "tpl": "⟨N⟩ is about to call it in.",
+     "pairs": 11432,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 1,
+     "diffNotTown": 1
+    },
+    {
+     "tpl": "⟨N⟩ nursed ⟨N⟩ through a winter fever when no one else would come.",
+     "pairs": 11160,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 1,
+     "diffNotTown": 1
+    },
+    {
+     "tpl": "⟨N⟩ owes ⟨N⟩ a great deal, and neither has ever said so aloud.",
+     "pairs": 11432,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 1,
+     "diffNotTown": 1
+    },
+    {
+     "tpl": "⟨N⟩ still owes the debt and still knows it.",
+     "pairs": 11160,
+     "ownSlot": true,
+     "ownSlotNotTown": true,
+     "diffAny": 1,
+     "diffNotTown": 1
+    }
+   ],
+   "pooled": {
+    "pairs": 285861,
+    "diffAny": 0.678,
+    "diffNotTown": 0.678
+   },
+   "withOwnSlot": 15,
+   "withOwnSlotNotTown": 15
+  }
+ },
+ "classes": {
+  "X label": 196754,
+  "B relationship": 82050,
+  "X service-row": 55697,
+  "B institution-desc": 45706,
+  "S hook": 41677,
+  "S desk-prose": 27239,
+  "S npc-goal": 26168,
+  "S npc-voice": 26107,
+  "S npc-secret": 26013,
+  "B defense-desc": 15613,
+  "X power-row": 14186,
+  "X econ-row": 13442,
+  "S overview-desc": 11406,
+  "S daily-moment": 8485,
+  "B tradition-desc": 7013,
+  "X npc-label": 6472,
+  "X caption(X teaser)": 6300,
+  "S headline": 5279,
+  "B history-event": 4837,
+  "B econ-state": 4125,
+  "S npc-situation": 3983,
+  "X tradition-row": 3692,
+  "B defense-force": 3384,
+  "X caption(X overview-label)": 2700,
+  "X caption(X power-row)": 2700,
+  "X caption(B power-desc)": 2379,
+  "B power-desc": 2358,
+  "B npc-constraint": 2262,
+  "X npc-field": 2243,
+  "B faith-line": 2187,
+  "B history-founding": 2162,
+  "X caption(B defense-desc)": 1877,
+  "B power-state": 1847,
+  "X caption(X institution-row)": 1800,
+  "X teaser": 1800,
+  "S quote": 1780,
+  "X magic-row": 1623,
+  "B history-tension": 1569,
+  "X crisis-row": 1293,
+  "X caption(X econ-row)": 1159,
+  "S crisis-desc": 1076,
+  "B outlook-desc": 957,
+  "X caption(X service-row)": 902,
+  "X caption(X foundations-row)": 900,
+  "B defense-state": 900,
+  "X caption(X outlook-row)": 900,
+  "X caption(X npc-group)": 900,
+  "X faith-row": 859,
+  "X institution-row": 625,
+  "X overview-label": 617,
+  "X resource-row": 559,
+  "X outlook-row": 548,
+  "X defense-row": 468,
+  "X foundations-row": 287,
+  "X caption(X daily-caption)": 221,
+  "X daily-caption": 221,
+  "X relationship-row": 216,
+  "X history-row": 202,
+  "X caption(X relationship-row)": 161,
+  "X caption(S headline)": 42,
+  "X caption(S overview-desc)": 40,
+  "X caption(B econ-state)": 31
+ },
+ "unruled": {},
+ "captions": 5043
+}
