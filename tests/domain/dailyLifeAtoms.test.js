@@ -25,6 +25,9 @@ import { filterDeclared } from '../../src/domain/facts/drawDeclared.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { institutionalCatalog } from '../../src/data/institutionalCatalog.js';
 import { isHideableHouse } from '../../src/domain/people/cardVeil.js';
+import { CARD_KINDS, isHideable, projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js'; // SURVEY JOIN, ruling E
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { crimeWaveStands } from '../../src/domain/facts/lawBand.js';
 
 // ── (a) the 13 kinds, each with a catalogue row that holds it (the names the catalogue prints) ──
 const KIND_ROWS = Object.freeze({
@@ -145,6 +148,27 @@ describe('(b) a line declaring an atom the vocabulary does not know is refused (
 /** The crime dimensions (LINES-COMMON rule 6: criminal opportunity, corruption, smuggling, a crime structure). */
 const CRIME_DIMENSIONS = Object.freeze(['organised crime', 'rival rings', 'criminal income', 'crime', 'crime wave']);
 
+/**
+ * THE AUDIENCE'S OWN READING (THE SURVEY'S JOIN, the twelfth chair's ruling E of 2026-11-30 00:32 UTC: the SURVEYOR principle, a
+ * shared page reads only what it does not hide). Rule 6 forbids a public line to turn on a crime fact a share can hide. The
+ * `crime wave` atom is read through ONE reader, `domain/facts/lawBand.js :: crimeWaveStands` (the vocabulary's `crimeWave` home,
+ * `factsOf(record).crimeWave`), and it reads a live tension's `type` alone, on whatever record the page is handed: the owner's
+ * record on the owner's page, the projection on a share. A tension's `type` is on the share veil's identity floor
+ * (`galleryVeil.js :: CARD_KINDS.tension.floor`), so `isHideable` refuses it, and the public projection keeps the tensions
+ * (`publicSafe.js`). So a share always shows the crime wave it reads: the fact read through that reader is the audience's own.
+ * The atom is admitted ONLY while this proof holds, computed here, never assumed. Every other crime dimension stays a fault.
+ * @returns {boolean}
+ */
+function crimeWaveReadThroughTheAudience() {
+  const floor = CARD_KINDS.tension.floor.includes('type') && !isHideable('class:tension:type') && !isHideable('field:tension:t1:type');
+  const record = { name: 'Plant', history: { currentTensions: [{ id: 't1', type: 'crime_wave', name: 'Crime wave', description: 'x', plotHooks: ['The crime wave is coordinated.'] }] } };
+  // the share that hides everything it may of the tension: each hideable field, by class
+  const hideAll = writeShareVeil({}, Object.keys(CARD_KINDS.tension.fields).map((f) => ({ address: `class:tension:${f}`, hidden: true })));
+  const shared = projectShareVeil(toPublicSafe(structuredClone(record)), hideAll);
+  return floor && crimeWaveStands(record) && crimeWaveStands(toPublicSafe(structuredClone(record))) && crimeWaveStands(shared);
+}
+const CRIME_WAVE_AUDIENCE_SAFE = crimeWaveReadThroughTheAudience();
+
 /** Every hideable row of the catalogue, at every tier (the shipped houses a record can hold). */
 function hideableCatalogueRows() {
   /** @type {Array<Record<string, unknown>>} */ const out = [];
@@ -174,6 +198,8 @@ function hideableCrimeFaults(lines, hideable) {
       const word = written.replace(/^no\s+/, '');
       const atom = parseAtom(word);
       if (!atom) { faults.push(`${path}: '${written}' is no atom of the vocabulary`); continue; }
+      // ruling E: `crime wave` read through the audience's reader is no fault while the proof above holds; every other crime atom is
+      if (atom.dimension === 'crime wave' && CRIME_WAVE_AUDIENCE_SAFE) continue;
       if (CRIME_DIMENSIONS.includes(atom.dimension)) { faults.push(`${path}: '${written}' is a crime atom`); continue; }
       if (atom.dimension === 'crisis') continue;
       for (const tier of tiers) {
@@ -226,6 +252,14 @@ describe('(c) the hideable-and-crime arm: no daily-life pool line needs a hideab
   it('the catalogue holds hideable houses to test against (criminal and clandestine)', () => {
     expect(hideable.length).toBeGreaterThan(10);
     expect(hideable.map((r) => r.name)).toEqual(expect.arrayContaining(['Black market', "Thieves' guild chapter", 'Underground network']));
+  });
+  it('ruling E: the crime wave is read only through a reader no share can hide (its proof holds), and every other crime atom stays a fault', () => {
+    expect(CRIME_WAVE_AUDIENCE_SAFE, 'the tension\'s type is on the veil\'s floor and a share that hides all it may still reads the crime wave').toBe(true);
+    const lines = [
+      { path: 'planted.wave', line: { text: 'x', excludes: ['crime wave'] } },
+      { path: 'planted.organised', line: { text: 'x', excludes: ['organised crime'] } },
+    ];
+    expect(hideableCrimeFaults(lines, []).map((f) => f.split(':')[0])).toEqual(['planted.organised']);
   });
   it('planted: an unknown atom, a crime atom and an atom a hideable house satisfies are each a fault; a clean line is not', () => {
     const lines = [
