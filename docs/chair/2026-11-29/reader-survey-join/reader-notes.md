@@ -19,6 +19,36 @@ are owed, none of which moves a page:
 NOTES (no ruling needed unless the chair wants one): the lighting census's three newly parked files are FINAL's and unnamed in the
 TIP; the `own` rule ignores polarity (one row of two atoms); my one `--no-verify` scratch commit (local, never pushed).
 
+## "JOIN TIP? 50dacb283", THE RE-JOIN ONTO THE LINE 8b450f0a5, THE MERGE ONLY (read 03:13 to 03:40 UTC on 2026-11-30 by `date -u`): THE MERGE STANDS
+
+THE CHAIR (02:49 and 03:14, chair e3cff299a recorded the df4a0d3b9 FINAL): read the merge 8253c6264 (parents df4a0d3b9 and
+8b450f0a5, CONFIRMED) and the register commits a79c25783, 0b087188f (50dacb283 is docs): the conflicts, the registers, the lint
+sweep against 8b450f0a5. Trees RJ (50dacb283), LN (8b450f0a5), K2 (df4a0d3b9), L (45e4e1f93).
+- THE CONFLICTS (CONFIRMED, `git merge-tree --write-tree df4a0d3b9 8b450f0a5`): three, all registers: `docs/content/wiring-census.json`,
+  `scripts/.observed-shape-readers-baseline.json`, `tests/lint/.lighting-census-baseline.json` (and `ruinFilterRoster.walker.test.js`
+  auto-merged). The merge commit differs from git's own merge ONLY in those three files: 0 lines in src, no file under scripts but
+  the register. The register commits move only the observed-shape and lighting registers and REJOIN-PROOF.md. The line itself
+  (45e4e1f93 → 8b450f0a5) moved exactly these three registers and `scripts/lib/observed-shape-baseline.mjs` (auto-merged, the
+  line's alone), so every other register is one side's.
+- EACH BY ITS OWN DOOR, THE SUM OF THE TWO SIDES (RJ = T + (LN − L), CONFIRMED):
+  | register | L 45e4e1f93 | LN 8b450f0a5 | T df4a0d3b9 | RJ 50dacb283 | the door on RJ |
+  |---|---|---|---|---|---|
+  | wiring `producerIndexFiles` | 1472 | 1474 | 1480 | **1482** = 1480 + 2 | `wiring-census.mjs --check` exit 0: 861 pools / 3192 variants / 169 rows / 7 stamped files (LN: 3183) |
+  | observed-shape findings | 2206 | 2208 | 2197 | **2199** = 2197 + 2 | the detector exit 0, "exactly matching the frozen inventory", on all four |
+  | the bank (`observedShapeBank.literal.js`) | 79 / 53 | 85 / 58 | 79 / 53 | **85 / 58** | the detector enforces 85 reads across 18 identities |
+  | lighting files / parked / credited / titles / suiteTitles | 3834 / 509 / 3325 / 32201 / 8964 | 3841 / 509 / 3332 / 32251 / 8993 | 3862 / 512 / 3350 / 32307 / 8991 | **3869 / 512 / 3357 / 32357 / 9020** | its walker green in the sweep below |
+  NO SHRINK-ONLY REGISTER ROSE beyond the sum: parked 512 as TABLE's (the line 509 → 509); the observed-shape rise is the line's own
+  governed +2 (its schema-47 migration).
+- THE LINT SWEEP AGAINST 8b450f0a5 (CONFIRMED, `rs/lintsweep.sh`, all of tests/lint in one named run each, two workers a tree,
+  03:14 to 03:39): RJ 236 files, 4 failed / 5 tests; LN 231 files, the SAME 4 files / 5 tests, the same details: proseComposed A0b
+  "20 ≤ 19"; readerShapeResolver "260 ≤ 256"; siteCoherenceRatchet ore 14 → 15, iron 2 → 1; proseCorpusBytes GZIP and RAW, the same
+  six rows, RJ over LN by defense +1,262 and economy +2,884 raw (the survey's deepening, named at the first verdict; the line's
+  124c adds no prose byte). The merge adds no lint red. The line carries FOUR tests/lint reds here, not three (readerShapeResolver).
+  (A memory kill fell during the four detector runs at 03:15; the one pool message in the sweeps is a writerReach worker's
+  termination timeout, and writerReach is not among the reds.)
+- NOT CHECKED: the whole suite (the four shards on 50dacb283); births and pages on the re-join (the merge moves nothing outside the
+  registers; 124c's own tests are the line's); the typecheck ratchets.
+
 ## THE FINAL ON df4a0d3b9 (judged 02:30 to 02:43 UTC on 2026-11-30 by `date -u`): THE JOIN STANDS
 
 THE CHAIR (01:59, chair aefbe1dab; it reached this seat at 02:30, after the FINAL on cc98b5598 below was sent, which the seat
