@@ -63,17 +63,25 @@ function describeSent(call) {
     theSecretText: text.includes(SECRET),
   };
 }
-async function mount({ shareDm, overrides, settlement = today(), isPublic = true }) {
+async function mount({ shareDm, overrides, settlement = today(), isPublic = true, reactive = false }) {
   galleryRef.updateCalls.length = 0; galleryRef.publishCalls.length = 0;
-  storeRef.current = { auth: { user: { id: 'u1' } }, updateSavedSettlement: vi.fn(), savedSettlements: [], campaigns: [] };
   const { default: ShareToGallery } = await import('../../src/components/ShareToGallery.jsx');
-  render(
-    <ShareToGallery
-      saveId="sb-1" isPublic={isPublic} publicSlug={isPublic ? 'rivermouth' : null} campaignState={{ phase: 'canon', eventLog: [], locks: {} }}
-      settlement={settlement} galleryTags={['town']} galleryShareDm={shareDm} galleryImportable={false}
-      galleryMemberOverrides={overrides}
-    />,
-  );
+  let props = {
+    saveId: 'sb-1', isPublic, publicSlug: isPublic ? 'rivermouth' : null, campaignState: { phase: 'canon', eventLog: [], locks: {} },
+    settlement, galleryTags: ['town'], galleryShareDm: shareDm, galleryImportable: false, galleryMemberOverrides: overrides,
+  };
+  let rerender = null;
+  // `reactive`: the parent re-renders the dialog from the store's saved entry after a save, as
+  // the three real mount sites do (DossierActionBand, SettlementDetail, GalleryDetail).
+  const updateSavedSettlement = vi.fn((_id, patch) => {
+    if (!reactive || !rerender || !patch) return;
+    props = { ...props,
+      ...(Object.prototype.hasOwnProperty.call(patch, 'gallery_share_dm') ? { galleryShareDm: patch.gallery_share_dm } : {}),
+      ...(Object.prototype.hasOwnProperty.call(patch, 'gallery_member_overrides') ? { galleryMemberOverrides: patch.gallery_member_overrides } : {}) };
+    rerender(<ShareToGallery {...props} />);
+  });
+  storeRef.current = { auth: { user: { id: 'u1' } }, updateSavedSettlement, savedSettlements: [], campaigns: [] };
+  ({ rerender } = render(<ShareToGallery {...props} />));
   if (isPublic) fireEvent.click(screen.getByRole('button', { name: /^manage gallery$/i }));
 }
 const nextCall = async (n) => { await waitFor(() => expect(galleryRef.updateCalls.length).toBeGreaterThanOrEqual(n)); return galleryRef.updateCalls[n - 1]; };
@@ -162,6 +170,26 @@ describe('the roads to a frozen copy', () => {
     await curateDone();
     record('R12 the DM share, curate Done, DM-wide copy held', describeSent(await nextCall(1)));
   });
+  for (const reactive of [true, false]) {
+    test(`R14 a DM share; the box UNTICKED and "Save gallery details"; then "Refresh snapshot now" (${reactive ? 'the parent re-renders from the saved entry' : 'the saved entry does NOT move'})`, async () => {
+      await mount({ shareDm: true, overrides: heldDmWide(), reactive });
+      toggleSwitch();
+      saveDetails();
+      const first = describeSent(await nextCall(1));
+      await waitFor(() => expect(storeRef.current.updateSavedSettlement).toHaveBeenCalled());
+      refresh();
+      record(`R14 DM share, untick + Save details, then Refresh (${reactive ? 'reactive parent' : 'stale prop'})`, { theSave: first, theRefresh: describeSent(await nextCall(2)) });
+    });
+    test(`R15 a public share; the box TICKED and "Save gallery details"; then "Refresh snapshot now" (${reactive ? 'the parent re-renders' : 'the saved entry does NOT move'})`, async () => {
+      await mount({ shareDm: false, overrides: heldPublic(), reactive });
+      toggleSwitch();
+      saveDetails();
+      const first = describeSent(await nextCall(1));
+      await waitFor(() => expect(storeRef.current.updateSavedSettlement).toHaveBeenCalled());
+      refresh();
+      record(`R15 public share, tick + Save details, then Refresh (${reactive ? 'reactive parent' : 'stale prop'})`, { theSave: first, theRefresh: describeSent(await nextCall(2)) });
+    });
+  }
   test('R13 the row\'s switch off, a DM-wide copy held, the box ticked (not saved), then curate Done', async () => {
     await mount({ shareDm: false, overrides: heldDmWide() });
     toggleSwitch();
