@@ -371,6 +371,25 @@ export function canonizeSavedSettlementImpl(get, set, id) {
  * @returns {Promise<{ changed: boolean, oldName: string|null, newName: string|null,
  *   touched: string[], modifiedSaveIds: string[] }>}
  */
+/**
+ * K4 (point 124b, the chair's ruling K4): carry the share veil's stored hides across a rename. A power's card id is minted
+ * from its name, so the rename re-keyed it and a hide made before it stopped hiding (K4-MEASURE). The carried overrides
+ * (`domain/display/veilRename.js`: the new key added, the old kept) are written by the app's own two writes, as the curate
+ * screen writes them (`hooks/useGalleryShareControls.js :: persistShare`): the store's row, then the owner's row in the
+ * cloud. The cloud write is not awaited by the rename; a refusal is reported in the console, and the store holds the
+ * carried hides, which the next share write sends.
+ * @param {Function} get @param {unknown} saveId @param {unknown} overrides @param {unknown} before
+ */
+async function carryShareVeil(get, saveId, overrides, before) {
+  const { carryVeilAcrossRename } = await import('../domain/display/veilRename.js');
+  const next = carryVeilAcrossRename(overrides, before, get().settlement);
+  if (next === overrides) return;
+  get().updateSavedSettlement?.(saveId, { gallery_member_overrides: next });
+  import('../lib/gallery.js')
+    .then(({ updateGalleryMetadata }) => updateGalleryMetadata(saveId, { memberOverrides: next }))
+    .catch((e) => { if (!/not configured/i.test(String(e?.message || ''))) console.warn('[rename] the share veil\'s carried hides were not written to the cloud:', e?.message || e); });
+}
+
 export async function renameFactionImpl(get, set, factionIndex, newName) {
   const idle = { changed: false, oldName: null, newName: null, touched: [], modifiedSaveIds: [] };
   const trimmed = String(newName || '').trim();
@@ -389,6 +408,10 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
   if (!resolved || resolved.currentName === trimmed) return idle;
   const oldName = resolved.currentName;
 
+  // K4 (point 124b): a share's stored hides are keyed on the power's name; the record before the rename is kept, only where
+  // the active save holds share overrides, so they can be carried to the new key below
+  const veilSave = (get().savedSettlements || []).find(s => s && s.id != null && String(s.id) === String(get().activeSaveId ?? '') && s.gallery_member_overrides);
+  const veilBefore = veilSave ? cloneJson(get().settlement) : null;
   /** @type {string[]} */
   let touched = [];
   // RAW save ids, not stringified: applyCosmeticRename matches with `===`, so a
@@ -400,7 +423,8 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
     // long as the roster has not moved under a concurrent write.
     const target = resolveFactionForRename(state.settlement, factionIndex);
     if (!target || target.currentName !== oldName) return;
-    const result = applyFactionRenameToSettlement(state.settlement, oldName, trimmed);
+    // POINT 124b K3 (A2): the DM's rename, and only it, writes down the power's kind beside the new name (`storeKind`)
+    const result = applyFactionRenameToSettlement(state.settlement, oldName, trimmed, { storeKind: true });
     if (!result.changed) return;
     touched = result.touched;
     const hostName = String(state.settlement?.name || '');
@@ -418,6 +442,7 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
   if (!touched.length) return idle;
 
   get().persistActiveSaveEdit?.();
+  if (veilSave && veilBefore) await carryShareVeil(get, veilSave.id, veilSave.gallery_member_overrides, veilBefore);
   // Read the finalized rows back out of the store rather than closing over the
   // Immer drafts: a draft is revoked the moment its producer returns, so
   // cloning one here would throw.

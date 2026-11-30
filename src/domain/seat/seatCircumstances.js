@@ -41,6 +41,7 @@
 import { FACTION_ARCHETYPES as A } from '../factionArchetypes.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { contestKindOf, isVeiledRow, SEAT_CIRCUMSTANCES } from './seatTable.js';
+import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored creditor verdict
 
 /**
  * ⭐ THE ONE DIAL: the contest's kind read (CS4) and its circumstance factors (CS5), lit together. DARK. The type is the
@@ -152,7 +153,7 @@ const READS = Object.freeze({
       || stress.has('succession_void') || stress.has('politically_fractured');
   },
   // the indebted stress, or an open power named for creditors
-  outside_debt: (_s, open, stress) => stress.has('indebted') || open.some((f) => /creditor/i.test(nameOf(f))),
+  outside_debt: (_s, open, stress) => stress.has('indebted') || open.some((f) => powerKindOf(f)?.dmCreditor ?? /creditor/i.test(nameOf(f))), // K3-2 (4): the stored verdict first
   // the occupied stress, or an open power carrying the `occupied` modifier
   occupation: (_s, open, stress) => stress.has('occupied') || open.some((f) => modifiersOf(f).includes('occupied')),
 });

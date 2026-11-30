@@ -13,6 +13,7 @@
  * Pure data transforms — no rng/Date.
  */
 import { stablePart } from './worldState.js';
+import { dmKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (5): the owner-only guild verdict
 import { GUILD_TUNING } from '../corruption.js';
 import { detExp } from '../../kernel/detMath.js';
 import { clamp01 } from '../../kernel/math.js';
@@ -23,7 +24,9 @@ const CRIMINAL_NAME_RE = /thieves|criminal|gang|smuggl|fence|black\s*market|unde
  *  hall's birth name AS ITS OLD NAME READ, through the one home (`data/boughtHallNames.js`), so a new metropolis's "Senate"
  *  is floored and capped as an old "Shadow Senate" was (the two council halls' old names never matched, and their new names
  *  do not); STRICT (RULING C1B-2 (1)): only a row whose own category is criminal, never one the record marks as the user's own. @param {{ faction?: unknown, name?: unknown }} f @returns {boolean} */
-const isGuildRow = (f) => {
+export const isGuildRow = (f) => { // exported for its K3-2 (5) test (POINT 124b)
+  const stored = dmKindOf(f)?.guild; // POINT 124b K3-2 (5): the DM's rename stored the old name's answer
+  if (typeof stored === 'boolean') return stored;
   const oldName = boughtHallOldNameOfCriminalRow(f);
   return CRIMINAL_NAME_RE.test(String(f.faction || f.name || '')) || (oldName !== null && CRIMINAL_NAME_RE.test(oldName));
 };

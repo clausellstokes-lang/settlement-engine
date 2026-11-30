@@ -46,6 +46,8 @@ import { STRESS_INSTITUTION_EFFECTS } from '../../data/stressInstitutionEffects.
 import { filterDeclared } from '../../domain/facts/drawDeclared.js';
 import { factsOf } from '../../domain/facts/factsOf.js';
 import { rulerKindOfLabel } from '../../domain/facts/rulerKindLabel.js'; // the leaf (rulerKind.js is pinned lazy)
+import { powerKindOf } from '../../domain/facts/powerKind.js'; // R2: the governing row's stored ruler kind
+import { governingFactionOf } from '../../domain/rulingPower.js';
 import { governingNameOf, powerNameOf } from '../../domain/people/cardPowers.js';
 import { criminalPowersOf } from '../../domain/people/allegiance.js';
 import { membersByRank, membershipIn, powerOrderOf, powersByRankOf } from '../../domain/people/membership.js';
@@ -147,7 +149,7 @@ function placeOf(settlement, cards, relationships, worldLaw) {
   /** @type {ReturnType<typeof factsOf> | null} */ let facts = null;
   const order = powerOrderOf(record);
   const governing = governingNameOf(record);
-  const lordly = rulerKindOfLabel(rec(settlement.powerStructure).government) === 'lord';
+  const lordly = lordlyOf(settlement);
   /** the underworld's powers, by name (`domain/people/allegiance.js :: criminalPowersOf`, the goals' own reading) */
   const underworld = new Set(criminalPowersOf(record).map((x) => powerNameOf(x)));
   /** @type {Map<string, Set<string>>} */
@@ -172,6 +174,15 @@ function placeOf(settlement, cards, relationships, worldLaw) {
   };
 }
 /** @typedef {ReturnType<typeof placeOf>} Place */
+
+/** The place is a lord's (`placeOf`'s `lordly`), exported for its test. @param {Rec} settlement @returns {boolean} */
+export function lordlyOf(settlement) {
+  // R2 (the chair's ruling (4) of 20:17 UTC on 2026-11-29): the governing row's stored ruler kind first (facts/rulerKind.js ::
+  // rulerKindOf's reading; that module is pinned lazy, so it is read here through the leaf), else the label
+  const kind = powerKindOf(governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (settlement)));
+  const ruler = kind && kind.ruler !== undefined ? kind.ruler : rulerKindOfLabel(rec(settlement.powerStructure).government);
+  return ruler === 'lord';
+}
 
 /** The card is first of the governing power. @param {Rec} card @param {Place} place */
 const isHead = (card, place) => !!place.governing && membershipIn(card, place.governing)?.rank === 1;

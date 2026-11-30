@@ -57,6 +57,9 @@ import { canonStressors } from './canonicalAccessors.js';
 import { foodLedger } from './foodLedger.js';
 import { institutionIsLawOrder } from './institutionClassify.js';
 import { governanceLedger } from './governanceLedger.js';
+import { governingFactionOf } from './rulingPower.js';
+import { storedFormOf } from './facts/powerKind.js';
+import { orderOfLabel } from './seat/formPatterns.js';
 import { magicLedger } from './magicLedger.js';
 import { healingLedger } from './healingLedger.js';
 import { defenseLedger } from './defenseLedger.js';
@@ -864,8 +867,8 @@ function deriveEconomicCapacity(s) {
 // theocracy, monarchy/lordship) lift law_order; anarchic / weakly-governed forms
 // (communes, free cities, peasant/frontier governance) lower it. A government
 // string absent from BOTH lists contributes nothing.
-const LAWFUL_GOVERNMENT_PATTERN = /autocra|authoritarian|militar|junta|despot|tyrann|imperial|monarch|lordship|theocra|magocra|ecclesiastical|magistrat/i;
-const ANARCHIC_GOVERNMENT_PATTERN = /anarch|commune|free city|free council|peasant|frontier|lawless|warlord|failed/i;
+// The two patterns live in seat/formPatterns.js (POINT 124b R8: one home with the writer of a renamed seat's stored form), read
+// through orderOfLabel; a renamed governing power answers by its stored `kind.form.order` first.
 // (Law-and-order institution classification lives in domain/institutionClassify.js
 // as the id-first, rename-proof institutionIsLawOrder — used below.)
 
@@ -895,12 +898,14 @@ function deriveLawOrder(s) {
   // forms cede it. Read the persisted government TYPE string (powerGenerator
   // returns it on powerStructure.government).
   const governmentLabel = String(s?.powerStructure?.government || s?.config?.government || '');
+  // R8 (READER 124b; the chair's ruling (3), 20:17 UTC on 2026-11-29): the stored verdict of the old label, else the label's
+  const order = storedFormOf(governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (s)))?.order ?? orderOfLabel(governmentLabel);
   if (governmentLabel) {
-    if (LAWFUL_GOVERNMENT_PATTERN.test(governmentLabel)) {
+    if (order === 'lawful') {
       score += 8;
       push(contributors, 'powerStructure.government', 'authoritarian', +8,
         `${governmentLabel} concentrates authority and enforces order.`);
-    } else if (ANARCHIC_GOVERNMENT_PATTERN.test(governmentLabel)) {
+    } else if (order === 'anarchic') {
       score -= 8;
       push(contributors, 'powerStructure.government', 'anarchic', -8,
         `${governmentLabel} disperses authority, leaving order loosely held.`);

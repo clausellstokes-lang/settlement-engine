@@ -55,6 +55,7 @@ import { isCriminalInstitution } from '../corruption.js';
 import { BACKS_SEPARATOR, formatBacksValue, parseBacksValue } from '../userEditLines.js';
 import { backingRowFor } from '../../data/institutionBacking.js';
 import { FACE_SEAT, faceOfInstitution, familyOfInstitution, isFabricInstitution } from '../../data/institutionalCatalog.js';
+import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored craft verdict
 
 /**
  * The four reasons a house stands behind a power:
@@ -149,7 +150,7 @@ const alignedWhy = (arch) => ALIGNED_BASIS[arch] || ALIGNED_BASIS[A.OTHER];
  * @param {SupportFaction} faction @returns {string}
  */
 export function backingArchetypeOf(faction) {
-  if (/craft|artisan/i.test(nameOf(faction) || '')) return A.CRAFT;
+  if (powerKindOf(faction)?.craftPower ?? /craft|artisan/i.test(nameOf(faction) || '')) return A.CRAFT; // K3-2 (4): the stored verdict first
   const arch = factionArchetype(faction);
   return arch === A.CIVIC ? A.GOVERNMENT : arch;
 }

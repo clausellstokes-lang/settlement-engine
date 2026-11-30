@@ -429,6 +429,7 @@ export default function SettlementDetail({
         await generateSettlementPDF(currentSettlement, {
           ...exportOpts,
           isFounder: liveStore.isFounder?.() ?? false,
+          customTraditions: liveStore.customContent?.traditions ?? null,
         });
       }
       liveStore.markExported?.();

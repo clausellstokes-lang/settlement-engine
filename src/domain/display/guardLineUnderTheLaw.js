@@ -187,12 +187,9 @@ export function safetyLineAsPrinted(text, record) {
 // finished record names the families (the powers are drawn after the safety profile, so the draw cannot know), the no-watch
 // and quarrel lines name no party: the party's words become words every place bears ("the neighbours", "the heads of
 // households"), nothing else changed. The stored line and the table's keys stay as drawn. ───
-import { FACTION_DESCRIPTORS, FACTION_DESCRIPTORS_EXTRA } from '../../data/powerData.js';
-
-/** The words that name the families as a party on the record (the audit's own reading, `lowFamiliesI.mjs`, by whole words). */
-const FAMILIES_NAMED = /\b(?:famil(?:y|ies)|nobles?|nobility|clans?|elders?)\b/i;
-/** The noble pool's own names (`powerData.js`, the engine's): a power drawn from it is the families' kind. */
-const NOBLE_NAMES = Object.freeze(new Set([...FACTION_DESCRIPTORS.noble, ...FACTION_DESCRIPTORS_EXTRA.noble]));
+// The words that name the families as a party (the audit's own reading, `lowFamiliesI.mjs`, by whole words) and the noble
+// pool's own names: their home is the power-kind leaf (POINT 124b K3), whose writer reads a power's name by the same rule.
+import { FAMILIES_NAMED, NOBLE_NAMES, powerKindOf } from '../facts/powerKind.js';
 /** The old families' lines (the drawn line, `GUARD_LAW_SIBLINGS`'s first key, and its twin under Collapsed) and their twins naming no party. */
 const FAMILIES_UNHELD = Object.freeze([
   Object.freeze(['There is no watch. The old families keep the peace, and anyone who breaks it answers to all the neighbours at once; when the families fall out among themselves, nobody keeps it.',
@@ -223,16 +220,27 @@ const OLDEST_UNHELD = Object.freeze([
 function familiesHeldOf(record) {
   const r = /** @type {{ powerStructure?: { factions?: unknown[], recentConflict?: unknown }, conflicts?: unknown, history?: { currentTensions?: unknown }, stress?: unknown } | null | undefined} */ (record);
   const factions = Array.isArray(r?.powerStructure?.factions) ? r.powerStructure.factions : [];
-  const names = factions.map((f) => /** @type {{ faction?: unknown } | null} */ (f)?.faction);
+  // POINT 124b K3 (A4): a power the DM renamed answers by the kind its old name read as (`facts/powerKind.js`), ORed in;
+  // R2 (19:31 UTC on 2026-11-29): and by it ALONE: its current name is read nowhere below, nor in the prose that carries it
+  const renamed = factions.filter((f) => powerKindOf(f) !== null);
+  if (renamed.some((f) => powerKindOf(f)?.families === true)) return true;
+  const bornRows = factions.filter((f) => !renamed.includes(f));
+  const names = bornRows.map((f) => /** @type {{ faction?: unknown } | null} */ (f)?.faction);
   if (names.some((n) => typeof n === 'string' && NOBLE_NAMES.has(n))) return true;
+  /** @type {string[]} */
+  const renamedNames = [];
+  for (const f of renamed) { const n = /** @type {{ faction?: unknown } | null} */ (f)?.faction; if (typeof n === 'string' && n !== '') renamedNames.push(n); }
   // the fields a tension states of the place, by name (a list, as the whole-tension read before it named none)
   const said = ['description', 'specificIssue', 'factions', 'lastingEffects'];
   const raw = r?.history?.currentTensions;
   const tensions = Array.isArray(raw)
     ? raw.map((t) => (t && typeof t === 'object' ? said.map((k) => /** @type {Record<string, unknown>} */ (t)[k]) : t))
     : raw;
-  const held = JSON.stringify([names, r?.conflicts, tensions, r?.stress, r?.powerStructure?.recentConflict]);
-  return FAMILIES_NAMED.test(held ?? '');
+  const held = JSON.stringify([names, r?.conflicts, tensions, r?.stress, r?.powerStructure?.recentConflict]) ?? '';
+  // the cascade wrote a renamed power's new name into the prose: those words are the DM's name, not the place's families
+  let unnamed = held;
+  for (const n of renamedNames) unnamed = unnamed.split(JSON.stringify(n).slice(1, -1)).join(' ');
+  return FAMILIES_NAMED.test(unnamed);
 }
 
 /** @param {string} text @param {unknown} record @returns {string} */

@@ -1,0 +1,81 @@
+# THE MERGE OF 124c (the chair's word of 02:24 UTC on 2026-11-30): 8b450f0a5 (lane/join-2026-11-14, 124c landed) into lane/stack-124-rename-wip-2026-11-28 at 12f70f4ca; recorded Mon Nov 30 04:04:08 UTC 2026.
+
+## The conflicts, each settled (the merge commit's message)
+- src/domain/townRename.js: the head comment only. 124c's bullets (the campaign's stores, the event log) and its rename-back sentence taken; this lane's K2-8 (a) named-limit paragraph (6767b2dd2; in neither the base d41511438 nor 8b450f0a5) kept after it. No code conflicted.
+- docs/content/wiring-census.json (producerIndexFiles 1476 | 1474) and tests/lint/.lighting-census-baseline.json: the line's copies taken; each re-taken by its own door.
+- Auto-merged both ways: people/seatKeeper.js, people/seatKeeperDisplay.js, store/settlementRenameHelpers.js (renameFactionImpl unchanged by 124c).
+
+## The registers, each by its own door
+- lighting census 45a6ba0c7: files 3,841 -> 3,847 (the lane's six test files), credited 3,332 -> 3,338, titles 32,251 -> 32,306; the walker plainly after 34 of 34.
+- wiring census cd57d136b: stamp only (--dry: ROWS that would move 0), producerIndexFiles 1474 -> 1478; --check exit 0.
+
+## What the merge moves, measured
+- Births: 1,800 of 1,800 byte-equal at 12f70f4ca to ec7609175's (the born record's sha1).
+- 124c's page changes reach the born and renamed pages alike (K10: a name that holds its role in brackets; K5: a capital in any script). The births they can reach, by a scan of every born record: K10 128, K5 180, either 277.
+- R4 AT THE MERGE on those 277 plus 23 others (300; tools/r4f-harness.jsx, the same as R4): 300 births, 1735 powers renamed, owner 1018 lines (257 pages), shared 32 lines (29 pages); RESIDUAL 0; classes {"the doubled article (pre-existing, READER 124b's list)": 440, "the name itself (its number and article)": 559, "the shared page's leaderless line (ruled 05:37)": 2, "A15 the conflict-hook pick (LIMIT until W-10)": 18, "A5 the door id stays on the name": 14, "A30 the honorific pick (LIMIT until W-10)": 4, "the Tonight want's 18-word cap (the name itself)": 13}.
+- Against ec7609175's R4 lines for the same seeds: pages and names equal on 270 of 300; the 30 others are all K10/K5 births (none of the 23 controls), in {"owner/PDF/headlines": 11, "owner/Foundry/NPC Quick Reference": 11, "owner/Systems/Power": 24, "owner/PDF/printProse": 17, "share/Systems/Power": 24}: 124c's K10 drops the doubled role on both sides alike (e.g. 'Itzel Hau (the alewife), the alewife, second of ...' -> 'Itzel Hau (the alewife), second of ...'), the rename's own change still the name.
+- Stored kinds: equal to ec7609175's with the law read as its class (9385512e5: faith.law is a class, 0 -> 'centre').
+
+## The gates at the merge (cd57d136b; 6d050bd79 for proseWiringCensus)
+- typecheck:ratchet 167 (ceiling 167) exit 0; typecheck:domain:strict 1113 (ceiling 1113) exit 0; check-observed-shape-readers exit 0; check-writer-reach exit 0; wiring-census --check exit 0.
+- The walker and the kind tests (powerKindNameReads, powerKindKeepsOnRename, formVerdicts): 46 of 46.
+- tests/lint whole: 8b450f0a5 4 files failed (proseComposed A0b; proseCorpusBytes GZIP and RAW; siteCoherenceRatchet C1); cd57d136b the same four plus proseWiringCensus 5b (the lane's: holderTable.js's two religionState.js cites, cured 6d050bd79, 79 of 79). The four, each alone on both trees: the same tests by name and the same figures.
+- The 41 test files that import the rename modules (store/settlementRenameHelpers, townRename, factionRename, seatKeeper): 3 red under load, editDeclarations green alone (6 of 6); generationWorkerLazy (the ceiling, red at 912d98302) and editCorpusRatchet (pre-existing) as before.
+
+## The size (results/R-sizes-cause.txt): against the line +5,721 / +2,023 / +1,634, ABOVE the signed figure; it is all of 124b over the line (912d98302's part plus the reopened lane's +2,393 / +938 / +690).
+
+## Citations by line that the lane's insertions moved, NOT re-pointed (comments and records outside the manifest; for the chair): each 'file:line', what the cited line held at 912d98302, where that text now stands
+- src/domain/institutions/institutionTable.js:127 cites rulingPower.js:224 (held '* marker counts (by stable roster position/id) distinguishes'; now at [225])
+- src/domain/worldPulse/religionState.js:734 cites religionLegitimacy.js:54 (held "// 'peacelike' is deriveTemper's spelling (deityAxes); 'peac"; now at [56])
+- src/domain/undercity/colonization.js:56 cites causalState.js:380 (held '* the walled bonus whether or not a single wall stood.'; now at [383])
+- src/domain/undercity/colonization.js:378 cites causalState.js:306 (held '// ── Condition polarity + wall detection ──────────────────'; now at [309])
+- src/domain/undercity/monotoneComponents.js:426 cites causalState.js:380 (held '* the walled bonus whether or not a single wall stood.'; now at [383])
+- src/domain/townMap/arch/conditionGrammar.js:73 cites causalState.js:369 (held '}'; now at [356, 372, 545])
+- src/domain/townMap/arch/conditionGrammar.js:102 cites rulingPower.js:225 (held '* invisible transfer without making a display-name edit look'; now at [226])
+- src/domain/townMap/arch/conditionGrammar.js:104 cites rulingPower.js:214 (held '|| null;'; now at [215])
+- tests/lint/observedShapeReaders.walker.test.js:57 cites rulingPower.js:225 (held '* invisible transfer without making a display-name edit look'; now at [226])
+- tests/property/faithUnseatingDormancyFence.test.js:21 cites religionState.js:649 (held '...(simulationRules?.faithUnseatingEnabled === true && Array'; now at [652])
+- tests/domain/mandateTemperReach.test.js:87 cites religionLegitimacy.js:54 (held "// 'peacelike' is deriveTemper's spelling (deityAxes); 'peac"; now at [56])
+- tests/domain/occupationLiberationUninstall.test.js:238 cites rulingPower.js:402 (held "election:    'Stable: a fresh mandate, still finding its foo"; now at [403])
+- scripts/mutation-coverage-manifest.json:26 cites rulingPower.js:225 (held '* invisible transfer without making a display-name edit look'; now at [226])
+- docs/content/RECEIPT_POOLS_DOSSIER_STATE.md:2908 cites causalState.js:300 (held 'if (hit) return hit;'; now at [288, 303])
+- docs/content/RECEIPT_POOLS_DOSSIER_STATE.md:4027 cites causalState.js:300 (held 'if (hit) return hit;'; now at [288, 303])
+# (the two holderTable.js cites are the walker-guarded ones, re-pointed in 6d050bd79 and not listed; several of these cites already named another line's text at 912d98302: the list says only where the text they then named now stands)
+
+## THE CHAIR'S RULING on the moved citations (04:27 UTC, its message): src/ and tests/ re-pointed in ONE commit; the docs records stay as written. Re-pointed (each before -> after; the target confirmed by the seven lines around the cited one at 912d98302 matching at the new address; institutionTable.js's is a table `cite:` string, the rest comments):
+- src/domain/institutions/institutionTable.js:127  rulingPower.js:224-230 -> rulingPower.js:225-231
+- src/domain/worldPulse/religionState.js:734  religionLegitimacy.js:54 -> religionLegitimacy.js:56
+- src/domain/undercity/colonization.js:56  causalState.js:380 -> causalState.js:383
+- src/domain/undercity/colonization.js:378  causalState.js:306 -> causalState.js:309
+- src/domain/undercity/monotoneComponents.js:426  causalState.js:380 -> causalState.js:383
+- src/domain/townMap/arch/conditionGrammar.js:73  causalState.js:369 -> causalState.js:372
+- src/domain/townMap/arch/conditionGrammar.js:102  rulingPower.js:225 -> rulingPower.js:226
+- src/domain/townMap/arch/conditionGrammar.js:104  rulingPower.js:214 -> rulingPower.js:215
+- tests/lint/observedShapeReaders.walker.test.js:57  rulingPower.js:225 -> rulingPower.js:226
+- tests/property/faithUnseatingDormancyFence.test.js:21  religionState.js:649 -> religionState.js:652
+- tests/domain/mandateTemperReach.test.js:87  religionLegitimacy.js:54 -> religionLegitimacy.js:56
+- tests/domain/occupationLiberationUninstall.test.js:238  rulingPower.js:402 -> rulingPower.js:403
+- NOT re-pointed: scripts/mutation-coverage-manifest.json:26 (a register, neither src/ nor tests/); docs/content/RECEIPT_POOLS_DOSSIER_STATE.md:2908 and :4027 (docs records, history).
+
+## THE REGISTER ROW (the chair's word of 04:33 UTC): scripts/mutation-coverage-manifest.json, by its own door
+- Its door: a row-keyed register (scripts/implementation-packets.mjs :: ROW_KEYED_REGISTERS) moved by editing its row, proved by
+  tests/lint/mutationCoverageManifest.test.js (its last two moves, fda119bda and c5845b771, so). No writer script exists.
+- The row `rationales["observed-shape-readers-controls-executed-2026-08-07"]`: "TCD-1 at src/domain/rulingPower.js:225" -> ":226"
+  (the text it named at 912d98302 now stands one line lower). The test: 10 of 10 before, 10 of 10 after.
+- FOUND, NOT MOVED: TCD-1's cite was already stale before this lane. The `faction?.id` read it describes stood at rulingPower.js:236
+  at 8b450f0a5 and :259 at 912d98302, and stands at :260 now; 225 named a comment line on every tree. The same holds for the TCD-1
+  comment in tests/lint/observedShapeReaders.walker.test.js:57 (re-pointed 225 -> 226 in f4049080b). For the chair: point both at :260?
+
+## TCD-1 RE-POINTED BY MEANING (the chair's ruling of 04:44 UTC: "a citation names the read, not the line number it once had")
+- The faction?.id read TCD-1 describes: rulingPower.js:236 at 8b450f0a5, :259 at 912d98302, :260 now (and at 71c9d87b2, whose edit of
+  rulingPower.js keeps its line count). The cite named :225 on every tree (a comment line), then :226 after 522ff930b / f4049080b.
+- scripts/mutation-coverage-manifest.json, the row rationales["observed-shape-readers-controls-executed-2026-08-07"], by its door
+  (the row edited, its test): ":226" -> ":260"; tests/lint/observedShapeReaders.walker.test.js:57 (comment): ":226" -> ":260".
+
+## TCD-1 RE-RULED (the chair's re-ruling of 05:10 UTC, which crossed 89830a326): a HISTORY cite keeps its sha's line and names it
+- TCD-1 records what the instrument REPORTED at eca65c8a, where rulingPower.js:225 holds `faction?.id` (checked: `git show
+  eca65c8a:src/domain/rulingPower.js`, line 225). So :226 (f4049080b / 522ff930b) and :260 (89830a326) both misstated it.
+- Both cites now read `rulingPower.js:225 at eca65c8a`: the manifest row (by its door, its test 10 of 10; the sentence "It reported
+  ALL THREE: TCD-1 at src/domain/rulingPower.js:225 at eca65c8a") and tests/lint/observedShapeReaders.walker.test.js:57.
+- THE RULE from now on (the chair's): a cite that records an instrument's report at a named sha keeps that sha's line and names the
+  sha; only live addresses are re-pointed.

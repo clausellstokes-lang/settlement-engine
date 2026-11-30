@@ -1,0 +1,11 @@
+import json,collections,sys
+for f in sys.argv[1:]:
+  rows=[json.loads(l) for l in open(f)]
+  err=sum('error' in r for r in rows); out=[(r['seed'],o) for r in rows if 'outside' in r for o in r['outside']]
+  links=collections.Counter()
+  for r in rows:
+    for k,v in (r.get('links') or {}).items(): links[k]+=v
+  print(f.split('/')[-1],'rows',len(rows),'errors',err,'moved speakers',sum(r.get('moved',0) for r in rows),'roots',sum(r.get('roots',0) for r in rows),'OUTSIDE',len(out),'links',dict(links))
+  for o in out[:5]: print('   ',o)
+  for r in rows:
+    if 'error' in r: print('  ERR',r['seed'],r['error'][:200]); break

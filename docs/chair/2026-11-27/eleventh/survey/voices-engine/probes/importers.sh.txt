@@ -1,0 +1,2 @@
+# importers.sh DIR CHUNKPREFIX : the chunks that STATICALLY import CHUNKPREFIX-*.js (import statements only, not preload maps)
+cd "$1" && f=$(ls $2-*.js | head -1) && grep -l -E "(from|import)\s*\"\./$f\"" *.js | sed 's/-[A-Za-z0-9_-]*\.js$//' | sort

@@ -1,0 +1,48 @@
+// THE REACH OF `kind` (RENAME-BUILD 3; scratch, excluded from git; the chair's (3) of 20:40 UTC on 2026-11-29): every power of the
+// birth renamed through the store; on every road (the public share, the DM share, each with every power's card hidden in turn),
+// a stored kind is served only on a row of powerStructure.factions that road serves.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+import { createSettlementSlice } from '../../src/store/settlementSlice.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { nameOf } from '../../src/domain/rulingPower.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { projectShareVeil, writeShareVeil, CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const ADJ = ['Ashen', 'Cobalt', 'Umber', 'Vellum', 'Saffron', 'Pewter', 'Russet', 'Sable', 'Ochre', 'Indigo', 'Hazel', 'Tawny', 'Slate', 'Amber', 'Briar', 'Cinder', 'Dusk', 'Fallow', 'Gilt', 'Heron'];
+const stub = () => ({ auth: { user: null, tier: 'free', loading: false }, config: { settType: 'town' }, institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {}, customContent: {}, importedNeighbour: null, campaigns: [], campaignsLoaded: true, isTierAllowed: () => true, canSave: () => true, maxSaves: () => 50, setPurchaseModalOpen: () => {} });
+/** every place a stored kind sits in a document, by path */
+function kindPaths(doc) { const out = []; const walk = (v, p) => { if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${p}[${i}]`)); else if (v && typeof v === 'object') { if (v.kind && typeof v.kind === 'object' && typeof v.kind.families === 'boolean') out.push(p); for (const [k, x] of Object.entries(v)) walk(x, p ? `${p}.${k}` : k); } }; walk(doc, ''); return out; }
+const onRow = (p) => /^powerStructure\.factions\[\d+\]$/.test(p);
+it('reach', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8')); const step = Number(process.env.STEP || 1);
+  for (let n = Number(process.env.FROM || 0); n < plan.length; n += step) { const row = plan[n]; const o = { seed: row.seed, size: row.size };
+    try {
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const store = create(immer((...a) => ({ ...stub(), ...createSettlementSlice(...a) })));
+      store.setState((s) => { s.settlement = clone(born); s.savedSettlements = []; s.activeSaveId = null; s.phase = 'draft'; s.eventLog = []; s.systemState = {}; });
+      const k = (born.powerStructure?.factions || []).length;
+      for (let i = 0; i < k; i += 1) await store.getState().renameFaction(i, `The ${ADJ[i % 20]} ${['Compact', 'Accord', 'Concord'][Math.floor(i / 20) % 3]}`);
+      const rec = clone(store.getState().settlement);
+      o.ownerKinds = kindPaths(rec).length; o.ownerOffRow = kindPaths(rec).filter((p) => !onRow(p));
+      const roads = { public: (v) => projectShareVeil(toPublicSafe(clone(rec), { full: false, memberOverrides: v }), v), dm: (v) => projectShareVeil(toPublicSafe(clone(rec), { full: true, memberOverrides: v }), v) };
+      o.roads = {};
+      for (const [road, serve] of Object.entries(roads)) {
+        const r = { plain: { kinds: 0, offRow: [] }, hidden: { cards: 0, rowServed: 0, kindOffRow: 0, kindServedWithRow: 0 } };
+        const doc = serve(null); const ps = kindPaths(doc); r.plain.kinds = ps.length; r.plain.offRow = ps.filter((p) => !onRow(p));
+        for (const f of rec.powerStructure.factions || []) {
+          if (!f?.kind) continue; r.hidden.cards++;
+          const veil = writeShareVeil(null, [{ address: `card:faction:${CARD_KINDS.faction.idOf(f)}`, hidden: true }]);
+          const d = serve(veil); const served = (d.powerStructure?.factions || []).find((x) => nameOf(x) === nameOf(f));
+          if (served) { r.hidden.rowServed++; if (served.kind) r.hidden.kindServedWithRow++; }
+          r.hidden.kindOffRow += kindPaths(d).filter((p) => !onRow(p)).length;
+        }
+        o.roads[road] = r;
+      }
+    } catch (e) { o.error = String(e?.message || e).slice(0, 300); }
+    appendFileSync(process.env.OUT, JSON.stringify(o) + '\n'); }
+}, 7_200_000);

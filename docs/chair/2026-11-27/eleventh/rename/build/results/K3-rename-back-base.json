@@ -1,0 +1,366 @@
+{
+ "C": [
+  {
+   "seed": "dp-thorp-3",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-thorp-7",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-thorp-14",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-thorp-33",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Household Council\" -> \"The Household Council\""
+   ]
+  },
+  {
+   "seed": "dp-thorp-41",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-thorp-47",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Household Council\" -> \"The Household Council\""
+   ]
+  },
+  {
+   "seed": "dp-thorp-48",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-thorp-68",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-thorp-76",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-thorp-79",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Household Council\" -> \"The Household Council\""
+   ]
+  },
+  {
+   "seed": "dp-thorp-92",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Feudal Stewardship\" -> \"The Feudal Stewardship\""
+   ]
+  },
+  {
+   "seed": "dp-hamlet-0",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-hamlet-2",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Headman's Authority\" -> \"The Headman's Authority\""
+   ]
+  },
+  {
+   "seed": "dp-hamlet-18",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-hamlet-36",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-hamlet-56",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Free Elder Council\" -> \"The Free Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-hamlet-60",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Free Elder Council\" -> \"The Free Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-hamlet-71",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Headman's Authority\" -> \"The Headman's Authority\""
+   ]
+  },
+  {
+   "seed": "dp-hamlet-82",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Free Elder Council\" -> \"The Free Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-hamlet-89",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Free Elder Council\" -> \"The Free Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-hamlet-95",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-hamlet-98",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Free Elder Council\" -> \"The Free Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-village-4",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Feudal Stewardship\" -> \"The Feudal Stewardship\""
+   ]
+  },
+  {
+   "seed": "dp-village-10",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-village-33",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Headman's Authority\" -> \"The Headman's Authority\""
+   ]
+  },
+  {
+   "seed": "dp-village-41",
+   "diff": [
+    ".history.currentTensions.1.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-village-49",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-village-57",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-village-71",
+   "diff": [
+    ".history.currentTensions.1.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-village-77",
+   "diff": [
+    ".history.currentTensions.1.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-village-83",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-village-88",
+   "diff": [
+    ".history.currentTensions.1.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-village-95",
+   "diff": [
+    ".history.currentTensions.1.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  }
+ ],
+ "V": [
+  {
+   "seed": "dp-thorp-3",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-thorp-5",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-thorp-25",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-thorp-47",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-thorp-57",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Household Council\" -> \"The Household Council\""
+   ]
+  },
+  {
+   "seed": "dp-thorp-76",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Household Council\" -> \"The Household Council\""
+   ]
+  },
+  {
+   "seed": "dp-thorp-79",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Household Council\" -> \"The Household Council\""
+   ]
+  },
+  {
+   "seed": "dp-thorp-99",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Feudal Stewardship\" -> \"The Feudal Stewardship\""
+   ]
+  },
+  {
+   "seed": "dp-hamlet-55",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Headman's Authority\" -> \"The Headman's Authority\""
+   ]
+  },
+  {
+   "seed": "dp-hamlet-56",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Free Elder Council\" -> \"The Free Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-hamlet-59",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Feudal Stewardship\" -> \"The Feudal Stewardship\""
+   ]
+  },
+  {
+   "seed": "dp-hamlet-60",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Household Council\" -> \"The Household Council\""
+   ]
+  },
+  {
+   "seed": "dp-hamlet-82",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Free Elder Council\" -> \"The Free Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-hamlet-95",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Free Elder Council\" -> \"The Free Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-hamlet-97",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-hamlet-98",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Household Council\" -> \"The Household Council\""
+   ]
+  },
+  {
+   "seed": "dp-village-4",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Household Council\" -> \"The Household Council\""
+   ]
+  },
+  {
+   "seed": "dp-village-10",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Household Council\" -> \"The Household Council\""
+   ]
+  },
+  {
+   "seed": "dp-village-16",
+   "diff": [
+    ".history.currentTensions.1.factions.0: \"Priestly Guidance\" -> \"The Priestly Guidance\""
+   ]
+  },
+  {
+   "seed": "dp-village-25",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-village-47",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-village-57",
+   "diff": [
+    ".history.currentTensions.1.factions.0: \"Elected Reeve\" -> \"The Elected Reeve\""
+   ]
+  },
+  {
+   "seed": "dp-village-68",
+   "diff": [
+    ".history.currentTensions.1.factions.0: \"Elected Reeve\" -> \"The Elected Reeve\""
+   ]
+  },
+  {
+   "seed": "dp-village-77",
+   "diff": [
+    ".history.currentTensions.1.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-village-83",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-village-88",
+   "diff": [
+    ".history.currentTensions.1.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  },
+  {
+   "seed": "dp-village-91",
+   "diff": [
+    ".history.currentTensions.0.factions.0: \"Elder Council\" -> \"The Elder Council\""
+   ]
+  }
+ ]
+}

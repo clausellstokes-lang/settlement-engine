@@ -7,10 +7,10 @@
     "    npx vitest run tests/lint/tuningRegister.walker.test.js",
     "The refreeze EXITS NON-ZERO by design; the proof is a separate ordinary run."
   ],
-  "measuredAtSha": "bd2a3fd200ceea63f3df4ac92170cd2db808329d",
-  "measuredBy": "RULING 122-B-2 (CURE-122B, unit 3)",
-  "date": "2026-11-28",
-  "note": "unit 3 moved criticalImportRow and the bare-common and proper fills of economyStateProse.js to the leaf display/criticalImportRow.js; LEADER_FROM and SOLE_EARNER_FROM lose the dependent display/tensionDescriptionShown.js (it no longer imports the desk) and their lines move 453/454 -> 407/408; no value, leaf or digest moved",
+  "measuredAtSha": "2ab75e62e5cd4ae6fcb6f89dde3c38b5c7c50fb2",
+  "measuredBy": "VOICES-ENGINE (voices-join)",
+  "date": "2026-11-30",
+  "note": "voices-join: the voices side entries re-taken on the joined tree (VOICES_TUNING; the dependents of CRISIS_CAST_TUNING and ALLEGIANCE_TUNING gain the voices readers); no tuning value moved",
   "schemaVersion": 1,
   "trees": {
     "p1": [
@@ -898,6 +898,7 @@
         "src/domain/crisis/crisisPage.js",
         "src/domain/dossier/plotHooks.js",
         "src/domain/summary/tonightSheet.js",
+        "src/domain/voices/cardsOf.js",
         "src/generators/steps/resolveCrisisCast.js"
       ],
       "namedDependents": [
@@ -1607,6 +1608,8 @@
         "src/domain/people/patronage.js",
         "src/domain/settlementMigrations.js",
         "src/domain/tableLedger.js",
+        "src/domain/voices/cardsOf.js",
+        "src/domain/voices/voicePlan.js",
         "src/domain/worldPulse/npcAgency.js",
         "src/generators/generateSettlementPipeline.js",
         "src/generators/narrativeGenerator.js",
@@ -3037,6 +3040,30 @@
         "src/domain/undercity/monotoneComponents.js"
       ],
       "namedDependents": []
+    },
+    "src/domain/voices/voicesTuning.js#VOICES_TUNING": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 5,
+      "line": 21,
+      "spanDigest": "46ee703312f3c4e475892f5bae7da6eed214e573a91fcac98871e13a01e8039f",
+      "leaves": {
+        "odds.weighty": 0.75,
+        "odds.lesser": 0.25,
+        "sizeFactor.thorp": 0.5,
+        "sizeFactor.hamlet": 0.5,
+        "sizeFactor.village": 0.75,
+        "tabBudget.weighty": 2,
+        "tabBudget.lesser": 1,
+        "tabCap": 3,
+        "personCap": 1
+      },
+      "dependents": [
+        "src/domain/voices/voicePlan.js"
+      ],
+      "namedDependents": [
+        "src/domain/voices/voicePlan.js"
+      ]
     },
     "src/domain/worldPulse/anticipatedReactions.js#REACTION_TUNING": {
       "exported": true,
@@ -9452,8 +9479,8 @@
   },
   "unclosed": [],
   "totals": {
-    "tables": 284,
-    "keys": 2305,
+    "tables": 285,
+    "keys": 2310,
     "unregisteredNamed": 541,
     "bareDecimals": 6875,
     "zeroDependentTables": 10,

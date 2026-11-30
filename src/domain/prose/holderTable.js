@@ -235,8 +235,8 @@ export const HOLDER_SOURCES = Object.freeze({
   yearsRemaining: Object.freeze({ kind: 'court', cite: 'src/domain/worldPulse/peaceTermsDocument.js:234', read: true }),
 
   // ── the parish: the faith, and the dead ──
-  piety: Object.freeze({ kind: 'parish', cite: 'src/domain/worldPulse/religionState.js:645', read: true }),
-  unaffiliated: Object.freeze({ kind: 'parish', cite: 'src/domain/worldPulse/religionState.js:644', read: true }),
+  piety: Object.freeze({ kind: 'parish', cite: 'src/domain/worldPulse/religionState.js:648', read: true }),
+  unaffiliated: Object.freeze({ kind: 'parish', cite: 'src/domain/worldPulse/religionState.js:647', read: true }),
 
   // ── the elders: how long ago a thing happened ──
   yearsAgo: Object.freeze({ kind: 'elders', cite: 'src/generators/historyGenerator.js:333', read: true }), // BAR3-CLOSE-DOORS-2 (2026-11-16): :328 -> :333 by identity (the line byte-identical, sha256 a4bc6f0c…), moved by the five lines BAR3-CLOSE-SWEEP-B letter a (5bb670f5a) added above it

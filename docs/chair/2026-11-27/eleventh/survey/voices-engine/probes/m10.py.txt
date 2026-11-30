@@ -1,0 +1,30 @@
+import json,collections,sys
+P='/tmp/claude-0/sp/probe'
+qm=lambda r:{q['k']:q for q in r['quotes']}
+for c in sys.argv[1:]:
+  base={json.loads(l)['seed']:json.loads(l) for l in open(f'{P}/x10-{c}.jsonl')}
+  aft=[json.loads(l) for l in open(f'{P}/s10-{c}.jsonl')]
+  split={s for s,r in base.items() if r.get('split')}
+  print(c,'errors',sum('error' in r for r in aft),'split towns',len(split))
+  # (c) seat cards no-line / no-speaker on split towns
+  oc=collections.Counter(); dup=0; bothq=0; states=collections.Counter()
+  for r in aft:
+    if r['seed'] not in split: continue
+    for s in r['seats']: oc[s['outcome']]+=1; states[s['state']]+=1
+    ls=[s['quote']['lineId'] for s in r['seats'] if s['quote']]
+    dup+=len(ls)-len(set(ls)); bothq+= len(ls)==2
+  print('  seat-card outcomes on split towns',dict(oc),'states',dict(states),'line said twice',dup,'both quoted',bothq)
+  print('  depends by seat',sum(len(r['dependsBySeat']) for r in aft))
+  # (d) whole move vs z1 (3fad)
+  a=[json.loads(l) for l in open(f'{P}/z1-{c}.jsonl')]; b=[json.loads(l) for l in open(f'{P}/s1-{c}.jsonl')]
+  towns=set(); q=0; sp=0; outside=[]
+  for x,y in zip(a,b):
+    qa,qb=qm(x),qm(y)
+    d=[k for k in set(qa)|set(qb) if (qa.get(k)or{}).get('lineId')!=(qb.get(k)or{}).get('lineId') or (qa.get(k)or{}).get('sp')!=(qb.get(k)or{}).get('sp')]
+    s=[k for k in set(x['speakers'])|set(y['speakers']) if x['speakers'].get(k)!=y['speakers'].get(k)]
+    if d or s:
+      towns.add(y['seed'])
+      if y['seed'] not in split: outside.append((y['seed'],d,s))
+    q+=len(d); sp+=len(s)
+  print('  WHOLE MOVE: towns',len(towns),'quotes',q,'speakers',sp,'quotes total',sum(len(r['quotes']) for r in a),'->',sum(len(r['quotes']) for r in b),'moved OUTSIDE split towns',len(outside))
+  for o in outside[:10]: print('    ',o)

@@ -47,6 +47,14 @@ RENAME-BUILD, 2026-11-28. Base: 5ad631588 (with K1).
 - Daily Life 156 (246);
 - Services 2 (3).
 
+## The named limits
+
+- **K2-8 (the chair's ruling, 22:14 UTC; READER 124's finding 6): a rename back is byte for byte ONLY where the new name stood in no home before.**
+  - A town renamed to a word its own stored sentences already hold, then renamed again or back, has that word rewritten too. The cascade cannot tell the town's new name from the same word already in a home.
+  - CONFIRMED by execution (`renameTownInRecord`): Ana, arrival scene "Ana keeps the Ford gate.". Renamed Ford, it reads "Ford keeps the Ford gate."; renamed back to Ana, "Ana keeps the Ana gate.".
+  - K2-1's "a rename back is byte for byte" (proof (i), 0 of 300 above) holds on the births because no birth was renamed to a word its homes held ("Quillmarsh").
+  - Nothing is built for it (no new field). The head of `src/domain/townRename.js` says it. Its reach on C and V is measured in `K2-8-MEASURE.md`.
+
 ## The cases (`tests/domain/townRename.test.js`, `tests/store/townRenameCascade.test.js`)
 
 - the four homes and the `stressors` mirror, a possessive included; nothing else touched;

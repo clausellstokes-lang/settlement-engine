@@ -1,0 +1,1 @@
+Error: census REFROZEN at 15752960fa87949fa5d336b80d23cfa2f2b84b82 by RENAME-BUILD 4 (point 124b, K8-13): files 3875 -> 3875, parked 512 -> 512, credited 3363 -> 3363, titles 32419 -> 32421, suiteTitles 9057 -> 9058. This run fails BY DESIGN so a refreeze can never be mistaken for a passing gate — re-run this walker without LIGHTING_CENSUS_REFREEZE, and THAT green is the proof.

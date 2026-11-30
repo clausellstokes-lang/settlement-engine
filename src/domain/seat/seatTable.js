@@ -55,6 +55,7 @@
 
 import { factionArchetype, FACTION_ARCHETYPES as A } from '../factionArchetypes.js';
 import { BOUGHT_HALL_NAMES } from '../../data/boughtHallNames.js';
+import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored craft verdict
 
 /** @typedef {'small' | 'town' | 'large'} SeatBand */
 /** @typedef {Readonly<Record<string, number>>} WeightedForms  form -> weight, in draw order */
@@ -243,6 +244,19 @@ const ownForms = (/** @type {SeatRow} */ r) => {
   return [...forms, ...BOUGHT_HALL_NAMES.filter((h) => forms.includes(h.oldName)).map((h) => h.birthName)];
 };
 
+/**
+ * THE {form} SLOT's ONE FORMATTER (POINT 124b; the chair's ruling of 22:39 UTC on 2026-11-29): how a seat's form is written into
+ * the transfer's own sentences (`holderOfSeat.js :: TRANSFER_WORDINGS`). A table form keeps today's lower case ("the power
+ * behind the elder council"), byte-equal to every birth and coup before it; an OWNER's name (a power the DM renamed) keeps its
+ * capitals with its leading article dropped ("the power behind the Quiet Lantern"): a proper name is never lower-cased. The
+ * coup's writer, R1's matcher and the rename's rewrite of those sentences all read it.
+ * @param {unknown} form @param {boolean} [owned] the form is a power the DM renamed @returns {string}
+ */
+export function formSlotOf(form, owned = false) {
+  const f = String(form ?? '');
+  return owned ? f.trim().replace(/^the\s+/i, '') : f.toLowerCase();
+}
+
 /** form -> the first kind (in table order) whose own rows hold it. @type {ReadonlyMap<string, string>} */
 const FORM_KIND = new Map(Object.entries(SEAT_TABLE).reverse()
   .flatMap(([kind, r]) => ownForms(r).map((form) => /** @type {[string, string]} */ ([form, kind]))));
@@ -307,6 +321,6 @@ export function ownKindOf(power) {
   // The name is `.faction`, the one every writer stamps (the generator; `addFaction` mints the
   // legacy `.name` alias beside it): a `.name`-only read is dead on every generated world.
   const p = /** @type {{ faction?: unknown }} */ (power && typeof power === 'object' ? power : {});
-  if (/craft|artisan/i.test(String(p.faction || ''))) return A.CRAFT;
+  if (powerKindOf(p)?.craftPower ?? /craft|artisan/i.test(String(p.faction || ''))) return A.CRAFT; // K3-2 (4): the stored verdict first
   return kind === A.CIVIC ? A.GOVERNMENT : kind;
 }

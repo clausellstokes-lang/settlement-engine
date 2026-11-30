@@ -13,7 +13,7 @@
  *       imports `rulingPowerCoup.js`, which U4 makes import this leaf);
  *   R3  for a seat of a kind (its form read through `seatTable.js :: formKindOf`, else the governing row's own kind),
  *       the leading OPEN power of that kind (`seatTable.js :: contestKindOf`; open = `seatTable.js :: isVeiledRow`,
- *       `cardVeil.js :: isVeiledPower`'s test, false), by power, then name in codepoint order. A civic seat (`government`), an unplaced one (`other`) and a
+ *       `cardVeil.js :: isVeiledPower`'s test, false), by power, then born position (never the name). A civic seat (`government`), an unplaced one (`other`) and a
  *       criminal one are not seats of a kind: the office holds itself there, as the proposal measured (section (1));
  *   R4  nobody outside: the office holds itself; or
  *   R5  for a government in `APPOINTED_SEAT_FORMS` (`representatives.js :: APPOINTED_GOVERNMENTS`), the one who
@@ -77,8 +77,10 @@ import { FACTION_ARCHETYPES as A } from '../factionArchetypes.js';
 import { seatCandidatesOf } from '../dossier/seatHolder.js';
 import { rankIn } from '../people/membership.js';
 import { cardInstitutionVeilOf } from '../people/cardPowers.js';
-import { contestKindOf, formKindOf, isVeiledRow, ownKindOf } from './seatTable.js';
+import { contestKindOf, formKindOf, formSlotOf, isVeiledRow, ownKindOf } from './seatTable.js';
 import { officeFamilyOfForm, officeTitleOf, officeWordInfo } from '../../data/cultureOfficeTitles.js';
+import { powerKindOf, storedFormOf } from '../facts/powerKind.js'; // R2: the governing row's stored form
+import { CROWN_SEAT_FORM } from './formPatterns.js';
 
 /** @typedef {import('../rulingPower.js').RulingFaction} RulingFaction */
 /** @typedef {import('../dossier/seatHolder.js').SeatNpc} SeatNpc */
@@ -107,8 +109,8 @@ export const APPOINTED_SEAT_FORMS = Object.freeze([
   'Noble Regency', 'Foreign Stewardship', 'Foreign Administration', 'Occupation Authority', 'Martial Administration',
 ]);
 
-/** The one form RULINGS (c) reads as the sovereign's own seat, and so the one form a crown sits on today. */
-const CROWN_SEAT_FORM = 'Royal Authority';
+// The one form RULINGS (c) reads as the sovereign's own seat (CROWN_SEAT_FORM) lives in `seat/formPatterns.js` (R2: one home with
+// the writer of the stored form, `seat/formVerdicts.js`).
 
 /** The kinds that make no seat "of a kind" (R3 reads none of them). @type {ReadonlyArray<string>} */
 const NO_SEAT_KIND = Object.freeze([A.GOVERNMENT, A.OTHER, A.CRIMINAL]);
@@ -122,12 +124,15 @@ const bareForm = (form) => String(form ?? '').trim().replace(/ Ascendant$/, '');
  * the sovereign row's word at that size is a crown word (`officeWordInfo(word).crown`, read on the base ladder: a
  * culture changes the WORD, never the hat, CS22 (e)). A size the ladder does not hold reads crowned (fail closed: the
  * keeper is then refused, never named).
- * @param {unknown} form @param {unknown} tier @returns {boolean}
+ * @param {unknown} form @param {unknown} tier
+ * @param {import('../facts/powerKind.js').SeatForm | null} [stored] the governing row's stored form (it answers first)
+ * @returns {boolean}
  */
-export function isCrownedForm(form, tier) {
+export function isCrownedForm(form, tier, stored = null) {
   const bare = bareForm(form);
-  if (officeFamilyOfForm(bare) === 'sovereign') return true;
-  if (bare !== CROWN_SEAT_FORM) return false;
+  // R2 (the chair's ruling of 20:35 UTC on 2026-11-29): a renamed seat answers the form's half by its stored verdicts
+  if (stored ? stored.family === 'sovereign' : officeFamilyOfForm(bare) === 'sovereign') return true;
+  if (stored ? stored.crown !== true : bare !== CROWN_SEAT_FORM) return false;
   const word = officeTitleOf({ family: 'sovereign', tier: String(tier ?? '').toLowerCase() });
   return word === null || officeWordInfo(word)?.crown === true;
 }
@@ -177,35 +182,56 @@ const literal = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
  * `form` of `null` asks whether the line is that wording for ANY form (Addendum 3's unattributed transfer).
  * @param {unknown} line @param {TransferSentence} sentence @param {string} taker @param {string | null} form
  * @param {ReadonlyArray<Readonly<TransferWording>>} [wordings] the list to read (the frozen list, unless a test hands one)
+ * @param {boolean} [owned] the form is a power the DM renamed (seatTable.js :: formSlotOf)
  * @returns {boolean}
  */
-export function transferSentenceSays(line, sentence, taker, form, wordings = TRANSFER_WORDINGS) {
+export function transferSentenceSays(line, sentence, taker, form, wordings = TRANSFER_WORDINGS, owned = false) {
   if (typeof line !== 'string' || !taker || (form !== null && typeof form !== 'string')) return false;
   const anyText = '[\\s\\S]*?';
   /** @type {Record<string, string>} */
-  const slot = { '{taker}': literal(taker), '{form}': form === null ? anyText : literal(form.toLowerCase()), '{from}': anyText, '{cause}': anyText };
+  const slot = { '{taker}': literal(taker), '{form}': form === null ? anyText : literal(formSlotOf(form, owned)), '{from}': anyText, '{cause}': anyText };
   return wordings.some((w) => w.sentence === sentence
     && new RegExp(`^${w.wording.split(WORDING_SLOT).map((part, i) => (i % 2 ? slot[part] : literal(part))).join('')}$`).test(line));
+}
+
+/**
+ * THE RENAME's REWRITE OF THE TRANSFER's WORDINGS (POINT 124b; the chair's ruling of 22:39 UTC on 2026-11-29, condition (2)): a
+ * line that is one of the transfer's own wordings with `oldSlot` in its {form} slot, re-written with `newSlot` there; every
+ * other line, and every other slot ({taker}, {from}, {cause}), as it was. The whole line is matched, as R1 matches it.
+ * @param {unknown} line @param {string} oldSlot @param {string} newSlot @returns {unknown}
+ */
+export function rewriteTransferForm(line, oldSlot, newSlot) {
+  if (typeof line !== 'string' || !oldSlot || oldSlot === newSlot) return line;
+  for (const w of TRANSFER_WORDINGS) {
+    const parts = w.wording.split(WORDING_SLOT);
+    if (!parts.includes('{form}')) continue;
+    const m = new RegExp(`^${parts.map((part, i) => (i % 2 ? (part === '{form}' ? `(${literal(oldSlot)})` : '([\\s\\S]*?)') : literal(part))).join('')}$`).exec(line);
+    if (!m) continue;
+    let g = 0;
+    return parts.map((part, i) => { if (!(i % 2)) return part; g += 1; return part === '{form}' ? newSlot : m[g]; }).join('');
+  }
+  return line;
 }
 
 /**
  * R1's read: the name of the last transfer's taker, or null where the record holds no transfer onto the current form.
  * @param {SeatSettlement} settlement @param {string} form the governing row's name
  * @param {ReadonlyArray<Readonly<TransferWording>>} [wordings] the list to read (the frozen list, unless a test hands one)
+ * @param {boolean} [owned] the form is a power the DM renamed (seatTable.js :: formSlotOf)
  * @returns {string | null}
  */
-export function transferTakerOf(settlement, form, wordings = TRANSFER_WORDINGS) {
+export function transferTakerOf(settlement, form, wordings = TRANSFER_WORDINGS, owned = false) {
   const edges = settlement.powerStructure?.factionRelationships;
   /** @type {string[]} */
   const takers = [];
   for (const rel of Array.isArray(edges) ? edges : []) {
     if (!rel || !Array.isArray(rel.pair) || !rel.pair.includes(form)) continue;
     const taker = rel.pair.find((n) => n !== form);
-    if (typeof taker !== 'string' || !taker || !transferSentenceSays(rel.narrative, 'edge', taker, form, wordings)) continue;
+    if (typeof taker !== 'string' || !taker || !transferSentenceSays(rel.narrative, 'edge', taker, form, wordings, owned)) continue;
     if (!takers.includes(taker)) takers.push(taker);
   }
   if (takers.length < 2) return takers[0] ?? null;
-  const said = takers.filter((t) => transferSentenceSays(settlement.powerStructure?.recentConflict, 'conflict', t, form, wordings));
+  const said = takers.filter((t) => transferSentenceSays(settlement.powerStructure?.recentConflict, 'conflict', t, form, wordings, owned));
   return said.length === 1 ? said[0] : takers[takers.length - 1];
 }
 
@@ -242,17 +268,20 @@ export function holderOf(settlement, options) {
   }
   const factions = Array.isArray(settlement.powerStructure?.factions) ? settlement.powerStructure.factions : [];
   const form = nameOf(governing);
-  const officeKind = formKindOf(form) ?? contestKindOf(governing);
+  // R2 (the chair's ruling (1), 20:17 UTC on 2026-11-29): a renamed seat answers by its stored form (classes, never the name)
+  const stored = storedFormOf(governing);
+  const officeKind = (stored ? stored.row : formKindOf(form)) ?? contestKindOf(governing);
   /** @param {string} name @returns {RulingFaction | null} */
   const rowOf = (name) => factions.find((f) => !!f && f !== governing && nameOf(f) === name) || null;
 
   // R1's taker, read first: the person reads it too (CS22 (c)).
-  const takerName = transferTakerOf(settlement, form);
+  // POINT 124b (22:39 UTC): a seat the DM renamed is written into the transfer's wordings as an owner's name (seatTable.js :: formSlotOf)
+  const takerName = transferTakerOf(settlement, form, TRANSFER_WORDINGS, powerKindOf(governing) !== null);
   const taker = takerName ? rowOf(takerName) : null;
 
   // THE PERSON: the seat's candidates, less the ousted, less (for the reader) a veiled face; on a crowned seat, never
   // its taker's keeper.
-  const crown = takerName !== null && isCrownedForm(form, settlement.tier);
+  const crown = takerName !== null && isCrownedForm(form, settlement.tier, stored);
   const person = seatCandidatesOf(settlement).find((npc) => !(/** @type {{ ousted?: unknown }} */ (npc)).ousted
     && !(reader && cardInstitutionVeilOf(npc) === 'veiled')
     && !(crown && takerName !== null && rankIn(npc, takerName) === 1)) || null;
@@ -283,10 +312,11 @@ export function holderOf(settlement, options) {
   if (!NO_SEAT_KIND.includes(officeKind)) {
     const same = factions
       .filter((f) => !!f && f !== governing && !isVeiledRow(f) && contestKindOf(f) === officeKind)
-      .sort((a, b) => (num(b.power) - num(a.power)) || (nameOf(a) < nameOf(b) ? -1 : nameOf(a) > nameOf(b) ? 1 : 0));
+      .sort((a, b) => (num(b.power) - num(a.power)) || (factions.indexOf(a) - factions.indexOf(b))); // READER 124b's stopper 2: born position, never the name
     if (same.length) return answer('R3', same[0]);
   }
 
   // R4 / R5: nobody outside.
-  return answer(APPOINTED_SEAT_FORMS.includes(bareForm(form)) ? 'R5' : 'R4', null);
+  const appointed = stored ? stored.family === 'appointed' : APPOINTED_SEAT_FORMS.includes(bareForm(form));
+  return answer(appointed ? 'R5' : 'R4', null);
 }

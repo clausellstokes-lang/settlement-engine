@@ -1,0 +1,19 @@
+/** @vitest-environment node */
+// SCRATCH (VOICES-ENGINE): V-9 (2)'s audience question, by execution on C dp-thorp-20.
+import { it } from 'vitest';
+it('audience', async () => {
+  const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+  const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+  const vp = await import('../../src/domain/voices/voicePlan.js');
+  await dens.loadGenerationLawPayloads();
+  const s = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-20', customContent: {} });
+  const seatOf = (p) => p.cards.find((c) => c.kind === 'power' && c.pools.some((x) => x.startsWith('power.seat-')));
+  const show = (label, p) => { const c = seatOf(p); const q = c && p.quotes.get(`power:${c.id}`); console.log(`${label}: quotes ${p.quotes.size}; seat card governments ${JSON.stringify(c?.governments ?? null)}; its quote ${q ? `${q.lineId} "${q.text}"` : '(none)'}`); };
+  show('owner, the whole record', vp.voicePlanOf(structuredClone(s), { audience: 'owner' }));
+  for (const a of ['reader', 'player', 'share', undefined]) show(`audience ${String(a)}, the whole record`, vp.voicePlanOf(structuredClone(s), { audience: a }));
+  const hidden = structuredClone(s);
+  hidden.institutions = hidden.institutions.filter((i) => i.category !== 'Government');
+  console.log('Government houses removed:', s.institutions.filter((i) => i.category === 'Government').map((i) => i.catalogId).join(','));
+  show('owner, the record WITHOUT its Government house', vp.voicePlanOf(hidden, { audience: 'owner' }));
+  show('reader, the record WITHOUT its Government house', vp.voicePlanOf(structuredClone(hidden), { audience: 'reader' }));
+}, 300_000);

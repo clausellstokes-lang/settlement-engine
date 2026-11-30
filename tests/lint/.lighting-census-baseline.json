@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "cd8b8d19dff132127e2fce462618f2194b8d654a",
-  "measuredBy": "page-truth-128 (PAGE-TRUTH 2)",
+  "measuredAtSha": "0b332b221c17eba01b835dad51304cef28ef37bf",
+  "measuredBy": "RENAME-BUILD 4 (point 124b, K8-18)",
   "date": "2026-11-30",
-  "note": "POINT 128 U1 U2 U4: three new test files, one per unit (tests/lint/partyPlacingLines.walker.test.js U1, tests/domain/playersTrustGrade.test.js U2, tests/generators/people/dealingLineOnceInTown.test.js U4): files 3869 -> 3872; no each/for park added (the U4 test reshaped at 413c4ba11)",
-  "files": 3872,
-  "parked": 512,
-  "credited": 3360,
-  "titles": 32370,
-  "suiteTitles": 9024
+  "note": "124b K8-18: (z4)'s two new cases (0b332b221)",
+  "files": 3897,
+  "parked": 519,
+  "credited": 3378,
+  "titles": 32513,
+  "suiteTitles": 9105
 }
