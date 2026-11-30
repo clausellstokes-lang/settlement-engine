@@ -81,3 +81,11 @@ Each seat's start prompt is its session's first message (`list_events` on the se
   ALONE on a scratch archive (b340f50a0 plus one unit's file list), recorded in `page-truth/UNIT-PROOFS.md`; the goldens are
   attributed per cause from the archives, and a file both causes move is re-recorded in ONE commit carrying the two-cause
   table: a departure in FORM from "one cause per moved golden", for 128's reader to judge. Vetoable.
+- 08:05 UTC on 2026-11-30: **127-1: THE CULTURE OFFICE LADDERS PRINT NOWHERE (CULTURE-TITLES 2's find; CONFIRMED by the chair's read of the
+  record).** `src/data/cultureOfficeTitles.js` landed as data at point 78 on the owner's word of 2026-11-20 ("a jarl instead
+  of a mayor"); its wiring, U12 (SEAT-3-HANDBACK item 17), was ordered and never built: `officeTitleIn` has no caller, and a
+  leader's role is written at birth from today's table with no culture in it. **RULED:** 127 goes on for the clergy words,
+  the buildings and the prose by display seams; the OFFICE roles are not neutralised on their own (work done twice): they go to
+  U12 as its own point, **127b**, measured by the same seat in the same table (writers, matchers, births and pages moved on a
+  scratch wiring, what still falls back after it) and built only on the chair's ruling. FOR THE OWNER: his word of 2026-11-20
+  on titles by culture is not live on any page today.
