@@ -61,3 +61,9 @@ cd57d136b (the lane merged)       {"n":8,"raw":1210869,"gz":386627,"br":324635,"
 213a216
 > /src/domain/seat/formPatterns.js
 # (facts/powerKind.js and facts/rulerKindLabel.js are 912d98302's, K3-2; seat/formPatterns.js is the reopened lane's). The data chunk: 163,585 B on both, byte-equal (e008de802c64 / e008de802c64).
+
+# ── AFTER THE MERGE OF THE SURVEY (2b3267b21; measured at 216b4be53, fresh dists, Mon Nov 30 04:52:58 UTC 2026) ──
+b340f50a0 (the line, the survey landed) {"n":8,"raw":1205770,"gz":384763,"br":322918,"per":{"assets/
+216b4be53 (the lane merged)            {"n":8,"raw":1211491,"gz":386793,"br":324705,"per":{"assets/
+# the lane over the line: +5,721 raw / +2,030 gzip / +1,787 Brotli. The owner SIGNED +5,721 / +2,023 / +1,634 (against 8b450f0a5). RAW equal; GZIP +7 B and BROTLI +153 B PAST the signed figure: NAMED, for the owner.
+# per chunk (raw / gzip / Brotli), the only two that differ: index +997 / +314 / +441; engine-core +4,724 / +1,716 / +1,346. The raw bytes 124b adds are the same as at the 124c merge (index +997, engine-core +4,724); what grew is their compressed size, as the survey's own additions to those two chunks change the context they compress in. The eager set over the line is the same three modules (facts/powerKind.js, facts/rulerKindLabel.js, seat/formPatterns.js); the data chunk byte-equal to the line's.
