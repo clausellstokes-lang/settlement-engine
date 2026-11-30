@@ -45,7 +45,10 @@ branch. Nothing has been merged, deployed or run against your database.
 > runs the whole test suite inside the hook, and some fixture tests then write into the real repository (it happened
 > to the chair on 2026-11-30). Merging with the pull request's button is not affected.
 
-1. **Merge the branch into master.** Its commits, oldest first:
+1. **Merge the branch into master.** HOW: no pull request exists for this branch yet (the chair opens none unasked).
+   Open a pull request from `lane/ledger-leak-rebuild-2026-11-30` into `master` on GitHub and press Merge, or tell the
+   chair to open it for you to merge. Use the same door (a pull request and its Merge button) for step 4's follow-up
+   commit. Its commits, oldest first:
    unit 6 (the cure), its follow-up fix, three register refreshes (each by its own script), 6c (one more kind of
    economy line hidden), its census refresh, 7a (longer random seeds), the measure, the edge-bundle rebuild, 6w and 6p
    (the migration train and a test helper), 6d (the criminal income line named after a hidden house), 6e (a snapshot
@@ -117,9 +120,9 @@ branch. Nothing has been merged, deployed or run against your database.
 7. **Deploy the three AI edge functions' shared bundles.** Three AI edge-function bundles include a copy of the seed
    code (`src/kernel/prng.js`): `supabase/functions/_shared/aiCharterBundle.js`, `aiGroundingBundle.js` and
    `aiOutputSchemaBundle.js`. They were rebuilt on this branch once (the chair's order); 6k later moved two functions
-   out of `src/domain/userEdits.js`, an input of `aiGroundingBundle.js`, so its freshness test is red again until
-   **the chair rebuilds the bundles once more at the very end of the branch** (`npm run build:edge-shared`). Nothing
-   is left for you to build. Your step is only the deploy of the edge functions that use them, when you next deploy
+   out of `src/domain/userEdits.js`, an input of `aiGroundingBundle.js`, so the chair rebuilt the
+   bundles once more at the end of the branch (commit a168a5919, `npm run build:edge-shared`); the freshness tests are
+   green in the whole check. Nothing is left for you to build. Your step is only the deploy of the edge functions that use them, when you next deploy
    edge functions. Until then the deployed AI functions keep the old copy, which changes nothing a user can see.
 
 ## IF SOMETHING MUST BE UNDONE
@@ -141,7 +144,8 @@ later files lean on it. The recipe, PROVEN on a scratch copy of the branch's fin
 Run from a clean checkout of the merged branch (the commit numbers are this branch's; ask the chair if they moved):
 
 ```sh
-git revert --no-edit a4c2b3cad 7399f1b54     # 6n's campaign-page commit FIRST, then 6h itself
+git revert --no-edit e6f51cc11               # FIRST: the chair's census row (493 -> 494) that 6h's sentence caused
+git revert --no-edit a4c2b3cad 7399f1b54     # then 6n's campaign-page commit, then 6h itself
 ```
 
 Git stops on three small conflicts; resolve them so: in `src/lib/gallery.js`, keep the import line WITH
@@ -154,8 +158,14 @@ git rm tests/security/ledgerLeakCriminalIncomeRoads.test.jsx   # 6i's cases on 6
 git add src/lib/gallery.js scripts/mutation-coverage-manifest.json && git revert --continue
 LIGHTING_CENSUS_REFREEZE='<who>' LIGHTING_CENSUS_NOTE='6h dropped' npx vitest run tests/lint/sovereigntyLightingContract.walker.test.js
 git commit -am "chore(registers): lighting census refrozen by its own door after 6h dropped"
-npx vitest run tests/security tests/lint tests/components/gallery tests/components/galleryPostingFree.test.jsx
+npx vitest run tests/security tests/lint tests/components/gallery tests/components/galleryPostingFree.test.jsx tests/components/phoneChromeFloor.census.test.js
 ```
+
+Two things to know. The lighting-census refreeze line above EXITS WITH A FAILURE BY DESIGN on the run that rewrites
+the register; the commit after it is what records it, and the last line is the real check. And the first revert
+(e6f51cc11) was added to this recipe AFTER the reader ran it: the reader's run of the recipe without it left exactly
+one test red (`phoneChromeFloor.census`, "/realm floored 494 -> 493", "/map" the same), which that revert answers;
+it undoes a commit that changes only those two numbers. The recipe WITH it has not been run end to end.
 
 The share screen's two 6h sentences leave with it. The chronicle's rule on the gallery page (6n) stays.
 
@@ -231,7 +241,8 @@ The screen where a DM makes each share now says more, in the screen's own small 
   every one of the 160 of 572 test towns born with such a line showed it; now 0. Every such line quotes the
   black-market share that the page already hides ("An estimated N% ... unofficial channels"), so it goes with that
   hidden part. When you OPEN the criminal underside on your share, the lines come back, except a line named after a
-  house that is still hidden ("Thieves' Guild Revenue" while the thieves' guild stays hidden), or a line whose name only
+  house that is still hidden ("Thieves' Guild Revenue" while the thieves' guild stays hidden; but where a VISIBLE
+  power carries that same name the line does come back, as in test town r2-3827), or a line whose name only
   hidden houses give (6i's "mixed case": 107 such lines in 185 test openings, now 0). Nothing is recomputed: where a
   line is withheld, the remaining lines no longer add up to 100% (70% to 95% in those towns, 85.5% on average), and that
   is what a reader sees. The bars keep their own widths.
@@ -278,6 +289,9 @@ The screen where a DM makes each share now says more, in the screen's own small 
    holds a full stop (0 of 212).
 
 ## Also not cured here (said plainly)
+
+- A frozen share whose stored record holds NO freeze time prints every later chronicle line. The reader found this
+  on hand-built rows only; no share made by the product was found without its time.
 
 - The server applies no veil. Anyone who calls the gallery database function directly still gets the hidden
   descriptions. The page itself hides them, EXCEPT on a public gallery share made before the veil existed: that page
