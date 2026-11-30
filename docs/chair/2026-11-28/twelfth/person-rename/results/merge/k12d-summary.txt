@@ -1,0 +1,19 @@
+== C: towns 900, people renamed 2319 (bracketed 126, plain 2193), towns with any 750
+  do-nothing (old name IS another stored name): 0 people; their sentence leaves before 0, left 0
+  ACTIVE 2319: generated old-name leaves before 31493; left 0 = exempt rows 0 + shielded 0 + OTHER 0
+  stripped possessive before 49 left 0
+  others unmoved 2319/2319; changed 2319/2319
+  back byte-equal 2317/2319
+  DM lines 22877, kept as typed 22877, originals moved 22877
+  back exceptions by first leaf path: {'.npcs[].secret.what': 2}
+   BACK dp-city-40 Mist Finsson (the cartographer) .npcs[].secret.what: Has been reading Mist Finsson (the cartographer)'s correspondence through an intermediary. Nothing damaging yet. But they keep looking => Has been reading Mist Finsson the cartographer's correspondence through an intermediary. Nothing damaging yet. But they keep looking
+   BACK dp-metropolis-82 Orlin Ivanov (the fortune teller) .npcs[].secret.what: Has been reading Orlin Ivanov (the fortune teller)'s correspondence through an intermediary. Nothing damaging yet. But they keep looking => Has been reading Orlin Ivanov the fortune teller's correspondence through an intermediary. Nothing damaging yet. But they keep looking
+== V: towns 900, people renamed 2305 (bracketed 137, plain 2168), towns with any 746
+  do-nothing (old name IS another stored name): 0 people; their sentence leaves before 0, left 0
+  ACTIVE 2305: generated old-name leaves before 31141; left 0 = exempt rows 0 + shielded 0 + OTHER 0
+  stripped possessive before 78 left 0
+  others unmoved 2305/2305; changed 2305/2305
+  back byte-equal 2304/2305
+  DM lines 22571, kept as typed 22571, originals moved 22571
+  back exceptions by first leaf path: {'.npcs[].secret.what': 1}
+   BACK dp-town-148 Anand Bhatt (the master baker) .npcs[].secret.what: Has been reading Anand Bhatt (the master baker)'s correspondence through an intermediary. Nothing damaging yet. But they keep looking => Has been reading Anand Bhatt the master baker's correspondence through an intermediary. Nothing damaging yet. But they keep looking
