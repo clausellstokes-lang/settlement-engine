@@ -1,28 +1,23 @@
 # RENAME-BUILD STATE (point 124b: K3, K4 and the twelfth chair's units), current at the commit that holds it
 
-**RENAME-BUILD 4 (seated 07:5x UTC on 2026-11-30 by the thirteenth chair, session_01FbPLbfwr9Z4QGmaBvzwqyi; resumes RENAME-BUILD 3, whose
-scratch is lost). Branch `lane/stack-124-rename-wip-2026-11-28`. The code tip is 3683817df's src and tests (3095329bd and later commits
-change registers and docs only). Read this block first; RENAME-BUILD 3's block below it stays as written.**
+**RENAME-BUILD 4 (seated about 07:55 UTC on 2026-11-30 by the thirteenth chair, session_01FbPLbfwr9Z4QGmaBvzwqyi; resumed RENAME-BUILD 3,
+whose scratch was lost). Branch `lane/stack-124-rename-wip-2026-11-28`. "LAND TIP? 124b" SENT at the commit that holds this block (the
+merge of fce944924 and everything after). The record for a reader: `TIP-124b.md`, its first section. Read this block first.**
 
-PROVEN (CONFIRMED = executed):
-- K8-13 (the chair's ruling of 09:38 UTC): coupContenders' tie on born position: red 16550e2f4 ((z3): a fixture and C dp-metropolis-7's
-  plant), cure 15752960f (line count unchanged), the mutant (the name put back) reds both; typecheck:domain:strict 1113. Lighting
-  by its door 5f614133d. K8-INVENTORY (v) 1bc22278d: legitimateRemnantOf a named limit; the re-scan (54 sites,
-  results/K8-13-name-picks-scan.tsv); brokeragePatronage's view-time pick named FOR THE CHAIR. CONFIRMED.
-- R4 at 3095329bd (results/R4-tip.txt): 1,800 births, 0 residual, the 4,295 moved lines identical to ec7609175's; the coup arm 128
-  arms, shared 0, second coup same 128/128. Identity class: the reader's count (C 58 lines, 29 towns); these views cannot see links.
-- K8-13's order probe (results/K8-13-order-probe.txt): C 0, V 2 (dp-city-34, dp-metropolis-83), as the reader's. Births at the cure
-  15752960f vs b340f50a0: 1,800 of 1,800 byte-equal (and R4's bornSha too). R4 re-run on the two at the cure: dp-city-34 equal;
-  dp-metropolis-83 the same lines, the Contender rows now in the born order (the cure). CONFIRMED.
-- The dependents (traditionDescription, holderOfSeat, rulingPowerCoup and the files that read their registers), 43 test files each
-  alone at the cure: 43 green (results/TIP-dependents-final.tsv). CONFIRMED.
-- The lighting census by its door 95052b19d; OSR, writer-reach, wiring --check exit 0 (at 95052b19d). CONFIRMED.
+DONE AND PROVEN (CONFIRMED = executed; each with its record in `TIP-124b.md`):
+- R4 at 3095329bd, all 1,800 (0 residual; the moved lines identical to ec7609175's); the coup arm.
+- K8-13 (coupContenders on born position: red 16550e2f4, cure 15752960f, the mutant red); its order probe (C 0, V 2), births at the cure
+  1,800/1,800, R4 re-run on the two towns; the re-scan of name-ordered picks (K8-INVENTORY (v); 54 sites).
+- K8-14 ((i6) and the nested pins, 206610300; six reader mutants red; no src change); K8-15 (brokeragePatronage a limit, prints nowhere);
+  K8-16 (the voices' card id: 126b's limit by V-8 (5), its cure 124e's second unit).
+- The key order page run (300 births: 0 moved); the 43 dependents each alone (green).
+- The merge of fce944924 (76bce5285) and its registers by their doors (wiring 6ce271f0c, lighting 5f9c58a7f, writer-reach cd4a07f19);
+  births 1,800/1,800 equal to the line's; the R4 sample (300) 0 residual; the walker's voices read listed (8a147b654); tests/lint whole
+  (the line's three, its messages); both typechecks; OSR, writer-reach, wiring exit 0; tests/build the line's 13 on both dists; the sizes
+  (+6,013 / +2,129 / +1,695 against fce944924, under the T-1 signature; K8-13 +0 raw; the +315 B cause: both stopper cures).
 
-RUNNING / OWED, in order:
-4. The key order page run (tools/korder-harness.jsx, every 6th birth of C and V, 300, at the cure): RUNNING since 10:33 UTC.
-5. tests/lint whole once; both typechecks; OSR, writer-reach, wiring at the final tip.
-6. The build and tests/build under VERIFY_DIST=1 at the tip and on b340f50a0; first paint against +5,721 raw (+300 B signed for K8-13).
-7. The TIP, "LAND TIP? 124b".
+NEXT: the reader's judgement and the chair's shards; a finding comes back by message. Nothing is running. The scratch (lost with this
+container) held only run outputs; every tool is under `tools/` and every figure under `results/`.
 
 **RENAME-BUILD 3: STOPPED AND RECORDED (the chair's STOP order, the owner's, read at 06:53 UTC on 2026-11-30, date -u). Branch
 `lane/stack-124-rename-wip-2026-11-28`. Every run was stopped at 06:53 UTC; nothing is in flight. Read this block first.**

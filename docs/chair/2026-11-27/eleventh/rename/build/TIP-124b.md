@@ -1,3 +1,110 @@
+# LAND TIP? 124b: the record behind the chair's message (RENAME-BUILD 4; the lane merged with the line fce944924)
+
+For an independent reader. Every figure is a run's (CONFIRMED) unless marked PLAUSIBLE. Hours are `date -u`'s, or the chair's own
+where they are the chair's. The records named below are on this branch under `docs/chair/2026-11-27/eleventh/rename/build/`; the
+tools under `tools/`. The earlier sections of this file (RENAME-BUILD 3's "TIP? 124b, REOPENED" and RENAME-BUILD 2's) stand below
+this one as written; where a figure there is superseded, this section says so.
+
+## What the landing tip holds, over RENAME-BUILD 3's b0df67792
+- READER 124b's two stoppers, cured red first (RENAME-BUILD 3): ONE writer of kind keys (red 5c7e352e6, cure c4c30f90b; the
+  tripwire (i4) and the behavioural guard (i5) a82e565e0, six mutants red); every governing verdict in ONE list (red 015ea1fab, cure
+  71c9d87b2). TCD-1 as a history cite (fbd71b462). `results/R-stopper-cures.txt`.
+- STOPPER 2 (ties by name, the chair's 05:20): `traditionDescription.js :: powerFor` and `holderOfSeat.js :: holderOf` R3 break a tie
+  on BORN POSITION (red 6e94dd19b, cure 419fad84d); the key proved stable through every rename and the coup (3683817df).
+- K8-13 (the chair's 09:38, READER 124b 2's find): `rulingPowerCoup.js :: coupContenders` breaks its tie on born position (red
+  16550e2f4 (z3): a fixture and C dp-metropolis-7's plant; cure 15752960f; the mutant, the name put back, reds both). The file's line
+  count is unchanged (seatIntervention.js cites :191); the comparator keeps its identifier (pinned by statBandsOverDigits.test.jsx).
+- K8-14 (the chair's 10:49): (i6), the writer's keys FORM BY FORM (61 forms, 3 anarchic labels, every word class the writer tells
+  apart; the owner's record, the public road, the DM-full share) and kind.form's nested shapes (faith, pairs) pinned in (i5) and (i6)
+  (206610300). No src change. READER 124b 2's six mutants (K_dmArchetype, K_anarchic, K_lawful, K_martial, N_faith, N_pairs) each
+  red (`results/K8-14-mutants.txt`).
+- The merge of the line fce944924 (the voices, 126b) at 76bce5285, with its registers each by its own door.
+
+## The proofs
+| what | where it ran | result | record |
+|---|---|---|---|
+| R4, the full 1,800, every power renamed through the store; the coup arm | 3095329bd (= 3683817df's src) | 6,678 powers; owner 4,070 lines / 1,104 pages, shared 225 / 179; **0 residual**; the 4,295 moved lines IDENTICAL, line for line, to ec7609175's; coup arm 128 arms, shared 0, owner 74 (the doubled article), second coup the same seat 128/128 | `results/R4-tip.txt` |
+| K8-13's order probe, all 1,800, born and after the coup | 15752960f | C 0, V 2 (dp-city-34, dp-metropolis-83): READER 124b 2's own towns; negative control (the reader's plant) reached | `results/K8-13-order-probe.txt` |
+| R4 re-run on those two | 15752960f vs 3095329bd | dp-city-34 equal; dp-metropolis-83 the same lines, its two tied Contender rows now in the born order (the cure, on a corpus birth) | same |
+| births | the cure vs b340f50a0; the merge vs fce944924 | 1,800 / 1,800 byte-equal, both (the two V towns included) | `results/K8-13-order-probe.txt`, `results/MERGE-voices-births.txt` |
+| the key order (71c9d87b2) | 15752960f, every 6th birth (300) | kinds re-keyed in the old order and reversed: 0 page lines, 0 values on the owner's record, the public road and the DM-full share; raw JSON differs only inside `kind` | `results/K8-keyorder.txt` |
+| the dependents of traditionDescription, holderOfSeat, rulingPowerCoup (and the files reading their registers) | 15752960f | 43 test files, each alone: 43 green | `results/TIP-dependents-final.tsv` |
+| R4 SAMPLE at the merge | cd4a07f19, every 6th birth (300; a class on 1 birth in 100 met with 95%), coup arm 20 | 0 residual with the voices' class added (below); the moved lines outside it IDENTICAL to R4 at the tip for the same 300 (662 = 662) | `results/MERGE-voices-R4-sample.txt` |
+
+## The merge of the line fce944924 (the chair's word of 10:44 UTC)
+- A plain merge, 76bce5285. Files BOTH sides touched since b340f50a0: five. Three registers CONFLICTED (wiring census, writer-reach,
+  lighting census): the line's copy taken in the merge, each re-taken by its own door, each the sum of the two sides: wiring 6ce271f0c
+  (stamp only, 0 rows; producerIndexFiles 1,488 -> 1,492), lighting 5f9c58a7f (files 3,891 -> 3,897, titles 32,444 -> 32,509: the
+  line's figures plus the lane's own over b340f50a0, exactly), writer-reach cd4a07f19 (--write on the clean tree: cohort 1,365 -> 1,365,
+  0 stale, 0 newly lit, shrink-only held). `scripts/mutation-coverage-manifest.json` and `vite.config.js` auto-merged (disjoint
+  hunks: the line's voices rows and its voices-lines chunk pin beside the lane's formVerdicts.js row and rulerKindLabel.js pin); the
+  manifest's test 10 of 10. No hand edit in the merge commit: no evil merge.
+- ONE LANE RED the merge showed: the kind walker (`tests/architecture/powerKindNameReads.test.js`) met the voices' new read in
+  `src/domain/voices/cardsOf.js:354` (a power card's BODY by its stress face row's leaderless text). The row comes from
+  `stressPowerRowOf`, which answers a renamed power by its stored `kind.dmFace` first, so the read is ROUTED (K3-2 (7)); measured
+  (`tools/cardbody-harness.jsx`, 1,800 births, every power renamed): 6,678 power cards, 0 change their body, 14 are not a body. Listed
+  in the walker with that reason at 8a147b654; the walker 3 of 3.
+
+## The gates at the merge (`results/MERGE-voices-gates.txt`, `results/MERGE-voices-tests-build.txt`)
+| gate | result |
+|---|---|
+| tests/lint whole, ONCE (32ae5a0f1) | 3 of 237 files red, 4 tests: proseComposed (A0b), proseCorpusBytes (GZIP, RAW), siteCoherenceRatchet (C1): the line's three; each alone on the merge and on fce944924, the same tests and the SAME messages |
+| typecheck:ratchet / typecheck:domain:strict | 167 (ceiling 167) / 1,113 (ceiling 1,113), exit 0 (the lane push gate at 3ad27480a and again at 303fdca22) |
+| check-observed-shape-readers, check-writer-reach, wiring-census --check | exit 0, exit 0, exit 0 |
+| the lane's kind and tie tests, each alone | powerKindKeepsOnRename 45/45, powerDmKindNeverServed (pglite) 5/5, formVerdicts 8/8, powerKindNameReads 3/3 (after 8a147b654), stressPowerFacesAppendOnly 2/2, renameKeepsTheVeil 2/2, holderOfSeat 51/51, traditionDescription 57/57, rulingPower 22/22 |
+| tests/build, VERIFY_DIST=1, fresh dists | 13 red at the merge, the SAME 13 by name on fce944924 (engineBundleReplay 3, engineServiceCore 1, engineServiceStoreParity 4, generationWorkerLazy 1, vendorPdfLazy 4) |
+
+## The sizes (`results/MERGE-voices-sizes.txt`; fresh dists; first paint = the entry and its 7 modulepreloads; raw / gzip -9 / Brotli q11)
+| | raw | gzip | Brotli |
+|---|---|---|---|
+| the merge cd4a07f19 against fce944924 | **+6,013** | **+2,129** | **+1,695** |
+| of which index / engine-core | +992 / +5,021 | +323 / +1,806 | +284 / +1,411 |
+| SIGNED (T-1, 11:12 UTC: +6,036 / +2,143 / +1,823 for 3095329bd's code; K8-13's raw on top) | +6,036 | +2,143 | +1,823 |
+- K8-13 adds **0 B** raw to first paint (`rulingPowerCoup.js` is lazy; 15752960f 1,211,806 = 3095329bd's).
+- The merge is UNDER the signature in all three. Raw is 23 B less than +6,036 although 124b's src diff is byte-identical over both
+  bases (one comment line aside): the voices' own first-paint code shifts the minifier's chunk-wide identifier names (engine-core:
+  2,859 token lines differ, renames), and the same source minifies 5 B (index) and 18 B (engine-core) shorter. `data` and the vendor
+  chunks byte-equal to the line's.
+- THE CAUSE OF THE +315 B over +5,721 (K-SIZE-2), each built: 216b4be53 1,211,491 (+5,721); c4c30f90b 1,211,614 (+123: stopper (1),
+  `kindFromName` takes the guild verdicts, in the EAGER `facts/powerKind.js`); 71c9d87b2 1,211,806 (+192: stopper (2),
+  `GOVERNING_VERDICTS`); 419fad84d = 3095329bd 1,211,806. BOTH stopper cures, not 71c9d87b2 alone (READER 124b 2's reading corrected).
+
+## The ruled classes of R4 (every moved line in one; 0 residual)
+- the name itself (its number and article; the Tonight want's 18-word cap); the doubled article (pre-existing, READER 124b's list);
+  A30 the honorific pick and A15 the conflict-hook pick (K8's, LIMITS until W-10's ids); A5 the door id; the shared page's leaderless line.
+- THE IDENTITY CLASS (the chair's 05:23 and K8-14 (4)): a power born with its house's name becomes a link once renamed (the house keeps its
+  name; linkMentions.js links no ambiguous name). Counts are the READERS': the whole of the 1,800, 29 C and 33 V towns (READER 124b 2's
+  whole count, the chair's K-SIZE-2 message); the first reader's whole C read 58 lines on 29 towns; READER 124b 2's 600-birth sample 18
+  towns (8 C, 10 V). MY VIEWS CANNOT SEE LINKS: `tests/components/pageCensusWalk.shared.mjs :: linesOf` flattens an anchor or a button
+  into its line's text, so the words are equal and no line moves; R4's figures hold 0 lines of it by construction.
+- THE NEW NAME's OWN WORD UNDER TRAD-4's WORD RULE (K8-14 (5), READER 124b 2's, no cure: the name itself): a new name whose word begins an
+  event's word ("Fir", "the great fire") silences that rite's cause on the shared page (C dp-city-126; "Yew" keeps it). R4's word names
+  met it on no birth (0 residual on all 1,800); the reader's sample met it once.
+- THE VOICES' POWER CARD ID (K8-16; the chair's V-8 (5), `src/domain/voices/cardIds.js` head): a LIMIT of point 126b, not 124b's: a power's
+  card id is its roster key, read from its name, so a DM's rename re-keys the card. At the merge, R4's sample: 1,309 owner lines on 216 of
+  300 towns (C 109, V 107), the coup arm 22; shared 0. Each line matched BY EXECUTION to a line the voices' plan prints
+  (`tools/voiceset-harness.jsx`, classified by `tools/classify-r4v.mjs`). Its cure is ASSIGNED to point 124e's second unit.
+
+## The named limits (each with its count) and what is not 124b's
+- K8-INVENTORY.md (iv) and (v): ties among powers. ROUTED (born position): powerFor, holderOf R3, coupContenders. LIMITS for the ids point:
+  `rulingPowerSeat.js :: legitimateRemnantOf` (pulse; C 83, V 27 births hold a name-ordered tie: the readers' probe);
+  `worldPulse/warPoliticalLoop.js` (pulse; its tie by `id || name`: a stable key DOES exist there, the row index, so leaving it is the
+  chair's CHOICE for the ids point); `worldPulse/brokeragePatronage.js :: genesisPatronOf / capturedPatronOf` (an index into a
+  name-slug-sorted list; prints NOWHERE today: `HousesBlock.jsx` has no importer; 0 of 1,800). The re-scan (54 sites, every pick or
+  truncation of powers, houses or factions by name, `results/K8-13-name-picks-scan.tsv`): the pulse-time and birth-time rows, and three
+  view-time picks UNWIRED today (`src/domain/undercity/colonization.js :: syndicateStandingOf`, `src/domain/edit/guardRules.js ::
+  totalityRule`, `src/domain/ai/personaSlicer.js :: resolveVoice`), each named so whoever wires one meets the rule.
+- Point 124e (a fresh builder after 124b lands): the cascade into criminalInstitutions, incomeSources.source, relationships.tension; and
+  the voices' card id (its second unit).
+- REGEN's LIMIT, the K8 picks A30 and A15, the transfer's wordings: as RENAME-BUILD 3's section below.
+
+## Superseded below
+- RENAME-BUILD 3's sizes (+5,721 / +2,023 / +1,634 and the survey-merge +5,721 / +2,030 / +1,787) are superseded by the T-1 signature and
+  the figures above. Its coup-arm sample (124 / 138 / 98) was another 360 births (its plan order is lost): on this run's 360 the coup's
+  outcome is byte-identical at 3095329bd, b340f50a0 and 9385512e5 (`results/R4-tip.txt`).
+
+---
+
 # TIP? 124b, REOPENED: the record behind the chair's message (RENAME-BUILD 3; the lane from 912d98302)
 
 Every figure is a run's (CONFIRMED) unless marked PLAUSIBLE. Hours are date -u's, or the chair's own where they are the chair's.
