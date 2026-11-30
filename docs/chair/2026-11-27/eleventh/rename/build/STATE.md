@@ -1,5 +1,23 @@
 # RENAME-BUILD STATE (point 124b: K3, K4 and the twelfth chair's units), current at the commit that holds it
 
+**RENAME-BUILD 4 (seated 07:5x UTC on 2026-11-30 by the thirteenth chair, session_01FbPLbfwr9Z4QGmaBvzwqyi; resumes RENAME-BUILD 3, whose
+scratch is lost). Branch `lane/stack-124-rename-wip-2026-11-28`. The code tip is 3683817df's src and tests (3095329bd and later commits
+change registers and docs only). Read this block first; RENAME-BUILD 3's block below it stays as written.**
+
+PROVEN (CONFIRMED = executed), at the tip:
+- The lighting census by its own door, 95052b19d (on the clean tree at 3095329bd): titles 32,415 -> 32,419, suiteTitles 9,055 -> 9,057
+  ((i5), (z2)); files 3,875 unchanged; the walker plainly after 34 of 34, exit 0. CONFIRMED.
+- check-observed-shape-readers exit 0; check-writer-reach exit 0; wiring-census --check exit 0 (08:07-08:09 UTC, at 95052b19d). CONFIRMED.
+
+RUNNING / OWED (the chair's steps, in order):
+1. R4 at the tip (started 07:58 UTC): the full 1,800 with the coup arm on births 0 and 6 of each chunk of ten (360), three workers, one
+   fresh process per ten towns; the bundle REBUILT at the tip (build-k3.mjs over rename-tail's rename-harness.jsx + tools/r4f-harness.jsx).
+   Then classify-r4.mjs (main arm and coup arm); the identity class added by the reader's count.
+2. Births at the tip (R4's bornSha) against b340f50a0's (tools/births-harness.jsx).
+3. The 22 test files that name traditionDescription.js / holderOfSeat.js (or read the 4 support files that do), each alone.
+4. The key order page run (tools/korder-harness.jsx; every 6th birth of C and V).
+5. tests/lint whole once; both typechecks. 6. The build and tests/build under VERIFY_DIST=1, tip and b340f50a0. 7. The TIP, "LAND TIP? 124b".
+
 **RENAME-BUILD 3: STOPPED AND RECORDED (the chair's STOP order, the owner's, read at 06:53 UTC on 2026-11-30, date -u). Branch
 `lane/stack-124-rename-wip-2026-11-28`. Every run was stopped at 06:53 UTC; nothing is in flight. Read this block first.**
 
