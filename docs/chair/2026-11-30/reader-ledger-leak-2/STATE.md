@@ -3,26 +3,28 @@ branch: lane/reader-ledger-leak-2026-11-29 (push ONLY this; no pull request; not
 judged: lane/ledger-leak-rebuild-2026-11-30 at f0bbb6b49 against master db832c89, each a DETACHED worktree (/home/user/cure, /home/user/master)
 started Mon Nov 30 10:44 UTC 2026
 
-## 11:20 UTC: where this stands
-- SENT TO THE CHAIR ALONE (11:12): S1, a hidden guild still named on the reader's Economics tab by the criminal income row,
-  in a town with no power of that name (r2-8279, 1 of 300). Its ruling is awaited. CONFIRMED.
-- CONFIRMED: H1 the client channels (96 towns, 0 originals and 0 dates on every default channel; owner record, Revert,
-  `full: true`, DM share equal to master); H2 204 as a migration (three bodies, seven helpers, nothing else); H3 the resting
-  veil (300 towns); F1 OWNER-REQUEST step 2 query (b) raises an error on ordinary rows; F2 the account is short of two printed
-  fields that keep the old words (`npcs[].title`, `history.siegeNarrative`).
-- UNVERIFIED (by reading only): the builder's three calls; the chair's bundle commit; the wave's reversal.
+## 12:15 UTC: where this stands (my context began with a summary at 12:07; COMMON, the start message and this file re-read)
+- SENT TO THE CHAIR: S1 (11:12, a hidden guild named by the criminal income row; ruling awaited); the INTERIM (11:53);
+  F3 (12:13, a custom house hidden whole only by a declared facet is served by name; master alike; my lean: for the line).
+- CONFIRMED (executed; every figure in NOTES.md): H1 the client channels (96 towns); H2 204 as a migration; H3 the resting
+  veil (300 towns); b1 every definer answer to anon and to a non-owner on rows written by the product's route, before 204,
+  after it, after the backfill (10 towns, 140 rows, one shared map); b2 the SQL twin on 1,200 hostile shapes; b3 the
+  reversal by 204's own note; the eleven roads of the screen (R4 still stores a DM-wide copy under a switch that is off);
+  a3 true legacy saves by four historical generators; the builder's calls (i) and (ii); c4 LL-7 (5); c5 the import and the
+  two mixed windows; F1 (query (b) of the owner's note raises an error); F2 (three printed fields keep the old words).
+- RUNNING (background, started 11:52): the mutants, the builder's 60 and my 55, in a scratch copy
+  (`tools/m1-mutants.mjs <copy of the cure> <out.json> all`; resumable from its out file). 43 of 115 at 12:10, all killed.
+- UNVERIFIED: the builder's call (iii) (P6-V11 against M29); LL-8's totality by my own walk (`c2-closed-eyes.mjs`, not run);
+  the rendered page and the phone (`pages-walk.test.jsx`, `pages-diff.mjs`, not run); the gates on the cure's tree; the four
+  bundle test files; the lax form of the owner's query (b).
 
 ## the very next steps, in order
-1. `b1`: master's chain, rows written by the product's own route, every definer answer as anon and as a non-owner, key by key,
-   before 204, after 204, after the backfill; the SQL twin against the client on hostile shapes (no ledger, half ledger,
-   legacy, hand-built).
-2. The reversal of 204 by its own @rollback note, executed (catalogue equal to 203?).
-3. The screen roads: curate "Done" through the hook, the details save, refresh, mode, with the switch on then off.
-4. The import; the mixed windows (old client with the new server).
-5. The mutants (my own, and the builder's 60 re-run with each kill read for an assertion, not a crash).
-6. The rendered page (no empty heading), the phone, LL-7 (5).
-7. The gates on the cure's tree as plain commands; the four bundle test files.
-8. The interim to the chair; then the whole word.
+1. Read the mutants' result: survivors, kills by crash only, the eleven of patch 6 (M11, S04, M12, M09, M24, M26, M27, M28,
+   M29, M22, M30), my R13/R14 (the hook's clamp on curate "Done").
+2. `TOWNS=96 node c2-closed-eyes.mjs <out>`.
+3. The page walks in the two scratch copies (`READER_TOWNS=… READER_MODE=rest|edited READER_WIDTH=desktop|phone`), `pages-diff.mjs`.
+4. The gates on /home/user/cure as plain named commands (`sh scripts/gate-tail.sh …`), the four bundle test files.
+5. The lax query (b) on the b1 rows; the verdict on OWNER-REQUEST.md; the whole word to the chair; push.
 
 ## how to resume from this branch alone
 `npm ci` here; `git fetch origin lane/ledger-leak-rebuild-2026-11-30 && git worktree add --detach ../cure FETCH_HEAD`;
