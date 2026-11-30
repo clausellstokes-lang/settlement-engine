@@ -219,7 +219,25 @@ export function personNameRewrite(settlement, oldName, newName) {
   const others = otherNamesOf({ ...rec, npcs: Array.isArray(rec.npcs) ? rec.npcs.filter((_n, i) => i !== self) : rec.npcs });
   const town = text(rec.name);
   const named = [...others, ...storedShieldsOf(rec, from, to)]; // the stopper: every stored name shields
-  return ruleOver(town ? [...named, town] : named, from, to);
+  const names = town ? [...named, town] : named;
+  const full = ruleOver(names, from, to);
+  if (!full) return null;
+  // K12 (point 124d): THE SECOND FORM. The generator writes the possessive of a born name that holds its role in brackets
+  // STRIPPED ("Masao Deng the brewer's", never "Masao Deng (the brewer)'s"): that form is rewritten first, to the new name's
+  // own possessive (stripped again where the new name holds a bracket), so a rename back restores it byte for byte.
+  const fromStripped = strippedFormOf(from); const toStripped = strippedFormOf(to);
+  const possessive = fromStripped || toStripped ? ruleOver(names, `${fromStripped || from}'s`, `${toStripped || to}'s`) : null;
+  return possessive ? (v) => full(possessive(v)) : full;
+}
+
+/**
+ * The stripped form of a born name that holds its role in brackets (K12, point 124d): "Masao Deng (the brewer)" -> "Masao Deng the
+ * brewer"; null for any other name.
+ * @param {string} name @returns {string | null}
+ */
+function strippedFormOf(name) {
+  const m = /^(.*\S)\s*\(([^()]+)\)$/.exec(name);
+  return m ? `${m[1]} ${m[2]}` : null;
 }
 
 /**
