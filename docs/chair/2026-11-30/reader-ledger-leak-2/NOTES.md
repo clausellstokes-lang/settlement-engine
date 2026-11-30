@@ -13,6 +13,23 @@ figures are here.
 
 CONFIRMED = executed by me in this session. PLAUSIBLE = by reading only; the settling run is named.
 
+## 14:11 UTC on 2026-11-30: WHERE THIS STANDS NOW (my context began with a summary a second time at 13:55; COMMON, the start message and STATE re-read)
+**THE TIP ON ORIGIN IS 86ef32033 (6h, judged: it holds my two roads).** Being built: 6i and 6m; then 6k, 6f, 6s. The whole
+word is written on the last tip the chair sends. Since the 13:10 table below:
+
+| what | where it stands | section |
+|---|---|---|
+| 6h (LL-14), built at 7399f1b54 | HOLDS: the map member page and the party link print 0 hidden houses; the map import still clones the unveiled record; a share older than the veil unchanged; not revertable by one commit (the census commit rides on it) | "13:29 to 13:36" |
+| 6i (LL-12 re-ruled 13:08) | owed: the label of the SHOWN houses must equal the row's; every criminal income row belongs to `block:power.criminalUnderside` | to judge (`c8-income-row-6d.mjs` measures it) |
+| 6m | owed: m1 the curate "Done" sibling of 6e; m2 tests for my survivors R29, R28, R33, R34, R21, R31 | to judge (`screen-roads.test.jsx`, my mutants) |
+| 6k, 6f, 6s | owed: the eager bytes bought back; the owner's note; the size register | to judge |
+| **F6 (13:49)** | **NOT NEW: it is the tenth chair's GRANTS-1 hole of 2026-11-24**, with the owner's two packs already written and read. Taken by the chair to the owner again at 14:08 | the last but one section |
+| **F7 (14:10)** | **a share the DM froze prints today's town on its gallery tile and as its page's title** (not the ledger; master and the cure alike). With the chair for a ruling | the last section |
+
+**A FAULT OF MINE, 13:52:** I pushed the F6 section before I read the queue; the chair's order to hold it (13:51) was
+already there. The chair ruled at 14:08 that the commit stays (the class has been in the public record since 2026-11-24).
+THE QUEUE IS READ BEFORE EVERY PUSH AS WELL AS BEFORE EVERY MESSAGE.
+
 ## 13:10 UTC on 2026-11-30: WHERE THIS STANDS (the tip moved; the whole word waits for the last tip)
 **AT 12:55 I FOUND SEVEN MESSAGES OF THE CHAIR IN THE NOTIFICATION QUEUE (11:16 to 12:36; none had come as a turn).** Every
 line of mine before 12:55 that says "no ruling yet" was blind to them. They ruled, and asked more:
@@ -910,3 +927,78 @@ table of `public` hashed before and after.
   THE CURE IF TRUE, one line a function, safe at once (their callers are the service-role edge functions):
   `revoke execute on function public.handle_premium_downgrade(uuid) from anon, authenticated;`
 - No earlier review in the tree records this (the 2026-07-15 review speaks of this function's idempotency only).
+
+## 14:03 to 14:11 UTC: F6 IS NOT NEW. IT IS THE TENTH CHAIR's GRANTS-1 HOLE (2026-11-24), AND THE OWNER's STEP FOR IT IS ALREADY WRITTEN
+I FOUND IT BY A PICKAXE OF MY OWN BRANCH, AFTER THE CHAIR ASKED WHAT I HAD PUSHED: the functions F6 names are named, each by
+its exact signature, in the chair's own record since 2026-11-24: `docs/chair/2026-11-24/tenth/grants/` (RULING-G1;
+`for-the-owner-urgent/`: a read-only check before, the close of 105 functions, the check after, cleared by the reader
+REVIEW-GRANTS-1 at 0ea91fe18; `for-the-owner-full/`: READ-ME-FIRST and ten steps, step 3 closes 245 functions, step 4 closes
+the default for new functions), and migration 211 on the working line. The tenth handoff's last word on it (T24): "STILL
+AWAITED FROM THE OWNER: what the urgent file's check before showed". I FOUND NO LATER RECORD THAT THE OWNER RAN EITHER PACK
+(the chair read the same and found the same, 14:08). So what F6 measured is the state of MASTER's CHAIN under the stock
+grants; whether production still stands so is the owner's read-only check, file 1 of the urgent pack.
+
+WHAT MY CENSUS ADDS (master's chain to 203 under my scaffold; the bodies read by rule and the candidates by eye; the scripts
+are NOT committed, on the chair's word: no call-by-call recipe goes into a public record):
+- 324 definer functions in `public`; 251 executable by anon or a signed-in user; 60 of those write and name no caller in
+  their own body. AGAINST THE TENTH's PACKS: 28 are in the urgent pack, 31 only in the full pack, 1 in neither
+  (`get_gallery_map(text)`: its write is the map's view counter; anon by design).
+- THE ONE THING NEW: six of the functions the URGENT pack leaves to the full pack each take another party's id, email,
+  address or key and write against it; the first of them guards a limit that is the WHOLE PLATFORM's, not one user's
+  (executed; the figures are with the chair, 14:03). MY LEAN, SENT: they belong in the emergency step. The chair checked
+  that all six are in the full pack's step 3 by exact signature and put the full pack to the owner as the first thing for
+  his hand.
+- IN NEITHER PACK, WRITING, NAMING NO CALLER: nothing but `get_gallery_map(text)`. Three trigger functions (`handle_new_user`,
+  `sync_profile_email`, `grant_welcome_credit`) are in neither, and a trigger function cannot be called directly. The 43
+  writers the packs leave open to the client each bind `auth.uid()` to the row they write or ask the caller's own privilege
+  (their caller lines read by eye, not every body whole: PLAUSIBLE; GRANTS-1 and its reader did that review in full).
+- **THE CHAIR's RULING (14:08), which I take as right:** my commit 69806c493 stays; I push as before; no new recipe for a
+  function outside the packs without telling the chair first; no new builder.
+WHAT THIS MEANS FOR THE LEAK CURE: nothing in 204 depends on it (204's seven helpers are revoked from anon and from signed-in
+users by name, measured in H2; its three re-stated functions keep their grants by `create or replace`). But my probes b1 to
+b6 model the stock grants: if the owner has run the full pack's step 4, new functions are closed by default on production,
+and 204's explicit grants and revokes still say the same thing either way.
+
+## 14:04 to 14:10 UTC: MORE ROADS ROUND THE THREE CURED FUNCTIONS (none carries an original), AND F7: A SHARE THE DM FROZE PRINTS TODAY's TOWN
+WHAT ELSE ANSWERS A NON-OWNER WITH A TOWN, and 204 does not touch (master's chain to 203, then 204; my scaffold):
+- VIEWS: 5 in `public` (four analytics views, one materialized); none reads `settlements` or `saved_maps`; none is
+  selectable by anon or a signed-in user. No publication for realtime exists in the chain (a dashboard may add one on
+  production: UNVERIFIED there; the row policies would govern it). THE ROW POLICIES of `settlements` and `saved_maps`: every
+  one is `auth.uid() = user_id` (four each).
+- EDGE FUNCTIONS: the only one that reads a shared town is `og-image` (the preview card for a link). It calls
+  `get_gallery_dossier` with the anon key (the cured function) and draws the row's top-level columns only (name, tier,
+  terrain, population and the coarse facets), never `row.data` (by reading; its own test says the same). `create-checkout`
+  selects `id, user_id`. No edge function reads `gallery_member_overrides`.
+
+**F7 (sent to the chair alone, 14:10). NOT THE LEDGER. MASTER AND THE CURE ALIKE.** The product tells the DM (the manage
+screen, `ManageGallery.jsx` line 46): "Snapshot: the gallery page shows the copy taken at export." What I had noted at 12:20
+as read and unverified is now EXECUTED (tools `b6-frozen-tile.mjs`, and `frozen-tile.test.jsx` in a scratch copy of each
+tree): the owner freezes a public copy of a town (the product's own shapes) and publishes it; then the LIVE town moves by his
+own save (a new name, government, stability, threat, population); anon reads.
+
+| what a visitor gets after the live town moved | the frozen copy says | served or printed |
+|---|---|---|
+| the gallery TILE (the real `fetchPublicGallery` and the real `GalleryCard`, BY RENDER, the cure's tree and master's) | Vatanhan, 77.8k, Arcane Senate, Rigid | PRINTS "RENAMED AFTER THE FREEZE", "100.0k pop", "MILITARY JUNTA (after the freeze)", "COLLAPSING (after the freeze)" |
+| the page's record (the real `fetchPublicDossier`) | `settlement.name` Vatanhan, `galleryMode` snapshot | `name`: the LIVE name; `GalleryDetail.jsx` line 218 prints `dossier.name` first (the title: BY READING, both trees) |
+| `get_gallery_dossier` as anon | the copy, inside the overrides | ALSO the whole live record in `data` (public-safe; bare after 204) and the live population, government, stability, threat as columns |
+| the preview card of the link (`og-image`) | | the same row's name and facets (BY READING) |
+
+WHY: `_gallery_public_tile_rows()` (migration 147; 204 does not re-state it) reads the name (`gallery_title`, else the row's
+live name) and seven facets from the live `data`, whatever the share's mode; `list_gallery_dossiers`, the dossier function
+and "more by this creator" all read it; the dossier function returns `data` beside the copy. THE CODE KNOWS IT:
+`lib/gallery.js :: sanitizeDossier` carries the comment "CLIENT MIRROR: until the owner's migration serves the copy from
+its own column, get_gallery_dossier still returns the saved row beside it." Four facets the DM sets on the share screen
+(culture, prosperity, deity, at war) are stored columns and do not follow the live town.
+WHAT A DM LOSES: he froze the town before a coup; every visitor of the gallery list reads the new name, the new government
+and the new stability on its tile, and a reader of the network reads today's whole public town.
+MY JUDGEMENT, SENT: not a stopper of THIS cure (it never claimed the freeze; on this road the ledger is cured: originals 0
+in `data` and in the copy after 204). But the owner's "Also not cured here" says only that "the hidden descriptions" still
+travel: it owes this sentence (6f). The cure belongs to the line: for a snapshot share the tile helper and the dossier
+function take the name and the facets from the copy, and the live `data` is not returned (147's helper has four dependents:
+not small enough for 204). The chair rules.
+**THE CHAIR RULED F7 AT 14:12, AS I LEAN, AND I TAKE THE RULING AS RIGHT:** (a) not a stopper of this cure; the owner's note
+gains the sentence, in plain words, with the case (item 23 of the builders' brief); (b) a unit for the line, filed with the
+share-veil work and the prerelease list: for a snapshot share the tile helper and the dossier function take the name and the
+facets from the COPY and do not return the live `data`; that unit's builder starts from my two tools. WHAT I WILL CHECK IN
+6f: that the sentence is there, and that it says the tile and the title PRINT today's town (not only that it travels).
+
