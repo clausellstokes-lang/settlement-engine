@@ -443,6 +443,19 @@ describe('K12-S3: THE GENERATOR\'s LATER MENTION FOLLOWS THE RENAME (the thirtee
     applyNpcRenameToSettlement(rec, NEW, 'Gregor Weber');
     expect(JSON.stringify(rec), 'and back, byte for byte').toBe(JSON.stringify(s));
   });
+  it('K12-S10 (READER 124d\'s N9): a later mention OUTSIDE an edge (the pressure sentence, the prominent tie) follows by the sentence rule; back byte for byte', () => {
+    // The reader counted 36 later mentions in those homes on its sample (31 in the prominent tie, 5 in the pressure sentence); since
+    // K12-S6 every other tested one rode an edge's rule. C dp-thorp-109's own sentence, set in the two homes that hold no id.
+    const s = born.C109; const line = String(lineWith(s, '; Weber needs the fence'));
+    const rec0 = clone(s); rec0.relationships = []; rec0.pressureSentence = line;
+    rec0.prominentRelationship = { npc1: 'Gregor Weber', npc2: 'Someone Else', full: line, phrasing: line, tension: line };
+    const rec = clone(rec0); applyNpcRenameToSettlement(rec, 'Gregor Weber', NEW);
+    const want = line.replace('Gregor Weber\'s', `${NEW}'s`).replace('; Weber needs', '; Venn needs');
+    expect(rec.pressureSentence, 'the pressure sentence').toBe(want);
+    expect([rec.prominentRelationship.full, rec.prominentRelationship.phrasing, rec.prominentRelationship.tension], 'the prominent tie').toEqual([want, want, want]);
+    applyNpcRenameToSettlement(rec, NEW, 'Gregor Weber');
+    expect(JSON.stringify(rec), 'and back, byte for byte').toBe(JSON.stringify(rec0));
+  });
   it('C dp-thorp-87: "... a hold on Ragnarsson too." follows the rename to "... a hold on Venn too."; back byte for byte', () => {
     const s = born.C87; const line = lineWith(s, 'a hold on Ragnarsson too');
     expect(line, 'the premise').toBeTruthy();
@@ -503,6 +516,19 @@ describe('K12-S6: an edge says whom it means by its own ids (a fixture for each 
     expect(rec.relationships[1].description, 'an edge holding both: the limit').toBe(base.relationships[1].description);
     expect(rec.relationships[2].description, 'the brewer\'s own edge').toBe(base.relationships[2].description);
     expect(rec.relationships[3].description, 'an edge holding neither: its ids do not say whom the base means').toBe(base.relationships[3].description);
+  });
+  it('K12-S10 (READER 124d\'s N21): the PROMINENT TIE holds no id: after the drop its sentences are left as born, and the put-back is byte for byte', () => {
+    const FACTOR = 'Masao Deng (the warehouse factor)';
+    const rec = { name: 'Bramblewatch', npcs: [{ id: 'f', name: FACTOR }, { id: 'b', name: 'Masao Deng (the brewer)' }, { id: 'm', name: 'Mira Solt' }],
+      relationships: [{ from: 'f', to: 'm', npc1Name: FACTOR, npc2Name: 'Mira Solt', description: `${FACTOR} owes Mira Solt.` }],
+      prominentRelationship: { npc1: FACTOR, npc2: 'Mira Solt', full: `${FACTOR} owes Mira Solt, and everyone knows it.`, phrasing: `${FACTOR} and Mira Solt`, tension: `Mira Solt will not wait on ${FACTOR} much longer.` } };
+    const base = clone(rec);
+    applyNpcRenameToSettlement(rec, FACTOR, 'Masao Deng');
+    const tie = (/** @type {any} */ r) => [r.prominentRelationship.full, r.prominentRelationship.phrasing, r.prominentRelationship.tension];
+    expect(tie(rec), 'the prominent tie: as born, never "Masao Deng" beside the brewer').toEqual(tie(base));
+    expect(rec.relationships[0].description, 'his own edge: its ids say whom it means').toBe('Masao Deng owes Mira Solt.');
+    applyNpcRenameToSettlement(rec, 'Masao Deng', FACTOR);
+    expect(JSON.stringify(rec), 'the put-back').toBe(JSON.stringify(base));
   });
   it('K12-S7: THE DROP itself ("Masao Deng (the warehouse factor)" to "Masao Deng", beside the brewer): an edge holding both is left as born, his own edge moves, and the put-back is byte for byte', () => {
     const FACTOR = 'Masao Deng (the warehouse factor)';
