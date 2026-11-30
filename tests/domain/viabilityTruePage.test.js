@@ -29,6 +29,18 @@ import { collectPlotHooks } from '../../src/domain/dossier/plotHooks.js';
 import { DOSSIER_STATE_PROSE_ECONOMY } from '../../src/data/dossierStateProse/economy.generated.js';
 import { variantByVid } from '../helpers/drawnProse.js';
 import { birth as soakBirth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
+import { readFileSync, readdirSync } from 'node:fs'; // SURVEY S-B: the pin's scan
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { DOSSIER_STATE_PROSE_ECONOMY as DOSSIER_STATE_PROSE_ECONOMY_SB } from '../../src/data/dossierStateProse/economy.generated.js';
+import { variantFactDeclaration } from '../../src/domain/display/stateProse/stateProseKernel.js';
+import { FACT_DIMENSIONS, atomHolds, parseAtom } from '../../src/domain/facts/factVocabulary.js';
+import { factsOf } from '../../src/domain/facts/factsOf.js';
+import { factsAnswered } from '../../src/domain/facts/factsAnswered.js';
+import { withPresumptionLedger } from '../../src/domain/facts/presumptionLedger.js'; // SURVEY S-B2: the slots' vids, read from the ledger
+import { defenseDeskRead } from '../../src/components/new/defenseDeskRead.js';
+import { DOSSIER_STATE_PROSE_DEFENSE as DOSSIER_STATE_PROSE_DEFENSE_SB4 } from '../../src/data/dossierStateProse/defense.generated.js'; // SURVEY S-B-4
+import { declarationAdmits } from '../../src/domain/facts/factVocabulary.js'; // SURVEY S-B-4
 
 /** C's birth (`birthConfig({ settType })`, the close's make-plan.mjs) @param {string} seed */
 const c = (seed) => generateSettlementPipeline(birthConfig({ settType: seed.split('-')[1] }), null, { seed, customContent: {} });
@@ -106,13 +118,13 @@ describe('G56 (1): the engine\'s older safety sentence is trimmed as the current
   const record = { powerStructure: { stability: 'No stable governing authority' } };
   test('the older wording (written until 2026-11-09) drops its opening clause', () => {
     const old = 'No stable governing authority. Enforcement is inconsistent; which faction controls a district determines what rules apply.';
-    expect(safetyLineSaidOnce(old, record)).toBe('Enforcement is inconsistent; which faction controls a district determines what rules apply.');
+    expect(safetyLineSaidOnce(old, record, { audience: 'owner' })).toBe('Enforcement is inconsistent; which faction controls a district determines what rules apply.');
   });
   test('control: the current wording is trimmed as before, and an owner\'s own line is not', () => {
-    expect(safetyLineSaidOnce('No stable governing authority. Enforcement is inconsistent; which power controls a district determines what rules apply.', record))
+    expect(safetyLineSaidOnce('No stable governing authority. Enforcement is inconsistent; which power controls a district determines what rules apply.', record, { audience: 'owner' }))
       .toBe('Enforcement is inconsistent; which power controls a district determines what rules apply.');
     const own = 'No stable governing authority; the three farms each keep their own peace.';
-    expect(safetyLineSaidOnce(own, record)).toBe(own);
+    expect(safetyLineSaidOnce(own, record, { audience: 'owner' })).toBe(own);
   });
 });
 
@@ -233,6 +245,137 @@ describe('RULING-R B2: no savings or pays-its-way line beside a present place de
   });
 });
 
+// SURVEY S-B (the eleventh chair's SURVEY-DESIGN §5; RULING S-B-1 of 2026-11-28): THE TWO MISSING CLAIMS ARE ATOMS. `place debt`
+// (the page says the place owes a debt now: `solvencyShown.js :: owesDebtShown`, called, never re-spelled) and `nothing laid by`
+// (the Economic Survival row Weak or Critical: `nothingLaidByShown`, moved to its fact home). The savings and pays-its-way lines
+// DECLARE them on the excludes side in their own pools, so the door refuses them; the economy desk's code table is retired.
+// `place debt` is answered at the desks' door (`factsAnswered.js`) ONLY, so plain `factsOf` answers it UNKNOWN (fail-closed). S-B put
+// it there to avoid an import cycle through `plotHooks.js`; since RULING 122-B-5 the reader no longer reaches it (moving the atom
+// onto plain `factsOf` is the chair's to rule).
+describe('SURVEY S-B: `place debt` and `nothing laid by`, two atoms with one reader each, declared by the lines that say otherwise', () => {
+  const ECO = /** @type {any} */ (DOSSIER_STATE_PROSE_ECONOMY_SB);
+  /** @param {string} b @param {string} k @param {number} vid */
+  const decl = (b, k, vid) => variantFactDeclaration(ECO[b].pools[k].find((/** @type {any} */ v) => v.vid === vid));
+  test('both atoms parse, and each dimension has its reader', () => {
+    expect([parseAtom('place debt')?.dimension, parseAtom('nothing laid by')?.dimension]).toEqual(['place debt', 'nothing laid by']);
+    expect([typeof FACT_DIMENSIONS['place debt']?.reader, typeof FACT_DIMENSIONS['nothing laid by']?.reader]).toEqual(['function', 'function']);
+  });
+  test('the readers ARE the page\'s two functions, on every side of each (planted records and C births)', () => {
+    const debtStress = { stress: [{ type: 'indebted' }] };
+    const debtTension = { history: { currentTensions: [{ type: 'outside_debt' }] } };
+    const weak = { defenseProfile: { scores: { economic: 1 } } };
+    const strong = { defenseProfile: { scores: { economic: 99 } } };
+    const records = [debtStress, debtTension, weak, strong, {}, ...['dp-thorp-3', 'dp-thorp-42', 'dp-thorp-99', 'dp-village-141', 'dp-thorp-4'].map(c)];
+    for (const r of records) {
+      const facts = factsAnswered(r, {}).facts;
+      expect([atomHolds('place debt', facts), atomHolds('nothing laid by', facts)]).toEqual([owesDebtShown(r), nothingLaidByShown(r)]);
+    }
+    expect(records.map((r) => atomHolds('place debt', factsAnswered(r, {}).facts)).slice(0, 5)).toEqual([true, true, false, false, false]);
+    expect(records.map((r) => atomHolds('nothing laid by', factsAnswered(r, {}).facts)).slice(0, 5)).toEqual([false, false, true, false, false]);
+  }, 240000);
+  test('plain `factsOf` answers `place debt` UNKNOWN (fail-closed) and `nothing laid by` from its home', () => {
+    const r = { stress: [{ type: 'indebted' }], defenseProfile: { scores: { economic: 1 } } };
+    expect([atomHolds('place debt', factsOf(r)), atomHolds('nothing laid by', factsOf(r))]).toEqual([undefined, true]);
+  });
+  test('the savings and pays-its-way lines declare them (excludes) in their own pools; the savings street line is no longer colour', () => {
+    expect([...decl('DS-ECO-8', 'COMFORTABLE', 1).excludes].sort()).toEqual(['crisis: indebted', 'nothing laid by', 'place debt']);
+    expect([...decl('DS-ECO-8', 'COMFORTABLE', 2).excludes].sort()).toEqual(['nothing laid by', 'place debt']);
+    expect(ECO['DS-ECO-8'].pools.COMFORTABLE.find((/** @type {any} */ v) => v.vid === 2).marks).toEqual(['no place debt', 'no nothing laid by']); // was ['colour']
+    expect([...decl('DS-ECO-8', 'MODERATE', 3).excludes].sort()).toEqual(['nothing laid by', 'place debt']);
+    expect([...decl('DS-ECO-1', 'COMBINATION C3: the middle rungs', 2).excludes]).toEqual(['place debt']); // beside the Weak grade alone it is no fault
+  });
+  // THE PIN (RULING S-B-1 (1)): a pool drawn through plain `factsOf` (a birth draw) that declared `place debt` on either side
+  // would be refused there SILENTLY (the atom is unanswered off the desks' door). So the atom is declared only in the state-prose
+  // leaves, which every desk draws through `factsAnswered`. The plant below proves the scan sees a declaration.
+  test('THE PIN: `place debt` is declared only where the desks\' door answers it (red by a plant)', () => {
+    const plant = { 'src/data/somePool.js': "export const POOL = [{ text: 'The place is in hock.', needs: ['place debt'] }];" };
+    expect(placeDebtDeclaredOffTheDoor(plant)).toEqual(['src/data/somePool.js']);
+    expect(placeDebtDeclaredOffTheDoor({})).toEqual([]);
+  }, 60000);
+});
+
+/** Every source file of `src/` (and the planted ones) that spells `place debt` as an atom, outside the homes that answer it and
+ * the state-prose leaves every desk draws through `factsAnswered`. @param {Record<string, string>} planted */
+function placeDebtDeclaredOffTheDoor(planted) {
+  const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
+  // SURVEY S-C: the table of exclusions names the atom as DATA (`claimExclusions.js`); it is never drawn, so it declares nothing
+  const DOOR = /^src\/data\/dossierStateProse\/[a-z]+\.generated\.js$|^src\/domain\/facts\/(factVocabulary|claimExclusions)\.js$/;
+  /** @param {string} d @param {string[]} out */
+  const walk = (d, out) => { for (const e of readdirSync(join(ROOT, d), { withFileTypes: true })) { const p = `${d}/${e.name}`; if (e.isDirectory()) walk(p, out); else if (/\.(js|jsx|mjs)$/.test(e.name)) out.push(p); } return out; };
+  const files = Object.fromEntries(walk('src', []).map((p) => [p, readFileSync(join(ROOT, p), 'utf8')]));
+  Object.assign(files, planted);
+  /** @param {string} t a source text without its comments (a comment may name the atom; only code declares it) */
+  const code = (t) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\s\/\/ .*$/gm, '');
+  return Object.entries(files).filter(([p, s]) => !DOOR.test(p) && /['"`](?:no\s+)?place debt['"`]/.test(code(s))).map(([p]) => p).sort();
+}
+
+// SURVEY S-B2 (the eleventh chair's message of 2026-11-28 06:05 UTC; RULING 122-B-2 F2, F3): BESIDE A PLACE DEBT NO LINE CLAIMS
+// MONEY IN HAND, A YEARLY SURPLUS, A BALANCE UNTOUCHED BY THE CRISIS OR FREEDOM FROM DEBT, AND NO SOLVENCY SLOT IS LEFT EMPTY.
+// The four slots (the header DS-ECO-1, the standing-of-living and treasury tiles' one draw DS-ECO-8, the Defense desk's Economic
+// Survival row DS-DEF-2), read by the vid each draws (the presumption ledger around the two desks). The towns are the measure's
+// (`docs/chair/2026-11-27/eleventh/survey/table/S-B2-slots.tsv`).
+describe('SURVEY S-B2: the solvency slots beside a place debt, and beside nothing laid by alone', () => {
+  /** @param {string} key `C:<seed>` or `V:<seed>` */
+  const born = (key) => {
+    const [corpus, seed] = key.split(':'); const size = seed.split('-')[1];
+    return generateSettlementPipeline(birthConfig(corpus === 'C' ? { settType: size } : { ...DEFAULT_CONFIG, settType: size, _randomizePriorities: true }), null, { seed, customContent: {} });
+  };
+  const RUNGS = /^DS-ECO-8::(SUBSISTENCE|STRUGGLING|POOR|MODERATE|COMFORTABLE|PROSPEROUS|WEALTHY)$/;
+  /** @param {any} s @returns {{ header: string, rung: string, survival: string }} each slot's `<pool key>#<vid>`, or EMPTY */
+  const slots = (s) => {
+    const { ledger } = withPresumptionLedger(() => { economyDeskRead(s); defenseDeskRead(s); });
+    const k = ledger.filter((n) => n.drawKind === 'K');
+    /** @param {RegExp} re */
+    const at = (re) => { const n = k.find((x) => re.test(x.pool)); return n ? `${n.pool.split('::').slice(1).join('::')}#${n.lineId}` : 'EMPTY'; };
+    return { header: at(/^DS-ECO-1::/), rung: at(RUNGS), survival: at(/^DS-DEF-2::Economic Survival: /) };
+  };
+  const SOLVENT = new Set(['COMBINATION C3: the middle rungs#1', 'COMBINATION C3: the middle rungs#2', 'MODERATE#1', 'MODERATE#3', 'COMFORTABLE#1', 'COMFORTABLE#2',
+    ...[1, 3, 4, 8, 9, 10, 11, 12].map((v) => `Economic Survival: STRONG#${v}`)]);
+  test('a place that owes prints no solvency claim in any of the four slots, and none of them is empty', () => {
+    // RE-POINTED by RULING 122-B-5 at the merge of points 122 and 123: C dp-thorp-8 and dp-town-48 and V dp-village-6 owed by the
+    // Debt Crisis hook alone, which is no debt in force; they leave the list (the line's 122-B-4 block pins that C's two owe for no
+    // one; V dp-village-6 now prints C3 v1, a margin line beside no debt).
+    const OWE = ['C:dp-thorp-0', 'C:dp-thorp-29', 'C:dp-town-83', 'C:dp-town-133', 'V:dp-city-2'];
+    const got = OWE.map((key) => { const s = born(key); const r = slots(s); return [key, owesDebtShown(s), Object.values(r).filter((v) => SOLVENT.has(v) || v === 'EMPTY')]; });
+    expect(got).toEqual(OWE.map((key) => [key, true, []]));
+  }, 240000);
+  test('where the debt is the crisis in force, the treasury tile does not say the accounts still balance', () => {
+    const got = ['C:dp-thorp-0', 'C:dp-thorp-34'].map((key) => { const s = born(key); return [key, atomHolds('crisis: indebted', factsAnswered(s, {}).facts), slots(s).rung]; });
+    expect(got.map(([key, debt, rung]) => [key, debt, rung === 'MODERATE#4'])).toEqual([['C:dp-thorp-0', true, false], ['C:dp-thorp-34', true, false]]);
+  }, 120000);
+  test('the comfortable towns whose standing tile was EMPTY now speak (their rung is drawn)', () => {
+    const EMPTIED = ['C:dp-village-5', 'C:dp-village-13', 'V:dp-thorp-107', 'V:dp-thorp-129', 'V:dp-village-6', 'V:dp-city-2'];
+    expect(EMPTIED.map((key) => { const r = slots(born(key)).rung; return [key, /^COMFORTABLE#/.test(r)]; })).toEqual(EMPTIED.map((key) => [key, true]));
+  }, 240000);
+  // THE SURVEY'S JOIN (the twelfth chair's ruling of 2026-11-30 00:00 UTC): RE-POINTED under point 124's id key (52d8d175a, the line's
+  // `pickKeyOf`: the desks' draws key on the town's id, not `_seed`; probed: with the old key this case passes on the join unchanged).
+  // dp-thorp-19 draws MODERATE v4 under it; dp-thorp-13 is the first C town (thorps, then hamlets, from 0) holding "nothing laid by"
+  // alone that prints MODERATE v1, the line's own pick for RULING 122-B-2's edge (K2-7). dp-hamlet-84's Economic Survival row moves
+  // ADEQUATE v2 -> v3 by the same key; its header and tile hold.
+  test('THE EDGE: nothing laid by ALONE may still print the margin line (MODERATE v1); a town with neither prints what it printed', () => {
+    const edge = born('C:dp-thorp-13');
+    expect([owesDebtShown(edge), nothingLaidByShown(edge), slots(edge).rung]).toEqual([false, true, 'MODERATE#1']);
+    const innocent = born('C:dp-hamlet-84');
+    expect([owesDebtShown(innocent), nothingLaidByShown(innocent), slots(innocent)]).toEqual([false, false,
+      { header: 'COMBINATION C3: the middle rungs#1', rung: 'MODERATE#4', survival: 'Economic Survival: ADEQUATE#3' }]);
+  }, 120000);
+});
+
+// SURVEY S-B-3 (the chair's ruling of 2026-11-28, on the independent reader's fault): COMFORTABLE v6 said "keeps nothing back for a
+// bad one" beside the Economics tab's food line "…with some to put by against a bad year" on 94 of its 97 towns of C. It names
+// the money: "with no money set aside for a bad one". The id keeps its place (a correction in place, WORD_CORRECTIONS).
+describe('SURVEY S-B-3: the nothing-laid-by tile line names the money, so it cannot read against the food put by', () => {
+  test('COMFORTABLE v6 says no money is set aside, and never that nothing is kept back', () => {
+    const v6 = /** @type {any} */ (DOSSIER_STATE_PROSE_ECONOMY_SB)['DS-ECO-8'].pools.COMFORTABLE.find((/** @type {any} */ v) => v.vid === 6);
+    expect([v6.text, v6.marks]).toEqual(['The town lives comfortably from year to year, with no money set aside for a bad one.', ['nothing laid by']]);
+  });
+  test('C dp-thorp-3 (Khansaray), the reader\'s page: its tile prints the money line beside the food put by', () => {
+    const s = c('dp-thorp-3');
+    const rung = JSON.stringify(economyDeskRead(s).prosperityRung);
+    expect([/no money set aside for a bad one/.test(rung), /keeps nothing back/.test(rung)]).toEqual([true, false]);
+  }, 120000);
+});
+
 // RULING 122-B-2 (the eleventh chair, 2026-11-28; the independent reader's F2): BESIDE A PLACE DEBT IN FORCE
 // (`owesDebtShown`) NO LINE CLAIMS MONEY IN HAND, A YEARLY SURPLUS, OR FREEDOM FROM DEBT. A yearly surplus is the same claim
 // as "pays its way": on `owes`, DS-ECO-1 C3 refuses v1 AND v2, DS-ECO-8 MODERATE refuses v1 as well as v3. MODERATE v1 beside
@@ -320,4 +463,203 @@ describe('RULING 122-B-4: the shared page does not learn the hook', () => {
       expect(JSON.stringify(economyDeskRead(s))).toBe(JSON.stringify(economyDeskRead(off)));
     }, 120000);
   }
+});
+
+// SURVEY S-B-4 (the survey's reader, CONFIRMED by mutants; RULING S-B-4 of 2026-11-28): S-B2's five DEBT lines NEED `place debt`,
+// and a case per line holds it: each PRINTS on a born town that owes (its slot draws it, read off the presumption ledger), and is
+// REFUSED BY `place debt` on a born town of the same pool that owes nothing. With the mark taken off (the reader's mutant), the
+// refusal names no `place debt` and the case reds. The towns are the merged tree's (points 122 and 123, RULING 122-B-5).
+describe('SURVEY S-B-4: each of S-B2\'s five debt lines prints where the place owes, and is refused by `place debt` where it does not', () => {
+  const POOLS = { 'DS-DEF-2': /** @type {any} */ (DOSSIER_STATE_PROSE_DEFENSE_SB4)['DS-DEF-2'], 'DS-ECO-1': /** @type {any} */ (DOSSIER_STATE_PROSE_ECONOMY_SB)['DS-ECO-1'], 'DS-ECO-8': /** @type {any} */ (DOSSIER_STATE_PROSE_ECONOMY_SB)['DS-ECO-8'] };
+  /** @param {any} s @param {RegExp} re @returns {string} the slot's `<pool key>#<vid>` (the ledger's K draw), or EMPTY */
+  const drawn = (s, re) => {
+    const { ledger } = withPresumptionLedger(() => { economyDeskRead(s); defenseDeskRead(s); });
+    const n = ledger.find((x) => x.drawKind === 'K' && re.test(x.pool));
+    return n ? `${n.pool.split('::').slice(1).join('::')}#${n.lineId}` : 'EMPTY';
+  };
+  // [block, pool key, vid, the slot's pool, a C town that owes and prints it, a C town of the same pool that owes nothing]
+  // THE SURVEY'S JOIN (the twelfth chair's ruling of 2026-11-30 00:00 UTC): RE-POINTED under point 124's id key (52d8d175a, the line's
+  // `pickKeyOf`: the desks' draws key on the town's id, not `_seed`; probed: with the old key this case passes on the join unchanged):
+  // STRONG v14 dp-town-83 -> dp-town-16, COMFORTABLE v5 dp-village-39 -> dp-village-141, C3 v4 dp-thorp-106 -> dp-thorp-0, each the first
+  // C town of the old town's size (0..149) that owes and prints the line on the join (scanned); the three others hold.
+  const FIVE = /** @type {const} */ ([
+    ['DS-DEF-2', 'Economic Survival: STRONG', 14, /^DS-DEF-2::Economic Survival: /, 'dp-town-16', 'dp-town-2'],
+    ['DS-ECO-8', 'COMFORTABLE', 5, /^DS-ECO-8::(SUBSISTENCE|STRUGGLING|POOR|MODERATE|COMFORTABLE|PROSPEROUS|WEALTHY)$/, 'dp-village-141', 'dp-thorp-2'],
+    ['DS-ECO-1', 'COMBINATION C3: the middle rungs', 4, /^DS-ECO-1::/, 'dp-thorp-0', 'dp-thorp-2'],
+    ['DS-ECO-1', 'COMBINATION C3: the middle rungs', 5, /^DS-ECO-1::/, 'dp-thorp-99', 'dp-thorp-2'],
+    ['DS-ECO-8', 'MODERATE', 5, /^DS-ECO-8::(SUBSISTENCE|STRUGGLING|POOR|MODERATE|COMFORTABLE|PROSPEROUS|WEALTHY)$/, 'dp-thorp-29', 'dp-thorp-19'],
+  ]);
+  for (const [block, key, vid, slot, owes, clean] of FIVE) {
+    test(`${block}::${key}#${vid}: printed on C ${owes} (owes), refused by \`place debt\` on C ${clean} (owes nothing)`, () => {
+      const line = POOLS[block].pools[key].find((/** @type {any} */ v) => v.vid === vid);
+      const decl = variantFactDeclaration(line);
+      const a = c(owes); const b = c(clean);
+      expect([owesDebtShown(a), drawn(a, slot)]).toEqual([true, `${key}#${vid}`]);
+      const onA = declarationAdmits(decl, factsAnswered(a, {}).facts);
+      const onB = declarationAdmits(decl, factsAnswered(b, {}).facts);
+      expect([owesDebtShown(b), drawn(b, slot).split('#')[0], onA.admitted, onB.refused.includes('place debt')]).toEqual([false, key, true, true]);
+    }, 240000);
+  }
+});
+
+
+// SURVEY S-D U2, THE MONEY FAMILY (the eleventh chair's rulings of 13:45 and 15:01 UTC on `survey/table/S-D-MONEY.md` §1 and §6):
+// the lines that claim a surplus, money in hand or reserves EXCLUDE `place debt` (the atom, 122-B-5's two legs), not only the
+// indebted crisis; those that claim the town can afford anything at a Critical or Weak row exclude `nothing laid by` too. Each
+// is refused on a born town of the merged tree that printed it beside the fact that rules it out (the measure's towns).
+// RED FIRST: the lines declared `no crisis: indebted` or nothing at all.
+describe('S-D U2: the money lines of the high rungs stand down beside a place debt (and beside nothing laid by where ruled)', () => {
+  const ECO = /** @type {any} */ (DOSSIER_STATE_PROSE_ECONOMY_SB);
+  const C1 = 'COMBINATION C1: a high rung on a working approach';
+  /** @param {string} key `C:<seed>` or `V:<seed>` */
+  const bornAt = (key) => {
+    const [corpus, seed] = key.split(':'); const size = seed.split('-')[1];
+    return generateSettlementPipeline(birthConfig(corpus === 'C' ? { settType: size } : { ...DEFAULT_CONFIG, settType: size, _randomizePriorities: true }), null, { seed, customContent: {} });
+  };
+  /** @param {any} s @param {RegExp} re */
+  const drawnAt = (s, re) => {
+    const { ledger } = withPresumptionLedger(() => { economyDeskRead(s); });
+    const n = ledger.find((x) => x.drawKind === 'K' && re.test(x.pool));
+    return n ? `${n.pool.split('::').slice(1).join('::')}#${n.lineId}` : 'EMPTY';
+  };
+  // [block, pool, vid, the atoms it must exclude]
+  const LINES = /** @type {const} */ ([
+    ['DS-ECO-1', C1, 2, ['place debt']], ['DS-ECO-1', C1, 7, ['place debt']], ['DS-ECO-8', 'MODERATE', 4, ['place debt']],
+    ['DS-ECO-8', 'PROSPEROUS', 1, ['place debt', 'nothing laid by']], ['DS-ECO-8', 'PROSPEROUS', 3, ['place debt', 'nothing laid by']],
+    ['DS-ECO-8', 'PROSPEROUS', 5, ['place debt']], ['DS-ECO-8', 'PROSPEROUS', 7, ['place debt']],
+    ['DS-ECO-8', 'WEALTHY', 1, ['place debt']], ['DS-ECO-8', 'WEALTHY', 3, ['place debt', 'nothing laid by']],
+  ]);
+  test('each money line excludes the atoms ruled (and no longer leans on the indebted crisis alone)', () => {
+    const got = LINES.map(([b, k, v]) => { const d = variantFactDeclaration(ECO[b].pools[k].find((/** @type {any} */ x) => x.vid === v)); return [`${k}#${v}`, [...d.excludes].sort()]; });
+    expect(got.map(([id, ex], i) => [id, LINES[i][3].every((a) => ex.includes(a)), ex.includes('crisis: indebted')])).toEqual(LINES.map(([, k, v]) => [`${k}#${v}`, true, false]));
+  });
+  // [the slot's pool, the line it printed at the merged tree, the town (it owes, or has nothing laid by)]
+  // RE-POINTED BY MEANING (THE SURVEY'S JOIN, the twelfth chair's ruling A as widened at 00:55 UTC, K2-7's method): under point 124's id
+  // key (52d8d175a) nine of these towns no longer drew the line at all, so `d !== line` held by itself (the survey reader's mutants).
+  // Each now stands on a town of the 1,800 (C and V, every size, 0..149, scanned on the join) where the UNCURED line IS drawn: its
+  // mutant (the line's U2 cure taken off: `no place debt`, and `no nothing laid by` where U2 excluded both) reds the case, and it is
+  // green with the cure on. C1 v2 dp-thorp-113 -> dp-village-94; C1 v7 dp-village-21 -> dp-thorp-17; PROSPEROUS v1 dp-thorp-143 ->
+  // dp-thorp-5; v3 dp-thorp-14 -> dp-thorp-17 (v3 at dp-village-94 already bites); v5 dp-thorp-113 -> dp-village-94; v7 dp-village-27
+  // -> dp-village-94; WEALTHY v1 V dp-city-126 -> V dp-metropolis-121; v3 V dp-hamlet-130 -> V dp-hamlet-118, V dp-village-133 ->
+  // V dp-village-138.
+  const MOVED = /** @type {const} */ ([
+    [/^DS-ECO-1::/, `${C1}#2`, 'C:dp-village-94'], [/^DS-ECO-1::/, `${C1}#7`, 'C:dp-thorp-17'],
+    [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#1', 'C:dp-thorp-5'], [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#3', 'C:dp-thorp-17'],
+    [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#5', 'C:dp-village-94'], [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#7', 'C:dp-village-94'],
+    // S-E-6 (the chair's ruling of 19:55 UTC on the reader's ruling-check): PROSPEROUS v3 and WEALTHY v1 beside a debt in force (C 2,
+    // V 1). Built in U2 (4ff4979d7) before the ruling, so this case lands GREEN: the place-debt side of PROSPEROUS v3 at C dp-village-94.
+    [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#3', 'C:dp-village-94'],
+    [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#1', 'V:dp-metropolis-121'], [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#3', 'V:dp-hamlet-118'], [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#3', 'V:dp-village-138'],
+  ]);
+  for (const [slot, line, key] of MOVED) {
+    test(`${key}: ${line} no longer prints beside the fact that rules it out, and the tile is not empty`, () => {
+      const s = bornAt(key);
+      const f = factsAnswered(s, {}).facts;
+      const d = drawnAt(s, slot);
+      expect([atomHolds('place debt', f) || atomHolds('nothing laid by', f), d === line, d === 'EMPTY']).toEqual([true, false, false]);
+    }, 240000);
+  }
+  // THE WEALTHY TILE'S TWO FILL LINES (the chair's words, for the owner's veto; S-B-4: a case per new line): each PRINTS where its
+  // atom holds, and is REFUSED by that atom on a Wealthy town that holds neither (which prints v3, as it did)
+  // The words are COMPUTED from the leaf by vid (proseDrawnAnchors: a literal state-prose sentence is never a test anchor; the
+  // twelfth chair's word of 2026-11-29), so this case holds each fill line's vid, its declaration and its draw, not its text.
+  const FILLS = /** @type {const} */ ([
+    [4, 'nothing laid by', 'V:dp-hamlet-130'],
+    [5, 'place debt', 'V:dp-city-126'],
+  ]);
+  for (const [vid, atom, where] of FILLS) {
+    const text = variantByVid({ leaf: 'economy', blockId: 'DS-ECO-8', poolKey: 'WEALTHY', vid, slots: { settlement: 'X' } });
+    test(`WEALTHY#${vid} ("${text}") prints on ${where} (${atom}) and is refused by \`${atom}\` on V dp-thorp-24 (neither)`, () => {
+      const line = ECO['DS-ECO-8'].pools.WEALTHY.find((/** @type {any} */ x) => x.vid === vid);
+      expect([...variantFactDeclaration(line).needs]).toEqual([atom]);
+      const on = bornAt(where); const off = bornAt('V:dp-thorp-24');
+      expect([atomHolds(atom, factsAnswered(on, {}).facts), drawnAt(on, /^DS-ECO-8::WEALTHY$/)]).toEqual([true, `WEALTHY#${vid}`]);
+      const r = declarationAdmits(variantFactDeclaration(line), factsAnswered(off, {}).facts);
+      expect([r.refused.includes(atom), drawnAt(off, /^DS-ECO-8::WEALTHY$/)]).toEqual([true, 'WEALTHY#3']);
+    }, 240000);
+  }
+});
+
+// SURVEY S-D U2-b (the twelfth chair's ruling of 2026-11-29 on READER SURVEY DELTA finding 6, `survey/table/F6-MEASURE.md`): U2 made
+// PROSPEROUS v1 and v3 exclude `nothing laid by`, and the towns it turned away landed on v5 or v7, which make THE SAME CLAIM (money in
+// hand for the town's works: "…left to fall into disrepair for want of money", "…the upkeep never waits on it"; C 49 | V 19 rendered).
+// EVERY LINE THAT MAKES THE CLAIM DECLARES THE SAME EXCLUSION: v5 and v7, and WEALTHY v1 ("reserves deep enough"), which moves no born
+// town today (no Wealthy town of the 1,800 holds `stores: ≥ 3` beside nothing laid by), so its case is a PLANTED record.
+// RED FIRST: v5, v7 and WEALTHY v1 excluded `place debt` alone.
+describe('S-D U2-b: every money-in-hand line of the high rungs stands down beside nothing laid by', () => {
+  const ECO = /** @type {any} */ (DOSSIER_STATE_PROSE_ECONOMY_SB);
+  /** @param {string} key `C:<seed>` or `V:<seed>` */
+  const bornAt = (key) => {
+    const [corpus, seed] = key.split(':'); const size = seed.split('-')[1];
+    return generateSettlementPipeline(birthConfig(corpus === 'C' ? { settType: size } : { ...DEFAULT_CONFIG, settType: size, _randomizePriorities: true }), null, { seed, customContent: {} });
+  };
+  /** @param {any} s @param {string} rung */
+  const tile = (s, rung) => {
+    const { ledger } = withPresumptionLedger(() => { economyDeskRead(s); });
+    const n = ledger.find((x) => x.drawKind === 'K' && x.pool === `DS-ECO-8::${rung}`);
+    return n ? `${rung}#${n.lineId}` : 'EMPTY';
+  };
+  test('PROSPEROUS v5, v7 and WEALTHY v1 exclude `nothing laid by` (and still `place debt`), as PROSPEROUS v1 and v3 do', () => {
+    const got = [['PROSPEROUS', 1], ['PROSPEROUS', 3], ['PROSPEROUS', 5], ['PROSPEROUS', 7], ['WEALTHY', 1]].map(([k, v]) => {
+      const d = variantFactDeclaration(ECO['DS-ECO-8'].pools[k].find((/** @type {any} */ x) => x.vid === v));
+      return [`${k}#${v}`, d.excludes.includes('nothing laid by'), d.excludes.includes('place debt')];
+    });
+    expect(got).toEqual([['PROSPEROUS#1', true, true], ['PROSPEROUS#3', true, true], ['PROSPEROUS#5', true, true], ['PROSPEROUS#7', true, true], ['WEALTHY#1', true, true]]);
+  });
+  // [the town (nothing laid by, no place debt), the line U2 left it on, the line it now prints (F6-MEASURE.md)]
+  // THE SURVEY'S JOIN (the twelfth chair's ruling of 2026-11-30 00:00 UTC): RE-POINTED under point 124's id key (52d8d175a, the line's
+  // `pickKeyOf`: the desks' draws key on the town's id, not `_seed`; probed: with the old key this case passes on the join unchanged).
+  // Each row RE-MEASURED on the join both ways, U2-b's three exclusions taken out (a scratch probe) and in: C dp-thorp-10 draws v2
+  // either way, so it leaves the case for C dp-thorp-18 (v5 -> v6); C dp-thorp-5 v7 -> v6, V dp-thorp-39 v7 -> v4, V dp-thorp-11 v5 -> v4.
+  const MOVED = /** @type {const} */ ([
+    ['C:dp-thorp-18', 'PROSPEROUS#5', 'PROSPEROUS#6'], ['C:dp-thorp-5', 'PROSPEROUS#7', 'PROSPEROUS#6'],
+    ['V:dp-thorp-39', 'PROSPEROUS#7', 'PROSPEROUS#4'], ['V:dp-thorp-11', 'PROSPEROUS#5', 'PROSPEROUS#4'],
+  ]);
+  for (const [key, was, now] of MOVED) {
+    test(`${key}: nothing laid by, so ${was} gives way to ${now}`, () => {
+      const s = bornAt(key);
+      const f = factsAnswered(s, {}).facts;
+      expect([atomHolds('nothing laid by', f), atomHolds('place debt', f), tile(s, 'PROSPEROUS')]).toEqual([true, false, now]);
+    }, 240000);
+  }
+  // A PLANTED record: V dp-town-6 is Wealthy, holds `stores: ≥ 3` and prints v1; its Economic Survival score is set into the Weak
+  // band, so `nothing laid by` holds beside the food stores. v1 is refused, and the tile still speaks (v4, the fill for that case).
+  test('WEALTHY#1 ("reserves deep enough") is refused by `nothing laid by` on a planted Wealthy town with stores of three months', () => {
+    const born = bornAt('V:dp-town-6');
+    const line = ECO['DS-ECO-8'].pools.WEALTHY.find((/** @type {any} */ x) => x.vid === 1);
+    expect([atomHolds('nothing laid by', factsAnswered(born, {}).facts), atomHolds('stores: ≥ 3', factsAnswered(born, {}).facts), tile(born, 'WEALTHY')]).toEqual([false, true, 'WEALTHY#1']);
+    const planted = { ...born, defenseProfile: { ...born.defenseProfile, scores: { ...born.defenseProfile.scores, economic: 25 } } };
+    const f = factsAnswered(planted, {}).facts;
+    const r = declarationAdmits(variantFactDeclaration(line), f);
+    const t = tile(planted, 'WEALTHY');
+    expect([economicSurvivalBandOf(planted), atomHolds('nothing laid by', f), atomHolds('stores: ≥ 3', f), atomHolds('place debt', f), r.refused.includes('no nothing laid by'), t === 'WEALTHY#1', t === 'EMPTY'])
+      .toEqual(['WEAK', true, true, false, true, false, false]);
+  }, 240000);
+});
+
+// SURVEY S-D U3 (the eleventh chair's ruling of 13:45 UTC on `survey/table/S-D-MONEY.md` §1): DS-ECO-8 STRUGGLING v5 says the town's
+// purse pays a debt ("…pays the most pressing debt each month…"), on 27 towns that owe nothing: it NEEDS `place debt` (its siblings
+// fill). A case (S-B-4): printed on a born town that owes, refused by `place debt` on one that owes nothing, whose tile still speaks.
+// RED FIRST: the line was `colour` and declared nothing.
+describe('S-D U3: STRUGGLING v5 says a debt only where the place owes one', () => {
+  /** @param {string} key */
+  const bornAt = (key) => {
+    const [corpus, seed] = key.split(':'); const size = seed.split('-')[1];
+    return generateSettlementPipeline(birthConfig(corpus === 'C' ? { settType: size } : { ...DEFAULT_CONFIG, settType: size, _randomizePriorities: true }), null, { seed, customContent: {} });
+  };
+  /** @param {any} s */
+  const tile = (s) => { const { ledger } = withPresumptionLedger(() => { economyDeskRead(s); }); const n = ledger.find((x) => x.drawKind === 'K' && /^DS-ECO-8::STRUGGLING$/.test(x.pool)); return n ? `STRUGGLING#${n.lineId}` : 'EMPTY'; };
+  // THE SURVEY'S JOIN (the twelfth chair's ruling of 2026-11-30 00:00 UTC): RE-POINTED under point 124's id key (52d8d175a, the line's
+  // `pickKeyOf`; probed: with the old key this case passes on the join unchanged). V dp-thorp-88 now draws STRUGGLING v7, and under the
+  // id key v5 prints on NO owing town of the 1,800 (scanned, C and V, every size, 0..149); V dp-thorp-311 is the first owing V thorp
+  // past them (thorps, hamlets and villages 150..599 scanned) that prints it. C dp-thorp-122 holds (owes nothing, prints v7).
+  test('printed on V dp-thorp-311 (owes), refused by `place debt` on C dp-thorp-122 (owes nothing), whose tile still speaks', () => {
+    const line = /** @type {any} */ (DOSSIER_STATE_PROSE_ECONOMY_SB)['DS-ECO-8'].pools.STRUGGLING.find((/** @type {any} */ v) => v.vid === 5);
+    expect([...variantFactDeclaration(line).needs]).toEqual(['place debt']);
+    const owes = bornAt('V:dp-thorp-311'); const clean = bornAt('C:dp-thorp-122');
+    expect([owesDebtShown(owes), tile(owes)]).toEqual([true, 'STRUGGLING#5']);
+    const r = declarationAdmits(variantFactDeclaration(line), factsAnswered(clean, {}).facts);
+    const t = tile(clean);
+    expect([owesDebtShown(clean), r.refused.includes('place debt'), t === 'STRUGGLING#5', t === 'EMPTY']).toEqual([false, true, false, false]);
+  }, 240000);
 });

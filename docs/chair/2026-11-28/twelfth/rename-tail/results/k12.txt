@@ -1,0 +1,14 @@
+== C: towns 61, bracketed people 126, renames changed 126
+   standing under a STRIPPED form at birth: 36 people on 28 towns, 49 leaves; forms {"stripped +\"'s\"":36}
+   after the product's rename: the FULL old name left on 125 people (465 leaves, 61 towns); the STRIPPED form left on 36 people (49 leaves)
+   full old name left WITHOUT a stripped form in the town: 90 people
+   where (record paths): [[".relationships[].description",126],[".relationships[].tension",125],[".npcs[].secret.what",11],[".pressureSentence",5],[".prominentRelationship.phrasing",3],[".prominentRelationship.full",3],[".prominentRelationship.tension",3],[".npcs[].secret.stakes",3]]
+   e.g. dp-hamlet-118 Itzel Hau (the alewife): .relationships[].description: Itzel Hau (the alewife) and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both.
+   e.g. dp-hamlet-118 Itzel Hau (the innkeeper): .relationships[].description: Itzel Hau (the innkeeper) and Jade Ahau disagree often and trust completely. Each has watched the other be right at cost, and neither forgets it.
+== V: towns 67, bracketed people 137, renames changed 137
+   standing under a STRIPPED form at birth: 48 people on 39 towns, 78 leaves; forms {"stripped +\"'s\"":48}
+   after the product's rename: the FULL old name left on 137 people (542 leaves, 67 towns); the STRIPPED form left on 48 people (78 leaves)
+   full old name left WITHOUT a stripped form in the town: 89 people
+   where (record paths): [[".relationships[].description",137],[".relationships[].tension",136],[".npcs[].secret.what",11],[".prominentRelationship.phrasing",5],[".prominentRelationship.full",5],[".prominentRelationship.tension",5],[".pressureSentence",4],[".prominentRelationship.npc2",3]]
+   e.g. dp-hamlet-7 Ix Chup Dzul (the head shepherd): .npcs[].secret.what: Owes Ix Chup Dzul (the head shepherd) a debt from before either of them held their current position: one that Ix Chup Dzul (the head shepherd) has never formall
+   e.g. dp-hamlet-7 Ix Chup Dzul (the alewife): .npcs[].secret.what: Was present when Ix Chup Dzul (the alewife) did something they've never accounted for publicly. Neither has acknowledged the other was there

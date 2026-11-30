@@ -686,7 +686,12 @@ const DESKTOP_BASELINE = Object.freeze({
   // 44 -> 43 (RULING 122-B-2 unit 1, b5753e7cc): the fixture city owes (owesDebtShown) and its header drew DS-ECO-1 C3 v1
   // ("With a little left over each year …"), now refused beside a place debt; the pool has no line left, so the header
   // keeps its label and prints no sentence (one of the 45 | 23 empty slots of the unit's measure). No token moved.
-  "Systems/Economics":   { measured: 43, sub14: 43 },
+  // 43 -> 44 (SURVEY S-B2, 4c0d73d1c: no solvency slot is left empty; THE SURVEY'S JOIN re-records it, the twelfth chair's ruling
+  // of 2026-11-30 00:00 UTC; red on the survey's lane b232f0dfc before the join): the fixture city still owes, and its header now
+  // draws S-B2's debt line DS-ECO-1 C3 v5, "{settlement} earns a middling living, and what is left at the year's end goes to pay what
+  // it owes." (probed: the line 45e4e1f93 prints no header sentence, the join prints C3 v5). One line more; sub14 and sub12 hold in
+  // the mobile row and no floor is broken. No token moved.
+  "Systems/Economics":   { measured: 44, sub14: 44 },
   // 28 -> 22 (2026-10-30, UX consolidation U5, T2-17..T2-19): Current Tensions, Active Conflicts and the
   // duplicate governing rows left the page; no token moved.
   "Systems/Power":       { measured: 33, sub14: 32 }, // 30 -> 29 OWNER-WORDS-DOSSIER item 3 (2026-11-09): the vignette line and the DS-POW-1/2 readings became one paragraph
@@ -882,7 +887,8 @@ const MOBILE_BASELINE = Object.freeze({
   // chrome 8 -> 7 (point 47, e382be4b3) and the lane's prose 39 -> 40 -> 39, chrome 8 -> 7 (R2-CODE-B-3 item 2a, the stores
   // line; the side items 1 and 2: the upstream note (prose) and the "Import:" From line (chrome) left the card). sub12 holds 0.
   // prose 38 -> 37 (RULING 122-B-2 unit 1, b5753e7cc): the header's refused C3 v1 beside the fixture city's debt (above).
-  "Systems/Economics":   { prose: 37, chrome: 6, sub14: 6, sub12: 0 },
+  // prose 37 -> 38 (SURVEY S-B2, 4c0d73d1c, at the survey's join): the header's debt line C3 v5 fills the slot (DESKTOP_BASELINE's note).
+  "Systems/Economics":   { prose: 38, chrome: 6, sub14: 6, sub12: 0 },
   // prose 27 -> 21 (2026-10-30, UX consolidation U5): tensions, conflicts and the duplicate rows left.
   "Systems/Power":       { prose: 32, chrome: 1, sub14: 0, sub12: 0 }, // 29 -> 28 OWNER-WORDS-DOSSIER item 3 (2026-11-09): the governance block is one paragraph
   // prose 27 -> 25, chrome 1 -> 2 (2026-10-30, UX consolidation U6): the criminal faction is now one

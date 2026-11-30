@@ -482,8 +482,8 @@
    "src": "map:measured"
   },
   "DS-DEF-2::Economic Survival: STRONG": {
-   "layer": 4,
-   "src": "map:measured"
+   "layer": 6,
+   "src": "placed: SURVEY S-B2 (the chair's message of 2026-11-28 06:05 UTC): its money-in-hand lines declare `no place debt` and its new line needs it (layer 5); the desk draws at view time; was map:measured 4"
   },
   "DS-DEF-2::Economic Survival: WEAK": {
    "layer": 4,
@@ -1166,16 +1166,16 @@
    "src": "map:measured"
   },
   "DS-ECO-1::COMBINATION C1: a high rung on a working approach": {
-   "layer": 3,
-   "src": "map:measured"
+   "layer": 6,
+   "src": "placed: SURVEY S-D U2 (the twelfth chair's ruling of 2026-11-29 on factLayers): its money lines v2 and v7 declare `no place debt` (layer 5); drawn at print from the final record (the desk at view time, the owner's stamp at save; births 0 of 1,800); was map:measured 3"
   },
   "DS-ECO-1::COMBINATION C2: a high rung on a narrow approach (isolated / mountain_pass)": {
    "layer": 3,
    "src": "map:inferred"
   },
   "DS-ECO-1::COMBINATION C3: the middle rungs": {
-   "layer": 3,
-   "src": "map:measured"
+   "layer": 6,
+   "src": "placed: SURVEY S-B (RULING S-B-1, 2026-11-28): its savings or pays-its-way lines declare `no place debt` (layer 5, its reader reads the conflicts through the hooks) and the desk draws at view time; was map:measured 3"
   },
   "DS-ECO-1::COMBINATION C4: a low rung on a working approach": {
    "layer": 3,
@@ -1314,8 +1314,8 @@
    "src": "map:static"
   },
   "DS-ECO-8::COMFORTABLE": {
-   "layer": 3,
-   "src": "map:measured"
+   "layer": 6,
+   "src": "placed: SURVEY S-B (RULING S-B-1, 2026-11-28): its savings or pays-its-way lines declare `no place debt` (layer 5, its reader reads the conflicts through the hooks) and the desk draws at view time; was map:measured 3"
   },
   "DS-ECO-8::FOOD AND PROSPERITY: full stores lift the town": {
    "layer": 3,
@@ -1330,28 +1330,28 @@
    "src": "map:measured"
   },
   "DS-ECO-8::MODERATE": {
-   "layer": 3,
-   "src": "map:measured"
+   "layer": 6,
+   "src": "placed: SURVEY S-B (RULING S-B-1, 2026-11-28): its savings or pays-its-way lines declare `no place debt` (layer 5, its reader reads the conflicts through the hooks) and the desk draws at view time; was map:measured 3"
   },
   "DS-ECO-8::POOR": {
    "layer": 5,
    "src": "placed: BAR8-DESKS-2 2026-11-18 (was 3 by map:measured): its line v3 declares `trade at work: building` (the chair's ruling BR34; tradeAtWork.js, layer 4: it reads the resource analysis's gaps), as BAR8-DESKS-DEF placed DS-POW-4 Stable; FAULTS-NEED 2026-11-18: its line v1 declares `no need not brought in: any` and its twin v6 `need not brought in: any` (needNotBroughtIn.js, layer 4), and 5 stands above it"
   },
   "DS-ECO-8::PROSPEROUS": {
-   "layer": 3,
-   "src": "map:measured"
+   "layer": 6,
+   "src": "placed: SURVEY S-D U2 and U2-b (the twelfth chair's ruling of 2026-11-29 on factLayers): its money-in-hand lines v1, v3, v5 and v7 declare `no place debt` (layer 5) and `no nothing laid by` (layer 3); drawn at print from the final record (the desk at view time, the owner's stamp at save; births 0 of 1,800); was map:measured 3"
   },
   "DS-ECO-8::STRUGGLING": {
-   "layer": 3,
-   "src": "map:measured"
+   "layer": 6,
+   "src": "placed: SURVEY S-D U3 (the twelfth chair's ruling of 2026-11-29 on factLayers): its line v5 needs `place debt` (layer 5); drawn at print from the final record (the desk at view time, the owner's stamp at save; births 0 of 1,800); was map:measured 3"
   },
   "DS-ECO-8::SUBSISTENCE": {
    "layer": 3,
    "src": "map:inferred"
   },
   "DS-ECO-8::WEALTHY": {
-   "layer": 3,
-   "src": "map:measured"
+   "layer": 6,
+   "src": "placed: SURVEY S-D U2 and U2-b (the twelfth chair's ruling of 2026-11-29 on factLayers): its lines declare or need `place debt` (layer 5) and `nothing laid by` (layer 3); drawn at print from the final record (the desk at view time, the owner's stamp at save; births 0 of 1,800); was map:measured 3"
   },
   "DS-ECO-9::ACTIVE FAMINE": {
    "layer": 3,

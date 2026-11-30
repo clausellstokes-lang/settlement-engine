@@ -1,0 +1,21 @@
+import { spawn } from 'node:child_process';
+import { mkdirSync, writeFileSync, readFileSync, existsSync, copyFileSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+const S = '/tmp/claude-0/-home-user-settlement-engine/0690476b-71dc-5e64-81d2-3e61c3c3137c/scratchpad'; const ROOT = '/home/user/settlement-engine';
+const out = join(S, 'se3/out'); mkdirSync(join(out, 'rows'), { recursive: true });
+const TEST = join(ROOT, 'scripts/census/zz-se3.census.jsx'); copyFileSync(join(S, 'se3/se3.census.jsx'), TEST);
+let plan = JSON.parse(readFileSync(join(S, 'se3/plan.json'), 'utf8'));
+if (process.argv[2]) plan = plan.filter((r) => process.argv.slice(2).includes(`${r.corpus}:${r.seed}`));
+plan = plan.filter((r) => !existsSync(join(out, 'rows', `${r.corpus}-${r.seed}.json`)));
+writeFileSync(join(out, 'cfg.mjs'), `import react from '${join(ROOT, 'node_modules/@vitejs/plugin-react/dist/index.js')}';
+export default { root: '${ROOT}', plugins: [react()], server: { fs: { allow: ['${ROOT}', '${S}'] } }, test: { include: ['${TEST}'], testTimeout: 600000, pool: 'forks', fileParallelism: false, server: { deps: { inline: [/@testing-library\\//] } } } };
+`);
+const W = 3;
+await Promise.all(Array.from({ length: Math.min(W, plan.length) }, (_, w) => new Promise((done) => {
+  const part = join(out, `plan.${w}.json`); writeFileSync(part, JSON.stringify(plan.filter((_, i) => i % W === w)));
+  const c = spawn('npx', ['vitest', 'run', '--config', join(out, 'cfg.mjs')], { cwd: ROOT, env: { ...process.env, SE3_OUT: join(out, 'rows'), SE3_PLAN: part }, stdio: ['ignore', 'pipe', 'pipe'] });
+  const log = []; c.stdout.on('data', (d) => log.push(d)); c.stderr.on('data', (d) => log.push(d));
+  c.on('close', (code) => { writeFileSync(join(out, `render.${w}.log`), Buffer.concat(log)); done(code); });
+})));
+rmSync(TEST, { force: true });
+console.log('done');

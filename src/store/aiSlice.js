@@ -117,6 +117,21 @@ function captureAiPolished(result, saveId, save) {
   }).catch(() => { /* research capture is best-effort */ });
 }
 
+/**
+ * K2-10 (point 124c): EACH STORE's CHAIN OF COSMETIC RENAMES, per save, so the next one waits on the last
+ * (`applyCosmeticRename`). Kept at module scope and KEYED BY THE STORE's OWN `get` (the twelfth chair's ruling of 01:18 UTC on
+ * 2026-11-30, recorded at chair 3afc2e48f): one Map per store, nothing shared between two stores, and nothing kept alive past its
+ * store (a WeakMap). The slice itself stays in the `(set, get) => ({` form the operation-registry walker reads.
+ * @type {WeakMap<Function, Map<unknown, Promise<unknown>>>}
+ */
+const COSMETIC_RENAME_TAILS = new WeakMap();
+/** @param {Function} get the store's own `get` @returns {Map<unknown, Promise<unknown>>} that store's chain, by save */
+function cosmeticRenameTailOf(get) {
+  let tail = COSMETIC_RENAME_TAILS.get(get);
+  if (!tail) { tail = new Map(); COSMETIC_RENAME_TAILS.set(get, tail); }
+  return tail;
+}
+
 export const createAiSlice = (set, get) => ({
   // ── State ──────────────────────────────────────────────────────────────────
   aiSettlement:     null,   // AI-refined version of settlement (display only)
@@ -840,37 +855,50 @@ export const createAiSlice = (set, get) => ({
    * This is the cosmetic tier of the AI-2 change classifier — mechanical
    * substitution is semantically safe, no credit spend, no user confirm.
    */
-  applyCosmeticRename: async ({ saveId, oldName, newName, kind }) => {
-    if (!saveId || !oldName || oldName === newName) return;
-    const state = get();
-    const entry = state.savedSettlements.find(s => s.id === saveId);
-    if (!entry) return;
+  applyCosmeticRename: ({ saveId, oldName, newName, kind }) => {
+    if (!saveId || !oldName || oldName === newName) return Promise.resolve();
+    // POINT 124c (K2-10): THE RENAMES OF ONE SAVE REACH THE AI COPY IN THE ORDER THEY ARE CALLED, EACH READING WHAT THE ONE
+    // BEFORE WROTE. This read the saved row, awaited its lazy modules, then wrote what it computed from the row it had read, so
+    // two renames of one commit read the same row and the later write erased the earlier. Each call now waits on the save's
+    // last one and reads the row only after its own modules are in hand: the order is the code's, not the network's.
+    const cosmeticRenameTail = cosmeticRenameTailOf(get);
+    const prior = cosmeticRenameTail.get(saveId) || Promise.resolve();
+    /** @type {Promise<unknown>} */ let persisted = Promise.resolve();
+    const step = prior.then(async () => {
+      const { applyRenameToAiData, applyTownRenameToAiData, applyPersonRenameToAiData } = await import('../lib/narrativeMutations.js');
+      // POINT 124's cure (K2-3 (B)): a TOWN's rename takes the record's cascade rule (its shields, its do-nothing rule) by the
+      // one helper, over the saved record's other names; K2-10: a PERSON's takes the same rule; the power's keeps its own path.
+      const rules = kind === 'town' || kind === 'person' ? await import('../domain/townRename.js') : null;
+      const state = get();
+      const entry = state.savedSettlements.find(s => s.id === saveId);
+      if (!entry) return;
+      const nextAiData = kind === 'town' && rules
+        ? applyTownRenameToAiData(entry.aiData, oldName, newName, rules.townNameRewrite(entry.settlement, oldName, newName))
+        : kind === 'person' && rules
+          ? applyPersonRenameToAiData(entry.aiData, oldName, newName, rules.personNameRewrite(entry.settlement, oldName, newName))
+          : applyRenameToAiData(entry.aiData, oldName, newName);
+      // If nothing changed (no narrative, or the name didn't appear anywhere),
+      // skip the network round-trip.
+      if (nextAiData === entry.aiData) return;
 
-    const { applyRenameToAiData, applyTownRenameToAiData } = await import('../lib/narrativeMutations.js');
-    // POINT 124's cure (K2-3 (B)): a TOWN's rename takes the record's cascade rule (its shields, its do-nothing rule) by the
-    // one helper, over the saved record's other names; the person's and the power's renames keep their own path.
-    const { townNameRewrite } = kind === 'town' ? await import('../domain/townRename.js') : { townNameRewrite: null };
-    const nextAiData = townNameRewrite
-      ? applyTownRenameToAiData(entry.aiData, oldName, newName, townNameRewrite(entry.settlement, oldName, newName))
-      : applyRenameToAiData(entry.aiData, oldName, newName);
-    // If nothing changed (no narrative, or the name didn't appear anywhere),
-    // skip the network round-trip.
-    if (nextAiData === entry.aiData) return;
-
-    // Update the session view first if this is the active save — keeps the
-    // UI responsive even if the persist round-trip takes a moment. The guard
-    // must check the save IS active (ported master fix): renaming a non-active
-    // save must never overwrite the on-screen save's prose.
-    if (state.activeSaveId === saveId && (state.aiSettlement || state.aiDailyLife)) {
-      set(s => {
-        if (nextAiData.aiSettlement) s.aiSettlement = nextAiData.aiSettlement;
-        if (nextAiData.aiDailyLife)  s.aiDailyLife  = nextAiData.aiDailyLife;
-      });
-    }
-    get().updateSavedSettlement(saveId, { aiData: nextAiData });
-    // Non-fatal: in-memory state is correct and the outbox owns the retry, so no
-    // aiError is surfaced — the rename DID succeed from the user's perspective.
-    await persistSaveUpdate(saveId, { aiData: nextAiData });
+      // Update the session view first if this is the active save — keeps the
+      // UI responsive even if the persist round-trip takes a moment. The guard
+      // must check the save IS active (ported master fix): renaming a non-active
+      // save must never overwrite the on-screen save's prose.
+      if (state.activeSaveId === saveId && (state.aiSettlement || state.aiDailyLife)) {
+        set(s => {
+          if (nextAiData.aiSettlement) s.aiSettlement = nextAiData.aiSettlement;
+          if (nextAiData.aiDailyLife)  s.aiDailyLife  = nextAiData.aiDailyLife;
+        });
+      }
+      get().updateSavedSettlement(saveId, { aiData: nextAiData });
+      // Non-fatal: in-memory state is correct and the outbox owns the retry, so no
+      // aiError is surfaced — the rename DID succeed from the user's perspective.
+      // Issued in order inside the step; the NEXT rename need not wait for the network, only for this write.
+      persisted = persistSaveUpdate(saveId, { aiData: nextAiData });
+    });
+    cosmeticRenameTail.set(saveId, step.catch(() => {}));
+    return step.then(() => persisted).then(() => undefined);
   },
 
   /**

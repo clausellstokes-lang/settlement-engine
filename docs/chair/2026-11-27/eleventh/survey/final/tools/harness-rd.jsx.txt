@@ -1,0 +1,59 @@
+/**
+ * The reader's findings 2/3/7/9 measure (SURVEY-FINAL, 2026-11-29). Per plan row, on the tree bundled:
+ *   calm: a wave town's owner recent-changes line, if it is of the calm pool (finding 5's calm remainder);
+ *   pdf: which of S4 (the fare) and C3 (the calm recent change) the owner's PDF view model prints (finding 7);
+ *   safety: the safety line on the owner's page and on a reader's page (the gallery payload of the stamped record), and the
+ *     guard line the same (finding 9: an absence the reader asserts that the owner's line does not);
+ *   said: where the stored stability says "no stable governing authority" and the stored line holds the engine's sentence, the
+ *     DM's edit (the stored line + one sentence) as the owner's Defense line prints it (finding 3: C 28 | V 25 at the line).
+ */
+import { appendFileSync } from 'node:fs';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { withPublicProse } from 'TREE/src/domain/display/publicProse.js';
+import { composePublicProse } from 'TREE/src/components/new/publicProseCompose.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import { galleryPayloadFor } from 'TREE/src/domain/display/galleryVeil.js';
+import { printRecordOf } from 'TREE/src/domain/display/printRecord.js';
+import { buildViewModel } from 'TREE/src/pdf/lib/viewModel.js';
+import { deriveDailyLife } from 'TREE/src/domain/dailyLife.js';
+import { RECENT_CHANGES } from 'TREE/src/data/dailyLife/recentChanges.js';
+import { crimeWaveStands } from 'TREE/src/domain/facts/lawBand.js';
+import { deriveSafetyLine, deriveGuardAssessment } from 'TREE/src/domain/display/defenseDisplay.js';
+import { safetyLineSaidOnce } from 'TREE/src/domain/display/guardLineUnderTheLaw.js';
+import { applyUserEdit } from 'TREE/src/domain/userEdits.js';
+
+const S4 = 'Most households eat well, and what is left over is shared or put by.';
+const C3 = 'It has been a quiet stretch, with nothing out of the ordinary to report.';
+const CALM = new Map(RECENT_CHANGES.calm.map((r) => [r.text, r.id]));
+const stringsOf = (v, out = []) => { if (typeof v === 'string') out.push(v); else if (Array.isArray(v)) v.forEach((x) => stringsOf(x, out)); else if (v && typeof v === 'object') Object.values(v).forEach((x) => stringsOf(x, out)); return out; };
+const O = { audience: 'owner' }; const R = { audience: 'reader' };
+
+export async function run(plan, out) {
+  await loadGenerationLawPayloads();
+  for (const row of plan) {
+    let line;
+    try {
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const s = withPublicProse(born, composePublicProse(born));
+      const wave = crimeWaveStands(s);
+      const rc = deriveDailyLife(s, O)?.slots?.recent_changes?.text;
+      const calm = wave && CALM.has(rc) ? CALM.get(rc) : null;
+      const vm = stringsOf(buildViewModel({ settlement: printRecordOf(s, O) })).join('\n');
+      const pdf = { S4: vm.includes(S4), C3: vm.includes(C3) };
+      const page = galleryPayloadFor(s);
+      const safety = { owner: safetyLineSaidOnce(deriveSafetyLine(s, O), s, O), reader: safetyLineSaidOnce(deriveSafetyLine(page, R), page, R) };
+      const guard = { owner: deriveGuardAssessment(s, O), reader: deriveGuardAssessment(page, R) };
+      let said = null;
+      const stored = String(s.economicState?.safetyProfile?.safetyDesc || '');
+      if (/no stable governing authority/i.test(String(s.powerStructure?.stability ?? '')) && /No stable governing authority[.;] /.test(stored)) {
+        const e = structuredClone(born);
+        const typed = `${stored.trim()} The DM adds a sentence.`;
+        applyUserEdit(e, 'economicState.safetyProfile.safetyDesc', typed, { editedAt: '2026-11-29T00:00:00Z' });
+        const ew = withPublicProse(e, composePublicProse(e));
+        said = { asTyped: safetyLineSaidOnce(deriveSafetyLine(ew, O), ew, O) === typed };
+      }
+      line = { seed: row.seed, wave, calm, pdf, safety, guard, said };
+    } catch (e) { line = { seed: row.seed, error: String(e?.stack || e).slice(0, 600) }; }
+    appendFileSync(out, `${JSON.stringify(line)}\n`);
+  }
+}

@@ -39,7 +39,7 @@ const str = (v) => (typeof v === 'string' ? v.trim() : '');
 const bareCommon = (v) => !!v && !/^(?:the|a|an|its|his|her|their|our|this|that|these|those)\b/i.test(v) && !/[—–]/.test(v)
   && !/[.!?]\s|[.!?]$/.test(v) && !/[0-9]/.test(v) && !/[a-z]+_[a-z]+/.test(v) && /^[a-z]/.test(v);
 /** The desk's proper fill (`economyStateProse.js :: properFill`), as a test. @param {string} v */
-const proper = (v) => !!v && !/[—–]/.test(v) && !/[.!?]\s|[.!?]$/.test(v) && !/[0-9]/.test(v) && !/[a-z]+_[a-z]+/.test(v) && /^[A-Z]/.test(v);
+const proper = (v) => !!v && !/[—–]/.test(v) && !/[.!?]\s|[.!?]$/.test(v) && !/[0-9]/.test(v) && !/[a-z]+_[a-z]+/.test(v) && /^\p{Lu}/u.test(v); // K5: any script's capital, as the desk's
 
 /**
  * THE MATERIAL FAMILIES a need and an import are matched by: a COPY of `tradeListDisplay.js :: NEED_FAMILY_WORDS`,

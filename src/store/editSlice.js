@@ -54,6 +54,7 @@ import {
   resolveDecree, revertTick, stage, withdraw, WITHDRAWN_REASON_KINDS,
 } from '../domain/edit/registry.js';
 import { GENERATOR_VERSION } from '../domain/settlement.schema.js';
+import { configWithOwnerName } from '../domain/townRename.js'; // point 124c (C): the one reader's name rule
 
 /**
  * The closed transient vocabulary. VALUES, never a boolean. `decree` JOINS HERE (EM-C4b)
@@ -972,7 +973,8 @@ function recordDecrees(record) {
 /**
  * The generation config a save stored, read where the estate's own bridge reads it
  * (`campaignContentBindingSession.js:47`): the library row's `config` first, the record's own
- * `_config` second, an empty bag last.
+ * `_config` second, an empty bag last; what it returns carries the OWNER's name as `customName` where the owner set one by a
+ * rename (point 124c (C), below), and nothing else.
  *
  * ⛔ THE EMBEDDED FALLBACK IS THE **NAMED RECORD'S** OWN (EM-E8b B): for the open save that is
  * `get().settlement`, byte-identically to before, and for any other member it is that member's
@@ -982,13 +984,19 @@ function recordDecrees(record) {
  * @param {object} state @param {string} saveId @param {unknown} record the save's own record
  * @returns {object}
  */
-function storedConfigFor(state, saveId, record) {
+export function storedConfigFor(state, saveId, record) {
   const row = (state?.savedSettlements || [])
     .find((entry) => String(/** @type {{id?: unknown}} */ (entry)?.id ?? '') === saveId);
   const stored = isPlainObject(row) ? row.config : undefined;
-  if (isPlainObject(stored)) return stored;
   const embedded = /** @type {{_config?: unknown}} */ (record)?._config;
-  return isPlainObject(embedded) ? embedded : {};
+  const base = isPlainObject(stored) ? stored : (isPlainObject(embedded) ? embedded : {});
+  // ⭐ POINT 124c (C) (the twelfth chair's rulings of 20:17 and 21:20 UTC on 2026-11-29; READER 124c's finding): THE READER
+  //    CARRIES A NAME ONLY WHERE THE OWNER SET IT BY A RENAME. K2-11 amended carried the record's `name` always, so a generated
+  //    town's first decree tick wrote its BORN name into `config` / `_config.customName`, and "Apply Saved Configuration &
+  //    Regenerate" then kept it where the base draws afresh (3 of 3). The rename writes its mark (`townRename.js ::
+  //    renameTownInRecord`, the owner's mark), and `configWithOwnerName` carries the name only while the mark EQUALS the
+  //    record's current name; a name a tick or a birth wrote is never carried, so a born town's tick reads the base's input.
+  return configWithOwnerName(base, record);
 }
 
 /**

@@ -1,0 +1,25 @@
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/auth.js', () => ({ auth: { getSession: vi.fn(), onAuthChange: vi.fn(() => () => {}) } }));
+vi.mock('../../src/lib/sessionClient.js', () => ({ startValidation: vi.fn(() => () => {}) }));
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+import { createStore } from 'zustand/vanilla';
+import { immer } from 'zustand/middleware/immer';
+import { createAuthSlice } from '../../src/store/authSlice.js';
+import { createCampaignSlice } from '../../src/store/campaignSlice.js';
+import { createSettlementSlice } from '../../src/store/settlementSlice.js';
+const NEW = 'Quillmarsh';
+it('before campaignsLoaded', async () => {
+  const data = new Map(); globalThis.localStorage = { getItem: (k) => data.get(String(k)) ?? null, setItem: (k, v) => { data.set(String(k), String(v)); }, removeItem: (k) => { data.delete(String(k)); } };
+  const { campaign, saves } = JSON.parse(readFileSync(process.env.WORLD, 'utf8'));
+  const st = createStore(immer((set, get) => ({ config: {}, institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {}, customContent: {}, isTierAllowed: () => true, canSave: () => true, maxSaves: () => 50, ...createAuthSlice(set, get), ...createCampaignSlice(set, get), ...createSettlementSlice(set, get) })));
+  st.setState((s) => { s.campaigns = []; s.campaignsLoaded = false; s.savedSettlements = saves; s.phase = 'draft'; });
+  const loadIsAction = typeof st.getState().loadCampaigns === 'function';
+  const old = saves[0].settlement.name;
+  st.getState().renameSettlement(saves[0].id, NEW);
+  const wroteCampaign = [...data.keys()].filter((k) => /campaign/i.test(k));
+  // the load lands afterwards (as App.jsx's un-awaited loadCampaigns() would): the campaign as stored
+  st.setState((s) => { s.campaigns = [campaign]; s.campaignsLoaded = true; });
+  const after = JSON.stringify(st.getState().campaigns[0].wizardNews);
+  appendFileSync(process.env.OUT, `${JSON.stringify({ loadIsAction, renamedRecord: st.getState().savedSettlements[0].settlement.name, campaignKeysWritten: wroteCampaign, oldNameInLoadedNews: (after.match(new RegExp(old, 'g')) || []).length, newNameInLoadedNews: (after.match(new RegExp(NEW, 'g')) || []).length })}\n`);
+}, 120000);

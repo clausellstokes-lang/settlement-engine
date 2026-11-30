@@ -1,0 +1,17 @@
+diff --git a/scripts/lib/observed-shape-corpus.mjs b/scripts/lib/observed-shape-corpus.mjs
+index 2bf8e69ca..fada59bcd 100644
+--- a/scripts/lib/observed-shape-corpus.mjs
++++ b/scripts/lib/observed-shape-corpus.mjs
+@@ -999,6 +999,12 @@ export async function buildObservedCorpus({
+       if (entry?.id != null) wizardNewsUnique.add(String(entry.id));
+     }
+     if (Array.isArray(out?.saves) && out.saves.length) curSaves = out.saves;
++    // K9 SCRATCH (point 124c; not committed): THE TOWNS LIVE (READER 124's one difference, without the store module): each
++    // update's record replaces its save's, so the next pulse reads the lived records.
++    if (Array.isArray(out?.settlementUpdates) && out.settlementUpdates.length) {
++      const byId = new Map(out.settlementUpdates.map((u) => [String(u?.saveId), u?.settlement]));
++      curSaves = curSaves.map((s) => (byId.has(String(s.id)) && byId.get(String(s.id)) ? { ...s, settlement: byId.get(String(s.id)) } : s));
++    }
+     roots.push({ name: 'pulseResult', value: out });
+     // F4 consumes the existing pulse result's regional event log. The bounded
+     // view preserves the real relative path while excluding unrelated runtime

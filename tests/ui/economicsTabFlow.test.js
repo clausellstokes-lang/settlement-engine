@@ -22,7 +22,7 @@ import { pricesMoved } from '../../src/components/new/tabs/MarketPricesSection.j
 import { expectAbsentWithAnchor, expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 import { drawnMembers } from '../helpers/drawnProse.js';
 import { crisisDimensionsOf } from '../../src/domain/crisis/crisisFacts.js';
-import { factsOf } from '../../src/domain/facts/factsOf.js';
+import { deskFactsOf } from '../../src/domain/facts/factsAnswered.js'; // SURVEY S-B: the desks' door (`place debt` is answered there only)
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { useStore } from '../../src/store/index.js';
 
@@ -185,11 +185,12 @@ const { HEADER_SENTENCE, FOOD_SENTENCE } = drawnMembers({
   // F12 CRISIS-BLIND (2026-11-04): DS-ECO-1 partitions by the crisis dimensions, which the desk
   // answers at its entry from the stress record; this town carries none, so the spec answers the same.
   // CENSUS-3c unit 4 (e3295d168): DS-ECO-1's pools now declare fact atoms (and C3 is crisis-scoped),
-  // which the kernel reads against `facts` fail-closed — so the spec hands in `factsOf(SPEAKING)`,
-  // exactly what the desk hands in at its entry (`economyStateProse.js` → `factsAnswered`).
+  // which the kernel reads against `facts` fail-closed — so the spec hands in the desks' facts (`deskFactsOf(SPEAKING)`),
+  // exactly what the desk hands in at its entry (`economyStateProse.js` → `factsAnswered`). RE-POINTED (SURVEY S-B, ruled S-B-1):
+  // `place debt` is answered at that door only, and plain `factsOf` answers it UNKNOWN, so C3's lines that declare it refused.
 }, {
   leaf: 'economy', seed: pickKeyOf(SPEAKING, SPEAKING._seed), slots: ECO_SLOTS,
-  dimensions: crisisDimensionsOf(SPEAKING), facts: factsOf(SPEAKING),
+  dimensions: crisisDimensionsOf(SPEAKING), facts: deskFactsOf(SPEAKING),
 });
 
 describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier', () => {
@@ -599,10 +600,10 @@ const GROUND_LINES = Object.freeze(drawnMembers({
   // CENSUS-3c unit 4 (e3295d168): the economy pools now declare fact atoms and crisis marks (DS-ECO-10's
   // `no hunger`), which the kernel reads fail-closed — so the spec answers both exactly as the desk
   // does at its entry (`economyStateProse.js` → `factsAnswered(crisisAnswered(...))`): the crisis
-  // dimensions from the stress record (this town carries none) and `factsOf(GROUND)`.
+  // dimensions from the stress record (this town carries none) and the desks' facts (`deskFactsOf(GROUND)`, SURVEY S-B).
 }, {
   leaf: 'economy', seed: '', slots: GROUND_SLOTS,
-  dimensions: crisisDimensionsOf(GROUND), facts: factsOf(GROUND),
+  dimensions: crisisDimensionsOf(GROUND), facts: deskFactsOf(GROUND),
 }));
 
 /**

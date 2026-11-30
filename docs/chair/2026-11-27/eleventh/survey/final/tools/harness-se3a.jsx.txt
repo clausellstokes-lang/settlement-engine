@@ -1,0 +1,23 @@
+/** S-E-3-a measure: per plan row, every stress entry's hook as printed before the gate (the stored hook, slotted) and after (`crisisHookFor`). */
+import { appendFileSync } from 'node:fs';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import { crisisHookFor, slotCrisisHook } from 'TREE/src/domain/crisis/crisisHooks.js';
+import { effectiveCastOf } from 'TREE/src/domain/crisis/crisisCast.js';
+
+export async function run(plan, out) {
+  await loadGenerationLawPayloads();
+  for (const row of plan) {
+    let line;
+    try {
+      const s = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const moved = [].concat(s.stress || []).filter(Boolean).map((e) => {
+        const before = slotCrisisHook(String(e.type || ''), e.crisisHook, effectiveCastOf(s, e).cast, s.npcs);
+        const after = crisisHookFor(s, e);
+        return before === after ? null : { type: e.type, before: String(before).slice(0, 60), after: String(after).slice(0, 60) };
+      }).filter(Boolean);
+      line = { seed: row.seed, entries: [].concat(s.stress || []).filter(Boolean).length, moved };
+    } catch (e) { line = { seed: row.seed, error: String(e?.stack || e).slice(0, 400) }; }
+    appendFileSync(out, `${JSON.stringify(line)}\n`);
+  }
+}

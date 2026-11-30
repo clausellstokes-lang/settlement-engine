@@ -248,3 +248,19 @@ export const STRESS_TYPE_SIBLINGS = Object.freeze({
     Object.freeze({ text: 'The tithe is split, and the old house\'s property has no clear owner.', twinOf: STRESS_TYPE_MAP.religious_conversion.viabilityNote, needs: ['institution: temple'], excludes: ['market'] }),
   ]),
 });
+
+/**
+ * SURVEY S-E-3-a (the chair's ruling of 00:08 UTC, 2026-11-29; the twin's words the chair's, for the owner's veto): THE
+ * PRINT-ONLY SET a stress entry's stored `crisisHook` is re-answered against where it prints (`crisis/crisisHooks.js ::
+ * crisisHookFor`, the one reader of the Crisis tab, the PDF, the Overview and Summary cards and the Quick Guide): the birth
+ * set above, plus ONE twin of the religious conversion's hook, which presumes a house of the faith in the place
+ * (`institution: temple`, true to its words). The twin is NOT in the birth set: there it would move births (the late re-read
+ * of `generators/steps/assembleSettlement.js` would draw it). Read at print only; the stored record is untouched.
+ */
+export const STRESS_TYPE_PRINT_SIBLINGS = Object.freeze({
+  ...STRESS_TYPE_SIBLINGS,
+  [STRESS_TYPE_MAP.religious_conversion.crisisHook]: Object.freeze([
+    ...STRESS_TYPE_SIBLINGS[STRESS_TYPE_MAP.religious_conversion.crisisHook],
+    Object.freeze({ text: 'With the faith in dispute, nobody here is sure any more whose word settles a burial, an oath or a marriage. Someone is about to exploit that.', twinOf: STRESS_TYPE_MAP.religious_conversion.crisisHook, excludes: ['institution: temple'] }),
+  ]),
+});

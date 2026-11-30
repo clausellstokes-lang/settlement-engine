@@ -81,6 +81,9 @@ const COMPLIANT_RE = /institutionRoster|_worldPulseInactive/;
 // Readers that touch the raw roster for a NON-crediting purpose. Frozen 2026-07-19 from a
 // 3-batch consumer census (every read-site read in full). Each value is the reason category.
 const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
+  // SURVEY S-A-2 (2026-11-28): a COPY of every house, ruins included, each carrying the description its page prints; aggregates nothing
+  'src/domain/display/printRecord.js': 'display — the print copy of the roster (every house as stored, its description re-answered); no count, no provider read',
+  'src/domain/display/institutionDescShown.js': 'name-lookup (RULED EXEMPT BY THE CHAIR, 2026-11-28, the category of impairedListShown.js and edit/pools.js) — S-A-5: finds the roster rows of the houses whose DM-edited description it reads (by catalogue id + name), so a copy of a house prints the DM\'s words; it sums nothing and credits no capacity; it counts a ruined house\'s identity too, which keeps the fail-closed rule (an identity two houses share, ruined or live, answers neither)',
   // ── delegates: routes the roster through a helper that already filters ──────────
   'src/domain/worldPulse/navalStrength.js': 'delegates — navalLayer.isStanding filters _worldPulseInactive/status',
   'src/domain/worldPulse/tradeWar.js': 'delegates — institutionTolerance.institutionConscience skips !isStandingInstitution',
@@ -180,7 +183,7 @@ const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   'src/domain/events/batch.js': 'name-set — indexes institution ids/names for batch ops',
   'src/domain/events/affordanceManifest.js': 'affordance — enumerates the roster for edit affordances',
   'src/domain/events/targetRosters.js': 'affordance — the Session Ledger half of affordanceManifest\'s target pickers, and deliberately ruin-blind for the SAME reason: these rosters answer "what may a human name for this event", not "what capacity does this settlement have". A ruined institution is a legitimate target (mending one is a real table moment, and RESTORE_INSTITUTION\'s own gate counts destroyed/removed as impairable). Filtering ruins here would also break the composer-parity pins in tests/domain/tableLedger.test.js, which are what stop the two desks from offering different worlds. Credits nothing.',
-  'src/domain/normalizeSettlement.js': 'normalization — structural fingerprint reads the roster length',
+  'src/domain/settlementId.js': 'normalization — structural fingerprint reads the roster length (moved verbatim from normalizeSettlement.js by point 124c K6)',
   // ── graph/catalog build: builds an index/graph, not a live-provider sum ──────────
   'src/domain/inferSupplyChains.js': 'graph-build — supply-chain graph over a custom-content authoring bundle',
   'src/domain/canonStatus.js': 'graph/tally — canon-provenance tally by source/status',
@@ -544,10 +547,20 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // `_worldPulseInactive` standing guard). The arm "every reader is COMPLIANT or EXEMPT" is green on both.
     // DAILY-2 B1b C3 (2026-11-20, LINES-1 § gathering_places): 115 -> 114, src/domain/dailyLife.js no longer reads
     // `.institutions` (its gathering lines name houses from `liveInstitutions`, the ruin filter); its EXEMPT row is deleted.
+    // SURVEY S-A-2 (2026-11-28, lane/survey-final-wip-2026-11-28): 114 -> 115, src/domain/display/printRecord.js :: printRecordOf's roster
+    // copy (EXEMPT above: the whole-document surfaces' record, every house kept), measured by this file's own scan.
+    // SURVEY S-A-5 (2026-11-28, lane/survey-final-wip-2026-11-28): 115 -> 116, src/domain/display/institutionDescShown.js ::
+    // editedDescsOf's identity count over the roster (EXEMPT above: a name lookup), read from this arm's own failure message.
+    // SURVEY S-D-Y1 (2026-11-28): 116 -> 117, src/domain/display/verySafeLineShown.js, COMPLIANT (the owner's houses through
+    // `liveInstitutions`, the reader's through the floor), read from this arm's own failure message.
+    // SURVEY S-D-Y1-b (2026-11-28): 117 -> 116, verySafeLineShown.js no longer reads `.institutions` (the reader's sentence
+    // reads no house; the owner's houses come through `liveInstitutions`), read from this arm's own failure message.
     // POINT 124 K2 (RENAME-BUILD, the chair's ruling K2-2, 2026-11-28): 114 -> 115, src/domain/townRename.js ::
     // otherNamesOf's roster-name read (the rename's name shields), EXEMPT above (name-lookup), measured by this file's own scan.
     // (At the join with SURVEY-FINAL's printRecord row, also 114 -> 115, the count is 116 with both rows: the chair's note.)
-    expect(readers.length).toBe(115);
+    // SURVEY JOIN (2026-11-29, the twelfth chair's word): the survey's rows and point 124's row composed, the count re-measured by
+    // this file's own scan on the join.
+    expect(readers.length).toBe(117);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {

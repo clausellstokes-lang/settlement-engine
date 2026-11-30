@@ -64,7 +64,8 @@ describe('renameTownInRecord: the stored sentences follow the name, by whole wor
 
   it('a rename back restores the record byte for byte; a no-op rename and a blank name write nothing but what they were handed', () => {
     const s = town();
-    expect(JSON.stringify(renameTownInRecord(renameTownInRecord(s, 'Ford', 'Quillmarsh'), 'Quillmarsh', 'Ford'))).toBe(JSON.stringify(s));
+    // point 124c (C): THE ONE NAMED EXCEPTION, the owner's mark, which after a rename back holds the name the owner set last
+    expect(JSON.stringify(renameTownInRecord(renameTownInRecord(s, 'Ford', 'Quillmarsh'), 'Quillmarsh', 'Ford'))).toBe(JSON.stringify({ ...s, nameSetByOwner: 'Ford' }));
     expect(renameTownInRecord(s, 'Ford', 'Ford')).toEqual(s);
     expect(renameTownInRecord(s, 'Ford', '   ')).toEqual(s);
   });
@@ -130,7 +131,7 @@ describe('K2-9: a town named a bare number or letter keeps every shielded name, 
         expect(text.startsWith('Quillmarsh keeps '), `${name}: the town's own name rewritten`).toBe(true);
         expect(text.endsWith('; Quillmarsh is proud of all.'), name).toBe(true);
       }
-      expect(renameTownInRecord(after, 'Quillmarsh', name), `${name}: a rename back`).toEqual(rec);
+      expect(renameTownInRecord(after, 'Quillmarsh', name), `${name}: a rename back (the owner's mark holds the name, point 124c (C))`).toEqual({ ...rec, nameSetByOwner: name });
     }
   });
 
@@ -153,5 +154,19 @@ describe('K2-9: a town named a bare number or letter keeps every shielded name, 
     const named = renameTownInRecord(plain, 'Ford', 'Qu\uE0000\uE000ill');
     expect(named.name).toBe('Qu\uE0000\uE000ill');
     expect(named.arrivalScene).toBe('Ford lies by Ford Abbey.');
+  });
+});
+
+describe('the match is whole-word and case-sensitive (the twelfth chair\'s ruling of 20:10 UTC on 2026-11-29, (3))', () => {
+  it('a town named Vigil: the name moves; the common noun "vigil", a plural "Vigils" and a festival named for it do not', () => {
+    const rec = {
+      name: 'Vigil',
+      traditions: [{ name: 'The Great Greening Vigil' }],
+      pressureSentence: 'A vigil was kept in Vigil all night; the Vigils of the coast came, and The Great Greening Vigil was held.',
+    };
+    const out = renameTownInRecord(rec, 'Vigil', 'Quillmarsh');
+    expect(out.name).toBe('Quillmarsh');
+    expect(out.pressureSentence).toBe('A vigil was kept in Quillmarsh all night; the Vigils of the coast came, and The Great Greening Vigil was held.');
+    expect(out.traditions[0].name).toBe('The Great Greening Vigil');
   });
 });

@@ -60,7 +60,7 @@ export const FOOD_CULTURE = Object.freeze({
     { id: 'S1', text: 'There is more than enough to eat, and nobody here goes to bed hungry.', needs: [] },
     { id: 'S2', text: 'Food is plentiful, and a guest is fed without anyone counting the cost.', needs: [], excludes: ['famine'] },
     { id: 'S3', text: 'Plain food is plentiful here, and second helpings are not begrudged.', needs: [], excludes: ['famine'] },
-    { id: 'S4', text: 'Most households eat well, and what is left over is shared or put by.', needs: [] },
+    { id: 'S4', text: 'Most households eat well, and what is left over is shared or put by.', needs: ['stores: ≥ 3'] }, // SURVEY S-D F2 (the chair's 15:45): it says stores are kept, the same side as the Economics tail
     { id: 'S5', text: 'The place grows more than it eats, and it shows in every household.', needs: ['food surplus'] },
     { id: 'S6', text: 'Fish is eaten fresh most days, and there is plenty of it.', needs: ['fish'] },
     { id: 'S7', text: 'There is fresh bread every day, and plenty of it to go round.', needs: ['grain'] },

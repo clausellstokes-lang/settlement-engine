@@ -14,6 +14,7 @@ import { coverageRatioPct } from './foodCoverage.js';
 import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
 import { plotHookSourcePage } from '../../domain/dossier/plotHooks.js';
 import { withPowerSentenceNames, powerSentenceName } from '../../domain/display/powerSentenceName.js';
+import { nameHoldsRole } from '../../domain/people/nameHoldsRole.js'; // point 124c K10: a name that already holds its role
 import { pickRendezvous } from '../../kernel/proseHash.js'; import { pickKeyOf } from '../../domain/display/pickKey.js';
 
 // ── Shared plain-word helpers (the owner's style law of 2026-11-07: the label stays as the
@@ -427,7 +428,8 @@ export function npcsHeadline(npcs) {
   // card's own title is.
   // the first rank only: a card backed by two powers prints "first of A · member of B"; the headline keeps the first.
   // POWERS-16 (the chair's ruling (r2)): the rank line set in this sentence names its power in the prose form, from one leaf
-  const who = [top.title, withPowerSentenceNames(String(top.powerLine || '').split(' · ')[0])].filter(Boolean).join(', ');
+  // K10 (point 124c): a born name that already holds its title in brackets is not followed by it again (the one helper)
+  const who = [nameHoldsRole(top.name, top.title) ? '' : top.title, withPowerSentenceNames(String(top.powerLine || '').split(' · ')[0])].filter(Boolean).join(', ');
   const named = `${top.name}${who ? `, ${who},` : ''}`;
   if (total === 1) return `One person worth knowing: ${named.replace(/,$/, '')}.`;
   const count = capFirst(countWord(total));

@@ -57,6 +57,7 @@ import { buildPrintProse } from '../domain/display/stateProse/printProse.js';
 // THE CARDS' QUOTES (S-G1, G1-5), the same: the voices' plan and its lines load with this module (itself reached only by
 // dynamic import, so never on the first paint: tests/build/voicesLinesLazy.test.js), and the worker gets strings.
 import { printedQuotesOf } from '../domain/voices/voicePlan.js';
+import { printRecordOf } from '../domain/display/printRecord.js'; // SURVEY S-A-2
 import { governanceStressTypesOf } from '../domain/display/governanceAccount.js';
 import { resolvePrimaryStress } from '../generators/stressPriority.js';
 import { slugify } from '../kernel/slugify.js';
@@ -294,7 +295,9 @@ export async function generateSettlementPDF(settlement, options = {}) {
   // means every PDF chapter can rely on the canonical contract without
   // each section adding its own defensive guards. It also keeps the props
   // posted to the worker plain, structured-cloneable data.
-  const normalizedSettlement = normalizeSettlement(settlement);
+  // SURVEY S-A-2: the stored lines re-answered on the final record HERE, on the caller's thread (display/printRecord.js),
+  // so the worker is handed the gated record and carries no table.
+  const normalizedSettlement = printRecordOf(normalizeSettlement(settlement), { audience: 'owner' });
 
   // ⭐ THE CARDS' QUOTES, BUILT HERE AND NOT IN THE DOCUMENT (S-G1; the chair's G1-5: the PDF worker carries no lines),
   // as `stateProse` is: the plan runs on THIS thread and the worker is handed the quotes it prints as plain strings,

@@ -59,7 +59,11 @@ const WIRED = Object.freeze([
 function lawfulSomewhere(decl) {
   if (declarationAdmits(decl, CALM_FACTS_ADMIT_ALL).admitted) return true;
   const bands = [...new Set(decl.needs.map((a) => parseAtom(a)).filter((a) => a && FACT_DIMENSIONS[a.dimension].shape === 'band' && Array.isArray(FACT_DIMENSIONS[a.dimension].order)).map((a) => a.dimension))];
-  return bands.some((dim) => FACT_DIMENSIONS[dim].order.some((rung) => declarationAdmits(decl, { ...CALM_FACTS_ADMIT_ALL, [FACT_DIMENSIONS[dim].home]: rung }).admitted));
+  if (bands.some((dim) => FACT_DIMENSIONS[dim].order.some((rung) => declarationAdmits(decl, { ...CALM_FACTS_ADMIT_ALL, [FACT_DIMENSIONS[dim].home]: rung }).admitted))) return true;
+  // S-D (2026-11-28): a presence the calm double holds FALSE (a trouble: `nothing laid by`, `place debt`) is lawful somewhere where
+  // it holds; the purse lines that need `nothing laid by` read the Economic Survival band, true on a Weak or Critical row
+  const troubles = decl.needs.map((a) => parseAtom(a)).filter((a) => a && FACT_DIMENSIONS[a.dimension].shape === 'presence' && /** @type {any} */ (CALM_FACTS_ADMIT_ALL)[FACT_DIMENSIONS[a.dimension].home] === false);
+  return troubles.length > 0 && declarationAdmits(decl, { ...CALM_FACTS_ADMIT_ALL, ...Object.fromEntries(troubles.map((a) => [FACT_DIMENSIONS[a.dimension].home, true])) }).admitted;
 }
 
 /** A names-only record, the shape the baseline-conflict site hands `factsOf`. */

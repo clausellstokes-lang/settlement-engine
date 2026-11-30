@@ -1,0 +1,15 @@
+/** @vitest-environment jsdom */
+import { it } from 'vitest';
+import { appendFileSync } from 'node:fs';
+import { saves, admitSupabaseSavedSettlementRows } from '../../src/lib/saves.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+it('save rows', async () => {
+  await loadGenerationLawPayloads();
+  const b = generateSettlementPipeline(birthConfig({ settType: 'village' }), null, { seed: 'k9-save', customContent: {} });
+  localStorage.clear();
+  const id = await saves.save({ name: b.name, tier: b.tier, settlement: b, config: b._config, seed: b._seed, aiData: {}, campaignState: { phase: 'draft', eventLog: [] }, versionHistory: [], institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {} });
+  const local = (await saves.list()).find((e) => String(e.id) === String(id));
+  const ad = await admitSupabaseSavedSettlementRows([{ id: '00000000-0000-4000-8000-000000000009', user_id: 'u', name: b.name, tier: b.tier, data: b, config: b._config, seed: b._seed, ai_data: {}, campaign_state: { phase: 'draft', eventLog: [] }, version_history: [], toggles: null, created_at: new Date().toISOString(), updated_at: new Date().toISOString() }]);
+  appendFileSync(process.env.OUT, JSON.stringify({ local: Object.keys(local || {}).sort(), cloud: Object.keys(ad.entries[0] || {}).sort() }) + '\n');
+}, 120000);

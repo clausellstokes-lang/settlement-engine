@@ -11,6 +11,7 @@
  * person, a pre-car save before PEOPLE-5's migration) holds no power and shows none.
  */
 import { powersByRankOf, powerOrderOf, membershipsOf, holdsMembership } from './membership.js';
+import { nameHoldsRole } from './nameHoldsRole.js'; // point 124c K10: a name that already holds its role
 import { compareCodepoint } from '../deterministicSort.js';
 
 /** @param {unknown} v @returns {Record<string, unknown>} */
@@ -134,8 +135,13 @@ export function cardHatsOf(card) {
   const title = String(c.title || '').trim();
   // COHERENCE-POWERS-5 (N7; REVIEW-POWERS-2 at e86d069be): where the house title already carries the office's word ("the
   // boat-headman" beside Headman, "the priest" beside Elder Priest), the office is dropped from the phrase, never doubled
-  if (office && lastWordOf(title) === lastWordOf(office)) return title;
-  return office ? `${title} and ${office}` : String(c.role || '').trim();
+  // K10 (point 124c): a born name that already holds its title in brackets ("Senggum Chagatai (the senior guild master)") is not
+  // followed by it again: the hats keep the office alone, or nothing (`nameHoldsRole.js`, the one helper)
+  const held = nameHoldsRole(c.name, title);
+  if (office && lastWordOf(title) === lastWordOf(office)) return held ? '' : title;
+  if (office) return held ? office : `${title} and ${office}`;
+  const role = String(c.role || '').trim();
+  return nameHoldsRole(c.name, role) || (held && role === title) ? '' : role;
 }
 
 /** A title's last word, lower case, a hyphened word's last part ("the boat-headman" → "headman"). @param {string} words */

@@ -4,6 +4,7 @@
  * the engine core never imports.
  */
 import { caretakerFormOf, cardOfficeOf } from './cardPowers.js';
+import { nameHoldsRole } from './nameHoldsRole.js'; // point 124c K10: a name that already holds its role
 import { cardHonorificOf, faceNameOf } from './cardDoor.js';
 import { keeperHonorificOf, seatKeeperOf } from './seatKeeper.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
@@ -54,7 +55,7 @@ export function connectionOf(face, settlement, seatFaced) {
     const office = cardOfficeOf(face);
     const shown = keeps ? caretakerFormOf(office, governmentOf(settlement)) : office;
     const title = String(face?.title || '');
-    return { name: `${shown} ${face.name}`, tail: title && !String(face.name).includes(`(${title})`) ? `, ${title}` : '' };
+    return { name: `${shown} ${face.name}`, tail: title && !nameHoldsRole(face.name, title) ? `, ${title}` : '' }; // K10: the one helper
   }
   if (!keeps) return { name: faceNameOf(face, settlement), tail: '' };
   const honorific = keeperHonorificOf(face, settlement);

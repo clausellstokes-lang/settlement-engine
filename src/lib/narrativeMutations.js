@@ -133,6 +133,24 @@ export function applyTownRenameToAiData(aiData, oldName, newName, rewrite) {
 }
 
 /**
+ * A PERSON's RENAME OF THE AI NARRATIVE (point 124c, K2-10): the town's rule for a person, by its one helper
+ * (`domain/townRename.js :: personNameRewrite`, handed in as `rewrite`): whole word, the record's other stored names shielding,
+ * and nothing rewritten where the old name IS another stored name (`rewrite` null). Every string leaf, the person's own name
+ * fields among them (the person IS that entry).
+ * @param {any} aiData @param {string} oldName @param {string} newName
+ * @param {((v: unknown) => unknown) | null} rewrite
+ */
+export function applyPersonRenameToAiData(aiData, oldName, newName, rewrite) {
+  if (!aiData || !oldName || oldName === newName || !rewrite) return aiData;
+  if (!(aiData.aiSettlement || aiData.aiDailyLife)) return aiData;
+  return {
+    ...aiData,
+    aiSettlement: aiData.aiSettlement ? mapStrings(aiData.aiSettlement, rewrite) : aiData.aiSettlement,
+    aiDailyLife:  aiData.aiDailyLife  ? mapStrings(aiData.aiDailyLife,  rewrite) : aiData.aiDailyLife,
+  };
+}
+
+/**
  * Apply multiple cosmetic renames in one pass. Useful when a single edit
  * triggers several substitutions (e.g. renaming a faction also renames
  * cross-settlement references to it).
