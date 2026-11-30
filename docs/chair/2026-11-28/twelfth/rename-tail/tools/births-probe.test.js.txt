@@ -1,0 +1,15 @@
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+it('births', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const [from, to] = (process.env.RANGE || '0-99999').split('-').map(Number);
+  for (const row of plan.slice(from, to)) {
+    let h;
+    try { const b = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} }); h = createHash('sha1').update(JSON.stringify(b)).digest('hex') + ' ' + b.name; } catch (e) { h = 'ERR ' + e.message; }
+    appendFileSync(process.env.OUT, `${row.seed} ${h}\n`);
+  }
+}, 7_000_000);

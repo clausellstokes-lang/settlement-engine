@@ -28,7 +28,7 @@ import { forkConfigFor, forkSeedFor } from '../data/sampleSettlements.js';
 import { GENERATION_INTENT_SAMPLE_FORK } from '../lib/generationIntent.js';
 import { forkIdentity } from '../lib/anonForkSalt.js';
 import {
-  migrateConfig, findSaveById, saveCountBand, dayGapBand,
+  migrateConfig, applySavedConfigOf, findSaveById, saveCountBand, dayGapBand,
   canonPhaseOf, lastEditedMs, hasAiData,
   withSettlementChanges, withFactionRenamed, withNpcRenamed,
 } from './settlements/helpers.js';
@@ -109,8 +109,9 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     // Prefer the settlement's RAW pre-resolution config (random sentinels
     // intact) over the save's stored config: legacy saves only carry the
     // RESOLVED config, which pinned 'random' settings to their first roll
-    // after "Apply Saved Configuration & Regenerate".
-    const rawConfig = data.settlement?._config || data.config;
+    // after "Apply Saved Configuration & Regenerate". Point 124c (D): the one reader's name rule, so a rename survives here
+    // on every road, a map-imported town's among them (`settlements/helpers.js :: applySavedConfigOf`).
+    const rawConfig = applySavedConfigOf(data);
     if (rawConfig) updateConfig(migrateConfig(rawConfig));
     if (data.institutionToggles) setInstitutionToggles(data.institutionToggles);
     if (data.categoryToggles) setCategoryToggles(data.categoryToggles);
@@ -500,7 +501,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     // save's ai_data blob too. applyCosmeticRename no-ops when a save has
     // no narrative, so this is cheap for unnarrated saves.
     for (const mid of modifiedIds) {
-      applyCosmeticRename({ saveId: mid, oldName, newName: trimmed });
+      applyCosmeticRename({ saveId: mid, oldName, newName: trimmed, ...(type === 'faction' ? {} : { kind: 'person' }) }); // K2-10: a person's rename takes the store's rule
     }
   };
 

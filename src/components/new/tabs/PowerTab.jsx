@@ -140,7 +140,7 @@ function RulingChainBlock({ settlement }) {
       {chain.npc && (
         <ChainRow label="The seat">
           <strong data-testid="ruling-chain-npc">{chain.npc.name}</strong>
-          <span style={{color:MUTED}}>{`, ${chain.npc.role}`}</span>
+          {chain.npc.role ? <span style={{color:MUTED}}>{`, ${chain.npc.role}`}</span> : null /* K10 (point 124c): no role left where the name holds it */}
         </ChainRow>
       )}
       {chain.absence && (

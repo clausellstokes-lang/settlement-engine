@@ -1,0 +1,29 @@
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { renameTownInRecord, TOWN_NAME_SENTENCE_KEYS } from '../../src/domain/townRename.js';
+const NEW = 'Quillmarsh';
+const homesOf = (s) => [...TOWN_NAME_SENTENCE_KEYS.map((k) => s[k]), ...[].concat(s.stress || []).map((e) => e?.summary), ...[].concat(s.stressors || []).map((e) => e?.summary)].filter((t) => typeof t === 'string');
+const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const W = (n) => new RegExp(`(?<![\\p{L}\\p{N}\\p{M}_])${esc(n)}(?![\\p{L}\\p{N}\\p{M}_])`, 'gu');
+it('item3', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  for (const row of plan) {
+    const b = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const homes = homesOf(b);
+    const pua = homes.filter((t) => /[-]/u.test(t)).length + (/[-]/u.test(b.name) ? 1 : 0);
+    // K2-8: a capital word of the homes (not the town's name) a DM might rename the town TO, then rename again
+    const otherWords = new Set([...(b.npcs || []).map((n) => n?.name), ...(b.institutions || []).map((n) => n?.name), ...(b.powerStructure?.factions || []).flatMap((f) => [f?.name, f?.faction])].filter(Boolean).flatMap((n) => String(n).split(/[^\p{L}\p{M}'’-]+/u)).filter((w) => /^\p{Lu}/u.test(w)));
+    const caps = [...new Set(homes.flatMap((t) => t.match(/(?<![\p{L}\p{N}\p{M}_])\p{Lu}[\p{L}\p{M}'’-]*/gu) || []))].filter((w) => w !== b.name && !b.name.split(/\s+/).includes(w));
+    let pairs = 0, pairsStored = 0; const ex = [];
+    for (const w of caps) {
+      const r1 = renameTownInRecord(b, b.name, w); const r2 = renameTownInRecord(r1, w, NEW);
+      const before = homes.reduce((a, t) => a + (t.match(W(b.name)) || []).length, 0);
+      const after = homesOf(r2).reduce((a, t) => a + (t.match(W(NEW)) || []).length, 0);
+      if (after > before) { pairs += 1; if (otherWords.has(w)) pairsStored += 1; if (ex.length < 2) ex.push(`${w}: ${homesOf(r2).find((t) => (t.match(W(NEW)) || []).length > (homes[homesOf(r2).indexOf(t)]?.match(W(b.name)) || []).length) || ''}`.slice(0, 200)); }
+    }
+    appendFileSync(process.env.OUT, `${JSON.stringify({ seed: row.seed, name: b.name, pua, capWords: caps.length, k28Pairs: pairs, k28PairsOnStoredWords: pairsStored, ex })}\n`);
+  }
+}, 7_000_000);

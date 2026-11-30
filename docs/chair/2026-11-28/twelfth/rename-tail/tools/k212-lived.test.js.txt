@@ -1,0 +1,51 @@
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { simulateCampaignWorldPulse } from '../../src/domain/worldPulse/index.js';
+import { ensureRegionalGraph } from '../../src/domain/region/index.js';
+import { buildSpatialDigest } from '../../src/domain/spatial/index.js';
+import { makeGridPack, placeSettlements } from '../fixtures/spatialPackFixtures.js';
+import { CONFIGS, SEEDS, discoverSimulationFlags } from '../../scripts/lib/observed-shape-corpus.mjs';
+import { applyWorldPulseResultToState } from '../../src/store/campaignPulseHelpers.js';
+import { renameTownInRecord } from '../../src/domain/townRename.js';
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
+const sha = (v) => createHash('sha1').update(JSON.stringify(v)).digest('hex');
+it('lived', async () => {
+  await loadGenerationLawPayloads();
+  const domainFiles = []; (function walk(d) { for (const e of readdirSync(d)) { const p = join(d, e); if (statSync(p).isDirectory()) walk(p); else if (p.endsWith('.js')) domainFiles.push(p); } }(join(ROOT, 'src/domain')));
+  const simulationRules = Object.fromEntries(discoverSimulationFlags(readFileSync, domainFiles).map((f) => [f, true])); simulationRules.advanceEpochEnabled = false;
+  const generated = []; for (const cfg of CONFIGS) for (const seed of SEEDS) generated.push(generateSettlementPipeline(cfg, null, { seed, customContent: {} }));
+  const ids = generated.map((_, i) => `osr${String(i).padStart(3, '0')}`);
+  let curSaves = generated.map((settlement, i) => ({ id: ids[i], name: `Observed ${i}`, phase: 'canon', settlement, campaignState: { phase: 'canon', eventLog: [], locks: {} } }));
+  const pack = makeGridPack({ cols: 10, rows: 8 }); const placed = placeSettlements(pack, ids.length);
+  const spatialDigest = buildSpatialDigest({ pack, placements: placed.map((p, i) => ({ id: ids[i], cellId: p.cellId })) });
+  const edges = []; const channels = [];
+  for (let i = 1; i < ids.length; i += 1) { const relationshipType = i % 3 === 0 ? 'rival' : 'trade_partner'; edges.push({ id: `edge.${ids[0]}.${ids[i]}`, from: ids[0], to: ids[i], relationshipType }); if (relationshipType === 'trade_partner') channels.push({ from: ids[0], to: ids[i], type: 'trade_route', status: 'confirmed', strength: 0.6 }); }
+  const campaign = { id: 'observed-shape-corpus', name: 'Observed Shape Corpus', settlementIds: [...ids], worldState: { rngSeed: 'observed-shape-corpus', tick: 1, simulationRules, calendar: { elapsedWeeks: 20, year: 1 }, spatialCanonVersion: 1, spatialDigest, relationshipStates: { [`edge.${ids[0]}.${ids[1]}`]: { relationshipType: 'trade_partner', trust: 0.4, resentment: 0.2 } }, stressors: [] }, regionalGraph: ensureRegionalGraph({ edges, channels }), wizardNews: { currentTick: 1, entries: [] } };
+  for (let i = 0; i < 12; i += 1) {
+    const out = simulateCampaignWorldPulse({ campaign, saves: curSaves, interval: 'one_month', commit: true, now: '2026-01-01T00:00:00.000Z' });
+    const state = { savedSettlements: curSaves.map((x) => ({ ...x })), activeSaveId: null, settlement: null, systemState: null, editedAt: null, phase: 'canon', eventLog: [] };
+    applyWorldPulseResultToState(state, campaign, out, '2026-01-01T00:00:00.000Z');
+    curSaves = state.savedSettlements;
+  }
+  const word = (n) => new RegExp(`(?<![\\p{L}\\p{N}\\p{M}_])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}\\p{M}_])`, 'u');
+  let moved = 0, ac = 0, ph = 0, acAfter = 0, phAfter = 0; const per = [];
+  curSaves.forEach((s, i) => {
+    if (sha(s.settlement) !== sha(generated[i])) moved += 1;
+    const r = s.settlement; const w = word(r.name);
+    const a = (r.activeConditions || []).flatMap((c) => (c?.causes || []).map((x) => x?.reason)).filter((t) => typeof t === 'string' && w.test(t)).length;
+    const p = (r.populationHistory || []).map((x) => x?.reason).filter((t) => typeof t === 'string' && w.test(t)).length;
+    const rn = renameTownInRecord(JSON.parse(JSON.stringify(r)), r.name, 'Quillmarsh');
+    const a2 = (rn.activeConditions || []).flatMap((c) => (c?.causes || []).map((x) => x?.reason)).filter((t) => typeof t === 'string' && w.test(t)).length;
+    const p2 = (rn.populationHistory || []).map((x) => x?.reason).filter((t) => typeof t === 'string' && w.test(t)).length;
+    ac += a; ph += p; acAfter += a2; phAfter += p2; if (a || p) per.push(`${s.id} ${r.name} ac ${a} ph ${p}`);
+  });
+  appendFileSync(process.env.OUT, `${JSON.stringify({ moved, activeConditionsReasons: ac, populationHistoryReasons: ph, afterRename: { ac: acAfter, ph: phAfter }, per, news: campaign.wizardNews?.entries?.length })}\n`);
+  // keep the lived world for the next probes
+  appendFileSync(process.env.OUT2, JSON.stringify({ campaign, saves: curSaves }));
+}, 900000);

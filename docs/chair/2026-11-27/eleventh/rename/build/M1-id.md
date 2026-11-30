@@ -6,7 +6,7 @@ Scripts: `tools/idroads-harness.jsx` (RENAME-MEASURE's `roads-harness.jsx` plus 
 
 ## WHEN the id is minted: AT BIRTH, from `_seed`
 
-`src/generators/steps/assembleSettlement.js:489-508` attaches `_seed` and then runs `normalizeSettlement`, whose step 2 (`src/domain/normalizeSettlement.js:196-198`) stamps `id = idFromSeed(_seed)` where none is present. `generateSettlementPipeline` always has a seed (`options.seed || config._seed || generateSeed()`, line 135).
+`src/generators/steps/assembleSettlement.js:489-508` attaches `_seed` and then runs `normalizeSettlement`, whose step 2 (`src/domain/normalizeSettlement.js:118-121`; since point 124c K6 through `src/domain/settlementId.js :: derivedSettlementIdOf`) stamps `id = idFromSeed(_seed)` where none is present. `generateSettlementPipeline` always has a seed (`options.seed || config._seed || generateSeed()`, line 135).
 
 | check (10 births) | result |
 |---|---|

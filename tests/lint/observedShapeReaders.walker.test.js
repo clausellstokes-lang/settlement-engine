@@ -474,7 +474,9 @@ describe('reader-with-no-writer ratchet: the frozen inventory', () => {
     // the string is writable and this is the only place it can be checked against
     // the rows it actually landed on.
     const eventLogTags = persistedTags.filter(({ identity }) => identity.endsWith(' on eventLog'));
-    expect(eventLogTags).toHaveLength(9);
+    // ⭐ 9 → 13 AT THE SCHEMA-47 RUNG (2026-11-29, point 124c): `type on eventLog`'s four addresses, tagged under the same ONE
+    // reason (its declaration carries the eventLog bank's ruling string), so the reason set below is still one.
+    expect(eventLogTags).toHaveLength(13);
     expect([...new Set(eventLogTags
       .map(({ file, identity }) => baseline.rowTags[file][identity].reason))])
       .toEqual(['CR-OSR-SCHEMA-9 / M9 — ODQ §346.1 Ruling-B eventLog precedent']);
@@ -1431,7 +1433,11 @@ describe('reader-with-no-writer ratchet: the live scan', () => {
     // 2026-11-20 on the fortune lane): the ROSTER grows by one — `merits on breakdown`, the fortune merits written only
     // under the fortune law, which no corpus CONFIG carries — whose one address (src/domain/fortune/fortuneMerits.js)
     // carries one read. MEASURED off this scan.
-    expect(live.explainedWriters.banked).toBe(79);
+    // ⭐ 79 → 85 AT THE SCHEMA-47 RUNG (2026-11-29, point 124c, the twelfth chair's rulings of 21:28, 21:33 and 22:29 UTC): the
+    // ROSTER grows by two — `nameSetByOwner on settlement` (the owner's rename mark, townRename.js) with its one read, and
+    // `type on eventLog` (the canon chronicle's flavor rows' kind) with its new read and the identity's four ordinary reads
+    // on three addresses, all tagged. MEASURED off this scan.
+    expect(live.explainedWriters.banked).toBe(85);
     expect(Object.entries(corpus.shapes)
       .filter(([, shape]) => shape.keys.includes('source'))
       .map(([name]) => name)).toEqual([
@@ -1514,6 +1520,8 @@ describe('reader-with-no-writer ratchet: the live scan', () => {
       'merits on breakdown',
       // ⭐ THE SCHEMA-29 RUNG'S ONE (the migration direction's config projection; WIRING-W0).
       'migrationDirection on config',
+      // ⭐ THE SCHEMA-47 RUNG'S FIRST (2026-11-29, point 124c: the owner's rename mark), alphabetical.
+      'nameSetByOwner on settlement',
       'narrativeSummary on eventLog',
       'neighbourNetwork on settlement',
       // ⭐ THE SCHEMA-41 RUNG'S ONE (2026-11-11, the first played-worlds writer; 21:2x), alphabetical.
@@ -1524,6 +1532,8 @@ describe('reader-with-no-writer ratchet: the live scan', () => {
       // ⭐ THE SCHEMA-27 TRIO (the crisis cast's temporary person), alphabetical, not roster-ordered.
       'temporary on npcs',
       'temporaryKind on npcs',
+      // ⭐ THE SCHEMA-47 RUNG'S SECOND (2026-11-29, point 124c: the flavor rows' kind), alphabetical.
+      'type on eventLog',
       'worldPulse on campaignState',
     ]);
     // ⚠ AND THE OTHER eventLog IDENTITIES STAY UNBANKED — §346.1 banked four and
@@ -1535,9 +1545,14 @@ describe('reader-with-no-writer ratchet: the live scan', () => {
       .filter((identity) => identity.endsWith(' on eventLog')))];
     const bankedEventLog = live.explainedWriters.bankedIdentities
       .filter((identity) => identity.endsWith(' on eventLog'));
-    expect(bankedEventLog).toHaveLength(4);
+    // ⭐ 4 → 5 AT THE SCHEMA-47 RUNG (2026-11-29, point 124c; the twelfth chair's rulings of 21:33 and 22:29 UTC): `type on
+    // eventLog` is DECLARED (writer store/settlementRenameHelpers.js: the flat canon flavor rows' kind, RENAME_SETTLEMENT
+    // among them; store/settlementSlice.js's DESTROY_SETTLEMENT row the same) and banked with every row of it. §346.1's
+    // refusal of it is SUPERSEDED for this identity; `targetId on eventLog` stays refused.
+    expect(bankedEventLog).toHaveLength(5);
+    expect(bankedEventLog).toContain('type on eventLog');
     expect(liveEventLog.length).toBeGreaterThan(bankedEventLog.length);
-    for (const refused of ['type on eventLog', 'targetId on eventLog']) {
+    for (const refused of ['targetId on eventLog']) {
       // POSITIVE first: the refusal is a RULING about a read that is still live,
       // not an observation that the read went away. Both survive in the estate, on
       // the inner Event's own (correct) home.
@@ -1722,6 +1737,11 @@ describe('reader-with-no-writer ratchet: the live scan', () => {
       // ⭐ THE SCHEMA-46 ONE (2026-11-20, FORTUNE U5a-CURE item 2, route B, 22:18 UTC): `baseScoreOf`'s one read in
       // src/domain/fortune/fortuneMerits.js, written by the same file's meritedLegitimacy under the fortune law only.
       'merits on breakdown': { reads: 1, addresses: 1 },
+      // ⭐ THE SCHEMA-47 PAIR (2026-11-29, point 124c): `ownerSetNameOf`'s one read in src/domain/townRename.js (the owner's
+      // rename mark), and `type on eventLog` read five times on four addresses (townRename.js x1, NarrativeArchivePanel.jsx
+      // x1, dossier/chronicleFeed.js x2, events/mutate.js x1).
+      'nameSetByOwner on settlement': { reads: 1, addresses: 1 },
+      'type on eventLog': { reads: 5, addresses: 4 },
     });
 
     // A7 guard mutant: the retired clear-outright behavior loses exactly the
@@ -1732,8 +1752,8 @@ describe('reader-with-no-writer ratchet: the live scan', () => {
     // moving with the banked figure pinned above rather than being a second hand-held copy of it.
     // − 76 from the schema-32 car-merge rung (MERGE-CAR). − 77 from the schema-40 rung (SW-B7b).
     // − 78 from the schema-41 rung (2026-11-11, STYLE-2-MERGE closing act 5, the played-worlds writer).
-    // − 79 from the schema-46 rung (2026-11-20, the fortune merits).
-    expect(clearOutright).toHaveLength(live.findings.length - 79);
+    // − 79 from the schema-46 rung (2026-11-20, the fortune merits). − 85 from the schema-47 rung (2026-11-29, point 124c).
+    expect(clearOutright).toHaveLength(live.findings.length - 85);
     expect(inventoryOf(clearOutright)).not.toEqual(liveInventory);
   });
 
