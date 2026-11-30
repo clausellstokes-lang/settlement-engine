@@ -1,0 +1,35 @@
+[
+  {
+    "seed": "crp-1130-a-thorp",
+    "label": "A: thorp, Norse, no magic, safe heartland, grounded themes",
+    "size": "thorp",
+    "choices": { "culture": "norse", "magicExists": false, "priorityMagic": 0, "monsterThreat": "heartland", "contentProfile": "grounded" }
+  },
+  {
+    "seed": "crp-1130-b-village",
+    "label": "B: village, East Asian, low magic (20), active frontier, grounded themes, ONE CUSTOM TRADITION",
+    "size": "village",
+    "choices": { "culture": "east_asian", "magicExists": true, "priorityMagic": 20, "monsterThreat": "frontier", "contentProfile": "grounded" },
+    "customTraditions": [
+      { "id": "crp-rite-long-hearth", "name": "The Long Hearth", "motifElement": "hearth", "motifAct": "vigil", "epithet": "every household keeps one fire lit through the shortest night" }
+    ]
+  },
+  {
+    "seed": "crp-1130-c-town",
+    "label": "C: town, Arabic, standard magic (50), ACTIVE CRISIS plague_onset (chosen, not random), grim themes",
+    "size": "town",
+    "choices": { "culture": "arabic", "magicExists": true, "priorityMagic": 50, "selectedStresses": ["plague_onset"], "selectedStressesRandom": false, "contentProfile": "grim" }
+  },
+  {
+    "seed": "crp-1130-d-city",
+    "label": "D: city, Mesoamerican, high magic (90), embattled region, heroic themes",
+    "size": "city",
+    "choices": { "culture": "mesoamerican", "magicExists": true, "priorityMagic": 90, "monsterThreat": "plagued", "contentProfile": "heroic" }
+  },
+  {
+    "seed": "crp-1130-e-metropolis",
+    "label": "E: metropolis, Slavic, moderate magic (55), ACTIVE CRISIS succession_void (chosen, not random), safe heartland, grounded themes",
+    "size": "metropolis",
+    "choices": { "culture": "slavic", "magicExists": true, "priorityMagic": 55, "selectedStresses": ["succession_void"], "selectedStressesRandom": false, "monsterThreat": "heartland", "contentProfile": "grounded" }
+  }
+]
