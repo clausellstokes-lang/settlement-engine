@@ -102,7 +102,10 @@ export default function useGalleryShareControls({
   function handleCurateDone(nextDeltas) {
     setCurating(false);
     // LL-6: the held copy rides forward clamped to the switch (never re-taken from the town).
-    persistShare(/** @type {any} */ (clampHeldSnapshot(writeShareVeil(memberOverrides, nextDeltas), shareDm)), importable);
+    // 6m (6e's sibling): Done writes only the share's overrides, never the switch, so it clamps by
+    // the switch the ROW HOLDS (`savedShareDm`), never by an unsaved tick of the form: a tick not
+    // saved neither keeps a DM-wide copy under a row that is off nor clamps a DM share's copy.
+    persistShare(/** @type {any} */ (clampHeldSnapshot(writeShareVeil(memberOverrides, nextDeltas), savedShareDm)), importable);
   }
 
   return {

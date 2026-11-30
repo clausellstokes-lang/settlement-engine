@@ -340,7 +340,13 @@ export default function ShareToGallery({
       // (OutputContainer / SettlementDetail) without waiting for a cloud refetch.
       // (This patch is NOT what fixed the disappearing gallery card — that card
       // gates on public_slug, which the Object.assign merge always preserves; the
-      // reload below is what fixes it. This is plain cache hygiene.)
+      // reload below is what fixes it.)
+      // ⚠ NOT ONLY CACHE HYGIENE SINCE 6e (the ledger-leak cure): `gallery_share_dm` here comes
+      // back to this dialog as the prop `galleryShareDm`, the row's SAVED switch, by which the
+      // share hook freezes a refresh or a mode change and clamps curate Done
+      // (useGalleryShareControls.js :: savedShareDm). Without it, "untick, Save gallery details,
+      // Refresh snapshot now" would store a DM-wide copy under a switch just saved off. Pinned by
+      // tests/components/shareToGalleryHeldCopy.test.jsx (R14).
       updateSavedSettlement?.(saveId, {
         gallery_description: description,
         gallery_title: title,
