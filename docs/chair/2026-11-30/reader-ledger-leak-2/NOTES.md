@@ -867,3 +867,46 @@ marked-empty veil); the party link's fallback calls it; `CampaignWorldView.jsx` 
   `power.criminalUnderside`); **6m** (m1: curate "Done" clamps by the row's saved switch, and 6e's cache patch pinned or the
   hook holds the switch; m2: the arms no test holds: R29, R28, R33, R34, R21, R31; the equivalents listed with why);
   **6k** (the two helpers out of the eager `userEdits.js`); **6f** (the owner's note); **6s** LAST (what is still over).
+
+## 13:40 to 13:49 UTC: (3) FINISHED: EVERY DEFINER FUNCTION A NON-OWNER MAY EXECUTE, CALLED (tool `b5-all-definers.mjs`); AND F6, WHICH IS NOT THE LEAK AND NOT THE CURE (sent to the chair alone at 13:49)
+Master's chain 001 to 203, then the cure's 204 as a file, under my scaffold (`sqlkit.mjs`: Supabase's stock
+`alter default privileges in schema public grant all on functions to anon, authenticated, service_role`). The owner holds a
+PUBLIC town (with a DM-wide frozen copy and the switch off), an UNLISTED town and a PRIVATE town, each edited and carrying
+sentinels. ALL 246 definer functions of `public` that anon or authenticated may then execute are called, as ANON and as a
+signed-in NON-OWNER, with arguments built from their own signatures (the owner's id where an argument names a user; his
+private town's id for any other uuid; the public slug): 472 calls, each alone in a transaction that is rolled back, every
+table of `public` hashed before and after.
+
+- **WHAT THEY ANSWER (the brief's item (3)): 231 calls answer, 241 are refused or fail on my arguments ("not authorized" 31,
+  "not authenticated" 27, "Not found or not owned by caller" 9, "service role required" and "service-role only" 14, …). NOT
+  ONE ANSWER HOLDS A MARKED ORIGINAL, AN `originalValue` OR `editedAt` KEY, A DM SENTINEL, A `secret` KEY OR THE PRIVATE
+  TOWN.** `get_gallery_dossier` (405,997 bytes) and `import_gallery_dossier` carry the DM's CURRENT typed words and nothing
+  else of his; the tiles carry no word of the record.
+- **F6: WHAT THEY WRITE.** Under those default grants a migration that says only `revoke all on function … from public;
+  grant execute … to service_role;` leaves anon's own grant standing (the revoke takes PUBLIC's entry, not anon's). Where
+  the body checks no caller, anon runs it:
+
+| function, called AS ANON (and as any signed-in user) with ANOTHER user's id | what it wrote | its migration |
+|---|---|---|
+| `handle_premium_downgrade(target_user)` | `profiles.tier` to `free`; EVERY town of that user to `access_state = 'inactive_plan'` with a purge date three months on (its answer: `"inactive_count": 3`); the same for his maps | 023, 024 |
+| `claim_free_narrative(p_user)` | `profiles.free_narrative_claimed_at`: that user's free first narrative is spent | 118 |
+| `reserve_ai_spend(p_user, …)`, `consume_ai_generate_rate_limit(p_user, …)`, `claim_ai_request(p_user, …)`, `_consume_action_rate_limit(p_uid, …)` | that user's AI spend cap, rate limits and request claims | |
+| `consume_recovery_rate_limit(p_ip, p_email, …)`, `consume_email_rate_limit`, `consume_dossier_verify_rate_limit`, `consume_token_bucket`, `ingest_check_rate` | any bucket, by an email or a key of the caller's choosing | |
+
+  (`bump_public_view`, and a signed-in user's own `update_display_name`, `update_profile_names`, `surveyor_settings_set`,
+  write too: by design.) The purge functions (`purge_expired_plan_inactive_assets`, `…_settlements`: the same short revoke,
+  no caller check) answered and wrote nothing here: no row had expired.
+- OWNER IDS ARE PUBLIC: `_gallery_public_tile_rows` serves `s.user_id as owner_id` on every tile.
+- THE NEWER SERVICE FUNCTIONS REFUSE INSIDE ("service role required (got: anon)", "… is service-role only"): the class is the
+  older ones that trust the grant alone. 89 migrations use the short form, 31 the form `from public, anon, authenticated`
+  (204's own helpers among them: b0 showed anon NO on all seven). `tests/lint/migrationGrantPosturePin.test.js` itself
+  states the short form as sufficient.
+- **CONFIRMED under the scaffold. ON PRODUCTION: UNVERIFIED.** What says the stock grants are there: migration 057 revoked
+  `account_is_active` from public and granted it to `authenticated` only; migration 087 records, of that very function,
+  "service_role works today via Supabase's default privileges". The default that reaches service_role reaches anon.
+  THE CHECK, read-only, one paste (true = open):
+  `select proname, has_function_privilege('anon', oid, 'execute') from pg_proc where pronamespace = 'public'::regnamespace
+  and proname in ('handle_premium_downgrade', 'claim_free_narrative', 'reserve_ai_spend');`
+  THE CURE IF TRUE, one line a function, safe at once (their callers are the service-role edge functions):
+  `revoke execute on function public.handle_premium_downgrade(uuid) from anon, authenticated;`
+- No earlier review in the tree records this (the 2026-07-15 review speaks of this function's idempotency only).
