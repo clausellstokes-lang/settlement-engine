@@ -1,0 +1,28 @@
+// usage: node legacyprobe2.mjs <worktree>  -> why the legacy saves hold few quotes: outcomes, cards and lawful speakers a save
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+const wt = process.argv[2];
+const imp = (p) => import(pathToFileURL(join(wt, p)).href);
+const { normalizeSettlement } = await imp('src/domain/normalizeSettlement.js');
+const { voicePlanOf } = await imp('src/domain/voices/voicePlan.js');
+const { isLawfulSpeaker } = await imp('src/domain/voices/cardsOf.js');
+const dir = join(wt, 'tests/fixtures/legacy-saves');
+const out = {}; const perFile = {};
+for (const f of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+  const list = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+  const agg = { saves: 0, npcs: 0, lawful: 0, noId: 0, noName: 0, cards: 0, quotes: 0, tiers: {}, outcomes: {}, kinds: {}, floor: 0, labels: [] };
+  for (const entry of list) {
+    const s = normalizeSettlement(entry.settlement || entry.data || entry);
+    const plan = voicePlanOf(s, { audience: 'owner' });
+    agg.saves += 1; agg.npcs += (s.npcs || []).length; agg.lawful += (s.npcs || []).filter((p) => isLawfulSpeaker(p)).length;
+    agg.noId += (s.npcs || []).filter((p) => !String(p?.id || '').trim()).length; agg.noName += (s.npcs || []).filter((p) => !String(p?.name || '').trim()).length;
+    agg.cards += plan.cards.length; agg.quotes += plan.quotes.size;
+    const t = String(s.tier || s.config?.settType || '?'); agg.tiers[t] = (agg.tiers[t] || 0) + 1;
+    for (const c of plan.cards) agg.kinds[c.kind] = (agg.kinds[c.kind] || 0) + 1;
+    for (const o of plan.outcome.values()) { const k = o.startsWith('silent:') ? o : o; agg.outcomes[k] = (agg.outcomes[k] || 0) + 1; if (o === 'quote:floor') agg.floor += 1; }
+    if (agg.labels.length < 4) agg.labels.push(String(entry.label || entry.name || '').slice(0, 50));
+  }
+  perFile[f] = agg;
+}
+console.log(JSON.stringify(perFile, null, 1));

@@ -1,0 +1,39 @@
+// usage: node legacyprobe.mjs <worktree>   (a reader's probe; nothing is written into the repository)
+// Every committed legacy save (tests/fixtures/legacy-saves/*.json) is normalized as the app normalizes a loaded save and
+// planned for the owner: does the planner throw, how many quotes, is every signer a lawful speaker present on the record,
+// does the exporter's map equal the plan less the liar, and is a reader's plan empty.
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+const wt = process.argv[2];
+const imp = (p) => import(pathToFileURL(join(wt, p)).href);
+const { normalizeSettlement } = await imp('src/domain/normalizeSettlement.js');
+const { voicePlanOf, printedQuotesOf } = await imp('src/domain/voices/voicePlan.js');
+const { isLawfulSpeaker } = await imp('src/domain/voices/cardsOf.js');
+const dir = join(wt, 'tests/fixtures/legacy-saves');
+let n = 0, threw = 0, quotes = 0, unlawful = 0, absent = 0, mapDiff = 0, readerQuotes = 0, withQuotes = 0, liars = 0; const statuses = {}; const errs = [];
+for (const f of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+  const list = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+  for (const entry of list) {
+    n += 1;
+    const raw = entry.settlement || entry.data || entry;
+    try {
+      const s = normalizeSettlement(raw);
+      for (const p of (s.npcs || [])) { const st = String(p?.status ?? '(none)'); statuses[st] = (statuses[st] || 0) + 1; }
+      const plan = voicePlanOf(s, { audience: 'owner' });
+      const byId = new Map((s.npcs || []).map((p) => [String(p.id), p]));
+      if (plan.quotes.size) withQuotes += 1;
+      for (const q of plan.quotes.values()) {
+        quotes += 1; if (q.liar) liars += 1;
+        const p = byId.get(q.speaker.id);
+        if (!p) absent += 1; else if (!isLawfulSpeaker(p)) unlawful += 1;
+      }
+      const map = printedQuotesOf(s, {});
+      const want = [...plan.quotes.values()].filter((q) => !q.liar).length;
+      if (Object.keys(map).length !== want) mapDiff += 1;
+      readerQuotes += voicePlanOf(s, { audience: 'reader' }).quotes.size + voicePlanOf(s, {}).quotes.size;
+    } catch (e) { threw += 1; errs.push(`${f} ${entry.label || entry.name || n}: ${String(e?.message).split('\n')[0].slice(0, 160)}`); }
+  }
+}
+console.log(JSON.stringify({ saves: n, threw, withQuotes, quotes, liars, signerAbsentFromRecord: absent, signerNotLawful: unlawful, exporterMapNotPlanLessLiar: mapDiff, readerQuotes, npcStatuses: statuses }, null, 1));
+for (const e of errs.slice(0, 8)) console.log('THREW', e);

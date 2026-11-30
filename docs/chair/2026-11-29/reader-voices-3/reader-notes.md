@@ -865,3 +865,55 @@ survivors. No red is a timeout (each failing title read: its rule's own case).
   all five (OutputContainer mounted with a rite in the store, the rite's own card speaking: C dp-city-4 is the town where it
   does; each export button clicked with a rite in the store, the option bag pinned); two unit cases would leave three open.
   I plant all five on the builder's tip either way.
+
+## 28. THE QUOTES IN A REAL BROWSER, AND UNDER THE LOCALE JOB's LOCALE (written 09:12 UTC 2026-11-30; CONFIRMED)
+Neither was ever checked (the earlier finals' "NOT CHECKED: a real browser").
+- A REAL BROWSER (`tools/rv4-voices.probe.spec.js.txt`: an untracked spec in `/home/user/wt/je2e/e2e`, run through the same
+  wrapper as section 26; the join's own dev server in its `e2e` mode; Chromium 158; 09:10 to 09:11 UTC; exit 0, 2 passed):
+  a town generated as the anonymous hero generates one (`flow-a`'s own steps), each of the dossier's 8 groups and their
+  sub-tabs clicked (39 a width), every visible `card-voice` read.
+  | | 1280 px (Ráðland, a town, in a crisis) | 375 px (Aristochori, a town) |
+  |---|---|---|
+  | quotes shown | 7: Institutions 2, Power 2, NPCs 3 | 4: Institutions 2, Power 1, History 1 |
+  | the quote and its byline | italic 11 px; byline 10 px, on its own line, "Name, role", no dash | italic 14 px; byline 12 px (the phone floor) |
+  | a slot past the right edge; the page scrolling sideways | 0; no | 0; no (slots 287 to 323 px wide) |
+  | console errors and page errors | 0 | 0 |
+  | the liar | the Mills card: “Prices here are fair because the stock is bought fair.” Eivor Eindriðason, the miller, with the DM line "In truth, some of the stock is stolen or smuggled and sold on through the house." | none on this town |
+  The nine voices modules load when the dossier mounts (the dev server serves each file; the built chunk's laziness is the dist
+  tests' and stays the predecessor's CONFIRMED). The words, as printed: “Petitioners learn not to complain where they can be
+  overheard.” (Dag Magnusson, the magistrate); “Not everyone on our side wants to say so openly.” (the master weaver);
+  “Weddings here bring everyone out, even the grumblers.” (Irene Doukas, the dean); “People wait longer and pay more for the
+  same things.” (the granary reeve). A READING, not a finding: “Folk here count themselves lucky to still have the work.”
+  printed twice in two towns, once signed by an abbot on the Monastery's card (`SAID.inst.any-crisisunmarked.8`): true of a
+  house in a crisis, plain of a monastery; for the writers' list with READER VOICES 2's item 16.
+  LIMIT: two towns, one browser, the anonymous owner's page; the shared page and the player view are held by the tests
+  (voicesShareSilent, voicesVeil) and by section 21's 3,300 hashes, not by this look.
+- THE LOCALE JOB's ENVIRONMENT (`LANG=tr_TR.UTF-8 LC_ALL=tr_TR.UTF-8 TZ=Pacific/Chatham`, the job's own three variables; node
+  then reports locale tr-TR and zone Pacific/Chatham, and `localeCompare` orders "cçıiz" where en-US orders "cçiız"): the
+  voices' 19 test files outside `tests/build` and `powerStrata.test.jsx`, one run through `gate-tail` at ae67d51a5 (09:07 to
+  09:08 UTC): exit 0, 226 of 226. The plan's pinned quotes and speakers do not move with the locale or the zone. (The CI job
+  itself runs a fixed list of golden suites, the line's own red; no voices file is on it.)
+
+## 30. OLD SAVED TOWNS: THE PLANNER NEVER THROWS ON THEM, AND THEY GAIN ALMOST NO QUOTE (written 09:13 UTC 2026-11-30; CONFIRMED; a reading, not a condition)
+`voicePlan.js`'s head says "VIEW TIME, NOTHING STORED: … a saved town gains its quotes". The repository's own saved towns
+(`tests/fixtures/legacy-saves`: 3 saves of April 2026, 66 of the people car's first version, 2026-11-07, eleven a size), each
+normalized as a loaded save is (`normalizeSettlement`) and planned for the owner at ae67d51a5 (`tools/rv4-legacyprobe.mjs.txt`,
+plain node, no test run):
+| | the 3 of April | the 66 of 2026-11-07 |
+|---|---|---|
+| the planner throws | 0 | 0 |
+| people; lawful speakers | 3; 0 (none holds an id) | 664; 33 |
+| cards; quotes | 19; 0 | 3,540; 33 (0 or 1 a town; 1 the liar's) |
+| a signer absent from the record, or not lawful | 0 | 0 |
+| the exporter's map differs from the plan less the liar | 0 | 0 |
+| a reader's plan holds a quote | 0 | 0 |
+- SO THE OWNER's PAGE AND THE EXPORT DO NOT BREAK ON AN OLD SAVE (no throw on 69 records of two old shapes), and no quote is
+  signed by anyone the record does not hold.
+- WHY SO FEW (READ, `cardPowers.js :: isHousePublic`): a speaker's house must be stamped public on the person's own card
+  (`veiled: false`); a person with no such record ("a pre-car card, a DM's person", the function's own words) is `none` and
+  fail-closed. 631 of the 664 people are `silent:not-lawful`. A born town of C or V holds about five quotes; these hold half
+  of one. It follows too that A PERSON THE DM ADDS BY HAND NEVER SIGNS A QUOTE.
+- NOT A CONDITION: the estate keeps no preserved data before launch (the operating standard's rule 38), and the fail-closed
+  veil is the ruled design (VOICES-CARDS' D). FOR THE CHAIR's LIST: the head's sentence is true of towns born since the houses
+  were stamped, and nearly empty of older saves; if the owner expects quotes on the towns he has already saved, they will be
+  sparse there.

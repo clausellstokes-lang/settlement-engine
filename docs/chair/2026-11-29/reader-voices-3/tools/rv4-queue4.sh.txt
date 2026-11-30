@@ -1,0 +1,14 @@
+#!/bin/sh
+# READER VOICES 4's third queue: the 34 red files (whole logs), the join then the line; then the type ratchets and eslint.
+S=/home/user/rv4
+for t in jtip line; do
+  cd /home/user/wt/$t && date -u > $S/logs/reds.$t.log
+  sh scripts/gate-tail.sh -n 12 npx vitest run $(cat $S/out/redfiles.txt) --maxWorkers=3 --reporter=default --reporter=json --outputFile=$S/out/reds.$t.json >> $S/logs/reds.$t.log 2>&1
+  echo "exit=$?" >> $S/logs/reds.$t.log; date -u >> $S/logs/reds.$t.log
+  cp "$(grep -o '/tmp/gate-tail\.[0-9]*\.log' $S/logs/reds.$t.log | tail -1)" $S/logs/reds.$t.full.log
+done
+cd /home/user/wt/jtip && date -u > $S/logs/types.join.log
+npm run -s typecheck:ratchet >> $S/logs/types.join.log 2>&1; echo "typecheck:ratchet exit=$?" >> $S/logs/types.join.log
+npm run -s typecheck:domain:strict >> $S/logs/types.join.log 2>&1; echo "typecheck:domain:strict exit=$?" >> $S/logs/types.join.log
+npx eslint src/ tests/ scripts/ >> $S/logs/types.join.log 2>&1; echo "eslint exit=$?" >> $S/logs/types.join.log
+date -u >> $S/logs/types.join.log; echo "exit=done" >> $S/logs/types.join.log
