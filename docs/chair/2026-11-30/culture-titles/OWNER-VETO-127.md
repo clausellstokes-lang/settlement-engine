@@ -1,0 +1,84 @@
+# POINT 127, CULTURE-TRUE TITLES: THE OWNER'S VETO LIST
+
+Every new printed word and line, as it prints, beside the old one. The cultures' own words (a Celtic priest's "Druid", an Arabic priest's "Imam", a Norse lord's "Jarl", germanic's Burgomaster) are untouched. These rows are only the culture-blind FALLBACKS.
+
+**How each row was ruled.** The owner's word of 2026-11-30 is "setting agnostic". The thirteenth chair ruled on TABLE-127.md (ruling 127-2, 10:16 UTC on 2026-11-30). Each row is the owner's to veto.
+
+## 1. FIRST, BY THE CHAIR'S ORDER: "Pastor"
+
+| old | new | where |
+|---|---|---|
+| **Connection: Pastor Robert Thomas** (the owner's own example of 2026-11-07, in `faceHonorifics.js`'s header) | **Connection: Priest Robert Thomas** (a woman: **Priestess**) | the village house of worship's face, on the Institutions card and the NPC card |
+
+The priest's old pool was Pastor, Father/Mother, Vicar and Reverend. On C + V, Vicar printed in 7.9% / 7.6% of towns; Pastor and Reverend printed in none. The new pool is one gendered form.
+
+## 2. THE HONORIFICS (display only; LANDED, U2)
+
+| old (as it printed) | new | the face |
+|---|---|---|
+| Connection: Vicar Wilhelmina Huber; Father X; Mother X | Priest X / Priestess X | the priest |
+| Father X / Mother X (the elder priest) | Elder Priest X / Elder Priestess X | the elder priest |
+| Connection: Father Abbot Zhu Lu; Mother Abbess Nada ibn Rushd | Abbot Zhu Lu; Abbess Nada ibn Rushd | the abbot |
+| Connection: Lord Abbot Ziyad al-Hassan; Lady Abbess Wajiha al-Tusi | Abbot / Abbess X, or Senior Abbot / Senior Abbess X | the senior abbot |
+| Connection: Bishop Sigurd Nidudsson; Lord Bishop X | Chief Priest X / Chief Priestess X | the bishop |
+| Connection: Dean Zayd al-Rahman | Senior Priest X / Senior Priestess X | the dean |
+| Connection: Hospitaller Ola al-Hassan; Brother/Sister Hospitaller X | Infirmarian X; Keeper of the Sick X | the hospitaller |
+| Connection: Goodman Donal MacQuarrie (a man who is a midwife) | Birth-Attendant X | the midwife (a woman stays "Midwife") |
+| Connection: Goodwife Thuraya al-Iraqi (the midwife's second form) | Birth-Attendant X | the midwife |
+| Goodman / Goodwife X (the eldest householder) | Householder X (or Elder X, as before) | the eldest householder |
+| Connection: Reeve X | Overseer X | the reeve |
+| Connection: Granary Reeve Narae Hayashi | Granary Keeper X (or Granger X, as before) | the granary reeve |
+| Connection: Peat-Reeve Manouel Alexios; Reeve X | Peat-Master X | the peat-reeve |
+
+## 3. THE FAITH TAB (display only; BUILT, waiting on one register ruling, U4)
+
+| old | new |
+|---|---|
+| A parish church keeps the faith in the village. | A house of worship keeps the faith in the village. |
+| Parish churches keep the faith in the town. | Houses of worship keep the faith in the town. |
+| A cathedral, parish churches and monasteries keep the faith in the city. | A great temple, houses of worship and monasteries keep the faith in the city. |
+| A great cathedral, parish churches and monasteries keep the faith in the metropolis. | A grand temple, houses of worship and monasteries keep the faith in the metropolis. |
+| The thorp has no church of its own; its people walk to the next village's parish church for the rites. | The thorp has no house of worship of its own; its people walk to the next village's house of worship for the rites. |
+| The thorp has no church of its own, and the siege keeps its people from the next village's parish church. | The thorp has no house of worship of its own, and the siege keeps its people from the next village's house of worship. |
+| No church building stands in the town, but the faith is organised here. | No house of worship stands in the town, but the faith is organised here. |
+| The faith's god and the church's name are yours to set. | The faith's god and the name of its house of worship are yours to set. |
+
+**Unchanged:** a DM's own house named "… Chapel" is still spoken "a chapel" (the DM's word).
+
+## 4. THE HOUSE NAMES (display seam; LANDED, U5)
+
+| old label | new label | the catalogue key (unchanged) |
+|---|---|---|
+| Cathedral | **Great temple** | Cathedral (10,000+ only) |
+| Great cathedral | **Grand temple** | Great cathedral |
+| Monastery or friary | **Monastic house** | Monastery or friary |
+| Lord's reeve | **Lord's overseer** | Lord's reeve |
+| Village reeve | **Village overseer** | Village reeve |
+
+**Two words differ from the chair's ruling, forced by the collision guard** (a label may never BE another house's name):
+- The chair's "Lord's steward" is a house of its own.
+- The chair's "Monastery" is a service row's name.
+
+**Three generators** write these labels into NPC goals at birth, and 199 of 1,800 births move. For example:
+- "Keep the accounts of the monastery or friary balanced, and show them to anyone who asks." becomes "Keep the accounts of the monastic house balanced, …".
+- "Find the great cathedral one more source of money." becomes "Find the grand temple one more source of money."
+
+## 5. THE INCOME ROWS (display seam; LANDED, U6a)
+
+| old | new |
+|---|---|
+| Church Tithes · Tithes, offerings, and fees for burial and sacramental services … | Temple Tithes · Tithes, offerings, and fees for burial and sacramental services … |
+| Church Tithes & Rents | Temple Tithes & Rents |
+
+## 6. PENDING THE CHAIR'S RULINGS (not built)
+
+| old | proposed new | unit |
+|---|---|---|
+| "…, the dean, leads its clergy" (the card's stored title, 900 towns); "the bishop", "the hospitaller", "the reeve", "the granary reeve", "the peat-reeve" | "the senior priest(ess)", "the chief priest(ess)", "the keeper of the sick", "the overseer", "the granary keeper", "the peat-master" | U3 (STOPPED: the birth's ripple) |
+| Church Council; Ecclesiastical Council; Council of Aldermen (power names, 526 printed shapes in 45 towns) | Temple Council; High Temple Council; Council of Notables | U6b |
+| stored prose: "the sexton keeps the roll…", "the region's highest prelate", "the garrison chaplain", "Scores of parishes…", "Every parish served", "said by the parish priest", "A parishioner confessed…", "ecclesiastical courts", "Consecrated earth ringing the church", "A full council governs the city: aldermen, …" | the grave-keeper; the highest priest; the garrison priest; congregations; every quarter served; said by a priest; a worshipper; religious courts; …the house of worship; councillors | 127c (one birth pass, after 127 and 127b; its wording table to the chair first) |
+| the office roles: Alderman, Lord Alderman, Burgomaster (outside germanic), Lord Burgomaster, Doge, Reeve (role), Lord Mayor | the culture's own word where its row holds one (U12); the rest proposed in TABLE-127.md §5 (iv) | 127b (U12) |
+
+## 7. KEPT, BY RULING (each the owner's to veto)
+
+These are kept as plain cross-faith or cross-culture English: Abbot, Abbess; Almoner; the foundling home's "Mother X" (a house-mother, not clergy); Bailiff; Mayor; monastery, monastic, monk, nun.

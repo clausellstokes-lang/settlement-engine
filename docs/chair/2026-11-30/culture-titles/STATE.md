@@ -1,26 +1,27 @@
-# CULTURE-TITLES 2 (the resuming seat, thirteenth chair session_01FbPLbfwr9Z4QGmaBvzwqyi): STATE at 09:39 UTC on 2026-11-30 (`date -u`)
+# CULTURE-TITLES 2: STATE at 11:47 UTC on 2026-11-30 (`date -u`). BUILDING 127 PROPER under the chair's ruling 127-2 (10:16 UTC)
 
-**Where it stands.** Steps 1–3 of the brief are DONE as documents; step 4 (the message `127 TABLE <sha>`) follows the U12 test arm. Then WAIT for the chair's ruling: build nothing. Nothing in `src/` or `tests/` changed. CONFIRMED (`git status`).
+## LANDED AND PUSHED (CONFIRMED: each red first, each mutant run and red, each pin re-pointed by meaning and named)
+- **U1, the red tests** (75a2b3356, 394022c68). Arm A: `tests/data/cultureTrueFallbacks.test.js`. Arm B: `tests/components/cultureTrueGrid.{owner,players}.test.jsx` plus `.shared.mjs`. The frozen words: `tests/helpers/cultureTrueWords.js`.
+  - Arm A was red at its base: 14 assertions.
+  - Arm B was red on the owner's page in 24/24 towns, and on the players' page in 16 towns plus 1 warm-up flake (since fixed).
+- **U2, the honorific pools** (6621eab35). 0 births. The mutant ("Vicar" restored) reds arm A (1).
+- **U5, the house-name seam** (89d87abda; its phone-floor pin is 09eb932d5).
+  - 199 births, all NPC goal text.
+  - Two words differ from the ruling, forced by the collision guard: "Lord's overseer" and "Monastic house".
+- **U6a, the income seam** (464e608a4). 0 births, 4 print sites.
 
-## DONE AND PROVEN (CONFIRMED = executed)
-- **The census**: `size-run.sh`, C 900 + V 900, 07:58–09:00 UTC, all four exit codes 0, 900 rows each; `census-analyze.mjs` into `CENSUS-TABLES.txt` and `CENSUS-SAMPLES.txt`. CONFIRMED.
-  - 98.8% / 95.9% of owner's pages print some Christian or English word; 75.3% / 72.7% of players' pages.
-  - False hits found and corrected: Lent, the foundling home's "Mother", "Dhul-Nun".
-- **The neutral table**: `TABLE-127.md` §3, with the five open questions and a new Q-F (the stored clergy face titles). PROPOSALS.
-- **The ruling 127-1 (the chair, 08:05)**: the office roles go to 127b (U12). Measured in `TABLE-127.md` §5, `U12-MATCHERS.md` (33 matchers, 3 spot-checked) and `U12-DIFF.txt`:
-  - 758 / 1,800 births move;
-  - the ripple reaches 232 towns;
-  - a pre-law town moves 0 / 300 (all CONFIRMED).
-- **The scratch wiring**: a worktree in the session scratchpad (never pushed), `castPowers.js:436` under `seatsByHolder`.
+## BUILT, NOT COMMITTED, waiting on a ruling
+- **U4, the Faith tab.** `faithReading.js` and `registeredWords.js`, plus 8 re-pointed pins and a new spare test. Green except the presumed-things register: 4 stale rows and 3 fresh re-worded lines, which the door will not bank. A by-hand bank was asked of the chair at about 11:15.
 
-## RUNNING / PENDING
-- **The U12 test arm: DONE (10:06 UTC).** `U12-TESTS.txt`: 7 assertions in 4 files red on the wired tree only (castPowers 2, representatives 1, seatHolder 1, seatChainHolder 3). CONFIRMED. 115 named test files were run on both trees. Today's tree reds 18 of them already (32 tests), all goldens or pinned-corpus tests ("525 of 525 rows differ"; "41 of 41 golden rows moved").
-  - The golden master fixture was last recorded on 2026-11-19 (a7a25bd39); the generators have changed since (7cf78d72f, 2026-11-28).
-  - So the lane's goldens are stale pending the owner's signed door: pre-existing, NOT repaired, NOT re-recorded.
-  - Next: send the chair `127 TABLE <sha>`, then WAIT.
+## STOPPED / ASKED
+- **U3, the mint forms (Q-F): STOP.**
+  - 984 births move, as predicted, but 551 towns move BEYOND the phrase.
+  - Cause: birth matchers read `card.role` ("priest" scores +10 in `npcStructure.js:517`; `crisisCast.js`; `roleCategory.js`).
+  - The patch is in the scratchpad (`u3-mintforms.patch`). Options a1–c were sent; I recommend a1.
+- **U6b, the government names.** They print in 526 line shapes in 45 towns. I recommend a key rename at birth with aliases (g1). Sent at 11:45.
 
-## THE VERY NEXT STEP
-The message to the chair, then WAIT for the ruling. Build nothing.
+## NEXT
+Arm B on the current tree (running). The chair's three rulings. Then: goldens named, first paint against b340f50a0, `TIP? 127 <sha>`.
 
 ---
 
