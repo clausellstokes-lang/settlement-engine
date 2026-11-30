@@ -21,7 +21,10 @@ printed forms swapped for the new name's; run where P's said form is P itself).
   (Noble Coalition) II II": the said form, "Crown Creditors", found inside the whole name just written).
 - The 293 "back" failures outside "Old P": 291 are one shape, "Military/Guard" back from any containing name leaving the
   tension's party roster "The Guard/Guard"; 2 are the bracket name above.
-- V: running (the full line run continues; the person-rename seat's own measure: V 5,668 of 6,416).
+- V, all 900 births, 3,208 powers (CONFIRMED, ended 15:05 UTC): 12,356 containing renames, 8,959 written twice (100,044
+  leaves, 737 towns), 2,819 not back; by shape (renames / twice / not back): Old P 3,208 / 2,495 / 2,495; P II 3,208 / 2,159
+  / 112; P of T 3,208 / 2,159 / 112; The P 2,732 / 2,146 / 100. Neutral 3,208, 0 not back. Oracle wrong 8,953.
+- Rows: `results/u1-line-08bbea4e7.jsonl.gz`.
 
 ## THE CAUSE (CONFIRMED by the cure's red and green): `factionRename.js :: substituteName` runs the article inside a sentence,
 the article at its head, the whole name and the said form IN SEQUENCE over one text; each later pass finds the old name in
