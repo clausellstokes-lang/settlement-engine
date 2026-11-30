@@ -35,6 +35,19 @@ of its own), each tree births its own records. Errors 0 on all four runs. The an
 - the most-printed sentences, C join (towns that print it): "More people join us every season." 32; "Some in charge are watching us more closely lately." 31; "The older ones are proud of how keen the young ones are." 30
 - the most-printed sentences, V join (towns that print it): "The ones in charge are teaching the next ones the work." 28; "We pay as much as anyone and get no say." 26; "The older ones are proud of how keen the young ones are." 26
 
+## AT THE MERGE OF THE LANDED LINE (b340f50a0: 124c and the survey; merge 7899fea82; CONFIRMED)
+- NO VOICE MOVES: the plan probe on all 1,800 rows of the merged tree (at 9655a2b32) against this file's join runs above: 0 towns,
+  0 quotes, 0 speakers, 0 outcomes, 0 words or bylines moved (errors 0). So the measures above and the sample below stand
+  unchanged; only the sample's bylines were re-rendered (R3-8).
+- THE PDF RECORD (the chair's ruling of 04:44 UTC): the PDF plans on printRecordOf(normalizeSettlement(s)) since the survey; on
+  the sixty towns of the sample its quotes equal the screen's (413, 0 differ), so it is left as it is, and
+  `tests/pdf/cardVoicePdfSample.test.jsx` (53b0c2bd0) holds it through the real exporter.
+- THE SHARE: voicesShareSilent 5, voicesVeil 3 (no quote on the shared page or the player view); the survey's shared-page files
+  publicProseEquality 429, publicProse 10, institutionDescSharedPage 8, samenessHideablePublicWave 2: green on the merged tree.
+- The three checks, each red named against b340f50a0 (the same file run there): tests/lint whole 3 files | 4 cases, identical;
+  the walker 24 | 24 on both; tests/build under VERIFY_DIST 13 reds, the same cases on both (the first paint against the line:
+  Brotli +150 B, gzip -15 B, raw +2 B; the budgets are the owner's).
+
 ## THE VOICES' TESTS ON THE JOIN (CONFIRMED; each file run ALONE at 8d432eeb5's tree, the probes set aside)
 Every one exit 0: CardVoice 4, cardVoiceSession 2, cardVoiceSessionPlan 1, cardVoiceSites 7, powerStrata 13, powerTabSupport 19,
 powerTabLadder 3, voicesOnlyInTheSlot 3, voicesShareSilent 5, voicesLines 14, cardWordsMore 17, voicePlan 123, voicesIneligible
