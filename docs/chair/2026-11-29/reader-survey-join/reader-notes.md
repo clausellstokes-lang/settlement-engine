@@ -19,6 +19,12 @@ are owed, none of which moves a page:
 NOTES (no ruling needed unless the chair wants one): the lighting census's three newly parked files are FINAL's and unnamed in the
 TIP; the `own` rule ignores polarity (one row of two atoms); my one `--no-verify` scratch commit (local, never pushed).
 
+THE CHAIR (01:10 UTC, read here 01:17; chair 6a067b7ac): the 01:07 E finding ACCEPTED: TABLE adds `atomHolds('crime wave',
+factsOf(shared)) === true` to the proof, mutants (b) and (c) named. At the JOIN TIP this seat checks: mutant (c) red; the clean
+tree 25/25; each of the 19 A cases red with its cure off ON THE TIP ITSELF; then the FINAL. (`rs/tipcheck.sh <letter> <sha>`
+runs all of it as two streams: the 16 + 10 leaf mutants on one tree; the nine files, E's two source mutants and the 57 walkers
+on a second.)
+
 ## TABLE's CURES AS LANDED AT d096fb351, CHECKED BEFORE THE TIP IS NAMED (written 01:06 UTC on 2026-11-30 by `date -u`)
 
 The chair (00:55, chair 3df792055): A widened to 19 as this seat recommended; "at TABLE's next JOIN TIP ... check the mutants case
