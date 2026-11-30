@@ -120,8 +120,14 @@ const SEED_ALPHABET = '0123456789abcdefghijklmnopqrstuvwxyz';
  * Characters of HOST ENTROPY in a minted seed. Exported so its mirrors DERIVE it — a test
  * that restates a width is the writer/reader spelling-drift class this estate has been
  * bitten by twice.
+ *
+ * THIRTEEN, ABOUT 67 BITS ("7a" of the ledger-leak cure, the chair's SEED-ORACLE ruling): a
+ * served town's id is a hash of its seed and a born town regenerates from the served id and
+ * config, so a seed a reader can guess hands back every original a DM typed over. Six
+ * characters (about 31 bits beyond the mint time) fall to a first-step replay in hours of one
+ * core; thirteen make the minted seed the wall. Minting only: no existing seed's stream moves.
  */
-export const SEED_ENTROPY_LEN = 6;
+export const SEED_ENTROPY_LEN = 13;
 
 /**
  * Characters of PER-MILLISECOND SEQUENCE in a minted seed, spelled between the wall-clock
@@ -149,7 +155,7 @@ export const SEED_ENTROPY_LEN = 6;
  *
  * ACROSS PROCESSES the sequence is per-module-instance, so two workers minting in the same
  * millisecond fall back to the entropy comparison. That is unchanged from before and is why
- * the entropy stays six characters wide rather than being traded for counter width.
+ * the entropy is never traded for counter width.
  */
 export const SEED_SEQUENCE_LEN = 3;
 
