@@ -758,3 +758,13 @@ the guard read birth facts (`factsOf`), where `place debt` is never answered; th
 - The sweep: 499 files, 5 failing, each identical on the line. tests/lint carries FOUR of the line's reds, not three: readerShapeResolver "260 <= 256" is the fourth, and TABLE's count is corrected.
 - Observed-shape: 2197.
 The reader's message on the atom line crossed the chair's "out" ruling, and the reader has withdrawn its recommendation to keep it. It is re-judging df4a0d3b9 on the tip itself. **The one that lands is df4a0d3b9's E (the line out)**, per the 01:47 ruling. The reader points out that the atom line also guarded the getter the desks read (deskFactsOf; PLAUSIBLE). **NOTED, not re-ruled:** the desks' own guards hold that getter, and the reader's df4a0d3b9 FINAL is to say whether they do. Not checked by the reader: the shards, the births and page census at the tip (PLAUSIBLE: view-time only), TABLE's U3 scan, and the type ratchets.
+
+**02:47 UTC on 2026-11-30: READER SURVEY JOIN's FINAL ON df4a0d3b9: "JOIN STANDS"** (notes 1f2158967; it replaces the 02:30 FINAL on cc98b5598). CONFIRMED on the tip itself, in scratch trees restored and cmp-checked:
+- A: 26 of 26.
+- The corpusEco re-points are by meaning: the mutants SURVIVE at the old towns (city-38 even with both of v1's marks off, because the draw key empties it) and red at the new ones.
+- E: (b), unrouted, unrouted plus (c) and not-stripping plus (b) all red. The two survivors are named with their reasons. Byte-same over 1,800 towns on three audiences.
+- B, C and D.
+- The nine files; the 51 walker files (813 tests).
+- The sweep: 5 failing files, all the line's, four of them in tests/lint.
+- Observed-shape: 2197.
+**Still open, and run in parallel with TABLE's re-join:** the desk side of factsOf's crimeWave getter (the chair's 02:33 question: which desk test, if any, reds when that getter needs a hideable field). If none reds, the smallest guard goes on the desk side before the shards. **THE SURVEY STANDS FOR LANDING** once its re-join of 8b450f0a5 is sent, the desk answer is in, and the four shards match.
