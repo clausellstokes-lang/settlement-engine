@@ -1,0 +1,139 @@
+[gate-tail] start:  19:09:56 up 1 min,  0 user,  load average: 0.02, 0.01, 0.00 · cores: 4
+
+ RUN  v4.1.8 /home/user/settlement-engine
+
+ ❯ tests/store/powerRenameNameWhole.test.jsx (5 tests | 5 failed) 2583ms
+     × C dp-hamlet-66: "The Independent Bloc" renamed "Ashen Hand" 338ms
+     × C dp-city-39: "The Mages' Compact" renamed "Q" 353ms
+     × C dp-hamlet-2: "The Highborn Circle" renamed "Ashen Hand" 314ms
+     × C dp-hamlet-66: "The Independent Bloc" renamed "Military/Guard" 313ms
+     × C dp-hamlet-66: "The Independent Bloc" renamed "Zyx/Quorum" 315ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/store/powerRenameNameWhole.test.jsx > (a) the narrated page prints the typed name > C dp-hamlet-66: "The Independent Bloc" renamed "Ashen Hand"
+AssertionError: the AI copy: expected [ …(7) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   ".powerStructure.factions[0].faction: The Ashen Hand",
++   ".powerStructure.conflicts[0].parties[0]: The Ashen Hand",
++   ".npcs[0].institution.key: The Ashen Hand",
++   ".npcs[0].memberships[0].power: The Ashen Hand",
++   ".conflicts[0].parties[0]: The Ashen Hand",
++   ".stress.cast.stakes[0].factionId: The Ashen Hand",
++   ".stressors.cast.stakes[0].factionId: The Ashen Hand",
++ ]
+
+ ❯ tests/store/powerRenameNameWhole.test.jsx:82:60
+     80|       const rec = born[seed];
+     81|       const { copy, record } = await renameNarrated(rec, from, to);
+     82|       expect(notTyped(rec, copy, from, to), 'the AI copy').toEqual([]);
+       |                                                            ^
+     83|       expect(notTyped(rec, record, from, to), 'the record').toEqual([]…
+     84|       const { container } = render(<PowerTab powerStructure={copy.powe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/store/powerRenameNameWhole.test.jsx > (a) the narrated page prints the typed name > C dp-city-39: "The Mages' Compact" renamed "Q"
+AssertionError: the AI copy: expected [ …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   ".powerStructure.factions[5].faction: The Q",
++   ".powerStructure.factions[5].name: The Q",
++   ".npcs[6].memberships[0].power: The Q",
++   ".npcs[19].memberships[0].power: The Q",
++   ".stress.cast.stakes[5].factionId: The Q",
++   ".stressors.cast.stakes[5].factionId: The Q",
++ ]
+
+ ❯ tests/store/powerRenameNameWhole.test.jsx:82:60
+     80|       const rec = born[seed];
+     81|       const { copy, record } = await renameNarrated(rec, from, to);
+     82|       expect(notTyped(rec, copy, from, to), 'the AI copy').toEqual([]);
+       |                                                            ^
+     83|       expect(notTyped(rec, record, from, to), 'the record').toEqual([]…
+     84|       const { container } = render(<PowerTab powerStructure={copy.powe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/store/powerRenameNameWhole.test.jsx > (b) the record's tension roster takes the typed name > C dp-hamlet-2: "The Highborn Circle" renamed "Ashen Hand"
+AssertionError: expected [ 'Headman\'s Authority', …(2) ] to include 'Ashen Hand'
+ ❯ tests/store/powerRenameNameWhole.test.jsx:100:28
+     98|     expect(roster(rec)).toContain('The Highborn Circle');
+     99|     const { record } = await renameNarrated(rec, 'The Highborn Circle'…
+    100|     expect(roster(record)).toContain('Ashen Hand');
+       |                            ^
+    101|     expect(notTyped(rec, record, 'The Highborn Circle', 'Ashen Hand'))…
+    102|   }, HEAVY);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/store/powerRenameNameWhole.test.jsx > (c) a typed name with a slash is written as typed in a name field > C dp-hamlet-66: "The Independent Bloc" renamed "Military/Guard"
+AssertionError: the AI copy: expected [ …(7) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   ".powerStructure.factions[0].faction: The Guard",
++   ".powerStructure.conflicts[0].parties[0]: The Guard",
++   ".npcs[0].institution.key: The Guard",
++   ".npcs[0].memberships[0].power: The Guard",
++   ".conflicts[0].parties[0]: The Guard",
++   ".stress.cast.stakes[0].factionId: The Guard",
++   ".stressors.cast.stakes[0].factionId: The Guard",
++ ]
+
+ ❯ tests/store/powerRenameNameWhole.test.jsx:110:78
+    108|       const rec = born['dp-hamlet-66'];
+    109|       const { copy, record } = await renameNarrated(rec, 'The Independ…
+    110|       expect(notTyped(rec, copy, 'The Independent Bloc', to), 'the AI …
+       |                                                                              ^
+    111|       expect(notTyped(rec, record, 'The Independent Bloc', to), 'the r…
+    112|       expect(copy.powerStructure.factions.map((/** @type {any} */ f) =…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/store/powerRenameNameWhole.test.jsx > (c) a typed name with a slash is written as typed in a name field > C dp-hamlet-66: "The Independent Bloc" renamed "Zyx/Quorum"
+AssertionError: the AI copy: expected [ …(7) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   ".powerStructure.factions[0].faction: The Zyx",
++   ".powerStructure.conflicts[0].parties[0]: The Zyx",
++   ".npcs[0].institution.key: The Zyx",
++   ".npcs[0].memberships[0].power: The Zyx",
++   ".conflicts[0].parties[0]: The Zyx",
++   ".stress.cast.stakes[0].factionId: The Zyx",
++   ".stressors.cast.stakes[0].factionId: The Zyx",
++ ]
+
+ ❯ tests/store/powerRenameNameWhole.test.jsx:110:78
+    108|       const rec = born['dp-hamlet-66'];
+    109|       const { copy, record } = await renameNarrated(rec, 'The Independ…
+    110|       expect(notTyped(rec, copy, 'The Independent Bloc', to), 'the AI …
+       |                                                                              ^
+    111|       expect(notTyped(rec, record, 'The Independent Bloc', to), 'the r…
+    112|       expect(copy.powerStructure.factions.map((/** @type {any} */ f) =…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  19:10:04
+   Duration  12.20s (transform 3.64s, setup 111ms, import 5.43s, tests 2.58s, environment 3.94s)
+
+[gate-tail] end:  19:10:17 up 1 min,  0 user,  load average: 0.38, 0.09, 0.03
