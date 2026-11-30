@@ -185,7 +185,8 @@ export function sharedTraditionRowsOf(settlement) {
       name: String(rec.name ?? ''),
       element: String(rec?.coreMotif?.element ?? ''),
       chip: motifChipOf(rec),
-      when: calendarLineOf(rec, plan.get(String(rec.id ?? '')) ?? null),
+      // the shared set carries no DM's rite (none is passed), so every row here has a window and a line
+      when: calendarLineOf(rec, plan.get(String(rec.id ?? '')) ?? null) ?? '',
       text: described ? described.text : '',
     };
   });
