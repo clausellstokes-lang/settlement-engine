@@ -1,0 +1,30 @@
+corpus	seed	page	view	move	class	line (canon: §P<i> = the power's old and new name)
+C	dp-town-108	owner	PDF/crisis	GONE	THE NAME ITSELF: a plural born name's number or possessive (stake atOddsMany, §P' -> §P's); Foundry's markdown escapes	stake":"atOddsMany
+C	dp-town-144	owner	Systems/Power	CAME	IDENTITY JOIN (K8's inventory class, the ids' cure): a power born with its house's name ("Merchant oligarchy") is no longer ambiguous with the house once renamed, so the mention linker makes its name a door (a bare §P line)	§P2
+C	dp-town-144	owner	PDF/crisis	GONE	THE NAME ITSELF: a plural born name's number or possessive (stake atOddsMany, §P' -> §P's); Foundry's markdown escapes	stake":"atOddsMany
+C	dp-town-144	owner	PDF/crisis	CAME	THE NAME ITSELF: a plural born name's number or possessive (stake atOddsMany, §P' -> §P's); Foundry's markdown escapes	stake":"atOdds
+C	dp-town-144	share	Systems/Power	CAME	IDENTITY JOIN (K8's inventory class, the ids' cure): a power born with its house's name ("Merchant oligarchy") is no longer ambiguous with the house once renamed, so the mention linker makes its name a door (a bare §P line)	§P2
+C	dp-city-18	owner	Systems/Power	CAME	IDENTITY JOIN (K8's inventory class, the ids' cure): a power born with its house's name ("Merchant oligarchy") is no longer ambiguous with the house once renamed, so the mention linker makes its name a door (a bare §P line)	§P0
+C	dp-city-18	share	Systems/Power	CAME	IDENTITY JOIN (K8's inventory class, the ids' cure): a power born with its house's name ("Merchant oligarchy") is no longer ambiguous with the house once renamed, so the mention linker makes its name a door (a bare §P line)	§P0
+C	dp-city-66	owner	PDF/crisis	GONE	THE NAME ITSELF: a plural born name's number or possessive (stake atOddsMany, §P' -> §P's); Foundry's markdown escapes	stake":"atOddsMany
+C	dp-city-66	owner	PDF/crisis	CAME	THE NAME ITSELF: a plural born name's number or possessive (stake atOddsMany, §P' -> §P's); Foundry's markdown escapes	stake":"atOdds
+C	dp-city-126	owner	World/Traditions	CHANGED @104	UNATTRIBUTED	«rade. It is held at the market squares, in the keeping of §P0. Nothing brings Naglholm more than market taxes.» -> «rade. It is held at the market squares, in the keeping of §P1. Nothing brings Naglholm more than market taxes.»
+C	dp-city-126	share	World/Traditions	CHANGED @104	UNATTRIBUTED	«rade. It is held at the market squares, in the keeping of §P0. Nothing brings Naglholm more than market taxes.» -> «rade. It is held at the market squares, in the keeping of §P1. Nothing brings Naglholm more than market taxes.»
+C	dp-metropolis-12	owner	Systems/Power	CHANGED @80	THE NAME ITSELF: a plural born name's number or possessive (stake atOddsMany, §P' -> §P's); Foundry's markdown escapes	«hird in §P0 and holds a third share in §P3, and carries §P3' requests to the two above.» -> «hird in §P0 and holds a third share in §P3, and carries §P3's requests to the two above.»
+C	dp-metropolis-108	owner	PDF/crisis	GONE	THE NAME ITSELF: a plural born name's number or possessive (stake atOddsMany, §P' -> §P's); Foundry's markdown escapes	stake":"atOddsMany
+C	dp-metropolis-108	owner	PDF/crisis	GONE	A5 LIMIT: the door id stays on the name	doorId":"faction.the_§P9
+C	dp-metropolis-108	owner	PDF/crisis	CAME	THE NAME ITSELF: a plural born name's number or possessive (stake atOddsMany, §P' -> §P's); Foundry's markdown escapes	stake":"atOdds
+C	dp-metropolis-108	owner	PDF/crisis	CAME	A5 LIMIT: the door id stays on the name	doorId":"faction.§S9
+C	dp-metropolis-132	owner	PDF/crisis	GONE	THE NAME ITSELF: a plural born name's number or possessive (stake atOddsMany, §P' -> §P's); Foundry's markdown escapes	stake":"atOddsMany
+C	dp-metropolis-132	owner	PDF/crisis	CAME	THE NAME ITSELF: a plural born name's number or possessive (stake atOddsMany, §P' -> §P's); Foundry's markdown escapes	stake":"atOdds
+C	dp-metropolis-144	owner	Systems/Power	CHANGED @73	THE NAME ITSELF: a plural born name's number or possessive (stake atOddsMany, §P' -> §P's); Foundry's markdown escapes	«hird in §P0 and holds a large share in §P3, and carries §P3' requests to the two above.» -> «hird in §P0 and holds a large share in §P3, and carries §P3's requests to the two above.»
+V	dp-town-108	owner	PDF/crisis	GONE	THE NAME ITSELF: a plural born name's number or possessive (stake atOddsMany, §P' -> §P's); Foundry's markdown escapes	stake":"atOddsMany
+V	dp-town-108	owner	PDF/crisis	CAME	THE NAME ITSELF: a plural born name's number or possessive (stake atOddsMany, §P' -> §P's); Foundry's markdown escapes	stake":"atOdds
+V	dp-town-120	owner	Systems/Power	CAME	IDENTITY JOIN (K8's inventory class, the ids' cure): a power born with its house's name ("Merchant oligarchy") is no longer ambiguous with the house once renamed, so the mention linker makes its name a door (a bare §P line)	§P0
+V	dp-town-120	share	Systems/Power	CAME	IDENTITY JOIN (K8's inventory class, the ids' cure): a power born with its house's name ("Merchant oligarchy") is no longer ambiguous with the house once renamed, so the mention linker makes its name a door (a bare §P line)	§P0
+V	dp-town-144	owner	PDF/crisis	GONE	THE NAME ITSELF: a plural born name's number or possessive (stake atOddsMany, §P' -> §P's); Foundry's markdown escapes	stake":"atOddsMany
+V	dp-town-144	owner	PDF/crisis	CAME	THE NAME ITSELF: a plural born name's number or possessive (stake atOddsMany, §P' -> §P's); Foundry's markdown escapes	stake":"atOdds
+V	dp-city-54	owner	PDF/crisis	GONE	A5 LIMIT: the door id stays on the name	doorId":"faction.the_§P2
+V	dp-city-54	owner	PDF/crisis	CAME	A5 LIMIT: the door id stays on the name	doorId":"faction.§S2
+V	dp-metropolis-132	owner	PDF/crisis	GONE	THE NAME ITSELF: a plural born name's number or possessive (stake atOddsMany, §P' -> §P's); Foundry's markdown escapes	stake":"atOddsMany
+V	dp-metropolis-132	share	Systems/Power	GONE	RULED (05:37): the shared page prints no leaderless line under a renamed stress power	↳It has no one leader: each cell knows only its own, and no one speaks for the whole.

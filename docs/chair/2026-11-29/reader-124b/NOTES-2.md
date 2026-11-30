@@ -268,6 +268,55 @@ On C, so far 16 towns of the partial run: a power born with its house's name ("M
   - the control names "Ashen oligarchy", "Merchant oligarchy Two" and "The Merchant oligarchy" all link.
 - This is the identity join of my first read, and the builder's class list omits it.
 
+### The gates at the tip (05:28 UTC, each read by its own exit code through gate-tail; CONFIRMED)
+- typecheck:ratchet: 0.
+- typecheck:domain:strict: 0.
+- check-observed-shape-readers: 0, on the unshallowed history.
+- check-writer-reach: 0.
+- wiring-census --check: 0.
+- eslint over the lane's 44 changed js files (8b450f0a5..b0df67792): 0.
+- tests/build under VERIFY_DIST=1: 13 failed by name at the line, at the row and at the tip, all three identical.
+
+### kind.sovereign and kind.claimant, the other direction (CONFIRMED; `tools2/r124b-sovclaim.jsx`)
+Every 5th birth of C and V (360). Every power was renamed TO a name holding a sovereign word and the claimant word ("The Royal <Adj>
+Claimant Compact"), with the seat planted vacant on both sides.
+- `sovereignOf` moved on 0 towns, owner's and served. 106 of the towns had no sovereign at birth, and none has one after.
+- The claimants of the vacant seat moved on 0 towns. None of the born towns had a claimant, and none has one after, though every name
+  now holds "Claimant".
+- So the new name is read nowhere.
+
+### The second coup of the coup arm, C (CONFIRMED)
+On 52 arms (11 births have no rival):
+- after the coup the seat holds no kind (born towns hold none);
+- after rename + rename it holds the full kind with `kind.form`;
+- none of the first rename's names is left on the record;
+- the second coup is the same as on the coup-only town on 52 of 52: kept or re-formed, the seat's row, the winner's row and the
+  re-formed label.
+
+### R4's blind spot, checked: does a renamed page print a power's born name? (`tools2/r124b-oldnames.jsx`)
+R4's canon maps the old and the new name to one token, so a stale born name would not count as a moved line. Every 30th birth of C and
+V; every line of the renamed owner's and shared pages holding a born name or its display forms as a whole word:
+- C (30 towns): only the common word "Guard" in "Guard assessment" (Systems/Defense) and "Guard hire" (Systems/Services). "Guard" is
+  also Military/Guard's display form. Beyond that, born names stand only inside house names, which the faction rename does not touch.
+- V (30 towns): the common word "Guard" on 9 towns; house names; and ONE REAL STALE NAME, V dp-metropolis-3 (CONFIRMED).
+  - Systems/Defense prints "Thieves' Guild (Powerful)" on the owner's AND the shared page after the power "Thieves' Guild" was renamed.
+  - The source is the stored string `economicState.safetyProfile.criminalInstitutions[1]`. It names the power: no house of that name
+    exists. The faction rename's cascade (`FACTION_RENAME_SURFACES`) does not rewrite it.
+  - It is PRE-EXISTING: the same at the line 8b450f0a5 (`tools2/r124b-stale.jsx`, run on both trees). So it is not 124b's kind; it is
+    the rename cascade's gap, and the Defense tab then contradicts the Power tab. For the chair to route.
+  - **THE CENSUS, all 1,800** (`results2/STALE-census-tip.txt`; `tools2/r124b-stale.jsx`). Every string leaf still holding a born
+    power name as a whole word, after every power is renamed. ON THE PUBLIC ROAD, beyond the houses' own names:
+    - `economicState.safetyProfile.criminalInstitutions[]`: C 18, V 33 towns ("Thieves' Guild Chapter", "Thieves' Guild
+      (Powerful)");
+    - `economicState.incomeSources[].source`: C 5, V 4 ("Thieves' Guild Revenue");
+    - `relationships[].tension`: V 1 (dp-city-32, "…the head of Council of Syndics's assets").
+
+    Owner-only: `simulationTrace[].causes[].reason` (every town) and `simulationTrace[].downstreamEffects[].target` (C 33, V 121). ALL
+    PRE-EXISTING: the census at the line on the 52 towns with a public hit gives identical paths on 18 of 18 C and 34 of 34 V. Not
+    124b's kind; the faction rename's cascade surfaces. For the chair to route.
+- Stored, owner-only and not served: `simulationTrace[].causes[].reason` keeps the born names ("As the governing power, Merchant
+  oligarchy inherits..."). That trace is the cascade's, pre-existing.
+
 ## Running (04:34 UTC on)
 - **R4 at the tip** on all 1,800 births. Owner and shared pages, born vs every power renamed. Three workers (`tools2/worker.sh`),
   `r124b-r4.jsx`.

@@ -1,0 +1,14 @@
+# READER 124b, the coup arm at b0df67792 (tools2/r124b-couparm.jsx): every 12th non-thorp birth of C and V; the world pulse coup (C1), then every power renamed (names A) and again (names B), pages (owner, shared) of C1RR against C1; then a SECOND coup on each
+C {'towns': 63, 'errors': 0, 'renamedTowns': 52, 'powersRenamed': 271, 'ownerPagesMoved': 9, 'ownerLines': 16, 'sharePagesMoved': 3, 'shareLines': 3, 'agreementOnlyLines': {'owner': 51, 'share': 3}, 'doubledArticleOwnerLines': 94}
+   {'no coup': 11, 'arms': 52, 'c1 re-formed': 19, 'seat kind none after the coup': 52, 'seat holds kind.form after rename+rename': 52, 'first names left': 0, 'second coup the same': 52, 'second coups': 52, 'c1 kept': 33} []
+V {'towns': 63, 'errors': 0, 'renamedTowns': 53, 'powersRenamed': 247, 'ownerPagesMoved': 5, 'ownerLines': 8, 'sharePagesMoved': 2, 'shareLines': 2, 'agreementOnlyLines': {'owner': 30, 'share': 4}, 'doubledArticleOwnerLines': 66}
+   {'arms': 53, 'c1 re-formed': 33, 'seat kind none after the coup': 53, 'seat holds kind.form after rename+rename': 53, 'first names left': 0, 'second coup the same': 53, 'second coups': 53, 'no coup': 10, 'c1 kept': 20} []
+C A5 LIMIT: the door id stays on the name :: lines 2 (owner 2, share 0); towns 1: dp-metropolis-108
+C IDENTITY JOIN (K8's inventory class, the ids' cure): a power born with its house's name ("Merchant oligarchy") is no longer ambiguous with the house once renamed, so the mention linker makes its name a door (a bare §P line) :: lines 4 (owner 2, share 2); towns 2: dp-town-144 dp-city-18
+C THE NAME ITSELF: a plural born name's number or possessive (stake atOddsMany, §P' -> §P's); Foundry's markdown escapes :: lines 11 (owner 11, share 0); towns 7: dp-town-108 dp-town-144 dp-city-66 dp-metropolis-12 dp-metropolis-108 dp-metropolis-132 dp-metropolis-144
+C UNATTRIBUTED :: lines 2 (owner 1, share 1); towns 1: dp-city-126
+V A5 LIMIT: the door id stays on the name :: lines 2 (owner 2, share 0); towns 1: dp-city-54
+V IDENTITY JOIN (K8's inventory class, the ids' cure): a power born with its house's name ("Merchant oligarchy") is no longer ambiguous with the house once renamed, so the mention linker makes its name a door (a bare §P line) :: lines 2 (owner 1, share 1); towns 1: dp-town-120
+V RULED (05:37): the shared page prints no leaderless line under a renamed stress power :: lines 1 (owner 0, share 1); towns 1: dp-metropolis-132
+V THE NAME ITSELF: a plural born name's number or possessive (stake atOddsMany, §P' -> §P's); Foundry's markdown escapes :: lines 5 (owner 5, share 0); towns 3: dp-town-108 dp-town-144 dp-metropolis-132
+

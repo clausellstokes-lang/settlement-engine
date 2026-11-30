@@ -1,0 +1,95 @@
+{
+ "fns": {
+  "public": "210_public_prose_text_projection.sql",
+  "dmFull": "129_strip_latent_pantheon_gallery_dm_full.sql"
+ },
+ "towns": 900,
+ "rows": 3470,
+ "ownerKinds": 3470,
+ "sqlKinds": 3468,
+ "sqlRowsEqualClient": 3468,
+ "sqlRowsDifferClient": 0,
+ "sqlTownsEqualClient": 900,
+ "sqlDmKeys": 0,
+ "sqlKeysOffList": 0,
+ "sqlKindsOffRow": 0,
+ "fullKinds": 3470,
+ "fullDmKeys": 13880,
+ "fullKindsOffRow": 0,
+ "sqlHoldsOld": 80,
+ "errors": 0,
+ "examples": [
+  {
+   "seed": "dp-town-10",
+   "holdsOld": [
+    "Merchant oligarchy"
+   ]
+  },
+  {
+   "seed": "dp-town-11",
+   "holdsOld": [
+    "Merchant oligarchy"
+   ]
+  },
+  {
+   "seed": "dp-town-33",
+   "holdsOld": [
+    "Merchant oligarchy"
+   ]
+  },
+  {
+   "seed": "dp-town-39",
+   "holdsOld": [
+    "Merchant oligarchy"
+   ]
+  },
+  {
+   "seed": "dp-town-46",
+   "holdsOld": [
+    "Merchant oligarchy"
+   ]
+  },
+  {
+   "seed": "dp-town-58",
+   "holdsOld": [
+    "Merchant oligarchy"
+   ]
+  },
+  {
+   "seed": "dp-town-61",
+   "holdsOld": [
+    "Merchant oligarchy"
+   ]
+  },
+  {
+   "seed": "dp-town-68",
+   "holdsOld": [
+    "Merchant oligarchy"
+   ]
+  },
+  {
+   "seed": "dp-town-91",
+   "holdsOld": [
+    "Merchant oligarchy"
+   ]
+  },
+  {
+   "seed": "dp-town-116",
+   "holdsOld": [
+    "Merchant oligarchy"
+   ]
+  },
+  {
+   "seed": "dp-town-127",
+   "holdsOld": [
+    "Merchant oligarchy"
+   ]
+  },
+  {
+   "seed": "dp-town-137",
+   "holdsOld": [
+    "Merchant oligarchy"
+   ]
+  }
+ ]
+}

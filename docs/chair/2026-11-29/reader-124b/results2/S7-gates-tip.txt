@@ -1,0 +1,18 @@
+== gate-eslint.log
+[gate-tail] exit: 0 (the gate's own status, not a pipe's)
+== gate-kindtests.log
+ Test Files  3 passed (3)
+      Tests  46 passed (46)
+[gate-tail] exit: 0 (the gate's own status, not a pipe's)
+== gate-node_scripts_check-observed-shape-readers.mjs.log
+[gate-tail] exit: 0 (the gate's own status, not a pipe's)
+== gate-node_scripts_check-writer-reach.mjs.log
+[gate-tail] exit: 0 (the gate's own status, not a pipe's)
+== gate-node_scripts_wiring-census.mjs_--check.log
+[gate-tail] exit: 0 (the gate's own status, not a pipe's)
+== gate-npm_run_typecheck_domain_strict.log
+[domain-strict] ✓ no strict-type regressions (1113 errors, ceiling 1113).
+[gate-tail] exit: 0 (the gate's own status, not a pipe's)
+== gate-npm_run_typecheck_ratchet.log
+[typecheck-ratchet] OK — no type regressions (167 error(s), ceiling 167).
+[gate-tail] exit: 0 (the gate's own status, not a pipe's)

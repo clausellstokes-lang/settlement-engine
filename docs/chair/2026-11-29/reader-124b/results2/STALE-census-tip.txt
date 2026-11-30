@@ -1,0 +1,32 @@
+== STALE-tip-C.jsonl: towns 900, errors 0
+  OWNER:
+     900 towns   988 leaves  $.simulationTrace[].causes[].reason   e.g. ('dp-thorp-0', "As the governing power, Elder Council inherits the settlement's public-legitimacy score (38).")
+      62 towns    62 leaves  HOUSE $.institutions[].name   e.g. ('dp-town-10', 'Merchant oligarchy')
+      53 towns    63 leaves  HOUSE $.availableServices.legal[].institution   e.g. ('dp-town-10', 'Merchant oligarchy')
+      33 towns   140 leaves  $.simulationTrace[].downstreamEffects[].target   e.g. ('dp-town-77', "Thieves' Guild")
+      18 towns    18 leaves  $.economicState.safetyProfile.criminalInstitutions[]   e.g. ('dp-city-64', "Thieves' Guild Chapter")
+       5 towns     5 leaves  $.economicState.incomeSources[].source   e.g. ('dp-metropolis-25', "Thieves' Guild Revenue")
+  PUBLIC:
+      62 towns    62 leaves  HOUSE $.institutions[].name   e.g. ('dp-town-10', 'Merchant oligarchy')
+      53 towns    63 leaves  HOUSE $.availableServices.legal[].institution   e.g. ('dp-town-10', 'Merchant oligarchy')
+      18 towns    18 leaves  $.economicState.safetyProfile.criminalInstitutions[]   e.g. ('dp-city-64', "Thieves' Guild Chapter")
+       5 towns     5 leaves  $.economicState.incomeSources[].source   e.g. ('dp-metropolis-25', "Thieves' Guild Revenue")
+== STALE-tip-V.jsonl: towns 900, errors 0
+  OWNER:
+     900 towns  1141 leaves  $.simulationTrace[].causes[].reason   e.g. ('dp-thorp-0', "As the governing power, Elder Council inherits the settlement's public-legitimacy score (28).")
+     121 towns   678 leaves  $.simulationTrace[].downstreamEffects[].target   e.g. ('dp-town-0', "Thieves' Guild")
+      54 towns    54 leaves  HOUSE $.institutions[].name   e.g. ('dp-town-3', 'Merchant oligarchy')
+      53 towns    72 leaves  HOUSE $.availableServices.legal[].institution   e.g. ('dp-town-3', 'Merchant oligarchy')
+      33 towns    33 leaves  $.economicState.safetyProfile.criminalInstitutions[]   e.g. ('dp-city-24', "Thieves' Guild Chapter")
+       4 towns     4 leaves  $.economicState.incomeSources[].source   e.g. ('dp-metropolis-118', "Thieves' Guild Revenue")
+       1 towns     1 leaves  $.relationships[].tension   e.g. ('dp-city-32', "Chang Hu has begun to count the debt Enlai Ma owes among the head of Council of Syndics's assets, an")
+       1 towns     1 leaves  HOUSE $.stress.cast.levers[].institution   e.g. ('dp-city-44', 'Democratic assembly')
+       1 towns     1 leaves  HOUSE $.stressors.cast.levers[].institution   e.g. ('dp-city-44', 'Democratic assembly')
+  PUBLIC:
+      54 towns    54 leaves  HOUSE $.institutions[].name   e.g. ('dp-town-3', 'Merchant oligarchy')
+      53 towns    72 leaves  HOUSE $.availableServices.legal[].institution   e.g. ('dp-town-3', 'Merchant oligarchy')
+      33 towns    33 leaves  $.economicState.safetyProfile.criminalInstitutions[]   e.g. ('dp-city-24', "Thieves' Guild Chapter")
+       4 towns     4 leaves  $.economicState.incomeSources[].source   e.g. ('dp-metropolis-118', "Thieves' Guild Revenue")
+       1 towns     1 leaves  $.relationships[].tension   e.g. ('dp-city-32', "Chang Hu has begun to count the debt Enlai Ma owes among the head of Council of Syndics's assets, an")
+       1 towns     1 leaves  HOUSE $.stress.cast.levers[].institution   e.g. ('dp-city-44', 'Democratic assembly')
+       1 towns     1 leaves  HOUSE $.stressors.cast.levers[].institution   e.g. ('dp-city-44', 'Democratic assembly')
