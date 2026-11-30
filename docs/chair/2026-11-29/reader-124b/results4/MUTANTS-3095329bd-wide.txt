@@ -1,0 +1,8 @@
+CLEAN | none |  | exit=0 | Tests 62 passed (62) | 09:27:31-09:28:37 | restored-dirty=0 | 
+N_faith | src/domain/seat/formVerdicts.js |  1 file changed, 1 insertion(+), 1 deletion(-) | exit=0 | Tests 62 passed (62) | 09:28:37-09:29:45 | restored-dirty=0 | 
+N_pairs | src/domain/seat/formVerdicts.js |  1 file changed, 1 insertion(+), 1 deletion(-) | exit=0 | Tests 62 passed (62) | 09:29:45-09:30:40 | restored-dirty=0 | 
+K_dmArchetype | src/domain/factionRename.js |  1 file changed, 1 insertion(+) | exit=0 | Tests 62 passed (62) | 09:30:40-09:31:29 | restored-dirty=0 | 
+K_anarchic | src/domain/factionRename.js |  1 file changed, 1 insertion(+) | exit=0 | Tests 62 passed (62) | 09:31:29-09:32:20 | restored-dirty=0 | 
+K_lawful | src/domain/factionRename.js |  1 file changed, 1 insertion(+) | exit=0 | Tests 62 passed (62) | 09:32:20-09:33:13 | restored-dirty=0 | 
+K_martial | src/domain/factionRename.js |  1 file changed, 1 insertion(+) | exit=0 | Tests 62 passed (62) | 09:33:13-09:34:16 | restored-dirty=0 | 
+MUTANTS DONE 09:34:16
