@@ -111,7 +111,8 @@ cloud's admit, the JSON export and import, normalizeSettlement; the gallery impo
 - typecheck:ratchet 167 (ceiling 167); typecheck:domain:strict 1113 (1113); check-observed-shape-readers, check-writer-reach,
   wiring-census --check: exit 0. eslint over the lane's 29 changed files: clean. The walker and the kind tests: 46 of 46.
 - tests/lint whole: 8b450f0a5 four files red (proseComposed A0b, proseCorpusBytes GZIP and RAW, siteCoherenceRatchet C1); the merge the
-  same four, each alone on both trees the same tests and figures; plus proseWiringCensus (cured above). EACH FILE ALONE at 6d050bd79: below.
+  same four, each alone on both trees the same tests and figures; plus proseWiringCensus (cured above). EACH FILE ALONE at 6d050bd79
+  (231 files, one process each): 228 green, 3 red, the line's own (proseComposed, proseCorpusBytes, siteCoherenceRatchet).
 - REGISTERS, each by its own door: before the merge, lighting 045ee88d8 (files 3,839 -> 3,840) and wiring d7a5e3951 (stamp); at the
   merge, lighting 45a6ba0c7 and wiring cd57d136b (above). No shrink-only register raised.
 - tests/build (VERIFY_DIST=1) at the row: the base's 13 by name; engineChunkLazy and customContentCharsetLazy pass.
