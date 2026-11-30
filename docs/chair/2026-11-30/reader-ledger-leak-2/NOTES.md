@@ -1002,3 +1002,22 @@ share-veil work and the prerelease list: for a snapshot share the tile helper an
 facets from the COPY and do not return the live `data`; that unit's builder starts from my two tools. WHAT I WILL CHECK IN
 6f: that the sentence is there, and that it says the tile and the title PRINT today's town (not only that it travels).
 
+### F7b (14:16 UTC, sent alone): THE IMPORT OF A FROZEN SHARE CLONES TODAY's TOWN, WHOLE
+EXECUTED (`b6-frozen-tile.mjs`, extended): the same frozen share, importable; a signed-in premium NON-OWNER calls
+`import_gallery_dossier`.
+
+| step | the frozen copy | what the importer's account receives |
+|---|---|---|
+| frozen, the live town not yet moved | Vatanhan, 77,800, Arcane Senate, Rigid | the same |
+| the live town moved after the freeze | Vatanhan, 77,800, Arcane Senate, Rigid | "RENAMED AFTER THE FREEZE", 99,999, "MILITARY JUNTA (after the freeze)", "COLLAPSING (after the freeze)": the whole live record, public-safe |
+
+WHY: `import_gallery_dossier` (its live body is migration 131's; 204 re-states its two helpers, not the function) reads
+`s.data` (or the narrated copy) and never `$veil.snapshot`. The client clones `row.data` (`lib/gallery.js ::
+fetchDossierForImport`; `store/galleryImportSettlement.js`), under a comment that says "importing exposes nothing the viewer
+didn't already see": untrue of a frozen share. No reading of the network is needed: a premium visitor presses Import on a
+frozen page and owns today's town. Master and the cure alike. The ledger is cured on this road (b1 and c5: bare, originals 0).
+WHAT I PUT TO THE CHAIR: the owner's sentence (item 23) names the import; the line's unit gains this third function; and,
+unlike the tile helper, this one is ONE `case` in ONE function that 204 could re-state (a snapshot share's import takes the
+stored copy through the clamp 204 already gives the dossier function): in this cure if the builder measures it small and
+holds it by a PGlite test (frozen, moved, the import equals the copy; a live share and a DM share unchanged); else the line.
+
