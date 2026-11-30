@@ -141,35 +141,46 @@ export function applyTownRenameToAiData(aiData, oldName, newName, rewrite) {
  * key home (a list entry's `name`, an edge's `npc1Name` / `npc2Name`, `npc1` / `npc2`, a lever's `holderName`) EQUAL to the old
  * name moves, as the record's keys do, after every act. (b) Every other leaf takes the rule where it is not null (it moves
  * whole, shields kept), and is left as it stood where it is null: never written under a namesake's form. Returns the same blob
- * where nothing moved.
+ * where nothing moved. K12-S11 (K12-S6 applied to the copy): an EDGE of the copy (a list entry with `npc1Name` / `npc2Name`) whose
+ * own name keys hold the person and no `namesakes` name says whom it means: its sentences take the KEYED rule `edge`.
  * @param {any} aiData @param {string} oldName @param {string} newName
  * @param {((v: unknown) => unknown) | null} rewrite
+ * @param {((v: unknown) => unknown) | null} [edge] the keyed rule (`personRename.js :: personAiCopyRules`)
+ * @param {readonly string[]} [namesakes] the other people's stored names that print the old or the new name
  */
-export function applyPersonRenameToAiData(aiData, oldName, newName, rewrite) {
+export function applyPersonRenameToAiData(aiData, oldName, newName, rewrite, edge = null, namesakes = []) {
   if (!aiData || !oldName || oldName === newName) return aiData;
   if (!(aiData.aiSettlement || aiData.aiDailyLife)) return aiData;
   const KEYS = new Set(['npc1Name', 'npc2Name', 'npc1', 'npc2', 'holderName']);
   let moved = false;
-  /** @param {unknown} v @param {string | null} key the property holding `v` @param {boolean} entry the object holding `v` is a list's entry */
-  const walk = (v, key, entry) => {
+  /** @param {unknown} v @param {string | null} key the property holding `v` @param {boolean} entry the object holding `v` is a list's entry @param {((v: unknown) => unknown) | null} rule */
+  const walk = (v, key, entry, rule) => {
     if (typeof v === 'string') {
       const isKey = key !== null && (KEYS.has(key) || (key === 'name' && entry));
-      const next = isKey ? (v === oldName ? newName : v) : rewrite ? String(rewrite(v)) : v;
+      const next = isKey ? (v === oldName ? newName : v) : rule ? String(rule(v)) : v;
       if (next !== v) moved = true;
       return next;
     }
-    if (Array.isArray(v)) return v.map((x) => (x && typeof x === 'object' && !Array.isArray(x) ? fields(x, true) : walk(x, null, false)));
+    if (Array.isArray(v)) return v.map((x) => (x && typeof x === 'object' && !Array.isArray(x) ? fields(x, true) : walk(x, null, false, rewrite)));
     if (v && typeof v === 'object') return fields(v, false);
     return v;
   };
+  /** an edge of the copy whose own name keys hold the person and no namesake (K12-S11) @param {Record<string, unknown>} o */
+  const ownEdge = (o) => {
+    if (!edge || !('npc1Name' in o || 'npc2Name' in o)) return false;
+    const ends = [o.npc1Name, o.npc2Name];
+    return ends.includes(oldName) && !ends.some((n) => typeof n === 'string' && namesakes.includes(n));
+  };
   /** @param {object} o @param {boolean} entry */
   const fields = (o, entry) => {
+    const rec = /** @type {Record<string, unknown>} */ (o);
+    const rule = entry && ownEdge(rec) ? edge : rewrite;
     /** @type {Record<string, unknown>} */ const out = {};
-    for (const [k, x] of Object.entries(o)) out[k] = walk(x, k, entry);
+    for (const [k, x] of Object.entries(rec)) out[k] = walk(x, k, entry, rule);
     return out;
   };
-  const settlement = aiData.aiSettlement ? walk(aiData.aiSettlement, null, false) : aiData.aiSettlement;
-  const daily = aiData.aiDailyLife ? walk(aiData.aiDailyLife, null, false) : aiData.aiDailyLife;
+  const settlement = aiData.aiSettlement ? walk(aiData.aiSettlement, null, false, rewrite) : aiData.aiSettlement;
+  const daily = aiData.aiDailyLife ? walk(aiData.aiDailyLife, null, false, rewrite) : aiData.aiDailyLife;
   return moved ? { ...aiData, aiSettlement: settlement, aiDailyLife: daily } : aiData;
 }
 

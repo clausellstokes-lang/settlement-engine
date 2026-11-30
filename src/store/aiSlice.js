@@ -876,7 +876,10 @@ export const createAiSlice = (set, get) => ({
       const nextAiData = kind === 'town' && rules
         ? applyTownRenameToAiData(entry.aiData, oldName, newName, rules.townNameRewrite(entry.settlement, oldName, newName))
         : kind === 'person' && personRules
-          ? applyPersonRenameToAiData(entry.aiData, oldName, newName, personRules.personNameRewrite(entry.settlement, oldName, newName))
+          ? (() => { // K12-S11: the copy's own edges say whom they mean by their name keys (personRename.js :: personAiCopyRules)
+            const r = personRules.personAiCopyRules(entry.settlement, oldName, newName);
+            return applyPersonRenameToAiData(entry.aiData, oldName, newName, r.sentence, r.edge, r.namesakes);
+          })()
           : applyRenameToAiData(entry.aiData, oldName, newName);
       // If nothing changed (no narrative, or the name didn't appear anywhere),
       // skip the network round-trip.

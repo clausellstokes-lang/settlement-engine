@@ -17,6 +17,8 @@ vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.
 import { useStore } from '../../src/store/index.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { applyPersonRenameToAiData } from '../../src/lib/narrativeMutations.js';
+import { personAiCopyRules } from '../../src/domain/personRename.js';
 
 const SAVE = 'save-k12-s9';
 const NEW = 'Odalric Venn';
@@ -58,7 +60,10 @@ describe('K12-S9: the AI copy follows every act of a person\'s rename (the card 
     await S().renameNPC(idx(pre, FACTOR), 'Masao Deng'); await settle();
     expect(cardName(copy(), factor.id), 'after the drop: the copy\'s card is the record\'s').toBe(cardName(record(), factor.id));
     expect(cardName(copy(), factor.id)).toBe('Masao Deng');
-    expect(sentences(copy()), 'after the drop: no sentence of the copy moved (no id there; the new name is the brewer\'s base)').toEqual(sentences(copy0));
+    // K12-S11 narrows K12-S9's "no sentence moved": the copy's OWN edges (their name keys hold the factor and not the brewer) follow,
+    // as the record's do by ids; every other sentence of the copy is as it stood.
+    const notOwn = (/** @type {any} */ rec, /** @type {string} */ who) => ({ ...rec, relationships: (rec.relationships || []).filter((/** @type {any} */ e) => !([e.npc1Name, e.npc2Name].includes(who) && ![e.npc1Name, e.npc2Name].includes(BREWER))) });
+    expect(sentences(notOwn(copy(), 'Masao Deng')), 'after the drop: no sentence of the copy outside his own edges moved (no key there; the new name is the brewer\'s base)').toEqual(sentences(notOwn(copy0, FACTOR)));
     await S().renameNPC(idx(record(), 'Masao Deng'), NEW); await settle();
     expect(cardName(copy(), factor.id), 'after a free name: the copy\'s card is the record\'s').toBe(NEW);
     expect(cardName(copy(), factor.id)).toBe(cardName(record(), factor.id));
@@ -90,5 +95,34 @@ describe('K12-S9: the AI copy follows every act of a person\'s rename (the card 
     expect(sentences(copy()), 'no sentence of the copy written under the other man\'s surname').toEqual(sentences(copy0));
     await S().renameNPC(idx(record(), 'Schneider'), 'Gregor Weber'); await settle();
     expect(copy(), 'back, byte for byte').toEqual(copy0);
+  });
+});
+
+describe('K12-S11: the copy\'s edge says whom it means by its OWN name keys (a fixture for each arm)', () => {
+  it('the drop ("Masao Deng (the warehouse factor)" to "Masao Deng", beside the brewer): his own edge moves; an edge that also holds the brewer, the brewer\'s own edge, an edge holding neither and the prominent tie stay as they stood; the put-back is byte for byte', () => {
+    const FACTOR = 'Masao Deng (the warehouse factor)'; const BREWER = 'Masao Deng (the brewer)';
+    const rec = { name: 'Bramblewatch', npcs: [{ id: 'f', name: FACTOR }, { id: 'b', name: BREWER }, { id: 'm', name: 'Mira Solt' }, { id: 'a', name: 'Ana Ford' }] };
+    const ai = { aiSettlement: {
+      npcs: [{ name: FACTOR }, { name: BREWER }, { name: 'Mira Solt' }, { name: 'Ana Ford' }],
+      relationships: [
+        { npc1Name: FACTOR, npc2Name: 'Mira Solt', description: `${FACTOR} owes Mira Solt.` },
+        { npc1Name: FACTOR, npc2Name: BREWER, description: `${FACTOR} taught ${BREWER} everything.` },
+        { npc1Name: BREWER, npc2Name: 'Mira Solt', description: `${BREWER} keeps Mira Solt's books.` },
+        { npc1Name: 'Mira Solt', npc2Name: 'Ana Ford', description: `Mira Solt and Ana Ford heard ${FACTOR} sing.` },
+      ],
+      prominentRelationship: { npc1: FACTOR, npc2: 'Mira Solt', phrasing: `${FACTOR} and Mira Solt` },
+    }, aiDailyLife: null };
+    const drop = personAiCopyRules({ ...rec, npcs: [{ id: 'f', name: 'Masao Deng' }, ...rec.npcs.slice(1)] }, FACTOR, 'Masao Deng');
+    const after = applyPersonRenameToAiData(ai, FACTOR, 'Masao Deng', drop.sentence, drop.edge, drop.namesakes);
+    const r = after.aiSettlement;
+    expect(r.npcs[0].name, 'his card').toBe('Masao Deng');
+    expect(r.relationships[0].description, 'his own edge: its keys say whom it means').toBe('Masao Deng owes Mira Solt.');
+    expect(r.relationships[1].description, 'an edge holding both: as it stood').toBe(ai.aiSettlement.relationships[1].description);
+    expect(r.relationships[2].description, 'the brewer\'s own edge').toBe(ai.aiSettlement.relationships[2].description);
+    expect(r.relationships[3].description, 'an edge holding neither: its keys do not say whom the name means').toBe(ai.aiSettlement.relationships[3].description);
+    expect(r.prominentRelationship.phrasing, 'the prominent tie: no edge keys (npc1 / npc2), no id: as it stood').toBe(ai.aiSettlement.prominentRelationship.phrasing);
+    const back = personAiCopyRules({ ...rec }, 'Masao Deng', FACTOR);
+    const again = applyPersonRenameToAiData(after, 'Masao Deng', FACTOR, back.sentence, back.edge, back.namesakes);
+    expect(JSON.stringify(again.aiSettlement), 'the put-back').toBe(JSON.stringify(ai.aiSettlement));
   });
 });

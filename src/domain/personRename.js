@@ -30,6 +30,26 @@ export function personNameRewrite(settlement, oldName, newName, keyed = false) {
 }
 
 /**
+ * THE AI COPY's RULES FOR A PERSON's RENAME (K12-S11, the thirteenth chair's ruling of 18:40 UTC on 2026-11-30: K12-S6 applied to
+ * the copy). The copy's edge says whom it means by its OWN name keys (`npc1Name` / `npc2Name`): where they hold the person and no
+ * namesake, its sentences take the KEYED rule, as the record's edge does by its ids. `sentence`: the rule of every other leaf (null
+ * where the text cannot say whom it means); `edge`: the keyed rule; `namesakes`: the stored names of the other people one of whose
+ * printed forms IS the old or the new name (by the one printed-forms rule, `townRename.js :: printedFormsOf`; no new matcher).
+ * @param {object} settlement the town's record (before or after the person's rename)
+ * @param {string} oldName @param {string} newName
+ * @returns {{ sentence: ((v: unknown) => unknown) | null, edge: ((v: unknown) => unknown) | null, namesakes: string[] }}
+ */
+export function personAiCopyRules(settlement, oldName, newName) {
+  if (!settlement || typeof settlement !== 'object') return { sentence: null, edge: null, namesakes: [] };
+  const from = text(oldName); const to = text(newName);
+  const rec = /** @type {{ npcs?: unknown }} */ (settlement);
+  const npcs = Array.isArray(rec.npcs) ? rec.npcs.filter((n) => n && typeof n === 'object') : [];
+  const namesakes = npcs.map((n) => text(n.name)).filter((name, i) => name && name !== from && name !== to
+    && printedFormsOf({ npcs: [npcs[i]] }).people.some((f) => f === from || f === to));
+  return { sentence: personNameRewrite(settlement, from, to), edge: personNameRewrite(settlement, from, to, true), namesakes };
+}
+
+/**
  * The person's sentence rule as steps, run in one pass (K12-S1): THE SECOND FORM first (K12, point 124d): the generator writes
  * the possessive of a born name that holds its role in brackets STRIPPED ("Masao Deng the brewer's", never "Masao Deng (the
  * brewer)'s"), so that form is rewritten to the new name's own possessive (stripped again where the new name holds a bracket),
