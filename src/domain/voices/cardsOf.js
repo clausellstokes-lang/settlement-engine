@@ -13,9 +13,12 @@
  *
  * STABLE IDS (ruling 7): a person `npc.id`; the crisis `crisis.<type>` (its page section's own id); an institution its
  * catalogue id where it has one, else its name; a power its BORN POSITION in the roster (`powerCardId(name, settlement)`,
- * point 124e U3: a rename no longer re-deals its card, nor another card through it); a tension its `type`; a tradition its
- * stored `rec.id` once the town is lit, else its element and act. A DM's rename of a custom house with no catalogue id
- * re-deals that one card's quote. The `{seat}` fill changes the words of a quote that names the renamed power, never its card.
+ * point 124e U3); a tension its `type`; a tradition its stored `rec.id` once the town is lit, else its element and act. A
+ * DM's rename of a custom house with no catalogue id re-deals that one card's quote. A RENAME OF A POWER RE-DEALS NO CARD
+ * (point 124e U3, the chair's rulings V-8 (5) and K8-16): the card's key was read from the power's NAME, so the ruling
+ * power's rename moved the page in 425 of C's 900 towns and another card's quote in 160 (READER VOICES 3, 6d8ce6472); keyed
+ * on the born position, every power renamed moves 0 of 600 towns (`docs/chair/2026-11-30/power-cascade/results/u3-proof.txt`).
+ * The `{seat}` fill changes the words of a quote that names the renamed power, never its card.
  *
  * THE WEIGHT (VOICES-CARDS' C-weight table, the owner's to sign with the numbers): `WEIGHTY` below, one predicate a kind.
  * Everything else is lesser. NAMED FOR THE CHAIR: C's institution row also counts an Impaired house weighty; the chain

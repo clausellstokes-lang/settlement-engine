@@ -139,6 +139,7 @@ describe('(b) READER 124d\'s witnesses, word for word', () => {
     expect(roster(await rename(store, index, 'Military/Guard II'))).toContain('Military/Guard II');
     const back = roster(await rename(store, index, 'Military/Guard'));
     expect(back).toEqual(roster(rec));
+    // anchored: the line above asserts the whole born roster (which holds 'Military/Guard'), so the collection cannot have drifted
     expect(back.join('|')).not.toContain('Guard/Guard');
   }, HEAVY);
 });
