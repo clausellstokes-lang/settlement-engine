@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "0b332b221c17eba01b835dad51304cef28ef37bf",
-  "measuredBy": "RENAME-BUILD 4 (point 124b, K8-18)",
+  "measuredAtSha": "d57e0dc5c711dddf656e9d360a33ea8938c4e142",
+  "measuredBy": "POWER-CASCADE (point 124e)",
   "date": "2026-11-30",
-  "note": "124b K8-18: (z4)'s two new cases (0b332b221)",
-  "files": 3897,
+  "note": "124e: four new test files (powerRenameWritesOnce, powerRenameAiCopyOnce, powerRenameCascadeHomes, voices/powerCardKeyStable) and the cases added to factionRename, voicePlan, voicesRulesHeld",
+  "files": 3901,
   "parked": 519,
-  "credited": 3378,
-  "titles": 32513,
-  "suiteTitles": 9105
+  "credited": 3382,
+  "titles": 32527,
+  "suiteTitles": 9116
 }
