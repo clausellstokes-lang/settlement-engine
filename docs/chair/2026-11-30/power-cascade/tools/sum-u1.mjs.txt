@@ -1,0 +1,23 @@
+import { readFileSync } from 'node:fs';
+const rows = readFileSync(process.argv[2], 'utf8').trim().split('\n').map(JSON.parse);
+const out = {};
+for (const K of ['C', 'V']) {
+  const by = {}; const towns = {};
+  for (const r of rows.filter((x) => x.K === K)) {
+    const b = (by[r.shape] ??= { renames: 0, changed: 0, twiceRenames: 0, twiceLeaves: 0, oracleRun: 0, wrongRenames: 0, wrongLeaves: 0, backNotEqual: 0, towns: new Set(), twiceTowns: new Set() });
+    b.renames++; if (r.changed || r.shape === 'neutral') b.changed++; b.towns.add(r.seed);
+    if (r.twice) { b.twiceRenames++; b.twiceLeaves += r.twice; b.twiceTowns.add(r.seed); }
+    if (r.wrong !== null && r.wrong !== undefined) { b.oracleRun++; if (r.wrong) { b.wrongRenames++; b.wrongLeaves += r.wrong; } }
+    if (r.backLeavesDiffering) b.backNotEqual++;
+  }
+  for (const [k, b] of Object.entries(by)) { b.towns = b.towns.size; b.twiceTowns = b.twiceTowns.size; }
+  out[K] = by;
+}
+console.log(JSON.stringify(out, null, 1));
+const tot = { renames: 0, twice: 0, leaves: 0, back: 0, wrong: 0 };
+for (const r of rows.filter((x) => x.shape !== 'neutral')) { tot.renames++; if (r.twice) tot.twice++; tot.leaves += r.twice; if (r.backLeavesDiffering) tot.back++; if (r.wrong) tot.wrong++; }
+console.log('containing shapes, all:', tot);
+const ex = rows.filter((r) => r.twice).slice(0, Number(process.argv[3] || 0));
+for (const r of ex) console.log(r.K, r.seed, r.shape, r.power, '->', r.B, r.twiceEx[0]);
+const bx = rows.filter((r) => r.backLeavesDiffering && !r.twice).slice(0, Number(process.argv[3] || 0));
+for (const r of bx) console.log('BACK', r.K, r.seed, r.shape, r.power, '->', r.B, r.backEx[0]);

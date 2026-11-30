@@ -1,0 +1,80 @@
+/** @vitest-environment jsdom */
+// POINT 124e U1 MEASURE (POWER-CASCADE): a POWER's rename whose new name holds the old, through the REAL store's
+// `renameFaction` (only lib/saves.js stubbed), over plan-C and plan-V (every STEP-th birth, every power of it).
+// For each power P of a town T, each containing shape B ("Old P", "P II", "The P" where P carries no article, "P of T")
+// and a NEUTRAL control Z ("Zyx Quorum"): a fresh hydrate of the born record, renameFaction(P -> B), then back (B -> P).
+//   twice:  leaves holding the shape's doubled marker that the born record did not hold ("Old Old ", " II II", "[Tt]he The ",
+//           " of T of T"), and any leaf holding the new name's said body twice in a row
+//   oracle: the same rename to Z, Z's printed forms swapped to B's ("the Zyx Quorum" -> "the <body of B>", "The Zyx Quorum"
+//           -> "The <body of B>", "Zyx Quorum" -> B); a leaf of B's record that differs is WRONG. Only where P's said form is
+//           P itself (no slash or bracket: a said form would make the swap ambiguous); the others counted apart.
+//   back:   the record after the rename back against the born record, leaf for leaf (the stored `kind` of 124b set aside)
+//   hashes: of the record after B and after back, so two trees can be compared rename for rename.
+// Works on the line and on master (no import that master lacks).
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const hash = (v) => createHash('sha256').update(JSON.stringify(v)).digest('hex').slice(0, 16);
+const S = () => useStore.getState();
+let SAVE = 'save-0'; let seq = 0;
+const live = () => clone(S().settlement);
+const noKind = (r) => { const x = clone(r); for (const f of x?.powerStructure?.factions || []) delete f.kind; return x; };
+function open(rec) {
+  seq += 1; SAVE = `save-u1-${seq}`;
+  const entry = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  S().hydrateFromSave(entry);
+}
+const said = (n) => { const raw = String(n).trim(); const first = raw.split('/')[0].replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+/g, ' ').trim(); return /[/()]/.test(raw) ? null : (first || raw); };
+const bodyOf = (n) => String(n).replace(/^the\s+(?=\S)/i, '');
+const Z = 'Zyx Quorum';
+const swap = (t, B) => t.split(`the ${Z}`).join(`the ${bodyOf(B)}`).split(`The ${Z}`).join(`The ${bodyOf(B)}`).split(Z).join(B);
+
+it('u1', async () => {
+  await loadGenerationLawPayloads();
+  const STEP = Number(process.env.STEP || 1); const FROM = Number(process.env.FROM || 0); const TO = Number(process.env.TO || 1e9);
+  for (const K of (process.env.KS || 'C,V').split(',')) {
+    const plan = JSON.parse(readFileSync(K === 'C' ? process.env.PLANC : process.env.PLANV, 'utf8'));
+    for (let i = FROM; i < plan.length && i < TO; i += STEP) {
+      const born = generateSettlementPipeline(birthConfig(plan[i].config), null, { seed: plan[i].seed, customContent: {} });
+      const T = String(born.name);
+      const facs = (born.powerStructure?.factions || []).map((f, fi) => [fi, String(f.faction ?? f.name ?? '')]).filter(([, n]) => n);
+      for (const [fi, n] of facs) {
+        const plainSaid = said(n) === n;
+        const shapes = [['prefix', `Old ${n}`, /Old Old /], ['suffix', `${n} II`, / II II/], ['of', `${n} of ${T}`, new RegExp(` of ${T.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} of `)]];
+        if (!/^The /i.test(n)) shapes.push(['the', `The ${n}`, /[Tt]he The /]);
+        // the neutral control first: its record is the oracle of every shape
+        open(born); const pre = live();
+        await S().renameFaction(fi, Z); await new Promise((r) => setTimeout(r, 0)); const rz = live();
+        const rzb = await S().renameFaction(fi, n); const rzBack = live();
+        const lzb = leaves(noKind(rzBack)); const zBack = leaves(noKind(pre)).filter(([q, t], k) => lzb[k]?.[1] !== t).length;
+        say({ K, seed: plan[i].seed, town: T, fi, power: n, shape: 'neutral', B: Z, plainSaid, h1: hash(rz), h2: hash(rzBack), backLeavesDiffering: zBack, backChanged: !!rzb?.changed });
+        const lz = leaves(noKind(rz));
+        for (const [shape, B, marker] of shapes) {
+          open(born);
+          const r = await S().renameFaction(fi, B); const r1 = live();
+          const l1 = leaves(noKind(r1)); const l0 = new Map(leaves(pre));
+          const twice = l1.filter(([q, t]) => marker.test(t) && !marker.test(l0.get(q) ?? ''));
+          let wrong = null; let wrongEx = [];
+          if (plainSaid && l1.length === lz.length) {
+            const w = l1.filter(([q, t], k) => lz[k][0] === q && swap(lz[k][1], B) !== t);
+            wrong = w.length; wrongEx = w.slice(0, 2).map(([q, t]) => `${gen(q)}: ${t.slice(0, 200)}`);
+          }
+          const rb = await S().renameFaction(fi, n); const r2 = live();
+          const lb = leaves(noKind(r2)); const lp = leaves(noKind(pre));
+          const back = lb.length !== lp.length ? [['<shape>', `${lp.length} vs ${lb.length}`]] : lp.map(([q, t], k) => (lb[k][1] !== t ? [q, t, lb[k][1]] : null)).filter(Boolean);
+          say({ K, seed: plan[i].seed, town: T, fi, power: n, shape, B, plainSaid, changed: !!r?.changed, twice: twice.length, twicePaths: [...new Set(twice.map(([q]) => gen(q)))].slice(0, 8), twiceEx: twice.slice(0, 2).map(([q, t]) => `${gen(q)}: ${t.slice(0, 200)}`), wrong, wrongEx, backChanged: !!rb?.changed, backLeavesDiffering: back.length, backEx: back.slice(0, 2).map(([q, t, u]) => `${gen(q)}: ${String(t).slice(0, 120)} => ${String(u).slice(0, 160)}`), h1: hash(r1), h2: hash(r2) });
+        }
+      }
+    }
+  }
+}, 7_200_000);
