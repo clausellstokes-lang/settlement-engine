@@ -1,0 +1,157 @@
+## BASE (no mutant): exit 0; ['Test Files  19 passed (19)', 'Tests  205 passed (205)']
+## M1 the edited home rewritten in place (no ledger branch): exit 1; ['Test Files  3 failed | 16 passed (19)', 'Tests  6 failed | 199 passed (205)']
+  × K12 (the town's rule, K2-3 (A)): a DM-EDITED home keeps the DM's words in its field and its ledger value; the engine's original follows 14ms
+  × a DM-EDITED home keeps its field and its ledger value as typed; the engine's original follows (both towns) 103ms
+  × a revert prints the engine's sentence under the new name; the DM's words name the old one until the DM changes them 7ms
+  × the Library's immutable form keeps the DM's words too, and moves the settlement root's originals on a copy 1ms
+  × a keyed goal the DM edited keeps the DM's words; its original (the engine's) takes the bare rule 1ms
+  × (c) the DM's words on the written record stay as typed; the engine's original follows 11ms
+## M2 the power's rule: the DM's words move (rekeyUserEdit): exit 1; ['Test Files  3 failed | 16 passed (19)', 'Tests  6 failed | 199 passed (205)']
+  × (c) the DM's words on the written record stay as typed; the engine's original follows 8ms
+  × K12 (the town's rule, K2-3 (A)): a DM-EDITED home keeps the DM's words in its field and its ledger value; the engine's original follows 11ms
+  × a DM-EDITED home keeps its field and its ledger value as typed; the engine's original follows (both towns) 95ms
+  × a revert prints the engine's sentence under the new name; the DM's words name the old one until the DM changes them 5ms
+  × the Library's immutable form keeps the DM's words too, and moves the settlement root's originals on a copy 6ms
+  × a keyed goal the DM edited keeps the DM's words; its original (the engine's) takes the bare rule 1ms
+## M3 the original does not follow: exit 1; ['Test Files  3 failed | 16 passed (19)', 'Tests  6 failed | 199 passed (205)']
+  × (c) the DM's words on the written record stay as typed; the engine's original follows 8ms
+  × a DM-EDITED home keeps its field and its ledger value as typed; the engine's original follows (both towns) 37ms
+  × a revert prints the engine's sentence under the new name; the DM's words name the old one until the DM changes them 6ms
+  × the Library's immutable form keeps the DM's words too, and moves the settlement root's originals on a copy 1ms
+  × a keyed goal the DM edited keeps the DM's words; its original (the engine's) takes the bare rule 1ms
+  × K12 (the town's rule, K2-3 (A)): a DM-EDITED home keeps the DM's words in its field and its ledger value; the engine's original follows 13ms
+## M4 the stripped possessive form dropped: exit 1; ['Test Files  1 failed | 18 passed (19)', 'Tests  4 failed | 201 passed (205)']
+  × THE NAMED EXCEPTION to the byte-for-byte rename back: a sentence that wrote a bracketed name's FULL possessive comes back STRIPPED 17ms
+  × a keyed goal that holds the person's FULL bracketed form, or its stripped possessive, takes the sentence rule there, never a half-renamed bracket 4ms
+  × READER 124d's four renames on V dp-village-98, through the writer: each new name written once 52ms
+  × R9: the stripped possessive's pass is shielded too (a stored name that holds that form stays whole) 1ms
+## M5 the do-nothing rule dropped: exit 1; ['Test Files  4 failed | 15 passed (19)', 'Tests  5 failed | 200 passed (205)']
+  × TWO PEOPLE OF ONE NAME: both keys move (the join cannot tell them apart), and no sentence moves (the do-nothing rule) 25ms
+  × the bare rule's own do-nothing: null where two people share the name, or where a stored name IS the bare base 2ms
+  × where the old name IS another stored name (a house of that very name), nothing is rewritten 433ms
+  × where the old name IS another stored name (a house called Ford), the AI copy's prose is not rewritten: only its own name moves, as the record's 62ms
+  × where the old name IS another stored name (a house called Ford), only `name` changes: the rename does not guess 10ms
+## M6 the town ledger left out of the immutable form: exit 1; ['Test Files  1 failed | 18 passed (19)', 'Tests  1 failed | 204 passed (205)']
+  × the Library's immutable form keeps the DM's words too, and moves the settlement root's originals on a copy 10ms
+## M7 the relationship sentences skipped: exit 1; ['Test Files  5 failed | 14 passed (19)', 'Tests  20 failed | 185 passed (205)']
+  × V dp-city-21, a bracketed name: no stored sentence keeps the old name, in either form 70ms
+  × C dp-town-2, a plain name: no stored sentence keeps the old name 15ms
+  × THE NAMED EXCEPTION to the byte-for-byte rename back: a sentence that wrote a bracketed name's FULL possessive comes back STRIPPED 10ms
+  × a DM-EDITED home keeps its field and its ledger value as typed; the engine's original follows (both towns) 58ms
+  × a LIFECYCLE "New X" after the owner's rename of the town: a person's rename moves the person's sentences and none of the town's 18ms
+  × the SHARED page's projection (toPublicSafe, both modes) of the renamed town carries no old name 340ms
+  × READER 124d's four renames on V dp-village-98, through the writer: each new name written once 91ms
+  × C dp-thorp-109: "... Gregor Weber's seal ...; Weber needs ..." follows: "... Odalric Venn's seal ...; Venn needs ..."; back byte for byte 7ms
+  × C dp-thorp-87: "... a hold on Ragnarsson too." follows the rename to "... a hold on Venn too."; back byte for byte 7ms
+  × a ONE-WORD new name: the later mention is the name in full (the generator has no shorter word), and back byte for byte 2ms
+## M8 the shields dropped (no other stored name masks): exit 1; ['Test Files  6 failed | 13 passed (19)', 'Tests  17 failed | 188 passed (205)']
+  × V dp-village-99: a power the DM named "The Tukaram Kapoor Company", then Tukaram Kapoor renamed: the power's name moves in NO form 59ms
+  × C dp-town-0: the power "Town Council" renamed "The Xiaxian Company", then the town renamed "Quillmarsh": no sentence says "the Quillmarsh Company" 143ms
+  × a keyed goal that holds the person's FULL bracketed form, or its stripped possessive, takes the sentence rule there, never a half-renamed bracket 11ms
+  × "Ana Ford (the Masao Deng widow)" prints "Ana Ford the Masao Deng widow's": renaming Masao Deng leaves it whole 9ms
+  × R2: the Library's road (npcRenameChanges) is shielded by the WHOLE record: the house, the power, the quarter, the town and every stored name 2ms
+  × R11: every stored name shields a person's rename, not the people, houses, powers and quarters alone (a tradition's name) 2ms
+  × R15 / R16: the Library's road moves an unedited pressure sentence and the prominent tie's three sentences 1ms
+  × R9: the stripped possessive's pass is shielded too (a stored name that holds that form stays whole) 1ms
+  × the old name inside another stored name is left; the person's own name moves 459ms
+  × the saved aiData and the session's copy: the town's name moves, every shielded name and every name field stands 63ms
+## M9 the prominent tie keys left: exit 1; ['Test Files  3 failed | 16 passed (19)', 'Tests  4 failed | 201 passed (205)']
+  × R15 / R16: the Library's road moves an unedited pressure sentence and the prominent tie's three sentences 14ms
+  × renaming any character on any seed leaves no KEY join holding the dead name 4544ms
+  × TOTALITY: a fixture holding the name at every declared surface moves all of them 8ms
+  × C: the old name prints nowhere; the new one prints 212ms
+## MB1 the id test dropped (every npc-keyed goal takes the keyed rule): exit 1; ['Test Files  2 failed | 17 passed (19)', 'Tests  3 failed | 202 passed (205)']
+  × the goal keyed to the renamed person moves; the goal keyed to the other Pradeep Kapur and the unkeyed home do not; back byte for byte 16ms
+  × C dp-town-2: the brewer's bracket dropped, then renamed: a goal KEYED BY ID to the warehouse factor never moves 102ms
+  × C dp-hamlet-139: "Fang Sun (the stable keeper)" to "Fang Sun" to a new name: the goals keyed by id to Fang Sun (the dairy farmer) never move 48ms
+## MB2 the bare step after the sentence steps: exit 1; ['Test Files  2 failed | 17 passed (19)', 'Tests  6 failed | 199 passed (205)']
+  × step 2, THE PUT-BACK: the brewer's forms and keyed goals moved 0; the factor's keyed goals come back byte for byte 116ms
+  × a rename back (A to B to A) is byte for byte (both towns) 88ms
+  × the goal keyed to the renamed person moves; the goal keyed to the other Pradeep Kapur and the unkeyed home do not; back byte for byte 9ms
+  × V dp-village-99 (the measured case): the militia captain's keyed goal moves; the boat-headman's keyed goals do not; back byte for byte 10ms
+  × V dp-city-78: a BRACKETED name's later possessive ("as Koh's own") follows, and back byte for byte (the full name, never its stripped possessive, rides to the generator) 94ms
+  × C dp-metropolis-98: a FIRST mention in the stripped possessive ("Hildigunn Illugason the exchange master's surety ...; Illugason would like ...") follows too, and back byte for byte 109ms
+## MB3 the renamed person's own bracketed forms do not shield: exit 1; ['Test Files  1 failed | 18 passed (19)', 'Tests  1 failed | 204 passed (205)']
+  × a keyed goal that holds the person's FULL bracketed form, or its stripped possessive, takes the sentence rule there, never a half-renamed bracket 13ms
+## MB4 a keyed goal takes the bare step alone where the sentence rule does nothing: exit 1; ['Test Files  2 failed | 17 passed (19)', 'Tests  5 failed | 200 passed (205)']
+  × the bare rule's own do-nothing: null where two people share the name, or where a stored name IS the bare base 13ms
+  × V dp-village-99: a person renamed to the house's name, and back 31ms
+  × V dp-village-99: a person renamed to the power's name, and back 21ms
+  × V dp-village-99: a person renamed to the power's article form's name, and back 24ms
+  × V dp-village-99: a person renamed to the town's name, and back 28ms
+## R2 the Library's form takes its shields from the buckets alone: exit 1; ['Test Files  1 failed | 18 passed (19)', 'Tests  2 failed | 203 passed (205)']
+  × R2: the Library's road (npcRenameChanges) is shielded by the WHOLE record: the house, the power, the quarter, the town and every stored name 14ms
+  × R15 / R16: the Library's road moves an unedited pressure sentence and the prominent tie's three sentences 1ms
+## R9 the possessive step runs with no shield: exit 1; ['Test Files  1 failed | 18 passed (19)', 'Tests  1 failed | 204 passed (205)']
+  × R9: the stripped possessive's pass is shielded too (a stored name that holds that form stays whole) 17ms
+## R10a the renamed person is looked for under the OLD name only: exit 1; ['Test Files  2 failed | 17 passed (19)', 'Tests  4 failed | 201 passed (205)']
+  × R10: a rename INTO a name another person holds moves no sentence; and the AI copy's road (a record renamed already) still takes the rule 13ms
+  × a person alone reaches the AI copy 451ms
+  × person + person, and person + power: all land 449ms
+  × the old name inside another stored name is left; the person's own name moves 437ms
+## R10b the renamed person is looked for under the NEW name first (the first read's order): exit 0; ['Test Files  19 passed (19)', 'Tests  205 passed (205)']
+## R11 only people, houses, powers and quarters shield (no stored-name walker): exit 1; ['Test Files  1 failed | 18 passed (19)', 'Tests  3 failed | 202 passed (205)']
+  × R2: the Library's road (npcRenameChanges) is shielded by the WHOLE record: the house, the power, the quarter, the town and every stored name 13ms
+  × R11: every stored name shields a person's rename, not the people, houses, powers and quarters alone (a tradition's name) 1ms
+  × R15 / R16: the Library's road moves an unedited pressure sentence and the prominent tie's three sentences 1ms
+## R15 the prominent tie is no bucket of the immutable form: exit 1; ['Test Files  1 failed | 18 passed (19)', 'Tests  1 failed | 204 passed (205)']
+  × R15 / R16: the Library's road moves an unedited pressure sentence and the prominent tie's three sentences 11ms
+## R16 the pressure sentence is no bucket of the immutable form: exit 1; ['Test Files  1 failed | 18 passed (19)', 'Tests  2 failed | 203 passed (205)']
+  × R2: the Library's road (npcRenameChanges) is shielded by the WHOLE record: the house, the power, the quarter, the town and every stored name 20ms
+  × R15 / R16: the Library's road moves an unedited pressure sentence and the prominent tie's three sentences 3ms
+## R4 the pressure sentence skipped: exit 1; ['Test Files  4 failed | 15 passed (19)', 'Tests  14 failed | 191 passed (205)']
+  × a revert prints the engine's sentence under the new name; the DM's words name the old one until the DM changes them 37ms
+  × the Library's immutable form keeps the DM's words too, and moves the settlement root's originals on a copy 7ms
+  × "Ana Ford (the Masao Deng widow)" prints "Ana Ford the Masao Deng widow's": renaming Masao Deng leaves it whole 1ms
+  × R2: the Library's road (npcRenameChanges) is shielded by the WHOLE record: the house, the power, the quarter, the town and every stored name 1ms
+  × R11: every stored name shields a person's rename, not the people, houses, powers and quarters alone (a tradition's name) 1ms
+  × R15 / R16: the Library's road moves an unedited pressure sentence and the prominent tie's three sentences 1ms
+  × R9: the stripped possessive's pass is shielded too (a stored name that holds that form stays whole) 1ms
+  × FAIL CLOSED: a later word another stored name in the sentence holds (a house "Weber Mill") is left to the rule; and a word the generator's own function does not reproduce stays 1ms
+  × renaming any character on any seed leaves no KEY join holding the dead name 4139ms
+  × TOTALITY: a fixture holding the name at every declared surface moves all of them 8ms
+## R5 the prominent tie's sentences skipped: exit 1; ['Test Files  3 failed | 16 passed (19)', 'Tests  5 failed | 200 passed (205)']
+  × renaming any character on any seed leaves no KEY join holding the dead name 4067ms
+  × TOTALITY: a fixture holding the name at every declared surface moves all of them 8ms
+  × K12 (the town's rule, K2-3 (A)): a DM-EDITED home keeps the DM's words in its field and its ledger value; the engine's original follows 4ms
+  × R15 / R16: the Library's road moves an unedited pressure sentence and the prominent tie's three sentences 10ms
+  × C: the old name prints nowhere; the new one prints 189ms
+## R6 the secret skipped: exit 1; ['Test Files  2 failed | 17 passed (19)', 'Tests  8 failed | 197 passed (205)']
+  × V dp-city-21, a bracketed name: no stored sentence keeps the old name, in either form 68ms
+  × a DM-EDITED home keeps its field and its ledger value as typed; the engine's original follows (both towns) 30ms
+  × a revert prints the engine's sentence under the new name; the DM's words name the old one until the DM changes them 6ms
+  × the SHARED page's projection (toPublicSafe, both modes) of the renamed town carries no old name 470ms
+  × renaming any character on any seed leaves no KEY join holding the dead name 4401ms
+  × TOTALITY: a fixture holding the name at every declared surface moves all of them 8ms
+  × K12 (point 124d): the person's generated sentences follow; the contact sentence and the receipt keep the old name 2ms
+  × K12 (the town's rule, K2-3 (A)): a DM-EDITED home keeps the DM's words in its field and its ledger value; the engine's original follows 5ms
+## R7 the goals skipped: exit 1; ['Test Files  5 failed | 14 passed (19)', 'Tests  17 failed | 188 passed (205)']
+  × renaming any character on any seed leaves no KEY join holding the dead name 5166ms
+  × TOTALITY: a fixture holding the name at every declared surface moves all of them 8ms
+  × K12 (the town's rule, K2-3 (A)): a DM-EDITED home keeps the DM's words in its field and its ledger value; the engine's original follows 5ms
+  × C dp-town-2, a plain name: no stored sentence keeps the old name 41ms
+  × a DM-EDITED home keeps its field and its ledger value as typed; the engine's original follows (both towns) 45ms
+  × a LIFECYCLE "New X" after the owner's rename of the town: a person's rename moves the person's sentences and none of the town's 36ms
+  × the SHARED page's projection (toPublicSafe, both modes) of the renamed town carries no old name 820ms
+  × the goal keyed to the renamed person moves; the goal keyed to the other Pradeep Kapur and the unkeyed home do not; back byte for byte 9ms
+  × a renamed name that holds a bracket writes its own bare base into the keyed goal 2ms
+  × a keyed goal that holds the person's FULL bracketed form, or its stripped possessive, takes the sentence rule there, never a half-renamed bracket 1ms
+## N1 (K12-S1) what a step writes is not masked from the later steps: exit 1; ['Test Files  2 failed | 17 passed (19)', 'Tests  3 failed | 202 passed (205)']
+  × step 2, THE PUT-BACK: the brewer's forms and keyed goals moved 0; the factor's keyed goals come back byte for byte 183ms
+  × READER 124d's four renames on V dp-village-98, through the writer: each new name written once 30ms
+  × THE CLASS on V dp-village-98 and -99: every plain person a stored sentence names, renamed to a prefix, a suffix, a bracket and a title with a bracket (36 renames), writes what the neutral oracle writes, and each RENAME BACK is byte for byte 610ms
+## N2 (K12-S2) the printed forms do not shield: exit 1; ['Test Files  2 failed | 17 passed (19)', 'Tests  3 failed | 202 passed (205)']
+  × V dp-village-99: a power the DM named "The Tukaram Kapoor Company", then Tukaram Kapoor renamed: the power's name moves in NO form 52ms
+  × C dp-town-0: the power "Town Council" renamed "The Xiaxian Company", then the town renamed "Quillmarsh": no sentence says "the Quillmarsh Company" 165ms
+  × "Ana Ford (the Masao Deng widow)" prints "Ana Ford the Masao Deng widow's": renaming Masao Deng leaves it whole 19ms
+## N3 (K12-S2) an old name that is another's printed form moves in every home: exit 1; ['Test Files  1 failed | 18 passed (19)', 'Tests  3 failed | 202 passed (205)']
+  × C dp-town-2: the brewer's bracket dropped, then renamed: a goal KEYED BY ID to the warehouse factor never moves 106ms
+  × C dp-hamlet-139: "Fang Sun (the stable keeper)" to "Fang Sun" to a new name: the goals keyed by id to Fang Sun (the dairy farmer) never move 50ms
+  × C dp-hamlet-8: a person renamed "Petrov" (another man's later mention), then renamed again: Vasili Petrov's later mention never moves 50ms
+## N4 (K12-S4) a new name another entity holds runs the cascade: exit 1; ['Test Files  2 failed | 17 passed (19)', 'Tests  6 failed | 199 passed (205)']
+  × V dp-village-99: a person renamed to the house's name, and back 40ms
+  × V dp-village-99: a person renamed to the power's name, and back 34ms
+  × V dp-village-99: a person renamed to the power's article form's name, and back 29ms
+  × V dp-village-99: a person renamed to the town's name, and back 26ms
+  × L2 IN ONE ACT (V dp-city-143): "Rong Xu (the lady)" renamed "Rong Xu", the FULL stored name of a plain Rong Xu: the card's name moves and no sentence moves (the do-nothing rule) 836ms
+  × R10: a rename INTO a name another person holds moves no sentence; and the AI copy's road (a record renamed already) still takes the rule 11ms
