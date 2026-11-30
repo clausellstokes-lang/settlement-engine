@@ -283,3 +283,14 @@ Each seat's start prompt is its session's first message (`list_events` on the se
   `/home/user/chair2` (the line's hook: the three fast gates; the same three were green on this very tip inside the
   direct whole check). THE BRANCH IS NOT GREEN: its two own reds (6w, 6p) are being cured in `/home/user/leak2` (6p
   committed locally at 783963202); no pull request, no merge. Vetoable; told to the owner.
+- 10:31 UTC on 2026-11-30: **"TIP? ledger-leak f0bbb6b49"** (in `/home/user/leak2`; the author identity checked). 6w bf6c4295a: the train's
+  head 203 to 204, a new wave `ledger-leak-bare-public-ledgers` in the idiom of 201 to 203 (204 re-states three read
+  functions, the sanitizer, the member overrides and the security-definer `get_gallery_dossier`, and adds seven helpers; no
+  table, row or stored data changes; exposure: every non-owner gallery read), 204's own `@rollback` note corrected (it said
+  three helpers; there are seven), documented-manual-reversal; rehearsal, applied-head and post-deploy tests 42 of 42. 6p
+  783963202: the whole-chain PGlite helper moved into `tests/security`, `chainDb` added to the boot marker and the census
+  pin, no exemption; the ratchet and its five importers 111 of 111. tests/ops 15 of 15 files, tests/security 150 + 1
+  skipped, tests/docs 19 of 19; both typechecks; eslint 0. **The tip pushed as transport and THE WHOLE CHECK RE-RUN
+  DIRECTLY in the clean clone, started at this minute** (`/home/user/leak-scratch/check2.log`). THE CURE's READER (Fable,
+  max, on `lane/reader-ledger-leak-2026-11-29`) is seated when the check is green and a seat is free (seven are active:
+  one over the six, until the voices' two seats end).
