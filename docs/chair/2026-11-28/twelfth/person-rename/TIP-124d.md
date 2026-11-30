@@ -1,76 +1,116 @@
-# PERSON-RENAME TIP? 124d — DRAFT, NOT SENT (K12: a person's rename moves the generated sentences, by the town's rule)
+# TIP? 124d — K12: a person's rename moves the GENERATED sentences about that person, by the town's rule (PERSON-RENAME 2)
 
-> **DRAFT (06:51 UTC on 2026-11-30):** written before the merge with the survey (b340f50a0) and before the full check. It was never sent to the chair. See `STATE.md` beside it for the current state; the figures at the merge are in `results/merge/`.
+> Written by PERSON-RENAME 2, the thirteenth chair's seat (session_01FbPLbfwr9Z4QGmaBvzwqyi), which resumed the twelfth chair's PERSON-RENAME at 95f42f101. **The tip is the commit that carries this file**; its code is c920ede99's merge with the line b340f50a0 plus the two registers by their doors (856cc6234, 2d9b67e34). Every commit after 2d9b67e34 is docs and results only.
+> **CONFIRMED** means executed by a seat of this lane, with its raw rows under `results/`. **PLAUSIBLE** means read, not executed.
 
-- **Branch:** `lane/stack-124d-person-rename-2026-11-30`, cut from `lane/join-2026-11-14` at 8b450f0a5.
-- **The tip:** the code and registers at db608b0d2, with this file in the commit on top.
-- **The rule:** `docs/chair/2026-11-28/twelfth/OWNER-ANSWERS-2026-11-30.md` on lane/chair-2026-11-08. The owner left K12 to the chair; the chair decided the town's rule.
-- **The chair's rulings to this lane (recorded at the chair):** (1) the edit's original follows, being the engine's sentence; the DM's field and value never move. (2) the bare base in a keyed goal: BUILD.
-- **The patch:** `rename-tail/WIP-K12-person-sentences.patch` applies clean on 8b450f0a5 (`git apply --check`, CONFIRMED). It was taken whole, then its DM-words half was turned.
-- **CONFIRMED** means executed. **PLAUSIBLE** means read only.
-- The tables are in `K12D-MEASURE.md`; the raw rows are in `results/`; the probes and scripts are in `tools/`.
+## FOR AN INDEPENDENT READER: WHERE TO LOOK
+- **The rule:** `docs/chair/2026-11-28/twelfth/OWNER-ANSWERS-2026-11-30.md` section 1, on `lane/chair-2026-11-08`. The owner left K12 to the chair, and the chair decided the town's rule. A person's rename moves the GENERATED sentences about that person, with the town's shields and do-nothing rule. The DM's own words are never rewritten, on any path.
+- **The chair's rulings to this lane** (recorded on the chair's branch; quoted in `STATE.md`):
+  - the edit ledger's `originalValue` is the engine's sentence, and it FOLLOWS the rename;
+  - the bare base in a keyed goal: BUILD;
+  - merge b340f50a0 plainly;
+  - first-paint growth of at most 1,500 B raw is SIGNED (thirteenth chair, 2026-11-30, under the owner's grant).
+- **The code:**
+  - `git diff b340f50a0 <tip> -- src` shows two files, `src/domain/factionRename.js` and `src/domain/townRename.js`.
+  - In `factionRename.js`, `applyNpcRenameToSettlement` / `npcRenameChanges` add the sentence homes and the keyed goal's bare base.
+  - In `townRename.js`, `personNameRewrite` gains the stripped possessive, and `personBareNameRewrite` is new.
+- **The tests:**
+  - `tests/domain/personRenameReachesSentences.test.js` (new);
+  - `tests/store/personRenameDuringAdvance.test.js` (new);
+  - `tests/foundry/personRenamePrints.test.js` (new);
+  - the moved pins: `tests/domain/npcRename.test.js`, `tests/domain/crisisRenameCascade.test.js` and `tests/property/editCorpusRatchet.test.js` ([21,14] -> [21,2]).
+- **The registers**, each moved by its own door in its own commit:
+  - NPC_NON_CASCADED_SURFACES goes 14 -> 2 (a shrink). Its 12 rows move to NPC_SENTENCE_SURFACES and cite the owner's page.
+  - `scripts/.writer-reach-baseline.json` (`--write`): 83261724a, 6cb1c3bd4, and at the merge 856cc6234.
+  - `tests/lint/.lighting-census-baseline.json`: e343c3bf0, f1ee003a3, and at the merge 2d9b67e34.
 
 ## THE UNITS
-| unit | commits | proof |
+| unit | commits | proof (CONFIRMED) |
 |---|---|---|
-| K12, red first | df5595e22 | 13 of 26 red on 8b450f0a5's src, each for its intended reason; 2 files red at import (`results/red-first-base-src.txt`). CONFIRMED |
-| K12, the cure (the town's rule) | e26606e1d | The touching files are 47 of 50. The 3 reds are editCorpusRatchet A3/A4/A7, identical on 8b450f0a5. Mutants M1-M9 are each red (`results/mutants.txt`). CONFIRMED |
-| its gate fixes | 6af590456 (strict +1 cured), a859f70ca (the patch's two `@type {any}` removed) | strict 1,113 of 1,113; domainAnyCastBaseline 19 of 19. CONFIRMED |
-| the bare base in a keyed goal, red first | 1971bc228 | 7 of 18 red on e15e32ece's src (`results/red-first-bare-base.txt`). CONFIRMED |
-| the bare base, the cure | 4cdbdb454; 6c8651f00 (the intent read by its own key: the observed-shape gate) | Keyed goals 79 -> 0 and 79 -> 0. Goals keyed to another person are unmoved (83, 79), asserted. Mutants MB1 (the id test dropped, the chair's), MB2, MB3 and MB4 are each red (`results/mutants-bare.txt`). CONFIRMED |
-| the writer-reach register, by its door (`--write`, shrink-only) | 83261724a, 6cb1c3bd4 | Seven identities GAIN a web-transitive reader; none turns dark (cohort 1,366 -> 1,366). The line's own unfrozen drift (closure sizes, detector digest) is split out in 83261724a's message by the same door run on 8b450f0a5. CONFIRMED |
-| the lighting census, by its door | e343c3bf0, f1ee003a3 | Files 3841 -> 3844, titles 32251 -> 32273, suite titles 8993 -> 8998. CONFIRMED |
-| the measure and the TIP | 23820091b, e15e32ece, db608b0d2, this commit | docs only |
+| K12 red first | df5595e22 | 13 of 26 red on 8b450f0a5's src, each for its reason (`results/red-first-base-src.txt`) |
+| K12 cure, the town's rule | e26606e1d; gate fixes 6af590456, a859f70ca | mutants M1-M9 each red (`results/mutants.txt`) |
+| the bare base in a keyed goal: red first, cure, the intent read by its own key | 1971bc228, 4cdbdb454, 6c8651f00 | 7 of 18 red first (`results/red-first-bare-base.txt`); MB1-MB4 each red (`results/mutants-bare.txt`) |
+| the merge with the line b340f50a0 | c920ede99, then 856cc6234 and 2d9b67e34 (the two registers, by their doors) | only the two registers conflicted; each was taken from b340f50a0 and regenerated by its door |
 
-## WHAT THE RULE DOES (factionRename.js :: applyNpcRenameToSettlement)
-- **The generated sentences.** The person's sentence homes pass through `townRename.js :: personNameRewrite`: the town's shields and do-nothing rule, plus the stripped possessive. The homes are the goals, the secrets, the relationship sentences, the prominent tie's three sentences, and the pressure line. The tie's two ends move by equality.
-- **A goal keyed by `goal.intent[w].target` {kind:'npc', id} to the renamed person** also takes `personBareNameRewrite` first. The bare base goes to the new name's bare base, with the same shields and do-nothing.
-- **The DM's own words are never rewritten (the town's rule, K2-3 (A); the chair's reading (1)).** This holds on any path the entity's ledger holds. The field, the ledger `value` and `editedAt` stay as typed. Only `originalValue`, the engine's sentence, follows. The patch's `rekeyUserEdit` is not taken.
-- **The register, by its own door.** NPC_NON_CASCADED_SURFACES goes from 14 to 2 (a shrink); 12 rows move to NPC_SENTENCE_SURFACES, citing the owner's page. The pins moved too: `npcRename.test.js` (the old :323 pin, rewritten), editCorpusRatchet [21, 14] -> [21, 2], and the crisisRenameCascade walker.
+## THE MEASURE AT THE MERGE (2d9b67e34 vs b340f50a0; 900 + 900 births, plan-C and plan-V; `results/merge/`)
+| measure | C | V |
+|---|---|---|
+| generated old-name leaves, before -> after | 31,493 -> **0** | 31,141 -> **0** |
+| the stripped possessive | 49 -> 0 | 78 -> 0 |
+| the keyed bare base (goals keyed by id to the person) | 79 -> 0 | 79 -> 0 |
+| goals keyed to ANOTHER person (asserted unmoved) | 83 -> 83 | 79 -> 79 |
+| other people's, houses' and powers' names unmoved | 2,319 / 2,319 | 2,305 / 2,305 |
+| DM-written lines kept as typed (field and ledger value) | 22,877 / 22,877 | 22,571 / 22,571 |
+| rename back (A to B to A) byte for byte | 4,621 of 4,624, both towns together | |
+| births equal to b340f50a0's (sha1) | 900 / 900 | 900 / 900 |
+| the shared page: stored stamp / served projection, old name | 334 -> 0 / 13,181 -> 0 | 341 -> 0 / 13,103 -> 0 |
 
-## THE MEASURE (900 + 900, at f1ee003a3's src; CONFIRMED)
-- **Generated old-name leaves:**
-  - C: 2,319 people, 31,493 -> 0.
-  - V: 2,305 people, 31,141 -> 0.
-  - The stripped possessive: 49 -> 0 and 78 -> 0.
-  - Keyed bare base: 79 -> 0 and 79 -> 0.
-- **Other names unmoved:** 2,319 of 2,319 and 2,305 of 2,305.
-- **DM-written lines kept as typed:** 22,877 of 22,877 and 22,571 of 22,571. Their originals followed: the same counts.
-- **Births:** 0 of 1,800 move (sha1 equal to 8b450f0a5's).
-- **Rename back:** 4,621 of 4,624 byte for byte.
-  - The ONE named exception is the generator's full possessive. One example: "reading Mist Finsson (the cartographer)'s correspondence" comes back as "Mist Finsson the cartographer's".
-  - The 3 cases: C dp-city-40, C dp-metropolis-82, V dp-town-148. The exception has its own test.
-- **The PDF bytes** (whole SettlementPDF; pdftotext; V's six towns):
-  - the renamed person's every old form prints 0 on all six;
-  - the full name was 26, 22, 26, 18, 32 and 21 before.
+- **The rename back's 3 exceptions are one cause, the generator's FULL possessive.** "Mist Finsson (the cartographer)'s" comes back as "Mist Finsson the cartographer's". The cases are C dp-city-40, C dp-metropolis-82 and V dp-town-148. This is named and tested ("THE NAMED EXCEPTION ...").
+- **The PDF bytes** (`pdftotext`, V's six towns; `results/pdf/`): the renamed person's every old form prints 0. The full name was 26, 22, 26, 18, 32 and 21 before.
 
-## IN SCOPE, EACH WITH A TEST (CONFIRMED green)
-- **Two people of one name:** both keys move, no sentence moves, and back is byte for byte. It is a guard (green at base), and M5 reds it.
-- **A rename during an advance** (the store's await):
-  - lands on the written record (red first);
-  - refuses when the roster moved;
-  - keeps the DM's words (red first).
-- **A lifecycle "New X" after the owner's rename:** the person's sentences move; the town's name, mark, configs and chronicle are unmoved (red first).
-- **Rename back:** both towns, plus the named exception (red first).
-- **The shared page:** `toPublicSafe`, both modes (red first).
-- **The PDF's view model and the Foundry zip's bytes** (red first). The PDF's own bytes are covered by the measure.
-- **A DM-edited home:** both towns, every home, unregistered paths too, the Library's immutable form, and a keyed goal (red first).
-- **The bare base:** keyed to the person moves; keyed to another and unkeyed stay; a bracketed new name; the full form inside a keyed goal; the bare rule's own do-nothing (red first).
+## THE FIRST PAINT (CONFIRMED 08:09 UTC on 2026-11-30)
+- **How measured:** `npm run build`, then `VERIFY_DIST=1 npx vitest run tests/build`. Run at the tip's code (1d758f5d4, with the same src as 2d9b67e34) and on b340f50a0 in a second worktree.
+- **The tool:** `tools/firstpaint.mjs` replicates `tests/build/vendorPdfLazy.test.js :: entryStaticClosure` and `entryTransferMeasurement`. The test's own assertion messages print the same totals on both trees.
+- **Rows:** `results/tip/first-paint-*.txt`.
 
-## THE NAMED LIMIT
-- A bare base outside a keyed goal (C 116, V 162 leaves) is left, by the do-nothing rule: a second person shares the base, and the text cannot say which.
+| first paint (8 files, the entry's static closure) | b340f50a0 | the tip | growth |
+|---|---|---|---|
+| raw | 1,205,770 | 1,206,367 | **+597 B** (inside the signed 1,500 B) |
+| gzip (level 9) | 384,763 | 385,009 | +246 B |
+| Brotli (quality 11) | 322,918 | 323,249 | +331 B |
 
-## THE GATES
-- **`npm run check:tail`:** NOT COMPLETED. Two runs were killed: one by the 30-minute background limit, and one by the chair's stop order at 06:51 UTC. See STATE.md.
-- **`node scripts/check-observed-shape-readers.mjs`:** exit 0 at 6c8651f00 (later commits are registers and docs). CONFIRMED
-- **Typechecks:** `typecheck:ratchet` 167 of 167; `typecheck:domain:strict` 1,113 of 1,113 (at 6c8651f00). CONFIRMED
-- **`tests/store/operationRegistry.walker.test.js`:** 24 of 24 (at 4cdbdb454). CONFIRMED
-- **`tests/lint`, each file alone:** 228 of 231 at f1ee003a3, and 228 of 231 on 8b450f0a5, with the SAME files and failing titles: proseComposed 1, proseCorpusBytes 2, siteCoherenceRatchet 1 (the line's four). CONFIRMED
-  - Mine, found and cured on the way: domainAnyCastBaseline, writerReach (by its door), sovereigntyLightingContract (by its door).
+- **Why it grows:** `townRename.js` is in the eager chain (settlementRenameHelpers imports it), and 124d adds the stripped possessive, `personShieldsOf`, `personBareNameRewrite`, `bareOf` and `strippedFormOf` to it. `factionRename.js` stays lazy (factionRenameDoorLazy is green).
+  - Rollup moved code between the entry chunk and engine-core: index -5,078 B, engine-core +5,675 B.
+  - The generation worker bundle went 2,746,240 -> 2,745,443 B.
+- **tests/build, VERIFY_DIST=1:** 609 passed, 13 failed, 6 skipped on BOTH trees. They are the SAME 13 titles (`results/tip/tests-build-reds-*.txt`; `diff` empty), all the line's:
+  - vendorPdfLazy ×4 (the three first-paint budgets, which the line is already past at 1,205,770 against 1,175,492, and the engine-chunk size);
+  - generationWorkerLazy ×1 (the worker ceiling);
+  - engineBundleReplay ×3, engineServiceCore ×1 and engineServiceStoreParity ×4 (the edge bundle is stale against src: never rebuilt by a seat).
 
-## NOT CHECKED
-- Cloud rows and the hosted database; the edge bundle: not reached.
-- Whether, in the product, a draft save's person can be renamed while a canon world advances: PLAUSIBLE. The store test drives the interleaving directly.
-- The PDF's own bytes inside a test: the test reads the view model the PDF draws from, and pdftotext read the bytes in the measure.
-- The AI copy (K2-10) under the new forms: it shares personNameRewrite (with the possessive) but NOT the keyed bare base, which is record-only. Covered only by K2-10's own tests.
-- The first-paint bytes: townRename.js is eager and grew, and the build plus tests/build were never run. UNVERIFIED; see STATE.md.
+## THE GATES AT THE TIP
+| gate | result | against b340f50a0 |
+|---|---|---|
+| the touching test files (92: every test file this branch changed since 8b450f0a5, plus every test file naming the rename modules; tests/build excluded, run above; list in `results/tip/touching-files.txt`) | 2,011 of 2,015. The reds are editCorpusRatchet A3/A4/A7, and proseComposed A0b (a tests/lint file in the set; the line's) | editCorpusRatchet run on both trees: the same 3 titles and the same 3 assertion messages (`results/tip/editCorpusRatchet-fail-*.txt`; `diff` empty) |
+| `tests/lint` whole, once, through `sh scripts/gate-tail.sh` | LINT_RESULT | LINT_BASE |
+| `npm run typecheck:ratchet` | TC_RATCHET | |
+| `npm run typecheck:domain:strict` | TC_STRICT | |
+| `node scripts/check-observed-shape-readers.mjs` | OBS_SHAPE | |
+| registers moved at the tip | none since 2d9b67e34 (docs and results only) | |
+
+- The predecessor's STATE said "83 touching files" without recording the list, so it could not be rebuilt. The 92 above are a recorded superset, defined by the rule in the table.
+- `npm run check:tail` was NOT run, by the chair's ruling: the chair runs the whole suite in four shards on this TIP.
+
+## READER 124c's FOUR "NOT CHECKED" ITEMS (step 3)
+1. **Two people of one name.**
+   - HELD by test:
+     - "TWO PEOPLE OF ONE NAME: both keys move (the join cannot tell them apart), and no sentence moves (the do-nothing rule)". This is C, a plain name, and the rename back is byte for byte. It is a guard (green at base), and M5 (no do-nothing) reds it.
+     - "the bare rule's own do-nothing: null where two people share the name, or where a stored name IS the bare base".
+   - HELD by measure: 0 do-nothing cases in 1,800 births (`results/merge/k12d-summary.txt`). No natural birth has twins.
+   - NOT HELD, and named as LIMITS:
+     - **(L1)** A bracketed twin's stripped possessive is held by construction, not by a test: `personNameRewrite` composes the possessive rule only behind a non-null full rule. A test would be green on both trees, so it would not be a red-first case.
+     - **(L2)** Renaming one twin moves BOTH people's names and keys. This is the 124c join by name (`settlementRenameHelpers.js :: renameNpcImpl` renames by the old name), so it is pre-existing and outside K12.
+2. **A rename during an advance.**
+   - HELD by test (`tests/store/personRenameDuringAdvance.test.js`, which drives a write into `renameNpcImpl`'s await):
+     - "(a) the written record still holds the person: the rename lands on it, its sentences moved, in one act" (red first);
+     - "(b) the write moved the roster under the index: the rename refuses and nothing moves";
+     - "(c) the DM's words on the written record stay as typed; the engine's original follows" (red first).
+   - NOT HELD, and named as LIMIT **(L3)**: the product's real advance is not driven.
+     - `renameNpcImpl` refuses on a canon town (`phase === 'canon'`, checked before and inside the producer).
+     - The advance refuses an uncanonized world (`campaignAdvanceSession.js:695`, `world_not_canonized`).
+     - So whether a world advance can write an open DRAFT town during a person's rename is PLAUSIBLE only (read, not executed). So is a stale advance writing after the rename (the reverse order).
+3. **A lifecycle "New X" after an owner's rename.**
+   - HELD by test: "a LIFECYCLE "New X" after the owner's rename of the town: a person's rename moves the person's sentences and none of the town's". This is C, red first. The town's name, owner mark, configs and chronicle are unmoved, and the rename back is byte for byte.
+   - NOT HELD, and named as LIMIT **(L4)**:
+     - a bracketed (V) person on the reborn town (the sentence rule is the same function, which V dp-city-21's test holds on a born town);
+     - the reverse order, a resettle after a person's rename (the resettle is a canon-world outcome, where a person's rename refuses).
+4. **The PDF bytes and the Foundry zip.**
+   - HELD by test (both red first): "C: the old name prints nowhere; the new one prints" and "V: ..." (`tests/foundry/personRenamePrints.test.js`). They cover the Foundry zip's own bytes (store-only, so plain UTF-8) and the view model the PDF draws from.
+   - HELD by measure: the PDF's own bytes, with pdftotext on V's six towns: every old form 0.
+   - NOT HELD, and named as LIMIT **(L5)**: the PDF's bytes inside a test. The hole is real but NOT cheap. Probed (`results/tip/pdf-decoder-probe.txt`): the repo's own reader (`tests/helpers/jsPdfPaintedText.js`) reads 0 of a react-pdf dossier's painted text where pdftotext reads 74 ("Guild Council"). A byte test needs a new react-pdf decoder, or pdftotext in CI.
+- **No red-first case was added:** none of the holes is both real and cheap. L1 cannot be red first; L5 needs a new decoder; L2-L4 are outside K12's code or unreachable by the product's own guard.
+
+## THE NAMED LIMITS (all)
+- **(L0)** A bare base outside a keyed goal: C 116 and V 162 leaves are left, by the do-nothing rule. A second person shares the base, and the text cannot say which person it means.
+- **(L1)-(L5)** as above.
+- **(L6)** The AI copy (K2-10) shares `personNameRewrite`, with the possessive, but NOT the keyed bare base, which is record-only. It is covered only by K2-10's own tests.
+- **(L7)** Not reached: cloud rows, the hosted database, the edge bundle (stale on the line; see tests/build).
