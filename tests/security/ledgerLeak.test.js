@@ -140,7 +140,6 @@ describe('LL-5 and LL-10: a second home that answers to no single entity fails c
     defenseProfile: { institutions: { walls: [{ name: 'Gate', desc: 'old gate' }, { name: 'Twin', desc: 'old twin' }, { name: 'Gone', desc: 'old gone' }] } },
     npcs: [{ id: 'n1', name: 'Ana', role: 'Smith', personality: { dominant: 'kind' } }, { id: 'n2', name: 'Bo', role: 'Guard', personality: { dominant: 'stern' } }],
     factions: [{ name: 'F', members: [{ id: 'n1', name: 'Ana', role: 'OLD role', personality: { dominant: 'OLD' } }, { id: 'n9', name: 'Ghost', role: 'gone role', personality: { dominant: 'x' } }] }],
-    powerStructure: { factions: [{ faction: 'P', members: [{ id: 'n2', name: 'Bo', role: 'OLD', personality: { dominant: 'OLD' } }] }] },
     relationships: [{ npc1Id: 'n1', npc2Id: 'n9', npc1Role: 'OLD tie role', npc2Role: 'absent party role' }],
     stress: [{ type: 'famine', castRoles: 'new cast' }],
     stressors: [{ type: 'famine', castRoles: 'old cast' }, { type: 'siege', castRoles: 'orphan cast' }],
@@ -156,7 +155,6 @@ describe('LL-5 and LL-10: a second home that answers to no single entity fails c
     expect(pub.factions[0].members[0].personality).toEqual({ dominant: 'kind' });
     expect('role' in pub.factions[0].members[1]).toBe(false); // the person is absent
     expect('personality' in pub.factions[0].members[1]).toBe(false);
-    expect(pub.powerStructure.factions[0].members[0]).toMatchObject({ role: 'Guard', personality: { dominant: 'stern' } });
     expect(pub.relationships[0].npc1Role).toBe('Smith'); // the tie role from its party
     expect('npc2Role' in pub.relationships[0]).toBe(false); // the party is absent
     expect(pub.stressors[0].castRoles).toBe('new cast');

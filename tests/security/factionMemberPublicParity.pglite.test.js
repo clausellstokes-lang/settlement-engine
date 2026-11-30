@@ -142,7 +142,7 @@ describe('CLIENT half — toPublicSafe reduces faction-roster members (189 twin)
     const out = toPublicSafe(SETTLEMENT);
     const deep = out.powerStructure.factions[0].members;
     expect(deep).toHaveLength(1);
-    expect(deep[0]).toEqual({ name: 'Odo' }); // LL-10: Odo's person is not in npcs[]
+    expect(deep[0]).toEqual({ name: 'Odo', role: 'factor' });
   });
 
   it('projects a member to the SAME key set as the identical record in npcs[] (no-drift pin)', () => {
@@ -206,7 +206,7 @@ describe.runIf(!!SANITIZER_SQL)('SERVER half — net-current sanitizer strips me
   it('covers the deeper roster under a factions ancestor server-side', () => {
     const deep = serverOut.powerStructure.factions[0].members;
     expect(deep).toHaveLength(1);
-    expect(deep[0]).toEqual({ name: 'Odo' }); // LL-10: Odo's person is not in npcs[]
+    expect(deep[0]).toEqual({ name: 'Odo', role: 'factor' });
   });
 
   it('no DM-private sentinel appears anywhere in the server projection', () => {

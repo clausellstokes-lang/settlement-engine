@@ -22,7 +22,8 @@
 --       goes. An entry whose path is the empty string goes (the client's reading).
 --   (2) _gallery_carry_canonical_words(served, raw): each second home takes its canonical
 --       entity's CURRENT words: a defence copy its house's `desc` (by name), a roster copy its
---       person's `role` and `personality` (by id, always: LL-10), a tie its parties' roles
+--       person's `role` and `personality` (by id, always: LL-10; the
+--       `factions[].members[]` roster, the one a generator writes), a tie its parties' roles
 --       (by id), a `stressors` copy its crisis's `castRoles` (by type); a copy that answers to
 --       no single entity has those fields withheld. LL-9 (b): `prominentRelationship.tension`
 --       takes the current phrasing (or pressure sentence) where it still holds the generated
@@ -196,9 +197,6 @@ begin
   -- LL-10: a roster copy carries its person's role and personality (by id, always).
   if jsonb_typeof(out -> 'factions') = 'array' then
     out := jsonb_set(out, '{factions}', public._gallery_carry_roster(out -> 'factions', people));
-  end if;
-  if jsonb_typeof(out #> '{powerStructure,factions}') = 'array' then
-    out := jsonb_set(out, '{powerStructure,factions}', public._gallery_carry_roster(out #> '{powerStructure,factions}', people));
   end if;
   -- LL-10: a tie's party roles come from the party (by id); a party absent: withheld.
   if jsonb_typeof(out -> 'relationships') = 'array' then

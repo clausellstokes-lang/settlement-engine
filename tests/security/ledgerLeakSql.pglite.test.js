@@ -120,7 +120,6 @@ describe.runIf(hasCure)('the ledger leak under the whole chain, as anon', () => 
       defenseProfile: { institutions: { walls: [{ name: 'Gate', desc: 'old' }, { name: 'Twin', desc: 'old' }, { name: 'Gone', desc: 'old' }], watch: 'not a list' } },
       npcs: [{ id: 'n1', name: 'Ana', role: 'Smith', personality: { dominant: 'kind' } }, { id: 'n1', name: 'Dup', role: 'Dup' }, { id: 'n2', name: 'Bo', role: 'Guard' }],
       factions: [{ name: 'F', members: [{ id: 'n2', role: 'OLD', personality: { dominant: 'OLD' } }, { id: 'n1', role: 'twice' }, { name: 'no id', role: 'x' }] }],
-      powerStructure: { factions: [{ faction: 'P', members: [{ id: 'n2', role: 'OLD' }] }] },
       relationships: [{ npc1Id: 'n2', npc2Id: 'n9', npc1Role: 'OLD', npc2Role: 'absent' }, { npc1Id: 'n2', type: 'no roles' }],
       stress: { type: 'famine', castRoles: 'new' }, stressors: { type: 'famine', castRoles: 'old' },
       prominentRelationship: { phrasing: 'DM words', tension: 'gen words' }, pressureSentence: 'p',
@@ -130,7 +129,7 @@ describe.runIf(hasCure)('the ledger leak under the whole chain, as anon', () => 
     expect(sorted(j)).toBe(sorted(json(toPublicSafe(odd))));
     expect(j.prominentRelationship.tension).toBe('DM words');
     expect(j.stressors.castRoles).toBe('new');
-    expect(j.powerStructure.factions[0].members[0].role).toBe('Guard');
+    expect(j.factions[0].members[0].role).toBe('Guard');
   });
 
   it('every anon answer is bare: the live share, a member revealed alone, the frozen copy; the DM share as stored', async () => {

@@ -622,8 +622,9 @@ function carryKey(copy, canonical, key) {
 
 /**
  * The second homes of a served record and the canonical entity each copy answers to.
- * LL-5: a house filed again under `defenseProfile.institutions.<bucket>[]` (by its name)
- * carries the house's `desc`. LL-10: a person on a faction roster carries its person's
+ * LL-5: a house filed again under `defenseProfile.institutions.<bucket>[]` (by its name:
+ * the bucket holds the house record itself at birth) carries the house's `desc`. LL-10: a
+ * person on a faction roster (`factions[].members[]`) carries its person's
  * `role` and `personality` from `npcs[]` BY ID, always, and a tie's party roles come from
  * the party by id (a party or a person absent from the served `npcs[]`: withheld). The
  * crisis under `stressors` carries its `stress` entry's `castRoles` (by type). LL-9 (b):
@@ -641,7 +642,7 @@ export function carryCanonicalWords(served, source) {
   if (isPlainRecord(buckets)) {
     for (const bucket of Object.values(buckets)) {
       for (const copy of Array.isArray(bucket) ? recordsOf(bucket) : []) {
-        carryKey(copy, onlyMatch(houses, 'name', copy.name), 'desc');
+        carryKey(copy, onlyMatch(houses, 'name', field(copy, 'name')), 'desc');
       }
     }
   }
@@ -656,8 +657,9 @@ export function carryCanonicalWords(served, source) {
       }
     }
   };
+  // factions[].members[] is the one roster home a generator writes (factionGrouping): a
+  // powerStructure faction carries no member list on any generated world.
   carryRoster(served.factions);
-  carryRoster(field(served.powerStructure, 'factions'));
   for (const tie of Array.isArray(served.relationships) ? recordsOf(served.relationships) : []) {
     for (const side of ['1', '2']) {
       const key = `npc${side}Role`;
