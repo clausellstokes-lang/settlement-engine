@@ -308,3 +308,4 @@ The cure: `renameTownInEventLog` passes over every `type === 'RENAME_SETTLEMENT'
   - No view code moved and the births are identical, so (d)'s pages (K5/K10) carry from 61336001e.
   - K6's id line is unchanged in renameTownInRecord.
 - **PLAUSIBLE (read):** a table-authored chronicle line is always typed `TABLE_INCIDENT` (tableLedger.js, pendingEditIntents.js), so none can fall under the `RENAME_SETTLEMENT` exemption.
+- **K6 at 67bca37e7** (the draft road, `results/k6-draft-road-67bca37e7.jsonl`): identical to 61336001e's filed measure, with the same adopted ids. CONFIRMED.
