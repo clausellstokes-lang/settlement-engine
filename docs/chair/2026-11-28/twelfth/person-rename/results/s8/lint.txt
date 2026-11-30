@@ -1,0 +1,19 @@
+# K12-S8 at cb981a96c, 17:50 UTC 2026-11-30
+## the two ratchets red on 8f3883ada (before the cure)
+     × A4 — NO GUARDED DIRECTORY CARRIES MORE MODULE-SCOPE WORKING-DIRECTORY ROOTS THAN BANKED 8ms
+     × no NEW un-anchored negative assertion anywhere in the test corpus 11ms
+      Tests  2 failed | 13 passed (15)
+## the whole tests/lint at cb981a96c (sh scripts/gate-tail.sh npx vitest run tests/lint)
+ Test Files  3 failed | 234 passed (237)
+      Tests  4 failed | 3458 passed (3462)
+[gate-tail] exit: 1 (the gate's own status, not a pipe's)
+     × C1 — the live row set equals the frozen baseline in both directions
+     × GZIP sits inside the 1 % band around its committed figure
+     × RAW is EXACT: above fails, below demands the row be lowered
+     × ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY
+## the same three files at 08bbea4e7 (a worktree): the same 4 titles, the same messages
+      Tests  4 failed | 110 passed (114)
+AssertionError: expected 20 to be less than or equal to 19
+AssertionError: expected [ …(6) ] to deeply equal []
+AssertionError: expected [ …(4) ] to deeply equal []
+AssertionError: THE CONTRADICTION INVENTORY MOVED. `added` = new (terrain, siteKind, decisiveToken) identities, a regression until proven otherwise. `grown` = a frozen row rose. `shrunk` / `vanished` 

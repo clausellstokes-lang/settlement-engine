@@ -38,6 +38,7 @@ A person's rename (`factionRename.js :: applyNpcRenameToSettlement`; the Library
 | K12-VITE: one row of `vite.config.js` (granted) | | e8b055ce1 (its own commit) | the five conditions (`results/size/R-sizes-cause.md`) |
 | K12-S6: an edge sentence says whom it means by the edge's own ids (the put-back and the second rename after a drop) | 9f709ba20 | 44e3207b8 | S6-M1 to S6-M3 (`results/s6/mutants.txt`; M2 and M3 survived the first run, each reds on a new arm of the fixture) |
 | K12-S7: a leaf with no id is never half-rewritten (a secret, the pressure sentence, an edge holding both) | acbaafb79 | 635c34cd9 (K12-S5's step 1 narrowed to the leaf left as born: named) | S7-M1 to S7-M3 (`results/s7/mutants.txt`; M2 survived the first run, reds on the S6 fixture's drop case) |
+| K12-S8: two lint ratchets on `tests/build/personRenameLazy.test.js` (moduleScopeCwdRatchet A4, negativeAssertionAnchor), cured in the test (root from `import.meta.url`; `expectAbsentWithAnchor`); no bank, no baseline, no src | red on 8f3883ada (the chair's four shards) | cb981a96c | tests/lint 3,458 of 3,462; the 4 are the line's (`results/s8/lint.txt`) |
 | the merge of the landed line 08bbea4e7 | | 6d02bfe99; the lighting census 82c9325cc | |
 
 **One behaviour made consistent, accepted by the chair (11:51 UTC):** where the old and new bare bases are equal ("Minghao Ma" -> "Minghao Ma (the elder)"), a keyed goal keeps the bare base, as any bracketed new name writes its bare base into a keyed goal.
