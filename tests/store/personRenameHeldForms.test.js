@@ -126,12 +126,16 @@ describe('K12-S5: a BRACKET DROPPED runs the cascade (the do-nothing rule fires 
   /** the brewer's printed forms and keyed goals, as a fingerprint @param {any} rec @param {string} brewerId */
   const brewerPrint = (rec, brewerId) => JSON.stringify({ full: strings(rec).filter((t) => t !== BREWER && t.includes(BREWER)), poss: strings(rec).filter((t) => t.includes('Masao Deng the brewer\'s')), goals: keyedTo(rec, brewerId) });
   const notKeys = (/** @type {any} */ rec, /** @type {string} */ name) => strings(rec).filter((t) => t !== name && t.includes(name));
-  it('step 1, THE DROP: the factor\'s sentences follow (the old bracketed name and its possessive left nowhere); the brewer\'s forms and keyed goals moved 0', async () => {
+  it('step 1, THE DROP: the factor\'s sentences follow, save a leaf with no id, left AS BORN (K12-S7); the brewer\'s forms and keyed goals moved 0', async () => {
     open(born.town2); const pre = live(); const brewer = pre.npcs.find((/** @type {any} */ n) => n.name === BREWER);
     expect(notKeys(pre, FACTOR).length, 'the premise: sentences name the factor in full').toBeGreaterThan(0);
     await S().renameNPC(idx(pre, FACTOR), 'Masao Deng');
     const after = live();
-    expect(notKeys(after, FACTOR), 'the old bracketed name').toEqual([]);
+    // K12-S7 (the thirteenth chair's ruling of 15:34 UTC) narrows "left nowhere": a leaf with no id that names the factor in full is
+    // left exactly as born (the drop writes a base the brewer holds), so the old bracketed name stands only in a leaf born so.
+    const bornLeaves = new Set(notKeys(pre, FACTOR));
+    expect(notKeys(after, FACTOR).filter((t) => !bornLeaves.has(t)), 'the old bracketed name, outside a leaf left as born').toEqual([]);
+    expect(notKeys(after, FACTOR).length, 'fewer than at birth: the keyed homes moved').toBeLessThan(bornLeaves.size);
     expect(strings(after).filter((t) => t.includes('Masao Deng the warehouse factor\'s')), 'its stripped possessive').toEqual([]);
     expect(brewerPrint(after, brewer.id), 'the brewer\'s forms and goals').toBe(brewerPrint(pre, brewer.id));
   });

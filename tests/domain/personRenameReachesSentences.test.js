@@ -504,4 +504,18 @@ describe('K12-S6: an edge says whom it means by its own ids (a fixture for each 
     expect(rec.relationships[2].description, 'the brewer\'s own edge').toBe(base.relationships[2].description);
     expect(rec.relationships[3].description, 'an edge holding neither: its ids do not say whom the base means').toBe(base.relationships[3].description);
   });
+  it('K12-S7: THE DROP itself ("Masao Deng (the warehouse factor)" to "Masao Deng", beside the brewer): an edge holding both is left as born, his own edge moves, and the put-back is byte for byte', () => {
+    const FACTOR = 'Masao Deng (the warehouse factor)';
+    const rec = { name: 'Bramblewatch', npcs: [{ id: 'f', name: FACTOR }, { id: 'b', name: 'Masao Deng (the brewer)' }, { id: 'm', name: 'Mira Solt' }],
+      relationships: [
+        { from: 'f', to: 'm', npc1Name: FACTOR, npc2Name: 'Mira Solt', description: `${FACTOR} owes Mira Solt.` },
+        { from: 'f', to: 'b', npc1Name: FACTOR, npc2Name: 'Masao Deng (the brewer)', description: `${FACTOR} taught Masao Deng (the brewer) everything.` },
+      ] };
+    const base = clone(rec);
+    applyNpcRenameToSettlement(rec, FACTOR, 'Masao Deng');
+    expect(rec.relationships[0].description, 'his own edge: its ids say whom it means').toBe('Masao Deng owes Mira Solt.');
+    expect(rec.relationships[1].description, 'an edge holding both: never "Masao Deng taught Masao Deng (the brewer)"').toBe(base.relationships[1].description);
+    applyNpcRenameToSettlement(rec, 'Masao Deng', FACTOR);
+    expect(JSON.stringify(rec), 'the put-back').toBe(JSON.stringify(base));
+  });
 });

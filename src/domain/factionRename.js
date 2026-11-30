@@ -1342,8 +1342,10 @@ export function applyNpcRenameToSettlement(settlement, oldName, newName, namesFr
   // keyed text. An edge that also holds a namesake does nothing there (the limit, for the ids point). Only the edge's own ids; the
   // namesakes by the one printed-forms rule (`townRename.js :: printedFormsOf`), no new matcher by name.
   const namesFrom0 = isRecord(namesFrom) ? namesFrom : settlement;
+  // K12-S7 (15:34 UTC): a namesake is also a person one of whose printed forms IS the NEW name (the drop's own act: "Masao Deng
+  // (the warehouse factor)" to "Masao Deng" beside the brewer), so an edge holding both is left as born by the drop and the put-back.
   const namesakeIds = new Set((listOf(namesFrom0.npcs) || []).filter((n) => isRecord(n) && typeof n.id === 'string' && !isSameName(n.name, oldName)
-    && printedFormsOf({ npcs: [n] }).people.includes(String(oldName).trim())).map((n) => String(/** @type {StoredRecord} */ (n).id)));
+    && printedFormsOf({ npcs: [n] }).people.some((f) => f === String(oldName).trim() || f === String(newName).trim())).map((n) => String(/** @type {StoredRecord} */ (n).id)));
   const edgeRule = withLaterMentions(personNameRewrite(namesFrom0, oldName, newName, true), namesFrom0, oldName, newName);
   /** the rule of one edge: the keyed rule where its own ids hold the person and no namesake @param {StoredRecord} edge */
   const edgeRuleOf = (edge) => {

@@ -37,13 +37,17 @@ export function personNameRewrite(settlement, oldName, newName, keyed = false) {
  * do-nothing rule); where the NEW name is a name another entity holds, in any printed form (K12-S4, row 8: the card's name
  * moves, as on the line, and the rename back is byte for byte); and, in a text that does not say by id whom it means (`keyed`
  * false), where the OLD name is another entity's printed form (K12-S2 (2): "Masao Deng" is also "Masao Deng (the brewer)"'s
- * bare base). Every printed form of every other entity shields (K12-S2 (1)).
+ * bare base), or the NEW name is (K12-S7: a no-id leaf moves whole and returns whole, or is left as born). Every printed form of
+ * every other entity shields (K12-S2 (1)).
  * @param {object} settlement @param {string} from @param {string} to @param {boolean} [keyed] a goal keyed by id to the person
  * @returns {RenameStep[] | null}
  */
 function personStepsOf(settlement, from, to, keyed = false) {
   const { names, forms, held } = personShieldsOf(settlement, from, to);
-  if (held.includes(to) || (!keyed && forms.includes(from))) return null;
+  // K12-S7 (the thirteenth chair's ruling of 15:34 UTC): in a text with no id a leaf is never half-rewritten. Where the NEW name is
+  // another entity's printed form (a bracket dropped to a base a namesake holds), the text is left exactly as born: written under
+  // that form it would point at the namesake, and no later act could say whom it meant.
+  if (held.includes(to) || (!keyed && (forms.includes(from) || forms.includes(to)))) return null;
   const full = stepOver(names, from, to, false, forms);
   if (!full) return null;
   const possessive = qualifiedPossessiveOf(from) || qualifiedPossessiveOf(to) ? stepOver(names, possessiveOf(from), possessiveOf(to), false, forms) : null;
