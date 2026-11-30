@@ -51,6 +51,18 @@ afterEach(cleanup);
 const SLUG = 'u'.repeat(42);
 
 const used = new Set();
+// THE WARM-UP (discarded; the pilot's tool's own): the file's first party-link render does not reach its tabs inside the walk's
+// wait while the modules load, so one town is rendered first and thrown away. It judges nothing.
+test('warm-up (discarded)', async () => {
+  await loadGenerationLawPayloads();
+  const born = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: GRID[11].seed, customContent: {} });
+  const town = withPublicProse(born, composePublicProse(born));
+  mocks.unlisted = { id: 'save-0', name: town.name, tier: town.tier, slug: SLUG, unlisted: true, author_name: '', dossier: town, gallery_share_dm: false, gallery_member_overrides: null, is_owner: false };
+  const d = await fetchPublicDossier(SLUG);
+  mocks.store = { ...storeFor(town, vi.fn), settlement: null, savedSettlements: [], auth: { tier: 'anon' }, customContent: { traditions: [] }, systemState: null };
+  const { container } = render(<PartyLinkView dossier={d} auth={{ tier: 'anon' }} onReport={vi.fn()} reportBusy={false} />);
+  await walkDossier(container, { fireEvent, waitFor, expect }).catch(() => null);
+}, 300000);
 describe('127 arm B, the players\' page: no frozen word prints in the grid (a culture\'s own word and the shrink-only allowances excepted)', () => {
   for (const row of GRID) {
     test(`${row.seed} (${row.culture})`, async () => {
@@ -67,7 +79,7 @@ describe('127 arm B, the players\' page: no frozen word prints in the grid (a cu
       expect(Object.keys(views).length, 'anti-vacuity: the walk reached the tabs').toBeGreaterThanOrEqual(10);
       const { violations, used: u } = judgePage(views, row.culture, FROZEN_WORD_RE);
       for (const id of u) used.add(id);
-      expect(violations).toEqual([]);
+      expect(violations.length, `the frozen words this page prints:\n${violations.join('\n')}`).toBe(0);
     }, 300000);
   }
   test('the allowances are shrink-only: never above the ceiling, and every one naming this page is read here', () => {

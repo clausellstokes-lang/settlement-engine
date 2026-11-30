@@ -48,7 +48,7 @@ describe('127 arm B, the owner\'s page: no frozen word prints in the grid (a cul
       expect(Object.keys(views).length, 'anti-vacuity: the walk reached the tabs').toBeGreaterThanOrEqual(15);
       const { violations, used: u } = judgePage(views, row.culture, FROZEN_WORD_RE);
       for (const id of u) used.add(id);
-      expect(violations).toEqual([]);
+      expect(violations.length, `the frozen words this page prints:\n${violations.join('\n')}`).toBe(0);
     }, 300000);
   }
   test('the allowances are shrink-only: never above the ceiling, and every one naming this page is read here', () => {
