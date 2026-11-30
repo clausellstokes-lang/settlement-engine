@@ -451,3 +451,14 @@ SEAT: 127b's builder. NEXT LANDING: 124b.
   UNDER the signed +6,036 / +2,143 / +1,823 in all three (the same source minifies 23 B shorter beside the voices). The
   +315 B's cause corrected by the builder's builds: c4c30f90b +123 and 71c9d87b2 +192, both stopper cures in the eager
   `facts/powerKind.js`; K8-13 adds 0 raw (its module is lazy).
+- 11:50 UTC on 2026-11-30: **124d: K12-S1 CURED AND PROVEN AT 8483c6dee** (one pass, each step's output masked from the later steps by the
+  K2-9 placeholder; red first 1e94208f8; the reader's 36 renames 0 wrong and 36 back; on the corpus, four containing shapes
+  a person, C 9,276 + V 9,220 renames, 0 wrong where the control had 7,718; births 1,800 equal; first paint +886 / +379 /
+  +534, inside the 1,500 raw). Its "TIP?" WITHDRAWN by the builder: S2, S3, S4 reached it after; ONE tip follows.
+- 11:50 UTC on 2026-11-30: **A FAULT OF THE LINE AS LANDED, FOUND BY 124d's BUILDER ON THE CHAIR's ASK (K12-S1's "also measure"): A POWER's
+  RENAME DOUBLES WHEN THE NEW NAME HOLDS THE OLD** ("the Old Old Occupation Authority"): C 6,268 of 6,940 such renames
+  (55,392 leaves), V 5,668 of 6,416; identical on b340f50a0 (so the line's, not 124d's); the cause as read (PLAUSIBLE):
+  `factionRename.js :: substituteName` runs three passes in sequence. The TOWN's rename: 0 wrong. **ASSIGNED: POINT 124e,
+  its own unit** (124e now holds: the cascade into criminalInstitutions / incomeSources.source / relationships.tension with
+  the leak's cross test; the voices' power card id on a rename-stable key (K8-16); this doubling). UNVERIFIED: whether
+  production's code (master) has the same doubling: 124e's builder measures master too; if so it is told to the owner.
