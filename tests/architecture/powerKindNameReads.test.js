@@ -67,7 +67,9 @@ const EXEMPT = Object.freeze({
   'src/domain/dossier/powerStrata.js': { count: 2, reason: `${ROUTED4('an occupation by name, after its archetype: kind.occupier')}; routed (R6, the chair's ruling of 20:40 UTC on 2026-11-29) — a vacant seat's claimants (CLAIMANT_NAMED): kind.claimant` },
   'src/domain/dossier/powerSupport.js': { count: 5, reason: `${ROUTED4('a craft power by /craft|artisan/ (152): kind.craftPower')}; ${IDENTITY} (310, 313; the backing tallies keyed by name, 507 and 557, the K3-3 key form)` },
   'src/domain/events/batch.js': { count: 3, reason: `${IDENTITY} (the event namespace)` },
-  'src/domain/facts/crisisBody.js': { count: 1, reason: `${IDENTITY} (the crisis names its powers)` },
+  // K8-17 (the chair's ruling of 12:19 UTC on 2026-11-30): NOT identity, as this row once said (NO_FACE is a constant table, not names
+  // the rename moves on both sides): a READER of a kind off a name, routed for the debt crisis; the other NO_FACE kinds keep the name
+  'src/domain/facts/crisisBody.js': { count: 1, reason: 'routed (K8-17) — the debt crisis\'s own power: kind.dmCreditor answers first (49); the other crisis powers with no face row by name (NO_FACE: no stored key; asked at birth only, the voices ask debt and religious_conversion, the latter by the face row: kind.dmFace)' },
   'src/domain/facts/guild.js': { count: 1, reason: ROUTED_R1('the town\'s guild presence (namesGuild): kind.commerceGuild') },
   'src/domain/facts/officeForms.js': { count: 1, reason: ROUTED },
   'src/domain/facts/rulerKind.js': { count: 1, reason: ROUTED_K3('the ruler kind (rulerKindOfLabel): kind.ruler') },
@@ -80,7 +82,7 @@ const EXEMPT = Object.freeze({
   'src/domain/rulingPower.js': { count: 1, reason: 'routed (R5, the chair\'s ruling of 20:35 UTC on 2026-11-29) — the coup keeps the seat\'s form (keepsForm hands the incumbent\'s name to pairLicense): the incumbent\'s stored kind.form.pairs answer first' },
   'src/domain/seat/holderOfSeat.js': { count: 3, reason: 'routed (R2, the chair\'s rulings of 20:17 and 20:35 UTC on 2026-11-29) — the seat\'s FORM: the governing row\'s stored kind.form answers the office kind (row: formKindOf), R5 (family: the appointed family, APPOINTED_SEAT_FORMS) and the crown (family, crown: isCrownedForm) first; the name only where none is stored' },
   'src/domain/seat/seatTable.js': { count: 1, reason: ROUTED4('a craft power by /craft|artisan/: kind.craftPower') },
-  'src/domain/spatial/cultureDistance.js': { count: 1, reason: `${IDENTITY} (two towns under one governing name)` },
+  'src/domain/spatial/cultureDistance.js': { count: 1, reason: 'identity ACROSS TWO RECORDS (K8-17\'s re-read) — two towns under one governing name (184): a rename moves ONE side, so a DM\'s rename in one town parts them; no kind is read: a limit for the ids point' },
   'src/domain/summary/settlementQuickGuide.js': { count: 1, reason: ROUTED_R1('the guide\'s guild and estate clauses (powersNamed): kind.commerceGuild, kind.estate') },
   // the merge of the voices (126b, fce944924; RENAME-BUILD 4): the power card's BODY tests the stress face row's leaderless text, the
   // row found by stressPowerRowOf, which answers a renamed power by its stored kind.dmFace first (K3-2 (7)); 1,800 births, every power

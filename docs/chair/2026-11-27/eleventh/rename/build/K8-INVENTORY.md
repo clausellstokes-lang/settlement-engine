@@ -140,3 +140,31 @@ place), `guardRules.js:277-278` (the message), `settlementPolitics.js:894/953` (
 NOT A PICK (key formation, dedupe by name, lookups): the table's 16 rows.
 
 NOT IN THIS CENSUS: view-time HASH picks keyed by a power's name (A30, A15: (i) above), a separate class.
+
+## (vi) K8-17: THE DEBT CRISIS's OWN POWER, AND THE WALKER's IDENTITY ROWS RE-READ (the chair's ruling K8-17 of 12:19 UTC on 2026-11-30), RENAME-BUILD 4
+
+ROUTED: `facts/crisisBody.js :: crisisBodyOf` read the debt crisis's own power by its born NAME (`NO_FACE`: "Creditor's Representative")
+although `kind.dmCreditor` is stored; the voices ask "crisis body: indebted" at VIEW time. Measured first (all 1,800, every power
+renamed, `tools/debt-harness.jsx`): the debt fact flipped on C 5 | V 14 towns; the crisis card's quote moved on C dp-town-60, C
+dp-metropolis-0, V dp-city-86. Red c3769f9ab ((z4), C dp-town-60), cure f4f71a655 (ONE clause: `kind.dmCreditor` first, the name only
+where no kind is stored), the mutant (the name only) reds. `/creditor/` names one other born power on the corpora, C dp-city-113's "Crown
+Creditors (Noble Coalition)", a debt town whose fact is true born and renamed by its face row: the stored verdict and the name rule agree on
+every birth.
+A LIMIT, named: the other crisis powers with no face row (`NO_FACE`: The Inquiry, Reform Movement / Journeymen's League, Newcomers'
+Settlement / Departure Committee, Peace Movement, Revolt Leadership / Abolitionist Network) have no stored key; renamed, their fact
+flips (recently_betrayed C 1 | V 7, insurgency C 0 | V 4, mass_migration C 3 | V 2 towns), but nothing asks those facts after birth
+(`powerSiblings.js` and `narrativeText.js` at birth; the voices ask only indebted, routed, and religious_conversion, by the face row,
+routed by `kind.dmFace`). For the ids point, or a stored verdict if a view-time reader ever asks them.
+
+THE WALKER's IDENTITY ROWS RE-READ (`tests/architecture/powerKindNameReads.test.js`; each flagged line read; one line each):
+- `crisis/crisisCast.js:701`: identity: `losers` is the stakes' `factionId`, a stored NAME the cascade rewrites (K8 (ii)), joined to the roster's current names.
+- `display/defenseDisplay.js:928`: identity, and not a power: the live and fallen INSTITUTIONS' names, joined to the force entries.
+- `display/governanceAccount.js:285`: identity: `already`, the names this account has printed, so a power is not printed twice.
+- `display/stateProse/magicFlagTruth.js:36`: identity: the roster's category looked up by a backer's name, both read off the same record.
+- `display/publicSafe.js:328, 418`: identity: the share's name shield (every current name) and its hidden set.
+- `dossier/powerSupport.js:311, 314, 508, 558`: identity: the rivals set and the backing tallies keyed by the current names.
+- `events/batch.js:459, 462-463`: identity: the event namespace, the record's current names.
+- `roles/roleClass.js:121`: identity: `contestsNiche` (a stored name the cascade rewrites) joined to the governing set.
+- `facts/crisisBody.js:49`: NOT identity, as the row said: CORRECTED (routed, above).
+- `spatial/cultureDistance.js:184`: NOT "both sides": two towns' governing names compared ("same overlord"), and a rename moves ONE of them,
+  so a DM's rename in one town parts them. No kind is read: a LIMIT for the ids point (the row corrected to say so).
