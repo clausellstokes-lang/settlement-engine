@@ -1,0 +1,5 @@
+      Tests  4 failed | 91 passed (95)
+     × A3 no merged object mixes a taken leaf with a settled leaf outside a declared consistency group
+     × A4 the town keeps its invariants, the layer channel escalates nothing, and the config channel is named
+     × A7 the honesty figures are re-measured and the ride-along has its first population in the chain
+     × ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY
