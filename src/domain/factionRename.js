@@ -734,6 +734,18 @@ function substituteName(text, oldName, newName) {
 }
 
 /**
+ * THE AI COPY's RULE FOR A POWER's RENAME (point 124e U1; the thirteenth chair's ruling 124e-2): the same one substitution
+ * the record's prose takes (`substituteName`), handed to `aiSlice.js :: applyCosmeticRename` for `kind: 'power'`, so the AI
+ * copy writes each form once and knows the power's article ("the Elder Council" renamed "The Elder Council" stays, never
+ * "the The Elder Council"). The town's and the person's rules keep their own paths (`townRename.js`).
+ * @param {string} oldName @param {string} newName
+ * @returns {(v: unknown) => unknown} the rewrite of a text (a non-string is handed back)
+ */
+export function powerNameRewrite(oldName, newName) {
+  return (v) => (typeof v === 'string' ? substituteName(v, oldName, newName) : v);
+}
+
+/**
  * Rewrite every entry of a string ARRAY that exactly names the renamed faction.
  * Used for the name-keyed link lists. An entry holding a real slug id
  * (`faction.<slug>`) can never equal a display name, so a MIXED list heals only

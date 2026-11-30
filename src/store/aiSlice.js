@@ -865,10 +865,12 @@ export const createAiSlice = (set, get) => ({
     const prior = cosmeticRenameTail.get(saveId) || Promise.resolve();
     /** @type {Promise<unknown>} */ let persisted = Promise.resolve();
     const step = prior.then(async () => {
-      const { applyRenameToAiData, applyTownRenameToAiData, applyPersonRenameToAiData } = await import('../lib/narrativeMutations.js');
+      const { applyRenameToAiData, applyTownRenameToAiData, applyPersonRenameToAiData, applyPowerRenameToAiData } = await import('../lib/narrativeMutations.js');
       // POINT 124's cure (K2-3 (B)): a TOWN's rename takes the record's cascade rule (its shields, its do-nothing rule) by the
-      // one helper, over the saved record's other names; K2-10: a PERSON's takes the same rule; the power's keeps its own path.
+      // one helper, over the saved record's other names; K2-10: a PERSON's takes the same rule; 124e U1 (ruling 124e-2): a
+      // POWER's takes the record's own power substitution (`factionRename.js :: powerNameRewrite`, the article known).
       const rules = kind === 'town' || kind === 'person' ? await import('../domain/townRename.js') : null;
+      const powerRules = kind === 'power' ? await import('../domain/factionRename.js') : null;
       const state = get();
       const entry = state.savedSettlements.find(s => s.id === saveId);
       if (!entry) return;
@@ -876,7 +878,9 @@ export const createAiSlice = (set, get) => ({
         ? applyTownRenameToAiData(entry.aiData, oldName, newName, rules.townNameRewrite(entry.settlement, oldName, newName))
         : kind === 'person' && rules
           ? applyPersonRenameToAiData(entry.aiData, oldName, newName, rules.personNameRewrite(entry.settlement, oldName, newName))
-          : applyRenameToAiData(entry.aiData, oldName, newName);
+          : kind === 'power' && powerRules
+            ? applyPowerRenameToAiData(entry.aiData, oldName, newName, /** @type {(s: string) => string} */ (powerRules.powerNameRewrite(oldName, newName)))
+            : applyRenameToAiData(entry.aiData, oldName, newName);
       // If nothing changed (no narrative, or the name didn't appear anywhere),
       // skip the network round-trip.
       if (nextAiData === entry.aiData) return;

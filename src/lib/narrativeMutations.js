@@ -151,6 +151,16 @@ export function applyPersonRenameToAiData(aiData, oldName, newName, rewrite) {
 }
 
 /**
+ * A POWER's rename of the AI copy (point 124e U1, the thirteenth chair's ruling 124e-2): every string of both halves through the
+ * rule handed in, the record's own power substitution (`domain/factionRename.js :: powerNameRewrite`), the same walk as the
+ * person's. Without a rule nothing is rewritten.
+ * @param {any} aiData @param {string} oldName @param {string} newName @param {((s: string) => string) | null} rewrite
+ */
+export function applyPowerRenameToAiData(aiData, oldName, newName, rewrite) {
+  return applyPersonRenameToAiData(aiData, oldName, newName, rewrite);
+}
+
+/**
  * Apply multiple cosmetic renames in one pass. Useful when a single edit
  * triggers several substitutions (e.g. renaming a faction also renames
  * cross-settlement references to it).

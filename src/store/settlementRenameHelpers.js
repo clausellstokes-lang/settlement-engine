@@ -460,7 +460,7 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
     ? [activeSaveId, ...modifiedSaves]
     : modifiedSaves;
   for (const saveId of cosmeticTargets) {
-    get().applyCosmeticRename?.({ saveId, oldName, newName: trimmed });
+    get().applyCosmeticRename?.({ saveId, oldName, newName: trimmed, kind: 'power' }); // 124e U1 (ruling 124e-2): the record's power substitution
   }
   return {
     changed: true,

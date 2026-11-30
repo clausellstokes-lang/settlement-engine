@@ -3,3 +3,4 @@ M1 passes in sequence (the whole name re-read after the regex) -> RED Tests  4 f
 M2 the article forms skipped where the bodies are equal -> RED Tests  2 failed | 2 passed (4)
 M3 the label rule dropped -> RED Tests  1 failed | 3 passed (4)
 M4 the head article always before the whole name -> RED Tests  1 failed | 3 passed (4)
+M5 (ruling 124e-2) the store passes no kind 'power' to applyCosmeticRename -> RED (tests/store/powerRenameAiCopyOnce.test.js), restored

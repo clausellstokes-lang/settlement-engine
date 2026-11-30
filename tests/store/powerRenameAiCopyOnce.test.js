@@ -63,9 +63,11 @@ describe('(a) the four containing shapes reach the AI copy once', () => {
     /** @type {string[]} */ const failures = [];
     const town = String(born.name);
     const powers = born.powerStructure.factions.map((/** @type {any} */ f) => String(f.faction));
+    let renames = 0;
     for (const [i, p] of powers.entries()) {
       for (const to of [`Old ${p}`, `${p} II`, `${p} of ${town}`, ...(/^The /i.test(p) ? [] : [`The ${p}`])]) {
         const ai = aiOf(town, p);
+        renames += 1;
         const st = storeWith(born, ai);
         await st.getState().renameFaction(i, to); await settle();
         const want = { aiSettlement: aiOf(town, to).aiSettlement, aiDailyLife: aiOf(town, to).aiDailyLife };
@@ -78,7 +80,8 @@ describe('(a) the four containing shapes reach the AI copy once', () => {
       }
     }
     expect(failures).toEqual([]);
-    expect(powers.length).toBeGreaterThanOrEqual(2);
+    // anchored: the shapes ran (a town with no power would pass vacuously)
+    expect(renames).toBeGreaterThanOrEqual(4);
   }, HEAVY);
 });
 
