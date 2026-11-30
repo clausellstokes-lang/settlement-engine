@@ -9,8 +9,8 @@
  * the governing power holds none.
  *
  * Moved here: causalState.js's LAWFUL_ / ANARCHIC_GOVERNMENT_PATTERN (law and order +8 / -8), the war-capacity model's (worldPulse, militaryStrength)
- * MARTIAL_ / PACIFIST_GOVERNMENT_PATTERN (war will +14 / -10), worldPulse/religionLegitimacy.js's GOVERNMENT_LAW_AFFINITY and
- * its theocracy test, worldPulse/religionState.js's mandate classes; the two forms that are one born form each
+ * MARTIAL_ / PACIFIST_GOVERNMENT_PATTERN (war will +14 / -10), worldPulse/religionLegitimacy.js's law-affinity patterns
+ * (its signed values stay there) and its theocracy test, worldPulse/religionState.js's mandate classes; the two forms that are one born form each
  * (`seat/holderOfSeat.js`'s crown seat, `people/cardPowers.js`'s Household Council).
  *
  * A leaf: no imports. Pure: no randomness, no clock.
@@ -25,14 +25,14 @@ export const MARTIAL_GOVERNMENT_PATTERN = /militar|autocra|junta|warlord|imperia
 export const PACIFIST_GOVERNMENT_PATTERN = /commune|peasant|monastic|mercantile|merchant|free city/i;
 
 /**
- * The law-axis affinity of a form (+1 lawful … −1 chaotic, 0 centre; worldPulse/religionLegitimacy.js), matched on the
- * lower-cased label in order.
+ * The law-axis CLASS of a form (worldPulse/religionLegitimacy.js's table, in order: the patterns live here, the signed affinity
+ * each class carries stays in that module's own table), matched on the lower-cased label; 'none' where none matches.
  */
-export const GOVERNMENT_LAW_AFFINITY = /** @type {ReadonlyArray<readonly [RegExp, number]>} */ (Object.freeze([
-  [/crimin|syndicate|thiev|outlaw|pirate|bandit/, -1.0],                 // criminal syndicates ⇒ chaotic
-  [/free.?town|frontier|tribal|moot|clan|nomad|compact|commune|anarch/, -0.6], // free-towns / frontier / tribal ⇒ chaotic-lean
-  [/merchant|council|republic|oligarch|confeder|guild|senate|parliament/, 0], // merchant councils ⇒ centre
-  [/monarch|feudal|autocra|imperial|empire|kingdom|throne|royal|king|queen|emperor|duke|dukedom|magistr|magocra|despot|dynast|principality/, 1.0], // feudal/royal/dukedom/magistracy ⇒ lawful
+export const GOVERNMENT_LAW_CLASSES = /** @type {ReadonlyArray<readonly [RegExp, 'criminal' | 'frontier' | 'centre' | 'royal']>} */ (Object.freeze([
+  [/crimin|syndicate|thiev|outlaw|pirate|bandit/, 'criminal'],                 // criminal syndicates ⇒ chaotic
+  [/free.?town|frontier|tribal|moot|clan|nomad|compact|commune|anarch/, 'frontier'], // free-towns / frontier / tribal ⇒ chaotic-lean
+  [/merchant|council|republic|oligarch|confeder|guild|senate|parliament/, 'centre'], // merchant councils ⇒ centre
+  [/monarch|feudal|autocra|imperial|empire|kingdom|throne|royal|king|queen|emperor|duke|dukedom|magistr|magocra|despot|dynast|principality/, 'royal'], // feudal/royal/dukedom/magistracy ⇒ lawful
 ]));
 /** A theocracy (religionLegitimacy.js's law fit; religionState.js's mandate and alignment). */
 export const THEOCRACY = /theocra/;
@@ -49,7 +49,7 @@ export const HOUSEHOLD_FORM = 'Household Council';
 
 /** @typedef {'lawful' | 'anarchic' | 'none'} FormOrder */
 /** @typedef {'martial' | 'pacifist' | 'none'} FormWar */
-/** @typedef {{ law: number, mandate: 'theocracy' | 'royal' | 'none', rule: 'theocracy' | 'despot' | 'traditional' | 'other' }} FormFaith */
+/** @typedef {{ law: 'criminal' | 'frontier' | 'centre' | 'royal' | 'none', mandate: 'theocracy' | 'royal' | 'none', rule: 'theocracy' | 'despot' | 'traditional' | 'other' }} FormFaith */
 
 /** @param {unknown} label @returns {FormOrder} */
 export function orderOfLabel(label) {
@@ -66,8 +66,9 @@ export function warOfLabel(label) {
 /** @param {unknown} label @returns {FormFaith} */
 export function faithOfLabel(label) {
   const g = String(label || '').toLowerCase();
-  let law = 0;
-  for (const [re, v] of GOVERNMENT_LAW_AFFINITY) if (re.test(g)) { law = v; break; }
+  /** @type {FormFaith['law']} */
+  let law = 'none';
+  for (const [re, cls] of GOVERNMENT_LAW_CLASSES) if (re.test(g)) { law = cls; break; }
   const theocracy = THEOCRACY.test(g);
   return {
     law,
@@ -81,6 +82,6 @@ export function faithOfLabel(label) {
  * @param {unknown} government a label, or a FormFaith @returns {FormFaith}
  */
 export function faithOf(government) {
-  if (government && typeof government === 'object' && typeof (/** @type {{ law?: unknown }} */ (government)).law === 'number') return /** @type {FormFaith} */ (government);
+  if (government && typeof government === 'object' && typeof (/** @type {{ law?: unknown }} */ (government)).law === 'string') return /** @type {FormFaith} */ (government);
   return faithOfLabel(government);
 }

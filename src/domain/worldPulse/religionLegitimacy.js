@@ -139,14 +139,22 @@ export const RELIGION_LEGITIMACY_TUNING = Object.freeze({
 // 0 centre) — the "how ordered is the FORM of rule" reading the owner named. Matched
 // by name like mandateGovWeight. THEOCRACY is special (its affinity IS the patron's
 // own law position — synergy by construction), handled in governmentLawFit.
-// GOVERNMENT_LAW_AFFINITY lives in seat/formPatterns.js (POINT 124b: one home with the writer of a renamed seat's stored form).
+// The patterns that class a form live in seat/formPatterns.js (POINT 124b: one home with the writer of a renamed seat's stored
+// form, GOVERNMENT_LAW_CLASSES); the signed affinity of each class stays here.
+const GOVERNMENT_LAW_AFFINITY = Object.freeze({
+  criminal: -1.0, // criminal syndicates ⇒ chaotic
+  frontier: -0.6, // free-towns / frontier / tribal ⇒ chaotic-lean
+  centre: 0,      // merchant councils ⇒ centre
+  royal: 1.0,     // feudal/royal/dukedom/magistracy ⇒ lawful
+  none: 0,
+});
 
 /** Signed law-axis affinity of a governance form (+1 lawful … −1 chaotic, 0 centre/unknown).
  *  Exported so the W-F4 crisis-conversion term can fade the small-tier chaos bonus by how
  *  lawful the government is (a chartered town resists the whisper a thorp cannot).
  *  @param {unknown} government a label, or a renamed seat's stored faith verdict (POINT 124b) @returns {number} */
 export function governmentLawAffinity(government) {
-  return faithOf(government).law; // POINT 124b: a label, or a renamed seat's stored faith verdict
+  return GOVERNMENT_LAW_AFFINITY[faithOf(government).law] ?? 0; // POINT 124b: a label, or a renamed seat's stored faith verdict
 }
 
 /**
@@ -170,7 +178,7 @@ export function governmentLawFit(deity, government) {
   const law = lawSign(deity);                       // +1 lawful · −1 chaotic · 0 neutral/legacy
   if (law === 0) return 0;
   const faith = faithOf(government);
-  const affinity = faith.rule === 'theocracy' ? law : faith.law;
+  const affinity = faith.rule === 'theocracy' ? law : (GOVERNMENT_LAW_AFFINITY[faith.law] ?? 0);
   return law * affinity;                            // ∈ [−1, +1]
 }
 
