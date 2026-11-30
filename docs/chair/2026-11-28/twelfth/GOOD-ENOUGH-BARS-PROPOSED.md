@@ -26,3 +26,12 @@
 - **The cost-aware order of levers:** measure the hot list; slot more of the town's own facts into existing lines; add variants only to the top ~20, at 4 to 5 each (about 100 lines, each with its conditions); leave the rest to the enhancer.
 - **A bigger option, NOT recommended and the owner's to weigh:** campaign-aware draws that avoid a sibling town's signature lines. They would couple towns, so adding a town could move another's page, which breaks page stability.
 **Measure first:** SAMENESS-MEASURE (session_01ACmDYazDFCX3KNjY4xFUJ6, Opus high, read-only, `lane/sameness-measure-2026-11-30` from the line) measures (a) to (d) and the hot list's cumulative share on C and V.
+
+## MEASURED 04:21 UTC on 2026-11-30 (SAMENESS-MEASURE 2ae751746, `lane/sameness-measure-2026-11-30`, CONFIRMED on 900 + 900 births at 8b450f0a5)
+- **Within a town:** signature (S) lines twice in **33.3% (C) and 35.0% (V)** of towns, setting the Overview's deliberate echoes aside.
+- **10-town windows:** **100% of windows** have 3 or more masked S repeats, about 414 (C) and 377 (V) repeated S templates per window. **Long-tailed:** the top 10 / 20 / 50 templates explain only 2.4 / 4.7 / 11.3% (C).
+- **The hottest S template** (the NPC secret) is in 58.9% of towns, but it carries a name slot that differs in 85 to 100% of pairs. **Plot-hook lines** (8 of C's top 20, 10 of V's) have NO own-fact slot, so they read word for word the same (0% differ).
+**The chair's reading:**
+(i) The masked window bar (b) as written fails everywhere, and "add variants to the top 20" would remove only about 5% of masked repeats. That lever was over-rated and is WITHDRAWN as the main plan.
+(ii) Masking overstates what a DM notices: a slotted line with a different name does not read the same. The bar that matters is **verbatim** repeats; measure (5) has been asked for.
+(iii) Two cheap levers that couple no towns: a **within-town no-repeat guard** (a page repeating itself is a defect, a repair rather than new capability), and **own-fact slots in the slotless hook lines**. Both await measures (6) and (7) before any build is proposed. Any build moves births and goldens, which are the owner's to sign.
