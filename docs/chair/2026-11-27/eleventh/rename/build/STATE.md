@@ -1,5 +1,71 @@
 # RENAME-BUILD STATE (point 124b: K3, K4 and the twelfth chair's units), current at the commit that holds it
 
+**RENAME-BUILD 3: STOPPED AND RECORDED (the chair's STOP order, the owner's, read at 06:53 UTC on 2026-11-30, date -u). Branch
+`lane/stack-124-rename-wip-2026-11-28`. Every run was stopped at 06:53 UTC; nothing is in flight. Read this block first.**
+
+BUILT AND PROVEN (CONFIRMED = executed):
+- "TIP? 124b b0df67792" sent (04:23); READER 124b judged it and raised two stoppers, both now cured below. CONFIRMED.
+- The merge of 124c, 12f70f4ca, and its record `results/R-merge-124c.txt` (R4 at the merge 0 residual; tests/lint each file alone 228
+  of 231, the line's three). CONFIRMED.
+- The merge of the survey (b340f50a0), 2b3267b21: three register conflicts only. Its registers by their doors: wiring 05d0ed999
+  (1482 -> 1486), lighting 216b4be53 (3,869 -> 3,875), writer-reach 32bd6a707 (--write, shrink-only held; the walker 52 of 52).
+  At 216b4be53: typecheck 167/167, domain strict 1113/1113, OSR exit 0, writer-reach exit 0, wiring --check exit 0, walker and kind
+  tests 46 of 46; tests/lint each file alone 232 of 236 (the line's three, proseComposed, proseCorpusBytes, siteCoherenceRatchet,
+  plus writerReach, cured in 32bd6a707). CONFIRMED.
+- The size at the survey merge (`results/R-sizes-cause.txt`): against b340f50a0 +5,721 raw / +2,030 gzip / +1,787 Brotli; the owner
+  signed +5,721 / +2,023 / +1,634, so gzip +7 B and Brotli +153 B PAST it (the same raw bytes; compression context), NAMED to the chair
+  at about 04:55. CONFIRMED (measured); the owner's answer on it: not received.
+- STOPPER (1) ONE WRITER: red 5c7e352e6, cure c4c30f90b (kindFromName writes dmGuild / dmThievesGuild); (i4) the source scan, the
+  tripwire. STRENGTHENED by the chair's 06:08 ruling: (i5) the behavioural guard a82e565e0 (one birth per kind: occupier C dp-thorp-1,
+  creditor V dp-hamlet-136, craft V dp-village-58, guild C dp-hamlet-54, thieves' guild V dp-hamlet-141, claimant V dp-metropolis-128,
+  crown C dp-city-46, household C dp-thorp-28; kind.form pinned to its eight keys). THE SIX MUTANTS (P4, M1b, M2, M3, M4, M5) each
+  executed and each red (i5) (ae5d151ad, `results/R-stopper-cures.txt`). CONFIRMED.
+- STOPPER (2) THE GOVERNING VERDICTS: red 015ea1fab, cure 71c9d87b2 (GOVERNING_VERDICTS = ruler, body, office, form; read by the writer
+  and the stripper); the form-not-stripped mutant reds (m). CONFIRMED. The cures' 89 dependents at 71c9d87b2, each alone: 88 green,
+  editCorpusRatchet red (pre-existing). CONFIRMED.
+- TCD-1 as re-ruled (05:10): both cites read `rulingPower.js:225 at eca65c8a`, fbd71b462 (the :226 and :260 commits before it are
+  superseded). CONFIRMED (the line at that sha checked; both tests green).
+- STOPPER 2 (ties by name): MEASURED first over all 1,800 births (scratch tie-probe): at birth name and position never pick differently
+  (powerFor 0, R3 0); after the coup 10 merchantry + 1 faith picks differ. Red 6e94dd19b, cure 419fad84d (powerFor and holderOf R3
+  break ties on born position; line counts unchanged). The key-holds test 3683817df (rename and coup keep positions, by execution;
+  the pulse by reading, PLAUSIBLE). K8-INVENTORY.md (iv) 9f386f9ee lists every site found. The (z2) tests green. CONFIRMED.
+- The lighting census at 4dc332743 (after the first cures) CONFIRMED; it is NOT re-taken after a82e565e0, 6e94dd19b and 3683817df,
+  which add test titles (see HALF-DONE).
+
+BUILT BUT NOT PROVEN (UNVERIFIED):
+- Births after 419fad84d (holderOf runs at birth, factionDynamics.js:521): the scan of 1,800 births at 419fad84d FINISHED
+  (scratchpad/scanz2/, each born record's sha1) but was NOT compared against R4's bornSha at 216b4be53. UNVERIFIED. The tie-probe's
+  0 born ties make a change unlikely (PLAUSIBLE).
+- The dependents of traditionDescription.js / holderOfSeat.js after 419fad84d (24 files): 1 of 24 run (green) before the stop.
+  UNVERIFIED.
+- The new key order of a stored governing kind (ruler, body, office, form first): no page or record value moved in the kind tests;
+  the reader is checking it. UNVERIFIED by a page run.
+- warPoliticalLoop.js's pulse-time tie by `id || name`: NOT routed; for the chair (K8-INVENTORY (iv)).
+
+HALF-DONE, and the exact next step:
+1. R4 AT THE SURVEY MERGE (216b4be53, scratchpad/r4m2/, the full 1,800 with the coup arm every 6th birth): STOPPED at 1,586 of 1,800
+   lines (a chunk mid-write may be partial: job.sh rewrites a chunk not written whole). A partial classification at 614 births read
+   0 residual (CONFIRMED for those). NEXT: re-run `cat r4m2/jobs.txt | xargs -P3 -L1 sh r4m2/job.sh` (it skips whole chunks), then
+   `node rt/classify-r4.mjs` over r4m2/out-*.jsonl (0 residual expected) and compare per seed with r4f's ec7609175 lines.
+2. R4 AFTER THE CURES: not started. NEXT: a sample at the final tip (the plan r4f2/plan-*.json, every 6th birth, COUP_EVERY=1) with
+   a bundle REBUILT at the tip (r4f-fin2.mjs is stale: built at 4dc332743), compared with r4m2's lines (kinds compared without key
+   order).
+3. The lighting census by its door at the final tip (titles moved by (i5), (z2)); then tests/lint each file alone at the tip; both
+   typechecks; OSR; writer-reach; the size at the tip.
+4. The "identity class" the chair named at 05:23 (16 C towns: a power born with its house's name becomes a link once renamed): to be
+   added to R4's ruled classes by name and count. NOT done; my text-level R4 views do not see links (the count is the reader's).
+5. Births at 419fad84d against R4's bornSha (above).
+6. Then "LAND TIP? 124b <hash>" to the chair.
+
+OPEN QUESTIONS TO THE CHAIR: the size past the signature (gzip +7, Brotli +153) awaits the owner; warPoliticalLoop's pulse-time tie;
+124e (lane/stack-124e-power-cascade-2026-11-30) needs a fresh builder: this session pushes only to its own lane branch.
+
+THE CHAIR's RULINGS THIS RECORD WORKS UNDER (2026-11-30, the chair's hours): 01:08 (the vite row granted, five conditions); 02:24
+(merge 124c); 04:27 (src/tests citations re-pointed, docs records stay); 04:33 (the manifest row by its door); 04:40 (merge the survey;
+the owner signed the whole size); 04:50 (stoppers (1) and (2)); 05:10 (TCD-1 is a history cite); 05:23 (stopper 2: ties by a stable
+key; the identity class); 05:53 (124e after 124b); 06:08 ((1)'s behavioural guard; (2) holds; TCD-1); the STOP of about 06:50.
+
+
 **RENAME-BUILD 3 (from 677d49091; seated 19:52 UTC on 2026-11-29): 124b REOPENED, R2 (the sweep) and R4 (the proof). Read `HANDOVER-124b-2.md`, then this section, then `R2-SWEEP.md`.**
 - The rulings: the chair's `rename/RULINGS-RENAME-BUILD.md` ("124b REOPENED", "KEYS RULED") and its messages of 20:12, 20:17, 20:35, 20:40, 20:41 and 22:39 (the chair's hours), summarised in `R2-SWEEP.md` (5).
 - BUILT, each red then cure (the table: `R2-SWEEP.md` (1)): families; kind.form (row, family, pairs, crown, household, order, war, faith; ONE writer `seat/formVerdicts.js`, patterns in `seat/formPatterns.js`) read by holderOf, keepsForm (R5), isCrownedForm, the caretaker, causalState (R8), militaryStrength, the religion modules; kind.sovereign; kind.claimant (R6); the regen's dual hat and `lordly`; the transfer's {form} slot by one formatter (`seatTable.js :: formSlotOf`, red 591cdf3cb, cure in the working tree when this was written). The walker widened (eb52acf63). The guard's reach (i3) (053a5fe05). The per-form proof `tests/domain/formVerdicts.test.js` (b192b979e).
