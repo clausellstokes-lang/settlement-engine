@@ -214,3 +214,13 @@ Each seat's start prompt is its session's first message (`list_events` on the se
   **RULED: cured before the landing:** each form rewritten once (the K2-9 shield idiom, or one pass), red first on the four
   renames and the class with each rename back, a mutant, the whole measure and the sizes re-taken. Also MEASURED, not cured:
   whether the line's own town rename or a power's rename has the same class ("Ford" to "Old Ford"); if so, its own unit.
+- 09:57 UTC on 2026-11-30: **K12-S2, ON READER 124d's STOPPER 2 (ae0488ccc): THE SHIELD KNOWS ANOTHER NAME ONLY BY ITS STORED LETTERS.**
+  CONFIRMED through the real store: after a DM drops a bracket from one of two same-named people (C dp-town-2, C
+  dp-hamlet-139), renaming that person rewrites the OTHER person's possessive and goals keyed by id to the other (against
+  the 03:09 ruling); and (V dp-village-99) a power the DM named "The Tukaram Kapoor Company" is rewritten in a sentence when
+  Tukaram Kapoor is renamed (a DM-typed name rewritten: against the owner's rule). No birth reaches it; two ordinary acts do.
+  **RULED: cured with K12-S1, one tip:** the shields take every form the generator prints of another stored name (full,
+  stripped possessive, bare base, a power's article form), derived from the printing functions; where the old name is another
+  person's bare base and a leaf does not say by id whom it means, nothing moves; a DM-typed power or house name is never
+  rewritten by a person's rename. Red first on the four acts; a mutant per form. ASKED OF THE READER AS A RUN: whether the
+  LANDED town rule (point 124) has the same hole (a power's article form; a new town name that holds the old).
