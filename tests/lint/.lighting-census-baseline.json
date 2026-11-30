@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "b858427efcf72e143161afc547758495c8d1f8f4",
-  "measuredBy": "LEDGER-LEAK REBUILD 5 (6m)",
+  "measuredAtSha": "a4c2b3cad73e6debf8ef4f2f14582cd704eff6e8",
+  "measuredBy": "LEDGER-LEAK REBUILD 7 (6n)",
   "date": "2026-11-30",
-  "note": "6m's screen roads and the m2 arms",
-  "files": 2948,
+  "note": "6n's two new test files and arms",
+  "files": 2950,
   "parked": 370,
-  "credited": 2578,
-  "titles": 27944,
-  "suiteTitles": 7437
+  "credited": 2580,
+  "titles": 27960,
+  "suiteTitles": 7444
 }
