@@ -89,3 +89,10 @@ started Mon Nov 30 07:57:10 UTC 2026
   that the push takes its label from it (75 of 75 green). Every test file naming a changed module (55 files outside
   joins/lint/security, galleryVeil's readers and the generator golden master among them): 879 of 880 green before that
   re-point, the one red being this scan.
+- 6d committed 785034b3b. tests/lint on it: 7 reds, each answered: (1) the mutation-coverage manifest wants an entry for the new
+  test file (a rationale entry, `ledger-leak-cure-6d-mutants-executed-2026-11-30`); (2) two bare negatives in the new file
+  (anchored now); (3) the prose census FENCE: 6d's comment in economicState.js named `holderTable` (the island's module): the
+  comment now says "the prose holder census"; (4) the wiring census, (5) writer reach and (6) the lighting census: registers,
+  each by its own door after the fix commit.
+- MUTANTS (`tools/mutants-6d.mjs`, `tools/mutants-6d-results.json`): 17 of 18 killed; D07 (the early return) EQUIVALENT by
+  reading; D14 survived the first run (no catalogue label holds "thieves" without "guild"), an arm was added and it is killed.

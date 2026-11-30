@@ -5,7 +5,7 @@
  * file and the ledger-leak client file run, and the mutant counted KILLED when either reds.
  * Each file is restored from its own text after every mutant.
  *
- *   node mutants-6d.mjs <scratch tree> <out.json>
+ *   [ONLY=<id prefix>] node mutants-6d.mjs <scratch tree> <out.json>
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -40,7 +40,7 @@ const MUTANTS = [
 
 const run = (files) => spawnSync('npx', ['vitest', 'run', ...files, '--maxWorkers=3'], { cwd: tree, encoding: 'utf8', env: { ...process.env, CI: '1' } });
 const results = [];
-for (const m of MUTANTS) {
+for (const m of MUTANTS.filter(x => !process.env.ONLY || x.id.startsWith(process.env.ONLY))) {
   const path = join(tree, m.file);
   const original = readFileSync(path, 'utf8');
   if (original.split(m.from).length !== 2) { results.push({ id: m.id, verdict: 'NOT APPLIED (text not found once)' }); console.log(results.at(-1).verdict, m.id); continue; }

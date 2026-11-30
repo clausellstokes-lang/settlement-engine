@@ -350,7 +350,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     // (tests/property/generatorGoldenMaster; the 6d measure's births, 0 moved).
     //
     // This block keeps its LINE COUNT on purpose: this file's writes are cited by LINE
-    // (src/domain/prose/holderTable.js cites the return object's lines), so the lines the
+    // (the prose holder census cites the return object's lines), so the lines the
     // rule left are held by this note rather than closed up; the import sits at the END of
     // the file for the same reason. The row's key order (source, percentage, desc,
     // isCriminal) is the born order, and `criminalInstitutions` is read once, as before.

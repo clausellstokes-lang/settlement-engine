@@ -67,6 +67,8 @@ describe('LL-12 on the found town: r2-8279 (metropolis Eldfoss), the reader\'s o
     const others = sources(born).filter(s => s !== GUILD);
     for (const page of [readerPage(liveRow(born)), readerPage(snapshotRow(born)), projectShareVeil(galleryPayloadFor(born, {}), writeShareVeil({}, []))]) {
       expect(sources(page)).toEqual(others);
+      expect(JSON.stringify(born)).toContain(GUILD);
+      // anchored: the line above shows the label in the born town this page is projected from
       expect(JSON.stringify(page)).not.toContain(GUILD);
       // no figure is recomputed: every row left keeps its born percentage
       expect(page.economicState.incomeSources).toEqual(born.economicState.incomeSources.filter(r => r.source !== GUILD));
@@ -176,7 +178,10 @@ describe('LL-12: ONE spelling of the label rule', () => {
   it('the generator calls the domain rule and spells no label of its own', () => {
     const src = readFileSync(new URL('../../src/generators/economy/economicState.js', import.meta.url), 'utf8');
     expect(src).toMatch(/from '\.\.\/\.\.\/domain\/criminalIncome\.js'/);
+    const rule = readFileSync(new URL('../../src/domain/criminalIncome.js', import.meta.url), 'utf8');
     for (const label of ['Criminal Syndicate Revenue', GUILD, 'Smuggling Network Revenue', 'Black Market Revenue']) {
+      expect(rule).toContain(label);
+      // anchored: the line above shows the label spelled in the domain rule the generator imports
       expect(src.replace(/\/\/.*$/gm, '')).not.toContain(label);
     }
   });
@@ -185,6 +190,7 @@ describe('LL-12: ONE spelling of the label rule', () => {
     const f = (list) => criminalIncomeFlags(list);
     expect(criminalIncomeLabel(f(["Thieves' Guild (Powerful)", 'Black Market']), 30)).toBe('Criminal Syndicate Revenue');
     expect(criminalIncomeLabel(f(["Assassins' Guild"]), 30)).toBe(GUILD);
+    expect(criminalIncomeLabel(f(["Thieves' Den"]), 30)).toBe(GUILD); // "thieves" alone raises the guild flag (no catalogue label has it today)
     expect(criminalIncomeLabel(f(['Front Businesses']), 30)).toBe('Smuggling Network Revenue');
     expect(criminalIncomeLabel(f(['Gambling Den']), 20)).toBe('Shadow Economy (untaxed)');
     expect(criminalIncomeLabel(f(['Gambling Den']), 19)).toBe('Black Market Revenue');
