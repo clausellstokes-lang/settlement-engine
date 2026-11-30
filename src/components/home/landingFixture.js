@@ -90,7 +90,7 @@ export const fixture = {
         "kind": "NPC",
         "tone": "success",
         "tag": "derived · npcs",
-        "lead": "Étaín Sullivan, the priest",
+        "lead": "Étaín Sullivan, the priestess",
         "rest": " · goal: have the old rights of the house of worship read out and recognised before anyone challenges them."
       }
     ],
