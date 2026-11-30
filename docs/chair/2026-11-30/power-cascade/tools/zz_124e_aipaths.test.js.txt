@@ -1,0 +1,36 @@
+/** @vitest-environment jsdom */
+// POINT 124e (ruling 124e-2's bound): the TOWN's and the PERSON's renames of the AI copy are byte for byte as the line's.
+// Every 15th birth of C and V: a narrated save whose AI copy names the town, two people and the first power (its article form
+// too); the town renamed (renameSettlement), then a person (renameNPC), through the real store; one sha of the saved AI copy
+// after each. Run on two trees and compared line for line.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const sha = (v) => createHash('sha1').update(JSON.stringify(v)).digest('hex');
+const S = () => useStore.getState(); let seq = 0;
+const settle = () => new Promise((r) => setTimeout(r, 250));
+it('aipaths', async () => {
+  await loadGenerationLawPayloads();
+  for (const K of ['C', 'V']) {
+    const plan = JSON.parse(readFileSync(K === 'C' ? process.env.PLANC : process.env.PLANV, 'utf8'));
+    for (let i = 0; i < plan.length; i += Number(process.env.STEP || 15)) {
+      const born = generateSettlementPipeline(birthConfig(plan[i].config), null, { seed: plan[i].seed, customContent: {} });
+      const T = born.name; const P = (born.npcs || []).filter((n) => n?.name); const F = born.powerStructure?.factions?.[0]?.faction || 'Elder Council';
+      const aiData = { narrativeMode: 'narrated', narrativeGeneratedAt: '2020-01-01T00:00:00.000Z', aiSettlement: { overview: `${T} sits where the road bends; the ${F.replace(/^The /, '')} keeps it. ${P[0]?.name} speaks with ${P[1]?.name}.`, people: P.slice(0, 2).map((n) => ({ name: n.name, note: `${n.name} of ${T}.` })) }, aiDailyLife: { morning: `${T} wakes; ${F} meets.` } };
+      seq += 1; const id = `save-ai-${seq}`;
+      const entry = { id, name: T, tier: born.tier, settlement: clone(born), aiData, campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' };
+      useStore.setState((s) => { s.savedSettlements = [entry]; }); S().hydrateFromSave(entry);
+      S().renameSettlement(id, 'Quillmarsh'); await settle();
+      const afterTown = sha(S().savedSettlements.find((x) => x.id === id)?.aiData);
+      const j = (S().settlement.npcs || []).findIndex((n) => n?.name === P[0]?.name);
+      if (j >= 0) await S().renameNPC(j, 'Odalric Venn'); await settle();
+      const afterPerson = sha(S().savedSettlements.find((x) => x.id === id)?.aiData);
+      appendFileSync(process.env.OUT, `${JSON.stringify({ K, seed: plan[i].seed, afterTown, afterPerson })}\n`);
+    }
+  }
+}, 3_600_000);
