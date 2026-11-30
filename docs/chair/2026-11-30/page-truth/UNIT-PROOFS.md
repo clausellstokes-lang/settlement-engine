@@ -35,5 +35,28 @@ unit's TEST files only. The lists below rebuild every archive. Their union is ex
 - The measure's determinism: the fresh base run and the predecessor's partial base run (`base-partial/`) agree byte for
   byte on all 679 towns they share.
 
+## The measure (CONFIRMED; `tools/pt-run.sh <tree> <out> 3`; compared by `tools/pt-cmp.mjs`; runs in `measure/<run>/*.jsonl.gz`)
+
+C and V, 900 + 900 births (the rename-tail plans). All exit codes are 0, and all 1,800 rows are present in every run.
+- **Base** (b340f50a0, 07:58–09:01 UTC):
+  - party-placing lines on the owner's page: C 283 / V 324; on the session view: C 113 / V 146; on the players' page: 0 / 0;
+  - the players' social trust takes "npcs:-4" in 900 / 900 towns, and its band differs from the owner's in 443 / 253;
+  - a "How they deal" line held by two people of one town: C 84 (9.3%) / V 65 (7.2%). By source: the overlay rows 137,
+    the trait lines 23 (E13b's ruled exhaustion in cities), title rows 2.
+- **U2** (09:01–10:02):
+  - births, the owner's page and the session view moved: 0 / 0;
+  - the players' page moved: C 755 / V 705;
+  - the players' grades moved: C 900 / V 898;
+  - "npcs:-4" on the players' grade: C 0 / V 2. These are V dp-town-47 and V dp-town-101: band equal to the owner's,
+    score 4 below. PLAUSIBLE by design: the head's house is veiled on the players' record, so the card shows no membership;
+    not checked on the page.
+  - The players' score equals the owner's in C 900 / V 898.
+- **U1** (10:03–11:08):
+  - births moved (born and stamped town): C 272 / V 299;
+  - the owner's page moved: C 283 / V 324; the session view moved: C 113 / V 146; the players' page and grades: 0;
+  - party-placing lines (the pilot's probe) on the owner's page and the session view: 0 / 0 in both corpora;
+  - dealing repeats unchanged (84 / 65).
+- **U4**: running (from 11:08 UTC).
+
 ## Still to come (UNVERIFIED until filled in)
-The governing suites per unit, both typechecks, the measure per unit, the goldens by cause and the sizes.
+The U4 measure; the governing suites per unit; both typechecks; the goldens by cause; the sizes.

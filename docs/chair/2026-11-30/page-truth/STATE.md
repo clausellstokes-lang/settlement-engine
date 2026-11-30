@@ -1,4 +1,4 @@
-# PAGE-TRUTH 128: STATE (PAGE-TRUTH 2, seated 07:56 UTC on 2026-11-30; this file updated 08:20 UTC, `date -u`)
+# PAGE-TRUTH 128: STATE (PAGE-TRUTH 2, seated 07:56 UTC on 2026-11-30; this file updated 11:12 UTC, `date -u`)
 
 The predecessor's STATE at the stop is at 82e20ba4e (`git show 82e20ba4e:docs/chair/2026-11-30/page-truth/STATE.md`): the
 rulings it built under, the units' design, and the measure-first finding for U4. This file carries the seat's state now.
@@ -29,9 +29,19 @@ rulings it built under, the units' design, and the measure-first finding for U4.
 - proseCorpusBytes is already red on the base (the line's); no row of mine to lower.
 - The measure is deterministic against the predecessor's partial run (679 of 679 equal).
 
+## The chair, 10:43 UTC: THE VOICES HAVE LANDED (the line `lane/join-2026-11-14` = fce9449245)
+The order after BUILT:
+- (2) MERGE the line, plainly. The registers go each by its own door (the sum of the two sides); the births and the
+  measure's headline figures are re-taken at the merge.
+- (3) U3 (shape (a)–(e)) and U5 (option (a)), on top of the voices' threading, with no second spelling. R3-6's plant
+  `tests/ui/frozenExportNoLiveRites.test.jsx` moves by its meaning with the floor.
+- (4) U6, from READER VOICES 4 §34 (`origin/lane/reader-voices-3-2026-11-29`): `OutputContainer.jsx :: voicesAudience` and
+  the session's plan memoise without the rites. Red first (edit a rite with the page mounted), the cure, the mutant.
+- Then 128b, then `TIP? 128 <sha>`.
+
 ## Running / next (UNVERIFIED until done)
-1. The base measure, whole (1,800; started 07:58 UTC, `$SCRATCH/m-base`). Cities take ~13 s each, so it runs to ~09:30 UTC.
-   Then one run per unit archive (u2, u1, u4), one at a time.
+1. The measure: the base, U2 and U1 are DONE (UNIT-PROOFS.md; runs in `measure/`). U4 has been running since 11:08 UTC
+   (~1 h).
 2. Then the governing suites. The set is every test naming a changed module, plus the golden / byte-identity readers: 833
    files. Run on base and on the tip, then the tip's new reds on each unit archive, to attribute them.
 3. Both typechecks; the sizes (build + `tests/build` under VERIFY_DIST=1, base and tip).
