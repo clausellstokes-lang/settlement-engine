@@ -8,6 +8,7 @@ import { nameHoldsRole } from './nameHoldsRole.js'; // point 124c K10: a name th
 import { cardHonorificOf, faceNameOf } from './cardDoor.js';
 import { governmentOf, keeperHonorificOf, seatKeeperOf } from './seatKeeper.js';
 import { OFFICE_WORDS } from '../../data/officeTitles.js';
+import { officeFormOf } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-21)
 
 /** @typedef {import('../rulingPower.js').RulingPowerSettlement} RulingPowerSettlement */
 /** @typedef {import('./seatKeeper.js').KeeperCard} KeeperCard */
@@ -51,7 +52,7 @@ export function connectionOf(face, settlement, seatFaced) {
   const keeper = seatKeeperOf(settlement);
   const keeps = !!keeper && keeper.id === face?.id;
   if (seatFaced || cardOfficeOf(face)) {
-    const office = cardOfficeOf(face);
+    const office = officeFormOf(cardOfficeOf(face), face); // CULTURE-TRUE 127 (127-21 (1)): the office's word in the holder's form ("Elder Priestess")
     const shown = keeps ? caretakerFormOf(office, governmentOf(settlement)) : office;
     const title = String(face?.title || '');
     return { name: `${shown} ${face.name}`, tail: title && !nameHoldsRole(face.name, title) ? `, ${title}` : '' }; // K10: the one helper

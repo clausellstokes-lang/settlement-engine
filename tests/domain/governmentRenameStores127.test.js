@@ -45,7 +45,7 @@ async function kindAfterRename(rec) {
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   const rows = JSON.parse(readFileSync(PLAN_V, 'utf8'));
-  for (const [seed] of CASES) {
+  for (const seed of [...CASES.map(([sd]) => sd), 'dp-town-26', 'dp-city-20']) {
     const row = rows.find((/** @type {any} */ r) => r.seed === seed);
     born[seed] = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
   }
@@ -69,5 +69,15 @@ describe('127-18: the DM\'s rename of a new-named seat stores what its old-named
     expect(formVerdicts('High Temple Council')).toEqual(formVerdicts('Ecclesiastical Council'));
     expect(formVerdicts('Council of Notables')).toEqual(formVerdicts('Council of Aldermen'));
     expect(formVerdicts('High Temple Council').order).toBe('lawful');
+  });
+});
+
+describe('127-19 / 127-21 (2): the religious power\'s birth line reads the seat\'s name through the door (rulingStructure.js)', () => {
+  test('a Temple Council town prints the Church Council\'s line; a High Temple Council city the Ecclesiastical Council\'s', () => {
+    const descs = (/** @type {any} */ rec) => (rec.powerStructure?.factions || []).map((/** @type {any} */ f) => String(f?.desc || ''));
+    expect(born['dp-town-26'].powerStructure?.government, 'anti-vacuity').toBe('Temple Council');
+    expect(descs(born['dp-town-26']).some((d) => d.includes('Church authority is the formal source of governing legitimacy here'))).toBe(true);
+    expect(born['dp-city-20'].powerStructure?.government, 'anti-vacuity').toBe('High Temple Council');
+    expect(descs(born['dp-city-20']).some((d) => d.includes('tithes, land, and courts are all ecclesiastical'))).toBe(true);
   });
 });

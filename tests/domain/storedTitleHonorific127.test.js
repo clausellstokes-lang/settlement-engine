@@ -53,12 +53,15 @@ describe('127-18: THE GUARD: no reader passes a gender to a title or honorific f
       if (f.startsWith(join('src', 'generators'))) continue; // the mint: a birth writes the holder's form by sex (the stored title)
       if (f === join('src', 'data', 'faceHonorifics.js') || f === join('src', 'data', 'holderTitleForms.js')) continue; // the functions themselves
       const src = readFileSync(f, 'utf8');
+      // 127-21 (2c): a variable bound from a gender (`const g = c.gender`) counts as the gender itself
+      const bound = [...src.matchAll(/(?:const|let|var)\s+([\w$]+)\s*=\s*[^;\n]*\.gender\b/g)].map((m) => m[1]);
+      const GENDER = new RegExp(`\\b(?:${['gender', ...bound].join('|')})\\b`);
       for (const m of src.matchAll(FN)) {
         if (/function\s+$/.test(src.slice(Math.max(0, (m.index ?? 0) - 9), m.index))) continue; // the definition itself
         let depth = 0; let i = (m.index ?? 0) + m[0].length - 1; const start = i;
         for (; i < src.length; i += 1) { if (src[i] === '(') depth += 1; else if (src[i] === ')' && --depth === 0) break; }
         const args = src.slice(start, i + 1); calls += 1;
-        if (/\bgender\b/.test(args)) bad.push(`${f}: ${src.slice(m.index, i + 1).replace(/\s+/g, ' ').slice(0, 140)}`);
+        if (GENDER.test(args)) bad.push(`${f}: ${src.slice(m.index, i + 1).replace(/\s+/g, ' ').slice(0, 140)}`);
       }
     }
     expect(calls, 'anti-vacuity: the readers\' calls are seen').toBeGreaterThanOrEqual(5);

@@ -48,7 +48,7 @@ describe('127-13 (1): every exported classifier of a government\'s name answers 
 
 describe('127-13 (2): THE GUARD: no power\'s name is classified by a renamed word outside the door', () => {
   test('every such line in src reads the name through governmentMatchName', () => {
-    const NAME = /\.faction\b|\bnameOf\(|\bfactionName\(|\bnameOfRow\(|\bfactionLabel\(|\b(?:faction|power|governing|gov|seat|rival|holder)\.name\b|\.government\b|\bgovernmentOf\(/;
+    const NAME = /\.faction\b|\bnameOf\(|\bfactionName\(|\bnameOfRow\(|\bfactionLabel\(|\b(?:faction|power|governing|gov|seat|rival|holder)(?:\?\.|\.)name\b|\.government\b|\bgovernmentOf\(/; // 127-21: `power?.name` too
     const TESTS = /\.(?:includes|match|test|search|startsWith|endsWith)\(/;
     const WORD = /(['"`/][^'"`/\n]*\b(?:church|ecclesiast|alderm|temple|notabl)[^'"`/\n]*['"`/])/i;
     const DOOR = /governmentMatchName\(/;

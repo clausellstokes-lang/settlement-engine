@@ -83,7 +83,7 @@ export function keeperHonorificOf(card, settlement) {
 export function keeperFormOf(settlement) {
   const keeper = seatKeeperOf(settlement);
   if (!keeper) return '';
-  const office = cardOfficeOf(keeper);
+  const office = officeFormOf(cardOfficeOf(keeper), keeper); // CULTURE-TRUE 127 (127-21 (1)): the office in the holder's form
   return office ? caretakerFormOf(office, governmentOf(settlement)) : keeperHonorificOf(keeper, settlement);
 }
 
@@ -118,4 +118,4 @@ export function seatKeeperStyledNameOf(settlement) {
   return form ? `${form} ${String(keeper.name || '')}` : String(keeper.name || '');
 }
 
-import { honorificSexOf } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-14)
+import { honorificSexOf, officeFormOf } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-14, 127-21)

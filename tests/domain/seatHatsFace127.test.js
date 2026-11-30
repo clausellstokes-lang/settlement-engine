@@ -17,7 +17,9 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { rulingChainOf } from '../../src/domain/dossier/powerStrata.js';
 import { governanceAccountOf } from '../../src/domain/display/governanceAccount.js';
-import { cardHatsOf } from '../../src/domain/people/cardPowers.js';
+import { cardHatsOf, cardPowerLine } from '../../src/domain/people/cardPowers.js';
+import { connectionOf } from '../../src/domain/people/seatKeeperDisplay.js';
+import { officeFormOf } from '../../src/data/holderTitleForms.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const PLAN_V = 'docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-V.json';
@@ -41,6 +43,22 @@ describe('127-20: a woman holder\'s seat phrase prints her one form once, on bot
       const text = String(governanceAccountOf(rec)?.text || '');
       expectAbsentWithAnchor(text, 'Elder Priest', 'Eadgyth Klein, the priestess', `${page}: the governance account`);
     }
+  });
+  test('127-21 (1): her office prints in her form, from her STORED title: "Connection: Elder Priestess Eadgyth Klein, the priestess" (both pages)', () => {
+    const owner = born['dp-village-126'];
+    for (const [page, rec] of /** @type {const} */ ([['owner', owner], ['players', toPublicSafe(owner)]])) {
+      const card = (rec.npcs || []).find((/** @type {any} */ n) => n.name === 'Eadgyth Klein');
+      expect(card?.title, `${page}: anti-vacuity, her stored title`).toBe('the priestess');
+      const row = connectionOf(card, rec, true);
+      expect(`${row.name}${row.tail}`, `${page}: the Connection row`).toBe('Elder Priestess Eadgyth Klein, the priestess');
+    }
+    const card = (owner.npcs || []).find((/** @type {any} */ n) => n.name === 'Eadgyth Klein');
+    expect(cardPowerLine({ ...card, role: officeFormOf(card.role, card) }, [], 'Priestly Guidance'), 'the NPC card\'s power line').toMatch(/^Elder Priestess, /);
+    // a title that holds no sex (a saved town's "the priest"), a man, another office: the office as written
+    const c = (/** @type {string} */ title, /** @type {string} */ face) => ({ title, institution: { title: face } });
+    expect(officeFormOf('Elder Priest', c('the priest', 'the priest'))).toBe('Elder Priest');
+    expect(officeFormOf('Warden of the Council', c('the senior priestess', 'the dean'))).toBe('Warden of the Council');
+    expect(officeFormOf('Headman', c('the boat-master', 'the boat-headman'))).toBe('Headman');
   });
   test('the face key, not the printed word: a holder\'s form drops an office its face carries; a different office stands', () => {
     const card = (/** @type {string} */ title, /** @type {string} */ face, /** @type {string} */ role) => ({ name: 'Ayla Varn', title, role, institution: { kind: 'house', key: 'House', title: face } });

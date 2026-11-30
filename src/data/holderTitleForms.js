@@ -144,3 +144,23 @@ const FORM_RE = new RegExp(`\\b(${[...FORM_TO_FACE.keys()].sort((a, b) => b.leng
 export function titleWordKey(text) {
   return String(text ?? '').replace(FORM_RE, (m) => FORM_TO_FACE.get(m.toLowerCase()) ?? m);
 }
+
+/**
+ * THE OFFICE'S WORD IN THE HOLDER'S FORM (CULTURE-TRUE 127, the thirteenth chair's 127-21 (1), reader 127's delta): an office
+ * whose last word is a 127 face's own word ("Elder Priest", the Priestly Guidance's office, beside "the priest") takes the
+ * holder's form of that word, by the sex her STORED title holds (`honorificSexOf`, the honorific's door): a woman born "the
+ * priestess" holds "Elder Priestess", as the words table signed (127-15). Any other office, a face outside 127's, a title that
+ * holds no sex (a saved town's "the priest"), and a man, keep the office as written.
+ * @param {unknown} office the card's office (`cardPowers.js :: cardOfficeOf`) @param {unknown} card @returns {any}
+ */
+export function officeFormOf(office, card) {
+  const c = /** @type {Record<string, any> | null} */ (card && typeof card === 'object' ? card : null);
+  const face = c?.institution?.title;
+  if (typeof office !== 'string' || typeof face !== 'string' || !CULTURE_TRUE_127_FACES.includes(face)) return office;
+  const sex = honorificSexOf(c);
+  const form = sex === 'female' ? CULTURE_TRUE_127_FORMS[face].female : sex === 'male' ? CULTURE_TRUE_127_FORMS[face].male : undefined;
+  const last = (/** @type {string} */ w) => w.split(/[\s-]+/).pop() || '';
+  const faceWord = last(face); const formWord = form ? last(form) : '';
+  if (!formWord || formWord === faceWord || last(office).toLowerCase() !== faceWord) return office;
+  return office.slice(0, office.length - faceWord.length) + formWord.charAt(0).toUpperCase() + formWord.slice(1);
+}
