@@ -1,0 +1,85 @@
+/** @vitest-environment jsdom */
+// READER 124e, U2 BY RENDER: a criminal power renamed (the store's cascade, `applyFactionRenameToSettlement` with storeKind);
+// the owner's Defense view before and after (the operations and their marks), the PLAYERS' page with the renamed power's card
+// hidden (writeShareVeil -> toPublicSafe -> projectShareVeil, rendered readOnly + playerView), every printed line that still
+// names the born power; and a tension's power renamed (V dp-city-32). Tree: env R_TREE. Reads only.
+import { afterEach, expect, test, vi } from 'vitest';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
+import { createElement } from 'react';
+import { appendFileSync, readFileSync } from 'node:fs';
+const TREE = String(process.env.R_TREE); const OUT = String(process.env.R_OUT); const S = `${TREE}/src/`;
+const mocks = { store: {} };
+vi.doMock(`${S}store/index.js`, () => { const useStore = (sel) => (sel ? sel(mocks.store) : mocks.store); useStore.subscribe = () => () => {}; useStore.getState = () => mocks.store; useStore.setState = () => {}; return { useStore, default: useStore }; });
+vi.doMock(`${S}lib/supabase.js`, () => ({ supabase: {}, isConfigured: false }));
+vi.doMock(`${S}generators/aiLayer.js`, () => ({ runTemplateNarrative: vi.fn() }));
+vi.doMock(`${S}lib/analytics.js`, () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+const viewport = { matches: false, listeners: new Set() };
+window.matchMedia = Object.assign(vi.fn((q) => ({ media: q, get matches() { return viewport.matches; }, addEventListener: (_t, f) => viewport.listeners.add(f), removeEventListener: (_t, f) => viewport.listeners.delete(f), addListener: (f) => viewport.listeners.add(f), removeListener: (f) => viewport.listeners.delete(f) })), { SF_CONTROLLED: true });
+afterEach(cleanup);
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const whole = (n) => new RegExp(`(?<![\\p{L}\\p{N}\\p{M}_])${esc(n)}(?![\\p{L}\\p{N}\\p{M}_])`, 'iu');
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+let M = null;
+const load = async () => {
+  if (M) return M;
+  const [oc, pipe, pub, ppc, dens, walk, fr, ps, gv, ent, dd] = await Promise.all([
+    import(/* @vite-ignore */ `${S}components/OutputContainer.jsx`), import(/* @vite-ignore */ `${S}generators/generateSettlementPipeline.js`),
+    import(/* @vite-ignore */ `${S}domain/display/publicProse.js`), import(/* @vite-ignore */ `${S}components/new/publicProseCompose.js`),
+    import(/* @vite-ignore */ `${S}domain/density/densityCreateBoundary.js`), import(/* @vite-ignore */ `${TREE}/tests/components/pageCensusWalk.shared.mjs`),
+    import(/* @vite-ignore */ `${S}domain/factionRename.js`), import(/* @vite-ignore */ `${S}domain/display/publicSafe.js`),
+    import(/* @vite-ignore */ `${S}domain/display/galleryVeil.js`), import(/* @vite-ignore */ `${S}lib/entities.js`), import(/* @vite-ignore */ `${S}domain/display/defenseDisplay.js`)]);
+  await dens.loadGenerationLawPayloads();
+  M = { OutputContainer: oc.default, gen: pipe.generateSettlementPipeline, withPublicProse: pub.withPublicProse, compose: ppc.composePublicProse, birthConfig: dens.birthConfig,
+    storeFor: walk.storeFor, walkDossier: walk.walkDossier, rename: fr.applyFactionRenameToSettlement, toPublicSafe: ps.toPublicSafe, projectShareVeil: gv.projectShareVeil,
+    writeShareVeil: gv.writeShareVeil, fid: ent.factionIdFromName, mark: dd.criminalOpMark };
+  return M;
+};
+async function page(m, town, opts = {}) {
+  const t = m.withPublicProse(town, m.compose(town));
+  mocks.store = m.storeFor(t, vi.fn);
+  const { container } = render(createElement(m.OutputContainer, { settlement: t, ...opts }));
+  const views = await m.walkDossier(container, { fireEvent, waitFor, expect });
+  cleanup();
+  return views;
+}
+const ROWS = JSON.parse(readFileSync(String(process.env.R_ROWS), 'utf8'));
+for (const row of ROWS) {
+  test(`${row.K} ${row.seed}`, async () => {
+    const m = await load();
+    const plan = JSON.parse(readFileSync(String(process.env[`R_PLAN_${row.K}`]), 'utf8'));
+    const pr = plan.find((r) => r.seed === row.seed);
+    const born = m.gen(m.birthConfig(pr.config), null, { seed: pr.seed, customContent: {} });
+    const P = row.power; const B = row.to || 'The Ashen Hand';
+    const after = clone(born);
+    const res = m.rename(after, P, B, { storeKind: true });
+    const sp = (r) => r.economicState?.safetyProfile?.criminalInstitutions || [];
+    const inc = (r) => (r.economicState?.incomeSources || []).map((x) => x.source);
+    const marks = (r) => sp(r).map((l) => [l, m.mark(r, l)]);
+    const o = { K: row.K, seed: row.seed, P, B, changed: res?.changed, labelsEqual: JSON.stringify(sp(born)) === JSON.stringify(sp(after)), incomeEqual: JSON.stringify(inc(born)) === JSON.stringify(inc(after)),
+      marksBorn: marks(born), marksAfter: marks(after), tensionBorn: (born.relationships || []).map((r) => r.tension).filter((t) => whole(P).test(String(t))), tensionAfter: (after.relationships || []).map((r) => r.tension).filter((t) => whole(B).test(String(t)) || whole(P).test(String(t))) };
+    if (row.render !== false) {
+      const vb = await page(m, born); const va = await page(m, after);
+      const def = (v) => Object.entries(v).filter(([k]) => /defen[cs]e/i.test(k)).flatMap(([k, ls]) => ls.map((l) => `${k}: ${l}`));
+      const crimeLines = (v) => def(v).filter((l) => /criminal|thieves|smuggl|syndicate|guild/i.test(l));
+      o.defenseBornCrime = crimeLines(vb); o.defenseAfterCrime = crimeLines(va);
+      o.defenseEqual = JSON.stringify(def(vb)) === JSON.stringify(def(va));
+      o.ownerStaleLines = Object.entries(va).flatMap(([k, ls]) => ls.filter((l) => whole(P).test(l)).map((l) => `${k}: ${l.slice(0, 200)}`));
+      o.ownerTensionLines = Object.entries(va).flatMap(([k, ls]) => ls.filter((l) => (row.tensionProbe ? whole(row.tensionProbe).test(l) : false)).map((l) => `${k}: ${l.slice(0, 200)}`));
+      // the players' page: the renamed power's card hidden
+      const overrides = m.writeShareVeil(null, [{ address: `card:faction:${m.fid(B)}`, hidden: true }]);
+      const served = m.projectShareVeil(m.toPublicSafe(after, { full: false, memberOverrides: overrides }), overrides);
+      o.servedLeaves = leaves(served).filter(([, t]) => whole(P).test(t)).map(([p, t]) => `${p.replace(/\[\d+\]/g, '[]')}: ${t.slice(0, 160)}`);
+      o.servedHoldsNew = leaves(served).filter(([, t]) => whole(B).test(t)).length;
+      const vs = await page(m, served, { readOnly: true, playerView: true });
+      o.playersLines = Object.entries(vs).flatMap(([k, ls]) => ls.filter((l) => whole(P).test(l)).map((l) => `${k}: ${l.slice(0, 200)}`));
+      o.playersNewNameLines = Object.entries(vs).flatMap(([k, ls]) => ls.filter((l) => whole(B).test(l)).map((l) => `${k}: ${l.slice(0, 120)}`)).length;
+      o.playersQuotes = Object.values(vs).flat().filter((l) => /^“/.test(l)).length;
+      // the same share without hiding (the default veil alone, unmarked)
+      const plain = m.projectShareVeil(m.toPublicSafe(after, { full: false, memberOverrides: null }), null);
+      const vp = await page(m, plain, { readOnly: true, playerView: true });
+      o.playersUnhiddenLines = Object.entries(vp).flatMap(([k, ls]) => ls.filter((l) => whole(P).test(l)).map((l) => `${k}: ${l.slice(0, 200)}`));
+    }
+    appendFileSync(OUT, `${JSON.stringify(o)}\n`);
+  }, 600000);
+}

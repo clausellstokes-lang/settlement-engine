@@ -1,0 +1,39 @@
+/** @vitest-environment jsdom */
+// READER 124e (3): the AI copy's TOWN and PERSON paths, through the REAL store, base against tip: the copy after the town's
+// rename (renameSettlement) and after a person's rename (renameNPC), hashed. The copy is the born record and a daily-life blob.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+vi.mock('TREE/src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from 'TREE/src/store/index.js';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const hash = (v) => createHash('sha256').update(JSON.stringify(v)).digest('hex').slice(0, 16);
+const S = () => useStore.getState();
+let seq = 0; let SAVE = '';
+function open(rec) {
+  seq += 1; SAVE = `save-ai-${seq}`;
+  const aiData = { aiSettlement: clone(rec), aiDailyLife: { morning: `${rec.name} wakes; ${(rec.npcs || [])[0]?.name ?? 'someone'} opens the shutters.` }, narrativeMode: 'narrated' };
+  const entry = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), aiData, campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  S().hydrateFromSave(entry);
+}
+const barrier = async () => { await S().applyCosmeticRename({ saveId: SAVE, oldName: '\u0001x', newName: '\u0001y', kind: 'town' }); };
+const aiOf = () => clone(S().savedSettlements.find((s) => s.id === SAVE)?.aiData ?? null);
+it('aipaths', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  for (let i = 0; i < plan.length; i += 15) {
+    const row = plan[i];
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    open(born);
+    await S().renameSettlement(SAVE, `${born.name}ford`); await barrier();
+    const town = aiOf();
+    open(born);
+    const pi = (born.npcs || []).findIndex((n) => typeof n?.name === 'string' && n.name.trim());
+    if (pi >= 0) { await S().renameNPC(pi, `${born.npcs[pi].name.split(' ')[0]} Quillane`); await barrier(); }
+    const person = aiOf();
+    appendFileSync(process.env.OUT, `${JSON.stringify({ seed: row.key ?? row.seed, town: hash(town), townMoved: hash(town) !== hash({ ...town, x: 1 }) && JSON.stringify(town) !== JSON.stringify({ aiSettlement: born }), person: hash(person), personChanged: JSON.stringify(person?.aiSettlement) !== JSON.stringify(born) })}\n`);
+  }
+}, 3600000);

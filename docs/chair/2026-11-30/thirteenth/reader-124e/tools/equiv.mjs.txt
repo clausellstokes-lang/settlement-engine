@@ -1,0 +1,8 @@
+// READER 124e: the store probe's record hashes against the cascade probe's, rename for rename (same tree). node equiv.mjs <tree>
+import { readFileSync, readdirSync } from 'node:fs';
+const T = process.argv[2]; const dir = 'out';
+const rd = (re) => readdirSync(dir).filter((f) => re.test(f)).flatMap((f) => readFileSync(`${dir}/${f}`, 'utf8').split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean));
+const store = rd(T === 'tip' ? /^u1-tip-\d\.jsonl$/ : /^u1-base-store-\d\.jsonl$/); const dom = new Map(rd(new RegExp(`^u1dom-${T}-\\d\\.jsonl$`)).map((o) => [`${o.seed}|${o.fi}|${o.shape}`, o]));
+let n = 0, eq1 = 0, eq2 = 0; const ex = [];
+for (const s of store) { const d = dom.get(`${s.seed}|${s.fi}|${s.shape}`); if (!d) continue; n++; if (d.h1 === s.h1) eq1++; else if (ex.length < 5) ex.push(`${s.seed} ${s.P} ${s.shape} fwd`); if (d.h2 === s.h2) eq2++; else if (ex.length < 5) ex.push(`${s.seed} ${s.P} ${s.shape} back`); }
+console.log(JSON.stringify({ tree: T, paired: n, forwardEqual: eq1, backEqual: eq2, ex }));

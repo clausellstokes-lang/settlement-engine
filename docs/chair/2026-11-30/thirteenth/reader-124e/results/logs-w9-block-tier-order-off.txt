@@ -1,0 +1,63 @@
+
+ RUN  v4.1.8 /home/user/plant
+
+ ❯ tests/domain/voices/voicesRulesHeld.test.js (10 tests | 2 failed | 8 skipped) 7325ms
+     × the drawn speaker is of the lowest tier that could speak; within it, a used temper only where no unused one could 73ms
+     × C dp-city-39 (the reader's dp-city-32 re-pointed, point 124e U3): the Noble Families' card is signed by one of its own members, not another power's 23ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 skipped (10)
+   Start at  19:23:20
+   Duration  9.56s (transform 3.08s, setup 56ms, import 2.04s, tests 7.33s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/domain/voices/voicesRulesHeld.test.js > ruling 9 AS AMENDED BY V-8 (7) (22:14 UTC): the card's own tier first, then a temper not yet heard on the tab > the drawn speaker is of the lowest tier that could speak; within it, a used temper only where no unused one could
+AssertionError: the tier, then the variety key, every town — 3 of 24 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one.
+[0] {"seed":"dp-metropolis-6","s":{"name":"Izamich","tier":"metropolis","population":49231,"institutions":[{"category":"E... — dp-metropolis-6 tradition:harvest.vigil: tier 1 drawn while tier 0 could speak: expected 1 to be +0 // Object.is equality
+[2] {"seed":"dp-metropolis-12","s":{"name":"Tihoka","tier":"metropolis","population":16677,"institutions":[{"category":"E... — dp-metropolis-12 tradition:field.fair: tier 1 drawn while tier 0 could speak: expected 1 to be +0 // Object.is equality
+[23] {"seed":"dp-town-97","s":{"name":"Glenthwaite","tier":"town","population":1648,"institutions":[{"category":"Economy",... — dp-town-97 tradition:charter.procession: tier 1 drawn while tier 0 could speak: expected 1 to be +0 // Object.is equality: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "[0] {\"seed\":\"dp-metropolis-6\",\"s\":{\"name\":\"Izamich\",\"tier\":\"metropolis\",\"population\":49231,\"institutions\":[{\"category\":\"E... — dp-metropolis-6 tradition:harvest.vigil: tier 1 drawn while tier 0 could speak: expected 1 to be +0 // Object.is equality",
++   "[2] {\"seed\":\"dp-metropolis-12\",\"s\":{\"name\":\"Tihoka\",\"tier\":\"metropolis\",\"population\":16677,\"institutions\":[{\"category\":\"E... — dp-metropolis-12 tradition:field.fair: tier 1 drawn while tier 0 could speak: expected 1 to be +0 // Object.is equality",
++   "[23] {\"seed\":\"dp-town-97\",\"s\":{\"name\":\"Glenthwaite\",\"tier\":\"town\",\"population\":1648,\"institutions\":[{\"category\":\"Economy\",... — dp-town-97 tradition:charter.procession: tier 1 drawn while tier 0 could speak: expected 1 to be +0 // Object.is equality",
++ ]
+
+ ❯ expectNoSeedFailures tests/helpers/seedFailures.js:147:26
+    145|   const header = `${label} — ${scale} case(s) failed. This is the TRUE…
+    146|     + ` A bare seed loop would have reported 1 and stopped at the firs…
+    147|   expect(roster, header).toEqual([]);
+       |                          ^
+    148| }
+    149|
+ ❯ tests/domain/voices/voicesRulesHeld.test.js:164:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/domain/voices/voicesRulesHeld.test.js > ruling 9 AS AMENDED BY V-8 (7) (22:14 UTC): the card's own tier first, then a temper not yet heard on the tab > C dp-city-39 (the reader's dp-city-32 re-pointed, point 124e U3): the Noble Families' card is signed by one of its own members, not another power's
+AssertionError: Nalini Dubey (the customs collector) signs: a member of Noble Families: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/domain/voices/voicesRulesHeld.test.js:178:127
+    176|     expect(q, 'the Noble Families\' card speaks').toBeTruthy();
+    177|     const signer = s.npcs.find((/** @type {any} */ n) => String(n.id) …
+    178|     expect(ofPower(signer, String(card?.power)), `${q?.speaker.name} (…
+       |                                                                                                                               ^
+    179|   });
+    180| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+EXIT 1

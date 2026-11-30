@@ -1,0 +1,36 @@
+#!/bin/sh
+# READER 124e: the remaining runs, one heavy step at a time; each step's exit code to chain.log
+D=/tmp/claude-0/-home-user-settlement-engine/d7b48c63-493c-5f62-9775-501e82534822/scratchpad/r124e
+L=$D/chain.log
+step() { echo "$(date -u +%T) START $1" >> $L; }
+done_() { echo "$(date -u +%T) DONE $1 exit $2" >> $L; }
+SH=old,ii,of,the,twice,lower,thelow,bracket,slash,guard,one,article,other,person,house,z1
+# 1. ruling 9's witness under the two mutants (plant tree)
+step w9; sh $D/w9.sh > $D/logs-w9.txt 2>&1; done_ w9 $?
+# 2. U1 at scale on the tip (the store's cascade), every power of 1,800 births
+step u1dom-tip
+for k in 0 1 2 3; do ( OUT=$D/out/u1dom-tip-$k.jsonl PLAN=$D/plan-CV.json PART=$k PARTS=4 SHAPES=$SH $D/run.sh /home/user/tip $D/u1dom.tip.test.js $D/logs-u1dom-tip-$k.txt node ) & done; wait
+done_ u1dom-tip "$(grep -h EXIT $D/logs-u1dom-tip-*.txt | tr '\n' ' ')"
+# 3. U3 tip and base (600 births every power renamed through the store; plants on 120)
+step u3-tip; sh $D/run-u3.sh tip; done_ u3-tip "$(grep -h EXIT $D/logs-u3-tip-*.txt $D/logs-u3p-tip-*.txt | tr '\n' ' ')"
+step u3-base; sh $D/run-u3.sh base; done_ u3-base "$(grep -h EXIT $D/logs-u3-base-*.txt $D/logs-u3p-base-*.txt | tr '\n' ' ')"
+# 4. U2 by render, tip and base
+step u2; sh $D/run-u2.sh; done_ u2 "$(grep -h EXIT $D/logs-u2render-*.txt | tr '\n' ' ')"
+# 5. the mutants
+step mutants; python3 $D/mutants.py > $D/logs-mutants.txt 2>&1; done_ mutants $?
+# 6. builds and sizes
+step build; sh $D/run-build.sh; done_ build "$(grep -h EXIT $D/logs-build-*.txt | tr '\n' ' ')"
+# 7. U1 at scale on the base
+step u1dom-base
+for k in 0 1 2 3; do ( OUT=$D/out/u1dom-base-$k.jsonl PLAN=$D/plan-CV.json PART=$k PARTS=4 SHAPES=$SH $D/run.sh /home/user/base $D/u1dom.base.test.js $D/logs-u1dom-base-$k.txt node ) & done; wait
+done_ u1dom-base "$(grep -h EXIT $D/logs-u1dom-base-*.txt | tr '\n' ' ')"
+# 8. pages by render (owner, players, every power renamed), tip and base
+step pages
+for T in tip base; do R_TREE=/home/user/$T R_OUT=$D/out/pages-$T.jsonl R_ROWS=$D/pages-rows.json $D/run.sh /home/user/$T $D/pages.test.jsx $D/logs-pages-$T.txt jsdom; done
+done_ pages "$(grep -h EXIT $D/logs-pages-*.txt | tr '\n' ' ')"
+# 9. the AI copy: town and person paths (both trees); the store probe on base for the C hamlets (AI copy compare)
+step aipaths
+for T in tip base; do OUT=$D/out/aipaths-$T.jsonl PLAN=$D/plan-CV.json $D/run.sh /home/user/$T $D/aipaths.$T.test.js $D/logs-aipaths-$T.txt; done
+for k in 0 1 2 3; do ( OUT=$D/out/u1-base-store-$k.jsonl PLAN=$D/plan-CV.json PART=$k PARTS=4 SHAPES=$SH SKIP=$D/skip-nonhamlet.txt $D/run.sh /home/user/base $D/u1r.base.test.js $D/logs-u1-base-store-$k.txt ) & done; wait
+done_ aipaths "$(grep -h EXIT $D/logs-aipaths-*.txt $D/logs-u1-base-store-*.txt | tr '\n' ' ')"
+echo "$(date -u +%T) CHAIN END" >> $L

@@ -1,0 +1,22 @@
+import { it } from 'vitest';
+import { appendFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '/home/user/tip/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '/home/user/tip/src/domain/density/densityCreateBoundary.js';
+import { normalizeSettlement } from '/home/user/tip/src/domain/normalizeSettlement.js';
+import { printRecordOf } from '/home/user/tip/src/domain/display/printRecord.js';
+import { voicePlanOf, printedQuotesOf, OWNER_AUDIENCE } from '/home/user/tip/src/domain/voices/voicePlan.js';
+import { powerCardId } from '/home/user/tip/src/domain/voices/cardIds.js';
+it('peek', async () => {
+  await loadGenerationLawPayloads();
+  for (const [seed, t] of [['dp-city-39','city'],['dp-town-14','town'],['dp-metropolis-75','metropolis']]) {
+    const s = generateSettlementPipeline(birthConfig({ settType: t }), null, { seed, customContent: {} });
+    const rows = s.powerStructure.factions.map((f) => ({ keys: Object.keys(f).join(','), faction: f.faction, name: f.name }));
+    const n = printRecordOf(normalizeSettlement(s), { audience: 'owner' });
+    const nrows = n.powerStructure.factions.map((f) => ({ faction: f.faction, name: f.name }));
+    const pq = printedQuotesOf(n);
+    const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+    const powerCards = plan.cards.filter((c) => c.kind === 'power').map((c) => `${c.id}=${c.power ?? c.name ?? ''}`);
+    const pdfIds = n.powerStructure.factions.map((f) => powerCardId(f.name, n));
+    appendFileSync('/tmp/claude-0/-home-user-settlement-engine/d7b48c63-493c-5f62-9775-501e82534822/scratchpad/r124e/peek.out', JSON.stringify({ seed, rows, nrows, powerCards, pdfIds, pqPower: Object.keys(pq).filter((k) => k.startsWith('power:')) }, null, 1) + '\n');
+  }
+}, 600000);

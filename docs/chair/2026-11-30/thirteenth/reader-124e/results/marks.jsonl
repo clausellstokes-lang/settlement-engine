@@ -1,0 +1,714 @@
+{"K":"C","seed":"dp-town-2","labels":["Street Gang","Gambling Den"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-3","labels":["Smuggling Operation"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-6","labels":["Smuggling Operation"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-9","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-14","labels":["Street Gang","Front Businesses"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-15","labels":["Front Businesses","Gambling Den"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-17","labels":["Front Businesses","Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-20","labels":["Smuggling Operation","Front Businesses","Gambling Den"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-21","labels":["Smuggling Operation","Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-23","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-26","labels":["Front Businesses","Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-27","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-28","labels":["Gambling Den"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-29","labels":["Smuggling Operation"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-31","labels":["Street Gang","Gambling Den"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-32","labels":["Front Businesses","Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-33","labels":["Gambling Den"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-34","labels":["Gambling Den"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-35","labels":["Gambling Den"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-37","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-39","labels":["Gambling Den"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-41","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-42","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-45","labels":["Gambling Den"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-47","labels":["Gambling Den"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-56","labels":["Smuggling Operation"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-57","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-58","labels":["Smuggling Operation"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-60","labels":["Smuggling Operation"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-61","labels":["Smuggling Operation","Front Businesses","Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-63","labels":["Gambling Den"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-65","labels":["Smuggling Operation"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-66","labels":["Smuggling Operation"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-68","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-70","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-71","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-75","labels":["Smuggling Operation","Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-76","labels":["Smuggling Operation","Gambling Den"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-77","labels":["Smuggling Operation","Front Businesses","Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-78","labels":["Front Businesses","Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-79","labels":["Front Businesses","Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-80","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-83","labels":["Gambling Den"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-84","labels":["Smuggling Operation","Front Businesses","Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-87","labels":["Front Businesses","Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-89","labels":["Street Gang","Front Businesses"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-90","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-91","labels":["Smuggling Operation","Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-94","labels":["Smuggling Operation","Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-95","labels":["Smuggling Operation","Front Businesses","Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-96","labels":["Smuggling Operation"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-97","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-98","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-100","labels":["Street Gang","Gambling Den"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-102","labels":["Street Gang","Front Businesses"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-104","labels":["Front Businesses","Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-111","labels":["Front Businesses","Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-112","labels":["Gambling Den"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-118","labels":["Street Gang","Front Businesses"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-122","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-123","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-127","labels":["Smuggling Operation"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-128","labels":["Smuggling Operation"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-129","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-132","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-136","labels":["Gambling Den"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-137","labels":["Gambling Den"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-139","labels":["Smuggling Operation"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-142","labels":["Front Businesses","Smuggling Operation","Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-143","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-144","labels":["Front Businesses","Gambling Den"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-145","labels":["Street Gang","Gambling Den"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-town-149","labels":["Front Businesses","Street Gang"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-0","labels":["Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-1","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-2","labels":["Smuggling Network","Rival Gangs","Black Market","Front Businesses"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-3","labels":["Front Businesses","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-4","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-5","labels":["Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-6","labels":["Smuggling Network","Front Businesses","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-7","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-8","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-9","labels":["Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-10","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-11","labels":["Rival Gangs","Black Market","Gambling Halls","Red Light District","Front Businesses"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-12","labels":["Smuggling Network","Black Market","Gambling Halls","Red Light District","Front Businesses"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-13","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-14","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-15","labels":["Smuggling Network","Rival Gangs","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-16","labels":["Smuggling Network","Rival Gangs","Front Businesses","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-17","labels":["Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-18","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-19","labels":["Smuggling Network","Rival Gangs","Front Businesses"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-20","labels":["Smuggling Network","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-21","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-22","labels":["Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-23","labels":["Smuggling Network","Rival Gangs","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-24","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-25","labels":["Smuggling Network","Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-26","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-28","labels":["Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-29","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-30","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-31","labels":["Smuggling Network","Rival Gangs","Black Market"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-32","labels":["Rival Gangs","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-33","labels":["Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-34","labels":["Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-35","labels":["Front Businesses","Gambling Halls","Red Light District","Black Market"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-36","labels":["Smuggling Network","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-37","labels":["Rival Gangs","Front Businesses","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-38","labels":["Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-39","labels":["Smuggling Network","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-40","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-41","labels":["Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-42","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-43","labels":["Smuggling Network","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-44","labels":["Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-45","labels":["Rival Gangs","Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-46","labels":["Black Market","Red Light District","Front Businesses"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-47","labels":["Smuggling Network","Black Market","Gambling Halls","Front Businesses"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-48","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-49","labels":["Black Market","Red Light District","Front Businesses"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-50","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-51","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-53","labels":["Smuggling Network","Front Businesses","Black Market"],"marks":[["Smuggling Network","Stopped by the siege."]],"crim":[]}
+{"K":"C","seed":"dp-city-54","labels":["Smuggling Network","Rival Gangs","Front Businesses"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-55","labels":["Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-56","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-57","labels":["Smuggling Network","Rival Gangs","Front Businesses"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-58","labels":["Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-59","labels":["Smuggling Network","Rival Gangs","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-60","labels":["Rival Gangs","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-61","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-62","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-63","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-64","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"C","seed":"dp-city-65","labels":["Smuggling Network","Rival Gangs","Black Market","Gambling Halls","Red Light District","Front Businesses"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-66","labels":["Smuggling Network","Rival Gangs","Front Businesses","Gambling Halls","Red Light District","Black Market"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-67","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-68","labels":["Rival Gangs","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-69","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-70","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-71","labels":["Smuggling Network","Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-72","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-73","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-74","labels":["Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-75","labels":["Smuggling Network","Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-76","labels":["Black Market"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-77","labels":["Rival Gangs","Black Market","Red Light District","Front Businesses"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-78","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-79","labels":["Smuggling Network","Front Businesses","Red Light District","Black Market"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-80","labels":["Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-81","labels":["Smuggling Network","Rival Gangs","Black Market","Gambling Halls","Red Light District"],"marks":[["Smuggling Network","Stopped by the siege."]],"crim":[]}
+{"K":"C","seed":"dp-city-82","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-83","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-84","labels":["Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-85","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-86","labels":["Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-88","labels":["Front Businesses","Red Light District","Black Market"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-89","labels":["Rival Gangs","Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-90","labels":["Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-91","labels":["Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-92","labels":["Rival Gangs"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-93","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"C","seed":"dp-city-94","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-95","labels":["Rival Gangs"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-96","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-97","labels":["Smuggling Network","Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-98","labels":["Smuggling Network","Front Businesses","Black Market","Red Light District"],"marks":[["Smuggling Network","Stopped by the siege."]],"crim":[]}
+{"K":"C","seed":"dp-city-99","labels":["Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-100","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-101","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-102","labels":["Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-103","labels":["Smuggling Network","Rival Gangs","Black Market","Front Businesses"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-104","labels":["Smuggling Network","Black Market","Front Businesses"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-105","labels":["Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-106","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-107","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-108","labels":["Rival Gangs","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-109","labels":["Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-110","labels":["Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-111","labels":["Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-112","labels":["Front Businesses","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-113","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"C","seed":"dp-city-114","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-115","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-116","labels":["Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-117","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-118","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-119","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-120","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-121","labels":["Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-122","labels":["Smuggling Network","Rival Gangs","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-123","labels":["Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-124","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-125","labels":["Rival Gangs","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-126","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-127","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-128","labels":["Smuggling Network","Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-129","labels":["Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-130","labels":["Smuggling Network","Rival Gangs","Black Market","Gambling Halls","Front Businesses"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-132","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-133","labels":["Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-134","labels":["Black Market","Red Light District","Front Businesses"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-135","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-136","labels":["Smuggling Network","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-137","labels":["Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-138","labels":["Black Market"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-139","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-140","labels":["Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-141","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-142","labels":["Smuggling Network","Rival Gangs","Black Market","Gambling Halls","Front Businesses"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-143","labels":["Black Market","Gambling Halls","Front Businesses"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-144","labels":["Smuggling Network","Front Businesses","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-145","labels":["Smuggling Network","Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-146","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-147","labels":["Smuggling Network","Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-148","labels":["Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-city-149","labels":["Smuggling Network","Front Businesses","Red Light District","Black Market"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-0","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"C","seed":"dp-metropolis-1","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-2","labels":["Thieves' Guild (Powerful)","Front Businesses","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-3","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-4","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-5","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-6","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-7","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-8","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-9","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-10","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-11","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-12","labels":["Rival Gangs","Front Businesses","Black Market Bazaar","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-13","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-14","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-15","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-16","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-17","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-18","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-19","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-20","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-21","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-22","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-23","labels":["Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-24","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-25","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"C","seed":"dp-metropolis-26","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-27","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-28","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-29","labels":["Thieves' Guild (Powerful)","Front Businesses","Gambling District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"C","seed":"dp-metropolis-30","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-31","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-32","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Gambling District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"C","seed":"dp-metropolis-33","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-34","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-35","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-36","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-37","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-38","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-39","labels":["Smuggling Network","Rival Gangs","Front Businesses","Assassins' Guild","Gambling District","Red Light District","Underground City"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-40","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-41","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-42","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-43","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-44","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-45","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-46","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-47","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-48","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-49","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-50","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-51","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-52","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-53","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-54","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-55","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-56","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-57","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Gambling District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"C","seed":"dp-metropolis-58","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-59","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District","Underground City"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"C","seed":"dp-metropolis-60","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-61","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-62","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-63","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-64","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-65","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Gambling District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"C","seed":"dp-metropolis-66","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-67","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-68","labels":["Smuggling Network","Rival Gangs","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-69","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-70","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-71","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-72","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-73","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-74","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-75","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Gambling District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"C","seed":"dp-metropolis-76","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Gambling District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"C","seed":"dp-metropolis-77","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-78","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-79","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-80","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-81","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-82","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-83","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"C","seed":"dp-metropolis-84","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-85","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-86","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-87","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Gambling District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"C","seed":"dp-metropolis-88","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-89","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-90","labels":["Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-91","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-92","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-93","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-94","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-95","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-96","labels":["Thieves' Guild (Powerful)","Front Businesses","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-97","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"C","seed":"dp-metropolis-98","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-99","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-100","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-101","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-102","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-103","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-104","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"C","seed":"dp-metropolis-105","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-106","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-107","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-108","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-109","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-110","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-111","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"C","seed":"dp-metropolis-112","labels":["Smuggling Network","Rival Gangs","Front Businesses","Assassins' Guild","Gambling District","Red Light District","Underground City"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-113","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-114","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-115","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-116","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-117","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-118","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-119","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-120","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-121","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-122","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-123","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-124","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-125","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-126","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-127","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-128","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-129","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-130","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-131","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"C","seed":"dp-metropolis-132","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-133","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-134","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-135","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-136","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-137","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-138","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-139","labels":["Smuggling Network","Rival Gangs","Front Businesses","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-140","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-141","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-142","labels":["Smuggling Network","Thieves' Guild (Powerful)","Underground City","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-143","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-144","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-145","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-146","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Gambling District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-147","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-148","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"C","seed":"dp-metropolis-149","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-0","labels":["Smuggling Operation","Street Gang","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-1","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-7","labels":["Gambling Den","Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-8","labels":["Front Businesses","Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-9","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-14","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-15","labels":["Smuggling Operation","Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-19","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-26","labels":["Front Businesses","Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-27","labels":["Gambling Den"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-30","labels":["Smuggling Operation"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-32","labels":["Smuggling Operation","Gambling Den"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-34","labels":["Gambling Den"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-35","labels":["Smuggling Operation"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-37","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-42","labels":["Street Gang","Gambling Den"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-44","labels":["Front Businesses","Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-45","labels":["Gambling Den"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-47","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-49","labels":["Smuggling Operation","Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-56","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-58","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-61","labels":["Smuggling Operation","Front Businesses","Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-63","labels":["Gambling Den"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-67","labels":["Gambling Den"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-68","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-71","labels":["Front Businesses","Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-76","labels":["Smuggling Operation"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-78","labels":["Smuggling Operation","Street Gang","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-79","labels":["Front Businesses","Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-83","labels":["Smuggling Operation"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-84","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-87","labels":["Gambling Den"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-89","labels":["Smuggling Operation"],"marks":[["Smuggling Operation","Stopped by the siege."]],"crim":[]}
+{"K":"V","seed":"dp-town-90","labels":["Smuggling Operation","Front Businesses","Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-91","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-93","labels":["Gambling Den"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-96","labels":["Street Gang","Gambling Den"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-101","labels":["Street Gang","Gambling Den","Smuggling Operation"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-102","labels":["Street Gang","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-105","labels":["Gambling Den","Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-106","labels":["Gambling Den","Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-111","labels":["Smuggling Operation","Street Gang","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-116","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-117","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-118","labels":["Smuggling Operation","Front Businesses","Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-122","labels":["Smuggling Operation"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-124","labels":["Front Businesses","Gambling Den"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-127","labels":["Gambling Den"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-129","labels":["Street Gang","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-132","labels":["Smuggling Operation","Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-133","labels":["Gambling Den"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-139","labels":["Smuggling Operation"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-143","labels":["Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-144","labels":["Smuggling Operation","Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-146","labels":["Front Businesses","Gambling Den"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-town-148","labels":["Front Businesses","Street Gang"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-0","labels":["Black Market","Gambling Halls","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-2","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-3","labels":["Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-5","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-6","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-7","labels":["Smuggling Network","Thieves' Guild Chapter","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-8","labels":["Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-9","labels":["Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-10","labels":["Smuggling Network","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-11","labels":["Rival Gangs","Black Market","Gambling Halls","Red Light District","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-12","labels":["Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-13","labels":["Smuggling Network"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-14","labels":["Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-15","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-16","labels":["Front Businesses","Gambling Halls","Black Market"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-17","labels":["Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-18","labels":["Smuggling Network","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-19","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-20","labels":["Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-21","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-22","labels":["Smuggling Network"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-23","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-24","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-city-25","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-city-26","labels":["Black Market","Gambling Halls","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-27","labels":["Smuggling Network","Front Businesses","Red Light District","Black Market"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-28","labels":["Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-29","labels":["Rival Gangs","Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-30","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-city-31","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-32","labels":["Smuggling Network","Rival Gangs","Black Market","Gambling Halls","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-33","labels":["Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-35","labels":["Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-36","labels":["Smuggling Network","Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-37","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-38","labels":["Rival Gangs","Gambling Halls","Smuggling Network"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-39","labels":["Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-41","labels":["Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-42","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-43","labels":["Smuggling Network","Rival Gangs","Front Businesses","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-44","labels":["Black Market","Smuggling Network"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-45","labels":["Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-46","labels":["Rival Gangs","Front Businesses","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-47","labels":["Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-city-48","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-49","labels":["Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-50","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-51","labels":["Rival Gangs","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-52","labels":["Rival Gangs"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-53","labels":["Smuggling Network","Front Businesses","Black Market"],"marks":[["Smuggling Network","Stopped by the siege."]],"crim":[]}
+{"K":"V","seed":"dp-city-54","labels":["Smuggling Network","Front Businesses","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-55","labels":["Thieves' Guild Chapter","Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-56","labels":["Smuggling Network","Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-57","labels":["Smuggling Network","Front Businesses","Black Market","Rival Gangs"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-58","labels":["Smuggling Network","Rival Gangs","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-59","labels":["Smuggling Network","Front Businesses","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-61","labels":["Thieves' Guild Chapter","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-62","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-63","labels":["Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-64","labels":["Smuggling Network","Black Market","Gambling Halls","Red Light District","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-65","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-67","labels":["Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-68","labels":["Front Businesses","Red Light District","Black Market"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-69","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-70","labels":["Black Market","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-72","labels":["Smuggling Network","Rival Gangs"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-73","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-74","labels":["Front Businesses","Black Market","Rival Gangs"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-75","labels":["Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-76","labels":["Black Market","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-77","labels":["Rival Gangs","Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-78","labels":["Smuggling Network","Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-79","labels":["Smuggling Network","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-80","labels":["Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-81","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Red Light District"],"marks":[["Smuggling Network","Stopped by the siege."]],"crim":[]}
+{"K":"V","seed":"dp-city-82","labels":["Rival Gangs"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-83","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-84","labels":["Black Market","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-85","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-city-87","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-88","labels":["Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-89","labels":["Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-90","labels":["Rival Gangs","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-91","labels":["Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-92","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-city-94","labels":["Smuggling Network","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-95","labels":["Rival Gangs","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-96","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-97","labels":["Smuggling Network","Rival Gangs","Front Businesses","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-98","labels":["Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-99","labels":["Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-100","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-101","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-102","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-city-103","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-city-104","labels":["Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-106","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-107","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-108","labels":["Thieves' Guild Chapter","Front Businesses","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-109","labels":["Smuggling Network","Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-110","labels":["Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-111","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-112","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-113","labels":["Smuggling Network","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-114","labels":["Front Businesses","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-115","labels":["Rival Gangs","Black Market","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-116","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Gambling Halls","Black Market"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-city-117","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-118","labels":["Black Market","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-119","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-120","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-121","labels":["Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-122","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-123","labels":["Smuggling Network","Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-124","labels":["Smuggling Network","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-125","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-126","labels":["Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-127","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Red Light District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-city-128","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-129","labels":["Black Market","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-130","labels":["Smuggling Network","Rival Gangs","Black Market","Gambling Halls","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-132","labels":["Rival Gangs","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-133","labels":["Front Businesses","Black Market"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-135","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-city-136","labels":["Smuggling Network","Black Market"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-137","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-138","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-139","labels":["Smuggling Network","Rival Gangs","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-140","labels":["Front Businesses","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-141","labels":["Rival Gangs","Black Market","Gambling Halls","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-142","labels":["Smuggling Network","Front Businesses","Red Light District","Black Market"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-143","labels":["Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-144","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Gambling Halls","Black Market"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-145","labels":["Black Market","Gambling Halls","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-146","labels":["Front Businesses","Black Market","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-147","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Gambling Halls"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-city-148","labels":["Smuggling Network","Thieves' Guild Chapter","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-city-149","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market","Gambling Halls","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-0","labels":["Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-1","labels":["Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-2","labels":["Smuggling Network","Rival Gangs","Front Businesses","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-3","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Gambling District","Red Light District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-metropolis-4","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-metropolis-5","labels":["Smuggling Network","Rival Gangs","Front Businesses","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-6","labels":["Smuggling Network","Thieves' Guild (Powerful)","Assassins' Guild","Gambling District","Red Light District","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-7","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-8","labels":["Front Businesses","Gambling District","Red Light District","Thieves' Guild (Powerful)"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-9","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Assassins' Guild","Gambling District","Underground City"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-10","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-metropolis-11","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-12","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-13","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-14","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-15","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Gambling District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-metropolis-16","labels":["Rival Gangs","Assassins' Guild","Gambling District","Underground City"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-17","labels":["Rival Gangs","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-18","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Gambling District","Red Light District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-metropolis-19","labels":["Smuggling Network","Underground City","Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-20","labels":["Smuggling Network","Front Businesses","Black Market Bazaar","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-21","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-22","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-23","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-24","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-25","labels":["Thieves' Guild (Powerful)","Gambling District","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-26","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-27","labels":["Rival Gangs","Underground City","Black Market Bazaar","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-28","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-29","labels":["Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-30","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-31","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-32","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-33","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-34","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-35","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-36","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-37","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-38","labels":["Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-39","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-40","labels":["Smuggling Network","Rival Gangs","Front Businesses","Assassins' Guild","Gambling District","Underground City"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-41","labels":["Rival Gangs","Underground City","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-42","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-43","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-44","labels":["Rival Gangs","Front Businesses","Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-45","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-46","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-47","labels":["Rival Gangs","Front Businesses","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-48","labels":["Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-49","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Gambling District","Red Light District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-metropolis-50","labels":["Rival Gangs","Front Businesses","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-51","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-metropolis-52","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District","Red Light District","Underground City"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-metropolis-53","labels":["Thieves' Guild (Powerful)","Assassins' Guild","Gambling District","Red Light District","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-54","labels":["Rival Gangs","Front Businesses","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-55","labels":["Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-56","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-57","labels":["Smuggling Network","Thieves' Guild (Powerful)","Underground City","Gambling District","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-58","labels":["Smuggling Network","Thieves' Guild (Powerful)","Gambling District","Red Light District","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-59","labels":["Smuggling Network","Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-60","labels":["Thieves' Guild (Powerful)","Underground City","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-61","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-metropolis-62","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-63","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-64","labels":["Front Businesses","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-65","labels":["Thieves' Guild (Powerful)","Gambling District","Red Light District","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-66","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-67","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-68","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-metropolis-69","labels":["Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-70","labels":["Smuggling Network","Rival Gangs","Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-71","labels":["Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-72","labels":["Underground City","Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-73","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-metropolis-74","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-75","labels":["Rival Gangs","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-76","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District","Underground City"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-77","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-78","labels":["Smuggling Network","Rival Gangs","Front Businesses","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-79","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-80","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-81","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-82","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-metropolis-83","labels":["Smuggling Network","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-84","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-85","labels":["Thieves' Guild (Powerful)","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-86","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-metropolis-87","labels":["Smuggling Network","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-88","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-89","labels":["Thieves' Guild (Powerful)","Front Businesses","Underground City","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-90","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-91","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-92","labels":["Front Businesses","Gambling District","Red Light District","Thieves' Guild (Powerful)"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-93","labels":["Thieves' Guild (Powerful)","Gambling District","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-94","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-metropolis-95","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-96","labels":["Underground City","Black Market Bazaar","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-97","labels":["Front Businesses","Gambling District","Thieves' Guild (Powerful)"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-98","labels":["Front Businesses","Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-99","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-100","labels":["Underground City","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-101","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-102","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-103","labels":["Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-104","labels":["Thieves' Guild (Powerful)","Front Businesses","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-105","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-106","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-107","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-metropolis-108","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Gambling District","Red Light District","Assassins' Guild"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-109","labels":["Front Businesses","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-110","labels":["Smuggling Network","Front Businesses","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-111","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-112","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-113","labels":["Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-114","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Gambling District","Underground City"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-115","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-116","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-117","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-118","labels":["Smuggling Network","Thieves' Guild (Powerful)","Gambling District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-metropolis-119","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-120","labels":["Smuggling Network","Thieves' Guild (Powerful)","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-121","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-122","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-123","labels":["Smuggling Network","Front Businesses","Assassins' Guild","Gambling District","Red Light District","Thieves' Guild (Powerful)"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-124","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-125","labels":["Rival Gangs","Front Businesses","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-126","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-127","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Gambling District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-metropolis-128","labels":["Thieves' Guild (Powerful)","Gambling District","Red Light District","Front Businesses"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-129","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Gambling District","Red Light District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-metropolis-130","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-131","labels":["Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-132","labels":["Thieves' Guild (Powerful)","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-133","labels":["Rival Gangs","Underground City","Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-134","labels":["Smuggling Network","Thieves' Guild (Powerful)","Gambling District","Red Light District","Front Businesses"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-metropolis-135","labels":["Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-136","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-137","labels":["Underground City","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-138","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-metropolis-139","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-140","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Assassins' Guild","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-141","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-142","labels":["Smuggling Network","Thieves' Guild (Powerful)","Underground City","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-143","labels":["Smuggling Network","Thieves' Guild (Powerful)","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-144","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Gambling District","Red Light District"],"marks":[],"crim":["Thieves' Guild"]}
+{"K":"V","seed":"dp-metropolis-145","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-146","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-147","labels":["Smuggling Network","Thieves' Guild (Powerful)","Front Businesses","Underground City","Assassins' Guild","Gambling District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-148","labels":["Smuggling Network","Rival Gangs","Front Businesses","Black Market Bazaar","Gambling District","Red Light District"],"marks":[],"crim":[]}
+{"K":"V","seed":"dp-metropolis-149","labels":["Smuggling Network","Rival Gangs","Front Businesses","Underground City","Black Market Bazaar","Gambling District","Red Light District"],"marks":[],"crim":[]}

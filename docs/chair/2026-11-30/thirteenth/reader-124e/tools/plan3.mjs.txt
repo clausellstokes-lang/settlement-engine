@@ -1,0 +1,4 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+for (const K of ['C','V']) { const p = JSON.parse(readFileSync(`plan-${K}.json`,'utf8')); writeFileSync(`plan-${K}.keyed.json`, JSON.stringify(p.map((r)=>({...r, key: `${K}:${r.seed}`})))); }
+const c = JSON.parse(readFileSync('plan-C.keyed.json','utf8')); const v = JSON.parse(readFileSync('plan-V.keyed.json','utf8'));
+writeFileSync('plan-CV.json', JSON.stringify([...c, ...v])); console.log(c.length, v.length);

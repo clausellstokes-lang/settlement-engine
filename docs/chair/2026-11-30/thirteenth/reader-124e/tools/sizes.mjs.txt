@@ -1,0 +1,13 @@
+// READER 124e: sizes of a fresh dist. First paint = index.html's module script + its modulepreloads (raw, gzip -9, Brotli
+// node defaults); named workers/chunks by file prefix. node sizes.mjs <dist>
+import { readFileSync, readdirSync } from 'node:fs'; import { join } from 'node:path'; import { gzipSync, brotliCompressSync } from 'node:zlib';
+const D = process.argv[2];
+const html = readFileSync(join(D, 'index.html'), 'utf8');
+const fp = [...html.matchAll(/<script[^>]*type="module"[^>]*src="([^"]+)"/g), ...html.matchAll(/<link[^>]*rel="modulepreload"[^>]*href="([^"]+)"/g)].map((m) => m[1].replace(/^\//, ''));
+const size = (files) => { let raw = 0, gz = 0, br = 0; for (const f of files) { const b = readFileSync(join(D, f)); raw += b.length; gz += gzipSync(b, { level: 9 }).length; br += brotliCompressSync(b).length; } return { files: files.length, raw, gz, br }; };
+const assets = readdirSync(join(D, 'assets')).filter((f) => f.endsWith('.js')).map((f) => `assets/${f}`);
+const pick = (re) => assets.filter((f) => re.test(f));
+const out = { firstPaint: size(fp), firstPaintFiles: fp.map((f) => f.replace(/-[A-Za-z0-9_-]{8}\.js$/, '')),
+  generationWorker: size(pick(/generation\.worker-/)), engine: size(pick(/\/engine-/)), pdfRenderWorker: size(pick(/pdfRender\.worker-/)), advanceWorker: size(pick(/advance.*worker-/i)),
+  allJs: size(assets) };
+console.log(JSON.stringify(out, null, 1));

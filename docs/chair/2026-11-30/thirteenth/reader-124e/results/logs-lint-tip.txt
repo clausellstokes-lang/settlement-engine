@@ -1,0 +1,43 @@
+    176|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/lint/siteCoherenceRatchet.test.js > site-coherence contradiction ratchet (Wave 0 — inventory freezing, never correctness) > C1 — the live row set equals the frozen baseline in both directions
+AssertionError: THE CONTRADICTION INVENTORY MOVED. `added` = new (terrain, siteKind, decisiveToken) identities, a regression until proven otherwise. `grown` = a frozen row rose. `shrunk` / `vanished` = a row FELL or DISAPPEARED: that is a WIN, and it reds until you bank it by lowering or removing the row in tests/lint/.site-coherence-baseline.json in the SAME change that earned it. Never regenerate the baseline to make this pass — UPDATE_SITE_COHERENCE_BASELINE=1 prints for review and always fails on purpose.: expected { added: [], …(3) } to deeply equal { added: [], grown: [], …(2) }
+
+- Expected
++ Received
+
+  {
+    "added": [],
+-   "grown": [],
+-   "shrunk": [],
++   "grown": [
++     "desert|mountain-flank|ore: 14 → 15",
++   ],
++   "shrunk": [
++     "desert|mountain-flank|iron: 2 → 1 — LOWER the row to 1 in the same change that earned the shrink, so the win is BANKED rather than absorbed into slack",
++   ],
+    "vanished": [],
+  }
+
+ ❯ tests/lint/siteCoherenceRatchet.test.js:424:8
+    422|       + ' the SAME change that earned it. Never regenerate the baselin…
+    423|       + ' UPDATE_SITE_COHERENCE_BASELINE=1 prints for review and alway…
+    424|       .toEqual({ added: [], grown: [], shrunk: [], vanished: [] });
+       |        ^
+    425|     expect(scan.totals, 'the category totals moved; re-record them bes…
+    426|     expect(BASELINE.corpusMeta.settlements, 'the frozen corpus size di…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  3 failed | 1 passed (4)
+      Tests  4 failed | 144 passed (148)
+   Start at  20:42:39
+   Duration  164.27s (transform 7.21s, setup 202ms, import 10.66s, tests 167.49s, environment 0ms)
+
+[gate-tail] end:  20:45:24 up  2:02,  0 user,  load average: 1.34, 2.03, 2.98
+[gate-tail] full log: /tmp/gate-tail.11587.log
+[gate-tail] exit: 1 (the gate's own status, not a pipe's)
+EXIT 1

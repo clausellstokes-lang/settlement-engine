@@ -1,0 +1,14 @@
+[gate-tail] start:  20:41:57 up  1:58,  0 user,  load average: 3.44, 2.56, 3.33 · cores: 4
+
+ RUN  v4.1.8 /home/user/tip
+
+
+ Test Files  7 passed (7)
+      Tests  169 passed (169)
+   Start at  20:41:58
+   Duration  25.94s (transform 15.06s, setup 336ms, import 22.68s, tests 41.90s, environment 621ms)
+
+[gate-tail] end:  20:42:24 up  1:59,  0 user,  load average: 3.42, 2.64, 3.33
+[gate-tail] full log: /tmp/gate-tail.11367.log
+[gate-tail] exit: 0 (the gate's own status, not a pipe's)
+EXIT 0

@@ -1,0 +1,40 @@
+/** @vitest-environment jsdom */
+// READER 124e: THE OLD NAME INSIDE ANOTHER POWER's NAME (a plant: no born town holds one). Power Q (index 1) is renamed
+// "<P> Watch" through the store, then P (index 0) is renamed (a neutral name, and "Old P"): which leaves naming Q lose Q's
+// name, and does the rename back of P restore them. Through the REAL store; one jsonl line per town.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+vi.mock('TREE/src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from 'TREE/src/store/index.js';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const hash = (v) => createHash('sha256').update(JSON.stringify(v)).digest('hex').slice(0, 16);
+const S = () => useStore.getState();
+let seq = 0;
+function open(rec) { seq += 1; const entry = { id: `s-${seq}`, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' }; useStore.setState((s) => { s.savedSettlements = [entry]; }); S().hydrateFromSave(entry); }
+const noKind = (r) => { const x = clone(r); for (const f of x?.powerStructure?.factions || []) delete f.kind; return x; };
+it('inside', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  for (let i = 0; i < plan.length; i += 30) {
+    const row = plan[i];
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const f = born.powerStructure?.factions || [];
+    if (f.length < 2) continue;
+    const P = String(f[0].faction ?? f[0].name); const Q = `${P} Watch`;
+    for (const B of ['Zyx Quorum', `Old ${P}`]) {
+      open(born); await S().renameFaction(1, Q);
+      const withQ = noKind(S().settlement); const lq = leaves(withQ);
+      const qLeaves = lq.filter(([, t]) => t.includes(Q)).length;
+      await S().renameFaction(0, B);
+      const after = noKind(S().settlement); const la = leaves(after);
+      const lost = lq.filter(([q, t], k) => t.includes(Q) && !(la[k]?.[1] || '').includes(Q)).map(([q, t], k) => `${q.replace(/\[\d+\]/g, '[]')}: ${t.slice(0, 90)} => ${String(la.find(([p]) => p === q)?.[1]).slice(0, 110)}`);
+      await S().renameFaction(0, P);
+      const back = noKind(S().settlement);
+      appendFileSync(process.env.OUT, `${JSON.stringify({ seed: row.key ?? row.seed, P, Q, B, qLeaves, lostQ: lost.length, ex: lost.slice(0, 3), qRowName: after.powerStructure.factions[1].faction, backEqual: hash(back) === hash(withQ) })}\n`);
+    }
+  }
+}, 3600000);

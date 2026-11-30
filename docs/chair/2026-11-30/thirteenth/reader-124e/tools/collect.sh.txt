@@ -1,0 +1,27 @@
+#!/bin/sh
+# READER 124e: copy the tools (as .txt) and the results (big ones gzipped) into the reader branch's folder
+D=/tmp/claude-0/-home-user-settlement-engine/d7b48c63-493c-5f62-9775-501e82534822/scratchpad/r124e
+R=/home/user/reader/docs/chair/2026-11-30/thirteenth/reader-124e
+mkdir -p $R/tools $R/results
+for f in run.sh births.mjs births.census.jsx measure-voices.mjs plan3.mjs cmp-births.mjs u1.template.js u1dom.template.js sum-u1.mjs cmp-u1.mjs cmp-u1dom.mjs equiv.mjs stale.mjs \
+  narrated.test.jsx aiback.test.js neighbour.template.js roster.test.js inside.template.js keyform.test.js u3.template.js sum-u3.mjs u2render.test.jsx sum-u2.mjs \
+  scan-marks.test.js pages.test.jsx cmp-pages.mjs w9.test.js w9.sh mutants.py mutants-wide.py sizes.mjs run-build.sh chain.sh chain2.sh aipaths.template.js collect.sh peek.test.js; do
+  [ -f $D/$f ] && cp $D/$f $R/tools/$f.txt
+done
+cp $D/notes/TOOLS-README.md $R/tools/README.md
+cp $D/notes/NOTES.md $R/NOTES.md
+for f in cmp-births.txt w9.jsonl mutants.jsonl mutants-wide.jsonl sizes-base.json sizes-tip.json narrated.jsonl neighbour.jsonl roster.jsonl aiback.jsonl keyform.jsonl inside-tip.jsonl inside-base.jsonl marks.jsonl u2render-tip.jsonl u2render-base.jsonl cmp-u1dom.txt; do
+  [ -f $D/out/$f ] && cp $D/out/$f $R/results/$f
+done
+cat $D/out/u3-tip-*.jsonl > $R/results/u3-tip.jsonl; cat $D/out/u3-base-*.jsonl > $R/results/u3-base.jsonl
+cat $D/out/u3p-tip-*.jsonl > $R/results/u3-plants-tip.jsonl; cat $D/out/u3p-base-*.jsonl > $R/results/u3-plants-base.jsonl
+cat $D/out/u1dom-tip-*.jsonl | gzip -9 > $R/results/u1-cascade-tip-47a15c909.jsonl.gz
+[ -f $D/out/u1dom-base-0.jsonl ] && cat $D/out/u1dom-base-*.jsonl | gzip -9 > $R/results/u1-cascade-base-08bbea4e7.jsonl.gz
+cat $D/out/u1-tip-*.jsonl | gzip -9 > $R/results/u1-store-sample-tip-47a15c909.jsonl.gz
+[ -f $D/out/u1-base-store-0.jsonl ] && cat $D/out/u1-base-store-*.jsonl | gzip -9 > $R/results/u1-store-hamlets-base-08bbea4e7.jsonl.gz
+for T in base tip; do node -e "
+const L=require('fs').readFileSync('$D/out/births-$T.jsonl','utf8').split('\n').filter(Boolean).map(JSON.parse);
+for(const o of L){delete o.outcome;delete o.ids;}process.stdout.write(L.map(o=>JSON.stringify(o)).join('\n')+'\n');" | gzip -9 > $R/results/births-voices-$T.jsonl.gz; done
+for f in pages-tip.jsonl pages-base.jsonl aipaths-tip.jsonl aipaths-base.jsonl; do [ -f $D/out/$f ] && gzip -9 -c $D/out/$f > $R/results/$f.gz; done
+for f in logs-w9-block-control.txt logs-w9-block-variety-off.txt logs-w9-block-tier-order-off.txt logs-tests-tip.txt logs-tests-newonbase.txt logs-lint-tip.txt logs-lint-base.txt logs-mutants.txt logs-mutants-wide.txt; do [ -f $D/$f ] && tail -c 20000 $D/$f > $R/results/$f; done
+du -sh $R; ls $R/results | wc -l

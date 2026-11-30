@@ -1,0 +1,52 @@
+/** @vitest-environment jsdom */
+// READER 124e (1) and (5) BY RENDER: a town's owner page (every group, sub-tab and disclosure, the tree's own walkDossier) and its
+// players' page (toPublicSafe -> projectShareVeil(null), readOnly + playerView), born; and the owner page after EVERY power is
+// renamed by the store's cascade (applyFactionRenameToSettlement, storeKind). Lines per view to R_OUT. Tree: R_TREE.
+import { afterEach, expect, test, vi } from 'vitest';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
+import { createElement } from 'react';
+import { appendFileSync, readFileSync } from 'node:fs';
+const TREE = String(process.env.R_TREE); const OUT = String(process.env.R_OUT); const S = `${TREE}/src/`;
+const mocks = { store: {} };
+vi.doMock(`${S}store/index.js`, () => { const useStore = (sel) => (sel ? sel(mocks.store) : mocks.store); useStore.subscribe = () => () => {}; useStore.getState = () => mocks.store; useStore.setState = () => {}; return { useStore, default: useStore }; });
+vi.doMock(`${S}lib/supabase.js`, () => ({ supabase: {}, isConfigured: false }));
+vi.doMock(`${S}generators/aiLayer.js`, () => ({ runTemplateNarrative: vi.fn() }));
+vi.doMock(`${S}lib/analytics.js`, () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+const viewport = { matches: false, listeners: new Set() };
+window.matchMedia = Object.assign(vi.fn((q) => ({ media: q, get matches() { return viewport.matches; }, addEventListener: (_t, f) => viewport.listeners.add(f), removeEventListener: (_t, f) => viewport.listeners.delete(f), addListener: (f) => viewport.listeners.add(f), removeListener: (f) => viewport.listeners.delete(f) })), { SF_CONTROLLED: true });
+afterEach(cleanup);
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const ADJ = ['Harrow', 'Lattice', 'Brindle', 'Quillon', 'Marrow', 'Tessel', 'Vantage', 'Corbel', 'Plinth', 'Gimlet', 'Sorrel', 'Fathom'];
+let M = null;
+const load = async () => {
+  if (M) return M;
+  const [oc, pipe, pub, ppc, dens, walk, fr, ps, gv] = await Promise.all([
+    import(/* @vite-ignore */ `${S}components/OutputContainer.jsx`), import(/* @vite-ignore */ `${S}generators/generateSettlementPipeline.js`),
+    import(/* @vite-ignore */ `${S}domain/display/publicProse.js`), import(/* @vite-ignore */ `${S}components/new/publicProseCompose.js`),
+    import(/* @vite-ignore */ `${S}domain/density/densityCreateBoundary.js`), import(/* @vite-ignore */ `${TREE}/tests/components/pageCensusWalk.shared.mjs`),
+    import(/* @vite-ignore */ `${S}domain/factionRename.js`), import(/* @vite-ignore */ `${S}domain/display/publicSafe.js`), import(/* @vite-ignore */ `${S}domain/display/galleryVeil.js`)]);
+  await dens.loadGenerationLawPayloads();
+  M = { OC: oc.default, gen: pipe.generateSettlementPipeline, wpp: pub.withPublicProse, cpp: ppc.composePublicProse, bc: dens.birthConfig, storeFor: walk.storeFor, walk: walk.walkDossier, rename: fr.applyFactionRenameToSettlement, tps: ps.toPublicSafe, psv: gv.projectShareVeil };
+  return M;
+};
+async function page(m, town, opts = {}) {
+  const t = m.wpp(town, m.cpp(town));
+  mocks.store = m.storeFor(t, vi.fn);
+  const { container } = render(createElement(m.OC, { settlement: t, ...opts }));
+  const views = await m.walk(container, { fireEvent, waitFor, expect });
+  cleanup();
+  return views;
+}
+const ROWS = JSON.parse(readFileSync(String(process.env.R_ROWS), 'utf8'));
+for (const row of ROWS) {
+  test(row.key, async () => {
+    const m = await load();
+    const born = m.gen(m.bc(row.config), null, { seed: row.seed, customContent: {} });
+    const owner = await page(m, born);
+    const players = await page(m, m.psv(m.tps(born, { full: false, memberOverrides: null }), null), { readOnly: true, playerView: true });
+    const renamed = clone(born); const pairs = [];
+    (born.powerStructure?.factions || []).forEach((f, i) => { const o = String(f.faction ?? f.name ?? ''); const n = `${ADJ[i % ADJ.length]} Moot${i >= ADJ.length ? ` ${i}` : ''}`; if (o) { m.rename(renamed, o, n, { storeKind: true }); pairs.push([o, n]); } });
+    const ownerRenamed = await page(m, renamed);
+    appendFileSync(OUT, `${JSON.stringify({ key: row.key, owner, players, ownerRenamed, pairs })}\n`);
+  }, 900000);
+}

@@ -1,0 +1,68 @@
+# READER 124e: mutants of the new rules on the plant worktree (/home/user/plant at 47a15c909); each applied alone, the named
+# test files run, the result recorded, the file restored. Usage: python3 mutants.py [ids...]
+import subprocess, sys, json, os, re, time
+R='/home/user/plant'; D='/tmp/claude-0/-home-user-settlement-engine/d7b48c63-493c-5f62-9775-501e82534822/scratchpad/r124e'
+FR='src/domain/factionRename.js'; CI='src/domain/voices/cardIds.js'; CO='src/domain/voices/cardsOf.js'; AI='src/store/aiSlice.js'
+SH='src/store/settlementRenameHelpers.js'; SP='src/components/SettlementsPanel.jsx'; NM='src/lib/narrativeMutations.js'
+PS='src/components/new/tabs/power/PowerStrata.jsx'; PDF='src/pdf/sections/PowerStructure.jsx'
+T1='tests/domain/powerRenameWritesOnce.test.js'; T2='tests/store/powerRenameAiCopyOnce.test.js'; T3='tests/domain/powerRenameCascadeHomes.test.js'
+T4='tests/domain/voices/powerCardKeyStable.test.jsx'; T5='tests/domain/factionRename.test.js'; T6='tests/property/editCorpusRatchet.test.js'
+T7='tests/components/cardVoiceSites.test.jsx'; T8='tests/store/aiCopyRenamesInOrder.test.js'; T9='tests/store/factionRenameConvergence.test.js'
+SUBST=[T1,T2,T3,T5]
+M={
+ 'M1-equal-body-label-rule-off':[(FR,"  if (bodyOld === bodyNew && text.trim() === oldName) return text.replace(oldName, () => newName);\n","")],
+ 'M2-articles-only-when-bodies-differ':[(FR,"const articles = !!(bodyOld && bodyNew);","const articles = !!(bodyOld && bodyNew && bodyOld !== bodyNew);")],
+ 'M3-wholeFirst-never':[(FR,"const wholeFirst = oldName.length > `The ${bodyOld}`.length && oldName.startsWith(`The ${bodyOld}`);","const wholeFirst = false;")],
+ 'M4-wholeFirst-always':[(FR,"const wholeFirst = oldName.length > `The ${bodyOld}`.length && oldName.startsWith(`The ${bodyOld}`);","const wholeFirst = true;")],
+ 'M5-said-form-off':[(FR,"    saidOld && saidOld !== oldName ? `${WORD_STARTS}(?<said>${escapeForRegex(saidOld)})${WORD_ENDS}` : null,","    null,")],
+ 'M6-inside-writes-whole-name':[(FR,"    if (g.inside !== undefined) return `the ${bodyNew}`;","    if (g.inside !== undefined) return newName;")],
+ 'M7-head-lowercase':[(FR,"    if (g.head !== undefined) return `The ${bodyNew}`;","    if (g.head !== undefined) return `the ${bodyNew}`;")],
+ 'M8-whole-no-word-start':[(FR,"  const whole = `${WORD_STARTS}(?<whole>","  const whole = `(?<whole>")],
+ 'M9-two-passes-said-after':[(FR,"  return text.replace(new RegExp(forms.join('|'), 'gu'), (/** @type {unknown[]} */ ...m) => {","  const said2 = forms.pop();\n  return text.replace(new RegExp(forms.join('|'), 'gu'), (/** @type {unknown[]} */ ...m) => {"),(FR,"    return saidNew;\n  });\n}","    return saidNew;\n  }).replace(new RegExp(said2 || '(?!)', 'gu'), () => saidNew);\n}")],
+ 'M10-aiSlice-power-branch-off':[(AI,"          : kind === 'power' && powerRules","          : false && powerRules")],
+ 'M11-store-passes-no-kind':[(SH,"get().applyCosmeticRename?.({ saveId, oldName, newName: trimmed, kind: 'power' });","get().applyCosmeticRename?.({ saveId, oldName, newName: trimmed });")],
+ 'M12-library-panel-no-power-kind':[(SP,"kind: type === 'faction' ? 'power' : 'person' });","...(type === 'faction' ? {} : { kind: 'person' }) });")],
+ 'M13-ai-power-rename-plain':[(NM,"  return applyPersonRenameToAiData(aiData, oldName, newName, rewrite);\n}","  return applyRenameToAiData(aiData, oldName, newName);\n}")],
+ 'M14-tension-not-cascaded':[(FR,"    mark('relationships[].tension', rewriteProse(relationship, 'tension', oldName, newName)); // 124e U2: the edge's tension line\n","")],
+ 'M15-criminal-labels-cascaded':[(FR,"  // 7. Institutions raised BY this faction carry its exact name.","  { const sp = settlement.economicState?.safetyProfile; if (sp && Array.isArray(sp.criminalInstitutions)) sp.criminalInstitutions = sp.criminalInstitutions.map((t) => substituteName(t, oldName, newName)); }\n  // 7. Institutions raised BY this faction carry its exact name.")],
+ 'M16-income-ledger-row-dropped':[(FR,"  { path: 'economicState.incomeSources[].source', why:","  // { path: 'economicState.incomeSources[].source', why:")],
+ 'M17-card-id-by-name':[(CI,"  return at >= 0 ? `power.${at}` : factionIdFromName(n) || n;","  return factionIdFromName(n) || n;")],
+ 'M18-card-id-reads-name-only':[(CI,"return (str(row?.faction) || str(row?.name)) === n; });","return str(row?.name) === n; });")],
+ 'M19-card-id-last-index':[(CI,"const at = roster.findIndex((f) =>","const at = roster.findLastIndex((f) =>")],
+ 'M20-cardsOf-no-record':[(CO,"    const id = powerCardId(name, s);","    const id = powerCardId(name);")],
+ 'M21-screen-row-no-record':[(PS,"id={powerCardId(r.name, settlement)}","id={powerCardId(r.name)}")],
+ 'M22-pdf-card-no-record':[(PDF,"id={powerCardId(f.name, settlement)}","id={powerCardId(f.name)}")],
+ 'M23-card-id-off-by-one':[(CI,"  return at >= 0 ? `power.${at}` : factionIdFromName(n) || n;","  return at >= 0 ? `power.${at + 1}` : factionIdFromName(n) || n;")],
+}
+TESTS={
+ **{k:SUBST for k in ['M1-equal-body-label-rule-off','M2-articles-only-when-bodies-differ','M3-wholeFirst-never','M4-wholeFirst-always','M5-said-form-off','M6-inside-writes-whole-name','M7-head-lowercase','M8-whole-no-word-start','M9-two-passes-said-after']},
+ 'M10-aiSlice-power-branch-off':[T2,T8,T9],'M11-store-passes-no-kind':[T2,T8,T9],'M12-library-panel-no-power-kind':[T2,'tests/components/editNamesFactionRoster.test.jsx','tests/ui/settlementsPanel.smoke.test.jsx'],
+ 'M13-ai-power-rename-plain':[T2,T8],'M14-tension-not-cascaded':[T3,T5],'M15-criminal-labels-cascaded':[T3,T5],'M16-income-ledger-row-dropped':[T3,T5,T6,'-t','A8|surface|ledger|non-cascaded|house'],
+ **{k:[T4,T7] for k in ['M17-card-id-by-name','M18-card-id-reads-name-only','M19-card-id-last-index','M20-cardsOf-no-record','M21-screen-row-no-record','M22-pdf-card-no-record','M23-card-id-off-by-one']},
+}
+
+WIDE_NAMES=['tests/domain/powerProseNameInSentences.test.js','tests/components/dossierLabelCase.test.jsx','tests/domain/factionRename.test.js','tests/domain/powerRenameWritesOnce.test.js','tests/store/factionRenameConvergence.test.js','tests/store/townRenameCascade.test.js','tests/domain/dmEditKeysFollowRename.test.js','tests/domain/powerKindKeepsOnRename.test.js','tests/security/renameKeepsTheVeil.test.jsx']
+TESTS['M5-said-form-off']=WIDE_NAMES
+TESTS['M8-whole-no-word-start']=WIDE_NAMES
+TESTS['M12-library-panel-no-power-kind']=['tests/components/editNamesFactionRoster.test.jsx','tests/ui/settlementsPanel.smoke.test.jsx','tests/components/settlementsPanelLibraryLoad.test.jsx','tests/components/libraryShelfFaces.test.jsx','tests/store/aiCopyRenamesInOrder.test.js','tests/store/factionRenameConvergence.test.js']
+TESTS['M19-card-id-last-index']=['tests/domain/voices/powerCardKeyStable.test.jsx','tests/components/cardVoiceSites.test.jsx','tests/domain/voices/voicesRulesHeld.test.js','tests/pdf/cardVoicePdf.test.jsx']
+ids=sys.argv[1:]
+res=open(D+'/out/mutants-wide.jsonl','a')
+for mid in ids:
+  edits=M[mid]; saved={}
+  try:
+    for f,a,b in edits:
+      p=f'{R}/{f}'; s=saved.get(p) or open(p).read(); saved.setdefault(p,s)
+      cur=open(p).read(); assert cur.count(a)==1, (mid,f,cur.count(a)); open(p,'w').write(cur.replace(a,b))
+    t0=time.time()
+    r=subprocess.run(['npx','vitest','run',*TESTS[mid]],cwd=R,capture_output=True,text=True,timeout=1800)
+    o=r.stdout+r.stderr
+    open(f'{D}/logs-mutwide-{mid}.txt','w').write(o+f'\nEXIT {r.returncode}\n')
+    failed=sorted(set(re.findall(r'(?:FAIL|×)\s+(\S+\.test\.jsx?)',o)))
+    tests=[l.strip()[:200] for l in o.splitlines() if l.strip().startswith('×')][:6]
+    line={'mutant':mid,'exit':r.returncode,'killed':r.returncode!=0,'failedFiles':failed,'failedTests':tests,'summary':[l.strip() for l in o.splitlines() if l.strip().startswith('Tests ') or l.strip().startswith('Test Files ')],'secs':round(time.time()-t0)}
+    res.write(json.dumps(line)+'\n'); res.flush(); print(json.dumps(line)[:400])
+  finally:
+    for p,s in saved.items(): open(p,'w').write(s)
+out=subprocess.run(['git','status','--short','--','src'],cwd=R,capture_output=True,text=True).stdout
+print('plant src status after restore:', repr(out))

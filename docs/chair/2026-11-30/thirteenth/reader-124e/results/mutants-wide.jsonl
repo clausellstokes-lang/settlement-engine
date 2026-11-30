@@ -1,0 +1,4 @@
+{"mutant": "M5-said-form-off", "exit": 0, "killed": false, "failedFiles": [], "failedTests": [], "summary": ["Test Files  9 passed (9)", "Tests  129 passed (129)"], "secs": 40}
+{"mutant": "M8-whole-no-word-start", "exit": 0, "killed": false, "failedFiles": [], "failedTests": [], "summary": ["Test Files  9 passed (9)", "Tests  129 passed (129)"], "secs": 37}
+{"mutant": "M12-library-panel-no-power-kind", "exit": 0, "killed": false, "failedFiles": [], "failedTests": [], "summary": ["Test Files  6 passed (6)", "Tests  39 passed (39)"], "secs": 19}
+{"mutant": "M19-card-id-last-index", "exit": 0, "killed": false, "failedFiles": [], "failedTests": [], "summary": ["Test Files  4 passed (4)", "Tests  27 passed (27)"], "secs": 24}

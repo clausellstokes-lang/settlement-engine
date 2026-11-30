@@ -1,0 +1,22 @@
+#!/bin/sh
+# READER 124e, after chain.sh: the branch's own tests on the tip; the new tests on the base (red first); the lighting walker and
+# the line's three lint reds on both trees. Each gate's own exit code (sh scripts/gate-tail.sh), logged.
+D=/tmp/claude-0/-home-user-settlement-engine/d7b48c63-493c-5f62-9775-501e82534822/scratchpad/r124e
+L=$D/chain.log
+NEW="tests/domain/powerRenameWritesOnce.test.js tests/store/powerRenameAiCopyOnce.test.js tests/domain/powerRenameCascadeHomes.test.js tests/domain/voices/powerCardKeyStable.test.jsx"
+CHG="tests/domain/factionRename.test.js tests/domain/voices/voicePlan.test.js tests/domain/voices/voicesRulesHeld.test.js"
+echo "$(date -u +%T) START tests-tip" >> $L
+cd /home/user/tip && sh scripts/gate-tail.sh npx vitest run $NEW $CHG > $D/logs-tests-tip.txt 2>&1; echo "EXIT $?" >> $D/logs-tests-tip.txt
+echo "$(date -u +%T) DONE tests-tip $(tail -1 $D/logs-tests-tip.txt)" >> $L
+echo "$(date -u +%T) START tests-new-on-base" >> $L
+mkdir -p /home/user/base/tests/zzr124e && for f in $NEW; do cp /home/user/tip/$f /home/user/base/tests/zzr124e/; done
+sed -i "s#'\.\./\.\./src/#'../../src/#g; s#'\.\./\.\./\.\./src/#'../../src/#g" /home/user/base/tests/zzr124e/*.js*
+cd /home/user/base && sh scripts/gate-tail.sh npx vitest run tests/zzr124e > $D/logs-tests-newonbase.txt 2>&1; echo "EXIT $?" >> $D/logs-tests-newonbase.txt
+rm -rf /home/user/base/tests/zzr124e
+echo "$(date -u +%T) DONE tests-new-on-base $(tail -1 $D/logs-tests-newonbase.txt)" >> $L
+for T in tip base; do
+  echo "$(date -u +%T) START lint-$T" >> $L
+  cd /home/user/$T && sh scripts/gate-tail.sh npx vitest run tests/lint/sovereigntyLightingContract.walker.test.js tests/lint/proseComposed tests/lint/proseCorpusBytes tests/lint/siteCoherenceRatchet > $D/logs-lint-$T.txt 2>&1; echo "EXIT $?" >> $D/logs-lint-$T.txt
+  echo "$(date -u +%T) DONE lint-$T $(tail -1 $D/logs-lint-$T.txt)" >> $L
+done
+echo "$(date -u +%T) CHAIN2 END" >> $L

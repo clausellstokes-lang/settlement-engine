@@ -1,0 +1,28 @@
+// READER 124e: rendered pages, base vs tip, and born vs every-power-renamed on each tree. node cmp-pages.mjs <base.jsonl> <tip.jsonl>
+import { readFileSync } from 'node:fs';
+const rd = (f) => new Map(readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => { const o = JSON.parse(l); return [o.key, o]; }));
+const B = rd(process.argv[2]); const T = rd(process.argv[3]);
+const isQuote = (l) => l.startsWith('“');
+// a page's quotes: per view, the quote line with the byline that follows it
+const quotes = (views) => { const out = []; for (const [v, ls] of Object.entries(views)) ls.forEach((l, i) => { if (isQuote(l)) out.push(`${v} :: ${l} :: ${ls[i + 1] ?? ''}`); }); return out; };
+const plain = (views) => { const out = []; for (const [v, ls] of Object.entries(views)) ls.forEach((l, i) => { if (!isQuote(l) && !(i > 0 && isQuote(ls[i - 1]))) out.push(`${v} :: ${l}`); }); return out; };
+const back = (s, pairs) => { let x = s; for (const [o, n] of pairs) x = x.split(n).join(o); return x; };
+const ms = (a) => { const m = new Map(); for (const x of a) m.set(x, (m.get(x) || 0) + 1); return m; };
+const diffCount = (a, b) => { const A = ms(a); const Bm = ms(b); let d = 0; for (const [k, v] of A) d += Math.max(0, v - (Bm.get(k) || 0)); for (const [k, v] of Bm) d += Math.max(0, v - (A.get(k) || 0)); return d; };
+const st = { towns: 0, ownerPlainDiffer: 0, ownerQuotesMovedTowns: 0, ownerQuotesMoved: 0, quotesBase: 0, quotesTip: 0, playersDiffer: 0, playersQuotes: 0, tipRenameMovedTowns: 0, tipRenameMoved: 0, baseRenameMovedTowns: 0, baseRenameMoved: 0 };
+const ex = [];
+for (const [k, b] of B) {
+  const t = T.get(k); if (!t) continue; st.towns++;
+  const pb = plain(b.owner); const pt = plain(t.owner);
+  const pd = diffCount(pb, pt); if (pd) { st.ownerPlainDiffer++; if (ex.length < 12) { const A = new Set(pb); const Bs = new Set(pt); ex.push(`PLAIN ${k}: base-only ${[...A].filter((x) => !Bs.has(x)).slice(0, 2).join(' | ')} || tip-only ${[...Bs].filter((x) => !A.has(x)).slice(0, 2).join(' | ')}`); } }
+  const qb = quotes(b.owner); const qt = quotes(t.owner); st.quotesBase += qb.length; st.quotesTip += qt.length;
+  const qd = diffCount(qb, qt); if (qd) { st.ownerQuotesMovedTowns++; st.ownerQuotesMoved += qd; }
+  if (JSON.stringify(b.players) !== JSON.stringify(t.players)) { st.playersDiffer++; ex.push(`PLAYERS ${k}`); }
+  st.playersQuotes += quotes(b.players).length + quotes(t.players).length;
+  for (const [tree, o, key] of [['tip', t, 'tip'], ['base', b, 'base']]) {
+    const q0 = quotes(o.owner); const q1 = quotes(o.ownerRenamed).map((x) => back(x, o.pairs));
+    const d = diffCount(q0, q1);
+    if (d) { st[`${key}RenameMovedTowns`]++; st[`${key}RenameMoved`] += d; if (tree === 'tip' && ex.length < 30) { const A = new Set(q0); ex.push(`TIP-RENAME ${k}: ${q1.filter((x) => !A.has(x)).slice(0, 2).join(' | ')}`); } }
+  }
+}
+console.log(JSON.stringify(st, null, 1)); console.log(ex.join('\n'));

@@ -1,0 +1,7 @@
+#!/bin/sh
+D=/tmp/claude-0/-home-user-settlement-engine/d7b48c63-493c-5f62-9775-501e82534822/scratchpad/r124e
+for T in base tip; do
+  cd /home/user/$T && rm -rf dist && npm run build > $D/logs-build-$T.txt 2>&1; echo "EXIT $? $(date -u +%T)" >> $D/logs-build-$T.txt
+  node $D/sizes.mjs /home/user/$T/dist > $D/out/sizes-$T.json 2>> $D/logs-build-$T.txt
+done
+echo "BUILD DONE $(date -u +%T)" >> $D/logs-build-done.txt

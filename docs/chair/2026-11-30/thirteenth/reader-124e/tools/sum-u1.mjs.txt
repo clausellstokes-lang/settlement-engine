@@ -1,0 +1,20 @@
+// READER 124e: summarize U1 lines of one tree: by shape, wrong / collateral / back / AI copy
+import { readFileSync, readdirSync } from 'node:fs';
+const files = process.argv.slice(2);
+const L = files.flatMap((f) => readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean));
+const by = {};
+for (const o of L) {
+  const s = (by[o.shape] ||= { n: 0, unchanged: 0, wrong: 0, wrongRen: 0, wrongNA: 0, coll1: 0, coll2: 0, back: 0, backLeaves: 0, rmcn: 0, aiColl1: 0, aiBack: 0, dlBack: 0, towns: new Set(), ex: [] });
+  s.n++; if (!o.changed) s.unchanged++;
+  if (o.wrong > 0) { s.wrongRen++; s.wrong += o.wrong; if (s.ex.length < 4) s.ex.push(`WRONG ${o.seed} ${o.P} -> ${o.B}: ${o.wrongEx[0]}`); }
+  if (o.wrong === -1) s.wrongNA++;
+  if (o.coll1) { s.coll1++; if (s.ex.length < 8) s.ex.push(`COLL1 ${o.seed} ${o.P} -> ${o.B}: ${o.coll1Ex[0]}`); }
+  if (o.coll2) { s.coll2++; }
+  if (o.back) { s.back++; s.backLeaves += o.back; s.towns.add(o.seed); }
+  if (o.recMovedCopyNot) { s.rmcn++; if (s.ex.length < 10) s.ex.push(`RMCN ${o.seed} ${o.P} -> ${o.B}: ${o.rmcnEx[0]}`); }
+  if (o.aiColl1) s.aiColl1++;
+  if (o.aiBack) s.aiBack++;
+  if (!o.dlBack) s.dlBack++;
+}
+for (const [k, s] of Object.entries(by)) { console.log(`${k.padEnd(9)} n ${s.n} unchanged ${s.unchanged} | wrong renames ${s.wrongRen} (leaves ${s.wrong}) n/a ${s.wrongNA} | coll fwd ${s.coll1} back ${s.coll2} | back not byte ${s.back} (${s.backLeaves} leaves, ${s.towns.size} towns) | AI: rec-moved-copy-not ${s.rmcn} coll ${s.aiColl1} back ${s.aiBack} daily ${s.dlBack}`); for (const e of s.ex) console.log('   ', e.slice(0, 300)); }
+console.log('lines', L.length);

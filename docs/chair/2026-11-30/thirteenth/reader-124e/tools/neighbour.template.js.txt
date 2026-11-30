@@ -1,0 +1,31 @@
+/** @vitest-environment jsdom */
+// READER 124e: a power's rename reaches a NEIGHBOUR save's AI copy (renameFactionImpl's cosmeticTargets: the active save and every
+// partner save whose link it rewrote), through the REAL store. The neighbour's own words about ITS OWN power are planted.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('TREE/src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from 'TREE/src/store/index.js';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const S = () => useStore.getState();
+it('neighbour', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const born = (seed) => { const r = plan.find((x) => x.seed === seed); return generateSettlementPipeline(birthConfig(r.config), null, { seed, customContent: {} }); };
+  for (const [hs, ns, P, B] of [['dp-town-14', 'dp-town-15', 'Military/Guard', 'Iron Watch'], ['dp-town-14', 'dp-town-15', 'Merchant Guilds', 'Salt Guilds']]) {
+    const H = born(hs); const N = born(ns);
+    const fi = H.powerStructure.factions.findIndex((f) => f.faction === P);
+    const n2 = clone(N); n2.interSettlementRelationships = [...(n2.interSettlementRelationships || []), { partnerSettlement: H.name, factionName: N.powerStructure.factions[0].faction, partnerFactionName: P, type: 'trade', description: 'planted link' }];
+    const said = P === 'Military/Guard' ? 'The Guard' : P;
+    const nAi = { aiSettlement: { overview: `${said} keeps the north gate of ${N.name}; folk say the ${said.replace(/^The /, '')} answers to no one here. Trade with ${H.name} runs through its ${P}.` }, aiDailyLife: null, narrativeMode: 'narrated' };
+    const hEntry = { id: 'H', name: H.name, tier: H.tier, settlement: clone(H), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' };
+    const nEntry = { id: 'N', name: N.name, tier: N.tier, settlement: n2, aiData: nAi, campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' };
+    useStore.setState((s) => { s.savedSettlements = [hEntry, nEntry]; });
+    S().hydrateFromSave(hEntry);
+    const r = await S().renameFaction(fi, B);
+    await S().applyCosmeticRename({ saveId: 'N', oldName: '\u0001x', newName: '\u0001y', kind: 'power' });
+    const after = S().savedSettlements.find((s) => s.id === 'N');
+    appendFileSync(process.env.OUT, `${JSON.stringify({ tree: 'TREE', host: hs, P, B, modified: r?.modifiedSaveIds, neighbourOwnPowers: N.powerStructure.factions.map((f) => f.faction), before: nAi.aiSettlement.overview, after: after?.aiData?.aiSettlement?.overview, link: after?.settlement?.interSettlementRelationships?.slice(-1)[0]?.partnerFactionName })}\n`);
+  }
+}, 600000);

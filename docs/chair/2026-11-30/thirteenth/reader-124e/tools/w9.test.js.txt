@@ -1,0 +1,25 @@
+// READER 124e: ruling 9's witness. Every C city (dp-city-0..149, born as voicesRulesHeld.test.js births its witness): the
+// Noble Families' power card, its quote's signer, a member of it or not. Run under a mutant of voicePlan.js's tier sort.
+import { it } from 'vitest';
+import { appendFileSync } from 'node:fs';
+const TREE = process.env.R_TREE; const S = `${TREE}/src/`;
+it('w9', async () => {
+  const pipe = await import(/* @vite-ignore */ `${S}generators/generateSettlementPipeline.js`);
+  const dens = await import(/* @vite-ignore */ `${S}domain/density/densityCreateBoundary.js`);
+  const vp = await import(/* @vite-ignore */ `${S}domain/voices/voicePlan.js`);
+  await dens.loadGenerationLawPayloads();
+  const ofPower = (n, p) => (n?.memberships || []).some((m) => m.power === p);
+  const out = {};
+  for (let i = 0; i < 150; i += 1) {
+    const seed = `dp-city-${i}`;
+    const s = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'city' }), null, { seed, customContent: {} });
+    const plan = vp.voicePlanOf(s, { audience: vp.OWNER_AUDIENCE });
+    const card = plan.cards.find((c) => c.kind === 'power' && /noble families/i.test(String(c.power)));
+    if (!card) continue;
+    const q = plan.quotes.get(`power:${card.id}`);
+    if (!q) { out[seed] = 'silent'; continue; }
+    const signer = s.npcs.find((n) => String(n.id) === q.speaker.id);
+    out[seed] = ofPower(signer, String(card.power)) ? 'MEMBER' : `other:${q.speaker.role}`;
+  }
+  appendFileSync(process.env.R_OUT, `${JSON.stringify({ mutant: process.env.MUT, tree: TREE, out })}\n`);
+}, 1200000);

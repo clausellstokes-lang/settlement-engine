@@ -1,0 +1,47 @@
+
+ RUN  v4.1.8 /home/user/plant
+
+ ❯ tests/domain/voices/voicesRulesHeld.test.js (10 tests | 1 failed | 8 skipped) 7174ms
+     × the drawn speaker is of the lowest tier that could speak; within it, a used temper only where no unused one could 70ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 8 skipped (10)
+   Start at  19:22:16
+   Duration  9.33s (transform 2.99s, setup 62ms, import 1.97s, tests 7.17s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/domain/voices/voicesRulesHeld.test.js > ruling 9 AS AMENDED BY V-8 (7) (22:14 UTC): the card's own tier first, then a temper not yet heard on the tab > the drawn speaker is of the lowest tier that could speak; within it, a used temper only where no unused one could
+AssertionError: the tier, then the variety key, every town — 5 of 24 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one.
+[0] {"seed":"dp-metropolis-6","s":{"name":"Izamich","tier":"metropolis","population":49231,"institutions":[{"category":"E... — dp-metropolis-6 power:power.5: a used temper (welcoming) while an unused of its tier could speak: expected true to be false // Object.is equality
+[12] {"seed":"dp-city-5","s":{"name":"Sanctaforum","tier":"city","population":2644,"institutions":[{"category":"Economy","... — dp-city-5 tradition:stars.fair: a used temper (cautious) while an unused of its tier could speak: expected true to be false // Object.is equality
+[15] {"seed":"dp-village-3","s":{"name":"Velikoburg","tier":"village","population":238,"institutions":[{"category":"Econom... — dp-village-3 power:power.0: a used temper (transactional) while an unused of its tier could speak: expected true to be false // Object.is equality
+[17] {"seed":"dp-village-5","s":{"name":"Birbazaar","tier":"village","population":290,"institutions":[{"category":"Economy... — dp-village-5 power:power.0: a used temper (welcoming) while an unused of its tier could speak: expected true to be false // Object.is equality
+[23] {"seed":"dp-town-97","s":{"name":"Glenthwaite","tier":"town","population":1648,"institutions":[{"category":"Economy",... — dp-town-97 tradition:stone.feast: a used temper (transactional) while an unused of its tier could speak: expected true to be false // Object.is equality: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "[0] {\"seed\":\"dp-metropolis-6\",\"s\":{\"name\":\"Izamich\",\"tier\":\"metropolis\",\"population\":49231,\"institutions\":[{\"category\":\"E... — dp-metropolis-6 power:power.5: a used temper (welcoming) while an unused of its tier could speak: expected true to be false // Object.is equality",
++   "[12] {\"seed\":\"dp-city-5\",\"s\":{\"name\":\"Sanctaforum\",\"tier\":\"city\",\"population\":2644,\"institutions\":[{\"category\":\"Economy\",\"... — dp-city-5 tradition:stars.fair: a used temper (cautious) while an unused of its tier could speak: expected true to be false // Object.is equality",
++   "[15] {\"seed\":\"dp-village-3\",\"s\":{\"name\":\"Velikoburg\",\"tier\":\"village\",\"population\":238,\"institutions\":[{\"category\":\"Econom... — dp-village-3 power:power.0: a used temper (transactional) while an unused of its tier could speak: expected true to be false // Object.is equality",
++   "[17] {\"seed\":\"dp-village-5\",\"s\":{\"name\":\"Birbazaar\",\"tier\":\"village\",\"population\":290,\"institutions\":[{\"category\":\"Economy... — dp-village-5 power:power.0: a used temper (welcoming) while an unused of its tier could speak: expected true to be false // Object.is equality",
++   "[23] {\"seed\":\"dp-town-97\",\"s\":{\"name\":\"Glenthwaite\",\"tier\":\"town\",\"population\":1648,\"institutions\":[{\"category\":\"Economy\",... — dp-town-97 tradition:stone.feast: a used temper (transactional) while an unused of its tier could speak: expected true to be false // Object.is equality",
++ ]
+
+ ❯ expectNoSeedFailures tests/helpers/seedFailures.js:147:26
+    145|   const header = `${label} — ${scale} case(s) failed. This is the TRUE…
+    146|     + ` A bare seed loop would have reported 1 and stopped at the firs…
+    147|   expect(roster, header).toEqual([]);
+       |                          ^
+    148| }
+    149|
+ ❯ tests/domain/voices/voicesRulesHeld.test.js:164:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+EXIT 1

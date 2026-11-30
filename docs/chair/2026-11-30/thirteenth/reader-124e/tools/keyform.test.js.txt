@@ -1,0 +1,26 @@
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+const TREE = process.env.R_TREE; const S = `${TREE}/src/`;
+it('keyform', async () => {
+  const pipe = await import(/* @vite-ignore */ `${S}generators/generateSettlementPipeline.js`);
+  const dens = await import(/* @vite-ignore */ `${S}domain/density/densityCreateBoundary.js`);
+  const fr = await import(/* @vite-ignore */ `${S}domain/factionRename.js`);
+  const vp = await import(/* @vite-ignore */ `${S}domain/voices/voicePlan.js`);
+  const st = await import(/* @vite-ignore */ `${S}domain/power/powerStrata.js`).catch(() => null);
+  await dens.loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.R_PLAN, 'utf8'));
+  const out = [];
+  for (const seed of ['dp-city-39', 'dp-town-14', 'dp-metropolis-0', 'dp-village-100']) {
+    const pr = plan.find((r) => r.seed === seed);
+    const born = pipe.generateSettlementPipeline(dens.birthConfig(pr.config), null, { seed, customContent: {} });
+    for (const to of ['the independent bloc', 'merchant  guilds', 'ELDER COUNCIL', 'Q', 'The Q', '  Spaced Name  ', 'Military/Guard', 'Crown Creditors (Noble Coalition)']) {
+      const rec = JSON.parse(JSON.stringify(born)); const old = rec.powerStructure.factions[0].faction;
+      fr.applyFactionRenameToSettlement(rec, old, to.trim(), { storeKind: true });
+      const p = vp.voicePlanOf(rec, { audience: vp.OWNER_AUDIENCE });
+      const pc = p.cards.filter((c) => c.kind === 'power').map((c) => `${c.id}=${c.label}`);
+      const nonPos = pc.filter((x) => !/^power\.\d+=/.test(x));
+      out.push({ seed, to, row0: rec.powerStructure.factions[0].faction, card0: pc.find((x) => x.endsWith(`=${rec.powerStructure.factions[0].faction}`)) ?? pc[0], nonPos });
+    }
+  }
+  appendFileSync(process.env.R_OUT, JSON.stringify(out) + '\n');
+}, 600000);

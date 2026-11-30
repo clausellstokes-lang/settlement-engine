@@ -1,0 +1,16 @@
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+const TREE = process.env.R_TREE; const S = `${TREE}/src/`;
+it('roster', async () => {
+  const pipe = await import(/* @vite-ignore */ `${S}generators/generateSettlementPipeline.js`);
+  const dens = await import(/* @vite-ignore */ `${S}domain/density/densityCreateBoundary.js`);
+  const fr = await import(/* @vite-ignore */ `${S}domain/factionRename.js`);
+  await dens.loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.R_PLAN, 'utf8'));
+  for (const [seed, P, B] of [['dp-hamlet-2', 'The Highborn Circle', 'Q'], ['dp-hamlet-56', 'The Highborn Circle', 'Ashen Hand']]) {
+    const pr = plan.find((r) => r.seed === seed);
+    const born = pipe.generateSettlementPipeline(dens.birthConfig(pr.config), null, { seed, customContent: {} });
+    const rec = JSON.parse(JSON.stringify(born)); fr.applyFactionRenameToSettlement(rec, P, B, { storeKind: true });
+    appendFileSync(process.env.R_OUT, JSON.stringify({ tree: TREE, seed, P, B, bornParties: (born.history?.currentTensions || []).map((t) => t.factions), afterParties: (rec.history?.currentTensions || []).map((t) => t.factions), faction: rec.powerStructure.factions.map((f) => f.faction) }) + '\n');
+  }
+}, 600000);

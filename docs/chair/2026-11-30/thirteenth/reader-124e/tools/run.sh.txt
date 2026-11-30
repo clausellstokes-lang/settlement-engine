@@ -1,0 +1,10 @@
+#!/bin/sh
+# run.sh <tree> <abs test file> <log> [env=node|jsdom] : runs ONE probe file with root = the tree, exit code appended to log
+TREE="$1"; FILE="$2"; LOG="$3"; ENVN="${4:-node}"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+CFG="$HERE/cfg.$(basename "$FILE").$(basename "$TREE").mjs"
+cat > "$CFG" <<CFGEOF
+import react from '$TREE/node_modules/@vitejs/plugin-react/dist/index.js';
+export default { root: '$TREE', plugins: [react()], server: { fs: { allow: ['$TREE', '$HERE', '/home/user/settlement-engine/node_modules', '/home/user/chair'] } }, test: { environment: '$ENVN', include: ['$FILE'], testTimeout: 14400000, hookTimeout: 14400000, pool: 'forks', fileParallelism: false } };
+CFGEOF
+cd "$TREE" && npx vitest run --config "$CFG" > "$LOG" 2>&1; echo "EXIT $?" >> "$LOG"

@@ -1,0 +1,6 @@
+import { readFileSync } from 'node:fs';
+for (const T of ['tip', 'base']) {
+  let L = []; try { L = readFileSync(`out/u2render-${T}.jsonl`, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)); } catch { continue; }
+  console.log(`== ${T}: ${L.length} towns`);
+  for (const o of L) console.log(`${o.K} ${o.seed} ${o.P} -> ${o.B}: labels= ${o.labelsEqual} income= ${o.incomeEqual} marks ${JSON.stringify(o.marksBorn.filter(([, m]) => m))} -> ${JSON.stringify(o.marksAfter.filter(([, m]) => m))} defenseEqual=${o.defenseEqual} | served leaves with born name: ${JSON.stringify(o.servedLeaves)} | players lines: ${JSON.stringify(o.playersLines)} | players unhidden: ${(o.playersUnhiddenLines || []).length} | owner stale lines: ${(o.ownerStaleLines || []).length} ${JSON.stringify((o.ownerStaleLines || []).slice(0, 3))} | tension ${JSON.stringify(o.tensionAfter)} ${JSON.stringify(o.ownerTensionLines || [])} | quotes on players ${o.playersQuotes}`);
+}

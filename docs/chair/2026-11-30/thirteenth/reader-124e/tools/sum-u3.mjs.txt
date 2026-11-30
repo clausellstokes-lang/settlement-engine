@@ -1,0 +1,22 @@
+// READER 124e: U3 summary for one tree. node sum-u3.mjs <tree>
+import { readFileSync, readdirSync } from 'node:fs';
+const T = process.argv[2];
+const rd = (re) => readdirSync('out').filter((f) => re.test(f)).flatMap((f) => readFileSync(`out/${f}`, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)));
+const A = rd(new RegExp(`^u3-${T}-\\d\\.jsonl$`)); const P = rd(new RegExp(`^u3p-${T}-\\d\\.jsonl$`));
+const s = { towns: A.length, C: 0, V: 0, renameMovedTowns: { C: 0, V: 0 }, renameMovedCards: 0, reloadMovedTowns: 0, quotes: 0 };
+const ex = [];
+for (const o of A) { const K = o.seed[0]; s[K]++; s.quotes += o.quotes; if (o.renameMoved.length) { s.renameMovedTowns[K]++; s.renameMovedCards += o.renameMoved.length; if (ex.length < 5) ex.push(`${o.seed}: ${o.renameMoved.join(' ')}`); } if (o.reloadMoved) s.reloadMovedTowns++; }
+const p = { towns: P.length, removeFirstTowns: 0, removeFirstMovedPower: 0, removeFirstMovedOther: 0, removeMidTowns: 0, coupKeptPositions: 0, coupTowns: 0, coupMovedPowerTowns: 0, coupAppended: 0, coupRenamedInPlace: 0,
+  occTowns: 0, occAppendedAfter: 0, libMoved: 0, occAddShifted: 0, occAddRedealt: 0, addAtEnd: 0, addMovedPower: 0, dupHoldsDupIds: 0, dupHoldsLost: 0, dupHeldMoved: 0 };
+const pex = [];
+for (const o of P) {
+  if (o.removeFirst) { if (o.removeFirst.movedPower.length || o.removeFirst.movedOther) p.removeFirstTowns++; p.removeFirstMovedPower += o.removeFirst.movedPower.length; p.removeFirstMovedOther += o.removeFirst.movedOther; }
+  if (o.removeMid && (o.removeMid.movedPower.length || o.removeMid.movedOther)) p.removeMidTowns++;
+  if (o.coup && !o.coup.error) { p.coupTowns++; if (o.coup.kept) p.coupKeptPositions++; if (o.coup.movedPower) p.coupMovedPowerTowns++; if (o.coup.after > o.coup.before) p.coupAppended++; if (o.coup.renamedInPlace.length) p.coupRenamedInPlace++; }
+  if (o.occupation && !o.occupation.error) { p.occTowns++; if (o.occupation.appendedAfterOcc?.length) p.occAppendedAfter++; if (o.occupation.libMovedVsConquest) p.libMoved++; }
+  if (o.occAdd) { if (o.occAdd.after !== o.occAdd.before) p.occAddShifted++; if (o.occAdd.addedQuoteBefore !== o.occAdd.addedQuoteAfter) { p.occAddRedealt++; if (pex.length < 4) pex.push(`OCC-ADD ${o.seed}: Harrow Lodge ${o.occAdd.before}->${o.occAdd.after}, quote ${o.occAdd.addedQuoteBefore} -> ${o.occAdd.addedQuoteAfter}; moved ${o.occAdd.movedByName.join(', ')}`); } }
+  if (o.add) { if (o.add.at === o.add.rows - 1) p.addAtEnd++; if (o.add.movedPower) p.addMovedPower++; }
+  if (o.dupHolds) { if (o.dupHolds.dupIds) p.dupHoldsDupIds++; if (o.dupHolds.lost > 0) p.dupHoldsLost++; }
+  if (o.dupHeld && o.dupHeld.movedPower.length) p.dupHeldMoved++;
+}
+console.log(T, JSON.stringify(s), '\n', ex.join('\n'), '\nPLANTS', JSON.stringify(p), '\n', pex.join('\n'));

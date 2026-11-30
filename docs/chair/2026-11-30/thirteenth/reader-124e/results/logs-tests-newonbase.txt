@@ -1,0 +1,43 @@
+  [
+-   "Military/Guard",
++   "The Guard/Guard",
+    "Those who would take the law into their own hands",
+    "the criminal network",
+    "Guild members",
+    "Those who would trade outside the guild",
+    "Non-guild workers",
+
+ ❯ tests/zzr124e/powerRenameWritesOnce.test.js:141:18
+    139|     expect(roster(await rename(store, index, 'Military/Guard II'))).to…
+    140|     const back = roster(await rename(store, index, 'Military/Guard'));
+    141|     expect(back).toEqual(roster(rec));
+       |                  ^
+    142|     // anchored: the line above asserts the whole born roster (which h…
+    143|     expect(back.join('|')).not.toContain('Guard/Guard');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  tests/zzr124e/powerRenameWritesOnce.test.js > (c) a power born with its article: its head form is written once > C dp-thorp-14: "The Highborn Circle" renamed "The Highborn Circle II" and "Old The Highborn Circle"
+AssertionError: expected 'The Highborn Circle II II holds old r…' to match /^The Highborn Circle II holds old rig…/
+
+- Expected:
+/^The Highborn Circle II holds old rights /
+
++ Received:
+"The Highborn Circle II II holds old rights the Elder Council cannot take away; nothing about land, inheritance or levies gets done without its agreement."
+
+ ❯ tests/zzr124e/powerRenameWritesOnce.test.js:154:86
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  9 failed | 5 passed (14)
+   Start at  20:42:25
+   Duration  13.10s (transform 14.46s, setup 198ms, import 22.09s, tests 9.03s, environment 596ms)
+
+[gate-tail] end:  20:42:39 up  1:59,  0 user,  load average: 3.53, 2.69, 3.34
+[gate-tail] full log: /tmp/gate-tail.11504.log
+[gate-tail] exit: 1 (the gate's own status, not a pipe's)
+EXIT 1

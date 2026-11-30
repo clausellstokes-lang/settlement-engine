@@ -1,0 +1,21 @@
+// READER 124e: towns whose criminal operation rows carry a Defense mark (criminalOpMark non-null), cities and metropolises of C and V
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+const TREE = process.env.R_TREE; const S = `${TREE}/src/`;
+it('marks', async () => {
+  const pipe = await import(/* @vite-ignore */ `${S}generators/generateSettlementPipeline.js`);
+  const dens = await import(/* @vite-ignore */ `${S}domain/density/densityCreateBoundary.js`);
+  const dd = await import(/* @vite-ignore */ `${S}domain/display/defenseDisplay.js`);
+  await dens.loadGenerationLawPayloads();
+  for (const K of ['C', 'V']) {
+    const plan = JSON.parse(readFileSync(process.env[`R_PLAN_${K}`], 'utf8')).filter((r) => /dp-(city|metropolis|town)-/.test(r.seed));
+    for (const r of plan) {
+      const s = pipe.generateSettlementPipeline(dens.birthConfig(r.config), null, { seed: r.seed, customContent: {} });
+      const labels = s.economicState?.safetyProfile?.criminalInstitutions || [];
+      if (!labels.length) continue;
+      const marks = labels.map((l) => [l, dd.criminalOpMark(s, l)]).filter(([, m]) => m);
+      const crim = (s.powerStructure?.factions || []).map((f) => f.faction).filter((n) => labels.some((l) => String(l).toLowerCase().includes(String(n).toLowerCase())));
+      appendFileSync(process.env.R_OUT, `${JSON.stringify({ K, seed: r.seed, labels, marks, crim })}\n`);
+    }
+  }
+}, 3600000);

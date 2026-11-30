@@ -1,0 +1,4 @@
+{"tree":"/home/user/tip","seed":"dp-town-14","P":"Military/Guard","B":"Military/Guard II","backDiffer":1,"ex":[".availableServices.equipment[].name: Military supply => The Guard supply"]}
+{"tree":"/home/user/tip","seed":"dp-town-14","P":"Military/Guard","B":"Old Military/Guard","backDiffer":0,"ex":[]}
+{"tree":"/home/user/base","seed":"dp-town-14","P":"Military/Guard","B":"Military/Guard II","backDiffer":0,"ex":[]}
+{"tree":"/home/user/base","seed":"dp-town-14","P":"Military/Guard","B":"Old Military/Guard","backDiffer":0,"ex":[]}

@@ -1,0 +1,35 @@
+// READER 124e: the voices at birth, on whichever tree births the record. Reads only.
+// page: the owner's plan, a power card keyed by its roster index and label (so base and tip compare card for card)
+// printed: printedQuotesOf on the print record (normalizeSettlement -> printRecordOf), as utils/generateSettlementPDF.js
+// pdfPower: what each PDF power card asks the printed quotes for (pdf/lib/viewModel.js powerSlice name, PowerStructure.jsx id)
+const mods = new Map();
+const load = async (tree) => {
+  if (mods.has(tree)) return mods.get(tree);
+  const [vp, ns, pr, cid] = await Promise.all([
+    import(`${tree}/src/domain/voices/voicePlan.js`), import(`${tree}/src/domain/normalizeSettlement.js`),
+    import(`${tree}/src/domain/display/printRecord.js`), import(`${tree}/src/domain/voices/cardIds.js`)]);
+  const m = { vp, ns, pr, cid }; mods.set(tree, m); return m;
+};
+export async function measure(town, { tree }) {
+  const { vp, ns, pr, cid } = await load(tree);
+  const roster = (town.powerStructure?.factions || []).map((f) => String(f?.faction ?? f?.name ?? ''));
+  const plan = vp.voicePlanOf(town, { audience: vp.OWNER_AUDIENCE });
+  const key = (kind, id, label) => (kind === 'power' ? `power@${roster.indexOf(String(label ?? ''))}:${label}` : `${kind}:${id}`);
+  const byId = new Map(plan.cards.map((c) => [`${c.kind}:${c.id}`, c]));
+  const page = {};
+  for (const q of plan.quotes.values()) { const c = byId.get(`${q.kind}:${q.id}`); page[key(q.kind, q.id, c?.label)] = [q.speaker.id, q.lineId, q.text, q.liar ? q.liar.inTruth : '']; }
+  const outcome = {};
+  for (const [k, o] of plan.outcome) { const c = byId.get(k); outcome[c ? key(c.kind, c.id, c.label) : k] = o; }
+  const ids = plan.cards.map((c) => `${c.kind}:${c.id}`);
+  const n = pr.printRecordOf(ns.normalizeSettlement(town), { audience: 'owner' });
+  const printed = vp.printedQuotesOf(n);
+  const nroster = (n.powerStructure?.factions || []).map((f) => String(f?.faction ?? f?.name ?? ''));
+  const pnamed = {};
+  for (const [k, v] of Object.entries(printed)) { const c = k.indexOf(':'); const kind = k.slice(0, c); const id = k.slice(c + 1); const card = byId.get(k); pnamed[kind === 'power' ? `power@${card ? roster.indexOf(String(card.label)) : `?${id}`}:${card?.label ?? id}` : k] = [v.name, v.text]; }
+  const pdfPower = {};
+  (n.powerStructure?.factions || []).forEach((f, i) => { const name = f?.faction || f?.name || ''; const id = cid.powerCardId(name, n); const q = printed[`power:${id}`]; pdfPower[`${i}:${name}`] = q ? q.text : null; });
+  const planPower = Object.entries(page).filter(([k, v]) => k.startsWith('power@') && !v[3]).length;
+  const pdfPrinted = Object.values(pdfPower).filter(Boolean).length;
+  const dup = roster.length - new Set(roster).size;
+  return { roster, page, outcome, ids, printed: pnamed, pdfPower, planPower, pdfPrinted, dup, normSameOrder: JSON.stringify(roster) === JSON.stringify(nroster) };
+}

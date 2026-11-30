@@ -1,0 +1,50 @@
+/** @vitest-environment jsdom */
+// READER 124e: the NARRATED owner's page after a power born with its article is renamed. The record by the store's cascade
+// (applyFactionRenameToSettlement, storeKind); the AI copy by the tree's own AI-copy path (tip: applyPowerRenameToAiData with
+// factionRename.js :: powerNameRewrite, as aiSlice.js :: applyCosmeticRename calls it for kind 'power'; base: applyRenameToAiData).
+// The page is rendered with the store's narrative on (showNarrative, a full aiSettlement): the Power tab prints the AI copy.
+import { afterEach, expect, test, vi } from 'vitest';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
+import { createElement } from 'react';
+import { appendFileSync, readFileSync } from 'node:fs';
+const TREE = String(process.env.R_TREE); const OUT = String(process.env.R_OUT); const S = `${TREE}/src/`;
+const mocks = { store: {} };
+vi.doMock(`${S}store/index.js`, () => { const useStore = (sel) => (sel ? sel(mocks.store) : mocks.store); useStore.subscribe = () => () => {}; useStore.getState = () => mocks.store; useStore.setState = () => {}; return { useStore, default: useStore }; });
+vi.doMock(`${S}lib/supabase.js`, () => ({ supabase: {}, isConfigured: false }));
+vi.doMock(`${S}generators/aiLayer.js`, () => ({ runTemplateNarrative: vi.fn() }));
+vi.doMock(`${S}lib/analytics.js`, () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+const viewport = { matches: false, listeners: new Set() };
+window.matchMedia = Object.assign(vi.fn((q) => ({ media: q, get matches() { return viewport.matches; }, addEventListener: (_t, f) => viewport.listeners.add(f), removeEventListener: (_t, f) => viewport.listeners.delete(f), addListener: (f) => viewport.listeners.add(f), removeListener: (f) => viewport.listeners.delete(f) })), { SF_CONTROLLED: true });
+afterEach(cleanup);
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const ROWS = JSON.parse(process.env.R_ROWS);
+for (const row of ROWS) {
+  test(`${row.seed} ${row.P} -> ${row.B}`, async () => {
+    const [oc, pipe, pub, ppc, dens, walk, fr, nm] = await Promise.all([
+      import(/* @vite-ignore */ `${S}components/OutputContainer.jsx`), import(/* @vite-ignore */ `${S}generators/generateSettlementPipeline.js`),
+      import(/* @vite-ignore */ `${S}domain/display/publicProse.js`), import(/* @vite-ignore */ `${S}components/new/publicProseCompose.js`),
+      import(/* @vite-ignore */ `${S}domain/density/densityCreateBoundary.js`), import(/* @vite-ignore */ `${TREE}/tests/components/pageCensusWalk.shared.mjs`),
+      import(/* @vite-ignore */ `${S}domain/factionRename.js`), import(/* @vite-ignore */ `${S}lib/narrativeMutations.js`)]);
+    await dens.loadGenerationLawPayloads();
+    const plan = JSON.parse(readFileSync(String(process.env.R_PLAN), 'utf8'));
+    const pr = plan.find((r) => r.seed === row.seed);
+    const born = pipe.generateSettlementPipeline(dens.birthConfig(pr.config), null, { seed: pr.seed, customContent: {} });
+    const rec = clone(born); fr.applyFactionRenameToSettlement(rec, row.P, row.B, { storeKind: true });
+    const aiData = { aiSettlement: clone(born), aiDailyLife: null, narrativeMode: 'narrated' };
+    const next = typeof fr.powerNameRewrite === 'function' ? nm.applyPowerRenameToAiData(aiData, row.P, row.B, fr.powerNameRewrite(row.P, row.B)) : nm.applyRenameToAiData(aiData, row.P, row.B);
+    const copy = next.aiSettlement;
+    const rosterRec = rec.powerStructure.factions.map((f) => f.faction);
+    const rosterCopy = copy.powerStructure.factions.map((f) => f.faction);
+    const t = pub.withPublicProse(rec, ppc.composePublicProse(rec));
+    const views = {};
+    for (const [mode, extra] of [['raw', {}], ['narrated', { aiSettlement: copy, showNarrative: true }]]) {
+      mocks.store = { ...walk.storeFor(t, vi.fn), ...extra };
+      const { container } = render(createElement(oc.default, { settlement: t, saveId: 'save-1' }));
+      const v = await walk.walkDossier(container, { fireEvent, waitFor, expect });
+      cleanup();
+      views[mode] = Object.entries(v).filter(([k]) => /power/i.test(k)).flatMap(([k, ls]) => ls.map((l) => `${k}: ${l}`));
+    }
+    const pick = (ls) => ls.filter((l) => l.includes(row.B) || l.includes(row.probe));
+    appendFileSync(OUT, `${JSON.stringify({ tree: TREE, seed: row.seed, P: row.P, B: row.B, rosterRec, rosterCopy, rawPower: pick(views.raw).slice(0, 12), narratedPower: pick(views.narrated).slice(0, 12) })}\n`);
+  }, 600000);
+}

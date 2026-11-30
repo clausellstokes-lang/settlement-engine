@@ -1,0 +1,24 @@
+#!/bin/sh
+# w9.sh : the plant tree's voicePlan.js under control / variety-off / tier-order-off; the witness probe and the committed ruling-9 block; restored after
+D=/tmp/claude-0/-home-user-settlement-engine/d7b48c63-493c-5f62-9775-501e82534822/scratchpad/r124e
+P=/home/user/plant/src/domain/voices/voicePlan.js
+cp $P $D/voicePlan.js.orig
+python3 - "$D" <<'PY'
+import sys, subprocess, os
+D=sys.argv[1]; P='/home/user/plant/src/domain/voices/voicePlan.js'; orig=open(D+'/voicePlan.js.orig').read()
+A="    pool.sort((a, b) => (a.tier - b.tier) || (Number(tempers.has(temperOf(a.npc))) - Number(tempers.has(temperOf(b.npc)))) || (a.rank - b.rank));"
+assert orig.count(A)==1
+M={'control':A,'variety-off':"    pool.sort((a, b) => (a.tier - b.tier) || (a.rank - b.rank));",'tier-order-off':"    pool.sort((a, b) => (Number(tempers.has(temperOf(a.npc))) - Number(tempers.has(temperOf(b.npc)))) || (a.rank - b.rank));"}
+try:
+  for name,b in M.items():
+    open(P,'w').write(orig.replace(A,b))
+    env=dict(os.environ, R_TREE='/home/user/plant', R_OUT=D+'/out/w9.jsonl', MUT=name)
+    subprocess.run([D+'/run.sh','/home/user/plant',D+'/w9.test.js',D+f'/logs-w9-{name}.txt','node'],env=env)
+    r=subprocess.run(['npx','vitest','run','tests/domain/voices/voicesRulesHeld.test.js','-t','ruling 9'],cwd='/home/user/plant',capture_output=True,text=True)
+    o=r.stdout+r.stderr
+    open(D+f'/logs-w9-block-{name}.txt','w').write(o+f'\nEXIT {r.returncode}\n')
+    print(name, 'block exit', r.returncode, [l.strip() for l in o.splitlines() if ('✓' in l or '×' in l or 'FAIL' in l) and 'ruling' in l.lower()][:6])
+finally:
+  open(P,'w').write(orig)
+PY
+cmp $P $D/voicePlan.js.orig && echo RESTORED

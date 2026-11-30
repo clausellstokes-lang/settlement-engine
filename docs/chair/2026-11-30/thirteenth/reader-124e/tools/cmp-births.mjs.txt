@@ -1,0 +1,54 @@
+// READER 124e: births base vs tip. Records byte-equal? The voices plan: which quotes move (page, printed, PDF power join).
+import { readFileSync, writeFileSync } from 'node:fs';
+const rd = (f) => new Map(readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => { const o = JSON.parse(l); return [o.seed, o]; }));
+const B = rd(process.argv[2]); const T = rd(process.argv[3]);
+const out = [];
+const stat = { C: {}, V: {} };
+const S = (K) => stat[K];
+const bump = (K, k, n = 1) => { S(K)[k] = (S(K)[k] || 0) + n; };
+const step3 = (seed) => { const m = /-(\d+)$/.exec(seed); return m && Number(m[1]) % 3 === 0; };
+const ex = [];
+for (const [seed, b] of B) {
+  const t = T.get(seed); const K = seed[0];
+  if (!t) { bump(K, 'missing'); continue; }
+  bump(K, 'births');
+  if (b.recordHash === t.recordHash) bump(K, 'recordEqual'); else { bump(K, 'recordDiffer'); ex.push(`RECORD ${seed}`); }
+  if (JSON.stringify(b.roster) !== JSON.stringify(t.roster)) bump(K, 'rosterDiffer');
+  if (b.dup) bump(K, 'rosterWithDuplicateNames');
+  if (!t.normSameOrder) bump(K, 'printRecordReorders');
+  const keys = new Set([...Object.keys(b.page), ...Object.keys(t.page)]);
+  let moved = 0; let movedPower = 0; let movedOther = 0;
+  for (const k of keys) {
+    const x = JSON.stringify(b.page[k] ?? null); const y = JSON.stringify(t.page[k] ?? null);
+    if (x !== y) { moved++; if (k.startsWith('power@')) movedPower++; else movedOther++; if (ex.length < 400) ex.push(`${seed} page ${k}: ${x.slice(0, 160)} -> ${y.slice(0, 160)}`); }
+  }
+  const pk = new Set([...Object.keys(b.printed), ...Object.keys(t.printed)]);
+  let pmoved = 0;
+  for (const k of pk) if (JSON.stringify(b.printed[k] ?? null) !== JSON.stringify(t.printed[k] ?? null)) pmoved++;
+  // the PDF's power cards: each row's printed text, by position (base: powerCardId(name); tip: powerCardId(name, record))
+  const rows = new Set([...Object.keys(b.pdfPower), ...Object.keys(t.pdfPower)]);
+  let pdfMoved = 0;
+  for (const k of rows) if ((b.pdfPower[k] ?? null) !== (t.pdfPower[k] ?? null)) pdfMoved++;
+  // every power quote the plan deals printed on a PDF card?
+  bump(K, 'planPowerQuotesBase', b.planPower); bump(K, 'planPowerQuotesTip', t.planPower);
+  bump(K, 'pdfPowerPrintedBase', b.pdfPrinted); bump(K, 'pdfPowerPrintedTip', t.pdfPrinted);
+  if (t.pdfPrinted !== t.planPower) { bump(K, 'tipTownsPdfPowerNotEqualPlan'); if (ex.length < 400) ex.push(`PDF ${seed} tip plan power ${t.planPower} pdf printed ${t.pdfPrinted}`); }
+  if (b.pdfPrinted !== b.planPower) bump(K, 'baseTownsPdfPowerNotEqualPlan');
+  bump(K, 'quotesBase', Object.keys(b.page).length); bump(K, 'quotesTip', Object.keys(t.page).length);
+  bump(K, 'printedBase', Object.keys(b.printed).length);
+  if (moved) { bump(K, 'townsMoved'); bump(K, 'quotesMoved', moved); bump(K, 'movedPower', movedPower); bump(K, 'movedOther', movedOther); }
+  if (pmoved) { bump(K, 'townsPrintedMoved'); bump(K, 'printedMoved', pmoved); }
+  if (pdfMoved) { bump(K, 'townsPdfPowerMoved'); bump(K, 'pdfPowerRowsMoved', pdfMoved); }
+  if (step3(seed)) {
+    bump(K, 's3births'); bump(K, 's3quotesBase', Object.keys(b.page).length); bump(K, 's3printedBase', Object.keys(b.printed).length);
+    if (moved) { bump(K, 's3townsMoved'); bump(K, 's3quotesMoved', moved); bump(K, 's3movedPower', movedPower); bump(K, 's3movedOther', movedOther); }
+    if (pmoved) { bump(K, 's3townsPrintedMoved'); bump(K, 's3printedMoved', pmoved); }
+  }
+  // outcomes of non-power cards that changed
+  for (const k of new Set([...Object.keys(b.outcome), ...Object.keys(t.outcome)])) if (!k.startsWith('power@') && b.outcome[k] !== t.outcome[k]) bump(K, 'nonPowerOutcomeChanged');
+  // the ids: non-power ids equal?
+  const nb = b.ids.filter((x) => !x.startsWith('power:')); const nt = t.ids.filter((x) => !x.startsWith('power:'));
+  if (JSON.stringify(nb) !== JSON.stringify(nt)) bump(K, 'nonPowerIdsDiffer');
+}
+writeFileSync(process.argv[4], `${JSON.stringify(stat, null, 1)}\n${ex.join('\n')}\n`);
+console.log(JSON.stringify(stat, null, 1));

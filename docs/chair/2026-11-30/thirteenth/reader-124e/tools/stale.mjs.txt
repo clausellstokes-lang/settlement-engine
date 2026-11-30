@@ -1,0 +1,17 @@
+// READER 124e: after a power's rename (to Zyx/Quorum), every leaf that still names the power (its name whole word, or its said
+// form), by generic path, against the ledger of homes a power's rename leaves (NON_CASCADED_SURFACES, read from the tree's source).
+import { readFileSync, readdirSync } from 'node:fs';
+const T = process.argv[2];
+const L = readdirSync('out').filter((f) => new RegExp(`^u1dom-${T}-\\d\\.jsonl$`).test(f)).flatMap((f) => readFileSync(`out/${f}`, 'utf8').split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean)).filter((o) => o.shape === 'z2');
+const src = readFileSync(`/home/user/${T}/src/domain/factionRename.js`, 'utf8');
+const start = src.indexOf('export const NON_CASCADED_SURFACES'); const block = src.slice(start, src.indexOf(']);', start));
+const ledger = [...block.matchAll(/path:\s*(?:'([^']+)'|`([^`]+)`)/g)].map((m) => m[1] || m[2]);
+const norm = (p) => p.replace(/^\./, '').replace(/\[\]/g, '[]');
+const agg = {};
+for (const o of L) for (const [p, [c, t]] of Object.entries(o.stale || {})) { const a = (agg[p] ||= { leaves: 0, renames: 0, towns: new Set(), ex: t }); a.leaves += c; a.renames++; a.towns.add(o.seed); }
+console.log(`${T}: renames ${L.length}; ledger rows ${ledger.length}`);
+for (const [p, a] of Object.entries(agg).sort((x, y) => y[1].leaves - x[1].leaves)) {
+  const n = norm(p); const inLedger = ledger.some((l) => l === n || n.startsWith(l.replace(/\$\{[^}]+\}/g, '')) || l.includes(n));
+  console.log(`${inLedger ? 'LEDGER ' : 'NOT-IN-LEDGER'} ${p} leaves ${a.leaves} renames ${a.renames} towns ${a.towns.size} | ${a.ex.slice(0, 120)}`);
+}
+console.log('ledger paths:', ledger.join(' | ').slice(0, 1500));

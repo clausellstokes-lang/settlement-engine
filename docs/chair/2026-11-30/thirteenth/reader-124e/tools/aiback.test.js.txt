@@ -1,0 +1,24 @@
+// READER 124e: the AI copy's rename and rename back, by the tree's own AI-copy path (aiSlice.js :: applyCosmeticRename's branch
+// for kind 'power'), on a copy that is the born record: which leaves differ after the back.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+const TREE = process.env.R_TREE; const S = `${TREE}/src/`;
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+it('aiback', async () => {
+  const pipe = await import(/* @vite-ignore */ `${S}generators/generateSettlementPipeline.js`);
+  const dens = await import(/* @vite-ignore */ `${S}domain/density/densityCreateBoundary.js`);
+  const fr = await import(/* @vite-ignore */ `${S}domain/factionRename.js`);
+  const nm = await import(/* @vite-ignore */ `${S}lib/narrativeMutations.js`);
+  await dens.loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.R_PLAN, 'utf8'));
+  const ren = (ai, o, n) => (typeof fr.powerNameRewrite === 'function' ? nm.applyPowerRenameToAiData(ai, o, n, fr.powerNameRewrite(o, n)) : nm.applyRenameToAiData(ai, o, n));
+  for (const [seed, P, B] of JSON.parse(process.env.R_CASES)) {
+    const pr = plan.find((r) => r.seed === seed);
+    const born = pipe.generateSettlementPipeline(dens.birthConfig(pr.config), null, { seed, customContent: {} });
+    const ai0 = { aiSettlement: born, aiDailyLife: null };
+    const ai1 = ren(ai0, P, B); const ai2 = ren(ai1, B, P);
+    const l0 = leaves(ai0.aiSettlement); const l2 = leaves(ai2.aiSettlement);
+    const diff = l0.map(([q, t], k) => (l2[k][1] !== t ? `${q.replace(/\[\d+\]/g, '[]')}: ${t.slice(0, 120)} => ${l2[k][1].slice(0, 140)}` : null)).filter(Boolean);
+    appendFileSync(process.env.R_OUT, `${JSON.stringify({ tree: TREE, seed, P, B, backDiffer: diff.length, ex: diff.slice(0, 5) })}\n`);
+  }
+}, 600000);

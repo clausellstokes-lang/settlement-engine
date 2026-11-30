@@ -1,0 +1,460 @@
+{
+ "C": {
+  "births": 900,
+  "recordEqual": 900,
+  "planPowerQuotesBase": 1058,
+  "planPowerQuotesTip": 1038,
+  "pdfPowerPrintedBase": 1058,
+  "pdfPowerPrintedTip": 1038,
+  "quotesBase": 4764,
+  "quotesTip": 4760,
+  "printedBase": 4450,
+  "s3births": 300,
+  "s3quotesBase": 1577,
+  "s3printedBase": 1471,
+  "townsMoved": 734,
+  "quotesMoved": 1871,
+  "movedPower": 1584,
+  "movedOther": 287,
+  "townsPrintedMoved": 734,
+  "printedMoved": 1871,
+  "townsPdfPowerMoved": 731,
+  "pdfPowerRowsMoved": 1567,
+  "nonPowerOutcomeChanged": 195,
+  "s3townsMoved": 238,
+  "s3quotesMoved": 596,
+  "s3movedPower": 513,
+  "s3movedOther": 83,
+  "s3townsPrintedMoved": 238,
+  "s3printedMoved": 596
+ },
+ "V": {
+  "births": 900,
+  "recordEqual": 900,
+  "planPowerQuotesBase": 952,
+  "planPowerQuotesTip": 967,
+  "pdfPowerPrintedBase": 952,
+  "pdfPowerPrintedTip": 967,
+  "quotesBase": 4563,
+  "quotesTip": 4591,
+  "printedBase": 4320,
+  "s3births": 300,
+  "s3quotesBase": 1521,
+  "s3printedBase": 1439,
+  "townsMoved": 677,
+  "quotesMoved": 1709,
+  "movedPower": 1429,
+  "movedOther": 280,
+  "townsPrintedMoved": 677,
+  "printedMoved": 1709,
+  "townsPdfPowerMoved": 676,
+  "pdfPowerRowsMoved": 1413,
+  "s3townsMoved": 223,
+  "s3quotesMoved": 561,
+  "s3movedPower": 476,
+  "s3movedOther": 85,
+  "s3townsPrintedMoved": 223,
+  "s3printedMoved": 561,
+  "nonPowerOutcomeChanged": 184
+ }
+}
+C:dp-thorp-2 page tradition:founding.feast: ["npc_shepherd_collective","SAID.trad.feast.3","The cooking never stops.",""] -> null
+C:dp-thorp-2 page power@0:Elder Council: null -> ["npc_shepherd_collective","SAID.power.seat-secure.12","No time off for it.",""]
+C:dp-thorp-6 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.12","We still do our own work, same as anyone.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.14","A knock at night means someone needs help, and we go.",""]
+C:dp-thorp-10 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.12","No time off for it.",""] -> null
+C:dp-thorp-10 page tradition:charter.feast: null -> ["npc_shepherd_collective","SAID.trad.feast.6","Crowded tables, all night.",""]
+C:dp-thorp-13 page power@0:The Independent Bloc: ["npc_power_the_independent_bloc","SAID.power.lesser-contender.1","Our people turn out whenever there's work to be done.",""] -> ["npc_power_the_independent_bloc","SAID.power.lesser-contender.6","The older ones are proud of how keen the young ones are.",""]
+C:dp-thorp-14 page tradition:harvest.offering: ["npc_power_the_highborn_circle","SAID.trad.any-crisis.2","People give less this year, but they still come.",""] -> null
+C:dp-thorp-14 page power@0:The Highborn Circle: null -> ["npc_power_the_highborn_circle","SAID.power.lesser-contender.1","We do more of the work, so we should have more say.",""]
+C:dp-thorp-16 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.12","We still do our own work, same as anyone.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.5","We know a lot of the families here by name.",""]
+C:dp-thorp-18 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.5","Someone has to do it.",""] -> null
+C:dp-thorp-18 page tradition:founding.procession: null -> ["npc_shepherd_collective","SAID.trad.procession.8","Slow carts at the back.",""]
+C:dp-thorp-19 page person:npc_shepherd_collective: ["npc_shepherd_collective","SAID.inst.any-crisisunmarked.6","Spare supplies get lent to the house next door when they ask.",""] -> null
+C:dp-thorp-19 page power@0:People's Council: null -> ["npc_shepherd_collective","SAID.power.lesser-contender.4","Their people always turn out to help when something's needed.",""]
+C:dp-thorp-20 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.9","Round the table, we talk it through until all agree.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.13","Old customs are kept because people like them.",""]
+C:dp-thorp-21 page power@0:Feudal Stewardship: ["npc_lord_s_reeve","SAID.power.seat-secure.5","Keeping things running costs more than people think.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.5","Keeping things running costs more than people think.",""]
+C:dp-thorp-23 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.11","Strangers get the same fairness as our own.",""] -> null
+C:dp-thorp-23 page tension:plague_years: null -> ["npc_shepherd_collective","SAID.tension.calamity.2","Neighbours have agreed who helps whom if it comes.",""]
+C:dp-thorp-26 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.10","The young ones get let off easy the first time.",""] -> null
+C:dp-thorp-26 page tradition:founding.procession: null -> ["npc_shepherd_collective","SAID.trad.procession.6","Flowers picked that morning get thrown along the way.",""]
+C:dp-thorp-28 page power@0:Household Council: ["npc_shepherd_collective","SAID.power.seat-secure.9","We argue, then we decide.",""] -> null
+C:dp-thorp-28 page tradition:founding.feast: null -> ["npc_shepherd_collective","SAID.trad.feast.3","The cooking never stops.",""]
+C:dp-thorp-33 page power@0:Household Council: ["npc_shepherd_collective","SAID.power.seat-secure.13","Dropping an old custom could upset more people than we think.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.14","If we're slow to come, people remember it for years.",""]
+C:dp-thorp-35 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.12","No time off for it.",""] -> null
+C:dp-thorp-35 page tradition:founding.feast: null -> ["npc_shepherd_collective","SAID.trad.feast.8","Giggling in every corner.",""]
+C:dp-thorp-40 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.14","A knock at night means someone needs help, and we go.",""] -> null
+C:dp-thorp-40 page person:npc_shepherd_collective: null -> ["npc_shepherd_collective","SAID.inst.field-ordinary.3","The old hands teach the young ones to read the sky.",""]
+C:dp-thorp-41 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.14","A knock at night means someone needs help, and we go.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.10","The young ones get let off easy the first time.",""]
+C:dp-thorp-42 page power@0:Household Council: ["npc_shepherd_collective","SAID.power.seat-secure.9","Round the table, we talk it through until all agree.",""] -> null
+C:dp-thorp-42 page person:npc_shepherd_collective: null -> ["npc_shepherd_collective","SAID.inst.field-ordinary.2","The children know every path by heart.",""]
+C:dp-thorp-44 page person:npc_shepherd_collective: ["npc_shepherd_collective","SAID.inst.field-ordinary.2","Nobody goes far.",""] -> null
+C:dp-thorp-44 page power@0:Elder Council: null -> ["npc_shepherd_collective","SAID.power.seat-secure.12","No time off for it.",""]
+C:dp-thorp-46 page tradition:charter.feast: ["npc_shepherd_collective","SAID.trad.feast.1","Everyone eats too much.",""] -> null
+C:dp-thorp-46 page power@0:Elder Council: null -> ["npc_shepherd_collective","SAID.power.seat-secure.5","Someone has to do it.",""]
+C:dp-thorp-48 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.13","Keeping old customs costs little, and saves a lot of arguing.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.5","Keeping things running costs more than people think.",""]
+C:dp-thorp-51 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.11","Strangers get the same fairness as our own.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.12","We still do our own work, same as anyone.",""]
+C:dp-thorp-55 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.13","Dropping an old custom could upset more people than we think.",""] -> null
+C:dp-thorp-55 page tradition:founding.procession: null -> ["npc_shepherd_collective","SAID.trad.procession.8","Fewer walk in it every year, and the old ones notice.",""]
+C:dp-thorp-56 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.13","Dropping an old custom could upset more people than we think.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.14","If we're slow to come, people remember it for years.",""]
+C:dp-thorp-58 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.10","A second chance costs us nothing, and usually pays back.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.11","Every hard choice we make, we hear about at home.",""]
+C:dp-thorp-59 page power@0:Feudal Stewardship: ["npc_shepherd_collective","SAID.power.seat-secure.13","Old customs are kept because people like them.",""] -> null
+C:dp-thorp-59 page tension:great_flood: ["npc_lord_s_reeve","SAID.tension.calamity.2","Every house keeps a bundle ready, and filling it costs.",""] -> ["npc_shepherd_collective","SAID.tension.calamity.2","Neighbours have agreed who helps whom if it comes.",""]
+C:dp-thorp-60 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.5","Keeping things running costs more than people think.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.11","Every hard choice we make, we hear about at home.",""]
+C:dp-thorp-61 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.14","If we're slow to come, people remember it for years.",""] -> null
+C:dp-thorp-61 page crisis:crisis.wartime: null -> ["npc_shepherd_collective","SAID.crisis.war.5","The worst may still be to come.",""]
+C:dp-thorp-64 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.10","Once is a mistake. Twice isn't.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.13","Old ways suit us.",""]
+C:dp-thorp-65 page power@0:Household Council: ["npc_shepherd_collective","SAID.power.seat-secure.14","If we're slow to come, people remember it for years.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.13","Dropping an old custom could upset more people than we think.",""]
+C:dp-thorp-68 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.13","Old ways suit us.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.5","Someone has to do it.",""]
+C:dp-thorp-71 page power@0:Household Council: ["npc_shepherd_collective","SAID.power.seat-secure.14","The late nights don't get paid for.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.5","Keeping things running costs more than people think.",""]
+C:dp-thorp-74 page power@0:Household Council: ["npc_shepherd_collective","SAID.power.seat-secure.10","The young ones get let off easy the first time.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.11","Strangers get the same fairness as our own.",""]
+C:dp-thorp-77 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.5","Keeping things running costs more than people think.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.10","A second chance costs us nothing, and usually pays back.",""]
+C:dp-thorp-80 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.11","People may think we favour our own families.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.5","People only notice us when something goes wrong.",""]
+C:dp-thorp-83 page power@0:Household Council: ["npc_shepherd_collective","SAID.power.seat-secure.12","We still do our own work, same as anyone.",""] -> null
+C:dp-thorp-83 page tradition:founding.procession: null -> ["npc_shepherd_collective","SAID.trad.procession.3","Even the sick are carried out to watch the procession.",""]
+C:dp-thorp-85 page power@0:Household Council: ["npc_shepherd_collective","SAID.power.seat-secure.5","We know a lot of the families here by name.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.11","Strangers get the same fairness as our own.",""]
+C:dp-thorp-86 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.11","Family makes it harder.",""] -> null
+C:dp-thorp-86 page tension:population_friction: null -> ["npc_shepherd_collective","SAID.tension.neighbours.1","Neighbours aren't speaking.",""]
+C:dp-thorp-90 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.10","Going easy once can look like going soft.",""] -> null
+C:dp-thorp-90 page tradition:founding.procession: null -> ["npc_shepherd_collective","SAID.trad.procession.4","Who carries the big banner is decided quietly, by a few.",""]
+C:dp-thorp-92 page power@0:Feudal Stewardship: ["npc_lord_s_reeve","SAID.power.seat-secure.13","Dropping an old custom could upset more people than we think.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.5","Keeping things running costs more than people think.",""]
+C:dp-thorp-93 page power@0:Household Council: ["npc_shepherd_collective","SAID.power.seat-secure.9","We argue, then we decide.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.12","No time off for it.",""]
+C:dp-thorp-94 page power@0:Grain Holders: ["npc_shepherd_collective","SAID.power.lesser-contender.2","They've been very generous with everyone lately.",""] -> null
+C:dp-thorp-94 page person:npc_shepherd_collective: null -> ["npc_shepherd_collective","SAID.inst.any-crisisunmarked.1","People still need this work, the famine or not.",""]
+C:dp-thorp-96 page person:npc_shepherd_collective: ["npc_shepherd_collective","SAID.inst.field-ordinary.2","Strangers on the paths get noticed quickly.",""] -> null
+C:dp-thorp-96 page power@0:Elder Council: null -> ["npc_shepherd_collective","SAID.power.seat-secure.14","If we're slow to come, people remember it for years.",""]
+C:dp-thorp-99 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.11","People may think we favour our own families.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.12","Falling behind on our own work would soon be talked about.",""]
+C:dp-thorp-100 page power@0:Household Council: ["npc_shepherd_collective","SAID.power.seat-secure.13","Old ways suit us.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.5","Someone has to do it.",""]
+C:dp-thorp-101 page power@0:The Independent Bloc: ["npc_power_the_independent_bloc","SAID.power.lesser-contender.6","The young ones would spend every coin we have at once.",""] -> null
+C:dp-thorp-102 page power@0:Feudal Stewardship: ["npc_shepherd_collective","SAID.power.seat-secure.10","A second chance costs us nothing, and usually pays back.",""] -> null
+C:dp-thorp-103 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.11","Strangers get the same fairness as our own.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.14","A knock at night means someone needs help, and we go.",""]
+C:dp-thorp-105 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.11","Strangers get the same fairness as our own.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.13","Old customs are kept because people like them.",""]
+C:dp-thorp-106 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.12","Falling behind on our own work would soon be talked about.",""] -> null
+C:dp-thorp-106 page tradition:charter.procession: null -> ["npc_shepherd_collective","SAID.trad.procession.2","Rain could spoil the whole procession.",""]
+C:dp-thorp-110 page power@0:Feudal Stewardship: ["npc_shepherd_collective","SAID.power.seat-secure.10","The young ones get let off easy the first time.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.13","Old customs are kept because people like them.",""]
+C:dp-thorp-111 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.11","People may think we favour our own families.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.10","Going easy once can look like going soft.",""]
+C:dp-thorp-113 page power@0:Household Council: ["npc_shepherd_collective","SAID.power.seat-secure.12","Falling behind on our own work would soon be talked about.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.5","People only notice us when something goes wrong.",""]
+C:dp-thorp-116 page tradition:founding.procession: ["npc_shepherd_collective","SAID.trad.procession.7","Whoever falls behind gets a hand from the ones beside them.",""] -> null
+C:dp-thorp-116 page power@0:Household Council: null -> ["npc_shepherd_collective","SAID.power.seat-secure.5","We know a lot of the families here by name.",""]
+C:dp-thorp-118 page power@0:The Independent Bloc: ["npc_power_the_independent_bloc","SAID.power.lesser-contender.6","The young ones say too much in front of strangers.",""] -> null
+C:dp-thorp-119 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.13","Dropping an old custom could upset more people than we think.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.5","People only notice us when something goes wrong.",""]
+C:dp-thorp-123 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.10","Going easy once can look like going soft.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.11","People may think we favour our own families.",""]
+C:dp-thorp-124 page power@0:Household Council: ["npc_shepherd_collective","SAID.power.seat-secure.13","Dropping an old custom could upset more people than we think.",""] -> null
+C:dp-thorp-124 page tradition:founding.feast: null -> ["npc_shepherd_collective","SAID.trad.feast.8","The families don't always like who paired off with whom.",""]
+C:dp-thorp-125 page person:npc_shepherd_collective: ["npc_shepherd_collective","SAID.inst.field-ordinary.5","A good season can turn bad very quickly.",""] -> null
+C:dp-thorp-125 page power@0:Elder Council: null -> ["npc_shepherd_collective","SAID.power.seat-secure.5","People only notice us when something goes wrong.",""]
+C:dp-thorp-127 page person:npc_shepherd_collective: ["npc_shepherd_collective","SAID.inst.field-ordinary.5","Too much work, not enough hands.",""] -> null
+C:dp-thorp-127 page power@0:Feudal Stewardship: null -> ["npc_shepherd_collective","SAID.power.seat-secure.14","Never a whole night's sleep.",""]
+C:dp-thorp-128 page person:npc_shepherd_collective: ["npc_shepherd_collective","SAID.inst.field-ordinary.2","Nobody goes far.",""] -> null
+C:dp-thorp-128 page power@0:Household Council: null -> ["npc_shepherd_collective","SAID.power.seat-secure.13","Old ways suit us.",""]
+C:dp-thorp-131 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.12","No time off for it.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.10","Once is a mistake. Twice isn't.",""]
+C:dp-thorp-134 page power@0:Feudal Stewardship: ["npc_shepherd_collective","SAID.power.seat-secure.5","We know a lot of the families here by name.",""] -> ["npc_lord_s_reeve","SAID.power.seat-secure.5","Keeping things running costs more than people think.",""]
+C:dp-thorp-135 page tension:heresy_trial: ["npc_shepherd_collective","SAID.tension.faith.3","The children still sing the old songs together.",""] -> null
+C:dp-thorp-135 page power@0:Elder Council: null -> ["npc_shepherd_collective","SAID.power.seat-secure.10","The young ones get let off easy the first time.",""]
+C:dp-thorp-136 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.12","We still do our own work, same as anyone.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.10","The young ones get let off easy the first time.",""]
+C:dp-thorp-138 page tradition:founding.feast: ["npc_shepherd_collective","SAID.trad.feast.4","Some children eat too much and are sick by morning.",""] -> null
+C:dp-thorp-138 page power@0:Elder Council: null -> ["npc_shepherd_collective","SAID.power.seat-secure.13","Dropping an old custom could upset more people than we think.",""]
+C:dp-thorp-143 page power@0:Household Council: ["npc_shepherd_collective","SAID.power.seat-secure.13","Old customs are kept because people like them.",""] -> null
+C:dp-thorp-143 page tradition:founding.feast: null -> ["npc_shepherd_collective","SAID.trad.feast.6","Whoever has no family to eat with gets taken in.",""]
+C:dp-thorp-145 page power@0:Elder Council: ["npc_shepherd_collective","SAID.power.seat-secure.11","Family makes it harder.",""] -> ["npc_shepherd_collective","SAID.power.seat-secure.10","Once is a mistake. Twice isn't.",""]
+C:dp-thorp-149 page power@0:Household Council: ["npc_shepherd_collective","SAID.power.seat-secure.14","A knock at night means someone needs help, and we go.",""] -> null
+C:dp-thorp-149 page person:npc_shepherd_collective: null -> ["npc_shepherd_collective","SAID.inst.field-ordinary.4","Neighbours mend each other's fences without being asked.",""]
+C:dp-hamlet-0 page power@0:Elder Council: ["npc_alehouse","SAID.power.seat-secure.10","A second chance costs us nothing, and usually pays back.",""] -> null
+C:dp-hamlet-1 page power@0:Headman's Authority: ["npc_resident_smith_part_time","SAID.power.seat-secure.6","People who fall out still take it to the ones in charge.",""] -> null
+C:dp-hamlet-2 page power@0:The Highborn Circle: ["npc_power_the_highborn_circle","SAID.power.lesser-contender.6","The young ones say too much in front of strangers.",""] -> null
+C:dp-hamlet-3 page power@0:Feudal Stewardship: ["npc_shepherd","SAID.power.seat-secure.14","If we're slow to come, people remember it for years.",""] -> ["npc_lord_s_steward","SAID.power.seat-secure.12","No time off for it.",""]
+C:dp-hamlet-4 page power@0:Free Elder Council: null -> ["npc_resident_smith_part_time","SAID.power.seat-secure.2","Repairs get done, and paid for, without arguing.",""]
+C:dp-hamlet-7 page power@0:Feudal Stewardship: null -> ["npc_hunter_s_lodge","SAID.power.seat-doubted.4","They still take their share first, every time.",""]
+C:dp-hamlet-8 page power@0:Free Elder Council: ["npc_resident_smith_part_time","SAID.power.seat-secure.1","Nothing ever changes up top.",""] -> ["npc_resident_smith_part_time","SAID.power.seat-secure.2","Orders come. Things get done.",""]
+C:dp-hamlet-9 page power@0:Headman's Authority: ["npc_hunter_s_lodge","SAID.power.seat-secure.4","Who takes over after this lot hasn't been said.",""] -> null
+C:dp-hamlet-10 page power@0:Elder Council: ["npc_alehouse","SAID.power.seat-secure.5","Keeping things running costs more than people think.",""] -> ["npc_alehouse","SAID.power.seat-secure.13","Keeping old customs costs little, and saves a lot of arguing.",""]
+C:dp-hamlet-11 page power@0:Headman's Authority: ["npc_alehouse","SAID.power.seat-secure.14","The late nights don't get paid for.",""] -> ["npc_alehouse","SAID.power.seat-secure.11","Every hard choice we make, we hear about at home.",""]
+C:dp-hamlet-13 page power@0:Military Party: ["npc_pack_animal_trader","SAID.power.lesser-contender.4","Their people always turn out to help when something's needed.",""] -> null
+C:dp-hamlet-13 page tension:external_threat: ["npc_peat_cutter","SAID.tension.threat.4","The young ones have offered to keep lookout at night.",""] -> ["npc_pack_animal_trader","SAID.tension.threat.4","The young ones have offered to keep lookout at night.",""]
+C:dp-hamlet-16 page power@0:Grain Holders: null -> ["npc_stable_yard","SAID.power.lesser-contender.1","We do more of the work, so we should have more say.",""]
+C:dp-hamlet-17 page power@1:Military Party: ["npc_adventurers_charter_hall","SAID.power.lesser-contender.5","More people join us every season.",""] -> null
+C:dp-hamlet-17 page tradition:founding.feast: ["npc_lord_s_steward","SAID.trad.feast.2","Sore heads the next day.",""] -> ["npc_adventurers_charter_hall","SAID.trad.feast.2","Old enemies sit at the same table for the feast.",""]
+C:dp-hamlet-20 page power@0:Elder Council: ["npc_citizen_militia","SAID.power.seat-secure.13","Dropping an old custom could upset more people than we think.",""] -> ["npc_stable_yard","SAID.power.seat-secure.5","We know a lot of the families here by name.",""]
+C:dp-hamlet-20 page person:npc_citizen_militia: null -> ["npc_citizen_militia","SAID.inst.watch-ordinary.8","Nobody's sure the alarm would be heard at the far end.",""]
+C:dp-hamlet-22 page power@0:Headman's Authority: null -> ["npc_dairy_farmer","SAID.power.seat-secure.13","Dropping an old custom could upset more people than we think.",""]
+C:dp-hamlet-23 page tension:trade_collapse: ["npc_hunter_s_lodge","SAID.tension.money.5","Here and there, well-off families have forgiven small debts.",""] -> ["npc_charcoal_burner","SAID.tension.money.5","People are starting to resent the families who still have money.",""]
+C:dp-hamlet-23 page power@0:Headman's Authority: null -> ["npc_hunter_s_lodge","SAID.power.seat-secure.4","The ones in charge are teaching the next ones the work.",""]
+C:dp-hamlet-23 page power@1:Military/Guard: null -> ["npc_citizen_militia","SAID.power.lesser-contender.8","Every decision made without us costs us something.",""]
+C:dp-hamlet-27 page power@0:Headman's Authority: ["npc_hunter_s_lodge","SAID.power.seat-secure.7","Their visits cost nothing, but everyone sends a gift after.",""] -> ["npc_hunter_s_lodge","SAID.power.seat-secure.2","Repairs get done, and paid for, without arguing.",""]
+C:dp-hamlet-29 page power@0:Free Elder Council: ["npc_informal_elder_consensus","SAID.power.seat-secure.10","Going easy once can look like going soft.",""] -> ["npc_informal_elder_consensus","SAID.power.seat-secure.12","Falling behind on our own work would soon be talked about.",""]
+C:dp-hamlet-30 page power@0:Elder Council: null -> ["npc_hunter_s_lodge","SAID.power.seat-doubted.5","Old wrongs like that tend to come out again.",""]
+C:dp-hamlet-32 page power@0:Free Elder Council: ["npc_hunter_s_lodge","SAID.power.seat-secure.14","If we're slow to come, people remember it for years.",""] -> ["npc_hunter_s_lodge","SAID.power.seat-secure.10","Going easy once can look like going soft.",""]
+C:dp-hamlet-34 page power@0:Elder Council: null -> ["npc_carpenter_part_time","SAID.power.seat-secure.11","Family makes it harder.",""]
+C:dp-hamlet-35 page power@0:Free Elder Council: ["npc_informal_elder_consensus","SAID.power.seat-secure.14","A knock at night means someone needs help, and we go.",""] -> ["npc_informal_elder_consensus","SAID.power.seat-secure.10","The young ones get let off easy the first time.",""]
+C:dp-hamlet-38 page power@0:Headman's Authority: null -> ["npc_wayside_inn","SAID.power.seat-secure.14","If we're slow to come, people remember it for years.",""]
+C:dp-hamlet-40 page power@0:Headman's Authority: ["npc_carpenter_part_time","SAID.power.seat-secure.10","A second chance costs us nothing, and usually pays back.",""] -> ["npc_carpenter_part_time","SAID.power.seat-secure.13","Keeping old customs costs little, and saves a lot of arguing.",""]
+C:dp-hamlet-42 page power@1:Manor Household: null -> ["npc_dairy_farmer","SAID.power.seat-secure.5","We know a lot of the families here by name.",""]
+C:dp-hamlet-42 page power@0:Feudal Stewardship: null -> ["npc_alehouse","SAID.power.seat-secure.13","Dropping an old custom could upset more people than we think.",""]
+C:dp-hamlet-43 page person:npc_citizen_militia: ["npc_citizen_militia","SAID.inst.watch-ordinary.1","The night rounds wear out boots faster than the pay replaces them.",""] -> null
+C:dp-hamlet-43 page power@0:Military/Guard: null -> ["npc_citizen_militia","SAID.power.lesser-contender.6","The young ones would spend every coin we have at once.",""]
+C:dp-hamlet-44 page power@0:Headman's Authority: ["npc_stone_quarry","SAID.power.seat-secure.10","Going easy once can look like going soft.",""] -> null
+C:dp-hamlet-45 page power@0:Elder Council: ["npc_citizen_militia","SAID.power.seat-secure.10","Going easy once can look like going soft.",""] -> ["npc_carpenter_part_time","SAID.power.seat-secure.14","The late nights don't get paid for.",""]
+C:dp-hamlet-46 page power@0:Elder Council: ["npc_peat_cutter","SAID.power.seat-secure.11","People may think we favour our own families.",""] -> null
+C:dp-hamlet-48 page power@0:Free Elder Council: ["npc_alehouse","SAID.power.seat-secure.12","Falling behind on our own work would soon be talked about.",""] -> ["npc_alehouse","SAID.power.seat-secure.13","Dropping an old custom could upset more people than we think.",""]
+C:dp-hamlet-50 page power@0:Elder Council: ["npc_alehouse","SAID.power.seat-secure.13","Old customs are kept because people like them.",""] -> ["npc_alehouse","SAID.power.seat-secure.11","Strangers get the same fairness as our own.",""]
+C:dp-hamlet-51 page tension:external_threat: ["npc_carpenter_part_time","SAID.tension.threat.5","Anyone with news is given a seat and a meal.",""] -> ["npc_lord_s_steward","SAID.tension.threat.5","People pay for news, and most of it is wrong.",""]
+C:dp-hamlet-51 page power@0:Feudal Stewardship: null -> ["npc_carpenter_part_time","SAID.power.seat-secure.14","A knock at night means someone needs help, and we go.",""]
+C:dp-hamlet-55 page power@0:Headman's Authority: ["npc_hunter_s_lodge","SAID.power.seat-secure.7","The ones in charge turn up when someone is sick or grieving.",""] -> null
+C:dp-hamlet-55 page tradition:stars.contest: null -> ["npc_hunter_s_lodge","SAID.trad.contest.2","The losers get cheered nearly as loudly as the winner.",""]
+C:dp-hamlet-56 page power@0:The Highborn Circle: ["npc_power_the_highborn_circle","SAID.power.lesser-contender.3","We'd get on fine with the Free Elder Council, given a fair share of the say.",""] -> ["npc_power_the_highborn_circle","SAID.power.lesser-contender.5","More people join us every season.",""]
+C:dp-hamlet-57 page person:npc_power_the_independent_bloc: ["npc_power_the_independent_bloc","SAID.person.powerface.1","Every message carried for our people takes a day's work.",""] -> null
+C:dp-hamlet-57 page power@0:The Independent Bloc: null -> ["npc_power_the_independent_bloc","SAID.power.lesser-contender.5","Waiting costs us, but we can afford to wait.",""]
+C:dp-hamlet-59 page power@0:Free Elder Council: ["npc_dairy_farmer","SAID.power.seat-secure.12","We still do our own work, same as anyone.",""] -> ["npc_dairy_farmer","SAID.power.seat-secure.10","The young ones get let off easy the first time.",""]
+C:dp-hamlet-61 page person:npc_stone_quarry: ["npc_stone_quarry","SAID.inst.pit-ordinary.2","Nobody likes to guess how long it'll last.",""] -> null
+C:dp-hamlet-61 page power@0:Free Elder Council: null -> ["npc_stone_quarry","SAID.power.seat-secure.10","Going easy once can look like going soft.",""]
+C:dp-hamlet-62 page power@0:Headman's Authority: ["npc_carpenter_part_time","SAID.power.seat-secure.14","Never a whole night's sleep.",""] -> ["npc_shepherd","SAID.power.seat-secure.12","Falling behind on our own work would soon be talked about.",""]
+C:dp-hamlet-64 page power@0:Feudal Stewardship: ["npc_lord_s_steward","SAID.power.seat-secure.12","No time off for it.",""] -> null
+C:dp-hamlet-64 page power@1:Manor Household: null -> ["npc_lord_s_steward","SAID.power.seat-secure.11","Family makes it harder.",""]
+C:dp-hamlet-67 page power@0:Feudal Stewardship: ["npc_dairy_farmer","SAID.power.seat-secure.10","Going easy once can look like going soft.",""] -> ["npc_stone_quarry","SAID.power.seat-secure.11","Family makes it harder.",""]
+C:dp-hamlet-68 page power@0:Headman's Authority: ["npc_carpenter_part_time","SAID.power.seat-secure.12","No time off for it.",""] -> ["npc_carpenter_part_time","SAID.power.seat-secure.5","Someone has to do it.",""]
+C:dp-hamlet-69 page power@0:Headman's Authority: ["npc_hunter_s_lodge","SAID.power.seat-secure.13","Dropping an old custom could upset more people than we think.",""] -> ["npc_hunter_s_lodge","SAID.power.seat-secure.12","Falling behind on our own work would soon be talked about.",""]
+C:dp-hamlet-71 page power@0:Headman's Authority: ["npc_dairy_farmer","SAID.power.seat-secure.11","Every hard choice we make, we hear about at home.",""] -> ["npc_dairy_farmer","SAID.power.seat-secure.10","A second chance costs us nothing, and usually pays back.",""]
+C:dp-hamlet-73 page tradition:founding.procession: ["npc_stable_yard","SAID.trad.procession.4","The youngest get to carry the small banners at the front.",""] -> ["npc_dairy_farmer","SAID.trad.procession.4","The banners need mending every year, and someone has to pay.",""]
+C:dp-hamlet-73 page power@0:Headman's Authority: null -> ["npc_stable_yard","SAID.power.seat-secure.12","We still do our own work, same as anyone.",""]
+C:dp-hamlet-74 page tension:great_flood: ["npc_adventurers_charter_hall","SAID.tension.calamity.4","Every small sign gets talked over for days.",""] -> ["npc_stone_quarry","SAID.tension.calamity.4","Every spare coin goes on getting ready for it.",""]
+C:dp-hamlet-74 page power@0:Headman's Authority: null -> ["npc_adventurers_charter_hall","SAID.power.seat-secure.14","If we're slow to come, people remember it for years.",""]
+C:dp-hamlet-78 page power@0:Elder Council: null -> ["npc_hunter_s_lodge","SAID.power.seat-secure.7","The ones in charge turn up when someone is sick or grieving.",""]
+C:dp-hamlet-79 page power@0:Feudal Stewardship: null -> ["npc_lord_s_steward","SAID.power.seat-secure.11","People may think we favour our own families.",""]
+C:dp-hamlet-81 page tradition:founding.feast: ["npc_adventurers_charter_hall","SAID.trad.feast.7","Who stays to clean up and who slips away gets remembered.",""] -> ["npc_alehouse","SAID.trad.feast.7","Someone has to replace the broken dishes, and it's never the guests.",""]
+C:dp-hamlet-81 page power@0:Elder Council: null -> ["npc_adventurers_charter_hall","SAID.power.seat-secure.14","If we're slow to come, people remember it for years.",""]
+C:dp-hamlet-82 page power@0:Free Elder Council: null -> ["npc_charcoal_burner","SAID.power.seat-secure.8","Those who serve them well are looked after when they're old.",""]
+C:dp-hamlet-83 page power@0:Elder Council: ["npc_wayside_inn","SAID.power.seat-contested.2","The rivals are louder than they are strong, probably.",""] -> null
+C:dp-hamlet-83 page power@1:War Council: ["npc_alehouse","SAID.power.lesser-contender.4","They're spending money like they mean to be in charge.",""] -> null
+C:dp-hamlet-83 page tension:external_threat: ["npc_shepherd","SAID.tension.threat.1","Trouble's coming, they say.",""] -> ["npc_wayside_inn","SAID.tension.threat.1","The news from outside keeps getting worse, if it's true.",""]
+C:dp-hamlet-84 page power@0:The Independent Bloc: ["npc_power_the_independent_bloc","SAID.power.lesser-contender.3","Not everyone on our side wants to say so openly.",""] -> ["npc_power_the_independent_bloc","SAID.power.lesser-contender.6","The young ones say too much in front of strangers.",""]
+C:dp-hamlet-87 page power@0:People's Council: ["npc_maltster","SAID.power.lesser-contender.4","They're spending money like they mean to be in charge.",""] -> null
+C:dp-hamlet-87 page power@1:Elder Council: null -> ["npc_maltster","SAID.power.seat-doubted.1","We pay their taxes and get nothing back for it.",""]
+C:dp-hamlet-88 page power@0:Free Elder Council: null -> ["npc_wayside_inn","SAID.power.seat-secure.11","Every hard choice we make, we hear about at home.",""]
+C:dp-hamlet-89 page power@0:Free Elder Council: ["npc_informal_elder_consensus","SAID.power.seat-secure.9","Round the table, we talk it through until all agree.",""] -> null
+C:dp-hamlet-89 page tradition:founding.feast: null -> ["npc_informal_elder_consensus","SAID.trad.feast.1","Even the poorest family brings something to the feast.",""]
+C:dp-hamlet-90 page person:npc_shepherd: ["npc_shepherd","SAID.inst.field-ordinary.2","The children know every path by heart.",""] -> null
+C:dp-hamlet-90 page power@0:Headman's Authority: null -> ["npc_shepherd","SAID.power.seat-secure.10","The young ones get let off easy the first time.",""]
+C:dp-hamlet-92 page power@0:Elder Council: ["npc_dairy_farmer","SAID.power.seat-secure.11","Every hard choice we make, we hear about at home.",""] -> null
+C:dp-hamlet-92 page tradition:founding.contest: null -> ["npc_dairy_farmer","SAID.trad.contest.1","The prize is small, and the winner spends it on everyone else.",""]
+C:dp-hamlet-94 page power@0:Headman's Authority: ["npc_carpenter_part_time","SAID.power.seat-secure.12","Time spent deciding is time away from our own work.",""] -> ["npc_carpenter_part_time","SAID.power.seat-secure.11","Every hard choice we make, we hear about at home.",""]
+C:dp-hamlet-98 page power@1:The Inquiry: ["npc_power_the_inquiry","SAID.power.lesser-contender.3","Not everyone on our side wants to say so openly.",""] -> null
+C:dp-hamlet-98 page power@0:Free Elder Council: null -> ["npc_resident_smith_part_time","SAID.power.seat-secure.8","Friends first.",""]
+C:dp-hamlet-99 page tradition:stars.contest: ["npc_pawnbroker","SAID.trad.contest.2","Some say the contest isn't always won fairly.",""] -> ["npc_dairy_farmer","SAID.trad.contest.2","Some say the contest isn't always won fairly.",""]
+C:dp-hamlet-99 page power@1:Manor Household: null -> ["npc_pawnbroker","SAID.power.seat-secure.8","People who cross them don't get much help afterwards.",""]
+C:dp-hamlet-101 page power@1:Military Party: ["npc_hunter_s_lodge","SAID.power.lesser-contender.8","Those of us who ask questions get told to be quiet.",""] -> null
+C:dp-hamlet-101 page tension:legitimacy_crisis: null -> ["npc_hunter_s_lodge","SAID.tension.rule.6","People are afraid of breaking a rule they haven't heard of.",""]
+C:dp-hamlet-108 page power@0:Free Elder Council: ["npc_carpenter_part_time","SAID.power.seat-secure.11","Every hard choice we make, we hear about at home.",""] -> ["npc_carpenter_part_time","SAID.power.seat-secure.12","Time spent deciding is time away from our own work.",""]
+C:dp-hamlet-111 page power@0:Free Elder Council: null -> ["npc_resident_smith_part_time","SAID.power.seat-secure.2","When the people in charge promise something, it usually gets done.",""]
+C:dp-hamlet-113 page power@0:Elder Council: ["npc_dairy_farmer","SAID.power.seat-secure.14","If we're slow to come, people remember it for years.",""] -> ["npc_dairy_farmer","SAID.power.seat-secure.11","People may think we favour our own families.",""]
+C:dp-hamlet-114 page power@0:Elder Council: ["npc_alehouse","SAID.power.seat-secure.13","Dropping an old custom could upset more people than we think.",""] -> ["npc_alehouse","SAID.power.seat-secure.5","People only notice us when something goes wrong.",""]
+C:dp-hamlet-117 page power@0:Free Elder Council: null -> ["npc_resident_smith_part_time","SAID.power.seat-doubted.2","Taxes come in later every season.",""]
+C:dp-hamlet-118 page power@0:Free Elder Council: null -> ["npc_alehouse","SAID.power.seat-secure.14","The late nights don't get paid for.",""]
+C:dp-hamlet-122 page power@0:Feudal Stewardship: ["npc_resident_smith_part_time","SAID.power.seat-secure.1","Nothing ever changes up top.",""] -> ["npc_resident_smith_part_time","SAID.power.seat-secure.7","They come round every season.",""]
+C:dp-hamlet-124 page power@0:Feudal Stewardship: null -> ["npc_hunter_s_lodge","SAID.power.seat-doubted.3","House by house, people are mending things themselves.",""]
+C:dp-hamlet-125 page power@0:Elder Council: ["npc_seat","SAID.power.seat-secure.10","The young ones get let off easy the first time.",""] -> null
+C:dp-hamlet-125 page tension:heresy_trial: null -> ["npc_seat","SAID.tension.faith.1","Some families still pray together, whatever the arguments.",""]
+C:dp-hamlet-126 page tradition:founding.procession: ["npc_dairy_farmer","SAID.trad.procession.6","Flowers picked that morning get thrown along the way.",""] -> ["npc_stable_yard","SAID.trad.procession.6","Sweeping and mending the route falls to whoever lives along it.",""]
+C:dp-hamlet-126 page power@0:Headman's Authority: null -> ["npc_dairy_farmer","SAID.power.seat-secure.13","Old customs are kept because people like them.",""]
+C:dp-hamlet-127 page power@0:Headman's Authority: null -> ["npc_charcoal_burner","SAID.power.seat-secure.1","Taxes get paid on time here, without a fuss.",""]
+C:dp-hamlet-129 page power@0:Elder Council: ["npc_seat","SAID.power.seat-secure.14","Never a whole night's sleep.",""] -> ["npc_seat","SAID.power.seat-secure.5","Someone has to do it.",""]
+C:dp-hamlet-132 page power@0:Feudal Stewardship: ["npc_lord_s_steward","SAID.power.seat-secure.12","Falling behind on our own work would soon be talked about.",""] -> ["npc_shepherd","SAID.power.seat-secure.14","If we're slow to come, people remember it for years.",""]
+C:dp-hamlet-134 page power@0:Free Elder Council: ["npc_maltster","SAID.power.seat-secure.7","People mind their words when the ones in charge come by.",""] -> ["npc_maltster","SAID.power.seat-secure.1","Nobody complains about those in charge. Not in public, anyway.",""]
+C:dp-hamlet-135 page power@0:Free Elder Council: ["npc_hunter_s_lodge","SAID.power.seat-secure.8","Those who serve them well are looked after when they're old.",""] -> null
+C:dp-hamlet-136 page power@0:Feudal Stewardship: ["npc_hunter_s_lodge","SAID.power.seat-secure.2","Nobody asks how decisions get made, as long as they work.",""] -> null
+C:dp-hamlet-138 page power@0:Elder Council: null -> ["npc_hunter_s_lodge","SAID.power.seat-secure.3","Changing who's in charge would cost more than it's worth.",""]
+C:dp-hamlet-139 page power@0:Feudal Stewardship: null -> ["npc_stable_yard","SAID.power.seat-secure.13","Keeping old customs costs little, and saves a lot of arguing.",""]
+C:dp-hamlet-141 page power@0:Elder Council: ["npc_pawnbroker","SAID.power.seat-secure.7","They come round every season.",""] -> null
+C:dp-hamlet-142 page power@0:Free Elder Council: ["npc_alehouse","SAID.power.seat-secure.14","If we're slow to come, people remember it for years.",""] -> null
+C:dp-hamlet-142 page tradition:founding.feast: null -> ["npc_alehouse","SAID.trad.feast.2","Quarrels wait until the morning after the feast.",""]
+C:dp-hamlet-145 page power@1:Manor Household: null -> ["npc_alehouse","SAID.power.seat-secure.10","The young ones get let off easy the first time.",""]
+C:dp-hamlet-146 page power@0:Feudal Stewardship: ["npc_hunter_s_lodge","SAID.power.seat-secure.7","The ones in charge turn up when someone is sick or grieving.",""] -> null
+C:dp-hamlet-149 page power@0:Elder Council: ["npc_alehouse","SAID.power.seat-secure.12","Time spent deciding is time away from our own work.",""] -> ["npc_alehouse","SAID.power.seat-secure.11","Every hard choice we make, we hear about at home.",""]
+C:dp-village-0 page power@0:Elder Council: ["npc_maltster","SAID.power.seat-secure.8","People who cross them don't get much help afterwards.",""] -> null
+C:dp-village-1 page power@1:Religious Authorities: ["npc_parish_church","SAID.power.lesser-contender.5","We'll see how things stand after the next change.",""] -> null
+C:dp-village-1 page power@0:Elder Council: null -> ["npc_cartographer_s_workshop","SAID.power.seat-secure.7","People mind their words when the ones in charge come by.",""]
+C:dp-village-2 page power@1:Religious Authorities: ["npc_parish_church","SAID.power.lesser-contender.3","Not everyone on our side wants to say so openly.",""] -> null
+C:dp-village-2 page power@0:Elder Council: ["npc_maltster","SAID.power.seat-doubted.4","They hardly show their faces in public anymore.",""] -> ["npc_maltster","SAID.power.seat-doubted.1","People obey, but nobody says whether they think it's right.",""]
+C:dp-village-3 page power@1:Elder Council: ["npc_woodcarver","SAID.power.seat-doubted.1","We pay their taxes and get nothing back for it.",""] -> ["npc_woodcarver","SAID.power.seat-doubted.3","We pay the Elder Council what's asked and get nothing back but orders.",""]
+C:dp-village-3 page power@0:Religious Authorities: ["npc_thatcher","SAID.power.lesser-contender.4","Their people always turn out to help when something's needed.",""] -> ["npc_thatcher","SAID.power.lesser-contender.7","They found work for some young ones who had none.",""]
+C:dp-village-4 page power@2:Manor Household: ["npc_brewer","SAID.power.seat-secure.2","When the people in charge promise something, it usually gets done.",""] -> ["npc_healer_divine_1st_level","SAID.power.seat-secure.6","People who fall out still take it to the ones in charge.",""]
+C:dp-village-5 page power@2:Quarantine Council: ["npc_cobbler","SAID.power.lesser-contender.2","They've been very generous with everyone lately.",""] -> ["npc_mill","SAID.power.lesser-contender.4","Their people always turn out to help when something's needed.",""]
+C:dp-village-5 page power@0:Religious Authorities: ["npc_fishmonger","SAID.power.lesser-contender.4","They're spending money like they mean to be in charge.",""] -> ["npc_fishmonger","SAID.power.lesser-contender.7","Anyone who joins them seems to get the better jobs.",""]
+C:dp-village-6 page power@0:Elder Council: ["npc_parish_church","SAID.power.seat-secure.2","Nobody asks how decisions get made, as long as they work.",""] -> null
+C:dp-village-8 page power@1:Merchant Guilds: ["npc_apothecary","SAID.power.seat-secure.12","Falling behind on our own work would soon be talked about.",""] -> ["npc_peat_cutter","SAID.power.seat-secure.11","People may think we favour our own families.",""]
+C:dp-village-8 page person:npc_apothecary: null -> ["npc_apothecary","SAID.inst.care-ordinary.4","It's hard to say which medicines really help.",""]
+C:dp-village-9 page power@0:Elder Council: null -> ["npc_parish_church","SAID.power.seat-secure.7","People mind their words when the ones in charge come by.",""]
+C:dp-village-10 page power@1:The Highborn Circle: ["npc_bowyer_fletcher","SAID.power.lesser-contender.2","People are wondering what all the generosity is for.",""] -> null
+C:dp-village-10 page power@0:Religious Authorities: ["npc_parish_church","SAID.power.lesser-contender.8","Those of us who ask questions get told to be quiet.",""] -> ["npc_parish_church","SAID.power.lesser-contender.6","The young ones say too much in front of strangers.",""]
+C:dp-village-10 page tradition:founding.procession: ["npc_carpenter","SAID.trad.any-crisis.2","Quieter this year.",""] -> ["npc_bowyer_fletcher","SAID.trad.any-crisis.2","It feels quieter this year, and nobody says why.",""]
+C:dp-village-10 page tradition:field.offering: null -> ["npc_carpenter","SAID.trad.any-crisis.5","Get it over with.",""]
+C:dp-village-11 page power@0:Elected Reeve: ["npc_apothecary","SAID.power.seat-secure.3","Grumbling stays at home, mostly.",""] -> null
+C:dp-village-11 page power@1:Merchant Guilds: ["npc_tannery","SAID.power.lesser-contender.2","They've spent a lot on favours this season.",""] -> null
+C:dp-village-11 page tension:external_threat: null -> ["npc_tannery","SAID.tension.threat.1","Everyone's buying food to store, and prices are climbing.",""]
+C:dp-village-12 page power@0:Elder Council: ["npc_parish_church","SAID.power.seat-secure.4","The ones in charge are teaching the next ones the work.",""] -> ["npc_parish_church","SAID.power.seat-secure.6","People who fall out still take it to the ones in charge.",""]
+C:dp-village-13 page power@0:Religious Authorities: ["npc_dairy_farmer","SAID.power.lesser-contender.2","They've been very generous with everyone lately.",""] -> ["npc_fish_market","SAID.power.lesser-contender.2","People are wondering what all the generosity is for.",""]
+C:dp-village-13 page power@1:Elder Council: null -> ["npc_blacksmith","SAID.power.seat-doubted.4","People still nod to them politely, out of habit.",""]
+C:dp-village-14 page power@0:Religious Authorities: ["npc_parish_church","SAID.power.lesser-contender.3","We pay as much as anyone and get no say.",""] -> ["npc_parish_church","SAID.power.lesser-contender.1","We do more of the work, so we should have more say.",""]
+C:dp-village-15 page power@0:Religious Authorities: ["npc_pack_animal_trader","SAID.power.lesser-contender.2","They've spent a lot on favours this season.",""] -> ["npc_mill","SAID.power.lesser-contender.7","Anyone who joins them seems to get the better jobs.",""]
+C:dp-village-15 page tension:legitimacy_crisis: ["npc_sawmill","SAID.tension.rule.6","Another rule today.",""] -> null
+C:dp-village-15 page power@1:Elder Council: null -> ["npc_sawmill","SAID.power.seat-doubted.3","Nobody trusts them.",""]
+C:dp-village-16 page power@2:Military Party: ["npc_adventurers_charter_hall","SAID.power.lesser-contender.8","Every decision made without us costs us something.",""] -> null
+C:dp-village-16 page power@1:Elder Council: ["npc_midwife","SAID.power.seat-doubted.2","Notices go up and nobody seems to read them.",""] -> ["npc_apothecary","SAID.power.seat-doubted.2","People sort out their own troubles now, without asking the people in charge.",""]
+C:dp-village-16 page power@0:Religious Authorities: ["npc_ale_house","SAID.power.lesser-contender.4","Their people always turn out to help when something's needed.",""] -> ["npc_midwife","SAID.power.lesser-contender.6","The young ones say too much in front of strangers.",""]
+C:dp-village-16 page person:npc_stable_master: ["npc_stable_master","SAID.inst.any-crisisunmarked.8","Folk here count themselves lucky to still have the work.",""] -> null
+C:dp-village-16 page tension:legitimacy_crisis: ["npc_apothecary","SAID.tension.rule.5","The young ones want things to change, and the old ones listen.",""] -> null
+C:dp-village-16 page person:npc_ale_house: null -> ["npc_ale_house","SAID.inst.inn-ordinary.9","Strangers get the same welcome as anyone else here.",""]
+C:dp-village-17 page power@1:Religious Authorities: ["npc_parish_church","SAID.power.lesser-contender.6","The older ones are proud of how keen the young ones are.",""] -> null
+C:dp-village-17 page tension:external_threat: null -> ["npc_parish_church","SAID.tension.threat.1","People are checking on their old neighbours, just in case.",""]
+C:dp-village-18 page power@0:Elder Council: ["npc_cartographer_s_workshop","SAID.power.seat-secure.6","Few would dare argue with a ruling, even a bad one.",""] -> ["npc_cartographer_s_workshop","SAID.power.seat-secure.8","People who cross them don't get much help afterwards.",""]
+C:dp-village-18 page power@1:Religious Authorities: ["npc_parish_church","SAID.power.lesser-contender.1","Some in charge are watching us more closely lately.",""] -> null
+C:dp-village-19 page power@0:Religious Authorities: ["npc_sawmill","SAID.power.lesser-contender.7","Anyone who joins them seems to get the better jobs.",""] -> null
+C:dp-village-19 page person:npc_sawmill: null -> ["npc_sawmill","SAID.inst.pit-ordinary.1","The pay's better than most, but backs wear out early.",""]
+C:dp-village-20 page power@0:Elder Council: ["npc_parish_church","SAID.power.seat-secure.4","Who takes over after this lot hasn't been said.",""] -> ["npc_parish_church","SAID.power.seat-secure.2","Nobody asks how decisions get made, as long as they work.",""]
+C:dp-village-20 page power@1:Religious Authorities: null -> ["npc_stable_master","SAID.power.lesser-contender.4","They're spending money like they mean to be in charge.",""]
+C:dp-village-21 page power@0:Elder Council: ["npc_midwife","SAID.power.seat-secure.6","People who fall out still take it to the ones in charge.",""] -> ["npc_maltster","SAID.power.seat-secure.1","Taxes get paid on time here, without a fuss.",""]
+C:dp-village-21 page power@1:Religious Authorities: null -> ["npc_parish_church","SAID.power.lesser-contender.8","Those of us who ask questions get told to be quiet.",""]
+C:dp-village-22 page power@0:Headman's Authority: ["npc_brewer","SAID.power.seat-secure.7","Their visits cost nothing, but everyone sends a gift after.",""] -> ["npc_parish_church","SAID.power.seat-secure.8","People who cross them don't get much help afterwards.",""]
+C:dp-village-23 page power@1:Elder Council: ["npc_druid_circle","SAID.power.seat-doubted.1","People still help each other, whatever the people in charge say.",""] -> ["npc_sawmill","SAID.power.seat-doubted.5","Never forgiven.",""]
+C:dp-village-23 page tradition:founding.procession: ["npc_sawmill","SAID.trad.procession.7","Walking all morning.",""] -> ["npc_druid_circle","SAID.trad.procession.7","Whoever falls behind gets a hand from the ones beside them.",""]
+C:dp-village-24 page power@2:Military/Guard: ["npc_adventurers_charter_hall","SAID.power.lesser-contender.3","We pay as much as anyone and get no say.",""] -> null
+C:dp-village-25 page power@0:Elected Reeve: null -> ["npc_cartographer_s_workshop","SAID.power.seat-secure.6","A ruling costs a day's wait, and it sticks.",""]
+C:dp-village-26 page power@0:Elder Council: ["npc_sawmill","SAID.power.seat-secure.6","What they say goes.",""] -> ["npc_sawmill","SAID.power.seat-secure.4","Whoever's next, it'll be the same.",""]
+C:dp-village-26 page power@1:Religious Authorities: ["npc_parish_church","SAID.power.lesser-contender.5","We'll see how things stand after the next change.",""] -> null
+C:dp-village-27 page power@0:Elected Reeve: ["npc_parish_church","SAID.power.seat-secure.8","People who cross them don't get much help afterwards.",""] -> null
+C:dp-village-28 page power@1:Merchant Guilds: ["npc_parish_church","SAID.power.seat-secure.1","Nobody complains about those in charge. Not in public, anyway.",""] -> ["npc_midwife","SAID.power.seat-secure.2","Nobody asks how decisions get made, as long as they work.",""]
+C:dp-village-28 page tension:popular_uprising: ["npc_midwife","SAID.tension.rule.2","Nobody says their favourite too loudly.",""] -> ["npc_village_musician","SAID.tension.rule.2","Nobody says their favourite too loudly.",""]
+C:dp-village-29 page power@1:Elder Council: ["npc_cartographer_s_workshop","SAID.power.seat-doubted.4","They hardly show their faces in public anymore.",""] -> null
+C:dp-village-29 page power@0:Merchant Guilds: ["npc_apothecary","SAID.power.lesser-contender.5","Waiting costs us, but we can afford to wait.",""] -> null
+C:dp-village-29 page tension:religious_tension: ["npc_parish_church","SAID.tension.faith.5","Most people won't report a neighbour over prayers.",""] -> ["npc_apothecary","SAID.tension.faith.5","Being accused over faith can cost a family everything.",""]
+C:dp-village-30 page power@0:Military Party: ["npc_adventurers_charter_hall","SAID.power.lesser-contender.5","Waiting costs us, but we can afford to wait.",""] -> ["npc_adventurers_charter_hall","SAID.power.lesser-contender.8","Every decision made without us costs us something.",""]
+C:dp-village-31 page power@0:Headman's Authority: null -> ["npc_sawmill","SAID.power.seat-secure.8","Friends first.",""]
+C:dp-village-31 page power@1:Religious Authorities: null -> ["npc_parish_church","SAID.power.lesser-contender.1","Our people turn out whenever there's work to be done.",""]
+C:dp-village-32 page power@0:Religious Authorities: ["npc_parish_church","SAID.power.lesser-contender.6","The older ones are proud of how keen the young ones are.",""] -> null
+C:dp-village-33 page power@1:Merchant Guilds: ["npc_parish_church","SAID.power.seat-secure.7","The ones in charge turn up when someone is sick or grieving.",""] -> null
+C:dp-village-34 page power@0:Elected Reeve: ["npc_dyer","SAID.power.seat-secure.1","Nobody complains about those in charge. Not in public, anyway.",""] -> ["npc_midwife","SAID.power.seat-secure.3","Changing who's in charge would cost more than it's worth.",""]
+C:dp-village-34 page power@1:Religious Authorities: ["npc_parish_church","SAID.power.lesser-contender.8","Our members stand together at every meeting.",""] -> null
+C:dp-village-34 page tension:pilgrimage_surge: ["npc_midwife","SAID.tension.faith.1","Arguments over faith are costing friendships and business.",""] -> ["npc_dyer","SAID.tension.faith.1","People watch who goes to which rites.",""]
+C:dp-village-35 page power@0:Elder Council: null -> ["npc_blacksmith","SAID.power.seat-secure.8","The best jobs go to those close to the ones in charge.",""]
+C:dp-village-36 page power@0:Elder Council: ["npc_woodcarver","SAID.power.seat-secure.8","Those who serve them well are looked after when they're old.",""] -> ["npc_sawmill","SAID.power.seat-secure.8","Those who serve them well are looked after when they're old.",""]
+C:dp-village-36 page person:npc_parish_church: ["npc_parish_church","SAID.inst.temple-ordinary.5","The old ones never miss a rite, whatever the weather.",""] -> null
+C:dp-village-36 page tension:popular_uprising: ["npc_sawmill","SAID.tension.rule.2","Everyone has someone they'd like to see lead next.",""] -> ["npc_woodcarver","SAID.tension.rule.2","Everyone has someone they'd like to see lead next.",""]
+C:dp-village-36 page power@1:Religious Authorities: null -> ["npc_parish_church","SAID.power.lesser-contender.6","The older ones are proud of how keen the young ones are.",""]
+C:dp-village-37 page person:npc_druid_circle: ["npc_druid_circle","SAID.inst.temple-ordinary.2","Some worries brought here have no easy answer.",""] -> null
+C:dp-village-37 page power@1:Merchant Guilds: null -> ["npc_druid_circle","SAID.power.seat-secure.4","Who takes over after this lot hasn't been said.",""]
+C:dp-village-38 page power@0:Elder Council: ["npc_parish_church","SAID.power.seat-secure.4","Who takes over after this lot hasn't been said.",""] -> ["npc_carpenter","SAID.power.seat-secure.10","A second chance costs us nothing, and usually pays back.",""]
+C:dp-village-38 page power@2:Religious Authorities: null -> ["npc_parish_church","SAID.power.lesser-contender.6","The young ones say too much in front of strangers.",""]
+C:dp-village-39 page power@2:Creditor's Representative: ["npc_power_creditor_s_representative","SAID.power.lesser-contender.1","We do more of the work, so we should have more say.",""] -> null
+C:dp-village-39 page power@1:Religious Authorities: null -> ["npc_parish_church","SAID.power.lesser-contender.6","The young ones say too much in front of strangers.",""]
+C:dp-village-40 page power@0:Religious Authorities: ["npc_parish_church","SAID.power.lesser-contender.8","Those of us who ask questions get told to be quiet.",""] -> null
+C:dp-village-40 page person:npc_parish_church: null -> ["npc_parish_church","SAID.inst.any-crisisunmarked.2","Some people have gone very quiet lately.",""]
+C:dp-village-41 page power@2:Military Party: ["npc_pack_animal_trader","SAID.power.lesser-contender.2","People are wondering what all the generosity is for.",""] -> ["npc_brickmaker","SAID.power.lesser-contender.7","Their people are everywhere now.",""]
+C:dp-village-41 page power@0:Religious Authorities: ["npc_healer_divine_1st_level","SAID.power.lesser-contender.6","The older ones are proud of how keen the young ones are.",""] -> ["npc_healer_divine_1st_level","SAID.power.lesser-contender.3","We'd get on fine with the Elder Council, given a fair share of the say.",""]
+C:dp-village-41 page person:npc_brickmaker: ["npc_brickmaker","SAID.inst.any-crisisunmarked.3","Just keep working.",""] -> null
+C:dp-village-41 page tradition:founding.feast: ["npc_mill","SAID.trad.feast.7","Who stays to clean up and who slips away gets remembered.",""] -> ["npc_pack_animal_trader","SAID.trad.feast.7","Who stays to clean up and who slips away gets remembered.",""]
+C:dp-village-42 page power@0:Religious Authorities: ["npc_parish_church","SAID.power.lesser-contender.5","We'll see how things stand after the next change.",""] -> ["npc_parish_church","SAID.power.lesser-contender.6","The young ones say too much in front of strangers.",""]
+C:dp-village-42 page power@1:Elder Council: null -> ["npc_sawmill","SAID.power.seat-doubted.5","Never forgiven.",""]
+C:dp-village-44 page power@1:Headman's Authority: ["npc_power_newcomers_settlement","SAID.power.seat-doubted.4","They hardly show their faces in public anymore.",""] -> null
+C:dp-village-44 page power@0:Religious Authorities: ["npc_mill","SAID.power.lesser-contender.4","They're spending money like they mean to be in charge.",""] -> ["npc_mill","SAID.power.lesser-contender.2","They've spent a lot on favours this season.",""]
+C:dp-village-44 page power@2:Newcomers' Settlement: null -> ["npc_power_newcomers_settlement","SAID.power.lesser-contender.8","Those of us who ask questions get told to be quiet.",""]
+C:dp-village-45 page power@0:Elder Council: ["npc_parish_church","SAID.power.seat-secure.8","Those who serve them well are looked after when they're old.",""] -> ["npc_parish_church","SAID.power.seat-secure.6","People who fall out still take it to the ones in charge.",""]
+C:dp-village-46 page power@0:Religious Authorities: ["npc_parish_church","SAID.power.lesser-contender.3","Not everyone on our side wants to say so openly.",""] -> ["npc_parish_church","SAID.power.lesser-contender.1","Some in charge are watching us more closely lately.",""]
+C:dp-village-46 page power@1:Elected Reeve: ["npc_carriers_hiring_hall","SAID.power.seat-contested.6","People hope the losing side is treated kindly when it's over.",""] -> null
+C:dp-village-47 page power@2:Military/Guard: null -> ["npc_waystation","SAID.power.lesser-contender.3","Not everyone on our side wants to say so openly.",""]
+C:dp-village-48 page power@0:Elder Council: ["npc_midwife","SAID.power.seat-secure.7","Their visits cost nothing, but everyone sends a gift after.",""] -> null
+C:dp-village-48 page power@1:Merchant Guilds: null -> ["npc_midwife","SAID.power.seat-secure.1","Taxes get paid on time here, without a fuss.",""]
+C:dp-village-49 page power@1:Merchant Guilds: ["npc_mine","SAID.power.lesser-contender.5","We'll see how things stand after the next change.",""] -> ["npc_travelers_inn","SAID.power.lesser-contender.3","Not everyone on our side wants to say so openly.",""]
+C:dp-village-49 page power@0:Religious Authorities: ["npc_parish_church","SAID.power.lesser-contender.6","The young ones say too much in front of strangers.",""] -> ["npc_parish_church","SAID.power.lesser-contender.8","Those of us who ask questions get told to be quiet.",""]
+C:dp-village-50 page power@0:The Independent Bloc: ["npc_power_the_independent_bloc","SAID.power.lesser-contender.8","Those of us who ask questions get told to be quiet.",""] -> null
+C:dp-village-50 page tension:leadership_vacuum: ["npc_parish_church","SAID.tension.rule.6","Every new rule seems to come with a new fee.",""] -> ["npc_power_the_independent_bloc","SAID.tension.rule.6","People are afraid of breaking a rule they haven't heard of.",""]
+C:dp-village-50 page power@1:Elder Council: null -> ["npc_parish_church","SAID.power.seat-doubted.2","Taxes come in later every season.",""]
+C:dp-village-51 page power@0:Religious Authorities: ["npc_parish_church","SAID.power.lesser-contender.1","Some in charge are watching us more closely lately.",""] -> null
+C:dp-village-52 page power@1:Elder Council: ["npc_dyer","SAID.power.seat-doubted.3","We pay the Elder Council what's asked and get nothing back but orders.",""] -> null
+C:dp-village-52 page person:npc_dyer: null -> ["npc_dyer","SAID.inst.workshop-ordinary.8","Fuel for the fire costs more than the rent.",""]
+C:dp-village-53 page power@0:Elder Council: null -> ["npc_parish_church","SAID.power.seat-secure.6","People who fall out still take it to the ones in charge.",""]
+C:dp-village-54 page power@0:Religious Authorities: ["npc_parish_church","SAID.power.lesser-contender.5","We'll see how things stand after the next change.",""] -> null
+C:dp-village-54 page power@1:Elder Council: ["npc_village_musician","SAID.power.seat-doubted.3","We pay the Elder Council what's asked and get nothing back but orders.",""] -> null
+C:dp-village-54 page tradition:founding.procession: ["npc_druid_circle","SAID.trad.procession.3","Some families stay away from the procession, and people notice.",""] -> ["npc_village_musician","SAID.trad.procession.3","Shops close for the procession and lose the day's trade.",""]
+C:dp-village-54 page tension:external_threat: null -> ["npc_druid_circle","SAID.tension.threat.4","The lookouts might not see it in time.",""]
+C:dp-village-54 page tension:resource_scarcity: null -> ["npc_parish_church","SAID.tension.want.3","The shortage could last a long time yet.",""]
+C:dp-village-55 page person:npc_parish_church: ["npc_parish_church","SAID.inst.any-crisisunmarked.3","Keeping busy helps take the mind off it.",""] -> null
+C:dp-village-55 page power@0:Religious Authorities: null -> ["npc_parish_church","SAID.power.lesser-contender.8","Our members stand together at every meeting.",""]
+C:dp-village-56 page person:npc_parish_church: ["npc_parish_church","SAID.inst.temple-ordinary.3","Nobody likes to think about who might be next.",""] -> null
+C:dp-village-56 page power@1:Religious Authorities: null -> ["npc_parish_church","SAID.power.lesser-contender.8","Those of us who ask questions get told to be quiet.",""]
+C:dp-village-57 page power@0:Elder Council: ["npc_parish_church","SAID.power.seat-secure.7","The ones in charge turn up when someone is sick or grieving.",""] -> ["npc_parish_church","SAID.power.seat-secure.8","Those who serve them well are looked after when they're old.",""]
+C:dp-village-58 page power@1:Religious Authorities: ["npc_parish_church","SAID.power.lesser-contender.5","We'll see how things stand after the next change.",""] -> ["npc_parish_church","SAID.power.lesser-contender.6","The young ones say too much in front of strangers.",""]
+C:dp-village-59 page power@1:Merchant Guilds: ["npc_parish_church","SAID.power.seat-secure.7","The ones in charge turn up when someone is sick or grieving.",""] -> null
+C:dp-village-59 page tension:great_fire: ["npc_mine","SAID.tension.calamity.3","The young think the old worry too much, but the old know the cost.",""] -> ["npc_parish_church","SAID.tension.calamity.3","The old ones keep telling the children what to do if it comes.",""]
+C:dp-village-60 page power@0:Religious Authorities: ["npc_parish_church","SAID.power.lesser-contender.1","Our people turn out whenever there's work to be done.",""] -> ["npc_druid_circle","SAID.power.lesser-contender.1","Our people turn out whenever there's work to be done.",""]
+C:dp-village-60 page power@1:Elder Council: null -> ["npc_blacksmith","SAID.power.seat-doubted.1","We pay their taxes and get nothing back for it.",""]
+C:dp-village-60 page person:npc_parish_church: null -> ["npc_parish_church","SAID.inst.any-crisisunmarked.3","Keeping busy helps take the mind off it.",""]
+C:dp-village-61 page power@1:Religious Authorities: ["npc_parish_church","SAID.power.lesser-contender.1","Some in charge are watching us more closely lately.",""] -> null
+C:dp-village-61 page person:npc_blacksmith: ["npc_blacksmith","SAID.inst.workshop-ordinary.1","An apprentice eats for years before earning anything.",""] -> null
+C:dp-village-61 page power@0:Elder Council: null -> ["npc_blacksmith","SAID.power.seat-secure.8","The best jobs go to those close to the ones in charge.",""]
+C:dp-village-63 page power@1:Elder Council: ["npc_apothecary","SAID.power.seat-doubted.1","People obey, but nobody says whether they think it's right.",""] -> ["npc_blacksmith","SAID.power.seat-doubted.3","Nobody trusts them.",""]
+C:dp-village-63 page power@0:Religious Authorities: null -> ["npc_parish_church","SAID.power.lesser-contender.3","Not everyone on our side wants to say so openly.",""]
+C:dp-village-64 page power@0:Elder Council: null -> ["npc_blacksmith","SAID.power.seat-secure.7","The ones in charge turn up when someone is sick or grieving.",""]
+C:dp-village-65 page power@2:Elder Council: ["npc_dyer","SAID.power.seat-doubted.2","People sort out their own troubles now, without asking the people in charge.",""] -> ["npc_dyer","SAID.power.seat-doubted.3","House by house, people are mending things themselves.",""]
+C:dp-village-65 page power@0:Military Party: ["npc_mine","SAID.power.lesser-contender.7","Anyone who joins them seems to get the better jobs.",""] -> ["npc_mill","SAID.power.lesser-contender.7","Anyone who joins them seems to get the better jobs.",""]
+C:dp-village-65 page person:npc_mine: null -> ["npc_mine","SAID.inst.any-crisismarked.4","There's no money to pay the hands, so they've been let go.",""]
+C:dp-village-68 page power@0:Religious Authorities: ["npc_parish_church","SAID.power.lesser-contender.8","Those of us who ask questions get told to be quiet.",""] -> ["npc_parish_church","SAID.power.lesser-contender.6","The young ones say too much in front of strangers.",""]
+C:dp-village-68 page power@1:The Independent Bloc: null -> ["npc_power_the_independent_bloc","SAID.power.lesser-contender.8","Those of us who ask questions get told to be quiet.",""]
+C:dp-village-69 page power@0:Religious Authorities: ["npc_parish_church","SAID.power.lesser-contender.6","The older ones are proud of how keen the young ones are.",""] -> ["npc_mill","SAID.power.lesser-contender.7","Anyone who joins them seems to get the better jobs.",""]
+C:dp-village-69 page power@1:The Independent Bloc: ["npc_power_the_independent_bloc","SAID.power.lesser-contender.5","We'll see how things stand after the next change.",""] -> null
+C:dp-village-69 page power@2:Headman's Authority: null -> ["npc_parish_church","SAID.power.seat-doubted.2","People sort out their own troubles now, without asking the people in charge.",""]
+C:dp-village-70 page power@1:Elected Reeve: ["npc_sawmill","SAID.power.seat-doubted.1","We pay their taxes and get nothing back for it.",""] -> ["npc_charcoal_burner","SAID.power.seat-doubted.1","People still help each other, whatever the people in charge say.",""]
+C:dp-village-70 page power@2:Newcomers' Settlement: null -> ["npc_power_newcomers_settlement","SAID.power.lesser-contender.6","The young ones would spend every coin we have at once.",""]
+C:dp-village-70 page power@0:Religious Authorities: null -> ["npc_mill","SAID.power.lesser-contender.2","People are wondering what all the generosity is for.",""]
+C:dp-village-71 page power@0:Religious Authorities: ["npc_parish_church","SAID.power.lesser-contender.6","The older ones are proud of how keen the young ones are.",""] -> null
+C:dp-village-71 page tension:legitimacy_crisis: null -> ["npc_parish_church","SAID.tension.rule.8","The old folk tell the young about better times.",""]
+C:dp-village-72 page power@1:Elder Council: ["npc_village_musician","SAID.power.seat-doubted.4","They hardly show their faces in public anymore.",""] -> ["npc_parish_church","SAID.power.seat-doubted.5","Those the rulers wronged are still helped by their neighbours.",""]
+C:dp-village-72 page person:npc_village_musician: null -> ["npc_village_musician","SAID.inst.any-crisisunmarked.5","People ask questions now that have nothing to do with the work.",""]
+C:dp-village-73 page power@1:Elected Reeve: ["npc_parish_church","SAID.power.seat-doubted.3","Nobody says what they think of the Elected Reeve, not out loud.",""] -> null
+C:dp-village-73 page power@0:The Independent Bloc: ["npc_power_the_independent_bloc","SAID.power.lesser-contender.6","The older ones are proud of how keen the young ones are.",""] -> null
+C:dp-village-73 page person:npc_power_the_independent_bloc: null -> ["npc_power_the_independent_bloc","SAID.person.powerface.5","People are glad when the news we carry is good.",""]
+C:dp-village-74 page tradition:founding.contest: ["npc_parish_church","SAID.trad.contest.4","Whoever loses gets a drink from the winner.",""] -> null
+C:dp-village-74 page power@0:Elder Council: null -> ["npc_parish_church","SAID.power.seat-secure.7","The ones in charge turn up when someone is sick or grieving.",""]
+C:dp-village-75 page power@2:Military Party: ["npc_parish_church","SAID.power.seat-secure.6","Few would dare argue with a ruling, even a bad one.",""] -> null
+C:dp-village-75 page power@0:Elder Council: null -> ["npc_parish_church","SAID.power.seat-secure.3","Grumbling stays at home, mostly.",""]
+C:dp-village-76 page power@0:Religious Authorities: ["npc_healer_divine_1st_level","SAID.power.lesser-contender.3","We pay as much as anyone and get no say.",""] -> ["npc_parish_church","SAID.power.lesser-contender.8","Our members stand together at every meeting.",""]
+C:dp-village-76 page person:npc_cartographer_s_workshop: ["npc_cartographer_s_workshop","SAID.inst.any-crisisunmarked.2","Everyone holds on to their money with the famine on their minds.",""] -> null
+C:dp-village-76 page power@1:Feudal Stewardship: null -> ["npc_cartographer_s_workshop","SAID.power.seat-doubted.3","We pay the Feudal Stewardship what's asked and get nothing back but orders.",""]
+C:dp-village-77 page person:npc_druid_circle: ["npc_druid_circle","SAID.inst.temple-ordinary.1","Same faces at every rite.",""] -> null
+C:dp-village-77 page power@0:Elder Council: null -> ["npc_druid_circle","SAID.power.seat-secure.6","What they say goes.",""]
+C:dp-village-77 page person:npc_ale_house: null -> ["npc_ale_house","SAID.inst.inn-ordinary.4","Wet travellers get a warm spot first.",""]
+C:dp-village-78 page power@1:Elder Council: ["npc_brewer","SAID.power.seat-doubted.2","Notices go up and nobody seems to read them.",""] -> null
+C:dp-village-78 page power@0:Religious Authorities: null -> ["npc_mill","SAID.power.lesser-contender.4","Their people always turn out to help when something's needed.",""]
+C:dp-village-79 page power@1:Merchant Guilds: ["npc_parish_church","SAID.power.seat-secure.6","Few would dare argue with a ruling, even a bad one.",""] -> null
+C:dp-village-79 page tension:tyranny: null -> ["npc_parish_church","SAID.tension.rule.7","Those who spoke out are much quieter now.",""]
+C:dp-village-80 page power@1:Merchant Guilds: ["npc_parish_church","SAID.power.seat-secure.2","Nobody asks how decisions get made, as long as they work.",""] -> null
+C:dp-village-80 page power@0:Elected Reeve: ["npc_tannery","SAID.power.seat-secure.10","Once is a mistake. Twice isn't.",""] -> null
+C:dp-village-80 page person:npc_tannery: null -> ["npc_tannery","SAID.inst.workshop-ordinary.5","Late again tonight.",""]
+C:dp-village-81 page power@0:Elder Council: ["npc_sawmill","SAID.power.seat-secure.8","The best jobs go to those close to the ones in charge.",""] -> ["npc_parish_church","SAID.power.seat-secure.4","Who takes over after this lot hasn't been said.",""]
+C:dp-village-81 page tradition:founding.procession: ["npc_parish_church","SAID.trad.procession.2","Rain could spoil the whole procession.",""] -> null
+C:dp-village-81 page person:npc_sawmill: null -> ["npc_sawmill","SAID.inst.pit-ordinary.3","Everyone wants what's made here, but nobody wants the dust and noise.",""]
+C:dp-village-82 page power@1:Religious Authorities: ["npc_parish_church","SAID.power.lesser-contender.3","Not everyone on our side wants to say so openly.",""] -> ["npc_parish_church","SAID.power.lesser-contender.5","We'll see how things stand after the next change.",""]
+C:dp-village-83 page power@0:Religious Authorities: ["npc_parish_church","SAID.power.lesser-contender.5","More people join us every season.",""] -> ["npc_parish_church","SAID.power.lesser-contender.6","The older ones are proud of how keen the young ones are.",""]
+C:dp-village-85 page power@1:Merchant Guilds: ["npc_stone_quarry","SAID.power.seat-secure.14","The late nights don't get paid for.",""] -> null
+C:dp-village-86 page power@1:Elder Council: ["npc_sawmill","SAID.power.seat-doubted.4","People still nod to them politely, out of habit.",""] -> null
+C:dp-village-86 page person:npc_sawmill: null -> ["npc_sawmill","SAID.inst.pit-ordinary.4","When someone's hurt, everyone chips in to help the family.",""]
+C:dp-village-87 page power@0:Elder Council: ["npc_parish_church","SAID.power.seat-secure.6","Few would dare argue with a ruling, even a bad one.",""] -> null
+C:dp-village-87 page tension:external_threat: null -> ["npc_parish_church","SAID.tension.threat.4","The lookouts might not see it in time.",""]
+C:dp-village-88 page power@0:Elder Council: ["npc_parish_church","SAID.power.seat-secure.2","Nobody asks how decisions get made, as long as they work.",""] -> null
+C:dp-village-88 page tension:popular_uprising: ["npc_apothecary","SAID.tension.rule.6","Whoever can read takes the new rules round to those who can't.",""] -> ["npc_parish_church","SAID.tension.rule.6","People are afraid of breaking a rule they haven't heard of.",""]
+C:dp-village-89 page power@1:Religious Authorities: null -> ["npc_parish_church","SAID.power.lesser-contender.6","The young ones say too much in front of strangers.",""]
+C:dp-village-90 page power@0:Elected Reeve: null -> ["npc_veteran_s_lodge","SAID.power.seat-secure.4","Whoever's next, it'll be the same.",""]
+C:dp-village-91 page tension:occupation_legacy: ["npc_brewer","SAID.tension.neighbours.7","Some old informers still live here, people say.",""] -> ["npc_apothecary","SAID.tension.neighbours.7","The families who sided with the wrong people still pay for it.",""]
+C:dp-village-91 page tension:disputed_land: ["npc_apothecary","SAID.tension.neighbours.4","Families are paying more just to buy from their own side.",""] -> ["npc_parish_church","SAID.tension.neighbours.4","Some parents keep their children close to home lately.",""]
+C:dp-village-91 page power@0:Elder Council: null -> ["npc_brewer","SAID.power.seat-secure.4","Who takes over after this lot hasn't been said.",""]
+C:dp-village-93 page power@0:Elder Council: ["npc_brewer","SAID.power.seat-secure.1","Nobody complains about those in charge. Not in public, anyway.",""] -> null
+C:dp-village-93 page person:npc_brewer: null -> ["npc_brewer","SAID.inst.workshop-ordinary.2","Nobody here shows an outsider how it's really done.",""]
+C:dp-village-94 page power@0:Feudal Stewardship: ["npc_sawmill","SAID.power.seat-secure.8","The best jobs go to those close to the ones in charge.",""] -> null
+C:dp-village-94 page person:npc_parish_church: ["npc_parish_church","SAID.inst.temple-ordinary.1","Anyone frightened finds the door open, any hour.",""] -> null
+C:dp-village-94 page power@2:Religious Authorities: null -> ["npc_parish_church","SAID.power.lesser-contender.3","We'd get on fine with the Feudal Stewardship, given a fair share of the say.",""]
+C:dp-village-95 page power@0:Elder Council: ["npc_parish_church","SAID.power.seat-secure.2","When the people in charge promise something, it usually gets done.",""] -> null
+C:dp-village-95 page power@1:Religious Authorities: ["npc_cooper","SAID.power.lesser-contender.7","Their people are everywhere now.",""] -> null
+C:dp-village-95 page person:npc_parish_church: null -> ["npc_parish_church","SAID.inst.temple-ordinary.1","Anyone frightened finds the door open, any hour.",""]
+C:dp-village-96 page power@0:The Independent Bloc: ["npc_power_the_independent_bloc","SAID.power.lesser-contender.6","The older ones are proud of how keen the young ones are.",""] -> ["npc_power_the_independent_bloc","SAID.power.lesser-contender.1","Our people turn out whenever there's work to be done.",""]
+C:dp-village-96 page power@1:Elder Council: ["npc_parish_church","SAID.power.seat-doubted.5","Those the rulers wronged are still helped by their neighbours.",""] -> ["npc_parish_church","SAID.power.seat-doubted.1","People still help each other, whatever the people in charge say.",""]
+C:dp-village-97 page power@0:Military Party: ["npc_mill","SAID.power.lesser-contender.2","They've spent a lot on favours this season.",""] -> null
+C:dp-village-97 page power@1:Headman's Authority: ["npc_brewer","SAID.power.seat-doubted.5","Those the rulers wronged are still helped by their neighbours.",""] -> ["npc_parish_church","SAID.power.seat-doubted.3","House by house, people are mending things themselves.",""]
+C:dp-village-97 page tradition:founding.feast: ["npc_parish_church","SAID.trad.any-crisis.1","We'll keep it this year, the siege or not.",""] -> ["npc_brewer","SAID.trad.any-crisis.1","We'll keep it this year, the siege or not.",""]
+C:dp-village-97 page person:npc_mill: null -> ["npc_mill","SAID.inst.any-crisisunmarked.2","Everyone holds on to their money with the siege on their minds.",""]
