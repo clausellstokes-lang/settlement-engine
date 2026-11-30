@@ -967,3 +967,7 @@ ONE CHOICE IS THE OWNER's: it takes the POWER's rule (the DM's own words move) w
 "Odalric Venn wants the mine back." beside the DM's "Li Yang trusts nobody." Either rule alone is coherent; the patch mixes them.
 NOT CHECKED: the whole suite; PDF bytes and the Foundry zip; cloud rows; a rename during an advance; two people of one name; a lifecycle "New X" after an owner's rename.
 LANDING: RENAME-TAIL 2 merges the line 45e4e1f93 (one docs commit past the base) into the branch, then the whole suite in four shards, then the fast-forward.
+
+## 00:50 UTC on 2026-11-30: 124c LAND TIP 29cf3a1e4; four shards started
+
+RENAME-TAIL 2's LAND TIP 29cf3a1e40863a17fd470effe87e853b11141d1f is a plain merge of the line at 45e4e1f93 (45e4e1f93 is its ancestor, checked); the merge changes docs only; its gates were reported green. The whole suite now runs in four Sonnet shards (prompts `shards/prompts/LAND124C-1..4.txt`; results to `shards/LAND124C/{k}-of-4/`): 1/4 session_01ACmDYb4tGcWCetm4UYfCUY, 2/4 session_01ACmDYWTtVMfP3Fu6AcTTFp, 3/4 session_01ACmDYXHdNowjaf7PYoopu9, 4/4 session_01ACmDYXg7UfTEQYtxHxkAtG. The landing waits for their names, compared against LAND124's; then the fast-forward of `lane/join-2026-11-14` to 29cf3a1e4, a LANDINGS row, and the CI read by name.
