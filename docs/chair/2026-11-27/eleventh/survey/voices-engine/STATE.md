@@ -17,7 +17,19 @@
   files (diffed). A fourth file red on the first run, ledgerCitationIntegrity, was this container's (the ledger branch not fetched
   locally: COMMON step 4): fetched, 10 of 10. typecheck:ratchet 167 / 167; typecheck:domain:strict 1,113 / 1,113; eslint on the
   three test files 0.
-- NEXT: "JOIN TIP?" sent; wait for the chair's word (a reader judges the delta).
+- "JOIN TIP? voices 184377a9b" sent 08:23 UTC; the chair's V-R3-5b (09:01 UTC): R3-5 is FIVE lines; READER VOICES 4's three more
+  mutants (each alone, 0 of 541) are owed too:
+  cc6600f5c the three cases, tests only: (c) `tests/components/voicesShareSilent.test.jsx` (the real OutputContainer of C dp-city-4
+  walked, one rite in the store: every quote only the plan WITH the rite gives is printed, none only the plan without it);
+  (d) `tests/ui/settlementDetailPdfThreading.test.jsx`, (e) `tests/components/exportDraftButton.test.jsx` (the export clicked with
+  a rite in the store: the options bag pinned key for key; `customTraditions` is the store's very array). MEASURED first: the three
+  mutants together survive 9 kin files / 53 tests. CONFIRMED: each red under its own mutant alone (the other two green); (d), (e) red
+  too with the key kept and the value null; the three files whole 18 of 18.
+  11a95f49d the lighting census by its door: titles 32,442 -> 32,444, suiteTitles 9,063 -> 9,065 (voicesShareSilent already PARKED,
+  the same reasons before and after, so its title is not credited); files 3,891 unchanged; no manifest row.
+- THE GATES at 11a95f49d (CONFIRMED, `date -u` 09:23): tests/lint WHOLE exit 1, the line's 3 files / 4 cases, messages IDENTICAL to
+  b340f50a0's; typecheck:ratchet 167 / 167; typecheck:domain:strict 1,113 / 1,113; eslint on the three files 0; src diff EMPTY.
+- NEXT: "JOIN TIP?" sent for the five; wait for the chair's word (READER VOICES 4 plants all five on the tip).
 
 ## THE SECOND SEAT (history; branch lane/survey-voices-wip-2026-11-28, cut at 003fd3b07; from 22:07 UTC 2026-11-28)
 - AT 01:11 UTC 2026-11-30 (`date -u`). A FRESH SEAT READS `RESUME.md` beside this first: built, owed, the probes.
