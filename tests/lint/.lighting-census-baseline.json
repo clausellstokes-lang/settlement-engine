@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "e384ead7d849aba51aa8898e5a6a60a7d5a13712",
+  "measuredAtSha": "034a836bb21b4912aa358b2ea4e7f649e5c82d45",
   "measuredBy": "LEDGER-LEAK REBUILD 2 (session_01FbPLbfwr9Z4QGmaBvzwqyi)",
   "date": "2026-11-30",
-  "note": "7a of the ledger-leak cure: one new arm in an existing seed test",
+  "note": "unit 6 test arms the mutant battery showed missing",
   "files": 2944,
   "parked": 369,
   "credited": 2575,
-  "titles": 27896,
+  "titles": 27897,
   "suiteTitles": 7424
 }
