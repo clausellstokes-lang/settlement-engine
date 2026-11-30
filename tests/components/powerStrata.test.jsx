@@ -20,6 +20,8 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, fireEvent, cleanup, within } from '@testing-library/react';
 import PowerTab from '../../src/components/new/tabs/PowerTab.jsx';
+import { PowerStrata } from '../../src/components/new/tabs/power/PowerStrata.jsx';
+import { coupRiskLabel } from '../../src/domain/rulingPowerCoup.js';
 import {
   derivePowerStrata, groupRelationships, RELATIONSHIP_KIND_ORDER,
 } from '../../src/domain/dossier/powerStrata.js';
@@ -28,6 +30,7 @@ import { coupContenders } from '../../src/domain/rulingPowerCoup.js';
 import { factionArchetype } from '../../src/domain/factionArchetypes.js';
 import { factionIdFromName } from '../../src/lib/entities.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 
 afterEach(cleanup);
@@ -215,4 +218,64 @@ describe('powerStrata — flush stratum (born flush: 1px seams, one frame)', () 
     expect(rulerCard.style.borderBottomWidth).toBe('1px');
     expect(contenderCard.style.borderBottomStyle).toBe('none');
   });
+});
+
+describe('V-9 (13)-c: the ruler\'s coup chip says the page\'s own band, the word the succession prose reads', () => {
+  // the chair's ruling of 16:52 UTC 2026-11-29: the chip read `contenderCount` and called every contested-by-anyone seat
+  // "Contested"; on a Holding seat (C dp-town-60: "Nobody at Koltun has moved against the Guild Council…") it now says Holding.
+  // The chip stands alone where the succession sentence is not drawn (T2-18), as here: `showCoupChip`.
+  it('C dp-town-60, a Holding seat: the chip reads "Holding", the band coupRiskLabel(coupContenders(s)) reads', async () => {
+    const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+    const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+    await dens.loadGenerationLawPayloads();
+    const s = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'dp-town-60', customContent: {} });
+    expect(coupRiskLabel(/** @type {any} */ (coupContenders(s)))).toBe('Holding');
+    render(<PowerStrata settlement={s} powerStructure={s.powerStructure} expandedFaction={null} setExpandedFaction={() => {}}
+      focusIndex={-1} focusedRowRef={{ current: null }} showCoupChip />);
+    expect(screen.getByLabelText('Coup risk: Holding').textContent).toBe('Holding');
+    // the colour (13)-c chose, unchanged by routing it through the file's seat accent: #8b6a1a
+    expect(getComputedStyle(screen.getByLabelText('Coup risk: Holding')).color).toBe('rgb(139, 106, 26)');
+    expect(screen.queryByLabelText('Coup risk: Contested')).toBeNull();
+  }, 120_000);
+  // R3-4 (READER VOICES 3 FINAL, the chair's 00:10 UTC 2026-11-30 ruling (1)): the chip's other words, each its own case
+  /** the chip a born town of C shows, the chip standing alone @param {string} seed @param {string} settType */
+  const chipOf = async (seed, settType) => {
+    const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+    const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+    await dens.loadGenerationLawPayloads();
+    const s = pipe.generateSettlementPipeline(dens.birthConfig({ settType }), null, { seed, customContent: {} });
+    render(<PowerStrata settlement={s} powerStructure={s.powerStructure} expandedFaction={null} setExpandedFaction={() => {}}
+      focusIndex={-1} focusedRowRef={{ current: null }} showCoupChip />);
+    return { band: coupRiskLabel(/** @type {any} */ (coupContenders(s))), chips: screen.queryAllByLabelText(/^Coup risk:/).map((c) => c.textContent) };
+  };
+  it('C dp-town-42, a Critical seat: the chip reads "Critical"', async () => {
+    expect(await chipOf('dp-town-42', 'town')).toEqual({ band: 'Critical. The seat could fall', chips: ['Critical'] });
+  }, 120_000);
+  it('C dp-thorp-1, a Contested seat: the chip reads "Contested"', async () => {
+    expect(await chipOf('dp-thorp-1', 'thorp')).toEqual({ band: 'Contested', chips: ['Contested'] });
+  }, 120_000);
+  it('C dp-thorp-0, a Stable seat: the chip reads "Uncontested"', async () => {
+    expect(await chipOf('dp-thorp-0', 'thorp')).toEqual({ band: 'Stable', chips: ['Uncontested'] });
+  }, 120_000);
+});
+
+describe('V-9 (14): on a VACANT seat the chip gives no coup-risk band (the vacancy is said once, by the seat row\'s "Stands empty")', () => {
+  it('V dp-town-70, -118, -133, -144: no coup-risk chip, the chip standing alone', async () => {
+    const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+    const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+    const { isSeatVacant } = await import('../../src/domain/people/seatKeeper.js');
+    await dens.loadGenerationLawPayloads();
+    const failures = collectSeedFailures(['dp-town-70', 'dp-town-118', 'dp-town-133', 'dp-town-144'], (seed) => {
+      const s = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town', population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null,
+    settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50,
+    priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [],
+    nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [],
+    customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true }), null, { seed, customContent: {} });
+      expect(isSeatVacant(s), `${seed}: the seat is vacant`).toBe(true);
+      render(<PowerStrata settlement={s} powerStructure={s.powerStructure} expandedFaction={null} setExpandedFaction={() => {}}
+        focusIndex={-1} focusedRowRef={{ current: null }} showCoupChip />);
+      try { expect(screen.queryByLabelText(/^Coup risk:/), seed).toBeNull(); } finally { cleanup(); }
+    });
+    expectNoSeedFailures(failures, 'every vacant town: no coup-risk chip');
+  }, 300_000);
 });

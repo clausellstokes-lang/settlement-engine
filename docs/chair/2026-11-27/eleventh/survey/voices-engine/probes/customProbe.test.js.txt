@@ -1,0 +1,27 @@
+/** @vitest-environment node */
+// SCRATCH (VOICES-ENGINE): V-4 (F)'s premise on the join. Per town: does the DM's custom tradition move the plan (all quotes; the
+// non-liar map), which cards move, and what the custom card itself does. env: PLAN, OUT.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+const CUSTOM = [{ id: 'lantern-night', name: 'Lantern Night', motifElement: 'harvest', motifAct: 'feast' }];
+it('custom', async () => {
+  const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+  const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+  const vp = await import('../../src/domain/voices/voicePlan.js');
+  await dens.loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  for (const row of plan) {
+    let line;
+    try {
+      const s = pipe.generateSettlementPipeline(dens.birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const a = vp.voicePlanOf(structuredClone(s), { audience: 'owner', customTraditions: CUSTOM });
+      const b = vp.voicePlanOf(structuredClone(s), { audience: 'owner' });
+      const q = (p) => Object.fromEntries([...p.quotes].map(([k, x]) => [k, `${x.lineId} ${x.speaker.id} ${x.liar ? 'LIAR' : ''}`]));
+      const qa = q(a), qb = q(b);
+      const moved = [...new Set([...Object.keys(qa), ...Object.keys(qb)])].filter((k) => qa[k] !== qb[k]);
+      const cc = a.cards.filter((c) => c.kind === 'tradition' && /lantern/i.test(`${c.id} ${c.label}`)).map((c) => ({ k: `${c.kind}:${c.id}`, label: c.label, pools: c.pools, silent: c.silent, outcome: a.outcome.get(`${c.kind}:${c.id}`) }));
+      line = { seed: row.seed, moved, nonLiarMoved: moved.filter((k) => !/LIAR/.test(`${qa[k] || ''}${qb[k] || ''}`)), custom: cc };
+    } catch (e) { line = { seed: row.seed, error: String(e?.stack || e).slice(0, 300) }; }
+    appendFileSync(process.env.OUT, JSON.stringify(line) + '\n');
+  }
+}, 7_200_000);

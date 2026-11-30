@@ -44,3 +44,32 @@ And the DM's hide of the renamed card's description: `writeShareVeil(null, [{ ad
 
 **The verdict for K4:** the cure needs only the app's own existing write path, the same two writes the curate screen makes. No SQL, server function or migration is needed. So, by the ruling: BUILD IT IN K4. The power's rename (F) carries every affected address (faction and conflict) to the new key, keeping the old.
 - **Named, not built:** the house's rename (H, no product action); a partner save's overrides (a neighbour whose relationship names the power: not measured); the gallery's published copy, refreshed by the next save or export as today.
+
+## K4 PROOF: THE CURE AT SCALE (point 124b; 439e9a91b red, dd57dfc54 the cure)
+
+**The harnesses** (CONFIRMED; bundles built from the cured tree):
+- `tools/k4p-harness.jsx`: the measure's harness, plus the cure's own leaf, `veilRename.js :: carryVeilAcrossRename`. This is the call `renameFactionImpl :: carryShareVeil` makes before its two writes.
+  - Each birth's hide is read on the served record three times: before the rename; after it without the carry (today's fault); after it with the carry.
+  - Results: `results/K4-proof.txt` (`tools/analyze-k4p.mjs`).
+- `tools/k4c-harness.jsx`: the conflict arm.
+  - A conflict's CARD hide is read as the card's DEPTH (its stakes, description and hooks; `galleryVeil.js :: resolveVeil`). The card itself stays, with its parties and issue on the identity floor. So this arm counts the conflicts whose depth shows.
+  - It runs on a stride sample: every third row, 300 of each corpus, every size.
+  - Results: `results/K4-proof-conflicts.txt`.
+  - k4p's own conflict count read the cards, not their depth. That count is void, and is replaced by this arm.
+
+| | C | V |
+|---|---|---|
+| births | 900, 0 errors | 900, 0 errors |
+| **F, a power's rename:** the governing power's description, hidden before the rename | 900 | 900 |
+| after the rename, WITHOUT the carry (today's fault): the hide lifted | 900 | 861 |
+| **after the rename, WITH the carry: the hide lifted** | **0** | **0** |
+| **conflicts naming the power** (stride sample): their card hidden before the rename; their depth shown before | 356 on 126 towns; 0 shown | 400 on 140 towns; 0 shown |
+| after the rename, without the carry: the depth back on the shared page | 356, on 126 of 126 towns | 400, on 140 of 140 towns |
+| **after the rename, with the carry: the depth back** | **0** | **0** |
+| H, a house's rename (NO product action): the carry holds it too | lifted 900 without, 0 with | 900, 0 |
+
+The store's own path is the unit test `tests/security/renameKeepsTheVeil.test.jsx`. It renders the shared Power tab and opens the governing row, through `renameFaction`. It also checks that both addresses are saved: the new one, and the old one for a snapshot.
+
+**NAMED, not built** (as above): a partner save's overrides; the gallery's published copy, refreshed by the next save.
+
+**A note on reading the conflict arm (by design, X-21e, `resolveVeil`; PLAUSIBLE by reading):** a `card:` hide of any kind but a house hides the card's depth. The card itself stays on the shared page with its identity floor (for a conflict, its parties and issue). So "still hides" is read as "the depth stays off".

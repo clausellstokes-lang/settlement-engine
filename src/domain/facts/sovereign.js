@@ -39,6 +39,8 @@
  * @typedef {{ role?: unknown, title?: unknown } | null | undefined} SovereignPerson a person of the record's `npcs`
  */
 /** The words that give a sovereign, whole words (the page law's `SOV_FACT`, spelled once here for the source). */
+import { powerKindOf } from './powerKind.js'; // R2: a renamed power's stored sovereign verdict
+
 export const SOVEREIGN_WORDS = /\b(lords?|lord's|lordship|noble|nobles|nobility|feudal|baron\w*|duke|duchess|duchy|ducal|crown|royal|king|kings|kingdom|queen|prince|princess|manor|appointee|gentry|liege|seigneur\w*|vassal\w*|steward|castellan|earl|jarl|margrav\w*|governor|reeve|imperial|empire|realm)\b/i;
 
 /** The crisis kinds that supply the realm's sovereign from outside (SV1: "a war or an occupation"). */
@@ -73,15 +75,26 @@ export function sovereignOf(record) {
   if (!record || typeof record !== 'object') return undefined;
   if (stressorsOf(record).some((/** @type {StressEntry} */ e) => !!e && typeof e === 'object' && SOVEREIGN_TYPES.includes(String(e.type)))) return true;
   const ps = record.powerStructure && typeof record.powerStructure === 'object' ? record.powerStructure : {};
+  const factions = /** @type {SovereignPower[]} */ (Array.isArray(ps.factions) ? ps.factions : []);
+  // R2 (the chair's ruling (2) of 20:17 UTC on 2026-11-29): a power the DM renamed answers by its stored `kind.sovereign` (the old
+  // name's verdict); its new name is read nowhere below, nor in the labels and the founding that carry it
+  const renamed = factions.filter((f) => powerKindOf(f) !== null);
+  if (renamed.some((f) => powerKindOf(f)?.sovereign === true)) return true;
+  /** @type {string[]} */
+  const newNames = [];
+  for (const f of renamed) { const n = text(f?.faction); if (n !== '') newNames.push(n); }
+  /** @param {string} t @returns {string} */
+  const unnamed = (t) => { let out = t; for (const n of newNames) out = out.split(n).join(' '); return out; };
+  const bornRows = factions.filter((f) => !renamed.includes(f));
   const sources = [
     text(ps.government), text(ps.governingName),
-    ...(Array.isArray(ps.factions) ? ps.factions.map((/** @type {SovereignPower} */ f) => text(f?.faction)) : []),
+    ...bornRows.map((f) => text(f?.faction)),
     ...liveNamesOf(record),
     // CULTURE-TRUE 127 (U3 (i), the thirteenth chair's 127-3): a face's printed words are its holder's FORM ("the reeve" prints
     // "the overseer"); this leaf imports nothing (EG1), so it reads the FACE itself beside the role and the title, and a card
     // whose face is a sovereign word ("the reeve") answers as it did before the forms
     ...(Array.isArray(record.npcs) ? record.npcs.flatMap((/** @type {SovereignPerson & { institution?: { title?: unknown } | null }} */ n) => [text(n?.role), text(n?.title), text(n?.institution?.title)]) : []),
     text(record.history?.founding),
-  ];
-  return sources.some((s) => s !== '' && SOVEREIGN_WORDS.test(s));
+  ].map(unnamed);
+  return sources.some((s) => s.trim() !== '' && SOVEREIGN_WORDS.test(s));
 }

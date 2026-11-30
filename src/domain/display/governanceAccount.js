@@ -126,6 +126,19 @@ export function legitimacyCausesOf(breakdown, adverse, safetyLabel = null) {
 // TAIL-TIES-7 (ruling T25 (b)): `pluralPowerName` moved verbatim to the pure leaf `./pluralPowerName.js` (so
 // `dossier/faithReading.js` reaches no `factsOf` through this file); re-exported here for every caller of this path.
 import { pluralPowerName } from './pluralPowerName.js';
+import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b R1: a renamed power's stored occupier verdict
+
+/**
+ * Whether the power named `name` on the record is the OCCUPIER (POINT 124b R1, the chair's ruling at about 19:35 UTC on
+ * 2026-11-29): a power the DM renamed answers by the verdict its old name gave (`facts/powerKind.js`: `kind.occupier`), else by
+ * its name, as the born page reads it. The row is found by its current name (an identity join).
+ * @param {unknown} s the record @param {unknown} name @returns {boolean}
+ */
+function isOccupierNamed(s, name) {
+  const listed = /** @type {{ powerStructure?: { factions?: unknown } }} */ (s && typeof s === 'object' ? s : {}).powerStructure?.factions;
+  const row = (Array.isArray(listed) ? listed : []).find((/** @type {{ faction?: unknown } | null} */ f) => f?.faction === name);
+  return powerKindOf(row)?.occupier ?? name === 'Occupation Authority';
+}
 export { pluralPowerName };
 
 /** @param {string} named the name as prose carries it @returns {string} */
@@ -434,7 +447,7 @@ export function governanceAccountOf(settlement, opts = {}) {
   // TAIL-POWERS-2 (P4): the occupier never took the hall's orders, so it is not among those who "take its orders no
   // longer"; a rival occupier is at odds with the hall (the tense line), its tie and the consequence below unchanged.
   /** @param {{ name: string, tie: string }} e */
-  const lineOf = (e) => (e.tie === 'competitive' && e.name === 'Occupation Authority' ? 'tense' : e.tie);
+  const lineOf = (e) => (e.tie === 'competitive' && isOccupierNamed(s, e.name) ? 'tense' : e.tie);
   /** @param {string} tie @returns {{ names: string, plural: boolean } | null} */
   const named = (tie) => {
     const of = estranged.filter((e) => lineOf(e) === tie);
@@ -488,7 +501,7 @@ export function governanceAccountOf(settlement, opts = {}) {
   // gravest, else the bargaining bounded by what the occupiers leave the hall. The slot keeps its draw.
   const occupiedHall = gravest === 'tense' && governanceStressTypesOf(s).includes('occupied');
   if (gravest) sentences.push(occupiedHall
-    ? (estranged[0]?.name === 'Occupation Authority' || !tense
+    ? (isOccupierNamed(s, estranged[0]?.name) || !tense
       ? 'Nothing large is settled in the hall until the occupiers have approved it.'
       : `Even what the occupiers leave to the hall is not settled without bargaining with ${lowerFirst(tense.names)} first.`)
     : CONSEQUENCE[gravest][pick(`consequence:${gravest}`, CONSEQUENCE[gravest].length)]);

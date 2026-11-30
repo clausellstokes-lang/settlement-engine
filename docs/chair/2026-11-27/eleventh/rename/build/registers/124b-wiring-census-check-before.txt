@@ -1,0 +1,7 @@
+file:///home/user/settlement-engine/scripts/wiring-census.mjs:1576
+    if (!verdict.ok) throw new Error(verdict.detail);
+                           ^
+
+Error: docs/content/wiring-census.json is stale; run `node scripts/wiring-census.mjs`.
+
+Node.js v22.23.5

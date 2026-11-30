@@ -30,6 +30,7 @@ import {
   resolveArcaneIdentity,
 } from './arcaneIdentity.js';
 import { boughtHallOldName, boughtHallOldNameOfRow } from '../data/boughtHallNames.js';
+import { powerKindOf } from './facts/powerKind.js';
 
 /** Canonical faction archetypes. Frozen so a typo'd key is `undefined`, not a silent miss. */
 export const FACTION_ARCHETYPES = Object.freeze({
@@ -114,8 +115,13 @@ export function factionArchetype(/** @type {Object|string|null|undefined} */ fac
   }
   const f = /** @type {any} */ (faction);
 
-  const cat = /** @type {keyof typeof CATEGORY_MAP} */ (normCategory(f.category));
-  if (cat && CATEGORY_MAP[cat]) return CATEGORY_MAP[cat];
+  const byCategory = categoryArchetypeOf(f);
+  if (byCategory) return byCategory;
+  // POINT 124b K3 (A4): after the category, the kind the DM's first rename wrote down (`facts/powerKind.js`), so a renamed
+  // power whose category is unmapped (a village's "Elected Reeve", `other`) keeps the archetype its old name read as
+  // K3-2 (7): a stored "criminal" the category does not say is owner-only (`kind.dmArchetype`)
+  const stored = powerKindOf(f)?.archetype ?? powerKindOf(f)?.dmArchetype;
+  if (stored) return stored;
 
   const oldName = boughtHallOldNameOfRow(faction);
   const born = String(f.faction || f.name || '').trim();
@@ -128,6 +134,19 @@ export function factionArchetype(/** @type {Object|string|null|undefined} */ fac
   // (`.faction` first; `.name` is the legacy alias addFaction also mints).
   const catalogTag = factionCatalogArcaneTag(oldName ?? (f.faction || f.name || f.label || ''));
   return inferFromText(text, catalogTag);
+}
+
+/**
+ * The archetype a power's recognised CATEGORY decides, or null where the category is absent or unmapped (and the stored
+ * kind, then the name, decide). The first step of `factionArchetype`, read alone by the rename's kind writer
+ * (`factionRename.js`), which stores an archetype only where the category does not decide it.
+ * @param {unknown} faction a roster row
+ * @returns {string|null}
+ */
+export function categoryArchetypeOf(faction) {
+  if (!faction || typeof faction !== 'object') return null;
+  const cat = /** @type {keyof typeof CATEGORY_MAP} */ (normCategory(/** @type {{ category?: unknown }} */ (faction).category));
+  return cat && CATEGORY_MAP[cat] ? CATEGORY_MAP[cat] : null;
 }
 
 /**

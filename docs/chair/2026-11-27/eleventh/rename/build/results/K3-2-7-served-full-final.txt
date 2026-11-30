@@ -1,0 +1,8 @@
+== C: towns 900 err 0; towns with >1 power holding ruler/body/office 0; served dm keys 0; served position arrays 0; served keys off the list 0
+   owner kind key changes vs db469ade4: {'-creditor': 3470, '-occupier': 3470, '+dmCreditor': 3470, '+dmOccupier': 3470, '-ruler': 2570, '-body': 2570, '-office': 2570}; other value moves 0 []
+   lost leaderless lines 15 on 15 towns
+   coups 647; unseated house rows 647; of them holding ruler/body/office (owner) 0; served non-governing rows holding them 0; served unseated holding 0
+== V: towns 900 err 0; towns with >1 power holding ruler/body/office 0; served dm keys 0; served position arrays 0; served keys off the list 0
+   owner kind key changes vs db469ade4: {'-creditor': 3208, '-occupier': 3208, '+dmCreditor': 3208, '+dmOccupier': 3208, '-ruler': 2308, '-body': 2308, '-office': 2308}; other value moves 0 []
+   lost leaderless lines 9 on 9 towns
+   coups 630; unseated house rows 630; of them holding ruler/body/office (owner) 0; served non-governing rows holding them 0; served unseated holding 0

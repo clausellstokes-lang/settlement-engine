@@ -33,6 +33,8 @@ import { MentionText } from '../../../ProseParagraph.jsx';
 import { factionIdFromName } from '../../../../lib/entities.js';
 import { deriveFactionSupport } from '../../../../domain/dossier/powerSupport.js';
 import { derivePowerStrata, groupRelationships, crisisNoteFor, withoutShownSentences } from '../../../../domain/dossier/powerStrata.js';
+import { coupContenders, coupRiskLabel } from '../../../../domain/rulingPowerCoup.js';
+import { isSeatVacant } from '../../../../domain/people/seatKeeper.js';
 import useIsMobile from '../../../../hooks/useIsMobile.js';
 import { membersByRank, rankIn } from '../../../../domain/people/membership.js';
 import { leaderlessLineOf } from '../../../../domain/people/stressPowerFaces.js';
@@ -40,6 +42,8 @@ import { RANK_WORD } from '../../../../domain/people/cardPowers.js';
 import { entityIdFor } from '../../../../domain/dossier/entityLinks.js';
 import { chromeFontSize, proseFontSize } from '../../../../design/proseScale.js';
 import { powerNameInProse } from '../../../../domain/display/governanceAccount.js';
+import CardVoice from '../../../primitives/CardVoice.jsx';
+import { powerCardId } from '../../../../domain/voices/cardIds.js';
 
 // The parchment seam between flush cards. Imported (never a re-declared hex) so
 // it tracks the design token — the forked-color rule.
@@ -76,11 +80,23 @@ const powerLabelColor = (lbl) =>
   lbl === 'Significant' ? '#a0762a' :
   lbl === 'Minor'       ? '#6b5340' : '#9c8068';
 
-/** The seat's coup exposure, from the typed derivation (never composed prose). */
-function rulerRisk(p) {
-  if (!p.contenderCount) return { label: 'Uncontested', color: '#1a5a28' };
-  if (p.gated === false)  return { label: 'Critical',    color: '#8b1a1a' };
-  return { label: 'Contested', color: '#a0762a' };
+/**
+ * The seat's coup exposure: THE PAGE's OWN BAND (the chair's ruling V-9 (13)-c, 16:52 UTC 2026-11-29), read from the call
+ * the succession prose makes (`printProse.js`, `powerDeskRead.js`: `coupRiskLabel(coupContenders(s))`), never re-derived
+ * by a count of its own: before, any contender read "Contested", so a Holding seat (rivals stand, none outweighs it) was
+ * called contested where the prose says nobody has moved. Stable "Uncontested", Holding "Holding", Contested "Contested",
+ * Critical "Critical". ON A VACANT SEAT NONE (V-9 (14), ruled 21:45 UTC): the band ignores the vacancy, and the page says it
+ * once, by the seat row's "Stands empty" (DS-POW-4 is silent there by its own law); no chip word for an empty seat exists.
+ * @param {any} settlement @returns {{ label: string, color: string } | null}
+ */
+export function rulerRiskOf(settlement) {
+  if (isSeatVacant(settlement)) return null;
+  const read = coupContenders(settlement);
+  const band = read ? coupRiskLabel(read) : 'Stable';
+  if (band === 'Critical. The seat could fall') return { label: 'Critical', color: '#8b1a1a' };
+  if (band === 'Contested') return { label: 'Contested', color: '#a0762a' };
+  if (band === 'Holding') return { label: 'Holding', color: powerAccent('ruler') }; // the seat's own gold, the file's one tint
+  return { label: 'Uncontested', color: '#1a5a28' };
 }
 
 const powerCardAnchorId = (name) => `power-card-${factionIdFromName(name) || 'x'}`;
@@ -141,7 +157,7 @@ export function ThePowers({ settlement, powers, factionSupport, showCoupChip = t
           const support = factionSupport.get(p.name) || [];
           const hasSupport = support.length > 0;
           const isExp = openIdx === i;
-          const risk = isRuler ? rulerRisk(p) : null;
+          const risk = isRuler ? rulerRiskOf(settlement) : null;
           const last = i === powers.length - 1;
           return (
             <div key={`${p.name}-${i}`} id={powerCardAnchorId(p.name)}
@@ -357,6 +373,9 @@ export function FactionRow({ settlement, r, i, last = false, isExp, onToggle, ro
           <span style={{ fontSize: proseFontSize(FS.xxs, mobile), color: swatch.inkMag3 }}>{leaderless}</span>
         </div>
       )}
+
+      {/* THE CARD'S ONE QUOTE (S-G1; ruling 4: the roster row, never the seat card): under the members line */}
+      <CardVoice kind="power" id={powerCardId(r.name)} inset={24} />
 
       {isExp && expandable && (
         <div id={`roster-faction-${i}-detail`} style={{ padding: '4px 12px 8px 26px', background: swatch['#FAF8F4'] }}>

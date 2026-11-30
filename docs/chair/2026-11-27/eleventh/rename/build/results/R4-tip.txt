@@ -1,0 +1,37 @@
+# R4 AT THE TIP (RENAME-BUILD 4, point 124b; the thirteenth chair's step 1). Run at 3095329bd (src and tests of 3683817df), the bundle REBUILT there: tools/build-k3.mjs (rename-tail's) over rename-tail's tools/rename-harness.jsx and tools/r4f-harness.jsx; the plans rename-tail/tools/plans/plan-{C,V}.json (900 + 900); tools/r4t-job.sh, one fresh process per ten births, three workers. Started Mon Nov 30 07:59:52 UTC 2026, finished Mon Nov 30 10:12:35 UTC 2026 (date -u); 180 of 180 chunks, 0 failed. Classified by tools/classify-r4.mjs at Mon Nov 30 10:16:10 UTC 2026.
+# THE MAIN ARM: every power renamed through the store's own action to digit-free word names; owner page and shared page against the BORN town's.
+{
+ "births": 1800,
+ "errors": 0,
+ "powers": 6678,
+ "unchanged": 0,
+ "owner": {
+  "lines": 4070,
+  "pages": 1104
+ },
+ "share": {
+  "lines": 225,
+  "pages": 179
+ },
+ "classes": {
+  "A30 the honorific pick (LIMIT until W-10)": 112,
+  "the shared page's leaderless line (ruled 05:37)": 24,
+  "the name itself (its number and article)": 2117,
+  "A5 the door id stays on the name": 54,
+  "the doubled article (pre-existing, READER 124b's list)": 1866,
+  "A15 the conflict-hook pick (LIMIT until W-10)": 86,
+  "the Tonight want's 18-word cap (the name itself)": 36
+ },
+ "residual": 0,
+ "residualTowns": 0
+}
+# AGAINST ec7609175's R4 (results/R4-moved-C-V.jsonl.gz, 4,295 moved lines with their classes): the tip's 4,295 moved lines (R4-tip-moved-C-V.jsonl.gz) are IDENTICAL, line for line and class for class (sorted comm: 0 lines on either side only). The merges of 124c and the survey, the stopper cures (c4c30f90b, 71c9d87b2, a82e565e0) and the tie cure (419fad84d) move no born-vs-renamed page line.
+# THE IDENTITY CLASS (the chair's 05:23 ruling; READER 124b's NOTES-2.md at 941789f10): a power born with its house's name ('Merchant oligarchy') becomes a link once renamed (the house keeps its name; linkMentions.js does not link an ambiguous name). Its count is the READERS' (the chair's K8-14 (4)): the first reader's whole C read, 900 births at b0df67792, 58 lines (owner 29, shared 29) on 29 towns (the chair's earlier '16' was a partial run's figure); READER 124b 2's sample at 3095329bd (NOTES-3.md S9, 600 births), 18 towns: 8 C (22 lines), 10 V (28 lines). MY VIEWS CANNOT SEE LINKS: tests/components/pageCensusWalk.shared.mjs :: linesOf flattens an anchor or a button into its line's text (BLOCK holds no A or BUTTON), so the words are equal and the line does not move; this run counts 0 in the class by construction, and the class is ruled by name with the reader's count.
+# THE COUP ARM: births 0 and 6 of each chunk of ten (360): the world pulse's coup by the strongest open power, then the re-formed seat renamed twice through the store (coup + rename + rename) against the coup alone, names canonicalised; a SECOND coup on each.
+{"arms":128,"kept":124,"none":108,"errors":0,"second":{"same":128,"differs":0,"none":0},"differ":[]}
+# 'kept' = the coup left the seat's name as it was; 'none' = no rival. Classified (R4-tip-coup-moved.jsonl.gz):
+{"births":128,"errors":0,"powers":256,"unchanged":0,"owner":{"lines":74,"pages":37},"share":{"lines":0,"pages":0},"classes":{"thedoubledarticle(pre-existing,READER124b'slist)":74},"residual":0,"residualTowns":0}
+# Shared pages: 0 moved. Owner: 74 lines on 37 pages (World/Faith 37, PDF/printProse 37), every one the doubled article of a DM name beginning 'The' (READER 124b's pre-existing item). The second coup re-forms the same seat on 128 of 128.
+# THE SAMPLE differs from 4a7766e92 / 9385512e5's coup arm (124 arms, 138 kept, 98 none): RENAME-BUILD 3's plan order is lost with its scratch, so its 'first and seventh of each chunk' were other births. On THIS selection the coup's outcome per birth (none / kept / arm, from, to, rival; tools/coupcat-harness.jsx) is BYTE-IDENTICAL at the tip (3095329bd), at the line b340f50a0 and at 9385512e5 (md5 a0747726...): 108 / 124 / 128 on all three. No code moved a coup outcome.
+# K8-13 (coupContenders' tie, cured at 15752960f AFTER this run): see results/K8-13-order-probe.txt for which births reach the changed tie; R4's lines on 3095329bd stand for every birth the probe does not name.
+# A NAMED CLASS, from READER 124b 2 (the chair's K8-14 (5); no cure: the name itself): a new name whose word begins an event's word ("Fir" in "the great fire") silences that rite's cause on the shared page under TRAD-4's word rule (C dp-city-126; "Yew" keeps it). R4's word names hold no such word on this run (0 lines of it in any class: every moved line is in the seven classes above); the reader's sample met it once (C, 1 shared line).

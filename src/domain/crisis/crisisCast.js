@@ -41,6 +41,7 @@ import { nativeSemanticName } from '../content/customContentSemanticAuthority.js
 import { firstRankMembershipOf, membersByRank, membershipsOf, powerOrderOf } from '../people/membership.js';
 import { allegianceOf } from '../people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1)
 import { isSeatVacant } from '../people/seatKeeper.js'; // ROUND THREE item 4: the empty seat's one home
+import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored occupier verdict
 
 // ── The tuning (the owner's dials; docs/DESIGN_CRISIS_TAB.md "Open for the owner's veto") ──
 
@@ -532,7 +533,8 @@ function rosterOf(s) {
  * @param {CastFaction} f @returns {boolean}
  */
 function isOccupier(f) {
-  return factionArchetype(f) === A.OCCUPATION || /occupation|occupying|garrison\s+rule|imperial\s+presence|annex/i.test(factionName(f));
+  // POINT 124b K3-2 (4): the stored verdict where the DM renamed the power (facts/powerKind.js), else the name
+  return factionArchetype(f) === A.OCCUPATION || (powerKindOf(f)?.occupier ?? /occupation|occupying|garrison\s+rule|imperial\s+presence|annex/i.test(factionName(f)));
 }
 
 /**

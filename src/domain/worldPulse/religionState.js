@@ -41,6 +41,9 @@ import { pietyMultOf } from './piety.js';
 // of which reaches back here. It answers null for every settlement whose pantheon
 // authors no boon or bane, which is every settlement in the estate today.
 import { faithFieldProjection } from './faithField.js';
+import { governingFactionOf } from '../rulingPower.js';
+import { storedFormOf } from '../facts/powerKind.js';
+import { faithOf } from '../seat/formPatterns.js';
 
 export const RELIGION_TUNING = Object.freeze({
   SLOTS_BY_TIER,
@@ -678,15 +681,19 @@ export function projectReligionStateOntoSettlement(settlement, religionStates, s
 // chain), a corrupt regime's good church loses its claim AND drags the throne down with
 // it. Bounded + self-limiting per tick; scoped by government class.
 const MANDATE_GOV_WEIGHT = Object.freeze({ theocracy: 1, royal: 0.45 });
+/** POINT 124b: the governing row's stored faith verdict where the DM renamed it, else the label as handed (religionLegitimacy.js ::
+ *  governmentFaithOf's reading; that module imports this one, so it is spelled here). @param {unknown} settlement @param {unknown} label */
+const governmentFaith = (settlement, label) => storedFormOf(governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (settlement)))?.faith ?? label;
 const MANDATE_RANGE = 30;   // target swing from neutral (50) at the security extremes
 const MANDATE_PULL = 0.15;  // fraction of the gap to target closed per tick (gentle)
 const MANDATE_STEP = 2;     // hard per-tick clamp
 
 /** Government class → mandate dependence. @param {any} government @returns {number} */
 function mandateGovWeight(government) {
-  const g = String(government || '').toLowerCase();
-  if (/theocra/.test(g)) return MANDATE_GOV_WEIGHT.theocracy;
-  if (/monarch|feudal|autocra|imperial|empire|despot|magocra|kingdom|throne|royal|king|queen|emperor/.test(g)) return MANDATE_GOV_WEIGHT.royal;
+  // POINT 124b: the classes live in seat/formPatterns.js (faithOf: a label, or a renamed seat's stored faith verdict)
+  const { mandate } = faithOf(government);
+  if (mandate === 'theocracy') return MANDATE_GOV_WEIGHT.theocracy;
+  if (mandate === 'royal') return MANDATE_GOV_WEIGHT.royal;
   return 0;  // merchant / council / republic / oligarchy / confederation — no divine mandate
 }
 
@@ -724,7 +731,7 @@ function mandateGovWeight(government) {
  * deity cannot see it. `mandateTemperReach.test.js` uses a good/CHAOTIC patron (53 → 54)
  * for that branch and pins the saturated case separately so the 55 is never misread.
  *
- * ⛔ ONE SPELLING, NOT BOTH — deliberately unlike `religionLegitimacy.js:54` and
+ * ⛔ ONE SPELLING, NOT BOTH — deliberately unlike `religionLegitimacy.js:56` and
  * `religiousContest.js:132`, which map `peaceful` AND `peacelike` and call the former
  * "the legacy stored spelling". Those two read a RAW STORED AXIS, where a legacy save
  * really can carry `'peaceful'`. This site reads `deityTemper`'s OUTPUT, whose
@@ -733,16 +740,16 @@ function mandateGovWeight(government) {
  * this cure exists to remove. Pinned by `mandateTemperReach.test.js`.
  * @param {any} deity @param {any} government */
 function mandateAlignmentFit(deity, government) {
-  const g = String(government || '').toLowerCase();
-  if (/theocra/.test(g)) return 1;                                  // a theocracy IS its patron's faith
+  const { rule } = faithOf(government);                             // POINT 124b: seat/formPatterns.js's branches
+  if (rule === 'theocracy') return 1;                               // a theocracy IS its patron's faith
   const temper = deityTemper(deity), align = deity?.alignmentAxis;
   const law = lawSign(deity);                                       // +1 lawful · −1 chaotic · 0 neutral/legacy
   let fit = 0.75;
-  if (/despot|autocra|imperial|empire/.test(g)) {                   // martial / authoritarian
+  if (rule === 'despot') {                                          // martial / authoritarian
     if (temper === 'warlike') fit += 0.25; if (align === 'evil') fit += 0.1;
     if (temper === 'peacelike') fit -= 0.25; if (align === 'good') fit -= 0.1;
     fit -= STANCE_TUNING.MANDATE_LAW * Math.max(0, -law);           // a chaotic patron props despots-by-fear LESS
-  } else if (/monarch|feudal|kingdom|throne|royal|king|queen/.test(g)) {   // traditional order
+  } else if (rule === 'traditional') {                              // traditional order
     if (align === 'good' || align === 'neutral') fit += 0.15;
     if (temper === 'peacelike' || temper === 'neutral') fit += 0.1;
     if (align === 'evil') fit -= 0.15;
@@ -763,7 +770,7 @@ export function applyDivineMandate(settlement) {
   const profile = settlement?.config?.faithProfile;
   const leg = settlement?.powerStructure?.publicLegitimacy;
   if (!profile || !leg || typeof leg !== 'object' || typeof leg.score !== 'number') return settlement;
-  const government = settlement?.powerStructure?.government || settlement?.powerStructure?.governingName;
+  const government = governmentFaith(settlement, settlement?.powerStructure?.government || settlement?.powerStructure?.governingName);
   const weight = mandateGovWeight(government);
   if (weight <= 0) return settlement;
   const fit = mandateAlignmentFit(settlement?.config?.primaryDeitySnapshot, government);
@@ -786,7 +793,7 @@ export function applyDivineMandate(settlement) {
 export function divineMandateStatus(settlement) {
   const profile = settlement?.config?.faithProfile;
   if (!profile) return null;
-  if (mandateGovWeight(settlement?.powerStructure?.government || settlement?.powerStructure?.governingName) <= 0) return null;
+  if (mandateGovWeight(governmentFaith(settlement, settlement?.powerStructure?.government || settlement?.powerStructure?.governingName)) <= 0) return null;
   const security = clamp01(Number(profile.patronSecurity) || 0);
   if (profile.contested || security < 0.4) return { propping: false, phrase: 'A contested faith weakens the ruler’s divine mandate.' };
   if (security > 0.6) return { propping: true, phrase: 'A dominant church shores up the ruler’s divine mandate.' };

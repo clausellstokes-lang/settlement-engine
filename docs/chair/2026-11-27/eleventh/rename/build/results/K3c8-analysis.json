@@ -1,0 +1,476 @@
+{
+ "C": {
+  "towns": 900,
+  "errors": 0,
+  "powers": 3470,
+  "renamed": 3470,
+  "crisisCast": {
+   "firesPowers": 12,
+   "movedPowers": 12,
+   "firesMoved": 12,
+   "ex": [
+    "dp-thorp-1: Occupation Authority: true -> false",
+    "dp-thorp-81: Occupation Authority: true -> false",
+    "dp-thorp-87: Occupation Authority: true -> false",
+    "dp-thorp-132: Occupation Authority: true -> false"
+   ]
+  },
+  "powerStrata": {
+   "firesPowers": 12,
+   "movedPowers": 12,
+   "firesMoved": 12,
+   "ex": [
+    "dp-thorp-1: Occupation Authority: true -> false",
+    "dp-thorp-81: Occupation Authority: true -> false",
+    "dp-thorp-87: Occupation Authority: true -> false",
+    "dp-thorp-132: Occupation Authority: true -> false"
+   ]
+  },
+  "powerSupport": {
+   "firesPowers": 128,
+   "movedPowers": 128,
+   "firesMoved": 128,
+   "ex": [
+    "dp-town-16: Craft Guilds: \"craft\" -> \"merchant\"",
+    "dp-town-17: Craft Guilds: \"craft\" -> \"merchant\"",
+    "dp-town-20: Craft Guilds: \"craft\" -> \"merchant\"",
+    "dp-town-21: Craft Guilds: \"craft\" -> \"merchant\""
+   ]
+  },
+  "allegiance": {
+   "firesPowers": 36,
+   "movedPowers": 0,
+   "firesMoved": 0,
+   "ex": []
+  },
+  "seatTable": {
+   "firesPowers": 128,
+   "movedPowers": 128,
+   "firesMoved": 128,
+   "ex": [
+    "dp-town-16: Craft Guilds: \"craft\" -> \"merchant\"",
+    "dp-town-17: Craft Guilds: \"craft\" -> \"merchant\"",
+    "dp-town-20: Craft Guilds: \"craft\" -> \"merchant\"",
+    "dp-town-21: Craft Guilds: \"craft\" -> \"merchant\""
+   ]
+  },
+  "thievesGuild": {
+   "firesPowers": 41,
+   "movedPowers": 41,
+   "firesMoved": 41,
+   "ex": [
+    "dp-town-28: Thieves' Guild: true -> false",
+    "dp-town-77: Thieves' Guild: true -> false",
+    "dp-town-84: Thieves' Guild: true -> false",
+    "dp-town-142: Thieves' Guild: true -> false"
+   ]
+  },
+  "seatCircumstances": {
+   "firesPowers": 6,
+   "movedPowers": 6,
+   "firesMoved": 6,
+   "ex": [
+    "dp-village-39: Creditor's Representative: true -> false",
+    "dp-town-60: Creditor's Representative: true -> false",
+    "dp-city-42: Creditor's Representative: true -> false",
+    "dp-city-113: Crown Creditors (Noble Coalition): true -> false"
+   ]
+  },
+  "crimeSignal": {
+   "townsFire": 36,
+   "firesPowers": 36,
+   "movedTowns": 18,
+   "ex": [
+    "dp-town-28: true -> false",
+    "dp-town-77: true -> false",
+    "dp-town-84: true -> false",
+    "dp-town-142: true -> false"
+   ]
+  },
+  "decider": {
+   "movedTowns": 2,
+   "ex": [
+    "dp-city-76: null -> 0",
+    "dp-city-113: null -> 0"
+   ]
+  },
+  "circumstances": {
+   "movedTowns": 6,
+   "ex": [
+    "dp-town-17: [\"craft_led\"] -> []",
+    "dp-town-43: [\"craft_led\"] -> []",
+    "dp-town-62: [\"craft_led\"] -> []",
+    "dp-town-123: [\"craft_led\",\"trade_wealth\"] -> [\"trade_wealth\"]"
+   ]
+  },
+  "holder": {
+   "ownerMoved": 71,
+   "readerMoved": 71,
+   "ex": [
+    "dp-thorp-21: {\"kind\":\"noble\",\"rule\":\"R5\",\"refused\":false,\"holder\":null} -> {\"kind\":\"government\",\"rule\":\"R4\",\"refused\":false,\"holder\":null}",
+    "dp-thorp-29: {\"kind\":\"noble\",\"rule\":\"R5\",\"refused\":false,\"holder\":null} -> {\"kind\":\"government\",\"rule\":\"R4\",\"refused\":false,\"holder\":null}",
+    "dp-thorp-39: {\"kind\":\"noble\",\"rule\":\"R5\",\"refused\":false,\"holder\":null} -> {\"kind\":\"government\",\"rule\":\"R4\",\"refused\":false,\"holder\":null}",
+    "dp-thorp-45: {\"kind\":\"noble\",\"rule\":\"R5\",\"refused\":false,\"holder\":null} -> {\"kind\":\"government\",\"rule\":\"R4\",\"refused\":false,\"holder\":null}",
+    "dp-thorp-59: {\"kind\":\"noble\",\"rule\":\"R5\",\"refused\":false,\"holder\":null} -> {\"kind\":\"government\",\"rule\":\"R4\",\"refused\":false,\"holder\":null}",
+    "dp-thorp-92: {\"kind\":\"noble\",\"rule\":\"R5\",\"refused\":false,\"holder\":null} -> {\"kind\":\"government\",\"rule\":\"R4\",\"refused\":false,\"holder\":null}"
+   ]
+  },
+  "office": {
+   "townsFire": 497,
+   "moved": 0
+  },
+  "pua": {
+   "bareDecimalNames": 0,
+   "homesWithRange": 0
+  },
+  "k28": {
+   "towns": 553,
+   "byKind": {
+    "power": 309,
+    "person first": 655,
+    "person surname": 640,
+    "house": 168
+   },
+   "topWords": [
+    [
+     "Council",
+     111
+    ],
+    [
+     "Elder",
+     45
+    ],
+    [
+     "Merchant",
+     37
+    ],
+    [
+     "Town",
+     35
+    ],
+    [
+     "Grand",
+     32
+    ],
+    [
+     "Guild",
+     24
+    ],
+    [
+     "City",
+     19
+    ],
+    [
+     "Mayor",
+     18
+    ],
+    [
+     "Governorship",
+     15
+    ],
+    [
+     "Oligarchy",
+     12
+    ],
+    [
+     "Authority",
+     10
+    ],
+    [
+     "Ducal",
+     10
+    ],
+    [
+     "Household",
+     9
+    ],
+    [
+     "Consortium",
+     9
+    ],
+    [
+     "Feudal",
+     8
+    ],
+    [
+     "Li",
+     8
+    ],
+    [
+     "State",
+     8
+    ],
+    [
+     "al-Qadir",
+     7
+    ],
+    [
+     "Quarantine",
+     7
+    ],
+    [
+     "Noble",
+     7
+    ],
+    [
+     "al-Farabi",
+     6
+    ],
+    [
+     "Religious",
+     6
+    ],
+    [
+     "Authorities",
+     6
+    ],
+    [
+     "Daily",
+     6
+    ],
+    [
+     "Stewardship",
+     5
+    ]
+   ]
+  }
+ },
+ "V": {
+  "towns": 900,
+  "errors": 0,
+  "powers": 3208,
+  "renamed": 3208,
+  "crisisCast": {
+   "firesPowers": 9,
+   "movedPowers": 9,
+   "firesMoved": 9,
+   "ex": [
+    "dp-thorp-1: Occupation Authority: true -> false",
+    "dp-thorp-53: Occupation Authority: true -> false",
+    "dp-thorp-132: Occupation Authority: true -> false",
+    "dp-village-67: Occupation Authority: true -> false"
+   ]
+  },
+  "powerStrata": {
+   "firesPowers": 9,
+   "movedPowers": 9,
+   "firesMoved": 9,
+   "ex": [
+    "dp-thorp-1: Occupation Authority: true -> false",
+    "dp-thorp-53: Occupation Authority: true -> false",
+    "dp-thorp-132: Occupation Authority: true -> false",
+    "dp-village-67: Occupation Authority: true -> false"
+   ]
+  },
+  "powerSupport": {
+   "firesPowers": 207,
+   "movedPowers": 207,
+   "firesMoved": 207,
+   "ex": [
+    "dp-village-21: Craft Guilds: \"craft\" -> \"merchant\"",
+    "dp-village-58: Craft Guilds: \"craft\" -> \"merchant\"",
+    "dp-village-82: Craft Guilds: \"craft\" -> \"merchant\"",
+    "dp-village-91: Craft Guilds: \"craft\" -> \"merchant\""
+   ]
+  },
+  "allegiance": {
+   "firesPowers": 128,
+   "movedPowers": 0,
+   "firesMoved": 0,
+   "ex": []
+  },
+  "seatTable": {
+   "firesPowers": 207,
+   "movedPowers": 207,
+   "firesMoved": 207,
+   "ex": [
+    "dp-village-21: Craft Guilds: \"craft\" -> \"merchant\"",
+    "dp-village-58: Craft Guilds: \"craft\" -> \"merchant\"",
+    "dp-village-82: Craft Guilds: \"craft\" -> \"merchant\"",
+    "dp-village-91: Craft Guilds: \"craft\" -> \"merchant\""
+   ]
+  },
+  "thievesGuild": {
+   "firesPowers": 141,
+   "movedPowers": 148,
+   "firesMoved": 141,
+   "ex": [
+    "dp-hamlet-141: Thieves' Guild: true -> false",
+    "dp-town-0: Thieves' Guild: true -> false",
+    "dp-town-7: Thieves' Guild: true -> false",
+    "dp-town-9: Thieves' Guild: true -> false"
+   ]
+  },
+  "seatCircumstances": {
+   "firesPowers": 14,
+   "movedPowers": 14,
+   "firesMoved": 14,
+   "ex": [
+    "dp-hamlet-136: Creditor's Representative: true -> false",
+    "dp-village-2: Creditor's Representative: true -> false",
+    "dp-village-92: Creditor's Representative: true -> false",
+    "dp-town-23: Creditor's Representative: true -> false"
+   ]
+  },
+  "crimeSignal": {
+   "townsFire": 128,
+   "firesPowers": 128,
+   "movedTowns": 95,
+   "ex": [
+    "dp-hamlet-141: true -> false",
+    "dp-town-0: true -> false",
+    "dp-town-7: true -> false",
+    "dp-town-9: true -> false"
+   ]
+  },
+  "decider": {
+   "movedTowns": 10,
+   "ex": [
+    "dp-thorp-1: 1 -> null",
+    "dp-thorp-53: 1 -> null",
+    "dp-thorp-132: 1 -> null",
+    "dp-village-67: 1 -> null"
+   ]
+  },
+  "circumstances": {
+   "movedTowns": 13,
+   "ex": [
+    "dp-town-2: [\"craft_led\",\"trade_wealth\"] -> [\"trade_wealth\"]",
+    "dp-town-36: [\"craft_led\"] -> []",
+    "dp-town-40: [\"craft_led\"] -> []",
+    "dp-town-43: [\"craft_led\",\"martial_pressure\"] -> [\"martial_pressure\"]"
+   ]
+  },
+  "holder": {
+   "ownerMoved": 53,
+   "readerMoved": 53,
+   "ex": [
+    "dp-thorp-15: {\"kind\":\"noble\",\"rule\":\"R5\",\"refused\":false,\"holder\":null} -> {\"kind\":\"government\",\"rule\":\"R4\",\"refused\":false,\"holder\":null}",
+    "dp-thorp-21: {\"kind\":\"noble\",\"rule\":\"R5\",\"refused\":false,\"holder\":null} -> {\"kind\":\"government\",\"rule\":\"R4\",\"refused\":false,\"holder\":null}",
+    "dp-thorp-30: {\"kind\":\"noble\",\"rule\":\"R5\",\"refused\":false,\"holder\":null} -> {\"kind\":\"government\",\"rule\":\"R4\",\"refused\":false,\"holder\":null}",
+    "dp-thorp-39: {\"kind\":\"noble\",\"rule\":\"R5\",\"refused\":false,\"holder\":null} -> {\"kind\":\"government\",\"rule\":\"R4\",\"refused\":false,\"holder\":null}",
+    "dp-thorp-58: {\"kind\":\"noble\",\"rule\":\"R5\",\"refused\":false,\"holder\":null} -> {\"kind\":\"government\",\"rule\":\"R4\",\"refused\":false,\"holder\":null}",
+    "dp-thorp-59: {\"kind\":\"noble\",\"rule\":\"R5\",\"refused\":false,\"holder\":null} -> {\"kind\":\"government\",\"rule\":\"R4\",\"refused\":false,\"holder\":null}"
+   ]
+  },
+  "office": {
+   "townsFire": 444,
+   "moved": 0
+  },
+  "pua": {
+   "bareDecimalNames": 0,
+   "homesWithRange": 0
+  },
+  "k28": {
+   "towns": 531,
+   "byKind": {
+    "house": 146,
+    "power": 311,
+    "person first": 629,
+    "person surname": 597
+   },
+   "topWords": [
+    [
+     "Council",
+     122
+    ],
+    [
+     "Elder",
+     39
+    ],
+    [
+     "Merchant",
+     38
+    ],
+    [
+     "Guild",
+     29
+    ],
+    [
+     "Grand",
+     23
+    ],
+    [
+     "Household",
+     17
+    ],
+    [
+     "Military",
+     11
+    ],
+    [
+     "City",
+     11
+    ],
+    [
+     "Consortium",
+     11
+    ],
+    [
+     "Governorship",
+     10
+    ],
+    [
+     "Arcane",
+     9
+    ],
+    [
+     "Syndics",
+     9
+    ],
+    [
+     "Wu",
+     7
+    ],
+    [
+     "Aldermen",
+     7
+    ],
+    [
+     "State",
+     7
+    ],
+    [
+     "Senate",
+     7
+    ],
+    [
+     "Oligarchy",
+     7
+    ],
+    [
+     "Li",
+     6
+    ],
+    [
+     "Town",
+     6
+    ],
+    [
+     "Ducal",
+     6
+    ],
+    [
+     "Basu",
+     5
+    ],
+    [
+     "Rashid",
+     5
+    ],
+    [
+     "Chan",
+     5
+    ],
+    [
+     "Bryennios",
+     5
+    ],
+    [
+     "Craft",
+     5
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,90 @@
+/** @vitest-environment node */
+// SCRATCH (VOICES-ENGINE, never committed): birth each plan row, plan it, and REBUILD each card's draw as the plan does
+// (the pool of lawful, unexcluded, unspent people who could say a line, in tier order), as voicesRulesHeld's `draws`.
+// One JSON line a town. env: PLAN, FROM, TO, OUT.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+it('probeJ', async () => {
+  const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+  const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+  const vp = await import('../../src/domain/voices/voicePlan.js');
+  const { isLawfulSpeaker } = await import('../../src/domain/voices/cardsOf.js');
+  const { cardAdmits } = await import('../../src/domain/voices/cardWords.js');
+  const { SAID_LINES } = await import('../../src/data/voices/saidLines.js');
+  const { VOICES_TUNING } = await import('../../src/domain/voices/voicesTuning.js');
+  const { declarationAdmits, declarationOf } = await import('../../src/domain/facts/factVocabulary.js');
+  const { factsOf } = await import('../../src/domain/facts/factsOf.js');
+  const { rankRendezvous } = await import('../../src/kernel/proseHash.js');
+  await dens.loadGenerationLawPayloads();
+  const STAGES = ['no line of the pool takes this mouth', 'no version in this temper', 'a card word refuses', 'a slot the card cannot fill', 'the record refuses a need', 'every line it could say was taken'];
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8')).slice(Number(process.env.FROM || 0), Number(process.env.TO || 1e9));
+  for (const row of plan) {
+    let line;
+    try {
+      const s = pipe.generateSettlementPipeline(dens.birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const p = vp.voicePlanOf(s, { audience: vp.OWNER_AUDIENCE });
+      const ctx = /** @type {any} */ (p.cards).context;
+      const facts = factsOf(s);
+      const key = vp.pickKeyOf(s);
+      const npcById = new Map((s.npcs || []).map((n) => [String(n.id), n]));
+      /** the furthest stage a person reaches on a card's lines, and the needs refused @returns {{ stage: number, refused: string[], mouths: string[] }} */
+      const reach = (c, n, tier0, taken) => {
+        let stage = 0; const refused = new Set(); const mouths = new Set();
+        for (const l of c.pools.flatMap((x) => SAID_LINES[x] || [])) {
+          for (const t of l.speaker || []) if (vp.speakerAdmits([t], n, c, ctx, tier0)) mouths.add(t);
+          if (!vp.speakerAdmits(l.speaker || [], n, c, ctx, tier0)) continue;
+          stage = Math.max(stage, 1);
+          const v = l.versions[vp.temperOf(n)];
+          if (l.ineligible || !v || v.ineligible) continue;
+          stage = Math.max(stage, 2);
+          if (!cardAdmits(v, c)) continue;
+          stage = Math.max(stage, 3);
+          if (vp.filled(v.text, c.fill) === null) continue;
+          stage = Math.max(stage, 4);
+          const d = declarationAdmits(declarationOf({ needs: [...(l.needs || []), ...(v.needs || [])], excludes: [...(l.excludes || []), ...(v.excludes || [])], crisis: [...(l.crisis || []), ...(v.crisis || [])] }), facts);
+          if (!d.admitted) { for (const r of d.refused || []) refused.add(String(r)); continue; }
+          stage = Math.max(stage, 5);
+          if (taken.has(l.id)) continue;
+          stage = 6;
+        }
+        return { stage, refused: [...refused], mouths: [...mouths] };
+      };
+      const spoken = new Map(); const tempersOn = new Map(); const taken = new Set(); const draws = [];
+      const liarKey = [...p.quotes].find(([, q]) => q.liar)?.[0];
+      if (liarKey) spoken.set(String(p.speakers.get(liarKey)), VOICES_TUNING.personCap);
+      for (const k of p.order) {
+        const c = p.cards.find((x) => `${x.kind}:${x.id}` === k);
+        const id = String(p.speakers.get(k));
+        const tempers = tempersOn.get(c.tab) || new Set(); tempersOn.set(c.tab, tempers);
+        if (k !== liarKey) {
+          const blind = []; const seen = new Set();
+          c.tiers.forEach((people, t) => {
+            rankRendezvous(people.filter((n) => isLawfulSpeaker(n)), `${key}::voices.who::${c.kind}:${c.id}`, (n) => String(n.id)).forEach((n, r) => {
+              const nid = String(n.id);
+              if (seen.has(nid) || c.exclude.has(nid) || (spoken.get(nid) || 0) >= VOICES_TUNING.personCap) return;
+              seen.add(nid);
+              blind.push({ id: nid, tier: t, rank: r, temper: vp.temperOf(n), heard: tempers.has(vp.temperOf(n)), ...reach(c, n, t === 0, new Set()) });
+            });
+          });
+          blind.sort((a, b) => (a.tier - b.tier) || (Number(a.heard) - Number(b.heard)) || (a.rank - b.rank));
+          const could = blind.filter((x) => x.stage >= 5);
+          const chosen = blind.find((x) => x.id === id) || null;
+          draws.push({ k, tab: c.tab, pools: c.pools, state: c.state, outcome: p.outcome.get(k), chosen: chosen && { id, tier: chosen.tier, temper: chosen.temper, heard: chosen.heard },
+            minTier: could.length ? Math.min(...could.map((x) => x.tier)) : null, unheardInTier: could.some((x) => x.tier === chosen?.tier && !x.heard),
+            first: blind[0] ? { id: blind[0].id, tier: blind[0].tier, temper: blind[0].temper, stage: STAGES[blind[0].stage] || 'could say a line', refused: blind[0].refused, mouths: blind[0].mouths } : null });
+        }
+        const q = p.quotes.get(k); if (q) taken.add(q.lineId);
+        spoken.set(id, (spoken.get(id) || 0) + 1);
+        tempers.add(vp.temperOf(npcById.get(id)));
+      }
+      line = {
+        seed: row.seed, size: row.size,
+        quotes: [...p.quotes].map(([k, q]) => ({ k, tab: q.tab, lineId: q.lineId, text: q.text, sp: q.speaker.id, name: q.speaker.name, role: q.speaker.role, temper: q.speaker.temper, liar: !!q.liar })),
+        outcome: Object.fromEntries(p.outcome), speakers: Object.fromEntries(p.speakers),
+        cards: p.cards.map((c) => ({ k: `${c.kind}:${c.id}`, kind: c.kind, tab: c.tab, state: c.state, pools: c.pools, label: c.label })),
+        draws,
+      };
+    } catch (e) { line = { seed: row.seed, error: String(e?.stack || e).slice(0, 600) }; }
+    appendFileSync(process.env.OUT, JSON.stringify(line) + '\n');
+  }
+}, 7_200_000);

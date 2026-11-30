@@ -6,6 +6,7 @@
 import { STRESS_POWER_FACES } from '../../data/stressPowerFaces.js';
 import { nameOf } from '../rulingPower.js';
 import { membersByRank } from './membership.js';
+import { dmFaceOf } from '../facts/powerKind.js';
 
 /** The roster's own landed powers (stressFactions.js's succession_void arm lifts exactly these), never a claimant. */
 const LANDED_ROSTER = Object.freeze(['Noble Families', 'Noble Houses', 'Landed Gentry', 'Manor Household']);
@@ -37,13 +38,32 @@ export function stressPowerRowOf(settlement, faction) {
   const name = nameOfRow(f);
   if (!name || f.isGoverning === true) return null;
   const stresses = stressTypesOf(settlement);
-  for (const row of STRESS_POWER_FACES) {
-    if (!stresses.has(row.stress)) continue;
-    if (row.power && row.power === name) return row;
-    if (row.archetype && !LANDED_ROSTER.includes(name) && !f.contestsNiche
-      && f.category === row.archetype) return row;
+  // POINT 124b K3 (A4): a power the DM renamed answers by the rows its old name answered to (`facts/powerKind.js`); K3-2 (7):
+  // the positions are owner-only (`kind.dmFace`), so a served record answers by the new name
+  const stored = dmFaceOf(f);
+  const named = stored ? new Set(stored) : faceRowsOfName(name);
+  for (let i = 0; i < STRESS_POWER_FACES.length; i += 1) {
+    const row = STRESS_POWER_FACES[i];
+    if (!stresses.has(row.stress) || !named.has(i)) continue;
+    if (row.power) return row;
+    if (row.archetype && !f.contestsNiche && f.category === row.archetype) return row;
   }
   return null;
+}
+
+/**
+ * The rows of the faces table a power's NAME answers to, by position: a row naming this power, or a row of a pool-drawn
+ * claimant's archetype where the name is not one of the roster's own landed powers. The name's half of
+ * `stressPowerRowOf`'s match, read alone by the rename's kind writer (`factionRename.js`, POINT 124b K3), which stores it.
+ * @param {string} name @returns {Set<number>}
+ */
+export function faceRowsOfName(name) {
+  /** @type {Set<number>} */
+  const rows = new Set();
+  STRESS_POWER_FACES.forEach((row, i) => {
+    if (row.power ? row.power === name : (row.archetype && !LANDED_ROSTER.includes(name))) rows.add(i);
+  });
+  return rows;
 }
 
 /**

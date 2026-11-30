@@ -1,0 +1,15 @@
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+const ROOT = process.argv[2];
+const { scanProseNumericsSource } = await import(join(ROOT, 'tests/helpers/proseNumericsWalk.js'));
+const GEN = new Set(process.argv.slice(3));
+const walk = (d, o = []) => { for (const e of readdirSync(d)) { const a = join(d, e); if (statSync(a).isDirectory()) walk(a, o); else if (/\.(?:js|jsx)$/.test(e)) { const r = relative(ROOT, a); if (!GEN.has(r)) o.push(a); } } return o; };
+const hits = [];
+for (const a of walk(join(ROOT, 'src')).sort()) hits.push(...scanProseNumericsSource({ source: readFileSync(a, 'utf8'), path: relative(ROOT, a) }).hits);
+const base = JSON.parse(readFileSync(join(ROOT, 'tests/lint/.prose-numerics-baseline.json'), 'utf8'));
+const key = (h) => `${h.path}|${h.line}|${h.category}|${h.snippet}`;
+const bk = new Set(base.map(key)), lk = new Set(hits.map(key));
+console.log('live', hits.length, 'base', base.length);
+for (const h of hits) if (!bk.has(key(h))) console.log('+', key(h));
+for (const h of base) if (!lk.has(key(h))) console.log('-', key(h));
+if (process.env.PN_WRITE === '1') { (await import('node:fs')).writeFileSync(join(ROOT, 'tests/lint/.prose-numerics-baseline.json'), JSON.stringify(hits, null, 2) + '\n'); console.log('written'); }

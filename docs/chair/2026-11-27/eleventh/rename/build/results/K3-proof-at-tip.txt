@@ -1,0 +1,197 @@
+== C {
+ "births": 300,
+ "errors": 0,
+ "skip": 0,
+ "bornKinds": 0,
+ "baseRows": 0,
+ "bornShaMoved": 0,
+ "neverRenamedOwnerMoved": 0,
+ "neverRenamedShareMoved": 0,
+ "renamed": 300,
+ "notChanged": 0,
+ "verdictMoved": {
+  "owner": 0,
+  "served": 0,
+  "second": 0,
+  "back": 0
+ },
+ "byField": {},
+ "labelAloneMoved": 300,
+ "labelAloneByField": {
+  "ruler": 300,
+  "body": 76,
+  "hook": 76
+ },
+ "noKind": 0,
+ "noKindServed": 0,
+ "kindHoldsOld": 0,
+ "servedHoldsOld": 0,
+ "kind2Differs": 0,
+ "kindBackDiffers": 0,
+ "ownerPagesMoved": 0,
+ "ownerLinesMoved": 0,
+ "ownerByView": {},
+ "sharePagesMoved": 0,
+ "shareLinesMoved": 0,
+ "shareByView": {},
+ "backPagesNotSame": 33,
+ "backRecordNotSame": 33,
+ "coups": 133,
+ "coupErrors": 0,
+ "coupSeatKeptKind": 0,
+ "coupRulerNotLabel": 0,
+ "coupDemotedKinds": 0,
+ "bySize": {
+  "thorp": {
+   "n": 100,
+   "verdictMoved": 0,
+   "labelAloneMoved": 100,
+   "ownerPagesMoved": 0
+  },
+  "hamlet": {
+   "n": 100,
+   "verdictMoved": 0,
+   "labelAloneMoved": 100,
+   "ownerPagesMoved": 0
+  },
+  "village": {
+   "n": 100,
+   "verdictMoved": 0,
+   "labelAloneMoved": 100,
+   "ownerPagesMoved": 0
+  }
+ }
+}
+  verdict examples:
+   
+  line examples:
+   dp-thorp-3 back {"Summary/Overview":{"gone":["Elder CouncilPopular candidate"],"came":["The Elder CouncilPopular candidate"]},"World/History":{"gone":["Elder CouncilPopular candidate"],"came":["The Elder CouncilPopular candidate"]}}
+   dp-thorp-7 back {"Summary/Overview":{"gone":["Elder CouncilReformersComplicit beneficiaries"],"came":["The Elder CouncilReformersComplicit beneficiaries"]},"World/History":{"gone":["Elder CouncilReformersComplicit beneficiaries"],"came":["The Elder CouncilReformersComplicit beneficiaries"]}}
+   dp-thorp-14 back {"Summary/Overview":{"gone":["Elder CouncilPopular candidate"],"came":["The Elder CouncilPopular candidate"]},"World/History":{"gone":["Elder CouncilPopular candidate"],"came":["The Elder CouncilPopular candidate"]}}
+   dp-thorp-33 back {"Summary/Overview":{"gone":["Household CouncilPopular candidatethe merchant class"],"came":["The Household CouncilPopular candidatethe merchant class"]},"World/History":{"gone":["Household CouncilPopular candidatethe merchant class"],"came":["The Household CouncilPopular candidatethe merchant class
+   dp-thorp-41 back {"Summary/Overview":{"gone":["Elder CouncilPopular candidatethe merchant class"],"came":["The Elder CouncilPopular candidatethe merchant class"]},"World/History":{"gone":["Elder CouncilPopular candidatethe merchant class"],"came":["The Elder CouncilPopular candidatethe merchant class"]}}
+   dp-thorp-47 back {"Summary/Overview":{"gone":["Household CouncilReformersComplicit beneficiaries"],"came":["The Household CouncilReformersComplicit beneficiaries"]},"World/History":{"gone":["Household CouncilReformersComplicit beneficiaries"],"came":["The Household CouncilReformersComplicit beneficiaries"]}}
+   dp-thorp-48 back {"Summary/Overview":{"gone":["Elder CouncilPopular candidatethe merchant class"],"came":["The Elder CouncilPopular candidatethe merchant class"]},"World/History":{"gone":["Elder CouncilPopular candidatethe merchant class"],"came":["The Elder CouncilPopular candidatethe merchant class"]}}
+   dp-thorp-68 back {"Summary/Overview":{"gone":["Elder CouncilReformersComplicit beneficiaries"],"came":["The Elder CouncilReformersComplicit beneficiaries"]},"World/History":{"gone":["Elder CouncilReformersComplicit beneficiaries"],"came":["The Elder CouncilReformersComplicit beneficiaries"]}}
+   dp-thorp-76 back {"Summary/Overview":{"gone":["Elder CouncilPopular candidatethe merchant class"],"came":["The Elder CouncilPopular candidatethe merchant class"]},"World/History":{"gone":["Elder CouncilPopular candidatethe merchant class"],"came":["The Elder CouncilPopular candidatethe merchant class"]}}
+   dp-thorp-79 back {"Summary/Overview":{"gone":["Household CouncilReformersComplicit beneficiaries"],"came":["The Household CouncilReformersComplicit beneficiaries"]},"World/History":{"gone":["Household CouncilReformersComplicit beneficiaries"],"came":["The Household CouncilReformersComplicit beneficiaries"]}}
+   dp-thorp-92 back {"Summary/Overview":{"gone":["Feudal StewardshipReformersComplicit beneficiaries"],"came":["The Feudal StewardshipReformersComplicit beneficiaries"]},"World/History":{"gone":["Feudal StewardshipReformersComplicit beneficiaries"],"came":["The Feudal StewardshipReformersComplicit beneficiaries"]}}
+   dp-hamlet-0 back {"Summary/Overview":{"gone":["Elder CouncilReformersComplicit beneficiaries"],"came":["The Elder CouncilReformersComplicit beneficiaries"]},"World/History":{"gone":["Elder CouncilReformersComplicit beneficiaries"],"came":["The Elder CouncilReformersComplicit beneficiaries"]}}
+   dp-hamlet-2 back {"Summary/Overview":{"gone":["Headman's AuthorityPopular candidateThe Highborn Circle"],"came":["The Headman's AuthorityPopular candidateThe Highborn Circle"]},"World/History":{"gone":["Headman's AuthorityPopular candidateThe Highborn Circle"],"came":["The Headman's AuthorityPopular candidateThe Hig
+   dp-hamlet-18 back {"Summary/Overview":{"gone":["Elder CouncilPopular candidate"],"came":["The Elder CouncilPopular candidate"]},"World/History":{"gone":["Elder CouncilPopular candidate"],"came":["The Elder CouncilPopular candidate"]}}
+== V {
+ "births": 300,
+ "errors": 0,
+ "skip": 0,
+ "bornKinds": 0,
+ "baseRows": 0,
+ "bornShaMoved": 0,
+ "neverRenamedOwnerMoved": 0,
+ "neverRenamedShareMoved": 0,
+ "renamed": 300,
+ "notChanged": 0,
+ "verdictMoved": {
+  "owner": 0,
+  "served": 0,
+  "second": 0,
+  "back": 0
+ },
+ "byField": {},
+ "labelAloneMoved": 300,
+ "labelAloneByField": {
+  "ruler": 300,
+  "body": 63,
+  "hook": 63
+ },
+ "noKind": 0,
+ "noKindServed": 0,
+ "kindHoldsOld": 0,
+ "servedHoldsOld": 0,
+ "kind2Differs": 0,
+ "kindBackDiffers": 0,
+ "ownerPagesMoved": 7,
+ "ownerLinesMoved": 26,
+ "ownerByView": {
+  "World/NPCs": 10,
+  "Summary/Plot Hooks": 4,
+  "Foundry/Tonight": 4,
+  "Foundry/Plot Hooks": 4,
+  "Tonight/sheet": 4
+ },
+ "sharePagesMoved": 5,
+ "shareLinesMoved": 10,
+ "shareByView": {
+  "World/NPCs": 10
+ },
+ "backPagesNotSame": 27,
+ "backRecordNotSame": 27,
+ "coups": 113,
+ "coupErrors": 0,
+ "coupSeatKeptKind": 0,
+ "coupRulerNotLabel": 0,
+ "coupDemotedKinds": 0,
+ "bySize": {
+  "thorp": {
+   "n": 100,
+   "verdictMoved": 0,
+   "labelAloneMoved": 100,
+   "ownerPagesMoved": 3
+  },
+  "hamlet": {
+   "n": 100,
+   "verdictMoved": 0,
+   "labelAloneMoved": 100,
+   "ownerPagesMoved": 3
+  },
+  "village": {
+   "n": 100,
+   "verdictMoved": 0,
+   "labelAloneMoved": 100,
+   "ownerPagesMoved": 1
+  }
+ }
+}
+  verdict examples:
+   
+  line examples:
+   dp-thorp-2 owner World/NPCs GONE Elder
+   dp-thorp-2 owner World/NPCs CAME Head of the Household
+   dp-thorp-2 share World/NPCs GONE Elder
+   dp-thorp-2 share World/NPCs CAME Head of the Household
+   dp-thorp-3 back {"Summary/Overview":{"gone":["Elder CouncilPopular candidate"],"came":["The Elder CouncilPopular candidate"]},"World/History":{"gone":["Elder CouncilPopular candidate"],"came":["The Elder CouncilPopular candidate"]}}
+   dp-thorp-5 back {"Summary/Overview":{"gone":["Elder CouncilReformersComplicit beneficiaries"],"came":["The Elder CouncilReformersComplicit beneficiaries"]},"World/History":{"gone":["Elder CouncilReformersComplicit beneficiaries"],"came":["The Elder CouncilReformersComplicit beneficiaries"]}}
+   dp-thorp-20 owner World/NPCs GONE Elder
+   dp-thorp-20 owner World/NPCs CAME Head of the Household
+   dp-thorp-20 share World/NPCs GONE Elder
+   dp-thorp-20 share World/NPCs CAME Head of the Household
+   dp-thorp-25 back {"Summary/Overview":{"gone":["Elder CouncilReformersComplicit beneficiaries"],"came":["The Elder CouncilReformersComplicit beneficiaries"]},"World/History":{"gone":["Elder CouncilReformersComplicit beneficiaries"],"came":["The Elder CouncilReformersComplicit beneficiaries"]}}
+   dp-thorp-47 back {"Summary/Overview":{"gone":["Elder CouncilReformersComplicit beneficiaries"],"came":["The Elder CouncilReformersComplicit beneficiaries"]},"World/History":{"gone":["Elder CouncilReformersComplicit beneficiaries"],"came":["The Elder CouncilReformersComplicit beneficiaries"]}}
+   dp-thorp-57 back {"Summary/Overview":{"gone":["Household CouncilReformersComplicit beneficiaries"],"came":["The Household CouncilReformersComplicit beneficiaries"]},"World/History":{"gone":["Household CouncilReformersComplicit beneficiaries"],"came":["The Household CouncilReformersComplicit beneficiaries"]}}
+   dp-thorp-68 owner World/NPCs GONE Elder
+   dp-thorp-68 owner World/NPCs CAME Head of the Household
+   dp-thorp-68 share World/NPCs GONE Elder
+   dp-thorp-68 share World/NPCs CAME Head of the Household
+   dp-hamlet-25 owner World/NPCs GONE Elder
+   dp-hamlet-25 owner World/NPCs CAME Head of the Household
+   dp-hamlet-25 share World/NPCs GONE Elder
+   dp-hamlet-25 share World/NPCs CAME Head of the Household
+   dp-hamlet-83 owner Summary/Plot Hooks GONE The Merchant Guilds have started keeping their own account of authority over military conscription lists, and they no longer agree with the Elder Council's about what hap
+   dp-hamlet-83 owner Summary/Plot Hooks CAME Somebody acting for §N overstepped badly over authority over military conscription lists, and the Merchant Guilds are holding the proof back for a better moment.
+   dp-hamlet-83 owner Foundry/Tonight GONE - The Merchant Guilds have started keeping their own account of authority over military conscription lists, and they no longer agree with the Elder Council's about what h
+   dp-hamlet-83 owner Foundry/Tonight CAME - Somebody acting for §N overstepped badly over authority over military conscription lists, and the Merchant Guilds are holding the proof back for a better moment. *(§N v
+   dp-hamlet-83 owner Foundry/Plot Hooks GONE - The Merchant Guilds have started keeping their own account of authority over military conscription lists, and they no longer agree with the Elder Council's about what h
+   dp-hamlet-83 owner Foundry/Plot Hooks CAME - Somebody acting for §N overstepped badly over authority over military conscription lists, and the Merchant Guilds are holding the proof back for a better moment. *(§N v
+   dp-hamlet-83 owner Tonight/sheet GONE The Merchant Guilds have started keeping their own account of authority over military conscription lists, and they no longer agree with the Elder Council's about what hap
+   dp-hamlet-83 owner Tonight/sheet CAME Somebody acting for §N overstepped badly over authority over military conscription lists, and the Merchant Guilds are holding the proof back for a better moment.
+   dp-hamlet-86 owner World/NPCs GONE Elder
+   dp-hamlet-86 owner World/NPCs CAME Head of the Household
+   dp-hamlet-86 share World/NPCs GONE Elder
+   dp-hamlet-86 share World/NPCs CAME Head of the Household
+   dp-village-30 owner Summary/Plot Hooks GONE A ruling on control of the requisition enforcement apparatus went the Religious Authorities' way, and the Elder Council has simply carried on as though it did not.
+   dp-village-30 owner Summary/Plot Hooks CAME The Religious Authorities have taken someone into custody over control of the requisition enforcement apparatus, and §N has sent people to take them back.
+   dp-village-30 owner Foundry/Tonight GONE - A ruling on control of the requisition enforcement apparatus went the Religious Authorities' way, and the Elder Council has simply carried on as though it did not. *(Re
+   dp-village-30 owner Foundry/Tonight CAME - The Religious Authorities have taken someone into custody over control of the requisition enforcement apparatus, and §N has sent people to take them back. *(Religious A
+   dp-village-30 owner Foundry/Plot Hooks GONE - A ruling on control of the requisition enforcement apparatus went the Religious Authorities' way, and the Elder Council has simply carried on as though it did not. *(Re
+   dp-village-30 owner Foundry/Plot Hooks CAME - The Religious Authorities have taken someone into custody over control of the requisition enforcement apparatus, and §N has sent people to take them back. *(Religious A
+   dp-village-30 owner Tonight/sheet GONE A ruling on control of the requisition enforcement apparatus went the Religious Authorities' way, and the Elder Council has simply carried on as though it did not.
+   dp-village-30 owner Tonight/sheet CAME The Religious Authorities have taken someone into custody over control of the requisition enforcement apparatus, and §N has sent people to take them back.

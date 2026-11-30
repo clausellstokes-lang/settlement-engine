@@ -6,15 +6,14 @@
 import { caretakerFormOf, cardOfficeOf } from './cardPowers.js';
 import { nameHoldsRole } from './nameHoldsRole.js'; // point 124c K10: a name that already holds its role
 import { cardHonorificOf, faceNameOf } from './cardDoor.js';
-import { keeperHonorificOf, seatKeeperOf } from './seatKeeper.js';
-import { governingFactionOf, nameOf } from '../rulingPower.js';
+import { governmentOf, keeperHonorificOf, seatKeeperOf } from './seatKeeper.js';
 import { OFFICE_WORDS } from '../../data/officeTitles.js';
 
 /** @typedef {import('../rulingPower.js').RulingPowerSettlement} RulingPowerSettlement */
 /** @typedef {import('./seatKeeper.js').KeeperCard} KeeperCard */
 
 /** @param {unknown} settlement @returns {string | null} */
-const governmentOf = (settlement) => nameOf(governingFactionOf(/** @type {RulingPowerSettlement | null} */ (settlement))) || null;
+// R2: the caretaker's word reads the seat's form through seatKeeper.js :: governmentOf (the stored `household` first)
 
 /**
  * The card's honorific row as the page prints it: the keeper of an empty seat whose office is its own face's prints

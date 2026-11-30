@@ -17,11 +17,14 @@
  */
 
 import { isCriminalInstitution } from './corruption.js';
+import { dmKindOf } from './facts/powerKind.js'; // POINT 124b K3-2 (6): the owner-only thieves' guild verdict
 
 /**
  * @typedef {object} CrimeSignal
  * @property {boolean} present  a criminal faction or a criminal house exists
  * @property {string[]} powerNames the criminal powers' names, roster order (TAIL-CLOSE-SRC-4: the field says what it holds; it was `factions`, the legacy NPC grouping's name)
+ * @property {boolean} [storedGuild] POINT 124b K3-2 (6): a renamed criminal power's stored verdict says thieves' guild
+ * @property {string[]} [unstoredNames] the criminal powers' names that hold no stored verdict (the name test reads only these)
  * @property {string[]} houses   the criminal houses' names, estate order @property {boolean} seated a criminal power holds a seat on the roster (TAIL-CLOSE-SRC-2: the safety profile's roster lines ask it; one line, so no cited line moves)
  */
 
@@ -37,13 +40,15 @@ import { isCriminalInstitution } from './corruption.js';
 export function crimeSignalOf(lists) {
   const seats = Array.isArray(lists?.seats) ? lists.seats : [];
   const estate = Array.isArray(lists?.estate) ? lists.estate : [];
-  const powerNames = seats
-    .filter((seat) => seat?.category === 'criminal')
-    .map((seat) => String(seat?.faction ?? seat?.name ?? ''));
+  const criminalSeats = seats.filter((seat) => seat?.category === 'criminal');
+  const powerNames = criminalSeats.map((seat) => String(seat?.faction ?? seat?.name ?? ''));
+  // POINT 124b K3-2 (6): a criminal power the DM renamed answers by its stored verdict (`dmKind.thievesGuild`), not its new name
+  const storedGuild = criminalSeats.some((seat) => dmKindOf(seat)?.thievesGuild === true);
+  const unstoredNames = criminalSeats.filter((seat) => typeof dmKindOf(seat)?.thievesGuild !== 'boolean').map((seat) => String(seat?.faction ?? seat?.name ?? ''));
   const houses = estate
     .filter((inst) => isCriminalInstitution(/** @type {Parameters<typeof isCriminalInstitution>[0]} */ (inst)))
     .map((inst) => String(/** @type {{ name?: unknown }} */ (inst).name ?? ''));
-  return { present: powerNames.length > 0 || houses.length > 0, powerNames, houses, seated: powerNames.length > 0 };
+  return { present: powerNames.length > 0 || houses.length > 0, powerNames, houses, seated: powerNames.length > 0, storedGuild, unstoredNames };
 }
 
 /** A thieves' or criminal guild, with or without the article and the apostrophe. */
@@ -82,7 +87,9 @@ export function withoutCriminalGuild(text) {
  * @returns {boolean}
  */
 export function crimeHasThievesGuild(signal, crimeFaction = null) {
-  const named = [crimeFaction, ...(signal?.powerNames || []), ...(signal?.houses || [])];
+  if (signal?.storedGuild) return true; // POINT 124b K3-2 (6): the stored verdict first
+  const renamed = new Set((signal?.powerNames || []).filter((n) => !(signal?.unstoredNames || signal?.powerNames || []).includes(n)));
+  const named = [renamed.has(String(crimeFaction ?? '')) ? null : crimeFaction, ...(signal?.unstoredNames ?? signal?.powerNames ?? []), ...(signal?.houses || [])];
   return named.some((n) => /thie/i.test(String(n || '')) || namesCriminalGuild({ short: n }));
 }
 

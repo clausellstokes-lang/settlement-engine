@@ -1,0 +1,83 @@
+// K3-2 (4) MEASURE: the eight classifiers K3-2 did not route, on every power of each town renamed by the DM's writer
+// (`applyFactionRenameToSettlement(..., { storeKind: true })`, as renameFactionImpl passes it). Per classifier: the powers
+// (or towns) whose NAME branch fires at birth, and the verdicts that differ after the rename from the town never renamed.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { applyFactionRenameToSettlement } from '../../src/domain/factionRename.js';
+import { nameOf } from '../../src/domain/rulingPower.js';
+import { factionArchetype, FACTION_ARCHETYPES as A } from '../../src/domain/factionArchetypes.js';
+import { crimeSignalOf, crimeHasThievesGuild } from '../../src/domain/crimeSignal.js';
+import { deciderOf } from '../../src/domain/dossier/powerStrata.js';
+import { backingArchetypeOf } from '../../src/domain/dossier/powerSupport.js';
+import { isCriminalPower } from '../../src/domain/people/allegiance.js';
+import { seatCircumstancesOf } from '../../src/domain/seat/seatCircumstances.js';
+import { ownKindOf } from '../../src/domain/seat/seatTable.js';
+import { boughtHallOldNameOfCriminalRow } from '../../src/data/boughtHallNames.js';
+import { holderOf } from '../../src/domain/seat/holderOfSeat.js';
+import { officesOf } from '../../src/domain/facts/officeForms.js';
+const OCC = /occupation|occupying|garrison\s+rule|imperial\s+presence|annex/i; // crisisCast.js:534 (isOccupier, private: its expression)
+const OCC2 = /occupation|occupying|imperial\s+presence|annex/i; // powerStrata.js:547
+const CRIM = /thieves|criminal|gang|smuggl|fence|black\s*market|underworld|assassin|syndicate|racket|shadow|hidden\s*hand/i; // thievesGuild.js:21 (isGuildRow, private)
+const isGuildRow = (f) => { const o = boughtHallOldNameOfCriminalRow(f); return CRIM.test(String(f.faction || f.name || '')) || (o !== null && CRIM.test(o)); };
+const isOccupier = (f) => factionArchetype(f) === A.OCCUPATION || OCC.test(String(f.faction || f.name || ''));
+const WORDS = ['Ar', 'Bel', 'Cor', 'Dun', 'Esk', 'Fal', 'Gar', 'Hol', 'Ith', 'Jor', 'Kel', 'Lun', 'Mor', 'Nar', 'Oss', 'Pel', 'Quor', 'Ryn', 'Sel', 'Tor', 'Ull', 'Vey', 'Wen', 'Yor', 'Zan'];
+const NEW = (i) => `The Ashen Compact of ${WORDS[i % WORDS.length]}${i >= WORDS.length ? WORDS[Math.floor(i / WORDS.length)] : ''}`;
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const facs = (s) => (s.powerStructure?.factions || []).filter(Boolean);
+const perPower = {
+  crisisCast: { fn: isOccupier, fires: (f) => OCC.test(nameOf(f) || '') },
+  powerStrata: { fn: (f) => factionArchetype(f) === 'occupation' || OCC2.test(nameOf(f) || ''), fires: (f) => OCC2.test(nameOf(f) || '') },
+  powerSupport: { fn: backingArchetypeOf, fires: (f) => /craft|artisan/i.test(nameOf(f) || '') },
+  allegiance: { fn: isCriminalPower, fires: (f) => /thie/i.test(nameOf(f) || '') },
+  seatTable: { fn: ownKindOf, fires: (f) => /craft|artisan/i.test(String(f.faction || '')) },
+  thievesGuild: { fn: isGuildRow, fires: (f) => CRIM.test(String(f.faction || f.name || '')) },
+  seatCircumstances: { fn: (f) => /creditor/i.test(nameOf(f) || ''), fires: (f) => /creditor/i.test(nameOf(f) || '') },
+};
+it('k3c8', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const [from, to] = (process.env.RANGE || '0-99999').split('-').map(Number);
+  for (const row of plan.slice(from, to)) {
+    const out = { seed: row.seed, size: row.size };
+    try {
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const r = clone(born);
+      facs(born).forEach((f, i) => { applyFactionRenameToSettlement(r, nameOf(f), NEW(i), { storeKind: true }); });
+      const bf = facs(born); const rf = facs(r);
+      out.powers = bf.length; out.renamed = rf.filter((f, i) => nameOf(f) === NEW(i)).length;
+      for (const [k, c] of Object.entries(perPower)) {
+        let fires = 0, firesMoved = 0, moved = 0; const ex = [];
+        bf.forEach((f, i) => { const a = JSON.stringify(c.fn(f) ?? null); const b = JSON.stringify(c.fn(rf[i]) ?? null); const fi = !!c.fires(f); if (fi) fires += 1; if (a !== b) { moved += 1; if (fi) firesMoved += 1; if (ex.length < 3) ex.push(`${nameOf(f)}: ${a} -> ${b}`); } });
+        out[k] = { fires, moved, firesMoved, ex };
+      }
+      // the town-level reads
+      const g = (s) => crimeHasThievesGuild(crimeSignalOf({ seats: facs(s), estate: s.institutions || [] }));
+      const gFires = facs(born).filter((f) => f.category === 'criminal').some((f) => /thie|criminal guild/i.test(nameOf(f) || ''));
+      out.crimeSignal = { fires: gFires ? 1 : 0, firesPowers: facs(born).filter((f) => f.category === 'criminal' && /thie|criminal guild/i.test(nameOf(f) || '')).length, moved: g(born) !== g(r) ? 1 : 0, ex: [`${g(born)} -> ${g(r)}`] };
+      const dIdx = (s) => { const d = deciderOf(s); return d === null ? null : facs(s).findIndex((f) => nameOf(f) === d); };
+      out.decider = { moved: dIdx(born) !== dIdx(r) ? 1 : 0, ex: [`${dIdx(born)} -> ${dIdx(r)}`] };
+      // K3-3 (b): the seat law's kind (formKindOf of the governing name, else contestKindOf) and the office, owner and reader
+      const hk = (s, audience) => { const h = holderOf(s, { audience }); return JSON.stringify({ kind: h.kind ?? null, rule: h.rule, refused: h.refused, holder: h.holder ? facs(s).indexOf(h.holder) : null }); };
+      out.holder = { owner: hk(born, 'owner') !== hk(r, 'owner') ? 1 : 0, reader: hk(born, 'reader') !== hk(r, 'reader') ? 1 : 0, ex: [hk(born, 'owner'), hk(r, 'owner')] };
+      out.office = { fires: Object.values(officesOf(born)).some(Boolean) ? 1 : 0, moved: JSON.stringify(officesOf(born)) !== JSON.stringify(officesOf(r)) ? 1 : 0 };
+      out.pua = { name: /^[0-9]+$/.test(String(born.name)) ? 1 : 0, homes: [born.arrivalScene, born.pressureSentence].some((t) => typeof t === 'string' && /[-]/u.test(t)) ? 1 : 0 };
+      const sc = (s) => JSON.stringify(seatCircumstancesOf(s));
+      out.circumstances = { moved: sc(born) !== sc(r) ? 1 : 0, ex: [`${sc(born)} -> ${sc(r)}`] };
+      // K2-8 (b): the three homes holding a whole word equal to a WORD of another stored name (case-sensitive, as the cascade)
+      const homes = [born.arrivalScene, born.pressureSentence, ...[born.stress, born.stressors].flatMap((x) => (Array.isArray(x) ? x : x ? [x] : []).map((e) => e?.summary))].filter((t) => typeof t === 'string');
+      const SKIP = new Set(['The', 'A', 'An', 'Of', 'And', 'In', 'On', 'At', 'To', 'For', 'By', 'With', 'From', 'Old', 'New']);
+      const words = (n) => String(n || '').split(/[\s,()\/-]+/u).map((w) => w.replace(/['’]s$/u, '').replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '')).filter((w) => /^\p{Lu}/u.test(w) && !SKIP.has(w) && w !== born.name);
+      const src = [];
+      for (const n of born.npcs || []) { const parts = String(n?.name || '').split(/\s+/).filter(Boolean); if (parts[0]) src.push(['person first', parts[0]]); if (parts.length > 1) src.push(['person surname', parts[parts.length - 1]]); }
+      for (const i of born.institutions || []) for (const w of words(i?.name)) src.push(['house', w]);
+      for (const f of facs(born)) for (const w of words(nameOf(f))) src.push(['power', w]);
+      const esc = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const hits = new Map();
+      for (const [kind, w] of src) { if (!w || w === born.name || hits.has(w)) continue; const re = new RegExp(`(?<![\p{L}\p{N}])${esc(w)}(?![\p{L}\p{N}])`, 'u'); if (homes.some((h) => re.test(h))) hits.set(w, kind); }
+      out.k28 = { homes: homes.length, hits: [...hits].map(([w, k]) => `${k}:${w}`) };
+    } catch (e) { out.err = String(e?.message || e).slice(0, 200); }
+    appendFileSync(process.env.OUT, JSON.stringify(out) + '\n');
+  }
+}, 7_000_000);

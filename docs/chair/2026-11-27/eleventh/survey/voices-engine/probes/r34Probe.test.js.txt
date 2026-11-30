@@ -1,0 +1,27 @@
+/** @vitest-environment node */
+// SCRATCH (VOICES-ENGINE): R3-4. Per town: band, the legitimacy flags, capture, vacancy, the seat cards' states. env: PLAN, OUT.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+it('r34', async () => {
+  const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+  const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+  const vp = await import('../../src/domain/voices/voicePlan.js');
+  const lc = await import('../../src/domain/facts/legitimacyCrisis.js');
+  const sk = await import('../../src/domain/people/seatKeeper.js');
+  const ps = await import('../../src/components/new/tabs/power/PowerStrata.jsx').catch(() => null);
+  await dens.loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  for (const row of plan) {
+    let line;
+    try {
+      const s = pipe.generateSettlementPipeline(dens.birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const p = vp.voicePlanOf(s, { audience: vp.OWNER_AUDIENCE });
+      const ctx = p.cards.context;
+      const L = s.powerStructure?.publicLegitimacy || {};
+      const seats = p.cards.filter((c) => c.kind === 'power' && ctx.seatNames.has(c.power)).map((c) => ({ label: c.label, state: c.state, band: c.band, silent: c.silent }));
+      line = { seed: row.seed, lc: lc.legitimacyCrisisOf(s), ic: L.isContested ?? null, il: L.isLegitimacyCrisis ?? null, cap: s.powerStructure?.criminalCaptureState ?? null,
+        vac: sk.isSeatVacant(s), chip: ps?.rulerRiskOf ? ps.rulerRiskOf(s) : 'n/a', seats };
+    } catch (e) { line = { seed: row.seed, error: String(e?.stack || e).slice(0, 300) }; }
+    appendFileSync(process.env.OUT, JSON.stringify(line) + '\n');
+  }
+}, 7_200_000);

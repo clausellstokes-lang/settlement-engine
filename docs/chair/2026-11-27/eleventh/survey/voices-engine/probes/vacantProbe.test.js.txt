@@ -1,0 +1,21 @@
+/** @vitest-environment node */
+// SCRATCH (VOICES-ENGINE): V-9 (14) proof: per town, whether the seat is vacant, the chip, and the whole plan (quotes,
+// speakers, outcomes) as planProbe writes it. env: PLAN, OUT.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+it('vacant', async () => {
+  const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+  const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+  const vp = await import('../../src/domain/voices/voicePlan.js');
+  const { isSeatVacant } = await import('../../src/domain/people/seatKeeper.js');
+  const { rulerRiskOf } = await import('../../src/components/new/tabs/power/PowerStrata.jsx');
+  await dens.loadGenerationLawPayloads();
+  for (const row of JSON.parse(readFileSync(process.env.PLAN, 'utf8'))) {
+    const s = pipe.generateSettlementPipeline(dens.birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const p = vp.voicePlanOf(s, { audience: 'owner' });
+    appendFileSync(process.env.OUT, JSON.stringify({ seed: row.seed, vacant: isSeatVacant(s), chip: rulerRiskOf(s)?.label ?? null,
+      quotes: [...p.quotes].map(([k, q]) => ({ k, tab: q.tab, lineId: q.lineId, text: q.text, sp: q.speaker.id })),
+      outcome: Object.fromEntries(p.outcome), speakers: Object.fromEntries(p.speakers),
+      share: vp.voicePlanOf(s, { audience: 'reader' }).quotes.size }) + '\n');
+  }
+}, 7200000);

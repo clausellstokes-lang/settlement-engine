@@ -1,0 +1,4 @@
+# births' sha1 (JSON of the born record), every birth of C and V (plan-census, plan-visitor): 912d98302 vs 4a7766e92 (23:18 UTC) and vs 9385512e5 (00:36 UTC on 2026-11-30): 1800 lines each, 0 differences
+C:dp-thorp-0 f5fd3c26294398eb2542509489c6468496fe9e21
+C:dp-thorp-1 c735cc4f8d19afb7b6af8147acfc3d9d4a0868d6
+C:dp-thorp-2 4a192cb2b86e2eb667d96b0094c9c51925356d7a

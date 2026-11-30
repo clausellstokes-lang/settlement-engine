@@ -12,6 +12,8 @@ import { nameHoldsRole } from './nameHoldsRole.js'; // point 124c K10: a name th
 import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { caretakerFormOf, cardOfficeOf } from './cardPowers.js';
 import { honorificOfTitle } from '../../data/faceHonorifics.js';
+import { storedFormOf } from '../facts/powerKind.js';
+import { HOUSEHOLD_FORM } from '../seat/formPatterns.js';
 
 /** @typedef {import('../rulingPower.js').RulingPowerSettlement} RulingPowerSettlement */
 /** The record as the seat's readers read it. @typedef {RulingPowerSettlement & { npcs?: unknown, culturalIdentity?: { key?: string | null } | null }} KeeperSettlement */
@@ -43,7 +45,14 @@ export function seatKeeperOf(settlement) {
 }
 
 /** @param {unknown} settlement @returns {string | null} */
-const governmentOf = (settlement) => nameOf(governingFactionOf(/** @type {RulingPowerSettlement | null} */ (settlement))) || null;
+export function governmentOf(settlement) {
+  const g = governingFactionOf(/** @type {RulingPowerSettlement | null} */ (settlement));
+  // R2 (the chair's ruling of 20:35 UTC on 2026-11-29: kind.form's `household`): the caretaker's word reads the seat's form, and a
+  // renamed seat answers by its stored verdict (the form the caretaker reads, or none), never by its new name
+  const stored = storedFormOf(g);
+  if (stored) return stored.household === true ? HOUSEHOLD_FORM : null;
+  return nameOf(g) || null;
+}
 
 /**
  * The keeper's honorific in the caretaker's form, as all three places print it: a face whose office is its own (one

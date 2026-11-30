@@ -1,0 +1,14 @@
+# K8-18 (the chair's ruling of 13:29 UTC on 2026-11-30): two cases added to (z4), tests only. READER 124b 2's mutants of crisisBodyOf, each planted in this tree, (z4) run, the plant reverted (Mon Nov 30 13:31:15 UTC 2026):
+== K17or:  1 file changed, 1 insertion(+), 1 deletion(-)
+   exit 1; Tests  1 failed | 3 passed | 45 skipped (49); red: a stored kind that says NOT the creditor wins over a later name: renamed TO "Creditor's Representative", the p;
+== K17anykind:  1 file changed, 1 insertion(+), 1 deletion(-)
+   exit 1; Tests  1 failed | 3 passed | 45 skipped (49); red: the stored creditor verdict answers the debt crisis alone: asked of religious_conversion, a stored dmCreditor:;
+# Clean: the lane's six test files and crisisNamesWhatItHolds, each alone:
+tests/domain/powerKindKeepsOnRename.test.js	0	Tests  49 passed (49)
+tests/security/powerDmKindNeverServed.pglite.test.js	0	Tests  5 passed (5)
+tests/domain/formVerdicts.test.js	0	Tests  8 passed (8)
+tests/architecture/powerKindNameReads.test.js	0	Tests  3 passed (3)
+tests/data/stressPowerFacesAppendOnly.test.js	0	Tests  2 passed (2)
+tests/security/renameKeepsTheVeil.test.jsx	0	Tests  2 passed (2)
+tests/domain/crisisNamesWhatItHolds.test.js	0	Tests  10 passed (10)
+# git diff --stat eff69dc72 HEAD -- src: EMPTY.
