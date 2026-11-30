@@ -1,3 +1,13 @@
+# PERSON-RENAME 2 (resumed seat, thirteenth chair session_01FbPLbfwr9Z4QGmaBvzwqyi) — LIVE STATE, updated 08:10 UTC on 2026-11-30
+
+- Resumed at 95f42f101. The chair's rulings: `npm run check:tail` WITHDRAWN (the chair runs four shards); first paint growth <= 1,500 B raw SIGNED.
+- **CONFIRMED 08:09 UTC, the first paint** (`npm run build`, then `VERIFY_DIST=1 npx vitest run tests/build`, at 95f42f101's code and on b340f50a0 in a second worktree; `results/tip/`):
+  raw 1,205,770 -> 1,206,367 (+597), gzip 384,763 -> 385,009 (+246), Brotli 322,918 -> 323,249 (+331). Inside the signed 1,500 B.
+  tests/build: 13 red on both, the SAME 13 titles (`results/tip/tests-build-reds-*.txt`).
+- **Next:** the touching test files at the tip; tests/lint whole once; the typechecks; the observed-shape gate; step 3 (READER 124c's four items); the TIP.
+
+---
+
 # PERSON-RENAME (point 124d) STATE — recorded 06:51 UTC on 2026-11-30, on the chair's STOP AND RECORD order (the owner is moving the program to another account)
 
 - **The seat:** PERSON-RENAME, builder of point 124d, seated by the twelfth chair (session_01ACmDYYKmPYRrgSezWjBisz).
