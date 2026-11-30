@@ -95,3 +95,8 @@ Each seat's start prompt is its session's first message (`list_events` on the se
   itself.") and F13 ("A guild contact is looking for someone to make sure a specific candidate becomes the next watch
   captain.") amended by the chair. Built after U1, U2, U4 are proven, its own commit, births measured 0 first.
   **THE OWNER's VETO LIST GAINS these 26 wordings** (`OWNER-VETO-128b.md` on the lane when built).
+- 08:25 UTC on 2026-11-30: **"JOIN TIP? voices 184377a9b"** (VOICES-ENGINE 3; five commits over ae67d51a5; checked on origin by the chair:
+  `src` diff EMPTY). R3-5's two cases, each red on its mutant (the live export's plan handed `{}`; the slot planning without
+  the rites), on C dp-city-4, read whole by the chair; the lighting census by its door (titles 32,440 to 32,442); the
+  phone-chrome comment; `tests/lint` whole = the line's three. Sent to READER VOICES 4 for the delta and the FINAL. The
+  landing waits only on that FINAL.
