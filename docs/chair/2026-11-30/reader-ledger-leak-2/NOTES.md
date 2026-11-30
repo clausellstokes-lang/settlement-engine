@@ -1192,3 +1192,35 @@ that `criminalIncome.js` rode an eager chunk before 6k (the builder found that i
 "the 867 eager bytes are `userEdits.js`" was true of f0bbb6b49 and blind to 6d's file, added after it). The chair's third
 whole check runs `verify:dist`; I read its result with the final tip.
 
+## 15:04 to 15:08 UTC: THE BASELINE FOR 6n (LL-15), AND THE RESTING VEIL ON cddc8419e
+**THE RESTING VEIL AGAIN (`c1-veil-rest.mjs`, 300 of my towns, on the 6k tip):** 134 towns hide 467 houses by default; hidden
+whole 467 on both trees; still on the page 0 and 0; the hidden houses' own words left on the cure's page: none; houses still
+NAMED somewhere: master 467, the cure 12 (each a visible power's name or a person's `secondaryAffiliation` that spells
+"Thieves' Guild": the named limit); the cure withholds, master serves: the 84 criminal income rows and the swept economy
+lines; MASTER WITHHOLDS NOTHING THE CURE SERVES. With every house opened and the block left closed, 216 of 300 pages equal
+master's and 84 differ: exactly the 84 towns born with a criminal income row (6i's block; `c8` shows them back as born once
+the block is opened too).
+
+**THE BASELINE FOR 6n** (tools `b7-chronicle.mjs` extended, `chronicle.test.jsx`; my town r2-11; every row read as anon
+through the real function, then the page by render on the 6k tip, before 6n exists):
+
+| row | the share | what 6n owes |
+|---|---|---|
+| A | live, at rest; a line names "Smuggling network" (hidden whole) | the line withheld |
+| D | live; the DM OPENED that house | the line back |
+| E, E2 | live; the DM CLOSED the card of a person, of a power, each named by a line | nothing: see below |
+| C | frozen 2026-01-04; a riot applied 2026-02-01 | the riot's line dropped |
+| F | LIVE, the same log | the riot's line kept (a live page follows the town) |
+| G | frozen; the log holds a line with no time | the builder's choice; my lean: dropped (it cannot be shown to be older than the copy) |
+
+TODAY EVERY LINE HANDED TO THE PAGE IS PRINTED IN ALL SEVEN ROWS. THREE FACTS SENT TO THE CHAIR FOR THE BUILDER (15:08):
+1. THE VEIL CANNOT HIDE A PERSON OR A POWER WHOLE: `CARD_KINDS.npc.floor` keeps `id, name, role, title, ...`,
+   `CARD_KINDS.faction.floor` keeps `faction, name, power, ...`; only a house hidden by default goes whole. Executed: with
+   `card:npc:npc_1` closed the person is still in the record the page renders. So no line can name a person or a power the
+   page hides; LL-15 (a) is about houses.
+2. THE LINE's NAME IS `labelOf(targetId)`, not always the roster name: everything up to the last full stop is cut, the
+   first letter raised, underscores made spaces (`domain/events/registry.js`). A hidden house whose name holds a full stop
+   is the case to test or to name.
+3. A line with no time on a frozen share (the engine writes `appliedAt: null` for a replayed event; a flavour line carries
+   `timestamp`): (b) must choose.
+

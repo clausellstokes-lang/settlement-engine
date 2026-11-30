@@ -121,7 +121,7 @@ async function walk(container) {
 describe('the public chronicle, by its own road', () => {
   const OUT = {};
   const b7 = JSON.parse(readFileSync(process.env.READER_IN, 'utf8'));
-  for (const step of b7.steps.filter(s => /^A\.|^C\./.test(s.step))) {
+  for (const step of b7.steps.filter(s => !/^B\./.test(s.step) && s._raw)) {
     test(step.step.slice(0, 60).replace(/'/g, ''), async () => {
       installMatchMedia(false);
       mocks.store = store();
@@ -140,6 +140,11 @@ describe('the public chronicle, by its own road', () => {
         linesNamingTheHiddenHouse: find(b7.theHiddenHouse),
         theEventLinePrinted: find(b7.lineA),
         theEventAfterTheFreezePrinted: find(b7.lineC),
+        // (6n) every known line of the log: handed to the page? printed on it?
+        lines6n: Object.fromEntries([['A the hidden house', b7.lineA], ['B the dead person', b7.lineB], ['E the person kept', b7.lineE], ['E2 the power', b7.lineE2], ['C the later riot', b7.lineC], ['G no time', b7.lineG]]
+          .filter(([, l]) => typeof l === 'string' && !/^REFUSED/.test(l))
+          .map(([k, l]) => [k, `${(d.chronicle || []).some(e => e.narrativeSummary === l) ? 'handed' : 'not handed'}, ${find(l).length ? 'PRINTED' : 'not printed'}`])),
+        theClosedPersonInTheRecord: b7.thePersonKept ? (d.settlement.npcs || []).some(n => n.name === b7.thePersonKept) : null,
         views: Object.keys(views).length, lines: all.length,
       };
       if (process.env.READER_OUT) writeFileSync(process.env.READER_OUT, JSON.stringify(OUT, null, 1));
