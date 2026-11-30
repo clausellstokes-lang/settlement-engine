@@ -53,6 +53,26 @@ models and effort. And I give you all emergent permissions."
   (`narrativeData.js` STRESS_DESCS, the arrival line "…sees your group, and is gone.") stays in the shrink-only list for 128b.
 
 ## 3. THE SEATS OF THIS CHAIR
-(filled in section 4 as each is created)
+(children of this session, each on its own machine, pushing its own branch; the leak builder runs INSIDE this session)
+| seat | session | model, effort | branch | first step |
+| --- | --- | --- | --- | --- |
+| VOICES-ENGINE 3 | session_01FbPLbbYA1dcWMJCvnfRw43 | opus-5-5, high | `lane/survey-voices-join-2026-11-30` | R3-5's two cases (tests only), then "JOIN TIP? voices" |
+| READER VOICES 4 | session_01FbPLbfu7SeGk7TbzLx5EFC | fable-5-2, max | `lane/reader-voices-3-2026-11-29` | verify the shards' reading; INTERIM; the delta; the FINAL |
+| RENAME-BUILD 4 (124b) | session_01FbPLbcbxzA9grBD1uaKdwp | opus-5-5, high | `lane/stack-124-rename-wip-2026-11-28` | R4 at the tip, births, the gates, sizes, "LAND TIP? 124b" |
+| PERSON-RENAME 2 (124d) | session_01FbPLbfj6vz6UekYPk4ZfVK | opus-5-5, high | `lane/stack-124d-person-rename-2026-11-30` | sizes, gates, READER 124c's four items, "TIP? 124d" |
+| PAGE-TRUTH 2 (128) | session_01FbPLbd3XNbWWGrTRdhXNTF | opus-5-5, high | `lane/page-truth-128-2026-11-30` | split U2, U1, U4; goldens table; the measure; 128b's wording |
+| CULTURE-TITLES 2 (127) | session_01FbPLbfreroySaQVLRjiKVu | opus-5-5, high | `lane/culture-titles-127-2026-11-30` | the census, the neutral table, "127 TABLE"; builds nothing before the ruling |
+| LEDGER-LEAK REBUILD 2 | inside the chair's session (a background agent) | opus, high | `lane/ledger-leak-rebuild-2026-11-30` (local worktree `/home/user/wt/leak`, from master db832c89; NOT pushed until its TIP: master's hook runs the whole check) | one small commit first (does this session's check allow it?), then units 6, 6c, 7a, the measure, OWNER-REQUEST.md |
+NOT STARTED (no free seat of the six): READER 124b (when RENAME-BUILD 4 nears its tip; its notes are `lane/reader-124b-2026-11-29` 941789f10).
+Each seat's start prompt is its session's first message (`list_events` on the session id).
 
 ## 4. SINCE THIS FILE WAS WRITTEN (newest last; each hour from `date -u`)
+
+- 07:57 UTC on 2026-11-30: **THE TAKEOVER DONE.** The record pushed (59d36fd44: this session's commit and push were NOT refused). Six seats
+  created 07:54 to 07:56 UTC; the leak builder started inside this session at 07:57 UTC.
+- 07:57 UTC on 2026-11-30: **THE VOICES' TWO "MOVED MESSAGES" ARE THE LINE's OWN (CONFIRMED by the chair's own comparison).** The twelfth chair
+  compared LANDVOICES (ae67d51a5) with LAND124's older list. Against the line's OWN shard run, LANDSURVEY2 (50dacb283; b340f50a0
+  is that tree plus one docs line), the 60 failing tests are equal by file, by title AND by the first 300 characters of the
+  message, the two questioned ones included ("expected 3192 to be 3182"; "expected [ …(3172) ] to deeply equal []"): the
+  survey's landing moved them, not the voices. READER VOICES 4 verifies this itself before its FINAL. WHAT THE VOICES STILL
+  OWE: R3-5's two cases (VOICES-ENGINE 3) and the reader's FINAL; then the line is fast-forwarded, the LANDINGS row, CI.
