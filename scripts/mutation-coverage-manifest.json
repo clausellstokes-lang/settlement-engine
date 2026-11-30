@@ -70,6 +70,7 @@
   "invariants": {
     "tests/security/ledgerLeak.test.js": { "kind": "rationale", "ref": "ledger-leak-cure-mutants-executed-2026-11-30" },
     "tests/security/ledgerLeakChronicle.test.js": { "kind": "rationale", "ref": "ledger-leak-cure-6n-mutants-executed-2026-11-30" },
+    "tests/security/ledgerLeakChronicleRoads.test.jsx": { "kind": "rationale", "ref": "ledger-leak-cure-6n-mutants-executed-2026-11-30" },
     "tests/security/ledgerLeakCriminalIncome.test.js": { "kind": "rationale", "ref": "ledger-leak-cure-6d-mutants-executed-2026-11-30" },
     "tests/security/ledgerLeakCriminalIncomeRoads.test.jsx": { "kind": "rationale", "ref": "ledger-leak-cure-6i-mutants-executed-2026-11-30" },
     "tests/security/ledgerLeakPartyAndCampaign.test.jsx": { "kind": "rationale", "ref": "ledger-leak-cure-6h-mutants-executed-2026-11-30" },
