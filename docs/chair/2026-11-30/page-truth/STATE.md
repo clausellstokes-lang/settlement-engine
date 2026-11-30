@@ -1,4 +1,4 @@
-# PAGE-TRUTH 128: STATE (PAGE-TRUTH 2, seated 07:56 UTC on 2026-11-30; this file updated 19:06 UTC, `date -u`)
+# PAGE-TRUTH 128: STATE (PAGE-TRUTH 2, seated 07:56 UTC on 2026-11-30; this file updated 20:36 UTC, `date -u`)
 
 The predecessor's STATE at the stop is at 82e20ba4e (`git show 82e20ba4e:docs/chair/2026-11-30/page-truth/STATE.md`): the
 rulings it built under, the units' design, and the measure-first finding for U4. This file carries the seat's state now.
@@ -49,15 +49,18 @@ typecheck:ratchet 167 of a ceiling of 167, typecheck:domain:strict 1113 of 1113,
 ## The chair, 15:36 UTC: 128-S2 SIGNED (rows 4 and 5 done at 7fcdc5016, 42a7a4673); NO re-record of the golden master,
 fence or x46 (the per-row proof stays in `governing/`). T-11 (15:24): one report a finished unit, no interim messages.
 
-## Running / next (19:06 UTC)
-1. U1, U2, U4: DONE and CONFIRMED (UNIT-PROOFS.md).
-2. THE MERGE of the line 08bbea4e7: DONE at 39e025732, the registers by their doors (04a01277f, 5658d7f35). The measure at
-   the merge: DONE and CONFIRMED (16:49–19:05 UTC; `measure/line`, `measure/mtip`): the line moves no birth; line → merge
-   moves EXACTLY the towns U1 ∪ U2 ∪ U4 moved on the base (births 636, pages 667 / 259 / 1,473, players' grades 1,798); the
-   headline figures re-taken equal the pre-merge ones (UNIT-PROOFS "The merge").
-3. U3 (a)(b)(c), (d) by (a), (e) a NAMED RESIDUE; U5; U6 (a test only, no source cure owed): DONE and CONFIRMED; the 85
-   governing files 85 of 85, 913 tests (17:44 UTC).
-4. 128b: built in a SCRATCH tree only (b128 = HEAD + the 26 rows + the walker; nothing else differs, `diff -rq`, 18:50
-   UTC). MEASURE FIRST: RUNNING since 19:05 UTC (scratch m-b128 against m-mtip): births must be byte-equal on 900 + 900, or
-   STOP and send it. Only then into the tree as its own commit, with OWNER-VETO-128b.md.
-5. Then: tests/lint whole once, the lighting census last (four new test files), and ONE `TIP? 128 <sha>`.
+## Running / next (20:36 UTC)
+1. U1, U2, U4; the merge and its measure; U3 (a)(b)(c), (d) by (a), (e) a NAMED RESIDUE; U5; U6 (a test only): DONE and
+   CONFIRMED (UNIT-PROOFS.md).
+2. 128b: DONE and CONFIRMED. Measure first (19:05–20:06 UTC, `measure/b128`): births 0 / 0 and every page and grade 0 / 0
+   against the merged tip; the lines print past birth only. The rows at 64ad52b94 (OWNER-VETO-128b.md, 26 of 26 checked
+   against the tree); OWED 28 → 2 by its door at c3ec68855 (red 2 of 4 on the old register, green 4 of 4, the mutant 2 of 4).
+3. tests/lint whole (20:08–20:28 UTC, exit 1): 7 files red. The line's three (unchanged by 128b: same rows, same 20 > 19),
+   the lighting census (its door, LAST), and THREE REGISTERS SENT FOR SIGNATURE as 128-S3 (20:33 UTC):
+   - entropyRootCensus pins 36 → 35 / 47 → 46 (U3 (a) removed `createPRNG(` from customFounding.js);
+   - presumedThings widened: 9 rows re-keyed (128b);
+   - presumptionClasses: 5 rows re-keyed (128b).
+   Proven in scratch b128 (HEAD + the rows): the three walkers 91 of 91. Tools: `tools/pt-128b-rekey.mjs` (the
+   table), `pt-128b-rekey.json`, `pt-128b-rekey-classes.py`, `pt-128b-rekey-widened.py` (the writers).
+4. NEXT: on the signature, each register its own commit; then the lighting census LAST on a clean tree; then ONE
+   `TIP? 128 <sha>`.

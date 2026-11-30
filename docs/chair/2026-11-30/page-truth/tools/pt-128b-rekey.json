@@ -1,0 +1,118 @@
+{
+ "pt": [
+  {
+   "f": "src/domain/events/factionResponses.js",
+   "th": "temple",
+   "tag": "F3",
+   "old": "2c1fbe3432ce6a86",
+   "neu": "774a6a54e4955494",
+   "text": "A cleric is quietly offering evidence of similar corruption inside the temple itself."
+  },
+  {
+   "f": "src/domain/events/factionResponses.js",
+   "th": "watch",
+   "tag": "F6",
+   "old": "614e5a93978d2384",
+   "neu": "688acf72f1a4b878",
+   "text": "A wrongly-accused merchant is offering a fortune to whoever clears their name before the watch makes the charge stick."
+  },
+  {
+   "f": "src/domain/events/factionResponses.js",
+   "th": "watch",
+   "tag": "F7",
+   "old": "679b4d0c5c46d24f",
+   "neu": "29db9fed8c536a68",
+   "text": "A refugee family is offering shelter in exchange for help getting past the watch checkpoint."
+  },
+  {
+   "f": "src/domain/events/factionResponses.js",
+   "th": "granary",
+   "tag": "F11",
+   "old": "ca4f76c21d2f8284",
+   "neu": "0faf0299b65244b9",
+   "text": "A cell leader is offering a cut to whoever silences a witness who saw too much during the granary fire."
+  },
+  {
+   "f": "src/domain/events/factionResponses.js",
+   "th": "watch",
+   "tag": "F13",
+   "old": "b649c0e716e32865",
+   "neu": "a484203cebf136dd",
+   "text": "A guild contact is looking for someone to make sure a specific candidate becomes the next watch captain."
+  },
+  {
+   "f": "src/domain/events/factionResponses.js",
+   "th": "refugees",
+   "tag": "F7",
+   "old": "679b4d0c5c46d24f",
+   "neu": "29db9fed8c536a68",
+   "text": "A refugee family is offering shelter in exchange for help getting past the watch checkpoint."
+  },
+  {
+   "f": "src/domain/events/factionResponses.js",
+   "th": "refugees",
+   "tag": "F14",
+   "old": "2eb83e922b5f74dc",
+   "neu": "70f8c27210b25dc5",
+   "text": "A refugee elder is looking for help to free a young relative from the guild's grip."
+  },
+  {
+   "f": "src/domain/events/factionResponses.js",
+   "th": "clergy",
+   "tag": "F3",
+   "old": "2c1fbe3432ce6a86",
+   "neu": "774a6a54e4955494",
+   "text": "A cleric is quietly offering evidence of similar corruption inside the temple itself."
+  },
+  {
+   "f": "src/domain/events/factionResponses.js",
+   "th": "guardCaptain",
+   "tag": "F13",
+   "old": "b649c0e716e32865",
+   "neu": "a484203cebf136dd",
+   "text": "A guild contact is looking for someone to make sure a specific candidate becomes the next watch captain."
+  }
+ ],
+ "pc": [
+  {
+   "f": "src/data/traditionProse.js",
+   "th": "sovereign",
+   "tag": "T8",
+   "old": "0932fe49757bed01",
+   "neu": "d1e658c2b762ae21",
+   "text": "${x.name} was traded away under the overlord and now survives only in secret."
+  },
+  {
+   "f": "src/data/traditionProse.js",
+   "th": "sovereign",
+   "tag": "T10",
+   "old": "a9631c93a651739a",
+   "neu": "c776fd1048664426",
+   "text": "${x.name} has returned to ${x.town} now the overlord is gone, but the first free keeping stirs up who collaborated and who resisted."
+  },
+  {
+   "f": "src/domain/events/factionResponses.js",
+   "th": "office",
+   "tag": "F6",
+   "old": "614e5a93978d2384",
+   "neu": "688acf72f1a4b878",
+   "text": "A wrongly-accused merchant is offering a fortune to whoever clears their name before the watch makes the charge stick."
+  },
+  {
+   "f": "src/domain/events/factionResponses.js",
+   "th": "office",
+   "tag": "F7",
+   "old": "679b4d0c5c46d24f",
+   "neu": "29db9fed8c536a68",
+   "text": "A refugee family is offering shelter in exchange for help getting past the watch checkpoint."
+  },
+  {
+   "f": "src/domain/events/factionResponses.js",
+   "th": "outside",
+   "tag": "F12",
+   "old": "4b567804aacd917f",
+   "neu": "bdd240c4d11bc7c8",
+   "text": "A guild fixer is offering impossible coin for someone to escort a caravan along the secret route."
+  }
+ ]
+}
