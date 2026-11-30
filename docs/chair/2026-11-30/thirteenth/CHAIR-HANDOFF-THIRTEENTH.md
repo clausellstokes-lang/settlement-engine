@@ -1186,3 +1186,9 @@ was too wide as built. RULING 124e-6: a text that IS the old name takes the new 
 rename, in the record and the AI copy; the sentence forms only inside longer text. Shards LAND124E (on 47a15c909):
 session_01FbPLbc4h3Ec2vfrFNHRJTc, session_01FbPLbdD6bPSAn1MDA5Sxzf, session_01FbPLbcr2pAWHAYxnUh9fA1,
 session_01FbPLbbvbPPRUPvwrtBu3KN; they finish as a baseline and are run again on the cured tip.
+
+## 19:26 UTC: 127's FINAL TIP e0b8bb8fa7ea21a8936c2e8d44a549ff5334a067; ITS DELTA TO READER 127 AND FOUR SHARDS LAND127B
+After 127-19: tests/lint/factLayers.register.json (15 lines one to one, banked count 453 to 453) and
+src/generators/power/rulingStructure.js (the one new line was NOT the door's read, so it was cured: the line's own
+/ecclesiastical/i test read through governmentMatchName); births byte-equal (1,800); factLayers.walker green.
+Shards: prompts/SHARD-LAND127B-k.txt (Sonnet). SHARD LAND124E 2/4 on 47a15c909: 4 failing, the line's own four.
