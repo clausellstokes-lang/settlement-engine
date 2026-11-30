@@ -69,7 +69,11 @@ The file is 64 of 64 on the join.
 
 **Probe (CONFIRMED).** With the line's marks put back on those two lines in a scratch tree, the file is 137 of 137.
 
-**The cure.** `prints` 5 → 2 and 5 → 6, re-keyed by cause. In both towns the cured words are still not drawn.
+**The cure.** First `prints` 5 → 2 and 5 → 6 (4d88c9e7c). Then, by the 00:32 ruling, each row was RE-POINTED BY MEANING
+(1ef882366). In the old towns the cured line was not drawn even with its cure taken off (both mutants survived), so the rows no longer
+held their cures. Each moved to the first census town where its mutant reds it:
+- STRUGGLING: r2r-thorp-23, prints 1;
+- PROSPEROUS: r2s-indebted-city-120, prints 2.
 
 ### 3. The survey's S-B2 against a guard that reads birth facts: tailCorpusDefGuards, 2 tests
 
@@ -118,3 +122,66 @@ be veiled from a reader, so a public line that turns on it can tell a reader wha
 - or rule an exception, as K55's smugglers lines were ruled.
 
 That choice is the chair's.
+
+## AFTER THE TWELFTH CHAIR's RULING OF 00:32 UTC (A to E; it crossed the TIP a6d7f8368, committed at 00:25)
+
+### A. Re-point by meaning, a mutant per case (CONFIRMED)
+
+Each mutant ran in a scratch tree on its case alone (`-t`), and each leaf was restored and cmp-checked afterwards. Every case reds.
+
+| case | the mutant | result |
+|---|---|---|
+| S-B2 EDGE (C dp-thorp-13) | MODERATE v1 gains `no nothing laid by` | red |
+| S-B-4 STRONG v14 (dp-town-16) | v14 loses `place debt` | red |
+| S-B-4 COMFORTABLE v5 (dp-village-141) | v5 loses `place debt` | red |
+| S-B-4 C3 v4 (dp-thorp-0) | v4 loses `place debt` | red |
+| U2-b v5 rows (C dp-thorp-18, V dp-thorp-11) | PROSPEROUS v5 loses `no nothing laid by` | red, 2 |
+| U2-b v7 rows (C dp-thorp-5, V dp-thorp-39) | PROSPEROUS v7 loses `no nothing laid by` | red, 2 |
+| U3 (V dp-thorp-311) | STRUGGLING v5 loses `place debt` | red |
+| corpusEco STRUGGLING (r2r-thorp-23) | v6 loses `market` | red (it survived at r2r-thorp-17) |
+| corpusEco PROSPEROUS (r2s-indebted-city-120) | v1 loses `no place debt` | red (it survived at r2s-indebted-city-38) |
+
+### B. The phone floor, and the guard's refusals
+
+- **The phone floor (272fe9b9c).** The note now gives the line's own text, "{settlement} earns a middling living, and what is left at
+  the year's end goes to pay what it owes." (C3 v5). It is one line more, sub14 and sub12 hold in the mobile row, and no floor is
+  broken.
+- **tailCorpusDefGuards (READ FIRST).** STRONG v8 was refused WRONGLY, but by the guard, not the product. The guard read birth facts,
+  where `place debt` is never answered. Read as the desk reads it (`factsAnswered`):
+  - r2r-town-42 admits v1 and refuses v8 on food alone;
+  - r2r-town-16 admits v8;
+  - neither town owes.
+
+  The harness cure (4d88c9e7c) went in before the ruling arrived, and it is reported to the chair to stand or be reverted.
+
+### C. FINAL's pins
+
+- **composeStateProse (5526b79da).** The mis-merge is named, and the body carries "count pins are re-measured after every merge, never
+  merged".
+- **lastVariety (f246bd1a7).** The vids-law case now also holds v8's declaration.
+- **stateProseKernel.** The before and after rows are in its note (n=7 34 → 33, n=8 9 → 10).
+
+### D. saves.smoke: inside the record JSON, not a column (PLAUSIBLE, read)
+
+- `composePublicProse` returns `{ v, blocks, ownWords }` (publicProseCompose.js:172).
+- The row builder writes it under the record: `data: withPublicProse(settlement, publicProse?.data)`, saves.js:696 (and :381, :769).
+- So `ownWords` sits at `row.data.publicProse.ownWords`, and the row's columns are unchanged. No migration is needed. Only the mock's
+  expectation was stale.
+
+### E. dailyLifeAtoms: the audience's reader exists, named and proved (11b7cece3)
+
+**The reader.** `lawBand.js :: crimeWaveStands` is the vocabulary's `crimeWave` home, behind the `crime wave` atom. It reads a live
+tension's `type` alone, on the record the page is handed: the owner's record on the owner's page, the projection on a share.
+
+**Why no share can hide what it reads.**
+- `type` is on the veil's identity floor (`galleryVeil.js :: CARD_KINDS.tension.floor`).
+- `isHideable` refuses a floor field.
+- `publicSafe` keeps `history.currentTensions`.
+
+Y2-d's lines already read through that reader (`dailyLife.js` uses `factsOf` → `crimeWaveStands`).
+
+**The amendment.** Rule 6's walker admits `crime wave` ONLY while that proof holds, and computes it live: the floor, `isHideable`, and a
+share that hides every tension field it may still reads the wave. Every other crime atom stays a fault, and a planted case holds both.
+
+**Red first.** The walker was red on FINAL's Y2-d lines. The mutant (`type` taken off the tension floor) reds it again, 2 failed. It
+is 25 of 25 restored.
