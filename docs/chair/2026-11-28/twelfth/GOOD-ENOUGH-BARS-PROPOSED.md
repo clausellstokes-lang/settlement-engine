@@ -13,3 +13,16 @@
 
 **Instrument:** the cold read, with three style-lensed readers (sandbox; planned campaign; intrigue or role-play) over towns spread across configurations. **Pilot (recommended, the owner's call):** 5 towns in 5 configurations, one reader scoring through all three lenses; then 20 towns with three separate readers.
 **Recommendations revised:** "up front" becomes "findable"; "vivid" becomes "specific and neutral". The survey's 11 B / 21 B: still yes. K12: already style-neutral. Question (5), the frozen PDF and the DM's rites: agnosticism leans yes (setting material the DM authored is theirs), but it is paid-plan policy and stays the owner's.
+
+## REVISED AGAIN, 03:40 UTC on 2026-11-30: sameness for a table roller (the owner: "this ultimately still is a random table roller … the AI enhancer to fix this after … coupled data and prose makes combinatorial combinations much harder and expensive to expand")
+- **The window is what a DM sees: 5 to 15 towns of one campaign, not the 900.**
+- **Signature lines** (quotes, hooks and goals, a town's description or headline, daily-life moments) must not come back. **Structural lines** (openers, labels, table rows) may repeat freely.
+- **Bars:**
+  (a) Within a town, no sentence twice: 100%.
+  (b) In 10-town windows of one configuration, no signature line twice (masked) in at least 9 of 10 windows.
+  (c) Across the corpus, as an alarm only: no signature template in more than about 15% of a tier (this replaces 5%).
+  (d) A repeat counts only if it reads the same once the names are swapped.
+- **The base's bar becomes "true, specific, and no embarrassing repeats within a campaign"; voice and flavour are the AI enhancer's.** The limits: not every DM uses the enhancer, and the enhancer cannot fix truth.
+- **The cost-aware order of levers:** measure the hot list; slot more of the town's own facts into existing lines; add variants only to the top ~20, at 4 to 5 each (about 100 lines, each with its conditions); leave the rest to the enhancer.
+- **A bigger option, NOT recommended and the owner's to weigh:** campaign-aware draws that avoid a sibling town's signature lines. They would couple towns, so adding a town could move another's page, which breaks page stability.
+**Measure first:** SAMENESS-MEASURE (session_01ACmDYazDFCX3KNjY4xFUJ6, Opus high, read-only, `lane/sameness-measure-2026-11-30` from the line) measures (a) to (d) and the hot list's cumulative share on C and V.
