@@ -52,3 +52,17 @@ export function faceOfRole(card) {
   const forms = Object.hasOwn(HOLDER_TITLE_FORMS, face) ? HOLDER_TITLE_FORMS[face] : null;
   return forms && (forms.female === role || forms.male === role) ? face : role;
 }
+
+/**
+ * CULTURE-TRUE 127 (U3 (i), the thirteenth chair's 127-3 of 2026-11-30): `faceOfRole`'s twin for the card's `title`, which
+ * carries the same holder's form (the mints write both). The word a title-keyed reader keys on: the FACE where the title is
+ * that face's holder form, else the title as it stands. @param {unknown} card @returns {any}
+ */
+export function faceOfTitle(card) {
+  const c = /** @type {Record<string, any> | null} */ (card && typeof card === 'object' ? card : null);
+  const title = c?.title;
+  const face = c?.institution?.title;
+  if (typeof face !== 'string' || typeof title !== 'string' || title === face) return title;
+  const forms = Object.hasOwn(HOLDER_TITLE_FORMS, face) ? HOLDER_TITLE_FORMS[face] : null;
+  return forms && (forms.female === title || forms.male === title) ? face : title;
+}

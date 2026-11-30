@@ -77,7 +77,10 @@ export function sovereignOf(record) {
     text(ps.government), text(ps.governingName),
     ...(Array.isArray(ps.factions) ? ps.factions.map((/** @type {SovereignPower} */ f) => text(f?.faction)) : []),
     ...liveNamesOf(record),
-    ...(Array.isArray(record.npcs) ? record.npcs.flatMap((/** @type {SovereignPerson} */ n) => [text(n?.role), text(n?.title)]) : []),
+    // CULTURE-TRUE 127 (U3 (i), the thirteenth chair's 127-3): a face's printed words are its holder's FORM ("the reeve" prints
+    // "the overseer"); this leaf imports nothing (EG1), so it reads the FACE itself beside the role and the title, and a card
+    // whose face is a sovereign word ("the reeve") answers as it did before the forms
+    ...(Array.isArray(record.npcs) ? record.npcs.flatMap((/** @type {SovereignPerson & { institution?: { title?: unknown } | null }} */ n) => [text(n?.role), text(n?.title), text(n?.institution?.title)]) : []),
     text(record.history?.founding),
   ];
   return sources.some((s) => s !== '' && SOVEREIGN_WORDS.test(s));
