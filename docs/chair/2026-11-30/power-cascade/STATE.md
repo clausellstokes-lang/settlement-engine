@@ -16,11 +16,18 @@ Scratch (lost with the container): `/home/user/scratch`; worktrees `../line` (08
   1,800 line vs cure (the birth's label close calls this writer).
 - ASKED: the AI copy's "the The P" (applyRenameToAiData) in U1 or named. Default: named.
 
-## U2 / U3 — measures queued (u2 census every 3rd birth; u3 birth move line vs prototype `../u3`: power card id `power.<born
-position>` via `powerCardId(name, settlement)`; trial 9 C births: 8 towns, 16 of 47 quotes move at birth; after every power
-renamed 0 of 10 towns move, line 5 of 10).
-- U2 hazard read: `criminalInstitutions[]` is the HOUSE's label (institution ledger owns it; `criminalOpMark` joins it to the
-  house by name), so a power's rename rewriting it would break that join. No product road renames a house (K7 door shut).
+## U2 — MEASURE SENT 15:10 UTC (`U2-MEASURE.md`): the stale strings are a HOUSE's labels (17/17, 2/2); ruling A/B asked.
+WAITS for the chair's word. Nothing built.
+
+## U3 — MEASURE SENT 15:14 UTC (`U3-MEASURE.md`), the birth move C 238 / V 223 of 300 for the chair's SIGNATURE.
+- red 32ce88259; cure 2172241b7 (`powerCardId(name, settlement)` -> `power.<born position>`); case (c) 62e1f8343; mutants
+  M1-M3 RED (`results/u3-mutants.txt`). CONFIRMED.
+- TWO REDS of the signed move (not loosened; to the chair with replacement witnesses): `voicePlan.test.js` V-6-b (ii) "a
+  temper link stands" (its sample no longer holds a temper link), `voicesRulesHeld.test.js` C dp-city-32 (the Noble Families'
+  card no longer speaks there). Searching towns where each case stands under the new key (`tests/zz124e/zz_seatcards`).
+- Green: the voices domain tests but those two; powerStrata, sections.smoke, renameKeepsTheVeil, powerSeat*, pdfWorkerNoVoices,
+  voicesLinesLazy, powerKindNameReads, cardVoice*, voicesOnlyInTheSlot, voicesShareSilent. Proof (u3r every power renamed,
+  C+V every 3rd) not yet run on the cure.
 
 ## NEXT
-- Collect the proof; send U1's proof; U2 and U3 measures to the chair; build each on the chair's silence.
+- U1 proof (u1-cure running ~15:13 to ~16:00; r4rec; births); the witnesses; U3's u3r proof; the chair's U2 word; the TIP gates.
