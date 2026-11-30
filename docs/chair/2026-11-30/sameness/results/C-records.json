@@ -1,0 +1,340 @@
+{
+ "label": "C",
+ "towns": 900,
+ "errors": 0,
+ "fields": {
+  "goal": {
+   "verbatimShare": 0,
+   "maskedShare": 0.283,
+   "bySize": {
+    "thorp": {
+     "meanPeople": 1.3,
+     "verbatim": 0,
+     "masked": 0
+    },
+    "hamlet": {
+     "meanPeople": 3.6,
+     "verbatim": 0,
+     "masked": 0
+    },
+    "village": {
+     "meanPeople": 8,
+     "verbatim": 0,
+     "masked": 0
+    },
+    "town": {
+     "meanPeople": 24.9,
+     "verbatim": 0,
+     "masked": 0.007
+    },
+    "city": {
+     "meanPeople": 60.9,
+     "verbatim": 0,
+     "masked": 0.7
+    },
+    "metropolis": {
+     "meanPeople": 83.9,
+     "verbatim": 0,
+     "masked": 0.993
+    }
+   },
+   "topVerbatim": [],
+   "topMasked": [
+    {
+     "towns": 99,
+     "tpl": "Earn a place among the leaders of the ⟨I⟩ without buying it or marrying into it."
+    },
+    {
+     "towns": 96,
+     "tpl": "Reach the top of the ⟨I⟩ by the long road, one earned favour at a time."
+    },
+    {
+     "towns": 91,
+     "tpl": "Become someone the ⟨I⟩ cannot do without."
+    },
+    {
+     "towns": 89,
+     "tpl": "Be counted one day among those who lead the ⟨I⟩."
+    },
+    {
+     "towns": 77,
+     "tpl": "Bring the ⟨I⟩ a piece of news before anyone else does."
+    }
+   ]
+  },
+  "goalShort": {
+   "verbatimShare": 0,
+   "maskedShare": 0.25,
+   "bySize": {
+    "thorp": {
+     "meanPeople": 1.3,
+     "verbatim": 0,
+     "masked": 0
+    },
+    "hamlet": {
+     "meanPeople": 3.6,
+     "verbatim": 0,
+     "masked": 0
+    },
+    "village": {
+     "meanPeople": 8,
+     "verbatim": 0,
+     "masked": 0
+    },
+    "town": {
+     "meanPeople": 24.9,
+     "verbatim": 0,
+     "masked": 0.007
+    },
+    "city": {
+     "meanPeople": 60.9,
+     "verbatim": 0,
+     "masked": 0.54
+    },
+    "metropolis": {
+     "meanPeople": 83.9,
+     "verbatim": 0,
+     "masked": 0.953
+    }
+   },
+   "topVerbatim": [],
+   "topMasked": [
+    {
+     "towns": 77,
+     "tpl": "Bring the ⟨I⟩ a piece of news before anyone else does."
+    },
+    {
+     "towns": 73,
+     "tpl": "Be asked for an opinion by those who lead the ⟨I⟩, once, this season."
+    },
+    {
+     "towns": 63,
+     "tpl": "Take on the work in the ⟨I⟩ that no one else wants, and do it without complaint."
+    },
+    {
+     "towns": 62,
+     "tpl": "Be in the room the next time the ⟨I⟩ must decide something that matters."
+    },
+    {
+     "towns": 44,
+     "tpl": "Learn what ⟨N⟩ has been saying about them, and to whom."
+    }
+   ]
+  },
+  "goalLong": {
+   "verbatimShare": 0,
+   "maskedShare": 0.258,
+   "bySize": {
+    "thorp": {
+     "meanPeople": 1.3,
+     "verbatim": 0,
+     "masked": 0
+    },
+    "hamlet": {
+     "meanPeople": 3.6,
+     "verbatim": 0,
+     "masked": 0
+    },
+    "village": {
+     "meanPeople": 8,
+     "verbatim": 0,
+     "masked": 0
+    },
+    "town": {
+     "meanPeople": 24.9,
+     "verbatim": 0,
+     "masked": 0
+    },
+    "city": {
+     "meanPeople": 60.9,
+     "verbatim": 0,
+     "masked": 0.587
+    },
+    "metropolis": {
+     "meanPeople": 83.9,
+     "verbatim": 0,
+     "masked": 0.96
+    }
+   },
+   "topVerbatim": [],
+   "topMasked": [
+    {
+     "towns": 99,
+     "tpl": "Earn a place among the leaders of the ⟨I⟩ without buying it or marrying into it."
+    },
+    {
+     "towns": 96,
+     "tpl": "Reach the top of the ⟨I⟩ by the long road, one earned favour at a time."
+    },
+    {
+     "towns": 91,
+     "tpl": "Become someone the ⟨I⟩ cannot do without."
+    },
+    {
+     "towns": 89,
+     "tpl": "Be counted one day among those who lead the ⟨I⟩."
+    },
+    {
+     "towns": 46,
+     "tpl": "Be given a rank in the ⟨I⟩ one day for years of faithful service, and ask for nothing sooner."
+    }
+   ]
+  },
+  "secret": {
+   "verbatimShare": 0,
+   "maskedShare": 0,
+   "bySize": {
+    "thorp": {
+     "meanPeople": 1.3,
+     "verbatim": 0,
+     "masked": 0
+    },
+    "hamlet": {
+     "meanPeople": 3.6,
+     "verbatim": 0,
+     "masked": 0
+    },
+    "village": {
+     "meanPeople": 8,
+     "verbatim": 0,
+     "masked": 0
+    },
+    "town": {
+     "meanPeople": 24.9,
+     "verbatim": 0,
+     "masked": 0
+    },
+    "city": {
+     "meanPeople": 60.9,
+     "verbatim": 0,
+     "masked": 0
+    },
+    "metropolis": {
+     "meanPeople": 83.9,
+     "verbatim": 0,
+     "masked": 0
+    }
+   },
+   "topVerbatim": [],
+   "topMasked": []
+  },
+  "hook": {
+   "verbatimShare": 0,
+   "maskedShare": 0,
+   "bySize": {
+    "thorp": {
+     "meanPeople": 1.3,
+     "verbatim": 0,
+     "masked": 0
+    },
+    "hamlet": {
+     "meanPeople": 3.6,
+     "verbatim": 0,
+     "masked": 0
+    },
+    "village": {
+     "meanPeople": 8,
+     "verbatim": 0,
+     "masked": 0
+    },
+    "town": {
+     "meanPeople": 24.9,
+     "verbatim": 0,
+     "masked": 0
+    },
+    "city": {
+     "meanPeople": 60.9,
+     "verbatim": 0,
+     "masked": 0
+    },
+    "metropolis": {
+     "meanPeople": 83.9,
+     "verbatim": 0,
+     "masked": 0
+    }
+   },
+   "topVerbatim": [],
+   "topMasked": []
+  },
+  "dealing": {
+   "verbatimShare": 0.093,
+   "maskedShare": 0.093,
+   "bySize": {
+    "thorp": {
+     "meanPeople": 1.3,
+     "verbatim": 0,
+     "masked": 0
+    },
+    "hamlet": {
+     "meanPeople": 3.6,
+     "verbatim": 0,
+     "masked": 0
+    },
+    "village": {
+     "meanPeople": 8,
+     "verbatim": 0,
+     "masked": 0
+    },
+    "town": {
+     "meanPeople": 24.9,
+     "verbatim": 0.04,
+     "masked": 0.04
+    },
+    "city": {
+     "meanPeople": 60.9,
+     "verbatim": 0.22,
+     "masked": 0.22
+    },
+    "metropolis": {
+     "meanPeople": 83.9,
+     "verbatim": 0.3,
+     "masked": 0.3
+    }
+   },
+   "topVerbatim": [
+    {
+     "towns": 16,
+     "text": "Answers questions. Asks nothing. Remembers more than they show."
+    },
+    {
+     "towns": 12,
+     "text": "Cooperative. Unassuming. Easy to overlook."
+    },
+    {
+     "towns": 12,
+     "text": "Helpful in the small practical ways that don't invite scrutiny."
+    },
+    {
+     "towns": 11,
+     "text": "Asks good questions about your journey. Remembers the answers."
+    },
+    {
+     "towns": 10,
+     "text": "Volunteers information before you ask. Seems invested in your success here."
+    }
+   ],
+   "topMasked": [
+    {
+     "towns": 16,
+     "tpl": "Answers questions. Asks nothing. Remembers more than they show."
+    },
+    {
+     "towns": 12,
+     "tpl": "Cooperative. Unassuming. Easy to overlook."
+    },
+    {
+     "towns": 12,
+     "tpl": "Helpful in the small practical ways that don't invite scrutiny."
+    },
+    {
+     "towns": 11,
+     "tpl": "Asks good questions about your journey. Remembers the answers."
+    },
+    {
+     "towns": 10,
+     "tpl": "Volunteers information before you ask. Seems invested in your success here."
+    }
+   ]
+  }
+ }
+}

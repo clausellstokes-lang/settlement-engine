@@ -181,6 +181,7 @@ const unruled = new Map();
 const T = towns.map((r) => {
   const mask = maskerFor(r.facts || {});
   const tpls = new Map();
+  const rawS = new Map(); // (5) every S printing, word for word: sentence -> { tpl, fams }
   for (const [tab0, lines] of Object.entries(r.views)) {
     const tab = tab0.replace(/^web:/, '');
     for (const [text, , q, c] of lines) {
@@ -194,11 +195,15 @@ const T = towns.map((r) => {
         if (fam === 'unruled') { const k = `${tab} | ${comps} | ${tid}`; const u = unruled.get(k) || { n: 0, ex: sent }; u.n++; unruled.set(k, u); }
         let o = tpls.get(tpl); if (!o) { o = { cls: new Set(), fams: new Set(), tabs: new Map(), n: 0, fills: new Set(), raw: new Set(), ex: sent }; tpls.set(tpl, o); }
         o.cls.add(cls); o.fams.add(fam); o.tabs.set(tab, (o.tabs.get(tab) || 0) + 1); o.n++; o.raw.add(sent);
+        if (cls === 'S') {
+          (o.sfams || (o.sfams = new Set())).add(fam); o.sN = (o.sN || 0) + 1;
+          let q = rawS.get(sent); if (!q) { q = { tpl, fams: new Set() }; rawS.set(sent, q); } q.fams.add(fam);
+        }
         o.fills.add(JSON.stringify(fills.map(([k, v]) => `${k}:${v}`)));
       }
     }
   }
-  return { seed: r.seed, size: r.size, name: r.name, tpls };
+  return { seed: r.seed, size: r.size, name: r.name, tpls, rawS };
 });
 const N = T.length;
 const isSig = (o) => o.cls.has('S') || o.cls.has('B');
@@ -320,9 +325,69 @@ function readsAsOf(list, pred) {
 }
 const readsAs = { strict: readsAsOf(hot.strict.list, isSigStrict), signature: readsAsOf(hot.signature.list, isSig) };
 
+// ── 5 READS THE SAME: measure 2 UNMASKED, S only (the chair's follow-up, 2026-11-30). A repeat is an S sentence printed
+// word for word (names and numbers included) by two or more towns of the window; the same 1,000 windows. ──
+const SLOTLESS = (tpl) => !/⟨[TNIPG]⟩/.test(tpl); // (7) no own-fact slot (⟨S⟩ and 0 are not own facts)
+const verb = windows.map((w) => {
+  const c = new Map();
+  for (const i of w) for (const [sent] of T[i].rawS) c.set(sent, (c.get(sent) || 0) + 1);
+  return [...c.entries()].filter(([, k]) => k >= 2).map(([sent, k]) => ({ sent, k }));
+});
+const verbCount = new Map(); const famOfSent = new Map(); const tplOfSent = new Map();
+for (const t of T) for (const [sent, q] of t.rawS) { let f = famOfSent.get(sent); if (!f) { f = new Set(); famOfSent.set(sent, f); } q.fams.forEach((x) => f.add(x)); tplOfSent.set(sent, q.tpl); }
+const townsOfSent = new Map(); for (const t of T) for (const [sent] of t.rawS) townsOfSent.set(sent, (townsOfSent.get(sent) || 0) + 1);
+for (const x of verb) for (const r of x) verbCount.set(r.sent, (verbCount.get(r.sent) || 0) + 1);
+const verbTotal = verb.reduce((a, x) => a + x.length, 0);
+const verbatim = {
+  repeated: dist(verb.map((x) => x.length)),
+  inThreePlusTowns: dist(verb.map((x) => x.filter((r) => r.k >= 3).length)),
+  repeatsTotal: verbTotal, distinctRepeatedSentences: verbCount.size,
+  top20: [...verbCount.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 20).map(([sent, n], k) => ({
+    rank: k + 1, sent, windows: n, windowShare: +(n / NWIN).toFixed(3), townShare: +((townsOfSent.get(sent) || 0) / N).toFixed(3), fams: [...famOfSent.get(sent)].join(','), slotless: SLOTLESS(tplOfSent.get(sent)),
+  })),
+  byFamily: (() => { const m = new Map(); for (const x of verb) for (const r of x) for (const f of famOfSent.get(r.sent)) m.set(f, (m.get(f) || 0) + 1); return Object.fromEntries([...m.entries()].sort((a, b) => b[1] - a[1]).map(([f, n]) => [f, +(n / (verbTotal || 1)).toFixed(3)])); })(),
+};
+
+// ── 6 WITHIN A TOWN, S only, the Overview's echoes set aside: which families the repeats come from ──
+const w6 = { towns: 0, instances: 0, byFamilyTowns: new Map(), byFamilyInstances: new Map(), exactTowns: 0, exactByFamilyTowns: new Map() };
+for (const t of T) {
+  const famsHit = new Set(); const famsExact = new Set(); let hit = false; let exact = false;
+  for (const [, o] of t.tpls) {
+    if (!o.sN) continue;
+    const n = o.n - (o.tabs.get('Summary/Overview') || 0);
+    if (n < 2) continue;
+    hit = true; w6.instances++;
+    for (const f of o.sfams) { famsHit.add(f); w6.byFamilyInstances.set(f, (w6.byFamilyInstances.get(f) || 0) + 1); }
+    if (o.raw.size < o.n) { exact = true; for (const f of o.sfams) famsExact.add(f); }
+  }
+  if (hit) w6.towns++; if (exact) w6.exactTowns++;
+  for (const f of famsHit) w6.byFamilyTowns.set(f, (w6.byFamilyTowns.get(f) || 0) + 1);
+  for (const f of famsExact) w6.exactByFamilyTowns.set(f, (w6.exactByFamilyTowns.get(f) || 0) + 1);
+}
+const fam6 = (m, of) => Object.fromEntries([...m.entries()].sort((a, b) => b[1] - a[1]).map(([f, n]) => [f, { towns: n, ofAllTowns: +(n / N).toFixed(3), ofRepeatingTowns: +(n / (of || 1)).toFixed(3) }]));
+const withinFamilies = {
+  townsWithRepeat: w6.towns, share: +(w6.towns / N).toFixed(3), repeatedTemplates: w6.instances,
+  byFamilyTowns: fam6(w6.byFamilyTowns, w6.towns),
+  byFamilyInstances: Object.fromEntries([...w6.byFamilyInstances.entries()].sort((a, b) => b[1] - a[1]).map(([f, n]) => [f, +(n / (w6.instances || 1)).toFixed(3)])),
+  exactSameWords: { towns: w6.exactTowns, share: +(w6.exactTowns / N).toFixed(3), byFamilyTowns: fam6(w6.exactByFamilyTowns, w6.exactTowns) },
+};
+
+// ── 7 SLOTLESS SIGNATURE TEMPLATES ──
+const sTpls = new Map(); let sPrint = 0; let sPrintSlotless = 0;
+for (const t of T) for (const [tpl, o] of t.tpls) { if (!o.sN) continue; sTpls.set(tpl, SLOTLESS(tpl)); sPrint += o.sN; if (SLOTLESS(tpl)) sPrintSlotless += o.sN; }
+const slotlessFam = new Map(); for (const t of T) for (const [tpl, o] of t.tpls) if (o.sN && SLOTLESS(tpl)) for (const f of o.sfams) slotlessFam.set(f, (slotlessFam.get(f) || 0) + o.sN);
+const verbSlotless = verb.reduce((a, x) => a + x.filter((r) => SLOTLESS(tplOfSent.get(r.sent))).length, 0);
+const slotless = {
+  sTemplates: sTpls.size, slotlessTemplates: [...sTpls.values()].filter(Boolean).length,
+  slotlessTemplateShare: +([...sTpls.values()].filter(Boolean).length / (sTpls.size || 1)).toFixed(3),
+  sPrintings: sPrint, slotlessPrintings: sPrintSlotless, slotlessPrintingShare: +(sPrintSlotless / (sPrint || 1)).toFixed(3),
+  verbatimRepeats: verbTotal, verbatimRepeatsSlotless: verbSlotless, slotlessShareOfVerbatimRepeats: +(verbSlotless / (verbTotal || 1)).toFixed(3),
+  slotlessPrintingsByFamily: Object.fromEntries([...slotlessFam.entries()].sort((a, b) => b[1] - a[1]).map(([f, n]) => [f, +(n / (sPrintSlotless || 1)).toFixed(3)])),
+};
+
 const out = {
   label: LABEL, files: FILES.map((f) => f.split('/').pop()), towns: N, errors, sizes: sizeN,
-  within, withinNoOverviewEcho, window, hot, readsAs,
+  within, withinNoOverviewEcho, window, hot, readsAs, verbatim, withinFamilies, slotless,
   classes: Object.fromEntries([...famStats.entries()].sort((a, b) => b[1] - a[1])),
   unruled: Object.fromEntries([...unruled.entries()].sort((a, b) => b[1].n - a[1].n).slice(0, 40).map(([k, u]) => [k, `${u.n} :: ${u.ex.slice(0, 120)}`])),
   captions: CAPTIONS.size,

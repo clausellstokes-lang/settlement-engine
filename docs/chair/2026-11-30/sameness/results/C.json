@@ -2869,6 +2869,293 @@
    "withOwnSlotNotTown": 13
   }
  },
+ "verbatim": {
+  "repeated": {
+   "buckets": {
+    "zero": 0,
+    "one": 0,
+    "two": 0,
+    "threePlus": 1
+   },
+   "mean": 318.57,
+   "p10": 172,
+   "median": 313,
+   "p90": 468,
+   "max": 662
+  },
+  "inThreePlusTowns": {
+   "buckets": {
+    "zero": 0,
+    "one": 0,
+    "two": 0,
+    "threePlus": 1
+   },
+   "mean": 116.44,
+   "p10": 38,
+   "median": 107,
+   "p90": 206,
+   "max": 380
+  },
+  "repeatsTotal": 318567,
+  "distinctRepeatedSentences": 4110,
+  "top20": [
+   {
+    "rank": 1,
+    "sent": "Someone keeps paying off their small debts around the place before they can, and has left no name.",
+    "windows": 996,
+    "windowShare": 0.996,
+    "townShare": 0.519,
+    "fams": "hook",
+    "slotless": true
+   },
+   {
+    "rank": 2,
+    "sent": "They have promised the same order to two buyers, and both are due to collect on the same morning.",
+    "windows": 995,
+    "windowShare": 0.995,
+    "townShare": 0.488,
+    "fams": "hook",
+    "slotless": true
+   },
+   {
+    "rank": 3,
+    "sent": "Their landlord has doubled the rent and will lower it only if they report on the family next door.",
+    "windows": 963,
+    "windowShare": 0.963,
+    "townShare": 0.404,
+    "fams": "hook",
+    "slotless": true
+   },
+   {
+    "rank": 4,
+    "sent": "Two neighbours have each asked them to stand witness in the same dispute, on opposite sides.",
+    "windows": 962,
+    "windowShare": 0.962,
+    "townShare": 0.419,
+    "fams": "hook",
+    "slotless": true
+   },
+   {
+    "rank": 5,
+    "sent": "Their spouse has been making payments to someone every month for years, and will not say who.",
+    "windows": 947,
+    "windowShare": 0.947,
+    "townShare": 0.377,
+    "fams": "hook",
+    "slotless": true
+   },
+   {
+    "rank": 6,
+    "sent": "A young trader has been undercutting them in ways that shouldn't be possible on their claimed capital.",
+    "windows": 943,
+    "windowShare": 0.943,
+    "townShare": 0.38,
+    "fams": "hook",
+    "slotless": true
+   },
+   {
+    "rank": 7,
+    "sent": "Their apprentice has been talking to a rival, and came back with an offer to buy them out.",
+    "windows": 943,
+    "windowShare": 0.943,
+    "townShare": 0.384,
+    "fams": "hook",
+    "slotless": true
+   },
+   {
+    "rank": 8,
+    "sent": "Their son has been seen at night with people who do not work, and comes home with coin.",
+    "windows": 943,
+    "windowShare": 0.943,
+    "townShare": 0.387,
+    "fams": "hook",
+    "slotless": true
+   },
+   {
+    "rank": 9,
+    "sent": "They have seen the same unmarked cart pass their door three nights running, and have not wondered why.",
+    "windows": 935,
+    "windowShare": 0.935,
+    "townShare": 0.374,
+    "fams": "hook",
+    "slotless": true
+   },
+   {
+    "rank": 10,
+    "sent": "A family they look after has stopped answering the door, and the shutters have stayed closed for a week.",
+    "windows": 932,
+    "windowShare": 0.932,
+    "townShare": 0.357,
+    "fams": "hook",
+    "slotless": true
+   },
+   {
+    "rank": 11,
+    "sent": "They found something hidden in a place it shouldn't be.",
+    "windows": 929,
+    "windowShare": 0.929,
+    "townShare": 0.349,
+    "fams": "hook",
+    "slotless": true
+   },
+   {
+    "rank": 12,
+    "sent": "They haven't told anyone.",
+    "windows": 929,
+    "windowShare": 0.929,
+    "townShare": 0.349,
+    "fams": "hook",
+    "slotless": true
+   },
+   {
+    "rank": 13,
+    "sent": "They saw an accident that was no accident, and the person responsible knows they saw it.",
+    "windows": 928,
+    "windowShare": 0.928,
+    "townShare": 0.349,
+    "fams": "hook",
+    "slotless": true
+   },
+   {
+    "rank": 14,
+    "sent": "Someone left an item in their care and hasn't returned.",
+    "windows": 927,
+    "windowShare": 0.927,
+    "townShare": 0.352,
+    "fams": "hook",
+    "slotless": true
+   },
+   {
+    "rank": 15,
+    "sent": "The absence is now suspicious.",
+    "windows": 927,
+    "windowShare": 0.927,
+    "townShare": 0.352,
+    "fams": "hook",
+    "slotless": true
+   },
+   {
+    "rank": 16,
+    "sent": "The merchants have argued against every one of them, and nothing has been settled yet.",
+    "windows": 927,
+    "windowShare": 0.927,
+    "townShare": 0.362,
+    "fams": "headline,overview-desc",
+    "slotless": true
+   },
+   {
+    "rank": 17,
+    "sent": "None of them knew each other.",
+    "windows": 924,
+    "windowShare": 0.924,
+    "townShare": 0.358,
+    "fams": "hook",
+    "slotless": true
+   },
+   {
+    "rank": 18,
+    "sent": "Three different people have asked them the same unusual question.",
+    "windows": 924,
+    "windowShare": 0.924,
+    "townShare": 0.358,
+    "fams": "hook",
+    "slotless": true
+   },
+   {
+    "rank": 19,
+    "sent": "A cousin has arrived to stay without warning, and spends every day watching one particular house.",
+    "windows": 923,
+    "windowShare": 0.923,
+    "townShare": 0.347,
+    "fams": "hook",
+    "slotless": true
+   },
+   {
+    "rank": 20,
+    "sent": "They overheard two people they know settle a bribe, and do not know whom to tell.",
+    "windows": 921,
+    "windowShare": 0.921,
+    "townShare": 0.349,
+    "fams": "hook",
+    "slotless": true
+   }
+  ],
+  "byFamily": {
+   "hook": 0.36,
+   "npc-voice": 0.234,
+   "npc-secret": 0.202,
+   "npc-goal": 0.062,
+   "overview-desc": 0.041,
+   "desk-prose": 0.038,
+   "daily-moment": 0.031,
+   "npc-situation": 0.021,
+   "headline": 0.009,
+   "crisis-desc": 0.004,
+   "quote": 0.002
+  }
+ },
+ "withinFamilies": {
+  "townsWithRepeat": 300,
+  "share": 0.333,
+  "repeatedTemplates": 1226,
+  "byFamilyTowns": {
+   "npc-goal": {
+    "towns": 225,
+    "ofAllTowns": 0.25,
+    "ofRepeatingTowns": 0.75
+   },
+   "overview-desc": {
+    "towns": 134,
+    "ofAllTowns": 0.149,
+    "ofRepeatingTowns": 0.447
+   },
+   "npc-situation": {
+    "towns": 101,
+    "ofAllTowns": 0.112,
+    "ofRepeatingTowns": 0.337
+   }
+  },
+  "byFamilyInstances": {
+   "npc-goal": 0.766,
+   "overview-desc": 0.152,
+   "npc-situation": 0.082
+  },
+  "exactSameWords": {
+   "towns": 134,
+   "share": 0.149,
+   "byFamilyTowns": {
+    "overview-desc": {
+     "towns": 134,
+     "ofAllTowns": 0.149,
+     "ofRepeatingTowns": 1
+    }
+   }
+  }
+ },
+ "slotless": {
+  "sTemplates": 9728,
+  "slotlessTemplates": 6932,
+  "slotlessTemplateShare": 0.713,
+  "sPrintings": 183179,
+  "slotlessPrintings": 134122,
+  "slotlessPrintingShare": 0.732,
+  "verbatimRepeats": 318567,
+  "verbatimRepeatsSlotless": 301085,
+  "slotlessShareOfVerbatimRepeats": 0.945,
+  "slotlessPrintingsByFamily": {
+   "hook": 0.314,
+   "npc-voice": 0.199,
+   "npc-secret": 0.179,
+   "npc-goal": 0.091,
+   "overview-desc": 0.059,
+   "daily-moment": 0.055,
+   "desk-prose": 0.049,
+   "npc-situation": 0.026,
+   "quote": 0.013,
+   "headline": 0.013,
+   "crisis-desc": 0.006
+  }
+ },
  "classes": {
   "X label": 202857,
   "B relationship": 85112,
