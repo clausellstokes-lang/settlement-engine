@@ -386,3 +386,19 @@ SEAT: 127b's builder. NEXT LANDING: 124b.
   reason "after-base: culture-true-127", the mapping old to new written down, the 4 stale rows shrunk by the door in the
   same commit, the diff exactly 4 out and 3 in, held by three named tests and a mutant, cited in the TIP under "registers
   moved other than by the door". Vetoable.
+- 11:15 UTC on 2026-11-30: **LL-12, ON READER LEDGER-LEAK 2's STOPPER CANDIDATE (master and the cure alike; CONFIRMED on 300 births of its own):
+  A HOUSE HIDDEN WHOLE IS STILL NAMED ON THE READER's ECONOMICS TAB BY THE CRIMINAL INCOME ROW, in a town with no power of
+  that name** (r2-8279: "Thieves' guild (powerful)" hidden whole; the cure still serves `economicState.incomeSources[3]` =
+  "Thieves' Guild Revenue", 10%, isCriminal: the only word of the guild left on the page). The generator labels that row
+  FROM the criminal houses on the roster; Q2's exact-name match never reaches it. On 300 towns the cure serves Thieves'
+  Guild Revenue 2 of 2 born, Smuggling Network 9 of 26, Criminal Syndicate 21 of 25. **RULED, IN THE CURE (unit 6d), by
+  Q1's own principle:** a criminal income row whose label the generator derives from roster houses is WITHHELD for an
+  audience when every house that would give it that label is hidden whole for that audience and no visible power carries
+  the name; judged by the generator's one labelling function over the shown houses (provenance, never a second list of
+  names); client and SQL twin; red first on r2-8279; both directions; measured first on 272+ births. The builder (resumed)
+  waits for the running whole check to end before it writes in the tree. The reader is asked to judge the rule's edges.
+  Otherwise the reader so far, on 96 edited births of its own: every default channel 0 originals and 0 dates; the owner's
+  record, Revert, `full: true` and the DM share equal to master 96 of 96.
+- 11:15 UTC on 2026-11-30: PAGE-TRUTH 2 pushed a4028a546 (UNIT-PROOFS, the base / U2 / U1 runs). U2: births 0; the players' page moves C 755 |
+  V 705; the trust grade's "-4" falls from 900 | 900 towns to 0 | 2. U1: births 272 | 299; party lines on the owner's page
+  and session view fall to 0. U4's run in flight; "128 U1 U2 U4 BUILT" expected about 13:30 UTC with the goldens table.
