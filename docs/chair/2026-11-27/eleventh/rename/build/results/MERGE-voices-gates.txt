@@ -1,0 +1,27 @@
+# GATES AT THE MERGE OF THE VOICES (RENAME-BUILD 4), Mon Nov 30 12:21:22 UTC 2026. Each by its own exit code (gate-tail), never through a pipe.
+## tests/lint whole, ONCE, at 32ae5a0f1 (the merge's src; started 11:48:38, 989.72 s): Test Files  3 failed | 234 passed (237); Tests  4 failed | 3458 passed (3462); exit 1
+ FAIL  tests/lint/proseComposed.walker.test.js > A0b — the text claims every declared field and no other > ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY
+ FAIL  tests/lint/proseCorpusBytes.test.js > the prose byte ratchet — the roster and the measurement (ARCH §10) > GZIP sits inside the 1 % band around its committed figure
+ FAIL  tests/lint/proseCorpusBytes.test.js > the prose byte ratchet — the roster and the measurement (ARCH §10) > RAW is EXACT: above fails, below demands the row be lowered
+ FAIL  tests/lint/siteCoherenceRatchet.test.js > site-coherence contradiction ratchet (Wave 0 — inventory freezing, never correctness) > C1 — the live row set equals the frozen baseline in both directions
+## the three red files, each ALONE at the merge and on the line fce944924: the same tests and the SAME failure messages (diff of the assertion lines: empty):
+   proseComposed.walker: merge Tests  1 failed | 86 passed (87) | line Tests  1 failed | 86 passed (87)
+   proseCorpusBytes: merge Tests  2 failed | 16 passed (18) | line Tests  2 failed | 16 passed (18)
+   siteCoherenceRatchet: merge Tests  1 failed | 8 passed (9) | line Tests  1 failed | 8 passed (9)
+## typecheck:ratchet 167 (ceiling 167), typecheck:domain:strict 1113 (ceiling 1113): the lane push gate at 3ad27480a (the merge's src), results/MERGE-voices-push-gate.txt
+## at 32ae5a0f1 (the merge's src):
+node scripts/check-observed-shape-readers.mjs: [gate-tail] exit: 0 (the gate's own status, not a pipe's)
+node scripts/check-writer-reach.mjs: [gate-tail] exit: 0 (the gate's own status, not a pipe's)
+node scripts/wiring-census.mjs --check: [gate-tail] exit: 0 (the gate's own status, not a pipe's)
+## the lane's kind and tie tests, each alone at the merge (before 8a147b654 the walker red: the voices' cardsOf.js read, listed by 8a147b654; after: 3 of 3):
+tests/domain/powerKindKeepsOnRename.test.js	0	Tests  45 passed (45)
+tests/security/powerDmKindNeverServed.pglite.test.js	0	Tests  5 passed (5)
+tests/domain/formVerdicts.test.js	0	Tests  8 passed (8)
+tests/architecture/powerKindNameReads.test.js	1	Tests  1 failed | 2 passed (3)
+tests/data/stressPowerFacesAppendOnly.test.js	0	Tests  2 passed (2)
+tests/security/renameKeepsTheVeil.test.jsx	0	Tests  2 passed (2)
+tests/domain/seat/holderOfSeat.test.js	0	Tests  51 passed (51)
+tests/domain/traditionDescription.test.js	0	Tests  57 passed (57)
+tests/domain/rulingPower.test.js	0	Tests  22 passed (22)
+## tests/build (VERIFY_DIST=1): results/MERGE-voices-tests-build.txt (the line's 13, by name, on both).
+## the walker after 8a147b654: Tests 3 passed (3); the lighting census walker after: 34 of 34 (no title added).
