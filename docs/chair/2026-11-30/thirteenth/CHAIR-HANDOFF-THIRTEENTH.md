@@ -100,3 +100,17 @@ Each seat's start prompt is its session's first message (`list_events` on the se
   the rites), on C dp-city-4, read whole by the chair; the lighting census by its door (titles 32,440 to 32,442); the
   phone-chrome comment; `tests/lint` whole = the line's three. Sent to READER VOICES 4 for the delta and the FINAL. The
   landing waits only on that FINAL.
+- 08:53 UTC on 2026-11-30: **READER VOICES 4's INTERIM (e75839d52 on `lane/reader-voices-3-2026-11-29`, notes sections 20 to 26): NOTHING NEW
+  STANDS AGAINST THE VOICES.** CONFIRMED by its own runs: LANDVOICES's 60 = LANDSURVEY2's 60; 3192 is the live state-prose
+  variant count against the shift register's 3182 pin (+1 point 119, +9 the survey's, the voices 0); 3172 is the reader
+  surfaces off the 2026-11-20 record (the survey took 3174 to 3172; all 3,300 hashes join = line); the shards cover its wide
+  group; R3-4 owes no re-run. NEW: a lane branch triggers NO CI run, so the browser job was unread on the voices: the reader
+  ran Chromium end to end at ae67d51a5 itself (144 passed, 8 skipped, 0 failed; Chromium 158, CI pins 148; no WebKit).
+  Still running: the 34 red files' WHOLE messages on both trees; the quotes in a real browser; the voices' tests under tr_TR.
+  INBOX FOR THE LINE's CLOSE (not the voices'): the shift register's five pins (+10 variants); the reader-bytes record.
+- 08:53 UTC on 2026-11-30: **T-7 THE MODELS (the reader's point on the chair's own ruling, accepted).** The standard as amended on 2026-11-18
+  ("Switch all fable tasks to opus 5.5") gives no role to Fable. The owner's words of today, in this session, which he
+  opened on Fable 5.2 ("use the most optimal combination of models and effort"), are read as returning the choice of model
+  and effort per seat to the chair, Fable included, as his word of 2026-11-08 18:01 did: the chair and the independent
+  readers on Fable 5.2 (the judgment roles), builders on Opus 5.5 at high, shards on Sonnet. The standard's text on the line
+  gains this as a fourth amendment in the next landing's docs commit. Vetoable; told to the owner.
