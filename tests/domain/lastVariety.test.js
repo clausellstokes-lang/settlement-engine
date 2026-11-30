@@ -52,6 +52,9 @@ const NEW_LINES = [
 const BASE_COUNTS = { 'Very Safe': 5, Safe: 5, Moderate: 8, Unsafe: 4 };
 /** the lines this seat appended to each pool (LR6 added Safe v8 and Unsafe v7) */
 const ADDED = { 'Very Safe': 2, Safe: 3, Moderate: 2, Unsafe: 3 };
+/** appended after this seat, by the same law (appended, nothing renumbered): SURVEY-FINAL's S-D-Y2-b (034b34f99) gave `Very Safe`
+ * its v8, the line beside a crime wave (THE SURVEY'S JOIN, the twelfth chair's ruling of 2026-11-30 00:00 UTC; red on FINAL alone) */
+const LATER = /** @type {Record<string, number>} */ ({ 'Very Safe': 1 });
 const variantOf = (/** @type {string} */ pool, /** @type {number} */ vid) => (BLOCK.pools[pool] || []).find((/** @type {any} */ v) => v.vid === vid);
 
 /** the bar0- arm of the census probe's seed map (as `faultsDesks.test.js`), and the census's own plan for the 720 */
@@ -122,7 +125,7 @@ describe('LAST-VARIETY item 1: two lines at the end of each DS-DEF-3 safety pool
   it('each pool keeps its old lines at their numbers and takes the two new ones at the NEXT numbers, declared', () => {
     const failures = collectSeedFailures(Object.keys(BASE_COUNTS), (pool) => {
       const vids = BLOCK.pools[pool].map((/** @type {any} */ v) => v.vid);
-      expect(vids, pool).toEqual(Array.from({ length: BASE_COUNTS[/** @type {keyof typeof BASE_COUNTS} */ (pool)] + ADDED[/** @type {keyof typeof ADDED} */ (pool)] }, (_, i) => i + 1));
+      expect(vids, pool).toEqual(Array.from({ length: BASE_COUNTS[/** @type {keyof typeof BASE_COUNTS} */ (pool)] + ADDED[/** @type {keyof typeof ADDED} */ (pool)] + (LATER[pool] || 0) }, (_, i) => i + 1));
     });
     expectNoSeedFailures(failures, 'the vids law: appended, nothing renumbered');
     for (const { pool, vid, marks } of NEW_LINES) expect(variantOf(pool, vid)?.marks, `${pool} v${vid}`).toEqual(marks);
