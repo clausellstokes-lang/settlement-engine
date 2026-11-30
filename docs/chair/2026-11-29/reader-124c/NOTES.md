@@ -309,3 +309,37 @@ The cure: `renameTownInEventLog` passes over every `type === 'RENAME_SETTLEMENT'
   - K6's id line is unchanged in renameTownInRecord.
 - **PLAUSIBLE (read):** a table-authored chronicle line is always typed `TABLE_INCIDENT` (tableLedger.js, pendingEditIntents.js), so none can fall under the `RENAME_SETTLEMENT` exemption.
 - **K6 at 67bca37e7** (the draft road, `results/k6-draft-road-67bca37e7.jsonl`): identical to 61336001e's filed measure, with the same adopted ids. CONFIRMED.
+
+## THE TIP: "TIP? 124c fa8aca216" (the chair relayed it at 00:34 UTC on 2026-11-30): JUDGED, 00:36 UTC
+- **What fa8aca216 is:** DOCS ONLY over 67bca37e7 (`git diff 67bca37e7 fa8aca216 -- . ':(exclude)docs'` is empty): TIP-124c.md, STATE.md and two lint records.
+  - The code and registers are 67bca37e7's, judged above (gates, births, (b), K6); the probes at e72bc7aae run the same src.
+- **The TIP's named limits, against my runs:**
+  - The shield's limit: Clock 616 and Guard move, identical to the sweep accepted at 783384680.
+  - K2-12's left campaign: 580 leaves, the same count as (b)'s campaign. The failed load and its repair, and the content preview: e-limits, identical.
+  - K11 struck: the map-import tick is refused no_seed at base and tip (c-regen).
+  - The mark: no public road (c-served); it survives a reload (c-reload); the DM-full share carries it and the gallery import scrubs it (c-dmfull).
+  - The gates: 228/231 with the same three reds.
+- **PLAUSIBLE (not re-run by me):**
+  - the TIP's population counts (1,264 bare words in 18,608 leaves; K2-8's 4,159 of 5,898);
+  - the mark through the account export and import;
+  - the other property reds it names (dmLayerGoldenIsolation A7, dossierProseManifest), said red on the base too.
+- **Rung 47's false `why` sentence** is named in the TIP for a later instrument seat, by the chair's word. It is not a reader finding.
+
+### THE FINAL, AS SENT
+READER 124c FINAL (00:36 UTC): 124c at fa8aca216 (code and registers at 67bca37e7) STANDS. Notes: lane/reader-124c-2026-11-29 (this file), docs/chair/2026-11-29/reader-124c/NOTES.md. My runs, the real store; base d41511438.
+
+HOLDS (CONFIRMED):
+- Gates at 67bca37e7: observed-shape exit 0; typechecks 167/167, 1,113/1,113; tests/lint each alone 228/231 in clean worktrees, the three reds' assertions identical to the base's. Births 1,800/1,800 byte-identical.
+- (A): A>B>A leaves "Koltun is now known as Morrowfen." and "Morrowfen is now known as Koltun."; A>B>C a chain; a second DM event, and a name holding the old (Koltun Vale and back): 4/4 each.
+- BOTH NAMES: no. On 60 born and 16 lived towns the old name prints only in the rename record (C 90, V 90, lived 96 lines; DM lines 0, were 48 and 60 at 783384680; others 0), on every page (owner's, shared, campaign, PDF, Foundry).
+- (a) other rows and planted names unmoved; rename back byte for byte save the named homes (id, both config homes, the mark).
+- K2-8's shield: identical to 783384680 (6 of 8 words 0; Clock 616, Guard 18 per town, the amended limit).
+- (b) four orders before the load: earlier names 0 leaves, in memory and cache.
+- (C/D): never-renamed ticks byte-identical to the base (6/6), Apply Saved as there; renamed towns keep the name on the library and map-import roads (6/6), across three ticks and a reload; the public sanitizer serves no mark; the DM-full share serves it and both gallery imports drop it (at 1aa5d9204 the import kept it). No third config road.
+- K2-10, K6's draft road, (e)'s limits and the TIP's (580 left-campaign leaves; the preview; K11 struck): as run. Its counts I did not re-run (1,264; 4,159): PLAUSIBLE. (d)'s pages carry: no view code moved, births identical (PLAUSIBLE, by diff).
+- (g) as reported: 06e333035's -47; 6c270dcfb's `veiled` a dead binding.
+NOTE: e72bc7aae's chainPrintSites red was my probe directory; clean, 6/6.
+
+K12 (the amended patch on the tip): applies clean; 60 towns, 539 people: 0 left, back 539/539, others 0; DM-edited homes move field, value and original together (174/174), a revert prints the new name (174/174); its files green save the ratchet's three line reds, byte-identical to the base. Sound in what it claims; one choice is the owner's: it takes the power's rule (RUNG1B-F8: the DM's own words move) where the town's rename keeps them (K2-3), and on four editable paths only. So one card reads "Odalric Venn wants the mine back." beside the DM's "Li Yang trusts nobody." (2/2), and one edited line follows a person's rename but not the town's. Either rule alone is coherent; the patch mixes them.
+
+NOT CHECKED: the whole suite; laid-out PDF bytes and the Foundry zip (read: the PDF tree's text, the module files); cloud rows; the map canvas, RealmInspector, the campaign PDF (leaf counts only); a rename during an advance; two people of one name; a lifecycle "New X" after an owner's rename (the DM-full share would then serve a former name: PLAUSIBLE).
