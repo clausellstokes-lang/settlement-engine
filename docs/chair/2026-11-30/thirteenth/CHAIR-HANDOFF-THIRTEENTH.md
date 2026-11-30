@@ -764,3 +764,9 @@ SEATS: seven child seats active and four shard helpers; the leak builders run in
   lazy-boundary test, one spelling, the whole measure and every K12-S mutant re-proven, births against eff69dc72; a growth
   up to +1,000 raw is signed, past it the figure comes back. tests/build the same 13 on both trees. 124d then merges
   124b's last tip 2277c2281 (tests only over eff69dc72).
+- 14:10 UTC on 2026-11-30: **F7 (the leak's reader; master and the cure alike; not the ledger): A SHARE THE DM FROZE PRINTS TODAY's TOWN ON ITS
+  GALLERY TILE AND AS ITS PAGE's TITLE** (the tile helper of migration 147 reads the name and seven facets from the live
+  record whatever the share's mode; the dossier function returns the live record beside the copy). **RULED: not a stopper
+  of the cure; named in the owner's note (the brief's item 23); A UNIT FOR THE LINE, filed with the share-veil work and
+  the prerelease list:** for a snapshot share the tile helper and the dossier function read the COPY and the live record
+  is not returned.

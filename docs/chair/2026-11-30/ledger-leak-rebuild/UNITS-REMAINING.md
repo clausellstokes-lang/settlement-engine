@@ -170,3 +170,12 @@ clean temporary worktree of the commit and removed it after). No edge bundle reb
     economy, a criminal faction's depth).
 22. ALSO GAINED BY 6h, say it: the campaign member page now passes the client's `toPublicSafe`, so it no longer prints the
     server's answer raw before 204 is applied.
+
+## ADDED 14:12 UTC, FOR 6f
+23. "Also not cured here" gains F7 (the reader, executed; master and the cure alike): A SHARE THE DM FROZE STILL SHOWS
+    TODAY's TOWN ON ITS GALLERY TILE AND AS ITS PAGE's TITLE. The product tells the DM "Snapshot: the gallery page shows
+    the copy taken at export", but the tile prints the LIVE name, population, government and stability, the page's title
+    is the live name, and `get_gallery_dossier` still returns the live record beside the frozen copy (public-safe; bare
+    after 204). Example for the note: a DM froze the town before a coup; every visitor of the gallery list reads the new
+    name, the new government and the new stability on the tile. Its cure is a later unit on the working line (the tile
+    helper and the dossier function read the copy), not this cure.
