@@ -1,4 +1,4 @@
-# CULTURE-TITLES 2: STATE at 16:52 UTC on 2026-11-30 (`date -u`). AT THE TIP: TIP-127.md
+# CULTURE-TITLES 2: STATE at 17:00 UTC on 2026-11-30 (`date -u`). BUILDING 127-16/17/18 FOR ONE TIP
 
 Every ruling, verbatim: RULINGS-127.md (beside this file).
 
@@ -15,9 +15,20 @@ Every ruling, verbatim: RULINGS-127.md (beside this file).
 - **127-10:** the three forms banked on their proof (4bb7f2588): 1,620 cards, 0 exceptions. The walker went green then.
 - **U6b (k1), 127-11 (bf9ea0064):** births move exactly the 45 towns holding a name, 1,755 byte-equal; receipts coherent 45/45; doors and matchers tested with mutants; 14 pins re-pointed; edge src test.
 
-## AT THE TIP (after 127-13 and 127-14)
-- 127-13 (5b63779f7, 7a257c90f) and 127-14 / 127-15 (391042207) are built together. One `TIP? 127` sent; the 16:21 TIP is superseded.
-- Every figure is in TIP-127.md (its last two sections). NEXT: the chair's word. Do no work until a finding arrives.
+## AT b98a1a0e1: 127-13, 127-14/15 BUILT; NOT PASSED ON (three rulings crossed: 127-16, 127-17, 127-18, all verbatim in RULINGS-127.md)
+The reader's record: FINAL-READER-127.md (a copy beside this file). The 35 reds: LAND127-NEW-REDS.tsv (a copy beside this file).
+
+## THE PLAN FOR THE ONE TIP (each red-first; the TIP table holds one row per item)
+1. **127-16, the 35 reds.** Each answered. Each by its kind: the registers by their own doors (lighting last); the two walker suites that fail to load; the behaviour (cause found; a pin re-pointed only with its reason, in ONE table). Prove which come from the merge by running the same test on 08bbea4e7 alone (the worktree at `$S/linewt`).
+2. **127-17 F3:** npcAgency.js :: inferRoleArchetype reads the face key; 0 cards change archetype against 08bbea4e7 on C and V.
+3. **127-17 F9 / finding 3:** crisisHooks.js 371-376 (the healer slot) and bar8People's dealing read the face key. resolveCrisisCast and bar8People 14f go green by the cure.
+4. **127-17 F6 / finding 7:** no older form's class may move. The general faceOfRole moved sovereignOf (C dp-hamlet-2) and isElder (the woman headman). Use 127's faces only, or table each. Show 0 differ.
+5. **127-17 F8 / finding 8:** a face 127 does not table prints as at the base (the midwife's pinned pick), or is tabled.
+6. **127-17 F5 / finding 6, with 127-18:** an old stored face title prints its OLD neutral honorific ("the dean" -> "Dean"). 0 of 60 saved towns mixed.
+7. **127-17:** kill mutants M12 (crisisHolderAdmits), M14 (npcRelevanceScore), M15 (crisisCast's defender regex). Name the woman boat-master (73). Correct "U2: no birth moves" wherever the record says it.
+8. **127-18:** the door INSIDE the classifiers. Test that a DM rename (powerKind.js:193, formVerdicts.js) of a new-named seat stores priest/lawful as its old twin does. The guard must see regex literals, includes('Church'), raw 'temple' and factionArchetype(nameString). A TITLE guard: a line testing a role/title by printed words for a rule is red outside the face-key door (inferRoleArchetype, crisisHooks, deriveHookOrigin).
+9. **127-18, the three readers of sex:** cardHonorificOf (done), seatKeeper.js:71 (done), patronage.js:196 faceOf (TODO). A guard that no reader passes `gender` to a title or honorific function. Culture pools: count those cured by the mechanism; the rest go on the named list with counts.
+10. **Then:** births (only the named moves), arm B, the walker, architecture, first paint; ONE `TIP? 127` with a row for each item.
 
 ## LESSONS (by the chair's order)
 - 127-10: the presumed-things door's `--check` (`node scripts/presumed-things-door.mjs --check`) runs at EVERY unit that adds a literal of three words or more. U3 added four fresh hits unseen, because I had not run it.
