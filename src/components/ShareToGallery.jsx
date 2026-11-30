@@ -503,7 +503,7 @@ export default function ShareToGallery({
           <strong style={{ color: INK }}>Allow others to import this settlement</strong>. Let other DMs clone the public version into their own library. Private DM content (secrets, notes) is never included in an import. Off by default; save details (or re-share) to apply.
           {mode === 'live'
             ? <> A live page is view only: import stays off.</>
-            : <> An import copies the public dossier as the server sends it, which still includes what you hide from visitors.</>}
+            : <> An import copies the public dossier as the server sends it, which still includes what you hide from visitors. It copies the town as it is today, not the frozen copy.</>}
         </span>
       </label>
       {/* Per-member (per-NPC) visibility (migration 092/093). Self-hides when the

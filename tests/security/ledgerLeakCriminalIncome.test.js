@@ -262,6 +262,22 @@ describe('6i (b): every criminal income row belongs to the capture reading (bloc
     ['Criminal Syndicate Revenue, both houses shown', town({ houses: [["Thieves' guild chapter", 'trade'], ['Black market bazaar', 'trade']], crim: ["Thieves' Guild Chapter", 'Black Market Bazaar'], source: 'Criminal Syndicate Revenue' })],
   ];
 
+  // The reader's mutants J2 and J4 (6n's order): an imported record can be HAND-BUILT, so the
+  // removal at rest must not lean on a safetyProfile or a powerStructure being there.
+  it('at rest the row goes on a hand-built record with NO safetyProfile (J2) and on one with NO powerStructure (J4)', () => {
+    const noSafety = town({ source: 'Black Market Revenue' });
+    delete noSafety.economicState.safetyProfile;
+    // a generic row: only the block removes it (a house-labelled row would also go by 6d's house rule)
+    const noPower = town({ source: 'Black Market Revenue' });
+    delete noPower.powerStructure;
+    for (const [name, s] of [['no safetyProfile', noSafety], ['no powerStructure', noPower]]) {
+      const born = s.economicState.incomeSources;
+      expect(born.filter(r => r.isCriminal), name).toHaveLength(1);
+      expect(veiled(s).economicState.incomeSources, name).toEqual(born.filter(r => !r.isCriminal));
+      expect(readerPage(liveRow(s)).economicState.incomeSources, name).toEqual(born.filter(r => !r.isCriminal));
+    }
+  });
+
   it('at rest the row goes, whatever its label (each case in turn)', () => {
     for (const [name, s] of CASES) {
       const born = s.economicState.incomeSources;

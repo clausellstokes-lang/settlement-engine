@@ -68,7 +68,7 @@ import { deepClone } from '../clone.js';
 import { factionIdFromName } from '../../lib/entities.js';
 import { brokerageLegalityOf } from '../../data/informationBrokerageTuning.js';
 import { pruneUserEdits } from './publicSafe.js';
-import { houseWorksProcessor, withholdComposedFields, withholdHiddenHousesInEconomy, withholdRolesAndLevers } from './veilWithheld.js';
+import { houseWorksProcessor, namesAnyOf, withholdComposedFields, withholdHiddenHousesInEconomy, withholdRolesAndLevers } from './veilWithheld.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {{ address: string, hidden: boolean }} VeilDelta */
@@ -818,6 +818,7 @@ export function applyVeil(publicSettlement, veil) {
   pruneUserEdits(s);
 
   markVeiled(s, [...groupings].sort());
+  VEILED_HOUSES.set(s, Object.freeze(hiddenHouses.flatMap(h => [str(h.name), str(h.id)]).filter(Boolean)));
   return s;
 }
 
@@ -844,6 +845,66 @@ export function markVeiled(settlement, hidden) {
  */
 export function veilGroupingsOf(settlement) {
   return (isRec(settlement) && VEILED_GROUPINGS.get(settlement)) || Object.freeze([]);
+}
+
+/**
+ * LL-15 (6n): the names (and ids) of the houses this projection hid whole, held beside the
+ * object as the groupings are (applyVeil writes it; `veilChronicle` reads it).
+ * @type {WeakMap<object, readonly string[]>}
+ */
+const VEILED_HOUSES = new WeakMap();
+
+/**
+ * A house as the event registry PRINTS it in a chronicle line: `registry.js :: labelOf(targetId)`
+ * (everything after the LAST full stop, first letter raised, underscores to spaces), the target
+ * being the house's id or else its name (`affordanceManifest.js :: buildTargetOptions`). Mirrored,
+ * not imported: registry.js is an edge-bundle input; pinned equal by the product's own line in
+ * tests/security/ledgerLeakChronicle.test.js ("a hidden house whose name holds a full stop").
+ * @param {string} target @returns {string}
+ */
+const printedAsTarget = (target) => (target.split('.').pop() || '').replace(/^[a-z]/, c => c.toUpperCase()).replace(/_/g, ' ').trim();
+
+/**
+ * A chronicle line's time (LL-18): `appliedAt`, else `timestamp` (a flavour line, or a replayed
+ * event whose `appliedAt` is null); NaN when it has neither.
+ * @param {Rec} e @returns {number}
+ */
+function chronicleTimeOf(e) {
+  for (const v of [e.appliedAt, e.timestamp]) {
+    const at = typeof v === 'string' ? Date.parse(v) : typeof v === 'number' ? v : NaN;
+    if (Number.isFinite(at)) return at;
+  }
+  return NaN;
+}
+
+/**
+ * LL-15 (6n): THE PUBLIC CHRONICLE as the page may print it. The server answers the LIVE event
+ * log beside the record (`chronicle`, migration 032), which the veil never read. (a) A line that
+ * names a house this projection hid whole is withheld: LL-7's own matcher (`namesAnyOf`: whole
+ * words, any case) over applyVeil's own `hiddenHouses`, tried on the line AS PRINTED (the roster
+ * name, and the house as the registry prints it: `printedAsTarget`). (b) A frozen page drops every
+ * line applied AFTER its copy was taken (`snapshotAt`, the share's own time), and (LL-18) every
+ * line with no time at all (neither `appliedAt` nor `timestamp`: nothing says it is not later); a
+ * live page keeps it. A frozen share with no time of its own drops nothing. Only houses: a person's
+ * or a power's card closed for the audience keeps its floor (its name), so no line is withheld for
+ * naming one. Nothing hidden and no freeze: the same entries, in order.
+ * @template {object} E
+ * @param {unknown} projected  the page's settlement (projectShareVeil's output)
+ * @param {ReadonlyArray<E>} chronicle  the allowlisted entries
+ * @param {string | null} [snapshotAt]
+ * @returns {E[]}
+ */
+export function veilChronicle(projected, chronicle, snapshotAt = null) {
+  const hidden = (isRec(projected) && VEILED_HOUSES.get(projected)) || [];
+  const names = namesAnyOf([...hidden, ...hidden.map(printedAsTarget)]);
+  const cut = typeof snapshotAt === 'string' ? Date.parse(snapshotAt) : NaN;
+  return chronicle.filter((entry) => {
+    const e = /** @type {Rec} */ (entry);
+    if (names(e.narrativeSummary)) return false;
+    if (!Number.isFinite(cut)) return true;
+    const at = chronicleTimeOf(e);
+    return Number.isFinite(at) && at <= cut;
+  });
 }
 
 /**
