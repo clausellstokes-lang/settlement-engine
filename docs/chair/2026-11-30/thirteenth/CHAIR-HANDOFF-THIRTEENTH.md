@@ -1255,3 +1255,22 @@ lines; each mutant killed. NAMED with the TRUE counts (the builder's "8" was wro
 the man's word: 77 (69 "Vicar" to "Priest", 8 "Gydja" to "Godi"); a DM-edited woman dean prints "Senior Priest":
 both follow from 127-15 (a saved title holds no sex; saved words are not rewritten); in the limits and the RELEASE
 LIST with the DM's way out. Named: goalSentencesOnceInTown is blind to 127's words. FOR THE OWNER'S VETO with 127-15.
+
+## 20:13 TO 20:38 UTC: 124d's MEASURE ACCEPTED; LAND127B (6 NEW, RULING 127-22); 128-S3 SIGNED
+124d, the K12-S13 measure: the AI copy IS the record's deep clone with prose refined in place (generate-narrative
+index.ts:1820; the mock path too); ids, edges and keyed goal targets kept byte for byte (263 of 263). PLAN ACCEPTED:
+the copy's pass becomes `applyNpcRenameToSettlement(copy, old, new, { namesFrom: record })`, then the no-id rule on
+the copy-only prose; narrativeMutations keeps no rule of its own. Added: the id tokens `⟦entity:<id>|Name⟧` move by
+id; three limits named in the TIP (a copy narrated before a later card; a partial first-run copy;
+`scrubClerkRegister`); the town and power kinds byte-equal to before. Shards LAND124D2 on 83a2faaa2 so far: 12, 4,
+26 (the line's counts): a baseline only.
+127: the four shards LAND127B on e0b8bb8fa: 15, 4, 26, 21 = 66; by name the line's 60 all present, 0 gone, 6 NEW
+(the first round 35): landingFixtureFreshness 2 (the landing page's fixture town is stale against the engine),
+presumptionClasses.walker 2 (one new undeclared line, one stale row), the lighting census 1 (32,548 against 32,547),
+writerReach.walker 1 (`supplyShipments` missing a surface in the frozen reach). RULING 127-22: each answered in the
+same tip as 127-20 and 127-21 (the fixture by its own script; the stale row by the door; the new line cured or
+declared on proof; the writer-reach cause found before any register moves).
+128: SIGNED 128-S3 (PAGE-TRUTH 2, its branch 5cbf0cb4b): the entropy-root pins fall 36 to 35 and 47 to 46 (U3(a)
+removed one `createPRNG(` site); presumedThings widened: 9 rows re-keyed by hand; presumptionClasses: 5 rows
+re-keyed; each its own commit with the old/new hash table. Its merge measure: the line to the merge moves exactly
+U1∪U2∪U4's towns; 128b births 0/0, OWED 28 to 2. Its tip is next; then an Opus max reader and four shards.
