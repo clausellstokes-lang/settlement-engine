@@ -1,0 +1,5 @@
+# BIRTHS (tools/zz_124e_births.test.js.txt): every birth of C and V, one sha each, line 08bbea4e7 vs the branch tree at 14c6393af
+# (U1, the AI copy, U3, U2; run started 16:00:56 UTC): 1,800 of 1,800 equal. CONFIRMED.
+# R4 AT THE RECORD (tools/zz_124e_r4rec.test.js.txt), every 3rd birth (600), line vs branch (run 15:52, U1 + AI copy + U3):
+#   every power renamed through the store with R4's names: the renamed record equal 600 of 600 (no page line can move);
+#   every power renamed "Old P" and back: byte for byte on the branch 600 of 600 (the line 110 of 600). CONFIRMED.
