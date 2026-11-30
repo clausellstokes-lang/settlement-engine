@@ -1,0 +1,35 @@
+// POINT 124e U1 PROOF, R4 AT THE RECORD (POWER-CASCADE): on each birth, EVERY power renamed through the store's own action
+// (renameFactionImpl over an immer store, R4's names "The Ashen Compact of <X>", none holding an old name), one sha of the
+// renamed record; and the same with every power renamed to a name that holds its old one ("Old P") and then back. Run on two
+// trees: equal shas for R4's names say no page line can move (the page is drawn from the record alone).
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { produce } from 'immer';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { resolveFactionForRename } from '../../src/domain/factionRename.js';
+import { renameFactionImpl } from '../../src/store/settlementRenameHelpers.js';
+
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const sha = (v) => createHash('sha1').update(JSON.stringify(v)).digest('hex');
+const SUFFIX = ['Ost', 'Varn', 'Delm', 'Quor', 'Brisk', 'Tolm', 'Yarr', 'Fenk', 'Holt', 'Jusk', 'Mirn', 'Nolt', 'Pell', 'Rusk', 'Senk', 'Torv', 'Ulm', 'Wenk', 'Zorn', 'Kalb'];
+const r4Name = (i) => `The Ashen Compact of ${SUFFIX[i % SUFFIX.length]}${i >= SUFFIX.length ? Math.floor(i / SUFFIX.length) + 1 : ''}`;
+function storeOf(rec) { let state = { settlement: clone(rec), phase: 'draft', savedSettlements: [], activeSaveId: null }; return { get: () => state, set: (fn) => { state = produce(state, fn); } }; }
+async function renameEvery(st, nameOf) { const n = (st.get().settlement.powerStructure?.factions || []).length; for (let i = 0; i < n; i++) { const r = resolveFactionForRename(st.get().settlement, i); if (!r) continue; await renameFactionImpl(st.get, st.set, i, nameOf(i, r.currentName)); } return st.get().settlement; }
+it('r4rec', async () => {
+  await loadGenerationLawPayloads();
+  const STEP = Number(process.env.STEP || 1);
+  for (const K of (process.env.KS || 'C,V').split(',')) {
+    const plan = JSON.parse(readFileSync(K === 'C' ? process.env.PLANC : process.env.PLANV, 'utf8'));
+    for (let i = 0; i < plan.length; i += STEP) {
+      const born = generateSettlementPipeline(birthConfig(plan[i].config), null, { seed: plan[i].seed, customContent: {} });
+      const names = (born.powerStructure?.factions || []).map((f) => String(f.faction ?? f.name ?? ''));
+      const r4 = await renameEvery(storeOf(born), (j) => r4Name(j));
+      const st = storeOf(born); const old = await renameEvery(st, (j, cur) => `Old ${cur}`); const oldSha = sha(old);
+      const back = await renameEvery(st, (j) => names[j]);
+      const noKind = (r) => { const x = clone(r); for (const f of x.powerStructure?.factions || []) delete f.kind; return x; };
+      appendFileSync(process.env.OUT, `${JSON.stringify({ K, seed: plan[i].seed, born: sha(born), r4: sha(r4), old: oldSha, backEqual: sha(noKind(back)) === sha(born) })}\n`);
+    }
+  }
+}, 7_200_000);
