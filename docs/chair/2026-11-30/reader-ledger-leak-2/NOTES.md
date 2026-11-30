@@ -729,3 +729,58 @@ sanitizer's output); what comes back rendered as `PublicDossierView` renders it,
   files are eager: `kernel/prng.js` (7a: the +1 B) and `domain/userEdits.js` (+68 lines; `store/settlementSlice.js`
   imports it). Of its three additions `fillBareEditRecords` serves only `lib/importScrub.js` and `editedValueOf` only
   `powerSupport.js` and `crisisCast.js` (all lazy); only the bare Revert must be eager. Signing is right for a leak cure.
+
+## 13:07 to 13:11 UTC: THE MUTANTS OF 6d, 6e AND 6g (tool `m2-mutants-units.mjs`, a scratch copy of bff347e11; exit 0)
+
+| | mutants | KILLED by an assertion | SURVIVE |
+|---|---|---|---|
+| the builder's 18 of 6d (read out of its own `tools/mutants-6d.mjs`) | 18 | 17 | D07 (the early return; equivalent, as its own record says) |
+| mine (N01 to N04 of 6e, N05 to N07 of 6g, N08 and N09 of 6d) | 9 | 8 | **N04** |
+
+- **N04 SURVIVES: THE DETAILS SAVE's PATCH OF `gallery_share_dm` INTO THE SAVED ENTRY CAN GO, EVERY TEST GREEN.** 6e freezes a
+  refreshed copy by the prop that patch keeps fresh. With the patch gone, "a DM share, the box unticked and saved, then
+  Refresh" stores a DM-wide copy under a switch just saved off (my road R14 with a stale prop), where master stored a
+  public one. The line's own comment still calls it "plain cache hygiene". Pin it, or let the hook hold the saved switch.
+- N01 to N03 (6e) and N05 to N07 (6g) are killed by the builder's new arms. N08 is my own proposed rule for the mixed
+  case (the label of the shown houses must be the row's): the builder's test reds on it, because that test PINS the mixed
+  case as "the row stays" (its own D08 the same). The chair re-ruled at 13:08 (below).
+
+## 13:08 and 13:13 UTC: THE CHAIR's NEXT RULINGS (read from the queue at 13:14)
+- **UNIT 6i** (after 6h): (a) the mixed case: the row is served only if the label the ONE labelling function gives for the
+  SHOWN houses equals the row's (my line; red first on r2-11); (b) EVERY criminal income row, any label, belongs to X-21c's
+  block `power.criminalUnderside`: withheld while that block is closed (so at rest a shared page shows no criminal row).
+  ITS EDGE, put to me: should LL-11 (2) survive a closed block? NO (sent 13:17): LL-11 (2) answers whether the LABEL may
+  show; the block answers whether the FIGURE may, and the row's sentence quotes it under any label. LL-11 (2) survives
+  only with the block open.
+- **THE ORDER:** the site, then 204, never the reverse, back to back; the note says why, and that a tab left open may print
+  the engine's line until reloaded.
+- **UNIT 6k:** the 867 bytes BOUGHT BACK first (`fillBareEditRecords` and `editedValueOf` out of the eager
+  `domain/userEdits.js`), measured by the build's chunk map; 6s then re-records only what is still over.
+- "PUBLISHED OR NOT": the share's meaning, under-told: a sentence on the campaign share's option, a line in the note.
+
+## 13:16 UTC: THE CHAIR's QUESTION BACK: A BARE RECORD THE OLD CLIENT CAN LIVE WITH (tool `c9-old-client-shapes.mjs`; 24 edited towns, 2,131 served entries; a DM-typed backer line on every house and a typed cast on every crisis; sent 13:17)
+
+| the served edit record | old client: backs / cast right (of 24 towns) | old client: import, then Revert: fields wiped | NEW client: Revert wiped | on the wire |
+|---|---|---|---|---|
+| `{}` (as built) | 0 / 11 | 2,131 | 0 | 0 marked originals, 0 dates, 0 `originalValue` keys |
+| `{ value: field }` (the chair's example) | 24 / 24 | 2,131 (master's Revert writes `record.originalValue`: absent) | **2,131** (the cure's client no longer sees it as bare, and `fillBareEditRecords` skips it) | 0, 0, 0 keys; 2.9% more bytes |
+| `{ value: field, originalValue: field }` | 24 / 24 | **0** | **0** | 0 marked originals, 0 dates, **2,131 `originalValue` KEYS, each equal to its field**; 6.8% more bytes |
+
+ONE SHAPE EXISTS (the third: the cure's own import shape, made by the server); it needs no client's cooperation and it is one
+expression in `_gallery_bare_user_edits`. IT IS NOT SMALL: it puts the key the whole cure counts as zero back on every
+channel, so LL-1's "bare", the builder's assertions of `{}`, the SQL-client twin (or its equality test), the clamp's twin, the
+backfill's two counts and the owner's query (a) (which would then count every edited frozen copy forever) all change
+meaning. It buys two lines of a rare kind on tabs left open across the deploy, and a Revert pressed on such a tab. MY WORD:
+name the window.
+
+## 13:16 UTC: REGRESSION ON bff347e11, THE RESTING VEIL (tool `c1-veil-rest.mjs`, `CURE=/home/user/cure2`, 300 births)
+Against f0bbb6b49: 134 towns hide a house, 467 hidden whole, 0 still on the page, every house opened = master 300 of 300,
+nothing-hidden towns byte-equal 166 of 166: ALL THE SAME. What moved: income rows withheld 21 to 52 (6d); houses still named
+13 to 12 (r2-8279 gone; the 12 left are `Thieves' guild (powerful)` beside the visible power `Thieves' Guild`: the named
+limit). Nothing master withholds does the cure serve.
+
+## 13:19 UTC: THE RENDERED PAGE ON bff347e11 (the same walk, eight towns at rest, desktop and phone; three edited)
+Against f0bbb6b49: 148 views, 16,496 lines; 8 lines gone, none new; 2 views differ, both Systems/Economics: r2-11
+(`Criminal Syndicate Revenue`, its `7%`, its sentence, its `Criminal` tag) and **r2-8279 (`Thieves' Guild Revenue`: S1 IS OFF
+THE PAGE)**. No new empty heading, no new hole; phone = desktop; edited: 0 marked originals printed, 377 lines of the DM's
+typed words, as before.
