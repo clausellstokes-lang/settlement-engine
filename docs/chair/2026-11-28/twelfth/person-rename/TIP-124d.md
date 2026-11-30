@@ -1,7 +1,7 @@
 # TIP? 124d — K12: a person's rename moves the GENERATED sentences about that person, by the town's rule (PERSON-RENAME 2)
 
 > Written by PERSON-RENAME 2, a seat of the thirteenth chair (session_01FbPLbfwr9Z4QGmaBvzwqyi), resumed at 95f42f101. **The tip is the commit that carries this file.**
-> - **Its code:** 124d (K12, then K12-S1 to K12-S5 and T2, after READER 124d's stoppers), merged onto 124b's landing tip **eff69dc72** in **007f2c857** (registers by their doors, 68c843ee0 and f8f6258c3); the person's rules moved to the lazy `personRename.js` (K12-SIZE, 15bf4757a) with its `vite.config.js` row (K12-VITE, e8b055ce1); an edge sentence says whom it means by the edge's own ids (K12-S6, 44e3207b8); then the landed line **08bbea4e7** merged in **6d02bfe99** (the lighting census by its door, REFREEZE_SHA). Every later commit is docs and results only.
+> - **Its code:** 124d (K12, then K12-S1 to K12-S5 and T2, after READER 124d's stoppers), merged onto 124b's landing tip **eff69dc72** in **007f2c857** (registers by their doors, 68c843ee0 and f8f6258c3); the person's rules moved to the lazy `personRename.js` (K12-SIZE, 15bf4757a) with its `vite.config.js` row (K12-VITE, e8b055ce1); an edge sentence says whom it means by the edge's own ids (K12-S6, 44e3207b8); then the landed line **08bbea4e7** merged in **6d02bfe99** (the lighting census by its door, 82c9325cc); then a leaf with no id is never half-rewritten (K12-S7, red acbaafb79, cure 635c34cd9). Every later commit is docs and results only.
 > - **It supersedes** the TIPs at ae0488ccc (it did not stand: READER 124d's stoppers) and at 8483c6dee (withdrawn: K12-S1 only).
 > - **CONFIRMED** means executed by a seat of this lane, with its raw rows under `results/`. **PLAUSIBLE** means read, not executed.
 
@@ -21,7 +21,8 @@ A person's rename (`factionRename.js :: applyNpcRenameToSettlement`; the Library
    - Anywhere else it fails closed and takes the rule alone.
    - It applies to the record only; the AI copy keeps the rule (a named limit).
 6. **AN EDGE SENTENCE SAYS WHOM IT MEANS BY THE EDGE's OWN IDS (K12-S6).** Where a relationship's own `from` / `to` hold the renamed person and NO namesake (another person who prints the old name in any form), its two sentences take the KEYED rule: the old name is the person's, so the cascade runs there even where rule 3 holds an unkeyed text. An edge that also holds a namesake, and every edge that does not hold the person, keeps rule 3. Only edge sentences, only by the edge's own ids; no new matcher by name.
-7. **THE DM's OWN WORDS ARE NEVER REWRITTEN (the owner's grant, the chair's decision of 02:04 UTC).** An edited home keeps its field and ledger `value`. Only the ledger's `originalValue`, the engine's sentence, follows.
+7. **A LEAF WITH NO ID IS NEVER HALF-REWRITTEN (K12-S7).** Outside an id home (an edge whose ids hold the person and no namesake, a goal keyed by id), a leaf either moves WHOLE and returns WHOLE (the full bracketed name is itself the key), or it is left exactly as born, as the line leaves it. Where the NEW name is another entity's printed form (a bracket dropped to a base a namesake holds), the no-id rule is null; an edge's namesakes are read by the old OR the new name. No act leaves a leaf under a base a namesake holds where it meant the renamed person.
+8. **THE DM's OWN WORDS ARE NEVER REWRITTEN (the owner's grant, the chair's decision of 02:04 UTC).** An edited home keeps its field and ledger `value`. Only the ledger's `originalValue`, the engine's sentence, follows.
 
 ## THE UNITS (commits; every red first shown red, every mutant red, each tree restored)
 | unit | red first | cure | mutants (each red) |
@@ -36,7 +37,8 @@ A person's rename (`factionRename.js :: applyNpcRenameToSettlement`; the Library
 | K12-SIZE: the person's rules lazy (`src/domain/personRename.js`, granted) | 16b801c47 (`tests/build/personRenameLazy.test.js`) | 15bf4757a (moved whole: one spelling) | every K12-S mutant re-run at this code (`results/size/mutants-at-the-split.txt`) |
 | K12-VITE: one row of `vite.config.js` (granted) | | e8b055ce1 (its own commit) | the five conditions (`results/size/R-sizes-cause.md`) |
 | K12-S6: an edge sentence says whom it means by the edge's own ids (the put-back and the second rename after a drop) | 9f709ba20 | 44e3207b8 | S6-M1 to S6-M3 (`results/s6/mutants.txt`; M2 and M3 survived the first run, each reds on a new arm of the fixture) |
-| the merge of the landed line 08bbea4e7 | | 6d02bfe99; the lighting census REFREEZE_SHA | |
+| K12-S7: a leaf with no id is never half-rewritten (a secret, the pressure sentence, an edge holding both) | acbaafb79 | 635c34cd9 (K12-S5's step 1 narrowed to the leaf left as born: named) | S7-M1 to S7-M3 (`results/s7/mutants.txt`; M2 survived the first run, reds on the S6 fixture's drop case) |
+| the merge of the landed line 08bbea4e7 | | 6d02bfe99; the lighting census 82c9325cc | |
 
 **One behaviour made consistent, accepted by the chair (11:51 UTC):** where the old and new bare bases are equal ("Minghao Ma" -> "Minghao Ma (the elder)"), a keyed goal keeps the bare base, as any bracketed new name writes its bare base into a keyed goal.
 
