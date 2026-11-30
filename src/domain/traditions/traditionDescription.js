@@ -386,7 +386,7 @@ function presiderOf(houseName, settlement, reader) {
   for (const card of listOf(settlement.npcs).map(recordOf)) {
     const house = recordOf(card.institution);
     if (str(house.key) !== houseName || !str(house.title) || !str(card.name)) continue;
-    return { name: str(card.name), title: str(house.title) };
+    return { name: str(card.name), title: str(card.title) || str(house.title) }; // CULTURE-TRUE 127: the title AS THE CARD HOLDS IT (its holder's form: "the senior priestess" of the face "the dean", "the abbess" of "the abbot"), never the registry face
   }
   return null;
 }
