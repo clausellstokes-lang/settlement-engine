@@ -22,6 +22,7 @@
  * A negative (towns that print no mark of these kinds) stands beside each positive anchor: the readings still agree.
  */
 import { beforeAll, describe, expect, test, vi } from 'vitest';
+import { incomeDisplayName } from '../../src/domain/display/incomeDisplayName.js';
 
 vi.mock('../../src/store/index.js', () => {
   const data = { campaigns: [] };
@@ -144,7 +145,8 @@ describe('LEFT-PDF L1: an income share is marked in the PDF and the journal as t
         // the journal: one word for each half of the tab's mark, after the share's name
         const halves = [crisisMarkText(x.t, incomeKindShown(x.t, s)), incomeShortOf(x.t, s)].filter(Boolean).length;
         if (incomeShortOf(x.t, s) !== null) short++;
-        const m = new RegExp(`^- ${escapeRe(esc(label(s.source) || s.source))}(?: \\(([^)]+)\\))?: \\d+%$`).exec(lines[i] || '');
+        // CULTURE-TRUE 127 (C2; re-pointed by meaning): the journal prints the row's LABEL, as the tab does (incomeDisplayName)
+        const m = new RegExp(`^- ${escapeRe(esc(label(incomeDisplayName(s)) || incomeDisplayName(s)))}(?: \\(([^)]+)\\))?: \\d+%$`).exec(lines[i] || '');
         if (!m) { bad.push(`journal ${s.source}: no line "${lines[i]}"`); return; }
         const words = m[1] ? m[1].split(', ') : [];
         if (words.length !== halves) bad.push(`journal ${s.source}: ${words.length} words for the tab's ${halves} marks ("${mark}")`);

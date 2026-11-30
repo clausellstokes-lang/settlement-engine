@@ -243,7 +243,7 @@ function EconomicFlowsSection({ chains: chainsAsRead, institutionalServices = []
               {/* Income contribution */}
               {incomeEntry && !crisisMarks.incomeStopped(incomeEntry) && (
                 <div style={{fontSize:proseFontSize(FS.xxs, mobile),color:swatch.inkMag3,marginTop:4}}>
-                  Contributes to <strong>{incomeEntry.source}</strong> - {incomeEntry.percentage}% of income
+                  Contributes to <strong>{incomeDisplayName(incomeEntry)}</strong> - {incomeEntry.percentage}% of income
                 </div>
               )}
             </div>
@@ -439,7 +439,7 @@ export function EconomicsTab({economicState, settlement, narrativeNote, saveId =
               </div>
               <div style={{fontSize:proseFontSize(FS.xs, mobile),color:MUTED,lineHeight:1.45}}>
                 {isCrim&&<span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:swatch['#4A1A4A'],background:swatch['#F0E0F0'],padding:'0 4px',marginRight:4}}>Criminal</span>}
-                <strong style={{fontWeight:700,color:isCrim?'#4a1a4a':'#1c1409'}}>{src.source}</strong>{shownDesc?` ${shownDesc}`:''}
+                <strong style={{fontWeight:700,color:isCrim?'#4a1a4a':'#1c1409'}}>{incomeDisplayName(src)}</strong>{shownDesc?` ${shownDesc}`:''}
               </div>
             </div>
             );
@@ -891,3 +891,4 @@ import { ordinaryIncomeLineOf } from '../../../generators/economy/incomeLineSibl
 import { storesMonthsOf } from '../../../domain/facts/storesMonths.js';
 /** @param {unknown} s the record @returns {boolean} three months or more in store */
 function storesHeld(s) { const m = storesMonthsOf(s); return typeof m === 'number' && m >= 3; }
+import { incomeDisplayName } from '../../../domain/display/incomeDisplayName.js'; // CULTURE-TRUE 127 (C2): an income row prints its label, the key stays
