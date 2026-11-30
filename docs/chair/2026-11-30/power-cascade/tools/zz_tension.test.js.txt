@@ -1,0 +1,32 @@
+/** @vitest-environment jsdom */
+// POINT 124e U2: every birth of C and V whose relationships[].tension names a power (whole word); each such power renamed through
+// the real store to "Zyx Quorum": does the tension follow (no born name left there), and does it come back byte for byte?
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const W = '[\\p{L}\\p{N}\\p{M}_]';
+const ww = (n) => new RegExp(`(?<!${W})${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!${W})`, 'u');
+const S = () => useStore.getState(); let seq = 0;
+it('tension', async () => {
+  await loadGenerationLawPayloads();
+  for (const K of ['C', 'V']) {
+    const plan = JSON.parse(readFileSync(K === 'C' ? process.env.PLANC : process.env.PLANV, 'utf8'));
+    for (const row of plan) {
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const facs = (born.powerStructure?.factions || []).map((f, fi) => [fi, String(f.faction ?? '')]).filter(([, n]) => n);
+      for (const [ri, rel] of (born.relationships || []).entries()) for (const [fi, n] of facs) {
+        if (typeof rel?.tension !== 'string' || !ww(n).test(rel.tension)) continue;
+        seq += 1; const id = `save-t-${seq}`;
+        const entry = { id, name: born.name, tier: born.tier, settlement: clone(born), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' };
+        useStore.setState((s) => { s.savedSettlements = [entry]; }); S().hydrateFromSave(entry);
+        await S().renameFaction(fi, 'Zyx Quorum'); const after = clone(S().settlement.relationships[ri].tension);
+        await S().renameFaction(fi, n); const back = clone(S().settlement.relationships[ri].tension);
+        appendFileSync(process.env.OUT, `${JSON.stringify({ K, seed: row.seed, ri, power: n, born: rel.tension, after, follows: !ww(n).test(after) && after.includes('Zyx Quorum'), back: back === rel.tension })}\n`);
+      }
+    }
+  }
+}, 3_600_000);
