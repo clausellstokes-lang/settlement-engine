@@ -1206,7 +1206,7 @@ export function applyNpcRenameToSettlement(settlement, oldName, newName, namesFr
   };
   // K12 (point 124d): the rule over the record's OTHER stored names, taken before any name key moves (`namesFrom`: the whole
   // record, where the caller hands in only its cascade buckets)
-  const sentence = personNameRewrite(namesFrom, oldName, newName);
+  const sentence = personNameRewrite(isRecord(namesFrom) ? namesFrom : settlement, oldName, newName);
   // THE TOWN's RULE FOR A HOME THE DM EDITED (K2-3 (A); OWNER-ANSWERS-2026-11-30.md: "The DM's own words are never rewritten,
   // on every path"): the field and the ledger's `value` are the DM's words and stay as typed; the ledger's `originalValue`, the
   // engine's sentence, follows through the ledger's own writer (`rekeyUserEditOriginal`), so a revert prints it under the new
