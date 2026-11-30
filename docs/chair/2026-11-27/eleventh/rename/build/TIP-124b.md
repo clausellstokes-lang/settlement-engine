@@ -22,13 +22,19 @@ six of READER 124b's list at 912d98302; the kind guard decides by every key the 
 - THE PER-FORM PROOF (`tests/domain/formVerdicts.test.js`): every reader by name and by the stored verdicts agree on each of the 61 forms
   of GOVERNMENT_FAMILY (its comment counts 58). Splits within a family: LAWFUL splits faith (Ecclesiastical / Church Council) and
   military (Military Council / Militia Command); MARTIAL splits appointed|occupation; PACIFIST splits merchant.
-- BIRTHS BYTE-EQUAL: 1,800 of 1,800, 912d98302 vs 4a7766e92 (`results/R4-births-912-vs-4a7766e92.txt`).
+- BIRTHS BYTE-EQUAL: 1,800 of 1,800, 912d98302 vs 4a7766e92 and vs 9385512e5 (`results/R4-births-912-vs-tip.txt`).
 - R4: PENDING (below).
-- THE COUP ARM (the chair's condition of 20:41): PENDING totals.
+- THE COUP ARM (the chair's condition of 20:41) at 4a7766e92, every 6th birth (360): 124 arms (on 138 the coup left the seat's name as it was, on 98 no coup could run);
+  coup + rename + rename against the coup alone: shared pages 0 moved; 35 owner pages move 140 lines, every one the doubled article
+  ("governed by the The ...", READER 124b's pre-existing item); the SECOND coup re-forms the same seat on 124 of 124
+  (`results/R4-coup-arm.txt`). R4's run at ec7609175 re-takes the arm: PENDING.
 - THE GUARD's REACH: the reader's P2 planted into kindFromName: (i3) reds on "occupiedBy", (i) stays green
   (`results/R2-guard-reach-plant.txt`). THE RULE: plain keys travel, `dm`-prefixed keys are owner-only, the guard decides by the prefix
   over every key the writer can emit.
-- THE REACH OF `kind`: PENDING.
+- THE REACH OF `kind` (the chair's (3) of 20:40), 1,800 births at 4a7766e92, every power renamed (`results/R2-kind-reach.txt`): 6,678
+  stored kinds, every one on its power's row; 0 off a row on the owner's record, the shared record and the DM's share, with no veil
+  and with each renamed card hidden in turn. A hidden card removes no power row (the share veil's, pre-existing: 6,670 of 6,678
+  rows served public), and the kind is served exactly where its row is. The reader's (e2) (the owner roads) was taken at 912d98302.
 
 ## READER 124b's three items (its (g))
 1. The seat's one writer: the reader's (d) (after the world pulse's coup on all 1,800 renamed towns no row holds ruler, body or office).

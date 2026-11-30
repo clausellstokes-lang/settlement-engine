@@ -1,0 +1,21 @@
+# THE FIRST-PAINT GROWTH and its cause (RENAME-BUILD 3, point 124b), taken Mon Nov 30 01:03:58 UTC 2026
+# first paint = index.html's scripts and modulepreloads (8 files), raw / gzip -9 / Brotli q11
+912d98302 {"n":8,"raw":1202617,"gz":383793,"br":322364,"per":{"assets/index":488443,"assets/vendor-react":193176,"assets/vendor-state":17046,"assets/kernel":5647,"assets/data":163585,"assets/content-identity":5362,"assets/engine-core":325779,"assets/vendor-icons":3579}}
+9385512e5 {"n":8,"raw":1216397,"gz":387746,"br":325391,"per":{"assets/index":488444,"assets/vendor-react":193176,"assets/vendor-state":17046,"assets/kernel":5647,"assets/data":174602,"assets/content-identity":5362,"assets/engine-core":328541,"assets/vendor-icons":3579}}
+9385512e5+excision {"n":8,"raw":1205010,"gz":384731,"br":323054,"per":{"assets/index":488443,"assets/vendor-react":193176,"assets/vendor-state":17046,"assets/kernel":5647,"assets/data":163585,"assets/content-identity":5362,"assets/engine-core":328172,"assets/vendor-icons":3579}}
+
+# EAGER_FIRST_PAINT_MODULES (vite.config.js's own derivation), 912d98302 -> 9385512e5:
+28a29
+> /src/data/cultureOfficeTitles.js
+39a41
+> /src/data/officeTitles.js
+214a217,218
+> /src/domain/seat/formPatterns.js
+> /src/domain/seat/formVerdicts.js
+# ... -> 9385512e5 with '/src/domain/seat/formVerdicts.js' added to ENGINE_SHARED_DOMAIN_EXCISIONS beside factionRename.js:
+214a215
+> /src/domain/seat/formPatterns.js
+
+# CAUSE: ENGINE_SHARED_DOMAIN (the domain closure of src/generators) reaches seat/formVerdicts.js through generators/power/factionLabelClose.js -> domain/factionRename.js (EXCISED: rides coherence-lazy). formVerdicts.js is not excised, so it seeds the eager graph and its imports data/cultureOfficeTitles.js -> data/officeTitles.js join the eager 'data' chunk (+11,017 B). No first-paint module imports formVerdicts.js (who.mjs over the eager set: 0 importers).
+# tests/build (VERIFY_DIST=1) on the excised dist: 13 failed, the same 13 tests as 9385512e5's (the base's 13; the Brotli budget 313,994 is among them at 912d98302 too).
+# vendorPdfLazy.test.js alone (VERIFY_DIST=1), taken Mon Nov 30 01:04:38 UTC 2026: 4 failed at 912d98302, 9385512e5 and the excised dist alike; first-paint Brotli 322,364 | 325,391 | 323,054 against the budget 313,994; the engine chunk 937,184 | 937,321 | 937,313 against 909,928.
