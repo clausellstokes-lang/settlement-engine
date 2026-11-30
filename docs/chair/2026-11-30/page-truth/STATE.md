@@ -1,4 +1,4 @@
-# PAGE-TRUTH 128: STATE (PAGE-TRUTH 2, seated 07:56 UTC on 2026-11-30; this file updated 11:12 UTC, `date -u`)
+# PAGE-TRUTH 128: STATE (PAGE-TRUTH 2, seated 07:56 UTC on 2026-11-30; this file updated 12:14 UTC, `date -u`)
 
 The predecessor's STATE at the stop is at 82e20ba4e (`git show 82e20ba4e:docs/chair/2026-11-30/page-truth/STATE.md`): the
 rulings it built under, the units' design, and the measure-first finding for U4. This file carries the seat's state now.
@@ -40,9 +40,8 @@ The order after BUILT:
 - Then 128b, then `TIP? 128 <sha>`.
 
 ## Running / next (UNVERIFIED until done)
-1. The measure: the base, U2 and U1 are DONE (UNIT-PROOFS.md; runs in `measure/`). U4 has been running since 11:08 UTC
-   (~1 h).
-2. Then the governing suites. The set is every test naming a changed module, plus the golden / byte-identity readers: 833
+1. The measure: the base, U2, U1 and U4 are all DONE (UNIT-PROOFS.md; runs in `measure/`).
+2. NOW (from 12:15 UTC): the governing suites. The set is every test naming a changed module, plus the golden / byte-identity readers: 833
    files. Run on base and on the tip, then the tip's new reds on each unit archive, to attribute them.
 3. Both typechecks; the sizes (build + `tests/build` under VERIFY_DIST=1, base and tip).
 4. The goldens table per cause to the chair. Re-record on the chair's signature only.

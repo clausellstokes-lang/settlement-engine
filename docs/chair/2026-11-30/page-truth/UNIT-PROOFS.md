@@ -56,7 +56,13 @@ C and V, 900 + 900 births (the rename-tail plans). All exit codes are 0, and all
   - the owner's page moved: C 283 / V 324; the session view moved: C 113 / V 146; the players' page and grades: 0;
   - party-placing lines (the pilot's probe) on the owner's page and the session view: 0 / 0 in both corpora;
   - dealing repeats unchanged (84 / 65).
-- **U4**: running (from 11:08 UTC).
+- **U4** (11:08–12:11):
+  - births moved: C 70 / V 54; the owner's and players' pages move in the same towns; the session view and grades 0;
+  - the dealing repeats fall from C 84 (9.3%) / V 65 (7.2%) to C 18 (2.0%) / V 13 (1.4%). What is left, by source:
+    23 trait lines (E13b's ruled exhaustion in cities), 2 title rows, and 9 overlay rows (every row of the mode already held:
+    the plain pick's row stands, by design);
+  - EVERY moved birth (124 of 124) is a town that held a repeat on the base, so a town with no repeat is byte-identical on
+    all 1,800 (the guard's claim, CONFIRMED).
 
 ## Still to come (UNVERIFIED until filled in)
-The U4 measure; the governing suites per unit; both typechecks; the goldens by cause; the sizes.
+The governing suites per unit; both typechecks; the goldens by cause; the sizes.
