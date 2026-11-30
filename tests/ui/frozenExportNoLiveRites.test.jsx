@@ -2,18 +2,28 @@
  * @vitest-environment jsdom
  *
  * tests/ui/frozenExportNoLiveRites.test.jsx — AUDIT-2.2's floor with REAL rites in the store (S-G1; READER VOICES 3's
- * R3-6, the chair's ruling of 02:03 UTC 2026-11-30).
+ * R3-6, the chair's ruling of 02:03 UTC 2026-11-30), MOVED BY ITS MEANING at POINT 128 U5 (the owner's decision (5),
+ * OWNER-ANSWERS-2026-11-30.md, 04:34 UTC: "A lapsed plan's frozen card PDF DOES print the custom rites the DM authored
+ * (their own content, read-only), and still never live campaign or world state"; the chair's ruling of 06:26 UTC, U5
+ * option (a), RULINGS-128).
  *
- * V-4 (F) once threaded the store's `customContent.traditions` into the frozen card's export as well, and
- * `tests/ui/frozenExportRightsFloor.test.jsx` caught it only as a stray `customTraditions: null`, because its store
- * holds no rites. This file mounts the frozen card with a REAL custom rite in the store, on a stored record whose page
- * that rite would change (C dp-city-4: the rite's own card speaks there). The export must still send exactly the phase,
- * and the quotes it prints must be the stored record's own. The mutant (the threading put back) reds both arms.
- *
- * "One plan on every surface" is the LIVE surfaces (SettlementDetail, ExportDraftButton, SessionMode): the frozen card
- * prints the stored record's plan. The floor file itself is the owner's, and this file leaves it byte-identical.
+ * Until U5 this file pinned the frozen card's export to exactly `{ phase }`: the DM's rites, which reach the card only
+ * through the live store (the save carries none), did not cross. Now the frozen card reads ONE thing live: the DM's
+ * authored library, `customContent.traditions`, and nothing else from the store. This file mounts the frozen card with a
+ * REAL custom rite in the store AND every live world value in reach (a live campaign holding the save, its worldState and
+ * regionalGraph, the store's live working settlement differing from the stored one, and the props CampaignFolder hands
+ * the card), on a stored record whose page that rite changes (C dp-city-4: the rite's own card speaks there), and asserts:
+ *   - the export sends the STORED record, and the options bag holds EXACTLY `phase` and `customTraditions`;
+ *   - `customTraditions` is the DM's library, and the rite PRINTS: the quotes the exporter plans from these options are
+ *     the stored record's own page with the rite, as the live screen's;
+ *   - no live world value crosses, by value identity and by key name, deep;
+ *   - with no library loaded, the bag is still those two keys, the rite is `null`, the page is the stored record's own,
+ *     and the export does not fail.
+ * THE MUTANTS (CONFIRMED): the library not passed reds all three arms (the bag is `{ phase }`, the rite does not print,
+ * and the third arm's anchor key is gone); the live worldState passed beside it reds all three (the exact bag, and the
+ * live value by identity and by key).
  */
-import { describe, test, expect, afterEach, beforeEach, vi } from 'vitest';
+import { describe, test, expect, afterEach, beforeEach, beforeAll, vi } from 'vitest';
 import { render, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
@@ -31,6 +41,8 @@ vi.mock('../../src/lib/analytics.js', () => ({
 }));
 
 const CUSTOM = Object.freeze([{ id: 'lantern-night', name: 'Lantern Night', motifElement: 'harvest', motifAct: 'feast' }]);
+const LIVE_WORLD_STATE = Object.freeze({ canonizedAt: '2026-01-01T00:00:00.000Z', tick: 42, rngSeed: 'live-seed', stressors: [] });
+const LIVE_REGIONAL_GRAPH = Object.freeze({ edges: [{ id: 'edge.frozen-1.other-1', from: 'frozen-1', to: 'other-1', relationshipType: 'rival' }], channels: [] });
 const storeState = {};
 vi.mock('../../src/store/index.js', () => {
   function useStore(selector) { return selector(storeState); }
@@ -39,17 +51,31 @@ vi.mock('../../src/store/index.js', () => {
   return { useStore };
 });
 
-/** @param {Record<string, unknown>} stored */
-const baseState = (stored) => ({
-  // premium, signed in, elevated, and the DM's own rite in the store: every gate a leak could ride is open
+/** @type {any} */ let stored;
+/** @type {any} */ let liveSettlement;
+/** @type {any} */ let liveCampaign;
+beforeAll(async () => {
+  const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+  const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+  await dens.loadGenerationLawPayloads();
+  stored = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'city' }), null, { seed: 'dp-city-4', customContent: {} });
+  // the LIVE working copy: present and DIFFERENT; if the frozen path reached for the store's settlement, this would arrive
+  liveSettlement = Object.freeze({ ...stored, name: `${stored.name} After Commit` });
+  liveCampaign = Object.freeze({ id: 'c1', name: 'The Ember March', settlementIds: ['frozen-1', 'other-1'], worldState: LIVE_WORLD_STATE, regionalGraph: LIVE_REGIONAL_GRAPH });
+}, 120_000);
+
+/** @param {unknown} library the store's customContent.traditions (undefined: no library loaded) */
+const baseState = (library) => ({
+  // premium, signed in, elevated: every gate a leak could ride is open
   auth: { tier: 'premium', user: { id: 'u1' } },
   isElevated: () => true,
   canExport: () => true,
   dossierEntitlements: { 'frozen-1': true },
-  customContent: { traditions: CUSTOM },
+  ...(library === undefined ? {} : { customContent: { traditions: library } }),
+  settlement: liveSettlement,
   activeSaveId: 'frozen-1',
-  campaigns: [{ id: 'c1', name: 'The Ember March', settlementIds: ['frozen-1'] }],
-  savedSettlements: [{ id: 'frozen-1', name: String(stored.name), settlement: stored }],
+  campaigns: [liveCampaign],
+  savedSettlements: [{ id: 'frozen-1', name: String(stored.name), settlement: stored }, { id: 'other-1', name: 'Mossbridge', settlement: { id: 'other-1', name: 'Mossbridge' } }],
   advanceInFlight: [],
   campaignMutationLocks: [],
   getSettlementDeletionBlock: () => null,
@@ -64,43 +90,83 @@ beforeEach(() => {
   for (const k of Object.keys(storeState)) delete storeState[k];
 });
 
-describe('R3-6: the frozen export carries no live rite, with a REAL rite in the store', () => {
-  test('C dp-city-4 stored, a custom rite in the store: the options are exactly { phase }, and the printed quotes are the stored record\'s own', async () => {
-    const pipe = await import('../../src/generators/generateSettlementPipeline.js');
-    const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+/** Every key name anywhere in a value. */
+function allKeys(value, out = new Set(), seen = new Set()) {
+  if (!value || typeof value !== 'object' || seen.has(value)) return out;
+  seen.add(value);
+  for (const [k, v] of Object.entries(value)) { if (!Array.isArray(value)) out.add(k); allKeys(v, out, seen); }
+  return out;
+}
+/** The paths at which a live value sits in a value, by identity, deep. */
+function livePaths(value, path = 'options', out = [], seen = new Set()) {
+  for (const [needle, what] of [[LIVE_WORLD_STATE, 'worldState'], [LIVE_REGIONAL_GRAPH, 'regionalGraph'], [liveSettlement, 'the live settlement'], [liveCampaign, 'the live campaign']]) {
+    if (value === needle) out.push(`${path} === ${what}`);
+  }
+  if (!value || typeof value !== 'object' || seen.has(value)) return out;
+  seen.add(value);
+  for (const [k, v] of Object.entries(value)) livePaths(v, `${path}.${k}`, out, seen);
+  return out;
+}
+
+async function mountFrozenCardAndExport() {
+  const { SettlementCard } = await import('../../src/components/settlements/SettlementCard.jsx');
+  const save = { id: 'frozen-1', name: String(stored.name), accessState: 'inactive_plan', settlement: stored,
+    campaignState: { phase: 'canon', eventLog: [], locks: {} }, savedAt: Date.parse('2026-02-01T00:00:00.000Z') };
+  render(
+    <table>
+      <tbody>
+        <SettlementCard s={save} allModifiers={new Map()} onView={() => {}} deleteId={null} setDeleteId={() => {}}
+          deleteConfirmed={() => {}} campaigns={storeState.campaigns} addToCampaign={() => {}} removeFromCampaign={() => {}}
+          currentCampaignId="c1" regionalCounts={{}} onReactivate={() => {}} canReactivate reactivatingId={null}
+          onCanonize={() => {}} worldState={LIVE_WORLD_STATE} regionalGraph={LIVE_REGIONAL_GRAPH}
+          nameFor={(id) => String(id)} onCreateCampaign={() => {}} onNavigate={() => {}} canManageCampaigns />
+      </tbody>
+    </table>,
+  );
+  // POSITIVE CONTROL: the frozen arm rendered and exported
+  fireEvent.click(await screen.findByRole('button', { name: /Export PDF/i }));
+  await waitFor(() => expect(generateSettlementPDF).toHaveBeenCalledTimes(1));
+  return generateSettlementPDF.mock.calls[0];
+}
+
+describe('U5: the frozen export carries the DM\'s authored rites, and nothing live', () => {
+  test('C dp-city-4 stored, a custom rite in the store: the bag is exactly { phase, customTraditions }, and the rite prints', async () => {
     const { printedQuotesOf } = await import('../../src/domain/voices/voicePlan.js');
-    await dens.loadGenerationLawPayloads();
-    const stored = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'city' }), null, { seed: 'dp-city-4', customContent: {} });
-    Object.assign(storeState, baseState(stored));
-    // THE PLANT BITES: the store's rite would change this record's printed page (its own card speaks), so a frozen
-    // export that carried it would print the live rite
+    Object.assign(storeState, baseState(CUSTOM));
+    // THE PLANT BITES: the rite changes this record's printed page (its own card speaks)
     const own = printedQuotesOf(stored);
     const withRite = printedQuotesOf(stored, { customTraditions: CUSTOM });
     const riteCard = Object.keys(withRite).find((k) => k.startsWith('tradition:') && !(k in own));
-    expect(riteCard, 'the store\'s rite prints a card the stored record does not').toBeTruthy();
-    expectAbsentWithAnchor(Object.keys(own), riteCard, Object.keys(own)[0], 'the stored record prints no live rite');
+    expect(riteCard, 'the DM\'s rite prints a card the stored record alone does not').toBeTruthy();
 
-    const { SettlementCard } = await import('../../src/components/settlements/SettlementCard.jsx');
-    const save = { id: 'frozen-1', name: String(stored.name), accessState: 'inactive_plan', settlement: stored,
-      campaignState: { phase: 'canon', eventLog: [], locks: {} }, savedAt: Date.parse('2026-02-01T00:00:00.000Z') };
-    render(
-      <table>
-        <tbody>
-          <SettlementCard s={save} allModifiers={new Map()} onView={() => {}} deleteId={null} setDeleteId={() => {}}
-            deleteConfirmed={() => {}} campaigns={storeState.campaigns} addToCampaign={() => {}} removeFromCampaign={() => {}}
-            currentCampaignId="c1" regionalCounts={{}} onReactivate={() => {}} canReactivate reactivatingId={null}
-            onCanonize={() => {}} nameFor={(id) => String(id)} onCreateCampaign={() => {}} onNavigate={() => {}} canManageCampaigns />
-        </tbody>
-      </table>,
-    );
-    // POSITIVE CONTROL: the frozen arm rendered and exported
-    fireEvent.click(await screen.findByRole('button', { name: /Export PDF/i }));
-    await waitFor(() => expect(generateSettlementPDF).toHaveBeenCalledTimes(1));
-    const [settlementArg, options] = generateSettlementPDF.mock.calls[0];
+    const [settlementArg, options] = await mountFrozenCardAndExport();
     expect(settlementArg).toBe(stored);
-    // EXACTLY the phase: no rite, not even a null key
-    expect(options).toEqual({ phase: 'canon' });
-    // and what the exporter prints from these options is the stored record's own page
-    expect(printedQuotesOf(settlementArg, options)).toEqual(own);
+    expect(Object.keys(options).sort()).toEqual(['customTraditions', 'phase']);
+    expect(options.phase).toBe('canon');
+    expect(options.customTraditions).toEqual(CUSTOM);
+    // the rite PRINTS: what the exporter plans from these options is the stored record's page with the rite
+    expect(Object.keys(printedQuotesOf(settlementArg, options))).toContain(riteCard);
+    expect(printedQuotesOf(settlementArg, options)).toEqual(withRite);
+  }, 120_000);
+
+  test('no library loaded: the bag is still { phase, customTraditions: null }, the page is the stored record\'s own, the export does not fail', async () => {
+    const { printedQuotesOf } = await import('../../src/domain/voices/voicePlan.js');
+    Object.assign(storeState, baseState(undefined));
+    const [settlementArg, options] = await mountFrozenCardAndExport();
+    expect(settlementArg).toBe(stored);
+    expect(options).toEqual({ phase: 'canon', customTraditions: null });
+    expect(printedQuotesOf(settlementArg, options)).toEqual(printedQuotesOf(stored));
+    expect(screen.queryByRole('alert')).toBeNull();
+  }, 120_000);
+
+  test('no live world value crosses the frozen seam, by identity and by key name, deep', async () => {
+    Object.assign(storeState, baseState(CUSTOM));
+    const [settlementArg, options] = await mountFrozenCardAndExport();
+    expect(settlementArg).not.toBe(liveSettlement);
+    expect(livePaths(options)).toEqual([]);
+    const keys = [...allKeys(options)];
+    for (const k of ['campaign', 'worldState', 'regionalGraph', 'nameById', 'nameFor', 'settlements', 'faithUnlocked', 'eventLog', 'systemState']) {
+      expectAbsentWithAnchor(keys, k, 'customTraditions', 'a live key in the frozen bag');
+    }
   }, 120_000);
 });

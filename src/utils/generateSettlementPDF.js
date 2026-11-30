@@ -298,8 +298,9 @@ export async function generateSettlementPDF(settlement, options = {}) {
     // Both default to null ⇒ wall clock, exactly as before.
     now = null,
     creationDate = null,
-    // ONE PLAN ON EVERY LIVE SURFACE (S-G1 V-4 (F), R3-6): the store's `customContent.traditions` the screen plans with;
-    // the FROZEN card never passes it (AUDIT-2.2: the stored record alone). Null ⇒ the born traditions alone.
+    // ONE PLAN ON EVERY SURFACE (S-G1 V-4 (F), R3-6): the store's `customContent.traditions` the screen plans with. The
+    // FROZEN card passes it too, and nothing else live (POINT 128 U5, the owner's decision (5): the DM's authored rites
+    // are what they made). Null ⇒ the born traditions alone.
     customTraditions = null,
   } = options;
 

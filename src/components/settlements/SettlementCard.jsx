@@ -111,6 +111,9 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
     typeof state.canEditSettlement === 'function' ? state.canEditSettlement() : false
   ));
   const setUserPref = useStore(state => state.setUserPref);
+  // THE DM'S AUTHORED RITES, the ONE live thing the frozen export reads (POINT 128 U5; the owner's decision (5),
+  // OWNER-ANSWERS-2026-11-30.md: the frozen PDF prints the custom rites the DM authored, their own content, read-only).
+  const authoredRites = useStore(state => state.customContent?.traditions);
   // ⛔ THE SLICE IS REACHED DYNAMICALLY, which is this file's own idiom for a chunk it
   // must not carry (the destroy control and the PDF export above) and is what keeps the
   // whole edit volume out of the Library's closure: the KEY and the MODE are read out of
@@ -142,6 +145,9 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   // reactivation), so it can never resume the simulation — the lapsed-plan owner
   // gets out exactly what they made. Busy/error tracked so the click is never
   // silent (mirrors CampaignFolder.handleExportPdf).
+  // POINT 128 U5 (the owner's decision (5), OWNER-ANSWERS-2026-11-30.md; the chair's U5 option (a)): what they made
+  // includes the rites they authored, which reach this card only through the store's library (the save carries none).
+  // So the bag is EXACTLY { phase, customTraditions }: the library (null when none is loaded) and nothing else live.
   const [exportBusy, setExportBusy] = useState(false);
   const [exportError, setExportError] = useState(null);
   const handleExportFrozen = async () => {
@@ -155,7 +161,10 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
       // HERE, before the exporter's dynamic import, so a chunk that never loads
       // still counts as an export the user asked for.
       track(EVENTS.PDF_EXPORT_CLICKED, { scope: 'settlement' });
-      await generateSettlementPDF(s.settlement, { phase: canonPhaseOf(s) });
+      await generateSettlementPDF(s.settlement, {
+        phase: canonPhaseOf(s),
+        customTraditions: Array.isArray(authoredRites) ? authoredRites : null,
+      });
     } catch (err) {
       setExportError(err?.message ? `PDF export failed: ${err.message}` : 'PDF export failed. Please try again.');
     } finally {
