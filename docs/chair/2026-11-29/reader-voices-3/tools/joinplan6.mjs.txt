@@ -1,0 +1,31 @@
+// READER VOICES 3 scratch: node joinplan2.mjs : on the LINE-stamped records, the voices of the trial join tree (the line's src with
+// the voices' 28 files overlaid) against the tip's voices: does any module the line changed move a voice?
+import { readFileSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+const E = await import('/home/user/rv2/out/plansjoin6.bundle.mjs');
+const J = E.TREES.join6; const T = E.TREES['7b4c92f1e'];
+const res = {};
+for (const K of ['C', 'V']) {
+  const seeds = JSON.parse(readFileSync(`/home/user/rv2/plan-${K}.json`, 'utf8')).map((r) => r.seed);
+  const c = { towns: 0, same: 0, differ: 0, quotesJoin: 0, quotesTip: 0, errors: 0 }; const ex = [];
+  for (const seed of seeds) {
+    try {
+      const json = gunzipSync(readFileSync(`/home/user/rv2/out/records-line-${K}/${seed}.json.gz`)).toString();
+      const a = E.compactPlan(J.VP.voicePlanOf(JSON.parse(json), { audience: 'owner' }));
+      const b = E.compactPlan(T.VP.voicePlanOf(JSON.parse(json), { audience: 'owner' }));
+      c.towns += 1; c.quotesJoin += a.quotes.length; c.quotesTip += b.quotes.length;
+      if (JSON.stringify(a) === JSON.stringify(b)) c.same += 1;
+      else {
+        c.differ += 1;
+        const qa = new Map(a.quotes.map((q) => [q.k, q])); const qb = new Map(b.quotes.map((q) => [q.k, q]));
+        const moved = [...new Set([...qa.keys(), ...qb.keys()])].filter((k) => JSON.stringify(qa.get(k)) !== JSON.stringify(qb.get(k)));
+        ex.push({ seed, moved: moved.map((k) => ({ k, tip: qb.get(k) ? `${qb.get(k).line} | ${qb.get(k).text} | ${qb.get(k).name}` : null, join: qa.get(k) ? `${qa.get(k).line} | ${qa.get(k).text} | ${qa.get(k).name}` : null })) });
+      }
+    } catch (e) { c.errors += 1; if (ex.length < 3) ex.push({ seed, error: String(e).slice(0, 300) }); }
+  }
+  res[K] = { ...c, ex };
+  console.log(K, JSON.stringify(c));
+  for (const e of ex.slice(0, 6)) console.log('   ', JSON.stringify(e).slice(0, 600));
+}
+writeFileSync('/home/user/rv2/out/joinplan6.json', JSON.stringify(res));
+process.exit(0);

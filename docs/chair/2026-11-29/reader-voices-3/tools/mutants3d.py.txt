@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""READER VOICES 3 scratch: the mutants of R3-4 and of the lint cure, each ALONE in one scratch worktree, restored by git.
+usage: WT=/home/user/wt/mut3 TIP=7b4c92f1e python3 -I mutants3d.py <out.tsv> [name ...]
+  At the lint-cure tip 7b4c92f1e: R3-4's six survivors (do they still survive the tip's tests?), the Holding case's own kill
+  (does the anchored form still bite?), two new mutants the cure's own assertions are for (the Holding seat card's pool emptied:
+  the old `not.toMatch` passed it vacuously; the Holding chip's colour moved off #8b6a1a: no colour was pinned before), and the
+  vacant-seat chip's kill (its case was re-cut as one collected `it`). With TIP=d9a411639 the two new mutants only, on its text.
+"""
+import os
+ns = {}
+src = open('/home/user/rv2/tools3/mutants3.py').read().split("\nif __name__ == '__main__':")[0]
+WT = os.environ['WT']; TIP = os.environ['TIP']
+src = src.replace('/home/user/rv2/out/mut3-run.json', f'/home/user/rv2/out/mut3d-{TIP}-run.json')
+exec(src, ns)
+ns['WT'] = WT
+TESTS = ns['TESTS']; CHIP = ns['CHIP_TESTS']; CO = ns['CO']; PS = ns['PS']
+BOTH = TESTS + ['tests/components/powerStrata.test.jsx']
+OLD = {n: (n, p, o, w, t) for (n, p, o, w, t) in ns['MUTANTS']}
+POOLS = "pools: criminal || occupierPowers.has(name) || (isSeat && seatVacant) ? [] : [`power.${state}`],"
+EMPTIED = "pools: criminal || occupierPowers.has(name) || (isSeat && seatVacant) || (isSeat && band === 'Holding') ? [] : [`power.${state}`],"
+if TIP.startswith('7b4c92f1e'):
+    HOLD = "  if (band === 'Holding') return { label: 'Holding', color: powerAccent('ruler') }; // the seat's own gold, the file's one tint"
+    MUT = [OLD['V13a:contested-draws-secure'], OLD['V13a:critical-not-doubted'],
+           OLD['V13c:chip-critical-says-contested'], OLD['V13c:chip-contested-says-holding'], OLD['V13c:chip-stable-says-stable'],
+           ('V14:only-the-ruling-row-silent', CO, POOLS,
+            "pools: criminal || occupierPowers.has(name) || (isRuler && seatVacant) ? [] : [`power.${state}`],", BOTH),
+           OLD['V13a:holding-draws-contested-again'],
+           ('LC:holding-seat-pool-emptied', CO, POOLS, EMPTIED, TESTS),
+           ('V13c:chip-holding-says-contested', PS, HOLD, "  if (band === 'Holding') return { label: 'Contested', color: '#a0762a' };", CHIP),
+           ('LC:holding-chip-colour-moved', PS, HOLD, "  if (band === 'Holding') return { label: 'Holding', color: powerAccent('contender') };", CHIP),
+           ('V14:chip-reads-the-band-on-a-vacant-seat', PS, "  if (isSeatVacant(settlement)) return null;\n", "", CHIP)]
+else:
+    HOLD = "  if (band === 'Holding') return { label: 'Holding', color: '#8b6a1a' };"
+    MUT = [('LC:holding-seat-pool-emptied', CO, POOLS, EMPTIED, TESTS),
+           ('LC:holding-chip-colour-moved', PS, HOLD, "  if (band === 'Holding') return { label: 'Holding', color: '#6b5340' };", CHIP)]
+ns['MUTANTS'][:] = MUT
+ns['main']()

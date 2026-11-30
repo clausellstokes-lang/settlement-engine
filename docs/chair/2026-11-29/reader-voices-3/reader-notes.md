@@ -342,3 +342,51 @@ attack: 0 outside on 37,109 plants. Findings 5 and 15: CURED.
 - 22:40 UTC (my queue read): THE CHAIR ACCEPTED STOPPER 2 and ruled the three to VOICES-ENGINE, each by its own door (the anchor at
   `voicePlan.test.js:745`; the colour through a token or swatch, the ceiling not raised; the lighting census re-taken once); then
   `tests/lint` whole must show only the line's three. I judge the tip that carries them.
+
+## 15. THE LINT-CURE TIP 7b4c92f1e AND THE FINAL TIP 6d8ce6472, JUDGED (written 00:03 UTC 2026-11-30; CONFIRMED unless marked)
+- 6d8ce6472 (the builder's "TIP? voices 6d8ce6472", queued 23:21 UTC, read 23:49 UTC) IS 7b4c92f1e IN CODE AND TESTS: one docs
+  commit (STATE.md, one bullet shortened); `git diff --quiet 7b4c92f1e 6d8ce6472 -- src tests scripts package.json
+  package-lock.json` exits 0; the `src` tree is af8cf083b and `tests` e34febdad at both. Every run below at 7b4c92f1e is a run of
+  6d8ce6472.
+- THE DIFF d9a411639..7b4c92f1e, read whole (a07e214c0, 57ebea7aa, c40be40e7, 55208466b, 6151a1e05, 7b4c92f1e): `src` is one
+  line, `PowerStrata.jsx :: rulerRiskOf`'s Holding colour `'#8b6a1a'` to `powerAccent('ruler')` (READ: `powerAccent = (role) =>
+  (role === 'contender' ? '#6b5340' : '#8b6a1a')`). `voicePlan.test.js:745`: `expectAbsentWithAnchor(c.pools,
+  'power.seat-contested', 'power.seat-secure', ...)` and `if (q) expect(q.lineId).toMatch(/^SAID\.power\.seat-secure\./)` in place
+  of `expect(q?.lineId || '').not.toMatch(...)`. `powerStrata.test.jsx`: the (13)-c case pins the chip's computed colour
+  rgb(139, 106, 26); the (14) case is one `it` collecting its four seeds. The lighting census moves by ONE commit (55208466b:
+  titles 32,222 to 32,228, suiteTitles 8,980 to 8,982; files, parked, credited unchanged). No ceiling file is in the diff (its five
+  files: STATE, PowerStrata.jsx, powerStrata.test.jsx, voicePlan.test.js, the census).
+- THE PLAN d9a411639 to 7b4c92f1e on all 1,800 saved records: 0 | 0 towns moved (quotes, speakers, lines, words, liar, outcomes).
+- THE BAND PROBE (section 3's, the chip's colour added; `tools3/bandcmp.mjs`), all 1,800, six views: d9a411639 and 7b4c92f1e
+  give the same row on 900 | 900; at 7b4c92f1e every Holding chip is #8b6a1a (C 2,580 | V 2,700 view-rows), Uncontested
+  #1a5a28, Contested #a0762a, Critical #8b1a1a.
+- ALONE through `gate-tail` (`/home/user/wt/tip3` at 7b4c92f1e): voicePlan 120, cardWordsMore 17, voicesRulesHeld 10,
+  powerStrata 10, powerTabSupport 19, cardVoiceSites 7, voicesVeil 3: exit 0 each.
+- `tests/lint` WHOLE at 7b4c92f1e (`sh scripts/gate-tail.sh -n 40 npx vitest run tests/lint`, the ledger branch a local ref;
+  23:20:17 to 23:38:08 UTC): exit 1; Test Files 3 failed | 229 passed (232); Tests 4 failed | 3,434 passed (3,438). The three are
+  the line's: proseComposed 1 (over-claims 20 against the ceiling 19, as at d9a411639), proseCorpusBytes 2 (RAW exact, GZIP band),
+  siteCoherenceRatchet 1 (C1: `desert|mountain-flank|ore` 14 to 15 and `...|iron` 2 to 1, the rows the line's own run printed on
+  45e4e1f93). negativeAssertionAnchor, rawColorLiteral, sovereigntyLightingContract pass. The voices touch none of the three's
+  inputs (`git diff --stat 003fd3b07 6d8ce6472` over `src/data/dossierStateProse`, `scripts/.prose-byte-baseline.json` and the
+  site-coherence files: empty). STOPPER 2 (R3-3): CURED.
+- MUTANTS (`tools3/mutants3d.py`, each alone, restored by git; `/home/user/wt/mut3` at 7b4c92f1e, `/home/user/wt/mut2` at d9a411639):
+
+  | mutant | d9a411639 | 7b4c92f1e |
+  |---|---|---|
+  | the Holding seat card's pool emptied (the anchor's target) | RED by a V-9 (10) case only (1 of 177) | RED by both (13)-a Holding cases and that case (3 of 177) |
+  | the Holding chip's colour moved to #6b5340 | SURVIVES (0 of 62) | RED: the (13)-c case (1 of 59) |
+  | Holding draws contested again | (RED at 528efe8cd) | RED (2 of 177) |
+  | the Holding chip says Contested | (RED at 528efe8cd) | RED (1 of 59) |
+  | the chip on a vacant seat reads the band | RED (section 13) | RED: the collected (14) case (1 of 59) |
+  | R3-4's six: Contested draws secure; Critical not doubted; the chip's Critical, Contested, Stable words; only the ruling row silenced | SURVIVE | SURVIVE (0 of 207; 0 of 207; 0 of 59 each; 0 of 217) |
+
+  So the cure's anchor and colour pin each red their own mutant, which d9a411639's (13)-a and (13)-c cases passed; R3-4 stands
+  as written at the final tip.
+- THE JOIN AT THE FINAL TIP (`trees/join6`: 45e4e1f93's `src` with 6d8ce6472's 28 voices files laid over it; no `src` file changed
+  on both sides; `tools3/joinplan6.mjs`, `joinmeasure6.mjs`, on the line-stamped records): the join plans differently from the tip
+  on 882 | 888 of 900 pages (quotes 4,794 to 4,764 | 4,589 to 4,563), as at 528efe8cd; its measures: no-line 0 | 0, liar pages
+  314 | 243 (as at the tip), a later tier signed while a first-tier person who could speak stood unspent 0 | 0, `no-speaker`
+  744 | 722, tabs repeating a temper 430 | 403. A TRIAL MERGE (`/home/user/wt/join6` at 45e4e1f93, `git merge --no-commit --no-ff
+  6d8ce6472`: the same four registers conflict; nothing committed, nothing pushed), the voices' 17 files with powerStrata and
+  powerTabSupport, one run through `gate-tail`: exit 1, 234 of 236 pass (voicePlan 120 of 120); the two reds are V-4 (F)'s premise
+  "the custom tradition moves dp-city-59" in cardVoiceSessionPlan and cardVoicePdf, as at 528efe8cd.

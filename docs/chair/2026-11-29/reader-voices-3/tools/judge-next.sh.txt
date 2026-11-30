@@ -1,0 +1,14 @@
+#!/bin/sh
+# READER VOICES 3: judge-next.sh <sha> : the builder's lint-cure tip against d9a411639: the diff, the plan on all 1,800 saved records,
+# then (worktree /home/user/wt/tip3) the voices files alone and tests/lint whole. Logs under /home/user/rv2/logs/next-*.
+SHA=$1; cd /home/user/settlement-engine || exit 9
+echo "== diff d9a411639..$SHA (stat)"; git diff --stat d9a411639 $SHA | cat
+T=/home/user/rv2/trees; mkdir -p $T/$SHA && git archive $SHA src package.json | tar -x -C $T/$SHA || exit 8
+cd /home/user/rv2/tools && node gen-plans-entry.mjs /home/user/rv2/tools/plansnext.entry.jsx $SHA d9a411639 $SHA > /dev/null && node build.mjs /home/user/rv2/tools/plansnext.entry.jsx /home/user/rv2/out/plansnext.bundle.mjs > /dev/null || exit 7
+cd /home/user/rv2
+for k in C V; do node --max-old-space-size=3072 tools/run-plans-saved.mjs /home/user/rv2/out/plansnext.bundle.mjs $k out/pnext-$k.0.jsonl > logs/pnext-$k.log 2>&1 || exit 6; done
+for k in C V; do RV2_PREFIX=pnext node tools/an-plans.mjs $k | tail -3; done
+cd /home/user/settlement-engine && (git worktree add --detach /home/user/wt/tip3 $SHA > /dev/null 2>&1 || git -C /home/user/wt/tip3 checkout -q --detach $SHA) && ln -sfn /home/user/settlement-engine/node_modules /home/user/wt/tip3/node_modules
+cd /home/user/rv2 && sh tools3/eachalone.sh /home/user/wt/tip3 /home/user/rv2/logs/next-eachalone.log tests/domain/voices/voicePlan.test.js tests/domain/voices/cardWordsMore.test.js tests/domain/voices/voicesRulesHeld.test.js tests/components/powerStrata.test.jsx tests/components/powerTabSupport.test.jsx tests/components/cardVoiceSites.test.jsx tests/security/voicesVeil.test.js
+cd /home/user/wt/tip3 && sh scripts/gate-tail.sh -n 40 npx vitest run tests/lint --reporter=default --reporter=json --outputFile=/home/user/rv2/out/lint-next.json > /home/user/rv2/logs/next-lint.log 2>&1; echo "GATE_EXIT $?" >> /home/user/rv2/logs/next-lint.log
+echo "judge-next $SHA done $(date -u)"

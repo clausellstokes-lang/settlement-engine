@@ -12,3 +12,9 @@ by their `build.mjs`). Nothing here builds in `src` or `tests`.
 - `mutants3.py`: READER VOICES 2's 54 mutants plus mine for the tip's rulings, each alone in `/home/user/wt/mut`.
 - `printpool.mjs`: a pool's lines, speakers and versions with their declarations.
 - `pages3.tpl.jsx`: READER VOICES 2's page harness, also recording each panel's coup chips.
+- `judge-next.sh`: the lint-cure tip against d9a411639: the diff, the plan on all 1,800, the voices files alone, `tests/lint` whole.
+- `mutants3d.py`: R3-4's six survivors and the lint cure's own mutants (the Holding seat card's pool emptied; the Holding chip's
+  colour moved) at 7b4c92f1e in `/home/user/wt/mut3`, the two new ones also at d9a411639 in `/home/user/wt/mut2`.
+- `bandcmp.mjs`: the band probe's rows with the chip's colour (`band.tpl.jsx` plus `chipColor`), d9a411639 against 7b4c92f1e.
+- `joinplan6.mjs`, `joinmeasure6.mjs`: `joinplan2.mjs` and `joinmeasure.mjs` on the trial join tree at the final tip
+  (`trees/join6`: 45e4e1f93's `src` with 6d8ce6472's 28 voices files laid over it).

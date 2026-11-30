@@ -1,0 +1,2 @@
+LC:holding-seat-pool-emptied	RED	exit 1; 1 of 177 tests failed; stages 1; 36s	../../../../tmp/claude-0/-home-user-settlement-engine/10aacaea-df10-50b9-945f-695e714b714c/scratchpad/wt/mut2/tests/domain/voices/voicePlan.test.js	V-9 (10): where the ruling power holds the seat of another named power, BOTH rows are of the seat dp-village-4: on a seat card, a 'member' line is sai
+LC:holding-chip-colour-moved	SURVIVES	exit 0; 0 of 62 tests failed; stages 1; 188s		
