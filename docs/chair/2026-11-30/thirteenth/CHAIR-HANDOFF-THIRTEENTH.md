@@ -130,3 +130,23 @@ Each seat's start prompt is its session's first message (`list_events` on the se
   (the screen's provider), `SettlementDetail.jsx :: handlePdfExport`, `ExportDraftButton.jsx`. Not a source fault; a test
   gap. **RULED: all five red under their mutants before the landing,** the three new ones through the real surfaces, tests
   only. Sent to VOICES-ENGINE 3 (its (a) and (b) at 184377a9b stand). The landing waits on its next tip and the FINAL.
+- 09:24 UTC on 2026-11-30: **THE LEAK CURE IS REBUILT AND COMMITTED: "TIP? ledger-leak f9bd44e3e", then the chair's two commits, tip 5f3015f1c**
+  (`lane/ledger-leak-rebuild-2026-11-30`, 16 commits over master db832c89, 47 files; local worktree `/home/user/wt/leak`;
+  no command was refused in this session). The builder's account (its execution; `tools/measure-272.json`): unit 6 rev 4
+  (b154d91d2 + 89225090c + 034a836bb: red first 18/22, SQL arms 6/7, held copy 1/3; green 26/26, 9/9, 3/3; mutants 56/56),
+  6c (77050c509: 2/24 red, 24/24; 4/4), 7a (e384ead7d: 1/8 red, 8/8), the measure on 272 births (every default channel 0
+  originals and 0 dates where master serves 13,382 to 22,604; owner record, `full: true` and the DM share equal to master
+  272/272; hidden names in the economy 456 to 0, roles 4 to 0, levers 3 to 0; SQL = client 544/544; the whole chain under
+  PGlite as anon on 24 towns, originals to 0, secret keys 402 to 0), registers each by its door, both typechecks at their
+  ceilings, OSR 0, migration head 0, 537 related files run.
+  **T-8 THE EDGE BUNDLES, RULED AND DONE BY THE CHAIR (2cea0bf04):** the rule (the tenth chair's R24k 4a) is "no edge bundle
+  rebuilt MID-STREAM; once, at the end, by the chair's order; their deploy is the owner's". This branch is at its end, and
+  master's push hook and CI cannot pass with stale bundles. `npm run build:edge-shared` run ONCE: five metas' generatedAt,
+  three bundles' source hash and seed code; the four bundle test files 87 of 87 (before: 6 red). OWNER-REQUEST.md step 7 now
+  asks him only for the edge DEPLOY (5f3015f1c).
+  **THE PUSH: started 09:24 UTC through master's hook (the WHOLE check, about an hour; never bypassed).**
+  **FOR THE CURE's READER TO JUDGE (the builder's own calls):** (i) the defence copy's name is read through a generic helper
+  after the observed-shape gate convicted the direct read: a false positive, or a gate routed round? (ii) the dropped
+  `powerStructure.factions[].members` arm ("no generator writes that home"); (iii) the first reader's P6-V11 matched to M29;
+  (iv) PLAUSIBLE only: LL-6's clamp on the curate "Done" path, which no test drives; (v) NOT CHECKED: the page render (no
+  empty heading), the phone layout, LL-7 (5) re-measured.
