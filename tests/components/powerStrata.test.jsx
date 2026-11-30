@@ -254,6 +254,9 @@ describe('V-9 (13)-c: the ruler\'s coup chip says the page\'s own band, the word
   it('C dp-thorp-1, a Contested seat: the chip reads "Contested"', async () => {
     expect(await chipOf('dp-thorp-1', 'thorp')).toEqual({ band: 'Contested', chips: ['Contested'] });
   }, 120_000);
+  it('C dp-thorp-0, a Stable seat: the chip reads "Uncontested"', async () => {
+    expect(await chipOf('dp-thorp-0', 'thorp')).toEqual({ band: 'Stable', chips: ['Uncontested'] });
+  }, 120_000);
 });
 
 describe('V-9 (14): on a VACANT seat the chip gives no coup-risk band (the vacancy is said once, by the seat row\'s "Stands empty")', () => {
