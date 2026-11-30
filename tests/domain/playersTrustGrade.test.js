@@ -23,6 +23,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { toPublicSafe, NPC_PUBLIC_KEYS } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { deriveSystemVariable } from '../../src/domain/causalState.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 /** Born as SAMENESS-MEASURE births a C row (the size alone), the corpus the defect was sized on. */
 const born = (size, seed) => generateSettlementPipeline(birthConfig({ settType: size }), null, { seed, customContent: {} });
@@ -40,7 +41,7 @@ describe('POINT 128 U2: the players\' trust grade reads the leader the players\'
     const town = born('town', 'dp-town-102');
     const players = playersRecordOf(town);
     // PRECONDITIONS: the rank never reaches the players' record (the veil is not widened), and the head is shown.
-    expect(NPC_PUBLIC_KEYS).not.toContain('structuralRank');
+    expectAbsentWithAnchor(NPC_PUBLIC_KEYS, 'structuralRank', 'title', 'the card\'s public keys: its title travels, its rank never');
     expect((players.npcs || []).some((n) => n && 'structuralRank' in n)).toBe(false);
     expect(showsAHead(players)).toBe(true);
     // THE OWNER'S GRADE: no -4, as on every owner's record.
