@@ -709,8 +709,8 @@ const escapeForRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
  * place ("The Military/Guard" is not "The Military" + "/Guard"). No placeholder is needed, as nothing is masked (the town's
  * and the person's rules keep theirs, `townRename.js`). Where the old and the new name share their body ("Elder Council"
  * renamed "The Elder Council") the two article forms are written as they stand, never "the The Elder Council", so the
- * rename back finds what it wrote; and there a text that IS the old name is a label (the tension's party roster) and takes
- * the new name whole.
+ * rename back finds what it wrote. A text that IS the old name (a name field, a label) takes the new name whole, as typed,
+ * on every rename (ruling 124e-6).
  * @param {string} text @param {string} oldName @param {string} newName @returns {string}
  */
 function substituteName(text, oldName, newName) {
@@ -718,9 +718,13 @@ function substituteName(text, oldName, newName) {
   // ARTICLE ("the Guard" inside a sentence, "The Guard" at its head), so those move to the new name's own article form
   // ("Stop the Guard from ..." -> "Stop the Military Party from ..."); the older spellings follow, in the same pass
   if (!oldName || oldName === newName) return text;
+  // a text that IS the old name (a name field, a label: the tension's party roster, the AI copy's roster) takes the new name
+  // WHOLE, exactly as typed, on every rename (READER 124e's stopper, the chair's ruling 124e-6): the sentence forms below
+  // apply only inside longer text, so a head form never lands on a label ("The Independent Bloc" -> "Ashen Hand", never
+  // "The Ashen Hand"; "Military/Guard" typed stays "Military/Guard", never its prose form "The Guard")
+  if (text.trim() === oldName) return text.replace(oldName, () => newName);
   const bodyOld = powerNameAfterArticle(oldName);
   const bodyNew = powerNameAfterArticle(newName);
-  if (bodyOld === bodyNew && text.trim() === oldName) return text.replace(oldName, () => newName);
   const saidOld = powerSentenceName(oldName);
   const articles = !!(bodyOld && bodyNew);
   const head = articles ? `(?<=${SENTENCE_HEAD})(?<head>The ${escapeForRegex(bodyOld)})${WORD_ENDS}` : null;

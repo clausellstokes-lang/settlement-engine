@@ -75,18 +75,19 @@ const notTyped = (before, after, from, to) => {
 };
 
 describe('(a) the narrated page prints the typed name', () => {
-  for (const [seed, from, to] of [['dp-hamlet-66', 'The Independent Bloc', 'Ashen Hand'], ['dp-city-39', "The Mages' Compact", 'Q']]) {
+  // each with the label line the reader rendered: dp-hamlet-66's contender line, dp-city-39's roster row (name, then category)
+  for (const [seed, from, to, line] of [['dp-hamlet-66', 'The Independent Bloc', 'Ashen Hand', 'ContenderAshen HandOther'], ['dp-city-39', "The Mages' Compact", 'Q', 'QArcane7▼']]) {
     it(`C ${seed}: "${from}" renamed "${to}"`, async () => {
       const rec = born[seed];
       const { copy, record } = await renameNarrated(rec, from, to);
       expect(notTyped(rec, copy, from, to), 'the AI copy').toEqual([]);
       expect(notTyped(rec, record, from, to), 'the record').toEqual([]);
-      const { container } = render(<PowerTab powerStructure={copy.powerStructure} settlement={copy} narrativeNote={null} />);
-      const text = container.textContent || '';
-      cleanup();
-      expect(text).toContain(to);
-      // anchored: the line above shows the typed name printed, so the tab rendered the renamed power
-      expect(text).not.toContain(`The ${to}`);
+      // the narrated page draws from the copy; the copy began as the record, so its Power tab prints what the record's does
+      const page = (/** @type {any} */ s) => { const { container } = render(<PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} />); const t = container.textContent || ''; cleanup(); return t; };
+      const fromCopy = page(copy);
+      expect(fromCopy).toBe(page(record));
+      // the label prints the typed name (the reader's lines: "The Ashen Hand", "The Q")
+      expect(fromCopy).toContain(line);
     }, HEAVY);
   }
 });
