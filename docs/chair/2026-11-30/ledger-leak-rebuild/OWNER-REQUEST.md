@@ -52,14 +52,13 @@ branch. Nothing has been merged, deployed or run against your database.
    need it. Then run its first query again: both counts should be 0. Running it a second time changes nothing.
    - **Side effect:** each rewritten row's `updated_at` changes, so those gallery tiles move up in "recently updated".
 
-7. **Rebuild the three edge bundles** for 7a. Three AI edge-function bundles include a copy of the seed code
-   (`src/kernel/prng.js`) and are now out of date: `supabase/functions/_shared/aiCharterBundle.js`,
-   `aiGroundingBundle.js` and `aiOutputSchemaBundle.js`. Rebuild them with `npm run build:edge-shared` and commit
-   the result. Then deploy the edge functions that use them. Until you do, six tests in four files fail. These are
-   the only failing tests the branch's gates found, and they are left that way on purpose because rebuilding is
-   your step: `tests/edgeFunctions/aiCharterBundle.freshness.test.js`, `aiGroundingBundle.freshness.test.js`,
-   `aiOutputSchemaBundle.freshness.test.js`, and three checks in `edgeSharedBundleReproducibility.test.js` (one
-   for each bundle's recorded source hash).
+7. **Deploy the three AI edge functions' shared bundles.** Three AI edge-function bundles include a copy of the seed
+   code (`src/kernel/prng.js`): `supabase/functions/_shared/aiCharterBundle.js`, `aiGroundingBundle.js` and
+   `aiOutputSchemaBundle.js`. They are ALREADY REBUILT on this branch (the chair's order of 2026-11-30, once, at the
+   branch's end, in one build window with `npm run build:edge-shared`; the four bundle test files pass, 87 of 87), so
+   the branch's tests are green and nothing is left for you to build. Your step is only the deploy of the edge
+   functions that use them, when you next deploy edge functions. Until then the deployed AI functions keep the old
+   copy of the seed code, which changes nothing a user can see: they mint no seeds.
 
 ## TWO NAMED LIMITS OF THIS CURE
 
