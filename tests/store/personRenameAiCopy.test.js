@@ -65,6 +65,21 @@ describe('K12-S9: the AI copy follows every act of a person\'s rename (the card 
     expect(strings(copy()).filter((t) => t.includes(`${NEW} the brewer's`)), 'the line\'s S2 fault').toEqual([]);
     expect(cardName(copy(), pre.npcs.find((/** @type {any} */ n) => n.name === BREWER).id), 'the brewer\'s card').toBe(BREWER);
   });
+  it('K12-S11: C dp-town-2, the drop then a free name: the copy\'s EDGE that holds the factor and not the brewer (by its own name keys) follows, as the record\'s does by ids; an edge holding both stays as it stood', async () => {
+    open(born.town2); const pre = record(); const factor = pre.npcs.find((/** @type {any} */ n) => n.name === FACTOR); const brewer = pre.npcs.find((/** @type {any} */ n) => n.name === BREWER);
+    /** the copy's edges by their name keys: [description, tension] of those holding `a` and (not) `b` @param {any} rec @param {string} a @param {string} b @param {boolean} withB */
+    const edges = (rec, a, b, withB) => (rec.relationships || []).filter((/** @type {any} */ e) => [e.npc1Name, e.npc2Name].includes(a) && [e.npc1Name, e.npc2Name].includes(b) === withB).map((/** @type {any} */ e) => [e.description, e.tension]);
+    const mine0 = edges(copy(), FACTOR, BREWER, false); const both0 = edges(copy(), FACTOR, BREWER, true);
+    expect(mine0.flat().filter((t) => String(t).includes(FACTOR)).length, 'the premise: the factor\'s edges name him in full').toBeGreaterThan(0);
+    await S().renameNPC(idx(pre, FACTOR), 'Masao Deng'); await settle();
+    await S().renameNPC(idx(record(), 'Masao Deng'), NEW); await settle();
+    const mine = edges(copy(), NEW, BREWER, false).flat().map(String);
+    expect(mine.filter((t) => t.includes(FACTOR) || t.includes('Masao Deng the warehouse factor\'s')), 'the copy\'s own edges under the old bracketed name').toEqual([]);
+    expect(mine.some((t) => t.includes(NEW)), 'they say the new name').toBe(true);
+    const recMine = (record().relationships || []).filter((/** @type {any} */ e) => [e.from, e.to].includes(factor.id) && ![e.from, e.to].includes(brewer.id)).map((/** @type {any} */ e) => [e.description, e.tension]);
+    expect(edges(copy(), NEW, BREWER, false), 'as the record\'s, sentence for sentence').toEqual(recMine);
+    expect(edges(copy(), NEW, BREWER, true), 'an edge holding both: as it stood').toEqual(both0);
+  });
   it('C dp-thorp-109: "Gregor Weber" renamed "Schneider" (another man\'s surname alone): the copy\'s card follows, as the record\'s does; then back, byte for byte', async () => {
     open(born.thorp109); const pre = record(); const who = pre.npcs.find((/** @type {any} */ n) => n.name === 'Gregor Weber');
     expect(who && pre.npcs.some((/** @type {any} */ n) => n.name !== 'Gregor Weber' && / Schneider$/.test(n.name)), 'the premise: another man\'s surname is Schneider').toBe(true);
