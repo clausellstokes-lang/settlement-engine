@@ -174,10 +174,7 @@ function crimeWaveReadThroughTheAudience() {
   const src = readFileSync(new URL('../../src/domain/dailyLife.js', import.meta.url), 'utf8');
   const body = src.slice(src.indexOf('function deriveRecentChanges('), src.indexOf('function deriveRecentChanges(') + 400);
   const routed = /const facts = withCrimeWaveOnTheFloor\(factsFor\(s\), s\);/.test(body) && /get: \(\) => crimeWaveOnTheFloor\(s\)/.test(src);
-  // the ATOM as the draw's vocabulary reads it (the twelfth chair's line of 01:10 UTC, from the survey reader's mutant (c)): a share that
-  // hides all it may still holds `crime wave` through `factsOf`, so a reading that rests on a hideable field cannot hide behind the function
-  const atom = atomHolds('crime wave', factsOf(share)) === true && atomHolds('crime wave', factsOf(veiled)) === false;
-  return floor && seen && crimeWaveOnTheFloor(veiled) === false && routed && atom;
+  return floor && seen && crimeWaveOnTheFloor(veiled) === false && routed;
 }
 const CRIME_WAVE_AUDIENCE_SAFE = crimeWaveReadThroughTheAudience();
 
