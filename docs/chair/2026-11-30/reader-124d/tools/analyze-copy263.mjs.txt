@@ -1,0 +1,23 @@
+// READER 124d: the sums of probe 21 (the AI copy of the 263 beside the record). usage: node analyze-copy263.mjs <dir with copy263-{C,V}.jsonl>
+import { readFileSync } from 'node:fs';
+const dir = process.argv[2];
+const P = ['C', 'V'].flatMap((K) => readFileSync(`${dir}/copy263-${K}.jsonl`, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)).flatMap((r) => r.people.map((p) => ({ ...p, seed: `${K} ${r.seed}`, town: r.town }))));
+const sumMap = (f) => { const o = {}; for (const p of P) for (const [k, v] of Object.entries(f(p) || {})) o[k] = (o[k] || 0) + v; return o; };
+const tot = (o) => Object.values(o).reduce((a, b) => a + b, 0);
+const n = (f) => P.filter(f).length; const sum = (f) => P.reduce((a, p) => a + f(p), 0);
+const NOID = ['another person\'s secret', 'the person\'s own secret', 'the prominent tie', 'the pressure sentence', 'an edge that holds the person and a namesake', 'an edge that does not hold the person', 'another goal', 'a goal keyed to a namesake'];
+const noId = (o) => NOID.reduce((a, k) => a + (o[k] || 0), 0);
+const act = (X) => { const side = (s) => { const stillOld = sumMap((p) => p[X][s].stillOld); const bare = sumMap((p) => p[X][s].bare); const underNew = sumMap((p) => p[X][s].underNew);
+    // "pointing at the namesake": a leaf that named the person at birth, in a home with no id of its own, of a person who HAS a namesake, now under the bare base alone
+    const pointing = sumMap((p) => (p.namesakes > 0 ? Object.fromEntries(Object.entries(p[X][s].bare).filter(([k]) => NOID.includes(k))) : {}));
+    return { stillOld_total: tot(stillOld), stillOld, bare_total: tot(bare), bare, pointingAtTheNamesake_total: tot(pointing), pointingAtTheNamesake: pointing, underNew_total: tot(underNew), underNew,
+      keyedMine: { underNew: sum((p) => p[X][s].keyedMineUnderNew), underBare: sum((p) => p[X][s].keyedMineUnderBare), withTheFullName: sum((p) => p[X][s].keyedMineWithTheFullName) },
+      sakeGoalsMoved: sum((p) => p[X][s].sakeGoalsMoved), theNamesakesPossessiveUnderTheNewName: sum((p) => p[X][s].theNamesakesPossessiveUnderTheNewName), othersEdgesMoved: sum((p) => p[X][s].othersEdgesMoved), otherGoalsMoved: sum((p) => p[X][s].otherGoalsMoved) }; };
+  return { cardsDiffer: n((p) => !p[X].cardsEqual), cardEx: P.filter((p) => !p[X].cardsEqual).slice(0, 2).map((p) => `${p.seed} ${p.name}: record "${p[X].record.card}", copy "${p[X].copy.card}"`),
+    peopleWhoseCopyDiffersFromTheRecord: n((p) => p[X].copyDiffersFromTheRecord > 0), leavesWhereTheCopyDiffers: sum((p) => p[X].copyDiffersFromTheRecord), byHome: sumMap((p) => p[X].byHome), nameKeysDiffering: P.flatMap((p) => p[X].nameKeysDiffering.map((t) => `${p.seed} ${p.name}: ${t}`)).slice(0, 4), record: side('record'), copy: side('copy') }; };
+const back = (s) => ({ byteForByte: n((p) => p.B[s].byteForByte), notByteForByte: n((p) => !p.B[s].byteForByte), leavesDiffering: sum((p) => p.B[s].leavesDiffering), byHome: sumMap((p) => p.B[s].byHome),
+  people: P.filter((p) => !p.B[s].byteForByte).map((p) => `${p.seed} ${p.name} (namesakes ${p.namesakes}): ${p.B[s].leavesDiffering}`).slice(0, 14),
+  leaves: P.flatMap((p) => p.B[s].leaves.map(([q, c, t0, t]) => ({ who: `${p.seed} ${p.name}`, namesakes: p.namesakes, path: q, home: c, born: t0, now: t }))).slice(0, 40) });
+const out = { people: P.length, towns: new Set(P.map((p) => p.seed)).size, withANamesake: n((p) => p.namesakes > 0), taken: [0, 1, 2, 3].map((k) => n((p) => p.taken[k] === true)), atBirth: sumMap((p) => p.atBirth), keyedMine: sum((p) => p.keyedMine), sakeGoals: sum((p) => p.sakeGoals),
+  A_theDrop: act('A'), B_thePutBack: { ...act('B'), recordBack: back('recordBack'), copyBack: back('copyBack') }, C_theDropThenAFreeName: act('C'), D_aFreeNameAtOnce: act('D') };
+console.log(JSON.stringify(out, null, 1));

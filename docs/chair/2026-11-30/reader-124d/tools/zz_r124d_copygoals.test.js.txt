@@ -1,0 +1,39 @@
+/** @vitest-environment jsdom */
+// READER 124d PROBE 23 (THE COPY's GOALS KEYED TO THE PERSON; the texts behind probe 21's counts). The AI copy a clone of the born
+// record. For WANT's [plan file, seed, person]: from a fresh open, the bracket dropped and then a name no one holds; and, from a
+// fresh open, that name at once. After each: the goals keyed BY ID to the person, in the record and in the copy. FACTS only.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+const NEW = 'Odalric Venn';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const S = () => useStore.getState();
+let SAVE = 'save-0'; let seq = 0;
+const live = () => clone(S().settlement);
+const ai = () => clone(S().savedSettlements.find((x) => x.id === SAVE)?.aiData?.aiSettlement ?? null);
+function open(rec) {
+  seq += 1; SAVE = `save-copygoals-${seq}`;
+  const entry = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: { narrativeMode: 'narrated', aiSettlement: clone(rec) } };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  S().hydrateFromSave(entry);
+}
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+const keyedTo = (rec, id) => rec.npcs.flatMap((n) => ['short', 'long'].filter((w) => n.goal?.intent?.[w]?.target?.kind === 'npc' && n.goal.intent[w].target.id === id).map((w) => String(n.goal[w])));
+it('the copy\'s goals keyed to the person', async () => {
+  await loadGenerationLawPayloads();
+  for (const [planFile, seed, who] of JSON.parse(process.env.WANT)) {
+    const pr = JSON.parse(readFileSync(planFile, 'utf8')).find((r) => r.seed === seed);
+    const born = generateSettlementPipeline(birthConfig(pr.config), null, { seed: pr.seed, customContent: {} });
+    const i = born.npcs.findIndex((n) => n.name === who); const id = born.npcs[i].id; const base = BR.exec(who)[1];
+    open(born); await S().renameNPC(i, base); await settle(); await S().renameNPC(i, NEW); await settle();
+    const C = { names: live().npcs.map((n) => n.name).filter((n) => n.includes(base) || n === NEW), record: keyedTo(live(), id), copy: keyedTo(ai(), id) };
+    open(born); await S().renameNPC(i, NEW); await settle();
+    const D = { record: keyedTo(live(), id), copy: keyedTo(ai(), id) };
+    say({ seed, who, atBirth: keyedTo(born, id), theDropThenAFreeName: C, aFreeNameAtOnce: D });
+  }
+}, 600000);

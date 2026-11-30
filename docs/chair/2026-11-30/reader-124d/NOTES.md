@@ -59,7 +59,7 @@
 | 9c. while waiting: the moved line's own controls, the voices, the bracket drop by the ids, odd new names | DONE (CONFIRMED 12:59 to 13:57 UTC): the new line fce944924 has the old line's births and reds; a person's rename moves no voice there; the baselines K12-S5's counts are set beside |
 | 9d. an early look at the builder's head f8f6258c3 (not a passed tip) | DONE (CONFIRMED 15:02 UTC): S1, S2, F2 and T2 hold there; K12-S5's corner leaves 949 of the person's 1,008 edge sentences under the bare base, and the put-back restores 16 of 263. Sent to the chair as a count, not a verdict |
 | 10. the delta read and the second final | **DONE (CONFIRMED, 16:38 to 18:27 UTC) on the tip the chair passed at 16:40 UTC, 8f3883adaf10d7bcb80ada8e589395663c28eb0a: 124d DOES NOT STAND THERE, BY ONE ITEM.** STOPPER 3 sent alone 18:04 UTC, taken by the chair 18:07 UTC (RULING K12-S9, with the builder). All else stands by my counts: the section "THE SECOND FINAL" below. The test-only delta ef023f007 (K12-S8) judged in its part 4. **FINAL 2 SENT 18:34 UTC (delivered), the ONE report, with the notes at 2be2a31be** |
-| 11. the delta on K12-S9's tip | **IDLE BY THE OWNER's WORD (T-11) UNTIL THE CHAIR PASSES THE NEW TIP.** Then: ancestry and the `src` diff against 8f3883ada read whole; probe 19 on all 263, tip and base (`tools/run-aiclone.sh.txt`: the copy's card must equal the record's name after every act); probes 18 and 20; my mutants N18 and V7 re-planted, and one for each new rule; probe 14's four rows and probe 17 again (nothing of the record may move); births, first paint and `tests/build` beside the base's rows; `tests/lint` whole this time; ONE report |
+| 11. the delta on K12-S9's tip | **THE TIP CAME 19:52 UTC: 83a2faaa2563e043cf124409c9fecd62b75fa503.** DONE on it (CONFIRMED, 19:52 to 20:04 UTC): ancestry; the `src` diff read whole; the AI copy of the 263 beside the line's copy and the record (probe 21): the builder's four copy claims hold. **STOPPER 4 SENT 19:58 UTC** (the copy's key pass renames another entity of the person's very name) and **A SECOND ITEM SENT 20:04 UTC** (the copy's goals keyed to the person do not follow: 148 after a drop and a free name). Both in the section "THE DELTA ON THE TIP 83a2faaa2". RUNNING (`tools/delta2-queue.sh.txt`): the store probes and probe 14 (the record's rows against FINAL 2's), probe 17, the mutants (`tools/mutants5.py.txt`), a fresh dist with the gates, the births, `tests/lint` whole. OWED: the rest of that section, and the ONE report, first line `READER 124d DELTA: <verdict> on 83a2faaa2` |
 
 **Ended after the final went, and agreeing with it (CONFIRMED 11:47 UTC; `tools/run-after-queue.sh.txt`):**
 - **The edit-corpus ratchet alone** (`tests/property/editCorpusRatchet.test.js`): 3 failed, 5 passed on the tip and on the line; the same three titles (A3, A4, A7) and the same assertion messages (`results/editCorpusRatchet-reds-*.txt`; `diff` empty). They are the line's, as the builder says.
@@ -842,6 +842,72 @@ With the clause of case 3 taken out (my mutant N18 planted, the 18 small towns; 
 **NOT CHECKED here:** the page as React renders it in the narrative lens (read from `OutputContainer.jsx` only); a real AI narrative (the copy here is the bare clone the AI starts from).
 
 **THE CHAIR's ANSWER (18:07 UTC, read 18:16): "your stopper is taken as CONFIRMED; K12-S7's premise was false for the AI copy, and the record says so."** RULING K12-S9, with the builder: in the AI copy a card's name is a key and always moves (by equality on the person's own card); the copy is never returned whole because one rule is null: each leaf by the record's per-leaf rule; the line's "Odalric Venn the brewer's debts" not re-introduced; red first for the drop then a free name, and for "Gregor Weber" to "Schneider"; on the 263 the copy's card equals the record's name after every act. "Finish your FINAL 2 on 8f3883ada for everything else. Then idle; I pass you the new tip for the delta (your N18 and the AI copy's rows), and four shards run again."
+
+## THE DELTA ON THE TIP 83a2faaa2 (the chair's message of 19:52 UTC; every row CONFIRMED by this seat's own run unless marked)
+
+**What was passed.** `lane/stack-124d-person-rename-2026-11-30` at 83a2faaa2563e043cf124409c9fecd62b75fa503, for the delta over 8f3883ada. Ancestors, checked: 8f3883ada, ef023f007, 124b's landing tip eff69dc72, the line 08bbea4e7 (still the line's head). The package files are equal. It carries K12-S8 (the two lint reds, cured in the test), K12-S9 (my stopper 3), K12-S10 (probe 17 named as L2c; rule 3 and L2b corrected; N21, N9 and V7 closed) and K12-S11 (K12-S6 applied to the AI copy's edges).
+
+**The delta, all but docs** (`git diff --stat 8f3883ada 83a2faaa2`): `src/domain/personRename.js` (+20: `personAiCopyRules`, a new export; no line of the old rules moved), `src/lib/narrativeMutations.js` (+52 / -9: `applyPersonRenameToAiData` rewritten), `src/store/aiSlice.js` (+5 / -1: the person's branch hands the copy three things); `tests/store/personRenameAiCopy.test.js` (new, 128), `tests/domain/personRenameReachesSentences.test.js` (+26, two cases), `tests/build/personRenameLazy.test.js` (K12-S8), the lighting census. `factionRename.js`, `townRename.js` and `vite.config.js` are byte-equal to 8f3883ada's. Each `src` hunk read whole. The only test lines taken out are the six of K12-S8's change of form.
+
+### S4. STOPPER 4 (sent 19:58 UTC, alone): K12-S9's KEY PASS RENAMES ANOTHER ENTITY IN THE AI COPY (CONFIRMED)
+
+**What a DM meets.** Rule 8 of the TIP moves, in the AI copy, "a list entry's `name`" equal to the old name. It does not ask whose list. So an institution, a service, any list entry that carries the person's very name is renamed with the person: in the copy only. The record keeps it. The line keeps it.
+
+**How run.** Probe 22 (`tools/zz_r124d_keypass.test.js.txt`), the real store, the save's AI copy a clone of the record, on the tip and on the base eff69dc72. Rows: `results/{tip-83a2faaa2,base-eff69dc72}-keypass.jsonl`.
+
+| the OTHER entity's name after the acts | the record (tip) | the copy, the line | the copy, the tip |
+|---|---|---|---|
+| 1. the landed test's own construction (`tests/store/aiCopyRenamesInOrder.test.js`, case (2): an institution named "Gregor Weber" beside the man), C dp-thorp-109; the man renamed "Odalric Venn" | "Gregor Weber" | "Gregor Weber" | **"Odalric Venn"** |
+| the same on C dp-town-2 (an institution named "Masao Deng (the warehouse factor)") | kept | kept | **"Odalric Venn"** |
+| 2. by the product's own acts alone, C dp-town-2: the factor renamed "Weekly market" (an institution's exact name; K12-S4), then "Odalric Venn": `institutions[].name` and `availableServices.equipment[].name` | "Weekly market", both | "Weekly market", both | **"Odalric Venn"**, both |
+| the same on C dp-thorp-109 ("Subsistence farming") | kept | kept | **"Odalric Venn"** |
+| the person's OWN card in the copy, every case | | stale (the old name) | the new name: right |
+
+- **The cause (read).** `src/lib/narrativeMutations.js :: applyPersonRenameToAiData`: `const isKey = key !== null && (KEYS.has(key) || (key === 'name' && entry));`, and `entry` is true for an element of ANY array. The record's cascade moves the person's own name keys only.
+- **Its reach.** Born C dp-town-2 holds 19 list homes whose entries carry a `name` (`institutions[]`, `spatialLayout.quarters[]`, eleven lists of `availableServices`, `history.historicalEvents[]`, `history.eventsTimeline[]`, four of `defenseProfile.institutions`, and `npcs[]`). One of the 19 is the people's.
+- **Judged.** The chair's K12-S9 says "by equality on the person's own card". The build is wider than the ruling. It is S2's class (another entity rewritten) by a new road, and it stands on a hazard my start message names: "a rename to a name another person or house already holds". On the line the copy does nothing there (the person's card stays stale, which K12-S9 rightly cures); the tip cures the card and breaks the other entity.
+- **No unit holds it.** The landed case's copy is one sentence (`{ overview: ... }`); it holds no list.
+- **For the chair:** the key pass limited to the person's own key homes, red first on case 1; or name it. I judge: cure. How many born towns hold a person and another list entry of one name is NOT counted yet.
+
+### S5. A SECOND ITEM (sent 20:04 UTC, at once): THE COPY's GOALS KEYED BY ID TO THE RENAMED PERSON DO NOT FOLLOW; K12-S11's PREMISE "0 STALE GOALS" IS FALSE (CONFIRMED)
+
+**The premise.** The chair's message: "no goal arm was built: the builder measured 0 stale goals". The builder's 0 counts leaves under the old BRACKETED name. A goal keyed to a person never held it: the generator prints the bare base there.
+
+**How run.** Probe 21 (`tools/zz_r124d_copy263.test.js.txt` by `tools/run-copy263.sh.txt`; sums by `tools/analyze-copy263.mjs.txt`), the census below, by the ids. Probe 23 (`tools/zz_r124d_copygoals.test.js.txt`) prints the texts.
+
+| the 158 goals keyed by id to the renamed person, in the AI copy | the line's copy | the tip's copy | the record (tip) |
+|---|---|---|---|
+| after a free name at once: under the new name | 0 | 0 | 158 |
+| after the drop, then a free name: under the new name | 158 | **10** | 158 |
+| after the drop, then a free name: still under the bare base | 0 | **148, in 102 people and 83 towns** (each has a namesake) | 0 |
+
+- **Example.** C dp-hamlet-139, "Fang Sun (the dairy farmer)": after the drop and "Odalric Venn" the cards read "Odalric Venn" and "Fang Sun (the stable keeper)". The record: "Make Odalric Venn admit, in public, that they were wrong." The tip's copy: "Make Fang Sun admit, in public, that they were wrong." The line's copy: "Make Odalric Venn admit, ...".
+- **Judged by K12-S7's bar.** "Fang Sun" is then the stable keeper's base alone, so the leaf points at the namesake; and the line's copy follows there, so the leaf is worse than the line's outcome for it. The bar is not met for those 148.
+- **After a plain rename** the tip's copy equals the line's: all 158 stay under the bare base (111 people; 148 of the leaves belong to the 102 who have a namesake). No regression there. It is the builder's L6 ("the keyed bare base is record-only"), which gives no count.
+- **For the chair:** the goal arm at this tip with S4's cure (the copy's goal by its own keyed target, as K12-S11 did the copy's edge by its own name keys), or name the 148. I judge: build it. The id is in the copy, and the record already has the rule.
+
+### The AI copy of the 263, beside the line's copy and the record (probe 21; the stopper's rows again; `results/*-copy263-analysis.json`)
+
+Every bracketed person of both corpora (263, 128 towns; 247 have a namesake), the copy a clone of the born record, through the real store, each act from a fresh open: A the drop; B the drop and the put-back; C the drop, then "Odalric Venn"; D "Odalric Venn" at once. Every act taken for all 263, on the tip and on the base, 19:55 to 20:02 UTC, every exit 0.
+
+| | the line's copy (eff69dc72) | **the tip's copy (83a2faaa2)** | the record (tip) |
+|---|---|---|---|
+| the copy's card differs from the record's, after A / B / C / D | 0 / 0 / 0 / 0 | **0 / 0 / 0 / 0** | |
+| leaves where the copy differs from the record, after A / B / C / D | 1,007 / 558 / 1,499 / 1,007 | **0 / 10 / 154 / 164** | |
+| A: leaves still under the old bracketed form (of 1,063 that named the person) | 127 (the stripped possessive, which the line's copy never moves) | **77** | 77 |
+| A: no-id leaves of a person who has a namesake, under the bare base (pointing at the namesake) | 70 (and 5 more that also keep the old form: the builder's 75) | **0** | 0 |
+| B: byte for byte the born copy | 52 | **253** | 262 |
+| B: leaves not as born | 561 | **13** | 3 |
+| C: stale under the old bracketed name | 0 | **77** | 77 |
+| C: the namesake's keyed goals moved / the namesake's possessive under the new name | 148 / 122 | **0 / 0** | 0 / 0 |
+| C: pointing at the namesake, among the leaves that named the person | 0 | **0** | 0 |
+| D: still under the old bracketed form | 127 | **0** | 0 |
+
+- **The builder's four claims are CONFIRMED:** the card 0 / 0 / 0; "no-key sentences pointing at the namesake" 0 / 0 / 0 on the tip (the line 70, or 75 by the builder's count); stale after the drop and a free name 77, the record's 77 home by home (another person's secret 26, the prominent tie 24, an edge that holds the namesake too 16, the pressure sentence 9, Rong Xu's own two edges 2); the put-back 253 of 263.
+- **The 77, by K12-S7's bar:** each stands under the old bracketed name, which no one then holds. None points at a namesake. They are the record's own 77, leaf for leaf (after A and after C the copy differs from the record in none of them).
+- **The 13 put-back leaves:** L2's three name keys (V dp-city-143, Rong Xu), and 10 goals keyed to nine people who have NO namesake. The copy's flat rule writes the full name where the generator printed the base: "Keep Sohee Jang paid well enough ..." comes back "Keep Sohee Jang (the master tanner) paid well enough ...". **No worse than the line:** the line's copy writes the same text into 9 of the 10, and into the tenth a form further from the generator's ("Gordanka Alexeyev (the house boss)'s way"; the tip "Gordanka Alexeyev the house boss's way"). Each names the right person in full. The line's copy does this to all 158.
+- **Where the tip's copy differs from the record:** after B the 10 goals; after C 148 keyed goals (S5) and 6 edge leaves of three people; after D 158 keyed goals and the same 6. The 6 are not read yet (the later mention, by L6: UNVERIFIED).
+- The 2 "edges that do not hold the person" that move after B and C, in the record and the copy alike, are Rong Xu's two edge name KEYS (L2), not sentences.
 
 ## READ AHEAD: THE BUILDER's BRANCH AT 8b640c383 (13:03 UTC; NOT THE TIP; NOTHING HERE IS A FINDING)
 

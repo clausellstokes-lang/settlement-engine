@@ -1,0 +1,698 @@
+{
+ "people": 263,
+ "towns": 128,
+ "withANamesake": 247,
+ "taken": [
+  263,
+  263,
+  263,
+  263
+ ],
+ "atBirth": {
+  "an edge that holds the person and no namesake": 985,
+  "the pressure sentence": 9,
+  "another person's secret": 29,
+  "an edge that holds the person and a namesake": 16,
+  "the prominent tie": 24
+ },
+ "keyedMine": 158,
+ "sakeGoals": 150,
+ "A_theDrop": {
+  "cardsDiffer": 0,
+  "cardEx": [],
+  "peopleWhoseCopyDiffersFromTheRecord": 262,
+  "leavesWhereTheCopyDiffers": 1007,
+  "byHome": {
+   "an edge that holds the person and no namesake": 921,
+   "the pressure sentence": 9,
+   "another person's secret": 29,
+   "an edge that holds the person and a namesake": 16,
+   "the prominent tie": 32
+  },
+  "nameKeysDiffering": [
+   "C dp-hamlet-139 Fang Sun (the dairy farmer): .prominentRelationship.npc2: copy \"Fang Sun\" | record \"Fang Sun (the dairy farmer)\"",
+   "C dp-town-3 Ruslan Tretyakov (the master weaver): .prominentRelationship.npc1: copy \"Ruslan Tretyakov\" | record \"Ruslan Tretyakov (the master weaver)\"",
+   "C dp-city-15 Panteleimon Nikerites (the college master): .prominentRelationship.npc2: copy \"Panteleimon Nikerites\" | record \"Panteleimon Nikerites (the college master)\"",
+   "V dp-village-99 Pradeep Kapur (the boat-headman): .prominentRelationship.npc1: copy \"Pradeep Kapur\" | record \"Pradeep Kapur (the boat-headman)\""
+  ],
+  "record": {
+   "stillOld_total": 1063,
+   "stillOld": {
+    "an edge that holds the person and no namesake": 985,
+    "the pressure sentence": 9,
+    "another person's secret": 29,
+    "an edge that holds the person and a namesake": 16,
+    "the prominent tie": 24
+   },
+   "bare_total": 0,
+   "bare": {},
+   "pointingAtTheNamesake_total": 0,
+   "pointingAtTheNamesake": {},
+   "underNew_total": 0,
+   "underNew": {},
+   "keyedMine": {
+    "underNew": 0,
+    "underBare": 158,
+    "withTheFullName": 0
+   },
+   "sakeGoalsMoved": 0,
+   "theNamesakesPossessiveUnderTheNewName": 0,
+   "othersEdgesMoved": 0,
+   "otherGoalsMoved": 0
+  },
+  "copy": {
+   "stillOld_total": 127,
+   "stillOld": {
+    "an edge that holds the person and no namesake": 122,
+    "an edge that holds the person and a namesake": 1,
+    "the prominent tie": 4
+   },
+   "bare_total": 934,
+   "bare": {
+    "an edge that holds the person and no namesake": 861,
+    "the pressure sentence": 9,
+    "another person's secret": 29,
+    "an edge that holds the person and a namesake": 15,
+    "the prominent tie": 20
+   },
+   "pointingAtTheNamesake_total": 70,
+   "pointingAtTheNamesake": {
+    "the pressure sentence": 9,
+    "another person's secret": 26,
+    "an edge that holds the person and a namesake": 15,
+    "the prominent tie": 20
+   },
+   "underNew_total": 0,
+   "underNew": {},
+   "keyedMine": {
+    "underNew": 0,
+    "underBare": 158,
+    "withTheFullName": 0
+   },
+   "sakeGoalsMoved": 0,
+   "theNamesakesPossessiveUnderTheNewName": 0,
+   "othersEdgesMoved": 0,
+   "otherGoalsMoved": 0
+  }
+ },
+ "B_thePutBack": {
+  "cardsDiffer": 0,
+  "cardEx": [],
+  "peopleWhoseCopyDiffersFromTheRecord": 211,
+  "leavesWhereTheCopyDiffers": 558,
+  "byHome": {
+   "an edge that holds the person and no namesake": 122,
+   "an edge that does not hold the person": 120,
+   "a goal keyed to the person": 158,
+   "a goal keyed to a namesake": 148,
+   "an edge that holds the person and a namesake": 2,
+   "the prominent tie": 8
+  },
+  "nameKeysDiffering": [],
+  "record": {
+   "stillOld_total": 1063,
+   "stillOld": {
+    "an edge that holds the person and no namesake": 985,
+    "the pressure sentence": 9,
+    "another person's secret": 29,
+    "an edge that holds the person and a namesake": 16,
+    "the prominent tie": 24
+   },
+   "bare_total": 0,
+   "bare": {},
+   "pointingAtTheNamesake_total": 0,
+   "pointingAtTheNamesake": {},
+   "underNew_total": 0,
+   "underNew": {},
+   "keyedMine": {
+    "underNew": 0,
+    "underBare": 158,
+    "withTheFullName": 0
+   },
+   "sakeGoalsMoved": 0,
+   "theNamesakesPossessiveUnderTheNewName": 0,
+   "othersEdgesMoved": 2,
+   "otherGoalsMoved": 0
+  },
+  "copy": {
+   "stillOld_total": 1063,
+   "stillOld": {
+    "an edge that holds the person and no namesake": 985,
+    "the pressure sentence": 9,
+    "another person's secret": 29,
+    "an edge that holds the person and a namesake": 16,
+    "the prominent tie": 24
+   },
+   "bare_total": 0,
+   "bare": {},
+   "pointingAtTheNamesake_total": 0,
+   "pointingAtTheNamesake": {},
+   "underNew_total": 0,
+   "underNew": {},
+   "keyedMine": {
+    "underNew": 0,
+    "underBare": 158,
+    "withTheFullName": 158
+   },
+   "sakeGoalsMoved": 148,
+   "theNamesakesPossessiveUnderTheNewName": 0,
+   "othersEdgesMoved": 122,
+   "otherGoalsMoved": 0
+  },
+  "recordBack": {
+   "byteForByte": 262,
+   "notByteForByte": 1,
+   "leavesDiffering": 3,
+   "byHome": {
+    "a name key": 1,
+    "an edge that does not hold the person": 2
+   },
+   "people": [
+    "V dp-city-143 Rong Xu (the lady) (namesakes 1): 3"
+   ],
+   "leaves": [
+    {
+     "who": "V dp-city-143 Rong Xu (the lady)",
+     "namesakes": 1,
+     "path": ".npcs[].name",
+     "home": "a name key",
+     "born": "Rong Xu",
+     "now": "Rong Xu (the lady)"
+    },
+    {
+     "who": "V dp-city-143 Rong Xu (the lady)",
+     "namesakes": 1,
+     "path": ".relationships[].npc1Name",
+     "home": "an edge that does not hold the person",
+     "born": "Rong Xu",
+     "now": "Rong Xu (the lady)"
+    },
+    {
+     "who": "V dp-city-143 Rong Xu (the lady)",
+     "namesakes": 1,
+     "path": ".relationships[].npc2Name",
+     "home": "an edge that does not hold the person",
+     "born": "Rong Xu",
+     "now": "Rong Xu (the lady)"
+    }
+   ]
+  },
+  "copyBack": {
+   "byteForByte": 52,
+   "notByteForByte": 211,
+   "leavesDiffering": 561,
+   "byHome": {
+    "an edge that holds the person and no namesake": 122,
+    "an edge that does not hold the person": 122,
+    "a goal keyed to the person": 158,
+    "a goal keyed to a namesake": 148,
+    "an edge that holds the person and a namesake": 2,
+    "the prominent tie": 8,
+    "a name key": 1
+   },
+   "people": [
+    "C dp-hamlet-118 Itzel Hau (the alewife) (namesakes 1): 1",
+    "C dp-hamlet-118 Itzel Hau (the innkeeper) (namesakes 1): 1",
+    "C dp-hamlet-139 Fang Sun (the dairy farmer) (namesakes 1): 3",
+    "C dp-hamlet-139 Fang Sun (the stable keeper) (namesakes 1): 3",
+    "C dp-town-2 Masao Deng (the warehouse factor) (namesakes 1): 3",
+    "C dp-town-2 Masao Deng (the brewer) (namesakes 1): 3",
+    "C dp-city-4 Muluc Zam (the sage) (namesakes 1): 3",
+    "C dp-city-4 Muluc Zam (the bath-keeper) (namesakes 1): 3",
+    "C dp-city-8 Noh Ek Kab (the master furrier) (namesakes 1): 2",
+    "C dp-city-8 Noh Ek Kab (the innkeeper) (namesakes 1): 2",
+    "C dp-city-14 Ottilia Steinberg (the lodge master) (namesakes 1): 1",
+    "C dp-city-14 Ottilia Steinberg (the master furrier) (namesakes 1): 1",
+    "C dp-city-15 Panteleimon Nikerites (the brickmaker) (namesakes 1): 3",
+    "C dp-city-15 Panteleimon Nikerites (the college master) (namesakes 1): 3"
+   ],
+   "leaves": [
+    {
+     "who": "C dp-hamlet-118 Itzel Hau (the alewife)",
+     "namesakes": 1,
+     "path": ".relationships[].tension",
+     "home": "an edge that holds the person and no namesake",
+     "born": "Venus Woman Balam has recently secured something that makes Itzel Hau the alewife's hold obsolete. The politeness continues, for now.",
+     "now": "Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the alewife's hold obsolete. The politeness continues, for now."
+    },
+    {
+     "who": "C dp-hamlet-118 Itzel Hau (the innkeeper)",
+     "namesakes": 1,
+     "path": ".relationships[].tension",
+     "home": "an edge that does not hold the person",
+     "born": "Venus Woman Balam has recently secured something that makes Itzel Hau the alewife's hold obsolete. The politeness continues, for now.",
+     "now": "Venus Woman Balam has recently secured something that makes Itzel Hau (the innkeeper) the alewife's hold obsolete. The politeness continues, for now."
+    },
+    {
+     "who": "C dp-hamlet-139 Fang Sun (the dairy farmer)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.long",
+     "home": "a goal keyed to the person",
+     "born": "Make Fang Sun admit, in public, that they were wrong.",
+     "now": "Make Fang Sun (the dairy farmer) admit, in public, that they were wrong."
+    },
+    {
+     "who": "C dp-hamlet-139 Fang Sun (the dairy farmer)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.short",
+     "home": "a goal keyed to the person",
+     "born": "Show the rest of the Feudal Stewardship that Fang Sun can be wrong, without ever saying so aloud.",
+     "now": "Show the rest of the Feudal Stewardship that Fang Sun (the dairy farmer) can be wrong, without ever saying so aloud."
+    },
+    {
+     "who": "C dp-hamlet-139 Fang Sun (the dairy farmer)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.long",
+     "home": "a goal keyed to the person",
+     "born": "Be remembered alongside Fang Sun as one of the best at the work.",
+     "now": "Be remembered alongside Fang Sun (the dairy farmer) as one of the best at the work."
+    },
+    {
+     "who": "C dp-hamlet-139 Fang Sun (the stable keeper)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.long",
+     "home": "a goal keyed to a namesake",
+     "born": "Make Fang Sun admit, in public, that they were wrong.",
+     "now": "Make Fang Sun (the stable keeper) admit, in public, that they were wrong."
+    },
+    {
+     "who": "C dp-hamlet-139 Fang Sun (the stable keeper)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.short",
+     "home": "a goal keyed to a namesake",
+     "born": "Show the rest of the Feudal Stewardship that Fang Sun can be wrong, without ever saying so aloud.",
+     "now": "Show the rest of the Feudal Stewardship that Fang Sun (the stable keeper) can be wrong, without ever saying so aloud."
+    },
+    {
+     "who": "C dp-hamlet-139 Fang Sun (the stable keeper)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.long",
+     "home": "a goal keyed to a namesake",
+     "born": "Be remembered alongside Fang Sun as one of the best at the work.",
+     "now": "Be remembered alongside Fang Sun (the stable keeper) as one of the best at the work."
+    },
+    {
+     "who": "C dp-town-2 Masao Deng (the warehouse factor)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.short",
+     "home": "a goal keyed to the person",
+     "born": "Fix a problem Masao Deng has left standing in the Merchant Guilds, and make sure everyone knows who fixed it.",
+     "now": "Fix a problem Masao Deng (the warehouse factor) has left standing in the Merchant Guilds, and make sure everyone knows who fixed it."
+    },
+    {
+     "who": "C dp-town-2 Masao Deng (the warehouse factor)",
+     "namesakes": 1,
+     "path": ".relationships[].description",
+     "home": "an edge that does not hold the person",
+     "born": "Lingling Zhang kept Masao Deng the brewer's name out of a scandal that ruined two others. Masao Deng (the brewer) has voted with Lingling Zhang ever since.",
+     "now": "Lingling Zhang kept Masao Deng (the warehouse factor) the brewer's name out of a scandal that ruined two others. Masao Deng (the brewer) has voted with Lingling Zhang ever since."
+    },
+    {
+     "who": "C dp-town-2 Masao Deng (the warehouse factor)",
+     "namesakes": 1,
+     "path": ".relationships[].tension",
+     "home": "an edge that does not hold the person",
+     "born": "Lingling Zhang has mentioned the debt aloud, at a dinner, in front of Masao Deng the brewer's partners.",
+     "now": "Lingling Zhang has mentioned the debt aloud, at a dinner, in front of Masao Deng (the warehouse factor) the brewer's partners."
+    },
+    {
+     "who": "C dp-town-2 Masao Deng (the brewer)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.short",
+     "home": "a goal keyed to a namesake",
+     "born": "Fix a problem Masao Deng has left standing in the Merchant Guilds, and make sure everyone knows who fixed it.",
+     "now": "Fix a problem Masao Deng (the brewer) has left standing in the Merchant Guilds, and make sure everyone knows who fixed it."
+    },
+    {
+     "who": "C dp-town-2 Masao Deng (the brewer)",
+     "namesakes": 1,
+     "path": ".relationships[].description",
+     "home": "an edge that holds the person and no namesake",
+     "born": "Lingling Zhang kept Masao Deng the brewer's name out of a scandal that ruined two others. Masao Deng (the brewer) has voted with Lingling Zhang ever since.",
+     "now": "Lingling Zhang kept Masao Deng (the brewer) the brewer's name out of a scandal that ruined two others. Masao Deng (the brewer) has voted with Lingling Zhang ever since."
+    },
+    {
+     "who": "C dp-town-2 Masao Deng (the brewer)",
+     "namesakes": 1,
+     "path": ".relationships[].tension",
+     "home": "an edge that holds the person and no namesake",
+     "born": "Lingling Zhang has mentioned the debt aloud, at a dinner, in front of Masao Deng the brewer's partners.",
+     "now": "Lingling Zhang has mentioned the debt aloud, at a dinner, in front of Masao Deng (the brewer) the brewer's partners."
+    },
+    {
+     "who": "C dp-city-4 Muluc Zam (the sage)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.short",
+     "home": "a goal keyed to the person",
+     "born": "Take over one of Muluc Zam's duties in the Tower Alliance this season, and be seen to do it well.",
+     "now": "Take over one of Muluc Zam (the sage)'s duties in the Tower Alliance this season, and be seen to do it well."
+    },
+    {
+     "who": "C dp-city-4 Muluc Zam (the sage)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.short",
+     "home": "a goal keyed to the person",
+     "born": "Learn what Muluc Zam has been saying about them, and to whom.",
+     "now": "Learn what Muluc Zam (the sage) has been saying about them, and to whom."
+    },
+    {
+     "who": "C dp-city-4 Muluc Zam (the sage)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.short",
+     "home": "a goal keyed to the person",
+     "born": "Ask Muluc Zam for advice on one hard decision this season.",
+     "now": "Ask Muluc Zam (the sage) for advice on one hard decision this season."
+    },
+    {
+     "who": "C dp-city-4 Muluc Zam (the bath-keeper)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.short",
+     "home": "a goal keyed to a namesake",
+     "born": "Take over one of Muluc Zam's duties in the Tower Alliance this season, and be seen to do it well.",
+     "now": "Take over one of Muluc Zam (the bath-keeper)'s duties in the Tower Alliance this season, and be seen to do it well."
+    },
+    {
+     "who": "C dp-city-4 Muluc Zam (the bath-keeper)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.short",
+     "home": "a goal keyed to a namesake",
+     "born": "Learn what Muluc Zam has been saying about them, and to whom.",
+     "now": "Learn what Muluc Zam (the bath-keeper) has been saying about them, and to whom."
+    },
+    {
+     "who": "C dp-city-4 Muluc Zam (the bath-keeper)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.short",
+     "home": "a goal keyed to a namesake",
+     "born": "Ask Muluc Zam for advice on one hard decision this season.",
+     "now": "Ask Muluc Zam (the bath-keeper) for advice on one hard decision this season."
+    },
+    {
+     "who": "C dp-city-8 Noh Ek Kab (the master furrier)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.long",
+     "home": "a goal keyed to the person",
+     "born": "Rise together with Noh Ek Kab, and share what they win.",
+     "now": "Rise together with Noh Ek Kab (the master furrier), and share what they win."
+    },
+    {
+     "who": "C dp-city-8 Noh Ek Kab (the master furrier)",
+     "namesakes": 1,
+     "path": ".relationships[].tension",
+     "home": "an edge that holds the person and no namesake",
+     "born": "Noh Ek Nah has been telling clients that Noh Ek Kab the master furrier's work is slipping. Two of the clients have repeated it to Noh Ek Kab (the master furrier).",
+     "now": "Noh Ek Nah has been telling clients that Noh Ek Kab (the master furrier) the master furrier's work is slipping. Two of the clients have repeated it to Noh Ek Kab (the master furrier)."
+    },
+    {
+     "who": "C dp-city-8 Noh Ek Kab (the innkeeper)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.long",
+     "home": "a goal keyed to a namesake",
+     "born": "Rise together with Noh Ek Kab, and share what they win.",
+     "now": "Rise together with Noh Ek Kab (the innkeeper), and share what they win."
+    },
+    {
+     "who": "C dp-city-8 Noh Ek Kab (the innkeeper)",
+     "namesakes": 1,
+     "path": ".relationships[].tension",
+     "home": "an edge that does not hold the person",
+     "born": "Noh Ek Nah has been telling clients that Noh Ek Kab the master furrier's work is slipping. Two of the clients have repeated it to Noh Ek Kab (the master furrier).",
+     "now": "Noh Ek Nah has been telling clients that Noh Ek Kab (the innkeeper) the master furrier's work is slipping. Two of the clients have repeated it to Noh Ek Kab (the master furrier)."
+    },
+    {
+     "who": "C dp-city-14 Ottilia Steinberg (the lodge master)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.short",
+     "home": "a goal keyed to a namesake",
+     "born": "Keep out of Ottilia Steinberg's way this season, and get on with their own work in peace.",
+     "now": "Keep out of Ottilia Steinberg (the lodge master)'s way this season, and get on with their own work in peace."
+    },
+    {
+     "who": "C dp-city-14 Ottilia Steinberg (the master furrier)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.short",
+     "home": "a goal keyed to the person",
+     "born": "Keep out of Ottilia Steinberg's way this season, and get on with their own work in peace.",
+     "now": "Keep out of Ottilia Steinberg (the master furrier)'s way this season, and get on with their own work in peace."
+    },
+    {
+     "who": "C dp-city-15 Panteleimon Nikerites (the brickmaker)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.long",
+     "home": "a goal keyed to a namesake",
+     "born": "Turn the debt to Panteleimon Nikerites into a friendship between equals.",
+     "now": "Turn the debt to Panteleimon Nikerites (the brickmaker) into a friendship between equals."
+    },
+    {
+     "who": "C dp-city-15 Panteleimon Nikerites (the brickmaker)",
+     "namesakes": 1,
+     "path": ".relationships[].description",
+     "home": "an edge that holds the person and no namesake",
+     "born": "Christodoulaki Angelos is Panteleimon Nikerites the brickmaker's half-sibling, raised in the same house and left out of the same will.",
+     "now": "Christodoulaki Angelos is Panteleimon Nikerites (the brickmaker) the brickmaker's half-sibling, raised in the same house and left out of the same will."
+    },
+    {
+     "who": "C dp-city-15 Panteleimon Nikerites (the brickmaker)",
+     "namesakes": 1,
+     "path": ".relationships[].description",
+     "home": "an edge that does not hold the person",
+     "born": "Pulcheria Iasites bought up Panteleimon Nikerites the college master's debts when the lenders would wait no longer. Now Panteleimon Nikerites (the college master) pays in information every week, and t",
+     "now": "Pulcheria Iasites bought up Panteleimon Nikerites (the brickmaker) the college master's debts when the lenders would wait no longer. Now Panteleimon Nikerites (the college master) pays in information every week, and the "
+    },
+    {
+     "who": "C dp-city-15 Panteleimon Nikerites (the college master)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.long",
+     "home": "a goal keyed to the person",
+     "born": "Turn the debt to Panteleimon Nikerites into a friendship between equals.",
+     "now": "Turn the debt to Panteleimon Nikerites (the college master) into a friendship between equals."
+    },
+    {
+     "who": "C dp-city-15 Panteleimon Nikerites (the college master)",
+     "namesakes": 1,
+     "path": ".relationships[].description",
+     "home": "an edge that does not hold the person",
+     "born": "Christodoulaki Angelos is Panteleimon Nikerites the brickmaker's half-sibling, raised in the same house and left out of the same will.",
+     "now": "Christodoulaki Angelos is Panteleimon Nikerites (the college master) the brickmaker's half-sibling, raised in the same house and left out of the same will."
+    },
+    {
+     "who": "C dp-city-15 Panteleimon Nikerites (the college master)",
+     "namesakes": 1,
+     "path": ".relationships[].description",
+     "home": "an edge that holds the person and no namesake",
+     "born": "Pulcheria Iasites bought up Panteleimon Nikerites the college master's debts when the lenders would wait no longer. Now Panteleimon Nikerites (the college master) pays in information every week, and t",
+     "now": "Pulcheria Iasites bought up Panteleimon Nikerites (the college master) the college master's debts when the lenders would wait no longer. Now Panteleimon Nikerites (the college master) pays in information every week, and "
+    },
+    {
+     "who": "C dp-city-19 Iovita Sabinus (the tailor)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.short",
+     "home": "a goal keyed to a namesake",
+     "born": "Keep out of Iovita Sabinus's way this season, and get on with their own work in peace.",
+     "now": "Keep out of Iovita Sabinus (the tailor)'s way this season, and get on with their own work in peace."
+    },
+    {
+     "who": "C dp-city-19 Iovita Sabinus (the tailor)",
+     "namesakes": 1,
+     "path": ".relationships[].tension",
+     "home": "an edge that holds the person and no namesake",
+     "born": "Plotina Mamercus has stopped answering Iovita Sabinus the tailor's advice, though the watch commander still follows most of it.",
+     "now": "Plotina Mamercus has stopped answering Iovita Sabinus (the tailor) the tailor's advice, though the watch commander still follows most of it."
+    },
+    {
+     "who": "C dp-city-19 Iovita Sabinus (the tailor)",
+     "namesakes": 1,
+     "path": ".relationships[].tension",
+     "home": "an edge that does not hold the person",
+     "born": "Iovita Sabinus the apothecary's year of need has come early, and Labeo Brutus has not yet decided how generous to be.",
+     "now": "Iovita Sabinus (the tailor) the apothecary's year of need has come early, and Labeo Brutus has not yet decided how generous to be."
+    },
+    {
+     "who": "C dp-city-19 Iovita Sabinus (the apothecary)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.short",
+     "home": "a goal keyed to the person",
+     "born": "Keep out of Iovita Sabinus's way this season, and get on with their own work in peace.",
+     "now": "Keep out of Iovita Sabinus (the apothecary)'s way this season, and get on with their own work in peace."
+    },
+    {
+     "who": "C dp-city-19 Iovita Sabinus (the apothecary)",
+     "namesakes": 1,
+     "path": ".relationships[].tension",
+     "home": "an edge that does not hold the person",
+     "born": "Plotina Mamercus has stopped answering Iovita Sabinus the tailor's advice, though the watch commander still follows most of it.",
+     "now": "Plotina Mamercus has stopped answering Iovita Sabinus (the apothecary) the tailor's advice, though the watch commander still follows most of it."
+    },
+    {
+     "who": "C dp-city-19 Iovita Sabinus (the apothecary)",
+     "namesakes": 1,
+     "path": ".relationships[].tension",
+     "home": "an edge that holds the person and no namesake",
+     "born": "Iovita Sabinus the apothecary's year of need has come early, and Labeo Brutus has not yet decided how generous to be.",
+     "now": "Iovita Sabinus (the apothecary) the apothecary's year of need has come early, and Labeo Brutus has not yet decided how generous to be."
+    },
+    {
+     "who": "C dp-city-21 Pakal Dzunum (the senior craft-guild master)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.long",
+     "home": "a goal keyed to the person",
+     "born": "Reach the head of the Craft Guilds and run them the way Pakal Dzunum never would.",
+     "now": "Reach the head of the Craft Guilds and run them the way Pakal Dzunum (the senior craft-guild master) never would."
+    },
+    {
+     "who": "C dp-city-21 Pakal Dzunum (the senior craft-guild master)",
+     "namesakes": 1,
+     "path": ".npcs[].goal.long",
+     "home": "a goal keyed to the person",
+     "born": "Become someone Pakal Dzunum needs as much as they are needed.",
+     "now": "Become someone Pakal Dzunum (the senior craft-guild master) needs as much as they are needed."
+    }
+   ]
+  }
+ },
+ "C_theDropThenAFreeName": {
+  "cardsDiffer": 0,
+  "cardEx": [],
+  "peopleWhoseCopyDiffersFromTheRecord": 263,
+  "leavesWhereTheCopyDiffers": 1499,
+  "byHome": {
+   "an edge that holds the person and no namesake": 985,
+   "an edge that does not hold the person": 120,
+   "the pressure sentence": 9,
+   "a goal keyed to the person": 158,
+   "another person's secret": 29,
+   "an edge that holds the person and a namesake": 16,
+   "the prominent tie": 34,
+   "a goal keyed to a namesake": 148
+  },
+  "nameKeysDiffering": [
+   "C dp-hamlet-139 Fang Sun (the dairy farmer): .prominentRelationship.npc2: copy \"Odalric Venn\" | record \"Fang Sun (the dairy farmer)\"",
+   "C dp-town-3 Ruslan Tretyakov (the master weaver): .prominentRelationship.npc1: copy \"Odalric Venn\" | record \"Ruslan Tretyakov (the master weaver)\"",
+   "C dp-city-15 Panteleimon Nikerites (the college master): .prominentRelationship.npc2: copy \"Odalric Venn\" | record \"Panteleimon Nikerites (the college master)\"",
+   "V dp-village-99 Pradeep Kapur (the boat-headman): .prominentRelationship.npc1: copy \"Odalric Venn\" | record \"Pradeep Kapur (the boat-headman)\""
+  ],
+  "record": {
+   "stillOld_total": 1063,
+   "stillOld": {
+    "an edge that holds the person and no namesake": 985,
+    "the pressure sentence": 9,
+    "another person's secret": 29,
+    "an edge that holds the person and a namesake": 16,
+    "the prominent tie": 24
+   },
+   "bare_total": 0,
+   "bare": {},
+   "pointingAtTheNamesake_total": 0,
+   "pointingAtTheNamesake": {},
+   "underNew_total": 0,
+   "underNew": {},
+   "keyedMine": {
+    "underNew": 0,
+    "underBare": 158,
+    "withTheFullName": 0
+   },
+   "sakeGoalsMoved": 0,
+   "theNamesakesPossessiveUnderTheNewName": 0,
+   "othersEdgesMoved": 2,
+   "otherGoalsMoved": 0
+  },
+  "copy": {
+   "stillOld_total": 0,
+   "stillOld": {},
+   "bare_total": 0,
+   "bare": {},
+   "pointingAtTheNamesake_total": 0,
+   "pointingAtTheNamesake": {},
+   "underNew_total": 1063,
+   "underNew": {
+    "an edge that holds the person and no namesake": 985,
+    "the pressure sentence": 9,
+    "another person's secret": 29,
+    "an edge that holds the person and a namesake": 16,
+    "the prominent tie": 24
+   },
+   "keyedMine": {
+    "underNew": 158,
+    "underBare": 0,
+    "withTheFullName": 0
+   },
+   "sakeGoalsMoved": 148,
+   "theNamesakesPossessiveUnderTheNewName": 122,
+   "othersEdgesMoved": 122,
+   "otherGoalsMoved": 0
+  }
+ },
+ "D_aFreeNameAtOnce": {
+  "cardsDiffer": 0,
+  "cardEx": [],
+  "peopleWhoseCopyDiffersFromTheRecord": 262,
+  "leavesWhereTheCopyDiffers": 1007,
+  "byHome": {
+   "an edge that holds the person and no namesake": 921,
+   "the pressure sentence": 9,
+   "another person's secret": 29,
+   "an edge that holds the person and a namesake": 16,
+   "the prominent tie": 32
+  },
+  "nameKeysDiffering": [
+   "C dp-hamlet-139 Fang Sun (the dairy farmer): .prominentRelationship.npc2: copy \"Odalric Venn\" | record \"Fang Sun (the dairy farmer)\"",
+   "C dp-town-3 Ruslan Tretyakov (the master weaver): .prominentRelationship.npc1: copy \"Odalric Venn\" | record \"Ruslan Tretyakov (the master weaver)\"",
+   "C dp-city-15 Panteleimon Nikerites (the college master): .prominentRelationship.npc2: copy \"Odalric Venn\" | record \"Panteleimon Nikerites (the college master)\"",
+   "V dp-village-99 Pradeep Kapur (the boat-headman): .prominentRelationship.npc1: copy \"Odalric Venn\" | record \"Pradeep Kapur (the boat-headman)\""
+  ],
+  "record": {
+   "stillOld_total": 1063,
+   "stillOld": {
+    "an edge that holds the person and no namesake": 985,
+    "the pressure sentence": 9,
+    "another person's secret": 29,
+    "an edge that holds the person and a namesake": 16,
+    "the prominent tie": 24
+   },
+   "bare_total": 0,
+   "bare": {},
+   "pointingAtTheNamesake_total": 0,
+   "pointingAtTheNamesake": {},
+   "underNew_total": 0,
+   "underNew": {},
+   "keyedMine": {
+    "underNew": 0,
+    "underBare": 158,
+    "withTheFullName": 0
+   },
+   "sakeGoalsMoved": 0,
+   "theNamesakesPossessiveUnderTheNewName": 0,
+   "othersEdgesMoved": 0,
+   "otherGoalsMoved": 0
+  },
+  "copy": {
+   "stillOld_total": 127,
+   "stillOld": {
+    "an edge that holds the person and no namesake": 122,
+    "an edge that holds the person and a namesake": 1,
+    "the prominent tie": 4
+   },
+   "bare_total": 0,
+   "bare": {},
+   "pointingAtTheNamesake_total": 0,
+   "pointingAtTheNamesake": {},
+   "underNew_total": 999,
+   "underNew": {
+    "an edge that holds the person and no namesake": 921,
+    "the pressure sentence": 9,
+    "another person's secret": 29,
+    "an edge that holds the person and a namesake": 16,
+    "the prominent tie": 24
+   },
+   "keyedMine": {
+    "underNew": 0,
+    "underBare": 158,
+    "withTheFullName": 0
+   },
+   "sakeGoalsMoved": 0,
+   "theNamesakesPossessiveUnderTheNewName": 0,
+   "othersEdgesMoved": 0,
+   "otherGoalsMoved": 0
+  }
+ }
+}

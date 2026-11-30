@@ -1,0 +1,24 @@
+#!/bin/bash
+# READER 124d, THE DELTA ON 83a2faaa2: the runs after the copy's census, ONE after another, each with its own log and exit code:
+# the store probes with probe 14 (delta-probes.sh), probe 17, the mutants (mutants5.py, in the mutants' own worktree), the tip's
+# build and gates (tip-gates.sh), its births' sha1, tests/lint whole. It waits for the base's copy census to end first.
+Q=/home/user/r124d/out/delta2-queue; mkdir "$Q" || { echo "the run directory is there already" >&2; exit 7; }
+N=/home/user/n124d; PL=/home/user/settlement-engine/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans; PR=/home/user/r124d/probes; TAG=tip-83a2faaa2
+step() { echo "$(date -u +%H:%M:%S) $1" >> "$Q/progress"; }
+until [ -f /home/user/r124d/out/copy263-base-eff69dc72/DONE ]; do sleep 5; done; step "the base's copy census is done"
+cd "$N" || exit 9
+[ -z "$(git status --short)" ] || { step "not clean"; exit 8; }
+bash /home/user/r124d/delta-probes.sh "$N" "$TAG"; step "the store probes' runner exit=$?"
+cd "$N" || exit 9
+cp "$PR/zz_r124d_sake.test.js" tests/domain/
+for K in C V; do SEEDS=/home/user/r124d/out/bracket-seeds-$K.json PLAN=$PL/plan-$K.json OUT="$Q/sake-$K.jsonl" npx vitest run tests/domain/zz_r124d_sake.test.js > "$Q/sake-$K.log" 2>&1; echo "exit=$?" >> "$Q/sake-$K.log"; step "sake $K $(tail -n 1 "$Q/sake-$K.log")"; done
+rm -f tests/domain/zz_r124d_sake.test.js
+python3 /home/user/r124d/mutants5.py "$Q/mutants5.txt" > "$Q/mutants5-run.log" 2>&1; step "the mutants' runner exit=$?"
+bash /home/user/r124d/tip-gates.sh "$N" "$TAG" "src/domain/factionRename.js src/domain/townRename.js src/domain/personRename.js src/lib/narrativeMutations.js src/data/people/personMention.js src/generators/people/goals.js src/store/aiSlice.js vite.config.js tests/build/personRenameLazy.test.js tests/store/personRenameAiCopy.test.js tests/domain/personRenameReachesSentences.test.js tests/store/personRenameHeldForms.test.js"; step "the gates' runner exit=$?"
+cd "$N" || exit 9
+cp "$PR/zz_r124d_births.test.js" tests/domain/
+for K in C V; do BIRTHS_ONLY=1 PLAN=$PL/plan-$K.json OUT="$Q/births-tip-$K.jsonl" npx vitest run tests/domain/zz_r124d_births.test.js > "$Q/births-tip-$K.log" 2>&1; echo "exit=$?" >> "$Q/births-tip-$K.log"; step "births $K $(tail -n 1 "$Q/births-tip-$K.log")"; done
+rm -f tests/domain/zz_r124d_births.test.js
+npx vitest run tests/lint > "$Q/lint-whole.log" 2>&1; echo "exit=$?" >> "$Q/lint-whole.log"; step "tests/lint $(tail -n 1 "$Q/lint-whole.log")"
+step "status after: [$(git status --short | head -3)]"
+date -u > "$Q/DONE"
