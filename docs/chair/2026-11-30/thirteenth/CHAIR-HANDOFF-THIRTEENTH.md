@@ -832,3 +832,16 @@ SEATS: seven child seats active and four shard helpers; the leak builders run in
 - **128:** U1, U2, U4's proofs, measures and manifest rows are done and pushed (8b1945ab2); the governing suites (833
   files, about 77 minutes a tree) are done on the base (36 files / 76 tests red, the line's) and running on the tip; the
   goldens table for signing about 15:30 UTC.
+
+## THE CHECK-IN AT 14:35 UTC on 2026-11-30
+| lane | tip on origin | state |
+|---|---|---|
+| THE LINE | 08bbea4e7 | 126b and 124b landed today. CI on 08bbea4e7 so far, by job name: Chromium end to end, the Deno tests, lint, the type ratchets, validation, browser performance GREEN; "build and dist" and the golden master under tr_TR RED (the line's own classes); coverage floors and the six ratchet shards running |
+| 124d | f8f6258c3 | S1 to S5 and the lazy split in work (the vite row granted); then the merge of 08bbea4e7 and ONE tip; READER 124d (95fde26e6) holds for it; then four shards |
+| 124e | decbad413 | POWER-CASCADE seated 14:19; U1 the doubling first (master measured too) |
+| 128 | 7cd092d51 | the governing suites on the tip end about 14:50; the goldens table for the chair's signature about 15:30 |
+| 127 | bf9ea0064 | U6b proven; the ten hand-banked register rows ruled; the merge of 08bbea4e7 and the TIP next |
+| LEAK | 95ec470b3 | 6i and 6m on origin; REBUILD 6 on 6k, 6n, 6f, 6s; READER LEDGER-LEAK 2 (5c25b20e5) judging 6i and 6m; then the chair: the bundles once more, the third whole check run directly, the push, the whole word |
+SEATS: six child seats active (PERSON-RENAME 2, READER 124d, PAGE-TRUTH 2, CULTURE-TITLES 2, POWER-CASCADE, READER
+LEDGER-LEAK 2); the leak builder inside this session. WAITING FOR A SEAT: 127b's builder (it also waits for 127's
+re-pointed matchers to land). WITH THE OWNER, FIRST: the matter put to him at 13:52 and 14:08 (asked again each report).
