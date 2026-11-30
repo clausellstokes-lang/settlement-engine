@@ -1,0 +1,14 @@
+# K8-14 (1)(2): READER 124b 2's six mutants (its tools4/mutants2.py, taken as written), each planted in this tree, tests/domain/powerKindKeepsOnRename.test.js -t 'i5|i6' run, the plant reverted. Mon Nov 30 10:52:05 UTC 2026
+== K_dmArchetype:  1 file changed, 1 insertion(+)
+   exit 1; Tests  1 failed | 1 passed | 43 skipped (45); red: 61 forms and 3 anarchic labels, each the governing power of a town of every word class, ev;
+== K_anarchic:  1 file changed, 1 insertion(+)
+   exit 1; Tests  1 failed | 1 passed | 43 skipped (45); red: 61 forms and 3 anarchic labels, each the governing power of a town of every word class, ev;
+== K_lawful:  1 file changed, 1 insertion(+)
+   exit 1; Tests  1 failed | 1 passed | 43 skipped (45); red: 61 forms and 3 anarchic labels, each the governing power of a town of every word class, ev;
+== K_martial:  1 file changed, 1 insertion(+)
+   exit 1; Tests  1 failed | 1 passed | 43 skipped (45); red: 61 forms and 3 anarchic labels, each the governing power of a town of every word class, ev;
+== N_faith:  1 file changed, 1 insertion(+), 1 deletion(-)
+   exit 1; Tests  2 failed | 43 skipped (45); red: one birth per kind, every power renamed: no stray key on the owner's record or the served ;61 forms and 3 anarchic labels, each the governing power of a town of every word class, ev;
+== N_pairs:  1 file changed, 1 insertion(+), 1 deletion(-)
+   exit 1; Tests  2 failed | 43 skipped (45); red: one birth per kind, every power renamed: no stray key on the owner's record or the served ;61 forms and 3 anarchic labels, each the governing power of a town of every word class, ev;
+# Clean: (i5) and (i6) 2 of 2 green; the tree clean after each (git status: no src change).

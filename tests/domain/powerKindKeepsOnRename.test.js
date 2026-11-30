@@ -484,6 +484,17 @@ const HOLDS_KIND = { occupier: (k) => k.occupier === true, creditor: (k) => k.dm
   guild: (k) => k.commerceGuild === true || k.dmGuild === true, thievesGuild: (k) => k.dmThievesGuild === true, claimant: (k) => k.claimant === true,
   crown: (k) => k.form?.crown === true, household: (k) => k.form?.household === true };
 const FORM_KEYS = Object.freeze(['crown', 'faith', 'family', 'household', 'order', 'pairs', 'row', 'war']);
+// K8-14 (1) (the chair's ruling of 10:49 UTC on 2026-11-30, on READER 124b 2's mutants N_faith and N_pairs): the form's two nested
+// objects pinned too, each to its exact key set (faith: law, mandate, rule; pairs: one entry per holder kind, HOLDER_KINDS).
+const FAITH_KEYS = Object.freeze(['law', 'mandate', 'rule']);
+/** The stray keys inside a stored form's nested objects. @param {any} form @returns {string[]} */
+const nestedStraysOf = (form) => {
+  const faith = Object.keys(form?.faith || {}).sort(); const pairs = Object.keys(form?.pairs || {}).sort();
+  return [
+    ...(JSON.stringify(faith) === JSON.stringify(FAITH_KEYS) ? [] : [`form.faith ${faith.join(',')}`]),
+    ...(JSON.stringify(pairs) === JSON.stringify([...HOLDER_KINDS].sort()) ? [] : [`form.pairs ${pairs.join(',')}`]),
+  ];
+};
 
 describe('(i5) the writer\'s every kind: each stored key is a named travelling verdict or a dm key, and the form holds its eight', () => {
   test('one birth per kind, every power renamed: no stray key on the owner\'s record or the served one; kind.form pinned', async () => {
@@ -501,6 +512,7 @@ describe('(i5) the writer\'s every kind: each stored key is a named travelling v
           if (f.kind.form !== undefined) {
             const keys = Object.keys(f.kind.form || {}).sort();
             if (JSON.stringify(keys) !== JSON.stringify(FORM_KEYS)) strays.push(`${plan} ${seed} (${where}): form ${keys.join(',')}`);
+            for (const stray of nestedStraysOf(f.kind.form)) strays.push(`${plan} ${seed} (${where}): ${stray}`); // K8-14 (1)
           }
         }
       }
@@ -1078,4 +1090,62 @@ describe('(z3) the coup field\'s tie breaks on born position, never on the name'
     olds.forEach((o, i) => { if (o) applyFactionRenameToSettlement(R, o, NEW[i], { storeKind: true }); });
     expect(rowsOf(R), 'the same challengers, row for row').toEqual(rowsOf(P));
   }, HEAVY);
+});
+
+// ── (i6) THE WRITER's KEYS, FORM BY FORM (the chair's ruling K8-14 (2) of 10:49 UTC on 2026-11-30, on READER 124b 2's four mutants):
+// (i5)'s births hold no lawful, anarchic or martial government and no power whose archetype is criminal against its category, so a
+// stray key written for those alone passed every guard and travelled. THE TABLE: every form of GOVERNMENT_FAMILY (61), and three
+// labels the law reads as anarchic (no form of the table does), each as the governing power of a town whose other powers are one
+// name per word class the writer tells apart (a criminal name under an unmapped category, a plain one under it, the guild, the
+// thieves' guild, the creditor, the occupier, the craft, the claimant, the sovereign, the estate); every power renamed by the ONE
+// writer (`factionRename.js :: applyFactionRenameToSettlement`, `storeKind`, the store's own call). The key set of each stored kind
+// equals the PINNED set for its row, form by form; kind.form holds its eight, faith its three, pairs one per holder kind; and the
+// public road and the DM-full share serve exactly the travelling keys (the public road no dm key).
+import { GOVERNMENT_FAMILY } from '../../src/data/cultureOfficeTitles.js';
+import { HOLDER_KINDS, formVerdicts } from '../../src/domain/seat/formVerdicts.js';
+
+/** THE PINNED TABLE: the key set the writer writes, by row. */
+const GOVERNING_KIND_KEYS = Object.freeze(['body', 'claimant', 'commerceGuild', 'craftPower', 'dmCreditor', 'dmFace', 'dmGuild', 'dmThievesGuild', 'estate', 'families', 'form', 'occupier', 'office', 'ruler', 'sovereign']);
+const OTHER_KIND_KEYS = Object.freeze(['claimant', 'commerceGuild', 'craftPower', 'dmCreditor', 'dmFace', 'dmGuild', 'dmThievesGuild', 'estate', 'families', 'occupier', 'sovereign']);
+/** Each word class's power, its category, and its pinned key set. */
+const WORD_CLASSES = Object.freeze(/** @type {ReadonlyArray<readonly [string, string, readonly string[]]>} */ ([
+  ['The Smugglers\' Ring', 'brotherhood', [...OTHER_KIND_KEYS, 'dmArchetype'].sort()], // a criminal archetype the category does not say
+  ['The Lantern Society', 'brotherhood', [...OTHER_KIND_KEYS, 'archetype'].sort()], // an archetype the category does not say, plain
+  ['Merchant Guild', 'merchant', OTHER_KIND_KEYS], ['Thieves\' Guild', 'criminal', OTHER_KIND_KEYS], ['Crown Creditors', 'noble', OTHER_KIND_KEYS],
+  ['Occupation Authority', 'military', OTHER_KIND_KEYS], ['Craft Guilds', 'craft', OTHER_KIND_KEYS], ['The Pretender\'s Court', 'noble', OTHER_KIND_KEYS],
+  ['Royal Crown', 'noble', OTHER_KIND_KEYS], ['Landed Estates', 'noble', OTHER_KIND_KEYS],
+]));
+const ANARCHIC_LABELS = Object.freeze(['Free Council', 'Peasant Commune', 'Warlord Rule']);
+
+describe('(i6) the writer\'s keys, form by form: each stored kind holds exactly its pinned key set, and the roads serve exactly the travelling ones', () => {
+  test('61 forms and 3 anarchic labels, each the governing power of a town of every word class, every power renamed', () => {
+    const FORMS = [...Object.keys(GOVERNMENT_FAMILY), ...ANARCHIC_LABELS];
+    expect(FORMS.length, 'the table\'s forms (GOVERNMENT_FAMILY holds 61)').toBe(64);
+    /** @type {Set<string>} */ const seen = new Set();
+    /** @type {string[]} */ const strays = [];
+    const sorted = (/** @type {any} */ o) => Object.keys(o || {}).sort().join(',');
+    for (const F of FORMS) {
+      const v = formVerdicts(F); seen.add(`order:${v.order}`); seen.add(`war:${v.war}`); seen.add(`crown:${v.crown}`); seen.add(`household:${v.household}`);
+      const s = { powerStructure: { government: F, governingName: F, factions: [{ faction: F, isGoverning: true, category: 'government', power: 60 },
+        ...WORD_CLASSES.map(([faction, category]) => ({ faction, category, power: 20 }))] } };
+      const olds = s.powerStructure.factions.map((f) => f.faction);
+      olds.forEach((o, i) => applyFactionRenameToSettlement(s, o, `The Ashen Compact ${i}`, { storeKind: true }));
+      const pinned = [GOVERNING_KIND_KEYS, ...WORD_CLASSES.map((w) => w[2])];
+      const roads = { owner: s, public: served(s), full: toPublicSafe(s, { full: true, memberOverrides: null }) };
+      for (const [road, rec] of Object.entries(roads)) {
+        (/** @type {any} */ (rec).powerStructure.factions || []).forEach((/** @type {any} */ f, /** @type {number} */ i) => {
+          const want = road === 'owner' ? [...pinned[i]].sort() : [...pinned[i]].filter((k) => TRAVELLING_KIND_KEYS.includes(k) || (road === 'full' && /^dm/.test(k))).sort();
+          if (sorted(f.kind) !== want.join(',')) strays.push(`${F} (${road}) row ${i}: ${sorted(f.kind)}`);
+          if (f.kind?.form !== undefined) {
+            if (sorted(f.kind.form) !== [...FORM_KEYS].join(',')) strays.push(`${F} (${road}) row ${i}: form ${sorted(f.kind.form)}`);
+            for (const stray of nestedStraysOf(f.kind.form)) strays.push(`${F} (${road}) row ${i}: ${stray}`);
+          }
+        });
+      }
+    }
+    expect(strays).toEqual([]);
+    for (const verdict of ['order:lawful', 'order:anarchic', 'order:none', 'war:martial', 'war:pacifist', 'war:none', 'crown:true', 'household:true']) {
+      expect(seen.has(verdict), `the table holds a form whose verdict is ${verdict} (not vacuous)`).toBe(true);
+    }
+  });
 });
