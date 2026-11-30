@@ -4,19 +4,25 @@
 scratch is lost). Branch `lane/stack-124-rename-wip-2026-11-28`. The code tip is 3683817df's src and tests (3095329bd and later commits
 change registers and docs only). Read this block first; RENAME-BUILD 3's block below it stays as written.**
 
-PROVEN (CONFIRMED = executed), at the tip:
-- The lighting census by its own door, 95052b19d (on the clean tree at 3095329bd): titles 32,415 -> 32,419, suiteTitles 9,055 -> 9,057
-  ((i5), (z2)); files 3,875 unchanged; the walker plainly after 34 of 34, exit 0. CONFIRMED.
-- check-observed-shape-readers exit 0; check-writer-reach exit 0; wiring-census --check exit 0 (08:07-08:09 UTC, at 95052b19d). CONFIRMED.
+PROVEN (CONFIRMED = executed):
+- K8-13 (the chair's ruling of 09:38 UTC): coupContenders' tie on born position: red 16550e2f4 ((z3): a fixture and C dp-metropolis-7's
+  plant), cure 15752960f (line count unchanged), the mutant (the name put back) reds both; typecheck:domain:strict 1113. Lighting
+  by its door 5f614133d. K8-INVENTORY (v) 1bc22278d: legitimateRemnantOf a named limit; the re-scan (54 sites,
+  results/K8-13-name-picks-scan.tsv); brokeragePatronage's view-time pick named FOR THE CHAIR. CONFIRMED.
+- R4 at 3095329bd (results/R4-tip.txt): 1,800 births, 0 residual, the 4,295 moved lines identical to ec7609175's; the coup arm 128
+  arms, shared 0, second coup same 128/128. Identity class: the reader's count (C 58 lines, 29 towns); these views cannot see links.
+- K8-13's order probe (results/K8-13-order-probe.txt): C 0, V 2 (dp-city-34, dp-metropolis-83), as the reader's. Births at the cure
+  15752960f vs b340f50a0: 1,800 of 1,800 byte-equal (and R4's bornSha too). R4 re-run on the two at the cure: dp-city-34 equal;
+  dp-metropolis-83 the same lines, the Contender rows now in the born order (the cure). CONFIRMED.
+- The dependents (traditionDescription, holderOfSeat, rulingPowerCoup and the files that read their registers), 43 test files each
+  alone at the cure: 43 green (results/TIP-dependents-final.tsv). CONFIRMED.
+- The lighting census by its door 95052b19d; OSR, writer-reach, wiring --check exit 0 (at 95052b19d). CONFIRMED.
 
-RUNNING / OWED (the chair's steps, in order):
-1. R4 at the tip (started 07:58 UTC): the full 1,800 with the coup arm on births 0 and 6 of each chunk of ten (360), three workers, one
-   fresh process per ten towns; the bundle REBUILT at the tip (build-k3.mjs over rename-tail's rename-harness.jsx + tools/r4f-harness.jsx).
-   Then classify-r4.mjs (main arm and coup arm); the identity class added by the reader's count.
-2. Births at the tip (R4's bornSha) against b340f50a0's (tools/births-harness.jsx).
-3. The 22 test files that name traditionDescription.js / holderOfSeat.js (or read the 4 support files that do), each alone.
-4. The key order page run (tools/korder-harness.jsx; every 6th birth of C and V).
-5. tests/lint whole once; both typechecks. 6. The build and tests/build under VERIFY_DIST=1, tip and b340f50a0. 7. The TIP, "LAND TIP? 124b".
+RUNNING / OWED, in order:
+4. The key order page run (tools/korder-harness.jsx, every 6th birth of C and V, 300, at the cure): RUNNING since 10:33 UTC.
+5. tests/lint whole once; both typechecks; OSR, writer-reach, wiring at the final tip.
+6. The build and tests/build under VERIFY_DIST=1 at the tip and on b340f50a0; first paint against +5,721 raw (+300 B signed for K8-13).
+7. The TIP, "LAND TIP? 124b".
 
 **RENAME-BUILD 3: STOPPED AND RECORDED (the chair's STOP order, the owner's, read at 06:53 UTC on 2026-11-30, date -u). Branch
 `lane/stack-124-rename-wip-2026-11-28`. Every run was stopped at 06:53 UTC; nothing is in flight. Read this block first.**
