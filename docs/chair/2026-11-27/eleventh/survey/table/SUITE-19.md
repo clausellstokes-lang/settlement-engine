@@ -172,12 +172,21 @@ With every cure on, the file is 64 of 64.
 - for r2s-indebted-city-120, `no place debt` on v1, and the row's `why` names it;
 - for r2r-thorp-23, `market` on v6.
 
-### E, the atom line (the chair's 01:10 UTC, from the survey reader's mutants on d096fb351)
+### E, re-ruled (the chair's 01:50 UTC, recorded at chair 0a4477fce): the 01:10 atom line WITHDRAWN
 
-The proof now also asserts that `atomHolds('crime wave', factsOf(share))` is true on a share that hides all it may, and false on the
-plant whose wave rests on hideable fields alone. Two mutants, each red (2 failed), with the clean tree 25 of 25:
-- **(b)** `crimeWaveStands` reads a hideable field: a wave needs `plotHooks`.
-- **(c)** `factsOf`'s `crimeWave` getter reads a hideable field: it needs the "coordinated" hook.
+The route d42556225 already does what 00:37 asked. The gate no longer reads `factsOf`'s getter, so pinning that getter guards nothing.
+The line went in at 174ace3fa and is taken out again in its own commit. The source pin on the routing stays.
+
+E's mutants on the tip, CONFIRMED (each in a scratch tree, restored and cmp-checked; the clean tree is 25 of 25):
+
+| mutant | result | why |
+|---|---|---|
+| (b) `crimeWaveStands` reads a hideable field (needs `plotHooks`) | **red** (2) | the share and veiled plants |
+| unrouted (`deriveRecentChanges` back to `factsFor`) | **red** (2) | the source pin; THE BINDING MUTANT |
+| unrouted plus (c) | **red** (2) | the same; THE BINDING MUTANT |
+| (c) alone (`factsOf`'s getter needs the coordinated hook) | green | harmless now: nothing on the route reads that getter |
+| the floor reader does not strip (`crimeWaveStands(record)`) | green | the reader reads `type`, which is on the floor, so stripping changes nothing it reads |
+| the floor reader does not strip, plus (b) | **red** (2) | a harmful pairing reds through the share and veiled plants |
 
 ### B. The phone floor, and the guard's refusals
 
