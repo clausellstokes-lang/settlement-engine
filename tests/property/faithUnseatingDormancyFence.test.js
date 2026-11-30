@@ -18,7 +18,7 @@
  *
  * ⛔ THE DRIVEN FENCE IS THE PROJECTION, deliberately, and the reason is cost rather than
  * taste: `projectReligionStateOntoSettlement` is pure, takes the rules bag as its own
- * parameter, and carries the read at `religionState.js:649` — the one site whose dark half is
+ * parameter, and carries the read at `religionState.js:652` — the one site whose dark half is
  * an ABSENT KEY on a persisted read-model rather than a value. The three heavier sites are
  * driven through the pulse by the two files named above; this fence pins the set they live in
  * and the polarity none of them tests.

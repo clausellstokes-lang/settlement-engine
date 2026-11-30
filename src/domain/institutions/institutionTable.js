@@ -124,7 +124,7 @@ export const COLUMN_SOURCES = Object.freeze({
   ]),
   office: Object.freeze([
     Object.freeze({ source: 'the NPC roster\'s role and title nouns', cite: 'settlement.schema.js:429-431, :951-953', read: true }),
-    Object.freeze({ source: 'the governing seat\'s designation', cite: 'rulingPower.js:224-230', read: true }),
+    Object.freeze({ source: 'the governing seat\'s designation', cite: 'rulingPower.js:225-231', read: true }),
   ]),
   holderRole: Object.freeze([
     Object.freeze({

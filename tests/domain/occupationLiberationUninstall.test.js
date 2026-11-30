@@ -235,7 +235,7 @@ describe('SEAT-5 — the cause stays inside the frozen vocabulary (A1.1.5)', () 
   });
 
   test('and the pin has teeth: an out-of-vocabulary cause is SILENTLY coerced to a coup', () => {
-    // rulingPower.js:402. This is the fabrication landmine A1.1.5 names — it does not
+    // rulingPower.js:403. This is the fabrication landmine A1.1.5 names — it does not
     // throw, it mis-narrates, and a liberation that ever reached it would be recorded as a
     // coup forever. The arm exists so the vocabulary assertion above cannot be vacuous.
     const s = conquered();

@@ -731,7 +731,7 @@ function mandateGovWeight(government) {
  * deity cannot see it. `mandateTemperReach.test.js` uses a good/CHAOTIC patron (53 → 54)
  * for that branch and pins the saturated case separately so the 55 is never misread.
  *
- * ⛔ ONE SPELLING, NOT BOTH — deliberately unlike `religionLegitimacy.js:54` and
+ * ⛔ ONE SPELLING, NOT BOTH — deliberately unlike `religionLegitimacy.js:56` and
  * `religiousContest.js:132`, which map `peaceful` AND `peacelike` and call the former
  * "the legacy stored spelling". Those two read a RAW STORED AXIS, where a legacy save
  * really can carry `'peaceful'`. This site reads `deityTemper`'s OUTPUT, whose

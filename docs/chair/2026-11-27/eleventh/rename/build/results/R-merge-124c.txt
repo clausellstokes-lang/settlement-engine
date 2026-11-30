@@ -41,3 +41,18 @@
 - docs/content/RECEIPT_POOLS_DOSSIER_STATE.md:2908 cites causalState.js:300 (held 'if (hit) return hit;'; now at [288, 303])
 - docs/content/RECEIPT_POOLS_DOSSIER_STATE.md:4027 cites causalState.js:300 (held 'if (hit) return hit;'; now at [288, 303])
 # (the two holderTable.js cites are the walker-guarded ones, re-pointed in 6d050bd79 and not listed; several of these cites already named another line's text at 912d98302: the list says only where the text they then named now stands)
+
+## THE CHAIR'S RULING on the moved citations (04:27 UTC, its message): src/ and tests/ re-pointed in ONE commit; the docs records stay as written. Re-pointed (each before -> after; the target confirmed by the seven lines around the cited one at 912d98302 matching at the new address; institutionTable.js's is a table `cite:` string, the rest comments):
+- src/domain/institutions/institutionTable.js:127  rulingPower.js:224-230 -> rulingPower.js:225-231
+- src/domain/worldPulse/religionState.js:734  religionLegitimacy.js:54 -> religionLegitimacy.js:56
+- src/domain/undercity/colonization.js:56  causalState.js:380 -> causalState.js:383
+- src/domain/undercity/colonization.js:378  causalState.js:306 -> causalState.js:309
+- src/domain/undercity/monotoneComponents.js:426  causalState.js:380 -> causalState.js:383
+- src/domain/townMap/arch/conditionGrammar.js:73  causalState.js:369 -> causalState.js:372
+- src/domain/townMap/arch/conditionGrammar.js:102  rulingPower.js:225 -> rulingPower.js:226
+- src/domain/townMap/arch/conditionGrammar.js:104  rulingPower.js:214 -> rulingPower.js:215
+- tests/lint/observedShapeReaders.walker.test.js:57  rulingPower.js:225 -> rulingPower.js:226
+- tests/property/faithUnseatingDormancyFence.test.js:21  religionState.js:649 -> religionState.js:652
+- tests/domain/mandateTemperReach.test.js:87  religionLegitimacy.js:54 -> religionLegitimacy.js:56
+- tests/domain/occupationLiberationUninstall.test.js:238  rulingPower.js:402 -> rulingPower.js:403
+- NOT re-pointed: scripts/mutation-coverage-manifest.json:26 (a register, neither src/ nor tests/); docs/content/RECEIPT_POOLS_DOSSIER_STATE.md:2908 and :4027 (docs records, history).
