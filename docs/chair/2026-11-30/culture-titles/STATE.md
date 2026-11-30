@@ -1,4 +1,4 @@
-# CULTURE-TITLES 2: STATE at 14:28 UTC on 2026-11-30 (`date -u`). BUILDING 127 PROPER (rulings 127-2 to 127-8)
+# CULTURE-TITLES 2: STATE at 15:09 UTC on 2026-11-30 (`date -u`). AT THE TIP: TIP-127.md
 
 Every ruling, verbatim: RULINGS-127.md (beside this file).
 
@@ -15,11 +15,9 @@ Every ruling, verbatim: RULINGS-127.md (beside this file).
 - **127-10:** the three forms banked on their proof (4bb7f2588): 1,620 cards, 0 exceptions. The walker went green then.
 - **U6b (k1), 127-11 (bf9ea0064):** births move exactly the 45 towns holding a name, 1,755 byte-equal; receipts coherent 45/45; doors and matchers tested with mutants; 14 pins re-pointed; edge src test.
 
-## HELD, waiting on the chair
-- **"High Temple Council"** is a fresh walker hit in 3 files (asked at about 14:15; I recommend b1, bank on proof: 8/8 towns printing it hold a church). The walker's arm 1 is RED until ruled.
-
-## NEXT
-MERGE the line at 08bbea4e7 (a plain merge; registers by their doors as the sum of both sides). Meet 124b's walker `tests/architecture/powerKindNameReads.test.js` (my name reads go through the stored kind, or are listed by its door). Re-take births against 08bbea4e7's own with the canonical diffs. Run arm B on the voices' bylines and `tests/architecture` whole. Then: ask the chair for the line's hash and merge it; arm B walks the voices' quotes; first paint at the tip against 1,205,770 B; goldens named; `TIP? 127 <sha>`.
+## AT THE TIP (15:09)
+- 127-12 banked (9d802b1cb). The line 08bbea4e7 merged (84707b798). The presider fix at the merge (fa9b574c5). Arm B walks the voices (5cff62226).
+- Every check and figure is in TIP-127.md. Sent: `TIP? 127 <sha>`. NEXT: the chair's word.
 
 ## LESSONS (by the chair's order)
 - 127-10: the presumed-things door's `--check` (`node scripts/presumed-things-door.mjs --check`) runs at EVERY unit that adds a literal of three words or more. U3 added four fresh hits unseen, because I had not run it.
