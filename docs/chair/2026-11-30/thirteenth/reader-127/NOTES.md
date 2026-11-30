@@ -49,3 +49,14 @@
 - plants (title+role set to "the lamp-warden" on a dean/reeve/peat-reeve card): the edit prints on Foundry 12/12, PDF where it prints titles (reeves, peat-reeves 7/12), voices bylines where quoted; form 0, face 0 on every surface. The honorific is the face's (owner "Connection: Senior Priest X"), so it does not follow the DM's edit (pre-existing design).
 - arm B's "players 26/26" broken on sex: players' page prints the man's honorific for women (STOPPER 2).
 ## Q2 cold read: 141 distinct clergy/civic combinations (251 cards) read whole; plus mechanical sweep of 2,933 cards on 105 pages. The pick is pinned per card id (every town's card id per face is one: npc_midwife, npc_small_hospital, npc_parish_church ...): all 553 midwives print "Birth-Attendant" (women never "Midwife"; base: women Goodwife, men Goodman); all 28 hospitallers "Infirmarian" (never "Keeper of the Sick"); all non-culture priests: base "Vicar" everywhere, tip "Priest"/"Priestess". Arabic woman headman "Sheikh" (culture pool string; line's), woman "Imam"/"Purohit" (line's).
+
+## A SLIP, RECORDED (16:15 UTC)
+My first commit on this branch (9c3b54bbd) was made with `git -c core.hooksPath=.husky commit`, which pointed git at the
+raw hook files (not executable), so the pre-commit hook (lint-staged: eslint --fix on staged scripts) did NOT run. I then
+ran the hook's own program over that commit's 27 script files (`npx eslint --fix <files>`): exit 0, 0 errors, 3 "file
+ignored" warnings, no file changed (`git status` clean but the node_modules link). Every later commit uses the
+configured `.husky/_` path, no override.
+
+## Q6 end (16:2x-16:31)
+- mutants (targeted): 15/18 killed; survivors M12, M14, M15 broad (every importing test): reds equal to the unmutated tip's control (bar8People, generationForkCensus, espionageDormancyFence, generatorGoldenMaster, resolveCrisisCast) => survive.
+- control at base (08bbea4e7): bar8People PASS, resolveCrisisCast PASS, generationForkCensus FAIL. At tip: bar8People FAIL (:98, /granary reeve/ on the printed role; the stores secret still dealt to Yong Deng, "the granary keeper"), resolveCrisisCast FAIL (:162 TypeError: no healer by the printed role; crisisHooks.js rosterRoleOf reads card.role against /hospitallers?/).

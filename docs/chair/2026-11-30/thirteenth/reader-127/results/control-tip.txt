@@ -1,0 +1,8 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/generators/bar8People.test.js > BAR8 K-PEOPLE (14f) · a crisis secret of command is dealt only to its holder > THE POSITIVE: the watch captain's sortie and the granary reeve's stores are still dealt
+ FAIL  tests/generators/generationForkCensus.test.js > EM-P2 — generation census by execution: the instrument, the classification, both channels > A1 — the instrument reaches the generator graph: mints split 4 direct / 106 via fork, no golden moves, 493 draws unpinned and 0 pinned
+ FAIL  tests/generators/resolveCrisisCast.test.js > a generated crisis adds the hooks its cast derives > a DM's cast edit renames the holder in the printed crisis hook: the Crisis page (tab, print chapter, journal) and the print view model
+ FAIL  tests/property/espionageDormancyFence.test.js > FENCE 1 (REPLACED) — the driven byte-identity golden, and the chain that terminates > THE DRIVEN GOLDEN: 360 settlements at this tip hash to the PRE-COUPLING corpus
+ FAIL  tests/property/generatorGoldenMaster.test.js > generator golden master (cross-build output stability) > every config produces byte-identical output to the golden master
+      Tests  5 failed | 48 passed (53)
+exit=1

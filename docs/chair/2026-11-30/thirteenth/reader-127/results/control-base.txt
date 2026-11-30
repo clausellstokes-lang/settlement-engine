@@ -1,0 +1,4 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/generators/generationForkCensus.test.js > EM-P2 — generation census by execution: the instrument, the classification, both channels > A1 — the instrument reaches the generator graph: mints split 4 direct / 106 via fork, no golden moves, 493 draws unpinned and 0 pinned
+      Tests  1 failed | 28 passed (29)
+exit=1

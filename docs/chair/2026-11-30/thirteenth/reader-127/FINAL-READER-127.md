@@ -119,13 +119,31 @@ Two STOPPERS were sent to the chair while I worked (F1 at about 15:52, F2 at abo
 - At the base every non-culture priest printed "Vicar".
 - "Birth-Attendant Klara Bauer" reads oddly before a name. That is for the owner's veto list.
 
-**F9. The tests.**
+**F9. Two tests that are GREEN on the line are RED at the tip. CONFIRMED by running both files on both trees.**
+- `tests/generators/bar8People.test.js:98`, "THE POSITIVE: … the granary reeve's stores are still dealt": expected false
+  to be true.
+  - The pin reads the printed role, `/granary reeve/`, and was not re-pointed.
+  - The secret itself is still dealt: in r2s-famine-town-1 Yong Deng holds it on both trees, printed "the granary
+    reeve" at the base and "the granary keeper" at the tip.
+- `tests/generators/resolveCrisisCast.test.js:162`: TypeError, cannot read 'id' of undefined.
+  - Its healer lookup reads the printed role, and the hospitaller is now "the keeper of the sick".
+  - The product's own reader has the same miss: `src/domain/crisis/crisisHooks.js` (lines 371-376, `rosterRoleOf` →
+    `card.role` against the slot's
+    `holds: /\b(?:healers?|apothecar…|midwi…|hospitallers?|physicians?)\b/`). So a hospitaller can no longer fill the
+    plague hook's healer slot. That reader is view-time, not re-pointed, and its effect is UNVERIFIED beyond the test.
+- The TIP lists architecture, arm A and B, the walker and U6b's suites, but not these two files.
+
+**F10. The tests' strength.**
 - No case was dropped and no matcher loosened. 35 expectations were removed, each replaced by its re-pointed twin.
-- Mutants: 15 of 18 were killed by their targeted files (`results/results.jsonl`).
-  - M12 (the crisis holder test back to the printed role) survived `faceKeyMatchers127` but was killed by the existing
-    `bar8People.test.js` ("the granary reeve's stores are still dealt").
-  - M14 (`npcRelevanceScore` back to the printed role) and M15 (`crisisCast.js` defender regex back to the printed role):
-    see (6). Their re-points are held by the births proof, not by a named assertion.
+- Mutants: 15 of 18 were killed by their targeted files (`results/results.jsonl`, one mutant at a time on a scratch
+  worktree, the file restored after each).
+- Three of U3 (i)'s re-points SURVIVE every test file that imports their module (`results/survivors.jsonl`):
+  - M12, `crisisHolderAdmits` back to the printed role: 15 files;
+  - M14, `npcRelevanceScore` back to `npc.role`: 19 files;
+  - M15, `crisisCast.js`'s defender regex back to `x.role`: 29 files.
+  - The reds those runs show are red at the unmutated tip as well: bar8People, generationForkCensus,
+    espionageDormancyFence, generatorGoldenMaster and resolveCrisisCast. So those re-points are held only by the births
+    proof.
 - The TIP's line on old deployed AI functions ("formKindOf returns null") is not the mechanism: see (8).
 
 ## THE TEN QUESTIONS
@@ -188,7 +206,8 @@ nowhere per 127-1) and `FACE_HONORIFICS_BY_CULTURE`.
   - "High Temple Council": 8 towns, 8 with a church;
   - "Temple Tithes & Rents" prints only through the seam on the row's own key.
 - The phone-floor baseline (+1 line on World/NPCs): reasoned, not re-run.
-- Mutants: F9.
+- Two tests green on the line are red at the tip: F9.
+- Mutants: F10.
 
 **(7) THE COST. CONFIRMED** (both builds exit 0; `vendorPdfLazy.test.js`'s own walk).
 - First paint at the base: 1,211,785 raw / 386,830 gzip-9 / 324,619 Brotli-11. At the tip: 1,212,747 / 387,213 / 325,059.
@@ -240,6 +259,6 @@ nowhere per 127-1) and `FACE_HONORIFICS_BY_CULTURE`.
 - WebKit or any real browser.
 - The goldens re-run (no golden file moved).
 - The phone-floor baseline re-run.
-- The rest of the mutant broad runs, beyond what `results/` holds.
+- A whole-suite census of other tests 127 turns red (F9 was found by the mutant controls; the shards run the rest).
 - `deriveHookOrigin`'s effect.
 - Towns outside C and V, except where named.
