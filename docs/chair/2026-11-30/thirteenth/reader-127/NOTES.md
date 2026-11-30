@@ -60,3 +60,16 @@ configured `.husky/_` path, no override.
 ## Q6 end (16:2x-16:31)
 - mutants (targeted): 15/18 killed; survivors M12, M14, M15 broad (every importing test): reds equal to the unmutated tip's control (bar8People, generationForkCensus, espionageDormancyFence, generatorGoldenMaster, resolveCrisisCast) => survive.
 - control at base (08bbea4e7): bar8People PASS, resolveCrisisCast PASS, generationForkCensus FAIL. At tip: bar8People FAIL (:98, /granary reeve/ on the printed role; the stores secret still dealt to Yong Deng, "the granary keeper"), resolveCrisisCast FAIL (:162 TypeError: no healer by the printed role; crisisHooks.js rosterRoleOf reads card.role against /hospitallers?/).
+
+## DELTA on e0b8bb8fa (19:27-20:00 UTC; tools `*2.mjs`, results `results/delta/`)
+- 19:27 tip received; worktrees /home/user/tip2 and /home/user/mut2 (e0b8bb8fa); births tip2 1,800, exits 0 0 0 0 (19:27:43-19:30:52).
+- D1 births: base->tip2 born 1,115 / phraseOnly 1,070 / govOnly 2 / beyond 43 (all gov) / beyondNoGov 0; tip->tip2 157 (140 the priestess mint, C 70 V 70; 17 beyond, all gov); stamp base->tip2 392 (281 faith, 95 phrase, 16 other = 8 gov + 8 non-gov villages).
+- 19:43 STOPPER sent (cardHatsOf, "the priestess and Elder Priest", 8 V villages, base and 78bb print "the priest"; rendered vbase/vtip/gov2 vill rows). Chair: RULING 127-20 (19:45).
+- gov twins on tip2 (98 rows incl. 8 villages, 19:35-19:38): 1/45 differs beyond the name (V dp-town-41 crisis quote; 13 names rendered: hash re-deal, "Council of Quills" drops it too).
+- base9 vs tip2: law & order bands equal on 9; civic clause 0 on 4; stamps civic 76/80/76.
+- title twins on tip2 (120 rows, 19:43-19:46): honorifics folded 55/60 equal; 5 = saved woman priest "Priest" vs born "Priestess".
+- savedhon.mjs (all 53,538 cards): born owner!=players 702 (all on the named list), line 1,855; saved owner moved 1,201 (127-reworded pools); women priests saved Vicar->Priest 69, Gydja->Godi 8.
+- repointed2: sovereignOf 0 differ; crisisHolder 523,320 checks 0 differ; archetype2: 0/52,332; picks: 20 face|sex rows differ, all 127 pools.
+- F9 at tip2: bar8People + resolveCrisisCast 22/22 exit 0.
+- mutants (runmut2.mjs on /home/user/mut2, each file restored): M12 M14 M15 GC0 GG0 MH killed; GC1 GC2 GG1 survive.
+- surfaces on tip2 (72 rows, 19:59): 1,791 cards, old title/honorific 0; plants form 0 face 0.

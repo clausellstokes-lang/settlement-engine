@@ -1,0 +1,2452 @@
+{
+ "base": {
+  "the senior guild master | female": {
+   "Warden of the Guild": 150,
+   "Master of the Guild": 245
+  },
+  "the garrison commander | male": {
+   "Qaid": 34,
+   "Captain": 131,
+   "Voivode": 31,
+   "Prefect": 28,
+   "Commander": 126
+  },
+  "the dean | male": {
+   "Dean": 404
+  },
+  "the alchemist | female": {
+   "Alchemist": 118
+  },
+  "the lord | male": {
+   "Emir": 19,
+   "Tlatoani": 20,
+   "Lord": 43,
+   "Jarl": 22,
+   "Raja": 15,
+   "Boyar": 22,
+   "Daimyo": 19,
+   "Dominus": 15,
+   "Khan": 19
+  },
+  "the mint master | male": {
+   "Master of the Mint": 224
+  },
+  "the master tanner | male": {
+   "Tanner": 187
+  },
+  "the prison warden | male": {
+   "Warden": 243
+  },
+  "the castellan | male": {
+   "Constable": 243
+  },
+  "the apothecary | female": {
+   "Apothecary": 294,
+   "Master Apothecary": 110
+  },
+  "the black marketeer | male": {
+   "Black Marketeer": 187
+  },
+  "the midwife | female": {
+   "Goodwife": 260
+  },
+  "the senior abbot | male": {
+   "Lord Abbot": 224
+  },
+  "the enchanter | female": {
+   "Enchanter": 189
+  },
+  "the scroll scribe | female": {
+   "Scribe": 194
+  },
+  "the miller | female": {
+   "Master Miller": 628
+  },
+  "the theatre manager | male": {
+   "Manager": 79,
+   "Theatre Manager": 145
+  },
+  "the watch commander | male": {
+   "Commander of the Watch": 270,
+   "Prefect": 30
+  },
+  "the luxury merchant | female": {
+   "Merchant Princess": 259
+  },
+  "the senior craft-guild master | female": {
+   "Guildmaster": 318,
+   "Master of the Guild": 142
+  },
+  "the toll-keeper | male": {
+   "Toll-Keeper": 274
+  },
+  "the customs collector | male": {
+   "Collector": 289
+  },
+  "the master of granaries | female": {
+   "Master of Granaries": 148,
+   "Granger": 168
+  },
+  "the master carpenter | male": {
+   "Master Wright": 292
+  },
+  "the bowyer | female": {
+   "Bowyer": 347
+  },
+  "the master weaver | male": {
+   "Master Weaver": 328
+  },
+  "the potter | female": {
+   "Master Potter": 341
+  },
+  "the brickmaker | female": {
+   "Master Brickmaker": 325
+  },
+  "the cobbler | male": {
+   "Cobbler": 328,
+   "Master Cobbler": 21
+  },
+  "the tailor | male": {
+   "Tailor": 325,
+   "Master Tailor": 14
+  },
+  "the master butcher | female": {
+   "Butcher": 331
+  },
+  "the master baker | male": {
+   "Baker": 346
+  },
+  "the chief magistrate | female": {
+   "Chief Magistrate": 156,
+   "Chief Justice": 146
+  },
+  "the senior charter master | female": {
+   "Chartermaster": 284
+  },
+  "the madam | female": {
+   "Madam": 162
+  },
+  "the bath-keeper | male": {
+   "Bath-Keeper": 279
+  },
+  "the cooper | female": {
+   "Master Cooper": 313
+  },
+  "the fuller | female": {
+   "Master Fuller": 252
+  },
+  "the exchange's steward | male": {
+   "Steward": 97
+  },
+  "the master furrier | male": {
+   "Master Furrier": 182
+  },
+  "the banker | female": {
+   "Banker": 248
+  },
+  "the innkeeper | male": {
+   "Landlord": 311,
+   "Host": 154,
+   "Innkeeper": 21
+  },
+  "the beast master | female": {
+   "Beastmaster": 251
+  },
+  "the warehouse factor | male": {
+   "Factor": 355
+  },
+  "the sawyer | male": {
+   "Master Sawyer": 335
+  },
+  "the brewer | female": {
+   "Master Brewer": 317
+  },
+  "the smelt master | male": {
+   "Master Smelter": 294
+  },
+  "the cartographer | male": {
+   "Cartographer": 322
+  },
+  "the front man | female": {
+   "Nominal Owner": 278
+  },
+  "the pit boss | female": {
+   "Pit Boss": 102
+  },
+  "the coaching-inn keeper | female": {
+   "Innkeeper": 247
+  },
+  "the hospital's master | female": {
+   "Master": 237
+  },
+  "the wizard | male": {
+   "Wizard": 52
+  },
+  "the senior guild master | male": {
+   "Warden of the Guild": 132,
+   "Master of the Guild": 247
+  },
+  "the customs collector | female": {
+   "Collector": 256
+  },
+  "the prison warden | female": {
+   "Warden": 248
+  },
+  "the castellan | female": {
+   "Constable": 220
+  },
+  "the foundling-mother | male": {
+   "Keeper": 49
+  },
+  "the sage | female": {
+   "Sage": 257
+  },
+  "the theatre manager | female": {
+   "Manager": 91,
+   "Theatre Manager": 154
+  },
+  "the college master | female": {
+   "Master": 194
+  },
+  "the company captain | male": {
+   "Captain": 228,
+   "Company Captain": 22
+  },
+  "the mine captain | male": {
+   "Mine-Master": 151,
+   "Mine Captain": 19
+  },
+  "the postmaster | female": {
+   "Master of the Post": 170
+  },
+  "the toll-keeper | female": {
+   "Toll-Keeper": 211
+  },
+  "the master carpenter | female": {
+   "Master Wright": 365
+  },
+  "the cooper | male": {
+   "Master Cooper": 311
+  },
+  "the bowyer | male": {
+   "Bowyer": 386
+  },
+  "the tanner | female": {
+   "Tanner": 218
+  },
+  "the master weaver | female": {
+   "Master Weaver": 379
+  },
+  "the brickmaker | male": {
+   "Master Brickmaker": 301
+  },
+  "the tailor | female": {
+   "Tailor": 336,
+   "Master Tailor": 21
+  },
+  "the master butcher | male": {
+   "Butcher": 421
+  },
+  "the master baker | female": {
+   "Baker": 350
+  },
+  "the ropemaker | male": {
+   "Master Roper": 288
+  },
+  "the crier | male": {
+   "Crier": 246
+  },
+  "the chief magistrate | male": {
+   "Chief Magistrate": 144,
+   "Chief Justice": 154
+  },
+  "the master fishmonger | male": {
+   "Master Fishmonger": 301
+  },
+  "the collier | female": {
+   "Collier": 235
+  },
+  "the quarry master | female": {
+   "Quarrymaster": 223
+  },
+  "the banker | male": {
+   "Banker": 268
+  },
+  "the pawnbroker | female": {
+   "Pawnmaster": 177
+  },
+  "the coaching-inn keeper | male": {
+   "Innkeeper": 265
+  },
+  "the warehouse factor | female": {
+   "Factor": 359
+  },
+  "the auctioneer | male": {
+   "Auctioneer": 158
+  },
+  "the chronicler | male": {
+   "Chronicler": 131
+  },
+  "the master smith | female": {
+   "Smith-master": 331
+  },
+  "the master metalworker | male": {
+   "Master Metalworker": 266
+  },
+  "the sawyer | female": {
+   "Master Sawyer": 330
+  },
+  "the brewer | male": {
+   "Master Brewer": 301
+  },
+  "the smelt master | female": {
+   "Master Smelter": 300
+  },
+  "the chandler | male": {
+   "Master Chandler": 284
+  },
+  "the cartographer | female": {
+   "Cartographer": 296
+  },
+  "the outfitter | female": {
+   "Outfitter": 185
+  },
+  "the network's head | female": {
+   "Spymaster": 195
+  },
+  "the house boss | male": {
+   "Boss": 242
+  },
+  "the dyer | male": {
+   "Master Dyer": 255
+  },
+  "the guild archmage | female": {
+   "Master of the Guild": 192
+  },
+  "the guildmaster of thieves | female": {
+   "Guildmaster": 116
+  },
+  "the whisper broker | male": {
+   "Broker": 126
+  },
+  "the dean | female": {
+   "Dean": 496
+  },
+  "the guild archmage | male": {
+   "Master of the Guild": 201
+  },
+  "the foundling-mother | female": {
+   "Mother": 37
+  },
+  "the sage | male": {
+   "Sage": 217
+  },
+  "the senior charter master | male": {
+   "Chartermaster": 274
+  },
+  "the master of granaries | male": {
+   "Master of Granaries": 152,
+   "Granger": 132
+  },
+  "the gang boss | male": {
+   "Boss": 151
+  },
+  "the district madam | male": {
+   "Master": 155
+  },
+  "the college master | male": {
+   "Master": 222
+  },
+  "the master furrier | female": {
+   "Master Furrier": 282
+  },
+  "the enchanter | male": {
+   "Enchanter": 175
+  },
+  "the bishop | female": {
+   "Bishop": 177
+  },
+  "the senior abbot | female": {
+   "Lady Abbess": 215
+  },
+  "the blade captain | male": {
+   "Captain": 102
+  },
+  "the lodge master | male": {
+   "Lodgemaster": 196
+  },
+  "the exchange's steward | female": {
+   "Steward": 111
+  },
+  "the stable master | female": {
+   "Stablemaster": 225
+  },
+  "the postmaster | male": {
+   "Master of the Post": 193
+  },
+  "the bath-keeper | female": {
+   "Bath-Keeper": 298
+  },
+  "the auctioneer | female": {
+   "Auctioneer": 184
+  },
+  "the watcher | female": {
+   "Watcher": 56
+  },
+  "the miller | male": {
+   "Master Miller": 572
+  },
+  "the potter | male": {
+   "Master Potter": 339
+  },
+  "the workhouse master | male": {
+   "Master of the Workhouse": 160
+  },
+  "the vintner | male": {
+   "Master Vintner": 218
+  },
+  "the front man | male": {
+   "Frontman": 251
+  },
+  "the network's spider | female": {
+   "Spider": 85
+  },
+  "the whisper broker | female": {
+   "Broker": 142
+  },
+  "the innkeeper | female": {
+   "Landlady": 335,
+   "Host": 146,
+   "Innkeeper": 27
+  },
+  "the glassmaker | female": {
+   "Master Glazier": 244
+  },
+  "the woodcarver | female": {
+   "Master Carver": 220
+  },
+  "the outfitter | male": {
+   "Outfitter": 226
+  },
+  "the senior craft-guild master | male": {
+   "Guildmaster": 282,
+   "Master of the Guild": 158
+  },
+  "the watch commander | female": {
+   "Commander of the Watch": 273,
+   "Prefect": 27
+  },
+  "the garrison commander | female": {
+   "Captain": 146,
+   "Qaid": 36,
+   "Prefect": 36,
+   "Voivode": 32,
+   "Commander": 87
+  },
+  "the mint master | female": {
+   "Master of the Mint": 224
+  },
+  "the company captain | female": {
+   "Captain": 239,
+   "Company Captain": 28
+  },
+  "the scroll scribe | male": {
+   "Scribe": 216
+  },
+  "the luxury merchant | male": {
+   "Merchant Prince": 298
+  },
+  "the quarry master | male": {
+   "Quarrymaster": 227
+  },
+  "the watcher | male": {
+   "Watcher": 52
+  },
+  "the master tanner | female": {
+   "Tanner": 242
+  },
+  "the ropemaker | female": {
+   "Master Roper": 270
+  },
+  "the workhouse master | female": {
+   "Master of the Workhouse": 181
+  },
+  "the apothecary | male": {
+   "Apothecary": 278,
+   "Master Apothecary": 88
+  },
+  "the dyer | female": {
+   "Master Dyer": 298
+  },
+  "the glassmaker | male": {
+   "Master Glazier": 231
+  },
+  "the pit boss | male": {
+   "Pit Boss": 68
+  },
+  "the midwife | male": {
+   "Goodman": 293
+  },
+  "the governor | male": {
+   "Governor": 28,
+   "Wali": 5,
+   "Voivode": 6
+  },
+  "the blade captain | female": {
+   "Captain": 112
+  },
+  "the house boss | female": {
+   "Boss": 267
+  },
+  "the hospital's master | male": {
+   "Master": 195
+  },
+  "the lanista | female": {
+   "Lanista": 120
+  },
+  "the madam | male": {
+   "Master": 146
+  },
+  "the printer | male": {
+   "Printer": 74
+  },
+  "the network's head | male": {
+   "Spymaster": 226
+  },
+  "the master fishmonger | female": {
+   "Master Fishmonger": 378
+  },
+  "the master smith | male": {
+   "Smith-master": 310
+  },
+  "the master metalworker | female": {
+   "Master Metalworker": 261
+  },
+  "the woodcarver | male": {
+   "Master Carver": 223
+  },
+  "the alchemist | male": {
+   "Alchemist": 141
+  },
+  "the monarch | female": {
+   "Queen": 12,
+   "Huey Tlatoani": 4
+  },
+  "the grove elder | male": {
+   "Grove-Warden": 162
+  },
+  "the black marketeer | female": {
+   "Black Marketeer": 158
+  },
+  "the almoner | male": {
+   "Almoner": 51
+  },
+  "the cobbler | female": {
+   "Cobbler": 322,
+   "Master Cobbler": 17
+  },
+  "the district madam | female": {
+   "Madam": 143
+  },
+  "the pawnbroker | male": {
+   "Pawnmaster": 196
+  },
+  "the stable master | male": {
+   "Stablemaster": 268
+  },
+  "the chandler | female": {
+   "Master Chandler": 274
+  },
+  "the lodge master | female": {
+   "Lodgemaster": 208
+  },
+  "the killer | male": {
+   "Killer": 61
+  },
+  "the fortune teller | male": {
+   "Seer": 202
+  },
+  "the lord | female": {
+   "Tlatoani": 22,
+   "Boyarina": 19,
+   "Lady": 46,
+   "Jarl": 21,
+   "Domina": 22,
+   "Emira": 24,
+   "Daimyo": 24,
+   "Khatun": 19,
+   "Rani": 16
+  },
+  "the vintner | female": {
+   "Master Vintner": 266
+  },
+  "the tanner | male": {
+   "Tanner": 164
+  },
+  "the printer | female": {
+   "Printer": 74
+  },
+  "the gang boss | female": {
+   "Boss": 173
+  },
+  "the rookery boss | male": {
+   "Boss": 39
+  },
+  "the crier | female": {
+   "Crier": 164
+  },
+  "the killer | female": {
+   "Killer": 45
+  },
+  "the assayer | male": {
+   "Assayer": 34
+  },
+  "the fuller | male": {
+   "Master Fuller": 311
+  },
+  "the beast master | male": {
+   "Beastmaster": 262
+  },
+  "the lanista | male": {
+   "Lanista": 138
+  },
+  "the chronicler | female": {
+   "Chronicler": 133
+  },
+  "the collier | male": {
+   "Collier": 238
+  },
+  "the grove elder | female": {
+   "Grove-Warden": 134
+  },
+  "the mine captain | female": {
+   "Mine-Master": 143,
+   "Mine Captain": 37
+  },
+  "the rookery boss | female": {
+   "Boss": 47
+  },
+  "the hiring master | female": {
+   "Hiring Master": 31
+  },
+  "the wizard | female": {
+   "Wizard": 53
+  },
+  "the guildmaster of thieves | male": {
+   "Guildmaster": 88
+  },
+  "the almoner | female": {
+   "Almoner": 44
+  },
+  "the monarch | male": {
+   "King": 10,
+   "Maharaja": 3,
+   "Huey Tlatoani": 1
+  },
+  "the bishop | male": {
+   "Bishop": 131
+  },
+  "the governor | female": {
+   "Voivode": 6,
+   "Governor": 40,
+   "Wali": 5
+  },
+  "the bloc's speaker | female": {
+   "Speaker": 40
+  },
+  "the network's spider | male": {
+   "Spider": 79
+  },
+  "the bloc's speaker | male": {
+   "Speaker": 24
+  },
+  "the commoners' tribune | female": {
+   "Tribune": 4
+  },
+  "the assayer | female": {
+   "Assayer": 40
+  },
+  "the hiring master | male": {
+   "Hiring Master": 52
+  },
+  "the fortune teller | female": {
+   "Seer": 189
+  },
+  "the occupying governor | female": {
+   "Governor": 8,
+   "Darughachi": 1
+  },
+  "the creditor's agent | female": {
+   "Agent": 14
+  },
+  "the commoners' tribune | male": {
+   "Tribune": 1
+  },
+  "the dairy farmer | female": {
+   "Dairy Farmer": 95
+  },
+  "the stable keeper | male": {
+   "Stablekeeper": 54
+  },
+  "the alewife | male": {
+   "Brewster": 92
+  },
+  "the smith | male": {
+   "Smith": 19,
+   "Blacksmith": 34
+  },
+  "the smith | female": {
+   "Smith": 19,
+   "Blacksmith": 46
+  },
+  "the charter master | male": {
+   "Chartermaster": 81
+  },
+  "the fence | male": {
+   "Fence": 28
+  },
+  "the maltster | male": {
+   "Master Maltster": 22
+  },
+  "the head shepherd | male": {
+   "Master Shepherd": 42,
+   "Head Shepherd": 99
+  },
+  "the master of the hunt | male": {
+   "Huntmaster": 57
+  },
+  "the head shepherd | female": {
+   "Master Shepherd": 42,
+   "Head Shepherd": 84
+  },
+  "the dairy farmer | male": {
+   "Dairyman": 74
+  },
+  "the carpenter | male": {
+   "Wright": 65
+  },
+  "the stable keeper | female": {
+   "Stablekeeper": 55
+  },
+  "the alewife | female": {
+   "Brewster": 54,
+   "Alewife": 32
+  },
+  "the horse-coper | female": {
+   "Horse-Dealer": 41
+  },
+  "the charter master | female": {
+   "Chartermaster": 83
+  },
+  "the eldest | male": {
+   "Eldest": 25,
+   "Sheikh": 4,
+   "Starosta": 2
+  },
+  "the master of the hunt | female": {
+   "Huntmaster": 50
+  },
+  "the salt master | male": {
+   "Saltmaster": 73
+  },
+  "the carpenter | female": {
+   "Wright": 53
+  },
+  "the peat-reeve | male": {
+   "Peat-Reeve": 37
+  },
+  "the peat-reeve | female": {
+   "Peat-Reeve": 17
+  },
+  "the smuggler | female": {
+   "Smuggler": 26
+  },
+  "the headman | female": {
+   "Sheikh": 1,
+   "Mukhiya": 2,
+   "Chief": 4
+  },
+  "the occupying governor | male": {
+   "Governor": 12
+  },
+  "the bandit contact | female": {
+   "Go-Between": 12
+  },
+  "the eldest | female": {
+   "Eldest": 13,
+   "Sheikh": 2,
+   "Starosta": 1
+  },
+  "the steward | female": {
+   "Steward": 20
+  },
+  "the newcomers' spokesman | male": {
+   "Spokesman": 2
+  },
+  "the salt master | female": {
+   "Saltmaster": 63
+  },
+  "the maltster | female": {
+   "Master Maltster": 19
+  },
+  "the fence | female": {
+   "Fence": 25
+  },
+  "the steward | male": {
+   "Steward": 21
+  },
+  "the horse-coper | male": {
+   "Horse-Dealer": 25
+  },
+  "the headman | male": {
+   "Headman": 3,
+   "Chieftain": 1
+  },
+  "the militia captain | male": {
+   "Captain": 49
+  },
+  "the smuggler | male": {
+   "Smuggler": 29
+  },
+  "the militia captain | female": {
+   "Captain": 39
+  },
+  "the bandit contact | male": {
+   "Go-Between": 3
+  },
+  "the investigator | female": {
+   "Investigator": 5
+  },
+  "the exchange master | male": {
+   "Master of the Exchange": 133
+  },
+  "the chancellor | female": {
+   "Lord Chancellor": 140
+  },
+  "the arena master | female": {
+   "Master of the Games": 109
+  },
+  "the librarian | male": {
+   "Librarian": 141
+  },
+  "the impresario | male": {
+   "Impresario": 100
+  },
+  "the undercity boss | female": {
+   "Boss": 88
+  },
+  "the guild's master | male": {
+   "Master of the Guild": 85
+  },
+  "the exchange master | female": {
+   "Master of the Exchange": 142
+  },
+  "the chancellor | male": {
+   "Lord Chancellor": 112
+  },
+  "the impresario | female": {
+   "Impresario": 118
+  },
+  "the arena master | male": {
+   "Master of the Games": 121
+  },
+  "the guild's master | female": {
+   "Master of the Guild": 81
+  },
+  "the undercity boss | male": {
+   "Boss": 84
+  },
+  "the librarian | female": {
+   "Librarian": 131
+  },
+  "the dragon | male": {
+   "Dragon": 14
+  },
+  "the dragon | female": {
+   "Dragon": 14
+  },
+  "the reeve | female": {
+   "Reeve": 15
+  },
+  "the outlaw host | male": {
+   "Captain": 4,
+   "Outlaw Chief": 2
+  },
+  "the reeve | male": {
+   "Reeve": 15
+  },
+  "the outlaw host | female": {
+   "Captain": 3,
+   "Outlaw Chief": 2
+  },
+  "the tavern keeper | female": {
+   "Host": 162
+  },
+  "the granary reeve | male": {
+   "Granary Reeve": 154
+  },
+  "the watch captain | female": {
+   "Captain": 152,
+   "Tribune": 10
+  },
+  "the magistrate | female": {
+   "Justice": 61
+  },
+  "the watch captain | male": {
+   "Tribune": 15,
+   "Captain": 123
+  },
+  "the granary reeve | female": {
+   "Granary Reeve": 146
+  },
+  "the jeweller | male": {
+   "Master Jeweller": 35
+  },
+  "the abbot | male": {
+   "Father Abbot": 39
+  },
+  "the tavern keeper | male": {
+   "Host": 138
+  },
+  "the warden | male": {
+   "Warden": 24
+  },
+  "the carriers' master | female": {
+   "Carriers' Master": 47,
+   "Master Carrier": 7
+  },
+  "the abbot | female": {
+   "Mother Abbess": 23
+  },
+  "the magistrate | male": {
+   "Justice": 62
+  },
+  "the carriers' master | male": {
+   "Carriers' Master": 41,
+   "Master Carrier": 3
+  },
+  "the troupe leader | female": {
+   "Troupe Leader": 36
+  },
+  "the jeweller | female": {
+   "Master Jeweller": 32
+  },
+  "the post's master | male": {
+   "Master of the Post": 44
+  },
+  "the lord's appointee | female": {
+   "Bailiff": 16
+  },
+  "the post's master | female": {
+   "Master of the Post": 28
+  },
+  "the gaoler | female": {
+   "Gaoler": 17
+  },
+  "the lord's appointee | male": {
+   "Bailiff": 7
+  },
+  "the warden | female": {
+   "Warden": 11
+  },
+  "the troupe leader | male": {
+   "Troupe Leader": 24
+  },
+  "the gaoler | male": {
+   "Gaoler": 29
+  },
+  "the hospitaller | female": {
+   "Hospitaller": 13
+  },
+  "the hospitaller | male": {
+   "Hospitaller": 15
+  },
+  "the priest | female": {
+   "Vicar": 69,
+   "Shaman": 20,
+   "Imam": 16,
+   "Druid": 8,
+   "Purohit": 11,
+   "Gydja": 8,
+   "Tlamacazqui": 8
+  },
+  "the scribe | male": {
+   "Scribe": 8
+  },
+  "the musician | male": {
+   "Minstrel": 15
+  },
+  "the priest | male": {
+   "Vicar": 70,
+   "Godi": 18,
+   "Tlamacazqui": 17,
+   "Druid": 20,
+   "Shaman": 13,
+   "Imam": 12,
+   "Purohit": 10
+  },
+  "the waystation keeper | female": {
+   "Host": 13
+  },
+  "the fishmonger | female": {
+   "Fishmonger": 16
+  },
+  "the wildfowler | female": {
+   "Wildfowler": 7
+  },
+  "the wildfowler | male": {
+   "Wildfowler": 9
+  },
+  "the beekeeper | male": {
+   "Beemaster": 7
+  },
+  "the scribe | female": {
+   "Scribe": 5
+  },
+  "the thatcher | female": {
+   "Master Thatcher": 25
+  },
+  "the archdruid | female": {
+   "Archdruid": 14
+  },
+  "the fishmonger | male": {
+   "Fishmonger": 7
+  },
+  "the waystation keeper | male": {
+   "Host": 12
+  },
+  "the archdruid | male": {
+   "Archdruid": 11
+  },
+  "the watch sergeant | male": {
+   "Sergeant": 7
+  },
+  "the healer | female": {
+   "Leech": 11
+  },
+  "the thatcher | male": {
+   "Master Thatcher": 18
+  },
+  "the hedge wizard | male": {
+   "Hedge Wizard": 9,
+   "Cunning-Man": 1
+  },
+  "the healer | male": {
+   "Leech": 7
+  },
+  "the watch sergeant | female": {
+   "Sergeant": 5
+  },
+  "the beekeeper | female": {
+   "Beemaster": 2
+  },
+  "the hedge wizard | female": {
+   "Hedge Wizard": 13,
+   "Cunning-Woman": 1
+  },
+  "the newcomers' spokesman | female": {
+   "Speaker": 3
+  },
+  "the harbour master | female": {
+   "Master of the Harbour": 25,
+   "Dockmaster": 35
+  },
+  "the master shipwright | female": {
+   "Shipwright": 29
+  },
+  "the wharfinger | female": {
+   "Wharfinger": 92
+  },
+  "the ferryman | male": {
+   "Ferryman": 73
+  },
+  "the barge master | female": {
+   "Master of Barges": 30
+  },
+  "the wharfinger | male": {
+   "Wharfinger": 70
+  },
+  "the circle-keeper | male": {
+   "Circle-Keeper": 38
+  },
+  "the chief administrator | female": {
+   "Chief Administrator": 7
+  },
+  "the golem-master | male": {
+   "Golem-Master": 36
+  },
+  "the circle-keeper | female": {
+   "Circle-Keeper": 37
+  },
+  "the necromancer-overseer | male": {
+   "Overseer": 22
+  },
+  "the mayor | female": {
+   "Archon": 4,
+   "Lord Mayor": 2
+  },
+  "the golem-master | female": {
+   "Golem-Master": 31
+  },
+  "the mayor | male": {
+   "Lord Mayor": 5
+  },
+  "the ferryman | female": {
+   "Ferry Keeper": 87
+  },
+  "the harbour master | male": {
+   "Master of the Harbour": 36,
+   "Dockmaster": 26
+  },
+  "the master shipwright | male": {
+   "Shipwright": 25
+  },
+  "the necromancer-overseer | female": {
+   "Overseer": 21
+  },
+  "the caravanserai keeper | male": {
+   "Host": 17
+  },
+  "the boatwright | female": {
+   "Boatwright": 50
+  },
+  "the chief administrator | male": {
+   "Chief Administrator": 5
+  },
+  "the alliance's convenor | male": {
+   "Convenor": 1
+  },
+  "the boatwright | male": {
+   "Boatwright": 59
+  },
+  "the reformer | female": {
+   "Reformer": 4
+  },
+  "the barge master | male": {
+   "Master of Barges": 19
+  },
+  "the caravanserai keeper | female": {
+   "Host": 18
+  },
+  "the head of Council of Syndics | male": {
+   "Head of Council of Syndics": 1
+  },
+  "the alliance's convenor | female": {
+   "Convenor": 2
+  },
+  "the guildmaster | male": {
+   "Master of the Guild": 1
+  },
+  "the creditor's agent | male": {
+   "Agent": 5
+  },
+  "the boat-headman | female": {
+   "Boat-Master": 73
+  },
+  "the household elder | male": {
+   "Elder": 9
+  },
+  "the boat-headman | male": {
+   "Boat-Master": 38,
+   "Headman": 29
+  },
+  "the camp foreman | male": {
+   "Foreman": 13
+  },
+  "the camp foreman | female": {
+   "Overseer": 13
+  },
+  "the guildmaster | female": {
+   "Master of the Guild": 1,
+   "Guildmaster": 1
+  },
+  "the household elder | female": {
+   "Elder": 15
+  },
+  "the skydock master | male": {
+   "Skydock Master": 26
+  },
+  "the message-master | male": {
+   "Message-Master": 22
+  },
+  "the envoy | male": {
+   "Envoy": 17
+  },
+  "the planar factor | female": {
+   "Factor": 18
+  },
+  "the dream-keeper | male": {
+   "Dream-Keeper": 23
+  },
+  "the skydock master | female": {
+   "Skydock Master": 16
+  },
+  "the envoy | female": {
+   "Envoy": 16
+  },
+  "the message-master | female": {
+   "Message-Master": 23
+  },
+  "the planar factor | male": {
+   "Factor": 18
+  },
+  "the dream-keeper | female": {
+   "Dream-Keeper": 21
+  },
+  "the neutrals' broker | female": {
+   "Broker": 3
+  },
+  "the investigator | male": {
+   "Investigator": 3
+  },
+  "the neutrals' broker | male": {
+   "Broker": 3
+  },
+  "the eldest householder | female": {
+   "Elder": 10
+  },
+  "the eldest householder | male": {
+   "Elder": 7
+  },
+  "the council's fixer | male": {
+   "Fixer": 6
+  },
+  "the council's fixer | female": {
+   "Fixer": 7
+  },
+  "the first councillor | male": {
+   "First Councillor": 1
+  },
+  "the first councillor | female": {
+   "First Councillor": 1
+  },
+  "the musician | female": {
+   "Minstrel": 3
+  }
+ },
+ "tip2": {
+  "the senior guild master | female": {
+   "Warden of the Guild": 150,
+   "Master of the Guild": 245
+  },
+  "the garrison commander | male": {
+   "Qaid": 34,
+   "Captain": 131,
+   "Voivode": 31,
+   "Prefect": 28,
+   "Commander": 126
+  },
+  "the dean | male": {
+   "Senior Priest": 404
+  },
+  "the alchemist | female": {
+   "Alchemist": 118
+  },
+  "the lord | male": {
+   "Emir": 19,
+   "Tlatoani": 20,
+   "Lord": 43,
+   "Jarl": 22,
+   "Raja": 15,
+   "Boyar": 22,
+   "Daimyo": 19,
+   "Dominus": 15,
+   "Khan": 19
+  },
+  "the mint master | male": {
+   "Master of the Mint": 224
+  },
+  "the master tanner | male": {
+   "Tanner": 187
+  },
+  "the prison warden | male": {
+   "Warden": 243
+  },
+  "the castellan | male": {
+   "Constable": 243
+  },
+  "the apothecary | female": {
+   "Apothecary": 294,
+   "Master Apothecary": 110
+  },
+  "the black marketeer | male": {
+   "Black Marketeer": 187
+  },
+  "the midwife | female": {
+   "Birth-Attendant": 260
+  },
+  "the senior abbot | male": {
+   "Abbot": 224
+  },
+  "the enchanter | female": {
+   "Enchanter": 189
+  },
+  "the scroll scribe | female": {
+   "Scribe": 194
+  },
+  "the miller | female": {
+   "Master Miller": 628
+  },
+  "the theatre manager | male": {
+   "Manager": 79,
+   "Theatre Manager": 145
+  },
+  "the watch commander | male": {
+   "Commander of the Watch": 270,
+   "Prefect": 30
+  },
+  "the luxury merchant | female": {
+   "Merchant Princess": 259
+  },
+  "the senior craft-guild master | female": {
+   "Guildmaster": 318,
+   "Master of the Guild": 142
+  },
+  "the toll-keeper | male": {
+   "Toll-Keeper": 274
+  },
+  "the customs collector | male": {
+   "Collector": 289
+  },
+  "the master of granaries | female": {
+   "Master of Granaries": 148,
+   "Granger": 168
+  },
+  "the master carpenter | male": {
+   "Master Wright": 292
+  },
+  "the bowyer | female": {
+   "Bowyer": 347
+  },
+  "the master weaver | male": {
+   "Master Weaver": 328
+  },
+  "the potter | female": {
+   "Master Potter": 341
+  },
+  "the brickmaker | female": {
+   "Master Brickmaker": 325
+  },
+  "the cobbler | male": {
+   "Cobbler": 328,
+   "Master Cobbler": 21
+  },
+  "the tailor | male": {
+   "Tailor": 325,
+   "Master Tailor": 14
+  },
+  "the master butcher | female": {
+   "Butcher": 331
+  },
+  "the master baker | male": {
+   "Baker": 346
+  },
+  "the chief magistrate | female": {
+   "Chief Magistrate": 156,
+   "Chief Justice": 146
+  },
+  "the senior charter master | female": {
+   "Chartermaster": 284
+  },
+  "the madam | female": {
+   "Madam": 162
+  },
+  "the bath-keeper | male": {
+   "Bath-Keeper": 279
+  },
+  "the cooper | female": {
+   "Master Cooper": 313
+  },
+  "the fuller | female": {
+   "Master Fuller": 252
+  },
+  "the exchange's steward | male": {
+   "Steward": 97
+  },
+  "the master furrier | male": {
+   "Master Furrier": 182
+  },
+  "the banker | female": {
+   "Banker": 248
+  },
+  "the innkeeper | male": {
+   "Landlord": 311,
+   "Host": 154,
+   "Innkeeper": 21
+  },
+  "the beast master | female": {
+   "Beastmaster": 251
+  },
+  "the warehouse factor | male": {
+   "Factor": 355
+  },
+  "the sawyer | male": {
+   "Master Sawyer": 335
+  },
+  "the brewer | female": {
+   "Master Brewer": 317
+  },
+  "the smelt master | male": {
+   "Master Smelter": 294
+  },
+  "the cartographer | male": {
+   "Cartographer": 322
+  },
+  "the front man | female": {
+   "Nominal Owner": 278
+  },
+  "the pit boss | female": {
+   "Pit Boss": 102
+  },
+  "the coaching-inn keeper | female": {
+   "Innkeeper": 247
+  },
+  "the hospital's master | female": {
+   "Master": 237
+  },
+  "the wizard | male": {
+   "Wizard": 52
+  },
+  "the senior guild master | male": {
+   "Warden of the Guild": 132,
+   "Master of the Guild": 247
+  },
+  "the customs collector | female": {
+   "Collector": 256
+  },
+  "the prison warden | female": {
+   "Warden": 248
+  },
+  "the castellan | female": {
+   "Constable": 220
+  },
+  "the foundling-mother | male": {
+   "Keeper": 49
+  },
+  "the sage | female": {
+   "Sage": 257
+  },
+  "the theatre manager | female": {
+   "Manager": 91,
+   "Theatre Manager": 154
+  },
+  "the college master | female": {
+   "Master": 194
+  },
+  "the company captain | male": {
+   "Captain": 228,
+   "Company Captain": 22
+  },
+  "the mine captain | male": {
+   "Mine-Master": 151,
+   "Mine Captain": 19
+  },
+  "the postmaster | female": {
+   "Master of the Post": 170
+  },
+  "the toll-keeper | female": {
+   "Toll-Keeper": 211
+  },
+  "the master carpenter | female": {
+   "Master Wright": 365
+  },
+  "the cooper | male": {
+   "Master Cooper": 311
+  },
+  "the bowyer | male": {
+   "Bowyer": 386
+  },
+  "the tanner | female": {
+   "Tanner": 218
+  },
+  "the master weaver | female": {
+   "Master Weaver": 379
+  },
+  "the brickmaker | male": {
+   "Master Brickmaker": 301
+  },
+  "the tailor | female": {
+   "Tailor": 336,
+   "Master Tailor": 21
+  },
+  "the master butcher | male": {
+   "Butcher": 421
+  },
+  "the master baker | female": {
+   "Baker": 350
+  },
+  "the ropemaker | male": {
+   "Master Roper": 288
+  },
+  "the crier | male": {
+   "Crier": 246
+  },
+  "the chief magistrate | male": {
+   "Chief Magistrate": 144,
+   "Chief Justice": 154
+  },
+  "the master fishmonger | male": {
+   "Master Fishmonger": 301
+  },
+  "the collier | female": {
+   "Collier": 235
+  },
+  "the quarry master | female": {
+   "Quarrymaster": 223
+  },
+  "the banker | male": {
+   "Banker": 268
+  },
+  "the pawnbroker | female": {
+   "Pawnmaster": 177
+  },
+  "the coaching-inn keeper | male": {
+   "Innkeeper": 265
+  },
+  "the warehouse factor | female": {
+   "Factor": 359
+  },
+  "the auctioneer | male": {
+   "Auctioneer": 158
+  },
+  "the chronicler | male": {
+   "Chronicler": 131
+  },
+  "the master smith | female": {
+   "Smith-master": 331
+  },
+  "the master metalworker | male": {
+   "Master Metalworker": 266
+  },
+  "the sawyer | female": {
+   "Master Sawyer": 330
+  },
+  "the brewer | male": {
+   "Master Brewer": 301
+  },
+  "the smelt master | female": {
+   "Master Smelter": 300
+  },
+  "the chandler | male": {
+   "Master Chandler": 284
+  },
+  "the cartographer | female": {
+   "Cartographer": 296
+  },
+  "the outfitter | female": {
+   "Outfitter": 185
+  },
+  "the network's head | female": {
+   "Spymaster": 195
+  },
+  "the house boss | male": {
+   "Boss": 242
+  },
+  "the dyer | male": {
+   "Master Dyer": 255
+  },
+  "the guild archmage | female": {
+   "Master of the Guild": 192
+  },
+  "the guildmaster of thieves | female": {
+   "Guildmaster": 116
+  },
+  "the whisper broker | male": {
+   "Broker": 126
+  },
+  "the dean | female": {
+   "Senior Priestess": 496
+  },
+  "the guild archmage | male": {
+   "Master of the Guild": 201
+  },
+  "the foundling-mother | female": {
+   "Mother": 37
+  },
+  "the sage | male": {
+   "Sage": 217
+  },
+  "the senior charter master | male": {
+   "Chartermaster": 274
+  },
+  "the master of granaries | male": {
+   "Master of Granaries": 152,
+   "Granger": 132
+  },
+  "the gang boss | male": {
+   "Boss": 151
+  },
+  "the district madam | male": {
+   "Master": 155
+  },
+  "the college master | male": {
+   "Master": 222
+  },
+  "the master furrier | female": {
+   "Master Furrier": 282
+  },
+  "the enchanter | male": {
+   "Enchanter": 175
+  },
+  "the bishop | female": {
+   "Chief Priestess": 177
+  },
+  "the senior abbot | female": {
+   "Abbess": 215
+  },
+  "the blade captain | male": {
+   "Captain": 102
+  },
+  "the lodge master | male": {
+   "Lodgemaster": 196
+  },
+  "the exchange's steward | female": {
+   "Steward": 111
+  },
+  "the stable master | female": {
+   "Stablemaster": 225
+  },
+  "the postmaster | male": {
+   "Master of the Post": 193
+  },
+  "the bath-keeper | female": {
+   "Bath-Keeper": 298
+  },
+  "the auctioneer | female": {
+   "Auctioneer": 184
+  },
+  "the watcher | female": {
+   "Watcher": 56
+  },
+  "the miller | male": {
+   "Master Miller": 572
+  },
+  "the potter | male": {
+   "Master Potter": 339
+  },
+  "the workhouse master | male": {
+   "Master of the Workhouse": 160
+  },
+  "the vintner | male": {
+   "Master Vintner": 218
+  },
+  "the front man | male": {
+   "Frontman": 251
+  },
+  "the network's spider | female": {
+   "Spider": 85
+  },
+  "the whisper broker | female": {
+   "Broker": 142
+  },
+  "the innkeeper | female": {
+   "Landlady": 335,
+   "Host": 146,
+   "Innkeeper": 27
+  },
+  "the glassmaker | female": {
+   "Master Glazier": 244
+  },
+  "the woodcarver | female": {
+   "Master Carver": 220
+  },
+  "the outfitter | male": {
+   "Outfitter": 226
+  },
+  "the senior craft-guild master | male": {
+   "Guildmaster": 282,
+   "Master of the Guild": 158
+  },
+  "the watch commander | female": {
+   "Commander of the Watch": 273,
+   "Prefect": 27
+  },
+  "the garrison commander | female": {
+   "Captain": 146,
+   "Qaid": 36,
+   "Prefect": 36,
+   "Voivode": 32,
+   "Commander": 87
+  },
+  "the mint master | female": {
+   "Master of the Mint": 224
+  },
+  "the company captain | female": {
+   "Captain": 239,
+   "Company Captain": 28
+  },
+  "the scroll scribe | male": {
+   "Scribe": 216
+  },
+  "the luxury merchant | male": {
+   "Merchant Prince": 298
+  },
+  "the quarry master | male": {
+   "Quarrymaster": 227
+  },
+  "the watcher | male": {
+   "Watcher": 52
+  },
+  "the master tanner | female": {
+   "Tanner": 242
+  },
+  "the ropemaker | female": {
+   "Master Roper": 270
+  },
+  "the workhouse master | female": {
+   "Master of the Workhouse": 181
+  },
+  "the apothecary | male": {
+   "Apothecary": 278,
+   "Master Apothecary": 88
+  },
+  "the dyer | female": {
+   "Master Dyer": 298
+  },
+  "the glassmaker | male": {
+   "Master Glazier": 231
+  },
+  "the pit boss | male": {
+   "Pit Boss": 68
+  },
+  "the midwife | male": {
+   "Birth-Attendant": 293
+  },
+  "the governor | male": {
+   "Governor": 28,
+   "Wali": 5,
+   "Voivode": 6
+  },
+  "the blade captain | female": {
+   "Captain": 112
+  },
+  "the house boss | female": {
+   "Boss": 267
+  },
+  "the hospital's master | male": {
+   "Master": 195
+  },
+  "the lanista | female": {
+   "Lanista": 120
+  },
+  "the madam | male": {
+   "Master": 146
+  },
+  "the printer | male": {
+   "Printer": 74
+  },
+  "the network's head | male": {
+   "Spymaster": 226
+  },
+  "the master fishmonger | female": {
+   "Master Fishmonger": 378
+  },
+  "the master smith | male": {
+   "Smith-master": 310
+  },
+  "the master metalworker | female": {
+   "Master Metalworker": 261
+  },
+  "the woodcarver | male": {
+   "Master Carver": 223
+  },
+  "the alchemist | male": {
+   "Alchemist": 141
+  },
+  "the monarch | female": {
+   "Queen": 12,
+   "Huey Tlatoani": 4
+  },
+  "the grove elder | male": {
+   "Grove-Warden": 162
+  },
+  "the black marketeer | female": {
+   "Black Marketeer": 158
+  },
+  "the almoner | male": {
+   "Almoner": 51
+  },
+  "the cobbler | female": {
+   "Cobbler": 322,
+   "Master Cobbler": 17
+  },
+  "the district madam | female": {
+   "Madam": 143
+  },
+  "the pawnbroker | male": {
+   "Pawnmaster": 196
+  },
+  "the stable master | male": {
+   "Stablemaster": 268
+  },
+  "the chandler | female": {
+   "Master Chandler": 274
+  },
+  "the lodge master | female": {
+   "Lodgemaster": 208
+  },
+  "the killer | male": {
+   "Killer": 61
+  },
+  "the fortune teller | male": {
+   "Seer": 202
+  },
+  "the lord | female": {
+   "Tlatoani": 22,
+   "Boyarina": 19,
+   "Lady": 46,
+   "Jarl": 21,
+   "Domina": 22,
+   "Emira": 24,
+   "Daimyo": 24,
+   "Khatun": 19,
+   "Rani": 16
+  },
+  "the vintner | female": {
+   "Master Vintner": 266
+  },
+  "the tanner | male": {
+   "Tanner": 164
+  },
+  "the printer | female": {
+   "Printer": 74
+  },
+  "the gang boss | female": {
+   "Boss": 173
+  },
+  "the rookery boss | male": {
+   "Boss": 39
+  },
+  "the crier | female": {
+   "Crier": 164
+  },
+  "the killer | female": {
+   "Killer": 45
+  },
+  "the assayer | male": {
+   "Assayer": 34
+  },
+  "the fuller | male": {
+   "Master Fuller": 311
+  },
+  "the beast master | male": {
+   "Beastmaster": 262
+  },
+  "the lanista | male": {
+   "Lanista": 138
+  },
+  "the chronicler | female": {
+   "Chronicler": 133
+  },
+  "the collier | male": {
+   "Collier": 238
+  },
+  "the grove elder | female": {
+   "Grove-Warden": 134
+  },
+  "the mine captain | female": {
+   "Mine-Master": 143,
+   "Mine Captain": 37
+  },
+  "the rookery boss | female": {
+   "Boss": 47
+  },
+  "the hiring master | female": {
+   "Hiring Master": 31
+  },
+  "the wizard | female": {
+   "Wizard": 53
+  },
+  "the guildmaster of thieves | male": {
+   "Guildmaster": 88
+  },
+  "the almoner | female": {
+   "Almoner": 44
+  },
+  "the monarch | male": {
+   "King": 10,
+   "Maharaja": 3,
+   "Huey Tlatoani": 1
+  },
+  "the bishop | male": {
+   "Chief Priest": 131
+  },
+  "the governor | female": {
+   "Voivode": 6,
+   "Governor": 40,
+   "Wali": 5
+  },
+  "the bloc's speaker | female": {
+   "Speaker": 40
+  },
+  "the network's spider | male": {
+   "Spider": 79
+  },
+  "the bloc's speaker | male": {
+   "Speaker": 24
+  },
+  "the commoners' tribune | female": {
+   "Tribune": 4
+  },
+  "the assayer | female": {
+   "Assayer": 40
+  },
+  "the hiring master | male": {
+   "Hiring Master": 52
+  },
+  "the fortune teller | female": {
+   "Seer": 189
+  },
+  "the occupying governor | female": {
+   "Governor": 8,
+   "Darughachi": 1
+  },
+  "the creditor's agent | female": {
+   "Agent": 14
+  },
+  "the commoners' tribune | male": {
+   "Tribune": 1
+  },
+  "the dairy farmer | female": {
+   "Dairy Farmer": 95
+  },
+  "the stable keeper | male": {
+   "Stablekeeper": 54
+  },
+  "the alewife | male": {
+   "Brewster": 92
+  },
+  "the smith | male": {
+   "Smith": 19,
+   "Blacksmith": 34
+  },
+  "the smith | female": {
+   "Smith": 19,
+   "Blacksmith": 46
+  },
+  "the charter master | male": {
+   "Chartermaster": 81
+  },
+  "the fence | male": {
+   "Fence": 28
+  },
+  "the maltster | male": {
+   "Master Maltster": 22
+  },
+  "the head shepherd | male": {
+   "Master Shepherd": 42,
+   "Head Shepherd": 99
+  },
+  "the master of the hunt | male": {
+   "Huntmaster": 57
+  },
+  "the head shepherd | female": {
+   "Master Shepherd": 42,
+   "Head Shepherd": 84
+  },
+  "the dairy farmer | male": {
+   "Dairyman": 74
+  },
+  "the carpenter | male": {
+   "Wright": 65
+  },
+  "the stable keeper | female": {
+   "Stablekeeper": 55
+  },
+  "the alewife | female": {
+   "Brewster": 54,
+   "Alewife": 32
+  },
+  "the horse-coper | female": {
+   "Horse-Dealer": 41
+  },
+  "the charter master | female": {
+   "Chartermaster": 83
+  },
+  "the eldest | male": {
+   "Eldest": 25,
+   "Sheikh": 4,
+   "Starosta": 2
+  },
+  "the master of the hunt | female": {
+   "Huntmaster": 50
+  },
+  "the salt master | male": {
+   "Saltmaster": 73
+  },
+  "the carpenter | female": {
+   "Wright": 53
+  },
+  "the peat-reeve | male": {
+   "Peat-Master": 37
+  },
+  "the peat-reeve | female": {
+   "Peat-Master": 17
+  },
+  "the smuggler | female": {
+   "Smuggler": 26
+  },
+  "the headman | female": {
+   "Sheikh": 1,
+   "Mukhiya": 2,
+   "Chief": 4
+  },
+  "the occupying governor | male": {
+   "Governor": 12
+  },
+  "the bandit contact | female": {
+   "Go-Between": 12
+  },
+  "the eldest | female": {
+   "Eldest": 13,
+   "Sheikh": 2,
+   "Starosta": 1
+  },
+  "the steward | female": {
+   "Steward": 20
+  },
+  "the newcomers' spokesman | male": {
+   "Spokesman": 2
+  },
+  "the salt master | female": {
+   "Saltmaster": 63
+  },
+  "the maltster | female": {
+   "Master Maltster": 19
+  },
+  "the fence | female": {
+   "Fence": 25
+  },
+  "the steward | male": {
+   "Steward": 21
+  },
+  "the horse-coper | male": {
+   "Horse-Dealer": 25
+  },
+  "the headman | male": {
+   "Headman": 3,
+   "Chieftain": 1
+  },
+  "the militia captain | male": {
+   "Captain": 49
+  },
+  "the smuggler | male": {
+   "Smuggler": 29
+  },
+  "the militia captain | female": {
+   "Captain": 39
+  },
+  "the bandit contact | male": {
+   "Go-Between": 3
+  },
+  "the investigator | female": {
+   "Investigator": 5
+  },
+  "the exchange master | male": {
+   "Master of the Exchange": 133
+  },
+  "the chancellor | female": {
+   "Lord Chancellor": 140
+  },
+  "the arena master | female": {
+   "Master of the Games": 109
+  },
+  "the librarian | male": {
+   "Librarian": 141
+  },
+  "the impresario | male": {
+   "Impresario": 100
+  },
+  "the undercity boss | female": {
+   "Boss": 88
+  },
+  "the guild's master | male": {
+   "Master of the Guild": 85
+  },
+  "the exchange master | female": {
+   "Master of the Exchange": 142
+  },
+  "the chancellor | male": {
+   "Lord Chancellor": 112
+  },
+  "the impresario | female": {
+   "Impresario": 118
+  },
+  "the arena master | male": {
+   "Master of the Games": 121
+  },
+  "the guild's master | female": {
+   "Master of the Guild": 81
+  },
+  "the undercity boss | male": {
+   "Boss": 84
+  },
+  "the librarian | female": {
+   "Librarian": 131
+  },
+  "the dragon | male": {
+   "Dragon": 14
+  },
+  "the dragon | female": {
+   "Dragon": 14
+  },
+  "the reeve | female": {
+   "Overseer": 15
+  },
+  "the outlaw host | male": {
+   "Captain": 4,
+   "Outlaw Chief": 2
+  },
+  "the reeve | male": {
+   "Overseer": 15
+  },
+  "the outlaw host | female": {
+   "Captain": 3,
+   "Outlaw Chief": 2
+  },
+  "the tavern keeper | female": {
+   "Host": 162
+  },
+  "the granary reeve | male": {
+   "Granary Keeper": 154
+  },
+  "the watch captain | female": {
+   "Captain": 152,
+   "Tribune": 10
+  },
+  "the magistrate | female": {
+   "Justice": 61
+  },
+  "the watch captain | male": {
+   "Tribune": 15,
+   "Captain": 123
+  },
+  "the granary reeve | female": {
+   "Granary Keeper": 146
+  },
+  "the jeweller | male": {
+   "Master Jeweller": 35
+  },
+  "the abbot | male": {
+   "Abbot": 39
+  },
+  "the tavern keeper | male": {
+   "Host": 138
+  },
+  "the warden | male": {
+   "Warden": 24
+  },
+  "the carriers' master | female": {
+   "Carriers' Master": 47,
+   "Master Carrier": 7
+  },
+  "the abbot | female": {
+   "Abbess": 23
+  },
+  "the magistrate | male": {
+   "Justice": 62
+  },
+  "the carriers' master | male": {
+   "Carriers' Master": 41,
+   "Master Carrier": 3
+  },
+  "the troupe leader | female": {
+   "Troupe Leader": 36
+  },
+  "the jeweller | female": {
+   "Master Jeweller": 32
+  },
+  "the post's master | male": {
+   "Master of the Post": 44
+  },
+  "the lord's appointee | female": {
+   "Bailiff": 16
+  },
+  "the post's master | female": {
+   "Master of the Post": 28
+  },
+  "the gaoler | female": {
+   "Gaoler": 17
+  },
+  "the lord's appointee | male": {
+   "Bailiff": 7
+  },
+  "the warden | female": {
+   "Warden": 11
+  },
+  "the troupe leader | male": {
+   "Troupe Leader": 24
+  },
+  "the gaoler | male": {
+   "Gaoler": 29
+  },
+  "the hospitaller | female": {
+   "Infirmarian": 13
+  },
+  "the hospitaller | male": {
+   "Infirmarian": 15
+  },
+  "the priest | female": {
+   "Priestess": 69,
+   "Shaman": 20,
+   "Imam": 16,
+   "Druid": 8,
+   "Purohit": 11,
+   "Gydja": 8,
+   "Tlamacazqui": 8
+  },
+  "the scribe | male": {
+   "Scribe": 8
+  },
+  "the musician | male": {
+   "Minstrel": 15
+  },
+  "the priest | male": {
+   "Priest": 70,
+   "Godi": 18,
+   "Tlamacazqui": 17,
+   "Druid": 20,
+   "Shaman": 13,
+   "Imam": 12,
+   "Purohit": 10
+  },
+  "the waystation keeper | female": {
+   "Host": 13
+  },
+  "the fishmonger | female": {
+   "Fishmonger": 16
+  },
+  "the wildfowler | female": {
+   "Wildfowler": 7
+  },
+  "the wildfowler | male": {
+   "Wildfowler": 9
+  },
+  "the beekeeper | male": {
+   "Beemaster": 7
+  },
+  "the scribe | female": {
+   "Scribe": 5
+  },
+  "the thatcher | female": {
+   "Master Thatcher": 25
+  },
+  "the archdruid | female": {
+   "Archdruid": 14
+  },
+  "the fishmonger | male": {
+   "Fishmonger": 7
+  },
+  "the waystation keeper | male": {
+   "Host": 12
+  },
+  "the archdruid | male": {
+   "Archdruid": 11
+  },
+  "the watch sergeant | male": {
+   "Sergeant": 7
+  },
+  "the healer | female": {
+   "Leech": 11
+  },
+  "the thatcher | male": {
+   "Master Thatcher": 18
+  },
+  "the hedge wizard | male": {
+   "Hedge Wizard": 9,
+   "Cunning-Man": 1
+  },
+  "the healer | male": {
+   "Leech": 7
+  },
+  "the watch sergeant | female": {
+   "Sergeant": 5
+  },
+  "the beekeeper | female": {
+   "Beemaster": 2
+  },
+  "the hedge wizard | female": {
+   "Hedge Wizard": 13,
+   "Cunning-Woman": 1
+  },
+  "the newcomers' spokesman | female": {
+   "Speaker": 3
+  },
+  "the harbour master | female": {
+   "Master of the Harbour": 25,
+   "Dockmaster": 35
+  },
+  "the master shipwright | female": {
+   "Shipwright": 29
+  },
+  "the wharfinger | female": {
+   "Wharfinger": 92
+  },
+  "the ferryman | male": {
+   "Ferryman": 73
+  },
+  "the barge master | female": {
+   "Master of Barges": 30
+  },
+  "the wharfinger | male": {
+   "Wharfinger": 70
+  },
+  "the circle-keeper | male": {
+   "Circle-Keeper": 38
+  },
+  "the chief administrator | female": {
+   "Chief Administrator": 7
+  },
+  "the golem-master | male": {
+   "Golem-Master": 36
+  },
+  "the circle-keeper | female": {
+   "Circle-Keeper": 37
+  },
+  "the necromancer-overseer | male": {
+   "Overseer": 22
+  },
+  "the mayor | female": {
+   "Archon": 4,
+   "Lord Mayor": 2
+  },
+  "the golem-master | female": {
+   "Golem-Master": 31
+  },
+  "the mayor | male": {
+   "Lord Mayor": 5
+  },
+  "the ferryman | female": {
+   "Ferry Keeper": 87
+  },
+  "the harbour master | male": {
+   "Master of the Harbour": 36,
+   "Dockmaster": 26
+  },
+  "the master shipwright | male": {
+   "Shipwright": 25
+  },
+  "the necromancer-overseer | female": {
+   "Overseer": 21
+  },
+  "the caravanserai keeper | male": {
+   "Host": 17
+  },
+  "the boatwright | female": {
+   "Boatwright": 50
+  },
+  "the chief administrator | male": {
+   "Chief Administrator": 5
+  },
+  "the alliance's convenor | male": {
+   "Convenor": 1
+  },
+  "the boatwright | male": {
+   "Boatwright": 59
+  },
+  "the reformer | female": {
+   "Reformer": 4
+  },
+  "the barge master | male": {
+   "Master of Barges": 19
+  },
+  "the caravanserai keeper | female": {
+   "Host": 18
+  },
+  "the head of Council of Syndics | male": {
+   "Head of Council of Syndics": 1
+  },
+  "the alliance's convenor | female": {
+   "Convenor": 2
+  },
+  "the guildmaster | male": {
+   "Master of the Guild": 1
+  },
+  "the creditor's agent | male": {
+   "Agent": 5
+  },
+  "the boat-headman | female": {
+   "Boat-Master": 73
+  },
+  "the household elder | male": {
+   "Elder": 9
+  },
+  "the boat-headman | male": {
+   "Boat-Master": 38,
+   "Headman": 29
+  },
+  "the camp foreman | male": {
+   "Foreman": 13
+  },
+  "the camp foreman | female": {
+   "Overseer": 13
+  },
+  "the guildmaster | female": {
+   "Master of the Guild": 1,
+   "Guildmaster": 1
+  },
+  "the household elder | female": {
+   "Elder": 15
+  },
+  "the skydock master | male": {
+   "Skydock Master": 26
+  },
+  "the message-master | male": {
+   "Message-Master": 22
+  },
+  "the envoy | male": {
+   "Envoy": 17
+  },
+  "the planar factor | female": {
+   "Factor": 18
+  },
+  "the dream-keeper | male": {
+   "Dream-Keeper": 23
+  },
+  "the skydock master | female": {
+   "Skydock Master": 16
+  },
+  "the envoy | female": {
+   "Envoy": 16
+  },
+  "the message-master | female": {
+   "Message-Master": 23
+  },
+  "the planar factor | male": {
+   "Factor": 18
+  },
+  "the dream-keeper | female": {
+   "Dream-Keeper": 21
+  },
+  "the neutrals' broker | female": {
+   "Broker": 3
+  },
+  "the investigator | male": {
+   "Investigator": 3
+  },
+  "the neutrals' broker | male": {
+   "Broker": 3
+  },
+  "the eldest householder | female": {
+   "Elder": 10
+  },
+  "the eldest householder | male": {
+   "Elder": 7
+  },
+  "the council's fixer | male": {
+   "Fixer": 6
+  },
+  "the council's fixer | female": {
+   "Fixer": 7
+  },
+  "the first councillor | male": {
+   "First Councillor": 1
+  },
+  "the first councillor | female": {
+   "First Councillor": 1
+  },
+  "the musician | female": {
+   "Minstrel": 3
+  }
+ }
+}

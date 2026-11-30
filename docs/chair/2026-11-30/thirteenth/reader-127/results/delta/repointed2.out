@@ -1,0 +1,21 @@
+{
+ "cards": 52332,
+ "faceOfRoleNotBaseRole": 1229,
+ "faceOfTitleNotBaseTitle": 1321,
+ "cultureTrueFaceOfRoleNotBaseRole": 0,
+ "keyEx": [
+  "C/dp-city-0 Mariam ibn Khalid: faceOfRole(tip)=\"the front man\" base role=\"the nominal owner\"",
+  "C/dp-city-0 Mariam ibn Khalid: faceOfTitle(tip)=\"the front man\" base title=\"the nominal owner\"",
+  "C/dp-city-1 Chac Xib: faceOfRole(tip)=\"the foundling-mother\" base role=\"the foundling-keeper\"",
+  "C/dp-city-1 Chac Xib: faceOfTitle(tip)=\"the foundling-mother\" base title=\"the foundling-keeper\"",
+  "C/dp-city-1 Chac Chel Lahun: faceOfRole(tip)=\"the front man\" base role=\"the nominal owner\"",
+  "C/dp-city-1 Chac Chel Lahun: faceOfTitle(tip)=\"the front man\" base title=\"the nominal owner\""
+ ],
+ "sovereignTownsDiffer": 0,
+ "sovEx": [],
+ "holders": 10,
+ "crisisHolderChecks": 523320,
+ "crisisHolderDiffer": 0,
+ "chkEx": []
+}
+exit=0

@@ -1,0 +1,2023 @@
+{
+ "pairs": 60,
+ "errors": [],
+ "differing": 44,
+ "byTab": {
+  "views Systems/Institutions": 43,
+  "views World/NPCs": 44,
+  "shareViews Systems/Institutions": 43,
+  "shareViews World/NPCs": 44
+ },
+ "patterns": {
+  "views Systems/Institutions | A- N: N al-N": 7,
+  "views Systems/Institutions | A- N: N ibn N": 1,
+  "views Systems/Institutions | B+ N: N al-N": 7,
+  "views Systems/Institutions | B+ N: N ibn N": 1,
+  "views World/NPCs | A- N": 68,
+  "views World/NPCs | B+ N": 68,
+  "shareViews Systems/Institutions | A- N: N al-N": 7,
+  "shareViews Systems/Institutions | A- N: N ibn N": 1,
+  "shareViews Systems/Institutions | B+ N: N al-N": 7,
+  "shareViews Systems/Institutions | B+ N: N ibn N": 1,
+  "shareViews World/NPCs | A- N": 68,
+  "shareViews World/NPCs | B+ N": 68,
+  "views Systems/Institutions | A- N: N": 54,
+  "views Systems/Institutions | B+ N: N": 54,
+  "shareViews Systems/Institutions | A- N: N": 54,
+  "shareViews Systems/Institutions | B+ N: N": 54,
+  "views Systems/Institutions | A- N: N-N": 1,
+  "views Systems/Institutions | B+ N: N-N": 1,
+  "views World/NPCs | A- N-N": 3,
+  "views World/NPCs | B+ N-N": 3,
+  "shareViews Systems/Institutions | A- N: N-N": 1,
+  "shareViews Systems/Institutions | B+ N: N-N": 1,
+  "shareViews World/NPCs | A- N-N": 3,
+  "shareViews World/NPCs | B+ N-N": 3,
+  "views Systems/Institutions | A- N: N-NN": 1,
+  "views Systems/Institutions | B+ N: N-NN": 1,
+  "shareViews Systems/Institutions | A- N: N-NN": 1,
+  "shareViews Systems/Institutions | B+ N: N-NN": 1,
+  "views Systems/Institutions | A- N: Nüger": 1,
+  "views Systems/Institutions | B+ N: Nüger": 1,
+  "shareViews Systems/Institutions | A- N: Nüger": 1,
+  "shareViews Systems/Institutions | B+ N: Nüger": 1,
+  "views Systems/Institutions | A- N: N Üljeytü N": 1,
+  "views Systems/Institutions | B+ N: N Üljeytü N": 1,
+  "shareViews Systems/Institutions | A- N: N Üljeytü N": 1,
+  "shareViews Systems/Institutions | B+ N: N Üljeytü N": 1,
+  "views Systems/Institutions | A- N: N Bé NN": 1,
+  "views Systems/Institutions | B+ N: N Bé NN": 1,
+  "shareViews Systems/Institutions | A- N: N Bé NN": 1,
+  "shareViews Systems/Institutions | B+ N: N Bé NN": 1,
+  "views Systems/Institutions | A- N: Nüün N": 1,
+  "views Systems/Institutions | B+ N: Nüün N": 1,
+  "shareViews Systems/Institutions | A- N: Nüün N": 1,
+  "shareViews Systems/Institutions | B+ N: Nüün N": 1,
+  "views Systems/Institutions | A- N: Nðr N": 1,
+  "views Systems/Institutions | B+ N: Nðr N": 1,
+  "shareViews Systems/Institutions | A- N: Nðr N": 1,
+  "shareViews Systems/Institutions | B+ N: Nðr N": 1,
+  "views Systems/Institutions | A- N: NN": 1,
+  "views Systems/Institutions | B+ N: NN": 1,
+  "shareViews Systems/Institutions | A- N: NN": 1,
+  "shareViews Systems/Institutions | B+ N: NN": 1
+ },
+ "examples": [
+  {
+   "t": "C/dp-town-118",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Hassan al-Yamani",
+    "Connection: Senior Priest Adel ibn Battuta",
+    "Connection: Infirmarian Ola al-Hassan"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Hassan al-Yamani",
+    "Connection: Dean Adel ibn Battuta",
+    "Connection: Hospitaller Ola al-Hassan"
+   ]
+  },
+  {
+   "t": "C/dp-town-118",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priest",
+    "Infirmarian",
+    "Granary Keeper"
+   ],
+   "onlyB": [
+    "Dean",
+    "Hospitaller",
+    "Granary Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-town-118",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Hassan al-Yamani",
+    "Connection: Senior Priest Adel ibn Battuta",
+    "Connection: Infirmarian Ola al-Hassan"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Hassan al-Yamani",
+    "Connection: Dean Adel ibn Battuta",
+    "Connection: Hospitaller Ola al-Hassan"
+   ]
+  },
+  {
+   "t": "C/dp-town-118",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Senior Priest",
+    "Infirmarian",
+    "Granary Keeper"
+   ],
+   "onlyB": [
+    "Dean",
+    "Hospitaller",
+    "Granary Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-town-136",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Alexandros Chrysoberges",
+    "Connection: Senior Priest Theodoros Muzalon",
+    "Connection: Infirmarian Thaleia Limniotes"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Alexandros Chrysoberges",
+    "Connection: Dean Theodoros Muzalon",
+    "Connection: Hospitaller Thaleia Limniotes"
+   ]
+  },
+  {
+   "t": "C/dp-town-136",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priest",
+    "Infirmarian",
+    "Granary Keeper"
+   ],
+   "onlyB": [
+    "Dean",
+    "Hospitaller",
+    "Granary Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-town-136",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Alexandros Chrysoberges",
+    "Connection: Senior Priest Theodoros Muzalon",
+    "Connection: Infirmarian Thaleia Limniotes"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Alexandros Chrysoberges",
+    "Connection: Dean Theodoros Muzalon",
+    "Connection: Hospitaller Thaleia Limniotes"
+   ]
+  },
+  {
+   "t": "C/dp-town-136",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Senior Priest",
+    "Infirmarian",
+    "Granary Keeper"
+   ],
+   "onlyB": [
+    "Dean",
+    "Hospitaller",
+    "Granary Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-town-14",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Jovianus Gallus",
+    "Connection: Senior Priestess Floria Strabo",
+    "Connection: Infirmarian Moderatus Metellus"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Jovianus Gallus",
+    "Connection: Dean Floria Strabo",
+    "Connection: Hospitaller Moderatus Metellus"
+   ]
+  },
+  {
+   "t": "C/dp-town-14",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Granary Keeper",
+    "Senior Priestess",
+    "Infirmarian"
+   ],
+   "onlyB": [
+    "Granary Reeve",
+    "Dean",
+    "Hospitaller"
+   ]
+  },
+  {
+   "t": "C/dp-town-14",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Jovianus Gallus",
+    "Connection: Senior Priestess Floria Strabo",
+    "Connection: Infirmarian Moderatus Metellus"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Jovianus Gallus",
+    "Connection: Dean Floria Strabo",
+    "Connection: Hospitaller Moderatus Metellus"
+   ]
+  },
+  {
+   "t": "C/dp-town-14",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Granary Keeper",
+    "Senior Priestess",
+    "Infirmarian"
+   ],
+   "onlyB": [
+    "Granary Reeve",
+    "Dean",
+    "Hospitaller"
+   ]
+  },
+  {
+   "t": "C/dp-town-140",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Hao Sun",
+    "Connection: Senior Priestess Sohee Lu",
+    "Connection: Infirmarian Ryota Deng"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Hao Sun",
+    "Connection: Dean Sohee Lu",
+    "Connection: Hospitaller Ryota Deng"
+   ]
+  },
+  {
+   "t": "C/dp-town-140",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priestess",
+    "Infirmarian",
+    "Granary Keeper"
+   ],
+   "onlyB": [
+    "Dean",
+    "Hospitaller",
+    "Granary Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-town-140",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Hao Sun",
+    "Connection: Senior Priestess Sohee Lu",
+    "Connection: Infirmarian Ryota Deng"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Hao Sun",
+    "Connection: Dean Sohee Lu",
+    "Connection: Hospitaller Ryota Deng"
+   ]
+  },
+  {
+   "t": "C/dp-town-140",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Senior Priestess",
+    "Infirmarian",
+    "Granary Keeper"
+   ],
+   "onlyB": [
+    "Dean",
+    "Hospitaller",
+    "Granary Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-thorp-102",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Overseer Konstantina Bryennios"
+   ],
+   "onlyB": [
+    "Connection: Reeve Konstantina Bryennios"
+   ]
+  },
+  {
+   "t": "C/dp-thorp-102",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Overseer"
+   ],
+   "onlyB": [
+    "Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-thorp-102",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Overseer Konstantina Bryennios"
+   ],
+   "onlyB": [
+    "Connection: Reeve Konstantina Bryennios"
+   ]
+  },
+  {
+   "t": "C/dp-thorp-102",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Overseer"
+   ],
+   "onlyB": [
+    "Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-thorp-110",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Overseer Usha Banerjee"
+   ],
+   "onlyB": [
+    "Connection: Reeve Usha Banerjee"
+   ]
+  },
+  {
+   "t": "C/dp-thorp-110",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Overseer"
+   ],
+   "onlyB": [
+    "Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-thorp-110",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Overseer Usha Banerjee"
+   ],
+   "onlyB": [
+    "Connection: Reeve Usha Banerjee"
+   ]
+  },
+  {
+   "t": "C/dp-thorp-110",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Overseer"
+   ],
+   "onlyB": [
+    "Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-thorp-127",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Overseer Cuauhtli Balam"
+   ],
+   "onlyB": [
+    "Connection: Reeve Cuauhtli Balam"
+   ]
+  },
+  {
+   "t": "C/dp-thorp-127",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Overseer"
+   ],
+   "onlyB": [
+    "Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-thorp-127",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Overseer Cuauhtli Balam"
+   ],
+   "onlyB": [
+    "Connection: Reeve Cuauhtli Balam"
+   ]
+  },
+  {
+   "t": "C/dp-thorp-127",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Overseer"
+   ],
+   "onlyB": [
+    "Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-thorp-134",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Overseer Ostap Morozov"
+   ],
+   "onlyB": [
+    "Connection: Reeve Ostap Morozov"
+   ]
+  },
+  {
+   "t": "C/dp-thorp-134",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Overseer"
+   ],
+   "onlyB": [
+    "Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-thorp-134",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Overseer Ostap Morozov"
+   ],
+   "onlyB": [
+    "Connection: Reeve Ostap Morozov"
+   ]
+  },
+  {
+   "t": "C/dp-thorp-134",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Overseer"
+   ],
+   "onlyB": [
+    "Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-hamlet-109",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Peat-Master Manouel Alexios"
+   ],
+   "onlyB": [
+    "Connection: Peat-Reeve Manouel Alexios"
+   ]
+  },
+  {
+   "t": "C/dp-hamlet-109",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Peat-Master"
+   ],
+   "onlyB": [
+    "Peat-Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-hamlet-109",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Peat-Master Manouel Alexios"
+   ],
+   "onlyB": [
+    "Connection: Peat-Reeve Manouel Alexios"
+   ]
+  },
+  {
+   "t": "C/dp-hamlet-109",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Peat-Master"
+   ],
+   "onlyB": [
+    "Peat-Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-hamlet-110",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Peat-Master Donal MacCarthy"
+   ],
+   "onlyB": [
+    "Connection: Peat-Reeve Donal MacCarthy"
+   ]
+  },
+  {
+   "t": "C/dp-hamlet-110",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Peat-Master"
+   ],
+   "onlyB": [
+    "Peat-Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-hamlet-110",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Peat-Master Donal MacCarthy"
+   ],
+   "onlyB": [
+    "Connection: Peat-Reeve Donal MacCarthy"
+   ]
+  },
+  {
+   "t": "C/dp-hamlet-110",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Peat-Master"
+   ],
+   "onlyB": [
+    "Peat-Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-hamlet-112",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Peat-Master"
+   ],
+   "onlyB": [
+    "Peat-Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-hamlet-112",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Peat-Master"
+   ],
+   "onlyB": [
+    "Peat-Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-town-1",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Postumia Aquila",
+    "Connection: Senior Priestess Sulpicia Severus"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Postumia Aquila",
+    "Connection: Dean Sulpicia Severus"
+   ]
+  },
+  {
+   "t": "C/dp-town-1",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priestess",
+    "Granary Keeper"
+   ],
+   "onlyB": [
+    "Dean",
+    "Granary Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-town-1",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Postumia Aquila",
+    "Connection: Senior Priestess Sulpicia Severus"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Postumia Aquila",
+    "Connection: Dean Sulpicia Severus"
+   ]
+  },
+  {
+   "t": "C/dp-town-1",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Senior Priestess",
+    "Granary Keeper"
+   ],
+   "onlyB": [
+    "Dean",
+    "Granary Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-town-100",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Xenodoche Limniotes",
+    "Connection: Senior Priestess Eudoxia Kalojan"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Xenodoche Limniotes",
+    "Connection: Dean Eudoxia Kalojan"
+   ]
+  },
+  {
+   "t": "C/dp-town-100",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Granary Keeper",
+    "Senior Priestess"
+   ],
+   "onlyB": [
+    "Granary Reeve",
+    "Dean"
+   ]
+  },
+  {
+   "t": "C/dp-town-100",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Xenodoche Limniotes",
+    "Connection: Senior Priestess Eudoxia Kalojan"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Xenodoche Limniotes",
+    "Connection: Dean Eudoxia Kalojan"
+   ]
+  },
+  {
+   "t": "C/dp-town-100",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Granary Keeper",
+    "Senior Priestess"
+   ],
+   "onlyB": [
+    "Granary Reeve",
+    "Dean"
+   ]
+  },
+  {
+   "t": "C/dp-town-0",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Yong Inoue",
+    "Connection: Senior Priestess Umeko Yang"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Yong Inoue",
+    "Connection: Dean Umeko Yang"
+   ]
+  },
+  {
+   "t": "C/dp-town-0",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priestess",
+    "Granary Keeper"
+   ],
+   "onlyB": [
+    "Dean",
+    "Granary Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-town-0",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Yong Inoue",
+    "Connection: Senior Priestess Umeko Yang"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Yong Inoue",
+    "Connection: Dean Umeko Yang"
+   ]
+  },
+  {
+   "t": "C/dp-town-0",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Senior Priestess",
+    "Granary Keeper"
+   ],
+   "onlyB": [
+    "Dean",
+    "Granary Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-village-0",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Priestess Wilhelmina Huber"
+   ],
+   "onlyB": [
+    "Connection: Priest Wilhelmina Huber"
+   ]
+  },
+  {
+   "t": "C/dp-village-0",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Priestess"
+   ],
+   "onlyB": [
+    "Priest"
+   ]
+  },
+  {
+   "t": "C/dp-village-0",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Priestess Wilhelmina Huber"
+   ],
+   "onlyB": [
+    "Connection: Priest Wilhelmina Huber"
+   ]
+  },
+  {
+   "t": "C/dp-village-0",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Priestess"
+   ],
+   "onlyB": [
+    "Priest"
+   ]
+  },
+  {
+   "t": "C/dp-village-101",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Priestess Barbara Krüger"
+   ],
+   "onlyB": [
+    "Connection: Priest Barbara Krüger"
+   ]
+  },
+  {
+   "t": "C/dp-village-101",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Priestess"
+   ],
+   "onlyB": [
+    "Priest"
+   ]
+  },
+  {
+   "t": "C/dp-village-101",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Priestess Barbara Krüger"
+   ],
+   "onlyB": [
+    "Connection: Priest Barbara Krüger"
+   ]
+  },
+  {
+   "t": "C/dp-village-101",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Priestess"
+   ],
+   "onlyB": [
+    "Priest"
+   ]
+  },
+  {
+   "t": "C/dp-city-100",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Senior Priestess Liber Murphy"
+   ],
+   "onlyB": [
+    "Connection: Dean Liber Murphy"
+   ]
+  },
+  {
+   "t": "C/dp-city-100",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priestess"
+   ],
+   "onlyB": [
+    "Dean"
+   ]
+  },
+  {
+   "t": "C/dp-city-100",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Senior Priestess Liber Murphy"
+   ],
+   "onlyB": [
+    "Connection: Dean Liber Murphy"
+   ]
+  },
+  {
+   "t": "C/dp-city-100",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Senior Priestess"
+   ],
+   "onlyB": [
+    "Dean"
+   ]
+  },
+  {
+   "t": "C/dp-city-103",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Senior Priest Itzcuintli Hau"
+   ],
+   "onlyB": [
+    "Connection: Dean Itzcuintli Hau"
+   ]
+  },
+  {
+   "t": "C/dp-city-103",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priest"
+   ],
+   "onlyB": [
+    "Dean"
+   ]
+  },
+  {
+   "t": "C/dp-city-103",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Senior Priest Itzcuintli Hau"
+   ],
+   "onlyB": [
+    "Connection: Dean Itzcuintli Hau"
+   ]
+  },
+  {
+   "t": "C/dp-city-103",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Senior Priest"
+   ],
+   "onlyB": [
+    "Dean"
+   ]
+  },
+  {
+   "t": "C/dp-city-10",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Chief Priestess Yax Koh",
+    "Connection: Senior Priestess Lakin Tzuc"
+   ],
+   "onlyB": [
+    "Connection: Bishop Yax Koh",
+    "Connection: Dean Lakin Tzuc"
+   ]
+  },
+  {
+   "t": "C/dp-city-10",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priestess",
+    "Chief Priestess"
+   ],
+   "onlyB": [
+    "Dean",
+    "Bishop"
+   ]
+  },
+  {
+   "t": "C/dp-city-10",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Chief Priestess Yax Koh",
+    "Connection: Senior Priestess Lakin Tzuc"
+   ],
+   "onlyB": [
+    "Connection: Bishop Yax Koh",
+    "Connection: Dean Lakin Tzuc"
+   ]
+  },
+  {
+   "t": "C/dp-city-10",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Senior Priestess",
+    "Chief Priestess"
+   ],
+   "onlyB": [
+    "Dean",
+    "Bishop"
+   ]
+  },
+  {
+   "t": "C/dp-city-106",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Chief Priestess Gordana Nikolayev",
+    "Connection: Senior Priest Branko Nikitin"
+   ],
+   "onlyB": [
+    "Connection: Bishop Gordana Nikolayev",
+    "Connection: Dean Branko Nikitin"
+   ]
+  },
+  {
+   "t": "C/dp-city-106",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priest",
+    "Chief Priestess"
+   ],
+   "onlyB": [
+    "Dean",
+    "Bishop"
+   ]
+  },
+  {
+   "t": "C/dp-city-106",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Chief Priestess Gordana Nikolayev",
+    "Connection: Senior Priest Branko Nikitin"
+   ],
+   "onlyB": [
+    "Connection: Bishop Gordana Nikolayev",
+    "Connection: Dean Branko Nikitin"
+   ]
+  },
+  {
+   "t": "C/dp-city-106",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Senior Priest",
+    "Chief Priestess"
+   ],
+   "onlyB": [
+    "Dean",
+    "Bishop"
+   ]
+  },
+  {
+   "t": "C/dp-city-104",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Senior Priestess Üljeytü Oirat"
+   ],
+   "onlyB": [
+    "Connection: Dean Üljeytü Oirat"
+   ]
+  },
+  {
+   "t": "C/dp-city-104",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priestess"
+   ],
+   "onlyB": [
+    "Dean"
+   ]
+  },
+  {
+   "t": "C/dp-city-104",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Senior Priestess Üljeytü Oirat"
+   ],
+   "onlyB": [
+    "Connection: Dean Üljeytü Oirat"
+   ]
+  },
+  {
+   "t": "C/dp-city-104",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Senior Priestess"
+   ],
+   "onlyB": [
+    "Dean"
+   ]
+  },
+  {
+   "t": "C/dp-town-126",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Sameer al-Andalusi",
+    "Connection: Senior Priest Marwan al-Jabbar"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Sameer al-Andalusi",
+    "Connection: Dean Marwan al-Jabbar"
+   ]
+  },
+  {
+   "t": "C/dp-town-126",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priest",
+    "Granary Keeper"
+   ],
+   "onlyB": [
+    "Dean",
+    "Granary Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-town-126",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Sameer al-Andalusi",
+    "Connection: Senior Priest Marwan al-Jabbar"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Sameer al-Andalusi",
+    "Connection: Dean Marwan al-Jabbar"
+   ]
+  },
+  {
+   "t": "C/dp-town-126",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Senior Priest",
+    "Granary Keeper"
+   ],
+   "onlyB": [
+    "Dean",
+    "Granary Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-town-106",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Muluc Xib",
+    "Connection: Senior Priestess Huitzilxochitl Batab"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Muluc Xib",
+    "Connection: Dean Huitzilxochitl Batab"
+   ]
+  },
+  {
+   "t": "C/dp-town-106",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Granary Keeper",
+    "Senior Priestess"
+   ],
+   "onlyB": [
+    "Granary Reeve",
+    "Dean"
+   ]
+  },
+  {
+   "t": "C/dp-town-106",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Muluc Xib",
+    "Connection: Senior Priestess Huitzilxochitl Batab"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Muluc Xib",
+    "Connection: Dean Huitzilxochitl Batab"
+   ]
+  },
+  {
+   "t": "C/dp-town-106",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Granary Keeper",
+    "Senior Priestess"
+   ],
+   "onlyB": [
+    "Granary Reeve",
+    "Dean"
+   ]
+  },
+  {
+   "t": "V/dp-town-17",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Bé Bhinn O'Meara",
+    "Connection: Senior Priest Oengus Brennan"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Bé Bhinn O'Meara",
+    "Connection: Dean Oengus Brennan"
+   ]
+  },
+  {
+   "t": "V/dp-town-17",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Granary Keeper",
+    "Senior Priest"
+   ],
+   "onlyB": [
+    "Granary Reeve",
+    "Dean"
+   ]
+  },
+  {
+   "t": "V/dp-town-17",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Bé Bhinn O'Meara",
+    "Connection: Senior Priest Oengus Brennan"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Bé Bhinn O'Meara",
+    "Connection: Dean Oengus Brennan"
+   ]
+  },
+  {
+   "t": "V/dp-town-17",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Granary Keeper",
+    "Senior Priest"
+   ],
+   "onlyB": [
+    "Granary Reeve",
+    "Dean"
+   ]
+  },
+  {
+   "t": "C/dp-town-111",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Magnus Magnusson",
+    "Connection: Senior Priest Gudmund Flokason"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Magnus Magnusson",
+    "Connection: Dean Gudmund Flokason"
+   ]
+  },
+  {
+   "t": "C/dp-town-111",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Granary Keeper",
+    "Senior Priest"
+   ],
+   "onlyB": [
+    "Granary Reeve",
+    "Dean"
+   ]
+  },
+  {
+   "t": "C/dp-town-111",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Magnus Magnusson",
+    "Connection: Senior Priest Gudmund Flokason"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Magnus Magnusson",
+    "Connection: Dean Gudmund Flokason"
+   ]
+  },
+  {
+   "t": "C/dp-town-111",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Granary Keeper",
+    "Senior Priest"
+   ],
+   "onlyB": [
+    "Granary Reeve",
+    "Dean"
+   ]
+  },
+  {
+   "t": "V/dp-town-113",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Fatima Budaad",
+    "Connection: Senior Priest Arghun Yorqin",
+    "Connection: Infirmarian Bilgüün Jalayir"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Fatima Budaad",
+    "Connection: Dean Arghun Yorqin",
+    "Connection: Hospitaller Bilgüün Jalayir"
+   ]
+  },
+  {
+   "t": "V/dp-town-113",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Granary Keeper",
+    "Senior Priest",
+    "Infirmarian"
+   ],
+   "onlyB": [
+    "Granary Reeve",
+    "Dean",
+    "Hospitaller"
+   ]
+  },
+  {
+   "t": "V/dp-town-113",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Fatima Budaad",
+    "Connection: Senior Priest Arghun Yorqin",
+    "Connection: Infirmarian Bilgüün Jalayir"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Fatima Budaad",
+    "Connection: Dean Arghun Yorqin",
+    "Connection: Hospitaller Bilgüün Jalayir"
+   ]
+  },
+  {
+   "t": "V/dp-town-113",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Granary Keeper",
+    "Senior Priest",
+    "Infirmarian"
+   ],
+   "onlyB": [
+    "Granary Reeve",
+    "Dean",
+    "Hospitaller"
+   ]
+  },
+  {
+   "t": "C/dp-town-11",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Zoya Morozov",
+    "Connection: Senior Priestess Alyona Davydov"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Zoya Morozov",
+    "Connection: Dean Alyona Davydov"
+   ]
+  },
+  {
+   "t": "C/dp-town-11",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priestess",
+    "Granary Keeper"
+   ],
+   "onlyB": [
+    "Dean",
+    "Granary Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-town-11",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Zoya Morozov",
+    "Connection: Senior Priestess Alyona Davydov"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Zoya Morozov",
+    "Connection: Dean Alyona Davydov"
+   ]
+  },
+  {
+   "t": "C/dp-town-11",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Senior Priestess",
+    "Granary Keeper"
+   ],
+   "onlyB": [
+    "Dean",
+    "Granary Reeve"
+   ]
+  },
+  {
+   "t": "V/dp-town-102",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Rainer Fischer",
+    "Connection: Senior Priestess Therese Braun"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Rainer Fischer",
+    "Connection: Dean Therese Braun"
+   ]
+  },
+  {
+   "t": "V/dp-town-102",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Granary Keeper",
+    "Senior Priestess"
+   ],
+   "onlyB": [
+    "Granary Reeve",
+    "Dean"
+   ]
+  },
+  {
+   "t": "V/dp-town-102",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Rainer Fischer",
+    "Connection: Senior Priestess Therese Braun"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Rainer Fischer",
+    "Connection: Dean Therese Braun"
+   ]
+  },
+  {
+   "t": "V/dp-town-102",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Granary Keeper",
+    "Senior Priestess"
+   ],
+   "onlyB": [
+    "Granary Reeve",
+    "Dean"
+   ]
+  },
+  {
+   "t": "C/dp-town-108",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Pooja Rao",
+    "Connection: Senior Priestess Chandravathi Bhat"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Pooja Rao",
+    "Connection: Dean Chandravathi Bhat"
+   ]
+  },
+  {
+   "t": "C/dp-town-108",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priestess",
+    "Granary Keeper"
+   ],
+   "onlyB": [
+    "Dean",
+    "Granary Reeve"
+   ]
+  },
+  {
+   "t": "C/dp-town-108",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Granary Keeper Pooja Rao",
+    "Connection: Senior Priestess Chandravathi Bhat"
+   ],
+   "onlyB": [
+    "Connection: Granary Reeve Pooja Rao",
+    "Connection: Dean Chandravathi Bhat"
+   ]
+  },
+  {
+   "t": "C/dp-town-108",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Senior Priestess",
+    "Granary Keeper"
+   ],
+   "onlyB": [
+    "Dean",
+    "Granary Reeve"
+   ]
+  },
+  {
+   "t": "V/dp-city-113",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Senior Priestess Thuraya al-Rashidi"
+   ],
+   "onlyB": [
+    "Connection: Dean Thuraya al-Rashidi"
+   ]
+  },
+  {
+   "t": "V/dp-city-113",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priestess"
+   ],
+   "onlyB": [
+    "Dean"
+   ]
+  },
+  {
+   "t": "V/dp-city-113",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Senior Priestess Thuraya al-Rashidi"
+   ],
+   "onlyB": [
+    "Connection: Dean Thuraya al-Rashidi"
+   ]
+  },
+  {
+   "t": "V/dp-city-113",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Senior Priestess"
+   ],
+   "onlyB": [
+    "Dean"
+   ]
+  },
+  {
+   "t": "C/dp-city-101",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Senior Priest Lei Hu"
+   ],
+   "onlyB": [
+    "Connection: Dean Lei Hu"
+   ]
+  },
+  {
+   "t": "C/dp-city-101",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priest"
+   ],
+   "onlyB": [
+    "Dean"
+   ]
+  },
+  {
+   "t": "C/dp-city-101",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Senior Priest Lei Hu"
+   ],
+   "onlyB": [
+    "Connection: Dean Lei Hu"
+   ]
+  },
+  {
+   "t": "C/dp-city-101",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Senior Priest"
+   ],
+   "onlyB": [
+    "Dean"
+   ]
+  },
+  {
+   "t": "V/dp-city-102",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Chief Priestess Bodil Grettisson",
+    "Connection: Senior Priestess Auðr Nidudsson"
+   ],
+   "onlyB": [
+    "Connection: Bishop Bodil Grettisson",
+    "Connection: Dean Auðr Nidudsson"
+   ]
+  },
+  {
+   "t": "V/dp-city-102",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Chief Priestess",
+    "Senior Priestess"
+   ],
+   "onlyB": [
+    "Bishop",
+    "Dean"
+   ]
+  },
+  {
+   "t": "V/dp-city-102",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Chief Priestess Bodil Grettisson",
+    "Connection: Senior Priestess Auðr Nidudsson"
+   ],
+   "onlyB": [
+    "Connection: Bishop Bodil Grettisson",
+    "Connection: Dean Auðr Nidudsson"
+   ]
+  },
+  {
+   "t": "V/dp-city-102",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Senior Priestess",
+    "Chief Priestess"
+   ],
+   "onlyB": [
+    "Dean",
+    "Bishop"
+   ]
+  },
+  {
+   "t": "C/dp-city-105",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Senior Priest Sabbas Skleraina"
+   ],
+   "onlyB": [
+    "Connection: Dean Sabbas Skleraina"
+   ]
+  },
+  {
+   "t": "C/dp-city-105",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priest"
+   ],
+   "onlyB": [
+    "Dean"
+   ]
+  },
+  {
+   "t": "C/dp-city-105",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Senior Priest Sabbas Skleraina"
+   ],
+   "onlyB": [
+    "Connection: Dean Sabbas Skleraina"
+   ]
+  },
+  {
+   "t": "C/dp-city-105",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Senior Priest"
+   ],
+   "onlyB": [
+    "Dean"
+   ]
+  },
+  {
+   "t": "V/dp-city-10",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Senior Priestess Kunhild Steiner"
+   ],
+   "onlyB": [
+    "Connection: Dean Kunhild Steiner"
+   ]
+  },
+  {
+   "t": "V/dp-city-10",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priestess"
+   ],
+   "onlyB": [
+    "Dean"
+   ]
+  },
+  {
+   "t": "V/dp-city-10",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Senior Priestess Kunhild Steiner"
+   ],
+   "onlyB": [
+    "Connection: Dean Kunhild Steiner"
+   ]
+  },
+  {
+   "t": "V/dp-city-10",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Senior Priestess"
+   ],
+   "onlyB": [
+    "Dean"
+   ]
+  },
+  {
+   "t": "C/dp-city-114",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Senior Priestess Terentia Salinator"
+   ],
+   "onlyB": [
+    "Connection: Dean Terentia Salinator"
+   ]
+  },
+  {
+   "t": "C/dp-city-114",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priestess"
+   ],
+   "onlyB": [
+    "Dean"
+   ]
+  },
+  {
+   "t": "C/dp-city-114",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Senior Priestess Terentia Salinator"
+   ],
+   "onlyB": [
+    "Connection: Dean Terentia Salinator"
+   ]
+  },
+  {
+   "t": "C/dp-city-114",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Senior Priestess"
+   ],
+   "onlyB": [
+    "Dean"
+   ]
+  },
+  {
+   "t": "V/dp-city-100",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Senior Priestess Jambavati Bhat"
+   ],
+   "onlyB": [
+    "Connection: Dean Jambavati Bhat"
+   ]
+  },
+  {
+   "t": "V/dp-city-100",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priestess"
+   ],
+   "onlyB": [
+    "Dean"
+   ]
+  },
+  {
+   "t": "V/dp-city-100",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Senior Priestess Jambavati Bhat"
+   ],
+   "onlyB": [
+    "Connection: Dean Jambavati Bhat"
+   ]
+  },
+  {
+   "t": "V/dp-city-100",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Senior Priestess"
+   ],
+   "onlyB": [
+    "Dean"
+   ]
+  },
+  {
+   "t": "V/dp-village-103",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Priestess Sujin Deng"
+   ],
+   "onlyB": [
+    "Connection: Priest Sujin Deng"
+   ]
+  },
+  {
+   "t": "V/dp-village-103",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Priestess"
+   ],
+   "onlyB": [
+    "Priest"
+   ]
+  },
+  {
+   "t": "V/dp-village-103",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Priestess Sujin Deng"
+   ],
+   "onlyB": [
+    "Connection: Priest Sujin Deng"
+   ]
+  },
+  {
+   "t": "V/dp-village-103",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Priestess"
+   ],
+   "onlyB": [
+    "Priest"
+   ]
+  },
+  {
+   "t": "V/dp-village-101",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Priestess Kallistrate Hexamilites"
+   ],
+   "onlyB": [
+    "Connection: Priest Kallistrate Hexamilites"
+   ]
+  },
+  {
+   "t": "V/dp-village-101",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Priestess"
+   ],
+   "onlyB": [
+    "Priest"
+   ]
+  },
+  {
+   "t": "V/dp-village-101",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Priestess Kallistrate Hexamilites"
+   ],
+   "onlyB": [
+    "Connection: Priest Kallistrate Hexamilites"
+   ]
+  },
+  {
+   "t": "V/dp-village-101",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Priestess"
+   ],
+   "onlyB": [
+    "Priest"
+   ]
+  },
+  {
+   "t": "V/dp-village-0",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Priestess Octavia Julianus"
+   ],
+   "onlyB": [
+    "Connection: Priest Octavia Julianus"
+   ]
+  },
+  {
+   "t": "V/dp-village-0",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Priestess"
+   ],
+   "onlyB": [
+    "Priest"
+   ]
+  },
+  {
+   "t": "V/dp-village-0",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Priestess Octavia Julianus"
+   ],
+   "onlyB": [
+    "Connection: Priest Octavia Julianus"
+   ]
+  },
+  {
+   "t": "V/dp-village-0",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Priestess"
+   ],
+   "onlyB": [
+    "Priest"
+   ]
+  },
+  {
+   "t": "V/dp-metropolis-124",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Chief Priestess Razan al-Misri",
+    "Connection: Senior Priestess Nabila al-Aziz"
+   ],
+   "onlyB": [
+    "Connection: Bishop Razan al-Misri",
+    "Connection: Dean Nabila al-Aziz"
+   ]
+  },
+  {
+   "t": "V/dp-metropolis-124",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priestess",
+    "Chief Priestess"
+   ],
+   "onlyB": [
+    "Dean",
+    "Bishop"
+   ]
+  },
+  {
+   "t": "V/dp-metropolis-124",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Chief Priestess Razan al-Misri",
+    "Connection: Senior Priestess Nabila al-Aziz"
+   ],
+   "onlyB": [
+    "Connection: Bishop Razan al-Misri",
+    "Connection: Dean Nabila al-Aziz"
+   ]
+  },
+  {
+   "t": "V/dp-metropolis-124",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Senior Priestess",
+    "Chief Priestess"
+   ],
+   "onlyB": [
+    "Dean",
+    "Bishop"
+   ]
+  },
+  {
+   "t": "C/dp-metropolis-107",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Chief Priestess Dzuna May",
+    "Connection: Senior Priestess Teyacapan Chuc"
+   ],
+   "onlyB": [
+    "Connection: Bishop Dzuna May",
+    "Connection: Dean Teyacapan Chuc"
+   ]
+  },
+  {
+   "t": "C/dp-metropolis-107",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priestess",
+    "Chief Priestess"
+   ],
+   "onlyB": [
+    "Dean",
+    "Bishop"
+   ]
+  },
+  {
+   "t": "C/dp-metropolis-107",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Chief Priestess Dzuna May",
+    "Connection: Senior Priestess Teyacapan Chuc"
+   ],
+   "onlyB": [
+    "Connection: Bishop Dzuna May",
+    "Connection: Dean Teyacapan Chuc"
+   ]
+  },
+  {
+   "t": "C/dp-metropolis-107",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Chief Priestess",
+    "Senior Priestess"
+   ],
+   "onlyB": [
+    "Bishop",
+    "Dean"
+   ]
+  },
+  {
+   "t": "V/dp-metropolis-106",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Chief Priest Seosamh Reilly",
+    "Connection: Senior Priest Tadhg MacLachlan"
+   ],
+   "onlyB": [
+    "Connection: Bishop Seosamh Reilly",
+    "Connection: Dean Tadhg MacLachlan"
+   ]
+  },
+  {
+   "t": "V/dp-metropolis-106",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priest",
+    "Chief Priest"
+   ],
+   "onlyB": [
+    "Dean",
+    "Bishop"
+   ]
+  },
+  {
+   "t": "V/dp-metropolis-106",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Chief Priest Seosamh Reilly",
+    "Connection: Senior Priest Tadhg MacLachlan"
+   ],
+   "onlyB": [
+    "Connection: Bishop Seosamh Reilly",
+    "Connection: Dean Tadhg MacLachlan"
+   ]
+  },
+  {
+   "t": "V/dp-metropolis-106",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Chief Priest",
+    "Senior Priest"
+   ],
+   "onlyB": [
+    "Bishop",
+    "Dean"
+   ]
+  },
+  {
+   "t": "C/dp-metropolis-105",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Chief Priestess Daiyu An",
+    "Connection: Senior Priest Yun Jang"
+   ],
+   "onlyB": [
+    "Connection: Bishop Daiyu An",
+    "Connection: Dean Yun Jang"
+   ]
+  },
+  {
+   "t": "C/dp-metropolis-105",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priest",
+    "Chief Priestess"
+   ],
+   "onlyB": [
+    "Dean",
+    "Bishop"
+   ]
+  },
+  {
+   "t": "C/dp-metropolis-105",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Chief Priestess Daiyu An",
+    "Connection: Senior Priest Yun Jang"
+   ],
+   "onlyB": [
+    "Connection: Bishop Daiyu An",
+    "Connection: Dean Yun Jang"
+   ]
+  },
+  {
+   "t": "C/dp-metropolis-105",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Senior Priest",
+    "Chief Priestess"
+   ],
+   "onlyB": [
+    "Dean",
+    "Bishop"
+   ]
+  },
+  {
+   "t": "V/dp-metropolis-116",
+   "k": "views Systems/Institutions",
+   "onlyA": [
+    "Connection: Senior Priestess Hild Ulfsson"
+   ],
+   "onlyB": [
+    "Connection: Dean Hild Ulfsson"
+   ]
+  },
+  {
+   "t": "V/dp-metropolis-116",
+   "k": "views World/NPCs",
+   "onlyA": [
+    "Senior Priestess"
+   ],
+   "onlyB": [
+    "Dean"
+   ]
+  },
+  {
+   "t": "V/dp-metropolis-116",
+   "k": "shareViews Systems/Institutions",
+   "onlyA": [
+    "Connection: Senior Priestess Hild Ulfsson"
+   ],
+   "onlyB": [
+    "Connection: Dean Hild Ulfsson"
+   ]
+  },
+  {
+   "t": "V/dp-metropolis-116",
+   "k": "shareViews World/NPCs",
+   "onlyA": [
+    "Senior Priestess"
+   ],
+   "onlyB": [
+    "Dean"
+   ]
+  }
+ ]
+}

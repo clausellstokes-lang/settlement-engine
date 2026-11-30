@@ -1,0 +1,99 @@
+[
+ {
+  "id": "M12 crisis holder reads the printed role",
+  "file": "src/data/stressInstitutionEffects.js",
+  "from": "const role = ` ${String(cultureTrueFaceOfRole(c) ?? '').toLowerCase()} `;",
+  "to": "const role = ` ${String(c.role ?? '').toLowerCase()} `;",
+  "tests": [
+   "tests/domain/titleKeyDoor127.test.js"
+  ]
+ },
+ {
+  "id": "M14 relevance score reads the printed role",
+  "file": "src/generators/npcStructure.js",
+  "from": "const role = String(cultureTrueFaceOfRole(npc) || '').toLowerCase();",
+  "to": "const role = String(npc.role || '').toLowerCase();",
+  "tests": [
+   "tests/domain/titleKeyDoor127.test.js"
+  ]
+ },
+ {
+  "id": "M15 defender regex reads the printed role",
+  "file": "src/domain/crisis/crisisCast.js",
+  "from": "/captain|guard|watch|marshal|warden|sergeant|commander/i.test(str(cultureTrueFaceOfRole(x)))",
+  "to": "/captain|guard|watch|marshal|warden|sergeant|commander/i.test(str(x.role))",
+  "tests": [
+   "tests/domain/titleKeyDoor127.test.js"
+  ]
+ },
+ {
+  "id": "GC0 control: a ninth classifier in the guard's own spelling (power.name)",
+  "file": "src/domain/seat/formPatterns.js",
+  "append": "\nexport const plantTempleSeat = (power) => power.name.includes('Temple');\n",
+  "tests": [
+   "tests/domain/governmentNameClassifiers127.test.js"
+  ]
+ },
+ {
+  "id": "GC1 a ninth classifier on the governance account's own name variable (chain.power?.name)",
+  "file": "src/domain/display/governanceAccount.js",
+  "from": "  const ruler = powerNameInProse(governing);\n",
+  "to": "  const ruler = powerNameInProse(governing);\n  if (/temple/i.test(governing)) sentencesPlant.push('x');\n",
+  "prepend": "const sentencesPlant = [];\n",
+  "tests": [
+   "tests/domain/governmentNameClassifiers127.test.js"
+  ]
+ },
+ {
+  "id": "GC2 the cured rulingStructure line's door removed (Church Council by the raw name)",
+  "file": "src/generators/power/rulingStructure.js",
+  "from": "governingFaction && governmentMatchName(governingFaction).includes('Church Council')",
+  "to": "governingFaction && governingFaction.includes('Church Council')",
+  "tests": [
+   "tests/domain/governmentNameClassifiers127.test.js",
+   "tests/generators/governmentMatchers127.test.js",
+   "tests/components/governmentNameTwinPage127.test.jsx",
+   "tests/domain/governmentRenameStores127.test.js",
+   "tests/generators/powerStructure.test.js",
+   "tests/generators/factionDescSiblings.test.js"
+  ]
+ },
+ {
+  "id": "GG0 control: the card door reads card.gender again",
+  "file": "src/domain/people/cardDoor.js",
+  "from": "honorificOfTitle(inst.title, honorificSexOf(c), seed, place)",
+  "to": "honorificOfTitle(inst.title, c.gender, seed, place)",
+  "tests": [
+   "tests/domain/storedTitleHonorific127.test.js",
+   "tests/components/cultureTrueGrid.sex.test.js"
+  ]
+ },
+ {
+  "id": "GG1 the seat keeper reads the sex through a variable bound from card.gender",
+  "file": "src/domain/people/seatKeeper.js",
+  "from": "honorificOfTitle(inst.title, honorificSexOf(c), seed, { culture })",
+  "to": "honorificOfTitle(inst.title, holderSex, seed, { culture })",
+  "before": "  const honorific = savedFaceHonorific(",
+  "insert": "  const holderSex = c.gender;\n",
+  "tests": [
+   "tests/domain/storedTitleHonorific127.test.js",
+   "tests/components/cultureTrueGrid.sex.test.js",
+   "tests/components/powerStrata.test.jsx",
+   "tests/generators/people/seatKeeperContender.test.js",
+   "tests/data/faceHonorificsGender.test.js",
+   "tests/domain/formVerdicts.test.js",
+   "tests/domain/bar6PeopleLaw10.test.js"
+  ]
+ },
+ {
+  "id": "MH the healer slot reads the printed role (crisisHooks.js:376)",
+  "file": "src/domain/crisis/crisisHooks.js",
+  "from": "slot.holds.test(titleWordKey(rosterRoleOf(r)))",
+  "to": "slot.holds.test(rosterRoleOf(r))",
+  "tests": [
+   "tests/domain/titleKeyDoor127.test.js",
+   "tests/generators/resolveCrisisCast.test.js",
+   "tests/generators/bar8People.test.js"
+  ]
+ }
+]

@@ -1,0 +1,519 @@
+{
+ "towns": 1800,
+ "savedCards": 53538,
+ "bornCards": 53538,
+ "cnt": {
+  "SAVED owner moved: the midwife (female) \"Goodwife\" -> \"Birth-Attendant\"": 260,
+  "SAVED players moved: the midwife (female) \"Goodman\" -> \"Birth-Attendant\"": 260,
+  "LINE base owner!=players: the midwife (female) \"Goodwife\" / \"Goodman\"": 260,
+  "SAVED owner moved: the senior abbot (male) \"Lord Abbot\" -> \"Abbot\"": 224,
+  "SAVED players moved: the senior abbot (male) \"Lord Abbot\" -> \"Abbot\"": 224,
+  "LINE base owner!=players: the luxury merchant (female) \"Merchant Princess\" / \"Merchant Prince\"": 259,
+  "SAVED tip2 owner!=players: the luxury merchant (female) \"Merchant Princess\" / \"Merchant Prince\"": 259,
+  "SAVED players moved: the madam (female) \"Master\" -> \"Madam\"": 162,
+  "LINE base owner!=players: the madam (female) \"Madam\" / \"Master\"": 162,
+  "BORN tip2 owner!=players: the luxury merchant (female) \"Merchant Princess\" / \"Merchant Prince\"": 259,
+  "SAVED players moved: the foundling-mother (female) \"Keeper\" -> \"Mother\"": 37,
+  "LINE base owner!=players: the foundling-mother (female) \"Mother\" / \"Keeper\"": 37,
+  "SAVED owner moved: the senior abbot (female) \"Lady Abbess\" -> \"Abbess\"": 215,
+  "SAVED players moved: the senior abbot (female) \"Lord Abbot\" -> \"Abbess\"": 215,
+  "LINE base owner!=players: the senior abbot (female) \"Lady Abbess\" / \"Lord Abbot\"": 215,
+  "LINE base owner!=players: the innkeeper (female) \"Landlady\" / \"Landlord\"": 335,
+  "SAVED tip2 owner!=players: the innkeeper (female) \"Landlady\" / \"Landlord\"": 335,
+  "BORN tip2 owner!=players: the innkeeper (female) \"Landlady\" / \"Landlord\"": 335,
+  "SAVED owner moved: the midwife (male) \"Goodman\" -> \"Birth-Attendant\"": 293,
+  "SAVED players moved: the midwife (male) \"Goodman\" -> \"Birth-Attendant\"": 293,
+  "LINE base owner!=players: the monarch (female) \"Queen\" / \"King\"": 12,
+  "SAVED tip2 owner!=players: the monarch (female) \"Queen\" / \"King\"": 12,
+  "SAVED players moved: the district madam (female) \"Master\" -> \"Madam\"": 143,
+  "LINE base owner!=players: the district madam (female) \"Madam\" / \"Master\"": 143,
+  "BORN tip2 owner!=players: the monarch (female) \"Queen\" / \"King\"": 12,
+  "SAVED players moved: the lord (female) \"Boyar\" -> \"Boyarina\"": 19,
+  "LINE base owner!=players: the lord (female) \"Boyarina\" / \"Boyar\"": 19,
+  "SAVED players moved: the lord (female) \"Lord\" -> \"Lady\"": 46,
+  "LINE base owner!=players: the lord (female) \"Lady\" / \"Lord\"": 46,
+  "SAVED players moved: the lord (female) \"Dominus\" -> \"Domina\"": 22,
+  "LINE base owner!=players: the lord (female) \"Domina\" / \"Dominus\"": 22,
+  "SAVED players moved: the lord (female) \"Emir\" -> \"Emira\"": 24,
+  "LINE base owner!=players: the lord (female) \"Emira\" / \"Emir\"": 24,
+  "SAVED players moved: the lord (female) \"Khan\" -> \"Khatun\"": 19,
+  "LINE base owner!=players: the lord (female) \"Khatun\" / \"Khan\"": 19,
+  "SAVED players moved: the lord (female) \"Raja\" -> \"Rani\"": 16,
+  "LINE base owner!=players: the lord (female) \"Rani\" / \"Raja\"": 16,
+  "LINE base owner!=players: the dairy farmer (female) \"Dairy Farmer\" / \"Dairyman\"": 95,
+  "SAVED tip2 owner!=players: the dairy farmer (female) \"Dairy Farmer\" / \"Dairyman\"": 95,
+  "BORN tip2 owner!=players: the dairy farmer (female) \"Dairy Farmer\" / \"Dairyman\"": 95,
+  "SAVED owner moved: the abbot (male) \"Father Abbot\" -> \"Abbot\"": 39,
+  "SAVED players moved: the abbot (male) \"Father Abbot\" -> \"Abbot\"": 39,
+  "SAVED owner moved: the abbot (female) \"Mother Abbess\" -> \"Abbess\"": 23,
+  "SAVED players moved: the abbot (female) \"Father Abbot\" -> \"Abbess\"": 23,
+  "LINE base owner!=players: the abbot (female) \"Mother Abbess\" / \"Father Abbot\"": 23,
+  "SAVED owner moved: the priest (female) \"Vicar\" -> \"Priest\"": 69,
+  "SAVED players moved: the priest (female) \"Vicar\" -> \"Priest\"": 69,
+  "SAVED players moved: the alewife (female) \"Brewster\" -> \"Alewife\"": 32,
+  "LINE base owner!=players: the alewife (female) \"Alewife\" / \"Brewster\"": 32,
+  "SAVED owner moved: the priest (male) \"Vicar\" -> \"Priest\"": 70,
+  "SAVED players moved: the priest (male) \"Vicar\" -> \"Priest\"": 70,
+  "SAVED owner moved: the priest (female) \"Gydja\" -> \"Godi\"": 8,
+  "LINE base owner!=players: the priest (female) \"Gydja\" / \"Godi\"": 8,
+  "SAVED players moved: the newcomers' spokesman (female) \"Spokesman\" -> \"Speaker\"": 3,
+  "LINE base owner!=players: the newcomers' spokesman (female) \"Speaker\" / \"Spokesman\"": 3,
+  "SAVED players moved: the ferryman (female) \"Ferryman\" -> \"Ferry Keeper\"": 87,
+  "LINE base owner!=players: the ferryman (female) \"Ferry Keeper\" / \"Ferryman\"": 87,
+  "SAVED players moved: the headman (female) \"Headman\" -> \"Chief\"": 4,
+  "LINE base owner!=players: the headman (female) \"Chief\" / \"Headman\"": 4,
+  "SAVED players moved: the camp foreman (female) \"Foreman\" -> \"Overseer\"": 13,
+  "LINE base owner!=players: the camp foreman (female) \"Overseer\" / \"Foreman\"": 13,
+  "LINE base owner!=players: the hedge wizard (female) \"Cunning-Woman\" / \"Cunning-Man\"": 1,
+  "SAVED tip2 owner!=players: the hedge wizard (female) \"Cunning-Woman\" / \"Cunning-Man\"": 1,
+  "BORN tip2 owner!=players: the hedge wizard (female) \"Cunning-Woman\" / \"Cunning-Man\"": 1,
+  "SAVED players moved: the boat-headman (female) \"Headman\" -> \"Boat-Master\"": 20,
+  "LINE base owner!=players: the boat-headman (female) \"Boat-Master\" / \"Headman\"": 20
+ },
+ "ex": {
+  "SAVED owner moved: the midwife (female) \"Goodwife\" -> \"Birth-Attendant\"": [
+   "C/dp-city-0 arabic female face=\"the midwife\" title=\"the midwife\"",
+   "C/dp-city-10 mesoamerican female face=\"the midwife\" title=\"the midwife\"",
+   "C/dp-city-101 east_asian female face=\"the midwife\" title=\"the midwife\"",
+   "C/dp-city-102 norse female face=\"the midwife\" title=\"the midwife\"",
+   "C/dp-city-109 germanic female face=\"the midwife\" title=\"the midwife\""
+  ],
+  "SAVED players moved: the midwife (female) \"Goodman\" -> \"Birth-Attendant\"": [
+   "C/dp-city-0 arabic female face=\"the midwife\" title=\"the midwife\"",
+   "C/dp-city-10 mesoamerican female face=\"the midwife\" title=\"the midwife\"",
+   "C/dp-city-101 east_asian female face=\"the midwife\" title=\"the midwife\"",
+   "C/dp-city-102 norse female face=\"the midwife\" title=\"the midwife\"",
+   "C/dp-city-109 germanic female face=\"the midwife\" title=\"the midwife\""
+  ],
+  "LINE base owner!=players: the midwife (female) \"Goodwife\" / \"Goodman\"": [
+   "C/dp-city-0 arabic female face=\"the midwife\" title=\"the midwife\"",
+   "C/dp-city-10 mesoamerican female face=\"the midwife\" title=\"the midwife\"",
+   "C/dp-city-101 east_asian female face=\"the midwife\" title=\"the midwife\"",
+   "C/dp-city-102 norse female face=\"the midwife\" title=\"the midwife\"",
+   "C/dp-city-109 germanic female face=\"the midwife\" title=\"the midwife\""
+  ],
+  "SAVED owner moved: the senior abbot (male) \"Lord Abbot\" -> \"Abbot\"": [
+   "C/dp-city-0 arabic male face=\"the senior abbot\" title=\"the senior abbot\"",
+   "C/dp-city-1 mesoamerican male face=\"the senior abbot\" title=\"the senior abbot\"",
+   "C/dp-city-101 east_asian male face=\"the senior abbot\" title=\"the senior abbot\"",
+   "C/dp-city-102 norse male face=\"the senior abbot\" title=\"the senior abbot\"",
+   "C/dp-city-103 mesoamerican male face=\"the senior abbot\" title=\"the senior abbot\""
+  ],
+  "SAVED players moved: the senior abbot (male) \"Lord Abbot\" -> \"Abbot\"": [
+   "C/dp-city-0 arabic male face=\"the senior abbot\" title=\"the senior abbot\"",
+   "C/dp-city-1 mesoamerican male face=\"the senior abbot\" title=\"the senior abbot\"",
+   "C/dp-city-101 east_asian male face=\"the senior abbot\" title=\"the senior abbot\"",
+   "C/dp-city-102 norse male face=\"the senior abbot\" title=\"the senior abbot\"",
+   "C/dp-city-103 mesoamerican male face=\"the senior abbot\" title=\"the senior abbot\""
+  ],
+  "LINE base owner!=players: the luxury merchant (female) \"Merchant Princess\" / \"Merchant Prince\"": [
+   "C/dp-city-0 arabic female face=\"the luxury merchant\" title=\"the luxury merchant\"",
+   "C/dp-city-1 mesoamerican female face=\"the luxury merchant\" title=\"the luxury merchant\"",
+   "C/dp-city-10 mesoamerican female face=\"the luxury merchant\" title=\"the luxury merchant\"",
+   "C/dp-city-103 mesoamerican female face=\"the luxury merchant\" title=\"the luxury merchant\"",
+   "C/dp-city-104 steppe female face=\"the luxury merchant\" title=\"the luxury merchant\""
+  ],
+  "SAVED tip2 owner!=players: the luxury merchant (female) \"Merchant Princess\" / \"Merchant Prince\"": [
+   "C/dp-city-0 arabic female face=\"the luxury merchant\" title=\"the luxury merchant\"",
+   "C/dp-city-1 mesoamerican female face=\"the luxury merchant\" title=\"the luxury merchant\"",
+   "C/dp-city-10 mesoamerican female face=\"the luxury merchant\" title=\"the luxury merchant\"",
+   "C/dp-city-103 mesoamerican female face=\"the luxury merchant\" title=\"the luxury merchant\"",
+   "C/dp-city-104 steppe female face=\"the luxury merchant\" title=\"the luxury merchant\""
+  ],
+  "SAVED players moved: the madam (female) \"Master\" -> \"Madam\"": [
+   "C/dp-city-0 arabic female face=\"the madam\" title=\"the madam\"",
+   "C/dp-city-1 mesoamerican female face=\"the madam\" title=\"the madam\"",
+   "C/dp-city-100 celtic female face=\"the madam\" title=\"the madam\"",
+   "C/dp-city-103 mesoamerican female face=\"the madam\" title=\"the madam\"",
+   "C/dp-city-119 arabic female face=\"the madam\" title=\"the madam\""
+  ],
+  "LINE base owner!=players: the madam (female) \"Madam\" / \"Master\"": [
+   "C/dp-city-0 arabic female face=\"the madam\" title=\"the madam\"",
+   "C/dp-city-1 mesoamerican female face=\"the madam\" title=\"the madam\"",
+   "C/dp-city-100 celtic female face=\"the madam\" title=\"the madam\"",
+   "C/dp-city-103 mesoamerican female face=\"the madam\" title=\"the madam\"",
+   "C/dp-city-119 arabic female face=\"the madam\" title=\"the madam\""
+  ],
+  "BORN tip2 owner!=players: the luxury merchant (female) \"Merchant Princess\" / \"Merchant Prince\"": [
+   "C/dp-city-0 arabic Maisa al-Zahir title=\"the luxury merchant\"",
+   "C/dp-city-1 mesoamerican Malinalxochitl Zo title=\"the luxury merchant\"",
+   "C/dp-city-10 mesoamerican Itzel Hau title=\"the luxury merchant\"",
+   "C/dp-city-103 mesoamerican Chimalli Xul title=\"the luxury merchant\"",
+   "C/dp-city-104 steppe Ariun Arlat title=\"the luxury merchant\""
+  ],
+  "SAVED players moved: the foundling-mother (female) \"Keeper\" -> \"Mother\"": [
+   "C/dp-city-10 mesoamerican female face=\"the foundling-mother\" title=\"the foundling-mother\"",
+   "C/dp-city-11 celtic female face=\"the foundling-mother\" title=\"the foundling-mother\"",
+   "C/dp-city-12 east_asian female face=\"the foundling-mother\" title=\"the foundling-mother\"",
+   "C/dp-city-145 germanic female face=\"the foundling-mother\" title=\"the foundling-mother\"",
+   "C/dp-city-41 steppe female face=\"the foundling-mother\" title=\"the foundling-mother\""
+  ],
+  "LINE base owner!=players: the foundling-mother (female) \"Mother\" / \"Keeper\"": [
+   "C/dp-city-10 mesoamerican female face=\"the foundling-mother\" title=\"the foundling-mother\"",
+   "C/dp-city-11 celtic female face=\"the foundling-mother\" title=\"the foundling-mother\"",
+   "C/dp-city-12 east_asian female face=\"the foundling-mother\" title=\"the foundling-mother\"",
+   "C/dp-city-145 germanic female face=\"the foundling-mother\" title=\"the foundling-mother\"",
+   "C/dp-city-41 steppe female face=\"the foundling-mother\" title=\"the foundling-mother\""
+  ],
+  "SAVED owner moved: the senior abbot (female) \"Lady Abbess\" -> \"Abbess\"": [
+   "C/dp-city-10 mesoamerican female face=\"the senior abbot\" title=\"the senior abbess\"",
+   "C/dp-city-104 steppe female face=\"the senior abbot\" title=\"the senior abbess\"",
+   "C/dp-city-106 slavic female face=\"the senior abbot\" title=\"the senior abbess\"",
+   "C/dp-city-115 norse female face=\"the senior abbot\" title=\"the senior abbess\"",
+   "C/dp-city-116 steppe female face=\"the senior abbot\" title=\"the senior abbess\""
+  ],
+  "SAVED players moved: the senior abbot (female) \"Lord Abbot\" -> \"Abbess\"": [
+   "C/dp-city-10 mesoamerican female face=\"the senior abbot\" title=\"the senior abbess\"",
+   "C/dp-city-104 steppe female face=\"the senior abbot\" title=\"the senior abbess\"",
+   "C/dp-city-106 slavic female face=\"the senior abbot\" title=\"the senior abbess\"",
+   "C/dp-city-115 norse female face=\"the senior abbot\" title=\"the senior abbess\"",
+   "C/dp-city-116 steppe female face=\"the senior abbot\" title=\"the senior abbess\""
+  ],
+  "LINE base owner!=players: the senior abbot (female) \"Lady Abbess\" / \"Lord Abbot\"": [
+   "C/dp-city-10 mesoamerican female face=\"the senior abbot\" title=\"the senior abbess\"",
+   "C/dp-city-104 steppe female face=\"the senior abbot\" title=\"the senior abbess\"",
+   "C/dp-city-106 slavic female face=\"the senior abbot\" title=\"the senior abbess\"",
+   "C/dp-city-115 norse female face=\"the senior abbot\" title=\"the senior abbess\"",
+   "C/dp-city-116 steppe female face=\"the senior abbot\" title=\"the senior abbess\""
+  ],
+  "LINE base owner!=players: the innkeeper (female) \"Landlady\" / \"Landlord\"": [
+   "C/dp-city-10 mesoamerican female face=\"the innkeeper\" title=\"the innkeeper\"",
+   "C/dp-city-100 celtic female face=\"the innkeeper\" title=\"the innkeeper\"",
+   "C/dp-city-101 east_asian female face=\"the innkeeper\" title=\"the innkeeper\"",
+   "C/dp-city-102 norse female face=\"the innkeeper\" title=\"the innkeeper\"",
+   "C/dp-city-104 steppe female face=\"the innkeeper\" title=\"the innkeeper\""
+  ],
+  "SAVED tip2 owner!=players: the innkeeper (female) \"Landlady\" / \"Landlord\"": [
+   "C/dp-city-10 mesoamerican female face=\"the innkeeper\" title=\"the innkeeper\"",
+   "C/dp-city-100 celtic female face=\"the innkeeper\" title=\"the innkeeper\"",
+   "C/dp-city-101 east_asian female face=\"the innkeeper\" title=\"the innkeeper\"",
+   "C/dp-city-102 norse female face=\"the innkeeper\" title=\"the innkeeper\"",
+   "C/dp-city-104 steppe female face=\"the innkeeper\" title=\"the innkeeper\""
+  ],
+  "BORN tip2 owner!=players: the innkeeper (female) \"Landlady\" / \"Landlord\"": [
+   "C/dp-city-10 mesoamerican Ixquil Batab title=\"the innkeeper\"",
+   "C/dp-city-100 celtic Saoirse Whelan title=\"the innkeeper\"",
+   "C/dp-city-101 east_asian Hyunji Xie title=\"the innkeeper\"",
+   "C/dp-city-102 norse Hervor Magnusson title=\"the innkeeper\"",
+   "C/dp-city-104 steppe Ergene Uighur title=\"the innkeeper\""
+  ],
+  "SAVED owner moved: the midwife (male) \"Goodman\" -> \"Birth-Attendant\"": [
+   "C/dp-city-100 celtic male face=\"the midwife\" title=\"the midwife\"",
+   "C/dp-city-103 mesoamerican male face=\"the midwife\" title=\"the midwife\"",
+   "C/dp-city-107 celtic male face=\"the midwife\" title=\"the midwife\"",
+   "C/dp-city-11 celtic male face=\"the midwife\" title=\"the midwife\"",
+   "C/dp-city-112 norse male face=\"the midwife\" title=\"the midwife\""
+  ],
+  "SAVED players moved: the midwife (male) \"Goodman\" -> \"Birth-Attendant\"": [
+   "C/dp-city-100 celtic male face=\"the midwife\" title=\"the midwife\"",
+   "C/dp-city-103 mesoamerican male face=\"the midwife\" title=\"the midwife\"",
+   "C/dp-city-107 celtic male face=\"the midwife\" title=\"the midwife\"",
+   "C/dp-city-11 celtic male face=\"the midwife\" title=\"the midwife\"",
+   "C/dp-city-112 norse male face=\"the midwife\" title=\"the midwife\""
+  ],
+  "LINE base owner!=players: the monarch (female) \"Queen\" / \"King\"": [
+   "C/dp-city-102 norse female face=\"the monarch\" title=\"the monarch\"",
+   "C/dp-city-29 steppe female face=\"the monarch\" title=\"the monarch\"",
+   "C/dp-city-46 east_asian female face=\"the monarch\" title=\"the monarch\"",
+   "C/dp-city-83 germanic female face=\"the monarch\" title=\"the monarch\"",
+   "C/dp-metropolis-11 slavic female face=\"the monarch\" title=\"the monarch\""
+  ],
+  "SAVED tip2 owner!=players: the monarch (female) \"Queen\" / \"King\"": [
+   "C/dp-city-102 norse female face=\"the monarch\" title=\"the monarch\"",
+   "C/dp-city-29 steppe female face=\"the monarch\" title=\"the monarch\"",
+   "C/dp-city-46 east_asian female face=\"the monarch\" title=\"the monarch\"",
+   "C/dp-city-83 germanic female face=\"the monarch\" title=\"the monarch\"",
+   "C/dp-metropolis-11 slavic female face=\"the monarch\" title=\"the monarch\""
+  ],
+  "SAVED players moved: the district madam (female) \"Master\" -> \"Madam\"": [
+   "C/dp-city-102 norse female face=\"the district madam\" title=\"the district madam\"",
+   "C/dp-city-108 arabic female face=\"the district madam\" title=\"the district madam\"",
+   "C/dp-city-115 norse female face=\"the district madam\" title=\"the district madam\"",
+   "C/dp-city-117 slavic female face=\"the district madam\" title=\"the district madam\"",
+   "C/dp-city-12 east_asian female face=\"the district madam\" title=\"the district madam\""
+  ],
+  "LINE base owner!=players: the district madam (female) \"Madam\" / \"Master\"": [
+   "C/dp-city-102 norse female face=\"the district madam\" title=\"the district madam\"",
+   "C/dp-city-108 arabic female face=\"the district madam\" title=\"the district madam\"",
+   "C/dp-city-115 norse female face=\"the district madam\" title=\"the district madam\"",
+   "C/dp-city-117 slavic female face=\"the district madam\" title=\"the district madam\"",
+   "C/dp-city-12 east_asian female face=\"the district madam\" title=\"the district madam\""
+  ],
+  "BORN tip2 owner!=players: the monarch (female) \"Queen\" / \"King\"": [
+   "C/dp-city-102 norse Sif Þorkellsson title=\"the monarch\"",
+   "C/dp-city-29 steppe Börte Önggirad title=\"the monarch\"",
+   "C/dp-city-46 east_asian Miho Kwon title=\"the monarch\"",
+   "C/dp-city-83 germanic Ottilia Eisenberg title=\"the monarch\"",
+   "C/dp-metropolis-11 slavic Polina Vorobev title=\"the monarch\""
+  ],
+  "SAVED players moved: the lord (female) \"Boyar\" -> \"Boyarina\"": [
+   "C/dp-city-106 slavic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-61 slavic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-67 slavic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-metropolis-11 slavic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-metropolis-11 slavic female face=\"the lord\" title=\"the lady\""
+  ],
+  "LINE base owner!=players: the lord (female) \"Boyarina\" / \"Boyar\"": [
+   "C/dp-city-106 slavic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-61 slavic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-67 slavic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-metropolis-11 slavic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-metropolis-11 slavic female face=\"the lord\" title=\"the lady\""
+  ],
+  "SAVED players moved: the lord (female) \"Lord\" -> \"Lady\"": [
+   "C/dp-city-107 celtic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-109 germanic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-146 germanic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-25 celtic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-32 germanic female face=\"the lord\" title=\"the lady\""
+  ],
+  "LINE base owner!=players: the lord (female) \"Lady\" / \"Lord\"": [
+   "C/dp-city-107 celtic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-109 germanic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-146 germanic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-25 celtic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-32 germanic female face=\"the lord\" title=\"the lady\""
+  ],
+  "SAVED players moved: the lord (female) \"Dominus\" -> \"Domina\"": [
+   "C/dp-city-114 latin female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-118 latin female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-33 latin female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-38 latin female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-54 latin female face=\"the lord\" title=\"the lady\""
+  ],
+  "LINE base owner!=players: the lord (female) \"Domina\" / \"Dominus\"": [
+   "C/dp-city-114 latin female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-118 latin female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-33 latin female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-38 latin female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-54 latin female face=\"the lord\" title=\"the lady\""
+  ],
+  "SAVED players moved: the lord (female) \"Emir\" -> \"Emira\"": [
+   "C/dp-city-119 arabic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-124 arabic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-133 arabic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-133 arabic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-76 arabic female face=\"the lord\" title=\"the lady\""
+  ],
+  "LINE base owner!=players: the lord (female) \"Emira\" / \"Emir\"": [
+   "C/dp-city-119 arabic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-124 arabic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-133 arabic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-133 arabic female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-76 arabic female face=\"the lord\" title=\"the lady\""
+  ],
+  "SAVED players moved: the lord (female) \"Khan\" -> \"Khatun\"": [
+   "C/dp-city-127 steppe female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-26 steppe female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-29 steppe female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-41 steppe female face=\"the lord\" title=\"the lady\"",
+   "C/dp-metropolis-103 steppe female face=\"the lord\" title=\"the lady\""
+  ],
+  "LINE base owner!=players: the lord (female) \"Khatun\" / \"Khan\"": [
+   "C/dp-city-127 steppe female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-26 steppe female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-29 steppe female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-41 steppe female face=\"the lord\" title=\"the lady\"",
+   "C/dp-metropolis-103 steppe female face=\"the lord\" title=\"the lady\""
+  ],
+  "SAVED players moved: the lord (female) \"Raja\" -> \"Rani\"": [
+   "C/dp-city-49 south_asian female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-65 south_asian female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-78 south_asian female face=\"the lord\" title=\"the lady\"",
+   "C/dp-metropolis-120 south_asian female face=\"the lord\" title=\"the lady\"",
+   "C/dp-metropolis-33 south_asian female face=\"the lord\" title=\"the lady\""
+  ],
+  "LINE base owner!=players: the lord (female) \"Rani\" / \"Raja\"": [
+   "C/dp-city-49 south_asian female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-65 south_asian female face=\"the lord\" title=\"the lady\"",
+   "C/dp-city-78 south_asian female face=\"the lord\" title=\"the lady\"",
+   "C/dp-metropolis-120 south_asian female face=\"the lord\" title=\"the lady\"",
+   "C/dp-metropolis-33 south_asian female face=\"the lord\" title=\"the lady\""
+  ],
+  "LINE base owner!=players: the dairy farmer (female) \"Dairy Farmer\" / \"Dairyman\"": [
+   "C/dp-hamlet-0 slavic female face=\"the dairy farmer\" title=\"the dairy farmer\"",
+   "C/dp-hamlet-1 steppe female face=\"the dairy farmer\" title=\"the dairy farmer\"",
+   "C/dp-hamlet-100 germanic female face=\"the dairy farmer\" title=\"the dairy farmer\"",
+   "C/dp-hamlet-101 latin female face=\"the dairy farmer\" title=\"the dairy farmer\"",
+   "C/dp-hamlet-104 celtic female face=\"the dairy farmer\" title=\"the dairy farmer\""
+  ],
+  "SAVED tip2 owner!=players: the dairy farmer (female) \"Dairy Farmer\" / \"Dairyman\"": [
+   "C/dp-hamlet-0 slavic female face=\"the dairy farmer\" title=\"the dairy farmer\"",
+   "C/dp-hamlet-1 steppe female face=\"the dairy farmer\" title=\"the dairy farmer\"",
+   "C/dp-hamlet-100 germanic female face=\"the dairy farmer\" title=\"the dairy farmer\"",
+   "C/dp-hamlet-101 latin female face=\"the dairy farmer\" title=\"the dairy farmer\"",
+   "C/dp-hamlet-104 celtic female face=\"the dairy farmer\" title=\"the dairy farmer\""
+  ],
+  "BORN tip2 owner!=players: the dairy farmer (female) \"Dairy Farmer\" / \"Dairyman\"": [
+   "C/dp-hamlet-0 slavic Hristina Lebedev title=\"the dairy farmer\"",
+   "C/dp-hamlet-1 steppe Lkhagvajav Jadaran title=\"the dairy farmer\"",
+   "C/dp-hamlet-100 germanic Lena Weber title=\"the dairy farmer\"",
+   "C/dp-hamlet-101 latin Vera Varro title=\"the dairy farmer\"",
+   "C/dp-hamlet-104 celtic Inghean Fitzgerald title=\"the dairy farmer\""
+  ],
+  "SAVED owner moved: the abbot (male) \"Father Abbot\" -> \"Abbot\"": [
+   "C/dp-town-10 east_asian male face=\"the abbot\" title=\"the abbot\"",
+   "C/dp-town-110 steppe male face=\"the abbot\" title=\"the abbot\"",
+   "C/dp-town-111 norse male face=\"the abbot\" title=\"the abbot\"",
+   "C/dp-town-118 arabic male face=\"the abbot\" title=\"the abbot\"",
+   "C/dp-town-12 celtic male face=\"the abbot\" title=\"the abbot\""
+  ],
+  "SAVED players moved: the abbot (male) \"Father Abbot\" -> \"Abbot\"": [
+   "C/dp-town-10 east_asian male face=\"the abbot\" title=\"the abbot\"",
+   "C/dp-town-110 steppe male face=\"the abbot\" title=\"the abbot\"",
+   "C/dp-town-111 norse male face=\"the abbot\" title=\"the abbot\"",
+   "C/dp-town-118 arabic male face=\"the abbot\" title=\"the abbot\"",
+   "C/dp-town-12 celtic male face=\"the abbot\" title=\"the abbot\""
+  ],
+  "SAVED owner moved: the abbot (female) \"Mother Abbess\" -> \"Abbess\"": [
+   "C/dp-town-100 greek female face=\"the abbot\" title=\"the abbess\"",
+   "C/dp-town-126 arabic female face=\"the abbot\" title=\"the abbess\"",
+   "C/dp-town-138 steppe female face=\"the abbot\" title=\"the abbess\"",
+   "C/dp-town-139 mesoamerican female face=\"the abbot\" title=\"the abbess\"",
+   "C/dp-town-20 mesoamerican female face=\"the abbot\" title=\"the abbess\""
+  ],
+  "SAVED players moved: the abbot (female) \"Father Abbot\" -> \"Abbess\"": [
+   "C/dp-town-100 greek female face=\"the abbot\" title=\"the abbess\"",
+   "C/dp-town-126 arabic female face=\"the abbot\" title=\"the abbess\"",
+   "C/dp-town-138 steppe female face=\"the abbot\" title=\"the abbess\"",
+   "C/dp-town-139 mesoamerican female face=\"the abbot\" title=\"the abbess\"",
+   "C/dp-town-20 mesoamerican female face=\"the abbot\" title=\"the abbess\""
+  ],
+  "LINE base owner!=players: the abbot (female) \"Mother Abbess\" / \"Father Abbot\"": [
+   "C/dp-town-100 greek female face=\"the abbot\" title=\"the abbess\"",
+   "C/dp-town-126 arabic female face=\"the abbot\" title=\"the abbess\"",
+   "C/dp-town-138 steppe female face=\"the abbot\" title=\"the abbess\"",
+   "C/dp-town-139 mesoamerican female face=\"the abbot\" title=\"the abbess\"",
+   "C/dp-town-20 mesoamerican female face=\"the abbot\" title=\"the abbess\""
+  ],
+  "SAVED owner moved: the priest (female) \"Vicar\" -> \"Priest\"": [
+   "C/dp-village-0 germanic female face=\"the priest\" title=\"the priest\"",
+   "C/dp-village-101 germanic female face=\"the priest\" title=\"the priest\"",
+   "C/dp-village-108 slavic female face=\"the priest\" title=\"the priest\"",
+   "C/dp-village-113 greek female face=\"the priest\" title=\"the priest\"",
+   "C/dp-village-116 germanic female face=\"the priest\" title=\"the priest\""
+  ],
+  "SAVED players moved: the priest (female) \"Vicar\" -> \"Priest\"": [
+   "C/dp-village-0 germanic female face=\"the priest\" title=\"the priest\"",
+   "C/dp-village-101 germanic female face=\"the priest\" title=\"the priest\"",
+   "C/dp-village-108 slavic female face=\"the priest\" title=\"the priest\"",
+   "C/dp-village-113 greek female face=\"the priest\" title=\"the priest\"",
+   "C/dp-village-116 germanic female face=\"the priest\" title=\"the priest\""
+  ],
+  "SAVED players moved: the alewife (female) \"Brewster\" -> \"Alewife\"": [
+   "C/dp-village-0 germanic female face=\"the alewife\" title=\"the alewife\"",
+   "C/dp-village-118 latin female face=\"the alewife\" title=\"the alewife\"",
+   "C/dp-village-123 east_asian female face=\"the alewife\" title=\"the alewife\"",
+   "C/dp-village-129 latin female face=\"the alewife\" title=\"the alewife\"",
+   "C/dp-village-135 latin female face=\"the alewife\" title=\"the alewife\""
+  ],
+  "LINE base owner!=players: the alewife (female) \"Alewife\" / \"Brewster\"": [
+   "C/dp-village-0 germanic female face=\"the alewife\" title=\"the alewife\"",
+   "C/dp-village-118 latin female face=\"the alewife\" title=\"the alewife\"",
+   "C/dp-village-123 east_asian female face=\"the alewife\" title=\"the alewife\"",
+   "C/dp-village-129 latin female face=\"the alewife\" title=\"the alewife\"",
+   "C/dp-village-135 latin female face=\"the alewife\" title=\"the alewife\""
+  ],
+  "SAVED owner moved: the priest (male) \"Vicar\" -> \"Priest\"": [
+   "C/dp-village-1 greek male face=\"the priest\" title=\"the priest\"",
+   "C/dp-village-104 greek male face=\"the priest\" title=\"the priest\"",
+   "C/dp-village-105 latin male face=\"the priest\" title=\"the priest\"",
+   "C/dp-village-106 east_asian male face=\"the priest\" title=\"the priest\"",
+   "C/dp-village-107 slavic male face=\"the priest\" title=\"the priest\""
+  ],
+  "SAVED players moved: the priest (male) \"Vicar\" -> \"Priest\"": [
+   "C/dp-village-1 greek male face=\"the priest\" title=\"the priest\"",
+   "C/dp-village-104 greek male face=\"the priest\" title=\"the priest\"",
+   "C/dp-village-105 latin male face=\"the priest\" title=\"the priest\"",
+   "C/dp-village-106 east_asian male face=\"the priest\" title=\"the priest\"",
+   "C/dp-village-107 slavic male face=\"the priest\" title=\"the priest\""
+  ],
+  "SAVED owner moved: the priest (female) \"Gydja\" -> \"Godi\"": [
+   "C/dp-village-21 norse female face=\"the priest\" title=\"the priest\"",
+   "C/dp-village-78 norse female face=\"the priest\" title=\"the priest\"",
+   "V/dp-village-120 norse female face=\"the priest\" title=\"the priest\"",
+   "V/dp-village-149 norse female face=\"the priest\" title=\"the priest\"",
+   "V/dp-village-33 norse female face=\"the priest\" title=\"the priest\""
+  ],
+  "LINE base owner!=players: the priest (female) \"Gydja\" / \"Godi\"": [
+   "C/dp-village-21 norse female face=\"the priest\" title=\"the priest\"",
+   "C/dp-village-78 norse female face=\"the priest\" title=\"the priest\"",
+   "V/dp-village-120 norse female face=\"the priest\" title=\"the priest\"",
+   "V/dp-village-149 norse female face=\"the priest\" title=\"the priest\"",
+   "V/dp-village-33 norse female face=\"the priest\" title=\"the priest\""
+  ],
+  "SAVED players moved: the newcomers' spokesman (female) \"Spokesman\" -> \"Speaker\"": [
+   "C/dp-village-70 germanic female face=\"the newcomers' spokesman\" title=\"the newcomers' speaker\"",
+   "V/dp-town-0 arabic female face=\"the newcomers' spokesman\" title=\"the newcomers' speaker\"",
+   "V/dp-village-70 latin female face=\"the newcomers' spokesman\" title=\"the newcomers' speaker\""
+  ],
+  "LINE base owner!=players: the newcomers' spokesman (female) \"Speaker\" / \"Spokesman\"": [
+   "C/dp-village-70 germanic female face=\"the newcomers' spokesman\" title=\"the newcomers' speaker\"",
+   "V/dp-town-0 arabic female face=\"the newcomers' spokesman\" title=\"the newcomers' speaker\"",
+   "V/dp-village-70 latin female face=\"the newcomers' spokesman\" title=\"the newcomers' speaker\""
+  ],
+  "SAVED players moved: the ferryman (female) \"Ferryman\" -> \"Ferry Keeper\"": [
+   "V/dp-city-109 steppe female face=\"the ferryman\" title=\"the ferry keeper\"",
+   "V/dp-city-112 norse female face=\"the ferryman\" title=\"the ferry keeper\"",
+   "V/dp-city-12 greek female face=\"the ferryman\" title=\"the ferry keeper\"",
+   "V/dp-city-121 latin female face=\"the ferryman\" title=\"the ferry keeper\"",
+   "V/dp-city-132 arabic female face=\"the ferryman\" title=\"the ferry keeper\""
+  ],
+  "LINE base owner!=players: the ferryman (female) \"Ferry Keeper\" / \"Ferryman\"": [
+   "V/dp-city-109 steppe female face=\"the ferryman\" title=\"the ferry keeper\"",
+   "V/dp-city-112 norse female face=\"the ferryman\" title=\"the ferry keeper\"",
+   "V/dp-city-12 greek female face=\"the ferryman\" title=\"the ferry keeper\"",
+   "V/dp-city-121 latin female face=\"the ferryman\" title=\"the ferry keeper\"",
+   "V/dp-city-132 arabic female face=\"the ferryman\" title=\"the ferry keeper\""
+  ],
+  "SAVED players moved: the headman (female) \"Headman\" -> \"Chief\"": [
+   "V/dp-hamlet-105 east_asian female face=\"the headman\" title=\"the chief\"",
+   "V/dp-hamlet-52 east_asian female face=\"the headman\" title=\"the chief\"",
+   "V/dp-hamlet-67 steppe female face=\"the headman\" title=\"the chief\"",
+   "V/dp-hamlet-79 germanic female face=\"the headman\" title=\"the chief\""
+  ],
+  "LINE base owner!=players: the headman (female) \"Chief\" / \"Headman\"": [
+   "V/dp-hamlet-105 east_asian female face=\"the headman\" title=\"the chief\"",
+   "V/dp-hamlet-52 east_asian female face=\"the headman\" title=\"the chief\"",
+   "V/dp-hamlet-67 steppe female face=\"the headman\" title=\"the chief\"",
+   "V/dp-hamlet-79 germanic female face=\"the headman\" title=\"the chief\""
+  ],
+  "SAVED players moved: the camp foreman (female) \"Foreman\" -> \"Overseer\"": [
+   "V/dp-hamlet-12 germanic female face=\"the camp foreman\" title=\"the camp overseer\"",
+   "V/dp-hamlet-147 south_asian female face=\"the camp foreman\" title=\"the camp overseer\"",
+   "V/dp-thorp-107 south_asian female face=\"the camp foreman\" title=\"the camp overseer\"",
+   "V/dp-thorp-28 arabic female face=\"the camp foreman\" title=\"the camp overseer\"",
+   "V/dp-thorp-3 latin female face=\"the camp foreman\" title=\"the camp overseer\""
+  ],
+  "LINE base owner!=players: the camp foreman (female) \"Overseer\" / \"Foreman\"": [
+   "V/dp-hamlet-12 germanic female face=\"the camp foreman\" title=\"the camp overseer\"",
+   "V/dp-hamlet-147 south_asian female face=\"the camp foreman\" title=\"the camp overseer\"",
+   "V/dp-thorp-107 south_asian female face=\"the camp foreman\" title=\"the camp overseer\"",
+   "V/dp-thorp-28 arabic female face=\"the camp foreman\" title=\"the camp overseer\"",
+   "V/dp-thorp-3 latin female face=\"the camp foreman\" title=\"the camp overseer\""
+  ],
+  "LINE base owner!=players: the hedge wizard (female) \"Cunning-Woman\" / \"Cunning-Man\"": [
+   "V/dp-hamlet-3 celtic female face=\"the hedge wizard\" title=\"the hedge wizard\""
+  ],
+  "SAVED tip2 owner!=players: the hedge wizard (female) \"Cunning-Woman\" / \"Cunning-Man\"": [
+   "V/dp-hamlet-3 celtic female face=\"the hedge wizard\" title=\"the hedge wizard\""
+  ],
+  "BORN tip2 owner!=players: the hedge wizard (female) \"Cunning-Woman\" / \"Cunning-Man\"": [
+   "V/dp-hamlet-3 celtic Credhe Kelly title=\"the hedge wizard\""
+  ],
+  "SAVED players moved: the boat-headman (female) \"Headman\" -> \"Boat-Master\"": [
+   "V/dp-thorp-100 east_asian female face=\"the boat-headman\" title=\"the boat-master\"",
+   "V/dp-thorp-111 south_asian female face=\"the boat-headman\" title=\"the boat-master\"",
+   "V/dp-thorp-113 slavic female face=\"the boat-headman\" title=\"the boat-master\"",
+   "V/dp-thorp-117 celtic female face=\"the boat-headman\" title=\"the boat-master\"",
+   "V/dp-thorp-119 arabic female face=\"the boat-headman\" title=\"the boat-master\""
+  ],
+  "LINE base owner!=players: the boat-headman (female) \"Boat-Master\" / \"Headman\"": [
+   "V/dp-thorp-100 east_asian female face=\"the boat-headman\" title=\"the boat-master\"",
+   "V/dp-thorp-111 south_asian female face=\"the boat-headman\" title=\"the boat-master\"",
+   "V/dp-thorp-113 slavic female face=\"the boat-headman\" title=\"the boat-master\"",
+   "V/dp-thorp-117 celtic female face=\"the boat-headman\" title=\"the boat-master\"",
+   "V/dp-thorp-119 arabic female face=\"the boat-headman\" title=\"the boat-master\""
+  ]
+ }
+}

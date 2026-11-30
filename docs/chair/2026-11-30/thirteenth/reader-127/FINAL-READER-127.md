@@ -1,5 +1,8 @@
 # READER 127 FINAL: DOES NOT STAND on 78bb04c47
 
+> **DELTA on e0b8bb8fa (19:27 to 20:00 UTC): DOES NOT STAND.** One stopper, the doubled office (D1, the chair's 127-20);
+> the rest of the delta and the eight findings again are at the end of this file, under "DELTA".
+
 **Seat:** READER 127, the independent reader of point 127 (the culture titles), for the thirteenth chair.
 **Judged:** `lane/culture-titles-127-2026-11-30` at exactly 78bb04c47c7c026214759d6c0e21aa7f8c3e45e5, against the line
 `lane/join-2026-11-14` at 08bbea4e7. **Date:** 2026-11-30, 15:29 to about 16:30 UTC (hours from `date -u`).
@@ -304,3 +307,173 @@ their two asks.
    - The words table should name the honorific of each old face.
 5. **Not a title.** The PDF prints a "Sex" row from the owner's view model (`NotableNPCs.jsx:196`, `NPCQuickRef.jsx:72`).
    It is not on the players' page.
+
+## DELTA (READER 127 on e0b8bb8fa, 19:27 to 20:00 UTC): DOES NOT STAND
+
+**The tip:** `lane/culture-titles-127-2026-11-30` at e0b8bb8fa7ea21a8936c2e8d44a549ff5334a067. The delta is `git diff 78bb04c47
+e0b8bb8fa`, and the line is 08bbea4e7.
+
+**My tools and births:** my own tools (`tools/`, the `*2.mjs` files) on my own births, C 900 + V 900:
+- one per plan row, for the line, 78bb04c47 and e0b8bb8fa, born as the page battery births them;
+- pages rendered through each tree's own OutputContainer under jsdom, every tab walked;
+- the players' page is `projectShareVeil(toPublicSafe(..))`, readOnly, playerView.
+
+### D1. STOPPER, sent 19:43 and ruled by the chair as 127-20: the cure doubles a woman seat holder's office. CONFIRMED rendered.
+
+**The rule.** `src/domain/people/cardPowers.js :: cardHatsOf` drops the office from the seat phrase by a printed-word test,
+`lastWordOf(title) === lastWordOf(office)`. That is how "the priest" and the Priestly Guidance's "Elder Priest" print once.
+The mint "the priestess" fails that test.
+
+**The page.** On V dp-village-126, on the owner's and the players' page:
+- Power, the seat row: "Eadgyth Klein, the priestess and Elder Priest".
+- The governance paragraph: "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priestess and Elder Priest,
+  holds its seat."
+- The line and 78bb04c47 both print "Eadgyth Klein, the priest, holds its seat" (rendered on both trees).
+- The same town's Institutions tab now reads "Connection: Elder Priest Eadgyth Klein, the priestess". The line read "…, the
+  priest". The office honorific ignores sex (`officeTitles.js` 'Priestly Guidance': 'Elder Priest'), and the mint sets it
+  beside a woman's title. 127-20's cure of `cardHatsOf` does not reach this line.
+
+**The reach.** 8 births, all V villages: dp-village-126, -127, -148, -16, -31, -49, -51, -70. Each prints the fault in three
+lines on both pages, and none holds a renamed name.
+
+**The bound and the guard.**
+- The births bound holds on the record (D2) and fails on the page.
+- The title guard, `tests/domain/titleKeyDoor127.test.js` (2), is green over this line. The title is bound to a variable
+  and compared through a helper.
+- The same office-word class is the line's own: "the dean and Lord Warden" in 8 towns and "…and Lord Protector of the
+  Faith" in 5. They now read "the senior priestess and Lord Warden" (2) and "…Lord Protector of the Faith" (5).
+
+### D2. The births bound: the builder's figures re-derived on the record. CONFIRMED by execution.
+
+**Born records:**
+- The line → e0b8bb8fa:
+  - 1,115 move: 1,070 by the phrases only, 2 by a name only.
+  - 43 move beyond the phrases, every one holding a renamed name; 0 beyond without one.
+- 78bb04c47 → e0b8bb8fa:
+  - 157 move: 140 are the priestess mint alone (C 70, V 70, as 127-15 rules).
+  - 17 move beyond, all among the 45.
+
+**The stamp** (the prose composed at save), the line → e0b8bb8fa: 392 move.
+- 281 are the Faith tab's words and 95 are phrases.
+- 16 are other: 8 of the 45, plus D1's 8 villages.
+
+### D3. My findings again (FINAL numbering)
+
+**F1, the government names: CURED. CONFIRMED rendered and by execution.**
+- Nine towns, the line's code on its births against e0b8bb8fa on its own. Law & order on both pages is the line's:
+  - V dp-city-134 Adequate;
+  - V dp-city-2, -35, -46 Surplus.
+- "run by civic association" is gone from V dp-town-134, dp-town-87, dp-city-136 and dp-city-69. Stamps printing it: the
+  line 76, 78bb04c47 80, e0b8bb8fa 76.
+- The twin render (45 towns × {new, old name}): 1 of 45 differs beyond the name (it was 17).
+  - That one is V dp-town-41, a watch captain's quote, re-dealt by the name's hash.
+  - Under 13 names the quote is dropped by "Council of Notables" and by the neutral "Council of Quills" alike (R24m's
+    declared class).
+- `classifiers2.mjs`: 60 probes (10 classifiers and `powerCardId`, old against new name, case and suffix): all agree.
+- A DM rename with `storeKind`:
+  - Temple Council stores `priest` / `none`;
+  - High Temple Council stores `priest` / `lawful`;
+  - each is its old twin's.
+
+**F2, the players' page by sex: CURED for 127's faces. CONFIRMED by execution and rendered.**
+- Owner's against `toPublicSafe` card, `cardHonorificOf`, on 53,538 instituted born cards: 702 differ.
+  - Every one is on the builder's named list: innkeeper 335, luxury merchant 259, dairy farmer 95, monarch 12, hedge
+    wizard 1.
+  - Deans, bishops, priests: 0. The line differs on 1,855.
+- Rendered, 105 pages, 2,697 persons: 30 differ.
+  - 29 are on the list.
+  - 1 is the line's own: V dp-hamlet-2's seat keeper, "Acting Mukhiya" / "Acting Chief". The line printed
+    "…/ Acting Headman"; the culture never reaches the players' page.
+
+**F3, `inferRoleArchetype`: CURED.** 0 of 52,332 cards move against the line.
+
+**F4, the woman priest's card against her ties: CURED. CONFIRMED rendered on 8 pages.** C dp-village-111 prints "Rand
+al-Hassan, the priestess" and "the priestess · genuine · the fishmonger".
+
+**F5, saved towns: CURED as ruled. CONFIRMED rendered and by execution.**
+- 60 title twins, with phrases and the six faces' honorifics folded:
+  - 55 equal; no new honorific beside an old title.
+  - A saved town prints the old one: C dp-town-118 "Connection: Dean Adel ibn Battuta".
+- The other 5 are a saved woman priest: "Priest Wilhelmina Huber" saved, "Priestess" born (C dp-village-0).
+- Every saved card, the line's code against e0b8bb8fa's: 1,201 owner-page honorifics move, all in pools 127 re-worded
+  (midwife 553, senior abbot 439, priest 147, abbot 62).
+- **Among them, 69 saved women priests go "Vicar" → "Priest" and 8 Norse women "Gydja" → "Godi", on both pages. The
+  builder names only the 8: the class is 77.**
+- The same rule gives a woman's DM-edited title the man's half. In the plants, C dp-town-14's Floria Strabo, a dean edited
+  to "the lamp-warden", prints "Senior Priest"; the line printed "Dean".
+
+**F6, older forms moved by the general key: CURED.**
+- `sovereignOf` differs in 0 towns (it was C dp-hamlet-2).
+- 523,320 crisis-holder checks differ 0 times.
+- `cultureTrueFaceOfRole` equals the line's role on 52,332 of 52,332 cards.
+
+**F7, the woman headman and the boat-master:** as at the line, and named.
+
+**F8, the pinned pick: as ruled.**
+- 376 face × sex rows: 20 differ, every one a pool 127 re-worded.
+- Every face still prints one honorific in every town: 553 midwives "Birth-Attendant"; 28 hospitallers "Infirmarian".
+- Untabled faces print as at the line.
+
+**F9, the two reds: GREEN.** `bar8People.test.js` and `resolveCrisisCast.test.js` at e0b8bb8fa: 22 of 22.
+
+**Q3, surfaces at e0b8bb8fa** (60 towns + 12 DM plants):
+- 1,791 cards: old title or old honorific beside a name 0.
+- Plants: the edit prints on every surface that prints titles; form 0, face 0.
+
+### D4. The mutants and the guards (each alone on a worktree at e0b8bb8fa, its files run, the file restored)
+
+**Killed:**
+| Mutant | What it changes | Killed by |
+|---|---|---|
+| M12 | the crisis holder (`stressInstitutionEffects.js:613`) reads `c.role` | the guard and the crisis-holder test |
+| M14 | the relevance score (`npcStructure.js:514`) reads `npc.role` | the guard only |
+| M15 | the defender test (`crisisCast.js:941`) reads `x.role` | the guard only |
+| MH | the healer slot (`crisisHooks.js:376`) without the door | `resolveCrisisCast` and the guard |
+| GC0 | a ninth classifier as `power.name.includes('Temple')` | the classifier guard |
+| GG0 | `cardDoor.js` reads `c.gender` | both gender tests |
+
+**SURVIVE:**
+- **GC1**, a ninth classifier `/temple/i.test(governing)` in `governanceAccount.js :: governanceAccountOf`.
+  - `governing` is `text(chain.power?.name)`, and the guard's name pattern has no `?.`.
+  - `power?.name` and its kind appear on 20 lines in 17 files of src.
+- **GC2**, the line 127-19 cured (`rulingStructure.js:588`) with its door removed.
+  - 6 files, 21 tests, all green.
+  - 14 births print that line.
+  - The twin page swaps the name after birth, so it cannot see a birth rule.
+- **GG1**, `seatKeeper.js` reading `c.gender` through a variable.
+  - 7 files, 42 tests, all green.
+  - The gender guard reads only the call's text, and the sex grid judges `cardHonorificOf` alone.
+
+### D5. The re-pointed pins
+
+None of the pins is weakened. Each one keeps its assertion against a re-measured value, a stored title, or a word the
+chair ruled.
+
+**Re-measured or re-picked:**
+- `dossierPhoneFloorAllViews`: 176→180 and 36→40, proved against the line's same seed.
+- `tailTies4Batch2`: re-picked from city-20 to city-26, a renamed government's re-deal.
+
+**Fixtures that gained the stored title the door reads:** the abbess, the lady and the reeve "the overseer".
+
+**Ruled words:**
+- `sessionMode` and `templeTithes`: "house of worship".
+- `faceHonorifics.test`: the titleless woman priest is "Priest" (127-15).
+
+**Finders through the same door as the product:** `bar8People` and `resolveCrisisCast`. MH shows the latter still kills
+the product's door.
+
+**Two to name:**
+- `goalSentencesOnceInTown` hashes goals after mapping 127's words back (`pre127`), so it no longer checks 127's own words.
+- `governmentMatchers127` lost its exact per-file "closed set" for a guard with the holes in D4.
+
+**Registers:**
+- factLayers: 15 lines one to one, banked 453 to 453, read by hand.
+- Lighting re-measured: +19 files, +7 parked.
+
+### NOT CHECKED in the delta
+
+- The whole suite (the shards').
+- First paint (+992 B claimed).
+- Edge functions.
+- A cold read of new words beyond the 8 pages of women priests and the 8 villages.
+- C/V births beyond the two corpora.

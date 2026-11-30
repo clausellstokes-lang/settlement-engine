@@ -1,0 +1,23 @@
+{
+ "pairs": 45,
+ "errors": [],
+ "differing": 1,
+ "byTab": {
+  "views Summary/Crisis": 1
+ },
+ "patterns": {
+  "views Summary/Crisis | B+ “N happens, someone will want paying for it.”": 1,
+  "views Summary/Crisis | B+ N, the watch captain": 1
+ },
+ "examples": [
+  {
+   "t": "V/dp-town-41",
+   "k": "views Summary/Crisis",
+   "onlyA": [],
+   "onlyB": [
+    "“Whatever happens, someone will want paying for it.”",
+    "Gisli Flokason, the watch captain"
+   ]
+  }
+ ]
+}
