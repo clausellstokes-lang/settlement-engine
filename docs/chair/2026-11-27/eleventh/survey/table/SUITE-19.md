@@ -141,6 +141,44 @@ Each mutant ran in a scratch tree on its case alone (`-t`), and each leaf was re
 | corpusEco STRUGGLING (r2r-thorp-23) | v6 loses `market` | red (it survived at r2r-thorp-17) |
 | corpusEco PROSPEROUS (r2s-indebted-city-120) | v1 loses `no place debt` | red (it survived at r2s-indebted-city-38) |
 
+### A, WIDENED (the chair's 00:55 UTC: 10 to 19): S-D U2's MOVED block, re-pointed by meaning
+
+The survey reader found nine of these cases stayed green with their cure off. Under point 124's id key those towns no longer drew the
+line at all, so `d !== line` held by itself.
+
+**The method.** Each of the nine moved to a town where, under the join's key, the UNCURED line IS drawn. The towns came from a scan of
+the 1,800 (C and V, every size, 0..149), once per line with its U2 cure taken off in a scratch tree:
+- `no place debt`;
+- also `no nothing laid by` where U2 excluded both (PROSPEROUS v1 and v3, WEALTHY v3).
+
+Each mutant ran on its case alone in a scratch tree, and each leaf was restored and cmp-checked afterwards.
+
+| case | the old town (did not bite) | the new town | the uncured line drawn there with the cure on / off | mutant |
+|---|---|---|---|---|
+| C1 v2 | C dp-thorp-113 | C dp-village-94 | C1 v1 / C1 v2 | red |
+| C1 v7 | C dp-village-21 | C dp-thorp-17 | C1 v1 / C1 v7 | red |
+| PROSPEROUS v1 | C dp-thorp-143 | C dp-thorp-5 | v6 / v1 | red |
+| PROSPEROUS v3 | C dp-thorp-14 | C dp-thorp-17 | v4 / v3 | red |
+| PROSPEROUS v3 (S-E-6) | C dp-village-94 (bites, kept) | the same | v6 / v3 | red |
+| PROSPEROUS v5 | C dp-thorp-113 | C dp-village-94 | v6 / v5 | red |
+| PROSPEROUS v7 | C dp-village-27 | C dp-village-94 | v6 / v7 | red |
+| WEALTHY v1 | V dp-city-126 | V dp-metropolis-121 (the only town of the 1,800) | v5 / v1 | red |
+| WEALTHY v3 | V dp-hamlet-130 | V dp-hamlet-118 | v4 / v3 | red |
+| WEALTHY v3 | V dp-village-133 | V dp-village-138 | v4 / v3 | red |
+
+With every cure on, the file is 64 of 64.
+
+**corpusEcoTailGuards (ruling 4).** Each row's mutant takes off what now holds the line:
+- for r2s-indebted-city-120, `no place debt` on v1, and the row's `why` names it;
+- for r2r-thorp-23, `market` on v6.
+
+### E, the atom line (the chair's 01:10 UTC, from the survey reader's mutants on d096fb351)
+
+The proof now also asserts that `atomHolds('crime wave', factsOf(share))` is true on a share that hides all it may, and false on the
+plant whose wave rests on hideable fields alone. Two mutants, each red (2 failed), with the clean tree 25 of 25:
+- **(b)** `crimeWaveStands` reads a hideable field: a wave needs `plotHooks`.
+- **(c)** `factsOf`'s `crimeWave` getter reads a hideable field: it needs the "coordinated" hook.
+
 ### B. The phone floor, and the guard's refusals
 
 - **The phone floor (272fe9b9c).** The note now gives the line's own text, "{settlement} earns a middling living, and what is left at
