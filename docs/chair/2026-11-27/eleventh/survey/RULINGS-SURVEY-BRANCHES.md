@@ -792,3 +792,6 @@ A memory kill at 03:15 touched no result. **The survey now waits ONLY on** the L
 - dossierStateProseProjection's mutant arm: 3,192 against the line's 3,183, where the pin is 3,182. That is the composeStateProse count of 3,192 the owner signed.
 - safetyReaderBytes: 3,172 moved surfaces against 3,174, the survey's page changes, within the signed goldens.
 **THE SURVEY STANDS FOR LANDING on every gate. It is HELD for one thing only: the owner's word on gzip +11 B / Brotli +21 B over his signature** (question 6, recommended yes). On his yes, `lane/join-2026-11-14` fast-forwards 8b450f0a5 -> 50dacb283, then the LANDINGS row, then CI by job name.
+
+## 04:41 UTC on 2026-11-30: THE SURVEY LANDED (point 126)
+On the owner's "Yes" to (6), `lane/join-2026-11-14` was fast-forwarded 8b450f0a5 -> 50dacb283 (170 commits, 212 files, +22,035 / -654), then the LANDINGS row at b340f50a0, pushed by a plain push with the hooks. The point number 126 was assigned by the chair at the landing; 125 stays Point 125, the range. TABLE and READER SURVEY JOIN are done. Voices, 124b and 124d were each told to merge b340f50a0 before their tips.

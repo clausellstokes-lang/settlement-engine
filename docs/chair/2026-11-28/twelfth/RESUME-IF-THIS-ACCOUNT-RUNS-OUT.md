@@ -116,3 +116,16 @@ All seats were idle at 16:43; the six that might hold unpushed work were told to
 | 124b | lane/stack-124-rename-wip-2026-11-28 | (R4 running) | RENAME-BUILD 3 (session_01ACmDYYgjD3RhSzQSNMVk38): excision cure, R4, merge 8b450f0a5, "TIP? 124b"; READER 124b |
 | LEAK | lane/ledger-leak-2026-11-28 | blocked | the owner's steps |
 The owner's answers are in `twelfth/OWNER-ANSWERS-2026-11-30.md`: K12 decided by the chair; the sizes signed; (5) filed. Still the owner's: (2) the leak steps, (4) the leak reader, (5) a frozen PDF and the rites the DM wrote.
+
+## UPDATE 04:41 UTC on 2026-11-30: every lane's tip
+| lane | branch | tip | next |
+|---|---|---|---|
+| THE LINE | lane/join-2026-11-14 | b340f50a0 (124c and the survey, point 126, landed) | CI by job name |
+| VOICES | lane/survey-voices-join-2026-11-30 | 943a984b2 (R3-6 to R3-8 cured) | the reader's sweep; merge b340f50a0; "JOIN TIP?"; READER VOICES 3 FINAL; shards |
+| 124b | lane/stack-124-rename-wip-2026-11-28 | b0df67792 + f4049080b (size signed) | the register commit; READER 124b FINAL; merge b340f50a0; "LAND TIP?"; shards |
+| 124d | lane/stack-124d-person-rename-2026-11-30 | (PERSON-RENAME session_01ACmDYZw3DdyN59Sr4LjCCr) | merge b340f50a0; "TIP? 124d"; a fresh Opus max reader |
+| LEAK, rebuilt | lane/ledger-leak-rebuild-2026-11-30 (from master) | LEDGER-LEAK REBUILD session_01ACmDYai5PH8mkzUzziS3nq | "TIP? ledger-leak"; a fresh Opus max reader; the owner's request, written and not done |
+| COLD-READ PILOT | lane/cold-read-pilot-2026-11-30 | session_01ACmDYWgrbrSafhRJyP8CWg (Opus max) | 5 towns, 5 configurations, 3 lenses; critique of the sheet |
+| HOOK-SLOTS DESIGN | lane/hook-slots-design-2026-11-30 | session_01ACmDYYKpNiyvcd6kRxHFVi (Opus high) | design only; the predicted reduction |
+| SAMENESS | lane/sameness-measure-2026-11-30 | c01d7d08d | done |
+Queued after the landings: the "How they deal" guard (a repair); the frozen PDF prints the DM's authored rites (decided; AUDIT-2.2 amended by its own door). The owner's order is unchanged: Point 125, the IDs, the cold read, the share veil.
