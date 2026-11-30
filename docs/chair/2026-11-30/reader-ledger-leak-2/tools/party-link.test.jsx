@@ -124,7 +124,7 @@ async function walk(container) {
 describe('the party link, by its own road', () => {
   const OUT = {};
   for (const i of TOWNS) {
-    for (const road of ['party link', 'gallery page (a marked share, the control)']) {
+    for (const road of ['party link', 'gallery page (a marked share, the control)', 'gallery page (a share exported BEFORE the veil: overrides {}, unmarked)']) {
       test(`r2-${i} ${road}`, async () => {
         installMatchMedia(false);
         mocks.store = store();
@@ -137,7 +137,7 @@ describe('the party link, by its own road', () => {
           if (name === 'get_gallery_dossier') {
             return road === 'party link'
               ? { data: [], error: null }
-              : { data: [{ id: 'g1', public_slug: 'slug', name: born.name, tier: born.tier, data: json(safe), gallery_share_dm: false, gallery_importable: false, gallery_member_overrides: writeShareVeil({}, [], undefined), gallery_tags: [] }], error: null };
+              : { data: [{ id: 'g1', public_slug: 'slug', name: born.name, tier: born.tier, data: json(safe), gallery_share_dm: false, gallery_importable: false, gallery_member_overrides: /unmarked/.test(road) ? {} : writeShareVeil({}, [], undefined), gallery_tags: [] }], error: null };
           }
           if (name === 'get_unlisted_dossier') return { data: { id: 'u1', name: born.name, tier: born.tier, slug: 'slug', unlisted: true, author_name: 'DM', dossier: json(safe) }, error: null };
           return { data: null, error: null };

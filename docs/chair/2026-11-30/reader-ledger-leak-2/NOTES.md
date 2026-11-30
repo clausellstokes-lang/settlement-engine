@@ -784,3 +784,30 @@ Against f0bbb6b49: 148 views, 16,496 lines; 8 lines gone, none new; 2 views diff
 (`Criminal Syndicate Revenue`, its `7%`, its sentence, its `Criminal` tag) and **r2-8279 (`Thieves' Guild Revenue`: S1 IS OFF
 THE PAGE)**. No new empty heading, no new hole; phone = desktop; edited: 0 marked originals printed, 377 lines of the DM's
 typed words, as before.
+
+## 13:21 UTC: THE BASELINE FOR 6h, BY THE TWO ROADS' OWN CODE (tools `map-member.test.jsx`, `party-link.test.jsx`; bff347e11, where 6h is not yet built)
+
+| the road (r2-8279: 2 houses hidden whole by default) | in the record that reaches the page | PRINTED |
+|---|---|---|
+| a shared campaign map: the real `fetchGalleryMap`, the real `CampaignWorldView`, the member chosen on the rail | 2 of 2 | both names (4 and 3 views), both descriptions; `Shadow Economy: 20% capture`; `Thieves' Guild Revenue` |
+| the same, r2-7696 (4 houses) | 4 of 4 | all four, with descriptions |
+| the party link | 2 of 2 | both, with descriptions |
+| the gallery page, a marked share | 0 | 0 |
+| **the gallery page, A SHARE EXPORTED BEFORE THE VEIL (`gallery_member_overrides` `{}`, no `$veil` key)** | **2 of 2** | **both, with descriptions** |
+
+- THE LAST ROW IS THE PRODUCT's OWN RULE, not a find: `galleryVeil.js :: readShareVeil`: "a share exported before the veil
+  existed … is projected exactly as before (no defaults are imposed on a page the owner already published)". But it means:
+  (1) LL-14 departs from that rule on two pages the owner already shared (rightly: there the server can never answer a
+  mark); (2) the chair's reason for LL-14 ("a DM who touched nothing is showing the thieves' guild while his curate screen
+  shows it closed") is equally true of EVERY public share older than the veil, until its owner opens Manage and saves;
+  (3) the note's "the page itself hides them" needs that exception, and the owner a count:
+  `select count(*) from public.settlements where is_public and not (gallery_member_overrides ? '$veil');`. Sent 13:22.
+- ONE THING TO HOLD 6h TO: `store/galleryImportMap.js` calls the same `fetchGalleryMap`. If the projection is put INSIDE
+  that fetch, an import of a shared map silently loses every default-hidden house of every member (the single import
+  carries them, and its screen says so). The probe records what the fetch returns for that reason.
+
+## 13:24 UTC: REGRESSION ON bff347e11, THE CHANNELS (tool `a1-channels.mjs`, `CURE=/home/user/cure2`, 96 edited towns, three roads)
+As on f0bbb6b49, figure for figure: on each of the nine default channels every entry bare, 0 `originalValue`, 0 `editedAt`,
+0 `value`, 0 marks in a ledger, 0 marks outside one; the owner's record, Revert, `full: true` and the DM share equal to
+master 96 of 96 on each road; unedited towns byte-equal 96 of 96 on five channels (a fresh share at rest 52 of 96: the
+other 44 hide a house).
