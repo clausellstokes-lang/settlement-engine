@@ -1160,3 +1160,12 @@ K12-S11: K12-S6 applied to the copy: the copy's edge sentences move by the edge'
 `npc2Name`) where it holds the person and no namesake; a goal on the person's own card moves; no matcher by name,
 no whole-word fallback; the remainder counted by home, expected near the record's 77. Then ONE tip, four shards,
 the reader's delta.
+
+## 18:45 UTC: `TIP? 124e` 47a15c909 (POWER-CASCADE); A READER AND FOUR SHARDS SEATED
+U1 (the doubling, with the AI copy): every power of C and V 0 wrong; neutral 6,678 byte-equal; the rename back
+byte for byte but 84 on V (the line's own "Military" said form, named). U2 (A): the tension follows; house labels
+and the Defense mark stand. U3: every power renamed, 0 of 600 towns re-deal (the line 449). Ruling 9's witness went
+to C dp-city-39, not dp-city-26 (the builder: dp-city-26 was green under both mutants): the reader judges it.
+Births 1,800 of 1,800 equal; first paint +275 B raw. Slip named by the builder: one docs commit during a push.
+SEATED: READER 124e (Opus, max; prompts/START-READER-124E.txt; pushes lane/reader-124e-2026-11-30) and four
+Sonnet shards LAND124E (prompts/SHARD-LAND124E-k.txt).
