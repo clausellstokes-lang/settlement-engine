@@ -1214,7 +1214,9 @@ export function applyNpcRenameToSettlement(settlement, oldName, newName, namesFr
   const selfIds = new Set((listOf(settlement.npcs) || []).filter((n) => isRecord(n) && isSameName(n.name, oldName) && typeof n.id === 'string').map((n) => /** @type {StoredRecord} */ (n).id));
   /** the rule of one goal of `npc`: the bare base first where the goal is keyed to the renamed person @param {StoredRecord} npc @param {string} which */
   const goalRuleOf = (npc, which) => {
-    const intent = isRecord(npc.goal) && isRecord(npc.goal.intent) ? npc.goal.intent[which] : null;
+    // the keyed intent at one vantage, read by its own key, never by a computed index (generators/people/goals.js :: the intent's convention)
+    const intents = isRecord(npc.goal) && isRecord(npc.goal.intent) ? npc.goal.intent : null;
+    const intent = intents ? (which === 'short' ? intents.short : which === 'long' ? intents.long : null) : null;
     const target = isRecord(intent) && isRecord(intent.target) ? intent.target : null;
     return bare && sentence && target && target.kind === 'npc' && selfIds.has(target.id) ? (/** @type {unknown} */ v) => sentence(bare(v)) : sentence;
   };
