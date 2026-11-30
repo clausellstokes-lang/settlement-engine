@@ -1,4 +1,4 @@
-# CULTURE-TITLES 2: STATE at 15:09 UTC on 2026-11-30 (`date -u`). AT THE TIP: TIP-127.md
+# CULTURE-TITLES 2: STATE at 16:21 UTC on 2026-11-30 (`date -u`). AT THE TIP: TIP-127.md
 
 Every ruling, verbatim: RULINGS-127.md (beside this file).
 
@@ -15,9 +15,9 @@ Every ruling, verbatim: RULINGS-127.md (beside this file).
 - **127-10:** the three forms banked on their proof (4bb7f2588): 1,620 cards, 0 exceptions. The walker went green then.
 - **U6b (k1), 127-11 (bf9ea0064):** births move exactly the 45 towns holding a name, 1,755 byte-equal; receipts coherent 45/45; doors and matchers tested with mutants; 14 pins re-pointed; edge src test.
 
-## AT THE TIP (15:09)
-- 127-12 banked (9d802b1cb). The line 08bbea4e7 merged (84707b798). The presider fix at the merge (fa9b574c5). Arm B walks the voices (5cff62226).
-- Every check and figure is in TIP-127.md. Sent: `TIP? 127 <sha>`. NEXT: the chair's word.
+## AT THE TIP (after 127-13)
+- Reader 127's stopper is cured (5b63779f7, 7a257c90f): eight name classifiers and the voices' card key read through ONE door. The guard and the twin page test hold it; births move only inside the 45; first paint is +957 B.
+- One `TIP? 127 <sha>` sent with the delta table (TIP-127.md, last section). NEXT: the chair's word. Do no work until a finding arrives.
 
 ## LESSONS (by the chair's order)
 - 127-10: the presumed-things door's `--check` (`node scripts/presumed-things-door.mjs --check`) runs at EVERY unit that adds a literal of three words or more. U3 added four fresh hits unseen, because I had not run it.
