@@ -103,3 +103,16 @@ All seats were idle at 16:43; the six that might hold unpushed work were told to
 | POINT 125 | lane/range-build-2026-11-29 | 7dc8d2663 | R1's eight lines in; builder at its context stop | a FRESH builder from STATE.md; the words reader (STOPPED by the Fable limit, 52 of 288) |
 | THE IDS | lane/ids-design-2026-11-29 | 54fa60fd9 | design FINAL (A4) | the build after 124b lands |
 | NOT STARTED | — | — | cold read of 20 towns; the share veil last | in the owner's order |
+
+## UPDATE 02:28 UTC on 2026-11-30: every lane's tip
+
+| lane | branch | tip | next |
+|---|---|---|---|
+| THE LINE | lane/join-2026-11-14 | 8b450f0a5 (124c landed) | CI run 46340699572, to be read by job name |
+| 124c | (landed) | 4dfc6c1cd | done |
+| 124d (K12, the town's rule) | lane/stack-124d-person-rename-2026-11-30 | from 8b450f0a5 | PERSON-RENAME session_01ACmDYZw3DdyN59Sr4LjCCr builds, then "TIP? 124d", then a fresh Opus max reader |
+| SURVEY | lane/survey-table-wip-2026-11-28 | df4a0d3b9 | READER SURVEY JOIN (session_01ACmDYavXUsdsxS1ZYQT4Zz) FINAL; TABLE (session_01ACmDYZQfbWcu4j2RvRJtoc) re-joins 8b450f0a5; shards; land |
+| VOICES | lane/survey-voices-join-2026-11-30 | 0d6e4c925 (R3-6 cured) | READER VOICES 3 (session_01ACmDYaZN1imAABbkkQ5FU7) sweep and FINAL; VOICES-ENGINE (session_01ACmDYYnfA8jrC3qc1vFqvV) re-joins 8b450f0a5; shards; land |
+| 124b | lane/stack-124-rename-wip-2026-11-28 | (R4 running) | RENAME-BUILD 3 (session_01ACmDYYgjD3RhSzQSNMVk38): excision cure, R4, merge 8b450f0a5, "TIP? 124b"; READER 124b |
+| LEAK | lane/ledger-leak-2026-11-28 | blocked | the owner's steps |
+The owner's answers are in `twelfth/OWNER-ANSWERS-2026-11-30.md`: K12 decided by the chair; the sizes signed; (5) filed. Still the owner's: (2) the leak steps, (4) the leak reader, (5) a frozen PDF and the rites the DM wrote.
