@@ -795,3 +795,8 @@ A memory kill at 03:15 touched no result. **The survey now waits ONLY on** the L
 
 ## 04:41 UTC on 2026-11-30: THE SURVEY LANDED (point 126)
 On the owner's "Yes" to (6), `lane/join-2026-11-14` was fast-forwarded 8b450f0a5 -> 50dacb283 (170 commits, 212 files, +22,035 / -654), then the LANDINGS row at b340f50a0, pushed by a plain push with the hooks. The point number 126 was assigned by the chair at the landing; 125 stays Point 125, the range. TABLE and READER SURVEY JOIN are done. Voices, 124b and 124d were each told to merge b340f50a0 before their tips.
+
+**05:41 UTC on 2026-11-30: CI READ BY JOB NAME, run 46354710631 at b340f50a0 against run 46340699572 at 8b450f0a5 (CONFIRMED from the jobs list).**
+- **Failing on both, the same five:** Coverage floors; Golden master under tr_TR + Chatham TZ; Gate / build and dist; Gate / test ratchet; Validate, test, build.
+- **Passing on both:** lint; type ratchets; validation; the Deno edge tests; Chromium end-to-end; browser performance; ratchet shards 1 to 6.
+**No job newly fails at the survey's landing.**
