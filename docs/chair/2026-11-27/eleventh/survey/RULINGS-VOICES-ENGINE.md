@@ -639,3 +639,12 @@ rawColorLiteral 1,201 of 1,200 ((13)-c's '#8b6a1a', 3feb54ee9), the lighting wal
 uses the file's own `powerAccent('ruler')`, which is '#8b6a1a'; exactly 1,200 again, the ceiling not raised; renders rgb(139, 106, 26)); 55208466b (the lighting census
 re-taken once, 32,222 to 32,228; the +6 explained, including a looped `it` that had parked powerStrata.test, cured straight-line in c40be40e7, collected in 6151a1e05).
 `tests/lint` whole at 6151a1e05: 3 files red, the line's three only (the builder's run). READER VOICES 3 judges it in its FINAL.
+
+## READER VOICES 3's FINAL — 00:07 UTC on 2026-11-30: VOICES STANDS IF (1) TO (3) (on 6d8ce6472; notes at 18156318e, §15)
+CONFIRMED: births and stamps equal the base on 1,800; every move explained by its commit; one band on every view (chip = sentence glance = seat card, six views, 1,800);
+finding 17 0 | 0; chain attack 37,109 plants, 0 outside; 85 mutants each red but 14 equivalent; `tests/lint` whole at 7b4c92f1e: only the line's three. READER VOICES 2's 17: 1-6 cured,
+7 cause cured (figures stale), 8 moot, 9 cured, 10 and 16 open (readings), 11 four red plus R3-4, 12-15 and 17 cured.
+RULED: (1) R3-4's six cases with their mutants red; (2) the join with the line 45e4e1f93 (K1b re-deals voices on 882 | 888 of 900 pages; the planner's rules hold there by the reader's
+scratch merge; V-4 (F)'s premise re-pointed; measures and the owner's sample re-taken); whichever of voices and survey lands first, the other re-joins once; (3) `cardsOf.js`'s
+head figures. Readings to the prerelease list: R3-2 the roster's "Contests the seat" beside "none does" (C 66 | V 112); a signature saying the role twice (42 quotes); 4 vacant pages
+pairing "nobody's in charge" with "They give orders". NOT CHECKED by the reader: the PDF's variants, a real browser, played worlds, the whole suite.
