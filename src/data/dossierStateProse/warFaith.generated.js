@@ -1160,7 +1160,8 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
-            "institution: granary"
+            "institution: granary",
+            "stores: < 3"
           ],
           "text": "The granary stands lighter than it should at {settlement}, and the lightness is the bill of the war, still being settled.",
           "slots": [

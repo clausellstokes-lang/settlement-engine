@@ -262,10 +262,11 @@ describe('stores are what the place can lay by', () => {
  */
 describe('the guard assessment says what the place can pay for its hired force', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
-  /** The declared originals whose needs name the prosperity atom. */
+  /** The declared originals that declare the purse's atoms. RE-PINNED by S-D (the chair's ruling of 13:45 UTC): the purse lines
+   * declare the Economic Survival band's atoms (`nothing laid by`, `deep reserves`), the reader they always had, not the rung. */
   const upkeepLines = () => Object.values(SAFETY_LINE_SIBLINGS)
     .map((set) => set[0])
-    .filter((line) => line.needs.some((atom) => atom.startsWith('prosperity:')));
+    .filter((line) => atomsOf(declarationOf(line)).some((atom) => /nothing laid by|deep reserves/.test(atom)));
 
   test('RED-FIRST: the hired lines are declared, each with its twin, by the prosperity atom', () => {
     const lines = upkeepLines();
@@ -279,11 +280,12 @@ describe('the guard assessment says what the place can pay for its hired force',
   test('a hired company and no standing guard: the paid line at Moderate, the short line at Poor, today\'s line unanswered', () => {
     const roster = [{ name: 'Mercenary company', category: 'Defense' }, { name: 'Town hall', category: 'Government' }];
     const today = generateSafetyProfile({ priorityMilitary: 60, priorityEconomy: 60 }, 'town', roster).guardEffectivenessDesc;
-    const lineOf = (atom) => upkeepLines().find((line) => line.needs.includes(atom));
-    expect(keptGuardLine(today, roster, 'Moderate').startsWith(lineOf('prosperity: ≥ moderate').text)).toBe(true);
-    expect(keptGuardLine(today, roster, 'Poor').startsWith(lineOf('prosperity: ≤ poor').text)).toBe(true);
-    expect(keptGuardLine(today, roster, 'Wealthy').startsWith(lineOf('prosperity: ≥ moderate').text)).toBe(true);
-    const twin = Object.values(SAFETY_LINE_SIBLINGS).find((set) => set[0] === lineOf('prosperity: ≤ poor'))[1].text;
+    // RE-PINNED by S-D: found by the band's atoms (the purse words read back to their bands: Moderate, Wealthy not short; Poor short)
+    const lineOf = (atom) => upkeepLines().find((line) => atomsOf(declarationOf(line)).includes(atom));
+    expect(keptGuardLine(today, roster, 'Moderate').startsWith(lineOf('no nothing laid by').text)).toBe(true);
+    expect(keptGuardLine(today, roster, 'Poor').startsWith(lineOf('nothing laid by').text)).toBe(true);
+    expect(keptGuardLine(today, roster, 'Wealthy').startsWith(lineOf('no nothing laid by').text)).toBe(true);
+    const twin = Object.values(SAFETY_LINE_SIBLINGS).find((set) => set[0] === lineOf('nothing laid by'))[1].text;
     expect(today.startsWith(twin), 'anchored: the safety writer printed today\'s lead').toBe(true);
   });
 
@@ -313,9 +315,10 @@ describe('the guard assessment says what the place can pay for its hired force',
  */
 describe('under a famine or a siege, the hired lines read the label that speaks for pay', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
-  /** The purse lines: declared originals needing a `prosperity: ≤ …` atom. */
+  /** The purse lines: declared originals that say the purse is short or bounded. RE-PINNED by S-D: `nothing laid by` (short)
+   * or `no deep reserves` (as far as the purse runs), the band's atoms, where they read `prosperity: ≤ …`. */
   const purseLines = () => Object.values(SAFETY_LINE_SIBLINGS).map((set) => set[0])
-    .filter((line) => line.needs.some((atom) => atom.startsWith('prosperity: ≤')));
+    .filter((line) => atomsOf(declarationOf(line)).some((atom) => atom === 'nothing laid by' || atom === 'no deep reserves'));
 
   test('RED-FIRST: no hired line is declared on a crisis, and every purse line on what the place can buy', () => {
     const crisisDeclared = Object.values(SAFETY_LINE_SIBLINGS).map((set) => set[0])
@@ -365,14 +368,15 @@ describe('under a famine or a siege, the hired lines read the label that speaks 
  */
 describe('the charter hall says whether the town can pay its bounties (F7)', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
+  // RE-PINNED by S-D: found by the band's atoms (short: `nothing laid by`; as far as the purse runs: `no deep reserves`)
   const charterLine = (/** @type {string} */ atom) => Object.values(SAFETY_LINE_SIBLINGS).map((set) => set[0])
-    .find((line) => /charter hall/.test(line.text) && line.needs.includes(atom));
+    .find((line) => /charter hall/.test(line.text) && atomsOf(declarationOf(line)).includes(atom));
 
   test('RED-FIRST: a Poor charter town and a Comfortable one print different purse lines, each its own declared line', () => {
     const charter = [{ name: "Adventurers' charter hall", category: 'Defense' }, { name: 'Town hall', category: 'Government' }];
     const today = generateSafetyProfile({ priorityMilitary: 60, priorityEconomy: 60 }, 'village', charter).guardEffectivenessDesc;
-    const short = charterLine('prosperity: ≤ poor');
-    const purse = charterLine('prosperity: ≤ comfortable');
+    const short = charterLine('nothing laid by');
+    const purse = charterLine('no deep reserves');
     expect(short, 'the short line is declared').toBeDefined();
     expect(purse, 'anchored: the purse line is declared').toBeDefined();
     for (const label of ['Poor', 'Struggling', 'Subsistence']) expect(keptGuardLine(today, charter, label), label).toContain(short.text);
@@ -388,6 +392,40 @@ describe('the charter hall says whether the town can pay its bounties (F7)', () 
   test('agree-village-28 (Poor in ordinary years, a charter hall and no standing guard) prints the short line', () => {
     const s = born('agree-village-28');
     expect(s.economicState.prosperityStanding).toBe('Poor');
-    expect(s.economicState.safetyProfile.guardEffectivenessDesc).toContain(charterLine('prosperity: ≤ poor')?.text);
+    expect(s.economicState.safetyProfile.guardEffectivenessDesc).toContain(charterLine('nothing laid by')?.text);
+  });
+});
+
+/**
+ * SURVEY S-D, THE PROSPERITY FAMILY (the eleventh chair's ruling of 13:45 UTC on `survey/table/S-D-PROSPERITY.md`: "A LINE
+ * DECLARES THE ATOM ITS READER ACTUALLY READS"). The purse lines are answered by the Economic Survival band (COHERENCE-UPKEEP-6,
+ * ruling A: the caller hands the band), never the prosperity rung, so they DECLARE the band's atoms: the two short lines
+ * `nothing laid by` (the row Weak or Critical), the paid line `no nothing laid by`, and the two "as far as the purse runs" lines
+ * `no deep reserves` (the row not Strong; `deep reserves`, the new word for the band at Strong, on the owner's veto list).
+ * RED FIRST: the lines declared the rung's words, and the band beat the label only through the purse word.
+ */
+describe('S-D PROSPERITY: the purse lines declare the Economic Survival atoms their reader reads', () => {
+  const firsts = () => Object.values(SAFETY_LINE_SIBLINGS).map((set) => set[0]);
+  const byText = (/** @type {RegExp} */ re) => firsts().find((line) => re.test(line.text));
+  test('each purse line declares the survival atom, and none the prosperity rung', () => {
+    // the survival atoms only (a pair also names the house its branch guarantees: `mercenary`, `garrison`)
+    const decl = (/** @type {any} */ l) => (l ? atomsOf(declarationOf(l)).filter((x) => /nothing laid by|deep reserves/.test(x)) : null);
+    const got = [/coin to keep it runs short/, /coin for bounties runs short/, /paid to keep the peace/, /as far as the purse runs/, /when the purse allows/]
+      .map((re) => { const l = byText(re); return [re.source, decl(l), decl(Object.values(SAFETY_LINE_SIBLINGS).find((s) => s[0] === l)?.[1])]; });
+    expect(got).toEqual([
+      ['coin to keep it runs short', ['nothing laid by'], ['no nothing laid by']],
+      ['coin for bounties runs short', ['nothing laid by'], ['no nothing laid by']],
+      ['paid to keep the peace', ['no nothing laid by'], ['nothing laid by']],
+      ['as far as the purse runs', ['no deep reserves'], ['deep reserves']],
+      ['when the purse allows', ['no deep reserves'], ['deep reserves']],
+    ]);
+    expect(firsts().filter((l) => atomsOf(declarationOf(l)).some((a) => a.startsWith('prosperity:')) && /purse|coin|hired company/.test(l.text)).map((l) => l.text)).toEqual([]);
+  });
+  test('the band answers them, whatever the purse word: Weak with a Wealthy word is short, Strong with a Poor word is not', () => {
+    const charter = [{ name: "Adventurers' charter hall", category: 'Defense' }, { name: 'Town hall', category: 'Government' }];
+    const today = generateSafetyProfile({ priorityMilitary: 60, priorityEconomy: 60 }, 'village', charter).guardEffectivenessDesc;
+    expect(keptGuardLine(today, charter, 'Wealthy', { survivalBand: 'WEAK' })).toContain('the coin for bounties runs short');
+    expect(keptGuardLine(today, charter, 'Poor', { survivalBand: 'STRONG' })).toBe(today);
+    expect(keptGuardLine(today, charter, 'Poor', { survivalBand: 'ADEQUATE' })).toContain('as far as the purse runs');
   });
 });

@@ -1,0 +1,5 @@
+#!/bin/sh
+S=/tmp/claude-0/-home-user-settlement-engine/12d93b49-f9e2-534a-b80d-e72550c99cb7/scratchpad
+for P in C V; do rm -f $S/out/se3a-$P.jsonl; for FROM in 0 300 600; do TO=$((FROM + 300)); echo "$(date -u +%T) se3a $P $FROM..$TO"
+  nice -n 10 node --max-old-space-size=3072 $S/tools/boot.mjs /home/user/settlement-engine $S/bundle-se3a.mjs $S/tools/plan-$P.json $S/out/se3a-$P.jsonl $FROM $TO noshare || exit 3; done; done
+echo done

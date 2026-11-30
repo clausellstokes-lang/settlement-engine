@@ -338,15 +338,19 @@ const NO_STABLE_AUTHORITY_SENTENCES = Object.freeze([
  * two sentences are trimmed, recognised WHOLE (`NO_STABLE_AUTHORITY_SENTENCES`, the generator's wording spelled by pattern;
  * RULING CURE-118-7 (6c)); any other text, an owner's own line among it, is returned as written. The function needs to know neither who wrote
  * the line nor which page prints it: the owner's view and the shared page run the same text through the same test.
+ * S-D-Y1-e: a DM's own line (`display/ownWords.js :: isOwnWords`, by the audience its caller states) is returned as written.
  * @param {string | null} line the line as printed (`defenseDisplay.js :: deriveSafetyLine`)
  * @param {unknown} record
+ * @param {{ audience?: 'owner' | 'reader' }} [options]
  * @returns {string | null}
  */
-export function safetyLineSaidOnce(line, record) {
+export function safetyLineSaidOnce(line, record, options = {}) {
   if (typeof line !== 'string') return line;
+  if (isOwnWords(record, 'economicState.safetyProfile.safetyDesc', options.audience)) return line;
   const stability = /** @type {{ powerStructure?: { stability?: unknown } } | null} */ (record)?.powerStructure?.stability;
   if (!/no stable governing authority/i.test(String(stability ?? ''))) return line;
   let out = line;
   for (const re of NO_STABLE_AUTHORITY_SENTENCES) out = out.replace(re, (_, /** @type {string} */ rest) => rest[0].toUpperCase() + rest.slice(1));
   return out;
 }
+import { isOwnWords } from './ownWords.js'; // S-D-Y1-e: a DM's own words are never trimmed; at the END, so no cited line moves

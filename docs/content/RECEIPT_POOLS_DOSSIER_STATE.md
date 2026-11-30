@@ -811,12 +811,12 @@ the access.
 
 **COMBINATION C1: a high rung on a working approach** {crisis-scoped}
 1. `[visitor]` A {complexity} keeps everyone at {settlement} busy. Nobody here is waiting for work.
-2. `[ledger · crisis: any · no crisis: indebted]` {settlement} lives on a {complexity} and ends each year with money to spare.
+2. `[ledger · crisis: any · no place debt]` {settlement} lives on a {complexity} and ends each year with money to spare.
 3. `[street · no hunger]` Nobody here talks about the price of bread. The town is well off, and the talk is about what to build next.
 4. `[ledger · crisis: indebted]` {settlement} earns well, but much of what it earns goes to the outside power it owes.
 5. `[counterforce · crisis: any · no crisis: indebted]` {settlement} is neither out of the way nor poor: its approach serves it, and the place does well on it.
 6. `[threshold · crisis: any · no crisis: indebted]` {settlement} does well enough that a lean year would cost it comfort, not bread.
-7. `[unfolding · crisis: any · no crisis: indebted]` {settlement} goes on doing well, and nobody there counts the margin closely.
+7. `[unfolding · crisis: any · no place debt]` {settlement} goes on doing well, and nobody there counts the margin closely.
 
 **COMBINATION C2: a high rung on a narrow approach (`isolated` / `mountain_pass`)**
 1. `[visitor · stores: >= 6]` {settlement} is richer than its road suggests. Nothing reaches it easily, yet its stores are deep and its halls are finished.
@@ -824,9 +824,11 @@ the access.
 3. `[counterforce · colour]` A narrow way in has not kept {settlement} poor. Little comes in by the road, and the people there are comfortable all the same.
 
 **COMBINATION C3: the middle rungs** {crisis-scoped}
-1. `[street · crisis: any]` With a little left over each year, {settlement} gets by on a {complexity}, and every year people argue over how to spend it.
-2. `[ledger]` {settlement} pays its way from year to year, and nobody here calls the town poor.
+1. `[street · crisis: any · no place debt]` With a little left over each year, {settlement} gets by on a {complexity}, and every year people argue over how to spend it.
+2. `[ledger · no place debt]` {settlement} pays its way from year to year, and nobody here calls the town poor.
 3. `[visitor · no crisis · market]` Nothing about {settlement} looks rich or poor: the {access} is busy enough, the market is open, and nobody is building or selling up.
+4. `[ledger · crisis: any · place debt]` {settlement} is neither rich nor poor, but it owes money, and the debt takes what a good year leaves over.
+5. `[street · crisis: any · place debt]` {settlement} earns a middling living, and what is left at the year's end goes to pay what it owes.
 
 **COMBINATION C4: a low rung on a working approach**
 1. `[ledger · no crisis: under_siege · no crisis: plague_onset]` {settlement} sits on its {access} and stays poor all the same.
@@ -1240,7 +1242,7 @@ contradict** it (R-DST-C).
 2. `[ledger · colour]` The town never quite makes ends meet. Every month something it needs waits for money that does not come.
 3. `[visitor · market · no crisis: hunger]` The shortage at {settlement} shows in small things: a repair not made, a stall not restocked, a hall not heated.
 4. `[local · colour]` Families in {settlement} mend what they have and put off buying anything new.
-5. `[official · colour]` Whoever keeps {settlement}'s purse pays the most pressing debt each month and lets the rest wait.
+5. `[official · place debt]` Whoever keeps {settlement}'s purse pays the most pressing debt each month and lets the rest wait.
 6. `[trade · market]` Sellers at {settlement} give credit more often than they would like, and are paid late.
 7. `[newcomer · colour]` A newcomer to {settlement} soon learns that most people here are owed money and owe some too.
 
@@ -1253,30 +1255,35 @@ contradict** it (R-DST-C).
 6. `[ledger · crisis: any · food: ≥ secure · need not brought in: any]` {settlement} feeds itself and has nothing to spare. Some of what its work needs does not reach it, and there is no line for anything else.
 
 **MODERATE** — *steady, thin margin* {crisis-scoped}
-1. `[ledger · crisis: any]` {settlement}'s treasury takes in a little more than it pays out each year. It is enough, and no more.
+1. `[ledger · crisis: any · no place debt]` {settlement}'s treasury takes in a little more than it pays out each year. It is enough, and no more.
 2. `[street · no crisis]` Money at {settlement} is neither comfortable nor tight, and that is what people here expect of it.
-3. `[visitor · no crisis]` Nothing about {settlement}'s condition asks to be remarked on. The town pays its own way and has a little in hand.
-4. `[visitor · crisis · crisis: any]` {settlement}'s accounts still balance, and that is the one thing about the town the crisis has not yet reached.
+3. `[visitor · no crisis · no place debt · no nothing laid by]` Nothing about {settlement}'s condition asks to be remarked on. The town pays its own way and has a little in hand.
+4. `[visitor · crisis · crisis: any · no place debt]` {settlement}'s accounts still balance, and that is the one thing about the town the crisis has not yet reached.
+5. `[ledger · crisis: any · place debt]` {settlement}'s treasury meets the year's costs. It does not meet the debt.
 
 **COMFORTABLE** — *reliable surplus, reserves exist*
-1. `[ledger · no crisis: indebted]` {settlement}'s purse closes every year ahead. The margin is not large but it is dependable, and there is money laid by behind it.
-2. `[street · colour]` People here put things by, and can. That is the difference between this town and a poorer one.
+1. `[ledger · no crisis: indebted · no place debt · no nothing laid by]` {settlement}'s purse closes every year ahead. The margin is not large but it is dependable, and there is money laid by behind it.
+2. `[street · no place debt · no nothing laid by]` People here put things by, and can. That is the difference between this town and a poorer one.
 3. `[visitor · food: ≥ secure · stores: ≥ 3]` The town is plainly comfortable. The buildings are finished rather than patched, and the stores are more than the season needs.
 4. `[visitor · food: ≥ secure · stores: < 3]` The town is plainly comfortable. Its buildings are well kept, though nobody here keeps more in store than the coming season needs.
+5. `[visitor · place debt]` The town is comfortable to look at, and it owes money all the same.
+6. `[street · nothing laid by]` The town lives comfortably from year to year, with no money set aside for a bad one.
 
 **PROSPEROUS** — *surplus funds institutions and defenses*
-1. `[ledger · no crisis: indebted]` {settlement} has money to spend, and spends it on the town's buildings and their upkeep.
+1. `[ledger · no place debt · no nothing laid by]` {settlement} has money to spend, and spends it on the town's buildings and their upkeep.
 2. `[visitor · walls]` {settlement} is visibly well off. The halls, the walls and the roads are all better than a town this size strictly requires.
-3. `[street · colour]` There is money here and it goes into the town. Nobody argues about whether a thing can be afforded, only about whether it should be done.
+3. `[street · no place debt · no nothing laid by]` There is money here and it goes into the town. Nobody argues about whether a thing can be afforded, only about whether it should be done.
 4. `[visitor · no walls]` {settlement} is visibly well off. The halls, the houses and the roads are all better than a town this size strictly requires.
-5. `[counterforce · colour]` Nothing at {settlement} is left to fall into disrepair for want of money.
+5. `[counterforce · no place debt · no nothing laid by]` Nothing at {settlement} is left to fall into disrepair for want of money.
 6. `[threshold · colour]` {settlement} is well past getting by and short of the deepest wealth: it spends freely on itself, and keeps no great hoard.
-7. `[unfolding · colour]` Money keeps going into what {settlement} has built, and the upkeep never waits on it.
+7. `[unfolding · no place debt · no nothing laid by]` Money keeps going into what {settlement} has built, and the upkeep never waits on it.
 
 **WEALTHY** — *reserves deep enough to outlast most crises* {crisis-scoped}
-1. `[ledger · crisis: any · stores: ≥ 3]` {settlement} has reserves deep enough to ride out most of what could happen to it.
+1. `[ledger · crisis: any · stores: ≥ 3 · no place debt · no nothing laid by]` {settlement} has reserves deep enough to ride out most of what could happen to it.
 2. `[visitor · gate · market · crisis: any]` The wealth here is not the kind a stranger has to look for. It is in the scale of everything at once: the gates, the halls, the goods on ordinary stalls.
-3. `[street]` The town is rich and behaves like it. What would be a crisis elsewhere is an expense here.
+3. `[street · no place debt · no nothing laid by]` The town is rich and behaves like it. What would be a crisis elsewhere is an expense here.
+4. `[street · crisis: any · nothing laid by]` {settlement} is rich, and spends what it has as fast as it comes in.
+5. `[ledger · crisis: any · place debt]` {settlement} is wealthy, but it owes a great deal.
 
 **FOOD AND PROSPERITY: hunger holds the town down** *(the coupled food field `foodSecurity.prosperityMod`, type cap: the one cause this block may join, said in its own pool)*
 1. `[ledger · colour]` Food is what holds {settlement} back. However its trades do, the town cannot grow richer while it cannot feed itself.
@@ -3040,19 +3047,20 @@ supplies the ancestry.
 7. `[ledger]` {settlement} spends nothing on judgement: it pays no one to hear a case and keeps nowhere to hold an offender.
 
 **`Economic Survival`: `STRONG`**
-1. `[ledger · no crisis: debt · no crisis: famine · prosperity: ≥ moderate]` {settlement}'s accounts have money in hand: the town can buy what a bad season needs without going begging.
+1. `[ledger · no crisis: debt · no crisis: famine · prosperity: ≥ moderate · no place debt]` {settlement}'s accounts have money in hand: the town can buy what a bad season needs without going begging.
 2. `[street · no crisis]` The town could go through a bad season with its arrangements intact, and the people who would have to be paid through one know it.
-3. `[counterforce · crisis · no crisis: debt · no crisis: occupied]` {settlement} had money laid by before this trouble began, and the trouble is still being paid for from it.
-4. `[ledger · crisis: famine]` The famine is costing the town dearly, and the town is paying: its money is going on food, and so far there is money enough.
+3. `[counterforce · crisis · no crisis: debt · no crisis: occupied · no place debt]` {settlement} had money laid by before this trouble began, and the trouble is still being paid for from it.
+4. `[ledger · crisis: famine · no place debt]` The famine is costing the town dearly, and the town is paying: its money is going on food, and so far there is money enough.
 5. `[ledger · crisis: debt]` The debt takes much of what {settlement} earns, but what is left still keeps the town's own business running.
 6. `[street · crisis: debt]` People in {settlement} complain of what the creditor takes, but the town still meets its payments.
 7. `[unfolding · crisis: debt]` {settlement} cannot pay off what it owes, but it can carry the debt, and for now it does.
-8. `[street · no crisis · food: ≥ secure]` Nobody in {settlement} lies awake over a lean year: there is enough in hand to see the town through one.
-9. `[ledger · crisis · no crisis: debt · no crisis: famine · no crisis: occupied · prosperity: ≥ poor]` Whatever the present trouble costs {settlement}, the town is paying it from money it had put by.
-10. `[street · crisis: famine]` Hunger has come to the town, but its money has not run out: what food can be bought, it buys.
-11. `[visitor · crisis: famine]` Food is dear and hard to find here, but whatever food reaches the town is bought: the money is there for it.
-12. `[street · crisis · no crisis: debt · no crisis: famine · no crisis: occupied]` The town went into this trouble with money in hand, and so far the money has held.
-13. `[ledger · crisis: occupied]` {settlement} had money laid by when the occupiers came; what the town earns now goes to them.
+8. `[street · no crisis · food: ≥ secure · no place debt]` Nobody in {settlement} lies awake over a lean year: there is enough in hand to see the town through one.
+9. `[ledger · crisis · no crisis: debt · no crisis: famine · no crisis: occupied · prosperity: ≥ poor · no place debt]` Whatever the present trouble costs {settlement}, the town is paying it from money it had put by.
+10. `[street · crisis: famine · no place debt]` Hunger has come to the town, but its money has not run out: what food can be bought, it buys.
+11. `[visitor · crisis: famine · no place debt]` Food is dear and hard to find here, but whatever food reaches the town is bought: the money is there for it.
+12. `[street · crisis · no crisis: debt · no crisis: famine · no crisis: occupied · no place debt]` The town went into this trouble with money in hand, and so far the money has held.
+13. `[ledger · crisis: occupied · no place debt]` {settlement} had money laid by when the occupiers came; what the town earns now goes to them.
+14. `[ledger · no crisis: indebted · place debt]` {settlement} has money in hand, but it is owed elsewhere: a hard season and the debt would have to be met from the same purse.
 
 **`Economic Survival`: `ADEQUATE`** {colour}
 1. `[ledger]` {settlement} can fund a short crisis. A long one begins eating reserves within a few months, and the reserves are not deep enough to hide that from anybody.
@@ -3171,19 +3179,20 @@ reading rather than a settled one.
 **PDF PARITY:** parity.
 
 **`Very Safe`** {crisis-scoped}
-1. `[street · watch · crisis: any · no crisis: threat, unrest]` Nothing much happens to people at {settlement}. The watch is heavier than anything working against it, by a margin the town does not have to think about.
-2. `[visitor · crisis: any · no crisis: threat, unrest]` You can walk {settlement} at any hour without trouble, and the people who live there do the same without a second thought.
-3. `[ledger · guardPresence · court or gaol · crisis: any]` The town's record of crimes at {settlement} is short: enforcement far outweighs the criminals, and there is little to write down.
-4. `[counterforce · watch · crisis: any]` There is money at {settlement} and chances to take it, but no gang has formed: the watch is too strong to be worth crossing.
-5. `[ledger · no guardPresence · court or gaol · crisis: any]` The town's record of crimes at {settlement} is short: there is little crime to write down, and neighbours settle what there is between themselves.
+1. `[street · watch · crisis: any · no crisis: threat, unrest · no crime wave]` Nothing much happens to people at {settlement}. The watch is heavier than anything working against it, by a margin the town does not have to think about.
+2. `[visitor · crisis: any · no crisis: threat, unrest · no crime wave]` You can walk {settlement} at any hour without trouble, and the people who live there do the same without a second thought.
+3. `[ledger · guardPresence · court or gaol · crisis: any · no crime wave]` The town's record of crimes at {settlement} is short: enforcement far outweighs the criminals, and there is little to write down.
+4. `[counterforce · watch · crisis: any · no organised crime · no crime wave]` There is money at {settlement} and chances to take it, but no gang has formed: the watch is too strong to be worth crossing.
+5. `[ledger · no guardPresence · court or gaol · crisis: any · no crime wave]` The town's record of crimes at {settlement} is short: there is little crime to write down, and neighbours settle what there is between themselves.
 6. `[street · tier: ≤ village · no crime wave · crisis: any · no crisis: threat, unrest]` What trouble {settlement} sees is mostly quarrels, and they seldom outlast the week.
 7. `[ledger · no watch · crisis: any · no crisis: threat, unrest]` {settlement} has no watch; its neighbours notice anything out of place, and are quick to say so.
+8. `[ledger · crime wave · crisis: any]` {settlement} is still a safe place by any fair count, but there has been more theft and trouble of late than people here are used to.
 
 **`Safe`** {crisis-scoped}
 1. `[street · crisis: any · no crisis: threat, unrest]` Crime at {settlement} stays small: things are taken occasionally and the taking does not spread, because the people who would spread it are known.
 2. `[ledger · guardPresence · no crime wave · court or gaol · crisis: any]` The town's record of crimes at {settlement} stays short: there is crime, but enforcement keeps it down and keeps it from growing.
 3. `[ledger · guardPresence · crime wave · court or gaol · crisis: any]` The town's record of crimes at {settlement} is still short, but it grows longer each season, and enforcement is not keeping pace.
-4. `[visitor · guardPresence · crisis: any · no crisis: threat, unrest]` Visitors feel safe at {settlement}, and it is plain that somebody keeps it that way.
+4. `[visitor · guardPresence · crisis: any · no crisis: threat, unrest · no crime wave]` Visitors feel safe at {settlement}, and it is plain that somebody keeps it that way.
 5. `[ledger · no guardPresence · court or gaol · crisis: any]` The town's record of crimes at {settlement} stays short: there is some crime, and neighbours settle most of it between themselves.
 6. `[ledger · no prison · crisis: any · no crisis: threat, unrest]` {settlement} has no gaol, and has so far had little use for one.
 7. `[visitor · no guardPresence · no crime wave · crisis: any · no crisis: threat, unrest]` Visitors to {settlement} see nobody keeping watch, and come to no harm all the same.
@@ -4379,7 +4388,7 @@ each cell below is authored from the page-owner's side.
 
 **`economic` · `strained`**
 1. `[ledger · colour]` The tribute out of {settlement} is handed over, and handed over grudgingly: the stores complain, the wagons run late, and every season somebody proposes that this be the last one.
-2. `[street · institution: granary]` The granary stands lighter than it should at {settlement}, and the lightness is the bill of the war, still being settled.
+2. `[street · institution: granary · stores: < 3]` The granary stands lighter than it should at {settlement}, and the lightness is the bill of the war, still being settled.
 3. `[unfolding · colour]` What {settlement} sends {counterpart} is still going and is going more slowly each season, and the slowing is being noticed at the other end.
 
 **`economic` · `defaulted`** {colour}

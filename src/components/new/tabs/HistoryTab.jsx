@@ -175,7 +175,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
     [r, publicDossier, playerView],
   );
   if (!r?.history) return <Empty message="No historical data available."/>;
-  const h = r.history;
+  const h = (publicDossier ? r : printRecordOf(r, { audience: 'owner' })).history; // S-E-4 (the chair's 19:55): the owner's tab reads the GATED record (its events' hooks, its open dots), as the PDF and the Plot Hooks tab do; a reader's as stored
   // DS-GEN-9 (history.identity) and DS-GEN-16 (history.record) are GLANCE rows by chair
   // ruling (H3, H4): the founding line is the history desk's one sentence on this page.
   const {foundedLine, legacyLines} = historyDesk;
@@ -331,3 +331,4 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
 
 export default React.memo(HistoryTab);
 import { tensionDescriptionShown } from '../../../domain/display/tensionDescriptionShown.js'; // R6 (RULING-R, the eleventh chair): the scarcity tension names its good; at the end of the file, so no cited line moves
+import { printRecordOf } from '../../../domain/display/printRecord.js'; // S-E-4: one gate on every surface; at the end of the file, so no cited line moves

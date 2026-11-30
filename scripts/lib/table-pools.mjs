@@ -110,6 +110,7 @@ export const DECLARATION_CHANNELS = Object.freeze([
   { module: 'src/data/powerSiblings.js', name: 'CRISIS_BODY_SIBLINGS', kind: 'siblings' }, // BIRTH-1 D7 (G18)
   { module: 'src/data/powerSiblings.js', name: 'FACTION_DESC_SIBLINGS', kind: 'siblings' },
   { module: 'src/data/stressTypes.js', name: 'STRESS_TYPE_SIBLINGS', kind: 'siblings' },
+  { module: 'src/data/stressTypes.js', name: 'STRESS_TYPE_PRINT_SIBLINGS', kind: 'siblings' }, // SURVEY S-E-3-a (FINAL 7cef7df5d): the crisis hook's print-only set (the stored set plus its twin), read where it prints (crisisHooks.js :: crisisHookFor); declared at the survey's join by W2-FIX-DATA-6 (the twin prints on the Crisis tab and no other channel holds it)
   { module: 'src/data/stressorSpinePhrases.js', name: 'STRESSOR_SPINE_SIBLINGS', kind: 'siblings' },
   { module: 'src/domain/activeConditions.js', name: 'CONDITION_ARCHETYPE_SIBLINGS', kind: 'siblings' },
   { module: 'src/domain/crisis/crisisCast.js', name: 'CAST_REASON_SIBLINGS', kind: 'siblings' },

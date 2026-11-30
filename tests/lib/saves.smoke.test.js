@@ -322,9 +322,12 @@ describe('saves — supabase backend round-trip (mocked)', () => {
     // RE-KEYED BY CAUSE (SW-B7b, the writer): the row builder stamps the public prose
     // projection onto `data` at every cloud write (domain/display/publicProse.js), so the row
     // is the record plus `publicProse`, and nothing else moved.
+    // RE-KEYED BY CAUSE (THE SURVEY'S JOIN, the twelfth chair's ruling of 2026-11-30 00:00 UTC; red on FINAL 6c277c089 alone):
+    // SURVEY-FINAL's S-D-Y1-e (6a62f9f4f) stamps the DM's-own-words fact at every save, `ownWords`, an empty object when no listed
+    // field is edited (Mock Town's ledger holds none).
     expect(row.data).toEqual({
       name: 'Mock Town', neighbourNetwork: [{ id: 'n1' }],
-      publicProse: { v: 'pp-1', blocks: expect.any(Object) },
+      publicProse: { v: 'pp-1', blocks: expect.any(Object), ownWords: {} },
     });
     expect(row.neighbour_links).toEqual([{ id: 'n1' }]);  // extracted from settlement.neighbourNetwork
     expect(row.toggles).toBeDefined();
