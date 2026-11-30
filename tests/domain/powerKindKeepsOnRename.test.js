@@ -573,7 +573,7 @@ describe('(l) ruler, body and office are stored on the governing power alone', (
 // keeps what a non-governing power holds: its identity verdicts and its dm keys.
 import { DEPOSED_MODIFIER } from '../../src/domain/rulingPower.js';
 
-describe('(m) a renamed governing power unseated by a coup serves no ruler, body or office', () => {
+describe('(m) a renamed governing power unseated by a coup serves no governing verdict (ruler, body, office, form)', () => {
   test('every birth of this file whose renamed seat falls to a coup that demotes it: the unseated house\'s kind', async () => {
     /** @type {string[]} */ const strays = [];
     let unseated = 0;
@@ -588,7 +588,8 @@ describe('(m) a renamed governing power unseated by a coup serves no ruler, body
       if (!house?.kind) continue;
       unseated += 1;
       for (const [where, row] of [['owner', house], ['served', served(co.settlement).powerStructure.factions.find((/** @type {any} */ f) => nameOf(f) === nameOf(house) && f.isGoverning !== true)]]) {
-        const held = ['ruler', 'body', 'office'].filter((k) => row?.kind && k in row.kind);
+        // READER 124b's stopper (2) (the chair's ruling of 04:50 UTC on 2026-11-30): kind.form is a governing verdict too
+        const held = ['ruler', 'body', 'office', 'form'].filter((k) => row?.kind && k in row.kind);
         if (held.length) strays.push(`${seed} (${where}): ${held.join(', ')}`);
       }
       if (typeof house.kind.families !== 'boolean') strays.push(`${seed}: the house lost its families verdict`);
