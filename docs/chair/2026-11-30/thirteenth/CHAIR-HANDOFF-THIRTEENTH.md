@@ -748,3 +748,13 @@ SEATS: seven child seats active and four shard helpers; the leak builders run in
 - 13:50 UTC on 2026-11-30: LAND124B 4/4 in (bac1b7d1b: 18 failing of 12,177). **Shards 1, 3 and 4 compared by the chair with the line's own 60
   (LANDVOICES): 56 failing rows, every name in the 60, every message equal (the first 300 characters); none new.** 2/4 is
   still running.
+- 13:54 UTC on 2026-11-30: **127-11: U6b (g1) CANNOT MEET "0 towns beyond the names"; (k1) ACCEPTED, THE PROOF RE-STATED.** The seat's measure:
+  the three government names also feed draws and ORDER (name-keyed sorts and tie-breaks, the density roll, the density
+  law's house order): 45 towns move (all V), 41 beyond the names, whole NPCs re-drawn; re-pointing the prose hash kernel
+  and 13 word matchers did not bound it. The chair's 127-5 condition assumed a name is only printed and matched: wrong.
+  **RULED:** U6b lands as a birth RE-DEAL of exactly the towns that hold one of the three names and of no other (every
+  other birth byte-equal, 1,755 of 1,755); the 45 re-dealt towns pass the product's own birth checks; aliases at every
+  door; a saved town keeps its stored old word (a named limit); goldens named, none re-recorded. The wider cure through
+  the kernel refused. From 127-7 (a), measured: no enum in the AI entries validates a government name; an old deployed AI
+  function would not reject a new name, only not recognise the seat's form until the edge functions deploy. "The
+  Ecclesiastical Council" (a religious faction-pool name) goes to 127c.
