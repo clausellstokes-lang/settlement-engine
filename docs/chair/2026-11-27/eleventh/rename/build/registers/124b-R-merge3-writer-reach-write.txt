@@ -1,0 +1,2 @@
+writer-reach WRITE — cohort 1365 → 1365; 0 stale folded out; 0 registered rows now lit.
+WRWALKER HOLD — judged 12726 · LIT 707 · LIT-NAME 10614 · DARK 1405 (reviewable 395) · pending-surface debt: none
