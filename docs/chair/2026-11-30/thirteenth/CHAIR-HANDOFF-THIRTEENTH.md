@@ -507,3 +507,15 @@ SEAT: 127b's builder. NEXT LANDING: 124b.
 | 127 | 103b52dc8 | U4's register, U3 (a1), U6b's measure in work |
 | LEAK | f0bbb6b49 (local: 90f0b7bee) | LEDGER-LEAK REBUILD 3 has committed 6d and 6e locally in `/home/user/leak2` (each with its census door); 6g, 6f, 6s owed; then the chair's third whole check and the push; READER LEDGER-LEAK 2: 43 of 115 mutants run, all killed so far |
 SEATS: seven active. WAITING FOR A SEAT: 127b's builder; 124e's (after 124b lands).
+- 12:19 UTC on 2026-11-30: **K8-17, ON READER 124b 2's JUDGMENT OF K8-16: THE VOICES' CLASS HAS TWO CAUSES.** (1) Every moved line outside the
+  old classes is one the voices print (its page sample at b203990cb: 838 lines on 100 C births, each matched, 0 left);
+  owner-only is TRUE (shared 0; the served record's plan holds 0 quotes on 600). (2) THE SECOND CAUSE IS 124b's OWN CLASS:
+  `facts/crisisBody.js :: crisisBodyOf` finds a debt crisis's power by its born NAME though `kind.dmCreditor` is stored;
+  the voices ask it at view time, so renaming the creditor changes the crisis card's quote (with the card key held still by
+  a scratch plant, 2 of 300 C towns still move; with `dmCreditor` read there, 0); the K3 walker wrongly exempts that file
+  as identity. **RULED: routed NOW, before the landing** (one clause: the stored kind first; red first; a mutant; the
+  walker's row corrected and its other identity exemptions re-read; births re-compared). Every power renamed, towns whose
+  quotes move at the tip: C 240 | V 228 of 300 (the card key: K8-16, 124e). The reader's test for landing with K8-16 open is
+  taken: right if the line alone moves no less; its probe at fce944924 is running. It also holds K8-13's cure at 662ef9394
+  (fifteen mutants red; contenders 0 | 0 on 1,800) and the builder's merge and sizes to the byte.
+- 12:19 UTC on 2026-11-30: the leak branch's local commits 6d and 6e pushed as transport: `lane/ledger-leak-rebuild-2026-11-30` at 90f0b7bee.
