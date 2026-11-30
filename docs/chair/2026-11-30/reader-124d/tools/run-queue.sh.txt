@@ -1,0 +1,37 @@
+#!/bin/sh
+# READER 124d: THE QUEUE. One heavy run at a time, back to back, each with its own log and its exit code appended.
+#   1 the shared page (probe 9)   2 a lived town (probe 10)   3 the births (line sha, tip scan)
+#   4 fresh dists and tests/build under VERIFY_DIST (line, then tip)   5 the type gates and the shape gate at the tip
+#   6 tests/lint whole at the tip, then on the line
+OUT=/home/user/r124d/out; PL=/home/user/w124d/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans
+step() { echo "$(date -u +%H:%M:%S) $1" >> $OUT/queue.progress; }
+# wait for the mutants (the run before this queue)
+until grep -q "exit=" $OUT/mutants-run.log 2>/dev/null; do sleep 5; done
+step "mutants ended"
+cd /home/user/w124d || exit 9
+cp /home/user/r124d/probes/zz_r124d_share.test.js tests/domain/
+for K in C V; do rm -f $OUT/share-$K.jsonl; MOD=6 RES=0 PLAN=$PL/plan-$K.json OUT=$OUT/share-$K.jsonl npx vitest run tests/domain/zz_r124d_share.test.js > $OUT/share-$K.log 2>&1; echo "exit=$?" >> $OUT/share-$K.log; done
+step "share ended"
+cp /home/user/r124d/probes/zz_r124d_lived.test.js tests/domain/
+rm -f $OUT/lived.jsonl; OUT=$OUT/lived.jsonl npx vitest run tests/domain/zz_r124d_lived.test.js > $OUT/lived.log 2>&1; echo "exit=$?" >> $OUT/lived.log
+step "lived ended"
+sh /home/user/r124d/run-births.sh
+step "births ended"
+# the scratch worktrees are made clean before any gate reads them
+rm -f /home/user/w124d/tests/domain/zz_r124d_* /home/user/line/tests/domain/zz_r124d_*
+( cd /home/user/w124d && git status --short > $OUT/clean-tip.txt; cd /home/user/line && git status --short > $OUT/clean-line.txt )
+step "worktrees cleaned: tip $(wc -l < $OUT/clean-tip.txt) line $(wc -l < $OUT/clean-line.txt) (0 0 is clean)"
+sh /home/user/r124d/run-dists.sh
+step "dists ended"
+cd /home/user/w124d
+npm run typecheck:ratchet > $OUT/gate-typecheck-ratchet-tip.log 2>&1; echo "exit=$?" >> $OUT/gate-typecheck-ratchet-tip.log
+npm run typecheck:domain:strict > $OUT/gate-domain-strict-tip.log 2>&1; echo "exit=$?" >> $OUT/gate-domain-strict-tip.log
+node scripts/check-observed-shape-readers.mjs > $OUT/gate-observed-shape-tip.log 2>&1; echo "exit=$?" >> $OUT/gate-observed-shape-tip.log
+npx eslint src/domain/factionRename.js src/domain/townRename.js tests/domain/personRenameReachesSentences.test.js tests/store/personRenameDuringAdvance.test.js tests/foundry/personRenamePrints.test.js tests/domain/npcRename.test.js tests/domain/crisisRenameCascade.test.js tests/property/editCorpusRatchet.test.js > $OUT/gate-eslint-touched-tip.log 2>&1; echo "exit=$?" >> $OUT/gate-eslint-touched-tip.log
+step "type gates ended"
+npx vitest run tests/lint > $OUT/lint-whole-tip.log 2>&1; echo "exit=$?" >> $OUT/lint-whole-tip.log
+step "lint tip ended"
+cd /home/user/line
+npx vitest run tests/lint > $OUT/lint-whole-line.log 2>&1; echo "exit=$?" >> $OUT/lint-whole-line.log
+step "lint line ended"
+date -u > $OUT/queue-done.txt

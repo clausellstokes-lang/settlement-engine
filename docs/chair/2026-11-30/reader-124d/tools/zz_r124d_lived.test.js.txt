@@ -1,0 +1,83 @@
+/** @vitest-environment jsdom */
+// READER 124d PROBE 10 (a LIVED town): the builder measured births. A person's rename refuses on a canon TOWN, and the world
+// advance asks for a canon WORLD, so a DRAFT town of a canonized world lives through ticks and can still have a person renamed.
+// The world: the earlier rename lane's lived recipe (docs/chair/2026-11-28/twelfth/rename-tail/tools/k212-lived.test.js.txt:
+// observed-shape-corpus producer 2's 16 towns, twelve monthly pulses, each applied by campaignPulseHelpers.js ::
+// applyWorldPulseResultToState). Then, town by town, the people the lived record names most, each renamed THROUGH THE REAL
+// STORE with the town opened as a DRAFT. Counted: where the old full name stands before, and what is left after, in the town's
+// record (by path) and in the campaign's stores.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { simulateCampaignWorldPulse } from '../../src/domain/worldPulse/index.js';
+import { ensureRegionalGraph } from '../../src/domain/region/index.js';
+import { buildSpatialDigest } from '../../src/domain/spatial/index.js';
+import { makeGridPack, placeSettlements } from '../fixtures/spatialPackFixtures.js';
+import { CONFIGS, SEEDS, discoverSimulationFlags } from '../../scripts/lib/observed-shape-corpus.mjs';
+import { applyWorldPulseResultToState } from '../../src/store/campaignPulseHelpers.js';
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
+const NEW = 'Odalric Venn';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const W = '[\\p{L}\\p{N}\\p{M}_]';
+const ww = (n) => new RegExp(`(?<!${W})${esc(n)}(?!${W})`, 'u');
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+const PROSE = /^\.(npcs\[\]\.(goal\.(short|long)|secret\.(what|stakes))|relationships\[\]\.(description|tension)|prominentRelationship\.(full|phrasing|tension)|pressureSentence)$/;
+const NAMEBEARING = /(?:^|\.)(?:name|faction|label|[A-Za-z0-9]*Name|npc1|npc2)$/;
+it('lived', async () => {
+  await loadGenerationLawPayloads();
+  // the recipe, as the rename lane wrote it (its file is read for the two long literals, so they are its own)
+  const src = readFileSync(join(ROOT, 'docs/chair/2026-11-28/twelfth/rename-tail/tools/k212-lived.test.js.txt'), 'utf8').split('\n');
+  const edgesLine = src.find((l) => l.includes('const relationshipType = i % 3 === 0'));
+  const campaignLine = src.find((l) => l.trim().startsWith('const campaign = {'));
+  const domainFiles = []; (function walk(d) { for (const e of readdirSync(d)) { const p = join(d, e); if (statSync(p).isDirectory()) walk(p); else if (p.endsWith('.js')) domainFiles.push(p); } }(join(ROOT, 'src/domain')));
+  const simulationRules = Object.fromEntries(discoverSimulationFlags(readFileSync, domainFiles).map((f) => [f, true])); simulationRules.advanceEpochEnabled = false;
+  const generated = []; for (const cfg of CONFIGS) for (const seed of SEEDS) generated.push(generateSettlementPipeline(cfg, null, { seed, customContent: {} }));
+  const ids = generated.map((_, i) => `osr${String(i).padStart(3, '0')}`);
+  let curSaves = generated.map((settlement, i) => ({ id: ids[i], name: `Observed ${i}`, phase: 'canon', settlement, campaignState: { phase: 'canon', eventLog: [], locks: {} } }));
+  const pack = makeGridPack({ cols: 10, rows: 8 }); const placed = placeSettlements(pack, ids.length);
+  const spatialDigest = buildSpatialDigest({ pack, placements: placed.map((p, i) => ({ id: ids[i], cellId: p.cellId })) });
+  const edges = []; const channels = [];
+  // eslint-disable-next-line no-new-func
+  new Function('ids', 'edges', 'channels', edgesLine)(ids, edges, channels);
+  // eslint-disable-next-line no-new-func
+  const campaign = new Function('ids', 'simulationRules', 'spatialDigest', 'edges', 'channels', 'ensureRegionalGraph', `${campaignLine}\n return campaign;`)(ids, simulationRules, spatialDigest, edges, channels, ensureRegionalGraph);
+  for (let i = 0; i < 12; i += 1) {
+    const out = simulateCampaignWorldPulse({ campaign, saves: curSaves, interval: 'one_month', commit: true, now: '2026-01-01T00:00:00.000Z' });
+    const state = { savedSettlements: curSaves.map((x) => ({ ...x })), activeSaveId: null, settlement: null, systemState: null, editedAt: null, phase: 'canon', eventLog: [] };
+    applyWorldPulseResultToState(state, campaign, out, '2026-01-01T00:00:00.000Z');
+    curSaves = state.savedSettlements;
+  }
+  const campaignText = JSON.stringify({ wizardNews: campaign.wizardNews, worldState: campaign.worldState, regionalGraph: campaign.regionalGraph, chronicles: campaign.chronicles });
+  const campaignLeaves = leaves({ wizardNews: campaign.wizardNews, worldState: campaign.worldState, regionalGraph: campaign.regionalGraph, chronicles: campaign.chronicles });
+  appendFileSync(process.env.OUT, `${JSON.stringify({ world: { towns: curSaves.length, news: campaign.wizardNews?.entries?.length ?? null, livedTowns: curSaves.filter((s, i) => JSON.stringify(s.settlement) !== JSON.stringify(generated[i])).length, campaignBytes: campaignText.length } })}\n`);
+  for (let ti = 0; ti < curSaves.length; ti += 1) {
+    const rec = curSaves[ti].settlement; const born = generated[ti];
+    const ls = leaves(rec);
+    const people = (rec.npcs || []).map((n) => String(n?.name || '')).filter(Boolean);
+    // where a person's full name stands OUTSIDE the declared sentence homes and the name keys, on the lived record and in the campaign
+    const livedHomes = (name) => ls.filter(([q, t]) => !PROSE.test(gen(q)) && !NAMEBEARING.test(q) && ww(name).test(t));
+    const inCampaign = (name) => campaignLeaves.filter(([q, t]) => !NAMEBEARING.test(q) && ww(name).test(t));
+    const scored = people.map((n) => [n, livedHomes(n).length, inCampaign(n).length]).sort((a, b) => (b[1] + b[2]) - (a[1] + a[2]));
+    const out = { town: rec.name, id: curSaves[ti].id, people: people.length, peopleNamedInALivedHome: scored.filter(([, a]) => a > 0).length, peopleNamedInTheCampaign: scored.filter(([, , c]) => c > 0).length, newPeopleSinceBirth: people.filter((n) => !(born.npcs || []).some((b) => b.name === n)).length, renamed: [] };
+    for (const [name] of scored.slice(0, 3)) {
+      const SAVE = `save-lived-${ti}-${out.renamed.length}`;
+      const entry = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' };
+      useStore.setState((s) => { s.savedSettlements = [entry]; });
+      useStore.getState().hydrateFromSave(entry);
+      const pre = clone(useStore.getState().settlement);
+      const ok = await useStore.getState().renameNPC(pre.npcs.findIndex((n) => n.name === name), NEW);
+      const post = clone(useStore.getState().settlement); const pl = leaves(post);
+      const left = pl.filter(([q, t]) => !NAMEBEARING.test(q) && ww(name).test(t));
+      out.renamed.push({ name, ok, sentenceHomesBefore: ls.filter(([q, t]) => PROSE.test(gen(q)) && ww(name).test(t)).length, livedHomesBefore: livedHomes(name).length, inCampaignBefore: inCampaign(name).length,
+        leftInRecord: left.length, leftPaths: [...new Set(left.map(([q]) => gen(q)))].slice(0, 6), leftEx: left.slice(0, 2).map(([q, t]) => `${gen(q)}: ${t.slice(0, 200)}`), campaignEx: inCampaign(name).slice(0, 2).map(([q, t]) => `${gen(q)}: ${t.slice(0, 200)}`) });
+    }
+    appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+  }
+}, 1_800_000);

@@ -11,19 +11,19 @@
 | step | state |
 |---|---|
 | 1. ancestry and the diff | DONE (CONFIRMED) |
-| 2. the builder's mutants, and my own | NOT STARTED (waits for the measure: one heavy run at a time) |
+| 2. the builder's mutants, and my own | DONE (CONFIRMED): 13 of 13 of the builder's red; of my 15, 8 red, 1 equivalent, 6 survive (five test holes) |
 | 3. my measure through the real store | DONE (CONFIRMED): 1,800 towns, 9,620 renames |
-| 4. the hazards | TWO STOPPERS (S1, S2) and the table below; L1 to L5 not yet judged in writing |
-| 5. gates and sizes from fresh dists | NOT STARTED |
-| 6. the interim | STOPPER 1 sent alone at 09:49 UTC, STOPPER 2 at 09:58 UTC; the interim follows this push |
-| 7. the final | NOT STARTED |
+| 4. the hazards | DONE but for a lived town (in the queue): TWO STOPPERS (S1, S2), F2, the table, and L0 to L7 each judged |
+| 5. gates and sizes from fresh dists | IN THE QUEUE (`tools/run-queue.sh.txt`, started 10:23 UTC, one heavy run at a time): the shared page, a lived town, the births, fresh dists with tests/build, the type gates, tests/lint whole on the tip and the line |
+| 6. the interim | SENT 10:03 UTC (STOPPER 1 alone at 09:49, STOPPER 2 alone at 09:58) |
+| 7. the final | NOT SENT: it waits for the queue |
 
-**The very next step:** the interim; then the measure's tables when its last towns end, the births against the line, the mutants, the gates.
+**The very next step:** read the queue's rows as each part ends (`/home/user/r124d/out/queue.progress`), write them here, push, then the final.
 
 ## SET UP (CONFIRMED)
 
 - `git fetch --unshallow origin`: complete (16,418 commits on the line).
-- Worktrees outside the repository: `/home/user/chair` (the chair's record, da1437bee, read only), `/home/user/w124d` (the tip ae0488ccc, `npm ci` exit 0), `/home/user/line` (b340f50a0, the main checkout's node_modules by a link).
+- Worktrees outside the repository: `/home/user/chair` (the chair's record, da1437bee, read only), `/home/user/w124d` (the tip ae0488ccc, `npm ci` exit 0), `/home/user/line` (b340f50a0, its own `npm ci`, exit 0), `/home/user/mut124d` (the tip, for mutants), `/home/user/redfirst` (the line with the tip's tests copied in).
 - Scratch: `/home/user/r124d/` (probes, outputs). Every probe is copied to `tools/` as a `.txt`, and run as `tests/domain/<name>.test.js` in a scratch worktree.
 
 ## STEP 1: THE ANCESTRY AND THE DIFF (CONFIRMED)
@@ -39,6 +39,28 @@
 - The new name is always the plain "Odalric Venn". No new name holds the old one, holds a bracket, or is a name another person holds.
 - "Other names unmoved" compares the name KEYS of the other people, houses and powers. It does not count their forms inside sentences.
 - "Old-name leaves" counts the FULL old name, whole word. It does not count the generator's later-mention forms (below, F2).
+
+## STEP 2: THE MUTANTS AND THE RED FIRST (CONFIRMED; 10:13 to 10:23 UTC)
+
+**How run.** `tools/mutants.py.txt`, in a scratch worktree of ae0488ccc (`/home/user/mut124d`). Each mutant is planted alone, eleven test files are run (every test file that names the rename modules but the edit-corpus ratchet, which carries the line's three reds), and the two source files are restored from git. With no mutant: 111 of 111 pass. Rows: `results/mutants-reader-tip-ae0488ccc.txt`.
+
+- **The builder's `tools/mutants.py` cannot be re-run as it stands:** its M1 to M3 match the text of e26606e1d, which a859f70ca rewrote (the any-cast went). I re-planted all thirteen on the tip's own text.
+
+| mutant | result |
+|---|---|
+| the builder's M1 to M9 and MB1 to MB4, re-planted on the tip | each RED (13 of 13) |
+| R3 (the builder's L1): the possessive runs though the full rule is null | RED, by "the bare rule's own do-nothing ...". So L1 IS held by a test, through the bare rule's first line |
+| R4 the pressure sentence skipped; R5 the prominent tie's sentences; R6 the secret; R7 the goals | each RED (7, 4, 8 and 15 tests) |
+| R12 the new name's possessive not stripped; R17 a keyed goal takes the bare rule alone; R18 an edited goal's original takes no bare rule | each RED |
+| **R1** the town's own name is no shield | SURVIVES, and is EQUIVALENT: `storedNamesOf` already yields the record's top-level `name` |
+| **R2** the Library's form takes its shields from its buckets alone (`npcRenameChanges` hands the draft, not the whole record) | **SURVIVES.** No test holds that the Library's road is shielded by the houses, the powers, the quarters and the town |
+| **R9** the possessive pass runs with no shield | **SURVIVES** |
+| **R10** the renamed person is always looked for under the OLD name (`personShieldsOf`) | **SURVIVES.** No test pins what a rename into a name another person holds does to the sentences (today: nothing, by accident; with this mutant they move) |
+| **R11** only people, houses, powers and quarters shield a person's rename (no stored-name walker) | **SURVIVES.** Point 124c's stopper cure ("every stored name shields") is held by tests for the TOWN's rule only |
+| **R15**, **R16** the prominent tie, or the pressure sentence, is no bucket of the immutable form | **SURVIVE.** No test holds that the Library's road moves an unedited pressure sentence or the prominent tie |
+
+- **Five holes in the tests** (R2, R9, R10, R11, R15 with R16). None is a fault of the code at the tip: my own run of the Library's road against the store's found the two equal on 18 edited records. Each is a place where a later change could break the rule unseen. They should be closed with the cures.
+- **The red first, re-run:** the tip's five test files against the LINE's source (`/home/user/redfirst`, b340f50a0 with the tip's tests copied in): all five files red, 19 of the 32 tests that could load fail, each a K12 case (`results/redfirst-tip-tests-on-line-src.txt`). The 13 that pass on the line are guards, as the builder said of its own (the two people of one name; the refused rename).
 
 ## STEP 3: THE MEASURE THROUGH THE REAL STORE (CONFIRMED; ended 10:12 UTC)
 
@@ -153,8 +175,8 @@ Examples, through the store's `renameNPC`, the new name "Odalric Venn" (C births
 | a power the DM named for the person, with "The" | the power's name is rewritten inside a goal | **S2** |
 | a rename INTO a name another person holds | the keys move; NO sentence moves (10 of 10 keep the old name); both people now hold one name | see L2 below |
 | one of those two renamed again | BOTH people take the new name; no sentence moves; renaming the other back moves both again | see L2 below |
-| a rename to a house's, a power's or the town's name, and back | out: 10 sentences move. Back: the name key comes back, the 10 sentences do NOT ("Farmland is about to call it in.", "Kamalaabad is about to call it in.") | the do-nothing rule on the way back. On the line these sentences never moved. A LIMIT TO NAME (a second cause for "a rename back restores") |
-| a common word as a name ("Someone", "Each", "Neither"), then renamed | the generator's own words are rewritten: "Odalric Venn else has learned what favour ..." | the town's rule as copied (whole word, by case). A LIMIT TO NAME |
+| a rename to a house's, a power's or the town's name, and back | out: 10 sentences move. Back: the name key comes back, the 10 sentences do NOT ("Farmland is about to call it in.", "Kamalaabad is about to call it in.") | the do-nothing rule on the way back. THE LINE (the same probe, `results/hazards-line-b340f50a0.jsonl`): 0 sentences move out, and the rename back is byte for byte. So in this corner the tip is WORSE than the line: ten generated sentences are left naming a house, a power or the town, in homes no DM can edit, and no later rename of the person reaches them. It needs a new name equal, letter for letter, to a stored name. A LIMIT TO NAME (a second cause for "a rename back restores"), and the ids an edge and a keyed goal hold could tell the person's sentences from the house's |
+| a common word as a name ("Someone", "Each", "Neither"), then renamed | the generator's own words are rewritten: "Odalric Venn else has learned what favour ..." | the town's rule as copied (whole word, by case); on the line 0 of these move. A LIMIT TO NAME |
 | odd new names (14: spaces, `$&`, brackets, nested brackets, a private-use character, case only, the same name, empty, 300 letters, a line break, non-ASCII, astral) | trimmed; `$` written as typed; the same name and the empty one refused; a private-use character moves the key and no sentence (fails closed); every other comes back byte for byte | HOLDS |
 | a canon town | the rename refuses; nothing moves | HOLDS |
 | the AI copy, a new name that holds the old one | "Tukaram Kapoor (the elder) the elder's town." and "Sir Sir Tukaram Kapoor (the elder) the elder's town." | **S1 reaches the AI copy** |
@@ -163,6 +185,7 @@ Examples, through the store's `renameNPC`, the new name "Odalric Venn" (C births
 | the Library's road (`components/settlements/helpers.js :: withNpcRenamed`) against the store's, on records the DM edited | 18 of 18 records equal, 17 edits among them | HOLDS |
 | a person renamed, then the lifecycle's resettle "New X" (the builder's L4, the other order); a bracketed person renamed on a reborn town | the old name 0 after the resettle; the new name's sentences 13 of 13 and 11 of 11; on the reborn town the full name and the stripped possessive 0, the town's name unmoved, back byte for byte | HOLDS |
 
+- **The line as the control** (probe 4 run on b340f50a0, `results/hazards-line-b340f50a0.jsonl`): the two people of one name join there too (both keys, no sentence); a rename to a held house's, power's or town's name and back is byte for byte; the power named "The Tukaram Kapoor Company" keeps its name in every sentence; no common word is rewritten.
 - Probe 4's row F1 is spoiled and is NOT evidence: every scenario there used one save id, and an earlier scenario's late AI write landed on it. Probe 5 gives each scenario its own save and waits for the AI queue.
 
 ## THE BUILDER's LIMITS, EACH JUDGED
@@ -178,6 +201,18 @@ Examples, through the store's `renameNPC`, the new name "Odalric Venn" (C births
 | **L5** the PDF's bytes inside a test | see the PDF run below | a limit a DM can live with (a test gap, not a product fault) |
 | **L6** the AI copy shares the rule | S1 reaches it (probe 5, rows F): "Tukaram Kapoor (the elder) the elder's town." | cured with S1 |
 | **L7** cloud rows, the hosted database, the edge bundle | not reached by me either (no hosted database, by the chair's rule 1) | stands as named |
+
+## THE CHAIR's RULINGS, JUDGED
+
+| the ruling | my judgement |
+|---|---|
+| K12 is the TOWN's rule: a person's rename moves the generated sentences about that person, with the town's shields and do-nothing rule | RIGHT as a principle, and WRONG IN ONE PREMISE: it takes a name to be printed by its stored letters. That is nearly true of a town. It is false of a person. The generator prints a person in the full name, the stripped possessive (`personMention.js :: qualifiedPossessives`), the bare base in a goal (`goals.js :: personName`) and the surname or given name at a later mention (`personMention.js :: secondMentions`). A rule for a person has to know those forms twice over: the renamed person's, to move them (F2), and every other person's, to shield them (S2). The ruling should say so |
+| the DM's own words are never rewritten, on any path | HOLDS wherever a ledger exists (4,617 of 4,617 typed lines; the undo; the account import; the full share). It CANNOT hold where the ledger is dropped by design, the share that is not full, then imported. And a NAME the DM typed is the DM's own words too: S2's power and L2's second person are such names, rewritten. The ruling should say what "the DM's words" covers, and what a copy with no ledger is owed |
+| the ledger's `originalValue` follows the rename; the field and the ledger `value` never move (02:31 UTC) | RIGHT, and it is what the code does: a revert prints the engine's sentence under the new name, and the record after the reverts equals the plain rename's, every time |
+| the bare base in a goal keyed by id to the renamed person moves; goals keyed to another person never move; other homes are a named limit (03:06 UTC) | The first clause is RIGHT and holds (158 to 0). The second is RIGHT and is NOT HELD by the code on S2's road: the ruling's mutant guards the bare rule alone, and it is the full-name rule that moves a goal keyed to another person once the renamed person's name is that person's base. The third rests on a miscount (L0): the strict count is 0 |
+| the same ruling's principle, "the durable id says who is meant, so nothing is guessed" | RIGHT, and it reaches further than it was taken. The record holds more ids: an edge's `from` and `to`, and a goal's keyed target. In 9,620 renames no edge moved that did not hold the renamed person as an end, and no goal keyed to another person moved. So "an edge that does not hold the person, and a goal keyed to another person, never take the rule" would lose nothing in the births and would close S2's rows 1, 2, 3 and 5 by construction (row 4, the power's article form, needs the shield to know that form; a secret and the pressure sentence hold no id, so the text rule stays there) |
+| a first-paint growth of at most 1,500 B raw is signed | my own figure from fresh dists follows in step 5 |
+| L2 as the chair words it ("moves BOTH people's sentences") | true of the AI copy only, and there on the line too. In the record no sentence moves; both name keys do |
 
 ## STILL TO RUN
 
