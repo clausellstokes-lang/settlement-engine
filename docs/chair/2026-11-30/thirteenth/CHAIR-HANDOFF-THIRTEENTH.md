@@ -294,3 +294,13 @@ Each seat's start prompt is its session's first message (`list_events` on the se
   DIRECTLY in the clean clone, started at this minute** (`/home/user/leak-scratch/check2.log`). THE CURE's READER (Fable,
   max, on `lane/reader-ledger-leak-2026-11-29`) is seated when the check is green and a seat is free (seven are active:
   one over the six, until the voices' two seats end).
+- 10:34 UTC on 2026-11-30: **K12-S4, ON READER 124d's INTERIM 2** (notes 02ebfe3a1; its complete measure: 1,800 towns, 9,620 renames by the
+  store, CONFIRMS the builder's; births 1,800 equal; the builder's 13 mutants red; of the reader's own 15, 6 survive).
+  **RULED:** (8) a rename to a name a house, a power or the town holds, and back: the line returns byte for byte, the tip
+  leaves 10 sentences under that name: CURED (the chair's K12-S3 had named it a limit: withdrawn on the reader's line
+  control): where the NEW name is one any other stored entity holds, the sentence cascade does not run, as on the line; the
+  remainder is the named limit. (7) Each surviving mutant gets a case that reds (the Library road's shields and two buckets;
+  the possessive pass's shields; every stored name shielding a person's rename; a rename into a held name). (6) **F3, NAMED,
+  ITS OWN POINT 124f AFTER 124d:** a LIVED town (advanced, not canonized) keeps the old name in lived homes (15 leaves on 16
+  towns) and in the campaign's stores (821 mentions); the builder's L3 and L4 rested on the opposite and are corrected.
+  The later mention's final count: 637 of 637 left, in 453 towns (cured under K12-S3).
