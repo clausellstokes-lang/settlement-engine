@@ -129,3 +129,13 @@ The owner's answers are in `twelfth/OWNER-ANSWERS-2026-11-30.md`: K12 decided by
 | HOOK-SLOTS DESIGN | lane/hook-slots-design-2026-11-30 | session_01ACmDYYKpNiyvcd6kRxHFVi (Opus high) | design only; the predicted reduction |
 | SAMENESS | lane/sameness-measure-2026-11-30 | c01d7d08d | done |
 Queued after the landings: the "How they deal" guard (a repair); the frozen PDF prints the DM's authored rites (decided; AUDIT-2.2 amended by its own door). The owner's order is unchanged: Point 125, the IDs, the cold read, the share veil.
+
+## UPDATE 06:23 UTC on 2026-11-30: seats added
+| point | branch | seat | next |
+|---|---|---|---|
+| 127 CULTURE-TRUE TITLES | lane/culture-titles-127-2026-11-30 | CULTURE-TITLES session_01ACmDYYPGj6Fobn6iYogjfC (Opus high) | census; the neutral-word table to the chair BEFORE building; "TIP? 127"; a words reader |
+| 128 PAGE TRUTH | lane/page-truth-128-2026-11-30 | PAGE-TRUTH session_01ACmDYX2vLnGemVwtEtwthd (Opus high) | U1 party lines, U2 players' trust grade, U3 custom rites, U4 the deal guard, U5 frozen PDF authored rites; "TIP? 128"; a reader |
+| VOICES | lane/survey-voices-join-2026-11-30 | ae67d51a5 | READER VOICES 3 reads the new part; LANDVOICES shards (4 running); the owner's (9) |
+| 124b | lane/stack-124-rename-wip-2026-11-28 | 89830a326+ | the behavioural guard, TCD-1, R4; "LAND TIP?"; the owner's (8) |
+| LEAK REBUILD | uncommitted (refusal) | session_01ACmDYai5PH8mkzUzziS3nq | waits on the owner's hand ("Accept edits" + words) |
+The open owner questions: (8) and (9) sizes, the standing packing rule, and the leak's hand.
