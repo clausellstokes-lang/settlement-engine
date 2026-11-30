@@ -1,0 +1,9 @@
+#!/bin/sh
+# READER 124d: after the queue (one heavy run at a time): the edit-corpus ratchet on the tip and on the line; the Foundry zip.
+OUT=/home/user/r124d/out; PL=/home/user/w124d/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans
+until [ -f $OUT/queue-done.txt ]; do sleep 5; done
+cd /home/user/w124d && npx vitest run tests/property/editCorpusRatchet.test.js > $OUT/ecr-tip.log 2>&1; echo "exit=$?" >> $OUT/ecr-tip.log
+cd /home/user/line && npx vitest run tests/property/editCorpusRatchet.test.js > $OUT/ecr-line.log 2>&1; echo "exit=$?" >> $OUT/ecr-line.log
+cd /home/user/w124d && cp /home/user/r124d/probes/zz_r124d_foundry.test.js tests/domain/ && rm -f $OUT/foundry.jsonl && CASES='[["C","dp-thorp-109","Gregor Weber","Odalric Venn","Weber needs"],["V","dp-village-98","Minghao Ma","Old Minghao Ma","Old Old Minghao Ma"],["V","dp-village-98","Minghao Ma","Minghao Ma (the elder)","the elder) the elder"]]' PLANV=$PL/plan-V.json PLANC=$PL/plan-C.json OUT=$OUT/foundry.jsonl npx vitest run tests/domain/zz_r124d_foundry.test.js > $OUT/foundry.log 2>&1; echo "exit=$?" >> $OUT/foundry.log
+rm -f /home/user/w124d/tests/domain/zz_r124d_foundry.test.js
+date -u > $OUT/after-queue-done.txt

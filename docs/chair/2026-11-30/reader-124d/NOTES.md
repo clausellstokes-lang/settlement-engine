@@ -37,9 +37,11 @@
 | 4. the hazards | DONE (CONFIRMED): two stoppers (S1, S2), F2, F3, the table, L0 to L7 and the chair's rulings each judged |
 | 5. gates and sizes from fresh dists | DONE (CONFIRMED): the first paint, tests/build, the type gates, tests/lint whole on both trees, the register |
 | 6. the interim | SENT 10:03 UTC (stopper 1 alone at 09:49, stopper 2 alone at 09:58); a second interim at 10:34 |
-| 7. the final | SENT with this push |
+| 7. the final | SENT 11:31 UTC, with the notes at b77c301b1 |
 
-**Still running when the final went (11:30 UTC), not part of the verdict:** the edit-corpus ratchet alone on the tip and on the line (the builder names its three reds as the line's), and the Foundry zip's bytes for F2 and S1 (`tools/zz_r124d_foundry.test.js.txt`). Their rows are added here when they end.
+**Ended after the final went, and agreeing with it (CONFIRMED 11:47 UTC; `tools/run-after-queue.sh.txt`):**
+- **The edit-corpus ratchet alone** (`tests/property/editCorpusRatchet.test.js`): 3 failed, 5 passed on the tip and on the line; the same three titles (A3, A4, A7) and the same assertion messages (`results/editCorpusRatchet-reds-*.txt`; `diff` empty). They are the line's, as the builder says.
+- **The Foundry zip's bytes** after a store rename (`tools/zz_r124d_foundry.test.js.txt`, the zip built as the builder's own test builds it; `results/foundry-tip-ae0488ccc.jsonl`): C dp-thorp-109, Gregor Weber: the full old name 20 to 0, and F2 prints, "Florentin Schneider needs Odalric Venn's seal on certain papers; Weber needs the fence's silence ...". V dp-village-98, "Old Minghao Ma": S1 prints, "Do Old Old Minghao Ma one useful favour this season, unasked." (twice). The bracket case ("... (the elder) the elder's") was NOT found in the zip by my search string: UNVERIFIED there; the PDF prints it.
 
 **If this seat is resumed:** every probe is under `tools/` as a `.txt`; copy one to `tests/domain/<name>.test.js` (the PDF one `.test.jsx`) in a scratch worktree of the tree to judge and run it by name. `tools/run-queue.sh.txt` runs the whole second half in order.
 
@@ -185,7 +187,7 @@
 
 - The 13 reds of `tests/build` are the line's: the three first-paint budgets and the engine chunk's size, the worker ceiling, and eight of the edge bundle against the source (stale on the line, rebuilt by no seat).
 - **The register** (`tools/register.mjs.txt`, the two modules imported and compared): `NPC_NON_CASCADED_SURFACES` 14 on the line, 2 at the tip. The 12 that left are exactly the 12 of the new `NPC_SENTENCE_SURFACES`. None was added. `NPC_RENAME_SURFACES`, `FACTION_RENAME_SURFACES` and `NON_CASCADED_SURFACES` are equal on the two trees. The two rows that stay: the contact sentence and the generation receipt. One nit: the ledger moved inside the cure's commit e26606e1d, with the code, not in a commit of its own; it is a source list with no door but its own edit, and it cites the owner's page.
-- NOT RUN by me: `npm run check:tail`, the whole suite (the chair's, in four shards); the edit-corpus ratchet alone (the builder names its three reds as the line's; I did not re-run that file).
+- NOT RUN by me: `npm run check:tail`, the whole suite (the chair's, in four shards). The edit-corpus ratchet alone was run after the final, on both trees (the head of these notes).
 
 ## S1. STOPPER (sent 09:49 UTC): A NEW NAME THAT HOLDS THE OLD ONE IS WRITTEN TWICE, OR BROKEN (CONFIRMED)
 
@@ -329,6 +331,4 @@ Examples, through the store's `renameNPC`, the new name "Odalric Venn" (C births
 - Cloud rows, the hosted database, the edge bundle (the chair's rule 1 forbids the first two; the edge bundle is stale on the line).
 - The product's own advance, driven: a rename during it (L3) is judged by reading and by the builder's three store cases, which are green at the tip.
 - A lived town of the product's own making: F3 is run on the earlier rename lane's lived world, opened in the store as a draft; that a draft town of a canonized world lives is read from the code, not driven through the screens.
-- The Foundry zip's bytes for the later mention (the builder's Foundry test is green at the tip; the zip is built from the record the PDF prints).
-- The edit-corpus ratchet alone, on both trees.
 - The components (the pages as React renders them): every count here is on the stored record, the public projection, the stamp and the PDF's text.
