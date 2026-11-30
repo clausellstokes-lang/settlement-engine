@@ -478,6 +478,12 @@ Every row CONFIRMED by a run of this seat; the file is named in each.
 
 **The runners, written and parsed before the tip came** (each takes the worktree and a tag, writes into a fresh directory under `/home/user/r124d/out/delta-<tag>/`, and gives every run its own log with its exit code): `delta-probes.sh.txt` (the store probes back to back; `short` for a line's controls), `delta-measure.sh.txt` (three lanes; the metropolises one town to a process), `delta-births.sh.txt`, `delta-dists-gates.sh.txt`, `pdf-summary.py.txt`. The mutants are re-planted by hand on the new text (`mutants.py.txt` matches ae0488ccc's).
 
+**The runners rehearsed on the OLD tip, and the first run's rows reproduced (CONFIRMED 12:43 to 12:53 UTC).**
+- `delta-probes.sh` whole, on ae0488ccc: 12 probes back to back in nine minutes, every exit 0, the scratch worktree clean after. Set beside the committed rows by `tools/compare-rows.mjs.txt`, letter for letter: contains 36 of 36; hazards2 11 of 11; hazards3 26 of 26; landed 684 of 684; the bracket drop 61 of 61 and 67 of 67; the Foundry zip 3 of 3; the lived town 17 of 17; the shared page 150 of 150 and 150 of 150; the PDF's five rows. hazards 36 of 37: the one line that differs holds a snapshot's id, which carries the clock.
+- The measure, three slices by the runner's own command lines (three thorps of C, one metropolis of V, five cities of C's special lane): 9 of 9 rows equal to the first run's raw rows, letter for letter.
+- The committed `results/measure-*.jsonl` are a compact copy of those raw rows; `tools/compact-measure.mjs.txt` makes it, and reproduces the four committed files byte for byte.
+- NOT rehearsed: `delta-births.sh`, `delta-dists-gates.sh` (near copies of the scripts that ran at 10:23 to 11:47 UTC; parsed only).
+
 | what | the probe (under `tools/`) | what it must show to stand |
 |---|---|---|
 | S1 | `zz_r124d_contains` | 0 wrong sentences in the 36 renames (14 at ae0488ccc), and every one back byte for byte (8 not) |

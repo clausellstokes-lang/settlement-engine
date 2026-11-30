@@ -1,0 +1,13 @@
+// READER 124d: a compact copy of the measure's rows for the record: one line per town, one array per renamed person.
+// The columns: name, bracketed, keys moved, sentences moved, moved outside the declared homes, the full name before and after,
+// the stripped possessive before and after, goals keyed to the person, their bare base before and after, goals keyed to another
+// that moved, later mentions before and after, back byte for byte, the DM's homes, kept, the original follows, the revert equal.
+// usage: node compact-measure.mjs <dir of m-<tag>-{C,V}-{all,special}.jsonl> <tag> <out dir> <label>
+import { readFileSync, writeFileSync } from 'node:fs';
+const [dir, tag, outDir, label] = process.argv.slice(2);
+for (const K of ['C', 'V']) for (const part of ['all', 'special']) {
+  const rows = readFileSync(`${dir}/m-${tag}-${K}-${part}.jsonl`, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  const out = `${rows.map((r) => JSON.stringify({ seed: r.seed, i: r.i, who: r.who, bornSha: r.bornSha, n: r.n, people: r.people.map((p) => [p.name, p.bracketed ? 1 : 0, p.changedKey, p.changedProse, p.changedOutside, p.fullBefore, p.fullAfter, p.strippedBefore ?? null, p.strippedAfter ?? null, p.keyedMine, p.keyedMineBareBefore ?? null, p.keyedMineBareAfter ?? null, p.keyedOtherChanged, p.partialBefore, p.partialAfter, p.backEqual ? 1 : 0, p.dmHomes, p.dmKept ?? null, p.dmOrigFollows ?? null, p.dmRevertEqualsPlainRename ?? null]) })).join('\n')}\n`;
+  writeFileSync(`${outDir}/measure-${K}-${part}-${label}.jsonl`, out);
+  console.log(`${K} ${part}: ${rows.length} towns, ${rows.reduce((a, r) => a + r.people.length, 0)} people`);
+}

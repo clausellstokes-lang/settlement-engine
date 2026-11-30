@@ -23,7 +23,7 @@ else
   run zz_r124d_hazards2.test.js hazards2
   MCASES='[["dp-hamlet-8","Vasili Petrov","Petrov"],["dp-hamlet-31","Liber Quinn","Quinn"],["dp-hamlet-32","Vigdis Bjornsson","Bjornsson"]]' run zz_r124d_hazards3.test.js hazards3
   STEP=30 run zz_r124d_landed.test.js landed
-  for K in C V; do PLAN="$PL/plan-$K.json" run zz_r124d_unbracket.test.js unbracket-$K; done
+  for K in C V; do SEEDS="/home/user/r124d/out/bracket-seeds-$K.json" PLAN="$PL/plan-$K.json" run zz_r124d_unbracket.test.js unbracket-$K; done
   CASES='[["C","dp-thorp-109","Gregor Weber","Odalric Venn","Weber needs"],["V","dp-village-98","Minghao Ma","Old Minghao Ma","Old Old Minghao Ma"],["V","dp-village-98","Minghao Ma","Minghao Ma (the elder)","the elder) the elder"]]' run zz_r124d_foundry.test.js foundry
   run zz_r124d_lived.test.js lived
   for K in C V; do MOD=6 RES=0 PLAN="$PL/plan-$K.json" run zz_r124d_share.test.js share-$K; done
