@@ -1,0 +1,18 @@
+base:  Test Files  1 passed (1)
+base:       Tests  35 passed (35)
+base: [gate-tail] exit: 0 (the gate's own status, not a pipe's)
+P2: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+P2:  FAIL  tests/domain/powerKindKeepsOnRename.test.js > (i3) the guard reaches every key the writer can emit > each key kindFromName can write is a named travelling key or begins dm; none is computed
+P2:  Test Files  1 failed | 1 passed (2)
+P2:       Tests  1 failed | 39 passed (40)
+P2: [gate-tail] exit: 1 (the gate's own status, not a pipe's)
+P4:  Test Files  2 passed (2)
+P4:       Tests  40 passed (40)
+P4: [gate-tail] exit: 0 (the gate's own status, not a pipe's)
+P5:  Test Files  1 failed | 1 passed (2)
+P5:       Tests  1 failed | 39 passed (40)
+P5: [gate-tail] exit: 1 (the gate's own status, not a pipe's)
+P6:  FAIL  tests/domain/powerKindKeepsOnRename.test.js > (j) a renamed stress power's served kind holds no position of the faces table > C dp-village-5's Quarantine Council renamed: the owner keeps the positions under dmFace and its line; the served kind holds none, the shared page no line
+P6:  Test Files  1 failed | 1 passed (2)
+P6:       Tests  4 failed | 36 passed (40)
+P6: [gate-tail] exit: 1 (the gate's own status, not a pipe's)
