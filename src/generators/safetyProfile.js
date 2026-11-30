@@ -734,7 +734,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
       ? 'whoever holds this quarter'
       : 'whoever holds this stretch of road';
     const crimeRef = inst.hasThievesGuild ? 'the guild' : crimeTurf;
-    plotHooks.push(`Someone approached the party seeking legitimate authority to settle a dispute. The only "authority" here is ${crimeRef}.`);
+    plotHooks.push(`Someone is looking for a legitimate authority to settle a dispute. The only "authority" here is ${crimeRef}.`);
   }
   if (stress.arcaneBlackMarket) {
     if (inst.hasWizardTower) plotHooks.push("A part from the wizard's tower has gone missing, and the black market has it; the fence wants a price the wizard will not pay."); // TAIL-DEFECON (#02876): silent where no tower stands
@@ -743,7 +743,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     plotHooks.push("A pilgrim paid a fortune for a holy relic that is obviously fake. They want the fraud exposed without losing their faith in the process.");
   }
   if (stress.merchantCriminalBlur) {
-    plotHooks.push("A guild merchant hired the party, then asked for something the guild forbids; the pay is good, and someone else in the guild already knows.");
+    plotHooks.push("A guild merchant is paying outsiders for something the guild forbids; the pay is good, and someone else in the guild already knows.");
   }
   if (inst.hasSmuggling) {
     // ONE SENTENCE STOOD IN EVERY SMUGGLING TOWN (COHERENCE-QUARREL cure 4): 107 of 181 safety

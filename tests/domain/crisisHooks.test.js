@@ -152,11 +152,11 @@ describe('slotCrisisHook: the catalog sentence gains a {holder} slot only where 
     const base = STRESS_TYPE_MAP.under_siege.crisisHook;
     const two = cast([npcRow('defender', 'd', 'Karl Hoffmann', 'r'), npcRow('treater', 't', 'Andreas Hoffmann', 'r')]);
     expect(slotCrisisHook('under_siege', base, two)).toBe(
-      'The settlement is surrounded. Andreas Hoffmann is considering terms. Karl Hoffmann is considering a desperate sortie. The players arrive as this decision is being forced.',
+      'The settlement is surrounded. Andreas Hoffmann is considering terms. Karl Hoffmann is considering a desperate sortie.',
     );
     const one = cast([npcRow('defender', 'd', 'Karl Hoffmann', 'r'), npcRow('treater', 'd', 'Karl Hoffmann', 'r')]);
     expect(slotCrisisHook('under_siege', base, one)).toBe(
-      'The settlement is surrounded. Karl Hoffmann is considering terms. Someone else is considering a desperate sortie. The players arrive as this decision is being forced.',
+      'The settlement is surrounded. Karl Hoffmann is considering terms. Someone else is considering a desperate sortie.',
     );
   });
 

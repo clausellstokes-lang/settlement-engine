@@ -592,6 +592,9 @@ const sha256 = (text) => createHash('sha256').update(text).digest('hex');
  * @type {ReadonlyArray<{pool: string, vid: number, from: string, to: string, ruling: string}>}
  */
 const WORD_CORRECTIONS = Object.freeze([
+  // POINT 128 U1 (PAGE-TRUTH; the twelfth chair's Q3 ruling of 2026-11-30: a line of the town says what happens, never who
+  // arrives): DS-POW-6 GM ADVISORY v1 ended "every one of them is a thread the party can pull"; the party clause deleted in place
+  { pool: 'DS-POW-6 :: GM ADVISORY: officials with criminal arrangements', vid: 1, from: 'bdb17ebfbb15137c22896937b3a3dc41a55792abcefd9c575f40e92d118a8003', to: '71fbf287256a29853ab9d31891f6e52d9bb7caa7a26e7502ed9d9ce8b12aa3e4', ruling: 'POINT128-U1, the twelfth chair, 2026-11-30' },
   // SURVEY S-B-3 (the eleventh chair's ruling of 2026-11-28, on the independent reader's fault): DS-ECO-8 COMFORTABLE v6 (S-B2's line,
   // released with no town yet) said "keeps nothing back for a bad one" beside the food line "…with some to put by against a bad
   // year" (94 of its 97 towns of C); re-worded in place to name the money: "with no money set aside for a bad one"
