@@ -1,0 +1,10 @@
+N_faith exit=0
+{"seed":"dp-thorp-1","owner":["form.faith.occupied=false"],"pub":["form.faith.occupied=false"],"full":["form.faith.occupied=false"]}
+{"seed":"dp-thorp-21","owner":["form.faith.occupied=false"],"pub":["form.faith.occupied=false"],"full":["form.faith.occupied=false"]}
+{"seed":"dp-town-32","owner":["form.faith.occupied=false"],"pub":["form.faith.occupied=false"],"full":["form.faith.occupied=false"]}
+{"seed":"dp-city-46","owner":["form.faith.occupied=false"],"pub":["form.faith.occupied=false"],"full":["form.faith.occupied=false"]}
+N_pairs exit=0
+{"seed":"dp-thorp-1","owner":["form.pairs.occupied=\"false\""],"pub":["form.pairs.occupied=\"false\""],"full":["form.pairs.occupied=\"false\""]}
+{"seed":"dp-thorp-21","owner":["form.pairs.occupied=\"false\""],"pub":["form.pairs.occupied=\"false\""],"full":["form.pairs.occupied=\"false\""]}
+{"seed":"dp-town-32","owner":["form.pairs.occupied=\"false\""],"pub":["form.pairs.occupied=\"false\""],"full":["form.pairs.occupied=\"false\""]}
+{"seed":"dp-city-46","owner":["form.pairs.occupied=\"false\""],"pub":["form.pairs.occupied=\"false\""],"full":["form.pairs.occupied=\"false\""]}
