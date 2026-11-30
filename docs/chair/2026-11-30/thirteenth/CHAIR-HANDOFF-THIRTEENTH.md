@@ -481,3 +481,7 @@ SEAT: 127b's builder. NEXT LANDING: 124b.
   today, even for minutes (new client on old functions; an old cached client on new functions).
 - 11:54 UTC on 2026-11-30: READER 124d closed its two open runs: the edit-corpus ratchet's three reds are the line's (same titles and
   messages); the Foundry zip after a store rename: the old full name 20 to 0, the later mention and stopper 1 print there too.
+- 12:01 UTC on 2026-11-30: **127-6:** one more presumed-things row banked by hand in 127-4's form ("Temple Tithes & Rents", the same claim as
+  the first register's "Church Tithes & Rents" row in a new spelling; the widened register's diff 4 out, 4 in; a test that
+  the label prints only where the income row stands, with its mutant). The seat refused, rightly, to split the label to
+  dodge the walker. It has read 127-3, 4, 5 and builds U4's register, U3 (a1), U6b's measure.
