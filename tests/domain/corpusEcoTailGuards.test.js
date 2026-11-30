@@ -110,9 +110,11 @@ const GONE = [
   { seed: 'r2s-famine-thorp-0', pool: 'DS-ECO-9::HOW THE NEED IS MET: much of it brought in', gone: /the rest comes in/, prints: 3, why: 'a famine: "the rest comes in from the farms around it and from trade" where the deficit stays uncovered (00639 22223; v2 + `no crisis: famine`)' },
   { seed: 'r2s-plague_onset-city-0', pool: 'DS-ECO-10::POSTURE: entrepot', gone: /Goods come, goods go/, prints: 1, why: 'a plague: "Goods come, goods go" as ordinary trade (09715; v3 + `no crisis: plague_onset`)' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 2 -> 5, the cured words still not drawn
-  // RE-KEYED BY CAUSE (THE SURVEY'S JOIN, the twelfth chair's ruling of 2026-11-30 00:00 UTC; probed): SURVEY S-D U3 (8c92dc617) makes v5
-  // NEED `place debt`, and r2r-thorp-17 owes nothing, so v5 is refused there: prints 5 -> 2, the cured words still not drawn
-  { seed: 'r2r-thorp-17', pool: 'DS-ECO-8::STRUGGLING', gone: /Sellers at \{settlement\} give credit/, prints: 2, why: 'no market, no shop: "Sellers ... give credit" (17631; v6 + `market`)' },
+  // RE-POINTED BY MEANING (THE SURVEY'S JOIN, the twelfth chair's ruling A of 2026-11-30 00:32 UTC, K2-7's method): SURVEY S-D U3 (8c92dc617)
+  // makes v5 NEED `place debt`, so r2r-thorp-17 (owes nothing) draws v2, and there v6 is not drawn even with its `market` taken off: the
+  // row no longer held its cure. r2r-thorp-23 is the first r2r thorp (0..149, scanned) where it does: v1 is drawn, and with v6's
+  // `market` taken off v6 is (the mutant reds this row)
+  { seed: 'r2r-thorp-23', pool: 'DS-ECO-8::STRUGGLING', gone: /Sellers at \{settlement\} give credit/, prints: 1, why: 'no market, no shop: "Sellers ... give credit" (17631; v6 + `market`)' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 1 -> 2, the cured words still not drawn
   { seed: 'r2s-famine-city-0', pool: 'DS-ECO-8::STRUGGLING', gone: /shows in small things/, prints: 2, why: 'a famine: "The shortage shows in small things" of hunger (21997; v3 + `no crisis: hunger`, the fact atom: a `no hunger` MARK would ask the desk for a dimension it does not hand)' },
   // RE-KEYED BY IDENTITY 2026-11-22 (point 89, e7096fe96: BUILD-1 13c57d9f6 with its cure 588967385, the pool's appended members): eligible 3 -> 3,7..12; the appended v10 takes the draw, the old words still gone: prints v3 -> v10.
@@ -174,9 +176,11 @@ const GONE = [
   { seed: 'r2r-village-11', pool: 'DS-GEN-13::COMMERCE: a market, no guild', gone: /No guild keeps a house at/, prints: 5, why: 'a guild power stands: "No guild keeps a house at the market" (C13 C; v2 + `no guild`) RE-KEYED by identity, batch 7: v1 "without a guild\'s leave" is false beside the guild power too; the twin v5 draws)' },
   // RE-KEYED BY IDENTITY 2026-11-23 (THE FLIP, both birth laws lit; the file's door, probed on the 720 lit): r2s-indebted-city-1 no longer reads DS-ECO-8::PROSPEROUS (its label moved): moved to r2s-indebted-city-38, the one indebted city of 0..39 that reads it (eligible 2,3,5,6,7, v6 drawn): prints v2 -> v6.
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 6 -> 5, the cured words still not drawn
-  // RE-KEYED BY CAUSE (THE SURVEY'S JOIN, the twelfth chair's ruling of 2026-11-30 00:00 UTC; probed): SURVEY S-D U2 (4ff4979d7) makes v5
-  // EXCLUDE `place debt`, and the indebted city owes, so v5 is refused there: prints 5 -> 6, the cured words still not drawn
-  { seed: 'r2s-indebted-city-38', pool: 'DS-ECO-8::PROSPEROUS', gone: /has money to spend, and spends it/, prints: 6, why: 'indebted to an outside power: "has money to spend, and spends it" (C13 C; v1 + `no crisis: indebted`)' },
+  // RE-POINTED BY MEANING (THE SURVEY'S JOIN, the twelfth chair's ruling A of 2026-11-30 00:32 UTC, K2-7's method): SURVEY S-D U2 (4ff4979d7)
+  // makes v5 EXCLUDE `place debt`, so r2s-indebted-city-38 draws v6, and there v1 is not drawn even with its cure (`no place debt`, which
+  // U2 put in place of `no crisis: indebted`) taken off. r2s-indebted-city-120 is the first indebted city (0..149, scanned) where it
+  // does: v2 is drawn, and with v1's `no place debt` taken off v1 is (the mutant reds this row)
+  { seed: 'r2s-indebted-city-120', pool: 'DS-ECO-8::PROSPEROUS', gone: /has money to spend, and spends it/, prints: 2, why: 'indebted to an outside power: "has money to spend, and spends it" (C13 C; v1 + `no crisis: indebted`)' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 8 -> [8, 2], the cured words still not drawn
   { seed: 'r2s-under_siege-town-2', pool: 'DS-ECO-6::TIER: significant off-book activity (≥15)', gone: /price a buyer is quoted depends on whether a duty/, prints: [8, 2], why: 'a siege: duties on goods that cannot come in (C13 C; v4 + `no crisis: under_siege`, the siege twin v8)' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints [8, 2] -> [8, 3], the cured words still not drawn
