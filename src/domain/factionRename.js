@@ -1197,27 +1197,37 @@ function withLaterMentions(rule, record, oldName, newName) {
   const held = storedNamesOf(record).filter((n) => n !== oldName);
   const esc = (/** @type {string} */ t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const whole = (/** @type {string} */ t) => new RegExp(`(?<![\\p{L}\\p{N}])${esc(t)}(?![\\p{L}\\p{N}])`, 'gu');
+  const ownPossessive = qualifiedPossessiveOf(oldName); // the person's own first mention may be its stripped possessive
   /** one sentence, its later mention followed where the gate holds @param {string} part @returns {string} */
   const one = (part) => {
-    const first = whole(oldName).exec(part);
-    if (!first || part.includes(LATER)) return /** @type {string} */ (rule(part));
-    /** @type {Array<[number, number]>} the cards' own printed names in the sentence: the full name, the stripped possessive, a bracketed name's bare base */
+    /** @type {Array<[number, number, string]>} the person's own mentions in full: [start, end, the form] */
+    const own = [];
+    for (const f of [oldName, ownPossessive]) { if (f) for (const m of part.matchAll(whole(f))) own.push([m.index, m.index + m[0].length, f]); }
+    own.sort((x, y) => x[0] - y[0]);
+    if (!own.length || part.includes(LATER)) return /** @type {string} */ (rule(part));
+    const firstEnd = own[0][1];
+    /** @type {Array<[number, number]>} every card's printed name in the sentence: the full name, the stripped possessive, a bracketed name's bare base */
     const named = [];
     for (const c of cards) for (const f of [c.name, qualifiedPossessiveOf(c.name), qualifiedPossessiveOf(c.name) && bareNameOf(c.name)]) { if (f) for (const m of part.matchAll(whole(f))) named.push([m.index, m.index + m[0].length]); }
-    const after = (/** @type {string} */ w) => [...part.matchAll(whole(w))].map((m) => m.index).filter((a) => a >= first.index + oldName.length && !named.some(([x, y]) => a < y && a + w.length > x));
     // the later word the generator gives the old name, or, for a name with none (one word) or a rung that gave none, the full name again
     for (const w of [...words, oldName]) {
-      const at = w === oldName ? [...part.matchAll(whole(oldName))].map((m) => m.index).filter((a) => a > first.index) : after(w);
+      const at = w === oldName ? own.filter(([x, , f]) => f === oldName && x >= firstEnd).map(([x]) => x)
+        : [...part.matchAll(whole(w))].map((m) => m.index).filter((x) => x >= firstEnd && !named.some(([p, q]) => x < q && x + w.length > p));
       if (!at.length) continue;
       if (held.some((h) => whole(w).test(h) && whole(h).test(part))) return /** @type {string} */ (rule(part)); // the word is another name's: fail closed
+      // the generator's own composition: every own mention as the full name ("{name}'s" for the stripped possessive), the later one
+      // too; and EVERY own mention rides the rule as the placeholder, so the generator (`secondMentions`) prints each of them anew
+      /** @type {Array<[number, number, string, string]>} */
+      const edits = [...at.filter((x) => !own.some(([p]) => p === x)).map((x) => /** @type {[number, number, string, string]} */ ([x, x + w.length, oldName, LATER])),
+        ...own.map(([x, y, f]) => /** @type {[number, number, string, string]} */ (f === oldName ? [x, y, oldName, LATER] : [x, y, `${oldName}'s`, `${LATER}'s`]))];
       let full = part; let marked = part;
-      for (const a of [...at].reverse()) { full = full.slice(0, a) + oldName + full.slice(a + w.length); marked = marked.slice(0, a) + LATER + marked.slice(a + w.length); }
+      for (const [x, y, f, m] of edits.sort((p, q) => q[0] - p[0])) { full = full.slice(0, x) + f + full.slice(y); marked = marked.slice(0, x) + m + marked.slice(y); }
       if (secondMentions(full, cards) !== part) continue; // not the generator's later mention of this person: fail closed
       return secondMentions(String(rule(marked)).split(LATER).join(newName), renamed);
     }
     return /** @type {string} */ (rule(part));
   };
-  return (v) => (typeof v === 'string' && whole(oldName).test(v) ? v.split(SENTENCE_BREAK).map((part, i) => (i % 2 === 1 ? part : one(part))).join('') : rule(v));
+  return (v) => (typeof v === 'string' && (whole(oldName).test(v) || (!!ownPossessive && whole(ownPossessive).test(v))) ? v.split(SENTENCE_BREAK).map((part, i) => (i % 2 === 1 ? part : one(part))).join('') : rule(v));
 }
 
 /**
