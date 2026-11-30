@@ -20,6 +20,7 @@ import { HistoryTab } from '../../src/components/new/tabs/HistoryTab.jsx';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { HISTORICAL_EVENTS_DATA } from '../../src/data/historyData.js';
 import { SCARCITY_STORED_LIVE, SCARCITY_STORED_PAST } from '../../src/domain/display/tensionDescriptionShown.js';
+import { applyUserEdit, isEdited } from '../../src/domain/userEdits.js';
 
 const LONG_DESC =
   'Rights to the local iron deposits became the subject of a prolonged dispute between the settlement and a rival lord.';
@@ -223,17 +224,19 @@ describe('HistoryTab — the still-relevant mark is a hook marker (X-14b)', () =
   });
 });
 
-describe('the print history chapter marks the same events (X-14b, chair item 3)', () => {
-  function collectText(node, out = []) {
-    if (node == null || typeof node === 'boolean') return out;
-    if (typeof node === 'string' || typeof node === 'number') { out.push(String(node)); return out; }
-    if (Array.isArray(node)) { for (const n of node) collectText(n, out); return out; }
-    if (typeof node === 'object') {
-      if (typeof node.type === 'function') return collectText(node.type(node.props), out);
-      return collectText(node.props?.children, out);
-    }
-    return out;
+/** The text a print section's element tree spells (its function components called through). */
+function collectText(node, out = []) {
+  if (node == null || typeof node === 'boolean') return out;
+  if (typeof node === 'string' || typeof node === 'number') { out.push(String(node)); return out; }
+  if (Array.isArray(node)) { for (const n of node) collectText(n, out); return out; }
+  if (typeof node === 'object') {
+    if (typeof node.type === 'function') return collectText(node.type(node.props), out);
+    return collectText(node.props?.children, out);
   }
+  return out;
+}
+
+describe('the print history chapter marks the same events (X-14b, chair item 3)', () => {
   it('HistoryFounding spells "Still relevant today" on exactly the events the screen marks', async () => {
     const { HistoryFounding } = await import('../../src/pdf/sections/HistoryFounding.jsx');
     const { eventHasOpenThread } = await import('../../src/domain/display/historyOpenThreads.js');
@@ -336,6 +339,94 @@ describe('HistoryTab — the scarcity tension names the good the record holds sh
       const named = `A critical resource, grapes, ${stored.slice('A critical resource '.length)}`;
       expect(screen.getByText(named)).toBeTruthy();
       expectAbsentWithAnchor(document.body.textContent || '', stored, named, 'a good the stores do not hold is named');
+    });
+  });
+  // RULING 122-B-2 (F1's cold read, UNIT 4): a good whose record label holds a slash ("gold/silver ore", V dp-town-16,
+  // dp-city-58, dp-city-90) is named in prose form inside the sentence: "gold or silver ore". The record keeps its label.
+  it('a slash label is named in prose: "gold/silver ore" prints as "gold or silver ore"', () => {
+    const MINT = { critical: ['gold/silver ore'], reasons: { 'gold/silver ore': 'Required by Mint but not available in Plains terrain' } };
+    const s = townWith(LIVE, MINT);
+    render(<HistoryTab settlement={s} />);
+    const named = 'A critical resource, gold or silver ore, is running short, and some are hoarding it while others cannot pay the prices asked';
+    expect(screen.getByText(named)).toBeTruthy();
+    expectAbsentWithAnchor(document.body.textContent || '', 'gold/silver ore', named, 'no slash inside the sentence');
+    expect(s.resourceAnalysis.imports.critical).toEqual(['gold/silver ore']);
+  });
+  // RULING 122-A-3 (the eleventh chair, 2026-11-28): A DM's OWN WORDS ARE NEVER RE-ANSWERED. A tension's description is a
+  // field the DM can edit (userEdits.js :: EDITABLE_FIELDS.currentTension), marked on the tension's own ledger; where the DM
+  // typed the engine's scarcity sentence by hand, every surface prints the DM's words as typed (the ledger read through
+  // userEdits.js :: isEdited, the reader guardLineAsPrinted uses). RED FIRST at 1892c3af7: the named twin replaced them.
+  describe('a DM-typed scarcity sentence is printed as typed (RULING 122-A-3)', () => {
+    const SAW = { critical: ['timber'], reasons: { timber: 'Required by Sawmill but not available in Plains terrain' } };
+    const NAMED = 'A critical resource, timber, is running short, and some are hoarding it while others cannot pay the prices asked';
+    const typed = () => {
+      const s = townWith('A tension the engine wrote', SAW);
+      applyUserEdit(s.history.currentTensions[0], 'description', LIVE, { editedAt: '2026-11-28T00:00:00.000Z' });
+      return s;
+    };
+    it('the Overview, the History row, the PDF view model and the search row print the DM\'s words; an unedited town is named', async () => {
+      const { OverviewTab } = await import('../../src/components/new/tabs/OverviewTab.jsx');
+      const { buildViewModel } = await import('../../src/pdf/lib/viewModel.js');
+      const { default: DossierSearchResults } = await import('../../src/components/dossier/DossierSearchResults.jsx');
+      const s = typed();
+      expect(isEdited(s.history.currentTensions[0], 'description')).toBe(true);
+      /** @type {Array<[string, string]>} */ const got = [];
+      for (const [name, el] of /** @type {Array<[string, any]>} */ ([
+        ['overview', <OverviewTab settlement={s} narrativeNote={null} />],
+        ['history', <HistoryTab settlement={s} />],
+        ['search', <DossierSearchResults settlement={s} query="hoarding" tabs={[{ id: 'history', label: 'History' }]} onOpenTab={() => {}} />],
+      ])) {
+        render(el);
+        const text = document.body.textContent || '';
+        got.push([name, text.includes(NAMED) ? 'named' : text.includes(LIVE) ? 'typed' : 'none']);
+        cleanup();
+      }
+      const vm = buildViewModel({ settlement: s });
+      for (const [name, ts] of /** @type {Array<[string, any[]]>} */ ([['pdf overview', vm.overview.tensions], ['pdf power', vm.power.tensions], ['pdf history', vm.history.tensions]])) {
+        got.push([name, ts[0]?.description === LIVE ? 'typed' : ts[0]?.description === NAMED ? 'named' : 'none']);
+      }
+      expect(got).toEqual([['overview', 'typed'], ['history', 'typed'], ['search', 'typed'], ['pdf overview', 'typed'], ['pdf power', 'typed'], ['pdf history', 'typed']]);
+      render(<HistoryTab settlement={townWith(LIVE, SAW)} />); // the control: the engine's own sentence, unedited, is named
+      expect(screen.getByText(NAMED)).toBeTruthy();
+    });
+  });
+  // RULING 122-B-2 (F6, UNIT 2 (a)): THE HELPER AT ITS FOUR OTHER CALL SITES. The independent reader put each call site back to
+  // the stored sentence and 0 of 517 cases went red; each case below reds on its own mutant: the Overview tab's tension list
+  // (OverviewTab.jsx), the PDF view model's three slices (viewModel.js :: overviewSlice, powerSlice, historySlice), the search
+  // row (DossierSearchResults.jsx: the row is handed the settlement), and the PDF chapter's de-dup of an event a live tension
+  // carries (HistoryFounding.jsx: it compares the SHOWN sentence).
+  describe('the helper at its four other call sites (RULING 122-B-2, F6)', () => {
+    const SAWMILL = { critical: ['timber'], reasons: { timber: 'Required by Sawmill but not available in Plains terrain' } };
+    const NAMED_LIVE = 'A critical resource, timber, is running short, and some are hoarding it while others cannot pay the prices asked';
+    const NAMED_PAST = 'A critical resource, timber, became scarce, causing hoarding and price gouging';
+    const town = () => townWith(LIVE, SAWMILL);
+    it('the Overview tab prints the helper\'s sentence, not the stored one', async () => {
+      const { OverviewTab } = await import('../../src/components/new/tabs/OverviewTab.jsx');
+      render(<OverviewTab settlement={town()} narrativeNote={null} />);
+      expect(screen.getByText(NAMED_LIVE)).toBeTruthy();
+      expectAbsentWithAnchor(document.body.textContent || '', LIVE, NAMED_LIVE, 'the Overview prints the named twin');
+    });
+    it('the PDF view model\'s three slices (overview, power, history) carry the helper\'s sentence', async () => {
+      const { buildViewModel } = await import('../../src/pdf/lib/viewModel.js');
+      const vm = buildViewModel({ settlement: town() });
+      expect([vm.overview.tensions, vm.power.tensions, vm.history.tensions].map((ts) => ts.map((t) => t.description)))
+        .toEqual([[NAMED_LIVE], [NAMED_LIVE], [NAMED_LIVE]]);
+    });
+    it('the search row is handed the settlement: a found tension prints the helper\'s sentence', async () => {
+      const { default: DossierSearchResults } = await import('../../src/components/dossier/DossierSearchResults.jsx');
+      render(<DossierSearchResults settlement={town()} query="hoarding" tabs={[{ id: 'history', label: 'History' }]} onOpenTab={() => {}} />);
+      expect(screen.getByText(NAMED_LIVE)).toBeTruthy();
+      expectAbsentWithAnchor(document.body.textContent || '', LIVE, NAMED_LIVE, 'the search row prints the named twin');
+    });
+    it('the PDF chapter\'s de-dup reads the shown sentence: an event a live tension carries prints there only', async () => {
+      const { HistoryFounding } = await import('../../src/pdf/sections/HistoryFounding.jsx');
+      const h = {
+        age: 300, historicalCharacter: null, founding: {}, timeline: [],
+        events: [{ title: 'The Lean Year', type: 'economic', yearsAgo: 2, severity: 'minor', hooks: [], lastingEffects: [], description: PAST }],
+        tensions: [{ label: 'resource_scarcity', description: NAMED_PAST, hooks: [] }],
+      };
+      const text = collectText(HistoryFounding({ settlement: townWith(PAST, SAWMILL), vm: { history: h }, stateProse: null })).join(' ');
+      expectAbsentWithAnchor(text, PAST, NAMED_PAST, 'the event\'s sentence prints with the tension only');
     });
   });
 });

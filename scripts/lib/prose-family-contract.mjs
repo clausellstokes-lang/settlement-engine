@@ -273,9 +273,13 @@ const EXPECTED_ROOTS = new Map([
 // (35 surviving rows move a count; the headline lanes selected 97/164 → 97/165, mechanical 26/52 → 25/50, consequence 79/189 →
 // 81/188); regionalLog 2/8/164 → 2/4/158 (changes[].kind 7/83 → 3/77, sourceEvent.type 1/81 holds); chronicle and timeline hold.
 // Totals 62/1079/5545 → 64/1082/5533; bytes 8098 → 8401; digest 141be9b3 → 9bd27a79. Reach 0..11 holds.
+// RE-RECORDED 2026-11-28 BY RENAME-BUILD AT POINT 124's JOIN (the chair's ruling K-REG-2, in ruling OC1's form, vetoable by the owner) AT
+// THE JOINED TREE 0b7ddf8c0, IN ONE ACT WITH THE OTHER CONTRACTS OF THIS FAMILY AND THE OSR WALKER'S PRODUCERS ARM. EXPECTED_CORPUS and
+// the baseline's corpus only: scalarRows 38197 -> 38587; news 417/2627/419 -> 422/2661/424 (the cause recorded once, at the voice
+// contract's copy). No identity or row moves: totals 64/1525/5308 and the rows' digest 85f41b79 hold.
 const EXPECTED_CORPUS = Object.freeze({
-  scalarRows: 38197, canonEventLogEntries: 1, wizardNewsFinalEntries: 417,
-  wizardNewsAccumulatedEntries: 2627, wizardNewsUnique: 419, pulseHistory: 12,
+  scalarRows: 38587, canonEventLogEntries: 1, wizardNewsFinalEntries: 422,
+  wizardNewsAccumulatedEntries: 2661, wizardNewsUnique: 424, pulseHistory: 12,
   regionalEventLog: 71, regionalEventLogUnique: 71, aiChronicle: 1,
 });
 const EXPECTED_REGIONAL_ROOTS = Object.freeze([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);

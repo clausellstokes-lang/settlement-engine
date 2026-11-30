@@ -241,8 +241,14 @@ const TOTAL_KEYS = Object.freeze(['identities', 'distinctValues', 'occurrences']
 // re-deal the AO-0 year (not bisected: one build). TWO MORE INTRODUCTIONS, BOTH INTO STANDING HOMES: applied|boom 2 → 3, applied|
 // urban_fabric 14 → 15; no home arrives or leaves (42 holds); retirements 2 hold. THE VOICE LAW HOLDS: no introduced summary reads
 // `can advance through`; the voice debt stays EMPTY. Conservation 419 − 2 = 417.
+// RE-RECORDED 2026-11-28 BY RENAME-BUILD AT POINT 124's JOIN (the chair's ruling K-REG-2, in ruling OC1's form, vetoable by the owner) AT
+// THE JOINED TREE 0b7ddf8c0, IN ONE ACT WITH THE OTHER CONTRACTS OF THIS FAMILY AND THE OSR WALKER'S PRODUCERS ARM. 419/2/417/42 ->
+// 424/2/422/42. ONE CORPUS BUILD, this library's own functions (the throw below disabled in an untracked scratch copy only). THE CAUSE:
+// POINT 124's K1b (RULING K1b-1): a town born at 0.10.0 or later founds its traditions on its id, not its name, so the AO-0 year re-deals
+// (the corpus's towns carry that stamp). FIVE MORE INTRODUCTIONS, ALL INTO ONE STANDING HOME: applied|tradition 18 -> 23; no home arrives
+// or leaves (42 holds); retirements 2 hold; the voice debt stays EMPTY. Conservation 424 - 2 = 422.
 const CORPUS = Object.freeze({
-  pulseRoots: 12, introductions: 419, retirements: 2, finalEntries: 417, homes: 42,
+  pulseRoots: 12, introductions: 424, retirements: 2, finalEntries: 422, homes: 42,
 });
 
 export const NEWS_VOICE_PROTECTED_SUBSTRATE = Object.freeze([

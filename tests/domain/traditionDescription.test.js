@@ -606,14 +606,16 @@ describe('describeTradition — derived at render: pure, deterministic, writes n
     expect(JSON.stringify({ t, recs })).toBe(before);
   });
 
-  it('THE DRAW KEY carries the settlement\'s identity (String(_seed ?? id), the desks\' convention): the same rite id in two towns may read differently, and one town reads the same before a save, after it and after a reload', () => {
+  it('THE DRAW KEY carries the settlement\'s identity (point 124: the town\'s pick key, its id, else String(_seed ?? id), the desks\' convention): the same rite id in two towns may read differently, and one town reads the same before a save, after it and after a reload', () => {
     const rec = rite(1, 'the-dead', 'vigil');
     const texts = new Set();
     for (let i = 0; i < 12; i += 1) texts.add(describeTradition(rec, town({ _seed: `ashford-${i}` }), { audience: 'owner' }).text);
     // a constant key (the record's id alone) gives every town the same frames: one text for twelve seeds
     expect(texts.size).toBeGreaterThan(1);
-    const unsaved = town({ _seed: 'ashford-7' });
-    const saved = { ...unsaved, id: 'b1f0c2d4-save-row' }; // a save stamps an id; the seed stands first, so nothing moves
+    // point 124: a born town holds its id from birth (idFromSeed(_seed), RENAME-BUILD's measure (i)) and a save keeps it, so
+    // the key, its id, is the same before a save, after it and after a reload (the id-less records above key on their seeds)
+    const unsaved = town({ _seed: 'ashford-7', id: 's_born_ashford_7' });
+    const saved = { ...unsaved, saveRowId: 'b1f0c2d4-save-row' };
     const reloaded = JSON.parse(JSON.stringify(saved));
     for (const audience of ['owner', 'reader']) {
       const before = describeTradition(rec, unsaved, { audience }).text;
@@ -834,7 +836,14 @@ describe('ONE TOWN, NO SENTENCE TWICE (TRAD-4 unit 10; the chair, reading the ow
   const EIGHT = [['Ravenvich', 'city', 'slavic', 'trad-f-city-slavic'], ['Pianoripa', 'metropolis', 'latin', 'trad-c-metropolis-latin'],
     ['Castelcolonia', 'metropolis', 'latin', 'trad-f-metropolis-latin'], ['Ardthwaite', 'metropolis', 'celtic', 'trad-b-metropolis-celtic'],
     ['Jabalabad', 'metropolis', 'arabic', 'trad-a-metropolis-arabic'], ['Zhongmen', 'metropolis', 'east_asian', 'trad-c-metropolis-east_asian'],
-    ['Bhagapuram', 'metropolis', 'south_asian', 'trad-d-metropolis-south_asian'], ['Collevetum', 'metropolis', 'mediterranean', 'trad-c-metropolis-mediterranean']];
+    ['Bhagapuram', 'metropolis', 'south_asian', 'trad-d-metropolis-south_asian'], ['Collevetum', 'metropolis', 'mediterranean', 'trad-c-metropolis-mediterranean'],
+    // RE-KEYED BY IDENTITY (point 124 K1b, RULING K1b-1 (c)): at 0.10.0 the founding draw keys on the town's id, and none of the
+    // eight above runs out its keeper any more (a "too" wording printed: 0 of 8). The towns of the same pool (its cities and
+    // metropolises, 144, as the eight were) whose keeper runs out under the id key are these five (probed: each prints one, and
+    // none breaks the law). They stand beside the eight; no case is dropped.
+    ['Ingiby', 'metropolis', 'norse', 'trad-a-metropolis-norse'], ['Xiaji', 'metropolis', 'east_asian', 'trad-e-metropolis-east_asian'],
+    ['Ögedeiserai', 'metropolis', 'steppe', 'trad-d-metropolis-steppe'], ['Kallichori', 'metropolis', 'greek', 'trad-d-metropolis-greek'],
+    ['Pratosinum', 'metropolis', 'mediterranean', 'trad-b-metropolis-mediterranean']];
   const eightBorn = new Map();
   const bornEight = ([, settType, culture, seed]) => { if (!eightBorn.has(seed)) eightBorn.set(seed, bornAt(settType, culture, seed)); return eightBorn.get(seed); };
 

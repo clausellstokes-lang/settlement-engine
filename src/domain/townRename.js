@@ -1,0 +1,143 @@
+/**
+ * THE TOWN'S RENAME REACHES ITS STORED SENTENCES (point 124, unit K2; RENAME-BUILD's measure `M3-K2-stored.md`).
+ *
+ * A born town stores its own name in a few sentences written at birth: `arrivalScene`, `pressureSentence` and each crisis's
+ * `summary` (`stress`, one entry or a list, and its `stressors` mirror). Measured on 1,800 births of every size, those are the
+ * only stored homes of the name a page prints. The rename wrote `name` alone, so every page went on printing the old
+ * name there. The rename now rewrites them, as `factionRename.js :: applyFactionRenameToSettlement` rewrites a power's
+ * stored prose: by WHOLE-WORD substitution through the one helper `lib/wholeWord.js :: substituteWholeWord` (re-exported by `lib/narrativeMutations.js`)
+ * (Unicode-aware, so "Ögedeidavan" and "Ásaker" match; a possessive "Linyuan's" is rewritten; "Fordham" is never "Ford").
+ *
+ * THE RULES (the hazards, each a test in tests/domain/townRename.test.js):
+ *   - only the homes above, and case-sensitive: no other field is touched, and a lower-case common word never is;
+ *   - an occurrence of the old name INSIDE another stored proper name of the record (a person, a house, a power, a quarter:
+ *     "Ana Ford", "Ford Abbey") is masked and left as it is;
+ *   - where the old name IS another stored name (a house called what the town is called), nothing but `name` is
+ *     rewritten: the sentence cannot say which it means, and the rename does not guess.
+ *   - a home the DM EDITED (`userEdits.js :: EDITABLE_FIELDS.settlement`, the ledger `_userEdits[home]`) is not rewritten:
+ *     the field and the ledger's `value` are the DM's words, as typed; the ledger's `originalValue` (the engine's sentence)
+ *     follows the rename through the ledger's own writer (`rekeyUserEditOriginal`), so a revert prints it under the new name
+ *     (point 124's cure, the chair's ruling K2-3);
+ *   - the AI narrative takes the same rewrite (`townNameRewrite`, read by `lib/narrativeMutations.js :: applyTownRenameToAiData`).
+ * A rename back restores the record byte for byte where the new name was in none of the homes before.
+ * Pure: the record handed in is never mutated.
+ */
+import { substituteWholeWord } from '../lib/wholeWord.js'; // K2-6: the leaf, never `narrativeMutations.js` (a lazy chunk)
+import { isEdited, rekeyUserEditOriginal } from './userEdits.js';
+import { deepClone } from './clone.js';
+
+/** The stored sentence homes of a town's own name, each a top-level key whose value is a sentence. */
+export const TOWN_NAME_SENTENCE_KEYS = Object.freeze(['arrivalScene', 'pressureSentence']);
+/** The crisis containers whose entries' `summary` is a stored sentence (one entry or a list; `stressors` mirrors `stress`). */
+export const TOWN_NAME_CRISIS_KEYS = Object.freeze(['stress', 'stressors']);
+
+/** @param {unknown} v @returns {string} */
+const text = (v) => (typeof v === 'string' ? v.trim() : '');
+
+/**
+ * Every other proper name the record stores: its people, houses, powers and quarters (the keys a born record carries:
+ * `scripts/check-observed-shape-readers.mjs`; the legacy top-level `factions` is not read, PEOPLE-5's FPZ).
+ * @param {{ npcs?: unknown, institutions?: unknown, powerStructure?: { factions?: unknown } | null, spatialLayout?: { quarters?: unknown } | null }} s @returns {string[]}
+ */
+function otherNamesOf(s) {
+  /** @type {string[]} */
+  const out = [];
+  /** @param {unknown} list @param {string[]} keys */
+  const take = (list, keys) => {
+    if (!Array.isArray(list)) return;
+    for (const row of list) for (const k of keys) { const n = text(row?.[k]); if (n) out.push(n); }
+  };
+  take(s.npcs, ['name']);
+  take(s.institutions, ['name']);
+  take(s.powerStructure?.factions, ['name', 'faction']);
+  take(s.spatialLayout?.quarters, ['name']);
+  return out;
+}
+
+/** @param {string} str @returns {string} */
+const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
+ * THE SHIELD's PLACEHOLDER (the chair's ruling K2-9, READER 124's plants). A shielding name is masked before the whole-word
+ * substitution runs and restored after it. The placeholder holds NO word character: its delimiter is U+E000 and its index is
+ * written in the private-use digits U+E001 to U+E0FF (base 255), never in ASCII digits or letters, so no town's name (a
+ * town may be named "1" or "a") can equal it or any part of it. FAIL CLOSED: a home that already holds a character of that
+ * range is left as it is, and a rename whose old or new name holds one rewrites no home (`townNameRewrite` gives null).
+ */
+const MASK_RANGE = /[\uE000-\uE0FF]/u;
+/** @param {number} i @returns {string} the index in private-use digits */
+const maskDigits = (i) => { let n = i; let out = ''; do { out = String.fromCharCode(0xE001 + (n % 255)) + out; n = Math.floor(n / 255); } while (n > 0); return out; };
+/** @param {string} digits @returns {number} */
+const unmaskDigits = (digits) => [...digits].reduce((n, c) => n * 255 + (c.charCodeAt(0) - 0xE001), 0);
+
+/**
+ * One sentence, the old name rewritten wherever it is not inside another stored name.
+ * @param {string} sentence @param {string} oldName @param {string} newName @param {string[]} shields the names that hold it
+ * @returns {string}
+ */
+function rewrite(sentence, oldName, newName, shields) {
+  if (MASK_RANGE.test(sentence)) return sentence; // FAIL CLOSED (K2-9 (b)): a home already holding the mask's range
+  if (!shields.length) return substituteWholeWord(sentence, oldName, newName);
+  /** @type {string[]} */
+  const held = [];
+  let masked = sentence;
+  for (const name of shields) {
+    masked = masked.replace(new RegExp(escapeRegex(name), 'gu'), (m) => { held.push(m); return `\uE000${maskDigits(held.length - 1)}\uE000`; });
+  }
+  return substituteWholeWord(masked, oldName, newName).replace(/\uE000([\uE001-\uE0FF]+)\uE000/gu, (/** @type {string} */ _m, /** @type {string} */ d) => held[unmaskDigits(d)]);
+}
+
+/**
+ * THE ONE RULE OF A TOWN's RENAME, for any text: whole word, the record's other stored names shielding, and NOTHING
+ * rewritten where the old name IS another stored name (the do-nothing rule: `null`). The record's cascade below and the AI
+ * narrative's (`narrativeMutations.js :: applyTownRenameToAiData`) both read it, so the two follow one rule.
+ * @param {object} settlement the town's record (before or after the rename: its other names are the same)
+ * @param {string} oldName @param {string} newName
+ * @returns {((v: unknown) => unknown) | null} the rewrite of a text (a non-string is handed back), or null where nothing is rewritten
+ */
+export function townNameRewrite(settlement, oldName, newName) {
+  const from = text(oldName);
+  const to = text(newName);
+  if (!settlement || typeof settlement !== 'object' || !from || !to || from === to) return null;
+  if (MASK_RANGE.test(from) || MASK_RANGE.test(to)) return null; // FAIL CLOSED (K2-9 (b)): a name holding the mask's range
+  const others = otherNamesOf(/** @type {Parameters<typeof otherNamesOf>[0]} */ (settlement));
+  if (others.includes(from)) return null;
+  const shields = others.filter((n) => n !== from && substituteWholeWord(n, from, '\uE001') !== n);
+  return (v) => (typeof v === 'string' ? rewrite(v, from, to, shields) : v);
+}
+
+/**
+ * The record under its new name, the stored sentences that held the old one rewritten.
+ * @template {object} T
+ * @param {T} settlement the town's record
+ * @param {string} oldName its name before the rename
+ * @param {string} newName its name after it
+ * @returns {T} a new record (the one handed in where nothing changes)
+ */
+export function renameTownInRecord(settlement, oldName, newName) {
+  if (!settlement || typeof settlement !== 'object') return settlement;
+  const from = text(oldName);
+  const to = text(newName);
+  let out = /** @type {Record<string, unknown>} */ ({ ...settlement });
+  if (to || !('name' in out)) out.name = to || out.name;
+  const said = townNameRewrite(settlement, from, to);
+  if (!said) return /** @type {T} */ (out);
+  let copied = false;
+  for (const k of TOWN_NAME_SENTENCE_KEYS) {
+    if (isEdited(out, k)) {
+      // EDITED (K2-3 (A)): the DM's words stay; the engine's original follows through the ledger's own writer, on a copy of
+      // the record (the one handed in is never mutated; an edited home is rare, so the copy is taken only then)
+      if (!copied) { out = deepClone(out); copied = true; } // the sanctioned seam (K2-4): the store hands in an immer draft, which structuredClone refuses, so `deepClone` takes its JSON path there
+      rekeyUserEditOriginal(out, k, said);
+      continue;
+    }
+    if (typeof out[k] === 'string') out[k] = said(out[k]);
+  }
+  /** @param {{ summary?: unknown } | null | undefined} e @returns {unknown} a crisis entry, its `summary` said under the new name */
+  const entry = (e) => (e && typeof e === 'object' && typeof e.summary === 'string' ? { ...e, summary: said(e.summary) } : e);
+  /** @param {unknown} v a crisis container: one entry or a list (TOWN_NAME_CRISIS_KEYS) */
+  const crisis = (v) => (Array.isArray(v) ? v.map(entry) : v && typeof v === 'object' ? entry(v) : v);
+  if ('stress' in out) out.stress = crisis(out.stress);
+  if ('stressors' in out) out.stressors = crisis(out.stressors);
+  return /** @type {T} */ (out);
+}
