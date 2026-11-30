@@ -994,3 +994,23 @@ so `honorificOfTitle` reads the STORED TITLE alone: the sex minted into the titl
 gendered, or one sex-neutral honorific. The builder sends a words table first; the chair signs; THE OWNER'S VETO.
 SHARD LAND127 2/4 on 78bb04c47: 12 failing of 11,055 (lane/shard-land127-2of4-2026-11-27 at 2caf44d1e). Compared
 with the line's reds when all four are in; the landing's shards are run again on the cured tip.
+
+## 16:20 UTC: THE LEAK CURE IS BUILT WHOLE; THE THIRD WHOLE CHECK RUNS
+REBUILD 7 (Opus, inside the chair's session, 56 minutes) handed back 7a86ff036; the chair rebuilt the edge bundles
+once (a168a5919, the leak clone's tip) and started `npm run check` DIRECTLY in /home/user/leak2 (log
+/home/user/leak-check3.log, its exit code on its last lines). Not yet pushed: the push follows the check.
+6n (20c5db4bf, a4c2b3cad, 4cb05bd46, 7881c7cac): the public chronicle passes the veil on the gallery page and the
+campaign member page; hidden houses matched as the event list prints them; LL-17's sentence; LL-18. Red-first 9
+tests; mutants 16 of 16 killed. Measure, 121 births on PGlite: lines naming a hidden house 212 to 0 on both pages; a
+frozen page's later lines 333 to 0; shares older than the veil 121 of 121 byte-equal; nothing hidden 67 of 67
+byte-equal; LL-18 drops 0 of 333. J2 and J4's hand-built cases green on the real code.
+6f (d0524cae0): OWNER-REQUEST.md finished (items 1 to 25, F1 to F4); the four owner queries run as written on PGlite;
+the 6h drop recipe tried on a scratch clone (three conflicts, the note says how).
+6s (225c0bfc0, f5df674ee, 7a86ff036): first paint raw 1,042,033 (master) to 1,042,140; the generation worker
+1,574,838 to 1,575,029; gzip and Brotli green; both limits re-recorded by their own doors.
+SIGNED LL-SIZE-2 (vetoable): first paint +107 B raw and the worker +191 B over master, every byte traced by six
+builds (the brief's "+1 B for certain" for the worker was wrong: 6d added 190).
+NOT CURED, named in the note: the server answers the live chronicle to a direct caller; the frozen tile, title and
+import show today's town; a house's name in prose (the narration half unverified); the hook does not hold the saved
+switch itself; the old-tab window after a deploy; hand-set eyes do not reach the party link or the campaign map;
+NEW named limit: the printed-name matcher can over-withhold a line where a cut name is a common word.
