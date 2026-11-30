@@ -13,6 +13,12 @@ figures are here.
 
 CONFIRMED = executed by me in this session. PLAUSIBLE = by reading only; the settling run is named.
 
+## 18:19 UTC on 2026-11-30: THE WHOLE WORD IS GIVEN: THE CURE STANDS WITH NAMED LIMITS on e6f51cc11
+The one judgement on the final tip is the LAST section of this file ("17:45 to ..."). In one breath: every unit holds by my
+own runs (6 to 6n, 6k, 6s); no stopper; the owner may merge and run his steps in the note's order; the note owes five
+corrections, two of them before he acts (HOW to merge: a pull request, not a local push; the recipe to drop 6h leaves the
+phone chrome census red). Everything below is the record, oldest findings first after the two "where this stands" tables.
+
 ## 14:11 UTC on 2026-11-30: WHERE THIS STANDS NOW (my context began with a summary a second time at 13:55; COMMON, the start message and STATE re-read)
 **THE TIP ON ORIGIN IS 86ef32033 (6h, judged: it holds my two roads).** Being built: 6i and 6m; then 6k, 6f, 6s. The whole
 word is written on the last tip the chair sends. Since the 13:10 table below:
@@ -1236,4 +1242,76 @@ narration's copy of the town: the narration was written from the whole DM record
 hides; UNVERIFIED on a real narration: I have none; the road is the same field). THE SENTENCE I PUT TO THE CHAIR FOR "Also
 not cured here": "Hiding a house removes its card and the lines the engine writes about it. It does not read your prose: if
 you, or a narration you chose to share, wrote that house's name into another card's text, visitors still read it."
+
+## 17:45 to 18:18 UTC: THE ONE JUDGEMENT ON THE FINAL TIP e6f51cc1155e1963dde88c2c3d451c339d9cf310 (the chair's tip of 17:47; its whole check run directly on that commit: exit 0, 0 failing of 36,366, the build, `verify:dist` STRICT DIST OK)
+I HAD BEEN IDLE SINCE 15:33 BY THE CHAIR's ORDER. On the tip: a detached worktree `/home/user/cure6`, two scratch copies (one
+for my probe files, one clean). READ WHOLE: the diff since cddc8419e (6n: `galleryVeil.js :: veilChronicle` and the hidden
+houses it keeps beside the projection, `lib/gallery.js :: sanitizeDossier`, `CampaignWorldView.jsx`, the import box's
+sentence; 6w's text; every changed test; 6s's two registers; the chair's two commits: the edge bundles rebuilt, the phone
+chrome census). NO EXISTING TEST IS WEAKENED: the one changed assertion (`gallery_privacy.contract.test.js`) now pins the
+chronicle through BOTH `sanitizeChronicle` and the veil. MIGRATIONS AND BACKFILLS HAVE NOT MOVED SINCE f0bbb6b49 (the diff is
+empty), nor `publicSafe.js`, nor the clamp: my PGlite runs as anon (b1 to b4) stand for this tip.
+
+**THE BATTERY (`tools/final-battery.sh`), every step exit 0:**
+
+| asked | my own run on e6f51cc11 | |
+|---|---|---|
+| the channels (`a1`, 48 towns, 6,818 plants, three roads of edit) | every default channel: all entries bare, 0 originals, 0 dates, 0 marks outside a ledger; the owner's record, Revert, `full: true` and the DM share = master 48 of 48 on each road | HOLDS |
+| the criminal income row (`c8`, 300 towns) | births = master 300 of 300; 84 born, 0 served at rest; the block opened: 31 generic and the 1 visible-power row; 99 single openings: 17 served, 0 telling of a flag wholly hidden; everything opened: 53 of 53 as born | HOLDS |
+| 6n BY RENDER (`b7`, `chronicle.test.jsx`: the real function as anon, then the real `fetchPublicDossier` and the page, every tab) | A (a line names a house hidden whole): NOT PRINTED. D (the DM opened the house): PRINTED again. E, E2 (a person's, a power's card closed): printed, as ruled (their names are never hidden). C (frozen 2026-01-04, a riot of 2026-02-01): NOT PRINTED. G (an untimed line on a frozen page): NOT PRINTED (LL-18). F and F2 (LIVE shares, F2 with a time in its mode record as the product writes it): the later line PRINTED | HOLDS |
+| 6n on 6h's road (`map-member.test.jsx`, `READER_CHRONICLE=1`) | "The Thieves' guild (powerful) was damaged.": printed in 0 of 18 views (it was the only view that named the house) | HOLDS |
+| the two roads and the old shares (`map-member`, `party-link`) | member page and party link: 0 hidden houses, 0 criminal rows; the map's fetch still returns the unveiled record (an import of a map unchanged); a share older than the veil prints as before (X-21) | HOLDS |
+| the share screen (`screen-roads.test.jsx`, 19 roads) | as on 95ec470b3 (R13 0; R2 2; R8 and R14 where the saved entry does not reach the dialog 2 and 2: LL-16's named dependency; with the re-rendering parent 0 and 0). The import box ends: "It copies the town as it is today, not the frozen copy." (LL-17) | HOLDS |
+| the pages (`pages-walk`, r2-11, r2-117, r2-382, r2-3827; desktop and the phone flag) | 0 empty headings; 0 criminal income lines; the phone prints the desktop's lines (2,425 and 2,527) | HOLDS |
+| the sentences (`sentences.test.jsx`) | the party bar's and the campaign option's sentences print exactly as the note quotes them | HOLDS |
+| my earlier mutants (`m4`, 17) | 17 of 17 KILLED by an assertion: **J2 and J4 now die** (the two hand-built cases) | HOLDS |
+| my mutants of 6n (`m5-mutants-6n.mjs`, six, none the builder's) | K1 (the cut at now), K3 (a live share cut by its own time), K4 (the member dossier kept across members), K5 (no name test on a frozen page), K6 (the member page's chronicle past the door): KILLED. **K2 SURVIVES** (the hidden houses recorded only when a grouping is veiled too): a missing arm, NOT a fault: executed on the real code, a share with all 12 default groupings opened and the house still hidden withholds the line | HOLDS; one arm unheld |
+| my gates, as named commands on the clean copy | 12 files 147 tests green (the cure's own tests, the share screen, the phone census); migration head 204, contiguous, pending; `typecheck:ratchet` 167 of 167; `typecheck:domain:strict` 1,113 of 1,113; eslint on the ten touched files 0 | GREEN |
+
+ONE THING OF 6n TO SAY, hand-built rows only (my row H): a frozen share whose mode record holds NO time (`clampShareMode`
+keeps `mode: snapshot` without `at`; the product's own `modeRecord` always writes one) cuts nothing: the later riot is
+printed. The code says so in a comment ("A frozen share with no time of its own drops nothing"); the note does not; LL-18's
+own reason (nothing says a line is not later) would drop them all.
+
+**6s (the sizes).** The two registers' notes close exactly: first paint 1,042,033 + 867 + 984 + 399 - 2,143 = 1,042,140
+(+107); the worker 1,574,838 + 1 + 190 = 1,575,029 (+191); each by its own door; the gzip and Brotli budgets not moved. The
+chair's `verify:dist` on this commit is green. NOT MEASURED BY ME: the built bytes (my static walk reads source: +1,037 B of
+eager source over master after 6k, the same direction).
+
+**6f (THE OWNER's NOTE), read whole (321 lines) against what I know is and is not cured.**
+ITS FOUR COUNT QUERIES, parsed out of the note and run AS WRITTEN under PGlite on master's chain over my eight row shapes
+(`q2-owner-queries.mjs` with `NOTE=`): none raises; (a) counts the rows whose frozen copy holds an original (my shapes 3,
+4, 5, 6); (b) the rows whose switch is off and whose frozen copy holds a person's goal (4, 6, 7: the leak, and a person
+revealed on purpose, as its own comment says); (c) every edited public town, live shares included (1, 3, 4, 5, 6, 8);
+(d) the share made before the veil (8). The column is `not null default '{}'`, so (d) misses no row.
+EVERY LIMIT I KNOW IS SAID: the veil is the page's, not the server's; shares older than the veil; prose; the frozen share's
+tile, title, live record and import; the chronicle to a direct call; the old-site window; LL-16's dependency; the three
+named limits; the four generated fields; seeds. FIVE THINGS IN IT ARE NOT SO, OR OWED AND UNSAID:
+1. **STEP 1 DOES NOT SAY HOW TO MERGE.** No pull request exists for this branch (the open ones are #74 and #75). The note's
+   own warning forbids pushing master from a local checkout until #74 is merged. So step 1 means: open a pull request from
+   `lane/ledger-leak-rebuild-2026-11-30` into master and press its Merge button; and the same door for step 4's follow-up
+   commit (the applied head and `docs/CURRENT_STATE.md`). As written a tired owner merges locally and pushes.
+2. **THE RECIPE TO DROP 6h LEAVES MASTER RED.** EXECUTED on a scratch copy of this tip, step by step as the note writes it:
+   `git revert --no-edit a4c2b3cad 7399f1b54` stops on exactly the three conflicts it names; resolved as it says (in the
+   manifest's first conflict the 6i ENTRY stays although its text names the roads file: I dropped it once by a careless
+   filter and put it back); 6i's roads file removed; the census refrozen by its door (THAT RUN FAILS BY DESIGN, which the
+   note does not say); then its test command: `tests/lint` 198 files, 3,024 tests green; `tests/security`,
+   `tests/components/gallery` and the share-screen file green (172 files in my first run). BUT
+   `tests/components/phoneChromeFloor.census.test.js`, which the command does not run, FAILS: "/realm floored 494 -> 493",
+   "/map floored 494 -> 493". The chair's last commit e6f51cc11 recorded 6h's one sentence there after the recipe was
+   proven (on f5df674ee). THE RECIPE OWES `git revert e6f51cc11` (or the two rows re-recorded) and that file in its last
+   line. (In my scratch copy the refreeze first refused my untracked `node_modules` link: my set-up, not the recipe.)
+3. STEP 7 STILL SAYS the grounding bundle's freshness test "is red again until the chair rebuilds the bundles once more at
+   the very end of the branch". It is rebuilt (a168a5919: the source hash and the dates; the bundle's code did not move).
+4. "When you OPEN the criminal underside ... the lines come back, except a line named after a house that is still hidden":
+   NOT where a VISIBLE power carries that name (LL-11 (2)): there the line comes back while the house stays hidden (my
+   r2-3827; 1 of my 300 towns; the builder's 3 of 572).
+5. UNSAID: the frozen share with no time of its own (above; hand-built rows only).
+WHAT A TIRED OWNER ON A PHONE WOULD DO FROM IT: the right thing at steps 2 to 7 (the warnings and the order are true and
+stand first); at step 1 he lacks the one sentence that says where to press.
+
+**THE WHOLE WORD, sent 18:18: STANDS WITH NAMED LIMITS on e6f51cc11.** The owner may merge and run his steps in the note's
+order. No stopper is in my hand. NOT MEASURED BY ME, at any tip: the built bytes; the hosted database (every server
+result is PGlite on master's chain under my scaffold of the stock grants); a real browser (the phone is the app's own
+mobile flag in jsdom); a real narration; the map's own state (markers, labels).
 

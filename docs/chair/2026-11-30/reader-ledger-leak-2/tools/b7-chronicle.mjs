@@ -19,6 +19,8 @@
  *   E. a PERSON whose card the DM closed, named by a line; E2. a POWER whose card the DM closed, named by a line.
  *   F. a LIVE share after the later event: a live page follows the town, so the later line stays.
  *   G. a frozen share whose log holds a line with NO time: is it kept or dropped?
+ *   F2. a LIVE share whose mode record carries a time (the product's own shape): the later line must stay.
+ *   H. a frozen share whose mode record holds no time: what is cut?
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { CURE, MASTER, tree, load, configSweep, birth, seedOf, json, overridesOf, now } from './lib.mjs';
@@ -118,6 +120,13 @@ R.steps.push({ step: 'C. frozen on 2026-01-04; an event applied on 2026-02-01', 
 // F. a LIVE share after the later event; G. a frozen share whose log holds a line with no time.
 const Frow = await row(live, { phase: 'canon', eventLog }, overridesOf(C));
 { const d = await readAnon(Frow.slug); R.steps.push({ step: 'F. a LIVE share, the later event in its log', chronicleLines: (d.chronicle || []).map(e => e.narrativeSummary), _raw: d }); }
+// F2. a LIVE share as the product's own mode record writes it (`{ mode: 'live', at }`: a live share carries a time too):
+//     the later line must STAY (a live page follows the town; only a frozen page is cut).
+const F2row = await row(live, { phase: 'canon', eventLog }, overridesOf(C, [], { mode: 'live', at: '2026-01-04T00:00:00.000Z' }));
+{ const d = await readAnon(F2row.slug); R.steps.push({ step: 'F2. a LIVE share whose mode record carries a time (2026-01-04), the later event in its log', chronicleLines: (d.chronicle || []).map(e => e.narrativeSummary), _raw: d }); }
+// H. a frozen share whose mode record carries NO time (a hand-built or older row): what is cut?
+const Hrow = await row(live, { phase: 'canon', eventLog }, (() => { const o = overridesOf(C, [], { mode: 'snapshot', at: '2026-01-04T00:00:00.000Z', snapshot: frozen }); const v = o && o.$veil; if (v && typeof v === 'object') delete v.at; return o; })());
+{ const d = await readAnon(Hrow.slug); R.steps.push({ step: 'H. a frozen share whose mode record holds NO time', modeAsServed: { mode: d.gallery_member_overrides?.$veil?.mode ?? null, at: d.gallery_member_overrides?.$veil?.at ?? null, hasCopy: !!d.gallery_member_overrides?.$veil?.snapshot }, chronicleLines: (d.chronicle || []).map(e => e.narrativeSummary), _raw: d }); }
 R.lineG = 'A line with no time.';
 const untimed = [...eventLog.slice(0, -1), { id: 'ev-untimed', narrativeSummary: R.lineG, event: { id: 'ev-untimed', type: 'TABLE_INCIDENT' } }];
 const Grow = await row(live, { phase: 'canon', eventLog: untimed }, overridesOf(C, [], { mode: 'snapshot', at: '2026-01-04T00:00:00.000Z', snapshot: frozen }));

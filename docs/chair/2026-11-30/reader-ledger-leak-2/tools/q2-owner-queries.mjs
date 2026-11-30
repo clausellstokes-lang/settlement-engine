@@ -49,6 +49,7 @@ for (let k = 0; k < Q_TOWNS; k += 1) {
   await mk(town, '5 the owner\'s DM share (DM-wide copy, switch on)', rec, { shareDm: true, overrides: snap(M, M.V.galleryPayloadFor(rec, { shareDm: true })) });
   await mk(town, '6 public frozen copy, one person revealed on purpose', rec, { overrides: snap(M, M.V.galleryPayloadFor(rec, { memberOverrides: { [n0]: { revealDm: true } } }), { [n0]: { revealDm: true } }) });
   await mk(town, '7 DM-wide copy, switch off, UNEDITED town', born, { shareDm: true, overrides: snap(M, M.V.galleryPayloadFor(born, { shareDm: true })), thenOff: true });
+  await mk(town, '8 a share made BEFORE the veil (no mark), edited town', rec, { overrides: {} });
 }
 const SNAP = `gallery_member_overrides #> '{$veil,snapshot}'`;
 const FORMS = {
@@ -60,6 +61,14 @@ const FORMS = {
   '(b) by the operator: @? \'$.npcs[*].goal\'': `is_public and gallery_share_dm is not true and jsonb_typeof(${SNAP}) = 'object' and (${SNAP}) @? '$.npcs[*].goal'`,
   '(c) a LIVE record that holds an original (not asked by the note)': `is_public and jsonb_path_exists(data, 'strict $.**._userEdits.*.originalValue')`,
 };
+// THE NOTE's OWN QUERIES (env NOTE=<path to OWNER-REQUEST.md>): the first ```sql block, each statement as written.
+if (process.env.NOTE) {
+  const text = readFileSync(process.env.NOTE, 'utf8');
+  const block = (text.match(/```sql\n([\s\S]*?)```/) || [])[1] || '';
+  const statements = block.split('\n').map(l => l.replace(/^\s{0,3}/, '')).filter(l => !/^\s*--/.test(l)).join('\n').split(';').map(x => x.trim()).filter(Boolean);
+  for (const k of Object.keys(FORMS)) delete FORMS[k];
+  statements.forEach((st, i) => { const w = st.replace(/^[\s\S]*?\bwhere\b/i, '').trim(); FORMS[`the note's query (${'abcdefgh'[i]}) as written: ${w.replace(/\s+/g, ' ').slice(0, 70)}`] = w; });
+}
 const R = { probe: 'q2-owner-queries', at: now(), towns: Q_TOWNS, rows: rows.length, forms: {} };
 for (const [label, where] of Object.entries(FORMS)) {
   const f = { whole: null, wholeError: null, byVariant: {}, errorsByVariant: {} };
