@@ -92,8 +92,9 @@ const EXEMPT = Object.freeze({
 describe('127-17 / 127-18 (2): THE GUARD: no rule reads a person\'s printed role or title outside the door', () => {
   test('every such line reads through a door, or is listed with its reason (the list shrinks with the code)', () => {
     const READ = /\b[\w$]+(?:\?\.|\.)(?:role|title)\b(?!\s*[:(])|\brosterRoleOf\(/;
-    const DOOR = /cultureTrueFaceOf|faceOfRole|faceOfTitle|titleWordKey|CULTURE_TRUE_127_SOVEREIGN_FACE/;
-    const TESTV = (/** @type {string} */ v) => new RegExp(String.raw`\b${v}\b\s*(?:\?\.|\.)(?:includes|match|startsWith|endsWith|search)\(|\.(?:test|exec)\(\s*${v}\b|\b${v}\s*===\s*['"]`);
+    const DOOR = /cultureTrueFaceOf|faceOfRole|faceOfTitle|titleWordKey|CULTURE_TRUE_127_SOVEREIGN_FACE|\binstitution\??\.title\b/; // the last: the face key itself, read off the card
+    // 127-20: also a bound title or role COMPARED THROUGH A HELPER (`lastWordOf(title) === lastWordOf(office)`, cardPowers.js)
+    const TESTV = (/** @type {string} */ v) => new RegExp(String.raw`\b${v}\b\s*(?:\?\.|\.)(?:includes|match|startsWith|endsWith|search)\(|\.(?:test|exec)\(\s*${v}\b|\b${v}\s*===\s*['"]|\b[\w$]+\(\s*${v}\s*\)\s*[!=]==|[!=]==\s*[\w$]+\(\s*${v}\s*\)`);
     /** @param {string} dir @returns {string[]} */
     const files = (dir) => readdirSync(dir).flatMap((f) => { const p = join(dir, f); return statSync(p).isDirectory() ? files(p) : /\.(js|jsx)$/.test(f) ? [p] : []; });
     /** @type {Record<string, number>} */ const found = {}; let doored = 0;

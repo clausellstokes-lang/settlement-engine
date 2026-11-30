@@ -47,7 +47,7 @@ export function currentGovernmentName(name) {
 }
 
 /** new name -> the old name it replaces (the first, where a rename holds several). @type {ReadonlyMap<string, string>} */
-const OLD = new Map(GOVERNMENT_NAME_RENAMES.map((r) => /** @type {[string, string]} */ ([r.name, r.oldNames[0]])));
+const OLD = new Map(GOVERNMENT_NAME_RENAMES.map((r) => /** @type {[string, string]} */ ([r.name.toLowerCase(), r.oldNames[0]]))); // keyed lower-case: the door matches any case
 
 /**
  * THE WORD MATCHERS' NAME (the thirteenth chair's 127-11 (4)): a faction-name test written against the old words
@@ -59,7 +59,7 @@ const OLD = new Map(GOVERNMENT_NAME_RENAMES.map((r) => /** @type {[string, strin
  */
 export function governmentMatchName(name) {
   const s = String(name ?? '');
-  return s.replace(/high temple council|temple council|council of notables/gi, (m) => OLD.get(GOVERNMENT_NAME_RENAMES.find((r) => r.name.toLowerCase() === m.toLowerCase())?.name ?? '') ?? m);
+  return s.replace(/high temple council|temple council|council of notables/gi, (m) => OLD.get(m.toLowerCase()) ?? m);
 }
 
 /** Is this an old name the table renames (exact, trimmed)? @param {unknown} name @returns {boolean} */

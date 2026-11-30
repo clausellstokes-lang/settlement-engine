@@ -138,7 +138,10 @@ export function cardHatsOf(card) {
   // K10 (point 124c): a born name that already holds its title in brackets ("Senggum Chagatai (the senior guild master)") is not
   // followed by it again: the hats keep the office alone, or nothing (`nameHoldsRole.js`, the one helper)
   const held = nameHoldsRole(c.name, title);
-  if (office && lastWordOf(title) === lastWordOf(office)) return held ? '' : title;
+  // CULTURE-TRUE 127 (127-20): "the same office" is decided by the title's FACE KEY (the house's own `institution.title`, which a
+  // holder's form leaves unmoved), never by its printed word: a woman priest born "the priestess" beside Elder Priest prints her
+  // one form once ("…, the priestess, holds its seat"), and so does a woman boat-headman "the boat-master" beside Headman
+  if (office && lastWordOf(c.institution?.title || title) === lastWordOf(office)) return held ? '' : title;
   if (office) return held ? office : `${title} and ${office}`;
   const role = String(c.role || '').trim();
   return nameHoldsRole(c.name, role) || (held && role === title) ? '' : role;
