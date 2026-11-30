@@ -1,3 +1,15 @@
+# CULTURE-TITLES 2 (the resuming seat, thirteenth chair session_01FbPLbfwr9Z4QGmaBvzwqyi): STATE at 08:05 UTC on 2026-11-30 (`date -u`)
+
+**Now.** The baseline render (`size-run.sh <scratch> 2`) is RUNNING in the background, started 07:58 UTC; 1,052 of 3,600 rows at 08:04. Its output is in the session scratchpad (not in git). Next: `census-analyze.mjs <run> <samples>` into `CENSUS-TABLES.txt` and `CENSUS-SAMPLES.txt`, the false-hit read, the neutral table, the plan of the red test, then the message `127 TABLE <sha>` and WAIT. Nothing in `src/` or `tests/` changed. CONFIRMED.
+
+**Built (docs only).** `tools/census-analyze.mjs` extended: players' page by culture; the record fields that hold each word (the render files' attribution); a samples file (ten owner's lines a word, three players'). Ran on a partial corpus of 355 C towns (exit 0). UNVERIFIED over the full corpora.
+
+**SURPRISE, sent to the chair at about 08:03 UTC:** the TITLES-1 to 3 culture office ladders (`cultureOfficeTitles.js`) print nowhere. `officeTitleIn` has no caller, and `git log --all -S "officeTitleIn("` over src/generators and src/domain finds no commit on any ref. The leader's role is born from `officeTitles.js :: OFFICE_TITLES` alone (`castPowers.js:436`). 0 hits for 17 ladder words in ~1,000 rendered small towns. CONFIRMED. Asked: does 127 stay neutral fallbacks only (proposed), or take "U12"?
+
+---
+
+# (the predecessor's STATE, kept below as written)
+
 # CULTURE-TITLES, point 127: STATE at the stop (06:51 UTC on 2026-11-30, read from `date -u`)
 
 **The stop.** The twelfth chair (session_01ACmDYYKmPYRrgSezWjBisz) ordered "STOP AND RECORD" because the owner is moving the program to another account. I stopped the baseline render at 06:51 UTC, partway through. Nothing in `src/` or `tests/` has been changed.
