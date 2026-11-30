@@ -674,3 +674,14 @@ SEATS: seven active. WAITING FOR A SEAT: 127b's builder; 124e's (after 124b land
   (204's `@rollback` works as written; the site rolled back alone breaks every gallery read); query (a) counts no live
   share (the larger count is on the row's own `data`). The chair's bundle commit: RIGHT, by the reader (87 of 87; the
   seed code in the bundles is dead). The leak builder's queue: 6h, 6i, 6m, 6k, 6f, 6s.
+- 13:24 UTC on 2026-11-30: **6h BUILT (7399f1b54; the tip on origin 86ef32033); LEDGER-LEAK REBUILD 4 STOPPED AT ITS CONTEXT LIMIT.** Its
+  measure, 121 births through each road's REAL chain (each tree's migrations under PGlite; `fetchPublicDossier`;
+  `fetchGalleryMap` and the member page): default-hidden houses named / described on the party link and on the campaign
+  member page: master 212 / 212, the tip 212 / 212, **after 6h 0 / 0**; both roads now equal the gallery page at rest 121
+  of 121; a truly unmarked (pre-veil) share byte-equal to before 121 of 121. The cure is `gallery.js :: atRestDossier`,
+  client-only, 22 lines; red first 5 of 8 on both roads; 4 of 4 mutants; the owner's own views untouched (by grep); three
+  screen sentences pinned. NOT CHECKED: the full rendered text of the member page; the import road (untouched by design).
+  **THE UNITS STILL OWED, one file: `docs/chair/2026-11-30/ledger-leak-rebuild/UNITS-REMAINING.md`** (6i, 6m, 6k, 6f, 6s,
+  each as ruled). **LEDGER-LEAK REBUILD 5** (a fresh Opus builder inside this session) builds 6i and 6m; a sixth seat takes
+  6k, 6f, 6s; then the chair: the edge bundles once more if an input moved, the third whole check run directly, the push,
+  the reader's whole word.
