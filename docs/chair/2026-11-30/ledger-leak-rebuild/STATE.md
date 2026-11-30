@@ -309,3 +309,23 @@ started Mon Nov 30 07:57:10 UTC 2026
   item 13 (6w's search_path, already in migrationRehearsalCore.mjs: tests/ops 120/120); a THIRD named limit (6n's
   printed-name matcher can over-withhold a line when a cut name is a common word).
 - NOT DONE BY THIS SEAT: the size section (6s, next).
+- 6f COMMITTED d0524cae0 (tests/lint 3024/3024, docs 146, ops 120, eslint 0).
+
+## 6s, REBUILD 7 (CONFIRMED, executed)
+- `npm run build` at d0524cae0, then `npm run verify:dist`: RED on exactly two size tests (no third, gzip and Brotli green):
+  the worker 1,575,029 against 1,574,838 (+191); first paint 1,042,140 against 1,042,033 (+107).
+- ATTRIBUTED by a fresh `vite build` of a git archive at six commits (`/home/user/leak7-scratch/sizes/run.sh`; the first-paint
+  budget set to 0 in the scratch copy only, so the file's own closure walk prints its figure): master db832c89 1,042,033 /
+  1,574,838 (both recorded figures reproduced); e384ead7d (6, 6c, 7a) 1,042,900 / 1,574,839; d03d9e46f (6d) 1,043,884 /
+  1,575,029; 53076bb24 (6e-6i) 1,044,283 / =; 95ec470b3 (6m) = / =; cfb4c94f0 (6k) 1,042,140 / =; the tip =. Sums close.
+- NOTHING MORE BOUGHT BACK (6k was the buy-back; the brief's 6s re-records what is still over). RE-RECORDED, each by its
+  own door, citing LL-SIZE-1: 225c0bfc0 (the worker ceiling and its dated note), f5df674ee (the raw first-paint budget,
+  its ARCH car 2 pin, its note at file end). `verify:dist` then GREEN: STRICT DIST OK, 60 files, 568 tests.
+  THE WORKER RISE IS +191, NOT THE +1 THE BRIEF NAMED "for certain": the chair signs or refuses it (drop 225c0bfc0).
+- OWNER-REQUEST.md: "THIS CURE MAKES THE SITE SLIGHTLY LARGER" with these figures.
+- THE 6h DROP RECIPE RE-PROVEN on a scratch clone of f5df674ee (the final code tip): THREE conflicts (gallery.js's import,
+  the manifest, and this STATE.md: keep ours; the note says so), 6i's roads file removed, census refrozen by its door:
+  tests/security + tests/components/gallery + the share-screen files 2038 passed, 1 skipped (173 files); tests/lint
+  3014/3014 tests (ledgerCitationIntegrity cannot load in a clone without the review-fixes ref: environment).
+- NOT PUSHED (the chair pushes). The three edge bundles' freshness: aiGroundingBundle red since 6k (userEdits.js), for the
+  chair's one rebuild at the end; this seat touched no other bundle input.

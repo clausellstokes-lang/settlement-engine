@@ -144,9 +144,10 @@ Run from a clean checkout of the merged branch (the commit numbers are this bran
 git revert --no-edit a4c2b3cad 7399f1b54     # 6n's campaign-page commit FIRST, then 6h itself
 ```
 
-Git stops on two small conflicts; resolve them so: in `src/lib/gallery.js`, keep the import line WITH `veilChronicle`
-and WITHOUT `writeShareVeil`; in `scripts/mutation-coverage-manifest.json`, keep the 6i and 6n entries and drop the 6h
-entry and the two lines naming `ledgerLeakPartyAndCampaign` and `ledgerLeakCriminalIncomeRoads`. Then:
+Git stops on three small conflicts; resolve them so: in `src/lib/gallery.js`, keep the import line WITH
+`veilChronicle` and WITHOUT `writeShareVeil`; in `scripts/mutation-coverage-manifest.json`, keep the 6i and 6n entries and
+drop the 6h entry and the two lines naming `ledgerLeakPartyAndCampaign` and `ledgerLeakCriminalIncomeRoads`; in this
+folder's `STATE.md`, keep the branch's own text (`git checkout --ours`). Then:
 
 ```sh
 git rm tests/security/ledgerLeakCriminalIncomeRoads.test.jsx   # 6i's cases on 6h's two pages
@@ -157,6 +158,19 @@ npx vitest run tests/security tests/lint tests/components/gallery tests/componen
 ```
 
 The share screen's two 6h sentences leave with it. The chronicle's rule on the gallery page (6n) stays.
+
+## THIS CURE MAKES THE SITE SLIGHTLY LARGER (6s; signed by the chair under his grant, ruling LL-SIZE-1; you veto it by not merging)
+
+Two size limits the tests hold are raised, each to the exact size measured at the branch's tip, every byte traced to
+the unit that added it (a fresh build of each step):
+
+- **The first page load** (the code every visitor downloads before the site appears): **1,042,033 -> 1,042,140 bytes,
+  +107 bytes** (about 0.01%). The cure first added 2,250 bytes there (units 6 to 6i); 6k moved 2,143 of them to code that
+  loads only when needed. The compressed sizes (gzip, Brotli) stay under their limits and are not moved.
+- **The generation worker** (the code that builds a new town, loaded when a town is generated): **1,574,838 ->
+  1,575,029 bytes, +191 bytes**: 1 byte for 7a's longer seeds, 190 for 6d's one rule that names the criminal income line.
+
+No other size limit is touched. Nothing a user sees is slower by a measurable amount.
 
 ## WHAT YOUR PLAYERS SEE CHANGES (6h)
 
