@@ -1,0 +1,21 @@
+// scratch: the Noble Families witness under the new key: the card speaks, its signer is its member, a non-member could speak
+import { appendFileSync as __a } from 'node:fs';
+import { it } from 'vitest';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { voicePlanOf, OWNER_AUDIENCE } from '../../src/domain/voices/voicePlan.js';
+import { isLawfulSpeaker } from '../../src/domain/voices/cardsOf.js';
+it('noble', async () => {
+  await loadGenerationLawPayloads();
+  for (const seed of JSON.parse(process.env.CANDS)) {
+    const s = generateSettlementPipeline(birthConfig({ settType: 'city' }), null, { seed, customContent: {} });
+    const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+    const card = plan.cards.find((c) => c.kind === 'power' && /noble families/i.test(String(c.power)));
+    const q = card && plan.quotes.get(`power:${card.id}`);
+    if (!q) { __a(process.env.LOG, seed + ' silent\n'); continue; }
+    const signer = s.npcs.find((n) => String(n.id) === q.speaker.id);
+    const member = (signer?.memberships || []).some((m) => m.power === card.power);
+    const others = (card.tiers[1] || []).filter((n) => isLawfulSpeaker(n)).length;
+    __a(process.env.LOG, [seed, 'member', member, 'own', (card.tiers[0] || []).length, 'others', others, q.speaker.name, '|', q.speaker.role].join(' ') + '\n');
+  }
+}, 600_000);

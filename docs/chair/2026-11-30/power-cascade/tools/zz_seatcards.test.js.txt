@@ -1,0 +1,19 @@
+// scratch: towns whose owner plan holds a crisis.seat card that speaks (the V-6-b sample's kind), C and V towns/cities
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { voicePlanOf, OWNER_AUDIENCE } from '../../src/domain/voices/voicePlan.js';
+it('seat', async () => {
+  await loadGenerationLawPayloads();
+  for (const K of ['C', 'V']) {
+    const plan = JSON.parse(readFileSync(K === 'C' ? process.env.PLANC : process.env.PLANV, 'utf8')).filter((r) => /town|city/.test(r.size));
+    for (const row of plan) {
+      const s = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const p = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+      const seat = p.cards.filter((c) => c.pools.includes('crisis.seat'));
+      const noble = p.cards.filter((c) => c.kind === 'power' && /noble families/i.test(String(c.power)) && p.quotes.get(`power:${c.id}`));
+      if (seat.length || noble.length) appendFileSync(process.env.OUT, `${JSON.stringify({ K, seed: row.seed, size: row.size, seat: seat.map((c) => [c.id, !!p.speakers.get(`${c.kind}:${c.id}`)]), noble: noble.map((c) => c.id) })}\n`);
+    }
+  }
+}, 3_600_000);
