@@ -1,0 +1,156 @@
+/**
+ * tests/domain/powerRenameWritesOnce.test.js — POINT 124e U1 (THE DOUBLING; READER 124d's T3, the thirteenth chair's ruling):
+ * A POWER's RENAME WRITES EACH FORM OF THE OLD NAME ONCE.
+ *
+ * `factionRename.js :: substituteName` ran its forms in sequence over one text (the article inside a sentence, the article at
+ * a sentence's head, the whole stored name, the said form), each finding the old name inside what the last one wrote: "Elder
+ * Council" renamed "Old Elder Council" wrote "…in the Old Old Elder Council…"; "The Elder Council" wrote "in the The Elder
+ * Council"; "Military/Guard" to "Military/Guard II" and back left "The Guard/Guard" in the tension's party roster. Each form is
+ * now rewritten once, in one pass over the text as it stood.
+ *
+ * Every rename here is the store's own action (`renameFaction`, the DM's road), on corpus births (plan C of the proof corpora):
+ *   (a) the four containing shapes ("Old P", "P II", "The P", "P of T") on every power of three births: no doubled form is
+ *       written, every leaf equals the same rename to a neutral name with that name's printed forms swapped for the new
+ *       one's (the oracle), and the rename back is byte for byte (the stored kind of 124b set aside);
+ *   (b) READER 124d's witnesses, word for word (C dp-hamlet-0's goal; C dp-town-14's party roster on the way back);
+ *   (c) a power born with its article ("The Highborn Circle", C dp-thorp-14): its head form is written once.
+ */
+import { describe, test, expect, beforeAll } from 'vitest';
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+import { createSettlementSlice } from '../../src/store/settlementSlice.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+
+const HEAVY = 600_000;
+/** @param {unknown} v @returns {any} */ const clone = (v) => JSON.parse(JSON.stringify(v));
+/** the string leaves of a record, path and text, in order @param {unknown} v @param {string} [p] @param {Array<[string, string]>} [out] @returns {Array<[string, string]>} */
+const leaves = (v, p = '', out = []) => {
+  if (typeof v === 'string') out.push([p, v]);
+  else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out));
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out);
+  return out;
+};
+/** the record with 124b's stored kind set aside (a rename writes it down for good) @param {any} r */
+const noKind = (r) => { const x = clone(r); for (const f of x?.powerStructure?.factions || []) delete f.kind; return x; };
+const stubSlice = () => ({
+  auth: { user: null, tier: 'free', loading: false },
+  config: { settType: 'town', culture: 'germanic', terrain: 'grassland', tradeRouteAccess: 'road' },
+  institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {},
+  customContent: {}, importedNeighbour: null, campaigns: [], campaignsLoaded: true,
+  isTierAllowed: () => true, canSave: () => true, maxSaves: () => 50, setPurchaseModalOpen: () => {},
+});
+/** A store holding `rec` as an unsaved draft. @param {any} rec */
+function storeWith(rec) {
+  const store = create(immer((/** @type {any[]} */ ...a) => ({ ...stubSlice(), .../** @type {any} */ (createSettlementSlice)(...a) })));
+  store.setState((/** @type {any} */ s) => { s.settlement = clone(rec); s.savedSettlements = []; s.activeSaveId = null; s.phase = 'draft'; s.eventLog = []; s.systemState = {}; s.editedAt = null; });
+  return store;
+}
+/** The DM's rename through the store's own action. @param {any} store @param {number} index @param {string} to */
+async function rename(store, index, to) {
+  await store.getState().renameFaction(index, to);
+  return clone(store.getState().settlement);
+}
+
+const NEUTRAL = 'Zyx Quorum';
+/** a plain power name (no slash or bracket: its said form is itself) @param {string} n */
+const plain = (n) => !/[/()]/.test(n);
+/** the name after its article, as a sentence prints it after "the" @param {string} n */
+const bodyOf = (n) => n.replace(/^the\s+(?=\S)/i, '');
+/** the neutral rename's text, its printed forms swapped for the new name's @param {string} t @param {string} to */
+const swapped = (t, to) => t.split(`the ${NEUTRAL}`).join(`the ${bodyOf(to)}`).split(`The ${NEUTRAL}`).join(`The ${bodyOf(to)}`).split(NEUTRAL).join(to);
+/** the four containing shapes of a power P of town T, each with the doubled form it must never write @param {string} p @param {string} t */
+const shapesOf = (p, t) => [
+  [`Old ${p}`, /Old Old /],
+  [`${p} II`, / II II/],
+  [`${p} of ${t}`, new RegExp(` of ${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} of `)],
+  ...(/^The /i.test(p) ? [] : [[`The ${p}`, /[Tt]he The /]]),
+].map(([to, twice]) => /** @type {[string, RegExp]} */ ([String(to), /** @type {RegExp} */ (twice)]));
+
+/** @type {Record<string, any>} */
+const born = {};
+beforeAll(async () => {
+  await loadGenerationLawPayloads();
+  for (const [seed, settType] of [['dp-hamlet-0', 'hamlet'], ['dp-thorp-14', 'thorp'], ['dp-town-14', 'town']]) {
+    born[seed] = generateSettlementPipeline(birthConfig({ settType }), null, { seed, customContent: {} });
+  }
+}, HEAVY);
+
+describe('(a) the four containing shapes, every power of three corpus births, through the store', () => {
+  test('no doubled form; every leaf as the oracle; the rename back byte for byte', async () => {
+    /** @type {string[]} */ const failures = [];
+    let renames = 0; let sentencesMoved = 0;
+    for (const [seed, rec] of Object.entries(born)) {
+      const town = String(rec.name);
+      const powers = (rec.powerStructure?.factions || []).map((/** @type {any} */ f) => String(f.faction ?? f.name ?? ''));
+      for (const [index, p] of powers.entries()) {
+        const oracle = leaves(noKind(await rename(storeWith(rec), index, NEUTRAL)));
+        for (const [to, twice] of shapesOf(p, town)) {
+          renames += 1;
+          const store = storeWith(rec);
+          const after = await rename(store, index, to);
+          const got = leaves(noKind(after));
+          const before = new Map(leaves(rec));
+          for (const [q, t] of got) if (twice.test(t) && !twice.test(before.get(q) ?? '')) failures.push(`${seed} ${p} -> ${to}: written twice at ${q}: ${t.slice(0, 160)}`);
+          if (plain(p)) {
+            if (got.length !== oracle.length) failures.push(`${seed} ${p} -> ${to}: ${got.length} leaves, the oracle ${oracle.length}`);
+            else got.forEach(([q, t], k) => { if (swapped(oracle[k][1], to) !== t) failures.push(`${seed} ${p} -> ${to}: ${q}: ${t.slice(0, 160)}`); });
+          }
+          sentencesMoved += got.filter(([q, t]) => before.get(q) !== t && t !== to).length;
+          const back = await rename(store, index, p);
+          if (JSON.stringify(noKind(back)) !== JSON.stringify(noKind(rec))) {
+            const b = leaves(noKind(back)); const r = leaves(noKind(rec));
+            const moved = r.filter(([, t], k) => b[k]?.[1] !== t).map(([q], k) => q).slice(0, 2);
+            failures.push(`${seed} ${p} -> ${to} -> back: not byte for byte (${moved.join(', ') || 'shape'})`);
+          }
+        }
+      }
+    }
+    expect(failures).toEqual([]);
+    // anchored: the shapes ran, and each moved sentences (a rename that wrote nothing would pass vacuously)
+    expect(renames).toBeGreaterThanOrEqual(20);
+    expect(sentencesMoved).toBeGreaterThan(100);
+  }, HEAVY);
+});
+
+describe('(b) READER 124d\'s witnesses, word for word', () => {
+  test('C dp-hamlet-0: "Elder Council" in a goal, under each shape', async () => {
+    const rec = born['dp-hamlet-0'];
+    const index = rec.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === 'Elder Council');
+    expect(index).toBeGreaterThanOrEqual(0);
+    const goalOf = (/** @type {any} */ r) => r.npcs.map((/** @type {any} */ n) => n.goal?.short).find((/** @type {any} */ g) => typeof g === 'string' && g.startsWith('Win two more people in the '));
+    expect(goalOf(rec)).toBe('Win two more people in the Elder Council over to their side before Hristina Lebedev notices.');
+    const want = {
+      'Old Elder Council': 'Win two more people in the Old Elder Council over to their side before Hristina Lebedev notices.',
+      'Elder Council II': 'Win two more people in the Elder Council II over to their side before Hristina Lebedev notices.',
+      [`Elder Council of ${rec.name}`]: `Win two more people in the Elder Council of ${rec.name} over to their side before Hristina Lebedev notices.`,
+      'The Elder Council': 'Win two more people in the Elder Council over to their side before Hristina Lebedev notices.',
+    };
+    for (const [to, sentence] of Object.entries(want)) expect(goalOf(await rename(storeWith(rec), index, to)), to).toBe(sentence);
+  }, HEAVY);
+
+  test('C dp-town-14: "Military/Guard" to "Military/Guard II" and back leaves the party roster as born', async () => {
+    const rec = born['dp-town-14'];
+    const index = rec.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === 'Military/Guard');
+    expect(index).toBeGreaterThanOrEqual(0);
+    const roster = (/** @type {any} */ r) => (r.history?.currentTensions || []).flatMap((/** @type {any} */ t) => t.factions || []);
+    expect(roster(rec)).toContain('Military/Guard');
+    const store = storeWith(rec);
+    expect(roster(await rename(store, index, 'Military/Guard II'))).toContain('Military/Guard II');
+    const back = roster(await rename(store, index, 'Military/Guard'));
+    expect(back).toEqual(roster(rec));
+    expect(back.join('|')).not.toContain('Guard/Guard');
+  }, HEAVY);
+});
+
+describe('(c) a power born with its article: its head form is written once', () => {
+  test('C dp-thorp-14: "The Highborn Circle" renamed "The Highborn Circle II" and "Old The Highborn Circle"', async () => {
+    const rec = born['dp-thorp-14'];
+    const index = rec.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === 'The Highborn Circle');
+    expect(index).toBeGreaterThanOrEqual(0);
+    const narrative = (/** @type {any} */ r) => r.powerStructure.factionRelationships.map((/** @type {any} */ x) => x.narrative).find((/** @type {any} */ t) => /^The .*Highborn Circle.* holds old rights /.test(t));
+    expect(narrative(rec)).toMatch(/^The Highborn Circle holds old rights /);
+    expect(narrative(await rename(storeWith(rec), index, 'The Highborn Circle II'))).toMatch(/^The Highborn Circle II holds old rights /);
+    expect(narrative(await rename(storeWith(rec), index, 'Old The Highborn Circle'))).toMatch(/^The Old The Highborn Circle holds old rights /);
+  }, HEAVY);
+});

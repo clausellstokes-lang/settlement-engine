@@ -1,0 +1,374 @@
+[gate-tail] start:  14:33:15 up 13 min,  0 user,  load average: 1.57, 1.52, 0.81 · cores: 4
+
+ RUN  v4.1.8 /home/user/settlement-engine
+
+ ❯ tests/domain/powerRenameWritesOnce.test.js (4 tests | 4 failed) 1417ms
+     × no doubled form; every leaf as the oracle; the rename back byte for byte 655ms
+     × C dp-hamlet-0: "Elder Council" in a goal, under each shape 7ms
+     × C dp-town-14: "Military/Guard" to "Military/Guard II" and back leaves the party roster as born 10ms
+     × C dp-thorp-14: "The Highborn Circle" renamed "The Highborn Circle II" and "Old The Highborn Circle" 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/domain/powerRenameWritesOnce.test.js > (a) the four containing shapes, every power of three corpus births, through the store > no doubled form; every leaf as the oracle; the rename back byte for byte
+AssertionError: expected [ …(279) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "dp-hamlet-0 Elder Council -> Old Elder Council: written twice at .npcs[2].goal.short: Win two more people in the Old Old Elder Council over to their side before Hristina Lebedev notices.",
++   "dp-hamlet-0 Elder Council -> Old Elder Council: written twice at .npcs[3].goal.short: Take on the work in the Old Old Elder Council that no one else wants, and do it without complaint.",
++   "dp-hamlet-0 Elder Council -> Old Elder Council: .npcs[2].goal.short: Win two more people in the Old Old Elder Council over to their side before Hristina Lebedev notices.",
++   "dp-hamlet-0 Elder Council -> Old Elder Council: .npcs[3].goal.short: Take on the work in the Old Old Elder Council that no one else wants, and do it without complaint.",
++   "dp-hamlet-0 Elder Council -> Old Elder Council -> back: not byte for byte (.npcs[2].goal.short, .npcs[3].goal.short)",
++   "dp-hamlet-0 Elder Council -> Elder Council II: written twice at .npcs[2].goal.short: Win two more people in the Elder Council II II over to their side before Hristina Lebedev notices.",
++   "dp-hamlet-0 Elder Council -> Elder Council II: written twice at .npcs[3].goal.short: Take on the work in the Elder Council II II that no one else wants, and do it without complaint.",
++   "dp-hamlet-0 Elder Council -> Elder Council II: .npcs[2].goal.short: Win two more people in the Elder Council II II over to their side before Hristina Lebedev notices.",
++   "dp-hamlet-0 Elder Council -> Elder Council II: .npcs[3].goal.short: Take on the work in the Elder Council II II that no one else wants, and do it without complaint.",
++   "dp-hamlet-0 Elder Council -> Elder Council of Beloin: written twice at .npcs[2].goal.short: Win two more people in the Elder Council of Beloin of Beloin over to their side before Hristina Lebedev notices.",
++   "dp-hamlet-0 Elder Council -> Elder Council of Beloin: written twice at .npcs[3].goal.short: Take on the work in the Elder Council of Beloin of Beloin that no one else wants, and do it without complaint.",
++   "dp-hamlet-0 Elder Council -> Elder Council of Beloin: .npcs[2].goal.short: Win two more people in the Elder Council of Beloin of Beloin over to their side before Hristina Lebedev notices.",
++   "dp-hamlet-0 Elder Council -> Elder Council of Beloin: .npcs[3].goal.short: Take on the work in the Elder Council of Beloin of Beloin that no one else wants, and do it without complaint.",
++   "dp-hamlet-0 Elder Council -> The Elder Council: written twice at .npcs[2].goal.short: Win two more people in the The Elder Council over to their side before Hristina Lebedev notices.",
++   "dp-hamlet-0 Elder Council -> The Elder Council: written twice at .npcs[3].goal.short: Take on the work in the The Elder Council that no one else wants, and do it without complaint.",
++   "dp-hamlet-0 Elder Council -> The Elder Council: .npcs[2].goal.short: Win two more people in the The Elder Council over to their side before Hristina Lebedev notices.",
++   "dp-hamlet-0 Elder Council -> The Elder Council: .npcs[3].goal.short: Take on the work in the The Elder Council that no one else wants, and do it without complaint.",
++   "dp-thorp-14 The Highborn Circle -> Old The Highborn Circle: written twice at .powerStructure.factionRelationships[0].narrative: The Old Old The Highborn Circle holds old rights the Elder Council cannot take away; nothing about land, inheritance or levies gets done without its agreement.",
++   "dp-thorp-14 The Highborn Circle -> Old The Highborn Circle: written twice at .powerStructure.conflicts[0].desc: The Old Old The Highborn Circle and the Elder Council are in moderate conflict over succession to a council seat. The stakes are political influence.",
++   "dp-thorp-14 The Highborn Circle -> Old The Highborn Circle: written twice at .npcs[0].goal.long: Build the Elder Council up until it is beyond the reach of the Old Old The Highborn Circle.",
++   "dp-thorp-14 The Highborn Circle -> Old The Highborn Circle: written twice at .npcs[1].goal.long: See the Elder Council too weak to threaten the Old Old The Highborn Circle again.",
++   "dp-thorp-14 The Highborn Circle -> Old The Highborn Circle: written twice at .conflicts[0].desc: The Old Old The Highborn Circle and the Elder Council are in moderate conflict over succession to a council seat. The stakes are political influence.",
++   "dp-thorp-14 The Highborn Circle -> Old The Highborn Circle: .powerStructure.factionRelationships[0].narrative: The Old Old The Highborn Circle holds old rights the Elder Council cannot take away; nothing about land, inheritance or levies gets done without its agreement.",
++   "dp-thorp-14 The Highborn Circle -> Old The Highborn Circle: .powerStructure.conflicts[0].desc: The Old Old The Highborn Circle and the Elder Council are in moderate conflict over succession to a council seat. The stakes are political influence.",
++   "dp-thorp-14 The Highborn Circle -> Old The Highborn Circle: .npcs[0].goal.long: Build the Elder Council up until it is beyond the reach of the Old Old The Highborn Circle.",
++   "dp-thorp-14 The Highborn Circle -> Old The Highborn Circle: .npcs[1].goal.long: See the Elder Council too weak to threaten the Old Old The Highborn Circle again.",
++   "dp-thorp-14 The Highborn Circle -> Old The Highborn Circle: .conflicts[0].desc: The Old Old The Highborn Circle and the Elder Council are in moderate conflict over succession to a council seat. The stakes are political influence.",
++   "dp-thorp-14 The Highborn Circle -> Old The Highborn Circle -> back: not byte for byte (.powerStructure.factionRelationships[0].narrative, .powerStructure.conflicts[0].desc)",
++   "dp-thorp-14 The Highborn Circle -> The Highborn Circle II: written twice at .powerStructure.factionRelationships[0].narrative: The Highborn Circle II II holds old rights the Elder Council cannot take away; nothing about land, inheritance or levies gets done without its agreement.",
++   "dp-thorp-14 The Highborn Circle -> The Highborn Circle II: written twice at .powerStructure.conflicts[0].desc: The Highborn Circle II II and the Elder Council are in moderate conflict over succession to a council seat. The stakes are political influence.",
++   "dp-thorp-14 The Highborn Circle -> The Highborn Circle II: written twice at .conflicts[0].desc: The Highborn Circle II II and the Elder Council are in moderate conflict over succession to a council seat. The stakes are political influence.",
++   "dp-thorp-14 The Highborn Circle -> The Highborn Circle II: .powerStructure.factionRelationships[0].narrative: The Highborn Circle II II holds old rights the Elder Council cannot take away; nothing about land, inheritance or levies gets done without its agreement.",
++   "dp-thorp-14 The Highborn Circle -> The Highborn Circle II: .powerStructure.conflicts[0].desc: The Highborn Circle II II and the Elder Council are in moderate conflict over succession to a council seat. The stakes are political influence.",
++   "dp-thorp-14 The Highborn Circle -> The Highborn Circle II: .conflicts[0].desc: The Highborn Circle II II and the Elder Council are in moderate conflict over succession to a council seat. The stakes are political influence.",
++   "dp-thorp-14 The Highborn Circle -> The Highborn Circle of Andronarion: written twice at .powerStructure.factionRelationships[0].narrative: The Highborn Circle of Andronarion of Andronarion holds old rights the Elder Council cannot take away; nothing about land, inheritance or levies gets done witho",
++   "dp-thorp-14 The Highborn Circle -> The Highborn Circle of Andronarion: written twice at .powerStructure.conflicts[0].desc: The Highborn Circle of Andronarion of Andronarion and the Elder Council are in moderate conflict over succession to a council seat. The stakes are political inf",
++   "dp-thorp-14 The Highborn Circle -> The Highborn Circle of Andronarion: written twice at .conflicts[0].desc: The Highborn Circle of Andronarion of Andronarion and the Elder Council are in moderate conflict over succession to a council seat. The stakes are political inf",
++   "dp-thorp-14 The Highborn Circle -> The Highborn Circle of Andronarion: .powerStructure.factionRelationships[0].narrative: The Highborn Circle of Andronarion of Andronarion holds old rights the Elder Council cannot take away; nothing about land, inheritance or levies gets done witho",
++   "dp-thorp-14 The Highborn Circle -> The Highborn Circle of Andronarion: .powerStructure.conflicts[0].desc: The Highborn Circle of Andronarion of Andronarion and the Elder Council are in moderate conflict over succession to a council seat. The stakes are political inf",
++   "dp-thorp-14 The Highborn Circle -> The Highborn Circle of Andronarion: .conflicts[0].desc: The Highborn Circle of Andronarion of Andronarion and the Elder Council are in moderate conflict over succession to a council seat. The stakes are political inf",
++   "dp-thorp-14 Elder Council -> Old Elder Council: written twice at .powerStructure.factionRelationships[0].narrative: The Highborn Circle holds old rights the Old Old Elder Council cannot take away; nothing about land, inheritance or levies gets done without its agreement.",
++   "dp-thorp-14 Elder Council -> Old Elder Council: written twice at .powerStructure.conflicts[0].desc: The Highborn Circle and the Old Old Elder Council are in moderate conflict over succession to a council seat. The stakes are political influence.",
++   "dp-thorp-14 Elder Council -> Old Elder Council: written twice at .npcs[0].goal.long: Build the Old Old Elder Council up until it is beyond the reach of the Highborn Circle.",
++   "dp-thorp-14 Elder Council -> Old Elder Council: written twice at .npcs[1].goal.long: See the Old Old Elder Council too weak to threaten the Highborn Circle again.",
++   "dp-thorp-14 Elder Council -> Old Elder Council: written twice at .conflicts[0].desc: The Highborn Circle and the Old Old Elder Council are in moderate conflict over succession to a council seat. The stakes are political influence.",
++   "dp-thorp-14 Elder Council -> Old Elder Council: .powerStructure.factionRelationships[0].narrative: The Highborn Circle holds old rights the Old Old Elder Council cannot take away; nothing about land, inheritance or levies gets done without its agreement.",
++   "dp-thorp-14 Elder Council -> Old Elder Council: .powerStructure.conflicts[0].desc: The Highborn Circle and the Old Old Elder Council are in moderate conflict over succession to a council seat. The stakes are political influence.",
++   "dp-thorp-14 Elder Council -> Old Elder Council: .npcs[0].goal.long: Build the Old Old Elder Council up until it is beyond the reach of the Highborn Circle.",
++   "dp-thorp-14 Elder Council -> Old Elder Council: .npcs[1].goal.long: See the Old Old Elder Council too weak to threaten the Highborn Circle again.",
++   "dp-thorp-14 Elder Council -> Old Elder Council: .conflicts[0].desc: The Highborn Circle and the Old Old Elder Council are in moderate conflict over succession to a council seat. The stakes are political influence.",
++   "dp-thorp-14 Elder Council -> Old Elder Council -> back: not byte for byte (.powerStructure.factionRelationships[0].narrative, .powerStructure.conflicts[0].desc)",
++   "dp-thorp-14 Elder Council -> Elder Council II: written twice at .powerStructure.factionRelationships[0].narrative: The Highborn Circle holds old rights the Elder Council II II cannot take away; nothing about land, inheritance or levies gets done without its agreement.",
++   "dp-thorp-14 Elder Council -> Elder Council II: written twice at .powerStructure.conflicts[0].desc: The Highborn Circle and the Elder Council II II are in moderate conflict over succession to a council seat. The stakes are political influence.",
++   "dp-thorp-14 Elder Council -> Elder Council II: written twice at .npcs[0].goal.long: Build the Elder Council II II up until it is beyond the reach of the Highborn Circle.",
++   "dp-thorp-14 Elder Council -> Elder Council II: written twice at .npcs[1].goal.long: See the Elder Council II II too weak to threaten the Highborn Circle again.",
++   "dp-thorp-14 Elder Council -> Elder Council II: written twice at .conflicts[0].desc: The Highborn Circle and the Elder Council II II are in moderate conflict over succession to a council seat. The stakes are political influence.",
++   "dp-thorp-14 Elder Council -> Elder Council II: .powerStructure.factionRelationships[0].narrative: The Highborn Circle holds old rights the Elder Council II II cannot take away; nothing about land, inheritance or levies gets done without its agreement.",
++   "dp-thorp-14 Elder Council -> Elder Council II: .powerStructure.conflicts[0].desc: The Highborn Circle and the Elder Council II II are in moderate conflict over succession to a council seat. The stakes are political influence.",
++   "dp-thorp-14 Elder Council -> Elder Council II: .npcs[0].goal.long: Build the Elder Council II II up until it is beyond the reach of the Highborn Circle.",
++   "dp-thorp-14 Elder Council -> Elder Council II: .npcs[1].goal.long: See the Elder Council II II too weak to threaten the Highborn Circle again.",
++   "dp-thorp-14 Elder Council -> Elder Council II: .conflicts[0].desc: The Highborn Circle and the Elder Council II II are in moderate conflict over succession to a council seat. The stakes are political influence.",
++   "dp-thorp-14 Elder Council -> Elder Council of Andronarion: written twice at .powerStructure.factionRelationships[0].narrative: The Highborn Circle holds old rights the Elder Council of Andronarion of Andronarion cannot take away; nothing about land, inheritance or levies gets done witho",
++   "dp-thorp-14 Elder Council -> Elder Council of Andronarion: written twice at .powerStructure.conflicts[0].desc: The Highborn Circle and the Elder Council of Andronarion of Andronarion are in moderate conflict over succession to a council seat. The stakes are political inf",
++   "dp-thorp-14 Elder Council -> Elder Council of Andronarion: written twice at .npcs[0].goal.long: Build the Elder Council of Andronarion of Andronarion up until it is beyond the reach of the Highborn Circle.",
++   "dp-thorp-14 Elder Council -> Elder Council of Andronarion: written twice at .npcs[1].goal.long: See the Elder Council of Andronarion of Andronarion too weak to threaten the Highborn Circle again.",
++   "dp-thorp-14 Elder Council -> Elder Council of Andronarion: written twice at .conflicts[0].desc: The Highborn Circle and the Elder Council of Andronarion of Andronarion are in moderate conflict over succession to a council seat. The stakes are political inf",
++   "dp-thorp-14 Elder Council -> Elder Council of Andronarion: .powerStructure.factionRelationships[0].narrative: The Highborn Circle holds old rights the Elder Council of Andronarion of Andronarion cannot take away; nothing about land, inheritance or levies gets done witho",
++   "dp-thorp-14 Elder Council -> Elder Council of Andronarion: .powerStructure.conflicts[0].desc: The Highborn Circle and the Elder Council of Andronarion of Andronarion are in moderate conflict over succession to a council seat. The stakes are political inf",
++   "dp-thorp-14 Elder Council -> Elder Council of Andronarion: .npcs[0].goal.long: Build the Elder Council of Andronarion of Andronarion up until it is beyond the reach of the Highborn Circle.",
++   "dp-thorp-14 Elder Council -> Elder Council of Andronarion: .npcs[1].goal.long: See the Elder Council of Andronarion of Andronarion too weak to threaten the Highborn Circle again.",
++   "dp-thorp-14 Elder Council -> Elder Council of Andronarion: .conflicts[0].desc: The Highborn Circle and the Elder Council of Andronarion of Andronarion are in moderate conflict over succession to a council seat. The stakes are political inf",
++   "dp-thorp-14 Elder Council -> The Elder Council: written twice at .powerStructure.factionRelationships[0].narrative: The Highborn Circle holds old rights the The Elder Council cannot take away; nothing about land, inheritance or levies gets done without its agreement.",
++   "dp-thorp-14 Elder Council -> The Elder Council: written twice at .powerStructure.conflicts[0].desc: The Highborn Circle and the The Elder Council are in moderate conflict over succession to a council seat. The stakes are political influence.",
++   "dp-thorp-14 Elder Council -> The Elder Council: written twice at .npcs[0].goal.long: Build the The Elder Council up until it is beyond the reach of the Highborn Circle.",
++   "dp-thorp-14 Elder Council -> The Elder Council: written twice at .npcs[1].goal.long: See the The Elder Council too weak to threaten the Highborn Circle again.",
++   "dp-thorp-14 Elder Council -> The Elder Council: written twice at .conflicts[0].desc: The Highborn Circle and the The Elder Council are in moderate conflict over succession to a council seat. The stakes are political influence.",
++   "dp-thorp-14 Elder Council -> The Elder Council: .powerStructure.factionRelationships[0].narrative: The Highborn Circle holds old rights the The Elder Council cannot take away; nothing about land, inheritance or levies gets done without its agreement.",
++   "dp-thorp-14 Elder Council -> The Elder Council: .powerStructure.conflicts[0].desc: The Highborn Circle and the The Elder Council are in moderate conflict over succession to a council seat. The stakes are political influence.",
++   "dp-thorp-14 Elder Council -> The Elder Council: .npcs[0].goal.long: Build the The Elder Council up until it is beyond the reach of the Highborn Circle.",
++   "dp-thorp-14 Elder Council -> The Elder Council: .npcs[1].goal.long: See the The Elder Council too weak to threaten the Highborn Circle again.",
++   "dp-thorp-14 Elder Council -> The Elder Council: .conflicts[0].desc: The Highborn Circle and the The Elder Council are in moderate conflict over succession to a council seat. The stakes are political influence.",
++   "dp-town-14 Town Mayor -> Old Town Mayor: written twice at .powerStructure.factions[1].desc: Established merchant community; fund civic works. They sit in the Old Old Town Mayor themselves, and its rulings are their own.",
++   "dp-town-14 Town Mayor -> Old Town Mayor: written twice at .powerStructure.recentConflict: The Old Old Town Mayor has been debating market levies for three months. The merchants have argued against every one of them, and nothing has been settled yet.",
++   "dp-town-14 Town Mayor -> Old Town Mayor: written twice at .powerStructure.factionRelationships[0].narrative: The Old Old Town Mayor gives the orders and the Guard carries them out; each needs the other to stay strong.",
++   "dp-town-14 Town Mayor -> Old Town Mayor: written twice at .powerStructure.factionRelationships[1].narrative: It is the Merchant Guilds who sit in the Old Old Town Mayor. Even so, the two are now at odds over weights and measures used in trade.",
++   "dp-town-14 Town Mayor -> Old Town Mayor: written twice at .powerStructure.factionRelationships[2].narrative: The Old Old Town Mayor holds the seat and collects the taxes; the Religious Authorities tell people that the Old Old Town Mayor's rule is right and ordained. Ea",
++   "dp-town-14 Town Mayor -> Old Town Mayor: written twice at .powerStructure.conflicts[0].desc: The Old Old Town Mayor and the Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Town Mayor -> Old Town Mayor: written twice at .npcs[0].goal.short: Make sure every decision of the Old Old Town Mayor this season goes out under their own name.",
++   "dp-town-14 Town Mayor -> Old Town Mayor: written twice at .npcs[1].goal.short: Be in the room the next time the Old Old Town Mayor must decide something that matters.",
++   "dp-town-14 Town Mayor -> Old Town Mayor: written twice at .npcs[8].goal.short: Bring the Old Old Town Mayor a piece of news before anyone else does.",
++   "dp-town-14 Town Mayor -> Old Town Mayor: written twice at .npcs[11].goal.short: Do one thing for the Old Old Town Mayor this season that the people who lead it cannot ignore.",
++   "dp-town-14 Town Mayor -> Old Town Mayor: written twice at .conflicts[0].desc: The Old Old Town Mayor and the Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Town Mayor -> Old Town Mayor: written twice at .pressureSentence: The Old Old Town Mayor has been debating market levies for three months. The merchants have argued against every one of them, and nothing has been settled yet.",
++   "dp-town-14 Town Mayor -> Old Town Mayor: .powerStructure.factions[1].desc: Established merchant community; fund civic works. They sit in the Old Old Town Mayor themselves, and its rulings are their own.",
++   "dp-town-14 Town Mayor -> Old Town Mayor: .powerStructure.recentConflict: The Old Old Town Mayor has been debating market levies for three months. The merchants have argued against every one of them, and nothing has been settled yet.",
++   "dp-town-14 Town Mayor -> Old Town Mayor: .powerStructure.factionRelationships[0].narrative: The Old Old Town Mayor gives the orders and the Guard carries them out; each needs the other to stay strong.",
++   "dp-town-14 Town Mayor -> Old Town Mayor: .powerStructure.factionRelationships[1].narrative: It is the Merchant Guilds who sit in the Old Old Town Mayor. Even so, the two are now at odds over weights and measures used in trade.",
++   "dp-town-14 Town Mayor -> Old Town Mayor: .powerStructure.factionRelationships[2].narrative: The Old Old Town Mayor holds the seat and collects the taxes; the Religious Authorities tell people that the Old Old Town Mayor's rule is right and ordained. Ea",
++   "dp-town-14 Town Mayor -> Old Town Mayor: .powerStructure.conflicts[0].desc: The Old Old Town Mayor and the Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Town Mayor -> Old Town Mayor: .npcs[0].goal.short: Make sure every decision of the Old Old Town Mayor this season goes out under their own name.",
++   "dp-town-14 Town Mayor -> Old Town Mayor: .npcs[1].goal.short: Be in the room the next time the Old Old Town Mayor must decide something that matters.",
++   "dp-town-14 Town Mayor -> Old Town Mayor: .npcs[8].goal.short: Bring the Old Old Town Mayor a piece of news before anyone else does.",
++   "dp-town-14 Town Mayor -> Old Town Mayor: .npcs[11].goal.short: Do one thing for the Old Old Town Mayor this season that the people who lead it cannot ignore.",
++   "dp-town-14 Town Mayor -> Old Town Mayor: .conflicts[0].desc: The Old Old Town Mayor and the Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Town Mayor -> Old Town Mayor: .pressureSentence: The Old Old Town Mayor has been debating market levies for three months. The merchants have argued against every one of them, and nothing has been settled yet.",
++   "dp-town-14 Town Mayor -> Old Town Mayor -> back: not byte for byte (.powerStructure.factions[1].desc, .powerStructure.recentConflict)",
++   "dp-town-14 Town Mayor -> Town Mayor II: written twice at .powerStructure.factions[1].desc: Established merchant community; fund civic works. They sit in the Town Mayor II II themselves, and its rulings are their own.",
++   "dp-town-14 Town Mayor -> Town Mayor II: written twice at .powerStructure.recentConflict: The Town Mayor II II has been debating market levies for three months. The merchants have argued against every one of them, and nothing has been settled yet.",
++   "dp-town-14 Town Mayor -> Town Mayor II: written twice at .powerStructure.factionRelationships[0].narrative: The Town Mayor II II gives the orders and the Guard carries them out; each needs the other to stay strong.",
++   "dp-town-14 Town Mayor -> Town Mayor II: written twice at .powerStructure.factionRelationships[1].narrative: It is the Merchant Guilds who sit in the Town Mayor II II. Even so, the two are now at odds over weights and measures used in trade.",
++   "dp-town-14 Town Mayor -> Town Mayor II: written twice at .powerStructure.factionRelationships[2].narrative: The Town Mayor II II holds the seat and collects the taxes; the Religious Authorities tell people that the Town Mayor II II's rule is right and ordained. Each p",
++   "dp-town-14 Town Mayor -> Town Mayor II: written twice at .powerStructure.conflicts[0].desc: The Town Mayor II II and the Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Town Mayor -> Town Mayor II: written twice at .npcs[0].goal.short: Make sure every decision of the Town Mayor II II this season goes out under their own name.",
++   "dp-town-14 Town Mayor -> Town Mayor II: written twice at .npcs[1].goal.short: Be in the room the next time the Town Mayor II II must decide something that matters.",
++   "dp-town-14 Town Mayor -> Town Mayor II: written twice at .npcs[8].goal.short: Bring the Town Mayor II II a piece of news before anyone else does.",
++   "dp-town-14 Town Mayor -> Town Mayor II: written twice at .npcs[11].goal.short: Do one thing for the Town Mayor II II this season that the people who lead it cannot ignore.",
++   "dp-town-14 Town Mayor -> Town Mayor II: written twice at .conflicts[0].desc: The Town Mayor II II and the Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Town Mayor -> Town Mayor II: written twice at .pressureSentence: The Town Mayor II II has been debating market levies for three months. The merchants have argued against every one of them, and nothing has been settled yet.",
++   "dp-town-14 Town Mayor -> Town Mayor II: .powerStructure.factions[1].desc: Established merchant community; fund civic works. They sit in the Town Mayor II II themselves, and its rulings are their own.",
++   "dp-town-14 Town Mayor -> Town Mayor II: .powerStructure.recentConflict: The Town Mayor II II has been debating market levies for three months. The merchants have argued against every one of them, and nothing has been settled yet.",
++   "dp-town-14 Town Mayor -> Town Mayor II: .powerStructure.factionRelationships[0].narrative: The Town Mayor II II gives the orders and the Guard carries them out; each needs the other to stay strong.",
++   "dp-town-14 Town Mayor -> Town Mayor II: .powerStructure.factionRelationships[1].narrative: It is the Merchant Guilds who sit in the Town Mayor II II. Even so, the two are now at odds over weights and measures used in trade.",
++   "dp-town-14 Town Mayor -> Town Mayor II: .powerStructure.factionRelationships[2].narrative: The Town Mayor II II holds the seat and collects the taxes; the Religious Authorities tell people that the Town Mayor II II's rule is right and ordained. Each p",
++   "dp-town-14 Town Mayor -> Town Mayor II: .powerStructure.conflicts[0].desc: The Town Mayor II II and the Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Town Mayor -> Town Mayor II: .npcs[0].goal.short: Make sure every decision of the Town Mayor II II this season goes out under their own name.",
++   "dp-town-14 Town Mayor -> Town Mayor II: .npcs[1].goal.short: Be in the room the next time the Town Mayor II II must decide something that matters.",
++   "dp-town-14 Town Mayor -> Town Mayor II: .npcs[8].goal.short: Bring the Town Mayor II II a piece of news before anyone else does.",
++   "dp-town-14 Town Mayor -> Town Mayor II: .npcs[11].goal.short: Do one thing for the Town Mayor II II this season that the people who lead it cannot ignore.",
++   "dp-town-14 Town Mayor -> Town Mayor II: .conflicts[0].desc: The Town Mayor II II and the Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Town Mayor -> Town Mayor II: .pressureSentence: The Town Mayor II II has been debating market levies for three months. The merchants have argued against every one of them, and nothing has been settled yet.",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: written twice at .powerStructure.factions[1].desc: Established merchant community; fund civic works. They sit in the Town Mayor of Ripacolonia of Ripacolonia themselves, and its rulings are their own.",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: written twice at .powerStructure.recentConflict: The Town Mayor of Ripacolonia of Ripacolonia has been debating market levies for three months. The merchants have argued against every one of them, and nothing ",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: written twice at .powerStructure.factionRelationships[0].narrative: The Town Mayor of Ripacolonia of Ripacolonia gives the orders and the Guard carries them out; each needs the other to stay strong.",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: written twice at .powerStructure.factionRelationships[1].narrative: It is the Merchant Guilds who sit in the Town Mayor of Ripacolonia of Ripacolonia. Even so, the two are now at odds over weights and measures used in trade.",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: written twice at .powerStructure.factionRelationships[2].narrative: The Town Mayor of Ripacolonia of Ripacolonia holds the seat and collects the taxes; the Religious Authorities tell people that the Town Mayor of Ripacolonia of ",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: written twice at .powerStructure.conflicts[0].desc: The Town Mayor of Ripacolonia of Ripacolonia and the Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: written twice at .npcs[0].goal.short: Make sure every decision of the Town Mayor of Ripacolonia of Ripacolonia this season goes out under their own name.",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: written twice at .npcs[1].goal.short: Be in the room the next time the Town Mayor of Ripacolonia of Ripacolonia must decide something that matters.",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: written twice at .npcs[8].goal.short: Bring the Town Mayor of Ripacolonia of Ripacolonia a piece of news before anyone else does.",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: written twice at .npcs[11].goal.short: Do one thing for the Town Mayor of Ripacolonia of Ripacolonia this season that the people who lead it cannot ignore.",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: written twice at .conflicts[0].desc: The Town Mayor of Ripacolonia of Ripacolonia and the Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: written twice at .pressureSentence: The Town Mayor of Ripacolonia of Ripacolonia has been debating market levies for three months. The merchants have argued against every one of them, and nothing ",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: .powerStructure.factions[1].desc: Established merchant community; fund civic works. They sit in the Town Mayor of Ripacolonia of Ripacolonia themselves, and its rulings are their own.",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: .powerStructure.recentConflict: The Town Mayor of Ripacolonia of Ripacolonia has been debating market levies for three months. The merchants have argued against every one of them, and nothing ",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: .powerStructure.factionRelationships[0].narrative: The Town Mayor of Ripacolonia of Ripacolonia gives the orders and the Guard carries them out; each needs the other to stay strong.",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: .powerStructure.factionRelationships[1].narrative: It is the Merchant Guilds who sit in the Town Mayor of Ripacolonia of Ripacolonia. Even so, the two are now at odds over weights and measures used in trade.",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: .powerStructure.factionRelationships[2].narrative: The Town Mayor of Ripacolonia of Ripacolonia holds the seat and collects the taxes; the Religious Authorities tell people that the Town Mayor of Ripacolonia of ",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: .powerStructure.conflicts[0].desc: The Town Mayor of Ripacolonia of Ripacolonia and the Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: .npcs[0].goal.short: Make sure every decision of the Town Mayor of Ripacolonia of Ripacolonia this season goes out under their own name.",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: .npcs[1].goal.short: Be in the room the next time the Town Mayor of Ripacolonia of Ripacolonia must decide something that matters.",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: .npcs[8].goal.short: Bring the Town Mayor of Ripacolonia of Ripacolonia a piece of news before anyone else does.",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: .npcs[11].goal.short: Do one thing for the Town Mayor of Ripacolonia of Ripacolonia this season that the people who lead it cannot ignore.",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: .conflicts[0].desc: The Town Mayor of Ripacolonia of Ripacolonia and the Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing",
++   "dp-town-14 Town Mayor -> Town Mayor of Ripacolonia: .pressureSentence: The Town Mayor of Ripacolonia of Ripacolonia has been debating market levies for three months. The merchants have argued against every one of them, and nothing ",
++   "dp-town-14 Town Mayor -> The Town Mayor: written twice at .powerStructure.factions[1].desc: Established merchant community; fund civic works. They sit in the The Town Mayor themselves, and its rulings are their own.",
++   "dp-town-14 Town Mayor -> The Town Mayor: written twice at .powerStructure.recentConflict: The The Town Mayor has been debating market levies for three months. The merchants have argued against every one of them, and nothing has been settled yet.",
++   "dp-town-14 Town Mayor -> The Town Mayor: written twice at .powerStructure.factionRelationships[0].narrative: The The Town Mayor gives the orders and the Guard carries them out; each needs the other to stay strong.",
++   "dp-town-14 Town Mayor -> The Town Mayor: written twice at .powerStructure.factionRelationships[1].narrative: It is the Merchant Guilds who sit in the The Town Mayor. Even so, the two are now at odds over weights and measures used in trade.",
++   "dp-town-14 Town Mayor -> The Town Mayor: written twice at .powerStructure.factionRelationships[2].narrative: The The Town Mayor holds the seat and collects the taxes; the Religious Authorities tell people that the The Town Mayor's rule is right and ordained. Each props",
++   "dp-town-14 Town Mayor -> The Town Mayor: written twice at .powerStructure.conflicts[0].desc: The The Town Mayor and the Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Town Mayor -> The Town Mayor: written twice at .npcs[0].goal.short: Make sure every decision of the The Town Mayor this season goes out under their own name.",
++   "dp-town-14 Town Mayor -> The Town Mayor: written twice at .npcs[1].goal.short: Be in the room the next time the The Town Mayor must decide something that matters.",
++   "dp-town-14 Town Mayor -> The Town Mayor: written twice at .npcs[8].goal.short: Bring the The Town Mayor a piece of news before anyone else does.",
++   "dp-town-14 Town Mayor -> The Town Mayor: written twice at .npcs[11].goal.short: Do one thing for the The Town Mayor this season that the people who lead it cannot ignore.",
++   "dp-town-14 Town Mayor -> The Town Mayor: written twice at .conflicts[0].desc: The The Town Mayor and the Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Town Mayor -> The Town Mayor: written twice at .pressureSentence: The The Town Mayor has been debating market levies for three months. The merchants have argued against every one of them, and nothing has been settled yet.",
++   "dp-town-14 Town Mayor -> The Town Mayor: .powerStructure.factions[1].desc: Established merchant community; fund civic works. They sit in the The Town Mayor themselves, and its rulings are their own.",
++   "dp-town-14 Town Mayor -> The Town Mayor: .powerStructure.recentConflict: The The Town Mayor has been debating market levies for three months. The merchants have argued against every one of them, and nothing has been settled yet.",
++   "dp-town-14 Town Mayor -> The Town Mayor: .powerStructure.factionRelationships[0].narrative: The The Town Mayor gives the orders and the Guard carries them out; each needs the other to stay strong.",
++   "dp-town-14 Town Mayor -> The Town Mayor: .powerStructure.factionRelationships[1].narrative: It is the Merchant Guilds who sit in the The Town Mayor. Even so, the two are now at odds over weights and measures used in trade.",
++   "dp-town-14 Town Mayor -> The Town Mayor: .powerStructure.factionRelationships[2].narrative: The The Town Mayor holds the seat and collects the taxes; the Religious Authorities tell people that the The Town Mayor's rule is right and ordained. Each props",
++   "dp-town-14 Town Mayor -> The Town Mayor: .powerStructure.conflicts[0].desc: The The Town Mayor and the Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Town Mayor -> The Town Mayor: .npcs[0].goal.short: Make sure every decision of the The Town Mayor this season goes out under their own name.",
++   "dp-town-14 Town Mayor -> The Town Mayor: .npcs[1].goal.short: Be in the room the next time the The Town Mayor must decide something that matters.",
++   "dp-town-14 Town Mayor -> The Town Mayor: .npcs[8].goal.short: Bring the The Town Mayor a piece of news before anyone else does.",
++   "dp-town-14 Town Mayor -> The Town Mayor: .npcs[11].goal.short: Do one thing for the The Town Mayor this season that the people who lead it cannot ignore.",
++   "dp-town-14 Town Mayor -> The Town Mayor: .conflicts[0].desc: The The Town Mayor and the Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Town Mayor -> The Town Mayor: .pressureSentence: The The Town Mayor has been debating market levies for three months. The merchants have argued against every one of them, and nothing has been settled yet.",
++   "dp-town-14 Merchant Guilds -> Old Merchant Guilds: written twice at .powerStructure.factionRelationships[1].narrative: It is the Old Old Merchant Guilds who sit in the Town Mayor. Even so, the two are now at odds over weights and measures used in trade.",
++   "dp-town-14 Merchant Guilds -> Old Merchant Guilds: written twice at .powerStructure.factionRelationships[3].narrative: The money of the Old Old Merchant Guilds pays for the charity of the Religious Authorities, and the charity keeps the poor quiet. Each needs the other, and neit",
++   "dp-town-14 Merchant Guilds -> Old Merchant Guilds: written twice at .powerStructure.conflicts[0].desc: The Town Mayor and the Old Old Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Merchant Guilds -> Old Merchant Guilds: written twice at .npcs[6].goal.long: Rise past Decimia Silanus in the Old Old Merchant Guilds on their own merit, owing no one for the climb.",
++   "dp-town-14 Merchant Guilds -> Old Merchant Guilds: written twice at .npcs[13].goal.long: Be counted one day among those who lead the Old Old Merchant Guilds.",
++   "dp-town-14 Merchant Guilds -> Old Merchant Guilds: written twice at .npcs[14].goal.short: Take on the work in the Old Old Merchant Guilds that no one else wants, and do it without complaint.",
++   "dp-town-14 Merchant Guilds -> Old Merchant Guilds: written twice at .npcs[16].goal.long: Become someone the Old Old Merchant Guilds cannot do without.",
++   "dp-town-14 Merchant Guilds -> Old Merchant Guilds: written twice at .npcs[18].goal.short: Find a patron among those who lead the Old Old Merchant Guilds, and make herself useful to them.",
++   "dp-town-14 Merchant Guilds -> Old Merchant Guilds: written twice at .npcs[19].goal.long: Be given the secrets of the Old Old Merchant Guilds to keep, as well as their errands to run.",
++   "dp-town-14 Merchant Guilds -> Old Merchant Guilds: written twice at .conflicts[0].desc: The Town Mayor and the Old Old Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Merchant Guilds -> Old Merchant Guilds: .powerStructure.factionRelationships[1].narrative: It is the Old Old Merchant Guilds who sit in the Town Mayor. Even so, the two are now at odds over weights and measures used in trade.",
++   "dp-town-14 Merchant Guilds -> Old Merchant Guilds: .powerStructure.factionRelationships[3].narrative: The money of the Old Old Merchant Guilds pays for the charity of the Religious Authorities, and the charity keeps the poor quiet. Each needs the other, and neit",
++   "dp-town-14 Merchant Guilds -> Old Merchant Guilds: .powerStructure.conflicts[0].desc: The Town Mayor and the Old Old Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Merchant Guilds -> Old Merchant Guilds: .npcs[6].goal.long: Rise past Decimia Silanus in the Old Old Merchant Guilds on their own merit, owing no one for the climb.",
++   "dp-town-14 Merchant Guilds -> Old Merchant Guilds: .npcs[13].goal.long: Be counted one day among those who lead the Old Old Merchant Guilds.",
++   "dp-town-14 Merchant Guilds -> Old Merchant Guilds: .npcs[14].goal.short: Take on the work in the Old Old Merchant Guilds that no one else wants, and do it without complaint.",
++   "dp-town-14 Merchant Guilds -> Old Merchant Guilds: .npcs[16].goal.long: Become someone the Old Old Merchant Guilds cannot do without.",
++   "dp-town-14 Merchant Guilds -> Old Merchant Guilds: .npcs[18].goal.short: Find a patron among those who lead the Old Old Merchant Guilds, and make herself useful to them.",
++   "dp-town-14 Merchant Guilds -> Old Merchant Guilds: .npcs[19].goal.long: Be given the secrets of the Old Old Merchant Guilds to keep, as well as their errands to run.",
++   "dp-town-14 Merchant Guilds -> Old Merchant Guilds: .conflicts[0].desc: The Town Mayor and the Old Old Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Merchant Guilds -> Old Merchant Guilds -> back: not byte for byte (.powerStructure.factionRelationships[1].narrative, .powerStructure.factionRelationships[3].narrative)",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds II: written twice at .powerStructure.factionRelationships[1].narrative: It is the Merchant Guilds II II who sit in the Town Mayor. Even so, the two are now at odds over weights and measures used in trade.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds II: written twice at .powerStructure.factionRelationships[3].narrative: The money of the Merchant Guilds II II pays for the charity of the Religious Authorities, and the charity keeps the poor quiet. Each needs the other, and neithe",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds II: written twice at .powerStructure.conflicts[0].desc: The Town Mayor and the Merchant Guilds II II are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds II: written twice at .npcs[6].goal.long: Rise past Decimia Silanus in the Merchant Guilds II II on their own merit, owing no one for the climb.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds II: written twice at .npcs[13].goal.long: Be counted one day among those who lead the Merchant Guilds II II.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds II: written twice at .npcs[14].goal.short: Take on the work in the Merchant Guilds II II that no one else wants, and do it without complaint.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds II: written twice at .npcs[16].goal.long: Become someone the Merchant Guilds II II cannot do without.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds II: written twice at .npcs[18].goal.short: Find a patron among those who lead the Merchant Guilds II II, and make herself useful to them.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds II: written twice at .npcs[19].goal.long: Be given the secrets of the Merchant Guilds II II to keep, as well as their errands to run.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds II: written twice at .conflicts[0].desc: The Town Mayor and the Merchant Guilds II II are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds II: .powerStructure.factionRelationships[1].narrative: It is the Merchant Guilds II II who sit in the Town Mayor. Even so, the two are now at odds over weights and measures used in trade.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds II: .powerStructure.factionRelationships[3].narrative: The money of the Merchant Guilds II II pays for the charity of the Religious Authorities, and the charity keeps the poor quiet. Each needs the other, and neithe",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds II: .powerStructure.conflicts[0].desc: The Town Mayor and the Merchant Guilds II II are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds II: .npcs[6].goal.long: Rise past Decimia Silanus in the Merchant Guilds II II on their own merit, owing no one for the climb.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds II: .npcs[13].goal.long: Be counted one day among those who lead the Merchant Guilds II II.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds II: .npcs[14].goal.short: Take on the work in the Merchant Guilds II II that no one else wants, and do it without complaint.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds II: .npcs[16].goal.long: Become someone the Merchant Guilds II II cannot do without.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds II: .npcs[18].goal.short: Find a patron among those who lead the Merchant Guilds II II, and make herself useful to them.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds II: .npcs[19].goal.long: Be given the secrets of the Merchant Guilds II II to keep, as well as their errands to run.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds II: .conflicts[0].desc: The Town Mayor and the Merchant Guilds II II are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds of Ripacolonia: written twice at .powerStructure.factionRelationships[1].narrative: It is the Merchant Guilds of Ripacolonia of Ripacolonia who sit in the Town Mayor. Even so, the two are now at odds over weights and measures used in trade.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds of Ripacolonia: written twice at .powerStructure.factionRelationships[3].narrative: The money of the Merchant Guilds of Ripacolonia of Ripacolonia pays for the charity of the Religious Authorities, and the charity keeps the poor quiet. Each nee",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds of Ripacolonia: written twice at .powerStructure.conflicts[0].desc: The Town Mayor and the Merchant Guilds of Ripacolonia of Ripacolonia are in high conflict over weights and measures used in trade. The stakes are honest dealing",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds of Ripacolonia: written twice at .npcs[6].goal.long: Rise past Decimia Silanus in the Merchant Guilds of Ripacolonia of Ripacolonia on their own merit, owing no one for the climb.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds of Ripacolonia: written twice at .npcs[13].goal.long: Be counted one day among those who lead the Merchant Guilds of Ripacolonia of Ripacolonia.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds of Ripacolonia: written twice at .npcs[14].goal.short: Take on the work in the Merchant Guilds of Ripacolonia of Ripacolonia that no one else wants, and do it without complaint.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds of Ripacolonia: written twice at .npcs[16].goal.long: Become someone the Merchant Guilds of Ripacolonia of Ripacolonia cannot do without.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds of Ripacolonia: written twice at .npcs[18].goal.short: Find a patron among those who lead the Merchant Guilds of Ripacolonia of Ripacolonia, and make herself useful to them.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds of Ripacolonia: written twice at .npcs[19].goal.long: Be given the secrets of the Merchant Guilds of Ripacolonia of Ripacolonia to keep, as well as their errands to run.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds of Ripacolonia: written twice at .conflicts[0].desc: The Town Mayor and the Merchant Guilds of Ripacolonia of Ripacolonia are in high conflict over weights and measures used in trade. The stakes are honest dealing",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds of Ripacolonia: .powerStructure.factionRelationships[1].narrative: It is the Merchant Guilds of Ripacolonia of Ripacolonia who sit in the Town Mayor. Even so, the two are now at odds over weights and measures used in trade.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds of Ripacolonia: .powerStructure.factionRelationships[3].narrative: The money of the Merchant Guilds of Ripacolonia of Ripacolonia pays for the charity of the Religious Authorities, and the charity keeps the poor quiet. Each nee",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds of Ripacolonia: .powerStructure.conflicts[0].desc: The Town Mayor and the Merchant Guilds of Ripacolonia of Ripacolonia are in high conflict over weights and measures used in trade. The stakes are honest dealing",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds of Ripacolonia: .npcs[6].goal.long: Rise past Decimia Silanus in the Merchant Guilds of Ripacolonia of Ripacolonia on their own merit, owing no one for the climb.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds of Ripacolonia: .npcs[13].goal.long: Be counted one day among those who lead the Merchant Guilds of Ripacolonia of Ripacolonia.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds of Ripacolonia: .npcs[14].goal.short: Take on the work in the Merchant Guilds of Ripacolonia of Ripacolonia that no one else wants, and do it without complaint.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds of Ripacolonia: .npcs[16].goal.long: Become someone the Merchant Guilds of Ripacolonia of Ripacolonia cannot do without.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds of Ripacolonia: .npcs[18].goal.short: Find a patron among those who lead the Merchant Guilds of Ripacolonia of Ripacolonia, and make herself useful to them.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds of Ripacolonia: .npcs[19].goal.long: Be given the secrets of the Merchant Guilds of Ripacolonia of Ripacolonia to keep, as well as their errands to run.",
++   "dp-town-14 Merchant Guilds -> Merchant Guilds of Ripacolonia: .conflicts[0].desc: The Town Mayor and the Merchant Guilds of Ripacolonia of Ripacolonia are in high conflict over weights and measures used in trade. The stakes are honest dealing",
++   "dp-town-14 Merchant Guilds -> The Merchant Guilds: written twice at .powerStructure.factionRelationships[1].narrative: It is the The Merchant Guilds who sit in the Town Mayor. Even so, the two are now at odds over weights and measures used in trade.",
++   "dp-town-14 Merchant Guilds -> The Merchant Guilds: written twice at .powerStructure.factionRelationships[3].narrative: The money of the The Merchant Guilds pays for the charity of the Religious Authorities, and the charity keeps the poor quiet. Each needs the other, and neither ",
++   "dp-town-14 Merchant Guilds -> The Merchant Guilds: written twice at .powerStructure.conflicts[0].desc: The Town Mayor and the The Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Merchant Guilds -> The Merchant Guilds: written twice at .npcs[6].goal.long: Rise past Decimia Silanus in the The Merchant Guilds on their own merit, owing no one for the climb.",
++   "dp-town-14 Merchant Guilds -> The Merchant Guilds: written twice at .npcs[13].goal.long: Be counted one day among those who lead the The Merchant Guilds.",
++   "dp-town-14 Merchant Guilds -> The Merchant Guilds: written twice at .npcs[14].goal.short: Take on the work in the The Merchant Guilds that no one else wants, and do it without complaint.",
++   "dp-town-14 Merchant Guilds -> The Merchant Guilds: written twice at .npcs[16].goal.long: Become someone the The Merchant Guilds cannot do without.",
++   "dp-town-14 Merchant Guilds -> The Merchant Guilds: written twice at .npcs[18].goal.short: Find a patron among those who lead the The Merchant Guilds, and make herself useful to them.",
++   "dp-town-14 Merchant Guilds -> The Merchant Guilds: written twice at .npcs[19].goal.long: Be given the secrets of the The Merchant Guilds to keep, as well as their errands to run.",
++   "dp-town-14 Merchant Guilds -> The Merchant Guilds: written twice at .conflicts[0].desc: The Town Mayor and the The Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Merchant Guilds -> The Merchant Guilds: .powerStructure.factionRelationships[1].narrative: It is the The Merchant Guilds who sit in the Town Mayor. Even so, the two are now at odds over weights and measures used in trade.",
++   "dp-town-14 Merchant Guilds -> The Merchant Guilds: .powerStructure.factionRelationships[3].narrative: The money of the The Merchant Guilds pays for the charity of the Religious Authorities, and the charity keeps the poor quiet. Each needs the other, and neither ",
++   "dp-town-14 Merchant Guilds -> The Merchant Guilds: .powerStructure.conflicts[0].desc: The Town Mayor and the The Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Merchant Guilds -> The Merchant Guilds: .npcs[6].goal.long: Rise past Decimia Silanus in the The Merchant Guilds on their own merit, owing no one for the climb.",
++   "dp-town-14 Merchant Guilds -> The Merchant Guilds: .npcs[13].goal.long: Be counted one day among those who lead the The Merchant Guilds.",
++   "dp-town-14 Merchant Guilds -> The Merchant Guilds: .npcs[14].goal.short: Take on the work in the The Merchant Guilds that no one else wants, and do it without complaint.",
++   "dp-town-14 Merchant Guilds -> The Merchant Guilds: .npcs[16].goal.long: Become someone the The Merchant Guilds cannot do without.",
++   "dp-town-14 Merchant Guilds -> The Merchant Guilds: .npcs[18].goal.short: Find a patron among those who lead the The Merchant Guilds, and make herself useful to them.",
++   "dp-town-14 Merchant Guilds -> The Merchant Guilds: .npcs[19].goal.long: Be given the secrets of the The Merchant Guilds to keep, as well as their errands to run.",
++   "dp-town-14 Merchant Guilds -> The Merchant Guilds: .conflicts[0].desc: The Town Mayor and the The Merchant Guilds are in high conflict over weights and measures used in trade. The stakes are honest dealing.",
++   "dp-town-14 Religious Authorities -> Old Religious Authorities: written twice at .powerStructure.factionRelationships[2].narrative: The Town Mayor holds the seat and collects the taxes; the Old Old Religious Authorities tell people that the Town Mayor's rule is right and ordained. Each props",
++   "dp-town-14 Religious Authorities -> Old Religious Authorities: written twice at .powerStructure.factionRelationships[3].narrative: The money of the Merchant Guilds pays for the charity of the Old Old Religious Authorities, and the charity keeps the poor quiet. Each needs the other, and neit",
++   "dp-town-14 Religious Authorities -> Old Religious Authorities: .powerStructure.factionRelationships[2].narrative: The Town Mayor holds the seat and collects the taxes; the Old Old Religious Authorities tell people that the Town Mayor's rule is right and ordained. Each props",
++   "dp-town-14 Religious Authorities -> Old Religious Authorities: .powerStructure.factionRelationships[3].narrative: The money of the Merchant Guilds pays for the charity of the Old Old Religious Authorities, and the charity keeps the poor quiet. Each needs the other, and neit",
++   "dp-town-14 Religious Authorities -> Old Religious Authorities -> back: not byte for byte (.powerStructure.factionRelationships[2].narrative, .powerStructure.factionRelationships[3].narrative)",
++   "dp-town-14 Religious Authorities -> Religious Authorities II: written twice at .powerStructure.factionRelationships[2].narrative: The Town Mayor holds the seat and collects the taxes; the Religious Authorities II II tell people that the Town Mayor's rule is right and ordained. Each props u",
++   "dp-town-14 Religious Authorities -> Religious Authorities II: written twice at .powerStructure.factionRelationships[3].narrative: The money of the Merchant Guilds pays for the charity of the Religious Authorities II II, and the charity keeps the poor quiet. Each needs the other, and neithe",
++   "dp-town-14 Religious Authorities -> Religious Authorities II: .powerStructure.factionRelationships[2].narrative: The Town Mayor holds the seat and collects the taxes; the Religious Authorities II II tell people that the Town Mayor's rule is right and ordained. Each props u",
++   "dp-town-14 Religious Authorities -> Religious Authorities II: .powerStructure.factionRelationships[3].narrative: The money of the Merchant Guilds pays for the charity of the Religious Authorities II II, and the charity keeps the poor quiet. Each needs the other, and neithe",
++   "dp-town-14 Religious Authorities -> Religious Authorities of Ripacolonia: written twice at .powerStructure.factionRelationships[2].narrative: The Town Mayor holds the seat and collects the taxes; the Religious Authorities of Ripacolonia of Ripacolonia tell people that the Town Mayor's rule is right an",
++   "dp-town-14 Religious Authorities -> Religious Authorities of Ripacolonia: written twice at .powerStructure.factionRelationships[3].narrative: The money of the Merchant Guilds pays for the charity of the Religious Authorities of Ripacolonia of Ripacolonia, and the charity keeps the poor quiet. Each nee",
++   "dp-town-14 Religious Authorities -> Religious Authorities of Ripacolonia: .powerStructure.factionRelationships[2].narrative: The Town Mayor holds the seat and collects the taxes; the Religious Authorities of Ripacolonia of Ripacolonia tell people that the Town Mayor's rule is right an",
++   "dp-town-14 Religious Authorities -> Religious Authorities of Ripacolonia: .powerStructure.factionRelationships[3].narrative: The money of the Merchant Guilds pays for the charity of the Religious Authorities of Ripacolonia of Ripacolonia, and the charity keeps the poor quiet. Each nee",
++   "dp-town-14 Religious Authorities -> The Religious Authorities: written twice at .powerStructure.factionRelationships[2].narrative: The Town Mayor holds the seat and collects the taxes; the The Religious Authorities tell people that the Town Mayor's rule is right and ordained. Each props up ",
++   "dp-town-14 Religious Authorities -> The Religious Authorities: written twice at .powerStructure.factionRelationships[3].narrative: The money of the Merchant Guilds pays for the charity of the The Religious Authorities, and the charity keeps the poor quiet. Each needs the other, and neither ",
++   "dp-town-14 Religious Authorities -> The Religious Authorities: .powerStructure.factionRelationships[2].narrative: The Town Mayor holds the seat and collects the taxes; the The Religious Authorities tell people that the Town Mayor's rule is right and ordained. Each props up ",
++   "dp-town-14 Religious Authorities -> The Religious Authorities: .powerStructure.factionRelationships[3].narrative: The money of the Merchant Guilds pays for the charity of the The Religious Authorities, and the charity keeps the poor quiet. Each needs the other, and neither ",
++   "dp-town-14 Military/Guard -> Military/Guard II -> back: not byte for byte (.history.currentTensions[0].factions[0])",
++   "dp-town-14 Military/Guard -> Military/Guard of Ripacolonia -> back: not byte for byte (.history.currentTensions[0].factions[0])",
++   "dp-town-14 Military/Guard -> The Military/Guard -> back: not byte for byte (.history.currentTensions[0].factions[0])",
++ ]
+
+ ❯ tests/domain/powerRenameWritesOnce.test.js:109:22
+    107|       }
+    108|     }
+    109|     expect(failures).toEqual([]);
+       |                      ^
+    110|     // anchored: the shapes ran, and each moved sentences (a rename th…
+    111|     expect(renames).toBeGreaterThanOrEqual(20);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/domain/powerRenameWritesOnce.test.js > (b) READER 124d's witnesses, word for word > C dp-hamlet-0: "Elder Council" in a goal, under each shape
+AssertionError: Old Elder Council: expected 'Win two more people in the Old Old El…' to be 'Win two more people in the Old Elder …' // Object.is equality
+
+Expected: "Win two more people in the Old Elder Council over to their side before Hristina Lebedev notices."
+Received: "Win two more people in the Old Old Elder Council over to their side before Hristina Lebedev notices."
+
+ ❯ tests/domain/powerRenameWritesOnce.test.js:129:116
+    127|       'The Elder Council': 'Win two more people in the Elder Council o…
+    128|     };
+    129|     for (const [to, sentence] of Object.entries(want)) expect(goalOf(a…
+       |                                                                                                                    ^
+    130|   }, HEAVY);
+    131|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/domain/powerRenameWritesOnce.test.js > (b) READER 124d's witnesses, word for word > C dp-town-14: "Military/Guard" to "Military/Guard II" and back leaves the party roster as born
+AssertionError: expected [ 'The Guard/Guard', …(5) ] to deeply equal [ 'Military/Guard', …(5) ]
+
+- Expected
++ Received
+
+@@ -1,7 +1,7 @@
+  [
+-   "Military/Guard",
++   "The Guard/Guard",
+    "Those who would take the law into their own hands",
+    "the criminal network",
+    "Guild members",
+    "Those who would trade outside the guild",
+    "Non-guild workers",
+
+ ❯ tests/domain/powerRenameWritesOnce.test.js:141:18
+    139|     expect(roster(await rename(store, index, 'Military/Guard II'))).to…
+    140|     const back = roster(await rename(store, index, 'Military/Guard'));
+    141|     expect(back).toEqual(roster(rec));
+       |                  ^
+    142|     expect(back.join('|')).not.toContain('Guard/Guard');
+    143|   }, HEAVY);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/domain/powerRenameWritesOnce.test.js > (c) a power born with its article: its head form is written once > C dp-thorp-14: "The Highborn Circle" renamed "The Highborn Circle II" and "Old The Highborn Circle"
+AssertionError: expected 'The Highborn Circle II II holds old r…' to match /^The Highborn Circle II holds old rig…/
+
+- Expected:
+/^The Highborn Circle II holds old rights /
+
++ Received:
+"The Highborn Circle II II holds old rights the Elder Council cannot take away; nothing about land, inheritance or levies gets done without its agreement."
+
+ ❯ tests/domain/powerRenameWritesOnce.test.js:153:86
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  14:33:16
+   Duration  6.52s (transform 3.59s, setup 63ms, import 4.88s, tests 1.42s, environment 0ms)
+
+[gate-tail] end:  14:33:23 up 13 min,  0 user,  load average: 1.64, 1.54, 0.82
