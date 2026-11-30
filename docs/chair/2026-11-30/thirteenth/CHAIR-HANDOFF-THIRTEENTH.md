@@ -1131,3 +1131,17 @@ deploy, migration 204, the backfill, the edge deploy. READER LEDGER-LEAK 2's sea
 ALSO TODAY, 18:17: the owner asked what a finished town should give a DM against other generators; the chair's
 answer and its correction (sentence variety: the pool is in the thousands of templates and long-tailed; the narrow
 weak spot is slotless plot hooks) are in the session, not a ruling.
+
+## THE CHECK-IN AT 18:29 UTC on 2026-11-30 (three-hourly)
+| lane | tip on origin | state |
+|---|---|---|
+| THE LINE | 08bbea4e7 | CI complete: five jobs red (Coverage floors; Gate / build and dist; Gate / test ratchet (the roll-up; its six shards green); Golden master under tr_TR; Validate, test, build), five as on fce944924; all else green |
+| LEAK | 97e89c14e | BUILT, whole check green on e6f51cc11, the reader's WHOLE WORD: stands with named limits. WITH THE OWNER: his merge (a pull request the chair opens only on his word), deploy, 204, backfill, edge deploy |
+| 124d | ef023f007 | the reader's stopper (the AI copy); K12-S9 with the builder; then four shards again and the reader's delta |
+| 127 | f28488b22 | DOES NOT STAND on 78bb04c47; the builder owes ONE tip answering 127-13 to 127-18 and the 35 reds; then READER 127's delta and four shards |
+| 128 | 481c586e4 | 128-S2 signed; the builder on sizes, doors, tests/lint, the merge, U3, U5, U6, 128b, then its tip; an Opus max reader then |
+| 124e | 8e166d9da | U1, U2 (A), U3 (signed) in build; then its tip; an Opus max reader then |
+SEATS ACTIVE: PERSON-RENAME 2, READER 124d (Fable, idle until its tip), PAGE-TRUTH 2, CULTURE-TITLES 2, READER 127
+(Opus max, idle until its tip), POWER-CASCADE. Closed today: READER LEDGER-LEAK 2, REBUILD 6 and 7, the shards.
+The git config was repaired at 18:15 by the owner's word. STILL ASKED OF THE OWNER: the ten-step permissions pack
+(steps 1, 2, 10); the repository's visibility; PR #74; the leak cure's merge.
