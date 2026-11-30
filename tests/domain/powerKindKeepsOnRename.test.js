@@ -1004,6 +1004,23 @@ describe('(z2) a tie among powers breaks on born position, never on the name', (
     }
   }, HEAVY);
 
+  test('the key holds: a power keeps its born position through the rename of every power and through the coup (C dp-city-126)', async () => {
+    const born = generateSettlementPipeline(birthConfig({ settType: 'city' }), null, { seed: 'dp-city-126', customContent: {} });
+    const sig = (/** @type {any} */ f) => JSON.stringify([f.category, f.powerLabel, f.rawPower, f.desc && f.desc.length]);
+    const before = (born.powerStructure.factions || []).map(sig);
+    const store = storeWith(born);
+    for (let i = 0; i < before.length; i += 1) await store.getState().renameFaction(i, `The Ashen Compact ${i}`);
+    const renamed = store.getState().settlement.powerStructure.factions.map((/** @type {any} */ f) => [f.category, f.powerLabel, f.rawPower]);
+    expect(renamed, 'the rename moves no row').toEqual(before.map((s) => JSON.parse(s).slice(0, 3)));
+    const g = governingFactionOf(born);
+    const co = coupByStrongest(born);
+    const after = co.powerStructure.factions;
+    expect(after.length, 'the coup keeps every row in its place (a demoted house would be appended)').toBeGreaterThanOrEqual(before.length);
+    const moved = born.powerStructure.factions.map((/** @type {any} */ f, /** @type {number} */ i) => (f === g ? null : (after[i]?.category === f.category && after[i]?.powerLabel === f.powerLabel ? null : i))).filter((/** @type {any} */ i) => i !== null);
+    expect(moved, 'each power but the re-formed seat stands where it was born').toEqual([]);
+    expect(after.findIndex((/** @type {any} */ f) => f?.isGoverning), 'the seat stands in the governing row\'s place').toBe(born.powerStructure.factions.indexOf(g));
+  }, HEAVY);
+
   test('holderOf R3: two merchant powers tied under a merchant seat, the first by name renamed to sort last: the holder is the same row', () => {
     const s = { powerStructure: { government: 'Merchant Council', governingName: 'Merchant Council', factions: [
       { faction: 'Merchant Council', isGoverning: true, category: 'government', power: 60 },
