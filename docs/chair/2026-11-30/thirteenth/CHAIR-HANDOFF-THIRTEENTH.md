@@ -438,3 +438,16 @@ SEAT: 127b's builder. NEXT LANDING: 124b.
   `src/domain/voices/cardIds.js`: "the cure is a unit after point 124b"): a NAMED LIMIT OF 126b in 124b's TIP.
   **ITS CURE IS ASSIGNED: THE SECOND UNIT OF POINT 124e** (the card id on a key a rename does not move: born position, or
   the stored kind's key; measured first). The reader is asked whether 124b may land with it open ("a rename keeps the page").
+- 11:45 UTC on 2026-11-30: **127-5** (the lane at 464e608a4: U1 the two arms red first, U2 the pools, U5, U6a pushed). U5's two words changed
+  by the collision guard and ACCEPTED: "Lord's overseer" and "Monastic house" (199 births, all goal text). U6a
+  `incomeDisplayName.js` (Temple Tithes; 4 print sites; 0 births) accepted. **U6b, THE GOVERNMENT NAMES: (g1), A BIRTH KEY
+  RENAME** ("Temple Council", "High Temple Council", "Council of Notables") **with the old names kept as read aliases**
+  (they print as POWER names in 526 line shapes, many stored: a display seam would be about 100 sites plus a read-time swap
+  over stored sentences; the three names are 30 code lines of matchers; about 45 towns' births move). Conditions: measured
+  first; ANY hosted-side reader or edge-bundle input of the three names STOPS it; one alias table at every door; the
+  canonical diff 0 beyond the names. This departs from 127-2's "two display seams" for the government names, on the seat's
+  measure. Vetoable.
+- 11:45 UTC on 2026-11-30: 124b at the merge, sizes from fresh dists against fce944924: first paint +6,013 raw / +2,129 gzip / +1,695 Brotli,
+  UNDER the signed +6,036 / +2,143 / +1,823 in all three (the same source minifies 23 B shorter beside the voices). The
+  +315 B's cause corrected by the builder's builds: c4c30f90b +123 and 71c9d87b2 +192, both stopper cures in the eager
+  `facts/powerKind.js`; K8-13 adds 0 raw (its module is lazy).
