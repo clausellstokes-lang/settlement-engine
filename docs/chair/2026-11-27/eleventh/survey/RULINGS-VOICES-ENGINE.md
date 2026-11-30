@@ -648,3 +648,4 @@ RULED: (1) R3-4's six cases with their mutants red; (2) the join with the line 4
 scratch merge; V-4 (F)'s premise re-pointed; measures and the owner's sample re-taken); whichever of voices and survey lands first, the other re-joins once; (3) `cardsOf.js`'s
 head figures. Readings to the prerelease list: R3-2 the roster's "Contests the seat" beside "none does" (C 66 | V 112); a signature saying the role twice (42 quotes); 4 vacant pages
 pairing "nobody's in charge" with "They give orders". NOT CHECKED by the reader: the PDF's variants, a real browser, played worlds, the whole suite.
+**00:11 UTC on 2026-11-30:** R3-4's sixth (V-9 (14)'s 'both rows'): a vacant split seat cannot exist (`powerStrata.js :: rulingHouseApartOf` returns null on `vacant`; planted C dp-hamlet-64 reads one row). RULED (a): the case pins the precondition (one row, silent `vacant-seat`), and the mutant is the fifteenth equivalent; (b), mocking strata into an unreachable state, refused.
