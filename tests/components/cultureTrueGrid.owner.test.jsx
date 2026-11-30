@@ -29,12 +29,13 @@ import { composePublicProse } from '../../src/components/new/publicProseCompose.
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { deriveSystemState } from '../../src/domain/state/deriveSystemState.js';
 import { resolveSettlementCulture } from '../../src/domain/resolveCulture.js';
+import { printedQuotesOf } from '../../src/domain/voices/voicePlan.js';
 
 const viewport = { matches: false, listeners: new Set() };
 window.matchMedia = Object.assign(vi.fn((q) => ({ media: q, get matches() { return viewport.matches; }, addEventListener: (_t, f) => viewport.listeners.add(f), removeEventListener: (_t, f) => viewport.listeners.delete(f), addListener: (f) => viewport.listeners.add(f), removeListener: (f) => viewport.listeners.delete(f) })), { SF_CONTROLLED: true });
 afterEach(cleanup);
 
-const used = new Set();
+const used = new Set(); let quotesSeen = 0;
 describe('127 arm B, the owner\'s page: no frozen word prints in the grid (a culture\'s own word and the shrink-only allowances excepted)', () => {
   for (const row of GRID) {
     test(`${row.seed} (${row.culture})`, async () => {
@@ -46,12 +47,19 @@ describe('127 arm B, the owner\'s page: no frozen word prints in the grid (a cul
       const { container } = render(<OutputContainer settlement={town} />);
       const views = await walkDossier(container, { fireEvent, waitFor, expect });
       expect(Object.keys(views).length, 'anti-vacuity: the walk reached the tabs').toBeGreaterThanOrEqual(15);
+      // THE VOICES (the thirteenth chair, 10:44 and 14:20, 2026-11-30: "arm B must walk the quotes"; point 126b): every quote the
+      // owner's cards print and its byline "<Name>, <role>" (the byline reads the card's STORED title: voicePlan.js :: speakerOf),
+      // judged by the same law; they load lazily on the page, so they are read from their one source here
+      const quotes = Object.values(printedQuotesOf(town));
+      quotesSeen += quotes.length;
+      views.voices = quotes.flatMap((q) => [q.text, q.role ? `${q.name}, ${q.role}` : q.name]);
       const { violations, used: u } = judgePage(views, row.culture, FROZEN_WORD_RE);
       for (const id of u) used.add(id);
       expect(violations.length, `the frozen words this page prints:\n${violations.join('\n')}`).toBe(0);
     }, 300000);
   }
   test('the allowances are shrink-only: never above the ceiling, and every one naming this page is read here', () => {
+    expect(quotesSeen, 'anti-vacuity: the grid\'s owner pages print quotes').toBeGreaterThan(0);
     expect(ALLOWANCES.length).toBeLessThanOrEqual(ALLOWANCE_CEILING);
     expect(ALLOWANCES.filter((a) => a.pages.includes('owner') && !used.has(a.id)).map((a) => a.id)).toEqual([]);
   });

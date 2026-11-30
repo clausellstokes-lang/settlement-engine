@@ -63,13 +63,10 @@ export const ALLOWANCES = Object.freeze([
   { id: 'parishioner-hook', unit: '127c', source: 'a plot-hook template -> npcs[].plotHooks[]', pages: ['owner'], re: /A parishioner confessed/ },
   // 127c's DISPLAY pool (not stored; named to the chair as an omission of TABLE-127): the Overview's town-image desk
   { id: 'overview-cathedral', unit: '127c', source: 'data/dossierStateProse/general.generated.js (the Overview desk)', pages: ['owner', 'players'], re: /given it from the cathedral|cathedral stands taller|keeps a cathedral, a bishop's church|by the cathedral bells|cathedral dominates the skyline|cathedral's spire/ },
-  // 127c's faction-name pool (the thirteenth chair's 127-11, 2026-11-30: "in scope of the point, not of U6b"): a religious
-  // FACTION's name drawn from the pool, not a government's
-  { id: 'faction-pool-ecclesiastical', unit: '127c', source: 'data/powerData.js (the religious faction-name pool)', pages: ['owner', 'players'], re: /\bThe Ecclesiastical Council\b|\bthe Ecclesiastical Council\b/ },
 ]);
 
-/** The allowances may never grow past this count (lower it as they are cured). 17 -> 18 by the chair's 127-11 (one named entry). */
-export const ALLOWANCE_CEILING = 18;
+/** The allowances may never grow past this count (lower it as they are cured). */
+export const ALLOWANCE_CEILING = 17;
 
 /**
  * Judge one page's views. @param {Record<string, string[]>} views @param {string} culture @param {RegExp} frozen
