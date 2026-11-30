@@ -117,10 +117,22 @@ function captureAiPolished(result, saveId, save) {
   }).catch(() => { /* research capture is best-effort */ });
 }
 
-export const createAiSlice = (set, get) => {
-  /** K2-10 (point 124c): each save's last cosmetic rename, so the next one waits on it (`applyCosmeticRename`). @type {Map<unknown, Promise<unknown>>} */
-  const cosmeticRenameTail = new Map();
-  return ({
+/**
+ * K2-10 (point 124c): EACH STORE's CHAIN OF COSMETIC RENAMES, per save, so the next one waits on the last
+ * (`applyCosmeticRename`). Kept at module scope and KEYED BY THE STORE's OWN `get` (the twelfth chair's ruling of 01:18 UTC on
+ * 2026-11-30, recorded at chair 3afc2e48f): one Map per store, nothing shared between two stores, and nothing kept alive past its
+ * store (a WeakMap). The slice itself stays in the `(set, get) => ({` form the operation-registry walker reads.
+ * @type {WeakMap<Function, Map<unknown, Promise<unknown>>>}
+ */
+const COSMETIC_RENAME_TAILS = new WeakMap();
+/** @param {Function} get the store's own `get` @returns {Map<unknown, Promise<unknown>>} that store's chain, by save */
+function cosmeticRenameTailOf(get) {
+  let tail = COSMETIC_RENAME_TAILS.get(get);
+  if (!tail) { tail = new Map(); COSMETIC_RENAME_TAILS.set(get, tail); }
+  return tail;
+}
+
+export const createAiSlice = (set, get) => ({
   // ── State ──────────────────────────────────────────────────────────────────
   aiSettlement:     null,   // AI-refined version of settlement (display only)
   aiDailyLife:      null,   // AI-generated daily life prose ({dawn, morning, ..., night})
@@ -849,6 +861,7 @@ export const createAiSlice = (set, get) => {
     // BEFORE WROTE. This read the saved row, awaited its lazy modules, then wrote what it computed from the row it had read, so
     // two renames of one commit read the same row and the later write erased the earlier. Each call now waits on the save's
     // last one and reads the row only after its own modules are in hand: the order is the code's, not the network's.
+    const cosmeticRenameTail = cosmeticRenameTailOf(get);
     const prior = cosmeticRenameTail.get(saveId) || Promise.resolve();
     /** @type {Promise<unknown>} */ let persisted = Promise.resolve();
     const step = prior.then(async () => {
@@ -950,4 +963,3 @@ export const createAiSlice = (set, get) => {
     }
   },
 });
-};
