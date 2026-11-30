@@ -45,12 +45,16 @@ describe('COHERENCE-POWERS-8 R2 · the styled title, in its home', () => {
     expect(styledTitleOf('the abbot', 'female')).toBe('the abbess');
     expect(styledTitleOf('the senior abbot', 'female')).toBe('the senior abbess');
     expect(styledTitleOf('the high priest', 'female')).toBe('the high priestess');
+    // CULTURE-TRUE 127 (A1, the thirteenth chair's 127-2 of 2026-11-30): the priest's pool is the one gendered form
+    // Priest / Priestess (no longer Father / Mother), so a woman priest's tie row reads "the priestess" (measured: 132 of
+    // 1,800 C+V births move, all villages, every moved line a tie's npc1Role / npc2Role "the priest" -> "the priestess")
+    expect(styledTitleOf('the priest', 'female')).toBe('the priestess');
   });
   it('a man, a title with no gendered form whose last word is the office, and a missing role keep what they had', () => {
     expect(styledTitleOf('the lord', 'male')).toBe('the lord');
     expect(styledTitleOf('the lord', undefined)).toBe('the lord');
     expect(styledTitleOf('the monarch', 'female')).toBe('the monarch');
-    expect(styledTitleOf('the priest', 'female')).toBe('the priest');
+    expect(styledTitleOf('the innkeeper', 'female')).toBe('the innkeeper'); // 127: the specimen the priest was (a gendered form, Landlord / Landlady, whose last word is not the title's)
     expect(styledTitleOf("the circle's first", 'female')).toBe("the circle's first");
     expect(styledTitleOf('the midwife', 'male')).toBe('the midwife');
     expect(styledTitleOf("the lord's appointee", 'female')).toBe("the lord's appointee");
