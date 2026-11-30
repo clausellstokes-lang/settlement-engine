@@ -58,6 +58,35 @@ E 756a5bd6e (and L, T) before the tip arrives, so the tip is judged against the 
   in none of factVocabulary.js, drawDeclared.js, factsOf.js).
 - A, THE 10 KEY-MEETINGS (viabilityTruePage 8, corpusEcoTailGuards 2): judged at the tip, each re-pointed case with a mutant of
   its own; THE EDGE at the line's own re-point (C dp-thorp-13, a1e52d761, beside TABLE's C:dp-thorp-19).
+- A IS WIDER THAN THE 10 REDS: NINE GREEN CASES ARE VACUOUS UNDER THE LINE's KEY (CONFIRMED 00:41 to 00:51 UTC; sent to the
+  chair 00:53). `rs/mut.mjs` takes named marks off ONE member of a generated leaf; `rs/mutcase.sh` runs ONE file filtered to ONE
+  case (`sh scripts/gate-tail.sh npx vitest run tests/domain/viabilityTruePage.test.js -t <case>`), clean, then under the mutant,
+  then restores the leaf (cmp checked; the scratch trees' `git status` clean after). The mutant is the case's own cure taken off
+  its line (U2's `no place debt` / `no nothing laid by`). Results (`mut/results-{T,LT,E}.tsv`; every clean run green):
+
+  | case (viabilityTruePage) | T b232f0dfc (TABLE's key) | LT = L + TABLE | E 756a5bd6e |
+  |---|---|---|---|
+  | S-D U2 MOVED: C1#2 at C dp-thorp-113 | mutant RED | mutant GREEN | mutant GREEN |
+  | S-D U2 MOVED: C1#7 at C dp-village-21 | RED | GREEN | GREEN |
+  | S-D U2 MOVED: PROSPEROUS#1 at C dp-thorp-143 | RED | GREEN | GREEN |
+  | S-D U2 MOVED: PROSPEROUS#3 at C dp-thorp-14 | RED | GREEN | GREEN |
+  | S-D U2 MOVED: PROSPEROUS#5 at C dp-thorp-113 | RED | GREEN | GREEN |
+  | S-D U2 MOVED: PROSPEROUS#7 at C dp-village-27 | RED | GREEN | GREEN |
+  | S-D U2 MOVED: PROSPEROUS#3 at C dp-village-94 | RED | RED | RED |
+  | S-D U2 MOVED: WEALTHY#1 at V dp-city-126 | RED | GREEN | GREEN |
+  | S-D U2 MOVED: WEALTHY#3 at V dp-hamlet-130 | RED | GREEN | GREEN |
+  | S-D U2 MOVED: WEALTHY#3 at V dp-village-133 | RED | GREEN | GREEN |
+  | S-D U2-b: V dp-thorp-11 (PROSPEROUS v7's `no nothing laid by` off) | RED | RED | RED |
+  | S-B2 "the debt is the crisis in force" (MODERATE v4's `no place debt` off) | GREEN (vacuous on TABLE's own tree) | RED | RED |
+  | S-B2 "a place that owes prints no solvency claim" (`no place debt` off all 14 SOLVENT lines) | RED | RED | RED |
+
+  The U2 MOVED cases assert `d !== line` (the line no longer prints): under the line's id key those towns draw elsewhere with or
+  without the cure, so nine of ten hold nothing on the join. Attributed to the key (T bites, LT does not), not to the join's steps.
+  The S-B2 crisis case is the reverse: vacuous on T, biting on the join (not a join fault; TABLE's own). So A's re-points are 19,
+  not 10: the nine need a town where the UNCURED line is drawn under the join's key, each with its mutant. And the
+  corpusEcoTailGuards row at r2s-indebted-city-38 (PROSPEROUS) names "v1 + `no crisis: indebted`", but on E v1 carries
+  `["no place debt","no nothing laid by"]` only (U2 took the crisis mark off; `claimExclusions.js`: "the indebted crisis is a place
+  debt"), so its mutant is `no place debt` off v1.
 
 ## THE WORD SUSPENDED BY THE WHOLE SUITE: THE 19 NEW REDS, ATTRIBUTED (written 00:21 UTC on 2026-11-30 by `date -u`)
 
