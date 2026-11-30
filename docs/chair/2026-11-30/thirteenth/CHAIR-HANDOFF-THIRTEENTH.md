@@ -277,3 +277,9 @@ Each seat's start prompt is its session's first message (`list_events` on the se
   **`/home/user/leak2`, a CLEAN full clone of the branch** (the corrupted repository takes no commit); then the chair
   re-runs the whole check directly. RENAME-BUILD 4's step 1 also in (10:13): R4 at 3095329bd on 1,800 births, 6,678 powers
   renamed, 0 residual, the 4,295 moved lines identical to ec7609175's; the coup arm's 128 arms, shared 0.
+- 10:28 UTC on 2026-11-30: **THE LEAK CURE IS ON ORIGIN: `lane/ledger-leak-rebuild-2026-11-30` at 5f3015f1c** (checked by `ls-remote`).
+  **T-10 (3) AMENDED:** the push did not wait for the green whole check: the cure was lost twice for being unpushed, and a
+  lane branch is transport (the standard's rule 24a; the owner's lane rule of 2026-11-12). Pushed from the clean clone
+  `/home/user/chair2` (the line's hook: the three fast gates; the same three were green on this very tip inside the
+  direct whole check). THE BRANCH IS NOT GREEN: its two own reds (6w, 6p) are being cured in `/home/user/leak2` (6p
+  committed locally at 783963202); no pull request, no merge. Vetoable; told to the owner.
