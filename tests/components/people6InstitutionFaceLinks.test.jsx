@@ -200,7 +200,7 @@ describe('5. step 2: the honorific (the owner: "Priest Robert Thomas" on the ins
     id: 'npc_parish-church', name: 'Robert Thomas', role: 'the priest', title: 'the priest', category: 'religious', gender: 'male',
     institution: { kind: 'house', key: 'Parish church', family: 'parish', title: 'the priest', veiled: false }, memberships: [],
   };
-  const ABBESS = { ...PASTOR, id: 'npc_abbey', name: 'Hild Wren', gender: 'female', institution: { kind: 'house', key: 'Abbey', family: 'monastery', title: 'the abbot' } };
+  const ABBESS = { ...PASTOR, id: 'npc_abbey', name: 'Hild Wren', gender: 'female', role: 'the abbess', title: 'the abbess', institution: { kind: 'house', key: 'Abbey', family: 'monastery', title: 'the abbot' } }; // 127-14: the card carries the title a woman holder is born with (the door reads the sex from it)
   const CHURCHED = { ...SETTLEMENT, institutions: [...SETTLEMENT.institutions, { name: 'Parish church', category: 'Religious', desc: 'Stone and a bell.' }], npcs: [...SETTLEMENT.npcs, PASTOR] };
 
   it('the resolvers: the registry form, by gender; nothing for a card with no institution', () => {
@@ -211,7 +211,8 @@ describe('5. step 2: the honorific (the owner: "Priest Robert Thomas" on the ins
     expect(cardHonorificOf({ ...PASTOR })).toBe(cardHonorificOf(PASTOR));
     // the priest's pool is one gendered form: every id reads it, by the card's gender
     expect(cardHonorificOf({ ...PASTOR, id: 'npc_robert' })).toBe('Priest');
-    expect(cardHonorificOf({ ...PASTOR, gender: 'female' })).toBe('Priestess');
+    expect(cardHonorificOf({ ...PASTOR, gender: 'female', role: 'the priestess', title: 'the priestess' })).toBe('Priestess'); // 127-14 / 127-15: a woman priest is born "the priestess"; the door reads the sex from that title
+    expect(cardHonorificOf({ ...PASTOR, gender: 'female' })).toBe('Priest'); // 127-15 (e): a town saved before keeps "the priest" and prints "Priest" on both pages
     expect(cardHonorificOf(REEVE)).toBe('Overseer');
     expect(faceNameOf(STRANGER)).toBe('Wynn Tallow');
     expect(cardHonorificOf(STRANGER)).toBe('');

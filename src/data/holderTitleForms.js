@@ -23,6 +23,11 @@ const CULTURE_TRUE_127_FORMS = Object.freeze({
   'the reeve': Object.freeze({ any: 'the overseer' }),
   'the granary reeve': Object.freeze({ any: 'the granary keeper' }),
   'the peat-reeve': Object.freeze({ any: 'the peat-master' }),
+  // 127-14 / 127-15 (the chair's signed words table, 2026-11-30): the priest's and the elder priest's honorifics are a pair
+  // (Priest / Priestess, Elder Priest / Elder Priestess), so a woman's sex is minted into her stored title, and both pages
+  // (the players' card keeps no gender) print the honorific the title gives
+  'the priest': Object.freeze({ female: 'the priestess' }),
+  'the elder priest': Object.freeze({ female: 'the elder priestess' }),
 });
 
 /** face → { female?: string, male?: string, any?: string } the holder's form (`any`: a holder of either sex). @type {Readonly<Record<string, Readonly<{ female?: string, male?: string, any?: string }>>>} */
@@ -95,4 +100,25 @@ export const CULTURE_TRUE_127_FACES = Object.freeze(Object.keys(CULTURE_TRUE_127
 export function cultureTrueFaceOfRole(card) {
   const face = faceOfRole(card);
   return CULTURE_TRUE_127_FACES.includes(face) ? face : /** @type {Record<string, any> | null} */ (card && typeof card === 'object' ? card : null)?.role;
+}
+
+/**
+ * THE HONORIFIC'S SEX (127-14, the chair's rule (c), 2026-11-30): for every face this table holds forms for, the sex an
+ * honorific pair is read by comes from the STORED TITLE alone (the holder's form of the face: "the senior priestess", "the priestess"), never the card's
+ * `gender`, which the players' card does not carry (`publicSafe.js :: toPublicSafe`): so both pages print one honorific.
+ * A title that is no woman's form (a man's, or a town saved before its face had one) reads as the pair's first half, on
+ * both pages (a face's own word where the table holds one sex's form reads as the other sex). Every face the table does not
+ * hold reads `card.gender` as before (the gendered pools whose title holds no sex are a named,
+ * shrink-only list in arm B, for a later point). @param {unknown} card @returns {unknown} 'female', 'male', null, or the card's gender
+ */
+export function honorificSexOf(card) {
+  const c = /** @type {Record<string, any> | null} */ (card && typeof card === 'object' ? card : null);
+  const face = c?.institution?.title;
+  if (typeof face !== 'string' || !Object.hasOwn(HOLDER_TITLE_FORMS, face)) return c?.gender;
+  const forms = HOLDER_TITLE_FORMS[face]; const t = c?.title;
+  if (forms.female && t === forms.female) return 'female';
+  if (forms.male && t === forms.male) return 'male';
+  // the face's own word where the table holds ONE sex's form: the other sex ("the abbot" is a man's, "the alewife" a woman's)
+  if (t === face && !forms.any) return forms.female && !forms.male ? 'male' : forms.male && !forms.female ? 'female' : null;
+  return null;
 }

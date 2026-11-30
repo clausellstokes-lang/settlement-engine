@@ -52,7 +52,7 @@ export function cardHonorificOf(card, settlement) {
   const place = settlement && typeof settlement === 'object'
     ? { coastal: waterOf(/** @type {import('../facts/terrain.js').TerrainRecord} */ (settlement)).coast, culture: resolveSettlementCulture(/** @type {object} */ (settlement)) }
     : {};
-  return honorificOfTitle(inst.title, c.gender, `${String(c.id || c.name || '')}::${inst.name}`, place);
+  return honorificOfTitle(inst.title, honorificSexOf(c), `${String(c.id || c.name || '')}::${inst.name}`, place); // 127-14: the sex from the stored title (both pages alike)
 }
 
 /**
@@ -65,3 +65,5 @@ export function faceNameOf(card, settlement) {
   const honorific = cardHonorificOf(card, settlement);
   return honorific && name ? `${honorific} ${name}` : name;
 }
+
+import { honorificSexOf } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-14)

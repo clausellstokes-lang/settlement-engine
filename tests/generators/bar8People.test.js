@@ -159,9 +159,9 @@ describe('BAR8 K-PEOPLE (14g) · "Emir" is the arabic lord of one sex (BR14, C36
     const seeds = Array.from({ length: 12 }, (_, i) => `seed-${i}`);
     expect([...new Set(seeds.map((seed) => honorificOfTitle('the lord', 'female', seed, { culture: 'arabic' })))]).toEqual(['Emira']);
     expect([...new Set(seeds.map((seed) => honorificOfTitle('the lord', 'male', seed, { culture: 'arabic' })))]).toEqual(['Emir']);
-    const card = { id: 'npc_x', name: 'Abir al-Qadir', gender: 'female', institution: { kind: 'power', key: 'Landed Gentry', title: 'the lord' } };
+    const card = { id: 'npc_x', name: 'Abir al-Qadir', gender: 'female', title: 'the lady', institution: { kind: 'power', key: 'Landed Gentry', title: 'the lord' } }; // 127-14: the card carries the title a woman holder is born with (the door reads the sex from it)
     expect(cardHonorificOf(card, { config: { culture: 'arabic' }, institutions: [] })).toBe('Emira');
-    expect(cardHonorificOf({ ...card, gender: 'male' }, { config: { culture: 'arabic' }, institutions: [] })).toBe('Emir');
+    expect(cardHonorificOf({ ...card, gender: 'male', title: 'the lord' }, { config: { culture: 'arabic' }, institutions: [] })).toBe('Emir');
   });
 });
 

@@ -68,7 +68,7 @@ export function keeperHonorificOf(card, settlement) {
   const inst = c.institution && typeof c.institution === 'object' ? c.institution : null;
   if (!inst?.title) return '';
   const culture = /** @type {KeeperSettlement | null} */ (settlement)?.culturalIdentity?.key ?? null;
-  const honorific = honorificOfTitle(inst.title, c.gender, `${String(c.id || c.name || '')}::${String(inst.key || '')}`, { culture });
+  const honorific = honorificOfTitle(inst.title, honorificSexOf(c), `${String(c.id || c.name || '')}::${String(inst.key || '')}`, { culture }); // 127-14: the sex from the stored title
   return caretakerFormOf(honorific, governmentOf(settlement));
 }
 
@@ -116,3 +116,5 @@ export function seatKeeperStyledNameOf(settlement) {
   const form = keeperFormOf(settlement);
   return form ? `${form} ${String(keeper.name || '')}` : String(keeper.name || '');
 }
+
+import { honorificSexOf } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-14)

@@ -12,6 +12,7 @@ import { cardHonorificOf } from '../../src/domain/people/cardDoor.js';
 import { faceRows } from '../../src/data/institutionalCatalog.js';
 import { SEAT_MINT_TITLES, OTHER_MINT_ROWS, headOf } from '../../src/generators/people/mintTitles.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { titleForHolder } from '../../src/data/holderTitleForms.js';
 
 const bornTitles = () => {
   const out = new Set();
@@ -152,9 +153,9 @@ describe("the settlement's culture picks its own word for the office (item 14)",
     expect(formsOf('the harbour master', null, { coastal: false, culture: 'norse' })).toEqual(['Dockmaster']); // BAR6-PEOPLE (2026-11-16, 10c): Wharfinger is the docks' office
   });
   it("the card door reads the settlement's culture through the one culture read, and falls back without one", () => {
-    const lordCard = { id: 'npc_l', name: 'Sigrid Ulfsdottir', gender: 'female', institution: { kind: 'power', key: 'Noble Houses', name: 'Noble Houses', title: 'the lord' } };
+    const lordCard = { id: 'npc_l', name: 'Sigrid Ulfsdottir', gender: 'female', title: 'the lady', institution: { kind: 'power', key: 'Noble Houses', name: 'Noble Houses', title: 'the lord' } }; // 127-14: the card carries the title a woman holder is born with (the door reads the sex from it)
     const priestCard = { id: 'npc_p', name: 'Bran Mac Lir', gender: 'male', institution: { kind: 'house', key: 'Parish church', name: 'Parish church', title: 'the priest' } };
-    expect(cardHonorificOf({ ...lordCard, gender: 'male' }, { config: { culture: 'norse' }, institutions: [] })).toBe('Jarl');
+    expect(cardHonorificOf({ ...lordCard, gender: 'male', title: 'the lord' }, { config: { culture: 'norse' }, institutions: [] })).toBe('Jarl');
     expect(cardHonorificOf(lordCard, { config: { culture: 'steppe' }, institutions: [] })).toBe('Khatun');
     // the materialized identity is the second leg, for a config-stripped save
     expect(cardHonorificOf(priestCard, { culturalIdentity: { key: 'celtic' }, institutions: [] })).toBe('Druid');
@@ -234,7 +235,7 @@ describe('every culture-keyed honorific is pinned (item 14)', () => {
         expect([...new Set(seeds.map((seed) => honorificOfTitle(title, 'male', seed, { culture })))], at).toEqual([male]);
         expect([...new Set(seeds.map((seed) => honorificOfTitle(title, 'female', seed, { culture })))], at).toEqual([female]);
         expect(honorificOfTitle(title, undefined, undefined, { culture }), at).toBe(male);
-        const card = { id: 'npc_x', name: 'A B', gender: 'female', institution: { kind: 'house', key: 'K', name: 'K', title } };
+        const card = { id: 'npc_x', name: 'A B', gender: 'female', title: titleForHolder(title, 'female'), institution: { kind: 'house', key: 'K', name: 'K', title } }; // 127-14: the card carries the title a woman holder is born with (the door reads the sex from it)
         expect(cardHonorificOf(card, { config: { culture }, institutions: [] }), at).toBe(female);
         // the same card on a settlement with no culture reads the registry's pool, never the culture's form
         const fallback = cardHonorificOf(card, { config: {}, institutions: [] });
