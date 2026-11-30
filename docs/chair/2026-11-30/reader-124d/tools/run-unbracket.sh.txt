@@ -1,0 +1,10 @@
+#!/bin/bash
+# READER 124d: probe 14 (the DM drops a bracket), on the towns that hold a bracketed person (61 of C, 67 of V), ONE process at a
+# time. usage: bash run-unbracket.sh <worktree> <tag>        It writes into a fresh directory and stops if it is there already.
+WT="$1"; TAG="$2"; PL=/home/user/settlement-engine/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans
+D="/home/user/r124d/out/unbracket-${TAG:?}"; mkdir "$D" || { echo "the run directory is there already: $D" >&2; exit 7; }
+cd "$WT" || exit 9
+cp /home/user/r124d/probes/zz_r124d_unbracket.test.js tests/domain/
+for K in C V; do SEEDS=/home/user/r124d/out/bracket-seeds-$K.json PLAN=$PL/plan-$K.json OUT="$D/unbracket-$K.jsonl" npx vitest run tests/domain/zz_r124d_unbracket.test.js > "$D/unbracket-$K.log" 2>&1; echo "exit=$?" >> "$D/unbracket-$K.log"; done
+rm -f tests/domain/zz_r124d_unbracket.test.js
+date -u > "$D/DONE"

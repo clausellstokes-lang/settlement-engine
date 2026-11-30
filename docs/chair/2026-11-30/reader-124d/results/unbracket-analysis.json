@@ -1,0 +1,250 @@
+{
+ "unbracket-line-b340f50a0-2 C": {
+  "towns": 61,
+  "bracketedPeople": 126,
+  "withANamesake": 118,
+  "renameTaken": 126,
+  "nameNowTheBase": 126,
+  "oldFullNameInSentences": {
+   "before": 462,
+   "left": 462,
+   "peopleWithOneLeft": 125,
+   "townsWithOneLeft": 61
+  },
+  "oldFullNameAnywhereOutsideNameKeys": {
+   "before": 462,
+   "left": 462
+  },
+  "strippedPossessive": {
+   "before": 49,
+   "left": 49
+  },
+  "sentencesMoved": 0,
+  "goalsKeyedToTheNamesake": {
+   "count": 76,
+   "movedByTheBracketDrop": 0
+  },
+  "namesakeForms_fullAndPossessive": {
+   "before": [
+    437,
+    49
+   ],
+   "after": [
+    437,
+    49
+   ]
+  },
+  "backByteForByte": "126 of 126",
+  "theSecondAct": {
+   "taken": 126,
+   "goalsKeyedToTheNamesakeMoved": 0,
+   "peopleWithOne": 0,
+   "theNamesakesPossessiveUnderTheNewName": 0,
+   "peopleWithThat": 0,
+   "peopleWithEither": 0,
+   "townsWithEither": 0,
+   "namesakeFormsBefore": [
+    437,
+    49
+   ],
+   "namesakeFormsAfter": [
+    437,
+    49
+   ]
+  },
+  "leftExample": [
+   ".relationships[].description: Itzel Hau (the alewife) and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both.",
+   ".relationships[].description: Venus Woman Balam and Itzel Hau (the alewife) have each watched the other do good work. They argue, but each trusts the other's judgment in their own field."
+  ],
+  "leftExampleWho": "dp-hamlet-118 (Oxtetzin): Itzel Hau (the alewife), beside Itzel Hau (the innkeeper)",
+  "secondExample": null
+ },
+ "unbracket-line-b340f50a0-2 V": {
+  "towns": 67,
+  "bracketedPeople": 137,
+  "withANamesake": 129,
+  "renameTaken": 137,
+  "nameNowTheBase": 137,
+  "oldFullNameInSentences": {
+   "before": 537,
+   "left": 537,
+   "peopleWithOneLeft": 137,
+   "townsWithOneLeft": 67
+  },
+  "oldFullNameAnywhereOutsideNameKeys": {
+   "before": 537,
+   "left": 537
+  },
+  "strippedPossessive": {
+   "before": 78,
+   "left": 78
+  },
+  "sentencesMoved": 0,
+  "goalsKeyedToTheNamesake": {
+   "count": 74,
+   "movedByTheBracketDrop": 0
+  },
+  "namesakeForms_fullAndPossessive": {
+   "before": [
+    516,
+    73
+   ],
+   "after": [
+    516,
+    73
+   ]
+  },
+  "backByteForByte": "136 of 137",
+  "theSecondAct": {
+   "taken": 137,
+   "goalsKeyedToTheNamesakeMoved": 0,
+   "peopleWithOne": 0,
+   "theNamesakesPossessiveUnderTheNewName": 0,
+   "peopleWithThat": 0,
+   "peopleWithEither": 0,
+   "townsWithEither": 0,
+   "namesakeFormsBefore": [
+    516,
+    73
+   ],
+   "namesakeFormsAfter": [
+    516,
+    73
+   ]
+  },
+  "leftExample": [
+   ".npcs[].secret.what: Owes Ix Chup Dzul (the head shepherd) a debt from before either of them held their current position: one that Ix Chup Dzul (the head shepherd) has never formally called in",
+   ".relationships[].description: Uijah Cohuoh kept Ix Chup Dzul the head shepherd's name out of a scandal that ruined two others. Ix Chup Dzul (the head shepherd) has voted with Uijah Cohuoh ever since."
+  ],
+  "leftExampleWho": "dp-hamlet-7 (Uaxacxochitl): Ix Chup Dzul (the head shepherd), beside Ix Chup Dzul (the alewife)",
+  "secondExample": null
+ },
+ "unbracket-tip-ae0488ccc-2 C": {
+  "towns": 61,
+  "bracketedPeople": 126,
+  "withANamesake": 118,
+  "renameTaken": 126,
+  "nameNowTheBase": 126,
+  "oldFullNameInSentences": {
+   "before": 462,
+   "left": 0,
+   "peopleWithOneLeft": 0,
+   "townsWithOneLeft": 0
+  },
+  "oldFullNameAnywhereOutsideNameKeys": {
+   "before": 462,
+   "left": 0
+  },
+  "strippedPossessive": {
+   "before": 49,
+   "left": 0
+  },
+  "sentencesMoved": 489,
+  "goalsKeyedToTheNamesake": {
+   "count": 76,
+   "movedByTheBracketDrop": 0
+  },
+  "namesakeForms_fullAndPossessive": {
+   "before": [
+    437,
+    49
+   ],
+   "after": [
+    437,
+    49
+   ]
+  },
+  "backByteForByte": "28 of 126",
+  "theSecondAct": {
+   "taken": 126,
+   "goalsKeyedToTheNamesakeMoved": 76,
+   "peopleWithOne": 47,
+   "theNamesakesPossessiveUnderTheNewName": 49,
+   "peopleWithThat": 36,
+   "peopleWithEither": 63,
+   "townsWithEither": 43,
+   "namesakeFormsBefore": [
+    437,
+    49
+   ],
+   "namesakeFormsAfter": [
+    437,
+    0
+   ]
+  },
+  "leftExample": null,
+  "leftExampleWho": null,
+  "secondExample": {
+   "who": "dp-hamlet-118 (Oxtetzin): Itzel Hau (the innkeeper), beside Itzel Hau (the alewife)",
+   "ex": [
+    ".relationships[].tension: Venus Woman Balam has recently secured something that makes Odalric Venn the alewife's hold obsolete. The politeness continues, for now."
+   ]
+  }
+ },
+ "unbracket-tip-ae0488ccc-2 V": {
+  "towns": 67,
+  "bracketedPeople": 137,
+  "withANamesake": 129,
+  "renameTaken": 137,
+  "nameNowTheBase": 137,
+  "oldFullNameInSentences": {
+   "before": 537,
+   "left": 2,
+   "peopleWithOneLeft": 1,
+   "townsWithOneLeft": 1
+  },
+  "oldFullNameAnywhereOutsideNameKeys": {
+   "before": 537,
+   "left": 2
+  },
+  "strippedPossessive": {
+   "before": 78,
+   "left": 0
+  },
+  "sentencesMoved": 572,
+  "goalsKeyedToTheNamesake": {
+   "count": 74,
+   "movedByTheBracketDrop": 0
+  },
+  "namesakeForms_fullAndPossessive": {
+   "before": [
+    516,
+    73
+   ],
+   "after": [
+    516,
+    73
+   ]
+  },
+  "backByteForByte": "22 of 137",
+  "theSecondAct": {
+   "taken": 137,
+   "goalsKeyedToTheNamesakeMoved": 72,
+   "peopleWithOne": 55,
+   "theNamesakesPossessiveUnderTheNewName": 73,
+   "peopleWithThat": 44,
+   "peopleWithEither": 73,
+   "townsWithEither": 50,
+   "namesakeFormsBefore": [
+    516,
+    73
+   ],
+   "namesakeFormsAfter": [
+    516,
+    0
+   ]
+  },
+  "leftExample": [
+   ".relationships[].description: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the better of her.",
+   ".relationships[].tension: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be trusted. The answer took too long."
+  ],
+  "leftExampleWho": "dp-city-143 (Jingang): Rong Xu (the lady), beside Rong Xu",
+  "secondExample": {
+   "who": "dp-hamlet-7 (Uaxacxochitl): Ix Chup Dzul (the head shepherd), beside Ix Chup Dzul (the alewife)",
+   "ex": [
+    "goal 6.short: Ask Ix Chup Dzul for advice on one hard decision this season. => Ask Odalric Venn for advice on one hard decision this season.",
+    ".relationships[].tension: Maize Hau has begun teaching Odalric Venn the alewife's methods as his own."
+   ]
+  }
+ }
+}

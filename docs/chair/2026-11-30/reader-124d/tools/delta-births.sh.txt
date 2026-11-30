@@ -1,0 +1,14 @@
+#!/bin/bash
+# READER 124d, THE DELTA READ: the births, ONE run of two lanes: the line (each record's sha1 alone) and the new tip (the sha1 and
+# the scan). usage: bash delta-births.sh <tip worktree> <tip tag> <line worktree> <line tag>      A fresh directory, as the others.
+N="$1"; TAG="$2"; L="$3"; LTAG="$4"; PL=/home/user/settlement-engine/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans
+mkdir -p "/home/user/r124d/out/delta-${TAG:?}"; D="/home/user/r124d/out/delta-${TAG:?}/births"
+mkdir "$D" || { echo "the run directory is there already: $D" >&2; exit 7; }
+( cd "$L" && cp /home/user/r124d/probes/zz_r124d_births.test.js tests/domain/ && for K in C V; do BIRTHS_ONLY=1 PLAN=$PL/plan-$K.json OUT="$D/births-$LTAG-$K.jsonl" npx vitest run tests/domain/zz_r124d_births.test.js > "$D/births-$LTAG-$K.log" 2>&1; echo "exit=$?" >> "$D/births-$LTAG-$K.log"; done; rm -f tests/domain/zz_r124d_births.test.js ) &
+( cd "$N" && cp /home/user/r124d/probes/zz_r124d_births.test.js tests/domain/ && for K in C V; do PLAN=$PL/plan-$K.json OUT="$D/births-$TAG-$K.jsonl" npx vitest run tests/domain/zz_r124d_births.test.js > "$D/births-$TAG-$K.log" 2>&1; echo "exit=$?" >> "$D/births-$TAG-$K.log"; done; rm -f tests/domain/zz_r124d_births.test.js ) &
+wait
+for K in C V; do node -e '
+const fs=require("fs"); const rd=(f)=>fs.readFileSync(f,"utf8").trim().split("\n").map((l)=>JSON.parse(l));
+const [a,b]=[rd(process.argv[1]),rd(process.argv[2])]; const m=new Map(a.map((r)=>[r.seed,r.bornSha]));
+console.log(JSON.stringify({K:process.argv[3],line:a.length,tip:b.length,equal:b.filter((r)=>m.get(r.seed)===r.bornSha).length,firstUnequal:(b.find((r)=>m.get(r.seed)!==r.bornSha)||{}).seed||null}));' "$D/births-$LTAG-$K.jsonl" "$D/births-$TAG-$K.jsonl" $K; done > "$D/births-equal.jsonl" 2>&1
+date -u > "$D/DONE"

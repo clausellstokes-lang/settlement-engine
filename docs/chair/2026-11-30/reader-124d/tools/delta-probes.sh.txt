@@ -1,0 +1,36 @@
+#!/bin/bash
+# READER 124d, THE DELTA READ: the store probes, back to back, ONE process at a time, each with its own log and its exit code.
+# usage: bash delta-probes.sh <worktree> <tag> [short]
+#   short = the controls a line needs (contains, hazards, hazards3's first case, landed)
+# It writes into a FRESH directory it makes itself and stops if that directory is there already: nothing is deleted or overwritten.
+WT="$1"; TAG="$2"; SHORT="$3"
+PR=/home/user/r124d/probes; PL=/home/user/settlement-engine/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans
+mkdir -p "/home/user/r124d/out/delta-${TAG:?}"; D="/home/user/r124d/out/delta-${TAG:?}/probes"
+mkdir "$D" || { echo "the run directory is there already: $D" >&2; exit 7; }
+mkdir "$D/pdf"; cd "$WT" || exit 9
+if [ -n "$(git status --short)" ]; then echo "worktree not clean: $(git status --short | head -3)" > "$D/REFUSED"; exit 8; fi
+run() { # run <probe file> <name>; the caller's prefix assignments reach the probe (bash)
+  cp "$PR/$1" "tests/domain/$1"
+  OUT="$D/$2.jsonl" PLANV="$PL/plan-V.json" PLANC="$PL/plan-C.json" npx vitest run "tests/domain/$1" > "$D/$2.log" 2>&1; echo "exit=$?" >> "$D/$2.log"
+  echo "$(date -u +%H:%M:%S) $2 $(tail -1 "$D/$2.log") rows=$( { wc -l < "$D/$2.jsonl"; } 2>/dev/null )" >> "$D/progress"
+}
+PLAN="$PL/plan-V.json" ROWS=398,399 run zz_r124d_contains.test.js contains
+run zz_r124d_hazards.test.js hazards
+if [ "$SHORT" = short ]; then
+  MCASES='[["dp-hamlet-8","Vasili Petrov","Petrov"]]' run zz_r124d_hazards3.test.js hazards3
+  STEP=30 run zz_r124d_landed.test.js landed
+else
+  run zz_r124d_hazards2.test.js hazards2
+  MCASES='[["dp-hamlet-8","Vasili Petrov","Petrov"],["dp-hamlet-31","Liber Quinn","Quinn"],["dp-hamlet-32","Vigdis Bjornsson","Bjornsson"]]' run zz_r124d_hazards3.test.js hazards3
+  STEP=30 run zz_r124d_landed.test.js landed
+  for K in C V; do PLAN="$PL/plan-$K.json" run zz_r124d_unbracket.test.js unbracket-$K; done
+  CASES='[["C","dp-thorp-109","Gregor Weber","Odalric Venn","Weber needs"],["V","dp-village-98","Minghao Ma","Old Minghao Ma","Old Old Minghao Ma"],["V","dp-village-98","Minghao Ma","Minghao Ma (the elder)","the elder) the elder"]]' run zz_r124d_foundry.test.js foundry
+  run zz_r124d_lived.test.js lived
+  for K in C V; do MOD=6 RES=0 PLAN="$PL/plan-$K.json" run zz_r124d_share.test.js share-$K; done
+  CASES='[["V","dp-village-99",null,"Odalric Venn","v99"],["V","dp-city-21",null,"Odalric Venn","c21"],["C","dp-thorp-109","Gregor Weber","Odalric Venn","t109"],["V","dp-village-98","Minghao Ma","Old Minghao Ma","v98old"],["V","dp-village-98","Minghao Ma","Minghao Ma (the elder)","v98elder"]]' OUTDIR="$D/pdf" run zz_r124d_pdf.test.jsx pdf
+  python3 /home/user/r124d/pdf-summary.py "$D/pdf" > "$D/pdf-summary.jsonl" 2> "$D/pdf-summary.err"
+fi
+# the probes this seat copied into the scratch worktree are taken out again, each by its own name
+rm -f tests/domain/zz_r124d_contains.test.js tests/domain/zz_r124d_hazards.test.js tests/domain/zz_r124d_hazards2.test.js tests/domain/zz_r124d_hazards3.test.js tests/domain/zz_r124d_landed.test.js tests/domain/zz_r124d_unbracket.test.js tests/domain/zz_r124d_foundry.test.js tests/domain/zz_r124d_lived.test.js tests/domain/zz_r124d_share.test.js tests/domain/zz_r124d_pdf.test.jsx
+echo "$(date -u +%H:%M:%S) status after: [$(git status --short | head -3)]" >> "$D/progress"
+date -u > "$D/DONE"

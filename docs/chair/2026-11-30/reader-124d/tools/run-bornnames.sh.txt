@@ -1,0 +1,9 @@
+#!/bin/sh
+# READER 124d: probe 13, the born names (generation only), C then V, ONE process at a time, on the line's worktree.
+WT=/home/user/line; OUT=/home/user/r124d/out; PL=/home/user/settlement-engine/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans
+cd "$WT" || exit 9
+cp /home/user/r124d/probes/zz_r124d_bornnames.test.js tests/domain/
+rm -f $OUT/bornnames.jsonl
+for K in C V; do K=$K PLAN=$PL/plan-$K.json OUT=$OUT/bornnames.jsonl npx vitest run tests/domain/zz_r124d_bornnames.test.js > $OUT/bornnames-$K.log 2>&1; echo "exit=$?" >> $OUT/bornnames-$K.log; done
+rm -f tests/domain/zz_r124d_bornnames.test.js
+date -u > $OUT/bornnames-done.txt

@@ -1,0 +1,27 @@
+#!/bin/bash
+# READER 124d, THE DELTA READ: fresh dists of the line and of the new tip, ONE AFTER THE OTHER; the first paint by my walk and by
+# the builder's tool; tests/build under VERIFY_DIST in each; then at the tip the two type gates, the shape gate and eslint on the
+# diff's files; tests/lint whole on the tip and on the line; the edit-corpus ratchet on both.
+# usage: bash delta-dists-gates.sh <tip worktree> <tip tag> <line worktree> <line tag> "<the diff's source and test files>"
+N="$1"; TAG="$2"; L="$3"; LTAG="$4"; FILES="$5"
+mkdir -p "/home/user/r124d/out/delta-${TAG:?}"; D="/home/user/r124d/out/delta-${TAG:?}/gates"
+mkdir "$D" || { echo "the run directory is there already: $D" >&2; exit 7; }
+step() { echo "$(date -u +%H:%M:%S) $1" >> "$D/progress"; }
+for P in "$L $LTAG" "$N $TAG"; do set -- $P; cd "$1" || exit 9
+  [ -z "$(git status --short)" ] || { echo "not clean: $1" >> "$D/progress"; exit 8; }
+  rm -rf dist
+  npm run build > "$D/build-$2.log" 2>&1; echo "exit=$?" >> "$D/build-$2.log"
+  node /home/user/r124d/firstpaint-reader.mjs dist > "$D/firstpaint-$2.txt" 2>&1
+  [ -f docs/chair/2026-11-28/twelfth/person-rename/tools/firstpaint.mjs ] && node docs/chair/2026-11-28/twelfth/person-rename/tools/firstpaint.mjs dist > "$D/firstpaint-builder-tool-$2.txt" 2>&1
+  VERIFY_DIST=1 npx vitest run tests/build > "$D/tests-build-$2.log" 2>&1; echo "exit=$?" >> "$D/tests-build-$2.log"; step "dist and tests/build $2"
+done
+cd "$N" || exit 9
+npm run typecheck:ratchet > "$D/gate-typecheck-ratchet-$TAG.log" 2>&1; echo "exit=$?" >> "$D/gate-typecheck-ratchet-$TAG.log"
+npm run typecheck:domain:strict > "$D/gate-domain-strict-$TAG.log" 2>&1; echo "exit=$?" >> "$D/gate-domain-strict-$TAG.log"
+node scripts/check-observed-shape-readers.mjs > "$D/gate-observed-shape-$TAG.log" 2>&1; echo "exit=$?" >> "$D/gate-observed-shape-$TAG.log"
+npx eslint $FILES > "$D/gate-eslint-$TAG.log" 2>&1; echo "exit=$?" >> "$D/gate-eslint-$TAG.log"; step "type gates"
+for P in "$N $TAG" "$L $LTAG"; do set -- $P; cd "$1" || exit 9
+  npx vitest run tests/lint > "$D/lint-whole-$2.log" 2>&1; echo "exit=$?" >> "$D/lint-whole-$2.log"; step "tests/lint $2"
+  npx vitest run tests/property/editCorpusRatchet.test.js > "$D/ecr-$2.log" 2>&1; echo "exit=$?" >> "$D/ecr-$2.log"; step "edit-corpus ratchet $2"
+done
+date -u > "$D/DONE"

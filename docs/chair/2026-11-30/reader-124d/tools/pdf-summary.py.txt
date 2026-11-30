@@ -1,0 +1,23 @@
+# READER 124d: the PDFs of probe 7 read by pdftotext. usage: python3 pdf-summary.py <dir of <tag>.{before,after}.pdf and <tag>.json>
+import json, re, sys, os, subprocess, glob
+d = sys.argv[1]
+def cnt(text, s): return len(re.findall(r'(?<![\w])' + re.escape(s) + r'(?![\w])', text))
+def flat(p):
+    t = p[:-4] + '.txt'
+    subprocess.run(['pdftotext', '-layout', p, t], check=False, stderr=subprocess.DEVNULL)
+    return re.sub(r'[ \n]+', ' ', open(t).read()) if os.path.exists(t) else ''
+for j in sorted(glob.glob(os.path.join(d, '*.json'))):
+    tag = os.path.basename(j)[:-5]; meta = json.load(open(j)); who = meta['who']; new = meta['newName']
+    b = flat(os.path.join(d, f'{tag}.before.pdf')); a = flat(os.path.join(d, f'{tag}.after.pdf'))
+    m = re.match(r'^(.*\S)\s*\(([^()]+)\)$', who); base = m.group(1) if m else who; sur = base.split()[-1]
+    row = {'case': tag, 'seed': meta['seed'], 'who': who, 'new': new, 'ok': meta['ok'], 'full': [cnt(b, who), cnt(a, who)], 'new_after': cnt(a, new)}
+    if m: row['stripped'] = [b.count(f"{m.group(1)} {m.group(2)}'s"), a.count(f"{m.group(1)} {m.group(2)}'s")]
+    mb = b.replace(who, '#').replace(base, '#'); ma = a.replace(who, '#').replace(new, '#').replace(base, '#')
+    row['surname_alone'] = [cnt(mb, sur), cnt(ma, sur)]
+    for pat in ['Old Old', 'II II', "the elder) the elder's", 'Sir Sir']:
+        if pat in a: row.setdefault('garbled', {})[pat] = a.count(pat)
+    k = a.find(sur + ' needs') if tag == 't109' else -1
+    if k >= 0: row['line'] = a[max(0, k - 110):k + 60]
+    if 'garbled' in row:
+        p = list(row['garbled'])[0]; k = a.find(p); row['line'] = a[max(0, k - 90):k + 70]
+    print(json.dumps(row, ensure_ascii=False))

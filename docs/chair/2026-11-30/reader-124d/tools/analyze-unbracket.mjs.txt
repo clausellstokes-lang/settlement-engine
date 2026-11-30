@@ -1,0 +1,23 @@
+// READER 124d: the sums of probe 14 (the DM drops a bracket). usage: node analyze-unbracket.mjs <dir with unbracket-{C,V}.jsonl> ...
+import { readFileSync } from 'node:fs';
+const out = {};
+for (const dir of process.argv.slice(2)) for (const K of ['C', 'V']) {
+  const R = readFileSync(`${dir}/unbracket-${K}.jsonl`, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  const P = R.flatMap((r) => r.people.map((p) => ({ ...p, seed: r.seed, town: r.town })));
+  const sum = (f) => P.reduce((a, p) => a + f(p), 0); const n = (f) => P.filter(f).length;
+  const flat = (x) => x.reduce((a, [f, s]) => [a[0] + f, a[1] + s], [0, 0]);
+  out[`${dir.split('/').pop()} ${K}`] = {
+    towns: R.length, bracketedPeople: P.length, withANamesake: n((p) => p.namesakes.length > 0), renameTaken: n((p) => p.ok === true), nameNowTheBase: n((p) => p.nameNow === p.base),
+    oldFullNameInSentences: { before: sum((p) => p.fullBeforeInSentences), left: sum((p) => p.fullLeftInSentences), peopleWithOneLeft: n((p) => p.fullLeftInSentences > 0), townsWithOneLeft: new Set(P.filter((p) => p.fullLeftInSentences > 0).map((p) => p.seed)).size },
+    oldFullNameAnywhereOutsideNameKeys: { before: sum((p) => p.fullBefore), left: sum((p) => p.fullLeft) },
+    strippedPossessive: { before: sum((p) => p.strippedBefore), left: sum((p) => p.strippedLeft) },
+    sentencesMoved: sum((p) => p.sentencesMoved),
+    goalsKeyedToTheNamesake: { count: sum((p) => p.keyedToNamesake), movedByTheBracketDrop: sum((p) => p.keyedToNamesakeMoved) },
+    namesakeForms_fullAndPossessive: { before: flat(P.flatMap((p) => p.namesakeFormsBefore)), after: flat(P.flatMap((p) => p.namesakeFormsAfter)) },
+    backByteForByte: `${n((p) => p.backEqual)} of ${P.length}`,
+    theSecondAct: { taken: n((p) => p.second.ok === true), goalsKeyedToTheNamesakeMoved: sum((p) => p.second.keyedToNamesakeMoved), peopleWithOne: n((p) => p.second.keyedToNamesakeMoved > 0), theNamesakesPossessiveUnderTheNewName: sum((p) => p.second.theNamesakeUnderTheNewName), peopleWithThat: n((p) => p.second.theNamesakeUnderTheNewName > 0), peopleWithEither: n((p) => p.second.keyedToNamesakeMoved > 0 || p.second.theNamesakeUnderTheNewName > 0), townsWithEither: new Set(P.filter((p) => p.second.keyedToNamesakeMoved > 0 || p.second.theNamesakeUnderTheNewName > 0).map((p) => p.seed)).size, namesakeFormsBefore: flat(P.flatMap((p) => p.second.namesakeFormsBefore)), namesakeFormsAfter: flat(P.flatMap((p) => p.second.namesakeFormsAfter)) },
+    leftExample: (P.find((p) => p.fullLeftInSentences > 0) || {}).leftEx || null, leftExampleWho: (() => { const p = P.find((q) => q.fullLeftInSentences > 0); return p ? `${p.seed} (${p.town}): ${p.name}, beside ${p.namesakes.join(', ')}` : null; })(),
+    secondExample: (() => { const p = P.find((q) => q.second.keyedToNamesakeMoved > 0 || q.second.theNamesakeUnderTheNewName > 0); return p ? { who: `${p.seed} (${p.town}): ${p.name}, beside ${p.namesakes.join(', ')}`, ex: p.secondEx } : null; })(),
+  };
+}
+console.log(JSON.stringify(out, null, 1));

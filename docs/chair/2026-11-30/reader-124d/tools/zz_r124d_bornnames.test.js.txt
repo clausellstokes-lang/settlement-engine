@@ -1,0 +1,37 @@
+/** @vitest-environment node */
+// READER 124d PROBE 13 (the reach of T2 at birth): generation only, every birth of a plan. Does any BORN record hold a stored
+// name that begins "The" and holds the town's own name (the shape the landed town rule's shield misses in its article form)?
+// And how many born powers carry an article at all (the shape "The P" of T3 is then the generator's own style)?
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const W = '[\\p{L}\\p{N}\\p{M}_]';
+const ww = (n) => new RegExp(`(?<!${W})${esc(n)}(?!${W})`, 'u');
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+const NAMEKEY = /(?:^|\.)(?:name|faction|label|[A-Za-z0-9]*Name)$/;
+const TOWNHOME = /^\.(arrivalScene|pressureSentence|stress(\[\d+\])?\.|stressors\[\d+\]\.|activeConditions\[\d+\]\.|populationHistory\[\d+\]\.)/;
+
+it('born names', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const sum = { K: process.env.K, births: 0, powers: 0, powersWithAnArticle: 0, townsWithSuchAPower: 0, storedNamesHoldingTheTown: 0, townsWithOne: 0, ofThemBeginningThe: 0, townsWithOneBeginningThe: 0, theirArticleFormInATownHome: 0, articlePowerNames: {}, holdingExamples: [], theHoldingExamples: [] };
+  for (let i = 0; i < plan.length; i += 1) {
+    const born = generateSettlementPipeline(birthConfig(plan[i].config), null, { seed: plan[i].seed, customContent: {} });
+    const T = String(born.name); const ls = leaves(born); sum.births += 1;
+    const powers = (born.powerStructure?.factions || []).map((f) => String(f?.faction ?? f?.name ?? '')).filter(Boolean);
+    sum.powers += powers.length; const withThe = powers.filter((n) => /^The /.test(n));
+    sum.powersWithAnArticle += withThe.length; if (withThe.length) sum.townsWithSuchAPower += 1;
+    for (const n of withThe) sum.articlePowerNames[n] = (sum.articlePowerNames[n] || 0) + 1;
+    const names = [...new Set(ls.filter(([q, t]) => NAMEKEY.test(q) && q !== '.name' && t !== T && t.length < 120 && ww(T).test(t)).map(([q, t]) => `${gen(q)}\t${t}`))];
+    sum.storedNamesHoldingTheTown += names.length; if (names.length) sum.townsWithOne += 1;
+    if (names.length && sum.holdingExamples.length < 12) sum.holdingExamples.push(`${plan[i].seed} (${T}): ${names.slice(0, 2).join(' | ')}`);
+    const the = names.filter((x) => /^The /.test(x.split('\t')[1]));
+    sum.ofThemBeginningThe += the.length; if (the.length) sum.townsWithOneBeginningThe += 1;
+    for (const x of the) { const said = `the ${x.split('\t')[1].slice(4)}`; const hits = ls.filter(([q, t]) => TOWNHOME.test(q) && t.includes(said)); sum.theirArticleFormInATownHome += hits.length; if (sum.theHoldingExamples.length < 12) sum.theHoldingExamples.push(`${plan[i].seed} (${T}): ${x} | in a town home: ${hits.length}${hits[0] ? ` | ${gen(hits[0][0])}: ${hits[0][1].slice(0, 160)}` : ''}`); }
+  }
+  appendFileSync(process.env.OUT, `${JSON.stringify(sum)}\n`);
+}, 7_200_000);

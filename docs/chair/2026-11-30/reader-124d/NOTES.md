@@ -40,7 +40,8 @@
 | 7. the final | SENT 11:31 UTC, with the notes at b77c301b1. TAKEN by the chair at 11:35 UTC: "124d DOES NOT STAND there" |
 | 8. the landed rules (the chair's asks of 09:53 and 09:58 UTC) | DONE (CONFIRMED 12:11 UTC), its own section below: the town's rename writes no name twice; it DOES rewrite a power's article form; the POWER's rename writes the new name twice in every sentence that names the power. All three the line's |
 | 9. the two headings the chair handed on (the share that is not full, then imported; L2's count) | DONE, their own sections below |
-| 10. the delta read and the second final | **WAITING for the chair's new tip.** The plan is the last section of these notes. The container and the harness are kept |
+| 9b. while waiting: the born names (probe 13) and the bracket drop as a census (probe 14) | DONE (CONFIRMED 12:26 and 12:34 UTC): 0 stored names hold the town's name in 1,800 births; a bracket drop on the line leaves 999 sentences under the old name; at ae0488ccc S2 reaches 136 of 263 bracketed people |
+| 10. the delta read and the second final | **WAITING for the chair's new tip.** The plan is the section "THE DELTA READ ON THE NEW TIP"; its runners are written. The container and the harness are kept |
 
 **Ended after the final went, and agreeing with it (CONFIRMED 11:47 UTC; `tools/run-after-queue.sh.txt`):**
 - **The edit-corpus ratchet alone** (`tests/property/editCorpusRatchet.test.js`): 3 failed, 5 passed on the tip and on the line; the same three titles (A3, A4, A7) and the same assertion messages (`results/editCorpusRatchet-reds-*.txt`; `diff` empty). They are the line's, as the builder says.
@@ -365,7 +366,7 @@ Examples, through the store's `renameNPC`, the new name "Odalric Venn" (C births
 
 - **The other three:** V dp-town-0 (Nahrganj, "Town Council"), the same sentence. V dp-town-90 (Weiqiao, "Feudal Appointee"): "Quillmarsh is poor; the Quillmarsh Company decides who goes without, and is resented for it." V dp-town-120 (Satyapura, "Merchant oligarchy"): "... Neither side will back down and the Quillmarsh Company is avoiding the question."
 - **The cause (read).** `townRename.js :: ruleOver` shields a stored name that holds the old one by its exact letters, "The Xiaxian Company". Inside a sentence the generator prints a power with a small article, "the Xiaxian Company" (`data/people/powerSentenceName.js :: powerNameWithArticle`). The mask does not match it.
-- **Reach: narrow.** It needs a power whose stored name begins "The" and holds the town's name. None of the 100 powers taken here is born so (26 distinct names, none with an article), so here it is the DM's own naming. Whether any born power of the corpora is named so was NOT counted. And it needs a sentence of the TOWN's that names that power: the pressure sentence, in 4 of the 60 towns. The 818 other leaves that hold the form did not move: they are outside the homes the town's rule walks (read: `TOWN_NAME_SENTENCE_KEYS`, `TOWN_NAME_LIVED_KEYS`, `TOWN_NAME_CRISIS_KEYS`).
+- **Reach: narrow, and never at birth.** It needs a stored name that begins "The" and holds the town's name. **No born record holds one: 0 stored names hold the town's name in 1,800 births** (probe 13, `tools/zz_r124d_bornnames.test.js.txt`, every birth of both plans, generation only; `results/bornnames-line-b340f50a0.jsonl`; CONFIRMED 12:26 UTC). So it is the DM's own naming. And it needs a sentence of the TOWN's that names that power: the pressure sentence, in 4 of the 60 towns. The 818 other leaves that hold the form did not move: they are outside the homes the town's rule walks (read: `TOWN_NAME_SENTENCE_KEYS`, `TOWN_NAME_LIVED_KEYS`, `TOWN_NAME_CRISIS_KEYS`).
 - **The AI copy:** the town's rename left "The T Company" alone there, 100 of 100.
 - **My judgement:** a fault, small, and S2's fourth row over again. The shield must know a power's article form. If S2's cure is made in the shared `ruleOver`, this closes with it: to check on the new tip.
 
@@ -408,6 +409,7 @@ Examples, through the store's `renameNPC`, the new name "Odalric Venn" (C births
 - The article passes came with e8304992a (NAMES-1, 2026-11-20, "a power's article in goals"), which is on the line. Before it a sentence named a power with no article. READ; not run on that commit's parent.
 
 - **PLAUSIBLE, not run:** the roster case going forward (a born "Military/Guard" renamed "The Guard of T" would write "The Guard of T of T" where the whole label stood). The experiment: that one rename in probe 12, with the marker " of T of T" searched in the roster.
+- **NOT RUN: the powers born with an article.** The 100 powers taken here are the two a town's sentences name most, and none of them carries an article. But the generator names 954 of its 6,678 powers so ("The Trade Compact", "The Peerage": C 478 of 3,470 in 321 towns, V 476 of 3,208 in 316 towns; probe 13). PLAUSIBLE by reading: for such a power a name with a word added AFTER ("The Trade Compact II") is written twice at a sentence's head only, where the head pass writes the capital "The" that the whole-name pass then finds; a word added before ("The Old Trade Compact") is not. The experiment: probe 12's T3 on those powers.
 - **Reach.** Any DM who adds a word to a power's name: a title, a number, "of <town>", or "The". From a village up, every town of the sample.
 - **My judgement:** a fault to cure, in its own unit, and larger than T2. It is S1's class on a rename the product has already landed, and the commonest change of a power's name reaches it. 124d need not wait on it: the person's cascade does not call `substituteName` (read at the tip: no call inside `applyNpcRenameToSettlement`). One thing the two cures share: "one pass over one text" is the rule both need.
 
@@ -470,19 +472,58 @@ Every row CONFIRMED by a run of this seat; the file is named in each.
 
 **Set up.** A scratch worktree of the new tip beside the others, its own `npm ci`. Ancestry first: the old tip and the line as it then is must both be ancestors, or say what is not. Then the diff against ae0488ccc, every `src` hunk read whole.
 
+**The runners, written and parsed before the tip came** (each takes the worktree and a tag, writes into a fresh directory under `/home/user/r124d/out/delta-<tag>/`, and gives every run its own log with its exit code): `delta-probes.sh.txt` (the store probes back to back; `short` for a line's controls), `delta-measure.sh.txt` (three lanes; the metropolises one town to a process), `delta-births.sh.txt`, `delta-dists-gates.sh.txt`, `pdf-summary.py.txt`. The mutants are re-planted by hand on the new text (`mutants.py.txt` matches ae0488ccc's).
+
 | what | the probe (under `tools/`) | what it must show to stand |
 |---|---|---|
 | S1 | `zz_r124d_contains` | 0 wrong sentences in the 36 renames (14 at ae0488ccc), and every one back byte for byte (8 not) |
 | S2, its five rows | `zz_r124d_hazards` row D, `zz_r124d_hazards2` rows Q, `zz_r124d_hazards3` row M | the other man's possessive, the goals keyed to another, the power's article form and the other man's later mention all unmoved |
 | F2 | `zz_r124d_measure` (the later mention's two columns) | 637 to 0, or the chair's named remainder with its count |
 | F3 | `zz_r124d_lived` | NAMED by the chair (point 124f): the same counts are expected; say if they moved |
-| the held name, re-ruled (K12-S4) | `zz_r124d_hazards` rows A and B; and a NEW count: every bracketed person of both corpora (126 and 137) renamed to its bare base | the rename back byte for byte. THE RULE ITSELF TO JUDGE: a DM who drops a bracket ("Masao Deng (the warehouse factor)" to "Masao Deng", beside "Masao Deng (the brewer)") is renaming INTO a printed form of another stored name. If the cascade does not run there, the sentences keep the bracketed name the DM just removed, in homes the DM cannot edit: count them, in how many towns, and say whether a DM would see it |
+| the held name, re-ruled (K12-S4) | `zz_r124d_hazards` rows A and B; and a NEW count, probe 14 (`zz_r124d_unbracket`, by `run-unbracket.sh.txt`): every bracketed person of both corpora (126 and 137) renamed to its bare base, and then again to a name no one holds (S2's rows 1 to 3 as a census) | the rename back byte for byte. THE RULE ITSELF TO JUDGE: a DM who drops a bracket ("Masao Deng (the warehouse factor)" to "Masao Deng", beside "Masao Deng (the brewer)") is renaming INTO a printed form of another stored name. If the cascade does not run there, the sentences keep the bracketed name the DM just removed, in homes the DM cannot edit: count them, in how many towns, and say whether a DM would see it |
 | the typed words on every road | `zz_r124d_measure` (the DM's lines), `zz_r124d_hazards2` rows O and P, `zz_r124d_landed` T4 | 4,617 of 4,617 kept; the share's rows as the chair then rules them |
 | the landed rules | `zz_r124d_landed` T1 to T3 | T2 closed if S2's cure is in the shared `ruleOver`; T3 is the line's own unit |
 | my surviving mutants | `mutants.py.txt`: R2, R9, R10, R11, R15, R16, re-planted on the new text | each RED (the five test holes closed) |
 | the builder's mutants, and each new cure's | the builder's list on its branch, re-planted | each RED; and each cure shown red first on ae0488ccc |
 | the measure | `run-measure.sh.txt` with the two `run-*-rest.sh.txt` (the metropolises one town to a process) | the table of step 3 again, on the same sample |
 | the births, the first paint, `tests/build`, `tests/lint`, the type gates | `run-births.sh.txt`, `run-dists.sh.txt`, `run-queue.sh.txt` | 1,800 of 1,800 births equal; the growth inside what the chair signed; the line's reds and no other |
+
+## THE DM DROPS A BRACKET: A CENSUS BEFORE THE TIP (probe 14; for the chair's K12-S4, and S2 at scale; CONFIRMED 12:34 UTC)
+
+**Why now.** K12-S4 rules: where the NEW name is one any other stored entity holds, in any printed form, the sentence cascade does not run. The commonest rename INTO such a name is not to a house's or a power's name. It is a DM dropping the bracket the generator gave one of two people of one name: "Itzel Hau (the alewife)" to "Itzel Hau", beside "Itzel Hau (the innkeeper)". The bare base IS a printed form of the namesake: it stands in the goals keyed to her, and inside her stripped possessive. So this is counted before the tip comes, on the line (what a rename with no cascade leaves a DM to read) and on the old tip (what a cascade whose shield does not know those forms breaks).
+
+**How run.** `tools/zz_r124d_unbracket.test.js.txt` by `tools/run-unbracket.sh.txt`, through the store's `renameNPC`, on every town of both corpora that holds a person whose stored name ends in a bracket (the seeds from the measure's rows, `results/bracket-seeds-{C,V}.json`). For EVERY such person, each from a fresh open of the born record:
+1. the bracket dropped: `renameNPC(i, "<base>")`;
+2. the bracket put back: `renameNPC(i, "<base> (<role>)")`;
+3. from a fresh open: the bracket dropped, then `renameNPC(i, "Odalric Venn")`.
+Rows: `results/unbracket-{line-b340f50a0,tip-ae0488ccc}-{C,V}.jsonl`; sums by `tools/analyze-unbracket.mjs.txt` in `results/unbracket-analysis.json`. Run twice on each tree; the sums are equal.
+
+| | the line b340f50a0 | the old tip ae0488ccc |
+|---|---|---|
+| people / towns | 263 / 128 (C 126 / 61, V 137 / 67): 4 hamlets, 3 villages, 11 towns, 46 cities, 64 metropolises | the same |
+| the bracket drop taken by the store | 263 of 263 | 263 of 263 |
+| sentences that hold the OLD bracketed name: before, and after the drop | 999, and **999** (262 of the 263 people) | 999, and 2 (one person: the one rename into a held STORED name, V dp-city-143) |
+| the old stripped possessive: before, and after | 127, and 127 | 127, and 0 |
+| the namesake's own forms, and the goals keyed to the namesake, moved by the drop | 0 | 0 (of 953 full names, 122 possessives, 150 goals) |
+| the bracket put back: byte for byte | 262 of 263 | **50 of 263** (561 leaves differ from the birth) |
+| then renamed to a free name: ANOTHER person's sentences rewritten | 0 of 263 | **136 of 263 people, in 93 towns**: 148 of the 150 goals keyed by id to the namesake, and 122 of the namesake's 122 possessives |
+
+**Examples, the old tip.**
+- The bracket put back. C dp-hamlet-118 (Oxtetzin), Itzel Hau (the alewife), dropped and put back, `relationships[].tension`: "Venus Woman Balam has recently secured something that makes **Itzel Hau (the alewife) the alewife's** hold obsolete." (S1's form.) The same two acts on Itzel Hau (the innkeeper) write, in the same sentence, "... that makes **Itzel Hau (the innkeeper) the alewife's** hold obsolete." (S2: the other woman's possessive.)
+- Renamed again. V dp-hamlet-7 (Uaxacxochitl), Ix Chup Dzul (the head shepherd), the bracket dropped, then renamed. A goal keyed by id to Ix Chup Dzul (the alewife): "Ask Ix Chup Dzul for advice on one hard decision this season." becomes "Ask **Odalric Venn** for advice on one hard decision this season." And `relationships[].tension`: "Maize Hau has begun teaching **Odalric Venn the alewife's** methods as his own."
+
+**Example, the line.** C dp-hamlet-118: "Itzel Hau (the alewife)" is renamed "Itzel Hau", and `relationships[].description` still reads "Itzel Hau (the alewife) and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both."
+
+**What it says.**
+1. **S2 is not two towns.** At ae0488ccc it is 136 of the 263 bracketed people, in 93 towns, in two acts. And S1 with S2 break the plainest pair of acts there is, a bracket dropped and put back, for 213 of 263.
+2. **For K12-S4, before the tip.** IF the new tip takes a namesake's bare base as "a printed form" of a held name, the bracket drop becomes a rename with no cascade, and its result is the line's column: the DM reads the bracket they have just removed in 999 sentences and 127 possessives, for 262 of 263 such people, in homes no DM can edit (`relationships[].description` and `.tension`). **I would judge that a fault a DM sees**, on the most natural rename these people have, in 110 of the 600 cities and metropolises. And it is not needed for safety: at ae0488ccc the drop itself moved nothing of the namesake's (0 of 150 goals, 0 of 1,075 forms). What broke was the NEXT run of the rule (the put-back, the second rename). That needs the shield to know the namesake's printed forms, or the ids, not a rename that does nothing. TO JUDGE ON THE TIP, as the chair asked: this is the count to set its figures beside.
+3. **L2 in ONE act on a born town.** V dp-city-143: "Rong Xu (the lady)" renamed "Rong Xu", where a plain Rong Xu is. On the line the put-back then moves both people: `npcs[].name`: "Rong Xu" becomes "Rong Xu (the lady)" for the man who was never bracketed. One town in 1,800.
+
+## ONE REFUSAL BY THIS SEAT's OWN PERMISSION CHECK (12:23 UTC; it stands)
+
+- **The command:** one shell command that wrote four runner scripts for the delta read. The scripts' text held `rm -f "$D/$2-$TAG.jsonl"`, a removal whose target begins with a shell variable.
+- **The reason given:** an unset or empty variable would turn such a removal into one at the root, so only a person may approve it. No person did. Nothing was run and nothing was removed.
+- **What this seat did:** it did not issue that removal again in any form. The runners were written so that they need none: each run makes a fresh directory of its own and stops if the directory is there already. The only removals left in them are of this seat's own probe copies in its scratch worktrees, each by its literal name, and `dist` before a build, as before.
 
 ## NOT CHECKED BY THIS SEAT
 

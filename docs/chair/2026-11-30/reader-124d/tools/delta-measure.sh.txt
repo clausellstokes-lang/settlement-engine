@@ -1,0 +1,18 @@
+#!/bin/bash
+# READER 124d, THE DELTA READ: the measure again on the same sample, ONE run of three lanes (C all / V all / the special people of
+# the other towns). The 25 metropolises of each "all" lane are run one town to a process (a process that held them all died once).
+# usage: bash delta-measure.sh <worktree> <tag>          It writes into a fresh directory and stops if it is there already.
+WT="$1"; TAG="$2"; PL=/home/user/settlement-engine/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans
+mkdir -p "/home/user/r124d/out/delta-${TAG:?}"; D="/home/user/r124d/out/delta-${TAG:?}/measure"
+mkdir "$D" || { echo "the run directory is there already: $D" >&2; exit 7; }
+cd "$WT" || exit 9
+cp /home/user/r124d/probes/zz_r124d_measure.test.js tests/domain/zz_r124d_measure.test.js
+all() { K=$1; O="$D/m-$TAG-$K-all.jsonl"
+  MOD=6 RES=0 ALLRES=0 FROM=0 TO=750 PLAN="$PL/plan-$K.json" OUT="$O" npx vitest run tests/domain/zz_r124d_measure.test.js > "$D/m-$K-all.log" 2>&1; echo "rows 0 to 749 exit=$?" >> "$D/m-$K-all.exits"
+  i=750; while [ $i -le 894 ]; do
+    NODE_OPTIONS=--max-old-space-size=6144 MOD=6 RES=0 ALLRES=0 FROM=$i TO=$((i+1)) PLAN="$PL/plan-$K.json" OUT="$O" npx vitest run tests/domain/zz_r124d_measure.test.js > "$D/m-$K-all-rest.log" 2>&1; echo "row $i exit=$?" >> "$D/m-$K-all.exits"; i=$((i+6)); done; }
+special() { for K in C V; do MOD=6 RES=1,2,3,4,5 ALLRES=99 PLAN="$PL/plan-$K.json" OUT="$D/m-$TAG-$K-special.jsonl" npx vitest run tests/domain/zz_r124d_measure.test.js > "$D/m-$K-special.log" 2>&1; echo "special $K exit=$?" >> "$D/m-special.exits"; done; }
+all C & all V & special & wait
+rm -f tests/domain/zz_r124d_measure.test.js
+node /home/user/r124d/analyze-measure.mjs "$D" "$TAG" > "$D/measure-analysis.json" 2> "$D/measure-analysis.err"
+date -u > "$D/DONE"
