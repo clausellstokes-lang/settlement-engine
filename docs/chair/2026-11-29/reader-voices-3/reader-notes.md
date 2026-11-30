@@ -409,3 +409,12 @@ attack: 0 outside on 37,109 plants. Findings 5 and 15: CURED.
 > READINGS, not conditions: R3-2 the roster's "Contests the seat" beside "none does" (C 66 | V 112; outside the delta); a signature saying the role twice (42 quotes); 4 vacant pages pair "nobody's in charge" with "They give orders".
 > 
 > NOT CHECKED: the PDF's three variants and render; a real browser; played worlds; SessionMode beyond its tests; a veil hiding a challenger (none in C or V); the sameness table at the join; the full suite beyond the voices, Power-tab, lint and dist files.
+
+## 17. THE CHAIR's WORD ON THE FINAL (queued 00:07 UTC, read 00:10 UTC 2026-11-30 by `date -u`)
+FINAL accepted as filed. (1) to (3) ruled to VOICES-ENGINE: the R3-4 cases with their mutants red; the join with the line
+45e4e1f93 on its own branch, V-4 (F)'s premise re-pointed and the measures and the owner's sample re-taken there; the head
+comment's figures. The readings go to the prerelease list. I stay available to judge "JOIN TIP? voices <hash>". The plan for
+it (the tools are here): its parents and its diff against 45e4e1f93 and 6d8ce6472; births and stamps against the line's
+(`birthhash.tpl.jsx`); its voices against `trees/join6` on the line-stamped records (`joinplan6.mjs` with the tree named) and its
+measures (`joinmeasure6.mjs`); R3-4's six by `mutants3d.py` (each now red); the 19 voices and Power-tab files alone and together;
+`tests/lint` whole; every moved voice line explained.
