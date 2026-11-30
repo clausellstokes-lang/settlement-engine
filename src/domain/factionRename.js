@@ -1215,10 +1215,11 @@ export function applyNpcRenameToSettlement(settlement, oldName, newName, namesFr
    *  @param {unknown} owner the edit ledger's owner (`_userEdits`) @param {string} base `host`'s path on that owner ('' where it IS the owner) */
   const rewriteSentences = (host, keys, surface, owner, base) => {
     if (!sentence || !isRecord(host)) return;
+    const ledgerOwner = /** @type {import('./userEdits.js').EditableEntity | null} */ (isRecord(owner) ? owner : null);
     for (const key of keys) {
       const path = base ? `${base}.${key}` : key;
-      if (isEdited(/** @type {any} */ (owner), path)) {
-        mark(surface ? `${surface}.${key}` : key, rekeyUserEditOriginal(/** @type {any} */ (owner), path, sentence));
+      if (isEdited(ledgerOwner, path)) {
+        mark(surface ? `${surface}.${key}` : key, rekeyUserEditOriginal(ledgerOwner, path, sentence));
         continue;
       }
       const before = host[key];
