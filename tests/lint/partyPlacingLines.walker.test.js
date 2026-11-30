@@ -153,32 +153,6 @@ const EXEMPT = [
 /** OWED (INBOX point 128b, the chair's scope (ii)): [file, span]. SHRINK-ONLY: strike a row when its line is cured; never add one. */
 const OWED = [
   ["src/data/narrativeData.js", "The gates of ${r} are closed. There are people on the walls. This is not the relaxed watch of a settlement going about its day. These are people watching the treeline. A face shows at the grille of the small side gate, sees your group, and is gone."],
-  ["src/data/traditionProse.js", "${x.name} failed badly this year, and the townsfolk are looking for someone to blame; a party could point that anger somewhere, or calm it."],
-  ["src/data/traditionProse.js", "The failure of ${x.name} has soured the mood in ${x.town}; muttered blame is hardening into sides, and a clever party could tip it either way."],
-  ["src/data/traditionProse.js", "${x.name} came apart this year. Someone profited from the disgrace, or arranged it. The party may be the ones to find out who."],
-  ["src/data/traditionProse.js", "${x.town} set aside ${x.name} this year, and the older folk call it an ill omen: a rumour a party could confirm, dispel, or exploit."],
-  ["src/data/traditionProse.js", "The setting-aside of ${x.name} has emboldened those who always resented it and alarmed those who need it kept. The party is caught between them."],
-  ["src/data/traditionProse.js", "${x.name} was a triumph this year, and ${x.town} is thick with visitors, coin, and the cut-purses who follow both: the party arrives at the height of it."],
-  ["src/data/traditionProse.js", "The triumph of ${x.name} has made ${x.town} the envy of its neighbours; someone means to spoil it, and the party may be the only ones who notice in time."],
-  ["src/data/traditionProse.js", "${x.name} was traded away under the overlord and now survives only in secret; the party may be asked to help keep it or to stamp it out."],
-  ["src/data/traditionProse.js", "The banned rite of ${x.name} is still kept behind closed doors in ${x.town}, and word of it has reached the wrong ears. The party arrives as the net tightens."],
-  ["src/data/traditionProse.js", "${x.name} has returned to ${x.town} now the overlord is gone, but the first free keeping stirs up who collaborated and who resisted. The party is in the middle of it."],
-  ["src/data/traditionProse.js", "${x.name}, brought by newcomers, has taken root in ${x.town}, and it chafes against the older custom; the party may be asked to broker, or to take a side."],
-  ["src/data/traditionProse.js", "The settlers' rite of ${x.name} has grown too large for the old families of ${x.town} to ignore, and the friction is turning into something a party could be hired over."],
-  ["src/domain/events/factionResponses.js", "A junior factor approaches the party with a fast-money proposition involving 'reorganized' goods."],
-  ["src/domain/events/factionResponses.js", "A young acolyte begs the party to escort relief carts past hostile checkpoints."],
-  ["src/domain/events/factionResponses.js", "A cleric quietly approaches the party with evidence of similar corruption inside the temple itself."],
-  ["src/domain/events/factionResponses.js", "A captain offers the party gold to identify whoever set the fire: accuracy not strictly required."],
-  ["src/domain/events/factionResponses.js", "A rookie watch member begs the party for help. They have evidence pointing higher up than anyone wants to look."],
-  ["src/domain/events/factionResponses.js", "A wrongly-accused merchant offers the party a fortune to clear their name before the watch makes the charge stick."],
-  ["src/domain/events/factionResponses.js", "A refugee family offers the party shelter in exchange for help getting past the watch checkpoint."],
-  ["src/domain/events/factionResponses.js", "The captain offers the party a contract: track the raiders to their hideout."],
-  ["src/domain/events/factionResponses.js", "A senior officer asks the party to look into the new captain\\'s background."],
-  ["src/domain/events/factionResponses.js", "A shop owner who used to be untouchable approaches the party: they\\'ll pay anything for protection."],
-  ["src/domain/events/factionResponses.js", "A cell leader offers the party a cut to silence a witness who saw too much during the granary fire."],
-  ["src/domain/events/factionResponses.js", "A guild fixer offers the party impossible coin to escort a caravan along the secret route."],
-  ["src/domain/events/factionResponses.js", "A guild contact wants the party to make sure a specific candidate becomes the next watch captain."],
-  ["src/domain/events/factionResponses.js", "A refugee elder asks the party to help free a young relative from the guild\\'s grip."],
   ["src/domain/hookEscalation.js", "Direct intervention by the players."],
 ];
 
@@ -201,6 +175,6 @@ describe('POINT 128 U1: no line of the town places the party', () => {
 
   it('exact, as a multiset (a span printed twice is listed twice), and never vacuous', () => {
     expect(found).toEqual([...exempt, ...owed].sort());
-    expect(OWED.length).toBe(28); // INBOX point 128b at the cut: TRAD_HOOKS 12, factionResponses 14, hookEscalation 1, the arrival scene 1
+    expect(OWED.length).toBe(2); // 28 -> 2 at point 128b (the chair's 128b-1): TRAD_HOOKS 12 and factionResponses 14 cured and struck; hookEscalation 1 and the arrival scene 1 stay
   });
 });
