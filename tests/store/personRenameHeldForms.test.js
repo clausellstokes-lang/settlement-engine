@@ -173,3 +173,31 @@ describe('T2 (the chair\'s word of 12:30 UTC; READER 124d\'s landed-rules run): 
     expect(strings(after).filter((t) => /the Quillmarsh Company/i.test(t)), 'the power\'s name, in any form').toEqual([]);
   }, 60_000);
 });
+
+describe('K12-S6: an EDGE sentence says whom it means by the edge\'s own ids (the thirteenth chair\'s ruling of 15:10 UTC)', () => {
+  // After a bracket drop two people print by the same words ("Masao Deng"). An edge sentence on an edge whose own `from` / `to`
+  // hold the renamed person and NO namesake means that person, as a goal's keyed target does: it moves with the person. An edge
+  // that also holds a namesake does not move (the limit, for the ids point).
+  const FACTOR = 'Masao Deng (the warehouse factor)'; const BREWER = 'Masao Deng (the brewer)';
+  /** the edges of `rec` holding the id `a` and not the id `b`, as their two sentences @param {any} rec @param {string} a @param {string} b */
+  const edgesOf = (rec, a, b) => (rec.relationships || []).filter((/** @type {any} */ e) => [e.from, e.to].includes(a) && ![e.from, e.to].includes(b)).map((/** @type {any} */ e) => [e.description, e.tension]);
+  const both = (/** @type {any} */ rec, /** @type {string} */ a, /** @type {string} */ b) => (rec.relationships || []).filter((/** @type {any} */ e) => [e.from, e.to].includes(a) && [e.from, e.to].includes(b)).map((/** @type {any} */ e) => [e.description, e.tension]);
+  it('the PUT-BACK after a drop: the factor\'s edge sentences (edges without the brewer) come back byte for byte', async () => {
+    open(born.town2); const pre = live(); const factor = pre.npcs.find((/** @type {any} */ n) => n.name === FACTOR); const brewer = pre.npcs.find((/** @type {any} */ n) => n.name === BREWER);
+    const mine = edgesOf(pre, factor.id, brewer.id);
+    expect(mine.flat().filter((t) => String(t).includes(FACTOR)).length, 'the premise: the factor\'s edges name him in full').toBeGreaterThan(0);
+    await S().renameNPC(idx(pre, FACTOR), 'Masao Deng');
+    await S().renameNPC(idx(live(), 'Masao Deng'), FACTOR);
+    expect(edgesOf(live(), factor.id, brewer.id)).toEqual(mine);
+    expect(both(live(), factor.id, brewer.id), 'an edge holding both: never moved').toEqual(both(pre, factor.id, brewer.id));
+  });
+  it('the SECOND RENAME after a drop: the factor\'s edge sentences (edges without the brewer) follow to the new name', async () => {
+    open(born.town2); const pre = live(); const factor = pre.npcs.find((/** @type {any} */ n) => n.name === FACTOR); const brewer = pre.npcs.find((/** @type {any} */ n) => n.name === BREWER);
+    await S().renameNPC(idx(pre, FACTOR), 'Masao Deng');
+    await S().renameNPC(idx(live(), 'Masao Deng'), NEW);
+    const after = edgesOf(live(), factor.id, brewer.id).flat().map(String);
+    expect(after.filter((t) => /Masao Deng(?! \()/.test(t.replace(new RegExp(BREWER.replace(/[()]/g, '\\$&'), 'g'), '').replace(/Masao Deng the brewer's/g, ''))), 'the factor\'s own edge sentences left under the bare base').toEqual([]);
+    expect(after.some((t) => t.includes(NEW)), 'they say the new name').toBe(true);
+    expect(both(live(), factor.id, brewer.id), 'an edge holding both: never moved').toEqual(both(pre, factor.id, brewer.id));
+  });
+});

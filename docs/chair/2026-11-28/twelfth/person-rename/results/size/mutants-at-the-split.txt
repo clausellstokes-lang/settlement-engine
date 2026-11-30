@@ -1,0 +1,89 @@
+# every K12-S mutant at the split's code; files: tests/domain/personRenameReachesSentences.test.js, tests/store/personRenameHeldForms.test.js, tests/domain/npcRename.test.js, tests/store/personRenameDuringAdvance.test.js, tests/foundry/personRenamePrints.test.js, tests/domain/townRename.test.js, tests/store/townRenameKeepsEditsAndShields.test.js, tests/store/townRenameCascade.test.js, tests/store/townRenameReachesCampaign.test.js, tests/domain/townNameAnyCapital.test.js
+## NO MUTANT: exit 0; 103 passed (103)
+## S1-M1 the mask dropped (what a step writes is visible to later steps): exit 1; 3 failed | 100 passed (103)
+     × READER 124d's four renames on V dp-village-98, through the writer: each new name written once 33ms
+     × THE CLASS on V dp-village-98 and -99: every plain person a stored sentence names, renamed to a prefix, a suffix, a bracket and a title with a bracket (36 renames), writ
+     × step 2, THE PUT-BACK: the brewer's forms and keyed goals moved 0; the factor's keyed goals come back byte for byte 134ms
+## S1-M2 the claim dropped: exit 1; 1 failed | 102 passed (103)
+     × THE CLASS on V dp-village-98 and -99: every plain person a stored sentence names, renamed to a prefix, a suffix, a bracket and a title with a bracket (36 renames), writ
+## S1-M3 the bare step run last: exit 1; 6 failed | 97 passed (103)
+     × a rename back (A to B to A) is byte for byte (both towns) 90ms
+     × the goal keyed to the renamed person moves; the goal keyed to the other Pradeep Kapur and the unkeyed home do not; back byte for byte 11ms
+     × V dp-village-99 (the measured case): the militia captain's keyed goal moves; the boat-headman's keyed goals do not; back byte for byte 13ms
+     × V dp-city-78: a BRACKETED name's later possessive ("as Koh's own") follows, and back byte for byte (the full name, never its stripped possessive, rides to the generator
+## M4 the stripped possessive form dropped: exit 1; 4 failed | 99 passed (103)
+     × THE NAMED EXCEPTION to the byte-for-byte rename back: a sentence that wrote a bracketed name's FULL possessive comes back STRIPPED 19ms
+     × a keyed goal that holds the person's FULL bracketed form, or its stripped possessive, takes the sentence rule there, never a half-renamed bracket 5ms
+     × READER 124d's four renames on V dp-village-98, through the writer: each new name written once 80ms
+     × R9: the stripped possessive's pass is shielded too (a stored name that holds that form stays whole) 1ms
+## M5 the do-nothing rule dropped: exit 1; 4 failed | 99 passed (103)
+     × TWO PEOPLE OF ONE NAME: both keys move (the join cannot tell them apart), and no sentence moves (the do-nothing rule) 18ms
+     × the bare rule's own do-nothing: null where two people share the name, or where a stored name IS the bare base 2ms
+     × where the old name IS another stored name (a house called Ford), only `name` changes: the rename does not guess 11ms
+     × where the old name IS another stored name (a house called Ford), the AI copy's prose is not rewritten: only its own name moves, as the record's 76ms
+## M8 the shields dropped: exit 1; 16 failed | 87 passed (103)
+     × an occurrence inside another stored proper name is masked ("Ford Abbey", "Ana Ford") 15ms
+     × READER 124's plant 1: the town "1", people "Lot 1" and "Gate 1", renamed Ford 3ms
+     × READER 124's plant 2: the town "0", "Fort 0", renamed Ford 2ms
+     × THE PROPERTY: a town named each of "0" to "12", "a" and "I", with thirteen shielded names in one sentence: no private-use character, every shield byte for byte, in the 
+## S2-M1 another person's stripped possessive is no form: exit 1; 1 failed | 102 passed (103)
+     × "Ana Ford (the Masao Deng widow)" prints "Ana Ford the Masao Deng widow's": renaming Masao Deng leaves it whole 25ms
+## S2-M2 another person's bare base is no form: exit 1; 2 failed | 101 passed (103)
+     × C dp-town-2: the brewer's bracket dropped, then renamed: a goal KEYED BY ID to the warehouse factor never moves 155ms
+     × C dp-hamlet-139: "Fang Sun (the stable keeper)" to "Fang Sun" to a new name: the goals keyed by id to Fang Sun (the dairy farmer) never move 66ms
+## S2-M3 another person's later-mention words are no form: exit 1; 1 failed | 102 passed (103)
+     × C dp-hamlet-8: a person renamed "Petrov" (another man's later mention), then renamed again: Vasili Petrov's later mention never moves 59ms
+## S2-M4 a power's printed forms are no form: exit 1; 3 failed | 100 passed (103)
+     × V dp-village-99: a power the DM named "The Tukaram Kapoor Company", then Tukaram Kapoor renamed: the power's name moves in NO form 68ms
+     × V dp-village-99: a person renamed to the power's article form's name, and back 19ms
+     × C dp-town-0: the power "Town Council" renamed "The Xiaxian Company", then the town renamed "Quillmarsh": no sentence says "the Quillmarsh Company" 133ms
+## S2-M5 the old name's collision does nothing no more: exit 1; 3 failed | 100 passed (103)
+     × C dp-town-2: the brewer's bracket dropped, then renamed: a goal KEYED BY ID to the warehouse factor never moves 112ms
+     × C dp-hamlet-139: "Fang Sun (the stable keeper)" to "Fang Sun" to a new name: the goals keyed by id to Fang Sun (the dairy farmer) never move 55ms
+     × C dp-hamlet-8: a person renamed "Petrov" (another man's later mention), then renamed again: Vasili Petrov's later mention never moves 41ms
+## S2-M6 the keyed goal takes the do-nothing too: exit 1; 1 failed | 102 passed (103)
+     × C dp-town-2: the warehouse factor's bracket dropped, then renamed: the BREWER's possessive and the brewer's keyed goals never move 130ms
+## S4-M1 a new name another entity holds runs the cascade: exit 1; 6 failed | 97 passed (103)
+     × V dp-village-99: a person renamed to the house's name, and back 43ms
+     × V dp-village-99: a person renamed to the power's name, and back 52ms
+     × V dp-village-99: a person renamed to the power's article form's name, and back 42ms
+     × V dp-village-99: a person renamed to the town's name, and back 37ms
+## S2-M7 the printed forms shield nothing: exit 1; 3 failed | 100 passed (103)
+     × V dp-village-99: a power the DM named "The Tukaram Kapoor Company", then Tukaram Kapoor renamed: the power's name moves in NO form 50ms
+     × C dp-town-0: the power "Town Council" renamed "The Xiaxian Company", then the town renamed "Quillmarsh": no sentence says "the Quillmarsh Company" 178ms
+     × "Ana Ford (the Masao Deng widow)" prints "Ana Ford the Masao Deng widow's": renaming Masao Deng leaves it whole 22ms
+## S2-M8 a keyed goal skipped where the text rule does nothing: exit 1; 1 failed | 102 passed (103)
+     × C dp-town-2: the warehouse factor's bracket dropped, then renamed: the BREWER's possessive and the brewer's keyed goals never move 212ms
+## S5-M1 a namesake's printed forms held again: exit 1; 1 failed | 102 passed (103)
+     × step 1, THE DROP: the factor's sentences follow (the old bracketed name and its possessive left nowhere); the brewer's forms and keyed goals moved 0 53ms
+## S5-M2 a power's article forms not held: exit 1; 1 failed | 102 passed (103)
+     × V dp-village-99: a person renamed to the power's article form's name, and back 27ms
+## T2-M1 the town's rule takes no power's printed form: exit 1; 1 failed | 102 passed (103)
+     × C dp-town-0: the power "Town Council" renamed "The Xiaxian Company", then the town renamed "Quillmarsh": no sentence says "the Quillmarsh Company" 228ms
+## S3-M1 the gate dropped: exit 1; 5 failed | 98 passed (103)
+     × a rename back (A to B to A) is byte for byte (both towns) 76ms
+     × THE CLASS on V dp-village-98 and -99: every plain person a stored sentence names, renamed to a prefix, a suffix, a bracket and a title with a bracket (36 renames), writ
+     × THE CLASS on a BRACKETED old name with a keyed goal (the bare base, the stripped possessive, the full name in one text): each shape written once, and back byte for byte
+     × "Ana Ford (the Masao Deng widow)" prints "Ana Ford the Masao Deng widow's": renaming Masao Deng leaves it whole 8ms
+## S3-M2 the held-word check dropped: exit 1; 1 failed | 102 passed (103)
+     × FAIL CLOSED: a later word another stored name in the sentence holds (a house "Weber Mill") is left to the rule; and a word the generator's own function does not reprodu
+## S3-M3 the placeholder dropped: exit 1; 2 failed | 101 passed (103)
+     × V dp-city-78: a BRACKETED name's later possessive ("as Koh's own") follows, and back byte for byte (the full name, never its stripped possessive, rides to the generator
+     × C dp-metropolis-98: a FIRST mention in the stripped possessive ("Hildigunn Illugason the exchange master's surety ...; Illugason would like ...") follows too, and back 
+## S3-M4 no full-name branch: exit 1; 1 failed | 102 passed (103)
+     × a ONE-WORD new name: the later mention is the name in full (the generator has no shorter word), and back byte for byte 19ms
+## S3-M5 the cards not snapshotted: exit 1; 8 failed | 95 passed (103)
+     × the Library's immutable form (npcRenameChanges) moves the same sentences and never mutates its input 69ms
+     × a rename back (A to B to A) is byte for byte (both towns) 62ms
+     × "Ana Ford (the Masao Deng widow)" prints "Ana Ford the Masao Deng widow's": renaming Masao Deng leaves it whole 8ms
+     × C dp-thorp-109: "... Gregor Weber's seal ...; Weber needs ..." follows: "... Odalric Venn's seal ...; Venn needs ..."; back byte for byte 7ms
+## S3-M6 the old cards re-shorten: exit 1; 5 failed | 98 passed (103)
+     × C dp-thorp-109: "... Gregor Weber's seal ...; Weber needs ..." follows: "... Odalric Venn's seal ...; Venn needs ..."; back byte for byte 17ms
+     × C dp-thorp-87: "... a hold on Ragnarsson too." follows the rename to "... a hold on Venn too."; back byte for byte 8ms
+     × a ONE-WORD new name: the later mention is the name in full (the generator has no shorter word), and back byte for byte 13ms
+     × V dp-city-78: a BRACKETED name's later possessive ("as Koh's own") follows, and back byte for byte (the full name, never its stripped possessive, rides to the generator
+## S3-M7 the stripped possessive is no first mention: exit 1; 1 failed | 102 passed (103)
+     × C dp-metropolis-98: a FIRST mention in the stripped possessive ("Hildigunn Illugason the exchange master's surety ...; Illugason would like ...") follows too, and back 
+## S3-M8 the first own mention rides the rule: exit 1; 1 failed | 102 passed (103)
+     × C dp-metropolis-98: a FIRST mention in the stripped possessive ("Hildigunn Illugason the exchange master's surety ...; Illugason would like ...") follows too, and back 
+# restored: True
