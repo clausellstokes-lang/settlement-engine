@@ -1,0 +1,48 @@
+{
+ "master": {
+  "tree": "/home/user/leak3-scratch/master",
+  "freezesBy": "shareDm",
+  "towns": 24,
+  "stored": {
+   "secret": 400,
+   "goal": 400
+  },
+  "servedAfter204": {
+   "secret": 400,
+   "goal": 400
+  },
+  "storedEqualsPublicFreeze": 0,
+  "servedEqualsPublicFreeze": 0
+ },
+ "before": {
+  "tree": "/home/user/leak2",
+  "freezesBy": "shareDm",
+  "towns": 24,
+  "stored": {
+   "secret": 400,
+   "goal": 400
+  },
+  "servedAfter204": {
+   "secret": 0,
+   "goal": 0
+  },
+  "storedEqualsPublicFreeze": 0,
+  "servedEqualsPublicFreeze": 24
+ },
+ "after": {
+  "tree": "/home/user/leak2",
+  "freezesBy": "dm",
+  "towns": 24,
+  "stored": {
+   "secret": 0,
+   "goal": 0
+  },
+  "servedAfter204": {
+   "secret": 0,
+   "goal": 0
+  },
+  "storedEqualsPublicFreeze": 24,
+  "servedEqualsPublicFreeze": 24
+ },
+ "note": "master = db832c89 (no 204: served as stored); before = the 6d tip 5edc1560c; after = 6e. TOWNS 24 (rd-<3+37k>)."
+}

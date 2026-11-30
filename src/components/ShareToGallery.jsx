@@ -175,7 +175,7 @@ export default function ShareToGallery({
     mode, manageOpen, setManageOpen, curating, setCurating, veil, share, visitorCopy, veilModel,
     modeRecord, handleMode, handleRefreshSnapshot, handleCurateDone, handleRemove,
   } = useGalleryShareControls({
-    saveId, settlement, shareDm, memberOverrides, setMemberOverrides, importable, setImportable,
+    saveId, settlement, shareDm, savedShareDm: Boolean(galleryShareDm), memberOverrides, setMemberOverrides, importable, setImportable,
     isPublic, setIsPublic, updateSavedSettlement, onSaved, setBusy, setError, galleryMemberOverrides,
   });
   const canonReady = isCampaignCanonized(campaignState);
@@ -292,7 +292,8 @@ export default function ShareToGallery({
     try {
       // THE FIRST EXPORT: the veil marker with the deltas already held (none after a removal),
       // so the one default set applies; the chosen mode; a live page is view only.
-      const exportOverrides = writeShareVeil(memberOverrides, readShareVeil(memberOverrides).deltas, modeRecord(mode));
+      // 6e: the export saves the switch in this same write, so it freezes by the switch it saves.
+      const exportOverrides = writeShareVeil(memberOverrides, readShareVeil(memberOverrides).deltas, modeRecord(mode, shareDm));
       const exportImportable = mode === 'live' ? false : importable;
       const newSlug = await publishSettlement(saveId, { ...metadata, memberOverrides: exportOverrides, importable: exportImportable });
       setMemberOverrides(exportOverrides);

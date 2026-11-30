@@ -96,3 +96,26 @@ started Mon Nov 30 07:57:10 UTC 2026
   each by its own door after the fix commit.
 - MUTANTS (`tools/mutants-6d.mjs`, `tools/mutants-6d-results.json`): 17 of 18 killed; D07 (the early return) EQUIVALENT by
   reading; D14 survived the first run (no catalogue label holds "thieves" without "guild"), an arm was added and it is killed.
+- REGISTERS after 6d, each by its own door: wiring census a6471899a (producerIndexFiles 1261 -> 1262), writer reach 6ff512d34
+  (cohort 1266 -> 1266, web-transitive 958 -> 959), lighting census 5edc1560c (files 2944 -> 2945, titles 27897 -> 27912).
+  On 5edc1560c: tests/lint 3,024 of 3,024; tests/joins 417 of 417 (tests/security 1,882 + 1 skipped of 1,883 on 785034b3b).
+
+## 6e: THE SWITCH TICKED AND NOT SAVED, THEN "Refresh snapshot now" (the cure's reader, by the chair's order)
+- THE ROAD: `useGalleryShareControls.js :: modeRecord` froze `galleryPayloadFor(settlement, { shareDm })` with the FORM's
+  tick; "Refresh snapshot now" (and a mode change) writes only the share's overrides, never the switch. So a DM who ticks
+  "Reveal DM-private content", does not save, and refreshes, stores a DM-wide copy under a row whose switch is OFF.
+  LL-6 as amended rules the HELD copy (never re-taken from the town; clamped to the switch at a details save) and a read that
+  is never wider than the switch: it does not rule this road another way; the refresh is the one write that builds a copy.
+- THE MEASURE (`tools/measure-6e.mjs`, `tools/measure-6e.json`; 24 births, the row's switch off, the form ticked): the copy
+  stored holds 400 `secret` keys and 400 goals on master AND on the 6d tip; served to a non-owner: master 400 and 400 (no 204),
+  the 6d tip 0 and 0 (204's sanitize-on-read: the ONLY thing between that stored copy and anon); after 6e the copy stored holds
+  0 and 0 and equals a public freeze 24 of 24.
+- THE CURE (2 files): the hook takes `savedShareDm` (ShareToGallery passes `Boolean(galleryShareDm)`, the row's switch as
+  saved) and `modeRecord(nextMode, dm = savedShareDm)` freezes by it; the first export saves the switch in the same write and
+  passes it (`modeRecord(mode, shareDm)`), as master. Curate Done still clamps the held copy by the form's switch: it builds
+  nothing, a clamp never widens, and 204 clamps on read (said, not changed).
+- RED FIRST through the real screen (`tests/components/shareToGalleryHeldCopy.test.jsx`, four new arms: render, Manage gallery,
+  tick, Refresh snapshot now): on the 6d tip 2 of 4 red (the reader's case; saved on and unticked); green 7 of 7 on 6e.
+  MUTANTS 3 of 3 killed (freeze by the form's tick; the export freezing by the saved switch; the saved switch not passed).
+  Gates: eslint 0; typecheck:ratchet 0 (167 of 167); the 13 non-lint test files naming ShareToGallery or the hook, with tests/components/
+  gallery: 30 files, 199 of 199.
