@@ -1,0 +1,68 @@
+[
+ {
+  "name": "R34:contested-draws-secure",
+  "path": "src/domain/voices/cardsOf.js",
+  "old": "        : band === 'Contested' ? 'seat-contested' : 'seat-secure';",
+  "new": "        : 'seat-secure';",
+  "tests": [
+   "tests/domain/voices/voicePlan.test.js",
+   "tests/domain/voices/voicesRulesHeld.test.js",
+   "tests/components/powerStrata.test.jsx"
+  ]
+ },
+ {
+  "name": "R34:critical-not-doubted",
+  "path": "src/domain/voices/cardsOf.js",
+  "old": "      const critical = band === 'Critical. The seat could fall';",
+  "new": "      const critical = false;",
+  "tests": [
+   "tests/domain/voices/voicePlan.test.js",
+   "tests/domain/voices/voicesRulesHeld.test.js",
+   "tests/components/powerStrata.test.jsx"
+  ]
+ },
+ {
+  "name": "R34:chip-critical-says-contested",
+  "path": "src/components/new/tabs/power/PowerStrata.jsx",
+  "old": "  if (band === 'Critical. The seat could fall') return { label: 'Critical', color: '#8b1a1a' };",
+  "new": "  if (band === 'Critical. The seat could fall') return { label: 'Contested', color: '#a0762a' };",
+  "tests": [
+   "tests/domain/voices/voicePlan.test.js",
+   "tests/domain/voices/voicesRulesHeld.test.js",
+   "tests/components/powerStrata.test.jsx"
+  ]
+ },
+ {
+  "name": "R34:chip-contested-says-holding",
+  "path": "src/components/new/tabs/power/PowerStrata.jsx",
+  "old": "  if (band === 'Contested') return { label: 'Contested', color: '#a0762a' };",
+  "new": "  if (band === 'Contested') return { label: 'Holding', color: '#8b6a1a' };",
+  "tests": [
+   "tests/domain/voices/voicePlan.test.js",
+   "tests/domain/voices/voicesRulesHeld.test.js",
+   "tests/components/powerStrata.test.jsx"
+  ]
+ },
+ {
+  "name": "R34:chip-stable-says-stable",
+  "path": "src/components/new/tabs/power/PowerStrata.jsx",
+  "old": "  return { label: 'Uncontested', color: '#1a5a28' };",
+  "new": "  return { label: 'Stable', color: '#1a5a28' };",
+  "tests": [
+   "tests/domain/voices/voicePlan.test.js",
+   "tests/domain/voices/voicesRulesHeld.test.js",
+   "tests/components/powerStrata.test.jsx"
+  ]
+ },
+ {
+  "name": "R34-6:precondition-a-house-beside-an-empty-seat",
+  "path": "src/domain/dossier/powerStrata.js",
+  "old": "  if (!governing || (Array.isArray(governing.modifiers) && governing.modifiers.includes('vacant'))) return null;\n",
+  "new": "  if (!governing) return null;\n",
+  "tests": [
+   "tests/domain/voices/voicePlan.test.js",
+   "tests/domain/voices/voicesRulesHeld.test.js",
+   "tests/components/powerStrata.test.jsx"
+  ]
+ }
+]

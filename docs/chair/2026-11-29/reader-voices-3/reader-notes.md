@@ -960,3 +960,118 @@ kept (09:35 to 09:36 UTC; Chromium 158; exit 0; no console error).
 - SO, END TO END IN A BROWSER: `SettlementDetail`'s export, the exporter, the render and the file carry the plan the screen
   shows, 6 of 6. LIMITS: one town, one variant, no DM's own rite in the store (R3-5 and R4-1 are about that input), no liar
   on this town (the map's "never a liar's line" is the tests' and the predecessor's 60 towns).
+
+## 33. STEP 6: THE DELTA ae67d51a5..e35d9ec12 (VOICES-ENGINE 3; begun 09:40 UTC 2026-11-30; CONFIRMED unless marked)
+THE CHAIR's WORDS, read from my queue at 09:37 UTC (two messages had waited there while my turn ran: 08:26 UTC "THE DELTA IS
+IN", the tip 184377a9b, R3-5 (a) and (b); 09:01 UTC "RULED, V-R3-5b: FIVE NOW", each of the five red under its mutant before
+the landing, (c) to (e) through the real surfaces, tests only, and "also judged right: my R3-6 (2) named two lines as keeping
+their threading that no test held"). The join's branch then stood at e35d9ec12 (09:24 UTC): 184377a9b plus the three cases,
+their census door and the STATE. I judge e35d9ec12; 184377a9b is its ancestor.
+- THE SHAPE: eight commits, eight files. 68e981bc0 the two cases (CardVoice.test.jsx +43, cardVoicePdfSample.test.jsx +39);
+  68593275c a comment in phoneChromeFloor.census.test.js (+3, -1); 25527963d the lighting census; 82dda4c04 and 184377a9b the
+  STATE; cc6600f5c the three cases (exportDraftButton.test.jsx +44, -1, voicesShareSilent.test.jsx +31,
+  settlementDetailPdfThreading.test.jsx +19); 11a95f49d the lighting census; e35d9ec12 the STATE.
+- NOTHING IN `src` MOVED, NOR ANYTHING ELSE THAT RUNS: `git diff --quiet ae67d51a5 e35d9ec12 -- src scripts package.json
+  package-lock.json vite.config.js e2e .github docs/content` exits 0; outside `tests` the one changed file is the builder's STATE.
+- THE SIX TEST FILES' DIFFS, READ WHOLE: every change is an addition but two lines: the census file's comment line (re-worded:
+  it now says the three rows' `files` are floors, which answers the predecessor's open question 5) and exportDraftButton's
+  import line (widened by `fireEvent`, `waitFor`). No assertion removed, no matcher loosened, no case dropped. exportDraftButton
+  gains three file-level mocks (the exporter, analytics, ExportSheet as a bare trigger); its four earlier cases assert the
+  button's presence alone and are untouched by them (they pass: below).
+  (a) the REAL exporter run on C dp-city-4 with one rite and without: the two maps handed to the document differ and each
+  equals the screen's plan with the same inputs. (b) every card's slot of C dp-city-4 mounted under the provider with the rite
+  and without: the same two equalities on what the slots show. (c) the real `OutputContainer` of C dp-city-4 walked with one
+  rite IN THE STORE: every quote only the plan with the rite gives is printed, none only the plan without it gives. (d), (e) the
+  saved town's and the draft's export clicked with a rite in the store: the option bag pinned key for key and its
+  `customTraditions` the store's very array (`toBe`). Each case first asserts that the rite moves the plan (its own card
+  speaks), so none can pass empty.
+- THE ONE REGISTER, BY ITS DOOR, IN ITS OWN COMMITS: `tests/lint/.lighting-census-baseline.json` alone, twice, each commit
+  holding that file only: titles 32,440 to 32,442 to 32,444, suiteTitles 9,061 to 9,063 to 9,065, `measuredAtSha` and the note;
+  files 3,891, parked 519, credited 3,372 unmoved. (+2, not +3, at the second: voicesShareSilent is a parked file and its
+  titles are not credited, as the builder's STATE says; READ.) The census walker alone at e35d9ec12: 34 of 34 (09:38 UTC), so
+  the recorded figures are the walker's own measure of the tip. No shrink-only figure rose; no other register is in the diff.
+- EACH NEW CASE REDS UNDER ITS MUTANT (written 09:54 UTC; my own seven of section 29, each alone at e35d9ec12 in
+  `/home/user/wt/jmut`, restored by git; the same 50 files, now 546 tests; 09:38 to 09:54 UTC; `rv4-data/mut.delta.e35d9ec12.tsv.txt`):
+  | the rites dropped at | at ae67d51a5 | at e35d9ec12 | the case that reds it (title read) |
+  |---|---|---|---|
+  | the screen's provider | SURVIVES | RED, 1 of 546 | (c) voicesShareSilent "C dp-city-4, one custom rite in the store: the walked page prints every quote only the plan WITH the rite gives…": "expected [ Array(1) ] to deeply equal []" |
+  | the saved town's export call | SURVIVES | RED, 1 | (d) settlementDetailPdfThreading "a custom rite in the store: the options bag is pinned…": "expected null to be [ { id: 'lantern-night', … } ]" |
+  | the draft's export call | SURVIVES | RED, 1 | (e) exportDraftButton, the same title and message |
+  | the slot | SURVIVES | RED, 2 | (b) CardVoice "C dp-city-4, every card's slot under the provider…", and (c) again |
+  | the exporter's hand-off | SURVIVES | RED, 1 | (a) cardVoicePdfSample "C dp-city-4 with one custom rite: the quotes the real exporter hands the document differ…" |
+  | the PDF's plan | RED, 2 | RED, 3 | the earlier two and (a) |
+  | the session | RED, 1 | RED, 1 | cardVoiceSessionPlan |
+  No red is a timeout: each failing title is its own rule's case and each message its own assertion. V-R3-5b IS MET: the
+  five threading lines are each held, (c) to (e) through the real surfaces as ruled.
+- THE CHAIR's THIRD WORD (09:38 UTC, read from my queue at 09:54): "JOIN TIP? voices e35d9ec12…"; "judge whether (c) truly
+  walks the REAL OutputContainer and whether the parked file's park hides (c) from any gate that should run it".
+  (c) WALKS THE REAL ONE (written 09:56 UTC): it imports `src/components/OutputContainer.jsx` itself and mocks only the store,
+  supabase, the AI layer and analytics (read); and by execution, the mutant planted in `OutputContainer.jsx :: voicesAudience`
+  reds (c) and nothing else, so (c) runs that very line.
+  THE PARK HIDES IT FROM NO GATE: "parked" is the lighting census's own word for a file whose titles it will not CREDIT as
+  evidence that a marker's test runs (its header: "The conditions are what this walker CREDITS; they are not a census of what
+  vitest reads"); voicesShareSilent is refused whole for its looped `it` (the three share markers). The five figures are read
+  by the walker, by CI's census job and by `scripts/base-state-capsule.mjs`, none of which chooses what runs (grep of
+  `scripts`, `.github`, `package.json`, `vite.config.js`). vitest's own list at the tip holds the file (3,891 files; shard 2
+  of 4 by the split of section 23), and it ran in my runs above with (c) in it.
+- THE SIX CHANGED FILES AND EVERY FILE THAT NAMES ONE OR READS THE MOVED REGISTER, one run at e35d9ec12 through `gate-tail`
+  (09:55 to 09:56 UTC): exit 0, 60 of 60: CardVoice 6, exportDraftButton 5, voicesShareSilent 6, cardVoicePdfSample 2,
+  settlementDetailPdfThreading 7, phoneChromeFloor.census 9; publicChromeFloor.census 12, baseStateCapsule 9,
+  frozenExportRightsFloor 3, frozenExportNoLiveRites 1.
+- `tests/lint` WHOLE AT e35d9ec12 EQUALS THE LINE's THREE (written 10:11 UTC): `sh scripts/gate-tail.sh -n 30 npx vitest run
+  tests/lint` in `/home/user/wt/jnew`, the ledger branch a local ref, 09:49:21 to 10:10:38 UTC: exit 1; 3 of 237 files, 4 of
+  3,462 tests: proseComposed 1, proseCorpusBytes 2, siteCoherenceRatchet 1. The same three files run alone on b340f50a0
+  (10:00 UTC): the four failing blocks, whole, path for path the same text (`tools/rv4-failblocks.mjs.txt`; 4 of 4 equal; they
+  equal ae67d51a5's too). The lighting walker, negativeAssertionAnchor, rawColorLiteral and every other file pass.
+- MY TEN VARIANTS OF THE FIVE, to see whether the new cases hold more than one spelling of the fault (each alone, the same 50
+  files; in progress when this was written, the table completed below): the provider handing an empty list RED; the provider's
+  key dropped RED; the slot planning with `null` RED (2); the exporter handing `null` RED; the saved town's export with the key
+  dropped RED, with an empty list RED. ONE SURVIVES: THE PROVIDER's MEMO IGNORING A CHANGE OF THE RITES (`voicesCustomTraditions`
+  struck from the `useMemo` dependencies): 0 of 546. With it the page would plan rightly at mount and keep the old quotes when
+  the DM adds a rite while it stays open. eslint names it as a WARNING only (`react-hooks/exhaustive-deps` is `'warn'`, exit 0,
+  no `--max-warnings` in any gate): so no gate would stop that edit. A NOTE, not one of the five: V-R3-5b asks that each line
+  hand the rites on, and each does and is held; a re-render case (the store's rites changed after mount, the page re-planned)
+  would hold this too. The session's memo: below.
+
+## 25. THE 60 RED TESTS: THEIR WHOLE MESSAGES, THE JOIN AGAINST THE LINE (begun 10:12 UTC 2026-11-30; CONFIRMED where a figure is given)
+Section 21's limit: the shards' lists compare the first 300 characters of a first line. To see whether any red test fails on
+OTHER CONTENTS at the join (a voices move hidden inside a test the line already reds), the 34 red files were run by me on each
+tree with the default reporter's whole log kept, each failing test's block cut out, the worktree's path replaced, and the two
+texts compared (`tools/rv4-failblocks.mjs.txt`).
+- THE JOIN, ae67d51a5, the 34 files in one run (09:11 to 09:34 UTC, 3 workers; other runs of mine beside it): exit 1; 556 tests,
+  496 passed, 60 failed. THE 60 ARE THE SHARDS' 60, file and title, and all 60 first lines equal LANDVOICES's (0 extra, 0
+  missing): the four cloud shards' result is reproduced in this container. 1,248,876 characters of failing blocks.
+- THE LINE, b340f50a0: my first run of the 34 was cut by the harness's thirty-minute limit on a background task before it
+  ended (it left no report; said plainly). Compared whole so far: dossierStateProseProjection 2 and safetyReaderBytes 1
+  (section 21: 3 of 3 identical, 116,632 characters), and lint's three files, 4 blocks (section 33: 4 of 4 identical). The
+  other 29 files, 53 tests: a second run on the line, the result below.
+
+### 33b. THE DELTA's VARIANTS, THE TYPE CHECKS, AND WHETHER THE SHARDS RUN AGAIN (written 10:20 UTC 2026-11-30; CONFIRMED unless marked)
+- ALL SEVENTEEN MUTANTS AT e35d9ec12 (`rv4-data/mut.delta.e35d9ec12.tsv.txt`, 09:38 to 10:20 UTC): the seven of the table above
+  RED; of my ten variants EIGHT RED (the provider handing an empty list, its key dropped; the slot planning with `null`; the
+  exporter handing `null`; each export call with its key dropped, and with an empty list: (d) and (e) red on the bag's keys and
+  on the array's identity) and TWO SURVIVE, one fault twice: the provider's memo and the session's memo each IGNORING A CHANGE OF
+  THE RITES (the store's value struck from the `useMemo` dependencies; 0 of 546 each). eslint reports both as warnings
+  (`react-hooks/exhaustive-deps` is `'warn'` in `eslint.config.js`; exit 0; no gate counts warnings), measured on both files.
+  A NOTE FOR THE PRERELEASE LIST, not a condition: each line hands the rites on and is held; what no test holds is that the
+  page re-plans when the DM adds a rite while it is open.
+- THE TYPE RATCHETS AND eslint ON THE TIP's TREE (`/home/user/wt/jnew`, 10:11 to 10:16 UTC): `typecheck:ratchet` "OK — no type
+  regressions (167 error(s), ceiling 167)", exit 0; `typecheck:domain:strict` "no strict-type regressions (1113 errors, ceiling
+  1113)", exit 0; `npx eslint src/ tests/ scripts/` exit 0, 0 errors (39 warnings). The builder's STATE says the same three.
+- DOES THE DELTA NEED THE FOUR SHARDS AGAIN: NO, AND WHY. (1) Nothing that runs moved: no byte of `src`, `scripts`, the
+  package files, `vite.config.js`, `e2e`, `.github` or `docs/content`, so every test file the delta did not touch runs the
+  same code on the same data as in LANDVOICES. (2) What moved is six test files and one register. The six, and every file
+  that names one of them or reads that register, pass at the tip (60 of 60); the register's own walker passes; `tests/lint`
+  whole, where the walkers that read the test tree live, equals the line's three. (3) No helper, fixture or shared module under
+  `tests` changed (the eight changed paths are listed above), so no unchanged test file can see the delta. (4) The file list is
+  unchanged (3,891 by vitest's own glob at the tip), so the shard cut is the same. What a re-run would add is the same 3,885
+  untouched files run again on unchanged code. The chair's reading ("tests and one register only, so the shards on ae67d51a5
+  stand") is RIGHT.
+- R3-4 AT THE LANDING TIP, NOW BY EXECUTION (written 10:23 UTC; section 22 left its mutants PLAUSIBLE): its five rules and the
+  sixth's precondition, each planted alone at e35d9ec12 against voicePlan.test.js, voicesRulesHeld.test.js and
+  powerStrata.test.jsx (146 tests; 10:20 to 10:23 UTC; `rv4-data/mut.r34.e35d9ec12.tsv.txt`; the first mutant's text is my own
+  spelling of "Contested draws seat-secure", the predecessor's not being in its committed tools): SIX OF SIX RED, each by its
+  own case: "a Contested seat draws seat-contested (C dp-town-27; V dp-town-42, a split seat, on both rows)"; "a Critical seat
+  counts as doubted, where no legitimacy flag says so (C dp-town-108)"; "C dp-town-42, a Critical seat: the chip reads
+  'Critical'"; "C dp-thorp-1, a Contested seat: the chip reads 'Contested'"; "C dp-thorp-0, a Stable seat: the chip reads
+  'Uncontested'"; "C dp-hamlet-64 planted vacant: the split seat reads as ONE row, and that row is silent `vacant-seat`".
