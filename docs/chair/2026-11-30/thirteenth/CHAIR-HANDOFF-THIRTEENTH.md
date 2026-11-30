@@ -569,3 +569,17 @@ SEATS: seven active. WAITING FOR A SEAT: 127b's builder; 124e's (after 124b land
   the screen (stored secrets 400 to 0); 6g red first 2 of 3 (born towns at rest unchanged 572 of 572). Its 6f sits
   UNCOMMITTED in `/home/user/leak2`'s tree (query (b) lax; both queries run under PGlite, each counts 1). The tip on
   origin: bff347e11. **LEDGER-LEAK REBUILD 4** (a fresh Opus builder inside this session) takes 6h, 6f, 6s.
+- 12:38 UTC on 2026-11-30: **"LAND TIP? 124b ae32b48b8"** (RENAME-BUILD 4; it crossed K8-17, so IT IS NOT YET THE LANDING TIP): the merge of
+  fce944924 (76bce5285, plain; three register conflicts re-taken by their doors; no evil merge); R4 on 1,800 0 residual;
+  K8-13 and K8-14 as recorded; the key order 0 moved; births at the merge 1,800 of 1,800 equal to the line's; the R4
+  sample 0 residual beside the voices' class; tests/lint the line's three; both typechecks, observed-shape, writer-reach,
+  wiring; tests/build the line's 13 on both; first paint +6,013 / +2,129 / +1,695. One lane red the merge showed, cured at
+  8a147b654 (the kind walker met the voices' `cardsOf.js`: routed by `kind.dmFace`, 6,678 cards, 0 change). K8-17
+  (`crisisBodyOf`) is owed before the landing tip; the four shards start on that sha.
+- 12:38 UTC on 2026-11-30: **READER 124b 2: 124b MAY LAND WITH K8-16 OPEN** (the line alone against the tip under an every-power rename, plan
+  level: towns whose plan moves, line / tip: C 240 / 240, V 228 / 228; coup arms 66 / 62 and 62 / 59; towns moving under
+  the tip only 0; born plans differing 0; on 10 of 141 coup arms the tip moves more cards than the line, fewer on 42: a
+  re-deal either way, 0 with the card key held still). The limit is the line's own, whole, today. K8-17's reach on all
+  1,800: the fact flips on 19 births (every "Creditor's Representative"), a quote moves on 3. A fault of its own page
+  harness found and re-run (10 of 1,705 lines were no move). For the identity re-read: `spatial/cultureDistance.js`
+  compares two towns' `governingName` at pulse time (to K8-INVENTORY, a pulse-time limit).
