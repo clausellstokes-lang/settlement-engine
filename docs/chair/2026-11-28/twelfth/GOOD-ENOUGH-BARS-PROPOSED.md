@@ -48,3 +48,20 @@
 (1) the "How they deal" guard (a repair);
 (2) a design seat, with no build, for slotting the plot hooks.
 Both come after the current landings, and their place in his order (Point 125, the IDs, the cold read, the share veil) is his to set.
+
+## THE PILOT COLD READ, 05:10 UTC on 2026-11-30 (COLD-READ PILOT c1de422cc, `lane/cold-read-pilot-2026-11-30`; 5 towns, 5 configurations, 4 printed surfaces each, 3 lenses)
+- **Bar 1, findability:** mostly met. C and E answer 8 of 8 questions within one tap; A answers 5, B 6, D 7. "What the place believes" is the commonest miss.
+- **Bar 3, specific and neutral:** NOT met. 4 to 6 of 10 lines are specific (the bar is 8); 0 to 1 assume a genre. **Every players' page carries 7 to 8 bookkeeping or DM-instruction phrases** (the War tab's DM instructions, "Available at launch", "first survey").
+- **Bar 4, contradictions:** NOT met; there are new finds in every town.
+  - The players' page grades Foundations differently from the DM's in 3 of 5 towns. Whether that is the surveyor working or a defect is being sized.
+  - **The DM's custom rite, "through the shortest night", is printed as "Kept in Seedtime".**
+- **Bar 5, material:** met in 3 of 5. But 4 of 5 towns print lines that PLACE THE PARTY ("The players arrive as this decision is being forced."), which breaks "material, not plot".
+- **Bar 7, settings:** themes, crises and threat are respected. **Culture is broken in 4 of 5 towns** (Vicar, Father Abbot, Alderman and parish church printed in non-matching cultures). The custom rite prints on only 1 of 5 surfaces.
+- **Sameness:** slotless plot hooks repeat across 3 of 5 different towns, and name-slotted relationship lines read the same in 4 of 5.
+- **The sheet's changes, ACCEPTED for the 20:**
+  - a machine beside the reader (owner-vs-players diff, per-surface presence, culture and theme scans, the repeat list);
+  - bars 1 and 3 made scorable (taps from two named starts; a pinned bookkeeping list; own-fact separated from name-slot);
+  - bar 5 at town level, with "lines that place the party" targeted at zero;
+  - the 20 drawn as four 5-town windows of one configuration.
+- **Bar 3's 8-of-10 threshold fails in every town.** Given the AI enhancer and the table-roller frame, the chair will set the base bar after the sizing; the owner has left this judgement to the chair.
+**Next:** the pilot SIZES each finding on 900 + 900 (culture leaks, party-placing lines, DM text on the players' page, the grade divergence, custom-rite surfaces and timing). The fixes are then planned by size. The share-veil findings belong to the share veil point, in the owner's order.
