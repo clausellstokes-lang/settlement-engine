@@ -45,6 +45,15 @@ six of READER 124b's list at 912d98302; the kind guard decides by every key the 
 And the stored kind survives every owner road on 900 of 900 C and 900 of 900 V (the reader's (e2): the local save and reload, the
 cloud's admit, the JSON export and import, normalizeSettlement; the gallery import keeps the served kind).
 
+## READER 124b's "STANDS IF" (its verdict of 20:25 UTC, NOTES.md at cec38aace), item by item
+1. THE LIST routed, the walker red on each form: R1, R2, R6 to R8 routed (`R2-SWEEP.md` (1), each red then cure); the walker red at
+   912d98302 on all six of the list (`results/R2-walker-red-at-912d98302.txt`); R4 re-proves at page time on every birth (above).
+2. R5, the coup's kept form: routed (kind.form.pairs, 13ea02f3e / ee17a11fd), and the coup arm above.
+3. The served one-born-name values: RULED by the chair (20:30): `office` travels; value pruning is the share veil's allow-list. Not 124b's.
+4. The guard's reach: (i3) decides by every key the writer can emit and reds on a planted `occupiedBy` (above).
+5. The DM share's hidden card: the reach run above shows it is the ROW's case, not the kind's (a hidden card leaves its power row
+   served; the kind is served exactly where its row is). So it goes to the share veil's list, per the chair's 20:40.
+
 ## The ruled exceptions and the limits
 - "the name itself": the name's number and article (the verbs after it); the Tonight want's 18-word voiceable cap (the chair, 20:17).
 - K8's picks, LIMITS until W-10's ids (the chair, 20:17): A30 the honorific (Eldest / Elder, Governor / Military Governor, Elder / Head of
