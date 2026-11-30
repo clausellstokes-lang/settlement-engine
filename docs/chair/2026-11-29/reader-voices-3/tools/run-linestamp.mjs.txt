@@ -1,0 +1,6 @@
+// node run-linestamp.mjs <bundle> <C|V> <dir>
+const [B, K, D] = process.argv.slice(2);
+const E = await import(B);
+const err = await E.run(K, D);
+console.log('done', K, 'errors', err);
+process.exit(0);

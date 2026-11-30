@@ -22,3 +22,5 @@ by their `build.mjs`). Nothing here builds in `src` or `tests`.
   by my own run), `sample60.mjs` (the owner's sample re-drawn by its rule), `customcensus.mjs` and `v4fprobe.mjs` (V-4 (F)'s rite,
   on the corpus and on the test's own births), `mutants3e.py` and `mutants3f.py` (R3-4, its precondition, V-4 (F)'s plumbing).
 - `classifywatch.sh`: every file a live run reports red, run ALONE on the line as it appears (the sweep, section 19).
+- THE JOIN ae67d51a5: `mutants3g.py` (the cures, the PDF record, R3-5), `planjt2.mjs` (no voice moves, three ways), `pdfrec.entry.jsx`
+  (the PDF record on 1,800), `run-linestamp.mjs` (records born and stamped by one tree), `run-consumers2.txt` (the wide group's 182).

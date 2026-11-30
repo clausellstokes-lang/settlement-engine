@@ -1,0 +1,26 @@
+// READER VOICES 3 scratch: the PDF record at ae67d51a5: the quotes the real exporter plans (printRecordOf(normalizeSettlement(s),
+// owner)) against the screen's plan on the record itself, every quote but the liar's
+import { voicePlanOf, printedQuotesOf } from 'TREE:ae67d51a5/src/domain/voices/voicePlan.js';
+import { printRecordOf } from 'TREE:ae67d51a5/src/domain/display/printRecord.js';
+import { normalizeSettlement } from 'TREE:ae67d51a5/src/domain/normalizeSettlement.js';
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+export function run() {
+  const out = {};
+  for (const K of ['C', 'V']) {
+    const seeds = JSON.parse(readFileSync(`/home/user/rv2/plan-${K}.json`, 'utf8')).map((r) => r.seed);
+    let same = 0, differ = 0, quotes = 0, recMoved = 0; const ex = [];
+    for (const seed of seeds) {
+      const rec = JSON.parse(gunzipSync(readFileSync(`/home/user/rv2/out/records-line2-${K}/${seed}.json.gz`)).toString());
+      const screen = Object.fromEntries([...voicePlanOf(rec, { audience: 'owner' }).quotes.values()].filter((q) => !q.liar)
+        .map((q) => [`${q.kind}:${q.id}`, { text: q.text, name: q.speaker.name, role: q.speaker.role }]));
+      const printRec = printRecordOf(normalizeSettlement(rec), { audience: 'owner' });
+      if (printRec !== rec) recMoved++;
+      const pdf = printedQuotesOf(printRec, {});
+      quotes += Object.keys(screen).length;
+      if (JSON.stringify(pdf) === JSON.stringify(screen)) same++; else { differ++; if (ex.length < 3) ex.push(seed); }
+    }
+    out[K] = { towns: seeds.length, same, differ, quotes, ex };
+  }
+  return out;
+}

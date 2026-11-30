@@ -521,3 +521,109 @@ generationForkCensus, hookThemeDraws, institutionBudgetPromise, x46NpcBand; doss
 editCorpusRatchet. (Same contents read only where named; the rest by the same count and title: PLAUSIBLE beyond that.)
 R3-5 (section 18), BY THE WIDER RUN: the V-4 (F) mutants on the PDF caller and the card slot survive the voices' files and the PDF
 and UI files that call `generateSettlementPDF`; their one red there was `frozenExportRightsFloor`, red unmutated (R3-6).
+
+## NOT FINAL: STOPPED FOR ACCOUNT MOVE
+Written 07:00 UTC 2026-11-30 (`date -u`), on the chair's order of 06:59 UTC ("STOP AND RECORD"; the owner is moving the program to
+another account). The tip under judgment: the join ae67d51a5 (`lane/survey-voices-join-2026-11-30`), the chair's "JOIN TIP?
+voices ae67d51a5" of 05:55 UTC, read for what is NEW since 9acd8ae1f. NO FINAL WAS SENT ON IT. Every run was stopped at 06:59 UTC
+(the wide group and its classifier); nothing was left running.
+
+### WHAT I HAVE JUDGED ON ae67d51a5 (each CONFIRMED by my own run, unless marked UNVERIFIED)
+The line moved: `lane/join-2026-11-14` 45e4e1f93 to b340f50a0 (255 commits: 124c and point 126, the survey), merged into the
+join at 7899fea82. The package files at ae67d51a5 equal the old line's (CONFIRMED).
+- THE CURES (each case run ALONE at ae67d51a5; mutants `tools3/mutants3g.py`, each alone in `jmut2`, restored):
+  R3-6 (9046861a4): `SettlementCard.jsx` sends `{ phase }` again; the plant `tests/ui/frozenExportNoLiveRites.test.jsx` (a REAL
+  rite in the store, C dp-city-4) 1 of 1 and `frozenExportRightsFloor` 3 of 3; the rites put back on the frozen export RED both
+  (2 of 4). R3-7 (9afbcabee, 72f24349d): the census rows re-recorded (622/865/667, then 623/866/668 for R3-8's byline size);
+  `phoneChromeFloor.census` 9 of 9; one more floored size in the slot RED it. R3-8 (72f24349d): the attribution a byline on its own
+  line, "Name, role", screen and print; `voiceMechanics` 33 of 33, CardVoice 5, cardVoicePdf 5; the dash back on screen RED the
+  slot's byline cases (4 of 50), in print RED the ratchet (1 of 39).
+- THE MERGE 7899fea82 = merge(943a984b2, b340f50a0), base 45e4e1f93: `git merge-tree` gives its tree on every path but five
+  conflicted ones (wiring, writer-reach, lighting, `scripts/mutation-coverage-manifest.json`, `src/utils/generateSettlementPDF.js`).
+  The manifest is the exact union (2,557 leaves, each the side that moved it; 6 voices-only and 37 line-only entries kept);
+  `generateSettlementPDF.js` keeps both imports (`printedQuotesOf`, `printRecordOf`) and nothing else. 107 files changed on the
+  voices side only and 380 on the line's only, each byte-equal to its side. Six `src` files both sides edited auto-merged
+  (OutputContainer, SettlementDetail, HistoryTab, InstitutionsTab, SessionMode, generateSettlementPDF), their hunks apart; in
+  SessionMode the voices' slots plan on the stored record as the screen does, the survey's Tonight sheet (no quote) on the print
+  record.
+- THE DOORS, each figure against 45e4e1f93 (base), 943a984b2 (voices), b340f50a0 (line): wiring (34854b723) producerIndexFiles
+  1,472 + 6 + 10 = 1,488, keyTables 40, variants 3,192: the sum; rows, tiers and the factIndex the line's. Lighting (498ee84e0)
+  files 3,890, parked 519, credited 3,371, titles 32,439, suiteTitles 9,060: the sum; ae67d51a5 adds the sixty-town case's file
+  and title by 9655a2b32. Tuning unmoved by the merge (285, 2,310: the sum). WRITER-REACH (cf0527c4b): against the COMMITTED
+  figures six closures read 1 or 2 over the sum; MEASURED by the door's own read-only `--report-to` on each of the four trees,
+  every closure is the sum (web-display 815, web-transitive 1,129, dossier-pdf 690, campaign-pdf 234, world-book 249, foundry 543,
+  json-export 13, news 29), the line's committed baseline lagging its own tree (1,119 | 679 | 233 | 248 | 541 | 12 committed
+  against 1,121 | 681 | 234 | 249 | 543 | 13 measured), as the builder wrote. NO SHRINK-ONLY FIGURE ROSE: dark 1,405 and
+  reviewable-dark 395 are the sum, `darkUnregistered` the line's; parked rises only by the two sides' own.
+- BIRTHS AND RECORDS: births at b340f50a0 equal 45e4e1f93's on 900 | 900; the survey re-stamps every record (stamped hashes 0 |
+  0 equal). New records born and stamped by b340f50a0 (`records-line2-*`, 0 errors).
+- NO VOICE MOVES (`tools3/planjt2.mjs`, compact plans): end to end (9acd8ae1f on the old line's records against ae67d51a5 on the
+  new line's), the planner alone (both on the new records) and the records alone (9acd8ae1f on both): 0 | 0 towns each.
+- THE PDF RECORD ON ALL 1,800 (`tools3/pdfrec.entry.jsx`): the quotes the exporter plans (`printRecordOf(normalizeSettlement(s),
+  { audience: 'owner' })`) equal the screen's plan on the record, every quote but the liar's, 900 | 900 (4,450 | 4,320 quotes).
+  `cardVoicePdfSample` 1 of 1; the exporter planning another record RED it.
+- R3-5, STILL OPEN: the live PDF export handing `printedQuotesOf` `{}` (`generateSettlementPDF.js:307`) and the screen's slot planning
+  without the rites (`CardVoice.jsx:74`) SURVIVE 280 tests (the voices' 17, the new cases, the PDF and UI callers): the sixty-town
+  case runs the exporter without rites. The two re-pointed V-4 (F) kills are RED still (the PDF's plan, the session's).
+- THE SHARE, alone: voicesShareSilent 5, voicesVeil 3, publicProseEquality 429, publicProse 10, institutionDescSharedPage 8,
+  samenessHideablePublicWave 2.
+- `tests/lint` WHOLE at ae67d51a5 (05:58 to 06:21 UTC): exit 1; 3 of 237 files, 4 of 3,462 tests: proseComposed, proseCorpusBytes,
+  siteCoherenceRatchet, each message IDENTICAL to b340f50a0's own run.
+- THE BUILDS (exit 0 each) and `tests/build` under `VERIFY_DIST=1` on each tree's own dist: the join 72 files 637 tests, the line 69
+  files 628, 13 red on each, the same 13 (0 only at either); the first paint 1,205,772 | 384,748 | 323,068 B (raw, gzip, Brotli)
+  against the line's 1,205,770 | 384,763 | 322,918: +2, -15, +150, as the builder wrote; the engine chunk 937,894 on both.
+  (Every item in the list above: CONFIRMED, by the runs it names. The "PLAUSIBLE"/"READ" parts: none beyond what each item says it
+  read; the writer-reach cross-check is by measurement, so CONFIRMED.)
+- R3-4 at this tip: NOT re-run. Its source files (`src/domain/voices`, `src/data/voices`, `PowerStrata.jsx`, `powerStrata.js`,
+  `rulingPowerCoup.js`) are unchanged since 9acd8ae1f, where its five cases' mutants were red and the sixth's precondition red
+  (CONFIRMED by `git diff --stat 9acd8ae1f ae67d51a5`); whether its test files changed since: UNVERIFIED.
+
+### THE WIDE GROUP, STOPPED PART-RUN
+Started 06:38:52 UTC at `/home/user/wt/jtip2`: every test file naming one of the voices' `src` files or `printRecord` outside lint,
+build, ui and pdf (182 files, listed in `tools/run-consumers2.txt`), with `tests/ui` and `tests/pdf` whole. STOPPED at 06:59 UTC
+before it ended: it wrote no report. THE REDS SEEN SO FAR, by name, each run ALONE on b340f50a0 with the SAME count (CONFIRMED;
+the same five, with the same counts, were the line's at 9acd8ae1f, section 19):
+- `tests/data/dossierStateProseProjection.contract.test.js`: 2 of 79
+- `tests/generators/pipelinePinnedChoosers.test.js`: 2 of 7
+- `tests/generators/powerEconomyFreshness.test.js`: 1 of 10
+- `tests/property/espionageDormancyFence.test.js`: 1 of 21
+- `tests/property/generatorGoldenMaster.test.js`: 1 of 3
+No red seen so far passes on b340f50a0 (CONFIRMED for these five). Which files had finished when it stopped: UNVERIFIED (the live
+log lists only red files reliably). Not seen red so far (UNVERIFIED whether they had run): `tests/ui/safetyReaderBytes`, red on both
+sides at 9acd8ae1f.
+
+### WHAT I HAVE NOT JUDGED
+1. The rest of the wide group at ae67d51a5 (whatever had not run by 06:59 UTC of the 182 consumers, `tests/ui`, `tests/pdf`).
+2. The suite beyond `tests/lint`, `tests/build` and the files named above, at ae67d51a5 (the chair's four shards run it).
+3. R3-4's mutants at this tip (see above).
+4. The chair's dossierStateProseProjection question (OPEN, below).
+5. A real browser, the PDF's render, played worlds (as before).
+
+### THE EXACT NEXT STEP
+Re-run the wide group at ae67d51a5 from the start, one run through gate-tail with a JSON report:
+`sh scripts/gate-tail.sh -n 40 npx vitest run $(cat <the 182 files of tools/run-consumers2.txt>) tests/ui tests/pdf
+--reporter=default --reporter=json --outputFile=<out>` in a worktree at ae67d51a5, and run each red file ALONE on b340f50a0
+(`tools/classifywatch.sh.txt`, with `LINEWT=` a worktree at b340f50a0). A red that passes on b340f50a0 is the voices': send it by
+name. Then the FINAL on ae67d51a5. MY DRAFT VERDICT, NOT GIVEN (UNVERIFIED until the wide group ends): VOICES STANDS IF (1) R3-5,
+one case each for the two lines no test holds (the live PDF export forwarding the DM's rites, `generateSettlementPDF.js:307`; the
+screen's slot planning with them, `CardVoice.jsx:74`).
+
+### EVERY OPEN QUESTION
+1. THE CHAIR's QUESTION: dossierStateProseProjection's +9 (3183 to 3192, against the 3182 pin): OPEN, NOT ANSWERED. What I hold:
+   the file is red ALONE on b340f50a0 (2 of 79) and on 45e4e1f93 (2 of 79, 02:19 UTC), and at the join, with the same two titles
+   at 9acd8ae1f ("recomputes every pin from the leaves themselves"; "a mechanism that moves without its row moving"): CONFIRMED.
+   The wiring census's `totals.variants` is 3,183 at the base 45e4e1f93 and on the voices side 943a984b2, 3,192 on the line
+   b340f50a0 and the join: the +9 is the line's side, the voices move none: CONFIRMED (the registers' figures). Whether the
+   projection's 3183, 3192 and 3182 are that same quantity, and where its 3182 pin was set: UNVERIFIED (I did not read the failure
+   message's numbers).
+2. R3-5 (above): the two lines no test holds. OPEN, for the chair (my draft condition).
+3. The line's committed writer-reach baseline lags its own tree (1,119 | 679 | 233 | 248 | 541 | 12 against 1,121 | 681 | 234 | 249 |
+   543 | 13 measured): CONFIRMED; OPEN for the line's seat (not the voices').
+4. The first paint against the line, +2 B raw, -15 gzip, +150 Brotli (budgets red on the line already): CONFIRMED; OPEN for the
+   owner's size signing.
+5. `phoneChromeFloor.census.test.js`'s R3-7 comment says "files +1 on each" while the three rows' `files` stayed 162, 206, 151:
+   whether `files` is asserted (and so whether the comment or the rows are stale): UNVERIFIED; a docs point.
+
+### WHERE THE SCRATCH IS
+`/home/user/rv2` (tools3, out, logs) and the worktrees under `/home/user/wt` (jtip2 ae67d51a5, line2 b340f50a0, jpre 943a984b2,
+jmut2 ae67d51a5, and the earlier ones): this container's, ephemeral. Every tool is copied here as `tools/*.txt`.

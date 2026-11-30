@@ -7,7 +7,7 @@ while :; do
   ended=0; grep -q GATE_EXIT "$RUN" 2>/dev/null && ended=1
   for f in $(grep -E "❯ tests/.*failed" "$LIVE" | sed -E 's/^ *❯ (tests\/[^ ]+) .*/\1/' | sort -u); do
     grep -q "^$f	" "$OUT" && continue
-    sh /home/user/rv2/tools3/eachalone.sh /home/user/wt/line /tmp/claude-0/cw.$$.log "$f" > /dev/null 2>&1
+    sh /home/user/rv2/tools3/eachalone.sh ${LINEWT:-/home/user/wt/line} /tmp/claude-0/cw.$$.log "$f" > /dev/null 2>&1
     head -1 /tmp/claude-0/cw.$$.log >> "$OUT"
   done
   if [ $ended = 1 ]; then

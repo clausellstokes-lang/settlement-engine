@@ -1,0 +1,28 @@
+// READER VOICES 3 scratch: node planjt2.mjs : "no voice moves on 1,800 after the merge", three ways, by compact plans:
+//  (a) END TO END: the old join 9acd8ae1f on the old line's stamped records against the new join ae67d51a5 on the new line's;
+//  (b) THE PLANNER: 9acd8ae1f against ae67d51a5, both on the new line's records;
+//  (c) THE RECORDS: 9acd8ae1f on the old line's records against itself on the new line's
+import { readFileSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+const E = await import('/home/user/rv2/out/plansjt2.bundle.mjs');
+const O = E.TREES['9acd8ae1f'], N = E.TREES['ae67d51a5'];
+const rec = (dir, K, seed) => JSON.parse(gunzipSync(readFileSync(`/home/user/rv2/out/${dir}-${K}/${seed}.json.gz`)).toString());
+const plan = (T, r) => JSON.stringify(E.compactPlan(T.VP.voicePlanOf(r, { audience: 'owner' })));
+const res = {};
+for (const K of ['C', 'V']) {
+  const seeds = JSON.parse(readFileSync(`/home/user/rv2/plan-${K}.json`, 'utf8')).map((r) => r.seed);
+  const c = { a: 0, b: 0, c: 0, errors: 0 }; const ex = { a: [], b: [], c: [] };
+  for (const seed of seeds) {
+    try {
+      const oldR = rec('records-line', K, seed), newR = rec('records-line2', K, seed);
+      const pOO = plan(O, oldR), pON = plan(O, structuredClone(newR)), pNN = plan(N, newR);
+      if (pOO !== pNN) { c.a++; if (ex.a.length < 3) ex.a.push(seed); }
+      if (pON !== pNN) { c.b++; if (ex.b.length < 3) ex.b.push(seed); }
+      if (pOO !== pON) { c.c++; if (ex.c.length < 3) ex.c.push(seed); }
+    } catch (e) { c.errors++; if (ex.a.length < 3) ex.a.push(`${seed}: ${String(e).slice(0, 200)}`); }
+  }
+  res[K] = { towns: seeds.length, moved: c, ex };
+  console.log(K, JSON.stringify(res[K]));
+}
+writeFileSync('/home/user/rv2/out/planjt2.json', JSON.stringify(res));
+process.exit(0);

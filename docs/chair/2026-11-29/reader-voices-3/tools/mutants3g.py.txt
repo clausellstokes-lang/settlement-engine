@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""READER VOICES 3 scratch: the JOIN TIP ae67d51a5's new mutants, each ALONE in /home/user/wt/jmut2, restored by git.
+usage: python3 -I mutants3g.py <out.tsv> [name ...]
+  R3-6 (the rites back on the frozen export), R3-7 (one more floored size in the slot), R3-8 (the dash back, screen and print),
+  the PDF record (the exporter plans on a record not the screen's), and R3-5's two survivors and the two V-4 (F) kills re-run.
+"""
+ns = {}
+src = open('/home/user/rv2/tools3/mutants3.py').read().split("\nif __name__ == '__main__':")[0]
+src = src.replace('/home/user/rv2/out/mut3-run.json', '/home/user/rv2/out/mut3g-run.json')
+exec(src, ns)
+ns['WT'] = '/home/user/wt/jmut2'
+NEW = ['tests/ui/frozenExportNoLiveRites.test.jsx', 'tests/ui/frozenExportRightsFloor.test.jsx', 'tests/pdf/cardVoicePdfSample.test.jsx',
+       'tests/components/phoneChromeFloor.census.test.js', 'tests/copy/voiceMechanics.test.js']
+WIDE = ns['TESTS'] + NEW + ['tests/ui/settlementDetailPdfThreading.test.jsx', 'tests/pdf/fullPdf.smoke.test.js']
+SC = 'src/components/settlements/SettlementCard.jsx'; CV = 'src/components/primitives/CardVoice.jsx'
+PCV = 'src/pdf/primitives/CardVoice.jsx'; GEN = 'src/utils/generateSettlementPDF.js'
+BY = '<div data-testid="card-voice-by" style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>{role ? `${name}, ${role}` : name}</div>'
+UI6 = ['tests/ui/frozenExportNoLiveRites.test.jsx', 'tests/ui/frozenExportRightsFloor.test.jsx']
+CEN = ['tests/components/phoneChromeFloor.census.test.js']
+SCR = ['tests/copy/voiceMechanics.test.js', 'tests/components/CardVoice.test.jsx', 'tests/components/cardVoiceSites.test.jsx', 'tests/components/voicesShareSilent.test.jsx']
+PRT = ['tests/copy/voiceMechanics.test.js', 'tests/pdf/cardVoicePdf.test.jsx', 'tests/pdf/cardVoicePdfSample.test.jsx']
+REC = ['tests/pdf/cardVoicePdfSample.test.jsx', 'tests/pdf/cardVoicePdf.test.jsx']
+V4 = ['tests/pdf/cardVoicePdf.test.jsx', 'tests/components/cardVoiceSessionPlan.test.jsx', 'tests/components/cardVoiceSession.test.jsx']
+ns['MUTANTS'][:] = [
+    ('R36:frozen-export-carries-the-rites', SC, "      await generateSettlementPDF(s.settlement, { phase: canonPhaseOf(s) });",
+     "      await generateSettlementPDF(s.settlement, { phase: canonPhaseOf(s), customTraditions: useStore.getState().customContent?.traditions ?? null });", UI6),
+    ('R37:one-more-floored-size-in-the-slot', CV, BY,
+     BY + '<span style={{ fontSize: chromeFontSize(FS.xxs, mobile) }} />', CEN),
+    ('R38:the-dash-back-on-screen', CV, "{role ? `${name}, ${role}` : name}</div>", "{role ? `— ${name}, ${role}` : `— ${name}`}</div>", SCR),
+    ('R38:the-dash-back-in-print', PCV, "{q.role ? `${q.name}, ${q.role}` : q.name}</Text>", "{q.role ? `— ${q.name}, ${q.role}` : `— ${q.name}`}</Text>", PRT),
+    ('PDFREC:the-exporter-plans-another-record', GEN, "    voiceQuotes = printedQuotesOf(normalizedSettlement, { customTraditions });",
+     "    voiceQuotes = printedQuotesOf({ ...normalizedSettlement, npcs: (normalizedSettlement.npcs || []).slice(1) }, { customTraditions });", REC),
+    ('V4F:pdf-caller-drops-the-rite', GEN, "    voiceQuotes = printedQuotesOf(normalizedSettlement, { customTraditions });",
+     "    voiceQuotes = printedQuotesOf(normalizedSettlement, {});", WIDE),
+    ('V4F:slot-drops-the-rite', CV, "mod.voicePlanOf(settlement, { audience, customTraditions })", "mod.voicePlanOf(settlement, { audience })", WIDE),
+    ('V4F:pdf-plan-drops-the-rite', ns['VP'],
+     "  for (const q of voicePlanOf(settlement, { audience: OWNER_AUDIENCE, customTraditions: options.customTraditions }).quotes.values()) {",
+     "  for (const q of voicePlanOf(settlement, { audience: OWNER_AUDIENCE, customTraditions: null }).quotes.values()) {", V4),
+    ('V4F:session-drops-the-rite', 'src/components/session/SessionMode.jsx',
+     "({ audience: 'owner', settlement, customTraditions: sessionCustomTraditions })", "({ audience: 'owner', settlement, customTraditions: null })", V4),
+]
+ns['main']()
