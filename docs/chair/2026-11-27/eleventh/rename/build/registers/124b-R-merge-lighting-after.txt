@@ -1,0 +1,2 @@
+      Tests  34 passed (34)
+[gate-tail] exit: 0 (the gate's own status, not a pipe's)
