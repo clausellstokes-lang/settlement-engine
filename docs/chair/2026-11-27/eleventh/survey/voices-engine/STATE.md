@@ -12,7 +12,12 @@
   183 -> 184, 225 -> 226, 170 -> 171 (line b340f50a0 -> ae67d51a5); comment only.
   25527963d the lighting census by its door: titles 32,440 -> 32,442, suiteTitles 9,061 -> 9,063; files 3,891 unchanged (no new file,
   no manifest row).
-- NEXT: the gates at the tip (tests/lint whole, typecheck:ratchet, typecheck:domain:strict, eslint), push, "JOIN TIP?" to the chair.
+- THE GATES at 25527963d (CONFIRMED, each through gate-tail; `date -u` 08:21): tests/lint WHOLE exit 1, 3 files / 4 cases, the line's
+  own (proseComposed 1, proseCorpusBytes 2, siteCoherenceRatchet 1), the four messages IDENTICAL to b340f50a0's run of the same
+  files (diffed). A fourth file red on the first run, ledgerCitationIntegrity, was this container's (the ledger branch not fetched
+  locally: COMMON step 4): fetched, 10 of 10. typecheck:ratchet 167 / 167; typecheck:domain:strict 1,113 / 1,113; eslint on the
+  three test files 0.
+- NEXT: "JOIN TIP?" sent; wait for the chair's word (a reader judges the delta).
 
 ## THE SECOND SEAT (history; branch lane/survey-voices-wip-2026-11-28, cut at 003fd3b07; from 22:07 UTC 2026-11-28)
 - AT 01:11 UTC 2026-11-30 (`date -u`). A FRESH SEAT READS `RESUME.md` beside this first: built, owed, the probes.
