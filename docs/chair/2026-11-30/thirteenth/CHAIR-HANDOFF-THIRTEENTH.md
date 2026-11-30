@@ -1058,3 +1058,18 @@ the line; a saved title prints its own old honorific; no older form's class move
 the base. Then READER 127 judges the delta and four shards run again.
 124d: its tip went to READER 124d at 16:40; shards LAND124D seated: session_01FbPLbfYdPzyMHL9hetnSJF,
 session_01FbPLbcEJk552jVWwxMAoZh, session_01FbPLbctozrwYewPyD67omE, session_01FbPLbc5CJmTpC9c3RegGZ3 (Sonnet).
+
+## 17:10 UTC: THE THIRD WHOLE CHECK: ONE RED, CURED BY THE CHAIR; THE FOURTH RUNS
+Run directly on a168a5919, 16:21 to 17:02 UTC (log /home/user/leak-check3.log): the validators, the type ratchets
+and lint green; the test ratchet: ONE failing test not in the frozen census, no other:
+tests/components/phoneChromeFloor.census.test.js (/realm and /map floored 493 to 494). The check stops there, so the
+build and `verify:dist` did not run. By bisect over f0bbb6b49..a168a5919 the cause is 6h (7399f1b54): the campaign
+share option's sentence, one correctly floored line reached by both routes; `bare` holds at 0. The chair re-recorded
+the two rows with the cause named (e6f51cc11, the leak branch's tip, pushed as transport) and started the FOURTH
+whole check directly on it, with `verify:dist` after (log /home/user/leak-check4.log).
+ALSO 16:45 to 16:57: READER 127's ADDENDUM (5310541d7) made binding as RULING 127-18 (the door inside the
+classifiers, because powerKind.js:193 and formVerdicts.js store the answer at a DM rename; three readers of sex:
+cardHonorificOf, seatKeeper.js:71, patronage.js:196; the culture pools by count). The builder's tip b98a1a0e1
+(127-13, 14, 15 only; arm B by sex green; the shrink-only list: innkeeper 508, luxury merchant 259, midwife 260,
+coaching-inn keeper 247, toll-keeper 211, tavern keeper 162, dairy farmer 95, monarch 16, hedge wizard 14) was NOT
+passed on: it pre-dates 127-16, 17, 18. One more tip owed.
