@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""READER VOICES 4: mutants, each ALONE in a scratch worktree, restored by git after its run.
+usage: python3 -I rv4-mutants.py <worktree> <set.json> <out.tsv> [name ...]
+<set.json>: [{"name", "path", "old", "new", "tests": [...]}]. RED = at least one test fails (its titles are written, so a
+timeout cannot pass for a kill); SURVIVES = every test passes; NOT-APPLIED = the old text does not occur exactly once.
+Nothing is committed; the worktree must be clean of tracked changes before and is restored after every mutant."""
+import json, os, subprocess, sys, time
+wt, setfile, out = sys.argv[1], sys.argv[2], sys.argv[3]
+only = set(sys.argv[4:])
+RUN = out + '.run.json'
+def sh(cmd, **kw):
+    return subprocess.run(cmd, shell=True, cwd=wt, capture_output=True, text=True, **kw)
+assert sh('git status --porcelain --untracked-files=no').stdout.strip() == '', 'the scratch worktree is not clean'
+with open(out, 'a') as f:
+    for m in json.load(open(setfile)):
+        if only and m['name'] not in only:
+            continue
+        p = os.path.join(wt, m['path'])
+        src = open(p, encoding='utf8').read()
+        n = src.count(m['old'])
+        if n != 1:
+            line = f"{m['name']}\tNOT-APPLIED\tthe text occurs {n} times in {m['path']}\t"
+            print(line, flush=True); f.write(line + '\n'); f.flush(); continue
+        open(p, 'w', encoding='utf8').write(src.replace(m['old'], m['new']))
+        t0 = time.time()
+        if os.path.exists(RUN): os.remove(RUN)
+        r = sh('npx vitest run ' + ' '.join(m['tests']) + ' --maxWorkers=3 --reporter=json --outputFile=' + RUN, timeout=3000)
+        total = nfail = 0; titles = []; suites = 0
+        try:
+            j = json.load(open(RUN))
+            total = j.get('numTotalTests', 0); nfail = j.get('numFailedTests', 0); suites = j.get('numFailedTestSuites', 0)
+            for tf in j.get('testResults', []):
+                for a in tf.get('assertionResults', []):
+                    if a.get('status') == 'failed':
+                        msg = ' '.join((a.get('failureMessages') or [''])[0].split('\n')[:1])[:140]
+                        titles.append(f"{os.path.relpath(tf['name'], wt)} :: {a.get('title', '')[:110]} :: {msg}")
+                if tf.get('status') == 'failed' and not any(a.get('status') == 'failed' for a in tf.get('assertionResults', [])):
+                    titles.append(f"{os.path.relpath(tf['name'], wt)} :: (SUITE ERROR) {(tf.get('message') or '')[:140]}")
+        except Exception as e:
+            titles.append(f'(no report: {e})')
+        sh('git checkout -- ' + m['path'])
+        assert sh('git status --porcelain --untracked-files=no').stdout.strip() == '', 'not restored'
+        verdict = 'RED' if (nfail or suites or r.returncode) else 'SURVIVES'
+        line = f"{m['name']}\t{verdict}\texit {r.returncode}; {nfail} of {total} tests failed; {len(m['tests'])} files; {int(time.time() - t0)}s\t" + ' | '.join(titles[:6])
+        print(line[:900], flush=True); f.write(line + '\n'); f.flush()

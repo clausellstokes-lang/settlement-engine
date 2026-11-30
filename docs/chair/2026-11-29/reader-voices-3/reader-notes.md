@@ -806,7 +806,7 @@ doubt. The reasons, each by my own run:
   revision 1223 is not installed here and `playwright install` is not mine to run): CONFIRMED on this browser, PLAUSIBLE for
   CI's image. (b) WebKit is not installed, so the `mobile-safari` pointer audit did not run; the slot adds no control
   (`CardVoice.jsx` read whole: one `div` of text, no button, no link). (c) No spec asserts a quote: the run shows nothing ELSE
-  broke in a browser; a direct look at the quotes in a browser is section 27.
+  broke in a browser; a direct look at the quotes in a browser is section 28.
 - THE VALIDATION JOB's ELEVEN SCRIPTS AT ae67d51a5 (`npm run validate:<name>`, each alone, 08:52 UTC): exit 0 each
   (hazard-registry, premortem, packets 257 valid, data, custom-content-manifest, migration-head, edge, map, tuning-bands
   "9 ratified soak bands, all valid", foundry-module, mcp-server). Its two `npm audit` steps not run (the package files are the
@@ -815,4 +815,53 @@ doubt. The reasons, each by my own run:
   the predecessor found no edge bundle's recorded inputs name a voices file: the line's green stands (PLAUSIBLE).
 - THE LOCALE JOB (red on the line): the voices' added source holds no `localeCompare`, `toLocale*`, `Intl`, `Date` or
   `Math.random` (one code-unit `.sort()` of catalogue ids; `toLowerCase` on a catalogue name): READ by grep of the added lines.
-  Their tests under the job's own locale and zone: section 27.
+  Their tests under the job's own locale and zone: section 28.
+
+## 27. THE INTERIM, AS SENT TO THE CHAIR (delivered 08:53 UTC 2026-11-30 by `date -u`; its own first line says 08:54, one minute ahead of the clock: corrected here)
+> READER VOICES 4 INTERIM on the join ae67d51a5 against the line b340f50a0. Notes: lane/reader-voices-3-2026-11-29 at e75839d52,
+> sections 20 to 26; STATE.md beside it. NOTHING NEW STANDS AGAINST THE VOICES. R3-5 is still their one open condition.
+> (1) Your reading of the shards holds: LANDVOICES's 60 = LANDSURVEY2's 60, the sorted lists byte-equal (unsorted, shards 1 and 4
+> differ by one line's ORDER). (1) 3192 = live state-prose variants against the shift register's pin 3182: +1 point 119
+> (2a4271dac), +9 survey lines in six pools; voices 0; the five drift strings byte-equal on both trees. (1) 3172 = reader
+> surfaces of 3,300 off the record of 2026-11-20: all 3,300 hashes join = line; the survey took 3174 to 3172. (2) The shards
+> cover my stopped wide group; not re-run: the split reproduced (60 of 60), files +22, tests +234, skipped +2 explained to the
+> last test. (3) R3-4: no re-run owed. (4) The join's tip has NO CI run (25 check runs on b340f50a0, 1 on ae67d51a5). (4) Chromium
+> end-to-end at ae67d51a5, run here: 144 passed, 8 skipped, 0 failed; the validation job's 11 scripts exit 0 (Chromium 158, CI
+> pins 148; no WebKit here). OWED BY THE LINE's OWN DOORS, NOT THE VOICES': the shift register's five pins (+10 variants); the
+> reader-bytes record (3,172 stale). FOR YOU TO RULE: nothing blocks. One limit of the shard comparison: a message cut at 300
+> characters, or printed "[ …(N) ]", compares counts, not contents; the 34 red files are being run on both trees and their whole
+> messages compared. Also running: the quotes seen in a real browser; the voices' tests under tr_TR. Outside the voices: the
+> handoff's section 0 seats readers on a model family the standard's amendment of 2026-11-18 excludes; the owner's words of
+> today can carry that, but the standard's text does not yet say so.
+(The message's table is given here as running text; its figures are the sections' own.)
+
+## 29. FINDING R4-1: R3-5 IS FIVE LINES, NOT TWO (sent to the chair at 09:00 UTC 2026-11-30; written 09:07 UTC; CONFIRMED)
+V-4 (F), "ONE PLAN ON EVERY SURFACE", as the chair narrowed it at R3-6 (2) ("SettlementDetail, ExportDraftButton and SessionMode
+keep their threading"): the DM's own rites (the store's `customContent.traditions`) reach the plan by SEVEN lines of source.
+Each planted alone at ae67d51a5 (`/home/user/wt/jmut`, restored by git after each; `tools/rv4-mutants.py.txt`, the set
+`rv4-data/mutset.thread.json.txt`), against every test file that names the slot, the exporter, ExportDraftButton, or
+SettlementDetail with an export, and the voices' own: 50 files, 541 tests (`rv4-data/threadtests-50.txt`; 08:55 to 09:06 UTC):
+| the rites dropped at | `path :: symbol` | verdict |
+|---|---|---|
+| the screen's PROVIDER (`customTraditions: voicesCustomTraditions` to `null`) | `src/components/OutputContainer.jsx :: voicesAudience` | SURVIVES, 0 of 541: NEW |
+| the saved town's export call | `src/components/SettlementDetail.jsx :: runExport` (the PDF branch `handlePdfExport` calls) | SURVIVES, 0 of 541: NEW |
+| the draft's export call | `src/components/generate/ExportDraftButton.jsx :: handleExport` | SURVIVES, 0 of 541: NEW |
+| the slot | `src/components/primitives/CardVoice.jsx :: CardVoice` | SURVIVES, 0 of 541 (R3-5) |
+| the exporter's hand-off | `src/utils/generateSettlementPDF.js :: generateSettlementPDF` | SURVIVES, 0 of 541 (R3-5) |
+| the PDF's plan | `src/domain/voices/voicePlan.js :: printedQuotesOf` | RED, 2 (cardVoicePdf's V-4 (F) case; frozenExportNoLiveRites) |
+| the session | `src/components/session/SessionMode.jsx :: sessionVoices` | RED, 1 (cardVoiceSessionPlan) |
+My runner gives the predecessor's four verdicts again (two survive, two red; section 18, `mutants3g`), and three more
+survivors. No red is a timeout (each failing title read: its rule's own case).
+- WHY THEY SURVIVE (READ): the only tests that put a rite in the store beside the voices or an export are cardVoiceSession,
+  cardVoiceSessionPlan, cardVoicePdf (which calls `printedQuotesOf` itself, not the exporter) and frozenExportNoLiveRites (the
+  FROZEN card). `tests/ui/settlementDetailPdfThreading.test.jsx` pins the campaign and faith options and names no rite;
+  `tests/components/exportDraftButton.test.jsx` none; no test mounts `OutputContainer` with a rite in the store and reads a quote.
+- NOT A SOURCE FAULT: the build threads all five (each line read). A test gap of R3-5's own class: a later edit could drop any
+  of the five and every gate would stay green, and then a DM's authored rite would speak on one surface and not on another.
+- NO EARLIER RULING DECIDES IT (`RULINGS-VOICES-ENGINE.md` and this file searched for the three sites: only R3-6 (2), which
+  names the two export surfaces as keeping their threading).
+- WHAT I ASKED THE CHAIR TO RULE: whether the delta owes five cases or R3-5's two as filed with the three named for the
+  prerelease list. My proposed condition: each of the five red under its mutant. Cases through the real surfaces would hold
+  all five (OutputContainer mounted with a rite in the store, the rite's own card speaking: C dp-city-4 is the town where it
+  does; each export button clicked with a rite in the store, the option bag pinned); two unit cases would leave three open.
+  I plant all five on the builder's tip either way.

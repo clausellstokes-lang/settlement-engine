@@ -1,0 +1,7 @@
+V4F:provider-drops-the-rite	SURVIVES	exit 0; 0 of 541 tests failed; 50 files; 99s	
+V4F:detail-export-drops-the-rite	SURVIVES	exit 0; 0 of 541 tests failed; 50 files; 88s	
+V4F:draft-export-drops-the-rite	SURVIVES	exit 0; 0 of 541 tests failed; 50 files; 90s	
+V4F:slot-drops-the-rite	SURVIVES	exit 0; 0 of 541 tests failed; 50 files; 94s	
+V4F:pdf-caller-drops-the-rite	SURVIVES	exit 0; 0 of 541 tests failed; 50 files; 92s	
+V4F:pdf-plan-drops-the-rite	RED	exit 1; 2 of 541 tests failed; 50 files; 93s	tests/pdf/cardVoicePdf.test.jsx :: the map handed to the worker is the screen plan WITH the DM's custom traditions (dp-city-4, whose plan they mo :: AssertionError: the map is the screen plan with the custom traditions, every town — 1 of 3 case(s) failed. This is the TRUE count: every cas | tests/ui/frozenExportNoLiveRites.test.jsx :: C dp-city-4 stored, a custom rite in the store: the options are exactly { phase }, and the printed quotes are  :: AssertionError: the store's rite prints a card the stored record does not: expected undefined to be truthy
+V4F:session-drops-the-rite	RED	exit 1; 1 of 541 tests failed; 50 files; 99s	tests/components/cardVoiceSessionPlan.test.jsx :: dp-city-4 with one custom tradition: every slot's plan equals the screen's, card for card :: AssertionError: the store's custom traditions reach the slot: expected null to deeply equal [ { id: 'lantern-night', …(3) } ]
