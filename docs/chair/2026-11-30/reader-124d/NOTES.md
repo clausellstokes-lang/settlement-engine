@@ -469,6 +469,9 @@ Every row CONFIRMED by a run of this seat; the file is named in each.
 
 - **The chair's own check in that message, checked by this seat (CONFIRMED 12:39 UTC):** "e8304992a is NOT an ancestor of master and master's `factionRename.js` holds no `substituteName`". Both hold on `origin/master` at db832c892: `git merge-base --is-ancestor e8304992a` is false, and that file names `substituteName` 0 times; its two prose rewriters call `substituteWholeWord(current, oldName, newName)` once each. So production's power rename is one pass over one text. That production is free of T3's doubling is PLAUSIBLE, as the chair says, not run by me.
 - **Sent by this seat at 12:39 UTC, before it had read the 12:30 message:** the bracket drop's census, as a heads-up for K12-S4, with one question for the chair to rule (does "any printed form" take in a bracketed namesake's bare base?).
+- **THE CHAIR's ANSWER, K12-S5 (12:42 UTC, read 12:57; sent to the builder):** "a held printed form" in K12-S4's do-nothing rule is ONLY another entity's FULL stored name (a person's with its bracket; a house's; a power's with its article form; the town's). A bracketed namesake's bare base is NOT held: a bracket DROP runs the cascade (the 999 to about 0, the namesake's 0 moved). After the drop, S2's rule governs the next runs: a goal keyed by id moves only for its person; an ambiguous leaf does not move (fail closed). **Another person's sentences rewritten must be 0 on the 263.** The renamed person's own ambiguous leaves left behind, and the put-back's restored share, are COUNTED and named as the limit for the ids point, not promised. "Judge on the tip whether what is left behind in that corner is still a fault a DM sees more than the line's (yours is the count that decides it)."
+- **So probe 14 on the new tip must show:** after the drop, the old bracketed name in about 0 of the 999 sentences; 0 of the namesake's forms and 0 of the 150 goals keyed to the namesake moved, by the drop, by the put-back and by the second rename; and, COUNTED, what of the renamed person's own is left behind after the second rename and how many of the 263 the put-back restores byte for byte (262 on the line, 50 at ae0488ccc).
+- **THE LINE HAS MOVED (seen 12:57 UTC):** `lane/join-2026-11-14` is at fce944924, 195 commits past b340f50a0: point 126b, the voices (a card carries a quote in one of its own people's words). No rename module moved; `package-lock.json` is equal. The builder's branch (8b640c383 at 12:52 UTC, still building) does not hold it yet. The delta read is against the line the new tip merges; the voices are a NEW thing a person's rename meets, to be read and run then (does a rename change who speaks on a card, or what is said).
 
 ## THE DELTA READ ON THE NEW TIP (owed; written before the tip came, so a resumed seat can run it)
 
@@ -493,6 +496,7 @@ Every row CONFIRMED by a run of this seat; the file is named in each.
 | the held name, re-ruled (K12-S4) | `zz_r124d_hazards` rows A and B; and a NEW count, probe 14 (`zz_r124d_unbracket`, by `run-unbracket.sh.txt`): every bracketed person of both corpora (126 and 137) renamed to its bare base, and then again to a name no one holds (S2's rows 1 to 3 as a census) | the rename back byte for byte. THE RULE ITSELF TO JUDGE: a DM who drops a bracket ("Masao Deng (the warehouse factor)" to "Masao Deng", beside "Masao Deng (the brewer)") is renaming INTO a printed form of another stored name. If the cascade does not run there, the sentences keep the bracketed name the DM just removed, in homes the DM cannot edit: count them, in how many towns, and say whether a DM would see it |
 | the typed words on every road | `zz_r124d_measure` (the DM's lines), `zz_r124d_hazards2` rows O and P, `zz_r124d_landed` T4 | 4,617 of 4,617 kept; the share's rows as the chair then rules them |
 | the landed rules | `zz_r124d_landed` T1 to T3 | T2 closed if S2's cure is in the shared `ruleOver`; T3 is the line's own unit |
+| the voices (the line's point 126b, new under 124d) | `zz_r124d_voices` | the line's row above again: the same cards, speakers by id, lines and text after a rename; the new name signed; the old name nowhere |
 | my surviving mutants | `mutants.py.txt`: R2, R9, R10, R11, R15, R16, re-planted on the new text | each RED (the five test holes closed) |
 | the builder's mutants, and each new cure's | the builder's list on its branch, re-planted | each RED; and each cure shown red first on ae0488ccc |
 | the measure | `run-measure.sh.txt` with the two `run-*-rest.sh.txt` (the metropolises one town to a process) | the table of step 3 again, on the same sample |
@@ -528,6 +532,24 @@ Rows: `results/unbracket-{line-b340f50a0,tip-ae0488ccc}-{C,V}.jsonl`; sums by `t
 1. **S2 is not two towns.** At ae0488ccc it is 136 of the 263 bracketed people, in 93 towns, in two acts. And S1 with S2 break the plainest pair of acts there is, a bracket dropped and put back, for 213 of 263.
 2. **For K12-S4, before the tip.** IF the new tip takes a namesake's bare base as "a printed form" of a held name, the bracket drop becomes a rename with no cascade, and its result is the line's column: the DM reads the bracket they have just removed in 999 sentences and 127 possessives, for 262 of 263 such people, in homes no DM can edit (`relationships[].description` and `.tension`). **I would judge that a fault a DM sees**, on the most natural rename these people have, in 110 of the 600 cities and metropolises. And it is not needed for safety: at ae0488ccc the drop itself moved nothing of the namesake's (0 of 150 goals, 0 of 1,075 forms). What broke was the NEXT run of the rule (the put-back, the second rename). That needs the shield to know the namesake's printed forms, or the ids, not a rename that does nothing. TO JUDGE ON THE TIP, as the chair asked: this is the count to set its figures beside.
 3. **L2 in ONE act on a born town.** V dp-city-143: "Rong Xu (the lady)" renamed "Rong Xu", where a plain Rong Xu is. On the line the put-back then moves both people: `npcs[].name`: "Rong Xu" becomes "Rong Xu (the lady)" for the man who was never bracketed. One town in 1,800.
+
+## THE VOICES AND A PERSON's RENAME: THE NEW LINE's BASELINE (probe 15; CONFIRMED 12:59 UTC)
+
+**Why.** The line moved under 124d (fce944924): point 126b gives a card a quote in one of its own people's words, signed "<Name>, <role>". It is planned at view time (`src/domain/voices/voicePlan.js :: voicePlanOf`; nothing is stored). A person's rename meets it for the first time at the merge. So it is read and run on the line first.
+
+**Read** (the line's `src/domain/voices/`): every pick is by id. A person's card is `npc.id` (`cardIds.js :: personCardId`); the speaker's rank, the one-quote-a-person count and a card's exclusions all key on `n.id`; the signature reads `npc.name` at view time. A quote's text takes four slots, `{good}`, `{crisisNoun}`, `{seat}` and `{T}`: no person's name. A POWER's card id is read from its name, and is not rename-stable: that is the chair's own ruling V-8 (5), a unit after point 124b, and not this seat's.
+
+**Run** (`tools/zz_r124d_voices.test.js.txt`, on a scratch worktree of fce944924 with its own `npm ci`; the store's `renameNPC`; every 30th town of C and V; in each, the first three people who speak on the owner's page and one who does not; rows `results/voices-line-fce944924.jsonl`):
+
+| | the line fce944924 |
+|---|---|
+| towns / with a quote / quotes on the owner's page | 60 / 60 / 324 |
+| renames (145 of people who speak, 48 of people who do not), all `true`, every id kept | 193 |
+| after the rename: the same cards speak; every card has the same speaker by id; the same line; the same text | 193, 193, 193, 193 |
+| a renamed speaker signs with the NEW name | 145 of 145 |
+| the old name left in a quote or a signature; in the printed quotes (`printedQuotesOf`, the PDF's data: 1,161 read) | 0; 0 |
+
+- So on the line a person's rename moves no voice and the signature follows it. The new tip must show the same row for row: it is in `delta-probes.sh`.
 
 ## ONE REFUSAL BY THIS SEAT's OWN PERMISSION CHECK (12:23 UTC; it stands)
 

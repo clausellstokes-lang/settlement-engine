@@ -1,0 +1,64 @@
+/** @vitest-environment jsdom */
+// READER 124d PROBE 15 (THE VOICES AND A PERSON's RENAME; the line moved under 124d: point 126b, a card carries a quote signed
+// "<Name>, <role>", planned at view time by domain/voices/voicePlan.js). Through the REAL store: in every STEPth town of C and V,
+// the people who SPEAK on the owner's page (the first three) and one who does not, each renamed by renameNPC from a fresh open.
+// Asked of the owner's plan before and after: do the same cards speak, is each card's speaker the same PERSON (by id), is the
+// same line said, is the text equal, does the renamed speaker sign with the NEW name, and does the old name stand anywhere
+// in a quote or a signature. The printed quotes (the PDF's data, voicePlan.js :: printedQuotesOf) are asked the same.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { voicePlanOf, printedQuotesOf } from '../../src/domain/voices/voicePlan.js';
+
+const NEW = 'Odalric Venn';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const W = '[\\p{L}\\p{N}\\p{M}_]';
+const ww = (n) => new RegExp(`(?<!${W})${esc(n)}(?!${W})`, 'u');
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const S = () => useStore.getState();
+let SAVE = 'save-0'; let seq = 0;
+function open(rec) {
+  seq += 1; SAVE = `save-voices-${seq}`;
+  const entry = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  S().hydrateFromSave(entry);
+}
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+const planOf = (rec) => { const p = voicePlanOf(rec, { audience: 'owner' }); return [...p.quotes.entries()].map(([k, q]) => [k, q.speaker.id, q.speaker.name, q.speaker.role, q.lineId, q.text, q.liar ? 1 : 0]); };
+
+it('voices', async () => {
+  await loadGenerationLawPayloads();
+  const STEP = Number(process.env.STEP || 30);
+  for (const K of ['C', 'V']) {
+    const plan = JSON.parse(readFileSync(K === 'C' ? process.env.PLANC : process.env.PLANV, 'utf8'));
+    for (let i = 0; i < plan.length; i += STEP) {
+      const born = generateSettlementPipeline(birthConfig(plan[i].config), null, { seed: plan[i].seed, customContent: {} });
+      open(born); const pre = clone(S().settlement); const q0 = planOf(S().settlement);
+      const speakers = [...new Set(q0.map((q) => q[1]))];
+      const silent = (pre.npcs || []).find((n) => n?.id && n?.name && !speakers.includes(n.id));
+      const who = [...speakers.slice(0, 3).map((id) => [id, 'speaks']), ...(silent ? [[silent.id, 'silent']] : [])];
+      const out = { K, seed: plan[i].seed, town: born.name, quotes: q0.length, renames: [] };
+      for (const [id, kind] of who) {
+        open(born); const idx = S().settlement.npcs.findIndex((n) => n.id === id); const old = String(S().settlement.npcs[idx].name);
+        const ok = await S().renameNPC(idx, NEW); await settle();
+        const rec = S().settlement; const q1 = planOf(rec); const printed = printedQuotesOf(rec, {});
+        const m1 = new Map(q1.map((q) => [q[0], q]));
+        const sameCards = q0.length === q1.length && q0.every((q) => m1.has(q[0]));
+        const sameSpeaker = q0.filter((q) => m1.get(q[0])?.[1] === q[1]).length;
+        const sameLine = q0.filter((q) => m1.get(q[0])?.[4] === q[4]).length;
+        const sameText = q0.filter((q) => m1.get(q[0])?.[5] === q[5]).length;
+        const signsNew = q1.filter((q) => q[1] === id).every((q) => q[2] === NEW);
+        const oldLeft = q1.filter((q) => ww(old).test(q[2]) || ww(old).test(q[5])).length;
+        const printedOldLeft = Object.values(printed).filter((p) => ww(old).test(String(p.name)) || ww(old).test(String(p.text))).length;
+        const idStable = rec.npcs[idx]?.id === id;
+        out.renames.push({ old, kind, ok, idStable, quotesAfter: q1.length, sameCards, sameSpeaker, sameLine, sameText, signsNew, oldLeft, printed: Object.keys(printed).length, printedOldLeft,
+          ex: q0.filter((q) => m1.get(q[0])?.[1] !== q[1] || m1.get(q[0])?.[4] !== q[4]).slice(0, 2).map((q) => `${q[0]}: ${q[2]} says ${q[4]} => ${m1.get(q[0]) ? `${m1.get(q[0])[2]} says ${m1.get(q[0])[4]}` : 'silent'}`) });
+      }
+      say(out);
+    }
+  }
+}, 3_600_000);
