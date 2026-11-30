@@ -12,7 +12,7 @@ Every new printed word and line, as it prints, beside the old one. The cultures'
 
 The priest's old pool was Pastor, Father/Mother, Vicar and Reverend. On C + V, Vicar printed in 7.9% / 7.6% of towns; Pastor and Reverend printed in none. The new pool is one gendered form.
 
-## 2. THE HONORIFICS (display only; LANDED, U2)
+## 2. THE HONORIFICS (LANDED, U2; display, except a woman priest's tie row: see 5b)
 
 | old (as it printed) | new | the face |
 |---|---|---|
@@ -30,7 +30,7 @@ The priest's old pool was Pastor, Father/Mother, Vicar and Reverend. On C + V, V
 | Connection: Granary Reeve Narae Hayashi | Granary Keeper X (or Granger X, as before) | the granary reeve |
 | Connection: Peat-Reeve Manouel Alexios; Reeve X | Peat-Master X | the peat-reeve |
 
-## 3. THE FAITH TAB (display only; BUILT, waiting on one register ruling, U4)
+## 3. THE FAITH TAB (display only; LANDED, U4)
 
 | old | new |
 |---|---|
@@ -70,11 +70,29 @@ The priest's old pool was Pastor, Father/Mother, Vicar and Reverend. On C + V, V
 | Church Tithes · Tithes, offerings, and fees for burial and sacramental services … | Temple Tithes · Tithes, offerings, and fees for burial and sacramental services … |
 | Church Tithes & Rents | Temple Tithes & Rents |
 
+## 5b. THE CARD TITLES (the mint form; LANDED, U3)
+
+A card's printed title and role take the plain word for the office, for every holder. The card's face (`institution.title`) keeps the registry word, so every matcher, honorific and table keeps its key.
+
+| old (the card's title, as it printed) | new | the face (unchanged) |
+|---|---|---|
+| "Safiya al-Tusi, the dean, leads its clergy." | "…, the senior priestess, leads its clergy." (a man: **the senior priest**) | the dean |
+| the bishop | **the chief priest** / **the chief priestess** | the bishop |
+| the hospitaller | **the keeper of the sick** | the hospitaller |
+| the reeve | **the overseer** | the reeve |
+| the granary reeve | **the granary keeper** | the granary reeve |
+| the peat-reeve | **the peat-master** | the peat-reeve |
+
+**Births:** 984 of 1,800 (C + V) move, and 0 towns move beyond these words (every face phrase replaced by one token, then compared).
+
+**Also moved, by U2's honorifics:** a woman priest's tie row reads "the priestess" (once "the priest"). 132 villages move, and nothing else in them.
+
+**Named, not built (127-8):** a woman headman prints "the chief", and the crisis tables do not count her as the town's head. 7 births hold that case (C: 1 hamlet; V: 6 hamlets).
+
 ## 6. PENDING THE CHAIR'S RULINGS (not built)
 
 | old | proposed new | unit |
 |---|---|---|
-| "…, the dean, leads its clergy" (the card's stored title, 900 towns); "the bishop", "the hospitaller", "the reeve", "the granary reeve", "the peat-reeve" | "the senior priest(ess)", "the chief priest(ess)", "the keeper of the sick", "the overseer", "the granary keeper", "the peat-master" | U3 (STOPPED: the birth's ripple) |
 | Church Council; Ecclesiastical Council; Council of Aldermen (power names, 526 printed shapes in 45 towns) | Temple Council; High Temple Council; Council of Notables | U6b |
 | stored prose: "the sexton keeps the roll…", "the region's highest prelate", "the garrison chaplain", "Scores of parishes…", "Every parish served", "said by the parish priest", "A parishioner confessed…", "ecclesiastical courts", "Consecrated earth ringing the church", "A full council governs the city: aldermen, …" | the grave-keeper; the highest priest; the garrison priest; congregations; every quarter served; said by a priest; a worshipper; religious courts; …the house of worship; councillors | 127c (one birth pass, after 127 and 127b; its wording table to the chair first) |
 | the office roles: Alderman, Lord Alderman, Burgomaster (outside germanic), Lord Burgomaster, Doge, Reeve (role), Lord Mayor | the culture's own word where its row holds one (U12); the rest proposed in TABLE-127.md §5 (iv) | 127b (U12) |

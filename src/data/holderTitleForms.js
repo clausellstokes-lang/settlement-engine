@@ -11,7 +11,7 @@
  * (`faceOfRole`). Pure data, no draw.
  */
 
-/** face → { female?: string, male?: string } the holder's form. @type {Readonly<Record<string, Readonly<{ female?: string, male?: string }>>>} */
+/** face → { female?: string, male?: string, any?: string } the holder's form (`any`: a holder of either sex). @type {Readonly<Record<string, Readonly<{ female?: string, male?: string, any?: string }>>>} */
 export const HOLDER_TITLE_FORMS = Object.freeze({
   // a man's word, for a woman: the neutral word
   'the ferryman': Object.freeze({ female: 'the ferry keeper' }),
@@ -30,13 +30,23 @@ export const HOLDER_TITLE_FORMS = Object.freeze({
   'the alewife': Object.freeze({ male: 'the brewster' }),
   'the madam': Object.freeze({ male: 'the keeper of the house' }),
   'the district madam': Object.freeze({ male: 'the keeper of the houses' }),
+  // CULTURE-TRUE 127 (Q-F, the thirteenth chair's 127-2 of 2026-11-30, on the owner's "setting agnostic"): a face whose own word
+  // belongs to one faith (the dean, the bishop, the hospitaller) or one nation (the reeve's three) takes, for EVERY holder,
+  // the plain word for the office; `card.institution.title` keeps the registry face, so no key, matcher or table moves.
+  // Every card of these faces is born with a gender (C 900 + V 900: 1,620 cards, none without); `any` is a holder of either sex.
+  'the dean': Object.freeze({ male: 'the senior priest', female: 'the senior priestess' }),
+  'the bishop': Object.freeze({ male: 'the chief priest', female: 'the chief priestess' }),
+  'the hospitaller': Object.freeze({ any: 'the keeper of the sick' }),
+  'the reeve': Object.freeze({ any: 'the overseer' }),
+  'the granary reeve': Object.freeze({ any: 'the granary keeper' }),
+  'the peat-reeve': Object.freeze({ any: 'the peat-master' }),
 });
 
 /** The title a holder of `gender` bears for the face `title`. @param {unknown} title @param {unknown} gender @returns {any} */
 export function titleForHolder(title, gender) {
   if (typeof title !== 'string') return title;
   const forms = Object.hasOwn(HOLDER_TITLE_FORMS, title) ? HOLDER_TITLE_FORMS[title] : null;
-  const form = forms && (gender === 'female' ? forms.female : gender === 'male' ? forms.male : undefined);
+  const form = forms && (gender === 'female' ? forms.female ?? forms.any : gender === 'male' ? forms.male ?? forms.any : undefined);
   return form || title;
 }
 
@@ -51,7 +61,7 @@ export function faceOfRole(card) {
   const face = c?.institution?.title;
   if (typeof face !== 'string' || typeof role !== 'string' || role === face) return role;
   const forms = Object.hasOwn(HOLDER_TITLE_FORMS, face) ? HOLDER_TITLE_FORMS[face] : null;
-  return forms && (forms.female === role || forms.male === role) ? face : role;
+  return forms && (forms.female === role || forms.male === role || forms.any === role) ? face : role;
 }
 
 /**
@@ -65,7 +75,7 @@ export function faceOfTitle(card) {
   const face = c?.institution?.title;
   if (typeof face !== 'string' || typeof title !== 'string' || title === face) return title;
   const forms = Object.hasOwn(HOLDER_TITLE_FORMS, face) ? HOLDER_TITLE_FORMS[face] : null;
-  return forms && (forms.female === title || forms.male === title) ? face : title;
+  return forms && (forms.female === title || forms.male === title || forms.any === title) ? face : title;
 }
 
 /** CULTURE-TRUE 127's six faces (Q-F): the faces whose holder's form 127 writes for every holder. */
