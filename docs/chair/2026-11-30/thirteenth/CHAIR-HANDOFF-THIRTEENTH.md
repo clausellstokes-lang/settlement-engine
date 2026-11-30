@@ -1145,3 +1145,18 @@ SEATS ACTIVE: PERSON-RENAME 2, READER 124d (Fable, idle until its tip), PAGE-TRU
 (Opus max, idle until its tip), POWER-CASCADE. Closed today: READER LEDGER-LEAK 2, REBUILD 6 and 7, the shards.
 The git config was repaired at 18:15 by the owner's word. STILL ASKED OF THE OWNER: the ten-step permissions pack
 (steps 1, 2, 10); the repository's visibility; PR #74; the leak cure's merge.
+
+## 18:40 UTC: READER 124d's FINAL 2 (DOES NOT STAND, by one item); RULINGS K12-S10, K12-S11
+The reader on 8f3883ada (its branch 2be2a31be): everything it counted equals the builder's claims (put-back 262 of
+263; own edges 1,001 / 0; other people 0 / 0; 77 stale, 0 pointing at the namesake; births 1,800; sizes; the lazy
+split; ef023f007's anchored assertion a real witness; 55 mutants planted, 50 red) EXCEPT the AI copy (K12-S9).
+K12-S10: probe 17 (after P's bracket drop a goal keyed by id to the namesake Q does not follow Q's rename: 148 of
+150 goals, 83 towns; the line the same) is NAMED for the ids point, with TIP rule 3 and L2b corrected; the test
+holes N21, N9, V7 each closed by a test that kills the reader's mutant.
+THE BUILDER'S e0971b602 (K12-S9 cured in `src/lib/narrativeMutations.js`: the copy's card 0 differ after every
+act; 0 pointing at the namesake; no whole-word fallback) crossed K12-S10 and was NOT passed on: 1,010 leaves of
+the AI copy (247 people) keep the OLD bracketed name after the drop and a free name; the line's count is 0.
+K12-S11: K12-S6 applied to the copy: the copy's edge sentences move by the edge's own keys (`npc1Name`,
+`npc2Name`) where it holds the person and no namesake; a goal on the person's own card moves; no matcher by name,
+no whole-word fallback; the remainder counted by home, expected near the record's 77. Then ONE tip, four shards,
+the reader's delta.
