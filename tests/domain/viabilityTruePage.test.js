@@ -534,14 +534,22 @@ describe('S-D U2: the money lines of the high rungs stand down beside a place de
     expect(got.map(([id, ex], i) => [id, LINES[i][3].every((a) => ex.includes(a)), ex.includes('crisis: indebted')])).toEqual(LINES.map(([, k, v]) => [`${k}#${v}`, true, false]));
   });
   // [the slot's pool, the line it printed at the merged tree, the town (it owes, or has nothing laid by)]
+  // RE-POINTED BY MEANING (THE SURVEY'S JOIN, the twelfth chair's ruling A as widened at 00:55 UTC, K2-7's method): under point 124's id
+  // key (52d8d175a) nine of these towns no longer drew the line at all, so `d !== line` held by itself (the survey reader's mutants).
+  // Each now stands on a town of the 1,800 (C and V, every size, 0..149, scanned on the join) where the UNCURED line IS drawn: its
+  // mutant (the line's U2 cure taken off: `no place debt`, and `no nothing laid by` where U2 excluded both) reds the case, and it is
+  // green with the cure on. C1 v2 dp-thorp-113 -> dp-village-94; C1 v7 dp-village-21 -> dp-thorp-17; PROSPEROUS v1 dp-thorp-143 ->
+  // dp-thorp-5; v3 dp-thorp-14 -> dp-thorp-17 (v3 at dp-village-94 already bites); v5 dp-thorp-113 -> dp-village-94; v7 dp-village-27
+  // -> dp-village-94; WEALTHY v1 V dp-city-126 -> V dp-metropolis-121; v3 V dp-hamlet-130 -> V dp-hamlet-118, V dp-village-133 ->
+  // V dp-village-138.
   const MOVED = /** @type {const} */ ([
-    [/^DS-ECO-1::/, `${C1}#2`, 'C:dp-thorp-113'], [/^DS-ECO-1::/, `${C1}#7`, 'C:dp-village-21'],
-    [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#1', 'C:dp-thorp-143'], [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#3', 'C:dp-thorp-14'],
-    [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#5', 'C:dp-thorp-113'], [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#7', 'C:dp-village-27'],
+    [/^DS-ECO-1::/, `${C1}#2`, 'C:dp-village-94'], [/^DS-ECO-1::/, `${C1}#7`, 'C:dp-thorp-17'],
+    [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#1', 'C:dp-thorp-5'], [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#3', 'C:dp-thorp-17'],
+    [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#5', 'C:dp-village-94'], [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#7', 'C:dp-village-94'],
     // S-E-6 (the chair's ruling of 19:55 UTC on the reader's ruling-check): PROSPEROUS v3 and WEALTHY v1 beside a debt in force (C 2,
     // V 1). Built in U2 (4ff4979d7) before the ruling, so this case lands GREEN: the place-debt side of PROSPEROUS v3 at C dp-village-94.
     [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#3', 'C:dp-village-94'],
-    [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#1', 'V:dp-city-126'], [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#3', 'V:dp-hamlet-130'], [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#3', 'V:dp-village-133'],
+    [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#1', 'V:dp-metropolis-121'], [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#3', 'V:dp-hamlet-118'], [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#3', 'V:dp-village-138'],
   ]);
   for (const [slot, line, key] of MOVED) {
     test(`${key}: ${line} no longer prints beside the fact that rules it out, and the tile is not empty`, () => {
