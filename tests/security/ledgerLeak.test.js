@@ -481,3 +481,118 @@ describe('LL-13 (6g): a house hidden whole by a DECLARED FACET goes whole, decid
     expect(names(atRest(s))).toEqual(['Granary', 'The Quiet Ledger']);
   });
 });
+
+describe('6m (m2): the arms no test held (the cure\'s reader\'s survivors R29, R28, R33, R34, R21, R31)', () => {
+  // THE EQUIVALENT MUTANTS of the same run (each one line of why; no arm is owed for them):
+  //   R05  the carry runs after the bare walk: the walk bares ledgers and the carry reads only the
+  //        canonical FIELDS, never a ledger, so the order changes no byte.
+  //   R07  an empty id matches: no generator writes an empty person id, and `onlyMatch` on '' then
+  //        meets several or none, which carries nothing either way.
+  //   R12  the stressors copy matched by the first crisis of its type: a born record holds one crisis
+  //        per type (two of one type never stored), so first and only are the same record.
+  //   R15  the clamp only under mode snapshot: `clampShareMode` keeps a snapshot copy only when the
+  //        mode is snapshot, so a held copy under any other mode is already dropped on read.
+  //   Q03  SQL: an entry with the empty path kept: `#> '{}'` answers the whole document, which is
+  //        never null, and no client writes the empty path; the clause is a second belt.
+  //   Q07  SQL: a NULL switch read as on: `gallery_share_dm` is `not null default false`.
+  //   Q16  SQL: 204's dossier function without `and s.is_public = true`: it joins
+  //        `_gallery_public_tile_rows()`, which filters `is_public` itself (the reader's b4 executed it).
+  //   D07  6d's early return (nothing hidden): with every entry shown the label over the shown houses
+  //        IS the label over all of them, so no row is withheld either way.
+  const atRest = (s) => { const pub = toPublicSafe(s); return applyVeil(pub, resolveVeil(defaultVeilFor(pub), [])); };
+  const opened = (s) => {
+    const pub = toPublicSafe(s);
+    const open = defaultVeilFor(pub).filter(d => d.address.startsWith('card:institution:')).map(d => ({ address: d.address, hidden: false }));
+    return applyVeil(pub, resolveVeil(defaultVeilFor(pub), open));
+  };
+
+  // R29: the town where the name LESS ITS TIER is the only thing that names the hidden house
+  // (no other hidden house the role names), so LL-11's tier-less form is what withholds it.
+  const guildTown = () => ({
+    name: 'X', tier: 'city',
+    institutions: [{ name: "Thieves' guild (powerful)", category: 'criminal' }, { name: 'Granary', category: 'economy' }],
+    npcs: [{ id: 'm', name: 'Mara', role: "Thieves' Guild Master" }, { id: 'g', name: 'Gil', role: 'Granary keeper' }],
+    factions: [{ name: 'F', members: [{ id: 'm', name: 'Mara', role: "Thieves' Guild Master" }] }],
+    relationships: [{ npc1Id: 'm', npc2Id: 'g', npc1Role: "Thieves' Guild Master", npc2Role: 'Granary keeper' }],
+    stress: { type: 'famine', cast: { levers: [{ institution: "Thieves' guild", holderId: 'm' }, { institution: 'Granary' }] } },
+    // R28: the `stressors` twin of the levers
+    stressors: [{ type: 'famine', cast: { levers: [{ institution: "Thieves' guild (powerful)" }, { institution: 'Granary' }] } }],
+  });
+
+  it("R29: LL-11 withholds a role and a lever that name the hidden house LESS ITS TIER (\"Thieves' Guild Master\"), and nothing else names it", () => {
+    const pub = toPublicSafe(guildTown());
+    expect(pub.npcs[0].role).toBe("Thieves' Guild Master");
+    // anchored: the line above shows the people served; the full name with its tier is in none of them, so only the tier-less form can withhold
+    expect(JSON.stringify(pub.npcs)).not.toContain("(powerful)");
+    const out = atRest(guildTown());
+    expect(out.npcs.map(n => n.role)).toEqual([undefined, 'Granary keeper']);
+    expect(out.factions[0].members[0].role).toBeUndefined();
+    expect(out.relationships[0].npc1Role).toBeUndefined();
+    expect(out.relationships[0].npc2Role).toBe('Granary keeper');
+    expect(out.stress.cast.levers).toEqual([{ holderId: 'm' }, { institution: 'Granary' }]);
+  });
+
+  it('R29, the other direction: the house opened by the DM, the role and the lever are served again', () => {
+    const out = opened(guildTown());
+    expect(out.npcs[0].role).toBe("Thieves' Guild Master");
+    expect(out.relationships[0].npc1Role).toBe("Thieves' Guild Master");
+    expect(out.stress.cast.levers[0].institution).toBe("Thieves' guild");
+  });
+
+  it('R28: LL-11 on the `stressors` twin of the levers: withheld at rest, served when opened', () => {
+    expect(toPublicSafe(guildTown()).stressors[0].cast.levers[0].institution).toBe("Thieves' guild (powerful)");
+    // anchored: the line above shows the lever served before the veil
+    expect(atRest(guildTown()).stressors[0].cast.levers).toEqual([{}, { institution: 'Granary' }]);
+    expect(opened(guildTown()).stressors[0].cast.levers[0].institution).toBe("Thieves' guild (powerful)");
+  });
+
+  it('R33 and R34: the two readers answer a BARE record (as served) by its field, exactly as the whole record', () => {
+    const powers = { factions: [{ faction: 'Crown', power: 50 }, { faction: 'Merchant Guilds', power: 30 }] };
+    const bareBacks = { powerStructure: powers, institutions: [{ name: 'Mill', backs: 'Merchant Guilds', _userEdits: { backs: {} } }] };
+    const wholeBacks = { powerStructure: powers, institutions: [{ name: 'Mill', backs: 'Merchant Guilds', _userEdits: { backs: { value: 'Merchant Guilds', originalValue: 'Crown', editedAt: 't' } } }] };
+    const want = [['Mill', [{ faction: 'Merchant Guilds', basis: 'authored', why: 'Named by you', share: 1, weight: 1 }]]];
+    expect([...houseBacksOf(bareBacks)]).toEqual(want);
+    expect([...houseBacksOf(wholeBacks)]).toEqual(want);
+    const town = { npcs: [{ id: 'n1', name: 'Ana' }], institutions: [] };
+    const bareCast = { type: 'famine', cast: { roles: [] }, castRoles: 'lever=npc:n1', _userEdits: { castRoles: {} } };
+    const wholeCast = { ...bareCast, _userEdits: { castRoles: { value: 'lever=npc:n1', originalValue: '', editedAt: 't' } } };
+    for (const entry of [bareCast, wholeCast]) {
+      const { cast, edited } = effectiveCastOf(town, entry);
+      expect(edited).toBe(true);
+      expect(cast.roles.map(r => [r.role, r.kind, r.id, r.name])).toEqual([['lever', 'npc', 'n1', 'Ana']]);
+    }
+  });
+
+  it("R21: LL-8 withholds `prominentRelationship.full` when it alone holds a closed tie's tension", () => {
+    const s = {
+      name: 'X', tier: 'town',
+      relationships: [{ npc1Id: 'a', npc2Id: 'b', type: 'rivals', tension: 'Ana owes Bo a debt she cannot pay.' }],
+      prominentRelationship: { phrasing: 'A quiet pair.', tension: 'They nod in the street.', full: 'Rivals: Ana owes Bo a debt she cannot pay.' },
+      npcs: [{ id: 'a', name: 'Ana' }, { id: 'b', name: 'Bo' }],
+    };
+    const pub = toPublicSafe(s);
+    const out = applyVeil(pub, resolveVeil([], [{ address: 'field:relationship:relationship.a-b-rivals:tension', hidden: true }]));
+    expect(out.relationships[0].tension).toBeUndefined();
+    expect(pub.prominentRelationship.full).toMatch(/debt she cannot pay/);
+    // anchored: the line above shows the composed copy served before the eye closed
+    expect(out.prominentRelationship.full).toBeUndefined();
+    expect(out.prominentRelationship.phrasing).toBe('A quiet pair.');
+    expect(out.prominentRelationship.tension).toBe('They nod in the street.');
+  });
+
+  it("R31: a chain a shown house keeps loses every OTHER key that names the hidden house, and keeps the rest", () => {
+    const s = {
+      name: 'X', tier: 'city',
+      institutions: [{ name: 'Smuggling network', category: 'criminal' }, { name: "Fisher's landing", category: 'economy' }],
+      economicState: { activeChains: [{
+        label: 'Mixed trade', processingInstitutions: ["Fisher's landing", 'Smuggling network'],
+        desc: 'Run through the Smuggling network at night.', steps: ['Smuggling network docks', 'The quay'], status: 'running',
+      }] },
+    };
+    const chain = atRest(s).economicState.activeChains[0];
+    expect(JSON.stringify(toPublicSafe(s).economicState.activeChains[0])).toMatch(/Run through the Smuggling network/);
+    // anchored: the line above shows the chain's description served before the veil
+    expect(chain).toEqual({ label: 'Mixed trade', processingInstitutions: ["Fisher's landing"], steps: ['The quay'], status: 'running' });
+    expect(opened(s).economicState.activeChains[0]).toEqual(toPublicSafe(s).economicState.activeChains[0]);
+  });
+});
