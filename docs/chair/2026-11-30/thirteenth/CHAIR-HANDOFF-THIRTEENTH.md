@@ -462,3 +462,22 @@ SEAT: 127b's builder. NEXT LANDING: 124b.
   its own unit** (124e now holds: the cascade into criminalInstitutions / incomeSources.source / relationships.tension with
   the leak's cross test; the voices' power card id on a rename-stable key (K8-16); this doubling). UNVERIFIED: whether
   production's code (master) has the same doubling: 124e's builder measures master too; if so it is told to the owner.
+- 11:54 UTC on 2026-11-30: **READER LEDGER-LEAK 2's INTERIM (notes cf61ed504): NO STOPPER BEYOND S1 (LL-12); THE CORE HOLDS, by its own
+  births, rows and roads.** 96 edited towns, 13,896 plants: every default client channel 0 originals and 0 dates; the
+  owner's record, Revert, `full: true` and the DM share equal to master 96 of 96. 96 TRUE LEGACY saves (four historical
+  generators, May to October): unedited byte-equal, edited 0 originals, SQL = client 192 of 192. Master's chain under PGlite
+  with Supabase's default privileges, rows written AS THE OWNER through RLS and `publish_settlement`: at 203 the switch-off
+  row answers anon 208 secrets and 1,098 originals (10 towns); after 204 every non-DM answer (dossier, overrides, import,
+  party link, 140 map members) is bare, = the client; the backfill 50 rows, a second run 0. 204 moves three bodies and adds
+  seven helpers, nothing else; its `@rollback` note EXECUTED (the catalogue back to 203 but two comments). The curate "Done"
+  road through the hook, by the real screen: clamped (master sends 2 secrets). 1,200 hostile records: 0 secrets.
+  **RULED, to the builder after 6d:** 6e: "Refresh snapshot now" with the switch ticked and not saved stores a DM-wide copy
+  under an OFF row (cure = master; only 204's read keeps anon out): cured on the client if small, else named. 6f (notes):
+  **OWNER-REQUEST's step 2 query (b) RAISES in strict mode on any ordinary frozen copy** (corrected to the lax form; both
+  queries run under PGlite before they are written down); "two generated fields" are at least four (`npcs[].title` 124 of
+  300 towns, `history.siegeNarrative` 34); a warning that a deploy WITHOUT migration 204 leaves stored DM-wide copies
+  readable; the verdicts on the builder's calls ((i) a false positive, CONFIRMED; (ii) acceptable); 6w's text gains the
+  pinned `search_path`. ASKED OF THE READER: is there any ORDER of the owner's steps in which a reader is worse off than
+  today, even for minutes (new client on old functions; an old cached client on new functions).
+- 11:54 UTC on 2026-11-30: READER 124d closed its two open runs: the edit-corpus ratchet's three reds are the line's (same titles and
+  messages); the Foundry zip after a store rename: the old full name 20 to 0, the later mention and stopper 1 print there too.
