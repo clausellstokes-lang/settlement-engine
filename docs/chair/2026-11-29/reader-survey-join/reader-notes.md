@@ -19,7 +19,33 @@ are owed, none of which moves a page:
 NOTES (no ruling needed unless the chair wants one): the lighting census's three newly parked files are FINAL's and unnamed in the
 TIP; the `own` rule ignores polarity (one row of two atoms); my one `--no-verify` scratch commit (local, never pushed).
 
-## "JOIN TIP? cc98b5598" (judged 02:04 to 02:26 UTC on 2026-11-30 by `date -u`): THE JOIN STANDS
+## THE FINAL ON df4a0d3b9 (judged 02:30 to 02:43 UTC on 2026-11-30 by `date -u`): THE JOIN STANDS
+
+THE CHAIR (01:59, chair aefbe1dab; it reached this seat at 02:30, after the FINAL on cc98b5598 below was sent, which the seat
+told the chair at 02:31): judge df4a0d3b9, which supersedes cc98b5598; the "KEPT" note on the atom line is VOID; the line is out
+(2c458a1c7). df4a0d3b9: line 45e4e1f93 and E 756a5bd6e ancestors (CONFIRMED); 12 files, +393 / -24 against E; its source equals
+02d22234d's (0 diff lines in src and scripts); its dailyLifeAtoms equals 02d22234d's byte for byte. All on scratch trees K and K2
+at df4a0d3b9, every file restored and cmp-checked, `git status` clean after:
+- A (CONFIRMED, 02:31 to 02:40, `mut/results-K.tsv`): 26 OF 26 ON THE TIP ITSELF, every clean run green, every mutant red: the
+  EDGE, S-B-4 x3, U2-b x4 (both ways), U3, corpusEco r2r-thorp-23 (`market` off) and r2s-indebted-city-120 (`no place debt` off),
+  the guard's v8 at r2r-town-42, and S-D U2's ten MOVED cases at TABLE's towns (as listed above).
+- THE corpusEco RE-POINTS, THE OLD TOWNS (CONFIRMED, `ceg-old/results.tsv`, 02:33 to 02:36; the rows planted back in scratch at
+  what they draw on the join): r2s-indebted-city-38 (prints 6) is green clean and STAYS GREEN with v1's `no place debt` off, and
+  with BOTH of v1's marks off (so the key, not the second mark, empties it); r2r-thorp-17 (prints 2) stays green with v6's
+  `market` off. The mutants survive there and red at the new towns: the moves are by meaning.
+- E (CONFIRMED, `rs/run-mutE3.sh K2`, 02:31): clean 25/25; (b) RED; the gate unrouted RED; unrouted + (c) RED; the unstripped floor
+  reader + (b) RED. THE SURVIVORS: (c) alone GREEN, because the gate is routed off `factsOf`'s getter (its routing is what the
+  unrouted mutant reds); the unstripped floor reader alone GREEN, because the reader reads `type`, a floor field, so the strip is
+  unobservable until a reader reads a hidden field, and then the share and veiled plants red it (+ (b): red).
+- THE NINE FILES, EACH ALONE (CONFIRMED, 02:36 to 02:41): all green (64, 51, 137, 73, 25, 9, 39, 16, 2). The 57 test-tree walkers
+  (02:41 to 02:42): 51 files, 813 tests, green.
+- AT df4a0d3b9's SOURCE (02d22234d's, CONFIRMED earlier): Daily Life byte-same on 1,800 (owner, default share, all-hidden share);
+  the 499-file sweep's reds all the line's (four in tests/lint, readerShapeResolver the fourth, plus the owner's data contract);
+  observed-shape 2197 exact, output identical to d096fb351's.
+- NOT CHECKED: as below (the whole suite; births and the page census at the tip, PLAUSIBLE by the view-time scope; TABLE's U3
+  scan; the typecheck ratchets on the tip).
+
+## "JOIN TIP? cc98b5598" (judged 02:04 to 02:26 UTC on 2026-11-30 by `date -u`): THE JOIN STANDS (SUPERSEDED by df4a0d3b9 above)
 
 THE CHAIR (01:53, chair 7680e3413): judge cc98b5598 (line 45e4e1f93 and E 756a5bd6e ancestors, CONFIRMED by `git merge-base
 --is-ancestor`; 12 files, +387 / -24 against E). Its source equals 02d22234d's (`git diff 02d22234d cc98b5598 -- src scripts`
