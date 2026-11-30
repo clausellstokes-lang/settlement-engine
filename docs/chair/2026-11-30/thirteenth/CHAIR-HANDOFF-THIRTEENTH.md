@@ -739,3 +739,12 @@ SEATS: seven child seats active and four shard helpers; the leak builders run in
   gallery (only the named window); what breaks every read is undoing 204 with the helpers dropped before the three old
   bodies are re-applied. And 6h is NOT revertable by one commit: its revert reds the lighting census, which every later unit
   refreezes: the recipe is "revert, then refreeze the census by its door", proven on the final tip.
+- 13:50 UTC on 2026-11-30: **A FINDING OUTSIDE THE LEAK WAS PUT TO THE OWNER DIRECTLY, IN HIS CHAT, AT 13:52 UTC, WITH A READ-ONLY CHECK AND A
+  ONE-LINE STEP FOR HIS HAND. ITS DETAILS ARE DELIBERATELY NOT IN THIS RECORD: THIS REPOSITORY IS PUBLIC** (checked by the
+  chair through the API: visibility public; told to the owner, with the advice to make it private until the cures are
+  deployed). A successor asks the owner in chat what it was before touching it; the seat that found it holds its evidence
+  in its own container and pushes none of it. Its fix is built locally and pushed only on the owner's word that production
+  is closed.
+- 13:50 UTC on 2026-11-30: LAND124B 4/4 in (bac1b7d1b: 18 failing of 12,177). **Shards 1, 3 and 4 compared by the chair with the line's own 60
+  (LANDVOICES): 56 failing rows, every name in the 60, every message equal (the first 300 characters); none new.** 2/4 is
+  still running.
