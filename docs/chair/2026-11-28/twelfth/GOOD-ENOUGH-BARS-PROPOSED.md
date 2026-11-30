@@ -35,3 +35,16 @@
 (i) The masked window bar (b) as written fails everywhere, and "add variants to the top 20" would remove only about 5% of masked repeats. That lever was over-rated and is WITHDRAWN as the main plan.
 (ii) Masking overstates what a DM notices: a slotted line with a different name does not read the same. The bar that matters is **verbatim** repeats; measure (5) has been asked for.
 (iii) Two cheap levers that couple no towns: a **within-town no-repeat guard** (a page repeating itself is a defect, a repair rather than new capability), and **own-fact slots in the slotless hook lines**. Both await measures (6) and (7) before any build is proposed. Any build moves births and goldens, which are the owner's to sign.
+
+## MEASURED AGAIN 04:31 UTC on 2026-11-30 (SAMENESS-MEASURE 2, c01d7d08d; CONFIRMED on the same births and seed)
+- **Word-for-word repeats in a 10-town window:** every window has them; the mean is 318.6 (C) and 284.6 (V). **95% of them come from SLOTLESS templates** (71% of signature templates carry no slot, and they make 73% of signature printings). **Plot hooks** are 19 to 20 of the top 20 verbatim sentences, each repeating in 90 to 99.6% of windows.
+- **Within a town, CORRECTING the chair's 04:2x statement to the owner** ("about 1 in 3 towns prints one of its signature lines twice, such as the same hook or the same secret given to two people"): **plot hooks and secrets are NEVER doubled in a town (0%; both are guarded).** The within-town repeats are mostly:
+  - NPC goal WORDING, with different names in each: rotated by design under GR1, so it is ruled design and not a fault;
+  - the Overview's tension line, echoed by design;
+  - a badge label the rule mis-classed.
+  **The one true within-town defect:** the "How they deal" line, word for word in 9.3% (C) and 7.2% (V) of towns, has no guard (npcData.js :: dealingLineFor, a fixed lookup; called from npcGenerator.js :: pickTitle).
+- **The chair's reading, revised:** the sameness that matters is **slotless plot hooks repeating across a campaign**. The cheap repair is a town-scoped guard on the "How they deal" line. The real lever is **own-fact slots in the plot hooks** (and in the NPC voice and secret lines), or the AI enhancer's rewrite. Hooks are prose coupled to data, so slotting them is a design job first: what each hook may truly name.
+**PROPOSED to the owner, not started:**
+(1) the "How they deal" guard (a repair);
+(2) a design seat, with no build, for slotting the plot hooks.
+Both come after the current landings, and their place in his order (Point 125, the IDs, the cold read, the share veil) is his to set.
