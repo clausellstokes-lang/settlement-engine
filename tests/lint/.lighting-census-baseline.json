@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "55d2f0462b28845f63b18a544c9bb7c7c7de2001",
-  "measuredBy": "RENAME-BUILD (point 124 join, K1b-7)",
-  "date": "2026-11-28",
-  "note": "K1b-7: the two files K1b-1 (a) parked (looped its) are unrolled into literal cases and credited again (parked 511 -> 509); with K2-9 four new cases in tests/domain/townRename.test.js",
-  "files": 3834,
-  "parked": 509,
-  "credited": 3325,
-  "titles": 32201,
-  "suiteTitles": 8964
+  "measuredAtSha": "62f17eee976ff799d73003450279e5f129a5fa0f",
+  "measuredBy": "VOICES-ENGINE (voices-join)",
+  "date": "2026-11-30",
+  "note": "voices-join: the voices delta test files and titles over the line (the line side given by the merge)",
+  "files": 3854,
+  "parked": 516,
+  "credited": 3338,
+  "titles": 32281,
+  "suiteTitles": 9003
 }
