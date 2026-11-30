@@ -153,7 +153,7 @@ export function PowerStructure({ settlement, narrativeMode, vm, stateProse, prim
         POWERS
       </Text>
       {p.factions.map((f, i) => (
-        <FactionCard key={`f-${i}`} faction={f} index={i} entityIndex={index} voices={voices} />
+        <FactionCard key={`f-${i}`} faction={f} index={i} entityIndex={index} voices={voices} settlement={settlement} />
       ))}
 
       {/* Current tensions and active conflicts print in the History and Relationships
@@ -213,7 +213,7 @@ function RuleAndSuccession({ lineage, occupied }) {
   );
 }
 
-function FactionCard({ faction, index, entityIndex, voices = null }) {
+function FactionCard({ faction, index, entityIndex, voices = null, settlement = null }) {
   const f = faction;
   const accent = factionColors[f.category] || (f.isGoverning ? palette.gold : palette.muted);
   // Phase-D: this card is the anchor TARGET for any faction id reference.
@@ -271,7 +271,7 @@ function FactionCard({ faction, index, entityIndex, voices = null }) {
         />
       )}
       {/* THE CARD'S ONE QUOTE (S-G1), as the screen's roster row carries it */}
-      <CardVoice quotes={voices} kind="power" id={powerCardId(f.name)} />
+      <CardVoice quotes={voices} kind="power" id={powerCardId(f.name, settlement)} />
       {f.modifiers?.length > 0 && (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 3, marginTop: 3 }}>
           {f.modifiers.map((m, mi) => (

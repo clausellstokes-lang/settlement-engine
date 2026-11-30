@@ -12,13 +12,10 @@
  * (ruling 5): the surfaces read this one list.
  *
  * STABLE IDS (ruling 7): a person `npc.id`; the crisis `crisis.<type>` (its page section's own id); an institution its
- * catalogue id where it has one, else its name; a power its roster key (`factionIdFromName`); a tension its `type`; a
- * tradition its stored `rec.id` once the town is lit, else its element and act. A DM's rename of a custom house with no
- * catalogue id re-deals that one card's quote. A RENAME OF A POWER IS NOT ONE CARD (the chair's ruling V-8 (5)): measured by
- * the readers with the product's rename writer, the ruling power renamed moves the page in 425 of C's 900 towns (V 406),
- * and ANOTHER card's quote in 160 (V 151). THE CAUSE: a power card's key is read from the power's NAME (`powerCardId`), so
- * every pick keyed on it is re-dealt; the `{seat}` fill alone changes the words of 14 | 22 quotes and moves no card. The cure,
- * a rename-stable key for a power's card, is a unit AFTER point 124b; nothing is built (READER VOICES 3's figures, 6d8ce6472).
+ * catalogue id where it has one, else its name; a power its BORN POSITION in the roster (`powerCardId(name, settlement)`,
+ * point 124e U3: a rename no longer re-deals its card, nor another card through it); a tension its `type`; a tradition its
+ * stored `rec.id` once the town is lit, else its element and act. A DM's rename of a custom house with no catalogue id
+ * re-deals that one card's quote. The `{seat}` fill changes the words of a quote that names the renamed power, never its card.
  *
  * THE WEIGHT (VOICES-CARDS' C-weight table, the owner's to sign with the numbers): `WEIGHTY` below, one predicate a kind.
  * Everything else is lesser. NAMED FOR THE CHAIR: C's institution row also counts an Impaired house weighty; the chain
@@ -304,7 +301,7 @@ export function cardsOf(settlement, options = {}) {
   for (const r of strata.roster) {
     const name = str(r.name);
     if (!name) continue;
-    const id = powerCardId(name);
+    const id = powerCardId(name, s);
     const isRuler = r.powerRole === 'ruler';
     // V-9 (10): the row named by the seat (`seatOf`) is the governing body: of the seat as the ruler's own row is
     const isSeat = isRuler || seatNames.has(name);
