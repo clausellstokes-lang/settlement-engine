@@ -224,3 +224,15 @@ Each seat's start prompt is its session's first message (`list_events` on the se
   person's bare base and a leaf does not say by id whom it means, nothing moves; a DM-typed power or house name is never
   rewritten by a person's rename. Red first on the four acts; a mutant per form. ASKED OF THE READER AS A RUN: whether the
   LANDED town rule (point 124) has the same hole (a power's article form; a new town name that holds the old).
+
+## THE CHECK-IN AT 10:02 UTC on 2026-11-30
+| lane | tip on origin | state |
+|---|---|---|
+| VOICES | e35d9ec12 | all five lines built; READER VOICES 4 (notes 2e904f827) planting on the tip, lint and extra mutants running; the FINAL next |
+| 124b | 1bc22278d | K8-13 cured (15752960f); the inventory rows, the re-scan, the order probe and births at the new tip owed; then "LAND TIP?" |
+| READER 124b 2 | 91b09b12e | the stopper sent and ruled; its unseated-house probe and R4 sample running; INTERIM next |
+| 124d | ae0488ccc | DOES NOT STAND: K12-S1 and K12-S2 being cured by PERSON-RENAME 2 (reproducing first) |
+| READER 124d | NOT YET ON ORIGIN | two stoppers sent; its measure running; its notes' first push owed |
+| 128 | 173b9a42f | the base measure whole done 09:01 (party-placing line on the owner's page in 283 | 324 of 900 towns; the players' trust grade's band differs from the owner's in 443 | 253); U2's run in flight, then U1, U4 |
+| 127 | a075cff66 | the census running; the table not yet sent |
+| LEAK | local 5f3015f1c (NOT on origin) | the whole check run directly since 09:32, in the test ratchet; the branch and tree untouched so far |
