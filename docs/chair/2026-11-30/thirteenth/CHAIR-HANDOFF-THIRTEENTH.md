@@ -798,3 +798,14 @@ SEATS: seven child seats active and four shard helpers; the leak builders run in
   asked where U1, U2, U4 stand (its table was expected about 13:30).
 - CI ON THIS LANDING: to be read by job name at the next check-in. NEXT LANDINGS: 124d (the split, the merge, its reader's
   second FINAL, shards); 128; 127; the leak cure is the owner's merge.
+- 14:26 UTC on 2026-11-30: **6i AND 6m BUILT: THE LEAK TIP ON ORIGIN IS 95ec470b3** (LEDGER-LEAK REBUILD 5; its account, by its execution on 572
+  births). 6i (53076bb24): criminal income rows served at rest 62 to 0 (the 3 beside a visible power included: the block's
+  own words are "the black-market capture share"); pages quoting the hidden capture figure 62 to 0; the mixed case with
+  the block open: 147 served and 107 telling of a fully hidden flag before, 40 served and 0 telling after; every resting
+  page equals the earlier page less exactly its criminal rows (the rows left sum to 70 to 95%); everything opened, full,
+  the DM share and births equal to master; red first 9 of 26; 7 of 7 mutants. m1 (a0a418fbc): curate "Done" clamps by the
+  SAVED switch; the line 6e rested on now says what it carries and is pinned by a screen test. m2 (b858427ef): the reader's
+  six untested arms each red; five equivalents by run. Gates green at the tip (lint 3,024; joins 417; security 1,910 + 1
+  skipped; ops; docs; both typechecks; observed-shape; migration head; eslint). 6i's road cases live in their own file
+  (deleted if 6h is reverted). NOT CHECKED: the rendered page after 6i. **LEDGER-LEAK REBUILD 6** (inside this session)
+  builds 6k, 6f, 6s from `UNITS-REMAINING.md`; the reader judges 6i and 6m on 95ec470b3.
