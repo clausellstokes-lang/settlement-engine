@@ -131,7 +131,7 @@ export function familiesNamedBy(name) {
  * `data/cultureOfficeTitles.js :: officeFamilyOfForm`), `pairs` (`pairLicense` for each holder kind), `crown`, `household`,
  * `order`, `war` and `faith` (the label patterns of `seat/formPatterns.js`). `crown` and `household` stand for one born form each,
  * and travel (the chair's condition (4): the born shared page prints what they decide).
- * @typedef {{ row: string|null, family: string|null, pairs?: Record<string, string>, crown?: boolean, household?: boolean, order?: string, war?: string, faith?: { law: number, mandate: string, rule: string } }} SeatForm
+ * @typedef {{ row: string|null, family: string|null, pairs?: Record<string, string>, crown?: boolean, household?: boolean, order?: string, war?: string, faith?: { law: string, mandate: string, rule: string } }} SeatForm
  */
 
 /**
@@ -194,7 +194,10 @@ export function kindFromName(name, at) {
   else if (at.archetype) kind.archetype = at.archetype;
   if (at.governing && at.office) kind.office = [...at.office];
   // R2 (20:17 UTC): the seat's form, as classes, on the governing power alone
-  if (at.governing && at.form) kind.form = /** @type {SeatForm} */ (JSON.parse(JSON.stringify(at.form)));
+  if (at.governing && at.form) {
+    const f = at.form;
+    kind.form = { ...f, ...(f.pairs ? { pairs: { ...f.pairs } } : {}), ...(f.faith ? { faith: { ...f.faith } } : {}) };
+  }
   // K3-2 (4): three verdicts more, each the OLD name's answer under its classifier's own words
   // K3-2 (7) (06:17 UTC): the creditor is owner-only; R3 (about 19:35 UTC) withdrew dmOccupier: the born shared page states the
   // occupier's nature by its name (governanceAccount.js), so the verdict travels
