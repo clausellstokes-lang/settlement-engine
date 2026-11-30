@@ -312,7 +312,7 @@ export function holderOf(settlement, options) {
   if (!NO_SEAT_KIND.includes(officeKind)) {
     const same = factions
       .filter((f) => !!f && f !== governing && !isVeiledRow(f) && contestKindOf(f) === officeKind)
-      .sort((a, b) => (num(b.power) - num(a.power)) || (nameOf(a) < nameOf(b) ? -1 : nameOf(a) > nameOf(b) ? 1 : 0));
+      .sort((a, b) => (num(b.power) - num(a.power)) || (factions.indexOf(a) - factions.indexOf(b))); // READER 124b's stopper 2: born position, never the name
     if (same.length) return answer('R3', same[0]);
   }
 
