@@ -660,3 +660,17 @@ SEATS: seven active. WAITING FOR A SEAT: 127b's builder; 124e's (after 124b land
   at the branch's true end. (3) "Published or not" on a campaign share is the share's meaning, under-told: one sentence on
   the share's option and a line in the note. **THE OWNER's VETO LIST GAINS TWO NEW SENTENCES ON THE SHARE SCREEN** (the
   party link's; the campaign share's), as they ship, in OWNER-REQUEST.md.
+- 13:16 UTC on 2026-11-30: **THE LEAK READER's LIST IS WHOLE; unit 6m ruled.** MUTANTS: at f0bbb6b49 the builder's 60 of 60 killed, each by
+  an assertion; at bff347e11 6d's 17 of 18 (one equivalent); of the reader's own 64, 20 survive (7 equivalent; 4 held by
+  its probes). 6g CURES its find (12 of 12 off the page; opened, back). 6e CURES the refresh road (2 secrets to 0) BUT
+  **ITS SIBLING IS MISSED: `handleCurateDone` still clamps by the UNSAVED tick** (the row off, a DM-wide copy held, the
+  box ticked, "Done": 2 secrets kept), and 6e rests on one line its own comment calls cache hygiene. **RULED (m1): the
+  curate "Done" road clamps by the SAVED switch; that line pinned or the hook holds the saved switch itself.** (m2) the arms
+  no test holds each get a case: LL-11's name less its rank (the current arm proves nothing: its town already hides the
+  house), LL-11 on levers, the two readers on a bare record, `prominentRelationship.full`, a kept chain's other keys.
+  **FOR OWNER-REQUEST (6f), EXECUTED BY THE READER:** setting appliedHead to 204 alone reds `architectureFreshness`
+  (`docs/CURRENT_STATE.md` moves in the same NEW commit); "6c or 7a can be left out" is untrue since the bundle commit;
+  master must not be pushed from a local checkout through its hook before pull request #74; there is no undo by order
+  (204's `@rollback` works as written; the site rolled back alone breaks every gallery read); query (a) counts no live
+  share (the larger count is on the row's own `data`). The chair's bundle commit: RIGHT, by the reader (87 of 87; the
+  seed code in the bundles is dead). The leak builder's queue: 6h, 6i, 6m, 6k, 6f, 6s.
