@@ -19,6 +19,58 @@ are owed, none of which moves a page:
 NOTES (no ruling needed unless the chair wants one): the lighting census's three newly parked files are FINAL's and unnamed in the
 TIP; the `own` rule ignores polarity (one row of two atoms); my one `--no-verify` scratch commit (local, never pushed).
 
+## THE WORD SUSPENDED BY THE WHOLE SUITE: THE 19 NEW REDS, ATTRIBUTED (written 00:21 UTC on 2026-11-30 by `date -u`)
+
+THE CHAIR (23:56 UTC): four shards on 756a5bd6e found 19 failing tests outside the line's own 60
+(`lane/shard-landsurvey-{1..4}of4-2026-11-27`, `docs/chair/2026-11-27/eleventh/shards/LANDSURVEY/`; 79 failures in all). The whole
+suite was in this seat's NOT CHECKED list, and that is where the faults were.
+
+THE MATRIX (CONFIRMED: each of the nine files ALONE, `sh scripts/gate-tail.sh npx vitest run <file>`, on six trees: L 45e4e1f93,
+T b232f0dfc, F 6c277c089, LT = L + TABLE, LF = L + FINAL (the scratch merges), E 756a5bd6e):
+
+| file (new reds) | L | T | F | LT | LF | E | whose |
+|---|---|---|---|---|---|---|---|
+| viabilityTruePage (8) | 28/28 | 64/64 | 28/28 | 8 red | 28/28 | 8 red (the same titles) | TABLE's cases on point 124's key |
+| corpusEcoTailGuards (2) | 137/137 | 137/137 | 137/137 | 2 red | 137/137 | 2 red (the same) | TABLE's units on point 124's key |
+| tailCorpusDefGuards (2) | 73/73 | **2 red** | 73/73 | 2 red | 73/73 | 2 red | TABLE's own tip |
+| dossierPhoneFloorAllViews (2) | 2/2 | **2 red** | 2/2 | 2 red | 2/2 | 2 red | TABLE's own tip |
+| composeStateProse (1) | 51/51 | 51/51 | **1 red** (3184 vs 3183) | 51/51 | 1 red | 1 red (3192 vs 3191) | FINAL's own tip, and a third count-pin mis-merge |
+| dailyLifeAtoms (c) (1) | 24/24 | 24/24 | **1 red** | 24/24 | 1 red | 1 red | FINAL's own tip |
+| lastVariety item 1 (1) | 9/9 | 9/9 | **1 red** | 9/9 | 1 red | 1 red | FINAL's own tip |
+| stateProseKernel law 6 (1) | 39/39 | 39/39 | **1 red** | 39/39 | 1 red | 1 red | FINAL's own tip |
+| saves.smoke "save shapes the row" (1) | 16/16 | 16/16 | **1 red** | 16/16 | 1 red | 1 red | FINAL's own tip |
+
+- 10 are TABLE's draw pins meeting point 124's id key (green on T and on L, red only where they meet); 4 are TABLE's own tip; 5 are
+  FINAL's own tip. NONE is red on the line, and NONE comes from the join's own steps. Both lanes' TIPs proved `tests/lint` (and
+  TABLE's grep of count-pinned walkers); neither ran `tests/domain`, `tests/components` or `tests/lib` whole, and the join's
+  proofs did the same.
+- READ, each by its failing assertion:
+  - TABLE × key: every viabilityTruePage case keeps its booleans and moves only the DRAWN VID (e.g. C dp-thorp-5: v7 still stands
+    down beside `nothing laid by`, but the line's key draws v6 where the case pins v4; both are admitted). One of them is the line's
+    own K2-7 case: TABLE's S-B2 "THE EDGE" still pins C dp-thorp-19 to MODERATE#1, which the line re-pointed to C dp-thorp-13
+    (a1e52d761, "re-pointed by meaning", a mutant) in its own copy beside it. corpusEcoTailGuards: the named replacement moves
+    (STRUGGLING at r2r-thorp-17 draws v2 where v5 is pinned: U3 refuses v5 where nothing is owed; PROSPEROUS at
+    r2s-indebted-city-38 draws v6 where v5 is pinned: U2 stands v5 down beside a debt).
+  - TABLE's tip: dossierPhoneFloorAllViews counts ONE more Economics line (mobile prose 37 → 38, desktop 43 → 44; both sub-floor
+    counts unchanged: no floor is broken); its own message says re-record and name the cause. tailCorpusDefGuards: DS-DEF-2
+    STRONG v8 at r2r-town-42 ("re-key the row to a town of the case") and at r2r-town-16 ("a cured line still prints where it is
+    true": false), after S-B2's STRONG declarations.
+  - FINAL's tip: composeStateProse pins 3,183 (F counts 3,184: Very Safe v8 never added); TABLE moved it to 3,191, so the join
+    holds 3,191 against 3,192. dailyLifeAtoms (c)'s `CRIME_DIMENSIONS` includes `crime wave`, so Y2-d's ruled lines (the calm
+    pool's `no crime wave`, C8's need) break LINES-COMMON rule 6: TWO RULINGS IN CONFLICT, not a slip (RULE 1 made `crime wave`
+    public for the veil; this arm forbids any crime atom in a daily-life line). lastVariety item 1 ("two lines at the end of each
+    DS-DEF-3 pool"): v8 is a third. stateProseKernel law 6: the pool-size groups moved. saves.smoke: the row's
+    `data.publicProse` now carries `ownWords: {}` beside `{ v, blocks }`.
+- THE CHAIR's QUESTION: my 734 moved lines DO hold these shifts, and attribute them rightly AS BEHAVIOUR: C dp-thorp-5's Daily
+  Life PROSPEROUS v7 → v6 and C dp-village-94's v5 → v6 are LT's (TABLE's U2-b on the line's key). The page census attributes each
+  moved line to a ruled unit; it cannot see that a test pins a different, old-key replacement. So the attribution stands, and the
+  19 are stale pins plus two lanes' unrun suites.
+- FOR THE CURE (to judge at the next tip): each draw-pinned case re-pointed BY MEANING on the id key, as K2-7 did (the first town
+  that shows the case under the id key; a mutant that reds it); each count pin re-measured by its test (3,192; the kernel's groups;
+  the phone baselines with the cause named); the smoke row by cause (S-D-Y1-e); the tail guards re-keyed by meaning (and v8 at
+  r2r-town-16 READ: is it refused because the town owes, which S-B2 rules, or wrongly); and the dailyLifeAtoms conflict RULED
+  before any edit.
+
 ## "JOIN TIP? 756a5bd6e" (judged 22:58 to 23:05 UTC by `date -u`): THE JOIN STANDS
 
 - THE DELTA since e64f9487a: 688bb9943 (`scripts/page-clash-census.mjs` +3: in `--sample` mode only, a `SAMPLE REFUSED <town>
