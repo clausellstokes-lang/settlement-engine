@@ -89,6 +89,18 @@ A card's printed title and role take the plain word for the office, for every ho
 
 **Named, not built (127-8):** a woman headman prints "the chief", and the crisis tables do not count her as the town's head. 7 births hold that case (C: 1 hamlet; V: 6 hamlets).
 
+## 5b2. THE PRIEST'S WOMAN'S TITLE, AND ONE HONORIFIC ON BOTH PAGES (127-14 / 127-15, SIGNED)
+
+| old | new |
+|---|---|
+| a woman priest's card: "the priest" (her tie rows already said "the priestess") | **"the priestess"**: her card and her tie rows say one word. 140 births (C 70, V 70) |
+| a woman elder priest's card: "the elder priest" | **"the elder priestess"** (0 in the corpora) |
+| the players' page: "Senior Priest X" / "Chief Priest X" / "Priest X" for a woman (the owner's page said Priestess) | the SAME as the owner's page: "Senior Priestess X", "Chief Priestess X", "Priestess X" |
+
+**A saved town** keeps "the priest" for a woman priest and prints "Priest X" on both pages.
+
+**Named for a later point** (their honorific pool is gendered, but their title holds no sex, so a woman prints the man's half on the players' page): the innkeeper, coaching-inn keeper, tavern keeper, midwife, luxury merchant, toll-keeper, dairy farmer, hedge wizard, monarch, and the circle's first.
+
 ## 5c. THE GOVERNMENT NAMES (a birth rename, with the old names read as aliases; LANDED, U6b)
 
 | old (as born before 127) | new | where it is born |
