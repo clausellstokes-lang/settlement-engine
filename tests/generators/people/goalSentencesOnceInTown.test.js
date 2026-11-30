@@ -30,15 +30,25 @@ import { TERRAIN_DATA } from '../../../src/data/geographyData.js';
 import { GOAL_FAMILY_LINES, GOAL_RESERVE_LINES, PERSONALITY_CLUSTERS, PERSONALITY_CLUSTER_OF } from '../../../src/data/people/goalFamilies.js';
 import { dealGoals } from '../../../src/generators/people/goals.js';
 import { createPRNG } from '../../../src/kernel/prng.js';
+import { titleWordKey } from '../../../src/data/holderTitleForms.js';
 import { rowHashes, townRow, vantageHash } from '../../fixtures/goalHashes.mjs';
 import BORN from '../../fixtures/goal-hashes-d3937c3f8.json';
 
+/**
+ * CULTURE-TRUE 127 (the thirteenth chair's 127-16; re-pointed by meaning, as E8 below): 127 prints a house by its display label
+ * (U5: "great temple" for the catalogue's "Cathedral", "grand temple" for "Great cathedral", "monastic house" for "Monastery or
+ * friary") and a face by its holder form (U3 (ii)); d3937c3f8's hashes hold the line in the words written before 127, so a
+ * holding is read back in those words here. The labels are display: the house's key and the goal's intent are unchanged.
+ * @param {string} t @returns {string}
+ */
+const pre127 = (t) => titleWordKey(t).replace(/\b([Gg])rand temple\b/g, '$1reat cathedral').replace(/\b([Gg])reat temple\b/g, (_m, g) => (g === 'G' ? 'Cathedral' : 'cathedral'))
+  .replace(/\b([Mm])onastic house\b/g, '$1onastery or friary').replace(/\b([Vv])illage overseer\b/g, '$1illage reeve').replace(/\b([Ll])ord's overseer\b/g, "$1ord's reeve");
 /**
  * E8 (WORDS-1, the tenth chair's G5): the reflexive slot writes a want's `{self}` as its card's own form ("make himself useful");
  * d3937c3f8's hashes hold the line as written before the slot ("themselves"), so a holding is read in that form here.
  * @param {any} c @returns {any}
  */
-const heldGoal = (c) => (c?.goal ? { ...c, goal: { ...c.goal, ...Object.fromEntries(['short', 'long'].map((v) => [v, typeof c.goal[v] === 'string' ? c.goal[v].replace(/\b(?:him|her)self\b/g, 'themselves') : c.goal[v]])) } } : c);
+const heldGoal = (c) => (c?.goal ? { ...c, goal: { ...c.goal, ...Object.fromEntries(['short', 'long'].map((v) => [v, typeof c.goal[v] === 'string' ? pre127(c.goal[v].replace(/\b(?:him|her)self\b/g, 'themselves')) : c.goal[v]])) } } : c);
 
 /** Every receipt list the deal and the post-pass returned, in call order (reset per town). */
 const log = vi.hoisted(() => /** @type {{ lists: any[][] }} */ ({ lists: [] }));

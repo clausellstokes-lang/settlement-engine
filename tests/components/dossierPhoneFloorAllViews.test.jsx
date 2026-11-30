@@ -727,7 +727,11 @@ const DESKTOP_BASELINE = Object.freeze({
   "World/NPCs":          { measured: 294, sub14: 294 },
   // 60 -> 61 / 58 -> 59 and mobile 58 -> 59 (2026-10-31, G3 at the merge, GS-1): the eight-variant tie lines wrap one
   // line longer in the fixture; no token moved.
-  "World/Relationships": { measured: 176, sub14: 174 },
+  // 176 -> 180 / 174 -> 178 and mobile chrome 36 -> 40 (2026-11-30, CULTURE-TRUE 127, 127-16): this city's dean and bishop are
+  // born in the mint forms (U3 (ii)), so eight tie rows name "the senior priest" and "the chief priestess" where they named "the
+  // dean" and "the bishop", and the longer words wrap four more lines. Proved against the line 08bbea4e7's own birth of this
+  // seed: the same 69 cards, the same 69 ties, the same government; the eight rows differ in those role words only.
+  "World/Relationships": { measured: 180, sub14: 178 },
   "World/Faith":         { measured: 2, sub14: 2 },
   // RE-MEASURED 2026-11-22 (DAILY-PAGE-1, the owner's order: the button goes, the engine's lines print): World/Daily Life
   // measured/sub14 1 -> 4, the three engine lines (dawn work, gathering places, child warnings) at the narrative's FS 13.5.
@@ -922,7 +926,7 @@ const MOBILE_BASELINE = Object.freeze({
   // "… · member of …" line of this city's bishop) measures one more line on the NPC tab; proved by the label alone: with
   // "Cathedral" restored the file passes, with "Great temple" it reads +1. No token moved.
   "World/NPCs":          { prose: 293, chrome: 1, sub14: 0, sub12: 0 },
-  "World/Relationships": { prose: 140, chrome: 36, sub14: 36, sub12: 0 },
+  "World/Relationships": { prose: 140, chrome: 40, sub14: 40, sub12: 0 }, // 36 -> 40 (CULTURE-TRUE 127): the desktop row's note
   "World/Faith":         { prose: 2, chrome: 0, sub14: 0, sub12: 0 },
   // RE-MEASURED 2026-11-22 (DAILY-PAGE-1): World/Daily Life prose 1 -> 4, the three engine lines at proseFontSize (sub14 0,
   // sub12 0: every new line clears the floor).

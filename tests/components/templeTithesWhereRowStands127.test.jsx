@@ -30,6 +30,7 @@ import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages, esc } from '../../src/foundry/journalPages.js';
 import { incomeDisplayName } from '../../src/domain/display/incomeDisplayName.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
@@ -73,14 +74,15 @@ describe('127-6: "Temple Tithes & Rents" prints only where the income row stands
     const t = withTithes(town, [RENTS]);
     expect(tabText(t)).toContain(LABEL);
     expect(journalText(t)).toContain(LABEL_MD);
-    expect(tabText(t)).not.toContain('Church Tithes');
+    expect(tabText(t)).not.toContain('Church Tithes'); // anchored: the line two above reads LABEL in this same tab, so the tab is live
   });
 
   test('without the row (the plain tithe row only, or no tithe row): the label prints nowhere', () => {
     for (const [name, t] of /** @type {const} */ ([['plain row only', withTithes(town, [PLAIN])], ['no tithe row', withTithes(town, [])]])) {
-      expect(tabText(t), `${name}: the tab`).not.toContain(LABEL);
-      expect(journalText(t), `${name}: the journal`).not.toContain(LABEL_MD);
-      expect(journalText(t), `${name}: the journal, raw`).not.toContain(LABEL);
+      const other = incomeDisplayName((t.economicState.incomeSources || []).find((/** @type {any} */ s) => !/Tithes/.test(String(s?.source))));
+      expectAbsentWithAnchor(tabText(t), LABEL, other, `${name}: the tab`); // the anchor: another income row of the same tab
+      expect(journalText(t), `${name}: the journal`).not.toContain(LABEL_MD); // anchored: journalText asserts this same text prints its "## Income" section
+      expect(journalText(t), `${name}: the journal, raw`).not.toContain(LABEL); // anchored: journalText asserts this same text prints its "## Income" section
     }
     // the control: the plain row prints its own label
     expect(tabText(withTithes(town, [PLAIN]))).toContain('Temple Tithes');

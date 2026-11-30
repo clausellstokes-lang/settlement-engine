@@ -43,7 +43,9 @@ const NAME_RED = [
   ['r2r-thorp-9', '| medicinal herbs |', '| Medicinal herbs |'],
 ];
 /** E5 RED: [seed, the person who holds no power, the row that prints instead]. */
-const CELL_RED = [['r2r-city-16', 'Muluc Zuyua', '| Muluc Zuyua | the dean | — | 7 |']];
+// CULTURE-TRUE 127 (127-16, re-pointed by meaning): Muluc Zuyua is a woman dean, born since 127 in the mint form "the senior
+// priestess" (her face stays "the dean"); the row still prints her title and the "—" of a person who holds no power
+const CELL_RED = [['r2r-city-16', 'Muluc Zuyua', '| Muluc Zuyua | the senior priestess | — | 7 |']];
 /** KEEP: [seed, a row that prints before and after]. */
 const KEEP = [
   ['r2r-city-16', '| Tao Hau | the garrison commander | Military/Guard | 9 |'],

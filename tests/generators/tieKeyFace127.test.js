@@ -31,6 +31,6 @@ describe('127 U3 (ii): the tie draw keys on the face, so a face\'s form draws th
     expect(b(ARCHETYPE, other, partner).proseVariant).toBe(a(ARCHETYPE, other, partner).proseVariant);
     // and the line prints the form, never the face
     expect(first[1].description).toContain('the senior priestess');
-    expect(first[1].description).not.toContain('the dean');
+    expect(first[1].description).not.toContain('the dean'); // anchored: the line above reads the form in this same description
   });
 });

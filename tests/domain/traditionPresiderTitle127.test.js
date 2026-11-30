@@ -24,7 +24,7 @@ describe('127 at the merge: the presider is named under the title the card holds
   it('a card in its holder\'s form presides under that form, never the face', () => {
     const d = describeTradition(rite, town({ title: 'the smith-mistress', role: 'the smith-mistress' }), { audience: 'owner' });
     expect(d.text).toMatch(/Ulla Brenner, the smith-mistress, presid(?:es|ing)\./);
-    expect(d.text).not.toMatch(/the master smith, presid/);
+    expect(d.text).not.toMatch(/the master smith, presid/); // anchored: the line above matches the presider's line in this same text
   });
   it('a card that holds no title presides under its house\'s title (as before)', () => {
     const d = describeTradition(rite, town({}), { audience: 'owner' });

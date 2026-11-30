@@ -400,7 +400,7 @@ describe('F8 (second read) — "the church\'s name" names no church here', () =>
     // `religiousHouses` is a hand cure's word: read by `newWordsNamedIn` (the things' matcher reads none of it)
     for (const invite of ['The faith’s god and the name of its house of worship are yours to set.', 'The faith\'s god and the name of its house of worship are yours to set.']) {
       expect(thingsNamedIn(invite)).toEqual([]);
-      expect(newWordsNamedIn(invite)).not.toContain('religiousHouses');
+      expect(newWordsNamedIn(invite)).not.toContain('religiousHouses'); // anchored: the lines after the loop read 'religiousHouses' from the same matcher
     }
     expect(newWordsNamedIn('The name of the house of worship is carved over its door.')).toContain('religiousHouses');
     expect(newWordsNamedIn('Everyone in the hamlet knows the house of worship and its saint.')).toContain('religiousHouses');
