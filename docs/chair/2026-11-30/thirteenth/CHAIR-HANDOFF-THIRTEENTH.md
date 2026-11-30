@@ -852,3 +852,13 @@ A lane push with nothing to push hands the hook no ref and runs the WHOLE check 
 before every push; no commit during a push) and was sent to every seat. FILED FOR THE LINE (a later unit, the owner's
 veto): the hook should exit 0 on a push with no ref; today's text says "a push with no ref at all" takes the whole
 check on purpose (the owner's word of 2026-11-12), so the chair does not change it without him.
+
+## 14:49 UTC: 124e, MASTER MEASURED BY ITSELF (POWER-CASCADE; for the owner)
+Read-only worktree of master db832c892, master's own store `renameFaction`, C every 5th birth (180 towns):
+production does NOT carry the multi-pass doubling (2,743 renames to a name holding the old one: 0 written twice;
+renamed back byte for byte 2,743 of 2,743). A NARROW form of the same visible fault IS there: where a sentence
+already says "the P", renaming P to "The P" prints "the The P" (3 of 610 such renames, 20 sentences, 3 towns:
+C dp-town-60, dp-metropolis-0, dp-metropolis-75). V not run on master. Rows on the seat's branch:
+docs/chair/2026-11-30/power-cascade/results/u1-master-db832c892-C-step5.jsonl.gz.
+RULING 124e-1 (vetoable): U1 on the line cures both, each held red-first; no separate master patch (cosmetic,
+undone by renaming back, no data lost); production is cured when the line reaches master.
