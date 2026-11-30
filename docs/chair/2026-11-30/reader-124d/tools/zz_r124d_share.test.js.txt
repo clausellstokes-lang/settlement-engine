@@ -1,0 +1,53 @@
+/** @vitest-environment jsdom */
+// READER 124d PROBE 9 (the shared page): the person a town's sentences name most, renamed THROUGH THE REAL STORE; then the
+// stamp a cloud write would store (publicProseCompose.js :: composePublicProse over the store's live record) and the served
+// projection (publicSafe.js :: toPublicSafe, not full, with that stamp). Counted in each: the old full name, the stripped
+// possessive, the bare base (a bracketed name), the old surname and given name standing alone, and the new name.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+const NEW = 'Odalric Venn';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const W = '[\\p{L}\\p{N}\\p{M}_]';
+const cnt = (text, n) => (text.match(new RegExp(`(?<!${W})${esc(n)}(?!${W})`, 'gu')) || []).length;
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+it('share', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const MOD = Number(process.env.MOD || 1); const RES = Number(process.env.RES || 0);
+  for (let i = 0; i < plan.length; i += 1) {
+    if (i % MOD !== RES) continue;
+    const row = plan[i];
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const text = JSON.stringify(born);
+    const names = (born.npcs || []).map((n) => String(n.name));
+    const who = [...names].sort((a, b) => text.split(b).length - text.split(a).length)[0];
+    if (!who) { appendFileSync(process.env.OUT, `${JSON.stringify({ seed: row.seed, who: null })}\n`); continue; }
+    const SAVE = `save-share-${i}`;
+    const entry = { id: SAVE, name: born.name, tier: born.tier, settlement: clone(born), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' };
+    useStore.setState((s) => { s.savedSettlements = [entry]; });
+    useStore.getState().hydrateFromSave(entry);
+    const before = clone(useStore.getState().settlement);
+    const ok = await useStore.getState().renameNPC(names.indexOf(who), NEW);
+    const after = clone(useStore.getState().settlement);
+    const m = BR.exec(who); const base = m ? m[1] : who; const words = base.split(/\s+/);
+    // every other person's full name and stripped possessive masked, so a word standing alone is the renamed person's
+    const others = names.filter((n) => n !== who).flatMap((n) => { const x = BR.exec(n); return x ? [n, `${x[1]} ${x[2]}'s`, x[1]] : [n]; }).sort((a, b) => b.length - a.length);
+    const mask = (t) => others.reduce((y, s) => y.split(s).join(''), t);
+    const out = { seed: row.seed, i, who, bracketed: !!m, ok };
+    for (const [tag, s] of [['before', before], ['after', after]]) {
+      const stamp = composePublicProse(s);
+      const st = mask(JSON.stringify(stamp)); const page = mask(JSON.stringify(toPublicSafe({ ...s, publicProse: stamp }, { full: false })));
+      const forms = (t) => { const noFull = t.split(who).join(''); const noStripped = m ? noFull.split(`${m[1]} ${m[2]}'s`).join('') : noFull; const noBase = noStripped.split(base).join('');
+        return { full: cnt(t, who), stripped: m ? t.split(`${m[1]} ${m[2]}'s`).length - 1 : 0, bare: m ? cnt(noStripped, base) : 0, surname: words.length > 1 ? cnt(noBase, words[words.length - 1]) : 0, given: words.length > 1 ? cnt(noBase, words[0]) : 0, newName: cnt(t, NEW) }; };
+      out[tag] = { stampBytes: JSON.stringify(stamp).length, stamp: forms(st), page: forms(page) };
+    }
+    appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+  }
+}, 7_200_000);

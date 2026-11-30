@@ -1,0 +1,113 @@
+/** @vitest-environment jsdom */
+// READER 124d PROBE 8 (the hazards, third part): through the REAL store, each scenario on its own save.
+//   M  a one-word name that is another person's later mention (the surname the generator wrote), then renamed
+//   T  the builder's L1: two people of one BRACKETED name; one renamed
+//   U  two people of one name and the AI copy (the record does nothing; does the AI copy?)
+//   V  the Library's road (components/settlements/helpers.js :: withNpcRenamed) against the store's, on a record the DM edited
+//   X  the builder's L4, the other order: a person renamed, then the lifecycle's resettle ("New X")
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { withNpcRenamed } from '../../src/components/settlements/helpers.js';
+import { applySettlementLifecycleOutcomeToSettlement } from '../../src/domain/worldPulse/settlementLifecycleFirstClass.js';
+
+const NEW = 'Odalric Venn';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const W = '[\\p{L}\\p{N}\\p{M}_]';
+const ww = (n, f = 'u') => new RegExp(`(?<!${W})${esc(n)}(?!${W})`, f);
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+const PROSE = /^\.(npcs\[\]\.(goal\.(short|long)|secret\.(what|stakes))|relationships\[\]\.(description|tension)|prominentRelationship\.(full|phrasing|tension)|pressureSentence)$/;
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const S = () => useStore.getState();
+let SAVE = 'save-0'; let seq = 0;
+const live = () => clone(S().settlement);
+const row = () => clone(S().savedSettlements.find((x) => x.id === SAVE));
+function open(rec, extra = {}) {
+  seq += 1; SAVE = `save-r124d-h3-${seq}`;
+  const entry = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', ...extra };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  S().hydrateFromSave(entry);
+}
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+const diff = (a, b) => { const la = leaves(a), lb = leaves(b); if (la.length !== lb.length) return [['<shape>', String(la.length), String(lb.length)]]; return la.map(([q, t], k) => (lb[k][1] !== t || lb[k][0] !== q ? [q, t, lb[k][1]] : null)).filter(Boolean); };
+const show = (d, n = 4) => d.slice(0, n).map(([q, t, u]) => `${q}: ${String(t).slice(0, 170)} => ${String(u).slice(0, 190)}`);
+const countIn = (rec, name, re = PROSE) => leaves(rec).filter(([q, t]) => re.test(gen(q)) && ww(name).test(t)).length;
+const idx = (rec, name) => (rec.npcs || []).findIndex((n) => n.name === name);
+
+it('hazards3', async () => {
+  await loadGenerationLawPayloads();
+  const planV = JSON.parse(readFileSync(process.env.PLANV, 'utf8')); const planC = JSON.parse(readFileSync(process.env.PLANC, 'utf8'));
+  const bornOf = (plan, seed) => { const r = plan.find((x) => x.seed === seed); return generateSettlementPipeline(birthConfig(r.config), null, { seed: r.seed, customContent: {} }); };
+
+  // M. the surname of a later mention, given to a third person as a whole name, who is then renamed
+  for (const [seed, Q, word] of JSON.parse(process.env.MCASES)) {
+    const T = bornOf(planC, seed); open(T); const pre = live();
+    const lines = (rec) => leaves(rec).filter(([p, t]) => PROSE.test(gen(p)) && ww(word).test(t.split(Q).join(''))).map(([p, t]) => `${p}: ${t}`);
+    const l0 = lines(pre);
+    const ri = pre.npcs.findIndex((n) => n.name !== Q && !l0.some((l) => l.includes(n.name)));
+    if (ri < 0 || !l0.length) { say({ scenario: 'M', seed, Q, word, skipped: true, people: pre.npcs.length, lines: l0.length }); continue; }
+    const R = pre.npcs[ri].name;
+    const ok1 = await S().renameNPC(ri, word); const r1 = live();
+    const ok2 = await S().renameNPC(ri, 'Bjorn Halvard'); const r2 = live(); await settle();
+    const at = (rec) => l0.map((l) => { const p = l.slice(0, l.indexOf(': ')); return leaves(rec).find(([q]) => q === p)[1]; });
+    say({ scenario: 'M a one-word name that is another person\'s later mention, then renamed', seed, Q, R, word, ok1, ok2, atBirth: l0.map((l) => l.slice(l.indexOf(': ') + 2)), afterNamingR: at(r1), afterRenamingR: at(r2), QStillNamed: r2.npcs.some((n) => n.name === Q) });
+  }
+  // T. two people of one BRACKETED name (the builder's L1), made by a rename into a held bracketed name; then one renamed
+  {
+    const T = bornOf(planV, 'dp-village-99'); open(T); const pre = live();
+    const cap = 'Pradeep Kapur (the militia captain)'; const ci = idx(pre, cap); const stripped = "Pradeep Kapur the militia captain's";
+    const oi = pre.npcs.findIndex((n) => !BR.test(n.name));
+    const ok1 = await S().renameNPC(oi, cap); const r1 = live();
+    const ok2 = await S().renameNPC(ci, NEW); const r2 = live(); await settle();
+    say({ scenario: 'T two people of one bracketed name, then one renamed', ok1, ok2, namesNow: [r2.npcs[ci].name, r2.npcs[oi].name], strippedPossessive: [leaves(pre).filter(([, t]) => t.includes(stripped)).length, leaves(r1).filter(([, t]) => t.includes(stripped)).length, leaves(r2).filter(([, t]) => t.includes(stripped)).length], fullInSentences: [countIn(pre, cap), countIn(r1, cap), countIn(r2, cap)], proseMovedByTheSecond: diff(r1, r2).filter(([q]) => PROSE.test(gen(q))).length });
+  }
+  // U. two people of one name, and the AI copy
+  {
+    const T = bornOf(planV, 'dp-village-99'); const A = 'Tukaram Kapoor'; const other = 'Gopal Banerjee';
+    const aiData = { narrativeMode: 'narrated', aiSettlement: { overview: `${A} rules. ${other} mills.` }, aiDailyLife: { morning: `${A} walks. ${other} grinds.` } };
+    open(T, { aiData }); const pre = live();
+    const ok1 = await S().renameNPC(idx(pre, A), other); await settle(); const a1 = row().aiData.aiSettlement.overview; const r1 = live();
+    const ok2 = await S().renameNPC(idx(pre, A), 'Third Person'); await settle(); const a2 = row().aiData.aiSettlement.overview; const r2 = live();
+    say({ scenario: 'U two people of one name and the AI copy', ok1, ok2, aiAfterTheFirst: a1, aiAfterTheSecond: a2, recordSentencesNamingA: [countIn(pre, A), countIn(r1, A), countIn(r2, A)], recordSentencesNamingOther: [countIn(pre, other), countIn(r1, other), countIn(r2, other)] });
+  }
+  // V. the Library's road against the store's, on a record the DM edited (all four registered homes that name the person)
+  for (const [K, seed] of [['V', 'dp-village-99'], ['C', 'dp-town-2'], ['V', 'dp-city-21']]) {
+    const T = bornOf(K === 'C' ? planC : planV, seed);
+    for (const A of (T.npcs || []).map((n) => n.name).filter((n) => countIn(T, n) > 0).slice(0, 6)) {
+      open(T); const pre = live(); const ai = idx(pre, A);
+      (pre.npcs || []).forEach((n, ni) => { for (const path of ['goal.short', 'secret.what']) { const v = path.split('.').reduce((x, k) => x?.[k], n); if (typeof v === 'string' && ww(A).test(v)) S().applyUserEditAction('npc', ni, path, `${v} So says ${A}.`); } });
+      for (const path of ['pressureSentence', 'prominentRelationship.phrasing']) { const v = path.split('.').reduce((x, k) => x?.[k], pre); if (typeof v === 'string' && ww(A).test(v)) S().applyUserEditAction('settlement', -1, path, `${v} So says ${A}.`); }
+      const edited = live(); const savedRow = row();
+      const byLibrary = withNpcRenamed(clone(savedRow), true, edited.name, A, NEW).settlement;
+      await S().renameNPC(ai, NEW); const byStore = live(); await settle();
+      const d = diff(byStore, byLibrary);
+      say({ scenario: 'V the Library\'s road against the store\'s, on an edited record', K, seed, A, edits: leaves(edited).filter(([q]) => /_userEdits\..*\.value$/.test(q)).length, equal: d.length === 0, differ: d.length, ex: show(d, 2) });
+    }
+  }
+  // X. a person renamed, THEN the lifecycle's resettle (the builder's L4, the other order), on a plain and a bracketed person
+  for (const [K, seed, who] of [['C', 'dp-town-2', null], ['V', 'dp-village-99', 'Pradeep Kapur (the militia captain)']]) {
+    const T = bornOf(K === 'C' ? planC : planV, seed);
+    const A = who || (T.npcs || []).map((n) => n.name).filter((n) => !BR.test(n)).sort((a, b) => countIn(T, b) - countIn(T, a))[0];
+    open(T); const pre = live();
+    await S().renameNPC(idx(pre, A), NEW); const renamed = live(); await settle();
+    const dead = { ...renamed, lifecycleStatus: 'abandoned_site' };
+    const reborn = applySettlementLifecycleOutcomeToSettlement(dead, { id: 'o.1', lifecyclePatch: { kind: 'resettle', name: `New ${renamed.name}` }, metadata: { tick: 5 } });
+    const sentenceHomes = (r) => JSON.stringify(leaves(r).filter(([q]) => PROSE.test(gen(q)) || /\.(name|npc1Name|npc2Name|npc1|npc2)$/.test(q)));
+    say({ scenario: 'X a person renamed, then the lifecycle\'s resettle', K, seed, A, townName: [renamed.name, reborn.name], peopleKept: (reborn.npcs || []).length === (renamed.npcs || []).length, oldNameAfterResettle: leaves(reborn).filter(([, t]) => ww(A).test(t)).length, newNameSentences: [countIn(renamed, NEW), countIn(reborn, NEW)], personHomesEqual: sentenceHomes(reborn) === sentenceHomes(renamed) });
+    // and the builder's order with a BRACKETED person on the reborn town
+    if (who) {
+      const dead0 = { ...pre, lifecycleStatus: 'abandoned_site' };
+      const reborn0 = applySettlementLifecycleOutcomeToSettlement(dead0, { id: 'o.1', lifecyclePatch: { kind: 'resettle', name: `New ${pre.name}` }, metadata: { tick: 5 } });
+      open(reborn0); const p0 = live();
+      const ok = await S().renameNPC(idx(p0, who), NEW); const r = live();
+      const okBack = await S().renameNPC(idx(r, NEW), who); const b = live(); await settle();
+      say({ scenario: 'X2 a bracketed person renamed on a reborn town', seed, who, ok, fullLeft: countIn(r, who), strippedLeft: leaves(r).filter(([, t]) => t.includes("Pradeep Kapur the militia captain's")).length, townName: [p0.name, r.name], okBack, backEqual: JSON.stringify(b) === JSON.stringify(p0) });
+    }
+  }
+}, 900000);

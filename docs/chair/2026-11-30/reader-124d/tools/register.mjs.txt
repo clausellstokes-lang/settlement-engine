@@ -1,0 +1,12 @@
+// READER 124d: the person's registers on the line and at the tip, read from the modules themselves.
+const line = await import('/home/user/line/src/domain/factionRename.js');
+const tip = await import('/home/user/w124d/src/domain/factionRename.js');
+const paths = (l) => (l || []).map((r) => r.path);
+const L = paths(line.NPC_NON_CASCADED_SURFACES), T = paths(tip.NPC_NON_CASCADED_SURFACES), S = paths(tip.NPC_SENTENCE_SURFACES);
+console.log('line NPC_NON_CASCADED_SURFACES', L.length, '| tip', T.length, '| tip NPC_SENTENCE_SURFACES', S.length, '| line has NPC_SENTENCE_SURFACES:', 'NPC_SENTENCE_SURFACES' in line);
+console.log('left the exemption:', L.filter((p) => !T.includes(p)).length, '| of them now sentence surfaces:', L.filter((p) => !T.includes(p) && S.includes(p)).length);
+console.log('sentence surfaces that were not exempt rows on the line:', S.filter((p) => !L.includes(p)));
+console.log('stay exempt:', T);
+console.log('added to the exemption at the tip (must be none):', T.filter((p) => !L.includes(p)));
+console.log('NPC_RENAME_SURFACES line', paths(line.NPC_RENAME_SURFACES).length, 'tip', paths(tip.NPC_RENAME_SURFACES).length, 'equal', JSON.stringify(line.NPC_RENAME_SURFACES) === JSON.stringify(tip.NPC_RENAME_SURFACES));
+console.log('FACTION_RENAME_SURFACES equal', JSON.stringify(line.FACTION_RENAME_SURFACES) === JSON.stringify(tip.FACTION_RENAME_SURFACES), '| NON_CASCADED_SURFACES equal', JSON.stringify(line.NON_CASCADED_SURFACES) === JSON.stringify(tip.NON_CASCADED_SURFACES));

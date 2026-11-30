@@ -1,0 +1,11 @@
+#!/bin/sh
+# READER 124d: the births, ONE run of two processes: the line (b340f50a0), each record's sha1 alone; the tip (ae0488ccc), the sha1
+# and the scan (namesakes, the strict bare-base count, the capital words of the sentence homes).
+OUT=/home/user/r124d/out; PL=/home/user/w124d/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans
+cp /home/user/r124d/probes/zz_r124d_births.test.js /home/user/line/tests/domain/zz_r124d_births.test.js
+cp /home/user/r124d/probes/zz_r124d_births.test.js /home/user/w124d/tests/domain/zz_r124d_births.test.js
+rm -f $OUT/births-line-*.jsonl $OUT/births-tip-*.jsonl $OUT/births-tip-*.vocab.json
+( cd /home/user/line && for K in C V; do BIRTHS_ONLY=1 PLAN=$PL/plan-$K.json OUT=$OUT/births-line-$K.jsonl npx vitest run tests/domain/zz_r124d_births.test.js > $OUT/births-line-$K.log 2>&1; echo "exit=$?" >> $OUT/births-line-$K.log; done ) &
+( cd /home/user/w124d && for K in C V; do PLAN=$PL/plan-$K.json OUT=$OUT/births-tip-$K.jsonl npx vitest run tests/domain/zz_r124d_births.test.js > $OUT/births-tip-$K.log 2>&1; echo "exit=$?" >> $OUT/births-tip-$K.log; done ) &
+wait
+date -u > $OUT/births-done.txt

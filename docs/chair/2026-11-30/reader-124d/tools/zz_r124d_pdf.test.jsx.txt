@@ -1,0 +1,46 @@
+/** @vitest-environment jsdom */
+// READER 124d PROBE 7 (the PDF's bytes): a born town, a person renamed THROUGH THE REAL STORE (renameNPC), the whole
+// SettlementPDF rendered from the store's live record before and after, written to $OUTDIR; read by pdftotext outside.
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { readFileSync, writeFileSync } from 'node:fs';
+import React from 'react';
+import { it, vi } from 'vitest';
+import { Font, renderToBuffer } from '@react-pdf/renderer';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+const FONT_DIR = join(dirname(fileURLToPath(import.meta.url)), '../../public/fonts');
+const reg = (family, rows) => Font.register({ family, fonts: rows.map(([f, fontWeight, fontStyle]) => ({ src: join(FONT_DIR, f), fontWeight, ...(fontStyle ? { fontStyle } : {}) })) });
+it('pdf', async () => {
+  const src = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../docs/chair/2026-11-28/twelfth/person-rename/tools/k12d-pdf.test.jsx.txt'), 'utf8');
+  // the builder's own font table, read from its probe so the two renders use one set
+  for (const m of src.matchAll(/Font\.register\(\{ family: '([^']+)', fonts: \[(.*?)\] \}\);/g)) {
+    const rows = [...m[2].matchAll(/\{ src: join\(FONT_DIR, '([^']+)'\), fontWeight: (\d+)(?:, fontStyle: '([^']+)')? \}/g)].map((x) => [x[1], Number(x[2]), x[3]]);
+    reg(m[1], rows);
+  }
+  const { useStore } = await import('../../src/store/index.js');
+  const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
+  const { birthConfig, loadGenerationLawPayloads } = await import('../../src/domain/density/densityCreateBoundary.js');
+  const { normalizeSettlement } = await import('../../src/domain/normalizeSettlement.js');
+  const { SettlementPDF } = await import('../../src/pdf/SettlementPDF.jsx');
+  await loadGenerationLawPayloads();
+  const clone = (v) => JSON.parse(JSON.stringify(v));
+  const cases = JSON.parse(process.env.CASES); // [[planKey, seed, who, newName, tag]]
+  for (const [K, seed, who, newName, tag] of cases) {
+    const plan = JSON.parse(readFileSync(K === 'C' ? process.env.PLANC : process.env.PLANV, 'utf8'));
+    const row = plan.find((r) => r.seed === seed);
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed, customContent: {} });
+    const SAVE = `save-pdf-${tag}`;
+    const entry = { id: SAVE, name: born.name, tier: born.tier, settlement: clone(born), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' };
+    useStore.setState((s) => { s.savedSettlements = [entry]; });
+    useStore.getState().hydrateFromSave(entry);
+    const before = clone(useStore.getState().settlement);
+    const name = who || (born.npcs || []).map((n) => String(n.name)).sort((a, b) => JSON.stringify(born).split(b).length - JSON.stringify(born).split(a).length)[0];
+    const ok = await useStore.getState().renameNPC(before.npcs.findIndex((n) => n.name === name), newName);
+    const after = clone(useStore.getState().settlement);
+    for (const [t, s] of [['before', before], ['after', after]]) {
+      const buf = await renderToBuffer(React.createElement(SettlementPDF, { settlement: normalizeSettlement(s), now: 'Cyfrin 1, 2026', creationDate: new Date('1987-06-05T12:00:00Z') }));
+      writeFileSync(join(process.env.OUTDIR, `${tag}.${t}.pdf`), buf);
+    }
+    writeFileSync(join(process.env.OUTDIR, `${tag}.json`), JSON.stringify({ K, seed, who: name, newName, ok }));
+  }
+}, 1_800_000);

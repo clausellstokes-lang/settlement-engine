@@ -1,0 +1,29 @@
+// READER 124d: the first paint of a dist, by this seat's own walk: the entry module of index.html and every chunk it reaches
+// by a STATIC import or re-export (never a dynamic `import(...)`). Bytes raw, gzip level 9, Brotli quality 11, per file and whole.
+// usage: node firstpaint-reader.mjs <dist dir>
+import { readFileSync } from 'node:fs';
+import { join, posix } from 'node:path';
+import { gzipSync, brotliCompressSync, constants as Z } from 'node:zlib';
+const dist = process.argv[2]; const assets = join(dist, 'assets');
+const html = readFileSync(join(dist, 'index.html'), 'utf8');
+const entry = /<script[^>]+type="module"[^>]+src="\/assets\/([^"]+)"/.exec(html)[1];
+const staticDeps = (code) => {
+  const out = new Set();
+  // import x from"./a.js"; import"./a.js"; import{a}from"./a.js"; export{a}from"./a.js"; export*from"./a.js"   (minified forms)
+  for (const m of code.matchAll(/(?:\bimport\b|\bexport\b)\s*(?:[\w*${},\s]+?\bfrom\b\s*)?["'](\.\.?\/[^"']+?\.js)["']/g)) {
+    const before = code.slice(Math.max(0, m.index - 1), m.index);
+    if (/[\w$.]/.test(before)) continue; // part of an identifier or a member (`x.import`)
+    if (/^import\s*\(/.test(code.slice(m.index, m.index + 12))) continue; // dynamic
+    out.add(posix.normalize(m[1]).replace(/^\.\//, ''));
+  }
+  return [...out];
+};
+const seen = new Set([entry]); const queue = [entry];
+while (queue.length) { const f = queue.shift(); for (const d of staticDeps(readFileSync(join(assets, f), 'utf8'))) if (!seen.has(d)) { seen.add(d); queue.push(d); } }
+let raw = 0, gz = 0, br = 0;
+for (const f of [...seen].sort()) {
+  const b = readFileSync(join(assets, f)); const g = gzipSync(b, { level: 9 }).length; const r = brotliCompressSync(b, { params: { [Z.BROTLI_PARAM_QUALITY]: 11 } }).length;
+  raw += b.length; gz += g; br += r;
+  console.log(`${String(b.length).padStart(9)} ${String(g).padStart(8)} ${String(r).padStart(8)}  ${f.replace(/-[A-Za-z0-9_-]{8}\.js$/, '-<hash>.js')}`);
+}
+console.log(`TOTAL files ${seen.size} raw ${raw} gzip ${gz} brotli ${br}`);
