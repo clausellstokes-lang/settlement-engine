@@ -82,3 +82,4 @@ Every live seat was told at the minute above to stop, write its STATE and push. 
   - HOLDING for the owner's hand. NOT stopped beyond that, so the container is kept.
 - **128** PAGE-TRUTH: RECORDED `lane/page-truth-128-2026-11-30` at 82e20ba4ece096e9ae2d3305eb3638b010af3667 (the chair checked it on origin at 06:58 UTC). STOPPED.
 - **124b** RENAME-BUILD 3: RECORDED `lane/stack-124-rename-wip-2026-11-28` at 3095329bdec1b30d9c841841eddc7e980d98a334 (checked on origin at 06:58 UTC). STOPPED.
+- **READER 124b**: RECORDED `lane/reader-124b-2026-11-29` at 941789f10faec5ee40a3e962132c08dcbafe05e6, NOT FINAL (the chair checked it on origin at 07:02 UTC). STOPPED.
