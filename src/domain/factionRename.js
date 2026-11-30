@@ -93,7 +93,7 @@
  */
 
 import { substituteWholeWord } from '../lib/narrativeMutations.js';
-import { personNameRewrite } from './townRename.js'; // K12 (point 124d): the person's generated sentences, the town's one rule
+import { personBareNameRewrite, personNameRewrite } from './townRename.js'; // K12 (point 124d): the person's generated sentences, the town's one rule
 import { powerNameAfterArticle, powerSentenceName } from './display/powerSentenceName.js';
 import { deepClone } from './clone.js';
 import { nameOf } from './rulingPower.js';
@@ -1207,24 +1207,37 @@ export function applyNpcRenameToSettlement(settlement, oldName, newName, namesFr
   // K12 (point 124d): the rule over the record's OTHER stored names, taken before any name key moves (`namesFrom`: the whole
   // record, where the caller hands in only its cascade buckets)
   const sentence = personNameRewrite(isRecord(namesFrom) ? namesFrom : settlement, oldName, newName);
+  // THE BARE BASE IN A KEYED GOAL (the chair's ruling of 03:09 UTC on 2026-11-30: BUILD): a goal whose keyed intent targets the
+  // renamed person BY ID names that person, so its bare base moves too, by `personBareNameRewrite`, before the sentence rule. The
+  // ids are taken before any name key moves; a goal keyed to another person never takes it.
+  const bare = personBareNameRewrite(isRecord(namesFrom) ? namesFrom : settlement, oldName, newName);
+  const selfIds = new Set((listOf(settlement.npcs) || []).filter((n) => isRecord(n) && isSameName(n.name, oldName) && typeof n.id === 'string').map((n) => /** @type {StoredRecord} */ (n).id));
+  /** the rule of one goal of `npc`: the bare base first where the goal is keyed to the renamed person @param {StoredRecord} npc @param {string} which */
+  const goalRuleOf = (npc, which) => {
+    const intent = isRecord(npc.goal) && isRecord(npc.goal.intent) ? npc.goal.intent[which] : null;
+    const target = isRecord(intent) && isRecord(intent.target) ? intent.target : null;
+    return bare && sentence && target && target.kind === 'npc' && selfIds.has(target.id) ? (/** @type {unknown} */ v) => sentence(bare(v)) : sentence;
+  };
   // THE TOWN's RULE FOR A HOME THE DM EDITED (K2-3 (A); OWNER-ANSWERS-2026-11-30.md: "The DM's own words are never rewritten,
   // on every path"): the field and the ledger's `value` are the DM's words and stay as typed; the ledger's `originalValue`, the
   // engine's sentence, follows through the ledger's own writer (`rekeyUserEditOriginal`), so a revert prints it under the new
   // name. ANY path the owner's ledger holds is the DM's, registered editable or not. The edit record has one writer, userEdits.js.
   /** @param {unknown} host @param {readonly string[]} keys @param {string} surface the path of `host` (each key's surface is `<surface>.<key>`, or the key at the root)
-   *  @param {unknown} owner the edit ledger's owner (`_userEdits`) @param {string} base `host`'s path on that owner ('' where it IS the owner) */
-  const rewriteSentences = (host, keys, surface, owner, base) => {
+   *  @param {unknown} owner the edit ledger's owner (`_userEdits`) @param {string} base `host`'s path on that owner ('' where it IS the owner)
+   *  @param {(key: string) => ((v: unknown) => unknown) | null} [ruleOf] the rule of one key (default the sentence rule) */
+  const rewriteSentences = (host, keys, surface, owner, base, ruleOf = () => sentence) => {
     if (!sentence || !isRecord(host)) return;
     const ledgerOwner = /** @type {import('./userEdits.js').EditableEntity | null} */ (isRecord(owner) ? owner : null);
     for (const key of keys) {
       const path = base ? `${base}.${key}` : key;
+      const rule = ruleOf(key) || sentence;
       if (isEdited(ledgerOwner, path)) {
-        mark(surface ? `${surface}.${key}` : key, rekeyUserEditOriginal(ledgerOwner, path, sentence));
+        mark(surface ? `${surface}.${key}` : key, rekeyUserEditOriginal(ledgerOwner, path, rule));
         continue;
       }
       const before = host[key];
       if (typeof before !== 'string') continue;
-      const after = sentence(before);
+      const after = rule(before);
       if (after !== before) { host[key] = after; mark(surface ? `${surface}.${key}` : key, true); }
     }
   };
@@ -1233,7 +1246,7 @@ export function applyNpcRenameToSettlement(settlement, oldName, newName, namesFr
   for (const npc of listOf(settlement.npcs) || []) {
     if (!isRecord(npc)) continue;
     mark(`${NPC_HOMES[0]}.name`, rewriteKey(npc, 'name', oldName, newName));
-    rewriteSentences(npc.goal, PERSON_SENTENCE_HOMES.npcGoal, `${NPC_HOMES[0]}.goal`, npc, 'goal'); // K12 (the card's ledger)
+    rewriteSentences(npc.goal, PERSON_SENTENCE_HOMES.npcGoal, `${NPC_HOMES[0]}.goal`, npc, 'goal', (key) => goalRuleOf(npc, key)); // K12 (the card's ledger; a keyed goal's bare base)
     rewriteSentences(npc.secret, PERSON_SENTENCE_HOMES.npcSecret, `${NPC_HOMES[0]}.secret`, npc, 'secret'); // K12 (the card's ledger)
   }
 

@@ -1,0 +1,10 @@
+## MB1 the id test dropped (every npc-keyed goal takes the bare rule): exit 1; ['Tests  1 failed | 51 passed (52)']
+  × the goal keyed to the renamed person moves; the goal keyed to the other Pradeep Kapur and the unkeyed home do not; back byte for byte 14ms
+## MB2 the bare rule after the sentence rule: exit 1; ['Tests  3 failed | 49 passed (52)']
+  × a rename back (A to B to A) is byte for byte (both towns) 110ms
+  × the goal keyed to the renamed person moves; the goal keyed to the other Pradeep Kapur and the unkeyed home do not; back byte for byte 6ms
+  × V dp-village-99 (the measured case): the militia captain's keyed goal moves; the boat-headman's keyed goals do not; back byte for byte 9ms
+## MB3 the renamed person's own bracketed forms do not shield: exit 1; ['Tests  1 failed | 51 passed (52)']
+  × a keyed goal that holds the person's FULL bracketed form, or its stripped possessive, takes the sentence rule there, never a half-renamed bracket 17ms
+## MB4 the bare rule ignores the do-nothing: exit 1; ['Tests  1 failed | 51 passed (52)']
+  × the bare rule's own do-nothing: null where two people share the name, or where a stored name IS the bare base 10ms

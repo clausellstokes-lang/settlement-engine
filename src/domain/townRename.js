@@ -213,13 +213,7 @@ export function townNameRewrite(settlement, oldName, newName) {
 export function personNameRewrite(settlement, oldName, newName) {
   if (!settlement || typeof settlement !== 'object') return null;
   const from = text(oldName); const to = text(newName);
-  const rec = /** @type {Parameters<typeof otherNamesOf>[0] & { name?: unknown }} */ (settlement);
-  const people = Array.isArray(rec.npcs) ? rec.npcs.map((n) => text(n?.name)) : [];
-  const self = people.includes(to) ? people.indexOf(to) : people.indexOf(from);
-  const others = otherNamesOf({ ...rec, npcs: Array.isArray(rec.npcs) ? rec.npcs.filter((_n, i) => i !== self) : rec.npcs });
-  const town = text(rec.name);
-  const named = [...others, ...storedShieldsOf(rec, from, to)]; // the stopper: every stored name shields
-  const names = town ? [...named, town] : named;
+  const names = personShieldsOf(settlement, from, to);
   const full = ruleOver(names, from, to);
   if (!full) return null;
   // K12 (point 124d): THE SECOND FORM. The generator writes the possessive of a born name that holds its role in brackets
@@ -228,6 +222,50 @@ export function personNameRewrite(settlement, oldName, newName) {
   const fromStripped = strippedFormOf(from); const toStripped = strippedFormOf(to);
   const possessive = fromStripped || toStripped ? ruleOver(names, `${fromStripped || from}'s`, `${toStripped || to}'s`) : null;
   return possessive ? (v) => full(possessive(v)) : full;
+}
+
+/**
+ * The other stored names of a person's rename (its shields): the record's people, houses, powers and quarters, every stored
+ * name, and the town's own name, less the renamed person itself (its entry, under its new name where the record handed in is
+ * renamed already, else under its old one).
+ * @param {object} settlement @param {string} from @param {string} to @returns {string[]}
+ */
+function personShieldsOf(settlement, from, to) {
+  const rec = /** @type {Parameters<typeof otherNamesOf>[0] & { name?: unknown }} */ (settlement);
+  const people = Array.isArray(rec.npcs) ? rec.npcs.map((n) => text(n?.name)) : [];
+  const self = people.includes(to) ? people.indexOf(to) : people.indexOf(from);
+  const others = otherNamesOf({ ...rec, npcs: Array.isArray(rec.npcs) ? rec.npcs.filter((_n, i) => i !== self) : rec.npcs });
+  const town = text(rec.name);
+  const named = [...others, ...storedShieldsOf(rec, from, to)]; // the stopper: every stored name shields
+  return town ? [...named, town] : named;
+}
+
+/**
+ * THE BARE BASE IN A KEYED GOAL (K12, point 124d; the twelfth chair's ruling of 03:09 UTC on 2026-11-30: BUILD). The generator
+ * names a bracketed person in a goal by the BARE BASE ("Clear the debt to Pradeep Kapur ..."), a base a second person shares
+ * ("Pradeep Kapur (the boat-headman)"), so the text alone cannot say who is meant. The CALLER says it: this rule is applied ONLY
+ * to a goal whose keyed intent targets the renamed person by its durable id (`factionRename.js :: applyNpcRenameToSettlement`),
+ * and BEFORE `personNameRewrite`. It rewrites the old name's bare base, whole word, to the new name's own bare base, with the
+ * sentence rule's shields and do-nothing (null where that rule is null), the renamed person's own bracketed forms shielding (the
+ * sentence rule writes those). So a rename back restores the bare base byte for byte. Every other home of a bare base is a
+ * NAMED LIMIT: the text cannot say which person it means, and the rename does not guess.
+ * @param {object} settlement the town's record (before or after the person's rename)
+ * @param {string} oldName @param {string} newName
+ * @returns {((v: unknown) => unknown) | null}
+ */
+export function personBareNameRewrite(settlement, oldName, newName) {
+  if (!personNameRewrite(settlement, oldName, newName)) return null; // the sentence rule's do-nothing, unchanged
+  const from = text(oldName); const to = text(newName);
+  const fromStripped = strippedFormOf(from);
+  const own = fromStripped ? [from, `${fromStripped}'s`] : []; // the renamed person's bracketed forms: the sentence rule's
+  return ruleOver([...personShieldsOf(settlement, from, to), ...own], bareOf(from), bareOf(to));
+}
+
+/** The bare base of a born name that holds its role in brackets ("Pradeep Kapur (the militia captain)" -> "Pradeep Kapur"); any
+ * other name itself (K12, point 124d). @param {string} name @returns {string} */
+function bareOf(name) {
+  const m = /^(.*\S)\s*\(([^()]+)\)$/.exec(name);
+  return m ? m[1] : name;
 }
 
 /**
