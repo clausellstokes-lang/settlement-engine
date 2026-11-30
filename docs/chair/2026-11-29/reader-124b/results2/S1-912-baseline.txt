@@ -1,0 +1,31 @@
+# READER 124b: the same readers at 912d98302, born vs every power renamed through the store (tools2/r124b-keys912.jsx); owner record
+KEYS-912-C.jsonl {'births': 900, 'lawAffinity': 900, 'lawFit': 900, 'caretaker': 38, 'holder.owner': 70, 'holder.reader': 70, 'mandate': 70, 'mandateApplied': 69, 'guild': 34, 'military': 110, 'crown': 16, 'sovereign': 5}
+   the pulse coup kept (born, renamed): {'(False, False)': 266, '(True, False)': 381}
+    caretaker 38 dp-thorp-5 dp-thorp-11 dp-thorp-19 dp-thorp-28 dp-thorp-31 dp-thorp-33 dp-thorp-42 dp-thorp-47 dp-thorp-50 dp-thorp-52 dp-thorp-54 dp-thorp-65 dp-thorp-66 dp-thorp-71 dp-thorp-74
+    crown 16 dp-city-29 dp-city-45 dp-city-46 dp-city-76 dp-city-83 dp-city-87 dp-city-102 dp-city-113 dp-metropolis-3 dp-metropolis-6 dp-metropolis-7 dp-metropolis-11 dp-metropolis-12 dp-metropolis-37 dp-metropolis-92
+    guild 34 dp-hamlet-54 dp-village-8 dp-village-11 dp-village-28 dp-village-29 dp-village-33 dp-village-37 dp-village-38 dp-village-48 dp-village-49 dp-village-56 dp-village-59 dp-village-62 dp-village-79 dp-village-80
+    holder.owner 70 dp-thorp-21 dp-thorp-29 dp-thorp-39 dp-thorp-45 dp-thorp-59 dp-thorp-92 dp-thorp-97 dp-thorp-102 dp-thorp-110 dp-thorp-127 dp-thorp-134 dp-thorp-148 dp-hamlet-3 dp-hamlet-7 dp-hamlet-16
+    holder.reader 70 dp-thorp-21 dp-thorp-29 dp-thorp-39 dp-thorp-45 dp-thorp-59 dp-thorp-92 dp-thorp-97 dp-thorp-102 dp-thorp-110 dp-thorp-127 dp-thorp-134 dp-thorp-148 dp-hamlet-3 dp-hamlet-7 dp-hamlet-16
+    lawAffinity 900 dp-thorp-0 dp-thorp-1 dp-thorp-2 dp-thorp-3 dp-thorp-4 dp-thorp-5 dp-thorp-6 dp-thorp-7 dp-thorp-8 dp-thorp-9 dp-thorp-10 dp-thorp-11 dp-thorp-12 dp-thorp-13 dp-thorp-14
+    lawFit 900 dp-thorp-0 dp-thorp-1 dp-thorp-2 dp-thorp-3 dp-thorp-4 dp-thorp-5 dp-thorp-6 dp-thorp-7 dp-thorp-8 dp-thorp-9 dp-thorp-10 dp-thorp-11 dp-thorp-12 dp-thorp-13 dp-thorp-14
+    mandate 70 dp-thorp-21 dp-thorp-29 dp-thorp-39 dp-thorp-45 dp-thorp-59 dp-thorp-92 dp-thorp-97 dp-thorp-102 dp-thorp-110 dp-thorp-127 dp-thorp-134 dp-thorp-148 dp-hamlet-3 dp-hamlet-7 dp-hamlet-16
+    mandateApplied 69 dp-thorp-21 dp-thorp-29 dp-thorp-39 dp-thorp-45 dp-thorp-59 dp-thorp-92 dp-thorp-97 dp-thorp-102 dp-thorp-110 dp-thorp-127 dp-thorp-134 dp-thorp-148 dp-hamlet-3 dp-hamlet-7 dp-hamlet-16
+    military 110 dp-town-10 dp-town-11 dp-town-33 dp-town-39 dp-town-46 dp-town-58 dp-town-61 dp-town-68 dp-town-91 dp-town-116 dp-town-127 dp-town-137 dp-town-143 dp-town-144 dp-town-148
+    sovereign 5 dp-city-54 dp-metropolis-33 dp-metropolis-63 dp-metropolis-72 dp-metropolis-105
+KEYS-912-V.jsonl {'births': 900, 'lawAffinity': 900, 'lawFit': 900, 'caretaker': 107, 'holder.owner': 51, 'holder.reader': 51, 'mandate': 60, 'mandateApplied': 57, 'guild': 36, 'law_order (source id only)': 32, 'sovereign': 1, 'law_order': 50, 'military': 143, 'crown': 14, 'claimants': 1, 'claimantsVacant': 1}
+   the pulse coup kept (born, renamed): {'(False, False)': 351, '(True, False)': 279}
+    caretaker 107 dp-thorp-1 dp-thorp-2 dp-thorp-7 dp-thorp-17 dp-thorp-19 dp-thorp-20 dp-thorp-22 dp-thorp-27 dp-thorp-29 dp-thorp-41 dp-thorp-42 dp-thorp-45 dp-thorp-50 dp-thorp-54 dp-thorp-57
+    claimants 1 dp-metropolis-128
+    claimantsVacant 1 dp-metropolis-128
+    crown 14 dp-city-43 dp-city-88 dp-city-113 dp-city-140 dp-metropolis-3 dp-metropolis-7 dp-metropolis-23 dp-metropolis-43 dp-metropolis-68 dp-metropolis-96 dp-metropolis-122 dp-metropolis-125 dp-metropolis-128 dp-metropolis-130
+    guild 36 dp-hamlet-83 dp-hamlet-98 dp-hamlet-137 dp-hamlet-142 dp-village-8 dp-village-20 dp-village-21 dp-village-22 dp-village-24 dp-village-33 dp-village-39 dp-village-40 dp-village-58 dp-village-59 dp-village-62
+    holder.owner 51 dp-thorp-15 dp-thorp-21 dp-thorp-30 dp-thorp-39 dp-thorp-58 dp-thorp-59 dp-thorp-64 dp-thorp-66 dp-thorp-80 dp-thorp-86 dp-thorp-90 dp-thorp-95 dp-thorp-96 dp-thorp-99 dp-thorp-123
+    holder.reader 51 dp-thorp-15 dp-thorp-21 dp-thorp-30 dp-thorp-39 dp-thorp-58 dp-thorp-59 dp-thorp-64 dp-thorp-66 dp-thorp-80 dp-thorp-86 dp-thorp-90 dp-thorp-95 dp-thorp-96 dp-thorp-99 dp-thorp-123
+    lawAffinity 900 dp-thorp-0 dp-thorp-1 dp-thorp-2 dp-thorp-3 dp-thorp-4 dp-thorp-5 dp-thorp-6 dp-thorp-7 dp-thorp-8 dp-thorp-9 dp-thorp-10 dp-thorp-11 dp-thorp-12 dp-thorp-13 dp-thorp-14
+    lawFit 900 dp-thorp-0 dp-thorp-1 dp-thorp-2 dp-thorp-3 dp-thorp-4 dp-thorp-5 dp-thorp-6 dp-thorp-7 dp-thorp-8 dp-thorp-9 dp-thorp-10 dp-thorp-11 dp-thorp-12 dp-thorp-13 dp-thorp-14
+    law_order 50 dp-town-2 dp-town-43 dp-town-45 dp-town-48 dp-town-52 dp-town-53 dp-town-58 dp-town-69 dp-town-73 dp-town-83 dp-town-86 dp-town-88 dp-town-130 dp-town-136 dp-town-139
+    law_order (source id only) 32 dp-hamlet-141 dp-town-7 dp-town-9 dp-town-19 dp-town-36 dp-town-41 dp-town-44 dp-town-47 dp-town-57 dp-town-75 dp-town-80 dp-town-92 dp-town-96 dp-town-101 dp-town-104
+    mandate 60 dp-thorp-15 dp-thorp-21 dp-thorp-30 dp-thorp-39 dp-thorp-58 dp-thorp-59 dp-thorp-64 dp-thorp-66 dp-thorp-80 dp-thorp-86 dp-thorp-90 dp-thorp-95 dp-thorp-96 dp-thorp-99 dp-thorp-123
+    mandateApplied 57 dp-thorp-15 dp-thorp-21 dp-thorp-30 dp-thorp-39 dp-thorp-58 dp-thorp-59 dp-thorp-64 dp-thorp-66 dp-thorp-80 dp-thorp-86 dp-thorp-90 dp-thorp-95 dp-thorp-96 dp-thorp-99 dp-thorp-123
+    military 143 dp-town-2 dp-town-3 dp-town-4 dp-town-6 dp-town-16 dp-town-17 dp-town-20 dp-town-21 dp-town-27 dp-town-28 dp-town-43 dp-town-45 dp-town-48 dp-town-52 dp-town-53
+    sovereign 1 dp-village-63

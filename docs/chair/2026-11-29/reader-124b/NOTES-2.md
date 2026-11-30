@@ -179,6 +179,95 @@ row itself has a pointer comment on factionRename.js's line.
 
 **(5) Its own commit: CONFIRMED.** 252d2e985 touches vite.config.js alone.
 
+### The chair's rulings received at 05:04 UTC
+The chair sent two messages:
+- **04:33:** include f4049080b (the 12 citations re-pointed) and the register commit for scripts/mutation-coverage-manifest.json:26.
+- **04:50:** both STOPPER findings are ACCEPTED and RULED a cure now:
+  1. one writer for kind keys, with a source scan against any other `kind.` assignment; P4 must red;
+  2. withoutGoverningVerdicts strips `kind.form` too, with the governing verdicts listed in one place and (m) asserting the whole list.
+
+  Then: "Finish your R4 on 1,800 and the key probe. Then judge the builder's next tip: the two cures with their mutants, the TCD-1
+  re-point, and the b340f50a0 merge on top."
+
+### S1. R5 to R8 at 912d98302 against the tip (CONFIRMED; `results2/S1-912-baseline.txt`)
+This is the same reader probe at 912 (`tools2/r124b-keys912.jsx`), born vs every power renamed through the store.
+
+| at 912d98302, the readers that moved | C | V |
+|---|---|---|
+| holderOf (R7, and the appointed rule) | 70 | 51 |
+| law_order (R8), by score | 0 | 50 |
+| claimants (R6) | 0 | 1 |
+| the coup's kept form (R5), kept born -> kept renamed | 381 -> 0 | 279 -> 0 |
+| guild (R2) | 34 | 36 |
+| war will | 110 | 143 |
+| mandate | 70 | 60 |
+| crown | 16 | 14 |
+| caretaker | 38 | 107 |
+| sovereign | 5 | 1 |
+| law affinity | 900 (all; my "Compact" names hit the frontier class) | 900 |
+
+At the tip, every one of these is 0 on all 1,800 births, on the owner's and the served record.
+
+### S8. The citation re-point f4049080b and the register 522ff930b (read 05:05 UTC)
+- **f4049080b, CONFIRMED by execution.** Each of the 9 distinct re-pointed addresses holds, at f4049080b, the same 7-line window its old
+  address held at 912d98302. The cited files:
+  - institutionTable.js's cite string `rulingPower.js:224-230 -> 225-231`;
+  - causalState.js :369, :380, :306;
+  - rulingPower.js :225, :214, :402;
+  - religionLegitimacy.js :54;
+  - religionState.js :649.
+- **522ff930b** changes "rulingPower.js:225" to ":226" inside the manifest's rationale and nothing else.
+- **ONE FOR THE CHAIR, CONFIRMED.** TCD-1 records what the instrument REPORTED at the historical sha eca65c8a:
+  - the records are `tests/lint/observedShapeReaders.walker.test.js:57` and the manifest;
+  - at eca65c8a, rulingPower.js:225 holds `faction?.id`;
+  - re-pointed to :226, both now misstate that sha, and the read itself stands at :260 at the tip (:259 at 912);
+  - as history it should stay :225, or say "at eca65c8a".
+
+  Sent to the chair at 05:07 UTC.
+
+### S7. tests/build under VERIFY_DIST=1
+- **At the row** (wt-merge at 252d2e985, its own dist): 13 failed | 609 passed | 6 skipped. The 13 are the builder's 13 by name:
+  - engineBundleReplay x3;
+  - engineServiceCore x1;
+  - engineServiceStoreParity x4;
+  - generationWorkerLazy x1;
+  - vendorPdfLazy x4.
+- **engineChunkLazy and customContentCharsetLazy**, run alone at the row: every case passes.
+- **At the tip** b0df67792: the same 13 by name (`diff` empty).
+- **The line:** running.
+- **The ceilings, red at 912 already:**
+  - the engine chunk is 937,184 B at 912 and at the line, 937,314 at the tip; its ceiling is 909,928;
+  - the generation worker is 2,746,933 B at 912, 2,744,285 at the line and 2,750,683 at the tip; its ceiling is 2,579,708.
+
+### STOPPER 2, sent at 05:17 UTC: the coup arm moves a shared line beyond the name, by name order (CONFIRMED)
+The run is `tools2/r124b-couparm.jsx` on every 12th C birth: coup, then every power renamed, then every power renamed again, against
+the coup-only town.
+
+On C dp-city-126 (owner's and shared, World/Traditions):
+"A fair day that blesses the market… in the keeping of the Merchant Guild Council" -> "…in the keeping of the Garnet Accord".
+
+**The cause** (by probe):
+- `traditionDescription.js :: powerFor` takes the strongest merchant or craft power, and breaks ties by name (`n(x) < n(y)`).
+- The kept coup gives the winner +6, so the seat (24) and Merchant Guilds (18 + 6) tie.
+- Renaming flips the alphabetical order.
+
+The builder's coup arm (every 6th birth, dp-city-126 among them) showed shared 0: its second names happened to keep the born order.
+
+The same shape, by reading (PLAUSIBLE, not seen moving): `seat/holderOfSeat.js:315`, holderOf's R3. The class is K8's (i), a view-time
+pick keyed on the name; it is not in K8-INVENTORY.md.
+
+### An identity class R4 shows (attributed, not a finding)
+On C, so far 16 towns of the partial run: a power born with its house's name ("Merchant oligarchy") becomes a door once renamed.
+- **Why:** the house keeps its name, by the institution ledger's design, and the mention linker (`dossier/linkMentions.js`: ambiguous
+  names do not link) no longer sees the name twice.
+- **The words** are equal; my walker reads the link as its own line ("§P0").
+- **Checks:**
+  - the records from the real slice and from the builder's `renameFactionImpl` store are byte-equal;
+  - the link is there at ec7609175 too;
+  - the builder's R4 has no bare-name line at all;
+  - the control names "Ashen oligarchy", "Merchant oligarchy Two" and "The Merchant oligarchy" all link.
+- This is the identity join of my first read, and the builder's class list omits it.
+
 ## Running (04:34 UTC on)
 - **R4 at the tip** on all 1,800 births. Owner and shared pages, born vs every power renamed. Three workers (`tools2/worker.sh`),
   `r124b-r4.jsx`.
