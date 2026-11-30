@@ -35,6 +35,7 @@ beforeAll(async () => {
   born.V = generateSettlementPipeline(birthConfig(V_CONFIG), null, { seed: 'dp-city-21', customContent: {} });
   born.C = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
   born.V99 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-99', customContent: {} }); // the bare base (the chair's BUILD, 03:09)
+  born.V98 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-98', customContent: {} }); // K12-S1 (READER 124d's stopper)
 }, HEAVY);
 
 /** @param {unknown} v @returns {string[]} */
@@ -292,5 +293,83 @@ describe('K12: THE BARE BASE IN A KEYED GOAL (the chair\'s ruling of 03:09 UTC o
     expect(keyed(rec, (id) => id !== person.id), 'every goal keyed to another person, unmoved').toEqual(others);
     applyNpcRenameToSettlement(rec, NEW, who);
     expect(JSON.stringify(rec), 'and back, byte for byte').toBe(JSON.stringify(s));
+  });
+});
+
+describe('K12-S1: A NEW NAME THAT HOLDS THE OLD ONE writes each form of the old name ONCE (the thirteenth chair\'s ruling of 09:53 UTC on 2026-11-30; READER 124d\'s stopper)', () => {
+  // The person's rename runs up to three forms over one text: the keyed goal's bare base, the stripped possessive, the full name.
+  // Where the new name holds the old one ("Old Minghao Ma", "Minghao Ma II", "Minghao Ma (the elder)"), a later form must never
+  // find the old name inside what an earlier form wrote: "Old Old Minghao Ma", "Daiyu Li (the elder) the elder's".
+  // THE ORACLE: the same rename to a NEUTRAL name of the same shape (one that holds no old name), whose forms are then swapped
+  // for the new name's own: the stripped possessive, the full name, the bare base.
+  /** @param {string} n */ const stripped = (n) => { const m = /^(.*\S)\s*\(([^()]+)\)$/.exec(n); return m ? `${m[1]} ${m[2]}` : null; };
+  /** @param {string} n */ const bareOf = (n) => { const m = /^(.*\S)\s*\(([^()]+)\)$/.exec(n); return m ? m[1] : n; };
+  /** @param {string} t */ const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  /** the oracle's text, its neutral forms swapped for the new name's @param {string} t @param {string} Z @param {string} B */
+  const swap = (t, Z, B) => {
+    const pairs = /** @type {[string, string][]} */ ([[stripped(Z) ? `${stripped(Z)}'s` : '', stripped(B) ? `${stripped(B)}'s` : `${B}'s`], [Z, B], [bareOf(Z), bareOf(B)]].filter(([a]) => a));
+    return t.replace(new RegExp(pairs.map(([a]) => esc(a)).join('|'), 'g'), (m) => /** @type {[string, string]} */ (pairs.find(([a]) => a === m))[1]);
+  };
+  /** the four shapes of a new name that holds `who`, each with its neutral twin @param {string} who */
+  const shapes = (who) => [[`Old ${who}`, 'Odalric Venn'], [`${who} II`, 'Odalric Venn'], [`${who} (the elder)`, 'Odalric Venn (the elder)'], [`Sir ${who} (the elder)`, 'Odalric Venn (the elder)']];
+  /** rename `who` to `B` on a copy of `s`; the leaves that differ from the oracle; and whether the rename back is byte for byte
+   * @param {any} s @param {string} who @param {string} B @param {string} Z */
+  const judge = (s, who, B, Z) => {
+    const got = clone(s); applyNpcRenameToSettlement(got, who, B);
+    const ora = clone(s); applyNpcRenameToSettlement(ora, who, Z);
+    const g = strings(got); const o = strings(ora);
+    const wrong = g.filter((t, i) => t !== swap(o[i], Z, B));
+    const back = clone(got); applyNpcRenameToSettlement(back, B, who);
+    return { got, wrong, back: JSON.stringify(back) === JSON.stringify(s) };
+  };
+  /** @param {any} s @param {string} needle */ const leafWith = (s, needle) => strings(s).filter((t) => t.includes(needle));
+
+  it('READER 124d\'s four renames on V dp-village-98, through the writer: each new name written once', () => {
+    const s = born.V98;
+    expect(leafWith(s, 'how much is owed to Minghao Ma.').length, 'the premise: a keyed goal names Minghao Ma').toBe(1);
+    expect(leafWith(s, 'Daiyu Li\'s first post').length, 'the premise: a sentence holds Daiyu Li\'s possessive').toBe(1);
+    const old = judge(s, 'Minghao Ma', 'Old Minghao Ma', 'Odalric Venn').got;
+    expect(leafWith(old, 'how much is owed to'), 'Old Minghao Ma, once').toEqual(['Make sure no one else learns how much is owed to Old Minghao Ma.']);
+    const second = judge(s, 'Minghao Ma', 'Minghao Ma II', 'Odalric Venn').got;
+    expect(leafWith(second, 'how much is owed to'), 'Minghao Ma II, once').toEqual(['Make sure no one else learns how much is owed to Minghao Ma II.']);
+    const elder = judge(s, 'Minghao Ma', 'Minghao Ma (the elder)', 'Odalric Venn (the elder)').got;
+    expect(leafWith(elder, 'the elder) the elder'), 'no possessive rewritten twice').toEqual([]);
+    expect(leafWith(elder, 'Minghao Ma the elder\'s').length, 'the possessive, written once in the generator\'s stripped form').toBeGreaterThan(0);
+    const sir = judge(s, 'Daiyu Li', 'Sir Daiyu Li (the elder)', 'Odalric Venn (the elder)').got;
+    expect(leafWith(sir, 'first post'), 'Sir Daiyu Li the elder\'s, once').toEqual([leafWith(s, 'Daiyu Li\'s first post')[0]
+      .replace('vouched for Daiyu Li when', 'vouched for Sir Daiyu Li (the elder) when').replace('Daiyu Li\'s first post', 'Sir Daiyu Li the elder\'s first post')]);
+  });
+  it('THE CLASS on V dp-village-98 and -99: every plain person a stored sentence names, renamed to a prefix, a suffix, a bracket and a title with a bracket (36 renames), writes what the neutral oracle writes, and each RENAME BACK is byte for byte', () => {
+    /** @type {string[]} */ const faults = [];
+    let renames = 0;
+    for (const s of [born.V98, born.V99]) {
+      const all = strings(s);
+      const people = (s.npcs || []).map((/** @type {any} */ n) => String(n.name)).filter((n) => !/\(/.test(n) && all.some((t) => t !== n && t.includes(n)));
+      for (const who of people) {
+        for (const [B, Z] of shapes(who)) {
+          renames += 1;
+          const { wrong, back } = judge(s, who, B, Z);
+          if (wrong.length) faults.push(`${who} -> ${B}: ${wrong.length} leaf(s), first: ${wrong[0]}`);
+          if (!back) faults.push(`${B} -> ${who}: the rename back is not byte for byte`);
+        }
+      }
+    }
+    expect(renames, 'the premise: the reader\'s 36 renames').toBe(36);
+    expect(faults).toEqual([]);
+  });
+  it('THE CLASS on a BRACKETED old name with a keyed goal (the bare base, the stripped possessive, the full name in one text): each shape written once, and back byte for byte', () => {
+    const WHO = 'Pradeep Kapur (the militia captain)';
+    const fixture = () => ({ name: 'Bramblewatch', npcs: [
+      { id: 'm', name: WHO },
+      { id: 't', name: 'Tukaram Kapoor', goal: { long: `Clear the debt to Pradeep Kapur before ${WHO} learns of it, or Pradeep Kapur the militia captain's men will.`,
+        intent: { long: { kind: 'debtor', target: { kind: 'npc', id: 'm' } } } } },
+    ], relationships: [{ npc1Name: WHO, npc2Name: 'Tukaram Kapoor', description: `Tukaram Kapoor keeps Pradeep Kapur the militia captain's books for ${WHO}.` }] });
+    /** @type {string[]} */ const faults = [];
+    for (const [B, Z] of [[`Old ${WHO}`, 'Odalric Venn (the reeve)'], ['Sir Pradeep Kapur (the militia captain)', 'Odalric Venn (the reeve)'], ['Pradeep Kapur II (the militia captain)', 'Odalric Venn (the reeve)'], ['Pradeep Kapur (the elder)', 'Odalric Venn (the elder)']]) {
+      const { wrong, back } = judge(fixture(), WHO, B, Z);
+      if (wrong.length) faults.push(`${B}: ${wrong.join(' | ')}`);
+      if (!back) faults.push(`${B}: the rename back is not byte for byte`);
+    }
+    expect(faults).toEqual([]);
   });
 });

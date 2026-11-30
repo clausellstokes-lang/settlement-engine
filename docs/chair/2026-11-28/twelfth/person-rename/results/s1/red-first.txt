@@ -1,0 +1,29 @@
+# K12-S1 RED at ae0488ccc's src (tests only), 09:57 UTC 2026-11-30
+     × READER 124d's four renames on V dp-village-98, through the writer: each new name written once
+     × THE CLASS on V dp-village-98 and -99: every plain person a stored sentence names, renamed to a prefix, a suffix, a bracket and a title with a bracket (36 renames), writes what the neutral oracle writes, and each RENAME BACK is byte for byte
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 19 passed (21)
++   "Minghao Ma -> Old Minghao Ma: 2 leaf(s), first: Make sure no one else learns how much is owed to Old Old Minghao Ma.",
++   "Minghao Ma -> Minghao Ma II: 2 leaf(s), first: Make sure no one else learns how much is owed to Minghao Ma II II.",
++   "Minghao Ma -> Minghao Ma (the elder): 4 leaf(s), first: Make sure no one else learns how much is owed to Minghao Ma (the elder).",
++   "Minghao Ma (the elder) -> Minghao Ma: the rename back is not byte for byte",
++   "Minghao Ma -> Sir Minghao Ma (the elder): 4 leaf(s), first: Make sure no one else learns how much is owed to Sir Sir Minghao Ma (the elder).",
++   "Sir Minghao Ma (the elder) -> Minghao Ma: the rename back is not byte for byte",
++   "Daiyu Li -> Daiyu Li (the elder): 1 leaf(s), first: Gwon Wei vouched for Daiyu Li (the elder) when nobody else would. Daiyu Li (the elder) the elder's first post came from that word.",
++   "Daiyu Li (the elder) -> Daiyu Li: the rename back is not byte for byte",
++   "Daiyu Li -> Sir Daiyu Li (the elder): 1 leaf(s), first: Gwon Wei vouched for Sir Daiyu Li (the elder) when nobody else would. Sir Sir Daiyu Li (the elder) the elder's first post came from that word.",
++   "Sir Daiyu Li (the elder) -> Daiyu Li: the rename back is not byte for byte",
++   "Gopal Banerjee -> Old Gopal Banerjee: 2 leaf(s), first: Be the one Old Old Gopal Banerjee sends whenever something must be done for the Elder Council this season.",
++   "Gopal Banerjee -> Gopal Banerjee II: 2 leaf(s), first: Be the one Gopal Banerjee II II sends whenever something must be done for the Elder Council this season.",
++   "Gopal Banerjee -> Gopal Banerjee (the elder): 2 leaf(s), first: Be the one Gopal Banerjee (the elder) sends whenever something must be done for the Elder Council this season.",
++   "Gopal Banerjee -> Sir Gopal Banerjee (the elder): 2 leaf(s), first: Be the one Sir Sir Gopal Banerjee (the elder) sends whenever something must be done for the Elder Council this season.",
++   "Sir Gopal Banerjee (the elder) -> Gopal Banerjee: the rename back is not byte for byte",
++   "Nalini Choudhry -> Nalini Choudhry (the elder): 1 leaf(s), first: Gopal Banerjee paid Nalini Choudhry (the elder) the elder's bail eleven years ago and has never mentioned it. Nalini Choudhry (the elder) mentions it to no one.",
++   "Nalini Choudhry (the elder) -> Nalini Choudhry: the rename back is not byte for byte",
++   "Nalini Choudhry -> Sir Nalini Choudhry (the elder): 1 leaf(s), first: Gopal Banerjee paid Sir Sir Nalini Choudhry (the elder) the elder's bail eleven years ago and has never mentioned it. Sir Nalini Choudhry (the elder) mentions it to no one.",
++   "Sir Nalini Choudhry (the elder) -> Nalini Choudhry: the rename back is not byte for byte",
++   "Tukaram Kapoor -> Old Tukaram Kapoor: 1 leaf(s), first: Protect Old Old Tukaram Kapoor from anyone who would bring them down.",
++   "Tukaram Kapoor -> Tukaram Kapoor II: 1 leaf(s), first: Protect Tukaram Kapoor II II from anyone who would bring them down.",
++   "Tukaram Kapoor -> Tukaram Kapoor (the elder): 1 leaf(s), first: Protect Tukaram Kapoor (the elder) from anyone who would bring them down.",
++   "Tukaram Kapoor -> Sir Tukaram Kapoor (the elder): 1 leaf(s), first: Protect Sir Sir Tukaram Kapoor (the elder) from anyone who would bring them down.",
++   "Sir Tukaram Kapoor (the elder) -> Tukaram Kapoor: the rename back is not byte for byte",
