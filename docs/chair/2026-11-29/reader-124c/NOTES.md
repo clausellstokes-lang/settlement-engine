@@ -267,3 +267,44 @@ The cure: `renameTownInEventLog` passes over every `type === 'RENAME_SETTLEMENT'
 - **editCorpusRatchet on the patched tree** (full log, 23:00 UTC): 3 failed | 5 passed (8).
   - The reds are A3, A4 and A7. Their failing assertions are byte-identical to the base's d41511438 block (`results/editCorpusRatchet-k12patched-bb7bdcc65.block`).
   - These are the line's reds, so the patch adds none. Its rewritten [21, 14] -> [21, 2] passes.
+
+## e72bc7aae (the register's rung 47, acts 1-2; the gallery scrub of the mark, d82d4aa34): JUDGING, 23:07 UTC onward
+- **Gates:** observed-shape exit 0; typecheck:ratchet 167/167; domain:strict 1,113/1,113. tests/lint each alone is running.
+- **(A):** a-back 4/4 and a-back2 4/4, as at bb7bdcc65 (`results/a-back*-e72bc7aae.jsonl`).
+- **(C)/(D):**
+  - c-regen 6/6: the born ticks' hashes equal the base's, and the library and map-import roads keep the name.
+  - c-ticks 6/6: three ticks in a row. Never-renamed towns get no mark and Apply Saved behaves as at base.
+  - c-reload 6/6; c-served 6/6, with no mark served by the public sanitizer.
+- **The mark on the DM-full road** (`probes/c-dmfull.test.js.txt`; the net-current `_gallery_dm_full_json`, get_gallery_dossier's projection when gallery_share_dm, in pglite):
+  - At 1aa5d9204 the share serves the mark and the import keeps it.
+  - At e72bc7aae the share still serves it (its value is the printed name), and the import drops it, 2/2.
+  - The public sanitizer never serves it. The map read (get_gallery_map, 088) is public-only.
+- **K2-8's shield** (e-sweep, 8 words x 16 towns): identical to 783384680, where the chair accepted it. 6 words move 0 leaves; Clock moves 616 per town and Guard 18 per town (the amended limit).
+- **e-limits:** identical to 783384680.
+- **K2-10** (k210): identical to 61336001e.
+- **The page probes at e72bc7aae** (`results/a-store-e72bc7aae-summary.jsonl`):
+  - **Born, C:** 30 towns, 15 canon, the coup applied on 8. Old-name lines printed: the rename's own record 90 times (6 pages x 15); DM-event lines 0, where 783384680 had 48; others 0.
+  - **Born, V:** the same at 90/0/0, where 783384680 had 60 DM-event lines.
+  - **Lived, 16 towns:** the record 96, others 0. The stored old name is the rename record (targetId, narrativeSummary) and the DM-named town's own column (a named limit).
+  - **All three:** other rows 0, other names 0, render errors 0. Rename back is byte for byte save the named homes, now including the mark (`backMark`, named in townRename.js's header).
+  - **BOTH NAMES (the chair's question), answered on every page:** no. Outside the rename records no page prints the old name.
+- **K12 at e72bc7aae** (the same patch; `results/k12-sweep-e72bc7aae.json`): identical to bb7bdcc65.
+  - Patched: 0 left, back 539/539, edited 174/174 with no split.
+  - Unpatched: 524/539 left.
+- **lint each-alone OFFERED ON zzreader:** `tests/lint/chainPrintSites.walker.test.js` was red at e72bc7aae ("expected [ 'zzreader' ] to deeply equal []"). It is MY probe directory at the worktree root, a reader's artefact: the same file at e72bc7aae in a clean worktree passes 6/6.
+  - From here on, lint each-alone runs in CLEAN worktrees (wt-clean, wt-clean2; no zzreader).
+
+## 67bca37e7 (the lighting census by its own door; docs; src unchanged since e72bc7aae): GATES AND BIRTHS, CONFIRMED 23:46-00:09 UTC
+- **Gates:**
+  - observed-shape exit 0;
+  - typecheck:ratchet 167/167;
+  - domain:strict 1,113/1,113;
+  - tests/lint each alone in two clean worktrees: 228/231. The 3 reds are proseComposed.walker, proseCorpusBytes and siteCoherenceRatchet, their failing assertions identical to d41511438's (`results/lint-67bca37e7-*.block`). ledgerCitationIntegrity is 10/10.
+  - `results/lint-each-alone-67bca37e7.tsv`.
+- **Births:** C and V, 1,800/1,800 byte-identical to d41511438 (`results/births-67bca37e7.jsonl`).
+- **(b) before the load:** on the lived town Hartstadt, B1-B4 are identical to 61336001e. Earlier names hold 0 leaves in memory and in the local cache, and the final name holds 580 (`results/b-beforeload-67bca37e7.jsonl`).
+- **Carried by the diff:**
+  - Since 61336001e the src diff is SettlementsPanel.onLoad, settlements/helpers.js, townRename.js, importScrub.js, editSlice.js, the two gallery imports and settlementRenameHelpers.js.
+  - No view code moved and the births are identical, so (d)'s pages (K5/K10) carry from 61336001e.
+  - K6's id line is unchanged in renameTownInRecord.
+- **PLAUSIBLE (read):** a table-authored chronicle line is always typed `TABLE_INCIDENT` (tableLedger.js, pendingEditIntents.js), so none can fall under the `RENAME_SETTLEMENT` exemption.

@@ -1,0 +1,54 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/lint/proseCorpusBytes.test.js > the prose byte ratchet — the roster and the measurement (ARCH §10) > RAW is EXACT: above fails, below demands the row be lowered
+AssertionError: expected [ …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "src/data/dossierStateProse/defense.generated.js: grew to 302506 raw bytes, over the committed 287394. Append a declared row to scripts/.prose-byte-baseline.json naming the car and the delta, and move this number onto 302506.",
++   "src/data/dossierStateProse/economy.generated.js: grew to 214399 raw bytes, over the committed 196627. Append a declared row to scripts/.prose-byte-baseline.json naming the car and the delta, and move this number onto 214399.",
++   "src/data/dossierStateProse/general.generated.js: grew to 312480 raw bytes, over the committed 307568. Append a declared row to scripts/.prose-byte-baseline.json naming the car and the delta, and move this number onto 312480.",
++   "src/data/dossierStateProse/power.generated.js: grew to 139998 raw bytes, over the committed 136414. Append a declared row to scripts/.prose-byte-baseline.json naming the car and the delta, and move this number onto 139998.",
++   "src/data/dossierStateProse/stressors.generated.js: grew to 149042 raw bytes, over the committed 148435. Append a declared row to scripts/.prose-byte-baseline.json naming the car and the delta, and move this number onto 149042.",
++   "src/data/dossierStateProse/warFaith.generated.js: grew to 181969 raw bytes, over the committed 180478. Append a declared row to scripts/.prose-byte-baseline.json naming the car and the delta, and move this number onto 181969.",
++ ]
+
+ ❯ tests/lint/proseCorpusBytes.test.js:157:19
+    155|       }
+    156|     }
+    157|     expect(drift).toEqual([]);
+       |                   ^
+    158|   });
+    159|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/lint/proseCorpusBytes.test.js > the prose byte ratchet — the roster and the measurement (ARCH §10) > GZIP sits inside the 1 % band around its committed figure
+AssertionError: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "src/data/dossierStateProse/defense.generated.js: gzip is 40020 against the committed 37962, a move of 2058 bytes, outside the 1 % band. A payload change reds the RAW arm first, so a gzip-only move this large means the zlib build changed: re-measure and move the row, saying so.",
++   "src/data/dossierStateProse/economy.generated.js: gzip is 28973 against the committed 26784, a move of 2189 bytes, outside the 1 % band. A payload change reds the RAW arm first, so a gzip-only move this large means the zlib build changed: re-measure and move the row, saying so.",
++   "src/data/dossierStateProse/general.generated.js: gzip is 39474 against the committed 38822, a move of 652 bytes, outside the 1 % band. A payload change reds the RAW arm first, so a gzip-only move this large means the zlib build changed: re-measure and move the row, saying so.",
++   "src/data/dossierStateProse/power.generated.js: gzip is 19239 against the committed 18762, a move of 477 bytes, outside the 1 % band. A payload change reds the RAW arm first, so a gzip-only move this large means the zlib build changed: re-measure and move the row, saying so.",
++ ]
+
+ ❯ tests/lint/proseCorpusBytes.test.js:174:19
+    172|       }
+    173|     }
+    174|     expect(drift).toEqual([]);
+       |                   ^
+    175|   });
+    176|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+

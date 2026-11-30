@@ -1,0 +1,16 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/lint/proseComposed.walker.test.js > A0b — the text claims every declared field and no other > ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY
+AssertionError: expected 20 to be less than or equal to 19
+ ❯ tests/lint/proseComposed.walker.test.js:663:33
+    661|     // SHRINK-ONLY, and NOT an exact pin. The rewrite wave pays this d…
+    662|     // ADDS a claim the census does not license reds here on the day i…
+    663|     expect(tally['over-claim']).toBeLessThanOrEqual(OVER_CLAIM_CEILING…
+       |                                 ^
+    664|     expect(tally['under-claim']).toBeLessThanOrEqual(UNDER_CLAIM_CEILI…
+    665|     expect(tally['implicit-negation']).toBeLessThanOrEqual(13);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+

@@ -1,0 +1,51 @@
+{
+ "patched_e72bc7aae": {
+  "towns": 60,
+  "people": 539,
+  "peopleWithOldNameLeft": 0,
+  "leavesLeft": 0,
+  "leftByHome": {},
+  "strippedLeft": 0,
+  "backByteForByte": 539,
+  "otherNamesMoved": 0,
+  "editedTowns": 49,
+  "editedHomes": 174,
+  "fieldMoved": 174,
+  "valueMoved": 174,
+  "originalHeldOld": 0,
+  "originalMoved": 4,
+  "fieldLedgerSplit": 0,
+  "fieldNotValue": 0
+ },
+ "unpatched_e72bc7aae": {
+  "towns": 60,
+  "people": 539,
+  "peopleWithOldNameLeft": 524,
+  "leavesLeft": 3381,
+  "leftByHome": {
+   "$.relationships[].description": 1349,
+   "$.relationships[].tension": 1247,
+   "$.pressureSentence": 37,
+   "$.npcs[].goal.short": 265,
+   "$.npcs[].goal.long": 242,
+   "$.npcs[].secret.what": 89,
+   "$.npcs[].secret.stakes": 24,
+   "$.prominentRelationship.npc2": 17,
+   "$.prominentRelationship.phrasing": 33,
+   "$.prominentRelationship.full": 35,
+   "$.prominentRelationship.tension": 30,
+   "$.prominentRelationship.npc1": 13
+  },
+  "strippedLeft": 0,
+  "backByteForByte": 539,
+  "otherNamesMoved": 0,
+  "editedTowns": 49,
+  "editedHomes": 174,
+  "fieldMoved": 0,
+  "valueMoved": 0,
+  "originalHeldOld": 4,
+  "originalMoved": 0,
+  "fieldLedgerSplit": 4,
+  "fieldNotValue": 0
+ }
+}
