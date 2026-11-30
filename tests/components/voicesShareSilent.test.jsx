@@ -8,6 +8,11 @@
  * `projectShareVeil`, rendered read-only as PublicDossierView renders it) prints none of them and no signature, under
  * every veil marker: a share before the veil (unmarked), a marked share with no delta, and a marked share hiding a
  * person's card. The PLAYER VIEW inside the owner's app prints none either.
+ *
+ * R3-5 (c) (READER VOICES 4; the thirteenth chair's V-R3-5b): the owner's page plans with the DM's custom rites (V-4 (F)).
+ * The plant's store holds none, so the provider dropping them (`voicesAudience.customTraditions` nulled) survived every
+ * test. The last case walks the owner's page of C dp-city-4, whose rite's own card speaks, with one rite in the store: the
+ * page prints the quotes only the plan WITH the rite gives, and none that only the plan without it gives.
  */
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
@@ -97,4 +102,30 @@ describe('the shared page and the player view print no quote; the owner\'s page 
     // anchored: the page holds the town's name (above), and THE PLANT holds the owner's page printing this signed form
     expect(signedOf(town).filter((q) => page.includes(q))).toEqual([]);
   }, 180_000);
+});
+
+describe('R3-5 (c): the owner\'s page plans with the DM\'s rites in the store (the provider, V-4 (F))', () => {
+  it('C dp-city-4, one custom rite in the store: the walked page prints every quote only the plan WITH the rite gives, and none only the plan without it gives', async () => {
+    const CUSTOM = Object.freeze([{ id: 'lantern-night', name: 'Lantern Night', motifElement: 'harvest', motifAct: 'feast' }]);
+    const born = generateSettlementPipeline(birthConfig({ settType: 'city' }), null, { seed: 'dp-city-4', customContent: {} });
+    const rt = withPublicProse(born, composePublicProse(born));
+    const planWith = voicesMod.voicePlanOf(rt, { audience: 'owner', customTraditions: CUSTOM });
+    const planWithout = voicesMod.voicePlanOf(rt, { audience: 'owner' });
+    /** the quotes' printed texts @param {any} plan */
+    const textsOf = (plan) => [...plan.quotes.values()].map((q) => `“${q.text}”`);
+    const onlyWith = textsOf(planWith).filter((q) => !textsOf(planWithout).includes(q));
+    const onlyWithout = textsOf(planWithout).filter((q) => !textsOf(planWith).includes(q));
+    // THE CASE BITES: the rite moves the plan, because its own card speaks
+    const lantern = planWith.cards.find((c) => c.kind === 'tradition' && c.label === 'Lantern Night');
+    expect(planWith.quotes.has(`tradition:${lantern?.id}`), 'why: the rite\'s own card speaks').toBe(true);
+    expect(onlyWith.length, 'the DM\'s rite gives dp-city-4 quotes the plan without it does not').toBeGreaterThan(0);
+    mocks.store = { ...storeFor(rt, vi.fn), customContent: { traditions: CUSTOM } };
+    const { container, unmount } = render(<OutputContainer settlement={rt} />);
+    const page = Object.values(await walkDossier(container, { fireEvent, waitFor, expect })).flat().join('\n');
+    unmount();
+    expect(page, 'the owner\'s page was walked and printed').toContain(String(rt.name));
+    expect(onlyWith.filter((q) => !page.includes(q)), 'every quote only the plan with the rite gives is printed').toEqual([]);
+    // anchored: the page prints the plan-with-the-rite's own quotes (above)
+    expect(onlyWithout.filter((q) => page.includes(q)), 'no quote only the plan without the rite gives').toEqual([]);
+  }, 240_000);
 });
