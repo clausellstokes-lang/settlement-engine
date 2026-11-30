@@ -107,5 +107,27 @@ raw 1,205,770 → 1,205,546 (−224 B); gzip 384,763 → 384,692 (−71 B); Brot
 SAME 13 tests red on both (the line's: bundle replay and service parity, the worker and engine ceilings, the first-paint
 budgets), none new.
 
-## Still to come (UNVERIFIED until filled in)
-The two register doors (the wiring census, the observed shape), the lighting refreeze last, `tests/lint` once.
+## The registers by their own doors (CONFIRMED, 15:43–15:51 UTC)
+- cd0b084ae the wiring census (`node scripts/wiring-census.mjs`), U4: `--dry` first showed the stamp section only and
+  0 rows; the one field that moves is `producerIndexFiles` 1482 → 1483 (the new `npc/dealingGuard.js`). `--check` exit 0.
+- cd8b8d19d the observed-shape register (`--write`), U1 + U4 in ONE commit with its table: the input power.generated.js
+  (U1); scanStats files +1, reads +8 (U4); findings 2199 and identities 1553 unmoved.
+- 18a4b501e the lighting census, LAST, on the clean tree: files 3869 → 3872 (one test file a unit), parked 512 unmoved,
+  credited +3, titles +13, suiteTitles +4. Re-run without the refreeze: 34 of 34.
+- 7fcdc5016 and 42a7a4673: the two signed rows of 128-S2.
+
+## tests/lint whole, ONCE (CONFIRMED, 15:51–16:10 UTC, `sh scripts/gate-tail.sh`, exit 1)
+237 files, 5 red, 6 tests. Three files are the line's: proseComposed (over-claims 20 > 19, red on the base too),
+proseCorpusBytes (raw and gzip, red on the base too) and siteCoherenceRatchet C1 (on the line's list). TWO were this
+lane's own new test files, which the governing set had not walked:
+- negativeAssertionAnchor: `tests/domain/playersTrustGrade.test.js:43`, a bare not.toContain (U2). Cured at bffc90c32:
+  expectAbsentWithAnchor on the sibling key 'title'.
+- proseDrawnAnchors: three literal prose sentences among the walker's EXEMPT spans (U1). Cured at 69d69ec5c: computed from
+  DECREE_PARTY_DEED_POOLS (broker_relationship vid 75, inflame_relationship vid 85) and warFaith DS-WAR-4 Belligerent
+  vid 2; the same 59 rows.
+Both re-proven: U1 red 2 of 4 / green 4 of 4 / siege mutant 2 of 4; U2 red 1 of 3 / green 3 of 3 / M1 and M2 1 of 3 each.
+At the tip, the two walkers, the U1 walker, the U2 test, the lighting census and the manifest: green (22 of 22, 44 of 44).
+
+## Next (UNVERIFIED until done)
+The merge of the line 08bbea4e7 (`git merge-tree` reads it clean: no conflicted path), the registers by their doors at the
+merge, births and headline figures re-taken; then U3, U5, U6, 128b and ONE `TIP? 128`.
