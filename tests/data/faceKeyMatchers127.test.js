@@ -11,7 +11,8 @@
  * reach without a birth.
  */
 import { describe, expect, test } from 'vitest';
-import { faceOfRole, faceOfTitle } from '../../src/data/holderTitleForms.js';
+import { cultureTrueFaceOfRole, faceOfRole, faceOfTitle } from '../../src/data/holderTitleForms.js';
+import { crisisHolderAdmits } from '../../src/data/stressInstitutionEffects.js';
 import { sovereignOf } from '../../src/domain/facts/sovereign.js';
 
 describe('127 U3 (i): the face key', () => {
@@ -31,5 +32,12 @@ describe('127 U3 (i): the face key', () => {
     expect(sovereignOf({ npcs: [reeve] })).toBe(true);
     // the control: a card with no sovereign word in role, title or face
     expect(sovereignOf({ npcs: [{ role: 'the miller', title: 'the miller', institution: { title: 'the miller' } }] })).toBe(false);
+  });
+  test('the crisis holder test keeps TODAY\'s answers: 127\'s faces only (a woman headman, "the chief", is no head word today)', () => {
+    const chief = { role: 'the chief', title: 'the chief', category: 'government', institution: { kind: 'house', title: 'the headman' } };
+    expect(faceOfRole(chief)).toBe('the headman'); // the older form, read by the general face key...
+    expect(cultureTrueFaceOfRole(chief)).toBe('the chief'); // ...but the crisis holder test reads 127's faces only
+    expect(crisisHolderAdmits({ roles: ['headman'] }, chief)).toBe(false); // today's answer (named, not built: should she be a head?)
+    expect(crisisHolderAdmits({ roles: ['headman'] }, { ...chief, role: 'the headman' })).toBe(true); // the control
   });
 });

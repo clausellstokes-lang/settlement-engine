@@ -1,7 +1,8 @@
 /**
  * data/holderTitleForms.js — TAIL-TITLES K-C (RECORD-MEASURE-2 k): THE FORM OF A FACE'S WORD BY ITS HOLDER'S DRAWN SEX.
  * A face whose word names a sex ("the ferryman", "the abbot", "the foundling-mother") takes, for a holder of the other
- * sex, the form below: the plain neutral word a reader would not notice where one exists, a pair only where both words
+ * sex, the form below (and a face whose word is one faith's or one nation's, CULTURE-TRUE 127, takes the plain word for
+ * every holder): the plain neutral word a reader would not notice where one exists, a pair only where both words
  * are ordinary ("the lord" / "the lady"). A face not listed, and a holder of the face's own sex, keep the face as it is.
  * An office's title (officeTitles.js: Lord Marshal, Lord Mayor …) is the office's, never listed here.
  * Read once, at the mints (people/representatives.js, people/castPowers.js), after every draw the face keys: the card's
@@ -65,4 +66,18 @@ export function faceOfTitle(card) {
   if (typeof face !== 'string' || typeof title !== 'string' || title === face) return title;
   const forms = Object.hasOwn(HOLDER_TITLE_FORMS, face) ? HOLDER_TITLE_FORMS[face] : null;
   return forms && (forms.female === title || forms.male === title) ? face : title;
+}
+
+/** CULTURE-TRUE 127's six faces (Q-F): the faces whose holder's form 127 writes for every holder. */
+export const CULTURE_TRUE_127_FACES = Object.freeze(['the dean', 'the bishop', 'the hospitaller', 'the reeve', 'the granary reeve', 'the peat-reeve']);
+
+/**
+ * CULTURE-TRUE 127 (U3 (i)): the face key for 127's six faces ONLY, else the role as it stands. For a matcher where
+ * `faceOfRole` would also move an answer today's older forms give (data/stressInstitutionEffects.js :: crisisHolderAdmits:
+ * a woman headman's role "the chief" is no head word today, her face "the headman" is one; whether she SHOULD count as the
+ * town's head is a generation question, named by the chair's 127-3, not built). @param {unknown} card @returns {any}
+ */
+export function cultureTrueFaceOfRole(card) {
+  const face = faceOfRole(card);
+  return CULTURE_TRUE_127_FACES.includes(face) ? face : /** @type {Record<string, any> | null} */ (card && typeof card === 'object' ? card : null)?.role;
 }
