@@ -17,13 +17,15 @@ import { otherNamesOf, printedFormsOf, ruleOf, stepOver, storedShieldsOf, text }
  * other stored names are the record's people, houses, powers and quarters, AND the town's own name, less the renamed person
  * itself (its entry, under its new name where the record handed in is renamed already, else under its old one). Where the old
  * name IS another stored name (two people of one name, a house of the same name, the town), nothing is rewritten (null).
+ * `keyed` (K12-S6, the thirteenth chair's ruling of 15:10 UTC): the text says by id whom it means (an edge whose own `from` / `to`
+ * hold the person and no namesake), so the old name's being another entity's printed form does not stop it, as for a keyed goal.
  * @param {object} settlement the town's record (before or after the person's rename)
- * @param {string} oldName @param {string} newName
+ * @param {string} oldName @param {string} newName @param {boolean} [keyed]
  * @returns {((v: unknown) => unknown) | null}
  */
-export function personNameRewrite(settlement, oldName, newName) {
+export function personNameRewrite(settlement, oldName, newName, keyed = false) {
   if (!settlement || typeof settlement !== 'object') return null;
-  const steps = personStepsOf(settlement, text(oldName), text(newName));
+  const steps = personStepsOf(settlement, text(oldName), text(newName), keyed);
   return steps ? ruleOf(steps) : null;
 }
 

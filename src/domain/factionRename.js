@@ -93,7 +93,7 @@
  */
 
 import { substituteWholeWord } from '../lib/narrativeMutations.js';
-import { storedNamesOf } from './townRename.js';
+import { printedFormsOf, storedNamesOf } from './townRename.js';
 import { personBareNameRewrite, personNameRewrite } from './personRename.js'; // K12 (point 124d): the person's generated sentences, the town's one rule (K12-SIZE: its own lazy module)
 import { bareNameOf, laterMentionWords, qualifiedPossessiveOf, secondMentions, SENTENCE_BREAK } from '../data/people/personMention.js'; // K12-S3: the generator's later mention
 import { powerNameAfterArticle, powerSentenceName } from './display/powerSentenceName.js';
@@ -1336,6 +1336,20 @@ export function applyNpcRenameToSettlement(settlement, oldName, newName, namesFr
   // Minghao Ma"). The ids are taken before any name key moves; a goal keyed to another person never takes it.
   const keyedGoal = withLaterMentions(personBareNameRewrite(isRecord(namesFrom) ? namesFrom : settlement, oldName, newName), isRecord(namesFrom) ? namesFrom : settlement, oldName, newName);
   const selfIds = new Set((listOf(settlement.npcs) || []).filter((n) => isRecord(n) && isSameName(n.name, oldName) && typeof n.id === 'string').map((n) => /** @type {StoredRecord} */ (n).id));
+  // K12-S6 (the thirteenth chair's ruling of 15:10 UTC): AN EDGE SAYS WHOM IT MEANS BY ITS OWN IDS. An edge whose `from` / `to` hold
+  // the renamed person and NO namesake (another person one of whose printed forms IS the old name: after a bracket drop, "Masao
+  // Deng" is also "Masao Deng (the brewer)"'s bare base) means that person, as a keyed goal does: its sentences take the rule as a
+  // keyed text. An edge that also holds a namesake does nothing there (the limit, for the ids point). Only the edge's own ids; the
+  // namesakes by the one printed-forms rule (`townRename.js :: printedFormsOf`), no new matcher by name.
+  const namesFrom0 = isRecord(namesFrom) ? namesFrom : settlement;
+  const namesakeIds = new Set((listOf(namesFrom0.npcs) || []).filter((n) => isRecord(n) && typeof n.id === 'string' && !isSameName(n.name, oldName)
+    && printedFormsOf({ npcs: [n] }).people.includes(String(oldName).trim())).map((n) => String(/** @type {StoredRecord} */ (n).id)));
+  const edgeRule = withLaterMentions(personNameRewrite(namesFrom0, oldName, newName, true), namesFrom0, oldName, newName);
+  /** the rule of one edge: the keyed rule where its own ids hold the person and no namesake @param {StoredRecord} edge */
+  const edgeRuleOf = (edge) => {
+    const ends = [edge.from, edge.to];
+    return edgeRule && ends.some((id) => typeof id === 'string' && selfIds.has(id)) && !ends.some((id) => typeof id === 'string' && namesakeIds.has(id)) ? edgeRule : sentence;
+  };
   /** the rule of one goal of `npc`: the keyed goal's one-pass rule (the bare base with the sentence forms) where the goal is keyed to the renamed person @param {StoredRecord} npc @param {string} which */
   const goalRuleOf = (npc, which) => {
     // the keyed intent at one vantage, read by its own key, never by a computed index (generators/people/goals.js :: the intent's convention)
@@ -1383,7 +1397,7 @@ export function applyNpcRenameToSettlement(settlement, oldName, newName, namesFr
     if (!isRecord(relationship)) continue;
     mark('relationships[].npc1Name', rewriteKey(relationship, 'npc1Name', oldName, newName));
     mark('relationships[].npc2Name', rewriteKey(relationship, 'npc2Name', oldName, newName));
-    rewriteSentences(relationship, PERSON_SENTENCE_HOMES.relationships, 'relationships[]', relationship, ''); // K12 (the edge's own ledger, where one is held)
+    rewriteSentences(relationship, PERSON_SENTENCE_HOMES.relationships, 'relationships[]', relationship, '', () => edgeRuleOf(relationship)); // K12 (the edge's own ledger, where one is held); K12-S6: the edge's own ids
   }
 
   // K12: the town's one prominent tie (its two names by equality, its sentences by the rule) and its pressure sentence

@@ -487,3 +487,21 @@ describe('K12-S3: THE GENERATOR\'s LATER MENTION FOLLOWS THE RENAME (the thirtee
     expect(gated.pressureSentence, 'the generator would print a pronoun there: not its later mention').toBe(`${NEW} walks the Weber road.`);
   });
 });
+
+describe('K12-S6: an edge says whom it means by its own ids (a fixture for each arm)', () => {
+  it('after a drop, renaming the factor ("Masao Deng"): his own edge moves; an edge that also holds the brewer, the brewer\'s own edge, and an edge holding neither, never move', () => {
+    const rec = { name: 'Bramblewatch', npcs: [{ id: 'f', name: 'Masao Deng' }, { id: 'b', name: 'Masao Deng (the brewer)' }, { id: 'm', name: 'Mira Solt' }, { id: 'a', name: 'Ana Ford' }],
+      relationships: [
+        { from: 'f', to: 'm', npc1Name: 'Masao Deng', npc2Name: 'Mira Solt', description: 'Masao Deng owes Mira Solt.' },
+        { from: 'f', to: 'b', npc1Name: 'Masao Deng', npc2Name: 'Masao Deng (the brewer)', description: 'Masao Deng and Masao Deng (the brewer) quarrel over Masao Deng the brewer\'s still.' },
+        { from: 'b', to: 'm', npc1Name: 'Masao Deng (the brewer)', npc2Name: 'Mira Solt', description: 'Masao Deng keeps Mira Solt\'s books.' },
+        { from: 'm', to: 'a', npc1Name: 'Mira Solt', npc2Name: 'Ana Ford', description: 'Mira Solt and Ana Ford heard Masao Deng sing.' },
+      ] };
+    const base = clone(rec);
+    applyNpcRenameToSettlement(rec, 'Masao Deng', NEW);
+    expect(rec.relationships[0].description, 'his own edge: its ids say whom it means').toBe(`${NEW} owes Mira Solt.`);
+    expect(rec.relationships[1].description, 'an edge holding both: the limit').toBe(base.relationships[1].description);
+    expect(rec.relationships[2].description, 'the brewer\'s own edge').toBe(base.relationships[2].description);
+    expect(rec.relationships[3].description, 'an edge holding neither: its ids do not say whom the base means').toBe(base.relationships[3].description);
+  });
+});
