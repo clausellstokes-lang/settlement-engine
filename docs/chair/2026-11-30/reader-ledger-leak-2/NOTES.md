@@ -1224,3 +1224,16 @@ TODAY EVERY LINE HANDED TO THE PAGE IS PRINTED IN ALL SEVEN ROWS. THREE FACTS SE
 3. A line with no time on a frozen share (the engine writes `appliedAt: null` for a replayed event; a flavour line carries
    `timestamp`): (b) must choose.
 
+## 15:12 UTC: ONE SENTENCE THE OWNER's NOTE STILL OWES: THE VEIL DOES NOT READ PROSE (sent 15:12; not a stopper; nothing to build)
+EXECUTED (the cure's own `toPublicSafe` and `projectShareVeil` on my town r2-11 at rest, the 6k tip; a scratch script, its
+whole logic in this paragraph): "Smuggling network" is hidden whole and absent from the page's houses; a sentence that names
+it, placed in a VISIBLE house's description ("Its clerks are paid by the Smuggling network to look away.") and in a person's
+personality, is still served. Every cure of this build (LL-7, LL-8, LL-11, 6c, 6d, 6i, and 6n to come) removes the card and
+the lines THE ENGINE writes about a hidden house; none reads free text. On a born town my 300-town measure finds no such
+line left (only the named limit: a visible power or an affiliation spelling "Thieves' Guild", 12 houses). So it bites in two
+cases, both the DM's own doing: (1) text the DM typed into another card; (2) a NARRATED share (the switch that publishes the
+narration's copy of the town: the narration was written from the whole DM record and its prose may name the houses the page
+hides; UNVERIFIED on a real narration: I have none; the road is the same field). THE SENTENCE I PUT TO THE CHAIR FOR "Also
+not cured here": "Hiding a house removes its card and the lines the engine writes about it. It does not read your prose: if
+you, or a narration you chose to share, wrote that house's name into another card's text, visitors still read it."
+
