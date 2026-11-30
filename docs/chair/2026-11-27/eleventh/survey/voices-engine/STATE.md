@@ -1,4 +1,20 @@
-# VOICES-ENGINE STATE (S-G1; branch lane/survey-voices-wip-2026-11-28, cut at 003fd3b07; the SECOND seat, from 22:07 UTC 2026-11-28)
+# VOICES-ENGINE STATE (S-G1; THE THIRD SEAT, VOICES-ENGINE 3, of the thirteenth chair, from 07:45 UTC 2026-11-30)
+- THE THIRD SEAT (on the new account; chair session_01FbPLbfwr9Z4QGmaBvzwqyi; the seats' common file
+  `docs/chair/2026-11-30/thirteenth/COMMON-THIRTEENTH.md` on lane/chair-2026-11-08). Branch `lane/survey-voices-join-2026-11-30`,
+  started at ae67d51a5. The second seat's scratch is LOST; its lines below are history.
+- R3-5 BUILT (tests only; `git diff --stat ae67d51a5 HEAD -- src` EMPTY):
+  68e981bc0 the two cases: (a) `tests/pdf/cardVoicePdfSample.test.jsx` (the real exporter, C dp-city-4, with the DM's rite and
+  without: differ, each the screen plan's); (b) `tests/components/CardVoice.test.jsx` (every slot of C dp-city-4 under the
+  provider, with and without: differ, each the screen plan's). MEASURED first: both mutants together survive 11 files / 49 tests.
+  CONFIRMED: (a) red under its mutant alone (`printedQuotesOf(..., {})`), (b) red under its own (`voicePlanOf(s, { audience })`),
+  each the other green; both files whole green on the tree, 8 of 8.
+  68593275c the census comment (R3-7's "files +1"): `files` is a FLOOR (asserted only against collapse); the measured closures
+  183 -> 184, 225 -> 226, 170 -> 171 (line b340f50a0 -> ae67d51a5); comment only.
+  25527963d the lighting census by its door: titles 32,440 -> 32,442, suiteTitles 9,061 -> 9,063; files 3,891 unchanged (no new file,
+  no manifest row).
+- NEXT: the gates at the tip (tests/lint whole, typecheck:ratchet, typecheck:domain:strict, eslint), push, "JOIN TIP?" to the chair.
+
+## THE SECOND SEAT (history; branch lane/survey-voices-wip-2026-11-28, cut at 003fd3b07; from 22:07 UTC 2026-11-28)
 - AT 01:11 UTC 2026-11-30 (`date -u`). A FRESH SEAT READS `RESUME.md` beside this first: built, owed, the probes.
 - RULINGS: ONE file on the chair's record (lane/chair-2026-11-08): `docs/chair/2026-11-27/eleventh/survey/RULINGS-VOICES-ENGINE.md`.
   Chair: session_01ACmDYYKmPYRrgSezWjBisz. The first seat's PAUSE-STATE.md beside this is history.
