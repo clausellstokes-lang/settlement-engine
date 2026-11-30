@@ -24,11 +24,13 @@
  *   criminal houses (`domain/criminalIncome.js`, the generator's own rule, one spelling): a
  *   guild gives "Thieves' Guild Revenue", a guild and a market "Criminal Syndicate Revenue",
  *   smuggling or fronts "Smuggling Network Revenue". The SAME rule judges the row over the
- *   houses the audience is shown: when no shown house raises a flag that gives the row its
- *   label (every house that labelled it is hidden whole) and no visible power carries the
- *   name (LL-11 (2): a power is never hidden), the row is withheld whole. A row no house
- *   labels (the generic black-market and shadow-economy rows) stays; a label two flags give
- *   stays while a shown house raises either (the mixed case). No percentage is recomputed.
+ *   houses the audience is shown: when the label it gives for the SHOWN houses is not the
+ *   row's label (6i: a Syndicate row whose guild is hidden whole goes even while its market is
+ *   shown) and no visible power carries the name (LL-11 (2): a power is never hidden), the row
+ *   is withheld whole. A row no house labels (the generic black-market and shadow-economy
+ *   rows) is not judged here. No percentage is recomputed. (6i: every criminal row, any label,
+ *   ALSO leaves with the capture reading `block:power.criminalUnderside`, closed by default:
+ *   galleryVeil.js :: GROUPING_REMOVERS. This rule acts while that block is open.)
  *
  *   LL-11, ROLES AND LEVERS. A person's `role` (on the person, the roster copies and the
  *   tie roles) and a crisis lever's `institution` that name such a house (the name, or the
@@ -217,8 +219,8 @@ function sweep(v, names, inList) {
 }
 
 /**
- * LL-12 (6d): the criminal income row whose label only hidden houses give leaves, unless a
- * visible power carries the name. Judged on the criminal house labels AS SERVED BEFORE LL-7's
+ * LL-12 (6d, 6i): the criminal income row whose label the shown houses do not give leaves,
+ * unless a visible power carries the name. Judged on the criminal house labels AS SERVED BEFORE LL-7's
  * sweep (the sweep then removes the hidden ones from the list).
  * @param {Rec} s @param {Rec} es @param {(label: string) => boolean} hiddenEntry
  *   a criminal house label that names a house hidden whole and no shown house

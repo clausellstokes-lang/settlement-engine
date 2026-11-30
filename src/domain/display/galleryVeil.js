@@ -330,6 +330,12 @@ export const GROUPING_REMOVERS = Object.freeze({
   },
   // X-21c: Power's capture reading (PowerTab UNDERSIDE_MOUNT: criminalCaptureState, the
   // per-faction and per-pair capture states, the black-market capture share).
+  // 6i (LL-12 completed, the thirteenth chair): EVERY criminal income row (`isCriminal`, any
+  // label, the generic ones too) belongs to this block: its sentence quotes the capture share
+  // ("An estimated N% of economic activity flows through unofficial channels", and its weight
+  // is that share), so it leaves with the share, here, by the same test. The block opened, the
+  // house rule (veilWithheld.js) decides the house-labelled rows and the generic row is served.
+  // No other row moves and no percentage is recomputed.
   'block:power.criminalUnderside': (s) => {
     const ps = recAt(s, 'powerStructure');
     if (ps) {
@@ -337,8 +343,10 @@ export const GROUPING_REMOVERS = Object.freeze({
       for (const f of recs(ps.factions)) delete f.captureState;
       for (const p of recs(ps.factionRelationships)) delete p.captureState;
     }
-    const sp = recAt(recAt(s, 'economicState') || {}, 'safetyProfile');
+    const es = recAt(s, 'economicState');
+    const sp = recAt(es || {}, 'safetyProfile');
     if (sp) delete sp.blackMarketCapture;
+    if (es && Array.isArray(es.incomeSources)) es.incomeSources = es.incomeSources.filter(r => !(isRec(r) && r.isCriminal === true));
   },
   // X-21c: defense vulnerabilities (DefenseTab's Vulnerabilities section reads exactly
   // the rows deriveDefenseVulnerabilities selects; the same predicate removes them).
