@@ -19,6 +19,12 @@ this one as written; where a figure there is superseded, this section says so.
   (206610300). No src change. READER 124b 2's six mutants (K_dmArchetype, K_anarchic, K_lawful, K_martial, N_faith, N_pairs) each
   red (`results/K8-14-mutants.txt`).
 - The merge of the line fce944924 (the voices, 126b) at 76bce5285, with its registers each by its own door.
+- K8-17 (the chair's 12:19, READER 124b 2's find): `facts/crisisBody.js :: crisisBodyOf` reads the debt crisis's own power by its stored
+  `kind.dmCreditor` first (red c3769f9ab (z4), C dp-town-60; cure f4f71a655, one clause; the mutant reds). Measured on all 1,800: the debt
+  fact's flips C 5 | V 14 -> 0 | 0; the crisis card's quote moves C dp-town-60, dp-metropolis-0, V dp-city-86 -> 0. Births 1,800 / 1,800
+  equal to fce944924's. The kind walker's rows corrected (4d15c91ef): crisisBody.js routed (it said identity), cultureDistance.js identity
+  across TWO records (a limit), every other identity row re-read, one line each (K8-INVENTORY (vi)). First paint +0 B raw
+  (`results/K8-17-proof.txt`).
 
 ## The proofs
 | what | where it ran | result | record |
@@ -58,8 +64,10 @@ this one as written; where a figure there is superseded, this section says so.
 | | raw | gzip | Brotli |
 |---|---|---|---|
 | the merge cd4a07f19 against fce944924 | **+6,013** | **+2,129** | **+1,695** |
+| the landing tip (after K8-17) against fce944924 | **+6,013** | **+2,082** | **+1,551** |
 | of which index / engine-core | +992 / +5,021 | +323 / +1,806 | +284 / +1,411 |
 | SIGNED (T-1, 11:12 UTC: +6,036 / +2,143 / +1,823 for 3095329bd's code; K8-13's raw on top) | +6,036 | +2,143 | +1,823 |
+- K8-17 adds **0 B** raw to first paint (every first-paint chunk raw-equal to the merge's; the compressed figures fall 47 / 144 B).
 - K8-13 adds **0 B** raw to first paint (`rulingPowerCoup.js` is lazy; 15752960f 1,211,806 = 3095329bd's).
 - The merge is UNDER the signature in all three. Raw is 23 B less than +6,036 although 124b's src diff is byte-identical over both
   bases (one comment line aside): the voices' own first-paint code shifts the minifier's chunk-wide identifier names (engine-core:
@@ -88,7 +96,9 @@ this one as written; where a figure there is superseded, this section says so.
 ## The named limits (each with its count) and what is not 124b's
 - K8-INVENTORY.md (iv) and (v): ties among powers. ROUTED (born position): powerFor, holderOf R3, coupContenders. LIMITS for the ids point:
   `rulingPowerSeat.js :: legitimateRemnantOf` (pulse; C 83, V 27 births hold a name-ordered tie: the readers' probe);
-  `worldPulse/warPoliticalLoop.js` (pulse; its tie by `id || name`: a stable key DOES exist there, the row index, so leaving it is the
+  the other crisis powers with no face row (`facts/crisisBody.js :: NO_FACE`, no stored key, asked at birth only: their fact flips on
+  C 4 | V 13 renamed towns and nothing prints it); `spatial/cultureDistance.js:184` (two towns' governing names compared: a rename
+  in one town parts them); `worldPulse/warPoliticalLoop.js` (pulse; its tie by `id || name`: a stable key DOES exist there, the row index, so leaving it is the
   chair's CHOICE for the ids point); `worldPulse/brokeragePatronage.js :: genesisPatronOf / capturedPatronOf` (an index into a
   name-slug-sorted list; prints NOWHERE today: `HousesBlock.jsx` has no importer; 0 of 1,800). The re-scan (54 sites, every pick or
   truncation of powers, houses or factions by name, `results/K8-13-name-picks-scan.tsv`): the pulse-time and birth-time rows, and three

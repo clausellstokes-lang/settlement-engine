@@ -17,6 +17,6 @@ tests/domain/crisisNamesWhatItHolds.test.js	0	Tests  10 passed (10)
 # THE WALKER's ROW corrected (4d15c91ef): crisisBody.js routed, not identity; its identity rows re-read (K8-INVENTORY (vi)); cultureDistance.js
 # re-labelled: identity across two records, a limit. Lighting by its door 1b31b80a2 (titles 32,509 -> 32,511).
 # FIRST PAINT at 1b31b80a2 (fresh dist) against fce944924: raw +6013 / gzip +2082 / Brotli +1551. K8-17 adds 0 B RAW to first paint (every
-# first-paint chunk raw-equal to the merge cd4a07f19's: facts/crisisBody.js is not in it); gzip -47 / Brotli -144 against the merge come from
+# first-paint chunk raw-equal to the merge cd4a07f19's: facts/crisisBody.js is not in it); gzip -47 / Brotli -144 against the merge come, PLAUSIBLY (not diffed: the merge's dist was rebuilt over), from
 # the chunks' re-hashed file names inside their import strings (same length, different bytes), not from code.
 # 1b31b80a2 {"n":8,"raw":1211785,"gz":386830,"br":324619,"per":{"assets/index":{"raw":493308,"gz":157227,"br":130582},"assets/vendor-react":{"raw":193176,"gz":60454,"br":52076},"assets/vendor-state":{"raw":17046,"gz":7106,"br":6420},"assets/kernel":{"raw":5647,"gz":2836,"br":2562},"assets/data":{"raw":163954,"gz":49152,"br":40342},"assets/content-identity":{"raw":5362,"gz":2610,"br":2244},"assets/engine-core":{"raw":329713,"gz":105973,"br":89074},"assets/vendor-icons":{"raw":3579,"gz":1472,"br":1319}}}
