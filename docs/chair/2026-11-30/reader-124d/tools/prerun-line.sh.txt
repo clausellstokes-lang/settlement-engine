@@ -1,0 +1,20 @@
+#!/bin/bash
+# READER 124d: the LINE's own controls, run ahead of the tip, ONE heavy run after another, each with its log and its exit code:
+# every birth's sha1 (C then V), a fresh dist with the first paint and tests/build under VERIFY_DIST, tests/lint whole, the
+# edit-corpus ratchet. usage: bash prerun-line.sh <line worktree> <tag>     A fresh directory; it stops if it is there already.
+L="$1"; TAG="$2"; PL=/home/user/settlement-engine/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans
+D="/home/user/r124d/out/line-${TAG:?}"; mkdir "$D" || { echo "the run directory is there already: $D" >&2; exit 7; }
+step() { echo "$(date -u +%H:%M:%S) $1" >> "$D/progress"; }
+cd "$L" || exit 9
+[ -z "$(git status --short)" ] || { echo "not clean" >> "$D/progress"; exit 8; }
+cp /home/user/r124d/probes/zz_r124d_births.test.js tests/domain/
+for K in C V; do BIRTHS_ONLY=1 PLAN=$PL/plan-$K.json OUT="$D/births-$K.jsonl" npx vitest run tests/domain/zz_r124d_births.test.js > "$D/births-$K.log" 2>&1; echo "exit=$?" >> "$D/births-$K.log"; step "births $K $(tail -n 1 "$D/births-$K.log")"; done
+rm -f tests/domain/zz_r124d_births.test.js
+rm -rf dist
+npm run build > "$D/build.log" 2>&1; echo "exit=$?" >> "$D/build.log"; step "build $(tail -n 1 "$D/build.log")"
+node /home/user/r124d/firstpaint-reader.mjs dist > "$D/firstpaint.txt" 2>&1
+VERIFY_DIST=1 npx vitest run tests/build > "$D/tests-build.log" 2>&1; echo "exit=$?" >> "$D/tests-build.log"; step "tests/build $(tail -n 1 "$D/tests-build.log")"
+npx vitest run tests/lint > "$D/lint-whole.log" 2>&1; echo "exit=$?" >> "$D/lint-whole.log"; step "tests/lint $(tail -n 1 "$D/lint-whole.log")"
+npx vitest run tests/property/editCorpusRatchet.test.js > "$D/ecr.log" 2>&1; echo "exit=$?" >> "$D/ecr.log"; step "edit-corpus ratchet $(tail -n 1 "$D/ecr.log")"
+step "status after: [$(git status --short | head -3)]"
+date -u > "$D/DONE"

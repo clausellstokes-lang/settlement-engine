@@ -1,0 +1,56 @@
+/** @vitest-environment jsdom */
+// READER 124d PROBE 16 (THE LATER MENTION UNDER ODD NEW NAMES; the read-ahead's Q3, Q5 and Q7). Through the REAL store, on the
+// born C dp-thorp-109, whose record holds the generator's later mention: "Florentin Schneider needs Gregor Weber's seal on certain
+// papers; Weber needs the fence's silence about certain others." Each case is one rename from a fresh open; the sentence is
+// printed as it then stands, every leaf that holds a doubled or broken name is counted, and the rename back is compared.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const S = () => useStore.getState();
+let SAVE = 'save-0'; let seq = 0;
+const live = () => clone(S().settlement);
+function open(rec) {
+  seq += 1; SAVE = `save-odd-${seq}`;
+  const entry = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  S().hydrateFromSave(entry);
+}
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+
+it('odd', async () => {
+  await loadGenerationLawPayloads();
+  const row = JSON.parse(readFileSync(process.env.PLANC, 'utf8')).find((r) => r.seed === 'dp-thorp-109');
+  const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+  const KEY = /needs the fence's silence/;
+  const cases = [
+    ['Gregor Weber', 'Odalric Venn', 'the plain case'],
+    ['Gregor Weber', 'Odalric Schneider', 'the new name shares the surname of the other person of the sentence'],
+    ['Florentin Schneider', 'Florentin Weber', 'the OTHER person renamed into the surname the later mention prints'],
+    ['Gregor Weber', 'Weber', 'the new name is the person\'s own surname alone'],
+    ['Gregor Weber', 'Schneider', 'the new name is ANOTHER person\'s surname alone'],
+    ['Gregor Weber', 'Florentin', 'the new name is another person\'s given name alone'],
+    ['Gregor Weber', 'The Fence', 'the new name is a description'],
+    ['Gregor Weber', 'Gregor Weber (the elder)', 'the new name holds the old one, with a bracket'],
+    ['Gregor Weber', 'Old Gregor Weber', 'the new name holds the old one'],
+    ['Gregor Weber', 'OdalricVenn', 'the new name holds U+F8FF'],
+    ['Gregor Weber', 'Weber Gregor', 'the new name is the old one\'s words turned round'],
+  ];
+  for (const [who, to, why] of cases) {
+    open(born); const pre = live(); const i = pre.npcs.findIndex((n) => n.name === who);
+    const before = leaves(pre).filter(([, t]) => KEY.test(t)).map(([q, t]) => `${gen(q)}: ${t}`);
+    const ok = i >= 0 ? await S().renameNPC(i, to) : null; await settle(); const r1 = live();
+    const after = leaves(r1).filter(([, t]) => KEY.test(t)).map(([q, t]) => `${gen(q)}: ${t}`);
+    const dbl = leaves(r1).filter(([, t]) => t.includes(`${to} ${to}`) || //.test(t.split(to).join('')) || /[-]/.test(t) || t.includes('Old Old') || t.includes("elder) the elder's") || t.includes('the elder the elder'));
+    const oldLeft = leaves(r1).filter(([q, t]) => !/(^|\.)(name|[A-Za-z0-9]*Name|npc1|npc2)$/.test(q) && t.includes(who) && !to.includes(who)).length;
+    const okBack = i >= 0 ? await S().renameNPC(i, who) : null; await settle(); const r2 = live();
+    say({ who, to, why, ok, nameNow: r1.npcs[i]?.name, before, after, brokenLeaves: dbl.length, brokenEx: dbl.slice(0, 2).map(([q, t]) => `${gen(q)}: ${t.slice(0, 220)}`), oldFullNameLeft: oldLeft, okBack, backEqual: JSON.stringify(r2) === JSON.stringify(pre), backEx: leaves(pre).map(([q, t], k) => (leaves(r2)[k]?.[1] !== t ? `${gen(q)}: ${t.slice(0, 160)} => ${String(leaves(r2)[k]?.[1]).slice(0, 180)}` : null)).filter(Boolean).slice(0, 2) });
+  }
+}, 900_000);

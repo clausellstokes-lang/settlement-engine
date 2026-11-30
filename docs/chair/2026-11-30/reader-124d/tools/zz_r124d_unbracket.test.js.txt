@@ -35,6 +35,14 @@ function open(rec) {
 const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
 const keyed = (rec, ids) => rec.npcs.flatMap((n, k) => ['short', 'long'].filter((w) => n.goal?.intent?.[w]?.target?.kind === 'npc' && ids.has(n.goal.intent[w].target.id)).map((w) => [`${k}.${w}`, String(n.goal[w])]));
 const changed = (a, b) => a.filter(([, t], k) => b[k]?.[1] !== t);
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const W = '[\\p{L}\\p{N}\\p{M}_]';
+const ww = (n) => new RegExp(`(?<!${W})${esc(n)}(?!${W})`, 'u');
+// BY THE IDS (K12-S5's counts): an edge's two sentences belong to its two ends; a goal keyed to an id belongs to that person
+const edgeSent = (rec, selfId, sakeIds) => (rec.relationships || []).flatMap((e) => ['description', 'tension'].map((w) => ({ mine: [e?.from, e?.to].includes(selfId), sake: [e?.from, e?.to].some((x) => sakeIds.has(x)), t: String(e?.[w] ?? '') })));
+const keyedNotTo = (rec, selfId) => rec.npcs.flatMap((n) => ['short', 'long'].filter((w) => n.goal?.intent?.[w]?.target?.kind === 'npc' && n.goal.intent[w].target.id !== selfId).map((w) => String(n.goal[w])));
+/** what of OTHER people's moved between two states of one record: the sentences of edges that do not hold the person, and the goals keyed by id to anyone else */
+const othersMoved = (a, b, selfId, sakeIds) => { const ea = edgeSent(a, selfId, sakeIds); const eb = edgeSent(b, selfId, sakeIds); const ka = keyedNotTo(a, selfId); const kb = keyedNotTo(b, selfId); return { edgesNotHoldingThePerson: ea.filter((x, k) => !x.mine && eb[k]?.t !== x.t).length, goalsKeyedToAnyoneElse: ka.filter((t, k) => kb[k] !== t).length }; };
 
 it('unbracket', async () => {
   await loadGenerationLawPayloads();
@@ -53,7 +61,7 @@ it('unbracket', async () => {
       const forms = (ls) => sakeForms.map(([q, sp]) => [ls.filter(([p, t]) => !NAMEBEARING.test(p) && t.includes(q)).length, sp ? ls.filter(([, t]) => t.includes(sp)).length : 0]);
       // 1 to 3: the bracket dropped, and back
       open(born); const pre = live(); const lp = leaves(pre);
-      const selfIds = new Set([pre.npcs[i].id]); const sakeIds = new Set(pre.npcs.filter((q) => sakes.includes(q.name)).map((q) => q.id));
+      const selfId = pre.npcs[i].id; const selfIds = new Set([selfId]); const sakeIds = new Set(pre.npcs.filter((q) => sakes.includes(q.name)).map((q) => q.id));
       const holdFull = (ls) => ls.filter(([q, t]) => !NAMEBEARING.test(q) && t.includes(name));
       const fullBefore = holdFull(lp); const strippedBefore = lp.filter(([, t]) => t.includes(stripped)).length;
       const kSelf0 = keyed(pre, selfIds); const kSake0 = keyed(pre, sakeIds); const sake0 = forms(lp);
@@ -67,13 +75,25 @@ it('unbracket', async () => {
       open(born); await S().renameNPC(i, base); const a1 = live(); const ok3 = await S().renameNPC(i, NEW); await settle(); const a2 = live();
       const la1 = leaves(a1); const la2 = leaves(a2); const kA1 = keyed(a1, sakeIds); const kA2 = keyed(a2, sakeIds);
       const sakeMoved2 = changed(kA1, kA2);
+      const allBracketed = people.filter((q) => BR.test(q)).flatMap((q) => { const mm = BR.exec(q); return [q, `${mm[1]} ${mm[2]}'s`]; });
+      const oldForm = (t) => t.includes(name) || t.includes(stripped);
+      const bareAlone = (t) => ww(base).test(allBracketed.reduce((x, f) => x.split(f).join('#'), t)); // the base standing alone, every bracketed form of everyone masked
+      const own1 = edgeSent(a1, selfId, sakeIds).filter((x) => x.mine); const own2 = edgeSent(a2, selfId, sakeIds).filter((x) => x.mine);
+      const kOwn1 = keyed(a1, selfIds); const kOwn2 = keyed(a2, selfIds);
       const underNew = la2.filter(([, t]) => sakeForms.some(([, , np]) => np && t.includes(np)));
       out.people.push({ name, base, namesakes: sakes, ok, nameNow: r1.npcs[i]?.name,
         fullBefore: fullBefore.length, fullBeforeInSentences: fullBefore.filter(([q]) => PROSE.test(gen(q))).length, fullLeft: fullLeft.length, fullLeftInSentences: fullLeftSent.length,
         strippedBefore, strippedLeft: l1.filter(([, t]) => t.includes(stripped)).length, leavesMoved: moved.length, sentencesMoved: moved.filter(([q]) => PROSE.test(gen(q))).length,
         keyedToSelf: kSelf0.length, keyedToSelfMoved: changed(kSelf0, kSelf1).length, keyedToNamesake: kSake0.length, keyedToNamesakeMoved: changed(kSake0, kSake1).length,
         namesakeFormsBefore: sake0, namesakeFormsAfter: forms(l1), okBack, backEqual: JSON.stringify(r2) === JSON.stringify(pre), backLeavesDiffering: backDiff.length, backEx: backDiff.slice(0, 3).map(([q, t, u]) => `${gen(q)}: ${t.slice(0, 150)} => ${u.slice(0, 170)}`),
-        second: { ok: ok3, keyedToNamesakeMoved: sakeMoved2.length, namesakeFormsBefore: forms(la1), namesakeFormsAfter: forms(la2), theNamesakeUnderTheNewName: underNew.length },
+        othersMovedByTheDrop: othersMoved(pre, r1, selfId, sakeIds), othersMovedByTheDropAndThePutBack: othersMoved(pre, r2, selfId, sakeIds),
+        second: { ok: ok3, keyedToNamesakeMoved: sakeMoved2.length, namesakeFormsBefore: forms(la1), namesakeFormsAfter: forms(la2), theNamesakeUnderTheNewName: underNew.length,
+          othersMoved: othersMoved(a1, a2, selfId, sakeIds),
+          // the renamed person's OWN sentences by the ids (edges that hold the person): under the old bracketed name, under the bare base alone, under the new name
+          ownEdgeSentences: own2.length, ownUnderTheOldBracketedName: [own1.filter((x) => oldForm(x.t)).length, own2.filter((x) => oldForm(x.t)).length],
+          ownUnderTheBareBase: [own1.filter((x) => bareAlone(x.t)).length, own2.filter((x) => bareAlone(x.t)).length], ownUnderTheBareBaseWhereTheEdgeHoldsNoNamesake: own2.filter((x) => !x.sake && bareAlone(x.t)).length,
+          ownUnderTheNewName: own2.filter((x) => x.t.includes(NEW)).length, ownGoalsKeyedToThePerson: [kOwn1.filter(([, t]) => ww(base).test(t)).length, kOwn2.filter(([, t]) => ww(base).test(t)).length, kOwn2.filter(([, t]) => t.includes(NEW)).length],
+          leftEx: own2.filter((x) => bareAlone(x.t)).slice(0, 2).map((x) => x.t.slice(0, 200)) },
         leftEx: fullLeftSent.slice(0, 2).map(([q, t]) => `${gen(q)}: ${t.slice(0, 200)}`),
         secondEx: [...sakeMoved2.slice(0, 1).map(([p, t]) => `goal ${p}: ${t} => ${kA2.find(([q]) => q === p)?.[1]}`), ...underNew.slice(0, 1).map(([q, t]) => `${gen(q)}: ${t.slice(0, 200)}`)] });
     }

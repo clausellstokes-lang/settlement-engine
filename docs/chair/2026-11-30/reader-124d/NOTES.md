@@ -551,6 +551,19 @@ Rows: `results/unbracket-{line-b340f50a0,tip-ae0488ccc}-{C,V}.jsonl`; sums by `t
 
 - So on the line a person's rename moves no voice and the signature follows it. The new tip must show the same row for row: it is in `delta-probes.sh`.
 
+## READ AHEAD: THE BUILDER's BRANCH AT 8b640c383 (13:03 UTC; NOT THE TIP; NOTHING HERE IS A FINDING)
+
+The builder's branch stood 12 commits past ae0488ccc, still building, before K12-S5 reached it. Its `src` diff was read whole so that the delta read starts with questions. Each line below is a thing to RUN on the tip the chair passes, not a judgement.
+
+- **What changed** (`git diff ae0488ccc 8b640c383 -- src`): `src/domain/townRename.js` (the rule is now STEPS run in one pass, each step's written text masked from the later ones; the shield takes every other entity's PRINTED forms from the functions that print them); `src/domain/factionRename.js` (`withLaterMentions`: a sentence is expanded, checked against the generator's own `secondMentions`, and re-composed for the new name); and two GENERATOR files, `src/data/people/personMention.js` and `src/generators/people/goals.js` (three helpers and the sentence break lifted out for the rename to share).
+- **Q1. The births.** Two generator files moved. Read, the change is a lift with no change of what is written. The births must still be 1,800 of 1,800 equal to the line's: RUN.
+- **Q2. The first paint.** `townRename.js` now imports the people's mention leaf and the power's sentence names. The builder's own figure after K12-S1 alone was +886 B raw; the chair signed 1,500. RUN on fresh dists.
+- **Q3. The later mention re-composed.** `secondMentions` is run again over the whole sentence with the renamed cards, so ANOTHER person's later mention in that sentence is re-decided too. Where the new name shares a surname or a given name with the other person of the sentence, that other person's word may change. RUN: rename into a shared surname, and read the sentence.
+- **Q4. A later mention whose word is shared.** The rule fails closed where the old surname is another stored name's word. COUNT what is left of the 637.
+- **Q5. A new name that is another's form.** At 8b640c383 a new name equal to ANY printed form of another entity ran no cascade, and the printed forms take in every other person's surname and given name alone. K12-S5 narrows "held" to full stored names: RUN a rename to another person's surname alone, and the bracket drop (probe 14).
+- **Q6. An old name that is another's form** moves only in a goal keyed to the person; every other home does nothing. COUNT, by the ids, what of the renamed person's own is then left behind (probe 14's second act).
+- **Q7. The DM's own new name** holding the later-mention placeholder (U+F8FF), a bracket, or "The ...": RUN the odd names again.
+
 ## ONE REFUSAL BY THIS SEAT's OWN PERMISSION CHECK (12:23 UTC; it stands)
 
 - **The command:** one shell command that wrote four runner scripts for the delta read. The scripts' text held `rm -f "$D/$2-$TAG.jsonl"`, a removal whose target begins with a shell variable.
