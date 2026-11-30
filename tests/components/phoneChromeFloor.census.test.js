@@ -377,7 +377,9 @@ const ROUTE_BASELINE = Object.freeze({
   // 862 -> 863, 664 -> 665.
   // 2026-11-30, S-G1 THE VOICES (R3-7, ruled at chair 112b770c9): primitives/CardVoice.jsx, the one quote slot (cec364233,
   // U4a), brings two FLOORED sizes, the quote's `proseFontSize(FS.xs, mobile)` and the DM's line's `chromeFontSize(FS.xxs,
-  // mobile)`: `floored` +2 on /create, /settlements, /gallery, 620 -> 622, 863 -> 865, 665 -> 667 (files +1 on each); `bare`
+  // mobile)`: `floored` +2 on /create, /settlements, /gallery, 620 -> 622, 863 -> 865, 665 -> 667 (the MEASURED closures'
+  // files +1 on each, CardVoice.jsx newly reached: 183 -> 184, 225 -> 226, 170 -> 171 against the line at b340f50a0; `files`
+  // is a FLOOR, asserted only against a collapse, so the rows' floors 162, 206, 151 stand unmoved); `bare`
   // unmoved on every surface (the one bare entry that differs is ExportDraftButton.jsx's alert, moved :104 -> :105 by V-4
   // (F)'s one line); re-measured by this census at the join, against the line at 45e4e1f93. Then R3-8 (chair 2d243dac6): the
   // slot's attribution becomes a byline on its own line, one more `chromeFontSize(FS.xxs, mobile)` site: `floored` +1 on
