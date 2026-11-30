@@ -148,7 +148,8 @@ A person's rename (`factionRename.js :: applyNpcRenameToSettlement`; the Library
 | the merge, before the split | 1,213,458 (+1,673: NOT signed; K12-SIZE) | 387,576 | 325,419 |
 | the split, with the vite row (e8b055ce1) | 1,212,677 (+892) | 387,374 (+544) | 325,026 (+407) |
 | the line **08bbea4e7**, built (`results/merge08/sizes-summary.md`) | 1,211,785 | 386,830 | 324,619 |
-| **this tip (K12-S7 on the merge of 08bbea4e7), against 08bbea4e7** | **1,212,677 (+892)** | **387,377 (+547)** | **324,892 (+273)** |
+| K12-S7 on the merge of 08bbea4e7, against 08bbea4e7 | 1,212,677 (+892) | 387,377 (+547) | 324,892 (+273) |
+| **this tip (K12-S9), against 08bbea4e7** (`results/s9/first-paint-tip.txt`; `lib/narrativeMutations.js` is lazy: raw unchanged, the compressed figures move with the lazy chunks' hashed names) | **1,212,677 (+892)** | **387,376 (+546)** | **325,035 (+416)** |
 
 - **Inside the signature:** +892 raw is inside the +1,000 signed at K12-SIZE, and 6 B over K12-S1's +886.
 - **Per chunk:**
@@ -172,6 +173,7 @@ A person's rename (`factionRename.js :: applyNpcRenameToSettlement`; the Library
 - **124b's kind tests and `tests/architecture/powerKindNameReads.test.js` on this tip:** 8 files, 88 of 88.
 - **The touching files** (`results/merge08/touching-files.txt`: the 101 of the merge plus `tests/build/personRenameLazy.test.js`; 102 files): 2,137 of 2,143 before the wiring census's door; then `proseWiringCensus` 79 of 79. The 4 left are the line's: `editCorpusRatchet` A3 / A4 / A7 and `proseComposed` A0b, red at 08bbea4e7 with the same titles (`results/merge08/touching-reds-at-08bbea4e7.txt`: 4 failed | 91 passed there, these two files run in a worktree at 08bbea4e7).
 - **typecheck:ratchet** 167 of 167; **typecheck:domain:strict** 1,113 of 1,113; **check:observed-shape-readers** exit 0.
+- **At K12-S9** (`results/s9/gates.txt`): the touching set grows to 116 files (every test of `narrativeMutations` / `applyCosmeticRename`), 2,230 of 2,243 with 9 skipped, the 4 reds the line's; VERIFY_DIST engineChunkLazy, personRenameLazy, customContentCharsetLazy green, vendorPdfLazy's 4 the line's; ratchet 167, strict 1,113, observed-shape 0, writer-reach 0, wiring census verified, lighting census by its door (d0fb75e01).
 
 ## THE NAMED LIMITS (corrected after READER 124d)
 - **L0 (CORRECTED: not a limit).** The 116 / 162 "bare base elsewhere" leaves were the OTHER namesake's stripped possessive, rightly unmoved. My bare tool's pattern masked only the renamed person's own role. The reader's strict count in the person's sentence homes is 0.

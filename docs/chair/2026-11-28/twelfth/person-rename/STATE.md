@@ -1,3 +1,11 @@
+# PERSON-RENAME 2 — LIVE STATE, updated 18:31 UTC on 2026-11-30: K12-S8 AND K12-S9 BUILT ON THE TIP 8f3883ada; THE TIP IS THIS COMMIT
+
+- **K12-S8** (two lint ratchets on personRenameLazy, cured in the test): cb981a96c; tests/lint 3,458 of 3,462, the 4 the line's.
+- **K12-S9** (the AI copy follows every act): red 6a16725fc, cure d7468471f (`lib/narrativeMutations.js`), mutants S9-M1..M3 red; the 263 with a narrated copy: card 0 differ after every act, 0 sentences point at the namesake, put-back 253 of 263 (13 leaves counted); lighting census d0fb75e01. TIP L6 and L11 corrected.
+- "TIP? 124d <sha>" goes to the chair with the push of this commit; the chair runs four shards on it (src moved).
+
+---
+
 # PERSON-RENAME 2 — LIVE STATE, updated 16:29 UTC on 2026-11-30: K12-S1 TO S7 AND T2 BUILT; THE LINE 08bbea4e7 MERGED; THE TIP IS THIS COMMIT
 
 - **The TIP:** `TIP-124d.md`. "TIP? 124d <sha>" goes to the chair with the push of this commit (the owner's T-11: one report).
