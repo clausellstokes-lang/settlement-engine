@@ -23,7 +23,7 @@ const N = towns.length;
 
 // THE VARIANTS: which tiers the transform applies. REF-NAME is the cosmetic reference (not a design): the holder's own
 // name for the opening "They"/"Their" of EVERY person hook, to show what a slot that makes no hook this town's would "win".
-const VARIANTS = { base: new Set(), A: new Set(['A']), AB: new Set(['A', 'B']), refName: new Set(['NAME']) };
+const VARIANTS = { base: new Set(), A: new Set(['A']), AB: new Set(['A', 'B']), hooksA: new Set(['A', 'NOSEC']), hooksAB: new Set(['A', 'B', 'NOSEC']), refName: new Set(['NAME']) };
 
 const coverage = new Map(); // spec text -> { printed, holderFound, filled:{A,B} }
 const cov = (k) => { let o = coverage.get(k); if (!o) { o = { printed: 0, holder: 0, filled: 0, townsPrinting: new Set(), townsFilled: new Set() }; coverage.set(k, o); } return o; };
@@ -33,6 +33,7 @@ const hookLineStats = { printed: 0, holderFound: 0, personPool: 0, eventPool: 0,
 function transform(text, ctx, tiers, count) {
   const t = text.trim();
   if (t.startsWith('Secret: ')) {
+    if (tiers.has('NOSEC')) return text;
     const body = t.slice(8).replace(/\.$/, '');
     const row = secretSpecOf.get(body);
     const holder = ctx.secretHolder.get(body);

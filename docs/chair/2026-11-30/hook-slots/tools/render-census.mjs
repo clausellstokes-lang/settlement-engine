@@ -36,8 +36,8 @@ const guaranteed = (line) => { const d = DECL[line]; if (!d) return ''; return [
 
 // ── MEASURE.md ──
 {
-  const vs = ['base', 'A', 'AB', 'refName'];
-  const NAME = { base: 'today (no slot)', A: 'tier A (the town, the holder\'s good, a quarter, the governing body, the holder\'s power)', AB: 'tier A + B (and the holder\'s recorded rival)', refName: 'REFERENCE, not a design: the holder\'s own name for "They"/"Their"' };
+  const vs = ['base', 'hooksA', 'hooksAB', 'A', 'AB', 'refName'];
+  const NAME = { base: 'today (no slot)', hooksA: '**THE BUILD, tier A** (hooks only: the town, the holder\'s good, a quarter, the governing body, the holder\'s power)', hooksAB: '**THE BUILD, tier A + B** (hooks only; and the holder\'s recorded rival)', A: 'tier A with the secret rows too (§2d, not proposed)', AB: 'tier A + B with the secret rows too (not proposed)', refName: 'REFERENCE, not a design: the holder\'s own name for "They"/"Their"' };
   const row = (v) => { const c = C.variants[v]; const w = V.variants[v]; const dc = 1 - c.meanRepeatsPerWindow / C.variants.base.meanRepeatsPerWindow; const dv = 1 - w.meanRepeatsPerWindow / V.variants.base.meanRepeatsPerWindow; return `| ${NAME[v]} | ${c.meanRepeatsPerWindow} (${c.median}, ${c.p10}–${c.p90}) | ${v === 'base' ? '' : `−${pct(dc)}`} | ${w.meanRepeatsPerWindow} (${w.median}, ${w.p10}–${w.p90}) | ${v === 'base' ? '' : `−${pct(dv)}`} | ${c.hookRepeatsPerWindow} | ${w.hookRepeatsPerWindow} |`; };
   const fams = [...new Set([...Object.keys(C.variants.base.byFamilyPerWindow), ...Object.keys(V.variants.base.byFamilyPerWindow)])];
   const out = [

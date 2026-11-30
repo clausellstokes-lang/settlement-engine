@@ -1,22 +1,22 @@
 # HOOK-SLOTS DESIGN (2026-11-30)
 
-HOOK-SLOTS DESIGN is a design seat of the twelfth chair. It measured on `b340f50a0` (lane/join-2026-11-14, point 126's docs tip), on branch `lane/hook-slots-design-2026-11-30`. The births ran from ⟪BIRTH_FROM⟫ to ⟪BIRTH_TO⟫ UTC by `date -u`. No file in `src/` or `tests/` was edited; every transform below runs in a scratch script outside the product.
+HOOK-SLOTS DESIGN is a design seat of the twelfth chair. It measured on `b340f50a0` (lane/join-2026-11-14, point 126's docs tip), on branch `lane/hook-slots-design-2026-11-30`. The births ran from 04:46 to 05:13 UTC by `date -u`. No file in `src/` or `tests/` was edited; every transform below runs in a scratch script outside the product.
 
 **CONFIRMED** means executed: the census, every coverage share and every reduction in §3. **PLAUSIBLE** means read, not run: the build's line counts, the registers it would move, and the risks in §5, unless a line says it was run.
 
 ## 0. THE ANSWER
 
 - **Predicted reduction (measure 5, the same 1,000 windows):**
-  - tier A: C ⟪C_A⟫ → **−⟪C_Ad⟫**, V ⟪V_A⟫ → **−⟪V_Ad⟫** (baseline C ⟪C_0⟫, V ⟪V_0⟫);
-  - tier A + B: C **−⟪C_ABd⟫**, V **−⟪V_ABd⟫**;
-  - on the plot hooks alone: C ⟪C_h0⟫ → ⟪C_hAB⟫ (**−⟪C_hABd⟫**), V ⟪V_h0⟫ → ⟪V_hAB⟫ (**−⟪V_hABd⟫**) repeats a window.
-- **Templates:** of ⟪N_PERSON⟫ authored person-hook templates and ⟪N_EVENT⟫ event-hook templates, **⟪N_SLOT_A⟫ carry a truthful tier-A slot and ⟪N_SLOT_B⟫ a tier-B slot. The other ⟪N_NONE⟫ have no truthful slot.** The voice has none (0 of 48 dealing lines). Of the secrets, 5 can take a tier-A slot and 5 a tier-B slot, but they need a second seam and buy ⟪SEC_GAIN⟫.
+  - tier A: C 313.7 → **−1.4%**, V 279.66 → **−1.7%** (baseline C 318.02, V 284.47);
+  - tier A + B: C **−1.4%**, V **−1.8%**;
+  - on the plot hooks alone: C 114.77 → 110.21 (**−4.0%**), V 110.44 → 105.28 (**−4.7%**) repeats a window.
+- **Templates:** of 356 (174 loyalty, 182 title) authored person-hook templates and 88 event-hook templates, **29 carry a truthful tier-A slot and 7 a tier-B slot. The other 408 have no truthful slot.** The voice has none (0 of 48 dealing lines). Of the secrets, 5 can take a tier-A slot and 5 a tier-B slot, but they need a second seam and buy 0.7 to 0.8 repeats a window more (about 0.25 points).
 - **Why the reduction is small: the pools are slotless by design.** Most person hooks are household beats in which the unnamed party IS the hook ("Someone… has left no name", "a regular customer", "their spouse"). The record holds no fact that is the right one for them. A further share of the verbatim repeats are the short tail sentences of multi-sentence hooks ("They haven't told anyone."), which no first-sentence slot can reach. §2 names each class.
 - **The cost:**
-  - about ⟪SRC_LINES⟫ lines in `src` (two new files, three touched by a line or a few);
+  - about 165 lines in `src` (two new files, three touched by a line or a few);
   - six red-first test files;
   - **no birth moves: 0 of 1,800 records.** The slot is filled at view time in the owner's existing hook gate, so nothing new is stored;
-  - the owner's page moves on ⟪PAGE_C⟫ of C towns and ⟪PAGE_V⟫ of V towns;
+  - the owner's page moves on 73.8% of C towns and 72.9% of V towns;
   - the registers named in §4 move.
 - **Owner and chair questions (§6):** tier B (naming a recorded rival into a hook's act) and the town's name as a slot are taste. I STOP and ask before either is built.
 
@@ -32,7 +32,23 @@ The full tables are in `results/CENSUS-HOOKS.md` (every printed plot-hook templa
 
 ### 1a. Where the plot hooks come from (C + V; share of all hook window repeats)
 
-⟪H1⟫
+| source | templates printed | of which slotted | share of the hook window repeats (C+V) | of which on slotted templates |
+| --- | ---: | ---: | ---: | ---: |
+| loyalty | 174 | 25 | 86.6% | 15.1% |
+| event | 310 | 17 | 5.4% | 0.3% |
+| place:tension | 98 | 0 | 3.5% | 0.0% |
+| place:economics | 27 | 0 | 1.4% | 0.0% |
+| sibling | 1 | 0 | 0.9% | 0.0% |
+| place:faction | 106 | 0 | 0.6% | 0.0% |
+| place:unknown | 95 | 0 | 0.6% | 0.0% |
+| place:safety | 11 | 0 | 0.6% | 0.0% |
+| place:history | 53 | 0 | 0.2% | 0.0% |
+| title | 58 | 1 | 0.2% | 0.0% |
+| place:crisis | 842 | 0 | 0.0% | 0.0% |
+
+"window repeats" here: the windows (of 1,000) in which a sentence of the template prints word for word in two or more towns, summed over the template's sentences (measure 5, today). The slot column is the row of `tools/slotSpec.mjs` that carries it, or none.
+
+"Templates printed" counts distinct printed lines. An event hook prints bare and inside "What survives from that time says: …", so one pool line can count more than once. A crisis hook names its cast, so each town's line is its own.
 
 **The draws:**
 - **The person pools.** `src/data/npcData.js :: NPC_FACTION_LOYALTY` holds 8 category pools, 174 lines. Each card draws one line:
@@ -51,13 +67,13 @@ The full tables are in `results/CENSUS-HOOKS.md` (every printed plot-hook templa
 
 ### 1b. The NPC voice and the secrets
 
-- **Voice ("How they deal …").** The census holds ⟪N_VOICE⟫ printed templates. They come from:
+- **Voice ("How they deal …").** The census holds 547 distinct printed printed templates. They come from:
   - `npcData.js :: dealingLineFor`: 48 lines keyed by disposition × the card's first trait family; pure, draw-free and unguarded;
   - `TITLE_PRESENTATIONS`: 147 titles × 3, `pickFromArray`, unguarded.
-- **Secrets.** The census holds ⟪N_SECRET⟫ printed templates. They come from:
+- **Secrets.** The census holds 4,991 distinct printed (a named secret differs by its name) printed templates. They come from:
   - `TITLE_SECRETS`, through the held refusal;
   - `NPC_CRIMINAL_SECRETS_BY_HOLDER`, through `generateFactionLeaderSecret :: drawRefusingHeldThrough`.
-- **Their window repeats:** the voice ⟪VOICE_REP⟫ and the secrets ⟪SECRET_REP⟫ (C+V; see the file's headings).
+- **Their window repeats:** the voice 143,077 and the secrets 120,686 (C+V; see the file's headings).
 
 ## 2. THE SLOTS, PER TEMPLATE
 
@@ -82,9 +98,48 @@ The slot spec is `tools/slotSpec.mjs`, one row per template. Each row gives:
 
 ### 2b. The rows
 
-⟪ROWS⟫
+| # | tier | atom | pool | template (the phrase replaced in **bold**) | the slotted phrase | C: towns printing | C: fills | V: towns printing | V: fills |
+| ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| 1 | A | town | loyalty:other | Someone keeps paying off their small debts **around the place** before they can, and has left no name. | around ⟨T⟩ | 467 | 100.0% | 451 | 100.0% |
+| 2 | A | town | loyalty:other | A traveller **passed through asking** which nights their door is left unbarred, and was gone by morning. | passed through ⟨T⟩ asking | 316 | 100.0% | 302 | 100.0% |
+| 3 | A | town | loyalty:government | They've been meeting privately with someone from **outside the settlement** whose identity they won't disclose. | outside ⟨T⟩ | 167 | 100.0% | 161 | 100.0% |
+| 4 | A | town | loyalty:magic | Something **in the settlement** is absorbing ambient magical energy. The readings are increasing. | in ⟨T⟩ | 110 | 100.0% | 120 | 100.0% |
+| 5 | A | town | loyalty:small_settlement | Everyone **in the settlement** is behaving slightly differently toward a visitor from outside. Not unfriendly, careful. | in ⟨T⟩ | 15 | 100.0% | 15 | 100.0% |
+| 6 | A | town | loyalty:small_settlement | A child has been asking questions about a person no one has heard of, insisting this person **lived here recently**. | lived in ⟨T⟩ recently | 24 | 100.0% | 14 | 100.0% |
+| 7 | A | town | loyalty:small_settlement | The person who settled **every quarrel here** has died, and two neighbours both expect to take their place. | every quarrel in ⟨T⟩ | 2 | 100.0% | 1 | 100.0% |
+| 8 | A | town | loyalty:small_settlement | A letter came for a neighbour who has been dead for years, and the seal on it is one **nobody here knows**. | nobody in ⟨T⟩ knows | 18 | 100.0% | 13 | 100.0% |
+| 9 | A | town | title:the postmaster | A letter has arrived for someone who **died here** ten years ago, in a hand the family recognises. | died in ⟨T⟩ | 0 | 0.0% | 0 | 0.0% |
+| 10 | A | town | title:the innkeeper | A guest left without paying, and left behind a list of names of people **in this place**. | in ⟨T⟩ | 0 | 0.0% | 0 | 0.0% |
+| 11 | A | town | title:the master furrier | Pelts are coming to market with marks of a trap **nobody here sets**. | nobody in ⟨T⟩ sets | 0 | 0.0% | 0 | 0.0% |
+| 12 | A | town | title:the bath-keeper | Two men meet in the steam room every week and speak in a language **nobody here knows**. | nobody in ⟨T⟩ knows | 0 | 0.0% | 3 | 100.0% |
+| 13 | A | town | title:the grove elder | Someone has been leaving offerings in the grove that **nobody here makes**. | nobody in ⟨T⟩ makes | 0 | 0.0% | 0 | 0.0% |
+| 14 | A | good | loyalty:economy | They have promised **the same order** to two buyers, and both are due to collect on the same morning. | the same order of ⟨G⟩ | 439 | 28.2% | 428 | 28.7% |
+| 15 | A | good | loyalty:economy | They sold **a batch they knew** was bad, and the customer it sickened is now asking who supplied it. | a batch of ⟨G⟩ they knew | 198 | 25.3% | 200 | 33.0% |
+| 16 | A | good | loyalty:economy | A buyer has paid them in advance for **a whole season of goods**, far above the price, and will not say what the goods are for. | a whole season of ⟨G⟩ | 178 | 21.3% | 169 | 45.0% |
+| 17 | A | good | loyalty:economy | Someone has been selling **cheaper and worse goods** under their mark, and customers are blaming them. | cheaper and worse ⟨G⟩ | 184 | 22.8% | 194 | 39.7% |
+| 18 | A | good | loyalty:economy | **A young trader has been undercutting them** in ways that shouldn't be possible on their claimed capital. | A young trader in ⟨G⟩ has been undercutting them | 342 | 26.9% | 333 | 36.0% |
+| 19 | A | good | loyalty:economy | They have evidence of **price-fixing across** the whole market. Publishing it helps their competition as much as their customers. | price-fixing in ⟨G⟩ across | 196 | 22.4% | 195 | 42.1% |
+| 20 | A | quarter | loyalty:government | They've been quietly buying up property **in a district that** hasn't been announced as a development site. Yet. | in the ⟨P⟩, which | 92 | 100.0% | 108 | 100.0% |
+| 21 | A | quarter | loyalty:military | Three guards have gone missing **in the same district** on night patrol. The report filed says they deserted. | in the ⟨P⟩ | 67 | 100.0% | 56 | 100.0% |
+| 22 | A | body | loyalty:criminal | **Someone in the government** takes their money and someone else's, and they do not know which side will be sold first. | Someone on the ⟨I⟩ | 112 | 37.5% | 115 | 8.7% |
+| 23 | A | power | loyalty:religious | A donation was made **to the institution** under conditions the donor didn't disclose publicly. The conditions are becoming relevant. | to the ⟨I⟩ | 24 | 29.2% | 21 | 19.0% |
+| 23b | B | rival | loyalty:other | Their apprentice has been **talking to a rival,** and came back with an offer to buy them out. | talking to ⟨N⟩, their rival, | 346 | 0.3% | 320 | 0.3% |
+| 24 | B | rival | loyalty:economy | **A business rival has** offered them a partnership with terms so good it must be a trap. They can't find the trap. | ⟨N⟩, their rival, has | 191 | 4.7% | 173 | 6.4% |
+| 25 | B | rival | loyalty:economy | **A rival has hired away their two best hands in one week, on wages the rival cannot afford for long.** | Their rival ⟨N⟩ has hired away their two best hands in one week, on wages ⟨N⟩ cannot afford for long. | 174 | 5.7% | 161 | 8.7% |
+| 26 | B | rival | loyalty:economy | Their master craftsman is **talking to a rival.** They haven't confronted them. They're not sure what they'd do. | talking to their rival ⟨N⟩. | 192 | 4.7% | 187 | 8.0% |
+| 27 | B | rival | loyalty:economy | Their apprentice has been offered a partnership **by a rival,** on condition that the apprentice brings the recipes. | by their rival ⟨N⟩, | 176 | 4.5% | 190 | 6.8% |
+| 28 | B | rival | loyalty:economy | **They have been slowly acquiring a controlling interest in a competitor through intermediaries. The competitor hasn't noticed yet.** | They have been slowly acquiring a controlling interest in their rival ⟨N⟩'s business through intermediaries. ⟨N⟩ hasn't noticed yet. | 305 | 5.6% | 305 | 5.9% |
+| 29 | B | rival | loyalty:government | A clerk in their office has been copying letters at night, and the copies have turned up **in a rival's hands**. | in their rival ⟨N⟩'s hands | 100 | 29.0% | 95 | 30.5% |
+| 30 | A | town | event:external_threat | The threat has an agent already **inside the settlement** | inside ⟨T⟩ | 82 | 100.0% | 67 | 100.0% |
+| 31 | A | town | event:external_threat | Someone has been testing **how quickly the place answers** an alarm, and nobody ordered a drill | how quickly ⟨T⟩ answers | 131 | 100.0% | 123 | 100.0% |
+| 32 | A | town | event:trade_collapse | An old contract still obliges a distant partner **to trade here**, if anyone can enforce it | to trade in ⟨T⟩ | 26 | 100.0% | 22 | 100.0% |
+| 33 | A | town | event:great_fire | Rebuilding uncovered something in the ashes that **predates the settlement** | predates ⟨T⟩ | 17 | 100.0% | 31 | 100.0% |
+| 34 | A | town | event:demographic_pressure | The newcomers fled something, and that something has **followed them here** | followed them to ⟨T⟩ | 18 | 100.0% | 19 | 100.0% |
+| 35 | A | town | event:trade_dispute | The partner settlement is applying pressure through a debt **no one here wants** to acknowledge | no one in ⟨T⟩ wants | 29 | 100.0% | 38 | 100.0% |
 
-### 2c. Where no truthful slot exists (the other ⟪N_NONE⟫ templates), by class
+A fill share is the share of the towns printing the template in which the condition holds, so the slot fills. Where it fails, the template prints as authored. The five title rows (the postmaster, the innkeeper, the furrier, the bath-keeper, the grove elder) are walked only when a card's category line is held, and printed in 0 to 3 towns of each corpus.
+
+### 2c. Where no truthful slot exists (the other 408 templates), by class
 
 1. **The unnamed party IS the beat.**
    - Examples: "Someone keeps paying off their small debts … and has left no name", "Three different people have asked them the same unusual question", "A regular customer has stopped coming", "Someone left an item in their care".
@@ -107,7 +162,7 @@ The slot spec is `tools/slotSpec.mjs`, one row per template. Each row gives:
    - This is the brief's own example ("the scarce good IS the one the hook means"): **the record cannot say which good it is.** Slotting it would mean storing the event's good at birth: a persisted shape, the owner's, and births move.
 6. **The tail sentence.**
    - Multi-sentence templates repeat their later short sentences word for word: "They haven't told anyone.", "None of them knew each other.", "The absence is now suspicious.", "The competitor hasn't noticed yet.", "The readings are increasing."
-   - ⟪TAILS⟫ of SAMENESS's top 20 verbatim sentences (T6) are such tails. A slot in the first sentence leaves them repeating.
+   - 3 (C) and 4 (V) of SAMENESS's top 20 verbatim sentences (T6) are such tails. A slot in the first sentence leaves them repeating.
    - Only a rewrite reaches them: joining the beat into one sentence, or a slot in each. That is new prose, expensive by the owner's own constraint, and not proposed here.
 7. **The voice.**
    - A dealing line is a MANNER ("Answers questions. Asks nothing. Remembers more than they show."), keyed by disposition and trait. No town fact is the right one for it.
@@ -125,22 +180,41 @@ A secret prints straight from the card (`npcComponents.jsx` reads `npc.secret.wh
 **How it ran:**
 - The births were re-run with SAMENESS-MEASURE's own harness (`harness.jsx`, the owner's page walked whole). The only addition is a `rec` field (`tools/harness2.jsx`): each card's house, memberships, hook and secret, plus the town's ties, chains, quarters and powers.
 - `tools/slots.mjs` is SAMENESS's `analyze.mjs` lines 1–166 verbatim (the class rules, the captions, the sentence cut, the mask) with a new body. It re-counts measure 5 under each variant, over the same 1,000 windows (mulberry32, seed 20261130, 10 towns, a one-size window redrawn).
-- A printed hook is traced to its holder by its stored text: ⟪HOLDER_SHARE⟫ of printed person-hook lines matched.
+- A printed hook is traced to its holder by its stored text: 100.0% in C (27,360 of 27,360) and 99.99% in V (26,176 of 26,178) of printed person-hook lines matched.
 - Event hooks need no holder.
 
-**Baseline check.** The `base` variant must reproduce SAMENESS's T6: C 318.57, V 284.57. ⟪BASE_CHECK⟫
+**Baseline check.** The `base` variant must reproduce SAMENESS's T6: C 318.57, V 284.57. The windows are SAMENESS's own: the first windows are identical, seed for seed. The means are C **318.02** (−0.17%) and V **284.47** (−0.04%). They are measured on a later tip: SAMENESS ran at 8b450f0a5, this seat at b340f50a0, and point 126 (the survey, 170 commits) landed between. PLAUSIBLE that this is the whole difference: I did not re-run at 8b450f0a5. Every reduction below is against this seat's own baseline, on one tip. A second run of the analyser gave identical figures for every variant.
 
-⟪MEASURE⟫
+Towns: C 900 (errors 0), V 900 (errors 0). First windows: C dp-town-8 dp-village-109 dp-village-147 dp-hamlet-120 dp-village-59 dp-town-37 dp-thorp-144 dp-village-113 dp-village-57 dp-town-117; V dp-town-8 dp-village-109 dp-village-147 dp-hamlet-120 dp-village-59 dp-town-37 dp-thorp-144 dp-village-113 dp-village-57 dp-town-117.
+
+| variant | C: mean (median, p10–p90) | C: change | V: mean (median, p10–p90) | V: change | C: hook repeats | V: hook repeats |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| today (no slot) | 318.02 (312, 170–467) |  | 284.47 (282, 150–420) |  | 114.77 | 110.44 |
+| **THE BUILD, tier A** (hooks only: the town, the holder's good, a quarter, the governing body, the holder's power) | 313.7 (307, 166–463) | −1.4% | 279.66 (277, 146–415) | −1.7% | 110.46 | 105.63 |
+| **THE BUILD, tier A + B** (hooks only; and the holder's recorded rival) | 313.46 (307, 166–462) | −1.4% | 279.31 (277, 146–415) | −1.8% | 110.21 | 105.28 |
+| tier A with the secret rows too (§2d, not proposed) | 312.98 (307, 166–460) | −1.6% | 278.9 (277, 145–414) | −2.0% | 110.46 | 105.63 |
+| tier A + B with the secret rows too (not proposed) | 312.68 (306, 166–460) | −1.7% | 278.5 (276, 145–413) | −2.1% | 110.21 | 105.28 |
+| REFERENCE, not a design: the holder's own name for "They"/"Their" | 283.61 (276, 145–424) | −10.8% | 251.07 (246, 129–379) | −11.7% | 80.37 | 77.04 |
+
+The per-family table (M2), the top 20 after the slots (M3) and each row's coverage (M4) are in `results/MEASURE.md`.
 
 **What the numbers say:**
 
-⟪READING⟫
+- **On the plot hooks alone, the build removes 4.0% (C) and 4.7% (V) of their window repeats. That is 1.4% (C) and 1.8% (V) of all signature repeats.**
+- **Tier B adds almost nothing (+0.24 (C) and +0.35 (V) repeats removed per window (about 0.1 points). A trade-gated rival tie is rare: 0.3 to 8.7% of the towns printing those rows).** Only "A clerk in their office …" fills often (29 to 30%), because it needs no shared trade.
+- **The town rows do most of the work.** They fill 100% of the time, and they take the old top sentence, "Someone keeps paying off their small debts around the place …" (99.6% of windows in SAMENESS's T6), out of the top 20.
+- **The good rows fill only 21 to 45%.** Most economy holders' houses run no active chain with a tangible output, and a frequent good (wool, salted fish, baked goods) still repeats across towns.
+- **The quarter rows fill 100% of the time but print rarely** (56 to 108 towns).
+- **The body row fills in 37.5% (C) and 8.7% (V) of its towns.** V's governments are more often offices ("Town Mayor").
+- **After the slots, the top 20 is still plot hooks**, now the ones §2c finds no truthful slot for, plus their tail sentences (M3).
+- **Even the cosmetic reference stops at −10.8% / −11.7%.** It names the holder in every person hook. The rest of the signature repeats are the voice (74.7 and 66.4 a window), the slotless secrets (64.3 and 56.3), the goals, and the hook tails, which no first-sentence slot reaches.
+- **The lever the owner asked for (the cheapest truthful own-fact slot) is real but small.** The large remaining repeat mass is either truthfully slotless or needs new prose or a guard.
 
 ## 4. THE COST (PLAUSIBLE: read, not built)
 
 ### 4a. The build's shape: fill at view time, in the owner's gate, store nothing
 
-- **`src/data/hookSlots.js` (new, about ⟪TABLE_LINES⟫ lines).**
+- **`src/data/hookSlots.js` (new, about 45 lines).**
   - One row per slotted template: the authored text, the phrase, the atom.
   - The table is keyed by the authored text, so **data and prose stay coupled by a test, not by a copy**: a reworded template orphans its row and the walker reds.
   - No pool row changes, so no draw, theme, sibling or dominance register moves.
@@ -154,7 +228,7 @@ A secret prints straight from the card (`npcComponents.jsx` reads `npc.secret.wh
 - **`src/domain/dossier/plotHooks.js :: collectPlotHooks`, 1 line:** `onFinal(plotHookText(hook), { kind: 'npc', npc })`.
 - **`src/domain/display/printRecord.js :: printRecordOf`, 1 line:** the same holder, for the PDF, the Foundry module and the campaign and world books (one seam, so they print what the tab prints).
 
-**Total:** about ⟪SRC_LINES⟫ lines of `src`, in 2 new files and 3 touched.
+**Total:** about 165 lines of `src`, in 2 new files and 3 touched.
 
 **Not touched:**
 - the generators, so no draw and no birth moves;
@@ -207,7 +281,7 @@ These are PLAUSIBLE, named by their doors; the build re-takes each by its own do
 - **`tests/security/finalGatesHeld.test.jsx`** gains the shared-read case.
 - **Sizes:** the leaf and the table are about 6 KB raw, about 2 KB gzip, if `storedHookShown.js` sits in the first-paint chunk. That is the owner's to sign (the zero-slack rule).
 
-**Births:** 0 of 1,800 move (nothing is drawn or stored). **Pages:** ⟪PAGE_C⟫ of C towns and ⟪PAGE_V⟫ of V towns print at least one slotted line. That is the page move the owner signs.
+**Births:** 0 of 1,800 move (nothing is drawn or stored). **Pages:** 73.8% of C towns and 72.9% of V towns print at least one slotted line. That is the page move the owner signs.
 
 ## 5. THE RISKS
 
@@ -246,7 +320,7 @@ These are PLAUSIBLE, named by their doors; the build re-takes each by its own do
 1. **Tier B: name the recorded rival into the hook's act?**
    - Example: "Their apprentice has been talking to Moira MacDonald, their rival, and came back with an offer to buy them out."
    - It is true that she is their rival. The offer is the hook's fiction, now hers. It ties two cards together (which may be the better hook), but it attaches an act to a named person.
-   - Measured gain beyond tier A: ⟪B_GAIN⟫.
+   - Measured gain beyond tier A: +0.24 (C) and +0.35 (V) repeats removed per window (about 0.1 points). A trade-gated rival tie is rare: 0.3 to 8.7% of the towns printing those rows.
    - Taste: the owner's.
 2. **The town's name as the slot** where the template says "the settlement", "the place" or "here" ("around Ashby", "Everyone in Ashby").
    - It is always true, and it is the largest tier-A lever (§3). It also makes a town's page say its own name more often.
