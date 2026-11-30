@@ -24,6 +24,7 @@ const { resolveSeatLawVersion } = await import(`${L}/src/domain/seat/seatLaw.js`
 const { resolveSettlementCulture } = await import(`${L}/src/domain/resolveCulture.js`);
 await loadGenerationLawPayloads();
 const ATTRIB = process.env.ATTRIB === '1';
+const CANON = String(process.env.CANON || '').split(',').map((x) => x.trim()).filter(Boolean).sort((a, b) => b.length - a.length);
 const { CENSUS_WORDS } = ATTRIB ? await import('./census.words.mjs') : { CENSUS_WORDS: [] };
 const REs = CENSUS_WORDS.map((w) => [w.word, new RegExp(w.re.source, w.re.flags.replace('g', ''))]);
 /** Every string leaf of the record whose text a census word's regex reads: word -> folded path -> count. */
@@ -55,6 +56,9 @@ for (const row of rows) {
     // a section that still moves moved for another reason (a matcher of the role word at birth: goals, secrets, ties)
     keys: Object.fromEntries(Object.keys(t).map((k) => [k, createHash('sha256').update(JSON.stringify(t[k], (kk, v) => (kk === 'role' || kk === 'npc1Role' || kk === 'npc2Role' ? undefined : v)) ?? '').digest('hex').slice(0, 10)])),
     ...(ATTRIB ? { held: heldOf(t) } : {}),
+    // CANON (env): the record's hash with every phrase of CANON's list (comma-separated) replaced by one token inside every
+    // string, longest first: two trees whose CANON hashes agree differ ONLY in those phrases (CULTURE-TRUE 127, U3's proof)
+    ...(CANON.length ? { canon: createHash('sha256').update(JSON.stringify(t, (k, v) => (typeof v === 'string' ? CANON.reduce((x, p) => x.split(p).join('⟨F⟩'), v) : v))).digest('hex').slice(0, 16) } : {}),
   })}\n`);
 }
 console.log('done', rows.length);
