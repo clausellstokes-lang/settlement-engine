@@ -19,3 +19,13 @@
 **Gates:** both typechecks at their ceilings; OSR 0; migration-head 0. Only the 3 edge bundles red, which is the owner's step.
 **Still to check, ordered now:** the page render (LL-7, no empty heading), LL-7 (5) renamed-then-hidden, mutants per unit, and the SQL beyond the scaffold. The answers to Q1 and Q2 were re-sent: the 2 "Criminal Syndicate Revenue" rows join the named limit's count.
 **WAITS ON THE OWNER'S HAND** in session_01ACmDYai5PH8mkzUzziS3nq: the mode set to "Accept edits", then words naming the act. The owner request (merge, deploy, migration, queries, backfill, edge bundles) is written, uncommitted, at `docs/chair/2026-11-30/ledger-leak-rebuild/OWNER-REQUEST.md` in that seat.
+
+**06:42 UTC on 2026-11-30: the four NOT-CHECKED items closed (uncommitted, the refusal still stands); LL-7 (5) RULED.**
+- **Received, CONFIRMED by the seat's execution:** the render on 50 towns (shared 15 → 0, DM-full 15 → 0 as a MOVED VIEW, owner equal to master 50/50, no "(0)" heading); mutants 43 of 43 killed after 3 new arms; the whole chain under PGlite, the real get_gallery_dossier as anon (originals 2,452 → 0, originalValue 1,177 → 0, editedAt 2,006 → 0, secret override keys 76 → 0, clamp equal 4/4, DM share as stored 4/4). New patch shas: 6 2d3eb341…512e (199,835 B), 6c c477f3b0…f58d, 7a unchanged, measure 36cb99ad…10e3.
+- **LL-7 (5), RENAMED THEN HIDDEN: NOT PATCHED in this cure; a NAMED LIMIT.** The new name is served nowhere. The BORN name stays in 444 of 456 cases: in `compound.inst.names[]` and its twin (wire only), and in the income rows (18 by `incomeSources.source`, 2 by desc), which ARE printed on the Economics page.
+  - Why not patch here: matching a second name is the wider name-matching Q1 ruled out; the cure is identity, not more names. The cure is also frozen on the owner's hand, and growing it re-opens all four units' proofs.
+  - The cure route: **124e** (the power-rename cascade into `incomeSources.source`) cures the 18 source rows, because after the cascade the current name matches exactly. The 2 desc rows and `names[]` go to the **IDs point** (identity by id).
+  - 124e's packet takes one cross test: rename a house, hide it, and the born name prints nowhere on the shared page (the desc rows are the named remainder until the IDs point).
+  - OWNER-REQUEST.md names this limit in plain words beside Q1's.
+- **Still NOT checked, accepted as listed:** the other tabs by render, the phone layout, the backfill on the whole chain, the deployed database (the last is the owner's).
+- **The seat HOLDS.** It still waits on the owner's hand in session_01ACmDYai5PH8mkzUzziS3nq.
