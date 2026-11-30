@@ -41,10 +41,32 @@ export const CULTURE_OWN = Object.freeze({
  * grid reads it ('owner', 'players').
  * @type {ReadonlyArray<{ id: string, unit: '127b' | '127c', source: string, pages: ReadonlyArray<'owner' | 'players'>, re: RegExp }>}
  */
-export const ALLOWANCES = Object.freeze([]);
+export const ALLOWANCES = Object.freeze([
+  // 127b (U12, the ruling 127-1 item 2): the leader's office written at birth from today's table (officeTitles.js ::
+  // OFFICE_TITLES, castPowers.js:436): "Guild Council" -> "Alderman" (its card's honorific, its seat line, its ties)
+  { id: 'office-alderman', unit: '127b', source: 'officeTitles.js :: OFFICE_TITLES (castPowers.js:436)', pages: ['owner', 'players'], re: /\bAlderman\b/ },
+  // 127c (the ruling 127-2, Q2: ONE birth pass over the stored prose, after 127 and 127b; its wording table first)
+  { id: 'sexton', unit: '127c', source: 'institutionDescVariants.js (Parish burial grounds) -> institutions[].desc', pages: ['owner', 'players'], re: /\bsexton\b/i },
+  { id: 'church-embedded', unit: '127c', source: 'power/rulingStructure.js:598 -> powerStructure', pages: ['owner', 'players'], re: /Church institutions are well-embedded in civic life/ },
+  { id: 'church-temporal', unit: '127c', source: 'power/rulingStructure.js, power/claimStanding.js -> powerStructure', pages: ['owner', 'players'], re: /Church holds substantial temporal power/ },
+  { id: 'woodcarver-church', unit: '127c', source: 'institutionalCatalog.js / institutionDescVariants.js (Woodcarver) -> institutions[].desc', pages: ['owner', 'players'], re: /sacred images and reliquaries/ },
+  { id: 'church-land', unit: '127c', source: 'factionDynamics.js:764 -> powerStructure.factionRelationships[].narrative', pages: ['owner', 'players'], re: /Church land exemptions and the church's rules/ },
+  { id: 'church-endowment', unit: '127c', source: 'institutionDescVariants.js (Almshouse) -> institutions[].desc', pages: ['owner', 'players'], re: /church endowment/i },
+  { id: 'ecclesiastical-courts', unit: '127c', source: 'institutionDescVariants.js / institutionDescColour.js (courts) -> institutions[].desc', pages: ['owner', 'players'], re: /\becclesiastical\b/ },
+  { id: 'quarter-parish', unit: '127c', source: 'institutionDescVariants.js (Parish churches) -> institutions[].desc', pages: ['owner', 'players'], re: /keeps its own parish/ },
+  { id: 'prelate', unit: '127c', source: 'institutionDescVariants.js (Great cathedral) -> institutions[].desc', pages: ['owner', 'players'], re: /seat of the region's highest prelate/ },
+  { id: 'council-aldermen', unit: '127c', source: 'power/rulingStructure.js -> powerStructure.factions[].desc', pages: ['owner', 'players'], re: /A full council governs the city: aldermen/ },
+  { id: 'parish-served', unit: '127c', source: 'institutionServices.js -> availableServices', pages: ['owner', 'players'], re: /Every parish served/ },
+  { id: 'parish-priest-rites', unit: '127c', source: 'institutionServices.js (Access to parish church) -> availableServices', pages: ['owner', 'players'], re: /said by the parish priest/ },
+  { id: 'npc-no-say-church', unit: '127c', source: 'npcStructureVariants.js -> npcs[] constraint', pages: ['owner'], re: /no say over the church or its clergy/ },
+  { id: 'crisis-church-gains', unit: '127c', source: 'crisis/crisisCast.js -> stress.cast', pages: ['owner'], re: /the church gains while the seat struggles/ },
+  { id: 'parishioner-hook', unit: '127c', source: 'a plot-hook template -> npcs[].plotHooks[]', pages: ['owner'], re: /A parishioner confessed/ },
+  // 127c's DISPLAY pool (not stored; named to the chair as an omission of TABLE-127): the Overview's town-image desk
+  { id: 'overview-cathedral', unit: '127c', source: 'data/dossierStateProse/general.generated.js (the Overview desk)', pages: ['owner', 'players'], re: /given it from the cathedral|cathedral stands taller|keeps a cathedral, a bishop's church|by the cathedral bells|cathedral dominates the skyline|cathedral's spire/ },
+]);
 
 /** The allowances may never grow past this count (lower it as they are cured). */
-export const ALLOWANCE_CEILING = 0;
+export const ALLOWANCE_CEILING = 17;
 
 /**
  * Judge one page's views. @param {Record<string, string[]>} views @param {string} culture @param {RegExp} frozen
@@ -60,7 +82,9 @@ export function judgePage(views, culture, frozen) {
       if (!frozen.test(stripped)) continue;
       const hit = ALLOWANCES.find((a) => a.re.test(line));
       if (hit) { used.add(hit.id); continue; }
-      violations.push(`[${tab}] ${line.slice(0, 220)}`);
+      const at = stripped.search(frozen); // the hit in its own words: 110 characters each side (a long line's head can hide it)
+      const from = Math.max(0, at - 110);
+      violations.push(`[${tab}] ${from ? '…' : ''}${stripped.slice(from, at + 110)}${at + 110 < stripped.length ? '…' : ''}`);
     }
   }
   return { violations, used };
