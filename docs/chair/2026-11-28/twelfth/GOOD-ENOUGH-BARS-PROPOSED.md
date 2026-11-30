@@ -71,3 +71,21 @@ Both come after the current landings, and their place in his order (Point 125, t
 - **The predicted gain is small:** verbatim window repeats fall by 1.4% (C) and 1.8% (V), and hook repeats by 4.0% and 4.7%. The NPC voice has no truthful slot; the secrets would gain about 0.25 points for a second seam.
 - **The cost is not small:** about 165 src lines, 6 test files, and the owner's page moving in about 73% of towns.
 **DECIDED by the chair (the owner left the remaining judgement to it): DO NOT BUILD.** The gain does not justify the change. Hook sameness is structural to the pools: cheap levers do not move it, and only new hook text (content work, expensive) or the AI enhancer would. **Accepted as a named limit of the base dossier:** plot hooks repeat across a campaign; variety in voice and hooks is the AI enhancer's. If a pool is ever grown, the hot list (SAMENESS-MEASURE, T3) says where first. The designer's questions (1) and (2) are therefore moot. (3) The shared page stays slotless: yes. The cheap repair that remains is the town-scoped "How they deal" guard, still queued.
+
+## THE PILOT's FINDINGS SIZED, 06:19 UTC on 2026-11-30 (COLD-READ PILOT 2, 1ce9ac749; 900 + 900 births, owner, session and players' pages; CONFIRMED)
+- **(a) CULTURE LEAKS: 96.7% of towns, flat across all 11 cultures.** They print a Christian clergy title, a Christian building or an English civic office; "parish" appears in 70 of 86 South Asian C towns. The product's own per-culture rows never leak. The leak is the FALLBACK, which is itself Christian or English: faceHonorifics.js (no culture key: Pastor, Father, Vicar), officeTitles.js, the institution catalogue, faithReading.js.
+- **(b) PARTY-PLACING LINES:** on the owner's page in 31.4% (C) and 36.0% (V) of towns; in the session view 12.6% and 16.2%; on the players' page 0%. The sources are historyData.js (the infiltration hook alone, 16%), stressTypes.js (7 of 15 crisis types), safetyProfile.js and power.generated.js.
+- **(c) DM-FACING TEXT ON THE PLAYERS' PAGE: 100% of towns,** with no audience gate: WarTab.jsx, "Available at launch", "first survey", "your campaign".
+- **(d) GRADE DIVERGENCE:** in 68.9% and 59.7% of towns.
+  - Crime and law: the surveyor principle working, CONFIRMED.
+  - **TRUST: A DEFECT, CONFIRMED.** `structuralRank` is outside publicSafe.js NPC_PUBLIC_KEYS, so EVERY players' record takes "No one here stands out as a leader" while the page names the seat-holder.
+  - Residue, PLAUSIBLE: a shadow-economy income line still prints on that page.
+- **(e) CUSTOM RITES:** printed on 1 of 5 surfaces (the owner's Traditions tab and search). **75.3% print outside their motif's season, a date the DM never gave** (customFounding.js uses a uniform week, where genesis.js anchors to the season). The PDF passes [] explicitly.
+**DECIDED by the chair (the owner left the judgement to it):**
+- **(a) is POINT 127, CULTURE-TRUE TITLES.** Where no per-culture row exists, the fallback is a setting-neutral word, never a Christian or English one (priest, elder, magistrate, temple, shrine, and so on; the list is the builder's to propose and the reader's to judge). The per-culture rows stand, and births move: the goldens are the owner's to sign.
+- **(b), (d)-trust and (e) are POINT 128, PAGE TRUTH,** together with two items already queued: the "How they deal" no-repeat guard, and the frozen PDF printing the DM's authored rites.
+  - (b): the lines say what happens, never who arrives.
+  - (d): the players' trust grade answers from what the players' page shows, so "No one stands out" never sits beside a named seat-holder.
+  - (e): a custom rite prints its DM-given timing or none, and prints on every owner surface, the PDF and session included.
+- **(c) goes to the SHARE VEIL point** (an audience gate on DM copy), in the owner's order.
+- **Point 125 (range) is restarted after 124b lands,** in the owner's order.
