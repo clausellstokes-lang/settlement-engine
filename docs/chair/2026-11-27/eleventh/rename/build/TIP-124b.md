@@ -32,7 +32,7 @@ six of READER 124b's list at 912d98302; the kind guard decides by every key the 
 - THE COUP ARM (the chair's condition of 20:41) at 4a7766e92, every 6th birth (360): 124 arms (on 138 the coup left the seat's name as it was, on 98 no coup could run);
   coup + rename + rename against the coup alone: shared pages 0 moved; 35 owner pages move 140 lines, every one the doubled article
   ("governed by the The ...", READER 124b's pre-existing item); the SECOND coup re-forms the same seat on 124 of 124
-  (`results/R4-coup-arm.txt`). R4's run at ec7609175 re-takes the arm: PENDING.
+  (`results/R4-coup-arm.txt`). Re-taken at 9385512e5: the same figures, the moved lines identical (`results/R4-coup-arm-tip.txt`).
 - THE GUARD's REACH: the reader's P2 planted into kindFromName: (i3) reds on "occupiedBy", (i) stays green
   (`results/R2-guard-reach-plant.txt`). THE RULE: plain keys travel, `dm`-prefixed keys are owner-only, the guard decides by the prefix
   over every key the writer can emit.

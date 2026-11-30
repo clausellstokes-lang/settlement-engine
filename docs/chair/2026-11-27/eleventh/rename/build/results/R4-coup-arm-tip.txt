@@ -1,0 +1,144 @@
+# THE COUP ARM re-taken at 9385512e5 (the chair's condition of 20:41 UTC on 2026-11-29), every 6th birth of C and V (360), the world pulse's coup on the born town, then the re-formed seat renamed twice through the store (coup + rename + rename), pages against the coup alone, names canonicalised; a SECOND coup on each. Finished Mon Nov 30 02:37:42 UTC 2026; analysed Mon Nov 30 02:38:30 UTC 2026.
+{"births": 360, "errors": 0, "coup": {"arms": 124, "kept": 138, "none": 98, "ownerPagesMoved": 35, "sharePagesMoved": 0, "lines": 140, "secondSame": 124, "secondDiffers": 0, "secondNone": 0}}
+# 'kept' = the coup left the seat's name as it was; 'none' = no coup could run. Shared pages: 0 moved. Owner pages: 35, 140 lines, EVERY one the doubled article of a DM name beginning 'The' ("governed by the The ...", READER 124b's pre-existing item): 64 of 70 pairs by exact substitution, the other 6 the same line cut at the record's 200 characters. The moved lines are IDENTICAL to 4a7766e92's (results/R4-coup-arm.txt). The second coup re-forms the same seat on 124 of 124.
+# every moved line:
+C:dp-village-0 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-0 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-0 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-0 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-12 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-12 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-12 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-12 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-20 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-20 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-20 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-20 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-132 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-132 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-132 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-132 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-140 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-140 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-140 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-140 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-1 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-1 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-1 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-1 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-21 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-21 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-21 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-21 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-53 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-53 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-53 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-53 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-61 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-61 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-61 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-61 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-81 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-81 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-81 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-81 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-93 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-93 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-93 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-93 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-101 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-101 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-101 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-101 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-113 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-113 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-113 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-113 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-121 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-121 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-121 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-121 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-133 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-133 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+C:dp-village-133 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+C:dp-village-133 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+V:dp-village-0 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-village-0 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-village-0 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-village-0 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-village-12 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+V:dp-village-12 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+V:dp-village-12 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+V:dp-village-12 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+V:dp-village-20 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+V:dp-village-20 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+V:dp-village-20 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+V:dp-village-20 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+V:dp-village-112 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-village-112 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-village-112 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-village-112 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-village-132 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Tithes are collected. Most folk attend the rites through the year.
+V:dp-village-132 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Tithes are collected. Most folk attend the rites through the year.
+V:dp-village-132 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Tithes are collected. Most folk attend the rites through the year.
+V:dp-village-132 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Tithes are collected. Most folk attend the rites through the year.
+V:dp-village-140 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Tithes are collected. Most folk attend the rites through the year.
+V:dp-village-140 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Tithes are collected. Most folk attend the rites through the year.
+V:dp-village-140 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Tithes are collected. Most folk attend the rites through the year.
+V:dp-village-140 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Tithes are collected. Most folk attend the rites through the year.
+V:dp-town-22 COUP owner World/Faith GONE Parish churches keep the faith in the town. The town is governed by §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-town-22 COUP owner World/Faith CAME Parish churches keep the faith in the town. The town is governed by the §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-town-22 COUP owner PDF/printProse GONE Parish churches keep the faith in the town. The town is governed by §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-town-22 COUP owner PDF/printProse CAME Parish churches keep the faith in the town. The town is governed by the §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-town-30 COUP owner World/Faith GONE Parish churches keep the faith in the town. The town is governed by §P0§. Tithes are collected. Most folk attend the rites through the year.
+V:dp-town-30 COUP owner World/Faith CAME Parish churches keep the faith in the town. The town is governed by the §P0§. Tithes are collected. Most folk attend the rites through the year.
+V:dp-town-30 COUP owner PDF/printProse GONE Parish churches keep the faith in the town. The town is governed by §P0§. Tithes are collected. Most folk attend the rites through the year.
+V:dp-town-30 COUP owner PDF/printProse CAME Parish churches keep the faith in the town. The town is governed by the §P0§. Tithes are collected. Most folk attend the rites through the year.
+V:dp-city-52 COUP owner World/Faith GONE Parish churches and monasteries keep the faith in the city. The city is governed by §P0§. Folk attend on the great feast days and keep the lesser rites at home.
+V:dp-city-52 COUP owner World/Faith CAME Parish churches and monasteries keep the faith in the city. The city is governed by the §P0§. Folk attend on the great feast days and keep the lesser rites at home.
+V:dp-city-52 COUP owner PDF/printProse GONE Parish churches and monasteries keep the faith in the city. The city is governed by §P0§. Folk attend on the great feast days and keep the lesser rites at home.
+V:dp-city-52 COUP owner PDF/printProse CAME Parish churches and monasteries keep the faith in the city. The city is governed by the §P0§. Folk attend on the great feast days and keep the lesser rites at home.
+V:dp-city-112 COUP owner World/Faith GONE A cathedral, parish churches and monasteries keep the faith in the city. The city is governed by §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-city-112 COUP owner World/Faith CAME A cathedral, parish churches and monasteries keep the faith in the city. The city is governed by the §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-city-112 COUP owner PDF/printProse GONE A cathedral, parish churches and monasteries keep the faith in the city. The city is governed by §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-city-112 COUP owner PDF/printProse CAME A cathedral, parish churches and monasteries keep the faith in the city. The city is governed by the §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-metropolis-62 COUP owner World/Faith GONE A great cathedral, parish churches and monasteries keep the faith in the metropolis. The metropolis is governed by §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the w
+V:dp-metropolis-62 COUP owner World/Faith CAME A great cathedral, parish churches and monasteries keep the faith in the metropolis. The metropolis is governed by the §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of t
+V:dp-metropolis-62 COUP owner PDF/printProse GONE A great cathedral, parish churches and monasteries keep the faith in the metropolis. The metropolis is governed by §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the w
+V:dp-metropolis-62 COUP owner PDF/printProse CAME A great cathedral, parish churches and monasteries keep the faith in the metropolis. The metropolis is governed by the §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of t
+V:dp-village-61 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Folk attend on the great feast days and keep the lesser rites at home.
+V:dp-village-61 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Folk attend on the great feast days and keep the lesser rites at home.
+V:dp-village-61 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Folk attend on the great feast days and keep the lesser rites at home.
+V:dp-village-61 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Folk attend on the great feast days and keep the lesser rites at home.
+V:dp-village-81 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Folk attend on the great feast days and keep the lesser rites at home.
+V:dp-village-81 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Folk attend on the great feast days and keep the lesser rites at home.
+V:dp-village-81 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Folk attend on the great feast days and keep the lesser rites at home.
+V:dp-village-81 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Folk attend on the great feast days and keep the lesser rites at home.
+V:dp-village-93 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+V:dp-village-93 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+V:dp-village-93 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Most folk attend the rites through the year.
+V:dp-village-93 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Most folk attend the rites through the year.
+V:dp-village-101 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-village-101 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-village-101 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-village-101 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-village-121 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-village-121 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-village-121 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-village-121 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-village-141 COUP owner World/Faith GONE A parish church keeps the faith in the village. The village is governed by §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-village-141 COUP owner World/Faith CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-village-141 COUP owner PDF/printProse GONE A parish church keeps the faith in the village. The village is governed by §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-village-141 COUP owner PDF/printProse CAME A parish church keeps the faith in the village. The village is governed by the §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+V:dp-city-121 COUP owner World/Faith GONE Parish churches and monasteries keep the faith in the city. The city is governed by §P0§. Tithes are collected. Most folk attend the rites through the year.
+V:dp-city-121 COUP owner World/Faith CAME Parish churches and monasteries keep the faith in the city. The city is governed by the §P0§. Tithes are collected. Most folk attend the rites through the year.
+V:dp-city-121 COUP owner PDF/printProse GONE Parish churches and monasteries keep the faith in the city. The city is governed by §P0§. Tithes are collected. Most folk attend the rites through the year.
+V:dp-city-121 COUP owner PDF/printProse CAME Parish churches and monasteries keep the faith in the city. The city is governed by the §P0§. Tithes are collected. Most folk attend the rites through the year.
+V:dp-metropolis-11 COUP owner World/Faith GONE A great cathedral, parish churches and monasteries keep the faith in the metropolis. The metropolis is governed by §P0§. Tithes are collected. Devotion runs through every part of life here, and few mi
+V:dp-metropolis-11 COUP owner World/Faith CAME A great cathedral, parish churches and monasteries keep the faith in the metropolis. The metropolis is governed by the §P0§. Tithes are collected. Devotion runs through every part of life here, and fe
+V:dp-metropolis-11 COUP owner PDF/printProse GONE A great cathedral, parish churches and monasteries keep the faith in the metropolis. The metropolis is governed by §P0§. Tithes are collected. Devotion runs through every part of life here, and few mi
+V:dp-metropolis-11 COUP owner PDF/printProse CAME A great cathedral, parish churches and monasteries keep the faith in the metropolis. The metropolis is governed by the §P0§. Tithes are collected. Devotion runs through every part of life here, and fe
+V:dp-metropolis-63 COUP owner World/Faith GONE A great cathedral, parish churches and monasteries keep the faith in the metropolis. The metropolis is governed by §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the w
+V:dp-metropolis-63 COUP owner World/Faith CAME A great cathedral, parish churches and monasteries keep the faith in the metropolis. The metropolis is governed by the §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of t
+V:dp-metropolis-63 COUP owner PDF/printProse GONE A great cathedral, parish churches and monasteries keep the faith in the metropolis. The metropolis is governed by §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the w
+V:dp-metropolis-63 COUP owner PDF/printProse CAME A great cathedral, parish churches and monasteries keep the faith in the metropolis. The metropolis is governed by the §P0§. Tithes are collected. Devotion runs deep, and the rites set the rhythm of t
