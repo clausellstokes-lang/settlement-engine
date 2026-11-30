@@ -688,7 +688,9 @@ const DESKTOP_BASELINE = Object.freeze({
   // keeps its label and prints no sentence (one of the 45 | 23 empty slots of the unit's measure). No token moved.
   // 43 -> 44 (SURVEY S-B2, 4c0d73d1c: no solvency slot is left empty; THE SURVEY'S JOIN re-records it, the twelfth chair's ruling
   // of 2026-11-30 00:00 UTC; red on the survey's lane b232f0dfc before the join): the fixture city still owes, and its header now
-  // draws S-B2's debt line DS-ECO-1 C3 v5 (probed: the line 45e4e1f93 prints no header sentence, the join prints C3 v5). No token moved.
+  // draws S-B2's debt line DS-ECO-1 C3 v5, "{settlement} earns a middling living, and what is left at the year's end goes to pay what
+  // it owes." (probed: the line 45e4e1f93 prints no header sentence, the join prints C3 v5). One line more; sub14 and sub12 hold in
+  // the mobile row and no floor is broken. No token moved.
   "Systems/Economics":   { measured: 44, sub14: 44 },
   // 28 -> 22 (2026-10-30, UX consolidation U5, T2-17..T2-19): Current Tensions, Active Conflicts and the
   // duplicate governing rows left the page; no token moved.
