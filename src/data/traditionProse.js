@@ -81,38 +81,38 @@ export const TRAD_CANCELLED_SUMMARY = Object.freeze([
 export const TRAD_HOOKS = Object.freeze({
   // lastOutcome === 'failure' — a botched festival breeds blame + discontent.
   failure: Object.freeze([
-    (x) => `${x.name} failed badly this year, and the townsfolk are looking for someone to blame; a party could point that anger somewhere, or calm it.`, // canonical
-    (x) => `The failure of ${x.name} has soured the mood in ${x.town}; muttered blame is hardening into sides, and a clever party could tip it either way.`,
-    (x) => `${x.name} came apart this year. Someone profited from the disgrace, or arranged it. The party may be the ones to find out who.`,
+    (x) => `${x.name} failed badly this year, and the townsfolk are looking for someone to blame.`, // canonical
+    (x) => `The failure of ${x.name} has soured the mood in ${x.town}; muttered blame is hardening into sides.`,
+    (x) => `${x.name} came apart this year. Someone profited from the disgrace, or arranged it.`,
   ]),
   // lastOutcome === 'cancelled' — a rite set aside reads as an omen to the anxious.
   cancelled: Object.freeze([
-    (x) => `${x.town} set aside ${x.name} this year, and the older folk call it an ill omen: a rumour a party could confirm, dispel, or exploit.`, // canonical
+    (x) => `${x.town} set aside ${x.name} this year, and the older folk call it an ill omen.`, // canonical
     (x) => `For the first time in memory, ${x.name} went unheld in ${x.town}, and people are uneasy about what it means.`,
-    (x) => `The setting-aside of ${x.name} has emboldened those who always resented it and alarmed those who need it kept. The party is caught between them.`,
+    (x) => `The setting-aside of ${x.name} has emboldened those who always resented it and alarmed those who need it kept.`,
   ]),
   // lastOutcome === 'triumph' — a great festival draws envy, crowds, and opportunists.
   triumph: Object.freeze([
-    (x) => `${x.name} was a triumph this year, and ${x.town} is thick with visitors, coin, and the cut-purses who follow both: the party arrives at the height of it.`, // canonical
-    (x) => `The triumph of ${x.name} has made ${x.town} the envy of its neighbours; someone means to spoil it, and the party may be the only ones who notice in time.`,
+    (x) => `${x.name} was a triumph this year, and ${x.town} is thick with visitors, coin, and the cut-purses who follow both.`, // canonical
+    (x) => `The triumph of ${x.name} has made ${x.town} the envy of its neighbours; someone means to spoil it.`,
     (x) => `On the strength of ${x.name}'s triumph, a bold claim is being made in ${x.town}. A rival is already moving to answer it.`,
   ]),
   // suppressedBy — a rite traded away under an overlord smoulders as resistance.
   suppressed: Object.freeze([
-    (x) => `${x.name} was traded away under the overlord and now survives only in secret; the party may be asked to help keep it or to stamp it out.`, // canonical
-    (x) => `The banned rite of ${x.name} is still kept behind closed doors in ${x.town}, and word of it has reached the wrong ears. The party arrives as the net tightens.`,
+    (x) => `${x.name} was traded away under the overlord and now survives only in secret.`, // canonical
+    (x) => `The banned rite of ${x.name} is still kept behind closed doors in ${x.town}, and word of it has reached the wrong ears.`,
     (x) => `Since ${x.name} was forced under, a quiet resistance has gathered around its memory in ${x.town}. The overlord wants names.`,
   ]),
   // a recent 'restoration' mutationLog entry — a liberated rite returns, and reckonings with it.
   restored: Object.freeze([
     (x) => `With the occupation ended, ${x.town} keeps ${x.name} openly again for the first time in years. Old scores are being settled under cover of the celebration.`, // canonical
-    (x) => `${x.name} has returned to ${x.town} now the overlord is gone, but the first free keeping stirs up who collaborated and who resisted. The party is in the middle of it.`,
+    (x) => `${x.name} has returned to ${x.town} now the overlord is gone, but the first free keeping stirs up who collaborated and who resisted.`,
     (x) => `The restored rite of ${x.name} brings home exiles, and old grudges with them; in ${x.town} some want to forgive and some want to settle scores.`,
   ]),
   // adoptedFrom — a transplanted rite frays against the older custom.
   adopted: Object.freeze([
-    (x) => `${x.name}, brought by newcomers, has taken root in ${x.town}, and it chafes against the older custom; the party may be asked to broker, or to take a side.`, // canonical
-    (x) => `The settlers' rite of ${x.name} has grown too large for the old families of ${x.town} to ignore, and the friction is turning into something a party could be hired over.`,
+    (x) => `${x.name}, brought by newcomers, has taken root in ${x.town}, and it chafes against the older custom.`, // canonical
+    (x) => `The settlers' rite of ${x.name} has grown too large for the old families of ${x.town} to ignore.`,
     (x) => `${x.name} arrived with the newcomers and now rivals the town's own observances; someone in ${x.town} means to see it gone, and someone else to see it crowned.`,
   ]),
 });

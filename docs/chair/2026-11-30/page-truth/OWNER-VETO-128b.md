@@ -35,4 +35,11 @@ nothing automatically (the walker's OWED list would red on the old line): it com
 | F13 **(AMENDED by the chair)** | hookSeed (`src/domain/events/factionResponses.js`) | A guild contact is looking for someone to make sure a specific candidate becomes the next watch captain. |
 | F14 | hookSeed (`src/domain/events/factionResponses.js`) | A refugee elder is looking for help to free a young relative from the guild's grip. |
 
-UNVERIFIED until the 128b commit carries it: the measure (no birth may move) and the walker at 2 OWED rows.
+CONFIRMED (executed 2026-11-30, `date -u`), carried by the 128b commit:
+- the measure first (19:05–20:06 UTC, 900 + 900, the merged tip against the tip + these 26 rows): births moved 0 / 0, and
+  the owner's page, the session view, the players' page and every grade moved 0 / 0. These lines print only past birth: a
+  lit town's tradition plot hook after a keeping (`traditions/prose.js`), the event composer's preview and the PDF's
+  Timeline (the faction responses' `hookSeed`);
+- every wording above is the source's line as it prints (26 of 26 checked against the tree);
+- the OWED list of `tests/lint/partyPlacingLines.walker.test.js` by its own door, 28 → 2: red first (the old register on
+  the reworded source, 2 of 4), green 4 of 4, the mutant (F1's party clause back) red 2 of 4.
