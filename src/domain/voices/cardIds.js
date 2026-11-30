@@ -19,7 +19,7 @@ const str = (v) => (typeof v === 'string' ? v.trim() : '');
 /** @param {{ catalogId?: unknown, name?: unknown } | null | undefined} inst @returns {string} */
 export const institutionCardId = (inst) => str(inst?.catalogId) || str(inst?.name);
 /** @param {unknown} name the power's roster name @returns {string} */
-export const powerCardId = (name) => (str(name) ? factionIdFromName(str(name)) || str(name) : '');
+export const powerCardId = (name) => (str(name) ? factionIdFromName(governmentMatchName(str(name))) || str(name) : ''); // CULTURE-TRUE 127 (127-13): a renamed government's card keys on the alias key, so its old and new name draw alike
 /** @param {{ type?: unknown } | null | undefined} tension @returns {string} */
 export const tensionCardId = (tension) => str(tension?.type);
 /**
@@ -32,3 +32,5 @@ export const traditionCardId = (rec, lit) => (lit && str(rec?.id) ? str(rec?.id)
 export const crisisCardId = (section) => str(section?.id);
 /** @param {{ id?: unknown } | null | undefined} npc @returns {string} */
 export const personCardId = (npc) => str(npc?.id);
+
+import { governmentMatchName } from '../../data/governmentNameAliases.js';

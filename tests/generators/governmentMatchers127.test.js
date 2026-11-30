@@ -10,24 +10,12 @@
  *   historyGenerator.js: the religious faction the history names
  *   narrativeGenerator.js: the religious faction of the narrative; the "secular government" test
  *   power/stressFactions.js: the religious powers five stresses raise or weaken
- * The set is CLOSED: a new faction-name word test on 'church' or 'ecclesiast' anywhere in src that does not read the name
- * through the reader reds here (factionDynamics.js's findNonGov reads its name the same way: a fourteenth line, its keys
- * hold no word of the three names, so its answers are unchanged). MUTANT: one site's reader removed reds the scan.
+ * THE GUARD over every such site, old words and new (church, ecclesiast, alderm, temple, notabl), is
+ * tests/domain/governmentNameClassifiers127.test.js (the chair's 127-13: it replaces this file's "closed set", which matched only
+ * 'church' / 'ecclesiast' and missed the raw 'temple' reads reader 127 found).
  */
-import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { governmentMatchName } from '../../src/data/governmentNameAliases.js';
-
-/** A faction-name word test on the old words, or the line that lower-cases a faction's name into `n` for such tests. */
-const SITE_RE = /(faction[^;]*\.includes\('(church|ecclesiast)'\))|(const n = [^;]*f\.faction[^;]*toLowerCase\(\))/;
-const EXPECTED = {
-  'src/generators/factionDynamics.js': 5, // the four above, and findNonGov's name (its keys hold no word of the three names: answers unchanged)
-  'src/generators/historyGenerator.js': 1,
-  'src/generators/narrativeGenerator.js': 2,
-  'src/generators/npcGenerator.js': 1,
-  'src/generators/power/stressFactions.js': 5,
-};
 
 describe('127 U6b (4): the word matchers on a faction\'s name', () => {
   test('the reader: a renamed government reads as its old name; every other name as it stands', () => {
@@ -38,20 +26,5 @@ describe('127 U6b (4): the word matchers on a faction\'s name', () => {
     expect(governmentMatchName('The Temple Union')).toBe('The Temple Union');
     expect(governmentMatchName('Church Council')).toBe('Church Council'); // a saved town's old name keeps its words
     expect(governmentMatchName(undefined)).toBe('');
-  });
-
-  test('every faction-name word test on the old words reads the name through the reader (the thirteen, and no other)', () => {
-    /** @param {string} dir @returns {string[]} */
-    const files = (dir) => readdirSync(dir).flatMap((f) => { const p = join(dir, f); return statSync(p).isDirectory() ? files(p) : /\.(js|jsx)$/.test(f) ? [p] : []; });
-    /** @type {Record<string, number>} */ const sites = {}; const bare = [];
-    for (const f of files('src')) {
-      readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
-        if (!SITE_RE.test(line)) return;
-        sites[f] = (sites[f] || 0) + 1;
-        if (!line.includes('governmentMatchName(')) bare.push(`${f}:${i + 1}`);
-      });
-    }
-    expect(sites).toEqual(EXPECTED);
-    expect(bare).toEqual([]);
   });
 });

@@ -632,7 +632,7 @@ const genCoherence = settlement => {
   const govIsSecular =
     govFaction &&
     !governmentMatchName(govFaction.faction).toLowerCase().includes('church') &&
-    !govFaction.faction.toLowerCase().includes('temple') &&
+    !governmentMatchName(govFaction.faction).toLowerCase().includes('temple') &&
     !govFaction.faction.toLowerCase().includes('clergy') &&
     !govFaction.faction.toLowerCase().includes('order');
   if (churchControlsEcon && govIsSecular) {

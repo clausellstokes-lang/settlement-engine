@@ -723,7 +723,7 @@ export const mergeNPCLists = (npcs, factions, institutions, _tier, _config) => {
     f =>
       f.category === 'religious' ||
       governmentMatchName(f.faction).toLowerCase().includes('church') ||
-      f.faction?.toLowerCase().includes('temple') ||
+      governmentMatchName(f.faction).toLowerCase().includes('temple') ||
       f.faction?.toLowerCase().includes('clergy') ||
       f.faction?.toLowerCase().includes('faith') ||
       f.faction?.toLowerCase().includes('priest') ||

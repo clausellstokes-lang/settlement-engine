@@ -68,7 +68,7 @@ const buildConflictPlotHooks = (factionA, factionB, conflict, instFlags, stressF
       return [hook === UNPAID_GUARD_HOOK && pay === 'full' ? UNPAID_GUARD_HOOK_PAID_TWIN : hook]; // BAR4-SAFETY (F1, SF1 b): the twin in place, no redraw
     }
   }
-  const govFacName = (instFlags == null ? void 0 : instFlags._govFacName) || '',
+  const govFacName = governmentMatchName((instFlags == null ? void 0 : instFlags._govFacName) || ''), // CULTURE-TRUE 127 (127-13): the name through the one door (an old and a new government name read alike)
     isFeudal =
       govFacName.includes('Feudal') ||
       govFacName.includes('Steward') ||
@@ -250,3 +250,5 @@ export const generateConflicts = (powers, relationships, config = {}, institutio
   }
   return conflicts;
 };
+
+import { governmentMatchName } from '../../data/governmentNameAliases.js';

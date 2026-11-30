@@ -366,7 +366,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
           ((he.faction.toLowerCase().includes('religious') ||
             governmentMatchName(he.faction).toLowerCase().includes('church') ||
             he.faction.toLowerCase().includes('clergy') ||
-            he.faction.toLowerCase().includes('temple')) &&
+            governmentMatchName(he.faction).toLowerCase().includes('temple')) &&
             ((he.power = Math.round(he.power * (ye === 2 ? 0.5 : 0.7))),
             (he.modifiers = [...(he.modifiers || []), 'contested legitimacy']),
             (he.desc =
