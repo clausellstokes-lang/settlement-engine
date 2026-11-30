@@ -119,3 +119,22 @@ started Mon Nov 30 07:57:10 UTC 2026
   MUTANTS 3 of 3 killed (freeze by the form's tick; the export freezing by the saved switch; the saved switch not passed).
   Gates: eslint 0; typecheck:ratchet 0 (167 of 167); the 13 non-lint test files naming ShareToGallery or the hook, with tests/components/
   gallery: 30 files, 199 of 199.
+
+## 6g (LL-13): a house hidden whole by a DECLARED FACET goes whole (the cure's reader, by the chair's order)
+- THE ROAD (the reader's, 12 births; its tool `c6-custom-facet-house.mjs` was not on the remote when 6g was built, so the
+  arms are this seat's own): `galleryVeil.js :: applyVeil` decided the houses that go whole BEFORE the card loop and removed
+  them AFTER it, asking `isHideableHouse` AGAIN; the default set also closes such a house's `function` eye (tags, facets,
+  serviceKeys), the very fields a custom house declared clandestine is recognised by. It stayed on the page by name, and
+  LL-7 and LL-11 skipped it (the same re-check fed `hiddenHouses`).
+- THE CURE (one file, inside applyVeil, +9 -2): `goneRecs`, the RECORDS that go whole, decided once with `goneIds` before any
+  eye acts; the removal (`gone`) and `hiddenHouses` read that set alone. A same-named house outside the class stays (the set
+  holds records, not names or ids).
+- RED FIRST (`tests/security/ledgerLeak.test.js`, three new arms: the reader's three declared shapes, `facet:clandestine:
+  clandestine`, `facet:institutionFunction:clandestine`, `facets: { clandestine }`, in Commerce/Guild/Trade, the Criminal
+  category as the control): on the 6e tip 2 of 3 red; green 27 of 27. MUTANTS 3 of 3 killed (the re-check put back at both
+  sites; at the removal only; the removal by id alone).
+- THE EQUALITIES RE-PROVEN (`tools/measure-6g.json`): 572 births at rest, live and frozen, byte-equal to the 6e tip 572 of 572
+  (NO born town moves); births equal to master 572; every house opened, full, the DM share's payload, the owner's record and
+  Revert equal to master 572; nothing hidden equal to master 319 of 319; 272 births (measure.mjs): every default channel 0
+  originals and 0 dates, hidden names economy/roles/levers 0/0/0, SQL = client 544 of 544. Gates: eslint 0;
+  typecheck:domain:strict 0 (ceiling 1113).

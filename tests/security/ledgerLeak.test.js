@@ -434,3 +434,50 @@ describe('LL-7 and LL-11: the names of roster houses hidden whole, and nothing e
     expect(JSON.stringify(applyVeil(pub, resolveVeil(defaultVeilFor(pub), [])))).toBe(before);
   });
 });
+
+describe('LL-13 (6g): a house hidden whole by a DECLARED FACET goes whole, decided once before any eye acts', () => {
+  // The cure's reader: a custom institution (free category, free tags) declared clandestine by
+  // the spelling clandestineFacet.js documents for customs, in a category that is not Criminal.
+  // The default set hides it whole AND closes its `function` eye (tags, facets): a second
+  // `isHideableHouse` asked after the eyes found nothing and the house stayed on the page.
+  const SHAPES = [
+    { name: 'The Quiet Ledger', category: 'Commerce', tags: ['facet:clandestine:clandestine'], description: 'A counting house that is not one.' },
+    { name: 'The Lantern Hall', category: 'Guild', tags: ['facet:institutionFunction:clandestine'], description: 'Lamps at every hour.' },
+    { name: 'The Tide Cellar', category: 'Trade', facets: { clandestine: 'clandestine' }, description: 'Below the waterline.' },
+  ];
+  const facetTown = () => ({
+    name: 'X', tier: 'city',
+    institutions: [...SHAPES.map(h => json(h)), { name: 'Black market', category: 'criminal', description: 'Stalls by night.' }, { name: 'Granary', category: 'economy' }],
+    npcs: SHAPES.map((h, i) => ({ id: `p${i}`, name: `P${i}`, role: 'Clerk', institution: h.name })),
+    economicState: { incomeSources: SHAPES.map(h => ({ source: `${h.name} dues`, percentage: 5 })).concat([{ source: 'Tithes', percentage: 85 }]) },
+  });
+  const atRest = (s) => { const pub = toPublicSafe(s); return applyVeil(pub, resolveVeil(defaultVeilFor(pub), [])); };
+  const names = (doc) => (doc.institutions || []).map(h => h.name);
+
+  it('at rest every declared shape is gone whole, as the Criminal control is: card and economy', () => {
+    const pub = toPublicSafe(facetTown());
+    const cards = defaultVeilFor(pub).map(d => d.address).filter(a => a.startsWith('card:institution:'));
+    expect(cards).toHaveLength(4); // the three shapes and the control are in the default set
+    const out = atRest(facetTown());
+    expect(names(out)).toEqual(['Granary']);
+    expect(out.economicState.incomeSources.map(r => r.source)).toEqual(['Tithes']);
+    expect(JSON.stringify(pub)).toMatch(/Quiet Ledger|Lantern Hall|Tide Cellar/);
+    // anchored: the line above shows the three names in the unveiled projection of the same town
+    expect(JSON.stringify(out)).not.toMatch(/Quiet Ledger|Lantern Hall|Tide Cellar/);
+  });
+
+  it('opened by the DM, every shape is on the page again with its people and its economy (both directions)', () => {
+    const pub = toPublicSafe(facetTown());
+    const open = defaultVeilFor(pub).filter(d => d.address.startsWith('card:institution:')).map(d => ({ address: d.address, hidden: false }));
+    const out = applyVeil(pub, resolveVeil(defaultVeilFor(pub), open));
+    expect(names(out)).toEqual(names(pub));
+    expect(out.npcs.map(n => n.institution)).toEqual(pub.npcs.map(n => n.institution));
+    expect(out.economicState).toEqual(pub.economicState);
+  });
+
+  it('a same-named house outside the class stays when its namesake goes whole', () => {
+    const s = facetTown();
+    s.institutions.push({ name: 'The Quiet Ledger', category: 'Commerce', description: 'An honest counting house.' });
+    expect(names(atRest(s))).toEqual(['Granary', 'The Quiet Ledger']);
+  });
+});

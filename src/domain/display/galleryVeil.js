@@ -703,12 +703,19 @@ export function applyVeil(publicSettlement, veil) {
   const goneHouses = new Set();
   /** @type {Set<string>} ids of houses removed whole */
   const goneIds = new Set();
+  // LL-13 (6g): the records that go whole, decided ONCE here, before any eye acts. The
+  // removal below and `hiddenHouses` read this set alone: the default set also closes such a
+  // house's `function` eye, which deletes the very tags and facets a declared clandestine
+  // house is recognised by, so asking `isHideableHouse` again after the eyes kept it served.
+  /** @type {Set<Rec>} */
+  const goneRecs = new Set();
   if (cardHides.size) {
     for (const inst of cardsOf(s, 'institution')) {
       const id = instKind.idOf(inst);
       if (!cardHides.has(id)) continue;
       if (isHideableHouse(inst)) {
         goneIds.add(id);
+        goneRecs.add(inst);
         if (str(inst.name)) goneHouses.add(str(inst.name));
         continue;
       }
@@ -768,11 +775,11 @@ export function applyVeil(publicSettlement, veil) {
   }
   // X-21e: a house removed whole takes its card and every membership reference to it.
   /** @type {Rec[]} the roster houses hidden whole for this audience (LL-7, LL-11) */
-  const hiddenHouses = recs(s.institutions).filter(i => goneIds.has(instKind.idOf(i)) && isHideableHouse(i));
+  const hiddenHouses = recs(s.institutions).filter(i => goneRecs.has(i));
   for (const h of hiddenHouses) for (const key of instKind.fields.description) textsOf(h[key], removedTexts);
   if (goneHouses.size || goneIds.size) {
     /** @param {unknown} i */
-    const gone = (i) => isRec(i) && goneIds.has(instKind.idOf(i)) && isHideableHouse(i);
+    const gone = (i) => isRec(i) && goneRecs.has(i);
     if (Array.isArray(s.institutions)) s.institutions = s.institutions.filter(i => !gone(i));
     // …and its copies in the defence profile's buckets (LL-5's second home).
     const buckets = recAt(recAt(s, 'defenseProfile') || {}, 'institutions');
