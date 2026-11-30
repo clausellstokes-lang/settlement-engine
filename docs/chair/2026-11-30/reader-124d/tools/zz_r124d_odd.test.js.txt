@@ -42,6 +42,9 @@ it('odd', async () => {
     ['Gregor Weber', 'Old Gregor Weber', 'the new name holds the old one'],
     ['Gregor Weber', 'OdalricVenn', 'the new name holds U+F8FF'],
     ['Gregor Weber', 'Weber Gregor', 'the new name is the old one\'s words turned round'],
+    ['Gregor Weber', "Florentin Schneider's Brother", 'the new name holds ANOTHER person\'s full name (the other person of the sentence)'],
+    ['Gregor Weber', 'Brother of Florentin Schneider', 'the new name ends in another person\'s full name'],
+    ['Florentin Schneider', 'Gregor Weber the Younger', 'the OTHER person renamed to a name that holds the later-mentioned person\'s full name'],
   ];
   for (const [who, to, why] of cases) {
     open(born); const pre = live(); const i = pre.npcs.findIndex((n) => n.name === who);

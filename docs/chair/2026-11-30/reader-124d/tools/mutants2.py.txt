@@ -1,0 +1,83 @@
+# READER 124d, THE DELTA READ: the mutants re-planted on the NEW text (the builder's branch past its cures and its merge of 124b).
+# Each is planted alone in a scratch worktree of the tip, the test files that name the rename modules and the mention leaf are
+# run, and the source files are restored from git. usage: python3 mutants2.py <out file> [<only: comma list of the first words>]
+import subprocess, sys
+W='/home/user/mut124d'
+FR=f'{W}/src/domain/factionRename.js'; TR=f'{W}/src/domain/townRename.js'; PM=f'{W}/src/data/people/personMention.js'
+LINE="        mark(surface ? `${surface}.${key}` : key, rekeyUserEditOriginal(ledgerOwner, path, rule));"
+M=[
+ # the builder's own thirteen, on the new text
+ ('M1 the edited home rewritten in place (no ledger branch)', [(FR, "      if (isEdited(ledgerOwner, path)) {", "      if (false) {")]),
+ ('M2 the power\'s rule: the DM\'s words move (rekeyUserEdit)', [(FR, LINE, LINE.replace("rekeyUserEditOriginal(ledgerOwner, path, rule));", "rekeyUserEdit(ledgerOwner, path, rule) || rekeyUserEditOriginal(ledgerOwner, path, rule));"))]),
+ ('M3 the original does not follow', [(FR, LINE, "        mark(surface ? `${surface}.${key}` : key, false);")]),
+ ('M4 the stripped possessive form dropped', [(TR, "  return possessive ? [possessive, full] : [full];", "  return [full];")]),
+ ('M5 the do-nothing rule dropped', [(TR, "  if (others.includes(from)) return null;\n", "")]),
+ ('M6 the town ledger left out of the immutable form', [(FR, "  'pressureSentence',\n  '_userEdits',\n]);", "  'pressureSentence',\n]);")]),
+ ('M7 the relationship sentences skipped', [(FR, "    rewriteSentences(relationship, PERSON_SENTENCE_HOMES.relationships, 'relationships[]', relationship, ''); // K12 (the edge's own ledger, where one is held)", "")]),
+ ('M8 the shields dropped (no other stored name masks)', [(TR, "shields: [...others, ...printed].filter((n) => n !== from && substituteWholeWord(n, from, '\\uE001') !== n) };", "shields: [] };")]),
+ ('M9 the prominent tie keys left', [(FR, "    mark('prominentRelationship.npc1', rewriteKey(prominent, 'npc1', oldName, newName));", "")]),
+ ('MB1 the id test dropped (every npc-keyed goal takes the keyed rule)', [(FR, "target.kind === 'npc' && selfIds.has(target.id) ? keyedGoal : sentence;", "target.kind === 'npc' ? keyedGoal : sentence;")]),
+ ('MB2 the bare step after the sentence steps', [(TR, "  return bare ? ruleOf([bare, ...steps]) : null;", "  return bare ? ruleOf([...steps, bare]) : null;")]),
+ ('MB3 the renamed person\'s own bracketed forms do not shield', [(TR, "  const own = qualifiedPossessiveOf(from) ? [from, possessiveOf(from)] : []; // the renamed person's bracketed forms: the sentence rule's", "  const own = [];")]),
+ ('MB4 a keyed goal takes the bare step alone where the sentence rule does nothing', [(TR, "  if (!steps) return null; // the sentence rule's do-nothing, unchanged\n", "  if (!steps) { const s0 = personShieldsOf(settlement, from, to); const b0 = stepOver(s0.names, bareNameOf(from), bareNameOf(to), true, s0.forms); return b0 ? ruleOf([b0]) : null; }\n")]),
+ # this seat's survivors of the first read, on the new text
+ ('R2 the Library\'s form takes its shields from the buckets alone', [(FR, "applyNpcRenameToSettlement(draft, oldName, newName, settlement); // K12: the shields from the whole record", "applyNpcRenameToSettlement(draft, oldName, newName);")]),
+ ('R9 the possessive step runs with no shield', [(TR, "stepOver(names, possessiveOf(from), possessiveOf(to), false, forms) : null;", "stepOver([], possessiveOf(from), possessiveOf(to), false, []) : null;")]),
+ ('R10a the renamed person is looked for under the OLD name only', [(TR, "  const self = people.includes(from) ? people.indexOf(from) : people.indexOf(to);", "  const self = people.indexOf(from);")]),
+ ('R10b the renamed person is looked for under the NEW name first (the first read\'s order)', [(TR, "  const self = people.includes(from) ? people.indexOf(from) : people.indexOf(to);", "  const self = people.includes(to) ? people.indexOf(to) : people.indexOf(from);")]),
+ ('R11 only people, houses, powers and quarters shield (no stored-name walker)', [(TR, "  const named = [...others, ...storedShieldsOf(rec, from, to)]; // the stopper: every stored name shields", "  const named = [...others];")]),
+ ('R15 the prominent tie is no bucket of the immutable form', [(FR, "  'prominentRelationship',\n  'pressureSentence',\n  '_userEdits',\n]);", "  'pressureSentence',\n  '_userEdits',\n]);")]),
+ ('R16 the pressure sentence is no bucket of the immutable form', [(FR, "  'prominentRelationship',\n  'pressureSentence',\n  '_userEdits',\n]);", "  'prominentRelationship',\n  '_userEdits',\n]);")]),
+ # the homes, each skipped (the first read's R4 to R7)
+ ('R4 the pressure sentence skipped', [(FR, "  rewriteSentences(settlement, ['pressureSentence'], '', settlement, ''); // the town's ledger (pressureSentence is editable)", "")]),
+ ('R5 the prominent tie\'s sentences skipped', [(FR, "    rewriteSentences(prominent, PERSON_SENTENCE_HOMES.prominentRelationship, 'prominentRelationship', settlement, 'prominentRelationship'); // the town's ledger (phrasing is editable)", "")]),
+ ('R6 the secret skipped', [(FR, "    rewriteSentences(npc.secret, PERSON_SENTENCE_HOMES.npcSecret, `${NPC_HOMES[0]}.secret`, npc, 'secret'); // K12 (the card's ledger)", "")]),
+ ('R7 the goals skipped', [(FR, "    rewriteSentences(npc.goal, PERSON_SENTENCE_HOMES.npcGoal, `${NPC_HOMES[0]}.goal`, npc, 'goal', (key) => goalRuleOf(npc, key)); // K12 (the card's ledger; a keyed goal's bare base)", "")]),
+ # the cures, each undone (N: new at the delta read)
+ ('N1 (K12-S1) what a step writes is not masked from the later steps', [(TR, "    out = unmask(substituteWholeWord(out, from, mask(to)), (i) => i < start || i >= end); // the step's shields back; what it wrote stays masked", "    out = unmask(substituteWholeWord(out, from, to), (i) => i < start || i >= end);")]),
+ ('N2 (K12-S2) the printed forms do not shield', [(TR, "shields: [...others, ...printed].filter((n) => n !== from && substituteWholeWord(n, from, '\\uE001') !== n) };", "shields: [...others].filter((n) => n !== from && substituteWholeWord(n, from, '\\uE001') !== n) };")]),
+ ('N3 (K12-S2) an old name that is another\'s printed form moves in every home', [(TR, "  if (held.includes(to) || (!keyed && forms.includes(from))) return null;", "  if (held.includes(to)) return null;")]),
+ ('N4 (K12-S4) a new name another entity holds runs the cascade', [(TR, "  if (held.includes(to) || (!keyed && forms.includes(from))) return null;", "  if (!keyed && forms.includes(from)) return null;")]),
+ ('N5 (K12-S5) a namesake\'s printed form is HELD again (a bracket drop does nothing)', [(TR, "held: [...others, ...(town ? [town] : []), ...powerForms] };", "held: [...others, ...(town ? [town] : []), ...printed] };")]),
+ ('N5b (K12-S5) a power\'s article form is not held', [(TR, "held: [...others, ...(town ? [town] : []), ...powerForms] };", "held: [...others, ...(town ? [town] : [])] };")]),
+ ('N6 (T2) the town\'s rule takes no printed form as a shield', [(TR, "oldName, newName, false, [...people, ...powers]);", "oldName, newName, false, []);")]),
+ ('N7 (K12-S3) the later mention moves without the generator\'s gate', [(FR, "      if (secondMentions(full, cards) !== part) continue; // not the generator's later mention of this person: fail closed", "")]),
+ ('N8 (K12-S3) a later word another stored name holds does not fail closed', [(FR, "      if (held.some((h) => whole(w).test(h) && whole(h).test(part))) return /** @type {string} */ (rule(part)); // the word is another name's: fail closed", "")]),
+ ('N9 (K12-S3) no later mention follows (the sentence rule alone)', [(FR, "  const sentence = withLaterMentions(personNameRewrite(isRecord(namesFrom) ? namesFrom : settlement, oldName, newName), isRecord(namesFrom) ? namesFrom : settlement, oldName, newName);", "  const sentence = personNameRewrite(isRecord(namesFrom) ? namesFrom : settlement, oldName, newName);")]),
+ ('N9b (K12-S3) no later mention follows in a keyed goal', [(FR, "  const keyedGoal = withLaterMentions(personBareNameRewrite(isRecord(namesFrom) ? namesFrom : settlement, oldName, newName), isRecord(namesFrom) ? namesFrom : settlement, oldName, newName);", "  const keyedGoal = personBareNameRewrite(isRecord(namesFrom) ? namesFrom : settlement, oldName, newName);")]),
+ ('N10 (K12-S1) a step whose two forms are equal claims nothing', [(TR, "  if (!from || !to || (from === to && !claim)) return null;", "  if (!from || !to || from === to) return null;")]),
+ ('N11 (K12-S1) the full name before the possessive', [(TR, "  return possessive ? [possessive, full] : [full];", "  return possessive ? [full, possessive] : [full];")]),
+ ('N12 (K2-9) a sentence holding the mask\'s range is rewritten', [(TR, "  if (MASK_RANGE.test(sentence)) return sentence; // FAIL CLOSED (K2-9 (b)): a home already holding the mask's range\n", "")]),
+ ('N13 (K12-S2) a keyed goal does not take its own rule where the text rule does nothing', [(FR, "      const rule = ruleOf(key) || sentence; // K12-S2 (2): a goal keyed to the person takes its own rule where the text rule does nothing", "      const rule = sentence ? (ruleOf(key) || sentence) : null;")]),
+ ('N14 (the generator) a later mention prints the given name before the surname', [(PM, "  return words.length > 1 ? [words[words.length - 1], words[0]] : [];", "  return words.length > 1 ? [words[0], words[words.length - 1]] : [];")]),
+]
+tests=['tests/domain/personRenameReachesSentences.test.js','tests/domain/npcRename.test.js','tests/store/personRenameDuringAdvance.test.js','tests/store/personRenameHeldForms.test.js','tests/foundry/personRenamePrints.test.js','tests/domain/townRename.test.js','tests/domain/townNameAnyCapital.test.js','tests/store/townRenameCascade.test.js','tests/store/townRenameKeepsEditsAndShields.test.js','tests/store/townRenameReachesCampaign.test.js','tests/domain/crisisRenameCascade.test.js','tests/domain/dmEditKeysFollowRename.test.js','tests/domain/editOperations.test.js','tests/domain/renameKeepsThePage.test.js','tests/store/aiCopyRenamesInOrder.test.js','tests/components/editNamesFactionRoster.test.jsx','tests/domain/personMention.test.js','tests/domain/factionRename.test.js','tests/store/factionRenameConvergence.test.js']
+SRC=['src/domain/factionRename.js','src/domain/townRename.js','src/data/people/personMention.js']
+def restore(): subprocess.run(['git','checkout','--',*SRC],cwd=W,check=True)
+def run():
+    r=subprocess.run(['npx','vitest','run',*tests],cwd=W,capture_output=True,text=True)
+    log=r.stdout+r.stderr
+    fails=[l.strip() for l in log.splitlines() if l.strip().startswith('×')]
+    summ=[l.strip() for l in log.splitlines() if l.strip().startswith('Tests ') or l.strip().startswith('Test Files ')]
+    return r.returncode, summ, fails
+if len(sys.argv)>1 and sys.argv[1]=='--check':
+    for name, edits in M:
+        for f, old, new in edits:
+            n=open(f).read().count(old)
+            if n!=1: print(f'NOT PLANTABLE: {name}: the text occurs {n} times')
+    print('checked', len(M)); sys.exit(0)
+out=open(sys.argv[1],'w')
+restore(); rc,summ,fails=run(); out.write(f'## BASE (no mutant): exit {rc}; {summ}\n'+''.join(f'  {x}\n' for x in fails[:8])); out.flush()
+only=set(sys.argv[2].split(',')) if len(sys.argv)>2 else None
+for name, edits in M:
+    if only and name.split(' ')[0] not in only: continue
+    ok=True
+    for f, old, new in edits:
+        src=open(f).read()
+        if src.count(old)!=1: out.write(f'## {name}: NOT PLANTED (the text occurs {src.count(old)} times)\n'); ok=False; break
+        open(f,'w').write(src.replace(old,new))
+    if ok:
+        rc,summ,fails=run()
+        out.write(f'## {name}: exit {rc}; {summ}\n'+''.join(f'  {x}\n' for x in fails[:10]))
+    out.flush(); restore()
+r=subprocess.run(['git','status','--short'],cwd=W,capture_output=True,text=True); out.write('restored; git status of the scratch worktree: '+(r.stdout.strip() or 'clean')+'\n')

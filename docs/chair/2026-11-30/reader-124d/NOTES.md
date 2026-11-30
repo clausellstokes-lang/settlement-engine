@@ -583,6 +583,16 @@ Rows: `results/unbracket-{line-b340f50a0,tip-ae0488ccc}-{C,V}.jsonl`; sums by `t
 
 **The later mention under odd new names** (probe 16, `tools/zz_r124d_odd.test.js.txt`: eleven renames on C dp-thorp-109 through the store; `results/odd-{line-fce944924,tip-ae0488ccc}.jsonl`). The old tip's rows are the faults already sent, seen again: the later mention stays in all eleven ("...; Weber needs the fence's silence ..."); "Old Gregor Weber" writes "Leave Old Old Gregor Weber with no power left to do them harm."; "Gregor Weber (the elder)" writes "Gregor Weber (the elder) the elder's seal". ONE MORE FORM of S1, on the way BACK: "Gregor Weber" renamed "Weber" and back writes "Leave **Gregor Gregor Weber** with no power left to do them harm." The line moves no sentence and comes back byte for byte in all eleven.
 
+## THE BUILDER's HEAD AT 14:01 UTC: f8f6258c3, MERGED ONTO 124b's LANDING TIP (NOT YET PASSED BY THE CHAIR; read, and made ready)
+
+- **The head:** f8f6258c3 (13:29 UTC). Ancestors, each CONFIRMED by `git merge-base --is-ancestor`: the old tip ae0488ccc, the line fce944924, the first line b340f50a0, and **eff69dc72**, 124b's landing tip, which the builder merged at 007f2c8574 by the chair's word of 12:59 UTC ("merge ONCE, onto 124b"). The line itself is still fce944924; eff69dc72 is 157 commits past it (the power's rename: its stored kind, the share veil's hides carried across a rename).
+- **So the base a landing is read against is eff69dc72.** `git diff eff69dc72 f8f6258c3` holds four `src` files: `src/domain/townRename.js`, `src/domain/factionRename.js`, `src/data/people/personMention.js`, `src/generators/people/goals.js`. Eight test files; two registers.
+- **The merge brought in 124b's own changes and nothing else, in the rename files (CONFIRMED):** for `factionRename.js` (64 changed lines), `townRename.js` (5), `settlementRenameHelpers.js` (26) and the two generator files (0), the changed lines of `git diff 85c91efa22 f8f6258c3` (the builder's last commit before the merge, to its head) are the changed lines of `git diff b340f50a0 eff69dc72` (124b's own), hash for hash. One conflict, the import line of `userEdits.js`, taken as the union.
+- **Scratch worktrees made ready, each with its own `npm ci`:** `/home/user/n124d` (the head), `/home/user/base124b` (eff69dc72), `/home/user/line2` (fce944924); `/home/user/mut124d` moved to the head for the mutants.
+- **The mutants for the new text:** `tools/mutants2.py.txt`, 40 of them: the builder's first thirteen, my six survivors (R10 in two forms), the four homes skipped, and sixteen that each undo one cure (N1 to N14). `--check` finds every one plantable at f8f6258c3. NOT RUN yet.
+- **The base's own controls** (`prerun-line.sh` on eff69dc72) were started at 14:02 UTC; their rows go under the delta's section.
+- The builder's TIP file at this head is still the K12-S1 text of 11:44 UTC (its title says "TIP?"). Nothing is judged until the chair passes a tip.
+
 ## READ AHEAD: THE BUILDER's BRANCH AT 8b640c383 (13:03 UTC; NOT THE TIP; NOTHING HERE IS A FINDING)
 
 The builder's branch stood 12 commits past ae0488ccc, still building, before K12-S5 reached it. Its `src` diff was read whole so that the delta read starts with questions. Each line below is a thing to RUN on the tip the chair passes, not a judgement.
