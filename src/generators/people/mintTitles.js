@@ -44,7 +44,7 @@ export const SEAT_MINT_TITLES = Object.freeze({
   'Religious Authorities': 'the high priest',
   'Priestly Guidance': 'the elder priest',
   "Thieves' Guild": 'the guildmaster',
-  'Corrupt Council': "the council's fixer", 'Council of Aldermen': "the council's fixer", // R24-C1 (CLOSE-7 BATCH): the birth name, by exact name; the old form kept for saved places
+  'Corrupt Council': "the council's fixer", 'Council of Notables': "the council's fixer", // R24-C1 (CLOSE-7 BATCH): the birth name, by exact name; the old form kept for saved places
   'Merchant Guilds': 'the guild master',
   'Craft Guilds': 'the craft-guild master',
   'Grain Holders': 'the grain factor',
@@ -102,7 +102,7 @@ const OTHER_FALLBACK = Object.freeze({ role: 'Leader', category: 'other', titleK
  */
 export function seatMintTitleFor(power) {
   const name = String(power || '').trim();
-  const title = SEAT_MINT_TITLES[name];
+  const title = SEAT_MINT_TITLES[currentGovernmentName(name)]; // CULTURE-TRUE 127 (U6b): an old name reads as the new (the head's line prints the name it holds)
   return title ? { title, fallback: false } : { title: headOf(name || 'the seat'), fallback: true };
 }
 
@@ -120,3 +120,5 @@ export function otherMintRowFor(power) {
   if (found) return { ...found, fallback: false };
   return { title: headOf(name || 'the power'), ...OTHER_FALLBACK, fallback: true };
 }
+
+import { currentGovernmentName } from '../../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b): the one alias table

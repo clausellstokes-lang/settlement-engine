@@ -401,7 +401,7 @@ const buildHistoricalEvent = (
         f.faction?.toLowerCase().includes('war council'),
     )?.faction || null;
   const relFaction =
-    factions.find(f => f.faction?.toLowerCase().includes('religious') || f.faction?.toLowerCase().includes('church'))
+    factions.find(f => f.faction?.toLowerCase().includes('religious') || governmentMatchName(f.faction).toLowerCase().includes('church'))
       ?.faction || null;
   // R6 (soak 1000 rung 1, kind 4): with no military faction, the enforcing party is the force
   // the place's record holds, in safetyProfile.js's own words (its `lawRef`), never a garrison
@@ -1245,3 +1245,5 @@ export const TRADE_COLLAPSE_AT_FOUNDING = 'The trade the settlement was founded 
 /** @param {any} event @param {unknown} templateType @param {number} age */
 const collapseAtFounding = (event, templateType, age) => { if (event && templateType === 'trade_collapse' && typeof event.yearsAgo === 'number' && event.yearsAgo >= age - 5) event.description = TRADE_COLLAPSE_AT_FOUNDING; return event; };
 import { powersStrongestFirst } from '../domain/display/powersStrongestFirst.js'; // D4 (RULING G4): at the file's end, so no cited line moves
+
+import { governmentMatchName } from '../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b, 127-11 (4)): a renamed government matches as its old name

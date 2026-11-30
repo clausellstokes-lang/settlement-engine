@@ -187,8 +187,8 @@ export const generatePowerStructure = (
               govBody === 'Grand Council'
                 ? 'High Theocratic Council'
                 : govBody === 'City Council'
-                  ? 'Ecclesiastical Council'
-                  : 'Church Council',
+                  ? 'High Temple Council'
+                  : 'Temple Council',
             economy:
               govBody === 'Grand Council'
                 ? 'Grand Merchant Senate'
@@ -226,7 +226,7 @@ export const generatePowerStructure = (
             topPriority > 65
               ? {
                   military: 'Military Council',
-                  religion: 'Church Council',
+                  religion: 'Temple Council',
                   economy: 'Merchant Council',
                   criminal: 'Corrupt Council',
                   magic: 'Arcane Council',
@@ -234,7 +234,7 @@ export const generatePowerStructure = (
               : (topPriority > 55 &&
                   {
                     military: 'Military Council',
-                    religion: 'Church Council',
+                    religion: 'Temple Council',
                     economy: 'Merchant Council',
                     criminal: 'Corrupt Council',
                     magic: 'Arcane Council',
@@ -263,7 +263,7 @@ export const generatePowerStructure = (
                     ? topPriority > 65
                       ? {
                           military: 'Military City Council',
-                          religion: 'Ecclesiastical Council',
+                          religion: 'High Temple Council',
                           economy: 'Merchant City Council',
                           criminal: 'Corrupt City Council',
                           magic: 'Arcane Council',
@@ -280,7 +280,7 @@ export const generatePowerStructure = (
                     : topPriority > 65
                       ? {
                           military: 'Military Council',
-                          religion: 'Church Council',
+                          religion: 'Temple Council',
                           economy: 'Merchant Council',
                           criminal: 'Town Council',
                           magic: 'Arcane Council',
@@ -288,13 +288,13 @@ export const generatePowerStructure = (
                       : (topPriority > 55 &&
                           {
                             military: 'Military Council',
-                            religion: 'Church Council',
+                            religion: 'Temple Council',
                             economy: 'Merchant Council',
                             criminal: 'Town Council',
                             magic: 'Arcane Council',
                           }[topCategory]) ||
                         'Town Council');
-  return /** @type {[any, any]} */ ([/** @type {Record<string, string>} */ ({ 'Corrupt Council': 'Council of Aldermen', 'Corrupt City Council': 'Council of Syndics', 'Shadow Senate': 'Senate' })[governingFaction] ?? governingFaction, govModifier]); // R24-C1 (CLOSE-7 BATCH; RULING-R24 R24-C1, R24g (2), R24m): the bought hall is born under the plain name the chair ruled; every reader that takes MEANING from the name knows it by exact name (the old forms kept for saved places); a reader that uses the name as an arbitrary key may re-deal (R24m)
+  return /** @type {[any, any]} */ ([/** @type {Record<string, string>} */ ({ 'Corrupt Council': 'Council of Notables', 'Corrupt City Council': 'Council of Syndics', 'Shadow Senate': 'Senate' })[governingFaction] ?? governingFaction, govModifier]); // R24-C1 (CLOSE-7 BATCH; RULING-R24 R24-C1, R24g (2), R24m): the bought hall is born under the plain name the chair ruled; every reader that takes MEANING from the name knows it by exact name (the old forms kept for saved places); a reader that uses the name as an arbitrary key may re-deal (R24m)
   };
   const [governingFaction, govModifier] = drawCouncilOfAKind(chooseGoverning, topCategory, topPriority, priorityByCategory, govBody, nativeInstitutions);
   let informalModifier = null;
@@ -337,7 +337,7 @@ export const generatePowerStructure = (
         'A grand council of senior officials, guild masters, and appointed magnates governs the metropolis; the council is always split into camps, and real power shifts between blocs.',
       'Military City Council':
         'Military officers hold decisive influence over civilian governance; the council ratifies what the commanders decide.',
-      'Ecclesiastical Council':
+      'High Temple Council':
         'Senior clergy hold effective civic authority through the council; religious law shapes civil policy.', // BAR3-POWERS (C5398): no elected body the roster lacks
       'Merchant City Council': 'Wealthy merchants dominate council seats; trade interests drive policy and taxation.',
       'Corrupt City Council':
@@ -352,12 +352,12 @@ export const generatePowerStructure = (
         "The guilds have formalised their political control; the city's elected bodies are largely ceremonial.",
       'Military Council':
         'Military commanders and their officers carry the most weight; ordinary business waits on the needs of defence.',
-      'Church Council':
+      'Temple Council':
         'Priests sit on the council, and church law and the council\'s law are hard to tell apart.',
       'Merchant Council':
         'Prominent merchants dominate the council; trade and taxation policy favour commercial interests.',
       'Corrupt Council':
-        'The governing body is systematically compromised; offices are sold and justice is purchasable.', 'Council of Aldermen': 'The governing body is systematically compromised; offices are sold and justice is purchasable.', // R24-C1
+        'The governing body is systematically compromised; offices are sold and justice is purchasable.', 'Council of Notables': 'The governing body is systematically compromised; offices are sold and justice is purchasable.', // R24-C1
       'Arcane Council':
         'Mages and scholars hold the offices here; skill in magic is what earns a seat.',
       'Grand Merchant Senate':
@@ -385,7 +385,7 @@ export const generatePowerStructure = (
     govDescByFaction = {
       'Military Council': 'Military commanders hold direct political authority; civic life is subordinate to defence.',
       'Theocratic Council': 'Religious leadership governs directly; doctrine shapes law and policy.',
-      'Church Council': 'Clergy hold substantial political authority alongside civic governance.',
+      'Temple Council': 'Clergy hold substantial political authority alongside civic governance.',
       'Merchant oligarchy':
         'Wealthy merchants hold exclusive power; office is effectively purchased through commercial success.',
       'Merchant Council': 'Merchant interests dominate the council; trade policy is the primary concern.',
@@ -584,10 +584,10 @@ export const generatePowerStructure = (
         ? 'Clergy operate here but the church holds little civic authority; organised crime has crowded out most formal moral influence.'
         : governingFaction && governingFaction.includes('Theocratic Council')
           ? 'Religious law governs directly; clergy are administrators as much as priests, and doctrine shapes civic ordinance.'
-          : governingFaction && governingFaction.includes('Church Council')
+          : governingFaction && /(?<!High )Temple Council/.test(governingFaction) // CULTURE-TRUE 127 (U6b): "Church Council"'s place (never the High one, as before)
             ? 'Church authority is the formal source of governing legitimacy here; clergy hold both spiritual and temporal jurisdiction.'
             : religiousPower > 24
-              ? factsOf({ institutions: nativeInstitutions }).faith.hasChurch && /ecclesiastical/i.test(String(governingFaction || '')) // TAIL-POWERS-4 (04923): "all ecclesiastical" only under the church's own seat; TAIL-CLOSE-SRC-3: the church is the vocabulary's `church` atom
+              ? factsOf({ institutions: nativeInstitutions }).faith.hasChurch && /High Temple Council/.test(String(governingFaction || '')) /* CULTURE-TRUE 127 (U6b): "Ecclesiastical Council"'s place */ // TAIL-POWERS-4 (04923): "all ecclesiastical" only under the church's own seat; TAIL-CLOSE-SRC-3: the church is the vocabulary's `church` atom
                 ? 'Church institutions hold direct temporal power; tithes, land, and courts are all ecclesiastical.'
                 : "Church holds substantial temporal power; tithes fund civic works and the clergy's opinion on appointments carries decisive weight."
               : religiousPower > 17

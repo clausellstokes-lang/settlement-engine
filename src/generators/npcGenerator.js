@@ -30,7 +30,7 @@ import { TRAIT_PRESENCE_DISTRIBUTION } from '../data/npcData.js';
 
 import { pickRandom2 } from './helpers.js';
 import { STRESS_INSTITUTION_EFFECTS, crisisHolderAdmits } from '../data/stressInstitutionEffects.js'; // BAR8 K-PEOPLE (14f): the rows' holder test, beside them
-import { secretsHeldByFoodRecord } from '../domain/foodSurplus.js'; import { hasMarketInstitution } from '../domain/facts/market.js'; import { fillSentenceSlots } from './narrativeProse.js'; import { waterAccessKind } from '../domain/tradeRouteSemantics.js'; import { otherNpcOf } from '../domain/facts/otherNpc.js'; import { rosterFramer } from './npc/rosterFrame.js'; import { foodStoreWord } from './economy/foodBalance.js'; import { fillAgreement, powerNameWithArticle, powerVerb, withPowerVerb } from '../domain/display/powerSentenceName.js'; import { qualifiedPossessives } from '../data/people/personMention.js'; /* NAMES-3 (item 3 (d)): "{npc}'s" of a qualified name opens its bracket */ // BAR3-PEOPLE-2 (C5844): the {faction} slot's power name from the one leaf; NAMES-1 (CN1, the seventh chair's ruling, vetoable by the owner): with its article, lower-case ("the Royal Authority"), `fillSentenceSlots` capitalising a slot that opens a sentence ("The Royal Authority suspects it."); F11 / CENSUS-1 / CENSUS-4b / GEN-SPEED cure 2 / R2-CODE-A item 1: one line, so no cited line moves
+import { governmentMatchName } from '../data/governmentNameAliases.js'; import { secretsHeldByFoodRecord } from '../domain/foodSurplus.js'; import { hasMarketInstitution } from '../domain/facts/market.js'; import { fillSentenceSlots } from './narrativeProse.js'; import { waterAccessKind } from '../domain/tradeRouteSemantics.js'; import { otherNpcOf } from '../domain/facts/otherNpc.js'; import { rosterFramer } from './npc/rosterFrame.js'; import { foodStoreWord } from './economy/foodBalance.js'; import { fillAgreement, powerNameWithArticle, powerVerb, withPowerVerb } from '../domain/display/powerSentenceName.js'; import { qualifiedPossessives } from '../data/people/personMention.js'; /* NAMES-3 (item 3 (d)): "{npc}'s" of a qualified name opens its bracket */ // BAR3-PEOPLE-2 (C5844): the {faction} slot's power name from the one leaf; NAMES-1 (CN1, the seventh chair's ruling, vetoable by the owner): with its article, lower-case ("the Royal Authority"), `fillSentenceSlots` capitalising a slot that opens a sentence ("The Royal Authority suspects it."); F11 / CENSUS-1 / CENSUS-4b / GEN-SPEED cure 2 / R2-CODE-A item 1: one line, so no cited line moves
 import {
   MANNERISMS,
   SPEECH_PATTERNS,
@@ -722,7 +722,7 @@ export const mergeNPCLists = (npcs, factions, institutions, _tier, _config) => {
   const relFaction = factions.find(
     f =>
       f.category === 'religious' ||
-      f.faction?.toLowerCase().includes('church') ||
+      governmentMatchName(f.faction).toLowerCase().includes('church') ||
       f.faction?.toLowerCase().includes('temple') ||
       f.faction?.toLowerCase().includes('clergy') ||
       f.faction?.toLowerCase().includes('faith') ||

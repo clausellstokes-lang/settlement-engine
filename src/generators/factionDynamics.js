@@ -575,14 +575,14 @@ export function computeFactionRelationships(factions, tier, instFlags, publicLeg
   // Helper: find faction by category or name keywords (EXCLUDING the governing faction
   // when looking for secondary factions, to prevent self-relationships)
   const find = (...keys) => factions.find(f => {
-    const n = (f.faction || '').toLowerCase();
+    const n = governmentMatchName(f.faction || '').toLowerCase();
     const c = (f.category || '').toLowerCase();
     return keys.some(k => n.includes(k) || c.includes(k));
   });
   // Find a faction that is NOT the governing authority
   const findNonGov = (...keys) => factions.find(f => {
     if (f.isGoverning) return false;
-    const n = (f.faction || '').toLowerCase();
+    const n = governmentMatchName(f.faction || '').toLowerCase();
     const c = (f.category || '').toLowerCase();
     return keys.some(k => n.includes(k) || c.includes(k));
   });
@@ -684,9 +684,9 @@ export function computeFactionRelationships(factions, tier, instFlags, publicLeg
     let type, direction, narrative;
 
     // If governing authority IS theocratic — special case
-    const govIsTheocratic = (gov.faction || '').toLowerCase().includes('church') ||
+    const govIsTheocratic = governmentMatchName(gov.faction || '').toLowerCase().includes('church') ||
                             (gov.faction || '').toLowerCase().includes('theocrat') ||
-                            (gov.faction || '').toLowerCase().includes('ecclesiast');
+                            governmentMatchName(gov.faction || '').toLowerCase().includes('ecclesiast');
 
     // R3-CODE-C-2 (#pf-590): a religious power that is not the governing one is another body; "the same people in
     // practice" is said of none (their members are not shared), so a church government reads the same bands.
@@ -852,7 +852,7 @@ export function applyLegitimacyMultipliers(factions, publicLeg, _tier) {
   const POWER_FLOOR = 5;
 
   factions.forEach(f => {
-    const n = (f.faction || '').toLowerCase();
+    const n = governmentMatchName(f.faction || '').toLowerCase();
     const isGov   = f.isGoverning;
     const isCrim  = n.includes('thiev') || n.includes('criminal') || n.includes('underworld') || f.category === 'criminal';
     const isMil   = n.includes('military') || n.includes('guard');
@@ -924,3 +924,5 @@ export function keepOneDominant(factions) {
 export function tieReadsBought(rows) {
   return Array.isArray(rows) && rows.some((/** @type {any} */ r) => r?.captureState !== undefined && r?.type === 'corrupted');
 }
+
+import { governmentMatchName } from '../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b, 127-11 (4)): a renamed government matches as its old name

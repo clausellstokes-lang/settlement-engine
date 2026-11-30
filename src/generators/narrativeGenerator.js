@@ -166,7 +166,7 @@ const genSettSummary = settlement => {
     factions.find(
       f =>
         f.faction?.toLowerCase().includes('religious') ||
-        f.faction?.toLowerCase().includes('church') ||
+        governmentMatchName(f.faction).toLowerCase().includes('church') ||
         f.faction?.toLowerCase().includes('quarantine'),
     )?.faction || null;
 
@@ -631,7 +631,7 @@ const genCoherence = settlement => {
   const churchControlsEcon = economicState.safetyProfile?.flags?.theocraticEconomy === true;
   const govIsSecular =
     govFaction &&
-    !govFaction.faction.toLowerCase().includes('church') &&
+    !governmentMatchName(govFaction.faction).toLowerCase().includes('church') &&
     !govFaction.faction.toLowerCase().includes('temple') &&
     !govFaction.faction.toLowerCase().includes('clergy') &&
     !govFaction.faction.toLowerCase().includes('order');
@@ -1121,3 +1121,5 @@ export const generateCoherence = (settlement, coherenceRng = null, pins = null, 
   };
 };
 import { powersStrongestFirst } from '../domain/display/powersStrongestFirst.js'; // D4 (RULING G2): at the file's end, so no cited line moves
+
+import { governmentMatchName } from '../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b, 127-11 (4)): a renamed government matches as its old name

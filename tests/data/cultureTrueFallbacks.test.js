@@ -114,13 +114,16 @@ describe('127 arm A (4): the Faith tab prints no frozen word, in every house mix
 });
 
 describe('127 arm A (5): the government and income names print clean through their seams (Q3)', () => {
-  test('every engine government name with a frozen word prints a clean label, and an unknown name passes unchanged', async () => {
-    const seam = await import('../../src/domain/display/governmentDisplayName.js').catch(() => null);
-    expect(seam, 'domain/display/governmentDisplayName.js exists').not.toBeNull();
+  // RE-POINTED BY RULING (the thirteenth chair's 127-5 and 127-7, option (g1), 2026-11-30): the government names are not a
+  // display seam but a BIRTH rename with read aliases (data/governmentNameAliases.js). Red at its base: GOVERNMENT_FAMILY
+  // held the three frozen names, and no alias table stood.
+  test('every engine government name is clean (the birth writes the plain name), each old name resolves to a clean one, and an unknown name passes unchanged', async () => {
+    const seam = await import('../../src/data/governmentNameAliases.js').catch(() => null);
+    expect(seam, 'data/governmentNameAliases.js exists').not.toBeNull();
     const frozen = Object.keys(GOVERNMENT_FAMILY).filter((g) => FROZEN_WORD_RE.test(g) && !/Reeve/.test(g)); // 'Elected Reeve': 127b's
-    expect(frozen.sort()).toEqual(['Church Council', 'Council of Aldermen', 'Ecclesiastical Council']);
-    expect(frozen.map((g) => seam.governmentDisplayName(g)).filter((l) => FROZEN_WORD_RE.test(l))).toEqual([]);
-    expect(seam.governmentDisplayName('Stormwatch Assembly')).toBe('Stormwatch Assembly');
+    expect(frozen.sort()).toEqual([]);
+    expect(['Church Council', 'Council of Aldermen', 'Ecclesiastical Council'].map((g) => seam.currentGovernmentName(g)).filter((l) => FROZEN_WORD_RE.test(l))).toEqual([]);
+    expect(seam.currentGovernmentName('Stormwatch Assembly')).toBe('Stormwatch Assembly');
   });
   test('both tithe rows print a clean label, and an unknown row passes unchanged', async () => {
     const seam = await import('../../src/domain/display/incomeDisplayName.js').catch(() => null);

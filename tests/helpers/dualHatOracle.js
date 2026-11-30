@@ -24,8 +24,8 @@ export const OFFICE_LITERALS = Object.freeze({
   'Grand Council': 'Lord Mayor',
   'Democratic assembly': 'Speaker of the Assembly',
   'City-State Council': 'First Councillor',
-  'Church Council': 'Warden of the Council',
-  'Ecclesiastical Council': 'Lord Warden',
+  'Temple Council': 'Warden of the Council', // CULTURE-TRUE 127 (U6b, 127-11): officeTitles.js keys the new names (the Church Council's)
+  'High Temple Council': 'Lord Warden', // CULTURE-TRUE 127 (U6b): the Ecclesiastical Council's
   'Theocratic Council': 'Lord Warden',
   'High Theocratic Council': 'Lord Protector of the Faith',
   'Militia Command': 'Captain of the Muster',

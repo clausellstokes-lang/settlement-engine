@@ -15,7 +15,7 @@ export const OFFICE_TITLES = Object.freeze({
   "Headman's Authority": 'Headman', 'Elected Reeve': 'Reeve', 'Priestly Guidance': 'Elder Priest',
   'Town Mayor': 'Mayor', 'Town Council': 'Mayor', 'City Council': 'Lord Mayor', 'Grand Council': 'Lord Mayor',
   'Democratic assembly': 'Speaker of the Assembly', 'City-State Council': 'First Councillor',
-  'Church Council': 'Warden of the Council', 'Ecclesiastical Council': 'Lord Warden', 'Theocratic Council': 'Lord Warden',
+  'Temple Council': 'Warden of the Council', 'High Temple Council': 'Lord Warden', 'Theocratic Council': 'Lord Warden', // CULTURE-TRUE 127 (U6b): keyed by the new names; readers resolve an old one (governmentNameAliases.js)
   'High Theocratic Council': 'Lord Protector of the Faith',
   'Militia Command': 'Captain of the Muster', 'Military Council': 'Captain-Mayor', 'Military City Council': 'Lord Marshal',
   'Grand Military Council': 'Lord Marshal', 'Garrison Command': 'Lord Marshal',

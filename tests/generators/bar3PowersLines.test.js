@@ -47,7 +47,7 @@ const REFUSED = /** @type {Array<[string, string, (t: any) => string, string, st
   ['C9941', 'r2s-wartime-metropolis-2', (t) => descOf(t, /military|guard/i), 'into a primary power centre', 'into an arm of the war'],
   ['C11669', 'r2r-town-47', (t) => descOf(t, /military|guard/i), 'Undermanned and underfunded', 'Small for a place of this size; it cannot enforce the law everywhere at once, and it knows it.'],
   ['C11669', 'r2s-wartime-town-0', (t) => descOf(t, /military|guard/i), 'Undermanned and underfunded', 'Kept small before the war, and the war has put more on it than it was built to carry.'],
-  ['C5398', 'r2r-city-36', (t) => descOf(t, /Ecclesiastical Council/), 'alongside elected aldermen', 'Senior clergy hold effective civic authority through the council'],
+  ['C5398', 'r2r-city-36', (t) => descOf(t, /High Temple Council/), /* CULTURE-TRUE 127 (U6b, 127-11): the Ecclesiastical Council is born the High Temple Council */ 'alongside elected aldermen', 'Senior clergy hold effective civic authority through the council'],
   // RE-PICKED BY THE PREMISE (the flip, 2026-11-23, CLOSE-5 F-SEAT, CLOSE-5's ruling: a PREMISE): r2r-village-46's military
   // stands on the far-behind rung lit; r2r-village-8 is the lowest r2r-village of 200 lit holding the case by its own
   // predicate (the ladder's shadow rung, `power/factionStanding.js`: the military at rank 1 under a governing first power,

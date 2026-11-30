@@ -257,7 +257,7 @@ export { OFFICE_TITLES } from '../../data/officeTitles.js';
 
 /** @param {string} government @param {string} tier @returns {string} */
 export function officeTitleFor(government, tier) {
-  return OFFICE_TITLES[government] || CIVIC_OFFICE_BY_SIZE[tier] || 'Mayor';
+  return OFFICE_TITLES[currentGovernmentName(government)] || CIVIC_OFFICE_BY_SIZE[tier] || 'Mayor'; // CULTURE-TRUE 127 (U6b): an old name reads as the new
 }
 
 /**
@@ -568,3 +568,5 @@ export function generateRepresentatives(settlement, culture = 'germanic', config
   // Draw-free: a name shared by two cards takes a role qualifier, never a second draw.
   return disambiguateNPCDisplayNames(cards);
 }
+
+import { currentGovernmentName } from '../../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b): the one alias table

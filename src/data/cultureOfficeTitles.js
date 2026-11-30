@@ -102,7 +102,7 @@ export const GOVERNMENT_FAMILY = Object.freeze({
   'Guild Council': 'guild', 'Guild Authority': 'guild', 'Grand Guild Council': 'guild', "Guildmasters' Moot": 'guild',
   'Guildhall Council': 'guild', 'Grand Guild Assembly': 'guild',
   // faith
-  'Priestly Guidance': 'faith', 'Church Council': 'faith', 'Ecclesiastical Council': 'faith',
+  'Priestly Guidance': 'faith', 'Temple Council': 'faith', 'High Temple Council': 'faith', // CULTURE-TRUE 127 (U6b): the old names read through governmentNameAliases.js
   'Theocratic Council': 'faith', 'High Theocratic Council': 'faith',
   // military
   'Militia Command': 'military', 'Military Council': 'military', 'Military City Council': 'military',
@@ -111,7 +111,7 @@ export const GOVERNMENT_FAMILY = Object.freeze({
   'Circle of Adepts': 'arcane', 'Arcane Council': 'arcane', 'Arcane Senate': 'arcane', 'Grand Arcane Council': 'arcane',
   // criminal: a captured seat
   'Corrupt Council': 'underboss', 'Corrupt City Council': 'underboss', 'Shadow Senate': 'underboss',
-  'Council of Aldermen': 'underboss', 'Council of Syndics': 'underboss', Senate: 'underboss', // R24-C1 (CLOSE-7 BATCH): the birth names, by exact name; the old forms kept for saved places
+  'Council of Notables': 'underboss', 'Council of Syndics': 'underboss', Senate: 'underboss', // R24-C1 (CLOSE-7 BATCH): the birth names, by exact name; the old forms kept for saved places
   'Corrupt Oligarchy': 'underboss', 'Shadowed Council': 'underboss',
 });
 
@@ -238,7 +238,7 @@ const formOf = (cell, sex) => (typeof cell === 'string' ? cell : sex === 'female
  * @param {unknown} form the government's (the governing power's) name @returns {string | null}
  */
 export function officeFamilyOfForm(form) {
-  return own(GOVERNMENT_FAMILY, typeof form === 'string' ? form.trim() : form);
+  return own(GOVERNMENT_FAMILY, typeof form === 'string' ? currentGovernmentName(form.trim()) : form); // CULTURE-TRUE 127 (U6b): an old name reads as the new
 }
 
 /**
@@ -262,7 +262,7 @@ export function officeTitleOf({ family, tier, culture = null, sovereign = false,
  * so the fallback is today's byte for byte). @param {string | null} government @param {string} tier @returns {string}
  */
 export const todayOfficeTitle = (government, tier) =>
-  own(OFFICE_TITLES, government) || own(CIVIC_OFFICE_BY_SIZE, tier) || 'Mayor';
+  own(OFFICE_TITLES, currentGovernmentName(government)) || own(CIVIC_OFFICE_BY_SIZE, tier) || 'Mayor'; // CULTURE-TRUE 127 (U6b): an old name reads as the new
 
 /**
  * THE TITLE, NEVER BLANK (the chair's CT1): the culture's word, else the base ladder's, else today's title for the
@@ -330,3 +330,5 @@ export function officeWordInfo(word) {
   const sex = sexes.size === 1 ? [...sexes][0] : todayCrown ? (w === 'queen' ? 'female' : w === 'king' ? 'male' : null) : null;
   return { families: [...families].sort(), sovereign, crown, sex };
 }
+
+import { currentGovernmentName } from './governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b): the one alias table
