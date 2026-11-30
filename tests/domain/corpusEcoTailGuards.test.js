@@ -180,7 +180,7 @@ const GONE = [
   // makes v5 EXCLUDE `place debt`, so r2s-indebted-city-38 draws v6, and there v1 is not drawn even with its cure (`no place debt`, which
   // U2 put in place of `no crisis: indebted`) taken off. r2s-indebted-city-120 is the first indebted city (0..149, scanned) where it
   // does: v2 is drawn, and with v1's `no place debt` taken off v1 is (the mutant reds this row)
-  { seed: 'r2s-indebted-city-120', pool: 'DS-ECO-8::PROSPEROUS', gone: /has money to spend, and spends it/, prints: 2, why: 'indebted to an outside power: "has money to spend, and spends it" (C13 C; v1 + `no crisis: indebted`)' },
+  { seed: 'r2s-indebted-city-120', pool: 'DS-ECO-8::PROSPEROUS', gone: /has money to spend, and spends it/, prints: 2, why: 'indebted to an outside power: "has money to spend, and spends it" (C13 C; v1 + `no crisis: indebted`, held now by `no place debt`, U2 4ff4979d7)' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 8 -> [8, 2], the cured words still not drawn
   { seed: 'r2s-under_siege-town-2', pool: 'DS-ECO-6::TIER: significant off-book activity (≥15)', gone: /price a buyer is quoted depends on whether a duty/, prints: [8, 2], why: 'a siege: duties on goods that cannot come in (C13 C; v4 + `no crisis: under_siege`, the siege twin v8)' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints [8, 2] -> [8, 3], the cured words still not drawn
