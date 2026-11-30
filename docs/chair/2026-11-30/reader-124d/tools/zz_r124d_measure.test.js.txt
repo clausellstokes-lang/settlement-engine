@@ -1,0 +1,173 @@
+/** @vitest-environment jsdom */
+// READER 124d PROBE 2 (the measure): EVERY RENAME GOES THROUGH THE REAL STORE (`useStore.getState().renameNPC`, the full
+// composed store of src/store/index.js; only the cloud seam lib/saves.js is stubbed). Births of plan-C / plan-V.
+// WHO IS RENAMED (env WHO): 'all' = every named person of the town, each alone, from a fresh hydrate of the born record.
+// The oracles are independent of the builder's: an edge's ends are its `from` / `to` ids, a goal's subject is its keyed
+// intent's target id, and a person's later mention in a sentence follows the generator's own rule (personMention.js).
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } })); // a plain stub: vi.fn kept every call's record and the process grew to 6.7 GB
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+
+const NEW = process.env.NEWNAME || 'Odalric Venn';
+const SAVE = 'save-r124d';
+const sha = (v) => createHash('sha1').update(JSON.stringify(v)).digest('hex');
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const W = '[\\p{L}\\p{N}\\p{M}_]';
+const ww = (n, flags = 'u') => new RegExp(`(?<!${W})${esc(n)}(?!${W})`, flags);
+const count = (t, n) => (t.match(ww(n, 'gu')) || []).length;
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+// the declared surfaces of a person's rename (factionRename.js :: NPC_RENAME_SURFACES + NPC_SENTENCE_SURFACES), as paths
+const KEY_SURF = /^\.(npcs\[\]\.name|relationships\[\]\.(npc1Name|npc2Name)|prominentRelationship\.(npc1|npc2)|interSettlementRelationships\[\]\.(npcName|partnerName|partnerFactionName|factionName)|(stress|stressors)(\[\])?\.cast\.(roles\[\]\.name|levers\[\]\.holderName))$/;
+const PROSE_SURF = /^\.(npcs\[\]\.(goal\.(short|long)|secret\.(what|stakes))|relationships\[\]\.(description|tension)|prominentRelationship\.(full|phrasing|tension)|pressureSentence)$/;
+const LEDGER = /_userEdits\./;
+const EXEMPT = /^\.(interSettlementRelationships\[\]\.description|generationCoherenceReceipt\.)/;
+const NAMEBEARING = /(?:^|\.)(?:name|faction|label|[A-Za-z0-9]*Name|npc1|npc2)$/;
+const sentencesOf = (t) => t.split(/(?<=[.!?…]["”')]?)\s+(?=["“'(]?\p{Lu})/u);
+
+function open(born) {
+  const entry = { id: SAVE, name: born.name, tier: born.tier, settlement: clone(born), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  useStore.getState().hydrateFromSave(entry);
+}
+const live = () => clone(useStore.getState().settlement);
+const savedRow = () => clone(useStore.getState().savedSettlements.find((x) => x.id === SAVE)?.settlement);
+
+it('measure', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const from = Number(process.env.FROM || 0); const to = Number(process.env.TO || plan.length);
+  const WHO = process.env.WHO || 'all';
+  const MOD = Number(process.env.MOD || 1); const RES = new Set(String(process.env.RES || '0').split(',').map(Number));
+  const ALLRES = new Set(String(process.env.ALLRES ?? '').split(',').filter((x) => x !== '').map(Number));
+  for (let i = from; i < to && i < plan.length; i += 1) {
+    if (!RES.has(i % MOD)) continue;
+    const row = plan[i];
+    const who = ALLRES.size ? (ALLRES.has(i % MOD) ? 'all' : 'special') : WHO;
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const rec0 = { seed: row.seed, i, who, bornSha: sha(born), n: (born.npcs || []).length, people: [] };
+    if (process.env.BIRTHS_ONLY) { appendFileSync(process.env.OUT, `${JSON.stringify(rec0)}\n`); continue; }
+    open(born);
+    const pre = live();
+    rec0.hydrateEqualsBorn = JSON.stringify(pre) === JSON.stringify(born);
+    const preLeaves = leaves(pre);
+    const npcs = pre.npcs || [];
+    const allNames = npcs.map((n) => String(n?.name || '').trim());
+    const text = JSON.stringify(pre);
+    rec0.newNameAlreadyThere = text.includes(NEW);
+    // every person's printed forms, for masking: the full name, the stripped possessive stem, the bare base
+    const formsOf = (name) => { const m = BR.exec(name); return m ? { full: name, base: m[1], role: m[2], stripped: `${m[1]} ${m[2]}'s` } : { full: name, base: name, role: null, stripped: null }; };
+    const forms = allNames.map(formsOf);
+    for (let pi = 0; pi < npcs.length; pi += 1) {
+      const A = allNames[pi]; if (!A) continue;
+      const me = forms[pi]; const myId = npcs[pi].id;
+      if (who === 'bracketed' && !me.role) continue;
+      if (who === 'special') {
+        const words0 = me.base.split(/\s+/); const marks = (t) => { let x = t; for (const f of forms) for (const s of [f.full, f.stripped, f.base].filter(Boolean)) x = x.split(s).join(f.full === A ? '\uE002' : '\uE000'); return x; };
+        const hasPartial = words0.length > 1 && preLeaves.some(([q, t]) => PROSE_SURF.test(gen(q)) && sentencesOf(t).some((s) => { const m = marks(s); const at = m.indexOf('\uE002'); return at >= 0 && [words0[0], words0[words0.length - 1]].some((wd) => count(m.slice(at + 1), wd) > 0); }));
+        const sharesBase = forms.some((f, qi) => qi !== pi && (f.base === me.base || f.full === me.base || me.full === f.base));
+        if (!me.role && !hasPartial && !sharesBase && !/ the (Elder|Eldest|Younger)/.test(A)) continue;
+      }
+      const twins = allNames.filter((n) => n === A).length;
+      open(born);
+      const ok = await useStore.getState().renameNPC(pi, NEW);
+      const post = live(); const postLeaves = leaves(post);
+      const row1 = savedRow();
+      const p = { i: pi, id: myId, name: A, bracketed: !!me.role, twins, ok, savedEqLive: JSON.stringify(row1) === JSON.stringify(post) };
+      // (a) every changed leaf, by declared surface
+      const sameShape = preLeaves.length === postLeaves.length && preLeaves.every(([q], k) => postLeaves[k][0] === q);
+      p.sameShape = sameShape;
+      const changed = sameShape ? preLeaves.map(([q, t], k) => (postLeaves[k][1] !== t ? [q, t, postLeaves[k][1]] : null)).filter(Boolean) : [];
+      p.changedKey = changed.filter(([q]) => KEY_SURF.test(gen(q))).length;
+      p.changedProse = changed.filter(([q]) => PROSE_SURF.test(gen(q))).length;
+      const outside = changed.filter(([q]) => !KEY_SURF.test(gen(q)) && !PROSE_SURF.test(gen(q)));
+      p.changedOutside = outside.length; if (outside.length) p.changedOutsideEx = outside.slice(0, 3).map(([q, t, u]) => `${q}: ${t.slice(0, 120)} => ${u.slice(0, 120)}`);
+      // (b) the old FULL name, whole word, outside name-bearing keys: before / after, by where it is left
+      const fullBefore = preLeaves.filter(([q, t]) => !NAMEBEARING.test(q) && ww(A).test(t));
+      const fullAfter = postLeaves.filter(([q, t]) => !NAMEBEARING.test(q) && ww(A).test(t));
+      p.fullBefore = fullBefore.length; p.fullAfter = fullAfter.length;
+      p.fullAfterExempt = fullAfter.filter(([q]) => EXEMPT.test(gen(q))).length;
+      p.fullAfterProse = fullAfter.filter(([q]) => PROSE_SURF.test(gen(q))).length;
+      const fullAfterElse = fullAfter.filter(([q]) => !EXEMPT.test(gen(q)) && !PROSE_SURF.test(gen(q)));
+      p.fullAfterElse = fullAfterElse.length; if (fullAfterElse.length) p.fullAfterElseEx = [...new Set(fullAfterElse.map(([q]) => gen(q)))].slice(0, 6);
+      if (p.fullAfterProse) p.fullAfterProseEx = fullAfter.filter(([q]) => PROSE_SURF.test(gen(q))).slice(0, 2).map(([q, t]) => `${q}: ${t.slice(0, 200)}`);
+      // the old full name where the leaf is NOT a declared home at all, before (the homes the cascade does not walk)
+      p.fullBeforeUndeclared = [...new Set(fullBefore.filter(([q]) => !PROSE_SURF.test(gen(q)) && !EXEMPT.test(gen(q))).map(([q]) => gen(q)))].slice(0, 8);
+      // (c) the stripped possessive
+      if (me.stripped) { p.strippedBefore = preLeaves.filter(([, t]) => t.includes(me.stripped)).length; p.strippedAfter = postLeaves.filter(([, t]) => t.includes(me.stripped)).length; }
+      // (d) every OTHER person's forms, counted over every leaf: unmoved
+      let othersMoved = 0; const othersEx = [];
+      const cnt = (ls, s) => ls.reduce((a, [, t]) => a + (t.split(s).length - 1), 0);
+      forms.forEach((f, qi) => { if (qi === pi || f.full === A) return; for (const s of [f.full, f.stripped].filter(Boolean)) { const b = cnt(preLeaves, s); const a = cnt(postLeaves, s); if (a !== b) { othersMoved += 1; if (othersEx.length < 3) othersEx.push(`${s}: ${b} -> ${a}`); } } });
+      p.othersMoved = othersMoved; if (othersEx.length) p.othersEx = othersEx;
+      const others = (x, self) => JSON.stringify([(x.npcs || []).map((n) => n.name).filter((n) => n !== self), (x.institutions || []).map((h) => h.name), ((x.powerStructure?.factions) || []).map((f) => [f.faction, f.name]), ((x.spatialLayout?.quarters) || []).map((qq) => qq.name), x.name]);
+      p.otherKeysUnmoved = others(post, NEW) === others(pre, A);
+      // (e) goals, by their keyed intent: to me / to another person; the bare base of a bracketed name
+      const maskOthers = (t) => forms.reduce((x, f, qi) => (qi === pi || f.full === A ? x : [f.full, f.stripped].filter(Boolean).reduce((y, s) => y.split(s).join(''), x)), t);
+      const bareIn = (t) => { let x = maskOthers(t).split(me.full).join(''); if (me.stripped) x = x.split(me.stripped).join(''); return count(x, me.base); };
+      let keyedMine = 0, keyedMineBareBefore = 0, keyedMineBareAfter = 0, keyedOther = 0, keyedOtherChanged = 0; const keyedOtherEx = [];
+      npcs.forEach((n, ni) => { for (const w of ['short', 'long']) { const tg = n?.goal?.intent?.[w]?.target; if (!tg || tg.kind !== 'npc') continue; const b = String(n.goal?.[w] ?? ''); const a = String(post.npcs?.[ni]?.goal?.[w] ?? '');
+        if (tg.id === myId) { keyedMine += 1; if (me.role) { keyedMineBareBefore += bareIn(b) ? 1 : 0; keyedMineBareAfter += bareIn(a) ? 1 : 0; } }
+        else { keyedOther += 1; if (a !== b) { keyedOtherChanged += 1; if (keyedOtherEx.length < 2) keyedOtherEx.push(`${n.name}.${w}->${tg.id}: ${b.slice(0, 130)} => ${a.slice(0, 130)}`); } } } });
+      Object.assign(p, { keyedMine, keyedOther, keyedOtherChanged }); if (keyedOtherEx.length) p.keyedOtherEx = keyedOtherEx;
+      if (me.role) Object.assign(p, { keyedMineBareBefore, keyedMineBareAfter });
+      // (f) the bare base of a bracketed name in the OTHER homes (L0), attributed by the edge's ends where it is an edge
+      if (me.role) {
+        const shareBase = forms.filter((f, qi) => qi !== pi && f.base === me.base).length;
+        let l0 = 0, l0EdgeMine = 0, l0EdgeMineOnly = 0; const l0Ex = [];
+        postLeaves.forEach(([q, t]) => { if (!PROSE_SURF.test(gen(q)) || !bareIn(t)) return; const g = /^\.npcs\[(\d+)\]\.goal\.(short|long)$/.exec(q);
+          if (g) { const tg = npcs[Number(g[1])]?.goal?.intent?.[g[2]]?.target; if (tg && tg.kind === 'npc') return; }
+          l0 += 1; const e = /^\.relationships\[(\d+)\]\./.exec(q);
+          if (e) { const edge = pre.relationships[Number(e[1])]; const ends = [edge.from, edge.to]; if (ends.includes(myId)) { l0EdgeMine += 1; const otherEnd = ends.find((x) => x !== myId); const oi = npcs.findIndex((n) => n.id === otherEnd); if (oi < 0 || forms[oi].base !== me.base) { l0EdgeMineOnly += 1; if (l0Ex.length < 2) l0Ex.push(`${q}: ${t.slice(0, 220)}`); } } } });
+        Object.assign(p, { shareBase, l0, l0EdgeMine, l0EdgeMineOnly }); if (l0Ex.length) p.l0Ex = l0Ex;
+      }
+      // (g) the generator's LATER MENTIONS (personMention.js: the surname, the given name): a sentence that named me in full
+      // and names me again by one word of my name. Counted after the rename: the new name stands first, the old word after it.
+      const words = me.base.split(/\s+/); const sur = words[words.length - 1]; const given = words[0];
+      const maskAll = (t) => { let x = t.split(NEW).join(''); for (const f of forms) for (const s of [f.full, f.stripped, f.base].filter(Boolean)) if (s !== NEW) x = x.split(s).join(f.full === A ? '' : ''); return x; };
+      let partialAfter = 0, partialBefore = 0; const partialEx = [];
+      const partialsIn = (t, selfMark) => { let n = 0; for (const s of sentencesOf(t)) { const m = maskAll(s); const at = m.indexOf(selfMark); if (at < 0) continue; const rest = m.slice(at + 1); for (const wd of words.length > 1 ? [...new Set([sur, given])] : []) n += count(rest, wd); } return n; };
+      preLeaves.forEach(([q, t], k) => { if (!PROSE_SURF.test(gen(q))) return; const b = partialsIn(t, ''); if (!b) return; partialBefore += b; const a = sameShape ? partialsIn(postLeaves[k][1], '') : 0; partialAfter += a; if (a && partialEx.length < 2) partialEx.push(`${q}: ${postLeaves[k][1].slice(0, 260)}`); });
+      Object.assign(p, { partialBefore, partialAfter }); if (partialEx.length) p.partialEx = partialEx;
+      // (h) an edge that changed and does not hold me as an end
+      let thirdParty = 0; const thirdEx = [];
+      changed.forEach(([q, t, u]) => { const e = /^\.relationships\[(\d+)\]\.(description|tension)$/.exec(q); if (!e) return; const edge = pre.relationships[Number(e[1])]; if (![edge.from, edge.to].includes(myId)) { thirdParty += 1; if (thirdEx.length < 2) thirdEx.push(`${q} (${edge.from}/${edge.to}): ${t.slice(0, 150)} => ${u.slice(0, 150)}`); } });
+      p.thirdParty = thirdParty; if (thirdEx.length) p.thirdEx = thirdEx;
+      // (i) the rename back, through the store
+      const idxNew = (post.npcs || []).findIndex((n) => n.id === myId);
+      const okBack = await useStore.getState().renameNPC(idxNew, A);
+      const back = live(); p.okBack = okBack; p.backEqual = JSON.stringify(back) === JSON.stringify(pre);
+      if (!p.backEqual) { const bl = leaves(back); const k = preLeaves.findIndex(([q, t], j) => !bl[j] || bl[j][0] !== q || bl[j][1] !== t); p.backDiff = k >= 0 ? `${preLeaves[k][0]}: ${preLeaves[k][1].slice(0, 150)} => ${(bl[k] || ['', ''])[1].slice(0, 150)}` : 'shape'; p.backDiffCount = preLeaves.filter(([q, t], j) => !bl[j] || bl[j][0] !== q || bl[j][1] !== t).length; }
+      // (j) THE DM's WORDS, typed through the store's own edit action on the four registered editable homes that name me
+      open(born);
+      const homes = [];
+      (pre.npcs || []).forEach((n, ni) => { for (const path of ['goal.short', 'secret.what']) { const v = path.split('.').reduce((x, k) => x?.[k], n); if (typeof v === 'string' && ww(A).test(v)) homes.push(['npc', ni, path, v]); } });
+      for (const path of ['pressureSentence', 'prominentRelationship.phrasing']) { const v = path.split('.').reduce((x, k) => x?.[k], pre); if (typeof v === 'string' && ww(A).test(v)) homes.push(['settlement', -1, path, v]); }
+      const typed = homes.map(([, , , v]) => `${v} So says ${A}, and ${me.base} agrees.`);
+      homes.forEach(([kind, idx, path], j) => useStore.getState().applyUserEditAction(kind, idx, path, typed[j]));
+      const edited = live();
+      const at = (o, path) => path.split('.').reduce((x, k) => x?.[k], o);
+      const ent = (r, kind, idx) => (kind === 'npc' ? r.npcs[idx] : r);
+      p.dmHomes = homes.length; p.dmTook = homes.filter(([kind, idx, path], j) => at(ent(edited, kind, idx), path) === typed[j]).length;
+      if (homes.length) {
+        await useStore.getState().renameNPC(pi, NEW);
+        const r2 = live(); const row2 = savedRow();
+        p.dmKept = homes.filter(([kind, idx, path], j) => at(ent(r2, kind, idx), path) === typed[j] && ent(r2, kind, idx)._userEdits?.[path]?.value === typed[j]).length;
+        p.dmKeptSaved = homes.filter(([kind, idx, path], j) => at(ent(row2, kind, idx), path) === typed[j] && ent(row2, kind, idx)._userEdits?.[path]?.value === typed[j]).length;
+        p.dmOrigFollows = homes.filter(([kind, idx, path]) => !ww(A).test(String(ent(r2, kind, idx)._userEdits?.[path]?.originalValue))).length;
+        homes.forEach(([kind, idx, path]) => useStore.getState().revertUserEditAction(kind, idx, path));
+        const r3 = live();
+        p.dmRevertEqualsPlainRename = homes.filter(([kind, idx, path]) => at(ent(r3, kind, idx), path) === at(ent(post, kind, idx), path)).length;
+        p.dmRevertWhole = JSON.stringify(r3) === JSON.stringify(post);
+      }
+      rec0.people.push(p);
+    }
+    appendFileSync(process.env.OUT, `${JSON.stringify(rec0)}\n`);
+  }
+}, 7_200_000);

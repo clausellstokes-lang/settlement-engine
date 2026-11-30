@@ -1,0 +1,180 @@
+/** @vitest-environment jsdom */
+// READER 124d PROBE 4 (the hazards): every rename and every edit through the REAL store (src/store/index.js), on born towns.
+// Each scenario writes one JSON row of FACTS (no assertion): the reader judges them in NOTES.md.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+
+const SAVE = 'save-r124d';
+const NEW = 'Odalric Venn';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const W = '[\\p{L}\\p{N}\\p{M}_]';
+const ww = (n, f = 'u') => new RegExp(`(?<!${W})${esc(n)}(?!${W})`, f);
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+const PROSE = /^\.(npcs\[\]\.(goal\.(short|long)|secret\.(what|stakes))|relationships\[\]\.(description|tension)|prominentRelationship\.(full|phrasing|tension)|pressureSentence)$/;
+const KEYS = /\.(name|npc1Name|npc2Name|npc1|npc2|holderName|npcName)$/;
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const S = () => useStore.getState();
+const live = () => clone(S().settlement);
+const row = () => clone(S().savedSettlements.find((x) => x.id === SAVE));
+function open(born, extra = {}) {
+  const entry = { id: SAVE, name: born.name, tier: born.tier, settlement: clone(born), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', ...extra };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  S().hydrateFromSave(entry);
+}
+const diff = (a, b) => { const la = leaves(a), lb = leaves(b); if (la.length !== lb.length) return [['<shape>', String(la.length), String(lb.length)]]; return la.map(([q, t], k) => (lb[k][1] !== t || lb[k][0] !== q ? [q, t, lb[k][1]] : null)).filter(Boolean); };
+const show = (d, n = 4) => d.slice(0, n).map(([q, t, u]) => `${q}: ${String(t).slice(0, 150)} => ${String(u).slice(0, 190)}`);
+const countIn = (rec, name, re = PROSE) => leaves(rec).filter(([q, t]) => re.test(gen(q)) && ww(name).test(t)).length;
+const idx = (rec, name) => (rec.npcs || []).findIndex((n) => n.name === name);
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+
+it('hazards', async () => {
+  await loadGenerationLawPayloads();
+  const planV = JSON.parse(readFileSync(process.env.PLANV, 'utf8')); const planC = JSON.parse(readFileSync(process.env.PLANC, 'utf8'));
+  const bornOf = (plan, i) => generateSettlementPipeline(birthConfig(plan[i].config), null, { seed: plan[i].seed, customContent: {} });
+  const T1 = bornOf(planV, 399); // dp-village-99: two Pradeep Kapurs, both bracketed
+  const T2 = bornOf(planC, 87); // dp-thorp-87: "... a hold on Ragnarsson too."
+  const mostNamed = (t) => (t.npcs || []).map((n) => [n.name, countIn(t, n.name)]).filter(([n]) => !BR.test(n)).sort((a, b) => b[1] - a[1])[0][0];
+  const A = mostNamed(T1); const ai = idx(T1, A);
+
+  // A. TWINS: a rename INTO a name another person holds; then one of the two renamed again; then an attempt to part them
+  {
+    open(T1); const pre = live(); const other = pre.npcs.find((n, i) => i !== ai && !BR.test(n.name)).name; const oi = idx(pre, other);
+    const ok1 = await S().renameNPC(ai, other); const r1 = live();
+    const f1 = { ok: ok1, namesNow: [r1.npcs[ai].name, r1.npcs[oi].name], sentencesStillOld: countIn(r1, A), oldBefore: countIn(pre, A), sentencesOfOther: [countIn(pre, other), countIn(r1, other)], keysMoved: diff(pre, r1).filter(([q]) => KEYS.test(q)).length, proseMoved: diff(pre, r1).filter(([q]) => PROSE.test(gen(q))).length };
+    const ok2 = await S().renameNPC(ai, 'Third Person'); const r2 = live();
+    const f2 = { ok: ok2, namesNow: [r2.npcs[ai].name, r2.npcs[oi].name], bothMoved: r2.npcs[ai].name === 'Third Person' && r2.npcs[oi].name === 'Third Person', proseMoved: diff(r1, r2).filter(([q]) => PROSE.test(gen(q))).length, sentencesNamingOther: countIn(r2, other), sentencesNamingOld: countIn(r2, A) };
+    const ok3 = await S().renameNPC(oi, other); const r3 = live();
+    const f3 = { ok: ok3, namesNow: [r3.npcs[ai].name, r3.npcs[oi].name] };
+    say({ scenario: 'A twins by a rename into a held name', A, other, step1: f1, step2: f2, step3: f3 });
+  }
+  // B. A rename to a HOUSE's name, a POWER's name, the TOWN's name; and back
+  for (const [what, target] of [['house', T1.institutions?.[0]?.name], ['power', T1.powerStructure?.factions?.[0]?.faction], ['town', T1.name]]) {
+    open(T1); const pre = live();
+    const ok = await S().renameNPC(ai, target); const r1 = live();
+    const okBack = await S().renameNPC(ai, A); const r2 = live();
+    const d = diff(pre, r2);
+    say({ scenario: `B rename to the ${what}'s name, and back`, A, target, ok, proseMovedOut: diff(pre, r1).filter(([q]) => PROSE.test(gen(q))).length, okBack, backEqual: d.length === 0, leftAfterBack: d.length, leftEx: show(d, 3) });
+  }
+  // D. A POWER the DM named for the person, with "The": then the person renamed
+  {
+    open(T1); const pre0 = live();
+    const facs = (pre0.powerStructure?.factions || []).map((f, i) => [i, f.faction, countIn(pre0, f.faction)]).sort((a, b) => b[2] - a[2]);
+    const [fi, fname, fcount] = facs[0];
+    for (const pname of [`The ${A} Company`, `${A} Company`, `${A}'s Men`]) {
+      open(T1);
+      const rf = await S().renameFaction(fi, pname); const r1 = live();
+      const before = leaves(r1).filter(([q, t]) => PROSE.test(gen(q)) && /Company|Men/.test(t)).map(([q, t]) => `${q}: ${t.slice(0, 170)}`);
+      const ok = await S().renameNPC(idx(r1, A), NEW); const r2 = live();
+      const powerNow = r2.powerStructure.factions[fi].faction;
+      const wrong = diff(r1, r2).filter(([q, t, u]) => PROSE.test(gen(q)) && /Company|Men/.test(t) && (u.includes(`${NEW} Company`) || u.includes(`${NEW}'s Men`)));
+      say({ scenario: 'D a power named for the person, then the person renamed', A, power: fname, powerSentences: fcount, renamedPowerTo: pname, renameFactionChanged: rf?.changed, sentencesNamingThePower: before.length, sentenceEx: before.slice(0, 2), ok, powerNow, powerNameMovedInSentences: wrong.length, wrongEx: show(wrong, 3) });
+    }
+  }
+  // E. The TOWN the DM named for the person: then the person renamed
+  {
+    open(T1); S().renameSettlement(SAVE, `${A} Landing`); const r1 = live();
+    const ok = await S().renameNPC(idx(r1, A), NEW); const r2 = live(); const rw = row();
+    say({ scenario: 'E the town named for the person, then the person renamed', A, ok, townName: [r1.name, r2.name], rowName: rw.name, mark: r2.nameSetByOwner, customName: [r2.config?.customName, r2._config?.customName], townNameInSentencesMoved: leaves(r2).filter(([, t]) => t.includes(`${NEW} Landing`)).length, townNameKept: leaves(r2).filter(([, t]) => t.includes(`${A} Landing`)).length });
+  }
+  // F. THE AI COPY AND THE DM's NOTES (aiData is the save's sibling column; the notes live in aiData.dossierNotes)
+  for (const B of [NEW, `${A} (the elder)`, `Old ${A}`]) {
+    const aiData = { narrativeMode: 'narrated', aiSettlement: { overview: `${A}'s town. ${A} rules it.`, npcs: [{ name: A, blurb: `${A}'s ledger is kept by ${A}.` }] }, aiDailyLife: { morning: `${A} walks the wall.` },
+      dossierNotes: { dmNotes: `${A} is the twist. ${A}'s secret is mine.`, aiGuidance: `Never kill ${A}.` }, chronicle: [{ summaryText: `${A} was crowned.` }] };
+    open(T1, { aiData });
+    const ok = await S().renameNPC(ai, B); await settle();
+    const got = row().aiData;
+    say({ scenario: 'F the AI copy and the DM notes', A, B, ok, aiSettlement: got.aiSettlement, aiDailyLife: got.aiDailyLife, notesKept: JSON.stringify(got.dossierNotes) === JSON.stringify(aiData.dossierNotes), chronicleKept: JSON.stringify(got.chronicle) === JSON.stringify(aiData.chronicle) });
+  }
+  // G. Planted DM homes on the record and in the content slice: a custom rite, notes, canon
+  {
+    const planted = clone(T1);
+    planted.traditions = [{ id: 'trad.custom.1', custom: true, name: `${A}'s Vigil`, description: `${A} lights the fire each spring.`, expression: { epithet: `the night of ${A}` } }];
+    planted.dmNotes = `${A} is the twist.`; planted.userCanon = [{ text: `${A} drowned the reeve.` }]; planted.notes = `Ask ${A}.`;
+    planted.npcs[(ai + 1) % planted.npcs.length].notes = `Owes ${A} a favour.`;
+    planted.npcs[ai].notes = `My own note on ${A}.`;
+    open(planted);
+    useStore.setState((s) => { s.customContent = { ...(s.customContent || {}), traditions: [{ id: 'cc.1', name: `${A}'s Vigil`, description: `${A} lights the fire.` }] }; });
+    const pre = live(); const ccPre = JSON.stringify(S().customContent.traditions);
+    const ok = await S().renameNPC(ai, NEW); const r = live();
+    const d = diff(pre, r).filter(([q]) => /^\.(traditions|dmNotes|userCanon|notes)|\.notes$/.test(q));
+    say({ scenario: 'G planted DM homes (a custom rite, notes, canon)', A, ok, plantedLeavesMoved: d.length, movedEx: show(d, 4), contentSliceKept: JSON.stringify(S().customContent.traditions) === ccPre });
+  }
+  // H. An edit AFTER the rename, then the rename back; and the DM typing the new name BEFORE the rename
+  {
+    open(T1); const pre = live();
+    await S().renameNPC(ai, NEW);
+    const typed = `${NEW} owes me, says the DM. And ${A} too.`;
+    S().applyUserEditAction('settlement', -1, 'pressureSentence', typed);
+    const okBack = await S().renameNPC(ai, A); const r = live();
+    say({ scenario: 'H an edit after the rename, then the rename back', A, okBack, fieldKept: r.pressureSentence === typed, ledgerKept: r._userEdits?.pressureSentence?.value === typed, originalIsBorn: r._userEdits?.pressureSentence?.originalValue === pre.pressureSentence });
+    open(T1); const k = (ai + 1) % pre.npcs.length; const early = `Watch ${NEW}. ${A} is nothing.`;
+    S().applyUserEditAction('npc', k, 'secret.what', early);
+    await S().renameNPC(ai, NEW); const r1 = live(); await S().renameNPC(ai, A); const r2 = live();
+    say({ scenario: 'H2 the DM typed the new name before the rename', A, keptOut: r1.npcs[k].secret.what === early && r1.npcs[k]._userEdits['secret.what'].value === early, keptBack: r2.npcs[k].secret.what === early && r2.npcs[k]._userEdits['secret.what'].value === early, originalBack: r2.npcs[k]._userEdits['secret.what'].originalValue === pre.npcs[k].secret.what });
+  }
+  // I. UNDO by snapshot: an edit, a snapshot, a rename, then the revert
+  {
+    open(T1); const typed = `${A} is mine, says the DM.`;
+    S().applyUserEditAction('settlement', -1, 'pressureSentence', typed);
+    const before = live();
+    S().recordSnapshot?.({ saveId: SAVE, kind: 'manual', label: 'before the rename' });
+    const snap = (row().versionHistory || []).slice(-1)[0];
+    await S().renameNPC(ai, NEW);
+    const reverted = S().revertToSnapshot?.({ saveId: SAVE, snapshotId: snap?.id }); const r = live();
+    const d = diff(before, r);
+    say({ scenario: 'I undo by snapshot after an edit and a rename', A, hadSnapshot: !!snap, reverted, liveEqualsBefore: d.length === 0, leftEx: show(d, 3), rowEqualsLive: JSON.stringify(row().settlement) === JSON.stringify(r), typedKept: r.pressureSentence === typed && r._userEdits?.pressureSentence?.value === typed });
+  }
+  // J. THE SHARE: what the public projection carries of an edited, renamed record
+  {
+    open(T1); const typed = `${A} is mine, says the DM.`;
+    S().applyUserEditAction('settlement', -1, 'pressureSentence', typed);
+    S().applyUserEditAction('settlement', -1, 'prominentRelationship.phrasing', `${A} again, says the DM.`);
+    await S().renameNPC(ai, NEW); const r = live();
+    for (const full of [false, true]) {
+      const page = toPublicSafe(r, { full }); const text = JSON.stringify(page);
+      const oldLeaves = leaves(page).filter(([, t]) => ww(A).test(t)).map(([q]) => gen(q));
+      say({ scenario: `J the share's projection, full=${full}`, A, carriesLedger: text.includes('_userEdits'), carriesOriginal: text.includes('originalValue'), oldNameLeaves: oldLeaves, pressure: page.pressureSentence });
+    }
+  }
+  // K. ODD NEW NAMES
+  for (const B of ['  Spaced Name  ', 'A$&B $1 $$', 'Na(me', 'X (a (b))', 'Anna (the) (two)', 'Bad', A.toLowerCase(), A, '', '   ', 'Q'.repeat(300), 'Line\nBreak', 'Zoë Ångström', '𝔘𝔫𝔦 Code']) {
+    open(T1); const pre = live();
+    const ok = await S().renameNPC(ai, B); const r = live(); const nameNow = r.npcs[ai].name;
+    const proseOld = countIn(r, A); const proseNew = nameNow !== A ? leaves(r).filter(([q, t]) => PROSE.test(gen(q)) && t.includes(nameNow)).length : null;
+    const okBack = ok ? await S().renameNPC(ai, A) : null; const back = live();
+    say({ scenario: 'K an odd new name', A, B: JSON.stringify(B).slice(0, 40), ok, nameNow: JSON.stringify(nameNow).slice(0, 40), oldBefore: countIn(pre, A), proseOld, proseNew, okBack, backEqual: JSON.stringify(back) === JSON.stringify(pre) });
+  }
+  // L. CANON: the rename refuses
+  {
+    open(T1); useStore.setState((s) => { s.phase = 'canon'; }); const pre = live();
+    const ok = await S().renameNPC(ai, NEW);
+    say({ scenario: 'L canon refuses', ok, unchanged: JSON.stringify(live()) === JSON.stringify(pre) });
+  }
+  // M. A LATER MENTION AND A ONE-WORD NAME: R is named the surname the generator wrote for Q's later mention, then renamed
+  {
+    open(T2); const pre = live();
+    const q = pre.npcs.find((n) => n.name === 'Eirik Ragnarsson'); const ri = pre.npcs.findIndex((n) => n.name !== 'Eirik Ragnarsson' && !leaves(pre).some(([p, t]) => PROSE.test(gen(p)) && t.includes('Ragnarsson too') && t.includes(n.name)));
+    const lineOf = (rec) => leaves(rec).filter(([p, t]) => PROSE.test(gen(p)) && /hold on \S+( \S+)? too/.test(t) && (t.includes('Brynjar Eriksson'))).map(([p, t]) => `${p}: ${t}`);
+    const l0 = lineOf(pre);
+    const ok1 = await S().renameNPC(ri, 'Ragnarsson'); const r1 = live(); const l1 = lineOf(r1);
+    const ok2 = await S().renameNPC(ri, 'Bjorn Halvard'); const r2 = live(); const l2 = lineOf(r2);
+    say({ scenario: 'M a one-word name that is another person\'s later mention', Q: q?.name, R: pre.npcs[ri]?.name, ok1, ok2, before: l0, afterNamingR: l1, afterRenamingR: l2 });
+  }
+  // N. A COMMON WORD AS A NAME: R is named a word the generator opens sentences with, then renamed
+  for (const word of ['Someone', 'Half', 'Each', 'Neither']) {
+    open(T1); const pre = live();
+    const had = leaves(pre).filter(([q, t]) => PROSE.test(gen(q)) && ww(word).test(t)).length;
+    await S().renameNPC(ai, word); const r1 = live();
+    await S().renameNPC(ai, NEW); const r2 = live();
+    const hit = diff(r1, r2).filter(([q, t]) => PROSE.test(gen(q)) && leaves(pre).some(([q0, t0]) => q0 === q && ww(word).test(t0)));
+    say({ scenario: 'N a common word as a name, then renamed', word, sentencesHoldingTheWordAtBirth: had, ofThemRewritten: hit.length, ex: show(hit, 2) });
+  }
+}, 900000);

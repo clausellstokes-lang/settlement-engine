@@ -1,0 +1,48 @@
+// READER 124d: the measure's tables. usage: node analyze-measure.mjs <dir> <tag>   (reads m-<tag>-{C,V}-{all,special}.jsonl)
+import { readFileSync, existsSync } from 'node:fs';
+const [dir, tag] = process.argv.slice(2);
+const read = (f) => (existsSync(f) ? readFileSync(f, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
+const out = {};
+for (const K of ['C', 'V']) {
+  const all = read(`${dir}/m-${tag}-${K}-all.jsonl`); const special = read(`${dir}/m-${tag}-${K}-special.jsonl`);
+  for (const [name, rows] of [['all', all], ['special', special], ['both', [...all, ...special]]]) {
+    const P = rows.flatMap((r) => r.people.map((p) => ({ ...p, seed: r.seed })));
+    const sum = (k, Q = P) => Q.reduce((a, p) => a + (p[k] || 0), 0);
+    const n = (f, Q = P) => Q.filter(f).length;
+    const B = P.filter((p) => p.bracketed);
+    const o = {
+      towns: rows.length, townsWithPeople: rows.filter((r) => r.n > 0).length, hydrateNotBorn: rows.filter((r) => r.hydrateEqualsBorn === false).length, newNameAlreadyThere: rows.filter((r) => r.newNameAlreadyThere).length,
+      renamed: P.length, notOk: n((p) => !p.ok), bracketed: B.length, epithet: n((p) => / the (Elder|Eldest|Younger)/.test(p.name)), twinsAtBirth: n((p) => p.twins > 1), oneWordNames: n((p) => !/\s/.test(p.name)),
+      savedNotLive: n((p) => !p.savedEqLive), shapeChanged: n((p) => !p.sameShape),
+      changedKey: sum('changedKey'), changedProse: sum('changedProse'), changedOutside: sum('changedOutside'),
+      fullBefore: sum('fullBefore'), fullAfter: sum('fullAfter'), fullAfterProse: sum('fullAfterProse'), fullAfterExempt: sum('fullAfterExempt'), fullAfterElse: sum('fullAfterElse'),
+      strippedBefore: sum('strippedBefore', B), strippedAfter: sum('strippedAfter', B),
+      keyedMineBareBefore: sum('keyedMineBareBefore', B), keyedMineBareAfter: sum('keyedMineBareAfter', B),
+      keyedOther: sum('keyedOther'), keyedOtherChanged: sum('keyedOtherChanged'),
+      othersMovedPeople: n((p) => p.othersMoved > 0), otherKeysMoved: n((p) => p.otherKeysUnmoved === false),
+      thirdParty: sum('thirdParty'),
+      laterMentionBefore: sum('partialBefore'), laterMentionAfter: sum('partialAfter'), peopleWithResidue: n((p) => p.partialAfter > 0), townsWithResidue: new Set(P.filter((p) => p.partialAfter > 0).map((p) => p.seed)).size,
+      l0: sum('l0', B), l0EdgeMine: sum('l0EdgeMine', B), l0EdgeMineOnly: sum('l0EdgeMineOnly', B), bracketedSharingBase: n((p) => p.shareBase > 0, B),
+      backNotEqual: n((p) => !p.backEqual), backNotOk: n((p) => !p.okBack),
+      dmHomes: sum('dmHomes'), dmTook: sum('dmTook'), dmKept: sum('dmKept'), dmKeptSaved: sum('dmKeptSaved'), dmOrigFollows: sum('dmOrigFollows'), dmRevertNew: sum('dmRevertEqualsPlainRename'), dmRevertNotWhole: n((p) => p.dmHomes > 0 && p.dmRevertWhole === false),
+    };
+    out[`${K}-${name}`] = o;
+    if (name === 'both') {
+      o.ex = {
+        fullAfterProse: P.filter((p) => p.fullAfterProseEx).slice(0, 3).map((p) => `${p.seed} ${p.name}: ${p.fullAfterProseEx[0]}`),
+        fullAfterElsePaths: [...new Set(P.flatMap((p) => p.fullAfterElseEx || []))].slice(0, 12),
+        undeclaredBefore: [...new Set(P.flatMap((p) => p.fullBeforeUndeclared || []))].slice(0, 12),
+        changedOutside: P.filter((p) => p.changedOutsideEx).slice(0, 3).map((p) => `${p.seed} ${p.name}: ${p.changedOutsideEx[0]}`),
+        othersMoved: P.filter((p) => p.othersEx).slice(0, 3).map((p) => `${p.seed} ${p.name}: ${p.othersEx[0]}`),
+        thirdParty: P.filter((p) => p.thirdEx).slice(0, 4).map((p) => `${p.seed} ${p.name}: ${p.thirdEx[0]}`),
+        keyedOther: P.filter((p) => p.keyedOtherEx).slice(0, 4).map((p) => `${p.seed} ${p.name}: ${p.keyedOtherEx[0]}`),
+        back: P.filter((p) => !p.backEqual).slice(0, 6).map((p) => `${p.seed} ${p.name}: ${p.backDiff} (${p.backDiffCount})`),
+        l0: P.filter((p) => p.l0Ex).slice(0, 3).map((p) => `${p.seed} ${p.name}: ${p.l0Ex[0]}`),
+        strippedLeft: P.filter((p) => p.strippedAfter > 0).slice(0, 3).map((p) => `${p.seed} ${p.name}`),
+        keyedBareLeft: P.filter((p) => p.keyedMineBareAfter > 0).slice(0, 3).map((p) => `${p.seed} ${p.name}`),
+        dmNotKept: P.filter((p) => p.dmHomes > 0 && (p.dmKept !== p.dmHomes || p.dmKeptSaved !== p.dmHomes || p.dmOrigFollows !== p.dmHomes || p.dmRevertEqualsPlainRename !== p.dmHomes)).slice(0, 4).map((p) => `${p.seed} ${p.name}: homes ${p.dmHomes} kept ${p.dmKept} saved ${p.dmKeptSaved} orig ${p.dmOrigFollows} revert ${p.dmRevertEqualsPlainRename}`),
+      };
+    }
+  }
+}
+console.log(JSON.stringify(out, null, 1));

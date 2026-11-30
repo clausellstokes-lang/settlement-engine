@@ -1,0 +1,110 @@
+/** @vitest-environment jsdom */
+// READER 124d PROBE 5 (the hazards, second part): through the REAL store. Each scenario has its OWN save id and waits for the
+// AI copy's queue at its end, so no scenario's late AI write lands on another's save (probe 4's row F1 was so spoiled).
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { normalizeSettlement } from '../../src/domain/normalizeSettlement.js';
+import { scrubImportedConfig, scrubImportedTreasury, scrubGalleryImportLivingContent, scrubImportedEditState, scrubGalleryImportOwnerMark } from '../../src/lib/importScrub.js';
+import { ensureNormalizeLoaded, prepareSettlementEntry } from '../../src/lib/accountImport.js';
+
+const NEW = 'Odalric Venn';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const W = '[\\p{L}\\p{N}\\p{M}_]';
+const ww = (n, f = 'u') => new RegExp(`(?<!${W})${esc(n)}(?!${W})`, f);
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+const PROSE = /^\.(npcs\[\]\.(goal\.(short|long)|secret\.(what|stakes))|relationships\[\]\.(description|tension)|prominentRelationship\.(full|phrasing|tension)|pressureSentence)$/;
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const S = () => useStore.getState();
+let SAVE = 'save-0'; let seq = 0;
+const live = () => clone(S().settlement);
+const row = () => clone(S().savedSettlements.find((x) => x.id === SAVE));
+function open(rec, extra = {}) {
+  seq += 1; SAVE = `save-r124d-${seq}`;
+  const entry = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', ...extra };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  S().hydrateFromSave(entry);
+}
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+const diff = (a, b) => { const la = leaves(a), lb = leaves(b); if (la.length !== lb.length) return [['<shape>', String(la.length), String(lb.length)]]; return la.map(([q, t], k) => (lb[k][1] !== t || lb[k][0] !== q ? [q, t, lb[k][1]] : null)).filter(Boolean); };
+const show = (d, n = 4) => d.slice(0, n).map(([q, t, u]) => `${q}: ${String(t).slice(0, 160)} => ${String(u).slice(0, 190)}`);
+const countIn = (rec, name, re = PROSE) => leaves(rec).filter(([q, t]) => re.test(gen(q)) && ww(name).test(t)).length;
+const idx = (rec, name) => (rec.npcs || []).findIndex((n) => n.name === name);
+
+it('hazards2', async () => {
+  await loadGenerationLawPayloads(); await ensureNormalizeLoaded();
+  const planV = JSON.parse(readFileSync(process.env.PLANV, 'utf8')); const planC = JSON.parse(readFileSync(process.env.PLANC, 'utf8'));
+  const bornOf = (plan, i) => generateSettlementPipeline(birthConfig(plan[i].config), null, { seed: plan[i].seed, customContent: {} });
+  const T1 = bornOf(planV, 399); const T2 = bornOf(planC, 87); const T3 = bornOf(planC, 452); const T4 = bornOf(planC, 289);
+  const mostNamed = (t) => (t.npcs || []).map((n) => [n.name, countIn(t, n.name)]).filter(([n]) => !BR.test(n)).sort((a, b) => b[1] - a[1])[0][0];
+  const A = mostNamed(T1); const ai = idx(T1, A);
+
+  // F. THE AI COPY AND THE DM's NOTES, each from its own save
+  for (const B of [NEW, `${A} (the elder)`, `Old ${A}`, `Sir ${A} (the elder)`]) {
+    const aiData = { narrativeMode: 'narrated', aiSettlement: { overview: `${A}'s town. ${A} rules it.`, npcs: [{ name: A, blurb: `${A}'s ledger is kept by ${A}.` }] }, aiDailyLife: { morning: `${A} walks the wall.` },
+      dossierNotes: { dmNotes: `${A} is the twist. ${A}'s secret is mine.`, aiGuidance: `Never kill ${A}.` }, chronicle: [{ summaryText: `${A} was crowned.` }] };
+    open(T1, { aiData });
+    const ok = await S().renameNPC(ai, B); await settle();
+    const got = row().aiData;
+    say({ scenario: 'F the AI copy and the DM notes', A, B, ok, aiSettlement: got.aiSettlement, aiDailyLife: got.aiDailyLife, notesKept: JSON.stringify(got.dossierNotes) === JSON.stringify(aiData.dossierNotes), chronicleKept: JSON.stringify(got.chronicle) === JSON.stringify(aiData.chronicle) });
+  }
+  // M. A LATER MENTION AND A ONE-WORD NAME (dp-thorp-87: "... and now has a hold on Ragnarsson too.")
+  {
+    open(T2); const pre = live();
+    const ri = pre.npcs.findIndex((n) => n.name !== 'Eirik Ragnarsson' && n.name !== 'Brynjar Eriksson');
+    const lineOf = (rec) => leaves(rec).filter(([p, t]) => PROSE.test(gen(p)) && /now has a hold on/.test(t) && t.includes('Brynjar Eriksson')).map(([p, t]) => `${p}: ${t}`);
+    const l0 = lineOf(pre);
+    const ok1 = await S().renameNPC(ri, 'Ragnarsson'); const l1 = lineOf(live());
+    const ok2 = await S().renameNPC(ri, 'Bjorn Halvard'); const l2 = lineOf(live());
+    await settle();
+    say({ scenario: 'M a one-word name that is another person\'s later mention', R: pre.npcs[ri]?.name, people: pre.npcs.map((n) => n.name), ok1, ok2, before: l0, afterNamingR: l1, afterRenamingR: l2 });
+  }
+  // O. THE GALLERY ROAD: an edited record, shared (the public projection), imported (the gallery import's own scrub chain,
+  // store/galleryImportSettlement.js), opened by the importer, and a person renamed there
+  for (const full of [false, true]) {
+    open(T1); const typed = `${A} is mine, says the DM.`; const k = (ai + 1) % T1.npcs.length; const typedSecret = `${A} did it, says the DM.`;
+    S().applyUserEditAction('settlement', -1, 'pressureSentence', typed);
+    S().applyUserEditAction('npc', k, 'secret.what', typedSecret);
+    const mine = live(); await settle();
+    const src = toPublicSafe(mine, { full });
+    const imported = scrubGalleryImportOwnerMark(scrubImportedEditState(scrubGalleryImportLivingContent(scrubImportedTreasury(normalizeSettlement({ ...src, neighbourNetwork: [], neighborRelationship: null, interSettlementRelationships: [], _seed: undefined, config: scrubImportedConfig(src.config), importedFrom: { slug: 'x', sourceName: src.name, importedAt: '2026-11-30T00:00:00.000Z' } })))));
+    const carried = { pressure: imported.pressureSentence === typed, rootLedger: !!imported._userEdits?.pressureSentence, people: (imported.npcs || []).length, secretCarried: (imported.npcs || []).some((n) => n?.secret?.what === typedSecret), npcLedger: (imported.npcs || []).some((n) => n?._userEdits) };
+    open(imported);
+    const j = idx(live(), A);
+    const ok = j >= 0 ? await S().renameNPC(j, NEW) : null; const r = live(); await settle();
+    say({ scenario: `O the gallery road (share full=${full}, import, rename)`, A, carried, ok, pressureAfter: r.pressureSentence, typedKept: r.pressureSentence === typed, typedRewritten: r.pressureSentence === typed.split(A).join(NEW) });
+  }
+  // P. THE ACCOUNT IMPORT (the owner's own export file): the ledger, and a rename after it
+  {
+    open(T1); const typed = `${A} is mine, says the DM.`; const k = (ai + 1) % T1.npcs.length; const typedSecret = `${A} did it, says the DM.`;
+    S().applyUserEditAction('settlement', -1, 'pressureSentence', typed);
+    S().applyUserEditAction('npc', k, 'secret.what', typedSecret);
+    const mine = live(); await settle();
+    const prepared = prepareSettlementEntry({ name: mine.name, settlement: clone(mine) }, { sourceName: 'x', importedAt: null });
+    const imp = prepared.ok ? prepared.entry.settlement : null;
+    const carried = imp ? { rootLedger: !!imp._userEdits?.pressureSentence, npcLedger: !!imp.npcs?.[k]?._userEdits?.['secret.what'], pressure: imp.pressureSentence === typed, secret: imp.npcs?.[k]?.secret?.what === typedSecret } : null;
+    if (imp) { open(imp); const j = idx(live(), A); await S().renameNPC(j, NEW); }
+    const r = live(); await settle();
+    say({ scenario: 'P the account import, then a rename', A, prepared: prepared.ok, reason: prepared.reason || null, carried, typedKept: r.pressureSentence === typed && r.npcs?.[k]?.secret?.what === typedSecret, originalsFollow: !ww(A).test(String(r._userEdits?.pressureSentence?.originalValue)) && !ww(A).test(String(r.npcs?.[k]?._userEdits?.['secret.what']?.originalValue)) });
+  }
+  // Q. THE DM REMOVES THE BRACKET from one of two people of one base, then renames that person
+  for (const [T, drop, keep] of [[T3, 'Masao Deng (the brewer)', 'Masao Deng (the warehouse factor)'], [T3, 'Masao Deng (the warehouse factor)', 'Masao Deng (the brewer)'], [T4, 'Fang Sun (the stable keeper)', 'Fang Sun (the dairy farmer)']]) {
+    open(T); const pre = live(); const di = idx(pre, drop); const keepP = pre.npcs.find((n) => n.name === keep); const base = BR.exec(drop)[1]; const keepStripped = `${BR.exec(keep)[1]} ${BR.exec(keep)[2]}'s`;
+    const keyedToKeep = (rec) => rec.npcs.flatMap((n) => ['short', 'long'].filter((w) => n.goal?.intent?.[w]?.target?.kind === 'npc' && n.goal.intent[w].target.id === keepP.id).map((w) => `${n.name}.${w}: ${n.goal[w]}`));
+    const strippedOfKeep = (rec) => leaves(rec).filter(([, t]) => t.includes(keepStripped)).length;
+    const ok1 = await S().renameNPC(di, base); const r1 = live();
+    const ok2 = await S().renameNPC(di, NEW); const r2 = live(); await settle();
+    const g0 = keyedToKeep(pre); const g1 = keyedToKeep(r1); const g2 = keyedToKeep(r2);
+    const newStripped = `${NEW} ${BR.exec(keep)[2]}'s`;
+    say({ scenario: 'Q a bracket removed from one of two people of one base, then that person renamed', town: T.name, drop, keep, ok1, ok2, keepNameKept: r2.npcs.some((n) => n.name === keep),
+      goalsKeyedToTheOther: { before: g0.length, movedByTheBracketRemoval: g0.filter((x, n) => x !== g1[n]).length, movedByTheRename: g1.filter((x, n) => x !== g2[n]).length, ex: g1.map((x, n) => (x !== g2[n] ? `${x} => ${g2[n]}` : null)).filter(Boolean).slice(0, 2) },
+      strippedPossessiveOfTheOther: [strippedOfKeep(pre), strippedOfKeep(r1), strippedOfKeep(r2)], theOtherUnderTheNewName: leaves(r2).filter(([, t]) => t.includes(newStripped)).map(([q, t]) => `${q}: ${t.slice(0, 200)}`).slice(0, 2) });
+  }
+}, 900000);

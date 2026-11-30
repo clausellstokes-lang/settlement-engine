@@ -1,0 +1,55 @@
+/** @vitest-environment jsdom */
+// READER 124d PROBE 1 (namesake): THROUGH THE REAL STORE's renameNPC. On births of plan-C / plan-V, every person whose full
+// name is the BARE BASE of another, bracketed person ("Pradeep Kapur" beside "Pradeep Kapur (the militia captain)") is renamed
+// alone. The oracle is independent of the text: a goal's keyed intent (`goal.intent[w].target` {kind:'npc', id}) and an edge's
+// ends say who a sentence is about. Counted: the namesake's stripped possessive before/after; goals keyed BY ID to the
+// namesake that changed; every other changed sentence leaf.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+const NEW = 'Odalric Venn';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+async function renameThroughStore(born, index, newName) {
+  const entry = { id: 'save-r124d', name: born.name, tier: born.tier, settlement: clone(born), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  useStore.getState().hydrateFromSave(entry);
+  const ok = await useStore.getState().renameNPC(index, newName);
+  return { ok, live: clone(useStore.getState().settlement), saved: clone(useStore.getState().savedSettlements.find((x) => x.id === 'save-r124d')?.settlement) };
+}
+it('namesake', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const from = Number(process.env.FROM || 0); const to = Number(process.env.TO || plan.length);
+  for (let i = from; i < to && i < plan.length; i += 1) {
+    const row = plan[i];
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const npcs = born.npcs || [];
+    const names = npcs.map((n) => String(n?.name || ''));
+    const out = { seed: row.seed, people: names.length, bracketed: names.filter((n) => BR.test(n)).length, cases: [] };
+    for (let pi = 0; pi < npcs.length; pi += 1) {
+      const A = names[pi]; if (!A || BR.test(A)) continue;
+      const mates = npcs.filter((q, qi) => qi !== pi && BR.test(names[qi]) && BR.exec(names[qi])[1] === A);
+      if (!mates.length) continue;
+      const { ok, live } = await renameThroughStore(born, pi, NEW);
+      const b = leaves(born); const a = leaves(live);
+      const changed = b.map(([p, t], k) => (a[k] && a[k][0] === p && a[k][1] !== t ? [p, t, a[k][1]] : null)).filter(Boolean);
+      const c = { who: A, id: npcs[pi].id, ok, mates: mates.map((q) => q.name), changed: changed.length, wrongGoals: [], wrongStripped: [], otherChanged: [] };
+      for (const q of mates) {
+        const stripped = `${BR.exec(q.name)[1]} ${BR.exec(q.name)[2]}'s`;
+        const sb = b.filter(([, t]) => t.includes(stripped)).length; const sa = a.filter(([, t]) => t.includes(stripped)).length;
+        if (sb !== sa) c.wrongStripped.push({ mate: q.name, before: sb, after: sa, ex: changed.filter(([, t]) => t.includes(stripped)).slice(0, 2).map(([p, t, u]) => `${p}: ${t.slice(0, 150)} => ${u.slice(0, 150)}`) });
+      }
+      const mateIds = new Set(mates.map((q) => q.id));
+      npcs.forEach((n, ni) => { for (const w of ['short', 'long']) { const tg = n?.goal?.intent?.[w]?.target; if (tg && tg.kind === 'npc' && mateIds.has(tg.id)) { const before = n.goal[w]; const after = live.npcs[ni]?.goal?.[w]; if (before !== after) c.wrongGoals.push({ owner: n.name, w, target: tg.id, before: String(before).slice(0, 160), after: String(after).slice(0, 160) }); } } });
+      c.keyedToSelfMoved = 0; npcs.forEach((n, ni) => { for (const w of ['short', 'long']) { const tg = n?.goal?.intent?.[w]?.target; if (tg && tg.kind === 'npc' && tg.id === npcs[pi].id && n.goal[w] !== live.npcs[ni]?.goal?.[w]) c.keyedToSelfMoved += 1; } });
+      c.otherChanged = changed.filter(([p]) => !/\.(name|npc1Name|npc2Name|npc1|npc2|holderName)$/.test(p)).slice(0, 6).map(([p, t, u]) => `${p}: ${t.slice(0, 140)} => ${u.slice(0, 140)}`);
+      out.cases.push(c);
+    }
+    appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+  }
+}, 7_200_000);

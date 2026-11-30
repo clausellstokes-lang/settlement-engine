@@ -1,0 +1,12 @@
+#!/bin/sh
+# READER 124d: the V-all shard died at its second metropolis ("Worker exited unexpectedly": one process held 126 towns). The 24
+# metropolises left (rows 756..894 by 6) are run ONE TOWN PER PROCESS, appended to the same rows file.
+WT=/home/user/w124d; OUT=/home/user/r124d/out; PL="$WT/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans"
+cd "$WT" || exit 9
+i=756
+while [ $i -le 894 ]; do
+  NODE_OPTIONS=--max-old-space-size=6144 MOD=6 RES=0 ALLRES=0 FROM=$i TO=$((i+1)) PLAN="$PL/plan-V.json" OUT="$OUT/m-tip-V-all.jsonl" npx vitest run tests/domain/zz_r124d_measure.test.js > "$OUT/m-tip-V-all-rest.log" 2>&1
+  echo "row $i exit=$?" >> "$OUT/m-tip-V-all-rest.exits"
+  i=$((i+6))
+done
+date -u > "$OUT/m-tip-V-all-rest-done.txt"

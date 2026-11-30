@@ -1,0 +1,12 @@
+#!/bin/sh
+# READER 124d: the C-all shard was stopped by this seat at 6.7 GB (the stub `vi.fn` kept every persisted record). The metropolises
+# left are run ONE TOWN PER PROCESS, appended to the same rows file. usage: run-call-rest.sh <first row>
+WT=/home/user/w124d; OUT=/home/user/r124d/out; PL="$WT/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans"
+cd "$WT" || exit 9
+i=$1
+while [ $i -le 894 ]; do
+  NODE_OPTIONS=--max-old-space-size=6144 MOD=6 RES=0 ALLRES=0 FROM=$i TO=$((i+1)) PLAN="$PL/plan-C.json" OUT="$OUT/m-tip-C-all.jsonl" npx vitest run tests/domain/zz_r124d_measure.test.js > "$OUT/m-tip-C-all-rest.log" 2>&1
+  echo "row $i exit=$?" >> "$OUT/m-tip-C-all-rest.exits"
+  i=$((i+6))
+done
+date -u > "$OUT/m-tip-C-all-rest-done.txt"

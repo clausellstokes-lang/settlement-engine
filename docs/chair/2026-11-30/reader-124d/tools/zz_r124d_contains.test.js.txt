@@ -1,0 +1,47 @@
+/** @vitest-environment jsdom */
+// READER 124d PROBE 3 (the new name HOLDS the old one): through the real store's renameNPC, on a born town. A DM adds a
+// title, a number or a qualifier to a person's name ("Minghao Ma" -> "Old Minghao Ma", "Minghao Ma II", "Minghao Ma (the
+// priest)"). Recorded: every changed sentence leaf, and whether the new name is written ONCE.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+const SAVE = 'save-r124d';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+function open(born) {
+  const entry = { id: SAVE, name: born.name, tier: born.tier, settlement: clone(born), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  useStore.getState().hydrateFromSave(entry);
+}
+const live = () => clone(useStore.getState().settlement);
+it('contains', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+  for (const i of String(process.env.ROWS).split(',').map(Number)) {
+    const row = plan[i];
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const names = (born.npcs || []).map((n) => String(n.name));
+    for (let pi = 0; pi < names.length; pi += 1) {
+      const A = names[pi]; if (/\(/.test(A)) continue;
+      for (const make of [(a) => `Old ${a}`, (a) => `${a} II`, (a) => `${a} (the elder)`, (a) => `Sir ${a} (the elder)`]) {
+        const B = make(A);
+        open(born); const pre = leaves(live());
+        const ok = await useStore.getState().renameNPC(pi, B);
+        const post = leaves(live());
+        const changed = pre.map(([q, t], k) => (post[k][1] !== t ? [q, t, post[k][1]] : null)).filter(Boolean);
+        // the expected text of a leaf: every whole-word old name -> the new name, once (the possessive of a bracketed new name stripped)
+        const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const m = /^(.*\S)\s*\(([^()]+)\)$/.exec(B);
+        const once = (t) => { let x = t; if (m) x = x.replace(new RegExp(`(?<![\\p{L}\\p{N}\\p{M}_])${esc(A)}'s(?![\\p{L}\\p{N}\\p{M}_])`, 'gu'), () => ''); x = x.replace(new RegExp(`(?<![\\p{L}\\p{N}\\p{M}_])${esc(A)}(?![\\p{L}\\p{N}\\p{M}_])`, 'gu'), () => B); return m ? x.split('').join(`${m[1]} ${m[2]}'s`) : x; };
+        const wrong = changed.filter(([q, t, u]) => !/\.(name|npc1Name|npc2Name|npc1|npc2|holderName)$/.test(q) && u !== once(t));
+        const back = await useStore.getState().renameNPC(pi, A);
+        const backEqual = JSON.stringify(leaves(live())) === JSON.stringify(pre);
+        say({ seed: row.seed, A, B, ok, changed: changed.length, wrong: wrong.length, wrongEx: wrong.slice(0, 2).map(([q, t, u]) => `${q}: ${t.slice(0, 130)} => ${u.slice(0, 170)}`), back, backEqual });
+      }
+    }
+  }
+}, 600000);

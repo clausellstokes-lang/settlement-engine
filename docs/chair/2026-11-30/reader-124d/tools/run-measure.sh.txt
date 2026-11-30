@@ -1,0 +1,13 @@
+#!/bin/sh
+# READER 124d: the measure, ONE run of three processes (C all / V all / the special people of the other towns), each town once.
+# usage: run-measure.sh <worktree> <tag>
+WT="$1"; TAG="$2"; OUT=/home/user/r124d/out; PL="$WT/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans"
+cd "$WT" || exit 9
+cp /home/user/r124d/probes/zz_r124d_measure.test.js tests/domain/zz_r124d_measure.test.js
+rm -f "$OUT/m-$TAG-"*.jsonl
+( MOD=6 RES=0 ALLRES=0 PLAN="$PL/plan-C.json" OUT="$OUT/m-$TAG-C-all.jsonl" npx vitest run tests/domain/zz_r124d_measure.test.js > "$OUT/m-$TAG-C-all.log" 2>&1; echo "exit=$?" >> "$OUT/m-$TAG-C-all.log" ) &
+( MOD=6 RES=0 ALLRES=0 PLAN="$PL/plan-V.json" OUT="$OUT/m-$TAG-V-all.jsonl" npx vitest run tests/domain/zz_r124d_measure.test.js > "$OUT/m-$TAG-V-all.log" 2>&1; echo "exit=$?" >> "$OUT/m-$TAG-V-all.log" ) &
+( MOD=6 RES=1,2,3,4,5 ALLRES=99 PLAN="$PL/plan-C.json" OUT="$OUT/m-$TAG-C-special.jsonl" npx vitest run tests/domain/zz_r124d_measure.test.js > "$OUT/m-$TAG-C-special.log" 2>&1; echo "exit=$?" >> "$OUT/m-$TAG-C-special.log"
+  MOD=6 RES=1,2,3,4,5 ALLRES=99 PLAN="$PL/plan-V.json" OUT="$OUT/m-$TAG-V-special.jsonl" npx vitest run tests/domain/zz_r124d_measure.test.js > "$OUT/m-$TAG-V-special.log" 2>&1; echo "exit=$?" >> "$OUT/m-$TAG-V-special.log" ) &
+wait
+date -u > "$OUT/m-$TAG-done.txt"
