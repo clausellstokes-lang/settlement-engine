@@ -114,3 +114,14 @@ Each seat's start prompt is its session's first message (`list_events` on the se
   and effort per seat to the chair, Fable included, as his word of 2026-11-08 18:01 did: the chair and the independent
   readers on Fable 5.2 (the judgment roles), builders on Opus 5.5 at high, shards on Sonnet. The standard's text on the line
   gains this as a fourth amendment in the next landing's docs commit. Vetoable; told to the owner.
+
+## THE CHECK-IN AT 08:59 UTC on 2026-11-30
+| lane | tip on origin | state |
+|---|---|---|
+| VOICES | 184377a9b | built; the builder holds; READER VOICES 4 (notes e75839d52) on the delta and the FINAL |
+| 124b | f269bc78a | RENAME-BUILD 4 seated, tools rebuilt, R4 at the tip running |
+| READER 124b 2 | (941789f10) | **SEATED 08:59 UTC**, session_01FbPLbce5jC5Dd5jiuybrPp, fable-5-2 max: judges the code at 3095329bd now, the LAND TIP's delta after. RULED: R4's V remainder at b0df67792 is not wanted; its own R4 sample instead |
+| 124d | 1d758f5d4 | first paint +597 B raw at the tip (inside the 1,500 signed); tests/build the line's 13; gates and READER 124c's four items next |
+| 128 | 173b9a42f | UNIT-PROOFS.md opened; the base measure running; 128b after U1, U2, U4 |
+| 127 | 7f9b63278 | the census running; false hits corrected (Lent, Mother) |
+| LEAK | local 7ff6a2479 (NOT pushed) | **THIS SESSION's CHECK ALLOWED THE COMMITS** (T-3's reading held): unit 6 (+ the dead roster arm), 6c, 7a committed, each with its census door; the measure and OWNER-REQUEST.md next |
