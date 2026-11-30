@@ -402,6 +402,56 @@ describe('(i3) the guard reaches every key the writer can emit', () => {
   });
 });
 
+// (i4) ONE WRITER (READER 124b's stopper (1) on b0df67792; the chair's ruling of 04:50 UTC on 2026-11-30): kind keys were written
+// at TWO sites, facts/powerKind.js :: kindFromName and factionRename.js (kind.dmGuild, kind.dmThievesGuild), and (i3) read the
+// first alone, so the reader's plant P4 at the second (`if (kind && kind.occupier) kind.occupiedBy = 'occupier'`) passed and
+// travelled. Every assignment to a kind key in src (`kind.<key> =`, `.kind.<key> =`, `kind[...] =`) must stand inside the ONE
+// declared writer, kindFromName; anywhere else reds.
+import { readdirSync, statSync } from 'node:fs';
+
+/** The declared writer(s) of kind keys: file and function. */
+const KIND_WRITERS = Object.freeze([{ file: 'src/domain/facts/powerKind.js', fn: 'export function kindFromName(' }]);
+/** Every kind-key assignment in a source text, by line, outside the declared writer's body. @param {string} rel @param {string} source */
+function strayKindWrites(rel, source) {
+  const code = codeOnly(source);
+  /** @type {Array<[number, number]>} */ const spans = [];
+  for (const w of KIND_WRITERS.filter((x) => x.file === rel)) {
+    const at = code.indexOf(w.fn);
+    if (at >= 0) spans.push([at, code.indexOf('\n}', at)]);
+  }
+  /** @type {string[]} */ const out = [];
+  for (const m of code.matchAll(/(?<![\w$])kind\s*(?:\.\s*[A-Za-z_$][\w$]*|\[[^\]]*\])\s*(?:[-+*/%&|^]|\?\?|&&|\|\|)?=(?!=)/g)) {
+    const i = /** @type {number} */ (m.index);
+    if (spans.some(([s, e]) => i > s && i < e)) continue;
+    out.push(`${rel}:${code.slice(0, i).split('\n').length}`);
+  }
+  return out;
+}
+/** @param {string} dir @param {string[]} [acc] @returns {string[]} */
+const sourcesUnder = (dir, acc = []) => {
+  for (const e of readdirSync(dir)) { const p = `${dir}/${e}`; if (statSync(p).isDirectory()) sourcesUnder(p, acc); else if (/\.(js|jsx|mjs)$/.test(e)) acc.push(p); }
+  return acc;
+};
+
+describe('(i4) one writer writes every kind key', () => {
+  const ROOT = new URL('../../', import.meta.url).pathname;
+  const FILES = sourcesUnder(`${ROOT}src`).map((p) => p.slice(ROOT.length));
+  test('no assignment to a kind key in src stands outside facts/powerKind.js :: kindFromName', () => {
+    expect(FILES.length, 'the scan reads src (not vacuous)').toBeGreaterThan(500);
+    const writer = readFileSync(`${ROOT}src/domain/facts/powerKind.js`, 'utf8');
+    expect(strayKindWrites('src/domain/facts/powerKind.js', writer.replace('export function kindFromName(', 'export function notTheWriter(')).length, 'the writer\'s own writes are seen (not vacuous)').toBeGreaterThan(10);
+    expect(FILES.flatMap((rel) => strayKindWrites(rel, readFileSync(`${ROOT}${rel}`, 'utf8')))).toEqual([]);
+  });
+  test('the scan can fail: READER 124b\'s plant P4 in factionRename.js and a computed write are seen', () => {
+    const rel = 'src/domain/factionRename.js';
+    const SOURCE = readFileSync(`${ROOT}${rel}`, 'utf8');
+    const planted = SOURCE.replace('    if (kind) record.kind = kind;', "    if (kind && kind.occupier) kind.occupiedBy = 'occupier';\n    if (kind) record.kind = kind;");
+    expect(planted, 'the plant landed').not.toBe(SOURCE);
+    expect(strayKindWrites(rel, planted).length).toBeGreaterThan(0);
+    expect(strayKindWrites(rel, `${SOURCE}\nconst kind = {}; kind[String(1)] = true;\n`).length).toBeGreaterThan(0);
+  });
+});
+
 // ── (j) THE CRISIS FACE NEVER SERVES THE BORN NAME (the chair's ruling K3-2 (7), 04:18 UTC, as ruled again at 05:34 UTC on
 // 2026-11-29, on K3-2-7-MEASURE.md): the face's POSITIONS in the faces table are keyed by power names ([6,8,22] is Quarantine
 // Council's alone), so a served `kind.face` gave a renamed stress power's born name away. The positions are stored as
