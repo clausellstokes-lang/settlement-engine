@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""joinmeasure.py: the voices' measures on the tip and on the join (mj-{tip,join}-{C,V}.jsonl from planProbeJ), and the owner's
+sample of sixty quotes as they print on the join, drawn by a fixed rule (see SAMPLE below). Prints markdown."""
+import json, collections, hashlib
+P = '/tmp/claude-0/sp/probe'
+def load(t, c): return [json.loads(l) for l in open(f'{P}/mj-{t}-{c}.jsonl')]
+def qmap(r): return {q['k']: q for q in r.get('quotes', [])}
+def moved(a, b):
+    towns = quotes = speakers = 0
+    for x, y in zip(a, b):
+        assert x['seed'] == y['seed']
+        qa, qb = qmap(x), qmap(y)
+        d = [k for k in set(qa) | set(qb) if (qa.get(k) or {}).get('lineId') != (qb.get(k) or {}).get('lineId') or (qa.get(k) or {}).get('sp') != (qb.get(k) or {}).get('sp')]
+        sp = [k for k in set(x['speakers']) | set(y['speakers']) if x['speakers'].get(k) != y['speakers'].get(k)]
+        if d or sp: towns += 1
+        quotes += len(d); speakers += len(sp)
+    return towns, quotes, speakers
+def tot(rows, f): return sum(f(r) for r in rows)
+def later(rows): return tot(rows, lambda r: sum(1 for d in r['draws'] if d['chosen'] and d['minTier'] is not None and d['chosen']['tier'] > d['minTier'] and d['outcome'] in ('quote', 'quote:floor')))
+def twotemper(rows):
+    n = 0
+    for r in rows:
+        by = collections.defaultdict(list)
+        for q in r['quotes']: by[q['tab']].append(q['temper'])
+        n += sum(1 for l in by.values() if len(l) != len(set(l)))
+    return n
+def top(rows, n=3):
+    c = collections.Counter()
+    for r in rows:
+        for t in set(q['text'] for q in r['quotes']): c[t] += 1
+    return c.most_common(n)
+def persontop(rows):
+    pk = [q['lineId'] for r in rows for q in r['quotes'] if q['k'].startswith('person:')]
+    (l, n), = collections.Counter(pk).most_common(1)
+    return f'{l} {n} ({100*n/len(pk):.1f}% of {len(pk)})'
+def secure5(rows):
+    ss = [q['lineId'] for r in rows for q in r['quotes'] if q['lineId'].startswith('SAID.power.seat-secure.')]
+    return f"{ss.count('SAID.power.seat-secure.5')} of {len(ss)}"
+data = {(t, c): load(t, c) for t in ('tip', 'join') for c in 'CV'}
+for k, rows in data.items(): assert len(rows) == 900 and not any('error' in r for r in rows), k
+M = [
+    ('errors', lambda R: tot(R, lambda r: 'error' in r)),
+    ('quotes', lambda R: tot(R, lambda r: len(r['quotes']))),
+    ('cards `no-line`', lambda R: tot(R, lambda r: sum(o == 'no-line' for o in r['outcome'].values()))),
+    ('cards `no-speaker`', lambda R: tot(R, lambda r: sum(o == 'no-speaker' for o in r['outcome'].values()))),
+    ('liar quotes (pages)', lambda R: tot(R, lambda r: sum(q['liar'] for q in r['quotes']))),
+    ('a later tier signed while a first-tier person who could speak stood unspent', later),
+    ('tabs with two quotes in one temper', twotemper),
+    ("seat-secure .5's share of the secure seat's quotes", secure5),
+    ("the person kind's top line", persontop),
+]
+print('| measure | C tip | C join | V tip | V join |\n|---|---|---|---|---|')
+for name, f in M:
+    print(f"| {name} | {f(data[('tip','C')])} | {f(data[('join','C')])} | {f(data[('tip','V')])} | {f(data[('join','V')])} |")
+for c in 'CV':
+    print(f"| moved tip -> join, {c} (towns, quotes, speakers) | {moved(data[('tip', c)], data[('join', c)])} |")
+print()
+for t in ('tip', 'join'):
+    for c in 'CV':
+        print(f'- the most-printed sentences, {c} {t} (towns that print it): ' + '; '.join(f'"{s}" {n}' for s, n in top(data[(t, c)])))
+# SAMPLE: on the join, every quote of C and of V ranked by sha256("owner-sample-60::<corpus>::<seed>::<card key>"); taken in
+# that order, at most one quote a town, until thirty of each corpus; printed in the order drawn
+print('\n## THE OWNER\'S SAMPLE: sixty quotes as they print on the join\n')
+print('| # | town | card (kind, tab) | the quote | signed | line |\n|---|---|---|---|---|---|')
+i = 0
+for c in 'CV':
+    pool = []
+    for r in data[('join', c)]:
+        labels = {x['k']: x['label'] for x in r['cards']}
+        for q in r['quotes']:
+            h = hashlib.sha256(f"owner-sample-60::{c}::{r['seed']}::{q['k']}".encode()).hexdigest()
+            pool.append((h, r['seed'], q, labels.get(q['k'], '')))
+    pool.sort(key=lambda x: x[0])
+    seen = set(); n = 0
+    for h, seed, q, label in pool:
+        if seed in seen: continue
+        seen.add(seed); n += 1; i += 1
+        kind = q['k'].split(':')[0]
+        who = f"{q['name']}, {q['role']}" if q.get('role') else q['name']
+        print(f"| {i} | {c} {seed} | {label} ({kind}, {q['tab']}) | {q['text']} | {who}{' (THE LIAR)' if q['liar'] else ''} | `{q['lineId']}` |")
+        if n == 30: break
