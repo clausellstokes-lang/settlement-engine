@@ -70,7 +70,7 @@ describe('the house label: every parenthetical form the catalogue holds', () => 
     expect(institutionHouseLabel('Gates (if walled)')).toBe('Town gates');
     expect(institutionHouseLabel('Housing (3500+ households)')).toBe('Housing');
     expect(institutionHouseLabel('Housing (75-650 households)')).toBe('Housing');
-    expect(institutionHouseLabel('Cathedral (10,000+ only)')).toBe('Cathedral');
+    expect(institutionHouseLabel('Cathedral (10,000+ only)')).toBe('Great temple'); // CULTURE-TRUE 127 (B3): no condition, no one-faith word
     expect(institutionHouseLabel('Stormwatch Keep')).toBe('Stormwatch Keep');
   });
 

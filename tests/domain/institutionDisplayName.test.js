@@ -163,9 +163,12 @@ describe('institutionDisplayName — the enumeration is pinned to the catalogue'
     const others = Object.keys(INSTITUTION_DISPLAY_NAMES).filter((k) => !isParishKey(k)).sort();
     // SW-8 RENAME-POWERS (2026-11-09, the owner's map row A12): the retired word's one institution
     // name joins the seam, "Multiple criminal factions" → "Rival gangs"; the key stays the identifier.
+    // CULTURE-TRUE 127 (the thirteenth chair's 127-2, rows B3, B4, D3): four more keys join the seam, each a house whose
+    // name is one faith's or one nation's word (the great cathedral, the friary, the two reeves); the keys stay.
     expect(others).toEqual([
       'Bakers (5-15)', 'Blacksmiths (3-10)', 'Butchers (3-8)', 'Carpenters (5-15)',
-      'Cathedral (10,000+ only)', 'Gates (if walled)', 'Mills (2-5)', 'Multiple criminal factions',
+      'Cathedral (10,000+ only)', 'Gates (if walled)', 'Great cathedral', "Lord's reeve", 'Mills (2-5)', 'Monastery or friary',
+      'Multiple criminal factions', 'Village reeve',
     ]);
     expect(institutionDisplayName('Multiple criminal factions')).toBe('Rival gangs');
     for (const key of others) expect({ key, inCatalogue: keys.has(key) }).toEqual({ key, inCatalogue: true });

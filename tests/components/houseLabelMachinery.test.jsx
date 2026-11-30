@@ -66,7 +66,7 @@ describe('the one home: institutionHouseLabel', () => {
       ['Merchant guilds (15-40)', 'Merchant guilds'],
       ['Craft guilds (100-150+)', 'Craft guilds'],
       ['Dream parlors (high magic)', 'Dream parlors'],
-      ['Cathedral (10,000+ only)', 'Cathedral'],
+      ['Cathedral (10,000+ only)', 'Great temple'], // CULTURE-TRUE 127 (B3): the condition stripped, and the one-faith word
       ['Parish churches (2-5)', 'Houses of worship'],
       ['Bowyers & fletchers (guild)', 'Bowyers & fletchers (guild)'],
       ['Resident smith (part-time)', 'Resident smith (part-time)'],
