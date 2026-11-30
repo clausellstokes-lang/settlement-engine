@@ -1,0 +1,39 @@
+# U12 TEST ARM: 115 named test files; today's tree 32 failed of 1432, wired tree 39 failed of 1432
+
+## RED ON THE WIRED TREE ONLY: 7 assertions in 4 files
+- tests/generators/people/castPowers.test.js :: the people car — the powers' people (step 3) N8 (COHERENCE-POWERS-6 item 6): the share arm names the +0 the dual-hat office's alone — a plan
+    AssertionError: expected [Function] to not throw an error but 'AssertionError: N8-control: the leade…' was thrown
+- tests/generators/people/castPowers.test.js :: the people car — the powers' people (step 3) determinism: the same seed gives the same memberships and ranks, twice
+    AssertionError: soak1k-5: the leader's office: expected 'Nagarsheth' to be 'First Magnate' // Object.is equality
+- tests/generators/people/representatives.test.js :: the people car — the representative generator (step 2) one card per face house, zero duplicates, the seat always faced, the envelope: the so
+    AssertionError: soak1k-2: npc_pawnbroker the leader's office: expected 'Calpullec' to be 'Reeve' // Object.is equality
+- tests/domain/dossier/seatHolder.test.js :: the seat over 120 generated settlements (twenty per tier, fixed seeds) every thorp and hamlet that is not a claimant vacancy seats the gover
+    AssertionError: expected [ …(9) ] to deeply equal []
+- tests/domain/seat/seatChainHolder.test.js :: 1. RED FIRST: the six kept-form transfers, through U5-STALE: every surface names the holder's person the six: each form kept, the seat passe
+    AssertionError: the six kept-form transfers — 5 of 6 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one.
+- tests/domain/seat/seatChainHolder.test.js :: 8. the tonight sheet names the old house's person by no office word after the transfer the four whose hooks list the old person: the office 
+    AssertionError: the four, the tonight sheet — 3 of 4 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one.
+- tests/domain/seat/seatChainHolder.test.js :: 9. U5-STALE, both sides by name: the hat moves off the old house's person, and stays on the office's own MOVES: u7p-town-8, Judith Weber (th
+    AssertionError: after: both his hats: expected 'the senior guild master and Burgomast…' to be 'the senior guild master and Mayor' // Object.is equality
+
+## RED ON BOTH TREES (pre-existing on today's tree; U12 cannot be read through them): 32 assertions in 18 files
+- tests/build/engineBundleReplay.test.js (3)
+- tests/generators/generationForkCensus.test.js (1)
+- tests/generators/nameHeldThroughAssembly.test.js (1)
+- tests/generators/pipelinePinnedChoosers.test.js (2)
+- tests/generators/pipelinePinnedMode.test.js (3)
+- tests/generators/powerEconomyFreshness.test.js (1)
+- tests/generators/rosterFinalUnderHeldRoster.test.js (1)
+- tests/generators/x46NpcBand.test.js (1)
+- tests/property/dmLayerGoldenIsolation.test.js (1)
+- tests/property/dossierProseManifest.test.js (3)
+- tests/property/editCorpusRatchet.test.js (3)
+- tests/property/espionageDormancyFence.test.js (1)
+- tests/property/generatorGoldenMaster.test.js (1)
+- tests/property/generatorGoldenMasterLit.test.js (3)
+- tests/property/heraldKnowledgeDeskGolden.test.js (1)
+- tests/domain/mergeLadderHeldKeys.test.js (4)
+- tests/domain/townCartographyCalibration.test.js (1)
+- tests/domain/worldFactRederive.test.js (1)
+
+## red on today's tree only: 0
