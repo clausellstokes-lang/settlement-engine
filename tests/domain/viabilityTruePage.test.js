@@ -347,12 +347,17 @@ describe('SURVEY S-B2: the solvency slots beside a place debt, and beside nothin
     const EMPTIED = ['C:dp-village-5', 'C:dp-village-13', 'V:dp-thorp-107', 'V:dp-thorp-129', 'V:dp-village-6', 'V:dp-city-2'];
     expect(EMPTIED.map((key) => { const r = slots(born(key)).rung; return [key, /^COMFORTABLE#/.test(r)]; })).toEqual(EMPTIED.map((key) => [key, true]));
   }, 240000);
+  // THE SURVEY'S JOIN (the twelfth chair's ruling of 2026-11-30 00:00 UTC): RE-POINTED under point 124's id key (52d8d175a, the line's
+  // `pickKeyOf`: the desks' draws key on the town's id, not `_seed`; probed: with the old key this case passes on the join unchanged).
+  // dp-thorp-19 draws MODERATE v4 under it; dp-thorp-13 is the first C town (thorps, then hamlets, from 0) holding "nothing laid by"
+  // alone that prints MODERATE v1, the line's own pick for RULING 122-B-2's edge (K2-7). dp-hamlet-84's Economic Survival row moves
+  // ADEQUATE v2 -> v3 by the same key; its header and tile hold.
   test('THE EDGE: nothing laid by ALONE may still print the margin line (MODERATE v1); a town with neither prints what it printed', () => {
-    const edge = born('C:dp-thorp-19');
+    const edge = born('C:dp-thorp-13');
     expect([owesDebtShown(edge), nothingLaidByShown(edge), slots(edge).rung]).toEqual([false, true, 'MODERATE#1']);
     const innocent = born('C:dp-hamlet-84');
     expect([owesDebtShown(innocent), nothingLaidByShown(innocent), slots(innocent)]).toEqual([false, false,
-      { header: 'COMBINATION C3: the middle rungs#1', rung: 'MODERATE#4', survival: 'Economic Survival: ADEQUATE#2' }]);
+      { header: 'COMBINATION C3: the middle rungs#1', rung: 'MODERATE#4', survival: 'Economic Survival: ADEQUATE#3' }]);
   }, 120000);
 });
 
@@ -473,10 +478,14 @@ describe('SURVEY S-B-4: each of S-B2\'s five debt lines prints where the place o
     return n ? `${n.pool.split('::').slice(1).join('::')}#${n.lineId}` : 'EMPTY';
   };
   // [block, pool key, vid, the slot's pool, a C town that owes and prints it, a C town of the same pool that owes nothing]
+  // THE SURVEY'S JOIN (the twelfth chair's ruling of 2026-11-30 00:00 UTC): RE-POINTED under point 124's id key (52d8d175a, the line's
+  // `pickKeyOf`: the desks' draws key on the town's id, not `_seed`; probed: with the old key this case passes on the join unchanged):
+  // STRONG v14 dp-town-83 -> dp-town-16, COMFORTABLE v5 dp-village-39 -> dp-village-141, C3 v4 dp-thorp-106 -> dp-thorp-0, each the first
+  // C town of the old town's size (0..149) that owes and prints the line on the join (scanned); the three others hold.
   const FIVE = /** @type {const} */ ([
-    ['DS-DEF-2', 'Economic Survival: STRONG', 14, /^DS-DEF-2::Economic Survival: /, 'dp-town-83', 'dp-town-2'],
-    ['DS-ECO-8', 'COMFORTABLE', 5, /^DS-ECO-8::(SUBSISTENCE|STRUGGLING|POOR|MODERATE|COMFORTABLE|PROSPEROUS|WEALTHY)$/, 'dp-village-39', 'dp-thorp-2'],
-    ['DS-ECO-1', 'COMBINATION C3: the middle rungs', 4, /^DS-ECO-1::/, 'dp-thorp-106', 'dp-thorp-2'],
+    ['DS-DEF-2', 'Economic Survival: STRONG', 14, /^DS-DEF-2::Economic Survival: /, 'dp-town-16', 'dp-town-2'],
+    ['DS-ECO-8', 'COMFORTABLE', 5, /^DS-ECO-8::(SUBSISTENCE|STRUGGLING|POOR|MODERATE|COMFORTABLE|PROSPEROUS|WEALTHY)$/, 'dp-village-141', 'dp-thorp-2'],
+    ['DS-ECO-1', 'COMBINATION C3: the middle rungs', 4, /^DS-ECO-1::/, 'dp-thorp-0', 'dp-thorp-2'],
     ['DS-ECO-1', 'COMBINATION C3: the middle rungs', 5, /^DS-ECO-1::/, 'dp-thorp-99', 'dp-thorp-2'],
     ['DS-ECO-8', 'MODERATE', 5, /^DS-ECO-8::(SUBSISTENCE|STRUGGLING|POOR|MODERATE|COMFORTABLE|PROSPEROUS|WEALTHY)$/, 'dp-thorp-29', 'dp-thorp-19'],
   ]);
@@ -590,9 +599,13 @@ describe('S-D U2-b: every money-in-hand line of the high rungs stands down besid
     expect(got).toEqual([['PROSPEROUS#1', true, true], ['PROSPEROUS#3', true, true], ['PROSPEROUS#5', true, true], ['PROSPEROUS#7', true, true], ['WEALTHY#1', true, true]]);
   });
   // [the town (nothing laid by, no place debt), the line U2 left it on, the line it now prints (F6-MEASURE.md)]
+  // THE SURVEY'S JOIN (the twelfth chair's ruling of 2026-11-30 00:00 UTC): RE-POINTED under point 124's id key (52d8d175a, the line's
+  // `pickKeyOf`: the desks' draws key on the town's id, not `_seed`; probed: with the old key this case passes on the join unchanged).
+  // Each row RE-MEASURED on the join both ways, U2-b's three exclusions taken out (a scratch probe) and in: C dp-thorp-10 draws v2
+  // either way, so it leaves the case for C dp-thorp-18 (v5 -> v6); C dp-thorp-5 v7 -> v6, V dp-thorp-39 v7 -> v4, V dp-thorp-11 v5 -> v4.
   const MOVED = /** @type {const} */ ([
-    ['C:dp-thorp-10', 'PROSPEROUS#5', 'PROSPEROUS#6'], ['C:dp-thorp-5', 'PROSPEROUS#7', 'PROSPEROUS#4'],
-    ['V:dp-thorp-39', 'PROSPEROUS#5', 'PROSPEROUS#6'], ['V:dp-thorp-11', 'PROSPEROUS#7', 'PROSPEROUS#4'],
+    ['C:dp-thorp-18', 'PROSPEROUS#5', 'PROSPEROUS#6'], ['C:dp-thorp-5', 'PROSPEROUS#7', 'PROSPEROUS#6'],
+    ['V:dp-thorp-39', 'PROSPEROUS#7', 'PROSPEROUS#4'], ['V:dp-thorp-11', 'PROSPEROUS#5', 'PROSPEROUS#4'],
   ]);
   for (const [key, was, now] of MOVED) {
     test(`${key}: nothing laid by, so ${was} gives way to ${now}`, () => {
@@ -628,10 +641,14 @@ describe('S-D U3: STRUGGLING v5 says a debt only where the place owes one', () =
   };
   /** @param {any} s */
   const tile = (s) => { const { ledger } = withPresumptionLedger(() => { economyDeskRead(s); }); const n = ledger.find((x) => x.drawKind === 'K' && /^DS-ECO-8::STRUGGLING$/.test(x.pool)); return n ? `STRUGGLING#${n.lineId}` : 'EMPTY'; };
-  test('printed on V dp-thorp-88 (owes), refused by `place debt` on C dp-thorp-122 (owes nothing), whose tile still speaks', () => {
+  // THE SURVEY'S JOIN (the twelfth chair's ruling of 2026-11-30 00:00 UTC): RE-POINTED under point 124's id key (52d8d175a, the line's
+  // `pickKeyOf`; probed: with the old key this case passes on the join unchanged). V dp-thorp-88 now draws STRUGGLING v7, and under the
+  // id key v5 prints on NO owing town of the 1,800 (scanned, C and V, every size, 0..149); V dp-thorp-311 is the first owing V thorp
+  // past them (thorps, hamlets and villages 150..599 scanned) that prints it. C dp-thorp-122 holds (owes nothing, prints v7).
+  test('printed on V dp-thorp-311 (owes), refused by `place debt` on C dp-thorp-122 (owes nothing), whose tile still speaks', () => {
     const line = /** @type {any} */ (DOSSIER_STATE_PROSE_ECONOMY_SB)['DS-ECO-8'].pools.STRUGGLING.find((/** @type {any} */ v) => v.vid === 5);
     expect([...variantFactDeclaration(line).needs]).toEqual(['place debt']);
-    const owes = bornAt('V:dp-thorp-88'); const clean = bornAt('C:dp-thorp-122');
+    const owes = bornAt('V:dp-thorp-311'); const clean = bornAt('C:dp-thorp-122');
     expect([owesDebtShown(owes), tile(owes)]).toEqual([true, 'STRUGGLING#5']);
     const r = declarationAdmits(variantFactDeclaration(line), factsAnswered(clean, {}).facts);
     const t = tile(clean);
