@@ -14,13 +14,13 @@
 - **The scratch wiring**: a worktree in the session scratchpad (never pushed), `castPowers.js:436` under `seatsByHolder`.
 
 ## RUNNING / PENDING
-- **The U12 test arm.** 115 named test files on the wired tree (started 09:38 UTC). Today's tree reds 18 of them already (32 tests), all goldens or pinned-corpus tests ("525 of 525 rows differ"; "41 of 41 golden rows moved").
+- **The U12 test arm: DONE (10:06 UTC).** `U12-TESTS.txt`: 7 assertions in 4 files red on the wired tree only (castPowers 2, representatives 1, seatHolder 1, seatChainHolder 3). CONFIRMED. 115 named test files were run on both trees. Today's tree reds 18 of them already (32 tests), all goldens or pinned-corpus tests ("525 of 525 rows differ"; "41 of 41 golden rows moved").
   - The golden master fixture was last recorded on 2026-11-19 (a7a25bd39); the generators have changed since (7cf78d72f, 2026-11-28).
   - So the lane's goldens are stale pending the owner's signed door: pre-existing, NOT repaired, NOT re-recorded.
-  - Next: compare the failing ASSERTIONS between the trees into `U12-TESTS.txt`, fill `TABLE-127.md` §5's last row, push, then send the chair `127 TABLE <sha>`.
+  - Next: send the chair `127 TABLE <sha>`, then WAIT.
 
 ## THE VERY NEXT STEP
-The U12 test arm, then the message, then WAIT.
+The message to the chair, then WAIT for the ruling. Build nothing.
 
 ---
 
