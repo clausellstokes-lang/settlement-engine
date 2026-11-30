@@ -1,0 +1,51 @@
+{
+ "s6census": {
+  "people": 263,
+  "towns": 128,
+  "theDrop": {
+   "sentencesUnderTheOldBracketedName": [
+    999,
+    2
+   ],
+   "ownEdgeSentences": 1008,
+   "ownUnderTheOldBracketedName": 2,
+   "ownUnderTheBareBase": 999,
+   "othersEdgesMoved": 0,
+   "othersGoalsMoved": 0
+  },
+  "thePutBack": {
+   "byteForByte": 223,
+   "leavesDiffering": 78,
+   "ownAtBirth": 1001,
+   "ownRestoredUnderTheBracketedName": 985,
+   "ownLeftUnderTheBareBase": 16,
+   "peopleWithOwnLeft": 8,
+   "othersEdgesMoved": 0,
+   "othersGoalsMoved": 0,
+   "peopleWithOthersMoved": 0,
+   "ex": "C dp-hamlet-118 (Oxtetzin), Itzel Hau (the innkeeper), beside Itzel Hau (the alewife): .pressureSentence: Itzel Hau (the innkeeper) and Jade Ahau respect each other, and it is real. Itzel Hau (the innkeeper) is being pressed to act against Jade Ahau, and h => Itzel Hau and Jade Ahau respect each other, and it is real. Itzel Hau is being pressed to act against Jade Ahau, and has not mentioned it."
+  },
+  "theSecondRename": {
+   "taken": 263,
+   "othersEdgesMoved": 0,
+   "othersGoalsMoved": 0,
+   "goalsKeyedToTheNamesakeMoved": 0,
+   "theNamesakesPossessiveUnderTheNewName": 0,
+   "peopleWithOthersMoved": 0,
+   "townsWithOthersMoved": 0,
+   "ownEdgeSentences": 1008,
+   "ownUnderTheOldBracketedName": 2,
+   "ownUnderTheBareBase": 16,
+   "ownUnderTheBareBaseWhereTheEdgeHoldsNoNamesake": 0,
+   "peopleWithOwnLeftUnderTheBareBase": 8,
+   "townsWithThat": 4,
+   "ownUnderTheNewName": 983,
+   "ownGoalsKeyed_underTheBaseBefore_after_underTheNewName": [
+    158,
+    0,
+    158
+   ],
+   "ex": "C dp-hamlet-139 (Qingxian), Fang Sun (the dairy farmer), beside Fang Sun (the stable keeper): Fang Sun (the stable keeper) taught Fang Sun everything, including how to get the better of the stable keeper."
+  }
+ }
+}
