@@ -40,11 +40,15 @@ import { voicePlanOf } from '../../src/domain/voices/voicePlan.js';
 afterEach(cleanup);
 
 describe('the session plans with the screen\'s inputs (V-4 (F))', () => {
-  it('dp-city-59 with one custom tradition: every slot\'s plan equals the screen\'s, card for card', async () => {
+  // V-4 (F)'s premise RE-POINTED at the join with the line (READER VOICES 3 FINAL (2), the chair's 00:10 UTC 2026-11-30): the
+  // line's K1b founds each town's rites keyed on its id, so dp-city-59 founds other rites and the DM's added rite is no longer
+  // drawn there (its card 'not-drawn': the plan is the same with and without it). On C dp-city-4 the DM's rite still moves the
+  // plan for the plainest reason: its OWN card draws a quote (the builder's probe on the join: 146 of C's 900 towns move)
+  it('dp-city-4 with one custom tradition: every slot\'s plan equals the screen\'s, card for card', async () => {
     const pipe = await import('../../src/generators/generateSettlementPipeline.js');
     const dens = await import('../../src/domain/density/densityCreateBoundary.js');
     await dens.loadGenerationLawPayloads();
-    const s = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'city' }), null, { seed: 'dp-city-59', customContent: {} });
+    const s = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'city' }), null, { seed: 'dp-city-4', customContent: {} });
     seen.length = 0;
     render(<SessionMode settlement={s} onClose={() => {}} />);
     expect(seen.length, 'the session renders card slots (the test has teeth)').toBeGreaterThan(0);
@@ -52,6 +56,8 @@ describe('the session plans with the screen\'s inputs (V-4 (F))', () => {
     const without = voicePlanOf(structuredClone(s), { audience: 'owner' });
     const flat = (/** @type {any} */ p) => [...p.quotes].map(([k, q]) => `${k} ${q.lineId} ${q.speaker.id} ${q.text}`).sort();
     expect(flat(screen), 'the custom tradition moves this town\'s plan (so a dropped input reds)').not.toEqual(flat(without));
+    const lantern = screen.cards.find((c) => c.kind === 'tradition' && c.label === 'Lantern Night');
+    expect(screen.quotes.has(`tradition:${lantern?.id}`), 'why: the DM\'s rite\'s own card speaks').toBe(true);
     for (const v of seen) {
       expect(v.audience).toBe('owner');
       expect(v.customTraditions, 'the store\'s custom traditions reach the slot').toEqual(CUSTOM);

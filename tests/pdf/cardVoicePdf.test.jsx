@@ -140,10 +140,16 @@ describe('one plan on every surface: the PDF plans with the screen\'s custom tra
   const CUSTOM = [{ id: 'lantern-night', name: 'Lantern Night', motifElement: 'harvest', motifAct: 'feast' }];
   /** The screen's quotes, as the map holds them. @param {any} plan */
   const asMap = (plan) => Object.fromEntries([...plan.quotes.values()].filter((q) => !q.liar).map((q) => [`${q.kind}:${q.id}`, { text: q.text, name: q.speaker.name, role: q.speaker.role }]));
-  it('the map handed to the worker is the screen plan WITH the DM\'s custom traditions (dp-city-59, whose plan they move; dp-hamlet-74, dp-thorp-48)', () => {
-    const town = towns.get('dp-city-59');
-    expect(asMap(voicePlanOf(structuredClone(town), { audience: 'owner', customTraditions: CUSTOM })), 'the custom tradition moves dp-city-59').not.toEqual(asMap(voicePlanOf(town, { audience: 'owner' })));
-    const customFailures = collectSeedFailures([['dp-city-59', 'city'], ['dp-hamlet-74', 'hamlet'], ['dp-thorp-48', 'thorp']], ([seed, settType]) => {
+  // V-4 (F)'s premise RE-POINTED at the join with the line (READER VOICES 3 FINAL (2), the chair's 00:10 UTC 2026-11-30): the
+  // line's K1b founds each town's rites keyed on its id, so dp-city-59's added rite is no longer drawn (the plan is the same with
+  // and without it); on C dp-city-4 the DM's rite still moves the plan because its OWN card draws a quote
+  it('the map handed to the worker is the screen plan WITH the DM\'s custom traditions (dp-city-4, whose plan they move; dp-hamlet-74, dp-thorp-48)', () => {
+    const town = generateSettlementPipeline(birthConfig({ settType: 'city' }), null, { seed: 'dp-city-4', customContent: {} });
+    const withCustom = voicePlanOf(structuredClone(town), { audience: 'owner', customTraditions: CUSTOM });
+    expect(asMap(withCustom), 'the custom tradition moves dp-city-4').not.toEqual(asMap(voicePlanOf(town, { audience: 'owner' })));
+    const lantern = withCustom.cards.find((c) => c.kind === 'tradition' && c.label === 'Lantern Night');
+    expect(withCustom.quotes.has(`tradition:${lantern?.id}`), 'why: the DM\'s rite\'s own card speaks').toBe(true);
+    const customFailures = collectSeedFailures([['dp-city-4', 'city'], ['dp-hamlet-74', 'hamlet'], ['dp-thorp-48', 'thorp']], ([seed, settType]) => {
       const s = generateSettlementPipeline(birthConfig({ settType }), null, { seed, customContent: {} });
       expect(printedQuotesOf(s, { customTraditions: CUSTOM }), seed).toEqual(asMap(voicePlanOf(structuredClone(s), { audience: 'owner', customTraditions: CUSTOM })));
     });
