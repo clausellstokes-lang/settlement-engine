@@ -115,8 +115,8 @@ A person's rename (`factionRename.js :: applyNpcRenameToSettlement`; the Library
 
 - **The one C sentence** my measure-first counted apart from the reader's 352 is C dp-metropolis-98's. Its FIRST mention is the stripped possessive ("Hildigunn Illugason the exchange master's surety ...; Illugason would like ..."). The cure's own proof found it: red first fae010741, cured in 8b640c383.
 
-### The whole measure at the merge (CONFIRMED)
-- **At the merge 007f2c857**, and again at the split's code (15bf4757a / e8b055ce1): `results/merge124b/k12d-summary.txt` is IDENTICAL, headline line for line, to the first merge's.
+### The whole measure at the tip (CONFIRMED)
+- **At the merge 007f2c857**, again at the split's code (15bf4757a / e8b055ce1), and again at THIS TIP's code (K12-S7 on the merge of 08bbea4e7; 16:13-16:29 UTC): `results/merge08/k12d-summary-tip.txt` is BYTE-IDENTICAL to `results/merge124b/k12d-summary.txt`.
   - Generated old-name leaves: C 31,493 -> 0, V 31,141 -> 0.
   - The stripped possessive: 49 -> 0 and 78 -> 0.
   - Others unmoved: 2,319 / 2,319 and 2,305 / 2,305.

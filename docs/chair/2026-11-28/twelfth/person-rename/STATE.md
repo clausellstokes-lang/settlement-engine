@@ -1,3 +1,12 @@
+# PERSON-RENAME 2 — LIVE STATE, updated 16:29 UTC on 2026-11-30: K12-S1 TO S7 AND T2 BUILT; THE LINE 08bbea4e7 MERGED; THE TIP IS THIS COMMIT
+
+- **The TIP:** `TIP-124d.md`. "TIP? 124d <sha>" goes to the chair with the push of this commit (the owner's T-11: one report).
+- **Since 13:55:** K12-SIZE (personRename.js lazy, 15bf4757a) and K12-VITE (e8b055ce1); K12-S6 (edge ids: 9f709ba20 red, 44e3207b8 cure); the merge of 08bbea4e7 (6d02bfe99; lighting census 82c9325cc); K12-S7 (a no-id leaf never half-rewritten: acbaafb79 red, 635c34cd9 cure; lighting census 432a93503); the wiring census by its door (c87f10359).
+- **CONFIRMED at the tip:** the 263 by home (no no-id leaf points at the namesake after any act; put-back 262 of 263, the 1 is L2's keys, the line's); births 1,800 of 1,800 equal to 08bbea4e7's; first paint +892 / +547 / +273 against 08bbea4e7; tests/build the same 13 reds; the whole measure byte-identical; 124b's kind tests 88 of 88; touching 102 files, 4 reds the line's; ratchet 167, strict 1,113, observed-shape 0, writer-reach 0.
+- **Scratch worktrees:** /home/user/k12d-base (now 08bbea4e7), /home/user/k12d-uncured (ae0488ccc), /home/user/k12d-merge (idle), /home/user/chair.
+
+---
+
 # PERSON-RENAME 2 — LIVE STATE, updated 13:55 UTC on 2026-11-30: K12-S1 TO S5 AND T2 BUILT; MERGED ONTO 124b (eff69dc72); the TIP is being finished
 
 - **The TIP:** `TIP-124d.md` (rewritten whole). "TIP? 124d" goes to the chair once the merge's sizes and gates are in.
