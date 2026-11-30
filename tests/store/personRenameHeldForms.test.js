@@ -52,11 +52,15 @@ describe('K12-S2: the shield knows another name by every form the generator prin
     expect(brewer && idx(live(), 'Masao Deng (the warehouse factor)') >= 0, 'the premise: two Masao Dengs').toBeTruthy();
     expect(strings(live()).some((t) => t.includes('Masao Deng the brewer\'s')), 'the premise: the brewer\'s possessive is printed').toBe(true);
     const brewersGoals = keyedTo(live(), brewer.id);
+    const factor = live().npcs.find((/** @type {any} */ n) => n.name === 'Masao Deng (the warehouse factor)');
+    const factorsGoals = keyedTo(live(), factor.id);
+    expect(factorsGoals.some((g) => /Masao Deng(?! \()/.test(g)), 'the premise: a goal keyed to the factor names his bare base').toBe(true);
     await S().renameNPC(idx(live(), 'Masao Deng (the warehouse factor)'), 'Masao Deng');
     await S().renameNPC(idx(live(), 'Masao Deng'), NEW);
     const after = live();
     expect(strings(after).filter((t) => t.includes(`${NEW} the brewer's`)), 'the other man\'s possessive').toEqual([]);
     expect(keyedTo(after, brewer.id), 'every goal keyed to the brewer').toEqual(brewersGoals);
+    expect(keyedTo(after, factor.id), 'the goal keyed BY ID to the renamed factor moves (it says whom it means)').toEqual(factorsGoals.map((g) => g.replace(/Masao Deng(?! \()/g, NEW)));
   });
   it('C dp-town-2: the brewer\'s bracket dropped, then renamed: a goal KEYED BY ID to the warehouse factor never moves', async () => {
     open(born.town2);

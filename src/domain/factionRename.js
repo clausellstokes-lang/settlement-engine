@@ -1229,11 +1229,12 @@ export function applyNpcRenameToSettlement(settlement, oldName, newName, namesFr
    *  @param {unknown} owner the edit ledger's owner (`_userEdits`) @param {string} base `host`'s path on that owner ('' where it IS the owner)
    *  @param {(key: string) => ((v: unknown) => unknown) | null} [ruleOf] the rule of one key (default the sentence rule) */
   const rewriteSentences = (host, keys, surface, owner, base, ruleOf = () => sentence) => {
-    if (!sentence || !isRecord(host)) return;
+    if (!isRecord(host)) return;
     const ledgerOwner = /** @type {import('./userEdits.js').EditableEntity | null} */ (isRecord(owner) ? owner : null);
     for (const key of keys) {
       const path = base ? `${base}.${key}` : key;
-      const rule = ruleOf(key) || sentence;
+      const rule = ruleOf(key) || sentence; // K12-S2 (2): a goal keyed to the person takes its own rule where the text rule does nothing
+      if (!rule) continue;
       if (isEdited(ledgerOwner, path)) {
         mark(surface ? `${surface}.${key}` : key, rekeyUserEditOriginal(ledgerOwner, path, rule));
         continue;

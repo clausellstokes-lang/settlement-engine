@@ -30,6 +30,8 @@
  * Pure: the record handed in is never mutated.
  */
 import { substituteWholeWord } from '../lib/wholeWord.js'; // K2-6: the leaf, never `narrativeMutations.js` (a lazy chunk)
+import { bareNameOf, laterMentionWords, qualifiedPossessiveOf } from '../data/people/personMention.js'; // K12-S2: the printed forms, by the leaf that prints them
+import { powerNameAfterArticle, powerNameWithArticle, powerPossessive, powerSentenceName } from '../data/people/powerSentenceName.js'; // K12-S2: a power's printed forms
 import { isEdited, rekeyUserEditOriginal } from './userEdits.js';
 import { deepClone } from './clone.js';
 import { derivedSettlementIdOf } from './settlementId.js'; // K6: the id a record derives, one rule with the normalize
@@ -229,32 +231,53 @@ export function personNameRewrite(settlement, oldName, newName) {
  * The person's sentence rule as steps, run in one pass (K12-S1): THE SECOND FORM first (K12, point 124d): the generator writes
  * the possessive of a born name that holds its role in brackets STRIPPED ("Masao Deng the brewer's", never "Masao Deng (the
  * brewer)'s"), so that form is rewritten to the new name's own possessive (stripped again where the new name holds a bracket),
- * and a rename back restores it byte for byte; then the full name. Null where the full name's rule is null (the do-nothing rule).
- * @param {object} settlement @param {string} from @param {string} to @returns {RenameStep[] | null}
+ * and a rename back restores it byte for byte; then the full name. NULL (nothing moves) where the full name's rule is null (the
+ * do-nothing rule); where the NEW name is a name another entity holds, in any printed form (K12-S4, row 8: the card's name
+ * moves, as on the line, and the rename back is byte for byte); and, in a text that does not say by id whom it means (`keyed`
+ * false), where the OLD name is another entity's printed form (K12-S2 (2): "Masao Deng" is also "Masao Deng (the brewer)"'s
+ * bare base). Every printed form of every other entity shields (K12-S2 (1)).
+ * @param {object} settlement @param {string} from @param {string} to @param {boolean} [keyed] a goal keyed by id to the person
+ * @returns {RenameStep[] | null}
  */
-function personStepsOf(settlement, from, to) {
-  const names = personShieldsOf(settlement, from, to);
-  const full = stepOver(names, from, to);
+function personStepsOf(settlement, from, to, keyed = false) {
+  const { names, forms, held } = personShieldsOf(settlement, from, to);
+  if (held.includes(to) || (!keyed && forms.includes(from))) return null;
+  const full = stepOver(names, from, to, false, forms);
   if (!full) return null;
-  const fromStripped = strippedFormOf(from); const toStripped = strippedFormOf(to);
-  const possessive = fromStripped || toStripped ? stepOver(names, `${fromStripped || from}'s`, `${toStripped || to}'s`) : null;
+  const possessive = qualifiedPossessiveOf(from) || qualifiedPossessiveOf(to) ? stepOver(names, possessiveOf(from), possessiveOf(to), false, forms) : null;
   return possessive ? [possessive, full] : [full];
 }
 
+/** @param {string} name @returns {string} the possessive a sentence prints for `name` (the leaf's stripped form where it holds a bracket) */
+const possessiveOf = (name) => qualifiedPossessiveOf(name) || `${name}'s`;
+
 /**
- * The other stored names of a person's rename (its shields): the record's people, houses, powers and quarters, every stored
- * name, and the town's own name, less the renamed person itself (its entry, under its new name where the record handed in is
- * renamed already, else under its old one).
- * @param {object} settlement @param {string} from @param {string} to @returns {string[]}
+ * The other stored names of a person's rename (its shields), less the renamed person itself (its entry, under its old name
+ * where the record handed in holds it, else under its new one: the AI copy reads a record renamed already). `names`: the
+ * record's people, houses, powers and quarters, every stored name, and the town's own name (the do-nothing set). `forms` (K12-S2):
+ * every OTHER form the generator prints those entities in, each from the function that prints it: another person's stripped
+ * possessive, bare base and later-mention words (`data/people/personMention.js`), a power's sentence name, article forms and
+ * possessive (`data/people/powerSentenceName.js`). A house's prose forms are the twelve catalogue labels (`houseSentenceName.js`),
+ * none of which holds a person's name, so its stored name is its one form here. `held`: the names another entity holds, in any
+ * form (K12-S4).
+ * @param {object} settlement @param {string} from @param {string} to
+ * @returns {{ names: string[], forms: string[], held: string[] }}
  */
 function personShieldsOf(settlement, from, to) {
   const rec = /** @type {Parameters<typeof otherNamesOf>[0] & { name?: unknown }} */ (settlement);
   const people = Array.isArray(rec.npcs) ? rec.npcs.map((n) => text(n?.name)) : [];
-  const self = people.includes(to) ? people.indexOf(to) : people.indexOf(from);
+  const self = people.includes(from) ? people.indexOf(from) : people.indexOf(to);
   const others = otherNamesOf({ ...rec, npcs: Array.isArray(rec.npcs) ? rec.npcs.filter((_n, i) => i !== self) : rec.npcs });
   const town = text(rec.name);
   const named = [...others, ...storedShieldsOf(rec, from, to)]; // the stopper: every stored name shields
-  return town ? [...named, town] : named;
+  /** @type {string[]} */
+  const forms = [];
+  people.forEach((n, i) => { if (i !== self && n) forms.push(qualifiedPossessiveOf(n) || '', bareNameOf(n), ...laterMentionWords(n)); });
+  for (const f of Array.isArray(rec.powerStructure?.factions) ? rec.powerStructure.factions : []) {
+    for (const n of [text(f?.name), text(f?.faction)]) if (n) forms.push(powerSentenceName(n), powerNameWithArticle(n), powerNameWithArticle(n, true), powerNameAfterArticle(n), powerPossessive(n));
+  }
+  const printed = [...new Set(forms)].filter((n) => n && !others.includes(n) && n !== town);
+  return { names: town ? [...named, town] : named, forms: printed, held: [...others, ...(town ? [town] : []), ...printed] };
 }
 
 /**
@@ -263,11 +286,12 @@ function personShieldsOf(settlement, from, to) {
  * base a second person shares ("Pradeep Kapur (the boat-headman)"), so the text alone cannot say who is meant. The CALLER says
  * it: this rule is applied ONLY to a goal whose keyed intent targets the renamed person by its durable id (`factionRename.js ::
  * applyNpcRenameToSettlement`). It is the sentence rule with ONE MORE STEP, run first in the same pass: the old name's bare base,
- * whole word, to the new name's own bare base, with the sentence rule's shields and do-nothing (null where that rule is null, or
- * where a stored name IS the bare base), the renamed person's own bracketed forms shielding. Where the two bare bases are equal
- * ("Minghao Ma" -> "Minghao Ma (the elder)"), the step writes the base as it stands and claims it, so no later step rewrites it.
- * A rename back restores the bare base byte for byte. Every other home of a bare base is a NAMED LIMIT: the text cannot say
- * which person it means, and the rename does not guess.
+ * whole word, to the new name's own bare base (`personMention.js :: bareNameOf`, the goal's own spelling), with the sentence
+ * rule's shields and do-nothing (null where that rule is null, or where a stored name IS the bare base), the renamed person's own
+ * bracketed forms shielding. Where the two bare bases are equal ("Minghao Ma" -> "Minghao Ma (the elder)"), the step writes the
+ * base as it stands and claims it, so no later step rewrites it. The goal SAYS whom it means, so the old name's being another
+ * entity's printed form does not stop it (K12-S2 (2)). A rename back restores the bare base byte for byte. Every other home of a
+ * bare base is a NAMED LIMIT: the text cannot say which person it means, and the rename does not guess.
  * @param {object} settlement the town's record (before or after the person's rename)
  * @param {string} oldName @param {string} newName
  * @returns {((v: unknown) => unknown) | null}
@@ -275,29 +299,12 @@ function personShieldsOf(settlement, from, to) {
 export function personBareNameRewrite(settlement, oldName, newName) {
   if (!settlement || typeof settlement !== 'object') return null;
   const from = text(oldName); const to = text(newName);
-  const steps = personStepsOf(settlement, from, to);
+  const steps = personStepsOf(settlement, from, to, true);
   if (!steps) return null; // the sentence rule's do-nothing, unchanged
-  const fromStripped = strippedFormOf(from);
-  const own = fromStripped ? [from, `${fromStripped}'s`] : []; // the renamed person's bracketed forms: the sentence rule's
-  const bare = stepOver([...personShieldsOf(settlement, from, to), ...own], bareOf(from), bareOf(to), true);
+  const { names, forms } = personShieldsOf(settlement, from, to);
+  const own = qualifiedPossessiveOf(from) ? [from, possessiveOf(from)] : []; // the renamed person's bracketed forms: the sentence rule's
+  const bare = stepOver([...names, ...own], bareNameOf(from), bareNameOf(to), true, forms);
   return bare ? ruleOf([bare, ...steps]) : null;
-}
-
-/** The bare base of a born name that holds its role in brackets ("Pradeep Kapur (the militia captain)" -> "Pradeep Kapur"); any
- * other name itself (K12, point 124d). @param {string} name @returns {string} */
-function bareOf(name) {
-  const m = /^(.*\S)\s*\(([^()]+)\)$/.exec(name);
-  return m ? m[1] : name;
-}
-
-/**
- * The stripped form of a born name that holds its role in brackets (K12, point 124d): "Masao Deng (the brewer)" -> "Masao Deng the
- * brewer"; null for any other name.
- * @param {string} name @returns {string | null}
- */
-function strippedFormOf(name) {
-  const m = /^(.*\S)\s*\(([^()]+)\)$/.exec(name);
-  return m ? `${m[1]} ${m[2]}` : null;
 }
 
 /**
@@ -313,17 +320,18 @@ function ruleOver(others, oldName, newName) {
 
 /**
  * One step of the rule (K12-S1): null where nothing is rewritten. `claim`: a step whose two forms are equal still claims its
- * form (it is written as it stands, and no later step of the pass rewrites it).
- * @param {string[]} others @param {string} oldName @param {string} newName @param {boolean} [claim]
+ * form (it is written as it stands, and no later step of the pass rewrites it). `printed` (K12-S2): other entities' printed
+ * forms, which shield (each that holds the old name) and never make the step do nothing.
+ * @param {string[]} others @param {string} oldName @param {string} newName @param {boolean} [claim] @param {string[]} [printed]
  * @returns {RenameStep | null}
  */
-function stepOver(others, oldName, newName, claim = false) {
+function stepOver(others, oldName, newName, claim = false, printed = []) {
   const from = text(oldName);
   const to = text(newName);
   if (!from || !to || (from === to && !claim)) return null;
   if (MASK_RANGE.test(from) || MASK_RANGE.test(to)) return null; // FAIL CLOSED (K2-9 (b)): a name holding the mask's range
   if (others.includes(from)) return null;
-  return { from, to, shields: others.filter((n) => n !== from && substituteWholeWord(n, from, '\uE001') !== n) };
+  return { from, to, shields: [...others, ...printed].filter((n) => n !== from && substituteWholeWord(n, from, '\uE001') !== n) };
 }
 
 /** @param {RenameStep[]} steps @returns {(v: unknown) => unknown} */

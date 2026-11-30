@@ -374,6 +374,15 @@ describe('K12-S1: A NEW NAME THAT HOLDS THE OLD ONE writes each form of the old 
   });
 });
 
+describe('K12-S2 (1): ANOTHER PERSON\'s STRIPPED POSSESSIVE shields, where the old name sits inside that person\'s role', () => {
+  it('"Ana Ford (the Masao Deng widow)" prints "Ana Ford the Masao Deng widow\'s": renaming Masao Deng leaves it whole', () => {
+    const rec = { name: 'Bramblewatch', npcs: [{ id: 'm', name: 'Masao Deng' }, { id: 'a', name: 'Ana Ford (the Masao Deng widow)' }],
+      pressureSentence: 'Mira Solt keeps Ana Ford the Masao Deng widow\'s books, and Masao Deng keeps quiet.' };
+    applyNpcRenameToSettlement(rec, 'Masao Deng', NEW);
+    expect(rec.pressureSentence).toBe(`Mira Solt keeps Ana Ford the Masao Deng widow's books, and ${NEW} keeps quiet.`);
+  });
+});
+
 describe('K12-S4 (2): THE FIVE TEST HOLES READER 124d\'s surviving mutants found (R2, R9, R10, R11, R15 / R16)', () => {
   const WHO = 'Aldis Vane';
   /** a record whose sentences name the person beside stored names that hold the person's name */
