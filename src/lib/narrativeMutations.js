@@ -134,20 +134,43 @@ export function applyTownRenameToAiData(aiData, oldName, newName, rewrite) {
 
 /**
  * A PERSON's RENAME OF THE AI NARRATIVE (point 124c, K2-10): the town's rule for a person, by its one helper
- * (`domain/townRename.js :: personNameRewrite`, handed in as `rewrite`): whole word, the record's other stored names shielding,
- * and nothing rewritten where the old name IS another stored name (`rewrite` null). Every string leaf, the person's own name
- * fields among them (the person IS that entry).
+ * (`domain/personRename.js :: personNameRewrite`, handed in as `rewrite`): whole word, the record's other stored names and
+ * printed forms shielding. K12-S9 (point 124d; the thirteenth chair's ruling of 18:07 UTC on 2026-11-30): the copy is never
+ * returned whole because the rule is null (K12-S4: another entity holds the new name; K12-S7: the old or the new name is another
+ * entity's printed form, a bracket dropped to a namesake's base). (a) A NAME KEY is a key, not a sentence: a leaf of a person's
+ * key home (a list entry's `name`, an edge's `npc1Name` / `npc2Name`, `npc1` / `npc2`, a lever's `holderName`) EQUAL to the old
+ * name moves, as the record's keys do, after every act. (b) Every other leaf takes the rule where it is not null (it moves
+ * whole, shields kept), and is left as it stood where it is null: never written under a namesake's form. Returns the same blob
+ * where nothing moved.
  * @param {any} aiData @param {string} oldName @param {string} newName
  * @param {((v: unknown) => unknown) | null} rewrite
  */
 export function applyPersonRenameToAiData(aiData, oldName, newName, rewrite) {
-  if (!aiData || !oldName || oldName === newName || !rewrite) return aiData;
+  if (!aiData || !oldName || oldName === newName) return aiData;
   if (!(aiData.aiSettlement || aiData.aiDailyLife)) return aiData;
-  return {
-    ...aiData,
-    aiSettlement: aiData.aiSettlement ? mapStrings(aiData.aiSettlement, rewrite) : aiData.aiSettlement,
-    aiDailyLife:  aiData.aiDailyLife  ? mapStrings(aiData.aiDailyLife,  rewrite) : aiData.aiDailyLife,
+  const KEYS = new Set(['npc1Name', 'npc2Name', 'npc1', 'npc2', 'holderName']);
+  let moved = false;
+  /** @param {unknown} v @param {string | null} key the property holding `v` @param {boolean} entry the object holding `v` is a list's entry */
+  const walk = (v, key, entry) => {
+    if (typeof v === 'string') {
+      const isKey = key !== null && (KEYS.has(key) || (key === 'name' && entry));
+      const next = isKey ? (v === oldName ? newName : v) : rewrite ? String(rewrite(v)) : v;
+      if (next !== v) moved = true;
+      return next;
+    }
+    if (Array.isArray(v)) return v.map((x) => (x && typeof x === 'object' && !Array.isArray(x) ? fields(x, true) : walk(x, null, false)));
+    if (v && typeof v === 'object') return fields(v, false);
+    return v;
   };
+  /** @param {object} o @param {boolean} entry */
+  const fields = (o, entry) => {
+    /** @type {Record<string, unknown>} */ const out = {};
+    for (const [k, x] of Object.entries(o)) out[k] = walk(x, k, entry);
+    return out;
+  };
+  const settlement = aiData.aiSettlement ? walk(aiData.aiSettlement, null, false) : aiData.aiSettlement;
+  const daily = aiData.aiDailyLife ? walk(aiData.aiDailyLife, null, false) : aiData.aiDailyLife;
+  return moved ? { ...aiData, aiSettlement: settlement, aiDailyLife: daily } : aiData;
 }
 
 /**

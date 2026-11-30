@@ -44,8 +44,10 @@ const copy = () => clone(S().savedSettlements.find((/** @type {any} */ e) => e.i
 const record = () => clone(S().settlement);
 /** @param {any} rec @param {string} name */ const idx = (rec, name) => (rec.npcs || []).findIndex((/** @type {any} */ n) => n.name === name);
 /** @param {any} rec @param {string} id */ const cardName = (rec, id) => rec.npcs.find((/** @type {any} */ n) => n.id === id)?.name;
-/** the copy's sentence leaves (every string but the card's own name) @param {any} rec */
-const sentences = (rec) => strings({ ...rec, npcs: (rec.npcs || []).map((/** @type {any} */ n) => ({ ...n, name: null })) });
+const KEYS = new Set(['npc1Name', 'npc2Name', 'npc1', 'npc2', 'holderName']);
+/** the copy's sentence leaves: every string but a name KEY (a list entry's `name`, an edge's npc1Name / npc2Name, npc1 / npc2, holderName) @param {unknown} v @param {boolean} [entry] @returns {string[]} */
+const sentences = (v, entry = false) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap((x) => sentences(x, true))
+  : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => (typeof x === 'string' && (KEYS.has(k) || (k === 'name' && entry)) ? [] : sentences(x, false))) : []);
 
 describe('K12-S9: the AI copy follows every act of a person\'s rename (the card a key; each leaf whole or as it stood)', () => {
   const FACTOR = 'Masao Deng (the warehouse factor)'; const BREWER = 'Masao Deng (the brewer)';

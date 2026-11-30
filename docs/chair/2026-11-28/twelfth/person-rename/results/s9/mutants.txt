@@ -1,0 +1,11 @@
+# K12-S9 mutants, each planted alone in the cure, 18:08 UTC 2026-11-30; tests: personRenameAiCopy, aiCopyRenamesInOrder
+## S9-M1 no name key moves by equality (the card a sentence): exit 1; Tests  2 failed | 7 passed (9)
+     × C dp-town-2: the factor's bracket DROPPED, then a FREE name: the copy's card equals the record's after each act; its sentences as they stood; never "Odalric Venn the brewer's" 142ms
+     × C dp-thorp-109: "Gregor Weber" renamed "Schneider" (another man's surname alone): the copy's card follows, as the record's does; then back, byte for byte 40ms
+## S9-M2 the copy returned whole where the rule is null (the line before the cure): exit 1; Tests  2 failed | 7 passed (9)
+     × C dp-town-2: the factor's bracket DROPPED, then a FREE name: the copy's card equals the record's after each act; its sentences as they stood; never "Odalric Venn the brewer's" 135ms
+     × C dp-thorp-109: "Gregor Weber" renamed "Schneider" (another man's surname alone): the copy's card follows, as the record's does; then back, byte for byte 29ms
+## S9-M3 a null rule falls back to the line's whole-word substitution: exit 1; Tests  3 failed | 6 passed (9)
+     × C dp-town-2: the factor's bracket DROPPED, then a FREE name: the copy's card equals the record's after each act; its sentences as they stood; never "Odalric Venn the brewer's" 155ms
+     × C dp-thorp-109: "Gregor Weber" renamed "Schneider" (another man's surname alone): the copy's card follows, as the record's does; then back, byte for byte 35ms
+     × where the old name IS another stored name (a house of that very name), nothing is rewritten 433ms
