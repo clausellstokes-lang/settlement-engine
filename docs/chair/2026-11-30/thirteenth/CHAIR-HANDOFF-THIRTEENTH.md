@@ -1214,3 +1214,17 @@ drop and a free name: the line 0, the tip 77 (K12-S9's tip: 1,010), the record 7
 the edge's own keys (`personRename.js :: personAiCopyRules`); 0 were goals, so that arm was not built. K12-S10:
 probe 17 named (L2c), rule 3 and L2b corrected; N21, N9, V7 red. tests/lint whole 3,458 of 3,462 (the line's 4).
 First paint against the line +947 raw / +591 gzip / +526 Brotli (the reader re-measures; the chair signs after).
+
+## 20:00 UTC: A STOPPER ON 124d's 83a2faaa2 (READER 124d, probe 22); RULING K12-S12
+K12-S9's key pass renames ANOTHER ENTITY in the AI copy: `applyPersonRenameToAiData` treats `name` in ANY array's
+entry as a key, so an institution or a service whose name equals the person's old name is renamed with the person,
+in the copy only (C dp-town-2: the factor renamed "Weekly market", then "Odalric Venn": `institutions[].name` and
+`availableServices.equipment[].name` become "Odalric Venn"; the record and the line keep them). The build was wider
+than the ruling ("on the person's own card"). RULING K12-S12: the key pass touches only the person's own key homes
+in one closed list (the person's own card; the person-naming keys of an edge where the slot holds the person); a
+guard walking every list home that carries a `name`; a new row on the 263 (other entities' names moved: 0).
+Shards LAND124D2 on 83a2faaa2 (session_01FbPLbcHSkzm8cugEx3cXDX, session_01FbPLbcXV7VF6X5L3Em7eoB,
+session_01FbPLbfkZ19PesFQ4h5byTy, session_01FbPLbf7nfHugPgikecbW4k) finish as a baseline; run again on the next tip.
+THE CHAIR'S NOTE ON 124d: four rounds (S6/S7, S9, S11, S12), each cure of the AI copy opening the next fault. If the
+next tip brings a fifth, the chair stops patching and has the AI copy's rename re-stated as one rule set with the
+record's (one module, the copy as a second target of the same keyed rules) before any more building.
