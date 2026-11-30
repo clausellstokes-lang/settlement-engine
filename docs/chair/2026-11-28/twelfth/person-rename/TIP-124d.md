@@ -67,7 +67,22 @@ A person's rename (`factionRename.js :: applyNpcRenameToSettlement`; the Library
 | the put-back, byte for byte | 262 | 50 | **16** (COUNTED, as ruled: rule 3 holds the put-back's unkeyed texts) |
 | then a free name: ANOTHER person's sentences rewritten | 0 | 136 people, 93 towns | **0** |
 | then a free name: goals keyed by id to the renamed person moved | | | **158 of 161** |
-| then a free name: the renamed person's OWN sentences the drop wrote, left under the bare base | | | **1,008 of 1,061** (246 people, 113 towns): THE LIMIT FOR THE IDS POINT (L2b) |
+| then a free name: the renamed person's OWN sentences the drop wrote, left under the bare base | | | **1,008 of 1,061** (246 people, 113 towns); narrowed by K12-S6 below (L2b) |
+
+### K12-S6: an edge sentence says whom it means by the edge's own ids (`results/s6/`)
+- **Red first** (9f709ba20, at e8b055ce1's src): C dp-town-2 through the real store, the factor's bracket dropped, then (a) put back, (b) renamed again: the factor's edge sentences (edges without the brewer) stayed under the bare base. Both red; green at 44e3207b8.
+- **A fixture for each arm** (`personRenameReachesSentences`): after a drop, the factor's own edge moves; an edge that also holds the brewer, the brewer's own edge, and an edge holding neither never move. Mutants S6-M1 (the edge rule not keyed), S6-M2 (the namesake check dropped), S6-M3 (the self check dropped) each red.
+- **The census by the ids** (READER 124d's probe 14 and `analyze-unbracket2`, unchanged, at 44e3207b8's src; `results/s6/census-summary.md`), beside the reader's four rows:
+
+| 263 bracketed people, 128 towns | the reader at f8f6258c3 | **K12-S6 (44e3207b8)** |
+|---|---|---|
+| the put-back: the person's own 1,001 edge sentences under the bracketed name again / left under the bare base | 52 / 949 (246 people) | **985 / 16 (8 people)** |
+| a second rename: the person's own 1,008 edge sentences under the old bracketed name / the bare base / the new name | 2 / 949 / 50 | **2 / 16 / 983** |
+| of those under the bare base, on an edge that holds the person and NO namesake | 933 | **0** |
+| other people's edge sentences / goals moved (the drop, the put-back, a second rename) | 0 / 0 | **0 / 0** |
+| the put-back byte for byte; goals keyed to the person under the new name | 16; 158 | **223; 158** |
+
+- **The 16 left** sit on an edge whose `from`/`to` hold the person AND the namesake (8 people, 4 towns; e.g. C dp-hamlet-139, "Fang Sun (the stable keeper) taught Fang Sun everything ..."): nothing moves there, as ruled (L2b).
 
 ### K12-S3: the later mention (`results/s3/`)
 - **Measure first** (12:20 UTC, sent before the build): every person of C and V gave 351 / 285 sentences, all attributable by the generator's own gate, 0 ambiguous, back byte for byte in the simulation.
@@ -121,7 +136,9 @@ A person's rename (`factionRename.js :: applyNpcRenameToSettlement`; the Library
 - **L2 (THE LINE's: the ids point).**
   - Renaming one of two people of one name moves both name keys (the join by name), on the line as here.
   - At this tip, a rename INTO another person's full stored name moves the card's name and no sentence (rule 4), so the two then print as one name. L2 in one act is V dp-city-143: "Rong Xu (the lady)" to "Rong Xu".
-- **L2b (counted, for the ids point).** After a bracket drop, two people print by the same words. A later rename of either leaves that person's own sentences that cannot say whom they mean (1,008 of 1,061 in the census). The put-back is byte for byte for 16 of 263. Edge ids (`from`, `to`) and the card's own homes would tell them apart.
+- **L2b (counted, for the ids point; narrowed by K12-S6).** After a bracket drop, two people print by the same words. Edge sentences now say whom they mean by the edge's own ids (rule 6). What still cannot:
+  - **16 edge sentences on an edge that holds BOTH the person and the namesake** (8 people, 4 towns): after the put-back and after a second rename, they stay under the bare base;
+  - unkeyed texts outside an edge (a third person's `secret.what` / `secret.stakes`, `pressureSentence`, `prominentRelationship`): rule 3 holds them. The put-back is byte for byte for **223 of 263** (40 differ, 78 leaves), COUNTED, not promised.
 - **L3 and L4 (CORRECTED by READER 124d's F3).**
   - A person's rename refuses on a canon TOWN. The advance asks for a canon WORLD. `canonizeCampaignWorld` canonizes no member town, so a DRAFT town of a canonized world lives, and its people can be renamed.
   - The store's three cases of a write inside the rename's await hold (`personRenameDuringAdvance`).
