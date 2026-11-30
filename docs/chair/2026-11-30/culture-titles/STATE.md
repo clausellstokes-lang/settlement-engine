@@ -11,14 +11,12 @@ Every ruling, verbatim: RULINGS-127.md (beside this file).
 - **U3 (i)**, the birth matchers read the face key (9d0eb9b1c, 69cbc5d42; and the tie draw's key, 1058b9c47). 12 sites. With the forms unchanged, births are byte-equal 1,800/1,800.
 - **U3 (ii)**, the six forms (e1c7c5ddc). 984 births move, 0 towns beyond the phrases. 127-8's diagnosis (`clergy`) was MINE and wrong (it was the tie key); the chair has been told.
 
-## IN THE TREE, NOT COMMITTED
-- `CULTURE_TRUE_127_FACES` becomes the keys of one `CULTURE_TRUE_127_FORMS` block. This cures the walker's fresh hit "the granary reeve" honestly; births and tests are being proved.
-
 ## HELD, waiting on the chair
+- **U6b (g1), STOPPED at 127-5 (3).** Built: the alias leaf, every keyed reader, and the red test green. Saved as U6B-WIP.patch (applies on 02b823b3b), not committed. 45 V towns move and 41 move beyond the names. Even with the prose hash and 13 word matchers re-pointed (a scratch experiment), 41 remain: name-keyed sorts and tie-breaks re-order the stream. Options sent at about 13:50: (k1) accept (my recommendation), (k2) chase, (k3) defer to 127c. 127-7 (a) is measured: no bundle validates a name, so an old AI function would not reject one, only fail to recognise it.
 - **The walker's 3 fresh hits**, U3's form values "the senior priest", "the chief priest", "the granary keeper": presumedThings.walker is RED on the branch until ruled. I recommend r1: bank them by hand with a named births test. Asked at about 13:30.
 
 ## NEXT
-U6b (g1) under 127-5 and 127-7 (the alias table in a module the edge entries include; a test per door; the four bundle lines; the release line). Then: ask the chair for the line's hash and merge it; arm B walks the voices' quotes; first paint at the tip against 1,205,770 B; goldens named; `TIP? 127 <sha>`.
+Arm B walks the voices' quotes (after the line's merge). U6b on the chair's ruling. Then: ask the chair for the line's hash and merge it; arm B walks the voices' quotes; first paint at the tip against 1,205,770 B; goldens named; `TIP? 127 <sha>`.
 
 ## MEASURED
 - First paint at b340f50a0: 1,205,770 B raw (my BFS over dist, which is `vendorPdfLazy.test.js`'s own; tool `closure.mjs` in the scratchpad).

@@ -1,0 +1,448 @@
+diff --git a/src/data/boughtHallNames.js b/src/data/boughtHallNames.js
+index 4a4801da1..6023ed355 100644
+--- a/src/data/boughtHallNames.js
++++ b/src/data/boughtHallNames.js
+@@ -1,7 +1,8 @@
+ /**
+  * data/boughtHallNames.js — THE BOUGHT HALL'S BIRTH NAMES, IN ONE HOME (C1B, point 117; the tenth chair's RULING-R24 R24r
+  * item 4). C1 (R24-C1, R24g (2), R24m) gave the hall a criminal interest has bought a plain name at birth, so that a player's
+- * page no longer announces the crime: "Corrupt Council" -> "Council of Aldermen" (a town), "Corrupt City Council" ->
++ * page no longer announces the crime: "Corrupt Council" -> "Council of Notables" (a town; born "Council of Aldermen" until
++ * CULTURE-TRUE 127, U6b: that name reads as this one through data/governmentNameAliases.js), "Corrupt City Council" ->
+  * "Council of Syndics" (a city), "Shadow Senate" -> "Senate" (a metropolis). The old names stay readable for saved places.
+  * The meaning the old names carried by their WORDS ("corrupt", "shadow") is now carried by the EXACT birth name, and every
+  * reader that took that meaning from the words reads the birth name AS IT READS THE OLD NAME this table pairs it with:
+@@ -10,7 +11,7 @@
+  * return, keeps its own literal rename: that module stands at its 800-line ceiling.) A reader that uses a power's name as an arbitrary key
+  * may re-deal (R24m), and reads nothing here.
+  *
+- * WHY THE DATA LAYER: a pure leaf (no imports) that a domain file and a generator file may both import without a new layer
++ * WHY THE DATA LAYER: a leaf (its one import the alias leaf governmentNameAliases.js) that a domain file and a generator file may both import without a new layer
+  * edge (`engine-core` -> `data` is the lawful direction; cf. `data/people/powerSentenceName.js`).
+  *
+  * ⛔ NEVER A USER'S OWN ROW: the exact-name reading never applies to a power the record marks as the user's own
+@@ -29,7 +30,7 @@
+ 
+ /** The three birth names, each with the old name it replaces (town, city, metropolis). @type {ReadonlyArray<BoughtHall>} */
+ export const BOUGHT_HALL_NAMES = Object.freeze([
+-  Object.freeze({ birthName: 'Council of Aldermen', oldName: 'Corrupt Council' }),
++  Object.freeze({ birthName: 'Council of Notables', oldName: 'Corrupt Council' }),
+   Object.freeze({ birthName: 'Council of Syndics', oldName: 'Corrupt City Council' }),
+   Object.freeze({ birthName: 'Senate', oldName: 'Shadow Senate' }),
+ ]);
+@@ -37,7 +38,7 @@ export const BOUGHT_HALL_NAMES = Object.freeze([
+ /** The old name a birth name replaces, for the EXACT birth name (trimmed; case and any suffix kept), else null.
+  *  @param {unknown} name @returns {string | null} */
+ export function boughtHallOldName(name) {
+-  const n = typeof name === 'string' ? name.trim() : '';
++  const n = typeof name === 'string' ? String(currentGovernmentName(name.trim())) : ''; // CULTURE-TRUE 127 (U6b): "Council of Aldermen" reads as the new birth name
+   return BOUGHT_HALL_NAMES.find((h) => h.birthName === n)?.oldName ?? null;
+ }
+ 
+@@ -75,3 +76,5 @@ export function boughtHallOldNameOfRow(row) {
+ export function boughtHallOldNameOfCriminalRow(row) {
+   return row && typeof row === 'object' && categoryOf(row) === 'criminal' ? boughtHallOldNameOfRow(row) : null;
+ }
++
++import { currentGovernmentName } from './governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b): the one alias table
+diff --git a/src/data/cultureOfficeTitles.js b/src/data/cultureOfficeTitles.js
+index 6d4bdba7b..7ecd1c6df 100644
+--- a/src/data/cultureOfficeTitles.js
++++ b/src/data/cultureOfficeTitles.js
+@@ -102,7 +102,7 @@ export const GOVERNMENT_FAMILY = Object.freeze({
+   'Guild Council': 'guild', 'Guild Authority': 'guild', 'Grand Guild Council': 'guild', "Guildmasters' Moot": 'guild',
+   'Guildhall Council': 'guild', 'Grand Guild Assembly': 'guild',
+   // faith
+-  'Priestly Guidance': 'faith', 'Church Council': 'faith', 'Ecclesiastical Council': 'faith',
++  'Priestly Guidance': 'faith', 'Temple Council': 'faith', 'High Temple Council': 'faith', // CULTURE-TRUE 127 (U6b): the old names read through governmentNameAliases.js
+   'Theocratic Council': 'faith', 'High Theocratic Council': 'faith',
+   // military
+   'Militia Command': 'military', 'Military Council': 'military', 'Military City Council': 'military',
+@@ -111,7 +111,7 @@ export const GOVERNMENT_FAMILY = Object.freeze({
+   'Circle of Adepts': 'arcane', 'Arcane Council': 'arcane', 'Arcane Senate': 'arcane', 'Grand Arcane Council': 'arcane',
+   // criminal: a captured seat
+   'Corrupt Council': 'underboss', 'Corrupt City Council': 'underboss', 'Shadow Senate': 'underboss',
+-  'Council of Aldermen': 'underboss', 'Council of Syndics': 'underboss', Senate: 'underboss', // R24-C1 (CLOSE-7 BATCH): the birth names, by exact name; the old forms kept for saved places
++  'Council of Notables': 'underboss', 'Council of Syndics': 'underboss', Senate: 'underboss', // R24-C1 (CLOSE-7 BATCH): the birth names, by exact name; the old forms kept for saved places
+   'Corrupt Oligarchy': 'underboss', 'Shadowed Council': 'underboss',
+ });
+ 
+@@ -238,7 +238,7 @@ const formOf = (cell, sex) => (typeof cell === 'string' ? cell : sex === 'female
+  * @param {unknown} form the government's (the governing power's) name @returns {string | null}
+  */
+ export function officeFamilyOfForm(form) {
+-  return own(GOVERNMENT_FAMILY, typeof form === 'string' ? form.trim() : form);
++  return own(GOVERNMENT_FAMILY, typeof form === 'string' ? currentGovernmentName(form.trim()) : form); // CULTURE-TRUE 127 (U6b): an old name reads as the new
+ }
+ 
+ /**
+@@ -262,7 +262,7 @@ export function officeTitleOf({ family, tier, culture = null, sovereign = false,
+  * so the fallback is today's byte for byte). @param {string | null} government @param {string} tier @returns {string}
+  */
+ export const todayOfficeTitle = (government, tier) =>
+-  own(OFFICE_TITLES, government) || own(CIVIC_OFFICE_BY_SIZE, tier) || 'Mayor';
++  own(OFFICE_TITLES, currentGovernmentName(government)) || own(CIVIC_OFFICE_BY_SIZE, tier) || 'Mayor'; // CULTURE-TRUE 127 (U6b): an old name reads as the new
+ 
+ /**
+  * THE TITLE, NEVER BLANK (the chair's CT1): the culture's word, else the base ladder's, else today's title for the
+@@ -330,3 +330,5 @@ export function officeWordInfo(word) {
+   const sex = sexes.size === 1 ? [...sexes][0] : todayCrown ? (w === 'queen' ? 'female' : w === 'king' ? 'male' : null) : null;
+   return { families: [...families].sort(), sovereign, crown, sex };
+ }
++
++import { currentGovernmentName } from './governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b): the one alias table
+diff --git a/src/data/governmentNameAliases.js b/src/data/governmentNameAliases.js
+new file mode 100644
+index 000000000..14a3d3922
+--- /dev/null
++++ b/src/data/governmentNameAliases.js
+@@ -0,0 +1,52 @@
++/**
++ * data/governmentNameAliases.js — THE GOVERNMENT NAMES' RENAMES, IN ONE HOME (CULTURE-TRUE 127, U6b: the thirteenth chair's
++ * rulings 127-5 and 127-7 of 2026-11-30, option (g1), on the owner's "setting agnostic"). Three governing bodies were born
++ * under one faith's or one nation's word; the birth now writes the plain name, and the OLD name stays readable:
++ *
++ *   "Church Council"         -> "Temple Council"        (a village's or a town's religious seat)
++ *   "Ecclesiastical Council" -> "High Temple Council"   (a city's religious seat, and the religious row's alternate)
++ *   "Council of Aldermen"    -> "Council of Notables"   (the bought hall of a town: data/boughtHallNames.js, whose own
++ *                                                         old name "Corrupt Council" stands behind it)
++ *
++ * ⭐ ONE TABLE, READ WHERE A NAME RESOLVES TO ITS GOVERNMENT: every reader that keys on a government's name (the seat
++ * table's form reader and pair check, `cultureOfficeTitles.js :: governmentFamilyOf` and its office title,
++ * `representatives.js`'s office title, the bought hall's old name, the fixer's title, the birth's own tables) reads
++ * `currentGovernmentName(name)` first, so a town that holds an OLD name, from whatever door it came in by (a saved town,
++ * an import, a gallery share), resolves to the same government as one that holds the new name. Its tables are keyed by
++ * the NEW names only. A name this table does not hold passes UNCHANGED (a DM's own government keeps its words).
++ * Every edge entry includes this module through `domain/seat/seatTable.js` (engine, aiCharter, aiGrounding,
++ * aiOutputSchema).
++ *
++ * A zero-import leaf.
++ * @enforced-by tests/data/governmentNameAliases127.test.js
++ */
++
++/** @typedef {{ readonly name: string, readonly oldNames: ReadonlyArray<string> }} GovernmentRename */
++
++/** The three renames: the name the birth writes, and the names it replaces. @type {ReadonlyArray<GovernmentRename>} */
++export const GOVERNMENT_NAME_RENAMES = Object.freeze([
++  Object.freeze({ name: 'Temple Council', oldNames: Object.freeze(['Church Council']) }),
++  Object.freeze({ name: 'High Temple Council', oldNames: Object.freeze(['Ecclesiastical Council']) }),
++  Object.freeze({ name: 'Council of Notables', oldNames: Object.freeze(['Council of Aldermen']) }),
++]);
++
++/** old name -> the name the birth writes now. @type {ReadonlyMap<string, string>} */
++const CURRENT = new Map(GOVERNMENT_NAME_RENAMES.flatMap((r) => r.oldNames.map((o) => /** @type {[string, string]} */ ([o, r.name]))));
++
++/**
++ * The name a government resolves as: an OLD name (exact, trimmed; a transfer's " Ascendant" suffix kept) reads as the
++ * name the birth writes now; every other value is returned UNCHANGED (a non-string included).
++ * @template T @param {T} name @returns {T | string}
++ */
++export function currentGovernmentName(name) {
++  if (typeof name !== 'string') return name;
++  const t = name.trim();
++  const m = /^(.*?)( Ascendant)?$/.exec(t);
++  const bare = m ? m[1] : t;
++  return CURRENT.has(bare) ? `${CURRENT.get(bare)}${m && m[2] ? m[2] : ''}` : name;
++}
++
++/** Is this an old name the table renames (exact, trimmed)? @param {unknown} name @returns {boolean} */
++export function isOldGovernmentName(name) {
++  return typeof name === 'string' && CURRENT.has(name.trim().replace(/ Ascendant$/, ''));
++}
+diff --git a/src/data/officeTitles.js b/src/data/officeTitles.js
+index c4a47cd32..f1e562999 100644
+--- a/src/data/officeTitles.js
++++ b/src/data/officeTitles.js
+@@ -15,7 +15,7 @@ export const OFFICE_TITLES = Object.freeze({
+   "Headman's Authority": 'Headman', 'Elected Reeve': 'Reeve', 'Priestly Guidance': 'Elder Priest',
+   'Town Mayor': 'Mayor', 'Town Council': 'Mayor', 'City Council': 'Lord Mayor', 'Grand Council': 'Lord Mayor',
+   'Democratic assembly': 'Speaker of the Assembly', 'City-State Council': 'First Councillor',
+-  'Church Council': 'Warden of the Council', 'Ecclesiastical Council': 'Lord Warden', 'Theocratic Council': 'Lord Warden',
++  'Temple Council': 'Warden of the Council', 'High Temple Council': 'Lord Warden', 'Theocratic Council': 'Lord Warden', // CULTURE-TRUE 127 (U6b): keyed by the new names; readers resolve an old one (governmentNameAliases.js)
+   'High Theocratic Council': 'Lord Protector of the Faith',
+   'Militia Command': 'Captain of the Muster', 'Military Council': 'Captain-Mayor', 'Military City Council': 'Lord Marshal',
+   'Grand Military Council': 'Lord Marshal', 'Garrison Command': 'Lord Marshal',
+diff --git a/src/domain/seat/seatTable.js b/src/domain/seat/seatTable.js
+index ca8d1e6f2..93d1c7386 100644
+--- a/src/domain/seat/seatTable.js
++++ b/src/domain/seat/seatTable.js
+@@ -123,10 +123,10 @@ export const SEAT_TABLE = Object.freeze({
+     { 'Grand Merchant Senate': 2, 'Merchant City Council': 1, 'Merchant oligarchy': 1, 'Grand Merchant Oligarchy': 1,
+       'Merchant Guild Council': 1, 'Grand Guild Consortium': 1, 'Guild Authority': 1, 'Grand Guild Council': 1 },
+     { 'Royal Authority': 'trade_wealth', 'Ducal Governorship': 'trade_wealth' }),
+-  [A.RELIGIOUS]: row('temple_authority', 'temple_authority', 'Ecclesiastical Council',
+-    { 'Church Council': 2, 'Priestly Guidance': 1 },
+-    { 'Theocratic Council': 2, 'Church Council': 1 },
+-    { 'High Theocratic Council': 2, 'Ecclesiastical Council': 1 }),
++  [A.RELIGIOUS]: row('temple_authority', 'temple_authority', 'High Temple Council', // CULTURE-TRUE 127 (U6b): the old names read through governmentNameAliases.js
++    { 'Temple Council': 2, 'Priestly Guidance': 1 },
++    { 'Theocratic Council': 2, 'Temple Council': 1 },
++    { 'High Theocratic Council': 2, 'High Temple Council': 1 }),
+   [A.ARCANE]: row('arcane_magocracy', 'arcane_magocracy', null,
+     { 'Circle of Adepts': 2 },
+     { 'Arcane Council': 2 },
+@@ -230,7 +230,7 @@ export function oldLawFamilyOf(kind) {
+ 
+ /** A form's own name, without the transfer's " Ascendant" collision suffix.
+  *  @param {unknown} form @returns {string} */
+-const bareForm = (form) => String(form ?? '').trim().replace(/ Ascendant$/, '');
++const bareForm = (form) => String(currentGovernmentName(String(form ?? '').trim())).replace(/ Ascendant$/, ''); // CULTURE-TRUE 127 (U6b): an old name reads as the new
+ 
+ /** Every form a row holds as its own: its bands and its alternate.
+  *  @param {SeatRow} r @returns {string[]} */
+@@ -310,3 +310,5 @@ export function ownKindOf(power) {
+   if (/craft|artisan/i.test(String(p.faction || ''))) return A.CRAFT;
+   return kind === A.CIVIC ? A.GOVERNMENT : kind;
+ }
++
++import { currentGovernmentName } from '../../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b): the one alias table
+diff --git a/src/generators/people/mintTitles.js b/src/generators/people/mintTitles.js
+index 7beb9fa92..dd729f301 100644
+--- a/src/generators/people/mintTitles.js
++++ b/src/generators/people/mintTitles.js
+@@ -44,7 +44,7 @@ export const SEAT_MINT_TITLES = Object.freeze({
+   'Religious Authorities': 'the high priest',
+   'Priestly Guidance': 'the elder priest',
+   "Thieves' Guild": 'the guildmaster',
+-  'Corrupt Council': "the council's fixer", 'Council of Aldermen': "the council's fixer", // R24-C1 (CLOSE-7 BATCH): the birth name, by exact name; the old form kept for saved places
++  'Corrupt Council': "the council's fixer", 'Council of Notables': "the council's fixer", // R24-C1 (CLOSE-7 BATCH): the birth name, by exact name; the old form kept for saved places
+   'Merchant Guilds': 'the guild master',
+   'Craft Guilds': 'the craft-guild master',
+   'Grain Holders': 'the grain factor',
+@@ -102,7 +102,7 @@ const OTHER_FALLBACK = Object.freeze({ role: 'Leader', category: 'other', titleK
+  */
+ export function seatMintTitleFor(power) {
+   const name = String(power || '').trim();
+-  const title = SEAT_MINT_TITLES[name];
++  const title = SEAT_MINT_TITLES[currentGovernmentName(name)]; // CULTURE-TRUE 127 (U6b): an old name reads as the new (the head's line prints the name it holds)
+   return title ? { title, fallback: false } : { title: headOf(name || 'the seat'), fallback: true };
+ }
+ 
+@@ -120,3 +120,5 @@ export function otherMintRowFor(power) {
+   if (found) return { ...found, fallback: false };
+   return { title: headOf(name || 'the power'), ...OTHER_FALLBACK, fallback: true };
+ }
++
++import { currentGovernmentName } from '../../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b): the one alias table
+diff --git a/src/generators/people/representatives.js b/src/generators/people/representatives.js
+index dbe65f40c..505a65679 100644
+--- a/src/generators/people/representatives.js
++++ b/src/generators/people/representatives.js
+@@ -257,7 +257,7 @@ export { OFFICE_TITLES } from '../../data/officeTitles.js';
+ 
+ /** @param {string} government @param {string} tier @returns {string} */
+ export function officeTitleFor(government, tier) {
+-  return OFFICE_TITLES[government] || CIVIC_OFFICE_BY_SIZE[tier] || 'Mayor';
++  return OFFICE_TITLES[currentGovernmentName(government)] || CIVIC_OFFICE_BY_SIZE[tier] || 'Mayor'; // CULTURE-TRUE 127 (U6b): an old name reads as the new
+ }
+ 
+ /**
+@@ -568,3 +568,5 @@ export function generateRepresentatives(settlement, culture = 'germanic', config
+   // Draw-free: a name shared by two cards takes a role qualifier, never a second draw.
+   return disambiguateNPCDisplayNames(cards);
+ }
++
++import { currentGovernmentName } from '../../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b): the one alias table
+diff --git a/src/generators/power/rulingStructure.js b/src/generators/power/rulingStructure.js
+index 502893a5a..eac62eb4d 100644
+--- a/src/generators/power/rulingStructure.js
++++ b/src/generators/power/rulingStructure.js
+@@ -187,8 +187,8 @@ export const generatePowerStructure = (
+               govBody === 'Grand Council'
+                 ? 'High Theocratic Council'
+                 : govBody === 'City Council'
+-                  ? 'Ecclesiastical Council'
+-                  : 'Church Council',
++                  ? 'High Temple Council'
++                  : 'Temple Council',
+             economy:
+               govBody === 'Grand Council'
+                 ? 'Grand Merchant Senate'
+@@ -226,7 +226,7 @@ export const generatePowerStructure = (
+             topPriority > 65
+               ? {
+                   military: 'Military Council',
+-                  religion: 'Church Council',
++                  religion: 'Temple Council',
+                   economy: 'Merchant Council',
+                   criminal: 'Corrupt Council',
+                   magic: 'Arcane Council',
+@@ -234,7 +234,7 @@ export const generatePowerStructure = (
+               : (topPriority > 55 &&
+                   {
+                     military: 'Military Council',
+-                    religion: 'Church Council',
++                    religion: 'Temple Council',
+                     economy: 'Merchant Council',
+                     criminal: 'Corrupt Council',
+                     magic: 'Arcane Council',
+@@ -263,7 +263,7 @@ export const generatePowerStructure = (
+                     ? topPriority > 65
+                       ? {
+                           military: 'Military City Council',
+-                          religion: 'Ecclesiastical Council',
++                          religion: 'High Temple Council',
+                           economy: 'Merchant City Council',
+                           criminal: 'Corrupt City Council',
+                           magic: 'Arcane Council',
+@@ -280,7 +280,7 @@ export const generatePowerStructure = (
+                     : topPriority > 65
+                       ? {
+                           military: 'Military Council',
+-                          religion: 'Church Council',
++                          religion: 'Temple Council',
+                           economy: 'Merchant Council',
+                           criminal: 'Town Council',
+                           magic: 'Arcane Council',
+@@ -288,13 +288,13 @@ export const generatePowerStructure = (
+                       : (topPriority > 55 &&
+                           {
+                             military: 'Military Council',
+-                            religion: 'Church Council',
++                            religion: 'Temple Council',
+                             economy: 'Merchant Council',
+                             criminal: 'Town Council',
+                             magic: 'Arcane Council',
+                           }[topCategory]) ||
+                         'Town Council');
+-  return /** @type {[any, any]} */ ([/** @type {Record<string, string>} */ ({ 'Corrupt Council': 'Council of Aldermen', 'Corrupt City Council': 'Council of Syndics', 'Shadow Senate': 'Senate' })[governingFaction] ?? governingFaction, govModifier]); // R24-C1 (CLOSE-7 BATCH; RULING-R24 R24-C1, R24g (2), R24m): the bought hall is born under the plain name the chair ruled; every reader that takes MEANING from the name knows it by exact name (the old forms kept for saved places); a reader that uses the name as an arbitrary key may re-deal (R24m)
++  return /** @type {[any, any]} */ ([/** @type {Record<string, string>} */ ({ 'Corrupt Council': 'Council of Notables', 'Corrupt City Council': 'Council of Syndics', 'Shadow Senate': 'Senate' })[governingFaction] ?? governingFaction, govModifier]); // R24-C1 (CLOSE-7 BATCH; RULING-R24 R24-C1, R24g (2), R24m): the bought hall is born under the plain name the chair ruled; every reader that takes MEANING from the name knows it by exact name (the old forms kept for saved places); a reader that uses the name as an arbitrary key may re-deal (R24m)
+   };
+   const [governingFaction, govModifier] = drawCouncilOfAKind(chooseGoverning, topCategory, topPriority, priorityByCategory, govBody, nativeInstitutions);
+   let informalModifier = null;
+@@ -337,7 +337,7 @@ export const generatePowerStructure = (
+         'A grand council of senior officials, guild masters, and appointed magnates governs the metropolis; the council is always split into camps, and real power shifts between blocs.',
+       'Military City Council':
+         'Military officers hold decisive influence over civilian governance; the council ratifies what the commanders decide.',
+-      'Ecclesiastical Council':
++      'High Temple Council':
+         'Senior clergy hold effective civic authority through the council; religious law shapes civil policy.', // BAR3-POWERS (C5398): no elected body the roster lacks
+       'Merchant City Council': 'Wealthy merchants dominate council seats; trade interests drive policy and taxation.',
+       'Corrupt City Council':
+@@ -352,12 +352,12 @@ export const generatePowerStructure = (
+         "The guilds have formalised their political control; the city's elected bodies are largely ceremonial.",
+       'Military Council':
+         'Military commanders and their officers carry the most weight; ordinary business waits on the needs of defence.',
+-      'Church Council':
++      'Temple Council':
+         'Priests sit on the council, and church law and the council\'s law are hard to tell apart.',
+       'Merchant Council':
+         'Prominent merchants dominate the council; trade and taxation policy favour commercial interests.',
+       'Corrupt Council':
+-        'The governing body is systematically compromised; offices are sold and justice is purchasable.', 'Council of Aldermen': 'The governing body is systematically compromised; offices are sold and justice is purchasable.', // R24-C1
++        'The governing body is systematically compromised; offices are sold and justice is purchasable.', 'Council of Notables': 'The governing body is systematically compromised; offices are sold and justice is purchasable.', // R24-C1
+       'Arcane Council':
+         'Mages and scholars hold the offices here; skill in magic is what earns a seat.',
+       'Grand Merchant Senate':
+@@ -385,7 +385,7 @@ export const generatePowerStructure = (
+     govDescByFaction = {
+       'Military Council': 'Military commanders hold direct political authority; civic life is subordinate to defence.',
+       'Theocratic Council': 'Religious leadership governs directly; doctrine shapes law and policy.',
+-      'Church Council': 'Clergy hold substantial political authority alongside civic governance.',
++      'Temple Council': 'Clergy hold substantial political authority alongside civic governance.',
+       'Merchant oligarchy':
+         'Wealthy merchants hold exclusive power; office is effectively purchased through commercial success.',
+       'Merchant Council': 'Merchant interests dominate the council; trade policy is the primary concern.',
+@@ -584,10 +584,10 @@ export const generatePowerStructure = (
+         ? 'Clergy operate here but the church holds little civic authority; organised crime has crowded out most formal moral influence.'
+         : governingFaction && governingFaction.includes('Theocratic Council')
+           ? 'Religious law governs directly; clergy are administrators as much as priests, and doctrine shapes civic ordinance.'
+-          : governingFaction && governingFaction.includes('Church Council')
++          : governingFaction && /(?<!High )Temple Council/.test(governingFaction) // CULTURE-TRUE 127 (U6b): "Church Council"'s place (never the High one, as before)
+             ? 'Church authority is the formal source of governing legitimacy here; clergy hold both spiritual and temporal jurisdiction.'
+             : religiousPower > 24
+-              ? factsOf({ institutions: nativeInstitutions }).faith.hasChurch && /ecclesiastical/i.test(String(governingFaction || '')) // TAIL-POWERS-4 (04923): "all ecclesiastical" only under the church's own seat; TAIL-CLOSE-SRC-3: the church is the vocabulary's `church` atom
++              ? factsOf({ institutions: nativeInstitutions }).faith.hasChurch && /High Temple Council/.test(String(governingFaction || '')) /* CULTURE-TRUE 127 (U6b): "Ecclesiastical Council"'s place */ // TAIL-POWERS-4 (04923): "all ecclesiastical" only under the church's own seat; TAIL-CLOSE-SRC-3: the church is the vocabulary's `church` atom
+                 ? 'Church institutions hold direct temporal power; tithes, land, and courts are all ecclesiastical.'
+                 : "Church holds substantial temporal power; tithes fund civic works and the clergy's opinion on appointments carries decisive weight."
+               : religiousPower > 17
+diff --git a/tests/data/governmentNameAliases127.test.js b/tests/data/governmentNameAliases127.test.js
+new file mode 100644
+index 000000000..fd995ee3d
+--- /dev/null
++++ b/tests/data/governmentNameAliases127.test.js
+@@ -0,0 +1,84 @@
++/**
++ * governmentNameAliases127.test.js — CULTURE-TRUE 127, U6b (the thirteenth chair's rulings 127-5 and 127-7 of 2026-11-30,
++ * option (g1)): THE BIRTH WRITES THE PLAIN NAME, AND EVERY READER GIVES THE NEW NAME THE OLD NAME'S ANSWER. "Church
++ * Council" -> "Temple Council", "Ecclesiastical Council" -> "High Temple Council", "Council of Aldermen" -> "Council of
++ * Notables" (data/governmentNameAliases.js, the one table). Each arm below is a reader that keys on a government's name; for
++ * each pair, the NEW name must give the answer the OLD name gives today (RED before the rename: the readers did not know
++ * the new names), and the OLD name must keep it (a saved town that holds it). The expected answers are literals, today's.
++ */
++import { describe, expect, test } from 'vitest';
++import { currentGovernmentName, GOVERNMENT_NAME_RENAMES, isOldGovernmentName } from '../../src/data/governmentNameAliases.js';
++import { formKindOf, pairLicense, SEAT_TABLE } from '../../src/domain/seat/seatTable.js';
++import { officeFamilyOfForm, todayOfficeTitle } from '../../src/data/cultureOfficeTitles.js';
++import { officeTitleFor } from '../../src/generators/people/representatives.js';
++import { boughtHallOldName, BOUGHT_HALL_NAMES } from '../../src/data/boughtHallNames.js';
++import { seatMintTitleFor } from '../../src/generators/people/mintTitles.js';
++
++const PAIRS = /** @type {const} */ ([
++  ['Church Council', 'Temple Council'],
++  ['Ecclesiastical Council', 'High Temple Council'],
++  ['Council of Aldermen', 'Council of Notables'],
++]);
++
++describe('127 U6b: the alias table', () => {
++  test('an old name reads as the new; every other value passes unchanged', () => {
++    for (const [oldName, name] of PAIRS) {
++      expect(currentGovernmentName(oldName)).toBe(name);
++      expect(currentGovernmentName(` ${oldName} `)).toBe(name);
++      expect(currentGovernmentName(`${oldName} Ascendant`)).toBe(`${name} Ascendant`);
++      expect(currentGovernmentName(name)).toBe(name);
++      expect(isOldGovernmentName(oldName)).toBe(true);
++      expect(isOldGovernmentName(name)).toBe(false);
++    }
++    expect(currentGovernmentName('Theocratic Council')).toBe('Theocratic Council');
++    expect(currentGovernmentName('Corrupt Council')).toBe('Corrupt Council'); // the bought hall's own old name: boughtHallNames.js reads it
++    expect(currentGovernmentName("The Abbot's Moot")).toBe("The Abbot's Moot"); // a DM's own name
++    expect(currentGovernmentName(null)).toBe(null);
++    expect(GOVERNMENT_NAME_RENAMES.map((r) => r.name)).toEqual(['Temple Council', 'High Temple Council', 'Council of Notables']);
++  });
++});
++
++describe('127 U6b: every reader gives the new name the old name\'s answer, and keeps the old name\'s (today\'s literals)', () => {
++  test('the seat table: the form reader and the pair check', () => {
++    const kinds = { 'Church Council': 'religious', 'Ecclesiastical Council': 'religious', 'Council of Aldermen': 'criminal' };
++    for (const [oldName, name] of PAIRS) {
++      expect(formKindOf(name), name).toBe(kinds[oldName]);
++      expect(formKindOf(oldName), oldName).toBe(kinds[oldName]);
++      expect(formKindOf(`${name} Ascendant`)).toBe(kinds[oldName]);
++      expect(pairLicense(kinds[oldName], name)).toEqual({ pair: 'own', circumstance: null });
++      expect(pairLicense(kinds[oldName], oldName)).toEqual({ pair: 'own', circumstance: null });
++    }
++    // the birth's and the transfer's draw: the religious row holds the new names only, in today's places and weights
++    const rel = SEAT_TABLE.religious;
++    expect(rel.alt).toBe('High Temple Council');
++    expect(rel.bands.small).toEqual({ 'Temple Council': 2, 'Priestly Guidance': 1 });
++    expect(rel.bands.town).toEqual({ 'Theocratic Council': 2, 'Temple Council': 1 });
++    expect(rel.bands.large).toEqual({ 'High Theocratic Council': 2, 'High Temple Council': 1 });
++  });
++
++  test('the office family and the office title (cultureOfficeTitles.js, representatives.js)', () => {
++    const family = { 'Church Council': 'faith', 'Ecclesiastical Council': 'faith', 'Council of Aldermen': 'underboss' };
++    const title = { 'Church Council': 'Warden of the Council', 'Ecclesiastical Council': 'Lord Warden', 'Council of Aldermen': 'Mayor' };
++    for (const [oldName, name] of PAIRS) {
++      for (const n of [name, oldName]) {
++        expect(officeFamilyOfForm(n), n).toBe(family[oldName]);
++        expect(todayOfficeTitle(n, 'town'), n).toBe(title[oldName]);
++        expect(officeTitleFor(n, 'town'), n).toBe(title[oldName]);
++      }
++    }
++  });
++
++  test('the bought hall: the town\'s birth name is "Council of Notables", and both it and a saved "Council of Aldermen" read as "Corrupt Council"', () => {
++    expect(BOUGHT_HALL_NAMES[0]).toEqual({ birthName: 'Council of Notables', oldName: 'Corrupt Council' });
++    expect(boughtHallOldName('Council of Notables')).toBe('Corrupt Council');
++    expect(boughtHallOldName('Council of Aldermen')).toBe('Corrupt Council');
++    expect(boughtHallOldName('Council of Syndics')).toBe('Corrupt City Council'); // the control: untouched
++  });
++
++  test('the seat\'s mint title (mintTitles.js): the fixer is the hall\'s, by either name; the head of a renamed council prints the name it holds', () => {
++    expect(seatMintTitleFor('Council of Notables')).toEqual({ title: "the council's fixer", fallback: false });
++    expect(seatMintTitleFor('Council of Aldermen')).toEqual({ title: "the council's fixer", fallback: false });
++    expect(seatMintTitleFor('Temple Council')).toEqual({ title: 'the head of Temple Council', fallback: true });
++    expect(seatMintTitleFor('Church Council')).toEqual({ title: 'the head of Church Council', fallback: true }); // a saved town keeps its words
++  });
++});
