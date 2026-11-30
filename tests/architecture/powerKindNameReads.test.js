@@ -82,6 +82,10 @@ const EXEMPT = Object.freeze({
   'src/domain/seat/seatTable.js': { count: 1, reason: ROUTED4('a craft power by /craft|artisan/: kind.craftPower') },
   'src/domain/spatial/cultureDistance.js': { count: 1, reason: `${IDENTITY} (two towns under one governing name)` },
   'src/domain/summary/settlementQuickGuide.js': { count: 1, reason: ROUTED_R1('the guide\'s guild and estate clauses (powersNamed): kind.commerceGuild, kind.estate') },
+  // the merge of the voices (126b, fce944924; RENAME-BUILD 4): the power card's BODY tests the stress face row's leaderless text, the
+  // row found by stressPowerRowOf, which answers a renamed power by its stored kind.dmFace first (K3-2 (7)); 1,800 births, every power
+  // renamed: 6,678 power cards, 0 change their body (14 are not a body)
+  'src/domain/voices/cardsOf.js': { count: 1, reason: 'routed (K3-2 (7)) — a power card\'s body by its stress face row\'s leaderless text (354): stressPowerRowOf reads kind.dmFace first' },
   'src/domain/worldPulse/thievesGuild.js': { count: 1, reason: ROUTED4('a criminal power by CRIMINAL_NAME_RE (the world pulse): dmKind.guild, owner-only (K3-2 (5))') },
   'src/generators/density/applyDensityLaw.js': { count: 1, reason: GENERATION },
   'src/generators/factionDynamics.js': { count: 3, reason: GENERATION },
