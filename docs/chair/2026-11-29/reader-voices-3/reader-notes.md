@@ -835,7 +835,7 @@ doubt. The reasons, each by my own run:
 > today can carry that, but the standard's text does not yet say so.
 (The message's table is given here as running text; its figures are the sections' own.)
 
-## 29. FINDING R4-1: R3-5 IS FIVE LINES, NOT TWO (sent to the chair at 09:00 UTC 2026-11-30; written 09:07 UTC; CONFIRMED)
+## 29. FINDING R4-1: R3-5 IS FIVE LINES, NOT TWO (sent to the chair at 09:00 UTC 2026-11-30; written 09:06 UTC; CONFIRMED)
 V-4 (F), "ONE PLAN ON EVERY SURFACE", as the chair narrowed it at R3-6 (2) ("SettlementDetail, ExportDraftButton and SessionMode
 keep their threading"): the DM's own rites (the store's `customContent.traditions`) reach the plan by SEVEN lines of source.
 Each planted alone at ae67d51a5 (`/home/user/wt/jmut`, restored by git after each; `tools/rv4-mutants.py.txt`, the set
