@@ -1,0 +1,13 @@
+base:  Tests 43 passed (43) | 
+P4:  Tests 1 failed | 42 passed (43) | no assignment to a kind key in src stands outside facts/powerKind.js :: kindFromName;
+M1spread:  Tests 1 failed | 42 passed (43) | the scan can fail: READER 124b's plant P4 in factionRename.js and a computed write are seen;
+M1bspread:  Tests 43 passed (43) | 
+M2alias:  Tests 43 passed (43) | 
+M3assign:  Tests 43 passed (43) | 
+M4return:  Tests 43 passed (43) | 
+M5nested:  Tests 43 passed (43) | 
+M6list:  Tests 9 failed | 34 passed (43) | C dp-city-45's Royal Authority, every power renamed, taken by a merchant on trade wealth: the person;C dp-thorp-21's Feudal Stewardship (a royal mandate), every power renamed: the divine mandate's stat;C dp-thorp-21's Feudal Stewardship renamed: no dual-hat house (an appointed seat), and the place is ;
+M2alias {"seed":"dp-thorp-1","owner":[["occupiedBy"],[]],"pub":[["occupiedBy"],[]],"full":[["occupiedBy"],[]]}
+M3assign {"seed":"dp-thorp-1","owner":[["occupiedBy"],[]],"pub":[["occupiedBy"],[]],"full":[["occupiedBy"],[]]}
+M4return {"seed":"dp-thorp-1","owner":[["occupiedBy"],[]],"pub":[["occupiedBy"],[]],"full":[["occupiedBy"],[]]}
+M5nested {"seed":"dp-thorp-1","owner":[[],["form.occupied"]],"pub":[[],["form.occupied"]],"full":[[],["form.occupied"]]}

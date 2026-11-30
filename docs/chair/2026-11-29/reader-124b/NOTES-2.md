@@ -317,6 +317,48 @@ V; every line of the renamed owner's and shared pages holding a born name or its
 - Stored, owner-only and not served: `simulationTrace[].causes[].reason` keeps the born names ("As the governing power, Merchant
   oligarchy inherits..."). That trace is the cascade's, pre-existing.
 
+### tests/lint at the tip (one run over the directory, 05:29 to 05:59 UTC)
+- 4 files failed: proseComposed A0b, proseCorpusBytes GZIP and RAW, siteCoherenceRatchet C1, and ledgerCitationIntegrity.
+- The last is MY environment's: `git ls-tree refs/heads/review-fixes-2026-07-08` failed, because the clone held no such local branch.
+  With the ref fetched (`origin/review-fixes-2026-07-08`, 235efce1a), it passes 10 of 10 alone at the tip and at the line.
+- So the reds are the line's three. The line's whole run is next.
+
+## THE NEXT TIP, read early (the cures at 89830a326; `results3/MUTANTS-89830a326.txt`, `tools3/`)
+The builder's commits:
+- **5c7e352e6:** (i4), red first.
+- **c4c30f90b:** the guild verdicts move into kindFromName through `at`.
+- **015ea1fab:** (m) asserts form, red first.
+- **71c9d87b2:** GOVERNING_VERDICTS = [ruler, body, office, form], read by the writer (governingVerdictsOf) and the stripper
+  (withoutGoverningVerdictsOf). A stored governing kind's key ORDER changes (ruler, body, office, form, families...).
+- **7a1e11225:** the record of the cures.
+- **89830a326:** TCD-1 re-pointed "by meaning" to :260.
+
+My mutants, each against powerKindKeepsOnRename + the pglite test (43 tests), then restored:
+
+| mutant | where | the guard | reaches the public road? |
+|---|---|---|---|
+| P4 | factionRename.js, `kind.occupiedBy =` | RED (i4) | |
+| M1 | replace `if (kind) record.kind = kind;` with a spread | red, but only (i4)'s self-test loses its anchor string | |
+| M1b | keep that line; add `record.kind = { ...record.kind, occupiedBy }` | **GREEN 43/43** | yes, owner / public / DM-full 4 of 4 |
+| M2 | an alias, `const k2 = kind; k2.occupiedBy =` | **GREEN** | yes, 4 of 4 |
+| M3 | `Object.assign(kind, { occupiedBy })` | **GREEN** | yes, 4 of 4 |
+| M4 | kindFromName's own `return kind.occupier ? { ...kind, occupiedBy } : kind` | **GREEN** | yes, 4 of 4 |
+| M5 | formVerdicts returns `occupied: /occupation/i.test(form)` (nested) | **GREEN** | yes, as kind.form.occupied, 4 of 4 |
+| M6 | GOVERNING_VERDICTS without `form` | RED (9 tests) | |
+
+The builder's own M-FORM (the stripper passes form) reds (m).
+
+Sent to the chair at 06:05 UTC: the scan holds P4, as ruled. A behavioural complement would hold the other spellings:
+- (i)'s every-key check run over births that hold one power of every kind the writer tells apart (an occupier alone reds M1b to M4);
+- kind.form's nested keys pinned to the eight verdicts (M5).
+
+Also sent: TCD-1 at 89830a326 reads :260, not the chair's 05:10 ruling `rulingPower.js:225 at eca65c8a`.
+
+The survey merge 2b3267b21, re-made in a scratch tree (CONFIRMED):
+- the same three register conflicts (wiring census, writer-reach baseline, lighting baseline);
+- every path that did not conflict equals 2b3267b21;
+- the three registers are the line's copies.
+
 ## Running (04:34 UTC on)
 - **R4 at the tip** on all 1,800 births. Owner and shared pages, born vs every power renamed. Three workers (`tools2/worker.sh`),
   `r124b-r4.jsx`.
