@@ -26,3 +26,4 @@ The question was reserved to the owner by the code itself (`src/domain/factionRe
 
 ## Back to the owner, 03:11 UTC on 2026-11-30
 (6) **The survey's sizes after its re-join with 124c's line:** gzip +159 B against the signed +148 (+11 B over), and Brotli -83 against the signed -104 (+21 B over); raw +622, within the signed +628. The survey's own bytes did not change; the same bytes compress slightly differently next to 124c's. The survey waits for his yes or no on these 11 and 21 bytes.
+   **Evidence (TABLE, by chunk, CONFIRMED):** the survey's own data chunk is byte-equal across both joins; the excess is the minifier renaming imported names beside 124c, so the same bytes compress differently; an earlier rebuild of the same survey bytes was already off by a similar amount. The chair recommends YES.
