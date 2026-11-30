@@ -1,0 +1,7 @@
+# K12-S5 and T2 RED at 7665ffe61's src (tests only), 13:06 UTC 2026-11-30
+     × step 1, THE DROP: the factor's sentences follow (the old bracketed name and its possessive left nowhere); the brewer's forms and keyed goals moved 0
+     × C dp-town-0: the power "Town Council" renamed "The Xiaxian Company", then the town renamed "Quillmarsh": no sentence says "the Quillmarsh Company"
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 11 passed (13)
+AssertionError: the old bracketed name: expected [ …(7) ] to deeply equal []
+AssertionError: the power's name, in any form: expected [ Array(1) ] to deeply equal []

@@ -117,3 +117,59 @@ describe('K12-S4 (row 8): a rename to a name another stored entity holds runs no
     });
   }
 });
+
+describe('K12-S5: a BRACKET DROPPED runs the cascade (the do-nothing rule fires only on another entity\'s FULL stored name); after it, S2\'s fail-closed rule governs', () => {
+  // The thirteenth chair's ruling K12-S5 (12:42 UTC), on READER 124d's census (probe 14): the reader's three steps on one town,
+  // C dp-town-2: "Masao Deng (the warehouse factor)" beside "Masao Deng (the brewer)".
+  const FACTOR = 'Masao Deng (the warehouse factor)'; const BREWER = 'Masao Deng (the brewer)';
+  /** the brewer's printed forms and keyed goals, as a fingerprint @param {any} rec @param {string} brewerId */
+  const brewerPrint = (rec, brewerId) => JSON.stringify({ full: strings(rec).filter((t) => t !== BREWER && t.includes(BREWER)), poss: strings(rec).filter((t) => t.includes('Masao Deng the brewer\'s')), goals: keyedTo(rec, brewerId) });
+  const notKeys = (/** @type {any} */ rec, /** @type {string} */ name) => strings(rec).filter((t) => t !== name && t.includes(name));
+  it('step 1, THE DROP: the factor\'s sentences follow (the old bracketed name and its possessive left nowhere); the brewer\'s forms and keyed goals moved 0', async () => {
+    open(born.town2); const pre = live(); const brewer = pre.npcs.find((/** @type {any} */ n) => n.name === BREWER);
+    expect(notKeys(pre, FACTOR).length, 'the premise: sentences name the factor in full').toBeGreaterThan(0);
+    await S().renameNPC(idx(pre, FACTOR), 'Masao Deng');
+    const after = live();
+    expect(notKeys(after, FACTOR), 'the old bracketed name').toEqual([]);
+    expect(strings(after).filter((t) => t.includes('Masao Deng the warehouse factor\'s')), 'its stripped possessive').toEqual([]);
+    expect(brewerPrint(after, brewer.id), 'the brewer\'s forms and goals').toBe(brewerPrint(pre, brewer.id));
+  });
+  it('step 2, THE PUT-BACK: the brewer\'s forms and keyed goals moved 0; the factor\'s keyed goals come back byte for byte', async () => {
+    open(born.town2); const pre = live(); const brewer = pre.npcs.find((/** @type {any} */ n) => n.name === BREWER); const factor = pre.npcs.find((/** @type {any} */ n) => n.name === FACTOR);
+    await S().renameNPC(idx(pre, FACTOR), 'Masao Deng');
+    await S().renameNPC(idx(live(), 'Masao Deng'), FACTOR);
+    expect(brewerPrint(live(), brewer.id)).toBe(brewerPrint(pre, brewer.id));
+    expect(keyedTo(live(), factor.id)).toEqual(keyedTo(pre, factor.id));
+  });
+  it('step 3, THE SECOND RENAME (drop, then a free name): another person\'s sentences rewritten 0', async () => {
+    open(born.town2); const pre = live(); const brewer = pre.npcs.find((/** @type {any} */ n) => n.name === BREWER);
+    await S().renameNPC(idx(pre, FACTOR), 'Masao Deng');
+    await S().renameNPC(idx(live(), 'Masao Deng'), NEW);
+    expect(brewerPrint(live(), brewer.id)).toBe(brewerPrint(pre, brewer.id));
+  });
+  it('L2 IN ONE ACT (V dp-city-143): "Rong Xu (the lady)" renamed "Rong Xu", the FULL stored name of a plain Rong Xu: the card\'s name moves and no sentence moves (the do-nothing rule)', async () => {
+    const v143 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'city' }), null, { seed: 'dp-city-143', customContent: {} });
+    open(v143); const pre = live();
+    expect(idx(pre, 'Rong Xu (the lady)') >= 0 && idx(pre, 'Rong Xu') >= 0, 'the premise: a bracketed and a plain Rong Xu').toBe(true);
+    const i = idx(pre, 'Rong Xu (the lady)');
+    await S().renameNPC(i, 'Rong Xu');
+    const after = live();
+    expect(after.npcs[i].name).toBe('Rong Xu');
+    expect(notKeys(after, 'Rong Xu (the lady)').length, 'no sentence moved').toBe(notKeys(pre, 'Rong Xu (the lady)').length);
+  }, 60_000);
+});
+
+describe('T2 (the chair\'s word of 12:30 UTC; READER 124d\'s landed-rules run): the TOWN\'s rename never rewrites a power\'s article form', () => {
+  it('C dp-town-0: the power "Town Council" renamed "The Xiaxian Company", then the town renamed "Quillmarsh": no sentence says "the Quillmarsh Company"', async () => {
+    const town0 = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-0', customContent: {} });
+    open(town0);
+    const fi = live().powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === 'Town Council');
+    expect(fi >= 0 && live().name === 'Xiaxian', 'the premise').toBe(true);
+    await S().renameFaction(fi, 'The Xiaxian Company');
+    expect(strings(live()).some((t) => t.includes('the Xiaxian Company')), 'the premise: the article form is printed').toBe(true);
+    await S().renameSettlement(SAVE, 'Quillmarsh');
+    const after = live();
+    expect(after.powerStructure.factions[fi].faction).toBe('The Xiaxian Company');
+    expect(strings(after).filter((t) => /the Quillmarsh Company/i.test(t)), 'the power\'s name, in any form').toEqual([]);
+  }, 60_000);
+});
