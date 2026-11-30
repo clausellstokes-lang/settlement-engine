@@ -956,3 +956,14 @@ C, the owner-set mark (900 + 900 born towns byte-equal, 0 names carried); the ga
 editCorpusRatchet A3/A4/A7, red identically on the line); rung 47 (bank 85/58), whose rows are answered: NarrativeArchivePanel hit.type and chronicleFeed raw.type read the TOP-LEVEL type,
 chronicleFeed inner.type reads the INNER Event (the mis-binding), and mutate.js event.type reads both; the false `why` sentence is named. Gates: observed-shape 0; typechecks 167 and 1,113; births 1,800 equal;
 tests/lint each alone 228/231 (the line's). Limits as listed. Sent to READER 124c for its FINAL.
+
+## READER 124c's FINAL — 00:40 UTC on 2026-11-30: 124c AT fa8aca216 STANDS (notes at 9097edf50)
+CONFIRMED: the gates (observed-shape 0; typechecks 167 and 1,113; tests/lint each alone 228/231, the reds' assertions identical to the base's); births 1,800 byte-identical; A to B to A and A to B to C
+true records; the old name prints only in the rename record on every page (owner, shared, campaign, PDF, Foundry; DM lines 0, were 48 and 60); other rows unmoved; the shield identical to
+783384680; renames before the load; C/D (never-renamed ticks byte-identical, 6/6; renamed towns keep the name on both roads across three ticks and a reload; the public sanitizer serves no mark;
+the DM-full share serves it and both gallery imports drop it); no third config road. PLAUSIBLE: the limit counts 1,264 and 4,159; (d)'s pages.
+**K12 (the amended patch, for the owner):** it applies clean; 60 towns, 539 people: 0 left, back 539/539, others 0; DM-edited homes move field, value and original together (174/174). It is SOUND in what it claims.
+ONE CHOICE IS THE OWNER's: it takes the POWER's rule (the DM's own words move) where the town's rename keeps the DM's words (K2-3), and on four editable paths only, so one card can read
+"Odalric Venn wants the mine back." beside the DM's "Li Yang trusts nobody." Either rule alone is coherent; the patch mixes them.
+NOT CHECKED: the whole suite; PDF bytes and the Foundry zip; cloud rows; a rename during an advance; two people of one name; a lifecycle "New X" after an owner's rename.
+LANDING: RENAME-TAIL 2 merges the line 45e4e1f93 (one docs commit past the base) into the branch, then the whole suite in four shards, then the fast-forward.
