@@ -201,3 +201,111 @@ started Mon Nov 30 07:57:10 UTC 2026
   door in its own commit; the mutation-coverage manifest gains a rationale entry (`ledger-leak-cure-6h-mutants-executed-2026-11-30`);
   typecheck:ratchet 0 (167 of 167); typecheck:domain:strict 0 (1113 of 1113); check:observed-shape-readers 0;
   validate:migration-head 0. No edge-bundle input touched (gallery.js and the components are in no bundle's meta inputs).
+
+## 6f (docs and comments only, by the chair's order)
+- (1) QUERY (b) of the owner's step 2 was WRONG: in strict mode `'strict $.npcs[*].goal'` stops with "JSON object does not
+  contain key goal" on any ordinary frozen copy ("key npcs" on a copy with no people). Now the lax `'$.npcs[*].goal'`.
+  BOTH QUERIES RUN AS WRITTEN (parsed out of OWNER-REQUEST.md) under PGlite on the whole migration chain, eight rows of the
+  shapes production holds (`tools/owner-queries.mjs`, `tools/owner-queries.json`): (a) 1, (b) 1, each the one row built to be
+  counted; the strict (b) errors on the whole table and on 4 of the 8 rows alone; (a) runs on every row.
+- (2) "Also not cured here": at least FOUR generated fields keep the old generated words: `powerStructure.recentConflict`,
+  `relationships[].tension`, `npcs[].title` (124 of the reader's 300 towns), `history.siegeNarrative` (34), counts the reader's.
+- (3) 6e's road as it stands, and the WARNING at the top of the steps: a site deployed without migration 204 leaves stored
+  DM-wide copies readable by anyone; step 4 must not be skipped or delayed.
+- (4) The reader's judgment of the predecessor's two calls, said: the defence copy's name, a FALSE POSITIVE (1,087 of 1,087
+  copies carry one); `powerStructure.factions[].members`, written by no generator since May (0 of 396), stale words on
+  hand-built records through both twins: acceptable.
+- (5) 6w's wave text (`migrationRehearsalCore.mjs`): `_gallery_apply_member_overrides` gains a pinned search_path
+  (public, pg_temp; it had none). tests/ops after it: 15 files, 120 of 120.
+
+## LEDGER-LEAK REBUILD 4 STOPS after 6h (context), 13:20 UTC. LEFT for a fresh seat, in the chair's order: 6i, 6m (m1, m2), 6k, 6f, 6s
+- COMMITTED: 6h 7399f1b54; its lighting census 86ef32033 (refrozen in a clean detached worktree, since removed).
+- UNCOMMITTED, KEEP (6f, finished last): this file's 6f section above; OWNER-REQUEST.md (6f items (1) to (5) as the predecessor
+  left them, plus, written by this seat: the commit list naming 6h and 6s; "WHAT YOUR PLAYERS SEE CHANGES (6h)" with the trade
+  and what stays uncured; "NEW WORDS ON THE SHARE SCREEN" with all three shipped sentences; "WHAT 6d, 6e AND 6g CHANGE");
+  `scripts/ops/migrationRehearsalCore.mjs` (6w's search_path line); `tools/owner-queries.{mjs,json}`.
+- 6f STILL TO WRITE (the chair's later orders): the steps' ORDER (site first, then 204, back to back; the stale open tab;
+  why: the reader's 48/25/4,446 figures); 6i's truth (at rest NO criminal income row; what returns when the block opens);
+  step 4's applied head and `docs/CURRENT_STATE.md` in one NEW commit after the migration; "6c or 7a can be left out" struck
+  or qualified (7a out reds two freshness tests); 6h's revert-alone PROVEN in a scratch copy; master not pushed through its
+  pre-push hook until PR #74; no undo by order (204's @rollback first, or both); query (a)'s live-share companion on `data`
+  run under PGlite first (strict or lax: say which); the size section after 6k/6s with true figures.
+
+## 6i and 6m: LEDGER-LEAK REBUILD 5 (inside the thirteenth chair's session; author identity checked: Claude). Scratch `/home/user/leak5-scratch`
+- 6i 53076bb24 (census 0eedb990c). (a) `criminalIncome.js :: criminalIncomeRowUnlabelled`: a house-labelled row is served only
+  while `criminalIncomeLabel(flags(shown))` equals its label. (b) `galleryVeil.js :: GROUPING_REMOVERS['block:power.criminalUnderside']`
+  takes every `isCriminal` row with the capture share it quotes (the block's own remover, the one test). The block's own words
+  ("the black-market capture share"; its row sentence quotes that N%) confirm the visible-power row goes too: no STOP.
+- THE MEASURE (`tools/measure-6i.mjs`, `measure-6i-{before,after}.json`; 572 births, the reader's page live and frozen):
+  criminal rows served at rest 62 -> 0 (59 generic, 3 beside a visible "Thieves' Guild": rd-1187, rd-2297, r2-3827), pages
+  quoting the hidden share 62 -> 0; every resting page = the tip's less exactly its criminal rows 572/572; no Income Sources
+  emptied; rows left sum 70-95% (mean 85.5), none recomputed. Block opened: 62 served as on the tip, the model 160/160; one
+  labelling house opened alone (185 openings, 78 towns): served 147 -> 40, telling of a flag whose every house is hidden 107 -> 0
+  (the model 185/185, LL-7's name sweep folded in). Everything opened, full: true, DM share, births: equal to master 572/572.
+- Red first on the tip 9 of 26 (the two 6i files). Mutants (`tools/mutants-6i.mjs`): 6i 7/7; 6d's list 16/18 (D07 equivalent;
+  D08's line is now the rule). D12 survived the first run (the per-label flags became a gate only): the provenance table is
+  now pinned. ROAD CASES (the chair: 6h must stay separable): ONLY in `tests/security/ledgerLeakCriminalIncomeRoads.test.jsx`
+  ("delete this file if 6h is reverted"); 6h's own file is untouched.
+- 6m m1 a0a418fbc: `useGalleryShareControls.js :: handleCurateDone` clamps by `savedShareDm`; `ShareToGallery.jsx`'s cache-patch
+  comment says it is load-bearing, pinned by the R14 screen road. Red first R13, R2 (2 of 12). m2 b858427ef: tests only
+  (R29, R28, R33, R34, R21, R31), equivalents named in the describe's head. Mutants (`tools/mutants-6m.mjs`): m1 4/4 (M1, R13,
+  R14 re-targeted, N04), m2 6/6; R05, R07, R12, R15, D07 survive (equivalent). Census 95ec470b3.
+- GATES on 95ec470b3: tests/lint 3,024/3,024; joins 417; security 1,910 + 1 skipped; ops 120; docs 146; typecheck:ratchet 0
+  (167/167); domain:strict 0 (1113/1113); observed-shape-readers 0; migration-head 0; eslint 0 on every touched file.
+- NOT CHECKED: the page render after 6i (by data only: no empty section); the SQL equivalents re-run (by reading and the
+  reader's b4); a mount site that does not re-render from the saved entry (read reactive by the reader).
+- THIS FILE's 6i/6m section is UNCOMMITTED with 6f. Left: 6k, 6f, 6s.
+
+## LEDGER-LEAK REBUILD 7 (inside the thirteenth chair's session; author identity Claude), from 15:25 UTC. Scratch `/home/user/leak7-scratch`
+- FOUND (REBUILD 6 stopped mid-6n at 15:15; nothing of 6n/6f committed; its 6k section was never written here, its
+  figures are in cfb4c94f0's message): BUILT, uncommitted: 6n's `galleryVeil.js :: veilChronicle` (names + freeze cut,
+  undated lines KEPT under a freeze), `gallery.js :: sanitizeDossier` and `CampaignWorldView.jsx` routed through it, ruling A's
+  sentence and its test, ruling B's J2/J4 cases, the two 6n test files, `tools/measure-6n*`, `tools/mutants-6n*`, the
+  manifest rationale; 6f: OWNER-REQUEST items (1) to (5) and the 6h/6d/6e/6g sections, 6w's search_path line,
+  `tools/owner-queries.*`. PROVEN by REBUILD 6's files: CLAIMS only (not produced here); every one re-run below.
+- NOT BUILT by REBUILD 6, built here: ruling D (the line as the registry PRINTS it: `printedAsTarget`, a mirror of
+  `registry.js :: labelOf` (registry.js is an edge-bundle input, so not imported), over the hidden house's name AND id, pinned
+  by the product's own line: "St. Ives smugglers" prints "The  Ives smugglers was damaged.", which the predecessor's tree
+  SERVED; an id'd house prints its id's label); ruling E (LL-18: a line's time is `appliedAt`, else `timestamp`; a FROZEN page
+  drops a line with neither; a LIVE page keeps it).
+- 6n PROOFS (CONFIRMED, executed by this seat): red first on cddc8419e 9 (the chronicle file 7 of its first 11, the roads file 1 of 2, ruling A's
+  case; J2/J4 GREEN on the real code: no STOP); on REBUILD 6's tree 3 red (D, E x2; the id case reds by N12). Green: the
+  chronicle file 12/12, roads 2/2, J2/J4, ruling A's case. Mutants (`tools/mutants-6n.mjs`,
+  scratch copy): 16 of 16 killed (N1-N13, J2, J4, S1). THE MEASURE (121 births, the whole chain under PGlite, the
+  product's applyEvent): lines naming a hidden house, gallery live at rest 212 -> 0 (54 towns), campaign member page 212 -> 0;
+  frozen page 333 lines -> 0 (121 riots after the freeze, 212 hidden-house lines); pre-veil share 121/121 byte-equal; nothing
+  hidden and no freeze 67/67 byte-equal; LL-18 drops 0 of 333 lines (every line the product applies carries `appliedAt`;
+  the queued drain stamps it too), so no frozen chronicle is emptied by E: no STOP. The after-file is sha-equal 121/121 to
+  REBUILD 6's (its claim held for the arms it had).
+- PERSONS AND POWERS (ruling C): built nothing; a closed person's or power's card keeps its floor (its name).
+- 6n COMMITTED: 20c5db4bf (the gallery page), a4c2b3cad (the campaign member page, its own commit so 6h can be
+  dropped), census 4cb05bd46 (refrozen in a clean detached clone: files 2948 -> 2950, titles 27944 -> 27960, suiteTitles
+  7437 -> 7444). Gates before the commit: 45 files naming a changed module 389/389; joins 417; security 1925 (+1 skip);
+  ops 120; docs 146; lint 3022/3024: the census AND the negative-assertion walker (MISREAD from the gate's tail as the
+  census alone; cured by 7881c7cac, the line pinned whole and the negative anchored); both typechecks 0; observed-shape readers 0; migration head 0;
+  eslint 0. No copy walker pins the share screen's sentences (none red).
+
+## 6f, finished by REBUILD 7 (CONFIRMED = executed here)
+- THE OWNER's QUERIES, four now, run AS WRITTEN (parsed out of OWNER-REQUEST.md) under PGlite on the whole chain, 12 rows
+  (`tools/owner-queries.mjs`, `.json`): (a) 1, (b) 1 (the strict form of (b) still errors, recorded), (c) on `data`, STRICT
+  form, runs on every shape: 2 (the frozen ledger row and the LIVE share: (a) counts no live share), lax twin 2; (d) public
+  rows with no `$veil` key: 2. Each counts exactly its built rows. CONFIRMED.
+- ITEM 4: `appliedHead` 204 alone reds `tests/docs/architectureFreshness.test.js` ("expected 203 to be 204"): CONFIRMED on
+  a scratch copy of cddc8419e.
+- ITEM 20, THE 6h DROP RECIPE, on a scratch clone of 4cb05bd46: `git revert a4c2b3cad 7399f1b54` stops on TWO conflicts
+  (gallery.js's import line: keep veilChronicle, drop writeShareVeil; the mutation manifest: drop 6h's entry and the
+  PartyAndCampaign and CriminalIncomeRoads lines), then `git rm` 6i's roads file, census refrozen by its door: tests/security
+  + the census walker + the manifest test + tests/components/gallery + the two share-screen files: 2082 passed, 1 skipped
+  (175 files), exit 0; tests/lint there 3013/3014, red only on 6n's un-anchored negative (since cured by 7881c7cac),
+  ledgerCitationIntegrity unable to load in a clone without the review-fixes ref (environment). CONFIRMED. (To be re-run
+  on the final tip after 6s.)
+- ITEM 5: "6c or 7a can be left out" STRUCK: the bundle commit 2cea0bf04 carries 7a's seed code; 6d to 6n change 6c's file.
+  NOT executed (a revert of 6c or 7a was not tried); the note says "ask the chair for that cut".
+- WRITTEN in plain words (OWNER-REQUEST.md): X-21's departure at the top (15, with 20's recipe); the ORDER box (2, 17);
+  the pre-push warning (6); the undo (19); step 4's two files (4); step 7: aiGroundingBundle stale again after 6k, the
+  chair rebuilds once at the end; 6d + 6i (9: 160 of 572 -> 0 at rest; 107 -> 0 mixed; 70-95%, mean 85.5); 6e + m1 with
+  ruling F1's figures and its two not-cured items; 6n (25); the four share-screen sentences (21, F3); F4's prose
+  sentence (the narration half UNVERIFIED); F7 and F7b (23, 24, F2); item 16's exception; item 12's bundle verdict;
+  item 13 (6w's search_path, already in migrationRehearsalCore.mjs: tests/ops 120/120); a THIRD named limit (6n's
+  printed-name matcher can over-withhold a line when a cut name is a common word).
+- NOT DONE BY THIS SEAT: the size section (6s, next).

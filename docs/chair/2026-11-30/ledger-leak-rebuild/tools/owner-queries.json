@@ -1,0 +1,292 @@
+{
+ "rows": [
+  "ordinary frozen copy 1",
+  "ordinary frozen copy 2",
+  "frozen copy with no people",
+  "live share (no copy)",
+  "DM-wide copy, switch OFF (counted by b)",
+  "DM-wide copy, switch ON",
+  "DM-wide copy, PRIVATE row",
+  "copy holding a whole edit ledger (counted by a, and by c: its data holds it too)",
+  "LIVE share whose saved row holds an edit ledger (counted by c only)",
+  "public row shared BEFORE the veil (no $veil key: counted by d)",
+  "public row shared before the veil, its record with no people (counted by d)",
+  "PRIVATE row with an edit ledger and no $veil (counted by none)"
+ ],
+ "queryA": "-- All four queries were RUN AS WRITTEN HERE (parsed out of this file) under PGlite on the whole migration chain,\n   -- over rows of the shapes production holds (tools/owner-queries.mjs, tools/owner-queries.json): each counted\n   -- exactly the rows built to be counted, and none raised an error. An earlier version of (b) used 'strict ...',\n   -- which STOPS WITH AN ERROR (\"JSON object does not contain key goal\") on any ordinary frozen copy; it is fixed.\n   -- (a) public gallery rows whose stored FROZEN copy still holds the words a DM replaced\n   select count(*) from public.settlements\n   where is_public and jsonb_path_exists(gallery_member_overrides #> '{$veil,snapshot}',\n     'strict $.**._userEdits.*.originalValue')",
+ "queryB": "-- (b) public gallery rows, \"Reveal DM-private content\" OFF, whose frozen copy holds a person's goal\n   --     (a copy frozen while the switch was on, or a person you revealed on purpose)\n   select count(*) from public.settlements\n   where is_public and gallery_share_dm is not true\n     and jsonb_typeof(gallery_member_overrides #> '{$veil,snapshot}') = 'object'\n     and jsonb_path_exists(gallery_member_overrides #> '{$veil,snapshot}', '$.npcs[*].goal')",
+ "queryC": "-- (c) public rows whose SAVED town (live shares included) still holds the words a DM replaced\n   --     (larger than (a): (a) counts no live share)\n   select count(*) from public.settlements\n   where is_public and jsonb_path_exists(data, 'strict $.**._userEdits.*.originalValue')",
+ "queryD": "-- (d) public gallery shares made BEFORE the veil existed: they hide nothing by default (your rule X-21)\n   select count(*) from public.settlements where is_public and not (gallery_member_overrides ? '$veil')",
+ "a": {
+  "count": 1
+ },
+ "b": {
+  "count": 1
+ },
+ "bStrictAsFirstPrinted": {
+  "error": "JSON object does not contain key \"goal\""
+ },
+ "c": {
+  "count": 2
+ },
+ "cLax": {
+  "count": 2
+ },
+ "d": {
+  "count": 2
+ },
+ "perRowStrictB": [
+  {
+   "row": "ordinary frozen copy 1",
+   "strict": {
+    "error": "JSON object does not contain key \"goal\""
+   },
+   "lax": {
+    "count": 0
+   },
+   "a": {
+    "count": 0
+   },
+   "c": {
+    "count": 0
+   },
+   "cLax": {
+    "count": 0
+   },
+   "d": {
+    "count": 0
+   }
+  },
+  {
+   "row": "ordinary frozen copy 2",
+   "strict": {
+    "error": "JSON object does not contain key \"goal\""
+   },
+   "lax": {
+    "count": 0
+   },
+   "a": {
+    "count": 0
+   },
+   "c": {
+    "count": 0
+   },
+   "cLax": {
+    "count": 0
+   },
+   "d": {
+    "count": 0
+   }
+  },
+  {
+   "row": "frozen copy with no people",
+   "strict": {
+    "error": "JSON object does not contain key \"npcs\""
+   },
+   "lax": {
+    "count": 0
+   },
+   "a": {
+    "count": 0
+   },
+   "c": {
+    "count": 0
+   },
+   "cLax": {
+    "count": 0
+   },
+   "d": {
+    "count": 0
+   }
+  },
+  {
+   "row": "live share (no copy)",
+   "strict": {
+    "count": 0
+   },
+   "lax": {
+    "count": 0
+   },
+   "a": {
+    "count": 0
+   },
+   "c": {
+    "count": 0
+   },
+   "cLax": {
+    "count": 0
+   },
+   "d": {
+    "count": 0
+   }
+  },
+  {
+   "row": "DM-wide copy, switch OFF (counted by b)",
+   "strict": {
+    "count": 1
+   },
+   "lax": {
+    "count": 1
+   },
+   "a": {
+    "count": 0
+   },
+   "c": {
+    "count": 0
+   },
+   "cLax": {
+    "count": 0
+   },
+   "d": {
+    "count": 0
+   }
+  },
+  {
+   "row": "DM-wide copy, switch ON",
+   "strict": {
+    "count": 0
+   },
+   "lax": {
+    "count": 0
+   },
+   "a": {
+    "count": 0
+   },
+   "c": {
+    "count": 0
+   },
+   "cLax": {
+    "count": 0
+   },
+   "d": {
+    "count": 0
+   }
+  },
+  {
+   "row": "DM-wide copy, PRIVATE row",
+   "strict": {
+    "count": 0
+   },
+   "lax": {
+    "count": 0
+   },
+   "a": {
+    "count": 0
+   },
+   "c": {
+    "count": 0
+   },
+   "cLax": {
+    "count": 0
+   },
+   "d": {
+    "count": 0
+   }
+  },
+  {
+   "row": "copy holding a whole edit ledger (counted by a, and by c: its data holds it too)",
+   "strict": {
+    "error": "JSON object does not contain key \"goal\""
+   },
+   "lax": {
+    "count": 0
+   },
+   "a": {
+    "count": 1
+   },
+   "c": {
+    "count": 1
+   },
+   "cLax": {
+    "count": 1
+   },
+   "d": {
+    "count": 0
+   }
+  },
+  {
+   "row": "LIVE share whose saved row holds an edit ledger (counted by c only)",
+   "strict": {
+    "count": 0
+   },
+   "lax": {
+    "count": 0
+   },
+   "a": {
+    "count": 0
+   },
+   "c": {
+    "count": 1
+   },
+   "cLax": {
+    "count": 1
+   },
+   "d": {
+    "count": 0
+   }
+  },
+  {
+   "row": "public row shared BEFORE the veil (no $veil key: counted by d)",
+   "strict": {
+    "count": 0
+   },
+   "lax": {
+    "count": 0
+   },
+   "a": {
+    "count": 0
+   },
+   "c": {
+    "count": 0
+   },
+   "cLax": {
+    "count": 0
+   },
+   "d": {
+    "count": 1
+   }
+  },
+  {
+   "row": "public row shared before the veil, its record with no people (counted by d)",
+   "strict": {
+    "count": 0
+   },
+   "lax": {
+    "count": 0
+   },
+   "a": {
+    "count": 0
+   },
+   "c": {
+    "count": 0
+   },
+   "cLax": {
+    "count": 0
+   },
+   "d": {
+    "count": 1
+   }
+  },
+  {
+   "row": "PRIVATE row with an edit ledger and no $veil (counted by none)",
+   "strict": {
+    "count": 0
+   },
+   "lax": {
+    "count": 0
+   },
+   "a": {
+    "count": 0
+   },
+   "c": {
+    "count": 0
+   },
+   "cLax": {
+    "count": 0
+   },
+   "d": {
+    "count": 0
+   }
+  }
+ ]
+}
