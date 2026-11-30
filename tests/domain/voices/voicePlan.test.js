@@ -750,6 +750,19 @@ describe('V-9 (13)-a: the seat card\'s state is the page\'s own word for the sea
       }
     });
   }
+  // R3-4 (READER VOICES 3 FINAL, the chair's 00:10 UTC 2026-11-30 ruling (1)): rules of the delta no case held, each its own
+  const seatCardsOf = (/** @type {any} */ plan) => plan.cards.filter((/** @type {any} */ c) => c.kind === 'power' && plan.cards.context.seatNames.has(c.power));
+  it('a Contested seat draws seat-contested (C dp-town-27; V dp-town-42, a split seat, on both rows)', () => {
+    const failures = collectSeedFailures(/** @type {const} */ ([['dp-town-27', 'town', {}, 1], ['dp-town-42', 'town', V_CITY, 2]]), ([seed, settType, extra, rows]) => {
+      const seats = seatCardsOf(voicePlanOf(generateBorn(seed, settType, extra), { audience: OWNER_AUDIENCE }));
+      expect(seats.length, `${seed}: the seat's rows`).toBe(rows);
+      for (const c of seats) {
+        expect(c.band, `${seed} ${c.label}: the page's band`).toBe('Contested');
+        expect([c.state, c.silent, c.pools], `${seed} ${c.label}`).toEqual(['seat-contested', null, ['power.seat-contested']]);
+      }
+    });
+    expectNoSeedFailures(failures, 'every Contested seat');
+  });
 });
 
 describe('V-9 (13)-b: the seat\'s doubt reads the flags its legitimacy label is made from, never the label\'s wording', () => {
