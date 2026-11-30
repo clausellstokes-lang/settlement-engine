@@ -1,0 +1,17 @@
+# U1 PROOF (CONFIRMED, executed 15:13 to 15:50 UTC): tools/zz_124e_u1.test.js.txt on the cure 78ac53b45 (the branch tree)
+# against the same probe on the line 08bbea4e7; every birth of C and V, every power; compared by tools/cmp-u1.mjs.txt
+| | renames | wrong by the oracle | back not byte for byte | record after the rename = the line's | differs where the line was clean |
+| C neutral | 3,470 | 0 | 0 | 3,470 of 3,470 (and after the back) | 0 |
+| C containing | 13,402 | 0 (oracle ran 11,842) | 0 (line 3,038) | 3,448 | 0 (the 9,954 that differ are the line's doubled) |
+| V neutral | 3,208 | 0 | 0 | 3,208 of 3,208 | 0 |
+| V containing | 12,356 | 0 (oracle ran 10,964) | 84 (line 2,819) | 3,397 | 0 (the 8,959 that differ are the line's doubled) |
+- The marker "written twice" fires on 125 renames, every one "P of T" where the sentence's own words follow ("Free the
+  Merchant oligarchy of Uaymac of any need for …"): the faithful substitution, the oracle agrees (0 wrong).
+- The 84 V backs still not byte for byte are ALL the line's own (same leaves or fewer): "Military/Guard" back from a
+  containing name: the said form of "Military/Guard II" is "Military", a common word that also opens other names ("Military
+  commanders", "The Military Council"), rewritten to "The Guard". NAMED, not chased (ruling 124e-2's word on such backs).
+- The bracket name ("Crown Creditors (Noble Coalition) II"): written once on the cure (0 doubled); its back byte for byte.
+- A roster label that IS the old name (the tension's party roster): where the two names share their body it takes the new
+  name whole ("Elder Council" -> "The Elder Council" -> back "Elder Council"); elsewhere as the line (the neutral control
+  equal on all 6,678).
+- Rows: results/u1-cure-78ac53b45.jsonl.gz, results/u1-line-08bbea4e7.jsonl.gz.
