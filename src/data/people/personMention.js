@@ -328,6 +328,13 @@ export function qualifiedPossessives(text, cards) {
 }
 
 /**
+ * THE SENTENCE BREAK of a composed text: a sentence ends at . ! or ? (a closing quote kept with it) before a capital or an opening
+ * quote. `secondMentions` splits by it (the break kept, at the odd places), and so does a person's rename where it follows a later
+ * mention (`domain/factionRename.js`, K12-S3): the one spelling.
+ */
+export const SENTENCE_BREAK = /((?<=[.!?…]["”')]?)\s+(?=["“'(]?\p{Lu}))/u;
+
+/**
  * A composed text with every person's later mention in each sentence changed (the rule in the header); the first
  * mention in each sentence keeps the full name. A card with no printed name is not a person of the text.
  * @param {string} text the composed line, as written @param {ReadonlyArray<MentionCard | null | undefined>} cards the
@@ -346,8 +353,7 @@ export function secondMentions(text, cards) {
     people.push({ name, gender: str(c?.gender), role: str(c?.role), shared: false, card: c });
   }
   if (people.length === 0) return text;
-  // a sentence ends at . ! or ? (a closing quote kept with it) before a capital or an opening quote
-  const parts = text.split(/((?<=[.!?…]["”')]?)\s+(?=["“'(]?\p{Lu}))/u);
+  const parts = text.split(SENTENCE_BREAK);
   // NAMES-3 (item 3 (d)): a first mention's possessive of a qualified name opens its bracket (`qualifiedPossessives`)
   return qualifiedPossessives(parts.map((part, i) => (i % 2 === 1 ? part : oneSentence(part, people))).join(''), cards);
 }

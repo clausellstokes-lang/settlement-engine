@@ -93,7 +93,8 @@
  */
 
 import { substituteWholeWord } from '../lib/narrativeMutations.js';
-import { personBareNameRewrite, personNameRewrite } from './townRename.js'; // K12 (point 124d): the person's generated sentences, the town's one rule
+import { personBareNameRewrite, personNameRewrite, storedNamesOf } from './townRename.js'; // K12 (point 124d): the person's generated sentences, the town's one rule
+import { bareNameOf, laterMentionWords, qualifiedPossessiveOf, secondMentions, SENTENCE_BREAK } from '../data/people/personMention.js'; // K12-S3: the generator's later mention
 import { powerNameAfterArticle, powerSentenceName } from './display/powerSentenceName.js';
 import { deepClone } from './clone.js';
 import { nameOf } from './rulingPower.js';
@@ -1169,6 +1170,56 @@ export function applyFactionRenameToPartner(partnerSettlement, hostName, oldName
   };
 }
 
+/** the placeholder a later mention rides through the rule (K12-S3): no word character, outside the K2-9 mask's range */
+const LATER = '\uF8FF';
+
+/**
+ * THE GENERATOR's LATER MENTION FOLLOWS THE RENAME (K12-S3, the thirteenth chair's ruling of 10:07 UTC on 2026-11-30; READER
+ * 124d's F2). The generator names a person once in full and LATER in the same sentence by the surname or the given name
+ * (`data/people/personMention.js :: secondMentions`): "Florentin Schneider needs Gregor Weber's seal on certain papers; Weber
+ * needs the fence's silence ...". Sentence by sentence (the generator's own break, `SENTENCE_BREAK`), where a sentence names the
+ * renamed person in full and later by a word `laterMentionWords` gives the old name, and expanding that word back to the full
+ * name and running the generator's own `secondMentions` over the record's cards gives the stored sentence EXACTLY, the later
+ * mention follows: the expanded sentence takes the rule, then `secondMentions` over the renamed cards writes the later mention
+ * the generator writes for the NEW name (its surname, its given name, or the whole name where it has one word). FAIL CLOSED: a
+ * sentence the gate does not reproduce, a word another stored name in that sentence holds, or a text that holds the placeholder
+ * takes the rule alone, as before. A rename back restores it.
+ * @param {((v: unknown) => unknown) | null} rule the person's rule (null: nothing moves) @param {StoredRecord} record the record
+ *   before the rename (its cards) @param {string} oldName @param {string} newName
+ * @returns {((v: unknown) => unknown) | null}
+ */
+function withLaterMentions(rule, record, oldName, newName) {
+  if (!rule) return rule;
+  const words = laterMentionWords(oldName);
+  // the cards as the record holds them BEFORE the rename (a snapshot: the cascade renames the records it walks)
+  const cards = (listOf(record.npcs) || []).filter((n) => isRecord(n) && typeof n.name === 'string' && n.name).map((n) => ({ name: n.name, gender: n.gender, role: n.role }));
+  const renamed = cards.map((n) => (isSameName(n.name, oldName) ? { ...n, name: newName } : n));
+  const held = storedNamesOf(record).filter((n) => n !== oldName);
+  const esc = (/** @type {string} */ t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const whole = (/** @type {string} */ t) => new RegExp(`(?<![\\p{L}\\p{N}])${esc(t)}(?![\\p{L}\\p{N}])`, 'gu');
+  /** one sentence, its later mention followed where the gate holds @param {string} part @returns {string} */
+  const one = (part) => {
+    const first = whole(oldName).exec(part);
+    if (!first || part.includes(LATER)) return /** @type {string} */ (rule(part));
+    /** @type {Array<[number, number]>} the cards' own printed names in the sentence: the full name, the stripped possessive, a bracketed name's bare base */
+    const named = [];
+    for (const c of cards) for (const f of [c.name, qualifiedPossessiveOf(c.name), qualifiedPossessiveOf(c.name) && bareNameOf(c.name)]) { if (f) for (const m of part.matchAll(whole(f))) named.push([m.index, m.index + m[0].length]); }
+    const after = (/** @type {string} */ w) => [...part.matchAll(whole(w))].map((m) => m.index).filter((a) => a >= first.index + oldName.length && !named.some(([x, y]) => a < y && a + w.length > x));
+    // the later word the generator gives the old name, or, for a name with none (one word) or a rung that gave none, the full name again
+    for (const w of [...words, oldName]) {
+      const at = w === oldName ? [...part.matchAll(whole(oldName))].map((m) => m.index).filter((a) => a > first.index) : after(w);
+      if (!at.length) continue;
+      if (held.some((h) => whole(w).test(h) && whole(h).test(part))) return /** @type {string} */ (rule(part)); // the word is another name's: fail closed
+      let full = part; let marked = part;
+      for (const a of [...at].reverse()) { full = full.slice(0, a) + oldName + full.slice(a + w.length); marked = marked.slice(0, a) + LATER + marked.slice(a + w.length); }
+      if (secondMentions(full, cards) !== part) continue; // not the generator's later mention of this person: fail closed
+      return secondMentions(String(rule(marked)).split(LATER).join(newName), renamed);
+    }
+    return /** @type {string} */ (rule(part));
+  };
+  return (v) => (typeof v === 'string' && whole(oldName).test(v) ? v.split(SENTENCE_BREAK).map((part, i) => (i % 2 === 1 ? part : one(part))).join('') : rule(v));
+}
+
 /**
  * Apply an NPC rename across every in-settlement surface in
  * NPC_RENAME_SURFACES — THE ONE NPC-RENAME WRITER.
@@ -1206,12 +1257,12 @@ export function applyNpcRenameToSettlement(settlement, oldName, newName, namesFr
   };
   // K12 (point 124d): the rule over the record's OTHER stored names, taken before any name key moves (`namesFrom`: the whole
   // record, where the caller hands in only its cascade buckets)
-  const sentence = personNameRewrite(isRecord(namesFrom) ? namesFrom : settlement, oldName, newName);
+  const sentence = withLaterMentions(personNameRewrite(isRecord(namesFrom) ? namesFrom : settlement, oldName, newName), isRecord(namesFrom) ? namesFrom : settlement, oldName, newName);
   // THE BARE BASE IN A KEYED GOAL (the chair's ruling of 03:09 UTC on 2026-11-30: BUILD): a goal whose keyed intent targets the
   // renamed person BY ID names that person, so its bare base moves too: `personBareNameRewrite` is that goal's whole rule, the
   // bare base and the sentence rule's forms in ONE pass (K12-S1: never one rule over another's output, which wrote "Old Old
   // Minghao Ma"). The ids are taken before any name key moves; a goal keyed to another person never takes it.
-  const keyedGoal = personBareNameRewrite(isRecord(namesFrom) ? namesFrom : settlement, oldName, newName);
+  const keyedGoal = withLaterMentions(personBareNameRewrite(isRecord(namesFrom) ? namesFrom : settlement, oldName, newName), isRecord(namesFrom) ? namesFrom : settlement, oldName, newName);
   const selfIds = new Set((listOf(settlement.npcs) || []).filter((n) => isRecord(n) && isSameName(n.name, oldName) && typeof n.id === 'string').map((n) => /** @type {StoredRecord} */ (n).id));
   /** the rule of one goal of `npc`: the keyed goal's one-pass rule (the bare base with the sentence forms) where the goal is keyed to the renamed person @param {StoredRecord} npc @param {string} which */
   const goalRuleOf = (npc, which) => {
