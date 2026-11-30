@@ -937,3 +937,15 @@ NEXT: a words reader (Opus, max) and four Sonnet shards (label LAND127), then th
 238 of 300 C towns and 223 of 300 V towns re-deal quotes once (596 of 1,782; 561 of 1,703). Named: a DM's REMOVAL of
 a power shifts the positions after it (their cards re-deal once).
 SIGNED 124e-4 (vetoable): the one-time birth move, as the brief foresaw; a stored id is the ids point's.
+
+## 15:29 UTC: SEATED UNDER T-11
+| seat | session | model | what |
+|---|---|---|---|
+| READER 127 | session_01FbPLbdYpW9kN6pSEeNLDT3 | Opus, max | the FINAL on 78bb04c47; brief prompts/START-READER-127.txt; pushes lane/reader-127-2026-11-30 |
+| SHARD LAND127 1/4 | session_01FbPLbekfB7Pe11ELMEX1gw | Sonnet | prompts/SHARD-LAND127-1.txt |
+| SHARD LAND127 2/4 | session_01FbPLbfR7wunog8hLTHcdrX | Sonnet | prompts/SHARD-LAND127-2.txt |
+| SHARD LAND127 3/4 | session_01FbPLbbeKbScG8UWpyEB7j6 | Sonnet | prompts/SHARD-LAND127-3.txt |
+| SHARD LAND127 4/4 | session_01FbPLbcdSHCYhLdkccssyhs | Sonnet | prompts/SHARD-LAND127-4.txt |
+| REBUILD 7 | inside the chair's session | Opus | 6n, 6f, 6s from /home/user/leak-briefs/RESUME-REBUILD-7.md; ONE report |
+Told at 15:24: both Fable readers do no work until their tip; every builder one report a finished unit. The hourly
+check-in was deleted; the next is at 18:29 UTC (three-hourly). Seat messages still wake the chair.
