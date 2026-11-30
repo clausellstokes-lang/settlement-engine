@@ -1,0 +1,32 @@
+[gate-tail] start:  15:51:45 up  1:32,  0 user,  load average: 3.47, 2.63, 2.33 · cores: 4
+
+ RUN  v4.1.8 /home/user/settlement-engine
+
+ ❯ tests/domain/powerRenameCascadeHomes.test.js (3 tests | 1 failed) 1418ms
+     × a tension naming the power (its article form, at its head, bare) is rewritten once; renamed back byte for byte 26ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/domain/powerRenameCascadeHomes.test.js > (a) the relationship tension follows the power > a tension naming the power (its article form, at its head, bare) is rewritten once; renamed back byte for byte
+AssertionError: expected 'Both answer to the Elder Council. The…' to be 'Both answer to the Old Elder Council.…' // Object.is equality
+
+Expected: "Both answer to the Old Elder Council. The Old Elder Council favours neither; Old Elder Council business comes first."
+Received: "Both answer to the Elder Council. The Elder Council favours neither; Elder Council business comes first."
+
+ ❯ tests/domain/powerRenameCascadeHomes.test.js:76:44
+     74|     rec.relationships[0].tension = planted;
+     75|     const after = await rename(rec, 'Elder Council', 'Old Elder Counci…
+     76|     expect(after.relationships[0].tension).toBe('Both answer to the Ol…
+       |                                            ^
+     77|     const other = await rename(rec, 'Elder Council', 'The Ashen Hand');
+     78|     expect(other.relationships[0].tension).toBe('Both answer to the As…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  15:51:46
+   Duration  7.22s (transform 4.25s, setup 70ms, import 5.60s, tests 1.42s, environment 0ms)
+
+[gate-tail] end:  15:51:53 up  1:32,  0 user,  load average: 3.56, 2.68, 2.35
