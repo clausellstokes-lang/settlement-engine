@@ -894,3 +894,20 @@ RULING K12-S6 (vetoable): the edges' ids AT THIS LANDING, not a named limit: a l
 worse than the line. Where an edge holds the person and no namesake, the edge's own `from`/`to` say whom the base
 means and the sentence moves with the person; the 16 beside a namesake are left alone, named for the ids point.
 Only edge sentences, only by the edge's ids, no new matcher by name; red-first for both acts.
+
+## 15:14 UTC: RULINGS LL-18 AND 124e-3; ONE MORE SENTENCE FOR THE OWNER'S NOTE
+LEAK 6n, from the reader's baseline on cddc8419e (passed to the builder): (a) is about HOUSES only (a closed person's
+or power's card keeps its floor, so the page never hides one whole); the chronicle prints `labelOf(targetId)`, not
+the roster name, so LL-7's matcher is tried on the line as printed (a hidden house with a full stop in its name:
+tested or named). RULING LL-18: on a FROZEN share a line's time is `appliedAt`, else `timestamp`; a line with neither
+is dropped (it cannot be shown older than the copy); a live share keeps it; the builder reports the count and stops
+if most frozen chronicles empty.
+THE VEIL DOES NOT READ PROSE (the reader executed it): a hidden house's name typed by the DM into another card's
+text, or written by a narration he chose to share (unverified on a real narration), is still served. In the owner's
+note under "Also not cured here", in plain words. FILED FOR THE LINE: a narrated share that names a hidden house:
+measure on a real narration, then warn or veil.
+124e U2 (its branch e068a52f3): the stale strings after a power's rename are a HOUSE's labels
+(`criminalInstitutions[]` 17 leaves, `incomeSources[].source` 2), not the power's. RULING 124e-3: A. A power's
+rename leaves them and the Defense card's mark; the ledger rows corrected; `relationships[].tension` cascaded;
+LL-7 (5) back to the institution ledger. B would rename a house by a power's rename, lose the mark, and under the
+leak cure withhold the income row on every share whose power was renamed.
