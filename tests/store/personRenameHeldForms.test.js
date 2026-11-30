@@ -103,11 +103,11 @@ describe('K12-S2: the shield knows another name by every form the generator prin
 });
 
 describe('K12-S4 (row 8): a rename to a name another stored entity holds runs no sentence cascade, and the rename back is byte for byte', () => {
-  for (const what of ['house', 'power', 'town']) {
+  for (const what of ['house', 'power', 'power\'s article form', 'town']) {
     it(`V dp-village-99: a person renamed to the ${what}'s name, and back`, async () => {
       open(born.village99);
       const pre = live(); const who = 'Tukaram Kapoor'; const i = idx(pre, who);
-      const target = what === 'house' ? pre.institutions[0].name : what === 'power' ? pre.powerStructure.factions[0].faction : pre.name;
+      const target = what === 'house' ? pre.institutions[0].name : what === 'power' ? pre.powerStructure.factions[0].faction : what === 'town' ? pre.name : `The ${pre.powerStructure.factions[0].faction.replace(/^The\s+/, '')}`;
       expect(strings(pre).filter((t) => t !== who && t.includes(who)).length, 'the premise: sentences name the person').toBeGreaterThan(0);
       await S().renameNPC(i, target);
       expect(live().npcs[i].name, 'the card\'s name moves').toBe(target);

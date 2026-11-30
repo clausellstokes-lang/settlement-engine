@@ -209,7 +209,9 @@ function rewrite(sentence, steps) {
 export function townNameRewrite(settlement, oldName, newName) {
   if (!settlement || typeof settlement !== 'object') return null;
   const others = otherNamesOf(/** @type {Parameters<typeof otherNamesOf>[0]} */ (settlement));
-  return ruleOver([...others, ...storedShieldsOf(settlement, text(oldName), text(newName))], oldName, newName);
+  const { people, powers } = printedFormsOf(/** @type {Parameters<typeof printedFormsOf>[0]} */ (settlement)); // T2: every printed form shields (a power's "the Xiaxian Company")
+  const step = stepOver([...others, ...storedShieldsOf(settlement, text(oldName), text(newName))], oldName, newName, false, [...people, ...powers]);
+  return step ? ruleOf([step]) : null;
 }
 
 /**
@@ -270,15 +272,33 @@ function personShieldsOf(settlement, from, to) {
   const others = otherNamesOf({ ...rec, npcs: Array.isArray(rec.npcs) ? rec.npcs.filter((_n, i) => i !== self) : rec.npcs });
   const town = text(rec.name);
   const named = [...others, ...storedShieldsOf(rec, from, to)]; // the stopper: every stored name shields
-  /** @type {string[]} */
-  const forms = [];
-  people.forEach((n, i) => { if (i !== self && n) forms.push(qualifiedPossessiveOf(n) || '', bareNameOf(n), ...laterMentionWords(n)); });
+  const { people: personForms, powers: powerForms } = printedFormsOf(rec, self);
+  const printed = [...new Set([...personForms, ...powerForms])].filter((n) => n && !others.includes(n) && n !== town);
+  // K12-S5 (the thirteenth chair's ruling of 12:42 UTC): HELD for the do-nothing rule is another entity's FULL stored name (a
+  // person's, with its bracket if it has one; a house's; a power's, its article forms included; the town's). A namesake's bare base,
+  // stripped possessive or later word is NOT held: a DM who drops a bracket ("Masao Deng (the warehouse factor)" to "Masao Deng",
+  // beside "Masao Deng (the brewer)") runs the cascade, and the dropped person's sentences follow.
+  return { names: town ? [...named, town] : named, forms: printed, held: [...others, ...(town ? [town] : []), ...powerForms] };
+}
+
+/**
+ * EVERY OTHER FORM THE GENERATOR PRINTS THE RECORD's ENTITIES IN (K12-S2; T2), each from the function that prints it: a person's
+ * stripped possessive, bare base and later-mention words (`data/people/personMention.js`), a power's sentence name, article
+ * forms and possessive (`data/people/powerSentenceName.js`, from its generated label, `faction`; a legacy `name` shields by its
+ * stored letters). A house's prose forms are the twelve catalogue labels (`houseSentenceName.js`), none of which holds a
+ * person's or a town's name, so its stored name is its one form. Shields of a person's rename and of the town's.
+ * @param {{ npcs?: unknown, powerStructure?: { factions?: unknown } | null }} rec @param {number} [skip] a person left out (the renamed one)
+ * @returns {{ people: string[], powers: string[] }}
+ */
+function printedFormsOf(rec, skip = -1) {
+  /** @type {string[]} */ const people = [];
+  /** @type {string[]} */ const powers = [];
+  (Array.isArray(rec.npcs) ? rec.npcs : []).forEach((p, i) => { const n = text(p?.name); if (i !== skip && n) people.push(qualifiedPossessiveOf(n) || '', bareNameOf(n), ...laterMentionWords(n)); });
   for (const f of Array.isArray(rec.powerStructure?.factions) ? rec.powerStructure.factions : []) {
-    const n = text(f?.faction); // the power's label as the generator writes it (a legacy `name` shields by its stored letters, in `names`)
-    if (n) forms.push(powerSentenceName(n), powerNameWithArticle(n), powerNameWithArticle(n, true), powerNameAfterArticle(n), powerPossessive(n));
+    const n = text(f?.faction);
+    if (n) powers.push(powerSentenceName(n), powerNameWithArticle(n), powerNameWithArticle(n, true), powerNameAfterArticle(n), powerPossessive(n));
   }
-  const printed = [...new Set(forms)].filter((n) => n && !others.includes(n) && n !== town);
-  return { names: town ? [...named, town] : named, forms: printed, held: [...others, ...(town ? [town] : []), ...printed] };
+  return { people: people.filter(Boolean), powers: powers.filter(Boolean) };
 }
 
 /**
