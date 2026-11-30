@@ -22,7 +22,8 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { applyNpcRenameToSettlement, npcRenameChanges } from '../../src/domain/factionRename.js';
 import { applyUserEdit, getOriginalValue, isEdited, revertUserEdit } from '../../src/domain/userEdits.js';
-import { ownerSetNameOf, personBareNameRewrite, personNameRewrite, renameTownInRecord } from '../../src/domain/townRename.js';
+import { ownerSetNameOf, renameTownInRecord } from '../../src/domain/townRename.js';
+import { personBareNameRewrite, personNameRewrite } from '../../src/domain/personRename.js';
 import { applySettlementLifecycleOutcomeToSettlement } from '../../src/domain/worldPulse/settlementLifecycleFirstClass.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 

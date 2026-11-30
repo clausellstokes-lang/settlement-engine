@@ -868,14 +868,15 @@ export const createAiSlice = (set, get) => ({
       const { applyRenameToAiData, applyTownRenameToAiData, applyPersonRenameToAiData } = await import('../lib/narrativeMutations.js');
       // POINT 124's cure (K2-3 (B)): a TOWN's rename takes the record's cascade rule (its shields, its do-nothing rule) by the
       // one helper, over the saved record's other names; K2-10: a PERSON's takes the same rule; the power's keeps its own path.
-      const rules = kind === 'town' || kind === 'person' ? await import('../domain/townRename.js') : null;
+      const rules = kind === 'town' ? await import('../domain/townRename.js') : null;
+      const personRules = kind === 'person' ? await import('../domain/personRename.js') : null; // K12-SIZE: the person's rule, its own lazy module
       const state = get();
       const entry = state.savedSettlements.find(s => s.id === saveId);
       if (!entry) return;
       const nextAiData = kind === 'town' && rules
         ? applyTownRenameToAiData(entry.aiData, oldName, newName, rules.townNameRewrite(entry.settlement, oldName, newName))
-        : kind === 'person' && rules
-          ? applyPersonRenameToAiData(entry.aiData, oldName, newName, rules.personNameRewrite(entry.settlement, oldName, newName))
+        : kind === 'person' && personRules
+          ? applyPersonRenameToAiData(entry.aiData, oldName, newName, personRules.personNameRewrite(entry.settlement, oldName, newName))
           : applyRenameToAiData(entry.aiData, oldName, newName);
       // If nothing changed (no narrative, or the name didn't appear anywhere),
       // skip the network round-trip.

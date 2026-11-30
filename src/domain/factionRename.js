@@ -93,7 +93,8 @@
  */
 
 import { substituteWholeWord } from '../lib/narrativeMutations.js';
-import { personBareNameRewrite, personNameRewrite, storedNamesOf } from './townRename.js'; // K12 (point 124d): the person's generated sentences, the town's one rule
+import { storedNamesOf } from './townRename.js';
+import { personBareNameRewrite, personNameRewrite } from './personRename.js'; // K12 (point 124d): the person's generated sentences, the town's one rule (K12-SIZE: its own lazy module)
 import { bareNameOf, laterMentionWords, qualifiedPossessiveOf, secondMentions, SENTENCE_BREAK } from '../data/people/personMention.js'; // K12-S3: the generator's later mention
 import { powerNameAfterArticle, powerSentenceName } from './display/powerSentenceName.js';
 import { deepClone } from './clone.js';
