@@ -77,3 +77,59 @@ position and the name never pick differently, so no born page moves; after the w
 | `worldPulse/religionLegitimacy.js` (the strongest power, a stable sort by power) | a fallback patron power | already by roster order (a stable sort) |
 | `dossier/linkMentions.js`, the components' list sorts (EventComposer, edgeAnnotations, HeraldGazetteer) | which name to link first; the order a list prints | not a pick among powers (the name itself, or a list's order) |
 
+
+## (v) K8-13: THE COUP FIELD, THE REMNANT, AND THE RE-SCAN (READER 124b 2's stopper on 3095329bd; the chair's ruling K8-13 of 09:38 UTC on 2026-11-30), RENAME-BUILD 4
+
+THE TWO SITES THE CHAIR NAMED:
+
+| site | what it picks | disposition |
+|---|---|---|
+| `rulingPowerCoup.js :: coupContenders` (`byWeightDescThenName`) | the coup field's first three, by weight, then power, then the NAME; read at view time by the Power desk (`powerStateProse.js`: challengers[0]), `powerStrata.js :: derivePowerStrata`, `EngineSections.jsx`, `printProse.js`; at birth by `factionStanding.js`, `castPowers.js`; at pulse time by the coup | ROUTED: the last key is the born position (red 16550e2f4 (z3), cure 15752960f; the mutant, the name put back, reds both cases). The identifier is kept (pinned by `statBandsOverDigits.test.jsx`). The reader's order probe: the first three hang on the name on C 0 of 900, V 2 of 900 (dp-city-34, dp-metropolis-83) |
+| `rulingPowerSeat.js :: legitimateRemnantOf` (`compareCodepoint(name, ...)` after power) | the power that keeps the seat's legitimacy when a seat falls, at PULSE time only | NAMED LIMIT until the ids point (the chair: routing it re-deals a played world on every tie town). Its count by the reader's probe: C 83 of 900, V 27 of 900 births hold a name-ordered tie there |
+
+THE RE-SCAN (every place in `src` that sorts or compares powers, houses or factions by NAME to pick or to truncate; method: the
+candidates of a grep for localeCompare, compareCodepoint, identifiers holding ThenName / byName, `nameOf(a)` and `a.name <` comparisons
+in the 862 files that read a roster or a name, then every `.sort(` in `src` with its comparator (1,952), every codepoint comparator and
+best-keeping reduction, and every name-derived key: `seatKey`, `ladderFactionKey`, `factionCompetitionId` (the key of
+`worldState.factionStates`), `factionStateKey`, `houseFactionId`, `factionOwnerKey`. Generated powers carry no `id`, so a codepoint
+sort on any of those keys is a sort by name. Read by a sub-agent, its view-time rows checked by me by reading (PLAUSIBLE where not run).
+The whole table, one row per site with its readers: `results/K8-13-name-picks-scan.tsv`, 54 rows.)
+
+VIEW TIME (a page or a served read):
+- ROUTED: `coupContenders` (above); `traditionDescription.js :: powerFor`, `holderOfSeat.js :: holderOf` R3 (419fad84d; the stale
+  head comment of holderOfSeat.js, "then name in codepoint order", corrected with this section).
+- ALREADY BY POSITION: `allegiance.js :: criminalPowersOf`.
+- NOT A PICK AMONG POWERS: `dossier/linkMentions.js` (which of two overlapping names is linked first: the longer, then codepoint).
+- **FOR THE CHAIR (a LIMIT until the ids point, unless ruled otherwise): `worldPulse/brokeragePatronage.js :: eligiblePatrons` ->
+  `genesisPatronOf`** (the power a brokerage house serves: the eligible powers sorted by family rank, then by the name-slug
+  faction-state key, and a hash picks an INDEX into that list) and `capturedPatronOf` (two powers holding one house: the codepoint-first
+  name-slug key wins). Read at view time by `patronExposure.js` -> `components/new/tabs/HousesBlock.jsx` ("Serves {patron}"), owner's
+  page only, in a campaign world with `simulationRules.counterIntelEnabled` (opt-in) and beliefs active. A DIFFERENT SHAPE: it is not a
+  tie; any rename that changes the eligible powers' name order can move the index pick. Its key is the identity the faction ledger
+  itself uses (`factionStates` is keyed by the name slug), so it is the ids point's ground (W-10), not a born-position cure: routing
+  the order alone would leave the ledger's key on the name. NOT MEASURED on the corpora (R4's single-town pages carry no world).
+- UNWIRED TODAY (a view-time pick once wired; no production caller): `undercity/colonization.js:336` (the syndicate order that
+  `connectivity.js :: strongestSyndicate` reads: standing, then the name); `edit/guardRules.js :: totalityRule` (`named[0]`, the
+  codepoint-first power, edit time); `ai/personaSlicer.js :: resolveVoice` (the dominant bloc's tie falls to the bloc id built from
+  member power-name slugs; no `src` importer, read by the parley edge function and two scripts).
+
+PULSE TIME (written into the record by the simulation; LIMITS beside `warPoliticalLoop.js` and `legitimateRemnantOf`, for the ids
+point): `factionDensityKernel.js:639-641` (which house absorbs a folded house: power, then name); `density/densityCadence.js:175-185`
+(which house thins: power, then name; :146-162 keys a catalogue constant, not a name); `settlementPolitics.js:769` (the governing view's
+fallback), `:931-933` (the best pair that forms a bloc), `:487` (deriveEnd's lead, via the views' name order); `houseLedger.js:363`
+(which powers open a merchant house; unwired: `advanceHouses` has no caller); `npcCirculation.js:282-284` (admission, name first;
+unwired); `traditions/politics.js:181-185` (the tradition's owner: a seeded index into a name-sorted list); `factionCompetition.js:476`
+(the co-governing pairs that get trust, capped at six, by name); `brokerageServicesRules.js:332-335` (the intercepting rival,
+`rivals[0]`); `warSeatBooks.js:209-219` (the ruler fallback after a rename walks old ladder keys in name order);
+`candidateEvents.js:470-474` (equal-severity candidates under the budget, on a key that embeds the name slug);
+`generators/density/successionGrammar.js:306` (unwired); `religionLegitimacy.js:253` (already by position).
+
+BIRTH ONLY (before any rename can exist): `generators/density/densityRoll.js:198-201` (orderedPowers), `applyDensityLaw.js:500-504`
+(assignRoster's houses), both reached only through `assembleSettlement.js`.
+
+ORDER ONLY (a whole list's print order; nothing picked or cut): `EventComposer.jsx:222`, `people/cardPowers.js:248` (after roster
+place), `guardRules.js:277-278` (the message), `settlementPolitics.js:894/953` (member names), `factions/factionCatalog.js:116`,
+`institutions/institutionTable.js:410`, `infoLure.js:502`, `display/cascadeBraid.js:441`, `townMap/ladderRead.js:82`.
+NOT A PICK (key formation, dedupe by name, lookups): the table's 16 rows.
+
+NOT IN THIS CENSUS: view-time HASH picks keyed by a power's name (A30, A15: (i) above), a separate class.

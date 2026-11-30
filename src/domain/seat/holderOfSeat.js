@@ -13,7 +13,7 @@
  *       imports `rulingPowerCoup.js`, which U4 makes import this leaf);
  *   R3  for a seat of a kind (its form read through `seatTable.js :: formKindOf`, else the governing row's own kind),
  *       the leading OPEN power of that kind (`seatTable.js :: contestKindOf`; open = `seatTable.js :: isVeiledRow`,
- *       `cardVeil.js :: isVeiledPower`'s test, false), by power, then name in codepoint order. A civic seat (`government`), an unplaced one (`other`) and a
+ *       `cardVeil.js :: isVeiledPower`'s test, false), by power, then born position (never the name). A civic seat (`government`), an unplaced one (`other`) and a
  *       criminal one are not seats of a kind: the office holds itself there, as the proposal measured (section (1));
  *   R4  nobody outside: the office holds itself; or
  *   R5  for a government in `APPOINTED_SEAT_FORMS` (`representatives.js :: APPOINTED_GOVERNMENTS`), the one who
