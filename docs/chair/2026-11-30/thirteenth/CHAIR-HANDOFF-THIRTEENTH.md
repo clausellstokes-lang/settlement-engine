@@ -372,3 +372,17 @@ Each seat's start prompt is its session's first message (`list_events` on the se
 | LEAK | f0bbb6b49 | on origin; the whole check re-run directly since 10:31, in the test ratchet; READER LEDGER-LEAK 2 at work (a 96-town channel run; the write path; then the DB probes) |
 SEATS: seven active (one over six: the leak's reader); VOICES-ENGINE 3 and READER VOICES 4 closed themselves. WAITING FOR A
 SEAT: 127b's builder. NEXT LANDING: 124b.
+- 11:11 UTC on 2026-11-30: **K-SIZE-2: 124b's FIRST PAINT IS +6,036 raw / +2,143 gzip / +1,823 Brotli OVER b340f50a0 AT THE CODE OF 3095329bd,
+  NOT THE OWNER's SIGNED +5,721 / +2,030 / +1,787** (READER 124b 2, fresh dists, CONFIRMED; +315 raw, all in engine-core).
+  The cause as read (PLAUSIBLE until its build of 2b3267b21): the +5,721 was taken at 216b4be53, before the stopper cure
+  71c9d87b2 put GOVERNING_VERDICTS and its two readers in the eager `facts/powerKind.js`. **SIGNED BY THE CHAIR UNDER T-1**
+  (a raw growth is a new signing by the chair's own T-2: recorded by figure, the cause a cure the chair ruled, bytes owed at
+  the line's close; K8-13's bytes on top up to +300 raw). VETOABLE BY THE OWNER, AND TOLD TO HIM: his signature of 04:34 UTC
+  covered +5,721. Also by the reader: births 1,800 of 1,800 equal; the key order moves no page (68 births) and no stored or
+  served value; the identity class is 29 C and 33 V towns. Red at the line already and moved by 124b: the engine chunk
+  937,894 to 938,024; the generation worker 2,746,240 to 2,752,782.
+- 11:11 UTC on 2026-11-30: **127-4: THE PRESUMED-THINGS REGISTER, THREE ROWS BANKED BY HAND IN r3-code-c's FORM** (the Faith tab's re-worded
+  lines are the same banked claims in the same file and slot; the door's `--bank` refuses a line that stood at no base):
+  reason "after-base: culture-true-127", the mapping old to new written down, the 4 stale rows shrunk by the door in the
+  same commit, the diff exactly 4 out and 3 in, held by three named tests and a mutant, cited in the TIP under "registers
+  moved other than by the door". Vetoable.
