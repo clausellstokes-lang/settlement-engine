@@ -1,0 +1,9 @@
+dp-town-21 plant {"first":[2,"military",19],"second":[3,"religious",17]} contP [[2,23.75,19],[3,23.75,19],[4,11.9,14]] contR [[3,23.75,19],[2,23.75,19],[4,11.9,14]] contendersMove true
+dp-city-7 plant {"first":[1,"military",16],"second":[3,"religious",13]} contP [[1,20,16],[3,20,16],[4,11,10]] contR [[3,20,16],[1,20,16],[4,11,10]] contendersMove true
+dp-metropolis-7 plant {"first":[3,"religious",13],"second":[5,"military",10]} contP [[5,13,13],[3,13,13],[2,12.35,13]] contR [[3,13,13],[5,13,13],[2,12.35,13]] contendersMove true
+  owner Systems/Power - The office no longer shields the Royal Authority at Temürkum: against a move by the Guard, holding the title will not be enough.
+  owner Systems/Power + The office no longer shields the Cedar Compact at Temürkum: against a move by the Damson Compact, holding the title will not be enough.
+  owner PDF/printProse - The office no longer shields the Royal Authority at Temürkum: against a move by the Guard, holding the title will not be enough.
+  owner PDF/printProse + The office no longer shields the Cedar Compact at Temürkum: against a move by the Damson Compact, holding the title will not be enough.
+  share Systems/Power - The office no longer shields the Royal Authority at Temürkum: against a move by the Guard, holding the title will not be enough.
+  share Systems/Power + The office no longer shields the Cedar Compact at Temürkum: against a move by the Damson Compact, holding the title will not be enough.

@@ -1,0 +1,5 @@
+dp-metropolis-7 owner Systems/Power CHANGED @66: «fice no longer shields §P0 at Temürkum: against a move by §P5, holding the title will not be enough.» -> «fice no longer shields §P0 at Temürkum: against a move by §P3, holding the title will not be enough.»
+dp-metropolis-7 owner PDF/printProse CHANGED @66: «fice no longer shields §P0 at Temürkum: against a move by §P5, holding the title will not be enough.» -> «fice no longer shields §P0 at Temürkum: against a move by §P3, holding the title will not be enough.»
+dp-metropolis-7 owner PDF/crisis GONE stake":"atOddsMany
+dp-metropolis-7 owner PDF/crisis CAME stake":"atOdds
+dp-metropolis-7 share Systems/Power CHANGED @66: «fice no longer shields §P0 at Temürkum: against a move by §P5, holding the title will not be enough.» -> «fice no longer shields §P0 at Temürkum: against a move by §P3, holding the title will not be enough.»
