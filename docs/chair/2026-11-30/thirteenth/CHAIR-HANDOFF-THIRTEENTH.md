@@ -267,3 +267,13 @@ Each seat's start prompt is its session's first message (`list_events` on the se
   towns), after 127 and 127b, its wording to the chair first.
   **THE OWNER's VETO LIST GAINS** every new word of 127 (`OWNER-VETO-127.md` on the lane), first of them "Pastor", his own
   example of 2026-11-07, replaced by Priest/Priestess on his "setting agnostic" of 2026-11-30.
+- 10:21 UTC on 2026-11-30: **THE LEAK TIP's WHOLE CHECK, RUN DIRECTLY (no hook; 09:33 to 10:20 UTC at 5f3015f1c): exit 1; 36,278 of 36,280
+  tests passed; TWO REDS, both the cure's own** (read by the chair from the run's own JSON; validation, both typechecks and
+  lint green before it; the branch and tree untouched by the run: T-10 (2) held). (1) `tests/ops/migrationRehearsal.test.js`
+  fails to load: "The wave manifest ends at 203, but the repository head is 204" (`scripts/ops/migrationRehearsalCore.mjs`:
+  the wave for 204 is owed). (2) `tests/security/pgliteHookTimeoutRatchet.test.js` "jurisdiction: `new PGlite` lives only
+  where this ratchet can see it": one new file constructs it outside the ratchet's law. The builder's related-files run had
+  not reached either. **RULED: units 6w and 6p, by LEDGER-LEAK REBUILD 2 (resumed), each by its own door,** in
+  **`/home/user/leak2`, a CLEAN full clone of the branch** (the corrupted repository takes no commit); then the chair
+  re-runs the whole check directly. RENAME-BUILD 4's step 1 also in (10:13): R4 at 3095329bd on 1,800 births, 6,678 powers
+  renamed, 0 residual, the 4,295 moved lines identical to ec7609175's; the coup arm's 128 arms, shared 0.
