@@ -92,7 +92,6 @@
  * PURE. No store, no persistence, no React. Callers own the write-back.
  */
 
-import { substituteWholeWord } from '../lib/narrativeMutations.js';
 import { powerNameAfterArticle, powerSentenceName } from './display/powerSentenceName.js';
 import { deepClone } from './clone.js';
 import { governingFactionOf, nameOf } from './rulingPower.js';
@@ -660,9 +659,9 @@ function rewriteOwn(target, key, newName) {
 }
 
 /**
- * Whole-word substitute inside one prose field. Reuses the SAME substitution
- * the ai_data cosmetic rename uses, so settlement prose and narrative prose can
- * never disagree about what counts as a word boundary.
+ * Whole-word substitute inside one prose field (`substituteName` below), with the
+ * SAME word boundary the ai_data cosmetic rename uses (`lib/wholeWord.js`), so
+ * settlement prose and narrative prose never disagree about what a word is.
  *
  * @param {StoredRecord} target
  * @param {string} key
@@ -681,6 +680,10 @@ function rewriteProse(target, key, oldName, newName) {
 /** NAMES-1 (CN1): a sentence's head (its start, or after its stop and a space) and a word's end, as regex literals (the copy's voice count reads no '!') */
 const SENTENCE_HEAD = /(^|[.?\u0021…]["”')]?\s+)/u.source;
 const WORD_ENDS = /(?![\p{L}\p{N}\p{M}_])/u.source;
+/** a word's start, the whole-word leaf's own boundary (`lib/wholeWord.js :: substituteWholeWord`) */
+const WORD_STARTS = /(?<![\p{L}\p{N}\p{M}_])/u.source;
+/** @param {string} s @returns {string} */
+const escapeForRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /**
  * THE NAME AND ITS PROSE FORM FOLLOW TOGETHER (POWERS-16; the chair's ruling (r2): a faction named in a sentence takes
@@ -688,23 +691,46 @@ const WORD_ENDS = /(?![\p{L}\p{N}\p{M}_])/u.source;
  * PROSE FORM, not its label ("The Guard" for "Military/Guard"), so a rename moves both: the label, and, where the leaf
  * gives the old name a form of its own, that form to the new name's ("Stop The Guard from ..." -> "Stop Military Party
  * from ...", the label close's twin where no guard stands). A name the leaf leaves as it is moves once.
+ *
+ * EACH FORM IS WRITTEN ONCE, IN ONE PASS (point 124e U1; READER 124d's T3, the thirteenth chair's ruling). The forms ran in
+ * sequence over one text, each finding the old name inside what the last one wrote: "Elder Council" renamed "Old Elder
+ * Council" wrote "the Old Old Elder Council"; "Military/Guard II" renamed back wrote "The Guard/Guard". They are now ONE
+ * regular expression over the text as it stood, so nothing written is read again: at each place the form found first is
+ * rewritten, in the order the passes ran (the article inside a sentence, the article at its head, the whole stored name,
+ * the said form), save that the whole name goes before the head's article where it is the longer of two that start at one
+ * place ("The Military/Guard" is not "The Military" + "/Guard"). No placeholder is needed, as nothing is masked (the town's
+ * and the person's rules keep theirs, `townRename.js`). Where the old and the new name share their body ("Elder Council"
+ * renamed "The Elder Council") the two article forms are written as they stand, never "the The Elder Council", so the
+ * rename back finds what it wrote; and there a text that IS the old name is a label (the tension's party roster) and takes
+ * the new name whole.
  * @param {string} text @param {string} oldName @param {string} newName @returns {string}
  */
 function substituteName(text, oldName, newName) {
   // NAMES-1 (the seventh chair's ruling CN1 of 2026-11-20): a sentence written through the leaf names the power WITH ITS
-  // ARTICLE ("the Guard" inside a sentence, "The Guard" at its head), so those move first, each to the new name's own
-  // article form ("Stop the Guard from ..." -> "Stop the Military Party from ..."); the older spellings follow as before
-  let next = text;
+  // ARTICLE ("the Guard" inside a sentence, "The Guard" at its head), so those move to the new name's own article form
+  // ("Stop the Guard from ..." -> "Stop the Military Party from ..."); the older spellings follow, in the same pass
+  if (!oldName || oldName === newName) return text;
   const bodyOld = powerNameAfterArticle(oldName);
   const bodyNew = powerNameAfterArticle(newName);
-  if (bodyOld && bodyNew && bodyOld !== bodyNew) {
-    next = substituteWholeWord(next, `the ${bodyOld}`, `the ${bodyNew}`);
-    const atHead = new RegExp(`${SENTENCE_HEAD}The ${bodyOld.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}${WORD_ENDS}`, 'gu');
-    next = next.replace(atHead, (/** @type {string} */ _m, /** @type {string} */ lead) => `${lead}The ${bodyNew}`);
-  }
-  next = substituteWholeWord(next, oldName, newName);
+  if (bodyOld === bodyNew && text.trim() === oldName) return text.replace(oldName, () => newName);
   const saidOld = powerSentenceName(oldName);
-  return saidOld && saidOld !== oldName ? substituteWholeWord(next, saidOld, powerSentenceName(newName)) : next;
+  const articles = !!(bodyOld && bodyNew);
+  const head = articles ? `(?<=${SENTENCE_HEAD})(?<head>The ${escapeForRegex(bodyOld)})${WORD_ENDS}` : null;
+  const whole = `${WORD_STARTS}(?<whole>${escapeForRegex(oldName)})${WORD_ENDS}`;
+  const wholeFirst = oldName.length > `The ${bodyOld}`.length && oldName.startsWith(`The ${bodyOld}`);
+  const forms = [
+    articles ? `${WORD_STARTS}(?<inside>the ${escapeForRegex(bodyOld)})${WORD_ENDS}` : null,
+    ...(wholeFirst ? [whole, head] : [head, whole]),
+    saidOld && saidOld !== oldName ? `${WORD_STARTS}(?<said>${escapeForRegex(saidOld)})${WORD_ENDS}` : null,
+  ].filter(Boolean);
+  const saidNew = powerSentenceName(newName);
+  return text.replace(new RegExp(forms.join('|'), 'gu'), (/** @type {unknown[]} */ ...m) => {
+    const g = /** @type {{ inside?: string, head?: string, whole?: string }} */ (m[m.length - 1]);
+    if (g.inside !== undefined) return `the ${bodyNew}`;
+    if (g.head !== undefined) return `The ${bodyNew}`;
+    if (g.whole !== undefined) return newName;
+    return saidNew;
+  });
 }
 
 /**
