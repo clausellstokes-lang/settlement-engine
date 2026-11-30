@@ -1,0 +1,25 @@
+# READER 124b's STOPPER on b0df67792, the chair's ruling of 04:50 UTC on 2026-11-30: the two cures, each red first; the mutants EXECUTED (each planted in a scratch worktree, the test run, the plant reverted). Recorded Mon Nov 30 05:33:28 UTC 2026.
+
+## (1) ONE WRITER of kind keys
+- red 5c7e352e6: (i4) a source scan of src, any assignment to a kind key (kind.<key> =, .kind.<key> =, kind[...] =) outside facts/powerKind.js :: kindFromName reds: src/domain/factionRename.js:982 (kind.dmGuild, kind.dmThievesGuild).
+- cure c4c30f90b: the guild verdicts are taken in kindOfRecordBefore (the same moment, the same values) and written by kindFromName in the same position; factionRename.js writes no kind key. The declared writers: KIND_WRITERS = [kindFromName] (the test's own list).
+
+## (2) THE GOVERNING VERDICTS in ONE list
+- red 015ea1fab: (m) asserts form too: every unseated house of the file's births kept kind.form, owner's record and served (18 lines).
+- cure 71c9d87b2: facts/powerKind.js :: GOVERNING_VERDICTS = [ruler, body, office, form]; kindFromName writes governing verdicts only through it (governingVerdictsOf); withoutGoverningVerdictsOf sheds exactly it; rulingPower.js :: withoutGoverningVerdicts reads it (its line count unchanged). (m) asserts the whole list; (i3) checks the writer's verdict literal equals the list.
+
+## THE MUTANTS, executed
+P4 (the reader's plant, at the rename beside 'if (kind) record.kind = kind;'), at c4c30f90b:  1 file changed, 1 insertion(+)
+   -t 'i4': ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 1 failed | 1 passed | 35 skipped (37) exit: 1
+     × no assignment to a kind key in src stands outside facts/powerKind.js :: kindFromName
+   -t 'i3':  Tests 2 passed | 35 skipped (37) exit: 0
+P2 (the reader's plant, inside kindFromName), at c4c30f90b:  1 file changed, 1 insertion(+)
+   -t 'i3': ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 1 failed | 1 passed | 35 skipped (37) exit: 1
+     × each key kindFromName can write is a named travelling key or begins dm; none is computed
+   -t 'i4':  Tests 2 passed | 35 skipped (37) exit: 0
+M-FORM (the stripper keeps form: withoutGoverningVerdictsOf passes 'form' through), at 71c9d87b2:  1 file changed, 1 insertion(+), 1 deletion(-)
+   -t 'unseated':  Tests 1 failed | 37 skipped (38) exit: 1
+     × every birth of this file whose renamed seat falls to a coup that demotes it: the unseated house's kind
+   -t 'i3':  Tests 3 passed | 35 skipped (38) exit: 0
