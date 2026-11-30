@@ -1,0 +1,41 @@
+// READER VOICES 3 scratch: node sample60.mjs : the owner's sample of sixty RE-DRAWN by MEASURE-JOIN.md's own rule from the join
+// tree's plans (TREE 9acd8ae1f) on the line-stamped records, and set beside the builder's table (read from the doc's rows)
+import { readFileSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+const E = await import('/home/user/rv2/out/plansjtip.bundle.mjs');
+const J = E.TREES['9acd8ae1f'];
+const doc = execFileSync('git', ['-C', '/home/user/settlement-engine', 'show', '268dd1945:docs/chair/2026-11-27/eleventh/survey/voices-engine/MEASURE-JOIN.md']).toString();
+const rows = doc.split('\n').filter((l) => /^\| \d+ \| [CV] dp-/.test(l)).map((l) => {
+  const c = l.split(' | ').map((x) => x.replace(/^\| /, '').replace(/ \|$/, ''));
+  return { n: +c[0], town: c[1], card: c[2], text: c[3], signed: c[4], line: c[5].replace(/`/g, '') };
+});
+const sha = (s) => createHash('sha256').update(s).digest('hex');
+const mine = [];
+for (const K of ['C', 'V']) {
+  const seeds = JSON.parse(readFileSync(`/home/user/rv2/plan-${K}.json`, 'utf8')).map((r) => r.seed);
+  const all = [];
+  for (const seed of seeds) {
+    const rec = JSON.parse(gunzipSync(readFileSync(`/home/user/rv2/out/records-line-${K}/${seed}.json.gz`)).toString());
+    const plan = J.VP.voicePlanOf(rec, { audience: 'owner' });
+    const cardOf = new Map(plan.cards.map((c) => [`${c.kind}:${c.id}`, c]));
+    for (const [key, q] of plan.quotes) {
+      const c = cardOf.get(key) || {};
+      all.push({ K, seed, key, h: sha(`owner-sample-60::${K}::${seed}::${key}`), text: q.text, signed: `${q.speaker.name}, ${q.speaker.role}${q.liar ? ' (THE LIAR)' : ''}`, line: q.lineId, card: `${c.label} (${c.kind}, ${c.tab})` });
+    }
+  }
+  all.sort((a, b) => (a.h < b.h ? -1 : a.h > b.h ? 1 : 0));
+  const towns = new Set(); let n = 0;
+  for (const q of all) { if (towns.has(q.seed)) continue; towns.add(q.seed); mine.push(q); if (++n === 30) break; }
+}
+let same = 0; const diff = [];
+mine.forEach((m, i) => {
+  const r = rows[i];
+  const ok = r && r.town === `${m.K} ${m.seed}` && r.text === m.text && r.signed === m.signed && r.line === m.line && r.card === m.card;
+  if (ok) same++; else diff.push({ i: i + 1, mine: `${m.K} ${m.seed} | ${m.card} | ${m.text} | ${m.signed} | ${m.line}`, theirs: r ? `${r.town} | ${r.card} | ${r.text} | ${r.signed} | ${r.line}` : null });
+});
+console.log('builder rows', rows.length, 're-drawn', mine.length, 'identical', same);
+for (const d of diff.slice(0, 8)) console.log(JSON.stringify(d));
+writeFileSync('/home/user/rv2/out/sample60.json', JSON.stringify({ mine, rows, diff }));
+process.exit(0);

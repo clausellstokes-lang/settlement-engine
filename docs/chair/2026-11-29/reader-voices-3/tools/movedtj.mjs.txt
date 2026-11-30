@@ -1,0 +1,28 @@
+// READER VOICES 3 scratch: node movedtj.mjs : MEASURE-JOIN.md's "moved tip -> join" (a card whose quote's line or speaker changed,
+// or whose speaker changed), on the line-stamped records: the tip tree 7b4c92f1e (= c8e5f9157's src but a comment) against join6
+// (= 9acd8ae1f's planner, 900 | 900 equal plans)
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+const E = await import('/home/user/rv2/out/plansjoin6.bundle.mjs');
+const J = E.TREES.join6, T = E.TREES['7b4c92f1e'];
+for (const K of ['C', 'V']) {
+  const seeds = JSON.parse(readFileSync(`/home/user/rv2/plan-${K}.json`, 'utf8')).map((r) => r.seed);
+  let towns = 0, quotes = 0, speakers = 0;
+  for (const seed of seeds) {
+    const rec = JSON.parse(gunzipSync(readFileSync(`/home/user/rv2/out/records-line-${K}/${seed}.json.gz`)).toString());
+    const a = T.VP.voicePlanOf(structuredClone(rec), { audience: 'owner' }), b = J.VP.voicePlanOf(rec, { audience: 'owner' });
+    const keys = new Set([...a.quotes.keys(), ...b.quotes.keys(), ...a.speakers.keys(), ...b.speakers.keys()]);
+    let moved = 0;
+    for (const k of keys) {
+      const qa = a.quotes.get(k), qb = b.quotes.get(k);
+      const qm = (qa?.lineId || null) !== (qb?.lineId || null) || (qa?.speaker?.id ?? null) !== (qb?.speaker?.id ?? null);
+      const sm = String(a.speakers.get(k) ?? '') !== String(b.speakers.get(k) ?? '');
+      if (qm) quotes++;
+      if (sm) speakers++;
+      if (qm || sm) moved++;
+    }
+    if (moved) towns++;
+  }
+  console.log(K, 'towns', towns, 'quotes', quotes, 'speakers', speakers);
+}
+process.exit(0);

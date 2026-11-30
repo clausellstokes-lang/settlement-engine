@@ -1,0 +1,26 @@
+// READER VOICES 3 scratch: node samejoin.mjs : MEASURE-JOIN.md's other rows by my own run (line-stamped records; tip 7b4c92f1e,
+// join join6 = 9acd8ae1f's planner): the three most-printed sentences (towns printing each), seat-secure .5's share of the secure
+// seat's quotes, the person kind's top line
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+const E = await import('/home/user/rv2/out/plansjoin6.bundle.mjs');
+for (const K of ['C', 'V']) {
+  const seeds = JSON.parse(readFileSync(`/home/user/rv2/plan-${K}.json`, 'utf8')).map((r) => r.seed);
+  for (const [name, T] of [['tip', E.TREES['7b4c92f1e']], ['join', E.TREES.join6]]) {
+    const towns = new Map(); let sec = 0, sec5 = 0; const person = new Map(); let personAll = 0;
+    for (const seed of seeds) {
+      const rec = JSON.parse(gunzipSync(readFileSync(`/home/user/rv2/out/records-line-${K}/${seed}.json.gz`)).toString());
+      const p = T.VP.voicePlanOf(rec, { audience: 'owner' });
+      const seen = new Set();
+      for (const q of p.quotes.values()) {
+        if (!seen.has(q.text)) { seen.add(q.text); towns.set(q.text, (towns.get(q.text) || 0) + 1); }
+        if (String(q.lineId).startsWith('SAID.power.seat-secure.')) { sec++; if (q.lineId === 'SAID.power.seat-secure.5') sec5++; }
+        if (q.kind === 'person') { personAll++; person.set(q.lineId, (person.get(q.lineId) || 0) + 1); }
+      }
+    }
+    const top = [...towns].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t, n]) => `"${t}" ${n}`).join('; ');
+    const [pl, pn] = [...person].sort((a, b) => b[1] - a[1])[0];
+    console.log(`${K} ${name}: seat-secure.5 ${sec5} of ${sec}; person top ${pl} ${pn} (${(100 * pn / personAll).toFixed(1)}% of ${personAll}); top: ${top}`);
+  }
+}
+process.exit(0);

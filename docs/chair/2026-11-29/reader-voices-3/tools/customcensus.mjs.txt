@@ -1,0 +1,29 @@
+// READER VOICES 3 scratch: node customcensus.mjs : on the join tree (9acd8ae1f) and the line-stamped C records, the towns whose
+// owner plan the DM's one custom rite (V-4 (F)'s CUSTOM, Lantern Night) moves, as the test's asMap reads a plan; the cities among
+// them; where the rite's own card speaks
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+const E = await import('/home/user/rv2/out/plansjtip.bundle.mjs');
+const J = E.TREES['9acd8ae1f'];
+const CUSTOM = [{ id: 'lantern-night', name: 'Lantern Night', motifElement: 'harvest', motifAct: 'feast' }];
+const asMap = (plan) => JSON.stringify(Object.fromEntries([...plan.quotes.values()].filter((q) => !q.liar).map((q) => [`${q.kind}:${q.id}`, { text: q.text, name: q.speaker.name, role: q.speaker.role }])));
+for (const K of ['C', 'V']) {
+  const seeds = JSON.parse(readFileSync(`/home/user/rv2/plan-${K}.json`, 'utf8')).map((r) => r.seed);
+  let moved = 0, cities = 0; const speaks = [], citiesMoved = [];
+  for (const seed of seeds) {
+    const rec = JSON.parse(gunzipSync(readFileSync(`/home/user/rv2/out/records-line-${K}/${seed}.json.gz`)).toString());
+    const a = J.VP.voicePlanOf(structuredClone(rec), { audience: 'owner', customTraditions: CUSTOM });
+    const b = J.VP.voicePlanOf(rec, { audience: 'owner' });
+    if (asMap(a) !== asMap(b)) {
+      moved++;
+      if (seed.startsWith('dp-city-')) { cities++; citiesMoved.push(seed); }
+      const lantern = a.cards.find((c) => c.kind === 'tradition' && c.label === 'Lantern Night');
+      if (lantern && a.quotes.has(`tradition:${lantern.id}`)) speaks.push(seed);
+    }
+  }
+  const num = (s) => +s.split('-').pop();
+  console.log(K, 'moved', moved, 'of', seeds.length, '; cities moved', cities, '; the rite\'s own card speaks on', speaks.length,
+    '; first cities (by number) where it speaks:', speaks.filter((s) => s.startsWith('dp-city-')).sort((x, y) => num(x) - num(y)).slice(0, 5).join(' '),
+    '; dp-city-59 moved:', citiesMoved.includes('dp-city-59'), '; dp-city-4 moved:', citiesMoved.includes('dp-city-4'));
+}
+process.exit(0);

@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+"""READER VOICES 3 scratch: V-4 (F)'s two survivors at the join (9acd8ae1f, /home/user/wt/jmut), each alone, against the WIDER
+set of test files that call generateSettlementPDF or render a card slot with the DM's traditions."""
+ns = {}
+src = open('/home/user/rv2/tools3/mutants3.py').read().split("\nif __name__ == '__main__':")[0]
+src = src.replace('/home/user/rv2/out/mut3-run.json', '/home/user/rv2/out/mut3f-join-run.json')
+exec(src, ns)
+ns['WT'] = '/home/user/wt/jmut'
+WIDE = ns['TESTS'] + ['tests/ui/settlementDetailPdfThreading.test.jsx', 'tests/ui/frozenExportRightsFloor.test.jsx', 'tests/pdf/fullPdf.smoke.test.js']
+ns['MUTANTS'][:] = [
+    ('V4F:pdf-caller-drops-the-rite', 'src/utils/generateSettlementPDF.js',
+     "    voiceQuotes = printedQuotesOf(normalizedSettlement, { customTraditions });",
+     "    voiceQuotes = printedQuotesOf(normalizedSettlement, {});", WIDE),
+    ('V4F:slot-drops-the-rite', 'src/components/primitives/CardVoice.jsx',
+     "mod.voicePlanOf(settlement, { audience, customTraditions })",
+     "mod.voicePlanOf(settlement, { audience })", WIDE)]
+ns['main']()

@@ -1,0 +1,17 @@
+// READER VOICES 3 scratch: node v4fprobe.mjs : V-4 (F)'s two towns on the TEST's own births (fresh, unstamped) by the join tree:
+// the quotes the DM's custom rite moves, and whether the rite's own card speaks
+const E = await import('/home/user/rv2/out/plansjtip.bundle.mjs');
+const J = E.TREES['9acd8ae1f'];
+await E.BIRTH.loadGenerationLawPayloads();
+const CUSTOM = [{ id: 'lantern-night', name: 'Lantern Night', motifElement: 'harvest', motifAct: 'feast' }];
+const map = (p) => new Map([...p.quotes.values()].filter((q) => !q.liar).map((q) => [`${q.kind}:${q.id}`, JSON.stringify({ text: q.text, name: q.speaker.name, role: q.speaker.role })]));
+for (const seed of ['dp-city-59', 'dp-city-4']) {
+  const town = E.BIRTH.generateSettlementPipeline(E.BIRTH.birthConfig({ settType: 'city' }), null, { seed, customContent: {} });
+  const a = map(J.VP.voicePlanOf(structuredClone(town), { audience: 'owner', customTraditions: CUSTOM }));
+  const withPlan = J.VP.voicePlanOf(structuredClone(town), { audience: 'owner', customTraditions: CUSTOM });
+  const b = map(J.VP.voicePlanOf(town, { audience: 'owner' }));
+  const moved = [...new Set([...a.keys(), ...b.keys()])].filter((k) => a.get(k) !== b.get(k));
+  const lantern = withPlan.cards.find((c) => c.kind === 'tradition' && c.label === 'Lantern Night');
+  console.log(seed, 'quotes moved by the rite:', moved.length, moved.slice(0, 4).join(' '), '| the rite\'s card:', lantern ? `${lantern.id} ${withPlan.outcome.get(`tradition:${lantern.id}`)}` : 'none', '| speaks:', !!(lantern && withPlan.quotes.has(`tradition:${lantern.id}`)));
+}
+process.exit(0);

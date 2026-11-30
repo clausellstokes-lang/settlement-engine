@@ -18,3 +18,6 @@ by their `build.mjs`). Nothing here builds in `src` or `tests`.
 - `bandcmp.mjs`: the band probe's rows with the chip's colour (`band.tpl.jsx` plus `chipColor`), d9a411639 against 7b4c92f1e.
 - `joinplan6.mjs`, `joinmeasure6.mjs`: `joinplan2.mjs` and `joinmeasure.mjs` on the trial join tree at the final tip
   (`trees/join6`: 45e4e1f93's `src` with 6d8ce6472's 28 voices files laid over it).
+- THE JOIN (9acd8ae1f): `joinplanJ.mjs` (its plans against `trees/join6`), `movedtj.mjs` and `samejoin.mjs` (MEASURE-JOIN.md's rows
+  by my own run), `sample60.mjs` (the owner's sample re-drawn by its rule), `customcensus.mjs` and `v4fprobe.mjs` (V-4 (F)'s rite,
+  on the corpus and on the test's own births), `mutants3e.py` and `mutants3f.py` (R3-4, its precondition, V-4 (F)'s plumbing).

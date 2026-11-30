@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""READER VOICES 3 scratch: the JOIN TIP 9acd8ae1f's mutants, each ALONE in /home/user/wt/jmut, restored by git.
+usage: python3 -I mutants3e.py <out.tsv> [name ...]
+  R3-4's five (each now with its case: RED expected); the sixth's mutant (the chair's 00:11 (a): equivalent, SURVIVES expected)
+  and the PRECONDITION its case pins (the strata naming a house beside an empty seat: RED expected); V-4 (F)'s re-pointed premise
+  (the DM's custom rite dropped on the PDF's plan, the session's, the PDF caller's, a card slot's).
+"""
+import os
+ns = {}
+src = open('/home/user/rv2/tools3/mutants3.py').read().split("\nif __name__ == '__main__':")[0]
+src = src.replace('/home/user/rv2/out/mut3-run.json', '/home/user/rv2/out/mut3e-join-run.json')
+exec(src, ns)
+ns['WT'] = '/home/user/wt/jmut'
+TESTS = ns['TESTS']; CHIP = ns['CHIP_TESTS']; CO = ns['CO']; PS = ns['PS']; VP = ns['VP']
+ALL = TESTS + CHIP
+OLD = {n: (n, p, o, w, t) for (n, p, o, w, t) in ns['MUTANTS']}
+POOLS = "pools: criminal || occupierPowers.has(name) || (isSeat && seatVacant) ? [] : [`power.${state}`],"
+STRATA = 'src/domain/dossier/powerStrata.js'
+MUT = [OLD['V13a:contested-draws-secure'], OLD['V13a:critical-not-doubted'],
+       OLD['V13c:chip-critical-says-contested'], OLD['V13c:chip-contested-says-holding'], OLD['V13c:chip-stable-says-stable'],
+       ('V14:only-the-ruling-row-silent', CO, POOLS,
+        "pools: criminal || occupierPowers.has(name) || (isRuler && seatVacant) ? [] : [`power.${state}`],", TESTS + ['tests/components/powerStrata.test.jsx']),
+       ('R34-6:precondition-a-house-beside-an-empty-seat', STRATA,
+        "  if (!governing || (Array.isArray(governing.modifiers) && governing.modifiers.includes('vacant'))) return null;\n",
+        "  if (!governing) return null;\n", ALL),
+       ('V4F:pdf-plan-drops-the-rite', VP,
+        "  for (const q of voicePlanOf(settlement, { audience: OWNER_AUDIENCE, customTraditions: options.customTraditions }).quotes.values()) {",
+        "  for (const q of voicePlanOf(settlement, { audience: OWNER_AUDIENCE, customTraditions: null }).quotes.values()) {", TESTS),
+       ('V4F:session-drops-the-rite', 'src/components/session/SessionMode.jsx',
+        "({ audience: 'owner', settlement, customTraditions: sessionCustomTraditions })",
+        "({ audience: 'owner', settlement, customTraditions: null })", TESTS),
+       ('V4F:pdf-caller-drops-the-rite', 'src/utils/generateSettlementPDF.js',
+        "    voiceQuotes = printedQuotesOf(normalizedSettlement, { customTraditions });",
+        "    voiceQuotes = printedQuotesOf(normalizedSettlement, {});", TESTS),
+       ('V4F:slot-drops-the-rite', 'src/components/primitives/CardVoice.jsx',
+        "mod.voicePlanOf(settlement, { audience, customTraditions })",
+        "mod.voicePlanOf(settlement, { audience })", TESTS)]
+ns['MUTANTS'][:] = MUT
+ns['main']()

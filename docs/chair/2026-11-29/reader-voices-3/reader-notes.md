@@ -418,3 +418,73 @@ it (the tools are here): its parents and its diff against 45e4e1f93 and 6d8ce647
 (`birthhash.tpl.jsx`); its voices against `trees/join6` on the line-stamped records (`joinplan6.mjs` with the tree named) and its
 measures (`joinmeasure6.mjs`); R3-4's six by `mutants3d.py` (each now red); the 19 voices and Power-tab files alone and together;
 `tests/lint` whole; every moved voice line explained.
+
+## 18. THE JOIN TIP 9acd8ae1f (`lane/survey-voices-join-2026-11-30`), JUDGED (written 02:35 UTC 2026-11-30; CONFIRMED unless marked)
+The builder's "JOIN TIP? voices 9acd8ae1f" (01:16 UTC) and the chair's list (01:21 UTC, at chair 79bcc4b9c). Worktrees
+`/home/user/wt/jtip` (the tip), `/home/user/wt/jmut` (mutants), `/home/user/wt/vtip` (fd856c69c), `/home/user/wt/base` (003fd3b07).
+- THE SHAPE: 9acd8ae1f = merge(268dd1945, fd856c69c), bringing only the voices' STATE; b82e74c02 = merge(c8e5f9157, 45e4e1f93).
+  45e4e1f93 and fd856c69c are both ancestors; fd856c69c differs from c8e5f9157 in STATE only. The join's `src` against the line
+  is the voices' 28 files, each byte-equal to fd856c69c's; against my scratch `trees/join6` only `cardsOf.js`'s head comment.
+- THE MERGE IS HONEST: `git merge-tree --write-tree c8e5f9157 45e4e1f93` gives b82e74c02's tree on every path but the four
+  conflicted registers. NO `src` FILE CHANGED ON BOTH SIDES (0, base 003fd3b07 to each side); the files both sides touched are the
+  four registers, `scripts/mutation-coverage-manifest.json` and `vite.config.js` (clean auto-merges, unchanged since).
+- THE FOUR REGISTERS, EACH BY ITS DOOR (b82e74c02 took the line's side; each re-take commit moves it to the merged tree's measure):
+  wiring (690ebc5d0): `producerIndexFiles` 1,468 base, 1,474 voices, 1,472 line, 1,478 join = the sum; no row moved.
+  lighting (7b2ece184): files 3,854, parked 516, credited 3,338, titles 32,281, suiteTitles 9,003, each = line + (voices - base).
+  tuning (62f17eee9): tables 285, keys 2,310 = the sum; every one of the 285 rows equals the side that moved it from the base (0
+  otherwise); VOICES_TUNING, CRISIS_CAST_TUNING, ALLEGIANCE_TUNING the voices' own rows, their leaves the line's (no value moved).
+  writer-reach (2ab75e62e): every closure (web-display 811, web-transitive 1,117, dossier-pdf 674, campaign-pdf 231, world-book
+  246, foundry 536), lit 706, litName 10,614, scan files 1,929 = the sum. FIVE RECORDED SCAN STATISTICS ARE NOT THE SUM (nGrades
+  +413, propRead -12, rGrades -14, resolvedReceivers -13, sites -12 against line + (voices - base)): the walker gates them only by
+  lower bounds (`writerReach.walker.test.js:489-493`); READ as cross-file resolution, the voices' reads graded against the line's
+  record shapes (`shapesDigest` = the line's): PLAUSIBLE.
+  NO SHRINK-ONLY FIGURE ROSE: the lighting walker's monotone ceilings (EACH_FAMILY_PARK_CEILING 106, LITERAL_TABLE_STILL_PARKED 50)
+  and writer-reach's cohort and dark rows are unchanged (`darkUnregistered` the line's); no walker or door script differs from the
+  line's; each walker green in `tests/lint` whole. The other registers the join carries (prose numerics, tuning register,
+  stablePickIds) are the voices' own; the line never touched them.
+- BIRTHS AND STAMPS AT THE JOIN equal the line's on 900 | 900 (`birthhash.tpl.jsx` at 9acd8ae1f against 45e4e1f93's, 0 errors).
+- THE PLAN: the join tip plans as my scratch `join6` on 900 | 900 line-stamped records (`joinplanJ.mjs`).
+- MEASURE-JOIN.md (268dd1945), EVERY ROW BY MY OWN RUN: quotes 4,794 to 4,764 | 4,589 to 4,563; no-line 0; no-speaker 739 to 744 |
+  726 to 722; liar 314 | 243; later tier 0; tabs repeating a temper 434 to 430 | 400 to 403; seat-secure .5 9/464 to 8/467 |
+  12/377 to 11/373; the person kind's top line (workshop-ordinary.2 39 | watch-ordinary.4 52); the three most-printed sentences,
+  word for word; MOVED tip to join (a card whose quote's line or speaker, or whose speaker, changed) 580, 1,370, 1,368 | 593, 1,323,
+  1,320 (`movedtj.mjs`). (My 882 | 888 counts a page whose plan differs in any way, its card set included: executed, not inferred.)
+  THE OWNER's SAMPLE, re-drawn by its own rule from the join's plans: 60 of 60 rows identical (town, card, words, signer, line).
+- V-4 (F) (8d432eeb5): on the TEST's own births at the join, dp-city-59: the rite moves 0 quotes (its card `not-drawn`); dp-city-4:
+  1 quote, the rite's own card (`quote`). On C's line-stamped records (C's config is the test's): the rite moves 146 of 900 plans,
+  37 cities, its own card speaking on 125; dp-city-4 the first city where it speaks.
+- THE HEAD FIGURES (146fae353): `cardsOf.js` gives 425 | 406, 160 | 151, 14 | 22, "READER VOICES 3's figures, 6d8ce6472": mine.
+- MUTANTS AT THE JOIN (`tools3/mutants3e.py`, each alone in `/home/user/wt/jmut`, restored): R3-4's five RED, each by its own case
+  (a Contested seat draws seat-contested; a Critical seat counts as doubted; C dp-town-42 "Critical"; C dp-thorp-1 "Contested";
+  C dp-thorp-0 "Uncontested"); the sixth's mutant (only the ruling row silenced) SURVIVES, the fifteenth equivalent as ruled; its
+  PRECONDITION broken (the strata name a house beside an empty seat) RED by c8e5f9157's case. V-4 (F): the PDF's plan dropping the
+  rite RED; the session's RED. TWO SURVIVE (R3-5): the PDF CALLER (`generateSettlementPDF.js:304` passing `{}`) and the screen's
+  card SLOT (`CardVoice.jsx:74` planning without the rites), against the voices' 17 files and the wider PDF and UI files
+  (`mutants3f.py`; its one red, `frozenExportRightsFloor`, is red unmutated: R3-6).
+- THE TESTS AT THE JOIN, alone through gate-tail: the 19 voices and Power-tab files exit 0 each (voicePlan 123, powerStrata 13, the
+  rest as the builder lists); the voices tip's lighting walker alone 34 of 34 (e9dd47b60's door).
+- `tests/lint` WHOLE AT THE JOIN (01:18:40 to 01:38:41 UTC): exit 1; 3 files | 4 tests, the line's three, each failure message
+  IDENTICAL to the line's own run of the three (45e4e1f93, 01:41 UTC).
+- THE BUILD AT THE JOIN: exit 0; the dist files alone: bootSmoke 9 + 2, voicesLinesChunk 3, voicesLinesLazy 4, pdfWorkerNoVoices 2,
+  engineChunkLazy 33, foundryLazy 4, pdfVendorGlobals 5, pendingEditProseLazy 4; vendorPdfLazy 4 of 55 red, the line's four titles;
+  the first-paint closure 1,199,280 B against the line's 1,199,290 (the same test's figures).
+- R3-6, STOPPER 3 (sent 01:59 UTC): `tests/ui/frozenExportRightsFloor.test.jsx:280` (AUDIT-2.2, the frozen card export sends the
+  stored settlement and the phase, and nothing else): green on 003fd3b07 and 45e4e1f93, RED on fd856c69c and 9acd8ae1f
+  (received `{ phase: 'canon', customTraditions: null }`), by the voices' ed5a322536 (V-4 (F), `SettlementCard.jsx`).
+- THE CHAIR's RULING OF R3-6 (02:03 UTC, chair de11fb3b2): the floor stands and the rites come out of the frozen export; "one plan on
+  every surface" narrowed to the live surfaces; a plant with real rites in the store, with its mutant; a stored save's own rites go
+  to the owner. The chair holds VOICES-ENGINE's next tip until my sweep is in.
+- THE SWEEP, THE JOIN AGAINST THE LINE (in progress; every red file run ALONE on the line, and where it could be the voices' on the base,
+  the voices tip and the join too):
+  the wide run (02:00 to 02:22 UTC; every test file that imports or names one of the voices' 28 `src` files, 169 outside lint,
+  build, ui and pdf, with `tests/ui` and `tests/pdf` whole): exit 1, 10 of 4,049 tests in 8 files.
+  | file | base | line | voices tip | join | whose |
+  |---|---|---|---|---|---|
+  | `tests/ui/frozenExportRightsFloor.test.jsx` (AUDIT-2.2) | green | green | red 1 of 3 | red 1 of 3 | THE VOICES': R3-6 |
+  | `tests/components/phoneChromeFloor.census.test.js` (ROUTE_BASELINE: /create 620 to 622, /settlements 863 to 865, /gallery 665 to 667, all `floored`) | green | green | red 1 of 9 | red 1 of 9 | THE VOICES': R3-7 (sent 02:20 UTC), `CardVoice.jsx`'s two floored sizes (cec3642330) |
+  | `tests/ui/safetyReaderBytes.test.jsx` | red, 3,139 surfaces | red, 3,174 | red, 3,139 | red, 3,174 | not the voices': the join's set equals the line's, the voices tip's the base's, line for line |
+  | `tests/data/dossierStateProseProjection.contract.test.js` (2), `tests/generators/pipelinePinnedChoosers.test.js` (2), `tests/generators/powerEconomyFreshness.test.js` (1), `tests/property/espionageDormancyFence.test.js` (1), `tests/property/generatorGoldenMaster.test.js` (1) | | red, the same titles | | red | the line's |
+  The dist consumers foundryLazy 4, pdfVendorGlobals 5, pendingEditProseLazy 4 pass. NOT RUN, BY MY RULES: `tests/ops/postDeployVerify`,
+  `migrationRehearsal`, `backupRestoreDrill` (they spawn the deploy, migration and backup scripts); they read `api/`, `scripts/`
+  and `supabase/`, which the voices do not touch (the voices' diff names nothing under them; no edge bundle's recorded inputs,
+  896 over the six bundles, name a voices file).
