@@ -150,3 +150,11 @@ Each seat's start prompt is its session's first message (`list_events` on the se
   `powerStructure.factions[].members` arm ("no generator writes that home"); (iii) the first reader's P6-V11 matched to M29;
   (iv) PLAUSIBLE only: LL-6's clamp on the curate "Done" path, which no test drives; (v) NOT CHECKED: the page render (no
   empty heading), the phone layout, LL-7 (5) re-measured.
+- 09:27 UTC on 2026-11-30: **"TIP? 124d ae0488ccc"** (PERSON-RENAME 2; the code equals 2d9b67e34, docs and results since). First paint +597 raw /
+  +246 gzip / +331 Brotli against b340f50a0 (inside the 1,500 raw signed at T-1's hour); tests/build the line's 13; 92
+  touching files 2,011 of 2,015 (editCorpusRatchet A3/A4/A7 and proseComposed A0b, the line's); tests/lint whole the line's
+  four; both typechecks; observed-shape 0. Its named limits L1 to L5 (L2: renaming one of two people of one name moves both,
+  by 124c's join by name; L5: the PDF bytes only in the measure). **READER 124d SEATED** (session_01FbPLbfnpgJ8ERGp42LoEhG,
+  fable-5-2 max, `lane/reader-124d-2026-11-30`, cut from the line). **RULED: 124d's shards run ONCE, on its merge with the
+  line after the voices land** (the voices are nearer; shards on ae0488ccc now would be run twice). The builder holds.
+  T-9: the four shard helpers of a landing are not counted among the six seats (the twelfth chair's practice).
