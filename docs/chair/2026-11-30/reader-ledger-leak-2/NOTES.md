@@ -1021,3 +1021,45 @@ unlike the tile helper, this one is ONE `case` in ONE function that 204 could re
 stored copy through the clamp 204 already gives the dossier function): in this cure if the builder measures it small and
 holds it by a PGlite test (frozen, moved, the import equals the copy; a live share and a DM share unchanged); else the line.
 
+## 14:17 to 14:23 UTC: F8, A ROAD NO RULING NAMES: THE PUBLIC CHRONICLE PRINTS A HIDDEN HOUSE's NAME, AND A FROZEN PAGE PRINTS THE EVENTS AFTER ITS FREEZE (sent alone 14:22; master and the cure at 86ef32033 alike)
+WHAT IT IS (by reading, then executed): `get_gallery_dossier` answers every public row with a column `chronicle`:
+`_gallery_chronicle_json(s.campaign_state -> 'eventLog')`, the newest 50 entries of the LIVE event log, each reduced to an
+allowlist that keeps `narrativeSummary` (migration 032, "ship the event Chronicle to the public"; 204 re-states the dossier
+function and keeps that column as it was). `get_gallery_map` (088) answers the same column for EVERY member town of a shared
+campaign. The party link's function (168) answers none. THE LINE IS THE ENGINE's, AND IT CALLS IT "DM-facing"
+(`domain/events/registry.js`: "narrate(event, settlement): one-line DM-facing summary"; `domain/types.js`): it names its
+target ("The <house> was damaged.", "<person> is gone (assassinated).", "<house> has been turned by the <org>. Corruption
+takes root in the shadows.", "A cult of <name> takes root in the settlement, beneath the patron's gaze."). The client hands
+the column to the page beside the town (`lib/gallery.js :: sanitizeDossier`: "deliberately NOT routed through toPublicSafe";
+`PublicDossierView` gives it to `OutputContainer` as `publicChronicle`; the Notes group prints it under "Chronicle").
+THE VEIL NEVER READS IT: neither `galleryVeil.js` nor `veilWithheld.js` names the chronicle; no address closes it; LL-7, LL-8,
+LL-11, 6c, 6d sweep the town's record, not this column. No ruling (LL-1 to LL-14, Q1, Q2), neither reader's notes before
+this section, nor the builder's record, nor the owner's note names it. My b1 had planted an event log and found none of the
+DM sentinels in the column (true: the allowlist holds); it did not ask what the kept line itself tells.
+
+EXECUTED (tool `b7-chronicle.mjs`: my town r2-11; the DM's events by the product's own `domain/events/applyEvent.js`, the
+target as its own composer offers it (`targetRosters.js :: institutionTargets`); rows written as the owner; the real
+function read AS ANON on master's chain to 203 and then 204. Tool `chronicle.test.jsx`: the real `fetchPublicDossier`
+handed exactly those answers, the page rendered as `PublicDossierView` renders it, every group, sub-tab and disclosure
+opened, on a scratch copy of the cure's tree and of master's):
+
+| case | the record the page renders | the chronicle served to anon | PRINTED on the reader's page |
+|---|---|---|---|
+| A. a live share at rest (the default veil); the DM damaged "Smuggling network", a house the veil hides whole | the house is absent (the cure: no other of 2,428 lines names it; master also prints the Economics line "Smuggling network (missing)", which LL-7 cures) | "The Smuggling network was damaged." | **"Notes/Chronicle: The Smuggling network was damaged."** on both trees |
+| C. the share frozen on 2026-01-04; a riot applied on 2026-02-01 | the frozen copy | the three lines, the riot among them | **"Notes/Chronicle: A riot broke out."** on both trees: the frozen page prints what happened after its freeze |
+| B. a person named by an event ("Yanzhima Salji'ud is gone (assassinated)."), the name replaced afterwards | bare ledger, `originalValue` keys 0 | the replaced name, once | not rendered. ITS REACH IS PLAUSIBLE ONLY: the store refuses a rename of a person or a power once the town is canon (`settlementRenameHelpers.js`: "names freeze at canonization"); in draft the event action resolves at once ("draft edits stay authorial and immediate") and the rename is allowed, so the order "event, then rename" exists there by reading; my row B replaced the name by hand, without the product's cascade (23 other homes kept the old name: my hand, not a finding). The settling run: the store's own two actions in draft, then the dossier function |
+| the campaign map's member page (`map-member.test.jsx` with `READER_CHRONICLE=1`: the member carries one line by the product's `applyEvent`; the real `fetchGalleryMap` and `CampaignWorldView`; the cure's tree, where 6h hides the house on that page) | "Thieves' guild (powerful)" absent | | **"Notes/Chronicle: The Thieves' guild (powerful) was damaged."**: the only view of 18 that names it |
+| the party link | | none: its function answers no chronicle (BY READING, 168) | |
+
+WHAT A DM LOSES: his curate screen shows the smuggling ring closed, and the reader's Economics, Power and Defense pages
+say nothing of it after the cure; the same page's Chronicle tab tells every visitor that it exists and what befell it. A
+town he froze before a turn of the campaign prints that turn. On a shared campaign map this is so for every member town,
+published or not.
+WHAT I PUT TO THE CHAIR (my lean): it is LL-7's class, one more home of a hidden house's name, and a client-only cure looks
+small: the page's projection withholds a chronicle line that names a house hidden whole (LL-7's own matcher and its
+`hiddenHouses`), and for a snapshot share drops the lines applied after the copy's time; the same projection on the campaign
+member page (6h's seam). The server's column belongs to the line with F7. If it is not taken into this cure, the owner's
+note must say plainly that the chronicle is public, written for the DM, and outside both the veil and the freeze.
+WHAT A CLIENT-ONLY CURE WOULD NOT REACH (to be named with it): a line that tells of a hidden house without spelling its
+roster name (LL-7 (5)'s limit again: "A cult of <name> takes root" names a deity, not a house); the wire.
+

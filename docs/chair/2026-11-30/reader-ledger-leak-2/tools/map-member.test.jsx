@@ -46,6 +46,7 @@ import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { CARD_KINDS, defaultVeilFor, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { fetchGalleryMap } from '../../src/lib/gallery.js';
 import CampaignWorldView from '../../src/components/gallery/CampaignWorldView.jsx';
+import { applyEvent } from '../../src/domain/events/applyEvent.js';
 import { screen } from '@testing-library/react';
 
 const TOWNS = (process.env.READER_TOWNS || '8279').split(',').map(Number);
@@ -142,9 +143,16 @@ describe('a shared campaign map, the member page by its own road', () => {
       const safe = toPublicSafe(born, { full: false, memberOverrides: null });
       const hiddenIds = new Set(defaultVeilFor(safe).map(d => d.address).filter(a => a.startsWith('card:institution:')).map(a => a.slice('card:institution:'.length)));
       const hiddenHouses = (safe.institutions || []).filter(h => hiddenIds.has(String(CARD_KINDS.institution.idOf(h)))).map(h => ({ name: h.name, desc: h.desc || h.description || '' }));
+      // READER_CHRONICLE=1: the member carries the chronicle the live function answers for it (088: the newest lines of
+      // the member's event log, allowlisted): one line, composed by the product's own `applyEvent` for an event that
+      // damages the first house the default veil hides.
+      const chronicleLine = process.env.READER_CHRONICLE && hiddenHouses[0]
+        ? applyEvent({ settlement: json(born), systemState: null, event: { id: 'ev-a', type: 'DAMAGE_INSTITUTION', targetId: hiddenHouses[0].name, payload: {}, cause: 'world_event' }, now: '2026-01-01T00:00:00.000Z' }).logEntry.narrativeSummary
+        : null;
+      const memberChronicle = chronicleLine ? [{ id: 'ev-a', appliedAt: '2026-01-01T00:00:00.000Z', narrativeSummary: chronicleLine, event: { id: 'ev-a', type: 'DAMAGE_INSTITUTION', cause: 'world_event' } }] : [];
       mocks.calls.length = 0;
       mocks.rpc = (name) => (name === 'get_gallery_map'
-        ? { data: { slug: 'camp', name: 'The Realm', kind: 'map_with_campaign', description: '', tags: [], mapState: {}, world: null, members: [{ old_id: 'm1', name: born.name, tier: born.tier, public_slug: null, settlement: json(safe), chronicle: [] }] }, error: null }
+        ? { data: { slug: 'camp', name: 'The Realm', kind: 'map_with_campaign', description: '', tags: [], mapState: {}, world: null, members: [{ old_id: 'm1', name: born.name, tier: born.tier, public_slug: null, settlement: json(safe), chronicle: memberChronicle }] }, error: null }
         : { data: null, error: null });
       const payload = await fetchGalleryMap('camp');
       const fetched = payload.members[0].settlement;
@@ -156,7 +164,7 @@ describe('a shared campaign map, the member page by its own road', () => {
       const views = await walk(dossier);
       const all = Object.entries(views).flatMap(([v, x]) => x.lines.map(l => [v, l]));
       const printed = hiddenHouses.map(h => ({ name: h.name, viewsNamingIt: new Set(all.filter(([, l]) => l.includes(h.name)).map(x => x[0])).size, descriptionLines: h.desc ? all.filter(([, l]) => l.includes(h.desc.slice(0, 40))).length : 0 }));
-      OUT[`r2-${i}`] = { rpcCalls: [...mocks.calls], hiddenByDefault: hiddenHouses.map(h => h.name), inWhatTheFetchReturned: inFetched, printed, lines: all.length, shadowEconomyPrinted: all.filter(([, l]) => /Shadow Economy: \d+% capture/.test(l)).length, criminalRowPrinted: all.filter(([, l]) => /Revenue$|\(untaxed\)$/.test(l) && /Syndicate|Thieves|Smuggling|Black Market|Shadow Economy/.test(l)).map(x => x[1]) };
+      OUT[`r2-${i}`] = { theChronicleLineTheMemberCarries: chronicleLine, chronicleLinePrinted: chronicleLine ? all.filter(([, l]) => l.includes(chronicleLine)).map(([v, l]) => `${v}: ${l.slice(0, 120)}`) : null, rpcCalls: [...mocks.calls], hiddenByDefault: hiddenHouses.map(h => h.name), inWhatTheFetchReturned: inFetched, printed, lines: all.length, shadowEconomyPrinted: all.filter(([, l]) => /Shadow Economy: \d+% capture/.test(l)).length, criminalRowPrinted: all.filter(([, l]) => /Revenue$|\(untaxed\)$/.test(l) && /Syndicate|Thieves|Smuggling|Black Market|Shadow Economy/.test(l)).map(x => x[1]) };
       if (process.env.READER_OUT) writeFileSync(process.env.READER_OUT, JSON.stringify(OUT, null, 1));
     }, 240_000);
   }
