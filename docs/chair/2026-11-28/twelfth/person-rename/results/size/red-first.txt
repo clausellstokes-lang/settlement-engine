@@ -1,0 +1,11 @@
+# K12-SIZE RED at e8d5374d5's src (test only), 14:15 UTC 2026-11-30: tests/build/personRenameLazy.test.js
+     × NO eager first-paint module defines a person-only rule
+     × src/domain/personRename.js is no eager module, and it defines every person-only rule (the one home)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: a person-only rule rides first paint: expected [ …(4) ] to deeply equal []
++   "src/domain/townRename.js :: personNameRewrite",
++   "src/domain/townRename.js :: personBareNameRewrite",
++   "src/domain/townRename.js :: personStepsOf",
++   "src/domain/townRename.js :: personShieldsOf",
+AssertionError: the module exists: expected false to be true // Object.is equality
+      Tests  2 failed | 1 passed (3)
