@@ -44,7 +44,7 @@ import { boughtHallOldNameOfCriminalRow } from '../data/boughtHallNames.js';
 import { rollsRegisterVii } from './density/densityLaw.js';
 import { resolveSibling } from './facts/drawDeclared.js';
 import { alternateFormOf, contestKindOf, formSlotOf, pairLicense, preferredFormOf } from './seat/seatTable.js';
-import { powerKindOf, storedFormOf } from './facts/powerKind.js'; // R5: the seat's stored form (the leaf seatTable.js already imports)
+import { powerKindOf, storedFormOf, withoutGoverningVerdictsOf } from './facts/powerKind.js'; // R5 and READER 124b's stopper (2): the seat's stored form (the leaf seatTable.js already imports)
 // THE SEAT LAW'S ONE READER (SEAT-1 train 1, U1): an import-free leaf, so it carries nothing behind it into first paint.
 // ⛔ NEVER `seat/seatCircumstances.js` or `seat/holderOfSeat.js` from here: both are pinned LAZY
 // (`vite.config.js :: FIRSTPAINT2_LAZY_DOMAIN`) and both import this module; a licence's circumstance is HANDED IN.
@@ -191,14 +191,14 @@ function withoutKind(f) {
 
 /**
  * POINT 124b K3-2 (7) (the chair's ruling of 06:28 UTC on 2026-11-29): the kind a power holds once it NO LONGER GOVERNS: its kind
- * less the governing-only verdicts `ruler`, `body` and `office` (`facts/powerKind.js :: kindFromName` writes them on the governing
+ * less the governing-only verdicts (`facts/powerKind.js :: GOVERNING_VERDICTS`: ruler, body, office, form; kindFromName writes them on the governing
  * power alone; their readers read the governing row's kind alone). Its identity verdicts and its dm keys stay. Pure.
  * @template T @param {T} f @returns {T}
  */
 function withoutGoverningVerdicts(f) {
   const kind = f && typeof f === 'object' ? /** @type {{ kind?: unknown }} */ (f).kind : undefined;
   if (!kind || typeof kind !== 'object' || Array.isArray(kind)) return f;
-  const { ruler: _r, body: _b, office: _o, ...held } = /** @type {Record<string, unknown>} */ (kind);
+  const held = withoutGoverningVerdictsOf(/** @type {Record<string, unknown>} */ (kind)); // READER 124b's stopper (2): the ONE list, form included
   return /** @type {T} */ (/** @type {unknown} */ ({ .../** @type {object} */ (f), kind: held }));
 }
 

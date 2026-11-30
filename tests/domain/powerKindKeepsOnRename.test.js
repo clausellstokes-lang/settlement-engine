@@ -337,7 +337,7 @@ describe('(h) the guild verdicts keep through the DM\'s rename, and never reach 
 // ── (i) THE KIND's KEYS (the chair's condition (2) of 03:26 UTC): every key of a stored kind is a NAMED travelling verdict
 // (facts/powerKind.js :: TRAVELLING_KIND_KEYS) or begins `dm` (owner-only: the public roads strip it). A new key that is
 // neither fails here, so nobody adds a plain key for an owner-only verdict, or a `dm` key for one that must travel.
-import { TRAVELLING_KIND_KEYS } from '../../src/domain/facts/powerKind.js';
+import { TRAVELLING_KIND_KEYS, GOVERNING_VERDICTS } from '../../src/domain/facts/powerKind.js';
 
 describe('(i) a stored kind holds only named travelling verdicts and dm (owner-only) keys', () => {
   test('every power renamed in every birth of this file: each kind key is listed or begins dm; the owner-only keys never travel', async () => {
@@ -382,7 +382,16 @@ function writerKeysOf(source) {
   const start = body.indexOf('const kind');
   const decl = start < 0 ? '' : body.slice(start, body.indexOf(';', start));
   for (const m of decl.matchAll(/[{,]\s*([A-Za-z_$][\w$]*)\s*:/g)) keys.add(m[1]);
+  // READER 124b's stopper (2): the governing verdicts are written through the ONE list (governingVerdictsOf, spread into `kind`)
+  if (/\.\.\.governingVerdictsOf\(at\)/.test(decl)) for (const k of GOVERNING_VERDICTS) keys.add(k);
   return { keys: [...keys].sort(), computed: /\bkind\s*\[/.test(body) };
+}
+/** The keys governingVerdictsOf computes, read off its source (its `verdicts` literal). @param {string} source @returns {string[]} */
+function governingLiteralKeysOf(source) {
+  const code = codeOnly(source);
+  const at = code.indexOf('function governingVerdictsOf(');
+  const lit = at < 0 ? '' : code.slice(code.indexOf('const verdicts', at), code.indexOf('};', code.indexOf('const verdicts', at)));
+  return [...lit.matchAll(/^\s*([A-Za-z_$][\w$]*)\s*:/gm)].map((m) => m[1]);
 }
 
 describe('(i3) the guard reaches every key the writer can emit', () => {
@@ -393,6 +402,10 @@ describe('(i3) the guard reaches every key the writer can emit', () => {
     expect(keys, 'the listing holds a governing-only key and an owner-only key (not vacuous)').toEqual(expect.arrayContaining(['ruler', 'dmFace', 'families']));
     expect(computed, 'a computed kind key').toBe(false);
     expect(keys.filter((k) => !TRAVELLING_KIND_KEYS.includes(k) && !/^dm/.test(k))).toEqual([]);
+  });
+  test('the governing verdicts the writer computes are exactly the ONE list (READER 124b\'s stopper (2))', () => {
+    expect(governingLiteralKeysOf(SOURCE)).toEqual([...GOVERNING_VERDICTS]);
+    expect(GOVERNING_VERDICTS, 'the list holds the seat\'s form (not vacuous)').toEqual(['ruler', 'body', 'office', 'form']);
   });
   test('the guard can fail: READER 124b\'s plant (a plain key written for occupiers alone) and a computed key are seen', () => {
     const planted = SOURCE.replace('  kind.occupier = OCCUPIER_NAMED.test(named);', "  kind.occupier = OCCUPIER_NAMED.test(named);\n  if (kind.occupier) kind.occupiedBy = 'occupier';");
@@ -588,8 +601,8 @@ describe('(m) a renamed governing power unseated by a coup serves no governing v
       if (!house?.kind) continue;
       unseated += 1;
       for (const [where, row] of [['owner', house], ['served', served(co.settlement).powerStructure.factions.find((/** @type {any} */ f) => nameOf(f) === nameOf(house) && f.isGoverning !== true)]]) {
-        // READER 124b's stopper (2) (the chair's ruling of 04:50 UTC on 2026-11-30): kind.form is a governing verdict too
-        const held = ['ruler', 'body', 'office', 'form'].filter((k) => row?.kind && k in row.kind);
+        // READER 124b's stopper (2) (the chair's ruling of 04:50 UTC on 2026-11-30): the WHOLE list, kind.form included
+        const held = GOVERNING_VERDICTS.filter((k) => row?.kind && k in row.kind);
         if (held.length) strays.push(`${seed} (${where}): ${held.join(', ')}`);
       }
       if (typeof house.kind.families !== 'boolean') strays.push(`${seed}: the house lost its families verdict`);

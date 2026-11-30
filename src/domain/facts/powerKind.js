@@ -173,6 +173,41 @@ export function dmFaceOf(power) {
 }
 
 /**
+ * THE GOVERNING VERDICTS (READER 124b's stopper (2) on b0df67792; the chair's ruling of 04:50 UTC on 2026-11-30): the kind keys stored
+ * on the GOVERNING power alone (their readers read the governing row's kind alone). THE ONE LIST: kindFromName writes a governing
+ * verdict only through it (governingVerdictsOf), and a power that no longer governs sheds exactly it (withoutGoverningVerdictsOf,
+ * read by rulingPower.js :: withoutGoverningVerdicts). `form` is R2's (20:17 UTC on 2026-11-29); ruler, body and office K3-2 (7)'s.
+ */
+export const GOVERNING_VERDICTS = Object.freeze(/** @type {const} */ (['ruler', 'body', 'office', 'form']));
+
+/**
+ * The governing verdicts of a power the writer is told governs, keyed and ordered by GOVERNING_VERDICTS; none for any other power.
+ * @param {{ governing: boolean, label: unknown, body: boolean|null|undefined, office?: readonly string[], form?: SeatForm }} at
+ * @returns {Record<string, unknown>}
+ */
+function governingVerdictsOf(at) {
+  if (!at.governing) return {};
+  const f = at.form;
+  /** @type {Record<string, unknown>} */
+  const verdicts = {
+    ruler: rulerKindOfLabel(at.label),
+    body: typeof at.body === 'boolean' ? at.body : null,
+    office: at.office ? [...at.office] : undefined, // K3-3: the office keys the old name held
+    // R2 (20:17 UTC): the seat's form, as classes
+    form: f ? { ...f, ...(f.pairs ? { pairs: { ...f.pairs } } : {}), ...(f.faith ? { faith: { ...f.faith } } : {}) } : undefined,
+  };
+  return Object.fromEntries(GOVERNING_VERDICTS.filter((k) => verdicts[k] !== undefined).map((k) => [k, verdicts[k]]));
+}
+
+/**
+ * The kind a power holds once it NO LONGER GOVERNS: its kind less every governing verdict (GOVERNING_VERDICTS); its identity
+ * verdicts and its dm keys stay. Pure. @param {Record<string, unknown>} kind @returns {Record<string, unknown>}
+ */
+export function withoutGoverningVerdictsOf(kind) {
+  return Object.fromEntries(Object.entries(kind).filter(([k]) => !(/** @type {readonly string[]} */ (GOVERNING_VERDICTS)).includes(k)));
+}
+
+/**
  * THE WRITER's ASSEMBLY: the kind a power's (old) name reads as, in the field's one shape. The ruler kind is read off
  * `label` (for the governing power, the government label the ruler-kind home reads; else the name), the families off the
  * name; the body, archetype and face verdicts come from their homes.
@@ -188,19 +223,11 @@ export function dmFaceOf(power) {
  */
 export function kindFromName(name, at) {
   /** @type {PowerKind} */
-  const kind = at.governing
-    ? { ruler: rulerKindOfLabel(at.label), body: typeof at.body === 'boolean' ? at.body : null, families: familiesNamedBy(name) }
-    : { families: familiesNamedBy(name) };
+  const kind = /** @type {PowerKind} */ ({ ...governingVerdictsOf(at), families: familiesNamedBy(name) });
   kind.dmFace = [...at.face]; // K3-2 (7): positions keyed by power names, so owner-only
   // K3-2 (7): the archetype travels as the label the page prints, but a "criminal" the category does not say is owner-only
   if (at.archetype === 'criminal') kind.dmArchetype = at.archetype;
   else if (at.archetype) kind.archetype = at.archetype;
-  if (at.governing && at.office) kind.office = [...at.office];
-  // R2 (20:17 UTC): the seat's form, as classes, on the governing power alone
-  if (at.governing && at.form) {
-    const f = at.form;
-    kind.form = { ...f, ...(f.pairs ? { pairs: { ...f.pairs } } : {}), ...(f.faith ? { faith: { ...f.faith } } : {}) };
-  }
   // K3-2 (4): three verdicts more, each the OLD name's answer under its classifier's own words
   // K3-2 (7) (06:17 UTC): the creditor is owner-only; R3 (about 19:35 UTC) withdrew dmOccupier: the born shared page states the
   // occupier's nature by its name (governanceAccount.js), so the verdict travels
