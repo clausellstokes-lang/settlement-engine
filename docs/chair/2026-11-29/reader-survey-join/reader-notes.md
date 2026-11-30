@@ -19,6 +19,46 @@ are owed, none of which moves a page:
 NOTES (no ruling needed unless the chair wants one): the lighting census's three newly parked files are FINAL's and unnamed in the
 TIP; the `own` rule ignores polarity (one row of two atoms); my one `--no-verify` scratch commit (local, never pushed).
 
+## THE CURE, READ AHEAD OF TABLE's TIP (the chair's rulings A to E of 00:26 UTC; written 00:33 UTC on 2026-11-30 by `date -u`)
+
+The chair: "Judge the cure: re-points by meaning, pins by measurement, and v8's reading." What each cure must meet, read on
+E 756a5bd6e (and L, T) before the tip arrives, so the tip is judged against the record and not against the builder's account.
+
+- B, v8's READING (CONFIRMED, `rs/strong.census.js`: r2r-town-42 and r2r-town-16 born exactly as `tailCorpusDefGuards` births
+  them, every DS-DEF-2 `Economic Survival: STRONG` member read by the kernel's one rule through `factsOf` (as the test reads)
+  and through the desks' door `factsAnswered.js :: deskFactsOf` (as every desk, so the page, reads); T and E identical, 00:30):
+  NEITHER TOWN OWES A PLACE DEBT (`owesDebtShown` false, `deskFactsOf(...).placeDebt` false at both). S-B2 gave nine of the
+  pool's money-in-hand members (v1, v3, v4, v8, v9, v10, v11, v12, v13) `excludes: place debt` and added v14 (`needs: place
+  debt`). `place debt` has no getter on `factsOf` (factsAnswered.js's head: "off this door it is UNKNOWN and refuses
+  fail-closed"), so through `factsOf` all nine refuse IN EVERY TOWN: v1 at -42 refused `[no place debt]` (the DECLARED row's
+  "instead"), v8 at -16 refused `[no place debt]` (the KEEP row). Through the door: v1 at -42 ADMITTED, v8 at -16 ADMITTED,
+  v8 at -42 refused by `food: ≥ secure` ALONE: exactly the rows' claims, exactly as on L (where `factsOf` admits v1 at -42 and
+  v8 at -16). So the two reds are NOT an S-B2 debt and NOT a wrong refusal on the page: the test reads the record OFF the door
+  that answers the atom. A re-key to another town cannot cure them by meaning (no town admits these members through `factsOf`);
+  the cure by meaning is the test reading `deskFactsOf`, which also restores the DECLARED rows' power (through `factsOf` the
+  "v8 refused at -42" claim is now vacuous: it would hold in every town). A cure that swaps the "instead" to v2 (declares
+  nothing, admitted everywhere) or flips KEEP to false passes and is NOT by meaning.
+- C, THE PINS, BY MEASUREMENT (CONFIRMED by the tests' own measurement on E, each file alone): `composeStateProse` variants 3192
+  (L 3183; F 3184, FINAL's Very Safe v8; T 3191, TABLE's eight; E = 3183 + 1 + 8 measured, not merged; pools 861 and blocks 69
+  unchanged); `stateProseKernel` law 6 on E differs from TABLE's record in two groups only, n=7 34 → 33 and n=8 9 → 10 (the Very
+  Safe pool 7 → 8; F shows the same two lines); `lastVariety` DS-DEF-3 Very Safe vids 1..8 against the recorded 1..7: on E v1 to
+  v7 carry L's text byte for byte and v8 ("…still a safe place by any fair count, but there has been more theft and trouble of
+  l…") is new: appended, nothing renumbered, so the vids law holds and the case is extended, not loosened.
+- D, saves.smoke (CONFIRMED, the failure's own diff on E): the received row's `data.publicProse` holds `"ownWords": {}` beside
+  `v` and `blocks`: the S-D-Y1-e stamp INSIDE the record's data, not a top-level row column. A stale mock: no migration.
+- E, THE CRIME WAVE ON THE CALM LINES (PLAUSIBLE, read): FINAL's S-D-Y2-d declares `excludes: crime wave` on RECENT_CHANGES.calm
+  C1 to C7 and `needs: crime wave` on C8 (`dailyLifeAtoms` (c), LINES-COMMON rule 6: no crime atom in a public pool). AN
+  AUDIENCE-AWARE READING EXISTS: `display/verySafeLineShown.js` (S-D-Y1-d, the chair's 20:06 ruling) reads the READER's wave
+  over the veil-invariant floor (`TENSION_IDENTITY` = the veil's `CARD_KINDS.tension.floor`, held equal by
+  `tests/security/verySafeLineFloor.test.jsx`; the floor helper `tensionFloorOf` is private to that file), and states "a crime
+  wave's EXISTENCE is public … `crimeWaveStands` reads `currentTensions[].type`, an identity field". The vocabulary's `crime
+  wave` atom (`factsOf.crimeWave` = `lawBand.js :: crimeWaveStands(record)`) reads only that field. The cure to meet: rule 6
+  admits the `crime wave` atom only as read over that floor, held by a test (a tension stripped to its identity fields answers
+  the same), and every other crime atom still reds. No audience-aware atom exists in the vocabulary itself (`audience` appears
+  in none of factVocabulary.js, drawDeclared.js, factsOf.js).
+- A, THE 10 KEY-MEETINGS (viabilityTruePage 8, corpusEcoTailGuards 2): judged at the tip, each re-pointed case with a mutant of
+  its own; THE EDGE at the line's own re-point (C dp-thorp-13, a1e52d761, beside TABLE's C:dp-thorp-19).
+
 ## THE WORD SUSPENDED BY THE WHOLE SUITE: THE 19 NEW REDS, ATTRIBUTED (written 00:21 UTC on 2026-11-30 by `date -u`)
 
 THE CHAIR (23:56 UTC): four shards on 756a5bd6e found 19 failing tests outside the line's own 60
