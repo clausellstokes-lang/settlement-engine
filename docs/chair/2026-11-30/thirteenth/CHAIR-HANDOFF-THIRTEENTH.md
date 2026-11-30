@@ -410,3 +410,11 @@ SEAT: 127b's builder. NEXT LANDING: 124b.
   veil import; the hook-in is `veilWithheld.js :: withholdHiddenHousesInEconomy`. **LEDGER-LEAK REBUILD 3** (a fresh Opus
   builder inside this session, in `/home/user/leak2`, after the running whole check ends) builds 6d: measure first, red
   first, births byte-identical through the shared module, both directions, a mutant per branch.
+- 11:23 UTC on 2026-11-30: **THE LEAK TIP's SECOND WHOLE CHECK (direct, no hook; 10:34 to 11:21 UTC at f0bbb6b49): THE WHOLE SUITE IS GREEN,
+  0 failures of 36,295 tests** (validation, both typechecks, lint, the test ratchet, the build); the clean clone untouched
+  by the run (status 0; `core.bare` false). `verify:dist` RED on exactly two of master's zero-slack size ceilings:
+  the generation worker bundle 1,574,839 B against 1,574,838 (+1 B: 7a) and the first-paint static closure 1,042,900 B
+  against 1,042,033 (+867 B: the cure's veil code in the eager set). **LL-SIZE-1, RULED UNDER T-1 (vetoable; the owner
+  merges this branch himself):** the bytes are SIGNED, not bought back; unit 6s re-records those two ceilings at the
+  measured figures by their own doors AFTER 6d, citing the ruling; OWNER-REQUEST.md gains a plain section. The reader is
+  asked to judge it (867 eager bytes a first paint may not need).
