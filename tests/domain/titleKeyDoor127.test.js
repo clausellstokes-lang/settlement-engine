@@ -21,7 +21,8 @@ import { CULTURE_TRUE_127_FACES, HOLDER_TITLE_FORMS, cultureTrueFaceOfRole, cult
 import { inferRoleArchetype } from '../../src/domain/worldPulse/npcAgency.js';
 import { deriveHookOrigin } from '../../src/domain/hookEscalation.js';
 import { crisisHolderAdmits } from '../../src/data/stressInstitutionEffects.js';
-import { sovereignOf } from '../../src/domain/facts/sovereign.js';
+import { SOVEREIGN_WORDS, sovereignOf } from '../../src/domain/facts/sovereign.js';
+import { FACE_HONORIFICS } from '../../src/data/faceHonorifics.js';
 
 /** every (face, form) pair of 127 */
 const PAIRS = CULTURE_TRUE_127_FACES.flatMap((face) => Object.values(HOLDER_TITLE_FORMS[face]).filter((f) => f !== face).map((form) => [face, form]));
@@ -38,11 +39,16 @@ describe('127-17 (1): the door', () => {
     expect(cultureTrueFaceOfTitle({ title: 'the chief', institution: { title: 'the headman' } })).toBe('the chief');
     expect(cultureTrueFaceOfTitle({ title: 'the overseer', institution: { title: 'the reeve' } })).toBe('the reeve');
   });
-  test('the local copy of 127\'s faces in the import-free sovereign leaf equals the table\'s', () => {
-    for (const f of ['src/domain/facts/sovereign.js']) {
-      const copy = /CULTURE_TRUE_127_FACES_HERE = Object\.freeze\((\[[^\]]*\])\.map\(\(w\) => `the \$\{w\}`\)\)/.exec(readFileSync(f, 'utf8'));
-      expect(copy && JSON.parse(copy[1].replace(/'/g, '"')).map((/** @type {string} */ w) => `the ${w}`), f).toEqual([...CULTURE_TRUE_127_FACES]);
-    }
+  test('the import-free sovereign leaf reads exactly 127\'s faces whose own word is a sovereign word, and no other face', () => {
+    const src = readFileSync('src/domain/facts/sovereign.js', 'utf8');
+    const m = /const CULTURE_TRUE_127_SOVEREIGN_FACE = \/(.+)\/;/.exec(src);
+    expect(m, 'the leaf\'s face test').toBeTruthy();
+    const re = new RegExp(/** @type {RegExpExecArray} */ (m)[1]);
+    expect(CULTURE_TRUE_127_FACES.filter((f) => re.test(f))).toEqual(CULTURE_TRUE_127_FACES.filter((f) => SOVEREIGN_WORDS.test(f)));
+    expect(CULTURE_TRUE_127_FACES.filter((f) => re.test(f)).length, 'anti-vacuity: the reeve\'s three').toBe(3);
+    const others = [...new Set([...Object.keys(HOLDER_TITLE_FORMS), ...Object.keys(FACE_HONORIFICS)])].filter((f) => !CULTURE_TRUE_127_FACES.includes(f));
+    expect(others.length, 'anti-vacuity: the older faces').toBeGreaterThan(50);
+    expect(others.filter((f) => re.test(f)), 'an older face the leaf would read').toEqual([]);
   });
   test('first paint reads no forms table: nothing reachable from src/main.jsx by static imports imports data/holderTitleForms.js', () => {
     const RE = /(?:^|[;\s])import\s+(?:[^'"()]*?\sfrom\s+)?['"]([^'"]+)['"]|export\s+[^'"()]*?\sfrom\s+['"]([^'"]+)['"]/gm;
@@ -84,7 +90,7 @@ const EXEMPT = Object.freeze({
 describe('127-17 / 127-18 (2): THE GUARD: no rule reads a person\'s printed role or title outside the door', () => {
   test('every such line reads through a door, or is listed with its reason (the list shrinks with the code)', () => {
     const READ = /\b[\w$]+(?:\?\.|\.)(?:role|title)\b(?!\s*[:(])|\brosterRoleOf\(/;
-    const DOOR = /cultureTrueFaceOf|faceOfRole|faceOfTitle|titleWordKey|CULTURE_TRUE_127_FACES_HERE/;
+    const DOOR = /cultureTrueFaceOf|faceOfRole|faceOfTitle|titleWordKey|CULTURE_TRUE_127_SOVEREIGN_FACE/;
     const TESTV = (/** @type {string} */ v) => new RegExp(String.raw`\b${v}\b\s*(?:\?\.|\.)(?:includes|match|startsWith|endsWith|search)\(|\.(?:test|exec)\(\s*${v}\b|\b${v}\s*===\s*['"]`);
     /** @param {string} dir @returns {string[]} */
     const files = (dir) => readdirSync(dir).flatMap((f) => { const p = join(dir, f); return statSync(p).isDirectory() ? files(p) : /\.(js|jsx)$/.test(f) ? [p] : []; });
