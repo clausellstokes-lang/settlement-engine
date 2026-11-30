@@ -180,7 +180,10 @@ export function dmFaceOf(power) {
  * K3-2 (7) (the chair's ruling of 06:21 UTC): `ruler`, `body` and `office` are stored ONLY on the GOVERNING power (`at.governing`):
  * their readers (`rulerKindOf`, `rulingBodyOf`, `officesOf`) read the governing row's kind alone, so on any other power they
  * would be a value no reader reads, served as a label no page states.
- * @param {{ governing: boolean, label: unknown, body: boolean|null|undefined, face: readonly number[], archetype?: string|null, office?: readonly string[], form?: SeatForm, sovereign?: boolean }} at
+ * READER 124b's stopper (1) (the chair's ruling of 04:50 UTC on 2026-11-30): this is the ONE writer of kind keys; the DM's guild
+ * verdicts (`dmGuild`, `dmThievesGuild`, owner-only) come in as `at.dmGuild` / `at.dmThievesGuild` and are written here, not by the
+ * rename (tests/domain/powerKindKeepsOnRename.test.js (i4) reds a kind-key write anywhere else in src).
+ * @param {{ governing: boolean, label: unknown, body: boolean|null|undefined, face: readonly number[], archetype?: string|null, office?: readonly string[], form?: SeatForm, sovereign?: boolean, dmGuild?: boolean, dmThievesGuild?: boolean }} at
  * @returns {PowerKind}
  */
 export function kindFromName(name, at) {
@@ -212,5 +215,8 @@ export function kindFromName(name, at) {
   if (typeof at.sovereign === 'boolean') kind.sovereign = at.sovereign;
   // R6 (the chair's ruling of 20:40 UTC on 2026-11-29): a claimant by powerStrata.js's own words, per power
   kind.claimant = CLAIMANT_NAMED.test(named);
+  // K3-2 (5)(6): the guild and thieves' guild the old name (or a bought hall's old name) read as, owner-only
+  if (typeof at.dmGuild === 'boolean') kind.dmGuild = at.dmGuild;
+  if (typeof at.dmThievesGuild === 'boolean') kind.dmThievesGuild = at.dmThievesGuild;
   return kind;
 }

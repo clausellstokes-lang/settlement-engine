@@ -898,6 +898,9 @@ function kindOfRecordBefore(record, label, oldName, governing) {
     // R2 (20:17 and 20:35 UTC): the seat's form, as verdicts, by the one writer (the old form and its government label)
     form: formVerdicts(oldName, typeof label === 'string' && label.trim() !== '' ? label : oldName),
     sovereign: SOVEREIGN_WORDS.test(oldName), // R2 (20:17 UTC): the sovereign's words in the old name, per power
+    // K3-2 (5)(6): the guild verdicts, by the ONE writer (READER 124b's stopper (1), the chair's ruling of 04:50 UTC on 2026-11-30)
+    dmGuild: GUILD_NAMED.test(oldName) || ((/** @type {string | null} */ (hallOld) => hallOld !== null && GUILD_NAMED.test(hallOld))(boughtHallOldNameOfCriminalRow(record))),
+    dmThievesGuild: THIEVES_GUILD_NAMED.test(oldName),
   });
 }
 
@@ -958,9 +961,6 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
     const kind = opts.storeKind && factionLabel(record) === oldName && !('kind' in record)
       ? kindOfRecordBefore(record, record === governing ? power?.government : oldName, oldName, record === governing)
       : null;
-    const dmKind = opts.storeKind && factionLabel(record) === oldName && !('kind' in record)
-      ? { guild: GUILD_NAMED.test(oldName) || ((/** @type {string | null} */ (hallOld) => hallOld !== null && GUILD_NAMED.test(hallOld))(boughtHallOldNameOfCriminalRow(record))), thievesGuild: THIEVES_GUILD_NAMED.test(oldName) }
-      : null;
     // THE BLURB IS REWRITTEN ON EVERY RECORD, not only the renamed one. A
     // rival's description routinely names the faction it is rival TO, and
     // scoping the prose to the matching record left every one of those stale on
@@ -979,7 +979,6 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
     // faction would be a persistence-shape change for no reader's benefit.
     mark(`${ROSTER}.faction`, rewriteOwn(record, 'faction', newName));
     mark(`${ROSTER}.name`, rewriteOwn(record, 'name', newName));
-    if (kind && dmKind) { kind.dmGuild = dmKind.guild; kind.dmThievesGuild = dmKind.thievesGuild; }
     if (kind) record.kind = kind;
   }
 
