@@ -157,4 +157,15 @@ describe('the roads to a frozen copy', () => {
     await waitFor(() => expect(galleryRef.publishCalls.length).toBe(1));
     record('R11 first export with the switch on', describeSent(galleryRef.publishCalls[0]));
   });
+  test('R12 the owner\'s DM share (the switch on and saved), a DM-wide copy held, curate Done: the copy must stay whole', async () => {
+    await mount({ shareDm: true, overrides: heldDmWide() });
+    await curateDone();
+    record('R12 the DM share, curate Done, DM-wide copy held', describeSent(await nextCall(1)));
+  });
+  test('R13 the row\'s switch off, a DM-wide copy held, the box ticked (not saved), then curate Done', async () => {
+    await mount({ shareDm: false, overrides: heldDmWide() });
+    toggleSwitch();
+    await curateDone();
+    record('R13 switch off->on unsaved, curate Done, DM-wide copy held', describeSent(await nextCall(1)));
+  });
 });

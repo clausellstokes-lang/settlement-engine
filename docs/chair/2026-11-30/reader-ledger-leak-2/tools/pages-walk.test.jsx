@@ -5,7 +5,7 @@
  *
  * COPIED INTO A SCRATCH COPY of a tree (never the judged tree) as
  * `tests/reader/pagesWalk.test.jsx` and run there:
- *   READER_OUT=<out.json> READER_TOWNS=8279,700 READER_MODE=rest|edited READER_WIDTH=desktop|phone \
+ *   READER_OUT=<out.json> READER_TOWNS=8279,700 READER_MODE=rest|edited|mapmember|owner READER_WIDTH=desktop|phone \
  *     npx vitest run tests/reader/pagesWalk.test.jsx
  *
  * The page is built exactly as the gallery builds it: the tree's own generator births the town
@@ -39,8 +39,9 @@ vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: 
 import OutputContainer from '../../src/components/OutputContainer.jsx';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
-import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { CARD_KINDS, defaultVeilFor, projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { EDITABLE_FIELDS, applyUserEdit, isEditablePath } from '../../src/domain/userEdits.js';
+import { getIsMobile } from '../../src/hooks/useIsMobile.js';
 
 setAutoFreeze(false);
 const TOWNS = (process.env.READER_TOWNS || '8279').split(',').map(Number);
@@ -149,13 +150,18 @@ describe('the reader\'s page, by render', () => {
       mocks.store = store();
       const born = generateSettlementPipeline({ ...configForIndex(i) }, null, { seed: `r2-${i}`, customContent: {} });
       const rec = MODE === 'edited' ? plant(born) : json(born);
+      // 'mapmember': a member of a shared campaign map, as `get_gallery_map` answers it and as
+      // `CampaignWorldView.jsx` hands it to `PublicDossierView`: the sanitizer alone, NO veil.
+      const safe = toPublicSafe(rec, { full: false, memberOverrides: null });
+      const hiddenIds = new Set(defaultVeilFor(safe).map(d => d.address).filter(a => a.startsWith('card:institution:')).map(a => a.slice('card:institution:'.length)));
+      const hiddenHouses = (safe.institutions || []).filter(h => hiddenIds.has(String(CARD_KINDS.institution.idOf(h)))).map(h => ({ name: h.name, desc: h.desc || h.description || '' }));
       const page = MODE === 'owner'
         ? rec
-        : projectShareVeil(toPublicSafe(rec, { full: false, memberOverrides: null }), writeShareVeil({}, [], {}));
+        : MODE === 'mapmember' ? safe : projectShareVeil(safe, writeShareVeil({}, [], {}));
       const { container } = render(MODE === 'owner'
         ? <OutputContainer settlement={page} />
         : <OutputContainer settlement={page} readOnly playerView publicChronicle={[]} />);
-      OUT[`r2-${i}`] = { tier: rec.tier, name: rec.name, views: await walk(container) };
+      OUT[`r2-${i}`] = { tier: rec.tier, name: rec.name, hiddenHouses, theAppsOwnMobileFlag: getIsMobile(), views: await walk(container) };
       if (process.env.READER_OUT) writeFileSync(process.env.READER_OUT, JSON.stringify({ mode: MODE, width: PHONE ? 'phone' : 'desktop', towns: OUT }, null, 1));
       expect(Object.keys(OUT[`r2-${i}`].views).length).toBeGreaterThan(5);
     }, 240_000);

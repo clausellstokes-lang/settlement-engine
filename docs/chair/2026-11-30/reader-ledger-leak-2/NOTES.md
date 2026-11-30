@@ -314,7 +314,7 @@ that constant feeds `SEED_SUFFIX_LEN` and nothing reads either (by grep): the de
 copy or the new, so the note's "changes nothing a user can see" is true. R24k 4a (the tenth chair) is about the line's end;
 the twelfth chair had ruled this rebuild "the landing's step, the owner's". TO DO: the four bundle test files.
 
-## 12:10 UTC: F3, A HOUSE HIDDEN WHOLE ONLY BY A DECLARED FACET IS SHOWN CLOSED ON THE SCREEN AND SERVED BY NAME (master and the cure alike; sent to the chair 12:13; tool `c6-custom-facet-house.mjs`)
+## 12:10 UTC: F3, A HOUSE HIDDEN WHOLE ONLY BY A DECLARED FACET IS SHOWN CLOSED ON THE SCREEN AND SERVED BY NAME (master and the cure alike; sent to the chair between 12:10 and 12:13, the message's own line says 12:13; tool `c6-custom-facet-house.mjs`)
 `galleryVeil.js :: applyVeil` decides which houses go whole BEFORE the card loop (`goneIds`), removes them AFTER it, and asks
 `isHideableHouse` AGAIN at the removal (master line 726; the cure lines 771 and 775). The default set closes the `function`
 eye of every hideable house, and that eye deletes `tags`, `facets` and `serviceKeys`: the fields two of the three tests of
@@ -337,3 +337,191 @@ NOT the cure's (the cure keeps master's order), NOT a ledger; no birth makes one
 Whether a live town holds one is the owner's query (a public row whose `data->'institutions'` holds a tag `facet:clandestine%`
 or `facet:institutionFunction:clandestine`). The line's cure is one word wide: remove by `goneIds` alone (the class was
 decided before the eyes acted). My lean, sent: for the line, and one line in the owner's "not cured".
+
+## 12:20 UTC: F4, THE VEIL DOES NOT EXIST ON A SHARED CAMPAIGN MAP's MEMBER PAGE (master and the cure alike; sent to the chair 12:20; tool `pages-walk.test.jsx` in its mode `mapmember`)
+THE ROAD, by reading and then by execution:
+- `get_gallery_map` (migration 088, the live body) answers anon, for a share of kind `map_with_campaign` with
+  `gallery_share_campaign`, EVERY active settlement of the owner named in the campaign's `settlementIds`, PUBLISHED OR NOT, as
+  `_gallery_sanitize_public_json(s.data)`: the LIVE record. It reads no `gallery_member_overrides` (no frozen copy, no curate
+  delta, no per-member reveal or hide) and no `gallery_share_dm`. My b1 measured exactly this: the map's members =
+  `toPublicSafe(the row's data)` 140 of 140, a private row among them.
+- `GalleryCampaigns.jsx` gives the answer to `CampaignWorldView.jsx`, which hands `member.settlement` RAW to
+  `PublicDossierView` (`shareDm: false`), which renders `OutputContainer settlement readOnly playerView`. There is no
+  `sanitizeDossier` and no `projectShareVeil` on that path. (The gallery page and the party link both pass
+  `lib/gallery.js :: sanitizeDossier`, which projects the veil.) The cure touches none of these files.
+- BY RENDER, the same town r2-8279 on master's tree, every group, sub-tab and disclosure opened:
+
+| the same town | `Thieves' guild (powerful)` (hidden whole by default) | `Whisper market` (hidden whole by default) | lines printed |
+|---|---|---|---|
+| the gallery page at the resting veil | its name on 1 view (master's economy line, the leak LL-7 cures), description 0 | name 0, description 0 | 2,423 |
+| the campaign map's member page | its name on 4 views, 6 lines; ITS DESCRIPTION PRINTED | its name on 3 views, 5 lines; ITS DESCRIPTION PRINTED | 2,472, of which 53 the gallery page does not print |
+
+WHAT FOLLOWS: on that page every default-hidden class of X-21c is open; every eye a DM closed on the town's own gallery
+share is open; a share the DM froze shows today's town; a town the DM never published is readable; LL-7, LL-8, LL-11 and 6c
+never run (they live in the veil). THE LEDGER LEAK ITSELF IS CURED THERE by 204 (b1: 13,442 entries bare, 0 originals) and
+is NOT cured there by the client alone: that page prints the server's answer without the client's `toPublicSafe`, so in the
+window between the owner's steps 3 and 4 it still carries the ledgers whole (not printed; on the wire).
+`OWNER-REQUEST.md` says "The page itself hides them": untrue for this page.
+A SMALLER COUSIN, BY READING ONLY (UNVERIFIED): the party link (`get_unlisted_dossier`, 168) returns no overrides, and the
+client then projects the DEFAULT veil: an eye a DM closed while the town was public is open after "share unlisted" (the
+unlisted state of the dialog shows only the link bar, no curate screen).
+ALSO BY READING (UNVERIFIED), smaller still: the gallery TILE of a snapshot share (`_gallery_public_tile_rows`, 147) reads
+six facets from the live `data` (population, government, stability, threat, prosperity, magic), not from the frozen copy.
+
+## 12:24 UTC: S1 WIDENED BY MEASURE: THE CRIMINAL INCOME ROW IS COMPOSED FROM THE HOUSES THE VEIL HIDES (tool `c7-criminal-income-rows.mjs`, 300 unedited births, the cure's reader page at rest; sent to the chair 12:24)
+`generators/economy/economicState.js` (lines 331 to 360) composes the row's LABEL AND ITS SENTENCE from which criminal houses
+exist, by its own stems over `safetyProfile.criminalInstitutions`: `guild` or `thieves`; `black market` or `underground`;
+`smuggl` or `front`. LL-7 as built withholds the row only where it spells a hidden house's exact roster name (Q2: any case,
+whole words, THE RANK IN BRACKETS KEPT). A row composed from a hidden house under another spelling stays.
+
+| the row the cure still serves at rest | rows in 300 towns | composed from a house the veil hides | of those, EVERY such house hidden | and no other line of the page says it |
+|---|---|---|---|---|
+| `Criminal Syndicate Revenue` ("guild-organised fencing, extortion, and black market trade") | 21 | 21 | 21 | 2 (r2-5099, r2-9551) |
+| `Smuggling Network Revenue` ("smuggling margins, contraband networks, and protection rackets") | 9 | 9 | 9 | 5 (r2-3615, r2-4834, r2-5205, r2-7749, r2-9657) |
+| `Thieves' Guild Revenue` | 2 | 2 | 2 | 1 (r2-8279: S1 as first sent) |
+| `Black Market Revenue`, `Shadow Economy (untaxed)` (composed from no house) | 31 | 0 | 0 | 0 |
+
+- 32 of 300 towns (23 metropolises, 2 cities, 7 towns) print a line composed from houses hidden whole; in 8 it is the page's
+  only word of them (r2-3615: the hidden house `Smuggling operation`, the printed row `Smuggling Network Revenue`, 11%).
+- Only the 2 guild rows SPELL a hidden house's name (less its rank). The other 30 name its KIND.
+- The cure does withhold the row where the name is spelled exactly (c1: 21 rows withheld: `Smuggling network` 17, the
+  syndicate's 4).
+- THIS JUDGES THE CHAIR's Q2: "exact, the rank kept" is what leaves the two guild rows (`Thieves' guild (powerful)` against
+  `Thieves' Guild Revenue`); and LL-7 as ruled (NAMES) does not reach a label COMPOSED from a hidden house, which is LL-8's
+  own principle (a field composed from a hidden field) applied to a house.
+- A NARROW CURE, offered: when every house the row was composed from is hidden, the row takes the label and sentence the
+  generator gives a town with no criminal house (`Black Market Revenue` or `Shadow Economy (untaxed)`; "untaxed trade,
+  fencing, and criminal margins"). The share stays. The veil only; no SQL.
+
+## 12:19 to 12:29 UTC: (8) THE RENDERED PAGE AND THE PHONE (tools `pages-walk.test.jsx`, `pages-diff.mjs`; run in scratch copies of master and of the cure, never in the judged trees)
+The page as the gallery builds it (the tree's generator, its `toPublicSafe`, its `projectShareVeil` at the resting veil, the
+real `OutputContainer readOnly playerView`): every group, every sub-tab, every in-place disclosure opened; every line of text
+recorded, every heading with nothing under it, every line that reads like a hole. THE PHONE is the app's own mobile flag
+(`hooks/useIsMobile.js`, the one `matchMedia` store every component reads) set true before the first render and read back
+(true on every phone run, false on every desktop run): the mobile branch of every component renders. NOT a real browser: no
+pixel was laid out. The cure changes no component and no style (its ten source files are domain modules, the share dialog's
+save and its hook), so a layout can move only through the DATA; that is what this measures.
+
+| eight towns at rest, chosen for what the cure withholds there (r2-7696, 14003, 9286, 700, 11, 8279, 3562, 13420) | master | the cure |
+|---|---|---|
+| views walked; lines | 148; 16,587 | 148; 16,496 |
+| a heading with nothing under it | 0 | **0** |
+| lines only on that tree | 129 | 38 |
+| views that differ | | Systems/Economics 8 towns; World/NPCs 3; World/Relationships 3 |
+| NEW lines that read like a hole | | **16, all on World/Relationships: `High Priest · devoted ·` / `· bitter · Underground Broker`** |
+| phone against desktop on the same tree | 0 lines differ | 0 lines differ |
+| phone, master against the cure | | the same 129 / 38 / 16 / 0 |
+
+- THE 16 HOLES ARE Q1's FACE ON THE PAGE: `components/new/npcComponents.jsx:149` prints
+  `{rel.npc1Role} · {rel.strength} · {rel.npc2Role}`; with a tie role withheld (LL-11) one side prints empty and the
+  separator dangles. On the person's own card the withheld role is replaced by the card's fallback line (`Criminal archetype`
+  where master printed `Black Market Fence`, `Thieves' Guild Master`). Not a leak; a visible blank beside a person a reader
+  can then guess at. Over 300 births: 28 tie sides and 5 cards (c1).
+- Systems/Economics, as built: the chains only a hidden house works are gone and the counts follow (`Economic Flows (43
+  active …)` to 42, `All (43)` to 42); no `(missing)` line names a hidden house; the withheld income row goes with its share
+  and its tag (r2-9286: `Criminal Syndicate Revenue`, `17%`, `Criminal`). The shares that remain then no longer sum to 100
+  (not counted here; a reader who adds them sees the gap).
+- **S1 BY RENDER (the cure, r2-8279): `Thieves' Guild Revenue` IS PRINTED on Systems/Economics; it is the one line of the page
+  that says "thieves"; the two hidden houses' names are on 0 views.**
+
+| three towns EDITED (every editable field typed over, the generated words marked first: r2-223, 541, 8279) | master | the cure |
+|---|---|---|
+| lines of the reader's page that PRINT a marked original | **10, all on Systems/Defense** (a house's old description in its defence copy) | **0** |
+| lines printing the DM's typed words | 315 | 377 |
+| World/Relationships | the OLD roles (`Elder · moderate · Hedge Witch`) | the typed roles |
+| NEW empty headings; NEW holes | | 0; 0 |
+| **F2 BY RENDER: the person whose `title` was born equal to the role (r2-223 Adalbero Schröder, r2-541 Tangmar Wagner)** | `Elder` printed on the card and in the ties | **`Elder` STILL PRINTED on World/NPCs** (`npcComponents.jsx:329` prints `npc.title`) |
+
+- So the leak was ON THE PAGE on master, not only on the wire (stopper 1 of the first reader, by render), and the cure
+  removes it from the page. `history.siegeNarrative` (F2) is printed by NO component (`aiLayer.js` alone reads it, the
+  owner's narrative prompt): the wire only. `title`: printed, as above.
+- THE CAMPAIGN MAP's MEMBER PAGE on the cure = master's, line for line (2,472 lines, 0 differ): both hidden houses with
+  their descriptions (F4).
+
+## 12:29 UTC: F5, THE OWNER's STEP 4 AS WRITTEN TURNS A PIN RED (executed in a scratch copy of the cure; restored after)
+`OWNER-REQUEST.md` step 4: "Then set `appliedHead` to 204 in `supabase/applied-head.json`". Done to the letter and nothing
+else: `node scripts/check-migration-head.mjs` exits 0 ("prod applied head 204 == repo head 204") and
+`tests/docs/architectureFreshness.test.js > CURRENT_STATE.md states the real migration head and the real applied-head gap`
+FAILS ("expected 203 to be 204"; 1 failed, 53 passed over that file, `migrationAppliedHead`, `deployRunbookFreshness`,
+`migrationRehearsal`). Baseline at the tip: 14 of 14. The cure's own `docs/CURRENT_STATE.md` now says "migration head 204 is
+1 migration ahead of the live-verified production head 203 … 204 … waits on the owner's `supabase db push`": that sentence
+must move in the same commit ("is 0 migrations ahead of the live-verified production head 204", and the waiting clause
+gone). A red check blocks CI and the site's deploy is gated on CI. The note also says "in the same pull request": the merge
+is step 1 and the push is step 4, so it is a NEW commit, and the note should say how it reaches master.
+
+## 12:30 UTC: (6) THE CHAIR's 2cea0bf04 (THE EDGE BUNDLES): RIGHT, executed
+- The four files the note names (`edgeSharedBundleReproducibility`, the three freshness tests): **87 of 87** at the tip, as the
+  note says; with the two other freshness files 127 of 127.
+- What a deployed function gets from the rebuild: `var SEED_ENTROPY_LEN = 13;` in `aiCharterBundle.js` and
+  `aiOutputSchemaBundle.js`, where it feeds `SEED_SUFFIX_LEN` and nothing else; neither bundle holds `generateSeed` or
+  `seedSuffix` (tree-shaken away); `aiGroundingBundle.js` moves by its source hash alone. The note's "they mint no seeds"
+  is TRUE; the old deployed copy and the new behave the same.
+- WHY RIGHT: with stale bundles the merge is red on master (three freshness tests), master's pre-push hook runs the whole
+  check, and the site's deploy is gated on CI: the owner would have had to build and commit before he could deploy the cure
+  of a live leak. The reproducibility test lets CI re-derive the bytes, so who ran the build does not matter. It departs
+  from the twelfth chair's "the landing's step, the owner's" (SEED-ORACLE.md) and from COMMON 1's "no edge bundle rebuilt"
+  for a seat: the chair's own act under the signings the owner gave it; the record should say that it supersedes.
+- **BUT IT MAKES ONE SENTENCE OF THE NOTE UNTRUE: "6c and 7a are separate commits, so either one can be left out if you
+  choose."** With 7a alone out of the source (the constant back to 6, in a scratch copy): `aiCharterBundle.freshness` and
+  `aiOutputSchemaBundle.freshness` FAIL (the bundles now carry 7a). And the lighting census was refrozen after 6c, after 7a
+  and after the three arms, each on top of the last. Leaving either out is a rebuild and a refreeze, not a choice at merge.
+
+## (7) `OWNER-REQUEST.md`, STEP BY STEP (every row executed unless marked BY READING)
+
+| the note says | true? | what a tired owner on a phone would hit |
+|---|---|---|
+| "What it fixes" (originals and dates readable; a hidden house's name in the economy; the frozen DM view after on-then-off) | TRUE (H1, c1, b1 row D) | nothing |
+| 1. "Merge the branch"; its commits listed | the list names 9 of the 19 commits (not 7a's census, the three arms and their census, the bundle rebuild, 6w, 6p) | harmless for a merge. **HOW he merges is not said, and it matters:** a push of master from a local checkout runs master's pre-push hook, the whole suite inside the hook, and test files that build throwaway repositories then write into the real one. The chair's own record (09:34 UTC today, T-10): `core.bare=true`, the identity `Fixture`, a branch ref moved onto fixture commits; "pull request #74 should be merged before anyone pushes a master-based branch through the hook again (his hand)". The note must say: #74 first, or merge on the host. (The mechanism: the chair's record; not re-executed by me, by rule.) |
+| 1. "6c and 7a are separate commits, so either one can be left out" | **UNTRUE at this tip** (7a out: two bundle freshness tests red; the census refrozen three times on top) | he tries it and master is red |
+| 2. query (a) | RUNS; counts public rows whose FROZEN copy holds an original | it does not count the rows whose LIVE record leaks originals (every public or unlisted row a DM edited: the larger number; `jsonb_path_exists(data, 'strict $.**._userEdits.*.originalValue')`) |
+| 2. query (b) | **RAISES AN ERROR on ordinary rows** (F1: `strict $.npcs[*].goal` on a public copy: "JSON object does not contain key "goal""). The lax form to be executed below | the SQL editor shows a red error at step 2 of a security fix |
+| 3 then 4 (the site, then the migration) | THE RIGHT ORDER, and load-bearing (c5): the migration first, or a tab left open, makes master's client read bare records: an importer's Revert wipes the field, two readers move | the note does not say "never 4 before 3", nor that between 3 and 4 the page is clean but the wire, the import, the map and the frozen DM copy still leak, nor that the campaign map's member page prints the server's answer raw (F4) |
+| 4. "`supabase db push` from a clean checkout of the merged master" | right, and the applied-head record itself tells of a push refused from a stale checkout | no `--dry-run` first ("it must list exactly 204"), which the last push used |
+| 4. "It is number 204 because production's last applied migration is 203"; "only replaces read functions; no table, no stored data" | TRUE (b0: three bodies, seven helpers, two pinned search paths; tables, columns, policies, triggers equal) | nothing |
+| 4. "Then set `appliedHead` to 204 … in the same pull request" | **INCOMPLETE (F5): that alone turns `architectureFreshness` red; `docs/CURRENT_STATE.md` must move with it; and it is a new commit, not "the same pull request"** | a red check; the deploy is gated on CI |
+| 4. the other line's numbers (205 to 212, the cure again at 213) | TRUE to the chair's ruling of 2026-11-29 00:57 | nothing |
+| 5. "the two numbers will be the same" | TRUE of stored data (204 writes none) | (b) still raises |
+| 6. the backfill: two counts, rewrites only the public rows that need it, then 0 and 0, idempotent, `updated_at` moves | TRUE (b1: 50 of 140 rows, 50 `updated_at`, no other column, then 0 / 0, a second run 0) | not said: road R4 can store such a row again afterwards (read clean, counted again) |
+| 7. the bundles are rebuilt; 87 of 87; "they mint no seeds" | TRUE (executed; the seed code in the bundles is dead) | nothing |
+| named limit 1 (Q1) | TRUE; on the page it is a blank side of a tie line (16 lines in 3 of my 8 towns) and a fallback line on the card | not said that the reader SEES a blank |
+| named limit 2 (LL-7 (5)) | TRUE as measured (c4), but production cannot rename a house at all (no caller of the cascade) | he may look for a rename he cannot do |
+| "The server applies no veil … The page itself hides them" | **UNTRUE for the campaign map's member page (F4)** | he believes the page is the wall everywhere |
+| "two generated fields … `recentConflict`, `relationships[].tension`" | TRUE, and SHORT (F2): `npcs[].title` (the old role, PRINTED), `presentation.disposition`, `history.siegeNarrative` (wire only) | he is told two; there are five |
+| "A visible power with the same name as a hidden house is still shown" | TRUE (13 houses in 300 towns) | not said: the criminal income row composed from hidden houses (S1: 32 of 300 towns; 8 where nothing else says it) |
+| the seed (7a) | TRUE (13 base36 from WebCrypto with rejection, about 67 bits; no served field of a born record holds a time: 6 births searched) | nothing |
+| NOT IN THE NOTE AT ALL | | how to undo: 204's own `@rollback` (re-apply 189, 093, 147, THEN drop the seven helpers; the other order breaks every gallery read: b3), and never the site alone rolled back while 204 is applied; a check after step 4 that the new functions answer (open one public town in a private window; `select count(*) from pg_proc where proname like '\_gallery\_carry%'` = 4) |
+
+**WOULD HE DO THE RIGHT THING FROM IT? Mostly: the order is right and the migration does what it says. He would be stopped
+twice (the error of query (b); the red pin after the applied head), and he would believe three things that are not so (the
+page hides everywhere; two stale fields; 6c or 7a can be dropped at merge).**
+
+## 11:52 to 12:39 UTC: THE MUTANTS (tool `m1-mutants.mjs`: 115 mutants, each alone in a scratch copy of the cure, against the cure's own five test files; the copy restored after each; exit 0)
+
+| | mutants | KILLED by a failed assertion | killed by a crash only | not applied | SURVIVE |
+|---|---|---|---|---|---|
+| the builder's own (its `tools/mutants.mjs`, re-typed: M01 to M44, S01 to S12, C01 to C04) | 60 | **60** | 0 | 0 | 0 |
+| mine (R01 to R37 the client, Q01 to Q18 the SQL) | 55 | 36 | 0 | 0 | **19** |
+
+- THE BUILDER's CLAIM "60 of 60" (56 and 4) IS TRUE, and each kill is an assertion (I read the first failed title of each).
+- THE FIRST READER's ELEVEN (the builder's own matching): M11, S04, M12, M09 (LL-10); M24, M26, M27, M28 (LL-7); M29, M22, M30
+  (the three it filed under LL-8): ALL KILLED. So its requirement is met as the builder matched it. ON THE MATCH OF P6-V11 TO
+  M29 see the closed-eye walk below.
+- **MY NINETEEN SURVIVORS: the cure does the right thing in each (my probes say so); NO TEST HOLDS IT.**
+
+| survivor | what it undoes | on real records | who holds it today |
+|---|---|---|---|
+| **R13, R14** | the hook's clamp on curate "Done" (not at all; or whatever the switch) | THE WORST ROAD: with R13 my screen test's R1, R2 and R10 send 2 secrets again (0, 0, 1 as built) | nobody but my `screen-roads.test.jsx` (the builder said so) |
+| **Q16** | 204's `get_gallery_dossier` without `and s.is_public = true` | an unpublished town readable by its old slug | **NOBODY: the seven test files that call the function are green on it, 79 of 79** (probe `b4` below executes the guard) |
+| **R29** | LL-11's name less its rank | the named limit's own case: `Thieves' Guild Master` beside the hidden `Thieves' guild (powerful)` shown again | nobody: the builder's arm pushes `Fence (word of mouth)` into a town that ALREADY hides `Black market`, which withholds `Black Market Fence` by its full name. THE CHAIR's Q2 SAYS "both directions are tested": not this form |
+| **R28** | LL-11 on the `stressors` twin of the levers | 6 lever entries in 300 births (c1), wire only | nobody |
+| **R33, R34** | `houseBacksOf` / `effectiveCastOf` read the record's `value` | every served town with such a line shows the generated line, not the DM's (c5: 48 of 48, 25 of 25) | nobody but c5 |
+| **R31** | a kept chain's other keys are not swept | to be counted (c1 found no kept chain naming a hidden house outside its entries) | nobody |
+| R21, R18 | LL-8 without `prominentRelationship.full`; without a hidden house's own description | see the closed-eye walk | nobody |
+| R17 | the cached save patched with the unclamped overrides | the next save clamps again | nobody |
+| Q12 | the SQL twin of LL-9 (b) reads only the phrasing | the client's twin of this mutant (R10) IS killed | b1's whole-document equality |
+| R06 | a copy whose canonical LACKS the key keeps its own words | the fail-closed arm; no birth has such a pair | b2 (hostile shapes) |
+| R05, R07, R12, R15, Q03, Q07 | order of carry and bare; an empty id; two crises of one type; the clamp only under `mode: snapshot`; an entry with the empty path; a NULL switch | EQUIVALENT on anything the product stores (`gallery_share_dm` is `not null default false`; a live record holds no copy; bare either way) | not needed |
+
+THE MANIFEST ROW that exempts the cure's three test files from the mutation sweep "on the strength of the builder's
+battery" (found by reading, above) therefore overstates: the battery kills its own 60, and it leaves R13, R14, Q16, R29,
+R28, R33, R34 unheld.
