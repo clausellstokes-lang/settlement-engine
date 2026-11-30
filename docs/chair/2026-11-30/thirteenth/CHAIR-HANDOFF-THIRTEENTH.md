@@ -770,3 +770,31 @@ SEATS: seven child seats active and four shard helpers; the leak builders run in
   of the cure; named in the owner's note (the brief's item 23); A UNIT FOR THE LINE, filed with the share-veil work and
   the prerelease list:** for a snapshot share the tile helper and the dossier function read the COPY and the live record
   is not returned.
+
+## 124b LANDED: THE LINE IS 08bbea4e7 (pushed 14:18 UTC on 2026-11-30; a fast-forward of fce944924)
+- **READER 124b 2's FINAL (14:14 UTC): "124b STANDS" at 2277c2281** (`lane/reader-124b-2026-11-29` at b2263058d, NOTES-3.md S1
+  to S24): births 0 of 1,800 differ from the line; first paint +6,013 / +2,082 / +1,551 (signed +6,036 / +2,143 / +1,823);
+  tests/build the line's 13; `tests/architecture` 355 of 355; `tests/lint` whole at the tip the line's three; 17 of 17
+  mutants red; of the 24 atoms the voices ask none turns under a rename on 1,800; of 137,043 cards no field differs. Judged:
+  right to land with K8-16 open; the NO_FACE limit inert (no reader asks the other kinds); K8-15 stands; 8a147b654 lists
+  and routes nothing (the read inert: 6,678 cards, 0 change). NOT RUN BY IT: the whole suite; the PDF by execution; the
+  pulse on a renamed world. TWO FIGURES IT QUALIFIES: the TIP's "1,309 voices lines on 216 towns" holds its page harness's
+  first-row fault (up to 20 lines on 4 towns); the generation worker is +6,663 B at the tip.
+- **THE WHOLE SUITE, FOUR SHARDS LAND124B ON 71b7c451f** (the tip adds one test file, the lighting register and docs, no
+  `src`, `scripts` or package byte: checked by the chair): 12 + 4 + 26 + 18 = **60 failing names, exactly the line's own
+  60 (LANDVOICES) by name and by message; none new, none cured.** Shards 1, 3, 4 by their pushed files; **shard 2 of 4 BY
+  MESSAGE** (`shards/LAND124B/2-of-4/BY-MESSAGE.txt` in this record): its helper's own permission check refused the
+  command that writes and stages its result file; THE REFUSAL STANDS; on the chair's ask it read its result with a
+  read-only command and sent the four rows.
+- **THE LANDING (the chair, in `/home/user/line2`):** `git merge --ff-only` to 2277c2281 (160 commits, 233 files); the row
+  "124b" in LANDINGS-SIXTH.md, 08bbea4e7; `tests/docs` and `holderCitesBySymbol` 149 of 149; pushed through the line's
+  hook. **THE SIZE SIGNED BY THE CHAIR (K-SIZE-2; vetoable; the owner's own signature covered +5,721 raw).**
+- **POWER-CASCADE SEATED** (session_01FbPLbcmisM8vMVbHu953or, opus-5-5 high, `lane/stack-124e-power-cascade-2026-11-30`
+  from 08bbea4e7): point 124e in three units, each measure first: U1 the DOUBLING (a fault of the line as landed; master
+  measured too), U2 the cascade into `criminalInstitutions`, `incomeSources.source`, `relationships.tension` with the
+  leak's cross test, U3 the voices' card key on a rename-stable key (every page's voices may move once: the chair signs).
+- **THE SEATS TOLD:** RENAME-BUILD 4 and READER 124b 2 DONE. PERSON-RENAME 2: merge 08bbea4e7 after the lazy split, then
+  ONE tip. CULTURE-TITLES 2 and PAGE-TRUTH 2: merge 08bbea4e7 (127's name reads will meet 124b's kind walker). PAGE-TRUTH 2
+  asked where U1, U2, U4 stand (its table was expected about 13:30).
+- CI ON THIS LANDING: to be read by job name at the next check-in. NEXT LANDINGS: 124d (the split, the merge, its reader's
+  second FINAL, shards); 128; 127; the leak cure is the owner's merge.

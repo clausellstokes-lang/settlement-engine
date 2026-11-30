@@ -1,0 +1,15 @@
+SHARD LAND124B 2/4, on 71b7c451f237c30d6e5d271376ef9c135d7c3e20: ITS RESULT BY MESSAGE (received by the thirteenth chair
+at 14:14 UTC on 2026-11-30 from session_01FbPLbeMNSsdYgaig1NGssC). The helper's own permission check refused the one
+command that writes and stages its result files; the refusal stands; nothing was committed, staged or pushed by it. On
+the chair's ask it read /tmp/shard/result.json with a read-only command and sent this:
+
+SHARD LAND124B 2/4 RESULT BY MESSAGE: failed=4 of 10993, files=974, passed=10974, skipped=15, suiteErrors=0, exit=1
+tests/edgeFunctions/aiGroundingBundle.freshness.test.js	Tier 6.8 — aiGrounding bundle is fresh > the current source tree matches the recorded hash (regenerate via npm run build:edge-shared)	AssertionError: Bundle is stale. One of these inputs changed since the last bundle:
+tests/edgeFunctions/aiGroundingBundle.freshness.test.js	Tier 6.8 — runtime smoke: the bundle is loadable and behaves like the source > buildAiGroundingPayload from the bundle agrees with the source for a fixture	AssertionError: expected '{"identity":{"id":"sett.bundle","name…' to be '{"identity":{"id":"sett.bundle","name…' // Object.is equality
+tests/generators/hookThemeDraws.test.js	HK-3 draws — the corpus, through the real pipeline > pin:no-hook-is-lost — the count the DM sees is byte-for-byte what it was	AssertionError: the corpus NPC-hook total moved — HK-3 must never drop a hook: expected 2144 to be 2145 // Object.is equality
+tests/generators/nameHeldThroughAssembly.test.js	EM-R4 — the settlement name is held through assembly > A1 — EM-R4: inert with no pins: the golden corpus and an empty bag leave every byte where it was	AssertionError: a golden row moved with no pin bag anywhere: expected [ …(41) ] to deeply equal []
+
+THE CHAIR's COMPARISON: these four are, by file and title, exactly the four of the line's own 60 (LANDVOICES, on ae67d51a5)
+that LAND124B's shards 1, 3 and 4 did not hold, and their messages equal the line's shard 2 of 4 rows. With shards 1, 3
+and 4 (56 rows, each equal to the line's by name and by the first 300 characters of its message): 60 failing names, the
+line's 60, none new, none cured.
