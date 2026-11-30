@@ -465,6 +465,52 @@ describe('(i4) one writer writes every kind key', () => {
   });
 });
 
+// (i5) THE WRITER's EVERY KIND (READER 124b's read of the cures at 89830a326; the chair's ruling (1) of 06:08 UTC on 2026-11-30):
+// (i4) is syntactic, and five other spellings of one plain key passed it and travelled (an object spread over record.kind, an
+// alias of `kind`, Object.assign, the writer's own return, a nested verdict in formVerdicts). (i4) stays as the tripwire; this is
+// the BEHAVIOURAL guard: (i)'s every-key check over births that together hold one power of EVERY kind the writer tells apart
+// (occupier, creditor, craft, guild, thieves' guild, claimant, crown, household), every power renamed through the store, and
+// kind.form's keys pinned to its eight named verdicts (seat/formVerdicts.js).
+/** The visitor plan's config at a size (docs/chair/2026-11-20/content/kinds/out/k5/plan-visitor.json). @param {string} settType */
+const visitorConfig = (settType) => ({ settType, population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null, settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [], customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true });
+/** One birth per kind the writer tells apart (the smallest the R4 corpus holds; V dp-metropolis-128 is the corpus's one claimant). */
+const EVERY_KIND = Object.freeze(/** @type {const} */ ([
+  ['C', 'thorp', 'dp-thorp-1', 'occupier'], ['V', 'hamlet', 'dp-hamlet-136', 'creditor'], ['V', 'village', 'dp-village-58', 'craft'],
+  ['C', 'hamlet', 'dp-hamlet-54', 'guild'], ['V', 'hamlet', 'dp-hamlet-141', 'thievesGuild'], ['V', 'metropolis', 'dp-metropolis-128', 'claimant'],
+  ['C', 'city', 'dp-city-46', 'crown'], ['C', 'thorp', 'dp-thorp-28', 'household'],
+]));
+/** @type {Record<string, (k: any) => boolean>} */
+const HOLDS_KIND = { occupier: (k) => k.occupier === true, creditor: (k) => k.dmCreditor === true, craft: (k) => k.craftPower === true,
+  guild: (k) => k.commerceGuild === true || k.dmGuild === true, thievesGuild: (k) => k.dmThievesGuild === true, claimant: (k) => k.claimant === true,
+  crown: (k) => k.form?.crown === true, household: (k) => k.form?.household === true };
+const FORM_KEYS = Object.freeze(['crown', 'faith', 'family', 'household', 'order', 'pairs', 'row', 'war']);
+
+describe('(i5) the writer\'s every kind: each stored key is a named travelling verdict or a dm key, and the form holds its eight', () => {
+  test('one birth per kind, every power renamed: no stray key on the owner\'s record or the served one; kind.form pinned', async () => {
+    /** @type {string[]} */ const strays = [];
+    /** @type {Set<string>} */ const held = new Set();
+    for (const [plan, size, seed, kind] of EVERY_KIND) {
+      const rec = generateSettlementPipeline(birthConfig(plan === 'C' ? { settType: size } : visitorConfig(size)), null, { seed, customContent: {} });
+      const store = storeWith(rec);
+      for (let i = 0; i < (rec.powerStructure?.factions || []).length; i += 1) await store.getState().renameFaction(i, `The Ashen Compact ${i}`);
+      const after = store.getState().settlement;
+      for (const [where, s] of [['owner', after], ['served', served(after)]]) {
+        for (const f of s.powerStructure?.factions || []) {
+          if (!f?.kind || typeof f.kind !== 'object') continue;
+          for (const k of Object.keys(f.kind)) if (!TRAVELLING_KIND_KEYS.includes(k) && !/^dm/.test(k)) strays.push(`${plan} ${seed} (${where}): ${k}`);
+          if (f.kind.form !== undefined) {
+            const keys = Object.keys(f.kind.form || {}).sort();
+            if (JSON.stringify(keys) !== JSON.stringify(FORM_KEYS)) strays.push(`${plan} ${seed} (${where}): form ${keys.join(',')}`);
+          }
+        }
+      }
+      if ((after.powerStructure?.factions || []).some((/** @type {any} */ f) => f?.kind && HOLDS_KIND[kind](f.kind))) held.add(kind);
+    }
+    expect(strays).toEqual([]);
+    expect([...held].sort(), 'every kind the writer tells apart is held by a renamed power (not vacuous)').toEqual(EVERY_KIND.map((x) => x[3]).sort());
+  }, HEAVY);
+});
+
 // ── (j) THE CRISIS FACE NEVER SERVES THE BORN NAME (the chair's ruling K3-2 (7), 04:18 UTC, as ruled again at 05:34 UTC on
 // 2026-11-29, on K3-2-7-MEASURE.md): the face's POSITIONS in the faces table are keyed by power names ([6,8,22] is Quarantine
 // Council's alone), so a served `kind.face` gave a renamed stress power's born name away. The positions are stored as
