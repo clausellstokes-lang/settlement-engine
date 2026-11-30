@@ -96,6 +96,7 @@ const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   'src/domain/worldPulse/stressorGates.js': 'existence-gate — .some() magic-dependence → narrative strings',
   'src/domain/tableLedger.js': 'name/existence-lookup — exposureTargets offers corruption-marked NPCs/institutions/factions as DM exposure-picker options (selection list, not live-provider aggregation)',
   'src/domain/display/galleryVeil.js': 'mutation — THE GALLERY VEIL (X-21e) REMOVES criminal and clandestine houses from a visitor\'s projected copy; it credits no institution with capacity and sums nothing. A ruined criminal house is hidden exactly as a standing one (existence is the fact veiled), so routing the read through liveInstitutions() would LEAK the ruined ones, not filter them. RULED EXEMPT BY THE CHAIR at the W2-VEIL-A landing (2026-10-31).',
+  'src/domain/display/publicSafe.js': 'name-lookup — THE LEDGER-LEAK CURE (LL-5): a served record\'s defence-profile copy of a house takes its words from the ONE house of that name in the served roster; it credits no house with capacity and sums nothing, and a ruined house\'s copy must carry the ruined house\'s own words, so routing through liveInstitutions() would orphan the copy, not filter it.',
   'src/domain/edit/pools.js': 'name-lookup/affordance — the `npc.role` pool offers a DM the roles the record\'s OWN institutions roster already carries, as a SELECTION LIST ("what may a human name for this field"), never a live-provider aggregation: it sums nothing and credits no institution with capacity. RULED EXEMPT BY THE CHAIR (judgment 138, EM-A2b version 7) on the same reason src/domain/events/targetRosters.js and src/domain/tableLedger.js already hold. Routing it through liveInstitutions() would DROP a ruined institution from a picker where it is a legitimate answer — the former warden of a burned keep is a role a DM may still name — and would add a THIRTEENTH import to a leaf whose own header forbids one.',
   'src/domain/mapProfile.js': 'existence-gate (deferred) — .some() walls → hasWalls; a ruined citadel still reads walled (owner glance)',
   'src/domain/contradictions.js': 'existence-gate — narrative QA detectors (.some presence)',
@@ -485,7 +486,10 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // src/domain/coherence/readerBattery.js, born in lane READER-INSTRUMENTS (c84e9377f) and
     // composed at cf7c6956f; EXEMPT above as an existence-gate/name-lookup instrument. Read from
     // this arm's own failure message ("expected 99 to be 98"), never computed.
-    expect(readers.length).toBe(99);
+    // RE-MEASURED 2026-11-30 BY THE LEDGER-LEAK REBUILD 2: 99 → 100. ONE new reader,
+    // src/domain/display/publicSafe.js (`carryCanonicalWords`, LL-5), EXEMPT above as a
+    // name-lookup. Read from this arm's own failure message ("expected 100 to be 99").
+    expect(readers.length).toBe(100);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {

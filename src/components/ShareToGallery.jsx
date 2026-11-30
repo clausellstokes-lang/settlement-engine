@@ -41,7 +41,7 @@ import CoverImageField from './gallery/CoverImageField.jsx';
 import GalleryMemberVisibility from './GalleryMemberVisibility.jsx';
 import ManageGallery, { GalleryModeToggle } from './gallery/ManageGallery.jsx';
 import Button from './primitives/Button.jsx';
-import { readShareVeil, writeShareVeil } from '../domain/display/galleryVeil.js';
+import { readShareVeil, writeShareVeil, clampHeldSnapshot } from '../domain/display/galleryVeil.js';
 import useGalleryShareControls from '../hooks/useGalleryShareControls.js';
 import { BORDER, BORDER2, CARD, CARD_ALT, sans, SP, FS, GREEN, RED, INK, BODY, swatch } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
@@ -227,7 +227,9 @@ export default function ShareToGallery({
     shareNarrated,
     shareDm,
     importable,
-    memberOverrides,
+    // LL-6: with "Reveal DM-private content" off, the held frozen copy is saved clamped to its
+    // own public projection (galleryVeil.js :: clampHeldSnapshot; never re-taken from the town).
+    memberOverrides: clampHeldSnapshot(memberOverrides, shareDm),
     realmArcSummary,
     ...facets,
   }), [description, title, imageAlt, imageUrl, tagsInput, shareNarrated, shareDm, importable, memberOverrides, realmArcSummary, facets]);
@@ -347,7 +349,7 @@ export default function ShareToGallery({
         gallery_share_dm: shareDm,
         gallery_share_narrated: shareNarrated,
         gallery_importable: importable,
-        gallery_member_overrides: memberOverrides,
+        gallery_member_overrides: metadata.memberOverrides,
       });
       setSavedDetails(true);
       setTimeout(() => setSavedDetails(false), 1600);

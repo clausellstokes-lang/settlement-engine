@@ -9,7 +9,7 @@
 import { useMemo, useState } from 'react';
 import { unpublishSettlement, updateGalleryMetadata } from '../lib/gallery.js';
 import {
-  readShareVeil, writeShareVeil, readShareMode, galleryPayloadFor, curateModelFor, VEIL_MODES,
+  readShareVeil, writeShareVeil, readShareMode, galleryPayloadFor, curateModelFor, clampHeldSnapshot, VEIL_MODES,
 } from '../domain/display/galleryVeil.js';
 
 export default function useGalleryShareControls({
@@ -94,7 +94,8 @@ export default function useGalleryShareControls({
 
   function handleCurateDone(nextDeltas) {
     setCurating(false);
-    persistShare(writeShareVeil(memberOverrides, nextDeltas), importable);
+    // LL-6: the held copy rides forward clamped to the switch (never re-taken from the town).
+    persistShare(/** @type {any} */ (clampHeldSnapshot(writeShareVeil(memberOverrides, nextDeltas), shareDm)), importable);
   }
 
   return {

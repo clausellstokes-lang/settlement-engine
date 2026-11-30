@@ -261,7 +261,12 @@ export function revertUserEdit(entity, path) {
   if (!entity._userEdits || !(path in entity._userEdits)) return entity;
 
   const record = entity._userEdits[path];
-  setAtPath(entity, path, record.originalValue);
+  // A BARE record (the ledger-leak cure serves an edit as `{}`: neither the DM's value nor
+  // the words it replaced) has no original to restore: Revert drops the record and keeps
+  // the field. A record with a value and no original (an edit of a field that had no
+  // generated value, saved as `{ value, editedAt }`) reverts as it always has.
+  const bare = !!record && typeof record === 'object' && !('value' in record) && !('originalValue' in record);
+  if (!bare) setAtPath(entity, path, record?.originalValue);
   delete entity._userEdits[path];
 
   if (Object.keys(entity._userEdits).length === 0) {
@@ -329,6 +334,68 @@ export function getOriginalValue(entity, path) {
  */
 export function getEffectiveValue(entity, path) {
   return getAtPath(entity, path);
+}
+
+/**
+ * The DM's word at `path`: the edit record's `value`, else (a bare record, as a served
+ * record carries it) the field itself, which an edit always mirrors. undefined when the path
+ * is not edited. The one reader for a record that may have been served (the ledger leak).
+ * @param {EditableEntity | null | undefined} entity @param {string} path @returns {unknown}
+ */
+export function editedValueOf(entity, path) {
+  const record = getEditRecord(entity, path);
+  if (!record || typeof record !== 'object') return undefined;
+  return 'value' in record ? record.value : getAtPath(entity, path);
+}
+
+/**
+ * THE IMPORT's LEDGER (the ledger-leak cure, ruling (ii)): a served record carries each edit
+ * as the bare fact `{}`. The importer's copy keeps the author's edited cards as user canon
+ * (so a reroll keeps them, as before) with each bare record made whole FROM THE FIELD,
+ * `{ value: field, originalValue: field }`, so Revert is a no-op rather than writing a
+ * missing original into the field. A record that is already whole is left as it is. Pure:
+ * returns the very input when no bare record is found.
+ * @template T
+ * @param {T} record
+ * @returns {T}
+ */
+export function fillBareEditRecords(record) {
+  /** @param {unknown} v @returns {boolean} */
+  const hasBare = (v) => {
+    if (Array.isArray(v)) return v.some(hasBare);
+    if (!v || typeof v !== 'object') return false;
+    const o = /** @type {EditableEntity} */ (v);
+    if (getEditedPaths(o).some(path => isBareRecord(getEditRecord(o, path)))) return true;
+    return Object.entries(o).some(([k, c]) => k !== '_userEdits' && hasBare(c));
+  };
+  if (!hasBare(record)) return record;
+  /** @param {unknown} v @returns {unknown} */
+  const fill = (v) => {
+    if (Array.isArray(v)) return v.map(fill);
+    if (!v || typeof v !== 'object') return v;
+    /** @type {EditableEntity} */
+    const out = {};
+    for (const [k, c] of Object.entries(v)) out[k] = k === '_userEdits' ? c : fill(c);
+    const paths = getEditedPaths(out);
+    if (paths.length) {
+      /** @type {Record<string, EditRecord>} */
+      const next = {};
+      for (const path of paths) {
+        const field = getAtPath(out, path);
+        const rec = /** @type {EditRecord} */ (getEditRecord(out, path));
+        next[path] = isBareRecord(rec) ? { value: field, originalValue: field } : rec;
+      }
+      out._userEdits = next;
+    }
+    return out;
+  };
+  return /** @type {T} */ (fill(record));
+}
+
+/** @param {unknown} record @returns {boolean} */
+function isBareRecord(record) {
+  return !!record && typeof record === 'object' && !Array.isArray(record)
+    && !('value' in record) && !('originalValue' in record);
 }
 
 /**

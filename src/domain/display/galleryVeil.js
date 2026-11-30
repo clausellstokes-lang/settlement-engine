@@ -67,6 +67,8 @@ import { facetOf } from '../spatial/cohesionWeave.js';
 import { deepClone } from '../clone.js';
 import { factionIdFromName } from '../../lib/entities.js';
 import { brokerageLegalityOf } from '../../data/informationBrokerageTuning.js';
+import { pruneUserEdits } from './publicSafe.js';
+import { withholdComposedFields, withholdHiddenHousesInEconomy, withholdRolesAndLevers } from './veilWithheld.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {{ address: string, hidden: boolean }} VeilDelta */
@@ -91,6 +93,9 @@ export const VEIL_LIMITS = Object.freeze({
   // X-24 (a): the frozen public copy a snapshot share stores. The thousand's largest
   // projection is 304,925 characters (full DM view; 187,792 closed); three times that.
   snapshotMaxChars: 1000000,
+  // LL-8: the shortest removed text the veil looks for inside a composed sentence (a phrase,
+  // never a single word: a personality trait is not a copy of anything).
+  hiddenTextMin: 12,
 });
 export const VEIL_VERSION = VEIL_LIMITS.version;
 export const VEIL_MAX_DELTAS = VEIL_LIMITS.maxDeltas;
@@ -162,7 +167,10 @@ export const CARD_KINDS = Object.freeze({
     },
   },
   institution: {
-    lists: [['institutions']],
+    // institutions[] plus the defence profile's copies of the same houses, filed by bucket
+    // (`defenseProfile.institutions.<walls|garrison|…>[]`, LL-5): an eye that closes a
+    // house's description closes it in both homes. A trailing '*' walks a record's lists.
+    lists: [['institutions'], ['defenseProfile', 'institutions', '*']],
     idOf: (card) => entityIdFor('institution', card),
     floor: ['id', 'name', 'category', 'priorityCategory', 'catalogId', 'tier'],
     fields: {
@@ -228,6 +236,9 @@ export const CARD_KINDS = Object.freeze({
   },
 });
 
+/** Every identity-floor key of every card kind (never a hidden word, LL-8). */
+const ANY_FLOOR_KEY = new Set(Object.values(CARD_KINDS).flatMap(k => k.floor));
+
 /** The settlement's own identity floor (X-21b): never hidden, by any address. */
 export const SETTLEMENT_FLOOR = Object.freeze(['id', 'name', 'tier', 'population', 'config']);
 
@@ -243,9 +254,24 @@ function cardsOf(s, kind) {
   for (const path of k.lists) {
     const star = path.indexOf('*');
     if (star < 0) { out.push(...listAt(s, path)); continue; }
+    if (star === path.length - 1) { out.push(...bucketsAt(s, path.slice(0, star)).flat()); continue; }
     for (const owner of listAt(s, path.slice(0, star))) out.push(...listAt(owner, path.slice(star + 1)));
   }
   return out;
+}
+
+/**
+ * The record lists held under a record's keys (the defence profile's buckets).
+ * @param {Rec} root @param {ReadonlyArray<string>} path @returns {Rec[][]}
+ */
+function bucketsAt(root, path) {
+  /** @type {unknown} */
+  let cur = root;
+  for (const seg of path) {
+    if (!isRec(cur)) return [];
+    cur = cur[seg];
+  }
+  return isRec(cur) ? Object.values(cur).map(recs) : [];
 }
 
 // ── THE GROUPINGS ─────────────────────────────────────────────────────────────────
@@ -595,11 +621,29 @@ export function resolveVeil(defaults, shareDeltas) {
 
 // ── APPLY ─────────────────────────────────────────────────────────────────────────
 
-/** @param {Rec} card @param {CardKind} kind @param {string} field */
-function dropField(card, kind, field) {
+/**
+ * The words a removed value states (LL-8 looks for them in the composed fields): its strings,
+ * a list's strings, a record's own words. Never an identity: a record held in a removed list
+ * (a faction's member copies) is another card, and no floor key of any kind is a hidden word.
+ * @param {unknown} v @param {string[]} out
+ */
+function textsOf(v, out) {
+  if (typeof v === 'string') out.push(v);
+  else if (Array.isArray(v)) { for (const x of v) if (!isRec(x)) textsOf(x, out); }
+  else if (isRec(v)) {
+    for (const [k, x] of Object.entries(v)) if (!ANY_FLOOR_KEY.has(k)) textsOf(x, out);
+  }
+}
+
+/**
+ * @param {Rec} card @param {CardKind} kind @param {string} field
+ * @param {string[]} [removed] collects the words the drop removes (LL-8 looks for them)
+ */
+function dropField(card, kind, field, removed) {
   const keys = kind.fields[field] || [field];
   for (const key of keys) {
     if (kind.floor.includes(key)) continue;
+    if (removed && Object.prototype.hasOwnProperty.call(card, key)) textsOf(card[key], removed);
     delete card[key];
   }
 }
@@ -691,7 +735,9 @@ export function applyVeil(publicSettlement, veil) {
     if (name && veiled('people')) peopleOf.add(name);
   }
 
-  // Cards: class switches, then per-card eyes.
+  // Cards: class switches, then per-card eyes. The words they remove are kept for LL-8.
+  /** @type {string[]} */
+  const removedTexts = [];
   for (const kindName of Object.keys(CARD_KINDS)) {
     const kind = CARD_KINDS[kindName];
     const cls = classes.get(kindName);
@@ -701,9 +747,9 @@ export function applyVeil(publicSettlement, veil) {
       const id = kind.idOf(card);
       const own = byId?.get(id);
       for (const f of cls || []) {
-        if (!exceptions.has(`field:${kindName}:${id}:${f}`)) dropField(card, kind, f);
+        if (!exceptions.has(`field:${kindName}:${id}:${f}`)) dropField(card, kind, f, removedTexts);
       }
-      for (const f of own || []) dropField(card, kind, f);
+      for (const f of own || []) dropField(card, kind, f, removedTexts);
     }
   }
 
@@ -721,9 +767,17 @@ export function applyVeil(publicSettlement, veil) {
     }
   }
   // X-21e: a house removed whole takes its card and every membership reference to it.
+  /** @type {Rec[]} the roster houses hidden whole for this audience (LL-7, LL-11) */
+  const hiddenHouses = recs(s.institutions).filter(i => goneIds.has(instKind.idOf(i)) && isHideableHouse(i));
+  for (const h of hiddenHouses) for (const key of instKind.fields.description) textsOf(h[key], removedTexts);
   if (goneHouses.size || goneIds.size) {
-    if (Array.isArray(s.institutions)) {
-      s.institutions = s.institutions.filter(i => !(isRec(i) && goneIds.has(instKind.idOf(i)) && isHideableHouse(i)));
+    /** @param {unknown} i */
+    const gone = (i) => isRec(i) && goneIds.has(instKind.idOf(i)) && isHideableHouse(i);
+    if (Array.isArray(s.institutions)) s.institutions = s.institutions.filter(i => !gone(i));
+    // …and its copies in the defence profile's buckets (LL-5's second home).
+    const buckets = recAt(recAt(s, 'defenseProfile') || {}, 'institutions');
+    if (buckets) {
+      for (const [b, rows] of Object.entries(buckets)) if (Array.isArray(rows)) buckets[b] = rows.filter(i => !gone(i));
     }
     for (const npc of cardsOf(s, 'npc')) {
       for (const key of ['institution', 'secondaryAffiliation', 'factionAffiliation']) {
@@ -735,8 +789,17 @@ export function applyVeil(publicSettlement, veil) {
     }
   }
 
+  // What the record ALSO states of what was just hidden (LL-8, LL-7, LL-11; veilWithheld.js).
+  withholdComposedFields(s, removedTexts, VEIL_LIMITS.hiddenTextMin);
+  withholdHiddenHousesInEconomy(s, hiddenHouses, recs(s.institutions));
+  withholdRolesAndLevers(s, hiddenHouses, cardsOf(s, 'npc'));
+
   // Groupings last (a tab remover sees the cards already trimmed).
   for (const g of groupings) GROUPING_REMOVERS[g](s);
+
+  // LL-2: an edit entry whose field the veil removed leaves with it (and the card's
+  // `_authored` mark where no entry remains). The entries left are not touched here.
+  pruneUserEdits(s);
 
   markVeiled(s, [...groupings].sort());
   return s;
@@ -921,6 +984,29 @@ export function galleryPayloadFor(settlement, { shareDm = false, memberOverrides
     memberOverrides: isRec(memberOverrides)
       ? /** @type {Record<string, { revealDm?: boolean, allowImport?: boolean }>} */ (memberOverrides) : null,
   }));
+}
+
+/**
+ * LL-6 (as amended): THE HELD COPY CLAMPED TO THE SWITCH. A snapshot frozen while "Reveal
+ * DM-private content" was on is the whole DM view; once the switch is off, the copy the row
+ * keeps must be no wider than a public freeze. With the switch off this returns the
+ * overrides with the HELD snapshot passed through its own public projection
+ * (`galleryPayloadFor(held, { shareDm: false, memberOverrides })`): the frozen moment, `at`,
+ * the mode, the deltas and every member entry are kept; the copy is NEVER re-taken from the
+ * town of today. A copy already no wider comes back as the very same overrides object.
+ * With the switch on, the overrides are returned as held (as master writes them).
+ * The server's read (`_gallery_public_member_overrides`, migration 204) is the twin.
+ * @param {unknown} memberOverrides  the share's gallery_member_overrides
+ * @param {boolean} shareDm  the row's gallery_share_dm as it will be saved
+ * @returns {unknown}
+ */
+export function clampHeldSnapshot(memberOverrides, shareDm) {
+  if (shareDm === true || !isRec(memberOverrides)) return memberOverrides;
+  const stored = memberOverrides[VEIL_OVERRIDE_KEY];
+  if (!isRec(stored) || !isRec(stored.snapshot)) return memberOverrides;
+  const clamped = galleryPayloadFor(stored.snapshot, { shareDm: false, memberOverrides });
+  if (JSON.stringify(clamped) === JSON.stringify(stored.snapshot)) return memberOverrides;
+  return { ...memberOverrides, [VEIL_OVERRIDE_KEY]: { ...stored, snapshot: clamped } };
 }
 
 // ── CURATE (X-21 (e), X-21b): the model the curate screen draws ───────────────────────
