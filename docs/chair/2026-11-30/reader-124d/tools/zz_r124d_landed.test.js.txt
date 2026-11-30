@@ -1,0 +1,120 @@
+/** @vitest-environment jsdom */
+// READER 124d PROBE 12 (THE LANDED RULES; the chair's asks of 09:53 and 09:58 UTC): every rename through the REAL store, run
+// on the LINE b340f50a0 (and on the tip, for parity). Three questions, each answered with rows of facts:
+//   T1  the TOWN's rename where the new name holds the old ("Ford" -> "Old Ford"): is any name written twice? does it come back?
+//   T2  the TOWN's rename and a power the DM named "The <town> Company": is the power's article form rewritten in a sentence?
+//   T3  a POWER's rename where the new name holds the old: is any name written twice? does it come back?
+//   T4  (for the leak cure's arrival) a DM types a line that names the town and a person; the town is SHARED (the public
+//       projection, not full and full), IMPORTED by the gallery import's own scrub chain (store/galleryImportSettlement.js),
+//       opened by the importer, and the importer renames the town, or the person: are the typed words rewritten?
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { powerNameAfterArticle } from '../../src/data/people/powerSentenceName.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { normalizeSettlement } from '../../src/domain/normalizeSettlement.js';
+import { scrubImportedConfig, scrubImportedTreasury, scrubGalleryImportLivingContent, scrubImportedEditState, scrubGalleryImportOwnerMark } from '../../src/lib/importScrub.js';
+
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const W = '[\\p{L}\\p{N}\\p{M}_]';
+const ww = (n, f = 'u') => new RegExp(`(?<!${W})${esc(n)}(?!${W})`, f);
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const S = () => useStore.getState();
+let SAVE = 'save-0'; let seq = 0;
+const live = () => clone(S().settlement);
+const row = () => clone(S().savedSettlements.find((x) => x.id === SAVE));
+function open(rec, extra = {}) {
+  seq += 1; SAVE = `save-landed-${seq}`;
+  const entry = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', ...extra };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  S().hydrateFromSave(entry);
+}
+const settle = async (kind) => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', ...(kind ? { kind } : {}) }); await new Promise((r) => setTimeout(r, 5)); };
+const diff = (a, b) => { const la = leaves(a), lb = leaves(b); if (la.length !== lb.length) return [['<shape>', String(la.length), String(lb.length)]]; return la.map(([q, t], k) => (lb[k][1] !== t || lb[k][0] !== q ? [q, t, lb[k][1]] : null)).filter(Boolean); };
+const show = (d, n = 3) => d.slice(0, n).map(([q, t, u]) => `${gen(q)}: ${String(t).slice(0, 150)} => ${String(u).slice(0, 190)}`);
+const holding = (rec, needle) => leaves(rec).filter(([, t]) => t.includes(needle));
+
+it('landed', async () => {
+  await loadGenerationLawPayloads();
+  const STEP = Number(process.env.STEP || 30);
+  for (const K of ['C', 'V']) {
+    const plan = JSON.parse(readFileSync(K === 'C' ? process.env.PLANC : process.env.PLANV, 'utf8'));
+    for (let i = 0; i < plan.length; i += STEP) {
+      const born = generateSettlementPipeline(birthConfig(plan[i].config), null, { seed: plan[i].seed, customContent: {} });
+      const T = String(born.name);
+      const ONLY = process.env.ONLY || '';
+      // T1. the town's rename, the new name holding the old
+      for (const [shape, make, twice] of ONLY && ONLY !== 'T1' ? [] : [['Old <T>', (n) => `Old ${n}`, (n) => `Old Old ${n}`], ['<T> II', (n) => `${n} II`, (n) => `${n} II II`], ['New <T>', (n) => `New ${n}`, (n) => `New New ${n}`]]) {
+        const B = make(T);
+        const aiData = { narrativeMode: 'narrated', aiSettlement: { name: T, overview: `${T} sits where the road bends. In ${T}'s market the talk is of rain.` } };
+        open(born, { aiData }); const pre = live();
+        S().renameSettlement(SAVE, B); await settle('town'); const r1 = live(); const ai1 = row().aiData?.aiSettlement?.overview;
+        const d1 = holding(r1, twice(T));
+        S().renameSettlement(SAVE, T); await settle('town'); const r2 = live();
+        // the rename keeps three things for good (townRename.js's header): the owner's mark, the two config homes' name, a derived id
+        const strip = (r) => { const x = clone(r); delete x.nameSetByOwner; if (x.config) delete x.config.customName; if (x._config) delete x._config.customName; if (!pre.id) delete x.id; return x; };
+        const back = diff(strip(pre), strip(r2));
+        say({ q: 'T1', K, seed: plan[i].seed, town: T, shape, sentencesHoldingTheTown: leaves(pre).filter(([q, t]) => !/(^|\.)name$/.test(q) && ww(T).test(t)).length, writtenTwice: d1.length, twiceEx: d1.slice(0, 2).map(([q, t]) => `${gen(q)}: ${t.slice(0, 200)}`), aiCopy: ai1, aiTwice: String(ai1).includes(twice(T)), backLeavesDiffering: back.length, backEx: show(back, 2) });
+      }
+      // T2. a power the DM named "The <town> Company", then the town renamed
+      const facs = (born.powerStructure?.factions || []).map((f, fi) => [fi, String(f.faction ?? f.name ?? '')]).filter(([, n]) => n);
+      const townHomes = (rec) => leaves(rec).filter(([q]) => /^\.(arrivalScene|pressureSentence|(stress|stressors)(\[\d+\])?\.summary|activeConditions\[\d+\]\.causes\[\d+\]\.reason|populationHistory\[\d+\]\.reason)$/.test(q));
+      const named = facs.map(([fi, n]) => [fi, n, townHomes(born).filter(([, t]) => ww(n).test(t)).length]).sort((a, b) => b[2] - a[2]);
+      for (const [fi, n, inTownHomes] of ONLY && ONLY !== 'T2' ? [] : named.slice(0, 2)) {
+        const P = `The ${T} Company`;
+        const aiData = { narrativeMode: 'narrated', aiSettlement: { name: T, overview: `Trade in ${T} runs through the ${n.replace(/^The /, '')}.` } };
+        open(born, { aiData }); const pre = live();
+        const rf = await S().renameFaction(fi, P); await settle(); const r1 = live(); const ai1 = row().aiData?.aiSettlement?.overview;
+        const art = leaves(r1).filter(([q, t]) => !/(^|\.)(name|faction|governingName|government)$/.test(q) && t.includes(`the ${T} Company`));
+        const artTown = townHomes(r1).filter(([, t]) => t.includes(`the ${T} Company`));
+        S().renameSettlement(SAVE, 'Quillmarsh'); await settle('town'); const r2 = live(); const ai2 = row().aiData?.aiSettlement?.overview;
+        const wrong = holding(r2, 'Quillmarsh Company');
+        say({ q: 'T2', K, seed: plan[i].seed, town: T, power: n, powerNamedInTheTownsHomesAtBirth: inTownHomes, renameFactionChanged: !!rf?.changed, leavesWithTheArticleForm: art.length, ofThemInTheTownsSentenceHomes: artTown.length, artEx: art.slice(0, 1).map(([q, t]) => `${gen(q)}: ${t.slice(0, 180)}`), powerNow: r2.powerStructure?.factions?.[fi]?.faction, powerNameRewrittenInSentences: wrong.length, wrongPaths: [...new Set(wrong.map(([q]) => gen(q)))], wrongEx: wrong.slice(0, 2).map(([q, t]) => `${gen(q)}: ${t.slice(0, 200)}`), aiAfterThePowerRename: ai1, aiAfterTheTownRename: ai2 });
+      }
+      // T3. a power's rename, the new name holding the old
+      const everywhere = facs.map(([fi, n]) => [fi, n, leaves(born).filter(([q, t]) => !/(^|\.)(name|faction)$/.test(q) && ww(n).test(t)).length]).sort((a, b) => b[2] - a[2]);
+      for (const [fi, n, mentions] of ONLY && ONLY !== 'T3' ? [] : everywhere.slice(0, 2)) {
+        const shapes = [['Old <P>', `Old ${n}`, `Old Old ${n}`], ['<P> II', `${n} II`, `${n} II II`], [`<P> of <T>`, `${n} of ${T}`, ` of ${T} of ${T}`]];
+        if (!/^The /.test(n)) shapes.push(['The <P>', `The ${n}`, `he The ${n}`]);
+        for (const [shape, B, twice] of shapes) {
+          const aiData = { narrativeMode: 'narrated', aiSettlement: { name: T, overview: `Trade in ${T} runs through the ${n.replace(/^The /, '')}.` } };
+          open(born, { aiData }); const pre = live();
+          const hadTwice = holding(pre, twice).length;
+          const rf = await S().renameFaction(fi, B); await settle(); const r1 = live(); const ai1 = row().aiData?.aiSettlement?.overview;
+          const d1 = holding(r1, twice);
+          const rb = await S().renameFaction(fi, n); await settle(); const r2 = live();
+          const back = diff(pre, r2);
+          // the cause, tested leaf by leaf: of the leaves the rename CHANGED (the bare name keys set aside), which held the
+          // power's ARTICLE form at birth ("the <body>" or "The <body>", the body by the product's own helper), and which are doubled
+          const body = powerNameAfterArticle(n); const art = new RegExp(`(?<!${W})[Tt]he ${esc(body)}(?!${W})`, 'u');
+          const m1 = new Map(leaves(r1)); const tally = { changedSentences: 0, heldTheArticleForm: 0, doubledAndHeldIt: 0, doubledAndDidNot: 0, heldItAndNotDoubled: 0 };
+          for (const [q, t] of leaves(pre)) { const u = m1.get(q); if (u === undefined || u === t || t === n) continue; tally.changedSentences += 1; const a = art.test(t); const dd = u.includes(twice); if (a) tally.heldTheArticleForm += 1; if (dd && a) tally.doubledAndHeldIt += 1; if (dd && !a) tally.doubledAndDidNot += 1; if (a && !dd) tally.heldItAndNotDoubled += 1; }
+          say({ q: 'T3', K, seed: plan[i].seed, town: T, power: n, plainName: body === n, ...tally, mentions, shape, changed: !!rf?.changed, hadTwiceAtBirth: hadTwice, writtenTwice: d1.length, twicePaths: [...new Set(d1.map(([q]) => gen(q)))].slice(0, 6), twiceEx: d1.slice(0, 2).map(([q, t]) => `${gen(q)}: ${t.slice(0, 210)}`), aiCopy: ai1, aiTwice: String(ai1).includes(twice), backChanged: !!rb?.changed, backLeavesDiffering: back.length, backEx: show(back, 2) });
+        }
+      }
+    }
+  }
+  if (!process.env.ONLY || process.env.ONLY === 'T4') {
+    const r4 = JSON.parse(readFileSync(process.env.PLANV, 'utf8')).find((r) => r.seed === 'dp-village-99');
+    const born = generateSettlementPipeline(birthConfig(r4.config), null, { seed: r4.seed, customContent: {} });
+    const T = String(born.name); const A = 'Tukaram Kapoor';
+    for (const full of [false, true]) for (const act of ['the importer renames the town', 'the importer renames the person']) {
+      open(born); const typed = `${T} is mine, and so is ${A}, says the DM.`;
+      S().applyUserEditAction('settlement', -1, 'pressureSentence', typed);
+      const mine = live(); await settle();
+      const src = toPublicSafe(mine, { full });
+      const imported = scrubGalleryImportOwnerMark(scrubImportedEditState(scrubGalleryImportLivingContent(scrubImportedTreasury(normalizeSettlement({ ...src, neighbourNetwork: [], neighborRelationship: null, interSettlementRelationships: [], _seed: undefined, config: scrubImportedConfig(src.config), importedFrom: { slug: 'x', sourceName: src.name, importedAt: '2026-11-30T00:00:00.000Z' } })))));
+      const carried = { theTypedSentence: imported.pressureSentence === typed, itsLedger: !!imported._userEdits?.pressureSentence, people: (imported.npcs || []).length };
+      open(imported); let ok = null;
+      if (act === 'the importer renames the town') { S().renameSettlement(SAVE, 'Quillmarsh'); ok = live().name === 'Quillmarsh'; await settle('town'); } else { const j = live().npcs.findIndex((n) => n.name === A); ok = j >= 0 ? await S().renameNPC(j, 'Odalric Venn') : null; await settle('person'); }
+      const r = live();
+      say({ q: 'T4', K: 'V', seed: r4.seed, town: T, person: A, shareFull: full, act, minePressure: mine.pressureSentence, mineLedger: !!mine._userEdits?.pressureSentence, carried, ok, typed, after: r.pressureSentence, typedKept: r.pressureSentence === typed });
+    }
+  }
+}, 3_600_000);

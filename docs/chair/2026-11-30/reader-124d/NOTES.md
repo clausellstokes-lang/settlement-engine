@@ -37,13 +37,18 @@
 | 4. the hazards | DONE (CONFIRMED): two stoppers (S1, S2), F2, F3, the table, L0 to L7 and the chair's rulings each judged |
 | 5. gates and sizes from fresh dists | DONE (CONFIRMED): the first paint, tests/build, the type gates, tests/lint whole on both trees, the register |
 | 6. the interim | SENT 10:03 UTC (stopper 1 alone at 09:49, stopper 2 alone at 09:58); a second interim at 10:34 |
-| 7. the final | SENT 11:31 UTC, with the notes at b77c301b1 |
+| 7. the final | SENT 11:31 UTC, with the notes at b77c301b1. TAKEN by the chair at 11:35 UTC: "124d DOES NOT STAND there" |
+| 8. the landed rules (the chair's asks of 09:53 and 09:58 UTC) | DONE (CONFIRMED 12:11 UTC), its own section below: the town's rename writes no name twice; it DOES rewrite a power's article form; the POWER's rename writes the new name twice in every sentence that names the power. All three the line's |
+| 9. the two headings the chair handed on (the share that is not full, then imported; L2's count) | DONE, their own sections below |
+| 10. the delta read and the second final | **WAITING for the chair's new tip.** The plan is the last section of these notes. The container and the harness are kept |
 
 **Ended after the final went, and agreeing with it (CONFIRMED 11:47 UTC; `tools/run-after-queue.sh.txt`):**
 - **The edit-corpus ratchet alone** (`tests/property/editCorpusRatchet.test.js`): 3 failed, 5 passed on the tip and on the line; the same three titles (A3, A4, A7) and the same assertion messages (`results/editCorpusRatchet-reds-*.txt`; `diff` empty). They are the line's, as the builder says.
 - **The Foundry zip's bytes** after a store rename (`tools/zz_r124d_foundry.test.js.txt`, the zip built as the builder's own test builds it; `results/foundry-tip-ae0488ccc.jsonl`): C dp-thorp-109, Gregor Weber: the full old name 20 to 0, and F2 prints, "Florentin Schneider needs Odalric Venn's seal on certain papers; Weber needs the fence's silence ...". V dp-village-98, "Old Minghao Ma": S1 prints, "Do Old Old Minghao Ma one useful favour this season, unasked." (twice). The bracket case ("... (the elder) the elder's") was NOT found in the zip by my search string: UNVERIFIED there; the PDF prints it.
 
 **If this seat is resumed:** every probe is under `tools/` as a `.txt`; copy one to `tests/domain/<name>.test.js` (the PDF one `.test.jsx`) in a scratch worktree of the tree to judge and run it by name. `tools/run-queue.sh.txt` runs the whole second half in order.
+
+**This seat's context was summarized once (about 12:00 UTC).** It re-read `COMMON-THIRTEENTH.md`, its start message and these notes before it went on, and said so to the chair.
 
 ## SET UP (CONFIRMED)
 
@@ -267,7 +272,7 @@ Examples, through the store's `renameNPC`, the new name "Odalric Venn" (C births
 - **Controls in the same run:** a power renamed "Tukaram Kapoor Company" (no article) and "Tukaram Kapoor's Men": 0 moved. The town renamed "Tukaram Kapoor Landing": 0 moved, and the town's name, mark and both config homes kept.
 - **The cause (read).** `src/domain/townRename.js :: ruleOver` shields each stored name that holds the old one, by its exact letters (`rewrite`). The generator prints a bracketed person's possessive stripped (`src/data/people/personMention.js :: qualifiedPossessives`), names that person in a goal by the bare base (`src/generators/people/goals.js :: personName`), and prints a power by its article form ("the ..." for a stored "The ..."). None of those is the stored string.
 - **Reach.** No birth: 0 plain namesakes of a bracketed person in the births read. A DM reaches the first three rows in two acts (drop the bracket from one of two same-named people, then rename that person again). Rows 2 and 3 break the chair's ruling "goals keyed to another person never move". Row 4 is the brief's own hazard, a DM-typed power name rewritten.
-- **PLAUSIBLE, not run:** the town's landed rule (point 124c) has the same hole for a power's article form.
+- **The town's landed rule (point 124c) has the same hole for a power's article form:** PLAUSIBLE when the stopper went; RUN since at the chair's ask, and CONFIRMED on the line (T2 in "THE LANDED RULES" below).
 - **My judgement:** cure it with S1.
 
 ## THE HAZARDS, ONE BY ONE (CONFIRMED unless marked; the same two probes)
@@ -324,6 +329,160 @@ Examples, through the store's `renameNPC`, the new name "Odalric Venn" (C births
 | the same ruling's principle, "the durable id says who is meant, so nothing is guessed" | RIGHT, and it reaches further than it was taken. The record holds more ids: an edge's `from` and `to`, and a goal's keyed target. In 9,620 renames no edge moved that did not hold the renamed person as an end, and no goal keyed to another person moved. So "an edge that does not hold the person, and a goal keyed to another person, never take the rule" would lose nothing in the births and would close S2's rows 1, 2, 3 and 5 by construction (row 4, the power's article form, needs the shield to know that form; a secret and the pressure sentence hold no id, so the text rule stays there) |
 | a first-paint growth of at most 1,500 B raw is signed | my own figure from fresh dists follows in step 5 |
 | L2 as the chair words it ("moves BOTH people's sentences") | true of the AI copy only, and there on the line too. In the record no sentence moves; both name keys do |
+
+## THE LANDED RULES: THE TOWN's RENAME AND THE POWER's, ON THE LINE (the chair's asks of 09:53 and 09:58 UTC; CONFIRMED 12:11 UTC)
+
+**The asks.** 09:53: does the LINE's town rename, or a power's rename, have S1's class ("Ford" to "Old Ford")? 09:58: does the LANDED town rule (`renameTownInRecord`, on b340f50a0) rewrite a power's article form, or double a name when the new town name holds the old?
+
+**The answers.** The town's rename writes no name twice. It DOES rewrite a power's article form. The POWER's rename writes the new name twice, in every sentence that names the power. Each is the line's: the tip ae0488ccc is equal to the line row for row on all three (680 of 680 rows), so 124d neither makes nor mends them.
+
+**How run.** `tools/zz_r124d_landed.test.js.txt` (probe 12), on the line's own worktree (`/home/user/line`, b340f50a0, its own `npm ci`) and on the tip's.
+- Every rename is the composed store's own action: `renameSettlement(saveId, name)`, `renameFaction(index, name)`, `renameNPC(index, name)`. Only `lib/saves.js` is stubbed, by a plain stub.
+- Each act starts from a fresh `hydrateFromSave` of the born record, under its own save id, and waits for the AI copy's queue.
+- **The sample, and why:** every 30th row of each plan (rows 0, 30, ... 870: five towns of each size, 60 towns). The questions are of class (does it happen at all, and where), not of rate. The powers taken are the two a town's sentences name most.
+- Rows: `results/landed-line-b340f50a0.jsonl` and `results/landed-tip-ae0488ccc.jsonl` (684 each). Sums: `tools/analyze-landed.mjs.txt`, in `results/landed-analysis.json`.
+- The store holds four rename actions (`renameSettlement`, `renameFaction`, `renameNPC`, `renameCampaign`; read). The first three are run here and in the measure. The campaign's own name is NOT run.
+
+| | the acts | the line b340f50a0 (the tip is equal) |
+|---|---|---|
+| **T1** the TOWN renamed to a name that holds the old ("Old T", "T II", "New T"), and back | 60 towns, 180 renames; 132 leaves outside the name keys hold the town's name at birth | a name written twice: **0**. The AI copy (a planted line): 0. The rename back byte for byte: 180 of 180, once the three things a town's rename keeps for good are set aside (the owner's mark, `config.customName`, `_config.customName`) |
+| **T2** a power the DM named "The T Company" (`renameFaction`), then the town renamed "Quillmarsh" (`renameSettlement`) | 60 towns, 100 acts | the power's article form stands in a home the town's rule walks in 4 acts, and is **REWRITTEN in 4 of 4** (`pressureSentence`). The power's stored name is kept, 100 of 100 |
+| **T3** a POWER renamed to a name that holds the old ("Old P", "P II", "P of T", "The P"), and back | 60 towns, 100 powers, 400 renames, every one `changed` | **a name written twice in 336 of 400 renames, 4,492 leaves** (0 at birth). The rename back is not byte for byte in 90 |
+| **T4** a typed line, a share that is not full, the import, the importer's rename | 1 town, 8 acts | under "FOR THE LEAK CURE's ARRIVAL" below |
+
+### T1. The town's rename does not have S1's class (HOLDS)
+
+- Example: Linyuan renamed "Old Linyuan". The AI line reads "Old Linyuan sits where the road bends. In Old Linyuan's market the talk is of rain."
+- Why it holds where the person's rule at ae0488ccc does not (read): `townRename.js :: renameTownInRecord` applies ONE rule ONCE to each home. S1 comes from two rules run in sequence over one text.
+
+### T2. The landed town rule rewrites a power's article form (CONFIRMED; a fault of the line; the twin of S2's fourth row)
+
+**One town, the acts and the leaf.** C dp-town-0 (Xiaxian), opened as a draft.
+1. `renameFaction(i, "The Xiaxian Company")` on the born power "Town Council": `changed`.
+2. `renameSettlement(saveId, "Quillmarsh")`.
+3. `pressureSentence` now reads: "Every season brings more households to Quillmarsh and no more work. The newcomers camp where they can, and **the Quillmarsh Company** is counting heads it has no plan for."
+4. The power is still "The Xiaxian Company" (`powerStructure.factions[].faction`), and the sentences in its own homes still say "the Xiaxian Company". So one power now has two names on one page.
+
+- **The other three:** V dp-town-0 (Nahrganj, "Town Council"), the same sentence. V dp-town-90 (Weiqiao, "Feudal Appointee"): "Quillmarsh is poor; the Quillmarsh Company decides who goes without, and is resented for it." V dp-town-120 (Satyapura, "Merchant oligarchy"): "... Neither side will back down and the Quillmarsh Company is avoiding the question."
+- **The cause (read).** `townRename.js :: ruleOver` shields a stored name that holds the old one by its exact letters, "The Xiaxian Company". Inside a sentence the generator prints a power with a small article, "the Xiaxian Company" (`data/people/powerSentenceName.js :: powerNameWithArticle`). The mask does not match it.
+- **Reach: narrow.** It needs a power whose stored name begins "The" and holds the town's name. None of the 100 powers taken here is born so (26 distinct names, none with an article), so here it is the DM's own naming. Whether any born power of the corpora is named so was NOT counted. And it needs a sentence of the TOWN's that names that power: the pressure sentence, in 4 of the 60 towns. The 818 other leaves that hold the form did not move: they are outside the homes the town's rule walks (read: `TOWN_NAME_SENTENCE_KEYS`, `TOWN_NAME_LIVED_KEYS`, `TOWN_NAME_CRISIS_KEYS`).
+- **The AI copy:** the town's rename left "The T Company" alone there, 100 of 100.
+- **My judgement:** a fault, small, and S2's fourth row over again. The shield must know a power's article form. If S2's cure is made in the shared `ruleOver`, this closes with it: to check on the new tip.
+
+### T3. The power's rename writes the new name twice (CONFIRMED; a fault of the line, and NOT point 124's)
+
+**One town, the acts and the leaf.** C dp-hamlet-0 (Beloin), the born power "Elder Council", `npcs[].goal.short`, born "Win two more people in the Elder Council over to their side before Hristina Lebedev notices."
+
+| `renameFaction(i, ...)` | the line writes |
+|---|---|
+| "Old Elder Council" | "Win two more people in the **Old Old Elder Council** over to their side before Hristina Lebedev notices." |
+| "Elder Council II" | "... in the **Elder Council II II** over ..." |
+| "Elder Council of Beloin" | "... in the **Elder Council of Beloin of Beloin** over ..." |
+| "The Elder Council" | "... in **the The Elder Council** over ..." |
+
+**It is every sentence, not some.** On the 96 powers of the sample with a plain name (384 renames):
+- the rename changed 4,492 sentences;
+- all 4,492 held the power's article form at birth ("the P" inside a sentence, "The P" at its head);
+- all 4,492 are written twice. None was doubled without the form. None held the form and escaped.
+- 84 of the 96 powers, and the same 1,123 leaves, for each of the four shapes. For the 12 that wrote nothing twice the rename moved no sentence at all, only the bare name keys.
+
+| size | powers with a plain name | wrote the name twice | leaves, for one shape |
+|---|---|---|---|
+| thorp | 10 | 0 | 0 |
+| hamlet | 10 | 8 | 19 |
+| village | 18 | 18 | 77 |
+| town | 20 | 20 | 252 |
+| city | 18 | 18 | 308 |
+| metropolis | 20 | 20 | 467 |
+
+- **Towns:** 48 of the 60. Every village, town, city and metropolis of the sample (40 of 40), and 8 of the 10 hamlets.
+- **The homes:** `npcs[].goal.short` and `.long`, `npcs[].secret.what` and `.stakes`, `powerStructure.factionRelationships[].narrative` and `.dmNote`, `powerStructure.conflicts[].desc` and `.plotHooks[]`, `conflicts[].desc` and `.plotHooks[]`, `powerStructure.factions[].desc`, `powerStructure.recentConflict`, `pressureSentence`, `coherenceNotes[].note`.
+- **The rename back.** After "Old P", 84 of 100 do not come back: 1,123 leaves keep "the Old P" ("Win two more people in the Old Elder Council over ...", the power being "Elder Council" again). The three other shapes come back, but for the roster case below.
+- **The AI copy** (a planted line, "Trade in T runs through the P."): "The P" writes "the The P" in 100 of 100. The three other shapes: 0. The AI copy's power rename is a plain substitution that does not know the article.
+- **A second form of the same class** (2 towns, 6 renames). C dp-city-60 (Zhongxian) and V dp-city-60: the born power "Military/Guard" renamed "Military/Guard II" (or "of T", or "The ...") and back. The tension's party roster, `history.currentTensions[].factions[]`, read "Military/Guard" at birth and reads **"The Guard/Guard"** after. That is a roster entry, not a sentence.
+
+**The cause (READ; the rows fit it leaf for leaf).** `src/domain/factionRename.js :: substituteName` (lines 683 to 698 on the line) runs up to four substitutions in sequence over one text: "the <old body>" to "the <new body>"; the same at a sentence's head; then the whole stored name; then the old name's said form. Each later pass reads what an earlier one wrote.
+- "the Elder Council" becomes "the Old Elder Council", and the whole-name pass then finds "Elder Council" inside it.
+- For "The Elder Council" the two bodies are equal, so the article passes are skipped, and the whole-name pass writes "The Elder Council" after the sentence's own "the".
+- On the way back from "Military/Guard II", the last pass looks for that name's said form, "Military", and finds it inside the "Military/Guard" the pass before it wrote.
+- The article passes came with e8304992a (NAMES-1, 2026-11-20, "a power's article in goals"), which is on the line. Before it a sentence named a power with no article. READ; not run on that commit's parent.
+
+- **PLAUSIBLE, not run:** the roster case going forward (a born "Military/Guard" renamed "The Guard of T" would write "The Guard of T of T" where the whole label stood). The experiment: that one rename in probe 12, with the marker " of T of T" searched in the roster.
+- **Reach.** Any DM who adds a word to a power's name: a title, a number, "of <town>", or "The". From a village up, every town of the sample.
+- **My judgement:** a fault to cure, in its own unit, and larger than T2. It is S1's class on a rename the product has already landed, and the commonest change of a power's name reaches it. 124d need not wait on it: the person's cascade does not call `substituteName` (read at the tip: no call inside `applyNpcRenameToSettlement`). One thing the two cures share: "one pass over one text" is the rule both need.
+
+## FOR THE LEAK CURE's ARRIVAL: A SHARE THAT IS NOT FULL, THEN IMPORTED (the chair's ruling K12-S3; CONFIRMED 12:11 UTC)
+
+The chair ruled that this road is not 124d's, and asked for the exact acts and one town under this heading. Probe 12's T4 (the same road as probe 5's row O, with one typed line that names the town and a person). Rows: the four `"q":"T4"` lines of each `results/landed-*.jsonl`.
+
+**One town, the exact acts.** V dp-village-99 (Kamalaabad), opened in the store as a draft.
+1. The DM types a line: `applyUserEditAction('settlement', -1, 'pressureSentence', "Kamalaabad is mine, and so is Tukaram Kapoor, says the DM.")`. The record now holds the typed sentence and its ledger row, `_userEdits.pressureSentence`.
+2. The share: `src/domain/display/publicSafe.js :: toPublicSafe(record, { full })`, not full and full.
+3. The import: the scrub chain of `src/store/galleryImportSettlement.js`, as it stands there: `scrubGalleryImportOwnerMark(scrubImportedEditState(scrubGalleryImportLivingContent(scrubImportedTreasury(normalizeSettlement({ ...src, neighbourNetwork: [], neighborRelationship: null, interSettlementRelationships: [], _seed: undefined, config: scrubImportedConfig(src.config), importedFrom })))))`.
+4. The importer opens the copy as a draft and renames: `renameSettlement(saveId, "Quillmarsh")`, or `renameNPC(i, "Odalric Venn")`.
+
+| the share | the copy carries the typed sentence / its ledger | the importer renames the TOWN | the importer renames the PERSON |
+|---|---|---|---|
+| not full | yes / **NO** | the line and the tip: **REWRITTEN**, "Quillmarsh is mine, and so is Tukaram Kapoor, says the DM." | the line: kept (it moves no sentence for a person). The tip: **REWRITTEN**, "Kamalaabad is mine, and so is Odalric Venn, says the DM." |
+| full | yes / yes | kept as typed, on both | kept as typed, on both |
+
+- **So the road is the LINE's too**, by the town's rename as landed (point 124c). 124d adds the person's.
+- **The cause.** The projection that is not full carries the typed words and drops the ledger that marks them typed. The copy cannot tell typed from generated, so the rule's "an edited field never moves" has nothing to read.
+- **Not run:** the share as the server builds it (this is the client's `toPublicSafe`); the map's import (`galleryImportMap.js`); a power's rename by the importer.
+- **For the chair to rule.** In the copy the words are another DM's, not the importer's. Whether the owner's rule ("never rewritten, on any path") follows a DM's words into another DM's copy is the chair's.
+- **My judgement.** What the copy lacks is only the MARK that the line was typed. A projection that carried the mark would let the importer's rename leave the line alone, as the full share's copy does (the last row of the table). The other cure by reading, to share the engine's sentence in place of the typed one, would undo the DM's edit on the public page, which a DM would see. I have NOT read why the ledger is left out of the share that is not full; if the reason is that the engine's original is private, the mark alone tells a reader nothing but "this line was typed".
+
+## FOR THE IDS POINT: TWO PEOPLE OF ONE NAME (the builder's L2; the chair's message of 11:35 UTC asked for my count)
+
+Every row CONFIRMED by a run of this seat; the file is named in each.
+
+| what | the count |
+|---|---|
+| two people of one stored name AT BIRTH | **0 in 1,800 births** (C 0, V 0; `results/births-*.jsonl`). The generator tells same-named people apart with a bracket |
+| people whose stored name ends in a bracket at birth (the generator's way of telling one base apart) | C: 126 people in 61 of 900 towns, 67 bases. V: 137 people in 67 of 900 towns, 73 bases. About one town in 14 (`results/measure-*.jsonl`). There a DM who strips the brackets of two such people makes two people of one name |
+| a plain person beside a bracketed namesake at birth | 1 (V dp-city-143, "Rong Xu" beside "Rong Xu (the lady)") |
+| the store takes a rename INTO a name another person holds | 3 of 3 tried, on the line and at the tip (V dp-village-99: probe 4's row A, probe 8's rows T and U). `renameNpcImpl` refuses an empty name, the same name and a canon town, and nothing else (read) |
+| after it, a rename of either person | BOTH name keys and every join move, on the line and at the tip. No sentence moves in the record. Renaming "the other" back moves both again. No act of the product parts the two |
+| the AI copy | both people's sentences move, on the line and at the tip: "Gopal Banerjee rules. Gopal Banerjee mills.", then "Third Person rules. Third Person mills." |
+
+**The acts** (V dp-village-99, Kamalaabad; `results/hazards-{tip,line}-*.jsonl` row A, `results/hazards3-{tip,line}-*.jsonl` rows T and U):
+1. `renameNPC(i("Tukaram Kapoor"), "Gopal Banerjee")`: `true`. The names now hold "Gopal Banerjee" twice. 5 keys moved, 0 sentences; the 10 sentences that named Tukaram Kapoor still do.
+2. `renameNPC(i, "Third Person")` on either: `true`. BOTH are now "Third Person".
+3. `renameNPC(i, "Gopal Banerjee")`: both again.
+- The same with a bracketed name (two people named "X (the role)", one renamed): both keys move, 0 sentences, and the stripped possessive stays 3 of 3.
+
+- **Not found:** a refusal of a held name on the edit road. The screens reach the action through `store/editSlice.js :: CASCADE_WRITERS` (`'npc:name'` to `renameNPC`); a search of `src/components` and that road for such a check found none. Not exhaustive: the components were not driven.
+- **What the ids already give** (the measure, 9,620 renames): no edge moved that did not hold the renamed person as an end (`from`, `to`), and none of 369,484 goals keyed to another person moved. So a join by id would lose nothing in the births.
+
+## THE CHAIR's MESSAGES AFTER THE STOPPERS (five, read together at 11:52 UTC), AND WHAT EACH LEFT OWED
+
+| UTC | what the chair ruled or asked | state at this seat |
+|---|---|---|
+| 09:53 | S1 ruled CURE (K12-S1). Asked: does the line's town rename, or a power's, have the same class | ANSWERED: the town's no, the power's YES (T1, T3 above) |
+| 09:58 | S2 ruled CURE (K12-S2). Asked as a run: does the landed town rule rewrite a power's article form, or double a name | ANSWERED: the article form YES (T2), a doubled name no (T1) |
+| 10:07 (K12-S3) | the later mention (F2) CURE; L0's count and L2's attribution corrected in the TIP; the two unnamed cases NAMED LIMITS; the share that is not full is not 124d's, routed to the leak cure's arrival | the acts and one town are under that heading above |
+| 10:35 (K12-S4) | F3 NAMED, its own point 124f. The five test holes close with the cures. A rename to a held name and back is CURED, re-ruled: where the NEW name is one any other stored entity holds (person, house, power, town, in any printed form), the sentence cascade does not run for that rename, as on the line, and the rename back is byte for byte; the remainder is the named limit, with its count. "Judge that rule when the tip comes: if not moving the sentences there is itself a fault a DM would see, say so" | OWED on the new tip (the delta read, below) |
+| 11:35 | the FINAL is taken: 124d does not stand at ae0488ccc. L2 its own unit for the ids point, with my count. Keep the container and the harness; the new tip comes for a delta read and a second final | L2's count is above. WAITING for the tip |
+
+## THE DELTA READ ON THE NEW TIP (owed; written before the tip came, so a resumed seat can run it)
+
+**The chair's words:** "every S and F item re-attacked as you ran it, your survivors re-planted, the measure re-taken on your sample."
+
+**Set up.** A scratch worktree of the new tip beside the others, its own `npm ci`. Ancestry first: the old tip and the line as it then is must both be ancestors, or say what is not. Then the diff against ae0488ccc, every `src` hunk read whole.
+
+| what | the probe (under `tools/`) | what it must show to stand |
+|---|---|---|
+| S1 | `zz_r124d_contains` | 0 wrong sentences in the 36 renames (14 at ae0488ccc), and every one back byte for byte (8 not) |
+| S2, its five rows | `zz_r124d_hazards` row D, `zz_r124d_hazards2` rows Q, `zz_r124d_hazards3` row M | the other man's possessive, the goals keyed to another, the power's article form and the other man's later mention all unmoved |
+| F2 | `zz_r124d_measure` (the later mention's two columns) | 637 to 0, or the chair's named remainder with its count |
+| F3 | `zz_r124d_lived` | NAMED by the chair (point 124f): the same counts are expected; say if they moved |
+| the held name, re-ruled (K12-S4) | `zz_r124d_hazards` rows A and B; and a NEW count: every bracketed person of both corpora (126 and 137) renamed to its bare base | the rename back byte for byte. THE RULE ITSELF TO JUDGE: a DM who drops a bracket ("Masao Deng (the warehouse factor)" to "Masao Deng", beside "Masao Deng (the brewer)") is renaming INTO a printed form of another stored name. If the cascade does not run there, the sentences keep the bracketed name the DM just removed, in homes the DM cannot edit: count them, in how many towns, and say whether a DM would see it |
+| the typed words on every road | `zz_r124d_measure` (the DM's lines), `zz_r124d_hazards2` rows O and P, `zz_r124d_landed` T4 | 4,617 of 4,617 kept; the share's rows as the chair then rules them |
+| the landed rules | `zz_r124d_landed` T1 to T3 | T2 closed if S2's cure is in the shared `ruleOver`; T3 is the line's own unit |
+| my surviving mutants | `mutants.py.txt`: R2, R9, R10, R11, R15, R16, re-planted on the new text | each RED (the five test holes closed) |
+| the builder's mutants, and each new cure's | the builder's list on its branch, re-planted | each RED; and each cure shown red first on ae0488ccc |
+| the measure | `run-measure.sh.txt` with the two `run-*-rest.sh.txt` (the metropolises one town to a process) | the table of step 3 again, on the same sample |
+| the births, the first paint, `tests/build`, `tests/lint`, the type gates | `run-births.sh.txt`, `run-dists.sh.txt`, `run-queue.sh.txt` | 1,800 of 1,800 births equal; the growth inside what the chair signed; the line's reds and no other |
 
 ## NOT CHECKED BY THIS SEAT
 

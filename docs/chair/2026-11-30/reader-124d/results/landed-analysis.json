@@ -1,0 +1,374 @@
+{
+ "landed-line-b340f50a0.jsonl": {
+  "T1": {
+   "towns": 60,
+   "renames": 180,
+   "sentencesHoldingTheTownAtBirth": 132,
+   "wroteTwice": 0,
+   "aiTwice": 0,
+   "backNotEqual": 0
+  },
+  "T2": {
+   "towns": 60,
+   "acts": 100,
+   "powerRenameChanged": 100,
+   "actsWithTheArticleFormInALeaf": 86,
+   "leavesWithTheArticleForm": 822,
+   "actsWithItInTheTownsSentenceHomes": 4,
+   "actsRewritten": 4,
+   "leavesRewritten": 4,
+   "pathsRewritten": [
+    ".pressureSentence"
+   ],
+   "powerKeptItsName": 100,
+   "aiTheTheAfterThePowerRename": 100,
+   "aiRewrittenByTheTownRename": 0,
+   "examples": [
+    {
+     "town": "C dp-town-0 (Xiaxian)",
+     "power": "Town Council",
+     "leaf": ".pressureSentence: Every season brings more households to Quillmarsh and no more work. The newcomers camp where they can, and the Quillmarsh Company is counting heads it has no plan for.",
+     "powerNow": "The Xiaxian Company"
+    },
+    {
+     "town": "V dp-town-0 (Nahrganj)",
+     "power": "Town Council",
+     "leaf": ".pressureSentence: Every season brings more households to Quillmarsh and no more work. The newcomers camp where they can, and the Quillmarsh Company is counting heads it has no plan for.",
+     "powerNow": "The Nahrganj Company"
+    },
+    {
+     "town": "V dp-town-90 (Weiqiao)",
+     "power": "Feudal Appointee",
+     "leaf": ".pressureSentence: Quillmarsh is poor; the Quillmarsh Company decides who goes without, and is resented for it.",
+     "powerNow": "The Weiqiao Company"
+    },
+    {
+     "town": "V dp-town-120 (Satyapura)",
+     "power": "Merchant oligarchy",
+     "leaf": ".pressureSentence: Two rival guilds are contesting control of the main trade route. Neither side will back down and the Quillmarsh Company is avoiding the question.",
+     "powerNow": "The Satyapura Company"
+    }
+   ]
+  },
+  "T4": [
+   {
+    "town": "V dp-village-99 (Kamalaabad)",
+    "shareFull": false,
+    "act": "the importer renames the town",
+    "carriedTheTypedSentence": true,
+    "carriedItsLedger": false,
+    "typed": "Kamalaabad is mine, and so is Tukaram Kapoor, says the DM.",
+    "after": "Quillmarsh is mine, and so is Tukaram Kapoor, says the DM.",
+    "typedKept": false
+   },
+   {
+    "town": "V dp-village-99 (Kamalaabad)",
+    "shareFull": false,
+    "act": "the importer renames the person",
+    "carriedTheTypedSentence": true,
+    "carriedItsLedger": false,
+    "typed": "Kamalaabad is mine, and so is Tukaram Kapoor, says the DM.",
+    "after": "Kamalaabad is mine, and so is Tukaram Kapoor, says the DM.",
+    "typedKept": true
+   },
+   {
+    "town": "V dp-village-99 (Kamalaabad)",
+    "shareFull": true,
+    "act": "the importer renames the town",
+    "carriedTheTypedSentence": true,
+    "carriedItsLedger": true,
+    "typed": "Kamalaabad is mine, and so is Tukaram Kapoor, says the DM.",
+    "after": "Kamalaabad is mine, and so is Tukaram Kapoor, says the DM.",
+    "typedKept": true
+   },
+   {
+    "town": "V dp-village-99 (Kamalaabad)",
+    "shareFull": true,
+    "act": "the importer renames the person",
+    "carriedTheTypedSentence": true,
+    "carriedItsLedger": true,
+    "typed": "Kamalaabad is mine, and so is Tukaram Kapoor, says the DM.",
+    "after": "Kamalaabad is mine, and so is Tukaram Kapoor, says the DM.",
+    "typedKept": true
+   }
+  ],
+  "T3": {
+   "towns": 60,
+   "powers": 100,
+   "renames": 400,
+   "changed": 400,
+   "twiceAtBirth": 0,
+   "wroteTwice": 336,
+   "leavesTwice": 4492,
+   "byShape": {
+    "Old <P>": {
+     "renames": 100,
+     "wroteTwice": 84,
+     "leavesTwice": 1123,
+     "aiTwice": 0,
+     "backNotEqual": 84,
+     "backLeaves": 1123
+    },
+    "<P> II": {
+     "renames": 100,
+     "wroteTwice": 84,
+     "leavesTwice": 1123,
+     "aiTwice": 0,
+     "backNotEqual": 2,
+     "backLeaves": 2
+    },
+    "<P> of <T>": {
+     "renames": 100,
+     "wroteTwice": 84,
+     "leavesTwice": 1123,
+     "aiTwice": 0,
+     "backNotEqual": 2,
+     "backLeaves": 2
+    },
+    "The <P>": {
+     "renames": 100,
+     "wroteTwice": 84,
+     "leavesTwice": 1123,
+     "aiTwice": 100,
+     "backNotEqual": 2,
+     "backLeaves": 2
+    }
+   },
+   "homes": [
+    ".powerStructure.factionRelationships[].narrative",
+    ".npcs[].goal.short",
+    ".npcs[].goal.long",
+    ".powerStructure.conflicts[].desc",
+    ".conflicts[].desc",
+    ".powerStructure.factions[].desc",
+    ".powerStructure.recentConflict",
+    ".powerStructure.factionRelationships[].dmNote",
+    ".npcs[].secret.stakes",
+    ".pressureSentence",
+    ".npcs[].secret.what",
+    ".powerStructure.conflicts[].plotHooks[]",
+    ".conflicts[].plotHooks[]",
+    ".coherenceNotes[].note"
+   ],
+   "theCauseOnPlainNames": {
+    "renames": 384,
+    "powers": 96,
+    "changedSentences": 4492,
+    "heldTheArticleForm": 4492,
+    "doubledAndHeldIt": 4492,
+    "doubledAndDidNot": 0,
+    "heldItAndNotDoubled": 0,
+    "writtenTwice": 4492
+   },
+   "theOtherNames": {
+    "renames": 16,
+    "powers": 4,
+    "changedSentences": 112,
+    "heldTheArticleForm": 112,
+    "doubledAndHeldIt": 0,
+    "doubledAndDidNot": 0,
+    "heldItAndNotDoubled": 112,
+    "writtenTwice": 0,
+    "names": [
+     "Military/Guard"
+    ]
+   },
+   "backNotEqualNotOld": [
+    "C dp-city-60 Military/Guard | <P> II | .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard",
+    "C dp-city-60 Military/Guard | <P> of <T> | .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard",
+    "C dp-city-60 Military/Guard | The <P> | .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard",
+    "V dp-city-60 Military/Guard | <P> II | .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard",
+    "V dp-city-60 Military/Guard | <P> of <T> | .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard",
+    "V dp-city-60 Military/Guard | The <P> | .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard"
+   ]
+  }
+ },
+ "landed-tip-ae0488ccc.jsonl": {
+  "T1": {
+   "towns": 60,
+   "renames": 180,
+   "sentencesHoldingTheTownAtBirth": 132,
+   "wroteTwice": 0,
+   "aiTwice": 0,
+   "backNotEqual": 0
+  },
+  "T2": {
+   "towns": 60,
+   "acts": 100,
+   "powerRenameChanged": 100,
+   "actsWithTheArticleFormInALeaf": 86,
+   "leavesWithTheArticleForm": 822,
+   "actsWithItInTheTownsSentenceHomes": 4,
+   "actsRewritten": 4,
+   "leavesRewritten": 4,
+   "pathsRewritten": [
+    ".pressureSentence"
+   ],
+   "powerKeptItsName": 100,
+   "aiTheTheAfterThePowerRename": 100,
+   "aiRewrittenByTheTownRename": 0,
+   "examples": [
+    {
+     "town": "C dp-town-0 (Xiaxian)",
+     "power": "Town Council",
+     "leaf": ".pressureSentence: Every season brings more households to Quillmarsh and no more work. The newcomers camp where they can, and the Quillmarsh Company is counting heads it has no plan for.",
+     "powerNow": "The Xiaxian Company"
+    },
+    {
+     "town": "V dp-town-0 (Nahrganj)",
+     "power": "Town Council",
+     "leaf": ".pressureSentence: Every season brings more households to Quillmarsh and no more work. The newcomers camp where they can, and the Quillmarsh Company is counting heads it has no plan for.",
+     "powerNow": "The Nahrganj Company"
+    },
+    {
+     "town": "V dp-town-90 (Weiqiao)",
+     "power": "Feudal Appointee",
+     "leaf": ".pressureSentence: Quillmarsh is poor; the Quillmarsh Company decides who goes without, and is resented for it.",
+     "powerNow": "The Weiqiao Company"
+    },
+    {
+     "town": "V dp-town-120 (Satyapura)",
+     "power": "Merchant oligarchy",
+     "leaf": ".pressureSentence: Two rival guilds are contesting control of the main trade route. Neither side will back down and the Quillmarsh Company is avoiding the question.",
+     "powerNow": "The Satyapura Company"
+    }
+   ]
+  },
+  "T4": [
+   {
+    "town": "V dp-village-99 (Kamalaabad)",
+    "shareFull": false,
+    "act": "the importer renames the town",
+    "carriedTheTypedSentence": true,
+    "carriedItsLedger": false,
+    "typed": "Kamalaabad is mine, and so is Tukaram Kapoor, says the DM.",
+    "after": "Quillmarsh is mine, and so is Tukaram Kapoor, says the DM.",
+    "typedKept": false
+   },
+   {
+    "town": "V dp-village-99 (Kamalaabad)",
+    "shareFull": false,
+    "act": "the importer renames the person",
+    "carriedTheTypedSentence": true,
+    "carriedItsLedger": false,
+    "typed": "Kamalaabad is mine, and so is Tukaram Kapoor, says the DM.",
+    "after": "Kamalaabad is mine, and so is Odalric Venn, says the DM.",
+    "typedKept": false
+   },
+   {
+    "town": "V dp-village-99 (Kamalaabad)",
+    "shareFull": true,
+    "act": "the importer renames the town",
+    "carriedTheTypedSentence": true,
+    "carriedItsLedger": true,
+    "typed": "Kamalaabad is mine, and so is Tukaram Kapoor, says the DM.",
+    "after": "Kamalaabad is mine, and so is Tukaram Kapoor, says the DM.",
+    "typedKept": true
+   },
+   {
+    "town": "V dp-village-99 (Kamalaabad)",
+    "shareFull": true,
+    "act": "the importer renames the person",
+    "carriedTheTypedSentence": true,
+    "carriedItsLedger": true,
+    "typed": "Kamalaabad is mine, and so is Tukaram Kapoor, says the DM.",
+    "after": "Kamalaabad is mine, and so is Tukaram Kapoor, says the DM.",
+    "typedKept": true
+   }
+  ],
+  "T3": {
+   "towns": 60,
+   "powers": 100,
+   "renames": 400,
+   "changed": 400,
+   "twiceAtBirth": 0,
+   "wroteTwice": 336,
+   "leavesTwice": 4492,
+   "byShape": {
+    "Old <P>": {
+     "renames": 100,
+     "wroteTwice": 84,
+     "leavesTwice": 1123,
+     "aiTwice": 0,
+     "backNotEqual": 84,
+     "backLeaves": 1123
+    },
+    "<P> II": {
+     "renames": 100,
+     "wroteTwice": 84,
+     "leavesTwice": 1123,
+     "aiTwice": 0,
+     "backNotEqual": 2,
+     "backLeaves": 2
+    },
+    "<P> of <T>": {
+     "renames": 100,
+     "wroteTwice": 84,
+     "leavesTwice": 1123,
+     "aiTwice": 0,
+     "backNotEqual": 2,
+     "backLeaves": 2
+    },
+    "The <P>": {
+     "renames": 100,
+     "wroteTwice": 84,
+     "leavesTwice": 1123,
+     "aiTwice": 100,
+     "backNotEqual": 2,
+     "backLeaves": 2
+    }
+   },
+   "homes": [
+    ".powerStructure.factionRelationships[].narrative",
+    ".npcs[].goal.short",
+    ".npcs[].goal.long",
+    ".powerStructure.conflicts[].desc",
+    ".conflicts[].desc",
+    ".powerStructure.factions[].desc",
+    ".powerStructure.recentConflict",
+    ".powerStructure.factionRelationships[].dmNote",
+    ".npcs[].secret.stakes",
+    ".pressureSentence",
+    ".npcs[].secret.what",
+    ".powerStructure.conflicts[].plotHooks[]",
+    ".conflicts[].plotHooks[]",
+    ".coherenceNotes[].note"
+   ],
+   "theCauseOnPlainNames": {
+    "renames": 384,
+    "powers": 96,
+    "changedSentences": 4492,
+    "heldTheArticleForm": 4492,
+    "doubledAndHeldIt": 4492,
+    "doubledAndDidNot": 0,
+    "heldItAndNotDoubled": 0,
+    "writtenTwice": 4492
+   },
+   "theOtherNames": {
+    "renames": 16,
+    "powers": 4,
+    "changedSentences": 112,
+    "heldTheArticleForm": 112,
+    "doubledAndHeldIt": 0,
+    "doubledAndDidNot": 0,
+    "heldItAndNotDoubled": 112,
+    "writtenTwice": 0,
+    "names": [
+     "Military/Guard"
+    ]
+   },
+   "backNotEqualNotOld": [
+    "C dp-city-60 Military/Guard | <P> II | .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard",
+    "C dp-city-60 Military/Guard | <P> of <T> | .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard",
+    "C dp-city-60 Military/Guard | The <P> | .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard",
+    "V dp-city-60 Military/Guard | <P> II | .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard",
+    "V dp-city-60 Military/Guard | <P> of <T> | .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard",
+    "V dp-city-60 Military/Guard | The <P> | .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard"
+   ]
+  }
+ },
+ "theTwoFilesRowForRowT1toT3": {
+  "rows": 680,
+  "equal": 680
+ }
+}

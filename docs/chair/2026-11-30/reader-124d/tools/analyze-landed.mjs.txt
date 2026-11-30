@@ -1,0 +1,23 @@
+// READER 124d: the sums of probe 12 (tools/zz_r124d_landed.test.js.txt). node analyze-landed.mjs <rows.jsonl> [<other rows.jsonl>]
+import { readFileSync } from 'node:fs';
+const load = (f) => readFileSync(f, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+const sum = (R, k) => R.reduce((a, r) => a + (r[k] || 0), 0);
+const out = {};
+for (const f of process.argv.slice(2)) {
+  const R = load(f); const T1 = R.filter((r) => r.q === 'T1'); const T2 = R.filter((r) => r.q === 'T2'); const T3 = R.filter((r) => r.q === 'T3');
+  const towns = (X) => new Set(X.map((r) => `${r.K} ${r.seed}`)).size;
+  const byShape = {};
+  for (const r of T3) { const b = byShape[r.shape] = byShape[r.shape] || { renames: 0, wroteTwice: 0, leavesTwice: 0, aiTwice: 0, backNotEqual: 0, backLeaves: 0 }; b.renames += 1; if (r.writtenTwice > 0) b.wroteTwice += 1; b.leavesTwice += r.writtenTwice; if (r.aiTwice) b.aiTwice += 1; if (r.backLeavesDiffering > 0) b.backNotEqual += 1; b.backLeaves += r.backLeavesDiffering; }
+  const plain = T3.filter((r) => r.plainName); const other = T3.filter((r) => !r.plainName);
+  const cause = (X) => ({ renames: X.length, powers: new Set(X.map((r) => `${r.K} ${r.seed} ${r.power}`)).size, changedSentences: sum(X, 'changedSentences'), heldTheArticleForm: sum(X, 'heldTheArticleForm'), doubledAndHeldIt: sum(X, 'doubledAndHeldIt'), doubledAndDidNot: sum(X, 'doubledAndDidNot'), heldItAndNotDoubled: sum(X, 'heldItAndNotDoubled'), writtenTwice: sum(X, 'writtenTwice') });
+  const paths = {}; for (const r of T3) for (const p of r.twicePaths) paths[p] = (paths[p] || 0) + 1;
+  out[f.split('/').pop()] = {
+    T1: { towns: towns(T1), renames: T1.length, sentencesHoldingTheTownAtBirth: sum(T1.filter((r) => r.shape === 'Old <T>'), 'sentencesHoldingTheTown'), wroteTwice: T1.filter((r) => r.writtenTwice > 0).length, aiTwice: T1.filter((r) => r.aiTwice).length, backNotEqual: T1.filter((r) => r.backLeavesDiffering > 0).length },
+    T2: { towns: towns(T2), acts: T2.length, powerRenameChanged: T2.filter((r) => r.renameFactionChanged).length, actsWithTheArticleFormInALeaf: T2.filter((r) => r.leavesWithTheArticleForm > 0).length, leavesWithTheArticleForm: sum(T2, 'leavesWithTheArticleForm'), actsWithItInTheTownsSentenceHomes: T2.filter((r) => r.ofThemInTheTownsSentenceHomes > 0).length, actsRewritten: T2.filter((r) => r.powerNameRewrittenInSentences > 0).length, leavesRewritten: sum(T2, 'powerNameRewrittenInSentences'), pathsRewritten: [...new Set(T2.flatMap((r) => r.wrongPaths))], powerKeptItsName: T2.filter((r) => r.powerNow === `The ${r.town} Company`).length, aiTheTheAfterThePowerRename: T2.filter((r) => String(r.aiAfterThePowerRename).includes('the The ')).length, aiRewrittenByTheTownRename: T2.filter((r) => String(r.aiAfterTheTownRename).includes('Quillmarsh Company')).length, examples: T2.filter((r) => r.powerNameRewrittenInSentences > 0).map((r) => ({ town: `${r.K} ${r.seed} (${r.town})`, power: r.power, leaf: r.wrongEx[0], powerNow: r.powerNow })) },
+    T4: R.filter((r) => r.q === 'T4').map((r) => ({ town: `${r.K} ${r.seed} (${r.town})`, shareFull: r.shareFull, act: r.act, carriedTheTypedSentence: r.carried.theTypedSentence, carriedItsLedger: r.carried.itsLedger, typed: r.typed, after: r.after, typedKept: r.typedKept })),
+    T3: { towns: towns(T3), powers: new Set(T3.map((r) => `${r.K} ${r.seed} ${r.power}`)).size, renames: T3.length, changed: T3.filter((r) => r.changed).length, twiceAtBirth: sum(T3, 'hadTwiceAtBirth'), wroteTwice: T3.filter((r) => r.writtenTwice > 0).length, leavesTwice: sum(T3, 'writtenTwice'), byShape, homes: Object.entries(paths).sort((a, b) => b[1] - a[1]).map(([p]) => p), theCauseOnPlainNames: cause(plain), theOtherNames: { ...cause(other), names: [...new Set(other.map((r) => r.power))] }, backNotEqualNotOld: T3.filter((r) => r.backLeavesDiffering > 0 && r.shape !== 'Old <P>').map((r) => `${r.K} ${r.seed} ${r.power} | ${r.shape} | ${r.backEx[0]}`) },
+  };
+}
+const fs = Object.keys(out);
+if (fs.length === 2) { const [a, b] = process.argv.slice(2).map(load); const key = (r) => [r.q, r.K, r.seed, r.shape || '', r.power || '', r.act || '', r.shareFull ?? ''].join('|'); const strip = (r) => JSON.stringify(r); const mb = new Map(b.map((r) => [key(r), strip(r)])); const a3 = a.filter((r) => r.q !== 'T4'); out.theTwoFilesRowForRowT1toT3 = { rows: a3.length, equal: a3.filter((r) => mb.get(key(r)) === strip(r)).length }; }
+console.log(JSON.stringify(out, null, 1));
