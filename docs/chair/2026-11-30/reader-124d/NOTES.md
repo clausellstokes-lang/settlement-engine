@@ -6,6 +6,27 @@
 - **CONFIRMED** means executed by this seat, with its rows under `results/`. **PLAUSIBLE** means read, not executed.
 - Every hour here is from `date -u` on 2026-11-30.
 
+## THE VERDICT: 124d AT ae0488ccc DOES NOT STAND
+
+**Two stoppers, both 124d's own code, both CONFIRMED through the real store, neither on the line:**
+- **S1.** A new name that holds the old one is written twice, or broken: "Old Old Minghao Ma", "Minghao Ma (the elder) the elder's side". It reaches the record, the AI copy and the PDF.
+- **S2.** The shield knows another name only by its stored letters. So a person's rename rewrites another person's stripped possessive, bare base and later mention, and a power's article form: "Odalric Venn the brewer's name", "the Odalric Venn Company".
+
+**What holds, in the builder's own terms** (1,800 births, 9,620 renames by the store's `renameNPC`): the old full name 47,627 to 2 (both shielded); the stripped possessive 127 to 0; the keyed bare base 158 to 0; 0 of 369,484 goals keyed to another person moved; 0 leaves moved outside the declared homes; the DM's lines 4,617 of 4,617 kept as typed; the rename back all but the builder's three; the births 1,800 of 1,800 equal to the line's; the shared page and the PDF print the full old name 0 times; the first paint +597 / +246 / +331 B; `tests/build` the line's 13; `tests/lint` the line's 4; the register 14 to 2; the builder's 13 mutants each red.
+
+**What the builder did not count:**
+- **F2.** The generator's later mention (the surname alone) stays: 637 of 637, in 453 of 1,800 towns. I judge: cure.
+- **F3.** On a lived town the old name stays in lived homes of the record and in the campaign's stores. I judge: name it, and build it as its own point.
+
+**To stand, in my judgement:**
+1. S1 and S2 cured, red first, a mutant each.
+2. F2 and F3 ruled by the chair.
+3. Named in the TIP: a rename to a held house's, power's or town's name and back leaves the sentences under that name (the line does not); a share that is not full, then imported, carries no ledger; a rename INTO a name another person holds moves no sentence.
+4. The five test holes closed (the mutants R2, R9, R10, R11, R15 with R16).
+5. The TIP corrected: L0 is empty; L3 and L4 say "canon world" where the code tests the town.
+
+**The builder's limits:** L1, L4, L5 and L7 a DM can live with. L6 is cured with S1. L2 is a fault, and the line's: its own point, not 124d's.
+
 ## LIVE STATE (updated at every push)
 
 | step | state |
@@ -13,12 +34,14 @@
 | 1. ancestry and the diff | DONE (CONFIRMED) |
 | 2. the builder's mutants, and my own | DONE (CONFIRMED): 13 of 13 of the builder's red; of my 15, 8 red, 1 equivalent, 6 survive (five test holes) |
 | 3. my measure through the real store | DONE (CONFIRMED): 1,800 towns, 9,620 renames |
-| 4. the hazards | DONE but for a lived town (in the queue): TWO STOPPERS (S1, S2), F2, the table, and L0 to L7 each judged |
-| 5. gates and sizes from fresh dists | IN THE QUEUE (`tools/run-queue.sh.txt`, started 10:23 UTC, one heavy run at a time): the shared page, a lived town, the births, fresh dists with tests/build, the type gates, tests/lint whole on the tip and the line |
-| 6. the interim | SENT 10:03 UTC (STOPPER 1 alone at 09:49, STOPPER 2 alone at 09:58) |
-| 7. the final | NOT SENT: it waits for the queue |
+| 4. the hazards | DONE (CONFIRMED): two stoppers (S1, S2), F2, F3, the table, L0 to L7 and the chair's rulings each judged |
+| 5. gates and sizes from fresh dists | DONE (CONFIRMED): the first paint, tests/build, the type gates, tests/lint whole on both trees, the register |
+| 6. the interim | SENT 10:03 UTC (stopper 1 alone at 09:49, stopper 2 alone at 09:58); a second interim at 10:34 |
+| 7. the final | SENT with this push |
 
-**The very next step:** read the queue's rows as each part ends (`/home/user/r124d/out/queue.progress`), write them here, push, then the final.
+**Still running when the final went (11:30 UTC), not part of the verdict:** the edit-corpus ratchet alone on the tip and on the line (the builder names its three reds as the line's), and the Foundry zip's bytes for F2 and S1 (`tools/zz_r124d_foundry.test.js.txt`). Their rows are added here when they end.
+
+**If this seat is resumed:** every probe is under `tools/` as a `.txt`; copy one to `tests/domain/<name>.test.js` (the PDF one `.test.jsx`) in a scratch worktree of the tree to judge and run it by name. `tools/run-queue.sh.txt` runs the whole second half in order.
 
 ## SET UP (CONFIRMED)
 
@@ -136,6 +159,33 @@
 | V dp-village-98, Minghao Ma, "Minghao Ma (the elder)" | | **S1:** "Daiyu Li spent seven years at Minghao Ma (the elder) the elder's side." |
 
 - The builder's claim (0 old forms on six towns) holds on the two of its six that I rendered, for the forms it counted.
+
+## STEP 5: THE GATES AND THE SIZES, FROM FRESH DISTS (CONFIRMED; the queue, 10:33 to the end)
+
+**How run.** `tools/run-queue.sh.txt`. Both scratch worktrees were made clean first (`git status --short` empty in each: my probes removed). Then, one after the other: `rm -rf dist`, `npm run build`, my own walk of the entry's static closure (`tools/firstpaint-reader.mjs.txt`) and the builder's tool beside it, `VERIFY_DIST=1 npx vitest run tests/build`. The line's worktree has its own `npm ci`.
+
+| the first paint (the entry's static closure, 8 files) | b340f50a0 | ae0488ccc | growth |
+|---|---|---|---|
+| raw | 1,205,770 | 1,206,367 | **+597 B** (inside the signed 1,500) |
+| gzip, level 9 | 384,763 | 385,009 | +246 B |
+| Brotli, quality 11 | 322,918 | 323,249 | +331 B |
+
+- The builder's three figures, to the byte. My walk and its tool agree on both trees. By file: `index` 492,374 to 487,296, `engine-core` 324,632 to 330,307, the six others equal in raw bytes (`results/first-paint-*.txt`).
+- The generation worker bundle: 2,746,240 to 2,745,443 B, as the builder says.
+
+| gate | the line b340f50a0 | the tip ae0488ccc |
+|---|---|---|
+| `npm run build` | exit 0 | exit 0 |
+| `tests/build` under `VERIFY_DIST=1` | 13 failed, 609 passed, 6 skipped | 13 failed, 609 passed, 6 skipped: the SAME 13 titles (`results/tests-build-reds-*.txt`; `diff` empty) |
+| `npm run typecheck:ratchet` | | exit 0: 167 errors, ceiling 167 |
+| `npm run typecheck:domain:strict` | | exit 0: 1,113 errors, ceiling 1,113 |
+| `node scripts/check-observed-shape-readers.mjs` | | exit 0 |
+| `npx eslint` on the two source files and the six test files of the diff | | exit 0 |
+| `tests/lint` whole | 236 files: 233 pass, 3 fail; 3,450 of 3,454 tests; exit 1. The same 4 titles, and their whole assertion messages are equal on the two trees (`results/lint-reds-messages-*.txt`; `diff` empty) | 236 files: 233 pass, 3 fail; 3,450 of 3,454 tests; exit 1. The 4 reds: proseComposed A0b ("THE SHIPPED CORPUS READING ..."), proseCorpusBytes RAW and GZIP, siteCoherenceRatchet C1 |
+
+- The 13 reds of `tests/build` are the line's: the three first-paint budgets and the engine chunk's size, the worker ceiling, and eight of the edge bundle against the source (stale on the line, rebuilt by no seat).
+- **The register** (`tools/register.mjs.txt`, the two modules imported and compared): `NPC_NON_CASCADED_SURFACES` 14 on the line, 2 at the tip. The 12 that left are exactly the 12 of the new `NPC_SENTENCE_SURFACES`. None was added. `NPC_RENAME_SURFACES`, `FACTION_RENAME_SURFACES` and `NON_CASCADED_SURFACES` are equal on the two trees. The two rows that stay: the contact sentence and the generation receipt. One nit: the ledger moved inside the cure's commit e26606e1d, with the code, not in a commit of its own; it is a source list with no door but its own edit, and it cites the owner's page.
+- NOT RUN by me: `npm run check:tail`, the whole suite (the chair's, in four shards); the edit-corpus ratchet alone (the builder names its three reds as the line's; I did not re-run that file).
 
 ## S1. STOPPER (sent 09:49 UTC): A NEW NAME THAT HOLDS THE OLD ONE IS WRITTEN TWICE, OR BROKEN (CONFIRMED)
 
@@ -273,8 +323,12 @@ Examples, through the store's `renameNPC`, the new name "Odalric Venn" (C births
 | a first-paint growth of at most 1,500 B raw is signed | my own figure from fresh dists follows in step 5 |
 | L2 as the chair words it ("moves BOTH people's sentences") | true of the AI copy only, and there on the line too. In the record no sentence moves; both name keys do |
 
-## STILL TO RUN
+## NOT CHECKED BY THIS SEAT
 
-- The measure's tables (running). The births against the line. The builder's own probe, re-run. The mutants. The gates and sizes.
-- A one-word name that is another person's later mention (probe 5's row M found no third person in a thorp).
-- L1 to L5, each judged.
+- The whole suite (the chair's, in four shards). `npm run check:tail`.
+- Cloud rows, the hosted database, the edge bundle (the chair's rule 1 forbids the first two; the edge bundle is stale on the line).
+- The product's own advance, driven: a rename during it (L3) is judged by reading and by the builder's three store cases, which are green at the tip.
+- A lived town of the product's own making: F3 is run on the earlier rename lane's lived world, opened in the store as a draft; that a draft town of a canonized world lives is read from the code, not driven through the screens.
+- The Foundry zip's bytes for the later mention (the builder's Foundry test is green at the tip; the zip is built from the record the PDF prints).
+- The edit-corpus ratchet alone, on both trees.
+- The components (the pages as React renders them): every count here is on the stored record, the public projection, the stamp and the PDF's text.

@@ -1,0 +1,12 @@
+// READER 124d: the failing tests of a vitest log, each with its file and the first lines of its assertion (hashes and ms masked).
+import { readFileSync } from 'node:fs';
+const log = readFileSync(process.argv[2], 'utf8').split('\n');
+const out = [];
+for (let i = 0; i < log.length; i += 1) {
+  const m = /^\s*FAIL\s+(\S+)\s+>\s+(.*)$/.exec(log[i]);
+  if (!m) continue;
+  const body = [];
+  for (let j = i + 1; j < Math.min(log.length, i + 14); j += 1) { if (/^\s*(FAIL|⎯+)/.test(log[j]) && body.length) break; if (log[j].trim()) body.push(log[j].trim()); }
+  out.push(`${m[1]} > ${m[2]}\n   ${body.slice(0, 5).join('\n   ').replace(/\b[0-9a-f]{12,40}\b/g, '<hash>').slice(0, 900)}`);
+}
+console.log(out.join('\n'));

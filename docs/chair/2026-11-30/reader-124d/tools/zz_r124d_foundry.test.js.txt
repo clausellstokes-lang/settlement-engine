@@ -1,0 +1,30 @@
+/** @vitest-environment jsdom */
+// READER 124d PROBE 11 (the Foundry zip's bytes): a store rename, then the zip as the builder's own test builds it
+// (tests/foundry/personRenamePrints.test.js :: printsOf). Counted: the old full name, the old surname alone, and S1's doubled name.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { normalizeSettlement } from '../../src/domain/normalizeSettlement.js';
+import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
+import { buildFoundryModuleFiles } from '../../src/foundry/moduleBuilder.js';
+import { buildZip } from '../../src/foundry/zip.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const zipOf = (s) => { const settlement = normalizeSettlement(s); const vm = buildViewModel({ settlement, aiSettlement: null, aiDailyLife: null, narrativeMode: false, systemState: null, eventLog: [], phase: 'draft', campaign: null }); return new TextDecoder('utf-8', { fatal: false }).decode(buildZip(buildFoundryModuleFiles({ settlement, vm }).files)); };
+it('foundry', async () => {
+  await loadGenerationLawPayloads();
+  for (const [K, seed, who, newName, needle] of JSON.parse(process.env.CASES)) {
+    const plan = JSON.parse(readFileSync(K === 'C' ? process.env.PLANC : process.env.PLANV, 'utf8')); const row = plan.find((r) => r.seed === seed);
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed, customContent: {} });
+    const SAVE = `save-f-${seed}-${newName.length}`;
+    const entry = { id: SAVE, name: born.name, tier: born.tier, settlement: clone(born), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' };
+    useStore.setState((s) => { s.savedSettlements = [entry]; }); useStore.getState().hydrateFromSave(entry);
+    const before = zipOf(clone(useStore.getState().settlement));
+    const ok = await useStore.getState().renameNPC(born.npcs.findIndex((n) => n.name === who), newName);
+    const after = zipOf(clone(useStore.getState().settlement));
+    const k = after.indexOf(needle);
+    appendFileSync(process.env.OUT, `${JSON.stringify({ K, seed, who, newName, ok, fullOld: [before.split(who).length - 1, newName.includes(who) ? null : after.split(who).length - 1], needle, needleCount: [before.split(needle).length - 1, after.split(needle).length - 1], line: k >= 0 ? after.slice(Math.max(0, k - 120), k + 80).replace(/\s+/g, ' ') : null })}\n`);
+  }
+}, 600000);
