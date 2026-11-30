@@ -1228,3 +1228,16 @@ session_01FbPLbfkZ19PesFQ4h5byTy, session_01FbPLbf7nfHugPgikecbW4k) finish as a 
 THE CHAIR'S NOTE ON 124d: four rounds (S6/S7, S9, S11, S12), each cure of the AI copy opening the next fault. If the
 next tip brings a fifth, the chair stops patching and has the AI copy's rename re-stated as one rule set with the
 record's (one module, the copy as a second target of the same keyed rules) before any more building.
+
+## 20:07 UTC: A SECOND ITEM ON 124d's 83a2faaa2; THE CHAIR STOPS THE PATCHING: RULING K12-S13
+READER 124d, probe 21: K12-S11's premise ("0 stale goals") was false. Of the 158 goals keyed by id to the renamed
+person, after the drop then a free name the tip's AI copy leaves 148 under the bare base (102 people, 83 towns),
+pointing at the namesake (C dp-hamlet-139: record "Make Odalric Venn admit…", copy "Make Fang Sun admit…"); the
+line's copy follows all 158. The rest of the builder's copy claims the reader CONFIRMED (card 0/0/0; stale 77 home
+by home, none pointing; put-back 253 of 263).
+Five rounds on the AI copy (S9, S11, S12, this), each cure opening the next fault. RULING K12-S13 (it replaces
+K12-S12's patch and keeps its outcome): the copy is a SECOND TARGET of the record's own rule set in
+`personRename.js`; `applyPersonRenameToAiData` keeps no rule of its own beyond finding the same homes in the copy
+by the copy's ids and keys. The builder sends ONE measure first (does the copy carry the record's ids and keyed
+targets in every home). THE BAR: on the 263, for each act, the copy's rows equal the record's rows.
+SHARD LAND127B 2/4 on e0b8bb8fa: 4 failing, the line's own four (the first round had 12 there).
