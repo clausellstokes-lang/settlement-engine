@@ -71,12 +71,13 @@
  *     rewriting it would falsify the trace, exactly as with previousGovernments.
  *     It is not a live reference either: the fingerprint extractors read the
  *     trace's enums and drop its reason prose.
- *   • `economicState.safetyProfile.criminalInstitutions[]` — entries come from
- *     the fixed CRIMINAL_INST_LABELS table in generators/safetyProfile.js and
- *     name an INSTITUTION ("Thieves' Guild Chapter"), not the faction. That a
- *     criminal power faction is often generated with a similar name is
- *     incidental; the faction reference on an institution is `factionSource`,
- *     which IS cascaded.
+ *   • `economicState.safetyProfile.criminalInstitutions[]` and the criminal
+ *     income row's `economicState.incomeSources[].source` — a criminal HOUSE's
+ *     label and the label a fixed rule derives from those labels ("Thieves' Guild
+ *     (Powerful)", "Thieves' Guild Revenue"), not the faction's (point 124e U2,
+ *     the chair's ruling 124e-3: measured, 17 of 17 and 2 of 2 a live house's
+ *     words). The faction reference on an institution is `factionSource`, which
+ *     IS cascaded.
  *
  * THE CRISIS CAST (RUNG1B-F7, 2026-11-04). The crisis record's derived cast
  * (docs/DESIGN_CRISIS_TAB.md, written by generators/steps/resolveCrisisCast.js)
@@ -130,7 +131,7 @@ const CASCADE_BUCKETS = Object.freeze([
   'interSettlementRelationships',
   // ADDED 2026-08-01 for exactly TWO paths: `relationships[].npc1Role` and
   // `npc2Role`, the per-end TITLES on the in-settlement edge list, which carry the
-  // faction token. The bucket MUST be listed here and not merely walked: the
+  // faction token; a THIRD since point 124e U2, the edge's `tension` line. The bucket MUST be listed here and not merely walked: the
   // immutable (library-lane) caller spreads only the buckets named in this list, so
   // a walk over an unlisted bucket would write straight through into the caller's
   // own object. The edge list is otherwise untouched by the faction lane; the NAME
@@ -358,6 +359,8 @@ export const FACTION_RENAME_SURFACES = Object.freeze([
   // NPC home. Same 2026-08-01 cause and same ratified prose policy as `role` above.
   { path: 'relationships[].npc1Role', kind: 'prose', why: 'the first end\'s title on a relationship edge, faction-token prose like the NPC-home role it copies' },
   { path: 'relationships[].npc2Role', kind: 'prose', why: 'the second end\'s title on that same edge; it moves if and only if its twin does' },
+  // POINT 124e U2 (the thirteenth chair's ruling 124e-3; READER 124b's census): the edge's tension line names a power in prose
+  { path: 'relationships[].tension', kind: 'prose', why: 'the tension line of a relationship edge can name a power (the relationship card and the plot hooks print it); not a DM-editable field' },
   { path: 'interSettlementRelationships[].factionName', kind: 'key', why: 'this settlement side of a neighbour link' },
   { path: 'interSettlementRelationships[].partnerFactionName', kind: 'key', why: 'the neighbour side of a link naming this faction' },
   { path: `${ROSTER}.desc`, kind: 'prose', why: 'the faction blurb names the faction' },
@@ -433,7 +436,12 @@ export const NON_CASCADED_SURFACES = Object.freeze([
   // collision on the crisis cast's levers, which the institution ledger cascades as a HOUSE handle.
   ...CRISIS_CAST_HOMES.map((home) => ({ path: `${home}.levers[].institution`,
     why: 'the house a crisis turns on, owned by the institution ledger, which cascades it; it equals a faction name only where the power layer names the governing faction after its body (\'Democratic assembly\')' })),
-  { path: 'economicState.safetyProfile.criminalInstitutions[]', why: 'a fixed vocabulary label from the CRIMINAL_INST_LABELS table in generators/safetyProfile.js, naming an INSTITUTION rather than referring to the faction; that a criminal power faction is often generated with a similar name is incidental, and an institution owns its own name' },
+  // POINT 124e U2 (the thirteenth chair's ruling 124e-3, A; measured over 600 births, 2,246 renames: 17 of 17 and 2 of 2 a
+  // live house's words): the two homes READER 124b's census named are a HOUSE's labels, never the power's. Rewriting either on a
+  // power's rename would rename a house by a power's rename, break the Defense card's label-to-house join (`criminalOpMark`),
+  // and (under the ledger-leak cure's serve-time rule) withhold the income row on every share whose power was renamed.
+  { path: 'economicState.safetyProfile.criminalInstitutions[]', why: 'the criminal HOUSE\'s label: safetyProfile.js title-cases the house\'s native name through CRIMINAL_INST_LABELS ("Thieves\' Guild (Powerful)" for the house "Thieves\' guild (powerful)"); the institution ledger owns it and moves it on a house\'s rename; the Defense card joins it to its house by name (defenseDisplay.js :: criminalOpMark). A criminal power is born with its house\'s words, which is identity, not a reference' },
+  { path: 'economicState.incomeSources[].source', why: 'the criminal income row\'s label ("Thieves\' Guild Revenue"), derived by a fixed rule from the HOUSES\' labels above (economy/economicState.js), never from a power; a house\'s rename has no product road today (K7), and when that door opens this row is the institution ledger\'s (the ledger-leak ruling LL-7 (5), returned there by 124e-3)' },
   // THE MEMBERSHIP PREDICATE READS A WIDER KEY FAMILY THAN THIS LIST WRITES —
   // see NPC_HANDLE_KEYS_NOT_CASCADED above for the per-key reasons. Only one of
   // the four is an open question (`faction`); the rest hold identities, and an
@@ -1058,11 +1066,12 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
 
   // 6b. The in-settlement relationship edges carry each end's TITLE, and a title
   // spells the faction ("Thieves' Guild Master"). The NAME halves of the same edge
-  // belong to the NPC cascade; only the roles hold a faction token.
+  // belong to the NPC cascade; the roles and (124e U2) the tension line hold a faction token.
   for (const relationship of listOf(settlement.relationships) || []) {
     if (!isRecord(relationship)) continue;
     mark('relationships[].npc1Role', rewriteProse(relationship, 'npc1Role', oldName, newName));
     mark('relationships[].npc2Role', rewriteProse(relationship, 'npc2Role', oldName, newName));
+    mark('relationships[].tension', rewriteProse(relationship, 'tension', oldName, newName)); // 124e U2: the edge's tension line
   }
 
   // 7. Institutions raised BY this faction carry its exact name.

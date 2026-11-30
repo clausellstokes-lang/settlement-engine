@@ -1,0 +1,19 @@
+import subprocess
+R='/home/user/cure'; P=f'{R}/src/domain/factionRename.js'
+orig=open(P).read()
+A="    mark('relationships[].tension', rewriteProse(relationship, 'tension', oldName, newName)); // 124e U2: the edge's tension line"
+B="  // 13. The generated pressure line, which names the governing faction."
+M={
+ 'M1 the tension not rewritten': (A, ""),
+ 'M2 the house operation labels rewritten by the power': (B, "  { const sp = isRecord(settlement.economicState) && isRecord(settlement.economicState.safetyProfile) ? settlement.economicState.safetyProfile : null; if (sp) rewriteProseList(sp, 'criminalInstitutions', oldName, newName); }\n"+B),
+ 'M3 the income row rewritten by the power': (B, "  for (const row of (isRecord(settlement.economicState) ? listOf(settlement.economicState.incomeSources) : null) || []) if (isRecord(row)) rewriteProse(row, 'source', oldName, newName);\n"+B),
+}
+for name,(a,b) in M.items():
+    assert a in orig, name
+    open(P,'w').write(orig.replace(a,b,1))
+    r=subprocess.run(['npx','vitest','run','tests/domain/powerRenameCascadeHomes.test.js'],cwd=R,capture_output=True,text=True)
+    out=r.stdout+r.stderr
+    t=[l.strip() for l in out.splitlines() if 'Tests ' in l]
+    x=[l.strip()[:110] for l in out.splitlines() if l.strip().startswith('×')]
+    print(name,'->','RED' if r.returncode else 'SURVIVED',t[-1] if t else '',x)
+open(P,'w').write(orig)

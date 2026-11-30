@@ -334,11 +334,12 @@ describe('faction rename — the declared surface set', () => {
         }],
       },
       npcs: [npcRecord()],
-      // The in-settlement edge list: only the per-end TITLES carry a faction token.
+      // The in-settlement edge list: the per-end TITLES and (point 124e U2) the tension line carry a faction token.
       // The name halves belong to the NPC rename lane and stay put here.
       relationships: [{
         npc1Name: 'Aldis', npc2Name: 'Bryn',
         npc1Role: `${OLD} Harbourmaster`, npc2Role: `${OLD} Tollwright`,
+        tension: `Both answer to ${OLD}, and neither trusts the other.`,
       }],
       institutions: [{ name: 'Customs House', factionSource: OLD }],
       // PEOPLE-5B (M-7): no grouping `factions` — a v2 record's card has one home.

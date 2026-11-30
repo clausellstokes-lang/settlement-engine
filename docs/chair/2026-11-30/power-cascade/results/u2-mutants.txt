@@ -1,0 +1,4 @@
+# U2 mutants (tools/mutants-u2.py.txt), scratch tree, tests/domain/powerRenameCascadeHomes.test.js; control 3 passed
+M1 the tension not rewritten -> RED ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ ['× a tension naming the power (its article form, at its head, bare) is rewritten once; renamed back byte for by']
+M2 the house operation labels rewritten by the power -> RED ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯ ['× C dp-metropolis-75: "Thieves\' Guild" renamed; criminalInstitutions, the income row and the label-to-house jo', "× C dp-metropolis-75: the born name stands in the served record only inside a shown house's own label 365ms"]
+M3 the income row rewritten by the power -> RED ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯ ['× C dp-metropolis-75: "Thieves\' Guild" renamed; criminalInstitutions, the income row and the label-to-house jo', "× C dp-metropolis-75: the born name stands in the served record only inside a shown house's own label 320ms"]
