@@ -1,0 +1,200 @@
+# R4 FINAL (the chair's R4; RENAME-BUILD 3, point 124b): every birth of C and V (plan-census, plan-visitor: 900 + 900), EVERY power renamed through the store's own action (renameFactionImpl over an immer store) to digit-free word names, the OWNER page and the SHARED page rendered (every tab walked) and compared against the BORN town's. Run at ec7609175 (tools/r4f-harness.jsx, scratchpad r4f/, one fresh process per 10 births), finished Mon Nov 30 02:15:27 UTC 2026; classified Mon Nov 30 02:19:24 UTC 2026 by tools/classify-r4.mjs.
+# The canon: each power's old and new names and display forms -> one token per position on both sides (Markdown escapes undone). Every moved line, paired or not, is put in ONE ruled class or printed as RESIDUAL.
+
+{
+ "births": 1800,
+ "errors": 0,
+ "powers": 6678,
+ "unchanged": 0,
+ "owner": {
+  "lines": 4070,
+  "pages": 1104
+ },
+ "share": {
+  "lines": 225,
+  "pages": 179
+ },
+ "classes": {
+  "the name itself (its number and article)": 2117,
+  "A5 the door id stays on the name": 54,
+  "A30 the honorific pick (LIMIT until W-10)": 112,
+  "the doubled article (pre-existing, READER 124b's list)": 1866,
+  "A15 the conflict-hook pick (LIMIT until W-10)": 86,
+  "the shared page's leaderless line (ruled 05:37)": 24,
+  "the Tonight want's 18-word cap (the name itself)": 36
+ },
+ "residual": 0,
+ "residualTowns": 0
+}
+
+# by size: pages holding a line the pairing left unpaired (analyze-r4.mjs; each such line is classified above):
+#   thorp {'n': 300, 'ownerPages': 11, 'sharePages': 18}
+#   hamlet {'n': 300, 'ownerPages': 9, 'sharePages': 13}
+#   village {'n': 300, 'ownerPages': 12, 'sharePages': 9}
+#   town {'n': 300, 'ownerPages': 42, 'sharePages': 6}
+#   city {'n': 300, 'ownerPages': 34, 'sharePages': 2}
+#   metropolis {'n': 300, 'ownerPages': 65, 'sharePages': 2}
+
+# THE LATER COMMITS: CORRECTION (recorded 04:05 UTC on 2026-11-30, by date -u). The sample `r4s` (152 births, 152 of 152 equal to ec7609175's lines) ran at 4a7766e92, NOT at 9385512e5 as first written: its run.sh had been read by the shell before it was re-pointed (its stored kinds hold the law as a number, which 9385512e5 made a class). It covers 4a7766e92 alone. 06a2435bb, 9385512e5, the chunk row 252d2e985 and the merge of 124c are covered by R4 AT THE MERGE (results/R-merge-124c.txt: 300 births at 12f70f4ca, pages equal to ec7609175's on 270, the 30 others moved by 124c's K10/K5 on both sides alike; every moved line in a ruled class, 0 residual).
+# The coup arm of this run (at ec7609175, before the transfer cure) is superseded: results/R4-coup-arm-tip.txt re-takes it at 9385512e5.
+
+# RESIDUAL lines: 0
+
+# THE CLASSES' DIFFS (the words that differ, or the line where unpaired), each with its count:
+ 1802 the doubled article (pre-existing, READER 124b's list) |  -> 
+  556 the name itself (its number and article) | they their -> it its
+  479 the name itself (its number and article) | want -> wants
+  318 the name itself (its number and article) | are their -> is its
+  160 the name itself (its number and article) | their -> its
+   98 the name itself (its number and article) | stake":"atOddsMany -> stake":"atOdds
+   81 the name itself (its number and article) | are -> 
+   78 the name itself (its number and article) | take -> takes
+   64 the doubled article (pre-existing, READER 124b's list) | are -> The is
+   59 the name itself (its number and article) | lose their -> loses its
+   42 the name itself (its number and article) | §P1§' -> §P1§'s
+   40 A30 the honorific pick (LIMIT until W-10) | GONE Governor
+   40 A30 the honorific pick (LIMIT until W-10) | CAME Military Governor
+   33 the name itself (its number and article) | have -> has
+   30 the name itself (its number and article) | carry -> carries
+   25 the name itself (its number and article) | GONE stake":"atOddsMany
+   22 the name itself (its number and article) | §P3§' -> §P3§'s
+   21 the name itself (its number and article) | §P2§' -> §P2§'s
+   19 the name itself (its number and article) | §P4§' -> §P4§'s
+   18 the name itself (its number and article) | are -> is
+   14 A30 the honorific pick (LIMIT until W-10) | GONE Elder
+   14 A30 the honorific pick (LIMIT until W-10) | CAME Head of the Household
+   13 the name itself (its number and article) |  -> 
+   11 the name itself (its number and article) | count their them. -> counts its it.
+   10 the shared page's leaderless line (ruled 05:37) | GONE ↳It has no one captain: the able-bodied householders sit on it by turns and decide together.
+    9 the name itself (its number and article) | have -> 
+    8 the name itself (its number and article) | take are -> takes
+    8 the name itself (its number and article) | §P5§' -> §P5§'s
+    8 A5 the door id stays on the name | GONE doorId":"faction.the_§P5§
+    8 A5 the door id stays on the name | CAME doorId":"faction.§P5§
+    7 A5 the door id stays on the name | GONE doorId":"faction.the_§P4§
+    7 A5 the door id stays on the name | CAME doorId":"faction.§P4§
+    6 the name itself (its number and article) | their -> 
+    4 A15 the conflict-hook pick (LIMIT until W-10) | GONE Someone has been moving what allocation of housing and resources between established residents and newcomers covers
+    4 A15 the conflict-hook pick (LIMIT until W-10) | CAME An inventory of allocation of housing and resources between established residents and newcomers came up short, and 
+    4 the shared page's leaderless line (ruled 05:37) | GONE ↳It is no one body: it is every household and dealer with a full bin.
+    4 the shared page's leaderless line (ruled 05:37) | GONE ↳It has no one head: the households of each street keep the quarantine among themselves.
+    4 the name itself (its number and article) | §P0§' -> §P0§'s
+    4 the name itself (its number and article) | have their they agree -> has its it agrees
+    3 the shared page's leaderless line (ruled 05:37) | GONE ↳It has no one leader yet: the commons speak for it in the street, and no one can treat with it.
+    3 A15 the conflict-hook pick (LIMIT until W-10) | CAME §P1§ has started keeping its own account of control of the requisition enforcement apparatus, and it no longer agre
+    3 A5 the door id stays on the name | GONE doorId":"faction.the_§P6§
+    3 A5 the door id stays on the name | CAME doorId":"faction.§P6§
+    2 A5 the door id stays on the name | GONE doorId":"faction.the_§P1§
+    2 A5 the door id stays on the name | CAME doorId":"faction.§P1§
+    2 A15 the conflict-hook pick (LIMIT until W-10) | GONE §P2§ has started keeping its own account of authority over military conscription lists, and it no longer agrees wit
+    2 A15 the conflict-hook pick (LIMIT until W-10) | CAME Somebody acting for §P1§ overstepped badly over authority over military conscription lists, and §P2§ is holding the
+    2 A15 the conflict-hook pick (LIMIT until W-10) | GONE - Someone has been moving what allocation of housing and resources between established residents and newcomers cove
+    2 A15 the conflict-hook pick (LIMIT until W-10) | CAME - An inventory of allocation of housing and resources between established residents and newcomers came up short, an
+    2 A15 the conflict-hook pick (LIMIT until W-10) | GONE §P3§ has begun turning away anyone who deals with §P4§ over rights to a lucrative war supply contract, and the refu
+    2 A15 the conflict-hook pick (LIMIT until W-10) | CAME A clerk's ledger covering rights to a lucrative war supply contract is missing a season, and §P3§ benefits from its
+    2 the name itself (its number and article) |  -> takes
+    2 the name itself (its number and article) | meet -> meets
+    2 A15 the conflict-hook pick (LIMIT until W-10) | GONE §P0§ have taken someone into custody over control of the requisition enforcement apparatus, and §P1§ has sent peopl
+    2 A15 the conflict-hook pick (LIMIT until W-10) | GONE A ruling on control of the requisition enforcement apparatus went §P2§'s way, and §P3§ has simply carried on as tho
+    2 A15 the conflict-hook pick (LIMIT until W-10) | CAME Somebody acting for §P2§ overstepped badly over control of the requisition enforcement apparatus, and §P3§ is holdi
+    2 A15 the conflict-hook pick (LIMIT until W-10) | CAME - §P1§ has started keeping its own account of control of the requisition enforcement apparatus, and it no longer ag
+    2 A15 the conflict-hook pick (LIMIT until W-10) | GONE §P0§ has begun issuing its own papers over control of the documentation and registration process for new arrivals, 
+    2 A15 the conflict-hook pick (LIMIT until W-10) | CAME §P0§ has quietly stopped enforcing control of the documentation and registration process for new arrivals against a
+    2 A5 the door id stays on the name | GONE doorId":"faction.the_§P8§
+    2 A5 the door id stays on the name | CAME doorId":"faction.§P8§
+    2 the Tonight want's 18-word cap (the name itself) | CAME want
+    2 the name itself (its number and article) |  -> is
+    2 A15 the conflict-hook pick (LIMIT until W-10) | GONE §P0§ has posted §P1§s on what it says is its own, and §P3§ says allocation of housing and resources between establi
+    2 A15 the conflict-hook pick (LIMIT until W-10) | CAME Someone has been moving what allocation of housing and resources between established residents and newcomers covers
+    2 the name itself (its number and article) | take are -> takes is
+    2 A5 the door id stays on the name | GONE doorId":"faction.the_§P2§
+    2 A5 the door id stays on the name | CAME doorId":"faction.§P2§
+    2 A30 the honorific pick (LIMIT until W-10) | GONE Master of the Guild
+    2 A15 the conflict-hook pick (LIMIT until W-10) | GONE §P0§ has taken someone into custody over whether the governing authority should formally declare a religious allegi
+    2 A15 the conflict-hook pick (LIMIT until W-10) | CAME §P0§ and §P6§ have both claimed the right to settle whether the governing authority should formally declare a relig
+    2 the name itself (its number and article) | take their -> takes
+    2 A15 the conflict-hook pick (LIMIT until W-10) | GONE Somebody acting for §P0§ overstepped badly over legitimacy of the current governing authority, and §P5§ is holding 
+    2 A15 the conflict-hook pick (LIMIT until W-10) | CAME §P5§ has started keeping its own account of legitimacy of the current governing authority, and it no longer agrees 
+    2 the Tonight want's 18-word cap (the name itself) | GONE secret
+    2 A15 the conflict-hook pick (LIMIT until W-10) | GONE §P0§ and §P1§ have both claimed the right to settle authority over military conscription lists, and the people who 
+    2 A15 the conflict-hook pick (LIMIT until W-10) | CAME §P1§ has started keeping its own account of authority over military conscription lists, and it no longer agrees wit
+    2 A15 the conflict-hook pick (LIMIT until W-10) | GONE A family caught between §P1§ and §P3§ over whether to open back-channel negotiations with the insurgency has asked 
+    2 A15 the conflict-hook pick (LIMIT until W-10) | CAME Someone has been paid to swear to a version of whether to open back-channel negotiations with the insurgency that s
+    2 the name itself (its number and article) | are their -> 
+    2 A15 the conflict-hook pick (LIMIT until W-10) | GONE §P6§ is waiting for §P4§ to overreach on control of the intelligence on insurgent cells, and has arranged for it to
+    2 A15 the conflict-hook pick (LIMIT until W-10) | CAME An old debt between §P4§ and §P6§ has been called in over control of the intelligence on insurgent cells, years aft
+    1 A15 the conflict-hook pick (LIMIT until W-10) | GONE - §P2§ has started keeping its own account of authority over military conscription lists, and it no longer agrees w
+    1 A15 the conflict-hook pick (LIMIT until W-10) | CAME - Somebody acting for §P1§ overstepped badly over authority over military conscription lists, and §P2§ is holding t
+    1 the shared page's leaderless line (ruled 05:37) | GONE ↳It has no one priest yet: its people meet in their own houses and lead the prayers by turns.
+    1 A15 the conflict-hook pick (LIMIT until W-10) | GONE - §P3§ has begun turning away anyone who deals with §P4§ over rights to a lucrative war supply contract, and the re
+    1 A15 the conflict-hook pick (LIMIT until W-10) | CAME - A clerk's ledger covering rights to a lucrative war supply contract is missing a season, and §P3§ benefits from i
+    1 A5 the door id stays on the name | GONE doorId":"faction.the_§P9§
+    1 A5 the door id stays on the name | CAME doorId":"faction.§P9§
+    1 A15 the conflict-hook pick (LIMIT until W-10) | GONE - §P0§ have taken someone into custody over control of the requisition enforcement apparatus, and §P1§ has sent peo
+    1 A15 the conflict-hook pick (LIMIT until W-10) | GONE - A ruling on control of the requisition enforcement apparatus went §P2§'s way, and §P3§ has simply carried on as t
+    1 A15 the conflict-hook pick (LIMIT until W-10) | CAME - Somebody acting for §P2§ overstepped badly over control of the requisition enforcement apparatus, and §P3§ is hol
+    1 A15 the conflict-hook pick (LIMIT until W-10) | GONE - §P0§ has begun issuing its own papers over control of the documentation and registration process for new arrivals
+    1 A15 the conflict-hook pick (LIMIT until W-10) | CAME - §P0§ has quietly stopped enforcing control of the documentation and registration process for new arrivals against
+    1 A15 the conflict-hook pick (LIMIT until W-10) | GONE Someone has been paid to swear to a version of whether to open back-channel negotiations with the insurgency that s
+    1 A15 the conflict-hook pick (LIMIT until W-10) | CAME §P0§ and §P3§ have each offered protection over whether to open back-channel negotiations with the insurgency to th
+    1 A15 the conflict-hook pick (LIMIT until W-10) | GONE - Someone has been paid to swear to a version of whether to open back-channel negotiations with the insurgency that
+    1 A15 the conflict-hook pick (LIMIT until W-10) | CAME - §P0§ and §P3§ have each offered protection over whether to open back-channel negotiations with the insurgency to 
+    1 the name itself (its number and article) | §P7§' -> §P7§'s
+    1 A15 the conflict-hook pick (LIMIT until W-10) | GONE A ruling on control of the requisition enforcement apparatus went §P0§' way, and §P1§ has simply carried on as thou
+    1 the Tonight want's 18-word cap (the name itself) | GONE - A ruling on control of the requisition enforcement apparatus went §P0§' way, and §P1§ has simply carried on as th
+    1 the Tonight want's 18-word cap (the name itself) | CAME - §P1§ has started keeping its own account of control of the requisition enforcement apparatus, and it no longer ag
+    1 A15 the conflict-hook pick (LIMIT until W-10) | GONE - A ruling on control of the requisition enforcement apparatus went §P0§' way, and §P1§ has simply carried on as th
+    1 the Tonight want's 18-word cap (the name itself) | GONE A ruling on control of the requisition enforcement apparatus went §P0§' way, and §P1§ has simply carried on as thou
+    1 the Tonight want's 18-word cap (the name itself) | CAME §P1§ has started keeping its own account of control of the requisition enforcement apparatus, and it no longer agre
+    1 the shared page's leaderless line (ruled 05:37) | GONE ↳It has no one captain: the hunters come and go, and none stays long enough to lead.
+    1 the Tonight want's 18-word cap (the name itself) | GONE - **Geira Sigvaldsson** (the council's fixer · Holds the seat): Secret: Their appointment was secured through forge
+    1 the Tonight want's 18-word cap (the name itself) | CAME - **Geira Sigvaldsson** (the council's fixer · Holds the seat): Wants to gather proof of what passes between §P0§ a
+    1 the Tonight want's 18-word cap (the name itself) | GONE Their appointment was secured through forged credentials.
+    1 the Tonight want's 18-word cap (the name itself) | CAME gather proof of what passes between §P0§ and §P2§, and keep it somewhere safe.
+    1 the Tonight want's 18-word cap (the name itself) | GONE - **Suha ibn Tufayl** (the council's fixer · Holds the seat): Secret: Their identity is fabricated. They fled a dif
+    1 the Tonight want's 18-word cap (the name itself) | CAME - **Suha ibn Tufayl** (the council's fixer · Holds the seat): Wants to settle one quarrel inside §P0§ before Khadij
+    1 the Tonight want's 18-word cap (the name itself) | GONE Their identity is fabricated. They fled a different life entirely.
+    1 the Tonight want's 18-word cap (the name itself) | CAME settle one quarrel inside §P0§ before Khadija ibn Sina can settle it and take the credit.
+    1 A15 the conflict-hook pick (LIMIT until W-10) | GONE - §P0§ has posted §P1§s on what it says is its own, and §P3§ says allocation of housing and resources between estab
+    1 A15 the conflict-hook pick (LIMIT until W-10) | CAME - Someone has been moving what allocation of housing and resources between established residents and newcomers cove
+    1 A15 the conflict-hook pick (LIMIT until W-10) | GONE - §P0§ has taken someone into custody over whether the governing authority should formally declare a religious alle
+    1 A15 the conflict-hook pick (LIMIT until W-10) | CAME - §P0§ and §P6§ have both claimed the right to settle whether the governing authority should formally declare a rel
+    1 A15 the conflict-hook pick (LIMIT until W-10) | GONE - Somebody acting for §P0§ overstepped badly over legitimacy of the current governing authority, and §P5§ is holdin
+    1 A15 the conflict-hook pick (LIMIT until W-10) | CAME - §P5§ has started keeping its own account of legitimacy of the current governing authority, and it no longer agree
+    1 the Tonight want's 18-word cap (the name itself) | GONE - **Danica Lukić** (the chief magistrate · bears the brunt): Secret: Has information about a competitor that would 
+    1 the Tonight want's 18-word cap (the name itself) | CAME - **Danica Lukić** (the chief magistrate · bears the brunt): Wants to gather proof of what passes between §P0§ and 
+    1 the Tonight want's 18-word cap (the name itself) | GONE Has information about a competitor that would ruin them, obtained through clearly illegal means.
+    1 the Tonight want's 18-word cap (the name itself) | CAME gather proof of what passes between §P0§ and §P4§, and keep it somewhere safe.
+    1 the shared page's leaderless line (ruled 05:37) | GONE ↳It has no one leader: each cell knows only its own, and no one speaks for the whole.
+    1 A30 the honorific pick (LIMIT until W-10) | CAME Guildmaster
+    1 the name itself (its number and article) | they their -> it
+    1 the Tonight want's 18-word cap (the name itself) | GONE - **Hans Becker** (the council's fixer · Holds the seat): Secret: Knows that the decisive victory everyone celebrat
+    1 the Tonight want's 18-word cap (the name itself) | CAME - **Hans Becker** (the council's fixer · Holds the seat): Wants to learn exactly what §P0§ and §P1§ have agreed in 
+    1 the Tonight want's 18-word cap (the name itself) | GONE Knows that the decisive victory everyone celebrates was won through treachery, not skill.
+    1 the Tonight want's 18-word cap (the name itself) | CAME learn exactly what §P0§ and §P1§ have agreed in private, and who agreed it.
+    1 A30 the honorific pick (LIMIT until W-10) | CAME Master of the Guild
+    1 A15 the conflict-hook pick (LIMIT until W-10) | GONE - §P0§ and §P1§ have both claimed the right to settle authority over military conscription lists, and the people wh
+    1 A15 the conflict-hook pick (LIMIT until W-10) | CAME - §P1§ has started keeping its own account of authority over military conscription lists, and it no longer agrees w
+    1 A15 the conflict-hook pick (LIMIT until W-10) | GONE - A family caught between §P1§ and §P3§ over whether to open back-channel negotiations with the insurgency has aske
+    1 A15 the conflict-hook pick (LIMIT until W-10) | CAME - Someone has been paid to swear to a version of whether to open back-channel negotiations with the insurgency that
+    1 the Tonight want's 18-word cap (the name itself) | GONE - **Purevdorj Barlas** (the network's head · instigator): Secret: Has been systematically bribing multiple official
+    1 the Tonight want's 18-word cap (the name itself) | CAME - **Purevdorj Barlas** (the network's head · instigator): Wants to learn exactly what §P0§ and §P2§ have agreed in 
+    1 the Tonight want's 18-word cap (the name itself) | GONE Has been systematically bribing multiple officials for preferential treatment.
+    1 the Tonight want's 18-word cap (the name itself) | CAME learn exactly what §P0§ and §P2§ have agreed in private, and who agreed it.
+    1 the Tonight want's 18-word cap (the name itself) | GONE - **Jormundr Kolbeinsson** (the network's head · instigator): Secret: Knows the settlement's most important legal d
+    1 the Tonight want's 18-word cap (the name itself) | CAME - **Jormundr Kolbeinsson** (the network's head · instigator): Wants to learn exactly what §P1§ and §P0§ have agreed
+    1 the Tonight want's 18-word cap (the name itself) | GONE Knows the settlement's most important legal document was fraudulently created.
+    1 the Tonight want's 18-word cap (the name itself) | CAME learn exactly what §P1§ and §P0§ have agreed in private, and who agreed it.
+    1 the Tonight want's 18-word cap (the name itself) | GONE - **Samir al-Masri** (Doge · Holds the seat): Secret: Survived something everyone believes killed them, under a dif
+    1 the Tonight want's 18-word cap (the name itself) | CAME - **Samir al-Masri** (Doge · Holds the seat): Wants to settle one quarrel inside §P0§ before Rabab ibn Hajar can se
+    1 the Tonight want's 18-word cap (the name itself) | GONE Survived something everyone believes killed them, under a different name.
+    1 the Tonight want's 18-word cap (the name itself) | CAME settle one quarrel inside §P0§ before Rabab ibn Hajar can settle it and take the credit.
+    1 the name itself (its number and article) | §P6§' -> §P6§'s
+    1 A5 the door id stays on the name | GONE doorId":"faction.the_§P3§
+    1 A5 the door id stays on the name | CAME doorId":"faction.§P3§
+    1 A15 the conflict-hook pick (LIMIT until W-10) | GONE - §P6§ is waiting for §P4§ to overreach on control of the intelligence on insurgent cells, and has arranged for it 
+    1 A15 the conflict-hook pick (LIMIT until W-10) | CAME - An old debt between §P4§ and §P6§ has been called in over control of the intelligence on insurgent cells, years a
+    1 A5 the door id stays on the name | GONE doorId":"faction.the_§P7§
+    1 A5 the door id stays on the name | CAME doorId":"faction.§P7§
+
+# Every moved line with its class: R4-moved-C-V.jsonl.gz; each birth's names (old, new) and stored kinds: R4-births-names-kinds-C-V.jsonl.gz.

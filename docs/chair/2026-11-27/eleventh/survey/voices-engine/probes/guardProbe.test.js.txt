@@ -1,0 +1,16 @@
+/** @vitest-environment node */
+import { it } from 'vitest';
+import { readFileSync } from 'node:fs';
+it('guard', async () => {
+  const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+  const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+  const vp = await import('../../src/domain/voices/voicePlan.js');
+  await dens.loadGenerationLawPayloads();
+  for (const corp of ['C', 'V']) {
+    globalThis.__guard = { drawn: 0, empty: 0 };
+    for (const row of JSON.parse(readFileSync(`/tmp/claude-0/sp/probe/plan-${corp}.json`, 'utf8'))) {
+      vp.voicePlanOf(pipe.generateSettlementPipeline(dens.birthConfig(row.config), null, { seed: row.seed, customContent: {} }), { audience: 'owner' });
+    }
+    console.log('GUARD', corp, JSON.stringify(globalThis.__guard));
+  }
+}, 7200000);

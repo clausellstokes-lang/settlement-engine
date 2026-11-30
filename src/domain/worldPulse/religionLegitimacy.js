@@ -47,6 +47,8 @@ import { settlementMartialConductLean } from './martialReadiness.js';
 // rulingPower/factionArchetypes are EAGER modules and this is a lazy worldPulse leaf, so
 // the import runs in the safe lazy → eager direction and adds 0 first-paint bytes.
 import { governingFactionOf } from '../rulingPower.js';
+import { storedFormOf } from '../facts/powerKind.js';
+import { faithOf } from '../seat/formPatterns.js';
 import { factionArchetype } from '../factionArchetypes.js';
 import { npcInFaction, ladderFactionKey } from './npcLadderState.js';
 
@@ -137,21 +139,31 @@ export const RELIGION_LEGITIMACY_TUNING = Object.freeze({
 // 0 centre) — the "how ordered is the FORM of rule" reading the owner named. Matched
 // by name like mandateGovWeight. THEOCRACY is special (its affinity IS the patron's
 // own law position — synergy by construction), handled in governmentLawFit.
-const GOVERNMENT_LAW_AFFINITY = /** @type {Array<[RegExp, number]>} */ ([
-  [/crimin|syndicate|thiev|outlaw|pirate|bandit/, -1.0],                 // criminal syndicates ⇒ chaotic
-  [/free.?town|frontier|tribal|moot|clan|nomad|compact|commune|anarch/, -0.6], // free-towns / frontier / tribal ⇒ chaotic-lean
-  [/merchant|council|republic|oligarch|confeder|guild|senate|parliament/, 0], // merchant councils ⇒ centre
-  [/monarch|feudal|autocra|imperial|empire|kingdom|throne|royal|king|queen|emperor|duke|dukedom|magistr|magocra|despot|dynast|principality/, 1.0], // feudal/royal/dukedom/magistracy ⇒ lawful
-]);
+// The patterns that class a form live in seat/formPatterns.js (POINT 124b: one home with the writer of a renamed seat's stored
+// form, GOVERNMENT_LAW_CLASSES); the signed affinity of each class stays here.
+const GOVERNMENT_LAW_AFFINITY = Object.freeze({
+  criminal: -1.0, // criminal syndicates ⇒ chaotic
+  frontier: -0.6, // free-towns / frontier / tribal ⇒ chaotic-lean
+  centre: 0,      // merchant councils ⇒ centre
+  royal: 1.0,     // feudal/royal/dukedom/magistracy ⇒ lawful
+  none: 0,
+});
 
 /** Signed law-axis affinity of a governance form (+1 lawful … −1 chaotic, 0 centre/unknown).
  *  Exported so the W-F4 crisis-conversion term can fade the small-tier chaos bonus by how
  *  lawful the government is (a chartered town resists the whisper a thorp cannot).
- *  @param {string|null|undefined} government @returns {number} */
+ *  @param {unknown} government a label, or a renamed seat's stored faith verdict (POINT 124b) @returns {number} */
 export function governmentLawAffinity(government) {
-  const g = String(government || '').toLowerCase();
-  for (const [re, v] of GOVERNMENT_LAW_AFFINITY) if (re.test(g)) return v;
-  return 0;
+  return GOVERNMENT_LAW_AFFINITY[faithOf(government).law] ?? 0; // POINT 124b: a label, or a renamed seat's stored faith verdict
+}
+
+/**
+ * The government a faith reader reads (POINT 124b; the chair's rulings of 20:35 and 20:41 UTC on 2026-11-29): the governing row's
+ * stored `kind.form.faith` (the old label's verdict) where the DM renamed it, else the label as handed.
+ * @param {unknown} settlement @param {unknown} label @returns {unknown}
+ */
+export function governmentFaithOf(settlement, label) {
+  return storedFormOf(governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (settlement)))?.faith ?? label;
 }
 
 /**
@@ -160,13 +172,13 @@ export function governmentLawAffinity(government) {
  * for a law-neutral/legacy patron (lawSign 0) — the byte-identity anchor. A THEOCRACY's
  * affinity IS the patron's own law position, so alignment = lawSign² ∈ {0, +1}: synergy
  * by construction, and still 0 for a law-neutral patron. Pure.
- * @param {{ lawAxis?: string }|null|undefined} deity @param {string|null|undefined} government @returns {number}
+ * @param {{ lawAxis?: string }|null|undefined} deity @param {unknown} government @returns {number}
  */
 export function governmentLawFit(deity, government) {
   const law = lawSign(deity);                       // +1 lawful · −1 chaotic · 0 neutral/legacy
   if (law === 0) return 0;
-  const g = String(government || '').toLowerCase();
-  const affinity = /theocra/.test(g) ? law : governmentLawAffinity(government);
+  const faith = faithOf(government);
+  const affinity = faith.rule === 'theocracy' ? law : (GOVERNMENT_LAW_AFFINITY[faith.law] ?? 0);
   return law * affinity;                            // ∈ [−1, +1]
 }
 
@@ -417,7 +429,7 @@ export function chronicleMomentum(worldState, cid, deity, lens) {
  * 1 good), corruption/compromise depth, and the settlement's own governance-FORM law
  * affinity. No external actions (war/trade/partnerships), no user/party. Pure.
  * @param {{ align?: number, compromise?: number, moralLean?: { cruelty?: number, disorder?: number }, martialLean?: number }} lens
- * @param {string|null|undefined} government
+ * @param {unknown} government
  * @returns {{ evil01: number, chaos01: number }}
  */
 function conductPlane(lens, government) {
@@ -449,7 +461,7 @@ function conductPlane(lens, government) {
  * recomputes it (the owner's "reuse, never recompute" mandate).
  * @param {{ alignmentAxis?: string, lawAxis?: string }} deity
  * @param {{ align?: number, compromise?: number }} lens
- * @param {string|null|undefined} government
+ * @param {unknown} government
  * @returns {number}
  */
 export function conductFitSignal(deity, lens, government) {
@@ -497,7 +509,7 @@ export function deityLegitimacyTarget({ settlement, snapshot, worldState, cid, d
   // frets it — piety-scaled, and EXACTLY 0 for a law-neutral/legacy patron (governmentLawFit)
   // OR when no piety was measured (pietyMult null ⇒ deity-free / tick-0 / unit fixtures) ⇒
   // byte-identical. Governance form read off powerStructure (passed by the driver).
-  const gov = government ?? settlement?.powerStructure?.government ?? settlement?.powerStructure?.governingName;
+  const gov = governmentFaithOf(settlement, government ?? settlement?.powerStructure?.government ?? settlement?.powerStructure?.governingName);
   const synergy = pietyMult == null ? 0 : T.SYNERGY_W * governmentLawFit(deity, gov) * pietyMult;
   // W-F4 reciprocal patron loop: an endogenous conduct-alignment term grafted onto the
   // W_RULER family. Gated on a measured piety record (pietyMult != null) — the SAME

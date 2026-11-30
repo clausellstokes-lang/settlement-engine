@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "89f8c61a8e373388c37ae06f6b9fc0dc92d378f2",
-  "measuredBy": "PERSON-RENAME 2 124d K12-S1",
+  "measuredAtSha": "4d15c91effb1e72ca2a0eb22594de2ccc020fe04",
+  "measuredBy": "RENAME-BUILD 4 (point 124b, K8-17)",
   "date": "2026-11-30",
-  "note": "K12-S1: three tests in tests/domain/personRenameReachesSentences.test.js (a new name that holds the old one)",
-  "files": 3872,
-  "parked": 513,
-  "credited": 3359,
-  "titles": 32382,
-  "suiteTitles": 9026
+  "note": "124b K8-17: (z4) the debt crisis's own power by its stored kind (c3769f9ab): its describe and two cases",
+  "files": 3897,
+  "parked": 519,
+  "credited": 3378,
+  "titles": 32511,
+  "suiteTitles": 9105
 }

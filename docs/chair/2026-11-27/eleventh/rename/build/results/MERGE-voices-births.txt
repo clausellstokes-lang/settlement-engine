@@ -1,0 +1,5 @@
+# BIRTHS AT THE MERGE OF THE VOICES (RENAME-BUILD 4; the chair's word of 10:44 UTC): tools/births-harness.jsx (the born record's sha1),
+# 1,800 (rename-tail's plans C and V), at the merge tip cd4a07f19 (the merge 76bce5285 and its three register commits) and at the line
+# fce944924 itself. Taken Mon Nov 30 11:09:37 UTC 2026.
+#   C: 900 vs 900, 0 errors, 0 differ.   V: 900 vs 900, 0 errors, 0 differ (dp-city-34 and dp-metropolis-83 included).
+#   And fce944924 against b340f50a0's births (results/K8-13-order-probe.txt's run): 0 of 1,800 differ (the voices move no birth).

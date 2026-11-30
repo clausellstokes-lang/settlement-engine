@@ -1,0 +1,67 @@
+{
+ "C": {
+  "towns": 150,
+  "err": 0,
+  "faceTowns": 1,
+  "faceLines": 1,
+  "archTowns": 1,
+  "archLines": 8,
+  "faceViews": {
+   "Systems/Power": 1
+  },
+  "archViews": {
+   "Systems/Power": 8
+  },
+  "faceEx": [
+   "dp-thorp-126 Systems/Power GONE ↳It has no one captain: the able-bodied householders sit on it by turns and decide together. | CAME "
+  ],
+  "archEx": [
+   "dp-village-90 Systems/Power GONE RulerThe Ashen Compact of P0GovernmentDominant▼ | CAME RulerThe Ashen Compact of P0OtherDominant▼"
+  ],
+  "faceValues": {
+   "[6,22]": "50: Elder Council, Household Council, Feudal Stewardship, Headman's Authority, Free Elder Council",
+   "[0,1,6,22]": "1: War Council",
+   "[2,6,22]": "1: Occupation Authority",
+   "[6,9,22]": "1: Grain Holders",
+   "[6,8,22]": "1: Quarantine Council"
+  },
+  "archValues": {
+   "other": "3: The Independent Bloc, Town Mayor, Creditor's Representative",
+   "government": "1: Elected Reeve"
+  }
+ },
+ "V": {
+  "towns": 150,
+  "err": 0,
+  "faceTowns": 1,
+  "faceLines": 1,
+  "archTowns": 2,
+  "archLines": 16,
+  "faceViews": {
+   "Systems/Power": 1
+  },
+  "archViews": {
+   "Systems/Power": 16
+  },
+  "faceEx": [
+   "dp-metropolis-132 Systems/Power GONE ↳It has no one leader: each cell knows only its own, and no one speaks for the whole. | CAME "
+  ],
+  "archEx": [
+   "dp-village-114 Systems/Power GONE RulerThe Ashen Compact of P0GovernmentDominant▲ | CAME RulerThe Ashen Compact of P0OtherDominant▲",
+   "dp-village-120 Systems/Power GONE RulerThe Ashen Compact of P1GovernmentStrongContested▼ | CAME RulerThe Ashen Compact of P1OtherStrongContested▼"
+  ],
+  "faceValues": {
+   "[6,22]": "65: Elder Council, Feudal Stewardship, Household Council, Headman's Authority, Military/Guard",
+   "[2,6,22]": "1: Occupation Authority",
+   "[0,1,6,22]": "1: War Council",
+   "[6,9,22]": "1: Grain Holders",
+   "[5,6,22]": "1: Third Bloc (Neutrals)",
+   "[6,11,22]": "1: People's Council",
+   "[6,7,22]": "1: Resistance Network"
+  },
+  "archValues": {
+   "other": "5: The Independent Bloc, Third Bloc (Neutrals), Newcomers' Settlement, Town Mayor",
+   "government": "1: Elected Reeve"
+  }
+ }
+}

@@ -1,0 +1,2 @@
+{"towns":150,"errs":0,"ownerLines":0,"ownerTowns":0,"shareLines":1,"shareTowns":1}
+SHARE dp-thorp-126 Systems/Power GONE x1 ↳It has no one captain: the able-bodied householders sit on it by turns and decide together.

@@ -70,7 +70,7 @@ export const STATUARY_VOCAB = Object.freeze({
 /**
  * PROSPERITY_CUTS -- the wealth-ladder band edges on the normalized [0,1] prosperity field. Three cuts
  * -> four ornament-density bands + four tracery families + three material tiers.
- * PARITY: causalState.causalBand cuts the 0..100 economic substrate at 75/50/30/15 (causalState.js:369,
+ * PARITY: causalState.causalBand cuts the 0..100 economic substrate at 75/50/30/15 (causalState.js:372,
  * EXPORTED); no exported 0..1 prosperity scalar exists, so these are pinned to MATCH those cuts on the
  * lattice (0.30 / 0.50 / 0.75). Keep in step with causalBand if it ever re-tunes.
  * @type {ReadonlyArray<number>}
@@ -99,9 +99,9 @@ export const CORRUPTION_CUTS = Object.freeze([0.25, 0.55]);
 
 /**
  * LEGITIMACY_CUTS -- civic-dress band edges on legitimacy.
- * PARITY: rulingPower.rebandLegitimacy bands legitimacy at 30/45/60/75 (rulingPower.js:225, INLINE and
+ * PARITY: rulingPower.rebandLegitimacy bands legitimacy at 30/45/60/75 (rulingPower.js:226, INLINE and
  * REPLICATED across three writers with no shared export -- so it is pinned here to those cuts rather
- * than importing one of three duplicates; see rulingPower.js:214 warning). On the [0,1] lattice.
+ * than importing one of three duplicates; see rulingPower.js:215 warning). On the [0,1] lattice.
  * @type {ReadonlyArray<number>}
  */
 export const LEGITIMACY_CUTS = Object.freeze([0.30, 0.45, 0.60, 0.75]);

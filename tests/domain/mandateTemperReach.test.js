@@ -84,7 +84,7 @@ describe('ROW 1a — WHY ONE SPELLING IS THE WHOLE CURE', () => {
   });
 
   test('⚠ the RETIRED stored axis is where \'peaceful\' really lives — and neither arm reads it', () => {
-    // `religionLegitimacy.js:54` and `religiousContest.js:132` map BOTH spellings and
+    // `religionLegitimacy.js:56` and `religiousContest.js:132` map BOTH spellings and
     // call `'peaceful'` "the legacy stored spelling". They are right, and they are
     // reading a RAW STORED AXIS. This site reads `deityTemper`'s OUTPUT, which is why
     // copying their both-spellings idiom here would have shipped dead code wearing a

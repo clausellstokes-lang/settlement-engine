@@ -334,6 +334,7 @@ import { cardHatsOf } from '../people/cardPowers.js';
 import { seatKeeperLineOf } from '../people/seatKeeper.js';
 import { membersByRank } from '../people/membership.js';
 import { hasLadder, ladderRungsOf, ladderFactionKeyOf } from '../townMap/ladderRead.js';
+import { CLAIMANT_NAMED, powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored occupier verdict
 
 /**
  * The seat's candidates, best first (seatHolder.js :: seatCandidatesOf), less anyone
@@ -411,7 +412,8 @@ export function rulingChainOf(settlement, options) {
   // claimant marker, so the line then says only that the succession is unsettled.
   // When R13's typed missing-seat stressor family lands, the view keys on THAT.
   const vacant = !!governing && Array.isArray(governing.modifiers) && governing.modifiers.includes('vacant');
-  const claimants = vacant ? factions.map((f) => nameOf(f)).filter((n) => /claimant/i.test(n)) : [];
+  // R6 (READER 124b; the chair's ruling of 20:40 UTC on 2026-11-29): a renamed power answers by its stored `kind.claimant`
+  const claimants = vacant ? factions.filter((f) => powerKindOf(f)?.claimant ?? CLAIMANT_NAMED.test(nameOf(f))).map((f) => nameOf(f)) : [];
   // U7: under the seat law the ruling house is the holder where it stands apart from the form; else the governing row
   const apart = rulingHouseApartOf(settlement, options);
   const house = apart ? apart.holder : governing;
@@ -544,7 +546,7 @@ export function deciderOf(settlement, options) {
   const factions = /** @type {StrataFaction[]} */ (Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : []);
   const house = rulingHouseApartOf(settlement, options)?.holder || governing;
   const occupier = factions.find((f) => f !== governing && nameOf(f) !== nameOf(governing) && f !== house && nameOf(f) !== nameOf(house)
-    && (factionArchetype(f) === 'occupation' || /occupation|occupying|imperial\s+presence|annex/i.test(nameOf(f) || '')));
+    && (factionArchetype(f) === 'occupation' || (powerKindOf(f)?.occupier ?? /occupation|occupying|imperial\s+presence|annex/i.test(nameOf(f) || '')))); // K3-2 (4): the stored verdict first
   return occupier ? nameOf(occupier) || null : outrankingRivalOf(settlement, options);
 }
 

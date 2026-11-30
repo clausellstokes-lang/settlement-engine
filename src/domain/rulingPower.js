@@ -43,7 +43,8 @@ import { boughtHallOldNameOfCriminalRow } from '../data/boughtHallNames.js';
 // @enforced-by tests/build/vendorPdfLazy.test.js (first-paint byte budget).
 import { rollsRegisterVii } from './density/densityLaw.js';
 import { resolveSibling } from './facts/drawDeclared.js';
-import { alternateFormOf, contestKindOf, pairLicense, preferredFormOf } from './seat/seatTable.js';
+import { alternateFormOf, contestKindOf, formSlotOf, pairLicense, preferredFormOf } from './seat/seatTable.js';
+import { powerKindOf, storedFormOf, withoutGoverningVerdictsOf } from './facts/powerKind.js'; // R5 and READER 124b's stopper (2): the seat's stored form (the leaf seatTable.js already imports)
 // THE SEAT LAW'S ONE READER (SEAT-1 train 1, U1): an import-free leaf, so it carries nothing behind it into first paint.
 // ⛔ NEVER `seat/seatCircumstances.js` or `seat/holderOfSeat.js` from here: both are pinned LAZY
 // (`vite.config.js :: FIRSTPAINT2_LAZY_DOMAIN`) and both import this module; a licence's circumstance is HANDED IN.
@@ -176,6 +177,29 @@ const GOVERNMENT_DESCS = Object.freeze({
  */
 export function governmentLabelFor(archetype, tier) {
   return preferredFormOf(archetype, tier);
+}
+
+/**
+ * A roster row without the kind a DM's rename stored on it (POINT 124b K3, A3: the coup's re-formed seat).
+ * @template {object} T @param {T} f @returns {T}
+ */
+function withoutKind(f) {
+  if (!f || typeof f !== 'object' || !('kind' in f)) return f;
+  const { kind: _dropped, ...rest } = /** @type {T & { kind?: unknown }} */ (f);
+  return /** @type {T} */ (/** @type {unknown} */ (rest));
+}
+
+/**
+ * POINT 124b K3-2 (7) (the chair's ruling of 06:28 UTC on 2026-11-29): the kind a power holds once it NO LONGER GOVERNS: its kind
+ * less the governing-only verdicts (`facts/powerKind.js :: GOVERNING_VERDICTS`: ruler, body, office, form; kindFromName writes them on the governing
+ * power alone; their readers read the governing row's kind alone). Its identity verdicts and its dm keys stay. Pure.
+ * @template T @param {T} f @returns {T}
+ */
+function withoutGoverningVerdicts(f) {
+  const kind = f && typeof f === 'object' ? /** @type {{ kind?: unknown }} */ (f).kind : undefined;
+  if (!kind || typeof kind !== 'object' || Array.isArray(kind)) return f;
+  const held = withoutGoverningVerdictsOf(/** @type {Record<string, unknown>} */ (kind)); // READER 124b's stopper (2): the ONE list, form included
+  return /** @type {T} */ (/** @type {unknown} */ ({ .../** @type {object} */ (f), kind: held }));
 }
 
 /**
@@ -433,10 +457,17 @@ function resolveGovernmentLabel(archetype, tier, factions, governing, incumbentS
  * seatCircumstancesOf`'s answer); absent, it reads NOT held (fail closed). `fallback` and `none` never keep it.
  * @param {RulingFaction} winner @param {string} form
  * @param {ReadonlyArray<string> | (() => ReadonlyArray<string>) | null | undefined} circumstances
+ * @param {unknown} [incumbent] the seat's row (its stored form answers first)
  * @returns {boolean}
  */
-function keepsForm(winner, form, circumstances) {
-  const { pair, circumstance } = pairLicense(contestKindOf(winner), form);
+function keepsForm(winner, form, circumstances, incumbent = null) {
+  // R5 (READER 124b; the chair's ruling of 20:35 UTC on 2026-11-29): a renamed seat answers by the pairs its OLD form held
+  // (`kind.form.pairs`, classes: 'own' | 'civic' | 'fallback' | 'none' | 'licensed:<circumstance>'), never by its new name
+  const kind = contestKindOf(winner);
+  const stored = storedFormOf(incumbent)?.pairs?.[kind];
+  const { pair, circumstance } = typeof stored === 'string'
+    ? (stored.startsWith('licensed:') ? { pair: 'licensed', circumstance: stored.slice('licensed:'.length) } : { pair: stored, circumstance: null })
+    : pairLicense(kind, form);
   if (pair === 'own' || pair === 'civic') return true;
   const held = pair === 'licensed' && (typeof circumstances === 'function' ? circumstances() : circumstances);
   return Array.isArray(held) && held.includes(circumstance);
@@ -526,7 +557,7 @@ export function transferRulingPower(settlement, newPowerName, opts = {}) {
   const fromGovernment = nameOf(governing);
   // The seat law (U5). Old law: `kept` false and `law` false at every read below, so the function is today's.
   const law = seatsByHolder(settlement);
-  const kept = law && keepsForm(winner, fromGovernment, opts.seatCircumstances);
+  const kept = law && keepsForm(winner, fromGovernment, opts.seatCircumstances, governing);
   const demoted = !kept && demotesIncumbent(settlement, cause, opts.demoteIncumbent) && !!fromGovernment;
   const toGovernment = kept ? fromGovernment : resolveGovernmentLabel(archetype, settlement.tier, factions, governing, demoted);
   // A1.12 PART 2 — THE SEAT IS RETYPED, NOT MERELY RENAMED. A DECLARED FUTURE-TICK
@@ -549,8 +580,11 @@ export function transferRulingPower(settlement, newPowerName, opts = {}) {
 
   const nextFactions = factions.map(f => {
     if (f === governing) {
+      // POINT 124b K3 (A3): the re-formed seat drops the kind a DM's rename wrote down (`facts/powerKind.js`): its label,
+      // category and desc are the new government's, so its kind is read from them. The kept form keeps it.
+      const seat = kept ? f : withoutKind(f);
       return {
-        ...f,
+        ...seat,
         // the kept form (U5): the body keeps its name, category and desc; only its standing below is reset
         ...(kept ? {} : {
           faction: toGovernment,
@@ -588,8 +622,9 @@ export function transferRulingPower(settlement, newPowerName, opts = {}) {
   // ⛔ NO INVENTED POWER DELTA. The house lost the seat, not its wealth or its people,
   // and how far a fall costs a house is a tuning judgment no lane may sign.
   const { id: _seatSlotId, ...houseFacts } = /** @type {RulingFaction & {id?: string}} */ (governing);
+  // K3-2 (7): the house no longer governs, so its kind keeps no governing-only verdict (it predates the governing-only writer)
   const rosterFactions = demoted ? [...nextFactions, {
-    ...houseFacts,
+    ...withoutGoverningVerdicts(houseFacts),
     faction: fromGovernment,
     ...(governing.name != null ? { name: fromGovernment } : {}),
     isGoverning: false,
@@ -614,7 +649,12 @@ export function transferRulingPower(settlement, newPowerName, opts = {}) {
   // defeated house to carry "grudges, and the possibility of revanche" — this is where
   // those live.
   const winnerName = nameOf(winner);
-  const symbioticNarrative = `${winnerName} is the power behind the ${toGovernment.toLowerCase()}. The seat answers to them now.`;
+  // POINT 124b (22:39 UTC): the {form} slot by its one formatter; the re-formed seat's form is always a table form, and a kept seat
+  // the DM renamed is an owner's name (its stored kind says so)
+  const fromOwned = powerKindOf(governing) !== null;
+  const fromSlot = formSlotOf(fromGovernment, fromOwned);
+  const toSlot = kept ? fromSlot : formSlotOf(toGovernment);
+  const symbioticNarrative = `${winnerName} is the power behind the ${toSlot}. The seat answers to them now.`;
   let pairedWithWinner = false;
   const renamedRelationships = (ps.factionRelationships || []).map(rel => {
     if (!Array.isArray(rel?.pair)) return rel;
@@ -634,7 +674,7 @@ export function transferRulingPower(settlement, newPowerName, opts = {}) {
     const other = law && rel.pair.includes(fromGovernment) && rel.pair.find(n => n !== fromGovernment);
     const said = String(rel.narrative);
     if (other && other !== winnerName && said.startsWith(`${other} is the power behind the `) && said.endsWith('. The seat answers to them now.')) {
-      return { ...next, type: 'competitive', narrative: `${other} held the ${fromGovernment.toLowerCase()} until ${winnerName} took it.` };
+      return { ...next, type: 'competitive', narrative: `${other} held the ${fromSlot} until ${winnerName} took it.` };
     }
     return next;
   });
@@ -726,12 +766,12 @@ export function transferRulingPower(settlement, newPowerName, opts = {}) {
         // taker and the form and never says "reshaped". Each wording is a row of `holderOfSeat.js :: TRANSFER_WORDINGS`.
         recentConflict: kept
           ? (cause === 'coup'
-            ? `${winnerName} seized the ${fromGovernment.toLowerCase()} and left the government as it stood.`
-            : `Power passed to ${winnerName} by ${cause}; the ${fromGovernment.toLowerCase()} stands as it was.`)
+            ? `${winnerName} seized the ${fromSlot} and left the government as it stood.`
+            : `Power passed to ${winnerName} by ${cause}; the ${fromSlot} stands as it was.`)
           : cause === 'coup'
-          ? `${nameOf(winner)} overthrew the ${fromGovernment.toLowerCase()} and reshaped the government as a ${toGovernment.toLowerCase()}.`
-          : `Power passed to ${nameOf(winner)} by ${cause}; the government now sits as a ${toGovernment.toLowerCase()}${
-            demoted ? `, and the ${fromGovernment.toLowerCase()} keep their place among the powers` : ''}.`,
+          ? `${nameOf(winner)} overthrew the ${fromSlot} and reshaped the government as a ${toSlot}.`
+          : `Power passed to ${nameOf(winner)} by ${cause}; the government now sits as a ${toSlot}${
+            demoted ? `, and the ${fromSlot} keep their place among the powers` : ''}.`,
       },
     },
     transfer,

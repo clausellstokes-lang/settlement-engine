@@ -23,6 +23,8 @@
  * owner's set (shownTraditions.js :: descriptionSetOf, TRAD-4 unit 10), as the tab describes them, so no sentence of the
  * town is printed in two of its rites and the export reads as the owner's page does.
  */
+import CardVoice from '../primitives/CardVoice.jsx';
+import { traditionCardId } from '../../domain/voices/cardIds.js';
 import { View, Text } from '@react-pdf/renderer';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, ChapterHeadline } from '../primitives/Dense.jsx';
@@ -52,7 +54,7 @@ function provenanceLine(rec) {
 /**
  * @param {{ settlement?: { traditions?: unknown, name?: string }, narrativeMode?: boolean, vm?: unknown }} props
  */
-export function Traditions({ settlement, narrativeMode }) {
+export function Traditions({ settlement, narrativeMode, voices = null }) {
   const mirror = settlement && Array.isArray(settlement.traditions) ? settlement.traditions : null;
   if (!mirror || !mirror.length) return null; // dormant / draft ⇒ byte-identical off-state.
   const descriptionSet = descriptionSetOf(settlement, 'owner', []);
@@ -100,6 +102,8 @@ export function Traditions({ settlement, narrativeMode }) {
                 {described.text}
               </Text>
             )}
+            {/* THE CARD'S ONE QUOTE (S-G1): a lit town's rite, as the screen's row carries it */}
+            <CardVoice quotes={voices} kind="tradition" id={traditionCardId(rec, true)} />
             <Text style={{ ...type.body, fontSize: pt['9'], color: palette.second, lineHeight: 1.4 }}>
               Kept in {describeTraditionWindow(rec && rec.window)}.{owner ? ` · Owner: ${owner}` : ''}{outcome ? ` · Last held: ${outcome}` : ''}
             </Text>

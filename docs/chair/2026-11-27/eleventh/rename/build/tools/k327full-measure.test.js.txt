@@ -1,0 +1,56 @@
+// K3-2 (7) FULL-CORPUS MEASURE (RENAME-BUILD 2, scratch, excluded from git): every birth of PLAN, every power renamed by the DM's
+// writer; (1) the SERVED kind's values -> the born names that give each; (2) the towns whose shared page loses a leaderless line.
+import { test } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { applyFactionRenameToSettlement } from '../../src/domain/factionRename.js';
+import { nameOf, transferRulingPower, governingFactionOf, DEPOSED_MODIFIER } from '../../src/domain/rulingPower.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { leaderlessLineOf } from '../../src/domain/people/stressPowerFaces.js';
+import { membersByRank } from '../../src/domain/people/membership.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+test('measure', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const [from, to] = (process.env.RANGE || '0:99999').split(':').map(Number);
+  for (const p of plan.slice(from, to)) {
+    const line = { seed: p.seed };
+    try {
+      const born = generateSettlementPipeline(birthConfig(p.config), null, { seed: p.seed, customContent: {} });
+      const r = clone(born);
+      const olds = (born.powerStructure?.factions || []).map((f) => nameOf(f));
+      olds.forEach((o, i) => applyFactionRenameToSettlement(r, o, `The Ashen Compact of P${i}`, { storeKind: true }));
+      const served = projectShareVeil(toPublicSafe(r, { full: false, memberOverrides: null }), null);
+      // the BASE's served record: the same served record with each power's positions travelling, as kind.face did before K3-2 (7)
+      const servedBase = clone(served);
+      for (const sf of servedBase.powerStructure?.factions || []) {
+        const of = (r.powerStructure?.factions || []).find((x) => nameOf(x) === nameOf(sf));
+        if (sf?.kind && of?.kind?.dmFace) sf.kind.dmFace = of.kind.dmFace;
+      }
+      line.powers = (r.powerStructure?.factions || []).map((f, i) => {
+        const neu = nameOf(f);
+        const sf = (served.powerStructure?.factions || []).find((x) => nameOf(x) === neu);
+        const faceless = membersByRank(r.npcs || [], neu).length === 0;
+        const sFaceless = membersByRank(served.npcs || [], neu).length === 0;
+        return { old: olds[i], ownerKind: f?.kind ?? null, servedKind: sf?.kind ?? null,
+          ownerLine: faceless ? leaderlessLineOf(r, neu) : '', servedLine: sf && sFaceless ? leaderlessLineOf(served, neu) : '',
+          servedBaseLine: sf && sFaceless ? leaderlessLineOf(servedBase, neu) : '',
+          bornLine: membersByRank(born.npcs || [], olds[i]).length === 0 ? leaderlessLineOf(born, olds[i]) : '' };
+      });
+      // THE COUP ARM (the chair's 06:28 ask): the strongest non-governing power takes the seat by a demoting coup
+      const g = governingFactionOf(r);
+      const rival = (r.powerStructure?.factions || []).filter((f) => f !== g && f?.isGoverning !== true).sort((a, b) => Number(b.power) - Number(a.power))[0];
+      if (rival) {
+        const co = transferRulingPower(clone(r), nameOf(rival), { cause: 'coup', demoteIncumbent: true });
+        if (!co.error) {
+          const pub = projectShareVeil(toPublicSafe(co.settlement, { full: false, memberOverrides: null }), null);
+          const rows = (s) => (s.powerStructure?.factions || []).map((f) => ({ gov: f?.isGoverning === true, unseated: (f?.modifiers || []).includes(DEPOSED_MODIFIER), keys: f?.kind ? Object.keys(f.kind) : null }));
+          line.coup = { owner: rows(co.settlement), served: rows(pub) };
+        } else line.coupError = co.error;
+      }
+    } catch (e) { line.err = String(e?.message || e).slice(0, 200); }
+    appendFileSync(process.env.OUT, JSON.stringify(line) + '\n');
+  }
+}, 7_200_000);

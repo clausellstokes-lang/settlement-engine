@@ -1,0 +1,41 @@
+/** @vitest-environment node */
+// SCRATCH (VOICES-ENGINE): V-9 (10) measure. Per town: the ruler's row and its `seatOf`; split = the seat is held by
+// another named row of the roster; the seat's own card (label === seatName): outcome, quote, speaker of the seat?;
+// the ruler's card: quotes of a 'depends' line signed by one of the seat. env: PLAN, OUT, FROM, TO.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+it('probe10', async () => {
+  const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+  const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+  const vp = await import('../../src/domain/voices/voicePlan.js');
+  const { derivePowerStrata } = await import('../../src/domain/dossier/powerStrata.js');
+  const { SAID_LINES } = await import('../../src/data/voices/saidLines.js');
+  const byId = new Map(Object.values(SAID_LINES).flat().map((l) => [l.id, l]));
+  await dens.loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8')).slice(Number(process.env.FROM || 0), Number(process.env.TO || 1e9));
+  for (const row of plan) {
+    let line;
+    try {
+      const s = pipe.generateSettlementPipeline(dens.birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const p = vp.voicePlanOf(s, { audience: vp.OWNER_AUDIENCE });
+      const ctx = p.cards.context;
+      const strata = derivePowerStrata(s, { audience: 'owner' });
+      const ruler = strata.powers.find((x) => x.role === 'ruler') || null;
+      const rulerName = ruler ? String(ruler.name || '') : '';
+      const seatOf = ruler ? String(ruler.seatOf || '') : '';
+      const split = !!seatOf && seatOf !== rulerName && strata.roster.some((r) => String(r.name) === seatOf);
+      const q = (k) => { const x = p.quotes.get(k); return x ? { lineId: x.lineId, text: x.text, sp: x.speaker.id, name: x.speaker.name, role: x.speaker.role, ofSeat: ctx.seatMembers.has(x.speaker.id) } : null; };
+      const seatCard = p.cards.find((c) => c.kind === 'power' && c.label === seatOf);
+      const rulerCard = p.cards.find((c) => c.kind === 'power' && c.pools.some((x) => x.startsWith('power.seat-')));
+      const dependsBySeat = [...p.quotes.values()].filter((x) => x.kind === 'power' && (byId.get(x.lineId)?.speaker || []).includes('depends') && ctx.seatMembers.has(x.speaker.id))
+        .map((x) => ({ k: `power:${x.id}`, lineId: x.lineId, text: x.text, name: x.speaker.name, onRuler: rulerCard && x.id === rulerCard.id }));
+      line = { seed: row.seed, rulerName, seatOf, split, seatMembers: ctx.seatMembers.size,
+        seatCard: seatCard ? { k: `power:${seatCard.id}`, state: seatCard.state, pools: seatCard.pools, outcome: p.outcome.get(`power:${seatCard.id}`), quote: q(`power:${seatCard.id}`) } : null,
+        rulerCard: rulerCard ? { k: `power:${rulerCard.id}`, label: rulerCard.label, state: rulerCard.state, outcome: p.outcome.get(`power:${rulerCard.id}`), quote: q(`power:${rulerCard.id}`) } : null,
+        dependsBySeat,
+        seats: p.cards.filter((c) => c.kind === 'power' && (ctx.seatNames ? ctx.seatNames.has(c.power) : (c.label === seatOf || c.pools.some((x) => x.startsWith('power.seat-')))))
+          .map((c) => ({ k: `power:${c.id}`, label: c.label, state: c.state, pools: c.pools, governments: c.governments, outcome: p.outcome.get(`power:${c.id}`), quote: q(`power:${c.id}`) })) };
+    } catch (e) { line = { seed: row.seed, error: String(e?.stack || e).slice(0, 400) }; }
+    appendFileSync(process.env.OUT, JSON.stringify(line) + '\n');
+  }
+}, 7_200_000);

@@ -1,0 +1,45 @@
+== C: towns 900 err 0; owner kind keys {'ruler': 3470, 'body': 3470, 'families': 3470, 'dmFace': 3470, 'office': 3470, 'occupier': 3470, 'craftPower': 3470, 'creditor': 3470, 'dmGuild': 3470, 'dmThievesGuild': 3470, 'archetype': 108}; served kind keys {'ruler': 3468, 'body': 3468, 'families': 3468, 'office': 3468, 'occupier': 3468, 'craftPower': 3468, 'creditor': 3468, 'archetype': 106}; served arrays of positions 0
+  owner leaderless line != born: 0 []; served prints a line under a renamed power: 0
+  shared page LOSES the line: 15 powers on 15 towns:
+    ('dp-thorp-19', "People's Council", 'It has no one leader yet: the commons speak for it')
+    ('dp-thorp-70', 'Grain Holders', 'It is no one body: it is every household and deale')
+    ('dp-thorp-94', 'Grain Holders', 'It is no one body: it is every household and deale')
+    ('dp-thorp-117', 'War Council', 'It has no one captain: the able-bodied householder')
+    ('dp-thorp-126', 'War Council', 'It has no one captain: the able-bodied householder')
+    ('dp-hamlet-83', 'War Council', 'It has no one captain: the able-bodied householder')
+    ('dp-hamlet-87', "People's Council", 'It has no one leader yet: the commons speak for it')
+    ('dp-hamlet-123', 'War Council', 'It has no one captain: the able-bodied householder')
+    ('dp-hamlet-133', 'Quarantine Council', 'It has no one head: the households of each street ')
+    ('dp-village-5', 'Quarantine Council', 'It has no one head: the households of each street ')
+    ('dp-village-111', 'Quarantine Council', 'It has no one head: the households of each street ')
+    ('dp-town-53', 'War Council', 'It has no one captain: the able-bodied householder')
+    ('dp-town-89', 'War Council', 'It has no one captain: the able-bodied householder')
+    ('dp-town-140', 'War Council', 'It has no one captain: the able-bodied householder')
+    ('dp-town-142', 'Reform Congregation', 'It has no one priest yet: its people meet in their')
+  served ruler: 5 values; 1 given by ONE born name: [('"occupier"', ['Occupation Authority'])]
+  served body: 2 values; 0 given by ONE born name: []
+  served families: 2 values; 0 given by ONE born name: []
+  served office: 6 values; 4 given by ONE born name: [('["lord\'s steward"]', ['Feudal Stewardship']), ('["headman"]', ["Headman's Authority"]), ('["reeve"]', ['Elected Reeve']), ('["mayor"]', ['Town Mayor'])]
+  served occupier: 2 values; 1 given by ONE born name: [('true', ['Occupation Authority'])]
+  served craftPower: 2 values; 1 given by ONE born name: [('true', ['Craft Guilds'])]
+  served creditor: 2 values; 0 given by ONE born name: []
+  served archetype: 2 values; 0 given by ONE born name: []
+== V: towns 900 err 0; owner kind keys {'ruler': 3208, 'body': 3208, 'families': 3208, 'dmFace': 3208, 'office': 3208, 'occupier': 3208, 'craftPower': 3208, 'creditor': 3208, 'dmGuild': 3208, 'dmThievesGuild': 3208, 'archetype': 100}; served kind keys {'ruler': 3202, 'body': 3202, 'families': 3202, 'office': 3202, 'occupier': 3202, 'craftPower': 3202, 'creditor': 3202, 'archetype': 94}; served arrays of positions 0
+  owner leaderless line != born: 0 []; served prints a line under a renamed power: 0
+  shared page LOSES the line: 8 powers on 8 towns:
+    ('dp-thorp-122', 'War Council', 'It has no one captain: the able-bodied householder')
+    ('dp-thorp-142', "People's Council", 'It has no one leader yet: the commons speak for it')
+    ('dp-hamlet-2', 'Grain Holders', 'It is no one body: it is every household and deale')
+    ('dp-hamlet-117', 'Grain Holders', 'It is no one body: it is every household and deale')
+    ('dp-hamlet-119', 'War Council', 'It has no one captain: the able-bodied householder')
+    ('dp-hamlet-133', 'Quarantine Council', 'It has no one head: the households of each street ')
+    ('dp-village-97', 'War Council', 'It has no one captain: the able-bodied householder')
+    ('dp-village-128', 'Monster Hunters / Adventurers', 'It has no one captain: the hunters come and go, an')
+  served ruler: 6 values; 1 given by ONE born name: [('"occupier"', ['Occupation Authority'])]
+  served body: 2 values; 0 given by ONE born name: []
+  served families: 2 values; 0 given by ONE born name: []
+  served office: 6 values; 4 given by ONE born name: [('["lord\'s steward"]', ['Feudal Stewardship']), ('["headman"]', ["Headman's Authority"]), ('["reeve"]', ['Elected Reeve']), ('["mayor"]', ['Town Mayor'])]
+  served occupier: 2 values; 1 given by ONE born name: [('true', ['Occupation Authority'])]
+  served craftPower: 2 values; 1 given by ONE born name: [('true', ['Craft Guilds'])]
+  served creditor: 2 values; 1 given by ONE born name: [('true', ["Creditor's Representative"])]
+  served archetype: 2 values; 1 given by ONE born name: [('"government"', ['Elected Reeve'])]

@@ -53,7 +53,7 @@
  *  - FIRST-PAINT CLOSURE (§441.5(d)): `src/domain/undercity/**` never imports `src/domain/townMap/**`.
  *  - ONE TRUTH WITH THE TRAIN: the seeds come from UC-0's `deriveStrataExistence`, the anchor key
  *    from UC-0's `institutionAnchorKey`, the joint kinds from UC-0's `jointVocabulary.js`, the wall
- *    fact from the accessor MF-UC0's packet NAMED (`defenseProfileHasWalls`, causalState.js:380).
+ *    fact from the accessor MF-UC0's packet NAMED (`defenseProfileHasWalls`, causalState.js:383).
  *    Nothing here restates any of them.
  *  - THE UNIVERSAL FRONT (§175.1): every colonized piece names its surface cover. Where the seed is
  *    a REAL institution the front IS that institution, by canonical key; where the seed is UC-1's
@@ -375,7 +375,7 @@ function frontFor(seed) {
  * THE SMUGGLERS' TUNNEL (§311.8.2(d), §441.5(c)) — the one row whose licence is a SURFACE fact:
  * "smugglers' tunnels ONLY where a wall or toll makes the dig worth it — a bypass needs something
  * to bypass". The WALL half reads the accessor MF-UC0's packet named (`defenseProfileHasWalls`,
- * causalState.js:306, the same fact the map draws). The TOLL half has NO TYPED HOME: no engine
+ * causalState.js:309, the same fact the map draws). The TOLL half has NO TYPED HOME: no engine
  * accessor exists and the catalog's toll rows ('Toll bridge', 'Customs house', 'Gates (if walled)',
  * "Harbour master's office") carry no facet a chokepoint read could resolve, and a name-list match
  * is REFUSED BY NAME everywhere in this train. The slot is therefore typed and inert (D-UC0-2,

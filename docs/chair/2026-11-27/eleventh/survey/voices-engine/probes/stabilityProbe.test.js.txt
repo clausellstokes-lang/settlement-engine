@@ -1,0 +1,33 @@
+/** @vitest-environment node */
+// SCRATCH (VOICES-ENGINE): the restated stability property (tests/helpers/voicesStability.js) on every row of PLAN, for two
+// edits: EDIT=added (an `anyone` line added to every pool) or EDIT=copy (a copy of every line under a new id). OUT jsonl.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+it('stability', async () => {
+  const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+  const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+  const real = await import('../../src/domain/voices/voicePlan.js');
+  const { stabilityOf } = await import('../helpers/voicesStability.js');
+  await dens.loadGenerationLawPayloads();
+  const edit = process.env.EDIT;
+  vi.resetModules();
+  vi.doMock('../../src/data/voices/saidLines.js', async () => {
+    const r = await vi.importActual('../../src/data/voices/saidLines.js');
+    const v = { welcoming: { text: 'Added warmly.' }, transactional: { text: 'Added at a cost.' }, cautious: { text: 'Added, maybe.' }, dismissive: { text: 'Added.' } };
+    return { SAID_LINES: Object.fromEntries(Object.entries(r.SAID_LINES).map(([k, rows]) => [k, edit === 'copy'
+      ? [...rows, ...rows.map((l) => ({ ...structuredClone(l), id: `COPY.${l.id}` }))] : [...rows, { id: `ADDED.${k}`, speaker: ['anyone'], versions: v }]])) };
+  });
+  const edited = await import('../../src/domain/voices/voicePlan.js');
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  for (const row of plan) {
+    let line;
+    try {
+      const s = pipe.generateSettlementPipeline(dens.birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const a = real.voicePlanOf(structuredClone(s), { audience: 'owner' });
+      const b = edited.voicePlanOf(structuredClone(s), { audience: 'owner' });
+      const r = stabilityOf(s, a, b);
+      line = { seed: row.seed, moved: r.moved.length, roots: r.roots, outside: r.outside, links: Object.fromEntries(r.links) };
+    } catch (e) { line = { seed: row.seed, error: String(e?.stack || e).slice(0, 400) }; }
+    appendFileSync(process.env.OUT, JSON.stringify(line) + '\n');
+  }
+}, 7_200_000);

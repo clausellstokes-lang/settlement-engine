@@ -410,10 +410,10 @@ function powerFor(want, settlement, reader) {
     if (want === 'merchantry') return a === FACTION_ARCHETYPES.MERCHANT || a === FACTION_ARCHETYPES.CRAFT;
     return a === FACTION_ARCHETYPES.RELIGIOUS;
   };
-  const candidates = listOf(recordOf(settlement.powerStructure).factions).map(recordOf).filter((f) => !barred(f) && fits(f));
+  const roster = listOf(recordOf(settlement.powerStructure).factions).map(recordOf); const candidates = roster.filter((f) => !barred(f) && fits(f));
   /** @param {Rec} f @returns {string} */
   const n = (f) => str(nameOf(/** @type {Parameters<typeof nameOf>[0]} */ (f)));
-  const best = candidates.sort((x, y) => (Number(y.power) || 0) - (Number(x.power) || 0) || (n(x) < n(y) ? -1 : n(x) > n(y) ? 1 : 0))[0];
+  const best = candidates.sort((x, y) => (Number(y.power) || 0) - (Number(x.power) || 0) || (roster.indexOf(x) - roster.indexOf(y)))[0]; // READER 124b's stopper 2: a tie breaks on born position, never the name
   return best && n(best) ? n(best) : null;
 }
 

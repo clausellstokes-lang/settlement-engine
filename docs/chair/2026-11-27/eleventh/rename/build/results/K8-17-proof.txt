@@ -1,0 +1,22 @@
+# K8-17 (the chair's ruling of 12:19 UTC on 2026-11-30): the debt crisis's own power by its stored kind. RENAME-BUILD 4, Mon Nov 30 12:41:29 UTC 2026.
+# red c3769f9ab ((z4) at C dp-town-60: 'renamed: the stored kind keeps the fact: expected false to be true'); cure f4f71a655 (one clause in
+# facts/crisisBody.js :: crisisBodyOf); the mutant (the name only, the clause removed) reds (z4) again; typecheck:domain:strict 1113 (1113).
+# MEASURED, all 1,800, every power renamed through the store (tools/debt-harness.jsx), before (cd4a07f19) and after (1b31b80a2):
+#   the debt fact flipped (true -> false): before C 5 | V 14 towns; after 0 | 0.
+#   the crisis card's quote moved: before C dp-town-60, C dp-metropolis-0, V dp-city-86; after 0.
+#   the other crisis powers with no face row (no stored key; asked at birth only) still flip, unchanged: C recently_betrayed 1,
+#   mass_migration 3; V insurgency 4, mass_migration 2, recently_betrayed 7 (the LIMIT named in K8-INVENTORY (vi)).
+#   '/creditor/' names, on the corpora: "Creditor's Representative" (C 5, V 14) and C dp-city-113's "Crown Creditors (Noble Coalition)"
+#   (a debt town, its fact true born and renamed by its face row): the stored verdict and the name rule agree on every birth.
+# BIRTHS at 1b31b80a2 against fce944924: C 900 / 900, V 900 / 900 byte-equal, 0 errors.
+# The four test files that name crisisBody, each alone at 1b31b80a2:
+tests/architecture/powerKindNameReads.test.js	0	Tests  3 passed (3)
+tests/domain/facts/census2dTables.test.js	0	Tests  11 passed (11)
+tests/domain/powerKindKeepsOnRename.test.js	0	Tests  47 passed (47)
+tests/domain/crisisNamesWhatItHolds.test.js	0	Tests  10 passed (10)
+# THE WALKER's ROW corrected (4d15c91ef): crisisBody.js routed, not identity; its identity rows re-read (K8-INVENTORY (vi)); cultureDistance.js
+# re-labelled: identity across two records, a limit. Lighting by its door 1b31b80a2 (titles 32,509 -> 32,511).
+# FIRST PAINT at 1b31b80a2 (fresh dist) against fce944924: raw +6013 / gzip +2082 / Brotli +1551. K8-17 adds 0 B RAW to first paint (every
+# first-paint chunk raw-equal to the merge cd4a07f19's: facts/crisisBody.js is not in it); gzip -47 / Brotli -144 against the merge come, PLAUSIBLY (not diffed: the merge's dist was rebuilt over), from
+# the chunks' re-hashed file names inside their import strings (same length, different bytes), not from code.
+# 1b31b80a2 {"n":8,"raw":1211785,"gz":386830,"br":324619,"per":{"assets/index":{"raw":493308,"gz":157227,"br":130582},"assets/vendor-react":{"raw":193176,"gz":60454,"br":52076},"assets/vendor-state":{"raw":17046,"gz":7106,"br":6420},"assets/kernel":{"raw":5647,"gz":2836,"br":2562},"assets/data":{"raw":163954,"gz":49152,"br":40342},"assets/content-identity":{"raw":5362,"gz":2610,"br":2244},"assets/engine-core":{"raw":329713,"gz":105973,"br":89074},"assets/vendor-icons":{"raw":3579,"gz":1472,"br":1319}}}

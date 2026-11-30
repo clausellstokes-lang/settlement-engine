@@ -27,6 +27,11 @@
  * id is stored, never re-derived), and `config.customName` and `_config.customName` hold the CURRENT name (K2-11: the name is
  * regen-surviving), so after a rename back they hold the born name where they held none (or the DM's old custom name); and
  * the owner's mark `nameSetByOwner` holds the current name (point 124c (C)), where a born record holds none.
+ * THE NAMED LIMIT (the chair's ruling K2-8, READER 124's finding 6): a town renamed to a word its own stored sentences
+ * already hold, then renamed again or back, has that word rewritten too: the cascade cannot tell the town's new name from
+ * the same word already standing in a home. Ana renamed Ford, where an arrival scene reads "Ana keeps the Ford gate",
+ * reads "Ford keeps the Ford gate"; renamed back, "Ana keeps the Ana gate". Nothing is built for it (no new field);
+ * its reach is measured in `docs/chair/2026-11-27/eleventh/rename/build/K2-PROOF.md` (the named limits).
  * Pure: the record handed in is never mutated.
  */
 import { substituteWholeWord } from '../lib/wholeWord.js'; // K2-6: the leaf, never `narrativeMutations.js` (a lazy chunk)

@@ -1,0 +1,34 @@
+# THE NEW KEY ORDER OF A STORED GOVERNING KIND (71c9d87b2: ruler, body, office, form first), ONE PAGE RUN (the thirteenth chair's step 4;
+# READER 124b's "next tip" check). RENAME-BUILD 4, at 15752960f (the cure; the order is 71c9d87b2's), tools/korder-harness.jsx, every
+# 6th birth of C and V (300: 50 of each size), finished Mon Nov 30 11:05:36 UTC 2026.
+# HOW COMPARED: each birth, every power renamed through the store (as R4); then the SAME renamed record with every power's kind re-keyed
+# (a) in the order the writer emitted BEFORE 71c9d87b2 (ruler, body, families, dmFace, dm/archetype, office, form, then the rest) and
+# (b) in REVERSE order. Each of the three stamped (publicProse), its owner page and shared page rendered (every tab walked), and three
+# records serialised: the stamped owner record, the public road (toPublicSafe, not full, through the share veil) and the DM-full share.
+# Against the tip's own order: pages, every view's line list compared EXACTLY (order included); records as JSON with every object's
+# keys sorted (VALUES); and the raw JSON after sorting only the kind objects' keys (so order moved nowhere else).
+{
+ "n": 300,
+ "err": 0,
+ "bad": [],
+ "raw": {
+  "owner": 600,
+  "public": 600,
+  "full": 600
+ },
+ "sizes": {
+  "thorp": 50,
+  "city": 50,
+  "metropolis": 50,
+  "hamlet": 50,
+  "village": 50,
+  "town": 50
+ },
+ "gov": {
+  "ruler,body,office,form,families,dmFace,occupier,craftPower,dmCreditor,commerceGuild,estate,sovereign,claimant,dmGuild,dmThievesGuild": 289,
+  "ruler,body,office,form,families,dmFace,archetype,occupier,craftPower,dmCreditor,commerceGuild,estate,sovereign,claimant,dmGuild,dmThievesGuild": 11
+ }
+}
+# n: births; bad: any page view or record value that moved under (a) or (b): NONE. raw: comparisons whose raw JSON differs (600 = every
+# birth, both orders, each road): the comparator sees the order, and once the kind objects' keys are sorted the raw JSON is equal on all
+# 600 x 3. gov: the tip's governing key orders met. So no page line and no served or stored value moves by the ORDER of a kind's keys.

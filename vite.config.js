@@ -449,7 +449,7 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   '/src/domain/display/numberWords.js',
   '/src/domain/display/threatAssessment.js',
   '/src/domain/display/warStatus.js',
-  '/src/domain/factionRename.js',
+  '/src/domain/factionRename.js', '/src/domain/seat/formVerdicts.js', // 124b: formVerdicts.js rides with its one importer (the note at this file's foot)
   '/src/domain/facts/bareLine.js',
   '/src/domain/facts/crisisKind.js',
   '/src/domain/facts/defence.js',
@@ -1156,6 +1156,14 @@ export default defineConfig({
           // ~4 kB mutation helper. A dynamic edge from an eager module is a lazy
           // boundary, not a first-paint risk, so this pin is safe in both
           // directions and cuts a real download on the AI path.
+          // ── The ruler-kind label table (EAGER LEAF, zero imports; point 124b, the chair's ruling of 05:06 UTC on 2026-11-29) ──
+          // `facts/rulerKindLabel.js` is EXCISED from the derived engine-core grouping (ENGINE_SHARED_DOMAIN_EXCISIONS), but since
+          // K3-2's cure (952b66bd9) the EAGER leaf `facts/powerKind.js` imports it, so first paint reaches it UNPINNED and Rollup
+          // would co-locate it into the lazy engine chunk (tests/build/engineChunkLazy.test.js). Pinned to engine-core, where
+          // its eager importer lands; it imports nothing, so engine-core gains no edge.
+          if (id.includes('/src/domain/facts/rulerKindLabel.js'))
+            return 'engine-core';
+
           // ── The whole-word substitution (EAGER LEAF, zero imports; point 124's K2-6) ──
           // `lib/wholeWord.js` is imported by the EAGER town rename (`domain/townRename.js`, on the store's path) and by
           // `narrativeMutations.js`. Left unmatched, Rollup folds it into the narrative-mutations manual chunk (a manual
@@ -1519,6 +1527,13 @@ export default defineConfig({
           // sample tables, …) ride 'data-lazy' and are fetched with whichever
           // lazy chunk first imports them. Derived, not curated — see
           // computeEagerDataModules above. @enforced-by vendorPdfLazy.test.js.
+          // S-G1, THE CHAIR's RULING V-8 (8) (22:14 UTC 2026-11-28): THE VOICES' LINES RIDE A CHUNK OF THEIR OWN. As
+          // unpinned data they fell through to 'data-lazy' (+130 kB), which 140-odd lazy chunks statically import, so every
+          // one of them fetched the quoted speech with it. Pinned here, only the plan's chunk (`domain/voices/voicePlan.js`,
+          // the one importer the importers' guard allows) imports them; the two files import nothing, so no unassigned
+          // module folds in. @guarded-by tests/build/voicesLinesChunk.test.js
+          if (id.includes('/src/data/voices/'))
+            return 'voices-lines';
           if (id.includes('/src/data/'))
             return isEagerData(id) ? 'data' : 'data-lazy';
         },
@@ -1602,3 +1617,19 @@ export default defineConfig({
     },
   },
 });
+
+// ── POINT 124b (RENAME-BUILD 3, the chair's grant recorded at 98816f59e): seat/formVerdicts.js in FIRSTPAINT2_LAZY_DOMAIN ──
+// Written here, below every cited line of this file, so that no `vite.config.js:<line>` the repository cites moves; the row
+// itself shares factionRename.js's line above. WHY: formVerdicts.js (the one writer of a renamed seat's stored form) has ONE
+// static importer in src, domain/factionRename.js, itself in this list (coherence-lazy). The ESD derivation reaches it through
+// generators/power/factionLabelClose.js -> factionRename.js, and without the row it seeded the eager graph: it sat in EAGER
+// engine-core, and its imports data/cultureOfficeTitles.js -> data/officeTitles.js rode the EAGER `data` chunk, although no
+// module of the first-paint graph imports it. MEASURED both ways (npm run build at 9385512e5, raw / gzip -9 / Brotli q11 of
+// index.html's scripts and preloads; RENAME-BUILD 3's results/R-sizes-cause.txt): first paint 1,216,397 / 387,746 / 325,391 B
+// without the row, 1,205,010 / 384,731 / 323,054 B with it (912d98302: 1,202,617 / 383,793 / 322,364); the `data` chunk
+// 174,602 -> 163,585 B, byte-equal to 912d98302's. THE FIX-B2 COUNT (the emitted graph, both builds): the one importer and
+// formVerdicts.js land in the same chunk, coherence-lazy; no chunk gains a static import of the lazy `engine` chunk; three
+// modules change chunk (formVerdicts.js engine-core -> coherence-lazy, cultureOfficeTitles.js and officeTitles.js data ->
+// data-lazy) and one chunk's import set narrows (seatKeeperDisplay's drops `data`); 466 of 601 chunks re-hash.
+// @guarded-by tests/build/engineChunkLazy.test.js (no first-paint-reachable excision is left unpinned) and
+//   tests/build/vendorPdfLazy.test.js (the first-paint byte budget).

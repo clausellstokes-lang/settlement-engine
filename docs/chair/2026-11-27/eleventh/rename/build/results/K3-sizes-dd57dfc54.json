@@ -1,0 +1,40 @@
+{
+ "firstPaint": {
+  "preloads": 8,
+  "raw": 1201350,
+  "gzip": 383377,
+  "brotli": 321784
+ },
+ "generationWorker": {
+  "files": [
+   "generation.worker-9WZMNtSE.js"
+  ],
+  "raw": 2744088,
+  "gzip": 847914,
+  "brotli": 648617
+ },
+ "engine": {
+  "files": [
+   "engine-BMAdk3th.js"
+  ],
+  "raw": 937247,
+  "gzip": 307235,
+  "brotli": 249707
+ },
+ "pdfRenderWorker": {
+  "files": [
+   "pdfRender.worker-D9RgPtPf.js"
+  ],
+  "raw": 3150678,
+  "gzip": 1020183,
+  "brotli": 830499
+ },
+ "advanceWorker": {
+  "files": [
+   "advanceInterval.worker-D00ua49g.js"
+  ],
+  "raw": 3055052,
+  "gzip": 987535,
+  "brotli": 768219
+ }
+}

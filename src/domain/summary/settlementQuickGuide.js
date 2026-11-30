@@ -16,6 +16,7 @@ import { crisisHookFor } from '../crisis/crisisHooks.js';
 import { resolveSibling } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js'; import { guildHouseStands } from '../facts/guild.js'; // TAIL-CLOSE-SRC-4: one line
 import { atomHolds } from '../facts/factVocabulary.js';
+import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b R1: a renamed power's stored guild and estate verdicts
 import { collectPlotHooks } from '../dossier/plotHooks.js';
 import { formatCount } from '../formatNumber.js';
 import { institutionDisplayName } from '../display/institutionDisplayName.js';
@@ -462,15 +463,16 @@ const CRIMINAL_POWER = /\b(?:thie(?:f|ves)|assassin|beggar|smuggler|criminal)/i;
 const OCCUPIED_RULE = 'held, for now, by another power';
 
 /**
- * The powers on the record whose names match, each with its own standing.
- * @param {SettlementQuickGuideSource} source @param {RegExp} re
+ * The powers on the record whose names match, each with its own standing. POINT 124b R1: a power the DM renamed answers by the
+ * verdict its old name gave (`facts/powerKind.js`: `kind.commerceGuild`, `kind.estate`), else by its name.
+ * @param {SettlementQuickGuideSource} source @param {RegExp} re @param {'commerceGuild' | 'estate'} key the stored verdict
  * @returns {Array<{ standing: string }>}
  */
-function powersNamed(source, re) {
+function powersNamed(source, re, key) {
   const factions = /** @type {{ powerStructure?: { factions?: unknown } | null }} */ (source)?.powerStructure?.factions;
   return (Array.isArray(factions) ? factions : [])
-    .map((/** @type {{ faction?: unknown, powerLabel?: unknown } | null} */ f) => ({ name: cleanText(f?.faction), standing: cleanText(f?.powerLabel) }))
-    .filter((f) => !!f.name && re.test(f.name) && !CRIMINAL_POWER.test(f.name));
+    .map((/** @type {{ faction?: unknown, powerLabel?: unknown } | null} */ f) => ({ name: cleanText(f?.faction), standing: cleanText(f?.powerLabel), stored: powerKindOf(f)?.[key] }))
+    .filter((f) => !!f.name && (f.stored ?? (re.test(f.name) && !CRIMINAL_POWER.test(f.name))));
 }
 
 /**
@@ -504,11 +506,11 @@ function scopeAgainstRule(phrase, source, facts) {
   if (kind == null) return out;
   const occupied = kind === 'occupier' || facts.crisis?.has?.('occupied') === true;
   const elder = kind === 'elder';
-  const guilds = powersNamed(source, GUILD_POWER);
+  const guilds = powersNamed(source, GUILD_POWER, 'commerceGuild');
   if (guilds.length && guilds.every((g) => g.standing === 'Suppressed')) {
     out = out.replace('run by guild and estate', 'run by its estates').replace(', under temple and guild', ', under the temple');
   }
-  const estates = kind === 'lord' || powersNamed(source, ESTATE_POWER).some((p) => !!p.standing && p.standing !== 'Suppressed');
+  const estates = kind === 'lord' || powersNamed(source, ESTATE_POWER, 'estate').some((p) => !!p.standing && p.standing !== 'Suppressed');
   const caravan = facts.route !== 'isolated' && ((facts.imports || []).length > 0 || (facts.exports || []).length > 0);
   /** @type {ReadonlyArray<readonly [string, boolean, string]>} [the clause, does the record bear it, what prints if not] */
   const clauses = [

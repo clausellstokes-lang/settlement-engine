@@ -1,0 +1,30 @@
+# the widened walker (F1-F6) against the list as it stood at 912d98302, run Sun Nov 29 22:46:24 UTC 2026
+     × every file that reads a power's name by a regex or a name table is listed, at its count 16ms
+     × the list shrinks with the code: no row outlives its reads, none counts more than the file holds 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
++   "src/components/GenerateWizard.jsx: 1 read(s), not listed",
++   "src/domain/causalState.js: 2 read(s), not listed",
++   "src/domain/display/stateProse/defenseStateProse.js: 1 read(s), not listed",
++   "src/domain/display/stateProse/generalStateProse.js: 1 read(s), not listed",
++   "src/domain/facts/guild.js: 1 read(s), not listed",
++   "src/domain/facts/rulerKind.js: 1 read(s), not listed",
++   "src/domain/facts/rulingBody.js: 2 read(s), not listed",
++   "src/domain/people/stressPowerFaces.js: 2 read(s), not listed",
++   "src/domain/rulingPower.js: 1 read(s), not listed",
++   "src/domain/seat/holderOfSeat.js: 3 read(s), not listed",
++   "src/domain/spatial/cultureDistance.js: 1 read(s), not listed",
++   "src/domain/summary/settlementQuickGuide.js: 1 read(s), not listed",
++   "src/domain/worldPulse/militaryStrength.js: 2 read(s), not listed",
++   "src/generators/people/rareSecrets.js: 1 read(s), not listed",
++   "src/generators/people/representatives.js: 1 read(s), not listed",
++   "src/domain/display/governanceAccount.js: 3 > 1",
++   "src/domain/dossier/powerStrata.js: 2 > 1",
++   "src/generators/factionDynamics.js: 3 > 2",
++   "src/generators/power/factionStanding.js: 4 > 3",
++   "src/generators/power/stressFactions.js: 24 > 14",
++   "src/domain/display/governanceAccount.js: listed 1, found 3",
++   "src/domain/dossier/powerStrata.js: listed 1, found 2",
++   "src/generators/factionDynamics.js: listed 2, found 3",
++   "src/generators/power/factionStanding.js: listed 3, found 4",
++   "src/generators/power/stressFactions.js: listed 14, found 24",
+      Tests  2 failed | 1 passed (3)

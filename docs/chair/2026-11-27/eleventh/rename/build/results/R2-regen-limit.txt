@@ -1,0 +1,39 @@
+# REGEN's LIMIT (RENAME-BUILD 3; the chair's ruling (4) of 20:17 UTC on 2026-11-29), measured at 4a7766e92 (complete when read at 23:36:55 UTC, date -u): every 3rd birth of C and V (300 + 300),
+# every power renamed through the store; regenNPCsPipeline and regenHistoryPipeline with ONE seed on the born and the renamed town; each power's old and new name (and display forms) to one token.
+# Lines = NPC fields differing beyond the names (role, title, memberships [power, rank], goal, secret); people = cards whose id moved (missing on one side, extra on the other); history = events differing.
+C {"towns":300,"errors":0,"people":9122,"idsMoved":103,"linesByField":{"role":92,"goal":5920,"secret":18,"powers":1859,"title":3},"townsByField":{"role":92,"goal":186,"secret":13,"powers":179,"title":3},"historyLines":3,"historyTowns":3}
+V {"towns":300,"errors":0,"people":8823,"idsMoved":77,"linesByField":{"role":152,"title":12,"secret":25,"goal":5461,"powers":1696},"townsByField":{"role":152,"title":12,"secret":24,"goal":188,"powers":183},"historyLines":7,"historyTowns":7}
+# examples
+dp-thorp-33 role: Household Elder => Elder
+dp-hamlet-84 role: Headman => Elder
+dp-village-21 goal: {"short":"Make sure no new rule from those who govern costs the hunter's lodge anything this season.","long":"Get so far => {"short":"Make sure no new rule from those who govern costs the hunter's lodge anything this season.","long":"Get so far
+dp-village-72 goal: {"short":"Have those who govern confirm, in writing, who may give orders at the fowling nets.","long":"Lead §P1§ one day => {"short":"Have those who govern confirm, in writing, who may give orders at the fowling nets.","long":"Be counted one da
+dp-town-0 powers: [["§P1§",3]] => [["§P1§",null]]
+dp-town-39 role: First Magnate => Mayor
+dp-town-75 goal: {"short":"Remind Gunter Schneider, quietly, of what is owed.","long":"Build the work at the stable district into a trade => {"short":"Keep the old lessons between them and Nora Herrmann private.","long":"Reach the top of §P1§ by the long road, 
+dp-town-114 goal: {"short":"Pay every hand at the barracks in full and on time this season.","long":"Make §P0§ so much their own that it c => {"short":"Pay every hand at the barracks in full and on time this season.","long":"Make §P0§ so much their own that it c
+dp-city-0 goal: {"short":"Settle one quarrel inside §P1§ before Taha al-Mawsili can settle it and take the credit.","long":"See the ques => {"short":"Settle one quarrel inside §P1§ before Dhul-Nun al-Maghribi can settle it and take the credit.","long":"See the
+dp-city-39 goal: {"short":"Collect what is owed to the houses of worship before the season is out.","long":"Leave Nalayani Panda with no  => {"short":"Collect what is owed to the houses of worship before the season is out.","long":"Pass on to someone new what p
+dp-city-75 role: Master of the Guilds => Lord Mayor
+dp-city-114 goal: {"short":"Ask Tubertus Falco for advice on one hard decision this season.","long":"Hand §P3§ on to an heir of their own  => {"short":"Ask Tubertus Falco for advice on one hard decision this season.","long":"Hand §P3§ on to an heir of their own 
+dp-metropolis-0 role: Master of the Guilds => Lord Mayor
+dp-metropolis-39 goal: {"short":"Give Ruadh O'Sullivan one task this season that will show whether they can be trusted.","long":"Make peace bet => {"short":"Give Hugh Tobin one task this season that will show whether they can be trusted.","long":"Make peace between §
+dp-metropolis-75 role: Master of the Guilds => Lord Mayor
+dp-metropolis-114 goal: {"short":"Bring Yuna Xiao together with someone who can help them.","long":"Lead §P8§ so long and so well that no one, S => {"short":"Spend an evening with Isako Qian this season and talk over the work as they once did.","long":"Lead §P8§ so lo
+dp-thorp-12 title: the eldest => the head of §P0§
+dp-hamlet-15 goal: {"short":"Take over one of Vagn Olafsson's duties in §P0§ this season, and be seen to do it well.","long":"Collect every => {"short":"Do one thing for §P0§ this season that the people who lead it cannot ignore.","long":"Collect everything Vidar
+dp-hamlet-123 goal: {"short":"Look for a way to do more at the alehouse with the same hands.","long":"Lead §P0§ one day, with Hedwig Hoffman => {"short":"Look for a way to do more at the alehouse with the same hands.","long":"Be counted one day among those who lea
+dp-village-45 powers: [["§P0§",3]] => [["§P0§",null]]
+dp-village-129 powers: [["§P1§",2]] => [["§P1§",null]]
+dp-town-21 role: First Magnate => Mayor
+dp-town-57 role: the council's fixer => the head of §P2§
+dp-town-96 role: the council's fixer => the head of §P0§
+dp-town-132 title: the council's fixer => the head of §P0§
+dp-city-21 role: First Magnate => Lord Mayor
+dp-city-57 goal: {"short":"Win the dispute with §P3§ over a broken promise of support before the season is out.","long":"See the brickmak => {"short":"Win the dispute with §P3§ over a broken promise of support before the season is out.","long":"Build up enough 
+dp-city-96 goal: {"short":"Take the last payment from the rival gangs, and find a way to end the arrangement.","long":"Win the fight over => {"short":"Take the last payment from the rival gangs, and find a way to end the arrangement.","long":"Be remembered as t
+dp-city-132 goal: {"short":"Keep Hasan al-Wahabi from calling in what is owed this season.","long":"Keep Sameer al-Maghribi loyal for life => {"short":"Do Rabab al-Dawla a favour big enough to count against what is owed.","long":"Make the monasteries too sound f
+dp-metropolis-21 goal: {"short":"Make sure every decision of §P2§ this season goes out under their own name.","long":"Make peace between §P2§ a => {"short":"Make sure every decision of §P2§ this season goes out under their own name.","long":"See the question of who s
+dp-metropolis-57 role: Doge => Lord Mayor
+dp-metropolis-96 goal: {"short":"Keep the old lessons between them and Connor Flaherty private.","long":"See the question of who speaks for the => {"short":"Learn what Liam Gordon has been saying about them, and to whom.","long":"See the question of who speaks for th
+dp-metropolis-132 goal: {"short":"Win the dispute with §P0§ over a ruling that one power refuses to obey before the season is out.","long":"Be r => {"short":"Win the dispute with §P0§ over a ruling that one power refuses to obey before the season is out.","long":"Pass

@@ -54,7 +54,7 @@
  * extracted), with the corpus DERIVED INSIDE THAT ARCHIVE so both halves of the
  * measurement belong to one commit. It reported all three:
  *
- *   TCD-1  src/domain/rulingPower.js:225        `faction?.id`     @factions
+ *   TCD-1  src/domain/rulingPower.js:225 at eca65c8a `faction?.id`     @factions
  *          + 31 further `.id`-on-a-faction reads across 12 modules
  *   TCD-2  envoyNegotiationPictureBuilder.js:137 `settlement.economy`  @settlement
  *                                          :138 `settlement.trade`    @settlement

@@ -97,7 +97,17 @@ import { personBareNameRewrite, personNameRewrite, storedNamesOf } from './townR
 import { bareNameOf, laterMentionWords, qualifiedPossessiveOf, secondMentions, SENTENCE_BREAK } from '../data/people/personMention.js'; // K12-S3: the generator's later mention
 import { powerNameAfterArticle, powerSentenceName } from './display/powerSentenceName.js';
 import { deepClone } from './clone.js';
-import { nameOf } from './rulingPower.js';
+import { governingFactionOf, nameOf } from './rulingPower.js';
+import { kindFromName, GUILD_NAMED, THIEVES_GUILD_NAMED } from './facts/powerKind.js';
+import { boughtHallOldNameOfCriminalRow } from '../data/boughtHallNames.js';
+import { ruledByBodyOfLabel } from './facts/rulingBody.js';
+import { categoryArchetypeOf, factionArchetype } from './factionArchetypes.js';
+import { faceRowsOfName } from './people/stressPowerFaces.js';
+import { officeKeysOfForm } from './facts/officeForms.js';
+import { formVerdicts } from './seat/formVerdicts.js';
+import { formSlotOf } from './seat/seatTable.js';
+import { rewriteTransferForm } from './seat/holderOfSeat.js';
+import { SOVEREIGN_WORDS } from './facts/sovereign.js';
 import { isEdited, rekeyUserEdit, rekeyUserEditOriginal, walkUserEdits } from './userEdits.js'; // K12: isEdited, rekeyUserEditOriginal (the town's rule)
 import { BACKS_PATH, CAST_EDIT_PATH, rekeyBacksLine, rekeyCastLine } from './userEditLines.js';
 
@@ -906,6 +916,30 @@ function renameFactionFieldsOnLink(relationship, oldName, newName) {
 }
 
 /**
+ * POINT 124b K3: the kind a roster record's OLD name reads as, each verdict from its own home: the ruler kind and the ruling
+ * body off `label` (the government label for the governing power, which the ruler-kind home reads; else the name), the
+ * families off the name, the crisis face's rows off the name, and the archetype only where the category does not decide it.
+ * @param {Record<string, unknown>} record @param {unknown} label @param {string} oldName @param {boolean} governing
+ * @returns {import('./facts/powerKind.js').PowerKind}
+ */
+function kindOfRecordBefore(record, label, oldName, governing) {
+  return kindFromName(oldName, {
+    governing, // K3-2 (7): ruler, body and office on the governing power alone
+    label,
+    body: typeof label === 'string' && label.trim() !== '' ? ruledByBodyOfLabel(label) : null,
+    face: [...faceRowsOfName(oldName)],
+    archetype: categoryArchetypeOf(record) ? null : factionArchetype(record),
+    office: officeKeysOfForm(oldName), // K3-3: the office keys the old name held (officesOf reads them first)
+    // R2 (20:17 and 20:35 UTC): the seat's form, as verdicts, by the one writer (the old form and its government label)
+    form: formVerdicts(oldName, typeof label === 'string' && label.trim() !== '' ? label : oldName),
+    sovereign: SOVEREIGN_WORDS.test(oldName), // R2 (20:17 UTC): the sovereign's words in the old name, per power
+    // K3-2 (5)(6): the guild verdicts, by the ONE writer (READER 124b's stopper (1), the chair's ruling of 04:50 UTC on 2026-11-30)
+    dmGuild: GUILD_NAMED.test(oldName) || ((/** @type {string | null} */ (hallOld) => hallOld !== null && GUILD_NAMED.test(hallOld))(boughtHallOldNameOfCriminalRow(record))),
+    dmThievesGuild: THIEVES_GUILD_NAMED.test(oldName),
+  });
+}
+
+/**
  * Apply a faction rename across every in-settlement surface in
  * FACTION_RENAME_SURFACES.
  *
@@ -915,13 +949,19 @@ function renameFactionFieldsOnLink(relationship, oldName, newName) {
  * fight Immer's proxy or force a second deep clone on every rename. The
  * function never reaches outside the object it is handed.
  *
+ * THE STORED KIND (POINT 124b K3, the chair's ruling K3-2, A1 and A2): with `opts.storeKind`, each renamed record that
+ * holds no kind is given the kind its OLD name read as (`facts/powerKind.js`), written before any of its words move, never a
+ * name. Only the DM's action passes it (`store/settlementRenameHelpers.js :: renameFactionImpl`); the birth's own rename at
+ * close (`generators/power/factionLabelClose.js`) does not, so births carry no kind.
+ *
  * @param {unknown} settlement  the settlement draft to rewrite
  * @param {string} oldName  the faction's current display name
  * @param {string} newName  the new display name (already trimmed by the caller)
+ * @param {{ storeKind?: boolean }} [opts]
  * @returns {{ changed: boolean, touched: string[] }} `touched` names the
  *   surfaces that actually moved, for receipts and for the cascade pin.
  */
-export function applyFactionRenameToSettlement(settlement, oldName, newName) {
+export function applyFactionRenameToSettlement(settlement, oldName, newName, opts = {}) {
   /** @type {string[]} */
   const touched = [];
   if (!isRecord(settlement) || !oldName || !newName || oldName === newName) {
@@ -936,8 +976,26 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName) {
   // 1-2. The canonical roster record itself. Every entry whose current name
   // matches is renamed, not just the addressed index: a duplicate-named record
   // is a data defect, and leaving one behind would silently split the join.
+  const governing = opts.storeKind ? governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (settlement)) : null;
+  // THE TRANSFER's WORDINGS (POINT 124b; the chair's ruling of 22:39 UTC on 2026-11-29): the DM's rename re-writes the seat's form
+  // inside the transfer's own sentences ({form} slot only), old and new each by the slot's one formatter (seatTable.js ::
+  // formSlotOf): the old name as it was written (a table form, or an owner's name once renamed), the new as an owner's name
+  const renamedRow = (listOf(power?.factions) || []).find((r) => isRecord(r) && factionLabel(r) === oldName);
+  const formMove = opts.storeKind ? [formSlotOf(oldName, isRecord(renamedRow) && 'kind' in renamedRow), formSlotOf(newName, true)] : null;
+  /** @param {Record<string, unknown>} holder @param {string} key @returns {boolean} */
+  const moveForm = (holder, key) => {
+    if (!formMove) return false;
+    const next = rewriteTransferForm(holder[key], formMove[0], formMove[1]);
+    if (next === holder[key]) return false;
+    holder[key] = next;
+    return true;
+  };
   for (const record of listOf(power?.factions) || []) {
     if (!isRecord(record)) continue;
+    // K3: the kind as the old name reads it, taken before the blurb below moves (the archetype's name fallback reads it)
+    const kind = opts.storeKind && factionLabel(record) === oldName && !('kind' in record)
+      ? kindOfRecordBefore(record, record === governing ? power?.government : oldName, oldName, record === governing)
+      : null;
     // THE BLURB IS REWRITTEN ON EVERY RECORD, not only the renamed one. A
     // rival's description routinely names the faction it is rival TO, and
     // scoping the prose to the matching record left every one of those stale on
@@ -956,6 +1014,7 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName) {
     // faction would be a persistence-shape change for no reader's benefit.
     mark(`${ROSTER}.faction`, rewriteOwn(record, 'faction', newName));
     mark(`${ROSTER}.name`, rewriteOwn(record, 'name', newName));
+    if (kind) record.kind = kind;
   }
 
   // 3-4. The governing seat and the government TYPE. governingName must always
@@ -965,6 +1024,7 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName) {
   if (power) {
     mark('powerStructure.governingName', rewriteKey(power, 'governingName', oldName, newName));
     mark('powerStructure.government', rewriteKey(power, 'government', oldName, newName));
+    mark('powerStructure.recentConflict', moveForm(power, 'recentConflict'));
     mark('powerStructure.recentConflict', rewriteProse(power, 'recentConflict', oldName, newName));
   }
 
@@ -982,6 +1042,7 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName) {
       }
       mark(`${PAIRWISE}.pair[]`, pairMoved);
     }
+    mark(`${PAIRWISE}.narrative`, moveForm(relationship, 'narrative'));
     mark(`${PAIRWISE}.narrative`, rewriteProse(relationship, 'narrative', oldName, newName));
     mark(`${PAIRWISE}.dmNote`, rewriteProse(relationship, 'dmNote', oldName, newName));
   }

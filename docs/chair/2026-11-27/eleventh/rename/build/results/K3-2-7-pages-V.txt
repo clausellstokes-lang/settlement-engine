@@ -1,0 +1,2 @@
+{"towns":150,"errs":0,"ownerLines":0,"ownerTowns":0,"shareLines":1,"shareTowns":1}
+SHARE dp-metropolis-132 Systems/Power GONE x1 ↳It has no one leader: each cell knows only its own, and no one speaks for the whole.

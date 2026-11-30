@@ -42,3 +42,15 @@ Run alone on the base, these are red there too (CONFIRMED), and point 124 does n
 - **The wiring census:** `--dry` gives "sections that would move: stamp; ROWS that would move: 0", as at K1.
 - **The observed-shape register:** unmoved. The cure reads the ledger through its API, and `isEdited` reads it once, so `userEdits.js` stays at its ceiling of 4.
 - **domainAnyCastBaseline:** green.
+
+## Moved by point 124b (K4 and K3), named the same way (re-taken by none on this branch)
+
+- **The lighting census, `CENSUS.files`:** 3,832 -> **3,835** at 05adfdae4 (`registers/124b-lighting-walker.txt`). That is +3 test files:
+  - `tests/security/renameKeepsTheVeil.test.jsx` (K4, 439e9a91b);
+  - `tests/domain/powerKindKeepsOnRename.test.js` (K3, 96741a230);
+  - `tests/architecture/powerKindNameReads.test.js` (K3, 952b66bd9).
+- **The wiring census:** `--dry` gives "sections that would move: stamp; stamped shas that would move: (none); ROWS that would move: 0" (`registers/124b-wiring-census-dry.txt`). It is unmoved beyond point 124's stamp.
+- **observed-shape** (`check-observed-shape-readers.mjs`): exit 0, the frozen inventory matched exactly. **writer-reach** (`check-writer-reach.mjs`): exit 0.
+- **domainAnyCastBaseline, noLegacyFactionReaders, seedLoopTotality, heldKeyWriterCensus, arcaneClassifierCensus, couplingInclusion:** green (in K3's 79-file run).
+- **The typecheck ceilings:** unmoved (167; 1113).
+- **NOT moved by point 124 or 124b:** `tests/property/editCorpusRatchet.test.js` is red identically on 5ad631588, dd57dfc54 and the K3 cure. Its 3 figures: 328 vs 327; E8 10 vs 9; reaches [697, 282, 2791] vs [695, 275, 2179].

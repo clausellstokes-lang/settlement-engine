@@ -1,0 +1,4 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Error: census REFROZEN at ec4732c760ff3d73f65ed3a7b9d4adcab4d0ea95 by RENAME-BUILD 2 (point 124b): files 3834 -> 3839, parked 509 -> 509, credited 3325 -> 3330, titles 32201 -> 32231, suiteTitles 8964 -> 8983. This run fails BY DESIGN so a refreeze can never be mistaken for a passing gate — re-run this walker without LIGHTING_CENSUS_REFREEZE, and THAT green is the proof.
+    755|   throw new Error(`census REFROZEN at ${next.measuredAtSha} by ${measu…
+      Tests  1 failed | 33 passed (34)
