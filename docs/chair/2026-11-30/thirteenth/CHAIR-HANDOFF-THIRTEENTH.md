@@ -911,3 +911,29 @@ measure on a real narration, then warn or veil.
 rename leaves them and the Defense card's mark; the ledger rows corrected; `relationships[].tension` cascaded;
 LL-7 (5) back to the institution ledger. B would rename a house by a power's rename, lose the mark, and under the
 leak cure withhold the income row on every share whose power was renamed.
+
+## 15:15 TO 15:20 UTC: THE OWNER STOPPED THE CHAIR, ASKED ABOUT USAGE, AND RULED. DECISION T-11.
+THE OWNER'S WORDS: "Where is all the fable usage going?"; "Can opus max still be an effective substitute?"; then,
+to the chair's plan below, "Do it". (His stop also ended the leak builder REBUILD 6 mid-6n; its work stands
+uncommitted in /home/user/leak2.)
+T-11 (the owner's own word; it REPLACES T-7's reader row):
+ 1. Every NEW reader is seated on Opus at max. Builders Opus high and shards Sonnet, as before.
+ 2. ONE Fable pass is kept: the leak cure's final whole word at the tip (READER LEDGER-LEAK 2).
+ 3. The two running Fable readers (124d, the leak) are not replaced; they do NO work until their tip arrives.
+ 4. Every seat sends ONE report a finished unit, no interim finds (a stopper excepted). The chair's check-in is
+    every three hours, not hourly. The stop hook's false alarm is answered in one line, with no command.
+ 5. The leak builder is seated again (REBUILD 7, Opus, inside this session) from /home/user/leak-briefs/RESUME-REBUILD-7.md.
+THE COST, said to the owner: readers find faults at the tip, later, so a builder may redo work.
+The OPERATING STANDARD's fourth amendment (the line) is re-worded to T-11 with the next landing, not by a commit of
+its own (each push of the line runs CI).
+
+## 15:22 UTC: 127'S TIP; 124e U3 SIGNED
+127: `TIP? 127` 78bb04c47 (merged with the line 08bbea4e7; the record docs/chair/2026-11-30/culture-titles/TIP-127.md
+on its branch). Births 1,107 of 1,800 move, 43 beyond the phrases (U6b's re-deal), 0 unexplained; architecture
+355/355; goldens the same 4 files red as the line; first paint +962 B raw (the chair signs: under 1,000). It also
+cured a reader of the line's (`traditionDescription.js :: presiderOf` printed the face, not the card's title).
+NEXT: a words reader (Opus, max) and four Sonnet shards (label LAND127), then the landing.
+124e U3 (its branch 4538ae64a): the voices card key becomes the power's BORN POSITION (`power.<index>`); at birth
+238 of 300 C towns and 223 of 300 V towns re-deal quotes once (596 of 1,782; 561 of 1,703). Named: a DM's REMOVAL of
+a power shifts the positions after it (their cards re-deal once).
+SIGNED 124e-4 (vetoable): the one-time birth move, as the brief foresaw; a stored id is the ids point's.
