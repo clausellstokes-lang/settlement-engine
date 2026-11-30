@@ -1192,3 +1192,16 @@ After 127-19: tests/lint/factLayers.register.json (15 lines one to one, banked c
 src/generators/power/rulingStructure.js (the one new line was NOT the door's read, so it was cured: the line's own
 /ecclesiastical/i test read through governmentMatchName); births byte-equal (1,800); factLayers.walker green.
 Shards: prompts/SHARD-LAND127B-k.txt (Sonnet). SHARD LAND124E 2/4 on 47a15c909: 4 failing, the line's own four.
+
+## 19:45 UTC: 124e's SHARDS CLEAN; A DELTA STOPPER ON 127 (RULING 127-20)
+124e: the four shards LAND124E on 47a15c909: 12, 4, 26, 18 = 60, by name exactly the line's 60 (0 new, 0 gone).
+A baseline only: the tip is faulted by the reader (124e-6) and the shards run again on the cured tip.
+127: shards LAND127B seated on e0b8bb8fa at 19:27 (session_01FbPLbciA3U21yy6tNw6b84, session_01FbPLbfh8ceHWWErJAggVhx,
+session_01FbPLbeoZYYvecGsAfggGdj, session_01FbPLbdH9vAnmyrDWR8EJSk). READER 127's DELTA STOPPER at 19:43, by render:
+`cardPowers.js :: cardHatsOf` drops the office from the seat phrase by a printed-word test
+(`lastWordOf(title) === lastWordOf(office)`); the new mint "the priestess" fails it: "Eadgyth Klein, the priestess
+and Elder Priest, holds its seat" (V dp-village-126; 8 births, two lines each, both pages; the line prints "the
+priest" once). The builder's births bound was false on the page (the record diff cannot see a composed line).
+RULING 127-20: `cardHatsOf` decides by the face key; the title guard widened to see a variable compared through a
+helper; the bound re-measured on the rendered page for every woman holder of a minted title. Then one more tip, the
+shards a third time, the reader's delta.
