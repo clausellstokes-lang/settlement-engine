@@ -1,0 +1,7 @@
+#!/bin/sh
+# the TIP's whole gates, one at a time, each with its own exit in its log
+G=/home/user/scratch/gates
+cd /home/user/settlement-engine && sh scripts/gate-tail.sh npx vitest run tests/lint > $G/lint-branch.log 2>&1; echo "exit $? $(date -u +%H:%M)" >> $G/lint-branch.log
+cd /home/user/line && sh scripts/gate-tail.sh npx vitest run tests/lint > $G/lint-line.log 2>&1; echo "exit $? $(date -u +%H:%M)" >> $G/lint-line.log
+cd /home/user/settlement-engine && sh scripts/gate-tail.sh npx vitest run tests/architecture > $G/arch-branch.log 2>&1; echo "exit $? $(date -u +%H:%M)" >> $G/arch-branch.log
+cd /home/user/settlement-engine && sh scripts/gate-tail.sh npx vitest run $(grep -v "^tests/lint\|^tests/architecture" /home/user/scratch/naming-tests.txt | tr '\n' ' ') > $G/naming-branch.log 2>&1; echo "exit $? $(date -u +%H:%M)" >> $G/naming-branch.log
