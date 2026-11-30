@@ -1,0 +1,49 @@
+// K2-11 AMENDED, MEASURE (the chair, 04:30): the reader today against the reader proposed (the record's name over the column's).
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { scrubImportedConfig } from '../../src/lib/importScrub.js';
+const isPlainObject = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
+const sha = (v) => createHash('sha1').update(JSON.stringify(v)).digest('hex');
+const strip = (s) => { const r = JSON.parse(JSON.stringify(s)); for (const k of ['config', '_config']) if (r[k] && typeof r[k] === 'object') delete r[k].customName; return r; };
+/** editSlice.js :: storedConfigFor, TODAY (verbatim) */
+function today(state, saveId, record) {
+  const row = (state?.savedSettlements || []).find((e) => String(e?.id ?? '') === saveId);
+  const stored = isPlainObject(row) ? row.config : undefined;
+  if (isPlainObject(stored)) return stored;
+  const embedded = record?._config;
+  return isPlainObject(embedded) ? embedded : {};
+}
+/** PROPOSED: the same, and what it returns carries the record's name as its customName */
+function proposed(state, saveId, record) {
+  const base = today(state, saveId, record);
+  const name = record?.name;
+  return typeof name === 'string' && name.trim() !== '' && base.customName !== name ? { ...base, customName: name } : base;
+}
+const SMALL = (i) => (i < 100) || (i >= 150 && i < 250) || (i >= 300 && i < 400);
+it('k211 reader', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  for (let i = 0; i < plan.length; i += 1) {
+    if (!SMALL(i)) continue;
+    const row = plan[i];
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const rows = {
+      library: born._config,
+      mapImport: scrubImportedConfig(born.config) || null,
+      none: null,
+      staleColumn: { ...born._config, customName: 'Fordwick' }, // the column names the town otherwise (a stale or legacy row)
+    };
+    const out = { seed: row.seed, name: born.name };
+    for (const [k, col] of Object.entries(rows)) {
+      const state = { savedSettlements: [{ id: 's', config: col }] };
+      const a = today(state, 's', born), b = proposed(state, 's', born);
+      const ga = generateSettlementPipeline(a, null, { seed: born._seed, customContent: {} });
+      const gb = a === b ? ga : generateSettlementPipeline(b, null, { seed: born._seed, customContent: {} });
+      out[k] = { changed: a !== b, nameToday: ga.name, nameAfter: gb.name, equalStripped: sha(strip(ga)) === sha(strip(gb)) };
+    }
+    appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+  }
+}, 7_000_000);

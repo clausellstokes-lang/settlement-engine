@@ -1,0 +1,8 @@
+#!/bin/sh
+# every tests/lint walker ALONE, on the tree named in $1; one result line per file
+T=$1; O=$2; cd $T; : > $O/results.tsv
+for f in tests/lint/*.test.*; do n=$(basename $f)
+  nice -n 10 npx vitest run $f > $O/$n.log 2>&1; r=$?
+  printf '%s\t%s\t%s\n' "$n" "$r" "$(grep -E '^ +Tests ' $O/$n.log | tail -1 | sed 's/^ *//')" >> $O/results.tsv
+done
+echo "sweep done $(date -u +%T)" >> $O/results.tsv

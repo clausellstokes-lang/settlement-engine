@@ -15,6 +15,8 @@
  * Every content text field is editable so the DM can adjust personalities,
  * and motivations per session.
  */
+import CardVoice from '../primitives/CardVoice.jsx';
+import { personCardId } from '../../domain/voices/cardIds.js';
 import { View, Text } from '@react-pdf/renderer';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, ChapterHeadline, KeyValRow, HairRule, Tag } from '../primitives/Dense.jsx';
@@ -25,6 +27,7 @@ import { label, humanize, safe } from '../lib/format.js';
 import { EntityRef, anchorTarget } from '../primitives/EntityRef.jsx';
 import { ProseText } from '../primitives/ProseText.jsx';
 import { tokenCase } from '../../domain/display/labelCase.js';
+import { institutionHouseLabel } from '../../domain/display/institutionDisplayName.js';
 
 /**
  * TextRow — Label · prose value pair, but the value is rendered as plain
@@ -58,7 +61,7 @@ function TextRow({ label: l, value, multiline = false, labelWidth = 90, marginBo
   );
 }
 
-export function NotableNPCs({ settlement, narrativeMode, vm }) {
+export function NotableNPCs({ settlement, narrativeMode, vm, voices = null }) {
   const all = vm.npcs.sorted; // already sorted desc by power
   const index = vm.entityIndex; // Phase-D: id»card resolver (anchors + links)
   // Relative tiering: top 3 (or any with power ≥ 8) → major; next 4 → notable.
@@ -106,7 +109,7 @@ export function NotableNPCs({ settlement, narrativeMode, vm }) {
             MAJOR FIGURES
           </Text>
           {major.map((npc, i) => (
-            <FullCard key={`maj-${i}`} npc={npc} index={index} />
+            <FullCard key={`maj-${i}`} npc={npc} index={index} voices={voices} />
           ))}
         </View>
       )}
@@ -117,7 +120,7 @@ export function NotableNPCs({ settlement, narrativeMode, vm }) {
           <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
             NOTABLE FIGURES
           </Text>
-          <CompactGrid items={notable} index={index} />
+          <CompactGrid items={notable} index={index} voices={voices} />
         </View>
       )}
 
@@ -134,7 +137,7 @@ export function NotableNPCs({ settlement, narrativeMode, vm }) {
   );
 }
 
-function FullCard({ npc, index }) {
+function FullCard({ npc, index, voices = null }) {
   const name = safe(npc.name || 'Unnamed');
   const title = safe(npc.title || '');
   // Phase-D: this card is the anchor TARGET for any npc.id reference.
@@ -183,6 +186,8 @@ function FullCard({ npc, index }) {
           <Pill tone="gold">PWR {npc.power}</Pill>
         </View>
       </View>
+      {/* THE CARD'S ONE QUOTE (S-G1), as the screen's person card carries it */}
+      <CardVoice quotes={voices} kind="person" id={personCardId(npc)} />
 
       {/* Identity meta line */}
       <KeyValRow
@@ -190,16 +195,25 @@ function FullCard({ npc, index }) {
           npc.race ? { label: 'Race', value: humanize(npc.race) } : null,
           npc.gender ? { label: 'Sex', value: humanize(npc.gender) } : null,
           npc.age ? { label: 'Age', value: npc.age } : null,
-          // 'INFL' is SPELLED OUT rather than re-cased: tokenCase('INFL') is 'Infl',
-          // which is not a word, and an abbreviation that reads as a typo in sentence
-          // case has to become the word it abbreviates or stay an abbreviation.
-          npc.influenceLabel ? { label: 'Influence', value: npc.influenceLabel } : null,
+          // PAGE-1 CARD (F4, 2026-11-20): the record's fact as the people card's Standing row prints it (the view row's
+          // `standingLine`, cardStandingRead.js), never the stored `influence` band ("Influence: low").
+          npc.standingLine ? { label: 'Standing', value: npc.standingLine } : null,
         ].filter(Boolean)}
       />
 
-      {npc.influenceDescription && (
-        <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginTop: 2, fontStyle: 'italic' }}>
-          {safe(npc.influenceDescription)}
+      {/* PEOPLE-5A (M-1b): the card's house and its standing in each power by rank. */}
+      {(npc.house || npc.powerLine) && (
+        <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginTop: 2 }}>
+          {/* ROUND THREE, ruling (a): the house by its label, as the page's NPC card door prints it. */}
+          {safe([npc.house ? institutionHouseLabel(npc.house) : '', npc.powerLine].filter(Boolean).join(' · '))}
+        </Text>
+      )}
+
+      {/* BAR7-CARDS item 2 (the chair's ruling CM1, 2026-11-17; vetoable by the owner): the house's mark, one line of its
+          own straight under the house line, said once, as the NPC tab's card prints it (`viewModel.js :: houseMark`). */}
+      {npc.houseMark && (
+        <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginTop: 1, fontStyle: 'italic' }}>
+          {safe(npc.houseMark)}
         </Text>
       )}
 
@@ -216,6 +230,7 @@ function FullCard({ npc, index }) {
       <View style={{ marginTop: 4 }}>
         <TextRow label="PERSONALITY" value={npc.personality} multiline />
         <TextRow label="MOTIVATION"  value={npc.motivation}  multiline index={index} />
+        <TextRow label="HOW THEY DEAL" value={npc.dealing} multiline />
       </View>
 
       {/* Secrets */}
@@ -252,11 +267,11 @@ function FullCard({ npc, index }) {
           <Text style={{ ...type.label, color: palette.muted, fontSize: pt['7.5'], marginBottom: 1 }}>
             RELATIONSHIPS
           </Text>
+          {/* ⛔ B4 (2026-11-09): the tie's sentence prints once, in Relationships (14); the card names the person and the tie. */}
           {npc.relationships.map((r, ri) => (
             <Text key={`rel-${ri}`} style={{ ...type.caption, color: palette.second, fontSize: pt['8'] }}>
               · {label(r?.with || r?.target || r?.name)}
               {r?.type ? safe(` - ${r.type}`) : ''}
-              {r?.description ? safe(` - ${r.description}`) : ''}
             </Text>
           ))}
         </View>
@@ -329,7 +344,7 @@ function OtherNameRow({ npc, index }) {
  * vertical footprint so the chapter fits more characters per page without
  * crowding the Major Figures cards.
  */
-function CompactGrid({ items, index }) {
+function CompactGrid({ items, index, voices = null }) {
   const rows = [];
   for (let i = 0; i < items.length; i += 2) {
     rows.push([items[i], items[i + 1] || null]);
@@ -339,10 +354,10 @@ function CompactGrid({ items, index }) {
       {rows.map((pair, ri) => (
         <View key={`cg-${ri}`} style={{ flexDirection: 'row', marginBottom: 4 }}>
           <View style={{ flex: 1, marginRight: 5 }}>
-            {pair[0] && <CompactCard npc={pair[0]} index={index} />}
+            {pair[0] && <CompactCard npc={pair[0]} index={index} voices={voices} />}
           </View>
           <View style={{ flex: 1 }}>
-            {pair[1] && <CompactCard npc={pair[1]} index={index} />}
+            {pair[1] && <CompactCard npc={pair[1]} index={index} voices={voices} />}
           </View>
         </View>
       ))}
@@ -350,7 +365,7 @@ function CompactGrid({ items, index }) {
   );
 }
 
-function CompactCard({ npc, index }) {
+function CompactCard({ npc, index, voices = null }) {
   const name = safe(npc.name || 'Unnamed');
   const title = safe(npc.title || '');
   const anchor = anchorTarget(index, npc.id);
@@ -389,6 +404,8 @@ function CompactCard({ npc, index }) {
           )}
         </View>
       )}
+      {/* THE CARD'S ONE QUOTE (S-G1), as the screen's person card carries it */}
+      <CardVoice quotes={voices} kind="person" id={personCardId(npc)} />
       {npc.motivation && (
         <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted, marginTop: 2, lineHeight: 1.3 }}>
           <Text style={{ color: palette.faint }}>Motive: </Text>

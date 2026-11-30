@@ -1,0 +1,119 @@
+{
+ "_doc": "THE PAGE CLASH CENSUS'S REGISTER (SURVEY S-C; scripts/page-clash-census.mjs, its door --write). rows: per row of src/domain/facts/claimExclusions.js (and `empty solvency slot`, SURVEY S-B2: a page where one of the four solvency slots draws nothing; and `printed side refused on the final record`, SURVEY S-E-3-c: a page that prints a note the final record refuses, outside the table's own rows), the owner pages of the corpora C and V (1,800) that print both sides, BANKED: SHRINK-ONLY (the door refuses a rise and writes nothing); every row's bar is 0. unconfirmed: pages whose pair holds a note the census cannot confirm printed (a table row drawn at birth). sample: the rows each birth of the fixed sample carries, held exactly by tests/lint/pageClashCensus.walker.test.js.",
+ "pages": 1800,
+ "rows": {
+  "presence": {
+   "pages": 0,
+   "C": 0,
+   "V": 0,
+   "unconfirmed": 0,
+   "towns": []
+  },
+  "band": {
+   "pages": 0,
+   "C": 0,
+   "V": 0,
+   "unconfirmed": 0,
+   "towns": []
+  },
+  "crisis": {
+   "pages": 0,
+   "C": 0,
+   "V": 0,
+   "unconfirmed": 0,
+   "towns": []
+  },
+  "place debt": {
+   "pages": 0,
+   "C": 0,
+   "V": 0,
+   "unconfirmed": 0,
+   "towns": []
+  },
+  "nothing laid by": {
+   "pages": 0,
+   "C": 0,
+   "V": 0,
+   "unconfirmed": 0,
+   "towns": []
+  },
+  "the indebted crisis is a place debt": {
+   "pages": 0,
+   "C": 0,
+   "V": 0,
+   "unconfirmed": 0,
+   "towns": []
+  },
+  "prosperity": {
+   "pages": 0,
+   "C": 0,
+   "V": 0,
+   "unconfirmed": 0,
+   "towns": []
+  },
+  "guild": {
+   "pages": 1,
+   "C": 0,
+   "V": 1,
+   "unconfirmed": 0,
+   "towns": [
+    "V:dp-hamlet-84"
+   ]
+  },
+  "plague in force / plague coming": {
+   "pages": 0,
+   "C": 0,
+   "V": 0,
+   "unconfirmed": 0,
+   "towns": []
+  },
+  "famine in force / famine coming": {
+   "pages": 0,
+   "C": 0,
+   "V": 0,
+   "unconfirmed": 0,
+   "towns": []
+  },
+  "siege in force / siege coming": {
+   "pages": 0,
+   "C": 0,
+   "V": 0,
+   "unconfirmed": 0,
+   "towns": []
+  },
+  "beasts in force / beasts coming": {
+   "pages": 0,
+   "C": 0,
+   "V": 0,
+   "unconfirmed": 0,
+   "towns": []
+  },
+  "empty solvency slot": {
+   "pages": 0,
+   "C": 0,
+   "V": 0,
+   "unconfirmed": 0,
+   "towns": []
+  },
+  "printed side refused on the final record": {
+   "pages": 0,
+   "C": 0,
+   "V": 0,
+   "unconfirmed": 0,
+   "towns": []
+  }
+ },
+ "sample": {
+  "C:dp-thorp-3": [],
+  "C:dp-thorp-99": [],
+  "C:dp-thorp-120": [],
+  "C:dp-hamlet-26": [],
+  "C:dp-hamlet-33": [],
+  "C:dp-village-141": [],
+  "V:dp-hamlet-84": [
+   "guild"
+  ],
+  "V:dp-town-7": [],
+  "V:dp-city-12": []
+ }
+}

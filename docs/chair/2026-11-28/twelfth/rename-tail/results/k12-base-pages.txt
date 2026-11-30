@@ -1,0 +1,19 @@
+dp-village-91 Clodia Caesar (the quarry master): old-name lines after the rename 8 {"owner:World/Relationships":4,"share:World/Relationships":4}
+    owner:World/Relationships | Serranus Maximus spent seven years at Clodia Caesar the quarry master's side. Half of the people Serranus Maximus deals with first came thro
+    owner:World/Relationships | Clodia Caesar (the quarry master) has taken a new apprentice, and Serranus Maximus has heard the apprentice is being taught things he never 
+dp-village-99 Pradeep Kapur (the boat-headman): old-name lines after the rename 8 {"owner:Summary/Overview":1,"owner:World/Relationships":2,"owner:Foundry/Relationships & Neighbours":2,"share:Summary/Overview":1,"share:World/Relationships":2}
+    owner:Summary/Overview | Pradeep Kapur (the boat-headman) has hired away Pradeep Kapur the militia captain's best assistant. Pradeep Kapur (the militia captain) has 
+    owner:World/Relationships | Pradeep Kapur (the boat-headman) and Pradeep Kapur (the militia captain) sit at the same tables and want the same things from them. Each cou
+dp-town-137 Judith Steiner (the senior guild master): old-name lines after the rename 16 {"owner:World/Relationships":8,"share:World/Relationships":8}
+    owner:World/Relationships | Judith Steiner (the senior guild master) named Fastrada Zimmermann as successor in front of witnesses. The formal handover has not happened.
+    owner:World/Relationships | Fastrada Zimmermann has begun teaching Judith Steiner the senior guild master's methods as the tavern keeper's own.
+dp-city-21 Senggum Chagatai (the senior guild master): old-name lines after the rename 13 {"owner:World/NPCs":1,"owner:World/Relationships":6,"share:World/Relationships":6}
+    owner:World/NPCs | Secret: Owes Senggum Chagatai (the senior guild master) a debt from before either of them held their current position: one that Senggum Chag
+    owner:World/Relationships | Chagatai Kipchak nursed Senggum Chagatai (the senior guild master) through a winter fever when no one else would come. Senggum Chagatai (the
+dp-city-78 Chac Chel Koh (the senior guild master): old-name lines after the rename 20 {"owner:World/Relationships":10,"share:World/Relationships":10}
+    owner:World/Relationships | Chac Chel Koh (the senior guild master) vouched for Nakul Tec when nobody else would. Nakul Tec's first post came from that word.
+    owner:World/Relationships | Nakul Tec corrected Chac Chel Koh (the senior guild master) in public last month, and was right.
+dp-metropolis-31 Morning Star Kanil (the governor): old-name lines after the rename 12 {"owner:Summary/Overview":1,"owner:World/Relationships":4,"owner:Foundry/Tonight":1,"owner:Tonight/sheet":1,"share:Summary/Overview":1,"share:World/Relationships":4}
+    owner:Summary/Overview | Morning Star Kanil (the governor) corrected Dzuna Itza in public last month, and was right.
+    owner:World/Relationships | Morning Star Kanil (the governor) sends difficult cases to Sky Woman Chel, and the castellan sends them back solved. Neither has ever charge
+TOTAL 77

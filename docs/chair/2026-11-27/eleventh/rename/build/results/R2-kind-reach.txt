@@ -1,0 +1,25 @@
+# THE REACH OF kind (the chair's (3) of 20:40 UTC on 2026-11-29), every birth of C and V, every power renamed through the store, at 4a7766e92 (C 23:59, V 00:46 UTC); tools/zz_reach.test.js.txt
+# roads: public = projectShareVeil(toPublicSafe(rec, { full: false })); dm = the same with full: true; each with no veil, then with every renamed power's card hidden in turn (card:faction:<id>)
+{
+ "towns": 1800,
+ "errors": 0,
+ "ownerKinds": 6678,
+ "ownerOffRow": 0,
+ "public": {
+  "kinds": 6670,
+  "offRow": 0,
+  "cards": 6678,
+  "rowServed": 6670,
+  "kindOffRow": 0,
+  "kindServedWithRow": 6670
+ },
+ "dm": {
+  "kinds": 6678,
+  "offRow": 0,
+  "cards": 6678,
+  "rowServed": 6678,
+  "kindOffRow": 0,
+  "kindServedWithRow": 6678
+ }
+}
+# READING: a stored kind sits only on its power's row on every road (offRow 0, kindOffRow 0). A hidden card removes no power row (the share veil's, pre-existing: rowServed 6,670 of 6,678 public, 6,678 of 6,678 DM), and the kind is served exactly where its row is.

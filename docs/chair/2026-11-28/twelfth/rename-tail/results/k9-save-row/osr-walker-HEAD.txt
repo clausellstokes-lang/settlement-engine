@@ -1,0 +1,115 @@
+
+ RUN  v4.1.8 /home/user/k9
+
+ ❯ tests/lint/observedShapeReaders.walker.test.js (47 tests | 4 failed) 89649ms
+     × SHRINK-ONLY: no file exceeds its frozen ceiling, and no row has vanished 56ms
+     × THE ERASURE GUARD: no frozen row has vanished from the DETECTOR while its read still stands 14ms
+       × THE LIVE ESTATE INSTANCE: a freshly re-minted baseline has NO drift at all 145ms
+     × A1/A7: schema-7 filters narrow ordinary noise while explained writers stay banked live 50ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/lint/observedShapeReaders.walker.test.js > reader-with-no-writer ratchet: the live scan > SHRINK-ONLY: no file exceeds its frozen ceiling, and no row has vanished
+AssertionError: the live heuristic inventory must exactly match the frozen one. A lawful shrink is `node scripts/check-observed-shape-readers.mjs --write` on a clean tree — it re-derives inventory, total and identities together and refuses anything that is not a shrink. NEVER hand-edit a row: that throws "observed-shape baseline totals are inconsistent" out of validateLeafBaseline (scripts/lib/observed-shape-baseline.mjs).: expected { violations: 2, stale: 1 } to deeply equal { violations: +0, stale: +0 }
+
+- Expected
++ Received
+
+  {
+-   "stale": 0,
+-   "violations": 0,
++   "stale": 1,
++   "violations": 2,
+  }
+
+ ❯ tests/lint/observedShapeReaders.walker.test.js:841:7
+    839|       + ' NEVER hand-edit a row: that throws "observed-shape baseline …
+    840|       + ' out of validateLeafBaseline (scripts/lib/observed-shape-base…
+    841|     ).toEqual({ violations: 0, stale: 0 });
+       |       ^
+    842|     expect(violations).toEqual([]);
+    843|     expect(stale).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/lint/observedShapeReaders.walker.test.js > reader-with-no-writer ratchet: the live scan > THE ERASURE GUARD: no frozen row has vanished from the DETECTOR while its read still stands
+AssertionError: A FROZEN ROW VANISHED FROM THE DETECTOR ITSELF, upstream of every post-filter.
+If the row is marked INSTRUMENT EROSION the read is still written and the detector
+stopped resolving it — that is NOT a repair and a `--write` re-freeze would BANK THE
+LOSS. The usual cause is a WIDER shape vocabulary (more roots, a lower minRows, a
+richer corpus): the receiver now binds to two shapes and legacy-reader-shape-scan's
+`objects.length === 1` guard suppresses the finding. Triage the named row against its
+site before any re-freeze; a class-(a) identity among them is a STOP.: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "src/domain/normalizeSettlement.js / neighbourNetwork on settlement — the read is gone from the file (a lawful repair)",
++ ]
+
+ ❯ tests/lint/observedShapeReaders.walker.test.js:937:7
+    935|       + '`objects.length === 1` guard suppresses the finding. Triage t…
+    936|       + 'site before any re-freeze; a class-(a) identity among them is…
+    937|     ).toEqual([]);
+       |       ^
+    938|
+    939|     // ⭐ THE CLASSIFIER IS NON-VACUOUS — both branches driven on plant…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/lint/observedShapeReaders.walker.test.js > reader-with-no-writer ratchet: the live scan > the provenance drift classifier separates a detector change from an input change > THE LIVE ESTATE INSTANCE: a freshly re-minted baseline has NO drift at all
+AssertionError: a DETECTOR SOURCE drifted since the mint — that needs a governed migration, not a re-freeze: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "scripts/check-observed-shape-readers.mjs",
++   "scripts/lib/observed-shape-corpus.mjs",
++ ]
+
+ ❯ tests/lint/observedShapeReaders.walker.test.js:1341:10
+    1339|       expect(drift.detectorSources,
+    1340|         'a DETECTOR SOURCE drifted since the mint — that needs a gover…
+    1341|         .toEqual([]);
+       |          ^
+    1342|       expect(drift.inputs,
+    1343|         'an execution INPUT drifted since the mint — lawful, and the s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/lint/observedShapeReaders.walker.test.js > reader-with-no-writer ratchet: the live scan > A1/A7: schema-7 filters narrow ordinary noise while explained writers stay banked live
+AssertionError: expected { reads: 2210, identities: 1552, …(3) } to deeply equal { reads: 2206, identities: 1551, …(3) }
+
+- Expected
++ Received
+
+  {
+    "bankedReads": 79,
+    "files": 445,
+-   "identities": 1551,
+-   "reads": 2206,
++   "identities": 1552,
++   "reads": 2210,
+    "taggedRows": 53,
+  }
+
+ ❯ tests/lint/observedShapeReaders.walker.test.js:1658:8
+    1656|     // cure being written and being landed, and the register-read shap…
+    1657|     // next such move cost nothing. The two figures differ; the mechan…
+    1658|     }).toEqual(registerFigures());
+       |        ^
+    1659|     expect(Object.fromEntries(EXPLAINED_WRITER_EXEMPTIONS.map(({ ident…
+    1660|       const rows = taggedAddresses.filter((row) => row.identity === id…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 43 passed (47)
+   Start at  04:02:20
+   Duration  90.72s (transform 5.84s, setup 50ms, import 923ms, tests 89.65s, environment 0ms)
+

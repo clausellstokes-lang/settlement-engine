@@ -1,0 +1,18 @@
+import { it } from 'vitest';
+import { appendFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { buildPrintProse } from '../../src/domain/display/stateProse/printProse.js';
+import { renameTownInRecord } from '../../src/domain/townRename.js';
+it('probe', async () => {
+  await loadGenerationLawPayloads();
+  for (const [seed, t] of [['dp-thorp-21', 'thorp'], ['dp-hamlet-49', 'hamlet']]) {
+    const s = generateSettlementPipeline(birthConfig({ settType: t }), null, { seed, customContent: {} });
+    const twin = 'Q' + s.name.slice(1);
+    const a = JSON.stringify(buildPrintProse(s));
+    const b = JSON.stringify(buildPrintProse(renameTownInRecord(s, s.name, twin))).split(twin).join(s.name);
+    appendFileSync(process.env.OUT, `${seed} ${s.name} ${a.length} ${b.length} equal=${a === b} salt=${a.includes(`Ask where ${s.name} gets its salt`)}\n`);
+    const pa = new Set(Object.entries(JSON.parse(a)).flatMap(([t, m]) => Object.entries(m).map(([k, v]) => `${t}.${k}: ${v}`)));
+    for (const [tab, m] of Object.entries(JSON.parse(b))) for (const [k, v] of Object.entries(m)) if (!pa.has(`${tab}.${k}: ${v}`)) appendFileSync(process.env.OUT, `  + ${tab}.${k}: ${String(v).slice(0, 160)}\n`);
+  }
+}, 120000);

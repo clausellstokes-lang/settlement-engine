@@ -1,0 +1,20 @@
+import json,collections,sys
+P='/tmp/claude-0/sp/probe'
+qm=lambda r:{q['k']:q for q in r['quotes']}
+def compare(fa,fb,label):
+  a=[json.loads(l) for l in open(fa)]; b=[json.loads(l) for l in open(fb)]
+  nl=lambda rows: sum(o=='no-line' for r in rows for o in r['outcome'].values())
+  silentDrawn=lambda rows: sum(1 for r in rows for k in r['speakers'] if k not in {q['k'] for q in r['quotes']})
+  print(label,'rows',len(b),'errors',sum('error' in r for r in b),'no-line',nl(a),'->',nl(b),'drawn but silent',silentDrawn(a),'->',silentDrawn(b),'quotes',sum(len(r['quotes']) for r in a),'->',sum(len(r['quotes']) for r in b))
+  out=[]
+  for x,y in zip(a,b):
+    assert x['seed']==y['seed']
+    qa,qb=qm(x),qm(y)
+    for k in sorted(set(x['outcome'])|set(y['outcome'])):
+      la=(qa.get(k)or{}).get('lineId'); lb=(qb.get(k)or{}).get('lineId'); sa=x['speakers'].get(k); sb=y['speakers'].get(k)
+      if la!=lb or sa!=sb or x['outcome'].get(k)!=y['outcome'].get(k):
+        out.append((y['seed'],k,x['outcome'].get(k),y['outcome'].get(k),sa,sb,la,lb,(qa.get(k)or{}).get('text'),(qb.get(k)or{}).get('text')))
+  print('  moved cards',len(out),'towns',len({o[0] for o in out}))
+  for o in out[:30]: print('   ',o)
+for c in sys.argv[1:]:
+  compare(f'{P}/x1-{c}.jsonl',f'{P}/z1-{c}.jsonl',c)

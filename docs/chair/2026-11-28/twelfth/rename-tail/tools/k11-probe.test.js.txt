@@ -1,0 +1,78 @@
+import { describe, expect, it, vi } from 'vitest';
+import { appendFileSync } from 'node:fs';
+import { scrubImportedConfig } from '../../src/lib/importScrub.js';
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+
+import { saves } from '../../src/lib/saves.js';
+import { applyDecreesToSaves } from '../../src/domain/worldPulse/decreeHook.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { createSettlementSlice } from '../../src/store/settlementSlice.js';
+import * as editSlice from '../../src/store/editSlice.js';
+const { addOpPayloadFor, applyRosterDecreesAtTick, selectDecrees, stageAddDecreeIntent } = editSlice;
+import { poolValues } from '../../src/domain/edit/pools.js';
+import { migrateConfig, renameDetailSettlement } from '../../src/components/settlements/helpers.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
+
+const SAVE_ID = 'save-1';
+const NOW = '2026-09-23T12:00:00.000Z';
+const NEW = 'Quillmarsh';
+const CONFIG = Object.freeze({ settType: 'thorp', culture: 'germanic', terrain: 'grassland' });
+const stubSlice = () => ({
+  auth: { user: null, tier: 'free', loading: false }, config: { ...CONFIG }, institutionToggles: {}, categoryToggles: {},
+  goodsToggles: {}, servicesToggles: {}, customContent: {}, importedNeighbour: null, campaigns: [], campaignsLoaded: true,
+  isTierAllowed: () => true, canSave: () => true, maxSaves: () => 50, setPurchaseModalOpen: () => {},
+});
+
+/** The two towns: one the generator named, one the DM named at creation (as `rosterOpsAtTick.test.js` bears its world). */
+const WORLDS = {
+  generated: { config: { ...CONFIG }, world: generateSettlementPipeline({ ...CONFIG }, null, { seed: 'golden-master-v3', customContent: {} }) },
+  dmNamed: { config: { ...CONFIG, customName: 'Fordwick' }, world: generateSettlementPipeline({ ...CONFIG, customName: 'Fordwick' }, null, { seed: 'golden-master-v3', customContent: {} }) },
+};
+
+/** A store with the REAL settlement slice, hydrated as opening a DRAFT library save (its row carries its `config`). */
+function makeStore({ config, world }) {
+  const store = create(immer((...a) => ({ ...stubSlice(...a), ...createSettlementSlice(...a) })));
+  store.setState((state) => {
+    state.settlement = structuredClone(world);
+    state.savedSettlements = [{ id: SAVE_ID, name: world.name, tier: world.tier, config: { ...config }, settlement: structuredClone(world), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' }];
+    state.activeSaveId = SAVE_ID; state.phase = 'draft';
+  });
+  return store;
+}
+/** Stage ONE add-npc decree and run the tick's hook, exactly as `rosterOpsAtTick.test.js` does. */
+function stageAndTick(store) {
+  const world = store.getState().settlement;
+  const pools = Object.fromEntries(addOpPayloadFor('npc').filter((row) => typeof row.pool === 'string').map((row) => [row.pool, poolValues(row.pool, world)]));
+  const staged = stageAddDecreeIntent(store.getState, store.setState, { cardType: 'npc', values: { name: 'Alda', role: poolValues('npc.role', world)[0] }, pools, orderedAt: NOW });
+  const applied = applyDecreesToSaves({ tick: 1 }, [{ id: SAVE_ID, settlement: { decrees: selectDecrees(store.getState()) } }], 'world_pulse.campaign-1.1', { now: NOW });
+  store.setState((state) => { state.settlement.decrees = applied.saves[0].settlement.decrees; });
+  return staged;
+}
+
+
+/** K11 (the chair, 04:30): a MAP-IMPORTED town's tick re-derives from the row's RESOLVED config; one tick against the library's. */
+const top = (r) => ({ name: r.name, pop: r.population, tier: r.tier, npcs: (r.npcs || []).length, institutions: (r.institutions || []).map((i) => i.name).sort().join('|').length,
+  culture: r.config?.culture, priorities: ['priorityEconomy', 'priorityMilitary', 'priorityMagic', 'priorityReligion', 'priorityCriminal'].map((k) => r.config?.[k]).join(','), stress: [].concat(r.stressors || r.stress || []).map((x) => x?.type || x?.name).join('|') });
+describe('K11', () => {
+  it.each(['generated', 'dmNamed'])('%s town: one tick, map-import column against library column', async (k) => {
+    const { world } = WORLDS[k];
+    const out = { town: k };
+    for (const [label, column] of [['library', structuredClone(world._config)], ['mapImport', scrubImportedConfig(structuredClone(world.config))]]) {
+      const store = makeStore({ config: column, world });
+      stageAndTick(store);
+      const res = await applyRosterDecreesAtTick(store.getState, store.setState, { saveId: SAVE_ID });
+      const rec = store.getState().settlement;
+      out[label] = { ok: res.ok, rederived: res.rederived, ...top(rec), sha: JSON.stringify(rec).length };
+      out[`${label}Record`] = rec;
+    }
+    const a = out.libraryRecord, b = out.mapImportRecord;
+    const moved = [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((key) => JSON.stringify(a[key]) !== JSON.stringify(b[key]));
+    const born = [...new Set([...Object.keys(world), ...Object.keys(a)])].filter((key) => JSON.stringify(a[key]) !== JSON.stringify(world[key]));
+    appendFileSync(process.env.OUT, `${JSON.stringify({ town: k, born: top(world), library: out.library, mapImport: out.mapImport, topKeysMovedBetween: moved, libraryMovedFromBorn: born.length, detail: { stressLib: [].concat(a.stressors || []).map((x) => `${x?.type}:${x?.forced ?? x?.source ?? ''}:${String(x?.summary || '').slice(0, 60)}`), stressImp: [].concat(b.stressors || []).map((x) => `${x?.type}:${x?.forced ?? x?.source ?? ''}:${String(x?.summary || '').slice(0, 60)}`), _configLib: Object.keys(a._config || {}).length, _configImp: Object.keys(b._config || {}).length, _configImpOnly: Object.keys(b._config || {}).filter((x) => !(x in (a._config || {}))), stressTypesImp: b._config?.stressTypes ?? null, stressTypeImp: b._config?.stressType ?? null } })}\n`);
+    expect(out.library.ok).toBe(true);
+  });
+});

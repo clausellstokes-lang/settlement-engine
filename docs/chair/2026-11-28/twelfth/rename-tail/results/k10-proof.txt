@@ -1,0 +1,40 @@
+== C: towns 61 (errors 0); doubled base 17 -> cure 0; distinct doubled lines gone 17, lines come 17, towns moved 8; towns where moved != doubled: 0
+   by view (lines gone): {"owner PDF/headlines":5,"owner Foundry/NPC Quick Reference":5,"owner World/Traditions":3,"owner Systems/Power":2,"share Systems/Power":2}
+   dp-hamlet-118 owner:PDF/headlines
+   - npcs: Ask who matters here and you hear four names; Itzel Hau (the alewife), the alewife, second of Free Elder Council, comes first.
+   + npcs: Ask who matters here and you hear four names; Itzel Hau (the alewife), second of Free Elder Council, comes first.
+   dp-village-63 owner:World/Traditions
+   - A day of small offerings that marks the gathering of the harvest. It takes place at the mill, with Yafang Song (the miller), the miller, presiding. Ti
+   + A day of small offerings that marks the gathering of the harvest. It takes place at the mill, with Yafang Song (the miller) presiding. Tiantian takes 
+   dp-city-37 owner:World/Traditions
+   - A fair that gives thanks for the harvest. It is kept at the city granaries, where Muluc Puc (the master of granaries), the master of granaries, presid
+   + A fair that gives thanks for the harvest. It is kept at the city granaries, where Muluc Puc (the master of granaries) presides. Tenotlan takes in more
+   dp-city-55 owner:PDF/headlines
+   - npcs: 51 people worth knowing; Adnan al-Andalusi (the garrison commander), the garrison commander, first of The Guard, carries the most weight.
+   + npcs: 51 people worth knowing; Adnan al-Andalusi (the garrison commander), first of The Guard, carries the most weight.
+   dp-city-66 owner:PDF/headlines
+   - npcs: 70 people worth knowing; Qinglong Liang (the garrison commander), the garrison commander, first of The Martial Alliance, carries the most weight
+   + npcs: 70 people worth knowing; Qinglong Liang (the garrison commander), first of The Martial Alliance, carries the most weight.
+   dp-metropolis-5 owner:PDF/headlines
+   - npcs: Ask who matters here and you hear 89 names; Yohan Treue (the senior guild master), the senior guild master, first of Merchant Guilds, comes firs
+   + npcs: Ask who matters here and you hear 89 names; Yohan Treue (the senior guild master), first of Merchant Guilds, comes first.
+== V: towns 67 (errors 0); doubled base 42 -> cure 0; distinct doubled lines gone 42, lines come 42, towns moved 12; towns where moved != doubled: 0
+   by view (lines gone): {"owner PDF/headlines":6,"owner Foundry/NPC Quick Reference":6,"owner Systems/Power":12,"share Systems/Power":12,"owner World/Traditions":6}
+   dp-hamlet-118 owner:PDF/headlines
+   - npcs: Ask who matters here and you hear four names; Alaa al-Farabi (the alewife), the alewife, second of Free Elder Council, comes first.
+   + npcs: Ask who matters here and you hear four names; Alaa al-Farabi (the alewife), second of Free Elder Council, comes first.
+   dp-village-91 owner:Systems/Power
+   - The seatClodia Caesar (the quarry master), the quarry master and Elder
+   + The seatClodia Caesar (the quarry master), Elder
+   dp-village-99 owner:Systems/Power
+   - The seatPradeep Kapur (the boat-headman), the boat-headman and Elder
+   + The seatPradeep Kapur (the boat-headman), Elder
+   dp-town-137 owner:Systems/Power
+   - The seatJudith Steiner (the senior guild master), the senior guild master and Alderman
+   + The seatJudith Steiner (the senior guild master), Alderman
+   dp-city-5 owner:World/Traditions
+   - A walking procession that marks the coming of spring. It is kept by the Elder Grove Council, and Messalina Ravilla (the grove elder), the grove elder,
+   + A walking procession that marks the coming of spring. It is kept by the Elder Grove Council, and Messalina Ravilla (the grove elder) presides.
+   dp-city-16 owner:World/Traditions
+   - A contest that marks the hunting season. It is kept at the furrier's district, where Kathleen Farrell (the master furrier), the master furrier, presid
+   + A contest that marks the hunting season. It is kept at the furrier's district, where Kathleen Farrell (the master furrier) presides.

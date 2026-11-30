@@ -4,6 +4,7 @@
 // edge costs no closure. (It sits above the module docblock because that block is
 // also `scrubImportedConfig`'s JSDoc and must abut its function.)
 import { LIVING_CONTENT_LAW_CONFIG_KEY } from '../domain/content/livingContentLawVersion.js';
+import { withoutOwnerMark } from '../domain/townRename.js'; // point 124c (C): the owner's rename mark
 
 /**
  * importScrub.js — the SINGLE writer for the imported-settlement dormancy strip.
@@ -222,4 +223,18 @@ export function scrubImportedEditState(settlement) {
     ...rest
   } = /** @type {Record<string, any>} */ (settlement);
   return rest;
+}
+
+/**
+ * THE GALLERY IMPORT DROPS THE OWNER's RENAME MARK (point 124c (C); the twelfth chair's ruling of 22:26 UTC on 2026-11-29). A
+ * DM-full share (the owner's `gallery_share_dm` opt-in) carries the record's top-level mark (its value is the
+ * `name` the share prints, so it tells nothing new), and an imported copy must not arrive "owner-renamed" by its importer: the
+ * one reader (`townRename.js :: configWithOwnerName`) would then carry a name the importer never set. GALLERY-ONLY: both
+ * gallery roads call it (galleryImportSettlement.js, galleryImportMap.js); the ACCOUNT import, the owner's own data, keeps the
+ * mark. Pure, and REFERENCE-IDENTICAL where the record holds no mark (`townRename.js :: withoutOwnerMark`).
+ * @param {Record<string, any>|null|undefined} settlement
+ * @returns {Record<string, any>|null|undefined}
+ */
+export function scrubGalleryImportOwnerMark(settlement) {
+  return withoutOwnerMark(settlement);
 }

@@ -1,0 +1,10 @@
+== C: records moved 0; towns moved: debt 77, nothing laid by alone 89, INNOCENTS 0
+   empty before {"header":3,"rung":2} after {"header":3}
+   per new line: {"COMBINATION C3: the middle rungs#4":24,"COMBINATION C3: the middle rungs#5":45,"MODERATE#5":27,"COMFORTABLE#5":16,"COMFORTABLE#6":97,"Economic Survival: STRONG#14":20}
+   header on a town that owes (C3): {"COMBINATION C3: the middle rungs#5":45,"COMBINATION C3: the middle rungs#4":24,"COMBINATION C3: the middle rungs#3":8}
+   every empty slot now: dp-thorp-129 header (prosperity Poor; alone) | dp-city-5 header (prosperity Poor; neither) | dp-metropolis-65 header (prosperity Poor; neither)
+== V: records moved 0; towns moved: debt 45, nothing laid by alone 38, INNOCENTS 0
+   empty before {"rung":19,"header":6} after {"header":6,"rung":1}
+   per new line: {"COMBINATION C3: the middle rungs#4":16,"COMBINATION C3: the middle rungs#5":18,"MODERATE#5":15,"COMFORTABLE#5":10,"COMFORTABLE#6":39,"Economic Survival: STRONG#14":15}
+   header on a town that owes (C3): {"COMBINATION C3: the middle rungs#4":16,"COMBINATION C3: the middle rungs#5":18,"COMBINATION C3: the middle rungs#3":5}
+   every empty slot now: dp-hamlet-49 header (prosperity Poor; alone) | dp-village-58 rung (prosperity Wealthy; alone) | dp-village-111 header (prosperity Poor; alone) | dp-town-99 header (prosperity Struggling; neither) | dp-city-10 header (prosperity Poor; neither) | dp-city-72 header (prosperity Struggling; neither) | dp-metropolis-65 header (prosperity Poor; neither)

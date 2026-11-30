@@ -1,0 +1,7 @@
+dp-village-91 Clodia Caesar (the quarry master): old-name lines after the rename 0 {}
+dp-village-99 Pradeep Kapur (the boat-headman): old-name lines after the rename 0 {}
+dp-town-137 Judith Steiner (the senior guild master): old-name lines after the rename 0 {}
+dp-city-21 Senggum Chagatai (the senior guild master): old-name lines after the rename 0 {}
+dp-city-78 Chac Chel Koh (the senior guild master): old-name lines after the rename 0 {}
+dp-metropolis-31 Morning Star Kanil (the governor): old-name lines after the rename 0 {}
+TOTAL 0

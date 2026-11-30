@@ -1,0 +1,6 @@
+import { join } from 'node:path';
+const ROOT = '/home/user/settlement-engine';
+const { importClosure, chainTo, FOLLOW_ALL } = await import(join(ROOT, 'tests/helpers/routeClosure.js'));
+const [entry, ...targets] = process.argv.slice(2);
+const { seen, parent } = importClosure([join(ROOT, entry)], process.env.ALL ? FOLLOW_ALL : undefined);
+for (const t of targets) console.log(t, seen.has(join(ROOT, t)) ? 'REACHED via ' + JSON.stringify(chainTo(parent, join(ROOT, t), ROOT)) : 'not reached');

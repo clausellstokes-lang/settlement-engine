@@ -22,6 +22,7 @@
  * This module is deliberately pure — no store, no persistence. Callers
  * (aiSlice) are responsible for writing the mutated blob back to disk.
  */
+import { substituteWholeWord } from './wholeWord.js';
 
 /** Map a settlement change type to a tier. Unknown types default to 'structural'. */
 export function classifyChange(type) {
@@ -57,11 +58,6 @@ export function classifyChange(type) {
   }
 }
 
-/** Escape regex metacharacters so a user-supplied name can be safely embedded. */
-function escapeRegex(str) {
-  return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
 /**
  * Walk `value` (any shape) and return a transformed copy where every string
  * leaf has had `fn` applied to it. Leaves arrays/objects structurally intact,
@@ -79,34 +75,10 @@ function mapStrings(value, fn) {
   return value;
 }
 
-/**
- * A single "word character" for boundary purposes: any Unicode letter, number,
- * combining mark, or underscore. We can't use `\b` here — it's ASCII-only, so a
- * name that starts or ends with a non-ASCII letter (Éowyn, José, Zoë) sits
- * between two characters `\b` both consider "non-word", and never matches at
- * all. Instead we assert the name isn't flanked by a word character via
- * Unicode-aware lookarounds under the `u` flag.
- */
-const WORD_CHAR = '[\\p{L}\\p{N}\\p{M}_]';
-
-/**
- * Return a copy of `text` with whole-word matches of `oldName` replaced by
- * `newName`. "Whole word" means the match isn't glued to an adjacent word
- * character on either side, so:
- *   - "Ruskovia" is NOT rewritten when renaming "Rusk" (trailing 'o'),
- *   - "Aldric's" IS rewritten (apostrophe is not a word character),
- *   - "Éowyn" / "José" / "Zoë" rename correctly (Unicode-aware, unlike `\b`).
- * `newName` is inserted verbatim (function-form replacement), so `$`-sequences
- * in a user-supplied name aren't interpreted as replacement patterns.
- */
-export function substituteWholeWord(text, oldName, newName) {
-  if (!oldName || oldName === newName) return text;
-  const re = new RegExp(
-    `(?<!${WORD_CHAR})${escapeRegex(oldName)}(?!${WORD_CHAR})`,
-    'gu',
-  );
-  return text.replace(re, () => newName);
-}
+// K2-6 (point 124): `substituteWholeWord` lives in the leaf `lib/wholeWord.js`, which an eager module (the town's rename,
+// `domain/townRename.js`) may import without pulling this module (a FIX-B2 lazy chunk) into first paint. Re-exported here, so
+// every existing importer reads the one helper.
+export { substituteWholeWord };
 
 /**
  * Apply a cosmetic rename to an ai_data blob. Returns a new blob (or the
@@ -119,6 +91,58 @@ export function applyRenameToAiData(aiData, oldName, newName) {
   if (!hasNarrative) return aiData;
 
   const rewrite = (s) => substituteWholeWord(s, oldName, newName);
+  return {
+    ...aiData,
+    aiSettlement: aiData.aiSettlement ? mapStrings(aiData.aiSettlement, rewrite) : aiData.aiSettlement,
+    aiDailyLife:  aiData.aiDailyLife  ? mapStrings(aiData.aiDailyLife,  rewrite) : aiData.aiDailyLife,
+  };
+}
+
+/**
+ * THE TOWN's RENAME OF THE AI NARRATIVE (point 124's cure, the chair's ruling K2-3 (B)): the same rule as the record's
+ * cascade, by its one helper (`domain/townRename.js :: townNameRewrite`, handed in as `rewrite`): whole word, the record's
+ * other stored names shielding ("Ana Ford", "Ford Abbey"), and nothing rewritten where the old name IS another stored name
+ * (`rewrite` null: then only the copy's own top-level `name` moves, as the record's does). The AI copy's NAME FIELDS of
+ * its people, houses and powers (`name`, `faction` on a list's entry) are never touched by a town's rename.
+ * @param {any} aiData @param {string} oldName @param {string} newName
+ * @param {((v: unknown) => unknown) | null} rewrite
+ */
+export function applyTownRenameToAiData(aiData, oldName, newName, rewrite) {
+  if (!aiData || !oldName || oldName === newName) return aiData;
+  if (!(aiData.aiSettlement || aiData.aiDailyLife)) return aiData;
+  const NAME_KEYS = new Set(['name', 'faction']);
+  /** @param {unknown} v @param {boolean} entry an entry of a list (a person, a house, a power) */
+  const walk = (v, entry) => {
+    if (typeof v === 'string') return rewrite ? rewrite(v) : v;
+    if (Array.isArray(v)) return v.map((x) => walk(x, true));
+    if (v && typeof v === 'object') {
+      /** @type {Record<string, unknown>} */ const out = {};
+      for (const [k, x] of Object.entries(v)) out[k] = entry && NAME_KEYS.has(k) ? x : walk(x, false);
+      return out;
+    }
+    return v;
+  };
+  /** @param {any} copy */
+  const ownName = (copy) => (copy && typeof copy === 'object' && copy.name === oldName ? { ...copy, name: newName } : copy);
+  const settlement = aiData.aiSettlement ? (rewrite ? walk(aiData.aiSettlement, false) : ownName(aiData.aiSettlement)) : aiData.aiSettlement;
+  return {
+    ...aiData,
+    aiSettlement: settlement,
+    aiDailyLife: aiData.aiDailyLife && rewrite ? walk(aiData.aiDailyLife, false) : aiData.aiDailyLife,
+  };
+}
+
+/**
+ * A PERSON's RENAME OF THE AI NARRATIVE (point 124c, K2-10): the town's rule for a person, by its one helper
+ * (`domain/townRename.js :: personNameRewrite`, handed in as `rewrite`): whole word, the record's other stored names shielding,
+ * and nothing rewritten where the old name IS another stored name (`rewrite` null). Every string leaf, the person's own name
+ * fields among them (the person IS that entry).
+ * @param {any} aiData @param {string} oldName @param {string} newName
+ * @param {((v: unknown) => unknown) | null} rewrite
+ */
+export function applyPersonRenameToAiData(aiData, oldName, newName, rewrite) {
+  if (!aiData || !oldName || oldName === newName || !rewrite) return aiData;
+  if (!(aiData.aiSettlement || aiData.aiDailyLife)) return aiData;
   return {
     ...aiData,
     aiSettlement: aiData.aiSettlement ? mapStrings(aiData.aiSettlement, rewrite) : aiData.aiSettlement,

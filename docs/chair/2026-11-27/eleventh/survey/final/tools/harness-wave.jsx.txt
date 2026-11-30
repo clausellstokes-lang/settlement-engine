@@ -1,0 +1,43 @@
+/**
+ * The chair's proof (03:58 UTC, 2026-11-29) before samenessHideable's RULE 1 drops `crime wave`: on every town holding a
+ * crime wave, hide each hideable house in turn, and all of them together, and ask the door the atom `crime wave` on the
+ * READER's record (the shared page's projection): is the answer ever not the shown page's?
+ * Each hide is the veil's own: `card:institution:<id>` hidden (X-21e) over the gallery projection, every other house shown.
+ */
+import { appendFileSync } from 'node:fs';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { withPublicProse } from 'TREE/src/domain/display/publicProse.js';
+import { composePublicProse } from 'TREE/src/components/new/publicProseCompose.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import { galleryPayloadFor, applyVeil, CARD_KINDS } from 'TREE/src/domain/display/galleryVeil.js';
+import { isHideableHouse } from 'TREE/src/domain/people/cardVeil.js';
+import { factsOf } from 'TREE/src/domain/facts/factsOf.js';
+import { atomHolds } from 'TREE/src/domain/facts/factVocabulary.js';
+import { crimeWaveStands } from 'TREE/src/domain/facts/lawBand.js';
+
+const ask = (page) => atomHolds('crime wave', factsOf(page));
+export async function run(plan, out) {
+  await loadGenerationLawPayloads();
+  for (const row of plan) {
+    let line;
+    try {
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const s = withPublicProse(born, composePublicProse(born));
+      if (!crimeWaveStands(s)) { appendFileSync(out, `${JSON.stringify({ seed: row.seed, wave: false })}\n`); continue; }
+      const shown = galleryPayloadFor(s);
+      const base = ask(shown);
+      const ids = (shown.institutions || []).filter((i) => isHideableHouse(i)).map((i) => CARD_KINDS.institution.idOf(i)).filter(Boolean);
+      const changed = [];
+      let asks = 1;
+      for (const id of ids) {
+        const page = applyVeil(shown, new Set([`card:institution:${id}`]));
+        asks++;
+        if (ask(page) !== base) changed.push(id);
+        if ((page.institutions || []).length !== (shown.institutions || []).length - 1) changed.push(`${id}: NOT HIDDEN`);
+      }
+      if (ids.length) { const all = applyVeil(shown, new Set(ids.map((id) => `card:institution:${id}`))); asks++; if (ask(all) !== base) changed.push('ALL'); }
+      line = { seed: row.seed, wave: true, base, houses: ids.length, asks, changed };
+    } catch (e) { line = { seed: row.seed, error: String(e?.stack || e).slice(0, 500) }; }
+    appendFileSync(out, `${JSON.stringify(line)}\n`);
+  }
+}

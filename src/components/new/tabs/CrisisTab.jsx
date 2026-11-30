@@ -21,6 +21,8 @@
  * the ✎ YOU mark shows where the DM spoke, and "As the engine has it" reverts it. No free text.
  * This tab is the cast's only editor.
  */
+import CardVoice from '../../primitives/CardVoice.jsx';
+import { crisisCardId } from '../../../domain/voices/cardIds.js';
 import { useMemo, useState } from 'react';
 import { FS } from '../../theme.js';
 import { useStore } from '../../../store/index.js';
@@ -35,6 +37,7 @@ import { entityAnchor } from '../../../domain/dossier/entityLinks.js';
 import { composeCrisisPage, CRISIS_PAGE_COPY } from '../../../domain/crisis/crisisPage.js';
 import { CAST_EDIT_PATH, CRISIS_ROLES, CRISIS_ROLE_LABEL, formatCastRoles } from '../../../domain/crisis/crisisCast.js';
 import { TAB_CRISIS_MARK } from './tabPalette.js';
+import { powerSentenceName } from '../../../domain/display/powerSentenceName.js';
 
 const MARK = TAB_CRISIS_MARK;
 const BODY = FIELD_INK.body;
@@ -117,6 +120,8 @@ export function CrisisSection({ section, canAuthor = false, roster = [] }) {
       style={{ ...FLUSH, background: MARK.ground, borderLeft: `3px solid ${MARK.ink}`, padding: '10px 12px' }}>
       <div data-testid="crisis-event" style={{ fontSize: proseFontSize(FS.md, mobile), fontWeight: 800, color: MARK.ink, lineHeight: 1.3 }}>{section.line}</div>
       {section.summary && <p style={prose}>{section.summary}</p>}
+      {/* THE CARD'S ONE QUOTE (S-G1; ruling 8: the crisis card is ranked first): under the summary */}
+      <CardVoice kind="crisis" id={crisisCardId(section)} />
 
       <Heading>{CRISIS_PAGE_COPY.cast}</Heading>
       <div data-testid="crisis-cast">
@@ -148,9 +153,12 @@ export function CrisisSection({ section, canAuthor = false, roster = [] }) {
       </div>
 
       {section.stakes.length > 0 && <Heading>{CRISIS_PAGE_COPY.stakes}</Heading>}
+      {/* TAIL-CRISIS-7 (K26): a stake row is a sentence, so a power whose roster label is no name a sentence holds
+          ("Military/Guard", "Third Bloc (Neutrals)") prints the one leaf's prose form ("The Guard split"), the door still
+          opening the power; every other power keeps the link's own live name. */}
       {section.stakes.map((k) => (
         <p key={k.factionId} data-testid="crisis-stake" style={prose}>
-          <EntityLink id={k.doorId} type="faction" fallback={k.factionId} style={door} />
+          <EntityLink id={k.doorId} type="faction" fallback={powerSentenceName(k.factionId)} verbatim={powerSentenceName(k.factionId) !== k.factionId} style={door} />
           <span style={{ fontWeight: 800, color: MARK.ink }}> {CRISIS_PAGE_COPY.stake[k.stake]}</span>
           <span style={{ color: FAINT }}> · {k.reason}</span>
         </p>

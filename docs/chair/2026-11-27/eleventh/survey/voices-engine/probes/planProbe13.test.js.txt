@@ -1,0 +1,25 @@
+/** @vitest-environment node */
+// SCRATCH (VOICES-ENGINE): V-9 (13) measure. Per town: the page's band for the seat (`coupRiskLabel(coupContenders(s))`, the
+// printed prose's own read), the seat cards' states, pools, outcomes and quotes; the lesser powers' states. env: PLAN, OUT.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+it('probe13', async () => {
+  const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+  const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+  const vp = await import('../../src/domain/voices/voicePlan.js');
+  const coup = await import('../../src/domain/rulingPowerCoup.js');
+  await dens.loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8')).slice(Number(process.env.FROM || 0), Number(process.env.TO || 1e9));
+  for (const row of plan) {
+    let line;
+    try {
+      const s = pipe.generateSettlementPipeline(dens.birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const p = vp.voicePlanOf(s, { audience: vp.OWNER_AUDIENCE });
+      const c = coup.coupContenders(s);
+      const band = c ? coup.coupRiskLabel(c) : null;
+      const powers = p.cards.filter((x) => x.kind === 'power').map((x) => { const q = p.quotes.get(`power:${x.id}`); return { k: `power:${x.id}`, label: x.label, state: x.state, pools: x.pools, outcome: p.outcome.get(`power:${x.id}`), lineId: q?.lineId || null, text: q?.text || null }; });
+      line = { seed: row.seed, band, challengers: c?.challengers?.length ?? null, gated: c?.incumbent?.gated ?? null, powers };
+    } catch (e) { line = { seed: row.seed, error: String(e?.stack || e).slice(0, 400) }; }
+    appendFileSync(process.env.OUT, JSON.stringify(line) + '\n');
+  }
+}, 7_200_000);

@@ -1,0 +1,19 @@
+import { it } from 'vitest';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { scrubImportedConfig } from '../../src/lib/importScrub.js';
+it('each create path\'s column against the record', async () => {
+  await loadGenerationLawPayloads();
+  const b = generateSettlementPipeline(birthConfig({ settType: 'town', customName: 'Fordwick' }), null, { seed: 'k211-row', customContent: {} });
+  const cols = {
+    'library (SaveToLibraryButton, BuyThisDossier, SettlementsPanel): _config': b._config || null,
+    'gallery map import: scrubImportedConfig(settlement.config)': scrubImportedConfig(b.config) || null,
+    'gallery single import, phantom mint: null': null,
+  };
+  const eq = (x) => JSON.stringify(x) === JSON.stringify(b._config);
+  for (const [k, c] of Object.entries(cols)) {
+    const keys = c ? Object.keys(c) : [];
+    const notInConfig = keys.filter((x) => !(x in (b._config || {})));
+    console.log(`ROW ${k} | ${c ? keys.length : 'null'} keys | equals _config: ${eq(c)} | keys _config lacks: ${notInConfig.length} ${JSON.stringify(notInConfig.slice(0, 12))} | customName ${c?.customName ?? '-'}`);
+  }
+});

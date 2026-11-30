@@ -23,6 +23,7 @@ import { literaryTitle } from '../new/labelLadder.js';
 import { useStore } from '../../store/index.js';
 import { useDossierEntities } from './DossierEntityContext.jsx';
 import { enumerateDossierObjects, rankDossierObjects, isSearchActive, SEARCH_RESULTS_ID, MATCH } from '../../domain/dossier/dossierSearch.js';
+import { printRecordOf } from '../../domain/display/printRecord.js';
 import { EntityFocusOverride } from './useEntityFocus.js';
 import { derivePowerStrata } from '../../domain/dossier/powerStrata.js';
 import { factionIdFromName } from '../../lib/entities.js';
@@ -39,6 +40,9 @@ import { HistoryEventCard, TensionRow } from '../new/tabs/HistoryTab.jsx';
 import { TraditionRow } from '../new/tabs/TraditionsTab.jsx';
 import { PlotHookCard } from '../new/tabs/PlotHooksTab.jsx';
 import { ResourceChainCard } from '../new/tabs/ResourcesTab.jsx';
+import { exploitationCardShown } from '../../domain/display/validationOnPage.js';
+import useIsMobile from '../../hooks/useIsMobile.js';
+import { proseFontSize } from '../../design/proseScale.js';
 
 /** Objects shown per group before the "more on this tab" link (the tab holds the rest). */
 const GROUP_CAP = 12;
@@ -76,7 +80,7 @@ const RENDERERS = Object.freeze({
     Component: InstitutionCard,
     props: (o, ctx) => {
       const house = ctx.houses.get(o.raw);
-      return house ? { ...house, sets: ctx.sets } : null;
+      return house ? { ...house, sets: ctx.sets, settlement: ctx.settlement, audience: ctx.audience } : null; // SURVEY S-A-4: the page's audience, as the Institutions tab states it
     },
   },
   service: {
@@ -118,11 +122,41 @@ const RENDERERS = Object.freeze({
     Component: HistoryEventCard,
     props: (o, ctx, ui) => ({ evt: o.raw, h: ctx.history, isExp: ui.open, onToggle: ui.toggle }),
   },
-  tension: { Component: TensionRow, props: (o) => ({ t: o.raw }) },
-  tradition: { Component: TraditionRow, props: (o) => ({ rec: o.raw, preview: !!o.meta.preview }) },
+  tension: { Component: TensionRow, props: (o, ctx) => ({ t: o.raw, settlement: ctx.settlement }) }, // R6: the row prints the tension's description as the tab does
+  // TRAD-2 unit 2: the description (and, on a shared page, the drawn calendar line) the search indexed for this view's
+  // audience, printed under the row as the tab prints it (dossierSearch.js :: traditionsOf).
+  tradition: {
+    Component: TraditionRow,
+    props: (o) => ({
+      rec: o.raw, preview: !!o.meta.preview,
+      description: typeof o.meta.description === 'string' ? o.meta.description : '',
+      calendarLine: typeof o.meta.calendarLine === 'string' ? o.meta.calendarLine : null,
+    }),
+  },
   hook: { Component: PlotHookCard, props: (o) => ({ hook: o.raw }) },
-  resource: { Component: ResourceChainCard, props: (o) => ({ chain: o.raw, stage: o.meta.stage }) },
+  resource: {
+    Component: ResourceChainCard,
+    // P1: the grade the card prints is the Resources tab's (validationOnPage.js :: exploitationCardShown), not the filing.
+    props: (o, ctx) => {
+      const shown = exploitationCardShown(ctx.settlement, o.raw, o.meta.stage);
+      return { chain: o.raw, stage: shown.stage, settlement: ctx.settlement, moved: shown.moved };
+    },
+  },
+  // SW-B7b item 3: one shipped site's carried text, verbatim — no new words; the group's header
+  // above is the jump to the tab that prints it.
+  prose: { Component: ShippedProse, props: (o) => ({ lines: Array.isArray(o.raw) ? o.raw.map(String) : [] }) },
 });
+
+/**
+ * One shipped prose block (`publicProse`, player view only): the carried strings as ONE paragraph,
+ * exactly as the owner's save composed them.
+ * @param {{ lines: string[] }} props
+ */
+function ShippedProse({ lines }) {
+  const mobile = useIsMobile();
+  if (!lines.length) return null;
+  return <p style={{ margin: 0, color: BODY, fontSize: proseFontSize(FS.sm, mobile), lineHeight: 1.55 }}>{lines.join(' ')}</p>;
+}
 
 /**
  * One found object, mounted through its tab's component. X-20 (c): the object whose NAME the
@@ -161,7 +195,7 @@ export default function DossierSearchResults({ settlement, query, tabs, publicDo
   const customTraditions = useStore((s) => s.customContent?.traditions);
   const { navigateToEntity } = useDossierEntities();
   const enumeration = useMemo(
-    () => enumerateDossierObjects(settlement, { publicDossier, playerView }, { customTraditions }),
+    () => enumerateDossierObjects(publicDossier ? settlement : printRecordOf(settlement, { audience: 'owner' }), { publicDossier, playerView }, { customTraditions }), // SURVEY S-A-2: the owner's search reads the lines the tabs print
     [settlement, publicDossier, playerView, customTraditions],
   );
   // The tabs array is rebuilt on every container render; the result keys on its id SET.
@@ -171,7 +205,7 @@ export default function DossierSearchResults({ settlement, query, tabs, publicDo
     [enumeration, query, tabSignature],
   );
   const baseCtx = useMemo(() => renderContext(enumeration.settlement), [enumeration.settlement]);
-  const ctx = { ...baseCtx, npc: npcProps, navigateToEntity };
+  const ctx = { ...baseCtx, npc: npcProps, navigateToEntity, audience: publicDossier ? 'reader' : 'owner' }; // SURVEY S-A-4: one source, the page's publicDossier
   const labelOf = (tabId) => (tabs || []).find((t) => t.id === tabId)?.label || tabId;
   const q = String(query || '').trim();
   if (!isSearchActive(query)) return children;

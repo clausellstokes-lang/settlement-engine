@@ -1,0 +1,16 @@
+import { it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { applyNpcRenameToSettlement } from '../../src/domain/factionRename.js';
+it('the possessive after a person rename', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const row = plan.find((r) => r.seed === 'dp-town-2');
+  const b = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+  const rec = JSON.parse(JSON.stringify(b)); const r = applyNpcRenameToSettlement(rec, 'Masao Deng (the brewer)', 'Odalric Venn');
+  const after = JSON.stringify(rec);
+  const paths = []; const walk = (v, p) => { if (typeof v === 'string') { if (v.includes('Masao Deng (the brewer)') || v.includes('Masao Deng the brewer')) paths.push(`${p} = ${v.slice(0, 140)}`); } else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${p}[${i}]`)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, `${p}.${k}`); }; walk(rec, '');
+  for (const l of paths) console.log('LEFT', l);
+  console.log('POSSESSIVE', 'changed', !!r?.changed, '| "Masao Deng the brewer" before', JSON.stringify(b).split('Masao Deng the brewer').length - 1, 'after', after.split('Masao Deng the brewer').length - 1, '| full old name after', after.split('Masao Deng (the brewer)').length - 1);
+});

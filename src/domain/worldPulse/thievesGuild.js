@@ -13,11 +13,23 @@
  * Pure data transforms — no rng/Date.
  */
 import { stablePart } from './worldState.js';
+import { dmKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (5): the owner-only guild verdict
 import { GUILD_TUNING } from '../corruption.js';
 import { detExp } from '../../kernel/detMath.js';
 import { clamp01 } from '../../kernel/math.js';
+import { boughtHallOldNameOfCriminalRow } from '../../data/boughtHallNames.js';
 
 const CRIMINAL_NAME_RE = /thieves|criminal|gang|smuggl|fence|black\s*market|underworld|assassin|syndicate|racket|shadow|hidden\s*hand/i;
+/** C1B (RULING-R24 R24r item 4; the owner's line: advance time does not change for a new place): the guild reads a bought
+ *  hall's birth name AS ITS OLD NAME READ, through the one home (`data/boughtHallNames.js`), so a new metropolis's "Senate"
+ *  is floored and capped as an old "Shadow Senate" was (the two council halls' old names never matched, and their new names
+ *  do not); STRICT (RULING C1B-2 (1)): only a row whose own category is criminal, never one the record marks as the user's own. @param {{ faction?: unknown, name?: unknown }} f @returns {boolean} */
+export const isGuildRow = (f) => { // exported for its K3-2 (5) test (POINT 124b)
+  const stored = dmKindOf(f)?.guild; // POINT 124b K3-2 (5): the DM's rename stored the old name's answer
+  if (typeof stored === 'boolean') return stored;
+  const oldName = boughtHallOldNameOfCriminalRow(f);
+  return CRIMINAL_NAME_RE.test(String(f.faction || f.name || '')) || (oldName !== null && CRIMINAL_NAME_RE.test(oldName));
+};
 const CAPTURED = new Set(['corrupted', 'capture']);
 
 /**
@@ -93,7 +105,7 @@ export function applyGuildToSettlement(settlement, strength) {
     const floor = GUILD_TUNING.powerFloorBase + s * GUILD_TUNING.powerFloorRange;
     let changed = false;
     const mapped = facs.map((f) => {
-      if (!CRIMINAL_NAME_RE.test(String(f.faction || f.name || ''))) return f;
+      if (!isGuildRow(f)) return f;
       const power = Math.max(Number(f.power) || 0, floor);
       const legitimacy = Math.min(Number.isFinite(f.legitimacy) ? f.legitimacy : 50, GUILD_TUNING.legitimacyCap);
       if (power === f.power && legitimacy === f.legitimacy) return f;

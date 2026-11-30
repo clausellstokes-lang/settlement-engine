@@ -58,17 +58,10 @@ import {
 import { appendChronicleEntryAction } from './aiChronicleAppend.js';
 import {
   aiRequestDisposition,
-  DAILY_LIFE_FIELD_LABELS,
   NARRATIVE_FIELD_LABELS,
   resyncCreditBalanceAfterFailure,
   ROTATING_AI_PROGRESS,
 } from './aiRequestLifecycle.js';
-// NOTE: buildSettlementRelationshipMemoryContext (relationshipMemory.js →
-// relationshipEvolution.js, ~117 kB) and buildWorldSnapshot are NOT imported
-// here. They are only needed by buildDailyLifeRelationshipMemory(), inside the
-// async requestDailyLife action, so they are dynamic-imported there to keep the
-// heavy relationship-evolution graph off the first-paint boot path.
-
 // FP-2a first-paint reclaim (−2,448 B closure): lib/ai.js (the AI transport) and
 // narrativeMutations.js are SOLE-imported by this slice and only reached from
 // inside async actions, AFTER each action's synchronous prefix (the guards, credit
@@ -111,42 +104,6 @@ function chronicleWorldFor(state, saveId) {
   };
 }
 
-async function buildDailyLifeRelationshipMemory(state, saveId) {
-  try {
-    const campaign = state.getCampaignForSettlement?.(saveId);
-    if (!campaign) return null;
-    // Lazy-load the world-pulse relationship-memory machinery — heavy and only
-    // needed at Daily-Life generation time, never on first paint.
-    const [{ buildWorldSnapshot }, { buildSettlementRelationshipMemoryContext }] = await Promise.all([
-      import('../domain/worldPulse/worldSnapshot.js'),
-      import('../domain/worldPulse/relationshipMemory.js'),
-    ]);
-    const worldState = state.getCampaignWorldState?.(campaign.id) || campaign.worldState;
-    const regionalGraph = state.getCampaignRegionalGraph?.(campaign.id) || campaign.regionalGraph;
-    const snapshot = buildWorldSnapshot({
-      campaign: { ...campaign, worldState, regionalGraph },
-      saves: state.savedSettlements || [],
-      worldState,
-      regionalGraph,
-    });
-    return buildSettlementRelationshipMemoryContext({
-      settlementId: saveId,
-      worldState,
-      regionalGraph,
-      snapshot,
-      savedSettlements: state.savedSettlements || [],
-      // Read the posture/memoryScore the pulse persisted onto each
-      // relationshipState (stamped by refreshRelationshipMemory) instead of
-      // recomputing live; legacy saves without the stamp fall back to the
-      // live derivation inside buildRelationshipPostures.
-      preferPersisted: true,
-    });
-  } catch (error) {
-    console.warn('[daily-life-memory] failed to build relationship context', error);
-    return null;
-  }
-}
-
 /**
  * Structural snapshot at the ai-polish lifecycle moment (consent-gated, best-effort). The
  * save is read by the caller at the moment itself; only the capture module loads lazily.
@@ -158,6 +115,21 @@ function captureAiPolished(result, saveId, save) {
   import('../lib/researchCapture.js').then(({ captureFingerprint }) => {
     captureFingerprint('ai_polished', result, { settlementUuid: saveId, save: save || undefined });
   }).catch(() => { /* research capture is best-effort */ });
+}
+
+/**
+ * K2-10 (point 124c): EACH STORE's CHAIN OF COSMETIC RENAMES, per save, so the next one waits on the last
+ * (`applyCosmeticRename`). Kept at module scope and KEYED BY THE STORE's OWN `get` (the twelfth chair's ruling of 01:18 UTC on
+ * 2026-11-30, recorded at chair 3afc2e48f): one Map per store, nothing shared between two stores, and nothing kept alive past its
+ * store (a WeakMap). The slice itself stays in the `(set, get) => ({` form the operation-registry walker reads.
+ * @type {WeakMap<Function, Map<unknown, Promise<unknown>>>}
+ */
+const COSMETIC_RENAME_TAILS = new WeakMap();
+/** @param {Function} get the store's own `get` @returns {Map<unknown, Promise<unknown>>} that store's chain, by save */
+function cosmeticRenameTailOf(get) {
+  let tail = COSMETIC_RENAME_TAILS.get(get);
+  if (!tail) { tail = new Map(); COSMETIC_RENAME_TAILS.set(get, tail); }
+  return tail;
 }
 
 export const createAiSlice = (set, get) => ({
@@ -249,10 +221,12 @@ export const createAiSlice = (set, get) => ({
     set(state => { state.aiViolations = null; }),
 
   // RETIRED (R-5b, owner queue #21): `setAiDailyLife`. A redundant setter with no
-  // caller — the daily-life generation path writes `state.aiDailyLife` directly
-  // (both the streamed per-field write and the final assignment below), and the
+  // caller — `state.aiDailyLife` is written by the save hydration and the cosmetic rename below, and the
   // identity-hygiene clears null it. A second public writer onto a field that
   // already has one is how a single-writer invariant rots.
+  // RETIRED (DAILY-3 U4b, the chair's cure B of 2026-11-22): `requestDailyLife`, the paid
+  // daily-life request, with no consumer in src since the Daily Life button went; a saved
+  // account still prints read-only from `aiDailyLife`.
 
   setAiLoading: (loading) =>
     set(state => { state.aiLoading = loading; }),
@@ -579,201 +553,6 @@ export const createAiSlice = (set, get) => ({
   },
 
   /**
-   * Generate AI daily-life prose for the current settlement.
-   * Streams field-by-field (dawn \u2192 morning \u2192 midday \u2192 evening \u2192 night).
-   *
-   * Regenerate behavior matches narrative: keep old prose visible until
-   * new one lands atomically.
-   */
-  requestDailyLife: async (saveId) => {
-    const { settlement, aiLoading, creditBalance, aiDailyLife } = get();
-    if (!settlement || aiLoading) return;
-
-    // Daily life is gated behind saved settlements for the same reason as narrative.
-    if (!saveId) {
-      set(state => { state.aiError = 'Save this settlement first to generate AI daily life.'; });
-      return;
-    }
-
-    const saveEntry = get().savedSettlements.find(s => s.id === saveId);
-    const dossierNotes = saveEntry?.aiData?.dossierNotes || {};
-    const aiGuidance = typeof dossierNotes.aiGuidance === 'string' ? dossierNotes.aiGuidance.trim() : '';
-    const modelPreference = get().auth?.modelPreference;
-    // store-3 / FP-2a: the buildDailyLifeRelationshipMemory await (two dynamic imports
-    // + a world-snapshot build, hundreds of ms on the first click) is deferred to
-    // AFTER the sync prefix — the credit check, F18/F19 token/abort stamp, and
-    // set(aiLoading:true) below all run SYNCHRONOUSLY now, so a second click hits the
-    // `if (!settlement || aiLoading) return` guard and cannot double-charge. The build
-    // moves into the try, alongside loadAiLib (the pattern requestNarrative already
-    // follows).
-    const isRegenerate = !!aiDailyLife;
-    const cost = getAiCostForModel('dailyLife', modelPreference);
-    const elevated = get().isElevated();
-    if (!elevated && creditBalance < cost) {
-      set(state => { state.aiError = `Insufficient credits (need ${cost}, have ${state.creditBalance})`; });
-      get().setPurchaseModalOpen(true);
-      track(EVENTS.AI_GENERATION_FAILED, { type: 'daily_life', error_kind: 'credits' });
-      return;
-    }
-
-    track(EVENTS.AI_GENERATION_STARTED, {
-      type: 'daily_life',
-      fast_variant: isFastModelPreference(modelPreference),
-      credits_cost: cost,
-      is_regeneration: isRegenerate,
-      canon_phase: canonPhaseOf(saveEntry),
-    });
-    const startedAt = Date.now();
-
-    // F18/F19 — abort controller + monotonic token bound to this save (see
-    // requestNarrative for the full rationale).
-    const capturedSaveId = saveId;
-    const controller = new AbortController();
-    const myRequestId = (get().aiRequestId || 0) + 1;
-    const isCurrentRequest = () =>
-      get().aiRequestId === myRequestId &&
-      String(get().activeSaveId) === String(capturedSaveId);
-
-    set(state => {
-      state.aiRequestId = myRequestId;
-      state.aiAbortController = controller;
-      state.aiRefundNotice = null;
-      state.aiLoading = true;
-      state.aiRegenerating = isRegenerate;
-      state.aiError = null;
-      state.aiProgress = ROTATING_AI_PROGRESS[0];
-      if (!isRegenerate) state.aiDailyLife = null;
-    });
-
-    let rotIdx = 0;
-    let lastFieldMsg = false;
-    const rotation = setInterval(() => {
-      const st = get();
-      if (!st.aiLoading) return;
-      if (lastFieldMsg) return;
-      rotIdx = (rotIdx + 1) % ROTATING_AI_PROGRESS.length;
-      set(state => { state.aiProgress = ROTATING_AI_PROGRESS[rotIdx]; });
-    }, 2500);
-
-    const totalFields = Object.keys(DAILY_LIFE_FIELD_LABELS).length;
-    let fieldsDone = 0;
-
-    try {
-      const [
-        { generateNarrative },
-        { buildChronicleContextFromSave },
-      ] = await Promise.all([
-        loadAiLib(),
-        loadAiChronicleContext(),
-      ]);
-      // Built HERE (post-lock) — see the sync-prefix note above. The loading lock is
-      // already held, so this awaited build cannot admit a second concurrent request.
-      const relationshipMemoryContext = await buildDailyLifeRelationshipMemory(get(), saveId);
-      const { result, creditsRemaining } = await generateNarrative('dailyLife', settlement, saveId, {
-        aiGuidance,
-        modelPreference,
-        relationshipMemoryContext,
-        signal: controller.signal,
-        chronicleContext: buildChronicleContextFromSave(
-          saveEntry, settlement, chronicleWorldFor(get(), saveId),
-        ),
-        onRefundFailure(notice) {
-          set(state => { state.aiRefundNotice = notice; });
-        },
-        onField(fieldName, value, error) {
-          if (!isCurrentRequest()) return;
-          if (error) {
-            fieldsDone += 1;
-            lastFieldMsg = true;
-            set(state => {
-              state.aiProgress = `\u26a0 ${fieldName} failed (${fieldsDone}/${totalFields})`;
-            });
-            return;
-          }
-          fieldsDone += 1;
-          lastFieldMsg = true;
-          const label = DAILY_LIFE_FIELD_LABELS[fieldName] || `Writing ${fieldName}`;
-          set(state => {
-            if (!isRegenerate) {
-              state.aiDailyLife = { ...(state.aiDailyLife || {}), [fieldName]: value };
-            }
-            state.aiProgress = `${label}\u2026 (${fieldsDone}/${totalFields})`;
-          });
-        },
-      });
-
-      // F19 — discard a superseded run rather than committing daily life onto
-      // whatever settlement is now on screen; 'release' just frees the lock.
-      const disposition = aiRequestDisposition(get, myRequestId, capturedSaveId);
-      if (disposition === 'abandon') return;
-      if (disposition === 'release') {
-        set(state => {
-          state.aiLoading = false;
-          state.aiRegenerating = false;
-          state.aiProgress = '';
-          state.aiAbortController = null;
-        });
-        return;
-      }
-
-      set(state => {
-        state.aiDailyLife = result;
-        state.aiLoading = false;
-        state.aiRegenerating = false;
-        state.aiProgress = '';
-        state.aiAbortController = null;
-        if (typeof creditsRemaining === 'number') state.creditBalance = creditsRemaining;
-      });
-
-      track(EVENTS.AI_GENERATION_COMPLETED, {
-        type: 'daily_life',
-        duration_band: durationBand(Date.now() - startedAt),
-        partial_failure: false,
-        failed_field_count: 0,
-      });
-
-      // Persist daily-life prose to the saved settlement. Mode flips to 'narrated'
-      // if either narrative OR daily life exists.
-      const existingEntry = get().savedSettlements.find(s => s.id === saveId);
-      const aiData = buildAiDataBlob(existingEntry?.aiData, {
-        aiSettlement:         get().aiSettlement,
-        aiDailyLife:          result,
-        narrativeMode:        'narrated',
-        narrativeGeneratedAt: existingEntry?.aiData?.narrativeGeneratedAt || new Date().toISOString(),
-        narrativeSourceFingerprint: get().aiSourceFingerprint || settlementFingerprint(settlement),
-      });
-      get().updateSavedSettlement(saveId, { aiData });
-      if (!(await persistSaveUpdate(saveId, { aiData }))) {
-        set(state => { state.aiError = 'Daily life generated but save failed. It may not persist across sessions.'; });
-      }
-    } catch (e) {
-      // F19 — 'abandon' leaves cleanup to the owner; otherwise release the lock.
-      const disposition = aiRequestDisposition(get, myRequestId, capturedSaveId);
-      if (disposition !== 'abandon') {
-        set(state => {
-          state.aiLoading = false;
-          state.aiRegenerating = false;
-          state.aiProgress = '';
-          state.aiAbortController = null;
-          if (disposition === 'commit') {
-            state.aiError = e.message || 'Daily life generation failed';
-            // F20 — first-time failure progressively wrote partial prose into
-            // aiDailyLife; clear it so the dossier doesn't present a
-            // half-written day as complete. Regenerate leaves prior prose.
-            if (!isRegenerate) state.aiDailyLife = null;
-          }
-        });
-        if (disposition === 'commit') {
-          track(EVENTS.AI_GENERATION_FAILED, { type: 'daily_life', error_kind: errorKindFromError(e) });
-          resyncCreditBalanceAfterFailure(get, myRequestId, capturedSaveId);
-        }
-      }
-    } finally {
-      clearInterval(rotation);
-    }
-  },
-
-  /**
    * Progress the AI narrative against a specific structural edit (AI-4b).
    *
    * Unlike `requestNarrative` (which rewrites from raw), progression evolves
@@ -1009,11 +788,8 @@ export const createAiSlice = (set, get) => ({
    * from store state — so callers should invoke this BEFORE clearing those
    * fields (e.g. before the revert nulls them).
    *
-   * Chronicle cap is tier-based:
-   *   • elevated (dev/admin) → unlimited full entries
-   *   • premium              → unlimited full entries
-   *   • free / anon          → CHRONICLE_LIMITS.free (5) full entries, older
-   *                            full entries rotate to `summary` mode
+   * Chronicle cap: ONE limit for every tier, CHRONICLE_LIMIT (unlimited full entries;
+   *   the owner's tier law, 2026-11-09 — no tier read).
    *
    * Persist failure is logged but non-fatal: the generation/revert itself
    * succeeded from the user's perspective; only cross-session history is
@@ -1079,32 +855,50 @@ export const createAiSlice = (set, get) => ({
    * This is the cosmetic tier of the AI-2 change classifier — mechanical
    * substitution is semantically safe, no credit spend, no user confirm.
    */
-  applyCosmeticRename: async ({ saveId, oldName, newName }) => {
-    if (!saveId || !oldName || oldName === newName) return;
-    const state = get();
-    const entry = state.savedSettlements.find(s => s.id === saveId);
-    if (!entry) return;
+  applyCosmeticRename: ({ saveId, oldName, newName, kind }) => {
+    if (!saveId || !oldName || oldName === newName) return Promise.resolve();
+    // POINT 124c (K2-10): THE RENAMES OF ONE SAVE REACH THE AI COPY IN THE ORDER THEY ARE CALLED, EACH READING WHAT THE ONE
+    // BEFORE WROTE. This read the saved row, awaited its lazy modules, then wrote what it computed from the row it had read, so
+    // two renames of one commit read the same row and the later write erased the earlier. Each call now waits on the save's
+    // last one and reads the row only after its own modules are in hand: the order is the code's, not the network's.
+    const cosmeticRenameTail = cosmeticRenameTailOf(get);
+    const prior = cosmeticRenameTail.get(saveId) || Promise.resolve();
+    /** @type {Promise<unknown>} */ let persisted = Promise.resolve();
+    const step = prior.then(async () => {
+      const { applyRenameToAiData, applyTownRenameToAiData, applyPersonRenameToAiData } = await import('../lib/narrativeMutations.js');
+      // POINT 124's cure (K2-3 (B)): a TOWN's rename takes the record's cascade rule (its shields, its do-nothing rule) by the
+      // one helper, over the saved record's other names; K2-10: a PERSON's takes the same rule; the power's keeps its own path.
+      const rules = kind === 'town' || kind === 'person' ? await import('../domain/townRename.js') : null;
+      const state = get();
+      const entry = state.savedSettlements.find(s => s.id === saveId);
+      if (!entry) return;
+      const nextAiData = kind === 'town' && rules
+        ? applyTownRenameToAiData(entry.aiData, oldName, newName, rules.townNameRewrite(entry.settlement, oldName, newName))
+        : kind === 'person' && rules
+          ? applyPersonRenameToAiData(entry.aiData, oldName, newName, rules.personNameRewrite(entry.settlement, oldName, newName))
+          : applyRenameToAiData(entry.aiData, oldName, newName);
+      // If nothing changed (no narrative, or the name didn't appear anywhere),
+      // skip the network round-trip.
+      if (nextAiData === entry.aiData) return;
 
-    const { applyRenameToAiData } = await import('../lib/narrativeMutations.js');
-    const nextAiData = applyRenameToAiData(entry.aiData, oldName, newName);
-    // If nothing changed (no narrative, or the name didn't appear anywhere),
-    // skip the network round-trip.
-    if (nextAiData === entry.aiData) return;
-
-    // Update the session view first if this is the active save — keeps the
-    // UI responsive even if the persist round-trip takes a moment. The guard
-    // must check the save IS active (ported master fix): renaming a non-active
-    // save must never overwrite the on-screen save's prose.
-    if (state.activeSaveId === saveId && (state.aiSettlement || state.aiDailyLife)) {
-      set(s => {
-        if (nextAiData.aiSettlement) s.aiSettlement = nextAiData.aiSettlement;
-        if (nextAiData.aiDailyLife)  s.aiDailyLife  = nextAiData.aiDailyLife;
-      });
-    }
-    get().updateSavedSettlement(saveId, { aiData: nextAiData });
-    // Non-fatal: in-memory state is correct and the outbox owns the retry, so no
-    // aiError is surfaced — the rename DID succeed from the user's perspective.
-    await persistSaveUpdate(saveId, { aiData: nextAiData });
+      // Update the session view first if this is the active save — keeps the
+      // UI responsive even if the persist round-trip takes a moment. The guard
+      // must check the save IS active (ported master fix): renaming a non-active
+      // save must never overwrite the on-screen save's prose.
+      if (state.activeSaveId === saveId && (state.aiSettlement || state.aiDailyLife)) {
+        set(s => {
+          if (nextAiData.aiSettlement) s.aiSettlement = nextAiData.aiSettlement;
+          if (nextAiData.aiDailyLife)  s.aiDailyLife  = nextAiData.aiDailyLife;
+        });
+      }
+      get().updateSavedSettlement(saveId, { aiData: nextAiData });
+      // Non-fatal: in-memory state is correct and the outbox owns the retry, so no
+      // aiError is surfaced — the rename DID succeed from the user's perspective.
+      // Issued in order inside the step; the NEXT rename need not wait for the network, only for this write.
+      persisted = persistSaveUpdate(saveId, { aiData: nextAiData });
+    });
+    cosmeticRenameTail.set(saveId, step.catch(() => {}));
+    return step.then(() => persisted).then(() => undefined);
   },
 
   /**

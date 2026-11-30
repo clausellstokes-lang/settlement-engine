@@ -1,0 +1,51 @@
+// R2 MEASURE (RENAME-BUILD 3; scratch, excluded from git): the view-time readers still on a power's name, born vs every power
+// renamed through the store's own action. Per reader: towns whose verdict moves.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+import { createSettlementSlice } from '../../src/store/settlementSlice.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { governingFactionOf, nameOf } from '../../src/domain/rulingPower.js';
+import { holderOf, isCrownedForm } from '../../src/domain/seat/holderOfSeat.js';
+import { officeFamilyOfForm } from '../../src/data/cultureOfficeTitles.js';
+import { sovereignOf } from '../../src/domain/facts/sovereign.js';
+import { deriveCausalState } from '../../src/domain/causalState.js';
+import { rulingChainOf } from '../../src/domain/dossier/powerStrata.js';
+import { formKindOf, contestKindOf } from '../../src/domain/seat/seatTable.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const served = (s) => projectShareVeil(toPublicSafe(s, { full: false, memberOverrides: null }), writeShareVeil(null, []));
+const stub = () => ({ auth: { user: null, tier: 'free', loading: false }, config: { settType: 'town' }, institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {}, customContent: {}, importedNeighbour: null, campaigns: [], campaignsLoaded: true, isTierAllowed: () => true, canSave: () => true, maxSaves: () => 50, setPurchaseModalOpen: () => {} });
+async function renameEvery(rec) {
+  const store = create(immer((...a) => ({ ...stub(), ...createSettlementSlice(...a) })));
+  store.setState((s) => { s.settlement = clone(rec); s.savedSettlements = []; s.activeSaveId = null; s.phase = 'draft'; s.eventLog = []; s.systemState = {}; });
+  for (let i = 0; i < (rec.powerStructure?.factions || []).length; i += 1) await store.getState().renameFaction(i, `The Ashen Compact ${i}`);
+  return store.getState().settlement;
+}
+const idx = (s, n) => (n == null ? null : (s.powerStructure?.factions || []).findIndex((f) => nameOf(f) === n));
+const V = (s) => { const g = governingFactionOf(s); const form = g ? nameOf(g) : null; const out = {};
+  for (const aud of ['owner', 'reader']) { try { const h = holderOf(s, { audience: aud }); out[`holder.${aud}`] = [h.rule, h.kind, idx(s, h.holderName), h.person?.id ?? null, h.refused]; } catch (e) { out[`holder.${aud}`] = 'ERR'; } }
+  out.officeKind = form ? (formKindOf(form) ?? contestKindOf(g)) : null;
+  out.crowned = form ? isCrownedForm(form, s.tier) : null;
+  out.family = form ? officeFamilyOfForm(form) : null;
+  out.sovereign = sovereignOf(s) ?? null;
+  try { const cs = deriveCausalState(s); out.causal = Object.fromEntries(Object.entries(cs || {}).map(([k, v]) => [k, v && typeof v === 'object' ? (v.score ?? v.band ?? null) : v]).filter(([, v]) => typeof v !== 'object' || v === null)); } catch { out.causal = 'ERR'; }
+  try { out.claimants = rulingChainOf(s)?.absence?.claimants?.length ?? 0; } catch { out.claimants = 'ERR'; }
+  return out; };
+it('r2measure', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const step = Number(process.env.STEP || 3);
+  for (let i = 0; i < plan.length; i += step) { const row = plan[i]; const out = { seed: row.seed, size: row.size };
+    try { const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const r = await renameEvery(born);
+      const a = V(born); const b = V(r); const sa = V(served(born)); const sb = V(served(r));
+      out.moved = Object.keys(a).filter((k) => JSON.stringify(a[k]) !== JSON.stringify(b[k])).map((k) => [k, a[k], b[k]]);
+      out.movedServed = Object.keys(sa).filter((k) => JSON.stringify(sa[k]) !== JSON.stringify(sb[k])).map((k) => [k, sa[k], sb[k]]);
+      out.gov = born.powerStructure?.government ?? null;
+    } catch (e) { out.error = String(e?.message || e).slice(0, 300); }
+    appendFileSync(process.env.OUT, JSON.stringify(out) + '\n'); }
+}, 7_200_000);

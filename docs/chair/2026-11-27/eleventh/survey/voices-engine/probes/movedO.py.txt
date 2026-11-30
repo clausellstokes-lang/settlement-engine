@@ -1,0 +1,15 @@
+import json, sys
+P='/tmp/claude-0/sp/probe'
+def qmap(r): return {q['k']: q for q in r.get('quotes', [])}
+for corp in sys.argv[1:]:
+    a=[json.loads(l) for l in open(f'{P}/w-{corp}.jsonl')]; b=[json.loads(l) for l in open(f'{P}/o1-{corp}.jsonl')]
+    towns=quotes=speakers=0; err=sum('error' in r for r in b); ex=[]
+    for x,y in zip(a,b):
+        assert x['seed']==y['seed']
+        qa,qb=qmap(x),qmap(y)
+        diff=[k for k in set(qa)|set(qb) if (qa.get(k) or {}).get('lineId')!=(qb.get(k) or {}).get('lineId') or (qa.get(k) or {}).get('sp')!=(qb.get(k) or {}).get('sp')]
+        sp=[k for k in set(x['speakers'])|set(y['speakers']) if x['speakers'].get(k)!=y['speakers'].get(k)]
+        if diff or sp: towns+=1; ex.append((y['seed'],sorted(diff)))
+        quotes+=len(diff); speakers+=len(sp)
+    print(corp,'rows',len(b),'errors',err,'quotes',sum(len(r['quotes']) for r in a),'->',sum(len(r['quotes']) for r in b),'moved towns/quotes/speakers',towns,quotes,speakers)
+    for e in ex: print('  ',e)

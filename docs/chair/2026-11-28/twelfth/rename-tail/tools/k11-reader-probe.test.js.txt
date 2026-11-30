@@ -1,0 +1,23 @@
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { scrubImportedConfig } from '../../src/lib/importScrub.js';
+import { storedConfigFor } from '../../src/store/editSlice.js';
+const sha = (v) => createHash('sha1').update(JSON.stringify(v)).digest('hex');
+const SMALL = (i) => (i < 100) || (i >= 150 && i < 250) || (i >= 300 && i < 400);
+it('k11 reader, the real one', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  for (let i = 0; i < plan.length; i += 1) {
+    if (!SMALL(i)) continue;
+    const row = plan[i];
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const gen = (column) => generateSettlementPipeline(storedConfigFor({ savedSettlements: [{ id: 's', config: column }] }, 's', born), null, { seed: born._seed, customContent: {} });
+    const lib = gen(born._config);
+    const out = { seed: row.seed, bornName: lib.name === born.name };
+    for (const [k, col] of Object.entries({ mapImport: scrubImportedConfig(born.config) || null, none: null, staleColumn: { ...born._config, customName: 'Fordwick' } })) out[k] = sha(gen(col)) === sha(lib);
+    appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+  }
+}, 7_000_000);

@@ -42,7 +42,8 @@
  * They hold no store state: each takes the slice's `get`/`set` pair. The module
  * never imports settlementSlice, so there is no cycle.
  */
-import { cloneJson, persistSaveUpdate } from './settlementSliceHelpers.js';
+import { cloneJson, persistSaveUpdate } from './settlementSliceHelpers.js'; import { renameTownInRecord, renameTownInCampaign, campaignOtherNames, renameTownInEventLog, townNameRewrite } from '../domain/townRename.js'; // point 124 K2; 124c K2-12, (A)
+import { persistCampaignState } from './campaignSliceShared.js'; // point 124c K2-12: the campaign row, saved in the same act
 
 // NO STATIC IMPORT OF ../domain/factionRename.js — see the FIRST-PAINT note on
 // renameFactionImpl. This module is reached from the EAGER settlementSlice, so a
@@ -79,21 +80,28 @@ export function renameSettlementImpl(get, set, id, newName) {
   if (!trimmed) return false;
   const now = new Date().toISOString();
   let recorded = false;
-  let persist = null;
+  let persist = null; let renamed = /** @type {{ saveId: string, oldName: string } | null} */ (null); // K2 (K2-1): the AI narrative follows, as the person's and the power's renames do
+  /** @type {unknown[]} */ const renamedCampaignIds = []; // K2-12: the campaign rows the rename wrote
+  // K2-12 (d): where the campaigns are not in memory yet, the campaign half waits for the loader (below)
+  const campaignsInMemory = get().campaignsLoaded === true; let deferredCampaignRename = /** @type {{ saveId: unknown, oldName: string } | null} */ (null);
   set(state => {
     const idx = state.savedSettlements.findIndex(s => String(s.id) === String(id));
     const isActive = String(state.activeSaveId || '') === String(id);
     const save = idx !== -1 ? state.savedSettlements[idx] : null;
     const oldName = save?.settlement?.name || save?.name
       || (isActive ? state.settlement?.name : '') || '';
-    if (trimmed === oldName) return;
+    if (trimmed === oldName) return; if (save) renamed = { saveId: save.id, oldName };
     const currentCampaignState = save?.campaignState
       || (isActive ? { phase: state.phase, eventLog: state.eventLog } : {});
     const isCanon = (currentCampaignState.phase || (isActive ? state.phase : 'draft')) === 'canon';
 
-    const eventLog = Array.isArray(currentCampaignState.eventLog)
-      ? [...currentCampaignState.eventLog]
-      : [];
+    // POINT 124c (A): THE TOWN's EVENT LOG FOLLOWS, IN THE SAME ACT, by the record's own rule; every rename record
+    // (RENAME_SETTLEMENT, this one pushed below among them) keeps its words (`townRename.js :: renameTownInEventLog`).
+    const said = oldName ? townNameRewrite(save?.settlement || (isActive ? state.settlement : null) || {}, oldName, trimmed) : null;
+    const heldLog = Array.isArray(currentCampaignState.eventLog) ? currentCampaignState.eventLog : [];
+    const toldLog = renameTownInEventLog(heldLog, said, oldName, trimmed);
+    const logTold = toldLog !== heldLog;
+    const eventLog = [...toldLog];
     // Keep the per-settlement before/after stamp for save-shape compatibility.
     // The explicit flavor marker below now owns undo eligibility: the shared
     // planner leaves this row in history and searches beneath it.
@@ -117,15 +125,19 @@ export function renameSettlementImpl(get, set, id, newName) {
     }
 
     if (save) {
-      const nextSettlement = { ...(save.settlement || {}), name: trimmed };
+      const nextSettlement = renameTownInRecord(save.settlement || {}, save.settlement?.name || oldName, trimmed); // K2: the stored sentences follow
       const campaignState = isCanon
         ? { ...currentCampaignState, phase: currentCampaignState.phase || 'canon', eventLog, editedAt: now }
-        : save.campaignState;
+        : (logTold ? { ...save.campaignState, eventLog } : save.campaignState); // (A): a draft's log that named the town
+      // K2-11 AMENDED (point 124c; the twelfth chair, 04:30 UTC on 2026-11-29): THE ROW's `config` COLUMN IS LEFT AS IT IS. It is
+      // the caller's value at create (the record's `_config`, a map import's resolved config, or null), so the rename neither
+      // reads nor writes it; the record's two config homes take the new name (`townRename.js`), and the one reader of the
+      // column, `editSlice.js :: storedConfigFor`, carries the record's name over the column's.
       state.savedSettlements[idx] = {
         ...save,
         name: trimmed,
         settlement: nextSettlement,
-        ...(isCanon ? { campaignState, timestamp: now } : {}),
+        ...(isCanon ? { campaignState, timestamp: now } : logTold ? { campaignState } : {}),
       };
       persist = {
         // The row `name` COLUMN — the in-memory entry sets name:trimmed above, but
@@ -135,22 +147,68 @@ export function renameSettlementImpl(get, set, id, newName) {
         // supabaseUpdate maps partial.name -> updates.name only when present.
         name: trimmed,
         settlement: cloneJson(nextSettlement),
-        ...(isCanon ? { campaignState: cloneJson(campaignState), timestamp: now } : {}),
+        ...(isCanon ? { campaignState: cloneJson(campaignState), timestamp: now } : logTold ? { campaignState: cloneJson(campaignState) } : {}),
       };
     }
 
+    // POINT 124c (K2-12): THE CAMPAIGN's STORES FOLLOW IN THE SAME ACT (`renameTownInMemberCampaigns`, below).
+    if (save && oldName && campaignsInMemory) renamedCampaignIds.push(...renameTownInMemberCampaigns(state, save.id, oldName, trimmed));
+    else if (save && oldName) deferredCampaignRename = { saveId: save.id, oldName };
+
     if (isActive && state.settlement) {
-      state.settlement = { ...state.settlement, name: trimmed };
+      state.settlement = renameTownInRecord(state.settlement, state.settlement.name || oldName, trimmed);
       if (isCanon) {
         state.eventLog = eventLog;
         state.editedAt = now;
+      } else if (Array.isArray(state.eventLog)) {
+        state.eventLog = renameTownInEventLog(state.eventLog, said, oldName, trimmed); // (A): the open draft's live log
       }
     }
   });
   // R2: a change-queue flush replays renameSettlement and owns the single
   // atomic commit, so defer this row's cloud write while suppressed.
-  if (persist && !get().flushSuppressPersist) persistSaveUpdate(id, persist);
+  if (renamedCampaignIds.length) persistCampaignState(get(), renamedCampaignIds.length === 1 ? renamedCampaignIds[0] : renamedCampaignIds); // K2-12
+  // K2-12 (d), the twelfth chair's ruling of 02:52 UTC: THE CAMPAIGN HALF WAITS FOR THE LOADER. The record's rename stays
+  // synchronous; the campaigns' rewrite is chained on `loadCampaigns()`'s own promise (the store's entry shares the load in flight,
+  // `campaignEntryDelegates.js`), so renames made before it resolves reach the campaign in their order. A FAILED load writes
+  // nothing (a named limit: with the campaigns loaded, renaming the town back and forward once rewrites the old name).
+  const pending = deferredCampaignRename; const loadCampaigns = get().loadCampaigns;
+  if (pending && get().auth?.tier !== 'anon' && typeof loadCampaigns === 'function') {
+    Promise.resolve(loadCampaigns()).then(() => {
+      if (get().campaignsLoaded !== true) return;
+      /** @type {unknown[]} */ let ids = [];
+      set((state) => { ids = renameTownInMemberCampaigns(state, pending.saveId, pending.oldName, trimmed); });
+      if (ids.length) persistCampaignState(get(), ids.length === 1 ? ids[0] : ids);
+    }).catch(() => {});
+  }
+  if (persist && !get().flushSuppressPersist) persistSaveUpdate(id, persist); if (renamed?.oldName) get().applyCosmeticRename?.({ saveId: renamed.saveId, oldName: renamed.oldName, newName: trimmed, kind: 'town' });
   return recorded;
+}
+
+/**
+ * POINT 124c (K2-12): THE CAMPAIGN's STORES FOLLOW A TOWN's RENAME. A DM's rename corrects the name; it is not an event in the
+ * world, so no campaign page may keep the old one (the news printed "Quillmarsh: In Spitzmark, …"), and the news's metronome
+ * matches a repeat by its stored headline. Every campaign the town is a MEMBER of (active or archived; one it left is not
+ * written) takes the record's own rule over all its towns' names (`townRename.js :: renameTownInCampaign`). Run inside a store
+ * producer (an Immer draft); hands back the ids of the campaigns it rewrote, for the campaign store's own writer.
+ * @param {any} state the store's draft @param {unknown} saveId the renamed town's save @param {string} oldName @param {string} newName
+ * @returns {unknown[]}
+ */
+function renameTownInMemberCampaigns(state, saveId, oldName, newName) {
+  const sid = String(saveId);
+  /** @type {unknown[]} */ const ids = [];
+  const campaigns = Array.isArray(state.campaigns) ? state.campaigns : [];
+  for (let ci = 0; ci < campaigns.length; ci += 1) {
+    const c = campaigns[ci];
+    const memberIds = Array.isArray(c?.settlementIds) ? c.settlementIds.map(String) : [];
+    if (!memberIds.includes(sid)) continue;
+    // the renamed town's record speaks under its OLD name here (its other names are the same), so it shields nothing of its own
+    const members = (state.savedSettlements || []).filter((sv) => memberIds.includes(String(sv?.id)))
+      .map((sv) => (String(sv.id) === sid ? { ...sv.settlement, name: oldName } : sv.settlement));
+    const next = renameTownInCampaign(c, oldName, newName, campaignOtherNames(members, oldName));
+    if (next !== c) { campaigns[ci] = next; ids.push(c.id); }
+  }
+  return ids;
 }
 
 /**
@@ -313,6 +371,25 @@ export function canonizeSavedSettlementImpl(get, set, id) {
  * @returns {Promise<{ changed: boolean, oldName: string|null, newName: string|null,
  *   touched: string[], modifiedSaveIds: string[] }>}
  */
+/**
+ * K4 (point 124b, the chair's ruling K4): carry the share veil's stored hides across a rename. A power's card id is minted
+ * from its name, so the rename re-keyed it and a hide made before it stopped hiding (K4-MEASURE). The carried overrides
+ * (`domain/display/veilRename.js`: the new key added, the old kept) are written by the app's own two writes, as the curate
+ * screen writes them (`hooks/useGalleryShareControls.js :: persistShare`): the store's row, then the owner's row in the
+ * cloud. The cloud write is not awaited by the rename; a refusal is reported in the console, and the store holds the
+ * carried hides, which the next share write sends.
+ * @param {Function} get @param {unknown} saveId @param {unknown} overrides @param {unknown} before
+ */
+async function carryShareVeil(get, saveId, overrides, before) {
+  const { carryVeilAcrossRename } = await import('../domain/display/veilRename.js');
+  const next = carryVeilAcrossRename(overrides, before, get().settlement);
+  if (next === overrides) return;
+  get().updateSavedSettlement?.(saveId, { gallery_member_overrides: next });
+  import('../lib/gallery.js')
+    .then(({ updateGalleryMetadata }) => updateGalleryMetadata(saveId, { memberOverrides: next }))
+    .catch((e) => { if (!/not configured/i.test(String(e?.message || ''))) console.warn('[rename] the share veil\'s carried hides were not written to the cloud:', e?.message || e); });
+}
+
 export async function renameFactionImpl(get, set, factionIndex, newName) {
   const idle = { changed: false, oldName: null, newName: null, touched: [], modifiedSaveIds: [] };
   const trimmed = String(newName || '').trim();
@@ -331,6 +408,10 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
   if (!resolved || resolved.currentName === trimmed) return idle;
   const oldName = resolved.currentName;
 
+  // K4 (point 124b): a share's stored hides are keyed on the power's name; the record before the rename is kept, only where
+  // the active save holds share overrides, so they can be carried to the new key below
+  const veilSave = (get().savedSettlements || []).find(s => s && s.id != null && String(s.id) === String(get().activeSaveId ?? '') && s.gallery_member_overrides);
+  const veilBefore = veilSave ? cloneJson(get().settlement) : null;
   /** @type {string[]} */
   let touched = [];
   // RAW save ids, not stringified: applyCosmeticRename matches with `===`, so a
@@ -342,7 +423,8 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
     // long as the roster has not moved under a concurrent write.
     const target = resolveFactionForRename(state.settlement, factionIndex);
     if (!target || target.currentName !== oldName) return;
-    const result = applyFactionRenameToSettlement(state.settlement, oldName, trimmed);
+    // POINT 124b K3 (A2): the DM's rename, and only it, writes down the power's kind beside the new name (`storeKind`)
+    const result = applyFactionRenameToSettlement(state.settlement, oldName, trimmed, { storeKind: true });
     if (!result.changed) return;
     touched = result.touched;
     const hostName = String(state.settlement?.name || '');
@@ -360,6 +442,7 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
   if (!touched.length) return idle;
 
   get().persistActiveSaveEdit?.();
+  if (veilSave && veilBefore) await carryShareVeil(get, veilSave.id, veilSave.gallery_member_overrides, veilBefore);
   // Read the finalized rows back out of the store rather than closing over the
   // Immer drafts: a draft is revoked the moment its producer returns, so
   // cloning one here would throw.
@@ -440,5 +523,9 @@ export async function renameNpcImpl(get, set, npcIndex, newName) {
   // Persist so the rename survives reload instead of ghosting until some later
   // action happens to write the blob (§10.4). No-op without a hydrated save.
   if (changed) get().persistActiveSaveEdit?.();
+  // POINT 124c (K2-10): the AI narrative follows, as the town's and the power's do, by the one registered writer (in order
+  // with the other renames of the commit), with the town's shields (`townRename.js :: personNameRewrite`).
+  const activeSaveId = get().activeSaveId;
+  if (changed && activeSaveId != null) get().applyCosmeticRename?.({ saveId: activeSaveId, oldName, newName: trimmed, kind: 'person' });
   return changed;
 }

@@ -1,0 +1,2016 @@
+{
+  "_doc": "THE ID GUARD of point 120: per scope (<slot>|<branch> for Daily Life; viability), each present id with the fingerprint of its words as banked, and the retired ids. Changed ONLY by scripts/stable-pick-ids-door.mjs --write (it adds, retires, re-banks a re-wording); never re-made. See tests/lint/stablePickIds.shared.mjs.",
+  "scopes": {
+    "child_warnings|unrest": {
+      "present": {
+        "U0": "2278be128ba4",
+        "U1": "2ddaccab996b",
+        "U2": "263203a40f97",
+        "U3": "b6190ba03f21",
+        "U4": "bf96610b5ac2",
+        "U5": "e71ac240f842",
+        "U6": "01995cabd16c",
+        "U7": "ebe36040facd",
+        "U8": "38f6be87e752",
+        "U9": "a335003ac110",
+        "U10": "41d480074aa3"
+      },
+      "retired": []
+    },
+    "child_warnings|economic_collapse": {
+      "present": {
+        "E1": "a91753124146",
+        "E2": "b044f961f282",
+        "E3": "3b252ff3441b",
+        "E4": "40efe8f7440a",
+        "E5": "6d53ad30bbe0",
+        "E6": "5d09a9bf03b2",
+        "E7": "b92820fbaa5d",
+        "E8": "5bc28eaf02d1"
+      },
+      "retired": []
+    },
+    "child_warnings|monster_pressure": {
+      "present": {
+        "P0": "5940fc1ce2f1",
+        "P1": "03b093faf02c",
+        "P2": "1626eb0f39f8",
+        "P3": "dd2d7f1c8936",
+        "P4": "d0b7907b03f4",
+        "P5": "3bb080dec3a5",
+        "P6": "f02edf4695cf",
+        "P7": "84bfd828046a",
+        "P8": "31a1aa42dc4f",
+        "P9": "44695ab06b9b",
+        "P10": "5e3b3d2286c7",
+        "P11": "5e9bf50390ca",
+        "P12": "6acff6eb207d",
+        "P13": "d2cb4f43bd17"
+      },
+      "retired": []
+    },
+    "child_warnings|plague": {
+      "present": {
+        "L0": "8587f7408be1",
+        "L1": "c4035a373544",
+        "L2": "400c18631599",
+        "L3": "4ecce6511230"
+      },
+      "retired": []
+    },
+    "child_warnings|siege": {
+      "present": {
+        "S0": "3be99c907650",
+        "S1": "e54b0ee8e972",
+        "S2": "51ceaa8c77e4"
+      },
+      "retired": []
+    },
+    "child_warnings|famine": {
+      "present": {
+        "A0": "a24b1b6ebba8",
+        "A1": "9fbb11a07ff2",
+        "A2": "9e0417b835b4"
+      },
+      "retired": []
+    },
+    "child_warnings|bandit_raids": {
+      "present": {
+        "R0": "b53cc304928a",
+        "R1": "6a30ea217a71",
+        "R2": "cb4f30bcdf8e"
+      },
+      "retired": []
+    },
+    "child_warnings|rival_neighbor": {
+      "present": {
+        "N2": "a4e03136d21f"
+      },
+      "retired": []
+    },
+    "child_warnings|arcane_instability": {
+      "present": {
+        "Z0": "bca72c09d955",
+        "Z1": "632d76c00003"
+      },
+      "retired": []
+    },
+    "child_warnings|default": {
+      "present": {
+        "D0": "9ea18739ceb2"
+      },
+      "retired": []
+    },
+    "child_warnings|none": {
+      "present": {
+        "X0": "92cd1d3ee89d",
+        "X1": "9e54f1341a14",
+        "X2": "244df3cee566",
+        "X3": "0e0f1b78a26d",
+        "X4": "47aefe66e399",
+        "X5": "dc693597a6cc",
+        "X6": "1d37587d1b51",
+        "X7": "d047c3b214e2",
+        "X8": "759f98b23cec",
+        "X9": "4275dbb90bc3",
+        "X10": "7fb89aaae592",
+        "X11": "dbfe94f735c0",
+        "X12": "8893945e3527",
+        "X13": "ac826a495487",
+        "X14": "74c7fa41ffa5",
+        "X15": "8ef04ad59d81",
+        "X16": "fd6e9d984a5d",
+        "X17": "6299473b48e2"
+      },
+      "retired": []
+    },
+    "commoner_resentments|legitimacy": {
+      "present": {
+        "L0": "73b4803eb9c8",
+        "L1": "419162e1ea73",
+        "L2": "e0d76bacd687",
+        "L3": "005ab65504ba",
+        "L5": "94b535ac469f",
+        "L6": "b9ebe055d04f",
+        "L7": "3f564ba44a60",
+        "L8": "3efb157a1237",
+        "L9": "ed77d5271dd9",
+        "L10": "a26432763e87",
+        "L11": "5d211e09c883",
+        "L12": "4c0264bba928",
+        "L13": "8bf9c9e97dbb",
+        "L14": "ea7a0b77c93a",
+        "L15": "bf05436107e0"
+      },
+      "retired": []
+    },
+    "commoner_resentments|food": {
+      "present": {
+        "F0": "5d035ebdcb5f",
+        "F1": "846a0ec8dc1e",
+        "F2": "c6904e9556e3",
+        "F3": "86363929264a",
+        "F4": "324136595557",
+        "F5": "fc62cd11aae5",
+        "F6": "7d6ef360a2e4",
+        "F7": "d9e7e9904f7c",
+        "F8": "0c1f69459354",
+        "F9": "27609ff7e230",
+        "F10": "4e7795eaa644",
+        "F11": "71522cbba76a",
+        "F12": "3c7d5450cef4",
+        "F13": "e94a3d46104c"
+      },
+      "retired": []
+    },
+    "commoner_resentments|uprising": {
+      "present": {
+        "U0": "b7cd2f7c701b",
+        "U1": "59b0c78171aa",
+        "U2": "b89ea7b41116"
+      },
+      "retired": []
+    },
+    "commoner_resentments_dm|crime70": {
+      "present": {
+        "K70_0": "1185cfcc8172",
+        "K70_1": "dc3e52da149a",
+        "K70_2": "1425452bd87b",
+        "K70_3": "919e51aa560d",
+        "K70_4": "6a65f4919a1e",
+        "K70_5": "b97d43a08434"
+      },
+      "retired": []
+    },
+    "commoner_resentments_dm|crime55": {
+      "present": {
+        "K55_0": "a3656099ea4b",
+        "K55_1": "ed171be86533",
+        "K55_2": "59d12ecbf4bb",
+        "K55_3": "a3396f330d1f",
+        "K55_4": "30ff1fce6a56",
+        "K55_5": "baf3ffb707ff",
+        "K55_6": "b57460921d23"
+      },
+      "retired": []
+    },
+    "dawn_work|food": {
+      "present": {
+        "F0": "e62d3fdad7df",
+        "F1": "a6a68369a904",
+        "F2": "b109934b67f2",
+        "F3": "15cad63c8b12",
+        "F4": "b4a9d335ea0f",
+        "F5": "46195f77d577",
+        "F6": "9cb760c6681c",
+        "K1": "b5d46e382441"
+      },
+      "retired": []
+    },
+    "dawn_work|defence": {
+      "present": {
+        "W0": "126419b8e056",
+        "W1": "ec17cae85e1a",
+        "W2": "a5503d7de19b",
+        "W3": "f3b4436c8a9b",
+        "W4": "26740013c657",
+        "W5": "83c79e30c32c",
+        "W6": "becd3d198f60",
+        "W7": "914b4529e343",
+        "W8": "fa465e3a3854",
+        "W9": "9b7a9d39d224",
+        "W10": "6df5fa7d90bb",
+        "W11": "9576a62bbb11",
+        "W13": "8687bea6130c",
+        "W14": "9bbad17d0fd2",
+        "W15": "dc624a4b8506"
+      },
+      "retired": []
+    },
+    "dawn_work|craft": {
+      "present": {
+        "C0": "35c7d1104da2",
+        "C1": "913571de4b68",
+        "C2": "c450bd309634"
+      },
+      "retired": []
+    },
+    "dawn_work|merchant_siege": {
+      "present": {
+        "S0": "267189395b09",
+        "S1": "f1e9b3aff771"
+      },
+      "retired": []
+    },
+    "dawn_work|merchant": {
+      "present": {
+        "M0": "b8b9ba2ae132",
+        "M1": "d2425a4c9afe",
+        "M2": "0615c1be0f1e",
+        "M3": "d5a08210d0c9",
+        "M4": "a1290316e4b2",
+        "M5": "c13fb7546afc",
+        "M6": "813c0fc28827"
+      },
+      "retired": []
+    },
+    "dawn_work|default": {
+      "present": {
+        "B0": "5fda1b5d4d49",
+        "B1": "93d8d9132f55",
+        "B2": "9909f06f3a09",
+        "B3": "ee299cd8ca75",
+        "B4": "034a99a6e862",
+        "B5": "a52f079e7947",
+        "B6": "0a2b91f2e7f5",
+        "B7": "452c6c8e9b42",
+        "B8": "bf084256d28b",
+        "B9": "66e4ffd930da",
+        "B10": "805bdec0bc21",
+        "B11": "96dfa9044985",
+        "B12": "fc4531ff7293",
+        "B13": "483b8c1fb587",
+        "B14": "8c9839e9aec1",
+        "B15": "28513e99f527",
+        "B16": "796d26028465",
+        "B17": "7a4c63700c5e",
+        "B18": "d79696c18713",
+        "B19": "6ecbeff49e04",
+        "B20": "5489a5a27fc5",
+        "B21": "1480236039bc",
+        "B22": "9517f79c6c9e",
+        "B23": "b37725b56af6",
+        "B24": "289873e0ad5c",
+        "B25": "7e1136e45444",
+        "B26": "4e50bba02786",
+        "B27": "fa655c81f59b"
+      },
+      "retired": []
+    },
+    "food_culture|surplus.wanting": {
+      "present": {
+        "W0": "f5f8f80b8fb4",
+        "W1": "180e30fa0cad",
+        "W2": "1c1db1f66353",
+        "W3": "aeca6035134a",
+        "W4": "e7184c66924a"
+      },
+      "retired": []
+    },
+    "food_culture|surplus": {
+      "present": {
+        "S0": "4572065f911c",
+        "S1": "6fb57d864193",
+        "S2": "c3caf3355b07",
+        "S3": "1b9b59efdf66",
+        "S4": "363afac2bbe7",
+        "S5": "44f938d39dd5",
+        "S6": "65747637977b",
+        "S7": "4440226dfb3f",
+        "S8": "45145c2be10b",
+        "S9": "ab4670d9231e",
+        "S11": "bac79ac8042c",
+        "S12": "03fa0396acb6"
+      },
+      "retired": []
+    },
+    "food_culture|adequate": {
+      "present": {
+        "A0": "de6e675dcbeb",
+        "A1": "fb45a7fd32bd",
+        "A2": "2db26ba41f72",
+        "A3": "455dbec320fd",
+        "A4": "2f6c523ac6ea",
+        "A5": "1a6d59f8b869",
+        "A6": "cfb291707c31",
+        "A7": "bd2a749962b9",
+        "A8": "7a2163eedf5a",
+        "A9": "8b7d84262113",
+        "A10": "c53fe191a734",
+        "A11": "4eff3896fce6",
+        "A12": "1b6c3419ac08",
+        "A14": "c37a3ae7f1cb",
+        "A15": "4f0ff10b55c6",
+        "A16": "0634716b1af7"
+      },
+      "retired": []
+    },
+    "food_culture|strained": {
+      "present": {
+        "T1": "654f2980e940",
+        "T2": "ad4798790843",
+        "T3": "773e2cb3e855",
+        "T4": "d38621c7bad3",
+        "T5": "52ccff7b3cca",
+        "T6": "ec2136b96677",
+        "T7": "721ee6dda2fd",
+        "T8": "801477e37394",
+        "T9": "c2c90ea61080",
+        "T10": "38f9e239744d",
+        "T11": "072fad5fbbec"
+      },
+      "retired": []
+    },
+    "food_culture|critical": {
+      "present": {
+        "C0": "21c15b8b095b",
+        "C1": "fafc2e522aae",
+        "C2": "5a7b6cb94190",
+        "C3": "885fe744b371",
+        "C4": "806a15837829",
+        "C5": "2bf9bb434722",
+        "C6": "6fd7adeaaf45",
+        "C7": "38780e638a7c",
+        "K2": "1628749c98f3"
+      },
+      "retired": []
+    },
+    "food_culture|collapsed": {
+      "present": {
+        "X0": "10eed72905e5",
+        "X1": "1a47a5f4b362",
+        "X2": "ce244ed55189",
+        "X3": "6c3da73a0d6c"
+      },
+      "retired": []
+    },
+    "gathering_places|named": {
+      "present": {
+        "N0": "4b5e9df117e3",
+        "N1": "cde014e4c750",
+        "N2": "b835f674314d",
+        "N3": "e107eeb5b066",
+        "N4": "1dd327117a6a",
+        "N5": "e2874feaa312",
+        "N6": "ebeaf008dd68",
+        "N7": "3177c5ca0b98",
+        "N8": "d51912afdd40",
+        "N9": "6b77aeb87e9c",
+        "N10": "3a681c5a146e",
+        "N11": "0ff562d6c23d",
+        "N12": "2a2ae0468992",
+        "N13": "a173eb6c6a5f",
+        "N14": "7fb689e1607c",
+        "N15": "643a6234e4e1",
+        "N16": "0239887ff688",
+        "N17": "15ac3119c64f",
+        "N18": "211ead175275",
+        "N19": "8683f5f1b7e6",
+        "N20": "7caaea98e0c9",
+        "N21": "64d00e4151d7",
+        "N22": "33770602ff81",
+        "N23": "ccf39f047f31",
+        "N24": "2ca5dbbca9d7",
+        "N25": "dfc9ea6b0761",
+        "N28": "7cfd7f2d2db9",
+        "N29": "dea072cc1c3c",
+        "N30": "68faf4024042",
+        "N31": "f457baa67b47",
+        "N32": "a312ef65ab29",
+        "N33": "f3612620ba17",
+        "N34": "cb944515fb50"
+      },
+      "retired": []
+    },
+    "gathering_places|plain": {
+      "present": {
+        "P0": "d1d43cd785e0",
+        "P1": "0c47dcd14a96",
+        "P2": "2abac8d1c899",
+        "P3": "3b409d216b0c",
+        "P4": "5f4dc37dc925",
+        "P5": "9832fc3fe970",
+        "P6": "52d1e5324068",
+        "P7": "c5cdf4a84a5c",
+        "P8": "e0884ff86bba",
+        "P9": "16d9e116db69",
+        "P10": "98cf06b44e0e",
+        "P11": "6ec9f9005983",
+        "P13": "dcd7206871aa",
+        "P14": "2b67a3f9b07f",
+        "P15": "24faeebf5bd3",
+        "P16": "df1e4b9d8062",
+        "P17": "a77d7a1f0a01",
+        "P18": "aa4c7f1f7533",
+        "P19": "cb572d369b0c",
+        "P20": "12bcd7a5eb18"
+      },
+      "retired": []
+    },
+    "outsider_impressions|power": {
+      "present": {
+        "P0": "c6397b5ce399",
+        "P1": "94f30fab1331",
+        "P2": "5eb52a339619",
+        "P3": "9b31dba0d64a",
+        "P4": "1005d7bcba21",
+        "P5": "a613c693a568",
+        "P6": "26b3a1d2e4cf",
+        "P8": "0ba2cb5d0794",
+        "P12": "053ec88d4e67",
+        "P13": "4ef7eb35d69a",
+        "P14": "10be5436b349"
+      },
+      "retired": []
+    },
+    "outsider_impressions|power.level": {
+      "present": {
+        "V0": "4a67d9c57fd8",
+        "V1": "add8a71daee5",
+        "V2": "0bb39f3b34db",
+        "V3": "0d40e8fa1913",
+        "V4": "90fe2b8aa5b5",
+        "V5": "11e7fa9da156"
+      },
+      "retired": []
+    },
+    "outsider_impressions|threat.unrest.void": {
+      "present": {
+        "UV0": "4e5449e12d79",
+        "UV1": "dafefb3f9d2a"
+      },
+      "retired": []
+    },
+    "outsider_impressions|threat.unrest.stressor": {
+      "present": {
+        "US0": "feb442d73686",
+        "US1": "786a3e2b0412"
+      },
+      "retired": []
+    },
+    "outsider_impressions|threat.economic_collapse.route": {
+      "present": {
+        "ER0": "c9c6afbcc28b",
+        "ER1": "00f8d0ab816a"
+      },
+      "retired": []
+    },
+    "outsider_impressions|threat.economic_collapse.stressor": {
+      "present": {
+        "ES0": "10782ad066c0",
+        "ES1": "794e23f66dfc"
+      },
+      "retired": []
+    },
+    "outsider_impressions|threat.monster_pressure.overrun": {
+      "present": {
+        "MO0": "0a808113afbe",
+        "MO1": "a9b67e34b777",
+        "MO2": "5ea6633d72d2",
+        "MO3": "6ff6b76ea956",
+        "MO4": "f2fb855725c8",
+        "MO5": "e9c199a7b126"
+      },
+      "retired": []
+    },
+    "outsider_impressions|threat.monster_pressure.frontier": {
+      "present": {
+        "MF0": "7b2af8d2f6b9",
+        "MF1": "6fa3e8806448",
+        "MF2": "465a78a01572",
+        "MF3": "0ffc8ab4b802",
+        "MF4": "835309169519",
+        "MF5": "891c1e24c486",
+        "MF6": "410038c0cb7f",
+        "MF7": "8967044d8ca3",
+        "MF8": "c1d730e640d8",
+        "MF9": "7c77fd1952f2"
+      },
+      "retired": []
+    },
+    "outsider_impressions|threat.monster_pressure.stressor": {
+      "present": {
+        "MS0": "340c92e9f246",
+        "MS1": "8336897b4fe8"
+      },
+      "retired": []
+    },
+    "outsider_impressions|threat.plague.any": {
+      "present": {
+        "PL0": "ede829bd4ede",
+        "PL1": "8744f9adb190",
+        "PL2": "63c35d3b11d7",
+        "PL3": "cf08d53ef11b"
+      },
+      "retired": []
+    },
+    "outsider_impressions|threat.famine.any": {
+      "present": {
+        "FA0": "2d3e1d39c90f",
+        "FA2": "b10dba34e1ea"
+      },
+      "retired": []
+    },
+    "outsider_impressions|threat.siege.any": {
+      "present": {
+        "SI0": "9fd2a4b1bac1",
+        "SI1": "e9ecb7d83401",
+        "SI2": "e9cad4223092"
+      },
+      "retired": []
+    },
+    "outsider_impressions|threat.bandit_raids.any": {
+      "present": {
+        "BR0": "55d4c898ffe9",
+        "BR1": "6676d18db58d"
+      },
+      "retired": []
+    },
+    "outsider_impressions|threat.rival_neighbor.any": {
+      "present": {
+        "RN0": "744d0efd740f",
+        "RN1": "cff13522b67e"
+      },
+      "retired": []
+    },
+    "outsider_impressions|threat.arcane_instability.any": {
+      "present": {
+        "AI0": "1fe9601e5329",
+        "AI1": "b60c137e90d9"
+      },
+      "retired": []
+    },
+    "outsider_impressions|services.healing": {
+      "present": {
+        "H0": "6f981c819dc7",
+        "H1": "7de70b292e59",
+        "H2": "fb97657ff135",
+        "H3": "5c6f3b9917d0",
+        "H4": "23e0d2e16237",
+        "H5": "a91aba4add15",
+        "H6": "6a9fefe92f4f",
+        "H7": "59d2ca43b96e",
+        "H8": "cd2f68da2d55",
+        "H9": "5bf51cc58df0"
+      },
+      "retired": []
+    },
+    "outsider_impressions|services.administrative": {
+      "present": {
+        "A1": "e9ec25bee822",
+        "A2": "7f297cc660f1",
+        "A3": "d193e75884c0",
+        "A4": "f90ff9327039",
+        "A5": "d642141f13c3",
+        "A6": "458684e86c3d"
+      },
+      "retired": []
+    },
+    "outsider_impressions|services.food_production": {
+      "present": {
+        "F0": "2f6bcda1b523",
+        "F1": "0a191457fdba",
+        "F2": "e1d793856290"
+      },
+      "retired": []
+    },
+    "outsider_impressions|services.defense": {
+      "present": {
+        "D0": "279b62e3652e",
+        "D1": "4bed123a1207",
+        "D2": "08406097b244",
+        "D3": "5be7c9488000",
+        "D4": "4d34d4d362f7",
+        "D6": "efab97068542",
+        "D7": "ca0735b664f7",
+        "D10": "9c10f7179da1",
+        "D11": "b1ed80673eef",
+        "D12": "b4dc88300328",
+        "D13": "7942a511c8c4",
+        "D14": "91279e8626d3",
+        "D15": "e083d7e0e94e"
+      },
+      "retired": []
+    },
+    "outsider_impressions|services.magical": {
+      "present": {
+        "G0": "52ade5e172ba",
+        "G1": "3f3d6de1918f"
+      },
+      "retired": []
+    },
+    "outsider_impressions|ordinary": {
+      "present": {
+        "O0": "bd18b6364717",
+        "O1": "8e4fdabf87d3",
+        "O2": "003065d01979",
+        "O3": "da55372f9c3d"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.plague": {
+      "present": {
+        "K0": "5118e9095da1",
+        "K1": "70eecab24f4b",
+        "K2": "e49435343255"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.famine": {
+      "present": {
+        "K0": "2c74c55643be",
+        "K1": "99827f2f6a8b",
+        "K2": "14bacee2f413"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.war_pressure": {
+      "present": {
+        "K2": "f6236276418c"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.alliance_burden": {
+      "present": {
+        "K0": "80f418baba0d",
+        "K1": "a12405f35d98"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.vassal_extraction": {
+      "present": {
+        "K0": "ff2da5bfaaf9",
+        "K1": "04e69c396c59",
+        "K2": "00d664b6f87d"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.rebellion": {
+      "present": {
+        "K0": "c1728c4f6e3c",
+        "K1": "588d55554cf6",
+        "K2": "9b8ba1d1fc54"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.faction_challenge": {
+      "present": {
+        "K0": "e03628e4e233",
+        "K1": "a91b06d7c018",
+        "K2": "f16d2cff75c1"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.government_overthrown": {
+      "present": {
+        "K0": "a7698b88141f",
+        "K1": "80983eaf83fc"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.coup_suppressed": {
+      "present": {
+        "K0": "c69ef2e238b8",
+        "K1": "de8d0d15cf7e"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.stressor_residual": {
+      "present": {
+        "K0": "8d4ddc45c83a",
+        "K1": "70090f9cadb9"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.custom_crisis": {
+      "present": {
+        "K0": "90a9aa9ddd2d",
+        "K1": "a820232c3488"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.magical_instability": {
+      "present": {
+        "K0": "fd715a781726",
+        "K1": "f013e515f188"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.trade_route_cut": {
+      "present": {
+        "K0": "b135a6c0e248",
+        "K1": "de55c4946b8a"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.regional_import_shortage": {
+      "present": {
+        "K0": "12d6ffa8c2ce",
+        "K1": "7e4103e9c091"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.regional_export_market_loss": {
+      "present": {
+        "K0": "03290712cc89",
+        "K1": "bf3098fc0a7b"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.regional_route_disruption": {
+      "present": {
+        "K0": "33a099801822",
+        "K1": "a5570190c67a"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.regional_authority_instability": {
+      "present": {
+        "K0": "02c6bb29f6fc",
+        "K1": "c1d08f95339a",
+        "K2": "894c99e651e5"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.regional_tax_revenue_disruption": {
+      "present": {
+        "K0": "2d3d247ce711",
+        "K1": "723c7fcd55c0",
+        "K2": "38cc652a9f35"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.regional_protection_gap": {
+      "present": {
+        "K0": "5721d955c207",
+        "K1": "e3158122e1e0"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.regional_service_disruption": {
+      "present": {
+        "K0": "f914d6328893",
+        "K1": "1221b48ddd68"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.cold_war_sanctions": {
+      "present": {
+        "K0": "94b5c42d0819",
+        "K1": "d8dac4727260"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.regional_conflict_pressure": {
+      "present": {
+        "K0": "682bedea7866",
+        "K1": "cdf073c12e0d"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.regional_migration_pressure": {
+      "present": {
+        "K0": "ca587ab27f65",
+        "K1": "f39a6cb04bf2",
+        "K2": "2baa54ce8bf1"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.regional_information_shock": {
+      "present": {
+        "K0": "21c9e0a95054",
+        "K1": "f92e10c4dff8"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.regional_religious_pressure": {
+      "present": {
+        "K0": "afe1eaed23cc",
+        "K1": "4298bec1cf9a",
+        "K2": "99546c484469"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.food_anchor_lost": {
+      "present": {
+        "K0": "2563ae00ab12",
+        "K1": "ee05bc26a424"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.dominant_npc_removed": {
+      "present": {
+        "K0": "8bb831f8fcba",
+        "K1": "180f18d81015",
+        "K2": "2f7e5a6869bc"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.war_exhaustion": {
+      "present": {
+        "K0": "707176c6036b",
+        "K1": "9596a0dbf241"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.war_mobilization": {
+      "present": {
+        "K0": "de61d8b160c2",
+        "K1": "82ba2dcb496b"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.reinforcement_cost": {
+      "present": {
+        "K0": "4dc2916a4d35",
+        "K1": "ee0510477618"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.trade_realignment": {
+      "present": {
+        "K0": "b3c58d9d40f4",
+        "K1": "807648615c11"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.vassal_trade_coercion": {
+      "present": {
+        "K0": "4041d7e34730",
+        "K1": "4685b8510a1a"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.trade_embargo": {
+      "present": {
+        "K0": "b56429b15801",
+        "K1": "4b6c1d4d8a4f"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.occupation_burden": {
+      "present": {
+        "K0": "3819e44939a0",
+        "K1": "d6e444314343"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.war_spoils": {
+      "present": {
+        "K0": "59a4c03d2f31"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.reconstruction": {
+      "present": {
+        "K0": "63daefec640e",
+        "K1": "15aba3e10ad8"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.boom": {
+      "present": {
+        "K1": "410c005ee818"
+      },
+      "retired": []
+    },
+    "recent_changes|condition.flourishing": {
+      "present": {
+        "K0": "8b93306b5ba1",
+        "K1": "9c4248c23e15"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.unrest.void.imminent": {
+      "present": {
+        "T0": "1abff362d02d",
+        "T1": "9ae889f41ba8"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.unrest.void.realized": {
+      "present": {
+        "T0": "0abefa4bdf44",
+        "T1": "17ededeee80e"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.unrest.stressor.imminent": {
+      "present": {
+        "T0": "b27353d2e056",
+        "T1": "40e9fdc087d8"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.unrest.stressor.realized": {
+      "present": {
+        "T0": "7ce53de04f08",
+        "T1": "0724a70f54bf"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.economic_collapse.route.imminent": {
+      "present": {
+        "T0": "353430210454",
+        "T1": "277e414aa417"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.economic_collapse.route.realized": {
+      "present": {
+        "T0": "e864276c69a8",
+        "T1": "9262eef3c484"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.economic_collapse.stressor.imminent": {
+      "present": {
+        "T0": "353430210454",
+        "T1": "2e03854b3e2c"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.economic_collapse.stressor.realized": {
+      "present": {
+        "T0": "e864276c69a8",
+        "T1": "ad8e23999b5c"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.monster_pressure.overrun.imminent": {
+      "present": {
+        "T0": "83d9683dc788",
+        "T1": "65c63807125d"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.monster_pressure.overrun.realized": {
+      "present": {
+        "T0": "dab1984455c7",
+        "T1": "2142c967ff58",
+        "T2": "695b93693195",
+        "T3": "66acd05594e3",
+        "T4": "61fc10872a9b"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.monster_pressure.frontier.imminent": {
+      "present": {
+        "T0": "9c17265d051f",
+        "T1": "0e156b3f6db1"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.monster_pressure.frontier.realized": {
+      "present": {
+        "T0": "513e5b65cd15",
+        "T1": "f209f8918db4"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.monster_pressure.stressor.imminent": {
+      "present": {
+        "T0": "0a4145a8e085",
+        "T1": "a422eba67039"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.monster_pressure.stressor.realized": {
+      "present": {
+        "T0": "d920e2fe8de9",
+        "T1": "8975ad8a08a5"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.plague.any.imminent": {
+      "present": {
+        "T0": "8cfab540a0c3",
+        "T1": "e68caf150c97",
+        "T2": "c3706e2553f0"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.plague.any.realized": {
+      "present": {
+        "T0": "15cc2098738f",
+        "T1": "cbfc1db83721"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.famine.any.imminent": {
+      "present": {
+        "T0": "512d10f89796",
+        "T1": "ca89e0be2454"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.famine.any.realized": {
+      "present": {
+        "T0": "500c391e666a",
+        "T1": "23f3611b7487"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.siege.any.imminent": {
+      "present": {
+        "T0": "19ea8e8ce94c",
+        "T1": "871f09307607"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.siege.any.realized": {
+      "present": {
+        "T0": "d9e232e488db",
+        "T1": "c4187b7ffb90"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.bandit_raids.any.imminent": {
+      "present": {
+        "T0": "5e414a596e16",
+        "T1": "67d7ab57b8aa"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.bandit_raids.any.realized": {
+      "present": {
+        "T0": "0efcc762523a",
+        "T1": "e389d62313c9"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.rival_neighbor.any.imminent": {
+      "present": {
+        "T0": "168bf9de7aff",
+        "T1": "39a0a27d6120"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.rival_neighbor.any.realized": {
+      "present": {
+        "T0": "3675e35a7a26",
+        "T1": "08bb2876f9fa"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.arcane_instability.any.imminent": {
+      "present": {
+        "T0": "cec0c75632d6",
+        "T1": "40173cdbd977"
+      },
+      "retired": []
+    },
+    "recent_changes|threat.arcane_instability.any.realized": {
+      "present": {
+        "T0": "5281ecbd468a",
+        "T1": "67e8f9ac13cd"
+      },
+      "retired": []
+    },
+    "recent_changes|beat": {
+      "present": {
+        "B0": "887bb304aaaa",
+        "B1": "47c6f42d028d",
+        "B2": "efb676d5c5b3",
+        "B3": "d09d4b6da698",
+        "B4": "0abe92711614",
+        "B5": "2c788c404450",
+        "B6": "fa1b22550190",
+        "B7": "b289e3bed8b4",
+        "B8": "c9fc79819c00"
+      },
+      "retired": []
+    },
+    "recent_changes|calm": {
+      "present": {
+        "C1": "d0c8c33a7c5b",
+        "C2": "f0bb534db935",
+        "C3": "01ac742a7da0",
+        "C4": "b8f2b9ff1fb3",
+        "C5": "087c5d5fb074",
+        "C6": "691a49ec1a10",
+        "C7": "62e853bff93c",
+        "C8": "479ea75d2e21"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.succession_crisis": {
+      "present": {
+        "W0": "13d7721307fe",
+        "W1": "4d5884a68a34",
+        "W2": "7589797f98ce",
+        "W3": "55b3646cbc0e"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.economic_disparity": {
+      "present": {
+        "W0": "7b12be198796",
+        "W1": "9f8d7fa693a4",
+        "W2": "8011546ea21d"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.religious_tension": {
+      "present": {
+        "W0": "65517618e400",
+        "W1": "b49becb0eb30",
+        "W2": "9b6268dba570"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.guild_conflict": {
+      "present": {
+        "W0": "4a24e7660d08",
+        "W1": "e838cb5556d3",
+        "W2": "a8b8adeb40ad",
+        "W4": "210a0b1f0f73",
+        "W5": "ac735bd7dd7c"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.external_threat": {
+      "present": {
+        "W0": "64ce2e4ee4ed",
+        "W1": "c39c88b46618",
+        "W2": "1d5336c5fe19"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.resource_scarcity": {
+      "present": {
+        "W0": "7fe9a7c9ecb4",
+        "W1": "071eff0bae4d",
+        "W3": "ceb3111fdd19",
+        "W4": "d784d107c074"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.magical_controversy": {
+      "present": {
+        "W0": "a8be14d30157",
+        "W1": "b0193cbceefa",
+        "W2": "648c65ac331d"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.generational_divide": {
+      "present": {
+        "W0": "99bd314a806e",
+        "W1": "0b16890ae840",
+        "W2": "2c22cc659d38"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.outside_debt": {
+      "present": {
+        "W0": "22e339155e19",
+        "W1": "9d36038b6d7d",
+        "W2": "1f60d5785258"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.infiltration_fear": {
+      "present": {
+        "W0": "188f3ba447f2",
+        "W1": "c5ed97a7d86f",
+        "W2": "85839f5a8341"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.disputed_land": {
+      "present": {
+        "W0": "60b941b817a8",
+        "W1": "0970a6e4aa48",
+        "W2": "58991ec47351"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.population_friction": {
+      "present": {
+        "W0": "23643b76fe0d",
+        "W1": "642bc69cf548",
+        "W2": "649b60dd51bd"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.leadership_vacuum": {
+      "present": {
+        "W0": "847e2eeb8671",
+        "W1": "a8ce920c6f41",
+        "W2": "c04aaa1fe6e8"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.market_crash": {
+      "present": {
+        "W0": "0c0d4abfc936",
+        "W1": "fba2bb19649c",
+        "W2": "6f328e890db6"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.trade_collapse": {
+      "present": {
+        "W0": "fb03c4f4810f",
+        "W1": "3e0d86f72195"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.great_fire": {
+      "present": {
+        "W0": "5bef46b79c10",
+        "W1": "2bf21d5e67f4",
+        "W2": "372705266619"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.plague_years": {
+      "present": {
+        "W0": "08d8aeff98c7",
+        "W1": "ce72e7b00b5d",
+        "W2": "27d2f3172c60"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.great_flood": {
+      "present": {
+        "W0": "4408bd393d6e",
+        "W1": "a7a765771d43",
+        "W2": "3808e4e9e09a"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.heresy_trial": {
+      "present": {
+        "W0": "ecfecacbd8ff",
+        "W1": "1a90b1cc9754",
+        "W2": "50626a5b3b62"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.pilgrimage_surge": {
+      "present": {
+        "W0": "f3ed96c982c8",
+        "W1": "e1c76a74ba84",
+        "W2": "234de71af8d7"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.popular_uprising": {
+      "present": {
+        "W0": "f12ebd0994c1",
+        "W1": "836975a4aa06",
+        "W2": "081b3e85ee59"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.tyranny": {
+      "present": {
+        "W0": "3150429e6030",
+        "W1": "44437bd83913",
+        "W2": "f16e1a715177"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.legitimacy_crisis": {
+      "present": {
+        "W0": "a2169f0fedfb",
+        "W1": "9955bd2bec0e",
+        "W2": "2b9e2d8e9ada"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.demographic_pressure": {
+      "present": {
+        "W0": "dfc7f31c6832",
+        "W1": "489c2d65458e"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.trade_dispute": {
+      "present": {
+        "W0": "dc32dc9028d1",
+        "W1": "634555a5e025"
+      },
+      "retired": []
+    },
+    "unspoken_topics|wound.wild_magic": {
+      "present": {
+        "W0": "d305c4b4b459",
+        "W1": "cc5e43d2741b"
+      },
+      "retired": []
+    },
+    "viability": {
+      "present": {
+        "NV1": "ca9924c09103",
+        "NV2": "5d7cfa3670aa",
+        "IC1": "7de2cf0bac50",
+        "IC2": "3950487998c4",
+        "IU1": "7884f28c28de",
+        "IU2": "10027cd457ec",
+        "DC1": "800d8a8b75c9",
+        "DC2": "0dfdbbcaee19",
+        "DC3": "d745244a16fa",
+        "DC4": "6e0bf93c7401",
+        "DL1": "d2a6e9448caf",
+        "DL2": "0047842f7162",
+        "DG1": "6c2ed3c12d22",
+        "DG2": "8a51143b1fb1",
+        "DG3": "09554789e3e7",
+        "DN1": "93d6b176d552",
+        "DN2": "6a2c9705ff06",
+        "SS1": "67c349faa8d1",
+        "SS2": "7d4c4d2fabb2",
+        "SS3": "b9abe73e1d8f",
+        "SS4": "823555e4c925",
+        "SS5": "074cbc1c3219"
+      },
+      "retired": []
+    },
+    "fortune.merit": {
+      "present": {
+        "A": "5c93643f50ce",
+        "B": "0398c6316aa6",
+        "C": "b7f795df8a50"
+      },
+      "retired": []
+    },
+    "fortune.lasting": {
+      "present": {
+        "A": "9f71c8c9a568",
+        "B": "dea9a107e0de",
+        "C": "6a21795850e0",
+        "both": "945544cd2268"
+      },
+      "retired": []
+    },
+    "traditionDescription.ACT_LEADS": {
+      "present": {
+        "LEAD.feast.1": "9042291efcd2",
+        "LEAD.feast.2": "961f84d7fca5",
+        "LEAD.feast.3": "a5e23e28dc2a",
+        "LEAD.feast.4": "172b8481072c",
+        "LEAD.feast.5": "171543e61c24",
+        "LEAD.feast.6": "eb1fd8d16bae",
+        "LEAD.feast.7": "ebcaca7098e4",
+        "LEAD.feast.8": "b62ba9fec2f7",
+        "LEAD.procession.1": "f92f5f25c0cd",
+        "LEAD.procession.2": "d12e44f1ac9e",
+        "LEAD.procession.3": "f4b06df51ab7",
+        "LEAD.procession.4": "565cb90d7a45",
+        "LEAD.vigil.1": "ecd6a111d7f3",
+        "LEAD.vigil.2": "fedac5ccf828",
+        "LEAD.vigil.3": "5a9b1fde816e",
+        "LEAD.vigil.4": "db3ca9265b6b",
+        "LEAD.contest.1": "bff4b6d409fd",
+        "LEAD.contest.2": "3e7aa8c5182e",
+        "LEAD.contest.3": "ec4549774ded",
+        "LEAD.contest.4": "22c34c7ed8a8",
+        "LEAD.fair.1": "5142b5262745",
+        "LEAD.fair.2": "e72c4ce89431",
+        "LEAD.fair.3": "813a28a246a0",
+        "LEAD.fair.4": "9864bf0eaf74",
+        "LEAD.fair.5": "a83cf488a698",
+        "LEAD.fair.6": "10c5ae627685",
+        "LEAD.offering.1": "4b4fbd29c68a",
+        "LEAD.offering.2": "0ebe0ddc188f",
+        "LEAD.offering.3": "f8fd76d57276",
+        "LEAD.offering.4": "682a1a2db0db"
+      },
+      "retired": []
+    },
+    "traditionDescription.ELEMENT_GLOSS": {
+      "present": {
+        "GLOSS.founding.1": "215f3199569f",
+        "GLOSS.founding.2": "3dfcedb511ff",
+        "GLOSS.founding.3": "d705f43a6d19",
+        "GLOSS.first-landing.1": "de8287d57da5",
+        "GLOSS.first-landing.2": "c3fe502bbe2e",
+        "GLOSS.first-landing.3": "91972a11e860",
+        "GLOSS.charter.1": "c188bbb24bdd",
+        "GLOSS.charter.2": "bb063da55978",
+        "GLOSS.charter.3": "77b07fdb0803",
+        "GLOSS.hearth.1": "6e096752b27f",
+        "GLOSS.hearth.2": "ae628ff2cbfe",
+        "GLOSS.hearth.3": "e1bd3605f724",
+        "GLOSS.harvest.1": "e132072495e9",
+        "GLOSS.harvest.2": "b1bb6f0461f3",
+        "GLOSS.harvest.3": "f9f596d58651",
+        "GLOSS.harvest.4": "bea145d3bd36",
+        "GLOSS.harvest.5": "463d4825dffa",
+        "GLOSS.river.1": "4f87c3065ceb",
+        "GLOSS.river.2": "6ab8f4e9fdea",
+        "GLOSS.river.3": "4890f45b0fda",
+        "GLOSS.stone.1": "d93f306a1a24",
+        "GLOSS.stone.2": "6f57a97c8ac3",
+        "GLOSS.stone.3": "9d331bc3ea95",
+        "GLOSS.the-dead.1": "1d1a7d8206bd",
+        "GLOSS.the-dead.2": "8e02d9fcb521",
+        "GLOSS.the-dead.3": "90f8a53aadea",
+        "GLOSS.field.1": "9a24e422e0c2",
+        "GLOSS.field.2": "5ebe3e5d05a8",
+        "GLOSS.field.3": "5b75289016b0",
+        "GLOSS.forge.1": "888576e78bf5",
+        "GLOSS.forge.2": "03eb2c01edeb",
+        "GLOSS.forge.3": "f56ab93d13b5",
+        "GLOSS.market.1": "a222103814a6",
+        "GLOSS.market.2": "7c0a9f70ced4",
+        "GLOSS.market.3": "1fa59dc1b89d",
+        "GLOSS.hunt.1": "26b5c55e1971",
+        "GLOSS.hunt.2": "e65cbce3c7d0",
+        "GLOSS.hunt.3": "163d2280916c",
+        "GLOSS.long-sun.1": "984c75396dc7",
+        "GLOSS.long-sun.2": "f4dd48581724",
+        "GLOSS.long-sun.3": "c03a402bb155",
+        "GLOSS.tide.1": "694913312d2f",
+        "GLOSS.tide.2": "4ce4bb2e5f2a",
+        "GLOSS.tide.3": "0cb1775843ca",
+        "GLOSS.greening.1": "7b6c05625b32",
+        "GLOSS.greening.2": "df7022874a58",
+        "GLOSS.greening.3": "8f238c62be16",
+        "GLOSS.stars.1": "a5a763f849c4",
+        "GLOSS.stars.2": "b31ffd1696ed",
+        "GLOSS.stars.3": "cb9ea58c705c"
+      },
+      "retired": []
+    },
+    "traditionDescription.HOUSE_FRAMES": {
+      "present": {
+        "HOUSE.body.1": "a4582b2bbef8",
+        "HOUSE.body.2": "04a77056e096",
+        "HOUSE.body.3": "0bf6ea345457",
+        "HOUSE.bodyPerson.1": "f42c71f7305f",
+        "HOUSE.bodyPerson.2": "000b3b0e12e5",
+        "HOUSE.bodyPerson.3": "1f22b105215f",
+        "HOUSE.place.1": "8b0adc5d6548",
+        "HOUSE.place.2": "b9a849218b88",
+        "HOUSE.place.3": "2a47d98771a2",
+        "HOUSE.placePerson.1": "33f862ee4ffe",
+        "HOUSE.placePerson.2": "0966810c8fa9",
+        "HOUSE.placePerson.3": "2548afea7e86",
+        "HOUSE.placePower.1": "f92711207f7b",
+        "HOUSE.placePower.2": "5fedf7502223",
+        "HOUSE.placePower.3": "8b1f1d763ace"
+      },
+      "retired": []
+    },
+    "traditionDescription.POWER_FRAMES": {
+      "present": {
+        "POWER.seat.1": "59ad9e2a668d",
+        "POWER.seat.2": "1659f120aba9",
+        "POWER.seat.3": "c46cdedfb2eb",
+        "POWER.religious.1": "1659f120aba9",
+        "POWER.religious.2": "413e1ce26d15",
+        "POWER.religious.3": "6f824545e5c8",
+        "POWER.merchantry.1": "d344f7f097bf",
+        "POWER.merchantry.2": "f3edae27c4b5",
+        "POWER.merchantry.3": "037db54798cf"
+      },
+      "retired": []
+    },
+    "traditionDescription.OWNER_FRAMES": {
+      "present": {
+        "OWNER.owner.1": "102a72b0f1ac",
+        "OWNER.owner.2": "b4ba1b7467e0",
+        "OWNER.owner.3": "57189115e445"
+      },
+      "retired": []
+    },
+    "traditionDescription.KEEPER_FRAMES_TOO": {
+      "present": {
+        "TOO.body.1": "4b1a577c1a51",
+        "TOO.body.2": "dd282d597ecf",
+        "TOO.bodyPerson.1": "6bb56c279290",
+        "TOO.bodyPerson.2": "eb7645448b54",
+        "TOO.place.1": "8894dca20588",
+        "TOO.place.2": "245e6975b776",
+        "TOO.placePerson.1": "aa4fad937e50",
+        "TOO.placePerson.2": "c3a529bda1aa",
+        "TOO.placePower.1": "6a73fa9f0a8c",
+        "TOO.placePower.2": "cf144af65293",
+        "TOO.seat.1": "49b64bebbb0b",
+        "TOO.seat.2": "07ddb350396f",
+        "TOO.religious.1": "594c1584ad62",
+        "TOO.religious.2": "7825d55c537c",
+        "TOO.merchantry.1": "fe3e96637a16",
+        "TOO.merchantry.2": "a0db4d628abe",
+        "TOO.owner.1": "8bccadc110f3",
+        "TOO.owner.2": "5b78fe3c6c28"
+      },
+      "retired": []
+    },
+    "traditionDescription.CAUSE_FRAMES": {
+      "present": {
+        "CAUSE.founding.1": "c6d479b6501e",
+        "CAUSE.founding.2": "4cb7246a27ea",
+        "CAUSE.founding.3": "167b780a4a2d",
+        "CAUSE.foundingBare.1": "c33cff3b19f8",
+        "CAUSE.foundingBare.2": "a61fa9f4d506",
+        "CAUSE.foundingBare.3": "cfb9b21538ad",
+        "CAUSE.dead.1": "f4c8823201cf",
+        "CAUSE.dead.2": "f42a39a1e702",
+        "CAUSE.dead.3": "f790d4995d85"
+      },
+      "retired": []
+    },
+    "traditionDescription.ECONOMY_FRAMES": {
+      "present": {
+        "ECON.chief.1": "aed964c2cd29",
+        "ECON.chief.2": "748534fcf69b",
+        "ECON.chief.3": "2867d35d2fa4",
+        "ECON.lesser.1": "21fa4aab4a6c",
+        "ECON.lesser.2": "03ed50633e3f",
+        "ECON.lesser.3": "7e4939852eb5",
+        "ECON.only.1": "c2639b3396fe",
+        "ECON.only.2": "3862bfd50648",
+        "ECON.only.3": "aec9f00782ae"
+      },
+      "retired": []
+    },
+    "tonight.castWants": {
+      "present": {
+        "instigator.1": "e28b5f9fbb09",
+        "instigator.2": "aa51ddcc13e4",
+        "instigator.3": "32282dbd910c",
+        "brunt.1": "35618da7061e",
+        "brunt.2": "91b56847ec56",
+        "brunt.3": "ae25afd34bd5",
+        "lever.1": "943518fedcfe",
+        "lever.2": "e40e6d59ffa3",
+        "lever.3": "cc98060e37cf",
+        "exploiter.1": "af7af1e9c2cc",
+        "exploiter.2": "19cd607ca10b",
+        "defender.1": "e2f9cb565939",
+        "defender.2": "4f1169dc64b1"
+      },
+      "retired": []
+    },
+    "defense.organizedRing": {
+      "present": {
+        "RING-1": "916ab0e67ce4",
+        "RING-2": "8433eb8978cf",
+        "RING-3": "10a37910b16c",
+        "RING-4": "65706a91bafb"
+      },
+      "retired": []
+    },
+    "pdf.headlines.overview": {
+      "present": {
+        "traveller": "3996e26efc9e",
+        "local": "3033c77a3f05",
+        "official": "1203d23d18e9",
+        "newcomer": "ee071432cf47"
+      },
+      "retired": []
+    },
+    "pdf.headlines.economics": {
+      "present": {
+        "trade": "48f73d0e9372",
+        "local": "307360116bf0",
+        "official": "111445d652d0",
+        "traveller": "d2108c3fc583"
+      },
+      "retired": []
+    },
+    "pdf.headlines.npcs": {
+      "present": {
+        "official": "61e51e0e5dd7",
+        "newcomer": "e75789f204c0"
+      },
+      "retired": []
+    },
+    "quickGuide.scopeLine": {
+      "present": {
+        "plain": "4b589757d9d5",
+        "traveller": "3df1e6f915c0",
+        "local": "d8e1a940ece6",
+        "newcomer": "b3f38dc73c95",
+        "official": "0a16baa35fb6"
+      },
+      "retired": []
+    },
+    "voices.said": {
+      "present": {
+        "SAID.inst.any-crisismarked.1": "ac4be1103aed",
+        "SAID.inst.any-crisismarked.2": "bae9037f9d90",
+        "SAID.inst.any-crisismarked.3": "7c5c4f1e2c92",
+        "SAID.inst.any-crisismarked.4": "67eb5b7e77fc",
+        "SAID.inst.any-crisismarked.5": "b4d3872f46eb",
+        "SAID.inst.any-crisisunmarked.1": "903674ae92f0",
+        "SAID.inst.any-crisisunmarked.2": "eebb185f6ecc",
+        "SAID.inst.any-crisisunmarked.3": "f05a4f096d7a",
+        "SAID.inst.any-crisisunmarked.4": "0c25d4040041",
+        "SAID.inst.any-crisisunmarked.5": "f13529ed7ba3",
+        "SAID.inst.any-crisisunmarked.6": "420438b1a90f",
+        "SAID.inst.any-crisisunmarked.7": "c1783c1296fe",
+        "SAID.inst.any-crisisunmarked.8": "ead4e610f6b5",
+        "SAID.inst.any-short.1": "58f427a10a2c",
+        "SAID.inst.any-short.2": "2919ceb8b5db",
+        "SAID.inst.any-short.3": "00f2c511cd38",
+        "SAID.inst.any-short.4": "a8800c9d9f3d",
+        "SAID.inst.any-short.5": "7ad20608f2fb",
+        "SAID.inst.any-short.6": "4915ec6e8bb4",
+        "SAID.inst.any-short.7": "43f4c3bcf5c4",
+        "SAID.inst.any-short.8": "10308dcb5a1d",
+        "SAID.inst.care-ordinary.1": "dec2ccb3c96b",
+        "SAID.inst.care-ordinary.2": "1eb271525b36",
+        "SAID.inst.care-ordinary.3": "1aba8f65a122",
+        "SAID.inst.care-ordinary.4": "cac0ff6c9eff",
+        "SAID.inst.care-ordinary.5": "bff5b621f845",
+        "SAID.inst.field-ordinary.1": "ff341be2c061",
+        "SAID.inst.field-ordinary.2": "59a64cc1f22d",
+        "SAID.inst.field-ordinary.3": "8f9a85eef798",
+        "SAID.inst.field-ordinary.4": "82ca5e78e89b",
+        "SAID.inst.field-ordinary.5": "4ae9c0ad7260",
+        "SAID.inst.grain-ordinary.1": "f481badda894",
+        "SAID.inst.grain-ordinary.2": "9f831ad9a330",
+        "SAID.inst.grain-ordinary.3": "3ee81010a76b",
+        "SAID.inst.grain-ordinary.4": "be5c775f1891",
+        "SAID.inst.grain-ordinary.5": "358ec7e5b304",
+        "SAID.inst.hall-ordinary.1": "a63be3a50fe1",
+        "SAID.inst.hall-ordinary.2": "32aebe33a721",
+        "SAID.inst.hall-ordinary.3": "cca929048031",
+        "SAID.inst.hall-ordinary.4": "ed7505843b70",
+        "SAID.inst.hall-ordinary.5": "1c53c60a27fe",
+        "SAID.inst.hall-ordinary.6": "5807f74ee5ab",
+        "SAID.inst.hall-ordinary.7": "b1ef6684a1d6",
+        "SAID.inst.hall-ordinary.8": "42788196da0e",
+        "SAID.inst.inn-ordinary.1": "12174a5728e6",
+        "SAID.inst.inn-ordinary.2": "3f91ab09a3df",
+        "SAID.inst.inn-ordinary.3": "a3f8bfe3a958",
+        "SAID.inst.inn-ordinary.4": "b0643b2f3282",
+        "SAID.inst.inn-ordinary.5": "5aeb0959be92",
+        "SAID.inst.inn-ordinary.6": "1f96df975fe2",
+        "SAID.inst.inn-ordinary.7": "fa53b3320e38",
+        "SAID.inst.inn-ordinary.8": "d9163d74d6c9",
+        "SAID.inst.inn-ordinary.9": "68f9544de927",
+        "SAID.inst.learning-ordinary.1": "7dc49ef8d749",
+        "SAID.inst.learning-ordinary.2": "800fa72d1f23",
+        "SAID.inst.learning-ordinary.3": "681359aa5824",
+        "SAID.inst.learning-ordinary.4": "f0075c78bc6b",
+        "SAID.inst.learning-ordinary.5": "b4603ae03a88",
+        "SAID.inst.market-ordinary.1": "a47bd8b9a90f",
+        "SAID.inst.market-ordinary.2": "72b2ac37250f",
+        "SAID.inst.market-ordinary.3": "e23a975a8b9e",
+        "SAID.inst.market-ordinary.4": "da5780bbe279",
+        "SAID.inst.market-ordinary.5": "964e4f579a24",
+        "SAID.inst.market-ordinary.6": "06da0b476ea1",
+        "SAID.inst.market-ordinary.7": "d033950511f2",
+        "SAID.inst.market-ordinary.8": "e86270e14ebe",
+        "SAID.inst.pit-ordinary.1": "88c27968c32a",
+        "SAID.inst.pit-ordinary.2": "9a0704b97cd8",
+        "SAID.inst.pit-ordinary.3": "f2170f0b31fe",
+        "SAID.inst.pit-ordinary.4": "87c3b9c60a9e",
+        "SAID.inst.pit-ordinary.5": "a94ab1cc4dd1",
+        "SAID.inst.show-ordinary.1": "c39137209659",
+        "SAID.inst.show-ordinary.2": "f4731619cfc3",
+        "SAID.inst.show-ordinary.3": "e4a7fbd07636",
+        "SAID.inst.show-ordinary.4": "8692b1d826fd",
+        "SAID.inst.show-ordinary.5": "8efaa9567f71",
+        "SAID.inst.temple-ordinary.1": "2c041bf307ce",
+        "SAID.inst.temple-ordinary.2": "c40b217f783c",
+        "SAID.inst.temple-ordinary.3": "65a98736cd6f",
+        "SAID.inst.temple-ordinary.4": "b714101b2a22",
+        "SAID.inst.temple-ordinary.5": "d094abff8f4d",
+        "SAID.inst.watch-ordinary.1": "4390215856dc",
+        "SAID.inst.watch-ordinary.2": "2c1d5b34249f",
+        "SAID.inst.watch-ordinary.3": "7c8357138307",
+        "SAID.inst.watch-ordinary.4": "20df1077f69c",
+        "SAID.inst.watch-ordinary.5": "23e55bdbcc4f",
+        "SAID.inst.watch-ordinary.6": "8d126869bc61",
+        "SAID.inst.watch-ordinary.7": "eb40d959cd5c",
+        "SAID.inst.watch-ordinary.8": "4a22fba64d7e",
+        "SAID.inst.watch-ordinary.9": "b0c64e255b64",
+        "SAID.inst.watch-ordinary.10": "42c410876dc5",
+        "SAID.inst.watch-ordinary.11": "b33460270680",
+        "SAID.inst.watch-ordinary.12": "2d1978a5ffd1",
+        "SAID.inst.watch-ordinary.13": "66c8c89c9ba5",
+        "SAID.inst.water-ordinary.1": "0a42b8b1ca38",
+        "SAID.inst.water-ordinary.2": "b581de433118",
+        "SAID.inst.water-ordinary.3": "1de5d707e851",
+        "SAID.inst.water-ordinary.4": "a4150f0777ff",
+        "SAID.inst.water-ordinary.5": "781aa0b0bc6b",
+        "SAID.inst.workshop-ordinary.1": "185b408b6e4e",
+        "SAID.inst.workshop-ordinary.2": "3bd7223148d8",
+        "SAID.inst.workshop-ordinary.3": "bf47959740e4",
+        "SAID.inst.workshop-ordinary.4": "ca199aa78cf4",
+        "SAID.inst.workshop-ordinary.5": "9f33bc833234",
+        "SAID.inst.workshop-ordinary.6": "e8462eb0197e",
+        "SAID.inst.workshop-ordinary.7": "43b8290dd3fb",
+        "SAID.inst.workshop-ordinary.8": "383e22a4d96f",
+        "SAID.power.lesser-contender.1": "a380aa0ba87b",
+        "SAID.power.lesser-contender.2": "c0892ece32ff",
+        "SAID.power.lesser-contender.3": "5da2eb76779c",
+        "SAID.power.lesser-contender.4": "a4c864ca094e",
+        "SAID.power.lesser-contender.5": "dc4d58256fc9",
+        "SAID.power.lesser-contender.6": "29253213c1a3",
+        "SAID.power.lesser-contender.7": "77009f275028",
+        "SAID.power.lesser-contender.8": "00098cc86f37",
+        "SAID.power.lesser-standing.1": "e50fc28ba7e2",
+        "SAID.power.lesser-standing.2": "1c29d536f54f",
+        "SAID.power.lesser-standing.3": "bc5430276985",
+        "SAID.power.lesser-standing.4": "e746aead84bb",
+        "SAID.power.lesser-standing.5": "3cd23a2018b2",
+        "SAID.power.lesser-standing.6": "dbdc52fbf75d",
+        "SAID.power.lesser-standing.7": "2e445c1c64f9",
+        "SAID.power.lesser-standing.8": "ecc7be05c541",
+        "SAID.power.seat-captured.1": "087b242d29ac",
+        "SAID.power.seat-captured.2": "fc549c4d62e9",
+        "SAID.power.seat-captured.3": "4eaceca19d94",
+        "SAID.power.seat-captured.4": "5530fb742c60",
+        "SAID.power.seat-captured.5": "f132feaf0e15",
+        "SAID.power.seat-contested.1": "4ab23f68d02b",
+        "SAID.power.seat-contested.2": "3581b512901c",
+        "SAID.power.seat-contested.3": "1404ceb93ff9",
+        "SAID.power.seat-contested.4": "e5a5e1a6c408",
+        "SAID.power.seat-contested.5": "baa3655e551e",
+        "SAID.power.seat-contested.6": "b253e4f8106d",
+        "SAID.power.seat-contested.7": "cec3f6b8b538",
+        "SAID.power.seat-contested.8": "8192a51b6225",
+        "SAID.power.seat-doubted.1": "db13df2af61c",
+        "SAID.power.seat-doubted.2": "8437ef78c43d",
+        "SAID.power.seat-doubted.3": "08cc2c778d0a",
+        "SAID.power.seat-doubted.4": "65cdacdc7b90",
+        "SAID.power.seat-doubted.5": "57a2b4411e08",
+        "SAID.power.seat-secure.1": "35d46f05d248",
+        "SAID.power.seat-secure.2": "44db895673fc",
+        "SAID.power.seat-secure.3": "f42649785760",
+        "SAID.power.seat-secure.4": "fd11f689d32d",
+        "SAID.power.seat-secure.5": "90fb7b357b0c",
+        "SAID.power.seat-secure.6": "f86e7d11f4c1",
+        "SAID.power.seat-secure.7": "6145c6096fd7",
+        "SAID.power.seat-secure.8": "b7ff1d7c7e65",
+        "SAID.power.seat-secure.9": "aaf5c322cc3f",
+        "SAID.power.seat-secure.10": "ef9706e1e391",
+        "SAID.power.seat-secure.11": "b9dfda9ed51c",
+        "SAID.power.seat-secure.12": "4a6a2f4e35eb",
+        "SAID.power.seat-secure.13": "6688ddb3eb8d",
+        "SAID.power.seat-secure.14": "c5449dc1bce0",
+        "SAID.tension.arcane.1": "596be5bc801d",
+        "SAID.tension.arcane.2": "3c0e00fa696d",
+        "SAID.tension.arcane.3": "2f0ed88a77c8",
+        "SAID.tension.arcane.4": "3e3aae9973e2",
+        "SAID.tension.arcane.5": "106f31eb90b3",
+        "SAID.tension.calamity.1": "3bb8f7d6f022",
+        "SAID.tension.calamity.2": "94dc0007c1c5",
+        "SAID.tension.calamity.3": "88f429b36e31",
+        "SAID.tension.calamity.4": "73ea9084f6ff",
+        "SAID.tension.calamity.5": "ee1706e917f4",
+        "SAID.tension.crime.1": "3fddd3903eb1",
+        "SAID.tension.crime.2": "d7a71e809fe2",
+        "SAID.tension.crime.3": "0442a9af7de0",
+        "SAID.tension.crime.4": "572b50154ddc",
+        "SAID.tension.crime.5": "466fef278d6f",
+        "SAID.tension.crime.6": "7b15c195684f",
+        "SAID.tension.crime.7": "ebabff64f1ec",
+        "SAID.tension.crime.8": "76f23530e4ec",
+        "SAID.tension.crime.9": "1b94e185c126",
+        "SAID.tension.crime.10": "19d5e1e1adec",
+        "SAID.tension.faith.1": "167c7d32fee1",
+        "SAID.tension.faith.2": "cd1b72349c55",
+        "SAID.tension.faith.3": "412b5402fd8d",
+        "SAID.tension.faith.4": "241ac8d319f0",
+        "SAID.tension.faith.5": "8e8a6cd5ab9b",
+        "SAID.tension.money.1": "51e669939259",
+        "SAID.tension.money.2": "447725c1f16b",
+        "SAID.tension.money.3": "711fac75c462",
+        "SAID.tension.money.4": "0ff049e3e1e8",
+        "SAID.tension.money.5": "17ff55d6f291",
+        "SAID.tension.neighbours.1": "2ffb65162e77",
+        "SAID.tension.neighbours.2": "666a5e405485",
+        "SAID.tension.neighbours.3": "666534e060bb",
+        "SAID.tension.neighbours.4": "2a7a48388926",
+        "SAID.tension.neighbours.5": "1b85b8d609cb",
+        "SAID.tension.neighbours.6": "114de8ba083b",
+        "SAID.tension.neighbours.7": "64cde187d5dd",
+        "SAID.tension.neighbours.8": "b6e96323f8dd",
+        "SAID.tension.neighbours.9": "83785398ead1",
+        "SAID.tension.neighbours.10": "901b028e10bd",
+        "SAID.tension.rule.1": "433ce65a7cfa",
+        "SAID.tension.rule.2": "26d4935a06cc",
+        "SAID.tension.rule.3": "14779f6ed881",
+        "SAID.tension.rule.4": "dda72c32e081",
+        "SAID.tension.rule.5": "24473978e66b",
+        "SAID.tension.rule.6": "0c1907d4b7af",
+        "SAID.tension.rule.7": "244a75836b3d",
+        "SAID.tension.rule.8": "5d285ab4b19a",
+        "SAID.tension.threat.1": "1e2fdd394932",
+        "SAID.tension.threat.2": "eb13b029af33",
+        "SAID.tension.threat.3": "0cbff60807e5",
+        "SAID.tension.threat.4": "9ee91c2fd101",
+        "SAID.tension.threat.5": "31e2fbc9b549",
+        "SAID.tension.trade.1": "64ac54ed6a67",
+        "SAID.tension.trade.2": "a9c6bdf0cf0f",
+        "SAID.tension.trade.3": "9522cea0fc90",
+        "SAID.tension.trade.4": "8842dbe9d618",
+        "SAID.tension.trade.5": "7eddb6416207",
+        "SAID.tension.want.1": "fd2d9dc41d58",
+        "SAID.tension.want.2": "8cdb211dd5eb",
+        "SAID.tension.want.3": "28c83e2234af",
+        "SAID.tension.want.4": "9ae3a81b3d2d",
+        "SAID.tension.want.5": "8985aaac084a",
+        "SAID.crisis.debt.1": "d7225f4b4d69",
+        "SAID.crisis.debt.2": "6e6fa9244d32",
+        "SAID.crisis.debt.3": "85325c374dd3",
+        "SAID.crisis.debt.4": "2f8955eefb15",
+        "SAID.crisis.debt.5": "3830a31cbf2e",
+        "SAID.crisis.faith.1": "02ff0c73962a",
+        "SAID.crisis.faith.2": "8e20844d43fa",
+        "SAID.crisis.faith.3": "ac71d84e46ea",
+        "SAID.crisis.faith.4": "fae6b69ce457",
+        "SAID.crisis.faith.5": "12bb4a809663",
+        "SAID.crisis.hunger.1": "ef5cef80e73f",
+        "SAID.crisis.hunger.2": "9fc8c3e8b30c",
+        "SAID.crisis.hunger.3": "31d6b6a2c1b0",
+        "SAID.crisis.hunger.4": "a9cfc6355d3c",
+        "SAID.crisis.hunger.5": "8df778ef1e38",
+        "SAID.crisis.newcomers.1": "bc6c9c098391",
+        "SAID.crisis.newcomers.2": "70a3ca182965",
+        "SAID.crisis.newcomers.3": "1f53ef071e97",
+        "SAID.crisis.newcomers.4": "d9bcb5a75ff7",
+        "SAID.crisis.newcomers.5": "6552a1d232be",
+        "SAID.crisis.raids.1": "008f70d3a0ce",
+        "SAID.crisis.raids.2": "0c71ff8a69cf",
+        "SAID.crisis.raids.3": "0c2c7307f1b0",
+        "SAID.crisis.raids.4": "2d5ee63a855d",
+        "SAID.crisis.raids.5": "4cfa60348a37",
+        "SAID.crisis.rising.1": "a795674e143b",
+        "SAID.crisis.rising.2": "f995f5d6be99",
+        "SAID.crisis.rising.3": "b6527af55254",
+        "SAID.crisis.rising.4": "4da5841f6d7c",
+        "SAID.crisis.rising.5": "466e80dd7e33",
+        "SAID.crisis.rising.6": "9dc421420f4f",
+        "SAID.crisis.seat.1": "94f777d139ef",
+        "SAID.crisis.seat.2": "dff7a5bcf018",
+        "SAID.crisis.seat.3": "d806bc76ca97",
+        "SAID.crisis.seat.4": "f6bf6bef6ec5",
+        "SAID.crisis.seat.5": "3ec8b01359d7",
+        "SAID.crisis.sickness.1": "609fa383db76",
+        "SAID.crisis.sickness.2": "512f728d7e45",
+        "SAID.crisis.sickness.3": "82cdbf74bcf5",
+        "SAID.crisis.sickness.4": "1241a7f8890f",
+        "SAID.crisis.sickness.5": "fc92c12e947a",
+        "SAID.crisis.siege.1": "a60e67001de6",
+        "SAID.crisis.siege.2": "7eb1d1c8aba8",
+        "SAID.crisis.siege.3": "eaeb8133d0aa",
+        "SAID.crisis.siege.4": "5dfa7915171d",
+        "SAID.crisis.siege.5": "aa1a78e7ec7d",
+        "SAID.crisis.trust.1": "ea82d6ae089b",
+        "SAID.crisis.trust.2": "981c3dd86074",
+        "SAID.crisis.trust.3": "a14b28211b05",
+        "SAID.crisis.trust.4": "7db71e839557",
+        "SAID.crisis.trust.5": "59d7038e0b38",
+        "SAID.crisis.war.1": "6484819bc603",
+        "SAID.crisis.war.2": "38987d649c0b",
+        "SAID.crisis.war.3": "896a192cdf4b",
+        "SAID.crisis.war.4": "039d0c7d17a7",
+        "SAID.crisis.war.5": "b0629c27481c",
+        "SAID.trad.any-crisis.1": "a997a115d475",
+        "SAID.trad.any-crisis.2": "0f73063ca726",
+        "SAID.trad.any-crisis.3": "459a5f44d5d8",
+        "SAID.trad.any-crisis.4": "9d3ed38568ea",
+        "SAID.trad.any-crisis.5": "82af7fff291b",
+        "SAID.trad.contest.1": "9ad5b4e5159b",
+        "SAID.trad.contest.2": "a11a842c44ed",
+        "SAID.trad.contest.3": "d7646dcf53d6",
+        "SAID.trad.contest.4": "3221002d2c91",
+        "SAID.trad.contest.5": "cde0637f10f4",
+        "SAID.trad.fair.1": "03e352a9694c",
+        "SAID.trad.fair.2": "c14bd10852ac",
+        "SAID.trad.fair.3": "dc5e381ad702",
+        "SAID.trad.fair.4": "9e7fc68026ce",
+        "SAID.trad.fair.5": "ab6715a4bcd7",
+        "SAID.trad.fair.6": "b4b21728c4c7",
+        "SAID.trad.fair.7": "77dabb8fab61",
+        "SAID.trad.fair.8": "70358f450744",
+        "SAID.trad.feast.1": "dd7ddd3fa3e8",
+        "SAID.trad.feast.2": "6f98e0708174",
+        "SAID.trad.feast.3": "db38815719c6",
+        "SAID.trad.feast.4": "d1bd9d145f01",
+        "SAID.trad.feast.5": "68a2090f22f9",
+        "SAID.trad.feast.6": "d2fb40a9d2ff",
+        "SAID.trad.feast.7": "974d542b1fb5",
+        "SAID.trad.feast.8": "bd56a12443dc",
+        "SAID.trad.offering.1": "6181421a611d",
+        "SAID.trad.offering.2": "c62000798e14",
+        "SAID.trad.offering.3": "337a74f27dea",
+        "SAID.trad.offering.4": "8957075a73e5",
+        "SAID.trad.offering.5": "d9ec3d996619",
+        "SAID.trad.procession.1": "61897eb1fc24",
+        "SAID.trad.procession.2": "9130fce31fc3",
+        "SAID.trad.procession.3": "a53127f9c8e9",
+        "SAID.trad.procession.4": "54a3b466251e",
+        "SAID.trad.procession.5": "b56e1d30446d",
+        "SAID.trad.procession.6": "c2ffedb59c72",
+        "SAID.trad.procession.7": "96e94093226a",
+        "SAID.trad.procession.8": "4649a8146587",
+        "SAID.trad.vigil.1": "ebd465ac1a12",
+        "SAID.trad.vigil.2": "882c4a8c0f4b",
+        "SAID.trad.vigil.3": "9a033ccb2b06",
+        "SAID.trad.vigil.4": "130ea2f94cdf",
+        "SAID.trad.vigil.5": "9b2c0d18299d",
+        "SAID.person.powerface.1": "15bdda3d4be7",
+        "SAID.person.powerface.2": "500a1a2a8a69",
+        "SAID.person.powerface.3": "9dd556dfd2fb",
+        "SAID.person.powerface.4": "28351a00ed70",
+        "SAID.person.powerface.5": "9f585a2ef2c1",
+        "SAID.crisis.infiltrated.1": "b5dc36685140",
+        "SAID.crisis.infiltrated.2": "f7f735c7a575",
+        "SAID.crisis.infiltrated.3": "5fbaf7797ca4",
+        "SAID.crisis.infiltrated.4": "f7ff8e7efcb7",
+        "SAID.crisis.infiltrated.5": "22c19dcb8fcb"
+      },
+      "retired": []
+    },
+    "voices.liar": {
+      "present": {
+        "LIE.office.hall.1": "0efcbcd92278",
+        "LIE.office.hall.2": "a67f93882610",
+        "LIE.office.hall.3": "deb554252752",
+        "LIE.office.hall.4": "5a2c3b0ca0c2",
+        "LIE.office.hall.5": "3e489d726335",
+        "LIE.office.faith.1": "8a297bb35e65",
+        "LIE.office.faith.2": "835e343314d1",
+        "LIE.office.faith.3": "1bcddb984548",
+        "LIE.office.faith.4": "ae96e2052955",
+        "LIE.office.faith.5": "5c308f35ab54",
+        "LIE.front.trade.1": "eebdc97dcd63",
+        "LIE.front.trade.2": "010117e97752",
+        "LIE.front.trade.3": "48ff8bd66a35",
+        "LIE.front.trade.4": "2b9012fd83fb",
+        "LIE.front.trade.5": "8ca5d708f1da",
+        "LIE.front.trade.6": "242190e0d54b",
+        "LIE.front.trade.7": "16e4bb47b50f",
+        "LIE.front.trade.8": "bc0fca22b869",
+        "LIE.front.other.1": "5c5d3fb8ba99",
+        "LIE.front.other.2": "c2a3752ccbc9",
+        "LIE.front.other.3": "82e84874b13e",
+        "LIE.front.other.4": "3dde59147e97",
+        "LIE.front.other.5": "c435575a35e8",
+        "LIE.retainer.1": "f6e65b38b1ce",
+        "LIE.retainer.2": "c8c5bbc7e40c",
+        "LIE.retainer.3": "e0d27302857c",
+        "LIE.retainer.4": "94ca79b2f7b2",
+        "LIE.retainer.5": "42a610e9bfd6",
+        "LIE.retainer.6": "a9d66ea285ff",
+        "LIE.retainer.7": "5deb65320bad",
+        "LIE.retainer.8": "7c691e9cc819",
+        "LIE.smuggling.1": "2c4ce276a858",
+        "LIE.smuggling.2": "33a0c8a25e30",
+        "LIE.smuggling.3": "efaff6cc6992",
+        "LIE.smuggling.4": "a9a209e96283",
+        "LIE.blackmarket.1": "0516e5224a2c",
+        "LIE.blackmarket.2": "69f0ef5f325f",
+        "LIE.blackmarket.3": "3d468d287eb1",
+        "LIE.blackmarket.4": "046321cd4082",
+        "LIE.theft.1": "c0f738422d7c",
+        "LIE.theft.2": "3a79064cee2f",
+        "LIE.theft.3": "5a76382856dd",
+        "LIE.theft.4": "a5c3e9642a30",
+        "LIE.secrets.1": "6bc7673d6dfc",
+        "LIE.secrets.2": "c27fd327635a",
+        "LIE.secrets.3": "cd13fca33a78",
+        "LIE.killing.1": "28b7c92d4fb9",
+        "LIE.killing.2": "88dd9831e900",
+        "LIE.extortion.1": "afd2d1d82571",
+        "LIE.extortion.2": "829361c7fad7",
+        "LIE.extortion.3": "7e149c4cf475",
+        "LIE.tunnels.1": "785983ac7db3",
+        "LIE.tunnels.2": "f5a68bd3eb08"
+      },
+      "retired": []
+    }
+  }
+}

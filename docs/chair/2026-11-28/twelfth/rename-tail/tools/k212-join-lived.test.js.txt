@@ -1,0 +1,24 @@
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { simulateCampaignWorldPulse } from '../../src/domain/worldPulse/index.js';
+import { renameTownInRecord, renameTownInCampaign, campaignOtherNames } from '../../src/domain/townRename.js';
+const NEW = 'Quillmarsh';
+it('join2', async () => {
+  await loadGenerationLawPayloads();
+  const { campaign, saves } = JSON.parse(readFileSync(process.env.WORLD, 'utf8'));
+  const pick = (p) => JSON.stringify({ w: p?.worldState, n: p?.wizardNews, g: p?.regionalGraph, s: (p?.settlementUpdates || []).map((u) => u.settlement) });
+  const p0 = pick(simulateCampaignWorldPulse({ campaign, saves, interval: 'one_month', commit: true, now: '2026-01-01T00:00:00.000Z' }));
+  for (const save of saves) {
+    const old = save.settlement.name;
+    const renamed = saves.map((s) => (s.id === save.id ? { ...s, name: NEW, settlement: renameTownInRecord(s.settlement, old, NEW) } : s));
+    const back = (t) => t.split(NEW).join(old);
+    const p1 = back(pick(simulateCampaignWorldPulse({ campaign, saves: renamed, interval: 'one_month', commit: true, now: '2026-01-01T00:00:00.000Z' })));
+    const c2 = renameTownInCampaign(campaign, old, NEW, campaignOtherNames(saves.map((s) => s.settlement), old));
+    const p2 = back(pick(simulateCampaignWorldPulse({ campaign: c2, saves: renamed, interval: 'one_month', commit: true, now: '2026-01-01T00:00:00.000Z' })));
+    let q = 0; while (q < p0.length && p0[q] === p2[q]) q += 1;
+    const strip = (t) => t.replace(/,?"customName":"[^"]*"/g, '');
+    appendFileSync(process.env.OUT, `${JSON.stringify({ id: save.id, old, recordOnlyEqual: p1 === p0, withCampaignEqual: p2 === p0, withCampaignEqualSansCustomName: strip(p2) === strip(p0), recordOnlySansCustomName: strip(p1) === strip(p0), at: p0.slice(Math.max(0, q - 150), q + 60), atB: p2.slice(Math.max(0, q - 150), q + 60) })}\n`);
+  }
+}, 1_800_000);

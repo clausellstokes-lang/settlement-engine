@@ -1,0 +1,29 @@
+diff --git a/src/domain/facts/causeHouses.js b/src/domain/facts/causeHouses.js
+index b0cb2521c..27492d6c0 100644
+--- a/src/domain/facts/causeHouses.js
++++ b/src/domain/facts/causeHouses.js
+@@ -18,7 +18,9 @@
+  * Layer 1 (over the roster). Pure: no randomness, no clock, no write.
+  * @enforced-by tests/domain/facts/causeHouses.test.js
+  */
+-import { liveInstitutionNames } from './liveInstitutionNames.js';
++import { liveInstitutions } from '../institutions/institutionRoster.js';
++import { nativeSemanticName } from '../content/customContentSemanticAuthority.js';
++import { catalogIdForName } from '../../data/institutionalCatalog.js';
+ 
+ /**
+  * group → the catalogue's own names of its houses (lower case), each a KEY of its row (a name, never a line).
+@@ -65,5 +67,12 @@ export function causeHousesOf(record) {
+ export function causeHouseStands(record, key) {
+   const names = CAUSE_HOUSES[key];
+   if (!names) throw new Error(`causeHouseStands: unknown house group '${key}'`);
+-  return liveInstitutionNames(record).some((n) => names.has(n.trim().toLowerCase()));
++  // K7 COUNTERFACTUAL: by the catalogue id where the house holds one, else by its native name
++  const ids = new Set([...names].map((n) => catalogIdForName(n)).filter(Boolean));
++  return liveInstitutions(record).some((inst) => {
++    const native = String(nativeSemanticName(inst) || '');
++    if (!native) return false;
++    const cid = inst && typeof inst === 'object' && typeof inst.catalogId === 'string' && inst.catalogId ? inst.catalogId : null;
++    return cid ? ids.has(cid) : names.has(native.trim().toLowerCase());
++  });
+ }

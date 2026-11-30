@@ -1,0 +1,146 @@
+import { describe, expect, it, beforeAll, vi } from 'vitest';
+import { appendFileSync } from 'node:fs';
+import { storedNamesOf } from '../../src/domain/townRename.js';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+vi.mock('../../src/lib/auth.js', () => ({ auth: { getSession: vi.fn(), onAuthChange: vi.fn(() => () => {}) } }));
+vi.mock('../../src/lib/sessionClient.js', () => ({ startValidation: vi.fn(() => () => {}) }));
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+
+import { createStore } from 'zustand/vanilla';
+import { immer } from 'zustand/middleware/immer';
+import { createAuthSlice } from '../../src/store/authSlice.js';
+import { createCampaignSlice } from '../../src/store/campaignSlice.js';
+import { createSettlementSlice } from '../../src/store/settlementSlice.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { simulateCampaignWorldPulse } from '../../src/domain/worldPulse/index.js';
+import { ensureRegionalGraph } from '../../src/domain/region/index.js';
+import { buildSpatialDigest } from '../../src/domain/spatial/index.js';
+import { makeGridPack, placeSettlements } from '../fixtures/spatialPackFixtures.js';
+import { CONFIGS, SEEDS, discoverSimulationFlags } from '../../scripts/lib/observed-shape-corpus.mjs';
+import { applyWorldPulseResultToState } from '../../src/store/campaignPulseHelpers.js';
+
+const HEAVY = 600_000;
+const NEW = 'Quillmarsh';
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
+const STORES = ['wizardNews', 'worldState', 'regionalGraph', 'chronicles'];
+/** @param {unknown} v */ const clone = (v) => JSON.parse(JSON.stringify(v));
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const wordRe = (n) => new RegExp(`(?<![\\p{L}\\p{N}\\p{M}_])${esc(n)}(?![\\p{L}\\p{N}\\p{M}_])`, 'gu');
+
+/** @type {{ campaign: any, saves: any[] }} */ let world;
+beforeAll(async () => {
+  await loadGenerationLawPayloads();
+  // THE CAMPAIGN: observed-shape-corpus.mjs's producer 2 as written (16 towns, every discovered flag lit but the epoch, 12 months)
+  const domainFiles = []; (function walk(d) { for (const e of readdirSync(d)) { const p = join(d, e); if (statSync(p).isDirectory()) walk(p); else if (p.endsWith('.js')) domainFiles.push(p); } }(join(ROOT, 'src/domain')));
+  const simulationRules = Object.fromEntries(discoverSimulationFlags(readFileSync, domainFiles).map((f) => [f, true])); simulationRules.advanceEpochEnabled = false;
+  const generated = []; for (const cfg of CONFIGS) for (const seed of SEEDS) generated.push(generateSettlementPipeline(cfg, null, { seed, customContent: {} }));
+  const ids = generated.map((_, i) => `osr${String(i).padStart(3, '0')}`);
+  let saves = generated.map((settlement, i) => ({ id: ids[i], name: settlement.name, phase: 'canon', settlement, campaignState: { phase: 'canon', eventLog: [], locks: {} } }));
+  const pack = makeGridPack({ cols: 10, rows: 8 }); const placed = placeSettlements(pack, ids.length);
+  const spatialDigest = buildSpatialDigest({ pack, placements: placed.map((p, i) => ({ id: ids[i], cellId: p.cellId })) });
+  const edges = []; const channels = [];
+  for (let i = 1; i < ids.length; i += 1) { const relationshipType = i % 3 === 0 ? 'rival' : 'trade_partner'; edges.push({ id: `edge.${ids[0]}.${ids[i]}`, from: ids[0], to: ids[i], relationshipType }); if (relationshipType === 'trade_partner') channels.push({ from: ids[0], to: ids[i], type: 'trade_route', status: 'confirmed', strength: 0.6 }); }
+  const campaign = { id: 'k212', name: 'K2-12 Campaign', settlementIds: [...ids], worldState: { rngSeed: 'observed-shape-corpus', tick: 1, simulationRules, calendar: { elapsedWeeks: 20, year: 1 }, spatialCanonVersion: 1, spatialDigest, relationshipStates: { [`edge.${ids[0]}.${ids[1]}`]: { relationshipType: 'trade_partner', trust: 0.4, resentment: 0.2 } }, stressors: [] }, regionalGraph: ensureRegionalGraph({ edges, channels }), wizardNews: { currentTick: 1, entries: [] } };
+  // THE TOWNS LIVE (READER 124's recipe, 02:36 UTC): each month's result applied by the store's own applier
+  // (`campaignPulseHelpers.js :: applyWorldPulseResultToState`), so the next month reads the lived records (16 of 16 move;
+  // 452 news entries; the 33 leaves of the record's two lived homes).
+  for (let i = 0; i < 12; i += 1) {
+    const out = simulateCampaignWorldPulse({ campaign, saves, interval: 'one_month', commit: true, now: '2026-01-01T00:00:00.000Z' });
+    const state = { savedSettlements: saves.map((x) => ({ ...x })), activeSaveId: null, settlement: null, systemState: null, editedAt: null, phase: 'canon', eventLog: [] };
+    applyWorldPulseResultToState(state, campaign, out, '2026-01-01T00:00:00.000Z');
+    saves = state.savedSettlements;
+  }
+  world = { campaign: clone(campaign), saves: clone(saves) };
+}, HEAVY);
+
+function installLocalStorage() {
+  const data = new Map();
+  globalThis.localStorage = { getItem: (k) => data.get(String(k)) ?? null, setItem: (k, v) => { data.set(String(k), String(v)); }, removeItem: (k) => { data.delete(String(k)); }, clear: () => data.clear(), get length() { return data.size; }, key: (i) => [...data.keys()][i] ?? null };
+  return data;
+}
+const stub = () => ({ config: { settType: 'town' }, institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {}, customContent: {}, importedNeighbour: null, isTierAllowed: () => true, canSave: () => true, maxSaves: () => 50, setPurchaseModalOpen: () => {} });
+/** The real settlement and campaign slices; the campaigns and the saves as loaded. @param {any[]} campaigns */
+function storeWith(campaigns, saves) {
+  const st = createStore(immer((set, get) => ({ ...stub(), ...createAuthSlice(set, get), ...createCampaignSlice(set, get), ...createSettlementSlice(set, get) })));
+  st.setState((s) => { s.campaigns = clone(campaigns); s.campaignsLoaded = true; s.savedSettlements = clone(saves); s.activeSaveId = null; s.phase = 'draft'; });
+  return st;
+}
+/** The stores' text. @param {any} c */
+const storesText = (c) => JSON.stringify(STORES.map((k) => c?.[k] ?? null));
+/** Occurrences of `name` as a word that are NOT inside another stored name of the campaign's towns. */
+function bareOccurrences(text, name, others) {
+  let t = text;
+  for (const o of others) if (o !== name && wordRe(name).test(o)) t = t.split(o).join('');
+  return (t.match(wordRe(name)) || []).length;
+}
+/** Every stored proper name of the campaign's towns (the people, houses, powers, quarters, and the towns). @param {any[]} saves */
+function namesOf(saves) {
+  const out = [];
+  for (const s of saves) {
+    const r = s.settlement || {}; out.push(r.name);
+    for (const l of [r.npcs, r.institutions]) for (const e of l || []) if (e?.name) out.push(e.name);
+    for (const f of r.powerStructure?.factions || []) { if (f?.name) out.push(f.name); if (f?.faction) out.push(f.faction); }
+    for (const q of r.spatialLayout?.quarters || []) if (q?.name) out.push(q.name);
+  }
+  return [...new Set(out.filter((n) => typeof n === 'string' && n))];
+}
+
+
+const leaves = (v, p = '', out = new Map()) => { if (typeof v === 'string') out.set(p, v); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const storeLeaves = (st) => leaves({ campaigns: st.getState().campaigns, saves: st.getState().savedSettlements.map((s) => ({ id: s.id, name: s.name, settlement: s.settlement })) });
+it.skip('the stopper measure', () => {
+  const { campaign, saves } = world;
+  const all = saves.map((s) => s.settlement);
+  for (const save of saves) {
+    const old = save.settlement.name;
+    // the words: the last word of each other member's stored festival and house names, capitalised, not a whole stored name
+    const otherNames = all.filter((r) => r !== save.settlement).flatMap((r) => [...(r.traditions || []).map((t) => t.name), ...(r.institutions || []).map((i) => i.name)]).filter(Boolean);
+    const whole = new Set(all.flatMap((r) => storedNamesOf(r)));
+    const words = [...new Set(otherNames.map((n) => String(n).split(/\s+/).pop()).filter((w) => /^\p{Lu}\p{Ll}{3,}$/u.test(w) && !whole.has(w)))].slice(0, 6);
+    installLocalStorage();
+    const direct = storeWith([campaign], saves); direct.getState().renameSettlement(save.id, NEW);
+    const want = storeLeaves(direct);
+    const before = storeLeaves(storeWith([campaign], saves));
+    for (const w of words) {
+      installLocalStorage();
+      const st = storeWith([campaign], saves);
+      st.getState().renameSettlement(save.id, w);
+      st.getState().renameSettlement(save.id, NEW);
+      const got = storeLeaves(st);
+      const moved = [...new Set([...want.keys(), ...got.keys()])].filter((k) => want.get(k) !== got.get(k));
+      // the LIMIT: the word stood bare in the leaf before any rename (an ordinary capitalised word, inside no stored name)
+      const bare = (t) => { let x = String(t || ''); for (const n of whole) if (n !== w && wordRe(w).test(n)) x = x.split(n).join(''); return wordRe(w).test(x); };
+      const limit = moved.filter((k) => bare(before.get(k)));
+      appendFileSync(process.env.OUT, `${JSON.stringify({ town: old, word: w, moved: moved.length, limit: limit.length, fault: moved.length - limit.length, ex: moved.filter((k) => !bare(before.get(k))).slice(0, 2).map((k) => `${k}: ${String(before.get(k)).slice(0, 100)} => ${String(got.get(k)).slice(0, 100)}`), limitEx: limit.slice(0, 1).map((k) => `${k}: ${String(before.get(k)).slice(0, 120)}`) })}\n`);
+    }
+  }
+}, HEAVY);
+
+it('the limit measure', () => {
+  const { campaign, saves } = world;
+  const all = saves.map((s) => s.settlement);
+  const whole = new Set(all.flatMap((r) => storedNamesOf(r)));
+  const before = storeLeaves(storeWith([campaign], saves));
+  // every capitalised word that stands BARE (inside no stored name) in some stored leaf, and is no stored name itself
+  const bareWords = new Map();
+  for (const [, t] of before) {
+    let x = String(t); for (const n of whole) if (n.includes(' ') && x.includes(n)) x = x.split(n).join(' ');
+    for (const m of x.matchAll(/(?<![\p{L}\p{N}\p{M}_])(\p{Lu}\p{Ll}{3,})(?![\p{L}\p{N}\p{M}_])/gu)) if (!whole.has(m[1])) bareWords.set(m[1], (bareWords.get(m[1]) || 0) + 1);
+  }
+  const top = [...bareWords].sort((a, b) => b[1] - a[1]);
+  appendFileSync(process.env.OUT, `${JSON.stringify({ kind: 'bare', words: top.length, leaves: top.reduce((a, [, n]) => a + n, 0), top: top.slice(0, 12) })}\n`);
+  // the limit, realized: Hartstadt renamed to three of the commonest bare words, then to Quillmarsh
+  const hart = saves.find((s) => s.settlement.name === 'Hartstadt');
+  installLocalStorage(); const direct = storeWith([campaign], saves); direct.getState().renameSettlement(hart.id, NEW); const want = storeLeaves(direct);
+  for (const [w] of top.slice(0, 3)) {
+    installLocalStorage(); const st = storeWith([campaign], saves);
+    st.getState().renameSettlement(hart.id, w); st.getState().renameSettlement(hart.id, NEW);
+    const got = storeLeaves(st);
+    const moved = [...want.keys()].filter((k) => want.get(k) !== got.get(k));
+    appendFileSync(process.env.OUT, `${JSON.stringify({ kind: 'limit', word: w, moved: moved.length, ex: moved.slice(0, 1).map((k) => `${String(before.get(k)).slice(0, 90)} => ${String(got.get(k)).slice(0, 90)}`) })}\n`);
+  }
+}, HEAVY);

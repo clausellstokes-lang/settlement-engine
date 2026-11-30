@@ -1,0 +1,6 @@
+AssertionError: expected { scalarRows: 40559, …(8) } to deeply equal { scalarRows: 38587, …(8) }
+AssertionError: expected { …(5) } to deeply equal { …(5) }
+AssertionError: expected [ Array(61) ] to deeply equal [ Array(64) ]
+AssertionError: expected { family: 'timeline', …(3) } to deeply equal { family: 'timeline', …(3) }
+AssertionError: expected { family: 'pulseHistory', …(3) } to deeply equal { family: 'pulseHistory', …(3) }
+AssertionError: expected { family: 'regionalLog', …(3) } to deeply equal { family: 'regionalLog', …(3) }

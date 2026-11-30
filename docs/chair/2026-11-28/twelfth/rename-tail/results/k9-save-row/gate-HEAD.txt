@@ -1,0 +1,28 @@
+observed-shape execution INPUT changed since the last re-freeze (0 path(s): ). These are generated/data inputs, not detector sources, so the shrink-only --write re-freeze may absorb them; the instrument is NOT darkened by them.
+src/domain/settlementId.js: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      neighbourNetwork on settlement — 1 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+src/store/settlementRenameHelpers.js: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      config on save — 4 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+STALE ROW — src/domain/normalizeSettlement.js: "neighbourNetwork on settlement" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.

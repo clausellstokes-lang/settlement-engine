@@ -1,0 +1,36 @@
+{"seed":"dp-thorp-0","case":"town+town","applied":["edit_1_0989dd","edit_2_125ka0"],"record":"town:new","saved":"town:no+OLD","session":"town:no+OLD"}
+{"seed":"dp-thorp-0","case":"power0+power0","applied":["edit_1_0zad4b","edit_2_1imwxx"],"record":"power0:new","saved":"power0:new","session":"power0:new"}
+{"seed":"dp-thorp-0","case":"person0+power0","applied":["edit_1_0xxe33","edit_2_0ygeb8"],"record":"person0:new power0:new","saved":"person0:no+OLD power0:new","session":"person0:no+OLD power0:new"}
+{"seed":"dp-thorp-0","case":"power0+person0","applied":["edit_1_0zad4b","edit_2_0yrcw6"],"record":"power0:new person0:new","saved":"power0:new person0:no+OLD","session":"power0:new person0:no+OLD"}
+{"seed":"dp-thorp-0","case":"town+power0","applied":["edit_1_0989dd","edit_2_0ygeb8"],"record":"town:new power0:new","saved":"town:no+OLD power0:new","session":"town:no+OLD power0:new"}
+{"seed":"dp-thorp-0","case":"power0+town","applied":["edit_1_0zad4b","edit_2_08eaka"],"record":"power0:new town:new","saved":"power0:no+OLD town:new","session":"power0:no+OLD town:new"}
+{"seed":"dp-thorp-0","case":"town+person0","applied":["edit_1_0989dd","edit_2_0yrcw6"],"record":"town:new person0:new","saved":"town:new person0:no+OLD","session":"town:new person0:no+OLD"}
+{"seed":"dp-thorp-0","case":"person0+town","applied":["edit_1_0xxe33","edit_2_08eaka"],"record":"person0:new town:new","saved":"person0:no+OLD town:new","session":"person0:no+OLD town:new"}
+{"seed":"dp-thorp-0","case":"town","applied":["edit_1_0989dd"],"record":"town:new","saved":"town:new","session":"town:new"}
+{"seed":"dp-thorp-0","case":"power0","applied":["edit_1_0zad4b"],"record":"power0:new","saved":"power0:new","session":"power0:new"}
+{"seed":"dp-thorp-0","case":"person0","applied":["edit_1_0xxe33"],"record":"person0:new","saved":"person0:no+OLD","session":"person0:no+OLD"}
+{"seed":"dp-hamlet-1","case":"town+town","applied":["edit_1_0989dd","edit_2_125ka0"],"record":"town:new","saved":"town:no+OLD","session":"town:no+OLD"}
+{"seed":"dp-hamlet-1","case":"power0+power0","applied":["edit_1_0zad4b","edit_2_1imwxx"],"record":"power0:new","saved":"power0:new","session":"power0:new"}
+{"seed":"dp-hamlet-1","case":"person0+person1","applied":["edit_1_0nig9h","edit_2_1ijmpk"],"record":"person0:new person1:new","saved":"person0:no+OLD person1:no+OLD","session":"person0:no+OLD person1:no+OLD"}
+{"seed":"dp-hamlet-1","case":"person0+power0","applied":["edit_1_0nig9h","edit_2_0ygeb8"],"record":"person0:new power0:new","saved":"person0:no+OLD power0:new","session":"person0:no+OLD power0:new"}
+{"seed":"dp-hamlet-1","case":"power0+person0","applied":["edit_1_0zad4b","edit_2_0n8gns"],"record":"power0:new person0:new","saved":"power0:new person0:no+OLD","session":"power0:new person0:no+OLD"}
+{"seed":"dp-hamlet-1","case":"town+power0","applied":["edit_1_0989dd","edit_2_0ygeb8"],"record":"town:new power0:new","saved":"town:no+OLD power0:new","session":"town:no+OLD power0:new"}
+{"seed":"dp-hamlet-1","case":"power0+town","applied":["edit_1_0zad4b","edit_2_08eaka"],"record":"power0:new town:new","saved":"power0:no+OLD town:new","session":"power0:no+OLD town:new"}
+{"seed":"dp-hamlet-1","case":"town+person0","applied":["edit_1_0989dd","edit_2_0n8gns"],"record":"town:new person0:new","saved":"town:new person0:no+OLD","session":"town:new person0:no+OLD"}
+{"seed":"dp-hamlet-1","case":"person0+town","applied":["edit_1_0nig9h","edit_2_08eaka"],"record":"person0:new town:new","saved":"person0:no+OLD town:new","session":"person0:no+OLD town:new"}
+{"seed":"dp-hamlet-1","case":"town","applied":["edit_1_0989dd"],"record":"town:new","saved":"town:new","session":"town:new"}
+{"seed":"dp-hamlet-1","case":"power0","applied":["edit_1_0zad4b"],"record":"power0:new","saved":"power0:new","session":"power0:new"}
+{"seed":"dp-hamlet-1","case":"person0","applied":["edit_1_0nig9h"],"record":"person0:new","saved":"person0:no+OLD","session":"person0:no+OLD"}
+{"seed":"dp-village-2","case":"town+town","applied":["edit_1_0989dd","edit_2_125ka0"],"record":"town:new","saved":"town:no+OLD","session":"town:no+OLD"}
+{"seed":"dp-village-2","case":"power0+power1","applied":["edit_1_0zad4b","edit_2_14fevs"],"record":"power0:new power1:new","saved":"power0:new power1:new","session":"power0:new power1:new"}
+{"seed":"dp-village-2","case":"power0+power0","applied":["edit_1_0zad4b","edit_2_1imwxx"],"record":"power0:new","saved":"power0:new","session":"power0:new"}
+{"seed":"dp-village-2","case":"person0+person1","applied":["edit_1_0k1ax7","edit_2_1aku0n"],"record":"person0:new person1:new","saved":"person0:no+OLD person1:no+OLD","session":"person0:no+OLD person1:no+OLD"}
+{"seed":"dp-village-2","case":"person0+power0","applied":["edit_1_0k1ax7","edit_2_0ygeb8"],"record":"person0:new power0:new","saved":"person0:no+OLD power0:new","session":"person0:no+OLD power0:new"}
+{"seed":"dp-village-2","case":"power0+person0","applied":["edit_1_0zad4b","edit_2_0j7c44"],"record":"power0:new person0:new","saved":"power0:new person0:no+OLD","session":"power0:new person0:no+OLD"}
+{"seed":"dp-village-2","case":"town+power0","applied":["edit_1_0989dd","edit_2_0ygeb8"],"record":"town:new power0:new","saved":"town:no+OLD power0:new","session":"town:no+OLD power0:new"}
+{"seed":"dp-village-2","case":"power0+town","applied":["edit_1_0zad4b","edit_2_08eaka"],"record":"power0:new town:new","saved":"power0:no+OLD town:new","session":"power0:no+OLD town:new"}
+{"seed":"dp-village-2","case":"town+person0","applied":["edit_1_0989dd","edit_2_0j7c44"],"record":"town:new person0:new","saved":"town:new person0:no+OLD","session":"town:new person0:no+OLD"}
+{"seed":"dp-village-2","case":"person0+town","applied":["edit_1_0k1ax7","edit_2_08eaka"],"record":"person0:new town:new","saved":"person0:no+OLD town:new","session":"person0:no+OLD town:new"}
+{"seed":"dp-village-2","case":"town","applied":["edit_1_0989dd"],"record":"town:new","saved":"town:new","session":"town:new"}
+{"seed":"dp-village-2","case":"power0","applied":["edit_1_0zad4b"],"record":"power0:new","saved":"power0:new","session":"power0:new"}
+{"seed":"dp-village-2","case":"person0","applied":["edit_1_0k1ax7"],"record":"person0:new","saved":"person0:no+OLD","session":"person0:no+OLD"}

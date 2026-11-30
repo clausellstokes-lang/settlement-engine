@@ -1,0 +1,14 @@
+/** Records moved: each plan row born on the tree, hashed as the S-E census hashed it (sha256 of JSON.stringify(born)). */
+import { createHash } from 'node:crypto';
+import { appendFileSync } from 'node:fs';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+const sha = (v) => createHash('sha256').update(JSON.stringify(v)).digest('hex');
+export async function run(plan, out) {
+  await loadGenerationLawPayloads();
+  for (const row of plan) {
+    let line;
+    try { line = { seed: row.seed, recordHash: sha(generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} })) }; } catch (e) { line = { seed: row.seed, error: String(e?.stack || e).slice(0, 300) }; }
+    appendFileSync(out, `${JSON.stringify(line)}\n`);
+  }
+}

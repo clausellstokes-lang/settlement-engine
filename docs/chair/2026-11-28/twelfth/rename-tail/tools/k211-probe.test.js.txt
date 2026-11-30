@@ -1,0 +1,45 @@
+import { it } from 'vitest';
+import { appendFileSync } from 'node:fs';
+import { generateSettlementPipeline, regenNPCsPipeline, regenHistoryPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { renameTownInRecord } from '../../src/domain/townRename.js';
+import { migrateConfig } from '../../src/components/settlements/helpers.js';
+import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { rederive, EMPTY_DM_LAYER } from '../../src/domain/edit/dmLayer.js';
+import { declarationsFor, isEditableCard } from '../../src/domain/edit/fieldDeclarations.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const NEW = 'Quillmarsh';
+const word = (n) => new RegExp(`(?<![\\p{L}\\p{N}])${n}(?![\\p{L}\\p{N}])`, 'u');
+it('k2-11', async () => {
+  await loadGenerationLawPayloads();
+  for (const size of ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']) for (const [tag, cname] of [['C', 'Fordwick'], ['V', 'Port Varn']]) {
+    const seed = `k211-${tag}-${size}-0`;
+    const born = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: size, customName: cname }), null, { seed, customContent: {} });
+    const r = renameTownInRecord(clone(born), born.name, NEW);
+    const res = { seed, bornName: born.name, customName: born.config?.customName ?? null, _configCustom: born._config?.customName ?? null, afterRename: { config: r.config?.customName ?? null, _config: r._config?.customName ?? null } };
+    // the store's section reroll: cfg = settlement.config || settlement._config || form (settlementRegenAction.js)
+    const cfg = r.config || r._config;
+    const npcs = regenNPCsPipeline(clone(r), cfg, { seed: `${seed}-n` }); const { _preservation, ...np } = npcs;
+    const hist = regenHistoryPipeline(clone(r), cfg, { seed: `${seed}-h` });
+    const oldIn = (v) => (JSON.stringify(v).match(new RegExp(word(cname).source, 'gu')) || []).length;
+    const bornOld = (k) => oldIn(born[k]);
+    res.npcReroll = { oldLeaves: oldIn(np), bornNpcOld: bornOld('npcs'), newLeaves: (JSON.stringify(np).match(/Quillmarsh/g) || []).length };
+    res.historyReroll = { oldLeaves: oldIn(hist.history), bornHistoryOld: bornOld('history'), newLeaves: (JSON.stringify(hist.history).match(/Quillmarsh/g) || []).length };
+    // the Library's "Apply Saved Configuration & Regenerate" (SettlementsPanel.jsx :: onLoad): the form takes `settlement._config || save.config`, then Generate births from the form
+    const form = migrateConfig(r._config || r.config);
+    res.applySavedConfig = { formCustomName: form?.customName ?? null };
+    const regen = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...form }), null, { seed: `${seed}-r`, customContent: {} });
+    res.applySavedConfig.regeneratedName = regen.name;
+    // the DM layer's re-derivation (editSlice.js :: the decree tick's roster binder): rederive(live, storedConfigFor(...), layer) then carryForward
+    const engine = { run: (c, n, o) => generateSettlementPipeline(c, n, o) };
+    for (const [which, cfgR] of [['_config', r._config], ['rowConfig=born._config', born._config]]) {
+      const out = rederive(clone(r), cfgR, EMPTY_DM_LAYER, engine, { isEditableCard, declarationsFor });
+      const d = out.record; for (const k of Object.keys(r)) if (!Object.hasOwn(d, k)) d[k] = r[k];
+      res[`rederive(${which})`] = { name: d.name, oldLeaves: oldIn(d), newLeaves: (JSON.stringify(d).match(/Quillmarsh/g) || []).length };
+    }
+    // the same for a town with NO custom name (a generated name), renamed
+    if (tag === 'C') { const b2 = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: size }), null, { seed: `${seed}-g`, customContent: {} }); const r2 = renameTownInRecord(clone(b2), b2.name, NEW);
+      const o2 = rederive(clone(r2), r2._config, EMPTY_DM_LAYER, engine, { isEditableCard, declarationsFor }).record; res.rederiveGeneratedName = { born: b2.name, after: o2.name }; }
+    appendFileSync(process.env.OUT, `${JSON.stringify(res)}\n`);
+  }
+}, 900000);

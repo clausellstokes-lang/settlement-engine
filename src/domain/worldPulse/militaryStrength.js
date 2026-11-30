@@ -33,6 +33,9 @@ import { detLog10 } from '../../kernel/detMath.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { nativeSemanticName } from '../content/customContentSemanticAuthority.js';
 import { deityTemper } from './deityAxes.js';
+import { governingFactionOf } from '../rulingPower.js';
+import { storedFormOf } from '../facts/powerKind.js';
+import { warOfLabel } from '../seat/formPatterns.js';
 
 const clamp01 = (/** @type {any} */ v) => Math.max(0, Math.min(1, Number(v) || 0));
 const clamp0100 = (/** @type {any} */ v) => Math.max(0, Math.min(100, Number(v) || 0));
@@ -94,8 +97,8 @@ const WAR_DRAIN_ARCHETYPE = 'war_drain';
 const ARMY_DEPLOYED_ARCHETYPE = 'army_deployed';
 
 // Culture / government / disposition signals that lift or lower martial WILL.
-const MARTIAL_GOVERNMENT_PATTERN = /militar|autocra|junta|warlord|imperial|martial/i;
-const PACIFIST_GOVERNMENT_PATTERN = /commune|peasant|monastic|mercantile|merchant|free city/i;
+// MARTIAL_ / PACIFIST_GOVERNMENT_PATTERN live in seat/formPatterns.js (POINT 124b: one home with the writer of a renamed seat's
+// stored form), read through warOfLabel; a renamed governing power answers by its stored `kind.form.war` first.
 
 /** Resolve the bare settlement from either an `item` ({ settlement }) or a settlement. */
 function settlementOf(/** @type {any} */ itemOrSettlement) {
@@ -253,9 +256,11 @@ export function deriveMilitaryCapacity(itemOrSettlement, ctx = {}) {
   // ── will: culture / government / deity / disposition toward war ────────────
   let will = 50;
   const governmentLabel = String(s?.powerStructure?.government || s?.config?.government || '');
-  if (MARTIAL_GOVERNMENT_PATTERN.test(governmentLabel)) {
+  // the chair's ruling (3) of 20:35 UTC on 2026-11-29: the stored verdict of the old label, else the label's
+  const war = storedFormOf(governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (s)))?.war ?? warOfLabel(governmentLabel);
+  if (war === 'martial') {
     will += 14; push('will', 'powerStructure.government', 'martial', +14, `${governmentLabel} is built for war.`);
-  } else if (PACIFIST_GOVERNMENT_PATTERN.test(governmentLabel)) {
+  } else if (war === 'pacifist') {
     will -= 10; push('will', 'powerStructure.government', 'pacific', -10, `${governmentLabel} has little appetite for war.`);
   }
   // Embedded primary-deity temper (DORMANT until a deity is assigned — a deity-

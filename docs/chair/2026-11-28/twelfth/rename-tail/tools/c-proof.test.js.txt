@@ -1,0 +1,32 @@
+// RENAME-TAIL 2, point 124c (C)'s proof: born towns, never renamed, as library saves (the row's column = the record's
+// _config). For each: the tick's input config (editSlice.js :: storedConfigFor), the Library's "Apply Saved Configuration"
+// form (helpers.applySavedConfigOf where it exists, else SettlementsPanel's line rule), and the town regenerated from that form
+// with one fixed seed. Hashed; run on the tip and on d41511438, then compared line by line.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import * as editSlice from '../../src/store/editSlice.js';
+import * as helpers from '../../src/components/settlements/helpers.js';
+const sha = (v) => createHash('sha1').update(JSON.stringify(v)).digest('hex');
+it('c proof', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const from = Number(process.env.FROM || 0); const to = Number(process.env.TO || 600);
+  for (let i = from; i < to && i < plan.length; i += 1) {
+    const row = plan[i];
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const column = born._config ? JSON.parse(JSON.stringify(born._config)) : null;
+    const state = { savedSettlements: [{ id: 's-1', config: column, settlement: born }] };
+    // d41511438 kept the reader private; its six lines, verbatim (editSlice.js:985-992 there), where the export is absent
+    const baseReader = (st, saveId, record) => { const r = (st?.savedSettlements || []).find((e) => String(e?.id ?? '') === saveId); const isObj = (v) => typeof v === 'object' && v !== null && !Array.isArray(v); const stored = isObj(r) ? r.config : undefined; if (isObj(stored)) return stored; const emb = record?._config; return isObj(emb) ? emb : {}; };
+    const tickInput = (typeof editSlice.storedConfigFor === 'function' ? editSlice.storedConfigFor : baseReader)(state, 's-1', born);
+    const data = { settlement: born, config: column };
+    const raw = typeof helpers.applySavedConfigOf === 'function' ? helpers.applySavedConfigOf(data) : (data.settlement?._config || data.config);
+    const form = raw ? helpers.migrateConfig(raw) : null;
+    let regen = null;
+    if (form) { const { seed: _s, ...cfg } = form; const r = generateSettlementPipeline(birthConfig(cfg), null, { seed: `cproof-${row.seed}`, customContent: {} }); regen = { name: r.name, sha: sha(r) }; }
+    appendFileSync(process.env.OUT, `${JSON.stringify({ seed: row.seed, born: born.name, bornSha: sha(born), tickInput: sha(tickInput), tickName: tickInput?.customName ?? null, form: sha(form), formName: form?.customName ?? null, regen })}\n`);
+  }
+}, 7_200_000);

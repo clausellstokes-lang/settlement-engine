@@ -1,0 +1,2 @@
+C {"births":300,"errors":0,"skip":0,"towns":126,"naming":356,"deepBefore":356,"deepAfter":356,"shownBefore":0,"shownAfterNoCarry":356,"shownAfterCarried":0,"townsLeakNoCarry":126,"townsLeakCarried":0}
+V {"births":300,"errors":0,"skip":0,"towns":140,"naming":400,"deepBefore":400,"deepAfter":400,"shownBefore":0,"shownAfterNoCarry":400,"shownAfterCarried":0,"townsLeakNoCarry":140,"townsLeakCarried":0}

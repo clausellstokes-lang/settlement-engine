@@ -1,0 +1,14 @@
+# proseWiringCensus.walker.test.js alone at cd57d136b (the merge), before the cure: 1 failed | 78 passed
+ FAIL  tests/lint/proseWiringCensus.walker.test.js > SEAM car 5b — THE HOLDER CENSUS: the source of each construction (SITTING §Q) > ⭐⭐ EVERY MAPPING ROW IS CITED TO A PRODUCER THE TREE STILL CARRIES, and a false one reds
+AssertionError: every holder-table citation is a live producer write: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "piety -> src/domain/worldPulse/religionState.js:645",
++   "unaffiliated -> src/domain/worldPulse/religionState.js:644",
++ ]
+
+# after (holderTable.js's two cites re-pointed 645 -> 648, 644 -> 647: the reopened lane's three import lines at the head of religionState.js): 79 of 79

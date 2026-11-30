@@ -1,0 +1,39 @@
+// K12 MEASURE (the chair, 05:13): a person whose born name holds its role in brackets, standing in a STORED sentence under a
+// stripped or possessive form; and what the product's own person rename (applyNpcRenameToSettlement) leaves of the old name.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { applyNpcRenameToSettlement } from '../../src/domain/factionRename.js';
+const NEW = 'Odalric Venn';
+/** every string leaf with its path @param {unknown} v @param {string} p @param {Array<[string,string]>} out */
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+it('k12', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  for (const row of plan) {
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const people = (born.npcs || []).map((n) => String(n?.name || '')).filter((n) => /\([^)]+\)\s*$/.test(n));
+    if (!people.length) continue;
+    const before = leaves(born);
+    const out = [];
+    for (const name of people) {
+      const base = name.replace(/\s*\([^)]*\)\s*$/, ''); const role = name.match(/\(([^)]+)\)\s*$/)[1];
+      const stripped = `${base} ${role}`;
+      const strippedBefore = before.filter(([, t]) => t.includes(stripped));
+      const fullBefore = before.filter(([, t]) => t.includes(name));
+      const rec = JSON.parse(JSON.stringify(born)); const r = applyNpcRenameToSettlement(rec, name, NEW);
+      const after = leaves(rec);
+      const fullLeft = after.filter(([, t]) => t.includes(name)); const strippedLeft = after.filter(([, t]) => t.includes(stripped));
+      const others = (x) => JSON.stringify([...(x.npcs || []).map((n) => n.name).filter((n) => n !== name && n !== NEW), ...(x.institutions || []).map((i) => i.name)]);
+      const othersUnmoved = others(rec) === others(born);
+      const back = JSON.parse(JSON.stringify(rec)); applyNpcRenameToSettlement(back, NEW, name);
+      const backEqual = JSON.stringify(back) === JSON.stringify(born);
+      let backDiff = null; if (!backEqual) { const a = leaves(born), b = leaves(back); const i = a.findIndex(([p, t], j) => !b[j] || b[j][1] !== t || b[j][0] !== p); backDiff = i >= 0 ? `${a[i][0]}: ${a[i][1].slice(0, 120)} => ${(b[i] || ['', ''])[1].slice(0, 120)}` : 'shape'; }
+      const forms = [...new Set(strippedBefore.flatMap(([, t]) => [...t.matchAll(new RegExp(`${stripped.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\S*)`, 'g'))].map((m) => `stripped${m[1] ? ` +"${m[1]}"` : ''}`)))];
+      out.push({ name, changed: !!r?.changed, othersUnmoved, backEqual, backDiff, fullBefore: fullBefore.length, strippedBefore: strippedBefore.length, fullLeft: fullLeft.length, strippedLeft: strippedLeft.length,
+        paths: [...new Set([...fullLeft, ...strippedLeft].map(([p]) => p))], forms, ex: [...fullLeft, ...strippedLeft].slice(0, 2).map(([p, t]) => `${p}: ${t.slice(0, 160)}`) });
+    }
+    appendFileSync(process.env.OUT, `${JSON.stringify({ seed: row.seed, people: out })}\n`);
+  }
+}, 7_000_000);

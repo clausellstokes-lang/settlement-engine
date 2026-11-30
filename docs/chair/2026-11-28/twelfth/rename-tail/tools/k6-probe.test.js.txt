@@ -1,0 +1,57 @@
+/** @vitest-environment jsdom */
+import { it } from 'vitest';
+import { appendFileSync } from 'node:fs';
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+import { saves, admitSupabaseSavedSettlementRows } from '../../src/lib/saves.js';
+import { createSettlementSlice } from '../../src/store/settlementSlice.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { normalizeSettlement } from '../../src/domain/normalizeSettlement.js';
+import { deriveDailyLife } from '../../src/domain/dailyLife.js';
+import { buildAccountExport } from '../../src/lib/accountData.js';
+import { validateAccountImport, prepareSettlementEntry, ensureNormalizeLoaded } from '../../src/lib/accountImport.js';
+import { mergePersistedState } from '../../src/store/persistMerge.js';
+const NEW = 'Quillmarsh';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const stub = () => ({ auth: { user: null, tier: 'free', loading: false }, config: { settType: 'town' }, institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {}, customContent: {}, importedNeighbour: null, campaigns: [], campaignsLoaded: true, isTierAllowed: () => true, canSave: () => true, maxSaves: () => 50, setPurchaseModalOpen: () => {} });
+const storeWith = (entry) => { const st = create(immer((...a) => ({ ...stub(...a), ...createSettlementSlice(...a) }))); st.setState((s) => { s.settlement = clone(entry.settlement); s.savedSettlements = [clone(entry)]; s.activeSaveId = entry.id; s.phase = 'draft'; s.eventLog = []; s.systemState = {}; }); return st; };
+const dl = (s, name) => JSON.stringify(deriveDailyLife(s, { audience: 'owner' })).split(name).join('§');
+const wait = () => new Promise((r) => setTimeout(r, 50));
+it('k6', async () => {
+  await loadGenerationLawPayloads(); await ensureNormalizeLoaded();
+  for (const [seed, settType] of [['dp-thorp-0', 'thorp'], ['dp-hamlet-1', 'hamlet'], ['dp-village-2', 'village']]) {
+    const born = generateSettlementPipeline(birthConfig({ settType }), null, { seed, customContent: {} });
+    const legacy = clone(born); delete legacy.id; delete legacy._seed; delete legacy._config; if (legacy.config) delete legacy.config._seed;
+    const old = born.name; const idOld = normalizeSettlement(clone(legacy)).id; const dlOld = dl(normalizeSettlement(clone(legacy)), old);
+    const res = { seed, bornHasId: !!born.id, legacyHasId: 'id' in legacy };
+    const entry0 = { name: old, tier: born.tier, settlement: clone(legacy), config: null, seed: null, aiData: {}, campaignState: { phase: 'draft', eventLog: [] }, versionHistory: [] };
+    // ROAD L: a legacy save, local: save -> list -> the store's rename -> list
+    localStorage.clear();
+    const sid = await saves.save(clone(entry0));
+    const storedAtSave = localStorage.getItem('settlementforge_saves') || JSON.stringify({ ...localStorage });
+    const loaded = (await saves.list()).find((e) => String(e.id) === String(sid));
+    res.L = { idInMemoryAfterLoad: loaded?.settlement?.id === idOld, idStoredAtSave: storedAtSave.includes(idOld), idStoredAfterLoad: JSON.stringify({ ...localStorage }).includes(idOld) };
+    const stL = storeWith(loaded); stL.getState().renameSettlement(loaded.id, NEW); await wait();
+    const reL = (await saves.list()).find((e) => String(e.id) === String(sid));
+    res.L.idAfterRenameReload = reL?.settlement?.id === idOld ? 'kept' : reL?.settlement?.id; res.L.dailyLifeKept = dl(reL.settlement, NEW) === dlOld;
+    // ROAD F: a hand-built fixture: the raw record handed to the store, renamed, saved by the rename's own write, reloaded
+    localStorage.clear();
+    const fid = await saves.save(clone(entry0)); const rawEntry = { ...clone(entry0), id: fid };
+    const stF = storeWith(rawEntry); res.F = { idInMemory: stF.getState().savedSettlements[0].settlement.id ?? null };
+    stF.getState().renameSettlement(fid, NEW); await wait();
+    const reF = (await saves.list()).find((e) => String(e.id) === String(fid));
+    res.F.idAfterRenameReload = reF?.settlement?.id === idOld ? 'kept' : (reF?.settlement?.id === normalizeSettlement({ ...clone(legacy), name: NEW }).id ? 'contentId(NEW)' : reF?.settlement?.id); res.F.dailyLifeKept = dl(reF.settlement, NEW) === dlOld;
+    // ROAD C: the cloud reload
+    const ad = await admitSupabaseSavedSettlementRows([{ id: '00000000-0000-4000-8000-000000000001', user_id: 'u', name: old, tier: born.tier, data: clone(legacy), config: null, seed: null, ai_data: {}, campaign_state: entry0.campaignState, version_history: [], toggles: null, created_at: new Date().toISOString(), updated_at: new Date().toISOString() }]);
+    res.C = { idInMemory: ad.entries[0]?.settlement?.id === idOld };
+    // ROAD J: the JSON export + import
+    const text = JSON.stringify(buildAccountExport({ auth: { user: { id: 'u', email: null } }, savedSettlements: [{ ...clone(entry0), id: 'local-1' }], campaigns: [], customContent: {} }));
+    const v = validateAccountImport(text); const p = v.ok ? prepareSettlementEntry(v.value.settlements[0], { sourceName: 'x.json' }) : null;
+    res.J = { ok: !!p?.ok, idInEntry: p?.entry?.settlement?.id === idOld ? 'contentId(old)' : (p?.entry?.settlement?.id ?? null) };
+    // ROAD D: the anonymous draft rehydrated (the persisted draft)
+    const m = mergePersistedState({ anonDraft: { settlement: clone(legacy), lastSeed: null, generatedAt: new Date().toISOString() } }, { settlement: null });
+    res.D = { adopted: !!m.settlement, idInMemory: m.settlement?.id ?? null };
+    appendFileSync(process.env.OUT, `${JSON.stringify(res)}\n`);
+  }
+}, 600000);

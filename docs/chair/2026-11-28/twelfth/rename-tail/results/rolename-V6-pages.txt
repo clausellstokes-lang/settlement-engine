@@ -1,0 +1,25 @@
+dp-village-91 Forteium | Clodia Caesar (the quarry master) | paired 31, by the name alone 28, beyond 3 | role count before->after {"1->0":21,"1->1":3,"2->1":7}
+    owner:Systems/Institutions | Connection: Elder Clodia Caesar (the quarry master) => Connection: Elder Odalric Venn, the quarry master
+    owner:Systems/Power | Head · Clodia Caesar (the quarry master) · also first in Merchant Guilds => Head · Odalric Venn, the quarry master · also first in Merchant Guilds
+    share:Systems/Institutions | Connection: Elder Clodia Caesar (the quarry master) => Connection: Elder Odalric Venn, the quarry master
+dp-village-99 Kamalaabad | Pradeep Kapur (the boat-headman) | paired 27, by the name alone 24, beyond 3 | role count before->after {"1->0":17,"1->1":3,"2->1":7}
+    owner:Systems/Institutions | Connection: Elder Pradeep Kapur (the boat-headman) => Connection: Elder Odalric Venn, the boat-headman
+    owner:Systems/Power | Head · Pradeep Kapur (the boat-headman) · also first in Merchant Guilds => Head · Odalric Venn, the boat-headman · also first in Merchant Guilds
+    share:Systems/Institutions | Connection: Elder Pradeep Kapur (the boat-headman) => Connection: Elder Odalric Venn, the boat-headman
+dp-town-137 Neuhain | Judith Steiner (the senior guild master) | paired 36, by the name alone 32, beyond 4 | role count before->after {"1->0":28,"1->1":3,"2->1":5}
+    owner:Systems/Institutions | Connection: Alderman Judith Steiner (the senior guild master) => Connection: Alderman Odalric Venn, the senior guild master
+    owner:Systems/Power | Head · Judith Steiner (the senior guild master) · also first in Merchant Guilds => Head · Odalric Venn, the senior guild master · also first in Merchant Guilds
+    owner:Session/threads | Judith steiner (the senior guild master) => Odalric venn
+    share:Systems/Institutions | Connection: Alderman Judith Steiner (the senior guild master) => Connection: Alderman Odalric Venn, the senior guild master
+dp-city-21 Yurtkul | Senggum Chagatai (the senior guild master) | paired 29, by the name alone 26, beyond 3 | role count before->after {"1->0":19,"1->1":3,"2->1":7}
+    owner:Systems/Institutions | Connection: First Magnate Senggum Chagatai (the senior guild master) => Connection: First Magnate Odalric Venn, the senior guild master
+    owner:Systems/Power | Head · Senggum Chagatai (the senior guild master) => Head · Odalric Venn, the senior guild master
+    share:Systems/Institutions | Connection: First Magnate Senggum Chagatai (the senior guild master) => Connection: First Magnate Odalric Venn, the senior guild master
+dp-city-78 Uxmalucan | Chac Chel Koh (the senior guild master) | paired 33, by the name alone 29, beyond 4 | role count before->after {"1->0":25,"1->1":3,"2->1":5}
+    owner:Systems/Institutions | Connection: Master of the Guilds Chac Chel Koh (the senior guild master) => Connection: Master of the Guilds Odalric Venn, the senior guild master
+    owner:Systems/Power | Head · Chac Chel Koh (the senior guild master) => Head · Odalric Venn, the senior guild master
+    owner:Session/threads | Chac chel koh (the senior guild master) => Odalric venn
+    share:Systems/Institutions | Connection: Master of the Guilds Chac Chel Koh (the senior guild master) => Connection: Master of the Guilds Odalric Venn, the senior guild master
+dp-metropolis-31 Tlalitza | Morning Star Kanil (the governor) | paired 31, by the name alone 30, beyond 1 | role count before->after {"1->0":22,"2->1":8,"1->1":1}
+    owner:Systems/Power | Head · Morning Star Kanil (the governor) · also first in Noble Houses => Head · Odalric Venn, the governor · also first in Noble Houses
+TOTAL {"paired":187,"plain":169,"beyond":18,"tally":{"1->0":132,"1->1":16,"2->1":39}}

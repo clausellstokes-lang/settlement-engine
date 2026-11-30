@@ -1,0 +1,13 @@
+// births' sha (scratch): every birth of the plan, the record's sha1 by JSON
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+it('births', async () => {
+  await loadGenerationLawPayloads();
+  for (const f of process.env.PLANS.split(',')) { const tag = f.includes('visitor') ? 'V' : 'C';
+    for (const row of JSON.parse(readFileSync(f, 'utf8'))) {
+      const b = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      appendFileSync(process.env.OUT, `${tag}:${row.seed} ${createHash('sha1').update(JSON.stringify(b)).digest('hex')}\n`); } }
+}, 7_200_000);

@@ -1,0 +1,220 @@
+
+ RUN  v4.1.8 /home/user/k9
+
+ ❯ tests/lint/observedShapeReaders.walker.test.js (47 tests | 5 failed) 94415ms
+     × SHRINK-ONLY: no file exceeds its frozen ceiling, and no row has vanished 62ms
+     × THE ERASURE GUARD: no frozen row has vanished from the DETECTOR while its read still stands 29ms
+       × THE LIVE ESTATE INSTANCE: a freshly re-minted baseline has NO drift at all 154ms
+     × A1/A7: schema-7 filters narrow ordinary noise while explained writers stay banked live 1ms
+     × the UNREVIEWED-UI cohort is ENFORCED, banked, and exactly its measured size 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/lint/observedShapeReaders.walker.test.js > reader-with-no-writer ratchet: the live scan > SHRINK-ONLY: no file exceeds its frozen ceiling, and no row has vanished
+AssertionError: the live heuristic inventory must exactly match the frozen one. A lawful shrink is `node scripts/check-observed-shape-readers.mjs --write` on a clean tree — it re-derives inventory, total and identities together and refuses anything that is not a shrink. NEVER hand-edit a row: that throws "observed-shape baseline totals are inconsistent" out of validateLeafBaseline (scripts/lib/observed-shape-baseline.mjs).: expected { violations: 3, stale: 88 } to deeply equal { violations: +0, stale: +0 }
+
+- Expected
++ Received
+
+  {
+-   "stale": 0,
+-   "violations": 0,
++   "stale": 88,
++   "violations": 3,
+  }
+
+ ❯ tests/lint/observedShapeReaders.walker.test.js:841:7
+    839|       + ' NEVER hand-edit a row: that throws "observed-shape baseline …
+    840|       + ' out of validateLeafBaseline (scripts/lib/observed-shape-base…
+    841|     ).toEqual({ violations: 0, stale: 0 });
+       |       ^
+    842|     expect(violations).toEqual([]);
+    843|     expect(stale).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/lint/observedShapeReaders.walker.test.js > reader-with-no-writer ratchet: the live scan > THE ERASURE GUARD: no frozen row has vanished from the DETECTOR while its read still stands
+AssertionError: A FROZEN ROW VANISHED FROM THE DETECTOR ITSELF, upstream of every post-filter.
+If the row is marked INSTRUMENT EROSION the read is still written and the detector
+stopped resolving it — that is NOT a repair and a `--write` re-freeze would BANK THE
+LOSS. The usual cause is a WIDER shape vocabulary (more roots, a lower minRows, a
+richer corpus): the receiver now binds to two shapes and legacy-reader-shape-scan's
+`objects.length === 1` guard suppresses the finding. Triage the named row against its
+site before any re-freeze; a class-(a) identity among them is a STOP.: expected [ …(86) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "src/components/OutputContainer.jsx / primaryDeitySnapshot on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/components/compendium/PantheonActivationStrip.jsx / latentPantheon on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/components/generate/useRealmMagicDefault.js / magicExists on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/components/library/LibraryToolbar.jsx / primaryDeitySnapshot on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/components/map/PantheonPanel.jsx / primaryDeitySnapshot on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/components/settlements/RealmStrip.jsx / primaryDeitySnapshot on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/data/sampleSettlements.js / seed on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/capacityModel.js / magicExists on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/causalState.js / faithProfile on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/causalState.js / government on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/causalState.js / primaryDeitySnapshot on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/content/contentSampleCategoryFixtures.js / primaryDeityRef on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/content/contentSampleCategoryFixtures.js / primaryDeitySnapshot on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/content/customContentUsage.js / config on save — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/events/affordanceManifest.js / cultDeitySnapshots on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/events/affordanceManifest.js / nearbyResourcesState on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/events/affordanceManifest.js / primaryDeitySnapshot on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/events/mutateEntities.js / cultDeitySnapshots on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/events/mutateEntities.js / primaryDeitySnapshot on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/events/mutateWorld.js / _cutRoutes on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/events/mutateWorld.js / _raidHistory on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/events/mutateWorld.js / _refugeeWaves on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/events/mutateWorld.js / customTradeGoods on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/events/mutateWorld.js / nearbyResourcesState on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/events/mutateWorld.js / resourceEdits on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/events/realmManifest.js / lifecycleStatus on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/events/undoEvent.js / _destroyedByEventId on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/magicFilter.js / magicExists on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/migrationDirection.js / migrationDirection on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/normalizeSettlement.js / neighbourNetwork on settlement — the read is gone from the file (a lawful repair)",
++   "src/domain/region/deriveRegionalState.js / config on save — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/worldPulse/beliefMap.js / primaryDeitySnapshot on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/worldPulse/conquestFeeds.js / primaryDeitySnapshot on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/worldPulse/generosityKernel.js / economicBase on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/worldPulse/generosityKernel.js / primaryDeitySnapshot on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/worldPulse/martialReadiness.js / primaryDeitySnapshot on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/worldPulse/npcAgency.js / primaryDeitySnapshot on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/worldPulse/opportunism.js / faithProfile on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/worldPulse/pantheon.js / primaryDeitySnapshot on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/worldPulse/peaceTermsAppraisal.js / primaryDeitySnapshot on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/worldPulse/realmEvents.js / primaryDeitySnapshot on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/worldPulse/religiousContest.js / primaryDeitySnapshot on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/worldPulse/routeNetworkGenesis.js / _userRoutes on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/worldPulse/sacredClaim.js / faithProfile on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/worldPulse/sacredClaim.js / primaryDeitySnapshot on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/worldPulse/settlementLifecycleKernel.js / lifecycleStatus on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/worldPulse/subsystemActivation.js / cultDeitySnapshots on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/worldPulse/subsystemActivation.js / primaryDeitySnapshot on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/domain/worldPulse/urbanFabricKernel.js / economicBase on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/generationContext.js / contentProfileId on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/generationContext.js / cultureProfileId on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/isolationSupport.js / magicExists on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/npcGenerator.js / _government on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/steps/assembleInstitutions.js / selectedStresses on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/steps/assembleInstitutions.js / selectedStressesRandom on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/steps/assembleInstitutions.js / stressorEdits on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/steps/assembleSettlement.js / _neighbourRelType on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/steps/resolveConfig.js / _categoryToggles on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/steps/resolveConfig.js / _goodsToggles on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/steps/resolveConfig.js / _randomizePriorities on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/steps/resolveConfig.js / _servicesToggles on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/steps/resolveConfig.js / magicExists on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/steps/resolveConfig.js / population on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/steps/resolveNeighbour.js / _importedNeighbor on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/steps/resolveNeighbour.js / _neighbourRelType on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/steps/resolveNeighbour.js / neighbourRelType on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/steps/resolveResources.js / nearbyResourcesRandom on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/steps/resolveResources.js / nearbyResourcesState on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/steps/resolveResources.js / resourceEdits on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/steps/resolveStress.js / selectedStresses on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/steps/resolveStress.js / selectedStressesRandom on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/steps/resolveStress.js / stressorEdits on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/steps/stressConfirmPass.js / selectedStresses on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/steps/stressConfirmPass.js / selectedStressesRandom on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/generators/steps/stressConfirmPass.js / stressorEdits on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/lib/gallery.js / primaryDeitySnapshot on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/lib/relationshipGraph.js / config on save — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/lib/saveAdmission.js / _seed on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/lib/saves.js / _seed on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/store/campaignContentBindingSession.js / config on save — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/store/galleryImportMap.js / _seed on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/store/selectors.js / magicExists on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/store/selectors.js / population on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/store/settlementContentRuntime.js / useCustomContent on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/store/settlementDeityHelpers.js / cultDeitySnapshots on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++   "src/store/settlementDeityHelpers.js / primaryDeitySnapshot on config — THE READ IS STILL WRITTEN: the detector stopped resolving it (INSTRUMENT EROSION)",
++ ]
+
+ ❯ tests/lint/observedShapeReaders.walker.test.js:937:7
+    935|       + '`objects.length === 1` guard suppresses the finding. Triage t…
+    936|       + 'site before any re-freeze; a class-(a) identity among them is…
+    937|     ).toEqual([]);
+       |       ^
+    938|
+    939|     // ⭐ THE CLASSIFIER IS NON-VACUOUS — both branches driven on plant…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/lint/observedShapeReaders.walker.test.js > reader-with-no-writer ratchet: the live scan > the provenance drift classifier separates a detector change from an input change > THE LIVE ESTATE INSTANCE: a freshly re-minted baseline has NO drift at all
+AssertionError: a DETECTOR SOURCE drifted since the mint — that needs a governed migration, not a re-freeze: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "scripts/check-observed-shape-readers.mjs",
++   "scripts/lib/observed-shape-corpus.mjs",
++ ]
+
+ ❯ tests/lint/observedShapeReaders.walker.test.js:1341:10
+    1339|       expect(drift.detectorSources,
+    1340|         'a DETECTOR SOURCE drifted since the mint — that needs a gover…
+    1341|         .toEqual([]);
+       |          ^
+    1342|       expect(drift.inputs,
+    1343|         'an execution INPUT drifted since the mint — lawful, and the s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/lint/observedShapeReaders.walker.test.js > reader-with-no-writer ratchet: the live scan > A1/A7: schema-7 filters narrow ordinary noise while explained writers stay banked live
+AssertionError: expected 78 to be 79 // Object.is equality
+
+- Expected
++ Received
+
+- 79
++ 78
+
+ ❯ tests/lint/observedShapeReaders.walker.test.js:1434:42
+    1432|     // under the fortune law, which no corpus CONFIG carries — whose o…
+    1433|     // carries one read. MEASURED off this scan.
+    1434|     expect(live.explainedWriters.banked).toBe(79);
+       |                                          ^
+    1435|     expect(Object.entries(corpus.shapes)
+    1436|       .filter(([, shape]) => shape.keys.includes('source'))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/lint/observedShapeReaders.walker.test.js > reader-with-no-writer ratchet: the live scan > the UNREVIEWED-UI cohort is ENFORCED, banked, and exactly its measured size
+AssertionError: expected { files: 45, identities: 123, …(2) } to match object { files: 49, identities: 129, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "counts": 190,
+-   "files": 49,
+-   "identities": 129,
++   "counts": 182,
++   "files": 45,
++   "identities": 123,
+  }
+
+ ❯ tests/lint/observedShapeReaders.walker.test.js:1883:20
+    1881|     const cohort = cohortOf(inventoryOf(live.findings));
+    1882|     const frozenCohort = cohortOf(baseline.inventory);
+    1883|     expect(cohort).toMatchObject({
+       |                    ^
+    1884|       files: frozenCohort.files,
+    1885|       identities: frozenCohort.identities,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 42 passed (47)
+   Start at  04:07:02
+   Duration  95.45s (transform 6.68s, setup 58ms, import 870ms, tests 94.42s, environment 0ms)
+

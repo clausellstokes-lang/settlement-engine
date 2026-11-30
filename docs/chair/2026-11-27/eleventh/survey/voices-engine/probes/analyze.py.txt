@@ -1,0 +1,62 @@
+import json, sys, collections
+P='/tmp/claude-0/sp/probe'
+def load(c, corp):
+    return [json.loads(l) for l in open(f'{P}/m-{c}-{corp}.jsonl')]
+def qmap(r): return {q['k']: q for q in r.get('quotes', [])}
+def moved(a, b):
+    towns=0; quotes=0; speakers=0
+    for x, y in zip(a, b):
+        assert x['seed']==y['seed']
+        qa, qb = qmap(x), qmap(y)
+        diff=[k for k in set(qa)|set(qb) if (qa.get(k) or {}).get('lineId')!=(qb.get(k) or {}).get('lineId') or (qa.get(k) or {}).get('sp')!=(qb.get(k) or {}).get('sp')]
+        sp=[k for k in set(x['speakers'])|set(y['speakers']) if x['speakers'].get(k)!=y['speakers'].get(k)]
+        if diff or sp: towns+=1
+        quotes+=len(diff); speakers+=len(sp)
+    return towns, quotes, speakers
+def tot(rows, f): return sum(f(r) for r in rows)
+out=[]
+for corp in 'CV':
+    T=load('88ea1646c',corp); B=load('9702397d0',corp); A=load('732fd8451',corp)
+    R0=load('2cd405c57',corp); R1=load('0beebcb4a',corp); K0=load('86bbe25c8',corp); K1=load('e4f0024b9',corp)
+    seat=lambda r: [k for k in r['outcome'] if any(c['k']==k and 'crisis.seat' in c['pools'] for c in r['cards'])]
+    res={}
+    res['errors']={c: tot(x, lambda r: 'error' in r) for c,x in (('T',T),('B',B),('A',A))}
+    res['quotes']={c: tot(x, lambda r: len(r['quotes'])) for c,x in (('A',A),('B',B),('T',T))}
+    res['no-line all cards']={c: tot(x, lambda r: sum(o=='no-line' for o in r['outcome'].values())) for c,x in (('A',A),('B',B),('T',T))}
+    res['no-line seat crisis cards']={c: tot(x, lambda r: sum(r['outcome'][k]=='no-line' for k in seat(r))) for c,x in (('A',A),('T',T))}
+    res['seat crisis cards']={c: tot(x, lambda r: len(seat(r))) for c,x in (('A',A),('T',T))}
+    res['fractured seat quotes']={c: tot(x, lambda r: sum(1 for q in r['quotes'] if q['k']=='crisis:crisis.politically_fractured')) for c,x in (('A',A),('T',T))}
+    ss=[q['lineId'] for r in T for q in r['quotes'] if q['lineId'].startswith('SAID.power.seat-secure.')]
+    ssA=[q['lineId'] for r in A for q in r['quotes'] if q['lineId'].startswith('SAID.power.seat-secure.')]
+    res['seat-secure .5 share']={'A': f"{ssA.count('SAID.power.seat-secure.5')} of {len(ssA)}", 'T': f"{ss.count('SAID.power.seat-secure.5')} of {len(ss)}"}
+    def top(rows, pred=lambda q: True, n=5):
+        c=collections.Counter()
+        for r in rows:
+            for t in set(q['text'] for q in r['quotes'] if pred(q)): c[t]+=1
+        return c.most_common(n)
+    res['most-printed sentences (towns)']={'A': top(A,n=3), 'T': top(T)}
+    pk=[q['lineId'] for r in T for q in r['quotes'] if q['k'].startswith('person:')]
+    c=collections.Counter(pk).most_common(3)
+    res['person kind top share (T)']=[(l, n, f"{100*n/len(pk):.1f}% of {len(pk)}") for l,n in c]
+    pkA=[q['lineId'] for r in A for q in r['quotes'] if q['k'].startswith('person:')]
+    cA=collections.Counter(pkA).most_common(1)
+    res['person kind top share (A)']=[(l, n, f"{100*n/len(pkA):.1f}% of {len(pkA)}") for l,n in cA]
+    def later(rows): return tot(rows, lambda r: sum(1 for d in r['draws'] if d['chosen'] and d['minTier'] is not None and d['chosen']['tier']>d['minTier'] and d['outcome'] in ('quote','quote:floor')))
+    def twotemper(rows):
+        n=0
+        for r in rows:
+            by=collections.defaultdict(list)
+            for q in r['quotes']: by[q['tab']].append(q['temper'])
+            n+=sum(1 for t,l in by.items() if len(l)!=len(set(l)))
+        return n
+    res['V-8 (7) later-tier quotes with a first-tier person who could speak, unspent']={'B': later(B), 'T': later(T)}
+    res['V-8 (7) tabs with two quotes in one temper']={'B': twotemper(B), 'T': twotemper(T)}
+    res['V-8 (7) moved B->T (towns, quotes, speakers)']=moved(B,T)
+    res['ruin filter moved 2cd405c57->0beebcb4a']=moved(R0,R1)
+    res['liar kind moved 86bbe25c8->e4f0024b9']=moved(K0,K1)
+    res['liar quotes A/T']={c: tot(x, lambda r: sum(q['liar'] for q in r['quotes'])) for c,x in (('A',A),('T',T))}
+    res['all moved A->T (towns, quotes, speakers)']=moved(A,T)
+    out.append((corp,res))
+for corp,res in out:
+    print('=====',corp)
+    for k,v in res.items(): print(f'{k}: {v}')

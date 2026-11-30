@@ -20,6 +20,7 @@
  * @returns {any} the merged state the store adopts on rehydrate
  */
 import { DEFAULT_CONFIG } from './configSlice.js';
+import { derivedSettlementIdOf } from '../domain/settlementId.js'; // point 124c K6: the adopted draft holds its id
 import { DEFAULT_DISPLAY_PREFS } from './displayPrefsSlice.js';
 import {
   inferLegacyUserContentTunableIntent,
@@ -90,6 +91,15 @@ export function readAnonDraft(envelope) {
   };
 }
 
+/**
+ * The record holding an id: as it is where it holds a non-empty string id, else a copy given the normalize's id.
+ * @param {any} settlement @returns {any}
+ */
+function withDerivedId(settlement) {
+  if (!settlement || typeof settlement !== 'object' || (typeof settlement.id === 'string' && settlement.id !== '')) return settlement;
+  return { ...settlement, id: derivedSettlementIdOf(settlement) };
+}
+
 export function mergePersistedState(persistedState, currentState, nowMs = Date.now()) {
   const persisted = /** @type {Record<string, any>} */ (persistedState || {});
   const current = /** @type {Record<string, any>} */ (currentState || {});
@@ -140,7 +150,12 @@ export function mergePersistedState(persistedState, currentState, nowMs = Date.n
     // Lifted out of the envelope, or the slice defaults when the blob carries no
     // genuine anonymous draft. Written AFTER the spread so a hand-edited blob
     // cannot smuggle a top-level `settlement` past the envelope check.
-    settlement:        anonDraft ? anonDraft.settlement : (current.settlement ?? null),
+    // K6 (point 124c): ADOPTED HOLDING ITS ID. Every other load road normalizes, so a record holds its id in memory before a
+    // page keys on it; this one adopted the draft raw, and a draft with no id (written before ids, or by hand) keyed its
+    // pages on its NAME, and a rename re-dealt them. It takes the id the normalize stamps (`domain/settlementId.js`, one
+    // rule; the normalize itself is a lazy closure kept off first paint, so only its id step is taken here); a draft that
+    // holds an id is adopted byte for byte.
+    settlement:        anonDraft ? withDerivedId(anonDraft.settlement) : (current.settlement ?? null),
     lastSeed:          anonDraft ? anonDraft.lastSeed : (current.lastSeed ?? null),
     // The draft's birth, restored so its 24 hours keep counting from the forge and not
     // from this boot. An envelope that predates the stamp is stamped NOW, so it expires a

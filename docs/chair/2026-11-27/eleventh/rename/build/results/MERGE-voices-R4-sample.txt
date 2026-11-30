@@ -1,0 +1,52 @@
+# R4 SAMPLE AT THE MERGE OF THE VOICES (RENAME-BUILD 4; the chair's word of 10:44 UTC). At cd4a07f19 (the bundle rebuilt there), every 6th birth of C and V (300: 50 of each size of each corpus; a class touching 1 birth in 100 is met with probability 95%), the coup arm on births 0 and 6 of each chunk of ten (60 tried). tools/r4f-harness.jsx as R4; started Mon Nov 30 11:09:32 UTC 2026, finished 11:33 UTC.
+# Classified by tools/classify-r4v.mjs: classify-r4.mjs's classes, plus ONE: a moved line that is EXACTLY a line the voices' plan prints on the owner's screen (voicePlanOf(record, owner): “text”, the byline, the DM's line) on the born or renamed record (tools/voiceset-harness.jsx, the same births, renames and coup), canonicalised as the moved lines are.
+# MAIN ARM:
+{
+ "births": 300,
+ "errors": 0,
+ "powers": 1123,
+ "unchanged": 0,
+ "owner": {
+  "lines": 1936,
+  "pages": 235
+ },
+ "share": {
+  "lines": 35,
+  "pages": 26
+ },
+ "classes": {
+  "the voices' power card id (V-8 (5): a unit after 124b)": 1309,
+  "the shared page's leaderless line (ruled 05:37)": 2,
+  "A30 the honorific pick (LIMIT until W-10)": 20,
+  "the name itself (its number and article)": 305,
+  "the doubled article (pre-existing, READER 124b's list)": 314,
+  "A5 the door id stays on the name": 8,
+  "A15 the conflict-hook pick (LIMIT until W-10)": 4,
+  "the Tonight want's 18-word cap (the name itself)": 9
+ },
+ "residual": 0,
+ "residualTowns": 0
+}
+# COUP ARM (20 arms, 22 kept, 18 none; the second coup the same seat on 20 of 20):
+{
+ "births": 20,
+ "errors": 0,
+ "powers": 40,
+ "unchanged": 0,
+ "owner": {
+  "lines": 32,
+  "pages": 12
+ },
+ "share": {
+  "lines": 0,
+  "pages": 0
+ },
+ "classes": {
+  "the doubled article (pre-existing, READER 124b's list)": 10,
+  "the voices' power card id (V-8 (5): a unit after 124b)": 22
+ },
+ "residual": 0,
+ "residualTowns": 0
+}
+# THE VOICES' CLASS: 1,309 owner lines on 216 of 300 towns (C 109, V 107), coup arm 22; shared 0 (the voices print on the owner's screen only). It is the chair's V-8 (5) (src/domain/voices/cardIds.js:6-8: a power's card id is its roster key, read from its name, so a DM's rename re-keys its card; 'the cure is a unit after point 124b'): 126b's ruled limit, not 124b's.
+# AGAINST R4 AT THE TIP (results/R4-tip-moved-C-V.jsonl.gz) for the same 300 births: the moved lines outside the voices' class are IDENTICAL (662 = 662; 0 on either side only). So the merge changes nothing of 124b's R4 beyond the voices' own card picks.

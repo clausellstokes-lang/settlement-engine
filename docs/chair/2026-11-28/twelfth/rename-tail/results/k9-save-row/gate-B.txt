@@ -1,0 +1,441 @@
+observed-shape execution INPUT changed since the last re-freeze (0 path(s): ). These are generated/data inputs, not detector sources, so the shrink-only --write re-freeze may absorb them; the instrument is NOT darkened by them.
+src/components/GenerateWizard.jsx: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      forceExclude on institutionToggles — 1 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      require on institutionToggles — 1 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+src/components/OutputContainer.jsx: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      dossierNotes on aiData — 1 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      pinnedNpcs on aiData — 2 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+src/components/SettlementDetail.jsx: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      aiSettlement on aiData — 1 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      chronicle on aiData — 1 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      eventNarrativeSnapshots on aiData — 2 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+src/components/settlement/NarrativeArchivePanel.jsx: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      eventNarrativeSnapshots on aiData — 2 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+src/components/settlement/NextActionRail.jsx: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      aiDailyLife on aiData — 1 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      aiSettlement on aiData — 1 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+src/domain/campaign/canon.js: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      phase on save — 1 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+src/domain/region/deriveRegionalState.js: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      _cutRoutes on config — 2 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      nearbyResourcesState on config — 1 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+src/domain/settlementId.js: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      neighbourNetwork on settlement — 1 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+src/generators/steps/assembleInstitutions.js: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      allow on institutionToggles — 1 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      require on institutionToggles — 2 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+src/generators/steps/coherenceRepairPass.js: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      allow on institutionToggles — 1 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      forceExclude on institutionToggles — 1 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      require on institutionToggles — 1 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+src/lib/researchCapture.js: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      narrativeMode on aiData — 1 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+src/lib/saves.js: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      aiSettlement on aiData — 5 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+src/lib/settlementConfigMigration.js: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      magicExists on _config — 1 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+src/lib/structuralFingerprint.js: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      narrativeMode on aiData — 1 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+src/store/aiChronicleAppend.js: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      chronicle on aiData — 2 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+src/store/aiDossierPinActions.js: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      pinnedNpcs on aiData — 6 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+src/store/aiPersistenceEnvelope.js: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      aiDailyLife on aiData — 1 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      aiSettlement on aiData — 1 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      chronicle on aiData — 2 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      dossierNotes on aiData — 3 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      eventNarrativeSnapshots on aiData — 2 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      narrativeGeneratedAt on aiData — 1 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      narrativeMode on aiData — 1 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      narrativeSourceFingerprint on aiData — 1 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      pinnedNpcs on aiData — 2 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+src/store/aiSlice.js: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      aiDailyLife on aiData — 1 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      aiSettlement on aiData — 1 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      dossierNotes on aiData — 2 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      narrativeGeneratedAt on aiData — 2 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      narrativeMode on aiData — 1 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      narrativeSourceFingerprint on aiData — 1 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      pinnedNpcs on aiData — 4 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+src/store/eventNarrativeSnapshots.js: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      aiSettlement on aiData — 1 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      eventNarrativeSnapshots on aiData — 2 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+src/store/selectors.js: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      forceExclude on institutionToggles — 1 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      require on institutionToggles — 1 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+src/store/settlementSlice.js: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      aiDailyLife on aiData — 1 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      aiSettlement on aiData — 2 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      narrativeGeneratedAt on aiData — 2 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      narrativeMode on aiData — 1 read(s); this file has no frozen row for it (ceiling 0)
+    NEW      narrativeSourceFingerprint on aiData — 1 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+src/store/settlementSliceHelpers.js: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      pinnedNpcs on aiData — 1 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+src/store/toggleSlice.js: read(s) of a key no writer produces, outside the frozen inventory:
+    NEW      allow on institutionToggles — 1 read(s); this file has no frozen row for it (ceiling 0)
+  A guarded read of a key the real generator never writes cannot throw — it
+  degrades to a default, and the arm behind it is dead on every generated world.
+  A NEW row means a fresh one landed even if this file's TOTAL did not move: the
+  inventory is addressed by finding IDENTITY, not by count, so a swap cannot hide.
+  TO COMPLY: read a key the producer actually writes, or delete the dead arm.
+    The authority is a real run, not a typedef: `node scripts/check-observed-shape-readers.mjs --report`
+    prints the shape and the keys it was observed carrying.
+  TO SHRINK: fixed a site? From a clean committed tree, run the governed
+    `node scripts/check-observed-shape-readers.mjs --write` re-freeze. It re-derives
+    every row and may only lower or delete ordinary debt; never hand-edit this baseline.
+    Never raise a number, never add a file, never add an identity.
+STALE ROW — src/components/OutputContainer.jsx: "primaryDeitySnapshot on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/components/compendium/PantheonActivationStrip.jsx: "latentPantheon on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/components/generate/useRealmMagicDefault.js: "magicExists on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/components/library/LibraryToolbar.jsx: "primaryDeitySnapshot on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/components/map/AutoplacementConsent.jsx: "tier on save" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/components/map/PantheonPanel.jsx: "primaryDeitySnapshot on config" is GONE against a frozen count of 2 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/components/map/PlacementsLayer.jsx: "lifecycleStatus on config" is 1 against a frozen count of 2 — run the governed --write re-freeze on a clean committed tree; it will lower the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/components/map/QuickInspector.jsx: "tier on save" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/components/map/SettlementPalette.jsx: "tier on save" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/components/settlement/NarrativeArchivePanel.jsx: "aiData on save" is GONE against a frozen count of 2 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/components/settlement/NextActionRail.jsx: "aiData on save" is GONE against a frozen count of 2 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/components/settlement/ProvenanceBlock.jsx: "savedAt on save" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/components/settlement/VersionsTab.jsx: "savedAt on save" is GONE against a frozen count of 4 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/components/settlement/VersionsTab.jsx: "versionHistory on save" is GONE against a frozen count of 2 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/components/settlements/RealmStrip.jsx: "primaryDeitySnapshot on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/components/settlements/helpers.js: "aiData on save" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/components/settlements/helpers.js: "savedAt on save" is GONE against a frozen count of 2 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/data/sampleSettlements.js: "seed on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/capacityModel.js: "magicExists on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/causalState.js: "faithProfile on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/causalState.js: "government on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/causalState.js: "primaryDeitySnapshot on config" is GONE against a frozen count of 3 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/content/contentSampleCategoryFixtures.js: "primaryDeityRef on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/content/contentSampleCategoryFixtures.js: "primaryDeitySnapshot on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/content/customContentUsage.js: "config on save" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/display/warResolve.js: "primaryDeitySnapshot on config" is 1 against a frozen count of 2 — run the governed --write re-freeze on a clean committed tree; it will lower the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/events/affordanceManifest.js: "cultDeitySnapshots on config" is GONE against a frozen count of 2 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/events/affordanceManifest.js: "nearbyResourcesState on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/events/affordanceManifest.js: "primaryDeitySnapshot on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/events/mutateEntities.js: "cultDeitySnapshots on config" is GONE against a frozen count of 2 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/events/mutateEntities.js: "primaryDeitySnapshot on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/events/mutateWorld.js: "_cutRoutes on config" is GONE against a frozen count of 2 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/events/mutateWorld.js: "_raidHistory on config" is GONE against a frozen count of 2 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/events/mutateWorld.js: "_refugeeWaves on config" is GONE against a frozen count of 2 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/events/mutateWorld.js: "customTradeGoods on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/events/mutateWorld.js: "nearbyResourcesState on config" is GONE against a frozen count of 4 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/events/mutateWorld.js: "resourceEdits on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/events/realmManifest.js: "lifecycleStatus on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/events/undoEvent.js: "_destroyedByEventId on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/instantWorld/genesisDiplomacy.js: "tier on save" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/magicFilter.js: "magicExists on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/migrationDirection.js: "migrationDirection on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/normalizeSettlement.js: "neighbourNetwork on settlement" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/region/deriveRegionalState.js: "config on save" is GONE against a frozen count of 5 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/region/deriveRegionalState.js: "tier on save" is GONE against a frozen count of 2 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/relationships/canonicalRelationship.js: "tier on save" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/worldPulse/beliefMap.js: "primaryDeitySnapshot on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/worldPulse/conquestFeeds.js: "primaryDeitySnapshot on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/worldPulse/generosityKernel.js: "economicBase on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/worldPulse/generosityKernel.js: "primaryDeitySnapshot on config" is GONE against a frozen count of 4 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/worldPulse/martialReadiness.js: "primaryDeitySnapshot on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/worldPulse/npcAgency.js: "primaryDeitySnapshot on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/worldPulse/opportunism.js: "faithProfile on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/worldPulse/pantheon.js: "primaryDeitySnapshot on config" is GONE against a frozen count of 2 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/worldPulse/peaceTermsAppraisal.js: "primaryDeitySnapshot on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/worldPulse/pulseKernel.js: "seed on save" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/worldPulse/realmEvents.js: "primaryDeitySnapshot on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/worldPulse/religiousContest.js: "primaryDeitySnapshot on config" is GONE against a frozen count of 3 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/worldPulse/routeNetworkGenesis.js: "_userRoutes on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/worldPulse/sacredClaim.js: "faithProfile on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/worldPulse/sacredClaim.js: "primaryDeitySnapshot on config" is GONE against a frozen count of 3 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/worldPulse/settlementLifecycleKernel.js: "lifecycleStatus on config" is GONE against a frozen count of 2 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/worldPulse/subsystemActivation.js: "cultDeitySnapshots on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/worldPulse/subsystemActivation.js: "primaryDeitySnapshot on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/domain/worldPulse/urbanFabricKernel.js: "economicBase on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/generationContext.js: "contentProfileId on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/generationContext.js: "cultureProfileId on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/isolationSupport.js: "magicExists on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/npcGenerator.js: "_government on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/steps/assembleInstitutions.js: "selectedStresses on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/steps/assembleInstitutions.js: "selectedStressesRandom on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/steps/assembleInstitutions.js: "stressorEdits on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/steps/assembleSettlement.js: "_neighbourRelType on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/steps/resolveConfig.js: "_categoryToggles on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/steps/resolveConfig.js: "_goodsToggles on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/steps/resolveConfig.js: "_randomizePriorities on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/steps/resolveConfig.js: "_servicesToggles on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/steps/resolveConfig.js: "magicExists on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/steps/resolveConfig.js: "population on config" is GONE against a frozen count of 4 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/steps/resolveNeighbour.js: "_importedNeighbor on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/steps/resolveNeighbour.js: "_neighbourRelType on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/steps/resolveNeighbour.js: "neighbourRelType on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/steps/resolveResources.js: "nearbyResourcesRandom on config" is GONE against a frozen count of 3 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/steps/resolveResources.js: "nearbyResourcesState on config" is GONE against a frozen count of 3 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/steps/resolveResources.js: "resourceEdits on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/steps/resolveStress.js: "selectedStresses on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/steps/resolveStress.js: "selectedStressesRandom on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/steps/resolveStress.js: "stressorEdits on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/steps/stressConfirmPass.js: "selectedStresses on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/steps/stressConfirmPass.js: "selectedStressesRandom on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/generators/steps/stressConfirmPass.js: "stressorEdits on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/lib/gallery.js: "primaryDeitySnapshot on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/lib/relationshipGraph.js: "config on save" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/lib/relationshipGraph.js: "tier on save" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/lib/researchCapture.js: "aiData on save" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/lib/saveAccess.js: "accessState on save" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/lib/saveAdmission.js: "_seed on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/lib/saves.js: "_seed on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/lib/structuralFingerprint.js: "aiData on save" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/lib/structuralFingerprint.js: "versionHistory on save" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/store/campaignContentBindingSession.js: "config on save" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/store/campaignContentBindingSession.js: "seed on save" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/store/galleryImportMap.js: "_seed on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/store/mapSlice.js: "tier on save" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/store/selectors.js: "magicExists on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/store/selectors.js: "population on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/store/settlementContentRuntime.js: "useCustomContent on config" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/store/settlementDeityHelpers.js: "cultDeitySnapshots on config" is GONE against a frozen count of 6 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/store/settlementDeityHelpers.js: "primaryDeitySnapshot on config" is GONE against a frozen count of 2 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/store/settlementSlice.js: "aiData on save" is GONE against a frozen count of 7 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/store/settlementSlice.js: "seed on save" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.
+STALE ROW — src/store/settlementSliceHelpers.js: "tier on save" is GONE against a frozen count of 1 — run the governed --write re-freeze on a clean committed tree; it will delete the derived row. Never hand-edit the baseline; schema 46 permits no dormant headroom.

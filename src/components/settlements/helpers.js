@@ -3,7 +3,7 @@ import {
   applyNpcRenameToPartner,
   factionRenameChanges,
   npcRenameChanges,
-} from '../../domain/factionRename.js';
+} from '../../domain/factionRename.js'; import { configWithOwnerName, renameTownInRecord } from '../../domain/townRename.js'; // point 124 K2; 124c (D)
 
 // ── Save migration ─────────────────────────────────────────────────────────
 // MG-3f (leak L8): the magicExists inference used to be spelled here, in
@@ -171,13 +171,30 @@ export function computeBulkDelete(saves, ids) {
 export function renameDetailSettlement(detail, newName) {
   const trimmed = String(newName || '').trim();
   if (!detail || !trimmed) return detail;
+  // K2-11 AMENDED (point 124c): the row's `config` copies are left as they are, as the store leaves the row's column; the record's
+  // config homes take the new name (`renameTownInRecord`), and "Apply Saved Configuration" reads the record's `_config` first.
   return {
     ...detail,
-    settlement: { ...(detail.settlement || {}), name: trimmed },
+    settlement: renameTownInRecord(detail.settlement || {}, detail.settlement?.name, trimmed), // point 124 K2: the stored sentences follow
     saveData: detail.saveData
-      ? { ...detail.saveData, name: trimmed, settlement: { ...(detail.saveData.settlement || {}), name: trimmed } }
+      ? { ...detail.saveData, name: trimmed, settlement: renameTownInRecord(detail.saveData.settlement || {}, detail.saveData.settlement?.name, trimmed) }
       : detail.saveData,
   };
+}
+
+/**
+ * THE FORM OF "APPLY SAVED CONFIGURATION & REGENERATE" (`SettlementsPanel.jsx :: onLoad`; point 124c (D), the twelfth chair's
+ * rulings of 20:17 and 21:20 UTC on 2026-11-29): the record's RAW `_config` first (random sentinels intact; legacy saves carry
+ * only the resolved column), then the save's `config`, with THE ONE READER's NAME RULE (`townRename.js :: configWithOwnerName`,
+ * which `editSlice.js :: storedConfigFor` reads too): the name the owner set by a rename, while the mark still names the
+ * town. A MAP-IMPORTED town holds no `_config` (the gallery sanitizer drops it), so its form is the source's resolved column,
+ * and before this the rename did not survive there. Null where the save stored no config (the form is then left as it is).
+ * @param {{ settlement?: any, config?: any } | null | undefined} data
+ * @returns {object | null}
+ */
+export function applySavedConfigOf(data) {
+  const raw = data?.settlement?._config || data?.config;
+  return raw ? configWithOwnerName(raw, data?.settlement) : null;
 }
 
 export function regionalCountsForSave(campaign, saveId) {

@@ -93,8 +93,19 @@
  */
 
 import { substituteWholeWord } from '../lib/narrativeMutations.js';
+import { powerNameAfterArticle, powerSentenceName } from './display/powerSentenceName.js';
 import { deepClone } from './clone.js';
-import { nameOf } from './rulingPower.js';
+import { governingFactionOf, nameOf } from './rulingPower.js';
+import { kindFromName, GUILD_NAMED, THIEVES_GUILD_NAMED } from './facts/powerKind.js';
+import { boughtHallOldNameOfCriminalRow } from '../data/boughtHallNames.js';
+import { ruledByBodyOfLabel } from './facts/rulingBody.js';
+import { categoryArchetypeOf, factionArchetype } from './factionArchetypes.js';
+import { faceRowsOfName } from './people/stressPowerFaces.js';
+import { officeKeysOfForm } from './facts/officeForms.js';
+import { formVerdicts } from './seat/formVerdicts.js';
+import { formSlotOf } from './seat/seatTable.js';
+import { rewriteTransferForm } from './seat/holderOfSeat.js';
+import { SOVEREIGN_WORDS } from './facts/sovereign.js';
 import { rekeyUserEdit, walkUserEdits } from './userEdits.js';
 import { BACKS_PATH, CAST_EDIT_PATH, rekeyBacksLine, rekeyCastLine } from './userEditLines.js';
 
@@ -117,7 +128,6 @@ const CASCADE_BUCKETS = Object.freeze([
   'powerStructure',
   'npcs',
   'institutions',
-  'factions',
   'interSettlementRelationships',
   // ADDED 2026-08-01 for exactly TWO paths: `relationships[].npc1Role` and
   // `npc2Role`, the per-end TITLES on the in-settlement edge list, which carry the
@@ -155,12 +165,10 @@ const CASCADE_BUCKETS = Object.freeze([
 /**
  * The same minimal-clone contract for the NPC cascade. `relationships` is the
  * in-settlement edge list (a DIFFERENT bucket from the neighbour links), and it
- * is joined by display name even though every edge also carries npc1Id/npc2Id.
+ * is joined by display name even though every edge also carries its from/to ids.
  */
 const NPC_CASCADE_BUCKETS = Object.freeze([
   'npcs',
-  // The second home a character is stored in — see NPC_HOMES.
-  'factions',
   'relationships',
   'interSettlementRelationships',
   // RUNG1B-F7: the crisis cast names people (CRISIS_CAST_HOMES).
@@ -200,7 +208,13 @@ const CONFLICT_HOMES = Object.freeze(['conflicts[]', 'powerStructure.conflicts[]
 const PAIRWISE = 'powerStructure.factionRelationships[]';
 
 /**
- * THE TWO HOMES OF ONE NPC. A pipeline character is stored TWICE: once in
+ * THE ONE HOME OF ONE NPC (PEOPLE-5B, 2026-11-07, M-7: the grouping leaves the record). Until the
+ * people car a character was stored TWICE — `settlement.npcs` and the grouping's member copy
+ * `settlement.factions[].members[]` — and every cascade below walked both. A v2 record carries no
+ * grouping (settlementMigrations.js drops it), so the card has one home and the second walk is
+ * deleted. The history of the two-home bug, kept for the reader who meets an old save:
+ *
+ * A pipeline character was stored TWICE: once in
  * `settlement.npcs`, and once inside the NPC-grouping list as
  * `settlement.factions[].members[]`. At generation those are the SAME OBJECT —
  * power/factionGrouping.js pushes the very npc reference into `members` — so a
@@ -214,22 +228,38 @@ const PAIRWISE = 'powerStructure.factionRelationships[]';
  * declared ONCE here and applied at BOTH homes, so a field added for one can
  * never be forgotten at the other.
  */
-export const NPC_HOMES = Object.freeze(['npcs[]', 'factions[].members[]']);
+export const NPC_HOMES = Object.freeze(['npcs[]']);
 
 /**
  * Every faction-name-bearing field an NPC record carries. `list` marks a field
  * holding an ARRAY of names rather than one; `kind` is the declared surface kind
  * (exact-key rewrite vs whole-word prose substitution).
  *
- * @type {ReadonlyArray<{ parent: string | null, key: string, kind: 'key' | 'prose', list?: boolean, why: string }>}
+ * A list-of-records field (`each`) always names its parent list; only a single field may sit on the
+ * record itself (`parent: null`).
+ * @type {ReadonlyArray<({ parent: string, each: true } | { parent: string | null, each?: false })
+ *   & { key: string, kind: 'key' | 'prose', list?: boolean, when?: { key: string, equals: unknown }, why: string }>}
  */
 const NPC_FACTION_FIELDS = Object.freeze([
-  { parent: null, key: 'factionAffiliation', kind: 'key',
-    why: 'the display-name link every pipeline NPC carries to its faction' },
-  { parent: null, key: 'secondaryAffiliation', kind: 'key',
-    why: 'the second display-name link npcGenerator writes for a character with a criminal tie' },
-  { parent: null, key: 'linkedFactionIds', kind: 'key', list: true,
-    why: 'id-bearing seats store a durable id; legacy generated seats without ids store the canonical display key, which must follow the rename' },
+  // 2026-11-07 PEOPLE-1 CAST (R-P3): the card's powers — `memberships[]` holds one record per power the
+  // card's house backs, each naming the power by its display name; `each` marks a LIST OF RECORDS whose
+  // `key` is rewritten on every entry (the shim's two affiliation fields below are derived from these).
+  { parent: 'memberships', key: 'power', kind: 'key', each: true,
+    why: 'the people car\'s memberships: every power a representative stands in, by the power\'s name, with its rank there' },
+  // a MINTED face (the seat of R-P2, an `other` power's of R-P4) is the face of the POWER itself:
+  // `institution.key` holds the power's name (`when` kind === 'power'; a house-kind card's key is the
+  // house's roster name, owned by the institution ledger) and its title is built from the name.
+  // ALLEGIANCE-CAR1 (2026-11-08): the hidden allegiance names the criminal power it answers to by the power's name
+  { parent: 'allegiance', key: 'power', kind: 'key',
+    why: 'the hidden allegiance: the criminal power a card secretly answers to (domain/people/allegiance.js)' },
+  { parent: 'institution', key: 'key', kind: 'key', when: { key: 'kind', equals: 'power' },
+    why: 'a minted face\'s institution is the power it stands for, keyed by the power\'s name' },
+  { parent: 'institution', key: 'title', kind: 'prose',
+    why: 'a minted face\'s title is built from the power\'s name (people/mintTitles.js headOf: "the head of <power>")' },
+  { parent: null, key: 'title', kind: 'prose',
+    why: 'the card\'s title, the same string as institution.title (M-1b: the role is the title too, and `role` is declared below)' },
+  // PEOPLE-5B (M-7): `factionAffiliation`, `secondaryAffiliation`, `linkedFactionIds` and `factionGoal`
+  // LEFT this list — a v2 card's ONE key row for its powers is `memberships[].power` above.
   { parent: 'secret', key: 'what', kind: 'prose',
     why: 'the secret itself is faction-token prose (npcGenerator substitutes the faction token into it)' },
   { parent: 'secret', key: 'stakes', kind: 'prose',
@@ -246,40 +276,47 @@ const NPC_FACTION_FIELDS = Object.freeze([
   // rename, which is a different lane and is untouched here.
   { parent: null, key: 'role', kind: 'prose',
     why: 'the character\'s title is faction-token prose ("Thieves\' Guild Master"); leaving it stale renders a member chip that still names the dissolved faction' },
-  { parent: null, key: 'factionGoal', kind: 'prose',
-    why: 'the generated goal line names the faction whose position the character maintains' },
-  // ADDED 2026-09-30, the same latent class as role and factionGoal above: npcGenerator's
+  // ADDED 2026-09-30, the same latent class as role and the (retired) factionGoal above: npcGenerator's
   // succession-void goal ("Position themselves before {topFaction} moves first") has always
   // named a faction, and no denominator seed rolled it until the urban band's same-seed
-  // shift (ODQ §934.86) did. Cascading it is repair under the same ratified prose policy;
-  // goal.long never names a faction, so it is not declared.
+  // shift (ODQ §934.86) did. Cascading it is repair under the same ratified prose policy.
   { parent: 'goal', key: 'short', kind: 'prose',
     why: 'the succession-void goal names the faction the character means to move before' },
+  // ALLEGIANCE-CAR4 (2026-11-09): the goals rebuilt name the card's powers and their rivals in BOTH vantages (the RANK and
+  // POWER families), so goal.long joins goal.short under the same ratified prose policy; and a goal that targets a POWER
+  // stores the power's name as its keyed intent's target id (`kind === 'power'`), the simulation's join, so it is a KEY
+  // (a target of another kind holds a card id, a house key or a chain id, owned by their own ledgers).
+  { parent: 'goal', key: 'long', kind: 'prose',
+    why: 'the goal families name the card\'s power and its rival in the long goal as in the short' },
+  { parent: 'goal.intent.short.target', key: 'id', kind: 'key', when: { key: 'kind', equals: 'power' },
+    why: 'the keyed short goal\'s target, when it is a power, is the power\'s name (generators/people/goals.js)' },
+  { parent: 'goal.intent.long.target', key: 'id', kind: 'key', when: { key: 'kind', equals: 'power' },
+    why: 'the keyed long goal\'s target, when it is a power, is the power\'s name (generators/people/goals.js)' },
 ]);
 
 /**
  * The stored path of one NPC field under one of its two homes.
  * @param {string} home
- * @param {{ parent: string|null, key: string, list?: boolean }} field
+ * @param {{ parent: string|null, key: string, list?: boolean, each?: boolean }} field
  */
 function npcFieldPath(home, field) {
-  const owner = field.parent ? `${home}.${field.parent}` : home;
+  const owner = field.parent ? `${home}.${field.parent}${field.each ? '[]' : ''}` : home;
   return `${owner}.${field.key}${field.list ? '[]' : ''}`;
 }
 
 /**
  * The affiliation keys the MEMBERSHIP PREDICATE accepts that this cascade does
  * NOT rewrite, with the reason each is excluded. npcInFaction
- * (worldPulse/npcLadderState.js) resolves an NPC's faction through
- * `factionAffiliation | factionId | factionLink | faction | organizationId`,
- * first present wins; only the first is in NPC_FACTION_FIELDS. The other four are
+ * (worldPulse/npcLadderState.js, FPZ's under M-6) resolves an NPC's faction through
+ * a family of single-name keys, first present wins; a v2 card names its powers in
+ * `memberships[].power` alone (the cascade's one key row). The four below are
  * declared here so the divergence reads as a decision rather than an oversight.
  *
  * @type {ReadonlyArray<{ key: string, why: string }>}
  */
 const NPC_HANDLE_KEYS_NOT_CASCADED = Object.freeze([
   { key: 'factionId', why: 'an identity, not a label: a rename changes the label only (the same ruling as the roster id); no writer for it exists in src' },
-  { key: 'factionLink', why: 'derived read-model output (npcProfile.js mints it from factionAffiliation via factionIdFromName), not stored generator state, and it holds an id' },
+  { key: 'factionLink', why: 'derived read-model output (npcProfile.js mints it from the card\'s first power via factionIdFromName), not stored generator state, and it holds an id' },
   { key: 'organizationId', why: 'an identity the membership predicate accepts; no writer for it exists in src, and an id never follows a label' },
   { key: 'faction', why: 'a name-shaped alternate affiliation key the membership predicate accepts, written by no generator; widening the cascade to a key only imported or custom content could carry is a persistence-shape judgement, recorded as latent rather than taken here' },
 ]);
@@ -316,8 +353,6 @@ export const FACTION_RENAME_SURFACES = Object.freeze([
     why: `the ${category} defence copy of an institution record keeps the raising faction's exact marker` })),
   // RUNG1B-F7: a doubled-niche rival names the faction whose niche it contests (density law).
   { path: `${ROSTER}.contestsNiche`, kind: 'key', why: 'the exact name of the faction whose niche a doubled-niche rival contests; the contest layer finds the pair by it' },
-  { path: 'factions[].name', kind: 'key', why: 'the legacy top-level mirror the gallery rename surface renders' },
-  { path: 'factions[].powerFactionName', kind: 'key', why: 'the NPC grouping list back-link to its power faction' },
   // The relationship edge list stores each end's TITLE alongside its name, and that
   // title carries the faction token exactly as the NPC-home `role` does. Declared here
   // rather than in NPC_FACTION_FIELDS because these live on the edge, not under either
@@ -377,6 +412,8 @@ export const NON_CASCADED_SURFACES = Object.freeze([
   { path: 'campaign.wizardNews.entries[]', why: 'campaign state this writer never holds, and a byte-identity golden surface: rewriting it would be a declared golden shift' },
   { path: 'townScene manifest labels', why: 'derived per compile from the roster; the scene schema carries no district-to-faction identity at all' },
   { path: 'aiData', why: 'cascaded by the registered applyCosmeticRename operation instead' },
+  // ALLEGIANCE-CAR1 (2026-11-08): the hidden allegiance's receipt names the criminal power it answers to
+  { path: 'simulationTrace[].downstreamEffects[].target', why: 'the generation RECEIPT (domain/people/allegiance.js :: leaveAllegianceReceipts names the criminal power): a recorded statement of what the generator decided while the power still bore its old name, the same ruling as the institution ledger\'s receipt row and causes[].reason below' },
   { path: 'simulationTrace[].causes[].reason', why: 'the generation TRACE, a recorded statement of what the generator decided while the faction still bore its old name; rewriting it would falsify the receipt, the same ruling as previousGovernments. It is also not a live reference: the fingerprint extractors read the trace enums and drop the reason prose' },
   // RUNG1B-F7 (walker over 120 soak records): the governing body's faction is named after
   // the body for two forms ('Merchant oligarchy', 'Democratic assembly'), so the HOUSE of
@@ -384,6 +421,14 @@ export const NON_CASCADED_SURFACES = Object.freeze([
   // the institution ledger (src/domain/institutionRename.js), which declares the mirror
   // rows; renaming the faction must not silently rename the house.
   { path: 'institutions[].name', why: 'the house record\'s own name, owned by the institution ledger: it equals a faction name only where the power layer names the governing faction after its body' },
+  // 2026-11-07 PEOPLE-1 CAST: the card's catalogue FAMILY key (people/representatives.js) is the catalogue's
+  // identity of the house's family, spelled as the family's first-tier name; it equals a faction name only
+  // where the power layer names the governing faction after its body ('Merchant oligarchy'), as the row above.
+  { path: 'npcs[].institution.family', why: 'the catalogue family key of the face\'s house, owned by the catalogue (src/data/institutionalCatalog.js), never a faction handle' },
+  // the coherence battery's findings are the generation RECEIPT (design §22.3 item 1: history by path), as
+  // simulationTrace[].causes[].reason above: "seat_unfilled: nobody holds the seat of <power>" is what the
+  // battery judged at birth, under the name the power bore then.
+  { path: 'generationCoherenceReceipt.judgments[].findings[].detail', why: 'the battery\'s finding, a recorded judgment of the birth record; rewriting it would falsify the receipt' },
   { path: 'availableServices.legal[].institution', why: 'the house providing the service, owned by the institution ledger, for the reason the row above gives' },
   // RUNG1B-F7 unit 5 (the chair's ruling; soak1k-35 on the composed window db8ce5da): the same
   // collision on the crisis cast's levers, which the institution ledger cascades as a HOUSE handle.
@@ -419,7 +464,6 @@ export const NON_CASCADED_SURFACES = Object.freeze([
  */
 export const NPC_RENAME_SURFACES = Object.freeze([
   { path: `${NPC_HOMES[0]}.name`, kind: 'key', why: 'the character record\'s own display name at the canonical home' },
-  { path: `${NPC_HOMES[1]}.name`, kind: 'key', why: 'the grouping copy the dossier renders as a faction member chip; a separate object on every reloaded save' },
   { path: 'relationships[].npc1Name', kind: 'key', why: 'the first end of an NPC relationship edge, joined by display name' },
   { path: 'relationships[].npc2Name', kind: 'key', why: 'the second end of an NPC relationship edge, joined by display name' },
   { path: 'interSettlementRelationships[].npcName', kind: 'key', why: 'this settlement side of a neighbour NPC contact (the partner save holds the same person as partnerName)' },
@@ -450,8 +494,10 @@ export const NPC_RENAME_SURFACES = Object.freeze([
 export const NPC_NON_CASCADED_SURFACES = Object.freeze([
   { path: `${NPC_HOMES[0]}.secret.what`, why: 'the secret is generated prose that names the characters it implicates; prose policy for people is owner-gated (see above)' },
   { path: `${NPC_HOMES[0]}.secret.stakes`, why: 'the stakes sentence names who would pay to bury the secret; prose policy for people is owner-gated' },
-  { path: `${NPC_HOMES[1]}.secret.what`, why: 'the grouping copy of the same secret prose; it moves if and only if its twin does' },
-  { path: `${NPC_HOMES[1]}.secret.stakes`, why: 'the grouping copy of the same stakes prose; it moves if and only if its twin does' },
+  // ALLEGIANCE-CAR4 (2026-11-09): the goals rebuilt name the people a goal binds (the card above, the tie's other end, the
+  // handler, a pursuit's target); the simulation's join is the durable id in `goal.intent.*.target`, never the name.
+  { path: `${NPC_HOMES[0]}.goal.short`, why: 'the short goal is generated prose that names the people it binds (its durable join is goal.intent.short.target.id); prose policy for people is owner-gated' },
+  { path: `${NPC_HOMES[0]}.goal.long`, why: 'the long goal is generated prose that names the people it binds (its durable join is goal.intent.long.target.id); prose policy for people is owner-gated' },
   { path: 'relationships[].description', why: 'the generated relationship paragraph names both ends; prose policy for people is owner-gated' },
   { path: 'relationships[].tension', why: 'the generated tension line names both ends; prose policy for people is owner-gated' },
   { path: 'interSettlementRelationships[].description', why: 'the generated contact sentence names both people and the partner settlement; prose policy for people is owner-gated' },
@@ -626,10 +672,39 @@ function rewriteOwn(target, key, newName) {
 function rewriteProse(target, key, oldName, newName) {
   const current = target?.[key];
   if (typeof current !== 'string' || !current) return false;
-  const next = substituteWholeWord(current, oldName, newName);
+  const next = substituteName(current, oldName, newName);
   if (next === current) return false;
   target[key] = next;
   return true;
+}
+
+/** NAMES-1 (CN1): a sentence's head (its start, or after its stop and a space) and a word's end, as regex literals (the copy's voice count reads no '!') */
+const SENTENCE_HEAD = /(^|[.?\u0021…]["”')]?\s+)/u.source;
+const WORD_ENDS = /(?![\p{L}\p{N}\p{M}_])/u.source;
+
+/**
+ * THE NAME AND ITS PROSE FORM FOLLOW TOGETHER (POWERS-16; the chair's ruling (r2): a faction named in a sentence takes
+ * its prose form, from one leaf, display/powerSentenceName.js). A sentence written through the leaf holds the power's
+ * PROSE FORM, not its label ("The Guard" for "Military/Guard"), so a rename moves both: the label, and, where the leaf
+ * gives the old name a form of its own, that form to the new name's ("Stop The Guard from ..." -> "Stop Military Party
+ * from ...", the label close's twin where no guard stands). A name the leaf leaves as it is moves once.
+ * @param {string} text @param {string} oldName @param {string} newName @returns {string}
+ */
+function substituteName(text, oldName, newName) {
+  // NAMES-1 (the seventh chair's ruling CN1 of 2026-11-20): a sentence written through the leaf names the power WITH ITS
+  // ARTICLE ("the Guard" inside a sentence, "The Guard" at its head), so those move first, each to the new name's own
+  // article form ("Stop the Guard from ..." -> "Stop the Military Party from ..."); the older spellings follow as before
+  let next = text;
+  const bodyOld = powerNameAfterArticle(oldName);
+  const bodyNew = powerNameAfterArticle(newName);
+  if (bodyOld && bodyNew && bodyOld !== bodyNew) {
+    next = substituteWholeWord(next, `the ${bodyOld}`, `the ${bodyNew}`);
+    const atHead = new RegExp(`${SENTENCE_HEAD}The ${bodyOld.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}${WORD_ENDS}`, 'gu');
+    next = next.replace(atHead, (/** @type {string} */ _m, /** @type {string} */ lead) => `${lead}The ${bodyNew}`);
+  }
+  next = substituteWholeWord(next, oldName, newName);
+  const saidOld = powerSentenceName(oldName);
+  return saidOld && saidOld !== oldName ? substituteWholeWord(next, saidOld, powerSentenceName(newName)) : next;
 }
 
 /**
@@ -674,7 +749,7 @@ function rewriteProseList(target, key, oldName, newName) {
   for (let i = 0; i < list.length; i += 1) {
     const current = list[i];
     if (typeof current !== 'string' || !current) continue;
-    const next = substituteWholeWord(current, oldName, newName);
+    const next = substituteName(current, oldName, newName);
     if (next === current) continue;
     list[i] = next;
     moved = true;
@@ -698,8 +773,19 @@ function renameNpcRecord(npc, home, oldName, newName, mark) {
   for (const field of NPC_FACTION_FIELDS) {
     // A nested field's parent record must ALREADY exist; this module never
     // mints one, exactly as it never mints a missing name spelling.
-    const owner = field.parent ? npc[field.parent] : npc;
+    if (field.each) {
+      // a list of records: the key is rewritten on every entry that carries the old name
+      const entries = /** @type {unknown[] | null} */ (Array.isArray(npc[field.parent]) ? npc[field.parent] : null);
+      if (!entries) continue;
+      let movedAny = false;
+      for (const entry of entries) if (isRecord(entry) && rewriteKey(entry, field.key, oldName, newName)) movedAny = true;
+      mark(npcFieldPath(home, field), movedAny);
+      continue;
+    }
+    // a dotted parent ('goal.intent.short.target') walks existing records only, as a single one does
+    const owner = field.parent ? field.parent.split('.').reduce((/** @type {unknown} */ o, k) => (isRecord(o) ? o[k] : undefined), npc) : npc;
     if (!isRecord(owner)) continue;
+    if (field.when && owner[field.when.key] !== field.when.equals) continue;
     const moved = field.list
       ? rewriteNameList(owner, field.key, oldName, newName)
       : field.kind === 'key'
@@ -724,8 +810,8 @@ function factionLabel(record) {
 
 /**
  * Locate the faction record a rename addresses, using the STORE lane's
- * resolution: the canonical `powerStructure.factions` list first, the legacy
- * `settlement.factions` array only as a fallback for pre-pipeline saves.
+ * resolution: the canonical `powerStructure.factions` list — the ONLY faction roster
+ * of a v2 record (PEOPLE-5B, M-7: the grouping fallback is deleted).
  *
  * @param {unknown} settlement
  * @param {number} factionIndex
@@ -734,10 +820,8 @@ function factionLabel(record) {
 export function resolveFactionForRename(settlement, factionIndex) {
   if (!isRecord(settlement)) return null;
   const power = isRecord(settlement.powerStructure) ? settlement.powerStructure : null;
-  const canonical = listOf(power?.factions);
-  const legacy = listOf(settlement.factions);
-  const list = canonical && canonical.length ? canonical : legacy;
-  if (!list) return null;
+  const list = listOf(power?.factions);
+  if (!list || !list.length) return null;
   const record = list[factionIndex];
   if (!isRecord(record)) return null;
   const currentName = factionLabel(record);
@@ -797,6 +881,30 @@ function renameFactionFieldsOnLink(relationship, oldName, newName) {
 }
 
 /**
+ * POINT 124b K3: the kind a roster record's OLD name reads as, each verdict from its own home: the ruler kind and the ruling
+ * body off `label` (the government label for the governing power, which the ruler-kind home reads; else the name), the
+ * families off the name, the crisis face's rows off the name, and the archetype only where the category does not decide it.
+ * @param {Record<string, unknown>} record @param {unknown} label @param {string} oldName @param {boolean} governing
+ * @returns {import('./facts/powerKind.js').PowerKind}
+ */
+function kindOfRecordBefore(record, label, oldName, governing) {
+  return kindFromName(oldName, {
+    governing, // K3-2 (7): ruler, body and office on the governing power alone
+    label,
+    body: typeof label === 'string' && label.trim() !== '' ? ruledByBodyOfLabel(label) : null,
+    face: [...faceRowsOfName(oldName)],
+    archetype: categoryArchetypeOf(record) ? null : factionArchetype(record),
+    office: officeKeysOfForm(oldName), // K3-3: the office keys the old name held (officesOf reads them first)
+    // R2 (20:17 and 20:35 UTC): the seat's form, as verdicts, by the one writer (the old form and its government label)
+    form: formVerdicts(oldName, typeof label === 'string' && label.trim() !== '' ? label : oldName),
+    sovereign: SOVEREIGN_WORDS.test(oldName), // R2 (20:17 UTC): the sovereign's words in the old name, per power
+    // K3-2 (5)(6): the guild verdicts, by the ONE writer (READER 124b's stopper (1), the chair's ruling of 04:50 UTC on 2026-11-30)
+    dmGuild: GUILD_NAMED.test(oldName) || ((/** @type {string | null} */ (hallOld) => hallOld !== null && GUILD_NAMED.test(hallOld))(boughtHallOldNameOfCriminalRow(record))),
+    dmThievesGuild: THIEVES_GUILD_NAMED.test(oldName),
+  });
+}
+
+/**
  * Apply a faction rename across every in-settlement surface in
  * FACTION_RENAME_SURFACES.
  *
@@ -806,13 +914,19 @@ function renameFactionFieldsOnLink(relationship, oldName, newName) {
  * fight Immer's proxy or force a second deep clone on every rename. The
  * function never reaches outside the object it is handed.
  *
+ * THE STORED KIND (POINT 124b K3, the chair's ruling K3-2, A1 and A2): with `opts.storeKind`, each renamed record that
+ * holds no kind is given the kind its OLD name read as (`facts/powerKind.js`), written before any of its words move, never a
+ * name. Only the DM's action passes it (`store/settlementRenameHelpers.js :: renameFactionImpl`); the birth's own rename at
+ * close (`generators/power/factionLabelClose.js`) does not, so births carry no kind.
+ *
  * @param {unknown} settlement  the settlement draft to rewrite
  * @param {string} oldName  the faction's current display name
  * @param {string} newName  the new display name (already trimmed by the caller)
+ * @param {{ storeKind?: boolean }} [opts]
  * @returns {{ changed: boolean, touched: string[] }} `touched` names the
  *   surfaces that actually moved, for receipts and for the cascade pin.
  */
-export function applyFactionRenameToSettlement(settlement, oldName, newName) {
+export function applyFactionRenameToSettlement(settlement, oldName, newName, opts = {}) {
   /** @type {string[]} */
   const touched = [];
   if (!isRecord(settlement) || !oldName || !newName || oldName === newName) {
@@ -827,8 +941,26 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName) {
   // 1-2. The canonical roster record itself. Every entry whose current name
   // matches is renamed, not just the addressed index: a duplicate-named record
   // is a data defect, and leaving one behind would silently split the join.
+  const governing = opts.storeKind ? governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (settlement)) : null;
+  // THE TRANSFER's WORDINGS (POINT 124b; the chair's ruling of 22:39 UTC on 2026-11-29): the DM's rename re-writes the seat's form
+  // inside the transfer's own sentences ({form} slot only), old and new each by the slot's one formatter (seatTable.js ::
+  // formSlotOf): the old name as it was written (a table form, or an owner's name once renamed), the new as an owner's name
+  const renamedRow = (listOf(power?.factions) || []).find((r) => isRecord(r) && factionLabel(r) === oldName);
+  const formMove = opts.storeKind ? [formSlotOf(oldName, isRecord(renamedRow) && 'kind' in renamedRow), formSlotOf(newName, true)] : null;
+  /** @param {Record<string, unknown>} holder @param {string} key @returns {boolean} */
+  const moveForm = (holder, key) => {
+    if (!formMove) return false;
+    const next = rewriteTransferForm(holder[key], formMove[0], formMove[1]);
+    if (next === holder[key]) return false;
+    holder[key] = next;
+    return true;
+  };
   for (const record of listOf(power?.factions) || []) {
     if (!isRecord(record)) continue;
+    // K3: the kind as the old name reads it, taken before the blurb below moves (the archetype's name fallback reads it)
+    const kind = opts.storeKind && factionLabel(record) === oldName && !('kind' in record)
+      ? kindOfRecordBefore(record, record === governing ? power?.government : oldName, oldName, record === governing)
+      : null;
     // THE BLURB IS REWRITTEN ON EVERY RECORD, not only the renamed one. A
     // rival's description routinely names the faction it is rival TO, and
     // scoping the prose to the matching record left every one of those stale on
@@ -847,6 +979,7 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName) {
     // faction would be a persistence-shape change for no reader's benefit.
     mark(`${ROSTER}.faction`, rewriteOwn(record, 'faction', newName));
     mark(`${ROSTER}.name`, rewriteOwn(record, 'name', newName));
+    if (kind) record.kind = kind;
   }
 
   // 3-4. The governing seat and the government TYPE. governingName must always
@@ -856,6 +989,7 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName) {
   if (power) {
     mark('powerStructure.governingName', rewriteKey(power, 'governingName', oldName, newName));
     mark('powerStructure.government', rewriteKey(power, 'government', oldName, newName));
+    mark('powerStructure.recentConflict', moveForm(power, 'recentConflict'));
     mark('powerStructure.recentConflict', rewriteProse(power, 'recentConflict', oldName, newName));
   }
 
@@ -873,6 +1007,7 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName) {
       }
       mark(`${PAIRWISE}.pair[]`, pairMoved);
     }
+    mark(`${PAIRWISE}.narrative`, moveForm(relationship, 'narrative'));
     mark(`${PAIRWISE}.narrative`, rewriteProse(relationship, 'narrative', oldName, newName));
     mark(`${PAIRWISE}.dmNote`, rewriteProse(relationship, 'dmNote', oldName, newName));
   }
@@ -904,23 +1039,6 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName) {
     for (const institution of listOf(defense?.[category]) || []) {
       if (!isRecord(institution)) continue;
       mark(`defenseProfile.institutions.${category}[].factionSource`, rewriteKey(institution, 'factionSource', oldName, newName));
-    }
-  }
-
-  // 8-9. The legacy top-level mirror. This is a DIFFERENT record type (the NPC
-  // grouping list): `.name` is its own label and `.powerFactionName` is its
-  // back-link to the power faction, so both are checked independently.
-  for (const group of listOf(settlement.factions) || []) {
-    if (!isRecord(group)) continue;
-    mark('factions[].name', rewriteKey(group, 'name', oldName, newName));
-    mark('factions[].powerFactionName', rewriteKey(group, 'powerFactionName', oldName, newName));
-    // The group's MEMBERS are NPC records — the second home (see NPC_HOMES).
-    // On a live settlement these are the same objects the npcs[] walk above
-    // already healed and every rewrite here is a no-op; on a settlement that
-    // has been saved and reloaded they are separate copies, and this walk is
-    // the only thing that moves them.
-    for (const member of listOf(group.members) || []) {
-      renameNpcRecord(member, NPC_HOMES[1], oldName, newName, mark);
     }
   }
 
@@ -1117,17 +1235,6 @@ export function applyNpcRenameToSettlement(settlement, oldName, newName) {
   for (const npc of listOf(settlement.npcs) || []) {
     if (!isRecord(npc)) continue;
     mark(`${NPC_HOMES[0]}.name`, rewriteKey(npc, 'name', oldName, newName));
-  }
-
-  // 2. The grouping home. On a live settlement these ARE the objects above and
-  // every rewrite here is a no-op; on a reloaded save they are separate copies,
-  // and this walk is the only thing that moves them.
-  for (const group of listOf(settlement.factions) || []) {
-    if (!isRecord(group)) continue;
-    for (const member of listOf(group.members) || []) {
-      if (!isRecord(member)) continue;
-      mark(`${NPC_HOMES[1]}.name`, rewriteKey(member, 'name', oldName, newName));
-    }
   }
 
   // 3. The in-settlement relationship edges. Both ends are display names: miss

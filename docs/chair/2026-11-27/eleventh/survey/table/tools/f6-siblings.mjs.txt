@@ -1,0 +1,19 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+const R = '/home/user/settlement-engine/src';
+const { generateSettlementPipeline } = await import(R + '/generators/generateSettlementPipeline.js');
+const { birthConfig, loadGenerationLawPayloads } = await import(R + '/domain/density/densityCreateBoundary.js');
+const { withPresumptionLedger } = await import(R + '/domain/facts/presumptionLedger.js');
+const { deskFactsOf } = await import(R + '/domain/facts/factsAnswered.js');
+const { economyDeskRead } = await import(R + '/components/new/economyDeskRead.js');
+const { defenseDeskRead } = await import(R + '/components/new/defenseDeskRead.js');
+await loadGenerationLawPayloads();
+const plan = JSON.parse(readFileSync('/tmp/claude-0/f6/plan.json', 'utf8'));
+const tally = {};
+for (const row of plan) {
+  const town = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+  const f = deskFactsOf(town); if (!f.nothingLaidBy) continue;
+  const led = withPresumptionLedger(() => { economyDeskRead(town); defenseDeskRead(town); }).ledger.filter((n) => n.drawKind === 'K');
+  for (const n of led) { const k = `${row.corpus} ${n.pool}#${n.lineId}`; tally[k] = (tally[k] || 0) + 1; }
+}
+writeFileSync('/tmp/claude-0/f6/nlb-draws.json', JSON.stringify(tally));
+console.log('done');

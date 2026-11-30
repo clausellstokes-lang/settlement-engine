@@ -54,6 +54,12 @@ import { normalizeSettlement } from '../domain/normalizeSettlement.js';
 // keeps the first-paint closure that tests/build/vendorPdfLazy.test.js prices untouched —
 // this module is only ever reached by dynamic import().
 import { buildPrintProse } from '../domain/display/stateProse/printProse.js';
+// THE CARDS' QUOTES (S-G1, G1-5), the same: the voices' plan and its lines load with this module (itself reached only by
+// dynamic import, so never on the first paint: tests/build/voicesLinesLazy.test.js), and the worker gets strings.
+import { printedQuotesOf } from '../domain/voices/voicePlan.js';
+import { printRecordOf } from '../domain/display/printRecord.js'; // SURVEY S-A-2
+import { governanceStressTypesOf } from '../domain/display/governanceAccount.js';
+import { resolvePrimaryStress } from '../generators/stressPriority.js';
 import { slugify } from '../kernel/slugify.js';
 import { track, EVENTS } from '../lib/analytics.js';
 import { captureFingerprint } from '../lib/researchCapture.js';
@@ -277,6 +283,9 @@ export async function generateSettlementPDF(settlement, options = {}) {
     // Both default to null ⇒ wall clock, exactly as before.
     now = null,
     creationDate = null,
+    // ONE PLAN ON EVERY LIVE SURFACE (S-G1 V-4 (F), R3-6): the store's `customContent.traditions` the screen plans with;
+    // the FROZEN card never passes it (AUDIT-2.2: the stored record alone). Null ⇒ the born traditions alone.
+    customTraditions = null,
   } = options;
 
   const startedAt = Date.now();
@@ -286,7 +295,19 @@ export async function generateSettlementPDF(settlement, options = {}) {
   // means every PDF chapter can rely on the canonical contract without
   // each section adding its own defensive guards. It also keeps the props
   // posted to the worker plain, structured-cloneable data.
-  const normalizedSettlement = normalizeSettlement(settlement);
+  // SURVEY S-A-2: the stored lines re-answered on the final record HERE, on the caller's thread (display/printRecord.js),
+  // so the worker is handed the gated record and carries no table.
+  const normalizedSettlement = printRecordOf(normalizeSettlement(settlement), { audience: 'owner' });
+
+  // ⭐ THE CARDS' QUOTES, BUILT HERE AND NOT IN THE DOCUMENT (S-G1; the chair's G1-5: the PDF worker carries no lines),
+  // as `stateProse` is: the plan runs on THIS thread and the worker is handed the quotes it prints as plain strings,
+  // never a liar's line. A plan that throws prints no quote; the export itself never fails for it.
+  let voiceQuotes;
+  try {
+    voiceQuotes = printedQuotesOf(normalizedSettlement, { customTraditions });
+  } catch {
+    voiceQuotes = null;
+  }
 
   const props = {
     settlement: normalizedSettlement,
@@ -311,6 +332,9 @@ export async function generateSettlementPDF(settlement, options = {}) {
     // lenses (DS-STR-2's lifecycle and origin) fall silent, which is what an unplayed world
     // honestly is. Plain strings only, so the worker's structured clone is untouched and the
     // main-thread fallback receives the identical props object.
+    // The governance paragraph's primary stress, ranked here (src/pdf may not reach the generators' ranking).
+    primaryStress: resolvePrimaryStress(governanceStressTypesOf(normalizedSettlement)),
+    voiceQuotes,
     stateProse: buildPrintProse(normalizedSettlement, {
       worldState: campaign?.worldState || null,
       // The premium faith seam, so the builder withholds the two deity-naming positions on a

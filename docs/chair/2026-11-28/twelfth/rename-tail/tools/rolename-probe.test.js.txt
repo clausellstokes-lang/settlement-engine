@@ -1,0 +1,15 @@
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+it('role in name', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  let towns = 0, people = 0; const ex = [];
+  for (const row of plan) {
+    const b = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const hits = (b.npcs || []).filter((n) => /\(.+\)/.test(String(n?.name || '')));
+    if (hits.length) { towns += 1; people += hits.length; if (ex.length < 5) ex.push(`${row.seed}: ${hits.map((h) => `${h.name} [title: ${h.title || ''}]`).join('; ')}`.slice(0, 220)); }
+  }
+  appendFileSync(process.env.OUT, `${JSON.stringify({ towns, people, ex })}\n`);
+}, 7_000_000);

@@ -101,11 +101,30 @@ import {
   RETIRED_ADVISORY_LOCKFILE_BASELINE_SCHEMA,
   RETIRED_FED_WORLD_BASELINE_SCHEMA,
   RETIRED_WINDOW_RUNG1_BASELINE_SCHEMA,
+  RETIRED_TIER_COVERAGE_BASELINE_SCHEMA,
+  RETIRED_MIGRATION_DIRECTION_BASELINE_SCHEMA,
+  RETIRED_PEOPLE_CAST_BASELINE_SCHEMA,
+  RETIRED_PEOPLE_LANDING_BASELINE_SCHEMA,
+  RETIRED_CAR_MERGE_BASELINE_SCHEMA,
+  RETIRED_WAVE_W2_BASELINE_SCHEMA,
+  RETIRED_WAVE_FOOD_BASELINE_SCHEMA,
+  RETIRED_WAVE_VEIL_BASELINE_SCHEMA,
+  RETIRED_TRAIN_CAR1_BASELINE_SCHEMA,
+  RETIRED_TRAIN_CAR2_BASELINE_SCHEMA,
+  RETIRED_TRAIN_CAR3_BASELINE_SCHEMA,
+  RETIRED_TRAIN_CAR4_BASELINE_SCHEMA,
+  RETIRED_PUBLIC_PROSE_BASELINE_SCHEMA,
+  RETIRED_PLAYED_WORLDS_BASELINE_SCHEMA,
+  RETIRED_AGREE_TIER_SEED_BASELINE_SCHEMA,
+  RETIRED_CLOSE_ROUND_BASELINE_SCHEMA,
+  RETIRED_FINAL_PASS_BASELINE_SCHEMA,
+  RETIRED_LAST_CLOSE_BASELINE_SCHEMA,
+  RETIRED_FORTUNE_MERITS_BASELINE_SCHEMA,
   RETIRED_EXACT_BASELINE_SCHEMA,
   RETIRED_FILTERED_LEAF_BASELINE_SCHEMA,
   RETIRED_SURFACE_FILTERED_LEAF_BASELINE_SCHEMA,
   RETIRED_UNFILTERED_LEAF_BASELINE_SCHEMA,
-  validateSchema28Baseline,
+  validateSchema47Baseline,
 } from './lib/observed-shape-baseline.mjs';
 import {
   parseExactFlags,
@@ -220,7 +239,95 @@ const BASELINE = join(ROOT, 'scripts/.observed-shape-readers-baseline.json');
  *     cut) left producer 2's pulse no tier candidate, so the corpus builder gains producer 2b
  *     (its own one-save pulse over `osr-tier-14`, a town generated over the city cut; a bounded
  *     view of its tier candidates, roots only) and the seven eroded identities are observed again.
- *     Verdict-only like 25: it moves NO row. THE LIVE AUTHORITY.
+ *     Verdict-only like 25: it moves NO row (RETIRED).
+ * 29 = schema 28's topology, tag law, corpus and register, re-governed to THE MIGRATION-DIRECTION
+ *     DECLARATION (the chair's ruling of 2026-11-07 03:55 UTC, ODQ §934.105, on lane WIRING-W0):
+ *     ONE declaration of the fifth class, `migrationDirection on config` (writer
+ *     generators/steps/stressConfirmPass.js; no corpus world draws a `mass_migration`, so the
+ *     projection's writer never runs in the corpus); the roster 13 -> 14, the bank 76/50 -> 77/51,
+ *     and the one new row (src/domain/migrationDirection.js x1) admitted TAGGED (RETIRED).
+ * 30 = schema 29's topology, tag law, roster and corpus definition, re-governed to THE PEOPLE CAR'S
+ *     CAST (the owner's charter, ODQ §934.105; lane PEOPLE-1 CAST, 2026-11-07): one face per
+ *     face-bearing house, house-keyed ids, `institution`/`title`/`memberships`, a rank-placed
+ *     `importance`; the corpus's year over the new cast admits 19 ordinary rows with
+ *     attribution and 0 go; nothing declared, the bank 77/51 (RETIRED).
+ * 31 = schema 30's topology, tag law, roster and corpus definition, re-governed to THE PEOPLE CAR'S
+ *     LANDING (ODQ §934.105; the landing seat PEOPLE-LAND, 2026-11-07): the NPC grouping and the
+ *     per-NPC faction fields leave the record at the v2 boundary (M-2, M-7). A NEW GENESIS from a
+ *     restored consistent schema-30 predecessor (8dd30106b's bytes; MERGE-234's textual merge at
+ *     c7d552370 fails the history walk). 90 new rows ADMITTED with attribution by lane cause, 9 go,
+ *     2 decrease; the migration's v1 reads one review class; nothing declared, the bank 77/51
+ *     (RETIRED).
+ * 32 = schema 31's topology, tag law, roster and corpus definition, re-governed to MERGE-CAR: the
+ *     people car merged into the integration branch over the rung-2 landing (the chair's brief,
+ *     2026-11-08): the car's genesis at 31 STANDS and the integration side's schema-30 reads (R2's
+ *     census readers) are admitted by cause. 15 new rows ADMITTED with attribution, 12 go; nothing
+ *     declared, the bank 76/50 (RETIRED).
+ * 33 = schema 32's topology, tag law, roster and corpus definition, re-governed to MERGE-WAVE at the
+ *     W2 DEF merge (82a4e2856; the chair's ruling, 2026-11-08: one rung per cause): ONE new row
+ *     ADMITTED with attribution — `direction on stress` at migrationDirection.js, grounded by the W2
+ *     composition, its writer W0-1's draw; nothing goes, nothing declared, the bank 76/50 (RETIRED).
+ * 34 = schema 33's topology, tag law, roster and corpus definition, re-governed to MERGE-WAVE at the
+ *     FIX-FOOD-ISOLATION merge (one rung per cause): ONE new row ADMITTED with attribution —
+ *     `nearbyResourcesState on config` at foodGenerator.js, its own existing read observed on the
+ *     isolation receipt's call path; nothing goes, nothing declared, the bank 76/50 (RETIRED).
+ * 35 = schema 34's topology, tag law and roster, re-governed to MERGE-WAVE at the FIX-PUBLIC-VEIL merge
+ *     (the chair's option B: one rung, two causes, every row with one): the corpus gains producer 1b′
+ *     (the infiltrated topology; no row moves), and the veiled re-deal admits 4 `covert on impairments`
+ *     rows and retires 13; nothing declared, the bank 76/50 (RETIRED).
+ * 36 = schema 35's topology, tag law, roster and corpus definition, re-governed to MERGE-TRAIN at the
+ *     ALLEGIANCE-CAR1 merge (one rung, two causes, every row with one; the car's own 33 is the veil
+ *     merge 35 already minted, not re-minted): the hidden allegiance admits 11 rows, retires 17 and
+ *     raises 1; the J-19 re-deal admits 13; nothing declared, the bank 76/50 (RETIRED).
+ * 37 = schema 36's topology, tag law, roster and corpus definition, re-governed to MERGE-TRAIN at the
+ *     ALLEGIANCE-CAR2 merge (one rung, one cause): the guild's push (bbb1a4abc) re-deals the year and
+ *     retires 13 rows; nothing new, nothing declared, the bank 76/50 (RETIRED).
+ * 38 = schema 37's topology, tag law, roster and corpus definition, re-governed to MERGE-TRAIN at the
+ *     ALLEGIANCE-CAR3 merge (one rung, two causes, every row with one): the dial e9070d614 re-deals the
+ *     year, admitting 13 rows and retiring 5; the bought watch a63effa93 retires 1; nothing declared, the
+ *     bank 76/50 (RETIRED).
+ * 39 = schema 38's topology, tag law, roster and corpus definition, re-governed to MERGE-TRAIN at the
+ *     ALLEGIANCE-CAR4 merge (one rung, two causes, every row with one and its class): the goals rebuilt
+ *     (03ff59084) admit 7, repair 4 and lose 16 to UNCURED INSTRUMENT EROSION (recorded as such); the
+ *     fingerprint re-based (0a18ff311) admits 1; nothing declared, the bank 76/50 (RETIRED).
+ * 40 = schema 39's topology, tag law and corpus definition, re-governed to THE PUBLIC PROSE WRITER'S
+ *     ADMISSION (lane SW-B7b PROJECTION, the chair's grant of 2026-11-09 13:5x): ONE declaration of the
+ *     save-time-writer class, `publicProse on settlement` (writer lib/saves.js; the corpus never runs the
+ *     save path); the roster 14 -> 15, the bank 76/50 -> 77/51, and the one new row
+ *     (src/domain/display/publicProse.js x1) admitted TAGGED (RETIRED).
+ * 41 = schema 40's topology, tag law and corpus definition, re-governed to THE PLAYED-WORLDS WRITER'S
+ *     ADMISSION (STYLE-2-MERGE closing act 5, the chair's FINAL RULING of 2026-11-09 21:2x): a NEW writer
+ *     class, `played-worlds-writer` (a writer that runs only in campaign time and is dormant in the birth
+ *     corpus), and its first declaration, `outcome on outcome` (writer worldPulse/convergence.js, the minted
+ *     proposal behind interventionActive); the roster 15 -> 16, the bank 77/51 -> 78/52, and the one row
+ *     (src/domain/display/newsBody.js x1) TAGGED (RETIRED).
+ * 42 = schema 41's topology, tag law, roster and bank (78/52), re-governed to THE AGREEMENT LANE'S TIER SEED
+ *     (STYLE-2-MERGE point 47, the chair's ruling on STOP 47a): COHERENCE-AGREE moved osr-tier-14's town out
+ *     of the overlap; producer 2b's seed re-searched by its own rule to osr-tier-19 (RETIRED).
+ * 43 = schema 42's topology, tag law, roster and bank, re-governed to THE CLOSE OF THE ROUND OF 2026-11-14/15
+ *     (the chair's ruling OR2 of 2026-11-15; the chair's record 456): one rung, the round's causes, every row
+ *     with one and its class: the lawful shrinks retire with cause, the rows the detector lost while their reads
+ *     still stand are recorded as UNCURED INSTRUMENT EROSION, the round's new reads are admitted by cause with
+ *     class and lane; nothing declared, the bank 78/52 (RETIRED).
+ * 44 = schema 43's topology, tag law, roster and bank, re-governed to THE CLOSE'S FINAL PASS (the chair's ruling OR2 of 2026-11-15, its law carried to the FINAL PASS at f76fe38fd): the quick
+ *     guide's culture fallback retires as a lawful shrink (WR2, d8b08402f); the liveness predicate's
+ *     `_worldPulseInactive` read is recorded as UNCURED INSTRUMENT EROSION (SR5, 9cade66ce); the bank 78/52 (RETIRED).
+ * 45 = schema 44's topology, tag law, roster and bank, re-governed to THE LAST CLOSE (the chair's ruling CL26 of 2026-11-18, carried from the first close; the owner's word "Yes to both", 2026-11-18 about 19:07 UTC): the
+ *     rounds' eleven new reads since the last freeze (e56e112e2) are admitted by cause with class and landing (the W
+ *     and C identities of CL20's table and FAULTS-PEOPLE's `name on factions`); nothing declared, nothing gone; the
+ *     bank 78/52 (RETIRED).
+ * 46 = schema 45's topology, tag law and corpus definition, re-governed to THE FORTUNE MERITS WRITER'S
+ *     ADMISSION (the chair's ruling of 22:18 UTC 2026-11-20 on the fortune lane; FORTUNE U5a-CURE item 2, route B): ONE declaration
+ *     of the conditional-generator-branch class, `merits on breakdown` (writer fortune/fortuneMerits.js, which
+ *     writes the key only under the fortune law, `_fortuneLawVersion: 2`, which the corpus's CONFIGS never
+ *     carry); the roster 16 -> 17, the bank 78/52 -> 79/53, and the one new row
+ *     (src/domain/fortune/fortuneMerits.js x1) admitted TAGGED (RETIRED).
+ * 47 = schema 46's topology, tag law and corpus definition, re-governed to THE RENAME TAIL's TWO SAVE-TIME WRITERS (point
+ *     124c; the twelfth chair's rulings of 21:28 and 21:33 UTC on 2026-11-29): TWO declarations of the save-time-writer
+ *     class, `nameSetByOwner on settlement` (writer townRename.js :: renameTownInRecord, the owner's rename mark) and
+ *     `type on eventLog` (writer store/settlementRenameHelpers.js, the canon chronicle's flavor rows); the roster 17 -> 19,
+ *     the bank 79/53 -> 85/58: the two new rows (src/domain/townRename.js x1 each) and the identity's three ordinary rows
+ *     admitted TAGGED. THE LIVE AUTHORITY.
  * ⚠ THIS LIST WENT STALE FOR EIGHT RUNGS — it marked 10 as "THE LIVE AUTHORITY" while
  *   the number stood at 18 — so it is filled in here rather than extended by one. Each
  *   rung's full rationale lives beside its own target constant in
@@ -244,6 +351,25 @@ export {
   RETIRED_ADVISORY_LOCKFILE_BASELINE_SCHEMA,
   RETIRED_FED_WORLD_BASELINE_SCHEMA,
   RETIRED_WINDOW_RUNG1_BASELINE_SCHEMA,
+  RETIRED_TIER_COVERAGE_BASELINE_SCHEMA,
+  RETIRED_MIGRATION_DIRECTION_BASELINE_SCHEMA,
+  RETIRED_PEOPLE_CAST_BASELINE_SCHEMA,
+  RETIRED_PEOPLE_LANDING_BASELINE_SCHEMA,
+  RETIRED_CAR_MERGE_BASELINE_SCHEMA,
+  RETIRED_WAVE_W2_BASELINE_SCHEMA,
+  RETIRED_WAVE_FOOD_BASELINE_SCHEMA,
+  RETIRED_WAVE_VEIL_BASELINE_SCHEMA,
+  RETIRED_TRAIN_CAR1_BASELINE_SCHEMA,
+  RETIRED_TRAIN_CAR2_BASELINE_SCHEMA,
+  RETIRED_TRAIN_CAR3_BASELINE_SCHEMA,
+  RETIRED_TRAIN_CAR4_BASELINE_SCHEMA,
+  RETIRED_PUBLIC_PROSE_BASELINE_SCHEMA,
+  RETIRED_PLAYED_WORLDS_BASELINE_SCHEMA,
+  RETIRED_AGREE_TIER_SEED_BASELINE_SCHEMA,
+  RETIRED_CLOSE_ROUND_BASELINE_SCHEMA,
+  RETIRED_FINAL_PASS_BASELINE_SCHEMA,
+  RETIRED_LAST_CLOSE_BASELINE_SCHEMA,
+  RETIRED_FORTUNE_MERITS_BASELINE_SCHEMA,
   RETIRED_EXACT_BASELINE_SCHEMA, RETIRED_FILTERED_LEAF_BASELINE_SCHEMA,
   RETIRED_SURFACE_FILTERED_LEAF_BASELINE_SCHEMA,
   RETIRED_UNFILTERED_LEAF_BASELINE_SCHEMA,
@@ -1418,6 +1544,118 @@ export const EXPLAINED_WRITER_EXEMPTIONS = Object.freeze([
       + ' crisis the temporary person serves, on the vacant-lever branch the corpus never'
       + ' takes; read twice by crisisLifecycle.js, which drops the person when its crises end.',
   }),
+  // ⭐⭐ THE SCHEMA-29 RUNG'S ONE DECLARATION — the migration direction's config projection (lane
+  // WIRING-W0, R-W7 (e); docs/WIRING_W0_2026-11-07.md), under the chair's ruling of 2026-11-07
+  // 03:55 UTC (ODQ §934.105). The FIFTH class, the `isCriminal` and crisis-cast precedent: the
+  // corpus RUNS stressConfirmPass and still never sees the key, because the projection is stamped
+  // only when a `mass_migration` entry survives the confirm pass, and MEASURED at 4f7ac80a9 no
+  // corpus world draws one — the read has no observed writer by construction, not by defect.
+  // ⚠ GATE 0 WAS BLIND TO THE WRITER AS FIRST SPELLED (`effectiveConfig.migrationDirection = …`,
+  // the member assignment that kept `_userEdits on stress` ordinary at schema 27), so the writer
+  // was re-spelled, behaviour-identical, as `Object.assign(effectiveConfig, { migrationDirection })`
+  // and the probe now sees the real write (shorthand). Gate 1 is a triage obligation only: one
+  // commit (343bd4eec) touches `migrationDirection:` in src/ — narrativeGenerator.js's context
+  // literal, the same lane's — so an authored-input story is not refuted, and none is claimed.
+  Object.freeze({
+    identity: 'migrationDirection on config',
+    mechanism: 'conditional-generator-branch',
+    writer: 'src/generators/steps/stressConfirmPass.js',
+    ruling: 'WIRING-W0 — the chair\'s ruling of 2026-11-07 03:55 UTC (ODQ §934.105)',
+    why: 'The confirm pass stamps the config projection (from stress[].direction, written at the'
+      + ' draw) only when a mass_migration entry survives; no corpus world draws a mass_migration,'
+      + ' so the writer never runs in the corpus and the read has no observed writer by'
+      + ' construction, not by defect. Read once by src/domain/migrationDirection.js.',
+  }),
+  // ⭐⭐ THE SCHEMA-40 RUNG'S ONE DECLARATION — the public prose projection (lane SW-B7b PROJECTION,
+  // STYLE-RULINGS-2 B10(a); docs/chair/2026-11-09/STYLE-2-PROJECTION-2026-11-09.md §6.4 STOP 2 and §7),
+  // under the chair's grant of 2026-11-09 13:5x. The save-time-writer class, the `decrees on settlement`
+  // precedent: the cloud row builder stamps `data.publicProse` (the owner's player-view desk text,
+  // composed owner-side) on every save, and the corpus executes generation alone, so no generated world
+  // can carry the key. Gate 0 reads the write in saves.js :: withPublicProse, an object-literal key.
+  Object.freeze({
+    identity: 'publicProse on settlement',
+    mechanism: 'save-time-writer',
+    writer: 'src/lib/saves.js',
+    ruling: 'SW-B7b PROJECTION — the chair\'s grant of 2026-11-09 13:5x (STYLE-RULINGS-2 B10(a))',
+    why: 'The cloud row builder stamps the public prose projection onto the record at every save'
+      + ' (withPublicProse, inside mutationRow and supabaseSave), so the shared page can print the'
+      + ' owner\'s drawn desk text without the seed; the corpus runs generation and never the save'
+      + ' path, so the read has no observed writer by construction. Read once by'
+      + ' src/domain/display/publicProse.js :: publicProseOf.',
+  }),
+  // ⭐⭐ THE SCHEMA-41 RUNG'S ONE DECLARATION, AND THE FIRST OF A NEW CLASS — the played-worlds writer
+  // (STYLE-2-MERGE closing act 5; docs/INTEGRATION_STYLE_2_2026-11-09.md §3, the OSR table, and §2d act 5),
+  // under the chair's FINAL RULING of 2026-11-09 21:2x: "a TRUE schema change, admitted by the ONE rung at
+  // the final tip." SW-11's src/domain/display/newsBody.js :: itemSettlementIds reads
+  // `item.outcome?.affectedSettlementIds` (969077590, point 12); its writer is convergence.js's minted
+  // proposal record, which carries the outcome it was minted from (`mintedProposals.push({ … outcome, … })`)
+  // and is minted only behind interventionActive, in campaign time. The ruled remedies before it were
+  // measured and closed: the detector cure (20:5x) does not apply to a byte-frozen reader scanner, and the
+  // virtual-dormant door (21:0x) is shape-scoped (an `outcome = {` / `outcome: {` literal), which a push
+  // literal is not. Gate-0 evidence: the shorthand spelling probe (`outcome,` in the push literal).
+  Object.freeze({
+    identity: 'outcome on outcome',
+    mechanism: 'played-worlds-writer',
+    writer: 'src/domain/worldPulse/convergence.js',
+    ruling: 'STYLE-2-MERGE closing act 5 — the chair\'s FINAL RULING of 2026-11-09 21:2x (a TRUE schema change, admitted by the ONE rung at the final tip)',
+    why: 'A reader bound to the walked outcome shape; the writer a proposal record minted behind'
+      + ' interventionActive; chair ruling 21:2x. convergence.js mints the proposal, carrying its outcome,'
+      + ' only in campaign time, so the birth corpus never observes the write. Read once by'
+      + ' src/domain/display/newsBody.js :: itemSettlementIds (item.outcome?.affectedSettlementIds).',
+  }),
+  // ⭐⭐ THE SCHEMA-46 RUNG'S ONE DECLARATION — the fortune merits (FORTUNE U5a-CURE item 2, route B), under
+  // the chair's ruling of 22:18 UTC 2026-11-20 on the fortune lane (route B confirmed at 22:21 UTC). The FIFTH class (`conditional-generator-branch`, the `isCriminal` and
+  // `migrationDirection` precedent): the corpus RUNS the assembly step whose tail calls settleMeritsOfRule, and still
+  // never sees the key, because fortuneMerits.js :: meritedLegitimacy writes `breakdown.merits` only under the fortune
+  // law (`_fortuneLawVersion: 2`), and the corpus builder's Producer 1 births CONFIGS that carry no marker, so law 1,
+  // which writes no byte (FS5). The read is fortuneMerits.js's own `breakdown?.merits` (baseScoreOf). Route (A), a
+  // corpus writer, is impossible while the law is dark. Gate 0 reads the write as the object-literal key
+  // `merits: added`. ⭐ THE ROW IS TEMPORARY BY RULING: once the laws are lit by default, the corpus should observe
+  // lit births (one governed migration adding lit configs to the corpus's matrix) and this row is retired.
+  Object.freeze({
+    identity: 'merits on breakdown',
+    mechanism: 'conditional-generator-branch',
+    writer: 'src/domain/fortune/fortuneMerits.js',
+    ruling: 'the chair\'s ruling of 22:18 UTC 2026-11-20 on the fortune lane',
+    why: 'Every corpus birth is law 1 (CONFIGS carry no _fortuneLawVersion), so the law-2 write never runs.'
+      + ' Once the laws are lit by default, the corpus should observe lit births (one governed migration adding lit'
+      + ' configs) and this row is retired.',
+  }),
+  // ⭐⭐ THE SCHEMA-47 RUNG'S TWO DECLARATIONS — the rename tail's two save-time writers (point 124c, lane
+  // stack-124c-rename-tail; READER 124c's findings (A) and (C)), under the twelfth chair's rulings of 21:28 and 21:33 UTC on
+  // 2026-11-29. The save-time-writer class, the `decrees on settlement` precedent: both keys are written by a DM's act on a
+  // SAVED town (a rename; a canon chronicle line), and the corpus executes generation and the domain pulse alone, never the
+  // store, so no generated world can carry either.
+  // ⚠ `type on eventLog` ALREADY STOOD AS ORDINARY DEBT in three files (NarrativeArchivePanel.jsx x1, dossier/chronicleFeed.js
+  // x2, events/mutate.js x1). Declaring an identity tags every row of it (`assertExplainedWriterRowTags`), so those four
+  // reads move into the bank with the new one. Priced, not discovered (the chair, 22:3x): they read the SAME rows' `type`,
+  // written by the same file (renameSettlementImpl's RENAME_SETTLEMENT, recordCanonFlavorEntryImpl's flavor types), the
+  // schema-23 posture rather than rungs 21/22's refusal.
+  Object.freeze({
+    identity: 'nameSetByOwner on settlement',
+    mechanism: 'save-time-writer',
+    writer: 'src/domain/townRename.js',
+    ruling: 'point 124c (C) — the twelfth chair\'s rulings of 21:20 and 21:28 UTC on 2026-11-29',
+    why: 'The owner\'s rename mark, written by renameTownInRecord (the object-literal key) on every town rename a DM makes'
+      + ' (the saved row, the open record, the unsaved draft, the Library\'s detail copy) and on nothing else: no birth and no'
+      + ' tick writes it. The corpus executes generation and never a rename, so the read has no observed writer by'
+      + ' construction. Read once by townRename.js :: ownerSetNameOf.',
+  }),
+  Object.freeze({
+    identity: 'type on eventLog',
+    mechanism: 'save-time-writer',
+    writer: 'src/store/settlementRenameHelpers.js',
+    // the eventLog bank names ONE ruling (the sentinel's pin): the M9 eventLog precedent this row is admitted under; the
+    // rung's own authority, the twelfth chair's ruling of 21:33 UTC on 2026-11-29 (point 124c (A)), is named in `why`
+    ruling: 'CR-OSR-SCHEMA-9 / M9 — ODQ §346.1 Ruling-B eventLog precedent',
+    why: 'Point 124c (A), the twelfth chair\'s ruling of 21:33 UTC on 2026-11-29. The kind of a FLAT canon chronicle row.'
+      + ' THE COMPLETE WRITER SET (grep, 2026-11-29): this file\'s renameSettlementImpl (type: RENAME_SETTLEMENT) and'
+      + ' recordCanonFlavorEntryImpl (its type), and store/settlementSlice.js :: destroySavedSettlement (type:'
+      + ' DESTROY_SETTLEMENT, spread into the row); applyEvent\'s, the drain\'s and the regional graph\'s rows nest it'
+      + ' (event.type, sourceEvent.type). All are a DM\'s act on a saved canon town; the corpus runs no store, so its'
+      + ' eventLog is the world-state log, which has no such key. Read by townRename.js :: renameTownInEventLog (every'
+      + ' rename record keeps its words), chronicleFeed.js, mutate.js and NarrativeArchivePanel.jsx.',
+  }),
 ]);
 
 /** The mechanisms an entry may claim. TOTAL positive predicate: an unlisted
@@ -1436,6 +1674,13 @@ const EXPLAINED_WRITER_MECHANISMS = Object.freeze([
   // ⚠ WHETHER THIS CLASS DESERVES ITS OWN TYPED DOOR (as virtual-dormant writers got) or
   // stays a one-off admission is TE-GUARDS-1's question, ruled explicitly NOT this lane's.
   'conditional-generator-branch',
+  // ⭐ THE SIXTH CLASS (the chair's FINAL RULING of 2026-11-09 21:2x, admitted by the schema-41 rung at the
+  // style wave's final tip). "played-worlds writer: a writer that runs only in campaign time and is dormant
+  // in the birth corpus." Distinct from the save-time writer (a store or save path the corpus never runs)
+  // and the conditional generator branch (a generator step the corpus runs without taking the branch): the
+  // writer is DOMAIN code the corpus executes, behind a gate the birth corpus does not light. An entry here
+  // must name the domain file that writes the key, and gate 0 proves the write is still there on every scan.
+  'played-worlds-writer',
 ]);
 
 export function assertExplainedWriterReason(reason, label = 'reason') {
@@ -1533,7 +1778,7 @@ export function assertExplainedWriterRowTags(
   baseline,
   entries = EXPLAINED_WRITER_EXEMPTIONS,
 ) {
-  validateSchema28Baseline(baseline);
+  validateSchema47Baseline(baseline);
   assertExplainedWriterExemptions(entries);
   const declarations = new Map(entries.map((entry) => [entry.identity, entry]));
   const genesis = baseline.frozenAtSha === baseline.migrationReview.subjectSha;
@@ -3014,7 +3259,7 @@ export function baselineOf({
       'untouched) brings both shapes back and creates nothing new. The crisis cast\'s temporary person',
       'is DECLARED (`temporary`, `temporaryKind`, `crisisIds on npcs`; the fifth class), and the',
       'window\'s other new and grown rows are ADMITTED as ordinary debt under attributed review notes.',
-      'SCHEMA 28 = schema 27\'s topology, tag law, thirteen-identity roster and register, ALL UNCHANGED,',
+      'SCHEMA 28 (RETIRED) held schema 27\'s topology, tag law, thirteen-identity roster and register, ALL UNCHANGED,',
       're-governed to THE TIER-CHANGE COVERAGE PASS (the chair\'s corpus-coverage ruling of 2026-11-06,',
       'the militia precedent). LANDING-7 lane B\'s R-B1 (2168ffdba) made the promotion window read the',
       'next tier\'s stamp cut; producer 2\'s populations never move within twelve intervals, so its pulse',
@@ -3024,7 +3269,97 @@ export function baselineOf({
       'own one-save pulse over `osr-tier-14`, a town generated over the city cut that the stamp law',
       'promotes at interval 5, entering roots only as a bounded view of its tier candidates. The live',
       'scan reproduces the schema-27 register: the reconciliation is EMPTY, so no row moves.',
-      'Of the thirteen declared bank entries TWELVE bank reads today; `isCriminal on incomeSources`',
+      'SCHEMA 29 (RETIRED) held schema 28\'s topology, tag law, corpus and register, re-governed to THE MIGRATION-',
+      'DIRECTION DECLARATION (the chair\'s ruling of 2026-11-07 03:55 UTC, ODQ §934.105, lane WIRING-W0).',
+      'R-W7 (e) declared a mass migration\'s direction once, on `stress[].direction`, and projects it onto',
+      'the resolved config in steps/stressConfirmPass.js for the readers that hold only the config; the',
+      'one guarded read of that projection (src/domain/migrationDirection.js) has no observed writer,',
+      'because no corpus world draws a `mass_migration`. The fifth class explains it: ONE declaration,',
+      '`migrationDirection on config`, the roster 13 -> 14; the one new row is admitted TAGGED.',
+      'SCHEMA 30 (RETIRED) held schema 29\'s topology, tag law, roster and corpus definition, re-governed to THE PEOPLE',
+      'CAR\'S CAST (the owner\'s charter, ODQ §934.105; lane PEOPLE-1 CAST, 2026-11-07): one face per',
+      'face-bearing house, house-keyed ids, `institution`, `title`, `memberships`, a rank-placed `importance`;',
+      'the named roster and the rung stamps retired from birth. The corpus\'s year over the new cast fires',
+      'different simulation branches, so 19 ordinary rows are ADMITTED with attribution (the schema-24',
+      'posture) and 0 go; nothing is declared and the bank holds at 77/51 (RETIRED).',
+      'SCHEMA 31 (RETIRED) held schema 30\'s topology, tag law, roster and corpus definition, re-governed to THE PEOPLE',
+      'CAR\'S LANDING (ODQ §934.105; the landing seat PEOPLE-LAND, 2026-11-07): the NPC grouping and the',
+      'per-NPC faction fields leave the record at the v2 boundary (M-2, M-7). A NEW GENESIS from a restored',
+      'consistent schema-30 predecessor; every new row ADMITTED with attribution by lane cause, the',
+      'migration\'s v1 reads one review class (v1-migration-reads); nothing is declared and the bank holds at 77/51 (RETIRED).',
+      'SCHEMA 32 (RETIRED) held schema 31\'s topology, tag law, roster and corpus definition, re-governed to MERGE-CAR: the',
+      'people car merged into the integration branch over the rung-2 landing. The car\'s genesis at 31 STANDS;',
+      'the integration side\'s schema-30 reads (R2\'s census readers) are ADMITTED at this rung by cause, the',
+      'rows they retired go with cause; nothing is declared and the bank is 76/50 (RETIRED).',
+      'SCHEMA 33 (RETIRED) held schema 32\'s topology, tag law, roster and corpus definition, re-governed to MERGE-WAVE at the',
+      'W2 DEF merge (one rung per cause): ONE row ADMITTED by cause, `direction on stress` at migrationDirection.js,',
+      'grounded to the `stress` shape by the W2 composition, its writer W0-1\'s draw (343bd4eec), which no corpus',
+      'seed reaches; nothing goes, nothing is declared and the bank is 76/50 (RETIRED).',
+      'SCHEMA 34 (RETIRED) held schema 33\'s topology, tag law, roster and corpus definition, re-governed to MERGE-WAVE at the',
+      'FIX-FOOD-ISOLATION merge (one rung per cause): ONE row ADMITTED by cause, `nearbyResourcesState on config` at',
+      'foodGenerator.js, its own existing read observed on the isolation receipt\'s call path; nothing goes,',
+      'nothing is declared and the bank is 76/50 (RETIRED).',
+      'SCHEMA 35 (RETIRED) held schema 34\'s topology, tag law and roster, re-governed to MERGE-WAVE at the FIX-PUBLIC-VEIL merge',
+      '(one rung, two causes, every row with one): the corpus gains producer 1b\u2032 (the infiltrated topology; no',
+      'row moves) and the veiled re-deal ADMITS 4 `covert on impairments` rows and retires 13; nothing is declared',
+      'and the bank is 76/50 (RETIRED).',
+      'SCHEMA 36 (RETIRED) held schema 35\'s topology, tag law, roster and corpus definition, re-governed to MERGE-TRAIN at the',
+      'ALLEGIANCE-CAR1 merge (one rung, two causes, every row with one; the car\'s own 33, the veil merge, is not',
+      're-minted): the hidden allegiance (5902f1a4a) ADMITS 11 rows, retires 17 and raises 1; the J-19 re-deal',
+      '(d131ab158) ADMITS 13; nothing is declared and the bank is 76/50 (RETIRED).',
+      'SCHEMA 37 (RETIRED) held schema 36\'s topology, tag law, roster and corpus definition, re-governed to MERGE-TRAIN at the',
+      'ALLEGIANCE-CAR2 merge (one rung, one cause): the guild\'s push (bbb1a4abc) re-deals the year and retires 13',
+      'rows (nearbyResourcesState on config, resourceHistory on settlement); nothing is new, nothing is declared',
+      'and the bank is 76/50 (RETIRED).',
+      'SCHEMA 38 (RETIRED) held schema 37\'s topology, tag law, roster and corpus definition, re-governed to MERGE-TRAIN at the',
+      'ALLEGIANCE-CAR3 merge (one rung, two causes, every row with one): the dial e9070d614 (organizedCrime',
+      '0.10 -> 0.05) re-deals the year, ADMITTING 13 rows and retiring 5; the bought watch (a63effa93) retires',
+      '`ousted on npcs` at corruption.js; nothing is declared and the bank is 76/50 (RETIRED).',
+      'SCHEMA 39 (RETIRED) held schema 38\'s topology, tag law, roster and corpus definition, re-governed to MERGE-TRAIN at the',
+      'ALLEGIANCE-CAR4 merge (one rung, two causes, every row with one and its class): the goals rebuilt (03ff59084)',
+      'ADMIT 7 `on intent` rows, retire 4 by repair and lose 16 to UNCURED INSTRUMENT EROSION (recorded as such, not',
+      'a cure); the fingerprint re-based (0a18ff311) ADMITS 1; nothing is declared and the bank is 76/50 (RETIRED).',
+      'SCHEMA 40 (RETIRED) held schema 39\'s topology, tag law and corpus definition, re-governed to THE PUBLIC PROSE WRITER\'S',
+      'ADMISSION (lane SW-B7b PROJECTION, the chair\'s grant of 2026-11-09 13:5x): the cloud row builder',
+      '(src/lib/saves.js) stamps `publicProse` on the record at every save, and its one guarded read',
+      '(src/domain/display/publicProse.js) has no observed writer because the corpus never runs the save path.',
+      'The save-time-writer class explains it: ONE declaration, `publicProse on settlement`, the roster 14 -> 15;',
+      'the one new row is admitted TAGGED and nothing else moves (RETIRED).',
+      'SCHEMA 41 (RETIRED) held schema 40\'s topology, tag law and corpus definition, re-governed to THE PLAYED-WORLDS WRITER\'S',
+      'ADMISSION (STYLE-2-MERGE closing act 5, the chair\'s FINAL RULING of 2026-11-09 21:2x): a NEW writer class,',
+      'played-worlds-writer (a writer that runs only in campaign time and is dormant in the birth corpus), and its',
+      'first declaration, `outcome on outcome` (src/domain/worldPulse/convergence.js, the proposal record minted',
+      'behind interventionActive), the writer behind src/domain/display/newsBody.js :: itemSettlementIds; the',
+      'roster 15 -> 16; the one row, admitted ordinary at 40, is TAGGED and nothing else moves (RETIRED).',
+      'SCHEMA 42 (RETIRED) held schema 41\'s topology, tag law, roster and bank, re-governed to THE AGREEMENT LANE\'S TIER SEED',
+      '(STYLE-2-MERGE point 47, COHERENCE-AGREE; the chair\'s ruling on STOP 47a): the lane\'s generation moved',
+      'osr-tier-14\'s town out of the town/city overlap; producer 2b\'s seed re-searched by its own rule to osr-tier-19.',
+      'The reconciliation, every moved row with its class, is recorded in the re-freeze commit (act 2) (RETIRED).',
+      'SCHEMA 43 = schema 42\'s topology, tag law, roster and bank, re-governed to THE CLOSE OF THE ROUND OF',
+      '2026-11-14/15 (the chair\'s ruling OR2 of 2026-11-15; the chair\'s record 456): the lawful shrinks retire with',
+      'cause; the rows the detector lost while their reads still stand are recorded as UNCURED INSTRUMENT EROSION, never',
+      'as a repair; the round\'s new reads are admitted by cause with class and lane; nothing declared. Every moved row,',
+      'with its cause, is recorded in the rung\'s review (docs/chair/2026-11-15/) (RETIRED).',
+      'SCHEMA 44 = schema 43\'s topology, tag law, roster and bank, re-governed to THE CLOSE\'S FINAL PASS (OR2\'s law at',
+      'f76fe38fd): `culture on settlement` retires as a lawful shrink (WR2, d8b08402f); `_worldPulseInactive on institutions`',
+      'is recorded as UNCURED INSTRUMENT EROSION (SR5, 9cade66ce), never as a repair; nothing declared (RETIRED).',
+      'SCHEMA 45 = schema 44\'s topology, tag law, roster and bank, re-governed to THE LAST CLOSE (the chair\'s ruling CL26):',
+      'the rounds\' eleven new reads since the last freeze (e56e112e2) are admitted by cause with class and landing; nothing',
+      'declared, nothing gone. Every moved row, with its cause, is recorded in the rung\'s review (docs/chair/2026-11-18/lastclose/) (RETIRED).',
+      'SCHEMA 46 = schema 45\'s topology, tag law and corpus definition, re-governed to THE FORTUNE MERITS WRITER\'S',
+      'ADMISSION (the chair\'s ruling of 22:18 UTC 2026-11-20 on the fortune lane; FORTUNE U5a-CURE item 2, route B):',
+      'fortuneMerits.js',
+      'writes `breakdown.merits` only under the fortune law (`_fortuneLawVersion: 2`), which the corpus\'s CONFIGS never',
+      'carry, and its one guarded read has no observed writer by construction. The conditional-generator-branch class',
+      'explains it: ONE declaration, `merits on breakdown`, the roster 16 -> 17; the one new row is admitted TAGGED and',
+      'nothing else moves (RETIRED).',
+      'SCHEMA 47 = schema 46\'s topology, tag law and corpus definition, re-governed to THE RENAME TAIL\'S TWO SAVE-TIME',
+      'WRITERS (point 124c; the twelfth chair\'s rulings of 21:28 and 21:33 UTC on 2026-11-29): townRename.js writes the',
+      'owner\'s rename mark `nameSetByOwner` and settlementRenameHelpers.js writes the canon chronicle\'s flavor rows\' `type`,',
+      'both on a DM\'s act on a saved town, which the corpus never runs. The save-time-writer class explains them: TWO',
+      'declarations, the roster 17 -> 19; the two new rows and the identity\'s three ordinary rows are admitted TAGGED and',
+      'nothing else moves.',
+      'Of the nineteen declared bank entries EIGHTEEN bank reads today; `isCriminal on incomeSources`',
       'has banked nothing since schema 17 made its writer observable, and banked is always a',
       `subset of declared. This envelope banks ${bankPhrase(bankOf(inventory, rowTags))}.`,
       'The byte-frozen detector is unchanged; its output is narrowed by THREE clearing filters —',
@@ -3034,7 +3369,7 @@ export function baselineOf({
       'An untagged row means: a guarded read, of a real record rather than browser or language surface,',
       'of a key no writer the corpus runs produces and no declared out-of-corpus writer explains.',
       'A tagged row stays visible as governed explained-writer debt under its numeric ceiling and reason.',
-      'Schemas 4–27 are the RETIRED numeric predecessors.',
+      'Schemas 4–46 are the RETIRED numeric predecessors.',
     ],
     schema: BASELINE_SCHEMA,
     frozen: new Date().toISOString().slice(0, 10),
@@ -3208,7 +3543,7 @@ export async function run(argv = [], overrides = {}) {
     createScanArtifact,
     validateScanArtifact,
     assertFindingSourceEvidence,
-    validateBaseline: validateSchema28Baseline,
+    validateBaseline: validateSchema47Baseline,
     // ⭐ THE BANK FENCE'S TWO HAND-OWNED SIDES, overridable so the sentinel can drive
     // every refusal: the literal module and the migration script's declared post-bank.
     readBankLiteral: readBankLiteralModule,

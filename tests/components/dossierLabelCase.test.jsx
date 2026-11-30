@@ -460,6 +460,25 @@ describe('a hook source is a name or a token, and the card may not confuse the t
     cleanup();
   }, 60000);
 
+  test("the session sheet's Threads to pull heading keeps an NPC's own spelling (R3, RULING-R, the eleventh chair)", () => {
+    // R-MEASURE R3 (session sheet): this heading still ran `hook.source` through `tokenCase`, so 892 of 900 sheets read
+    // "Zhong wu" for Zhong Wu. It takes `nameOrTokenCase`, as the Plot Hooks card above does.
+    // The Tonight sheet takes the first hooks and the panel prints the rest, so the town holds more than the sheet takes.
+    const people = ['Sita Goswami', 'Zhong Wu', 'Mara Vell', 'Oswin Hale', 'Ilse Brand', 'Tomas Reed'];
+    const town = {
+      ...HOOK_SOURCE_TOWN,
+      npcs: people.map((name, i) => ({ name, role: 'Mayor', plotHooks: [`Hook ${i + 1} of ${name}, who will not say why.`] })),
+      economicViability: { plotHooks: ['trade_route', 'trade_route', 'trade_route'].map((category, i) => ({ hook: `The caravans have stopped, ${i + 1}.`, category })) },
+    };
+    const { container } = render(<SessionMode settlement={town} onClose={() => {}} />);
+    const headings = [...container.querySelectorAll('#sf-session-hooks span')].map((el) => (el.textContent || '').trim());
+    const personHeads = headings.filter((h) => people.some((p) => p.toLowerCase() === h.toLowerCase()));
+    expect(personHeads.length, 'the Threads to pull section rendered no NPC hook heading').toBeGreaterThan(0);
+    // anchored: the line above proves an NPC hook's heading rendered, so the check below is not vacuous.
+    expect(personHeads.filter((h) => !people.includes(h))).toEqual([]);
+    cleanup();
+  }, 60000);
+
   test('nameOrTokenCase cases a token and hands a written name straight back', () => {
     expect(nameOrTokenCase('trade_route')).toBe('Trade route');
     expect(nameOrTokenCase('npc')).toBe('NPC');
@@ -488,7 +507,11 @@ describe('the three mounts browser pass 3 met, each pinned to the band it must r
       ...s,
       economicState: {
         ...s.economicState,
-        foodSecurity: { ...(s.economicState?.foodSecurity || {}), label: 'Import-Dependent', color: '#8a3010', resilienceScore: 42 },
+        // RE-KEYED BY IDENTITY (SURFACES-2 item 1, the chair's ruling (r2) of 2026-11-14): the row prints the food
+        // band's one home (domain/display/foodWordShown.js), so the fixture's band is the declared 'Import-Dependent'
+        // (a band whose record brings food in by trade), not the stored label alone.
+        foodSecurity: { ...(s.economicState?.foodSecurity || {}), label: 'Import-Dependent', color: '#8a3010', resilienceScore: 42,
+          foodRecord: { ...(s.economicState?.foodSecurity?.foodRecord || {}), band: 'importDependent', normalImportPct: 20 } },
       },
     };
     const { container } = render(<OverviewTab settlement={fixture} />);
@@ -532,6 +555,9 @@ describe('the three mounts browser pass 3 met, each pinned to the band it must r
     const fixture = {
       ...s,
       institutions: [{ id: 'inst-smug', name: 'Smuggling ring', category: 'Criminal', status: 'healthy' }],
+      // re-keyed (W2-A-LEAVES 5b, 2026-11-12): a criminal POWER now outranks the name ladder (a gang is a gang),
+      // so the forged city's criminal faction leaves the roster too, and the one branch this arm names still answers
+      powerStructure: { ...s.powerStructure, factions: (s.powerStructure?.factions || []).filter((f) => f.category !== 'criminal') },
     };
     const { container } = render(<DefenseTab settlement={fixture} />);
     expandAll(container);

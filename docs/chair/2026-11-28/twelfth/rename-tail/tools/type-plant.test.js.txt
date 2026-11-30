@@ -1,0 +1,15 @@
+import { it } from 'vitest';
+import { appendFileSync } from 'node:fs';
+import { buildChronicleFeed } from '../../src/domain/dossier/chronicleFeed.js';
+import { receiptFromEventLogEntry } from '../../src/domain/events/mutate.js';
+import { eventLabelFor } from '../../src/components/settlement/NarrativeArchivePanel.jsx';
+it('type plant', () => {
+  const flat = { id: 'rename.s.1', type: 'RENAME_SETTLEMENT', narrativeSummary: '', flavor: true };
+  const nested = { event: { id: 'ev-1', type: 'CHANGE_RULING_POWER', targetId: 'Guild' }, narrativeSummary: '' };
+  const out = {
+    narrativeArchive: { flat: eventLabelFor('rename.s.1', [flat]), nested: eventLabelFor('ev-1', [nested]) },
+    chronicleFeed: { flat: buildChronicleFeed({ manual: [flat] })[0]?.title, nested: buildChronicleFeed({ manual: [nested] })[0]?.title },
+    mutate: { flat: receiptFromEventLogEntry(flat)?.cause?.source ?? receiptFromEventLogEntry(flat), nested: receiptFromEventLogEntry(nested)?.cause?.source ?? receiptFromEventLogEntry(nested) },
+  };
+  appendFileSync(process.env.OUT, JSON.stringify(out) + '\n');
+});

@@ -1,0 +1,43 @@
+const fs = require('fs');
+const O = '/tmp/claude-0/-home-user-settlement-engine/12d93b49-f9e2-534a-b80d-e72550c99cb7/scratchpad/out/';
+const read = (f) => fs.readFileSync(O + f, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+const out = [];
+const say = (s) => { out.push(s); console.log(s); };
+const total = { stampByLine: {} };
+for (const P of ['C', 'V']) {
+  const base = read(`sec-base-${P}.jsonl`), tip = read(`sec-tip-${P}.jsonl`);
+  const bm = new Map(base.map((r) => [r.seed, r]));
+  let rec = 0, err = 0, linkMoved = 0, linkTowns = 0, galMoved = 0, hist = 0, histTowns = 0, copies = 0, noCat = 0, mb = 0, ma = 0;
+  let vs = 0, vsWave = 0, readerMovedY1 = 0, readerWave = 0, readerWaveTowns = [], ownerWave = 0;
+  const moved2 = [];
+  for (const t of tip) {
+    const b = bm.get(t.seed);
+    if (t.error || !b || b.error) { err++; continue; }
+    if (t.recordHash !== b.recordHash) rec++;
+    const dl = t.link.filter((x, i) => x !== b.link[i]).length; linkMoved += dl; if (dl) { linkTowns++; moved2.push(t.seed); }
+    galMoved += t.gallery.filter((x, i) => x !== b.gallery[i]).length;
+    hist += t.histClosed; if (t.histClosed) histTowns++;
+    copies += t.copies; noCat += t.noCat; mb += t.matchedBefore; ma += t.matchedAfter;
+    if (t.vs) {
+      vs++;
+      if (t.vs.wave) vsWave++;
+      if (t.vs.reader !== b.vs?.reader) readerMovedY1++;
+      if (/crime is rising all the same/.test(String(t.vs.reader))) { readerWave++; readerWaveTowns.push(t.seed); }
+      if (/crime is rising all the same/.test(String(t.vs.owner))) ownerWave++;
+    }
+    for (const id of t.stampLines || []) {
+      const k = `${id}`; total.stampByLine[k] = total.stampByLine[k] || { C: 0, V: 0, besideHouse: 0, organised: 0, ex: [] };
+      const e = total.stampByLine[k]; e[P]++;
+      if ((t.crimeFacts?.hideableCriminal || []).length) { e.besideHouse++; if (e.ex.length < 3) e.ex.push(`${P}:${t.seed}`); }
+      if (['semi-organized', 'organized'].includes(t.crimeFacts?.structure)) e.organised++;
+    }
+  }
+  say(`${P}: rows ${tip.length}; errors ${err}; RECORDS MOVED ${rec}`);
+  say(`${P}: S-E-2 reader description lines moved: party link ${linkMoved} in ${linkTowns} towns; gallery ${galMoved}${moved2.length ? `; towns: ${moved2.join(' ')}` : ''}`);
+  say(`${P}: S-E-4 open threads the gate closes on the owner's History tab: ${hist} in ${histTowns} towns`);
+  say(`${P}: S-E-5 Defense copies ${copies}, without a catalogue id ${noCat}; matched before ${mb}, after ${ma}`);
+  say(`${P}: Very Safe stored ${vs} (with a wave ${vsWave}); reader lines moved since 07b024fd8 (Y1-b/c/d together) ${readerMovedY1}; reader prints (i) [Y1-d] ${readerWave}${readerWaveTowns.length ? ` (${readerWaveTowns.join(' ')})` : ''}; owner prints (i) ${ownerWave}`);
+}
+say('STAMP LINES (Y2-c (i)/(ii)): line\tC\tV\tbeside a hideable criminal house\tstructure >= semi-organized\texamples');
+for (const [k, e] of Object.entries(total.stampByLine)) say(`${k}\t${e.C}\t${e.V}\t${e.besideHouse}\t${e.organised}\t${e.ex.join(' ')}`);
+fs.writeFileSync(O + 'se-census-summary.txt', out.join('\n') + '\n');

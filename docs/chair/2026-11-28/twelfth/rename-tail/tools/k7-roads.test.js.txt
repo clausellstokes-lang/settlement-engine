@@ -1,0 +1,29 @@
+import { it, vi } from 'vitest';
+import { appendFileSync } from 'node:fs';
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+import { createSettlementSlice } from '../../src/store/settlementSlice.js';
+import { applyPlainEditToDraft, rootKeyFor, stageDecree, selectDecrees } from '../../src/store/editSlice.js';
+import { makeOp } from '../../src/domain/edit/operations.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { applyDecreesToSaves } from '../../src/domain/worldPulse/decreeHook.js';
+const CONFIG = { settType: 'village', culture: 'germanic', terrain: 'grassland' };
+it('k7 roads', async () => {
+  const world = generateSettlementPipeline({ ...CONFIG }, null, { seed: 'k7-roads', customContent: {} });
+  const st = create(immer((...a) => ({ auth: { user: null, tier: 'free' }, config: { ...CONFIG }, institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {}, customContent: {}, campaigns: [], isTierAllowed: () => true, canSave: () => true, maxSaves: () => 50, ...createSettlementSlice(...a) })));
+  st.setState((s) => { s.settlement = structuredClone(world); s.savedSettlements = [{ id: 'save-1', name: world.name, tier: world.tier, settlement: structuredClone(world), campaignState: { phase: 'draft', eventLog: [] } }]; s.activeSaveId = 'save-1'; s.phase = 'draft'; });
+  const inst = world.institutions.find((i) => i.catalogId && i.id) || world.institutions.find((i) => i.catalogId);
+  const out = { house: inst.name, houseId: inst.id ?? null };
+  // (1) the DM editor's plain edit on the house's name
+  try { out.plainEdit = await applyPlainEditToDraft(st.getState, st.setState, { saveId: 'save-1', op: makeOp('set-field', { kind: 'institution', id: inst.id ?? inst.name }, { field: 'name', value: 'Greywater Hall' }), rootKey: rootKeyFor('institution', inst.id ?? inst.name, 'name').key, value: 'Greywater Hall' }); } catch (e) { out.plainEdit = { threw: String(e.message).slice(0, 120) }; }
+  // (2) the edit ledger
+  try { st.getState().applyUserEditAction('institution', world.institutions.indexOf(inst), 'name', 'Greywater Hall'); out.ledger = st.getState().settlement.institutions[world.institutions.indexOf(inst)].name; } catch (e) { out.ledger = { threw: String(e.message).slice(0, 120) }; }
+  // (3) a decree carrying a house rename, staged and applied at a tick
+  const staged = stageDecree(st.getState, st.setState, { saveId: 'save-1', op: { type: 'rename-institution', target: inst.id ?? inst.name, value: 'Greywater Hall' }, meta: { id: 'dec-1', orderedAt: '2026-09-23T12:00:00.000Z' } });
+  out.decreeStaged = staged.ok ? selectDecrees(st.getState()).length : staged;
+  const applied = applyDecreesToSaves({ tick: 1 }, [{ id: 'save-1', settlement: { decrees: selectDecrees(st.getState()) } }], 'world_pulse.c.1', { now: '2026-09-23T12:00:00.000Z' });
+  out.decreeAtTick = { causes: applied.causes.length, statuses: (applied.saves[0].settlement.decrees || []).map((d) => `${d.status}${d.refusal ? `:${JSON.stringify(d.refusal).slice(0, 80)}` : ''}`) };
+  out.houseNameAfter = st.getState().settlement.institutions[world.institutions.indexOf(inst)].name;
+  appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+}, 120000);

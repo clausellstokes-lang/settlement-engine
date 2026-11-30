@@ -18,6 +18,10 @@
  *
  *   1. Stamps version fields if absent (schemaVersion, simulationVersion,
  *      generatorVersion). Existing values are preserved — never overwritten.
+ *      ⛔ A LOAD NEVER STAMPS THE CURRENT ENGINE (GUARD, R24j 2): a record with no
+ *      `generatorVersion` is given LEGACY_GENERATOR_VERSION, because the current
+ *      version is written at BIRTH alone (assembleSettlement.js) and a stored place
+ *      is re-derived only by the engine that bore it.
  *
  *   2. Stamps `id` if absent. Deterministic from `_seed` when available
  *      (so the same seed always produces the same id); falls back to a
@@ -48,91 +52,14 @@
 import {
   SCHEMA_VERSION,
   SIMULATION_VERSION,
-  GENERATOR_VERSION,
+  LEGACY_GENERATOR_VERSION,
   FIELD_ALIASES,
 } from './settlement.schema.js';
 import { migrateSettlementToLatest } from './settlementMigrations.js';
+import { contentId, derivedSettlementIdOf } from './settlementId.js';
 
-/**
- * Hash a seed string into a stable, opaque id. Same seed → same id.
- * Not cryptographically strong — just a deterministic short identifier
- * that survives reruns of the same seed.
- * @param {unknown} seed
- * @returns {string}
- */
-function idFromSeed(seed) {
-  const s = String(seed);
-  let h1 = 0x811c9dc5; // FNV-1a 32-bit offset basis
-  for (let i = 0; i < s.length; i++) {
-    h1 ^= s.charCodeAt(i);
-    h1 = Math.imul(h1, 0x01000193) >>> 0;
-  }
-  // 8 hex chars from h1, then mix forward for 8 more so collisions are rare.
-  let h2 = h1 ^ 0xdeadbeef;
-  for (let i = 0; i < s.length; i++) {
-    h2 ^= s.charCodeAt(i) << ((i % 4) * 8);
-    h2 = Math.imul(h2, 0x01000193) >>> 0;
-  }
-  const part1 = h1.toString(16).padStart(8, '0');
-  const part2 = h2.toString(16).padStart(8, '0');
-  return `s_${part1}${part2}`;
-}
-
-/**
- * A rename-STABLE structural fingerprint of a settlement's identifying content.
- * Folds in the SHAPE of the sub-collections (counts) rather than any display
- * name, so two settlements that differ in composition get distinct fingerprints
- * WITHOUT the fingerprint moving when a name is edited. This is the
- * disambiguating entropy contentId adds to the {tier, population} core: it
- * separates two genuinely-different id-less settlements that happen to share a
- * name/tier/population, while a pure rename leaves it unchanged.
- *
- * Only lengths (not contents) are read so the fingerprint stays cheap and does
- * not drift when e.g. an NPC inside the list is renamed — it moves only when the
- * settlement's structural composition actually changes.
- * @param {Record<string, unknown> | null | undefined} s
- * @returns {number[]}
- */
-function structuralFingerprint(s) {
-  /** @param {unknown} v @returns {number} */
-  const len = (v) => (Array.isArray(v) ? v.length : 0);
-  const holder = /** @type {{ npcs?: unknown, institutions?: unknown, powerStructure?: { factions?: unknown }, factions?: unknown, neighbourNetwork?: unknown, history?: { historicalEvents?: unknown }, config?: { nearbyResources?: unknown } } | null | undefined} */ (s);
-  return [
-    len(holder?.npcs),
-    len(holder?.institutions),
-    len(holder?.powerStructure?.factions ?? holder?.factions),
-    len(holder?.neighbourNetwork),
-    len(holder?.history?.historicalEvents),
-    len(holder?.config?.nearbyResources),
-  ];
-}
-
-// Deterministic fallback id for settlements lacking BOTH an id and a _seed (rare —
-// imported / mock data). Derived from identifying content via idFromSeed so the same
-// settlement always normalizes to the same id. Math.random here produced a fresh id
-// on every load, violating this file's idempotency contract
-// (normalize(normalize(s)) === normalize(s)).
-//
-// DISAMBIGUATION: the payload is {name, tier, population} PLUS a rename-stable
-// structural fingerprint (sub-collection counts). Two DISTINCT id-less settlements
-// that share name/tier/population but differ in composition now get DISTINCT ids
-// (the finding's collision), while a pure rename still shifts only the name term —
-// the structural fingerprint (and thus the bulk of the identity) is unchanged, so
-// the id stays as stable as a content hash can be against renames. A settlement
-// with a real id or _seed never reaches here, so the blast radius is imported/mock
-// data only.
-/**
- * @param {Record<string, unknown> | null | undefined} settlement
- * @returns {string}
- */
-function contentId(settlement) {
-  return idFromSeed(JSON.stringify({
-    name: settlement?.name ?? null,
-    tier: settlement?.tier ?? null,
-    population: settlement?.population ?? null,
-    fingerprint: structuralFingerprint(settlement),
-  }));
-}
+// THE ID's DERIVATION LIVES IN ITS OWN LEAF (point 124c K6): `./settlementId.js`, read here, by the persisted draft's
+// adoption (`store/persistMerge.js`) and by the town's rename (`townRename.js`), so the three stamp one id by one rule.
 
 /**
  * Resolve a canonical field value by checking the canonical key first,
@@ -166,7 +93,7 @@ export function normalizeSettlement(settlement) {
     return {
       schemaVersion:     SCHEMA_VERSION,
       simulationVersion: SIMULATION_VERSION,
-      generatorVersion:  GENERATOR_VERSION,
+      generatorVersion:  LEGACY_GENERATOR_VERSION,
       id:                contentId(settlement),
       activeConditions:  [],
       simulationTrace:   [],
@@ -183,12 +110,14 @@ export function normalizeSettlement(settlement) {
   // every from:0 migration runs. The chain assigns the final schemaVersion in
   // step 5; stamping it here would make migrateSettlementToLatest skip all
   // migrations. simulation/generator versions are unrelated to migrations.
+  // GUARD (R24j 2): a stampless record is given the LEGACY engine, never the
+  // current one; only a birth (assembleSettlement.js) writes the current version.
   if (out.simulationVersion == null) out.simulationVersion = SIMULATION_VERSION;
-  if (out.generatorVersion  == null) out.generatorVersion  = GENERATOR_VERSION;
+  if (out.generatorVersion  == null) out.generatorVersion  = LEGACY_GENERATOR_VERSION;
 
   // ── 2. Stable id ──────────────────────────────────────────────────────
   if (!out.id) {
-    out.id = out._seed ? idFromSeed(out._seed) : contentId(out);
+    out.id = derivedSettlementIdOf(out);
   }
 
   // ── 3. Resolve aliased fields ─────────────────────────────────────────

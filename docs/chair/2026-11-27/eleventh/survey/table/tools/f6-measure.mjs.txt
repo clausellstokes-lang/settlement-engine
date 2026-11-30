@@ -1,0 +1,36 @@
+// F6 measure (scratch, never committed): DS-ECO-8 PROSPEROUS (and WEALTHY) on the 1,800 births, function level.
+import { readFileSync, writeFileSync } from 'node:fs';
+const R = '/home/user/settlement-engine/src';
+const { generateSettlementPipeline } = await import(R + '/generators/generateSettlementPipeline.js');
+const { birthConfig, loadGenerationLawPayloads } = await import(R + '/domain/density/densityCreateBoundary.js');
+const { withPresumptionLedger } = await import(R + '/domain/facts/presumptionLedger.js');
+const { deskFactsOf } = await import(R + '/domain/facts/factsAnswered.js');
+const { economyDeskRead } = await import(R + '/components/new/economyDeskRead.js');
+const { eligibleVariants, drawVariant } = await import(R + '/domain/display/stateProse/stateProseKernel.js');
+const { wallsAnswered } = await import(R + '/domain/defense/defenseFacts.js');
+const { crisisAnswered } = await import(R + '/domain/crisis/crisisFacts.js');
+const { factsAnswered } = await import(R + '/domain/facts/factsAnswered.js');
+const { economicSurvivalBandOf } = await import(R + '/domain/display/defenseScoreBands.js');
+const { DOSSIER_STATE_PROSE_ECONOMY: TIP } = await import(R + '/data/dossierStateProse/economy.generated.js');
+const { DOSSIER_STATE_PROSE_ECONOMY: BASE } = await import('/tmp/claude-0/f6/economy.base.mjs');
+await loadGenerationLawPayloads();
+const plan = JSON.parse(readFileSync('/tmp/claude-0/f6/plan.json', 'utf8'));
+const CURE = { PROSPEROUS: { 5: ['no nothing laid by'], 7: ['no nothing laid by'] }, WEALTHY: { 1: ['no nothing laid by'] } };
+const cured = (pool, rung) => pool.map((l) => (CURE[rung]?.[l.vid] ? { ...l, marks: [...l.marks, ...CURE[rung][l.vid]] } : l));
+const out = [];
+for (const row of plan) {
+  const town = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+  const rung = String(town.economicState?.prosperity ?? '').toUpperCase();
+  if (!['PROSPEROUS', 'WEALTHY'].includes(rung)) { out.push({ c: row.corpus, s: row.seed, rung }); continue; }
+  const facts = deskFactsOf(town);
+  const seed = String(town._seed ?? town.id ?? '');
+  const led = withPresumptionLedger(() => economyDeskRead(town)).ledger.filter((n) => n.pool === `DS-ECO-8::${rung}` && n.drawKind === 'K').map((n) => n.lineId);
+  const o = factsAnswered(town, crisisAnswered(town, wallsAnswered(town, { slots: { settlement: town.name }, audience: process.env.AUD || 'dm' })));
+  const draw = (pool) => { const el = eligibleVariants(pool, o); const v = drawVariant(el, 'DS-ECO-8', rung, seed); return { el: el.map((l) => l.vid), v: v?.vid ?? null }; };
+  const tip = draw(TIP['DS-ECO-8'].pools[rung]);
+  const base = draw(BASE['DS-ECO-8'].pools[rung]);
+  const cure = draw(cured(TIP['DS-ECO-8'].pools[rung], rung));
+  out.push({ c: row.corpus, s: row.seed, rung, nlb: !!facts.nothingLaidBy, pd: !!facts.placeDebt, band: economicSurvivalBandOf(town), led, tip, base, cure });
+}
+writeFileSync('/tmp/claude-0/f6/rows.json', JSON.stringify(out));
+console.log('rows', out.length);

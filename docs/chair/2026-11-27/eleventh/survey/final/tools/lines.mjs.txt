@@ -1,0 +1,14 @@
+
+import { readdirSync } from 'node:fs';
+const dir = '/home/user/settlement-engine/src/data/dossierStateProse/';
+const RE = /^(no )?(organised crime|rival rings|criminal income|crime(?=:))/;
+const out = [];
+for (const f of readdirSync(dir).filter((x) => x.endsWith('.generated.js'))) {
+  const m = await import(dir + f);
+  for (const corpus of Object.values(m)) for (const [block, b] of Object.entries(corpus)) for (const [pool, rows] of Object.entries(b.pools || {})) for (const row of rows) {
+    const hits = (row.marks || []).filter((x) => RE.test(x));
+    const vs = block === 'DS-DEF-3' && pool === 'Very Safe' && [2, 3, 4].includes(row.vid);
+    if (hits.length || vs) out.push({ id: `${block}|${pool}|v${row.vid}`, marks: row.marks, text: row.text });
+  }
+}
+console.log(JSON.stringify(out));

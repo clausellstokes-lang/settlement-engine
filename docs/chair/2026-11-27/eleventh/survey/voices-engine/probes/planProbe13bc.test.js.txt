@@ -1,0 +1,26 @@
+/** @vitest-environment node */
+// SCRATCH (VOICES-ENGINE): V-9 (13)-b (the legitimacy label vs the value it is made from) and (13)-c (the Power tab chip's
+// word, `PowerStrata.jsx :: rulerRisk`, vs the prose's band), per town, for the owner and a reader. env: PLAN, OUT.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+it('probe13bc', async () => {
+  const pipe = await import('../../src/generators/generateSettlementPipeline.js');
+  const dens = await import('../../src/domain/density/densityCreateBoundary.js');
+  const coup = await import('../../src/domain/rulingPowerCoup.js');
+  const { derivePowerStrata } = await import('../../src/domain/dossier/powerStrata.js');
+  await dens.loadGenerationLawPayloads();
+  const chip = (p) => (!p ? null : !p.contenderCount ? 'Uncontested' : p.gated === false ? 'Critical' : 'Contested');
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  for (const row of plan) {
+    let line;
+    try {
+      const s = pipe.generateSettlementPipeline(dens.birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const c = coup.coupContenders(s); const band = c ? coup.coupRiskLabel(c) : null;
+      const L = s.powerStructure?.publicLegitimacy || {};
+      const rulerOf = (a) => derivePowerStrata(s, { audience: a }).powers.find((x) => x.role === 'ruler') || null;
+      line = { seed: row.seed, band, legit: { label: L.label ?? null, score: L.score ?? null, isContested: L.isContested ?? null, isLegitimacyCrisis: L.isLegitimacyCrisis ?? null },
+        chipOwner: chip(rulerOf('owner')), chipReader: chip(rulerOf('reader')) };
+    } catch (e) { line = { seed: row.seed, error: String(e?.stack || e).slice(0, 400) }; }
+    appendFileSync(process.env.OUT, JSON.stringify(line) + '\n');
+  }
+}, 7_200_000);
