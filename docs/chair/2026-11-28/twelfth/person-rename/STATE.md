@@ -1,10 +1,15 @@
-# PERSON-RENAME 2 (resumed seat, thirteenth chair session_01FbPLbfwr9Z4QGmaBvzwqyi) — LIVE STATE, updated 08:10 UTC on 2026-11-30
+# PERSON-RENAME 2 (resumed seat, thirteenth chair session_01FbPLbfwr9Z4QGmaBvzwqyi) — LIVE STATE, updated 09:25 UTC on 2026-11-30
 
-- Resumed at 95f42f101. The chair's rulings: `npm run check:tail` WITHDRAWN (the chair runs four shards); first paint growth <= 1,500 B raw SIGNED.
-- **CONFIRMED 08:09 UTC, the first paint** (`npm run build`, then `VERIFY_DIST=1 npx vitest run tests/build`, at 95f42f101's code and on b340f50a0 in a second worktree; `results/tip/`):
-  raw 1,205,770 -> 1,206,367 (+597), gzip 384,763 -> 385,009 (+246), Brotli 322,918 -> 323,249 (+331). Inside the signed 1,500 B.
-  tests/build: 13 red on both, the SAME 13 titles (`results/tip/tests-build-reds-*.txt`).
-- **Next:** the touching test files at the tip; tests/lint whole once; the typechecks; the observed-shape gate; step 3 (READER 124c's four items); the TIP.
+- Resumed at 95f42f101. The chair's rulings for this seat: `npm run check:tail` WITHDRAWN (the chair runs four shards on the TIP); a first-paint growth of at most 1,500 B raw is SIGNED.
+- **The TIP is the commit that adds this update, beside `TIP-124d.md` (FINISHED).** "TIP? 124d <sha>" is SENT to the chair with it. Code unchanged since 2d9b67e34; later commits are docs and results.
+- **CONFIRMED (executed by this seat; rows in `results/tip/`):**
+  - First paint (`npm run build`, then `VERIFY_DIST=1` tests/build; tip vs b340f50a0 in a second worktree): raw 1,205,770 -> 1,206,367 (+597, inside the signed 1,500), gzip 384,763 -> 385,009 (+246), Brotli 322,918 -> 323,249 (+331). tests/build has 13 reds on both trees, the same 13 titles.
+  - The touching set: 92 files (rule and list in `results/tip/touching-files.txt`), 2,011 of 2,015. The reds are editCorpusRatchet A3/A4/A7 (same titles and messages on b340f50a0) and proseComposed A0b (the line's).
+  - tests/lint whole, once, via gate-tail: 233 of 236 files and 3,450 of 3,454 titles. The 4 reds are the line's, with messages identical on b340f50a0.
+  - Typechecks: typecheck:ratchet 167 of 167; typecheck:domain:strict 1,113 of 1,113. The observed-shape gate exits 0. No register moved since 2d9b67e34.
+  - Step 3, READER 124c's four items: answered in TIP-124d.md, which names limits L1-L5. No red-first case was added, because no hole was both real and cheap. The PDF-bytes test needs a new decoder (probe: `results/tip/pdf-decoder-probe.txt`).
+- **Next:** wait for the chair's or a reader's finding by message. Scratch: worktrees /home/user/k12d-base (b340f50a0) and /home/user/chair (read-only).
+- An early commit of this seat (1d758f5d4) carries a mistyped Claude-Session trailer (`...fjk6...`; the session is session_01FbPLbfj6vz6UekYPk4ZfVK). It is left as is: no history rewrite.
 
 ---
 

@@ -1,0 +1,10 @@
+     × RAW is EXACT: above fails, below demands the row be lowered
+     × GZIP sits inside the 1 % band around its committed figure
+     × ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY
+     × C1 — the live row set equals the frozen baseline in both directions
+AssertionError: expected 20 to be less than or equal to 19
+AssertionError: expected [ …(6) ] to deeply equal []
+AssertionError: expected [ …(4) ] to deeply equal []
+AssertionError: THE CONTRADICTION INVENTORY MOVED. `added` = new (terrain, siteKind, decisiveToken) identities, a regression until proven otherwise. `grown` = a frozen row rose. `shrunk` / `vanished` = a row FELL or DISAPPEARED: that is a WIN, and it reds until you bank it by lowering or removing the row in tests/lint/.site-coherence-baseline.json in the SAME change that earned it. Never regenerate the baseline to make this pass — UPDATE_SITE_COHERENCE_BASELINE=1 prints for review and always fails on purpose.: expected { added: [], …(3) } to deeply equal { added: [], grown: [], …(2) }
++     "desert|mountain-flank|ore: 14 → 15",
++     "desert|mountain-flank|iron: 2 → 1 — LOWER the row to 1 in the same change that earned the shrink, so the win is BANKED rather than absorbed into slack",

@@ -71,10 +71,10 @@
 | gate | result | against b340f50a0 |
 |---|---|---|
 | the touching test files (92: every test file this branch changed since 8b450f0a5, plus every test file naming the rename modules; tests/build excluded, run above; list in `results/tip/touching-files.txt`) | 2,011 of 2,015. The reds are editCorpusRatchet A3/A4/A7, and proseComposed A0b (a tests/lint file in the set; the line's) | editCorpusRatchet run on both trees: the same 3 titles and the same 3 assertion messages (`results/tip/editCorpusRatchet-fail-*.txt`; `diff` empty) |
-| `tests/lint` whole, once, through `sh scripts/gate-tail.sh` | LINT_RESULT | LINT_BASE |
-| `npm run typecheck:ratchet` | TC_RATCHET | |
-| `npm run typecheck:domain:strict` | TC_STRICT | |
-| `node scripts/check-observed-shape-readers.mjs` | OBS_SHAPE | |
+| `tests/lint` whole, once, through `sh scripts/gate-tail.sh` | 236 files: 233 pass; 3,450 of 3,454 titles (exit 1). The 4 reds are proseComposed A0b, proseCorpusBytes RAW and GZIP, and siteCoherenceRatchet C1 (`results/tip/lint-whole-reds-tip.txt`) | the 3 files, run on both trees: the same titles and the same assertion messages (`results/tip/lint-reds-messages-*.txt`; `diff` empty). They are the line's |
+| `npm run typecheck:ratchet` | exit 0: 167 errors, ceiling 167 | |
+| `npm run typecheck:domain:strict` | exit 0: 1,113 errors, ceiling 1,113 | |
+| `node scripts/check-observed-shape-readers.mjs` | exit 0 | |
 | registers moved at the tip | none since 2d9b67e34 (docs and results only) | |
 
 - The predecessor's STATE said "83 touching files" without recording the list, so it could not be rebuilt. The 92 above are a recorded superset, defined by the rule in the table.
