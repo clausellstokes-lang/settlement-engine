@@ -402,3 +402,11 @@ SEAT: 127b's builder. NEXT LANDING: 124b.
 - 11:15 UTC on 2026-11-30: PAGE-TRUTH 2 pushed a4028a546 (UNIT-PROOFS, the base / U2 / U1 runs). U2: births 0; the players' page moves C 755 |
   V 705; the trust grade's "-4" falls from 900 | 900 towns to 0 | 2. U1: births 272 | 299; party lines on the owner's page
   and session view fall to 0. U4's run in flight; "128 U1 U2 U4 BUILT" expected about 13:30 UTC with the goldens table.
+- 11:20 UTC on 2026-11-30: **LL-12 AMENDED: 6d IS CLIENT-ONLY** (the chair's "SQL twin" was wrong: the server holds no per-audience veil, so 204
+  has no hidden-whole set to judge the row by; LL-7 and LL-11 are client-only for the same reason; 204 unchanged).
+  LEDGER-LEAK REBUILD 2 STOPPED AT ITS CONTEXT LIMIT with 6d unbuilt and nothing written after f0bbb6b49; its reading: the
+  label is made in `src/generators/economy/economicState.js` under `if (safetyProfile.blackMarketCapture > 10)` from
+  substring flags on `safetyProfile.criminalInstitutions`; one spelling needs a DOMAIN module both the generator and the
+  veil import; the hook-in is `veilWithheld.js :: withholdHiddenHousesInEconomy`. **LEDGER-LEAK REBUILD 3** (a fresh Opus
+  builder inside this session, in `/home/user/leak2`, after the running whole check ends) builds 6d: measure first, red
+  first, births byte-identical through the shared module, both directions, a mutant per branch.
