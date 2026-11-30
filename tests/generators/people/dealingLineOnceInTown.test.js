@@ -36,12 +36,17 @@ const onStream = (label, draw) => {
 
 beforeAll(async () => { await loadGenerationLawPayloads(); });
 
+/** The three births, each its own plain test (no `each` table: the lighting census's each-family park debt only shrinks). */
+const holdsEachLineOnce = (size, seed) => {
+  const town = born(size, seed);
+  expect(town.npcs.length).toBeGreaterThan(1);
+  expect(repeatsOf(town)).toEqual([]);
+};
+
 describe('POINT 128 U4: a town holds each "How they deal" line once', () => {
-  it.each([['town', 'dp-town-27'], ['town', 'dp-town-69'], ['town', 'dp-town-32']])('C %s %s: no line held by two people', (size, seed) => {
-    const town = born(size, seed);
-    expect(town.npcs.length).toBeGreaterThan(1);
-    expect(repeatsOf(town)).toEqual([]);
-  });
+  it('C town dp-town-27: no line held by two people', () => { holdsEachLineOnce('town', 'dp-town-27'); });
+  it('C town dp-town-69: no line held by two people', () => { holdsEachLineOnce('town', 'dp-town-69'); });
+  it('C town dp-town-32: no line held by two people', () => { holdsEachLineOnce('town', 'dp-town-32'); });
 });
 
 describe('POINT 128 U4: presentationOnce takes the one roll a plain pick took', () => {
