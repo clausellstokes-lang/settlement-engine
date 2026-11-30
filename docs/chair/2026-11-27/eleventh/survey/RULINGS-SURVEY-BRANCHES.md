@@ -787,3 +787,8 @@ The reader's message on the atom line crossed the chair's "out" ruling, and the 
 A memory kill at 03:15 touched no result. **The survey now waits ONLY on** the LANDSURVEY2 shards (2/4 in: 4 failing, all in LAND124's names) and the owner's word on the 11 B / 21 B.
 
 **03:51 UTC on 2026-11-30: LANDSURVEY2 shards 1, 2 and 4 compared** (12 of 10,248; 4 of 10,945; 18 of 12,137). 34 names, every one in LAND124's set; none is new (CONFIRMED by `comm`). **By message, against LAND124C2 at the line**, one differs: `tests/ui/safetyReaderBytes.test.jsx`, where the moved reader surfaces go 3,174 -> 3,172. That pin is already red on the line (the stored hashes wait for the close), and the survey's own page changes are what move its count. It is noted as the survey's, within the signed goldens, and is not a new red. Shard 3/4 is awaited.
+
+**03:55 UTC on 2026-11-30: LANDSURVEY2 COMPLETE on 50dacb283: 60 failing names, exactly LAND124's 60** (CONFIRMED by `comm`: none new, none cured). **By message, against LAND124C2 at the line, two differ, and both are the survey's own signed figures:**
+- dossierStateProseProjection's mutant arm: 3,192 against the line's 3,183, where the pin is 3,182. That is the composeStateProse count of 3,192 the owner signed.
+- safetyReaderBytes: 3,172 moved surfaces against 3,174, the survey's page changes, within the signed goldens.
+**THE SURVEY STANDS FOR LANDING on every gate. It is HELD for one thing only: the owner's word on gzip +11 B / Brotli +21 B over his signature** (question 6, recommended yes). On his yes, `lane/join-2026-11-14` fast-forwards 8b450f0a5 -> 50dacb283, then the LANDINGS row, then CI by job name.
