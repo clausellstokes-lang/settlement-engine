@@ -58,7 +58,7 @@ A person's rename (`factionRename.js :: applyNpcRenameToSettlement`; the Library
   - row 8 (renamed to a house's, a power's, a power's article form, the town's name, and back);
   - K12-S5's three steps; L2 in one act (V dp-city-143);
   - T2 (C dp-town-0).
-  - All green: `tests/store/personRenameHeldForms.test.js`, 14 of 14.
+  - All green: `tests/store/personRenameHeldForms.test.js`, 19 of 19 (with K12-S6's and K12-S7's cases).
 - **The bracket dropped, as a census** (READER 124d's own probe 14 and analyzer, with two fields of mine; `results/s5/census-summary.md`):
 
 | (263 bracketed people in 128 towns, C + V) | the line b340f50a0 (reader) | ae0488ccc (reader) | **this tip's code (8bb8d7418)** |
@@ -84,7 +84,23 @@ A person's rename (`factionRename.js :: applyNpcRenameToSettlement`; the Library
 | other people's edge sentences / goals moved (the drop, the put-back, a second rename) | 0 / 0 | **0 / 0** |
 | the put-back byte for byte; goals keyed to the person under the new name | 16; 158 | **223; 158** |
 
-- **The 16 left** sit on an edge whose `from`/`to` hold the person AND the namesake (8 people, 4 towns; e.g. C dp-hamlet-139, "Fang Sun (the stable keeper) taught Fang Sun everything ..."): nothing moves there, as ruled (L2b).
+- **The 16 left** sat on an edge whose `from`/`to` hold the person AND the namesake (8 people, 4 towns; e.g. C dp-hamlet-139, "Fang Sun (the stable keeper) taught Fang Sun everything ..."). K12-S7 leaves those edges as born by the drop, so they are 0 at the tip (below).
+
+### K12-S7: a leaf with no id is never half-rewritten (`results/s7/`)
+- **Red first** (acbaafb79, through the real store): C dp-hamlet-139, another person's SECRET names "Fang Sun (the stable keeper)"; C dp-hamlet-118, the PRESSURE SENTENCE names "Itzel Hau (the innkeeper)". Each dropped to the bare base a namesake holds, then put back: the leaf must be as born after each act. Both red; green at 635c34cd9. A third case (a FREE name: the pressure sentence moves whole and returns whole) guards against a cure that blocks everything.
+- **The S6 fixture gains the drop itself** on an edge holding both: left as born; his own edge moves; the put-back byte for byte. Mutants S7-M1 (the new name's check dropped), S7-M2 (a namesake by the old name only), S7-M3 (the new name's check on keyed texts too) each red.
+- **One case narrowed, by the ruling:** K12-S5's step 1 asserted the old bracketed name "left nowhere" after the drop. By K12-S7 a no-id leaf is left as born, so it now asserts the old name stands only in a leaf exactly as born, and in fewer leaves than at birth.
+- **The 263 by home** (probe 14 with my `s7` field: every leaf differing from birth after each act, classed by home; `results/s7/census-summary.md`):
+
+| 263 bracketed people (247 with a namesake), 128 towns | the drop | the put-back | a second rename |
+|---|---|---|---|
+| other people's edge sentences / goals moved | 0 / 0 | 0 / 0 | 0 / 0 |
+| NO-ID leaves pointing at the namesake (the bare base alone, not so at birth, a namesake holding it) | **0** | **0** | **0** |
+| the record byte for byte | | **262 of 263** | |
+| the reader's rows: own edge sentences restored / left (put-back); under the old name / bare base / new name (second) | | **1,001 / 0** | **18 / 0 / 983** |
+
+- **The put-back's remainder, home by home:** 3 leaves, all name KEYS, one person (V dp-city-143, L2: the plain Rong Xu's card name and its edge's two name keys read "Rong Xu (the lady)"). It is the line's own join by name: the line leaves the same 3. No sentence differs from birth, so no leaf is worse than the line's outcome.
+- **Left as born (stale under a name no one then holds; allowed, named for the ids point):** after the drop the old bracketed name stands in 77 sentence leaves (2 at K12-S6): the person's own edge sentences on an edge that also holds the namesake (16), L2's (2), and the no-id homes (another person's `secret`, `pressureSentence`, `prominentRelationship`). After a second rename they still read the old bracketed name, never the namesake.
 
 ### K12-S3: the later mention (`results/s3/`)
 - **Measure first** (12:20 UTC, sent before the build): every person of C and V gave 351 / 285 sentences, all attributable by the generator's own gate, 0 ambiguous, back byte for byte in the simulation.
@@ -106,14 +122,16 @@ A person's rename (`factionRename.js :: applyNpcRenameToSettlement`; the Library
   - Others unmoved: 2,319 / 2,319 and 2,305 / 2,305.
   - DM lines kept as typed: 22,877 / 22,877 and 22,571 / 22,571, their originals following.
   - Rename back: 4,621 of 4,624. The 3 exceptions are the named full-possessive exception.
-- **Births:** 1,800 of 1,800 equal to eff69dc72's. Its src is the line 08bbea4e7's, byte for byte (`git diff eff69dc72 08bbea4e7 -- src vite.config.js scripts package-lock.json` is empty).
+- **Births:** 1,800 of 1,800 equal to the line **08bbea4e7**'s own, built in a second worktree at 08bbea4e7 and here (sha256 equal; `results/merge08/births-sha256.txt`).
 
 ## THE FIRST PAINT (K12-SIZE and K12-VITE; `results/size/R-sizes-cause.md`)
 | first paint (the entry's static closure, 8 files) | raw | gzip -9 | Brotli q11 |
 |---|---|---|---|
 | eff69dc72 (= the line 08bbea4e7's src) | 1,211,785 | 386,830 | 324,619 |
 | the merge, before the split | 1,213,458 (+1,673: NOT signed; K12-SIZE) | 387,576 | 325,419 |
-| **this tip (the split, with the vite row)** | **1,212,677 (+892)** | **387,374 (+544)** | **325,026 (+407)** |
+| the split, with the vite row (e8b055ce1) | 1,212,677 (+892) | 387,374 (+544) | 325,026 (+407) |
+| the line **08bbea4e7**, built (`results/merge08/sizes-summary.md`) | 1,211,785 | 386,830 | 324,619 |
+| **this tip (K12-S7 on the merge of 08bbea4e7), against 08bbea4e7** | **1,212,677 (+892)** | **387,377 (+547)** | **324,892 (+273)** |
 
 - **Inside the signature:** +892 raw is inside the +1,000 signed at K12-SIZE, and 6 B over K12-S1's +886.
 - **Per chunk:**
@@ -128,9 +146,15 @@ A person's rename (`factionRename.js :: applyNpcRenameToSettlement`; the Library
   - 614 chunks, 468 re-hash.
   - No cited `vite.config.js:<line>` moves.
   - The row is its own commit (e8b055ce1).
-- **tests/build (VERIFY_DIST=1):** the same 13 reds by name as eff69dc72, all the line's (the first-paint budgets, the worker ceiling, the stale edge bundle). engineChunkLazy 33 of 33 and customContentCharsetLazy 9 of 9 are among the passes.
+- **At the tip, against 08bbea4e7:** 614 chunks on both, 486 re-hash; the lazy `engine` chunk's static importers 48 / 48, the same set; `FIX_B2_PINS` 12, unchanged (the K12-VITE row is a `FIRSTPAINT2_LAZY_DOMAIN` row, not a pin); `personRename.js` in `coherence-lazy` only.
+- **tests/build (VERIFY_DIST=1) at the tip:** 13 failed | 621 passed | 6 skipped; the 13 by name EQUAL eff69dc72's, all the line's (the first-paint budgets, the worker ceiling, the stale edge bundle). engineChunkLazy 33 of 33, customContentCharsetLazy 9 of 9, personRenameLazy 3 of 3.
 
-## THE GATES AT THE MERGE (MERGE_GATES)
+## THE GATES AT THE TIP (after the merge of 08bbea4e7 and K12-S7)
+- **The merge 6d02bfe99:** a plain merge of `origin/lane/join-2026-11-14` at 08bbea4e7 (one test file, the lighting register and docs; no src). One conflict, the lighting register: taken from 08bbea4e7, then re-frozen by its door on a clean tree, the sum of both sides (82c9325cc: files 3,897 -> 3,902, titles 32,513 -> 32,554), and again for K12-S7's cases (432a93503: titles -> 32,555). The walker is 34 of 34 without the variable.
+- **Registers by their doors, each its own commit:** the wiring census (c87f10359: its stamp counts one more src file, `personRename.js`; 0 rows, 0 census bytes; `--check` verifies 861 pools); writer-reach exits 0 (no `--write` needed).
+- **124b's kind tests and `tests/architecture/powerKindNameReads.test.js` on this tip:** 8 files, 88 of 88.
+- **The touching files** (`results/merge08/touching-files.txt`: the 101 of the merge plus `tests/build/personRenameLazy.test.js`; 102 files): 2,137 of 2,143 before the wiring census's door; then `proseWiringCensus` 79 of 79. The 4 left are the line's: `editCorpusRatchet` A3 / A4 / A7 and `proseComposed` A0b, red at 08bbea4e7 with the same titles (BASE_REDS).
+- **typecheck:ratchet** 167 of 167; **typecheck:domain:strict** 1,113 of 1,113; **check:observed-shape-readers** exit 0.
 
 ## THE NAMED LIMITS (corrected after READER 124d)
 - **L0 (CORRECTED: not a limit).** The 116 / 162 "bare base elsewhere" leaves were the OTHER namesake's stripped possessive, rightly unmoved. My bare tool's pattern masked only the renamed person's own role. The reader's strict count in the person's sentence homes is 0.
@@ -138,9 +162,7 @@ A person's rename (`factionRename.js :: applyNpcRenameToSettlement`; the Library
 - **L2 (THE LINE's: the ids point).**
   - Renaming one of two people of one name moves both name keys (the join by name), on the line as here.
   - At this tip, a rename INTO another person's full stored name moves the card's name and no sentence (rule 4), so the two then print as one name. L2 in one act is V dp-city-143: "Rong Xu (the lady)" to "Rong Xu".
-- **L2b (counted, for the ids point; narrowed by K12-S6).** After a bracket drop, two people print by the same words. Edge sentences now say whom they mean by the edge's own ids (rule 6). What still cannot:
-  - **16 edge sentences on an edge that holds BOTH the person and the namesake** (8 people, 4 towns): after the put-back and after a second rename, they stay under the bare base;
-  - unkeyed texts outside an edge (a third person's `secret.what` / `secret.stakes`, `pressureSentence`, `prominentRelationship`): rule 3 holds them. The put-back is byte for byte for **223 of 263** (40 differ, 78 leaves), COUNTED, not promised.
+- **L2b (counted, for the ids point; narrowed by K12-S6 and K12-S7).** After a bracket drop, two people print by the same words. Edge sentences say whom they mean by the edge's own ids (rule 6); a leaf with no id is left as born where the new name is a namesake's form (rule 7). The put-back is byte for byte for **262 of 263** (the 1 is L2's three name keys, the line's own), and no leaf after any act points at the namesake. What stays STALE (under the old bracketed name, which no one then holds) after a drop and a second rename: the no-id leaves (another person's `secret`, `pressureSentence`, `prominentRelationship`) and the person's own sentences on an edge that also holds the namesake (16). Ids in those homes would let them follow.
 - **L3 and L4 (CORRECTED by READER 124d's F3).**
   - A person's rename refuses on a canon TOWN. The advance asks for a canon WORLD. `canonizeCampaignWorld` canonizes no member town, so a DRAFT town of a canonized world lives, and its people can be renamed.
   - The store's three cases of a write inside the rename's await hold (`personRenameDuringAdvance`).
