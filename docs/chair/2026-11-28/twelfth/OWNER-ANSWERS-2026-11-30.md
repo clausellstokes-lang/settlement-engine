@@ -1,0 +1,22 @@
+# The owner's answers, 02:04 UTC on 2026-11-30
+
+Asked in the chair's session (twelfth chair, session_01ACmDYYKmPYRrgSezWjBisz); answered there, in the current chat.
+
+**The owner's words, verbatim:** "Regarding this: I leave 1 to your decision. 3. I agree"
+
+## 1. K12: does a person's rename rewrite sentences? LEFT TO THE CHAIR, who DECIDES: the TOWN's rule (Option B)
+
+The question was reserved to the owner by the code itself (`src/domain/factionRename.js:496-511`, NPC_NON_CASCADED_SURFACES: "new capability rather than repair … owner-gated"). Here he hands it to the chair BY NAME, so this is a grant for this question and not a reading of a standing deferral.
+**DECIDED:** a person's rename moves the GENERATED sentences about that person to the new name, with the town's shields and do-nothing rule, as K2-3 does for a town. **The DM's own words are never rewritten,** on every path and not only four. So one card never mixes the two rules, as the filed patch did. The reasons: it is one rule for town and person; a rename is a correction; and the product never edits what the owner wrote.
+**HOW IT IS BUILT:** not inside 124c, whose landing is in its last suite run. It is built as its own point, **124d**, cut from the line after 124c lands. It starts from the filed and amended patch (`rename-tail/WIP-K12-person-sentences.patch`), with the DM-words half turned to the town's rule. The exemption's register (NPC_NON_CASCADED_SURFACES and `tests/domain/npcRename.test.js:323`) moves by its own door, citing this page. READER 124c's "NOT CHECKED" items are in its scope: two people of one name; a rename during an advance; a lifecycle "New X" after an owner's rename; the PDF bytes and the Foundry zip. Then the whole suite in shards, and the landing.
+
+## 3. The signings: SIGNED, for these figures only
+
+"I agree", answering the chair's item "Signing off on the size increases and the saved reference outputs the tests compare against. For 124b, about 700 bytes would remain after the fix." As stated back to him in the same reply:
+- **Survey join:** first paint +628 raw / +148 gzip / -104 Brotli; proseCorpusBytes +4,173 raw.
+- **124b, after the vite.config.js excision cure (98816f59e's conditions):** first paint about +2,393 raw / +938 gzip / +690 Brotli.
+- **Goldens / saved reference outputs:** re-recorded by their own doors where these lanes rightly move what a town prints. The composeStateProse variant count is 3,192.
+**The limit of the signature:** it covers these figures. A figure that GROWS before its landing comes back to the owner. A signed register still moves only by its own door, and every re-recording names this page.
+
+## Still the owner's
+(2) The leak cure's steps in the LEDGER-LEAK session. (4) The leak cure's reader, which cannot be replaced until the Fable limit resets on 5 Dec 2026 at 23:00 UTC.
