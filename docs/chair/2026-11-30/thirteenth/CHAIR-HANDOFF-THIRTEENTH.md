@@ -358,3 +358,17 @@ Each seat's start prompt is its session's first message (`list_events` on the se
   (owner-only, a campaign world with counterIntelEnabled): ACCEPTED AS A NAMED LIMIT for the ids point (its key is the
   name-slug identity itself: the 05:20 ruling's item 4); three more view-time picks are unwired and listed. The builder is
   merging fce944924; then "LAND TIP?", the reader's delta and FINAL, the four shards.
+
+## THE CHECK-IN AT 11:07 UTC on 2026-11-30
+| lane | tip on origin | state |
+|---|---|---|
+| THE LINE | fce944924 | the voices landed (126b). CI on it, by job name so far: Chromium end to end, the Deno tests, lint, type ratchets, validation, browser performance, ratchet shards 1 to 4 GREEN; "build and dist" and "golden master under tr_TR" RED (two of the line's red-by-design classes); coverage floors and ratchet shards 5, 6 still running |
+| 124b | 662ef9394 | pre-merge tip; merging fce944924; then "LAND TIP?" |
+| READER 124b 2 | c5efe6a19 | births byte-equal on 1,800 by its own run; the page run and builds in flight; the delta and FINAL on the LAND TIP |
+| 124d | 89f8c61a8 | K12-S1 to S4 being built (the measure over plan C running) |
+| READER 124d | 02ebfe3a1 | its complete measure done; lint and mutants in flight; the FINAL on the new tip |
+| 128 | 173b9a42f (08:15) | NOT PUSHED FOR THREE HOURS: told to push now; U2's run done or near, U1 and U4's runs owed; U3, U5, U6 released |
+| 127 | 420d99d7f | U2 landed on the lane; U3 by (a1) (the matchers to the face key first); U4 to U6 display units in work |
+| LEAK | f0bbb6b49 | on origin; the whole check re-run directly since 10:31, in the test ratchet; READER LEDGER-LEAK 2 at work (a 96-town channel run; the write path; then the DB probes) |
+SEATS: seven active (one over six: the leak's reader); VOICES-ENGINE 3 and READER VOICES 4 closed themselves. WAITING FOR A
+SEAT: 127b's builder. NEXT LANDING: 124b.
