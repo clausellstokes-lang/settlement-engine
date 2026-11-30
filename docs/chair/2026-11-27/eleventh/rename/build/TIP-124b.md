@@ -92,6 +92,10 @@ this one as written; where a figure there is superseded, this section says so.
   card id is its roster key, read from its name, so a DM's rename re-keys the card. At the merge, R4's sample: 1,309 owner lines on 216 of
   300 towns (C 109, V 107), the coup arm 22; shared 0. Each line matched BY EXECUTION to a line the voices' plan prints
   (`tools/voiceset-harness.jsx`, classified by `tools/classify-r4v.mjs`). Its cure is ASSIGNED to point 124e's second unit.
+  READER 124b 2's JUDGMENT (the chair's 12:39): 124b may land with K8-16 open: the line alone moves no less on every summed count (towns
+  whose plan moves under a rename, the line / this tip: C 240 / 240, V 228 / 228; coup arms 66 / 62 and 62 / 59; on 10 of 141 coup arms
+  the tip moves more cards: a re-deal either way). The PRINTED document carries the same limit: `src/pdf/sections/PowerStructure.jsx:274`
+  keys a power's voice by `powerCardId(f.name)`, the name.
 
 ## The named limits (each with its count) and what is not 124b's
 - K8-INVENTORY.md (iv) and (v): ties among powers. ROUTED (born position): powerFor, holderOf R3, coupContenders. LIMITS for the ids point:

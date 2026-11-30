@@ -131,6 +131,11 @@ unwired); `traditions/politics.js:181-185` (the tradition's owner: a seeded inde
 `candidateEvents.js:470-474` (equal-severity candidates under the budget, on a key that embeds the name slug);
 `generators/density/successionGrammar.js:306` (unwired); `religionLegitimacy.js:253` (already by position).
 
+PULSE TIME, from the identity re-read (K8-17, the chair's 12:39): `spatial/cultureDistance.js :: cultureDistance` (:184) compares two
+towns' `governingName` ("same overlord"), read by the pulse's migration and supply kernels and `spatial/smuggle.js`: a rename moves
+ONE side, so a DM's rename in one town parts them. Not routed (no kind is read; the pair is an identity across two records): a NAMED
+LIMIT for the ids point, beside the pulse-time rows above (the walker's row relabelled at 4d15c91ef; (vi) below).
+
 BIRTH ONLY (before any rename can exist): `generators/density/densityRoll.js:198-201` (orderedPowers), `applyDensityLaw.js:500-504`
 (assignRoster's houses), both reached only through `assembleSettlement.js`.
 
