@@ -330,8 +330,13 @@ const ROUTE_BASELINE = Object.freeze({
   // one edge brings the toolbar's ALREADY-FLOORED sites (8) and its two written rulings into
   // the map's closure. `bare` holds at 0 on both rows — nothing sub-floor shipped, and not one
   // fontSize was written, moved or ruled by this unit.
-  '/realm':                 { roots: 2, files: 153, floored: 493, ruled: 3, bare: 0, owner: 'lane 28 — generate/ClerkNote.jsx, mounted here' },
-  '/map':                   { roots: 2, files: 153, floored: 493, ruled: 3, bare: 0, owner: 'lane 28 — generate/ClerkNote.jsx, mounted here' },
+  // ⭐ RE-MEASURED ON THE LEDGER-LEAK CURE (2026-11-30, the chair; unit 6h, commit 7399f1b54, found by
+  // bisect over f0bbb6b49..a168a5919): /realm and /map floored 493 -> 494. 6h adds ONE correctly
+  // floored line reached by both routes: the campaign share option's sentence that visitors of a
+  // shared map do not see the houses a settlement hides by default. `bare` holds at 0 on both
+  // rows: nothing sub-floor shipped.
+  '/realm':                 { roots: 2, files: 153, floored: 494, ruled: 3, bare: 0, owner: 'lane 28 — generate/ClerkNote.jsx, mounted here' },
+  '/map':                   { roots: 2, files: 153, floored: 494, ruled: 3, bare: 0, owner: 'lane 28 — generate/ClerkNote.jsx, mounted here' },
 
   // floored 991 -> 992 (review wave 2 car 3, 2026-09-19): the Library's sample fork used to
   // answer EVERY null with the purchase modal, so it now renders the estate's refusal notice
