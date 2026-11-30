@@ -1037,3 +1037,45 @@ describe('(z2) a tie among powers breaks on born position, never on the name', (
     }
   });
 });
+
+// ── (z3) THE COUP FIELD's TIE BREAKS ON BORN POSITION, NEVER ON THE NAME (READER 124b 2's stopper on 3095329bd; the chair's ruling
+// K8-13 of 09:38 UTC on 2026-11-30): rulingPowerCoup.js :: coupContenders ranked challengers by weight, then power, then the NAME
+// (byWeightDescThenName), and keeps the first three; the Power desk (powerStateProse.js: challengers[0]), derivePowerStrata,
+// EngineSections and the print prose read it at view time. The reader's plant (C dp-metropolis-7, the two leading challengers made
+// to tie, every power renamed to flip the alphabetical order) moved the named challenger on the owner's and the SHARED Power tab.
+// The key is the one (z2) proved stable: the power's born position in the roster.
+import { coupContenders } from '../../src/domain/rulingPowerCoup.js';
+
+describe('(z3) the coup field\'s tie breaks on born position, never on the name', () => {
+  test('two challengers tied in weight and power, the first by name renamed to sort last: the field keeps the same rows in the same order', () => {
+    const s = { powerStructure: { government: 'Elder Council', governingName: 'Elder Council', factions: [
+      { faction: 'Elder Council', isGoverning: true, category: 'government', power: 40 },
+      { faction: 'Amber Guard', category: 'military', power: 30 },
+      { faction: 'Zinc Guard', category: 'military', power: 30 },
+      { faction: 'Salt Traders', category: 'merchant', power: 10 },
+    ] } };
+    const born = coupContenders(/** @type {any} */ (s)).challengers.map((c) => c.name);
+    expect(born, 'the tie is real and the born pick is the first by position, and by name (not vacuous)').toEqual(['Amber Guard', 'Zinc Guard', 'Salt Traders']);
+    const after = clone(s);
+    applyFactionRenameToSettlement(after, 'Amber Guard', 'Zircon Compact', { storeKind: true });
+    expect(coupContenders(/** @type {any} */ (after)).challengers.map((c) => c.name), 'the same rows, the first renamed').toEqual(['Zircon Compact', 'Zinc Guard', 'Salt Traders']);
+    expect(Object.keys(coupContenders(/** @type {any} */ (after)).challengers[0]).sort(), 'the born position ranks and is never returned').toEqual(['archetype', 'name', 'power', 'weight']);
+  });
+
+  test('the reader\'s plant, C dp-metropolis-7: the two leading challengers made to tie, every power renamed so the alphabetical order flips: the field names the same rows', async () => {
+    const P = clone(generateSettlementPipeline(birthConfig({ settType: 'metropolis' }), null, { seed: 'dp-metropolis-7', customContent: {} }));
+    const rowsOf = (/** @type {any} */ rec) => { const nm = (rec.powerStructure.factions || []).map((/** @type {any} */ f) => nameOf(f)); return coupContenders(rec).challengers.map((c) => nm.indexOf(c.name)); };
+    const [a, b] = rowsOf(P);
+    const A = P.powerStructure.factions[a]; const B = P.powerStructure.factions[b];
+    B.category = A.category; B.power = A.power; if ('rawPower' in A) B.rawPower = A.rawPower; if ('powerLabel' in A) B.powerLabel = A.powerLabel;
+    const planted = coupContenders(P).challengers;
+    expect(planted[0].weight === planted[1].weight && planted[0].power === planted[1].power, 'the plant ties the two leaders (not vacuous)').toBe(true);
+    const olds = (P.powerStructure.factions || []).map((/** @type {any} */ f) => String(nameOf(f) ?? ''));
+    const byName = olds.map((n, i) => [n, i]).sort((x, y) => (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : Number(x[1]) - Number(y[1])));
+    const NEW = new Array(olds.length); byName.forEach(([, i], r) => { NEW[Number(i)] = `The ${String.fromCharCode(90 - (r % 26))}${'x'.repeat(1 + Math.floor(r / 26))} Compact`; });
+    expect(String(NEW[a]) > String(NEW[b]) === (olds[a] < olds[b]) || olds[a] === olds[b], 'the new names flip the tied pair\'s alphabetical order').toBe(true);
+    const R = clone(P);
+    olds.forEach((o, i) => { if (o) applyFactionRenameToSettlement(R, o, NEW[i], { storeKind: true }); });
+    expect(rowsOf(R), 'the same challengers, row for row').toEqual(rowsOf(P));
+  }, HEAVY);
+});
