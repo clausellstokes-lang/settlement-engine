@@ -49,6 +49,8 @@ import { settlementOccupation, occupierHoldings } from '../../domain/display/occ
 import FaithSection from '../settlement/FaithSection.jsx';
 import { faithPanelModel } from '../settlement/faithPanelModel.js';
 import { faithReadingOf } from '../../domain/dossier/faithReading.js';
+import { shownTraditionsOf, motifChipOf } from '../../domain/traditions/shownTraditions.js';
+import { CATEGORY_BY_KEY } from '../compendium/customCategoryDefs.js';
 import IconButton from '../primitives/IconButton.jsx';
 import Button from '../primitives/Button.jsx';
 
@@ -193,6 +195,14 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
   // ONE PLAN ON EVERY SURFACE (V-4 (F)): the same custom traditions the dossier's plan reads
   const sessionCustomTraditions = useStore(s => s.customContent?.traditions);
   const sessionVoices = useMemo(() => ({ audience: 'owner', settlement, customTraditions: sessionCustomTraditions }), [settlement, sessionCustomTraditions]);
+  // THE DM'S RITES (POINT 128 U3 (c)): listed only where the dossier's Traditions tab shows them (its own helper: an unlit
+  // town merges them into the founding preview; a lit town's tab shows its mirror alone) and only when the DM has some.
+  const dmRites = useMemo(() => {
+    const shown = shownTraditionsOf(settlement, sessionCustomTraditions);
+    return shown && shown.preview ? shown.recs.filter((r) => r && r.custom) : [];
+  }, [settlement, sessionCustomTraditions]);
+  // the name the authoring form already gives these rows, so the product calls them one thing
+  const dmRitesTitle = String(CATEGORY_BY_KEY.traditions?.label || 'Your traditions');
 
   const phase = useStore(s => s.phase);
   const systemState = useStore(s => s.systemState);
@@ -256,6 +266,7 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
     (dims.length || recent.length) ? ["State", "sf-session-state"] : null,
     war ? ["War", "sf-session-war"] : null,
     faithVisible ? ["Faith", "sf-session-faith"] : null,
+    dmRites.length ? [dmRitesTitle, "sf-session-traditions"] : null,
     npcs.length ? ["NPCs", "sf-session-npcs"] : null,
     hooks.length ? ["Hooks", "sf-session-hooks"] : null,
   ].filter(Boolean);
@@ -391,6 +402,27 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
                   </div>
                 </>
               ) : <FaithSection settlement={settlement} />}
+            </section>
+          )}
+
+          {dmRites.length > 0 && (
+            <section id="sf-session-traditions" aria-label={dmRitesTitle}>
+              <SectionTitle>{dmRitesTitle}</SectionTitle>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                {dmRites.map((rec) => (
+                  <Card key={String(rec.id)}>
+                    <div data-testid="session-dm-rite">
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
+                        <span data-testid="session-dm-rite-name" style={{ fontFamily: serif, fontWeight: 700, fontSize: FS.md, color: INK }}>{rec.name}</span>
+                        <span style={{ fontSize: chromeFontSize(FS.nano, mobile), fontWeight: 800, color: MUTED, flexShrink: 0 }}>{motifChipOf(rec)}</span>
+                      </div>
+                      {rec.expression?.epithet && (
+                        <div style={{ fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.45, fontStyle: 'italic' }}>{rec.expression.epithet}</div>
+                      )}
+                    </div>
+                  </Card>
+                ))}
+              </div>
             </section>
           )}
 
