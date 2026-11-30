@@ -917,3 +917,46 @@ plain node, no test run):
   veil is the ruled design (VOICES-CARDS' D). FOR THE CHAIR's LIST: the head's sentence is true of towns born since the houses
   were stamped, and nearly empty of older saves; if the owner expects quotes on the towns he has already saved, they will be
   sparse there.
+
+## 31. THE LINES THAT KEEP THE QUOTES FROM EVERY READER: EACH HELD (written 09:29 UTC 2026-11-30; CONFIRMED)
+Ruling 12 (E28): "the shared page shows no quote … A TEST HOLDS IT, with a plant". The lines that decide it, each planted
+alone at ae67d51a5 against the nine test files that name the slot or the share (40 tests), 09:15 to 09:19 UTC
+(`rv4-data/mutset.aud.json.txt`, `mut.aud.ae67d51a5.tsv.txt`):
+| mutant | `path :: symbol` | verdict |
+|---|---|---|
+| the provider gives every page the owner's audience | `OutputContainer.jsx :: voicesAudience` | RED, 4: voicesShareSilent's three shared pages and its player view |
+| the provider ignores the player view | the same | RED, 1: "the player view inside the owner's app: no quote" |
+| the provider ignores the PUBLIC page (`!publicDossier` dropped) | the same | SURVIVES the nine files; RED against the 64 files that name `OutputContainer` or `PublicDossierView` (1,107 tests) |
+| the context's default is the owner | `CardVoice.jsx :: VoicesAudienceContext` | RED, 1: CardVoice's fail-closed case |
+| the slot plans as the owner whatever its audience | `CardVoice.jsx :: CardVoice` | SURVIVES: EQUIVALENT (the slot returns before the plan unless its audience is the owner's; read) |
+- THE THIRD, READ CLOSELY. `PublicDossierView.jsx` mounts a share as `<OutputContainer … readOnly playerView={!shareDm} />`: a
+  share with the DM's content revealed is read-only and NOT a player view, and only `!publicDossier` keeps the quotes (and the
+  liar's DM line) off it. `voicesShareSilent.test.jsx` (read whole) mounts every shared page WITH `playerView`, so the rule's own
+  test never meets that page. What reds the mutant is `tests/components/dossierPhoneFloorAllViews.test.jsx`, twice, by a LINE
+  COUNT (its read-only view's "Systems/Power" prose 32 to 35, "World/History" 16 to 18, against MOBILE_BASELINE and
+  DESKTOP_BASELINE): run alone, green clean and red under the mutant (09:27 to 09:28 UTC), so a true kill and no timeout.
+  (The wide run's third red, safetyReaderBytes, is the line's own, red unmutated.)
+- SO THE RULE IS HELD, AND I FILE NO FINDING. A NOTE FOR THE CHAIR: the kill is a census baseline whose own door is "re-measure,
+  re-record in the same car, and name the cause"; one more row in `voicesShareSilent` (`readOnly` with no `playerView`, the
+  share that reveals the DM's content) would hold ruling 12 by name on the one shared page it does not yet mount. The
+  predecessor's page harness found no voice element on that page on 60 rendered towns (section 5): the build is right.
+
+## 32. THE PDF, EXPORTED IN A REAL BROWSER, PRINTS THE SCREEN's QUOTES (written 09:36 UTC 2026-11-30; CONFIRMED on one town)
+"The PDF's render" stood NOT CHECKED in every final so far (the print twin's tests read the document's elements; the sixty-town
+case reads the map handed to the worker). `tools/rv4-mkpdfprobe.mjs.txt` writes an untracked spec from the tree's own
+`e2e/flow-d-export.spec.js` (its mock staff sign-in and helpers word for word): a village is generated and saved, its saved
+dossier's 44 tabs are walked for the quotes the SCREEN shows, then the page's own Export button is clicked and the download
+kept (09:35 to 09:36 UTC; Chromium 158; exit 0; no console error).
+- THE FILE: `qasrtappa_dossier.pdf`, 231,412 B, 25 pages, producer "SettlementForge (react-pdf)", the "Draft Brief" variant
+  (the sheet's default for a draft; it also offers Canon Dossier, Timeline Packet and Campaign State / War Room).
+- THE SCREEN (Qasrtappa, a village in a crisis): 6 quotes, Institutions 3 and Power 3, none a liar's.
+- THE PDF's TEXT (`pdftotext -layout`): exactly 6 opening and 6 closing quotation marks, and each of the screen's 6 quotes
+  word for word with its byline under it: “Folk here count themselves lucky to still have the work.” Arif al-Kindi, the
+  brewster; “The first in each morning share the news of the water.” Maha al-Nuri, the boatwright; “People ask questions now
+  that have nothing to do with the work.” Mais al-Amin, the priest (wrapped over two lines of its column); “Anyone who joins
+  them seems to get the better jobs.” Asma al-Aziz, the bowyer; “People still help each other, whatever the people in charge
+  say.” Khadija ibn Rashid, the sawyer; “People are wondering what all the generosity is for.” Khalid al-Isfahani, the miller.
+  "In truth" occurs 0 times.
+- SO, END TO END IN A BROWSER: `SettlementDetail`'s export, the exporter, the render and the file carry the plan the screen
+  shows, 6 of 6. LIMITS: one town, one variant, no DM's own rite in the store (R3-5 and R4-1 are about that input), no liar
+  on this town (the map's "never a liar's line" is the tests' and the predecessor's 60 towns).

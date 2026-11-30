@@ -1,0 +1,87 @@
+[
+ {
+  "name": "AUD:provider-always-owner",
+  "path": "src/components/OutputContainer.jsx",
+  "old": "    audience: !playerView && !publicDossier ? 'owner' : 'reader',",
+  "new": "    audience: 'owner',",
+  "tests": [
+   "tests/components/CardVoice.test.jsx",
+   "tests/components/cardVoiceSession.test.jsx",
+   "tests/components/cardVoiceSessionPlan.test.jsx",
+   "tests/components/cardVoiceSites.test.jsx",
+   "tests/components/phoneChromeFloor.census.test.js",
+   "tests/components/voicesOnlyInTheSlot.test.jsx",
+   "tests/components/voicesShareSilent.test.jsx",
+   "tests/pdf/cardVoicePdf.test.jsx",
+   "tests/security/voicesVeil.test.js"
+  ]
+ },
+ {
+  "name": "AUD:provider-ignores-player-view",
+  "path": "src/components/OutputContainer.jsx",
+  "old": "    audience: !playerView && !publicDossier ? 'owner' : 'reader',",
+  "new": "    audience: !publicDossier ? 'owner' : 'reader',",
+  "tests": [
+   "tests/components/CardVoice.test.jsx",
+   "tests/components/cardVoiceSession.test.jsx",
+   "tests/components/cardVoiceSessionPlan.test.jsx",
+   "tests/components/cardVoiceSites.test.jsx",
+   "tests/components/phoneChromeFloor.census.test.js",
+   "tests/components/voicesOnlyInTheSlot.test.jsx",
+   "tests/components/voicesShareSilent.test.jsx",
+   "tests/pdf/cardVoicePdf.test.jsx",
+   "tests/security/voicesVeil.test.js"
+  ]
+ },
+ {
+  "name": "AUD:provider-ignores-public-dossier",
+  "path": "src/components/OutputContainer.jsx",
+  "old": "    audience: !playerView && !publicDossier ? 'owner' : 'reader',",
+  "new": "    audience: !playerView ? 'owner' : 'reader',",
+  "tests": [
+   "tests/components/CardVoice.test.jsx",
+   "tests/components/cardVoiceSession.test.jsx",
+   "tests/components/cardVoiceSessionPlan.test.jsx",
+   "tests/components/cardVoiceSites.test.jsx",
+   "tests/components/phoneChromeFloor.census.test.js",
+   "tests/components/voicesOnlyInTheSlot.test.jsx",
+   "tests/components/voicesShareSilent.test.jsx",
+   "tests/pdf/cardVoicePdf.test.jsx",
+   "tests/security/voicesVeil.test.js"
+  ]
+ },
+ {
+  "name": "AUD:context-default-owner",
+  "path": "src/components/primitives/CardVoice.jsx",
+  "old": "createContext(/** @type {VoicesAudienceValue} */ ({ audience: 'reader' }))",
+  "new": "createContext(/** @type {VoicesAudienceValue} */ ({ audience: 'owner' }))",
+  "tests": [
+   "tests/components/CardVoice.test.jsx",
+   "tests/components/cardVoiceSession.test.jsx",
+   "tests/components/cardVoiceSessionPlan.test.jsx",
+   "tests/components/cardVoiceSites.test.jsx",
+   "tests/components/phoneChromeFloor.census.test.js",
+   "tests/components/voicesOnlyInTheSlot.test.jsx",
+   "tests/components/voicesShareSilent.test.jsx",
+   "tests/pdf/cardVoicePdf.test.jsx",
+   "tests/security/voicesVeil.test.js"
+  ]
+ },
+ {
+  "name": "AUD:slot-and-plan-speak-to-anyone",
+  "path": "src/components/primitives/CardVoice.jsx",
+  "old": "mod.voicePlanOf(settlement, { audience, customTraditions })",
+  "new": "mod.voicePlanOf(settlement, { audience: 'owner', customTraditions })",
+  "tests": [
+   "tests/components/CardVoice.test.jsx",
+   "tests/components/cardVoiceSession.test.jsx",
+   "tests/components/cardVoiceSessionPlan.test.jsx",
+   "tests/components/cardVoiceSites.test.jsx",
+   "tests/components/phoneChromeFloor.census.test.js",
+   "tests/components/voicesOnlyInTheSlot.test.jsx",
+   "tests/components/voicesShareSilent.test.jsx",
+   "tests/pdf/cardVoicePdf.test.jsx",
+   "tests/security/voicesVeil.test.js"
+  ]
+ }
+]

@@ -1,0 +1,55 @@
+// usage: node mkpdfprobe.mjs <worktree>
+// Writes an UNTRACKED probe spec into the worktree's e2e folder, made from the tree's own e2e/flow-d-export.spec.js: its
+// imports, its mock staff sign-in and its helpers word for word (everything above its `test.describe`), then ONE test that
+// walks the saved dossier's tabs for the quotes the screen shows, exports the PDF through the page's own Export button, and
+// saves the file and the screen's quotes to scratch. The tracked spec is untouched.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+const wt = process.argv[2];
+const src = readFileSync(join(wt, 'e2e/flow-d-export.spec.js'), 'utf8');
+const cut = src.indexOf("test.describe('Tier 3.7 Flow D");
+if (cut < 0) throw new Error('describe not found');
+const tail = `
+const rv4Slots = (page) => page.locator('[data-testid="card-voice"]').evaluateAll((els) => els.filter((e) => e.getClientRects().length > 0).map((e) => ({
+  line: e.getAttribute('data-voice-line'), kind: e.getAttribute('data-voice-kind'),
+  words: (e.querySelector('span')?.textContent || '').trim(), by: (e.querySelector('[data-testid="card-voice-by"]')?.textContent || '').trim(),
+  dm: !!e.querySelector('[data-testid="card-voice-dm"]'), dmText: (e.querySelector('[data-testid="card-voice-dm"]')?.textContent || '').trim(),
+})));
+const rv4Tabs = (page) => page.locator('main [role="tab"]').evaluateAll((els) => els.map((e) => (e.textContent || '').trim().replace(/\\s+/g, ' ')));
+const rv4Esc = (s) => s.replace(/[.*+?^\${}()|[\\]\\\\]/g, '\\\\$&');
+
+test('rv4 probe: the exported PDF against the quotes the saved dossier shows', async ({ page }) => {
+  test.setTimeout(300_000);
+  const errors = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 300)); });
+  page.on('pageerror', (e) => errors.push('PAGEERROR ' + String(e.message).slice(0, 300)));
+  await seedAuth(page, MOCK_STAFF_EXPORT_AUTH);
+  const openExport = await savedDossierExportButton(page);
+  await page.locator('main [role="tab"]').first().waitFor({ state: 'attached', timeout: 30_000 }).catch(() => {});
+  await page.waitForTimeout(1500);
+  const seen = new Map(); const walked = [];
+  const groups = await rv4Tabs(page);
+  const read = async (label) => { await page.waitForTimeout(800); walked.push(label); for (const q of await rv4Slots(page)) seen.set(q.kind + '|' + q.line + '|' + q.by, { ...q, tab: label }); };
+  for (const g of groups) {
+    await page.locator('main [role="tab"]').filter({ hasText: new RegExp('^\\\\s*' + rv4Esc(g) + '\\\\s*$') }).first().click({ timeout: 5_000 }).catch(() => {});
+    await read(g);
+    for (const sub of (await rv4Tabs(page)).filter((n) => !groups.includes(n))) {
+      await page.locator('main [role="tab"]').filter({ hasText: new RegExp('^\\\\s*' + rv4Esc(sub) + '\\\\s*$') }).first().click({ timeout: 5_000 }).catch(() => {});
+      await read(g + ' > ' + sub);
+    }
+  }
+  const title = (await page.locator('main').innerText()).split('\\n').slice(0, 6).join(' | ').slice(0, 200);
+  await openExport.click();
+  const sheet = page.getByRole('dialog', { name: 'Export Dossier' });
+  await expect(sheet).toBeVisible({ timeout: 10_000 });
+  const sheetButtons = await sheet.getByRole('button').evaluateAll((els) => els.map((e) => (e.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 60)));
+  const commit = sheet.getByRole('button', { name: /^Export (Draft Brief|Canon Dossier|Timeline Packet)$/ });
+  const commitLabel = (await commit.textContent() || '').trim();
+  const [download] = await Promise.all([page.waitForEvent('download', { timeout: 120_000 }), commit.click()]);
+  await download.saveAs(process.env.RV4_PDF_OUT);
+  fs.writeFileSync(process.env.RV4_PDF_OUT + '.json', JSON.stringify({ title, groups, walked: walked.length, commitLabel, sheetButtons, file: download.suggestedFilename(), size: fs.statSync(process.env.RV4_PDF_OUT).size, errors, screen: [...seen.values()] }, null, 1));
+  expect(fs.statSync(process.env.RV4_PDF_OUT).size).toBeGreaterThan(2000);
+});
+`;
+writeFileSync(join(wt, 'e2e/rv4-pdf.probe.spec.js'), src.slice(0, cut) + tail);
+console.log('pdf probe written');
