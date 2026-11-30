@@ -763,6 +763,15 @@ describe('V-9 (13)-a: the seat card\'s state is the page\'s own word for the sea
     });
     expectNoSeedFailures(failures, 'every Contested seat');
   });
+  it('a Critical seat counts as doubted, where no legitimacy flag says so (C dp-town-108)', () => {
+    const s = generateBorn('dp-town-108', 'town');
+    const legit = /** @type {any} */ (s.powerStructure).publicLegitimacy || {};
+    expect([legit.isContested, legit.isLegitimacyCrisis], 'neither flag doubts the seat').toEqual([false, false]);
+    const seats = seatCardsOf(voicePlanOf(s, { audience: OWNER_AUDIENCE }));
+    expect(seats.length, 'the seat card').toBe(1);
+    expect(seats[0].band).toBe('Critical. The seat could fall');
+    expect([seats[0].state, seats[0].silent, seats[0].pools]).toEqual(['seat-doubted', null, ['power.seat-doubted']]);
+  });
 });
 
 describe('V-9 (13)-b: the seat\'s doubt reads the flags its legitimacy label is made from, never the label\'s wording', () => {
