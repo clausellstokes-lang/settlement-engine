@@ -1208,17 +1208,18 @@ export function applyNpcRenameToSettlement(settlement, oldName, newName, namesFr
   // record, where the caller hands in only its cascade buckets)
   const sentence = personNameRewrite(isRecord(namesFrom) ? namesFrom : settlement, oldName, newName);
   // THE BARE BASE IN A KEYED GOAL (the chair's ruling of 03:09 UTC on 2026-11-30: BUILD): a goal whose keyed intent targets the
-  // renamed person BY ID names that person, so its bare base moves too, by `personBareNameRewrite`, before the sentence rule. The
-  // ids are taken before any name key moves; a goal keyed to another person never takes it.
-  const bare = personBareNameRewrite(isRecord(namesFrom) ? namesFrom : settlement, oldName, newName);
+  // renamed person BY ID names that person, so its bare base moves too: `personBareNameRewrite` is that goal's whole rule, the
+  // bare base and the sentence rule's forms in ONE pass (K12-S1: never one rule over another's output, which wrote "Old Old
+  // Minghao Ma"). The ids are taken before any name key moves; a goal keyed to another person never takes it.
+  const keyedGoal = personBareNameRewrite(isRecord(namesFrom) ? namesFrom : settlement, oldName, newName);
   const selfIds = new Set((listOf(settlement.npcs) || []).filter((n) => isRecord(n) && isSameName(n.name, oldName) && typeof n.id === 'string').map((n) => /** @type {StoredRecord} */ (n).id));
-  /** the rule of one goal of `npc`: the bare base first where the goal is keyed to the renamed person @param {StoredRecord} npc @param {string} which */
+  /** the rule of one goal of `npc`: the keyed goal's one-pass rule (the bare base with the sentence forms) where the goal is keyed to the renamed person @param {StoredRecord} npc @param {string} which */
   const goalRuleOf = (npc, which) => {
     // the keyed intent at one vantage, read by its own key, never by a computed index (generators/people/goals.js :: the intent's convention)
     const intents = isRecord(npc.goal) && isRecord(npc.goal.intent) ? npc.goal.intent : null;
     const intent = intents ? (which === 'short' ? intents.short : which === 'long' ? intents.long : null) : null;
     const target = isRecord(intent) && isRecord(intent.target) ? intent.target : null;
-    return bare && sentence && target && target.kind === 'npc' && selfIds.has(target.id) ? (/** @type {unknown} */ v) => sentence(bare(v)) : sentence;
+    return keyedGoal && target && target.kind === 'npc' && selfIds.has(target.id) ? keyedGoal : sentence;
   };
   // THE TOWN's RULE FOR A HOME THE DM EDITED (K2-3 (A); OWNER-ANSWERS-2026-11-30.md: "The DM's own words are never rewritten,
   // on every path"): the field and the ledger's `value` are the DM's words and stay as typed; the ledger's `originalValue`, the

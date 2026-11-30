@@ -170,21 +170,30 @@ const maskDigits = (i) => { let n = i; let out = ''; do { out = String.fromCharC
 /** @param {string} digits @returns {number} */
 const unmaskDigits = (digits) => [...digits].reduce((n, c) => n * 255 + (c.charCodeAt(0) - 0xE001), 0);
 
+/** @typedef {{ from: string, to: string, shields: string[] }} RenameStep one form of the old name, what is written in its place, the stored names that shield it */
+
 /**
- * One sentence, the old name rewritten wherever it is not inside another stored name.
- * @param {string} sentence @param {string} oldName @param {string} newName @param {string[]} shields the names that hold it
+ * One sentence, each step's old form rewritten wherever it is not inside another stored name, IN ONE PASS (K12-S1, the
+ * thirteenth chair's ruling of 09:53 UTC on 2026-11-30, READER 124d's stopper): what a step writes is MASKED (the K2-9
+ * placeholder) from every later step, so a later form never finds the old name inside a new name that holds it ("Minghao Ma"
+ * -> "Old Minghao Ma" never writes "Old Old Minghao Ma"); a step's shields are restored after it, as the steps ran apart before.
+ * @param {string} sentence @param {RenameStep[]} steps
  * @returns {string}
  */
-function rewrite(sentence, oldName, newName, shields) {
+function rewrite(sentence, steps) {
   if (MASK_RANGE.test(sentence)) return sentence; // FAIL CLOSED (K2-9 (b)): a home already holding the mask's range
-  if (!shields.length) return substituteWholeWord(sentence, oldName, newName);
   /** @type {string[]} */
   const held = [];
-  let masked = sentence;
-  for (const name of shields) {
-    masked = masked.replace(new RegExp(escapeRegex(name), 'gu'), (m) => { held.push(m); return `\uE000${maskDigits(held.length - 1)}\uE000`; });
+  const mask = (/** @type {string} */ m) => { held.push(m); return `\uE000${maskDigits(held.length - 1)}\uE000`; };
+  const unmask = (/** @type {string} */ t, /** @type {(i: number) => boolean} */ keep) => t.replace(/\uE000([\uE001-\uE0FF]+)\uE000/gu, (/** @type {string} */ m, /** @type {string} */ d) => (keep(unmaskDigits(d)) ? m : held[unmaskDigits(d)]));
+  let out = sentence;
+  for (const { from, to, shields } of steps) {
+    const start = held.length;
+    for (const name of shields) out = out.replace(new RegExp(escapeRegex(name), 'gu'), mask);
+    const end = held.length;
+    out = unmask(substituteWholeWord(out, from, mask(to)), (i) => i < start || i >= end); // the step's shields back; what it wrote stays masked
   }
-  return substituteWholeWord(masked, oldName, newName).replace(/\uE000([\uE001-\uE0FF]+)\uE000/gu, (/** @type {string} */ _m, /** @type {string} */ d) => held[unmaskDigits(d)]);
+  return unmask(out, () => false);
 }
 
 /**
@@ -212,16 +221,24 @@ export function townNameRewrite(settlement, oldName, newName) {
  */
 export function personNameRewrite(settlement, oldName, newName) {
   if (!settlement || typeof settlement !== 'object') return null;
-  const from = text(oldName); const to = text(newName);
+  const steps = personStepsOf(settlement, text(oldName), text(newName));
+  return steps ? ruleOf(steps) : null;
+}
+
+/**
+ * The person's sentence rule as steps, run in one pass (K12-S1): THE SECOND FORM first (K12, point 124d): the generator writes
+ * the possessive of a born name that holds its role in brackets STRIPPED ("Masao Deng the brewer's", never "Masao Deng (the
+ * brewer)'s"), so that form is rewritten to the new name's own possessive (stripped again where the new name holds a bracket),
+ * and a rename back restores it byte for byte; then the full name. Null where the full name's rule is null (the do-nothing rule).
+ * @param {object} settlement @param {string} from @param {string} to @returns {RenameStep[] | null}
+ */
+function personStepsOf(settlement, from, to) {
   const names = personShieldsOf(settlement, from, to);
-  const full = ruleOver(names, from, to);
+  const full = stepOver(names, from, to);
   if (!full) return null;
-  // K12 (point 124d): THE SECOND FORM. The generator writes the possessive of a born name that holds its role in brackets
-  // STRIPPED ("Masao Deng the brewer's", never "Masao Deng (the brewer)'s"): that form is rewritten first, to the new name's
-  // own possessive (stripped again where the new name holds a bracket), so a rename back restores it byte for byte.
   const fromStripped = strippedFormOf(from); const toStripped = strippedFormOf(to);
-  const possessive = fromStripped || toStripped ? ruleOver(names, `${fromStripped || from}'s`, `${toStripped || to}'s`) : null;
-  return possessive ? (v) => full(possessive(v)) : full;
+  const possessive = fromStripped || toStripped ? stepOver(names, `${fromStripped || from}'s`, `${toStripped || to}'s`) : null;
+  return possessive ? [possessive, full] : [full];
 }
 
 /**
@@ -241,24 +258,29 @@ function personShieldsOf(settlement, from, to) {
 }
 
 /**
- * THE BARE BASE IN A KEYED GOAL (K12, point 124d; the twelfth chair's ruling of 03:09 UTC on 2026-11-30: BUILD). The generator
- * names a bracketed person in a goal by the BARE BASE ("Clear the debt to Pradeep Kapur ..."), a base a second person shares
- * ("Pradeep Kapur (the boat-headman)"), so the text alone cannot say who is meant. The CALLER says it: this rule is applied ONLY
- * to a goal whose keyed intent targets the renamed person by its durable id (`factionRename.js :: applyNpcRenameToSettlement`),
- * and BEFORE `personNameRewrite`. It rewrites the old name's bare base, whole word, to the new name's own bare base, with the
- * sentence rule's shields and do-nothing (null where that rule is null), the renamed person's own bracketed forms shielding (the
- * sentence rule writes those). So a rename back restores the bare base byte for byte. Every other home of a bare base is a
- * NAMED LIMIT: the text cannot say which person it means, and the rename does not guess.
+ * THE RULE OF A GOAL KEYED TO THE RENAMED PERSON (K12, point 124d; the twelfth chair's ruling of 03:09 UTC on 2026-11-30: BUILD;
+ * K12-S1, one pass). The generator names a bracketed person in a goal by the BARE BASE ("Clear the debt to Pradeep Kapur ..."), a
+ * base a second person shares ("Pradeep Kapur (the boat-headman)"), so the text alone cannot say who is meant. The CALLER says
+ * it: this rule is applied ONLY to a goal whose keyed intent targets the renamed person by its durable id (`factionRename.js ::
+ * applyNpcRenameToSettlement`). It is the sentence rule with ONE MORE STEP, run first in the same pass: the old name's bare base,
+ * whole word, to the new name's own bare base, with the sentence rule's shields and do-nothing (null where that rule is null, or
+ * where a stored name IS the bare base), the renamed person's own bracketed forms shielding. Where the two bare bases are equal
+ * ("Minghao Ma" -> "Minghao Ma (the elder)"), the step writes the base as it stands and claims it, so no later step rewrites it.
+ * A rename back restores the bare base byte for byte. Every other home of a bare base is a NAMED LIMIT: the text cannot say
+ * which person it means, and the rename does not guess.
  * @param {object} settlement the town's record (before or after the person's rename)
  * @param {string} oldName @param {string} newName
  * @returns {((v: unknown) => unknown) | null}
  */
 export function personBareNameRewrite(settlement, oldName, newName) {
-  if (!personNameRewrite(settlement, oldName, newName)) return null; // the sentence rule's do-nothing, unchanged
+  if (!settlement || typeof settlement !== 'object') return null;
   const from = text(oldName); const to = text(newName);
+  const steps = personStepsOf(settlement, from, to);
+  if (!steps) return null; // the sentence rule's do-nothing, unchanged
   const fromStripped = strippedFormOf(from);
   const own = fromStripped ? [from, `${fromStripped}'s`] : []; // the renamed person's bracketed forms: the sentence rule's
-  return ruleOver([...personShieldsOf(settlement, from, to), ...own], bareOf(from), bareOf(to));
+  const bare = stepOver([...personShieldsOf(settlement, from, to), ...own], bareOf(from), bareOf(to), true);
+  return bare ? ruleOf([bare, ...steps]) : null;
 }
 
 /** The bare base of a born name that holds its role in brackets ("Pradeep Kapur (the militia captain)" -> "Pradeep Kapur"); any
@@ -285,14 +307,27 @@ function strippedFormOf(name) {
  * @returns {((v: unknown) => unknown) | null}
  */
 function ruleOver(others, oldName, newName) {
+  const step = stepOver(others, oldName, newName);
+  return step ? ruleOf([step]) : null;
+}
+
+/**
+ * One step of the rule (K12-S1): null where nothing is rewritten. `claim`: a step whose two forms are equal still claims its
+ * form (it is written as it stands, and no later step of the pass rewrites it).
+ * @param {string[]} others @param {string} oldName @param {string} newName @param {boolean} [claim]
+ * @returns {RenameStep | null}
+ */
+function stepOver(others, oldName, newName, claim = false) {
   const from = text(oldName);
   const to = text(newName);
-  if (!from || !to || from === to) return null;
+  if (!from || !to || (from === to && !claim)) return null;
   if (MASK_RANGE.test(from) || MASK_RANGE.test(to)) return null; // FAIL CLOSED (K2-9 (b)): a name holding the mask's range
   if (others.includes(from)) return null;
-  const shields = others.filter((n) => n !== from && substituteWholeWord(n, from, '\uE001') !== n);
-  return (v) => (typeof v === 'string' ? rewrite(v, from, to, shields) : v);
+  return { from, to, shields: others.filter((n) => n !== from && substituteWholeWord(n, from, '\uE001') !== n) };
 }
+
+/** @param {RenameStep[]} steps @returns {(v: unknown) => unknown} */
+const ruleOf = (steps) => (v) => (typeof v === 'string' ? rewrite(v, steps) : v);
 
 /**
  * THE CAMPAIGN's STORES THAT NAME ITS TOWNS (point 124c, K2-12: measured on observed-shape-corpus.mjs producer 2's campaign,
