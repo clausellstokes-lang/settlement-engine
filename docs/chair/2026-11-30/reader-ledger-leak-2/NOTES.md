@@ -811,3 +811,59 @@ As on f0bbb6b49, figure for figure: on each of the nine default channels every e
 0 `value`, 0 marks in a ledger, 0 marks outside one; the owner's record, Revert, `full: true` and the DM share equal to
 master 96 of 96 on each road; unedited towns byte-equal 96 of 96 on five channels (a fresh share at rest 52 of 96: the
 other 44 hide a house).
+
+## 13:30 UTC: THE BUILT 6h (LL-14 AS AMENDED) JUDGED ON 86ef32033 (7399f1b54 and its census; `/home/user/cure3`, detached)
+AS BUILT (22 changed lines, client only, 204 untouched): `lib/gallery.js :: atRestDossier(row)` =
+`sanitizeDossier({ ...row, gallery_member_overrides: writeShareVeil({}, []) })` (the gallery page's own door, with the
+marked-empty veil); the party link's fallback calls it; `CampaignWorldView.jsx` projects the chosen member IN THE VIEW
+(`selectedPage`), not in the fetch. Two new sentences on the DM's screens.
+
+| my two roads, by their own code (`map-member.test.jsx`, `party-link.test.jsx`) | bff347e11 | 86ef32033 (6h) |
+|---|---|---|
+| campaign member page, r2-8279 / 7696 / 11 / 9286 (2, 4, 8, 6 houses hidden whole by default): names and descriptions PRINTED | all, with descriptions | **0 and 0, every town** |
+| …`Shadow Economy: N% capture` printed; the criminal income row printed | yes; `Thieves' Guild Revenue` | no; none |
+| …the record `fetchGalleryMap` RETURNS (what an import of the map clones) still holds the hidden houses | 2, 4 | **2, 4, 8, 6: THE IMPORT IS UNTOUCHED** (the projection sits in the view, as asked) |
+| the party link, r2-8279 / 7696: in the record; printed | 2 of 2, 4 of 4; all | **0 of 2, 0 of 4; none**; its lines = the gallery page's (2,408; 1,931) |
+| the gallery page, a marked share | 0 | 0 |
+| the gallery page, a share older than the veil (unmarked) | printed | printed, unchanged (X-21's rule stands there) |
+
+- THE BUILDER's OWN MEASURE (its record): 121 births, mine among them, the real chain under PGlite, both roads through the
+  real client, the campaign road rendered: 212 houses named and described on each road before, 0 after; each road byte-equal
+  to the gallery page at rest 121 of 121. My four towns agree.
+- ALSO GAINED, unsaid in its record: the member page now passes the client's own `toPublicSafe` (through `sanitizeDossier`),
+  so it no longer prints the server's answer raw in the window before 204.
+- THE WORDS ON THE SCREENS: the party link bar: "Players who open this link do not see the houses the town hides by default,
+  such as criminal houses." The campaign option: "Anyone who opens the shared map can open the public page of every
+  settlement on it, including ones you have not published. Visitors who open a settlement on the shared map do not see the
+  houses it hides by default, such as criminal houses." TRUE of the built pages; plain.
+- THE LOSS STANDS AS RULED: on those two pages no setting opens a default-hidden house (no curate door; no overrides answered).
+
+## 13:31 to 13:35 UTC: 6h's MUTANTS, ITS SENTENCES AS THEY PRINT, AND WHETHER IT CAN BE REVERTED ALONE (tools `m3-mutants-6h.mjs`, `sentences.test.jsx`; sent 13:35)
+- MUTANTS (a scratch copy of 86ef32033, the unit's three test files): the builder's 4 of 4 killed by an assertion (the party road
+  unveiled; the member handed raw; unmarked `{}` for the resting veil; the DM door opened). Mine: 5 of 6 killed (each new
+  sentence removed; the campaign sentences shown under "Map only"; "including ones you have not published" dropped; the
+  member page not re-projected when another member is chosen). The sixth (the rest door reading the row's own overrides
+  when it has any) survives and is equivalent today: neither function answers any.
+- THE SENTENCES, RENDERED. The party link bar, one italic line: "Only people with this exact link can open it. It never
+  appears in the public gallery. Rotate the link to revoke every copy you've shared. Players who open this link do not see
+  the houses the town hides by default, such as criminal houses." The campaign share, "Map and campaign" chosen, under
+  its old helper line: "Anyone who opens the shared map can open the public page of every settlement on it, including ones
+  you have not published. Visitors who open a settlement on the shared map do not see the houses it hides by default, such
+  as criminal houses." True of the built pages. (More than houses is hidden there: the criminal services, the shadow
+  economy, a criminal faction's depth; "such as" carries it.)
+- **"REVERT 6h's ONE COMMIT": NOT ONE.** In a clean scratch copy at 86ef32033 (no probe file of mine in it: the lighting census
+  counts test files, and my own `tests/reader/` files redden it, which cost me one false reading first): base 243 of 243;
+  7399f1b54 reverted ALONE: `sovereigntyLightingContract.walker.test.js`, the census, RED (1 failed, 239 passed); 7399f1b54
+  AND its census commit 86ef32033 reverted: 240 of 240. Every later unit refreezes that same baseline on top, so after
+  them it is "revert 6h, then refreeze the census by its own door", not a revert. And 6i's "one case on each road" must
+  not live in 6h's own test file, or the revert takes them or leaves them red.
+
+## THE CHAIR's RULINGS OF 13:29 AND ITS BRIEF OF THE UNITS STILL OWED (`UNITS-REMAINING.md` on its record, 90067d043)
+- THE OLD-CLIENT WINDOW STAYS NAMED (the site first, then 204, back to back; reload).
+- 6h STAYS IN THE BRANCH AS A KNOWING DEPARTURE FROM X-21 ("no defaults are imposed on a page the owner already published"),
+  put to the owner plainly at the head of his note, with how to drop it; the note's "the page itself hides them" gains the
+  exception (a public share older than the veil hides nothing until its owner opens Manage and saves) and the count.
+- STILL OWED, in order: **6i** (the mixed case by the label of the shown houses; every criminal income row under the block
+  `power.criminalUnderside`); **6m** (m1: curate "Done" clamps by the row's saved switch, and 6e's cache patch pinned or the
+  hook holds the switch; m2: the arms no test holds: R29, R28, R33, R34, R21, R31; the equivalents listed with why);
+  **6k** (the two helpers out of the eager `userEdits.js`); **6f** (the owner's note); **6s** LAST (what is still over).

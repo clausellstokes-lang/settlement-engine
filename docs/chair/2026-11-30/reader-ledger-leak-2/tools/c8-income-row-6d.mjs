@@ -18,6 +18,10 @@
  *    guild hidden and the market shown)?
  * 5. BOTH DIRECTIONS: every labelling house opened: the row is back, as born.
  * 6. A HOUSE HIDDEN BY ADDRESS, NOT WHOLE (its card opened, its description eye closed): the row stays.
+ * 7. THE BLOCK (unit 6i, LL-12 as re-ruled 13:08): every criminal income row belongs to X-21c's
+ *    `block:power.criminalUnderside`. The same measures with that block OPENED by the DM (the row
+ *    may then show; the house rule and the mixed case decide), and every labelling house opened
+ *    with the block left CLOSED (the row must stay away).
  */
 import { writeFileSync } from 'node:fs';
 import { CURE, MASTER, TOWNS, tree, configSweep, birth, seedOf, json, canon, overridesOf, now } from './lib.mjs';
@@ -32,7 +36,10 @@ const crimRow = (page) => (page.economicState?.incomeSources || []).find(r => r 
 const R = { probe: 'c8-income-row-6d', at: now(), tree: CURE, towns: TOWNS, birthsEqual: 0, birthsDiffer: [],
   bornRow: {}, restRow: {}, restRowComposedFromHiddenOnly: {}, restPagesPrintingTheCaptureShare: {}, restPagesWithCaptureField: 0,
   mixed: { townsWithTwoOrMoreLabellingHouses: 0, openings: 0, rowServed: 0, rowServedTellingOfAFlagWhollyHidden: {}, examples: [] },
-  allOpened: { towns: 0, rowBackAsBorn: 0, differ: [] }, byAddress: { cases: 0, rowStays: 0 } };
+  allOpened: { towns: 0, rowBackAsBorn: 0, differ: [] }, byAddress: { cases: 0, rowStays: 0 },
+  blockOpen: { restRow: {}, composedFromHiddenOnly: {}, mixed: { openings: 0, rowServed: 0, telling: {} }, allHousesOpened: { towns: 0, rowBackAsBorn: 0 }, captureFieldBack: 0 },
+  blockClosedAllHousesOpened: { towns: 0, rowServed: 0 } };
+const BLOCK = { address: 'block:power.criminalUnderside', hidden: false };
 for (let k = 0; k < TOWNS; k += 1) {
   const bornM = json(birth(M, cfg, k)); const bornC = json(birth(C, cfg, k));
   if (canon(bornM) === canon(bornC)) R.birthsEqual += 1; else R.birthsDiffer.push(seedOf(k));
@@ -56,9 +63,33 @@ for (let k = 0; k < TOWNS; k += 1) {
     const needs = NEEDS[row.source] || [];
     if (needs.length && needs.every(f => byFlag[f].every(h => !shownAt(rest).has(h.name)))) R.restRowComposedFromHiddenOnly[row.source] = (R.restRowComposedFromHiddenOnly[row.source] || 0) + 1;
   }
+  // 7. the block opened, the houses as they rest
+  const open = C.V.projectShareVeil(pub, overridesOf(C, [BLOCK]));
+  const orow = crimRow(open);
+  if (open.economicState?.safetyProfile && 'blackMarketCapture' in open.economicState.safetyProfile) R.blockOpen.captureFieldBack += 1;
+  if (orow) {
+    R.blockOpen.restRow[orow.source] = (R.blockOpen.restRow[orow.source] || 0) + 1;
+    const n2 = NEEDS[orow.source] || [];
+    if (n2.length && n2.every(f => byFlag[f].every(h => !shownAt(open).has(h.name)))) R.blockOpen.composedFromHiddenOnly[orow.source] = (R.blockOpen.composedFromHiddenOnly[orow.source] || 0) + 1;
+  }
   const needs = NEEDS[bornRow.source] || [];
   const labelling = [...new Set(needs.flatMap(f => byFlag[f]))];
   if (!labelling.length) continue;
+  const openAll = labelling.map(h => ({ address: `card:institution:${idOf(h)}`, hidden: false }));
+  R.blockOpen.allHousesOpened.towns += 1;
+  const bo = crimRow(C.V.projectShareVeil(pub, overridesOf(C, [BLOCK, ...openAll])));
+  if (bo && canon(bo) === canon(bornRow)) R.blockOpen.allHousesOpened.rowBackAsBorn += 1;
+  R.blockClosedAllHousesOpened.towns += 1;
+  if (crimRow(C.V.projectShareVeil(pub, overridesOf(C, openAll)))) R.blockClosedAllHousesOpened.rowServed += 1;
+  if (labelling.length >= 2) for (const h of labelling) {
+    R.blockOpen.mixed.openings += 1;
+    const page = C.V.projectShareVeil(pub, overridesOf(C, [BLOCK, { address: `card:institution:${idOf(h)}`, hidden: false }]));
+    const r = crimRow(page);
+    if (!r) continue;
+    R.blockOpen.mixed.rowServed += 1;
+    const t = tells(page, r);
+    if (t.length) { const key = `${r.source} | opened: ${h.name} | wholly hidden: ${t.join('+')}`; R.blockOpen.mixed.telling[key] = (R.blockOpen.mixed.telling[key] || 0) + 1; }
+  }
   // 5. every labelling house opened
   R.allOpened.towns += 1;
   const allOpen = C.V.projectShareVeil(pub, overridesOf(C, labelling.map(h => ({ address: `card:institution:${idOf(h)}`, hidden: false }))));
@@ -98,3 +129,5 @@ for (const [key, n] of Object.entries(R.mixed.rowServedTellingOfAFlagWhollyHidde
 for (const e of R.mixed.examples.slice(0, 4)) console.log('   e.g.', JSON.stringify(e));
 console.log('EVERY LABELLING HOUSE OPENED:', JSON.stringify(R.allOpened));
 console.log('OPENED, ITS DESCRIPTION EYE CLOSED:', JSON.stringify(R.byAddress));
+console.log('THE BLOCK power.criminalUnderside OPENED BY THE DM:', JSON.stringify(R.blockOpen));
+console.log('THE BLOCK CLOSED, EVERY LABELLING HOUSE OPENED:', JSON.stringify(R.blockClosedAllHousesOpened));

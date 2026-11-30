@@ -3,30 +3,27 @@ branch: lane/reader-ledger-leak-2026-11-29 (push ONLY this; no pull request; not
 judged: lane/ledger-leak-rebuild-2026-11-30 at f0bbb6b49 against master db832c89, each a DETACHED worktree (/home/user/cure, /home/user/master)
 started Mon Nov 30 10:44 UTC 2026
 
-## 13:10 UTC: where this stands (my context began with a summary at 12:07; COMMON, the start message and this file re-read)
+## 13:36 UTC: where this stands (my context began with a summary at 12:07; COMMON, the start message and this file re-read)
 - THE CHAIR's MESSAGES ARRIVE IN THE NOTIFICATION QUEUE, NOT AS TURNS: read the queue (ReadNotifications) before every
-  message and before the whole word. Seven sat there from 11:16 to 12:55.
-- THE TIP MOVED: the cure's branch is at bff347e11 (6d LL-12, 6e, 6g LL-13 over f0bbb6b49), in `/home/user/cure2`
-  (detached; scratch copy `wt-cure2-copy`). Still to come from the builder: 6h (LL-14: the default veil on the campaign
-  member page and the party link), 6f (the owner's note), 6s (two size ceilings). THE WHOLE WORD IS WRITTEN ON THE LAST TIP.
-- CONFIRMED on f0bbb6b49 (every figure in NOTES.md): the channels, 204 and its reversal, every definer answer, the hostile
-  shapes, legacy saves, the screen's roads, the import and the windows, the mutants (the builder's 60 of 60; 19 of my 55
-  survive, 7 equivalent), the page and the phone, LL-8's totality, the gates (8 of 8 green), the owner's note step by step.
-- CONFIRMED on bff347e11: births equal 300 of 300; 6d right at rest (32 rows to 1) and LEAKING IN THE MIXED CASE (63 of 99
-  single openings; sent 13:05); the generic row prints the capture share the default veil hides (31 of 300; sent); 6g cures
-  F3; 6e cures R4 and rests on a cache patch; `handleCurateDone` still clamps by the unsaved tick (R13).
-- SENT TO THE CHAIR: 11:12 S1; 11:53 interim; 12:13 F3; 12:20 F4; 12:24 S1 widened; 13:00 the party link and LL-14 (2);
-  13:05 6d judged; 13:08 the order of the steps, the eager bytes, "published or not".
-- RUNNING (background, started 13:07): `m2-mutants-units.mjs` (the builder's 18 of 6d and my 9 of 6d, 6e, 6g) in `wt-cure2-copy`.
-- NOT YET SENT: my survivors by name (the chair asked for one message); 6e's cache patch and the curate "Done" sibling;
-  F5 and the note's other faults for unit 6f (the 6c/7a sentence, #74 before any push of master, the undo, query (a)'s reach).
+  message and before the whole word. Its brief of the units still owed: `UNITS-REMAINING.md` on its record branch.
+- THE TIPS, each in a detached worktree: f0bbb6b49 `/home/user/cure` (the first judged); bff347e11 `/home/user/cure2`
+  (6d, 6e, 6g); 86ef32033 `/home/user/cure3` (6h). Scratch copies `wt-cure*-copy` hold my probe test files; `wt-cure3-clean`
+  holds none (the lighting census counts test files: run census-bearing tests only there).
+- JUDGED AND SENT: everything on f0bbb6b49 (NOTES.md whole); 6d (right at rest, the mixed case leaks: re-ruled as 6i), 6e
+  (cures R4; rests on a cache patch; the curate "Done" sibling: re-ruled as 6m), 6g (cures F3), 6h (holds my two roads;
+  not revertable by one commit); the order of the owner's steps; the eager bytes (6k); the old client's shapes (the window
+  stays named); "published or not"; a share older than the veil; my survivors by name.
+- STILL OWED BY THE BUILDER: 6i, 6m, 6k, 6f, 6s (in that order). THE WHOLE WORD IS WRITTEN ON THE LAST TIP, which the chair sends.
 
 ## the very next steps, in order
-1. Read m2; send the survivors and the 6e/6f items in one message; push.
-2. Regression on bff347e11: `CURE=/home/user/cure2 node c1-veil-rest.mjs`, `a1-channels.mjs`; the page walk in `wt-cure2-copy`.
-3. When the builder's next tip comes (6h, 6f, 6s): fetch, a detached worktree, the party-link and map-member probes by
-   render, the note read step by step again, the gates as named commands.
-4. The whole word; push.
+1. Read the queue; `git fetch origin lane/ledger-leak-rebuild-2026-11-30`; when the tip moves: a detached worktree and a
+   scratch copy of it, the unit's diff read whole.
+2. 6i: `CURE=<tip> TOWNS=300 node c8-income-row-6d.mjs` (it now measures the block closed and opened, the mixed case, both
+   directions); the page by render (`pages-walk.test.jsx`); the two roads (`map-member`, `party-link`).
+3. 6m: `screen-roads.test.jsx` (R13, R2, R14 both ways); my mutants R13, R14, N04, R29, R28, R33, R34, R21, R31 re-planted.
+4. 6k: `d2-eager-closure.mjs`; `c5`, `c9` (the import and the two readers unchanged).
+5. 6f: the note read step by step again; `q2-owner-queries.mjs` with its queries as finally written; the applied-head pin.
+6. The last tip: `a1`, `c1`, `b1` (10 towns), the gates as named commands; then the whole word; push.
 
 ## how to resume from this branch alone
 `npm ci` here; `git fetch origin lane/ledger-leak-rebuild-2026-11-30 && git worktree add --detach ../cure FETCH_HEAD`;
