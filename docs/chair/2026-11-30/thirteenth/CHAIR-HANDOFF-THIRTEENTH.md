@@ -89,3 +89,9 @@ Each seat's start prompt is its session's first message (`list_events` on the se
   U12 as its own point, **127b**, measured by the same seat in the same table (writers, matchers, births and pages moved on a
   scratch wiring, what still falls back after it) and built only on the chair's ruling. FOR THE OWNER: his word of 2026-11-20
   on titles by culture is not live on any page today.
+- 08:09 UTC on 2026-11-30: **128b-1: THE 26 CAMPAIGN-TIME PARTY LINES, WORDING RULED** (the table: `INBOX-128b-WORDING.md` at cdcff24f3 on
+  `lane/page-truth-128-2026-11-30`, read whole by the chair). The 12 TRAD_HOOKS: the party clause deleted, as proposed. The
+  14 faction seeds: as proposed, but F3 ("A cleric is quietly offering evidence of similar corruption inside the temple
+  itself.") and F13 ("A guild contact is looking for someone to make sure a specific candidate becomes the next watch
+  captain.") amended by the chair. Built after U1, U2, U4 are proven, its own commit, births measured 0 first.
+  **THE OWNER's VETO LIST GAINS these 26 wordings** (`OWNER-VETO-128b.md` on the lane when built).
