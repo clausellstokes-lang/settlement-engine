@@ -1083,7 +1083,7 @@ their census door and the STATE. I judge e35d9ec12; 184377a9b is its ancestor.
   'Critical'"; "C dp-thorp-1, a Contested seat: the chip reads 'Contested'"; "C dp-thorp-0, a Stable seat: the chip reads
   'Uncontested'"; "C dp-hamlet-64 planted vacant: the split seat reads as ONE row, and that row is silent `vacant-seat`".
 
-## 34. THE FINAL (sent to the chair at 10:33 UTC 2026-11-30 by `date -u`): VOICES STANDS, ON e35d9ec12
+## 34. THE FINAL (written 10:33 UTC, delivered to the chair at 10:34 UTC 2026-11-30 by `date -u`; its first line "READER VOICES 4 FINAL: VOICES STANDS"; the message is this section's table and lists, shortened): VOICES STANDS, ON e35d9ec12
 THE VERDICT: the voices join `lane/survey-voices-join-2026-11-30` at e35d9ec126abd831cb26b8b5c602f2b45f86c795 stands against
 the line `lane/join-2026-11-14` at b340f50a0 (both read on origin at 10:33 UTC), for a landing by fast-forward. No condition.
 | judged | result | where |
