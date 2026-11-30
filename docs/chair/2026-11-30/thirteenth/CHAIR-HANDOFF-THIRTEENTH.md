@@ -342,3 +342,10 @@ Each seat's start prompt is its session's first message (`list_events` on the se
   name whose word begins an event's word silences that rite's cause under TRAD-4's word rule.
   **A SLIP, RECORDED AS THE READER REPORTED IT:** on one commit of its notes branch a pre-commit hook did not run (a
   mistyped flag); it then ran the hook's own program over that commit: exit 0, no change.
+- 10:54 UTC on 2026-11-30: **127-3: THE SEAT's STOP AT U3 (the mint form), RIGHT; THE CHAIR's "no matcher of a face moves" WAS FALSE.** Its
+  canonical diff (every old and new face phrase one token): 984 births move as predicted, but 551 towns move BEYOND the
+  phrases (other people cast and ranked), because birth matchers read the WORDS of `card.role` (`npcStructure.js`'s
+  "priest" relevance, `crisisCast.js`'s role regexes, `roleCategory.js`, the "reeve" head word). **RULED (a1):** the mint
+  form stands and those matchers read the FACE KEY (`faceOfRole`), today's answers kept: first the re-point alone with
+  births byte-equal (1,800), then the six forms with 0 towns moving beyond the phrases. Whether a dean should count as a
+  priest for relevance is named, not built. 127b builds on the re-pointed matchers.
