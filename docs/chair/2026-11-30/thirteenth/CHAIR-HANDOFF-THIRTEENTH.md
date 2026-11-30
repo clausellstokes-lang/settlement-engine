@@ -519,3 +519,35 @@ SEATS: seven active. WAITING FOR A SEAT: 127b's builder; 124e's (after 124b land
   taken: right if the line alone moves no less; its probe at fce944924 is running. It also holds K8-13's cure at 662ef9394
   (fifteen mutants red; contenders 0 | 0 on 1,800) and the builder's merge and sizes to the byte.
 - 12:19 UTC on 2026-11-30: the leak branch's local commits 6d and 6e pushed as transport: `lane/ledger-leak-rebuild-2026-11-30` at 90f0b7bee.
+
+## FIVE REPORTS RULED AT 12:27 UTC on 2026-11-30
+- **LL-14 (the leak cure, unit 6h), ON THE READER's F4: THE VEIL DOES NOT EXIST ON A SHARED CAMPAIGN MAP's MEMBER PAGE**
+  (master and the cure alike; CONFIRMED by its render on r2-8279: the default-hidden "Thieves' guild (powerful)" printed
+  on 4 views WITH ITS DESCRIPTION, "Whisper market" on 3; `get_gallery_map` answers the live record and
+  `CampaignWorldView.jsx` hands it raw to the public view: no `sanitizeDossier`, no `projectShareVeil`). **RULED: IN THE
+  CURE, CLIENT-ONLY:** the member page projects the DEFAULT veil through the same one door the gallery page and the party
+  link use. NAMED for the line's share veil (no SQL here): on a campaign map and on a party link only the default veil
+  runs (eyes a DM closed by hand are open there); the map answers the live town; `get_gallery_map` answers every active
+  member town of the shared campaign, published or not (the reader is asked whether that is a leak or the share's meaning).
+- **THE LEAK BUILDER's 6d, 6e, 6g ARE BUILT** (in `/home/user/leak2`; on origin to 80597a0d0; local bff347e11): 6d by
+  provenance (the label rule moved verbatim to `src/domain/criminalIncome.js`, births byte-equal 572 of 572; 57 rows
+  withheld on 572 births: Syndicate 36, Smuggling 20, Thieves' 1; red first 6 of 15); 6e (a refresh freezes by the row's
+  SAVED switch); 6g (LL-13, decided once). The reader's "S1 widened" (32 of 300 towns print a row composed from hidden
+  houses) is what 6d already takes. Its narrower cure (fall back to the generic label) NOT taken for now, on Q1's
+  principle; the reader judges the built page (a missing share against a generic row).
+- **127-7: U6b's STOP was right by the chair's words and the chair's condition was wrong in one half:** an edge bundle's
+  INPUT changing in `src/` is the line's ordinary state (no bundle rebuilt mid-stream; once at the close). "Church
+  Council" and "Ecclesiastical Council" sit in four edge bundles' inputs; no migration, SQL or `api/` reads them. (g1)
+  stands for all three names, the alias table in a module the bundles' entries include, old and new names both passing the
+  src-side edge tests, no bundle rebuilt, a line for the release list (the edge functions deploy with the release). U3 (a1)
+  step (i) proven: the re-point alone leaves 1,800 of 1,800 births byte-equal (ten sites; `faceOfTitle`).
+- **124d:** K12-S3.1's measure accepted (the later mention: 351 | 285 sentences, all attributable by the generator's own
+  `secondMentions` gate, 0 ambiguous, back byte for byte); S2 and S4 committed (8eba8327d, 59b180e2f).
+- **READER 124d's RUN OF THE LANDED RULES (e2a24e106): TWO FAULTS OF THE LINE.** T2: the TOWN's rename rewrites a power's
+  article form ("The Xiaxian Company" printed as "the Quillmarsh Company"; 4 of 4): to PERSON-RENAME 2 for this tip (S2's
+  shield on the town's road). T3: a POWER's rename doubles (336 of 400, 4,492 leaves; "in the The Elder Council";
+  `factionRename.js :: substituteName`, the article passes of NAMES-1, e8304992a): point 124e, before the release.
+  **CHECKED BY THE CHAIR: e8304992a is NOT an ancestor of master and master's `factionRename.js` holds no
+  `substituteName`** (so production's code does not carry those passes; PLAUSIBLE that production is free of the doubling;
+  124e's builder measures master). T1: the town writes no name twice (180 of 180 back). T4 (the importer's town rename
+  rewrites a typed line of a share that is not full): filed against the leak cure's arrival on the line.
