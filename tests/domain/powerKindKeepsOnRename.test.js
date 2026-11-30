@@ -1178,4 +1178,16 @@ describe('(z4) the debt crisis\'s own power is read by its stored kind, never by
     const renamedNoKind = clone(s); renamedNoKind.powerStructure.factions[1].faction = 'The Ashen Compact';
     expect(crisisBodyOf(/** @type {any} */ (renamedNoKind), 'indebted'), 'no kind stored: the name answers').toBe(false);
   });
+
+  // K8-18 (the chair's ruling of 13:29 UTC on 2026-11-30, on READER 124b 2's mutants K17or and K17anykind): two holes in (z4)'s guard
+  test('a stored kind that says NOT the creditor wins over a later name: renamed TO "Creditor\'s Representative", the power is not the debt body', () => {
+    const s = { powerStructure: { factions: [{ faction: 'Elder Council', isGoverning: true }, { faction: 'Creditor\'s Representative', category: 'merchant', kind: { families: false, dmCreditor: false } }] } };
+    expect(crisisBodyOf(/** @type {any} */ (s), 'indebted'), 'the stored verdict (dmCreditor: false) answers, not the name').toBe(false);
+  });
+
+  test('the stored creditor verdict answers the debt crisis alone: asked of religious_conversion, a stored dmCreditor: true does not answer', () => {
+    const s = { stress: [{ type: 'religious_conversion' }], powerStructure: { factions: [{ faction: 'Elder Council', isGoverning: true }, { faction: 'The Ashen Compact', category: 'merchant', kind: { families: false, dmCreditor: true } }] } };
+    expect(crisisBodyOf(/** @type {any} */ (s), 'religious_conversion'), 'no face row, no NO_FACE name: not the conversion\'s body').toBe(false);
+    expect(crisisBodyOf(/** @type {any} */ (s), 'indebted'), 'the same power IS the debt body (not vacuous)').toBe(true);
+  });
 });
