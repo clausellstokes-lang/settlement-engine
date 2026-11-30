@@ -1087,3 +1087,15 @@ tests/lint/moduleScopeCwdRatchet.test.js A4 and tests/lint/negativeAssertionAnch
 un-anchored negative". RULING K12-S8: cured in the tests themselves, no bank raised, a tests-only delta, the whole
 of tests/lint run by the builder; on a tests-only delta the shards are not run again and the reader's FINAL on
 8f3883ada carries with the delta read.
+
+## 18:07 UTC: A STOPPER ON 124d (READER 124d); RULING K12-S9
+124d's tests-only delta (K12-S8) arrived at 17:54: ef023f007 (the chair read the stat: one test file, two docs).
+THEN THE READER'S STOPPER on 8f3883ada, executed on the real store: a rename that the no-id rule refuses never
+reaches a narrated save's AI copy (`aiData.aiSettlement`), the card's own name included:
+`applyPersonRenameToAiData` returns the copy whole where the rule is null, and K12-S7's clause makes it null on the
+bracket drop. 38 bracketed people: the copy's card keeps the old name 38 of 38 (the line 0); after a free name the
+copy's card is the new name 0 of 38; 275 leaves stay under the old bracketed name (the line 0). The narrative lens
+renders that copy. The chair's K12-S7 was right for the record and its premise false for the AI copy.
+RULING K12-S9: cured at this tip. In the AI copy a card's NAME is a key and always moves; the copy is never
+returned whole; each leaf by the record's per-leaf rule; the line's own S2-class fault there not re-introduced.
+It moves src, so four shards run again on the next tip and the reader judges the delta.
