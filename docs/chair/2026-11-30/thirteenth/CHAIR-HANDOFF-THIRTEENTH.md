@@ -982,3 +982,15 @@ alias key); red-first for each of the eight; a guard against a ninth in place of
 (name swapped, same page). The six birth classifiers may move births only inside the 45 re-dealt towns. Then ONE new
 tip; READER 127 judges the delta; the four shards are run again on the new tip (those on 78bb04c47 finish as a
 baseline). NOTE FOR T-11: the first Opus reader found a stopper the builder's own proof and the chair missed.
+
+## 16:08 UTC: A SECOND STOPPER ON 127; RULING 127-14. SHARD LAND127 2/4 IN.
+CONFIRMED BY RENDER (READER 127): the players' page names women clergy by the man's honorific. 127 made the
+honorific pools gendered pairs; `toPublicSafe` keeps no `gender` on a public card, so `honorificOfTitle` picks the
+masculine half there (owner "Senior Priestess", players "Senior Priest": C dp-town-14; women holders on C+V: deans
+496, bishops 177, priests 140). Also a woman priest's card says "the priest", her tie rows "the priestess".
+RULING 127-14 (in the same tip as 127-13): both pages print the same title and honorific (arm B widened to sex); the
+veil's allowlist is NOT widened in 127 (the share veil is its own point; the leak cure moves that file on master);
+so `honorificOfTitle` reads the STORED TITLE alone: the sex minted into the title at birth where the word is
+gendered, or one sex-neutral honorific. The builder sends a words table first; the chair signs; THE OWNER'S VETO.
+SHARD LAND127 2/4 on 78bb04c47: 12 failing of 11,055 (lane/shard-land127-2of4-2026-11-27 at 2caf44d1e). Compared
+with the line's reds when all four are in; the landing's shards are run again on the cured tip.
