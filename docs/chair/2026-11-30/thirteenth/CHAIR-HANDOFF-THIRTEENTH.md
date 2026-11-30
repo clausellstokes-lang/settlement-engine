@@ -1073,3 +1073,17 @@ cardHonorificOf, seatKeeper.js:71, patronage.js:196; the culture pools by count)
 (127-13, 14, 15 only; arm B by sex green; the shrink-only list: innkeeper 508, luxury merchant 259, midwife 260,
 coaching-inn keeper 247, toll-keeper 211, tavern keeper 162, dairy farmer 95, monarch 16, hedge wizard 14) was NOT
 passed on: it pre-dates 127-16, 17, 18. One more tip owed.
+
+## 17:47 UTC: THE LEAK CURE'S WHOLE CHECK IS GREEN ON e6f51cc11; THE TIP IS WITH THE READER
+The fourth whole check, run directly in /home/user/leak2 on e6f51cc11, 17:04 to 17:44 UTC (log
+/home/user/leak-check4.log): `npm run check` exit 0; the test ratchet 0 failing of 36,366 tests (ceiling 0); the
+build; then `npm run verify:dist`: STRICT DIST OK, 60 files, 568 tests. The tip is on origin
+(lane/ledger-leak-rebuild-2026-11-30 = e6f51cc11) and went to READER LEDGER-LEAK 2 at 17:47 for its WHOLE WORD
+(the one Fable pass kept by T-11). AFTER A STANDING WORD: the owner's steps, in OWNER-REQUEST.md on that branch
+(docs/chair/2026-11-30/ledger-leak-rebuild/): the merge to master, the site's deploy, migration 204 (the site
+first, then 204), the backfill, the edge deploy. All his hand.
+124d: the four shards LAND124D on 8f3883ada: 13, 4, 27, 18 = 62; by name the line's 60 all present, 0 gone, 2 NEW:
+tests/lint/moduleScopeCwdRatchet.test.js A4 and tests/lint/negativeAssertionAnchor.walker.test.js "no NEW
+un-anchored negative". RULING K12-S8: cured in the tests themselves, no bank raised, a tests-only delta, the whole
+of tests/lint run by the builder; on a tests-only delta the shards are not run again and the reader's FINAL on
+8f3883ada carries with the delta read.
