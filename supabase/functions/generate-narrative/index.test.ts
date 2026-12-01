@@ -85,7 +85,7 @@ function makeUserClient(
 function makeAdminClient(
   activeResult: boolean | null,
   free?: { claim?: boolean; balance?: number },
-  idem?: { duplicate?: boolean; spend_id?: string | null; balance?: number },
+  idem?: { duplicate?: boolean; spend_id?: string | null; balance?: number; same_request?: boolean },
   // `opts` drives the re-pointed narrate-limiter lanes (fused migration 123 dropped
   // consume_narrate_rate_limit; consume_ai_generate_rate_limit — migration 087, run
   // on the service-role client — is now the limiter) and the refund-failure lane.
@@ -114,10 +114,9 @@ function makeAdminClient(
       // serves idem.balance for the duplicate-run creditsRemaining read.
       if (fn === 'claim_ai_request') {
         return Promise.resolve({
-          data: {
-            duplicate: idem?.duplicate === true,
-            spend_id: idem?.spend_id ?? null,
-          },
+          data: idem?.duplicate === true
+            ? { duplicate: true, spend_id: idem?.spend_id ?? null, same_request: idem?.same_request === true }
+            : { duplicate: false },
           error: null,
         });
       }
@@ -388,10 +387,10 @@ scopedEnv.test('a SECOND narrative (free claim already used) FALLS THROUGH to th
 // client now sends a STABLE idempotencyKey; the edge claims it as the outermost
 // money gate. These tests assert, via injected stubs, that (1) a FIRST request
 // with a key claims (duplicate:false), spends once, and attaches the spend_id;
-// (2) a DUPLICATE key skips the spend entirely and a mid-stream failure does NOT
-// refund the prior charge (content still streams); (3) NO key behaves exactly as
-// pre-119 (spend once), proving fail-open. The model call still fails (no API key)
-// so each stream reaches its terminal branch.
+// (2) a REPEAT of a claimed key is refused before any charge (212: the same request
+// and a different one alike), and the claim carries the request's fingerprint; (3) NO
+// key behaves exactly as pre-119 (spend once), proving fail-open. The model call still
+// fails (no API key) so each stream reaches its terminal branch.
 
 scopedEnv.test('a FIRST request WITH an idempotency key claims it (duplicate:false), spends ONCE, and attaches the spend_id', async () => {
   const SPEND_ID = 'ledger_row_first_attempt';
@@ -421,44 +420,83 @@ scopedEnv.test('a FIRST request WITH an idempotency key claims it (duplicate:fal
   assertEquals((attaches[0].args as { p_spend_id: string }).p_spend_id, SPEND_ID);
 });
 
-scopedEnv.test('a DUPLICATE request (retry within TTL) does NOT spend and a mid-stream failure does NOT refund the prior charge', async () => {
-  const PRIOR_SPEND_ID = 'ledger_row_prior_attempt';
+// ── 212: a REPEAT of a claimed key is refused, and the claim carries the request's fingerprint ──
+//
+// A repeat within the TTL used to skip the charge and generate again from THIS request's body. Now
+// every repeat is refused before any charge: the same request (it is already generating or has
+// finished) and a different request under a used key alike. Nothing is spent, claimed, attached,
+// refunded or released, and the reservation is given back.
+
+/** Every money call a refused repeat must NOT make, and the reservation it must release. */
+function assertRepeatChargedNothing(
+  user: ReturnType<typeof makeUserClient>,
+  admin: ReturnType<typeof makeAdminClient>,
+) {
+  assertEquals(admin.rpc.filter((c) => c.fn === 'claim_ai_request').length, 1);
+  assertEquals(user.rpc.some((c) => c.fn === 'spend_credits'), false);
+  assertEquals(admin.rpc.some((c) => c.fn === 'claim_free_narrative'), false);
+  assertEquals(admin.rpc.some((c) => c.fn === 'attach_ai_spend_to_claim'), false);
+  assertEquals(admin.rpc.some((c) => c.fn === 'refund_credits'), false);
+  assertEquals(admin.rpc.some((c) => c.fn === 'release_free_narrative'), false);
+  assertEquals(admin.rpc.some((c) => c.fn === 'release_ai_spend_reservation'), true);
+}
+
+scopedEnv.test('a REPEAT of a claimed key for the SAME request is refused before any charge, and nothing is generated', async () => {
   const KEY = 'stable-req-key-1';
   const user = makeUserClient(
     { id: 'payerK2', email: 'k@x.com' },
-    // If spend_credits were (wrongly) reached, this would let it "succeed" — we
-    // assert length 0 below to prove the duplicate path skipped it entirely.
+    // If spend_credits were (wrongly) reached, this would let it "succeed".
     { ok: true, spend_id: 'should_not_spend_again', balance: 5, elevated: false },
   );
-  // claim_ai_request returns duplicate:true carrying the PRIOR attempt's spend_id.
-  const admin = makeAdminClient(true, undefined, { duplicate: true, spend_id: PRIOR_SPEND_ID, balance: 5 });
+  const admin = makeAdminClient(true, undefined, { duplicate: true, spend_id: 'ledger_row_prior_attempt', balance: 5, same_request: true });
   const res = await handleGenerateNarrative(
     req({ type: 'narrative', settlement: SETTLEMENT, idempotencyKey: KEY }, { Authorization: 'Bearer jwt' }),
     { userClient: user.userClient, adminClient: admin.adminClient },
   );
-  assertEquals(res.status, 200);          // a streaming response opens; the failure is in-band
-  const body = await drain(res);
-  const lines = body.trim().split('\n').map((l) => JSON.parse(l));
-  // Content still streams: the client lost the prior stream and the duplicate
-  // regenerates. The thesis fails (no API key) so a terminal error line appears...
-  const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('Thesis generation failed'));
-  assertEquals(errLine !== undefined, true);
-  // ...but it reports refunded:false — nothing was charged THIS attempt to refund.
-  assertEquals(errLine.refunded, false);
+  // No stream opens: the refusal is a plain 400 with its reason.
+  assertEquals(res.status, 400);
+  assertEquals((await res.json()).error, 'This request is already being generated or has finished. No credits were charged for this attempt.');
+  assertRepeatChargedNothing(user, admin);
+});
 
-  // The claim was made once and reported duplicate:true.
-  assertEquals(admin.rpc.filter((c) => c.fn === 'claim_ai_request').length, 1);
-  // spend_credits was NEVER called (the duplicate path skips the charge)...
-  assertEquals(user.rpc.some((c) => c.fn === 'spend_credits'), false);
-  // ...the free-narrative claim was also SKIPPED (the whole charge block is gated)...
-  assertEquals(admin.rpc.some((c) => c.fn === 'claim_free_narrative'), false);
-  // ...attach was NOT called (only the first attempt attaches)...
-  assertEquals(admin.rpc.some((c) => c.fn === 'attach_ai_spend_to_claim'), false);
-  // ...and CRUCIALLY: refund_credits was NEVER called — a mid-stream failure of a
-  // DUPLICATE must not refund the PRIOR attempt's charge (the money-safety crux).
-  assertEquals(admin.rpc.some((c) => c.fn === 'refund_credits'), false);
-  // ...and no free release either (no free claim was held this attempt).
-  assertEquals(admin.rpc.some((c) => c.fn === 'release_free_narrative'), false);
+scopedEnv.test('a REPEAT of a claimed key for a DIFFERENT request is refused before any charge, and nothing is generated', async () => {
+  const user = makeUserClient(
+    { id: 'payerK3', email: 'k@x.com' },
+    { ok: true, spend_id: 'should_not_spend', balance: 5, elevated: false },
+  );
+  const admin = makeAdminClient(true, undefined, { duplicate: true, spend_id: null, same_request: false });
+  const res = await handleGenerateNarrative(
+    req({ type: 'dailyLife', settlement: SETTLEMENT, idempotencyKey: 'stable-req-key-1' }, { Authorization: 'Bearer jwt' }),
+    { userClient: user.userClient, adminClient: admin.adminClient },
+  );
+  assertEquals(res.status, 400);
+  assertEquals((await res.json()).error, 'This request key was already used for a different request. No credits were charged.');
+  assertRepeatChargedNothing(user, admin);
+});
+
+scopedEnv.test("the claim carries the request's fingerprint: the same body gives the same one; another type, settlement or guidance gives another", async () => {
+  const fingerprintOf = async (body: Record<string, unknown>) => {
+    const user = makeUserClient({ id: 'payerFp', email: 'f@x.com' }, { ok: true, spend_id: 'ledger_row_fp', balance: 8, elevated: false });
+    const admin = makeAdminClient(true, undefined, { duplicate: false });
+    const res = await handleGenerateNarrative(
+      req({ idempotencyKey: 'fp-key', ...body }, { Authorization: 'Bearer jwt' }),
+      { userClient: user.userClient, adminClient: admin.adminClient },
+    );
+    await drain(res);
+    const claims = admin.rpc.filter((c) => c.fn === 'claim_ai_request');
+    assertEquals(claims.length, 1);
+    return (claims[0].args as { p_fingerprint: string }).p_fingerprint;
+  };
+  const base = await fingerprintOf({ type: 'narrative', settlement: SETTLEMENT, aiGuidance: 'Keep it grim.' });
+  assertEquals(/^[0-9a-f]{64}$/.test(base), true);
+  assertEquals(await fingerprintOf({ type: 'narrative', settlement: SETTLEMENT, aiGuidance: 'Keep it grim.' }), base);
+  const others = [
+    await fingerprintOf({ type: 'dailyLife', settlement: SETTLEMENT, aiGuidance: 'Keep it grim.' }),
+    await fingerprintOf({ type: 'narrative', settlement: { ...SETTLEMENT, population: 401 }, aiGuidance: 'Keep it grim.' }),
+    await fingerprintOf({ type: 'narrative', settlement: SETTLEMENT, aiGuidance: 'Keep it bright.' }),
+  ];
+  assertEquals(others.every((f) => f !== base), true);
+  assertEquals(new Set(others).size, 3);
 });
 
 scopedEnv.test('NO idempotency key behaves exactly as pre-119: claim_ai_request is not called and the spend runs once (fail-open)', async () => {

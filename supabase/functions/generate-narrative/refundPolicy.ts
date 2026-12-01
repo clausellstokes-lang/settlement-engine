@@ -6,8 +6,10 @@
  *
  *   - thesis failure        → FULL REFUND. The thesis is the atomic core; if it
  *                             fails the user got nothing usable.
- *   - dailyLife field fail   → FULL REFUND. dailyLife has no thesis — its five
- *                             paragraphs are all-or-nothing, so any failure is fatal.
+ *   - dailyLife field fail   → FULL REFUND only when NOTHING was streamed. dailyLife
+ *                             has no thesis; its paragraphs are streamed as each
+ *                             finishes, so a paragraph the user already received is
+ *                             kept and charged (shouldRefundDailyLifeRun).
  *   - refinement/polish fail → NO REFUND. The thesis already succeeded; the user
  *                             keeps it plus whatever passes completed (partial
  *                             success, surfaced via `partialFailure`/`failedFields`).
@@ -38,4 +40,12 @@ export function shouldRefundOnFailure(stage: FailureStage): boolean {
   // Atomic-core failures (thesis, or any all-or-nothing dailyLife paragraph) are
   // fatal → refund. Post-thesis refinement failures are partial success → keep.
   return stage === "thesis" || stage === "dailyLifeField";
+}
+
+/**
+ * A failed standalone dailyLife run refunds only when NOTHING was streamed: its paragraphs go to the
+ * user as each finishes, and one the user already received is kept and charged.
+ */
+export function shouldRefundDailyLifeRun(paragraphsStreamed: number): boolean {
+  return shouldRefundOnFailure("dailyLifeField") && paragraphsStreamed === 0;
 }

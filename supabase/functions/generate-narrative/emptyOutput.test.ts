@@ -248,3 +248,70 @@ scopedEnv.test('a NON-EMPTY OpenAI completed response streams a done:true succes
     },
   );
 });
+
+// ── A standalone dailyLife run refunds only when NOTHING was streamed ──
+// Its paragraphs run in parallel and each is streamed as it finishes. The first provider call
+// below returns a real paragraph; every other returns a blank one (a failure of that paragraph).
+
+/** Anthropic stub: the first `good` calls return a paragraph, every later one a blank block. */
+function dailyLifeFetch(good: number) {
+  let calls = 0;
+  return (url: string) => {
+    if (url.includes('api.anthropic.com')) {
+      calls += 1;
+      const text = calls <= good ? 'At dawn the bakers light the first ovens.' : '   ';
+      return new Response(
+        JSON.stringify({ content: [{ type: 'text', text }], usage: { input_tokens: 500, output_tokens: text.trim() ? 20 : 0 } }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      );
+    }
+    return new Response('{}', { status: 200 });
+  };
+}
+
+scopedEnv.test('a DAILY-LIFE run that streamed a paragraph before another failed does NOT refund', async () => {
+  const user = makeUserClient({ ok: true, spend_id: SPEND_ID, balance: 9, elevated: false });
+  const admin = makeAdminClient('anthropic_claude_opus_4_8');
+  await withFetch(dailyLifeFetch(1), async () => {
+    const res = await handleGenerateNarrative(
+      req({ type: 'dailyLife', settlement: SETTLEMENT }),
+      { userClient: user.userClient, adminClient: admin.adminClient },
+    );
+    assertEquals(res.status, 200);
+    const lines = await drain(res);
+    // One paragraph reached the user; the others failed.
+    assertEquals(lines.filter((l) => typeof l.field === 'string' && typeof l.value === 'string').length, 1);
+    assertEquals(lines.some((l) => typeof l.field === 'string' && typeof l.error === 'string'), true);
+    // The run ends in its failure line, which says no refund was made...
+    const errLine = lines.find((l) => typeof l.error === 'string' && l.field === undefined);
+    assertEquals(errLine !== undefined, true);
+    assertEquals(errLine!.refunded, false);
+    // ...and no refund was made: the spend stands, once.
+    assertEquals(admin.rpc.some((c) => c.fn === 'refund_credits'), false);
+    assertEquals(user.rpc.filter((c) => c.fn === 'spend_credits').length, 1);
+  });
+});
+
+scopedEnv.test('a DAILY-LIFE run that streamed NOTHING refunds in full', async () => {
+  const user = makeUserClient({ ok: true, spend_id: SPEND_ID, balance: 9, elevated: false });
+  const admin = makeAdminClient('anthropic_claude_opus_4_8');
+  await withFetch(dailyLifeFetch(0), async () => {
+    const res = await handleGenerateNarrative(
+      req({ type: 'dailyLife', settlement: SETTLEMENT }),
+      { userClient: user.userClient, adminClient: admin.adminClient },
+    );
+    assertEquals(res.status, 200);
+    const lines = await drain(res);
+    assertEquals(lines.some((l) => typeof l.field === 'string' && typeof l.value === 'string'), false);
+    assertEquals(lines.some((l) => l.done === true), false);
+    // The run's own failure line (not a paragraph's) says the refund was made...
+    const errLine = lines.find((l) => typeof l.error === 'string' && l.field === undefined);
+    assertEquals(errLine !== undefined, true);
+    assertEquals(errLine!.refunded, true);
+    // ...and it was: exactly once, against the captured spend_id.
+    const refunds = admin.rpc.filter((c) => c.fn === 'refund_credits');
+    assertEquals(refunds.length, 1);
+    assertEquals((refunds[0].args as { spend_ledger_row: string }).spend_ledger_row, SPEND_ID);
+    assertEquals(user.rpc.filter((c) => c.fn === 'spend_credits').length, 1);
+  });
+});

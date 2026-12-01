@@ -31,7 +31,8 @@
 
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2';
-import { shouldRefundOnFailure } from './refundPolicy.ts';
+import { shouldRefundDailyLifeRun, shouldRefundOnFailure } from './refundPolicy.ts';
+import { repeatRefusal, requestFingerprint } from './requestFingerprint.ts';
 // Deterministic entity-link post-processor: wraps known entity names found in
 // refined free-form prose with id-bearing tokens the client tokenizer parses.
 // Ids are byte-identical to the client dossier index (parity-tested).
@@ -1264,50 +1265,34 @@ export async function handleGenerateNarrative(
       }
     }
 
-    // ── REQUEST IDEMPOTENCY CLAIM (migration 119) — the OUTERMOST money gate ──
+    // ── REQUEST IDEMPOTENCY CLAIM (migrations 119, 212) — the OUTERMOST money gate ──
     // Before the free-narrative claim AND spend_credits, claim the logical request
-    // by its stable key. Placed AFTER the reservation + rate limit so those abuse
-    // guards still apply to a duplicate regen (they bound any free-regen abuse), but
-    // BEFORE any charge so a timeout-retry of the SAME request never spends twice.
+    // by its key, with the request's fingerprint (type, settlement, guidance: 212).
+    // Placed AFTER the reservation + rate limit so those guards still apply, and
+    // BEFORE any charge.
     //   • duplicate:false (first attempt): proceed with the existing flow unchanged
     //     (free-narrative claim, else spend_credits), then attach the resulting
-    //     spend_id to the claim so a later duplicate can see the real charge.
-    //   • duplicate:true (a retry within the TTL): the logical request was ALREADY
-    //     charged/claimed on the prior attempt — SKIP the free claim AND the spend
-    //     entirely and REGENERATE (the client lost the prior stream and needs the
-    //     content). spendId points at the prior charge (for reference); nothing is
-    //     charged/claimed THIS attempt, so chargedThisAttempt stays false and no
-    //     refund/release can fire against the prior charge.
+    //     spend_id to the claim.
+    //   • duplicate:true (a repeat within the TTL): REFUSED before any charge, the
+    //     same request (already generating or finished: never a second generation)
+    //     and a different request under a used key alike. Nothing is charged,
+    //     claimed, generated or refunded; the outer catch releases the reservation.
     // FAIL OPEN: only claim when a valid key is present; a claim RPC error is logged
     // and treated as not-a-duplicate (charge once, as today) — a claim outage must
     // never block a legitimate run.
-    let duplicateRun = false;
     let isElevated = false;
     let postSpendBalance = 0;          // canonical post-spend balance for streaming responses
     let spendId: string | null = null;
 
     if (confirmedIdempotencyKey) {
+      const fingerprint = await requestFingerprint(type, settlement, confirmedAiGuidance);
       const { data: claimData, error: claimErr } =
-        await supabaseAdmin.rpc('claim_ai_request', { p_user: user.id, p_key: confirmedIdempotencyKey });
+        await supabaseAdmin.rpc('claim_ai_request', { p_user: user.id, p_key: confirmedIdempotencyKey, p_fingerprint: fingerprint });
       if (claimErr) {
         logError('generate-narrative', user.id, `claim_ai_request errored: ${claimErr.message}`, { stage: 'idempotency' });
       } else if ((claimData as { duplicate?: boolean } | null)?.duplicate === true) {
-        // A retry within the TTL: the prior attempt already charged/claimed. Skip
-        // the free claim + spend; regenerate for free. Target the prior spend_id
-        // (may be null for a free/elevated first attempt) so any downstream refund
-        // path references the real charge — but chargedThisAttempt stays FALSE so
-        // this attempt's refund()/release are no-ops (never refund the prior charge).
-        duplicateRun = true;
-        const priorSpendId = (claimData as { spend_id?: string | null } | null)?.spend_id ?? null;
-        spendId = priorSpendId;
-        // Balance is unchanged (nothing spent this attempt) — read it for the
-        // streamed creditsRemaining. Best-effort: a miss surfaces 0, no money moved.
-        const { data: dupBalance, error: dupBalErr } =
-          await supabaseAdmin.rpc('get_credit_balance', { target_user: user.id });
-        if (dupBalErr) {
-          logError('generate-narrative', user.id, `get_credit_balance errored: ${dupBalErr.message}`, { stage: 'idempotency' });
-        }
-        postSpendBalance = typeof dupBalance === 'number' ? dupBalance : 0;
+        const sameRequest = (claimData as { same_request?: boolean } | null)?.same_request === true;
+        throw new Error(repeatRefusal(sameRequest));
       }
     }
 
@@ -1327,14 +1312,7 @@ export async function handleGenerateNarrative(
     // row this spend created — no "find the most recent spend"
     // guesswork and no balance-restoration race with intervening
     // transactions.
-    // (isElevated / postSpendBalance / spendId are hoisted above the idempotency
-    // claim so a duplicate run can seed them from the prior claim.)
-    //
-    // A DUPLICATE run (migration 119) skips BOTH the free claim and the spend: the
-    // logical request was already charged/claimed on the prior attempt, so we
-    // regenerate for free with the seeded spendId/balance. The whole free-claim +
-    // spend block below is gated on `!duplicateRun`.
-    if (!duplicateRun) {
+    // (A repeat of a claimed key never reaches this point: it is refused above.)
 
     // ── FREE FIRST NARRATIVE (migration 118): atomic claim in place of the spend ──
     // For a free-eligible, non-privileged base narrative, try to claim the account's
@@ -1429,8 +1407,6 @@ export async function handleGenerateNarrative(
         logError('generate-narrative', user.id, `attach_ai_spend_to_claim errored: ${attachErr.message}`, { stage: 'idempotency' });
       }
     }
-
-    } // end if (!duplicateRun)
 
     // Tier 6.8 — augment the bespoke summary with the structured
     // grounding envelope so the AI sees locked entities + user edits.
@@ -1611,13 +1587,15 @@ export async function handleGenerateNarrative(
             }));
 
             if (firstError) {
-              // dailyLife has no thesis — any of its atomic paragraphs failing is
-              // fatal, so the policy refunds (shouldRefundOnFailure('dailyLifeField')).
-              if (shouldRefundOnFailure('dailyLifeField')) await refund();
+              // dailyLife has no thesis, and each paragraph was streamed as it finished:
+              // the run refunds only when NOTHING was streamed. A paragraph the user
+              // already received is kept and charged (shouldRefundDailyLifeRun).
+              const refundsThisRun = shouldRefundDailyLifeRun(Object.keys(results).length);
+              if (refundsThisRun) await refund();
               const aiUsage = aggregateAiUsage(usageTelemetry);
               console.warn('[generate-narrative] ai_usage_failed', JSON.stringify(aiUsage));
               logError('generate-narrative', user.id, `narration failed: ${(firstError as Error).message}`, { stage: 'stream' });
-              send({ error: 'Narration failed.', refunded: refundedFlag, aiUsage });
+              send({ error: 'Narration failed.', refunded: refundsThisRun && refundedFlag, aiUsage });
             } else {
               const aiUsage = aggregateAiUsage(usageTelemetry);
               console.info('[generate-narrative] ai_usage', JSON.stringify(aiUsage));

@@ -28,6 +28,15 @@ says what each statement does, never more. CONFIRMED = executed here; UNVERIFIED
 - The rehearsal wave 212 (`scripts/ops/migrationRehearsalCore.mjs`) and its pins; ARCHITECTURE.md,
   docs/CURRENT_STATE.md, docs/DEPLOY.md counts.
 
+- U6, `supabase/functions/generate-narrative` (source only; nothing built or deployed):
+  RULE 1: the claim carries a fingerprint of the request (`requestFingerprint.ts`: SHA-256 of type,
+  settlement and guidance); a repeat of a claimed key is refused before any charge, the same request
+  and a different one alike (400; nothing spent, claimed, attached, refunded or generated; the
+  reservation released). RULE 2: a standalone daily-life run refunds only when no paragraph was
+  streamed (`refundPolicy.ts :: shouldRefundDailyLifeRun`); its failure line says `refunded` truly.
+  Tests: `index.test.ts` (the repeat test now asserts the refusal, keeping every money assertion it
+  had; +2), `emptyOutput.test.ts` (+2), `refundPolicy.test.ts` (+2).
+
 ## Proven (CONFIRMED, PGlite with the hosted-default harness, 2026-12-01)
 - Before 212, on the line's chain 001..211: each of the four paths is open as the role the chair named.
 - 212 test: 8 red on the base (212 absent), 21/21 green with 212. Mutants, each restored byte-identical:
@@ -40,9 +49,19 @@ says what each statement does, never more. CONFIRMED = executed here; UNVERIFIED
   current step 10 returns no row on both.
 - Rehearsal 15/15; tests/docs 146/146 (with the rehearsal, 161/161).
 
+- U6, EXECUTED UNDER A NODE SHIM, NOT DENO (Deno is not available here): the real test files bundled
+  by esbuild, std assert from `vendor/`, `serve`, `createClient` and Stripe stubbed, a minimal `Deno`
+  global. Base (handler and policy at HEAD): the 4 new handler tests red, the policy suite does not
+  load. Cure: 31/31 (index, emptyOutput, refundPolicy); all 7 test files of the function 65/65.
+  Mutants, each restored byte-identical: repeat proceeds (2 red), same-request ignored (1), no
+  fingerprint sent (1), daily-life always refunds (1), policy ignores the stream (2). `tsc --strict`
+  on the two pure modules: exit 0. NOT RUN: `deno check` / `deno test` / `deno lint` (CI's deno
+  job is their gate).
+
 ## Not yet
-- U6 (generate-narrative, two rules, Deno tests); the registers (search-path baseline, mutation manifest,
+- The registers (search-path baseline, mutation manifest,
   lighting census LAST); tests/security and tests/lint whole; typechecks; TIP-130.md.
 
 ## Next step
-U6: the edge function's two rules, red first in its own test files.
+The registers by their own doors (search-path baseline, mutation manifest; the lighting census LAST),
+then tests/security and tests/lint whole, the typechecks, TIP-130.md.
