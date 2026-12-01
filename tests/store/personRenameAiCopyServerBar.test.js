@@ -167,5 +167,13 @@ describe('K12-S14: THE BAR ON COPIES THE SERVER\'s OWN PASSES BUILT', () => {
   });
 });
 
-/** the measured remainder of (1), each a leaf whose old name another entity also held (filled from the cure's run) */
-const LEFT_HELD_BY_ANOTHER = /** @type {string[]} */ ([]);
+/**
+ * The measured remainder of (1) (the cure's run, 19:31 UTC on 2026-12-01): each a leaf whose old name another entity also held.
+ * V dp-city-143 holds the plain "Rong Xu" beside "Rong Xu (the lady)"; once her bracket is dropped, "Rong Xu" is two people's,
+ * so her reference cannot say whom it means after the put-back or a later free name (L2, the ids point: the record's join by name
+ * moves BOTH cards there).
+ */
+const LEFT_HELD_BY_ANOTHER = [
+  'V dp-city-143 V B then put back Rong Xu (the lady): .connectionsMap[].from "Rong Xu"',
+  'V dp-city-143 V C dropped, then a free name Rong Xu (the lady): .connectionsMap[].from "Rong Xu"',
+];

@@ -59,6 +59,26 @@ export function personNamesBefore(record, copy, oldName, newName) {
 }
 
 /**
+ * IS THE OLD NAME THE PERSON's ALONE? (K12-S14, the fourteenth chair's ruling of 18:52 UTC on 2026-12-01.) A leaf meant to hold
+ * exactly an entity's name (a name reference of the AI copy: `factionRename.js :: PERSON_COPY_NAME_REFERENCES`) says whom it means
+ * only where that exact name was held by the person and by NO other entity in the record as it stood before the rename: no other
+ * person, power (its name or its label), institution, service, quarter, nor the town. Where another held it, the leaf cannot say
+ * whom it means, and it is left as it stood (probe 22's outcome: another entity's own name never moves).
+ * @param {unknown} record the record before the rename (`personNamesBefore`) @param {string} oldName
+ * @returns {boolean}
+ */
+export function personHoldsNameAlone(record, oldName) {
+  const from = text(oldName);
+  if (!from || !record || typeof record !== 'object') return false;
+  const rec = /** @type {Parameters<typeof otherNamesOf>[0] & { name?: unknown, availableServices?: unknown }} */ (record);
+  const people = Array.isArray(rec.npcs) ? rec.npcs.map((n) => text(n?.name)) : [];
+  if (people.filter((n) => n === from).length !== 1) return false;
+  const services = rec.availableServices && typeof rec.availableServices === 'object'
+    ? Object.values(rec.availableServices).flatMap((l) => (Array.isArray(l) ? l.map((x) => text(x?.name)) : [])) : [];
+  return ![...otherNamesOf({ ...rec, npcs: [] }), ...services, text(rec.name)].includes(from);
+}
+
+/**
  * The person's sentence rule as steps, run in one pass (K12-S1): THE SECOND FORM first (K12, point 124d): the generator writes
  * the possessive of a born name that holds its role in brackets STRIPPED ("Masao Deng the brewer's", never "Masao Deng (the
  * brewer)'s"), so that form is rewritten to the new name's own possessive (stripped again where the new name holds a bracket),

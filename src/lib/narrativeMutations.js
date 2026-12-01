@@ -140,16 +140,16 @@ export function applyTownRenameToAiData(aiData, oldName, newName, rewrite) {
  * by id, the edges by their ids, the no-id homes by the no-id rule. (2) Every other leaf of the copy and of `aiDailyLife` (the
  * copy's own prose) takes the record's no-id rule (`pass.sentence`; none where it is null), except a home the cascade owns
  * (`pass.home`) and a leaf that IS the old name (a name: only its own home moves it, so another entity of the person's very
- * name keeps it). (3) The narrative server's id tokens (`⟦entity:<id>|Name⟧`, `⟦pronoun:<id>|word⟧`) are held out of both:
+ * name keeps it), save in one of the copy's NAME REFERENCES where the old name was the person's alone (`pass.reference`, K12-S14). (3) The narrative server's id tokens (`⟦entity:<id>|Name⟧`, `⟦pronoun:<id>|word⟧`) are held out of both:
  * the person's NAME token (its id in `pass.ids`) takes the rule of a text keyed to the person (`pass.keyed`), every other token
  * comes back as it stood. Returns the same blob where nothing moved; never mutates `aiData`.
  * @param {any} aiData @param {string} oldName @param {string} newName
- * @param {{ cascade: (copy: any) => unknown, home?: (path: string) => boolean, sentence: ((v: unknown) => unknown) | null, keyed: ((v: unknown) => unknown) | null, ids?: readonly string[] } | null} pass
+ * @param {{ cascade: (copy: any) => unknown, home?: (path: string) => boolean, sentence: ((v: unknown) => unknown) | null, keyed: ((v: unknown) => unknown) | null, ids?: readonly string[], reference?: (path: string) => boolean } | null} pass
  */
 export function applyPersonRenameToAiData(aiData, oldName, newName, pass) {
   if (!aiData || !oldName || oldName === newName || !pass) return aiData;
   if (!(aiData.aiSettlement || aiData.aiDailyLife)) return aiData;
-  const { cascade, home = () => false, sentence, keyed, ids = [] } = pass;
+  const { cascade, home = () => false, sentence, keyed, ids = [], reference = () => false } = pass;
   /** @type {Array<[string, string, string]>} the held tokens: [mode, id, shown] */
   const held = [];
   const TOKEN = /\u27E6(entity|pronoun):([^|\u27E7]+)\|([^\u27E7]+)\u27E7/gu;
@@ -167,7 +167,7 @@ export function applyPersonRenameToAiData(aiData, oldName, newName, pass) {
   })) : Array.isArray(v) ? v.map(give) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, give(x)])) : v);
   /** the copy's own prose: the no-id rule where the cascade owns no home @param {unknown} v @param {string} path @param {boolean} target @returns {unknown} */
   const prose = (v, path, target) => {
-    if (typeof v === 'string') return (target && home(path)) || v.trim() === oldName || !sentence ? v : String(sentence(v));
+    if (typeof v === 'string') return v.trim() === oldName ? (target && reference(path) ? newName : v) : (target && home(path)) || !sentence ? v : String(sentence(v));
     if (Array.isArray(v)) return v.map((x) => prose(x, `${path}[]`, target));
     if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, prose(x, path ? `${path}.${k}` : k, target)]));
     return v;

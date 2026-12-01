@@ -1,0 +1,9 @@
+# K12-S14 at the cure, 19:12 UTC 2026-12-01
+## tests/store/personRenameAiCopyServerBar.test.js (before the remainder was pinned)
+     × (1) every name-reference leaf that named the person names him as the record's card does, where the old name was his alone 13ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 4 passed (5)
+exit=1
+## tests/store/personRenameAiCopyHomes.test.js
+      Tests  16 passed (16)
+exit=0

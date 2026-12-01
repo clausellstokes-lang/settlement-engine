@@ -94,7 +94,7 @@
 
 import { substituteWholeWord } from '../lib/narrativeMutations.js';
 import { printedFormsOf, storedNamesOf } from './townRename.js';
-import { personBareNameRewrite, personNameRewrite, personNamesBefore } from './personRename.js'; // K12 (point 124d): the person's generated sentences, the town's one rule (K12-SIZE: its own lazy module)
+import { personBareNameRewrite, personHoldsNameAlone, personNameRewrite, personNamesBefore } from './personRename.js'; // K12 (point 124d): the person's generated sentences, the town's one rule (K12-SIZE: its own lazy module)
 import { bareNameOf, laterMentionWords, qualifiedPossessiveOf, secondMentions, SENTENCE_BREAK } from '../data/people/personMention.js'; // K12-S3: the generator's later mention
 import { powerNameAfterArticle, powerSentenceName } from './display/powerSentenceName.js';
 import { deepClone } from './clone.js';
@@ -1448,12 +1448,13 @@ export function applyNpcRenameToSettlement(settlement, oldName, newName, namesFr
  * its target and the record's names before the rename as its shields (`personRename.js :: personNamesBefore`): the card and every
  * key home by equality, the person's goals keyed by id, the edges by their own ids, each no-id home by the no-id rule, exactly as
  * the record. What the record does not hold (the copy's own prose) takes the record's no-id rule (`sentence`), every leaf that IS
- * the old name excepted (a name: only its own home moves it). The narrative server's id tokens (`⟦entity:<id>|Name⟧`) say by id
+ * the old name excepted (a name: only its own home moves it), unless it stands in one of the copy's NAME REFERENCES and the old
+ * name was the person's alone (K12-S14: `reference`). The narrative server's id tokens (`⟦entity:<id>|Name⟧`) say by id
  * whom they mean: the person's takes the rule of a text keyed to the person (`keyed`), another entity's never moves.
  * `narrativeMutations.js :: applyPersonRenameToAiData` applies it and keeps no rule of its own.
  * @param {unknown} record the town's record (after the rename, or before it) @param {unknown} copy the AI copy before the rename
  * @param {string} oldName @param {string} newName
- * @returns {{ cascade: (copy: StoredRecord) => unknown, home: (path: string) => boolean, sentence: ((v: unknown) => unknown) | null, keyed: ((v: unknown) => unknown) | null, ids: string[] }}
+ * @returns {{ cascade: (copy: StoredRecord) => unknown, home: (path: string) => boolean, sentence: ((v: unknown) => unknown) | null, keyed: ((v: unknown) => unknown) | null, ids: string[], reference: (path: string) => boolean }}
  */
 export function personAiCopyPass(record, copy, oldName, newName) {
   const before = personNamesBefore(record, copy, oldName, newName);
@@ -1466,8 +1467,20 @@ export function personAiCopyPass(record, copy, oldName, newName) {
     sentence: withLaterMentions(personNameRewrite(namesFrom, oldName, newName), namesFrom, oldName, newName),
     keyed: personNameRewrite(namesFrom, oldName, newName, true), // a text that says by id whom it means, as the record's edge (K12-S6)
     ids,
+    // K12-S14: a NAME REFERENCE of the copy that IS the old name follows, where the old name was the person's alone
+    reference: personHoldsNameAlone(namesFrom, oldName) ? (path) => PERSON_COPY_NAME_REFERENCES.has(path) : () => false,
   };
 }
+
+/**
+ * THE AI COPY's NAME REFERENCES (K12-S14, a closed list, read from the narrative server's passes, not guessed): the copy-only leaves
+ * meant to hold EXACTLY an entity's name. `supabase/functions/generate-narrative/prompts.ts :: REFINEMENT_PASSES.connectionsMap`
+ * ("ONLY use names that appear in the provided NPCs / factions / institutions lists": `from`, `to`, and `via`, "<name or empty>")
+ * and `.frictionPoints` (`who`, "<named party or parties>"; a leaf naming more than one is prose and takes the no-id rule). Every
+ * other copy-only leaf the passes write is prose (`thesis`, `identityMarkers[]`, `frictionPoints[].what`, `connectionsMap[].nature`,
+ * `dmCompass`, `narrativeNotes`, the daily life). A new name-reference field joins here, or it is frozen under the old name.
+ */
+export const PERSON_COPY_NAME_REFERENCES = Object.freeze(new Set(['connectionsMap[].from', 'connectionsMap[].to', 'connectionsMap[].via', 'frictionPoints[].who']));
 
 /** the homes the person's cascade owns (its keys, its sentences, the two it leaves as they are), by path; the edit ledgers besides */
 const PERSON_COPY_HOMES = new Set([...NPC_RENAME_SURFACES, ...NPC_SENTENCE_SURFACES, ...NPC_NON_CASCADED_SURFACES].map((s) => s.path));
