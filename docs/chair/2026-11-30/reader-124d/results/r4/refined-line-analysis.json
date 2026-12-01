@@ -1,0 +1,197 @@
+{
+ "S": {
+  "towns": 128,
+  "people": 263,
+  "refinedPaths": 13992,
+  "tokens": 15577,
+  "myTokensAtNarration": 301,
+  "withExactRefs": 49,
+  "acts": {
+   "A": {
+    "cardsDiffer": 0,
+    "sharedDiffer": 1364,
+    "sharedDifferByPath": {
+     ".relationships[].description": 478,
+     ".relationships[].tension": 459,
+     ".pressureSentence": 9,
+     ".npcs[].secret.what": 22,
+     ".prominentRelationship.npc2": 5,
+     ".prominentRelationship.phrasing": 8,
+     ".prominentRelationship.full": 8,
+     ".prominentRelationship.tension": 8,
+     ".economicState.safetyProfile.safetyLabel": 73,
+     ".npcs[].secret.stakes": 7,
+     ".prominentRelationship.npc1": 3,
+     ".economicState.economicComplexity": 225,
+     ".powerStructure.stability": 51,
+     ".economicState.primaryExports[]": 2,
+     ".settlementReason[]": 4,
+     ".economicState.foodSecurity.label": 2
+    },
+    "refinedDiffer": 384,
+    "onlyStillOld": 0,
+    "onlyUnderNew": 0,
+    "myTokensShown": {
+     "base": 301
+    },
+    "otherTokensChanged": 0,
+    "otherNamesMoved": 0,
+    "exactRefs": {
+     ".connectionsMap[].from BASE": 49,
+     ".frictionPoints[].who BASE": 13
+    },
+    "daily": 0,
+    "dailyNew": 0,
+    "ex": [
+     "C dp-hamlet-118 Itzel Hau (the alewife): .relationships[].description: copy \"Itzel Hau and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both.\" | record \"Itzel Hau (the alewife) and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both.\"",
+     "C dp-hamlet-118 Itzel Hau (the innkeeper): .relationships[].description: copy \"Itzel Hau and Jade Ahau disagree often and trust completely. Each has watched the other be right at cost, and neither forgets it.\" | record \"Itzel Hau (the innkeeper) and Jade Ahau disagree often and trust completely. Each has watched the other be right at cost, and neither forgets it.\"",
+     "C dp-hamlet-139 Fang Sun (the dairy farmer): .npcs[].secret.what: copy \"Was present when Fang Sun did something they've never accounted for publicly. Neither has acknowledged the other was there\" | record \"Was present when Fang Sun (the dairy farmer) did something they've never accounted for publicly. Neither has acknowledged the other was there\"",
+     "C dp-hamlet-139 Fang Sun (the stable keeper): .npcs[].secret.what: copy \"Owes Fang Sun a debt from before either of them held their current position: one that Fang Sun has never formally called in\" | record \"Owes Fang Sun (the stable keeper) a debt from before either of them held their current position: one that Fang Sun (the stable keeper) has never formally called\""
+    ],
+    "exactEx": []
+   },
+   "B": {
+    "cardsDiffer": 0,
+    "sharedDiffer": 915,
+    "sharedDifferByPath": {
+     ".relationships[].tension": 112,
+     ".npcs[].goal.long": 151,
+     ".npcs[].goal.short": 155,
+     ".economicState.safetyProfile.safetyLabel": 73,
+     ".relationships[].description": 132,
+     ".economicState.economicComplexity": 225,
+     ".powerStructure.stability": 51,
+     ".prominentRelationship.phrasing": 2,
+     ".prominentRelationship.tension": 2,
+     ".economicState.primaryExports[]": 2,
+     ".prominentRelationship.full": 4,
+     ".settlementReason[]": 4,
+     ".economicState.foodSecurity.label": 2
+    },
+    "refinedDiffer": 413,
+    "onlyStillOld": 434,
+    "onlyUnderNew": 0,
+    "myTokensShown": {
+     "old": 301
+    },
+    "otherTokensChanged": 1,
+    "otherNamesMoved": 3,
+    "exactRefs": {
+     ".connectionsMap[].from OLD": 49,
+     ".frictionPoints[].who OLD": 13
+    },
+    "daily": 27,
+    "dailyNew": 0,
+    "ex": [
+     "C dp-hamlet-118 Itzel Hau (the alewife): .relationships[].tension: copy \"Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the alewife's hold obsolete. The politeness continues, for now.\" | record \"Venus Woman Balam has recently secured something that makes Itzel Hau the alewife's hold obsolete. The politeness continues, for now.\"",
+     "C dp-hamlet-118 Itzel Hau (the innkeeper): .relationships[].tension: copy \"Venus Woman Balam has recently secured something that makes Itzel Hau (the innkeeper) the alewife's hold obsolete. The politeness continues, for now.\" | record \"Venus Woman Balam has recently secured something that makes Itzel Hau the alewife's hold obsolete. The politeness continues, for now.\"",
+     "C dp-hamlet-139 Fang Sun (the dairy farmer): .npcs[].goal.long: copy \"Make Fang Sun (the dairy farmer) admit, in public, that they were wrong.\" | record \"Make Fang Sun admit, in public, that they were wrong.\"",
+     "C dp-hamlet-139 Fang Sun (the stable keeper): .npcs[].goal.long: copy \"Make Fang Sun (the stable keeper) admit, in public, that they were wrong.\" | record \"Make Fang Sun admit, in public, that they were wrong.\""
+    ],
+    "exactEx": [
+     "C dp-hamlet-118 Itzel Hau (the alewife): {\".connectionsMap[].from OLD\":1}",
+     "C dp-hamlet-118 Itzel Hau (the innkeeper): {\".connectionsMap[].from OLD\":1}",
+     "C dp-hamlet-139 Fang Sun (the dairy farmer): {\".frictionPoints[].who OLD\":1,\".connectionsMap[].from OLD\":1}"
+    ]
+   },
+   "C": {
+    "cardsDiffer": 0,
+    "sharedDiffer": 1856,
+    "sharedDifferByPath": {
+     ".relationships[].description": 569,
+     ".relationships[].tension": 552,
+     ".pressureSentence": 9,
+     ".npcs[].goal.long": 151,
+     ".npcs[].goal.short": 155,
+     ".npcs[].secret.what": 22,
+     ".prominentRelationship.npc2": 5,
+     ".prominentRelationship.phrasing": 8,
+     ".prominentRelationship.full": 10,
+     ".prominentRelationship.tension": 8,
+     ".economicState.safetyProfile.safetyLabel": 73,
+     ".npcs[].secret.stakes": 7,
+     ".prominentRelationship.npc1": 3,
+     ".economicState.economicComplexity": 225,
+     ".powerStructure.stability": 51,
+     ".economicState.primaryExports[]": 2,
+     ".settlementReason[]": 4,
+     ".economicState.foodSecurity.label": 2
+    },
+    "refinedDiffer": 438,
+    "onlyStillOld": 0,
+    "onlyUnderNew": 434,
+    "myTokensShown": {
+     "new": 301
+    },
+    "otherTokensChanged": 1,
+    "otherNamesMoved": 3,
+    "exactRefs": {
+     ".connectionsMap[].from NEW": 49,
+     ".frictionPoints[].who NEW": 13
+    },
+    "daily": 0,
+    "dailyNew": 27,
+    "ex": [
+     "C dp-hamlet-118 Itzel Hau (the alewife): .relationships[].description: copy \"Odalric Venn and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both.\" | record \"Itzel Hau (the alewife) and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both.\"",
+     "C dp-hamlet-118 Itzel Hau (the innkeeper): .relationships[].tension: copy \"Venus Woman Balam has recently secured something that makes Odalric Venn the alewife's hold obsolete. The politeness continues, for now.\" | record \"Venus Woman Balam has recently secured something that makes Itzel Hau the alewife's hold obsolete. The politeness continues, for now.\"",
+     "C dp-hamlet-139 Fang Sun (the dairy farmer): .npcs[].goal.long: copy \"Make Odalric Venn admit, in public, that they were wrong.\" | record \"Make Fang Sun admit, in public, that they were wrong.\"",
+     "C dp-hamlet-139 Fang Sun (the stable keeper): .npcs[].goal.long: copy \"Make Odalric Venn admit, in public, that they were wrong.\" | record \"Make Fang Sun admit, in public, that they were wrong.\""
+    ],
+    "exactEx": []
+   },
+   "D": {
+    "cardsDiffer": 0,
+    "sharedDiffer": 1364,
+    "sharedDifferByPath": {
+     ".relationships[].description": 478,
+     ".relationships[].tension": 459,
+     ".pressureSentence": 9,
+     ".npcs[].secret.what": 22,
+     ".prominentRelationship.npc2": 5,
+     ".prominentRelationship.phrasing": 8,
+     ".prominentRelationship.full": 8,
+     ".prominentRelationship.tension": 8,
+     ".economicState.safetyProfile.safetyLabel": 73,
+     ".npcs[].secret.stakes": 7,
+     ".prominentRelationship.npc1": 3,
+     ".economicState.economicComplexity": 225,
+     ".powerStructure.stability": 51,
+     ".economicState.primaryExports[]": 2,
+     ".settlementReason[]": 4,
+     ".economicState.foodSecurity.label": 2
+    },
+    "refinedDiffer": 384,
+    "onlyStillOld": 0,
+    "onlyUnderNew": 434,
+    "myTokensShown": {
+     "new": 301
+    },
+    "otherTokensChanged": 0,
+    "otherNamesMoved": 0,
+    "exactRefs": {
+     ".connectionsMap[].from NEW": 49,
+     ".frictionPoints[].who NEW": 13
+    },
+    "daily": 0,
+    "dailyNew": 27,
+    "ex": [
+     "C dp-hamlet-118 Itzel Hau (the alewife): .relationships[].description: copy \"Odalric Venn and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both.\" | record \"Itzel Hau (the alewife) and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both.\"",
+     "C dp-hamlet-118 Itzel Hau (the innkeeper): .relationships[].description: copy \"Odalric Venn and Jade Ahau disagree often and trust completely. Each has watched the other be right at cost, and neither forgets it.\" | record \"Itzel Hau (the innkeeper) and Jade Ahau disagree often and trust completely. Each has watched the other be right at cost, and neither forgets it.\"",
+     "C dp-hamlet-139 Fang Sun (the dairy farmer): .npcs[].secret.what: copy \"Was present when Odalric Venn did something they've never accounted for publicly. Neither has acknowledged the other was there\" | record \"Was present when Fang Sun (the dairy farmer) did something they've never accounted for publicly. Neither has acknowledged the other was there\"",
+     "C dp-hamlet-139 Fang Sun (the stable keeper): .npcs[].secret.what: copy \"Owes Odalric Venn a debt from before either of them held their current position: one that Odalric Venn has never formally called in\" | record \"Owes Fang Sun (the stable keeper) a debt from before either of them held their current position: one that Fang Sun (the stable keeper) has never formally called\""
+    ],
+    "exactEx": []
+   }
+  },
+  "back": {
+   "copyByteForByte": 52,
+   "dailyByteForByte": 263,
+   "ex": [
+    "C dp-hamlet-118 Itzel Hau (the alewife): .relationships[].tension: \"Venus Woman Balam has recently secured something that makes Itzel Hau the alewife's hold obsolete. The politeness contin\" => \"Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the alewife's hold obsolete. The pol\"",
+    "C dp-hamlet-118 Itzel Hau (the innkeeper): .relationships[].tension: \"Venus Woman Balam has recently secured something that makes Itzel Hau the alewife's hold obsolete. The politeness contin\" => \"Venus Woman Balam has recently secured something that makes Itzel Hau (the innkeeper) the alewife's hold obsolete. The p\"",
+    "C dp-hamlet-139 Fang Sun (the dairy farmer): .npcs[].goal.long: \"Make Fang Sun admit, in public, that they were wrong.\" => \"Make Fang Sun (the dairy farmer) admit, in public, that they were wrong.\" || .npcs[].goal.short: \"R⟨Show the rest of the ⟦entity:faction.feudal_stewardship|Feudal Stewardship⟧ that Fang Sun can be wrong, without ever s\" => \"R⟨Show the rest of the ⟦entity:faction.feudal_stewardship|Feudal Stewardship⟧ that Fang Sun (the dairy farmer) can be wr\"",
+    "C dp-hamlet-139 Fang Sun (the stable keeper): .npcs[].goal.long: \"Make Fang Sun admit, in public, that they were wrong.\" => \"Make Fang Sun (the stable keeper) admit, in public, that they were wrong.\" || .npcs[].goal.short: \"R⟨Show the rest of the ⟦entity:faction.feudal_stewardship|Feudal Stewardship⟧ that Fang Sun can be wrong, without ever s\" => \"R⟨Show the rest of the ⟦entity:faction.feudal_stewardship|Feudal Stewardship⟧ that Fang Sun (the stable keeper) can be w\""
+   ]
+  }
+ }
+}

@@ -1,0 +1,47 @@
+// READER 124d PROBE 6 (the births): every town of a plan, born once. Per town: the record's sha1 (the line against the tip);
+// the people of one base (plain beside bracketed, epithets); a bracketed person's BARE BASE anywhere in the record once every
+// person's full name and stripped possessive is masked (the builder's L0, counted strictly); the words the generator writes
+// with a capital in the person's sentence homes that belong to no stored name (what a one-word name could collide with).
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { scrubClerkRegister } from '../../src/lib/ai.js'; // READER 124d (fourth seat): L15's count over EVERY leaf
+const sha = (v) => createHash('sha1').update(JSON.stringify(v)).digest('hex');
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const W = '[\\p{L}\\p{N}\\p{M}_]';
+const ww = (n, f = 'u') => new RegExp(`(?<!${W})${esc(n)}(?!${W})`, f);
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+const PROSE = /^\.(npcs\[\]\.(goal\.(short|long)|secret\.(what|stakes))|relationships\[\]\.(description|tension)|prominentRelationship\.(full|phrasing|tension)|pressureSentence)$/;
+const NAMEBEARING = /(?:^|\.)(?:name|faction|label|[A-Za-z0-9]*Name|npc1|npc2)$/;
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+it('births', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const from = Number(process.env.FROM || 0); const to = Number(process.env.TO || plan.length);
+  const vocab = new Map();
+  for (let i = from; i < to && i < plan.length; i += 1) {
+    const row = plan[i];
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const out = { seed: row.seed, i, bornSha: sha(born), n: (born.npcs || []).length };
+    if (process.env.SCRUB) { const ch = leaves(born).filter(([, t]) => scrubClerkRegister(t) !== t); out.scrub = { leaves: ch.length, names: ch.filter(([q]) => NAMEBEARING.test(q)).map(([q, t]) => `${gen(q)}: ${t.slice(0, 80)}`).slice(0, 5), personSentences: ch.filter(([q]) => PROSE.test(gen(q))).length, paths: [...new Set(ch.map(([q]) => gen(q)))].slice(0, 8), personNamed: ch.filter(([, t]) => (born.npcs || []).some((n) => n?.name && t.includes(n.name))).length }; }
+    if (!process.env.BIRTHS_ONLY) {
+      const ls = leaves(born); const names = (born.npcs || []).map((n) => String(n?.name || '').trim());
+      const forms = names.map((nm) => { const m = BR.exec(nm); return m ? { full: nm, base: m[1], stripped: `${m[1]} ${m[2]}'s` } : { full: nm, base: nm, stripped: null }; });
+      out.plainBesideBracketed = forms.filter((f) => !f.stripped && forms.some((g) => g.stripped && g.base === f.full)).map((f) => f.full);
+      out.epithets = names.filter((nm) => / the (Elder|Eldest|Younger)/.test(nm));
+      out.oneWord = names.filter((nm) => nm && !/\s/.test(nm));
+      out.twins = names.filter((nm, k) => nm && names.indexOf(nm) !== k);
+      const stored = [...new Set(ls.filter(([q]) => NAMEBEARING.test(q)).map(([, t]) => t.trim()).filter(Boolean))];
+      const maskPeople = (t) => forms.reduce((x, f) => [f.full, f.stripped].filter(Boolean).reduce((y, s) => y.split(s).join(''), x), t);
+      out.bareElsewhere = [];
+      forms.forEach((f) => { if (!f.stripped) return; const hits = ls.filter(([q, t]) => !NAMEBEARING.test(q) && !/\.goal\.(short|long)$/.test(q) && ww(f.base).test(maskPeople(t))); if (hits.length) out.bareElsewhere.push({ name: f.full, n: hits.length, paths: [...new Set(hits.map(([q]) => gen(q)))].slice(0, 4), ex: hits[0][1].slice(0, 200) }); });
+      // the capital words of the sentence homes that are no part of a stored name
+      for (const [q, t] of ls) { if (!PROSE.test(gen(q))) continue; const masked = stored.sort((a, b) => b.length - a.length).reduce((x, s) => x.split(s).join(' '), maskPeople(t)); for (const m of masked.matchAll(/(?<![\p{L}\p{N}\p{M}_])\p{Lu}[\p{L}\p{M}'’-]*(?![\p{L}\p{N}\p{M}_])/gu)) vocab.set(m[0], (vocab.get(m[0]) || 0) + 1); }
+    }
+    appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+  }
+  if (!process.env.BIRTHS_ONLY) appendFileSync(`${process.env.OUT}.vocab.json`, `${JSON.stringify([...vocab.entries()].sort((a, b) => b[1] - a[1]))}\n`);
+}, 7_200_000);

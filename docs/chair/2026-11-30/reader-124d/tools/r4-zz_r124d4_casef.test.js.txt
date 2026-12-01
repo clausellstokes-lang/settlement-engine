@@ -1,0 +1,32 @@
+// READER 124d (fourth seat): case F of the hazards probe, read apart. Does the generator's own `secondMentions` keep
+// "A's ledger is kept by A." for A's card (so the gate of the later mention passes only where A is NOT among the cards)?
+// And where does A stand in the record (its index), against the copy's one card at index 0? FACTS only.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { secondMentions } from '../../src/data/people/personMention.js';
+import { personAiCopyPass } from '../../src/domain/factionRename.js';
+import { applyPersonRenameToAiData } from '../../src/lib/narrativeMutations.js';
+import { applyNpcRenameToSettlement } from '../../src/domain/factionRename.js';
+it('case F', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLANV, 'utf8')); const row = plan[399];
+  const T1 = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+  const count = (n) => JSON.stringify(T1).split(n).length - 1;
+  const A = [...T1.npcs].map((x) => x.name).sort((a, b) => count(b) - count(a))[0];
+  const ai = T1.npcs.findIndex((x) => x.name === A);
+  const cards = T1.npcs.map((n) => ({ name: n.name, gender: n.gender, role: n.role }));
+  const s = `${A}'s ledger is kept by ${A}.`;
+  const NEW = 'Odalric Venn';
+  const renamed = cards.map((c) => (c.name === A ? { ...c, name: NEW } : c));
+  const sNew = `${NEW}'s ledger is kept by ${NEW}.`;
+  // the copy of case F (npcs[0] = A), the record renamed, the pass as the store calls it
+  const rec = JSON.parse(JSON.stringify(T1)); applyNpcRenameToSettlement(rec, A, NEW);
+  const toy = { narrativeMode: 'narrated', aiSettlement: { overview: `${A}'s town. ${A} rules it.`, npcs: [{ name: A, blurb: s }] }, aiDailyLife: null };
+  const outToy = applyPersonRenameToAiData(toy, A, NEW, personAiCopyPass(rec, toy.aiSettlement, A, NEW));
+  // the same blurb on the person's OWN card of a clone copy (aligned)
+  const clone = JSON.parse(JSON.stringify(T1)); clone.npcs[ai].blurb = s;
+  const outClone = applyPersonRenameToAiData({ aiSettlement: clone, aiDailyLife: null }, A, NEW, personAiCopyPass(rec, clone, A, NEW));
+  appendFileSync(process.env.OUT, `${JSON.stringify({ A, ai, generatorKeepsOld: secondMentions(s, cards), generatorForNew: secondMentions(sNew, renamed), toyBlurb: outToy.aiSettlement.npcs[0].blurb, alignedCloneBlurb: outClone.aiSettlement.npcs[ai].blurb })}\n`);
+}, 300000);

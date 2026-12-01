@@ -1,0 +1,419 @@
+{
+ "S": {
+  "towns": 128,
+  "people": 263,
+  "refinedPaths": 13992,
+  "tokens": 15577,
+  "myTokensAtNarration": 301,
+  "withExactRefs": 49,
+  "acts": {
+   "A": {
+    "cardsDiffer": 0,
+    "sharedDiffer": 357,
+    "sharedDifferByPath": {
+     ".economicState.safetyProfile.safetyLabel": 73,
+     ".economicState.economicComplexity": 225,
+     ".powerStructure.stability": 51,
+     ".economicState.primaryExports[]": 2,
+     ".settlementReason[]": 4,
+     ".economicState.foodSecurity.label": 2
+    },
+    "refinedDiffer": 357,
+    "onlyStillOld": 133,
+    "onlyUnderNew": 0,
+    "myTokensShown": {
+     "base": 301
+    },
+    "otherTokensChanged": 0,
+    "otherNamesMoved": 0,
+    "exactRefs": {
+     ".connectionsMap[].from OLD": 49,
+     ".frictionPoints[].who OLD": 13
+    },
+    "daily": 27,
+    "dailyNew": 0,
+    "ex": [
+     "C dp-village-63 Yafang Song (the miller): .economicState.safetyProfile.safetyLabel: copy \"Dangerous, Monster Threat\" | record \"Dangerous — Monster Threat\"",
+     "C dp-village-63 Yafang Song (the apothecary): .economicState.safetyProfile.safetyLabel: copy \"Dangerous, Monster Threat\" | record \"Dangerous — Monster Threat\"",
+     "C dp-city-4 Muluc Zam (the sage): .economicState.economicComplexity: copy \"Diversified, broad institutional economic base\" | record \"Diversified — broad institutional economic base\"",
+     "C dp-city-4 Muluc Zam (the bath-keeper): .economicState.economicComplexity: copy \"Diversified, broad institutional economic base\" | record \"Diversified — broad institutional economic base\""
+    ],
+    "exactEx": [
+     "C dp-hamlet-118 Itzel Hau (the alewife): {\".connectionsMap[].from OLD\":1}",
+     "C dp-hamlet-118 Itzel Hau (the innkeeper): {\".connectionsMap[].from OLD\":1}",
+     "C dp-hamlet-139 Fang Sun (the dairy farmer): {\".frictionPoints[].who OLD\":1,\".connectionsMap[].from OLD\":1}"
+    ]
+   },
+   "B": {
+    "cardsDiffer": 0,
+    "sharedDiffer": 357,
+    "sharedDifferByPath": {
+     ".economicState.safetyProfile.safetyLabel": 73,
+     ".economicState.economicComplexity": 225,
+     ".powerStructure.stability": 51,
+     ".economicState.primaryExports[]": 2,
+     ".settlementReason[]": 4,
+     ".economicState.foodSecurity.label": 2
+    },
+    "refinedDiffer": 357,
+    "onlyStillOld": 434,
+    "onlyUnderNew": 0,
+    "myTokensShown": {
+     "old": 301
+    },
+    "otherTokensChanged": 1,
+    "otherNamesMoved": 3,
+    "exactRefs": {
+     ".connectionsMap[].from OLD": 48,
+     ".frictionPoints[].who OLD": 13,
+     ".connectionsMap[].from other": 1
+    },
+    "daily": 27,
+    "dailyNew": 0,
+    "ex": [
+     "C dp-village-63 Yafang Song (the miller): .economicState.safetyProfile.safetyLabel: copy \"Dangerous, Monster Threat\" | record \"Dangerous — Monster Threat\"",
+     "C dp-village-63 Yafang Song (the apothecary): .economicState.safetyProfile.safetyLabel: copy \"Dangerous, Monster Threat\" | record \"Dangerous — Monster Threat\"",
+     "C dp-city-4 Muluc Zam (the sage): .economicState.economicComplexity: copy \"Diversified, broad institutional economic base\" | record \"Diversified — broad institutional economic base\"",
+     "C dp-city-4 Muluc Zam (the bath-keeper): .economicState.economicComplexity: copy \"Diversified, broad institutional economic base\" | record \"Diversified — broad institutional economic base\""
+    ],
+    "exactEx": [
+     "C dp-hamlet-118 Itzel Hau (the alewife): {\".connectionsMap[].from OLD\":1}",
+     "C dp-hamlet-118 Itzel Hau (the innkeeper): {\".connectionsMap[].from OLD\":1}",
+     "C dp-hamlet-139 Fang Sun (the dairy farmer): {\".frictionPoints[].who OLD\":1,\".connectionsMap[].from OLD\":1}"
+    ]
+   },
+   "C": {
+    "cardsDiffer": 0,
+    "sharedDiffer": 357,
+    "sharedDifferByPath": {
+     ".economicState.safetyProfile.safetyLabel": 73,
+     ".economicState.economicComplexity": 225,
+     ".powerStructure.stability": 51,
+     ".economicState.primaryExports[]": 2,
+     ".settlementReason[]": 4,
+     ".economicState.foodSecurity.label": 2
+    },
+    "refinedDiffer": 357,
+    "onlyStillOld": 132,
+    "onlyUnderNew": 302,
+    "myTokensShown": {
+     "new": 301
+    },
+    "otherTokensChanged": 1,
+    "otherNamesMoved": 3,
+    "exactRefs": {
+     ".connectionsMap[].from OLD": 48,
+     ".frictionPoints[].who OLD": 13,
+     ".connectionsMap[].from other": 1
+    },
+    "daily": 27,
+    "dailyNew": 0,
+    "ex": [
+     "C dp-village-63 Yafang Song (the miller): .economicState.safetyProfile.safetyLabel: copy \"Dangerous, Monster Threat\" | record \"Dangerous — Monster Threat\"",
+     "C dp-village-63 Yafang Song (the apothecary): .economicState.safetyProfile.safetyLabel: copy \"Dangerous, Monster Threat\" | record \"Dangerous — Monster Threat\"",
+     "C dp-city-4 Muluc Zam (the sage): .economicState.economicComplexity: copy \"Diversified, broad institutional economic base\" | record \"Diversified — broad institutional economic base\"",
+     "C dp-city-4 Muluc Zam (the bath-keeper): .economicState.economicComplexity: copy \"Diversified, broad institutional economic base\" | record \"Diversified — broad institutional economic base\""
+    ],
+    "exactEx": [
+     "C dp-hamlet-118 Itzel Hau (the alewife): {\".connectionsMap[].from OLD\":1}",
+     "C dp-hamlet-118 Itzel Hau (the innkeeper): {\".connectionsMap[].from OLD\":1}",
+     "C dp-hamlet-139 Fang Sun (the dairy farmer): {\".frictionPoints[].who OLD\":1,\".connectionsMap[].from OLD\":1}"
+    ]
+   },
+   "D": {
+    "cardsDiffer": 0,
+    "sharedDiffer": 357,
+    "sharedDifferByPath": {
+     ".economicState.safetyProfile.safetyLabel": 73,
+     ".economicState.economicComplexity": 225,
+     ".powerStructure.stability": 51,
+     ".economicState.primaryExports[]": 2,
+     ".settlementReason[]": 4,
+     ".economicState.foodSecurity.label": 2
+    },
+    "refinedDiffer": 357,
+    "onlyStillOld": 62,
+    "onlyUnderNew": 372,
+    "myTokensShown": {
+     "new": 301
+    },
+    "otherTokensChanged": 0,
+    "otherNamesMoved": 0,
+    "exactRefs": {
+     ".connectionsMap[].from OLD": 49,
+     ".frictionPoints[].who OLD": 13
+    },
+    "daily": 0,
+    "dailyNew": 27,
+    "ex": [
+     "C dp-village-63 Yafang Song (the miller): .economicState.safetyProfile.safetyLabel: copy \"Dangerous, Monster Threat\" | record \"Dangerous — Monster Threat\"",
+     "C dp-village-63 Yafang Song (the apothecary): .economicState.safetyProfile.safetyLabel: copy \"Dangerous, Monster Threat\" | record \"Dangerous — Monster Threat\"",
+     "C dp-city-4 Muluc Zam (the sage): .economicState.economicComplexity: copy \"Diversified, broad institutional economic base\" | record \"Diversified — broad institutional economic base\"",
+     "C dp-city-4 Muluc Zam (the bath-keeper): .economicState.economicComplexity: copy \"Diversified, broad institutional economic base\" | record \"Diversified — broad institutional economic base\""
+    ],
+    "exactEx": [
+     "C dp-hamlet-118 Itzel Hau (the alewife): {\".connectionsMap[].from OLD\":1}",
+     "C dp-hamlet-118 Itzel Hau (the innkeeper): {\".connectionsMap[].from OLD\":1}",
+     "C dp-hamlet-139 Fang Sun (the dairy farmer): {\".frictionPoints[].who OLD\":1,\".connectionsMap[].from OLD\":1}"
+    ]
+   }
+  },
+  "back": {
+   "copyByteForByte": 261,
+   "dailyByteForByte": 263,
+   "ex": [
+    "V dp-city-5 Messalina Ravilla (the grove elder): .connectionsMap[].from: \"Messalina Ravilla (the grove elder)\" => \"Messalina Ravilla (the grove elder) (the grove elder)\"",
+    "V dp-city-143 Rong Xu (the lady): .npcs[].name: \"Rong Xu\" => \"Rong Xu (the lady)\" || .relationships[].npc1Name: \"Rong Xu\" => \"Rong Xu (the lady)\""
+   ]
+  }
+ },
+ "T": {
+  "towns": 128,
+  "people": 263,
+  "refinedPaths": 0,
+  "tokens": 0,
+  "myTokensAtNarration": 0,
+  "withExactRefs": 0,
+  "acts": {
+   "A": {
+    "cardsDiffer": 0,
+    "sharedDiffer": 0,
+    "sharedDifferByPath": {},
+    "refinedDiffer": 0,
+    "onlyStillOld": 74,
+    "onlyUnderNew": 0,
+    "myTokensShown": {},
+    "otherTokensChanged": 0,
+    "otherNamesMoved": 0,
+    "exactRefs": {},
+    "daily": 27,
+    "dailyNew": 0,
+    "ex": [],
+    "exactEx": []
+   },
+   "B": {
+    "cardsDiffer": 0,
+    "sharedDiffer": 0,
+    "sharedDifferByPath": {},
+    "refinedDiffer": 0,
+    "onlyStillOld": 74,
+    "onlyUnderNew": 0,
+    "myTokensShown": {},
+    "otherTokensChanged": 0,
+    "otherNamesMoved": 3,
+    "exactRefs": {},
+    "daily": 27,
+    "dailyNew": 0,
+    "ex": [],
+    "exactEx": []
+   },
+   "C": {
+    "cardsDiffer": 0,
+    "sharedDiffer": 0,
+    "sharedDifferByPath": {},
+    "refinedDiffer": 0,
+    "onlyStillOld": 72,
+    "onlyUnderNew": 2,
+    "myTokensShown": {},
+    "otherTokensChanged": 0,
+    "otherNamesMoved": 3,
+    "exactRefs": {},
+    "daily": 27,
+    "dailyNew": 0,
+    "ex": [],
+    "exactEx": []
+   },
+   "D": {
+    "cardsDiffer": 0,
+    "sharedDiffer": 0,
+    "sharedDifferByPath": {},
+    "refinedDiffer": 0,
+    "onlyStillOld": 0,
+    "onlyUnderNew": 74,
+    "myTokensShown": {},
+    "otherTokensChanged": 0,
+    "otherNamesMoved": 0,
+    "exactRefs": {},
+    "daily": 0,
+    "dailyNew": 27,
+    "ex": [],
+    "exactEx": []
+   }
+  },
+  "back": {
+   "copyByteForByte": 262,
+   "dailyByteForByte": 263,
+   "ex": [
+    "V dp-city-143 Rong Xu (the lady): .npcs[].name: \"Rong Xu\" => \"Rong Xu (the lady)\" || .relationships[].npc1Name: \"Rong Xu\" => \"Rong Xu (the lady)\""
+   ]
+  }
+ },
+ "P": {
+  "towns": 128,
+  "people": 263,
+  "refinedPaths": 13992,
+  "tokens": 15577,
+  "myTokensAtNarration": 301,
+  "withExactRefs": 49,
+  "acts": {
+   "A": {
+    "cardsDiffer": 0,
+    "sharedDiffer": 357,
+    "sharedDifferByPath": {
+     ".economicState.safetyProfile.safetyLabel": 73,
+     ".economicState.economicComplexity": 225,
+     ".powerStructure.stability": 51,
+     ".economicState.primaryExports[]": 2,
+     ".settlementReason[]": 4,
+     ".economicState.foodSecurity.label": 2
+    },
+    "refinedDiffer": 357,
+    "onlyStillOld": 133,
+    "onlyUnderNew": 0,
+    "myTokensShown": {
+     "base": 301
+    },
+    "otherTokensChanged": 0,
+    "otherNamesMoved": 0,
+    "exactRefs": {
+     ".connectionsMap[].from OLD": 49,
+     ".frictionPoints[].who OLD": 13
+    },
+    "daily": 27,
+    "dailyNew": 0,
+    "ex": [
+     "C dp-village-63 Yafang Song (the miller): .economicState.safetyProfile.safetyLabel: copy \"Dangerous, Monster Threat\" | record \"Dangerous — Monster Threat\"",
+     "C dp-village-63 Yafang Song (the apothecary): .economicState.safetyProfile.safetyLabel: copy \"Dangerous, Monster Threat\" | record \"Dangerous — Monster Threat\"",
+     "C dp-city-4 Muluc Zam (the sage): .economicState.economicComplexity: copy \"Diversified, broad institutional economic base\" | record \"Diversified — broad institutional economic base\"",
+     "C dp-city-4 Muluc Zam (the bath-keeper): .economicState.economicComplexity: copy \"Diversified, broad institutional economic base\" | record \"Diversified — broad institutional economic base\""
+    ],
+    "exactEx": [
+     "C dp-hamlet-118 Itzel Hau (the alewife): {\".connectionsMap[].from OLD\":1}",
+     "C dp-hamlet-118 Itzel Hau (the innkeeper): {\".connectionsMap[].from OLD\":1}",
+     "C dp-hamlet-139 Fang Sun (the dairy farmer): {\".frictionPoints[].who OLD\":1,\".connectionsMap[].from OLD\":1}"
+    ]
+   },
+   "B": {
+    "cardsDiffer": 0,
+    "sharedDiffer": 357,
+    "sharedDifferByPath": {
+     ".economicState.safetyProfile.safetyLabel": 73,
+     ".economicState.economicComplexity": 225,
+     ".powerStructure.stability": 51,
+     ".economicState.primaryExports[]": 2,
+     ".settlementReason[]": 4,
+     ".economicState.foodSecurity.label": 2
+    },
+    "refinedDiffer": 357,
+    "onlyStillOld": 434,
+    "onlyUnderNew": 0,
+    "myTokensShown": {
+     "old": 301
+    },
+    "otherTokensChanged": 1,
+    "otherNamesMoved": 3,
+    "exactRefs": {
+     ".connectionsMap[].from OLD": 48,
+     ".frictionPoints[].who OLD": 13,
+     ".connectionsMap[].from other": 1
+    },
+    "daily": 27,
+    "dailyNew": 0,
+    "ex": [
+     "C dp-village-63 Yafang Song (the miller): .economicState.safetyProfile.safetyLabel: copy \"Dangerous, Monster Threat\" | record \"Dangerous — Monster Threat\"",
+     "C dp-village-63 Yafang Song (the apothecary): .economicState.safetyProfile.safetyLabel: copy \"Dangerous, Monster Threat\" | record \"Dangerous — Monster Threat\"",
+     "C dp-city-4 Muluc Zam (the sage): .economicState.economicComplexity: copy \"Diversified, broad institutional economic base\" | record \"Diversified — broad institutional economic base\"",
+     "C dp-city-4 Muluc Zam (the bath-keeper): .economicState.economicComplexity: copy \"Diversified, broad institutional economic base\" | record \"Diversified — broad institutional economic base\""
+    ],
+    "exactEx": [
+     "C dp-hamlet-118 Itzel Hau (the alewife): {\".connectionsMap[].from OLD\":1}",
+     "C dp-hamlet-118 Itzel Hau (the innkeeper): {\".connectionsMap[].from OLD\":1}",
+     "C dp-hamlet-139 Fang Sun (the dairy farmer): {\".frictionPoints[].who OLD\":1,\".connectionsMap[].from OLD\":1}"
+    ]
+   },
+   "C": {
+    "cardsDiffer": 0,
+    "sharedDiffer": 357,
+    "sharedDifferByPath": {
+     ".economicState.safetyProfile.safetyLabel": 73,
+     ".economicState.economicComplexity": 225,
+     ".powerStructure.stability": 51,
+     ".economicState.primaryExports[]": 2,
+     ".settlementReason[]": 4,
+     ".economicState.foodSecurity.label": 2
+    },
+    "refinedDiffer": 357,
+    "onlyStillOld": 132,
+    "onlyUnderNew": 302,
+    "myTokensShown": {
+     "new": 301
+    },
+    "otherTokensChanged": 1,
+    "otherNamesMoved": 3,
+    "exactRefs": {
+     ".connectionsMap[].from OLD": 48,
+     ".frictionPoints[].who OLD": 13,
+     ".connectionsMap[].from other": 1
+    },
+    "daily": 27,
+    "dailyNew": 0,
+    "ex": [
+     "C dp-village-63 Yafang Song (the miller): .economicState.safetyProfile.safetyLabel: copy \"Dangerous, Monster Threat\" | record \"Dangerous — Monster Threat\"",
+     "C dp-village-63 Yafang Song (the apothecary): .economicState.safetyProfile.safetyLabel: copy \"Dangerous, Monster Threat\" | record \"Dangerous — Monster Threat\"",
+     "C dp-city-4 Muluc Zam (the sage): .economicState.economicComplexity: copy \"Diversified, broad institutional economic base\" | record \"Diversified — broad institutional economic base\"",
+     "C dp-city-4 Muluc Zam (the bath-keeper): .economicState.economicComplexity: copy \"Diversified, broad institutional economic base\" | record \"Diversified — broad institutional economic base\""
+    ],
+    "exactEx": [
+     "C dp-hamlet-118 Itzel Hau (the alewife): {\".connectionsMap[].from OLD\":1}",
+     "C dp-hamlet-118 Itzel Hau (the innkeeper): {\".connectionsMap[].from OLD\":1}",
+     "C dp-hamlet-139 Fang Sun (the dairy farmer): {\".frictionPoints[].who OLD\":1,\".connectionsMap[].from OLD\":1}"
+    ]
+   },
+   "D": {
+    "cardsDiffer": 0,
+    "sharedDiffer": 357,
+    "sharedDifferByPath": {
+     ".economicState.safetyProfile.safetyLabel": 73,
+     ".economicState.economicComplexity": 225,
+     ".powerStructure.stability": 51,
+     ".economicState.primaryExports[]": 2,
+     ".settlementReason[]": 4,
+     ".economicState.foodSecurity.label": 2
+    },
+    "refinedDiffer": 357,
+    "onlyStillOld": 62,
+    "onlyUnderNew": 372,
+    "myTokensShown": {
+     "new": 301
+    },
+    "otherTokensChanged": 0,
+    "otherNamesMoved": 0,
+    "exactRefs": {
+     ".connectionsMap[].from OLD": 49,
+     ".frictionPoints[].who OLD": 13
+    },
+    "daily": 0,
+    "dailyNew": 27,
+    "ex": [
+     "C dp-village-63 Yafang Song (the miller): .economicState.safetyProfile.safetyLabel: copy \"Dangerous, Monster Threat\" | record \"Dangerous — Monster Threat\"",
+     "C dp-village-63 Yafang Song (the apothecary): .economicState.safetyProfile.safetyLabel: copy \"Dangerous, Monster Threat\" | record \"Dangerous — Monster Threat\"",
+     "C dp-city-4 Muluc Zam (the sage): .economicState.economicComplexity: copy \"Diversified, broad institutional economic base\" | record \"Diversified — broad institutional economic base\"",
+     "C dp-city-4 Muluc Zam (the bath-keeper): .economicState.economicComplexity: copy \"Diversified, broad institutional economic base\" | record \"Diversified — broad institutional economic base\""
+    ],
+    "exactEx": [
+     "C dp-hamlet-118 Itzel Hau (the alewife): {\".connectionsMap[].from OLD\":1}",
+     "C dp-hamlet-118 Itzel Hau (the innkeeper): {\".connectionsMap[].from OLD\":1}",
+     "C dp-hamlet-139 Fang Sun (the dairy farmer): {\".frictionPoints[].who OLD\":1,\".connectionsMap[].from OLD\":1}"
+    ]
+   }
+  },
+  "back": {
+   "copyByteForByte": 261,
+   "dailyByteForByte": 263,
+   "ex": [
+    "V dp-city-5 Messalina Ravilla (the grove elder): .connectionsMap[].from: \"Messalina Ravilla (the grove elder)\" => \"Messalina Ravilla (the grove elder) (the grove elder)\"",
+    "V dp-city-143 Rong Xu (the lady): .npcs[].name: \"Rong Xu\" => \"Rong Xu (the lady)\" || .relationships[].npc1Name: \"Rong Xu\" => \"Rong Xu (the lady)\""
+   ]
+  }
+ }
+}

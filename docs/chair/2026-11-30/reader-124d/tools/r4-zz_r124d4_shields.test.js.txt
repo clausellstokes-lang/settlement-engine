@@ -2,7 +2,7 @@
 // READER 124d (fourth seat) PROBE SH (THE SHIELDS: `personRename.js :: personNamesBefore` reads the record "as it stood before the
 // rename" by walking the record and the copy side by side, key by key and INDEX BY INDEX). Through the REAL store, the copy a
 // clone of the record at narration, each scenario from a fresh open, for every bracketed person of the towns in SEEDS and the
-// first two unbracketed people of each such town:
+// first unbracketed person of each such town (UNBR, default 1):
 //   S1 two renames in a row (NEW, then NEW2);
 //   S2 a rename, an undo, a redo, then a new rename from the undone state (the dossier's undo is `revertToSnapshot` to the
 //      auto-commit snapshot taken before the writer; the redo is the revert to the pre-revert snapshot that revert records);
@@ -30,7 +30,7 @@ import { applyUserEdit } from '../../src/domain/userEdits.js';
 const NEW = 'Odalric Venn'; const NEW2 = 'Bertram Kell';
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
-const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+const gen = (p) => p.replace(/\[\d+\]/g, '[]').replace(/\{[^}]*\}/g, '[]');
 const BR = /^(.*\S)\s*\(([^()]+)\)$/;
 const NAMEBEARING = /(?:^|\.)(?:name|faction|label|[A-Za-z0-9]*Name|npc1|npc2)$/;
 const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
@@ -47,7 +47,9 @@ function open(rec, copy) {
 }
 function reload() { const e = clone(entry()); useStore.setState((s) => { s.savedSettlements = [e]; }); S().hydrateFromSave(e); }
 const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
-const diffMap = (rec, cp) => { const r = new Map(leaves(rec)); const c = new Map(leaves(cp)); const out = new Map(); for (const q of new Set([...r.keys(), ...c.keys()])) if (r.get(q) !== c.get(q)) out.set(q, [r.get(q), c.get(q)]); return out; };
+// the cards keyed by their ids (a card lost or added before narration must not shift every later card's paths)
+const keyed = (v) => leaves(v).map(([q, t]) => { const m = /^\.npcs\[(\d+)\]/.exec(q); return [m ? q.replace(/^\.npcs\[\d+\]/, `.npcs{${v?.npcs?.[Number(m[1])]?.id ?? m[1]}}`) : q, t]; });
+const diffMap = (rec, cp) => { const r = new Map(keyed(rec)); const c = new Map(keyed(cp)); const out = new Map(); for (const q of new Set([...r.keys(), ...c.keys()])) if (r.get(q) !== c.get(q)) out.set(q, [r.get(q), c.get(q)]); return out; };
 const idxOf = (rec, id) => (rec?.npcs || []).findIndex((n) => n?.id === id);
 
 it('the shields', async () => {
@@ -58,9 +60,10 @@ it('the shields', async () => {
     if (!seeds.has(row.seed)) continue;
     const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
     const people = (born.npcs || []).map((n) => String(n?.name || ''));
-    const unbr = people.map((n, i) => [n, i]).filter(([n]) => n && !BR.test(n)).slice(0, 2).map(([, i]) => i);
+    const unbr = people.map((n, i) => [n, i]).filter(([n]) => n && !BR.test(n)).slice(0, Number(process.env.UNBR ?? 1)).map(([, i]) => i);
     const chosen = [...people.map((n, i) => [n, i]).filter(([n]) => BR.test(n)).map(([, i]) => i), ...unbr];
     const out = { seed: row.seed, town: born.name, rows: [] };
+    const ON = new Set((process.env.SCEN || 'S1,S2,S3,S4,S5,S6,S7').split(','));
     for (const i of chosen) {
       const name = people[i]; const m = BR.exec(name); const base = m ? m[1] : null; const selfId = born.npcs[i].id;
       const mine = new Set([name, NEW, NEW2, base].filter(Boolean));
@@ -72,32 +75,32 @@ it('the shields', async () => {
         return { card: rec?.npcs?.[j]?.name, copyCard: cp?.npcs?.[jc]?.name, added: added.length, addedByHome: added.reduce((o, [q]) => { o[gen(q)] = (o[gen(q)] || 0) + 1; return o; }, {}), addedEx: added.slice(0, 3).map(([q, [r, c]]) => `${gen(q)}: record "${String(r).slice(0, 150)}" | copy "${String(c).slice(0, 150)}"`), otherNamesRecord: otherNames(recStart, rec).slice(0, 3), otherNamesRecordN: otherNames(recStart, rec).length, otherNamesCopy: otherNames(cpStart, cp).slice(0, 3), otherNamesCopyN: otherNames(cpStart, cp).length }; };
       const noDiff = new Map();
       // S1 two renames in a row
-      open(born, born); await S().renameNPC(i, NEW); await settle(); const s1a = meas(noDiff, born, born);
-      await S().renameNPC(idxOf(live(), selfId), NEW2); await settle(); row.s.S1 = [s1a, meas(noDiff, born, born)];
+      if (ON.has('S1')) { open(born, born); await S().renameNPC(i, NEW); await settle(); const s1a = meas(noDiff, born, born);
+      await S().renameNPC(idxOf(live(), selfId), NEW2); await settle(); row.s.S1 = [s1a, meas(noDiff, born, born)]; }
       // S2 a rename, an undo, a redo, a new rename from the undone state
-      open(born, born);
+      if (ON.has('S2')) { open(born, born);
       const snap = S().recordSnapshot({ saveId: SAVE, kind: 'auto-commit', label: 'Dossier change' }); const snapId = snap?.after?.snapshotId;
       await S().renameNPC(i, NEW); await settle(); const s2a = meas(noDiff, born, born);
       const undo = S().revertToSnapshot({ saveId: SAVE, snapshotId: snapId }); await settle(); const s2b = meas(noDiff, born, born);
       const pre = (entry()?.versionHistory || []).filter((x) => x.kind === 'pre-revert').slice(-1)[0];
       const redo = pre ? S().revertToSnapshot({ saveId: SAVE, snapshotId: pre.id }) : null; await settle(); const s2c = meas(noDiff, born, born);
       S().revertToSnapshot({ saveId: SAVE, snapshotId: snapId }); await settle(); await S().renameNPC(idxOf(live(), selfId), NEW2); await settle(); const s2d = meas(noDiff, born, born);
-      row.s.S2 = { snapshot: !!snapId, undo: !!undo, redo: !!redo, rename: s2a, undone: s2b, redone: s2c, undoneThenRenamed: s2d };
+      row.s.S2 = { snapshot: !!snapId, undo: !!undo, redo: !!redo, rename: s2a, undone: s2b, redone: s2c, undoneThenRenamed: s2d }; }
       // S3 a DM edit of the person's own card after narration, then a rename
-      { const rec = clone(born); const g = rec.npcs[i]?.goal; if (g && typeof g.short === 'string') { applyUserEdit(rec.npcs[i], 'goal.short', `${name} wants the mill back, by any means.`, { editedAt: '2026-12-01T00:00:00.000Z' });
+      if (ON.has('S3')) { const rec = clone(born); const g = rec.npcs[i]?.goal; if (g && typeof g.short === 'string') { applyUserEdit(rec.npcs[i], 'goal.short', `${name} wants the mill back, by any means.`, { editedAt: '2026-12-01T00:00:00.000Z' });
         open(rec, born); const before = diffMap(live(), ai()); await S().renameNPC(i, NEW); await settle(); row.s.S3 = { startDiff: before.size, after: meas(before, rec, born) }; } }
       // S4 a namesake renamed second (only where the person has a bracketed namesake)
-      if (m) { const q = people.findIndex((x, j) => j !== i && BR.exec(x)?.[1] === base);
+      if (ON.has('S4') && m) { const q = people.findIndex((x, j) => j !== i && BR.exec(x)?.[1] === base);
         if (q >= 0) { open(born, born); await S().renameNPC(i, base); await settle(); const a = meas(noDiff, born, born); await S().renameNPC(q, NEW); await settle(); row.s.S4 = { namesake: people[q], drop: a, namesakeRenamed: meas(noDiff, born, born) }; } }
       // S5 a save and a reload between the acts
-      if (m) { open(born, born); await S().renameNPC(i, base); await settle(); reload(); await S().renameNPC(idxOf(live(), selfId), name); await settle(); const a = meas(noDiff, born, born); a.copyBackByteForByte = JSON.stringify(ai()) === JSON.stringify(born); a.recordBackByteForByte = JSON.stringify(live()) === JSON.stringify(born); row.s.S5drop = a; }
-      { open(born, born); await S().renameNPC(i, NEW); await settle(); reload(); await S().renameNPC(idxOf(live(), selfId), name); await settle(); const a = meas(noDiff, born, born); a.copyBackByteForByte = JSON.stringify(ai()) === JSON.stringify(born); a.recordBackByteForByte = JSON.stringify(live()) === JSON.stringify(born); row.s.S5free = a; }
+      if (ON.has('S5') && m) { open(born, born); await S().renameNPC(i, base); await settle(); reload(); await S().renameNPC(idxOf(live(), selfId), name); await settle(); const a = meas(noDiff, born, born); a.copyBackByteForByte = JSON.stringify(ai()) === JSON.stringify(born); a.recordBackByteForByte = JSON.stringify(live()) === JSON.stringify(born); row.s.S5drop = a; }
+      if (ON.has('S5')) { open(born, born); await S().renameNPC(i, NEW); await settle(); reload(); await S().renameNPC(idxOf(live(), selfId), name); await settle(); const a = meas(noDiff, born, born); a.copyBackByteForByte = JSON.stringify(ai()) === JSON.stringify(born); a.recordBackByteForByte = JSON.stringify(live()) === JSON.stringify(born); row.s.S5free = a; }
       // S6 the record has lost a card standing before the person; the copy (narrated before) has it
-      if (i > 0) { const k = 0; const rec = clone(born); rec.npcs = rec.npcs.filter((_n, j) => j !== k);
+      if (ON.has('S6') && i > 0) { const k = 0; const rec = clone(born); rec.npcs = rec.npcs.filter((_n, j) => j !== k);
         const sA = {}; if (m) { open(rec, born); const before = diffMap(live(), ai()); await S().renameNPC(idxOf(live(), selfId), base); await settle(); Object.assign(sA, meas(before, rec, born), { startDiff: before.size }); }
         open(rec, born); const beforeD = diffMap(live(), ai()); await S().renameNPC(idxOf(live(), selfId), NEW); await settle(); row.s.S6 = { lost: people[k], drop: m ? sA : null, free: { ...meas(beforeD, rec, born), startDiff: beforeD.size } }; }
       // S7 a later card appended to the record (not in the copy): it renamed, then the person
-      { const rec = clone(born); rec.npcs = [...rec.npcs, { id: 'dm:minted:r124d4', name: 'Wendel Aster', role: 'ferryman' }];
+      if (ON.has('S7')) { const rec = clone(born); rec.npcs = [...rec.npcs, { id: 'dm:minted:r124d4', name: 'Wendel Aster', role: 'ferryman' }];
         open(rec, born); const before = diffMap(live(), ai()); await S().renameNPC(rec.npcs.length - 1, 'Wendel Brask'); await settle(); const a = meas(before, rec, born);
         await S().renameNPC(idxOf(live(), selfId), NEW); await settle(); row.s.S7 = { startDiff: before.size, laterRenamed: a, thenThePerson: meas(before, rec, born) }; }
       out.rows.push(row);

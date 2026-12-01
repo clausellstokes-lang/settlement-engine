@@ -1,0 +1,14 @@
+#!/bin/bash
+# READER 124d (fourth seat): the light probes, back to back, on one worktree. usage: bash light-queue.sh <worktree> <tag>
+WT="$1"; TAG="$2"; PR=/home/user/r124d/probes; PL=/home/user/settlement-engine/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans
+D="/home/user/r124d/out/light-${TAG:?}"; mkdir "$D" || { echo "there already: $D" >&2; exit 7; }
+cd "$WT" || exit 9
+run() { cp "$PR/$1.test.js" "tests/domain/$1.test.js"; OUT="$D/$2.jsonl" PLANV="$PL/plan-V.json" PLANC="$PL/plan-C.json" PLAN="$PL/plan-C.json" npx vitest run "tests/domain/$1.test.js" > "$D/$2.log" 2>&1; echo "exit=$?" >> "$D/$2.log"; echo "$(date -u +%H:%M:%S) $2 $(tail -1 "$D/$2.log")" >> "$D/progress"; rm -f "tests/domain/$1.test.js"; }
+C="$PL/plan-C.json"
+WANT="[[\"$C\",\"dp-thorp-109\",\"Gregor Weber\"],[\"$C\",\"dp-town-2\",\"Masao Deng (the warehouse factor)\"]]" run zz_r124d_keypass keypass
+WANT="[[\"$C\",\"dp-thorp-109\",\"Gregor Weber\",\"Odalric Venn\"],[\"$C\",\"dp-thorp-109\",\"Gregor Weber\",\"Schneider\"],[\"$C\",\"dp-thorp-109\",\"Gregor Weber\",\"Florentin\"],[\"$C\",\"dp-thorp-109\",\"Gregor Weber\",\"Florentin Schneider\"],[\"$C\",\"dp-thorp-109\",\"Gregor Weber\",\"Gregor Weber (the elder)\"],[\"$C\",\"dp-thorp-109\",\"Gregor Weber\",\"Gregor\"]]" run zz_r124d_aicard aicard
+WANT="[[\"$C\",\"dp-town-2\"],[\"$C\",\"dp-hamlet-139\"]]" run zz_r124d_aidrop aidrop
+run zz_r124d_hazards hazards
+run zz_r124d4_schneider schneider
+WANT="[[\"$C\",\"dp-thorp-109\",\"Gregor Weber\"],[\"$C\",\"dp-town-2\",\"Masao Deng (the warehouse factor)\"],[\"$C\",\"dp-hamlet-139\",\"Fang Sun (the dairy farmer)\"]]" run zz_r124d4_partial partial
+date -u > "$D/DONE"

@@ -1,0 +1,16 @@
+#!/bin/bash
+# READER 124d (fourth seat): fresh dists of the line and the tip, ONE AFTER THE OTHER; first paint by my reader and by the
+# builder's tool; the eager set from each tree's own vite.config.js; the lazy-boundary tests under VERIFY_DIST.
+OUT=/home/user/r124d/out/dists; mkdir "$OUT" || { echo "there already: $OUT" >&2; exit 7; }
+for T in line124d tip124d; do
+  cd /home/user/$T || exit 9
+  rm -rf dist
+  npm run build > $OUT/build-$T.log 2>&1; echo "exit=$?" >> $OUT/build-$T.log
+  node /home/user/r124d/probes/firstpaint-reader.mjs dist > $OUT/firstpaint-$T.txt 2>&1
+  node /home/user/tip124d/docs/chair/2026-11-28/twelfth/person-rename/tools/firstpaint.mjs dist > $OUT/firstpaint-builder-tool-$T.txt 2>&1
+  node /home/user/r124d/probes/eager-set.mjs /home/user/$T $OUT/eager-set-$T.txt > $OUT/eager-set-$T.log 2>&1
+  ls -la dist/assets > $OUT/assets-$T.txt
+  VERIFY_DIST=1 npx vitest run tests/build/personRenameLazy.test.js tests/build/engineChunkLazy.test.js tests/build/factionRenameDoorLazy.test.js > $OUT/lazy-tests-$T.log 2>&1; echo "exit=$?" >> $OUT/lazy-tests-$T.log
+  echo "$(date -u +%H:%M:%S) $T done" >> $OUT/progress
+done
+date -u > $OUT/DONE

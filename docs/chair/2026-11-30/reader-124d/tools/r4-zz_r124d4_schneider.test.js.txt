@@ -1,0 +1,28 @@
+/** @vitest-environment jsdom */
+// READER 124d (fourth seat) PROBE SN (the narrowed case of personRenameAiCopy.test.js, ask (5)): C dp-thorp-109, "Gregor Weber"
+// renamed "Schneider" (another man's surname alone, "Florentin Schneider") through the REAL store, the copy a clone. Prints every
+// sentence leaf of the copy and of the record that moved, with its before and after, so the narrowing ("the goals keyed by id to
+// him, as the record's") can be read: what the old assertion forbade and the new one admits. FACTS only.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const S = () => useStore.getState();
+const SAVE = 'save-schneider';
+it('the narrowed case', async () => {
+  await loadGenerationLawPayloads();
+  const pr = JSON.parse(readFileSync(process.env.PLAN, 'utf8')).find((r) => r.seed === 'dp-thorp-109');
+  const born = generateSettlementPipeline(birthConfig(pr.config), null, { seed: pr.seed, customContent: {} });
+  const e = { id: SAVE, name: born.name, tier: born.tier, settlement: clone(born), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: { narrativeMode: 'narrated', aiSettlement: clone(born), aiDailyLife: null } };
+  useStore.setState((s) => { s.savedSettlements = [e]; }); S().hydrateFromSave(e);
+  const i = born.npcs.findIndex((n) => n.name === 'Gregor Weber'); const id = born.npcs[i].id;
+  await S().renameNPC(i, 'Schneider'); await S().applyCosmeticRename({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' });
+  const rec = S().settlement; const cp = S().savedSettlements[0].aiData.aiSettlement;
+  const b = new Map(leaves(born));
+  const moved = (x) => leaves(x).filter(([q, t]) => b.get(q) !== t && !/\.name$|Name$|\.npc[12]$/.test(q)).map(([q, t]) => ({ path: q, keyedToHim: (() => { const m = /^\.npcs\[(\d+)\]\.goal\.(short|long)$/.exec(q); return !!m && born.npcs[Number(m[1])]?.goal?.intent?.[m[2]]?.target?.id === id; })(), born: b.get(q), now: t }));
+  appendFileSync(process.env.OUT, `${JSON.stringify({ others: born.npcs.filter((n) => /Schneider/.test(n.name)).map((n) => n.name), record: moved(rec), copy: moved(cp), copyEqualsRecord: JSON.stringify(rec) === JSON.stringify(cp) })}\n`);
+}, 300000);

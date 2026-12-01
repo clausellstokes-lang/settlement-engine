@@ -1,0 +1,46 @@
+/** @vitest-environment jsdom */
+// READER 124d (fourth seat) PROBE PW (a POWER's rename at the tip beside 83a2faaa2, ask (4)): every power of every town of a plan,
+// from a fresh open of a narrated save whose copy is the born record, renamed to a free name and back through the REAL store's
+// `renameFaction`. After each act: the sha1 of the record and of the copy; after the back: each byte for byte the born one.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+
+const NEW = 'Thornfield Concord';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const h = (v) => createHash('sha1').update(JSON.stringify(v)).digest('hex').slice(0, 16);
+const S = () => useStore.getState();
+let SAVE = 'save-0'; let seq = 0;
+function open(rec) {
+  seq += 1; SAVE = `save-power-${seq}`;
+  const e = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: { narrativeMode: 'narrated', aiSettlement: clone(rec), aiDailyLife: null } };
+  useStore.setState((s) => { s.savedSettlements = [e]; });
+  S().hydrateFromSave(e);
+}
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'faction' }); await new Promise((r) => setTimeout(r, 5)); };
+const copy = () => S().savedSettlements.find((x) => x.id === SAVE)?.aiData?.aiSettlement ?? null;
+it('every power renamed and back', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const from = Number(process.env.FROM || 0); const to = Number(process.env.TO || plan.length); const step = Number(process.env.STEP || 1);
+  for (let k = from; k < to && k < plan.length; k += step) {
+    const row = plan[k];
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const bornJson = JSON.stringify(born);
+    const n = (born.powerStructure?.factions || []).length;
+    const out = { seed: row.seed, powers: n, rows: [] };
+    for (let f = 0; f < n; f += 1) {
+      open(born);
+      const a = await S().renameFaction(f, NEW); await settle();
+      const r1 = h(S().settlement); const c1 = h(copy());
+      const old = a?.oldName;
+      const b = old ? await S().renameFaction(f, old) : null; await settle();
+      out.rows.push([f, !!a?.changed, r1, c1, h(S().settlement), h(copy()), JSON.stringify(S().settlement) === bornJson, JSON.stringify(copy()) === bornJson, !!b?.changed]);
+    }
+    appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+  }
+}, 7_200_000);

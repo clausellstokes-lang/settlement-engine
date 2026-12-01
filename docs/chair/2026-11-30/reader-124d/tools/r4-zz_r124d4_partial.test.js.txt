@@ -1,0 +1,67 @@
+/** @vitest-environment jsdom */
+// READER 124d (fourth seat) PROBE PA (L14: "a partial first-run copy"). The copy a stream that did not finish would leave, built
+// as `lib/ai.js` builds it field by field: `setPath(result, msg.field, scrub(msg.value))` for each `send({ field, value })` the
+// server makes (generate-narrative/index.ts: `thesis`, then each pass's snapshotPath with `getByPath(aiClone, snapshotPath)`, a
+// synthetic pass sending `{ ok: true }` under its key), the passes run for real over the refinement of probe R. Every pass
+// streamed (the most a partial copy can hold) and, separately, only the first three. Then through the REAL store: a free name,
+// and the drop then a free name. What the pass does: the copy's card, its keys present, the person's keyed goals, other names.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { scrubClerkRegister } from '../../src/lib/ai.js';
+import { REFINEMENT_PASSES } from '../../supabase/functions/generate-narrative/prompts.ts';
+
+const NEW = 'Odalric Venn';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const getByPath = (o, p) => p.split('.').reduce((x, k) => (x == null ? x : x[k]), o);
+const setPath = (t, p, v) => { const ks = p.split('.'); let r = t; for (let i = 0; i < ks.length - 1; i += 1) { if (typeof r[ks[i]] !== 'object' || r[ks[i]] === null) r[ks[i]] = {}; r = r[ks[i]]; } r[ks[ks.length - 1]] = v; };
+const refine = (v, k = '') => (typeof v === 'string' ? (k === 'id' ? v : `R⟨${v}⟩`) : Array.isArray(v) ? v.map((x) => refine(x)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([kk, x]) => [kk, refine(x, kk)])) : v);
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const S = () => useStore.getState();
+let SAVE = 'save-0'; let seq = 0;
+function open(rec, copy) {
+  seq += 1; SAVE = `save-partial-${seq}`;
+  const e = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: { narrativeMode: 'narrated', aiSettlement: clone(copy), aiDailyLife: null } };
+  useStore.setState((s) => { s.savedSettlements = [e]; });
+  S().hydrateFromSave(e);
+}
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+/** the copy a stream leaves: thesis, then each pass's streamed snapshot, `upto` passes */
+function streamed(record, upto) {
+  const c = clone(record); const res = {};
+  const thesis = `R⟨${(record.npcs || []).map((n) => n?.name).filter(Boolean).join(', ')} hold the town.⟩`; c.thesis = thesis; setPath(res, 'thesis', scrubClerkRegister(thesis));
+  let k = 0;
+  for (const [key, spec] of Object.entries(REFINEMENT_PASSES)) {
+    if (k >= upto) break;
+    let payload; try { payload = spec.extract(record, { pinnedNpcIds: [] }); } catch { continue; }
+    if (payload == null || (typeof payload === 'object' && !Array.isArray(payload) && !Object.keys(payload).length) || (Array.isArray(payload) && !payload.length)) continue;
+    try { spec.apply(c, Array.isArray(payload) ? { items: refine(payload) } : refine(payload)); } catch { continue; }
+    const path = spec.snapshotPath.startsWith('__') ? key : spec.snapshotPath;
+    const snap = spec.snapshotPath.startsWith('__') ? { ok: true } : getByPath(c, spec.snapshotPath);
+    setPath(res, path, snap === undefined ? undefined : scrubClerkRegister(clone(snap))); k += 1; // a JSON line with no value: the client sets undefined
+  }
+  return res;
+}
+it('the partial first-run copy', async () => {
+  await loadGenerationLawPayloads();
+  for (const [planFile, seed, who] of JSON.parse(process.env.WANT)) {
+    const pr = JSON.parse(readFileSync(planFile, 'utf8')).find((r) => r.seed === seed);
+    const born = generateSettlementPipeline(birthConfig(pr.config), null, { seed: pr.seed, customContent: {} });
+    const i = born.npcs.findIndex((n) => n.name === who); const selfId = born.npcs[i].id; const m = BR.exec(who);
+    for (const [label, upto] of [['every pass streamed', 99], ['the first three passes streamed', 3]]) {
+      const part = streamed(born, upto);
+      const view = () => { const rec = S().settlement; const cp = S().savedSettlements.find((x) => x.id === SAVE)?.aiData?.aiSettlement;
+        const keyed = (s) => (s?.npcs || []).flatMap((n) => ['short', 'long'].filter((w) => n?.goal?.intent?.[w]?.target?.id === selfId).map((w) => String(n.goal[w])));
+        const strip = (t) => t.split('R⟨').join('').split('⟩').join('');
+        return { keys: Object.keys(cp || {}), recordCard: rec.npcs[i]?.name, copyCard: cp?.npcs?.[i]?.name ?? null, keyedRecord: keyed(rec), keyedCopy: keyed(cp).map(strip), copyStillOld: leaves(cp).filter(([, t]) => t.includes(who)).map(([q]) => q.replace(/\[\d+\]/g, '[]')).slice(0, 6) }; };
+      open(born, part); await S().renameNPC(i, NEW); await settle(); const D = view();
+      let C = null; if (m) { open(born, part); await S().renameNPC(i, m[1]); await settle(); await S().renameNPC(i, NEW); await settle(); C = view(); }
+      say({ seed, who, label, streamedKeys: Object.keys(part), hasNpcs: Array.isArray(part.npcs), hasRelationships: Array.isArray(part.relationships), D, C });
+    }
+  }
+}, 600000);

@@ -1,0 +1,26 @@
+// READER 124d (fourth seat): the sums of probe R (the copy that is not a plain clone). usage: node analyze-refined.mjs <dir> <probe>
+import { readFileSync } from 'node:fs';
+const [dir, P] = [process.argv[2], process.argv[3] || 'zz_r124d4_refined'];
+const rows = ['C', 'V'].flatMap((K) => { try { return readFileSync(`${dir}/${P}-${K}.jsonl`, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)).map((r) => ({ ...r, K })); } catch { return []; } });
+const out = {};
+for (const r of rows) for (const [kind, v] of Object.entries(r.kinds)) {
+  const o = out[kind] || (out[kind] = { towns: 0, people: 0, refinedPaths: 0, tokens: 0, myTokensAtNarration: 0, withExactRefs: 0, acts: {} });
+  o.towns += 1; o.refinedPaths += v.refinedPaths; o.tokens += v.tokens;
+  for (const p of v.rows) {
+    o.people += 1; o.myTokensAtNarration += p.myTokensAtNarration; if (p.exactRefsAtNarration.length) o.withExactRefs += 1;
+    for (const X of 'ABCD') {
+      const x = p[X]; const a = o.acts[X] || (o.acts[X] = { cardsDiffer: 0, sharedDiffer: 0, sharedDifferByPath: {}, refinedDiffer: 0, onlyStillOld: 0, onlyUnderNew: 0, myTokensShown: {}, otherTokensChanged: 0, otherNamesMoved: 0, exactRefs: {}, daily: 0, dailyNew: 0, ex: [], exactEx: [] });
+      if (!x.card) a.cardsDiffer += 1;
+      for (const [q, n] of Object.entries(x.sharedDiffer)) { a.sharedDiffer += n; a.sharedDifferByPath[q] = (a.sharedDifferByPath[q] || 0) + n; }
+      a.refinedDiffer += x.refinedDiffer; a.onlyStillOld += x.onlyStillOld; a.onlyUnderNew += x.onlyUnderNew; a.otherTokensChanged += x.otherTokensChanged; a.otherNamesMoved += x.otherNamesMovedN; a.daily += x.daily; a.dailyNew += x.dailyNew;
+      for (const [k, n] of Object.entries(x.myTokensShown)) a.myTokensShown[k] = (a.myTokensShown[k] || 0) + n;
+      for (const [k, n] of Object.entries(x.exactRefs)) a.exactRefs[k] = (a.exactRefs[k] || 0) + n;
+      if (x.sharedEx.length && a.ex.length < 4) a.ex.push(`${r.K} ${r.seed} ${p.name}: ${x.sharedEx[0]}`);
+      if (Object.keys(x.exactRefs).some((k) => k.endsWith('OLD')) && a.exactEx.length < 3) a.exactEx.push(`${r.K} ${r.seed} ${p.name}: ${JSON.stringify(x.exactRefs)}`);
+    }
+    const b = o.back || (o.back = { copyByteForByte: 0, dailyByteForByte: 0, ex: [] });
+    if (p.B.copyBackByteForByte) b.copyByteForByte += 1; else if (b.ex.length < 4) b.ex.push(`${r.K} ${r.seed} ${p.name}: ${p.B.copyBackDiffer.slice(0, 2).join(' || ')}`);
+    if (p.B.dailyBack) b.dailyByteForByte += 1;
+  }
+}
+console.log(JSON.stringify(out, null, 1));
