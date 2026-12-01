@@ -519,3 +519,21 @@ finding outside the leak; pull request #74.
   CHAIR before pointing him to them: the step is 105 statements, each guarded by existence, each a withdrawal of a
   permission and nothing else; and of the 77 database calls production's browser code makes by name (master's `src/`), NONE
   is among the 105 (a grep by literal name, not an execution). The reader goes on with the rest of its brief.
+- 21:47 UTC on 2026-12-01: **SEC-1, SECURITY-READ's MESSAGES 2 TO 4 (and a correction to 3), each put to the owner in his chat the minute it
+  came, none of their details here:** one more with a one-line step for his hand (the chair read production's client and
+  the function involved before passing it on); one that needs code and an edge deploy (PLAUSIBLE, read only); one with a
+  three-line step (the chair confirmed the three rule names, the three bucket names and the folder layout on production's
+  tree, and that the browser code only uploads, removes and builds public links). The tenth chair's CHAIR-READ-211 §6 ("the
+  same class of hole on tables and views: none found") is WRONG by the reader's finding: its census did not read unpinned
+  UPDATE policies. **INTAKE:** when the reader closes, ONE builder seat (SEC-BUILD, on the line, with its own reader) takes
+  what needs code: a migration for message 2's rule, message 3's cure, message 4's rules as a migration; each migration
+  WRITTEN and rehearsed locally and named for the owner's hand. IN THE RELEASE (CUT-1's scope gains it).
+- 21:47 UTC on 2026-12-01: **127-32 (CULTURE-TITLES 3's size question): NOT SIGNED at +2,177 raw.** The receiver's-form hand-over put 127's
+  forms table into first paint (`rulingPower.js` and `successorNpc.js` are in it): +951 over 127-28's figure. RULED: THE
+  KEY-ONLY HAND-OVER: the receiver's role is the office's bare key (a man never receives the woman's form: F4 met, red
+  first both ways); the woman heir printing the base office beside her title is NAMED (a hand-over in the pulse; advance
+  time waits until after FPZ by the owner's word of 2026-11-07). First paint signed in advance up to +1,500 raw. The
+  builder's executed twin on 14 towns (C and V's 8, the soak's 6): rules 0 of 1,550 checks; 14,000 rare-secret deals 0
+  re-dealt; 760 surfaces, 39,546 lines, 0 differ; births 0 of 1,800 against 1a9fa6b12; the reader's eight mutants red
+  (claims until read).
+- 21:47 UTC on 2026-12-01: SEED-CUT's two CREATOR_KIT sentences accepted ("§1+§2"; a maker's document; listed in OWNER-VETO-129.md).
