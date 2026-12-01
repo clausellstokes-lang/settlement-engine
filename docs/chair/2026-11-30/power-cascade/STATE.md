@@ -23,5 +23,10 @@ The predecessor's record stands below this seat's in `TIP-124e.md`; this seat's 
 - (b) the neighbour's copy keyed: red ce67ba153 (2 of 2), cure daa545465 (`powerRenameOfAiCopy` with `host`; both lanes
   name the host on a neighbour save). CONFIRMED green: 9 of 9 (neighbour, AI copy once, name whole).
 
+- (d) M5, M8, M12: tests 546eff3c1 (`powerRenameFormsHeld`, `libraryPowerRenameCopy`; the library lane's copy call now built
+  by `settlements/helpers.js :: cosmeticRenameOf`, pinned as the panel's one call).
+- MUTANTS (plant tree at 546eff3c1, each alone, restored; `results/mutants-bcd.jsonl`): 12 of 12 killed: (c) c1-c4, (b) b1-b3,
+  M5, M8, M12, M12b (the panel bypassing the helper), M12c (no host). CONFIRMED.
+
 ## NEXT
-- Push; mutants for (b) and (c); (d) M5, M8, M12; (e) F6 counted, F4 named; then (a) on the chair's answer.
+- (e) F6 counted, F4 named (in the TIP); then (a) on the chair's answer; then the re-take.

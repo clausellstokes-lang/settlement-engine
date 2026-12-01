@@ -1,0 +1,141 @@
+[
+ {
+  "id": "c1",
+  "what": "(c) the tension by the power's prose rule again (the line's U2 form)",
+  "file": "src/domain/factionRename.js",
+  "old": "mark('relationships[].tension', followTitles(relationship, titles, [relationship.npc1Role, relationship.npc2Role]));",
+  "new": "mark('relationships[].tension', rewriteProse(relationship, 'tension', oldName, newName));",
+  "tests": [
+   "tests/domain/powerRenameTensionKeyed.test.js",
+   "tests/domain/powerRenameCascadeHomes.test.js",
+   "tests/domain/factionRename.test.js"
+  ]
+ },
+ {
+  "id": "c2",
+  "what": "(c) no capitalised title at a head",
+  "file": "src/domain/factionRename.js",
+  "old": "if (!moves.has(cap(was))) moves.set(cap(was), cap(now));",
+  "new": "",
+  "tests": [
+   "tests/domain/powerRenameTensionKeyed.test.js",
+   "tests/domain/powerRenameCascadeHomes.test.js",
+   "tests/domain/factionRename.test.js"
+  ]
+ },
+ {
+  "id": "c3",
+  "what": "(c) the tension not cascaded",
+  "file": "src/domain/factionRename.js",
+  "old": "mark('relationships[].tension', followTitles(relationship, titles, [relationship.npc1Role, relationship.npc2Role]));",
+  "new": "",
+  "tests": [
+   "tests/domain/powerRenameTensionKeyed.test.js",
+   "tests/domain/powerRenameCascadeHomes.test.js",
+   "tests/domain/factionRename.test.js"
+  ]
+ },
+ {
+  "id": "c4",
+  "what": "(c) gated on a title moving, then the whole line by the prose rule",
+  "file": "src/domain/factionRename.js",
+  "old": "  const next = text.replace(new RegExp(forms.join('|'), 'gu'), (m) => /** @type {string} */ (moves.get(m)));",
+  "new": "  const next = substituteName(text, [...moves.keys()][0].replace(/^.*of /, ''), [...moves.values()][0].replace(/^.*of /, ''));",
+  "tests": [
+   "tests/domain/powerRenameTensionKeyed.test.js",
+   "tests/domain/powerRenameCascadeHomes.test.js",
+   "tests/domain/factionRename.test.js"
+  ]
+ },
+ {
+  "id": "b1",
+  "what": "(b) a neighbour's copy takes the host's whole prose pass (no host branch)",
+  "file": "src/domain/factionRename.js",
+  "old": "    if (typeof opts.host === 'string') {",
+  "new": "    if (false) {",
+  "tests": [
+   "tests/store/powerRenameNeighbourCopy.test.js",
+   "tests/store/powerRenameAiCopyOnce.test.js",
+   "tests/store/powerRenameNameWhole.test.jsx"
+  ]
+ },
+ {
+  "id": "b2",
+  "what": "(b) the store names no host on a neighbour save",
+  "file": "src/store/settlementRenameHelpers.js",
+  "old": "const power = saveId === activeSaveId ? { storeKind: true } : { host: hostName };",
+  "new": "const power = { storeKind: true };",
+  "tests": [
+   "tests/store/powerRenameNeighbourCopy.test.js",
+   "tests/store/powerRenameAiCopyOnce.test.js",
+   "tests/store/powerRenameNameWhole.test.jsx"
+  ]
+ },
+ {
+  "id": "b3",
+  "what": "(b) a neighbour's copy left whole (its link does not follow)",
+  "file": "src/domain/factionRename.js",
+  "old": "      const partner = applyFactionRenameToPartner(aiSettlement, opts.host, oldName, newName);",
+  "new": "      const partner = { settlement: aiSettlement, changed: false };",
+  "tests": [
+   "tests/store/powerRenameNeighbourCopy.test.js",
+   "tests/store/powerRenameAiCopyOnce.test.js",
+   "tests/store/powerRenameNameWhole.test.jsx"
+  ]
+ },
+ {
+  "id": "M5",
+  "what": "(d) substituteName without its said-form arm",
+  "file": "src/domain/factionRename.js",
+  "old": "    saidOld && saidOld !== oldName ? `${WORD_STARTS}(?<said>${escapeForRegex(saidOld)})${WORD_ENDS}` : null,",
+  "new": "    null,",
+  "tests": [
+   "tests/domain/powerRenameFormsHeld.test.js",
+   "tests/domain/powerRenameWritesOnce.test.js"
+  ]
+ },
+ {
+  "id": "M8",
+  "what": "(d) the whole name without its word-start boundary",
+  "file": "src/domain/factionRename.js",
+  "old": "  const whole = `${WORD_STARTS}(?<whole>${escapeForRegex(oldName)})${WORD_ENDS}`;",
+  "new": "  const whole = `(?<whole>${escapeForRegex(oldName)})${WORD_ENDS}`;",
+  "tests": [
+   "tests/domain/powerRenameFormsHeld.test.js",
+   "tests/domain/powerRenameWritesOnce.test.js"
+  ]
+ },
+ {
+  "id": "M12",
+  "what": "(d) the library lane names no power kind",
+  "file": "src/components/settlements/helpers.js",
+  "old": "  return { saveId, oldName, newName, kind: 'power', power: String(saveId) === String(hostSaveId) ? {} : { host: hostName } };",
+  "new": "  return { saveId, oldName, newName, kind: 'person' };",
+  "tests": [
+   "tests/components/libraryPowerRenameCopy.test.js",
+   "tests/components/editNamesFactionRoster.test.jsx"
+  ]
+ },
+ {
+  "id": "M12b",
+  "what": "(d) the panel bypasses the helper (no kind)",
+  "file": "src/components/SettlementsPanel.jsx",
+  "old": "      applyCosmeticRename(cosmeticRenameOf(type, mid, saveId, detail.settlement.name, oldName, trimmed));",
+  "new": "      applyCosmeticRename({ saveId: mid, oldName, newName: trimmed });",
+  "tests": [
+   "tests/components/libraryPowerRenameCopy.test.js",
+   "tests/components/editNamesFactionRoster.test.jsx"
+  ]
+ },
+ {
+  "id": "M12c",
+  "what": "(d) the library lane names no host on a neighbour save",
+  "file": "src/components/settlements/helpers.js",
+  "old": "  return { saveId, oldName, newName, kind: 'power', power: String(saveId) === String(hostSaveId) ? {} : { host: hostName } };",
+  "new": "  return { saveId, oldName, newName, kind: 'power', power: {} };",
+  "tests": [
+   "tests/components/libraryPowerRenameCopy.test.js",
+   "tests/components/editNamesFactionRoster.test.jsx"
+  ]
+ }
+]
