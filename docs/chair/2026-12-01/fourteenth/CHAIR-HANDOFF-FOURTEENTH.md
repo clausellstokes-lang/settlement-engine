@@ -506,3 +506,16 @@ finding outside the leak; pull request #74.
   independent security reader on production's tree and on the leak cure's (`prompts/START-SECURITY-READ.txt`, Opus max),
   reading and executing locally only, no request to anything hosted, every finding by message only (rule 13). The owner
   can end the search in one line by pasting what the other account's chair told him at 13:52 UTC on 2026-11-30.
+- 21:31 UTC on 2026-12-01: SEED-CUT is session_019yED1NuRp5yGJW2hV6Vns9 (`lane/seed-cut-129-2026-12-01`); SECURITY-READ is
+  session_019yED1SEcZqFBXYGDYmt8H1 (`lane/security-read-2026-12-01`); both seated 21:14 UTC. RULING SEED-4 was sent to
+  SEED-CUT by message only (rule 13; a stored default name prints plain by exact comparison; two statements for the
+  owner's hand, rehearsed locally, never run by a seat).
+- 21:31 UTC on 2026-12-01: **SEC-1: SECURITY-READ's FIRST MESSAGE, 16 minutes in: IT NAMES WHAT THE LOST FINDING ALMOST SURELY WAS, from the
+  record itself** (the leak reader's notes of 13:40 to 13:49 UTC on 2026-11-30, on its own branch), and re-executed it
+  locally on both trees. The details are not repeated here. **PUT TO THE OWNER IN HIS CHAT THE SAME MINUTE, as the first
+  thing for his hand, ahead of #76:** a read-only check of three rows, then the prepared files already in this record
+  (`docs/chair/2026-11-24/tenth/grants/for-the-owner-urgent/`: check before, the step, check after; cleared by an
+  independent security reader on 2026-11-24; the owner's hand alone; production UNVERIFIED by any seat). CHECKED BY THE
+  CHAIR before pointing him to them: the step is 105 statements, each guarded by existence, each a withdrawal of a
+  permission and nothing else; and of the 77 database calls production's browser code makes by name (master's `src/`), NONE
+  is among the 105 (a grep by literal name, not an execution). The reader goes on with the rest of its brief.
