@@ -25,6 +25,7 @@ import { rulingChainOf } from '../../src/domain/dossier/powerStrata.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { officeAsHeld } from '../../src/data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door
 
 afterEach(cleanup);
 
@@ -71,7 +72,9 @@ function n5MissesOf(s, key) {
 function n6MissesOf(s, key) {
   const name = rulingChainOf(s).npc?.name;
   const holder = name ? (s.npcs || []).find((c) => c.name === name) : null;
-  const office = holder && holder.institution?.kind === 'house' && holder.role !== holder.title ? holder.role : null;
+  // CULTURE-TRUE 127 (127-33): the office as the page prints it, through the one print door (her stored title's form), never a
+  // second reading of the stored word
+  const office = holder && holder.institution?.kind === 'house' && holder.role !== holder.title ? officeAsHeld(holder) : null;
   if (!office) return [];
   const c = render(<InstitutionsTab settlement={s} />).container;
   const rows = [...c.querySelectorAll('[data-testid="institution-face"]')].map((r) => r.textContent || '').filter((t) => t.includes(name));

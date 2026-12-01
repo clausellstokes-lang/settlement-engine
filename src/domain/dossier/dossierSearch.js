@@ -349,13 +349,16 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
       raw: row, meta: {},
     });
   }
+  // CULTURE-TRUE 127 (127-33): a tie's copy of a person's role is indexed as it prints, through the one print door, by the tie's
+  // person (this town's card, by id, else by name)
+  const personOf = (/** @type {unknown} */ id, /** @type {unknown} */ name) => people.find((p) => id != null && asRecord(p)?.id === id) || people.find((p) => asRecord(p)?.name === name) || null;
   asList(view.relationships).forEach((tie, i) => {
     const rel = asRecord(tie);
     if (!rel) return;
     push({
       type: 'tie', key: `tie:${i}`, tab: 'relationships', id: null,
       names: [rel.npc1Name, rel.npc2Name],
-      text: [rel.typeName || tokenWords(rel.type), rel.description, rel.tension, copiedRoleAsHeld(people, { id: rel.from, name: rel.npc1Name }, rel.npc1Role), copiedRoleAsHeld(people, { id: rel.to, name: rel.npc2Name }, rel.npc2Role)], // 127-33
+      text: [rel.typeName || tokenWords(rel.type), rel.description, rel.tension, officeAsHeld(personOf(rel.from, rel.npc1Name), rel.npc1Role), officeAsHeld(personOf(rel.to, rel.npc2Name), rel.npc2Role)], // 127-33
       prominence: 0,
       raw: rel, meta: { tieType: asText(rel.type) },
     });
@@ -588,4 +591,4 @@ export function searchDossier(settlement, query, viewer = {}, options = {}) {
   const enumeration = enumerateDossierObjects(settlement, viewer, options);
   return { settlement: enumeration.settlement, ...rankDossierObjects(enumeration, query, options) };
 }
-import { officeAsHeld } from '../../data/officeHolderForms.js'; import { copiedRoleAsHeld } from '../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
