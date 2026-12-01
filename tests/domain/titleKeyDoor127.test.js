@@ -23,6 +23,8 @@ import { deriveHookOrigin } from '../../src/domain/hookEscalation.js';
 import { crisisHolderAdmits } from '../../src/data/stressInstitutionEffects.js';
 import { SOVEREIGN_WORDS, sovereignOf } from '../../src/domain/facts/sovereign.js';
 import { FACE_HONORIFICS } from '../../src/data/faceHonorifics.js';
+import { OFFICE_HOLDER_FORMS, officeKeyOf } from '../../src/data/officeTitles.js';
+import { classOfRole, holdsOffice } from '../../src/domain/roles/roleClass.js';
 
 /** every (face, form) pair of 127 */
 const PAIRS = CULTURE_TRUE_127_FACES.flatMap((face) => Object.values(HOLDER_TITLE_FORMS[face]).filter((f) => f !== face).map((form) => [face, form]));
@@ -137,5 +139,31 @@ describe('127-17 (3): the rules answer for 127\'s forms as for their faces; the 
     expect(sovereignOf({ npcs: [lady] })).toBe(sovereignOf({ npcs: [{ role: 'the lady', title: 'the lady' }] }));
     const reeve = { role: 'the overseer', title: 'the overseer', institution: { kind: 'house', key: 'Village reeve', title: 'the reeve' } };
     expect(sovereignOf({ npcs: [reeve] })).toBe(true); // 127's own face still read (U3 (i))
+  });
+});
+
+describe('127-27 (1): THE OFFICE MINTED IN HER FORM MISSES NO RULE THE OFFICE MET', () => {
+  /** every (office, its holder form) of the office table: "Elder Priest" / "Elder Priestess" */
+  const OFFICE_PAIRS = Object.entries(OFFICE_HOLDER_FORMS).flatMap(([office, f]) => Object.values(f).map((form) => [office, form]));
+  test('the doors: the title door and the office key read the form as its office', () => {
+    expect(OFFICE_PAIRS.length, 'anti-vacuity: the office table holds a form').toBeGreaterThanOrEqual(1);
+    for (const [office, form] of OFFICE_PAIRS) {
+      expect(titleWordKey(form), form).toBe(office);
+      expect(titleWordKey(`Ask ${form} about the rites.`)).toBe(`Ask ${office} about the rites.`);
+      expect(officeKeyOf(form), form).toBe(office);
+    }
+    expect(officeKeyOf('Lord Mayor')).toBe('Lord Mayor');
+  });
+  test('every rule that reads a role answers for the form as for the office (archetype, hook origin, crisis head, class, office, sovereign)', () => {
+    const HEAD = ['lord', 'lady', 'mayor', 'governor', 'headman', 'boat-headman', 'monarch', 'elder', 'eldest', 'alderman', 'councillor', 'burgomaster', 'reeve', 'steward', 'castellan', 'regent'];
+    for (const [office, form] of OFFICE_PAIRS) {
+      const as = (/** @type {string} */ role) => ({ role, title: 'the priestess', institution: { kind: 'house', key: 'Parish church', title: 'the priest' } });
+      expect(inferRoleArchetype(as(form)), form).toBe(inferRoleArchetype(as(office)));
+      expect(deriveHookOrigin(`Ask ${form} about the stores.`), form).toBe(deriveHookOrigin(`Ask ${office} about the stores.`));
+      expect(crisisHolderAdmits({ roles: HEAD }, as(form)), form).toBe(crisisHolderAdmits({ roles: HEAD }, as(office)));
+      expect(classOfRole(form), form).toBe(classOfRole(office));
+      expect(holdsOffice(form), form).toBe(holdsOffice(office));
+      expect(sovereignOf({ npcs: [as(form)] }), form).toBe(sovereignOf({ npcs: [as(office)] }));
+    }
   });
 });
