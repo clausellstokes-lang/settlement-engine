@@ -184,3 +184,15 @@ THE LINE'S OWN 60 REDS, the baseline every shard run is compared with by name: t
   row that ROSE comes to the chair with its figures. A5's pin: SIGNED IN ADVANCE 36 to 35 on one condition shown by
   execution: the one `createPRNG(` site U3 (a) removed (128-S3's cause) moved it and nothing else did. The builder runs, for
   every changed `src` file, the slice of every test that imports its exports (what the governing set missed).
+- 17:26 UTC on 2026-12-01: PAGE-TRUTH 3 seated 17:17 UTC: session_019yED1SnxVcNFGYw4MM69tZ (Opus, high). #76 on 67e9ec480: the browser
+  performance job GREEN (the pin works there); Chromium end to end, the floors and the test ratchet still running.
+- 17:26 UTC on 2026-12-01: **THE OWNER ON THE IMPORT (his words, verbatim, answering V-BAR's test 5):** "The import should import everything.
+  That is why we give the option to the DM to allow import or to have a private link. But if another DM wants to import,
+  they might want everything." **V-BAR AMENDED:** the import is NOT closed and is out of test 5: it is the DM's own switch
+  ("Allow others to import this settlement", off by default), so what it hands over is his informed choice. Test 5 keeps the
+  World Book and the PDF. **THE CHAIR'S EARLIER FRAMING CORRECTED:** the import is no accident a player falls into; the
+  chair had not read the switch. **PUT BACK TO THE OWNER, one question:** the share screen on master says today, in the
+  switch's own text, "Let other DMs clone the public version into their own library. Private DM content (secrets, notes) is
+  never included in an import." (`ShareToGallery.jsx`, read by the chair on the leak branch). So today "everything" is the
+  public version WITH what the veil hides from visitors, and WITHOUT secrets and notes. Whether he means that (nothing to
+  build) or means secrets and notes too (a new behaviour and a changed promise on the screen: his) is asked, not assumed.
