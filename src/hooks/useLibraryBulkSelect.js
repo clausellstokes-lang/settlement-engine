@@ -14,6 +14,7 @@
  */
 
 import { useCallback, useState } from 'react';
+import { saveEntryWithoutSeed } from '../lib/exportSeedStrip.js';
 
 /**
  * @param {{
@@ -104,7 +105,8 @@ export function useLibraryBulkSelect({
     try {
       setExportError('');
       const blob = new Blob(
-        [JSON.stringify(selectedSaves, null, 2)],
+        // Point 129 (decision SEED-3): the file carries no seed.
+        [JSON.stringify(selectedSaves.map(saveEntryWithoutSeed), null, 2)],
         { type: 'application/json' },
       );
       const url = URL.createObjectURL(blob);
