@@ -1,7 +1,9 @@
 -- READS ONLY. THE STANDING CHECK: run it after this fix and after EVERY later deploy. EXPECT NO ROW.
 -- A row is a function of schema public that a visitor or a signed-in user can execute although the register
 -- (tests/security/functionGrantClasses.js) does not class it as theirs: a new server-only function that part B
--- did not close, or any later drift. GENERATED from the register; regenerate it when the register changes.
+-- did not close, or any later drift. A row is also any function the register lists as SIGNED_IN_ONLY (staff
+-- call it signed in; migration 212 closes it to visitors) that a visitor can execute.
+-- GENERATED from the register; regenerate it when the register changes.
 select regexp_replace(p.oid::regprocedure::text, '^public\.', '') as function,
        has_function_privilege('anon', p.oid, 'execute') as visitor_can_execute,
        has_function_privilege('authenticated', p.oid, 'execute') as signed_in_can_execute
@@ -9,7 +11,7 @@ select regexp_replace(p.oid::regprocedure::text, '^public\.', '') as function,
  where n.nspname = 'public' and p.prorettype <> 'trigger'::regtype
    and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e')
    and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute'))
-   and regexp_replace(p.oid::regprocedure::text, '^public\.', '') not in (select sig from (values
+   and (regexp_replace(p.oid::regprocedure::text, '^public\.', '') not in (select sig from (values
     ('_civility_stem_hits(text)'),
     ('_civility_token_hits(text)'),
     ('_deity_chart_axes_valid(jsonb)'),
@@ -148,4 +150,10 @@ select regexp_replace(p.oid::regprocedure::text, '^public\.', '') as function,
     ('validate_redeem_code(text)'),
     ('welcome_credit_available(uuid)')
   ) as theirs(sig))
+    or (has_function_privilege('anon', p.oid, 'execute')
+        and regexp_replace(p.oid::regprocedure::text, '^public\.', '') in (select sig from (values
+    ('set_curated(uuid,boolean,integer)'),
+    ('set_featured(uuid,boolean,integer)'),
+    ('set_featured_map(uuid,boolean,integer)')
+  ) as signed_in_only(sig))))
  order by 1;

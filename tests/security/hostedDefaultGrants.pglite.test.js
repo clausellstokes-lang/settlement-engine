@@ -22,7 +22,7 @@ import { join } from 'node:path';
 import {
   bootHostedChain, ENVIRONMENTAL_FAILURE, HOSTED_DEFAULTS_SQL, MIGRATIONS_DIR, migrationFiles, OWNER_DEFAULT_READ_SQL, splitSql, standingCheckSql,
 } from './hostedDefaultHarness.js';
-import { FUNCTION_CLASSES, KEPT_OPEN_REASONS } from './functionGrantClasses.js';
+import { FUNCTION_CLASSES, KEPT_OPEN_REASONS, SIGNED_IN_ONLY } from './functionGrantClasses.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget
 
@@ -82,6 +82,13 @@ describe('each class holds under the hosted default (migration 211 part A)', () 
   });
   it('every ANYONE function is executable by anon', () => {
     expect(bad((f) => cls(f) === 'ANYONE' && !f.anon)).toEqual([]);
+  });
+  it('every SIGNED_IN_ONLY function is a USER row that a signed-in user can execute and a visitor cannot (212)', () => {
+    const listed = Object.keys(SIGNED_IN_ONLY).sort();
+    expect(listed).toEqual(['set_curated(uuid,boolean,integer)', 'set_featured(uuid,boolean,integer)', 'set_featured_map(uuid,boolean,integer)']);
+    expect(listed.filter((k) => FUNCTION_CLASSES[k] !== 'USER')).toEqual([]);
+    expect(fns.filter((f) => f.sig in SIGNED_IN_ONLY && !(f.authd && !f.anon)).map((f) => f.sig)).toEqual([]);
+    expect(fns.filter((f) => f.sig in SIGNED_IN_ONLY).length).toBe(3);
   });
   it('the classes are populated (no vacuous pass)', () => {
     const n = (c) => fns.filter((f) => cls(f) === c).length;
@@ -203,8 +210,17 @@ describe("the owner's read for part B: one row, counting the role's schema row a
 });
 
 describe('the standing check (the owner runs it after every deploy): EXPECT NO ROW', () => {
+  it('on the chain to 211 (before 212 closes them to visitors), the check returns the three signed-in-only functions as rows', async () => {
+    const before212 = await bootHostedChain({ upTo: 211 });
+    try {
+      const rows = (await before212.db.query(standingCheckSql(FUNCTION_CLASSES, SIGNED_IN_ONLY))).rows;
+      expect(rows).toEqual(Object.keys(SIGNED_IN_ONLY).sort().map((f) => ({ function: f, visitor_can_execute: true, signed_in_can_execute: true })));
+    } finally {
+      await before212.db.close();
+    }
+  }, PGLITE_BOOT_TIMEOUT_MS);
   it('after 211: no function a visitor or a signed-in user can execute is outside the register\'s USER, ANYONE or KEPT_OPEN rows', async () => {
-    expect((await chain.db.query(standingCheckSql(FUNCTION_CLASSES))).rows).toEqual([]);
+    expect((await chain.db.query(standingCheckSql(FUNCTION_CLASSES, SIGNED_IN_ONLY))).rows).toEqual([]);
   });
   it('a server-only function written with the two convention lines under the OLD default shows as a row', async () => {
     await chain.db.exec(`alter default privileges in schema public grant execute on functions to anon, authenticated;
@@ -212,7 +228,7 @@ describe('the standing check (the owner runs it after every deploy): EXPECT NO R
       revoke all on function public.zz_standing_plant() from public;
       grant execute on function public.zz_standing_plant() to service_role;`);
     try {
-      const rows = (await chain.db.query(standingCheckSql(FUNCTION_CLASSES))).rows.map((r) => r.function);
+      const rows = (await chain.db.query(standingCheckSql(FUNCTION_CLASSES, SIGNED_IN_ONLY))).rows.map((r) => r.function);
       expect(rows).toEqual(['zz_standing_plant()']);
     } finally {
       await chain.db.exec(`drop function public.zz_standing_plant(); ${PART_B_SQL};`);

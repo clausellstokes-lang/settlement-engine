@@ -8,7 +8,7 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { boot } from './boot.mjs';
 import { OWNER_DEFAULT_READ_SQL, standingCheckSql } from '../../../../../../tests/security/hostedDefaultHarness.js';
-import { FUNCTION_CLASSES } from '../../../../../../tests/security/functionGrantClasses.js';
+import { FUNCTION_CLASSES, SIGNED_IN_ONLY } from '../../../../../../tests/security/functionGrantClasses.js';
 
 const OUT = new URL('./out/', import.meta.url);
 const DIR = new URL('../FOR-THE-OWNER-GRANTS/', import.meta.url);
@@ -62,8 +62,10 @@ files['5-read-check-after.sql'] = readCheck;
 files['7-standing-check.sql'] = ['-- READS ONLY. THE STANDING CHECK: run it after this fix and after EVERY later deploy. EXPECT NO ROW.',
   '-- A row is a function of schema public that a visitor or a signed-in user can execute although the register',
   '-- (tests/security/functionGrantClasses.js) does not class it as theirs: a new server-only function that part B',
-  '-- did not close, or any later drift. GENERATED from the register; regenerate it when the register changes.',
-  standingCheckSql(FUNCTION_CLASSES), ''].join('\n');
+  '-- did not close, or any later drift. A row is also any function the register lists as SIGNED_IN_ONLY (staff',
+  '-- call it signed in; migration 212 closes it to visitors) that a visitor can execute.',
+  '-- GENERATED from the register; regenerate it when the register changes.',
+  standingCheckSql(FUNCTION_CLASSES, SIGNED_IN_ONLY), ''].join('\n');
 files['6a-read-after-part-c-profiles.sql'] = ['-- READS ONLY, after file 3. Every column of public.profiles, and whether a signed-in user may UPDATE it.',
   '-- Expected: exactly four true (avatar_url, email_notifications, model_preference, public_identity_opt_in).',
   '-- On the hosted platform a revoke removes only what the revoking role granted: this read is the proof.',

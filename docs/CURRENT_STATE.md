@@ -2,7 +2,7 @@
 
 > **BANKED 2026-07-26 (THE BANKING FOLD).** Everything this document describes as
 > "uncommitted integration" is now committed on claude/composite-r4 as 12 lane
-> commits (b503fe05..7a6603de) plus follow-ups; migrations are contiguous to 211 at
+> commits (b503fe05..7a6603de) plus follow-ups; migrations are contiguous to 212 at
 > HEAD. Governance home: the ledger branch (review-fixes-2026-07-08) — owner
 > decisions live in ONE surface, `docs/OWNER_DECISION_QUEUE.md` there; the
 > 2026-07-26 ledger rows carry the pivot ratification, the golden-regen
@@ -76,7 +76,7 @@ evidence must be checked independently.
 
 ## Current release blockers
 
-1. **Migration train.** Working-tree migration head 211 is 8 migrations ahead
+1. **Migration train.** Working-tree migration head 212 is 9 migrations ahead
    of the live-verified production head 203 (`supabase/applied-head.json`; the
    owner applied 122–200 to production on 2026-09-16 and 201–203 on 2026-09-20:
    201 — the staff unlock of ODQ §934.28 — 202 — design §12.4's gallery-scanner
@@ -84,7 +84,7 @@ evidence must be checked independently.
    `decrees` — and 203 — the client-mirror totality of that same gallery
    scanner, adding the three hard-denied conditional ledgers
    (`factionPairStates`, `envoyErrands`, `concludedWars`) that landed on the
-   client after 136 froze the SQL array). Eight wait on the owner's `supabase db
+   client after 136 froze the SQL array). Nine wait on the owner's `supabase db
    push`, in order: 204 (ENGINE-5's `report_engine_generations`), 205 (the public
    sanitizer drops the people car's three retired keys, FIX-EXPORT-KEYS) and 206
    (the public sanitizer reads the card's veil bit, FIX-PUBLIC-VEIL;
@@ -98,7 +98,9 @@ evidence must be checked independently.
    carries the owner's composed blocks as text (publicProse); lane SW-B7b,
    docs/chair/2026-11-09/STYLE-2-PROJECTION-2026-11-09.md) and 211 (execute revoked from
    visitors and signed-in users on every server-only function; GRANTS-1, the tenth
-   chair's ruling G1 of 2026-11-24). Both
+   chair's ruling G1 of 2026-11-24) and 212 (the featuring and curating functions closed to
+   visitors, two direct-update rules removed, three image buckets' read rules scoped to the
+   caller's own folder, the AI request claim's fingerprint; SEC-BUILD, point 130). Both
    figures are derived by the freshness pin rather than kept by hand. The eleven
    declared waves need clone rehearsal, wave receipts, rollback practice, and then
    an authorized deployment.

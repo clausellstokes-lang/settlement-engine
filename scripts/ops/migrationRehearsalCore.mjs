@@ -16,7 +16,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
 export const MIGRATION_TRAIN_BASE_HEAD = 121;
-export const MIGRATION_TRAIN_REPO_HEAD = 211;
+export const MIGRATION_TRAIN_REPO_HEAD = 212;
 
 const FORWARD_ONLY_REASON = [
   'No automatic schema rollback is admitted for this wave.',
@@ -869,6 +869,34 @@ export const MIGRATION_WAVES = Object.freeze([
       // The rehearsal's presence query knows tables and functions only (expectedObjectPresenceSql):
       // part D's two triggers are not expressible here; their function stands for them.
       Object.freeze({ kind: 'function', name: '_guard_server_owned_columns' }),
+    ]),
+  }),
+  // SEC-BUILD (the fourteenth chair's point 130, 2026-12-01): 212 closes five paths.
+  Object.freeze({
+    id: 'close-staff-comment-seat-bucket-paths',
+    from: 212,
+    to: 212,
+    purpose: '212 — five closures (point 130). PART 1 re-states set_featured, set_featured_map and set_curated '
+      + 'with a NULL-safe staff test and revokes their execute from public and anon (authenticated keeps it). '
+      + 'PART 2 removes the author\'s direct UPDATE rule on public.gallery_comments; PART 3 removes the holder\'s '
+      + 'direct UPDATE rule on public.founder_seats. PART 4 replaces the SELECT rules of the gallery-images, '
+      + 'map-backdrops and avatars buckets on storage.objects with rules scoped to the bucket and the caller\'s own '
+      + 'folder (the buckets stay public). PART 5 adds request_fingerprint to public.ai_request_claims and replaces '
+      + 'claim_ai_request(uuid,text,integer) with a four-argument form that stores it. No row is written or deleted. '
+      + 'DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'This wave tightens grants and rules; its own @rollback annotation spells the by-hand reversal of each '
+        + 'part (re-grant, re-run the earlier policy, re-run 119\'s function), which is why 212 classifies as '
+        + 'documented-manual-reversal rather than taking the wave policy. Nothing is destroyed on reversal: no row '
+        + 'is written or deleted; the added column may stay.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'function', name: 'claim_ai_request' }),
+      Object.freeze({ kind: 'function', name: 'set_featured_map' }),
     ]),
   }),
 ]);

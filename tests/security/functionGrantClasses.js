@@ -11,14 +11,24 @@
  *   ANYONE    granted to anon or left to PUBLIC: a visitor may execute it.
  *   TRIGGER   a trigger function: never called directly.
  *   KEPT_OPEN server-only by grant, but a user path needs it; the reason is in KEPT_OPEN_REASONS.
+ * SIGNED_IN_ONLY (a list beside the classes, written by hand; register.mjs does not write it, so a
+ * regeneration must keep it): USER functions a visitor must NOT execute. The standing check returns a
+ * row for any of them a visitor can execute; the other USER rows stay permitted to a visitor there.
  * A NEW function with no row turns tests/security/hostedDefaultGrants.pglite.test.js red:
  * class it here (regenerate, or add the row by hand with the class its grants say).
- * Counts: SERVER 187, NOBODY 58, ANYONE 55, TRIGGER 23, KEPT_OPEN 3, USER 79.
+ * Counts: SERVER 187, NOBODY 58, ANYONE 52, TRIGGER 23, KEPT_OPEN 3, USER 82 (212: the three staff
+ * functions of SIGNED_IN_ONLY moved from ANYONE to USER; claim_ai_request takes a fourth argument).
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "_gallery_sanitize_public_json(jsonb,text[])": "called by the SECURITY INVOKER _gallery_apply_member_overrides, which a user runs",
   "_gallery_world_snapshot_is_safe(jsonb)": "called by the SECURITY INVOKER trigger _saved_maps_world_snapshot_guard, which fires as the writing user",
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
+});
+
+export const SIGNED_IN_ONLY = Object.freeze({
+  "set_curated(uuid,boolean,integer)": "staff call it signed in from the browser; 212 revokes it from anon and public",
+  "set_featured(uuid,boolean,integer)": "staff call it signed in from the browser; 212 revokes it from anon and public",
+  "set_featured_map(uuid,boolean,integer)": "staff call it signed in from the browser; 212 revokes it from anon and public"
 });
 
 export const FUNCTION_CLASSES = Object.freeze({
@@ -140,7 +150,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "civility_blocked(text)": 'ANYONE',
   "civility_normalize(text)": 'ANYONE',
   "claim_account_deletion_cleanup_jobs(integer,integer)": 'SERVER',
-  "claim_ai_request(uuid,text,integer)": 'SERVER',
+  "claim_ai_request(uuid,text,integer,text)": 'SERVER',
   "claim_application_command(uuid,text,text,text,uuid,timestamp with time zone)": 'NOBODY',
   "claim_auto_reload_attempt(uuid,numeric,integer)": 'SERVER',
   "claim_auto_reload_payment_intent(uuid,uuid,text,integer,integer)": 'SERVER',
@@ -371,9 +381,9 @@ export const FUNCTION_CLASSES = Object.freeze({
   "set_account_banned_with_message(uuid,uuid,boolean,text,text,text)": 'SERVER',
   "set_account_disabled(uuid,uuid,boolean,text)": 'SERVER',
   "set_auto_reload_settings(boolean,integer,integer,integer)": 'USER',
-  "set_curated(uuid,boolean,integer)": 'ANYONE',
-  "set_featured(uuid,boolean,integer)": 'ANYONE',
-  "set_featured_map(uuid,boolean,integer)": 'ANYONE',
+  "set_curated(uuid,boolean,integer)": 'USER',
+  "set_featured(uuid,boolean,integer)": 'USER',
+  "set_featured_map(uuid,boolean,integer)": 'USER',
   "set_founder_credit_listed(boolean)": 'USER',
   "set_founder_display_optin(text,text)": 'USER',
   "set_gallery_comment_hidden(uuid,boolean,text,uuid)": 'SERVER',

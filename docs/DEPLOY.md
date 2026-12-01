@@ -274,7 +274,7 @@ remembered number.** Migration numbers grow every release, so this guide
 deliberately does NOT pin a "latest" number that would rot and cause an operator
 to under-apply.
 
-**Current migration head: `211_close_visitor_reach.sql`** (this
+**Current migration head: `212_close_staff_comment_seat_bucket_paths.sql`** (this
 filename is kept current by a freshness pin — `tests/docs/deployRunbookFreshness.test.js`
 derives the head from `supabase/migrations/` and fails the gate if this line drifts).
 <!-- @enforced-by tests/docs/deployRunbookFreshness.test.js -->
@@ -295,6 +295,15 @@ revokes execute from `public`, `anon` and `authenticated` on every function the 
 for the server alone, by exact signature (a hosted project grants every new function to the two
 roles by name). No table, column or row changes. Its page for the owner, with a read-only check
 before and after: `docs/chair/2026-11-24/tenth/grants/` on the lane branch.
+
+`212_close_staff_comment_seat_bucket_paths.sql` (SEC-BUILD, the fourteenth chair's point 130)
+closes five paths: `set_featured`, `set_featured_map` and `set_curated` are revoked from `public`
+and `anon` and refuse a caller with no role; the direct UPDATE rules of `gallery_comments` and
+`founder_seats` are removed; the read rules of the `gallery-images`, `map-backdrops` and `avatars`
+buckets are scoped to the caller's own folder (the buckets stay public); `ai_request_claims` gains
+`request_fingerprint` and `claim_ai_request` takes it as a fourth argument. No row changes. Deploy
+the `generate-narrative` edge function with it: the function passes the fingerprint and refuses a
+repeated request key. The owner's read-only checks come by message from the chair.
 
 **Read these preambles before the push, whatever the head number says.** Most
 migrations are additive and need no separate reading; these are the pending ones whose

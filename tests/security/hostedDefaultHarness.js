@@ -182,12 +182,18 @@ export const OWNER_DEFAULT_READ_SQL = `select current_user as running_as,
 /**
  * THE STANDING CHECK (read only; EXPECT NO ROW): every function of schema public that a visitor or a
  * signed-in user can execute and that the register does not class as theirs (USER, ANYONE, or
- * KEPT_OPEN with its reason). Trigger functions and extension members are left out.
+ * KEPT_OPEN with its reason), AND every function of the register's SIGNED_IN_ONLY list that a visitor
+ * can execute. Trigger functions and extension members are left out.
  * @param {Record<string, string>} classes the register (tests/security/functionGrantClasses.js)
+ * @param {Record<string, string> | string[]} signedInOnly the register's SIGNED_IN_ONLY (keys or a list)
  */
-export function standingCheckSql(classes) {
+export function standingCheckSql(classes, signedInOnly) {
+  if (signedInOnly == null) throw new Error('standingCheckSql: pass the register\'s SIGNED_IN_ONLY list');
+  const quote = (k) => `('${k.replace(/'/g, "''")}')`;
   const theirs = Object.entries(classes).filter(([, c]) => ['USER', 'ANYONE', 'KEPT_OPEN'].includes(c))
-    .map(([k]) => `('${k.replace(/'/g, "''")}')`).sort();
+    .map(([k]) => quote(k)).sort();
+  const staff = (Array.isArray(signedInOnly) ? signedInOnly : Object.keys(signedInOnly)).map(quote).sort();
+  if (staff.length === 0) throw new Error('standingCheckSql: the SIGNED_IN_ONLY list is empty');
   return `select regexp_replace(p.oid::regprocedure::text, '^public\\.', '') as function,
        has_function_privilege('anon', p.oid, 'execute') as visitor_can_execute,
        has_function_privilege('authenticated', p.oid, 'execute') as signed_in_can_execute
@@ -195,8 +201,12 @@ export function standingCheckSql(classes) {
  where n.nspname = 'public' and p.prorettype <> 'trigger'::regtype
    and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e')
    and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute'))
-   and regexp_replace(p.oid::regprocedure::text, '^public\\.', '') not in (select sig from (values
+   and (regexp_replace(p.oid::regprocedure::text, '^public\\.', '') not in (select sig from (values
     ${theirs.join(',\n    ')}
   ) as theirs(sig))
+    or (has_function_privilege('anon', p.oid, 'execute')
+        and regexp_replace(p.oid::regprocedure::text, '^public\\.', '') in (select sig from (values
+    ${staff.join(',\n    ')}
+  ) as signed_in_only(sig))))
  order by 1;`;
 }
