@@ -1,0 +1,39 @@
+{
+ "base": {
+  "towns": 1800,
+  "recTowns": {
+   "C": 84,
+   "V": 65
+  },
+  "bySource": {
+   "overlay": 137,
+   "trait": 25,
+   "title/other": 0
+  },
+  "ownerPageTowns": 149,
+  "playerPageTowns": 149,
+  "pageNotRecord": 0,
+  "playersNotOwner": 0
+ },
+ "tip": {
+  "towns": 1800,
+  "recTowns": {
+   "C": 18,
+   "V": 13
+  },
+  "bySource": {
+   "overlay": 9,
+   "trait": 25,
+   "title/other": 0
+  },
+  "ownerPageTowns": 31,
+  "playerPageTowns": 31,
+  "pageNotRecord": 0,
+  "playersNotOwner": 0
+ },
+ "dealingMovedBirths": {
+  "moved": 124,
+  "movedWithRepeat": 124,
+  "movedNoRepeat": []
+ }
+}

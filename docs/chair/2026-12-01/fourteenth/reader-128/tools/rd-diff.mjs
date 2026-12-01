@@ -37,7 +37,7 @@ function flat(v, p = '', out = new Map()) {
 const PRES = /^npcs\.(\d+)\.presentation\.(impression|disposition|behaviour)$/;
 const files = readdirSync(`${A}/t`).filter((f) => f.endsWith('.json.gz'));
 const res = { towns: 0, missing: 0, moved: { born: 0, town: 0, owner: 0, session: 0, player: 0, gradesPlayers: 0, gradesOwner: 0 },
-  byCorpus: {}, leaves: { U1: 0, U4: 0, OTHER: 0 }, lines: { U1: 0, U4: 0, U2: 0, OTHER: 0 }, other: [], u4Towns: [], u1Towns: [], u2Towns: [], playerMovedNotU2: [] };
+  byCorpus: {}, leaves: { U1: 0, U4: 0, OTHER: 0 }, lines: { U1: 0, U4: 0, U2: 0, QUOTE: 0, OTHER: 0 }, other: [], quotes: [], u4Towns: [], u1Towns: [], u2Towns: [], playerMovedNotU2: [] };
 const bump = (c, k) => { const s = (res.byCorpus[c] ??= { n: 0, born: 0, town: 0, owner: 0, session: 0, player: 0, gPlayers: 0, gOwner: 0 }); s[k]++; };
 for (const f of files) {
   if (!existsSync(`${B}/t/${f}`)) { res.missing++; continue; }
@@ -84,9 +84,19 @@ for (const f of files) {
       for (const g of gone) {
         let why = null; let idx = -1;
         idx = left.indexOf(u1(g)); if (idx >= 0) why = 'U1';
-        if (why === null) { let t = g; for (const [o, n] of swaps) t = t.split(o).join(n); idx = left.indexOf(t); if (idx >= 0 && t !== g) why = 'U4'; else { idx = left.indexOf(u1(t)); if (idx >= 0 && t !== g) why = 'U4'; } }
+        if (why === null) {
+          // U4: the old line with ONE of the town's re-dealt rows swapped in (a line held twice on the base may go to two
+          // different rows), else all of them chained, each with and without U1's rewrites
+          const cands = [...swaps.map(([o, n]) => g.split(o).join(n)), swaps.reduce((t, [o, n]) => t.split(o).join(n), g), [...swaps].reverse().reduce((t, [o, n]) => t.split(o).join(n), g)].filter((t) => t !== g);
+          for (const t of cands) { idx = left.indexOf(t); if (idx < 0) idx = left.indexOf(u1(t)); if (idx >= 0) { why = 'U4'; break; } }
+        }
+        // a townsperson's quote, or the line naming its speaker, in a town whose RECORD moved: the quote plan re-planned
+        if (why === null && swaps.length && (/^“.*”$/.test(g) || /^[^“”]{3,80}, (the|a|an) [^“”]{2,80}$/.test(g))) {
+          idx = left.findIndex((l) => (/^“.*”$/.test(g) ? /^“.*”$/.test(l) : /^[^“”]{3,80}, (the|a|an) [^“”]{2,80}$/.test(l)));
+          if (idx >= 0) why = 'QUOTE';
+        }
         if (why === null && page === 'player' && /^Social trust/.test(g)) { idx = left.findIndex((l) => /^Social trust/.test(l)); if (idx >= 0) why = 'U2'; }
-        if (why !== null) { left.splice(idx, 1); res.lines[why]++; continue; }
+        if (why !== null) { if (why === 'QUOTE') res.quotes.push({ town: key, where: `${page}:${v}`, gone: g, came: left[idx] }); left.splice(idx, 1); res.lines[why]++; continue; }
         res.lines.OTHER++; unexplained++; res.other.push({ town: key, where: `${page}:${v}`, gone: g });
       }
       for (const l of left) { res.lines.OTHER++; unexplained++; res.other.push({ town: key, where: `${page}:${v}`, came: l }); }
@@ -95,4 +105,4 @@ for (const f of files) {
   }
 }
 writeFileSync(OUT, JSON.stringify(res, null, 1));
-console.log(JSON.stringify({ towns: res.towns, missing: res.missing, moved: res.moved, byCorpus: res.byCorpus, leaves: res.leaves, lines: res.lines, otherCount: res.other.length, u1Towns: res.u1Towns.length, u4Towns: res.u4Towns.length, u2Towns: res.u2Towns.length, playerMovedNotU2: res.playerMovedNotU2.length }, null, 1));
+console.log(JSON.stringify({ towns: res.towns, missing: res.missing, moved: res.moved, byCorpus: res.byCorpus, leaves: res.leaves, lines: res.lines, otherCount: res.other.length, quoteCount: res.quotes.length, quoteTowns: [...new Set(res.quotes.map((q) => q.town))].length, u1Towns: res.u1Towns.length, u4Towns: res.u4Towns.length, u2Towns: res.u2Towns.length, playerMovedNotU2: res.playerMovedNotU2.length }, null, 1));

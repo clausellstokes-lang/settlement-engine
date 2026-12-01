@@ -1,0 +1,54 @@
+{
+ "towns": 1800,
+ "missing": 0,
+ "moved": {
+  "born": 636,
+  "town": 636,
+  "owner": 667,
+  "session": 259,
+  "player": 1473,
+  "gradesPlayers": 1798,
+  "gradesOwner": 0
+ },
+ "byCorpus": {
+  "C": {
+   "n": 900,
+   "born": 312,
+   "town": 312,
+   "owner": 320,
+   "session": 113,
+   "player": 761,
+   "gPlayers": 900,
+   "gOwner": 0
+  },
+  "V": {
+   "n": 900,
+   "born": 324,
+   "town": 324,
+   "owner": 347,
+   "session": 146,
+   "player": 712,
+   "gPlayers": 898,
+   "gOwner": 0
+  }
+ },
+ "leaves": {
+  "U1": 929,
+  "U4": 367,
+  "OTHER": 0
+ },
+ "lines": {
+  "U1": 950,
+  "U4": 286,
+  "U2": 696,
+  "QUOTE": 7,
+  "OTHER": 0
+ },
+ "otherCount": 0,
+ "quoteCount": 7,
+ "quoteTowns": 6,
+ "u1Towns": 571,
+ "u4Towns": 124,
+ "u2Towns": 1798,
+ "playerMovedNotU2": 0
+}

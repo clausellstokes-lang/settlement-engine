@@ -132,3 +132,54 @@ Lazy chunks: SessionMode +1,226; customCategoryDefs a new chunk of 1,114 (Compen
 engine +306; generateSettlementPDF +280; SettlementsPanel +187; engine-core +142; data-lazy −667; data −372. All assets
 +1,590 B. `VERIFY_DIST=1` tests/build: 13 red on B and on T, the same 13 by name (the line's: bundle replay and service parity,
 the worker ceiling, the four first-paint budgets).
+
+## N16. U1's 14 spans read cold on T's pages (CONFIRMED, the corpus pages)
+They print on the owner's Crisis, Plot Hooks and Power tabs and the session screen (never on the players' page, B or T). All
+read as grammatical facts of the town; none dangles or places the party. Two things a cold read finds:
+- The occupied hook adds a fact (`crisisHooks.js :: CRISIS_HOOK_SLOTS` occupied fill, `stressTypes.js` occupied). C dp-city-23
+  (a city of 7,578): B "…collaborators include Pilgrim Noll, someone the players will recognise." → T "…include Pilgrim Noll,
+  someone everyone here knows." Pilgrim Noll is "the luxury merchant", importance minor, rank member. C dp-metropolis-132:
+  "…include Mimir Flokason, someone everyone here knows." (a notable alchemist of a metropolis). The rule was "no new fact";
+  the old clause was the party's acquaintance, the new one is the town's fame. The chair accepted the table line by line.
+- The succession hook's new words repeat a history description verbatim (`historyData.js` byMemory "Who will lead next is the
+  quarrel of the day, and the would-be successors are each gathering support"): C dp-city-34 on T prints the clause in
+  Summary/Overview, Summary/Crisis and World/History of one page; 24 of 1,800 towns hold both on B.
+
+## N17. Q1, nothing else moved (CONFIRMED; tools/rd-diff.mjs over the two whole runs, 1,800 + 1,800)
+Determinism first: my tip run equals the builder's stored 128b run (`measure/b128`) on every hash of all 1,800 towns (births,
+towns, the three pages, the grades), as my base run equals its `measure/line`. So U3, U5, U6, 128b and the register commits
+move nothing in the corpus. Base → tip:
+- births moved 636 (C 312, V 324) = U1's 571 ∪ U4's 124 towns. Every moved RECORD leaf is attributed: U1 929 (the old leaf with
+  U1's rewrites is the new leaf), U4 367 (a card's presentation row, or a leaf differing only by that row's swap); OTHER 0;
+- the owner's page moved in 667 towns (C 320, V 347): the 636, and 31 whose birth is unmoved, every one on Systems/Power
+  (U1's DS-POW-6 advisory, drawn at view time); the session screen in 259 (C 113, V 146); owner's grades 0;
+- page lines, paired one by one: U1 950, U4 286, U2 696, QUOTE 7, OTHER 0. The 7 QUOTE lines are townspeople's quotes (and
+  one speaker) on other cards, in 6 towns, each a town where U4 re-dealt a card: the quote plan takes a speaker's temper from
+  `presentation.disposition` (`voicePlan.js`), and U4 swaps the whole row (impression, disposition, behaviour). A knock-on of
+  U4, e.g. C dp-town-69 (U4 alone): "Every order waits on materials that cost more each time." → "The neighbours get small
+  repairs for free, for their patience." on an institution card;
+- the players' page moved in 1,473 towns (C 761, V 712): 772 with changed lines (U2's trust row in 696, the base's band gaps,
+  and U4's rows, which the players' page prints too), 701 order-only, every reorder inside Summary/Foundations (U2's score
+  change re-sorts the rows). So the players' page moves by U2 AND U4, never by U1. Players' grades moved in 1,798.
+These are the builder's merge figures exactly (636, 667, 259, 1,473, 1,798, 0).
+
+## N18. Q3, U2 as a tell (CONFIRMED on the rendered pages of all 1,800 towns at T; no NEW way found)
+- The owner's grade never takes the -4 (0 of 1,800); the players' takes it in 2: V dp-town-47 (36 → 32) and V dp-town-101 (45 →
+  41), both "Strained" on both pages. The printed trust row differs between the two pages in 0 of 1,800 towns; 783 towns hold
+  a veiled card, and in every one the players' row equals the owner's (`rd-u2.mjs` prints 20 of them with both rows).
+- The score and the contributor ("No one here stands out…") print on neither page; the players' grade reads only the players'
+  record, which shows no head exactly where the page shows none. A player cannot learn from the grade, or from its absence,
+  what the page does not already show.
+- In both towns the players' Power tab says "No named seat-holder stands in the record." It does so on 39 V towns, B and T
+  alike, and never on an owner's page: a pre-existing pattern ALREADY IN THE RECORD (the eleventh chair's handoff, routed to the
+  share lane as A19). Not U2's; U2's -4 lands in 2 of those 39.
+
+## N19. Q4, U4 on the corpus (CONFIRMED)
+- Repeats on the record: B C 84 / V 65 towns (overlay lines 137, trait lines 25) → T C 18 / V 13 (overlay 9, the rows of a
+  mode all held; trait 25, E13b's ruled exhaustion). The owner's page prints a line twice in exactly those towns (149 → 31),
+  the players' page likewise; on every town of B and T the owner's page prints exactly the record's lines and the players'
+  page the owner's.
+- Every birth whose dealing moved held a repeat on B: 124 of 124. 152 cards re-dealt: 144 held a repeated line, 8 did not (a
+  CHAIN: the held set counts a later card's pre-overlay line, which that card is about to lose, so an earlier card falls
+  through needlessly; V dp-town-16: card 8 P→Q, then card 15 R→P). The town-level claim holds; the 8 cards' whole rows move.
+- Deterministic: B = the builder's line run, T = its 128b and merged-tip runs, on every hash.
