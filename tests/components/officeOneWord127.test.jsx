@@ -7,9 +7,9 @@
  * keep the base word "Elder Priest", exactly as the line writes them (127-33: the mint into `role` is dropped; every printer asks
  * `officeHolderForms.js :: officeAsHeld`). Every surface of V dp-village-126 (Eadgyth Klein, the town's one holder of that
  * office) is read as printed: the owner's page (every tab walked), the players' page (the party link, every tab walked), the PDF
- * as rendered, the Foundry pages, Tonight, the AI grounding, the printed voices, the search (its result text; the record it
+ * as rendered, the Foundry pages, Tonight, the AI grounding, the printed voices, the World Book (the DM's and the players'), the search (its result text; the record it
  * carries is the stored town) and the session screen. NONE prints the man's office word for her; the owner's page, the players'
- * page, the PDF and Foundry print hers (anti-vacuity). RED at 61c58ed56's code with the mint removed alone (the tie rows, the
+ * page, the PDF, Foundry and the World Book print hers (anti-vacuity). RED at 61c58ed56's code with the mint removed alone (the tie rows, the
  * search, Tonight, the grounding, Foundry's People to voice and the session printed the stored "Elder Priest"). The arm over
  * every woman holder of C, V and the soak is the TIP's measure (READER 127's own harness).
  */
@@ -61,6 +61,7 @@ import { buildAiGroundingPayload } from '../../src/domain/aiGrounding.js';
 import { printedQuotesOf } from '../../src/domain/voices/voicePlan.js';
 import { createElement } from 'react';
 import { SettlementPDF } from '../../src/pdf/SettlementPDF.jsx';
+import { collectWorldBook } from '../../src/utils/generateWorldBook.js';
 
 const viewport = { matches: false, listeners: new Set() };
 window.matchMedia = Object.assign(vi.fn((q) => ({ media: q, get matches() { return viewport.matches; }, addEventListener: (_t, f) => viewport.listeners.add(f), removeEventListener: (_t, f) => viewport.listeners.delete(f), addListener: (f) => viewport.listeners.add(f), removeListener: (f) => viewport.listeners.delete(f) })), {});
@@ -127,6 +128,8 @@ describe('127-25 / 127-33: on a newborn town, ONE office word for her on every s
     surfaces.foundry = flatText(buildFoundryModuleFiles({ settlement: normalized, vm }).pages);
     surfaces.tonight = flatText(composeTonightSheet(town));
     surfaces.grounding = flatText(buildAiGroundingPayload(town));
+    // the World Book, the DM's and the players' (127-33: one of the fifteen)
+    surfaces.worldBook = ['dm', 'player'].flatMap((mode) => flatText(collectWorldBook({ settlementIds: ['save-1'] }, [{ id: 'save-1', name: town.name, settlement: town }], { mode }).dossiers));
     surfaces.voices = Object.values(printedQuotesOf(town) || {}).map((/** @type {any} */ q) => `${q.name}, ${q.role}`);
     const found = searchDossier(town, HOLDER, {}, {});
     expect((found.groups || []).flatMap((/** @type {any} */ g) => g.objects || []).length, 'anti-vacuity: the search found her').toBeGreaterThanOrEqual(1);
@@ -135,7 +138,7 @@ describe('127-25 / 127-33: on a newborn town, ONE office word for her on every s
     mocks.store = storeFor(town, vi.fn);
     surfaces.session = linesOf(render(<SessionMode settlement={town} onClose={vi.fn()} />).container); cleanup();
 
-    for (const s of ['owner', 'players', 'pdf', 'foundry']) expect(surfaces[s].some((l) => HER_WORD.test(l)), `anti-vacuity: the ${s} surface prints her office`).toBe(true);
+    for (const s of ['owner', 'players', 'pdf', 'foundry', 'worldBook']) expect(surfaces[s].some((l) => HER_WORD.test(l)), `anti-vacuity: the ${s} surface prints her office`).toBe(true);
     expect(Object.entries(surfaces).flatMap(([s, lines]) => manLines(s, lines))).toEqual([]);
   }, 900_000);
 });
