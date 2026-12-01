@@ -1,4 +1,4 @@
-# PAGE-TRUTH 128: STATE (PAGE-TRUTH 3, seated 17:19 UTC on 2026-12-01 by the fourteenth chair; this section updated 19:59 UTC, `date -u`)
+# PAGE-TRUTH 128: STATE (PAGE-TRUTH 3, seated 17:19 UTC on 2026-12-01 by the fourteenth chair; this section updated 19:57 UTC, `date -u`)
 
 PAGE-TRUTH 2's state at 0ec4cf5fe follows this section unchanged. The start message: the chair's record,
 `docs/chair/2026-12-01/fourteenth/prompts/START-PAGE-TRUTH-3.txt`; rulings 128-S4 (16:34 UTC) and 128-S5 (17:13 UTC).
@@ -26,7 +26,7 @@ shards' own (same file, same count), the line's. UNIT-PROOFS' last section; the 
 ## The births at the tip: DONE, CONFIRMED (18:26–19:30 UTC; `measure/tip3`)
 Against 0ec4cf5fe's tree (`measure/b128`): 0 moved, every part, C and V. Against the line: exactly line → 0ec4cf5fe.
 
-## tests/lint whole, the typechecks, first paint: DONE, CONFIRMED (19:34–19:58 UTC)
+## tests/lint whole, the typechecks, first paint: DONE, CONFIRMED (19:34–19:57 UTC)
 tests/lint: the line's three only (4 tests); the lighting census green, no register to move. Typechecks 167/167, 1113/1113.
 First paint −224 B raw against the line (gzip −15, Brotli +85), under +300 B.
 
