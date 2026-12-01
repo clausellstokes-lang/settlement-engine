@@ -53,7 +53,7 @@ export const STRESS_TYPE_MAP = {
     probability: 0.021,
     requiresTier: null,
     crisisHook:
-      "A resistance cell needs outside help: people who aren't known faces. The occupation's local collaborators include someone everyone here knows.",
+      "A resistance cell needs outside help: people who aren't known faces. The occupation's local collaborators include someone here.",
     viabilityNote: "The occupiers take the revenue, and local offices work only under their eye.",
     historyColour: "political",
   },
@@ -118,7 +118,7 @@ export const STRESS_TYPE_MAP = {
       // TAIL-HISTORY batch 1 (the chair's Y2; READ-ALL 00169 HIGH, 04385): "three different powers" and "each office"
       // printed in a thorp of one power and no office; the words now claim no plurality of powers and no office (no
       // atom counts the powers or the offices: a reword, no draw). VETOABLE wording (the owner's).
-      "The would-be successors are each gathering support, each believing theirs is the legitimate or best claim. Each of them is partly right.",
+      "The would-be successors each believe theirs is the legitimate or best claim. Each of them is partly right.",
     viabilityNote: "Big decisions wait for a new leader, and in the meantime the place gets by on old habit.",
     historyColour: "political",
   },

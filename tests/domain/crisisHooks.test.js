@@ -298,3 +298,37 @@ describe('R1: the next-in-line note of a stored cast reason is never printed in 
     expect(hook.text).toBe('In the crisis, Mara Vell of Millers’ Guild, who runs the office that decides how the crisis goes, holds the key to it.');
   });
 });
+
+/**
+ * POINT 128 U1, THE RULE "NO NEW FACT" (READER 128's finding 5; the chair's ruling 128-S7 F5, 2026-12-01). U1 turned the
+ * occupation's "someone the players will recognise" into "someone everyone here knows": a fact the town never gave (C
+ * dp-city-23 printed "…include Pilgrim Noll, someone everyone here knows." of a luxury merchant of minor importance). Now the
+ * line names the person and stops; with no collaborator cast, "someone here". And U1 turned the succession's "have each
+ * approached the players for support" into "are each gathering support", the clause the town's own tension already prints
+ * (tensionCauses, historyData), so a page said it three times (C dp-city-34): the party clause is now deleted whole.
+ * Red at edcb04ae2 on all three; THE MUTANT: either old wording put back reds its arm.
+ */
+describe('POINT 128 U1 (128-S7 F5): a reworded hook adds no fact and repeats no clause the town already says', () => {
+  const bornCity = (seed) => generateSettlementPipeline(birthConfig({ settType: 'city' }), null, { seed, customContent: {} });
+  it('the occupation\'s collaborator slot names the person and stops', () => {
+    const base = STRESS_TYPE_MAP.occupied.crisisHook;
+    const named = slotCrisisHook('occupied', base, cast([npcRow('collaborator', 'c1', 'Pilgrim Noll', 'r')]));
+    expect(named.endsWith('collaborators include Pilgrim Noll.')).toBe(true);
+    expect(base.endsWith('collaborators include someone here.')).toBe(true);
+  });
+  it('C city dp-city-23: the occupation hook names its collaborator and says nothing more of them', () => {
+    const t = bornCity('dp-city-23');
+    const entry = [t.stress].flat().find((e) => e?.type === 'occupied');
+    expect(entry).toBeTruthy();
+    const hook = crisisHookFor(t, entry);
+    expect(hook).toMatch(/collaborators include [^,.]+\.$/);
+    expect(hook).not.toMatch(/knows|recognise/);
+  });
+  it('C city dp-city-34: the succession hook does not repeat the clause the town\'s tension already prints', () => {
+    const t = bornCity('dp-city-34');
+    const entry = [t.stress].flat().find((e) => e?.type === 'succession_void');
+    expect(entry).toBeTruthy();
+    expect(JSON.stringify(t.history?.currentTensions || [])).toMatch(/would-be successors are each gathering support/);
+    expect(crisisHookFor(t, entry)).not.toMatch(/gathering support/);
+  });
+});

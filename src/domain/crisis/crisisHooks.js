@@ -334,7 +334,7 @@ export const CRISIS_HOOK_SLOTS = Object.freeze({
     Object.freeze({ role: /** @type {CrisisRole} */ ('lever'), phrase: 'A grain merchant', fill: '{holder}', kinds: Object.freeze(/** @type {const} */ (['npc'])) }),
   ]),
   occupied: Object.freeze([
-    Object.freeze({ role: /** @type {CrisisRole} */ ('collaborator'), phrase: 'someone everyone here knows', fill: '{holder}, someone everyone here knows', kinds: Object.freeze(/** @type {const} */ (['npc'])) }),
+    Object.freeze({ role: /** @type {CrisisRole} */ ('collaborator'), phrase: 'someone here', fill: '{holder}', kinds: Object.freeze(/** @type {const} */ (['npc'])) }),
   ]),
   plague_onset: Object.freeze([
     // `holds`: the healers' roles the roster carries (the 720: the apothecary, the midwife, Healer, the hospitaller,
