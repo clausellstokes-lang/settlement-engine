@@ -1,4 +1,4 @@
-# PAGE-TRUTH 128: STATE (PAGE-TRUTH 3, seated 17:19 UTC on 2026-12-01 by the fourteenth chair; this section updated 17:58 UTC, `date -u`)
+# PAGE-TRUTH 128: STATE (PAGE-TRUTH 3, seated 17:19 UTC on 2026-12-01 by the fourteenth chair; this section updated 18:30 UTC, `date -u`)
 
 PAGE-TRUTH 2's state at 0ec4cf5fe follows this section unchanged. The start message: the chair's record,
 `docs/chair/2026-12-01/fourteenth/prompts/START-PAGE-TRUTH-3.txt`; rulings 128-S4 (16:34 UTC) and 128-S5 (17:13 UTC).
@@ -11,7 +11,7 @@ PAGE-TRUTH 2's state at 0ec4cf5fe follows this section unchanged. The start mess
   (`window` null): red on the tip 1 of 11, green 11 of 11, mutant (a seeded window back) 1 of 11. HBF-101 corrected by
   the registry's rule (the row says what the site measures; kept on HBF-31's precedent): chooserTotality, the registry
   test, styleLaw (no struck phrase added) and voiceMechanics green.
-- **(b) phoneChromeFloor.census: a ROSE, SENT TO THE CHAIR (17:50 UTC), NOT re-recorded.** `/settlements` floored
+- **(b) phoneChromeFloor.census: a ROSE, SENT TO THE CHAIR (about 17:28 UTC; the first commit of this file said 17:50 and 17:58, two hours guessed, not taken from `date -u`: corrected), NOT re-recorded.** `/settlements` floored
   866 -> 867; the unit U3 (c) cc230cb6e (bisect: 39e025732 .. 5ea57831c green, cc230cb6e onward red); the site the
   rite's motif chip `chromeFontSize(FS.nano, mobile)` in SessionMode.jsx (censusOfSource: chrome 9 -> 10, bare 0).
   WAITING on the chair's ruling.
@@ -19,12 +19,19 @@ PAGE-TRUTH 2's state at 0ec4cf5fe follows this section unchanged. The start mess
   08bbea4e7 against 0ec4cf5fe and HEAD, only customFounding.js moves (1 -> 0), the site 72efaa5fb removed. Pins
   36 -> 35 and 47 -> 46. A5 green; mutant reds it (36 vs 35). A4 red is the line's own.
 
+## The slice: DONE, CONFIRMED (18:25 UTC)
+573 test files (direct importers, one re-export, and depth <= 3 for the 13 small-closure files): 565 green, 8 red, each the
+shards' own (same file, same count), the line's. UNIT-PROOFS' last section; the lists in `governing/pt3-slice/`.
+
+## Running (18:30 UTC)
+The births, C and V, 900 + 900, at the tip tree (HEAD's src), `tools/pt-run.sh`, into the scratch `m-tip`; then compared
+with `measure/line` (08bbea4e7) and `measure/b128` (the tree of 0ec4cf5fe's src, c3ec68855..0ec4cf5fe has no src change).
+
 ## Next (UNVERIFIED until done)
-1. The slice: for every src file the branch changes (08bbea4e7..HEAD), every test importing its exports directly or
-   through one re-export; run it; the list into UNIT-PROOFS and the TIP.
-2. READER 128's FINAL (forwarded by the chair): its findings answered in the same tip. DO NOT SEND THE TIP BEFORE IT.
-3. At the tip: births C and V against 08bbea4e7 and 0ec4cf5fe; the three test files; tests/lint whole; typechecks;
-   first paint; registers by their doors, the lighting census LAST; UNIT-PROOFS' last section; `TIP? 128 <sha>`.
+1. The chair's ruling on (b). READER 128's FINAL (forwarded by the chair): its findings answered in the same tip.
+   DO NOT SEND THE TIP BEFORE IT.
+2. At the tip: tests/lint whole; typechecks; first paint from fresh builds against the line; registers by their doors, the
+   lighting census LAST; UNIT-PROOFS' last section completed; `TIP? 128 <sha>`.
 
 ---
 

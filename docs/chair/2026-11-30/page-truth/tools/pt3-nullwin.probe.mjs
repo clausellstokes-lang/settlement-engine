@@ -1,0 +1,14 @@
+const R = process.argv[2];
+const { adaptCustomTradition, mergeCustomFoundingTraditions } = await import(R + '/src/domain/traditions/customFounding.js');
+const { calendarLineOf, sameWindowPlan, shownTraditionsOf, sharedTraditionRowsOf } = await import(R + '/src/domain/traditions/shownTraditions.js');
+const { describeTraditionWindow } = await import(R + '/src/domain/traditions/genesis.js');
+const rite = adaptCustomTradition({ id: 't1', name: 'Lantern Vigil', motifElement: 'the-dead', motifAct: 'vigil' });
+const out = {};
+const t = (k, f) => { try { out[k] = JSON.stringify(f()) ?? 'undefined'; } catch (e) { out[k] = 'THROW ' + e.message; } };
+t('window', () => rite.window);
+t('calendarLineOf', () => calendarLineOf(rite, null));
+t('calendarLineOf(sameAs)', () => calendarLineOf(rite, 'X'));
+t('sameWindowPlan', () => [...sameWindowPlan([rite, rite]).entries()]);
+t('describeTraditionWindow(null)', () => describeTraditionWindow(null));
+t('merge', () => mergeCustomFoundingTraditions([], [{ id: 't1', name: 'A' }]).map(r => r.window));
+console.log(JSON.stringify(out, null, 1));
