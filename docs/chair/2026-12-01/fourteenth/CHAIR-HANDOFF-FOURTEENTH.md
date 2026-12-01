@@ -703,3 +703,28 @@ finding outside the leak; pull request #74.
   and 21:52 and both name both roles. One line still owed: after the earlier step ALONE, the signed-in admin's road
   through the three functions, measured. SEED-CUT was re-sent 129-S1 to join its running turn (its STATE of 22:28 still
   held U5 for a signing given at 22:06).
+- 23:41 UTC on 2026-12-01: **READER 124d (fifth seat) STOPPER 2 ON a9652ae56, CONFIRMED BY EXECUTION ON THE REAL STORE; RULING K12-S19.** In the RECORD (the
+  cascade unchanged since 83a2faaa2; no earlier reading's four acts reached it): the act order fr > b > f > back (a free
+  name keeping the role's bracket; the bare base a namesake shares; a free name; the born name) writes a DOUBLED name
+  into generated sentences: C dp-hamlet-139 `npcs[].secret.what` "…Fang Sun (the dairy farmer) (the dairy farmer) did
+  something…", `relationships[].description` likewise; C dp-hamlet-118 `pressureSentence` "Itzel Hau (the innkeeper)
+  (the innkeeper) and Jade Ahau…"; 26 leaves in 9 of the 16 bracketed people of the nine act-order towns (each of the 9
+  has a same-base namesake); the AI copy follows the record. THE LINE, the same four renames: byte for byte the born
+  record. Mechanism as read: the no-id rule is null at "b" (K12-S7) and null again at "f" (K12-S2 (2)), so the leaf still
+  holds the first free name with its bracket; the put-back rewrites that free name inside it; K12-S1's one-pass mask
+  covers what a step writes, not what an earlier act left. The orders f>b, fr>b, b>f, b>fr double nothing (the put-back
+  short, L2b's class). 4b14c3c7b's prose walk of a multi-party `who` doubles in the same order (14 people): stopper 1's
+  cure is not "back to 4b14c3c7b". **RULED K12-S19:** (1) the bar is a BOUNDED-EXHAUSTIVE WALK of act orders (every
+  sequence to length 4 over: a free name; a free name keeping the bracket; the bare base; the born name; a namesake's
+  full form if a DM can type it), over every bracketed person with a same-base namesake and a counted sample of the
+  rest, on the record and a server-built copy; invariants after every act on every string leaf: I1 no doubled or nested
+  bracket, no name fragment inside another form; I2 no leaf names a living person other than the one it named at birth;
+  I3 worse than the line outside K12-S18's predicate = 0, a broken form counting as worse; I4 a put-back leaves the
+  record no further from birth than L2b's class; red first (the 26); (2) the mechanism is the builder's, the outcome
+  ordering K12-S7's (left, never half-rewritten); (3) **THE STOP RULE COVERS THE RECORD: if the walk cannot reach
+  I1 = I2 = 0 by a small change (the builder says so at once and builds nothing), or the sixth reading finds one broken,
+  doubled or wrong-person leaf outside the named limits, THE CHAIR CUTS 124d AND 124e FROM THIS RELEASE and they are
+  rebuilt on ids after the deploy (a change of CUT-1, on the owner's deferral of the cut line, vetoable).** SENT to the
+  builder (`ACK K12-S19` and its word small-or-not asked BEFORE it builds) and to the reader, whose FINAL is asked the
+  deciding question: is the no-id rule closable under act orders by one invariant, or does only ids close it; and what
+  the line's own rename gets wrong today that a DM would keep living with if 124d waits.
