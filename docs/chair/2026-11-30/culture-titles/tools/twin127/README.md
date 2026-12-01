@@ -15,3 +15,19 @@ births-run.mjs, boot127.mjs, harness127.jsx, surfaces.jsx, diffbirths2.mjs).
    $S/twin/plan-born.json $S/twin/harness127.born.jsonl` and the same for `plan-twin` and for `s.mjs`; then `node cmp.mjs` (every
    tab of the owner's and the players' page, Foundry, the PDF, Tonight, the grounding, voices, the session, search; the office word
    folded). Expect `differ: 0, errors: 0`.
+
+## 127-33 (the print door): how the measures were run
+
+The mint into `role` is dropped; the same tools, plus these (paths inside point at `/tmp/claude-0/rb`: change them to `$S`):
+
+1. Births C 900 + V 900 on the tip (`births.jsx`, `births-tree.sh tip6`); every stored role leaf against 1ef21e695's and the line's:
+   `node roleleaves.mjs <births A> <births B>`; the line's differences classified: `node roleclass.mjs <line> <tip> forms.json`
+   (forms.json = `holderTitleForms.js :: HOLDER_TITLE_FORMS` as JSON). Whole births: READER 127's `diffbirths2.mjs`.
+2. The soak 1,000 (`soak33.jsx`, bundled per tree; `soak33.sh <name>`): every town's role leaves hashed, every woman holder whose
+   office prints her form through the door listed and written for the harnesses (`soak33nodoor.jsx` for a tree with no door: the
+   same with `const door = null`).
+3. The reader's reroll case (`reroll33.jsx`, bundled per tree; `node reroll33.<name>.mjs plan-V.json out.json`): V dp-village-126,
+   Eadgyth Klein edited (kept), five people rerolls; the holders of the office and the whole record's hash per seed.
+4. The pages and surfaces of the 14 holder towns on the tip (harness127.jsx and surfaces.jsx, `boot127.mjs` with ABSOLUTE bundle
+   paths) against 61c58ed56's own output on its births: `node cmp33.mjs <old harness> <old surfaces> <new harness> <new surfaces>`
+   (exact, no folding; every line printing the man's office word counted).
