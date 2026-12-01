@@ -537,3 +537,15 @@ finding outside the leak; pull request #74.
   re-dealt; 760 surfaces, 39,546 lines, 0 differ; births 0 of 1,800 against 1a9fa6b12; the reader's eight mutants red
   (claims until read).
 - 21:47 UTC on 2026-12-01: SEED-CUT's two CREATOR_KIT sentences accepted ("§1+§2"; a maker's document; listed in OWNER-VETO-129.md).
+- 21:57 UTC on 2026-12-01: **SECURITY-READ CLOSED (its STATE on `lane/security-read-2026-12-01` 6b9498ab9 holds no finding): seven findings
+  ranked, six sent by message, each put to the owner with his read-only check and his step; no details here.** Two were
+  known and never run or dropped by later packs (2026-11-20, 2026-11-24); four are new; one of the new is read only
+  (needs code and a deploy). SECRETS: 90,948 blobs over every branch and pull-request head: no live key, token or private
+  key found; forks get no CI secret. NOT EXECUTED by the reader: anything hosted; the edge functions (no Deno). NOT READ
+  WHOLE: parts of the payment webhook, the admin actions, the Surveyor cores. TWO EARLIER RULINGS WRONG, ACCEPTED:
+  CHAIR-READ-211 §6; the full pack's step 10 permits what it should not. THE OWNER HAS, in one message: Part 1 six pastes
+  for the SQL editor and the repository's visibility; Part 2 #76 with its deploy and 204 back to back; Part 3 his word on
+  the seed patch. STILL TO GIVE HIM: the full pack's steps 6 and 8 (the fourth-ranked item, known since 2026-11-24).
+  **POINT 130, SEC-BUILD** (`prompts/START-SEC-BUILD.txt`, Opus high, on the line; the particulars by message only): one
+  migration for four doors with red-first PGlite tests, the standing check corrected, one edge function's two rules; then
+  its own reader. IN THE RELEASE (CUT-1).
