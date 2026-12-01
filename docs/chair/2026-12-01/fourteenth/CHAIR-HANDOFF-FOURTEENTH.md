@@ -125,3 +125,22 @@ THE LINE'S OWN 60 REDS, the baseline every shard run is compared with by name: t
   keyed move, record and copy alike; red first: every token that resolved before resolves to the same power after; the
   rename back byte for byte; where another power of the town derives the same id (F6's shared name) the token is left alone,
   counted and named for the ids point. Reason: an id that still spells the born name is the old name on a page that hides it.
+- 16:42 UTC on 2026-12-01: **THE OWNER ON THE SHARE VEIL'S BAR (his words, in the chair's chat, verbatim):** "Regarding the share veil, again
+  define good enough. I'm not concerned with stopping a dedicated computer specialist from looking at back doors or code to
+  extrapolate information. Rather, a typical user should have a trust that they wouldn't go that route and that the veil
+  remains functional and coherent." **PROPOSED BY THE CHAIR, V-BAR (his to accept or change; nothing built on it yet):**
+  THE READER IS a person using only what the product itself shows or hands over: the shared page and its tabs, the party
+  link, the campaign map, the gallery tile and title, search, the PDF and the player World Book, the import button.
+  (1) HIDDEN STAYS HIDDEN ON WHAT IS SHOWN: nothing the DM hid prints by name, description or quote on any of those; 0
+  printed on C and V under the default veil and under planted hand-hides. (2) COHERENT: the page speaks as the surveyor who
+  knows only what is not hidden: no line that needs a hidden thing, no count that includes one, no label pointing at an
+  absent card, no like-named power standing in for a hidden house, no grade contradicting the page; two reading rounds of
+  20 towns with no new find. (3) NO DM-FACING TEXT on a players' page. (4) THE DM'S CHOICE HOLDS ON EVERY ROAD HE CAN HAND
+  OUT (gallery, party link, campaign map), a frozen share stays frozen (tile, title), and a stale stamp is refreshed or
+  re-answered after an edit or a rename. (5) THE PRODUCT'S OWN HAND-OVERS DO NOT UNDO IT: the World Book, the PDF and the
+  import carry what the page shows (the import: closed, or kept behind today's plain sentence: his choice). (6) SAID
+  PLAINLY on the share screen: the veil hides things on the page; it is not protection against someone who inspects the data.
+  **OUT OF THE BAR, by his words** (dropped from the share-veil point; each stays a named limit): the served record's
+  allow-list rebuild; edit ledgers, stamp sentences and `kind` values that are served but printed nowhere; ids that spell
+  born names; a server-side veil for a direct caller of the database functions; the seed's oracle. The leak cure (#76) was
+  built to the stricter bar and is already proven: it ships as it is.
