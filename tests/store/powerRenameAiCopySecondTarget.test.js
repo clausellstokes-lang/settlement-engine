@@ -67,10 +67,12 @@ function narrated(rec, copy = clone(rec)) {
 /** @param {any} st @param {number} i @param {string} to */
 const renameTo = async (st, i, to) => { await st.getState().renameFaction(i, to); await settle(); };
 /** @param {any} st */ const copyOf = (st) => st.getState().savedSettlements[0].aiData;
-/** the copy's leaves the record also holds, unequal to the record's @param {any} st */
+/** the copy's leaves the record also holds, unequal to the record's (the stored kind included: the copy's rows are the record's) @param {any} st */
 const unlikeRecord = (st) => {
-  const rec = new Map(leaves(noKind(st.getState().settlement)));
-  return leaves(noKind(copyOf(st).aiSettlement)).filter(([p, t]) => rec.has(p) && rec.get(p) !== t).map(([p, t]) => `${p}: ${t} | record ${rec.get(p)}`);
+  const rec = new Map(leaves(st.getState().settlement));
+  const copy = leaves(copyOf(st).aiSettlement);
+  const kinds = JSON.stringify(st.getState().settlement.powerStructure.factions.map((/** @type {any} */ f) => f.kind ?? null)) === JSON.stringify(copyOf(st).aiSettlement.powerStructure.factions.map((/** @type {any} */ f) => f.kind ?? null));
+  return [...(kinds ? [] : ['the stored kinds differ']), ...copy.filter(([p, t]) => rec.has(p) && rec.get(p) !== t).map(([p, t]) => `${p}: ${t} | record ${rec.get(p)}`)];
 };
 
 describe('(a) the copy comes back byte for byte', () => {
