@@ -147,6 +147,28 @@ describe('the copy\'s own prose takes the record\'s no-id rule (one pass; null w
       expect(rest, 'the rest of the copy equals the record').toEqual(record());
     }
   });
+  it('C dp-thorp-109: the copy\'s own prose that says the generator\'s own sentence with its later mention ("...; Weber needs ...", K12-S3) takes it as the record does: the same words after the rename', async () => {
+    const rec = born.thorp109;
+    const at = leaves(rec).find(([q, t]) => /^\.relationships\[\d+\]\.(description|tension)$/.test(q) && t.includes('Gregor Weber') && /; Weber\b/.test(t));
+    expect(at, 'the premise: an edge sentence with the later mention').toBeTruthy();
+    const [path, said] = /** @type {[string, string]} */ (at);
+    open(rec, { ...clone(rec), thesis: said });
+    await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
+    const now = new Map(leaves(record())).get(path);
+    expect(now, 'the record\'s sentence: its later mention follows').toMatch(/; Venn\b/);
+    expect(copy().thesis, 'the copy\'s own prose: the record\'s words').toBe(now);
+  });
+  it('C dp-thorp-109: a goal KEYED BY ID to him that says the generator\'s sentence with its later mention (READER 124d\'s N9b: no born goal does) follows with its later mention, in the record and the copy alike', async () => {
+    const rec = clone(born.thorp109); const who = rec.npcs.find((/** @type {any} */ n) => n.name === 'Gregor Weber');
+    const said = leaves(rec).map(([, t]) => t).find((t) => t.includes('Gregor Weber') && /; Weber\b/.test(t));
+    const j = rec.npcs.findIndex((/** @type {any} */ n) => n.goal?.intent?.long?.target?.id === who.id);
+    expect(!!said && j >= 0, 'the premise: the sentence, and a goal keyed to him').toBe(true);
+    rec.npcs[j].goal.long = said;
+    open(rec);
+    await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
+    expect(record().npcs[j].goal.long, 'the record: the later mention follows').toBe(String(said).split('Gregor Weber').join(NEW).replace(/; Weber\b/, '; Venn'));
+    expect(copy(), 'the copy equals the record').toEqual(record());
+  });
   it('C dp-thorp-109: a goal the DM EDITED (its ledger in the copy, as the record\'s): the DM\'s words stay as typed in the copy, field and ledger; the engine\'s original follows; the copy equals the record', async () => {
     const { applyUserEdit } = await import('../../src/domain/userEdits.js');
     const rec = clone(born.thorp109); const j = rec.npcs.findIndex((/** @type {any} */ n) => /Gregor Weber/.test(String(n.goal?.long)));
