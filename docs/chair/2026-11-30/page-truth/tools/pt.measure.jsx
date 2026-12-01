@@ -66,6 +66,8 @@ const sha = (v) => createHash('sha256').update(typeof v === 'string' ? v : JSON.
 const PARTY_RE = /\b(the players|your party|the party|the PCs?|player characters?|adventurers like you|a (?:clever )?party (?:could|may)|you and your (?:companions|party|friends|group)|your (?:group|companions))\b/i;
 const CAPTION = /^What the players (see|test) first/;
 const FOUNDATION_RE = /^(Social trust|Criminal opportunity|Law & order|Strength of the powers)/;
+// PAGE-TRUTH 3 (2026-12-01): PT_PROBE, a phrase whose printed lines are counted on each page (`probe`); off when unset.
+const PROBE = process.env.PT_PROBE ? new RegExp(process.env.PT_PROBE, 'i') : null;
 const SLUG = 'u'.repeat(42);
 const playerStore = (town) => ({ ...storeFor(town, vi.fn), settlement: null, savedSettlements: [], auth: { tier: 'anon' }, customContent: { traditions: [] }, systemState: null });
 async function linked(town) {
@@ -85,15 +87,16 @@ function grades(rec) {
 }
 /** Every printed line of a walked page, in order, view-prefixed, for one hash; and the probe hits. */
 function pageOf(views) {
-  const all = []; const party = []; const found = [];
+  const all = []; const party = []; const found = []; let probe = 0;
   for (const [v, lines] of Object.entries(views)) {
     for (const l of lines) {
       all.push(`${v}\t${l}`);
       if (PARTY_RE.test(l) && !CAPTION.test(l)) party.push(`${v}\t${l}`);
       if (FOUNDATION_RE.test(l)) found.push(`${v}\t${l}`);
+      if (PROBE && PROBE.test(l)) probe++;
     }
   }
-  return { h: sha(all.join('\n')), n: all.length, party, found };
+  return { h: sha(all.join('\n')), n: all.length, party, found, ...(PROBE ? { probe } : {}) };
 }
 function dealingOf(born) {
   return (Array.isArray(born.npcs) ? born.npcs : []).map((n) => (typeof n?.presentation?.behaviour === "string" ? n.presentation.behaviour : null));
@@ -117,7 +120,7 @@ for (const row of PLAN) {
     if (done.has(`${row.corpus}:${row.seed}`)) return;
     const t0 = Date.now();
     const { born, town } = await bornAsSameness(row);
-    const line = { corpus: row.corpus, seed: row.seed, size: row.size, born: sha(born), town: sha(town), dealing: dealingOf(born) };
+    const line = { corpus: row.corpus, seed: row.seed, size: row.size, born: sha(born), town: sha(town), dealing: dealingOf(born), stress: [born.stress].flat().filter(Boolean).map((e) => e?.type ?? null) };
     if (PARTS.has('owner')) {
       mocks.store = { ...storeFor(town, vi.fn), systemState: deriveSystemState(born) };
       const { container } = render(<OutputContainer settlement={town} />);
