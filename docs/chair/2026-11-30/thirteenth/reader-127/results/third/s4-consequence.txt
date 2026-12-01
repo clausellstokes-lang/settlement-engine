@@ -1,0 +1,3 @@
+line-born record, S4 code: owner "Connection: Elder Priestess Eadgyth Klein, the priest" | players "Connection: Elder Priest Eadgyth Klein, the priest"
+tip-born record, S4 code: owner "Connection: Elder Priestess Eadgyth Klein, the priestess" | players "Connection: Elder Priestess Eadgyth Klein, the priestess"
+restored true

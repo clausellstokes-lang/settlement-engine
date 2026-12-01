@@ -117,7 +117,10 @@ Last read: 1ef21e695 ("prev" below). The line: `lane/join-2026-11-14` at 08bbea4
 
 ## (5) THE FIVE REDS (partly)
 - N6: tests/components/seatWordsOnce.test.jsx sha256 8e20d9814899f2c2 on the line, prev and the tip (byte-unchanged); N6
-  reads `holder.role` (the stored word) as the office. Run: owed after the page run.
+  reads `holder.role` (the stored word) as the office.
+- The six files at the tip (seatWordsOnce, presumptionClasses.walker, presumedThings.walker, writerReach.walker,
+  landingFixtureFreshness, sovereigntyLightingContract.walker), `sh scripts/gate-tail.sh -n 80 npx vitest run ...`,
+  20:34:38 to 20:37:11: 6 files passed, 157 tests passed, exit 0 (results/third/reds-tip.txt).
 - writerReach: the walker's own measure (wr.mjs), 12,726 identities: the line 0 differ, the tip 0 differ, register unmoved.
 - presumptionClasses (pc3.mjs): one row re-keyed 8fa89dc0e712482f -> 557f43187b373379, class office:none, the same
   excerpt; the span is code between two JSDoc backticks; its only change line -> tip is the RELIGIOUS test read through
@@ -126,6 +129,19 @@ Last read: 1ef21e695 ("prev" below). The line: `lane/join-2026-11-14` at 08bbea4
   177 cards of their face, their house standing, the town holding clergy; "the elder priestess" 0 cards (its banked
   "the elder priest" row stands); "the priestess" 140 of 140. The fixture's "Étaín Sullivan, the priestess": its own goal
   names her house of worship. "Gydja" stood at the line (127 tables no new culture's woman's clergy word).
+
+## THE PUSH, AND RULE 12 (20:23 to 20:35)
+- Commits cd4a86ce9 (20:19) and 5b7704394 (20:23) on my local branch (on 8e2cbc759), by explicit paths, through the
+  pre-commit hook (eslint --fix over the staged scripts, completed).
+- `git ls-remote` 5883a9669 against HEAD 5b7704394: not equal, so a push was made at 20:23. My branch lacked origin's three
+  commits, so no lane ref reached the pre-push hook and it ran `npm run check` (the empty-push trap of COMMON rule 12). Seen
+  at 20:33 inside `test:ratchet`; a bulk `kill` of its processes was REFUSED by my permission check; the push's own
+  background task was stopped (TaskStop) at 20:33:34, and no process of it remained.
+- Checked after: origin unchanged (5883a9669); HEAD 5b7704394; core.bare=false; no local user.name (global "Claude");
+  core.hookspath=.husky/_; tree clean; no stash left; the gate lock /tmp/settlementforge-vitest-gate.0.lock holds the dead
+  PID 6637 (gate-mutex.sh reaps a lock whose PID `kill -0` proves dead).
+- `git fetch origin lane/reader-127-2026-11-30 && git merge --no-edit FETCH_HEAD` (20:35): REFUSED by my permission check
+  ("Undermining Oversight"). Rule 10: it stands. Told the chair at once (message delivered 20:36).
 
 ## (7) THE WORDS
 - The veto list's seven boat-master seat phrases (boatphrases.mjs): 7 of 7 exactly as printed (the old in the line's stamp,
@@ -139,6 +155,22 @@ Last read: 1ef21e695 ("prev" below). The line: `lane/join-2026-11-14` at 08bbea4
   merchant 259, dairy farmer 95, monarch 12, hedge wizard 1); deans, bishops, priests 0; the line 1,855.
 - (c) the doubled office (dualhat census): 23 dual-hat cards whose face carries the office word; the seat phrase prints
   both hats on 7 at the line (the boat-masters), 0 at 1ef21e695, 0 at the tip, both pages.
+
+## (4) THE GUARDS: THE MUTANTS (runmut3.mjs, mutants5.json and mutants6.json; each alone on /home/user/w-mut at the tip,
+its files run, the file restored byte for byte; 20:37:24 to 20:52:33; results/third/mutants-*)
+- C0 control (storedTitleHonorific127, governmentNameClassifiers127, titleKeyDoor127 unmutated): 3 files, 19 tests green.
+- KILLED: GG1b (127-18's scan and the 127-24 closed list), GC1b (127-13's guard), K1 crisisHolderAdmits on `c.role` (the
+  titleKeyDoor127 guard and M12's test). S1, S2, S3 died ONLY by the closed list (my edit removed the one honorificSexOf
+  call in seatKeeper.js).
+- SURVIVE: S1b `c['gender']` bound, S2b `function sexOfCard(x) { return x.gender; }`, S3b two hops, each with the
+  honorificSexOf call kept (8 files, 47 tests green each); S4 connectionOf deriving her office's form from `gender` at
+  print (9 files, 43 tests green, officeOneWord127 and seatHatsFace127 among them); C1 indexOf, C2 a lookup object, C3 a
+  method-shorthand helper, C4 `===` (governmentNameClassifiers127, 5 tests green each).
+
+## (8) THE COST (builds.sh: `npm run build` per tree, then closure.mjs)
+- line 20:52:47 to 20:53:40 exit 0; tip 20:53:42 to 20:54:31 exit 0 (each: the sitemap, vite, 313 prerendered routes).
+- First paint (8 files): line 1,211,785 / 386,830 / 324,619; tip 1,213,011 / 387,339 / 325,191 (raw / gzip-9 / Brotli-11):
+  +1,226 / +509 / +572. Chunks: data +973 / +348 / +369, engine-core +252 / +139 / +125, index +1 / +22 / +78.
 
 ## (4) THE SEX: no new reader of `gender` in src line -> tip (results/gender-*.txt): the three direct readers of the line
   (cardDoor.js, seatKeeper.js, patronage.js) now go through `honorificSexOf`, whose fallback is the line's own read for

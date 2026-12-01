@@ -1,6 +1,8 @@
 # READER 127, THIRD SEAT: STATE (kept current at every push; hours from `date -u`)
 
-**At 20:24 UTC on 2026-12-01: WORKING on 1a9fa6b12; leaning DOES NOT STAND on F1 (the mint's reach), not final.** Running notes: `NOTES-3.md`. Tools: `tools/third/`.
+**At 20:58 UTC on 2026-12-01: DONE. `FINAL-3-READER-127.md`: DOES NOT STAND on 1a9fa6b12 (F1, the mint's reach).** NOT ON
+ORIGIN: my branch began at 8e2cbc759, behind origin's 5883a9669; my permission check refused the fast-forward and the merge
+(rule 10); a push fell into rule 12 and was stopped (nothing reached origin); the chair told at 20:36. Running notes: `NOTES-3.md`. Tools: `tools/third/`.
 Results: `results/third/`.
 
 ## PROVEN (CONFIRMED = executed or rendered)
@@ -19,6 +21,8 @@ Results: `results/third/`.
   clergy proofs 496/496, 177/177, 0, fixture.
 - (4) No new reader of `gender`; arm B by sex 702, all on the named list.
 
+- (5) The six red files at the tip: 157 tests green, exit 0. (4) Mutants: GG1b, GC1b, K1 killed; S1b, S2b, S3b, S4, C1 to C4
+  survive. (8) Builds exit 0; first paint +1,226 / +509 / +572, exactly as signed. (1) All 759 women holders' pages: one word.
+
 ## NEXT
-- The four red files, the mutants (`mutants5.json`), two builds, FINAL-3, the report.
-- (1) pages of all 759 women holders: DONE (see NOTES-3).
+- Nothing owed by this seat but the ONE report to the chair, and this record's road to origin (the chair's to name).

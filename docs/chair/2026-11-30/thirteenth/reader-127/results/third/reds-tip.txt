@@ -1,0 +1,16 @@
+20:34:38 start reds
+[gate-tail] start:  20:34:38 up  1:09,  0 user,  load average: 1.42, 3.10, 3.53 · cores: 4
+
+ RUN  v4.1.8 /home/user/w-tip
+
+
+ Test Files  6 passed (6)
+      Tests  157 passed (157)
+   Start at  20:34:38
+   Duration  152.57s (transform 17.81s, setup 258ms, import 79.19s, tests 288.60s, environment 618ms)
+
+[gate-tail] end:  20:37:11 up  1:12,  0 user,  load average: 2.63, 3.38, 3.60
+[gate-tail] full log: /tmp/gate-tail.10806.log
+[gate-tail] exit: 0 (the gate's own status, not a pipe's)
+reds exit 0
+20:37:11 end reds

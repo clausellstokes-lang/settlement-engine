@@ -1,0 +1,21 @@
+20:37:24 start mutants
+C0 exit 0 restored true Test Files  3 passed (3) / Tests  19 passed (19)
+GG1b exit 1 restored true Test Files  1 failed (1) / Tests  2 failed | 3 passed (5)
+S1 exit 1 restored true Test Files  1 failed | 7 passed (8) / Tests  1 failed | 46 passed (47)
+S2 exit 1 restored true Test Files  1 failed | 7 passed (8) / Tests  1 failed | 46 passed (47)
+S3 exit 1 restored true Test Files  1 failed | 7 passed (8) / Tests  1 failed | 46 passed (47)
+S4 exit 0 restored true Test Files  9 passed (9) / Tests  43 passed (43)
+GC1b exit 1 restored true Test Files  1 failed (1) / Tests  1 failed | 4 passed (5)
+C1 exit 0 restored true Test Files  1 passed (1) / Tests  5 passed (5)
+C2 exit 0 restored true Test Files  1 passed (1) / Tests  5 passed (5)
+C3 exit 0 restored true Test Files  1 passed (1) / Tests  5 passed (5)
+C4 exit 0 restored true Test Files  1 passed (1) / Tests  5 passed (5)
+K1 exit 1 restored true Test Files  1 failed (1) / Tests  2 failed | 7 passed (9)
+mutants exit 0
+20:45:56 end mutants
+20:46:19 start mutants6
+S1b exit 0 restored true Test Files  8 passed (8) / Tests  47 passed (47)
+S2b exit 0 restored true Test Files  8 passed (8) / Tests  47 passed (47)
+S3b exit 0 restored true Test Files  8 passed (8) / Tests  47 passed (47)
+mutants6 exit 0
+20:52:33 end mutants6

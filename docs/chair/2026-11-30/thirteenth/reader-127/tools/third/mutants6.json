@@ -1,0 +1,58 @@
+[
+ {
+  "id": "S1b the seat keeper reads the sex by a bracket key (c['gender']) bound to a variable (the honorificSexOf call kept, so the closed list still counts it)",
+  "file": "src/domain/people/seatKeeper.js",
+  "from": "honorificOfTitle(inst.title, honorificSexOf(c), seed, { culture })",
+  "to": "honorificOfTitle(inst.title, holderSex, seed, { culture })",
+  "insert": "  void honorificSexOf(c);\n  const holderSex = c['gender'];\n",
+  "before": "  const honorific = savedFaceHonorific(",
+  "tests": [
+   "tests/domain/storedTitleHonorific127.test.js",
+   "tests/components/cultureTrueGrid.sex.test.js",
+   "tests/components/powerStrata.test.jsx",
+   "tests/generators/people/seatKeeperContender.test.js",
+   "tests/data/faceHonorificsGender.test.js",
+   "tests/domain/formVerdicts.test.js",
+   "tests/domain/bar6PeopleLaw10.test.js",
+   "tests/domain/people/seatKeeper.test.js"
+  ]
+ },
+ {
+  "id": "S2b the seat keeper reads the sex through a function-declaration helper (function sexOfCard(x) { return x.gender; }) (the honorificSexOf call kept, so the closed list still counts it)",
+  "file": "src/domain/people/seatKeeper.js",
+  "from": "honorificOfTitle(inst.title, honorificSexOf(c), seed, { culture })",
+  "to": "honorificOfTitle(inst.title, sexOfCard(c), seed, { culture })",
+  "prepend": "function sexOfCard(x) { return x.gender; }\n",
+  "prependBefore": "export function keeperHonorificOf",
+  "tests": [
+   "tests/domain/storedTitleHonorific127.test.js",
+   "tests/components/cultureTrueGrid.sex.test.js",
+   "tests/components/powerStrata.test.jsx",
+   "tests/generators/people/seatKeeperContender.test.js",
+   "tests/data/faceHonorificsGender.test.js",
+   "tests/domain/formVerdicts.test.js",
+   "tests/domain/bar6PeopleLaw10.test.js",
+   "tests/domain/people/seatKeeper.test.js"
+  ],
+  "insert": "  void honorificSexOf(c);\n",
+  "before": "  const honorific = savedFaceHonorific("
+ },
+ {
+  "id": "S3b the seat keeper reads the sex through two hops (const g0 = c.gender; const holderSex = g0) (the honorificSexOf call kept, so the closed list still counts it)",
+  "file": "src/domain/people/seatKeeper.js",
+  "from": "honorificOfTitle(inst.title, honorificSexOf(c), seed, { culture })",
+  "to": "honorificOfTitle(inst.title, holderSex, seed, { culture })",
+  "insert": "  void honorificSexOf(c);\n  const g0 = c.gender;\n  const holderSex = g0;\n",
+  "before": "  const honorific = savedFaceHonorific(",
+  "tests": [
+   "tests/domain/storedTitleHonorific127.test.js",
+   "tests/components/cultureTrueGrid.sex.test.js",
+   "tests/components/powerStrata.test.jsx",
+   "tests/generators/people/seatKeeperContender.test.js",
+   "tests/data/faceHonorificsGender.test.js",
+   "tests/domain/formVerdicts.test.js",
+   "tests/domain/bar6PeopleLaw10.test.js",
+   "tests/domain/people/seatKeeper.test.js"
+  ]
+ }
+]
