@@ -564,7 +564,9 @@ const RESOURCE_FAMILIES = Object.fromEntries(Object.entries(RESOURCE_DATA).map((
 const ROLE_FAMILIES = /** @type {Record<string, RegisteredWord>} */ ({
   clergy: {
     kind: 'thing', layer: 'P', leaf: 'faithReading.js :: faithReadingOf (hasChurch; seniorCleric)',
-    words: /\bpriests?\b|\bclergy\b|\bclerics?\b|\bvicars?\b|\bchaplains?\b/i,
+    // CULTURE-TRUE 127 (127-26): the word sees the woman's forms 127 mints ("the priestess", "the elder priestess", "the senior
+    // priestess", "the chief priestess", the honorific "Priestess"): 127 may not shrink what a walker sees
+    words: /\bpriests?\b|\bpriestess(?:es)?\b|\bclergy\b|\bclerics?\b|\bvicars?\b|\bchaplains?\b/i,
     atoms: ['church', 'priest'],
     absent: (f) => !(f?.faith?.hasChurch === true || (f?.faith && f.faith.seniorCleric != null)),
   },
