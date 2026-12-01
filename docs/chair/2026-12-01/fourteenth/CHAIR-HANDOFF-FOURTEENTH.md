@@ -343,3 +343,11 @@ share veil's bar (V-BAR, the import stays whole: "A"); the seed shown to no one 
   exact name for the person and for no other entity; otherwise it is left, counted and named for the ids point; the bar on
   the 263 with server-built copies, red first, a column for the line: no leaf worse than the line's. One more tip; the
   shards on 5f510d6e7 are a baseline.
+- 19:04 UTC on 2026-12-01: SHARD LAND124D3 2/4 on 5f510d6e7: 4 failing, the line's own four (a baseline; the tip is faulted, K12-S14).
+- 19:04 UTC on 2026-12-01: **SIGNED 127-28 (vetoable): 127's FIRST PAINT AT +1,226 raw / +509 gzip / +572 Brotli over the line** (the line
+  1,211,785 / 386,830 / 324,619; CULTURE-TITLES 3's tip 1,213,011 / 387,339 / 325,191; fresh builds, the entry's static
+  closure by READER 127's tool; 1ef21e695 rebuilt at +975, the reader's figure exactly). Past the +1,000 signed: +237 in
+  the `data` chunk for `src/data/officeHolderForms.js` (the office's key that `cardHatsOf` reads, 127-27), +14 in
+  `engine-core` for `sovereign.js`'s `.test`. The builder's first build had the whole office table in first paint (+2,924)
+  and moved it to a zero-import leaf. No table-free cure keeps the face-key rule. **The +226 past 1,000 is BYTES OWED, for
+  the close's buy-back with the line's other first-paint debt** (the line's Brotli already stands over its budget).
