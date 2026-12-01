@@ -380,3 +380,13 @@ share veil's bar (V-BAR, the import stays whole: "A"); the seed shown to no one 
   RULED: a name-reference home is never walked as prose; it moves only as a whole name under K12-S14's rule; the bar 62 of
   62 (less shared exact names, counted) and the copy's put-back at the record's 262. CONFIRMED good by the reader on that
   copy: cards 0; every shared leaf equal to the record's after every act; the person's 301 id tokens move by id.
+- 19:21 UTC on 2026-12-01: THE SHARDS LAND124D3 ON 5f510d6e7 ARE ALL IN: 12, 4, 26, 18 = 60; by name exactly the line's 60, 0 new, 0 gone
+  (a baseline: the tip owes K12-S14).
+- 19:21 UTC on 2026-12-01: **`TIP? 127` 1a9fa6b12630cedf75288be37d866f8583e8306f (CULTURE-TITLES 3; 127-23 to 127-28 at one tip).** The
+  builder's figures (claims until read): N6 green with the test UNCHANGED (her stored office is her form); the stale rows
+  out by their doors; the mis-scanned span re-keyed one to one; `supplyShipments` cured; `gender`: 0 identities differ after
+  127-25, nothing moved; `officeFormOf` and four print sites gone; births against 1ef21e695: the 8 villages, 29 leaves,
+  stamps 0; against the line 1,115 (1,062 phrases, 2 name, 43 beyond with a name, 8 by the office word, 0 else); archetype,
+  crisis head, sovereignOf 0 of 53,609; one office word for the 8 on seven surfaces; the pulse's site named
+  (`rulingPower.js`); no role matcher in the edge code; first paint +1,226 / +509 / +572 (127-28); the lighting census last.
+  PASSED to a fresh READER 127, third seat (`prompts/START-READER-127-3.txt`, Opus max) and four Sonnet shards LAND127D.
