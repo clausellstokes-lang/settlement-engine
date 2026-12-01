@@ -34,6 +34,7 @@ nothing automatically (the walker's OWED list would red on the old line): it com
 | F12 | hookSeed (`src/domain/events/factionResponses.js`) | A guild fixer is offering impossible coin for someone to escort a caravan along the secret route. |
 | F13 **(AMENDED by the chair)** | hookSeed (`src/domain/events/factionResponses.js`) | A guild contact is looking for someone to make sure a specific candidate becomes the next watch captain. |
 | F14 | hookSeed (`src/domain/events/factionResponses.js`) | A refugee elder is looking for help to free a young relative from the guild's grip. |
+| F15 | hookSeed (`src/domain/events/factionResponses.js` :: respondAsMerchantGuild, DEPLETE_RESOURCE) | Two guild houses are now openly bidding for anyone willing to source a substitute supply. |
 
 CONFIRMED (executed 2026-11-30, `date -u`), carried by the 128b commit:
 - the measure first (19:05–20:06 UTC, 900 + 900, the merged tip against the tip + these 26 rows): births moved 0 / 0, and
@@ -43,3 +44,9 @@ CONFIRMED (executed 2026-11-30, `date -u`), carried by the 128b commit:
 - every wording above is the source's line as it prints (26 of 26 checked against the tree);
 - the OWED list of `tests/lint/partyPlacingLines.walker.test.js` by its own door, 28 → 2: red first (the old register on
   the reworded source, 2 of 4), green 4 of 4, the mutant (F1's party clause back) red 2 of 4.
+
+ADDED BY PAGE-TRUTH 3 (2026-12-01; READER 128's finding 3, the chair's ruling 128-S7 F3, THE CHAIR'S WORDING): F15, a 15th
+faction seed of the same class the 128b census missed (its line was "…bidding for any party willing to source a substitute
+supply."; the walker's PARTY_RE read "a party could|may", never "any party willing"). The walker now reads "any party
+willing|who|that": red on the old line (2 of 4), green on the new (4 of 4). Like F1–F14 it prints past birth only (the
+event composer's preview and the PDF's Timeline). So the list is 27 wordings.

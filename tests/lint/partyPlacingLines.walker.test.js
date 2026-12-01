@@ -28,8 +28,9 @@ import { STATE_LEAVES } from '../helpers/drawnProse.js';
 
 const ROOT = join(__dirname, '..', '..');
 const TREES = ['src/data', 'src/generators', 'src/domain'];
-/** The party, named: the pilot's PARTY_RE (size.vocab.mjs), with "a party could", "a clever party may" and "my players". */
-const PARTY_RE = /\b(the players|your players|my players|your party|the party|the PCs?|player characters?|adventurers like you|a (?:clever )?party (?:could|may)|you and your (?:companions|party|friends|group)|your (?:group|companions))\b/i;
+/** The party, named: the pilot's PARTY_RE (size.vocab.mjs), with "a party could", "a clever party may" and "my players"; and
+ *  "any party willing|who|that" (READER 128's finding 3, the chair's 128-S7 F3: a 15th faction seed of the class it missed). */
+const PARTY_RE = /\b(the players|your players|my players|your party|the party|the PCs?|player characters?|adventurers like you|a (?:clever )?party (?:could|may)|any party (?:willing|who|that)|you and your (?:companions|party|friends|group)|your (?:group|companions))\b/i;
 
 /** @param {string} dir @param {string[]} out */
 function walk(dir, out = []) {

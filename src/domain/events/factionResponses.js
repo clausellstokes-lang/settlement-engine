@@ -148,7 +148,7 @@ function respondAsMerchantGuild(faction, event, _settlement) {
         factionId: id, factionName: name,
         stance: 'opportunity_and_threat',
         response: `${name} pivots: members holding stockpiles benefit from scarcity prices; those without scramble for substitutes or imports.`,
-        hookSeed: `Two guild houses are now openly bidding for any party willing to source a substitute supply.`,
+        hookSeed: `Two guild houses are now openly bidding for anyone willing to source a substitute supply.`,
       };
 
     // Editor roster wave — trade goods are squarely the guild's charter.
