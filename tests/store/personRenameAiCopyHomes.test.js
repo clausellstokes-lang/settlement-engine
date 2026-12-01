@@ -1,0 +1,185 @@
+/** @vitest-environment jsdom */
+/**
+ * tests/store/personRenameAiCopyHomes.test.js — POINT 124d, K12-S13 (the thirteenth chair's ruling of 20:07 UTC on 2026-11-30):
+ * READER 124d's items on 83a2faaa2, each by its own case, through the REAL store with a narrated save whose AI copy is the born
+ * record (the copy the narrative server writes: `deepClone(settlement)` with prose refined in place).
+ *   probe 21 (S5): a goal keyed BY ID to the renamed person follows in the copy as in the record; after the bracket drop and a
+ *            free name it never stays under the bare base, which is then the namesake's name;
+ *   probe 22 (S4): another entity whose NAME equals the person's old name (an institution, a service) is NOT renamed in the copy
+ *            (the record keeps it, the line keeps it); a guard walks every list home that carries a `name`;
+ *   K12-S9:  the copy's card always takes the name; the copy is never returned whole; it is returned as it was where nothing moved;
+ *   the id tokens (`⟦entity:<id>|Name⟧`, the narrative server's links): the person's token moves BY ID, another entity's never.
+ */
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+
+const NEW = 'Odalric Venn';
+/** @type {Record<string, any>} */ const born = {};
+beforeAll(async () => {
+  await loadGenerationLawPayloads();
+  born.town2 = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
+  born.thorp109 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-109', customContent: {} });
+  born.hamlet139 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-139', customContent: {} });
+}, 120_000);
+
+/** @param {any} v */ const clone = (v) => JSON.parse(JSON.stringify(v));
+/** @param {unknown} v @param {string} [p] @param {Array<[string, string]>} [out] @returns {Array<[string, string]>} */
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const S = () => useStore.getState();
+let SAVE = 'save-k12-s13-homes'; let seq = 0;
+/** @param {any} rec the record @param {any} [ai] the AI copy (default: the record's clone) */
+function open(rec, ai = clone(rec)) {
+  seq += 1; SAVE = `save-k12-s13-homes-${seq}`;
+  const entry = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: { narrativeMode: 'narrated', aiSettlement: ai, aiDailyLife: null } };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  S().hydrateFromSave(entry);
+}
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+const record = () => clone(S().settlement);
+const aiData = () => S().savedSettlements.find((/** @type {any} */ e) => e.id === SAVE)?.aiData;
+const copy = () => clone(aiData()?.aiSettlement ?? null);
+/** @param {any} rec @param {string} name */ const idx = (rec, name) => (rec.npcs || []).findIndex((/** @type {any} */ n) => n.name === name);
+/**
+ * THE GUARD (K12-S12's row, kept by K12-S13): every list home of the copy whose entries carry a `name`, except the renamed
+ * person's own card: the leaves that moved from what they were before the acts.
+ * @param {any} before @param {any} after @param {string} selfId
+ */
+const otherNamesMoved = (before, after, selfId) => {
+  const self = (before.npcs || []).findIndex((/** @type {any} */ n) => n.id === selfId);
+  const a = new Map(leaves(after));
+  const homes = leaves(before).filter(([q]) => /\[\d+\]\.name$/.test(q) && q !== `.npcs[${self}].name`);
+  return { homes: new Set(homes.map(([q]) => q.replace(/\[\d+\]/g, '[]'))).size, moved: homes.filter(([q, t]) => a.get(q) !== t).map(([q, t]) => `${q}: "${t}" -> "${a.get(q)}"`) };
+};
+
+describe('probe 21: a goal keyed BY ID to the renamed person follows in the copy, as in the record', () => {
+  it('C dp-hamlet-139, "Fang Sun (the dairy farmer)": the bracket dropped (beside "Fang Sun (the stable keeper)"), then a free name: every goal keyed to her reads the new name in the copy as in the record; none stays under "Fang Sun"', async () => {
+    const DAIRY = 'Fang Sun (the dairy farmer)';
+    open(born.hamlet139); const pre = record(); const who = pre.npcs.find((/** @type {any} */ n) => n.name === DAIRY);
+    expect(who && pre.npcs.some((/** @type {any} */ n) => n.name === 'Fang Sun (the stable keeper)'), 'the premise: the namesake').toBe(true);
+    const keyed = pre.npcs.flatMap((/** @type {any} */ n, /** @type {number} */ j) => ['short', 'long'].filter((w) => n.goal?.intent?.[w]?.target?.kind === 'npc' && n.goal.intent[w].target.id === who.id && String(n.goal[w]).includes('Fang Sun')).map((w) => [j, w]));
+    expect(keyed.length, 'the premise: goals keyed by id to her, under the bare base').toBeGreaterThan(0);
+    await S().renameNPC(idx(pre, DAIRY), 'Fang Sun'); await settle();
+    await S().renameNPC(idx(record(), 'Fang Sun'), NEW); await settle();
+    const rec = record(); const cp = copy();
+    const texts = (/** @type {any} */ r) => keyed.map(([j, w]) => r.npcs[j].goal[w]);
+    expect(texts(rec).every((t) => t.includes(NEW)), 'the record: they follow').toBe(true);
+    expect(texts(cp), 'the copy: as the record, goal for goal').toEqual(texts(rec));
+    expect(texts(cp).filter((t) => /\bFang Sun\b/.test(t)), 'the copy: none under the bare base (the stable keeper\'s name)').toEqual([]);
+  });
+});
+
+describe('probe 22: another entity of the person\'s very name is not renamed in the copy', () => {
+  it('C dp-thorp-109: an institution named "Gregor Weber" beside the man; the man renamed to a free name: the copy keeps the institution\'s name, as the record does; the copy equals the record', async () => {
+    const rec = clone(born.thorp109); rec.institutions = [...(rec.institutions || []), { name: 'Gregor Weber', category: 'Civic' }]; const k = rec.institutions.length - 1;
+    open(rec); const who = record().npcs.find((/** @type {any} */ n) => n.name === 'Gregor Weber'); const before = copy();
+    await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
+    expect(record().institutions[k].name, 'the record keeps it').toBe('Gregor Weber');
+    expect(copy().institutions[k].name, 'the copy keeps it').toBe('Gregor Weber');
+    expect(copy().npcs.find((/** @type {any} */ n) => n.id === who.id).name, 'the copy\'s card takes the name').toBe(NEW);
+    const g = otherNamesMoved(before, copy(), who.id);
+    expect(g.homes, 'the guard walks the list homes that carry a name (anti-vacuity)').toBeGreaterThan(5);
+    expect(g.moved, 'other entities\' names moved in the copy').toEqual([]);
+    expect(copy(), 'the copy equals the record').toEqual(record());
+  });
+  it('C dp-thorp-109: a SERVICE alone named "Gregor Weber" (no house of that name, so the no-id rule is not null): the man renamed to a free name, the copy keeps the service\'s name, as the record does', async () => {
+    const rec = clone(born.thorp109); rec.availableServices.equipment = [...rec.availableServices.equipment, { name: 'Gregor Weber', desc: 'Weaving to order.', institution: 'Shepherd collective' }];
+    const k = rec.availableServices.equipment.length - 1;
+    open(rec); const who = record().npcs.find((/** @type {any} */ n) => n.name === 'Gregor Weber'); const before = copy();
+    await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
+    expect(record().availableServices.equipment[k].name, 'the record keeps it').toBe('Gregor Weber');
+    expect(copy().availableServices.equipment[k].name, 'the copy keeps it').toBe('Gregor Weber');
+    expect(otherNamesMoved(before, copy(), who.id).moved, 'other entities\' names moved in the copy').toEqual([]);
+    expect(copy(), 'the copy equals the record').toEqual(record());
+  });
+  it('C dp-town-2: the factor renamed "Weekly market" (an institution\'s and a service\'s exact name), then a free name: the copy keeps both names, as the record does; every list home with a name: 0 moved', async () => {
+    const FACTOR = 'Masao Deng (the warehouse factor)';
+    open(born.town2); const pre = record(); const who = pre.npcs.find((/** @type {any} */ n) => n.name === FACTOR); const before = copy();
+    const at = (/** @type {any} */ r) => leaves(r).filter(([q, t]) => t === 'Weekly market' && /\[\d+\]\.name$/.test(q) && !q.startsWith('.npcs[')).map(([q]) => q);
+    const homes = at(before);
+    expect(homes.some((q) => q.startsWith('.institutions[')) && homes.some((q) => q.startsWith('.availableServices.')), 'the premise: an institution and a service named "Weekly market"').toBe(true);
+    await S().renameNPC(idx(pre, FACTOR), 'Weekly market'); await settle();
+    await S().renameNPC(idx(record(), 'Weekly market'), NEW); await settle();
+    expect(at(record()), 'the record keeps them').toEqual(homes);
+    expect(at(copy()), 'the copy keeps them').toEqual(homes);
+    expect(copy().npcs.find((/** @type {any} */ n) => n.id === who.id).name, 'the copy\'s card takes the name').toBe(NEW);
+    const g = otherNamesMoved(before, copy(), who.id);
+    expect(g.homes, 'the guard walks the list homes that carry a name (anti-vacuity: 19 at birth)').toBeGreaterThanOrEqual(19);
+    expect(g.moved, 'other entities\' names moved in the copy').toEqual([]);
+    expect(copy(), 'the copy equals the record').toEqual(record());
+  });
+});
+
+describe('K12-S9 kept: the copy\'s card always takes the name; the copy is never returned whole; as it was where nothing moved', () => {
+  it('C dp-town-2: the drop, the put-back and a free name each move the copy\'s card, as the record\'s', async () => {
+    const FACTOR = 'Masao Deng (the warehouse factor)';
+    open(born.town2); const who = record().npcs.find((/** @type {any} */ n) => n.name === FACTOR);
+    for (const next of ['Masao Deng', FACTOR, 'Masao Deng', NEW]) {
+      const blob = aiData(); const cur = record().npcs.find((/** @type {any} */ n) => n.id === who.id).name;
+      await S().renameNPC(idx(record(), cur), next); await settle();
+      expect(copy().npcs.find((/** @type {any} */ n) => n.id === who.id).name, `the copy's card after "${cur}" -> "${next}"`).toBe(next);
+      expect(aiData(), 'a new blob was written').not.toBe(blob);
+    }
+  });
+  it('a rename that moves nothing in the copy (the copy holds no such person) returns the very blob', async () => {
+    const { applyPersonRenameToAiData } = await import('../../src/lib/narrativeMutations.js');
+    const { personAiCopyPass } = await import('../../src/domain/factionRename.js');
+    const ai = { narrativeMode: 'narrated', aiSettlement: { name: 'Bramblewatch', thesis: 'A quiet town.', npcs: [{ id: 'm', name: 'Mira Solt' }] }, aiDailyLife: { morning: 'Mira Solt opens the shop.' } };
+    const rec = { name: 'Bramblewatch', npcs: [{ id: 'm', name: 'Mira Solt' }, { id: 'x', name: NEW }] };
+    expect(applyPersonRenameToAiData(ai, 'Gregor Weber', NEW, personAiCopyPass(rec, ai.aiSettlement, 'Gregor Weber', NEW)), 'the same blob').toBe(ai);
+  });
+});
+
+describe('the copy\'s own prose takes the record\'s no-id rule (one pass; null where the record\'s is null)', () => {
+  it('C dp-thorp-109: the copy\'s thesis and daily life name "Gregor Weber"; a free name moves them whole; a new name that holds the old one ("Old Gregor Weber", K12-S1) is written once; the rest of the copy equals the record', async () => {
+    const rec = born.thorp109;
+    const own = (/** @type {string} */ n) => ({ thesis: `${n} keeps the mill; ${n}'s ledger is short.` });
+    const daily = (/** @type {string} */ n) => ({ morning: `${n} opens the mill at dawn.` });
+    for (const next of [NEW, 'Old Gregor Weber']) {
+      open(rec, { ...clone(rec), ...own('Gregor Weber') });
+      useStore.setState((s) => { const e = s.savedSettlements.find((/** @type {any} */ x) => x.id === SAVE); e.aiData.aiDailyLife = daily('Gregor Weber'); });
+      await S().renameNPC(idx(record(), 'Gregor Weber'), next); await settle();
+      const { thesis, ...rest } = copy();
+      expect(thesis, `the copy's own prose under "${next}", written once`).toBe(own(next).thesis);
+      expect(aiData().aiDailyLife, 'the daily life').toEqual(daily(next));
+      expect(rest, 'the rest of the copy equals the record').toEqual(record());
+    }
+  });
+  it('C dp-town-2: after the factor\'s bracket is dropped to the brewer\'s base (the no-id rule null), the copy\'s own prose stays as it stood, as the record\'s no-id homes do', async () => {
+    const FACTOR = 'Masao Deng (the warehouse factor)';
+    const thesis = `${FACTOR} counts the barrels.`;
+    open(born.town2, { ...clone(born.town2), thesis });
+    await S().renameNPC(idx(record(), FACTOR), 'Masao Deng'); await settle();
+    const { thesis: t, ...rest } = copy();
+    expect(t, 'as it stood: under "Masao Deng" it would name the brewer').toBe(thesis);
+    expect(rest, 'the rest of the copy equals the record').toEqual(record());
+  });
+});
+
+describe('the id tokens (`⟦entity:<id>|Name⟧`): the person\'s moves BY ID, another entity\'s never', () => {
+  it('C dp-town-2, the copy\'s thesis links the factor and the brewer: the drop, a free name, then the put-back move the factor\'s token by id; the brewer\'s token and the pronoun token stay; the plain prose follows the record\'s no-id rule', async () => {
+    const FACTOR = 'Masao Deng (the warehouse factor)'; const BREWER = 'Masao Deng (the brewer)';
+    const rec = born.town2; const f = rec.npcs.find((/** @type {any} */ n) => n.name === FACTOR); const b = rec.npcs.find((/** @type {any} */ n) => n.name === BREWER);
+    const thesis = (/** @type {string} */ shown) => `⟦entity:${f.id}|${shown}⟧ owes ⟦entity:${b.id}|${BREWER}⟧; ⟦pronoun:${f.id}|he⟧ pays late.`;
+    const ai = { ...clone(rec), thesis: thesis(FACTOR) };
+    open(rec, ai);
+    await S().renameNPC(idx(record(), FACTOR), 'Masao Deng'); await settle();
+    expect(copy().thesis, 'the drop: the factor\'s token by id; the brewer\'s as it stood').toBe(thesis('Masao Deng'));
+    await S().renameNPC(idx(record(), 'Masao Deng'), NEW); await settle();
+    expect(copy().thesis, 'a free name: the factor\'s token by id').toBe(thesis(NEW));
+    await S().renameNPC(idx(record(), NEW), FACTOR); await settle();
+    expect(copy().thesis, 'the put-back: byte for byte').toBe(thesis(FACTOR));
+    const { thesis: _t, ...rest } = copy();
+    expect(rest, 'the rest of the copy equals the record').toEqual(record());
+  });
+  it('a token of ANOTHER entity whose shown text is the person\'s old name never moves (its id says it is not the person)', async () => {
+    const rec = born.thorp109; const who = rec.npcs.find((/** @type {any} */ n) => n.name === 'Gregor Weber');
+    const other = rec.npcs.find((/** @type {any} */ n) => n.id !== who.id);
+    const ai = { ...clone(rec), thesis: `⟦entity:${other.id}|Gregor Weber⟧ and ⟦entity:${who.id}|Gregor Weber⟧ met.` };
+    open(rec, ai);
+    await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
+    expect(copy().thesis).toBe(`⟦entity:${other.id}|Gregor Weber⟧ and ⟦entity:${who.id}|${NEW}⟧ met.`);
+  });
+});
