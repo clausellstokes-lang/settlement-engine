@@ -1,0 +1,119 @@
+[
+ {
+  "id": "a1",
+  "what": "(a) the copy's leaf equal to the record's takes the prose rule too (124e-2's every string)",
+  "file": "src/domain/factionRename.js",
+  "old": "        if (v === twin || COPY_HOMES.has(path)) return v;",
+  "new": "        if (COPY_HOMES.has(path)) return v;",
+  "tests": [
+   "tests/store/powerRenameAiCopySecondTarget.test.js",
+   "tests/store/powerRenameAiCopyOnce.test.js",
+   "tests/store/powerRenameNameWhole.test.jsx",
+   "tests/store/powerRenameNeighbourCopy.test.js"
+  ]
+ },
+ {
+  "id": "a2",
+  "what": "(a) a home of the cascade also takes the copy's prose pass (written twice)",
+  "file": "src/domain/factionRename.js",
+  "old": "        if (v === twin || COPY_HOMES.has(path)) return v;",
+  "new": "        if (v === twin) return v;",
+  "tests": [
+   "tests/store/powerRenameAiCopySecondTarget.test.js",
+   "tests/store/powerRenameAiCopyOnce.test.js",
+   "tests/store/powerRenameNameWhole.test.jsx",
+   "tests/store/powerRenameNeighbourCopy.test.js"
+  ]
+ },
+ {
+  "id": "a3",
+  "what": "(a) no cascade on the copy (only its own prose)",
+  "file": "src/domain/factionRename.js",
+  "old": "    let changed = copy ? applyFactionRenameToSettlement(copy, oldName, newName, { storeKind: !!opts.storeKind }).changed : false;",
+  "new": "    let changed = false;",
+  "tests": [
+   "tests/store/powerRenameAiCopySecondTarget.test.js",
+   "tests/store/powerRenameAiCopyOnce.test.js",
+   "tests/store/powerRenameNameWhole.test.jsx",
+   "tests/store/powerRenameNeighbourCopy.test.js"
+  ]
+ },
+ {
+  "id": "a4",
+  "what": "(a) the copy's cascade without the record's options (no stored kind)",
+  "file": "src/domain/factionRename.js",
+  "old": "applyFactionRenameToSettlement(copy, oldName, newName, { storeKind: !!opts.storeKind })",
+  "new": "applyFactionRenameToSettlement(copy, oldName, newName, {})",
+  "tests": [
+   "tests/store/powerRenameAiCopySecondTarget.test.js",
+   "tests/store/powerRenameAiCopyOnce.test.js",
+   "tests/store/powerRenameNameWhole.test.jsx",
+   "tests/store/powerRenameNeighbourCopy.test.js"
+  ]
+ },
+ {
+  "id": "a5",
+  "what": "(a) the tokens not held out",
+  "file": "src/domain/factionRename.js",
+  "old": "    const prose = (text) => text.split(AI_TOKEN).map((part, k) => {",
+  "new": "    const prose = (text) => [text].map((part, k) => {",
+  "tests": [
+   "tests/store/powerRenameAiCopySecondTarget.test.js",
+   "tests/store/powerRenameAiCopyOnce.test.js",
+   "tests/store/powerRenameNameWhole.test.jsx",
+   "tests/store/powerRenameNeighbourCopy.test.js"
+  ]
+ },
+ {
+  "id": "a6",
+  "what": "(a) the power's own token keeps its old id",
+  "file": "src/domain/factionRename.js",
+  "old": "`\\u27E6entity:${idNew}|${substituteName(token[3], oldName, newName)}\\u27E7`",
+  "new": "`\\u27E6entity:${idOld}|${substituteName(token[3], oldName, newName)}\\u27E7`",
+  "tests": [
+   "tests/store/powerRenameAiCopySecondTarget.test.js",
+   "tests/store/powerRenameAiCopyOnce.test.js",
+   "tests/store/powerRenameNameWhole.test.jsx",
+   "tests/store/powerRenameNeighbourCopy.test.js"
+  ]
+ },
+ {
+  "id": "a7",
+  "what": "(a) the daily life not walked",
+  "file": "src/domain/factionRename.js",
+  "old": "    const daily = aiDailyLife == null ? aiDailyLife : own(deepClone(aiDailyLife), undefined, '\\u0000');",
+  "new": "    const daily = aiDailyLife;",
+  "tests": [
+   "tests/store/powerRenameAiCopySecondTarget.test.js",
+   "tests/store/powerRenameAiCopyOnce.test.js",
+   "tests/store/powerRenameNameWhole.test.jsx",
+   "tests/store/powerRenameNeighbourCopy.test.js"
+  ]
+ },
+ {
+  "id": "a8",
+  "what": "(a) the store passes no record options to the copy",
+  "file": "src/store/settlementRenameHelpers.js",
+  "old": "const power = saveId === activeSaveId ? { storeKind: true } : { host: hostName };",
+  "new": "const power = saveId === activeSaveId ? {} : { host: hostName };",
+  "tests": [
+   "tests/store/powerRenameAiCopySecondTarget.test.js",
+   "tests/store/powerRenameAiCopyOnce.test.js",
+   "tests/store/powerRenameNameWhole.test.jsx",
+   "tests/store/powerRenameNeighbourCopy.test.js"
+  ]
+ },
+ {
+  "id": "a9",
+  "what": "(a) aiSlice hands no options (the record's and the host's)",
+  "file": "src/store/aiSlice.js",
+  "old": "powerRules.powerRenameOfAiCopy(entry.settlement, oldName, newName, power || {})",
+  "new": "powerRules.powerRenameOfAiCopy(entry.settlement, oldName, newName, {})",
+  "tests": [
+   "tests/store/powerRenameAiCopySecondTarget.test.js",
+   "tests/store/powerRenameAiCopyOnce.test.js",
+   "tests/store/powerRenameNameWhole.test.jsx",
+   "tests/store/powerRenameNeighbourCopy.test.js"
+  ]
+ }
+]

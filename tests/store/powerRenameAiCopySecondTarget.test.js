@@ -134,6 +134,20 @@ describe('(c) the copy\'s own prose follows, once', () => {
   }, HEAVY);
 });
 
+describe('(c2) a refined home is written once', () => {
+  it('C dp-hamlet-66: a power renamed "Old <name>": its refined blurb reads "Old <name>" once, never "Old Old"', async () => {
+    const rec = born['dp-hamlet-66'];
+    const i = rec.powerStructure.factions.findIndex((/** @type {any} */ f) => !/^The /.test(f.faction));
+    expect(i).toBeGreaterThanOrEqual(0);
+    const P = rec.powerStructure.factions[i].faction;
+    const copy = clone(rec);
+    copy.powerStructure.factions[i].desc = `Refined: ${P} keeps the ledgers.`;
+    const { st } = narrated(rec, copy);
+    await renameTo(st, i, `Old ${P}`);
+    expect(copyOf(st).aiSettlement.powerStructure.factions[i].desc).toBe(`Refined: Old ${P} keeps the ledgers.`);
+  }, HEAVY);
+});
+
 describe('(d) the id tokens', () => {
   it('C dp-hamlet-66 "The Independent Bloc" renamed "Ashen Hand": its own token moves by its key; a person\'s token stays', async () => {
     const rec = born['dp-hamlet-66'];

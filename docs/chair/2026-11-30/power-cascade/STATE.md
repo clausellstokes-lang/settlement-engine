@@ -31,9 +31,13 @@ The predecessor's record stands below this seat's in `TIP-124e.md`; this seat's 
 - MUTANTS (plant tree at 546eff3c1, each alone, restored; `results/mutants-bcd.jsonl`): 12 of 12 killed: (c) c1-c4, (b) b1-b3,
   M5, M8, M12, M12b (the panel bypassing the helper), M12c (no host). CONFIRMED.
 
-## RUNNING
-- U1 at scale on the tip worktree `/home/user/tip` (83aa23b24's cascade = HEAD's: (a) touches only the copy): the reader's
-  u1dom probe (16 shapes, every power of C and V) + the F6 possessive count; to be compared with the reader's base and tip files.
+- (a) MUTANTS (plant at 4013cf540): 9 of 9 killed (a2 after case (c2), a refined home written once; `results/mutants-a.jsonl`).
+- U1 AT SCALE, the record (pre-merge; tree 5b813b064, whose cascade is HEAD's): every power of C and V, 16 shapes, 111,321
+  renames, against the reader's line file (`results/u1/`): the builder's four shapes wrong 0, back but the line's 84 V
+  "Military/Guard"; neutral z1 back 6,678 of 6,678; person shape back = the line's 5,134 leaf for leaf, 0 regressed (47a15c909:
+  1,204 regressed: F7 CURED); forward record differs from the line on 5 neutral renames, all ruled (4 party rosters "The Highborn
+  Circle" take the typed name whole; V dp-city-32's tension follows the head's title). F6's possessive: 7 of 6,678 neutral
+  renames, 7 leaves, all V "Council of Syndics" ("The Zyx Quorum' hold on Wuzhen"): NAMED. CONFIRMED.
 
 ## NEXT
-- (a) mutants (spec ready); (e) F6 counted, F4 named (in the TIP); the re-take; registers; the TIP section.
+- (e) in the TIP (F6 named with the count above; F4 named); the store sample for F1/F2 after; the re-take after 124d lands.

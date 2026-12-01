@@ -1,0 +1,111 @@
+// READER 124e, U1 at scale: a POWER's rename by the store's own cascade (`factionRename.js :: applyFactionRenameToSettlement`
+// with storeKind, exactly what `renameFactionImpl` applies inside its producer to the hydrated record), every power of every
+// birth, the shapes; then the rename back (old name read from the row, as resolveFactionForRename reads it). No AI copy here
+// (the store probe u1.template.js holds it on its sample). Reads only; one jsonl line per rename to $OUT.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { applyFactionRenameToSettlement } from 'TREE/src/domain/factionRename.js';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const hash = (v) => createHash('sha256').update(JSON.stringify(v)).digest('hex').slice(0, 16);
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const noKind = (r) => { const x = clone(r); for (const f of x?.powerStructure?.factions || []) delete f.kind; return x; };
+const labelAt = (rec, fi) => { const f = rec?.powerStructure?.factions?.[fi]; return String(f?.faction ?? f?.name ?? '').trim(); };
+function renameAt(rec, fi, to) { const r = clone(rec); const old = labelAt(r, fi); const t = String(to).trim(); if (!t || old === t) return { rec: r, changed: false }; const res = applyFactionRenameToSettlement(r, old, t, { storeKind: true }); return { rec: r, changed: !!res?.changed }; }
+// the said form and body of a name (data/people/powerSentenceName.js, copied for the oracle only)
+const PROSE = { 'Military/Guard': 'The Guard', 'Monster Hunters / Adventurers': 'Monster Hunters', 'Noble Claimant (Senior Line)': 'The Senior Line', 'Noble Claimant (Reform Line)': 'The Reform Line', 'Third Bloc (Neutrals)': 'The Neutrals', 'Crown Creditors (Noble Coalition)': 'Crown Creditors' };
+const saidOf = (n) => { const raw = String(n ?? '').trim(); if (Object.hasOwn(PROSE, raw)) return PROSE[raw]; const first = raw.split('/')[0].replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+/g, ' ').trim(); return first || raw; };
+const bodyOf = (n) => { const s = saidOf(n); return s.replace(/^the\s+(?=\S)/i, '') || s; };
+const Z1 = 'Zyx Quorum'; const Z2 = 'Zyx/Quorum';
+// the oracle: the neutral rename to Z2 ("Zyx/Quorum": said "Zyx", body "Zyx"), its printed forms swapped for B's
+const swap2 = (t, B) => t.replace(/Zyx\/Quorum|the Zyx|The Zyx|Zyx/g, (m) => (m === Z2 ? B : m === 'the Zyx' ? `the ${bodyOf(B)}` : m === 'The Zyx' ? `The ${bodyOf(B)}` : saidOf(B)));
+const SHAPES = (process.env.SHAPES || 'old,ii,of,the').split(',');
+function shapesOf(P, T, rec, fi) {
+  const others = (rec.powerStructure?.factions || []).map((f) => String(f.faction ?? f.name ?? '')).filter((n, j) => j !== fi && n);
+  const person = (rec.npcs || []).map((n) => n?.name).find((n) => typeof n === 'string' && n.trim()) || 'Ana Ford';
+  const house = (rec.institutions || []).map((n) => n?.name).find((n) => typeof n === 'string' && n.trim()) || 'Customs House';
+  const all = {
+    old: `Old ${P}`, ii: `${P} II`, of: `${P} of ${T}`, the: /^The /i.test(P) ? null : `The ${P}`,
+    twice: `${P} and ${P}`, lower: P.toLowerCase() === P ? P.toUpperCase() : P.toLowerCase(), thelow: /^the /i.test(P) ? P.replace(/^the /i, '') : `the ${P}`,
+    bracket: `${P} (Reformed)`, slash: `${P}/Watch`, guard: P === 'Military/Guard' ? null : 'Military/Guard', one: 'Q', word: 'Guard', article: 'The',
+    other: others[0] || null, person, house, town: T, otherSaid: others.length ? saidOf(others[0]) : null, z1: Z1,
+  };
+  return SHAPES.map((k) => [k, all[k]]).filter(([, B]) => B && B.trim() && B.trim() !== P);
+}
+// whole-word count of a needle in a text
+const RX = new Map();
+const rxOf = (n) => { let r = RX.get(n); if (!r) { r = new RegExp(`(?<![\\p{L}\\p{N}\\p{M}_])${esc(n)}(?![\\p{L}\\p{N}\\p{M}_])`, 'gu'); RX.set(n, r); } return r; };
+const count = (t, n) => (n && n.trim() ? (t.match(rxOf(n)) || []).length : 0);
+// collateral: another entity's name whose whole-word count fell in some leaf (the renamed power's own forms set aside)
+function collateral(before, after, rec, fi, P, B) {
+  const others = new Set();
+  (rec.powerStructure?.factions || []).forEach((f, j) => { if (j !== fi) others.add(String(f.faction ?? f.name ?? '')); });
+  const people = new Set((rec.npcs || []).map((n) => n?.name).filter(Boolean));
+  const houses = new Set((rec.institutions || []).map((n) => n?.name).filter(Boolean));
+  const mine = new Set([P, saidOf(P), `the ${bodyOf(P)}`, `The ${bodyOf(P)}`, bodyOf(P)]);
+  const hits = [];
+  const bm = new Map(before);
+  for (const [q, t] of after) {
+    const o = bm.get(q); if (o === undefined || o === t) continue;
+    for (const [kind, set] of [['power', others], ['person', people], ['house', houses]]) for (const n of set) {
+      if (!n || mine.has(n) || !o.includes(n)) continue;
+      if (count(t, n) < count(o, n)) hits.push(`${kind}:${n}@${gen(q)}: ${o.slice(0, 90)} => ${t.slice(0, 110)}`);
+    }
+  }
+  return hits;
+}
+// the leaves that still name the power after its rename to Z2 (the old name whole word, or its said form where it differs)
+function staleOf(l1, P) {
+  const said = saidOf(P); const out = {};
+  for (const [q, t] of l1) {
+    if (count(t, P) > 0 || (said !== P && count(t, said) > 0)) { const g = gen(q); out[g] ||= [0, t.slice(0, 160)]; out[g][0] += 1; }
+  }
+  return out;
+}
+const SKIP = new Set(process.env.SKIP ? readFileSync(process.env.SKIP, 'utf8').split('\n').filter(Boolean) : []);
+it('u1', async () => {
+  await loadGenerationLawPayloads();
+  const STEP = Number(process.env.STEP || 1); const FROM = Number(process.env.FROM || 0); const TO = Number(process.env.TO || 1e9);
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const PART = Number(process.env.PART || 0); const PARTS = Number(process.env.PARTS || 1);
+  for (let i = FROM; i < plan.length && i < TO; i += STEP) {
+    if (Math.floor((i - FROM) / STEP) % PARTS !== PART) continue;
+    const row = plan[i];
+    if (SKIP.has(row.key ?? row.seed)) continue;
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const T = String(born.name);
+    const facs = (born.powerStructure?.factions || []).map((f, fi) => [fi, String(f.faction ?? f.name ?? '')]).filter(([, n]) => n);
+    const bornLeaves = leaves(noKind(born));
+    for (const [fi, P] of facs) {
+      let z2 = null;
+      for (const [shape, B] of [['z2', Z2], ...shapesOf(P, T, born, fi)]) {
+        const r1 = renameAt(born, fi, B); const rec1 = r1.rec;
+        const l1 = leaves(noKind(rec1));
+        if (shape === 'z2') z2 = l1;
+        const bm = new Map(bornLeaves);
+        let wrong = null; let wrongEx = [];
+        if (shape !== 'z2' && l1.length === z2.length) {
+          const w = l1.filter(([q, t], k) => z2[k][0] === q && swap2(z2[k][1], B) !== t);
+          wrong = w.length; wrongEx = w.slice(0, 3).map(([q, t]) => `${gen(q)}: ${String(bm.get(q) ?? '').slice(0, 100)} => ${t.slice(0, 140)}`);
+        } else if (shape !== 'z2') { wrong = -1; wrongEx = [`leaves ${l1.length} vs oracle ${z2.length}`]; }
+        const coll1 = collateral(bornLeaves, l1, born, fi, P, B);
+        const r2 = renameAt(rec1, fi, P); const rec2 = r2.rec;
+        const l2 = leaves(noKind(rec2));
+        const back = l2.length !== bornLeaves.length ? [['<shape>', `${bornLeaves.length} vs ${l2.length}`, '']] : bornLeaves.map(([q, t], k) => (l2[k][1] !== t ? [q, t, l2[k][1]] : null)).filter(Boolean);
+        const coll2 = collateral(bornLeaves, l2, born, fi, P, B);
+        say({ seed: row.key ?? row.seed, fi, P, shape, B, changed: r1.changed, h1: hash(noKind(rec1)), h2: hash(noKind(rec2)),
+          wrong, wrongEx, coll1: coll1.length, coll1Ex: coll1.slice(0, 3), back: back.length, backEx: back.slice(0, 3).map(([q, t, u]) => `${gen(q)}: ${String(t).slice(0, 110)} => ${String(u).slice(0, 140)}`),
+          coll2: coll2.length, coll2Ex: coll2.slice(0, 3), backChanged: r2.changed,
+          // POWER-CASCADE 2 (F6): the old plural's possessive carried onto the new name ("Zyx Quorum' hold")
+          ...(shape === 'z1' ? { poss: l1.filter(([, t]) => t.includes(`${Z1}' `)).length, possEx: (l1.find(([, t]) => t.includes(`${Z1}' `)) || [])[1]?.slice(0, 160) } : {}),
+          ...(shape === 'z2' ? { stale: staleOf(l1, P) } : {}) });
+      }
+    }
+  }
+}, 14_400_000);
