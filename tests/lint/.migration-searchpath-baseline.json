@@ -59,7 +59,6 @@
   "public.service_update_profile_metadata": "017_fix_credit_auth_integrity.sql",
   "public.set_account_banned": "053_admin_user_management.sql",
   "public.set_account_disabled": "053_admin_user_management.sql",
-  "public.set_curated": "011_gallery_curation.sql",
   "public.set_ticket_status": "055_support_tickets.sql",
   "public.unpublish_settlement": "059_enforce_account_status_rls.sql",
   "public.update_external_name": "075_account_identity_columns.sql",
