@@ -169,4 +169,15 @@ describe('U5: the frozen export carries the DM\'s authored rites, and nothing li
       expectAbsentWithAnchor(keys, k, 'customTraditions', 'a live key in the frozen bag');
     }
   }, 120_000);
+
+  // READER 128's finding 7; the chair's ruling 128-S7 F7: the export reads the DM's library LIVE at the click (U5 option
+  // (a)), so a rite renamed after freezing prints renamed and a deleted one drops. Not re-built (a snapshot is a stored
+  // shape, the owner's); the card's sentence must be TRUE about it. The owner's veto (OWNER-VETO-128b.md, F7).
+  test('the frozen card\'s export says it prints the DM\'s own traditions as they are today', async () => {
+    Object.assign(storeState, baseState(CUSTOM));
+    await mountFrozenCardAndExport();
+    expect(screen.getByRole('button', { name: /Export PDF/i }).getAttribute('title'))
+      .toBe('Export this settlement as a PDF, yours to keep even while frozen; it prints your own traditions as they are in your library today.');
+  }, 120_000);
 });
+

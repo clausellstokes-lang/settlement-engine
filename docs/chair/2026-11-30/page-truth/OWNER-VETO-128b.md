@@ -50,3 +50,20 @@ faction seed of the same class the 128b census missed (its line was "…bidding 
 supply."; the walker's PARTY_RE read "a party could|may", never "any party willing"). The walker now reads "any party
 willing|who|that": red on the old line (2 of 4), green on the new (4 of 4). Like F1–F14 it prints past birth only (the
 event composer's preview and the PDF's Timeline). So the list is 27 wordings.
+
+ALSO FOR THE OWNER'S VETO (PAGE-TRUTH 3, 2026-12-01; READER 128's finding 7, the chair's ruling 128-S7 F7). The frozen
+card's PDF export reads the DM's library at the click (U5 option (a), as ruled): a rite renamed after freezing prints
+renamed, a deleted one drops; a snapshot on the save is a stored shape, the owner's, NOT built. The card's sentence is
+made true (`src/components/settlements/SettlementCard.jsx`, the export button's title):
+
+| | The sentence |
+|---|---|
+| Before | Export this settlement as a PDF, yours to keep even while frozen |
+| Now | Export this settlement as a PDF, yours to keep even while frozen; it prints your own traditions as they are in your library today. |
+
+And two crisis hooks reworded by the chair's ruling 128-S7 F5 (U1's rule: no new fact; no clause the town already says):
+
+| Where | As it prints now |
+|---|---|
+| `src/data/stressTypes.js` occupied, with `crisisHooks.js`'s slot | A resistance cell needs outside help: people who aren't known faces. The occupation's local collaborators include {the collaborator's name}. (no collaborator cast: "…include someone here.") |
+| `src/data/stressTypes.js` succession_void | The would-be successors each believe theirs is the legitimate or best claim. Each of them is partly right. |

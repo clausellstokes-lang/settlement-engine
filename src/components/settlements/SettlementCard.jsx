@@ -508,7 +508,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                   disabled={exportBusy}
                   busy={exportBusy}
                   icon={<FileText size={12}/>}
-                  title="Export this settlement as a PDF, yours to keep even while frozen"
+                  title="Export this settlement as a PDF, yours to keep even while frozen; it prints your own traditions as they are in your library today."
                 >
                   {exportBusy ? 'Exporting…' : 'Export PDF'}
                 </Button>
