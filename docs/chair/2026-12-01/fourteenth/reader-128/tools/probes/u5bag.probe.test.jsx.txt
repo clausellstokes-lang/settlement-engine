@@ -1,0 +1,109 @@
+/**
+ * @vitest-environment jsdom
+ *
+ * READER 128 probe (2026-12-01), U5: the frozen card's export bag under WIDE plants. Every live value the store and the
+ * card's props can hold is planted (the working settlement, the AI copy, the system state, the event log, the store's
+ * phase, the other custom-content categories, the user's prefs, a live campaign with its world, the props' world and
+ * graph); the bag must be EXACTLY { phase, customTraditions }, the rites the store's own array, and no planted value
+ * anywhere in the bag, by identity, deep. Copied into a scratch tree as `<tree>/docs/chair/2026-12-01/fourteenth/
+ * reader-128/tools/probes/u5bag.probe.test.jsx` and run there by name. A READER's probe: nothing in the tree changes.
+ */
+import { describe, test, expect, afterEach, beforeEach, beforeAll, vi } from 'vitest';
+import { appendFileSync } from 'node:fs';
+/** the probe's readings, appended to RD_PROBE_OUT (the test runner swallows console output) */
+const say = (...a) => appendFileSync(process.env.RD_PROBE_OUT || '/tmp/rd-probe.out', `${a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' ')}\n`);
+import { render, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+
+afterEach(cleanup);
+const generateSettlementPDF = vi.fn(() => Promise.resolve());
+vi.mock('../../../../../../../src/utils/generateSettlementPDF.js', () => ({
+  generateSettlementPDF: (...args) => generateSettlementPDF(...args),
+  default: (...args) => generateSettlementPDF(...args),
+}));
+vi.mock('../../../../../../../src/lib/analytics.js', () => ({
+  track: vi.fn(), Funnel: { track: vi.fn(), paidAction: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
+}));
+const storeState = {};
+vi.mock('../../../../../../../src/store/index.js', () => {
+  function useStore(selector) { return selector(storeState); }
+  useStore.subscribe = () => () => {}; useStore.getState = () => storeState;
+  return { useStore };
+});
+
+const LIB = [{ id: 'lantern-night', name: 'Lantern Night', motifElement: 'harvest', motifAct: 'feast', epithet: 'PLANT-EPITHET' }];
+const PLANTS = {
+  aiSettlement: { name: 'PLANT-AI', narrative: 'PLANT-AI-NARRATIVE' },
+  systemState: { tick: 99, marker: 'PLANT-SYSTEM' },
+  eventLog: [{ type: 'PLANT-EVENT' }],
+  otherNpcs: [{ id: 'n1', name: 'PLANT-NPC' }],
+  otherInst: [{ id: 'i1', name: 'PLANT-INST' }],
+  otherDeities: [{ id: 'd1', name: 'PLANT-DEITY' }],
+  userPrefs: { tableViewOpen: true, marker: 'PLANT-PREFS' },
+  worldState: Object.freeze({ canonizedAt: '2026-01-01T00:00:00.000Z', tick: 42, rngSeed: 'PLANT-SEED', stressors: [] }),
+  regionalGraph: Object.freeze({ edges: [{ id: 'e1', from: 'frozen-1', to: 'other-1', relationshipType: 'rival' }], channels: [] }),
+};
+/** @type {any} */ let stored; /** @type {any} */ let live; /** @type {any} */ let campaign;
+beforeAll(async () => {
+  const pipe = await import('../../../../../../../src/generators/generateSettlementPipeline.js');
+  const dens = await import('../../../../../../../src/domain/density/densityCreateBoundary.js');
+  await dens.loadGenerationLawPayloads();
+  stored = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'dp-town-47', customContent: {} });
+  live = Object.freeze({ ...stored, name: 'PLANT-LIVE-SETTLEMENT' });
+  campaign = Object.freeze({ id: 'c1', name: 'PLANT-CAMPAIGN', settlementIds: ['frozen-1', 'other-1'], worldState: PLANTS.worldState, regionalGraph: PLANTS.regionalGraph, eventLog: PLANTS.eventLog });
+}, 120_000);
+beforeEach(() => { generateSettlementPDF.mockClear(); for (const k of Object.keys(storeState)) delete storeState[k]; });
+
+const state = (library) => ({
+  auth: { tier: 'premium', user: { id: 'u1' } }, isElevated: () => true, canExport: () => true, dossierEntitlements: { 'frozen-1': true },
+  ...(library === undefined ? {} : { customContent: { traditions: library, npcs: PLANTS.otherNpcs, institutions: PLANTS.otherInst, deities: PLANTS.otherDeities } }),
+  settlement: live, aiSettlement: PLANTS.aiSettlement, systemState: PLANTS.systemState, eventLog: PLANTS.eventLog, phase: 'canon',
+  userPrefs: PLANTS.userPrefs, activeSaveId: 'frozen-1', campaigns: [campaign], activeCampaignId: 'c1',
+  savedSettlements: [{ id: 'frozen-1', name: String(stored.name), settlement: stored }, { id: 'other-1', name: 'Mossbridge', settlement: { id: 'other-1', name: 'Mossbridge' } }],
+  advanceInFlight: [], campaignMutationLocks: [], getSettlementDeletionBlock: () => null, getCampaignMutationBlock: () => null,
+  getCampaignMembershipBlock: () => null, setPurchaseModalOpen: vi.fn(), markExported: vi.fn(),
+});
+function identityPaths(value, path = 'options', out = [], seen = new Set()) {
+  const needles = [...Object.entries(PLANTS), ['live', live], ['campaign', campaign]];
+  for (const [what, needle] of needles) if (value === needle) out.push(`${path} === ${what}`);
+  if (!value || typeof value !== 'object' || seen.has(value)) return out;
+  seen.add(value);
+  for (const [k, v] of Object.entries(value)) identityPaths(v, `${path}.${k}`, out, seen);
+  return out;
+}
+async function exportFrozen() {
+  const { SettlementCard } = await import('../../../../../../../src/components/settlements/SettlementCard.jsx');
+  const save = { id: 'frozen-1', name: String(stored.name), accessState: 'inactive_plan', settlement: stored,
+    campaignState: { phase: 'canon', eventLog: PLANTS.eventLog, locks: {} }, savedAt: Date.parse('2026-02-01T00:00:00.000Z') };
+  render(<table><tbody><SettlementCard s={save} allModifiers={new Map()} onView={() => {}} deleteId={null} setDeleteId={() => {}}
+    deleteConfirmed={() => {}} campaigns={storeState.campaigns} addToCampaign={() => {}} removeFromCampaign={() => {}}
+    currentCampaignId="c1" regionalCounts={{}} onReactivate={() => {}} canReactivate reactivatingId={null}
+    onCanonize={() => {}} worldState={PLANTS.worldState} regionalGraph={PLANTS.regionalGraph}
+    nameFor={(id) => String(id)} onCreateCampaign={() => {}} onNavigate={() => {}} canManageCampaigns /></tbody></table>);
+  fireEvent.click(await screen.findByRole('button', { name: /Export PDF/i }));
+  await waitFor(() => expect(generateSettlementPDF).toHaveBeenCalledTimes(1));
+  return generateSettlementPDF.mock.calls[0];
+}
+
+describe('READER 128 U5 probe: the frozen bag under wide plants', () => {
+  test('library loaded: exactly { phase, customTraditions }, the store array itself, no planted value deep', async () => {
+    Object.assign(storeState, state(LIB));
+    const [s, options] = await exportFrozen();
+    expect(s).toBe(stored);
+    expect(Object.keys(options).sort()).toEqual(['customTraditions', 'phase']);
+    expect(options.phase).toBe('canon');
+    expect(options.customTraditions).toBe(storeState.customContent.traditions);
+    expect(identityPaths(options)).toEqual([]);
+    const text = JSON.stringify(options);
+    for (const m of ['PLANT-AI', 'PLANT-SYSTEM', 'PLANT-EVENT', 'PLANT-NPC', 'PLANT-INST', 'PLANT-DEITY', 'PLANT-PREFS', 'PLANT-SEED', 'PLANT-LIVE', 'PLANT-CAMPAIGN']) expect(text.includes(m), m).toBe(false);
+    say('READER128 U5 BAG', JSON.stringify(Object.keys(options)), 'rites identity', options.customTraditions === storeState.customContent.traditions);
+  }, 120_000);
+  for (const [label, lib] of [['no customContent', undefined], ['empty library', []], ['library not an array', { a: 1 }], ['odd rows', [null, 'x', 5, {}, { id: '' }, { name: '' }, { id: 'e', name: null, motifElement: null }]]]) {
+    test(`edge: ${label}: the bag keeps two keys and the click does not fail`, async () => {
+      Object.assign(storeState, state(lib));
+      const [, options] = await exportFrozen();
+      expect(Object.keys(options).sort()).toEqual(['customTraditions', 'phase']);
+      expect(screen.queryByRole('alert')).toBeNull();
+      say('READER128 U5 EDGE', label, JSON.stringify(options.customTraditions));
+    }, 120_000);
+  }
+});

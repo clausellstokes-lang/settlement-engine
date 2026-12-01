@@ -1,0 +1,44 @@
+// READER 128 probe: U4 under a people REROLL with a PINNED person (rebalance keeps canon; pinned = canon). For C and V towns
+// whose roster holds a card wearing a coherence-overlay row (NPC_PRESENTATION_MODES), that card is pinned and the people
+// are rerolled with 12 seeds; each rerolled roster is read for a "How they deal" line held twice (and whether the pinned
+// keeper is one of the two). Run identically on the base and the tip. A READER's probe; nothing in the tree changes.
+import { describe, it, expect } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+const say = (...a) => appendFileSync(process.env.RD_PROBE_OUT || '/tmp/rd-probe.out', `${a.join('\t')}\n`);
+const pipe = await import('../src/generators/generateSettlementPipeline.js');
+const dens = await import('../src/domain/density/densityCreateBoundary.js');
+const { NPC_PRESENTATION_MODES } = await import('../src/data/npcData.js');
+await dens.loadGenerationLawPayloads();
+const OVERLAY = new Set(Object.values(NPC_PRESENTATION_MODES).flat().map((p) => JSON.stringify(p)));
+const OVERLAY_LINES = new Set(Object.values(NPC_PRESENTATION_MODES).flat().map((p) => p.behaviour));
+const plans = { C: JSON.parse(readFileSync('docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-C.json', 'utf8')), V: JSON.parse(readFileSync('docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-V.json', 'utf8')) };
+const rows = [...plans.C.filter((r) => r.size === 'town').slice(0, 25).map((r) => ['C', r]), ...plans.V.filter((r) => r.size === 'city').slice(0, 15).map((r) => ['V', r])];
+const repeats = (npcs) => { const c = new Map(); for (const n of npcs) { const b = n?.presentation?.behaviour; if (typeof b === 'string') c.set(b, (c.get(b) || 0) + 1); } return [...c].filter(([, k]) => k > 1); };
+describe('u4 regen', () => {
+  it('pinned overlay card, 12 rerolls each', () => {
+    let tried = 0; let rolls = 0; let rep = 0; let repKeeper = 0; let repOverlay = 0;
+    for (const [corpus, row] of rows) {
+      const cfg = row.config ? dens.birthConfig(row.config) : dens.birthConfig({ settType: row.size });
+      const town = pipe.generateSettlementPipeline(cfg, null, { seed: row.seed, customContent: {} });
+      const idx = (town.npcs || []).findIndex((n) => OVERLAY.has(JSON.stringify(n?.presentation)));
+      if (idx < 0) continue;
+      tried++;
+      const pinned = { ...town, npcs: town.npcs.map((n, i) => (i === idx ? { ...n, _authored: true, _userEdits: { name: { value: n.name, originalValue: n.name, editedAt: '2026-12-01T00:00:00.000Z' } } } : n)) };
+      const keeperLine = town.npcs[idx].presentation.behaviour;
+      for (let k = 0; k < 12; k++) {
+        const out = pipe.regenNPCsPipeline(pinned, town.config || cfg, { seed: `reader128-regen-${k}`, mode: 'rebalance' });
+        const npcs = out?.npcs || out?.settlement?.npcs || [];
+        rolls++;
+        const r = repeats(npcs);
+        if (r.length) {
+          rep++;
+          if (r.some(([l]) => l === keeperLine)) repKeeper++;
+          if (r.some(([l]) => OVERLAY_LINES.has(l))) repOverlay++;
+          say('REPEAT', `${corpus}:${row.seed}`, `seed ${k}`, `keeper held: ${r.some(([l]) => l === keeperLine)}`, JSON.stringify(r).slice(0, 300));
+        }
+      }
+    }
+    say('SUMMARY', `towns ${tried}`, `rerolls ${rolls}`, `rerolls with a repeat ${rep}`, `of which the pinned keeper's line ${repKeeper}`, `of which an overlay line ${repOverlay}`);
+    expect(tried).toBeGreaterThan(0);
+  }, 1_200_000);
+});

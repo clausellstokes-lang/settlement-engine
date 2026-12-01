@@ -1,0 +1,111 @@
+/**
+ * @vitest-environment jsdom
+ *
+ * READER 128 probe (2026-12-01), U3 (b) and U5 through the REAL exporter (`generateSettlementPDF`, the renderer's `pdf`
+ * captured as tests/pdf/customRitesPdfChapter.test.jsx captures it):
+ *   A. a field the DM's rite does not author (planted) never reaches the document's props;
+ *   B. the library's reach beyond the rites: the quotes printed on cards that are NOT rites, with the library and without,
+ *      on unlit towns and on their lit twins (where no DM rite prints anywhere);
+ *   C. what a frozen export prints after the DM edits or deletes a rite (the library at the click);
+ *   D. odd libraries (no library, empty, non-objects, empty fields): the export does not fail.
+ * A READER's probe, run by name in a scratch tree; nothing in the tree changes.
+ */
+import { beforeAll, afterAll, describe, expect, it, vi } from 'vitest';
+import { appendFileSync } from 'node:fs';
+/** the probe's readings, appended to RD_PROBE_OUT (the test runner swallows console output) */
+const say = (...a) => appendFileSync(process.env.RD_PROBE_OUT || '/tmp/rd-probe.out', `${a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' ')}\n`);
+
+const renderedElements = [];
+vi.mock('@react-pdf/renderer', async (importOriginal) => {
+  const actual = await importOriginal();
+  return { ...actual, pdf: (element) => { renderedElements.push(element); return { toBlob: async () => new Blob(['%PDF-'], { type: 'application/pdf' }) }; } };
+});
+const origCreate = globalThis.URL.createObjectURL; const origRevoke = globalThis.URL.revokeObjectURL;
+beforeAll(() => { globalThis.URL.createObjectURL = () => 'blob:pdf'; globalThis.URL.revokeObjectURL = () => {}; });
+afterAll(() => { globalThis.URL.createObjectURL = origCreate; globalThis.URL.revokeObjectURL = origRevoke; });
+
+function collectText(node, out = []) {
+  if (node == null || typeof node === 'boolean') return out;
+  if (typeof node === 'string' || typeof node === 'number') { out.push(String(node)); return out; }
+  if (Array.isArray(node)) { for (const n of node) collectText(n, out); return out; }
+  if (typeof node === 'object') { if (typeof node.type === 'function') return collectText(node.type(node.props), out); return collectText(node.props?.children, out); }
+  return out;
+}
+function elementsOf(node, type, out = []) {
+  if (node == null || typeof node !== 'object') return out;
+  if (Array.isArray(node)) { for (const n of node) elementsOf(n, type, out); return out; }
+  if (node.type === type) out.push(node);
+  return elementsOf(node.props?.children, type, out);
+}
+
+/** @type {any} */ let ctx;
+beforeAll(async () => {
+  const pipe = await import('../../../../../../../src/generators/generateSettlementPipeline.js');
+  const dens = await import('../../../../../../../src/domain/density/densityCreateBoundary.js');
+  await dens.loadGenerationLawPayloads();
+  const { generateSettlementPDF } = await import('../../../../../../../src/utils/generateSettlementPDF.js');
+  const { SettlementPDF } = await import('../../../../../../../src/pdf/SettlementPDF.jsx');
+  const { Traditions } = await import('../../../../../../../src/pdf/sections/Traditions.jsx');
+  const { printedQuotesOf } = await import('../../../../../../../src/domain/voices/voicePlan.js');
+  const { deriveFoundingTraditions } = await import('../../../../../../../src/domain/traditions/genesis.js');
+  const born = (size, seed) => pipe.generateSettlementPipeline(dens.birthConfig({ settType: size }), null, { seed, customContent: {} });
+  const exported = async (s, options) => { renderedElements.length = 0; await generateSettlementPDF(s, { phase: 'canon', ...(options || {}) }); return renderedElements[0]; };
+  const chapterText = (doc) => elementsOf(SettlementPDF(doc.props), Traditions).map((c) => collectText(c).join(' | '));
+  ctx = { born, exported, chapterText, printedQuotesOf, deriveFoundingTraditions };
+}, 180_000);
+
+const LIB = [
+  { id: 'lantern-night', name: 'Lantern Night', motifElement: 'harvest', motifAct: 'feast', secretNote: 'PLANT-FIELD', dmOnly: true },
+  { id: 't1', name: 'The Salt Vigil', motifElement: 'tide', motifAct: 'vigil', epithet: 'kept since the first tide turned', createdBy: 'PLANT-OWNER' },
+];
+
+describe('READER 128 U3 (b) / U5 probe through the real exporter', () => {
+  it('A: a planted field never reaches the document', async () => {
+    const town = ctx.born('city', 'dp-city-4');
+    const doc = await ctx.exported(town, { customTraditions: LIB });
+    const props = JSON.stringify(doc.props);
+    expect(props.includes('PLANT-FIELD')).toBe(false);
+    expect(props.includes('PLANT-OWNER')).toBe(false);
+    expect(props.includes('dmOnly')).toBe(false);
+    say('READER128 A chapter:', JSON.stringify(ctx.chapterText(doc)).slice(0, 400));
+  }, 180_000);
+
+  it('B: quotes on cards that are not rites, with the library and without (unlit and lit)', async () => {
+    const rows = [];
+    for (const [size, seed] of [['city', 'dp-city-4'], ['town', 'dp-town-47'], ['town', 'dp-town-101'], ['village', 'dp-village-3'], ['town', 'dp-town-12'], ['city', 'dp-city-9'], ['metropolis', 'dp-metropolis-2'], ['town', 'dp-town-5']]) {
+      const unlit = ctx.born(size, seed);
+      const lit = { ...unlit, traditions: ctx.deriveFoundingTraditions(unlit) };
+      for (const [kind, s] of [['unlit', unlit], ['lit', lit]]) {
+        const a = ctx.printedQuotesOf(s); const b = ctx.printedQuotesOf(s, { customTraditions: LIB });
+        const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+        const moved = [...keys].filter((k) => !k.startsWith('tradition:') && JSON.stringify(a[k]) !== JSON.stringify(b[k]));
+        const movedRites = [...keys].filter((k) => k.startsWith('tradition:') && JSON.stringify(a[k]) !== JSON.stringify(b[k]));
+        rows.push(`${seed}\t${kind}\tnon-rite cards moved ${moved.length} of ${[...keys].filter((k) => !k.startsWith('tradition:')).length}\trite cards moved ${movedRites.length}\t${moved.slice(0, 4).join(',')}`);
+      }
+    }
+    say(`READER128 B\n${rows.join('\n')}`);
+    expect(rows.length).toBe(16);
+  }, 300_000);
+
+  it('C: the frozen export follows the library at the click (edited, then deleted)', async () => {
+    const town = ctx.born('city', 'dp-city-4');
+    const before = ctx.chapterText(await ctx.exported(town, { customTraditions: [LIB[0]] }));
+    const edited = ctx.chapterText(await ctx.exported(town, { customTraditions: [{ ...LIB[0], name: 'Lantern Night (renamed after freezing)' }] }));
+    const deleted = ctx.chapterText(await ctx.exported(town, { customTraditions: [] }));
+    say('READER128 C before:', JSON.stringify(before).slice(0, 300));
+    say('READER128 C edited:', JSON.stringify(edited).slice(0, 300));
+    say('READER128 C deleted:', JSON.stringify(deleted));
+    expect(before.join(' ')).toContain('Lantern Night');
+    expect(edited.join(' ')).toContain('renamed after freezing');
+    expect(deleted).toEqual([]);
+  }, 180_000);
+
+  it('D: odd libraries do not fail the export', async () => {
+    const town = ctx.born('town', 'dp-town-47');
+    for (const lib of [undefined, null, [], {}, 'x', [null], ['x', 5], [{}], [{ id: '' }], [{ name: '' }], [{ id: 'a', name: null, motifElement: null, motifAct: null, epithet: null }], [{ id: 'b', name: 'Bad Motif', motifElement: 'not-a-motif', motifAct: 42 }]]) {
+      const doc = await ctx.exported(town, lib === undefined ? {} : { customTraditions: lib });
+      expect(doc).toBeTruthy();
+      say('READER128 D', JSON.stringify(lib), '->', JSON.stringify(doc.props.customTraditions), '| chapter:', JSON.stringify(ctx.chapterText(doc)).slice(0, 200));
+    }
+  }, 300_000);
+});

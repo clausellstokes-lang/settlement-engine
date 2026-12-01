@@ -1,0 +1,85 @@
+/** @vitest-environment jsdom */
+/**
+ * READER 128 probe (2026-12-01), U3 on the screen's surfaces, run IDENTICALLY on the base and the tip so the two can be
+ * diffed line for line: for six born towns (unlit) and their lit twins, with the DM's library absent, present, and odd:
+ *   - the Traditions tab (the owner's page), the player view (the DM's own page read as the players read it) and the
+ *     shared page (readOnly, publicDossier: the save's drawn rows), every card's text;
+ *   - the session sheet's lines;
+ *   - the dossier search's tradition hits (the calendar line each hit mounts).
+ * Each reading is one line of RD_PROBE_OUT: `<surface>\t<town>\t<lit|unlit>\t<library>\t<text>`. A READER's probe.
+ */
+import { afterEach, describe, it, expect, vi } from 'vitest';
+import { appendFileSync } from 'node:fs';
+import { render, cleanup } from '@testing-library/react';
+
+const say = (...a) => appendFileSync(process.env.RD_PROBE_OUT || '/tmp/rd-probe.out', `${a.join('\t')}\n`);
+const state = { customContent: { traditions: [] } };
+vi.mock('../../../../../../../src/store/index.js', () => {
+  const useStore = (sel) => sel(state);
+  useStore.getState = () => state; useStore.subscribe = () => () => {};
+  return { useStore, default: useStore };
+});
+vi.mock('../../../../../../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false }));
+vi.mock('../../../../../../../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }));
+vi.mock('../../../../../../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+window.matchMedia = Object.assign(vi.fn((q) => ({ media: q, matches: false, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {} })));
+
+const { default: TraditionsTab } = await import('../../../../../../../src/components/new/tabs/TraditionsTab.jsx');
+const { default: SessionMode } = await import('../../../../../../../src/components/session/SessionMode.jsx');
+const pipe = await import('../../../../../../../src/generators/generateSettlementPipeline.js');
+const dens = await import('../../../../../../../src/domain/density/densityCreateBoundary.js');
+const { withPublicProse } = await import('../../../../../../../src/domain/display/publicProse.js');
+const { composePublicProse } = await import('../../../../../../../src/components/new/publicProseCompose.js');
+const { deriveFoundingTraditions } = await import('../../../../../../../src/domain/traditions/genesis.js');
+const search = await import('../../../../../../../src/domain/dossier/dossierSearch.js');
+const { storeFor } = await import('../../../../../../../tests/components/pageCensusWalk.shared.mjs');
+await dens.loadGenerationLawPayloads();
+
+afterEach(cleanup);
+const LIB = [
+  { id: 'lantern-night', name: 'Lantern Night', motifElement: 'harvest', motifAct: 'feast' },
+  { id: 't1', name: 'The Salt Vigil', motifElement: 'tide', motifAct: 'vigil', epithet: 'kept since the first tide turned' },
+];
+const LIBS = { none: undefined, empty: [], lib: LIB, odd: [null, 'x', {}, { name: '' }, { id: 'a', name: null }, { id: 'b', name: 'Bad Motif', motifElement: 'nope', motifAct: 7 }] };
+const TOWNS = [['city', 'dp-city-4'], ['town', 'dp-town-47'], ['town', 'dp-town-101'], ['village', 'dp-village-3'], ['hamlet', 'dp-hamlet-7'], ['metropolis', 'dp-metropolis-2']];
+const cards = (c) => [...c.querySelectorAll('article')].map((a) => a.textContent.replace(/\s+/g, ' ').trim());
+const lines = (c) => (c.textContent || '').replace(/\s+/g, ' ').trim();
+
+describe('READER 128 U3 surfaces probe', () => {
+  for (const [size, seed] of TOWNS) {
+    it(`${seed}`, () => {
+      const born = pipe.generateSettlementPipeline(dens.birthConfig({ settType: size }), null, { seed, customContent: {} });
+      const unlit = withPublicProse(born, composePublicProse(born));
+      const litBorn = { ...born, traditions: deriveFoundingTraditions(born) };
+      const lit = withPublicProse(litBorn, composePublicProse(litBorn));
+      for (const [kind, town] of [['unlit', unlit], ['lit', lit]]) {
+        for (const [libName, lib] of Object.entries(LIBS)) {
+          state.customContent = lib === undefined ? undefined : { traditions: lib };
+          for (const [surface, props] of [['owner', {}], ['playerView', { playerView: true }], ['shared', { publicDossier: true }]]) {
+            let out;
+            try { const { container } = render(<TraditionsTab settlement={town} {...props} />); out = cards(container); if (!out.length) out = [lines(container)]; } catch (e) { out = [`THREW ${e?.message}`]; }
+            cleanup();
+            for (const t of out) say(`tab:${surface}`, seed, kind, libName, t);
+          }
+          let sess;
+          try {
+            Object.assign(state, { ...storeFor(town, vi.fn) }); state.customContent = lib === undefined ? undefined : { traditions: lib };
+            const { container } = render(<SessionMode settlement={town} onClose={() => {}} />);
+            const sec = container.querySelector('#sf-session-traditions');
+            sess = sec ? lines(sec) : '(no section)';
+          } catch (e) { sess = `THREW ${e?.message}`; }
+          cleanup();
+          say('session', seed, kind, libName, sess);
+          try {
+            const idx = search.enumerateDossierObjects(town, {}, { customTraditions: lib });
+            const all = Array.isArray(idx) ? idx : (idx?.objects || idx?.entries || []);
+            const hits = all.filter((h) => h && h.type === 'tradition');
+            for (const h of hits) say('search', seed, kind, libName, `${h.names?.[0]} | calendarLine=${JSON.stringify(h.meta?.calendarLine)} | window=${JSON.stringify(h.raw?.window ?? null)}`);
+            if (!hits.length) say('search', seed, kind, libName, `(no tradition hit; enumeration shape ${Array.isArray(idx) ? 'array' : Object.keys(idx || {}).join(',')})`);
+          } catch (e) { say('search', seed, kind, libName, `THREW ${e?.message}`); }
+        }
+      }
+      expect(true).toBe(true);
+    }, 300_000);
+  }
+});
