@@ -1,6 +1,6 @@
 # READER 127, THIRD SEAT: STATE (kept current at every push; hours from `date -u`)
 
-**At 20:10 UTC on 2026-12-01: WORKING on 1a9fa6b12 (no verdict yet).** Running notes: `NOTES-3.md`. Tools: `tools/third/`.
+**At 20:24 UTC on 2026-12-01: WORKING on 1a9fa6b12; leaning DOES NOT STAND on F1 (the mint's reach), not final.** Running notes: `NOTES-3.md`. Tools: `tools/third/`.
 Results: `results/third/`.
 
 ## PROVEN (CONFIRMED = executed or rendered)
@@ -12,10 +12,13 @@ Results: `results/third/`.
 - (3) Saved at the line: "Elder Priest" + "the priest" only. Rename: one word. DM role edit: tie rows keep the old word
   (the line's class). Empty seat: "Acting Elder Priestess ..." everywhere (the veto list says otherwise). Planted kept
   transfer: a man written "Elder Priestess" (as named). Pulse twin 104 weekly ticks equal.
-- (2) Archetype 0, sovereignOf 0; **crisisHolderAdmits: 72 verdicts on the 8 women differ (false -> true), latent.**
+- (2) Archetype 0, sovereignOf 0; **crisisHolderAdmits: 72 verdicts on the 8 women differ (false -> true), latent; the rare
+  masters' `masterPriest` refused to 2 of the 8; the product's rare deal re-deals on 4 and 9 of 1,000 seeds (live at birth,
+  no C/V birth moved).**
 - (5) N6 file byte-unchanged; writerReach 0 identities (line and tip); presumptionClasses one row re-keyed, code only;
   clergy proofs 496/496, 177/177, 0, fixture.
 - (4) No new reader of `gender`; arm B by sex 702, all on the named list.
 
 ## NEXT
-- The 759 towns' pages (running), the four red files, the mutants (`mutants5.json`), two builds, FINAL-3.
+- The four red files, the mutants (`mutants5.json`), two builds, FINAL-3, the report.
+- (1) pages of all 759 women holders: DONE (see NOTES-3).

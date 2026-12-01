@@ -1,0 +1,151 @@
+[
+ {
+  "town": "V/dp-village-122",
+  "name": "Gudmund Halfdarson",
+  "roleTip": "Elder Priest",
+  "rolePrev": "Elder Priest",
+  "standingTip": 0,
+  "standingPrev": 0,
+  "diff": {}
+ },
+ {
+  "town": "V/dp-village-126",
+  "name": "Eadgyth Klein",
+  "roleTip": "Elder Priestess",
+  "rolePrev": "Elder Priest",
+  "standingTip": 0,
+  "standingPrev": 0,
+  "diff": {}
+ },
+ {
+  "town": "V/dp-village-127",
+  "name": "Matrona Kamytzes",
+  "roleTip": "Elder Priestess",
+  "rolePrev": "Elder Priest",
+  "standingTip": 133,
+  "standingPrev": 134,
+  "diff": {
+   "masters": {
+    "onlyTip": [],
+    "onlyPrev": [
+     "masterPriest"
+    ]
+   }
+  }
+ },
+ {
+  "town": "V/dp-village-142",
+  "name": "Uijah Chan",
+  "roleTip": "Elder Priest",
+  "rolePrev": "Elder Priest",
+  "standingTip": 125,
+  "standingPrev": 125,
+  "diff": {}
+ },
+ {
+  "town": "V/dp-village-147",
+  "name": "Ulf Svensson",
+  "roleTip": "Elder Priest",
+  "rolePrev": "Elder Priest",
+  "standingTip": 0,
+  "standingPrev": 0,
+  "diff": {}
+ },
+ {
+  "town": "V/dp-village-148",
+  "name": "Nawal ibn Rashid",
+  "roleTip": "Elder Priestess",
+  "rolePrev": "Elder Priest",
+  "standingTip": 0,
+  "standingPrev": 0,
+  "diff": {}
+ },
+ {
+  "town": "V/dp-village-16",
+  "name": "Yanjmaa Kiyad",
+  "roleTip": "Elder Priestess",
+  "rolePrev": "Elder Priest",
+  "standingTip": 0,
+  "standingPrev": 0,
+  "diff": {}
+ },
+ {
+  "town": "V/dp-village-31",
+  "name": "Jun He",
+  "roleTip": "Elder Priestess",
+  "rolePrev": "Elder Priest",
+  "standingTip": 0,
+  "standingPrev": 0,
+  "diff": {}
+ },
+ {
+  "town": "V/dp-village-45",
+  "name": "Zdravko Golubev",
+  "roleTip": "Elder Priest",
+  "rolePrev": "Elder Priest",
+  "standingTip": 0,
+  "standingPrev": 0,
+  "diff": {}
+ },
+ {
+  "town": "V/dp-village-49",
+  "name": "Purevdulam Jalayir",
+  "roleTip": "Elder Priestess",
+  "rolePrev": "Elder Priest",
+  "standingTip": 127,
+  "standingPrev": 127,
+  "diff": {}
+ },
+ {
+  "town": "V/dp-village-5",
+  "name": "Lin Sun",
+  "roleTip": "Elder Priest",
+  "rolePrev": "Elder Priest",
+  "standingTip": 0,
+  "standingPrev": 0,
+  "diff": {}
+ },
+ {
+  "town": "V/dp-village-51",
+  "name": "Rania al-Din",
+  "roleTip": "Elder Priestess",
+  "rolePrev": "Elder Priest",
+  "standingTip": 0,
+  "standingPrev": 0,
+  "diff": {}
+ },
+ {
+  "town": "V/dp-village-65",
+  "name": "Marwan al-Din",
+  "roleTip": "Elder Priest",
+  "rolePrev": "Elder Priest",
+  "standingTip": 140,
+  "standingPrev": 140,
+  "diff": {}
+ },
+ {
+  "town": "V/dp-village-70",
+  "name": "Zenobia Julianus",
+  "roleTip": "Elder Priestess",
+  "rolePrev": "Elder Priest",
+  "standingTip": 146,
+  "standingPrev": 147,
+  "diff": {
+   "masters": {
+    "onlyTip": [],
+    "onlyPrev": [
+     "masterPriest"
+    ]
+   }
+  }
+ },
+ {
+  "town": "V/dp-village-84",
+  "name": "Pompeius Denter",
+  "roleTip": "Elder Priest",
+  "rolePrev": "Elder Priest",
+  "standingTip": 138,
+  "standingPrev": 138,
+  "diff": {}
+ }
+]

@@ -47,6 +47,14 @@ Last read: 1ef21e695 ("prev" below). The line: `lane/join-2026-11-14` at 08bbea4
 - THE TWIN, tip code on tip-born against prev-born records (only her 29 words differ): office word folded, 0 differing
   lines on every page and surface of the 15 towns; raw 488 (the word only). prev (its code, its births) against the tip,
   folded: 0.
+- The edge (read): a person's role reaches supabase/functions only as prompt text (generate-narrative/prompts.ts) and the
+  parley manifest's key name; no matcher.
+- All 759 women's towns at the tip, the pages (owner, players, shared; 694 rendered 19:45:54 to 20:15 when the run's
+  30-minute background limit stopped it; the other 65 re-run 20:16:11 to 20:22:10, exits 0 0 0 0): 0 render errors;
+  40,884 lines with her name, 7,104 with an office word (owner 2,484, players 2,269, shared 2,351): every one her stored
+  office but 5 lines of the seat form's own label ("Mayor and council · held by ...", Summary/Crisis); 0 derived forms;
+  "Elder Priestess" in no town but the 8. The players' page against the owner's: 137 lines naming her that the owner's
+  page lacks: 133 member summaries ("↳15 members · first ..."), 4 governance paragraphs whose office is hers.
 - All 759 women's towns at the tip, the surfaces (surfaces3.jsx, 4 workers, 19:42:49 to 19:44:23, exits 0 0 0 0, 0 error
   rows; oneword.mjs): 99,118 lines with her name, 10,131 with an office word: every office word beside her name is her
   stored office, but 15 lines that print the seat FORM's label ("Mayor and council, held by Gordana Vorobev", 5 towns,
@@ -90,6 +98,19 @@ Last read: 1ef21e695 ("prev" below). The line: `lane/join-2026-11-14` at 08bbea4
   roles: HEAD_WORDS }, c)`, without the rows' notRoles: blind to it. Product effect in C + V: none found (the only product
   caller, `npcGenerator.js :: generateCrimeLevel`, runs in `enrichNpcCoherence` before `rankPowers` writes the office; the
   births, the twin pages and the 104-tick pulse twin are equal). Latent.
+- **The rare masters DIFFER too, and the rare deal runs AFTER the mint (live at birth)** (rarestanding.jsx, raredeal.jsx; the
+  tip's code on the twin): `src/generators/people/rareSecrets.js :: holderAdmits` reads `cultureTrueFaceOfRole` with the
+  same letter-bounded `wordsTest`; the row `masterPriest` ("Stood high in a great temple, and keeps a small shrine here so
+  that no one asks", holder roles ['priest', 'shrine keeper']) stands for V dp-village-127 Matrona Kamytzes and V
+  dp-village-70 Zenobia Julianus as "Elder Priest" and not as "Elder Priestess" (standing rows 134 -> 133, 147 -> 146).
+  The product's `dealRareSecrets` (the deal over the FINAL cast, narrativeGenerator.js:1069, after rankPowers) over 1,000
+  seeds a pair: the deal differs on 4 (dp-village-127) and 9 (dp-village-70) seeds; she is dealt masterPriest 3 and 5
+  times as "Elder Priest", 0 as "Elder Priestess"; other rows re-deal (seed reader127-258: "Was a court wizard, and has
+  not cast a spell since the day they left" at the tip against "Once governed a city, and settles fence disputes here so
+  that no one asks"). The men holders keep it (dp-village-65 5 of 5; dp-village-84 9 of 9). C and V's own seeds: no birth
+  moved (the exact diff). The only two letter-bounded readers of a person's role in src are these two (grep).
+- Probed on the tip's code, both words alike: stressBucketOf rel|rel, roleToCategory, inferRoleArchetype religious,
+  deriveHookOrigin factionConflict, classOfRole other, holdsOffice false.
 - Other matchers on the face-key door read by pattern: crisisCast.js SYSTEM_BASE and defender/treater regexes (substring:
   "priest" matches "priestess"), rareSecrets ELDER_OFFICE (elder), factionRoles ROLE_KEY_SYNONYMS (neither word keyed),
   npcStructure relevance (includes), envoyCasting, magic, roleClass SEAT_ROLE, seatHolder SEAT_TITLES: agree by pattern.
@@ -105,6 +126,19 @@ Last read: 1ef21e695 ("prev" below). The line: `lane/join-2026-11-14` at 08bbea4
   177 cards of their face, their house standing, the town holding clergy; "the elder priestess" 0 cards (its banked
   "the elder priest" row stands); "the priestess" 140 of 140. The fixture's "Étaín Sullivan, the priestess": its own goal
   names her house of worship. "Gydja" stood at the line (127 tables no new culture's woman's clergy word).
+
+## (7) THE WORDS
+- The veto list's seven boat-master seat phrases (boatphrases.mjs): 7 of 7 exactly as printed (the old in the line's stamp,
+  the new in the tip's, the old gone).
+- §5b3 "a keeper of her empty seat would read the seat's base name": false by render ((3) above); "Acting Elder Priestess"
+  is not on the list.
+
+## (9) THREE PROBES OF THE PREDECESSORS (CONFIRMED)
+- (a) classifiers3: 60 government-name probes, 59 agree; the one is the door's known case on a lower-case input.
+- (b) arm B by sex (savedhon3): 53,538 born cards, owner != players 702, all on the named list (innkeeper 335, luxury
+  merchant 259, dairy farmer 95, monarch 12, hedge wizard 1); deans, bishops, priests 0; the line 1,855.
+- (c) the doubled office (dualhat census): 23 dual-hat cards whose face carries the office word; the seat phrase prints
+  both hats on 7 at the line (the boat-masters), 0 at 1ef21e695, 0 at the tip, both pages.
 
 ## (4) THE SEX: no new reader of `gender` in src line -> tip (results/gender-*.txt): the three direct readers of the line
   (cardDoor.js, seatKeeper.js, patronage.js) now go through `honorificSexOf`, whose fallback is the line's own read for

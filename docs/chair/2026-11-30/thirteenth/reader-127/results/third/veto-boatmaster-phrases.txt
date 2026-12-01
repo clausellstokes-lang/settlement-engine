@@ -1,0 +1,8 @@
+V/dp-hamlet-3 line old true | tip new true | tip still old false
+V/dp-hamlet-27 line old true | tip new true | tip still old false
+V/dp-hamlet-41 line old true | tip new true | tip still old false
+V/dp-hamlet-80 line old true | tip new true | tip still old false
+V/dp-hamlet-148 line old true | tip new true | tip still old false
+V/dp-village-33 line old true | tip new true | tip still old false
+V/dp-village-141 line old true | tip new true | tip still old false
+as printed: 7 of 7

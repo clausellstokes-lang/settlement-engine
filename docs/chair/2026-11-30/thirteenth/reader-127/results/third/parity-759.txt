@@ -1,0 +1,1 @@
+{"rows":759,"errors":0,"holders":759,"ownerLinesWithHerName":13994,"playersLinesWithHerName":11398,"playersLinesNotOnOwnerPage":137,"sharedLinesNotOnOwnerPage":18}

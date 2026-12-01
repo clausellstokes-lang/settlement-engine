@@ -1,0 +1,8 @@
+{"holders":759,"rows":759,"errorRows":0,"linesWithName":40884,"linesWithNameAndOffice":7104,"flagged":5,"derived":0,"herElsewhere":0}
+per surface (lines with her name and an office word): {"views":2484,"shareViews":2269,"dmShareViews":2351}
+flag kinds: {"Lord Mayor -> [\"Mayor\"]":3,"Archmage of the Senate -> [\"Mayor\"]":1,"Burgomaster -> [\"Mayor\"]":1}
+  FLAG C/dp-city-132 [views] office="Lord Mayor" found=["Mayor"] :: Summary/Crisis :: Mayor and council · held by Gordana Vorobev
+  FLAG C/dp-metropolis-108 [views] office="Lord Mayor" found=["Mayor"] :: Summary/Crisis :: Mayor and council · held by Peig Drummond
+  FLAG C/dp-metropolis-128 [views] office="Lord Mayor" found=["Mayor"] :: Summary/Crisis :: Mayor and council · held by Reiko Nakamura
+  FLAG V/dp-metropolis-87 [views] office="Archmage of the Senate" found=["Mayor"] :: Summary/Crisis :: Mayor and council · held by Cordula Brauer
+  FLAG V/dp-town-133 [views] office="Burgomaster" found=["Mayor"] :: Summary/Crisis :: Mayor and council · held by Plautilla Denter

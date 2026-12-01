@@ -1,0 +1,179 @@
+[
+ {
+  "town": "V/dp-village-122",
+  "name": "Gudmund Halfdarson",
+  "seeds": 1000,
+  "dealsDiffer": 0,
+  "herMasterPriestTip": 0,
+  "herMasterPriestPrev": 0,
+  "ex": []
+ },
+ {
+  "town": "V/dp-village-126",
+  "name": "Eadgyth Klein",
+  "seeds": 1000,
+  "dealsDiffer": 0,
+  "herMasterPriestTip": 0,
+  "herMasterPriestPrev": 0,
+  "ex": []
+ },
+ {
+  "town": "V/dp-village-127",
+  "name": "Matrona Kamytzes",
+  "seeds": 1000,
+  "dealsDiffer": 4,
+  "herMasterPriestTip": 0,
+  "herMasterPriestPrev": 3,
+  "ex": [
+   {
+    "seed": "reader127-258",
+    "d": [
+     [
+      "Matrona Kamytzes",
+      "Was a court wizard, and has not cast a spell since the day they left",
+      "Once governed a city, and settles fence disputes here so that no one asks"
+     ]
+    ]
+   },
+   {
+    "seed": "reader127-389",
+    "d": [
+     [
+      "Matrona Kamytzes",
+      "Once governed a city, and settles fence disputes here so that no one asks",
+      "Stood high in a great temple, and keeps a small shrine here so that no one asks"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "town": "V/dp-village-142",
+  "name": "Uijah Chan",
+  "seeds": 1000,
+  "dealsDiffer": 0,
+  "herMasterPriestTip": 0,
+  "herMasterPriestPrev": 0,
+  "ex": []
+ },
+ {
+  "town": "V/dp-village-147",
+  "name": "Ulf Svensson",
+  "seeds": 1000,
+  "dealsDiffer": 0,
+  "herMasterPriestTip": 0,
+  "herMasterPriestPrev": 0,
+  "ex": []
+ },
+ {
+  "town": "V/dp-village-148",
+  "name": "Nawal ibn Rashid",
+  "seeds": 1000,
+  "dealsDiffer": 0,
+  "herMasterPriestTip": 0,
+  "herMasterPriestPrev": 0,
+  "ex": []
+ },
+ {
+  "town": "V/dp-village-16",
+  "name": "Yanjmaa Kiyad",
+  "seeds": 1000,
+  "dealsDiffer": 0,
+  "herMasterPriestTip": 0,
+  "herMasterPriestPrev": 0,
+  "ex": []
+ },
+ {
+  "town": "V/dp-village-31",
+  "name": "Jun He",
+  "seeds": 1000,
+  "dealsDiffer": 0,
+  "herMasterPriestTip": 0,
+  "herMasterPriestPrev": 0,
+  "ex": []
+ },
+ {
+  "town": "V/dp-village-45",
+  "name": "Zdravko Golubev",
+  "seeds": 1000,
+  "dealsDiffer": 0,
+  "herMasterPriestTip": 0,
+  "herMasterPriestPrev": 0,
+  "ex": []
+ },
+ {
+  "town": "V/dp-village-49",
+  "name": "Purevdulam Jalayir",
+  "seeds": 1000,
+  "dealsDiffer": 0,
+  "herMasterPriestTip": 0,
+  "herMasterPriestPrev": 0,
+  "ex": []
+ },
+ {
+  "town": "V/dp-village-5",
+  "name": "Lin Sun",
+  "seeds": 1000,
+  "dealsDiffer": 0,
+  "herMasterPriestTip": 0,
+  "herMasterPriestPrev": 0,
+  "ex": []
+ },
+ {
+  "town": "V/dp-village-51",
+  "name": "Rania al-Din",
+  "seeds": 1000,
+  "dealsDiffer": 0,
+  "herMasterPriestTip": 0,
+  "herMasterPriestPrev": 0,
+  "ex": []
+ },
+ {
+  "town": "V/dp-village-65",
+  "name": "Marwan al-Din",
+  "seeds": 1000,
+  "dealsDiffer": 0,
+  "herMasterPriestTip": 5,
+  "herMasterPriestPrev": 5,
+  "ex": []
+ },
+ {
+  "town": "V/dp-village-70",
+  "name": "Zenobia Julianus",
+  "seeds": 1000,
+  "dealsDiffer": 9,
+  "herMasterPriestTip": 0,
+  "herMasterPriestPrev": 5,
+  "ex": [
+   {
+    "seed": "reader127-258",
+    "d": [
+     [
+      "Zenobia Julianus",
+      "Was a court wizard, and has not cast a spell since the day they left",
+      "Once governed a city, and settles fence disputes here so that no one asks"
+     ]
+    ]
+   },
+   {
+    "seed": "reader127-389",
+    "d": [
+     [
+      "Zenobia Julianus",
+      "Once governed a city, and settles fence disputes here so that no one asks",
+      "Stood high in a great temple, and keeps a small shrine here so that no one asks"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "town": "V/dp-village-84",
+  "name": "Pompeius Denter",
+  "seeds": 1000,
+  "dealsDiffer": 0,
+  "herMasterPriestTip": 9,
+  "herMasterPriestPrev": 9,
+  "ex": []
+ }
+]
