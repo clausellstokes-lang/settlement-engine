@@ -137,3 +137,34 @@ describe('POINT 128 U3 (b): the PDF\'s Traditions chapter in an unlit town print
     for (const c of CUSTOM) expectAbsentWithAnchor(withRites, c.name, lit.traditions[0].name, 'a lit town prints its mirror alone (the named residue (e))');
   }, 120_000);
 });
+
+/**
+ * EVERY OWNER VARIANT, ANY PHASE (READER 128's finding 6; the chair's ruling 128-S7 F6). U3 (b) printed the DM's rites
+ * only where the variant's `traditions` row is 'if-canon' AND the phase is canon: a draft export (every draft save, and a
+ * frozen draft) printed none, though the tab and the session sheet show them. RULED: every OWNER-facing variant of an unlit
+ * town prints them; a players' variant prints none. Every variant today is the owner's (variants.js says who reads each).
+ * Red at 89a265c19: 6 of the 8 (variant, phase) pairs printed no chapter. THE MUTANT: dmRitesChapterVisible gated on the
+ * phase again reds the draft pairs.
+ */
+describe('POINT 128 (128-S7 F6): an unlit town\'s DM rites print in every variant the owner reads, in any phase', () => {
+  it('C dp-city-4, unlit, the DM\'s two rites: one Traditions chapter with both, for each variant in draft and in canon', async () => {
+    const { town, exported, chaptersOf } = await setup();
+    const { PDF_VARIANTS, dmRitesChapterVisible } = await import('../../src/pdf/variants.js');
+    const pairs = [];
+    for (const variant of Object.keys(PDF_VARIANTS)) {
+      for (const phase of ['draft', 'canon']) {
+        const doc = await exported(town, { customTraditions: CUSTOM, variant, phase });
+        const chapters = chaptersOf(doc);
+        const text = collectText(chapters).join(' | ');
+        pairs.push([variant, phase, chapters.length, CUSTOM.every((c) => text.includes(c.name))]);
+      }
+    }
+    expect(pairs).toEqual(Object.keys(PDF_VARIANTS).flatMap((v) => [[v, 'draft', 1, true], [v, 'canon', 1, true]]));
+    for (const variant of Object.keys(PDF_VARIANTS)) {
+      expect(PDF_VARIANTS[variant].audience, `${variant} says who reads it`).toBe('owner');
+      expect(dmRitesChapterVisible({ variant, lit: false, dmRites: 2 })).toBe(true);
+      expect(dmRitesChapterVisible({ variant, lit: false, dmRites: 0 })).toBe(false);
+      expect(dmRitesChapterVisible({ variant, lit: true, dmRites: 2 })).toBe(false);
+    }
+  }, 240_000);
+});

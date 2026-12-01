@@ -11,6 +11,13 @@
  * inclusion map. Adding a variant = one entry here + one option in
  * ExportSheet. Adding a chapter = one row across all variants.
  *
+ * WHO READS EACH (POINT 128, the chair's ruling 128-S7 F6, 2026-12-01): every variant below is the OWNER's (the DM's
+ * export: generateSettlementPDF prints the owner's record, printRecordOf audience 'owner'), so each declares
+ * `audience: 'owner'`. In an UNLIT town (no traditions mirror) the Traditions chapter prints the DM's own authored rites in
+ * EVERY owner variant, whatever the phase (`dmRitesChapterVisible`); a lit town's chapter keeps its row's rule below. A
+ * players' variant (none today: the shared page prints no PDF, the world export's player file carries no traditions)
+ * would declare `audience: 'players'` and print none.
+ *
  * Values per chapter:
  *   true            — always include
  *   false           — never include
@@ -23,6 +30,7 @@
 
 export const PDF_VARIANTS = {
   draft_brief: {
+    audience: 'owner',
     label: 'Draft Brief',
     description: 'Quick prep doc: no timeline, no canon-only sections.',
     chapters: {
@@ -34,8 +42,8 @@ export const PDF_VARIANTS = {
       // The Faith & War chapter is canon-only AND premium/self-gated — a draft
       // brief never carries live war/faith.
       faithWar: false,
-      // The Traditions register (07B, T-5) is a live-campaign chapter (mirror-only);
-      // a draft brief carries no mirror, so it never appears here regardless.
+      // The Traditions register (07B, T-5): a LIT town's chapter is a live-campaign chapter (mirror-only), so never here;
+      // an UNLIT town's chapter of the DM's own rites prints in every owner variant (dmRitesChapterVisible, 128-S7 F6).
       traditions: false,
       tonightAtTheTable: true,
       npcQuickRef: true,
@@ -56,6 +64,7 @@ export const PDF_VARIANTS = {
   },
 
   canon_dossier: {
+    audience: 'owner',
     label: 'Canon Dossier',
     description: 'Full campaign-ready document with current state and timeline.',
     chapters: {
@@ -69,8 +78,8 @@ export const PDF_VARIANTS = {
       // the live-world slice is dormant ⇒ a peaceful / deity-free canon save is
       // byte-identical.
       faithWar: 'if-canon',
-      // THE TRADITIONS register (07B, T-5) — canon-only, self-gating on the
-      // settlement.traditions mirror (dark ⇒ no chapter ⇒ byte-identical).
+      // THE TRADITIONS register (07B, T-5) — a LIT town's chapter: canon-only, self-gating on the settlement.traditions
+      // mirror. An UNLIT town prints the DM's own rites in any phase (dmRitesChapterVisible, 128-S7 F6), or no chapter.
       traditions: 'if-canon',
       tonightAtTheTable: true,
       npcQuickRef: true,
@@ -91,6 +100,7 @@ export const PDF_VARIANTS = {
   },
 
   timeline_packet: {
+    audience: 'owner',
     label: 'Timeline Packet',
     description: 'Lean recap: cover, current state, timeline only. For reviewing what changed.',
     chapters: {
@@ -126,6 +136,7 @@ export const PDF_VARIANTS = {
   // export) the Faith & War chapter renders nothing, so it degrades gracefully
   // to the state-of-the-settlement chapters.
   campaign_state: {
+    audience: 'owner',
     label: 'Campaign State / War Room',
     description: 'The living-world snapshot: state, the war front & pantheon, and the timeline.',
     chapters: {
@@ -169,6 +180,19 @@ export function shouldInclude(rule, ctx) {
   if (rule === 'if-narrated') return !!ctx.narrated;
   if (rule === 'if-events')   return (ctx.eventCount ?? 0) > 0;
   return !!rule;
+}
+
+/**
+ * THE DM'S OWN RITES IN AN UNLIT TOWN (POINT 128 U3 (b), U5; the chair's ruling 128-S7 F6): the Traditions chapter of a
+ * town with no mirror prints the DM's authored rites (and only them) in every variant the OWNER reads, in any phase: the
+ * tab and the session sheet show them, so the owner's export does too. A variant the players read prints none. A LIT
+ * town is not this rule's: its chapter keeps the variant's `traditions` row (the mirror, canon-only).
+ * @param {{ variant?: string, lit?: boolean, dmRites?: number }} input  `dmRites`: how many rites the DM's library hands the export
+ * @returns {boolean}
+ */
+export function dmRitesChapterVisible({ variant, lit, dmRites } = {}) {
+  const spec = PDF_VARIANTS[/** @type {keyof typeof PDF_VARIANTS} */ (variant)] || PDF_VARIANTS.canon_dossier;
+  return !lit && (dmRites ?? 0) > 0 && spec.audience === 'owner';
 }
 
 /**

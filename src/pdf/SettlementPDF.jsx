@@ -46,7 +46,7 @@ import { FaithWar } from './sections/FaithWar.jsx';
 import { Traditions } from './sections/Traditions.jsx';
 import { Timeline as TimelineChapter } from './sections/Timeline.jsx';
 import { buildViewModel } from './lib/viewModel.js';
-import { PDF_VARIANTS, shouldInclude, faithChapterVisible } from './variants.js';
+import { PDF_VARIANTS, shouldInclude, faithChapterVisible, dmRitesChapterVisible } from './variants.js';
 
 export function SettlementPDF({
   settlement,
@@ -146,12 +146,12 @@ export function SettlementPDF({
   // layered causal-detail form (16-var grid + pressures). Every other variant
   // keeps the default 4-dim snapshot byte-identical.
   const stateCausalDetail = variant === 'campaign_state';
-  // THE TRADITIONS register (07B, T-5) — variant/canon gated AND self-gating on the
-  // settlement.traditions MIRROR (the FaithWar off-state precedent). A draft, or any export
-  // while the traditions layer is DARK (no mirror), ⇒ no chapter ⇒ byte-identical.
+  // THE TRADITIONS register (07B, T-5). A LIT town: variant/canon gated AND self-gating on the settlement.traditions
+  // MIRROR (the FaithWar off-state precedent). An UNLIT town (no mirror): the DM's own rites, ONLY them, in every variant
+  // the owner reads and in any phase (POINT 128 U3 (b), 128-S7 F6: variants.js :: dmRitesChapterVisible); with none, no chapter.
   const litTraditions = Array.isArray(safe.traditions) && safe.traditions.length > 0;
-  const dmRitesOnly = !litTraditions && Array.isArray(customTraditions) && customTraditions.length > 0;
-  const showTraditions = inc('traditions') && (litTraditions || dmRitesOnly);
+  const dmRitesOnly = dmRitesChapterVisible({ variant, lit: litTraditions, dmRites: Array.isArray(customTraditions) ? customTraditions.length : 0 });
+  const showTraditions = (litTraditions && inc('traditions')) || dmRitesOnly;
 
   // ToC entries — must match the chapters actually rendered below, which
   // are now variant-gated. Build by filtering against the same `inc()`
