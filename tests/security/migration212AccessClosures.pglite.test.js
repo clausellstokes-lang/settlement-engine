@@ -23,6 +23,7 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { bootHostedChain, ENVIRONMENTAL_FAILURE, migrationFiles } from './hostedDefaultHarness.js';
+import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget
 
@@ -169,7 +170,7 @@ describe("2. gallery_comments: the author's direct-update rule", () => {
     expect(r).toMatchObject({ count: 1 });
   });
   it('after 212: the rule is removed, and a direct update by the author changes no row', async () => {
-    expect(await policyNames(after.db, 'public', 'gallery_comments')).not.toContain(RULE);
+    expectPresentThenAbsent(await policyNames(before.db, 'public', 'gallery_comments'), await policyNames(after.db, 'public', 'gallery_comments'), RULE);
     const r = await as(after.db, 'authenticated', AUTHOR, `update public.gallery_comments set body = 'changed', updated_at = now() where id = '${COMMENT}'`);
     expect(r.error ?? r.count).toBe(0);
     expect(await one(after.db, `select body from public.gallery_comments where id = '${COMMENT}'`)).toEqual({ body: 'A fine town.' });
@@ -194,7 +195,7 @@ describe("3. founder_seats: the holder's direct-update rule", () => {
     expect(r).toMatchObject({ count: 1 });
   });
   it('after 212: the rule is removed, and a direct update by the holder changes no row', async () => {
-    expect(await policyNames(after.db, 'public', 'founder_seats')).not.toContain(RULE);
+    expectPresentThenAbsent(await policyNames(before.db, 'public', 'founder_seats'), await policyNames(after.db, 'public', 'founder_seats'), RULE);
     const r = await as(after.db, 'authenticated', HOLDER, "update public.founder_seats set display_name_status = 'approved'");
     expect(r.error ?? r.count).toBe(0);
     expect(await one(after.db, 'select display_name_status from public.founder_seats where seat_id = 1')).toEqual({ display_name_status: 'pending' });
