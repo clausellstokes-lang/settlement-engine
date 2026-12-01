@@ -317,3 +317,15 @@ share veil's bar (V-BAR, the import stays whole: "A"); the seed shown to no one 
   hand; and the production cut by file (three small source edits and about four test sites, by the seat's reading; no
   birth, no pin). All relayed to the owner in his chat. The seat is done. A builder is seated on the owner's word (patch
   for production, or with the line).
+- 18:24 UTC on 2026-12-01: **`TIP? 124d` 5f510d6e76b55e7b307e44be1fb61e29c2df6b40 (PERSON-RENAME 3; K12-S13 built).** The builder's figures
+  (claims until read): on the 263, after each of the four acts, the AI copy equals the record leaf for leaf: copy ≠ record
+  leaves, drop / put-back / drop then free / free: the line 1,007 / 558 / 1,499 / 1,007; 83a2faaa2 0 / 10 / 154 / 164; the
+  tip 0 / 0 / 0 / 0. Keyed goals under the new name 158 / 158 (83a2faaa2: 10 / 0). Stale after the drop 77 (the record's
+  77). Put-back byte for byte 262 (the record's). The pass is `factionRename.js :: personAiCopyPass` (the record's own
+  `applyNpcRenameToSettlement` on the copy, its shields read from the record before the rename; the copy's prose by the
+  no-id rule; tokens by id); `narrativeMutations.js`'s town and power functions byte-equal. Probe 22's three cases kept;
+  12 mutants red; births 1,800 of 1,800; first paint +914 / +556 / +327 (inside the signed +1,000); `tests/lint` the line's
+  four; the lighting census by its door. One test narrowed "with no assertion lost". Not verified by the builder: a real
+  narrative's shape; the shards. PASSED to a fresh READER 124d (`prompts/START-READER-124D-3.txt`, Opus max, on its
+  predecessor's branch) and four Sonnet shards LAND124D3 (`prompts/SHARD-LAND124D3-{k}.txt`). NOTE for 124e's merge: the
+  person's pass lives in `factionRename.js`, the power cascade's own module.
