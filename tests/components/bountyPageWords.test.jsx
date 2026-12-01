@@ -18,6 +18,6 @@ describe('the Bounty page asks for no seed', () => {
     const { container } = render(<BountyPage />);
     const text = container.textContent.replace(/\s+/g, ' ');
     expect(text).toContain('Tell us what you were looking at, and send it from the feedback button inside that town.');
-    expect(text).not.toMatch(/\bseed\b/i);
+    expect(text).not.toMatch(/\bseed\b/i);  // anchored: the decided sentence is asserted present in the same text just above
   });
 });
