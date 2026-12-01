@@ -30,7 +30,7 @@ import { forkIdentity } from '../lib/anonForkSalt.js';
 import {
   migrateConfig, applySavedConfigOf, findSaveById, saveCountBand, dayGapBand,
   canonPhaseOf, lastEditedMs, hasAiData,
-  withSettlementChanges, withFactionRenamed, withNpcRenamed,
+  withSettlementChanges, withFactionRenamed, withNpcRenamed, cosmeticRenameOf,
 } from './settlements/helpers.js';
 import { CampaignFolder } from './settlements/CampaignFolder.jsx';
 import {
@@ -503,8 +503,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     for (const mid of modifiedIds) {
       // K2-10: a person's rename takes the store's rule; 124e-7: a power's copy is a second target of the record's cascade,
       // a NEIGHBOUR's (`host`) only its keyed links
-      const power = String(mid) === String(saveId) ? {} : { host: detail.settlement.name };
-      applyCosmeticRename({ saveId: mid, oldName, newName: trimmed, kind: type === 'faction' ? 'power' : 'person', ...(type === 'faction' ? { power } : {}) });
+      applyCosmeticRename(cosmeticRenameOf(type, mid, saveId, detail.settlement.name, oldName, trimmed));
     }
   };
 

@@ -66,6 +66,19 @@ export function withFactionRenamed(save, isHost, hostName, oldName, newName) {
 }
 
 /**
+ * THE LIBRARY LANE's CALL INTO ONE SAVE's AI COPY (`aiSlice.js :: applyCosmeticRename`), for each save a rename moved. A
+ * person's names the person kind (K2-10); a power's names the POWER kind, so the copy is a second target of the record's own
+ * power cascade (point 124e, rulings 124e-2 and 124e-7), and on a NEIGHBOUR save the host's name (`power.host`), so the
+ * neighbour's copy takes only its keyed links, as its record does (124e-7 (b)).
+ * @param {'faction' | 'npc'} type @param {unknown} saveId the save moved @param {unknown} hostSaveId the save whose entity was renamed
+ * @param {string} hostName the host settlement's own name @param {string} oldName @param {string} newName
+ */
+export function cosmeticRenameOf(type, saveId, hostSaveId, hostName, oldName, newName) {
+  if (type !== 'faction') return { saveId, oldName, newName, kind: 'person' };
+  return { saveId, oldName, newName, kind: 'power', power: String(saveId) === String(hostSaveId) ? {} : { host: hostName } };
+}
+
+/**
  * Apply an NPC rename to ONE library save, through the SAME writer the store
  * lane calls (domain/factionRename.js). The host save gets the full
  * in-settlement cascade — including `factions[].members[].name`, the second home
