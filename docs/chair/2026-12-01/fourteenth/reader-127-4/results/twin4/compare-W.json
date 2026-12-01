@@ -1,0 +1,261 @@
+{
+ "towns": 77,
+ "errors": [],
+ "arms": {
+  "plain": {
+   "items": 1540,
+   "differ": 0,
+   "townsDiffer": 0,
+   "ex": []
+  },
+  "edit": {
+   "items": 7700,
+   "differ": 392,
+   "townsDiffer": 8,
+   "ex": [
+    "V/dp-village-126: 49 of 100",
+    "H/r4h-village-greek-famine: 49 of 100",
+    "H/r4h-village-greek-mass_migration: 49 of 100",
+    "H/r4h-village-mesoamerican-plague_onset: 49 of 100",
+    "H/r4h-village-mesoamerican-under_siege: 49 of 100",
+    "H/r4h-village-slavic-succession_void: 49 of 100",
+    "H/r4h-village-south_asian-under_siege: 49 of 100",
+    "H/r4h-village-steppe-monster_pressure: 49 of 100"
+   ]
+  },
+  "hist": {
+   "items": 770,
+   "differ": 0,
+   "townsDiffer": 0,
+   "ex": []
+  },
+  "rare": {
+   "items": 154000,
+   "differ": 0,
+   "townsDiffer": 0,
+   "ex": []
+  },
+  "cast": {
+   "items": 1155,
+   "differ": 0,
+   "townsDiffer": 0,
+   "ex": []
+  },
+  "chook": {
+   "items": 1155,
+   "differ": 0,
+   "townsDiffer": 0,
+   "ex": []
+  },
+  "hooks": {
+   "items": 77,
+   "differ": 0,
+   "townsDiffer": 0,
+   "ex": []
+  },
+  "io": {
+   "items": 77,
+   "differ": 0,
+   "townsDiffer": 0,
+   "ex": []
+  }
+ },
+ "editTowns": [
+  {
+   "id": "V/dp-village-126",
+   "seedsDiffer": 49,
+   "twoHoldersAtTip": 49,
+   "slotDiffers": 49,
+   "of": 100,
+   "tipEx": [
+    2,
+    "npc_druid_circle",
+    "Elder Priestess",
+    [
+     "Gregor Braun|male|Elder Priest",
+     "Eadgyth Klein|female|Elder Priestess"
+    ]
+   ],
+   "offEx": [
+    0,
+    "npc_parish_church",
+    "Elder Priest",
+    [
+     "Eadgyth Klein|female|Elder Priest"
+    ]
+   ]
+  },
+  {
+   "id": "H/r4h-village-greek-famine",
+   "seedsDiffer": 49,
+   "twoHoldersAtTip": 49,
+   "slotDiffers": 49,
+   "of": 100,
+   "tipEx": [
+    1,
+    "npc_druid_circle",
+    "Elder Priestess",
+    [
+     "Manasses Doukas|male|Elder Priest",
+     "Irene Glabas|female|Elder Priestess"
+    ]
+   ],
+   "offEx": [
+    0,
+    "npc_parish_church",
+    "Elder Priest",
+    [
+     "Irene Glabas|female|Elder Priest"
+    ]
+   ]
+  },
+  {
+   "id": "H/r4h-village-greek-mass_migration",
+   "seedsDiffer": 49,
+   "twoHoldersAtTip": 49,
+   "slotDiffers": 49,
+   "of": 100,
+   "tipEx": [
+    1,
+    "npc_druid_circle",
+    "Elder Priestess",
+    [
+     "Manasses Doukas|male|Elder Priest",
+     "Anna Dalassenos|female|Elder Priestess"
+    ]
+   ],
+   "offEx": [
+    0,
+    "npc_parish_church",
+    "Elder Priest",
+    [
+     "Anna Dalassenos|female|Elder Priest"
+    ]
+   ]
+  },
+  {
+   "id": "H/r4h-village-mesoamerican-plague_onset",
+   "seedsDiffer": 49,
+   "twoHoldersAtTip": 49,
+   "slotDiffers": 49,
+   "of": 100,
+   "tipEx": [
+    1,
+    "npc_druid_circle",
+    "Elder Priestess",
+    [
+     "Zac Hau|male|Elder Priest",
+     "Tun Ahau|female|Elder Priestess"
+    ]
+   ],
+   "offEx": [
+    0,
+    "npc_parish_church",
+    "Elder Priest",
+    [
+     "Tun Ahau|female|Elder Priest"
+    ]
+   ]
+  },
+  {
+   "id": "H/r4h-village-mesoamerican-under_siege",
+   "seedsDiffer": 49,
+   "twoHoldersAtTip": 49,
+   "slotDiffers": 49,
+   "of": 100,
+   "tipEx": [
+    1,
+    "npc_druid_circle",
+    "Elder Priestess",
+    [
+     "Zac Hau|male|Elder Priest",
+     "Yaocihuatl Koh|female|Elder Priestess"
+    ]
+   ],
+   "offEx": [
+    0,
+    "npc_parish_church",
+    "Elder Priest",
+    [
+     "Yaocihuatl Koh|female|Elder Priest"
+    ]
+   ]
+  },
+  {
+   "id": "H/r4h-village-slavic-succession_void",
+   "seedsDiffer": 49,
+   "twoHoldersAtTip": 49,
+   "slotDiffers": 49,
+   "of": 100,
+   "tipEx": [
+    1,
+    "npc_druid_circle",
+    "Elder Priestess",
+    [
+     "Lukas Bykov|male|Elder Priest",
+     "Yaroslava Korolev|female|Elder Priestess"
+    ]
+   ],
+   "offEx": [
+    0,
+    "npc_parish_church",
+    "Elder Priest",
+    [
+     "Yaroslava Korolev|female|Elder Priest"
+    ]
+   ]
+  },
+  {
+   "id": "H/r4h-village-south_asian-under_siege",
+   "seedsDiffer": 49,
+   "twoHoldersAtTip": 49,
+   "slotDiffers": 49,
+   "of": 100,
+   "tipEx": [
+    1,
+    "npc_druid_circle",
+    "Elder Priestess",
+    [
+     "Prakash Dubey|male|Elder Priest",
+     "Leela Joshi|female|Elder Priestess"
+    ]
+   ],
+   "offEx": [
+    0,
+    "npc_parish_church",
+    "Elder Priest",
+    [
+     "Leela Joshi|female|Elder Priest"
+    ]
+   ]
+  },
+  {
+   "id": "H/r4h-village-steppe-monster_pressure",
+   "seedsDiffer": 49,
+   "twoHoldersAtTip": 50,
+   "slotDiffers": 49,
+   "of": 100,
+   "tipEx": [
+    1,
+    "npc_druid_circle",
+    "Elder Priestess",
+    [
+     "Senggum Suldus|male|Elder Priest",
+     "Börte Geniges|female|Elder Priestess"
+    ]
+   ],
+   "offEx": [
+    0,
+    "npc_parish_church",
+    "Elder Priest",
+    [
+     "Börte Geniges|female|Elder Priest"
+    ]
+   ]
+  }
+ ],
+ "twoHolders": 400,
+ "editSeedsDiffer": 392,
+ "editSeeds": 7700,
+ "slotLoss": 392
+}

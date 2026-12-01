@@ -1,0 +1,261 @@
+{
+ "towns": 81,
+ "errors": [],
+ "arms": {
+  "plain": {
+   "items": 405,
+   "differ": 0,
+   "townsDiffer": 0,
+   "ex": []
+  },
+  "edit": {
+   "items": 8100,
+   "differ": 408,
+   "townsDiffer": 8,
+   "ex": [
+    "H/r4h-village-celtic-infiltrated: 51 of 100",
+    "H/r4h-village-greek-recently_betrayed: 51 of 100",
+    "H/r4h-village-greek-under_siege: 51 of 100",
+    "H/r4h-village-mesoamerican-succession_void: 51 of 100",
+    "H/r4h-village-norse-politically_fractured: 51 of 100",
+    "H/r4h-village-norse-recently_betrayed: 51 of 100",
+    "H/r4h-village-south_asian-indebted: 51 of 100",
+    "H/r4h-village-south_asian-wartime: 51 of 100"
+   ]
+  },
+  "hist": {
+   "items": 243,
+   "differ": 0,
+   "townsDiffer": 0,
+   "ex": []
+  },
+  "rare": {
+   "items": 40500,
+   "differ": 0,
+   "townsDiffer": 0,
+   "ex": []
+  },
+  "cast": {
+   "items": 1215,
+   "differ": 0,
+   "townsDiffer": 0,
+   "ex": []
+  },
+  "chook": {
+   "items": 1215,
+   "differ": 0,
+   "townsDiffer": 0,
+   "ex": []
+  },
+  "hooks": {
+   "items": 81,
+   "differ": 0,
+   "townsDiffer": 0,
+   "ex": []
+  },
+  "io": {
+   "items": 81,
+   "differ": 0,
+   "townsDiffer": 0,
+   "ex": []
+  }
+ },
+ "editTowns": [
+  {
+   "id": "H/r4h-village-celtic-infiltrated",
+   "seedsDiffer": 51,
+   "twoHoldersAtTip": 51,
+   "slotDiffers": 51,
+   "of": 100,
+   "tipEx": [
+    1,
+    "npc_druid_circle",
+    "Elder Priest",
+    [
+     "Saidhbhín O'Neill|female|Elder Priestess",
+     "Cael Sheridan|male|Elder Priest"
+    ]
+   ],
+   "offEx": [
+    0,
+    "npc_parish_church",
+    "Elder Priest",
+    [
+     "Cael Sheridan|male|Elder Priest"
+    ]
+   ]
+  },
+  {
+   "id": "H/r4h-village-greek-recently_betrayed",
+   "seedsDiffer": 51,
+   "twoHoldersAtTip": 51,
+   "slotDiffers": 51,
+   "of": 100,
+   "tipEx": [
+    1,
+    "npc_druid_circle",
+    "Elder Priest",
+    [
+     "Tyche Hexamilites|female|Elder Priestess",
+     "Pavlos Gabalas|male|Elder Priest"
+    ]
+   ],
+   "offEx": [
+    0,
+    "npc_parish_church",
+    "Elder Priest",
+    [
+     "Pavlos Gabalas|male|Elder Priest"
+    ]
+   ]
+  },
+  {
+   "id": "H/r4h-village-greek-under_siege",
+   "seedsDiffer": 51,
+   "twoHoldersAtTip": 51,
+   "slotDiffers": 51,
+   "of": 100,
+   "tipEx": [
+    1,
+    "npc_druid_circle",
+    "Elder Priest",
+    [
+     "Tyche Hexamilites|female|Elder Priestess",
+     "Kyriakos Doukas|male|Elder Priest"
+    ]
+   ],
+   "offEx": [
+    0,
+    "npc_parish_church",
+    "Elder Priest",
+    [
+     "Kyriakos Doukas|male|Elder Priest"
+    ]
+   ]
+  },
+  {
+   "id": "H/r4h-village-mesoamerican-succession_void",
+   "seedsDiffer": 51,
+   "twoHoldersAtTip": 51,
+   "slotDiffers": 51,
+   "of": 100,
+   "tipEx": [
+    1,
+    "npc_druid_circle",
+    "Elder Priest",
+    [
+     "Lakin Koh|female|Elder Priestess",
+     "Tecpatl Hau|male|Elder Priest"
+    ]
+   ],
+   "offEx": [
+    0,
+    "npc_parish_church",
+    "Elder Priest",
+    [
+     "Tecpatl Hau|male|Elder Priest"
+    ]
+   ]
+  },
+  {
+   "id": "H/r4h-village-norse-politically_fractured",
+   "seedsDiffer": 51,
+   "twoHoldersAtTip": 51,
+   "slotDiffers": 51,
+   "of": 100,
+   "tipEx": [
+    3,
+    "npc_druid_circle",
+    "Elder Priest",
+    [
+     "Göndul Ingvarsson|female|Elder Priestess",
+     "Refr Bjarnarson|male|Elder Priest"
+    ]
+   ],
+   "offEx": [
+    0,
+    "npc_parish_church",
+    "Elder Priest",
+    [
+     "Refr Bjarnarson|male|Elder Priest"
+    ]
+   ]
+  },
+  {
+   "id": "H/r4h-village-norse-recently_betrayed",
+   "seedsDiffer": 51,
+   "twoHoldersAtTip": 51,
+   "slotDiffers": 51,
+   "of": 100,
+   "tipEx": [
+    1,
+    "npc_druid_circle",
+    "Elder Priest",
+    [
+     "Göndul Ingvarsson|female|Elder Priestess",
+     "Magnus Magnusson|male|Elder Priest"
+    ]
+   ],
+   "offEx": [
+    0,
+    "npc_parish_church",
+    "Elder Priest",
+    [
+     "Magnus Magnusson|male|Elder Priest"
+    ]
+   ]
+  },
+  {
+   "id": "H/r4h-village-south_asian-indebted",
+   "seedsDiffer": 51,
+   "twoHoldersAtTip": 51,
+   "slotDiffers": 51,
+   "of": 100,
+   "tipEx": [
+    1,
+    "npc_druid_circle",
+    "Elder Priest",
+    [
+     "Bharati Jha|female|Elder Priestess",
+     "Prasad Jha|male|Elder Priest"
+    ]
+   ],
+   "offEx": [
+    0,
+    "npc_parish_church",
+    "Elder Priest",
+    [
+     "Prasad Jha|male|Elder Priest"
+    ]
+   ]
+  },
+  {
+   "id": "H/r4h-village-south_asian-wartime",
+   "seedsDiffer": 51,
+   "twoHoldersAtTip": 51,
+   "slotDiffers": 51,
+   "of": 100,
+   "tipEx": [
+    1,
+    "npc_druid_circle",
+    "Elder Priest",
+    [
+     "Bharati Jha|female|Elder Priestess",
+     "Prithvi Jha|male|Elder Priest"
+    ]
+   ],
+   "offEx": [
+    0,
+    "npc_parish_church",
+    "Elder Priest",
+    [
+     "Prithvi Jha|male|Elder Priest"
+    ]
+   ]
+  }
+ ],
+ "twoHolders": 416,
+ "editSeedsDiffer": 408,
+ "editSeeds": 8100,
+ "slotLoss": 408
+}

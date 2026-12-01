@@ -1,0 +1,567 @@
+{"file":"src/AppViews.jsx","line":133,"key":"role","origin":"member","cls":"ARG","extra":"isSupportRole","consumer":"isSupportRole(s.auth?.role)"}
+{"file":"src/components/AccountPage.jsx","line":76,"key":"role","origin":"member","cls":"ARG","extra":"isSupportRole","consumer":"isSupportRole(s.auth?.role)"}
+{"file":"src/components/AccountPage.jsx","line":189,"key":"role","origin":"member","cls":"ARG","extra":"setAuth","consumer":"useStore.getState().setAuth( result.user, result.session, result.tier, result.role, nameInput.trim(), result.isFounder, result.avatarUrl, re"}
+{"file":"src/components/AccountPage.jsx","line":228,"key":"role","origin":"member","cls":"ARG","extra":"setAuth","consumer":"useStore.getState().setAuth( next.user || auth.user, next.session || auth.session, next.tier || auth.tier, next.role || auth.role, next.displayName || auth.displayName, nex"}
+{"file":"src/components/AccountPage.jsx","line":228,"key":"role","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"next.role || auth.role"}
+{"file":"src/components/AdminPanel.jsx","line":75,"key":"role","origin":"member","cls":"ARG","extra":"isSupportRole","consumer":"isSupportRole(s.auth?.role)"}
+{"file":"src/components/ChroniclePanel.jsx","line":248,"key":"role","origin":"member","cls":"TRUTHY","extra":"","consumer":"n?.role ? ` (${n.role})` : ''"}
+{"file":"src/components/ChroniclePanel.jsx","line":248,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"` (${n.role})`"}
+{"file":"src/components/GalleryMemberVisibility.jsx","line":23,"key":"role","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"n.name || n.role"}
+{"file":"src/components/GalleryMemberVisibility.jsx","line":74,"key":"role","origin":"member","cls":"TRUTHY","extra":"","consumer":"npc.role ? <span style={{ color: SECOND, fontSize: chromeFontSize(FS.xxs, mobile) }}> · {npc.role}</span> : null"}
+{"file":"src/components/GalleryMemberVisibility.jsx","line":74,"key":"role","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{npc.role}"}
+{"file":"src/components/GenerateWizard.jsx","line":86,"key":"role","origin":"member","cls":"RETURN","extra":"","consumer":"s => s.auth.role"}
+{"file":"src/components/SettlementDetail.jsx","line":147,"key":"role","origin":"member","cls":"COPY","extra":"key npcRole","consumer":"npcRole: a.role"}
+{"file":"src/components/SettlementDetail.jsx","line":149,"key":"role","origin":"member","cls":"COPY","extra":"key partnerRole","consumer":"partnerRole: b.role"}
+{"file":"src/components/SettlementDetail.jsx","line":152,"key":"role","origin":"member","cls":"ARG","extra":"descFn","consumer":"descFn(a.name, a.role, b.name, b.role, settlementB.name)"}
+{"file":"src/components/SettlementDetail.jsx","line":152,"key":"role","origin":"member","cls":"ARG","extra":"descFn","consumer":"descFn(a.name, a.role, b.name, b.role, settlementB.name)"}
+{"file":"src/components/SettlementDetail.jsx","line":158,"key":"role","origin":"member","cls":"COPY","extra":"key npcRole","consumer":"npcRole: b.role"}
+{"file":"src/components/SettlementDetail.jsx","line":160,"key":"role","origin":"member","cls":"COPY","extra":"key partnerRole","consumer":"partnerRole: a.role"}
+{"file":"src/components/SettlementDetail.jsx","line":163,"key":"role","origin":"member","cls":"ARG","extra":"descFn","consumer":"descFn(b.name, b.role, a.name, a.role, settlementA.name)"}
+{"file":"src/components/SettlementDetail.jsx","line":163,"key":"role","origin":"member","cls":"ARG","extra":"descFn","consumer":"descFn(b.name, b.role, a.name, a.role, settlementA.name)"}
+{"file":"src/components/SettlementDetail.jsx","line":704,"key":"localRelationshipRole","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"n.displayRelationshipType||n.localRelationshipRole"}
+{"file":"src/components/SettlementsPanel.jsx","line":522,"key":"sourceRole","origin":"member","cls":"ARG","extra":"relationshipLinkMetadata","consumer":"relationshipLinkMetadata(definition, definition.sourceRole)"}
+{"file":"src/components/SettlementsPanel.jsx","line":523,"key":"sourceRole","origin":"member","cls":"REGEX","extra":"replace","consumer":"definition.sourceRole.replace"}
+{"file":"src/components/SettlementsPanel.jsx","line":531,"key":"targetRole","origin":"member","cls":"ARG","extra":"relationshipLinkMetadata","consumer":"relationshipLinkMetadata(definition, definition.targetRole)"}
+{"file":"src/components/SettlementsPanel.jsx","line":532,"key":"targetRole","origin":"member","cls":"REGEX","extra":"replace","consumer":"definition.targetRole.replace"}
+{"file":"src/components/TonightSheet.jsx","line":69,"key":"role","origin":"member","cls":"COPY","extra":"array","consumer":"[p.role, p.castLabel || why[p.why]]"}
+{"file":"src/components/account/AccountMessagesSection.jsx","line":73,"key":"senderRole","origin":"member","cls":"ARG","extra":"senderRoleLabel","consumer":"senderRoleLabel(selected.senderRole)"}
+{"file":"src/components/account/AccountProfileSection.jsx","line":42,"key":"role","origin":"destructure","via":"role@44","cls":"ARG","extra":"call","consumer":"Object.prototype.hasOwnProperty.call(ROLE_BADGES, role)"}
+{"file":"src/components/account/AccountProfileSection.jsx","line":42,"key":"role","origin":"destructure","via":"role@44","cls":"LOOKUP","extra":"index","consumer":"ROLE_BADGES[role]"}
+{"file":"src/components/account/AccountProfileSection.jsx","line":154,"key":"role","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{auth.role}"}
+{"file":"src/components/account/AccountSeatTransferPanel.jsx","line":73,"key":"role","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{aria.role}"}
+{"file":"src/components/account/useAccountSurveyorGate.js","line":24,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"auth.role === 'admin'"}
+{"file":"src/components/account/useAccountSurveyorGate.js","line":25,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"auth.role === 'developer'"}
+{"file":"src/components/account/useAccountSurveyorGate.js","line":51,"key":"role","origin":"member","cls":"RETURN","extra":"","consumer":"(s) => s.auth.role"}
+{"file":"src/components/admin/AdminUsersPanel.jsx","line":333,"key":"role","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{u.role}"}
+{"file":"src/components/admin/AdminUsersPanel.jsx","line":351,"key":"role","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{selected.role}"}
+{"file":"src/components/auth/authUI.jsx","line":292,"key":"role","origin":"destructure","via":"role@294","cls":"EQ","extra":"===","consumer":"role === 'user'"}
+{"file":"src/components/auth/authUI.jsx","line":292,"key":"role","origin":"destructure","via":"role@299","cls":"LOOKUP","extra":"index","consumer":"cfg[role]"}
+{"file":"src/components/compendium/CustomItemAttributes.jsx","line":78,"key":"defenseRole","origin":"member","cls":"TRUTHY","extra":"","consumer":"if (item.defenseRole) { chips.push({ label: `Defense · ${enumLabel(bucket, 'defenseRole', item.defenseRole)}`, color: '#8b1a1a', }); }"}
+{"file":"src/components/compendium/CustomItemAttributes.jsx","line":80,"key":"defenseRole","origin":"member","cls":"ARG","extra":"enumLabel","consumer":"enumLabel(bucket, 'defenseRole', item.defenseRole)"}
+{"file":"src/components/dossier/SettlementWorkbench.jsx","line":75,"key":"role","origin":"member","cls":"ARG","extra":"firstText","consumer":"firstText(raw.description, raw.structuralPosition, raw.title, raw.role)"}
+{"file":"src/components/edit/CardEditorDialog.jsx","line":212,"key":"familiesForRole","origin":"member","cls":"OTHER","extra":"called","consumer":"faces.familiesForRole(role)"}
+{"file":"src/components/founders/ChairDrawer.jsx","line":44,"key":"ringRole","origin":"member","via":"ring@97","cls":"TRUTHY","extra":"","consumer":"ring && ( <span style={{ fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: RING_TONE[ri"}
+{"file":"src/components/founders/ChairDrawer.jsx","line":44,"key":"ringRole","origin":"member","via":"ring@100","cls":"LOOKUP","extra":"index","consumer":"RING_TONE[ring]"}
+{"file":"src/components/founders/ChairDrawer.jsx","line":44,"key":"ringRole","origin":"member","via":"ring@102","cls":"LOOKUP","extra":"index","consumer":"RING_LABEL[ring]"}
+{"file":"src/components/founders/ChairPlate.jsx","line":40,"key":"ringRole","origin":"member","via":"ring@41","cls":"TRUTHY","extra":"","consumer":"ring ? RING_TONE[ring] : null"}
+{"file":"src/components/founders/ChairPlate.jsx","line":40,"key":"ringRole","origin":"member","via":"ring@41","cls":"LOOKUP","extra":"index","consumer":"RING_TONE[ring]"}
+{"file":"src/components/founders/ChairPlate.jsx","line":40,"key":"ringRole","origin":"member","via":"ring@42","cls":"TRUTHY","extra":"","consumer":"ring ? RING_LABEL[ring] : null"}
+{"file":"src/components/founders/ChairPlate.jsx","line":40,"key":"ringRole","origin":"member","via":"ring@42","cls":"LOOKUP","extra":"index","consumer":"RING_LABEL[ring]"}
+{"file":"src/components/gallery/GalleryCampaigns.jsx","line":70,"key":"role","origin":"member","cls":"ARG","extra":"staffUnlocksPaidFeatures","consumer":"staffUnlocksPaidFeatures(auth?.role)"}
+{"file":"src/components/gallery/GalleryDetail.jsx","line":165,"key":"role","origin":"member","cls":"ARG","extra":"staffUnlocksPaidFeatures","consumer":"staffUnlocksPaidFeatures(auth?.role)"}
+{"file":"src/components/gallery/GalleryMaps.jsx","line":36,"key":"role","origin":"member","cls":"ARG","extra":"staffUnlocksPaidFeatures","consumer":"staffUnlocksPaidFeatures(auth?.role)"}
+{"file":"src/components/generate/ClerkNote.jsx","line":28,"key":"role","origin":"destructure","via":"role@32","cls":"PRINT","extra":"jsx","consumer":"{role}"}
+{"file":"src/components/map/AddressChain.jsx","line":39,"key":"role","origin":"member","cls":"EQ","extra":"!==","consumer":"l.role !== 'settlement'"}
+{"file":"src/components/map/AddressChain.jsx","line":55,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`${level.role}-${level.entityId || i}`"}
+{"file":"src/components/map/PerspectiveStandings.jsx","line":94,"key":"receiverRole","origin":"member","cls":"COPY","extra":"ternary-branch","consumer":"String(doc.victorId) === String(observerId) ? (doc.receiverRole || 'victor') : (doc.giverRole || 'the bound party')"}
+{"file":"src/components/map/PerspectiveStandings.jsx","line":95,"key":"giverRole","origin":"member","cls":"COPY","extra":"ternary-branch","consumer":"String(doc.victorId) === String(observerId) ? (doc.receiverRole || 'victor') : (doc.giverRole || 'the bound party')"}
+{"file":"src/components/map/TravelersLayer.jsx","line":83,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"rec.role === 'retreat'"}
+{"file":"src/components/map/WorldPulseData.js","line":162,"key":"economicRole","origin":"member","cls":"TRUTHY","extra":"","consumer":"if (outcome.metadata?.economicRole) details.push(human(outcome.metadata.economicRole));"}
+{"file":"src/components/map/WorldPulseData.js","line":162,"key":"economicRole","origin":"member","cls":"ARG","extra":"human","consumer":"human(outcome.metadata.economicRole)"}
+{"file":"src/components/map/heraldWanderers.js","line":243,"key":"role","origin":"member","cls":"ARG","extra":"formerTitle","consumer":"formerTitle(String(person.role || ''))"}
+{"file":"src/components/new/SummaryTab.jsx","line":161,"key":"role","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"v.title||v.role"}
+{"file":"src/components/new/SummaryTab.jsx","line":335,"key":"role","origin":"member","cls":"TRUTHY","extra":"","consumer":"v.role&&<span style={{fontSize:chromeFontSize(FS.xxs, isMobile),color:muted,marginRight:6}}>{v.role}</span>"}
+{"file":"src/components/new/SummaryTab.jsx","line":335,"key":"role","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{v.role}"}
+{"file":"src/components/new/neighbourComponents.jsx","line":87,"key":"primaryNPCRole","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{conn.primaryNPCRole}"}
+{"file":"src/components/new/neighbourComponents.jsx","line":92,"key":"neighbourNPCRole","origin":"member","cls":"TRUTHY","extra":"","consumer":"conn.neighbourNPCRole?`${conn.neighbourNPCRole} · `:''"}
+{"file":"src/components/new/neighbourComponents.jsx","line":92,"key":"neighbourNPCRole","origin":"member","cls":"PRINT","extra":"template","consumer":"`${conn.neighbourNPCRole} · `"}
+{"file":"src/components/new/npcComponents.jsx","line":94,"key":"role","origin":"member","cls":"STRM","extra":"includes","consumer":"(npc.role||'').toLowerCase().includes"}
+{"file":"src/components/new/npcComponents.jsx","line":167,"key":"npc1Role","origin":"member","cls":"ARG","extra":"roleShown","consumer":"roleShown(rel.from, rel.npc1Role)"}
+{"file":"src/components/new/npcComponents.jsx","line":167,"key":"npc2Role","origin":"member","cls":"ARG","extra":"roleShown","consumer":"roleShown(rel.to, rel.npc2Role)"}
+{"file":"src/components/new/npcComponents.jsx","line":316,"key":"role","origin":"member","cls":"LOOKUP","extra":"includes","consumer":"NPC_ROLE_ARCHETYPES.includes(npc.role)"}
+{"file":"src/components/new/npcComponents.jsx","line":317,"key":"role","origin":"member","cls":"ARG","extra":"humanizeNpcFacet","consumer":"humanizeNpcFacet(npc.role)"}
+{"file":"src/components/new/npcComponents.jsx","line":318,"key":"role","origin":"member","cls":"COPY","extra":"ternary-branch","consumer":"NPC_ROLE_ARCHETYPES.includes(npc.role) ? humanizeNpcFacet(npc.role) : (npc.role || '')"}
+{"file":"src/components/new/npcComponents.jsx","line":320,"key":"role","origin":"member","cls":"EQ","extra":"!==","consumer":"String(roleFacet) !== String(npc.role || '')"}
+{"file":"src/components/new/tabs/CrisisTab.jsx","line":69,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: r.role"}
+{"file":"src/components/new/tabs/CrisisTab.jsx","line":77,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`${r.role}-${i}`"}
+{"file":"src/components/new/tabs/CrisisTab.jsx","line":78,"key":"role","origin":"member","cls":"LOOKUP","extra":"index","consumer":"CRISIS_ROLE_LABEL[r.role]"}
+{"file":"src/components/new/tabs/CrisisTab.jsx","line":78,"key":"role","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"CRISIS_ROLE_LABEL[r.role] || r.role"}
+{"file":"src/components/new/tabs/CrisisTab.jsx","line":80,"key":"role","origin":"member","cls":"LOOKUP","extra":"index","consumer":"CRISIS_ROLE_LABEL[r.role]"}
+{"file":"src/components/new/tabs/CrisisTab.jsx","line":80,"key":"role","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"CRISIS_ROLE_LABEL[r.role] || r.role"}
+{"file":"src/components/new/tabs/CrisisTab.jsx","line":84,"key":"role","origin":"member","cls":"LOOKUP","extra":"index","consumer":"CRISIS_ROLE_LABEL[r.role]"}
+{"file":"src/components/new/tabs/CrisisTab.jsx","line":84,"key":"role","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"CRISIS_ROLE_LABEL[r.role] || r.role"}
+{"file":"src/components/new/tabs/CrisisTab.jsx","line":129,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`${r.role}-${r.id}-${i}`"}
+{"file":"src/components/new/tabs/CrisisTab.jsx","line":129,"key":"role","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{r.role}"}
+{"file":"src/components/new/tabs/CrisisTab.jsx","line":137,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`absent-${a.role}-${i}`"}
+{"file":"src/components/new/tabs/PowerTab.jsx","line":143,"key":"role","origin":"member","cls":"TRUTHY","extra":"","consumer":"chain.npc.role ? <span style={{color:MUTED}}>{`, ${chain.npc.role}`}</span> : null"}
+{"file":"src/components/new/tabs/PowerTab.jsx","line":143,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`, ${chain.npc.role}`"}
+{"file":"src/components/new/tabs/RelationshipsTab.jsx","line":159,"key":"npcRole","origin":"member","cls":"TRUTHY","extra":"","consumer":"isr.npcRole&&<span style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.inkMag3}}>({isr.npcRole})</span>"}
+{"file":"src/components/new/tabs/RelationshipsTab.jsx","line":159,"key":"npcRole","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{isr.npcRole}"}
+{"file":"src/components/new/tabs/RelationshipsTab.jsx","line":162,"key":"partnerRole","origin":"member","cls":"TRUTHY","extra":"","consumer":"isr.partnerRole&&<span style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.inkMag3}}>({isr.partnerRole})</span>"}
+{"file":"src/components/new/tabs/RelationshipsTab.jsx","line":162,"key":"partnerRole","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{isr.partnerRole}"}
+{"file":"src/components/new/tabs/RelationshipsTab.jsx","line":193,"key":"npcRole","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{c.npcRole}"}
+{"file":"src/components/new/tabs/RelationshipsTab.jsx","line":196,"key":"partnerRole","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{c.partnerRole}"}
+{"file":"src/components/new/tabs/WarTab.jsx","line":376,"key":"receiverRole","origin":"member","cls":"PRINT","extra":"template","consumer":"`as ${doc.receiverRole || 'victor'}`"}
+{"file":"src/components/new/tabs/WarTab.jsx","line":377,"key":"giverRole","origin":"member","cls":"PRINT","extra":"template","consumer":"`as ${doc.giverRole || 'the bound party'}`"}
+{"file":"src/components/new/tabs/WarTab.jsx","line":444,"key":"role","origin":"member","cls":"LOOKUP","extra":"index","consumer":"ROLE_WORD[ours.role]"}
+{"file":"src/components/new/tabs/power/PowerStrata.jsx","line":155,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"p.role === 'ruler'"}
+{"file":"src/components/new/tabs/power/PowerStrata.jsx","line":156,"key":"role","origin":"member","cls":"ARG","extra":"powerAccent","consumer":"powerAccent(p.role)"}
+{"file":"src/components/new/tabs/power/PowerStrata.jsx","line":335,"key":"powerRole","origin":"member","cls":"EQ","extra":"===","consumer":"r.powerRole === 'ruler'"}
+{"file":"src/components/new/tabs/power/PowerStrata.jsx","line":484,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"p.role === 'ruler'"}
+{"file":"src/components/organic/samples/DossierSample.jsx","line":96,"key":"role","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{n.role}"}
+{"file":"src/components/primitives/CardVoice.jsx","line":76,"key":"role","origin":"destructure","via":"role@83","cls":"TRUTHY","extra":"","consumer":"role ? `${name}, ${role}` : name"}
+{"file":"src/components/primitives/CardVoice.jsx","line":76,"key":"role","origin":"destructure","via":"role@83","cls":"PRINT","extra":"template","consumer":"`${name}, ${role}`"}
+{"file":"src/components/session/SessionMode.jsx","line":414,"key":"role","origin":"member","cls":"TRUTHY","extra":"","consumer":"(n?.role || n?.title) && <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, marginBottom: 3 }}>{n.role || n.title}</div>"}
+{"file":"src/components/session/SessionMode.jsx","line":414,"key":"role","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{n.role || n.title}"}
+{"file":"src/components/settlement/EventComposer.jsx","line":650,"key":"role","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{r.role}"}
+{"file":"src/components/settlement/EventComposer.jsx","line":650,"key":"role","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{r.role}"}
+{"file":"src/components/settlement/EventComposer.jsx","line":650,"key":"role","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{r.role}"}
+{"file":"src/components/settlement/SuccessorPrompt.jsx","line":75,"key":"outgoingRole","origin":"member","cls":"DOOR","extra":"roleHandedTo","consumer":"roleHandedTo(pending.outgoingRole)"}
+{"file":"src/components/settlement/SuccessorPrompt.jsx","line":92,"key":"outgoingRole","origin":"member","cls":"TRUTHY","extra":"","consumer":"pending.outgoingRole ? `New ${roleHandedTo(pending.outgoingRole)}` : 'New Appointee'"}
+{"file":"src/components/settlement/SuccessorPrompt.jsx","line":92,"key":"outgoingRole","origin":"member","cls":"DOOR","extra":"roleHandedTo","consumer":"roleHandedTo(pending.outgoingRole)"}
+{"file":"src/components/settlement/SuccessorPrompt.jsx","line":95,"key":"outgoingRole","origin":"member","cls":"DOOR","extra":"roleHandedTo","consumer":"roleHandedTo(pending.outgoingRole)"}
+{"file":"src/components/settlement/SuccessorPrompt.jsx","line":145,"key":"outgoingRole","origin":"member","cls":"TRUTHY","extra":"","consumer":"pending.outgoingRole && ( <> - {pending.outgoingRole}</> )"}
+{"file":"src/components/settlement/SuccessorPrompt.jsx","line":146,"key":"outgoingRole","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{pending.outgoingRole}"}
+{"file":"src/components/settlement/SuccessorPrompt.jsx","line":168,"key":"role","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{npc.role || 'Notable figure'}"}
+{"file":"src/components/settlement/eventComposer/EventComposerLinkNeighbourField.jsx","line":54,"key":"sourceRole","origin":"member","cls":"COPY","extra":"key localRelationshipRole","consumer":"localRelationshipRole: def.sourceRole"}
+{"file":"src/components/settlement/eventComposer/applyComposerIntent.js","line":45,"key":"setRole","origin":"member","cls":"COPY","extra":"key role","consumer":"role: s.setRole"}
+{"file":"src/components/settlement/eventComposer/buildEvent.js","line":43,"key":"role","origin":"destructure","via":"role@58","cls":"TRUTHY","extra":"","consumer":"if (role) payload.role = role;"}
+{"file":"src/components/settlement/eventComposer/buildEvent.js","line":43,"key":"role","origin":"destructure","via":"role@58","cls":"OTHER","extra":"AssignmentExpression","consumer":"payload.role = role"}
+{"file":"src/components/settlement/eventComposer/buildEvent.js","line":43,"key":"role","origin":"destructure","via":"role@80","cls":"TRUTHY","extra":"","consumer":"if (role) payload.role = role;"}
+{"file":"src/components/settlement/eventComposer/buildEvent.js","line":43,"key":"role","origin":"destructure","via":"role@80","cls":"OTHER","extra":"AssignmentExpression","consumer":"payload.role = role"}
+{"file":"src/components/settlement/eventComposer/buildEvent.js","line":43,"key":"role","origin":"destructure","via":"role@88","cls":"ARG","extra":"importanceForRole","consumer":"importanceForRole(role, roleOpts)"}
+{"file":"src/components/settlement/eventComposer/buildEvent.js","line":58,"key":"role","origin":"member","cls":"WRITE","extra":"","consumer":"payload.role = role"}
+{"file":"src/components/settlement/eventComposer/buildEvent.js","line":80,"key":"role","origin":"member","cls":"WRITE","extra":"","consumer":"payload.role = role"}
+{"file":"src/components/settlement/eventComposer/editSeed.js","line":55,"key":"role","origin":"member","cls":"EQ","extra":"!=","consumer":"p.role != null"}
+{"file":"src/components/settlement/eventComposer/editSeed.js","line":55,"key":"role","origin":"member","cls":"WRITE","extra":"","consumer":"fields.role = String(p.role)"}
+{"file":"src/components/settlement/eventComposer/editSeed.js","line":55,"key":"role","origin":"member","cls":"OTHER","extra":"AssignmentExpression","consumer":"fields.role = String(p.role)"}
+{"file":"src/components/settlementDetail/SettlementDetailEditNames.jsx","line":67,"key":"role","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{npc.role}"}
+{"file":"src/components/settlements/SettlementCard.jsx","line":366,"key":"localRelationshipRole","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"n.displayRelationshipType||n.localRelationshipRole"}
+{"file":"src/components/surveyor/surveyorGate.js","line":23,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"auth.role === 'admin'"}
+{"file":"src/components/surveyor/surveyorGate.js","line":24,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"auth.role === 'developer'"}
+{"file":"src/components/surveyor/useSurveyorEntitled.js","line":43,"key":"role","origin":"member","cls":"RETURN","extra":"","consumer":"(s) => s.auth.role"}
+{"file":"src/data/holderTitleForms.js","line":72,"key":"role","origin":"member","via":"role@74","cls":"OTHER","extra":"UnaryExpression","consumer":"typeof role"}
+{"file":"src/data/holderTitleForms.js","line":72,"key":"role","origin":"member","via":"role@74","cls":"EQ","extra":"===","consumer":"role === face"}
+{"file":"src/data/holderTitleForms.js","line":72,"key":"role","origin":"member","via":"role@74","cls":"RETURN","extra":"","consumer":"return role;"}
+{"file":"src/data/holderTitleForms.js","line":72,"key":"role","origin":"member","via":"role@76","cls":"EQ","extra":"===","consumer":"forms.female === role"}
+{"file":"src/data/holderTitleForms.js","line":72,"key":"role","origin":"member","via":"role@76","cls":"EQ","extra":"===","consumer":"forms.male === role"}
+{"file":"src/data/holderTitleForms.js","line":72,"key":"role","origin":"member","via":"role@76","cls":"EQ","extra":"===","consumer":"forms.any === role"}
+{"file":"src/data/holderTitleForms.js","line":72,"key":"role","origin":"member","via":"role@76","cls":"COPY","extra":"ternary-branch","consumer":"forms && (forms.female === role || forms.male === role || forms.any === role) ? face : role"}
+{"file":"src/data/holderTitleForms.js","line":107,"key":"role","origin":"member","cls":"DOOR","extra":"officeKeyOf","consumer":"officeKeyOf(/** @type {Record<string, any> | null} */ (card && typeof card === 'object' ? card : null)?.role)"}
+{"file":"src/data/people/personMention.js","line":185,"key":"role","origin":"member","cls":"REGEX","extra":"test","consumer":"ROLE_AS_DESCRIPTION.test(p.role)"}
+{"file":"src/data/people/personMention.js","line":185,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"q.role.toLowerCase() === p.role.toLowerCase()"}
+{"file":"src/data/people/personMention.js","line":185,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"q.role.toLowerCase() === p.role.toLowerCase()"}
+{"file":"src/data/people/personMention.js","line":185,"key":"role","origin":"member","cls":"COPY","extra":"key word","consumer":"word: p.role"}
+{"file":"src/data/people/personMention.js","line":317,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: str(c?.role)"}
+{"file":"src/domain/ai/personaSlicer.js","line":100,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: entity?.role ?? npcState?.role ?? null"}
+{"file":"src/domain/ai/personaSlicer.js","line":100,"key":"role","origin":"member","cls":"COPY","extra":"logical-??-right","consumer":"entity?.role ?? npcState?.role"}
+{"file":"src/domain/briefs/roadScene.js","line":156,"key":"role","origin":"member","cls":"COPY","extra":"key posture","consumer":"posture: str(rec.role) || 'march'"}
+{"file":"src/domain/coherence/crisisCastFindings.js","line":77,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: row.role"}
+{"file":"src/domain/coherence/crisisCastFindings.js","line":78,"key":"role","origin":"member","cls":"LOOKUP","extra":"index","consumer":"counts[row.role]"}
+{"file":"src/domain/coherence/crisisCastFindings.js","line":78,"key":"role","origin":"member","cls":"LOOKUP","extra":"index","consumer":"counts[row.role]"}
+{"file":"src/domain/coherence/crisisCastFindings.js","line":80,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"row.role === 'collaborator'"}
+{"file":"src/domain/coherence/crisisCastFindings.js","line":82,"key":"role","origin":"member","cls":"LOOKUP","extra":"index","consumer":"STAKE_FOR_ROLE[row.role]"}
+{"file":"src/domain/coherence/crisisCastFindings.js","line":90,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`${row.name} ${row.role}s, but ${faction || 'no faction'} ${stake ? `${stake} by it` : 'holds no stake'} (wants ${want})`"}
+{"file":"src/domain/coherence/crisisCastFindings.js","line":97,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"r.role === a"}
+{"file":"src/domain/coherence/crisisCastFindings.js","line":98,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"r.role === b"}
+{"file":"src/domain/coherence/crisisFactFindings.js","line":231,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"r.role === 'target'"}
+{"file":"src/domain/coherence/crisisFactFindings.js","line":241,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"r.role === 'instigator'"}
+{"file":"src/domain/coherence/readerBattery.js","line":338,"key":"role","origin":"member","cls":"REGEX","extra":"test","consumer":"ENFORCEMENT_ROLE.test(str(n?.role))"}
+{"file":"src/domain/coherence/readerBattery.js","line":472,"key":"role","origin":"member","cls":"ARG","extra":"factionRoleFits","consumer":"factionRoleFits(f?.category, n?.role, { seat: seat.has(name) })"}
+{"file":"src/domain/coherence/readerBattery.js","line":474,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`${str(n.role)} (${classOfRole(str(n.role))})`"}
+{"file":"src/domain/coherence/readerBattery.js","line":474,"key":"role","origin":"member","cls":"ARG","extra":"classOfRole","consumer":"classOfRole(str(n.role))"}
+{"file":"src/domain/content/customSupplyChainActivation.js","line":793,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"node?.role === 'source'"}
+{"file":"src/domain/content/customSupplyChainActivation.js","line":794,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"node?.role === 'sink'"}
+{"file":"src/domain/content/customSupplyChainReview.js","line":122,"key":"role","origin":"member","cls":"ARG","extra":"text","consumer":"text(node?.role)"}
+{"file":"src/domain/content/reviewedSupplyChainPersistence.js","line":289,"key":"role","origin":"member","cls":"ARG","extra":"boundedText","consumer":"boundedText( node.role, `discovered.nodes[${index}].role`, )"}
+{"file":"src/domain/crisis/crisisCast.js","line":706,"key":"role","origin":"member","cls":"OTHER","extra":"member test","consumer":"base.role.test"}
+{"file":"src/domain/crisis/crisisCast.js","line":1109,"key":"role","origin":"member","cls":"ARG","extra":"contradicts","consumer":"contradicts(h.role, r.role)"}
+{"file":"src/domain/crisis/crisisCast.js","line":1109,"key":"role","origin":"member","cls":"ARG","extra":"contradicts","consumer":"contradicts(h.role, r.role)"}
+{"file":"src/domain/crisis/crisisCast.js","line":1157,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"r.role === 'face'"}
+{"file":"src/domain/crisis/crisisCast.js","line":1207,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"r.role === 'brunt'"}
+{"file":"src/domain/crisis/crisisCast.js","line":1208,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"r.role === 'lever'"}
+{"file":"src/domain/crisis/crisisCast.js","line":1225,"key":"role","origin":"member","cls":"COPY","extra":"array","consumer":"[r.role, r]"}
+{"file":"src/domain/crisis/crisisCast.js","line":1258,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`${r.role}=${r.kind}:${r.id}`"}
+{"file":"src/domain/crisis/crisisCast.js","line":1308,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: r.role"}
+{"file":"src/domain/crisis/crisisHooks.js","line":171,"key":"role","origin":"member","cls":"LOOKUP","extra":"has","consumer":"line.has(r.role)"}
+{"file":"src/domain/crisis/crisisHooks.js","line":284,"key":"role","origin":"member","cls":"LOOKUP","extra":"index","consumer":"LINE_ROLE_CLAUSE[holder.role]"}
+{"file":"src/domain/crisis/crisisHooks.js","line":285,"key":"role","origin":"member","cls":"LOOKUP","extra":"index","consumer":"LINE_ROLE_CLAUSE[holder.role]"}
+{"file":"src/domain/crisis/crisisHooks.js","line":286,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`LINE_ROLE_CLAUSE.${holder.role}`"}
+{"file":"src/domain/crisis/crisisHooks.js","line":371,"key":"role","origin":"member","cls":"RETURN","extra":"","consumer":"(row) => str(cards.find((n) => !!n && (str(n.id) || str(n.name)) === row.id)?.role)"}
+{"file":"src/domain/crisis/crisisHooks.js","line":375,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"r.role === slot.role"}
+{"file":"src/domain/crisis/crisisHooks.js","line":375,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"r.role === slot.role"}
+{"file":"src/domain/crisis/crisisPage.js","line":267,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: r.role"}
+{"file":"src/domain/crisis/crisisPage.js","line":268,"key":"role","origin":"member","cls":"LOOKUP","extra":"index","consumer":"CRISIS_ROLE_LABEL[r.role]"}
+{"file":"src/domain/crisis/crisisPage.js","line":268,"key":"role","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"CRISIS_ROLE_LABEL[r.role] || r.role"}
+{"file":"src/domain/crisis/crisisPage.js","line":276,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: a.role"}
+{"file":"src/domain/crisis/crisisPage.js","line":276,"key":"role","origin":"member","cls":"LOOKUP","extra":"index","consumer":"CRISIS_ROLE_LABEL[a.role]"}
+{"file":"src/domain/crisis/crisisPage.js","line":276,"key":"role","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"CRISIS_ROLE_LABEL[a.role] || a.role"}
+{"file":"src/domain/defense/defenseFacts.js","line":248,"key":"role","origin":"member","cls":"COPY","extra":"ternary-branch","consumer":"typeof row === 'string' ? row : String(row?.role ?? '')"}
+{"file":"src/domain/display/causeConjunctionContent.js","line":172,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: String(k.role || 'civic')"}
+{"file":"src/domain/display/causeConjunctionContent.js","line":189,"key":"role","origin":"member","cls":"LOOKUP","extra":"index","consumer":"FULL_CONTENT[k.role]"}
+{"file":"src/domain/display/causeConjunctionContent.js","line":191,"key":"role","origin":"member","cls":"LOOKUP","extra":"index","consumer":"ROLE_CONTENT[k.role]"}
+{"file":"src/domain/display/causeConjunctionContent.js","line":214,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: k.role"}
+{"file":"src/domain/display/causeConjunctionContent.js","line":222,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: k.role"}
+{"file":"src/domain/display/causeConjunctionContent.js","line":233,"key":"role","origin":"member","cls":"ARG","extra":"roleNoun","consumer":"roleNoun(k.role)"}
+{"file":"src/domain/display/causeConjunctionContent.js","line":252,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: stamp.role || 'civic'"}
+{"file":"src/domain/display/causeConjunctionContent.js","line":265,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: key.role"}
+{"file":"src/domain/display/causeLifecycleVocabulary.js","line":146,"key":"role","origin":"destructure","via":"role@155","cls":"ARG","extra":"roleNoun","consumer":"roleNoun(role)"}
+{"file":"src/domain/display/causeLifecycleVocabulary.js","line":146,"key":"role","origin":"destructure","via":"role@160","cls":"PRINT","extra":"template","consumer":"`${st}|${cc}|${role || ''}`"}
+{"file":"src/domain/display/causeLifecycleVocabulary.js","line":146,"key":"role","origin":"destructure","via":"role@161","cls":"PRINT","extra":"template","consumer":"`${st}|${cc}|${role || ''}`"}
+{"file":"src/domain/display/causeLifecycleVocabulary.js","line":146,"key":"role","origin":"destructure","via":"role@163","cls":"ARG","extra":"roleNoun","consumer":"roleNoun(role)"}
+{"file":"src/domain/display/causeLifecycleVocabulary.js","line":180,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: stamp.role"}
+{"file":"src/domain/display/causeLifecycleVocabulary.js","line":183,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: stamp.role || 'civic'"}
+{"file":"src/domain/display/causeLifecycleVocabulary.js","line":195,"key":"role","origin":"member","cls":"COPY","extra":"array","consumer":"[k.role || 'civic', k.situation || 'compromised-covert', k.causeClass || 'unknown', k.lifecycleStage || 'attributed']"}
+{"file":"src/domain/display/defenseDisplay.js","line":877,"key":"role","origin":"member","cls":"REGEX","extra":"test","consumer":"TENDS_THE_SICK.test(String(/** @type {{ role?: unknown } | null} */ (p)?.role ?? ''))"}
+{"file":"src/domain/display/forceComposition.js","line":229,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"String(record.role || '') === 'siege'"}
+{"file":"src/domain/display/governanceAccount.js","line":346,"key":"role","origin":"member","cls":"ARG","extra":"text","consumer":"text(chain.npc.role)"}
+{"file":"src/domain/display/publicSafe.js","line":269,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: npc.role"}
+{"file":"src/domain/display/publicSafe.js","line":394,"key":"npc1Role","origin":"member","cls":"OTHER","extra":"UnaryExpression","consumer":"delete out.npc1Role"}
+{"file":"src/domain/display/publicSafe.js","line":395,"key":"npc2Role","origin":"member","cls":"OTHER","extra":"UnaryExpression","consumer":"delete out.npc2Role"}
+{"file":"src/domain/display/publicSafe.js","line":627,"key":"role","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"npc.name || npc.role"}
+{"file":"src/domain/display/publicSafe.js","line":659,"key":"role","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"npc.name || npc.role"}
+{"file":"src/domain/display/stateProse/composeStateProse.js","line":398,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: options.role"}
+{"file":"src/domain/display/stateProse/composeStateProse.js","line":468,"key":"role","origin":"member","cls":"EQ","extra":"!==","consumer":"meta.role !== 'turn'"}
+{"file":"src/domain/display/stateProse/composeStateProse.js","line":509,"key":"role","origin":"member","cls":"EQ","extra":"!==","consumer":"meta.role !== 'modifier'"}
+{"file":"src/domain/display/stateProse/composeStateProse.js","line":1003,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"piece.role === 'modifier'"}
+{"file":"src/domain/display/stateProse/generalStateProse.js","line":1634,"key":"localRelationshipRole","origin":"member","cls":"ARG","extra":"text","consumer":"text(link.localRelationshipRole || link.displayRelationshipType)"}
+{"file":"src/domain/display/stateProse/warFaithStateProse.js","line":883,"key":"role","origin":"member","cls":"ARG","extra":"properFill","consumer":"properFill(faith?.reading?.seniorCleric?.role)"}
+{"file":"src/domain/display/warResolve.js","line":234,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: n?.role || n?.title || null"}
+{"file":"src/domain/display/warStatus.js","line":143,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: dep.role || 'siege'"}
+{"file":"src/domain/dossier/dossierSearch.js","line":276,"key":"role","origin":"member","cls":"COPY","extra":"array","consumer":"[ npc.title, npc.role, ...cardPowerNames(npc), cardHouseOf(npc), npc.structuralPosition, ...traits.map((t) => (t ? t.value : '')), ...(dmFieldsSearchable ? [npc.activeConstraint, asRecord(npc.goal"}
+{"file":"src/domain/dossier/dossierSearch.js","line":357,"key":"npc1Role","origin":"member","cls":"COPY","extra":"array","consumer":"[rel.typeName || tokenWords(rel.type), rel.description, rel.tension, rel.npc1Role, rel.npc2Role]"}
+{"file":"src/domain/dossier/dossierSearch.js","line":357,"key":"npc2Role","origin":"member","cls":"COPY","extra":"array","consumer":"[rel.typeName || tokenWords(rel.type), rel.description, rel.tension, rel.npc1Role, rel.npc2Role]"}
+{"file":"src/domain/dossier/dossierSearch.js","line":422,"key":"role","origin":"member","cls":"COPY","extra":"array","consumer":"[hook.text, hook.role, hook.sub]"}
+{"file":"src/domain/dossier/faithReading.js","line":264,"key":"role","origin":"member","cls":"ARG","extra":"text","consumer":"text(npc?.role)"}
+{"file":"src/domain/dossier/faithReading.js","line":435,"key":"role","origin":"member","cls":"REGEX","extra":"replace","consumer":"String(c.role || '').replace"}
+{"file":"src/domain/dossier/faithReading.js","line":478,"key":"role","origin":"member","cls":"REGEX","extra":"replace","consumer":"String(cleric?.role || '').replace"}
+{"file":"src/domain/dossier/plotHooks.js","line":530,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: npc.role || npc.title || ''"}
+{"file":"src/domain/dossier/powerStrata.js","line":189,"key":"role","origin":"member","cls":"ARG","extra":"set","consumer":"powerNames.set(entry.name, entry.role)"}
+{"file":"src/domain/dossier/seatHolder.js","line":89,"key":"role","origin":"member","cls":"ARG","extra":"text","consumer":"text(npc?.role)"}
+{"file":"src/domain/dossier/seatHolder.js","line":102,"key":"role","origin":"member","cls":"ARG","extra":"text","consumer":"text(npc?.role)"}
+{"file":"src/domain/dossier/seatHolder.js","line":131,"key":"role","origin":"member","cls":"ARG","extra":"text","consumer":"text(npc.role)"}
+{"file":"src/domain/entities/npcs.js","line":147,"key":"role","origin":"member","via":"role@148","cls":"REGEX","extra":"test","consumer":"/high priest|patriarch|matriarch|archmage|dragon|lord mayor|noble lord|baron|baroness|duke|duchess/.test(role)"}
+{"file":"src/domain/entities/npcs.js","line":147,"key":"role","origin":"member","via":"role@149","cls":"REGEX","extra":"test","consumer":"/captain|priest|guildmaster|master|magister|sheriff|warden|abbot|seneschal/.test(role)"}
+{"file":"src/domain/entities/npcs.js","line":147,"key":"role","origin":"member","via":"role@150","cls":"REGEX","extra":"test","consumer":"/lieutenant|clerk|sergeant|deputy|apprentice|councilor|merchant|smith/.test(role)"}
+{"file":"src/domain/entities/npcs.js","line":184,"key":"role","origin":"member","cls":"COPY","extra":"array","consumer":"[input.name, input.role, ...membershipPowers(input), ...(input.linkedInstitutionIds || [])]"}
+{"file":"src/domain/entities/npcs.js","line":189,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: input.role || ''"}
+{"file":"src/domain/entities/npcs.js","line":238,"key":"role","origin":"member","cls":"TRUTHY","extra":"","consumer":"npc.role ? ` (${npc.role})` : ''"}
+{"file":"src/domain/entities/npcs.js","line":238,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"` (${npc.role})`"}
+{"file":"src/domain/entities/npcs.js","line":300,"key":"role","origin":"destructure","via":"role@312","cls":"COPY","extra":"key role","consumer":"role: role || npc?.role"}
+{"file":"src/domain/entities/npcs.js","line":300,"key":"role","origin":"destructure","via":"role@340","cls":"PRINT","extra":"template","consumer":"`Popular new ${role || 'leader'} ${updated.name} is widely accepted.`"}
+{"file":"src/domain/entities/npcs.js","line":312,"key":"role","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"role || npc?.role"}
+{"file":"src/domain/events/factionResponses.js","line":427,"key":"role","origin":"member","cls":"TRUTHY","extra":"","consumer":"event.payload?.role && /captain|commander|sheriff/.test(String(event.payload.role).toLowerCase())"}
+{"file":"src/domain/events/factionResponses.js","line":427,"key":"role","origin":"member","cls":"REGEX","extra":"test","consumer":"/captain|commander|sheriff/.test(String(event.payload.role).toLowerCase())"}
+{"file":"src/domain/events/factionResponses.js","line":433,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`${name} grumbles internally. The new ${event.payload.role} is widely seen as bought, and several officers consider resigning.`"}
+{"file":"src/domain/events/factionResponses.js","line":441,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`${name} responds well to the new ${event.payload.role}. Morale lifts and recruits arrive in unexpected numbers.`"}
+{"file":"src/domain/events/mutateEntities.js","line":461,"key":"founderRole","origin":"member","cls":"COPY","extra":"key role","consumer":"role: event.payload?.founderRole || 'Head'"}
+{"file":"src/domain/events/mutateEntities.js","line":501,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: event.payload?.role"}
+{"file":"src/domain/events/mutateEntities.js","line":590,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: event.payload?.role"}
+{"file":"src/domain/events/mutateEntities.js","line":621,"key":"role","origin":"member","via":"role@625","cls":"TRUTHY","extra":"","consumer":"if (role) return String(imp.description || '').toLowerCase().includes(`(${role})`);"}
+{"file":"src/domain/events/mutateEntities.js","line":621,"key":"role","origin":"member","via":"role@625","cls":"PRINT","extra":"template","consumer":"`(${role})`"}
+{"file":"src/domain/events/registry.js","line":262,"key":"role","origin":"member","cls":"TRUTHY","extra":"","consumer":"event.payload?.role ? ` as ${event.payload.role}` : ''"}
+{"file":"src/domain/events/registry.js","line":262,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"` as ${event.payload.role}`"}
+{"file":"src/domain/events/registry.js","line":302,"key":"role","origin":"member","via":"role@304","cls":"PRINT","extra":"template","consumer":"`${labelOf(event.targetId)} took up ${role}${inst}.`"}
+{"file":"src/domain/facts/magic.js","line":79,"key":"role","origin":"member","cls":"OTHER","extra":"UnaryExpression","consumer":"typeof p?.role"}
+{"file":"src/domain/facts/magic.js","line":79,"key":"role","origin":"member","cls":"COPY","extra":"ternary-branch","consumer":"typeof p?.role === 'string' ? p.role : ''"}
+{"file":"src/domain/facts/magicSource.js","line":98,"key":"role","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"str(obj(npc).name) || str(obj(npc).role)"}
+{"file":"src/domain/facts/registeredWords.js","line":630,"key":"role","origin":"member","cls":"DOOR","extra":"titleWordKey","consumer":"titleWordKey(String(card?.role ?? ''))"}
+{"file":"src/domain/facts/registeredWords.js","line":644,"key":"role","origin":"member","cls":"OTHER","extra":"AssignmentExpression","consumer":"w.pageWithdrawn = PAGE_WITHDRAWN.role"}
+{"file":"src/domain/facts/sovereign.js","line":97,"key":"role","origin":"member","cls":"ARG","extra":"text","consumer":"text(n?.role)"}
+{"file":"src/domain/instantWorld/genesisDiplomacy.js","line":158,"key":"localRole","origin":"member","cls":"REGEX","extra":"replace","consumer":"String(input.localRole).replace"}
+{"file":"src/domain/instantWorld/genesisDiplomacy.js","line":166,"key":"localRole","origin":"member","cls":"ARG","extra":"relationshipLinkMetadata","consumer":"relationshipLinkMetadata(input.definition, input.localRole)"}
+{"file":"src/domain/instantWorld/genesisDiplomacy.js","line":344,"key":"sourceRole","origin":"member","cls":"COPY","extra":"key localRole","consumer":"localRole: definition.sourceRole"}
+{"file":"src/domain/instantWorld/genesisDiplomacy.js","line":354,"key":"targetRole","origin":"member","cls":"COPY","extra":"key localRole","consumer":"localRole: definition.targetRole"}
+{"file":"src/domain/institutions/institutionTable.js","line":396,"key":"role","origin":"member","cls":"ARG","extra":"text","consumer":"text(npc?.role)"}
+{"file":"src/domain/institutions/institutionTable.js","line":522,"key":"holderRole","origin":"member","cls":"PRINT","extra":"template","consumer":"`absent: ${OPEN_BY_LAW.holderRole}; a name-regex inference exists at npcProfile.js:341-353 and is not called here`"}
+{"file":"src/domain/magicReliance.js","line":137,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`${str(person.role)} ${str(person.title)}`"}
+{"file":"src/domain/magicReliance.js","line":150,"key":"role","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"str(asRecord(npc).name) || str(asRecord(npc).role)"}
+{"file":"src/domain/npc/livedExperienceFunnel.js","line":808,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: str(record.role)"}
+{"file":"src/domain/npc/npcBank.js","line":125,"key":"role","origin":"member","via":"r@126","cls":"OTHER","extra":"UnaryExpression","consumer":"typeof r"}
+{"file":"src/domain/npc/npcBank.js","line":125,"key":"role","origin":"member","via":"r@126","cls":"EQ","extra":"!==","consumer":"r !== ''"}
+{"file":"src/domain/npc/npcBank.js","line":125,"key":"role","origin":"member","via":"r@126","cls":"COPY","extra":"ternary-branch","consumer":"typeof r === 'string' && r !== '' ? r : null"}
+{"file":"src/domain/npc/npcOps.js","line":228,"key":"role","origin":"destructure","via":"role@230","cls":"TRUTHY","extra":"","consumer":"role && NPC_ROLE_ARCHETYPES.includes(role)"}
+{"file":"src/domain/npc/npcOps.js","line":228,"key":"role","origin":"destructure","via":"role@230","cls":"LOOKUP","extra":"includes","consumer":"NPC_ROLE_ARCHETYPES.includes(role)"}
+{"file":"src/domain/npc/npcOps.js","line":228,"key":"role","origin":"destructure","via":"role@230","cls":"COPY","extra":"ternary-branch","consumer":"(role && NPC_ROLE_ARCHETYPES.includes(role)) ? role : rng.pick(NPC_ROLE_ARCHETYPES)"}
+{"file":"src/domain/npcProfile.js","line":577,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: npc.role || null"}
+{"file":"src/domain/npcProfile.js","line":592,"key":"role","origin":"member","cls":"TRUTHY","extra":"","consumer":"npc.role ? `Known locally as ${npc.role}.` : null"}
+{"file":"src/domain/npcProfile.js","line":592,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`Known locally as ${npc.role}.`"}
+{"file":"src/domain/people/cardPowers.js","line":122,"key":"role","origin":"member","via":"role@123","cls":"TRUTHY","extra":"","consumer":"!role"}
+{"file":"src/domain/people/cardPowers.js","line":122,"key":"role","origin":"member","via":"role@124","cls":"EQ","extra":"!==","consumer":"role !== String(c.title || '').trim()"}
+{"file":"src/domain/people/cardPowers.js","line":122,"key":"role","origin":"member","via":"role@124","cls":"EQ","extra":"!==","consumer":"role !== inst.title"}
+{"file":"src/domain/people/cardPowers.js","line":122,"key":"role","origin":"member","via":"role@124","cls":"COPY","extra":"ternary-branch","consumer":"role !== String(c.title || '').trim() && role !== inst.title ? role : null"}
+{"file":"src/domain/people/cardPowers.js","line":148,"key":"role","origin":"member","via":"role@149","cls":"ARG","extra":"nameHoldsRole","consumer":"nameHoldsRole(c.name, role)"}
+{"file":"src/domain/people/cardPowers.js","line":148,"key":"role","origin":"member","via":"role@149","cls":"EQ","extra":"===","consumer":"role === title"}
+{"file":"src/domain/people/cardPowers.js","line":148,"key":"role","origin":"member","via":"role@149","cls":"COPY","extra":"ternary-branch","consumer":"nameHoldsRole(c.name, role) || (held && role === title) ? '' : role"}
+{"file":"src/domain/people/patronage.js","line":197,"key":"role","origin":"member","cls":"COPY","extra":"logical-??-right","consumer":"card.title ?? card.role"}
+{"file":"src/domain/prose/composedWalker.js","line":483,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"piece.role === 'modifier'"}
+{"file":"src/domain/prose/composedWalker.js","line":803,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"entry.role === 'modifier'"}
+{"file":"src/domain/prose/composedWalker.js","line":812,"key":"role","origin":"member","cls":"EQ","extra":"!==","consumer":"entry.role !== 'spine'"}
+{"file":"src/domain/prose/passageShapes.js","line":120,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"piece.role === 'modifier'"}
+{"file":"src/domain/prose/wiringCensus.js","line":673,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"annex.role === 'modifier'"}
+{"file":"src/domain/prose/wiringCensus.js","line":1054,"key":"role","origin":"member","cls":"EQ","extra":"!==","consumer":"(row.role || 'spine') !== 'modifier'"}
+{"file":"src/domain/prose/wiringCensus.js","line":1064,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"(row.role || 'spine') === 'modifier'"}
+{"file":"src/domain/regenerationPreservation.js","line":158,"key":"role","origin":"member","cls":"ARG","extra":"normalize","consumer":"normalize(keeper.role)"}
+{"file":"src/domain/regenerationPreservation.js","line":158,"key":"role","origin":"member","cls":"ARG","extra":"normalize","consumer":"normalize(npc?.role)"}
+{"file":"src/domain/relationships/canonicalRelationship.js","line":404,"key":"localRelationshipRole","origin":"member","via":"role@405","cls":"EQ","extra":"===","consumer":"role === 'overlord'"}
+{"file":"src/domain/relationships/canonicalRelationship.js","line":404,"key":"localRelationshipRole","origin":"member","via":"role@408","cls":"EQ","extra":"===","consumer":"role === 'vassal'"}
+{"file":"src/domain/relationships/canonicalRelationship.js","line":404,"key":"sourceRole","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"link?.localRelationshipRole || link?.sourceRole"}
+{"file":"src/domain/relationships/canonicalRelationship.js","line":446,"key":"localRelationshipRole","origin":"member","via":"role@447","cls":"LOOKUP","extra":"index","consumer":"DIRECTIONAL_ROLE_PHRASES[role]"}
+{"file":"src/domain/relationships/canonicalRelationship.js","line":459,"key":"localRelationshipRole","origin":"member","via":"role@460","cls":"EQ","extra":"===","consumer":"role === 'client'"}
+{"file":"src/domain/relationships/canonicalRelationship.js","line":459,"key":"localRelationshipRole","origin":"member","via":"role@461","cls":"EQ","extra":"===","consumer":"role === 'patron'"}
+{"file":"src/domain/relationships/canonicalRelationship.js","line":459,"key":"localRelationshipRole","origin":"member","via":"role@462","cls":"EQ","extra":"===","consumer":"role === 'vassal'"}
+{"file":"src/domain/relationships/canonicalRelationship.js","line":459,"key":"localRelationshipRole","origin":"member","via":"role@463","cls":"EQ","extra":"===","consumer":"role === 'overlord'"}
+{"file":"src/domain/relationships/neighbourBackLink.js","line":65,"key":"role","origin":"member","cls":"COPY","extra":"key npcRole","consumer":"npcRole: a.role"}
+{"file":"src/domain/relationships/neighbourBackLink.js","line":65,"key":"role","origin":"member","cls":"COPY","extra":"key partnerRole","consumer":"partnerRole: b.role"}
+{"file":"src/domain/relationships/neighbourBackLink.js","line":65,"key":"role","origin":"member","cls":"ARG","extra":"descFn","consumer":"descFn(a.name, a.role, b.name, b.role, settlementB.name)"}
+{"file":"src/domain/relationships/neighbourBackLink.js","line":65,"key":"role","origin":"member","cls":"ARG","extra":"descFn","consumer":"descFn(a.name, a.role, b.name, b.role, settlementB.name)"}
+{"file":"src/domain/relationships/neighbourBackLink.js","line":66,"key":"role","origin":"member","cls":"COPY","extra":"key npcRole","consumer":"npcRole: b.role"}
+{"file":"src/domain/relationships/neighbourBackLink.js","line":66,"key":"role","origin":"member","cls":"COPY","extra":"key partnerRole","consumer":"partnerRole: a.role"}
+{"file":"src/domain/relationships/neighbourBackLink.js","line":66,"key":"role","origin":"member","cls":"ARG","extra":"descFn","consumer":"descFn(b.name, b.role, a.name, a.role, settlementA.name)"}
+{"file":"src/domain/relationships/neighbourBackLink.js","line":66,"key":"role","origin":"member","cls":"ARG","extra":"descFn","consumer":"descFn(b.name, b.role, a.name, a.role, settlementA.name)"}
+{"file":"src/domain/relationships/neighbourBackLink.js","line":120,"key":"sourceRole","origin":"member","cls":"ARG","extra":"relationshipLinkMetadata","consumer":"relationshipLinkMetadata(definition, roles.sourceRole)"}
+{"file":"src/domain/relationships/neighbourBackLink.js","line":121,"key":"sourceRole","origin":"member","cls":"REGEX","extra":"replace","consumer":"roles.sourceRole.replace"}
+{"file":"src/domain/relationships/neighbourBackLink.js","line":127,"key":"targetRole","origin":"member","cls":"ARG","extra":"relationshipLinkMetadata","consumer":"relationshipLinkMetadata(definition, roles.targetRole)"}
+{"file":"src/domain/relationships/neighbourBackLink.js","line":134,"key":"sourceRole","origin":"member","cls":"REGEX","extra":"replace","consumer":"roles.sourceRole.replace"}
+{"file":"src/domain/roles/roleCatalog.js","line":84,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"r.role.toLowerCase() === String(roleLabel).toLowerCase()"}
+{"file":"src/domain/roles/roleClass.js","line":65,"key":"role","origin":"member","cls":"RETURN","extra":"","consumer":"(r) => r.role"}
+{"file":"src/domain/roles/roleClass.js","line":69,"key":"role","origin":"member","cls":"COPY","extra":"ternary-branch","consumer":"typeof r === 'string' ? r : str(r?.role)"}
+{"file":"src/domain/roles/roleClass.js","line":142,"key":"role","origin":"member","cls":"ARG","extra":"classOfRole","consumer":"classOfRole(a.role)"}
+{"file":"src/domain/roles/roleClass.js","line":142,"key":"role","origin":"member","cls":"ARG","extra":"classOfRole","consumer":"classOfRole(b.role)"}
+{"file":"src/domain/roles/roleClass.js","line":143,"key":"role","origin":"member","cls":"ARG","extra":"holdsOffice","consumer":"holdsOffice(a.role)"}
+{"file":"src/domain/roles/roleClass.js","line":143,"key":"role","origin":"member","cls":"ARG","extra":"holdsOffice","consumer":"holdsOffice(b.role)"}
+{"file":"src/domain/roles/roleClass.js","line":158,"key":"role","origin":"member","cls":"REGEX","extra":"test","consumer":"SEAT_ROLE.test(a.role)"}
+{"file":"src/domain/roles/roleClass.js","line":158,"key":"role","origin":"member","cls":"REGEX","extra":"test","consumer":"SEAT_ROLE.test(b.role)"}
+{"file":"src/domain/rulingPower.js","line":738,"key":"role","origin":"member","cls":"EQ","extra":"!==","consumer":"worn[0].role !== worn[0].title"}
+{"file":"src/domain/rulingPower.js","line":738,"key":"role","origin":"member","cls":"COPY","extra":"ternary-branch","consumer":"worn.length && worn[0].title && worn[0].role !== worn[0].title ? worn[0].role : null"}
+{"file":"src/domain/settlementMigrations.js","line":176,"key":"densityRungRole","origin":"member","cls":"WRITE","extra":"","consumer":"report.deleted.densityRungRole += 1"}
+{"file":"src/domain/spatial/armyTransit.js","line":331,"key":"role","origin":"member","via":"role@341","cls":"LOOKUP","extra":"has","consumer":"KNOWN_ROLES.has(role)"}
+{"file":"src/domain/spatial/armyTransit.js","line":331,"key":"role","origin":"member","via":"role@341","cls":"COPY","extra":"ternary-branch","consumer":"KNOWN_ROLES.has(role) ? role : ARMY_ROLES.MARCH"}
+{"file":"src/domain/spatial/navalLayer.js","line":225,"key":"role","origin":"member","cls":"EQ","extra":"!==","consumer":"base.role !== ARMY_ROLES.CONVOY"}
+{"file":"src/domain/spatial/navalLayer.js","line":225,"key":"role","origin":"member","cls":"EQ","extra":"!==","consumer":"base.role !== ARMY_ROLES.BLOCKADE"}
+{"file":"src/domain/spatial/navalLayer.js","line":338,"key":"role","origin":"member","cls":"EQ","extra":"!==","consumer":"nr.role !== ARMY_ROLES.CONVOY"}
+{"file":"src/domain/spatial/navalLayer.js","line":503,"key":"role","origin":"member","cls":"EQ","extra":"!==","consumer":"rec.role !== ARMY_ROLES.BLOCKADE"}
+{"file":"src/domain/summary/settlementQuickGuide.js","line":1180,"key":"role","origin":"member","cls":"ARG","extra":"cleanText","consumer":"cleanText(npc.role || npc.title)"}
+{"file":"src/domain/summary/tonightAtTheTable.js","line":130,"key":"role","origin":"member","via":"role@135","cls":"COPY","extra":"ternary-branch","consumer":"want ? `wants: ${want}` : (role || 'major NPC')"}
+{"file":"src/domain/summary/tonightAtTheTable.js","line":130,"key":"role","origin":"member","via":"role@139","cls":"PRINT","extra":"template","consumer":"`${role}${role && trait ? ' · ' : ''}${trait}`"}
+{"file":"src/domain/summary/tonightAtTheTable.js","line":130,"key":"role","origin":"member","via":"role@139","cls":"TRUTHY","extra":"","consumer":"role && trait"}
+{"file":"src/domain/summary/tonightAtTheTable.js","line":151,"key":"role","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"hook.source || hook.role"}
+{"file":"src/domain/summary/tonightSheet.js","line":394,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"r.role === role"}
+{"file":"src/domain/summary/tonightSheet.js","line":426,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"p.role === 'brunt'"}
+{"file":"src/domain/summary/tonightSheet.js","line":432,"key":"role","origin":"member","cls":"LOOKUP","extra":"index","consumer":"(LINE_ROLE_CLAUSE)[p.role]"}
+{"file":"src/domain/summary/tonightSheet.js","line":552,"key":"role","origin":"member","cls":"COPY","extra":"ternary-branch","consumer":"emptySeatKeeper && emptySeatForm && emptySeatKeeper.id && emptySeatKeeper.id === npc.id ? emptySeatForm : clean(npc.role || npc.title)"}
+{"file":"src/domain/summary/tonightSheet.js","line":573,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"r.role === 'target'"}
+{"file":"src/domain/summary/tonightSheet.js","line":591,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"r.role === role"}
+{"file":"src/domain/townCartography/cartographyBuildings.js","line":576,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"row.role === 'dwelling'"}
+{"file":"src/domain/townMap/arch/emitter.js","line":167,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: term.role"}
+{"file":"src/domain/townMap/arch/emitter.js","line":171,"key":"role","origin":"member","cls":"LOOKUP","extra":"index","consumer":"ROLE_INDEX[r.role]"}
+{"file":"src/domain/townMap/arch/interpreter.js","line":141,"key":"materialRole","origin":"member","cls":"ARG","extra":"assertRole","consumer":"assertRole(ax.attrs.materialRole)"}
+{"file":"src/domain/townMap/arch/occlusionIndex.js","line":107,"key":"role","origin":"member","cls":"LOOKUP","extra":"get","consumer":"byRoleMap.get(t.role)"}
+{"file":"src/domain/townMap/arch/occlusionIndex.js","line":107,"key":"role","origin":"member","cls":"ARG","extra":"set","consumer":"byRoleMap.set(t.role, rl)"}
+{"file":"src/domain/townMap/arch/ops.js","line":95,"key":"materialRole","origin":"member","cls":"TRUTHY","extra":"","consumer":"patch && patch.materialRole"}
+{"file":"src/domain/townMap/arch/ops.js","line":95,"key":"materialRole","origin":"member","cls":"ARG","extra":"assertRole","consumer":"assertRole(patch.materialRole)"}
+{"file":"src/domain/townMap/arch/ops.js","line":95,"key":"materialRole","origin":"member","cls":"COPY","extra":"ternary-branch","consumer":"patch && patch.materialRole ? assertRole(patch.materialRole) : a.materialRole"}
+{"file":"src/domain/townMap/arch/ops.js","line":152,"key":"role","origin":"member","cls":"COPY","extra":"key materialRole","consumer":"materialRole: p.role"}
+{"file":"src/domain/townMap/arch/ops.js","line":177,"key":"role","origin":"member","cls":"COPY","extra":"key materialRole","consumer":"materialRole: args.role"}
+{"file":"src/domain/townMap/arch/ops.js","line":190,"key":"role","origin":"member","cls":"COPY","extra":"key materialRole","consumer":"materialRole: args.role"}
+{"file":"src/domain/townMap/arch/ops.js","line":204,"key":"role","origin":"member","cls":"COPY","extra":"key materialRole","consumer":"materialRole: args.role"}
+{"file":"src/domain/townMap/arch/ops.js","line":217,"key":"role","origin":"member","cls":"COPY","extra":"key materialRole","consumer":"materialRole: args.role"}
+{"file":"src/domain/townMap/arch/ops.js","line":227,"key":"role","origin":"member","cls":"COPY","extra":"key materialRole","consumer":"materialRole: args.role"}
+{"file":"src/domain/townMap/arch/ops.js","line":241,"key":"role","origin":"member","cls":"COPY","extra":"key materialRole","consumer":"materialRole: spec.role"}
+{"file":"src/domain/townMap/arch/ops.js","line":252,"key":"role","origin":"member","cls":"ARG","extra":"assertRole","consumer":"assertRole(args.role || shape.attrs.materialRole)"}
+{"file":"src/domain/townMap/arch/ops.js","line":252,"key":"materialRole","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"args.role || shape.attrs.materialRole"}
+{"file":"src/domain/townMap/arch/ops.js","line":281,"key":"role","origin":"member","cls":"ARG","extra":"assertRole","consumer":"assertRole(args.role || shape.attrs.materialRole)"}
+{"file":"src/domain/townMap/arch/ops.js","line":281,"key":"materialRole","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"args.role || shape.attrs.materialRole"}
+{"file":"src/domain/townMap/arch/ops.js","line":296,"key":"role","origin":"member","cls":"ARG","extra":"assertRole","consumer":"assertRole(args.role || shape.attrs.materialRole)"}
+{"file":"src/domain/townMap/arch/ops.js","line":296,"key":"materialRole","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"args.role || shape.attrs.materialRole"}
+{"file":"src/domain/townMap/arch/ops.js","line":315,"key":"role","origin":"member","cls":"ARG","extra":"asset","consumer":"asset(b, args.role || shape.attrs.materialRole)"}
+{"file":"src/domain/townMap/arch/ops.js","line":315,"key":"materialRole","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"args.role || shape.attrs.materialRole"}
+{"file":"src/domain/townMap/arch/ops.js","line":332,"key":"role","origin":"member","cls":"COPY","extra":"key materialRole","consumer":"materialRole: chosen.role"}
+{"file":"src/domain/townMap/arch/plate.js","line":132,"key":"triRole","origin":"member","cls":"OTHER","extra":"member null","consumer":"mesh.triRole[t / 3]"}
+{"file":"src/domain/townMap/arch/spike.js","line":103,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"r.role === 'glass'"}
+{"file":"src/domain/townMap/arch/spike.js","line":105,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"r.role === 'stone'"}
+{"file":"src/domain/townMap/arch/spike.js","line":148,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"r.role === 'glass'"}
+{"file":"src/domain/townMap/arch/spike.js","line":155,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"r.role === 'bar'"}
+{"file":"src/domain/townMap/arch/spike.js","line":201,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"r.role === 'bar'"}
+{"file":"src/domain/townScene/cartographyContract.js","line":579,"key":"role","origin":"member","cls":"ARG","extra":"requireMember","consumer":"requireMember(building.role, TOWN_CARTOGRAPHY_BUILDING_ROLES, `${at}.role`, errors)"}
+{"file":"src/domain/townScene/cartographyContract.js","line":587,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"building.role === 'institution'"}
+{"file":"src/domain/townScene/manifestRecordValidation.js","line":526,"key":"colorRole","origin":"member","cls":"ARG","extra":"requireString","consumer":"requireString(material.colorRole, `${path}.colorRole`, errors)"}
+{"file":"src/domain/townScene/sceneExportMesh.js","line":111,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"candidate.role === range.role"}
+{"file":"src/domain/townScene/sceneExportMesh.js","line":111,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"candidate.role === range.role"}
+{"file":"src/domain/townScene/sceneExportPalette.js","line":147,"key":"colorRole","origin":"member","via":"colorRole@157","cls":"ALIAS","extra":"paletteRole","consumer":""}
+{"file":"src/domain/townScene/sceneExportPalette.js","line":147,"key":"colorRole","origin":"member","via":"colorRole@161","cls":"LOOKUP","extra":"index","consumer":"TOWN_SCENE_EXPORT_ALBEDO[colorRole]"}
+{"file":"src/domain/townScene/sceneExportPalette.js","line":147,"key":"colorRole","origin":"member","via":"colorRole@175","cls":"COPY","extra":"key colorRole","consumer":"colorRole: colorRole || materialId"}
+{"file":"src/domain/townScene/sceneExportPalette.js","line":147,"key":"colorRole","origin":"member","via":"colorRole@179","cls":"EQ","extra":"===","consumer":"colorRole === 'water'"}
+{"file":"src/domain/townScene/sceneExportPalette.js","line":147,"key":"colorRole","origin":"member","via":"colorRole@180","cls":"ARG","extra":"presentationClassFor","consumer":"presentationClassFor(materialId, definition, colorRole)"}
+{"file":"src/domain/townScene/sceneGeometryMesh.js","line":86,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"last.role === role"}
+{"file":"src/domain/townScene/sceneGlbExport.js","line":84,"key":"colorRole","origin":"member","cls":"COPY","extra":"key colorRole","consumer":"colorRole: definition.colorRole"}
+{"file":"src/domain/townScene/sceneMetadata.js","line":367,"key":"colorRole","origin":"member","cls":"COPY","extra":"key colorRole","consumer":"colorRole: definition.colorRole"}
+{"file":"src/domain/voices/cardsOf.js","line":123,"key":"crisisRole","origin":"member","cls":"RETURN","extra":"","consumer":"(/** @type {{ crisisRole: boolean, marked: boolean }} */ i) => i.crisisRole || i.marked"}
+{"file":"src/domain/voices/cardsOf.js","line":207,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"p.role === 'ruler'"}
+{"file":"src/domain/voices/cardsOf.js","line":260,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"r.role === 'instigator'"}
+{"file":"src/domain/voices/cardsOf.js","line":264,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"r.role === 'instigator'"}
+{"file":"src/domain/voices/cardsOf.js","line":308,"key":"powerRole","origin":"member","cls":"EQ","extra":"===","consumer":"r.powerRole === 'ruler'"}
+{"file":"src/domain/voices/cardsOf.js","line":328,"key":"powerRole","origin":"member","cls":"EQ","extra":"===","consumer":"r.powerRole === 'contender'"}
+{"file":"src/domain/voices/voicePlan.js","line":150,"key":"role","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"str(npc.title) || str(npc.role)"}
+{"file":"src/domain/voices/voicePlan.js","line":260,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: q.speaker.role"}
+{"file":"src/domain/worldPulse/applyWorldPulseRelationshipGraph.js","line":197,"key":"sourceRole","origin":"member","via":"role@208","cls":"EQ","extra":"===","consumer":"link.localRelationshipRole === role"}
+{"file":"src/domain/worldPulse/applyWorldPulseRelationshipGraph.js","line":197,"key":"sourceRole","origin":"member","via":"role@209","cls":"EQ","extra":"===","consumer":"link.displayRelationshipType === role"}
+{"file":"src/domain/worldPulse/applyWorldPulseRelationshipGraph.js","line":197,"key":"sourceRole","origin":"member","via":"role@217","cls":"COPY","extra":"key localRelationshipRole","consumer":"localRelationshipRole: role"}
+{"file":"src/domain/worldPulse/applyWorldPulseRelationshipGraph.js","line":197,"key":"sourceRole","origin":"member","via":"role@218","cls":"COPY","extra":"key displayRelationshipType","consumer":"displayRelationshipType: role"}
+{"file":"src/domain/worldPulse/applyWorldPulseRelationshipGraph.js","line":208,"key":"localRelationshipRole","origin":"member","cls":"EQ","extra":"===","consumer":"link.localRelationshipRole === role"}
+{"file":"src/domain/worldPulse/armyTransitKernel.js","line":549,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"a.role === ARMY_ROLES.RETREAT"}
+{"file":"src/domain/worldPulse/armyTransitKernel.js","line":549,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"b.role === ARMY_ROLES.RETREAT"}
+{"file":"src/domain/worldPulse/causeLifecycle.js","line":279,"key":"role","origin":"destructure","via":"role@284","cls":"COPY","extra":"key role","consumer":"role"}
+{"file":"src/domain/worldPulse/causeLifecycle.js","line":279,"key":"role","origin":"destructure","via":"role@293","cls":"COPY","extra":"key role","consumer":"role: role || 'civic'"}
+{"file":"src/domain/worldPulse/causeLifecycle.js","line":625,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: rec.role"}
+{"file":"src/domain/worldPulse/envoyCasting.js","line":95,"key":"role","origin":"member","cls":"ARG","extra":"text","consumer":"text(npc.role || npc.title)"}
+{"file":"src/domain/worldPulse/envoyCasting.js","line":224,"key":"role","origin":"member","via":"role@225","cls":"REGEX","extra":"test","consumer":"/envoy|legate|diplomat|ambassador|chancellor|steward|council|ruler|mayor|lord|lady/.test(role)"}
+{"file":"src/domain/worldPulse/eventProse.js","line":263,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`It is the kind of move ${x.role} makes.`"}
+{"file":"src/domain/worldPulse/eventProse.js","line":264,"key":"role","origin":"member","cls":"ARG","extra":"capitalize","consumer":"capitalize(x.role)"}
+{"file":"src/domain/worldPulse/eventProse.js","line":265,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`${x.name} acts as ${x.role} would.`"}
+{"file":"src/domain/worldPulse/eventProse.js","line":266,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`This is how ${x.role} answers trouble.`"}
+{"file":"src/domain/worldPulse/magicFormsPractitioner.js","line":128,"key":"role","origin":"member","cls":"COPY","extra":"key name","consumer":"name: String(person.role || '')"}
+{"file":"src/domain/worldPulse/momentum.js","line":325,"key":"role","origin":"member","cls":"EQ","extra":"!==","consumer":"String(rec.role) !== ARMY_ROLES.BLOCKADE"}
+{"file":"src/domain/worldPulse/momentum.js","line":341,"key":"role","origin":"member","via":"role@348","cls":"OTHER","extra":"UnaryExpression","consumer":"void role"}
+{"file":"src/domain/worldPulse/navalKernel.js","line":303,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"rec.role === ARMY_ROLES.CONVOY"}
+{"file":"src/domain/worldPulse/navalKernel.js","line":318,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"rec.role === ARMY_ROLES.BLOCKADE"}
+{"file":"src/domain/worldPulse/navalKernel.js","line":466,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"loser.role === ARMY_ROLES.CONVOY"}
+{"file":"src/domain/worldPulse/npcAgency.js","line":285,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`${npc.name || ''} ${npc.label || ''} ${npc.role || ''} ${npc.title || ''} ${npc.description || ''}`"}
+{"file":"src/domain/worldPulse/npcCirculation.js","line":676,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: npc.role"}
+{"file":"src/domain/worldPulse/npcLedger.js","line":235,"key":"role","origin":"member","cls":"ARG","extra":"text","consumer":"text(r.role)"}
+{"file":"src/domain/worldPulse/npcLedger.js","line":654,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: r.role"}
+{"file":"src/domain/worldPulse/npcLedgerProjection.js","line":133,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: String(identity.role || '')"}
+{"file":"src/domain/worldPulse/npcVerdictApply.js","line":535,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: record.role"}
+{"file":"src/domain/worldPulse/peaceTermsCarriedSheet.js","line":125,"key":"role","origin":"member","cls":"EQ","extra":"!==","consumer":"proposerValuation.role !== 'proposer'"}
+{"file":"src/domain/worldPulse/peaceTermsCarriedSheet.js","line":125,"key":"role","origin":"member","cls":"EQ","extra":"!==","consumer":"responderValuation.role !== 'responder'"}
+{"file":"src/domain/worldPulse/peaceTermsCarriedSheet.js","line":185,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"row.role === 'proposer'"}
+{"file":"src/domain/worldPulse/peaceTermsCarriedSheet.js","line":185,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"row.role === 'responder'"}
+{"file":"src/domain/worldPulse/peaceTermsCarriedSheet.js","line":185,"key":"role","origin":"member","cls":"COPY","extra":"ternary-branch","consumer":"row.role === 'proposer' || row.role === 'responder' ? row.role : ''"}
+{"file":"src/domain/worldPulse/pulseKernel.js","line":798,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"hit.role === 'corrupted'"}
+{"file":"src/domain/worldPulse/pulseKernel.js","line":804,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`foreign_corruption:${hit.role}`"}
+{"file":"src/domain/worldPulse/realmVerbExecution.js","line":720,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"rec.role === 'blockade'"}
+{"file":"src/domain/worldPulse/successorNpc.js","line":36,"key":"role","origin":"member","cls":"DOOR","extra":"roleHandedTo","consumer":"roleHandedTo(ousted.role)"}
+{"file":"src/domain/worldPulse/warArmyRecord.js","line":85,"key":"role","origin":"destructure","via":"role@107","cls":"COPY","extra":"key role","consumer":"role"}
+{"file":"src/domain/worldPulse/warArmyRecord.js","line":85,"key":"role","origin":"destructure","via":"role@135","cls":"EQ","extra":"===","consumer":"role === 'siege'"}
+{"file":"src/domain/worldPulse/warArmyRecord.js","line":85,"key":"role","origin":"destructure","via":"role@135","cls":"COPY","extra":"ternary-branch","consumer":"role === 'siege' ? 'conquest' : role"}
+{"file":"src/domain/worldPulse/warArmyRecord.js","line":173,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: r.role || 'siege'"}
+{"file":"src/foundry/journalPages.js","line":168,"key":"role","origin":"member","cls":"COPY","extra":"array","consumer":"[p.role, p.castLabel || why[p.why]]"}
+{"file":"src/foundry/journalPages.js","line":531,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"p.role === 'supplier'"}
+{"file":"src/foundry/journalPages.js","line":533,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"p.role === 'displaced'"}
+{"file":"src/generators/aiLayer.js","line":182,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`${n.name} (${n.role})`"}
+{"file":"src/generators/crossSettlementConflicts.js","line":156,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`${npcA.name} (${npcA.role}) and ${npcB.name} (${npcB.role}) of ${settB.name} are locked in a ${nature}. Both claim the right to set the terms of trade between them.`"}
+{"file":"src/generators/crossSettlementConflicts.js","line":156,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`${npcA.name} (${npcA.role}) and ${npcB.name} (${npcB.role}) of ${settB.name} are locked in a ${nature}. Both claim the right to set the terms of trade between them.`"}
+{"file":"src/generators/crossSettlementConflicts.js","line":322,"key":"role","origin":"member","cls":"COPY","extra":"key npcRole","consumer":"npcRole: npcA.role"}
+{"file":"src/generators/crossSettlementConflicts.js","line":323,"key":"role","origin":"member","cls":"COPY","extra":"key partnerRole","consumer":"partnerRole: npcB.role"}
+{"file":"src/generators/crossSettlementConflicts.js","line":329,"key":"role","origin":"member","cls":"COPY","extra":"key npcRole","consumer":"npcRole: npcB.role"}
+{"file":"src/generators/crossSettlementConflicts.js","line":330,"key":"role","origin":"member","cls":"COPY","extra":"key partnerRole","consumer":"partnerRole: npcA.role"}
+{"file":"src/generators/economy/upgradeOpportunities.js","line":76,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"r.role === role"}
+{"file":"src/generators/factionRoles.js","line":210,"key":"allowsRole","origin":"member","cls":"ARG","extra":"filter","consumer":"(FACTION_ROLES[arch] || []).filter(worldLaw.allowsRole)"}
+{"file":"src/generators/factionRoles.js","line":216,"key":"role","origin":"member","cls":"COPY","extra":"ternary-branch","consumer":"def.twin && !declarationAdmits(declarationOf(def), /** @type {any} */ (facts ??= factsOf({ institutions }))).admitted ? def.twin : def.role"}
+{"file":"src/generators/factionRoles.js","line":249,"key":"role","origin":"member","cls":"ARG","extra":"slug","consumer":"slug(def.role)"}
+{"file":"src/generators/generateSettlementPipeline.js","line":260,"key":"role","origin":"member","cls":"EQ","extra":"!=","consumer":"first?.role != null"}
+{"file":"src/generators/generateSettlementPipeline.js","line":260,"key":"role","origin":"member","cls":"ARG","extra":"styledTitleOf","consumer":"styledTitleOf(first.role, first.gender)"}
+{"file":"src/generators/generateSettlementPipeline.js","line":260,"key":"npc1Role","origin":"member","cls":"COPY","extra":"ternary-branch","consumer":"first?.role != null ? styledTitleOf(first.role, first.gender) : rel.npc1Role"}
+{"file":"src/generators/generateSettlementPipeline.js","line":262,"key":"role","origin":"member","cls":"EQ","extra":"!=","consumer":"second?.role != null"}
+{"file":"src/generators/generateSettlementPipeline.js","line":262,"key":"role","origin":"member","cls":"ARG","extra":"styledTitleOf","consumer":"styledTitleOf(second.role, second.gender)"}
+{"file":"src/generators/generateSettlementPipeline.js","line":262,"key":"npc2Role","origin":"member","cls":"COPY","extra":"ternary-branch","consumer":"second?.role != null ? styledTitleOf(second.role, second.gender) : rel.npc2Role"}
+{"file":"src/generators/generationContext.js","line":157,"key":"role","origin":"member","cls":"COPY","extra":"array","consumer":"[ candidate.role, candidate.secret, candidate.what, candidate.stakes, candidate.name, candidate.label, candidate.title, candidate.type, candidate.desc, candidate.description, c"}
+{"file":"src/generators/generationContext.js","line":297,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`${entity.role || entity.name || ''} ${entity.title || ''}`"}
+{"file":"src/generators/narrativeGenerator.js","line":197,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: n.role"}
+{"file":"src/generators/narrativeGenerator.js","line":551,"key":"role","origin":"member","cls":"REGEX","extra":"replace","consumer":"String(npcs?.[0]?.role || '').replace"}
+{"file":"src/generators/narrativeText.js","line":121,"key":"topNPCRole","origin":"member","cls":"PRINT","extra":"concat","consumer":"r.topNPCName + \", the \" + r.topNPCRole"}
+{"file":"src/generators/narrativeText.js","line":126,"key":"topNPCRole","origin":"member","cls":"PRINT","extra":"concat","consumer":"r.topNPCName + \", the \" + r.topNPCRole"}
+{"file":"src/generators/narrativeText.js","line":134,"key":"topNPCRole","origin":"member","cls":"PRINT","extra":"concat","consumer":"r.topNPCName + \", the \" + r.topNPCRole"}
+{"file":"src/generators/narrativeText.js","line":142,"key":"topNPCRole","origin":"member","cls":"PRINT","extra":"concat","consumer":"r.topNPCName + \", the \" + r.topNPCRole"}
+{"file":"src/generators/narrativeText.js","line":142,"key":"topNPCRole","origin":"member","cls":"PRINT","extra":"concat","consumer":"r.topNPCName + \", the \" + r.topNPCRole"}
+{"file":"src/generators/narrativeText.js","line":161,"key":"topNPCRole","origin":"member","cls":"PRINT","extra":"concat","consumer":"r.topNPCName + \", the \" + r.topNPCRole"}
+{"file":"src/generators/narrativeText.js","line":173,"key":"topNPCRole","origin":"member","cls":"PRINT","extra":"concat","consumer":"r.topNPCName + \", the \" + r.topNPCRole"}
+{"file":"src/generators/narrativeText.js","line":176,"key":"topNPCRole","origin":"member","cls":"PRINT","extra":"template","consumer":"`Something is spreading in ${r.name}; the quarantine is partial, the healers are overwhelmed, and the ${r.topNPCRole || \"official\"} who first identified it has gone quiet in a way that suggests either pressure or somethi"}
+{"file":"src/generators/narrativeText.js","line":196,"key":"topNPCRole","origin":"member","cls":"PRINT","extra":"concat","consumer":"r.topNPCName + \", the \" + r.topNPCRole"}
+{"file":"src/generators/npc/generatedNpcTitle.js","line":18,"key":"role","origin":"destructure","via":"role@24","cls":"COPY","extra":"key role","consumer":"role"}
+{"file":"src/generators/npc/generatedNpcTitle.js","line":18,"key":"role","origin":"destructure","via":"role@30","cls":"COPY","extra":"ternary-branch","consumer":"worldLaw.allowsRole({ role, title: culturalTitle, category, source: 'generated', }) ? culturalTitle : role"}
+{"file":"src/generators/npc/generatedNpcTitle.js","line":23,"key":"allowsRole","origin":"member","cls":"OTHER","extra":"called","consumer":"worldLaw.allowsRole({ role, title: culturalTitle, category, source: 'generated', })"}
+{"file":"src/generators/npcDisplayNames.js","line":52,"key":"role","origin":"member","cls":"RETURN","extra":"","consumer":"npc => String(npc?.role || 'local figure').trim().toLowerCase()"}
+{"file":"src/generators/npcDisplayNames.js","line":90,"key":"role","origin":"member","via":"role@98","cls":"PRINT","extra":"template","consumer":"`${role} ${ordinal}`"}
+{"file":"src/generators/npcDisplayNames.js","line":90,"key":"role","origin":"member","via":"role@98","cls":"COPY","extra":"ternary-branch","consumer":"repeatedRole ? `${role} ${ordinal}` : role"}
+{"file":"src/generators/npcGenerator.js","line":897,"key":"role","origin":"member","cls":"DOOR","extra":"titleWordKey","consumer":"titleWordKey(npc.role || '')"}
+{"file":"src/generators/npcGenerator.js","line":1125,"key":"allowsRole","origin":"member","cls":"ARG","extra":"filter","consumer":"getUpgradeOpportunities(institutions, tier, weights) .filter(worldLaw.allowsRole)"}
+{"file":"src/generators/npcGenerator.js","line":1136,"key":"role","origin":"member","cls":"RETURN","extra":"","consumer":"c => c.role"}
+{"file":"src/generators/npcGenerator.js","line":1138,"key":"allowsRole","origin":"member","cls":"OTHER","extra":"called","consumer":"worldLaw.allowsRole(role)"}
+{"file":"src/generators/npcGenerator.js","line":1139,"key":"role","origin":"member","cls":"LOOKUP","extra":"has","consumer":"existingRoles.has(role.role)"}
+{"file":"src/generators/npcGenerator.js","line":1147,"key":"role","origin":"member","cls":"RETURN","extra":"","consumer":"c => c.role"}
+{"file":"src/generators/npcGenerator.js","line":1157,"key":"allowsRole","origin":"member","cls":"OTHER","extra":"called","consumer":"worldLaw.allowsRole(role)"}
+{"file":"src/generators/npcGenerator.js","line":1158,"key":"role","origin":"member","cls":"LOOKUP","extra":"has","consumer":"existingRoles.has(r.role)"}
+{"file":"src/generators/npcGenerator.js","line":1208,"key":"allowsRole","origin":"member","cls":"ARG","extra":"filter","consumer":"[...tierRolesU, ...stressContribution] .filter(worldLaw.allowsRole)"}
+{"file":"src/generators/npcGenerator.js","line":1227,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"c.role === role"}
+{"file":"src/generators/npcGenerator.js","line":1230,"key":"role","origin":"member","cls":"ARG","extra":"generateSingleNPC","consumer":"generateSingleNPC( candidate.role, candidate.title, candidate.category, culture, tier, npcConfig, institutions, hookRegistry, worldLaw, )"}
+{"file":"src/generators/npcGenerator.js","line":1257,"key":"role","origin":"member","cls":"RETURN","extra":"","consumer":"n => n.role"}
+{"file":"src/generators/npcGenerator.js","line":1258,"key":"role","origin":"member","cls":"LOOKUP","extra":"has","consumer":"usedRoles.has(c.role)"}
+{"file":"src/generators/npcGenerator.js","line":1275,"key":"role","origin":"member","cls":"ARG","extra":"generateSingleNPC","consumer":"generateSingleNPC( chosen.role, chosen.title, chosen.category, culture, tier, npcConfig, institutions, hookRegistry, worldLaw, )"}
+{"file":"src/generators/npcGenerator.js","line":1285,"key":"role","origin":"member","cls":"ARG","extra":"add","consumer":"usedRoles.add(chosen.role)"}
+{"file":"src/generators/people/castPowers.js","line":351,"key":"role","origin":"member","cls":"WRITE","extra":"","consumer":"card.role = card.title"}
+{"file":"src/generators/people/castPowers.js","line":436,"key":"role","origin":"member","cls":"WRITE","extra":"","consumer":"leader.card.role = officeForHolder(officeTitleFor(power, tier), leader.card)"}
+{"file":"src/generators/people/castPowers.js","line":437,"key":"role","origin":"member","cls":"ARG","extra":"raiseToOfficeBand","consumer":"raiseToOfficeBand(leader.card, seatPoolFor(tier).role)"}
+{"file":"src/generators/people/castPowers.js","line":667,"key":"role","origin":"member","cls":"ARG","extra":"raiseToOfficeBand","consumer":"raiseToOfficeBand(first, seatPoolFor(tier).role)"}
+{"file":"src/generators/people/goals.js","line":462,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: rec(cards[0]).role"}
+{"file":"src/generators/people/representatives.js","line":108,"key":"role","origin":"member","cls":"ARG","extra":"generateSingleNPC","consumer":"generateSingleNPC(row.role, row.titleKey, row.category, ctx.culture, ctx.tier, npcConfig, ctx.institutions, ctx.hookRegistry, ctx.worldLaw, options)"}
+{"file":"src/generators/people/representatives.js","line":508,"key":"role","origin":"member","cls":"ARG","extra":"generateSingleNPC","consumer":"generateSingleNPC( pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, hookRegistry, worldLaw, { hook: false, title }, // ITEM 15 (ALLEGIANCE-CAR4): the face's title keys its secret and pres"}
+{"file":"src/generators/people/representatives.js","line":518,"key":"role","origin":"member","cls":"WRITE","extra":"","consumer":"card.role = title"}
+{"file":"src/generators/people/representatives.js","line":571,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"card.role === card.institution?.title"}
+{"file":"src/generators/people/representatives.js","line":571,"key":"role","origin":"member","cls":"WRITE","extra":"","consumer":"card.role = t"}
+{"file":"src/generators/people/ties.js","line":208,"key":"role","origin":"member","cls":"ARG","extra":"styledTitleOf","consumer":"styledTitleOf(from.role, from.gender)"}
+{"file":"src/generators/people/ties.js","line":209,"key":"role","origin":"member","cls":"ARG","extra":"styledTitleOf","consumer":"styledTitleOf(to.role, to.gender)"}
+{"file":"src/generators/power/relationshipArchetypes.js","line":369,"key":"role","origin":"member","via":"role@370","cls":"OTHER","extra":"UnaryExpression","consumer":"typeof role"}
+{"file":"src/generators/power/relationshipArchetypes.js","line":369,"key":"role","origin":"member","via":"role@370","cls":"PRINT","extra":"template","consumer":"`(${role})`"}
+{"file":"src/generators/power/relationshipArchetypes.js","line":369,"key":"role","origin":"member","via":"role@372","cls":"EQ","extra":"!==","consumer":"face !== role"}
+{"file":"src/generators/power/relationshipArchetypes.js","line":369,"key":"role","origin":"member","via":"role@372","cls":"STRM","extra":"length","consumer":"role.length"}
+{"file":"src/generators/power/settlementNarrative.js","line":115,"key":"topNPCRole","origin":"member","cls":"PRINT","extra":"concat","consumer":"ctx.topNPCName + ', the ' + ctx.topNPCRole"}
+{"file":"src/generators/power/settlementNarrative.js","line":131,"key":"topNPCRole","origin":"member","cls":"PRINT","extra":"template","consumer":"`The relationship with ${ctx.neighbor} has deteriorated to the point where ${ctx.name}'s ${ctx.topNPCRole || 'leadership'} is making decisions with one eye on what conflict would cost.`"}
+{"file":"src/generators/power/settlementNarrative.js","line":239,"key":"topNPCRole","origin":"member","cls":"PRINT","extra":"concat","consumer":"sentenceStart(ctx.topNPCName) + ', the ' + ctx.topNPCRole"}
+{"file":"src/generators/recordBatteryFindings.js","line":80,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`a role-only person (${String(person.role || '')})`"}
+{"file":"src/lib/auth.js","line":59,"key":"role","origin":"member","cls":"ARG","extra":"normalizeRole","consumer":"normalizeRole(data.role)"}
+{"file":"src/lib/auth.js","line":100,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: profile.role"}
+{"file":"src/lib/auth.js","line":462,"key":"role","origin":"member","cls":"ARG","extra":"callback","consumer":"callback( event, session.user, session, profile.tier, profile.role, profile.displayName, profile.isFounder, profile.avatarUrl, pro"}
+{"file":"src/lib/copyGuard.js","line":83,"key":"role","origin":"member","cls":"RETURN","extra":"","consumer":"s => s.auth?.role"}
+{"file":"src/lib/foundersHall.js","line":173,"key":"role","origin":"member","cls":"ARG","extra":"cleanStr","consumer":"cleanStr(r.role)"}
+{"file":"src/lib/operatorMessageExport.js","line":40,"key":"senderRole","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"row.sender_role || row.senderRole"}
+{"file":"src/lib/operatorMessages.js","line":36,"key":"senderRole","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"row.sender_role || row.senderRole"}
+{"file":"src/lib/staffEntitlements.js","line":172,"key":"role","origin":"member","via":"role@173","cls":"ARG","extra":"isStaffRole","consumer":"isStaffRole(role)"}
+{"file":"src/lib/staffEntitlements.js","line":172,"key":"role","origin":"member","via":"role@174","cls":"ARG","extra":"staffUnlocksPaidFeatures","consumer":"staffUnlocksPaidFeatures(role)"}
+{"file":"src/pdf/lib/liveWorld.js","line":336,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: t.role"}
+{"file":"src/pdf/lib/viewModel.js","line":778,"key":"role","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"n?.title || n?.role"}
+{"file":"src/pdf/primitives/CardVoice.jsx","line":48,"key":"role","origin":"member","cls":"TRUTHY","extra":"","consumer":"q.role ? `${q.name}, ${q.role}` : q.name"}
+{"file":"src/pdf/primitives/CardVoice.jsx","line":48,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`${q.name}, ${q.role}`"}
+{"file":"src/pdf/primitives/HouseCountersealSeal.jsx","line":44,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"n.role === 'fill'"}
+{"file":"src/pdf/sections/CrisisSections.jsx","line":39,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"`${r.role}-${r.id}`"}
+{"file":"src/pdf/sections/FaithWar.jsx","line":250,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"tie.role === 'dependent'"}
+{"file":"src/pdf/sections/FaithWar.jsx","line":252,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"tie.role === 'supplier'"}
+{"file":"src/pdf/sections/FaithWar.jsx","line":265,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"prize.role === 'market'"}
+{"file":"src/pdf/sections/FaithWar.jsx","line":267,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"prize.role === 'supplier'"}
+{"file":"src/pdf/sections/FaithWar.jsx","line":269,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"prize.role === 'displaced'"}
+{"file":"src/pdf/sections/TonightAtTheTable.jsx","line":64,"key":"role","origin":"member","cls":"COPY","extra":"array","consumer":"[p.role, p.castLabel || why[p.why]]"}
+{"file":"src/store/accountImportBody.js","line":73,"key":"role","origin":"member","cls":"ARG","extra":"staffUnlocksPaidFeatures","consumer":"staffUnlocksPaidFeatures(auth?.role)"}
+{"file":"src/store/authSlice.js","line":414,"key":"role","origin":"member","cls":"EQ","extra":"===","consumer":"get().auth.role === 'developer'"}
+{"file":"src/store/authSlice.js","line":415,"key":"role","origin":"member","cls":"ARG","extra":"isStaffRole","consumer":"isStaffRole(get().auth.role)"}
+{"file":"src/store/authSlice.js","line":416,"key":"role","origin":"member","cls":"ARG","extra":"isStaffRole","consumer":"isStaffRole(get().auth.role)"}
+{"file":"src/store/authSlice.js","line":439,"key":"role","origin":"member","cls":"ARG","extra":"resolveRole","consumer":"resolveRole(result.role)"}
+{"file":"src/store/authSlice.js","line":439,"key":"role","origin":"member","cls":"ARG","extra":"resolveRole","consumer":"resolveRole(result.role)"}
+{"file":"src/store/authSlice.js","line":596,"key":"role","origin":"member","cls":"ARG","extra":"resolveRole","consumer":"resolveRole(result.role)"}
+{"file":"src/store/authSlice.js","line":596,"key":"role","origin":"member","cls":"ARG","extra":"resolveRole","consumer":"resolveRole(result.role)"}
+{"file":"src/store/authSlice.js","line":639,"key":"role","origin":"member","cls":"ARG","extra":"resolveRole","consumer":"resolveRole(result.role)"}
+{"file":"src/store/authSlice.js","line":639,"key":"role","origin":"member","cls":"ARG","extra":"resolveRole","consumer":"resolveRole(result.role)"}
+{"file":"src/store/authSlice.js","line":808,"key":"role","origin":"destructure","via":"role@809","cls":"ARG","extra":"staffUnlocksPaidFeatures","consumer":"staffUnlocksPaidFeatures(role)"}
+{"file":"src/store/authSlice.js","line":814,"key":"role","origin":"member","cls":"ARG","extra":"staffUnlocksPaidFeatures","consumer":"staffUnlocksPaidFeatures(get().auth.role)"}
+{"file":"src/store/authSlice.js","line":820,"key":"role","origin":"member","cls":"ARG","extra":"staffUnlocksPaidFeatures","consumer":"staffUnlocksPaidFeatures(get().auth.role)"}
+{"file":"src/store/authSlice.js","line":834,"key":"role","origin":"member","cls":"ARG","extra":"staffUnlocksPaidFeatures","consumer":"staffUnlocksPaidFeatures(get().auth.role)"}
+{"file":"src/store/authSlice.js","line":841,"key":"role","origin":"member","cls":"ARG","extra":"staffUnlocksPaidFeatures","consumer":"staffUnlocksPaidFeatures(get().auth.role)"}
+{"file":"src/store/authSlice.js","line":867,"key":"role","origin":"destructure","via":"role@868","cls":"ARG","extra":"isStaffRole","consumer":"isStaffRole(role)"}
+{"file":"src/store/authSlice.js","line":872,"key":"role","origin":"member","cls":"ARG","extra":"staffUnlocksPaidFeatures","consumer":"staffUnlocksPaidFeatures(get().auth.role)"}
+{"file":"src/store/authSlice.js","line":883,"key":"role","origin":"member","cls":"ARG","extra":"staffUnlocksPaidFeatures","consumer":"staffUnlocksPaidFeatures(get().auth.role)"}
+{"file":"src/store/authSlice.js","line":896,"key":"role","origin":"member","cls":"ARG","extra":"staffUnlocksPaidFeatures","consumer":"staffUnlocksPaidFeatures(get().auth.role)"}
+{"file":"src/store/authSlice.js","line":902,"key":"role","origin":"member","cls":"ARG","extra":"staffUnlocksPaidFeatures","consumer":"staffUnlocksPaidFeatures(get().auth.role)"}
+{"file":"src/store/authSlice.js","line":908,"key":"role","origin":"member","cls":"ARG","extra":"staffUnlocksPaidFeatures","consumer":"staffUnlocksPaidFeatures(get().auth.role)"}
+{"file":"src/store/authSlice.js","line":941,"key":"role","origin":"member","cls":"ARG","extra":"staffUnlocksPaidFeatures","consumer":"staffUnlocksPaidFeatures(get().auth.role)"}
+{"file":"src/store/authSlice.js","line":952,"key":"role","origin":"member","cls":"ARG","extra":"staffUnlocksPaidFeatures","consumer":"staffUnlocksPaidFeatures(get().auth.role)"}
+{"file":"src/store/campaignImportedCreation.js","line":85,"key":"role","origin":"member","cls":"ARG","extra":"staffUnlocksPaidFeatures","consumer":"staffUnlocksPaidFeatures(current.auth?.role)"}
+{"file":"src/store/campaignSlice.js","line":586,"key":"role","origin":"member","cls":"ARG","extra":"staffUnlocksPaidFeatures","consumer":"staffUnlocksPaidFeatures(current.auth?.role)"}
+{"file":"src/store/galleryImportMap.js","line":125,"key":"role","origin":"member","cls":"ARG","extra":"staffUnlocksPaidFeatures","consumer":"staffUnlocksPaidFeatures(initialState.auth?.role)"}
+{"file":"src/store/galleryImportMap.js","line":226,"key":"role","origin":"member","cls":"ARG","extra":"staffUnlocksPaidFeatures","consumer":"staffUnlocksPaidFeatures(initialState.auth?.role)"}
+{"file":"src/store/galleryImportSettlement.js","line":37,"key":"role","origin":"member","cls":"ARG","extra":"staffUnlocksPaidFeatures","consumer":"staffUnlocksPaidFeatures(st.auth?.role)"}
+{"file":"src/store/settlementSliceHelpers.js","line":655,"key":"role","origin":"member","cls":"COPY","extra":"key outgoingRole","consumer":"outgoingRole: outgoing.role || ''"}
+{"file":"src/utils/generateCampaignPDF.js","line":460,"key":"npcRole","origin":"member","cls":"COPY","extra":"key role","consumer":"role: entry.npcRole"}
+{"file":"src/utils/generateCampaignPDF.js","line":463,"key":"partnerRole","origin":"member","cls":"COPY","extra":"key partnerRole","consumer":"partnerRole: entry.partnerRole"}
+{"file":"src/utils/generateCampaignPDF.js","line":650,"key":"role","origin":"member","cls":"ARG","extra":"s","consumer":"s(npc.role)"}
+{"file":"src/utils/generateWorldBook.js","line":137,"key":"role","origin":"member","cls":"COPY","extra":"key role","consumer":"role: n?.role || ''"}
+{"file":"src/utils/generateWorldBook.js","line":375,"key":"role","origin":"member","cls":"TRUTHY","extra":"","consumer":"n.role ? ` - ${n.role}` : ''"}
+{"file":"src/utils/generateWorldBook.js","line":375,"key":"role","origin":"member","cls":"PRINT","extra":"template","consumer":"` - ${n.role}`"}

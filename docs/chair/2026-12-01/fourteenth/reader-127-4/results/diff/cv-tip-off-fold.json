@@ -1,0 +1,9 @@
+{
+ "towns": 1800,
+ "equal": 1800,
+ "keyOrderOnly": 0,
+ "differ": 0,
+ "missingInB": 0,
+ "leavesByPath": {},
+ "perTown": {}
+}

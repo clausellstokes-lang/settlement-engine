@@ -1,0 +1,158 @@
+{
+ "towns": 19,
+ "equal": 13,
+ "differ": 6,
+ "keyOrderOnly": 0,
+ "leavesByPath": {
+  ".npcs[].role": 6,
+  ".relationships[].npc1Role": 6,
+  ".relationships[].npc2Role": 11
+ },
+ "perTown": {
+  "./soak1k-122.json.gz": {
+   "leaves": 2,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./soak1k-266.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./soak1k-440.json.gz": {
+   "leaves": 4,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[6].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./soak1k-524.json.gz": {
+   "leaves": 5,
+   "ex": [
+    [
+     ".npcs[1].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[4].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./soak1k-824.json.gz": {
+   "leaves": 5,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[4].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./soak1k-992.json.gz": {
+   "leaves": 4,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[5].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[7].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  }
+ }
+}

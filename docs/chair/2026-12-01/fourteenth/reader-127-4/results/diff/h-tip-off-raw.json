@@ -1,0 +1,1614 @@
+{
+ "towns": 528,
+ "equal": 465,
+ "differ": 63,
+ "keyOrderOnly": 0,
+ "leavesByPath": {
+  ".npcs[].role": 63,
+  ".relationships[].npc1Role": 63,
+  ".relationships[].npc2Role": 126,
+  ".pressureSentence": 9
+ },
+ "perTown": {
+  "./r4h-village-arabic-famine.json.gz": {
+   "leaves": 7,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[3].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[4].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[5].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-arabic-mass_migration.json.gz": {
+   "leaves": 4,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[4].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[5].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-arabic-occupied.json.gz": {
+   "leaves": 5,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[7].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-arabic-politically_fractured.json.gz": {
+   "leaves": 5,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[4].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".pressureSentence",
+     "Khadija al-Aziz, the Elder Priestess, is the only person all three powers will still speak to, which makes them either the key to resolution or the next target.",
+     "Khadija al-Aziz, the Elder Priest, is the only person all three powers will still speak to, which makes them either the key to resolution or the next target."
+    ]
+   ]
+  },
+  "./r4h-village-arabic-under_siege.json.gz": {
+   "leaves": 4,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".pressureSentence",
+     "Word came into Qaryatfort three days ago that the relief column had turned back; Tabassum al-Nuri, the Elder Priestess, has not made it public, and the effort o",
+     "Word came into Qaryatfort three days ago that the relief column had turned back; Tabassum al-Nuri, the Elder Priest, has not made it public, and the effort of n"
+    ]
+   ]
+  },
+  "./r4h-village-celtic-famine.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-celtic-mass_migration.json.gz": {
+   "leaves": 5,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[3].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[5].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-celtic-religious_conversion.json.gz": {
+   "leaves": 5,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[3].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-east_asian-indebted.json.gz": {
+   "leaves": 6,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[4].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[5].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[6].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[7].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-east_asian-mass_migration.json.gz": {
+   "leaves": 2,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-east_asian-politically_fractured.json.gz": {
+   "leaves": 4,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[3].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-east_asian-religious_conversion.json.gz": {
+   "leaves": 6,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[3].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[4].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[10].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-east_asian-slave_revolt.json.gz": {
+   "leaves": 4,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-germanic-indebted.json.gz": {
+   "leaves": 7,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[3].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[6].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-germanic-infiltrated.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[3].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-germanic-mass_migration.json.gz": {
+   "leaves": 5,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[4].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[10].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-germanic-monster_pressure.json.gz": {
+   "leaves": 4,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-germanic-none.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[4].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-germanic-religious_conversion.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-greek-famine.json.gz": {
+   "leaves": 4,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[3].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-greek-infiltrated.json.gz": {
+   "leaves": 5,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[5].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".pressureSentence",
+     "Xenia Kalojan, the Elder Priestess, has become, without anyone deciding it, the person through whom a surprising amount of Diontion's sensitive business now pas",
+     "Xenia Kalojan, the Elder Priest, has become, without anyone deciding it, the person through whom a surprising amount of Diontion's sensitive business now passes"
+    ]
+   ]
+  },
+  "./r4h-village-greek-mass_migration.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[9].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-greek-monster_pressure.json.gz": {
+   "leaves": 4,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[3].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-greek-religious_conversion.json.gz": {
+   "leaves": 2,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-greek-slave_revolt.json.gz": {
+   "leaves": 4,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[8].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-greek-wartime.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[4].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-latin-infiltrated.json.gz": {
+   "leaves": 2,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-latin-insurgency.json.gz": {
+   "leaves": 4,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-latin-mass_migration.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-latin-occupied.json.gz": {
+   "leaves": 4,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[3].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-latin-succession_void.json.gz": {
+   "leaves": 6,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[5].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[6].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-mesoamerican-insurgency.json.gz": {
+   "leaves": 4,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[9].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-mesoamerican-monster_pressure.json.gz": {
+   "leaves": 4,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[3].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-mesoamerican-plague_onset.json.gz": {
+   "leaves": 6,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[5].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[10].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[12].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-mesoamerican-politically_fractured.json.gz": {
+   "leaves": 4,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".pressureSentence",
+     "Huitzilxochitl Coh, the Elder Priestess, is the only person every power here will still speak to, which makes them either the key to resolution or the next targ",
+     "Huitzilxochitl Coh, the Elder Priest, is the only person every power here will still speak to, which makes them either the key to resolution or the next target."
+    ]
+   ]
+  },
+  "./r4h-village-mesoamerican-religious_conversion.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-mesoamerican-under_siege.json.gz": {
+   "leaves": 4,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[7].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".pressureSentence",
+     "Word came into Tenoco three days ago that the relief column had turned back; Yaocihuatl Koh, the Elder Priestess, has not made it public, and the effort of not ",
+     "Word came into Tenoco three days ago that the relief column had turned back; Yaocihuatl Koh, the Elder Priest, has not made it public, and the effort of not mak"
+    ]
+   ]
+  },
+  "./r4h-village-norse-mass_migration.json.gz": {
+   "leaves": 5,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[4].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[5].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-norse-monster_pressure.json.gz": {
+   "leaves": 5,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[3].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[4].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-norse-none.json.gz": {
+   "leaves": 2,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-norse-plague_onset.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-norse-under_siege.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-slavic-famine.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".pressureSentence",
+     "Dragana Egorov, the Elder Priestess, knows where the hoarded food can be found and is not saying; someone close to them is among the hoarders.",
+     "Dragana Egorov, the Elder Priest, knows where the hoarded food can be found and is not saying; someone close to them is among the hoarders."
+    ]
+   ]
+  },
+  "./r4h-village-slavic-infiltrated.json.gz": {
+   "leaves": 6,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[3].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[4].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-slavic-insurgency.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-slavic-monster_pressure.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-slavic-plague_onset.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[5].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-slavic-politically_fractured.json.gz": {
+   "leaves": 5,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[10].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".pressureSentence",
+     "Koviljka Kovalev, the Elder Priestess, is the only person all three powers will still speak to, which makes them either the key to resolution or the next target",
+     "Koviljka Kovalev, the Elder Priest, is the only person all three powers will still speak to, which makes them either the key to resolution or the next target."
+    ]
+   ]
+  },
+  "./r4h-village-slavic-succession_void.json.gz": {
+   "leaves": 6,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[8].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[9].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[10].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-slavic-under_siege.json.gz": {
+   "leaves": 4,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[5].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[6].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-south_asian-famine.json.gz": {
+   "leaves": 2,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-south_asian-insurgency.json.gz": {
+   "leaves": 5,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[4].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[9].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[10].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-south_asian-none.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-south_asian-occupied.json.gz": {
+   "leaves": 6,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[3].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[5].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-south_asian-plague_onset.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[7].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-south_asian-religious_conversion.json.gz": {
+   "leaves": 5,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[8].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-south_asian-slave_revolt.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-south_asian-under_siege.json.gz": {
+   "leaves": 6,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[3].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[10].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".pressureSentence",
+     "Word came into Suryanagar three days ago that the relief column had turned back; Leela Joshi, the Elder Priestess, has not made it public, and the effort of not",
+     "Word came into Suryanagar three days ago that the relief column had turned back; Leela Joshi, the Elder Priest, has not made it public, and the effort of not ma"
+    ]
+   ]
+  },
+  "./r4h-village-steppe-insurgency.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-steppe-monster_pressure.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[5].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-steppe-occupied.json.gz": {
+   "leaves": 8,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[3].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[5].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[8].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-steppe-recently_betrayed.json.gz": {
+   "leaves": 4,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[3].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "./r4h-village-steppe-slave_revolt.json.gz": {
+   "leaves": 5,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[3].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  }
+ }
+}

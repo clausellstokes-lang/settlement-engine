@@ -1,0 +1,358 @@
+{"file":"src/components/ChroniclePanel.jsx","line":103,"key":"title","origin":"destructure","via":"title@106","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/CommandPalette.jsx","line":55,"key":"title","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"r.nav?.label || r.title"}
+{"file":"src/components/CompendiumPanel.jsx","line":247,"key":"title","origin":"member","cls":"WRITE","extra":"","consumer":"document.title = LANDING_META.title"}
+{"file":"src/components/CompendiumPanel.jsx","line":247,"key":"title","origin":"member","cls":"OTHER","extra":"AssignmentExpression","consumer":"document.title = LANDING_META.title"}
+{"file":"src/components/GalleryDescriptionEditor.jsx","line":66,"key":"title","origin":"destructure","via":"title@73","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/HowToUse.jsx","line":527,"key":"title","origin":"member","cls":"COPY","extra":"ternary-branch","consumer":"voiced ? VOICED_HEADER.title : <>The Keeper&rsquo;s Handbook</>"}
+{"file":"src/components/MapOverlay.jsx","line":367,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{editDialog?.item?.title || editDialog?.item?.text || ''}"}
+{"file":"src/components/MapOverlay.jsx","line":371,"key":"title","origin":"member","cls":"EQ","extra":"!==","consumer":"value !== editDialog.item.title"}
+{"file":"src/components/PrivacySettings.jsx","line":67,"key":"title","origin":"destructure","via":"title@72","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/PrivacySettings.jsx","line":67,"key":"title","origin":"destructure","via":"title@76","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/TableView.jsx","line":128,"key":"title","origin":"member","cls":"PRINT","extra":"template","consumer":"`${TONIGHT_COPY.title}: ${settlement?.name || 'settlement'}`"}
+{"file":"src/components/TableView.jsx","line":168,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{TONIGHT_COPY.title}"}
+{"file":"src/components/TonightSheet.jsx","line":48,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{TONIGHT_COPY.title}"}
+{"file":"src/components/account/AccountSection.jsx","line":27,"key":"title","origin":"destructure","via":"title@46","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/admin/AdminTrendsCharts.jsx","line":41,"key":"title","origin":"destructure","via":"title@45","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/admin/AdminTwoKeyDialog.jsx","line":68,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{config?.title || ''}"}
+{"file":"src/components/admin/AdminUsersPanel.jsx","line":253,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{prompt?.title || ''}"}
+{"file":"src/components/admin/AiPricingResyncPanel.jsx","line":55,"key":"title","origin":"destructure","via":"title@63","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/admin/SupportQueuePanel.jsx","line":166,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{prompt?.title || ''}"}
+{"file":"src/components/auth/authUI.jsx","line":319,"key":"title","origin":"destructure","via":"title@378","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/compendium/CatalogHubs.jsx","line":40,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{f.title}"}
+{"file":"src/components/compendium/CompendiumDashboard.jsx","line":125,"key":"title","origin":"member","cls":"COPY","extra":"key term","consumer":"term:f.title"}
+{"file":"src/components/compendium/primitives.jsx","line":12,"key":"title","origin":"destructure","via":"title@18","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/compendium/primitives.jsx","line":40,"key":"title","origin":"destructure","via":"title@48","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/dossier/CascadePreviewPanel.jsx","line":48,"key":"title","origin":"destructure","via":"title@59","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/dossier/EngineSections.jsx","line":58,"key":"title","origin":"destructure","via":"title@69","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/dossier/EngineSections.jsx","line":349,"key":"title","origin":"member","cls":"TRUTHY","extra":"","consumer":"npc.title ? <span style={{ color: MUTED, fontWeight: 400 }}> · {npc.title}</span> : null"}
+{"file":"src/components/dossier/EngineSections.jsx","line":349,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{npc.title}"}
+{"file":"src/components/dossier/SettlementWorkbench.jsx","line":75,"key":"title","origin":"member","cls":"ARG","extra":"firstText","consumer":"firstText(raw.description, raw.structuralPosition, raw.title, raw.role)"}
+{"file":"src/components/edit/DecreeRegistryPage.jsx","line":467,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{styles.title}"}
+{"file":"src/components/gallery/CampaignStatePanel.jsx","line":55,"key":"title","origin":"destructure","via":"title@59","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/gallery/CurateMode.jsx","line":55,"key":"title","origin":"destructure","via":"title@64","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/gallery/CurateMode.jsx","line":55,"key":"title","origin":"destructure","via":"title@68","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/gallery/GalleryFilterShell.jsx","line":14,"key":"title","origin":"destructure","via":"title@30","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/gallery/GalleryHubPage.jsx","line":128,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{hub.title}"}
+{"file":"src/components/gallery/GalleryHubPage.jsx","line":197,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{h.title}"}
+{"file":"src/components/howto/AboutManifesto.jsx","line":58,"key":"title","origin":"destructure","via":"title@67","cls":"TRUTHY","extra":"","consumer":"title && ( <h2 style={{ fontFamily: serif_, fontSize: FS['22'], fontWeight: 600, color: INK, margin: '0 0 14px', lineHeight: 1.2 }}>{title}</h2> )"}
+{"file":"src/components/howto/AboutManifesto.jsx","line":58,"key":"title","origin":"destructure","via":"title@69","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/howto/AboutManifesto.jsx","line":99,"key":"title","origin":"destructure","via":"title@102","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/howto/RoadmapPage.jsx","line":54,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{entry.title}"}
+{"file":"src/components/legal/LegalPage.jsx","line":61,"key":"title","origin":"destructure","via":"title@65","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/map/AdvanceReport.jsx","line":206,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{thread.title}"}
+{"file":"src/components/map/HeraldSection.jsx","line":46,"key":"title","origin":"destructure","via":"title@56","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/map/HeraldWanderers.jsx","line":84,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{row.title}"}
+{"file":"src/components/map/IconButton.jsx","line":20,"key":"title","origin":"destructure","via":"title@24","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/map/IconButton.jsx","line":20,"key":"title","origin":"destructure","via":"title@30","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/map/IconButton.jsx","line":20,"key":"title","origin":"destructure","via":"title@45","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/map/MarkersLayer.jsx","line":117,"key":"title","origin":"member","cls":"TRUTHY","extra":"","consumer":"marker.title && ( <text x={0} y={8} fontFamily=\"Nunito, sans-serif\" fontSize={9} fontWeight={700} fill=\"#1c1409\" stroke=\"#fffbf5\" st"}
+{"file":"src/components/map/MarkersLayer.jsx","line":132,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{marker.title}"}
+{"file":"src/components/map/PerspectiveStandings.jsx","line":96,"key":"title","origin":"member","cls":"PRINT","extra":"template","consumer":"`is bound to ${nameFor(otherId)} by ${doc.title} (as ${role}), ${doc.complianceState}.`"}
+{"file":"src/components/map/QuickInspector.jsx","line":78,"key":"title","origin":"member","cls":"RETURN","extra":"","consumer":"return sorted[0]?.title || sorted[0]?.headline || null;"}
+{"file":"src/components/map/RoadScenePanel.jsx","line":153,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{sec.title}"}
+{"file":"src/components/map/SimulationRulesAxes.jsx","line":192,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{axis.title}"}
+{"file":"src/components/map/SimulationRulesDisclosure.jsx","line":16,"key":"title","origin":"destructure","via":"title@40","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/map/TerrainToolbar.jsx","line":146,"key":"title","origin":"destructure","via":"title@169","cls":"PRINT","extra":"jsx","consumer":"{title || label}"}
+{"file":"src/components/map/TreatyPanel.jsx","line":101,"key":"title","origin":"member","cls":"COPY","extra":"ternary-branch","consumer":"doc.orientationKind === 'sale' ? doc.title : pactCourts ? `The Pact of ${pactCourts[0]} and ${pactCourts[1]}` : `The Peace of ${loser}`"}
+{"file":"src/components/map/WizardNewsPanel.jsx","line":275,"key":"title","origin":"destructure","via":"title@292","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/map/WizardNewsPanel.jsx","line":310,"key":"title","origin":"destructure","via":"title@314","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/map/WorldMapTour.jsx","line":104,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{step.title}"}
+{"file":"src/components/map/mapDirtyFingerprint.js","line":29,"key":"title","origin":"member","cls":"PRINT","extra":"template","consumer":"`${mk?.id}:${mk?.x},${mk?.y},${mk?.icon ?? ''},${mk?.color ?? ''},${mk?.title ?? ''},${mk?.note ?? ''}`"}
+{"file":"src/components/new/Primitives.jsx","line":60,"key":"title","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"v.product || v.name || v.chain || v.hook || v.description || v.title"}
+{"file":"src/components/new/Primitives.jsx","line":69,"key":"title","origin":"destructure","via":"title@88","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/new/Primitives.jsx","line":103,"key":"title","origin":"destructure","via":"title@127","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/new/Primitives.jsx","line":103,"key":"title","origin":"destructure","via":"title@140","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/new/Primitives.jsx","line":147,"key":"title","origin":"destructure","via":"title@150","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/new/SummaryTab.jsx","line":161,"key":"title","origin":"member","cls":"PRINT","extra":"template","consumer":"`- ${v.name} (${v.title||v.role||'NPC'}): ${traits || 'No visible traits listed'}`"}
+{"file":"src/components/new/SummaryTab.jsx","line":298,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{v.title}"}
+{"file":"src/components/new/npcComponents.jsx","line":420,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{npc.title}"}
+{"file":"src/components/new/tabs/ChronicleTab.jsx","line":83,"key":"title","origin":"member","cls":"ARG","extra":"humanizeIfToken","consumer":"humanizeIfToken(event.title, 'Event')"}
+{"file":"src/components/new/tabs/InstitutionsTab.jsx","line":288,"key":"title","origin":"member","cls":"COPY","extra":"ternary-branch","consumer":"isCustom ? 'Your custom content' : badge.title"}
+{"file":"src/components/new/tabs/InstitutionsTab.jsx","line":293,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{badge.title}"}
+{"file":"src/components/new/tabs/RumorsTab.jsx","line":102,"key":"title","origin":"destructure","via":"title@107","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/new/tabs/UnaffiliatesSection.jsx","line":67,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{row.title}"}
+{"file":"src/components/new/tabs/ViabilityTab.jsx","line":114,"key":"title","origin":"member","cls":"STRM","extra":"localeCompare","consumer":"(a.title||'').localeCompare"}
+{"file":"src/components/new/tabs/ViabilityTab.jsx","line":114,"key":"title","origin":"member","cls":"ARG","extra":"localeCompare","consumer":"(a.title||'').localeCompare(b.title||'')"}
+{"file":"src/components/new/tabs/ViabilityTab.jsx","line":131,"key":"title","origin":"member","cls":"STRM","extra":"localeCompare","consumer":"(a.title||'').localeCompare"}
+{"file":"src/components/new/tabs/ViabilityTab.jsx","line":131,"key":"title","origin":"member","cls":"ARG","extra":"localeCompare","consumer":"(a.title||'').localeCompare(b.title||'')"}
+{"file":"src/components/new/tabs/ViabilityTab.jsx","line":213,"key":"title","origin":"member","cls":"TRUTHY","extra":"","consumer":"issue.title&&<span style={{fontSize:FS.md,fontWeight:700,color:swatch.inkMag}}>{issue.title}</span>"}
+{"file":"src/components/new/tabs/ViabilityTab.jsx","line":213,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{issue.title}"}
+{"file":"src/components/new/tabs/ViabilityTab.jsx","line":238,"key":"title","origin":"member","cls":"TRUTHY","extra":"","consumer":"issue.title&&<span style={{fontSize: FS['12.5'],fontWeight:700,color:swatch.inkMag}}>{issue.title}</span>"}
+{"file":"src/components/new/tabs/ViabilityTab.jsx","line":238,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{issue.title}"}
+{"file":"src/components/new/tabs/ViabilityTab.jsx","line":257,"key":"title","origin":"member","cls":"TRUTHY","extra":"","consumer":"item.title&&<span style={{fontSize: FS['12.5'],fontWeight:700,color:swatch['#6B4C2A'],display:'block',marginBottom:2}}>{item.title}</span>"}
+{"file":"src/components/new/tabs/ViabilityTab.jsx","line":257,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{item.title}"}
+{"file":"src/components/new/tabs/ViabilityTab.jsx","line":283,"key":"title","origin":"member","cls":"TRUTHY","extra":"","consumer":"wobj.title&&<span style={{fontSize: FS['12.5'],fontWeight:700,color:swatch.inkMag}}>{wobj.title}</span>"}
+{"file":"src/components/new/tabs/ViabilityTab.jsx","line":283,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{wobj.title}"}
+{"file":"src/components/new/tabs/WarTab.jsx","line":381,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{doc.title}"}
+{"file":"src/components/new/tabs/WhoRunsThisTownPanel.jsx","line":37,"key":"title","origin":"member","cls":"TRUTHY","extra":"","consumer":"face?.title && !carriesTitle(face.name, String(face.title))"}
+{"file":"src/components/new/tabs/WhoRunsThisTownPanel.jsx","line":37,"key":"title","origin":"member","cls":"ARG","extra":"carriesTitle","consumer":"carriesTitle(face.name, String(face.title))"}
+{"file":"src/components/new/tabs/WhoRunsThisTownPanel.jsx","line":37,"key":"title","origin":"member","cls":"PRINT","extra":"template","consumer":"`, ${face.title}`"}
+{"file":"src/components/primitives/ActionRail.jsx","line":51,"key":"title","origin":"destructure","via":"title@71","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/primitives/Badge.jsx","line":37,"key":"title","origin":"destructure","via":"title@47","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/primitives/BottomSheet.jsx","line":43,"key":"title","origin":"destructure","via":"title@148","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/primitives/Button.jsx","line":145,"key":"title","origin":"destructure","via":"title@172","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/primitives/Card.jsx","line":36,"key":"title","origin":"destructure","via":"title@56","cls":"TRUTHY","extra":"","consumer":"(title || kicker || actions) && ( <header style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: title ? 6 : 0, }}> <div style={{ flex: 1, minWidth: 0 }}> "}
+{"file":"src/components/primitives/Card.jsx","line":36,"key":"title","origin":"destructure","via":"title@59","cls":"TRUTHY","extra":"","consumer":"title ? 6 : 0"}
+{"file":"src/components/primitives/Card.jsx","line":36,"key":"title","origin":"destructure","via":"title@73","cls":"TRUTHY","extra":"","consumer":"title && ( <h3 style={{ margin: 0, fontSize: FS.md, fontWeight: 700, fontFamily: 'system-ui, -apple-system, sans-serif', color: v.titleColor, "}
+{"file":"src/components/primitives/Card.jsx","line":36,"key":"title","origin":"destructure","via":"title@80","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/primitives/DesktopOnlyGate.jsx","line":38,"key":"title","origin":"destructure","via":"title@82","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/primitives/Dialog.jsx","line":13,"key":"title","origin":"destructure","via":"title@49","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/primitives/Dialog.jsx","line":13,"key":"title","origin":"destructure","via":"title@98","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/primitives/Dialog.jsx","line":141,"key":"title","origin":"destructure","via":"title@157","cls":"COPY","extra":"logical-??-right","consumer":"heading ?? title"}
+{"file":"src/components/primitives/Dialog.jsx","line":171,"key":"title","origin":"destructure","via":"title@190","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/primitives/Dialog.jsx","line":230,"key":"title","origin":"destructure","via":"title@242","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/primitives/Dialog.jsx","line":230,"key":"title","origin":"destructure","via":"title@262","cls":"COPY","extra":"logical-||-right","consumer":"label || title"}
+{"file":"src/components/primitives/Disclosure.jsx","line":10,"key":"title","origin":"destructure","via":"title@85","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/primitives/PageHeader.jsx","line":28,"key":"title","origin":"destructure","via":"title@52","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/primitives/PortablePopup.jsx","line":45,"key":"title","origin":"destructure","via":"title@88","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/primitives/PortablePopup.jsx","line":45,"key":"title","origin":"destructure","via":"title@112","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/primitives/PortablePopup.jsx","line":45,"key":"title","origin":"destructure","via":"title@117","cls":"PRINT","extra":"template","consumer":"`Close ${title}`"}
+{"file":"src/components/primitives/RegenerationDeltaCard.jsx","line":259,"key":"title","origin":"destructure","via":"title@269","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/primitives/RegenerationDeltaCard.jsx","line":259,"key":"title","origin":"destructure","via":"title@278","cls":"PRINT","extra":"template","consumer":"`${title}-${idx}`"}
+{"file":"src/components/session/SessionMode.jsx","line":255,"key":"title","origin":"member","cls":"COPY","extra":"array","consumer":"[TONIGHT_COPY.title, \"sf-session-tonight\"]"}
+{"file":"src/components/session/SessionMode.jsx","line":414,"key":"title","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"n?.role || n?.title"}
+{"file":"src/components/session/SessionMode.jsx","line":414,"key":"title","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"n.role || n.title"}
+{"file":"src/components/settlement/SystemStateBar.jsx","line":44,"key":"title","origin":"destructure","via":"title@66","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/settlements/LivingWorldSignalRow.jsx","line":43,"key":"title","origin":"destructure","via":"title@47","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/components/settlements/RealmStrip.jsx","line":202,"key":"title","origin":"destructure","via":"title@204","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/data/holderTitleForms.js","line":73,"key":"title","origin":"member","via":"face@74","cls":"OTHER","extra":"UnaryExpression","consumer":"typeof face"}
+{"file":"src/data/holderTitleForms.js","line":73,"key":"title","origin":"member","via":"face@74","cls":"EQ","extra":"===","consumer":"role === face"}
+{"file":"src/data/holderTitleForms.js","line":73,"key":"title","origin":"member","via":"face@75","cls":"ARG","extra":"hasOwn","consumer":"Object.hasOwn(HOLDER_TITLE_FORMS, face)"}
+{"file":"src/data/holderTitleForms.js","line":73,"key":"title","origin":"member","via":"face@75","cls":"LOOKUP","extra":"index","consumer":"HOLDER_TITLE_FORMS[face]"}
+{"file":"src/data/holderTitleForms.js","line":73,"key":"title","origin":"member","via":"face@76","cls":"COPY","extra":"ternary-branch","consumer":"forms && (forms.female === role || forms.male === role || forms.any === role) ? face : role"}
+{"file":"src/data/holderTitleForms.js","line":86,"key":"title","origin":"member","via":"title@88","cls":"OTHER","extra":"UnaryExpression","consumer":"typeof title"}
+{"file":"src/data/holderTitleForms.js","line":86,"key":"title","origin":"member","via":"title@88","cls":"EQ","extra":"===","consumer":"title === face"}
+{"file":"src/data/holderTitleForms.js","line":86,"key":"title","origin":"member","via":"title@88","cls":"RETURN","extra":"","consumer":"return title;"}
+{"file":"src/data/holderTitleForms.js","line":86,"key":"title","origin":"member","via":"title@90","cls":"EQ","extra":"===","consumer":"forms.female === title"}
+{"file":"src/data/holderTitleForms.js","line":86,"key":"title","origin":"member","via":"title@90","cls":"EQ","extra":"===","consumer":"forms.male === title"}
+{"file":"src/data/holderTitleForms.js","line":86,"key":"title","origin":"member","via":"title@90","cls":"EQ","extra":"===","consumer":"forms.any === title"}
+{"file":"src/data/holderTitleForms.js","line":86,"key":"title","origin":"member","via":"title@90","cls":"COPY","extra":"ternary-branch","consumer":"forms && (forms.female === title || forms.male === title || forms.any === title) ? face : title"}
+{"file":"src/data/holderTitleForms.js","line":87,"key":"title","origin":"member","via":"face@88","cls":"OTHER","extra":"UnaryExpression","consumer":"typeof face"}
+{"file":"src/data/holderTitleForms.js","line":87,"key":"title","origin":"member","via":"face@88","cls":"EQ","extra":"===","consumer":"title === face"}
+{"file":"src/data/holderTitleForms.js","line":87,"key":"title","origin":"member","via":"face@89","cls":"ARG","extra":"hasOwn","consumer":"Object.hasOwn(HOLDER_TITLE_FORMS, face)"}
+{"file":"src/data/holderTitleForms.js","line":87,"key":"title","origin":"member","via":"face@89","cls":"LOOKUP","extra":"index","consumer":"HOLDER_TITLE_FORMS[face]"}
+{"file":"src/data/holderTitleForms.js","line":87,"key":"title","origin":"member","via":"face@90","cls":"COPY","extra":"ternary-branch","consumer":"forms && (forms.female === title || forms.male === title || forms.any === title) ? face : title"}
+{"file":"src/data/holderTitleForms.js","line":121,"key":"title","origin":"member","via":"face@122","cls":"OTHER","extra":"UnaryExpression","consumer":"typeof face"}
+{"file":"src/data/holderTitleForms.js","line":121,"key":"title","origin":"member","via":"face@122","cls":"ARG","extra":"hasOwn","consumer":"Object.hasOwn(HOLDER_TITLE_FORMS, face)"}
+{"file":"src/data/holderTitleForms.js","line":121,"key":"title","origin":"member","via":"face@123","cls":"LOOKUP","extra":"index","consumer":"HOLDER_TITLE_FORMS[face]"}
+{"file":"src/data/holderTitleForms.js","line":121,"key":"title","origin":"member","via":"face@127","cls":"EQ","extra":"===","consumer":"t === face"}
+{"file":"src/data/holderTitleForms.js","line":123,"key":"title","origin":"member","via":"t@124","cls":"EQ","extra":"===","consumer":"t === forms.female"}
+{"file":"src/data/holderTitleForms.js","line":123,"key":"title","origin":"member","via":"t@125","cls":"EQ","extra":"===","consumer":"t === forms.male"}
+{"file":"src/data/holderTitleForms.js","line":123,"key":"title","origin":"member","via":"t@127","cls":"EQ","extra":"===","consumer":"t === face"}
+{"file":"src/data/holderTitleForms.js","line":135,"key":"title","origin":"member","cls":"COPY","extra":"ternary-branch","consumer":"CULTURE_TRUE_127_FACES.includes(face) ? face : /** @type {Record<string, any> | null} */ (card && typeof card === 'object' ? card : null)?.title"}
+{"file":"src/data/holderTitleForms.js","line":165,"key":"title","origin":"member","via":"face@166","cls":"OTHER","extra":"UnaryExpression","consumer":"typeof face"}
+{"file":"src/data/holderTitleForms.js","line":165,"key":"title","origin":"member","via":"face@166","cls":"LOOKUP","extra":"includes","consumer":"CULTURE_TRUE_127_FACES.includes(face)"}
+{"file":"src/data/holderTitleForms.js","line":165,"key":"title","origin":"member","via":"face@166","cls":"LOOKUP","extra":"index","consumer":"CULTURE_TRUE_127_FORMS[face]"}
+{"file":"src/data/holderTitleForms.js","line":167,"key":"title","origin":"member","cls":"EQ","extra":"===","consumer":"c?.title === female"}
+{"file":"src/data/roadmapLedger.js","line":91,"key":"title","origin":"member","cls":"OTHER","extra":"UnaryExpression","consumer":"typeof entry.title"}
+{"file":"src/data/roadmapLedger.js","line":91,"key":"title","origin":"member","cls":"STRM","extra":"length","consumer":"entry.title.length"}
+{"file":"src/domain/ai/stateSlicers.js","line":67,"key":"title","origin":"member","cls":"PRINT","extra":"template","consumer":"`${titlePrefix}: ${sec.title}`"}
+{"file":"src/domain/ai/stateSlicers.js","line":67,"key":"title","origin":"member","cls":"COPY","extra":"ternary-branch","consumer":"titlePrefix ? `${titlePrefix}: ${sec.title}` : sec.title"}
+{"file":"src/domain/ai/stateSlicers.js","line":195,"key":"title","origin":"member","cls":"COPY","extra":"key title","consumer":"title: sec.title"}
+{"file":"src/domain/certification/subsystemCertification.js","line":468,"key":"title","origin":"member","cls":"COPY","extra":"key title","consumer":"title: row.title"}
+{"file":"src/domain/compendium/searchIndex.js","line":204,"key":"title","origin":"member","cls":"COPY","extra":"key term","consumer":"term: f.title"}
+{"file":"src/domain/content/customContentUsage.js","line":486,"key":"title","origin":"member","cls":"COPY","extra":"logical-??-right","consumer":"entry.headline ?? entry.title"}
+{"file":"src/domain/display/chronicleReadModel.js","line":448,"key":"title","origin":"member","cls":"PRINT","extra":"template","consumer":"`${frame}: ${top.title}`"}
+{"file":"src/domain/display/dossierViewModel.js","line":374,"key":"title","origin":"member","cls":"ARG","extra":"exec","consumer":"/^Imports (.+)$/.exec(String(d?.title || ''))"}
+{"file":"src/domain/display/galleryVeil.js","line":213,"key":"title","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"card.name || card.title"}
+{"file":"src/domain/display/galleryVeil.js","line":1020,"key":"title","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"str(card.name) || str(card.title)"}
+{"file":"src/domain/display/publicSafe.js","line":270,"key":"title","origin":"member","cls":"COPY","extra":"key title","consumer":"title: npc.title"}
+{"file":"src/domain/display/stateProse/generalStateProse.js","line":2190,"key":"title","origin":"member","cls":"ARG","extra":"text","consumer":"text(i?.title)"}
+{"file":"src/domain/display/stateProse/relationshipsDeskRead.js","line":184,"key":"title","origin":"member","cls":"RETURN","extra":"","consumer":"(card) => card.title || card.description"}
+{"file":"src/domain/display/viabilityFilter.js","line":46,"key":"title","origin":"member","cls":"LOOKUP","extra":"includes","consumer":"VIABILITY_EXCLUDED_TITLES.includes(item.title ?? '')"}
+{"file":"src/domain/display/warResolve.js","line":234,"key":"title","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"n?.role || n?.title"}
+{"file":"src/domain/dossier/chronicleFeed.js","line":61,"key":"title","origin":"member","via":"title@68","cls":"COPY","extra":"key title","consumer":"title"}
+{"file":"src/domain/dossier/chronicleFeed.js","line":100,"key":"title","origin":"member","cls":"TRUTHY","extra":"","consumer":"e && (e.title || e.summary)"}
+{"file":"src/domain/dossier/chronicleFeed.js","line":164,"key":"title","origin":"member","cls":"COPY","extra":"key what","consumer":"what: e.title"}
+{"file":"src/domain/dossier/dossierSearch.js","line":276,"key":"title","origin":"member","cls":"COPY","extra":"array","consumer":"[ npc.title, npc.role, ...cardPowerNames(npc), cardHouseOf(npc), npc.structuralPosition, ...traits.map((t) => (t ? t.value : '')), ...(dmFieldsSearchable ? [npc.activeConstraint, asRecord(npc.goal"}
+{"file":"src/domain/dossier/entityLinks.js","line":276,"key":"title","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"raw.name || raw.title"}
+{"file":"src/domain/dossier/entityLinks.js","line":342,"key":"title","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"event.name || event.title"}
+{"file":"src/domain/dossier/entityLinks.js","line":497,"key":"title","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"event.name || event.title"}
+{"file":"src/domain/dossier/entityLinks.js","line":498,"key":"title","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"event.name || event.title"}
+{"file":"src/domain/dossier/plotHooks.js","line":530,"key":"title","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"npc.role || npc.title"}
+{"file":"src/domain/dossier/seatHolder.js","line":102,"key":"title","origin":"member","cls":"ARG","extra":"text","consumer":"text(npc?.title)"}
+{"file":"src/domain/entities/npcs.js","line":147,"key":"title","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"npc?.role || npc?.title"}
+{"file":"src/domain/facts/factsOf.js","line":265,"key":"title","origin":"member","cls":"OTHER","extra":"UnaryExpression","consumer":"typeof ia?.title"}
+{"file":"src/domain/facts/factsOf.js","line":265,"key":"title","origin":"member","cls":"EQ","extra":"===","consumer":"ia.title === ib?.title"}
+{"file":"src/domain/facts/factsOf.js","line":265,"key":"title","origin":"member","cls":"EQ","extra":"===","consumer":"ia.title === ib?.title"}
+{"file":"src/domain/facts/magic.js","line":79,"key":"title","origin":"member","cls":"OTHER","extra":"UnaryExpression","consumer":"typeof p?.title"}
+{"file":"src/domain/facts/magic.js","line":79,"key":"title","origin":"member","cls":"COPY","extra":"ternary-branch","consumer":"typeof p?.title === 'string' ? p.title : ''"}
+{"file":"src/domain/facts/pairPlace.js","line":34,"key":"title","origin":"member","cls":"OTHER","extra":"UnaryExpression","consumer":"typeof ia?.title"}
+{"file":"src/domain/facts/pairPlace.js","line":34,"key":"title","origin":"member","cls":"EQ","extra":"===","consumer":"ia.title === ib?.title"}
+{"file":"src/domain/facts/pairPlace.js","line":34,"key":"title","origin":"member","cls":"EQ","extra":"===","consumer":"ia.title === ib?.title"}
+{"file":"src/domain/facts/registeredWords.js","line":630,"key":"title","origin":"member","cls":"DOOR","extra":"titleWordKey","consumer":"titleWordKey(String(card?.title ?? ''))"}
+{"file":"src/domain/facts/sovereign.js","line":97,"key":"title","origin":"member","cls":"ARG","extra":"text","consumer":"text(n?.title)"}
+{"file":"src/domain/facts/sovereign.js","line":97,"key":"title","origin":"member","cls":"ARG","extra":"text","consumer":"text(n?.institution?.title)"}
+{"file":"src/domain/facts/warIronHook.js","line":58,"key":"title","origin":"member","cls":"ARG","extra":"exec","consumer":"/^Imports (.+)$/.exec(String(/** @type {{ title?: unknown } | null} */ (d)?.title ?? ''))"}
+{"file":"src/domain/generationContentProfile.js","line":167,"key":"title","origin":"member","cls":"COPY","extra":"array","consumer":"[ record.name, record.label, record.title, record.type, record.desc, record.description, record.summary, ]"}
+{"file":"src/domain/institutions/institutionTable.js","line":397,"key":"title","origin":"member","cls":"ARG","extra":"text","consumer":"text(npc?.title)"}
+{"file":"src/domain/magicReliance.js","line":137,"key":"title","origin":"member","cls":"PRINT","extra":"template","consumer":"`${str(person.role)} ${str(person.title)}`"}
+{"file":"src/domain/pendingEditIntents.js","line":113,"key":"title","origin":"member","via":"title@114","cls":"EQ","extra":"!==","consumer":"title !== null"}
+{"file":"src/domain/pendingEditIntents.js","line":113,"key":"title","origin":"member","via":"title@114","cls":"OTHER","extra":"UnaryExpression","consumer":"typeof title"}
+{"file":"src/domain/pendingEditIntents.js","line":113,"key":"title","origin":"member","via":"title@115","cls":"COPY","extra":"key title","consumer":"title"}
+{"file":"src/domain/people/cardDoor.js","line":56,"key":"title","origin":"member","cls":"ARG","extra":"savedFaceHonorific","consumer":"savedFaceHonorific(inst.title, c.title, seed)"}
+{"file":"src/domain/people/cardDoor.js","line":56,"key":"title","origin":"member","cls":"ARG","extra":"savedFaceHonorific","consumer":"savedFaceHonorific(inst.title, c.title, seed)"}
+{"file":"src/domain/people/cardDoor.js","line":56,"key":"title","origin":"member","cls":"ARG","extra":"honorificOfTitle","consumer":"honorificOfTitle(inst.title, honorificSexOf(c), seed, place)"}
+{"file":"src/domain/people/cardPowers.js","line":124,"key":"title","origin":"member","cls":"EQ","extra":"!==","consumer":"role !== String(c.title || '').trim()"}
+{"file":"src/domain/people/cardPowers.js","line":124,"key":"title","origin":"member","cls":"EQ","extra":"!==","consumer":"role !== inst.title"}
+{"file":"src/domain/people/cardPowers.js","line":136,"key":"title","origin":"member","via":"title@141","cls":"ARG","extra":"nameHoldsRole","consumer":"nameHoldsRole(c.name, title)"}
+{"file":"src/domain/people/cardPowers.js","line":136,"key":"title","origin":"member","via":"title@146","cls":"COPY","extra":"logical-||-right","consumer":"cardInstitutionOf(card)?.title || title"}
+{"file":"src/domain/people/cardPowers.js","line":136,"key":"title","origin":"member","via":"title@146","cls":"COPY","extra":"ternary-branch","consumer":"held ? '' : title"}
+{"file":"src/domain/people/cardPowers.js","line":136,"key":"title","origin":"member","via":"title@147","cls":"PRINT","extra":"template","consumer":"`${title} and ${office}`"}
+{"file":"src/domain/people/cardPowers.js","line":136,"key":"title","origin":"member","via":"title@149","cls":"EQ","extra":"===","consumer":"role === title"}
+{"file":"src/domain/people/cardPowers.js","line":146,"key":"title","origin":"member","cls":"ARG","extra":"lastWordOf","consumer":"lastWordOf(cardInstitutionOf(card)?.title || title)"}
+{"file":"src/domain/people/cardPowers.js","line":185,"key":"title","origin":"member","cls":"COPY","extra":"key title","consumer":"title: String(inst.title || '')"}
+{"file":"src/domain/people/patronage.js","line":197,"key":"title","origin":"member","cls":"ARG","extra":"styledTitleOf","consumer":"styledTitleOf(card.title ?? card.role ?? '', honorificSexOf(card))"}
+{"file":"src/domain/people/seatKeeper.js","line":69,"key":"title","origin":"member","cls":"TRUTHY","extra":"","consumer":"!inst?.title"}
+{"file":"src/domain/people/seatKeeper.js","line":72,"key":"title","origin":"member","cls":"ARG","extra":"savedFaceHonorific","consumer":"savedFaceHonorific(inst.title, c.title, seed)"}
+{"file":"src/domain/people/seatKeeper.js","line":72,"key":"title","origin":"member","cls":"ARG","extra":"savedFaceHonorific","consumer":"savedFaceHonorific(inst.title, c.title, seed)"}
+{"file":"src/domain/people/seatKeeper.js","line":72,"key":"title","origin":"member","cls":"ARG","extra":"honorificOfTitle","consumer":"honorificOfTitle(inst.title, honorificSexOf(c), seed, { culture })"}
+{"file":"src/domain/people/seatKeeper.js","line":100,"key":"title","origin":"member","via":"title@101","cls":"TRUTHY","extra":"","consumer":"title && !nameHoldsRole(keeper.name, title)"}
+{"file":"src/domain/people/seatKeeper.js","line":100,"key":"title","origin":"member","via":"title@101","cls":"ARG","extra":"nameHoldsRole","consumer":"nameHoldsRole(keeper.name, title)"}
+{"file":"src/domain/people/seatKeeper.js","line":100,"key":"title","origin":"member","via":"title@101","cls":"PRINT","extra":"template","consumer":"`${keeper.name}, ${title},`"}
+{"file":"src/domain/people/seatKeeperDisplay.js","line":34,"key":"title","origin":"member","cls":"REGEX","extra":"replace","consumer":"String(/** @type {KeeperCard | null} */ (card)?.title || '').replace"}
+{"file":"src/domain/people/seatKeeperDisplay.js","line":56,"key":"title","origin":"member","via":"title@57","cls":"TRUTHY","extra":"","consumer":"title && !nameHoldsRole(face.name, title)"}
+{"file":"src/domain/people/seatKeeperDisplay.js","line":56,"key":"title","origin":"member","via":"title@57","cls":"ARG","extra":"nameHoldsRole","consumer":"nameHoldsRole(face.name, title)"}
+{"file":"src/domain/people/seatKeeperDisplay.js","line":56,"key":"title","origin":"member","via":"title@57","cls":"PRINT","extra":"template","consumer":"`, ${title}`"}
+{"file":"src/domain/rulingPower.js","line":738,"key":"title","origin":"member","cls":"TRUTHY","extra":"","consumer":"worn.length && worn[0].title"}
+{"file":"src/domain/rulingPower.js","line":738,"key":"title","origin":"member","cls":"EQ","extra":"!==","consumer":"worn[0].role !== worn[0].title"}
+{"file":"src/domain/rulingPower.js","line":740,"key":"title","origin":"member","cls":"TRUTHY","extra":"","consumer":"n.title ? { role: n.title } : {}"}
+{"file":"src/domain/rulingPower.js","line":740,"key":"title","origin":"member","cls":"COPY","extra":"key role","consumer":"role: n.title"}
+{"file":"src/domain/simulationSpine.js","line":530,"key":"title","origin":"member","cls":"ARG","extra":"firstText","consumer":"firstText( s.economicViability?.issues?.[0]?.title, s.economicViability?.issues?.[0], )"}
+{"file":"src/domain/summary/settlementQuickGuide.js","line":1180,"key":"title","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"npc.role || npc.title"}
+{"file":"src/domain/summary/tonightAtTheTable.js","line":130,"key":"title","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"npc.role || npc.title"}
+{"file":"src/domain/summary/tonightSheet.js","line":552,"key":"title","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"npc.role || npc.title"}
+{"file":"src/domain/traditions/traditionDescription.js","line":388,"key":"title","origin":"member","cls":"TRUTHY","extra":"","consumer":"!str(house.title)"}
+{"file":"src/domain/traditions/traditionDescription.js","line":389,"key":"title","origin":"member","cls":"COPY","extra":"key title","consumer":"title: str(card.title) || str(house.title)"}
+{"file":"src/domain/traditions/traditionDescription.js","line":389,"key":"title","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"str(card.title) || str(house.title)"}
+{"file":"src/domain/traditions/traditionDescription.js","line":546,"key":"title","origin":"member","cls":"ARG","extra":"nameHoldsRole","consumer":"nameHoldsRole(person.name, person.title)"}
+{"file":"src/domain/traditions/traditionDescription.js","line":548,"key":"title","origin":"member","cls":"COPY","extra":"ternary-branch","consumer":"person ? person.title : ''"}
+{"file":"src/domain/voices/voicePlan.js","line":150,"key":"title","origin":"member","cls":"COPY","extra":"key role","consumer":"role: str(npc.title) || str(npc.role)"}
+{"file":"src/domain/worldPulse/envoyCasting.js","line":95,"key":"title","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"npc.role || npc.title"}
+{"file":"src/domain/worldPulse/npcAgency.js","line":285,"key":"title","origin":"member","cls":"PRINT","extra":"template","consumer":"`${npc.name || ''} ${npc.label || ''} ${npc.role || ''} ${npc.title || ''} ${npc.description || ''}`"}
+{"file":"src/foundry/journalPages.js","line":211,"key":"title","origin":"member","cls":"ARG","extra":"esc","consumer":"esc(n.title || '')"}
+{"file":"src/foundry/journalPages.js","line":217,"key":"title","origin":"member","cls":"ARG","extra":"kv","consumer":"kv('Role', n.title)"}
+{"file":"src/foundry/journalPages.js","line":464,"key":"title","origin":"member","cls":"ARG","extra":"esc","consumer":"esc(e.title || humanize(e.type || 'Event'))"}
+{"file":"src/foundry/journalPages.js","line":477,"key":"title","origin":"member","cls":"ARG","extra":"esc","consumer":"esc(i.title || 'Issue')"}
+{"file":"src/foundry/journalPages.js","line":593,"key":"title","origin":"member","cls":"ARG","extra":"push","consumer":"push(TONIGHT_COPY.title, tonightPage(settlement))"}
+{"file":"src/foundry/moduleBuilder.js","line":163,"key":"title","origin":"member","cls":"COPY","extra":"key title","consumer":"title: manifest.title"}
+{"file":"src/generators/aiLayer.js","line":204,"key":"title","origin":"member","cls":"RETURN","extra":"","consumer":"i => i.title"}
+{"file":"src/generators/economy/foodBalance.js","line":705,"key":"title","origin":"member","cls":"PRINT","extra":"template","consumer":"`${w.title} ${w.category || ''}`"}
+{"file":"src/generators/economy/viability.js","line":561,"key":"title","origin":"member","cls":"EQ","extra":"===","consumer":"warnings[i].title === LOCALLY_SUSTAINED"}
+{"file":"src/generators/generationCoherence.js","line":487,"key":"title","origin":"member","cls":"ARG","extra":"exec","consumer":"/^Imports (.+)$/.exec(String(entry?.title || ''))"}
+{"file":"src/generators/generationContext.js","line":163,"key":"title","origin":"member","cls":"COPY","extra":"array","consumer":"[ candidate.role, candidate.secret, candidate.what, candidate.stakes, candidate.name, candidate.label, candidate.title, candidate.type, candidate.desc, candidate.description, c"}
+{"file":"src/generators/generationContext.js","line":297,"key":"title","origin":"member","cls":"PRINT","extra":"template","consumer":"`${entity.role || entity.name || ''} ${entity.title || ''}`"}
+{"file":"src/generators/legacyGenerator.js","line":127,"key":"title","origin":"member","cls":"COPY","extra":"logical-??-right","consumer":"ev?.name ?? ev?.title"}
+{"file":"src/generators/npcGenerator.js","line":114,"key":"title","origin":"member","cls":"ARG","extra":"titleLinesFor","consumer":"titleLinesFor(options.title)"}
+{"file":"src/generators/npcGenerator.js","line":283,"key":"title","origin":"member","cls":"WRITE","extra":"","consumer":"npc.title = `${pickCulturalTitle(culture, 'guild_master')} of ${guildName}`"}
+{"file":"src/generators/npcGenerator.js","line":1231,"key":"title","origin":"member","cls":"ARG","extra":"generateSingleNPC","consumer":"generateSingleNPC( candidate.role, candidate.title, candidate.category, culture, tier, npcConfig, institutions, hookRegistry, worldLaw, )"}
+{"file":"src/generators/npcGenerator.js","line":1276,"key":"title","origin":"member","cls":"ARG","extra":"generateSingleNPC","consumer":"generateSingleNPC( chosen.role, chosen.title, chosen.category, culture, tier, npcConfig, institutions, hookRegistry, worldLaw, )"}
+{"file":"src/generators/npcStructure.js","line":563,"key":"title","origin":"member","via":"title@564","cls":"TRUTHY","extra":"","consumer":"cardOfficeOf(npc) && title"}
+{"file":"src/generators/npcStructure.js","line":563,"key":"title","origin":"member","via":"title@564","cls":"PRINT","extra":"template","consumer":"`Still ${title} as well.`"}
+{"file":"src/generators/npcStructure.js","line":693,"key":"title","origin":"member","cls":"EQ","extra":"===","consumer":"(npc?.institution?.title ?? npc?.title) === CLAIMANT_FACE.title"}
+{"file":"src/generators/npcStructure.js","line":693,"key":"title","origin":"member","cls":"COPY","extra":"logical-??-right","consumer":"npc?.institution?.title ?? npc?.title"}
+{"file":"src/generators/npcStructure.js","line":693,"key":"title","origin":"member","cls":"EQ","extra":"===","consumer":"(npc?.institution?.title ?? npc?.title) === CLAIMANT_FACE.title"}
+{"file":"src/generators/people/castPowers.js","line":350,"key":"title","origin":"member","cls":"WRITE","extra":"","consumer":"card.title = titleForHolder(row.title, card.gender)"}
+{"file":"src/generators/people/castPowers.js","line":350,"key":"title","origin":"member","cls":"ARG","extra":"titleForHolder","consumer":"titleForHolder(row.title, card.gender)"}
+{"file":"src/generators/people/castPowers.js","line":351,"key":"title","origin":"member","cls":"OTHER","extra":"AssignmentExpression","consumer":"card.role = card.title"}
+{"file":"src/generators/people/castPowers.js","line":353,"key":"title","origin":"member","cls":"COPY","extra":"key title","consumer":"title: row.title"}
+{"file":"src/generators/people/castPowers.js","line":366,"key":"title","origin":"member","cls":"PRINT","extra":"template","consumer":"`${base} (${card.title})`"}
+{"file":"src/generators/people/castPowers.js","line":370,"key":"title","origin":"member","cls":"ARG","extra":"hookPoolFor","consumer":"hookPoolFor(row.title, null, { category: row.category })"}
+{"file":"src/generators/people/castPowers.js","line":508,"key":"title","origin":"member","cls":"LOOKUP","extra":"includes","consumer":"titles.includes(String(m.card?.title || ''))"}
+{"file":"src/generators/people/personHooks.js","line":90,"key":"title","origin":"member","cls":"ARG","extra":"titlePoolName","consumer":"titlePoolName(npc.title)"}
+{"file":"src/generators/people/representatives.js","line":321,"key":"title","origin":"member","cls":"ARG","extra":"titlePoolName","consumer":"titlePoolName(card.title)"}
+{"file":"src/generators/people/representatives.js","line":515,"key":"title","origin":"member","cls":"WRITE","extra":"","consumer":"card.title = title"}
+{"file":"src/generators/people/representatives.js","line":541,"key":"title","origin":"destructure","via":"title@542","cls":"ARG","extra":"birth","consumer":"birth(cardIdFor(key, taken, isHideableHouse(house) ? veil : null), seatPoolFor(tier), title, { kind: 'house', key, family: family?.key ?? null, title, veiled: isHideableHouse(house) }, hookPoolFor(title, null, { "}
+{"file":"src/generators/people/representatives.js","line":541,"key":"title","origin":"destructure","via":"title@542","cls":"COPY","extra":"key title","consumer":"title"}
+{"file":"src/generators/people/representatives.js","line":541,"key":"title","origin":"destructure","via":"title@543","cls":"ARG","extra":"hookPoolFor","consumer":"hookPoolFor(title, null, { seat: true })"}
+{"file":"src/generators/people/representatives.js","line":556,"key":"title","origin":"destructure","via":"title@558","cls":"ARG","extra":"birth","consumer":"birth(SEAT_CARD_ID, seatPoolFor(tier), title, { kind: 'power', key: governingName, family: null, title, veiled: isVeiledPower(governing) }, hookPoolFor(title, null, { seat: true }).pool)"}
+{"file":"src/generators/people/representatives.js","line":556,"key":"title","origin":"destructure","via":"title@558","cls":"COPY","extra":"key title","consumer":"title"}
+{"file":"src/generators/people/representatives.js","line":556,"key":"title","origin":"destructure","via":"title@559","cls":"ARG","extra":"hookPoolFor","consumer":"hookPoolFor(title, null, { seat: true })"}
+{"file":"src/generators/people/representatives.js","line":571,"key":"title","origin":"member","cls":"ARG","extra":"titleForHolder","consumer":"titleForHolder(card.title, card.gender)"}
+{"file":"src/generators/people/representatives.js","line":571,"key":"title","origin":"member","cls":"EQ","extra":"!==","consumer":"t !== card.title"}
+{"file":"src/generators/people/representatives.js","line":571,"key":"title","origin":"member","cls":"WRITE","extra":"","consumer":"card.title = t"}
+{"file":"src/generators/people/representatives.js","line":571,"key":"title","origin":"member","cls":"EQ","extra":"===","consumer":"card.role === card.institution?.title"}
+{"file":"src/lib/aiAnalyst.js","line":77,"key":"title","origin":"member","cls":"COPY","extra":"array","consumer":"[s.id, s.title]"}
+{"file":"src/lib/gallery.js","line":1063,"key":"title","origin":"member","cls":"EQ","extra":"!==","consumer":"metadata.title !== undefined"}
+{"file":"src/lib/gallery.js","line":1064,"key":"title","origin":"member","cls":"ARG","extra":"sanitizeGalleryTitle","consumer":"sanitizeGalleryTitle(metadata.title)"}
+{"file":"src/lib/interview.js","line":129,"key":"title","origin":"member","cls":"COPY","extra":"array","consumer":"[s.id, s.title]"}
+{"file":"src/lib/roadSceneAi.js","line":27,"key":"title","origin":"member","cls":"COPY","extra":"key title","consumer":"title: sec.title"}
+{"file":"src/lib/routes.js","line":406,"key":"title","origin":"member","cls":"PRINT","extra":"template","consumer":"`${r.title} · ${SITE_NAME}`"}
+{"file":"src/lib/routes.js","line":425,"key":"title","origin":"member","cls":"COPY","extra":"ternary-branch","consumer":"VIEW_TO_ROUTE[view] ? VIEW_TO_ROUTE[view].title : undefined"}
+{"file":"src/lib/seo.js","line":295,"key":"title","origin":"member","cls":"WRITE","extra":"","consumer":"document.title = h.title"}
+{"file":"src/lib/seo.js","line":295,"key":"title","origin":"member","cls":"OTHER","extra":"AssignmentExpression","consumer":"document.title = h.title"}
+{"file":"src/lib/seo.js","line":298,"key":"title","origin":"member","cls":"ARG","extra":"upsertMeta","consumer":"upsertMeta('property', 'og:title', h.title)"}
+{"file":"src/lib/seo.js","line":300,"key":"title","origin":"member","cls":"ARG","extra":"upsertMeta","consumer":"upsertMeta('name', 'twitter:title', h.title)"}
+{"file":"src/lib/seoCompendium.js","line":89,"key":"title","origin":"member","cls":"WRITE","extra":"","consumer":"document.title = h.title"}
+{"file":"src/lib/seoCompendium.js","line":89,"key":"title","origin":"member","cls":"OTHER","extra":"AssignmentExpression","consumer":"document.title = h.title"}
+{"file":"src/lib/seoCompendium.js","line":91,"key":"title","origin":"member","cls":"ARG","extra":"upsertMeta","consumer":"upsertMeta('property', 'og:title', h.title)"}
+{"file":"src/lib/seoCompendium.js","line":95,"key":"title","origin":"member","cls":"ARG","extra":"upsertMeta","consumer":"upsertMeta('name', 'twitter:title', h.title)"}
+{"file":"src/lib/seoCompendium.js","line":158,"key":"title","origin":"member","cls":"COPY","extra":"key title","consumer":"title: meta.title"}
+{"file":"src/lib/seoCompendium.js","line":170,"key":"title","origin":"member","cls":"WRITE","extra":"","consumer":"document.title = h.title"}
+{"file":"src/lib/seoCompendium.js","line":170,"key":"title","origin":"member","cls":"OTHER","extra":"AssignmentExpression","consumer":"document.title = h.title"}
+{"file":"src/lib/seoCompendium.js","line":172,"key":"title","origin":"member","cls":"ARG","extra":"upsertMeta","consumer":"upsertMeta('property', 'og:title', h.title)"}
+{"file":"src/lib/seoCompendium.js","line":176,"key":"title","origin":"member","cls":"ARG","extra":"upsertMeta","consumer":"upsertMeta('name', 'twitter:title', h.title)"}
+{"file":"src/lib/seoDossier.js","line":67,"key":"title","origin":"member","cls":"WRITE","extra":"","consumer":"document.title = pageTitle"}
+{"file":"src/lib/seoDossier.js","line":99,"key":"title","origin":"member","cls":"TRUTHY","extra":"","consumer":"!hub?.title"}
+{"file":"src/lib/seoDossier.js","line":100,"key":"title","origin":"member","cls":"PRINT","extra":"template","consumer":"`${hub.title} · ${SITE_NAME}`"}
+{"file":"src/lib/seoDossier.js","line":104,"key":"title","origin":"member","cls":"WRITE","extra":"","consumer":"document.title = pageTitle"}
+{"file":"src/lib/seoDossier.js","line":116,"key":"title","origin":"member","cls":"COPY","extra":"key name","consumer":"name: hub.title"}
+{"file":"src/lib/structuralFingerprint.js","line":134,"key":"title","origin":"member","cls":"LOOKUP","extra":"has","consumer":"FALLBACK_TITLES.has(str(n?.title))"}
+{"file":"src/pdf/SettlementPDF.jsx","line":159,"key":"title","origin":"member","cls":"COPY","extra":"key title","consumer":"title: TONIGHT_COPY.title"}
+{"file":"src/pdf/lib/format.js","line":54,"key":"title","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"item.label || item.name || item.title"}
+{"file":"src/pdf/lib/headlines.js","line":432,"key":"title","origin":"member","cls":"ARG","extra":"nameHoldsRole","consumer":"nameHoldsRole(top.name, top.title)"}
+{"file":"src/pdf/lib/headlines.js","line":432,"key":"title","origin":"member","cls":"COPY","extra":"ternary-branch","consumer":"nameHoldsRole(top.name, top.title) ? '' : top.title"}
+{"file":"src/pdf/lib/liveWorld.js","line":270,"key":"title","origin":"member","cls":"COPY","extra":"key title","consumer":"title: doc.title"}
+{"file":"src/pdf/lib/viewModel.js","line":269,"key":"title","origin":"member","cls":"COPY","extra":"key title","consumer":"title: npc.title"}
+{"file":"src/pdf/lib/viewModel.js","line":647,"key":"title","origin":"member","cls":"COPY","extra":"key title","consumer":"title: iss?.title"}
+{"file":"src/pdf/lib/viewModel.js","line":696,"key":"title","origin":"member","cls":"COPY","extra":"key title","consumer":"title: e?.title || e?.name || null"}
+{"file":"src/pdf/lib/viewModel.js","line":778,"key":"title","origin":"member","cls":"COPY","extra":"key title","consumer":"title: n?.title || n?.role || n?.presentation || null"}
+{"file":"src/pdf/lib/viewModelBodySlices.js","line":97,"key":"title","origin":"member","cls":"COPY","extra":"key title","consumer":"title: iss?.title"}
+{"file":"src/pdf/primitives/Callout.jsx","line":11,"key":"title","origin":"destructure","via":"title@29","cls":"TRUTHY","extra":"","consumer":"title && ( <Text style={{ ...type.section, color: accent, fontSize: pt['13'], marginBottom: 4 }}> {title} </Text> )"}
+{"file":"src/pdf/primitives/Callout.jsx","line":11,"key":"title","origin":"destructure","via":"title@31","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/pdf/primitives/Dense.jsx","line":52,"key":"title","origin":"destructure","via":"title@71","cls":"ARG","extra":"val","consumer":"val(title)"}
+{"file":"src/pdf/primitives/Section.jsx","line":12,"key":"title","origin":"destructure","via":"title@18","cls":"PRINT","extra":"jsx","consumer":"{title}"}
+{"file":"src/pdf/sections/AIAppendix.jsx","line":240,"key":"title","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"item.text || item.what || item.description || item.summary || item.label || item.title"}
+{"file":"src/pdf/sections/AIAppendix.jsx","line":247,"key":"title","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"e.name || e.label || e.title"}
+{"file":"src/pdf/sections/EconomicsTrade.jsx","line":403,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{iss.title}"}
+{"file":"src/pdf/sections/FaithWar.jsx","line":296,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{doc.title}"}
+{"file":"src/pdf/sections/HistoryFounding.jsx","line":58,"key":"title","origin":"member","cls":"COPY","extra":"key name","consumer":"name: ev?.title"}
+{"file":"src/pdf/sections/HistoryFounding.jsx","line":226,"key":"title","origin":"member","cls":"TRUTHY","extra":"","consumer":"(ev.title || ev.type) && ( <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['9.5'] }}> {ev.title || humanize(ev.type)} {ev.title && ev.type ? ( <Text style="}
+{"file":"src/pdf/sections/HistoryFounding.jsx","line":228,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{ev.title || humanize(ev.type)}"}
+{"file":"src/pdf/sections/HistoryFounding.jsx","line":229,"key":"title","origin":"member","cls":"TRUTHY","extra":"","consumer":"ev.title && ev.type"}
+{"file":"src/pdf/sections/HistoryFounding.jsx","line":345,"key":"title","origin":"member","cls":"COPY","extra":"key label","consumer":"label: ev.title || (ev.type ? ev.type.replace(/_/g, ' ') : 'Event')"}
+{"file":"src/pdf/sections/NPCQuickRef.jsx","line":56,"key":"title","origin":"member","cls":"TRUTHY","extra":"","consumer":"npc.title && ( <Text style={{ ...type.italic, color: palette.muted, fontSize: pt['8'] }}> {npc.title} </Text> )"}
+{"file":"src/pdf/sections/NPCQuickRef.jsx","line":58,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{npc.title}"}
+{"file":"src/pdf/sections/NotableNPCs.jsx","line":142,"key":"title","origin":"member","cls":"ARG","extra":"safe","consumer":"safe(npc.title || '')"}
+{"file":"src/pdf/sections/NotableNPCs.jsx","line":324,"key":"title","origin":"member","cls":"TRUTHY","extra":"","consumer":"npc.title && ( <Text style={{ ...type.body, color: palette.second, fontSize: pt['8.5'], marginLeft: 4, flex: 1 }}> · {safe(npc.title)} </Text> )"}
+{"file":"src/pdf/sections/NotableNPCs.jsx","line":326,"key":"title","origin":"member","cls":"ARG","extra":"safe","consumer":"safe(npc.title)"}
+{"file":"src/pdf/sections/NotableNPCs.jsx","line":329,"key":"title","origin":"member","cls":"TRUTHY","extra":"","consumer":"!npc.title"}
+{"file":"src/pdf/sections/NotableNPCs.jsx","line":370,"key":"title","origin":"member","cls":"ARG","extra":"safe","consumer":"safe(npc.title || '')"}
+{"file":"src/pdf/sections/Relationships.jsx","line":183,"key":"title","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"rel.npcName || rel.title"}
+{"file":"src/pdf/sections/Relationships.jsx","line":223,"key":"title","origin":"member","cls":"ARG","extra":"humanize","consumer":"humanize(c.title || (Array.isArray(c.parties) ? c.parties.join(' vs ') : `Conflict ${i + 1}`))"}
+{"file":"src/pdf/sections/Relationships.jsx","line":227,"key":"title","origin":"member","cls":"TRUTHY","extra":"","consumer":"Array.isArray(c.parties) && c.title"}
+{"file":"src/pdf/sections/Relationships.jsx","line":295,"key":"title","origin":"member","cls":"COPY","extra":"logical-||-right","consumer":"rel?.label || rel?.title"}
+{"file":"src/pdf/sections/ResourcesProduction.jsx","line":399,"key":"title","origin":"destructure","via":"title@410","cls":"PRINT","extra":"jsx","consumer":"{title.toUpperCase()}"}
+{"file":"src/pdf/sections/ResourcesProduction.jsx","line":399,"key":"title","origin":"destructure","via":"title@418","cls":"PRINT","extra":"template","consumer":"`c-${title}-${i}`"}
+{"file":"src/pdf/sections/TableOfContents.jsx","line":36,"key":"title","origin":"member","cls":"ARG","extra":"safe","consumer":"safe(entry.title)"}
+{"file":"src/pdf/sections/TonightAtTheTable.jsx","line":39,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{TONIGHT_COPY.title}"}
+{"file":"src/pdf/sections/ViabilityAssessment.jsx","line":303,"key":"title","origin":"member","cls":"PRINT","extra":"jsx","consumer":"{iss.title || humanize(iss.type || 'Issue')}"}
+{"file":"src/pdf/sections/WhoRunsThisTown.jsx","line":25,"key":"title","origin":"member","cls":"TRUTHY","extra":"","consumer":"face?.title && !carriesTitle(face.name, String(face.title))"}
+{"file":"src/pdf/sections/WhoRunsThisTown.jsx","line":25,"key":"title","origin":"member","cls":"ARG","extra":"carriesTitle","consumer":"carriesTitle(face.name, String(face.title))"}
+{"file":"src/pdf/sections/WhoRunsThisTown.jsx","line":25,"key":"title","origin":"member","cls":"PRINT","extra":"template","consumer":"`, ${face.title}`"}
+{"file":"src/store/mapSlice.js","line":678,"key":"title","origin":"destructure","via":"title@686","cls":"COPY","extra":"key title","consumer":"title"}
+{"file":"src/utils/generateWorldBook.js","line":305,"key":"title","origin":"member","cls":"ARG","extra":"wrap","consumer":"wrap(d, book.title, CW - 20, 28)"}
+{"file":"src/utils/generateWorldBook.js","line":333,"key":"title","origin":"member","cls":"ARG","extra":"ensureSpace","consumer":"ensureSpace(d, y, rowH, book.title, pageN)"}
+{"file":"src/utils/generateWorldBook.js","line":350,"key":"title","origin":"member","cls":"ARG","extra":"footer","consumer":"footer(d, book.title, pageN)"}
+{"file":"src/utils/generateWorldBook.js","line":374,"key":"title","origin":"member","cls":"ARG","extra":"ensureSpace","consumer":"ensureSpace(d, y, 5, book.title, pageN)"}
+{"file":"src/utils/generateWorldBook.js","line":384,"key":"title","origin":"member","cls":"ARG","extra":"ensureSpace","consumer":"ensureSpace(d, y, 5, book.title, pageN)"}
+{"file":"src/utils/generateWorldBook.js","line":389,"key":"title","origin":"member","cls":"ARG","extra":"footer","consumer":"footer(d, book.title, pageN)"}
+{"file":"src/utils/generateWorldBook.js","line":398,"key":"title","origin":"member","cls":"ARG","extra":"footer","consumer":"footer(d, book.title, pageN)"}
+{"file":"src/utils/generateWorldBook.js","line":429,"key":"title","origin":"member","cls":"ARG","extra":"footer","consumer":"footer(d, book.title, pageN)"}
+{"file":"src/utils/generateWorldBook.js","line":437,"key":"title","origin":"member","cls":"ARG","extra":"ensureSpace","consumer":"ensureSpace(d, y, 8, book.title, pageN)"}
+{"file":"src/utils/generateWorldBook.js","line":441,"key":"title","origin":"member","cls":"ARG","extra":"ensureSpace","consumer":"ensureSpace(d, y, 5, book.title, pageN)"}
+{"file":"src/utils/generateWorldBook.js","line":447,"key":"title","origin":"member","cls":"ARG","extra":"footer","consumer":"footer(d, book.title, pageN)"}
+{"file":"src/utils/generateWorldBook.js","line":482,"key":"title","origin":"member","cls":"ARG","extra":"ensureSpace","consumer":"ensureSpace(d, y, 5, book.title, pageN)"}
+{"file":"src/utils/generateWorldBook.js","line":492,"key":"title","origin":"member","cls":"ARG","extra":"footer","consumer":"footer(d, book.title, pageN)"}
+{"file":"src/utils/generateWorldBook.js","line":519,"key":"title","origin":"member","cls":"ARG","extra":"footer","consumer":"footer(d, book.title, pageN)"}
+{"file":"src/utils/generateWorldBook.js","line":530,"key":"title","origin":"member","cls":"ARG","extra":"slugify","consumer":"slugify(book.title || 'world', { max: 40, fallback: 'world' })"}

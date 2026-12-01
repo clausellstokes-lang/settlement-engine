@@ -1,0 +1,198 @@
+{
+ "towns": 1800,
+ "equal": 1792,
+ "differ": 8,
+ "keyOrderOnly": 0,
+ "leavesByPath": {
+  ".npcs[].role": 8,
+  ".relationships[].npc1Role": 8,
+  ".relationships[].npc2Role": 13
+ },
+ "perTown": {
+  "V/dp-village-126.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[5].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "V/dp-village-127.json.gz": {
+   "leaves": 4,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[3].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[4].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "V/dp-village-148.json.gz": {
+   "leaves": 5,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[3].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[4].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "V/dp-village-16.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[3].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "V/dp-village-31.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "V/dp-village-49.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "V/dp-village-51.json.gz": {
+   "leaves": 3,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  },
+  "V/dp-village-70.json.gz": {
+   "leaves": 5,
+   "ex": [
+    [
+     ".npcs[0].role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[0].npc1Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[1].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[2].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ],
+    [
+     ".relationships[7].npc2Role",
+     "Elder Priestess",
+     "Elder Priest"
+    ]
+   ]
+  }
+ }
+}
