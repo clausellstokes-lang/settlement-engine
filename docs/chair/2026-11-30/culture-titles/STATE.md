@@ -1,8 +1,11 @@
-# CULTURE-TITLES 3: STATE at 19:16 UTC on 2026-12-01 (`date -u`). THE TIP IS BUILT; the lighting census is its last commit
+# CULTURE-TITLES 3: STATE at 22:04 UTC on 2026-12-01 (`date -u`). 127-29 TO 127-32 ANSWERED; the census is the last commit
 
-Seat: CULTURE-TITLES 3 (Opus, high), fourteenth chair (session_019yED1NvWK6am5kNmc2radA). Rulings 127-23 to 127-28 answered
-(RULINGS-127.md verbatim to 127-26; 127-27 and 127-28 in TIP-127.md's last section). The tip's record: TIP-127.md, the last
-section, one row an item. After the census: ONE `TIP? 127 <sha>` to the chair. Next for any seat: READER 127's delta and four shards.
+Seat: CULTURE-TITLES 3 (Opus, high), fourteenth chair (session_019yED1NvWK6am5kNmc2radA). Rulings 127-23 to 127-32 (RULINGS-127.md
+verbatim to 127-26; the rest in TIP-127.md's last sections). After the census: ONE `TIP? 127 <sha>`.
+127-29/30: representatives.test.js both ways from src's tables. 127-31: F1 the door reads the office key; F3 two closed lists and an
+executed parity arm; F2 the keeper text. 127-32: the hand-over writes the bare key (first paint +1,287 raw, inside the +1,500 signed in
+advance); the executed twin (TIP-127.md, the table; tools/twin127/) 0 everywhere. THE STOP RULE (127-31): one more reader finding of
+a rule reading the office by its printed word and the mint-into-role design is stopped.
 
 ## DONE AND PUSHED (CONFIRMED = executed)
 - (e) `input on supplyShipments` CURED (0ddfe23de): sovereign.js read a RegExp match's `.input`; now `.test`. CONFIRMED by the walker's measure.
