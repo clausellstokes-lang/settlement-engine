@@ -724,8 +724,11 @@ function substituteName(text, oldName, newName, tokens = HOLD_TOKENS) {
     if (k % 2 === 0) return substituteCore(part, oldName, newName);
     const token = /** @type {RegExpMatchArray} */ (part.match(/^\u27E6(entity|pronoun):([^|\u27E7]+)\|([^\u27E7]+)\u27E7$/u));
     if (!tokens.move || token[2] !== idOld) return part;
-    const shown = token[1] === 'pronoun' ? token[3]
-      : token[3] === oldName.toLowerCase() ? newName.toLowerCase() : token[3] === oldName.toUpperCase() ? newName.toUpperCase() : newName;
+    // the shown text: the new name where it showed the old (all-lower or all-upper as written); a form of it inside a sentence
+    // ("the Martial Alliance") by the prose rule, so the rename back finds what it wrote; a pronoun keeps its word
+    const shown = token[1] === 'pronoun' ? token[3] : token[3] === oldName ? newName
+      : token[3] === oldName.toLowerCase() ? newName.toLowerCase() : token[3] === oldName.toUpperCase() ? newName.toUpperCase()
+        : substituteCore(token[3], oldName, newName);
     return `\u27E6${token[1]}:${factionIdFromName(newName)}|${shown}\u27E7`;
   }).join('');
 }
