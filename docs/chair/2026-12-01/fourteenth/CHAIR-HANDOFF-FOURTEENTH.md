@@ -689,3 +689,17 @@ finding outside the leak; pull request #74.
   read "your library" as a library house; the walker is not taught an exception): "Export this settlement as a PDF,
   yours to keep even while frozen; it prints your own traditions as they are today." Both go on the owner's veto list.
   START-READER-130.txt is drafted (its sha to be filled when SEC-BUILD sends the tip after 130-S1).
+- 23:33 UTC on 2026-12-01: THE SHARDS LAND124D4 ON a9652ae56 ARE ALL IN: 12, 4, 26, 18 = 60; by name exactly the line's 60, 0 new, 0 gone (a baseline: the
+  tip owes K12-S17 and K12-S18).
+- 23:33 UTC on 2026-12-01: **SEC-BUILD: `ACK 130-S1` (the baseline commit 60536f570: three set rows, six findings, a dated note; its TIP's own path:line mention
+  reworded first in dd3ccc271); `tests/lint` whole running; the TIP line to follow. THE REHEARSAL OWED (U7), on PGlite,
+  production's chain 001..203, the chair's earlier step of 21:52 as the owner holds it:** (a) that step then 204..212: 0
+  failures, the builder's CHECK's six rows exactly; 212's fourth part drops the old-named rule already narrowed and
+  creates the new-named one: never both, never a name failure; (b) that step, the builder's step, then 204..212: 0
+  failures, the same six rows; (c) the public road NOT executable on PGlite (no storage server); shown instead after
+  every variant: the three buckets stay public, a visitor and another user read 0 objects through the rules, the owner
+  3. **212 needs no change.** The builder's warning (a revoke naming the visitor role alone would leave the three
+  functions open, the grant being held by PUBLIC) does not bite: the chair re-read the bytes given to the owner at 21:49
+  and 21:52 and both name both roles. One line still owed: after the earlier step ALONE, the signed-in admin's road
+  through the three functions, measured. SEED-CUT was re-sent 129-S1 to join its running turn (its STATE of 22:28 still
+  held U5 for a signing given at 22:06).
