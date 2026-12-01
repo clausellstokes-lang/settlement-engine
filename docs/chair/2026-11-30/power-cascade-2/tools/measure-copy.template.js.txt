@@ -1,0 +1,72 @@
+// POWER-CASCADE 2, the 124e-7 (a) MEASURE: does the AI copy carry, for powers, the record's ids and keyed targets in every
+// home the power cascade touches? Three copies of each born record, built as the product builds them:
+//   T  the template (mock) narrative, `generators/aiLayer.js :: runTemplateNarrative` (the client's local path);
+//   S  the server's narration, executed: `deepClone(record)`, every REFINEMENT_PASS's own extract + apply over a refinement
+//      that rewrites every string it is handed, then `wrapEntityRefsInProse` (generate-narrative/index.ts:1820-1928);
+//   P  the server's progression: `deepClone(record)` + `overlayPriorRefinedProse(clone, S)` + the passes again (index.ts:1691).
+// For each copy: every leaf at a path of FACTION_RENAME_SURFACES (key and prose) and NON_CASCADED_SURFACES against the
+// record's leaf at the same concrete path; the faction rows' ids; and the leaves at every other path. Reads only.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import { runTemplateNarrative } from 'TREE/src/generators/aiLayer.js';
+import { FACTION_RENAME_SURFACES, NON_CASCADED_SURFACES } from 'TREE/src/domain/factionRename.js';
+import { REFINEMENT_PASSES, overlayPriorRefinedProse } from 'TREE/supabase/functions/generate-narrative/prompts.ts';
+import { wrapEntityRefsInProse } from 'TREE/supabase/functions/generate-narrative/entityRefWrapper.ts';
+
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, p ? `${p}.${k}` : k, out); return out; };
+const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+const KEY = new Set(FACTION_RENAME_SURFACES.filter((s) => s.kind === 'key').map((s) => s.path));
+const PROSE = new Set(FACTION_RENAME_SURFACES.filter((s) => s.kind === 'prose').map((s) => s.path));
+const LEDGER = new Set(NON_CASCADED_SURFACES.map((s) => s.path));
+// a refinement that rewrites every string it is handed (ids and numbers kept), so every pass's apply writes
+const refine = (v) => (typeof v === 'string' ? `R⟨${v}⟩` : Array.isArray(v) ? v.map(refine) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'id' ? x : refine(x)])) : v);
+function server(record, prior) {
+  const c = clone(record);
+  if (prior) overlayPriorRefinedProse(c, prior);
+  c.thesis = 'R⟨thesis⟩';
+  for (const [, spec] of Object.entries(REFINEMENT_PASSES)) {
+    let payload; try { payload = spec.extract(record, { pinnedNpcIds: [] }); } catch { continue; }
+    if (payload == null) continue;
+    try { spec.apply(c, refine(payload)); } catch { /* a pass the payload shape does not fit */ }
+  }
+  wrapEntityRefsInProse(c);
+  return c;
+}
+function compare(record, copy) {
+  const rl = new Map(leaves(record));
+  const cl = leaves(copy);
+  const r = { keyLeaves: 0, keyDiffer: 0, keyMissing: 0, proseLeaves: 0, proseDiffer: 0, ledgerLeaves: 0, ledgerDiffer: 0, otherDiffer: 0, copyOnly: 0, ex: [], otherPaths: {}, copyOnlyPaths: {} };
+  const seen = new Set();
+  for (const [p, t] of cl) {
+    seen.add(p);
+    const g = gen(p);
+    const kind = KEY.has(g) ? 'key' : PROSE.has(g) ? 'prose' : LEDGER.has(g) || [...LEDGER].some((l) => g.startsWith(`${l}.`) || g === l.replace(/\[\]$/, '')) ? 'ledger' : 'other';
+    if (!rl.has(p)) { r.copyOnly += 1; r.copyOnlyPaths[g.split(/[.[]/)[0]] = (r.copyOnlyPaths[g.split(/[.[]/)[0]] || 0) + 1; continue; }
+    const same = rl.get(p) === t;
+    if (kind === 'key') { r.keyLeaves += 1; if (!same) { r.keyDiffer += 1; if (r.ex.length < 4) r.ex.push(`${p}: ${rl.get(p)} | ${t}`); } }
+    else if (kind === 'prose') { r.proseLeaves += 1; if (!same) r.proseDiffer += 1; }
+    else if (kind === 'ledger') { r.ledgerLeaves += 1; if (!same) r.ledgerDiffer += 1; }
+    else if (!same) { r.otherDiffer += 1; r.otherPaths[g] = (r.otherPaths[g] || 0) + 1; }
+  }
+  for (const [p] of rl) if (!seen.has(p) && KEY.has(gen(p))) r.keyMissing += 1;
+  const ids = (s) => JSON.stringify([(s.powerStructure?.factions || []).map((f) => f?.id ?? null), (s.npcs || []).map((n) => n?.id ?? null)]);
+  r.idsEqual = ids(record) === ids(copy);
+  return r;
+}
+it('measure', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const STEP = Number(process.env.STEP || 15);
+  for (let i = 0; i < plan.length; i += STEP) {
+    const row = plan[i];
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const rec = clone(born);
+    const T = clone(await runTemplateNarrative(clone(rec)));
+    const S = server(rec, null);
+    const P = server(rec, S);
+    appendFileSync(process.env.OUT, `${JSON.stringify({ seed: row.key ?? row.seed, powers: (rec.powerStructure?.factions || []).length, T: compare(rec, T), S: compare(rec, S), P: compare(rec, P) })}\n`);
+  }
+}, 14_400_000);

@@ -1,0 +1,11 @@
+import { readFileSync } from 'node:fs';
+for (const f of process.argv.slice(2)) {
+  const rows = readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  for (const k of ['T', 'S', 'P']) {
+    const s = { births: rows.length, keyLeaves: 0, keyDiffer: 0, keyMissing: 0, proseLeaves: 0, proseDiffer: 0, ledgerDiffer: 0, idsUnequal: 0, otherDiffer: 0 };
+    const other = {}; const ex = [];
+    for (const r of rows) { const m = r[k]; for (const q of ['keyLeaves', 'keyDiffer', 'keyMissing', 'proseLeaves', 'proseDiffer', 'ledgerDiffer', 'otherDiffer']) s[q] += m[q]; if (!m.idsEqual) s.idsUnequal += 1; for (const [p, n] of Object.entries(m.otherPaths)) other[p] = (other[p] || 0) + n; if (m.ex.length && ex.length < 3) ex.push(`${r.seed}: ${m.ex[0]}`); }
+    console.log(f.split('/').pop(), k, JSON.stringify(s), ex.length ? `EX ${ex.join(' || ')}` : '');
+    if (k !== 'T') console.log('   refined non-home paths:', Object.keys(other).sort().join(', '));
+  }
+}
