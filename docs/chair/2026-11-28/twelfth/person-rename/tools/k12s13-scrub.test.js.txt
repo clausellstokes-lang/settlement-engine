@@ -1,0 +1,26 @@
+// PERSON-RENAME 3 (L15's count): over plan-C and plan-V's births, the person's sentence homes that the clerk's scrub would change
+// (an em dash or '!'), and among them those that hold a later mention the record's rule follows (the generator's own gate).
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { scrubClerkRegister } from '../../src/lib/ai.js';
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const PROSE = /^\.(npcs\[\]\.(goal\.(short|long)|secret\.(what|stakes))|relationships\[\]\.(description|tension)|prominentRelationship\.(full|phrasing|tension)|pressureSentence)$/;
+it('scrub', async () => {
+  await loadGenerationLawPayloads();
+  const tot = { towns: 0, homes: 0, namingAPerson: 0, scrubbed: 0, scrubbedNamingAPerson: 0, anyLeafScrubbed: 0, ex: [] };
+  for (const K of ['C', 'V']) {
+    for (const row of JSON.parse(readFileSync(`${process.env.PL}/plan-${K}.json`, 'utf8'))) {
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} }); tot.towns += 1;
+      const names = (born.npcs || []).map((n) => String(n?.name || '')).filter(Boolean);
+      for (const [q, t] of leaves(born)) {
+        if (scrubClerkRegister(t) !== t) tot.anyLeafScrubbed += 1;
+        if (!PROSE.test(q.replace(/\[\d+\]/g, '[]'))) continue;
+        tot.homes += 1; const named = names.some((n) => t.includes(n)); if (named) tot.namingAPerson += 1;
+        if (scrubClerkRegister(t) !== t) { tot.scrubbed += 1; if (named) { tot.scrubbedNamingAPerson += 1; if (tot.ex.length < 3) tot.ex.push(`${K} ${row.seed} ${q}: ${t.slice(0, 160)}`); } }
+      }
+    }
+  }
+  appendFileSync(process.env.OUT, `${JSON.stringify(tot)}\n`);
+}, 3_600_000);

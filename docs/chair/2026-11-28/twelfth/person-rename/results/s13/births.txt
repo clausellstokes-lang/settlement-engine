@@ -1,0 +1,4 @@
+# births at the tip's code (10eae9750f = 16398468f5's src), 17:09-17:14 UTC 2026-12-01: tools/k12d-measure.test.js.txt BIRTHS_ONLY over plan-C and plan-V (900 + 900)
+C: the line 08bbea4e7 (results/merge08/births-base-C.jsonl.gz, built in a worktree at 08bbea4e7 on 2026-11-30) 05a0a5f1d245899c345f67fa785f5f75540dca132b6b836d8ac67efe04894c96; the tip 05a0a5f1d245899c345f67fa785f5f75540dca132b6b836d8ac67efe04894c96; lines 900
+V: the line 08bbea4e7 (results/merge08/births-base-V.jsonl.gz, built in a worktree at 08bbea4e7 on 2026-11-30) 65144b7feaca2fd167c74ff3d95402442b6e6edc7a02f15788223eecbb82c636; the tip 65144b7feaca2fd167c74ff3d95402442b6e6edc7a02f15788223eecbb82c636; lines 900
+1,800 of 1,800 equal (the files byte-equal).

@@ -1,0 +1,3 @@
+# L15's count (tools/k12s13-scrub.test.js.txt), 17:58-18:03 UTC 2026-12-01, plan-C and plan-V's births at the tip's code
+{"towns":1800,"homes":325000,"namingAPerson":148544,"scrubbed":0,"scrubbedNamingAPerson":0,"anyLeafScrubbed":1932,"ex":[]}
+homes = the person's sentence-home leaves (npcs[].goal / secret, relationships[].description / tension, prominentRelationship.full / phrasing / tension, pressureSentence); scrubbed = changed by lib/ai.js :: scrubClerkRegister (an em dash or '!'): 0 of them, so no born person sentence in a copy differs from the record's by the scrub. anyLeafScrubbed: leaves anywhere in the record the scrub changes (none a person-sentence home).

@@ -1,0 +1,34 @@
+# First paint at the tip's code (10eae9750f's src), fresh builds 17:14-17:16 UTC 2026-12-01: `npm run build` in a worktree at the line 08bbea4e7, then here; tools/firstpaint.mjs (vendorPdfLazy's own reader) over each dist
+## the line 08bbea4e7
+     5362     2610     2244  content-identity-BiMB_uYV.js
+   163954    49152    40342  data-Bif2hF7f.js
+   329713   105973    89074  engine-core-DD3qLW1U.js
+   493308   157227   130582  index-PH_7IYxp.js
+     5647     2836     2562  kernel-Djecq0v0.js
+     3579     1472     1319  vendor-icons-aOW4IQH8.js
+   193176    60454    52076  vendor-react-DsScxBXT.js
+    17046     7106     6420  vendor-state-DXnjcO3h.js
+TOTAL files 8 raw 1211785 gzip 386830 brotli 324619
+## the tip
+     5362     2610     2244  content-identity-BiMB_uYV.js
+   164157    49269    40453  data-B0CuJ3qt.js
+   335366   108081    90895  engine-core-lI7xNbEY.js
+   488366   155558   128977  index-BMxfmIdi.js
+     5647     2836     2562  kernel-3OVgcuBd.js
+     3579     1472     1319  vendor-icons-aOW4IQH8.js
+   193176    60454    52076  vendor-react-DsScxBXT.js
+    17046     7106     6420  vendor-state-DXnjcO3h.js
+TOTAL files 8 raw 1212699 gzip 387386 brotli 324946
+
+against the line: raw +914, gzip +556, Brotli +327 (83a2faaa2: +947 / +591 / +526). Per chunk: data +203, engine-core +5,653, index -4,942; the other five byte-equal.
+
+## VERIFY_DIST=1 engineChunkLazy, personRenameLazy, vendorPdfLazy, customContentCharsetLazy, factionRenameDoorLazy on the tip's dist
+     × the engine chunk still exists (lazy) and remains large 32ms
+     × entry static closure raw bytes stay under the first-paint budget (1175492) 5ms
+     × entry static closure gzip bytes stay under 373999 2087ms
+     × entry static closure Brotli bytes stay under 313994 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed | 4 passed (5)
+      Tests  4 failed | 99 passed (103)
+exit=1
+(vendorPdfLazy's 4: the line's, red at 08bbea4e7 with the same titles: results/merge08/tests-build-reds-tip.txt)
