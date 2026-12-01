@@ -1,0 +1,10 @@
+=== line 16:54:41
+{"tree":"line","verdicts":12726,"frozen":12726,"differ":0,"missingFrozen":0,"extraFrozen":0}
+=== e0b8 16:55:32
+{"tree":"e0b8","verdicts":12726,"frozen":12726,"differ":1,"missingFrozen":0,"extraFrozen":0}
+  DIFF input on supplyShipments (LIT-NAME): frozen dossier-pdf=N foundry=N web-transitive=N | live campaign-pdf=N dossier-pdf=N foundry=N web-transitive=N world-book=N
+=== tip 16:56:23
+{"tree":"tip","verdicts":12726,"frozen":12726,"differ":2,"missingFrozen":0,"extraFrozen":0}
+  DIFF gender on npcs (LIT): frozen campaign-pdf=N dossier-pdf=R foundry=R web-display=R web-transitive=N world-book=N | live campaign-pdf=R dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=R
+  DIFF input on supplyShipments (LIT-NAME): frozen dossier-pdf=N foundry=N web-transitive=N | live campaign-pdf=N dossier-pdf=N foundry=N web-transitive=N world-book=N
+EXIT=0

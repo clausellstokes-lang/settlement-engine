@@ -1,0 +1,19 @@
+saved women priests (line births): 140
+  69	SAVED woman priest, owner: line "Vicar" -> tip "Priest"	C/dp-village-0 germanic Wilhelmina Huber title="the priest" | C/dp-village-101 germanic Barbara Krüger title="the priest"
+  69	SAVED woman priest, players: line "Vicar" -> tip "Priest"	C/dp-village-0 germanic Wilhelmina Huber title="the priest" | C/dp-village-101 germanic Barbara Krüger title="the priest"
+  20	SAVED woman priest, owner: line "Shaman" -> tip "Shaman"	C/dp-village-103 steppe Zolzaya Ongirad title="the priest" | C/dp-village-126 steppe Namsrai Qonggirad title="the priest"
+  20	SAVED woman priest, players: line "Shaman" -> tip "Shaman"	C/dp-village-103 steppe Zolzaya Ongirad title="the priest" | C/dp-village-126 steppe Namsrai Qonggirad title="the priest"
+  16	SAVED woman priest, owner: line "Imam" -> tip "Imam"	C/dp-village-111 arabic Rand al-Hassan title="the priest" | C/dp-village-114 arabic Ibtisam al-Jazari title="the priest"
+  16	SAVED woman priest, players: line "Imam" -> tip "Imam"	C/dp-village-111 arabic Rand al-Hassan title="the priest" | C/dp-village-114 arabic Ibtisam al-Jazari title="the priest"
+  11	SAVED woman priest, owner: line "Purohit" -> tip "Purohit"	C/dp-village-127 south_asian Shakuntala Khanna title="the priest" | C/dp-village-148 south_asian Kavya Banerjee title="the priest"
+  11	SAVED woman priest, players: line "Purohit" -> tip "Purohit"	C/dp-village-127 south_asian Shakuntala Khanna title="the priest" | C/dp-village-148 south_asian Kavya Banerjee title="the priest"
+  8	SAVED woman priest, owner: line "Druid" -> tip "Druid"	C/dp-village-12 celtic Líadan Sheridan title="the priest" | C/dp-village-128 celtic Fuamnach Kelly title="the priest"
+  8	SAVED woman priest, players: line "Druid" -> tip "Druid"	C/dp-village-12 celtic Líadan Sheridan title="the priest" | C/dp-village-128 celtic Fuamnach Kelly title="the priest"
+  8	SAVED woman priest, owner: line "Gydja" -> tip "Godi"	C/dp-village-21 norse Iðunn Svensson title="the priest" | C/dp-village-78 norse Menja Ingvarsson title="the priest"
+  8	SAVED woman priest, players: line "Godi" -> tip "Godi"	C/dp-village-21 norse Iðunn Svensson title="the priest" | C/dp-village-78 norse Menja Ingvarsson title="the priest"
+  8	SAVED woman priest, owner: line "Tlamacazqui" -> tip "Tlamacazqui"	C/dp-village-23 mesoamerican Zipna May title="the priest" | C/dp-village-33 mesoamerican Underworld Queen May title="the priest"
+  8	SAVED woman priest, players: line "Tlamacazqui" -> tip "Tlamacazqui"	C/dp-village-23 mesoamerican Zipna May title="the priest" | C/dp-village-33 mesoamerican Underworld Queen May title="the priest"
+tip births: woman boat-master cards 73 towns 73 0 C
+tip births: woman headman "the chief" cards 7 towns 7 C/dp-hamlet-119 V/dp-hamlet-10 V/dp-hamlet-105 V/dp-hamlet-2 V/dp-hamlet-52 V/dp-hamlet-67 V/dp-hamlet-79
+DM-edited woman dean, line: face="the dean" gender=female; honorific before edit "Dean", after edit owner "Dean" players "Dean"
+DM-edited woman dean, tip: face="the dean" gender=female; honorific before edit "Senior Priestess", after edit owner "Senior Priest" players "Senior Priest"

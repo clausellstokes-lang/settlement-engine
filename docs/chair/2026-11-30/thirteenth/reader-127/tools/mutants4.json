@@ -1,0 +1,12 @@
+[
+  {"id": "GC1b a ninth classifier through a helper's parameter (the name passed, the test inside the helper)",
+   "file": "src/domain/display/governanceAccount.js",
+   "from": "  const ruler = powerNameInProse(governing);\n", "to": "  const ruler = powerNameInProse(governing);\n  if (plantIsTemple(governing)) sentencesPlant.push('x');\n",
+   "prepend": "const sentencesPlant = [];\nconst plantIsTemple = (g) => /temple/i.test(g);\n", "prependBefore": "export function governanceAccountOf",
+   "tests": ["tests/domain/governmentNameClassifiers127.test.js"]},
+  {"id": "GG1b the seat keeper reads the sex through a destructured alias of card.gender",
+   "file": "src/domain/people/seatKeeper.js",
+   "from": "honorificOfTitle(inst.title, honorificSexOf(c), seed, { culture })", "to": "honorificOfTitle(inst.title, holderSex, seed, { culture })",
+   "insert": "  const { gender: holderSex } = c;\n", "before": "  const honorific = savedFaceHonorific(",
+   "tests": ["tests/domain/storedTitleHonorific127.test.js", "tests/components/cultureTrueGrid.sex.test.js", "tests/components/powerStrata.test.jsx", "tests/generators/people/seatKeeperContender.test.js", "tests/data/faceHonorificsGender.test.js", "tests/domain/formVerdicts.test.js", "tests/domain/bar6PeopleLaw10.test.js"]}
+]

@@ -67,3 +67,21 @@ Predecessor's last read: e0b8bb8fa7ea21a8936c2e8d44a549ff5334a067. The line: `la
 - The builder's TIP-127.md (127-16 row) says writerReach is "green at the tip": false at e0b8bb8fa and at 1ef21e695.
 - 127-22 NOT finished: the landing fixture and the census done; presumptionClasses and writerReach not touched after
   e0b8bb8fa (no commit names them); their causes are not in the builder's record.
+
+## The rest (17:05 to 17:30 UTC)
+- 17:05 pushed c5d409ca3 (the lane hook's three gates, exit 0; remote = HEAD after). 17:06 STOPPER sent (127-22 unfinished).
+- Mutants at the tip (`tools/runmut3.mjs`, `mutants3.json`, `mutants4.json`; each alone on /home/user/w-mut, restored byte
+  for byte): control C0 13 files / 64 tests green; GC1 killed (classifier guard), GC2 killed (governmentRenameStores127's
+  127-19/127-21 (2) test), GG1 killed (the sex guard); siblings GC1b (a helper given `governing`) and GG1b (`const {
+  gender: holderSex } = c`) SURVIVE (5 and 42 tests green).
+- Recount (`tools/recount.mjs`): 140 saved women priests; 69 Vicar -> Priest (both pages), 8 Gydja -> Godi (owner's page;
+  the players' page printed Godi at the line), 63 keep their culture's word. Boat-master 73 in 73 V towns; woman headman 7.
+  C dp-town-14 Floria Strabo, title edited: line "Dean", tip "Senior Priest" both pages.
+- The DM's card editor declares no title field on any card (`tools/dmfields.mjs`): the stated way out is not a DM's path.
+- 127-20's edge (`tools/dmedit.mjs`): a title changed to "the lamp-warden" keeps "and Elder Priest"/"and Headman" at the
+  line, drops it at the tip; 23 born cards of that kind (priest + Elder Priest 15, boat-headman + Headman 8).
+- Probes: (a) classifiers 54 of 54 agree; the door's case differs on a lower-case input at e0b8 and the tip alike; (b) born
+  owner != players 702, all on the named list, the line 1,855; saved owner moves 1,201; (c) factLayers.walker 15 of 15.
+- Builds (vite only, the sitemap and prerender hooks skipped; exits 0): first paint line 1,211,785 / 386,830 / 324,619;
+  e0b8 1,212,777 / 387,212 / 325,058; tip 1,212,760 / 387,238 / 325,034 (raw / gzip-9 / Brotli-11).
+- FINAL-2-READER-127.md written: DOES NOT STAND on 1ef21e695.

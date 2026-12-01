@@ -1,0 +1,52 @@
+TIP owner V/dp-village-126 World/Relationships :: Elder Priest · lifelong · the quarry master
+TIP owner V/dp-village-126 World/Relationships :: the innkeeper · lifelong · Elder Priest
+TIP players V/dp-village-126 World/Relationships :: Elder Priest · lifelong · the quarry master
+TIP players V/dp-village-126 World/Relationships :: the innkeeper · lifelong · Elder Priest
+TIP owner V/dp-village-127 World/Relationships :: Elder Priest · devoted · the waystation keeper
+TIP owner V/dp-village-127 World/Relationships :: the potter · crushing · Elder Priest
+TIP owner V/dp-village-127 World/Relationships :: the miller · devoted · Elder Priest
+TIP players V/dp-village-127 World/Relationships :: Elder Priest · devoted · the waystation keeper
+TIP players V/dp-village-127 World/Relationships :: the potter · crushing · Elder Priest
+TIP players V/dp-village-127 World/Relationships :: the miller · devoted · Elder Priest
+TIP owner V/dp-village-148 World/Relationships :: Elder Priest · formal · the salt master
+TIP owner V/dp-village-148 World/Relationships :: the salt master · minor · Elder Priest
+TIP owner V/dp-village-148 World/Relationships :: the boat-master · devoted · Elder Priest
+TIP owner V/dp-village-148 World/Relationships :: the ferryman · crushing · Elder Priest
+TIP players V/dp-village-148 World/Relationships :: Elder Priest · formal · the salt master
+TIP players V/dp-village-148 World/Relationships :: the salt master · minor · Elder Priest
+TIP players V/dp-village-148 World/Relationships :: the boat-master · devoted · Elder Priest
+TIP players V/dp-village-148 World/Relationships :: the ferryman · crushing · Elder Priest
+TIP owner V/dp-village-16 World/Relationships :: Elder Priest · crushing · the ferry keeper
+TIP owner V/dp-village-16 World/Relationships :: the ferry keeper · crushing · Elder Priest
+TIP players V/dp-village-16 World/Relationships :: Elder Priest · crushing · the ferry keeper
+TIP players V/dp-village-16 World/Relationships :: the ferry keeper · crushing · Elder Priest
+TIP owner V/dp-village-31 World/Relationships :: Elder Priest · crushing · the miller
+TIP owner V/dp-village-31 World/Relationships :: the miller · minor · Elder Priest
+TIP players V/dp-village-31 World/Relationships :: Elder Priest · crushing · the miller
+TIP players V/dp-village-31 World/Relationships :: the miller · minor · Elder Priest
+TIP owner V/dp-village-49 World/Relationships :: Elder Priest · substantial · the miller
+TIP owner V/dp-village-49 World/Relationships :: the innkeeper · crushing · Elder Priest
+TIP players V/dp-village-49 World/Relationships :: Elder Priest · substantial · the miller
+TIP players V/dp-village-49 World/Relationships :: the innkeeper · crushing · Elder Priest
+TIP owner V/dp-village-51 World/Relationships :: Elder Priest · lifelong · the caravanserai keeper
+TIP owner V/dp-village-51 World/Relationships :: the caravanserai keeper · lifelong · Elder Priest
+TIP players V/dp-village-51 World/Relationships :: Elder Priest · lifelong · the caravanserai keeper
+TIP players V/dp-village-51 World/Relationships :: the caravanserai keeper · lifelong · Elder Priest
+TIP owner V/dp-village-70 World/Relationships :: Elder Priest · devoted · the brewster
+TIP owner V/dp-village-70 World/Relationships :: the newcomers' speaker · crushing · Elder Priest
+TIP owner V/dp-village-70 World/Relationships :: the dairy farmer · devoted · Elder Priest
+TIP owner V/dp-village-70 World/Relationships :: the horse-coper · crushing · Elder Priest
+TIP players V/dp-village-70 World/Relationships :: Elder Priest · devoted · the brewster
+TIP players V/dp-village-70 World/Relationships :: the newcomers' speaker · crushing · Elder Priest
+TIP players V/dp-village-70 World/Relationships :: the dairy farmer · devoted · Elder Priest
+TIP players V/dp-village-70 World/Relationships :: the horse-coper · crushing · Elder Priest
+{
+ "line owner MAN": 37,
+ "line players MAN": 37,
+ "e0b8 owner MAN": 53,
+ "e0b8 players MAN": 53,
+ "tip owner HER": 16,
+ "tip owner MAN": 21,
+ "tip players HER": 16,
+ "tip players MAN": 21
+}

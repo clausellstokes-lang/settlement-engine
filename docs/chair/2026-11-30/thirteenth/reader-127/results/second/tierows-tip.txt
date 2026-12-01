@@ -1,0 +1,104 @@
+152 	 the senior guild master | title "the senior guild master" | row "Lord Mayor" 	 C/dp-city-0 Nada al-Baghdadi | C/dp-city-108 Nabila al-Libi | C/dp-city-109 Petrissa Krause | C/dp-city-11 Aoife MacRae | C/dp-city-118 Isidora Zoilus | C/dp-city-120 Mirjana Bykov | C/dp-city-121 Unnr Rognvaldsson | C/dp-city-125 Jayanti Joshi | C/dp-city-132 Gordana Vorobev
+128 	 the senior guild master | title "the senior guild master" | row "First Magnate" 	 C/dp-city-107 Aifric Murray | C/dp-city-119 Duha al-Aziz | C/dp-city-12 Kazuko Kobayashi | C/dp-city-130 Saba al-Jazari | C/dp-city-139 Nanthild Keller | C/dp-city-142 Underworld Queen Tzuc | C/dp-city-144 Archana Patel | C/dp-city-149 Miho Yamada | C/dp-city-17 Fatima ibn Rushd
+120 	 the exchange master | title "the exchange master" | row "Lord Mayor" 	 C/dp-metropolis-108 Peig Drummond | C/dp-metropolis-110 Naomhán Whelan | C/dp-metropolis-114 Bing Hu | C/dp-metropolis-115 Iulia Macer | C/dp-metropolis-118 Secunda Tubertus | C/dp-metropolis-124 Oc Ul | C/dp-metropolis-128 Reiko Nakamura | C/dp-metropolis-136 Dogshin Kazakh | C/dp-metropolis-140 Tabassum ibn Rushd
+110 	 the exchange master | title "the exchange master" | row "Master of the Guilds" 	 C/dp-metropolis-101 Olof Lifolfsson | C/dp-metropolis-104 Bahija ibn Umar | C/dp-metropolis-107 Yaxal Bacab | C/dp-metropolis-145 Peiyun Zhang | C/dp-metropolis-148 Thyra Sigmundsson | C/dp-metropolis-15 Kateryna Nikitin | C/dp-metropolis-33 Meera Kapoor | C/dp-metropolis-34 Akna Itza | C/dp-metropolis-38 Oksana Titov
+90 	 the exchange master | title "the exchange master" | row "First Magnate" 	 C/dp-metropolis-1 Secunda Imperiosus | C/dp-metropolis-100 Iman al-Rumi | C/dp-metropolis-113 Yelena Ivanov | C/dp-metropolis-120 Esha Kumar | C/dp-metropolis-122 Huda ibn Abbas | C/dp-metropolis-129 Hildigunn Gunnarsson | C/dp-metropolis-137 Theodora Melissenos | C/dp-metropolis-29 Rionach O'Connor | C/dp-metropolis-56 Auðr Ormsson
+85 	 the senior guild master | title "the senior guild master" | row "Master of the Guilds" 	 C/dp-city-104 Vangchug Ghaznavid | C/dp-city-112 Kolfinna Illugason | C/dp-city-129 Orla MacCulloch | C/dp-city-136 Albina Brutus | C/dp-city-146 Elisabeth Theis | C/dp-city-147 Kalliope Rhangabe | C/dp-city-30 Baebia Balbus | C/dp-city-32 Thecla Engel | C/dp-city-39 Sunita Mehta
+81 	 the senior guild master | title "the senior guild master" | row "Mayor" 	 C/dp-town-103 Fatima al-Tabari | C/dp-town-104 Ciara Reilly | C/dp-town-107 Servilia Tacitus | C/dp-town-119 Qiong Suzuki | C/dp-town-12 Tailte Hayes | C/dp-town-120 Rónnat Sullivan | C/dp-town-123 Bahija ibn Zuhr | C/dp-town-125 Emilia Semyonov | C/dp-town-135 Kiran Parekh
+68 	 the boat-headman | title "the boat-master" | row "Elder" 	 V/dp-hamlet-123 Elke Fischer | V/dp-hamlet-127 Viktoriya Fedorov | V/dp-hamlet-130 Setsuko Wu | V/dp-hamlet-141 Isidora Gallus | V/dp-hamlet-16 Dimitra Dalassenos | V/dp-hamlet-22 Kaikeyyi Acharya | V/dp-hamlet-26 Anna Müller | V/dp-hamlet-50 Sudha Banerjee | V/dp-hamlet-7 Lakin Chan
+67 	 the senior guild master | title "the senior guild master" | row "Alderman" 	 C/dp-town-121 Seoyeon Wei | C/dp-town-129 Reem ibn Rashid | C/dp-town-141 Chino-Ujin Kereit | C/dp-town-142 Valdis Ketilsson | C/dp-town-48 Jalayir Mangghud | C/dp-town-57 Lakshmi Nayak | C/dp-town-60 Sigyn Dagsson | C/dp-town-89 Renate Berger | V/dp-town-10 Felicia Capito
+63 	 the mine captain | title "the mine captain" | row "Elder" 	 C/dp-hamlet-0 Teodora Borisov | C/dp-hamlet-104 Fiona Quinn | C/dp-hamlet-110 Lasairfhiona Byrne | C/dp-hamlet-111 Meera Bakshi | C/dp-hamlet-117 Caecilia Silanus | C/dp-hamlet-25 Vesna Volkov | C/dp-hamlet-28 Morning Star Hau | C/dp-hamlet-4 Lakshmi Deshpande | C/dp-hamlet-78 Oda Weber
+55 	 the miller | title "the miller" | row "Elder" 	 C/dp-village-10 Ingrid Njálsson | C/dp-village-110 Bozhena Volkov | C/dp-village-12 Rónán Brennan | C/dp-village-134 Indumati Deshpande | C/dp-village-145 Filomena Aleksandrov | C/dp-village-146 Water Lily May | C/dp-village-15 Hema Balan | C/dp-village-23 Metztli Coh | C/dp-village-43 Ludmila Volkov
+47 	 the exchange master | title "the exchange master" | row "Speaker of the Assembly" 	 C/dp-metropolis-105 Xia Inoue | C/dp-metropolis-43 Podromissa Melas | C/dp-metropolis-55 Saraswati Prasad | C/dp-metropolis-88 Chandravathi Thakur | V/dp-metropolis-105 Prima Tacitus | V/dp-metropolis-120 Drosida Kataphloron | V/dp-metropolis-145 Vesna Volkov | V/dp-metropolis-38 Irene Nikerites | V/dp-metropolis-91 Kausar al-Najdi
+44 	 the senior craft-guild master | title "the senior craft-guild master" | row "Mayor" 	 C/dp-town-0 Nuan Liu | C/dp-town-1 Xenia Silanus | C/dp-town-101 Helena Hoffmann | C/dp-town-134 Tanya Stepanov | C/dp-town-139 Sky Woman Nauat | C/dp-town-38 Lina al-Qadir | C/dp-town-55 Lina al-Aziz | C/dp-town-67 Tuyaa Yorqin | C/dp-town-72 Emiko Watanabe
+40 	 the dairy farmer | title "the dairy farmer" | row "Elder" 	 C/dp-hamlet-116 Kateryna Lebedev | C/dp-hamlet-118 Jade Ahau | C/dp-hamlet-131 Saba al-Aziz | C/dp-hamlet-134 Namsrai Jalayir | C/dp-hamlet-135 Aurelia Caesar | C/dp-hamlet-30 Uinal Chel | C/dp-hamlet-48 Caoimhe Quinn | C/dp-hamlet-63 Abir al-Rahman | C/dp-hamlet-96 Noh Ek Chi
+34 	 the master fishmonger | title "the master fishmonger" | row "Elder" 	 C/dp-village-100 Huitzilxochitl Ahau | C/dp-village-126 Purevdulam Besud | C/dp-village-143 Maha al-Farabi | C/dp-village-148 Bhavana Desai | C/dp-village-51 Night Ixim | C/dp-village-79 Saoirse Brennan | C/dp-village-8 Christiane Schulz | C/dp-village-82 Ananya Kapur | V/dp-village-100 Huitzilxochitl Ahau
+33 	 the watch commander | title "the watch commander" | row "Lord Marshal" 	 V/dp-city-147 Menja Haraldsson | V/dp-city-82 Rain Goddess Chan | V/dp-city-90 Maeve MacGillivray | V/dp-city-99 Tserenpuntsag Arulad | V/dp-metropolis-136 Kinich Itza | V/dp-metropolis-149 Iskra Stepanov | V/dp-metropolis-65 Chhaya Narayanan | V/dp-metropolis-70 Chrysostomissa Laskaris | V/dp-metropolis-92 Toragana Ongut
+30 	 the dean | title "the senior priestess" | row "Warden of the Council" 	 V/dp-town-123 Sadhbh O'Flaherty | V/dp-town-125 Chino-Ujin Qonggirad | V/dp-town-13 Chandravathi Nayak | V/dp-town-134 Thomais Melas | V/dp-town-50 Kunigunde Krüger | V/dp-town-64 Jamilah ibn Ali | V/dp-town-67 Ibtisam al-Din | V/dp-town-87 Komnenissa Melissenos | V/dp-town-89 Saba al-Wahabi
+26 	 the master smith | title "the master smith" | row "Mayor" 	 C/dp-town-128 Sawsan al-Mawsili | C/dp-town-49 Noor al-Farabi | C/dp-town-5 Treasa Sweetman | V/dp-town-24 Ergene Arlat | V/dp-town-72 Karolina Sidorov | V/dp-town-74 Skadi Dagsson | V/dp-town-76 Tatiana Krylov
+25 	 the senior guild master | title "the senior guild master" | row "Speaker of the Assembly" 	 C/dp-city-115 Rind Bjarnarson | C/dp-city-50 Helga Hrollasson | V/dp-city-146 Dagny Vagnsson | V/dp-city-5 Aemilia Corvinus | V/dp-city-50 Portia Albinus | V/dp-city-83 Plautilla Macer | V/dp-metropolis-18 Halima al-Sahli | V/dp-metropolis-55 Athanasia Nestongos
+24 	 the exchange master | title "the exchange master" | row "First Councillor" 	 C/dp-metropolis-102 Rand ibn Ali | C/dp-metropolis-133 Solongo Urgench | C/dp-metropolis-139 Cnoc Byrne | C/dp-metropolis-146 Koharu Qian | C/dp-metropolis-47 Caecilia Tubertus | C/dp-metropolis-63 Baebia Laenas | V/dp-metropolis-139 Cnoc Byrne
+24 	 the mine captain | title "the mine captain" | row "Mayor" 	 C/dp-town-108 Swati Banerjee | C/dp-town-111 Sif Andersson | C/dp-town-122 Idun Andersson | C/dp-town-126 Ola al-Zahir | C/dp-town-25 Astrid Snorrason | C/dp-town-36 Chac Chel Uc | C/dp-town-41 Halima ibn Rushd | C/dp-town-79 Zina Borisov | C/dp-town-96 Meera Rao
+21 	 the priest | title "the priestess" | row "Elder Priest" 	 V/dp-village-126 Eadgyth Klein | V/dp-village-127 Matrona Kamytzes | V/dp-village-148 Nawal ibn Rashid | V/dp-village-16 Yanjmaa Kiyad | V/dp-village-31 Jun He | V/dp-village-49 Purevdulam Jalayir | V/dp-village-51 Rania al-Din | V/dp-village-70 Zenobia Julianus
+20 	 the alewife | title "the alewife" | row "Elder" 	 C/dp-hamlet-143 Elisabeth Schmidt | C/dp-hamlet-45 Luitgard Koch | C/dp-hamlet-59 Maroula Chortasmenos | C/dp-hamlet-65 Aoife Murphy | C/dp-village-123 Tian Li | C/dp-village-7 Razan al-Farabi | V/dp-hamlet-8 Marina Andreyev | V/dp-hamlet-84 Klara Popov | V/dp-hamlet-97 Toragana Taichiud
+20 	 the head shepherd | title "the head shepherd" | row "Elder" 	 C/dp-hamlet-36 Maeve Doherty | C/dp-hamlet-49 Narantuya Jadaran | C/dp-hamlet-83 Orla Ryan | C/dp-thorp-101 Savita Bajaj | C/dp-thorp-38 Nora Fischer | C/dp-thorp-81 Oula al-Qadir | C/dp-village-1 Sebastiane Argyros | C/dp-village-18 Maroula Angelos | V/dp-hamlet-49 Eun Liu
+20 	 the boat-headman | title "the boat-master" | row "Household Elder" 	 V/dp-hamlet-23 Slavica Volkov | V/dp-hamlet-30 Teodora Ivanov | V/dp-hamlet-54 Manduhai Merkit | V/dp-hamlet-60 Zoe Attaleiates | V/dp-hamlet-65 Yara ibn Rashid | V/dp-village-10 Idun Andersson | V/dp-village-106 Owl Ek | V/dp-village-4 Purevdorj Geniges | V/dp-village-48 Orlaith Flaherty
+19 	 the warehouse factor | title "the warehouse factor" | row "Mayor" 	 C/dp-town-113 Kateryna Klimov | C/dp-town-14 Decimia Silanus | C/dp-town-19 Karolina Aleksandrov | C/dp-town-37 Selma al-Wahabi | C/dp-town-45 Sevaste Niketas | C/dp-town-52 Hema Pandey | V/dp-town-1 Aneta Kuznetsov | V/dp-town-37 Orlaith MacCormack
+18 	 the dairy farmer | title "the dairy farmer" | row "Headman" 	 C/dp-hamlet-126 Midori Li | C/dp-hamlet-133 Walpurga Svensson | C/dp-hamlet-33 Grainne O'Brien | C/dp-hamlet-40 Usha Acharya | C/dp-hamlet-73 Borgny Magnusson | C/dp-hamlet-9 Jana al-Aziz | C/dp-village-103 Enkhtuya Jadaran | V/dp-hamlet-73 Elica Alexeyev
+17 	 the senior guild master | title "the senior guild master" | row "First Councillor" 	 C/dp-city-105 Elektra Iasites | C/dp-city-40 Hervor Andersson | V/dp-city-144 Archana Patel | V/dp-city-17 Brigid O'Riordan | V/dp-metropolis-29 Nataša Kovačević
+17 	 the librarian | title "the librarian" | row "Archmage of the Senate" 	 V/dp-metropolis-116 Jorunn Sigvaldsson | V/dp-metropolis-26 Karolina Vuković | V/dp-metropolis-83 Itzpapalotl Coh | V/dp-metropolis-84 Iskra Hadžić | V/dp-metropolis-87 Cordula Brauer
+16 	 the mine captain | title "the mine captain" | row "Headman" 	 C/dp-hamlet-128 Podromissa Comnenus | C/dp-hamlet-24 Widad al-Aziz | C/dp-hamlet-44 Xoc Dzul | C/dp-hamlet-86 Yoko Liu | C/dp-hamlet-90 Göndul Andersson | V/dp-hamlet-132 Chac Chel Hau | V/dp-hamlet-92 Water Lily Balam
+16 	 the senior guild master | title "the senior guild master" | row "Burgomaster" 	 V/dp-town-133 Plautilla Denter | V/dp-town-20 Günji Borjigin | V/dp-town-27 Sorghaghtani Ba'arin | V/dp-town-4 Pooja Mishra | V/dp-town-56 Lesya Novikov | V/dp-town-71 Eilif Bjarnarson
+15 	 the dean | title "the senior priestess" | row "Lord Protector of the Faith" 	 V/dp-metropolis-42 Nalayani Shastri | V/dp-metropolis-5 Dagny Styrkarsson | V/dp-metropolis-54 Purevdulam Fergana | V/dp-metropolis-72 Tamara al-Sahli | V/dp-metropolis-98 Eileen Shaughnessy
+14 	 the innkeeper | title "the innkeeper" | row "Elder" 	 C/dp-hamlet-20 Kathleen Murray | C/dp-village-120 Accia Gallus | C/dp-village-129 Julia Nero | C/dp-village-135 Vibia Maximus | C/dp-village-24 Lesya Dmitriev | V/dp-hamlet-63 Nada al-Farabi | V/dp-village-2 Xoc Koh
+14 	 the senior craft-guild master | title "the senior craft-guild master" | row "Lord Mayor" 	 V/dp-city-110 Anna Kovalev | V/dp-city-121 Terentia Plancus | V/dp-city-58 Komnenou Iasites | V/dp-city-60 Zona Laenas
+14 	 the watch captain | title "the watch captain" | row "Captain-Mayor" 	 V/dp-town-53 Sheela Nayak | V/dp-town-69 Viktoriya Sokolov | V/dp-town-83 Hunahpu Ixim | V/dp-town-88 Iðunn Hrafnsson
+13 	 the boat-headman | title "the boat-master" | row "Headman" 	 V/dp-hamlet-148 Aarti Desai | V/dp-hamlet-27 Hypatia Chomatenos | V/dp-hamlet-3 Dervla Brennan | V/dp-hamlet-41 Melane Argyros | V/dp-hamlet-80 Dubravka Morozov | V/dp-village-141 Lingling Deng | V/dp-village-33 Hallgerd Sigmundsson
+12 	 the camp foreman | title "the camp overseer" | row "Elder" 	 V/dp-hamlet-12 Beatrix Braun | V/dp-hamlet-147 Savita Dixit | V/dp-village-19 Komnenou Chomatenos | V/dp-village-32 Anuradha Balan | V/dp-village-77 Agnes Krause | V/dp-village-90 Sulpicia Brutus | V/dp-village-95 Mirjana Petrov
+12 	 the wharfinger | title "the wharfinger" | row "Mayor" 	 V/dp-town-23 Sabine Müller | V/dp-town-66 Asa Njálsson | V/dp-town-81 Aikaterine Angelos
+11 	 the senior guild master | title "the senior guild master" | row "Lord Burgomaster" 	 V/dp-city-11 Aoife MacRae | V/dp-city-133 Huitzilxochitl Nah | V/dp-city-14 Irini Laskaris | V/dp-city-73 Gratidia Geminus
+10 	 the master of the hunt | title "the master of the hunt" | row "Elder" 	 C/dp-hamlet-107 Güyük Jalayir | C/dp-hamlet-31 Liber Quinn | C/dp-hamlet-32 Vigdis Bjornsson | C/dp-hamlet-76 Maryam al-Farabi
+10 	 the fishmonger | title "the fishmonger" | row "Elder" 	 C/dp-village-106 Shu Zhao | C/dp-village-115 Xibalta Balam | C/dp-village-131 Wajiha al-Qadir | C/dp-village-139 Junia Gallus | C/dp-village-5 Ibtisam al-Isfahani
+9 	 the quarry master | title "the quarry master" | row "Elder" 	 C/dp-village-55 Claudia Bassus | C/dp-village-78 Unn Gormsson | C/dp-village-85 Noor al-Malik | V/dp-village-91 Clodia Caesar (the quarry master)
+9 	 the caravanserai keeper | title "the caravanserai keeper" | row "Elder" 	 V/dp-hamlet-102 Líadan Quinn | V/dp-hamlet-75 Despoina Doukas | V/dp-village-67 Danica Aleksandrov
+9 	 the exchange master | title "the exchange master" | row "Doge" 	 V/dp-metropolis-143 Nataša Vinogradov | V/dp-metropolis-32 Elica Saveliev | V/dp-metropolis-51 Renuka Kumar
+8 	 the horse-coper | title "the horse-coper" | row "Elder" 	 C/dp-village-41 Tuyaa Qatagin | C/dp-village-91 Chino-Ujin Merkit | V/dp-village-41 Jana al-Rashidi
+8 	 the senior craft-guild master | title "the senior craft-guild master" | row "First Councillor" 	 V/dp-city-105 Olivera Mikhailov | V/dp-metropolis-14 Secunda Afer
+8 	 the dean | title "the senior priestess" | row "Lord Warden" 	 V/dp-city-35 Archana Shah | V/dp-city-46 Enkhjargal Urgench
+7 	 the head shepherd | title "the head shepherd" | row "Headman" 	 C/dp-hamlet-102 Winal Cohuoh | C/dp-hamlet-62 Keiko Zhu | V/dp-hamlet-0 Jade Balam
+7 	 the master weaver | title "the master weaver" | row "Mayor" 	 C/dp-town-106 Huitzilxochitl May | C/dp-town-147 Dan Zheng | C/dp-town-77 Georgia Akropolites
+7 	 the wharfinger | title "the wharfinger" | row "Burgomaster" 	 V/dp-town-127 Trifena Niketas | V/dp-town-28 Agata Lebedev | V/dp-town-6 Kanleox Kanil
+7 	 the castellan | title "the castellan" | row "Captain-Mayor" 	 V/dp-town-130 Paetina Corvinus | V/dp-town-43 Khulood ibn Ahmed
+7 	 the miller | title "the miller" | row "Reeve" 	 V/dp-village-113 Güyük Jadaran | V/dp-village-43 Charis Angelos | V/dp-village-85 Udelhild Klein
+6 	 the collier | title "the collier" | row "Elder" 	 C/dp-hamlet-108 Honor O'Brien | C/dp-hamlet-13 Kamala Deshpande | V/dp-hamlet-36 Soha ibn Ahmed
+6 	 the alewife | title "the alewife" | row "Headman" 	 C/dp-hamlet-84 Lina ibn Rashid | C/dp-village-67 Unurtsetseg Jalayir
+6 	 the fishmonger | title "the fishmonger" | row "Reeve" 	 C/dp-village-101 Sophia Neumann | C/dp-village-130 Walpurga Ljotsson
+6 	 the wharfinger | title "the wharfinger" | row "Alderman" 	 V/dp-town-122 Frigg Haraldsson | V/dp-town-18 Larisa Orlov | V/dp-town-91 Wilhelmina Schulz
+5 	 the pawnbroker | title "the pawnbroker" | row "Headman" 	 C/dp-hamlet-106 Trude Neumann | C/dp-hamlet-22 Huana Dzul
+5 	 the peat-reeve | title "the peat-master" | row "Elder" 	 C/dp-hamlet-112 Ariun Naiman | C/dp-village-45 Cassia Calvus | C/dp-village-98 Soha al-Isfahani
+5 	 the innkeeper | title "the innkeeper" | row "Headman" 	 C/dp-hamlet-68 Ganga Banerjee | C/dp-village-69 Kunigunde Richter
+5 	 the master fishmonger | title "the master fishmonger" | row "Reeve" 	 C/dp-village-40 Purevdorj Borjigin | C/dp-village-80 Valdis Eriksson
+5 	 the quarry master | title "the quarry master" | row "Reeve" 	 C/dp-village-90 Urangua Besud | V/dp-village-68 Luise Koch
+5 	 the collier | title "the collier" | row "Household Elder" 	 V/dp-hamlet-43 Lesya Bogdanov | V/dp-village-138 Jana ibn Rashid
+5 	 the mine captain | title "the mine captain" | row "Reeve" 	 V/dp-village-27 Hypatia Gregoraios
+4 	 the smelt master | title "the smelt master" | row "Mayor" 	 C/dp-town-100 Panteleimonissa Attaleiates
+4 	 the miller | title "the miller" | row "Headman" 	 C/dp-village-17 Ciara Hayes | C/dp-village-31 Clodia Corvinus
+4 	 the wildfowler | title "the wildfowler" | row "Elder" 	 C/dp-village-26 Ning Liang | C/dp-village-9 Eudokia Chortasmenos | V/dp-village-9 Aoife Doyle
+4 	 the alewife | title "the alewife" | row "Reeve" 	 C/dp-village-73 Christodoulaki Choniates
+4 	 the senior craft-guild master | title "the senior craft-guild master" | row "Speaker of the Assembly" 	 V/dp-city-115 Blathnaid Treacy | V/dp-city-138 Domitia Hostus
+4 	 the mine captain | title "the mine captain" | row "Household Elder" 	 V/dp-hamlet-24 Judith Becker | V/dp-hamlet-94 Ughul Taichiud
+4 	 the circle-keeper | title "the circle-keeper" | row "Archmage of the Council" 	 V/dp-town-29 Yelena Pavlov | V/dp-town-97 Zoya Lebedev
+4 	 the boat-headman | title "the boat-master" | row "Reeve" 	 V/dp-village-114 Otgontuya Tayichi'ud
+4 	 the master fishmonger | title "the master fishmonger" | row "Household Elder" 	 V/dp-village-143 Maha al-Farabi
+3 	 the collier | title "the collier" | row "Headman" 	 C/dp-hamlet-1 Khatan Jadaran
+3 	 the warehouse factor | title "the warehouse factor" | row "First Magnate" 	 C/dp-town-68 Uljana Romanov
+3 	 the warehouse factor | title "the warehouse factor" | row "Alderman" 	 C/dp-town-84 Juan Luo
+3 	 the dairy farmer | title "the dairy farmer" | row "Reeve" 	 C/dp-village-122 Julia Gratus | V/dp-village-46 Rabab al-Aziz
+3 	 the innkeeper | title "the innkeeper" | row "Master of the Guilds" 	 V/dp-city-141 Hana al-Ghazali
+3 	 the caravanserai keeper | title "the caravanserai keeper" | row "Headman" 	 V/dp-hamlet-131 Uathach Quinn
+3 	 the master shipwright | title "the master shipwright" | row "Mayor" 	 V/dp-town-105 Galeria Plancus
+3 	 the boatwright | title "the boatwright" | row "Elder" 	 V/dp-village-64 Zosime Kalojan
+2 	 the maltster | title "the maltster" | row "Elder" 	 C/dp-hamlet-130 Veronika Volkov
+2 	 the stable keeper | title "the stable keeper" | row "Headman" 	 C/dp-hamlet-37 Bebinn Burke
+2 	 the head shepherd | title "the head shepherd" | row "Household Elder" 	 C/dp-thorp-19 Vijayalakshmi Balan
+2 	 the innkeeper | title "the innkeeper" | row "Alderman" 	 C/dp-town-93 Ingrid Schwarz
+2 	 the stable keeper | title "the stable keeper" | row "Elder" 	 C/dp-village-112 Gantuyaa Naiman
+2 	 the waystation keeper | title "the waystation keeper" | row "Elder" 	 C/dp-village-127 Mandakini Jha
+2 	 the beekeeper | title "the beekeeper" | row "Headman" 	 C/dp-village-33 Imix Itza
+2 	 the head shepherd | title "the head shepherd" | row "Reeve" 	 C/dp-village-46 Manduhai Kiyad
+2 	 the quarry master | title "the quarry master" | row "Headman" 	 C/dp-village-68 Ughul Naiman
+2 	 the sage | title "the sage" | row "Archmage of the Council" 	 V/dp-city-139 Eithne MacRae
+2 	 the guild archmage | title "the guild archmage" | row "Archmage of the Council" 	 V/dp-city-6 Saida ibn Ahmed
+2 	 the horse-coper | title "the horse-coper" | row "Household Elder" 	 V/dp-hamlet-13 Oula al-Farabi
+2 	 the master of the hunt | title "the master of the hunt" | row "Headman" 	 V/dp-hamlet-64 Vénus Brennan
+2 	 the smith | title "the smith" | row "Elder" 	 V/dp-hamlet-72 Grata Nero
+2 	 the charter master | title "the charter master" | row "Headman" 	 V/dp-hamlet-77 Hypatia Akropolites
+2 	 the caravanserai keeper | title "the caravanserai keeper" | row "Household Elder" 	 V/dp-hamlet-98 Georgia Bryennios
+2 	 the camp foreman | title "the camp overseer" | row "Headman" 	 V/dp-village-11 Solongo Naiman
+2 	 the camp foreman | title "the camp overseer" | row "Reeve" 	 V/dp-village-134 Hild Halfdarson
+2 	 the innkeeper | title "the innkeeper" | row "Reeve" 	 V/dp-village-146 Eileen Murray
+1 	 the banker | title "the banker" | row "First Magnate" 	 V/dp-city-38 Ek Chuah Ixim
+1 	 the fishmonger | title "the fishmonger" | row "Household Elder" 	 V/dp-village-131 Notburga Richter
+1 	 the stable keeper | title "the stable keeper" | row "Reeve" 	 V/dp-village-29 Ning Xu
+1 	 the waystation keeper | title "the waystation keeper" | row "Reeve" 	 V/dp-village-34 Ermintrude Zimmermann
+1 	 the beekeeper | title "the beekeeper" | row "Elder" 	 V/dp-village-37 Nataliya Alexeyev

@@ -1,0 +1,7 @@
+institution    name -> institutions[].name | category -> institutions[].category | state -> institutions[].state | note
+npc            name -> npcs[].name | role -> npcs[].role | status -> npcs[].status | note
+faction        faction -> powerStructure.factions[].faction | category -> powerStructure.factions[].category | power -> powerStructure.factions[].power
+powerSeat      holder -> powerStructure.governingName
+phantom        name | size
+worldFact      terrain -> config.terrainType | culture -> config.culture | monsterThreat -> config.monsterThreat | stressors -> config.stressTypes | resources -> config.nearbyResources
+fields that write a title: NONE

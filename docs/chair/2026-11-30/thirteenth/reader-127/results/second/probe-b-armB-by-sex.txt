@@ -1,0 +1,21 @@
+{
+ "towns": 1800,
+ "savedCards": 53538,
+ "bornCards": 53538,
+ "bornOwnerNotPlayers": 702,
+ "byFace": {
+  "the luxury merchant": 259,
+  "the innkeeper": 335,
+  "the monarch": 12,
+  "the dairy farmer": 95,
+  "the hedge wizard": 1
+ },
+ "lineOwnerNotPlayers": 1855,
+ "savedOwnerMoved": 1201,
+ "savedByFace": {
+  "the midwife": 553,
+  "the senior abbot": 439,
+  "the abbot": 62,
+  "the priest": 147
+ }
+}

@@ -1,0 +1,54 @@
+e0b8 foundry     {"doubled":0,"elderPriestMan":23,"elderPriestess":0,"headmanAfterBoat":0}
+e0b8 pdf         {"doubled":15,"elderPriestMan":31,"elderPriestess":0,"headmanAfterBoat":0}
+e0b8 tonight     {"doubled":0,"elderPriestMan":8,"elderPriestess":0,"headmanAfterBoat":0}
+e0b8 grounding   {"doubled":0,"elderPriestMan":8,"elderPriestess":0,"headmanAfterBoat":0}
+e0b8 voices      {"doubled":0,"elderPriestMan":0,"elderPriestess":0,"headmanAfterBoat":0}
+e0b8 session     {"doubled":0,"elderPriestMan":8,"elderPriestess":0,"headmanAfterBoat":0}
+e0b8 search      {"doubled":1,"elderPriestMan":0,"elderPriestess":0,"headmanAfterBoat":0}
+tip foundry      {"doubled":0,"elderPriestMan":8,"elderPriestess":15,"headmanAfterBoat":0}
+tip pdf          {"doubled":0,"elderPriestMan":8,"elderPriestess":15,"headmanAfterBoat":0}
+tip tonight      {"doubled":0,"elderPriestMan":8,"elderPriestess":0,"headmanAfterBoat":0}
+tip grounding    {"doubled":0,"elderPriestMan":8,"elderPriestess":0,"headmanAfterBoat":0}
+tip voices       {"doubled":0,"elderPriestMan":0,"elderPriestess":0,"headmanAfterBoat":0}
+tip session      {"doubled":0,"elderPriestMan":8,"elderPriestess":0,"headmanAfterBoat":0}
+tip search       {"doubled":0,"elderPriestMan":0,"elderPriestess":0,"headmanAfterBoat":0}
+tip/V/dp-village-126   foundry   :: r&#39;s family that the sawyer does not know.\n\n## People to voice\n- **Eadgyth Klein** (Elder Priest · Holds the seat): Wants to make sure every decision of the Priestly 
+tip/V/dp-village-126   pdf       :: Elder Priest · Holds the seat
+tip/V/dp-village-126   tonight   :: Elder Priest
+tip/V/dp-village-126   grounding :: Elder Priest
+tip/V/dp-village-126   session   :: Elder Priest · Holds the seat
+tip/V/dp-village-127   foundry   :: side of it no longer speak to one another.\n\n## People to voice\n- **Matrona Kamytzes** (Elder Priest · Holds the seat): Secret: Has been embezzling from the organisation 
+tip/V/dp-village-127   pdf       :: Elder Priest · Holds the seat
+tip/V/dp-village-127   tonight   :: Elder Priest
+tip/V/dp-village-127   grounding :: Elder Priest
+tip/V/dp-village-127   session   :: Elder Priest · Holds the seat
+tip/V/dp-village-148   foundry   ::  its weight around in community decisions.\n\n## People to voice\n- **Nawal ibn Rashid** (Elder Priest · Holds the seat): Secret: Their business partner died of natural cau
+tip/V/dp-village-148   pdf       :: Elder Priest · Holds the seat
+tip/V/dp-village-148   tonight   :: Elder Priest
+tip/V/dp-village-148   grounding :: Elder Priest
+tip/V/dp-village-148   session   :: Elder Priest · Holds the seat
+tip/V/dp-village-16    foundry   :: ce will notice. It is aimed at Yanjmaa Kiyad.\n\n## People to voice\n- **Yanjmaa Kiyad** (Elder Priest · Holds the seat): Wants to get the house of worship through the seas
+tip/V/dp-village-16    pdf       :: Elder Priest · Holds the seat
+tip/V/dp-village-16    tonight   :: Elder Priest
+tip/V/dp-village-16    grounding :: Elder Priest
+tip/V/dp-village-16    session   :: Elder Priest · Holds the seat
+tip/V/dp-village-31    foundry   :: e on each side of it no longer speak to one another.\n\n## People to voice\n- **Jun He** (Elder Priest · Holds the seat): Wants to make sure no one else learns how much is 
+tip/V/dp-village-31    pdf       :: Elder Priest · Holds the seat
+tip/V/dp-village-31    tonight   :: Elder Priest
+tip/V/dp-village-31    grounding :: Elder Priest
+tip/V/dp-village-31    session   :: Elder Priest · Holds the seat
+tip/V/dp-village-49    foundry   :: er): Wants to collect every coin they are owed, however small.\n- **Purevdulam Jalayir** (Elder Priest · Holds the seat): Wants to make sure every decision of the Priestly 
+tip/V/dp-village-49    pdf       :: Elder Priest · Holds the seat
+tip/V/dp-village-49    tonight   :: Elder Priest
+tip/V/dp-village-49    grounding :: Elder Priest
+tip/V/dp-village-49    session   :: Elder Priest · Holds the seat
+tip/V/dp-village-51    foundry   :: holds the lever): Wants to do something no one here expects of them.\n- **Rania al-Din** (Elder Priest · Holds the seat): Secret: Controls a hidden cache of food reserves t
+tip/V/dp-village-51    pdf       :: Elder Priest · Holds the seat
+tip/V/dp-village-51    tonight   :: Elder Priest
+tip/V/dp-village-51    grounding :: Elder Priest
+tip/V/dp-village-51    session   :: Elder Priest · Holds the seat
+tip/V/dp-village-70    foundry   :: The worst of it falls on Zenobia Julianus.\n\n## People to voice\n- **Zenobia Julianus** (Elder Priest · bears the brunt): Wants to show Tacitus Aurelius how far they have 
+tip/V/dp-village-70    pdf       :: Elder Priest · bears the brunt
+tip/V/dp-village-70    tonight   :: Elder Priest
+tip/V/dp-village-70    grounding :: Elder Priest
+tip/V/dp-village-70    session   :: Elder Priest · bears the brunt

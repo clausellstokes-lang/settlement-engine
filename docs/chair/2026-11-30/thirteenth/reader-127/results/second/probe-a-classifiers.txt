@@ -1,0 +1,8 @@
+== tip
+DIFFERS governmentMatchName church council "church council" | temple council "Church Council"
+probes 60 differ 1
+anti-vacuity priest lawful government faction.church_council faction.church_council
+== e0b8
+DIFFERS governmentMatchName church council "church council" | temple council "Church Council"
+probes 60 differ 1
+anti-vacuity priest lawful government faction.church_council faction.church_council

@@ -1,0 +1,68 @@
+     × no NEW undeclared line: every hit is banked (declare the line; the door never banks a new one) 11ms
+     × no stale row: a cured line leaves the register (the close runs `node scripts/presumption-classes-door.mjs --shrink`) 4ms
+     × the surfaceReach grammar round-trips: parse(format(reach)) equals reach for every LIT identity 85ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/lint/presumptionClasses.walker.test.js > the tree against its register > no NEW undeclared line: every hit is banked (declare the line; the door never banks a new one)
+ FAIL  tests/lint/presumptionClasses.walker.test.js > the tree against its register > no stale row: a cured line leaves the register (the close runs `node scripts/presumption-classes-door.mjs --shrink`)
+ FAIL  tests/lint/writerReach.walker.test.js > writer-with-no-reader ratchet: the frozen register > the surfaceReach grammar round-trips: parse(format(reach)) equals reach for every LIT identity
+ Test Files  2 failed | 2 passed (4)
+      Tests  3 failed | 103 passed (106)
+exit=1
+ FAIL  tests/lint/presumptionClasses.walker.test.js > the tree against its register > no NEW undeclared line: every hit is banked (declare the line; the door never banks a new one)
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "src/generators/power/governanceNarrative.js · office:none ·  is the normalized display label interpolated into
++  * prose. They ordinarily agree, but they have di",
++ ]
+
+ ❯ tests/lint/presumptionClasses.walker.test.js:208:19
+    206|     const banked = bankedKeys(register);
+    207|     const fresh = hits.filter((h) => !banked.has(h.key)).map((h) => `$…
+    208|     expect(fresh).toEqual([]);
+       |                   ^
+    209|   });
+    210|   test('no stale row: a cured line leaves the register (the close runs…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/lint/presumptionClasses.walker.test.js > the tree against its register > no stale row: a cured line leaves the register (the close runs `node scripts/presumption-classes-door.mjs --shrink`)
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "src/generators/power/governanceNarrative.js	office	8fa89dc0e712482f",
++ ]
+
+ ❯ tests/lint/presumptionClasses.walker.test.js:212:68
+    210|   test('no stale row: a cured line leaves the register (the close runs…
+    211|     const found = new Set(hits.map((h) => h.key));
+    212|     expect([...bankedKeys(register)].filter((k) => !found.has(k))).toE…
+       |                                                                    ^
+    213|   });
+    214|   test('every row is of the register\'s shape, unique, and the registe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/lint/writerReach.walker.test.js > writer-with-no-reader ratchet: the frozen register > the surfaceReach grammar round-trips: parse(format(reach)) equals reach for every LIT identity
+AssertionError: gender on npcs is missing from the frozen surfaceReach: expected 'campaign-pdf=N dossier-pdf=R foundry=…' to be 'campaign-pdf=R dossier-pdf=R foundry=…' // Object.is equality
+
+Expected: "campaign-pdf=R dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=R"
+Received: "campaign-pdf=N dossier-pdf=R foundry=R web-display=R web-transitive=N world-book=N"
+
+ ❯ tests/lint/writerReach.walker.test.js:358:95
+    356|       if (row.verdict === 'THIN') continue;
+    357|       const formatted = formatReach(row.reach);
+    358|       expect(frozen[row.identity], `${row.identity} is missing from th…
+       |                                                                                               ^
+    359|       expect(formatReach(parseReach(formatted)), `${row.identity} does…
+    360|       if (row.verdict === 'LIT') checked += 1;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯

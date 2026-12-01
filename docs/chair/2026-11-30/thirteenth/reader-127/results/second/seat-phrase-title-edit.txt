@@ -1,0 +1,5 @@
+V/dp-village-126 Eadgyth Klein [line code, line birth] face="the priest" title="the priest" role="Elder Priest": hats "the priest" | title edited to "the lamp-warden": "the lamp-warden and Elder Priest"
+V/dp-village-126 Eadgyth Klein [tip code, tip birth] face="the priest" title="the priestess" role="Elder Priest": hats "the priestess" | title edited to "the lamp-warden": "the lamp-warden"
+V/dp-hamlet-3 Dervla Brennan [line code, line birth] face="the boat-headman" title="the boat-master" role="Headman": hats "the boat-master and Headman" | title edited to "the lamp-warden": "the lamp-warden and Headman"
+V/dp-hamlet-3 Dervla Brennan [tip code, tip birth] face="the boat-headman" title="the boat-master" role="Headman": hats "the boat-master" | title edited to "the lamp-warden": "the lamp-warden"
+dual-hat cards whose face word is the office word (the tip births): {"the boat-headman + Headman":8,"the priest + Elder Priest":15}
