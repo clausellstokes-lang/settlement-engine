@@ -39,7 +39,7 @@ export function personNameRewrite(settlement, oldName, newName, keyed = false) {
  * Pure: neither is mutated.
  * @param {unknown} record the town's record (after the person's rename, or before it) @param {unknown} copy the AI copy before it
  * @param {string} oldName @param {string} newName
- * @returns {any}
+ * @returns {unknown}
  */
 export function personNamesBefore(record, copy, oldName, newName) {
   const from = text(oldName); const to = text(newName);
