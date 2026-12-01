@@ -673,3 +673,19 @@ finding outside the leak; pull request #74.
   The particulars stay by message (rule 13). UNVERIFIED and said so by the builder: whether the hosted SQL editor's role
   may replace rules on the storage table (an older migration's header names a "must be owner" error); the dashboard's
   storage policies page is the fallback.
+- 23:31 UTC on 2026-12-01: THE SHARDS LAND127E ON 61c58ed56 ARE ALL IN: 12, 4, 26, 18 = 60; by name exactly the line's 60, 0 new, 0 gone (a baseline; that
+  tip's design is dropped, 127-33). LAND124D4 on a9652ae56: 1/4 to 3/4 the line's own; 4/4 not yet on origin.
+- 23:31 UTC on 2026-12-01: **A LESSON ON DELIVERY, MEASURED: a message to a seat whose turn is RUNNING waits for that turn to end.** PAGE-TRUTH 3 got 128-S8
+  three hours after it was sent (23:19). From now every ruling goes with `priority: "next"` (it joins the running turn
+  without stopping it), and a ruling that gates a tip still asks an ACK. The 124d reader was re-sent K12-S17 and K12-S18
+  in one message that way, so its FINAL can answer them.
+- 23:31 UTC on 2026-12-01: **RULING 128-S9 (PAGE-TRUTH 3's two questions).** (1) SIGNED: the no-cast occupation hook OMITS the collaborator sentence whole and
+  ends "…people who aren't known faces." (no-cast occupations 15 of 21: C 8, V 7; C dp-thorp-81); with a collaborator
+  it prints "The occupation's local collaborators include <name>." (C dp-city-23, Pilgrim Noll). The literal that stands
+  is the constant `OCCUPIED_COLLABORATOR_SENTENCE` in stressTypes.js; the presumedThings re-key is d441d7df5a6508b0 ->
+  0304460ac44fd46a by the register's door (128-S8's bc5b61a4f2c698e8 was for a literal that no longer stands:
+  WITHDRAWN). Owed: a test that a no-cast hook carries no "include" clause, no dangling space, no double full stop; a
+  mutant red. (2) THE FROZEN CARD'S SENTENCE, accepted in place of the earlier one (the presumedThings walker rightly
+  read "your library" as a library house; the walker is not taught an exception): "Export this settlement as a PDF,
+  yours to keep even while frozen; it prints your own traditions as they are today." Both go on the owner's veto list.
+  START-READER-130.txt is drafted (its sha to be filled when SEC-BUILD sends the tip after 130-S1).
