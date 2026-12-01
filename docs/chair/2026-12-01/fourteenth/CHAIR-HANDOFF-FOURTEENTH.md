@@ -265,3 +265,12 @@ THE LINE'S OWN 60 REDS, the baseline every shard run is compared with by name: t
   differ from the line; a guard that a printed-word read of `role` is red outside the door); one office word on every
   surface for the 8; what the PULSE writes for a later holder (named if it writes the base word for a woman; simulation
   waits); the edge functions' reads of `role`. Also done by the seat: the span re-keyed (f6630b005); the clergy word widened.
+- 18:00 UTC on 2026-12-01: **PULL REQUEST #76 IS READY (no longer a draft): EVERY CI JOB GREEN ON 67e9ec480** (the test ratchet, the coverage
+  floors, the Deno edge tests, the hostile-locale golden, build and dist, "Validate, test, build", Chromium end to end and
+  the production-build browser performance job: the last two were red on 97e89c14e and on master, at the Playwright
+  install; F-4's pin cured them). Mergeable, clean, 50 commits ahead of master and 0 behind. Its description now carries the
+  CI and hook receipts and says what nobody measured (the hosted database; the cure's own cases in a real browser; a real
+  narration; the deployed bytes). **NOW WHOLLY THE OWNER'S:** the merge (a merge commit), the site's deploy, migration 204
+  at once after it, the backfill, the edge deploy. Master's "Deploy to production (gated)" and "Retrigger Vercel deploy"
+  jobs were skipped on the pull request, as they are on any; whether a master merge deploys by itself was NOT re-measured
+  by this chair (§934.104 measured that it did not: the two repository secrets were unset).
