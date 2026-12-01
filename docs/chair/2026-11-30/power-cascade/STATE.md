@@ -39,5 +39,14 @@ The predecessor's record stands below this seat's in `TIP-124e.md`; this seat's 
   Circle" take the typed name whole; V dp-city-32's tension follows the head's title). F6's possessive: 7 of 6,678 neutral
   renames, 7 leaves, all V "Council of Syndics" ("The Zyx Quorum' hold on Wuzhen"): NAMED. CONFIRMED.
 
-## NEXT
-- (e) in the TIP (F6 named with the count above; F4 named); the store sample for F1/F2 after; the re-take after 124d lands.
+- F-ROWS AFTER (store probe of the reader, 662 C births, 28,354 renames, bf98b8853): F1 0 (was 1,150), the copy moving what the
+  record does not 0 (was 11,728), the copy's back failing where the record's comes back 0 (was 3,637); F3 0 of 2. CONFIRMED.
+- tests/lint whole (bf98b8853): the line's three (blocks identical to the line's) + two of mine: negativeAssertionAnchor cured
+  77c7fba76; the lighting census by its door LAST, after the merge.
+- TIP-124e.md: the new last section written with the pre-merge figures (956f1e03b).
+
+## WAITING
+- The chair's word on the measure (sent ~16:34 UTC; its item 3, the token move, built as proposed and vetoable).
+- 124d's landed line: then merge once, plainly (conflicts expected in factionRename.js, aiSlice.js, the lighting census,
+  editCorpusRatchet), re-take births (vs the reader's base hashes), U1 at scale, U3, the F-rows, tests/lint whole, the
+  typechecks, first paint from fresh builds; the lighting census by its door last; then `TIP? 124e <sha>`.
