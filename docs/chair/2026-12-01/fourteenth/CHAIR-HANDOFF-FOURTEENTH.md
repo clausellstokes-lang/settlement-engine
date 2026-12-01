@@ -176,3 +176,11 @@ THE LINE'S OWN 60 REDS, the baseline every shard run is compared with by name: t
   `gender`): red first on a public card of a woman holder in all three lines, then `officeFormOf` reads the stored title;
   the "no reader passes a gender" guard widened until it is red on f7e06ce61. The landing fixture and the lighting census
   are green at the tip (the reader's runs).
+- 17:13 UTC on 2026-12-01: **THE SHARDS LAND128 ON 0ec4cf5fe ARE ALL IN: 14, 4, 26, 19 = 63; by name the line's 60 all present, 0 gone, 3
+  NEW:** `contentSamplePreview` (128-S4, the reader's stopper); `phoneChromeFloor.census` (a surface no longer matches its
+  registry row); `powerEconomyFreshness` A5 ("no new stream, no new draw…": expected 35 to be 36). **RULING 128-S5:** a
+  fresh builder, PAGE-TRUTH 3 (`prompts/START-PAGE-TRUTH-3.txt`), answers the three at one tip and holds it for READER
+  128's FINAL. The phone floor: the surface and the unit found first; a row that fell is banked by its door with the cause; a
+  row that ROSE comes to the chair with its figures. A5's pin: SIGNED IN ADVANCE 36 to 35 on one condition shown by
+  execution: the one `createPRNG(` site U3 (a) removed (128-S3's cause) moved it and nothing else did. The builder runs, for
+  every changed `src` file, the slice of every test that imports its exports (what the governing set missed).
