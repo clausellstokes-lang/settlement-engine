@@ -158,3 +158,10 @@ THE LINE'S OWN 60 REDS, the baseline every shard run is compared with by name: t
   It holds its tip until READER 127's FINAL 2 is forwarded, so one tip answers both.
   THE SHARDS LAND128 so far (1, 2, 3 of 4): 14, 4, 26 against the line's 12, 4, 26; NEW: `contentSamplePreview` (the
   reader's stopper, confirmed by the shard) and `phoneChromeFloor.census` (a surface no longer matches its registry row).
+- 17:07 UTC on 2026-12-01: **THE RUNNER PIN IS ON ORIGIN: THE LEAK BRANCH IS 67e9ec480, THROUGH MASTER'S OWN HOOK.** The whole check ran
+  inside the push (16:16 to about 17:05 UTC, /home/user/leak-push.log): the type ratchets 167 of 167 and 1,113 of 1,113;
+  the test ratchet 0 known failures of 36,366 tests (ceiling 0); the build; STRICT DIST OK, 60 files, 568 tests; the edge
+  step skipped by design (no Deno here; CI's job gates it). Pull request #76's CI is running on 67e9ec480; the two browser
+  jobs are IN PROGRESS there (on 97e89c14e they had failed within a minute, at the install).
+  CULTURE-TITLES 3 seated 17:07 UTC: session_019yED1PXzzGNQ7A8TVnHgab (Opus, high).
+  CORRECTED: the entry above opens "124e's push noted": those three words are a slip of the chair's and mean nothing.
