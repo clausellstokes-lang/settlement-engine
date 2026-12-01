@@ -279,12 +279,21 @@ describe('K12-S15: the reader\'s holes R9, R15, R19 and the shields read BY ID (
     expect(after, 'a new blob').not.toBe(ai);
     expect(after.aiDailyLife.morning).toBe(`${NEW} opens the mill.`);
   });
-  it('R15: C dp-thorp-109, "Gregor Weber" renamed INTO a house\'s exact name (K12-S4: no sentence moves): the shields read the house where the copy holds the house, so the copy equals the record', async () => {
+  it('R15: C dp-thorp-109, "Gregor Weber" renamed INTO a house\'s exact name (K12-S4: no sentence moves): the record before the rename is read where the copy holds the person, never where it holds the house, so the copy equals the record, and his reference follows (the old name was his alone)', async () => {
     const rec = born.thorp109; const house = rec.institutions.map((/** @type {any} */ x) => x.name).find((/** @type {any} */ n) => typeof n === 'string' && n);
-    open(rec);
+    const c0 = clone(rec); REFINEMENT_PASSES.connectionsMap.apply(c0, { items: [{ from: 'Gregor Weber', to: 'Florentin Schneider', via: '', nature: 'owes money to' }] });
+    open(rec, c0);
     await S().renameNPC(idx(record(), 'Gregor Weber'), house); await settle();
     expect(record().npcs.some((/** @type {any} */ n) => n.name === house), 'the premise: the card took the house\'s name').toBe(true);
-    expect(copy(), 'the copy equals the record').toEqual(record());
+    const { connectionsMap, ...rest } = copy();
+    expect(connectionsMap[0].from, 'his reference follows: "Gregor Weber" was his alone before the rename').toBe(house);
+    expect(rest, 'the rest of the copy equals the record').toEqual(record());
+  });
+  it('R15 (the contract): `personNamesBefore` reads back ONLY where the copy holds the old name at that id; another person who already held the new name (the copy says so) stays under it; an entry with no id is read as the record holds it', async () => {
+    const { personNamesBefore } = await import('../../src/domain/personRename.js');
+    const recordAfter = { name: 'Bramblewatch', npcs: [{ id: 'g', name: 'Florentin Schneider' }, { id: 'f', name: 'Florentin Schneider' }], institutions: [{ name: 'Florentin Schneider' }] };
+    const copyBefore = { name: 'Bramblewatch', npcs: [{ id: 'f', name: 'Florentin Schneider' }, { id: 'g', name: 'Gregor Weber' }], institutions: [{ name: 'Gregor Weber' }] };
+    expect(personNamesBefore(recordAfter, copyBefore, 'Gregor Weber', 'Florentin Schneider')).toEqual({ name: 'Bramblewatch', npcs: [{ id: 'g', name: 'Gregor Weber' }, { id: 'f', name: 'Florentin Schneider' }], institutions: [{ name: 'Florentin Schneider' }] });
   });
   /** the leaves of a record, a card's leaves under its id (a card lost after narration must not shift the later cards' places) @param {any} rec */
   const byId = (rec) => new Map(leaves(rec).map(([q, t]) => { const m = /^\.npcs\[(\d+)\]/.exec(q); return [m ? q.replace(/^\.npcs\[\d+\]/, `.npcs{${rec.npcs[Number(m[1])]?.id}}`) : q, t]; }));
