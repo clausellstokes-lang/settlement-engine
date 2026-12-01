@@ -3,11 +3,11 @@
 Seat: READER 127 (the culture titles), fourth seat, for the fourteenth chair (session_019yED1NvWK6am5kNmc2radA). Opus, max.
 Judged: `lane/culture-titles-127-2026-11-30` at exactly 61c58ed5603c5b8ece01a1eec164f833e1dd632b. Last read 1a9fa6b12; the line 08bbea4e7.
 
-## STATE AT 23:40 UTC on 2026-12-01: DONE. FINAL-4-READER-127.md written; the report to the chair follows this push.
-- VERDICT: DOES NOT STAND on 61c58ed56: the stop rule (127-31) met twice, both CONFIRMED: F1 `regenerationPreservation.js ::
-  chooseSlot` (executed: 392/7,700 and 408/8,100 edited rerolls; rendered: two firsts of Priestly Guidance on V dp-village-126);
-  F2 `events/mutateEntities.js :: assignNpcMutation` (plant: the wound stays for 3 of 3 women, heals with the mint off).
-- CONFIRMED good: the builder's twin exactly; births 0 of 1,800 from 1a9fa6b12, the line's 1,115 and 399; my twin 0 on every
-  other arm (2,347 births, 28 consumers, 6,125 surfaces, 600 ticks); the hand-over bound; the eight killed; first paint exact.
-- Also: F3 six of my eight new guard shapes survive; F4 the representatives test's oracle is src's table; F5 a title count (minor).
-- STOPPER sent 22:44 UTC (delivered). NEXT: none (the seat's work is done when the report is delivered).
+## STATE AT 23:58 UTC on 2026-12-01
+- 23:41 FINAL 4 sent (DOES NOT STAND on 61c58ed56; FINAL-4-READER-127.md). The chair's message of 22:51 (ruling 127-33, read in
+  its record) reached this seat only at 23:41: it turned the remaining work to the census for the new design.
+- DONE for 127-33: `CENSUS-127-33.md`: TABLE A 65 printers, 7 hard (string only); TABLE B 40 deciding reads, the rules fed by a
+  printed string named; (C) the reroll red-first figures: the office 392/7,700 and 408/8,100 (tip against the line's word); the
+  TITLE-ROLES (M-1b) 278/1,200 at the tip against 8/1,200 at the line (60 towns, CONFIRMED): removing the office mint alone does
+  not make the stored roles the line's.
+- NEXT: push; the census report to the chair (first line "READER 127-4 CENSUS: 65 printers, 7 hard cases, 40 deciding reads").
