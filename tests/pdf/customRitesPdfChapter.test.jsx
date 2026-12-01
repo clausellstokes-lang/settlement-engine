@@ -168,3 +168,18 @@ describe('POINT 128 (128-S7 F6): an unlit town\'s DM rites print in every varian
     }
   }, 240_000);
 });
+
+/**
+ * ONLY THE AUTHORED FIELDS REACH THE DOCUMENT (READER 128's finding 8, mutant M18; the chair's ruling 128-S7 F8): no test
+ * planted an unauthored field on a rite, so handing the document every field (`...c` in customRitesForPrint) survived.
+ * THE MUTANT M18 reds this arm.
+ */
+describe('POINT 128 U3 (b) (128-S7 F8): a rite reaches the PDF with its five authored fields and nothing else', () => {
+  it('a planted field on a DM\'s rite (a note, an owner id, a nested object) reaches nothing in the document', async () => {
+    const { town, exported } = await setup();
+    const planted = [{ ...CUSTOM[1], dmNote: 'PLANTED-NOTE', ownerId: 'PLANTED-OWNER', extra: { deep: 'PLANTED-DEEP' } }];
+    const doc = await exported(town, { customTraditions: planted });
+    expect(doc.props.customTraditions).toEqual([{ id: 't1', name: 'The Salt Vigil', motifElement: 'tide', motifAct: 'vigil', epithet: 'kept since the first tide turned' }]);
+    expect(JSON.stringify(doc.props.customTraditions)).not.toMatch(/PLANTED/);
+  }, 120_000);
+});

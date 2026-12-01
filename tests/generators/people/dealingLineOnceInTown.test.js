@@ -17,6 +17,7 @@ import { generateSettlementPipeline, regenNPCsPipeline } from '../../../src/gene
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { presentationOnce } from '../../../src/generators/npc/dealingGuard.js';
 import { NPC_PRESENTATION_MODES } from '../../../src/data/npcData.js';
+import { getStressHistory } from '../../../src/generators/npcGenerator.js';
 import { createPRNG } from '../../../src/kernel/prng.js';
 import { setActiveRng, clearActiveRng, pick } from '../../../src/kernel/rngContext.js';
 
@@ -108,4 +109,27 @@ describe('POINT 128 U4 (128-S7 F2): through a people reroll, a kept card\'s line
   it('C town dp-town-4, reroll reader128-regen-2: no fresh card takes the kept card\'s line', () => { keepsItsLineAlone('dp-town-4', 'reader128-regen-2'); });
   it('C town dp-town-4, reroll reader128-regen-5: no fresh card takes the kept card\'s line', () => { keepsItsLineAlone('dp-town-4', 'reader128-regen-5'); });
   it('C town dp-town-13, reroll reader128-regen-3: no fresh card takes the kept card\'s line', () => { keepsItsLineAlone('dp-town-13', 'reader128-regen-3'); });
+});
+
+/**
+ * EACH GUARDED MODE, PINNED (READER 128's finding 8, mutant M13b; the chair's ruling 128-S7 F8): U4's three births never
+ * draw the compromised mode, so `presentationOnce(…compromised_presents_professional, null)` survived every test. Here each
+ * mode getStressHistory guards is drawn with every row but one held: the one row left is the row it gives, on six streams.
+ * THE MUTANT M13b: the compromised mode's held set dropped reds the second arm.
+ */
+describe('POINT 128 U4 (128-S7 F8): every mode the overlay guards refuses a line the town holds', () => {
+  const leftOne = (mode, secret) => {
+    const rows = NPC_PRESENTATION_MODES[mode];
+    expect(rows.length).toBeGreaterThan(1);
+    for (const [k, free] of rows.entries()) {
+      for (const label of ['m-a', 'm-b', 'm-c', 'm-d', 'm-e', 'm-f']) {
+        // a fresh set each call: the guard registers the row it gives in the set it is handed
+        const held = new Set(rows.filter((_, i) => i !== k).map((r) => r.behaviour.trim()));
+        const { out } = onStream(`${label}:${mode}:${k}`, () => getStressHistory({ what: secret }, held));
+        expect(out?.behaviour, `${mode}: the one free row`).toBe(free.behaviour);
+      }
+    }
+  };
+  it('the dangerous mode (a secret of selling information) gives the one row the town does not hold', () => { leftOne('dangerous_presents_safe', 'Has been selling information to a rival town.'); });
+  it('the compromised mode (a secret of side payments) gives the one row the town does not hold', () => { leftOne('compromised_presents_professional', 'Takes a side payment on every contract.'); });
 });
