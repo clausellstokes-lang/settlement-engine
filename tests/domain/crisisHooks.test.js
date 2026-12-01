@@ -15,6 +15,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { CAST_REASONS, CRISIS_NATURE, STAKE_REASONS } from '../../src/domain/crisis/crisisCast.js';
 import { STRESS_TYPE_MAP, STRESS_TYPE_SIBLINGS } from '../../src/data/stressTypes.js';
 import { hookTruthViolations, settlementHookFacts } from '../../src/domain/coherence/hookTruth.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const npcRow = (role, id, name, reason) => ({ role, kind: 'npc', id, name, reason, temporary: false });
 const cast = (roles, levers = [], stakes = []) => ({
@@ -322,13 +323,14 @@ describe('POINT 128 U1 (128-S7 F5): a reworded hook adds no fact and repeats no 
     expect(entry).toBeTruthy();
     const hook = crisisHookFor(t, entry);
     expect(hook).toMatch(/collaborators include [^,.]+\.$/);
-    expect(hook).not.toMatch(/knows|recognise/);
+    expectAbsentWithAnchor(hook, 'everyone here knows', 'collaborators include', 'the slot names the person and adds no fact');
+    expectAbsentWithAnchor(hook, 'recognise', 'collaborators include', 'no party clause');
   });
   it('C city dp-city-34: the succession hook does not repeat the clause the town\'s tension already prints', () => {
     const t = bornCity('dp-city-34');
     const entry = [t.stress].flat().find((e) => e?.type === 'succession_void');
     expect(entry).toBeTruthy();
     expect(JSON.stringify(t.history?.currentTensions || [])).toMatch(/would-be successors are each gathering support/);
-    expect(crisisHookFor(t, entry)).not.toMatch(/gathering support/);
+    expectAbsentWithAnchor(crisisHookFor(t, entry), 'gathering support', 'would-be successors', 'the hook repeats no clause the tension prints');
   });
 });

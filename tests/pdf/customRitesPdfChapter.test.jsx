@@ -180,6 +180,6 @@ describe('POINT 128 U3 (b) (128-S7 F8): a rite reaches the PDF with its five aut
     const planted = [{ ...CUSTOM[1], dmNote: 'PLANTED-NOTE', ownerId: 'PLANTED-OWNER', extra: { deep: 'PLANTED-DEEP' } }];
     const doc = await exported(town, { customTraditions: planted });
     expect(doc.props.customTraditions).toEqual([{ id: 't1', name: 'The Salt Vigil', motifElement: 'tide', motifAct: 'vigil', epithet: 'kept since the first tide turned' }]);
-    expect(JSON.stringify(doc.props.customTraditions)).not.toMatch(/PLANTED/);
+    expectAbsentWithAnchor(JSON.stringify(doc.props.customTraditions), 'PLANTED', 'The Salt Vigil', 'no unauthored field reaches the document');
   }, 120_000);
 });
