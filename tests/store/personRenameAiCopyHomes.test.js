@@ -239,10 +239,10 @@ describe('K12-S14: the copy\'s NAME REFERENCES (the server\'s `connectionsMap[].
   });
   it('C dp-thorp-109: the old name ALSO an institution\'s exact name: an exact-name reference cannot say whom it means and is left as it stood (counted, the ids point); the institution\'s name kept', async () => {
     const rec = clone(born.thorp109); rec.institutions = [...(rec.institutions || []), { name: 'Gregor Weber', category: 'Civic' }];
-    open(rec, narrated(rec, [{ from: 'Gregor Weber', to: rec.powerStructure.factions[0].faction }], ['Gregor Weber']));
+    open(rec, narrated(rec, [{ from: 'Gregor Weber', to: rec.powerStructure.factions[0].faction }], ['Gregor Weber', 'Gregor Weber and Florentin Schneider']));
     await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
     const c = copy();
-    expect([c.connectionsMap[0].from, c.frictionPoints[0].who], 'left as it stood').toEqual(['Gregor Weber', 'Gregor Weber']);
+    expect([c.connectionsMap[0].from, c.frictionPoints[0].who, c.frictionPoints[1].who], 'left as it stood, the two-party who too (K12-S17)').toEqual(['Gregor Weber', 'Gregor Weber', 'Gregor Weber and Florentin Schneider']);
     expect(c.institutions.at(-1).name, 'the institution keeps its name').toBe('Gregor Weber');
     expect(c.npcs.find((/** @type {any} */ n) => n.name === NEW), 'the card follows').toBeTruthy();
   });
