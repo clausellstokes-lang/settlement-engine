@@ -439,3 +439,24 @@ share veil's bar (V-BAR, the import stays whole: "A"); the seed shown to no one 
   paint +914 / +544 / +487. ITS CALL, ACCEPTED: on 2 leaves of V dp-city-143 the rule follows the RECORD (its join by name
   renames both cards of one exact name, L2; the reference moves with them); named with L2 for the ids point. **K12-S15 is
   not answered at this tip** (the shields by id; the limits; the three mutant holes): one more send; no reader or shard yet.
+- 21:03 UTC on 2026-12-01: **THE OWNER ASKED THE CHAIR'S VIEW OF THE WHOLE (20:5x UTC); THE CHAIR'S ANSWER, in short, vetoable in every part:**
+  the readers' stoppers are real (most would block under a looser bar too); production's exposure waits on him (#76, the
+  seed patch, the public repository); THE LINE SHOULD BE CUT: the four points in flight, the close, the ship; range, the
+  ids, the cold read and the share veil after the deploy (an inference from the lane list: `PROPOSAL-CUT-LINE.md` not yet
+  read by this chair); the AI copy is a structural liability (references by id resolved at print, a question for the ids
+  design; speculative until measured). No answer from him yet: nothing is re-ordered on it.
+- 21:03 UTC on 2026-12-01: **READER 127's FINAL 3: DOES NOT STAND ON 1a9fa6b12 (its record on the NEW branch `lane/reader-127-3-2026-12-01`
+  797cf2e32). RULING 127-31, sent to CULTURE-TITLES 3.** CONFIRMED good: the 8 print one office word on 15 surfaces; all 759
+  women holders print their stored office only; births the 8 villages, 29 leaves; archetype and sovereignOf 0; saved towns
+  clean; first paint exact; 127-23, 127-26, 127-28 right. FINDINGS: **F1 127-27's condition (1) unmet**: the door
+  `cultureTrueFaceOfRole` passes "Elder Priestess" unmapped into `crisisHolderAdmits` (72 verdicts flip, latent) and
+  `rareSecrets.js :: holderAdmits` (a secret refused to two women; 4 and 9 of 1,000 seeds re-dealt); the builder's "crisis
+  head 0" was false (its arm left out the notRoles). F2 a veto-list sentence is false (a vacant seat prints "Acting Elder
+  Priestess …"). F3 eight guard mutants survive. **F4 a kept transfer writes "Elder Priestess" to a man** (by plant).
+  THE READER ON THE RULINGS: 127-25 too narrow; 127-24's guard too narrow. ACCEPTED.
+  **RULED 127-31:** the one door reads the office KEY before any holder test (red first on both sites by the reader's
+  twin; 0 of the 1,000 seeds re-dealt); a transferred role is written in the RECEIVER's form (cured, not named: the line
+  never could); the eight mutants killed, by an EXECUTED twin over C, V and the soak's 6 where a static guard cannot see a
+  shape; the veto text corrected. **THE STOP RULE, pre-committed:** one more printed-word rule found by the next reader and
+  the mint-into-`role` design is dropped: `role` returns to the base word and her form is derived at print through one door
+  from her stored title.
