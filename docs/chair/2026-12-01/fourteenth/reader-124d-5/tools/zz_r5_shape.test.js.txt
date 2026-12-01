@@ -1,0 +1,15 @@
+import { it } from 'vitest';
+import { writeFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+it('shape', async () => {
+  await loadGenerationLawPayloads();
+  const born = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
+  const lists = {};
+  const walk = (v, p) => {
+    if (Array.isArray(v)) { const objs = v.filter((x) => x && typeof x === 'object' && !Array.isArray(x)); if (objs.length) { lists[p] = { n: v.length, withId: objs.filter((x) => typeof x.id === 'string' && x.id).length, withHolderId: objs.filter((x) => typeof x.holderId === 'string' && x.holderId).length, keys: [...new Set(objs.flatMap((x) => Object.keys(x)))].slice(0, 25) }; } v.forEach((x) => walk(x, `${p}[]`)); return; }
+    if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, p ? `${p}.${k}` : k);
+  };
+  walk(born, '');
+  writeFileSync(process.env.OUT, JSON.stringify(lists, null, 1));
+}, 600000);

@@ -1,0 +1,145 @@
+/** @vitest-environment jsdom */
+// READER 124d, FIFTH SEAT. PROBE HOLDERS (K12-S14's kept holders, and the two-people case). On three people (C dp-thorp-109
+// "Gregor Weber", C dp-town-2 the factor, V dp-city-5 the grove elder), a HOLDER of the person's exact name is planted in the
+// record before narration (and so in the copy, its clone): a power by `name`, a power by its label `faction`, an institution, a
+// service, a quarter, the town; and, as controls the rule does not count, a tradition, a historical event, a neighbour's person
+// (`interSettlementRelationships[].partnerName`), another person (a twin). The copy: the server's passes (shape B) and the
+// person's references planted through the server's OWN apply (from / to / via / who, single and two-party). Then a free name,
+// and (bracketed) the drop and the put-back, from a fresh open each. Per act: the references, the holder's own name in the record
+// and the copy, the cards. Then the two-people case on V dp-city-143 (born) and a twin made by a rename INTO another's exact name
+// (C dp-thorp-109: "Gregor Weber" to "Florentin Schneider", then "Florentin Schneider" to a free name). FACTS only.
+import { it, vi } from 'vitest';
+import { appendFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { scrubClerkRegister } from '../../src/lib/ai.js';
+import { REFINEMENT_PASSES } from '../../supabase/functions/generate-narrative/prompts.ts';
+import { wrapEntityRefsInProse } from '../../supabase/functions/generate-narrative/entityRefWrapper.ts';
+
+const NEW = 'Odalric Venn';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const TOKEN = /⟦(entity|pronoun):([^|⟧]+)\|([^⟧]+)⟧/gu;
+const norm = (t) => String(t).replace(TOKEN, (_m, _mode, _id, shown) => shown).split('R⟨').join('').split('⟩').join('');
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const S = () => useStore.getState();
+let SAVE = 'save-0'; let seq = 0;
+const live = () => clone(S().settlement);
+const ai = () => clone(S().savedSettlements.find((x) => x.id === SAVE)?.aiData?.aiSettlement ?? null);
+function open(rec, copy) {
+  seq += 1; SAVE = `save-r5holders-${seq}`;
+  const entry = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: { narrativeMode: 'narrated', aiSettlement: clone(copy), aiDailyLife: null } };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  S().hydrateFromSave(entry);
+}
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+const refine = (v, k = '') => (typeof v === 'string' ? (k === 'id' ? v : `R⟨${v}⟩`) : Array.isArray(v) ? v.map((x) => refine(x)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([kk, x]) => [kk, refine(x, kk)])) : v);
+function answerB(key, payload) {
+  const n = payload?.npcs || []; const f = payload?.factions || []; const i = payload?.institutions || [];
+  if (key === 'connectionsMap') return { items: n.map((x, j) => ({ from: x.name, to: f[j % Math.max(1, f.length)]?.name || i[0]?.name || n[(j + 1) % n.length]?.name, via: i[j % Math.max(1, i.length)]?.name || '', nature: 'owes money to' })).filter((x) => x.from && x.to) };
+  if (key === 'frictionPoints') return { items: n.slice(0, 4).map((x, j) => (j % 2 === 0 ? { who: x.name, what: `R⟨${x.name} resents ${f[0]?.name || 'the council'} for an old slight.⟩` } : { who: `${x.name} and ${n[0].name}`, what: `R⟨${x.name} owes ${n[0].name} a debt.⟩` })) };
+  if (key === 'identityMarkers') return { items: ['R⟨a bell that rings at noon⟩'] };
+  if (Array.isArray(payload)) return { items: refine(payload) };
+  return refine(payload);
+}
+function narrate(record, P, Q) {
+  const c = clone(record);
+  c.thesis = `R⟨${(record.npcs || []).map((n) => n?.name).filter(Boolean).join(', ')}: these people hold the town.⟩`;
+  for (const [key, spec] of Object.entries(REFINEMENT_PASSES)) {
+    let payload; try { payload = spec.extract(record, { pinnedNpcIds: [] }); } catch { continue; }
+    if (payload == null || (typeof payload === 'object' && !Array.isArray(payload) && !Object.keys(payload).length) || (Array.isArray(payload) && !payload.length)) continue;
+    try { spec.apply(c, answerB(key, payload)); } catch { /* the shape does not fit */ }
+  }
+  const PW = record.powerStructure?.factions?.[0]?.faction || 'the council';
+  REFINEMENT_PASSES.connectionsMap.apply(c, { items: [{ from: P, to: PW, via: '', nature: 'reports to' }, { from: PW, to: P, via: P, nature: 'funds' }, { from: P, to: Q, via: '', nature: 'owes' }] });
+  REFINEMENT_PASSES.frictionPoints.apply(c, { items: [{ who: P, what: `${P} resents the council.` }, { who: `${P} and ${Q}`, what: `${P} owes ${Q}.` }] });
+  wrapEntityRefsInProse(c);
+  return scrubClerkRegister(c);
+}
+const refsOf = (cp) => [cp?.connectionsMap?.[0]?.from, cp?.connectionsMap?.[1]?.to, cp?.connectionsMap?.[1]?.via, cp?.connectionsMap?.[2]?.from, cp?.frictionPoints?.[0]?.who, cp?.frictionPoints?.[1]?.who];
+const birth = (plan, seed) => { const settType = seed.split('-')[1]; const cfg = plan === 'C' ? { settType } : { settType, population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null, settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [], customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true }; return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} }); };
+
+const PLANTS = {
+  none: () => null,
+  powerName: (rec, P) => { rec.powerStructure.factions = [...rec.powerStructure.factions, { name: P, faction: `${P} Holdings`, power: 1 }]; return 'powerStructure.factions[-1].name'; },
+  powerLabel: (rec, P) => { rec.powerStructure.factions = [...rec.powerStructure.factions, { faction: P, power: 1 }]; return 'powerStructure.factions[-1].faction'; },
+  institution: (rec, P) => { rec.institutions = [...(rec.institutions || []), { name: P, category: 'Civic' }]; return 'institutions[-1].name'; },
+  service: (rec, P) => { const k = Object.keys(rec.availableServices || {})[0] || 'equipment'; rec.availableServices = { ...(rec.availableServices || {}), [k]: [...(rec.availableServices?.[k] || []), { name: P, desc: 'Weaving.' }] }; return `availableServices.${k}[-1].name`; },
+  quarter: (rec, P) => { rec.spatialLayout = { ...(rec.spatialLayout || {}), quarters: [...(rec.spatialLayout?.quarters || []), { name: P }] }; return 'spatialLayout.quarters[-1].name'; },
+  town: (rec, P) => { rec.name = P; return 'name'; },
+  tradition: (rec, P) => { rec.traditions = [...(rec.traditions || []), { name: P, desc: 'A festival.' }]; return 'traditions[-1].name'; },
+  event: (rec, P) => { if (rec.history?.historicalEvents) rec.history.historicalEvents = [...rec.history.historicalEvents, { type: 'founding', name: P, yearsAgo: 40, description: 'It happened.' }]; return 'history.historicalEvents[-1].name'; },
+  neighbour: (rec, P) => { rec.interSettlementRelationships = [...(rec.interSettlementRelationships || []), { partnerName: P, partnerSettlement: 'Elsewhere', description: 'A cousin.' }]; return 'interSettlementRelationships[-1].partnerName'; },
+  twin: (rec, P, i) => { rec.npcs = [...rec.npcs, { ...clone(rec.npcs[i]), id: 'npc_r5_twin' }]; return 'npcs[-1].name'; },
+};
+const getAt = (o, path) => { let v = o; for (const part of path.split('.')) { const m = /^(\w+)\[(-?\d+)\]$/.exec(part); if (m) { const arr = v?.[m[1]]; v = Array.isArray(arr) ? arr[Number(m[2]) < 0 ? arr.length + Number(m[2]) : Number(m[2])] : undefined; } else v = v?.[part]; } return v; };
+
+it('kept holders and the two-people case', async () => {
+  await loadGenerationLawPayloads();
+  const CASES = [['C', 'dp-thorp-109', 'Gregor Weber'], ['C', 'dp-town-2', 'Masao Deng (the warehouse factor)'], ['V', 'dp-city-5', 'Messalina Ravilla (the grove elder)']];
+  for (const [plan, seed, P] of CASES) {
+    const born0 = birth(plan, seed); const i = born0.npcs.findIndex((n) => n.name === P); const id = born0.npcs[i].id;
+    const Q = born0.npcs[i === 0 ? 1 : 0].name; const m = BR.exec(P);
+    for (const [kind, plant] of Object.entries(PLANTS)) {
+      const rec = clone(born0); const where = plant(rec, P, i);
+      const copy0 = narrate(rec, P, Q);
+      const acts = m ? [['D', [NEW]], ['A', [m[1]]], ['AB', [m[1], P]]] : [['D', [NEW]], ['DB', [NEW, P]]];
+      const res = {};
+      for (const [act, names] of acts) {
+        open(rec, copy0);
+        for (const to of names) { const at = S().settlement.npcs.findIndex((n) => n.id === id); await S().renameNPC(at, to); await settle(); }
+        const r = live(); const cp = ai();
+        const sharedDiffer = (() => { const rm = new Map(leaves(r)); return leaves(cp).filter(([q, t]) => rm.has(q) && norm(t) !== rm.get(q)).map(([q]) => gen(q)); })();
+        res[act] = { card: r.npcs.find((n) => n.id === id)?.name, cardsUnderNew: r.npcs.filter((n) => n.name === names.at(-1)).length, refs: refsOf(cp), holderRecord: where ? getAt(r, where) : null, holderCopy: where ? getAt(cp, where) : null, sharedDiffer: sharedDiffer.slice(0, 4), sharedDifferN: sharedDiffer.length, back: names.at(-1) === P ? JSON.stringify(cp) === JSON.stringify(copy0) : null };
+      }
+      say({ part: 'holder', plan, seed, P, kind, where, refsAtNarration: refsOf(copy0), res });
+    }
+  }
+  // THE TWO-PEOPLE CASE, V dp-city-143 (born): "Rong Xu (the lady)" beside "Rong Xu"; every step of the drop, the put-back, a free name
+  {
+    const born0 = birth('V', 'dp-city-143'); const LADY = 'Rong Xu (the lady)'; const PLAIN = 'Rong Xu';
+    const li = born0.npcs.findIndex((n) => n.name === LADY); const pi = born0.npcs.findIndex((n) => n.name === PLAIN);
+    const lid = born0.npcs[li].id; const pid = born0.npcs[pi].id;
+    const c = clone(born0);
+    for (const [key, spec] of Object.entries(REFINEMENT_PASSES)) { let payload; try { payload = spec.extract(born0, { pinnedNpcIds: [] }); } catch { continue; } if (payload == null || (typeof payload === 'object' && !Array.isArray(payload) && !Object.keys(payload).length) || (Array.isArray(payload) && !payload.length)) continue; try { spec.apply(c, answerB(key, payload)); } catch { /* */ } }
+    REFINEMENT_PASSES.connectionsMap.apply(c, { items: [{ from: LADY, to: 'Guild', via: '', nature: 'funds' }, { from: PLAIN, to: 'Guild', via: '', nature: 'reports to' }, { from: PLAIN, to: LADY, via: '', nature: 'owes' }] });
+    REFINEMENT_PASSES.frictionPoints.apply(c, { items: [{ who: LADY, what: `${LADY} resents the guild.` }, { who: PLAIN, what: `${PLAIN} resents the guild.` }] });
+    c.thesis = `⟦entity:${lid}|${LADY}⟧ and ⟦entity:${pid}|${PLAIN}⟧ hold the town.`;
+    const copy0 = scrubClerkRegister(c);
+    const SEQS = [['drop', [PLAIN]], ['drop>back', [PLAIN, LADY]], ['drop>free', [PLAIN, NEW]], ['free', [NEW]], ['free>back', [NEW, LADY]]];
+    for (const [label, names] of SEQS) {
+      open(born0, copy0); const steps = [];
+      for (const to of names) {
+        const at = S().settlement.npcs.findIndex((n) => n.id === lid); await S().renameNPC(at, to); await settle();
+        const r = live(); const cp = ai();
+        steps.push({ to, ladyCard: r.npcs.find((n) => n.id === lid)?.name, plainCard: r.npcs.find((n) => n.id === pid)?.name, copyLady: cp.npcs.find((n) => n.id === lid)?.name, copyPlain: cp.npcs.find((n) => n.id === pid)?.name,
+          cmap: cp.connectionsMap.slice(-3).map((e) => [e.from, e.to]), who: cp.frictionPoints.slice(-2).map((x) => x.who), thesis: cp.thesis,
+          recEdges: (r.relationships || []).filter((e) => [e.from, e.to].includes(pid)).map((e) => [e.npc1Name, e.npc2Name]).slice(0, 3) });
+      }
+      say({ part: 'twins143', label, steps, backCopy: JSON.stringify(ai()) === JSON.stringify(copy0), backRecord: JSON.stringify(live()) === JSON.stringify(born0) });
+    }
+  }
+  // A TWIN MADE BY A RENAME INTO ANOTHER's EXACT NAME (C dp-thorp-109)
+  {
+    const born0 = birth('C', 'dp-thorp-109'); const G = 'Gregor Weber'; const F = 'Florentin Schneider';
+    const gi = born0.npcs.findIndex((n) => n.name === G); const fi = born0.npcs.findIndex((n) => n.name === F);
+    if (gi >= 0 && fi >= 0) {
+      const gid = born0.npcs[gi].id; const fid = born0.npcs[fi].id;
+      const c = clone(born0);
+      REFINEMENT_PASSES.connectionsMap.apply(c, { items: [{ from: G, to: 'Council', via: '', nature: 'funds' }, { from: F, to: 'Council', via: '', nature: 'reports to' }] });
+      REFINEMENT_PASSES.frictionPoints.apply(c, { items: [{ who: G, what: `${G} resents.` }, { who: F, what: `${F} resents.` }] });
+      const copy0 = scrubClerkRegister(c);
+      open(born0, copy0); const steps = [];
+      for (const [whoId, to] of [[gid, F], [fid, NEW]]) {
+        const at = S().settlement.npcs.findIndex((n) => n.id === whoId); await S().renameNPC(at, to); await settle();
+        const r = live(); const cp = ai();
+        steps.push({ to, gCard: r.npcs.find((n) => n.id === gid)?.name, fCard: r.npcs.find((n) => n.id === fid)?.name, copyG: cp.npcs.find((n) => n.id === gid)?.name, copyF: cp.npcs.find((n) => n.id === fid)?.name, cmap: cp.connectionsMap.map((e) => e.from), who: cp.frictionPoints.map((x) => x.who) });
+      }
+      say({ part: 'twinByRename', steps });
+    } else say({ part: 'twinByRename', skipped: true, gi, fi });
+  }
+}, 3600000);

@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+# READER 124d (fifth seat): the sums of PROBE REFS over one or more trees, and the leaf-by-leaf comparison against the line.
+# usage: analyze-refs.py <tree>=<dir> ... (the first named 'line' is the comparison column)
+import json, sys, collections
+NEW = 'Odalric Venn'
+trees = dict(a.split('=', 1) for a in sys.argv[1:])
+def load(d):
+    rows = {}
+    for K in 'CV':
+        try:
+            f = open(f'{d}/zz_r5_refs-{K}.jsonl')
+        except FileNotFoundError:
+            continue
+        for line in f:
+            o = json.loads(line)
+            for sh, v in o['shapes'].items():
+                for r in v['rows']:
+                    rows[(K, o['seed'], sh, r['i'], r['name'])] = r
+    return rows
+data = {t: load(d) for t, d in trees.items()}
+EXP = {'D': lambda r: NEW, 'A': lambda r: r['base'], 'B': lambda r: r['name'], 'C': lambda r: NEW}
+def classify(r, j):
+    t0 = r['refsAtNarration'][j]; name = r['name']
+    if t0.strip() == name: return 'exact'
+    if name in t0: return 'contains'
+    return 'baseonly'
+def outcome(r, j, act):
+    t0 = r['refsAtNarration'][j]; v = r[act]['refs'][j]; name = r['name']; e = EXP[act](r); cls = classify(r, j)
+    if cls == 'exact':
+        if v is None: return 'missing'
+        if v == e: return 'follows'
+        if v == t0: return 'stale'
+        return 'other:' + v
+    if cls == 'contains':
+        want = t0.replace(name, e)
+        if v == want: return 'follows'
+        if v == t0: return 'stale'
+        return 'other:' + v
+    # base only: another person's reference (a namesake's full name holds the base)
+    return 'kept' if v == t0 else 'moved:' + str(v)
+summary = {}
+per_leaf = {}
+for t, rows in data.items():
+    s = summary.setdefault(t, collections.defaultdict(collections.Counter))
+    for key, r in rows.items():
+        K, seed, sh, i, name = key
+        s[(sh, 'people')]['n'] += 1
+        s[(sh, 'backByteForByte')]['yes' if r['B']['back'] else 'no'] += 1
+        for act in 'DABC':
+            s[(sh, 'sharedDiffer', act)]['n'] += r[act]['sharedDiffer']
+            s[(sh, 'othersMoved', act)]['n'] += r[act]['othersN']
+            for j, path in enumerate(r['refPaths']):
+                cls = classify(r, j); oc = outcome(r, j, act)
+                s[(sh, cls, act)][oc if not oc.startswith(('other:', 'moved:')) else oc.split(':')[0]] += 1
+                per_leaf[(t, K, seed, sh, i, name, path, act)] = (cls, oc)
+for t in summary:
+    print('=====', t)
+    for k in sorted(summary[t], key=str):
+        print('  ', k, dict(summary[t][k]))
+if 'line' in data:
+    print('===== WORSE THAN THE LINE (line follows, tree does not), by tree, shape, class, act')
+    for t in data:
+        if t == 'line': continue
+        worse = collections.Counter(); better = collections.Counter(); ex = collections.defaultdict(list)
+        for (tt, K, seed, sh, i, name, path, act), (cls, oc) in per_leaf.items():
+            if tt != t: continue
+            lo = per_leaf.get(('line', K, seed, sh, i, name, path, act))
+            if not lo: continue
+            good = lambda o: o in ('follows', 'kept')
+            if good(lo[1]) and not good(oc):
+                worse[(sh, cls, act)] += 1
+                if len(ex[(sh, cls, act)]) < 3: ex[(sh, cls, act)].append(f'{K} {seed} {name} {path}: line {lo[1]} | {t} {oc} | narr "{data[t][(K, seed, sh, i, name)]["refsAtNarration"][data[t][(K, seed, sh, i, name)]["refPaths"].index(path)]}" now "{data[t][(K, seed, sh, i, name)][act]["refs"][data[t][(K, seed, sh, i, name)]["refPaths"].index(path)]}"')
+            if good(oc) and not good(lo[1]):
+                better[(sh, cls, act)] += 1
+        print('  ', t, 'worse', dict(worse))
+        print('  ', t, 'better', dict(better))
+        for k, v in ex.items():
+            for e in v: print('      ', k, e)

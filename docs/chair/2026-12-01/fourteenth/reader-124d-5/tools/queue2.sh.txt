@@ -1,0 +1,10 @@
+#!/bin/bash
+# READER 124d (fifth seat): after queue1, one run at a time
+until grep -q 'exit=0' /home/user/r5/out/queue1.progress 2>/dev/null; do sleep 20; done
+P=/home/user/r5/out/queue2.progress
+R=/home/user/r5/run-probe.sh
+PLANS=C bash $R /home/user/wt/tip zz_r5_holders tip smoke; echo "$(date -u +%H:%M:%S) holders tip" >> $P
+PLANS=C bash $R /home/user/wt/line zz_r5_holders line smoke; echo "$(date -u +%H:%M:%S) holders line" >> $P
+for T in tip line; do bash $R /home/user/wt/$T zz_r5_orders $T orders; echo "$(date -u +%H:%M:%S) orders $T" >> $P; done
+for T in tip line; do bash $R /home/user/wt/$T zz_r5_ids $T idsample; echo "$(date -u +%H:%M:%S) ids $T" >> $P; done
+echo "exit=0" >> $P

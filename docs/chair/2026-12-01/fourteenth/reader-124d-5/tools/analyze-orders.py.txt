@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+# READER 124d (fifth seat): the sums of PROBE ORDERS per tree, and each step beside the line's.
+# usage: analyze-orders.py <tree>=<dir> ... ('line' the comparison column)
+import json, sys, collections, re
+trees = dict(a.split('=', 1) for a in sys.argv[1:])
+DOUBLED = re.compile(r'\(([^()]+)\)\s*\(')
+def load(d):
+    rows = {}
+    for K in 'CV':
+        try: f = open(f'{d}/zz_r5_orders-{K}.jsonl')
+        except FileNotFoundError: continue
+        for line in f:
+            o = json.loads(line)
+            for r in o['rows']:
+                rows[(K, o['seed'], o['P'], r['s'])] = (o, r)
+    return rows
+data = {t: load(d) for t, d in trees.items()}
+LABELS = ['cm0.from', 'cm1.to', 'cm2.via', 'cm3.from', 'fp0.who', 'fp1.who(P and Q)', 'fp2.who(P, power)']
+def expected(o, st):
+    # what each reference should say at this step, the person holding `card` (the record's card), Q holding `qCard`
+    P, Q = o['P'], o['Q']; card = st['card']
+    return [card, card, card, card, card, f'{card} and {st["qCard"] or Q}', None]
+for t, rows in data.items():
+    s = collections.Counter(); ex = collections.defaultdict(list)
+    for (K, seed, P, sq), (o, r) in rows.items():
+        s['sequences'] += 1
+        s['backCopy' if r['backCopy'] else 'notBackCopy'] += 1
+        s['backRecord' if r['backRecord'] else 'notBackRecord'] += 1
+        if not r['backCopy'] and len(ex['notBackCopy']) < 6: ex['notBackCopy'].append(f'{K} {seed} {P} [{sq}]: {r["diff"][:2]}')
+        for st in r['steps']:
+            s['steps'] += 1
+            if st['doubled']:
+                s['stepsWithDoubledBracket'] += 1
+                if len(ex['doubled']) < 6: ex['doubled'].append(f'{K} {seed} {P} [{sq}] ->{st["to"]}: {st["doubled"][:2]}')
+            if st['card'] != st['copyCard']: s['cardDiffer'] += 1
+            if st['shared']: s['sharedDifferSteps'] += 1; s['sharedDifferLeaves'] += st['shared']
+            for j, (v, want) in enumerate(zip(st['refs'], expected(o, st))):
+                if j == 6:
+                    pw = o['P']  # the person+power who: follows if it starts with the card's name and keeps the power
+                    ok = isinstance(v, str) and v.startswith(st['card'] + ', ')
+                else:
+                    ok = v == want
+                s[f'ref {LABELS[j]} {"ok" if ok else "not"}'] += 1
+                if not ok and len(ex[LABELS[j]]) < 3: ex[LABELS[j]].append(f'{K} {seed} {P} [{sq}] ->{st["to"]}: "{v}" (card "{st["card"]}")')
+    print('=====', t)
+    for k in sorted(s): print('  ', k, s[k])
+    for k, v in ex.items():
+        for e in v: print('    ex', k, '|', e)
+if 'line' in data:
+    for t in data:
+        if t == 'line': continue
+        worse = collections.Counter(); better = collections.Counter(); wex = []
+        for key, (o, r) in data[t].items():
+            lo = data['line'].get(key)
+            if not lo: continue
+            for st, lst in zip(r['steps'], lo[1]['steps']):
+                for j in range(7):
+                    if j == 6:
+                        ok = isinstance(st['refs'][j], str) and st['refs'][j].startswith(st['card'] + ', ')
+                        lok = isinstance(lst['refs'][j], str) and lst['refs'][j].startswith(lst['card'] + ', ')
+                    else:
+                        ok = st['refs'][j] == expected(o, st)[j]; lok = lst['refs'][j] == expected(lo[0], lst)[j]
+                    if lok and not ok:
+                        worse[LABELS[j]] += 1
+                        if len(wex) < 6: wex.append(f'{key[0]} {key[1]} {key[2]} [{key[3]}] ->{st["to"]} {LABELS[j]}: {t} "{st["refs"][j]}" | line "{lst["refs"][j]}"')
+                    if ok and not lok: better[LABELS[j]] += 1
+                if st['doubled'] and not lst['doubled']: worse['doubled bracket'] += 1
+                if lst['doubled'] and not st['doubled']: better['doubled bracket'] += 1
+        print('=====', t, 'against the line: worse', dict(worse), '; better', dict(better))
+        for e in wex: print('    ', e)

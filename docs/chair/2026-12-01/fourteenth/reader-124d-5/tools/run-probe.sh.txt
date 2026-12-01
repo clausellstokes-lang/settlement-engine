@@ -1,0 +1,10 @@
+#!/bin/bash
+# READER 124d (fifth seat): run one probe over plans C and V in one worktree, one worker; a fresh directory per run.
+# usage: bash run-probe.sh <worktree> <probe basename without .test.js> <tag> <seedsprefix> [env assignments...]
+WT="$1"; P="$2"; TAG="$3"; PFX="$4"; shift 4; PL=/home/user/wt/tip/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans
+D="/home/user/r5/out/${P:?}-${TAG:?}"; mkdir "$D" || { echo "the run directory is there already: $D" >&2; exit 7; }
+cd "$WT" || exit 9
+cp "/home/user/r5/probes/$P.test.js" tests/domain/
+for K in ${PLANS:-C V}; do env "$@" SEEDS=/home/user/r5/seeds/${PFX}-seeds-$K.json PLAN=$PL/plan-$K.json OUT="$D/$P-$K.jsonl" npx vitest run --maxWorkers=1 "tests/domain/$P.test.js" > "$D/$P-$K.log" 2>&1; echo "exit=$?" >> "$D/$P-$K.log"; echo "$(date -u +%H:%M:%S) $K $(tail -n 1 "$D/$P-$K.log")" >> "$D/progress"; done
+rm -f "tests/domain/$P.test.js"
+date -u > "$D/DONE"

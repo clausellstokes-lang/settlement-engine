@@ -1,0 +1,19 @@
+// READER 124d (fifth seat): which top-level keys the copy-only fields would collide with in a born record (C and V, every town)
+import { it } from 'vitest';
+import { writeFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+it('born keys', async () => {
+  await loadGenerationLawPayloads();
+  const KEYS = ['thesis', 'identityMarkers', 'frictionPoints', 'connectionsMap', 'dmCompass', 'narrativeNotes', 'tabNotes', 'dailyLife'];
+  const out = {};
+  for (const K of ['C', 'V']) {
+    const plan = JSON.parse(readFileSync(`/home/user/wt/tip/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-${K}.json`, 'utf8'));
+    for (const row of plan.filter((_r, i) => i % 10 === 0)) {
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      for (const k of KEYS) if (born[k] !== undefined) out[`${K} ${k}`] = (out[`${K} ${k}`] || 0) + 1;
+      out[`${K} towns`] = (out[`${K} towns`] || 0) + 1;
+    }
+  }
+  writeFileSync(process.env.OUT, JSON.stringify(out));
+}, 600000);

@@ -1,0 +1,138 @@
+/** @vitest-environment jsdom */
+// READER 124d, FIFTH SEAT. PROBE IDS: THE SHIELDS READ BY ID (`personRename.js :: personNamesBefore`). The copy is built by the
+// server's own passes from the BORN record (answer shape X: every reference field names people), then the RECORD is changed after
+// narration (the copy is not), and each bracketed person (and the first unbracketed one) is renamed through the REAL store:
+//   LOST0      the record lost its first card (the shape `worldPulse/partyImpact.js` writes); the copy keeps it
+//   ADD0       a card added to the record at the FRONT (the copy was narrated before it existed)
+//   ADDEND     a card appended to the record
+//   REMADD     the first card removed and a new card appended under a NEW id
+//   REUSE      the first card removed and a new card appended under the REMOVED card's id (an id reused, another name)
+//   REUSE0     the same, the new card at the removed card's place
+//   REORDER    the record's roster reversed
+//   NOIDALL    every card of the record and of the copy without an `id` (a legacy shape)
+//   NOIDSELF   the renamed person's card without an `id`, in both
+// Acts from a fresh open each: A the bracket dropped (bracketed only), D a free name. Per act: the leaves the copy and the record
+// both hold (a card's leaves under its id where it has one, else its place; the mark and the tokens out) that agreed before the act
+// and disagree after it; the card in each; the references that named the person exactly at narration and what they hold; any other
+// entity's name moved in the copy. FACTS only.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { scrubClerkRegister } from '../../src/lib/ai.js';
+import { REFINEMENT_PASSES } from '../../supabase/functions/generate-narrative/prompts.ts';
+import { wrapEntityRefsInProse } from '../../supabase/functions/generate-narrative/entityRefWrapper.ts';
+
+const NEW = 'Odalric Venn';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const gen = (p) => p.replace(/\[\d+\]/g, '[]').replace(/\{[^}]*\}/g, '{}');
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const REF = /^\.(?:connectionsMap\[\]\.(?:from|to|via)|frictionPoints\[\]\.who)$/;
+const NAMEBEARING = /(?:^|\.)(?:name|faction|label|[A-Za-z0-9]*Name|npc1|npc2)$/;
+const TOKEN = /⟦(entity|pronoun):([^|⟧]+)\|([^⟧]+)⟧/gu;
+const norm = (t) => String(t).replace(TOKEN, (_m, _mode, _id, shown) => shown).split('R⟨').join('').split('⟩').join('');
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const S = () => useStore.getState();
+let SAVE = 'save-0'; let seq = 0;
+const live = () => clone(S().settlement);
+const ai = () => clone(S().savedSettlements.find((x) => x.id === SAVE)?.aiData?.aiSettlement ?? null);
+function open(rec, copy) {
+  seq += 1; SAVE = `save-r5ids-${seq}`;
+  const entry = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: { narrativeMode: 'narrated', aiSettlement: clone(copy), aiDailyLife: null } };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  S().hydrateFromSave(entry);
+}
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+const refine = (v, k = '') => (typeof v === 'string' ? (k === 'id' ? v : `R⟨${v}⟩`) : Array.isArray(v) ? v.map((x) => refine(x)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([kk, x]) => [kk, refine(x, kk)])) : v);
+function answer(key, payload) {
+  const n = payload?.npcs || []; const f = payload?.factions || []; const i = payload?.institutions || [];
+  if (key === 'connectionsMap') {
+    const pw = (j) => f[j % Math.max(1, f.length)]?.name || i[j % Math.max(1, i.length)]?.name || 'the council';
+    const ho = (j) => i[j % Math.max(1, i.length)]?.name || f[j % Math.max(1, f.length)]?.name || 'the hall';
+    return { items: n.map((x, j) => (j % 4 === 0 ? { from: x.name, to: pw(j), via: ho(j), nature: 'reports to' } : j % 4 === 1 ? { from: pw(j), to: x.name, via: '', nature: 'funds' } : j % 4 === 2 ? { from: ho(j), to: pw(j), via: x.name, nature: 'hides behind' } : { from: x.name, to: n[0].name, via: n[(j + 1) % n.length].name, nature: 'owes money to' })) };
+  }
+  if (key === 'frictionPoints') return { items: n.slice(0, 6).map((x, j) => (j % 3 === 0 ? { who: x.name, what: `R⟨${x.name} resents the council.⟩` } : j % 3 === 1 ? { who: `${x.name} and ${n[0].name}`, what: `R⟨${x.name} owes ${n[0].name} a debt.⟩` } : { who: `${x.name}, ${f[0]?.name || 'the council'}`, what: `R⟨${x.name} answers to the council.⟩` })) };
+  if (key === 'tabNotes') { const nm = n.map((x) => x.name); return { npcs: `R⟨${nm.join(', ')} hold the threads here.⟩`, power: `R⟨${f.map((x) => x.name).join(' and ')} weigh on ${nm[0] || 'the town'}.⟩` }; }
+  if (key === 'identityMarkers') return { items: ['R⟨a bell that rings at noon⟩'] };
+  if (Array.isArray(payload)) return { items: refine(payload) };
+  return refine(payload);
+}
+function narrate(record) {
+  const c = clone(record);
+  c.thesis = `R⟨${(record.npcs || []).map((n) => n?.name).filter(Boolean).join(', ')}: these people hold the town.⟩`;
+  for (const [key, spec] of Object.entries(REFINEMENT_PASSES)) {
+    let payload; try { payload = spec.extract(record, { pinnedNpcIds: [] }); } catch { continue; }
+    if (payload == null || (typeof payload === 'object' && !Array.isArray(payload) && !Object.keys(payload).length) || (Array.isArray(payload) && !payload.length)) continue;
+    try { spec.apply(c, answer(key, payload)); } catch { /* the shape does not fit */ }
+  }
+  wrapEntityRefsInProse(c);
+  return scrubClerkRegister(c);
+}
+// a record's leaves, a card's under its id where it has one (else its place), normalised
+const keyed = (v) => leaves(v).map(([q, t]) => { const m = /^\.npcs\[(\d+)\]/.exec(q); const cid = m ? v?.npcs?.[Number(m[1])]?.id : null; return [m && cid ? q.replace(/^\.npcs\[\d+\]/, `.npcs{${cid}}`) : q, norm(t)]; });
+const disagree = (rec, cp) => { const r = new Map(keyed(rec)); const c = new Map(keyed(cp)); const out = new Map(); for (const [q, t] of r) if (c.has(q) && c.get(q) !== t && !REF.test(gen(q))) out.set(q, [t, c.get(q)]); return out; };
+const NEWCARD = (id) => ({ id, name: 'Wendel Aster', role: 'ferryman', goal: { short: 'Keep the ferry running.' } });
+const SCEN = {
+  LOST0: (rec) => { rec.npcs = rec.npcs.slice(1); },
+  ADD0: (rec) => { rec.npcs = [NEWCARD('dm:minted:npc:r5add0'), ...rec.npcs]; },
+  ADDEND: (rec) => { rec.npcs = [...rec.npcs, NEWCARD('dm:minted:npc:r5addend')]; },
+  REMADD: (rec) => { rec.npcs = [...rec.npcs.slice(1), NEWCARD('dm:minted:npc:r5new')]; },
+  REUSE: (rec) => { const gone = rec.npcs[0].id; rec.npcs = [...rec.npcs.slice(1), NEWCARD(gone)]; },
+  REUSE0: (rec) => { const gone = rec.npcs[0].id; rec.npcs = [NEWCARD(gone), ...rec.npcs.slice(1)]; },
+  REORDER: (rec) => { rec.npcs = [...rec.npcs].reverse(); },
+  NOIDALL: (rec, cp) => { for (const n of rec.npcs) delete n.id; for (const n of cp.npcs || []) delete n.id; },
+  NOIDSELF: (rec, cp, selfId) => { for (const n of rec.npcs) if (n.id === selfId) delete n.id; for (const n of cp.npcs || []) if (n.id === selfId) delete n.id; },
+};
+
+it('the shields read by id', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const seeds = new Set(JSON.parse(readFileSync(process.env.SEEDS, 'utf8')));
+  const ON = (process.env.SCEN || Object.keys(SCEN).join(',')).split(',');
+  for (const row of plan) {
+    if (!seeds.has(row.seed)) continue;
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const copyBorn = narrate(born);
+    const people = (born.npcs || []).map((n) => String(n?.name || ''));
+    const unbr = people.findIndex((n) => n && !BR.test(n));
+    const chosen = [...people.map((n, i) => [n, i]).filter(([n]) => BR.test(n)).map(([, i]) => i), ...(unbr >= 0 ? [unbr] : [])];
+    const out = { seed: row.seed, town: born.name, rows: [] };
+    for (const i of chosen) {
+      const name = people[i]; const m = BR.exec(name); const selfId = born.npcs[i].id;
+      const exact0 = leaves(copyBorn).filter(([q, t]) => REF.test(gen(q)) && t.trim() === name).map(([q]) => q);
+      const r = { name, bracketed: !!m, s: {} };
+      for (const sc of ON) {
+        if (sc === 'LOST0' && i === 0) continue;
+        if ((sc === 'REMADD' || sc === 'REUSE' || sc === 'REUSE0') && i === 0) continue;
+        const acts = m ? [['A', m[1]], ['D', NEW]] : [['D', NEW]];
+        const res = {};
+        for (const [act, to] of acts) {
+          const rec = clone(born); const cp = clone(copyBorn); SCEN[sc](rec, cp, selfId);
+          open(rec, cp);
+          const before = disagree(live(), ai());
+          const at = sc.startsWith('NOID') ? S().settlement.npcs.findIndex((n) => n.name === name) : S().settlement.npcs.findIndex((n) => n.id === selfId);
+          if (at < 0) { res[act] = { skipped: true }; continue; }
+          await S().renameNPC(at, to); await settle();
+          const recA = live(); const cpA = ai(); const after = disagree(recA, cpA);
+          const added = [...after].filter(([q]) => !before.has(q));
+          const cm = new Map(leaves(cpA));
+          const c0 = leaves(cp);
+          const othersMoved = c0.filter(([q, t]) => (NAMEBEARING.test(q) || REF.test(gen(q))) && !t.includes(name) && !(m && t.includes(m[1])) && cm.get(q) !== t).map(([q, t]) => `${gen(q)}: "${t}" -> "${cm.get(q)}"`);
+          res[act] = {
+            startDisagree: before.size, added: added.length,
+            addedByHome: added.reduce((o, [q]) => { o[gen(q)] = (o[gen(q)] || 0) + 1; return o; }, {}),
+            addedEx: added.slice(0, 3).map(([q, [a, b]]) => `${gen(q)}: record "${String(a).slice(0, 110)}" | copy "${String(b).slice(0, 110)}"`),
+            recCard: recA.npcs[at]?.name, copyCards: (cpA.npcs || []).filter((n) => n?.name === to).length, copyOld: (cpA.npcs || []).filter((n) => n?.name === name).length,
+            refs: exact0.map((q) => cm.get(q)), othersMoved: othersMoved.slice(0, 3), othersMovedN: othersMoved.length,
+          };
+        }
+        r.s[sc] = res;
+      }
+      out.rows.push(r);
+    }
+    say(out);
+  }
+}, 7200000);

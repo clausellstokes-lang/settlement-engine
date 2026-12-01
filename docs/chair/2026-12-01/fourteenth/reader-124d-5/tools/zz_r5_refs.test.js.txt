@@ -1,0 +1,116 @@
+/** @vitest-environment jsdom */
+// READER 124d, FIFTH SEAT. PROBE REFS: the AI copy built by the narrative server's OWN passes (each REFINEMENT_PASS's extract
+// + apply, `wrapEntityRefsInProse`, the client's `scrubClerkRegister`), then the four acts through the REAL store from a fresh
+// open: D a free name; A the bracket dropped; B then put back; C dropped, then a free name. Two answer shapes:
+//   B  the builder's and the fourth seat's shape (from/who name the people; to/via powers and houses; half the who two-party)
+//   X  mine: every reference field names a person somewhere (from, to, via, who), single, two-party and person+power who.
+// Per person (every bracketed person of SEEDS) and act: every reference leaf (connectionsMap[].from/.to/.via,
+// frictionPoints[].who) that held the person's born name or bare base at narration, with what it holds after the act; the
+// record's card; the copy's card; every other entity's name moved; the shared leaves that disagree with the record; the copy
+// back byte for byte after B. FACTS only, no verdict.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { scrubClerkRegister } from '../../src/lib/ai.js';
+import { REFINEMENT_PASSES } from '../../supabase/functions/generate-narrative/prompts.ts';
+import { wrapEntityRefsInProse } from '../../supabase/functions/generate-narrative/entityRefWrapper.ts';
+
+const NEW = 'Odalric Venn';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const REF = /^\.(?:connectionsMap\[\]\.(?:from|to|via)|frictionPoints\[\]\.who)$/;
+const NAMEBEARING = /(?:^|\.)(?:name|faction|label|[A-Za-z0-9]*Name|npc1|npc2)$/;
+const TOKEN = /⟦(entity|pronoun):([^|⟧]+)\|([^⟧]+)⟧/gu;
+const norm = (t) => String(t).replace(TOKEN, (_m, _mode, _id, shown) => shown).split('R⟨').join('').split('⟩').join('');
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const S = () => useStore.getState();
+let SAVE = 'save-0'; let seq = 0;
+const live = () => clone(S().settlement);
+const ai = () => clone(S().savedSettlements.find((x) => x.id === SAVE)?.aiData?.aiSettlement ?? null);
+function open(rec, copy) {
+  seq += 1; SAVE = `save-r5refs-${seq}`;
+  const entry = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: { narrativeMode: 'narrated', aiSettlement: clone(copy), aiDailyLife: null } };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  S().hydrateFromSave(entry);
+}
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+const refine = (v, k = '') => (typeof v === 'string' ? (k === 'id' ? v : `R⟨${v}⟩`) : Array.isArray(v) ? v.map((x) => refine(x)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([kk, x]) => [kk, refine(x, kk)])) : v);
+function answer(shape, key, payload) {
+  const n = payload?.npcs || []; const f = payload?.factions || []; const i = payload?.institutions || [];
+  if (key === 'connectionsMap') {
+    if (shape === 'B') return { items: n.map((x, j) => ({ from: x.name, to: f[j % Math.max(1, f.length)]?.name || i[0]?.name || n[(j + 1) % n.length]?.name, via: i[j % Math.max(1, i.length)]?.name || '', nature: 'owes money to' })).filter((x) => x.from && x.to) };
+    const pw = (j) => f[j % Math.max(1, f.length)]?.name || i[j % Math.max(1, i.length)]?.name || 'the council';
+    const ho = (j) => i[j % Math.max(1, i.length)]?.name || f[j % Math.max(1, f.length)]?.name || 'the hall';
+    return { items: n.map((x, j) => (j % 4 === 0 ? { from: x.name, to: pw(j), via: ho(j), nature: 'reports to' }
+      : j % 4 === 1 ? { from: pw(j), to: x.name, via: '', nature: 'funds' }
+        : j % 4 === 2 ? { from: ho(j), to: pw(j), via: x.name, nature: 'hides behind' }
+          : { from: x.name, to: n[0].name, via: n[(j + 1) % n.length].name, nature: 'owes money to' })) };
+  }
+  if (key === 'frictionPoints') {
+    if (shape === 'B') return { items: n.slice(0, 4).map((x, j) => (j % 2 === 0 ? { who: x.name, what: `R⟨${x.name} resents ${f[0]?.name || 'the council'} for an old slight.⟩` } : { who: `${x.name} and ${n[0].name}`, what: `R⟨${x.name} owes ${n[0].name} a debt.⟩` })) };
+    return { items: n.slice(0, 6).map((x, j) => (j % 3 === 0 ? { who: x.name, what: `R⟨${x.name} resents the council.⟩` }
+      : j % 3 === 1 ? { who: `${x.name} and ${n[0].name}`, what: `R⟨${x.name} owes ${n[0].name} a debt.⟩` }
+        : { who: `${x.name}, ${f[0]?.name || 'the council'}`, what: `R⟨${x.name} answers to ${f[0]?.name || 'the council'}.⟩` })) };
+  }
+  if (key === 'tabNotes') { const nm = n.map((x) => x.name); return { npcs: `R⟨${nm.join(', ')} hold the threads here.⟩`, power: `R⟨${f.map((x) => x.name).join(' and ')} weigh on ${nm[0] || 'the town'}.⟩` }; }
+  if (key === 'identityMarkers') return { items: ['R⟨a bell that rings at noon⟩'] };
+  if (Array.isArray(payload)) return { items: refine(payload) };
+  return refine(payload);
+}
+function narrate(record, shape) {
+  const c = clone(record);
+  c.thesis = `R⟨${(record.npcs || []).map((n) => n?.name).filter(Boolean).join(', ')}: these people hold the town.⟩`;
+  for (const [key, spec] of Object.entries(REFINEMENT_PASSES)) {
+    let payload; try { payload = spec.extract(record, { pinnedNpcIds: [] }); } catch { continue; }
+    if (payload == null || (typeof payload === 'object' && !Array.isArray(payload) && !Object.keys(payload).length) || (Array.isArray(payload) && !payload.length)) continue;
+    try { spec.apply(c, answer(shape, key, payload)); } catch { /* the shape does not fit */ }
+  }
+  wrapEntityRefsInProse(c);
+  return scrubClerkRegister(c);
+}
+
+it('the copy built by the server: its name references through the four acts', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const seeds = new Set(JSON.parse(readFileSync(process.env.SEEDS, 'utf8')));
+  const SHAPES = (process.env.SHAPES || 'B,X').split(',');
+  for (const row of plan) {
+    if (!seeds.has(row.seed)) continue;
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const people = (born.npcs || []).map((n) => String(n?.name || ''));
+    const out = { seed: row.seed, town: born.name, shapes: {} };
+    for (const shape of SHAPES) {
+      const copy0 = narrate(born, shape);
+      const c0 = leaves(copy0); const r0 = new Map(leaves(born));
+      const agreed = new Set(c0.filter(([q, t]) => r0.has(q) && norm(t) === r0.get(q)).map(([q]) => q));
+      const rows = [];
+      for (let i = 0; i < people.length; i += 1) {
+        const name = people[i]; const m = BR.exec(name); if (!m) continue;
+        const base = m[1];
+        const refs = c0.filter(([q, t]) => REF.test(gen(q)) && (t.includes(name) || new RegExp(`(?<![\\p{L}\\p{N}_])${base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}_])`, 'u').test(t)));
+        const view = () => {
+          const rec = live(); const cp = ai(); const cm = new Map(leaves(cp)); const rm = new Map(leaves(rec));
+          const o = { card: rec?.npcs?.[i]?.name, copyCard: cp?.npcs?.[i]?.name, refs: refs.map(([q]) => cm.get(q) ?? null), sharedDiffer: 0, sharedEx: [], others: [] };
+          for (const [q, t] of cm) if (agreed.has(q) && norm(t) !== rm.get(q)) { o.sharedDiffer += 1; if (o.sharedEx.length < 3) o.sharedEx.push(`${gen(q)}: copy "${norm(t).slice(0, 120)}" | record "${String(rm.get(q)).slice(0, 120)}"`); }
+          for (const [q, t] of c0) if ((NAMEBEARING.test(q) || REF.test(gen(q))) && !(t.includes(name) || t.includes(base)) && q !== `.npcs[${i}].name`) { if (cm.get(q) !== t && o.others.length < 3) o.others.push(`${gen(q)}: "${t}" -> "${cm.get(q)}"`); }
+          o.othersN = c0.filter(([q, t]) => (NAMEBEARING.test(q) || REF.test(gen(q))) && !(t.includes(name) || t.includes(base)) && q !== `.npcs[${i}].name` && cm.get(q) !== t).length;
+          return o;
+        };
+        open(born, copy0); await S().renameNPC(i, NEW); await settle(); const D = view();
+        open(born, copy0); await S().renameNPC(i, base); await settle(); const A = view();
+        await S().renameNPC(i, name); await settle(); const B = view(); const cpB = ai();
+        B.back = JSON.stringify(cpB) === JSON.stringify(copy0);
+        B.backDiffer = B.back ? [] : (() => { const l = new Map(leaves(cpB)); return c0.filter(([q, t]) => l.get(q) !== t).map(([q, t]) => `${gen(q)}: "${t.slice(0, 100)}" -> "${String(l.get(q)).slice(0, 100)}"`).slice(0, 4); })();
+        open(born, copy0); await S().renameNPC(i, base); await settle(); await S().renameNPC(i, NEW); await settle(); const C = view();
+        rows.push({ i, name, base, refPaths: refs.map(([q]) => q), refsAtNarration: refs.map(([, t]) => t), D, A, B, C });
+      }
+      out.shapes[shape] = { rows };
+    }
+    say(out);
+  }
+}, 7200000);

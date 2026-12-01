@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+# READER 124d (fifth seat): the sums of PROBE IDS per tree and scenario. usage: analyze-ids.py <tree>=<dir> ...
+import json, sys, collections
+NEW = 'Odalric Venn'
+trees = dict(a.split('=', 1) for a in sys.argv[1:])
+for t, d in trees.items():
+    s = collections.defaultdict(collections.Counter); ex = collections.defaultdict(list)
+    for K in 'CV':
+        try: f = open(f'{d}/zz_r5_ids-{K}.jsonl')
+        except FileNotFoundError: continue
+        for line in f:
+            o = json.loads(line)
+            for r in o['rows']:
+                for sc, acts in r['s'].items():
+                    for act, x in acts.items():
+                        k = (sc, act)
+                        if x.get('skipped'): s[k]['skipped'] += 1; continue
+                        s[k]['people'] += 1
+                        s[k]['addedLeaves'] += x['added']
+                        if x['added']: s[k]['peopleWithAdded'] += 1
+                        if len(ex[k]) < 2 and x['added']: ex[k].append(f'{K} {o["seed"]} {r["name"]}: {x["addedEx"][:1]} {x["addedByHome"]}')
+                        want = NEW if act == 'D' else r['name'].rsplit(' (', 1)[0]
+                        for v in x['refs']:
+                            s[k]['refs'] += 1
+                            s[k]['refFollows' if v == want else ('refStale' if v == r['name'] else 'refOther')] += 1
+                        s[k]['othersMoved'] += x['othersMovedN']
+                        if x['copyCards'] < 1: s[k]['copyCardNotUnderNew'] += 1
+                        if x['copyOld'] > 0: s[k]['copyCardStillOld'] += 1
+    print('=====', t)
+    for k in sorted(s): print('  ', k, dict(s[k]))
+    for k, v in ex.items():
+        for e in v: print('    ex', k, e[:400])

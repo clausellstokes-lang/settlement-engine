@@ -1,0 +1,7 @@
+#!/bin/bash
+# READER 124d (fifth seat): the refs probe over the 128 towns, tip then line then last, one after the other
+for T in tip line last; do
+  bash /home/user/r5/run-probe.sh /home/user/wt/$T zz_r5_refs full-$T bracket
+  echo "$(date -u +%H:%M:%S) $T done" >> /home/user/r5/out/queue1.progress
+done
+echo "exit=0" >> /home/user/r5/out/queue1.progress
