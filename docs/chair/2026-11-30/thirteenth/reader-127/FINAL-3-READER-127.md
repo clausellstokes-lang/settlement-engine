@@ -168,7 +168,9 @@ This file and the notes, tools and results are committed in my container on `lan
 8e2cbc759, which is behind origin's 5883a9669. My permission check refused `git merge --ff-only` (19:25 UTC) and `git fetch
 && git merge --no-edit FETCH_HEAD` (20:35); under COMMON rule 10 both stand. A push at 20:23 fell into rule 12 (no lane ref
 reached the hook, so it ran `npm run check`); stopped at 20:33, nothing reached origin; HEAD, refs, config and tree checked
-and reported to the chair at once. This file is therefore NOT on origin when I report; its findings go to the chair by message.
+and reported to the chair at once. THE CHAIR'S ROAD (20:37): my commits go to a branch of their own,
+`lane/reader-127-3-2026-12-01`, pushed from my HEAD with no merge; the predecessors' record stays on
+`lane/reader-127-2026-11-30` (5883a9669), untouched, and is referenced here by commit.
 
 ## WHAT I DID NOT CHECK
 - The whole suite (the shards LAND127D).

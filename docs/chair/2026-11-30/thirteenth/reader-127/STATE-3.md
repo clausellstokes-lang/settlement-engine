@@ -1,8 +1,9 @@
 # READER 127, THIRD SEAT: STATE (kept current at every push; hours from `date -u`)
 
-**At 20:58 UTC on 2026-12-01: DONE. `FINAL-3-READER-127.md`: DOES NOT STAND on 1a9fa6b12 (F1, the mint's reach).** NOT ON
-ORIGIN: my branch began at 8e2cbc759, behind origin's 5883a9669; my permission check refused the fast-forward and the merge
-(rule 10); a push fell into rule 12 and was stopped (nothing reached origin); the chair told at 20:36. Running notes: `NOTES-3.md`. Tools: `tools/third/`.
+**At 20:58 UTC on 2026-12-01: DONE. `FINAL-3-READER-127.md`: DOES NOT STAND on 1a9fa6b12 (F1, the mint's reach).** The record
+is on origin at `lane/reader-127-3-2026-12-01` (the chair's road of 20:37: my branch began at 8e2cbc759, behind origin's
+5883a9669; my permission check refused the fast-forward and the merge (rule 10); a push at 20:23 fell into rule 12 and was
+stopped, nothing reached origin; the chair told at 20:36). The predecessors' record: `lane/reader-127-2026-11-30` 5883a9669. Running notes: `NOTES-3.md`. Tools: `tools/third/`.
 Results: `results/third/`.
 
 ## PROVEN (CONFIRMED = executed or rendered)
