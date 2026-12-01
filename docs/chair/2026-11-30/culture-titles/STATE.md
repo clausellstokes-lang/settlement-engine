@@ -1,36 +1,34 @@
-# CULTURE-TITLES 3: STATE at 17:41 UTC on 2026-12-01 (`date -u`). RULING 127-23: the five LAND127C reds on 1ef21e695
+# CULTURE-TITLES 3: STATE at 18:32 UTC on 2026-12-01 (`date -u`). Rulings 127-23 to 127-27 (RULINGS-127.md, verbatim)
 
 Seat: CULTURE-TITLES 3 (Opus, high), fourteenth chair (session_019yED1NvWK6am5kNmc2radA). Start message:
-`docs/chair/2026-12-01/fourteenth/prompts/START-CULTURE-TITLES-3.txt` on `lane/chair-2026-11-08`. The tip is HELD until the
-chair forwards READER 127's FINAL 2 (its findings are answered in the same tip).
+`docs/chair/2026-12-01/fourteenth/prompts/START-CULTURE-TITLES-3.txt` on `lane/chair-2026-11-08`. READER 127's FINAL 2 is in
+(127-25); the ONE tip answers 127-23 to 127-27.
 
-## THE FIVE (CONFIRMED = executed)
-- **(a) seatWordsOnce N6:** the row is r2r-village-3 (V dials), holder Galina Davydov, role "Elder Priest", stored title "the
-  priestess". RENDERED, line 08bbea4e7: "Connection: Elder Priest Galina Davydov, the priest"; tip: "Connection: Elder
-  Priestess Galina Davydov, the priestess" (CONFIRMED). The row opens on the office held in her form (127-21), printed once.
-  ASKED the chair (about 17:39 UTC) to rule N6's move (the office held, or its signed woman's form where her STORED title holds it).
-  NOT MOVED until the chair rules.
-- **(b) presumedThings stale row:** CURED by the door (`--shrink`), its own commit 9cf6db08f; walker 43/43 green (CONFIRMED).
-  Named: the `clergy` word does not see "priestess".
-- **(c)/(d) presumptionClasses:** the "new line" is a mis-scanned span of CODE (governanceNarrative.js lines 663-739/740,
-  between two comment backticks; class word "garrison" x2 in pre-127 comments); 127-18's door edit sits inside it, so the banked
-  row 8fa89dc0e712482f re-hashes to 557f43187b373379 (the diff is exactly that hunk; CONFIRMED). ASKED the chair: out by
-  `--shrink`, in by hand one to one. NOT MOVED.
-- **(e) writerReach:** two identities differed live/frozen (CONFIRMED by the walker's own measure()). `input on supplyShipments`
-  CURED (0ddfe23de: sovereign.js read a RegExp match's `.input`; now `.test`). `gender on npcs`: the line's own read of an
-  untabled face's gender MOVED from cardDoor/seatKeeper/patronage (N) into holderTitleForms.js :: honorificSexOf (R); the same
-  six surfaces; campaign-pdf, web-transitive, world-book N -> R. ASKED the chair: the register by `--write`. `--write` measured
-  (cohort 1365 -> 1365, 0 folded) and NOT kept.
+## DONE AND PUSHED (CONFIRMED = executed)
+- (e) `input on supplyShipments` CURED (0ddfe23de): sovereign.js read a RegExp match's `.input`; now `.test`. CONFIRMED by the walker's measure.
+- (b) presumed-things stale row out by `--shrink` (9cf6db08f); 127-26: the `clergy` word widened to "priestess" (5f6b73485):
+  7 newly seen lines, 3 by the door (stood at the line), 4 by hand on proof. Walker green.
+- (c)(d) presumptionClasses: the one mis-scanned span re-keyed one to one (f6630b005), the hash table and the span diff in the commit. Green.
+- 127-25 F5 / 127-24 guards (01f0dfa44): GC1b and GG1b each red; `honorificSexOf`'s callers a closed list (red at f7e06ce61, green at its parent).
+- 127-25 / 127-27 BUILD (6088d2116): the office's form MINTED AT BIRTH (castPowers.js:436, from the STORED title); officeFormOf and its
+  four print sites gone; cardHatsOf by `officeKeyOf`; officeOneWord127 (red at 01f0dfa44, green); seatHatsFace127 re-made; N6
+  green UNCHANGED. Slice of every importer (160 files): green but the line's own two.
+- 127-27 (1) rules arm (44bc657fd): every exported rule reading a role answers alike for the form; the door's mutant red.
+- 127-27 (3) THE PULSE (read and one advanced town): the one pulse writer of a person's role is rulingPower.js:737-740 (a kept
+  form hands `worn[0].role` to the heir AS WRITTEN): a man heir of a woman would take "Elder Priestess". V dp-village-126 advanced
+  by every power: no role rewritten; C+V's 15 towns with the office: 0 kept transfers move a role. NAMED, not built.
+- 127-27 (4) THE EDGE (read only): no enum or matcher of a person's role in supabase/functions (free text in prompts; the parley
+  manifest's key name). `engine-generate` runs the prebuilt `_shared/engineBundle.js` (pre-127 code until the owner's rebuild).
+- Records: RULINGS-127.md 127-19 to 127-26 (42ce1774a); the TIP's false writerReach row corrected (0f30511572); F3/F4 (381b3384b).
 
-## RUNNING
-- Births C 900 + V 900 on the tip, 1ef21e695 and the line (READER 127's own births pipeline, rebuilt in scratch from
-  `lane/reader-127-2026-11-30` tools: bundle.mjs, births.jsx, births-run.mjs, diffbirths2.mjs).
+## RUNNING (background, one chain)
+Births C+V on the new tip; the ARCH arm (u12-births ARCH=1) on the tip and on 1ef21e695; then READER 127's page harness and
+surfaces harness over the 8 holders' towns (127-27 (2)).
 
 ## NEXT
-1. The chair's rulings on (a), (c)/(d), (e); then each by its door / the test moved, red-first where it applies.
-2. READER 127's FINAL 2 (forwarded by the chair): its findings in the same tip.
-3. At the tip: births vs the line and vs 1ef21e695; the four test files; `tests/lint` whole; typechecks; first paint; the lighting
-   census LAST; TIP-127.md's new last section; ONE `TIP? 127 <sha>`.
+1. The births and ARCH diffs; 127-27 (2) counted; (e) re-measured against the line, sent to the chair if anything remains.
+2. tests/lint whole; the typechecks; first paint from fresh builds; the four test files; the lighting census LAST.
+3. TIP-127.md's new last section; ONE `TIP? 127 <sha>`.
 
 ---
 
