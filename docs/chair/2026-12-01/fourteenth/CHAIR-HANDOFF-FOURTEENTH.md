@@ -295,3 +295,20 @@ share veil's bar (V-BAR, the import stays whole: "A"); the seed shown to no one 
   same minute, with the chair's recommendation. A successor asks the owner in chat what it is; the seat's message is in
   this session's transcript (session_019yED1NvWK6am5kNmc2radA, 18:11 UTC). The seat goes on and adds, by message: every
   other printed thing built from a seed; a read-only count query for the owner's own hand; the smallest cut for production.
+- 18:14 UTC on 2026-12-01: **SEED-MEASURE DONE (`lane/seed-measure-2026-12-01` cc0dfbd36, `seed-measure/SEED-MEASURE.md`; the line run locally
+  with two browsers; master the same by diff, not run): 10 displays, 3 roads in, 2 of them rebuild another person's town
+  (CONFIRMED).** The exact-seed field (free and premium, Advanced): a second user typing the first's seed gets the town
+  byte-equal. The realm's Seed field (premium): 9 of 9 member towns equal. `/world/<code>`: open to anyone, preview only,
+  and no product surface makes a code (code read). Displays: the owner's Provenance row (the seed's first 12 characters);
+  the Library's "Export JSON" and the Account's "Download JSON" carry the seed (the account import already drops it); the
+  rule-13 item. No seed on any visitor, player, PDF, Foundry, gallery or title surface but that one. Nothing that keeps
+  working needs a display or a field: everything reads the stored record. ALSO FOUND, code read only: the gallery's "Import
+  map" does not consult the map's own "Allow import". NOT CHECKED by the seat: four displays and the map import not
+  rendered; master not run; phone; no tests run.
+  **RULING SEED-2 (the chair, under SEED-1; vetoable):** the cut is accepted in shape: every display removed; the
+  exact-seed field and the realm's Seed field removed; `/world/` retired; the realm's default name no longer made from a
+  seed; the map import's gate cured as its own unit, red first. The seat expects no birth, golden or saved town to move
+  (PLAUSIBLE, to be shown by the builder) and about 12 tests and pins and one register key. **WITH THE OWNER BEFORE A
+  BUILDER IS SEATED:** whether it is built for PRODUCTION now (a branch from master, a reader, a pull request on his word)
+  or rides the line with the ids point; whether his users' own data export may drop the seed; the rewrite of the one help
+  sentence that tells users about seeds.
