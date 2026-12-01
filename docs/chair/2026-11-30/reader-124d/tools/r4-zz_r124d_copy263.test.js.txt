@@ -1,0 +1,91 @@
+/** @vitest-environment jsdom */
+// READER 124d (fourth seat) PROBE 21, re-built with per-act hashes of the record and the copy (THE AI COPY OF THE 263, BESIDE THE RECORD; the delta on K12-S9 and K12-S11). The save carries
+// `aiData.aiSettlement = clone(born)`: the least AI copy there can be, and the same shape and ids as the record, so one path
+// names one leaf in both. Through the REAL store's `renameNPC`, for EVERY bracketed person of the towns in SEEDS, each act from a
+// fresh open of the born record:
+//   A the bracket dropped;            B dropped, then put back;
+//   C dropped, then a name no one holds;       D the control: that name at once.
+// After each act, for the RECORD and for the COPY: the card's name; the leaves that named the person at birth (by the bracketed
+// forms no one else holds), classed by home through the record's own ids, and whether each still holds the old bracketed form,
+// holds the bare base alone, or holds the new name; the leaves where the copy differs from the record; what of ANOTHER person's
+// moved in the copy. After B: whether each is byte for byte the born one, and every leaf that is not. FACTS only, no assertion.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+const h1 = (v) => createHash('sha1').update(JSON.stringify(v)).digest('hex').slice(0, 16);
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+
+const NEW = 'Odalric Venn';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+const PROSE = /^\.(npcs\[\]\.(goal\.(short|long)|secret\.(what|stakes))|relationships\[\]\.(description|tension)|prominentRelationship\.(full|phrasing|tension)|pressureSentence)$/;
+const NAMEBEARING = /(?:^|\.)(?:name|faction|label|[A-Za-z0-9]*Name|npc1|npc2)$/;
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const W = '[\\p{L}\\p{N}\\p{M}_]';
+const ww = (n) => new RegExp(`(?<!${W})${esc(n)}(?!${W})`, 'u');
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const S = () => useStore.getState();
+let SAVE = 'save-0'; let seq = 0;
+const live = () => clone(S().settlement);
+const ai = () => clone(S().savedSettlements.find((x) => x.id === SAVE)?.aiData?.aiSettlement ?? null);
+function open(born) {
+  seq += 1; SAVE = `save-copy263-${seq}`;
+  const entry = { id: SAVE, name: born.name, tier: born.tier, settlement: clone(born), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: { narrativeMode: 'narrated', aiSettlement: clone(born) } };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  S().hydrateFromSave(entry);
+}
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+const add = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; return o; };
+
+it('the AI copy of the 263 beside the record', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const seeds = new Set(JSON.parse(readFileSync(process.env.SEEDS, 'utf8')));
+  for (const row of plan) {
+    if (!seeds.has(row.seed)) continue;
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const people = (born.npcs || []).map((n) => String(n?.name || ''));
+    const lb = leaves(born); const bornJson = JSON.stringify(born);
+    const out = { seed: row.seed, town: born.name, people: [] };
+    for (let i = 0; i < people.length; i += 1) {
+      const name = people[i]; const m = BR.exec(name); if (!m) continue;
+      const base = m[1]; const stripped = `${base} ${m[2]}'s`;
+      const sakes = people.filter((q, j) => j !== i && (q === base || BR.exec(q)?.[1] === base));
+      const selfId = born.npcs[i].id; const sakeIds = new Set(born.npcs.filter((q) => sakes.includes(q.name)).map((q) => q.id));
+      const allBracketed = people.filter((q) => BR.test(q)).flatMap((q) => { const mm = BR.exec(q); return [q, `${mm[1]} ${mm[2]}'s`]; });
+      const maskThese = [...people.filter((q, j) => j !== i), ...allBracketed].sort((x, y) => y.length - x.length);
+      const oldForm = (t) => t.includes(name) || t.includes(stripped);
+      const bareAlone = (t) => ww(base).test(maskThese.reduce((x, f) => x.split(f).join('#'), t));
+      // a leaf's home, by the BORN record's own ids (the copy is a clone: the same path is the same leaf)
+      const classOf = (q) => { const e = /^\.relationships\[(\d+)\]\./.exec(q); if (e) { const edge = born.relationships[Number(e[1])]; const ends = [edge?.from, edge?.to]; return !ends.includes(selfId) ? 'an edge that does not hold the person' : ends.some((x) => sakeIds.has(x)) ? 'an edge that holds the person and a namesake' : 'an edge that holds the person and no namesake'; }
+        const g = /^\.npcs\[(\d+)\]\.(goal|secret)\.(short|long|what|stakes)$/.exec(q); if (g) { if (g[2] === 'secret') return `${Number(g[1]) === i ? 'the person\'s own' : 'another person\'s'} secret`; const tg = born.npcs[Number(g[1])]?.goal?.intent?.[g[3]]?.target; return tg?.kind === 'npc' && tg.id === selfId ? 'a goal keyed to the person' : tg?.kind === 'npc' && sakeIds.has(tg.id) ? 'a goal keyed to a namesake' : 'another goal'; }
+        return q.startsWith('.prominentRelationship') ? 'the prominent tie' : q.startsWith('.pressureSentence') ? 'the pressure sentence' : NAMEBEARING.test(q) ? 'a name key' : 'other'; };
+      const atBirth = lb.filter(([q, t]) => PROSE.test(gen(q)) && oldForm(t));
+      // the person's leaves under the bare base at birth: the goals keyed to the person (the generator prints the base there)
+      const keyedMine = lb.filter(([q, t]) => classOf(q) === 'a goal keyed to the person' && ww(base).test(t));
+      const sakeGoals = lb.filter(([q]) => classOf(q) === 'a goal keyed to a namesake');
+      const sakeForms = sakes.map((q) => { const mm = BR.exec(q); return mm ? `${NEW} ${mm[2]}'s` : null; }).filter(Boolean);
+      const view = (rec) => { const mp = new Map(leaves(rec)); const h = (test) => { const o = {}; for (const [q, t0] of atBirth) { const t = mp.get(q); if (typeof t === 'string' && test(t, t0)) add(o, classOf(q)); } return o; };
+        return { card: rec?.npcs?.[i]?.name, stillOld: h((t) => oldForm(t)), bare: h((t) => !oldForm(t) && bareAlone(t)), underNew: h((t) => t.includes(NEW)), notAsBorn: h((t, t0) => t !== t0),
+          keyedMineUnderNew: keyedMine.filter(([q]) => String(mp.get(q)).includes(NEW)).length, keyedMineUnderBare: keyedMine.filter(([q]) => ww(base).test(String(mp.get(q)))).length, keyedMineWithTheFullName: keyedMine.filter(([q]) => String(mp.get(q)).includes(name)).length,
+          sakeGoalsMoved: sakeGoals.filter(([q, t]) => mp.get(q) !== t).length, theNamesakesPossessiveUnderTheNewName: [...mp.values()].filter((t) => sakeForms.some((f) => t.includes(f))).length,
+          othersEdgesMoved: lb.filter(([q, t]) => classOf(q) === 'an edge that does not hold the person' && mp.get(q) !== t).length, otherGoalsMoved: lb.filter(([q, t]) => classOf(q) === 'another goal' && mp.get(q) !== t).length,
+          // K12-S12's row (added after the run on 83a2faaa2, for the next tip): a NAME-BEARING leaf that did not hold the person's own name at birth, and moved
+          otherNamesMoved: lb.filter(([q, t]) => NAMEBEARING.test(q) && t !== name && mp.get(q) !== t).length, otherNamesEx: lb.filter(([q, t]) => NAMEBEARING.test(q) && t !== name && mp.get(q) !== t).slice(0, 3).map(([q, t]) => `${gen(q)}: "${t}" => "${mp.get(q)}"`) }; };
+      const pair = (rec, cp) => { const mr = new Map(leaves(rec)); const d = leaves(cp).filter(([q, t]) => mr.get(q) !== t); const byHome = {}; for (const [q] of d) add(byHome, classOf(q));
+        return { recHash: h1(rec), copyHash: h1(cp), record: view(rec), copy: view(cp), cardsEqual: rec?.npcs?.[i]?.name === cp?.npcs?.[i]?.name, copyDiffersFromTheRecord: d.length, byHome, nameKeysDiffering: d.filter(([q]) => NAMEBEARING.test(q)).map(([q, t]) => `${gen(q)}: copy "${t}" | record "${mr.get(q)}"`).slice(0, 6) }; };
+      const backOf = (x) => { const lx = new Map(leaves(x)); const d = lb.filter(([q, t]) => lx.get(q) !== t); const byHome = {}; for (const [q] of d) add(byHome, classOf(q)); return { byteForByte: JSON.stringify(x) === bornJson, leavesDiffering: d.length, byHome, leaves: d.slice(0, 24).map(([q, t]) => [gen(q), classOf(q), t.slice(0, 200), String(lx.get(q)).slice(0, 220)]) }; };
+      open(born); const okA = await S().renameNPC(i, base); await settle(); const A = pair(live(), ai());
+      const okB = await S().renameNPC(i, name); await settle(); const rB = live(); const cB = ai(); const B = { ...pair(rB, cB), recordBack: backOf(rB), copyBack: backOf(cB) };
+      open(born); await S().renameNPC(i, base); await settle(); const okC = await S().renameNPC(i, NEW); await settle(); const C = pair(live(), ai());
+      open(born); const okD = await S().renameNPC(i, NEW); await settle(); const D = pair(live(), ai());
+      out.people.push({ name, base, namesakes: sakes.length, atBirth: (() => { const o = {}; for (const [q] of atBirth) add(o, classOf(q)); return o; })(), keyedMine: keyedMine.length, sakeGoals: sakeGoals.length, taken: [okA, okB, okC, okD], A, B, C, D });
+    }
+    say(out);
+  }
+}, 7200000);

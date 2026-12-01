@@ -1,0 +1,44 @@
+/** @vitest-environment jsdom */
+// READER 124d (fourth seat) PROBE CM: the copy's DM-compass fields that name a person EXACTLY (the server's connectionsMap
+// pass: "ONLY use names that appear in the provided NPCs / factions / institutions lists"; frictionPoints: "<named party>").
+// A narrated save whose copy is the born record plus those two fields as the server's passes apply them; the person renamed to a
+// free name through the REAL store. Prints the fields before and after, the record's card, the copy's card. FACTS only.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { REFINEMENT_PASSES } from '../../supabase/functions/generate-narrative/prompts.ts';
+
+const NEW = 'Odalric Venn';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const S = () => useStore.getState();
+let SAVE = 'save-0'; let seq = 0;
+function open(rec, copy) {
+  seq += 1; SAVE = `save-cmap-${seq}`;
+  const e = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: { narrativeMode: 'narrated', aiSettlement: clone(copy), aiDailyLife: null } };
+  useStore.setState((s) => { s.savedSettlements = [e]; });
+  S().hydrateFromSave(e);
+}
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+it('the compass fields that name a person exactly', async () => {
+  await loadGenerationLawPayloads();
+  for (const [planFile, seed, who] of JSON.parse(process.env.WANT)) {
+    const pr = JSON.parse(readFileSync(planFile, 'utf8')).find((r) => r.seed === seed);
+    const born = generateSettlementPipeline(birthConfig(pr.config), null, { seed: pr.seed, customContent: {} });
+    const i = born.npcs.findIndex((n) => n.name === who);
+    const copy = clone(born);
+    // the server's own apply functions, over the answer their instructions ask for (the names exactly as handed in the payload)
+    const cm = REFINEMENT_PASSES.connectionsMap.extract(born, { pinnedNpcIds: [] });
+    const fp = REFINEMENT_PASSES.frictionPoints.extract(born, { pinnedNpcIds: [] });
+    const faction = cm.factions?.[0]?.name || cm.institutions?.[0]?.name;
+    REFINEMENT_PASSES.connectionsMap.apply(copy, { items: [{ from: who, to: faction, via: '', nature: 'owes money to' }, { from: faction, to: who, via: '', nature: 'shelters' }] });
+    REFINEMENT_PASSES.frictionPoints.apply(copy, { items: [{ who, what: `${who} still owes the ferrymen for the spring crossing.` }] });
+    const inPayload = { connectionsMap: (cm.npcs || []).some((n) => n.name === who), frictionPoints: (fp.npcs || []).some((n) => n.name === who) };
+    open(born, copy); const ok = await S().renameNPC(i, NEW); await settle();
+    const rec = S().settlement; const cp = S().savedSettlements.find((x) => x.id === SAVE)?.aiData?.aiSettlement;
+    say({ seed, who, inPayload, taken: ok, recordCard: rec.npcs[i].name, copyCard: cp?.npcs?.[i]?.name, before: { connectionsMap: copy.connectionsMap, frictionPoints: copy.frictionPoints }, after: { connectionsMap: cp?.connectionsMap, frictionPoints: cp?.frictionPoints } });
+  }
+}, 600000);

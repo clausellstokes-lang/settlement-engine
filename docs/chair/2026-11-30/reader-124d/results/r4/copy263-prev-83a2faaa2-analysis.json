@@ -1,0 +1,470 @@
+{
+ "people": 263,
+ "towns": 128,
+ "withANamesake": 247,
+ "taken": [
+  263,
+  263,
+  263,
+  263
+ ],
+ "atBirth": {
+  "an edge that holds the person and no namesake": 985,
+  "the pressure sentence": 9,
+  "another person's secret": 29,
+  "an edge that holds the person and a namesake": 16,
+  "the prominent tie": 24
+ },
+ "keyedMine": 158,
+ "sakeGoals": 150,
+ "A_theDrop": {
+  "cardsDiffer": 0,
+  "cardEx": [],
+  "peopleWhoseCopyDiffersFromTheRecord": 0,
+  "leavesWhereTheCopyDiffers": 0,
+  "byHome": {},
+  "nameKeysDiffering": [],
+  "record": {
+   "stillOld_total": 77,
+   "stillOld": {
+    "the pressure sentence": 9,
+    "another person's secret": 26,
+    "an edge that holds the person and a namesake": 16,
+    "the prominent tie": 24,
+    "an edge that holds the person and no namesake": 2
+   },
+   "bare_total": 986,
+   "bare": {
+    "an edge that holds the person and no namesake": 983,
+    "another person's secret": 3
+   },
+   "pointingAtTheNamesake_total": 0,
+   "pointingAtTheNamesake": {},
+   "underNew_total": 0,
+   "underNew": {},
+   "keyedMine": {
+    "underNew": 0,
+    "underBare": 158,
+    "withTheFullName": 0
+   },
+   "sakeGoalsMoved": 0,
+   "theNamesakesPossessiveUnderTheNewName": 0,
+   "othersEdgesMoved": 0,
+   "otherGoalsMoved": 0,
+   "otherNamesMoved": 0,
+   "otherNamesEx": []
+  },
+  "copy": {
+   "stillOld_total": 77,
+   "stillOld": {
+    "the pressure sentence": 9,
+    "another person's secret": 26,
+    "an edge that holds the person and a namesake": 16,
+    "the prominent tie": 24,
+    "an edge that holds the person and no namesake": 2
+   },
+   "bare_total": 986,
+   "bare": {
+    "an edge that holds the person and no namesake": 983,
+    "another person's secret": 3
+   },
+   "pointingAtTheNamesake_total": 0,
+   "pointingAtTheNamesake": {},
+   "underNew_total": 0,
+   "underNew": {},
+   "keyedMine": {
+    "underNew": 0,
+    "underBare": 158,
+    "withTheFullName": 0
+   },
+   "sakeGoalsMoved": 0,
+   "theNamesakesPossessiveUnderTheNewName": 0,
+   "othersEdgesMoved": 0,
+   "otherGoalsMoved": 0,
+   "otherNamesMoved": 0,
+   "otherNamesEx": []
+  }
+ },
+ "B_thePutBack": {
+  "cardsDiffer": 0,
+  "cardEx": [],
+  "peopleWhoseCopyDiffersFromTheRecord": 9,
+  "leavesWhereTheCopyDiffers": 10,
+  "byHome": {
+   "a goal keyed to the person": 10
+  },
+  "nameKeysDiffering": [],
+  "record": {
+   "stillOld_total": 1063,
+   "stillOld": {
+    "an edge that holds the person and no namesake": 985,
+    "the pressure sentence": 9,
+    "another person's secret": 29,
+    "an edge that holds the person and a namesake": 16,
+    "the prominent tie": 24
+   },
+   "bare_total": 0,
+   "bare": {},
+   "pointingAtTheNamesake_total": 0,
+   "pointingAtTheNamesake": {},
+   "underNew_total": 0,
+   "underNew": {},
+   "keyedMine": {
+    "underNew": 0,
+    "underBare": 158,
+    "withTheFullName": 0
+   },
+   "sakeGoalsMoved": 0,
+   "theNamesakesPossessiveUnderTheNewName": 0,
+   "othersEdgesMoved": 2,
+   "otherGoalsMoved": 0,
+   "otherNamesMoved": 3,
+   "otherNamesEx": [
+    "V dp-city-143 Rong Xu (the lady): .npcs[].name: \"Rong Xu\" => \"Rong Xu (the lady)\"",
+    "V dp-city-143 Rong Xu (the lady): .relationships[].npc1Name: \"Rong Xu\" => \"Rong Xu (the lady)\"",
+    "V dp-city-143 Rong Xu (the lady): .relationships[].npc2Name: \"Rong Xu\" => \"Rong Xu (the lady)\""
+   ]
+  },
+  "copy": {
+   "stillOld_total": 1063,
+   "stillOld": {
+    "an edge that holds the person and no namesake": 985,
+    "the pressure sentence": 9,
+    "another person's secret": 29,
+    "an edge that holds the person and a namesake": 16,
+    "the prominent tie": 24
+   },
+   "bare_total": 0,
+   "bare": {},
+   "pointingAtTheNamesake_total": 0,
+   "pointingAtTheNamesake": {},
+   "underNew_total": 0,
+   "underNew": {},
+   "keyedMine": {
+    "underNew": 0,
+    "underBare": 158,
+    "withTheFullName": 9
+   },
+   "sakeGoalsMoved": 0,
+   "theNamesakesPossessiveUnderTheNewName": 0,
+   "othersEdgesMoved": 2,
+   "otherGoalsMoved": 0,
+   "otherNamesMoved": 3,
+   "otherNamesEx": [
+    "V dp-city-143 Rong Xu (the lady): .npcs[].name: \"Rong Xu\" => \"Rong Xu (the lady)\"",
+    "V dp-city-143 Rong Xu (the lady): .relationships[].npc1Name: \"Rong Xu\" => \"Rong Xu (the lady)\"",
+    "V dp-city-143 Rong Xu (the lady): .relationships[].npc2Name: \"Rong Xu\" => \"Rong Xu (the lady)\""
+   ]
+  },
+  "recordBack": {
+   "byteForByte": 262,
+   "notByteForByte": 1,
+   "leavesDiffering": 3,
+   "byHome": {
+    "a name key": 1,
+    "an edge that does not hold the person": 2
+   },
+   "people": [
+    "V dp-city-143 Rong Xu (the lady) (namesakes 1): 3"
+   ],
+   "leaves": [
+    {
+     "who": "V dp-city-143 Rong Xu (the lady)",
+     "namesakes": 1,
+     "path": ".npcs[].name",
+     "home": "a name key",
+     "born": "Rong Xu",
+     "now": "Rong Xu (the lady)"
+    },
+    {
+     "who": "V dp-city-143 Rong Xu (the lady)",
+     "namesakes": 1,
+     "path": ".relationships[].npc1Name",
+     "home": "an edge that does not hold the person",
+     "born": "Rong Xu",
+     "now": "Rong Xu (the lady)"
+    },
+    {
+     "who": "V dp-city-143 Rong Xu (the lady)",
+     "namesakes": 1,
+     "path": ".relationships[].npc2Name",
+     "home": "an edge that does not hold the person",
+     "born": "Rong Xu",
+     "now": "Rong Xu (the lady)"
+    }
+   ]
+  },
+  "copyBack": {
+   "byteForByte": 253,
+   "notByteForByte": 10,
+   "leavesDiffering": 13,
+   "byHome": {
+    "a goal keyed to the person": 10,
+    "a name key": 1,
+    "an edge that does not hold the person": 2
+   },
+   "people": [
+    "C dp-city-98 Santosh Chaudhary (the senior charter master) (namesakes 0): 1",
+    "C dp-city-122 Sohee Jang (the master tanner) (namesakes 0): 1",
+    "C dp-metropolis-121 Gordanka Alexeyev (the house boss) (namesakes 0): 1",
+    "V dp-city-5 Messalina Ravilla (the grove elder) (namesakes 0): 1",
+    "V dp-city-24 Sophronios Chomatenos (the potter) (namesakes 0): 1",
+    "V dp-city-98 Santosh Chaudhary (the senior charter master) (namesakes 0): 1",
+    "V dp-city-143 Rong Xu (the lady) (namesakes 1): 3",
+    "V dp-metropolis-130 Rain Goddess Uc (the smelt master) (namesakes 0): 2",
+    "V dp-metropolis-146 Háken MacTaggart (the senior guild master) (namesakes 0): 1",
+    "V dp-metropolis-149 Aleksander Petrov (the master weaver) (namesakes 0): 1"
+   ],
+   "leaves": [
+    {
+     "who": "C dp-city-98 Santosh Chaudhary (the senior charter master)",
+     "namesakes": 0,
+     "path": ".npcs[].goal.short",
+     "home": "a goal keyed to the person",
+     "born": "Settle one quarrel inside the Garrison Bloc before Santosh Chaudhary can settle it and take the credit.",
+     "now": "Settle one quarrel inside the Garrison Bloc before Santosh Chaudhary (the senior charter master) can settle it and take the credit."
+    },
+    {
+     "who": "C dp-city-122 Sohee Jang (the master tanner)",
+     "namesakes": 0,
+     "path": ".npcs[].goal.short",
+     "home": "a goal keyed to the person",
+     "born": "Keep Sohee Jang paid well enough to stay loyal to the rookery.",
+     "now": "Keep Sohee Jang (the master tanner) paid well enough to stay loyal to the rookery."
+    },
+    {
+     "who": "C dp-metropolis-121 Gordanka Alexeyev (the house boss)",
+     "namesakes": 0,
+     "path": ".npcs[].goal.short",
+     "home": "a goal keyed to the person",
+     "born": "Keep out of Gordanka Alexeyev's way this season, and get on with their own work in peace.",
+     "now": "Keep out of Gordanka Alexeyev the house boss's way this season, and get on with their own work in peace."
+    },
+    {
+     "who": "V dp-city-5 Messalina Ravilla (the grove elder)",
+     "namesakes": 0,
+     "path": ".npcs[].goal.long",
+     "home": "a goal keyed to the person",
+     "born": "Rise together with Messalina Ravilla, and share what they win.",
+     "now": "Rise together with Messalina Ravilla (the grove elder), and share what they win."
+    },
+    {
+     "who": "V dp-city-24 Sophronios Chomatenos (the potter)",
+     "namesakes": 0,
+     "path": ".npcs[].goal.long",
+     "home": "a goal keyed to the person",
+     "born": "Turn the bargain with Sophronios Chomatenos into real trust over the years.",
+     "now": "Turn the bargain with Sophronios Chomatenos (the potter) into real trust over the years."
+    },
+    {
+     "who": "V dp-city-98 Santosh Chaudhary (the senior charter master)",
+     "namesakes": 0,
+     "path": ".npcs[].goal.short",
+     "home": "a goal keyed to the person",
+     "born": "Speak for the Guard in one dispute this season where Santosh Chaudhary would usually speak.",
+     "now": "Speak for the Guard in one dispute this season where Santosh Chaudhary (the senior charter master) would usually speak."
+    },
+    {
+     "who": "V dp-city-143 Rong Xu (the lady)",
+     "namesakes": 1,
+     "path": ".npcs[].name",
+     "home": "a name key",
+     "born": "Rong Xu",
+     "now": "Rong Xu (the lady)"
+    },
+    {
+     "who": "V dp-city-143 Rong Xu (the lady)",
+     "namesakes": 1,
+     "path": ".relationships[].npc1Name",
+     "home": "an edge that does not hold the person",
+     "born": "Rong Xu",
+     "now": "Rong Xu (the lady)"
+    },
+    {
+     "who": "V dp-city-143 Rong Xu (the lady)",
+     "namesakes": 1,
+     "path": ".relationships[].npc2Name",
+     "home": "an edge that does not hold the person",
+     "born": "Rong Xu",
+     "now": "Rong Xu (the lady)"
+    },
+    {
+     "who": "V dp-metropolis-130 Rain Goddess Uc (the smelt master)",
+     "namesakes": 0,
+     "path": ".npcs[].goal.long",
+     "home": "a goal keyed to the person",
+     "born": "Settle things with Rain Goddess Uc for good, one way or another.",
+     "now": "Settle things with Rain Goddess Uc (the smelt master) for good, one way or another."
+    },
+    {
+     "who": "V dp-metropolis-130 Rain Goddess Uc (the smelt master)",
+     "namesakes": 0,
+     "path": ".npcs[].goal.short",
+     "home": "a goal keyed to the person",
+     "born": "Beat Rain Goddess Uc at something this season, in front of people who matter.",
+     "now": "Beat Rain Goddess Uc (the smelt master) at something this season, in front of people who matter."
+    },
+    {
+     "who": "V dp-metropolis-146 Háken MacTaggart (the senior guild master)",
+     "namesakes": 0,
+     "path": ".npcs[].goal.long",
+     "home": "a goal keyed to the person",
+     "born": "Be free of what is owed to Háken MacTaggart, completely.",
+     "now": "Be free of what is owed to Háken MacTaggart (the senior guild master), completely."
+    },
+    {
+     "who": "V dp-metropolis-149 Aleksander Petrov (the master weaver)",
+     "namesakes": 0,
+     "path": ".npcs[].goal.long",
+     "home": "a goal keyed to the person",
+     "born": "Clear the debt to Aleksander Petrov without anyone ever learning there was one.",
+     "now": "Clear the debt to Aleksander Petrov (the master weaver) without anyone ever learning there was one."
+    }
+   ]
+  }
+ },
+ "C_theDropThenAFreeName": {
+  "cardsDiffer": 0,
+  "cardEx": [],
+  "peopleWhoseCopyDiffersFromTheRecord": 102,
+  "leavesWhereTheCopyDiffers": 154,
+  "byHome": {
+   "a goal keyed to the person": 148,
+   "an edge that holds the person and no namesake": 6
+  },
+  "nameKeysDiffering": [],
+  "record": {
+   "stillOld_total": 77,
+   "stillOld": {
+    "the pressure sentence": 9,
+    "another person's secret": 26,
+    "an edge that holds the person and a namesake": 16,
+    "the prominent tie": 24,
+    "an edge that holds the person and no namesake": 2
+   },
+   "bare_total": 0,
+   "bare": {},
+   "pointingAtTheNamesake_total": 0,
+   "pointingAtTheNamesake": {},
+   "underNew_total": 986,
+   "underNew": {
+    "an edge that holds the person and no namesake": 983,
+    "another person's secret": 3
+   },
+   "keyedMine": {
+    "underNew": 158,
+    "underBare": 0,
+    "withTheFullName": 0
+   },
+   "sakeGoalsMoved": 0,
+   "theNamesakesPossessiveUnderTheNewName": 0,
+   "othersEdgesMoved": 2,
+   "otherGoalsMoved": 0,
+   "otherNamesMoved": 3,
+   "otherNamesEx": [
+    "V dp-city-143 Rong Xu (the lady): .npcs[].name: \"Rong Xu\" => \"Odalric Venn\"",
+    "V dp-city-143 Rong Xu (the lady): .relationships[].npc1Name: \"Rong Xu\" => \"Odalric Venn\"",
+    "V dp-city-143 Rong Xu (the lady): .relationships[].npc2Name: \"Rong Xu\" => \"Odalric Venn\""
+   ]
+  },
+  "copy": {
+   "stillOld_total": 77,
+   "stillOld": {
+    "the pressure sentence": 9,
+    "another person's secret": 26,
+    "an edge that holds the person and a namesake": 16,
+    "the prominent tie": 24,
+    "an edge that holds the person and no namesake": 2
+   },
+   "bare_total": 0,
+   "bare": {},
+   "pointingAtTheNamesake_total": 0,
+   "pointingAtTheNamesake": {},
+   "underNew_total": 986,
+   "underNew": {
+    "an edge that holds the person and no namesake": 983,
+    "another person's secret": 3
+   },
+   "keyedMine": {
+    "underNew": 10,
+    "underBare": 148,
+    "withTheFullName": 0
+   },
+   "sakeGoalsMoved": 0,
+   "theNamesakesPossessiveUnderTheNewName": 0,
+   "othersEdgesMoved": 2,
+   "otherGoalsMoved": 0,
+   "otherNamesMoved": 3,
+   "otherNamesEx": [
+    "V dp-city-143 Rong Xu (the lady): .npcs[].name: \"Rong Xu\" => \"Odalric Venn\"",
+    "V dp-city-143 Rong Xu (the lady): .relationships[].npc1Name: \"Rong Xu\" => \"Odalric Venn\"",
+    "V dp-city-143 Rong Xu (the lady): .relationships[].npc2Name: \"Rong Xu\" => \"Odalric Venn\""
+   ]
+  }
+ },
+ "D_aFreeNameAtOnce": {
+  "cardsDiffer": 0,
+  "cardEx": [],
+  "peopleWhoseCopyDiffersFromTheRecord": 111,
+  "leavesWhereTheCopyDiffers": 164,
+  "byHome": {
+   "a goal keyed to the person": 158,
+   "an edge that holds the person and no namesake": 6
+  },
+  "nameKeysDiffering": [],
+  "record": {
+   "stillOld_total": 0,
+   "stillOld": {},
+   "bare_total": 0,
+   "bare": {},
+   "pointingAtTheNamesake_total": 0,
+   "pointingAtTheNamesake": {},
+   "underNew_total": 1063,
+   "underNew": {
+    "an edge that holds the person and no namesake": 985,
+    "the pressure sentence": 9,
+    "another person's secret": 29,
+    "an edge that holds the person and a namesake": 16,
+    "the prominent tie": 24
+   },
+   "keyedMine": {
+    "underNew": 158,
+    "underBare": 0,
+    "withTheFullName": 0
+   },
+   "sakeGoalsMoved": 0,
+   "theNamesakesPossessiveUnderTheNewName": 0,
+   "othersEdgesMoved": 0,
+   "otherGoalsMoved": 0,
+   "otherNamesMoved": 0,
+   "otherNamesEx": []
+  },
+  "copy": {
+   "stillOld_total": 0,
+   "stillOld": {},
+   "bare_total": 0,
+   "bare": {},
+   "pointingAtTheNamesake_total": 0,
+   "pointingAtTheNamesake": {},
+   "underNew_total": 1063,
+   "underNew": {
+    "an edge that holds the person and no namesake": 985,
+    "the pressure sentence": 9,
+    "another person's secret": 29,
+    "an edge that holds the person and a namesake": 16,
+    "the prominent tie": 24
+   },
+   "keyedMine": {
+    "underNew": 0,
+    "underBare": 158,
+    "withTheFullName": 0
+   },
+   "sakeGoalsMoved": 0,
+   "theNamesakesPossessiveUnderTheNewName": 0,
+   "othersEdgesMoved": 0,
+   "otherGoalsMoved": 0,
+   "otherNamesMoved": 0,
+   "otherNamesEx": []
+  }
+ }
+}

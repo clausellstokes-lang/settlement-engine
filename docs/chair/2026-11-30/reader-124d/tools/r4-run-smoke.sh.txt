@@ -1,0 +1,8 @@
+#!/bin/bash
+# READER 124d (fourth seat): one probe on one town of C (a smoke run). usage: bash run-smoke.sh <worktree> <probe> <tag> [env...]
+WT="$1"; P="$2"; TAG="$3"; shift 3; PL=/home/user/settlement-engine/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans
+D="/home/user/r124d/out/smoke-${P:?}-${TAG:?}"; mkdir "$D" || { echo "there already: $D" >&2; exit 7; }
+cd "$WT" || exit 9
+cp "/home/user/r124d/probes/$P.test.js" tests/domain/
+env "$@" SEEDS=/home/user/r124d/out/smoke-seeds-C.json PLAN=$PL/plan-C.json OUT="$D/out.jsonl" npx vitest run --maxWorkers=1 "tests/domain/$P.test.js" > "$D/log" 2>&1; echo "exit=$?" >> "$D/log"
+rm -f "tests/domain/$P.test.js"

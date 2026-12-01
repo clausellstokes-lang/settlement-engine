@@ -1,0 +1,10 @@
+#!/bin/bash
+# READER 124d (fourth seat): probe 21 on every town that holds a bracketed person (61 of C, 67 of V), one worker.
+# usage: bash run-copy263.sh <worktree> <tag>   (a fresh directory per run; it stops if the directory is there)
+WT="$1"; TAG="$2"; PL=/home/user/settlement-engine/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans
+D="/home/user/r124d/out/copy263-${TAG:?}"; mkdir "$D" || { echo "the run directory is there already: $D" >&2; exit 7; }
+cd "$WT" || exit 9
+cp /home/user/r124d/probes/zz_r124d_copy263.test.js tests/domain/
+for K in C V; do SEEDS=/home/user/r124d/out/bracket-seeds-$K.json PLAN=$PL/plan-$K.json OUT="$D/copy263-$K.jsonl" npx vitest run --maxWorkers=1 tests/domain/zz_r124d_copy263.test.js > "$D/copy263-$K.log" 2>&1; echo "exit=$?" >> "$D/copy263-$K.log"; echo "$(date -u +%H:%M:%S) $K $(tail -n 1 "$D/copy263-$K.log")" >> "$D/progress"; done
+rm -f tests/domain/zz_r124d_copy263.test.js
+date -u > "$D/DONE"
