@@ -13,7 +13,7 @@
 import { powersByRankOf, powerOrderOf, membershipsOf, holdsMembership } from './membership.js';
 import { nameHoldsRole } from './nameHoldsRole.js'; // point 124c K10: a name that already holds its role
 import { compareCodepoint } from '../deterministicSort.js';
-import { officeKeyOf } from '../../data/officeTitles.js'; // CULTURE-TRUE 127 (127-25): the office's key (a holder's form reads as its office)
+import { officeKeyOf } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-25): the office's key (a holder's form reads as its office)
 
 /** @param {unknown} v @returns {Record<string, unknown>} */
 const recordOf = (v) => (v && typeof v === 'object' ? /** @type {Record<string, unknown>} */ (v) : {});

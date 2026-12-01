@@ -11,7 +11,7 @@
  * (`faceOfRole`). Pure data, no draw.
  */
 
-import { OFFICE_HOLDER_FORMS } from './officeTitles.js'; // CULTURE-TRUE 127 (127-25): the office's holder form, one table (a zero-import leaf)
+import { OFFICE_HOLDER_FORMS } from './officeHolderForms.js'; // CULTURE-TRUE 127 (127-25): the office's holder form, one table (a zero-import leaf)
 
 /** CULTURE-TRUE 127's six faces and their forms (one source: `CULTURE_TRUE_127_FACES` is its keys). @type {Readonly<Record<string, Readonly<{ female?: string, male?: string, any?: string }>>>} */
 const CULTURE_TRUE_127_FORMS = Object.freeze({
