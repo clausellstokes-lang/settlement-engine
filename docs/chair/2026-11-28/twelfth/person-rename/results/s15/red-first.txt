@@ -1,0 +1,27 @@
+# K12-S15 (and K12-S14's addendum) red first, 21:07 UTC 2026-12-01
+## at 4b14c3c7b's src (HEAD's): tests/store/personRenameAiCopyHomes.test.js
+     × C dp-thorp-109: "Gregor Weber" renamed to a free name: his exact-name references follow; a power's stays; a name reference is never walked as prose (K12-S14's addendum): a "who" naming two people is left as it stood; the rest of the copy equals the record 43ms
+     × F2: C dp-town-2, a copy narrated before the record LOST its first card (which stands before the factor): the factor's drop, then a free name: every leaf the copy and the record both hold agrees (the shields read by id, not by place) 106ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: the friction points' parties: a whole name moves; a home of a name is no sentence: expected [ 'Odalric Venn', …(1) ] to deeply equal [ 'Odalric Venn', …(1) ]
+AssertionError: after the drop: expected [ …(6) ] to deeply equal []
+      Tests  2 failed | 23 passed (25)
+exit=1
+## at 4b14c3c7b's src: tests/store/personRenameAiCopyBar.test.js (the lost card over the 263: the reader's 904 and 13)
+     × every leaf both hold that agreed before an act agrees after it (0 added disagreement) 11ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 5 passed (6)
+exit=1
++ Received
++ {
++   "C a free name": 5,
++   "C the drop": 429,
+## at 4b14c3c7b's src: tests/store/personRenameAiCopyServerBar.test.js (green there: K12-S14 cured the doubling and the put-back)
+      Tests  7 passed (7)
+exit=0
+## at 5f510d6e7's src: the V dp-city-5 case (the stopper's base)
+     × "Messalina Ravilla (the grove elder)": the bracket dropped, then put back: the copy the server built comes back byte for byte, its references included 1500ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: a bracket appended twice: expected [ '.connectionsMap[6].from' ] to deeply equal []
+      Tests  1 failed | 6 skipped (7)
+exit=1

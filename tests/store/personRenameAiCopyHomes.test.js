@@ -203,13 +203,13 @@ describe('K12-S14: the copy\'s NAME REFERENCES (the server\'s `connectionsMap[].
     REFINEMENT_PASSES.frictionPoints.apply(c, { items: who.map((w) => ({ who: w, what: `${w} still owes the ferrymen for the spring crossing.` })) });
     return c;
   };
-  it('C dp-thorp-109: "Gregor Weber" renamed to a free name: his exact-name references follow; a power\'s stays; a "who" naming two people follows by the record\'s no-id rule; the rest of the copy equals the record', async () => {
+  it('C dp-thorp-109: "Gregor Weber" renamed to a free name: his exact-name references follow; a power\'s stays; a name reference is never walked as prose (K12-S14\'s addendum): a "who" naming two people is left as it stood; the rest of the copy equals the record', async () => {
     const rec = born.thorp109; const power = rec.powerStructure.factions[0].faction;
     open(rec, narrated(rec, [{ from: 'Gregor Weber', to: power }, { from: power, to: 'Gregor Weber', via: 'Gregor Weber' }], ['Gregor Weber', 'Gregor Weber and Florentin Schneider']));
     await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
     const { connectionsMap, frictionPoints, ...rest } = copy();
     expect(connectionsMap.map((/** @type {any} */ e) => [e.from, e.to, e.via]), 'the connections').toEqual([[NEW, power, ''], [power, NEW, NEW]]);
-    expect(frictionPoints.map((/** @type {any} */ f) => f.who), 'the friction points\' parties').toEqual([NEW, `${NEW} and Florentin Schneider`]);
+    expect(frictionPoints.map((/** @type {any} */ f) => f.who), 'the friction points\' parties: a whole name moves; a home of a name is no sentence').toEqual([NEW, 'Gregor Weber and Florentin Schneider']);
     expect(frictionPoints[0].what, 'the grievance: the record\'s no-id rule').toBe(`${NEW} still owes the ferrymen for the spring crossing.`);
     expect(rest, 'the rest of the copy equals the record').toEqual(record());
   });
@@ -266,6 +266,48 @@ describe('K12-S14: where ANOTHER entity held the person\'s exact old name, the c
     await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
     expect(record().npcs.filter((/** @type {any} */ n) => n.name === NEW).length, 'the premise: the record renames both (L2)').toBe(2);
     expect(copy().connectionsMap[0].from, 'the reference follows every holder of the old name').toBe(NEW);
+  });
+});
+
+describe('K12-S15: the reader\'s holes R9, R15, R19 and the shields read BY ID (F2)', () => {
+  it('R9: a person only the DAILY LIFE names: the daily life moves, so a new blob is returned (the "nothing moved" test asks both narratives)', async () => {
+    const { applyPersonRenameToAiData } = await import('../../src/lib/narrativeMutations.js');
+    const { personAiCopyPass } = await import('../../src/domain/factionRename.js');
+    const rec = { name: 'Bramblewatch', npcs: [{ id: 'g', name: 'Gregor Weber' }] };
+    const ai = { narrativeMode: 'narrated', aiSettlement: { name: 'Bramblewatch', thesis: 'A quiet town.' }, aiDailyLife: { morning: 'Gregor Weber opens the mill.' } };
+    const after = applyPersonRenameToAiData(ai, 'Gregor Weber', NEW, personAiCopyPass(rec, ai.aiSettlement, 'Gregor Weber', NEW));
+    expect(after, 'a new blob').not.toBe(ai);
+    expect(after.aiDailyLife.morning).toBe(`${NEW} opens the mill.`);
+  });
+  it('R15: C dp-thorp-109, "Gregor Weber" renamed INTO a house\'s exact name (K12-S4: no sentence moves): the shields read the house where the copy holds the house, so the copy equals the record', async () => {
+    const rec = born.thorp109; const house = rec.institutions.map((/** @type {any} */ x) => x.name).find((/** @type {any} */ n) => typeof n === 'string' && n);
+    open(rec);
+    await S().renameNPC(idx(record(), 'Gregor Weber'), house); await settle();
+    expect(record().npcs.some((/** @type {any} */ n) => n.name === house), 'the premise: the card took the house\'s name').toBe(true);
+    expect(copy(), 'the copy equals the record').toEqual(record());
+  });
+  /** the leaves of a record, a card's leaves under its id (a card lost after narration must not shift the later cards' places) @param {any} rec */
+  const byId = (rec) => new Map(leaves(rec).map(([q, t]) => { const m = /^\.npcs\[(\d+)\]/.exec(q); return [m ? q.replace(/^\.npcs\[\d+\]/, `.npcs{${rec.npcs[Number(m[1])]?.id}}`) : q, t]; }));
+  /** the leaves both hold that disagree @param {any} rec @param {any} cp */
+  const disagree = (rec, cp) => { const r = byId(rec); const c = byId(cp); return [...r].filter(([q, t]) => c.has(q) && c.get(q) !== t).map(([q, t]) => `${q}: record "${t}" | copy "${c.get(q)}"`); };
+  /** C dp-town-2 with cards lost from the record after narration (the copy keeps them); the factor's drop, then a free name @param {(rec: any, brewer: number) => number[]} lose */
+  const lostCards = async (lose) => {
+    const FACTOR = 'Masao Deng (the warehouse factor)'; const BREWER = 'Masao Deng (the brewer)';
+    const rec = clone(born.town2); const brewer = rec.npcs.findIndex((/** @type {any} */ n) => n.name === BREWER);
+    expect(brewer > 0 && ![FACTOR, BREWER].includes(rec.npcs[0].name) && rec.npcs.findIndex((/** @type {any} */ n) => n.name === FACTOR) > 0, 'the premise: the first card is neither, and stands before the factor').toBe(true);
+    const gone = lose(rec, brewer); rec.npcs = rec.npcs.filter((/** @type {any} */ _n, /** @type {number} */ j) => !gone.includes(j));
+    open(rec, clone(born.town2));
+    expect(disagree(record(), copy()), 'the premise: they agree where both hold a leaf').toEqual([]);
+    await S().renameNPC(idx(record(), FACTOR), 'Masao Deng'); await settle();
+    expect(disagree(record(), copy()), 'after the drop').toEqual([]);
+    await S().renameNPC(idx(record(), 'Masao Deng'), NEW); await settle();
+    expect(disagree(record(), copy()), 'after a free name').toEqual([]);
+  };
+  it('F2: C dp-town-2, a copy narrated before the record LOST its first card (which stands before the factor): the factor\'s drop, then a free name: every leaf the copy and the record both hold agrees (the shields read by id, not by place)', async () => {
+    await lostCards(() => [0]);
+  });
+  it('R19: C dp-town-2, a copy narrated before the record LOST the brewer (the factor\'s namesake): every leaf both hold agrees (the copy\'s cascade takes the record\'s shields, never the copy\'s own)', async () => {
+    await lostCards((_rec, brewer) => [brewer]);
   });
 });
 

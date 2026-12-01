@@ -110,3 +110,43 @@ describe('K12-S13: THE BAR. On the bracketed people of the born corpora, after e
     expect(ROWS.keyedGoalsUnderTheBareBaseInTheCopy, 'the copy\'s keyed goals left under the bare base (the namesake\'s)').toBe(0);
   });
 });
+
+/**
+ * K12-S15 (the fourteenth chair's ruling of 20:16 UTC on 2026-12-01; the fourth READER 124d's F2): A COPY NARRATED BEFORE THE RECORD
+ * LOST A CARD (the shape `worldPulse/partyImpact.js` writes: `npcs.filter((_n, i) => i !== idx)`; the AI copy keeps the card). The
+ * record loses its first card; the copy, the born record's clone, keeps it. For every bracketed person after it: the drop, and (from
+ * a fresh open) a free name. THE BAR: every leaf both hold (a card's leaves under its id) agrees after each act that agreed before
+ * it; the lost card's own leaves are the copy's alone. (The line under the same shape, the reader's count: 985 leaves in 258 people
+ * after the drop, 1,008 in 262 after a free name; `results/r4/shields-line-s6-*` on lane/reader-124d-2026-11-30.)
+ */
+const LOST = { people: 0, added: /** @type {Record<string, string[]>} */ ({}) };
+/** a record's leaves, a card's under its id @param {any} rec */
+const byId = (rec) => new Map(leaves(rec).map(([q, t]) => { const m = /^\.npcs\[(\d+)\]/.exec(q); return [m ? q.replace(/^\.npcs\[\d+\]/, `.npcs{${rec.npcs[Number(m[1])]?.id}}`) : q, t]; }));
+/** the places both hold where they disagree @param {any} rec @param {any} cp */
+const disagreeing = (rec, cp) => { const r = byId(rec); const c = byId(cp); return new Set([...r].filter(([q, t]) => c.has(q) && c.get(q) !== t).map(([q]) => q)); };
+/** @param {'C' | 'V'} plan */
+async function lostCard(plan) {
+  await loadGenerationLawPayloads();
+  for (const seed of SEEDS[plan]) {
+    const born = birth(plan, seed); const rec = { ...clone(born), npcs: born.npcs.slice(1) };
+    for (let i = 1; i < born.npcs.length; i += 1) {
+      const name = born.npcs[i].name; const m = BR.exec(name); if (!m) continue;
+      LOST.people += 1; const id = born.npcs[i].id;
+      /** @param {string} act @param {Set<string>} before */
+      const note2 = (act, before) => { for (const q of disagreeing(record(), copy())) if (!before.has(q)) (LOST.added[act] = LOST.added[act] || []).push(`${plan} ${seed} ${name}: ${q.replace(/\[\d+\]/g, '[]')}`); };
+      const at = () => S().settlement.npcs.findIndex((/** @type {any} */ n) => n.id === id);
+      open(rec); useStore.setState((s) => { const e = s.savedSettlements.find((/** @type {any} */ x) => x.id === SAVE); e.aiData.aiSettlement = clone(born); });
+      let before = disagreeing(record(), copy()); await S().renameNPC(at(), m[1]); await settle(); note2(`${plan} the drop`, before);
+      open(rec); useStore.setState((s) => { const e = s.savedSettlements.find((/** @type {any} */ x) => x.id === SAVE); e.aiData.aiSettlement = clone(born); });
+      before = disagreeing(record(), copy()); await S().renameNPC(at(), NEW); await settle(); note2(`${plan} a free name`, before);
+    }
+  }
+}
+describe('K12-S15 (F2): a copy narrated before the record lost a card: the shields read by id', () => {
+  it('plan C', async () => { await lostCard('C'); }, 1_800_000);
+  it('plan V', async () => { await lostCard('V'); }, 1_800_000);
+  it('every leaf both hold that agreed before an act agrees after it (0 added disagreement)', () => {
+    expect(LOST.people, 'the bracketed people after the lost card (anti-vacuity)').toBeGreaterThan(200);
+    expect(Object.fromEntries(Object.entries(LOST.added).map(([a, l]) => [a, l.length])), 'added disagreement, by act').toEqual({});
+  });
+});

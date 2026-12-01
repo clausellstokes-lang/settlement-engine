@@ -107,7 +107,7 @@ const othersHold = (rec, _self) => new Set([
   rec.name,
 ].filter((n) => typeof n === 'string' && n).map((n) => n.trim()));
 
-const ROWS = { people: 0, agreedLeaves: 0, refsAtNarration: 0, refFollowed: 0, refLeftHeldByAnother: 0, refLeft: /** @type {string[]} */ ([]), refWrong: /** @type {string[]} */ ([]) };
+const ROWS = { people: 0, backByteForByte: 0, backNot: /** @type {string[]} */ ([]), agreedLeaves: 0, refsAtNarration: 0, refFollowed: 0, refLeftHeldByAnother: 0, refLeft: /** @type {string[]} */ ([]), refWrong: /** @type {string[]} */ ([]) };
 /** @type {Record<string, Record<string, number>>} */ const SHARED = {};
 /** @type {Record<string, string[]>} */ const OTHERS = {};
 
@@ -145,10 +145,23 @@ async function corpus(plan) {
       open(born, copy0); let pre = record(); await S().renameNPC(i, NEW); await settle(); check(`${plan} D a free name at once`, pre);
       open(born, copy0); pre = record(); await S().renameNPC(i, base); await settle(); check(`${plan} A the bracket dropped`, pre);
       pre = record(); await S().renameNPC(i, name); await settle(); check(`${plan} B then put back`, pre);
+      if (JSON.stringify(copy()) === JSON.stringify(copy0)) ROWS.backByteForByte += 1; else ROWS.backNot.push(`${plan} ${seed} ${name}`);
       open(born, copy0); await S().renameNPC(i, base); await settle(); pre = record(); await S().renameNPC(i, NEW); await settle(); check(`${plan} C dropped, then a free name`, pre);
     }
   }
 }
+
+describe('K12-S14\'s addendum: V dp-city-5, a name reference is never walked as prose (no bracket appended inside it)', () => {
+  it('"Messalina Ravilla (the grove elder)": the bracket dropped, then put back: the copy the server built comes back byte for byte, its references included', async () => {
+    await loadGenerationLawPayloads();
+    const born = birth('V', 'dp-city-5'); const copy0 = narrate(born); const WHO = 'Messalina Ravilla (the grove elder)';
+    const i = born.npcs.findIndex((/** @type {any} */ n) => n.name === WHO);
+    expect(i >= 0 && leaves(copy0).some(([q, t]) => NAME_REFERENCE.test(gen(q)) && t === WHO), 'the premise: a reference names her').toBe(true);
+    open(born, copy0); await S().renameNPC(i, 'Messalina Ravilla'); await settle(); await S().renameNPC(i, WHO); await settle();
+    expect(leaves(copy()).filter(([, t]) => t.includes('(the grove elder) (the grove elder)')).map(([q]) => q), 'a bracket appended twice').toEqual([]);
+    expect(copy(), 'byte for byte').toEqual(copy0);
+  }, 120_000);
+});
 
 describe('K12-S14: THE BAR ON COPIES THE SERVER\'s OWN PASSES BUILT', () => {
   it('plan C: every bracketed person, four acts each', async () => { await corpus('C'); }, 1_800_000);
@@ -159,6 +172,10 @@ describe('K12-S14: THE BAR ON COPIES THE SERVER\'s OWN PASSES BUILT', () => {
     expect(ROWS.agreedLeaves, 'the leaves whose words the narration kept (anti-vacuity for (2))').toBeGreaterThan(10_000);
     expect(ROWS.refWrong, 'a name-reference leaf that did not follow, the old name his alone').toEqual([]);
     expect(ROWS.refLeft, 'left where an entity the rename leaves in place held the old name').toEqual(LEFT_HELD_BY_ANOTHER);
+  });
+  it('(4) the put-back: the copy the server built comes back byte for byte for 262 of 263 (the record\'s figure; the one is L2, V dp-city-143)', () => {
+    expect(ROWS.backNot, 'not byte for byte').toEqual(['V dp-city-143 Rong Xu (the lady)']);
+    expect(ROWS.backByteForByte).toBe(262);
   });
   it('(2) every leaf the copy shares with the record says what the record says (the mark and the id tokens out), after each act', () => {
     expect(SHARED).toEqual({});
