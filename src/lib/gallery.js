@@ -279,6 +279,20 @@ export async function fetchGalleryMap(slug) {
   return data || null;
 }
 
+/**
+ * Fetch one shared map FOR IMPORT, through the server's gate (`import_gallery_map`, 072):
+ * the same payload the preview shows, returned ONLY when the map's owner allowed import
+ * ("Allow import", `saved_maps.gallery_importable`) and only to a signed-in caller; null
+ * otherwise. The view read above stays open by design; an import never uses it
+ * (point 129, unit 6).
+ */
+export async function fetchGalleryMapForImport(slug) {
+  if (!isConfigured || !slug) return null;
+  const { data, error } = await supabase.rpc('import_gallery_map', { p_slug: slug });
+  if (error) throw new Error(error.message || 'Could not load that map');
+  return data || null;
+}
+
 // ── THE LIST-FETCH FAILURE CONTRACT ─────────────────────────────────────────
 // "No rows" and "the read failed" are DIFFERENT FACTS, and the gallery page
 // renders them differently: a truthy `listError` draws the house error line
