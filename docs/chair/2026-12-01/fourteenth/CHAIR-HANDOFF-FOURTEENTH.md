@@ -103,3 +103,13 @@ THE LINE'S OWN 60 REDS, the baseline every shard run is compared with by name: t
   session is subscribed to its events. Its first CI run (46687265812, on 97e89c14e): the two browser jobs red at the
   Playwright install, as on master; F-4's pin (67e9ec480) is being pushed through master's own hook, which runs the whole
   check in a clean clone (/home/user/leak, unshallowed, the ledger ref fetched); CI runs again on that push.
+- 16:34 UTC on 2026-12-01: **A STOPPER ON 128 (READER 128, 14 minutes in, its own runs); RULING 128-S4.** A red the builder did not see:
+  `tests/domain/contentSamplePreview.test.js` > "custom-content sample preview > uses canonical unsaved activation paths and
+  labels their real limits": the line 11 of 11 green, the tip 0ec4cf5fe 1 failed of 11 ("Cannot read properties of null
+  (reading 'startWeekOfYear')"). Cause: U3 (a) (72efaa5fb) gives `customFounding.js :: adaptCustomTradition` `window: null`;
+  the test reaches it through `contentSampleCategoryFixtures.js :: traditionFixture`, which does not name the changed
+  module, so it sat outside the builder's governing set. Also stale, not red: `habitForkRegistry.js` row HBF-101 still says
+  the adapter seeds the week off the id. **RULED 128-S4:** 128 gets ONE more tip from a fresh builder, seated when the
+  reader's FINAL and the four LAND128 shards are in, so that one tip answers everything: this arm moved by its meaning (no
+  seeded week for a DM's rite), EVERY reader of a tradition's `window` swept for a null it cannot take (a crash in a src
+  reader is a product fault, not a test's), HBF-101 corrected. The reader goes on.
