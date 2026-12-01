@@ -221,3 +221,9 @@ THE LINE'S OWN 60 REDS, the baseline every shard run is compared with by name: t
   (no way out today; a title editor is NOT built in 127: **INBOX, for the owner's order**); the veto list completed; both
   sibling mutants killed; the rulings file completed. THE OWNER'S VETO LIST GAINS "Elder Priestess" as an office.
   READER 127's second seat is done.
+- 17:38 UTC on 2026-12-01: **THE OWNER'S ANSWER ON THE IMPORT: "A".** (The chair's question: A, today's behaviour is "everything", the public
+  version plus what the veil hides from visitors, nothing to build; B, secrets and notes too.) SETTLED: the import stays as
+  it is on master, behind the DM's own switch; nothing is built; the share screen's sentence ("Private DM content (secrets,
+  notes) is never included in an import") stands. **V-BAR, with test 5 holding the World Book and the PDF only, is the bar
+  the share-veil point is cut to**: the principle is his own words of 16:5x; the six tests are the chair's reading of them,
+  each vetoable. The share-veil list is re-cut to it (in the bar / a named limit) before that point is seated.
