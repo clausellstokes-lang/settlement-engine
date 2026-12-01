@@ -1,0 +1,12 @@
+124e-7 (c) red first: tests/domain/powerRenameTensionKeyed.test.js on e2227ae3a (the draft tip), Tue Dec  1 16:31:37 UTC 2026
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/domain/powerRenameTensionKeyed.test.js > (a) a person's tension line is not the power's > C dp-thorp-24: "Elder Council" renamed "Kisin Caan" and back: every tension byte for byte
+AssertionError: the rename back: expected [ …(2) ] to deeply equal [ …(2) ]
+- Expected
++ Received
+ FAIL  tests/domain/powerRenameTensionKeyed.test.js > (c) inside the title only, at a head too > a tension naming the power where no end's title holds it is a person's line: it stays
+AssertionError: expected 'Cy Lane answers to the Zyx Quorum; Di…' to be 'Cy Lane answers to the Elder Council;…' // Object.is equality
+Expected: "Cy Lane answers to the Elder Council; Di Moss does not. The Elder Council knows."
+Received: "Cy Lane answers to the Zyx Quorum; Di Moss does not. The Zyx Quorum knows."
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
