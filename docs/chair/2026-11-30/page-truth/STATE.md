@@ -1,3 +1,33 @@
+# PAGE-TRUTH 128: STATE (PAGE-TRUTH 3, seated 17:19 UTC on 2026-12-01 by the fourteenth chair; this section updated 17:58 UTC, `date -u`)
+
+PAGE-TRUTH 2's state at 0ec4cf5fe follows this section unchanged. The start message: the chair's record,
+`docs/chair/2026-12-01/fourteenth/prompts/START-PAGE-TRUTH-3.txt`; rulings 128-S4 (16:34 UTC) and 128-S5 (17:13 UTC).
+
+## The three reds the shards LAND128 found on 0ec4cf5fe
+- **(a) contentSamplePreview, 128-S4: DONE, CONFIRMED** (e61bafb37). The null was read in the TEST (:448), not in src.
+  The sweep of every `window` reader in src is in the commit message: no src reader throws on the null; the reachable
+  ones (sameWindowPlan, calendarLineOf, TraditionRow, the unlit PDF :103, ContentSampleReceipt) are null-safe; the rest
+  read the mirror or the lit chapter, which a DM's rite never enters. No product fault. The arm moved by its meaning
+  (`window` null): red on the tip 1 of 11, green 11 of 11, mutant (a seeded window back) 1 of 11. HBF-101 corrected by
+  the registry's rule (the row says what the site measures; kept on HBF-31's precedent): chooserTotality, the registry
+  test, styleLaw (no struck phrase added) and voiceMechanics green.
+- **(b) phoneChromeFloor.census: a ROSE, SENT TO THE CHAIR (17:50 UTC), NOT re-recorded.** `/settlements` floored
+  866 -> 867; the unit U3 (c) cc230cb6e (bisect: 39e025732 .. 5ea57831c green, cc230cb6e onward red); the site the
+  rite's motif chip `chromeFontSize(FS.nano, mobile)` in SessionMode.jsx (censusOfSource: chrome 9 -> 10, bare 0).
+  WAITING on the chair's ruling.
+- **(c) powerEconomyFreshness A5, 128-S5: DONE, CONFIRMED** (cf3f50942). The condition executed: per file, the line
+  08bbea4e7 against 0ec4cf5fe and HEAD, only customFounding.js moves (1 -> 0), the site 72efaa5fb removed. Pins
+  36 -> 35 and 47 -> 46. A5 green; mutant reds it (36 vs 35). A4 red is the line's own.
+
+## Next (UNVERIFIED until done)
+1. The slice: for every src file the branch changes (08bbea4e7..HEAD), every test importing its exports directly or
+   through one re-export; run it; the list into UNIT-PROOFS and the TIP.
+2. READER 128's FINAL (forwarded by the chair): its findings answered in the same tip. DO NOT SEND THE TIP BEFORE IT.
+3. At the tip: births C and V against 08bbea4e7 and 0ec4cf5fe; the three test files; tests/lint whole; typechecks;
+   first paint; registers by their doors, the lighting census LAST; UNIT-PROOFS' last section; `TIP? 128 <sha>`.
+
+---
+
 # PAGE-TRUTH 128: STATE (PAGE-TRUTH 2, seated 07:56 UTC on 2026-11-30; this file updated 20:57 UTC, `date -u`)
 
 The predecessor's STATE at the stop is at 82e20ba4e (`git show 82e20ba4e:docs/chair/2026-11-30/page-truth/STATE.md`): the
