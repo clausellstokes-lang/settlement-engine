@@ -427,3 +427,15 @@ share veil's bar (V-BAR, the import stays whole: "A"); the seed shown to no one 
   row `stressTypes.js` `occupation` re-keyed by hand (d441d7df5a6508b0 to bc5b61a4f2c698e8), its own commit; the succession
   hook's U1 clause deleted whole. REFUSED: the filler "…include someone here." for a town with no collaborator cast: the
   line's own no-cast wording minus the party clause, or the clause omitted; no new words.
+- 20:47 UTC on 2026-12-01: READER 127's third seat cannot push `lane/reader-127-2026-11-30`: its container began three commits behind origin
+  and its own permission check refused the merge, twice; the refusals stand. It fell into the empty-push trap once (a
+  non-fast-forward push ran the whole check; stopped after ten minutes; config and tree intact, nothing reached origin).
+  THE ROAD NAMED BY THE CHAIR: its commits go to a branch of their own, `lane/reader-127-3-2026-12-01` (no merge needed);
+  if that push is refused too, its FINAL message carries everything a builder needs.
+- 20:47 UTC on 2026-12-01: **`TIP? 124d` 4b14c3c7b (K12-S14 only); RULING K12-S16; NOT PASSED ON.** The builder's figures: the closed list of
+  copy-only name references is `connectionsMap[].from`, `.to`, `.via` and `frictionPoints[].who`; with server-built copies
+  on the 263, references naming the person after the four acts: the line 62/62/62/62, 5f510d6e7 0/0/61/0, the tip
+  62/62/62/62; references worse than the line 187 to 0; other names moved 0; 11 of 11 mutants red; births 1,800; first
+  paint +914 / +544 / +487. ITS CALL, ACCEPTED: on 2 leaves of V dp-city-143 the rule follows the RECORD (its join by name
+  renames both cards of one exact name, L2; the reference moves with them); named with L2 for the ids point. **K12-S15 is
+  not answered at this tip** (the shields by id; the limits; the three mutant holes): one more send; no reader or shard yet.
