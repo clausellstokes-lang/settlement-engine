@@ -140,8 +140,9 @@ export function applyTownRenameToAiData(aiData, oldName, newName, rewrite) {
  * by id, the edges by their ids, the no-id homes by the no-id rule. (2) Every other leaf of the copy and of `aiDailyLife` (the
  * copy's own prose) takes the record's no-id rule (`pass.sentence`; none where it is null), except a home the cascade owns
  * (`pass.home`) and a leaf that IS the old name (a name: only its own home moves it, so another entity of the person's very
- * name keeps it). The copy's NAME REFERENCES (`pass.references`, K12-S14) are no prose: there a leaf that IS the old name takes the
- * new name where `pass.referenceFollows`, and every other leaf stays as it stood. (3) The narrative server's id tokens (`⟦entity:<id>|Name⟧`, `⟦pronoun:<id>|word⟧`) are held out of both:
+ * name keeps it). The copy's NAME REFERENCES (`pass.references`, K12-S14) are no prose: where `pass.referenceFollows` (the old name
+ * was his alone), a leaf that IS the old name takes the new name, and a leaf naming him beside another party takes `pass.keyed`
+ * (K12-S17), unless the new name stands in it already; elsewhere it stays as it stood. (3) The narrative server's id tokens (`⟦entity:<id>|Name⟧`, `⟦pronoun:<id>|word⟧`) are held out of both:
  * the person's NAME token (its id in `pass.ids`) takes the rule of a text keyed to the person (`pass.keyed`), every other token
  * comes back as it stood. Returns the same blob where nothing moved; never mutates `aiData`.
  * @param {any} aiData @param {string} oldName @param {string} newName
@@ -169,7 +170,10 @@ export function applyPersonRenameToAiData(aiData, oldName, newName, pass) {
   /** one string leaf of the copy (null: no string) @param {unknown} v @param {string} path @param {boolean} target @returns {string | null} */
   const leaf = (v, path, target) => {
     if (typeof v !== 'string') return null;
-    if (target && references.has(path)) return referenceFollows && v.trim() === oldName ? newName : v; // a name, never a sentence
+    // a NAME REFERENCE (K12-S14, K12-S17): where the old name was his alone, the bare name moves whole, and any other text there (a
+    // party beside him) by the rule of a text that says whom it means; never where a new name that holds the old one stands in it
+    // already (a put-back meeting a leaf the drop left: the bracket would be written twice)
+    if (target && references.has(path)) return !referenceFollows ? v : v.trim() === oldName ? newName : keyed && !(newName.includes(oldName) && v.includes(newName)) ? String(keyed(v)) : v;
     return v.trim() === oldName || (target && home(path)) || !sentence ? v : String(sentence(v));
   };
   /** the copy's own prose: the no-id rule where the cascade owns no home @param {unknown} v @param {string} path @param {boolean} target @returns {unknown} */

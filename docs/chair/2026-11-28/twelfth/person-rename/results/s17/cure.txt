@@ -1,0 +1,11 @@
+# K12-S17 at the cure, 23:54 UTC 2026-12-02
+## the near files
+      Tests  63 passed (63)
+exit=0
+## tests/store/personRenameAiCopyServerBar.test.js
+      Tests  8 passed (8)
+exit=0
+## tests/store/personRenameAiCopyBar.test.js
+      Tests  6 passed (6)
+exit=0
+## the exhaustive probe at the cure beside the line: results/s17/probe/analysis-cure.json
