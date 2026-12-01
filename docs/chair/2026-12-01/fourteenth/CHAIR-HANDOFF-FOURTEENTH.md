@@ -583,3 +583,23 @@ finding outside the leak; pull request #74.
   people, 325 leaves; the line 304) and filed as INBOX-LINE-UNDO-AI-COPY.md, not built; 17 of 17 mutants red (R9, R15,
   R19 among them); births 1,800 of 1,800; first paint +914 / +551 / +542; `tests/lint` the line's four. PASSED to a fresh
   READER 124d (`prompts/START-READER-124D-5.txt`, Opus max, on a branch of its own) and four Sonnet shards LAND124D4.
+- 22:45 UTC on 2026-12-01: READER 124d's fifth seat is session_019yED1RxwjRaW6sMxMYCJDV (`lane/reader-124d-5-2026-12-01`); shards LAND124D4 1
+  to 4: session_019yED1S3SrPJ6iZaNsD6eYV, session_019yED1QN5ENZXiDzbiwzFTe, session_019yED1Rod9JQDt7dKY2J8Vx,
+  session_019yED1RdNzoN6mRtLxFpWqC (seated 22:43).
+- 22:45 UTC on 2026-12-01: **THE STOP RULE FIRED ON 127 (READER 127's fourth seat, twelve minutes in, by execution on 61c58ed56). RULING
+  127-33: THE MINT-INTO-`role` DESIGN IS DROPPED.** `src/domain/regenerationPreservation.js :: chooseSlot` seats a kept
+  person in a people reroll by the PRINTED role (`normalize(keeper.role) === normalize(npc.role)`): V dp-village-126's
+  DM-edited Eadgyth Klein ("Elder Priestess") misses the office's own slot on 2 of 5 reroll seeds and the town holds two
+  holders of one office (a man "Elder Priest" in the slot, she in another house's); with the mint off, one. It cuts both
+  ways. The builder's executed twin had no reroll arm. **THE CHAIR'S ERROR, OWNED: 127-25 (17:40) chose to store her form
+  in `role`, a string that rules read by its words; four readings found such a rule each; the design cost two rounds.**
+  **THE DESIGN NOW:** `role` and its two tie copies are stored as the BASE word exactly as on the line (the mint at
+  `castPowers.js` removed; the hand-over sites and the representatives test back to the line's), so every rule reads what
+  it read at the line BY CONSTRUCTION (proved as a measurement: every stored role leaf on C, V and the soak equals the
+  line's; the reroll case equals the line's); her form is derived AT PRINT through ONE door, a pure function of the card,
+  from her STORED TITLE (127-15's minted titles), never from `gender`; every printer of an office calls it; the arm is
+  exhaustive over every woman holder and every surface. A missed printer prints the base word: a cosmetic fault, never a
+  rule misfiring. Births against the line fall by the 8 villages (to 1,107, the builder states the exact figure); a saved
+  town prints one consistent pair; the hand-over limit goes. First paint signed up to +1,500 raw. The fourth reader's
+  remaining effort is turned to the PRINTER CENSUS and the deciding-reads census the builder needs. The shards LAND127E
+  on 61c58ed56 finish as a baseline. A fifth reading judges the next tip.
