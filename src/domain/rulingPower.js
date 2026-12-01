@@ -35,7 +35,7 @@
 
 import { factionArchetype, FACTION_ARCHETYPES } from './factionArchetypes.js';
 import { boughtHallOldNameOfCriminalRow } from '../data/boughtHallNames.js';
-import { roleHandedTo } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-31 F4): a role passes from its key in the receiver's form
+import { roleHandedTo } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-31 F4, 127-32): a role passes as its bare key
 // ⚠ THE DENSITY LAW'S OWN GATE, NOT A SECOND DIAL. `rollsRegisterVii` reads the version
 // a world was BORN under, so a save, a load, a same-seed regen and an undo all replay the
 // law the world was born under (densityLaw.js property 3). It costs this module nothing at
@@ -738,8 +738,8 @@ export function transferRulingPower(settlement, newPowerName, opts = {}) {
   const office = worn.length && worn[0].title && worn[0].role !== worn[0].title ? worn[0].role : null;
   const npcs = cards && hat ? cards.map(n => (worn.includes(n)
     ? { ...n, ...(n.title ? { role: n.title } : {}), memberships: (n.memberships || []).filter(m => m?.power !== fromGovernment) }
-    // 127-31 (F4): the office passes from its KEY in the HEIR's form, by the heir's own stored title (never the giver's form)
-    : n === heir && !first(n, fromGovernment) ? { ...n, ...(office ? { role: roleHandedTo(office, n) } : {}), memberships: [...(n.memberships || []), { ...hat }] } : n)) : null;
+    // 127-31 (F4), 127-32: the office passes as its bare KEY (never the giver's form)
+    : n === heir && !first(n, fromGovernment) ? { ...n, ...(office ? { role: roleHandedTo(office) } : {}), memberships: [...(n.memberships || []), { ...hat }] } : n)) : null;
 
   return {
     settlement: {

@@ -72,7 +72,7 @@ export default function SuccessorPrompt() {
       target: npc.id || npc.name,
       fields: {
         institutionId,
-        role: roleHandedTo(pending.outgoingRole, npc) || 'replacement', // CULTURE-TRUE 127 (127-31 F4): the key, in the successor's own form
+        role: roleHandedTo(pending.outgoingRole) || 'replacement', // CULTURE-TRUE 127 (127-31 F4, 127-32): the bare key
         quality: 'competent',          // sensible default — user can adjust
         causeOverride: 'world_event',  // the vacuum-filling is the world's doing
         description: `${npc.name} succeeds ${pending.outgoingNpcName}.`,
@@ -89,10 +89,10 @@ export default function SuccessorPrompt() {
   function pickNew() {
     stageComposerIntent({
       type: 'ADD_NPC',
-      target: pending.outgoingRole ? `New ${roleHandedTo(pending.outgoingRole, null)}` : 'New Appointee', // 127-31 (F4): the key
+      target: pending.outgoingRole ? `New ${roleHandedTo(pending.outgoingRole)}` : 'New Appointee', // 127-31 (F4): the key
       fields: {
         importance: 'key',
-        role: roleHandedTo(pending.outgoingRole, null) || '', // CULTURE-TRUE 127 (127-31 F4): a new card holds no title: the key
+        role: roleHandedTo(pending.outgoingRole) || '', // CULTURE-TRUE 127 (127-31 F4, 127-32): the bare key
         institutionId,               // buildEvent maps this to linkedInstitutionIds
         causeOverride: 'world_event',
         description: `A new figure rises to fill the vacuum left by ${pending.outgoingNpcName}.`,

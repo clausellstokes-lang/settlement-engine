@@ -1,11 +1,13 @@
 /**
  * roleHandOver127.test.js — CULTURE-TRUE 127 (the fourteenth chair's ruling 127-31, READER 127's FINAL 3 F4): A ROLE THAT PASSES
- * FROM ONE HOLDER TO ANOTHER IS WRITTEN FROM ITS KEY IN THE RECEIVER'S FORM. 127-25 mints a woman holder's office in her form
+ * FROM ONE HOLDER TO ANOTHER IS WRITTEN AS THE OFFICE'S BARE KEY (127-32: no forms table in first paint). 127-25 mints a woman holder's office in her form
  * ("Elder Priestess"); the three sites that hand a role on wrote the giver's word as it stood, so a kept transfer wrote "Elder
  * Priestess" to a man (the reader's plant: "Connection: Elder Priestess Meinhard Richter, the archdruid"), which the line never
  * could. The sites, read whole (no other writes a person's role from another person's): `rulingPower.js :: transferRulingPower`
  * (a kept form's heir), `worldPulse/successorNpc.js` (a pulse successor), `components/settlement/SuccessorPrompt.jsx` (the DM's
- * successor prompt); each reads `officeHolderForms.js :: roleHandedTo`. RED at f2fb42396 (the plant's heir "Elder Priestess").
+ * successor prompt); each reads `officeHolderForms.js :: roleHandedTo`. Both directions: from a woman to a man, RED at f2fb42396
+ * (the plant's heir "Elder Priestess"); from a man to a woman, the key "Elder Priest" (RED at ff102547a, which wrote the receiver's
+ * form; 127-32 rules the key, and names the woman receiver's base office in the limits).
  */
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, test } from 'vitest';
@@ -36,31 +38,29 @@ const heirAfter = (/** @type {any} */ t) => {
   return (settlement.npcs || []).find((/** @type {any} */ n) => n.name === 'Meinhard Richter');
 };
 
-describe('127-31 F4: a role handed on is its key, in the receiver\'s form', () => {
-  test('the plant: a kept transfer hands her office to a MAN as "Elder Priest", never her form', () => {
+describe('127-31 F4 / 127-32: a role handed on is the office\'s bare key', () => {
+  test('from a woman to a MAN: the plant\'s kept transfer hands her office as "Elder Priest", never her form', () => {
     const giver = born.npcs.find((/** @type {any} */ n) => n.name === 'Eadgyth Klein');
     expect(giver?.role, 'anti-vacuity: the giver holds the minted form').toBe('Elder Priestess');
     const heir = heirAfter(planted());
     expect(heir?.title, 'anti-vacuity: the heir, a man of another face').toBe('the archdruid');
     expect(heir?.role).toBe('Elder Priest');
   });
-  test('a WOMAN heir whose stored title is a minted woman\'s form takes the office in her own form', () => {
-    const heir = heirAfter(planted((n) => ({ ...n, gender: 'female', title: 'the priestess', role: 'the priestess', institution: { ...n.institution, title: 'the priest' } })));
-    expect(heir?.role).toBe('Elder Priestess');
+  test('from a man to a WOMAN: the key "Elder Priest" (her base office beside her own title: NAMED in the limits, 127-32)', () => {
+    const t = planted((n) => ({ ...n, gender: 'female', title: 'the priestess', role: 'the priestess', institution: { ...n.institution, title: 'the priest' } }));
+    t.npcs = t.npcs.map((/** @type {any} */ n) => (n.name === 'Eadgyth Klein' ? { ...n, gender: 'male', title: 'the priest', role: 'Elder Priest' } : n));
+    expect(heirAfter(t)?.role).toBe('Elder Priest');
   });
-  test('a pulse successor holds no title: the key (an office form its office, a 127 title form its face; an older form as before)', () => {
+  test('a pulse successor takes the office\'s key; a title-role passes as written (the pulse waits: NAMED in the limits, 127-32)', () => {
     expect(successorNpc({ role: 'Elder Priestess', institution: { title: 'the priest' } }).role).toBe('Elder Priest');
-    expect(successorNpc({ role: 'the priestess', institution: { title: 'the priest' } }).role).toBe('the priest');
-    expect(successorNpc({ role: 'the senior priestess', institution: { title: 'the dean' } }).role).toBe('the dean');
+    expect(successorNpc({ role: 'Elder Priest' }).role).toBe('Elder Priest');
     expect(successorNpc({ role: 'the lady', institution: { title: 'the lord' } }).role).toBe('the lady');
     expect(successorNpc({ role: 'Lord Mayor' }).role).toBe('Lord Mayor');
   });
   test('the DM\'s successor prompt reads the same door (both its staged roles and its new card\'s name)', () => {
     const src = readFileSync('src/components/settlement/SuccessorPrompt.jsx', 'utf8');
-    // every role the prompt STAGES for a receiver goes through the door; the prompt's own line naming the outgoing person prints
-    // HER stored word beside her name (no hand-over)
-    expect(src.match(/role:\s*roleHandedTo\(pending\.outgoingRole,/g)?.length, 'both staged roles through the door').toBe(2);
+    expect(src.match(/role:\s*roleHandedTo\(pending\.outgoingRole\)/g)?.length, 'both staged roles through the door').toBe(2);
     expect(src.match(/role:\s*pending\.outgoingRole/g), 'no staged role as the giver wrote it').toBe(null);
-    expect(src, 'the new card\'s name through the door').toMatch(/`New \$\{roleHandedTo\(pending\.outgoingRole, null\)\}`/);
+    expect(src, 'the new card\'s name through the door').toMatch(/`New \$\{roleHandedTo\(pending\.outgoingRole\)\}`/);
   });
 });
