@@ -203,8 +203,8 @@ describe('The exact-seed forge is removed (point 129), and with it its refusal s
   });
 
   test('the refusal register keys no exact-seed surface', () => {
-    expect(Object.keys(REFUSAL_SURFACES)).not.toContain('SEED_FIELD');
-    expect(Object.values(REFUSAL_SURFACES)).not.toContain('seedField');
+    expect(Object.keys(REFUSAL_SURFACES)).not.toContain('SEED_FIELD');  // anchored: the register is read: its live keys are asserted present below
+    expect(Object.values(REFUSAL_SURFACES)).not.toContain('seedField');  // anchored: the register is read: its live keys are asserted present below
     // anchored: the register is read (its live keys are present).
     expect(Object.keys(REFUSAL_SURFACES)).toContain('HOME_HERO');
   });

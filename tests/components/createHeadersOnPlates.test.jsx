@@ -151,7 +151,7 @@ describe('the configuration before generation: no bare text on the painting', ()
       expect(visited, `the render never drew "${must}"`).toContain(must);
     }
     // Point 129 (2026-12-01): the exact-seed card is removed, so its header is not drawn.
-    expect(visited, 'the removed exact-seed card is drawn').not.toContain('Exact seed');
+    expect(visited, 'the removed exact-seed card is drawn').not.toContain('Exact seed');  // anchored: the walk is proven to visit the named headers just above
     expect(visited.length, 'the walk visited too few text nodes to mean anything').toBeGreaterThanOrEqual(60);
     expect(bare, 'text stands bare on the painted page').toEqual([]);
   });
