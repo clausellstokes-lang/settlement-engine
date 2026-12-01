@@ -165,3 +165,14 @@ THE LINE'S OWN 60 REDS, the baseline every shard run is compared with by name: t
   jobs are IN PROGRESS there (on 97e89c14e they had failed within a minute, at the install).
   CULTURE-TITLES 3 seated 17:07 UTC: session_019yED1PXzzGNQ7A8TVnHgab (Opus, high).
   CORRECTED: the entry above opens "124e's push noted": those three words are a slip of the chair's and mean nothing.
+- 17:10 UTC on 2026-12-01: **A STOPPER ON 127 (READER 127, second seat, its own runs at 1ef21e695): 127-22 IS NOT FINISHED, AND IT FOUND THE
+  CAUSES. RULING 127-24, sent to CULTURE-TITLES 3.** presumptionClasses: ONE span re-hashed (the scanner reads from a
+  backtick in `governanceNarrative.js :: buildGovernanceLabels`' JSDoc into the code; 127-18's edit moved the hash: stale
+  `office 8fa89dc0e712482f`, new `557f43187b373379`): RE-KEYED, out by the door and in by hand with the old row's class,
+  one commit with the hash table, after showing the printed words unchanged. writerReach, the walker's own measure over
+  12,726 identities: the line 0, e0b8bb8fa 1, the tip 2: `input on supplyShipments` (`sovereign.js` reads a RegExp match's
+  `.input`, cc71a3d83): the SOURCE is cured, no register moves; `gender on npcs` (`officeFormOf -> honorificSexOf`, 127-21's
+  f7e06ce61): **A BREACH OF 127-14 AND 127-15** (the sex is read from the stored title only; a players' card carries no
+  `gender`): red first on a public card of a woman holder in all three lines, then `officeFormOf` reads the stored title;
+  the "no reader passes a gender" guard widened until it is red on f7e06ce61. The landing fixture and the lighting census
+  are green at the tip (the reader's runs).
