@@ -1,4 +1,4 @@
-# PAGE-TRUTH 128: STATE (PAGE-TRUTH 3, seated 17:19 UTC on 2026-12-01 by the fourteenth chair; this section updated 20:42 UTC, `date -u`)
+# PAGE-TRUTH 128: STATE (PAGE-TRUTH 3, seated 17:19 UTC on 2026-12-01 by the fourteenth chair; this section updated 23:41 UTC, `date -u`)
 
 PAGE-TRUTH 2's state at 0ec4cf5fe follows this section unchanged. The start message: the chair's record,
 `docs/chair/2026-12-01/fourteenth/prompts/START-PAGE-TRUTH-3.txt`; rulings 128-S4 (16:34 UTC) and 128-S5 (17:13 UTC).
@@ -35,14 +35,27 @@ First paint −224 B raw against the line (gzip −15, Brotli +85), under +300 B
 green, its mutant red (CONFIRMED). SENT TO THE CHAIR (with F5, before 89a265c19 was committed; its hour not taken): F7's sentence for the card (the owner's veto) and F5's one
 presumedThings re-key (d441d7df5a6508b0 -> bc5b61a4f2c698e8) for signing; the walker is red 2 of 43 until it lands.
 
-## Running (since 20:41 UTC)
-The births and pages at e17a14ef3 (C and V, all parts, PT_PROBE "are each gathering support"), into the scratch `m-tip4`.
+## 128-S8 and 128-S9 (read here 23:19 and 23:34 UTC): DONE, CONFIRMED
+No-cast occupation: the collaborator sentence omitted (15 of 21 births: C 8, V 7), f2935e0b4; the no-dangling arm and its
+empty-holder mutant, a8f847e07; F7's sentence as accepted, ea18c6003; the presumedThings row re-keyed as signed
+(d441d7df5a6508b0 -> 0304460ac44fd46a), f8b74ebed. The walker 43 of 43.
+
+## Measured (CONFIRMED)
+- measure/tip4 (e17a14ef3, all parts, probe): the succession clause at most twice on any page, in 69 towns, equal town for
+  town to the line (measure/line4, which reproduces measure/line on every hash): the line's own.
+- measure/tip6-births (f2935e0b4): against 0ec4cf5fe 70 births (C 40, V 30) = 49 succession + 21 occupied (F5), all inside
+  U1's towns; against the line the same 636 towns as 0ec4cf5fe.
+- First paint at 46466b520: −190 B raw against the line (gzip −51, Brotli +137).
+- F3/F5's slice (407 files) and tests/lint whole at ccaa30cb7: the line's reds only, after the scratch directory was moved
+  out and three negatives anchored (46466b520).
+
+## Running (since about 23:40 UTC)
+The tip's literal slice (every test importing a changed src file directly or through one re-export: 1,023 files,
+`governing/pt3-slice/SLICE-tip.txt`).
 
 ## Next (UNVERIFIED until done)
-1. The chair's answers on F7 and the re-key: apply each by its door.
-2. The line's owner pages with the same probe (the succession clause's count there), then the slices of F3 and F5's files,
-   tests/lint whole, the typechecks, first paint from fresh builds, the registers by their doors (presumedThings signed; the
-   lighting census LAST), UNIT-PROOFS' last section, then ONE `TIP? 128 <sha>` (F9 and the quotes' knock-on in its limits).
+tests/lint whole at the tip; first paint rebuilt at the tip; the lighting census by its door, LAST; UNIT-PROOFS' last rows;
+ONE `TIP? 128 <sha>`.
 
 ---
 
