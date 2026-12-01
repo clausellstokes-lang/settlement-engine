@@ -57,5 +57,78 @@ party", "approached the party seeking". The bundles were last built 2026-11-19 a
 T alike (the same 8 failures): the line's own state. U1 reaches the edge surfaces only at the bundle rebuild.
 
 ## Pending (UNVERIFIED until run)
-Q1's diff; the second-person arrival class sized on the corpus; Q3 on the rendered pages; registers by their doors; the
-builds; a unit archive rebuilt; the mutants' verdicts.
+Q1's diff; the arrival class re-sized on the whole corpus; Q3 on the rendered pages; the builds.
+
+## N7. 128b's 26 lines read in their rendered places (CONFIRMED; tools/probes/p128b, on T)
+On a born town holding all four responding powers (Uaymtzal, a city), each seed's event answered by
+`generateFactionResponses` and printed where the product prints it: the composer's preview ("Hook seed: …") and the PDF's
+Timeline ("Hook: …"). The 12 tradition hooks on the owner's Plot Hooks tab of the lit twin, every variant of each of the six
+pools. All 26 read as grammatical facts of the town; none places the party; none dangles. One clause read cold is awkward and
+was so before 128b: T10 "…the first free keeping stirs up who collaborated and who resisted." (it now ends the sentence).
+
+## N8. A 15th seed of the same class, missed by the walker and by 128b (CONFIRMED, rendered)
+`src/domain/events/factionResponses.js :: respondAsMerchantGuild`, DEPLETE_RESOURCE: "Two guild houses are now openly bidding
+for any party willing to source a substitute supply." It prints in the same two places as F1–F14 (rendered on T). The
+walker's PARTY_RE matches "a party could|may", never "any party willing", so the OWED census (28) never held it. Softer, by
+the same rule: "A retired captain reaches out, claiming someone inside the watch enabled the attack." (reaches out to whom).
+
+## N9. The second-person arrival class: the walker sees one line of it (CONFIRMED on the corpus pages)
+The walker's one OWED arrival line ("…sees your group, and is gone.", narrativeData.js STRESS_DESCS) is caught only by the
+words "your group". Its own header rule ("a line of the town says what happens there, never who arrives") reaches its
+siblings, which it cannot see. On the whole base corpus (1,800 towns; the lines are the same on T, Q1): a STRICT second-person
+sentence of arrival or visit (the reader reaching, entering, passing, coming again; "How they deal" manner lines excluded)
+prints in 519 towns (C 282 = 31.3%, V 237 = 26.3%), on BOTH the owner's page and the players' page (Overview, Defense); with
+the manner lines, 921. The same order as the U1 defect itself (the pilot: 31.4% C, 36.0% V). Examples (first 1,421 towns),
+e.g. "Come to {town} by the road and you come in by a gate, where someone
+sees you come." (110 towns, Defense), "The first person you meet on the road into {town} wants to know your business…" (80),
+"{town} has no one thing to look at as you come in…" (66, Overview), "You come into {town} along the riverbank…" (16),
+"More army carts pass through {town} every time you come…" (18), "In {town} you see thin faces at every door, and more of them
+each time you pass through." (15). Sources: narrativeData.js ARRIVAL_SCENES, arrivalProse.js, the DS-DEF and DS-STR prose
+leaves. A class for the chair to rule (read-aloud second person), not a cure inside 128.
+
+## N10. Mutants (CONFIRMED; tools/rd-mutants.py, rd-mutants.json, in a scratch archive of T, every file restored and compared)
+27 mutants of the new rules: 25 KILLED by the branch's own tests, 2 SURVIVE:
+- M13b: the compromised_presents_professional mode left unguarded (`presentationOnce(…, null)`): U4's three births never
+  draw that mode, so 6 of 6 pass. One of U4's three guarded modes is unpinned.
+- M18: every field of a DM's rite handed to the PDF document (`...c` in `generateSettlementPDF.js :: customRitesForPrint`):
+  no branch test plants an unauthored field. My probe's planted-field arm kills it (1 failed, tools/probes/u5pdf).
+
+## N11. The registers by their doors (CONFIRMED)
+`node scripts/wiring-census.mjs --check` exit 0 and `node scripts/check-observed-shape-readers.mjs` exit 0 on T. The 14
+register walkers on T: 432 of 432 (entropyRootCensus, mutationCoverageManifest, negativeAssertionAnchor, observedShape
+Baseline/Readers/Sentinel, partyPlacingLines, presumedThings, presumptionClasses, proseDrawnAnchors, proseEntryContradiction,
+proseNumerics, proseWiringCensus, sovereigntyLightingContract). The hand re-keyed rows, at both ends: on B the same walkers
+(less partyPlacingLines) 415 of 415 that ran; presumedThings' worker was killed by the box's memory limit (my load, not the
+test), re-run alone: 43 of 43. So every hand re-keyed row holds at both ends (the old row on the old line, the new on the new).
+`createPRNG(` sites: B 36 in src/domain, 47 in src; T 35 and 46 (the one customFounding site).
+The merge 39e025732 equals `git merge-tree` of its parents except the two conflicted registers, each the line's side exactly.
+
+## N12. 128-S1's departure in form (CONFIRMED)
+The union of UNIT-PROOFS' three lists equals the WIP 82e20ba4e's 16 non-record paths. U4's archive rebuilt (b340f50a0 + its
+four files): red first 3 of 6 (dp-town-27, -32, -69), green 9 of 9 with dealingLines.test, the mutant 3 of 6. The stored golden
+rows reproduce the builder's table on all four corpora (tip = U1 ∪ U4, U2 0, 0 unexplained); my own x46 rows on b340f50a0 and
+on the U4 archive equal the stored rows 60 of 60 each, and U4 alone moves the same four.
+
+## N13. U3 (b) and U5 hold only in a CANON export (CONFIRMED; tools/probes/u3phase, on T)
+The real exporter on unlit C dp-city-4 with one rite of the DM's, every variant of `src/pdf/variants.js` × both phases: a
+Traditions chapter prints for `canon_dossier`/canon and `campaign_state`/canon only (1 each); every DRAFT export (4 variants)
+and `draft_brief`/`timeline_packet` in canon print none (the variants' `traditions: 'if-canon'` gate). So a DM's town in draft
+shows the rites on its tab and its session sheet, and its PDF prints none; a frozen card of a draft save likewise. The claim
+("the PDF of an unlit town prints only the DM's rites") holds for canon exports; its test passes `phase: 'canon'` and says so.
+
+## N14. The library a frozen PDF reads is this browser's (CONFIRMED by reading)
+`src/store/customContentSlice.js` keeps the library in owner-scoped localStorage with an asynchronous cloud hydration; the
+free tier's view is read-only (`ReadOnlyCustomContentList.jsx`: "no command writer"), so a lapsed DM cannot edit or delete a
+rite in the product, but the frozen export prints whatever library this browser holds at the click (none until it has
+loaded). Whether a DM who still holds a frozen save can ever change the library in the product (a paid tier with a save
+over its cap) is UNVERIFIED here; where it can, the next frozen PDF follows the change (N5).
+
+## N15. The cost (CONFIRMED; tools/rd-build.sh, rd-first-paint.cjs, a fresh `npm run build` on B and on T)
+First paint (the entry and every modulepreload of index.html): raw 1,211,785 → 1,211,561 (−224 B); gzip -9 386,830 → 386,815
+(−15 B); Brotli 11 324,619 → 324,704 (+85 B): the builder's figures exactly, under the signed +300 B raw. The workers:
+generation.worker 2,752,903 → 2,752,938 (+35 B); advanceInterval.worker 3,011,730 → 3,011,827 (+97 B); pdfRender.worker
+3,158,491 → 3,158,332 (−159 B); customContentPreview.worker 2,943,814 → 2,943,734 (−80 B) (the builder named the first only).
+Lazy chunks: SessionMode +1,226; customCategoryDefs a new chunk of 1,114 (CompendiumPanel −914); SettlementPDF +422;
+engine +306; generateSettlementPDF +280; SettlementsPanel +187; engine-core +142; data-lazy −667; data −372. All assets
++1,590 B. `VERIFY_DIST=1` tests/build: 13 red on B and on T, the same 13 by name (the line's: bundle replay and service parity,
+the worker ceiling, the four first-paint budgets).

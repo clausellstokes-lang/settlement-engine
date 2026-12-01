@@ -1,4 +1,4 @@
-# READER 128 (PAGE TRUTH): STATE (this file written 16:55 UTC on 2026-12-01, `date -u`)
+# READER 128 (PAGE TRUTH): STATE (this file written 17:57 UTC on 2026-12-01, `date -u`)
 
 Seat: the independent reader of point 128, fourteenth chair (session_019yED1NvWK6am5kNmc2radA). Opus at max. Judges
 `lane/page-truth-128-2026-11-30` at EXACTLY 0ec4cf5fe99aa9db31895f45856bb3ca79d8aab7 against the line
@@ -15,9 +15,13 @@ archive of the tip `../mut` for mutants; node_modules linked; `npx husky` in eac
 - U5 bag under wide plants; U3 surfaces base against tip; the real exporter's PDF probe; U4 under a people reroll.
 
 ## Running
-- The base run (1,800 births) on 08bbea4e7; then the tip run on 0ec4cf5fe; then tools/rd-diff.mjs (every moved leaf and line).
-- 27 mutants in ../mut (tools/rd-mutants.py, rd-mutants.json).
+- The tip run (1,800 births) on 0ec4cf5fe: shard 0 since 17:28, shards 1 and 2 since 17:57; then tools/rd-diff.mjs (every
+  moved leaf and line), rd-u4.mjs, rd-u2.mjs, and the U1 spans read on the tip's pages.
+
+## Done since the first push (CONFIRMED; NOTES.md N7–N15)
+The base run whole (1,800 = the builder's line run on every hash); 128b rendered in place; the 15th seed; the arrival class
+sized (519 towns); 27 mutants (25 killed); the registers by their doors at both ends; U4's archive rebuilt and its x46 rows;
+the canon-only limit; the builds on both trees (the builder's figures exactly).
 
 ## Next
-Q1 diff; Q2 rendered words (U1 spans from the pages; 128b in campaign time); Q3 on the rendered pages; registers by their
-doors; npm run build on both; one unit archive rebuilt (Q8); the FINAL.
+Q1's diff; Q3 and Q4 on the corpus; the FINAL (FINAL-READER-128.md is a draft until then); the report to the chair.

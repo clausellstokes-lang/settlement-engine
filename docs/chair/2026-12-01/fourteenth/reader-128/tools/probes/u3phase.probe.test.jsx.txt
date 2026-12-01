@@ -1,0 +1,46 @@
+/**
+ * @vitest-environment jsdom
+ *
+ * READER 128 probe (2026-12-01), U3 (b) / U5 by PHASE and VARIANT: the real exporter on an unlit town with the DM's rites,
+ * for every variant (variants.js) and both phases; does a Traditions chapter print? Readings to RD_PROBE_OUT.
+ */
+import { beforeAll, afterAll, describe, expect, it, vi } from 'vitest';
+import { appendFileSync } from 'node:fs';
+const say = (...a) => appendFileSync(process.env.RD_PROBE_OUT || '/tmp/rd-probe.out', `${a.join('\t')}\n`);
+const renderedElements = [];
+vi.mock('@react-pdf/renderer', async (importOriginal) => {
+  const actual = await importOriginal();
+  return { ...actual, pdf: (element) => { renderedElements.push(element); return { toBlob: async () => new Blob(['%PDF-'], { type: 'application/pdf' }) }; } };
+});
+const origCreate = globalThis.URL.createObjectURL; const origRevoke = globalThis.URL.revokeObjectURL;
+beforeAll(() => { globalThis.URL.createObjectURL = () => 'blob:pdf'; globalThis.URL.revokeObjectURL = () => {}; });
+afterAll(() => { globalThis.URL.createObjectURL = origCreate; globalThis.URL.revokeObjectURL = origRevoke; });
+function elementsOf(node, type, out = []) {
+  if (node == null || typeof node !== 'object') return out;
+  if (Array.isArray(node)) { for (const n of node) elementsOf(n, type, out); return out; }
+  if (node.type === type) out.push(node);
+  return elementsOf(node.props?.children, type, out);
+}
+const LIB = [{ id: 'lantern-night', name: 'Lantern Night', motifElement: 'harvest', motifAct: 'feast' }];
+describe('READER 128 U3 (b) by phase and variant', () => {
+  it('unlit dp-city-4 with the DM\'s rite', async () => {
+    const pipe = await import('../../../../../../../src/generators/generateSettlementPipeline.js');
+    const dens = await import('../../../../../../../src/domain/density/densityCreateBoundary.js');
+    await dens.loadGenerationLawPayloads();
+    const { generateSettlementPDF } = await import('../../../../../../../src/utils/generateSettlementPDF.js');
+    const { SettlementPDF } = await import('../../../../../../../src/pdf/SettlementPDF.jsx');
+    const { Traditions } = await import('../../../../../../../src/pdf/sections/Traditions.jsx');
+    const { PDF_VARIANTS } = await import('../../../../../../../src/pdf/variants.js');
+    const town = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'city' }), null, { seed: 'dp-city-4', customContent: {} });
+    for (const variant of Object.keys(PDF_VARIANTS)) {
+      for (const phase of ['draft', 'canon']) {
+        renderedElements.length = 0;
+        await generateSettlementPDF(town, { phase, variant, customTraditions: LIB });
+        const doc = renderedElements[0];
+        const n = elementsOf(SettlementPDF(doc.props), Traditions).length;
+        say(variant, phase, `Traditions chapters: ${n}`);
+      }
+    }
+    expect(true).toBe(true);
+  }, 300_000);
+});

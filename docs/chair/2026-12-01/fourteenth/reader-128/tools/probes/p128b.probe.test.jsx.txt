@@ -1,0 +1,113 @@
+/** @vitest-environment jsdom */
+/**
+ * READER 128 probe (2026-12-01): 128b's 26 lines, each READ IN ITS RENDERED PLACE, on a town in campaign time.
+ *   - THE FACTION SEEDS: a born town holding all four responding powers (merchant, temple, watch, thieves); each seed's
+ *     event (the composer's own event shape) answered by `generateFactionResponses` on that town, then printed where the
+ *     product prints it: the event composer's preview (`PreviewPanel`, "Hook seed: …") and the PDF's Timeline chapter
+ *     ("Hook: …"), its entry as the apply path stores it. The 15th seed (DEPLETE_RESOURCE) is printed too.
+ *   - THE TRADITION HOOKS: the town lit (its founding mirror), each mirror record given one of the six conditions a
+ *     campaign year raises (failure, cancelled, triumph, suppressed, restored, adopted), ids varied until every variant
+ *     of each pool prints, read on the owner's Plot Hooks tab (`PlotHooksTab`).
+ * Each printed line goes to RD_PROBE_OUT as `<place>\t<key>\t<text>`. Run identically on the base and the tip.
+ */
+import { afterEach, describe, it, expect, vi } from 'vitest';
+import { appendFileSync } from 'node:fs';
+import { render, cleanup } from '@testing-library/react';
+
+const say = (...a) => appendFileSync(process.env.RD_PROBE_OUT || '/tmp/rd-probe.out', `${a.join('\t')}\n`);
+const state = { customContent: { traditions: [] } };
+vi.mock('../../../../../../../src/store/index.js', () => {
+  const useStore = (sel) => sel(state);
+  useStore.getState = () => state; useStore.subscribe = () => () => {};
+  return { useStore, default: useStore };
+});
+vi.mock('../../../../../../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false }));
+vi.mock('../../../../../../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+window.matchMedia = Object.assign(vi.fn((q) => ({ media: q, matches: false, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {} })));
+
+const pipe = await import('../../../../../../../src/generators/generateSettlementPipeline.js');
+const dens = await import('../../../../../../../src/domain/density/densityCreateBoundary.js');
+const { generateFactionResponses } = await import('../../../../../../../src/domain/events/factionResponses.js');
+const { PreviewPanel } = await import('../../../../../../../src/components/settlement/eventComposer/PreviewPanel.jsx');
+const { Timeline } = await import('../../../../../../../src/pdf/sections/Timeline.jsx');
+const { default: PlotHooksTab } = await import('../../../../../../../src/components/new/tabs/PlotHooksTab.jsx');
+const { deriveFoundingTraditions } = await import('../../../../../../../src/domain/traditions/genesis.js');
+const { traditionHook } = await import('../../../../../../../src/domain/traditions/prose.js');
+const { TRAD_HOOKS } = await import('../../../../../../../src/data/traditionProse.js');
+await dens.loadGenerationLawPayloads();
+afterEach(cleanup);
+
+function collectText(node, out = []) {
+  if (node == null || typeof node === 'boolean') return out;
+  if (typeof node === 'string' || typeof node === 'number') { out.push(String(node)); return out; }
+  if (Array.isArray(node)) { for (const n of node) collectText(n, out); return out; }
+  if (typeof node === 'object') { if (typeof node.type === 'function') return collectText(node.type(node.props), out); return collectText(node.props?.children, out); }
+  return out;
+}
+const EVENTS = [
+  ['F1 merchant · a market damaged', { type: 'DAMAGE_INSTITUTION', targetId: 'institution.market_square' }],
+  ['F2/F4/F11 temple, watch, thieves · a granary damaged', { type: 'DAMAGE_INSTITUTION', targetId: 'institution.granary' }],
+  ['F3/F5 temple, watch · corruption exposed', { type: 'EXPOSE_CORRUPTION', targetId: 'faction.watch' }],
+  ['F6/F13 watch, thieves · a leader killed', { type: 'KILL_LEADER', targetId: 'npc.leader', payload: { importance: 'pillar' } }],
+  ['F7/F14 watch, thieves · a refugee wave', { type: 'REFUGEE_WAVE', targetId: 'settlement' }],
+  ['F8 watch · a raid', { type: 'RAID_OR_MONSTER_ATTACK', targetId: 'settlement' }],
+  ['F9 watch · a corrupt captain appointed', { type: 'ASSIGN_NPC_TO_ROLE', targetId: 'npc.someone', payload: { role: 'captain', quality: 'corrupt' } }],
+  ['F10 thieves · a watch house damaged', { type: 'DAMAGE_INSTITUTION', targetId: 'institution.watch_house' }],
+  ['F12 thieves · a trade route cut', { type: 'CUT_TRADE_ROUTE', targetId: 'route.north' }],
+  ['(15th) merchant · a resource depleted', { type: 'DEPLETE_RESOURCE', targetId: 'resource.timber' }],
+];
+
+/** the openings of the 14 reworded seeds (F1..F14) and the 15th, so the town chosen prints every one */
+const WANT = ['A junior factor', 'A young acolyte', 'A cleric', 'A captain is', 'A rookie watch', 'A wrongly-accused', 'A refugee family', 'The captain is', 'A senior officer', 'A shop owner', 'A cell leader', 'A guild fixer', 'A guild contact', 'A refugee elder', 'Two guild houses'];
+describe('READER 128: 128b in its rendered places', () => {
+  it('the faction seeds in the composer preview and the PDF Timeline', () => {
+    let town = null; let tries = 0;
+    for (const size of ['city', 'metropolis', 'town']) {
+      for (let k = 0; k < 150 && !town; k++) {
+        tries++;
+        const t = pipe.generateSettlementPipeline(dens.birthConfig({ settType: size }), null, { seed: `dp-${size}-${k}`, customContent: {} });
+        const seeds = new Set(EVENTS.flatMap(([, e]) => generateFactionResponses(t, e)).map((r) => r.hookSeed).filter(Boolean));
+        if (WANT.every((w) => [...seeds].some((x) => x.startsWith(w)))) town = t;
+      }
+      if (town) break;
+    }
+    say('TOWN', String(town?.name), `tries ${tries}`);
+    expect(town).toBeTruthy();
+    for (const [label, event] of EVENTS) {
+      const responses = generateFactionResponses(town, event);
+      const { container } = render(<PreviewPanel preview={{ factionResponses: responses, deltas: [], narrativeSummary: '', warnings: [], event }} />);
+      for (const el of container.querySelectorAll('div')) {
+        const t = (el.textContent || '').trim();
+        if (/^Hook seed: /.test(t) && el.children.length === 0) say('preview', label, t);
+      }
+      cleanup();
+      const entry = { appliedAt: '2026-12-01T00:00:00.000Z', event: { ...event, inWorldDate: 'Year 2, Thaw' }, narrativeSummary: label, deltas: [], factionResponses: responses };
+      const text = collectText(Timeline({ settlement: town, narrativeMode: false, vm: { eventLog: [entry] } })).join('');
+      for (const m of text.matchAll(/Hook: (.*?)(?=Hook: |SettlementForge|$)/g)) say('pdf-timeline', label, `Hook: ${m[1]}`);
+    }
+  }, 600_000);
+
+  it('the tradition hooks on the owner\'s Plot Hooks tab', () => {
+    const born = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'dp-town-47', customContent: {} });
+    const mirror = deriveFoundingTraditions(born);
+    expect(mirror.length).toBeGreaterThan(0);
+    const CONDS = { failure: { lastOutcome: 'failure' }, cancelled: { lastOutcome: 'cancelled' }, triumph: { lastOutcome: 'triumph' },
+      suppressed: { suppressedBy: 'the overlord' }, restored: { mutationLog: [{ kind: 'restoration' }] }, adopted: { adoptedFrom: 'the newcomers' } };
+    for (const [cond, fields] of Object.entries(CONDS)) {
+      const want = TRAD_HOOKS[cond].length; const seen = new Set();
+      for (let k = 0; k < 300 && seen.size < want; k++) {
+        const rec = { ...mirror[0], id: `reader128-${cond}-${k}`, ...fields };
+        const hook = traditionHook(rec, { town: born.name });
+        if (!hook || seen.has(hook.text)) continue;
+        seen.add(hook.text);
+        const lit = { ...born, traditions: [rec] };
+        const { container } = render(<PlotHooksTab settlement={lit} />);
+        const lines = [...container.querySelectorAll('*')].filter((e) => e.children.length === 0).map((e) => (e.textContent || '').trim()).filter(Boolean);
+        const at = lines.findIndex((l) => l.includes(hook.text.slice(0, 40)));
+        say('plot-hooks-tab', cond, at >= 0 ? `${lines[at]}${lines[at + 1] ? `  ⟨next: ${lines[at + 1]}⟩` : ''}` : `NOT ON THE TAB: ${hook.text}`);
+        cleanup();
+      }
+      say('variants', cond, `${seen.size} of ${want}`);
+    }
+  }, 600_000);
+});
