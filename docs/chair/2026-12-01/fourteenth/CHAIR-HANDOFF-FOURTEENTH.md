@@ -570,3 +570,16 @@ finding outside the leak; pull request #74.
   max, on a branch of its own) whose first question is the stop rule's, as a measurement: the builder's twin re-run and a
   twin of its own by a different road over at least 60 holders and every consumer it can reach; and to four Sonnet shards
   LAND127E.
+- 22:40 UTC on 2026-12-01: READER 127's fourth seat is session_019yED1PEUYrJm28C2forppF (`lane/reader-127-4-2026-12-01`); shards LAND127E 1
+  to 4: session_019yED1PtABxHd6D9mejDpdx, session_019yED1RGZs3GqEQfVEow5fM, session_019yED1RcMjahGWbyhmSWQCJ,
+  session_019yED1RFoDmRXcvPvxNsCj5 (seated 22:32).
+- 22:40 UTC on 2026-12-01: **`TIP? 124d` a9652ae5622cb06135b1c0a500976a12f43dc938 (PERSON-RENAME 3; K12-S14, its addendum and K12-S15 at one
+  tip; it supersedes 4b14c3c7b).** The chair's messages of 19:13 and 20:16 reached that seat only at 20:47 (late delivery,
+  seen on two seats today: a ruling may cross a tip by half an hour). The builder's figures (claims until read), each test
+  red first, on plain clones and on copies built by the server's own passes: the lost card's added disagreement 904 / 13
+  to 0 / 0 (the line 985 / 1,008); name references naming the person 62 of 62 after every act (5f510d6e7: 0 of 62 after a
+  free name); the copy's put-back 262 of 263; V dp-city-5 byte for byte; the shields read by id (a crisis lever by
+  holderId; an entry with no id takes no shield from the copy); L13 to L15 re-written; the undo named L17 (36 of 36
+  people, 325 leaves; the line 304) and filed as INBOX-LINE-UNDO-AI-COPY.md, not built; 17 of 17 mutants red (R9, R15,
+  R19 among them); births 1,800 of 1,800; first paint +914 / +551 / +542; `tests/lint` the line's four. PASSED to a fresh
+  READER 124d (`prompts/START-READER-124D-5.txt`, Opus max, on a branch of its own) and four Sonnet shards LAND124D4.
