@@ -196,3 +196,9 @@ THE LINE'S OWN 60 REDS, the baseline every shard run is compared with by name: t
   never included in an import." (`ShareToGallery.jsx`, read by the chair on the leak branch). So today "everything" is the
   public version WITH what the veil hides from visitors, and WITHOUT secrets and notes. Whether he means that (nothing to
   build) or means secrets and notes too (a new behaviour and a changed promise on the screen: his) is asked, not assumed.
+- 17:29 UTC on 2026-12-01: **128, PAGE-TRUTH 3's first report; SIGNED 128-S6.** (a) pushed (e61bafb37): the TEST read the null; no `src` reader
+  of a tradition's window throws (its sweep is in the commit); HBF-101 corrected. (b) the phone floor ROSE and was not
+  re-recorded: `/settlements`, `floored` 866 to 867, by bisect U3 (c) cc230cb6e (the session view's DM-rite list: the motif
+  chip, `chromeFontSize(FS.nano, mobile)`, one FLOORED, compliant site; chrome 9 to 10, bare 0 to 0). **SIGNED:** the row
+  moves by the census's door in its own commit with that cause; nothing else may move (the leak cure's 493 to 494 is the
+  precedent). Vetoable. The builder goes on with (c) and holds its tip for the reader.
