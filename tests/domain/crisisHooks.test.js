@@ -320,6 +320,19 @@ describe('POINT 128 U1 (128-S7 F5): a reworded hook adds no fact and repeats no 
     expect(slotCrisisHook('occupied', base, cast([]))).toBe(base);
     expect(base.endsWith('people who aren\'t known faces.')).toBe(true);
   });
+  // 128-S9: a no-cast hook carries no "include" clause, no dangling space and no double full stop, whatever the cast holds
+  // that is not a collaborator person (no cast; an empty cast; a collaborator house; a collaborator with no name).
+  // THE MUTANT: the slot printing with an empty holder ("…include ." / "…include  .") reds it.
+  it('an occupation with no collaborator person prints no "include" clause, no dangling space, no double full stop', () => {
+    const base = STRESS_TYPE_MAP.occupied.crisisHook;
+    const casts = [null, cast([]), cast([{ role: 'collaborator', kind: 'institution', id: 'h', name: 'Toll house', reason: 'r', temporary: false }]), cast([npcRow('collaborator', 'c0', '', 'r')])];
+    for (const c of casts) {
+      const hook = slotCrisisHook('occupied', base, c);
+      expectAbsentWithAnchor(hook, 'include', 'known faces', 'no collaborator sentence without a name');
+      expect(hook).toBe(base);
+      expect([/\s{2}/, /\.\./, /\s\./, /\s$/].filter((re) => re.test(hook)), 'no dangling space or double full stop').toEqual([]);
+    }
+  });
   it('C thorp dp-thorp-81 (no collaborator cast, on the line and at the tip): the hook ends on the sentence before', () => {
     const t = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-81', customContent: {} });
     const entry = [t.stress].flat().find((e) => e?.type === 'occupied');
