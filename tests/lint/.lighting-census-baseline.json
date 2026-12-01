@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "0b332b221c17eba01b835dad51304cef28ef37bf",
-  "measuredBy": "RENAME-BUILD 4 (point 124b, K8-18)",
-  "date": "2026-11-30",
-  "note": "124b K8-18: (z4)'s two new cases (0b332b221)",
-  "files": 3897,
-  "parked": 519,
-  "credited": 3378,
-  "titles": 32513,
-  "suiteTitles": 9105
+  "measuredAtSha": "51eba66d1271c6f6902f5e9ec80c13a19744a17b",
+  "measuredBy": "SEED-CUT 129 (session_019yED1NuRp5yGJW2hV6Vns9)",
+  "date": "2026-12-01",
+  "note": "point 129: U3, U4, U4b, U6, U1, U2 and U7 add and re-point tests (the seed field, the realm form, the default name, the map import gate, the seed walker, the export files, the Bounty page)",
+  "files": 3902,
+  "parked": 520,
+  "credited": 3382,
+  "titles": 32534,
+  "suiteTitles": 9114
 }
