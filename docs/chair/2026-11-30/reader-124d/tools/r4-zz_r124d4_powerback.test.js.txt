@@ -1,0 +1,22 @@
+/** @vitest-environment jsdom */
+// READER 124d (fourth seat): what of the record is not as born after a power's rename and back (one town, every power).
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (v === null || typeof v !== 'object') out.push([p, JSON.stringify(v)]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const S = () => useStore.getState();
+it('power back', async () => {
+  await loadGenerationLawPayloads();
+  const pr = JSON.parse(readFileSync(process.env.PLAN, 'utf8')).find((r) => r.seed === 'dp-town-2');
+  const born = generateSettlementPipeline(birthConfig(pr.config), null, { seed: pr.seed, customContent: {} });
+  const e = { id: 'pb', name: born.name, tier: born.tier, settlement: clone(born), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: {} };
+  useStore.setState((s) => { s.savedSettlements = [e]; }); S().hydrateFromSave(e);
+  const a = await S().renameFaction(0, 'Thornfield Concord'); await S().renameFaction(0, a.oldName);
+  const b = new Map(leaves(born)); const n = new Map(leaves(clone(S().settlement)));
+  const d = [...new Set([...b.keys(), ...n.keys()])].filter((q) => b.get(q) !== n.get(q)).map((q) => `${q}: ${String(b.get(q)).slice(0, 60)} => ${String(n.get(q)).slice(0, 60)}`);
+  appendFileSync(process.env.OUT, `${JSON.stringify({ power: a.oldName, differ: d.length, ex: d.slice(0, 6) })}\n`);
+}, 120000);

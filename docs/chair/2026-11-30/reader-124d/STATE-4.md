@@ -29,7 +29,9 @@
 | probe 17 at the tip | equal to 8f3883ada's in every figure (L2c 148 of 150) |
 | my 19 mutants | 14 RED; R5 and R14 equivalent on the wrapper's tokens; R9, R15, R19 small holes. The bar run of R9 was stopped by this seat (it cannot kill R9 by construction) |
 
+| births; first paint; the power's rename; L15 | births 1,800 of 1,800 equal to the line's; first paint +914 / +556 / +327 from my own builds, the eager set identical (348), the lazy tests 39 of 39; every power of C renamed and back, record and copy identical to 83a2faaa2's 3,470 of 3,470; the scrub changes 1,932 born leaves, 0 naming a person |
+| **THE FINAL** | `FINAL-4-READER-124D.md` beside this file: **DOES NOT STAND on 5f510d6e7, by one item (F1, the stopper); F2 to cure with it**; all else of K12-S13 stands by my runs |
+
 ## NEXT
 
-1. RUNNING (`/home/user/r124d/master-queue2.sh`): births on the line and the tip (with L15's scrub count), the dists and first paint, the power's rename on C at the tip and at 83a2faaa2.
-2. Then `FINAL-4-READER-124D.md` whole, the push, ONE report.
+- The ONE report to the chair, first line `READER 124d FINAL: DOES NOT STAND on 5f510d6e7`, with this branch's head. Then idle (no polling, no interim message) until the chair passes a new tip or asks.

@@ -1,0 +1,9 @@
+     5362     2610     2244  content-identity-<hash>.js
+   163954    49152    40342  data-<hash>.js
+   329713   105973    89074  engine-core-<hash>.js
+   493308   157227   130582  index-<hash>.js
+     5647     2836     2562  kernel-<hash>.js
+     3579     1472     1319  vendor-icons-<hash>.js
+   193176    60454    52076  vendor-react-<hash>.js
+    17046     7106     6420  vendor-state-<hash>.js
+TOTAL files 8 raw 1211785 gzip 386830 brotli 324619
