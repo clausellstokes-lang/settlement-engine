@@ -227,3 +227,17 @@ THE LINE'S OWN 60 REDS, the baseline every shard run is compared with by name: t
   notes) is never included in an import") stands. **V-BAR, with test 5 holding the World Book and the PDF only, is the bar
   the share-veil point is cut to**: the principle is his own words of 16:5x; the six tests are the chair's reading of them,
   each vetoable. The share-veil list is re-cut to it (in the bar / a named limit) before that point is seated.
+- 17:41 UTC on 2026-12-01: **THE OWNER ON THE SEED (his words, in the chair's chat, verbatim):** "But also the seed should not be shown in
+  anything other than the main users page. Because it circumvents the import feature. I'm saying simply, do not show it at
+  all. Same seed is engineering for us. Users should not be able to call it or use it to create a settlement. So both deny
+  viewing it and any manual way of a user typing it in to generate." **RULING SEED-1 (his decision; the chair's reading of
+  its reach is vetoable):** the product shows a seed to NO ONE, the owner of the town included (his second sentence
+  overrides his first), and offers no field, link or file road by which a person types or passes a seed to generate. The
+  seed stays STORED and unseen, because regeneration, the advance and the maps read it. Read under his bar of the same day:
+  what the product itself shows or accepts; a reader of the served data is out (the seed's oracle stays a named limit).
+  THE CHAIR HAS NOT MEASURED where a seed is shown or accepted; one lead by a first grep on master, UNVERIFIED:
+  `src/components/WorldPage.jsx` composes a world from a seed decoded from a link. **SLOTTED (the intake rule): with the IDS
+  point**, whose lane holds the seed's oracle and the typed-seed sentences; the measure first, now: SEED-MEASURE
+  (`prompts/START-SEED-MEASURE.txt`, Opus high, changes nothing): every display, every road in, which roads rebuild
+  another person's town without his "Allow import" switch, what must keep reading the stored seed, and the smallest cut as
+  a proposal. FOR THE OWNER when the measure is in: what users of the exact-seed field lose, in his product's own words.
