@@ -329,3 +329,17 @@ share veil's bar (V-BAR, the import stays whole: "A"); the seed shown to no one 
   narrative's shape; the shards. PASSED to a fresh READER 124d (`prompts/START-READER-124D-3.txt`, Opus max, on its
   predecessor's branch) and four Sonnet shards LAND124D3 (`prompts/SHARD-LAND124D3-{k}.txt`). NOTE for 124e's merge: the
   person's pass lives in `factionRename.js`, the power cascade's own module.
+- 18:49 UTC on 2026-12-01: READER 124d (fresh seat) is session_019yED1NUY73vyuEx48kgmvY; shards LAND124D3 1 to 4: session_019yED1NUqiEZadjYqSypeZR,
+  session_019yED1RoyzEYSD6JyjwYwVK, session_019yED1PbwsPwjuvPepZT187, session_019yED1PSUrrGk4gqfbhpmtU (seated 18:28).
+- 18:49 UTC on 2026-12-01: **A STOPPER ON 124d's 5f510d6e7 (READER 124d, 21 minutes in, the real store, the copy built by the server's own
+  refinement passes); RULING K12-S14.** After a free rename the AI copy's EXACT-NAME fields stay under the old name:
+  `connectionsMap[].from / .to` and `frictionPoints[].who` (C dp-thorp-109: "Gregor Weber → Elder Council" beside "Odalric
+  Venn still owes the ferrymen…"; C dp-town-2), rendered by the DM Compass tab and the PDF's AI appendix; the line and
+  83a2faaa2 rename them. Cause: the prose walk never moves a leaf that IS the old name (probe 22's guard). The builder's
+  clone bar could not see it (the record holds no such field): the gap the chair's brief named ("a real narrative's
+  shape"). All else the reader ran holds (the clone bar 0/0/0/0 over 1,052 acts; 158/158; 77; 262; the record identical to
+  83a2faaa2's). **RULED:** a CENSUS of every copy-only NAME-REFERENCE field from the AI output schema and the passes (a
+  closed list, no prose heuristic); there a leaf that IS the old name moves IF the record before the rename held that
+  exact name for the person and for no other entity; otherwise it is left, counted and named for the ids point; the bar on
+  the 263 with server-built copies, red first, a column for the line: no leaf worse than the line's. One more tip; the
+  shards on 5f510d6e7 are a baseline.
