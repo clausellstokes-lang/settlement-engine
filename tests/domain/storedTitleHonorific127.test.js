@@ -92,3 +92,43 @@ describe('127-24: THE SEX DOOR IS READ ONLY BY THE HONORIFIC\'S OWN READERS', ()
     expect(seen).toEqual(ALLOWED);
   });
 });
+
+describe('127-31 F3: EVERY READ OF A PERSON\'S `gender` OUTSIDE THE MINT IS ONE OF A CLOSED LIST (shrink-only)', () => {
+  test('no file outside src/generators names `gender` in code more often than listed: a new reader in any shape reds', () => {
+    // READER 127's FINAL 3 F3: the call guards above see named spellings (a call's arguments, a bound or destructured alias);
+    // S1b c['gender'], S2b a helper returning x.gender, S3b two hops and S4 the Connection row deriving her form at print
+    // stepped around them. Every one names `gender` in a file's CODE (comments blanked; a string key counts), so a count per
+    // file closes the class: the list is today's (127-31), each the line's own reader (the honorific's fallback, the pronouns,
+    // the PDF's and the people's sex words, the veil's key list, the entry walker's), and may only shrink.
+    const LISTED = Object.freeze({
+      [join('src', 'data', 'faceHonorifics.js')]: 5,
+      [join('src', 'data', 'holderTitleForms.js')]: 4,
+      [join('src', 'data', 'people', 'personMention.js')]: 8,
+      [join('src', 'domain', 'display', 'galleryVeil.js')]: 1,
+      [join('src', 'domain', 'npc', 'npcOps.js')]: 5,
+      [join('src', 'domain', 'prose', 'entryGround.js')]: 1,
+      [join('src', 'domain', 'prose', 'entryWalker.js')]: 13,
+      [join('src', 'pdf', 'lib', 'viewModel.js')]: 2,
+      [join('src', 'pdf', 'sections', 'NPCQuickRef.jsx')]: 3,
+      [join('src', 'pdf', 'sections', 'NotableNPCs.jsx')]: 2
+    });
+/** a source file's code with its comments blanked (strings and regex literals kept) */
+const codeOf = (/** @type {string} */ src) => { let out = ''; let i = 0; const n = src.length; while (i < n) { const c = src[i], d = src[i + 1];
+  if (c === '/' && d === '/') { const j = src.indexOf('\n', i); i = j < 0 ? n : j; continue; }
+  if (c === '/' && d === '*') { const j = src.indexOf('*/', i + 2); const k = j < 0 ? n : j + 2; out += src.slice(i, k).replace(/[^\n]/g, ' '); i = k; continue; }
+  if (c === '"' || c === "'" || c === '`') { let j = i + 1; while (j < n && src[j] !== c) { if (src[j] === '\\') j++; j++; } out += src.slice(i, j + 1); i = j + 1; continue; }
+  out += c; i++; } return out; };
+    /** @param {string} dir @returns {string[]} */
+    const files = (dir) => readdirSync(dir).flatMap((f) => { const q = join(dir, f); return statSync(q).isDirectory() ? files(q) : /\.(js|jsx)$/.test(f) ? [q] : []; });
+    /** @type {Record<string, number>} */ const found = {};
+    for (const f of files('src')) {
+      if (f.startsWith(join('src', 'generators'))) continue; // the mint: a birth writes the holder's form by sex
+      const n = (codeOf(readFileSync(f, 'utf8')).match(/\bgender\b/g) || []).length;
+      if (n) found[f] = n;
+    }
+    expect(Object.keys(found).length, 'anti-vacuity: the line\'s readers are seen').toBeGreaterThanOrEqual(5);
+    expect(Object.entries(found).filter(([f, n]) => n > (LISTED[f] ?? 0)).map(([f, n]) => `${f}: ${n} (listed ${LISTED[f] ?? 0})`), 'a NEW read of gender').toEqual([]);
+    expect(Object.entries(LISTED).filter(([f, n]) => (found[f] ?? 0) !== n).map(([f, n]) => `${f}: listed ${n}, found ${found[f] ?? 0}`), 'a listed count the code no longer holds (shrink it)').toEqual([]);
+  });
+});
+

@@ -105,3 +105,79 @@ describe('127-13 (2): THE GUARD: no power\'s name is classified by a renamed wor
     expect(readFileSync('src/generators/power/conflicts.js', 'utf8')).toMatch(/const govFacName = governmentMatchName\(/);
   });
 });
+
+describe('127-31 F3: NO NEW RENAMED-WORD TEST LITERAL WHERE A POWER\'S NAME IS READ (a closed list, shrink-only)', () => {
+  test('a file that reads a power\'s name holds no more short literals of a renamed word than listed', () => {
+    // READER 127's FINAL 3 F3: C1 `.indexOf('temple')`, C2 a lookup keyed 'Temple Council', C3 a method-shorthand helper's
+    // /temple/i, C4 `=== 'Temple Council'` stepped around the line guard above. A classifier of a name needs its word as a
+    // LITERAL (a string or a regex of at most three words), so in the files that read a power's name (the guard's own spellings)
+    // the count of such literals is closed: today's (127-31; each read through the door above or no classifier of a name), and
+    // it may only shrink. A NEW one reds until it reads through governmentMatchName and is listed with its reason.
+    const NAME = /\.faction\b|\bnameOf\(|\bfactionName\(|\bnameOfRow\(|\bfactionLabel\(|\b(?:faction|power|governing|gov|seat|rival|holder)(?:\?\.|\.)name\b|\.government\b|\bgovernmentOf\(/;
+    const LISTED = Object.freeze({
+      [join('src', 'components', 'new', 'generalDeskRead.js')]: 1,
+      [join('src', 'components', 'settlement', 'EventComposer.jsx')]: 3,
+      [join('src', 'data', 'boughtHallNames.js')]: 1,
+      [join('src', 'domain', 'capacityModel.js')]: 1,
+      [join('src', 'domain', 'crisis', 'crisisCast.js')]: 3,
+      [join('src', 'domain', 'display', 'governingModifierWords.js')]: 3,
+      [join('src', 'domain', 'display', 'settlementRumors.js')]: 2,
+      [join('src', 'domain', 'districtProfile.js')]: 1,
+      [join('src', 'domain', 'dossier', 'faithReading.js')]: 9,
+      [join('src', 'domain', 'events', 'affordanceManifest.js')]: 2,
+      [join('src', 'domain', 'events', 'factionResponses.js')]: 5,
+      [join('src', 'domain', 'events', 'mutateEntities.js')]: 1,
+      [join('src', 'domain', 'factionArchetypes.js')]: 1,
+      [join('src', 'domain', 'facts', 'registeredWords.js')]: 13,
+      [join('src', 'domain', 'npcProfile.js')]: 3,
+      [join('src', 'domain', 'people', 'allegiance.js')]: 1,
+      [join('src', 'domain', 'seat', 'seatTable.js')]: 6,
+      [join('src', 'domain', 'summary', 'settlementQuickGuide.js')]: 2,
+      [join('src', 'domain', 'worldPulse', 'applyWorldPulse.js')]: 1,
+      [join('src', 'domain', 'worldPulse', 'armyTransitKernel.js')]: 1,
+      [join('src', 'domain', 'worldPulse', 'assizeKernel.js')]: 1,
+      [join('src', 'domain', 'worldPulse', 'beliefMap.js')]: 1,
+      [join('src', 'domain', 'worldPulse', 'convergence.js')]: 2,
+      [join('src', 'domain', 'worldPulse', 'demographicsHerald.js')]: 3,
+      [join('src', 'domain', 'worldPulse', 'dispositionNews.js')]: 1,
+      [join('src', 'domain', 'worldPulse', 'factionCompetition.js')]: 2,
+      [join('src', 'domain', 'worldPulse', 'factionDensityKernel.js')]: 3,
+      [join('src', 'domain', 'worldPulse', 'navalKernel.js')]: 3,
+      [join('src', 'domain', 'worldPulse', 'npcAgency.js')]: 2,
+      [join('src', 'domain', 'worldPulse', 'npcLadderContest.js')]: 5,
+      [join('src', 'domain', 'worldPulse', 'npcLadderKernel.js')]: 2,
+      [join('src', 'domain', 'worldPulse', 'realmVerbExecution.js')]: 2,
+      [join('src', 'domain', 'worldPulse', 'religionLegitimacy.js')]: 1,
+      [join('src', 'generators', 'factionDynamics.js')]: 4,
+      [join('src', 'generators', 'historyGenerator.js')]: 5,
+      [join('src', 'generators', 'legacyGenerator.js')]: 1,
+      [join('src', 'generators', 'narrativeGenerator.js')]: 8,
+      [join('src', 'generators', 'npcGenerator.js')]: 3,
+      [join('src', 'generators', 'power', 'conflicts.js')]: 1,
+      [join('src', 'generators', 'power', 'governanceNarrative.js')]: 5,
+      [join('src', 'generators', 'power', 'rulingStructure.js')]: 18,
+      [join('src', 'generators', 'power', 'stressFactions.js')]: 6
+    });
+/** a source file's code with its comments blanked (strings and regex literals kept) */
+const codeOf = (/** @type {string} */ src) => { let out = ''; let i = 0; const n = src.length; while (i < n) { const c = src[i], d = src[i + 1];
+  if (c === '/' && d === '/') { const j = src.indexOf('\n', i); i = j < 0 ? n : j; continue; }
+  if (c === '/' && d === '*') { const j = src.indexOf('*/', i + 2); const k = j < 0 ? n : j + 2; out += src.slice(i, k).replace(/[^\n]/g, ' '); i = k; continue; }
+  if (c === '"' || c === "'" || c === '`') { let j = i + 1; while (j < n && src[j] !== c) { if (src[j] === '\\') j++; j++; } out += src.slice(i, j + 1); i = j + 1; continue; }
+  out += c; i++; } return out; };
+    /** @param {string} dir @returns {string[]} */
+    const files = (dir) => readdirSync(dir).flatMap((f) => { const q = join(dir, f); return statSync(q).isDirectory() ? files(q) : /\.(js|jsx)$/.test(f) ? [q] : []; });
+    /** @type {Record<string, number>} */ const found = {};
+    for (const f of files('src')) {
+      if (f === join('src', 'data', 'governmentNameAliases.js')) continue; // the door itself
+      const c = codeOf(readFileSync(f, 'utf8')); if (!NAME.test(c)) continue;
+      for (const m of c.matchAll(/(['"`])((?:(?!\1)[^\n])*?)\1|\/((?:[^/\n\\]|\\.)+)\/[a-z]*/g)) {
+        const t = m[2] ?? m[3] ?? '';
+        if (/\b(?:church|ecclesiast|alderm|temple|notabl)/i.test(t) && t.trim().split(/\s+/).length <= 3) found[f] = (found[f] ?? 0) + 1;
+      }
+    }
+    expect(Object.keys(found).length, 'anti-vacuity: the name-reading files are seen').toBeGreaterThanOrEqual(20);
+    expect(Object.entries(found).filter(([f, n]) => n > (LISTED[f] ?? 0)).map(([f, n]) => `${f}: ${n} (listed ${LISTED[f] ?? 0})`), 'a NEW renamed-word literal where a name is read').toEqual([]);
+    expect(Object.entries(LISTED).filter(([f, n]) => (found[f] ?? 0) !== n).map(([f, n]) => `${f}: listed ${n}, found ${found[f] ?? 0}`), 'a listed count the code no longer holds (shrink it)').toEqual([]);
+  });
+});
+

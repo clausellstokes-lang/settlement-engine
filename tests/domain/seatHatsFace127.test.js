@@ -66,6 +66,20 @@ describe('127-20: a woman holder\'s seat phrase prints her one form once, on bot
     expect(officeForHolder('Warden of the Council', c('the senior priestess', 'the dean'))).toBe('Warden of the Council');
     expect(officeForHolder('Headman', c('the boat-master', 'the boat-headman'))).toBe('Headman');
   });
+  test('127-31 F3 (S4, EXECUTED): her Connection row prints the same office word on both pages for every record she can be in (born, the twin, a saved town)', () => {
+    const owner = born['dp-village-126'];
+    const card = (owner.npcs || []).find((/** @type {any} */ n) => n.name === 'Eadgyth Klein');
+    // the newborn record; its twin (her office word put back, a 1ef21e695 birth); a town saved at the line ("Elder Priest" beside "the priest")
+    for (const [label, edit] of /** @type {const} */ ([['born', {}], ['twin', { role: 'Elder Priest' }], ['saved', { role: 'Elder Priest', title: 'the priest' }]])) {
+      const rec = { ...owner, npcs: owner.npcs.map((/** @type {any} */ n) => (n.name === 'Eadgyth Klein' ? { ...n, ...edit } : n)) };
+      const own = (rec.npcs || []).find((/** @type {any} */ n) => n.id === card.id);
+      const pub = toPublicSafe(rec); const pc = (pub.npcs || []).find((/** @type {any} */ n) => n.name === 'Eadgyth Klein');
+      expect(pc?.gender, `${label}: anti-vacuity, the players' card keeps no gender`).toBeUndefined();
+      const a = connectionOf(own, rec, true); const b = connectionOf(pc, pub, true);
+      expect(`${b.name}${b.tail}`, `${label}: the players' row equals the owner's`).toBe(`${a.name}${a.tail}`);
+      expect(a.name, `${label}: the stored office prints`).toBe(`${own.role} Eadgyth Klein`);
+    }
+  });
   test('the face key, not the printed word: a holder\'s form drops an office its face carries; a different office stands', () => {
     const card = (/** @type {string} */ title, /** @type {string} */ face, /** @type {string} */ role) => ({ name: 'Ayla Varn', title, role, institution: { kind: 'house', key: 'House', title: face } });
     expect(cardHatsOf(card('the priestess', 'the priest', 'Elder Priest'))).toBe('the priestess');
