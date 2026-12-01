@@ -274,3 +274,18 @@ THE LINE'S OWN 60 REDS, the baseline every shard run is compared with by name: t
   at once after it, the backfill, the edge deploy. Master's "Deploy to production (gated)" and "Retrigger Vercel deploy"
   jobs were skipped on the pull request, as they are on any; whether a master merge deploys by itself was NOT re-measured
   by this chair (§934.104 measured that it did not: the two repository secrets were unset).
+
+## THE CHECK-IN AT 18:04 UTC on 2026-12-01 (three-hourly)
+| lane | tip on origin | state |
+|---|---|---|
+| THE LINE | 08bbea4e7 | unmoved; nothing landed today yet |
+| LEAK | 67e9ec480 | pull request #76 READY, every CI job green, mergeable; WITH THE OWNER (merge, deploy, 204, backfill, edge) |
+| 124d | 10eae9750 | PERSON-RENAME 3 has K12-S13's cure committed (16:42); its proofs and its `TIP?` owed; then a fresh Opus max reader and four shards |
+| 124e | 72be2412d | POWER-CASCADE 2: 124e-7 and 124e-8 "built and proven before the merge" by its STATE (17:52, UNVERIFIED by the chair); it waits for 124d's landing, merges, then sends its tip |
+| 127 | d675e4d73 | CULTURE-TITLES 3 building 127-23 to 127-27 (the office minted at birth; the 8-village move signed); ONE tip owed; then a fresh reader and four shards |
+| 128 | b03dfa620 | PAGE-TRUTH 3: its three reds answered (128-S6 signed); a 573-file slice running; it holds its tip for READER 128's FINAL (a draft FINAL is on `lane/reader-128-2026-12-01` d96e55201) |
+| SEED | (no branch yet) | SEED-MEASURE running since 17:44 |
+SEATS ACTIVE: PERSON-RENAME 3, POWER-CASCADE 2 (waiting on 124d), CULTURE-TITLES 3, PAGE-TRUTH 3, READER 128, SEED-MEASURE.
+DONE: the eight shards; READER 127's second seat. WITH THE OWNER: #76's merge and production steps; the repository's
+visibility; the finding outside the leak (unknown to this chair); pull request #74; his vetoes. HIS RULINGS TODAY: the
+share veil's bar (V-BAR, the import stays whole: "A"); the seed shown to no one and typed by no one (SEED-1).
