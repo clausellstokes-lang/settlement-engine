@@ -413,3 +413,17 @@ share veil's bar (V-BAR, the import stays whole: "A"); the seed shown to no one 
   where an id match exists; the rest counted, no leaf worse than the line); the limits re-written to what was measured;
   the three mutant holes killed. **NOT BUILT, the line's own, INBOX for the line and named in the limits:** an undo of a
   rename leaves the AI copy under the new name. One more tip; then a delta reader and four shards. READER 124d's seat is done.
+- 20:27 UTC on 2026-12-01: **127-29 answered (CULTURE-TITLES 3): the cause is the TEST's oracle only** (`representatives.test.js` compares the
+  leader's `role` with a copied literal in `tests/helpers/dualHatOracle.js`; no `src` rule compares a role with an office by
+  printed words; the face and the seat are found by house key). **RULING 127-30:** its proposed test line
+  (`officeKeyOf(card.role)` against the literal) is LOOSER than the line it replaces and is refused: the test stays strict
+  both ways from `src`'s own table: a minted woman's stored title gives EXACTLY the tabled woman's form, otherwise EXACTLY
+  the literal; red with the mint removed and red with the mint applied to every holder. The builder's slice had taken only
+  direct importers (160 files); widened by the moved word and its copies: 111 more files, 1,244 tests, green. THE COUNT
+  CORRECTED: 8 is C and V's; the soak 1,000 holds 6 more (soak1k-122, -266, -440, -524, -824, -992), one word on each surface.
+- 20:27 UTC on 2026-12-01: **128-S8 (PAGE-TRUTH 3's two items).** F7's sentence for the frozen card ACCEPTED for the tip and put on THE
+  OWNER'S VETO LIST: today "Export this settlement as a PDF, yours to keep even while frozen"; drafted "…yours to keep even
+  while frozen; it prints your own traditions as they are in your library today." F5 SIGNED: the presumedThings widened
+  row `stressTypes.js` `occupation` re-keyed by hand (d441d7df5a6508b0 to bc5b61a4f2c698e8), its own commit; the succession
+  hook's U1 clause deleted whole. REFUSED: the filler "…include someone here." for a town with no collaborator cast: the
+  line's own no-cast wording minus the party clause, or the clause omitted; no new words.
