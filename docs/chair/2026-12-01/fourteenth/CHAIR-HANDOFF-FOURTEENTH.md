@@ -372,3 +372,11 @@ share veil's bar (V-BAR, the import stays whole: "A"); the seed shown to no one 
   both mutants killed; the bundles are the close's. **NOT BUILT IN 128, WITH THE OWNER:** the arrival scenes' voice (the
   walker's OWED list names the pool so the instrument sees it); the frozen card's sentence made TRUE (drafted by the
   builder, his veto), the snapshot being a stored shape. READER 128's seat is done; a delta reader and four shards follow.
+- 19:13 UTC on 2026-12-01: Shards LAND124D3 on 5f510d6e7 so far (1, 2, 4 of 4): 12, 4, 18: the line's own counts and files (a baseline).
+- 19:13 UTC on 2026-12-01: **READER 124d's ADDENDUM (K12-S14 widened).** On the 263 with server-built copies: the 62 copy-only fields that
+  name the person exactly (49 `connectionsMap[].from`, 13 `frictionPoints[].who`), after a free name: the line 62 of 62
+  follow, the tip 0 of 62. And a frozen field is hit by a later act: V dp-city-5, the drop then the put-back writes
+  "Messalina Ravilla (the grove elder) (the grove elder)" into the copy (the copy's put-back 261 of 263; the record's 262).
+  RULED: a name-reference home is never walked as prose; it moves only as a whole name under K12-S14's rule; the bar 62 of
+  62 (less shared exact names, counted) and the copy's put-back at the record's 262. CONFIRMED good by the reader on that
+  copy: cards 0; every shared leaf equal to the record's after every act; the person's 301 id tokens move by id.
