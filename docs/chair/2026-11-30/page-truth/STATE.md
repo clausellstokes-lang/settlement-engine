@@ -1,4 +1,4 @@
-# PAGE-TRUTH 128: STATE (PAGE-TRUTH 3, seated 17:19 UTC on 2026-12-01 by the fourteenth chair; this section updated 19:57 UTC, `date -u`)
+# PAGE-TRUTH 128: STATE (PAGE-TRUTH 3, seated 17:19 UTC on 2026-12-01 by the fourteenth chair; this section updated 20:42 UTC, `date -u`)
 
 PAGE-TRUTH 2's state at 0ec4cf5fe follows this section unchanged. The start message: the chair's record,
 `docs/chair/2026-12-01/fourteenth/prompts/START-PAGE-TRUTH-3.txt`; rulings 128-S4 (16:34 UTC) and 128-S5 (17:13 UTC).
@@ -30,11 +30,19 @@ Against 0ec4cf5fe's tree (`measure/b128`): 0 moved, every part, C and V. Against
 tests/lint: the line's three only (4 tests); the lighting census green, no register to move. Typechecks 167/167, 1113/1113.
 First paint −224 B raw against the line (gzip −15, Brotli +85), under +300 B.
 
+## 128-S6 and 128-S7 (READER 128's FINAL): built (20:01–20:41 UTC); see UNIT-PROOFS' last table
+128-S6 done (19efc783b). F2 cccc7cae6, F3 e2b0457e0, F4 2022c8cad, F5 89a265c19, F6 915ed0c32, F8 629c1ab07: each red first,
+green, its mutant red (CONFIRMED). SENT TO THE CHAIR (with F5, before 89a265c19 was committed; its hour not taken): F7's sentence for the card (the owner's veto) and F5's one
+presumedThings re-key (d441d7df5a6508b0 -> bc5b61a4f2c698e8) for signing; the walker is red 2 of 43 until it lands.
+
+## Running (since 20:41 UTC)
+The births and pages at e17a14ef3 (C and V, all parts, PT_PROBE "are each gathering support"), into the scratch `m-tip4`.
+
 ## Next (UNVERIFIED until done)
-1. WAITING: the chair's ruling on (b) (a rose: /settlements floored 866 -> 867, U3 (c)); READER 128's FINAL (forwarded by
-   the chair), its findings answered in the same tip. DO NOT SEND THE TIP BEFORE BOTH.
-2. Then: anything the FINAL needs; the registers by their doors if anything moves (the lighting census LAST); UNIT-PROOFS'
-   last section completed; ONE `TIP? 128 <sha>`.
+1. The chair's answers on F7 and the re-key: apply each by its door.
+2. The line's owner pages with the same probe (the succession clause's count there), then the slices of F3 and F5's files,
+   tests/lint whole, the typechecks, first paint from fresh builds, the registers by their doors (presumedThings signed; the
+   lighting census LAST), UNIT-PROOFS' last section, then ONE `TIP? 128 <sha>` (F9 and the quotes' knock-on in its limits).
 
 ---
 
