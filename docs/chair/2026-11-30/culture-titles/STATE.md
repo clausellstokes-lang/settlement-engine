@@ -1,14 +1,18 @@
-# CULTURE-TITLES 3: STATE at 23:17 UTC on 2026-12-01 (`date -u`). 127-33: THE STOP RULE FIRED; THE MINT INTO `role` DROPPED
+# CULTURE-TITLES 3: STATE at 23:51 UTC on 2026-12-01 (`date -u`). 127-33: THE STOP RULE FIRED; THE MINT INTO `role` DROPPED
 
 Ruling 127-33 (the chair, 22:50 UTC; READER 127's fourth seat: a KEPT person's reroll slot read her printed role "Elder Priestess",
 two holders of one office on 2 of 5 reroll seeds). THE DESIGN NOW: STORED, the base word (castPowers.js, the hand-over sites and
 representatives.test.js byte-equal to 1ef21e695); PRINTED, one door `officeHolderForms.js :: officeAsHeld(card, role?)` from her
-STORED title (the four woman's titles of 127's faces as KEYS), never the drawn sex; a copy of a role by its person
-(`copiedRoleAsHeld.js`, its own leaf). Built and pushed: ba5e2c8b9 (every printer found; the reader's reroll case red under the
-mint as a mutant, green now; first paint +1,416 raw, signed to +1,500).
-NEXT: births C+V (running) against the line, 1ef21e695 and 61c58ed56; the soak 1,000 (role leaves and every holder); the pages and
-surfaces of every woman holder (C, V, the soak) against 61c58ed56's printed output; the slice (267 files); tests/lint; the TIP
-section; the census LAST; ONE `TIP? 127 <sha>`. The fourth reader's printer census is forwarded by the chair when it comes.
+STORED title (the four woman's titles of 127's faces as KEYS), never the drawn sex; a copy of a role by its person.
+DONE AND PUSHED: ba5e2c8b9 (the build), ef38b5b10 (the World Book arm), d8932f93e (the observed-shape walker's cure; N6's oracle
+re-pointed by meaning), the TIP section (8ade2f7fb). MEASURED (TIP-127.md, the 127-33 section): role leaves = 1ef21e695's on C+V
+(160,061) and the soak (1,000 towns); the reroll case = 1ef21e695's, 5 of 5; births 0 of 1,800 vs 1ef21e695, 1,115 vs the line
+(not 1,107: the 8 villages still move by the phrases); 14 holder towns' pages and surfaces = 61c58ed56's printed output, 0 man's word.
+NEXT: the slice (267 files, running); the surfaces re-run at the final tree; first paint at the final tree; tests/lint; typechecks;
+the census LAST; ONE `TIP? 127 <sha>`.
+
+LESSON (127-33): a print-only change can still red a STATIC walker: the observed-shape resolver unifies a shared helper's parameter
+across its callers. Run `node scripts/check-observed-shape-readers.mjs` at every unit that adds a cross-file helper call.
 
 ---
 
