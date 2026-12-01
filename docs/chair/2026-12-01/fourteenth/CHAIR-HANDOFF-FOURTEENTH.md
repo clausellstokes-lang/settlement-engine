@@ -312,3 +312,8 @@ share veil's bar (V-BAR, the import stays whole: "A"); the seed shown to no one 
   BUILDER IS SEATED:** whether it is built for PRODUCTION now (a branch from master, a reader, a pull request on his word)
   or rides the line with the ids point; whether his users' own data export may drop the seed; the rewrite of the one help
   sentence that tells users about seeds.
+- 18:17 UTC on 2026-12-01: SEED-MEASURE's rule-13 ADDENDUM received by message (nothing pushed; no details here): more printed carriers of
+  the same item, all through one field; which roads accept it, by plan, tried; a read-only count query for the owner's own
+  hand; and the production cut by file (three small source edits and about four test sites, by the seat's reading; no
+  birth, no pin). All relayed to the owner in his chat. The seat is done. A builder is seated on the owner's word (patch
+  for production, or with the line).
