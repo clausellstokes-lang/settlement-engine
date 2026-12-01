@@ -22,8 +22,8 @@ section, one row an item. After the census: ONE `TIP? 127 <sha>` to the chair. N
 - Records: RULINGS-127.md 127-19 to 127-26 (42ce1774a); the TIP's false writerReach row corrected (0f30511572); F3/F4 (381b3384b).
 
 ## MEASURED AT THE TIP (CONFIRMED, executed; the figures in TIP-127.md)
-Births vs 1ef21e695: the 8 villages, 29 leaves; vs the line 1,115 / 43 with a name / 8 by the office word / 0 else. ARCH arm
-0 of 53,609. One office word on every surface for all 8 holders. writerReach: 0 identities differ. tests/lint: the line's own
+Births vs 1ef21e695: C and V's 8 villages, 29 leaves; vs the line 1,115 / 43 with a name / 8 by the office word / 0 else. ARCH arm
+0 of 53,609. One office word on every surface for all 8 holders of C and V and the soak 1,000's 6 (127-29). writerReach: 0 identities differ. tests/lint: the line's own
 and the census. First paint +1,226 raw (SIGNED 127-28; +226 BYTES OWED).
 
 ## NEXT

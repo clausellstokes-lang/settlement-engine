@@ -122,7 +122,7 @@ A card's printed title and role take the plain word for the office, for every ho
 
 ## 5b3. THE OFFICE IN THE HOLDER'S FORM, AND THE SEVEN BOAT-MASTER SEAT PHRASES (127-25 F4; as printed)
 
-**"Elder Priestess" as an OFFICE** (the Priestly Guidance's office, `officeTitles.js` "Elder Priest", the chair's table of 2026-11-11, the owner's to veto), held by a woman whose stored title is "the priestess": 8 V villages (dp-village-126, -127, -148, -16, -31, -49, -51, -70). As printed: "Connection: Elder Priestess Eadgyth Klein, the priestess"; "House of worship · Elder Priestess, first of Priestly Guidance"; the PDF and Foundry. Under 127-25 the form is minted at birth into her stored office word (her `role` and her tie rows), so every surface prints it; a keeper of her empty seat would read the seat's base name.
+**"Elder Priestess" as an OFFICE** (the Priestly Guidance's office, `officeTitles.js` "Elder Priest", the chair's table of 2026-11-11, the owner's to veto), held by a woman whose stored title is "the priestess": 8 V villages of C and V (the soak 1,000 holds 6 more) (dp-village-126, -127, -148, -16, -31, -49, -51, -70). As printed: "Connection: Elder Priestess Eadgyth Klein, the priestess"; "House of worship · Elder Priestess, first of Priestly Guidance"; the PDF and Foundry. Under 127-25 the form is minted at birth into her stored office word (her `role` and her tie rows), so every surface prints it; a keeper of her empty seat would read the seat's base name.
 
 **The seven boat-master seat phrases** (127-20: the office is dropped where the house's face already carries its word), the line against the tip:
 
