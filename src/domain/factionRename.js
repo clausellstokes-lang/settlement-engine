@@ -95,6 +95,7 @@
 
 import { powerNameAfterArticle, powerSentenceName } from './display/powerSentenceName.js';
 import { deepClone } from './clone.js';
+import { factionIdFromName } from '../lib/entities.js';
 import { governingFactionOf, nameOf } from './rulingPower.js';
 import { kindFromName, GUILD_NAMED, THIEVES_GUILD_NAMED } from './facts/powerKind.js';
 import { boughtHallOldNameOfCriminalRow } from '../data/boughtHallNames.js';
@@ -746,16 +747,23 @@ function substituteName(text, oldName, newName) {
 }
 
 /**
- * THE AI COPY's PASS FOR A POWER's RENAME (point 124e; the thirteenth chair's rulings 124e-2 and 124e-7), handed by
- * `aiSlice.js :: applyCosmeticRename` (`kind: 'power'`) to `lib/narrativeMutations.js :: applyPowerRenameToAiData`, its one
- * call site. The copy keeps no rule of its own.
- *   • A NEIGHBOUR's copy (`opts.host`, the renamed power's own settlement) takes what the neighbour's record takes, its links'
- *     keyed fields (`applyFactionRenameToPartner`), and nothing else: no text of another settlement moves by a name match
- *     (124e-7 (b), READER 124e's F3).
- *   • The renamed power's own copy: every text through the record's one substitution (`substituteName`).
+ * THE AI COPY IS A SECOND TARGET OF THIS CASCADE (point 124e; the thirteenth chair's rulings 124e-2 and 124e-7, READER 124e's
+ * F1, F2, F3). The copy is the record's deep clone with its prose refined in place (measured: every keyed home equal), so its
+ * pass keeps no rule of its own; `aiSlice.js :: applyCosmeticRename` (`kind: 'power'`) hands it to its one call site,
+ * `lib/narrativeMutations.js :: applyPowerRenameToAiData`.
+ *   (a) The renamed power's own copy takes the record's cascade, on the copy's own keys, with the record's options
+ *       (`applyFactionRenameToSettlement`); then the copy's OWN prose (a leaf that is not the record's: it differs from the
+ *       record's leaf at the same place, or the record has none, as the thesis, the notes, the daily life) takes the record's
+ *       prose rule (`substituteName`). A leaf equal to the record's IS the record's and stays as the record leaves it (a house
+ *       that bears the power's name, a receipt, "Military supply"), and a home of either ledger is the cascade's alone. A list
+ *       entry with an `id` is matched to the record's by it. The narrative server's id tokens (`⟦entity:<id>|…⟧`) are held
+ *       out of the prose rule: only the power's own (its id `factionIdFromName(old)`, a name-derived key) moves, to the new
+ *       name's id, its shown text by the prose rule.
+ *   (b) A NEIGHBOUR's copy (`opts.host`, the renamed power's own settlement) takes what the neighbour's record takes, its
+ *       links' keyed fields (`applyFactionRenameToPartner`), and nothing else: no text of another settlement moves by a name.
  * @param {unknown} record the save's record, the copy's twin
  * @param {string} oldName @param {string} newName
- * @param {{ host?: string }} [opts]
+ * @param {{ host?: string, storeKind?: boolean }} [opts] `storeKind`: the record's own lane wrote the kind (the store's)
  * @returns {(aiSettlement: unknown, aiDailyLife: unknown) => { aiSettlement: unknown, aiDailyLife: unknown, changed: boolean }}
  */
 export function powerRenameOfAiCopy(record, oldName, newName, opts = {}) {
@@ -764,19 +772,49 @@ export function powerRenameOfAiCopy(record, oldName, newName, opts = {}) {
       const partner = applyFactionRenameToPartner(aiSettlement, opts.host, oldName, newName);
       return { aiSettlement: partner.settlement, aiDailyLife, changed: partner.changed };
     }
-    let changed = false;
-    /** @param {unknown} v @returns {unknown} */
-    const walk = (v) => {
-      if (typeof v === 'string') { const next = substituteName(v, oldName, newName); if (next !== v) changed = true; return next; }
-      if (Array.isArray(v)) return v.map(walk);
-      if (isRecord(v)) return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)]));
+    const copy = isRecord(aiSettlement) ? /** @type {StoredRecord} */ (deepClone(aiSettlement)) : null;
+    let changed = copy ? applyFactionRenameToSettlement(copy, oldName, newName, { storeKind: !!opts.storeKind }).changed : false;
+    const idOld = factionIdFromName(oldName);
+    const idNew = factionIdFromName(newName);
+    /** the copy's own prose: tokens held out, the power's own moved by its key @param {string} text */
+    const prose = (text) => text.split(AI_TOKEN).map((part, k) => {
+      if (k % 2 === 0) return substituteName(part, oldName, newName);
+      const token = /** @type {RegExpMatchArray} */ (part.match(/^\u27E6(entity|pronoun):([^|\u27E7]+)\|([^\u27E7]+)\u27E7$/u));
+      return token[1] === 'entity' && token[2] === idOld ? `\u27E6entity:${idNew}|${substituteName(token[3], oldName, newName)}\u27E7` : part;
+    }).join('');
+    /** @param {unknown} v @param {unknown} twin the record's value at the same place @param {string} path @returns {unknown} */
+    const own = (v, twin, path) => {
+      if (typeof v === 'string') {
+        if (v === twin || COPY_HOMES.has(path)) return v;
+        const next = prose(v);
+        if (next !== v) changed = true;
+        return next;
+      }
+      if (Array.isArray(v)) {
+        const twins = Array.isArray(twin) ? twin : [];
+        for (let i = 0; i < v.length; i += 1) {
+          const id = isRecord(v[i]) ? v[i].id : undefined;
+          const match = typeof id === 'string' && id ? twins.find((t) => isRecord(t) && t.id === id) : twins[i];
+          v[i] = own(v[i], match, `${path}[]`);
+        }
+        return v;
+      }
+      if (isRecord(v)) {
+        const t = isRecord(twin) ? twin : {};
+        for (const [k, x] of Object.entries(v)) v[k] = own(x, t[k], path ? `${path}.${k}` : k);
+      }
       return v;
     };
-    const settlement = walk(aiSettlement);
-    const daily = walk(aiDailyLife);
-    return changed ? { aiSettlement: settlement, aiDailyLife: daily, changed } : { aiSettlement, aiDailyLife, changed };
+    if (copy) own(copy, record, '');
+    const daily = aiDailyLife == null ? aiDailyLife : own(deepClone(aiDailyLife), undefined, '\u0000');
+    return changed ? { aiSettlement: copy ?? aiSettlement, aiDailyLife: daily, changed } : { aiSettlement, aiDailyLife, changed };
   };
 }
+
+/** the narrative server's id tokens (`generate-narrative/entityRefWrapper.ts`), split out whole (a capture keeps them) */
+const AI_TOKEN = /(\u27E6(?:entity|pronoun):[^|\u27E7]+\|[^\u27E7]+\u27E7)/u;
+/** every home of the cascade and of its ledger: the copy's leaf there is the cascade's alone (124e-7 (a)) */
+const COPY_HOMES = new Set([...FACTION_RENAME_SURFACES, ...NON_CASCADED_SURFACES].map((surface) => surface.path));
 
 /**
  * THE TENSION FOLLOWS ONLY ON A RELATIONSHIP WHOSE OWN KEYS HOLD THE POWER (point 124e, the thirteenth chair's ruling 124e-7

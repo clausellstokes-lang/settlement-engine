@@ -13,7 +13,9 @@
  *   (b) every power of C dp-town-14 and C dp-hamlet-66, renamed "Zyx Quorum" and "Ashen Hand" and back: every leaf of the copy
  *       the record also holds equals the record's, after the rename and after the back;
  *   (c) the copy's own prose follows by the record's prose rule, once: a refined blurb (a home of the cascade), a refined line
- *       at a path the cascade does not walk, and the daily life.
+ *       at a path the cascade does not walk, and the daily life;
+ *   (d) the narrative server's id tokens (`⟦entity:<id>|…⟧`) are held out of the prose rule: the power's own token (its id is
+ *       name-derived, `faction.<snake name>`) moves to the new name's id, its shown text by the rule; another's stays as it stood.
  */
 import { describe, it, expect, beforeAll, vi } from 'vitest';
 import { create } from 'zustand';
@@ -127,5 +129,19 @@ describe('(c) the copy\'s own prose follows, once', () => {
     await renameTo(st, i, 'The Independent Bloc');
     expect(copyOf(st).aiSettlement.powerStructure.factions[i].desc).toBe(copy.powerStructure.factions[i].desc);
     expect(copyOf(st).aiSettlement.arrivalScene).toBe(copy.arrivalScene);
+  }, HEAVY);
+});
+
+describe('(d) the id tokens', () => {
+  it('C dp-hamlet-66 "The Independent Bloc" renamed "Ashen Hand": its own token moves by its key; a person\'s token stays', async () => {
+    const rec = born['dp-hamlet-66'];
+    const i = rec.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === 'The Independent Bloc');
+    const copy = clone(rec);
+    copy.thesis = '\u27E6entity:faction.the_independent_bloc|The Independent Bloc\u27E7 keeps the toll; \u27E6entity:npc_x|the Independent Bloc\'s clerk\u27E7 counts it for the Independent Bloc.';
+    const { st } = narrated(rec, copy);
+    await renameTo(st, i, 'Ashen Hand');
+    expect(copyOf(st).aiSettlement.thesis).toBe('\u27E6entity:faction.ashen_hand|Ashen Hand\u27E7 keeps the toll; \u27E6entity:npc_x|the Independent Bloc\'s clerk\u27E7 counts it for the Ashen Hand.');
+    await renameTo(st, i, 'The Independent Bloc');
+    expect(copyOf(st).aiSettlement.thesis).toBe(copy.thesis);
   }, HEAVY);
 });

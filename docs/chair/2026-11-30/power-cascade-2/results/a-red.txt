@@ -58,3 +58,20 @@ AssertionError: expected [ …(4) ] to deeply equal []
 
  Test Files  1 failed (1)
       Tests  2 failed | 1 passed (3)
+124e-7 (a) case (d) the id tokens, red first on 546eff3c1 (the host copy's pass is 124e-2's there, as on e2227ae3a), Tue Dec  1 16:50:41 UTC 2026
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/store/powerRenameAiCopySecondTarget.test.js > (d) the id tokens > C dp-hamlet-66 "The Independent Bloc" renamed "Ashen Hand": its own token moves by its key; a person's token stays
+AssertionError: expected '⟦entity:faction.the_independent_bloc|…' to be '⟦entity:faction.ashen_hand|Ashen Hand…' // Object.is equality
+
+Expected: "⟦entity:faction.ashen_hand|Ashen Hand⟧ keeps the toll; ⟦entity:npc_x|the Independent Bloc's clerk⟧ counts it for the Ashen Hand."
+Received: "⟦entity:faction.the_independent_bloc|Ashen Hand⟧ keeps the toll; ⟦entity:npc_x|the Ashen Hand's clerk⟧ counts it for the Ashen Hand."
+
+ ❯ tests/store/powerRenameAiCopySecondTarget.test.js:143:44
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
