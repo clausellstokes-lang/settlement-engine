@@ -177,7 +177,7 @@ describe('U5: the frozen export carries the DM\'s authored rites, and nothing li
     Object.assign(storeState, baseState(CUSTOM));
     await mountFrozenCardAndExport();
     expect(screen.getByRole('button', { name: /Export PDF/i }).getAttribute('title'))
-      .toBe('Export this settlement as a PDF, yours to keep even while frozen; it prints your own traditions as they are in your library today.');
+      .toBe('Export this settlement as a PDF, yours to keep even while frozen; it prints your own traditions as they are today.');
   }, 120_000);
 });
 

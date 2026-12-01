@@ -61,7 +61,10 @@ made true (`src/components/settlements/SettlementCard.jsx`, the export button's 
 | | The sentence |
 |---|---|
 | Before | Export this settlement as a PDF, yours to keep even while frozen |
-| Now | Export this settlement as a PDF, yours to keep even while frozen; it prints your own traditions as they are in your library today. |
+| Now | Export this settlement as a PDF, yours to keep even while frozen; it prints your own traditions as they are today. |
+
+The chair's 128-S9 accepted this form, replacing the first draft ("…as they are in your library today."), which the
+presumed-things walker rightly read as naming a library house; the walker was not taught an exception.
 
 ## F5: TWO CRISIS HOOKS (for the owner's veto; the chair's rulings 128-S7 F5 and 128-S8)
 
@@ -69,5 +72,7 @@ U1's rule: no new fact; no clause the town already says; with no collaborator ca
 
 | Where | As it prints now |
 |---|---|
-| `src/data/stressTypes.js` occupied, with `crisisHooks.js`'s slot | A resistance cell needs outside help: people who aren't known faces. The occupation's local collaborators include {the collaborator's name}. With no collaborator cast (15 of the 21 occupied births of C and V): A resistance cell needs outside help: people who aren't known faces. |
+| `src/data/stressTypes.js` occupied, ON THE LINE 08bbea4e7 | A resistance cell needs outside help: people who aren't known faces. The occupation's local collaborators include {name}, someone the players will recognise. (no collaborator cast: "…include someone the players will recognise.") |
+| `src/data/stressTypes.js` occupied, AT THE TIP, a collaborator cast (6 of the 21 occupied births of C and V) | A resistance cell needs outside help: people who aren't known faces. The occupation's local collaborators include {name}. |
+| `src/data/stressTypes.js` occupied, AT THE TIP, no collaborator cast (15 of 21: C 8, V 7) | A resistance cell needs outside help: people who aren't known faces. |
 | `src/data/stressTypes.js` succession_void | The would-be successors each believe theirs is the legitimate or best claim. Each of them is partly right. |
