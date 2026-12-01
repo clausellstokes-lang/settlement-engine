@@ -1,3 +1,11 @@
+# PERSON-RENAME 3 — LIVE STATE, updated 22:36 UTC on 2026-12-01: K12-S14 (with its addendum) AND K12-S15 BUILT; THE TIP IS THIS COMMIT
+
+- **K12-S15 and K12-S14's addendum** (the chair's messages of 19:13 and 20:16 UTC, on READER 124d's FINAL-4 on 5f510d6e7; they reached this seat at 20:47, after the K12-S14 tip 4b14c3c7b was sent): red a742eb8ed (the lost card over the 263: the reader's 904 / 13; a two-party `who` as prose; V dp-city-5 at 5f510d6e7's src); cure 940dad367 (the shields by id; a name reference no sentence); mutants 4722b6b1d (17 of 17); gates 28c56d6bd; strict d00c752f9; lighting census 964a72f0d; `INBOX-LINE-UNDO-AI-COPY.md` (F4, the line's).
+- **CONFIRMED at the tip:** the clone bar; the lost card 0 added; the server-built copies 62 of 62, the put-back 262 of 263, V dp-city-5 byte for byte, other names 0; births 1,800; first paint +914 / +551 / +542; touching set (119) and tests/lint: the line's 4 each; ratchet 167, strict 1,113.
+- **Next:** "TIP? 124d <sha>" with this push; the chair seats a delta reader and four shards.
+
+---
+
 # PERSON-RENAME 3 — LIVE STATE, updated 20:43 UTC on 2026-12-01: K12-S14 BUILT; THE TIP IS THIS COMMIT
 
 - **K12-S14** (the fourteenth chair's ruling of 18:52 UTC): red 9d7b2d730 (186 leaves at 5f510d6e7's src); cure 2a3def61b; the holders 757ffde22; mutants cd654eef6; another person of the exact name moves with him 16b8db7aa (THE CALL in the TIP: the ruling's items 2 and 3 differed on V dp-city-143's two leaves; decided by item 3, vetoable); literal it() 0e03b4d59; results 13fd01b54; lighting census 8934a8aa9.

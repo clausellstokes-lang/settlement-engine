@@ -36,3 +36,13 @@ V: the line 65144b7feaca2fd167c74ff3d95402442b6e6edc7a02f15788223eecbb82c636; th
 ## typechecks
 - at 4722b6b1d: typecheck:domain:strict REFUSED: src/domain/personRename.js 4 strict errors (the helper `idOf` stood between personNamesBefore's JSDoc and the function, so its parameters lost their types); cured by moving the helper above the doc block (no runtime change), then:
 - typecheck:domain:strict 1,113 of 1,113 (exit 0); typecheck:ratchet 167 of 167 (exit 0); personRenameAiCopyHomes 26 of 26 and domainAnyCastBaseline 19 of 19 after the move.
+## tests/lint whole at 964a72f0d (after the census door), 22:19:35-22:35:48 UTC
+ Test Files  3 failed | 234 passed (237)
+      Tests  4 failed | 3458 passed (3462)
+[gate-tail] exit: 1 (the gate's own status, not a pipe's)
+     × C1 — the live row set equals the frozen baseline in both directions 17ms
+     × GZIP sits inside the 1 % band around its committed figure 1ms
+     × RAW is EXACT: above fails, below demands the row be lowered 9ms
+     × ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY 77ms
+(the line's 4)
+## the lighting census by its door: 964a72f0d (titles 32,590 -> 32,600, suiteTitles 9,127 -> 9,130; files, parked, credited unchanged)
