@@ -16,6 +16,8 @@ import { transferRulingPower } from '../../src/domain/rulingPower.js';
 import { successorNpc } from '../../src/domain/worldPulse/successorNpc.js';
 import { officeAsHeld } from '../../src/data/officeHolderForms.js';
 import { connectionOf } from '../../src/domain/people/seatKeeperDisplay.js';
+import { applyEvent } from '../../src/domain/events/applyEvent.js';
+import { computePendingSuccession } from '../../src/store/settlementSliceHelpers.js';
 
 const PLAN_V = 'docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-V.json';
 /** @type {any} */ let born = null;
@@ -69,5 +71,31 @@ describe('127-33: a role handed on is the stored base word; each holder prints i
     expect(src.match(/role:\s*pending\.outgoingRole\b/g)?.length, 'both staged roles as stored').toBe(2);
     expect(src).not.toMatch(/roleHandedTo/);
     expect(readFileSync('src/data/officeHolderForms.js', 'utf8')).not.toMatch(/roleHandedTo|officeKeyOf/);
+  });
+});
+
+describe('127-34 (READER 127\'s FINAL 4, F2): filling her seat heals its wound, as it does a man\'s', () => {
+  // `events/mutateEntities.js :: assignNpcMutation` heals a staffing wound only where its description includes "(" + role + ")":
+  // a rule that reads the STORED role, so the wound's line is written with the stored word (`entities/npcs.js`, the line's code),
+  // never through the print door. RED at fca0c9502 (the line written through the door: "Lost key staff member: Eadgyth Klein
+  // (Elder Priestess)" stayed open after the fill) and at 61c58ed56 (the mint).
+  let n = 0;
+  const ev = (/** @type {string} */ type, /** @type {string} */ targetId, /** @type {any} */ payload) => ({ id: `ev_127_34_${++n}`, type, targetId, payload, cause: 'world_event', timestamp: '2026-12-01T00:00:00.000Z' });
+  const apply = (/** @type {any} */ t, /** @type {any} */ e) => { const r = applyEvent({ settlement: t, systemState: null, event: e, now: '2026-12-01T00:00:00.000Z' }); expect(r.veto ?? null, `${e.type} runs`).toBe(null); return r.nextSettlement; };
+  test('V dp-village-126: link Eadgyth Klein to her house, kill her as a pillar, fill the seat as the DM\'s prompt fills it', () => {
+    const t = JSON.parse(JSON.stringify(born));
+    const her = t.npcs.find((/** @type {any} */ x) => x.name === 'Eadgyth Klein');
+    const man = t.npcs.find((/** @type {any} */ x) => x.name === 'Meinhard Richter');
+    const house = (t.institutions || []).find((/** @type {any} */ i) => String(i.name).toLowerCase() === String(her.institution?.key || '').toLowerCase());
+    const instId = String(house?.id || house?.name || '');
+    expect(instId, 'anti-vacuity: her house').not.toBe('');
+    const linked = apply(t, ev('ASSIGN_NPC_TO_ROLE', her.id, { quality: 'competent', institutionId: instId }));
+    const killed = apply(JSON.parse(JSON.stringify(linked)), ev('KILL_NPC', her.id, { importance: 'pillar' }));
+    const wounds = (/** @type {any} */ s) => ((s.institutions || []).find((/** @type {any} */ i) => String(i.id || i.name) === instId)?.impairments || []).filter((/** @type {any} */ x) => x.type === 'staffing').map((/** @type {any} */ x) => x.description);
+    expect(wounds(killed), 'anti-vacuity: her death wounds her house, in the stored word').toEqual(['Lost key staff member: Eadgyth Klein (Elder Priest)']);
+    const pending = computePendingSuccession(linked, ev('KILL_NPC', her.id, { importance: 'pillar' }));
+    expect(pending?.outgoingRole, 'the prompt hands on the stored word').toBe('Elder Priest');
+    const filled = apply(killed, ev('ASSIGN_NPC_TO_ROLE', man.id, { quality: 'competent', role: pending.outgoingRole, institutionId: pending.linkedInstitutionIds?.[0] || instId }));
+    expect(wounds(filled), 'the wound heals').toEqual([]);
   });
 });
