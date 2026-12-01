@@ -761,3 +761,7 @@ finding outside the leak; pull request #74.
   particulars by message only) and four Sonnet shards LAND130 (`prompts/SHARD-LAND130-{1..4}.txt`).** Still owed by the
   builder: one measured line on the signed-in admin's road after the chair's earlier step alone (the reader's (3) covers
   it too).
+- 23:56 UTC on 2026-12-01: READER 130 is session_019yED1SrLtoiL78H9ER8awP (`lane/reader-130-2026-12-01`, Opus max, seated 23:56; the particulars sent by message
+  at 23:5x, the owner's earlier step and the builder's step among them). Shards LAND130 1 to 4 on 60536f570:
+  session_019yED1PbhVPhoo9frNhwfuu, session_019yED1Ru5ozfBayKABZEUTk, session_019yED1NCNWbDyTUUon4ywWi,
+  session_019yED1NSM9C5oCMEGrFHvy2 (Sonnet, seated 23:56). Compare with `sh /home/user/shards/cmp.sh LAND130`.
