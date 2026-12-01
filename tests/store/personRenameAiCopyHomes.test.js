@@ -235,25 +235,29 @@ describe('K12-S14: the copy\'s NAME REFERENCES (the server\'s `connectionsMap[].
 });
 
 describe('K12-S14: where ANOTHER entity held the person\'s exact old name, the copy\'s name reference is left as it stood (each kind)', () => {
-  /** @type {Array<[string, (rec: any) => void]>} */
-  const KINDS = [
-    ['a service', (rec) => { rec.availableServices.equipment = [...rec.availableServices.equipment, { name: 'Gregor Weber', desc: 'Weaving.', institution: 'Shepherd collective' }]; }],
-    ['a power (its label)', (rec) => { rec.powerStructure.factions = [...rec.powerStructure.factions, { faction: 'Gregor Weber', power: 1 }]; }],
-    ['a quarter', (rec) => { rec.spatialLayout = { ...(rec.spatialLayout || {}), quarters: [...(rec.spatialLayout?.quarters || []), { name: 'Gregor Weber' }] }; }],
-    ['the town', (rec) => { rec.name = 'Gregor Weber'; }],
-  ];
-  for (const [kind, plant] of KINDS) {
-    it(`C dp-thorp-109: ${kind} also named "Gregor Weber": the reference is left as it stood; the card follows`, async () => {
-      const rec = clone(born.thorp109); plant(rec);
-      const c0 = clone(rec);
-      REFINEMENT_PASSES.connectionsMap.apply(c0, { items: [{ from: 'Gregor Weber', to: 'Florentin Schneider', via: '', nature: 'owes money to' }] });
-      open(rec, c0);
-      await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
-      const c = copy();
-      expect(c.connectionsMap[0].from, 'left as it stood').toBe('Gregor Weber');
-      expect(c.npcs[idx(rec, 'Gregor Weber')].name, 'the card follows').toBe(NEW);
-    });
-  }
+  /** a holder of "Gregor Weber" planted in the record: the copy's reference is left as it stood, the card follows @param {(rec: any) => void} plant */
+  const leftFor = async (plant) => {
+    const rec = clone(born.thorp109); plant(rec);
+    const c0 = clone(rec);
+    REFINEMENT_PASSES.connectionsMap.apply(c0, { items: [{ from: 'Gregor Weber', to: 'Florentin Schneider', via: '', nature: 'owes money to' }] });
+    open(rec, c0);
+    await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
+    const c = copy();
+    expect(c.connectionsMap[0].from, 'left as it stood').toBe('Gregor Weber');
+    expect(c.npcs[idx(rec, 'Gregor Weber')].name, 'the card follows').toBe(NEW);
+  };
+  it('C dp-thorp-109: a service also named "Gregor Weber": the reference is left as it stood; the card follows', async () => {
+    await leftFor((rec) => { rec.availableServices.equipment = [...rec.availableServices.equipment, { name: 'Gregor Weber', desc: 'Weaving.', institution: 'Shepherd collective' }]; });
+  });
+  it('C dp-thorp-109: a power (its label) also named "Gregor Weber": the reference is left as it stood; the card follows', async () => {
+    await leftFor((rec) => { rec.powerStructure.factions = [...rec.powerStructure.factions, { faction: 'Gregor Weber', power: 1 }]; });
+  });
+  it('C dp-thorp-109: a quarter also named "Gregor Weber": the reference is left as it stood; the card follows', async () => {
+    await leftFor((rec) => { rec.spatialLayout = { ...(rec.spatialLayout || {}), quarters: [...(rec.spatialLayout?.quarters || []), { name: 'Gregor Weber' }] }; });
+  });
+  it('C dp-thorp-109: the town also named "Gregor Weber": the reference is left as it stood; the card follows', async () => {
+    await leftFor((rec) => { rec.name = 'Gregor Weber'; });
+  });
   it('C dp-thorp-109: ANOTHER PERSON of the exact name (two "Gregor Weber"): the record\'s join by name renames both cards (L2), so every holder of the old name takes the new one, and the reference follows them, as on the line', async () => {
     const rec = clone(born.thorp109); rec.npcs = [...rec.npcs, { ...clone(rec.npcs.find((/** @type {any} */ n) => n.name === 'Gregor Weber')), id: 'npc_second_gregor' }];
     const c0 = clone(rec);
