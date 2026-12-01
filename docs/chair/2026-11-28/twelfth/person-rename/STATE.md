@@ -1,3 +1,13 @@
+# PERSON-RENAME 3 — LIVE STATE, updated 18:22 UTC on 2026-12-01: K12-S13 BUILT; THE TIP IS THIS COMMIT
+
+- **The seat:** PERSON-RENAME 3, builder of 124d, seated by the fourteenth chair (session_019yED1NvWK6am5kNmc2radA), from 83a2faaa2. Its predecessor's scratch was lost; nothing here depends on it.
+- **K12-S13 (the AI copy a second target of the record's rule set):** red a742eb8ed (the bar on the 263, probes 21 and 22, the id tokens; red at 83a2faaa2's src), cure 10eae9750 (`factionRename.js :: personAiCopyPass`, `personRename.js :: personNamesBefore`, `narrativeMutations.js :: applyPersonRenameToAiData` with no rule of its own, `aiSlice.js`'s call), mutants 16398468f (every one red; two new cases kill O6 and N9b), 17463ae9e (the any-cast ratchet: `unknown`, not `any`), the lighting census by its door 94ab92635.
+- **CONFIRMED at the tip (executed by this seat; rows under `results/s13/`):** the 263 × four acts: the copy equals the record leaf for leaf; probe 21 (the reader's, unchanged): keyed goals 158 / 158, stale 77 = the record's 77, pointing at the namesake 0, put-back 262 of 263 = the record's; probe 22's cases kept, other entities' names 0 (L2's 3 keys the record's own); births 1,800 of 1,800 equal to the line's; first paint +914 / +556 / +327 against fresh builds of 08bbea4e7; typecheck:ratchet 167, strict 1,113; observed-shape, writer-reach, wiring census exit 0; the touching set 118 files, the 4 reds the line's; tests/lint whole 3,458 of 3,462, the line's 4.
+- **UNVERIFIED:** the four shards on this tip (the chair's); a real AI narrative's shape (every count is on a clone of the record, which the measure accepted as the copy's shape).
+- **Next:** "TIP? 124d <sha>" to the chair with this push; then idle for the reader's delta.
+
+---
+
 # PERSON-RENAME 2 — LIVE STATE, updated 19:45 UTC on 2026-11-30: K12-S9, S10 AND S11 BUILT; THE TIP IS THIS COMMIT
 
 - **K12-S10:** N21 and N9 closed by tests (01caddced), V7 shown red; probe 17 named (TIP rule 3, L2b, L2c; 128b4e24c).

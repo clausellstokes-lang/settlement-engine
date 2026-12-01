@@ -10,3 +10,13 @@
 (the line's 4: editCorpusRatchet A3 / A4 / A7, proseComposed A0b; the same titles at 08bbea4e7: results/merge08/touching-reds-at-08bbea4e7.txt)
 ## tests/lint whole, first run at 10eae9750's code (17:16-17:32 UTC): 5 files / 9 tests failed: the line's 4, the lighting census (the two new test files: its door, below), and domainAnyCastBaseline's 4 (personNamesBefore's '@returns {any}': cured in 17463ae9e; the file alone 19 of 19)
 ## typecheck:ratchet 167 of 167; typecheck:domain:strict 1,113 of 1,113 (the push hook at 10eae9750 and again by hand at 17463ae9e); check-observed-shape-readers exit 0; check-writer-reach exit 0; wiring-census --check exit 0 (861 pools)
+## tests/lint whole at 94ab92635 (after the census door), 18:03-18:19 UTC: sh scripts/gate-tail.sh npx vitest run tests/lint
+ Test Files  3 failed | 234 passed (237)
+      Tests  4 failed | 3458 passed (3462)
+[gate-tail] exit: 1 (the gate's own status, not a pipe's)
+     × C1 — the live row set equals the frozen baseline in both directions 14ms
+     × GZIP sits inside the 1 % band around its committed figure 1ms
+     × RAW is EXACT: above fails, below demands the row be lowered 12ms
+     × ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY 79ms
+(the line's 4: the same titles as results/s11/gates.txt and READER 124d's lint-reds-messages-base-eff69dc72.txt)
+## the lighting census by its door: 94ab92635 (files 3,903 -> 3,905, titles 32,561 -> 32,577); the walker 34 of 34 without the variable
