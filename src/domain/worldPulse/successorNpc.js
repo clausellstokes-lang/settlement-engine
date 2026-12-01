@@ -32,7 +32,9 @@ export function successorNpc(ousted = {}, rng) {
   return {
     id: `npc.successor_${num}`,
     name: pick(FIRST_NAMES),
-    role: ousted.role || ousted.category || '',
+    // 127-31 (F4): the seat's role passes from its KEY (an office or a 127 title in its giver's form reads as its office or face),
+    // in the fresh successor's form: the successor holds no title of its own, so the key
+    role: roleHandedTo(ousted.role, null) || ousted.category || '',
     category: ousted.category,
     // GREEN-TIP (2026-11-10): the successor inherits the seat's powers and house AS WRITTEN on the ousted card (its
     // `memberships` and `institution`, the current vocabulary); it copied the retired `factionAffiliation`, so on a
@@ -99,4 +101,5 @@ export function replaceOustedNpcs(settlement, oustedNames, rng) {
   });
   return changed ? { ...settlement, npcs } : settlement;
 }
+import { roleHandedTo } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-31 F4)
 import { heldCardLine } from '../../data/people/personMention.js'; // E8b (G30): the successor copies a bound line in its held form (here, below the cited lines)

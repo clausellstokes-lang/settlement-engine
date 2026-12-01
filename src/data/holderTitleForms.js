@@ -11,26 +11,10 @@
  * (`faceOfRole`). Pure data, no draw.
  */
 
-import { OFFICE_HOLDER_FORMS } from './officeHolderForms.js'; // CULTURE-TRUE 127 (127-25): the office's holder form, one table (a zero-import leaf)
+import { CULTURE_TRUE_127_FORMS, OFFICE_HOLDER_FORMS, officeKeyOf } from './officeHolderForms.js'; // CULTURE-TRUE 127 (127-25): the office's holder form, one table (a zero-import leaf)
 
-/** CULTURE-TRUE 127's six faces and their forms (one source: `CULTURE_TRUE_127_FACES` is its keys). @type {Readonly<Record<string, Readonly<{ female?: string, male?: string, any?: string }>>>} */
-const CULTURE_TRUE_127_FORMS = Object.freeze({
-  // CULTURE-TRUE 127 (Q-F, the thirteenth chair's 127-2 of 2026-11-30, on the owner's "setting agnostic"): a face whose own word
-  // belongs to one faith (the dean, the bishop, the hospitaller) or one nation (the reeve's three) takes, for EVERY holder,
-  // the plain word for the office; `card.institution.title` keeps the registry face, so no key, matcher or table moves.
-  // Every card of these faces is born with a gender (C 900 + V 900: 1,620 cards, none without); `any` is a holder of either sex.
-  'the dean': Object.freeze({ male: 'the senior priest', female: 'the senior priestess' }),
-  'the bishop': Object.freeze({ male: 'the chief priest', female: 'the chief priestess' }),
-  'the hospitaller': Object.freeze({ any: 'the keeper of the sick' }),
-  'the reeve': Object.freeze({ any: 'the overseer' }),
-  'the granary reeve': Object.freeze({ any: 'the granary keeper' }),
-  'the peat-reeve': Object.freeze({ any: 'the peat-master' }),
-  // 127-14 / 127-15 (the chair's signed words table, 2026-11-30): the priest's and the elder priest's honorifics are a pair
-  // (Priest / Priestess, Elder Priest / Elder Priestess), so a woman's sex is minted into her stored title, and both pages
-  // (the players' card keeps no gender) print the honorific the title gives
-  'the priest': Object.freeze({ female: 'the priestess' }),
-  'the elder priest': Object.freeze({ female: 'the elder priestess' }),
-});
+// CULTURE_TRUE_127_FORMS (127's six faces and their forms) lives in the zero-import leaf officeHolderForms.js since 127-31 (F4): the
+// first-paint hand-over (`roleHandedTo`) reads it there; one source, imported here
 
 /** face → { female?: string, male?: string, any?: string } the holder's form (`any`: a holder of either sex). @type {Readonly<Record<string, Readonly<{ female?: string, male?: string, any?: string }>>>} */
 export const HOLDER_TITLE_FORMS = Object.freeze({
@@ -101,7 +85,10 @@ export const CULTURE_TRUE_127_FACES = Object.freeze(Object.keys(CULTURE_TRUE_127
  */
 export function cultureTrueFaceOfRole(card) {
   const face = faceOfRole(card);
-  return CULTURE_TRUE_127_FACES.includes(face) ? face : /** @type {Record<string, any> | null} */ (card && typeof card === 'object' ? card : null)?.role;
+  // 127-31 (READER 127's FINAL 3, F1): an office minted in its holder's form ("Elder Priestess", 127-25) reads as its OFFICE KEY
+  // here, the one door every 127 matcher reads, before any holder test (the crisis head, the rare masters): "Elder Priestess"
+  // misses no rule "Elder Priest" met
+  return CULTURE_TRUE_127_FACES.includes(face) ? face : officeKeyOf(/** @type {Record<string, any> | null} */ (card && typeof card === 'object' ? card : null)?.role);
 }
 
 /**
@@ -149,17 +136,5 @@ export function titleWordKey(text) {
   return String(text ?? '').replace(FORM_RE, (m) => FORM_TO_FACE.get(m.toLowerCase()) ?? m);
 }
 
-/**
- * THE OFFICE MINTED IN ITS HOLDER'S FORM (CULTURE-TRUE 127, the fourteenth chair's 127-25 of 2026-12-01, replacing 127-21's
- * print-time `officeFormOf`, which read the sex through the honorific's fallback to a person's `gender`): AT BIRTH, the office a
- * dual-hat leader is given (`officeTitles.js`) takes its woman's form (`OFFICE_HOLDER_FORMS`) where her STORED title is a 127
- * face's woman's form ("the priestess", "the senior priestess", "the elder priestess": "Elder Priest" -> "Elder Priestess").
- * Read once, at the mint (people/castPowers.js); never `gender`; every reader prints the stored word.
- * @param {string} office @param {unknown} card @returns {string}
- */
-export function officeForHolder(office, card) {
-  const c = /** @type {Record<string, any> | null} */ (card && typeof card === 'object' ? card : null);
-  const face = c?.institution?.title;
-  const female = typeof face === 'string' && CULTURE_TRUE_127_FACES.includes(face) ? CULTURE_TRUE_127_FORMS[face].female : undefined;
-  return female && c?.title === female ? OFFICE_HOLDER_FORMS[office]?.female ?? office : office;
-}
+// THE OFFICE MINTED IN ITS HOLDER'S FORM (`officeForHolder`, 127-25) lives in officeHolderForms.js since 127-31 (F4), re-exported here
+export { officeForHolder } from './officeHolderForms.js';

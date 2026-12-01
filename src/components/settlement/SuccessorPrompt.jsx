@@ -23,6 +23,7 @@
 
 import { Crown, UserPlus, ArrowRight } from 'lucide-react';
 import { useStore } from '../../store/index.js';
+import { roleHandedTo } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-31 F4)
 import { GOLD, INK, MUTED, SECOND, BORDER, CARD, sans, FS, SP, swatch } from '../theme.js';
 import DialogClose from '../primitives/DialogClose.jsx';
 import Button from '../primitives/Button.jsx';
@@ -71,7 +72,7 @@ export default function SuccessorPrompt() {
       target: npc.id || npc.name,
       fields: {
         institutionId,
-        role: pending.outgoingRole || 'replacement',
+        role: roleHandedTo(pending.outgoingRole, npc) || 'replacement', // CULTURE-TRUE 127 (127-31 F4): the key, in the successor's own form
         quality: 'competent',          // sensible default — user can adjust
         causeOverride: 'world_event',  // the vacuum-filling is the world's doing
         description: `${npc.name} succeeds ${pending.outgoingNpcName}.`,
@@ -88,10 +89,10 @@ export default function SuccessorPrompt() {
   function pickNew() {
     stageComposerIntent({
       type: 'ADD_NPC',
-      target: pending.outgoingRole ? `New ${pending.outgoingRole}` : 'New Appointee',
+      target: pending.outgoingRole ? `New ${roleHandedTo(pending.outgoingRole, null)}` : 'New Appointee', // 127-31 (F4): the key
       fields: {
         importance: 'key',
-        role: pending.outgoingRole || '',
+        role: roleHandedTo(pending.outgoingRole, null) || '', // CULTURE-TRUE 127 (127-31 F4): a new card holds no title: the key
         institutionId,               // buildEvent maps this to linkedInstitutionIds
         causeOverride: 'world_event',
         description: `A new figure rises to fill the vacuum left by ${pending.outgoingNpcName}.`,
