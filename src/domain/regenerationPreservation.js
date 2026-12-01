@@ -197,6 +197,19 @@ function keepersOf(previousNpcs, mode, lockedIds, lockedIdsOnly = false) {
 }
 
 /**
+ * The characters a reroll in this mode keeps, read by the SAME predicate the merge uses (keepersOf), so a caller can
+ * hold what they carry BEFORE the fresh roll deals around them. POINT 128 U4 (PAGE-TRUTH, the chair's ruling 128-S7 F2):
+ * `regenNPCsPipeline` holds the kept cards' "How they deal" lines first. Read-only: the previous roster's own objects.
+ *
+ * @param {RosterMember[]|null|undefined} previousNpcs
+ * @param {{ mode?: string, locks?: Record<string, unknown>|null, lockedIdsOnly?: boolean }} [options]
+ * @returns {RosterMember[]}
+ */
+export function keptNpcsOf(previousNpcs, options = {}) {
+  return keepersOf(previousNpcs, options.mode, lockedNpcIdSet(options.locks), options.lockedIdsOnly === true);
+}
+
+/**
  * How many characters a reroll in this mode must find room for.
  *
  * Exported so a caller can size the fresh roll BEFORE generating it. Roster

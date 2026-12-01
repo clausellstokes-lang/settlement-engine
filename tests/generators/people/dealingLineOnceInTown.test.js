@@ -13,7 +13,7 @@
  * THE MUTANT: the town's held lines not handed to the overlay (narrativeGenerator.js :: enrichNpcCoherence) reds the first case.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
+import { generateSettlementPipeline, regenNPCsPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { presentationOnce } from '../../../src/generators/npc/dealingGuard.js';
 import { NPC_PRESENTATION_MODES } from '../../../src/data/npcData.js';
@@ -78,4 +78,34 @@ describe('POINT 128 U4: presentationOnce takes the one roll a plain pick took', 
     const guarded = onStream('dg-a', () => presentationOnce(rows, new Set(rows.map(lineOf))));
     expect(guarded).toEqual(plain);
   });
+});
+
+/**
+ * THE PEOPLE REROLL (READER 128's finding 2; the chair's ruling 128-S7 F2): the guard is TOWN-scoped on every road that seats
+ * people. `regenNPCsPipeline` deals a fresh roster and then seats the cards the DM keeps (a DM's edit sets `_authored`;
+ * rebalance keeps canon), so a kept card's line must be HELD before the fresh cards deal, and the kept card never changes.
+ * Red at 0ec4cf5fe/edcb04ae2: on these three rerolls a fresh card takes the kept card's own line (C dp-town-4 prints
+ * "Helpful within the limits of their role…" twice). THE MUTANT: the kept lines not handed to the overlay reds all three.
+ */
+const OVERLAY_ROWS = new Set(Object.values(NPC_PRESENTATION_MODES).flat().map((p) => JSON.stringify(p)));
+const keepsItsLineAlone = (seed, regenSeed) => {
+  const town = born('town', seed);
+  const at = town.npcs.findIndex((n) => OVERLAY_ROWS.has(JSON.stringify(n?.presentation)));
+  expect(at).toBeGreaterThanOrEqual(0);
+  const keeper = town.npcs[at];
+  const edited = { ...town, npcs: town.npcs.map((n, i) => (i === at ? { ...n, _authored: true, _userEdits: { name: { value: n.name, originalValue: n.name, editedAt: '2026-12-01T00:00:00.000Z' } } } : n)) };
+  const out = regenNPCsPipeline(edited, town.config, { seed: regenSeed, mode: 'rebalance' });
+  const npcs = out?.npcs || out?.settlement?.npcs || [];
+  const kept = npcs.filter((n) => n?._authored && n.name === keeper.name);
+  expect(kept).toHaveLength(1);
+  expect(kept[0].presentation).toEqual(keeper.presentation);
+  const others = npcs.filter((n) => n !== kept[0]).map((n) => n?.presentation?.behaviour);
+  expect(others.length).toBeGreaterThan(1);
+  expect(others.filter((b) => b === keeper.presentation.behaviour), 'a fresh card took the kept card\'s line').toEqual([]);
+};
+
+describe('POINT 128 U4 (128-S7 F2): through a people reroll, a kept card\'s line is held first', () => {
+  it('C town dp-town-4, reroll reader128-regen-2: no fresh card takes the kept card\'s line', () => { keepsItsLineAlone('dp-town-4', 'reader128-regen-2'); });
+  it('C town dp-town-4, reroll reader128-regen-5: no fresh card takes the kept card\'s line', () => { keepsItsLineAlone('dp-town-4', 'reader128-regen-5'); });
+  it('C town dp-town-13, reroll reader128-regen-3: no fresh card takes the kept card\'s line', () => { keepsItsLineAlone('dp-town-13', 'reader128-regen-3'); });
 });

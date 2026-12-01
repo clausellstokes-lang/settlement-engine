@@ -946,10 +946,10 @@ export const withHallCapture = (settlement, npcs, opts = {}) => {
  *   powerStructure/institutions/tier/config and the live state enrichment reads.
  * @returns {Array} the enriched npc list
  */
-export const enrichNpcCoherence = (settlement) => {
+export const enrichNpcCoherence = (settlement, opts = {}) => { // opts.heldDealing (POINT 128 U4, 128-S7 F2): the "How they deal" lines the people a reroll KEEPS hold, held first
   const npcs = settlement.npcs || [];
   const summary = { ...genSettSummary(settlement), facts: () => factsOf(settlement) }; // CENSUS-4: the declared NPC pools answer the record's facts
-  const secretsNow = npcs.map((n) => n?.secret?.what); const dealingNow = npcs.map((n) => n?.presentation?.behaviour); const enrichedNpcs = npcs.map((npc, idx) => { const e = buildPoliticalNarrative(npc, idx, summary, npcs, heldByOthers(secretsNow, idx), heldByOthers(dealingNow, idx)); secretsNow[idx] = e?.secret?.what; dealingNow[idx] = e?.presentation?.behaviour; return e; }); // REVIEW-INTAKE-4: the overlay refuses a secret another figure holds (MERGE-R2: inside the census's declared draw); POINT 128 U4: and a "How they deal" line another figure holds
+  const secretsNow = npcs.map((n) => n?.secret?.what); const dealingNow = npcs.map((n) => n?.presentation?.behaviour); const enrichedNpcs = npcs.map((npc, idx) => { const e = buildPoliticalNarrative(npc, idx, summary, npcs, heldByOthers(secretsNow, idx), [...(opts.heldDealing || [])].reduce((held, line) => held.add(line), heldByOthers(dealingNow, idx))); secretsNow[idx] = e?.secret?.what; dealingNow[idx] = e?.presentation?.behaviour; return e; }); // REVIEW-INTAKE-4: the overlay refuses a secret another figure holds (MERGE-R2: inside the census's declared draw); POINT 128 U4: and a "How they deal" line another figure holds
   const rawMergedNpcs = mergeNPCLists(
     enrichedNpcs,
     settlement.powerStructure?.factions || [],

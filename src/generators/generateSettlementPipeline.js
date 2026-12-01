@@ -30,7 +30,7 @@ import { withCustomContent } from '../lib/dependencyEngine.js';
 // prose, and a raw substring swap there corrupts a SURVIVOR whose name merely
 // starts with the departed one — one rule, one place, Unicode-aware boundaries.
 import { substituteWholeWord } from '../lib/narrativeMutations.js';
-import { mergePreservedNpcs } from '../domain/regenerationPreservation.js';
+import { mergePreservedNpcs, keptNpcsOf } from '../domain/regenerationPreservation.js';
 // The LOCKS leaf (importless but for clone.js), already in this chunk through
 // regenerationPreservation — the full-generate carry reads the same id set the
 // section reroll does, so the two paths can never disagree about what is locked.
@@ -567,7 +567,7 @@ export function regenNPCsPipeline(settlement, handedConfig, options = {}) {
     // MERGE-234, one tie writer — so the seam is handed no ties). MERGE-CAR: CENSUS-4 R12's roster fitter
     // is retired here (the chair's SC-1 ruling): a card's powers are its memberships, born by rank.
     const view = { ...settlement, npcs, config };
-    const enrichedNpcs = enrichNpcCoherence(view);
+    const enrichedNpcs = enrichNpcCoherence(view, { heldDealing: new Set(keptNpcsOf(/** @type {{npcs?: Array<Record<string, unknown>>}} */ (settlement).npcs, { mode: options.mode, locks: options.locks }).map((n) => /** @type {any} */ (n)?.presentation?.behaviour).filter((b) => typeof b === 'string' && b.trim()).map((b) => b.trim())) }); // POINT 128 U4 (128-S7 F2; READER 128's finding 2): the guard is TOWN-scoped on this road too: the cards the DM keeps are seated AFTER this enrichment, so their "How they deal" lines are HELD first (read by the merge's own predicate) and the fresh cards deal around them; a kept card never changes; the trait lines are the town pass's below (`keep`). One line, so no cited line moves
     // ALLEGIANCE-CAR1 (2026-11-08; the chair's ruling on the trace partition, the LIFECYCLE condition): the seam dealt
     // the regenerated cast's hidden allegiances; their receipts replace the record's `people-allegiance` run.
     const allegianceReceipts = takeAllegianceReceipts(view);
