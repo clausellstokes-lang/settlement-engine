@@ -1,35 +1,37 @@
 /**
- * data/officeHolderForms.js — CULTURE-TRUE 127 (the fourteenth chair's 127-25 / 127-27 of 2026-12-01): the office's holder form
- * and its key, a zero-import leaf so first paint (people/cardPowers.js :: cardHatsOf) reads the key without the office table
- * (officeTitles.js re-exports both as its own).
+ * data/officeHolderForms.js — CULTURE-TRUE 127 (the fourteenth chair's ruling 127-33 of 2026-12-01): THE OFFICE AS ITS HOLDER
+ * HOLDS IT, AT PRINT. A zero-import leaf, so first paint carries the door and its small map without the forms tables.
+ *
+ * STORED, every person's `role` (and the tie rows' `npc1Role` / `npc2Role`, which copy it) is the office's BASE word ("Elder
+ * Priest"), exactly as the line writes it: every rule that reads a role reads what it read before 127 (the mint into `role`,
+ * 127-25 to 127-32, is dropped: a kept person's reroll slot read the printed word).
+ * PRINTED, every printer of a person's office or role asks `officeAsHeld`: the office in its holder's form where her STORED
+ * TITLE is a minted woman's title (127-15's words: "the priestess" beside "Elder Priest" prints "Elder Priestess"),
+ * else the role as stored. Never the card's drawn sex: a saved town's "the priest" holds no sex and prints the base office beside it.
+ * The owner's to veto (docs/chair/2026-11-30/culture-titles/OWNER-VETO-127.md 5b3).
  */
 
 /**
- * THE OFFICE IN ITS HOLDER'S FORM (CULTURE-TRUE 127, the fourteenth chair's ruling 127-25 of 2026-12-01, under 127-15's signed
- * words table): an office whose word the 127 mint gives a woman's form. It is MINTED AT BIRTH into her stored office word (the
- * card's `role`, which her tie rows copy), like her title, from her STORED title (`holderTitleForms.js :: officeForHolder`); every
- * reader prints the stored word and derives nothing at print; the SEAT keeps the office's base name (a later holder may be a man).
- * A RULE that asks an office reads `officeKeyOf` (the form reads as its office). The owner's to veto (OWNER-VETO-127.md 5b3).
- * @type {Readonly<Record<string, Readonly<{ female: string }>>>}
+ * The office's form for a woman holder (127-15's signed words). @type {Readonly<Record<string, Readonly<{ female: string }>>>}
  */
 export const OFFICE_HOLDER_FORMS = Object.freeze({ 'Elder Priest': Object.freeze({ female: 'Elder Priestess' }) });
-/** @type {ReadonlyMap<string, string>} a holder's form of an office -> the office */
-const OFFICE_OF_FORM = new Map(Object.entries(OFFICE_HOLDER_FORMS).flatMap(([office, f]) => Object.values(f).map((form) => /** @type {[string, string]} */ ([form, office]))));
-/** THE OFFICE'S KEY: a stored holder's form reads as its office ("Elder Priestess" -> "Elder Priest"), any other word as it
- *  stands. For rules only; a print reads the stored word. @param {unknown} office @returns {any} */
-export function officeKeyOf(office) {
-  return typeof office === 'string' ? OFFICE_OF_FORM.get(office) ?? office : office;
-}
 
 /**
- * THE WORD A ROLE HANDS ON (CULTURE-TRUE 127, the fourteenth chair's 127-31 F4 and 127-32, READER 127's FINAL 3: a kept transfer
- * wrote "Elder Priestess" to a man): where a `role` passes from one holder to another (a kept seat's heir, a pulse successor, the
- * DM's successor prompt), it is written as the office's bare KEY ("Elder Priestess" -> "Elder Priest"), never the giver's form and
- * never by `gender`; no forms table rides in first paint (127-32). A woman receiver then prints the base office beside her own title:
- * NAMED in the limits (a hand-over in the pulse; the line's own reading for every woman holder).
- * @param {unknown} role the giver's stored role @returns {any}
+ * THE MINTED WOMEN'S TITLES (the woman's forms of `holderTitleForms.js :: CULTURE_TRUE_127_FORMS`: 127-15's words and Q-F's), as
+ * KEYS: a lookup of her stored title, never a printed line. Held equal to that table's woman's forms by
+ * tests/domain/titleKeyDoor127.test.js (the table is not in first paint; this door is). @type {Readonly<Record<string, true>>}
  */
-export function roleHandedTo(role) {
-  return officeKeyOf(role);
-}
+export const WOMAN_TITLES = Object.freeze({ 'the senior priestess': true, 'the chief priestess': true, 'the priestess': true, 'the elder priestess': true });
 
+/**
+ * THE ONE PRINT DOOR of a person's office or role (127-33): `role` (the card's own, or a copy of it such as a tie row's
+ * `npc1Role`) as `card` holds it: the office's woman's form where her STORED title is a minted woman's title, else `role` as it
+ * stands. A pure function of the card's STORED words; never a rule's input.
+ * @param {unknown} card the person @param {unknown} [role] the role to print (default: the card's own `role`) @returns {any}
+ */
+export function officeAsHeld(card, role) {
+  const c = /** @type {Record<string, any> | null} */ (card && typeof card === 'object' ? card : null);
+  const word = role === undefined ? c?.role : role;
+  return typeof word === 'string' && Object.hasOwn(OFFICE_HOLDER_FORMS, word) && typeof c?.title === 'string' && Object.hasOwn(WOMAN_TITLES, c.title)
+    ? OFFICE_HOLDER_FORMS[word].female : word;
+}

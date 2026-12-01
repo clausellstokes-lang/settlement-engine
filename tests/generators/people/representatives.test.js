@@ -23,8 +23,6 @@ import { seatMintTitleFor } from '../../../src/generators/people/mintTitles.js';
 import { isVeiledPower, veiledOfInstitution } from '../../../src/domain/people/cardVeil.js';
 import { leaderHouseOf, officeLiteralOf } from '../../helpers/dualHatOracle.js'; // COHERENCE-POWERS-3 (F9): the expectation's own oracle, literals
 import { backingArchetypeOf } from '../../../src/domain/dossier/powerSupport.js';
-import { OFFICE_HOLDER_FORMS } from '../../../src/data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-30): the office's holder form, src's table
-import { CULTURE_TRUE_127_FACES, HOLDER_TITLE_FORMS } from '../../../src/data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-30): the title's minted forms
 
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 /**
@@ -81,13 +79,7 @@ function assertCast(s, label) {
     // COHERENCE-POWERS re-key (the dual hat): the governing power's first, where a house leads, carries the
     // office in its `role` beside its house's title; every other card's role is its title (M-1b)
     if (hat && card.memberships.some((m) => m.power === governingName && m.rank === 1)) {
-      // CULTURE-TRUE 127 (127-29, 127-30): 127-25 mints a woman holder's form of the office into her role at birth, from her
-      // STORED title; read both ways from src's own tables (no form literal here): where her stored title is a 127 face's
-      // minted woman's form, her role is EXACTLY the office's tabled woman's form; otherwise EXACTLY the office, as before
-      const office = officeLiteralOf(governingName, s.tier);
-      const face = card.institution?.title;
-      const mintedWoman = CULTURE_TRUE_127_FACES.includes(face) && HOLDER_TITLE_FORMS[face]?.female === card.title;
-      expect(card.role, `${label}: ${card.id} the leader's office`).toBe(mintedWoman ? (OFFICE_HOLDER_FORMS[office]?.female ?? office) : office);
+      expect(card.role, `${label}: ${card.id} the leader's office`).toBe(officeLiteralOf(governingName, s.tier));
     } else expect(card.role, `${label}: ${card.id} role is the title (M-1b)`).toBe(card.title);
     // FIX-PUBLIC-VEIL: the veil bit is stamped at birth, a boolean, and equal to the one predicate read on the FINAL record
     expect(typeof card.institution.veiled, `${label}: ${card.id} carries the veil bit`).toBe('boolean');

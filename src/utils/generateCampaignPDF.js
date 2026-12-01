@@ -457,10 +457,10 @@ function buildNPCConnections(d, campaignName, settlements, pageN) {
       connections.push({
         home: save.name || save.settlement?.name,
         npc:  entry.npcName,
-        role: entry.npcRole,
+        role: copiedRoleAsHeld(save.settlement?.npcs, { id: entry.npcId, name: entry.npcName }, entry.npcRole), // 127-33: the one print door
         partnerSettlement: entry.partnerSettlement,
         partnerName: entry.partnerName,
-        partnerRole: entry.partnerRole,
+        partnerRole: copiedRoleAsHeld(settlements.find((x) => (x?.name || x?.settlement?.name) === entry.partnerSettlement || x?.settlement?.name === entry.partnerSettlement)?.settlement?.npcs, { name: entry.partnerName }, entry.partnerRole), // 127-33
         relType: entry.relType || 'neutral',
       });
     }
@@ -647,7 +647,7 @@ function buildDigest(d, campaignName, settlements, pageN) {
       d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(7); st(d, INK);
       d.text(truncate(s(npc.name), 22), R_X, ry);
       d.setFont(BOOK_FAMILY,'italic'); d.setFontSize(6.5); st(d, BROWN);
-      d.text(truncate(s(npc.role), 30), R_X, ry + 3);
+      d.text(truncate(s(officeAsHeld(npc)), 30), R_X, ry + 3); // 127-33: the one print door
       ry += 7;
     }
 
@@ -1014,3 +1014,4 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
     }
   } catch { /* analytics never breaks export */ }
 }
+import { officeAsHeld } from '../data/officeHolderForms.js'; import { copiedRoleAsHeld } from '../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves

@@ -65,6 +65,7 @@ import { deriveRegionalGraph } from './regionalGraph.js';
 import { sanitizeRelationshipMemoryContext as sanitizeWorldPulseRelationshipMemory } from './worldPulse/relationshipMemory.js';
 import { canonBreakdown, tagEntityCanon } from './canonStatus.js';
 import { walkUserEdits } from './userEdits.js';
+import { officeAsHeld } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office
 
 // ── Local typedefs ───────────────────────────────────────────────────────
 
@@ -412,7 +413,9 @@ export function buildAiGroundingPayload(settlement, options = {}) {
 
   const causal = deriveCausalState(settlement);
   const capacities = deriveAllCapacities(settlement);
-  const allNpcs = deriveAllNpcProfiles(settlement);
+  // CULTURE-TRUE 127 (127-33): the AI reads a person's office as the pages print it (the one print door, by the card)
+  const cardById = new Map((Array.isArray(settlement?.npcs) ? settlement.npcs : []).map((/** @type {any} */ n) => [n?.id, n]));
+  const allNpcs = deriveAllNpcProfiles(settlement).map((/** @type {any} */ p) => (cardById.has(p.id) && p.role ? { ...p, role: officeAsHeld(cardById.get(p.id), p.role) } : p));
   const lockedEntities = collectLockedEntities(settlement);
 
   return {

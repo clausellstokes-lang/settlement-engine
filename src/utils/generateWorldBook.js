@@ -134,7 +134,7 @@ function buildDossierEntry(save, st_, player) {
     culture: resolveSettlementCulture(st_) || '',
     overview: String(overview || ''),
     institutions: inst.map(i => i?.name || i?.type || '').filter(Boolean),
-    npcs: npcs.map(n => ({ name: n?.name || '', role: n?.role || '', influence: player ? null : (n?.influence ?? null) })),
+    npcs: npcs.map(n => ({ name: n?.name || '', role: officeAsHeld(n) || '', /* 127-33: the one print door */ influence: player ? null : (n?.influence ?? null) })),
     hooks,
   };
 }
@@ -553,3 +553,4 @@ export async function generateWorldBook(campaign, allSaves = [], opts = {}) {
     });
   } catch { /* analytics never breaks export */ }
 }
+import { officeAsHeld } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves

@@ -115,7 +115,7 @@ const RENDERERS = Object.freeze({
   },
   tie: {
     Component: NPCRelCard2,
-    props: (o) => ({ rel: o.raw, style: relationshipTypeStyle(o.meta.tieType) }),
+    props: (o, ctx) => ({ rel: o.raw, style: relationshipTypeStyle(o.meta.tieType), settlement: ctx.settlement }), // 127-33: the tie's people, for the print door
   },
   conflict: { Component: ConflictCard, props: (o) => ({ conflict: o.raw }) },
   event: {

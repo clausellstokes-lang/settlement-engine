@@ -23,8 +23,8 @@ import { deriveHookOrigin } from '../../src/domain/hookEscalation.js';
 import { crisisHolderAdmits } from '../../src/data/stressInstitutionEffects.js';
 import { SOVEREIGN_WORDS, sovereignOf } from '../../src/domain/facts/sovereign.js';
 import { FACE_HONORIFICS } from '../../src/data/faceHonorifics.js';
-import { OFFICE_HOLDER_FORMS, officeKeyOf } from '../../src/data/officeTitles.js';
-import { classOfRole, holdsOffice } from '../../src/domain/roles/roleClass.js';
+import { OFFICE_HOLDER_FORMS, WOMAN_TITLES, officeAsHeld } from '../../src/data/officeHolderForms.js';
+import { copiedRoleAsHeld } from '../../src/data/copiedRoleAsHeld.js';
 
 /** every (face, form) pair of 127 */
 const PAIRS = CULTURE_TRUE_127_FACES.flatMap((face) => Object.values(HOLDER_TITLE_FORMS[face]).filter((f) => f !== face).map((form) => [face, form]));
@@ -71,7 +71,7 @@ describe('127-17 (1): the door', () => {
  * file, reds here until it reads through the door or is listed with its reason.
  */
 const EXEMPT = Object.freeze({
-  'src/components/new/npcComponents.jsx': { count: 2, reason: 'the people list\'s search box matches what the page prints (no rule); NPC_ROLE_ARCHETYPES holds role KEYS ("Mayor"), never a face or a form' },
+  'src/components/new/npcComponents.jsx': { count: 1, reason: 'NPC_ROLE_ARCHETYPES holds role KEYS ("Mayor"), never a face or a form' },
   'src/data/people/personMention.js': { count: 1, reason: 'inert: /^the\\s/ and role-to-role equality (every face and every form begins "the ")' },
   'src/domain/coherence/readerBattery.js': { count: 1, reason: 'inert: ENFORCEMENT_ROLE (Guard, Watch, Captain …) holds none of 127\'s words' },
   'src/domain/crisis/crisisCast.js': { count: 1, reason: 'not a title: a cast row\'s role ("brunt")' },
@@ -142,28 +142,30 @@ describe('127-17 (3): the rules answer for 127\'s forms as for their faces; the 
   });
 });
 
-describe('127-27 (1): THE OFFICE MINTED IN HER FORM MISSES NO RULE THE OFFICE MET', () => {
-  /** every (office, its holder form) of the office table: "Elder Priest" / "Elder Priestess" */
-  const OFFICE_PAIRS = Object.entries(OFFICE_HOLDER_FORMS).flatMap(([office, f]) => Object.values(f).map((form) => [office, form]));
-  test('the doors: the title door and the office key read the form as its office', () => {
-    expect(OFFICE_PAIRS.length, 'anti-vacuity: the office table holds a form').toBeGreaterThanOrEqual(1);
-    for (const [office, form] of OFFICE_PAIRS) {
-      expect(titleWordKey(form), form).toBe(office);
-      expect(titleWordKey(`Ask ${form} about the rites.`)).toBe(`Ask ${office} about the rites.`);
-      expect(officeKeyOf(form), form).toBe(office);
-    }
-    expect(officeKeyOf('Lord Mayor')).toBe('Lord Mayor');
+describe('127-33: THE ONE PRINT DOOR OF A PERSON\'S OFFICE (officeHolderForms.js :: officeAsHeld): from the STORED title, never `gender`', () => {
+  test('its women\'s titles are EXACTLY the woman\'s forms of 127\'s faces (the forms table is not in first paint; the door is)', () => {
+    const want = CULTURE_TRUE_127_FACES.map((face) => HOLDER_TITLE_FORMS[face].female).filter(Boolean).sort();
+    expect(want.length, 'anti-vacuity').toBeGreaterThanOrEqual(2);
+    expect(Object.keys(WOMAN_TITLES).sort()).toEqual(want);
   });
-  test('every rule that reads a role answers for the form as for the office (archetype, hook origin, crisis head, class, office, sovereign)', () => {
-    const HEAD = ['lord', 'lady', 'mayor', 'governor', 'headman', 'boat-headman', 'monarch', 'elder', 'eldest', 'alderman', 'councillor', 'burgomaster', 'reeve', 'steward', 'castellan', 'regent'];
-    for (const [office, form] of OFFICE_PAIRS) {
-      const as = (/** @type {string} */ role) => ({ role, title: 'the priestess', institution: { kind: 'house', key: 'Parish church', title: 'the priest' } });
-      expect(inferRoleArchetype(as(form)), form).toBe(inferRoleArchetype(as(office)));
-      expect(deriveHookOrigin(`Ask ${form} about the stores.`), form).toBe(deriveHookOrigin(`Ask ${office} about the stores.`));
-      expect(crisisHolderAdmits({ roles: HEAD }, as(form)), form).toBe(crisisHolderAdmits({ roles: HEAD }, as(office)));
-      expect(classOfRole(form), form).toBe(classOfRole(office));
-      expect(holdsOffice(form), form).toBe(holdsOffice(office));
-      expect(sovereignOf({ npcs: [as(form)] }), form).toBe(sovereignOf({ npcs: [as(office)] }));
+  test('every office with a woman\'s form, for every face\'s woman\'s title: her form; else the base word; `gender` read nowhere', () => {
+    const offices = Object.keys(OFFICE_HOLDER_FORMS);
+    expect(offices.length, 'anti-vacuity: the office table holds a form').toBeGreaterThanOrEqual(1);
+    for (const office of offices) {
+      for (const [face, woman] of CULTURE_TRUE_127_FACES.filter((f) => HOLDER_TITLE_FORMS[f].female).map((f) => [f, HOLDER_TITLE_FORMS[f].female])) {
+        const card = (/** @type {string} */ title, /** @type {unknown} */ gender) => ({ role: office, title, gender, institution: { kind: 'house', key: 'Parish church', title: face } });
+        expect(officeAsHeld(card(woman, undefined)), `${face}: ${woman}`).toBe(OFFICE_HOLDER_FORMS[office].female);
+        expect(officeAsHeld(card(woman, 'male')), `${face}: her title, never a gender`).toBe(OFFICE_HOLDER_FORMS[office].female);
+        expect(officeAsHeld(card(face, 'female')), `${face}: a title that holds no sex (a saved town), whatever the gender`).toBe(office);
+        // a copy of her role (a tie row) prints by its person, found by id, else by name
+        expect(copiedRoleAsHeld([card(woman, undefined)].map((c) => ({ ...c, id: 'p1', name: 'Ayla Varn' })), { id: 'p1' }, office)).toBe(OFFICE_HOLDER_FORMS[office].female);
+        expect(copiedRoleAsHeld([card(woman, undefined)].map((c) => ({ ...c, id: 'p1', name: 'Ayla Varn' })), { name: 'Ayla Varn' }, office)).toBe(OFFICE_HOLDER_FORMS[office].female);
+        expect(copiedRoleAsHeld([], { id: 'p1', name: 'Ayla Varn' }, office), 'a copy whose person is not found prints as stored').toBe(office);
+      }
+      // a woman's title of a face outside 127's ("the high priestess" of "the high priest") keeps the office as written
+      expect(officeAsHeld({ role: office, title: 'the high priestess', institution: { title: 'the high priest' } })).toBe(office);
     }
+    expect(officeAsHeld({ role: 'Lord Mayor', title: 'the priestess', institution: { title: 'the priest' } }), 'an office with no woman\'s form').toBe('Lord Mayor');
+    expect(readFileSync('src/data/officeHolderForms.js', 'utf8'), 'the door reads no gender').not.toMatch(/\bgender\b/);
   });
 });

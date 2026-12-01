@@ -149,7 +149,7 @@ function _buildInterSettlementNPCs(settlementA, settlementB, relType, linkId) {
     partnerRole:  b.role,
     partnerSettlement: settlementB.name,
     relType,
-    description: descFn(a.name, a.role, b.name, b.role, settlementB.name),
+    description: descFn(a.name, officeAsHeld(a), b.name, officeAsHeld(b), settlementB.name), // 127-33: the one print door
   }));
   const forB = pairs.map(({a,b}) => ({
     linkId,
@@ -160,7 +160,7 @@ function _buildInterSettlementNPCs(settlementA, settlementB, relType, linkId) {
     partnerRole:  a.role,
     partnerSettlement: settlementA.name,
     relType,
-    description: descFn(b.name, b.role, a.name, a.role, settlementA.name),
+    description: descFn(b.name, officeAsHeld(b), a.name, officeAsHeld(a), settlementA.name), // 127-33: the one print door
   }));
 
   return { forA, forB };
@@ -819,3 +819,4 @@ export default function SettlementDetail({
 
     </div>;
 }
+import { officeAsHeld } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves

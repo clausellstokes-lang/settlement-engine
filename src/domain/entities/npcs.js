@@ -235,7 +235,7 @@ export function killNpc(npc, eventId) {
         type: 'staffing',
         severity: weight,
         causeEventId: eventId,
-        description: `Lost key staff member: ${npc.name}${npc.role ? ` (${npc.role})` : ''}`,
+        description: `Lost key staff member: ${npc.name}${npc.role ? ` (${officeAsHeld(npc)})` : ''}`, // 127-33: the one print door
       },
     });
     // Pillar NPCs also impair legitimacy — their public identity
@@ -397,3 +397,4 @@ function shortHash(s) {
 function dedupeIds(arr) {
   return [...new Set(arr.filter(Boolean))];
 }
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves

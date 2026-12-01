@@ -1,13 +1,12 @@
 /**
- * roleHandOver127.test.js — CULTURE-TRUE 127 (the fourteenth chair's ruling 127-31, READER 127's FINAL 3 F4): A ROLE THAT PASSES
- * FROM ONE HOLDER TO ANOTHER IS WRITTEN AS THE OFFICE'S BARE KEY (127-32: no forms table in first paint). 127-25 mints a woman holder's office in her form
- * ("Elder Priestess"); the three sites that hand a role on wrote the giver's word as it stood, so a kept transfer wrote "Elder
- * Priestess" to a man (the reader's plant: "Connection: Elder Priestess Meinhard Richter, the archdruid"), which the line never
- * could. The sites, read whole (no other writes a person's role from another person's): `rulingPower.js :: transferRulingPower`
- * (a kept form's heir), `worldPulse/successorNpc.js` (a pulse successor), `components/settlement/SuccessorPrompt.jsx` (the DM's
- * successor prompt); each reads `officeHolderForms.js :: roleHandedTo`. Both directions: from a woman to a man, RED at f2fb42396
- * (the plant's heir "Elder Priestess"); from a man to a woman, the key "Elder Priest" (RED at ff102547a, which wrote the receiver's
- * form; 127-32 rules the key, and names the woman receiver's base office in the limits).
+ * roleHandOver127.test.js — CULTURE-TRUE 127 (the fourteenth chair's ruling 127-33 of 2026-12-01, replacing 127-31 F4 / 127-32):
+ * A ROLE THAT PASSES FROM ONE HOLDER TO ANOTHER IS THE STORED BASE WORD, AS THE LINE WRITES IT, AND EACH HOLDER PRINTS IT AS SHE
+ * HOLDS IT. The three sites that hand a role on (`rulingPower.js :: transferRulingPower`, a kept form's heir;
+ * `worldPulse/successorNpc.js`, a pulse successor; `components/settlement/SuccessorPrompt.jsx`, the DM's successor prompt) are the
+ * line's code again: the stored role is the base office ("Elder Priest"), so none can hand a woman's form to a man. The print
+ * door (`officeHolderForms.js :: officeAsHeld`) reads each holder's STORED title: a man heir prints "Elder Priest"; a woman heir
+ * whose title is a minted woman's form prints "Elder Priestess" (127-32's limit "a woman receiver prints the base office" GOES).
+ * The reader's plant (READER 127's FINAL 3 F4: "Connection: Elder Priestess Meinhard Richter, the archdruid") is RED at f2fb42396.
  */
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, test } from 'vitest';
@@ -15,6 +14,8 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { transferRulingPower } from '../../src/domain/rulingPower.js';
 import { successorNpc } from '../../src/domain/worldPulse/successorNpc.js';
+import { officeAsHeld } from '../../src/data/officeHolderForms.js';
+import { connectionOf } from '../../src/domain/people/seatKeeperDisplay.js';
 
 const PLAN_V = 'docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-V.json';
 /** @type {any} */ let born = null;
@@ -38,29 +39,35 @@ const heirAfter = (/** @type {any} */ t) => {
   return (settlement.npcs || []).find((/** @type {any} */ n) => n.name === 'Meinhard Richter');
 };
 
-describe('127-31 F4 / 127-32: a role handed on is the office\'s bare key', () => {
-  test('from a woman to a MAN: the plant\'s kept transfer hands her office as "Elder Priest", never her form', () => {
+describe('127-33: a role handed on is the stored base word; each holder prints it as she holds it', () => {
+  test('from a woman to a MAN: the plant\'s kept transfer hands "Elder Priest", and he prints it so', () => {
     const giver = born.npcs.find((/** @type {any} */ n) => n.name === 'Eadgyth Klein');
-    expect(giver?.role, 'anti-vacuity: the giver holds the minted form').toBe('Elder Priestess');
-    const heir = heirAfter(planted());
+    expect(giver?.role, 'the giver\'s STORED office, the base word').toBe('Elder Priest');
+    expect(officeAsHeld(giver), 'anti-vacuity: the giver prints her form').toBe('Elder Priestess');
+    const t = planted();
+    const heir = heirAfter(t);
     expect(heir?.title, 'anti-vacuity: the heir, a man of another face').toBe('the archdruid');
     expect(heir?.role).toBe('Elder Priest');
+    expect(officeAsHeld(heir)).toBe('Elder Priest');
   });
-  test('from a man to a WOMAN: the key "Elder Priest" (her base office beside her own title: NAMED in the limits, 127-32)', () => {
+  test('from a man to a WOMAN whose title is a minted woman\'s form: stored "Elder Priest", printed "Elder Priestess" (127-32\'s limit goes)', () => {
     const t = planted((n) => ({ ...n, gender: 'female', title: 'the priestess', role: 'the priestess', institution: { ...n.institution, title: 'the priest' } }));
-    t.npcs = t.npcs.map((/** @type {any} */ n) => (n.name === 'Eadgyth Klein' ? { ...n, gender: 'male', title: 'the priest', role: 'Elder Priest' } : n));
-    expect(heirAfter(t)?.role).toBe('Elder Priest');
+    t.npcs = t.npcs.map((/** @type {any} */ n) => (n.name === 'Eadgyth Klein' ? { ...n, gender: 'male', title: 'the priest' } : n));
+    const { settlement } = transferRulingPower(t, 'Religious Authorities', { cause: 'succession' });
+    const heir = (settlement.npcs || []).find((/** @type {any} */ n) => n.name === 'Meinhard Richter');
+    expect(heir?.role, 'stored: the base word').toBe('Elder Priest');
+    expect(officeAsHeld(heir), 'printed: her form').toBe('Elder Priestess');
+    expect(connectionOf(heir, settlement, true).name, 'her Connection row').toBe('Elder Priestess Meinhard Richter');
   });
-  test('a pulse successor takes the office\'s key; a title-role passes as written (the pulse waits: NAMED in the limits, 127-32)', () => {
-    expect(successorNpc({ role: 'Elder Priestess', institution: { title: 'the priest' } }).role).toBe('Elder Priest');
+  test('a pulse successor takes the seat\'s stored role as written (the line\'s code)', () => {
     expect(successorNpc({ role: 'Elder Priest' }).role).toBe('Elder Priest');
     expect(successorNpc({ role: 'the lady', institution: { title: 'the lord' } }).role).toBe('the lady');
     expect(successorNpc({ role: 'Lord Mayor' }).role).toBe('Lord Mayor');
   });
-  test('the DM\'s successor prompt reads the same door (both its staged roles and its new card\'s name)', () => {
+  test('the DM\'s successor prompt stages the outgoing role as stored (the line\'s code); no hand-over door remains in src', () => {
     const src = readFileSync('src/components/settlement/SuccessorPrompt.jsx', 'utf8');
-    expect(src.match(/role:\s*roleHandedTo\(pending\.outgoingRole\)/g)?.length, 'both staged roles through the door').toBe(2);
-    expect(src.match(/role:\s*pending\.outgoingRole/g), 'no staged role as the giver wrote it').toBe(null);
-    expect(src, 'the new card\'s name through the door').toMatch(/`New \$\{roleHandedTo\(pending\.outgoingRole\)\}`/);
+    expect(src.match(/role:\s*pending\.outgoingRole\b/g)?.length, 'both staged roles as stored').toBe(2);
+    expect(src).not.toMatch(/roleHandedTo/);
+    expect(readFileSync('src/data/officeHolderForms.js', 'utf8')).not.toMatch(/roleHandedTo|officeKeyOf/);
   });
 });

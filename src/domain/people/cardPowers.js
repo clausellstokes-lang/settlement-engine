@@ -13,7 +13,7 @@
 import { powersByRankOf, powerOrderOf, membershipsOf, holdsMembership } from './membership.js';
 import { nameHoldsRole } from './nameHoldsRole.js'; // point 124c K10: a name that already holds its role
 import { compareCodepoint } from '../deterministicSort.js';
-import { officeKeyOf } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-25): the office's key (a holder's form reads as its office)
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office
 
 /** @param {unknown} v @returns {Record<string, unknown>} */
 const recordOf = (v) => (v && typeof v === 'object' ? /** @type {Record<string, unknown>} */ (v) : {});
@@ -76,7 +76,7 @@ export function cardPowerParts(card, powerOrder = []) {
  * @returns {string}
  */
 export function cardPowerLine(card, powerOrder = [], governing = null, keeper = false) {
-  const held = cardOfficeOf(card);
+  const held = officeAsHeld(card, cardOfficeOf(card)); // CULTURE-TRUE 127 (127-33): the office as its holder holds it (print)
   // COHERENCE-POWERS-3 (F7): the keeper of an empty seat holds its office in the caretaker's form
   const office = held && keeper ? caretakerFormOf(held, governing) : held;
   const parts = cardPowerParts(card, powerOrder);
@@ -142,11 +142,10 @@ export function cardHatsOf(card) {
   // CULTURE-TRUE 127 (127-20): "the same office" is decided by the title's FACE KEY (the house's own `institution.title`, which a
   // holder's form leaves unmoved), never by its printed word: a woman priest born "the priestess" beside Elder Priest prints her
   // one form once ("…, the priestess, holds its seat"), and so does a woman boat-headman "the boat-master" beside Headman
-  // 127-25: an office minted in her form ("Elder Priestess") is asked by its KEY (`officeKeyOf`: "Elder Priest"), never its printed word
-  if (office && lastWordOf(cardInstitutionOf(card)?.title || title) === lastWordOf(officeKeyOf(office))) return held ? '' : title;
-  if (office) return held ? office : `${title} and ${office}`;
+  if (office && lastWordOf(cardInstitutionOf(card)?.title || title) === lastWordOf(office)) return held ? '' : title;
+  if (office) return held ? officeAsHeld(card, office) : `${title} and ${officeAsHeld(card, office)}`; // 127-33: printed through the door
   const role = String(c.role || '').trim();
-  return nameHoldsRole(c.name, role) || (held && role === title) ? '' : role;
+  return nameHoldsRole(c.name, role) || (held && role === title) ? '' : officeAsHeld(card, role); // 127-33: printed through the door
 }
 
 /** A title's last word, lower case, a hyphened word's last part ("the boat-headman" → "headman"). @param {string} words */

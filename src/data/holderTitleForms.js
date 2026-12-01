@@ -11,8 +11,6 @@
  * (`faceOfRole`). Pure data, no draw.
  */
 
-import { OFFICE_HOLDER_FORMS, officeKeyOf } from './officeHolderForms.js'; // CULTURE-TRUE 127 (127-25): the office's holder form, one table (a zero-import leaf)
-
 /** CULTURE-TRUE 127's six faces and their forms (one source: `CULTURE_TRUE_127_FACES` is its keys). @type {Readonly<Record<string, Readonly<{ female?: string, male?: string, any?: string }>>>} */
 const CULTURE_TRUE_127_FORMS = Object.freeze({
   // CULTURE-TRUE 127 (Q-F, the thirteenth chair's 127-2 of 2026-11-30, on the owner's "setting agnostic"): a face whose own word
@@ -101,10 +99,7 @@ export const CULTURE_TRUE_127_FACES = Object.freeze(Object.keys(CULTURE_TRUE_127
  */
 export function cultureTrueFaceOfRole(card) {
   const face = faceOfRole(card);
-  // 127-31 (READER 127's FINAL 3, F1): an office minted in its holder's form ("Elder Priestess", 127-25) reads as its OFFICE KEY
-  // here, the one door every 127 matcher reads, before any holder test (the crisis head, the rare masters): "Elder Priestess"
-  // misses no rule "Elder Priest" met
-  return CULTURE_TRUE_127_FACES.includes(face) ? face : officeKeyOf(/** @type {Record<string, any> | null} */ (card && typeof card === 'object' ? card : null)?.role);
+  return CULTURE_TRUE_127_FACES.includes(face) ? face : /** @type {Record<string, any> | null} */ (card && typeof card === 'object' ? card : null)?.role;
 }
 
 /**
@@ -136,9 +131,7 @@ export function cultureTrueFaceOfTitle(card) {
 }
 
 /** 127's printed form (lower-cased) -> its face. @type {ReadonlyMap<string, string>} */
-const FORM_TO_FACE = new Map([...Object.entries(CULTURE_TRUE_127_FORMS).flatMap(([face, f]) => Object.values(f).filter((x) => x !== face).map((form) => /** @type {[string, string]} */ ([form, face]))),
-  // 127-25: an office minted in its holder's form reads as its office ("Elder Priestess" -> "Elder Priest"), one table (officeTitles.js)
-  ...Object.entries(OFFICE_HOLDER_FORMS).flatMap(([office, f]) => Object.values(f).map((form) => /** @type {[string, string]} */ ([form.toLowerCase(), office])))]);
+const FORM_TO_FACE = new Map(Object.entries(CULTURE_TRUE_127_FORMS).flatMap(([face, f]) => Object.values(f).filter((x) => x !== face).map((form) => /** @type {[string, string]} */ ([form, face]))));
 const FORM_RE = new RegExp(`\\b(${[...FORM_TO_FACE.keys()].sort((a, b) => b.length - a.length).map((f) => f.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&')).join('|')})\\b`, 'gi');
 
 /**
@@ -150,19 +143,4 @@ const FORM_RE = new RegExp(`\\b(${[...FORM_TO_FACE.keys()].sort((a, b) => b.leng
  */
 export function titleWordKey(text) {
   return String(text ?? '').replace(FORM_RE, (m) => FORM_TO_FACE.get(m.toLowerCase()) ?? m);
-}
-
-/**
- * THE OFFICE MINTED IN ITS HOLDER'S FORM (CULTURE-TRUE 127, the fourteenth chair's 127-25 of 2026-12-01, replacing 127-21's
- * print-time `officeFormOf`, which read the sex through the honorific's fallback to a person's `gender`): AT BIRTH, the office a
- * dual-hat leader is given (`officeTitles.js`) takes its woman's form (`OFFICE_HOLDER_FORMS`) where her STORED title is a 127
- * face's woman's form ("the priestess", "the senior priestess", "the elder priestess": "Elder Priest" -> "Elder Priestess").
- * Read once, at the mint (people/castPowers.js); never `gender`; every reader prints the stored word.
- * @param {string} office @param {unknown} card @returns {string}
- */
-export function officeForHolder(office, card) {
-  const c = /** @type {Record<string, any> | null} */ (card && typeof card === 'object' ? card : null);
-  const face = c?.institution?.title;
-  const female = typeof face === 'string' && CULTURE_TRUE_127_FACES.includes(face) ? CULTURE_TRUE_127_FORMS[face].female : undefined;
-  return female && c?.title === female ? OFFICE_HOLDER_FORMS[office]?.female ?? office : office;
 }

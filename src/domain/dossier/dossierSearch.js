@@ -273,7 +273,8 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
       type: 'npc', key: `npc:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [entry.currentName],
       text: [
-        npc.title, npc.role, ...cardPowerNames(npc), cardHouseOf(npc), npc.structuralPosition,
+        npc.title, officeAsHeld(npc), ...cardPowerNames(npc), // 127-33: the office as printed (the one print door)
+        cardHouseOf(npc), npc.structuralPosition,
         ...traits.map((t) => (t ? t.value : '')),
         ...(dmFieldsSearchable ? [npc.activeConstraint, asRecord(npc.goal)?.short, npc.goal] : []),
       ],
@@ -354,7 +355,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     push({
       type: 'tie', key: `tie:${i}`, tab: 'relationships', id: null,
       names: [rel.npc1Name, rel.npc2Name],
-      text: [rel.typeName || tokenWords(rel.type), rel.description, rel.tension, rel.npc1Role, rel.npc2Role],
+      text: [rel.typeName || tokenWords(rel.type), rel.description, rel.tension, copiedRoleAsHeld(people, { id: rel.from, name: rel.npc1Name }, rel.npc1Role), copiedRoleAsHeld(people, { id: rel.to, name: rel.npc2Name }, rel.npc2Role)], // 127-33
       prominence: 0,
       raw: rel, meta: { tieType: asText(rel.type) },
     });
@@ -587,3 +588,4 @@ export function searchDossier(settlement, query, viewer = {}, options = {}) {
   const enumeration = enumerateDossierObjects(settlement, viewer, options);
   return { settlement: enumeration.settlement, ...rankDossierObjects(enumeration, query, options) };
 }
+import { officeAsHeld } from '../../data/officeHolderForms.js'; import { copiedRoleAsHeld } from '../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves

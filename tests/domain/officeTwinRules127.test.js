@@ -1,42 +1,27 @@
 /**
- * officeTwinRules127.test.js — CULTURE-TRUE 127, THE EXECUTED TWIN FOR THE RULES (the fourteenth chair's ruling 127-31, READER 127's
- * FINAL 3 F1 and F3): "Elder Priestess" misses no rule "Elder Priest" met, MEASURED, not searched. A newborn town whose dual-hat
- * leader is a woman minted "Elder Priestess" (127-25), against its TWIN: the same record with her minted office word put back
- * to "Elder Priest" in every home (her role and the tie rows that copy it: what a 1ef21e695 birth holds). The tip's own code on
- * both, through every rule that reads a person's role: every declared crisis holder row (`crisisHolderAdmits`, its rows' own
- * `roles` and `notRoles`), the rare rows that stand for each card (`rareRowsStandingFor`) and the product's rare deal
- * (`dealRareSecrets`) over 300 seeds, the campaign archetype, the hook origin, the role class, the office test and the
- * sovereign: 0 differences. A static guard can be stepped around; this cannot, for any rule these calls reach.
- * V dp-village-127 (Matrona Kamytzes; the rare master `masterPriest` stood for "Elder Priest" and not for "Elder Priestess")
- * and V dp-village-126. RED at f2fb42396 (the face-key door passed the form unmapped: the crisis head and the rare master).
+ * officeTwinRules127.test.js — CULTURE-TRUE 127, THE RULES READ THE LINE'S WORD (the fourteenth chair's ruling 127-33 of
+ * 2026-12-01, on READER 127's fourth seat): the mint of her office's form into the stored `role` (127-25 to 127-32) is DROPPED.
+ * A kept person in a people reroll is seated by her printed role (`regenerationPreservation.js :: chooseSlot`,
+ * `normalize(keeper.role) === normalize(npc.role)`), so V dp-village-126's edited Eadgyth Klein, stored "Elder Priestess", missed
+ * the office's own slot and the town held TWO holders of one office on 2 of 5 reroll seeds. Now her `role` and the tie rows that
+ * copy it hold the office's BASE word, as the line writes them, so every rule that reads a role reads what it read at the line
+ * by construction; her form ("Elder Priestess") is printed by the one print door (`officeHolderForms.js :: officeAsHeld`).
+ * Here: (1) on V dp-village-127 and -126, no stored role leaf (`role`, `npc1Role`, `npc2Role`) holds an office's holder form, and
+ * her card prints her form through the door; (2) the reader's case: her card, edited (so kept), over five people rerolls: ONE
+ * holder of the office each time, and she keeps its slot. RED (2) at 61c58ed56 (the stored "Elder Priestess").
  */
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, test } from 'vitest';
-import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { generateSettlementPipeline, regenNPCsPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
-import { STRESS_INSTITUTION_EFFECTS, crisisHolderAdmits } from '../../src/data/stressInstitutionEffects.js';
-import { dealRareSecrets, rareRowsStandingFor } from '../../src/generators/people/rareSecrets.js';
-import { inferRoleArchetype } from '../../src/domain/worldPulse/npcAgency.js';
-import { deriveHookOrigin } from '../../src/domain/hookEscalation.js';
-import { classOfRole, holdsOffice } from '../../src/domain/roles/roleClass.js';
-import { roleToCategory } from '../../src/generators/roleCategory.js';
-import { sovereignOf } from '../../src/domain/facts/sovereign.js';
-import { OFFICE_HOLDER_FORMS } from '../../src/data/officeHolderForms.js';
+import { OFFICE_HOLDER_FORMS, officeAsHeld } from '../../src/data/officeHolderForms.js';
 
 const PLAN_V = 'docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-V.json';
-/** the office's minted form -> the office, from src's own table */
-const BACK = new Map(Object.entries(OFFICE_HOLDER_FORMS).flatMap(([office, f]) => Object.values(f).map((form) => [form, office])));
-/** every declared crisis holder row of the table */
-const HOLDERS = (() => { const out = []; (function walk(o) { if (!o || typeof o !== 'object') return; if (Array.isArray(o)) { o.forEach(walk); return; } if (o.holder && typeof o.holder === 'object') out.push(o.holder); Object.values(o).forEach(walk); })(STRESS_INSTITUTION_EFFECTS); return out; })();
-
+/** every holder form of an office (src's own table) */
+const FORMS = new Set(Object.values(OFFICE_HOLDER_FORMS).flatMap((f) => Object.values(f)));
+/** an office or any of its holder forms -> the office */
+const OFFICE_OF = (/** @type {unknown} */ w) => { for (const [office, f] of Object.entries(OFFICE_HOLDER_FORMS)) if (w === office || Object.values(f).includes(w)) return office; return null; };
 /** @type {Record<string, any>} */ const born = {};
-/** the twin: her minted office word put back in every home (role, npc1Role, npc2Role), nothing else */
-const twinOf = (/** @type {any} */ t) => {
-  const c = JSON.parse(JSON.stringify(t));
-  for (const n of c.npcs || []) if (BACK.has(n.role)) n.role = BACK.get(n.role);
-  for (const r of c.relationships || []) for (const k of ['npc1Role', 'npc2Role']) if (BACK.has(r[k])) r[k] = BACK.get(r[k]);
-  return c;
-};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   const rows = JSON.parse(readFileSync(PLAN_V, 'utf8'));
@@ -46,34 +31,32 @@ beforeAll(async () => {
   }
 }, 600_000);
 
-describe('127-31: the twin, through every rule that reads a role: 0 differences', () => {
+describe('127-33: STORED, the base word; PRINTED, her form through the one door', () => {
   for (const seed of ['dp-village-127', 'dp-village-126']) {
-    test(`V ${seed}`, () => {
-      const a = born[seed]; const b = twinOf(a);
-      const minted = (a.npcs || []).filter((/** @type {any} */ n) => BACK.has(n.role));
-      expect(minted.length, 'anti-vacuity: a woman holder minted the office\'s form').toBe(1);
-      expect(JSON.stringify(a), 'anti-vacuity: the twin differs').not.toBe(JSON.stringify(b));
-      const differ = [];
-      const bm = new Map((b.npcs || []).map((/** @type {any} */ n) => [n.id, n]));
-      for (const x of a.npcs || []) {
-        const y = bm.get(x.id);
-        HOLDERS.forEach((h, i) => { if (crisisHolderAdmits(h, x) !== crisisHolderAdmits(h, y)) differ.push(`${x.name}: crisis holder row ${i}`); });
-        const sa = JSON.stringify(rareRowsStandingFor(a, a.npcs, a.relationships, x.id)); const sb = JSON.stringify(rareRowsStandingFor(b, b.npcs, b.relationships, x.id));
-        if (sa !== sb) differ.push(`${x.name}: the rare rows standing`);
-        for (const [rule, f] of /** @type {const} */ ([['archetype', inferRoleArchetype], ['class', (/** @type {any} */ n) => classOfRole(n.role)], ['office', (/** @type {any} */ n) => holdsOffice(n.role)],
-          ['category', (/** @type {any} */ n) => roleToCategory(n.role)], ['hook origin', (/** @type {any} */ n) => deriveHookOrigin(`Ask ${n.role} about the stores.`)]])) {
-          if (JSON.stringify(f(x)) !== JSON.stringify(f(y))) differ.push(`${x.name}: ${rule}`);
-        }
-      }
-      if (sovereignOf(a) !== sovereignOf(b)) differ.push('sovereignOf');
-      let dealt = 0;
-      for (let s = 0; s < 300; s += 1) {
-        const da = dealRareSecrets(a, a.npcs, a.relationships, { seed: `twin127-${s}` }); const db = dealRareSecrets(b, b.npcs, b.relationships, { seed: `twin127-${s}` });
-        if (JSON.stringify(da.map((c) => [c.id, c.secret])) !== JSON.stringify(db.map((c) => [c.id, c.secret]))) dealt += 1;
-      }
-      if (dealt) differ.push(`the rare deal re-dealt on ${dealt} of 300 seeds`);
-      expect(HOLDERS.length, 'anti-vacuity: the declared crisis holder rows').toBeGreaterThanOrEqual(10);
-      expect(differ).toEqual([]);
-    }, 600_000);
+    test(`V ${seed}: no stored role leaf holds a holder form; the woman holder prints hers`, () => {
+      const t = born[seed];
+      const leaves = [...(t.npcs || []).map((/** @type {any} */ n) => n.role), ...(t.relationships || []).flatMap((/** @type {any} */ r) => [r.npc1Role, r.npc2Role])];
+      expect(leaves.filter((w) => FORMS.has(w)), 'no stored role leaf is a holder form').toEqual([]);
+      const holders = (t.npcs || []).filter((/** @type {any} */ n) => OFFICE_OF(n.role) && officeAsHeld(n) !== n.role);
+      expect(holders.length, 'anti-vacuity: one woman holder prints her form').toBe(1);
+      expect(OFFICE_HOLDER_FORMS[holders[0].role]?.female).toBe(officeAsHeld(holders[0]));
+    });
   }
+});
+
+describe('127-33: READER 127\'s fourth seat\'s case: a KEPT woman holder in a people reroll keeps the office\'s one slot', () => {
+  test('V dp-village-126, Eadgyth Klein edited (kept), five reroll seeds: one holder of the office each time, and it is she', () => {
+    const t = JSON.parse(JSON.stringify(born['dp-village-126']));
+    const her = t.npcs.find((/** @type {any} */ n) => n.name === 'Eadgyth Klein');
+    expect(officeAsHeld(her), 'anti-vacuity: she prints her form').toBe('Elder Priestess');
+    her._authored = true; // a DM's edit keeps her across a reroll (domain/npc/characterEdit.js)
+    const out = [];
+    for (let k = 0; k < 5; k += 1) {
+      const next = regenNPCsPipeline(t, t.config, { seed: `reroll127-${k}` });
+      const npcs = next?.npcs || next?.settlement?.npcs || [];
+      const office = npcs.filter((/** @type {any} */ n) => OFFICE_OF(n.role) === 'Elder Priest').map((/** @type {any} */ n) => n.name);
+      out.push(`${k}: ${office.join(', ')}`);
+    }
+    expect(out).toEqual([0, 1, 2, 3, 4].map((k) => `${k}: Eadgyth Klein`));
+  }, 600_000);
 });

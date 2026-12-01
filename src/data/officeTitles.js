@@ -4,7 +4,7 @@
  * honorific row reads the same table the leader's office is written from.
  */
 
-import { OFFICE_HOLDER_FORMS } from './officeHolderForms.js'; // CULTURE-TRUE 127 (127-25): read by OFFICE_WORDS below
+import { OFFICE_HOLDER_FORMS } from './officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): read by OFFICE_WORDS below
 
 /**
  * THE LEADER'S OFFICE TITLE (COHERENCE-POWERS; the table the chair ruled on 2026-11-11, vetoable by the
@@ -31,10 +31,6 @@ export const OFFICE_TITLES = Object.freeze({
 });
 export const CIVIC_OFFICE_BY_SIZE = Object.freeze({ thorp: 'Elder', hamlet: 'Elder', village: 'Elder', town: 'Mayor', city: 'Lord Mayor', metropolis: 'Lord Mayor' });
 
-// CULTURE-TRUE 127 (127-25): the office's holder form and its key live in their own zero-import leaf (first paint reads the key
-// without this table), re-exported here as the office table's own
-export { OFFICE_HOLDER_FORMS, officeKeyOf } from './officeHolderForms.js';
-
 /** Every word the table can write as an office (the governments' titles and the sizes' civic titles). */
 /** @type {ReadonlyArray<string>} */
-export const OFFICE_WORDS = Object.freeze([...new Set([...Object.values(OFFICE_TITLES), ...Object.values(CIVIC_OFFICE_BY_SIZE), ...Object.values(OFFICE_HOLDER_FORMS).flatMap((f) => Object.values(f))])]); // 127-25: and the holder forms the mint writes
+export const OFFICE_WORDS = Object.freeze([...new Set([...Object.values(OFFICE_TITLES), ...Object.values(CIVIC_OFFICE_BY_SIZE), ...Object.values(OFFICE_HOLDER_FORMS).flatMap((f) => Object.values(f))])]); // 127-33: and the holder forms the print door prints (a printed honorific is matched against these)

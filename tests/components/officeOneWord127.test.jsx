@@ -1,17 +1,17 @@
 /** @vitest-environment jsdom */
 /**
- * officeOneWord127.test.jsx — CULTURE-TRUE 127, THE BAR OF RULING 127-25 (the fourteenth chair, 2026-12-01, on READER 127's FINAL 2,
- * F2: "her office prints two ways"): ON A NEWBORN TOWN, ONE OFFICE WORD FOR HER ON EVERY SURFACE. A woman who holds an office
- * whose word has a woman's form (the Priestly Guidance's "Elder Priest", 127-15's signed words) is MINTED that form at birth,
- * like her title ("the priestess"): her stored `role` and the tie rows that copy it say "Elder Priestess", and every reader
- * prints the stored word. 127-21 had inflected the office at print in three lines only, so on V dp-village-126 the Connection
- * row said "Elder Priestess" while her tie rows, Tonight, People to voice, the session sheet, the PDF, Foundry and the AI
- * grounding said "Elder Priest". Here every surface of V dp-village-126 (Eadgyth Klein, the town's one holder of that office)
- * is read: the owner's page (every tab walked), the players' page (the party link, every tab walked), the PDF's view model,
- * the Foundry pages, Tonight, the AI grounding, the printed voices, the search and the session screen. NONE prints the man's
- * office word; the owner's page, the players' page, the PDF and Foundry print hers (anti-vacuity). RED at 01f0dfa44 (127-21:
- * the tie rows, Tonight, the grounding and the PDF's "Elder Priest"). The arm over EVERY woman holder of C and V (8 villages)
- * is the TIP's measure (READER 127's own harness).
+ * officeOneWord127.test.jsx — CULTURE-TRUE 127, THE BAR OF RULINGS 127-25 AND 127-33 (the fourteenth chair, 2026-12-01): ON A
+ * NEWBORN TOWN, ONE OFFICE WORD FOR HER ON EVERY SURFACE, PRINTED THROUGH ONE DOOR. A woman who holds an office whose word has a
+ * woman's form (the Priestly Guidance's "Elder Priest", 127-15's signed words) and whose STORED title is a minted woman's form
+ * ("the priestess") prints "Elder Priestess" wherever her office or role prints; her STORED `role` and the tie rows that copy it
+ * keep the base word "Elder Priest", exactly as the line writes them (127-33: the mint into `role` is dropped; every printer asks
+ * `officeHolderForms.js :: officeAsHeld`). Every surface of V dp-village-126 (Eadgyth Klein, the town's one holder of that
+ * office) is read as printed: the owner's page (every tab walked), the players' page (the party link, every tab walked), the PDF
+ * as rendered, the Foundry pages, Tonight, the AI grounding, the printed voices, the search (its result text; the record it
+ * carries is the stored town) and the session screen. NONE prints the man's office word for her; the owner's page, the players'
+ * page, the PDF and Foundry print hers (anti-vacuity). RED at 61c58ed56's code with the mint removed alone (the tie rows, the
+ * search, Tonight, the grounding, Foundry's People to voice and the session printed the stored "Elder Priest"). The arm over
+ * every woman holder of C, V and the soak is the TIP's measure (READER 127's own harness).
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
@@ -59,6 +59,8 @@ import { composeTonightSheet } from '../../src/domain/summary/tonightSheet.js';
 import { searchDossier } from '../../src/domain/dossier/dossierSearch.js';
 import { buildAiGroundingPayload } from '../../src/domain/aiGrounding.js';
 import { printedQuotesOf } from '../../src/domain/voices/voicePlan.js';
+import { createElement } from 'react';
+import { SettlementPDF } from '../../src/pdf/SettlementPDF.jsx';
 
 const viewport = { matches: false, listeners: new Set() };
 window.matchMedia = Object.assign(vi.fn((q) => ({ media: q, get matches() { return viewport.matches; }, addEventListener: (_t, f) => viewport.listeners.add(f), removeEventListener: (_t, f) => viewport.listeners.delete(f), addListener: (f) => viewport.listeners.add(f), removeListener: (f) => viewport.listeners.delete(f) })), {});
@@ -71,10 +73,22 @@ const HER_WORD = /\bElder Priestess\b/;
 const SLUG = 'o'.repeat(42);
 /** every string leaf of a value @param {unknown} v @returns {string[]} */
 const flatText = (v) => { const out = []; (function w(x) { if (x == null) return; if (typeof x === 'string') out.push(x); else if (Array.isArray(x)) x.forEach(w); else if (typeof x === 'object') Object.values(x).forEach(w); })(v); return out; };
+/** the PDF's printed text: its element tree rendered to strings (READER 127's `collectText`) @param {any} node @param {string[]} [out] @param {number} [depth] @returns {string[]} */
+const collectText = (node, out = [], depth = 0) => {
+  if (node == null || typeof node === 'boolean' || depth > 400) return out;
+  if (typeof node === 'string' || typeof node === 'number') { out.push(String(node)); return out; }
+  if (Array.isArray(node)) { for (const n of node) collectText(n, out, depth + 1); return out; }
+  if (typeof node === 'object') {
+    if (typeof node.type === 'function') return collectText(node.type(node.props || {}), out, depth + 1);
+    if (node.type && typeof node.type === 'object' && node.type.$$typeof && typeof node.type.type === 'function') return collectText(node.type.type(node.props || {}), out, depth + 1);
+    return collectText(node.props?.children, out, depth + 1);
+  }
+  return out;
+};
 /** @param {string} surface @param {string[]} lines */
 const manLines = (surface, lines) => lines.filter((l) => MAN_WORD.test(l)).map((l) => `[${surface}] ${l.slice(0, 200)}`);
 
-describe('127-25: on a newborn town, ONE office word for her on every surface', () => {
+describe('127-25 / 127-33: on a newborn town, ONE office word for her on every surface, through one print door', () => {
   test(`V dp-village-126: ${HOLDER}'s office is "Elder Priestess" everywhere, "Elder Priest" nowhere`, async () => {
     await loadGenerationLawPayloads();
     const row = JSON.parse(readFileSync(PLAN_V, 'utf8')).find((/** @type {any} */ r) => r.seed === 'dp-village-126');
@@ -82,6 +96,11 @@ describe('127-25: on a newborn town, ONE office word for her on every surface', 
     const card = (born.npcs || []).find((/** @type {any} */ n) => n.name === HOLDER);
     expect(card?.title, 'anti-vacuity: the holder, her stored title').toBe('the priestess');
     expect((born.npcs || []).filter((/** @type {any} */ n) => /^Elder Priest/.test(String(n.role))).map((/** @type {any} */ n) => n.name), 'she is the town\'s one holder of the office').toEqual([HOLDER]);
+    // 127-33: STORED, the base word, as the line writes it: her role and every tie row's copy of it
+    expect(card?.role, 'her stored role is the base office').toBe('Elder Priest');
+    const copies = (born.relationships || []).flatMap((/** @type {any} */ r) => [r.from === card.id ? r.npc1Role : null, r.to === card.id ? r.npc2Role : null]).filter((x) => x != null);
+    expect(copies.length, 'anti-vacuity: her tie rows copy her role').toBeGreaterThanOrEqual(1);
+    expect([...new Set(copies)], 'every stored copy is the base office').toEqual(['Elder Priest']);
     const town = withPublicProse(born, composePublicProse(born));
     /** @type {Record<string, string[]>} */ const surfaces = {};
 
@@ -104,12 +123,15 @@ describe('127-25: on a newborn town, ONE office word for her on every surface', 
     // the hand-overs and the session's surfaces
     const normalized = normalizeSettlement(town);
     const vm = buildViewModel({ settlement: normalized });
-    surfaces.pdf = flatText(vm);
+    surfaces.pdf = collectText(createElement(SettlementPDF, { settlement: normalized, narrativeMode: false })); // as rendered (the view model carries the stored record)
     surfaces.foundry = flatText(buildFoundryModuleFiles({ settlement: normalized, vm }).pages);
     surfaces.tonight = flatText(composeTonightSheet(town));
     surfaces.grounding = flatText(buildAiGroundingPayload(town));
     surfaces.voices = Object.values(printedQuotesOf(town) || {}).map((/** @type {any} */ q) => `${q.name}, ${q.role}`);
-    surfaces.search = flatText(searchDossier(town, HOLDER, {}, {}));
+    const found = searchDossier(town, HOLDER, {}, {});
+    expect((found.groups || []).flatMap((/** @type {any} */ g) => g.objects || []).length, 'anti-vacuity: the search found her').toBeGreaterThanOrEqual(1);
+    // the search's printed result: every group's objects without the stored record each carries (`raw`) and the town itself
+    surfaces.search = flatText((found.groups || []).map((/** @type {any} */ g) => ({ ...g, objects: (g.objects || []).map((/** @type {any} */ o) => ({ ...o, raw: null })) })));
     mocks.store = storeFor(town, vi.fn);
     surfaces.session = linesOf(render(<SessionMode settlement={town} onClose={vi.fn()} />).container); cleanup();
 

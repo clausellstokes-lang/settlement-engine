@@ -19,7 +19,7 @@ import { rulingChainOf } from '../../src/domain/dossier/powerStrata.js';
 import { governanceAccountOf } from '../../src/domain/display/governanceAccount.js';
 import { cardHatsOf, cardPowerLine } from '../../src/domain/people/cardPowers.js';
 import { connectionOf } from '../../src/domain/people/seatKeeperDisplay.js';
-import { officeForHolder } from '../../src/data/holderTitleForms.js';
+import { officeAsHeld } from '../../src/data/officeHolderForms.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const PLAN_V = 'docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-V.json';
@@ -44,46 +44,46 @@ describe('127-20: a woman holder\'s seat phrase prints her one form once, on bot
       expectAbsentWithAnchor(text, 'Elder Priest', 'Eadgyth Klein, the priestess', `${page}: the governance account`);
     }
   });
-  test('127-25 (127-21 (1) re-made): her office is MINTED in her form at birth, from her STORED title, and every line prints the stored word', () => {
+  test('127-33 (127-25 re-made): her office is STORED as the base word and PRINTED in her form by the one door, from her STORED title', () => {
     const owner = born['dp-village-126'];
     for (const [page, rec] of /** @type {const} */ ([['owner', owner], ['players', toPublicSafe(owner)]])) {
       const card = (rec.npcs || []).find((/** @type {any} */ n) => n.name === 'Eadgyth Klein');
       expect(card?.title, `${page}: anti-vacuity, her stored title`).toBe('the priestess');
-      expect(card?.role, `${page}: her STORED office`).toBe('Elder Priestess');
+      expect(card?.role, `${page}: her STORED office, the base word (the line's)`).toBe('Elder Priest');
       const row = connectionOf(card, rec, true);
       expect(`${row.name}${row.tail}`, `${page}: the Connection row`).toBe('Elder Priestess Eadgyth Klein, the priestess');
-      expect(cardPowerLine(card, [], 'Priestly Guidance'), `${page}: the NPC card's power line, the stored word`).toMatch(/^Elder Priestess, /);
+      expect(cardPowerLine(card, [], 'Priestly Guidance'), `${page}: the NPC card's power line, through the door`).toMatch(/^Elder Priestess, /);
     }
-    // her tie rows copy the stored office at birth: one word for her, never the man's
+    // her tie rows copy the STORED office at birth: the base word (the line's), printed by the door from her card
     const ties = (owner.relationships || []).filter((/** @type {any} */ r) => r.npc1Name === 'Eadgyth Klein' || r.npc2Name === 'Eadgyth Klein');
     const words = ties.map((/** @type {any} */ r) => (r.npc1Name === 'Eadgyth Klein' ? r.npc1Role : r.npc2Role));
     expect(words.length, 'anti-vacuity: her ties').toBeGreaterThan(0);
-    expect(words.filter((w) => /\bElder Priest\b(?!ess)/.test(String(w))), 'her tie rows print her stored office').toEqual([]);
-    // the mint: a title that holds no sex (a saved town's "the priest"), a man, another office keep the office as written
-    const c = (/** @type {string} */ title, /** @type {string} */ face) => ({ title, institution: { title: face } });
-    expect(officeForHolder('Elder Priest', c('the priestess', 'the priest'))).toBe('Elder Priestess');
-    expect(officeForHolder('Elder Priest', c('the priest', 'the priest'))).toBe('Elder Priest');
-    expect(officeForHolder('Warden of the Council', c('the senior priestess', 'the dean'))).toBe('Warden of the Council');
-    expect(officeForHolder('Headman', c('the boat-master', 'the boat-headman'))).toBe('Headman');
+    expect([...new Set(words)], 'her tie rows store the base office').toEqual(['Elder Priest']);
+    // the door: a title that holds no sex (a saved town's "the priest"), a man, another office keep the office as written
+    const c = (/** @type {string} */ title, /** @type {string} */ face, role = 'Elder Priest') => ({ title, role, institution: { title: face } });
+    expect(officeAsHeld(c('the priestess', 'the priest'))).toBe('Elder Priestess');
+    expect(officeAsHeld(c('the priest', 'the priest'))).toBe('Elder Priest');
+    expect(officeAsHeld(c('the senior priestess', 'the dean', 'Warden of the Council'))).toBe('Warden of the Council');
+    expect(officeAsHeld(c('the boat-master', 'the boat-headman', 'Headman'))).toBe('Headman');
   });
-  test('127-31 F3 (S4, EXECUTED): her Connection row prints the same office word on both pages for every record she can be in (born, the twin, a saved town)', () => {
+  test('127-31 F3 (S4, EXECUTED): her Connection row prints the same office word on both pages for every record she can be in (born, a minted-role record of 127-25 to 127-32, a saved town)', () => {
     const owner = born['dp-village-126'];
     const card = (owner.npcs || []).find((/** @type {any} */ n) => n.name === 'Eadgyth Klein');
-    // the newborn record; its twin (her office word put back, a 1ef21e695 birth); a town saved at the line ("Elder Priest" beside "the priest")
-    for (const [label, edit] of /** @type {const} */ ([['born', {}], ['twin', { role: 'Elder Priest' }], ['saved', { role: 'Elder Priest', title: 'the priest' }]])) {
+    // the newborn record (the base office beside "the priestess"); a record holding the minted word the dropped design wrote; a town
+    // saved at the line ("Elder Priest" beside "the priest", no sex: the base office)
+    for (const [label, edit, want] of /** @type {const} */ ([['born', {}, 'Elder Priestess'], ['minted', { role: 'Elder Priestess' }, 'Elder Priestess'], ['saved', { role: 'Elder Priest', title: 'the priest' }, 'Elder Priest']])) {
       const rec = { ...owner, npcs: owner.npcs.map((/** @type {any} */ n) => (n.name === 'Eadgyth Klein' ? { ...n, ...edit } : n)) };
       const own = (rec.npcs || []).find((/** @type {any} */ n) => n.id === card.id);
       const pub = toPublicSafe(rec); const pc = (pub.npcs || []).find((/** @type {any} */ n) => n.name === 'Eadgyth Klein');
       expect(pc?.gender, `${label}: anti-vacuity, the players' card keeps no gender`).toBeUndefined();
       const a = connectionOf(own, rec, true); const b = connectionOf(pc, pub, true);
       expect(`${b.name}${b.tail}`, `${label}: the players' row equals the owner's`).toBe(`${a.name}${a.tail}`);
-      expect(a.name, `${label}: the stored office prints`).toBe(`${own.role} Eadgyth Klein`);
+      expect(a.name, `${label}: the office as she holds it prints`).toBe(`${want} Eadgyth Klein`);
     }
   });
   test('the face key, not the printed word: a holder\'s form drops an office its face carries; a different office stands', () => {
     const card = (/** @type {string} */ title, /** @type {string} */ face, /** @type {string} */ role) => ({ name: 'Ayla Varn', title, role, institution: { kind: 'house', key: 'House', title: face } });
     expect(cardHatsOf(card('the priestess', 'the priest', 'Elder Priest'))).toBe('the priestess');
-    expect(cardHatsOf(card('the priestess', 'the priest', 'Elder Priestess')), '127-25: the minted office by its key').toBe('the priestess');
     expect(cardHatsOf(card('the priest', 'the priest', 'Elder Priest'))).toBe('the priest');
     expect(cardHatsOf(card('the senior priestess', 'the dean', 'Lord Warden'))).toBe('the senior priestess and Lord Warden');
   });
