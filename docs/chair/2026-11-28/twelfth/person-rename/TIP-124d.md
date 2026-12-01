@@ -280,3 +280,48 @@ A person's rename (`factionRename.js :: applyNpcRenameToSettlement`; the Library
 - **L13. A copy narrated before a later card existed.** The copy holds no card for a person the DM added after the narrative was written: the cascade finds no home of that person in the copy, the copy's own prose takes the no-id rule with the record's shields (the person found under the new name), and there is no id token of that person to move. Re-narrating writes the card.
 - **L14. A partial first-run copy.** Where the server's run finishes, the copy is its clone (a failed pass keeps the record's text), so every home is there. A copy built from the streamed fields alone (a run that did not finish: `lib/ai.js` sets each field it receives) holds only those fields: the cascade finds no `npcs` or `relationships` there, and that prose takes the no-id rule alone. (PLAUSIBLE: read, not executed.)
 - **L15. `scrubClerkRegister` (`lib/ai.js`).** Every string the narrative stream delivers has its em dash made a comma join and its `!` a full stop, the clone's generated sentences included. Such a sentence in the copy takes the rule (whole word, the shields) but not the later mention, whose gate asks the generator's exact text. Counted (`results/s13/scrub-count.txt`): of the 325,000 person-sentence leaves of the 1,800 births (148,544 naming a person), the scrub changes **0**; so it reaches only the copy's own prose, never a born sentence the record also holds.
+
+## K12-S14: THE COPY's NAME REFERENCES FOLLOW THE PERSON (PERSON-RENAME 3, 2026-12-01)
+
+> The fourteenth chair's ruling of 18:52 UTC, on the fourth READER 124d's stopper against 5f510d6e7: K12-S13's guard ("a leaf that IS the old name never moves", probe 22's cure) also froze the copy-only fields that name the PERSON. The clone bar could not see them: the record holds no such field. Commits: red 9d7b2d730; cure 2a3def61b; each kind of other holder 757ffde22; mutants cd654eef6; another person of the exact name 16b8db7aa (below: THE CALL); the holder cases as literal it() calls 0e03b4d59; results 13fd01b54; the lighting census 8934a8aa9. **K12-S13's section above stands, amended by its rule 3 here.**
+
+**THE CENSUS (read from the narrative server's passes, `supabase/functions/generate-narrative/prompts.ts :: REFINEMENT_PASSES`, `index.ts`, and the client's template narrative, `generators/aiLayer.js :: runTemplateNarrative`).** A NAME REFERENCE is a leaf the pass means to hold exactly an entity's name. The closed list (`factionRename.js :: PERSON_COPY_NAME_REFERENCES`):
+
+| copy-only home | written by | what it is | what the pass does on a person's rename |
+|---|---|---|---|
+| `connectionsMap[].from`, `.to` | server, connectionsMap ("ONLY use names that appear in the provided NPCs / factions / institutions lists") | **name reference** | a leaf that IS the old name takes the new name where the old name was the person's alone (K12-S14); else left as it stood (counted); any other text: the record's no-id rule |
+| `connectionsMap[].via` | server, connectionsMap ("<name or empty>") | **name reference** | the same |
+| `frictionPoints[].who` | server, frictionPoints ("<named party or parties>") | **name reference** (one party); prose where it names several | the same; "Gregor Weber and Florentin Schneider" takes the no-id rule |
+| `frictionPoints[].what`, `connectionsMap[].nature` | server | prose | the record's no-id rule |
+| `thesis`, `narrativeNotes.*` | server (and the template) | prose, with the server's id tokens | the no-id rule; the person's `⟦entity:<id>|…⟧` token by id |
+| `identityMarkers[]`, `dmCompass.hooks[]`, `.redFlags[]`, `.twist` | server (and the template) | prose | the no-id rule |
+| `aiDailyLife.*` (server); `dailyLife.*`, `tabNotes.*` inside the copy (template) | daily-life passes; the template | prose | the no-id rule |
+| `frictionPoints[]`, `connectionsMap[]` as plain strings | the template ("X reflects the settlement's public pressures.") | prose | the no-id rule |
+| a record leaf the passes refine in place (`arrivalScene`, `settlementReason`, `coherenceNotes[]`, `stress[].summary`, `powerStructure.factions[].desc`, `institutions[].desc`, …) | server | the record's leaf, refined | a person home (`npcs[].goal / secret`, `relationships[]`, `prominentRelationship`, `pressureSentence`): the record's cascade, by the copy's ids; any other: the no-id rule |
+| `aiData.chronicle` and the rest of `aiData` beyond the two narratives | client | history | never opened by a rename (as on the line) |
+
+**THE RULE (K12-S14).** In a name-reference home a leaf that IS the old name takes the new name if, in the record as it stood before the rename, that exact name was held by the person and by NO entity the rename leaves in place: no power (its name or its label), institution, service, quarter, nor the town (`personRename.js :: personHoldsNameAlone`). Where one held it, the leaf is left as it stood (probe 22's outcome: another entity's own name never moves), counted, and named for the ids point. Every other home keeps K12-S13's guard.
+
+**THE CALL (PERSON-RENAME 3, vetoable).** The ruling's item 2 lists "no other person" among the holders; its item 3 asks no leaf worse than the line. They differ on exactly two leaves (V dp-city-143: once "Rong Xu (the lady)" has her bracket dropped, the plain Rong Xu holds "Rong Xu" too; then the put-back, or a free name). There the record's own join by name renames BOTH cards (L2), so every holder of the old name takes the new name, and the line's reference follows them. 2a3def61b left those two leaves (stale under a name no one then holds); 16b8db7aa follows, as the line: another person of the exact name is not a holder that blocks, because the rename moves him too. Red first (the twin case at 2a3def61b's rule), then green; mutant M14-e (twins block) red. If the chair holds item 2 literally, 2a3def61b's rule is the one commit to restore, and the two leaves become a named limit.
+
+| item | red first (at 5f510d6e7's src) | cure / proof at the tip | mutants (each red; `results/s14/mutants.txt`) |
+|---|---|---|---|
+| **THE BAR on copies the server's own passes built** (`tests/store/personRenameAiCopyServerBar.test.js`: the record's clone, a thesis, every pass's own `extract` and `apply`, `wrapEntityRefsInProse`, the client's `scrubClerkRegister`; the reader's fourth seat's method) | 9d7b2d730: **186** name-reference leaves of the 263 stayed under the old name | the 62 leaves that named a person at narration, four acts each: **62 of 62 follow, every act**; the leaves the narration kept say the record's words after every act; other entities' names moved 0 | M14-a (never followed), M14-i (asked of the renamed record) |
+| **the two named cases** (C dp-thorp-109, a free name; C dp-town-2, the drop, the put-back, the drop and a free name) | red | from / to / via / who follow each act; a power's and the brewer's never move; a "who" naming two people by the no-id rule | M14-a, M14-c (`via` out), M14-d (`who` out) |
+| **a holder the rename leaves in place keeps the reference as it stood** (an institution, a service, a power's label, a quarter, the town); **another person of the exact name does not** (the record renames both) | the twin case red at 2a3def61b | each left; the twin case follows; the card follows | M14-b (followed regardless), M14-e (twins block), M14-f (services), M14-g (the town), M14-h (powers, houses, quarters) |
+| **K12-S13's guard elsewhere** (probe 22) | | a service, an institution of the person's very name: kept | S9-f and S9-f2 again |
+
+**THE LINE COLUMN** (`tools/k12s14-probe.test.js.txt`, the bar's copy and rows as a probe; `tools/k12s14-probe-analyze.mjs`; `results/s14/probe-*`):
+
+| 263 people; the 62 name-reference leaves that named a person at narration; acts: a free name / the drop / the put-back / the drop then a free name | the line 08bbea4e7 | 5f510d6e7 | **the tip** |
+|---|---|---|---|
+| references naming the person as the record's card does | 62 / 62 / 62 / 62 | 0 / 0 / 61 / 0 | **62 / 62 / 62 / 62** |
+| reference leaves WORSE than the line's (the line's names the person, the tree's not) | | 187 | **0** |
+| leaves the narration kept that differ from the record | 1,007 / 1,007 / 558 / 1,499 | 0 / 0 / 0 / 0 | **0 / 0 / 0 / 0** |
+| other entities' names moved | 0 | 0 | **0** |
+
+(The line's copy rule rewrites by whole word with no guard, so its references follow, and its other leaves carry the faults K12-S9 to S13 cured.)
+
+- **Births** 1,800 of 1,800 equal to the line's (`results/s14/gates.txt`). **First paint**, a fresh build of the tip against the line's of 17:14 UTC: raw 1,211,785 to **1,212,699 (+914)**, gzip +544, Brotli +487 (the eager files are byte-equal to K12-S13's tip; the rule rides the lazy `factionRename.js` / `personRename.js`). VERIFY_DIST: the line's 4.
+- **The gates** (`results/s14/gates.txt`): the touching set (119 files) 2,263 passed, the 4 reds the line's (editCorpusRatchet A3 / A4 / A7, proseComposed A0b); `tests/lint` whole 3,458 of 3,462, the line's 4; typecheck:ratchet 167; typecheck:domain:strict 1,113. One register by its door, last: the lighting census (8934a8aa9).
+- **The mutants were run** against the holder cases in their looped form; 0e03b4d59 rewrote that loop as literal `it()` calls with the same assertions.

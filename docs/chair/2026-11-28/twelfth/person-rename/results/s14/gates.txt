@@ -34,3 +34,13 @@ exit=1
      × ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY 100ms
 (the line's 4)
 ## typecheck:ratchet 167; typecheck:domain:strict 1,113 (the lane push hook at c4cf323af)
+## tests/lint whole at 8934a8aa9 (after the census door), 20:26:43-20:43:31 UTC
+ Test Files  3 failed | 234 passed (237)
+      Tests  4 failed | 3458 passed (3462)
+[gate-tail] exit: 1 (the gate's own status, not a pipe's)
+     × C1 — the live row set equals the frozen baseline in both directions 16ms
+     × GZIP sits inside the 1 % band around its committed figure 1ms
+     × RAW is EXACT: above fails, below demands the row be lowered 8ms
+     × ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY 99ms
+(the line's 4)
+## the lighting census by its door: 8934a8aa9 (files 3,905 -> 3,906, credited 3,384 -> 3,385, titles 32,577 -> 32,590; parked unchanged). A first refreeze parked personRenameAiCopyHomes.test.js (a looped it()): discarded, the cases written as literal it() calls (0e03b4d59), then refrozen.
