@@ -87,3 +87,19 @@ THE LINE'S OWN 60 REDS, the baseline every shard run is compared with by name: t
 (range), the ids, the cold read of 20, the share veil last; then the close of pull request #75.
 
 ## 6. SINCE THIS FILE WAS WRITTEN (newest last; each hour from `date -u`)
+
+- 16:21 UTC on 2026-12-01: **THE TAKEOVER DONE.** The record pushed at 16:20 UTC (6eb5f8b50; this session's push of a lane branch was not
+  refused). Twelve seats created 16:20 to 16:21 UTC, each a child of this session on its own machine:
+  | seat | session |
+  |---|---|
+  | READER 128 | session_019yED1SkPTu7U9D38vtqYng |
+  | READER 127, second seat | session_019yED1PFWYvs6gUsuYGwJaY |
+  | PERSON-RENAME 3 (124d) | session_019yED1SSZ9rHyhzHYG623sn |
+  | POWER-CASCADE 2 (124e) | session_019yED1RWUH8RxCcXRz7F85p |
+  | SHARD LAND128 1 to 4 | session_019yED1N9Dm9uhXMnUoKDVVq, session_019yED1Sn98GzY1YKcPJbNbd, session_019yED1N6qtbxz8LugPZPJzG, session_019yED1NaigV2EdokVm8Mfnc |
+  | SHARD LAND127C 1 to 4 | session_019yED1S2DgTCBkYv5BZRy69, session_019yED1NdrhYcwu5vfWee5D5, session_019yED1R5Mfu7ureGS6i2iM4, session_019yED1NNsnrGm7jda5kQMcz |
+  Each seat's first message tells it to read its start prompt from `prompts/` on this branch.
+- 16:21 UTC on 2026-12-01: **PULL REQUEST #76 OPENED (16:06 UTC, a draft)** for the leak cure against master, on the owner's word; this
+  session is subscribed to its events. Its first CI run (46687265812, on 97e89c14e): the two browser jobs red at the
+  Playwright install, as on master; F-4's pin (67e9ec480) is being pushed through master's own hook, which runs the whole
+  check in a clean clone (/home/user/leak, unshallowed, the ledger ref fetched); CI runs again on that push.
