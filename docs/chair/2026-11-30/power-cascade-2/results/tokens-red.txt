@@ -1,0 +1,13 @@
+124e-8 (3) the tokens, red first on 72be2412d (a: the copy's own prose moves the power's token, without the collision rule; the record's homes do not move it), Tue Dec  1 17:57:52 UTC 2026
+(ii) the back byte for byte is green here (a keep): shown held by a mutant after the cure
+10:⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+12: FAIL  tests/domain/powerRenameTokens.test.js > (i) a power's token resolves to it after the rename, in the record's homes and the copy's own prose > "Elder Council" renamed "Zyx Quorum": the goal (a home) and the thesis (the copy's own)
+15:Expected: "Bring ⟦entity:faction.zyx_quorum|Zyx Quorum⟧ to heel; ⟦entity:faction.zyx_quorum|zyx quorum⟧ men laugh."
+16:Received: "Bring ⟦entity:faction.elder_council|Zyx Quorum⟧ to heel; ⟦entity:faction.elder_council|elder council⟧ men laugh."
+28: FAIL  tests/domain/powerRenameTokens.test.js > (iii) a shared id is never moved onto another power > another power derives the OLD name's id ("Elder-Council"): the token stays as it stood
+31:Expected: "⟦entity:faction.elder_council|Elder Council⟧ rules."
+32:Received: "⟦entity:faction.zyx_quorum|Zyx Quorum⟧ rules."
+44: FAIL  tests/domain/powerRenameTokens.test.js > (iii) a shared id is never moved onto another power > another power derives the NEW name's id (a rename to its name): the token stays; another power's token never moves
+47:Expected: "⟦entity:faction.elder_council|Elder Council⟧ and ⟦entity:faction.merchant_guilds|Merchant Guilds⟧."
+48:Received: "⟦entity:faction.merchant_guilds|Merchant Guilds⟧ and ⟦entity:faction.merchant_guilds|Merchant Guilds⟧."
+62:      Tests  3 failed | 1 passed (4)
