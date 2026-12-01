@@ -677,10 +677,10 @@ function rewriteOwn(target, key, newName) {
  * @param {string} oldName
  * @param {string} newName
  */
-function rewriteProse(target, key, oldName, newName) {
+function rewriteProse(target, key, oldName, newName, tokens = HOLD_TOKENS) {
   const current = target?.[key];
   if (typeof current !== 'string' || !current) return false;
-  const next = substituteName(current, oldName, newName);
+  const next = substituteName(current, oldName, newName, tokens);
   if (next === current) return false;
   target[key] = next;
   return true;
@@ -714,7 +714,24 @@ const escapeForRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
  * on every rename (ruling 124e-6).
  * @param {string} text @param {string} oldName @param {string} newName @returns {string}
  */
-function substituteName(text, oldName, newName) {
+function substituteName(text, oldName, newName, tokens = HOLD_TOKENS) {
+  if (!text.includes('\u27E6')) return substituteCore(text, oldName, newName);
+  // THE NARRATIVE SERVER's ID TOKENS (the fourteenth chair's ruling 124e-8 (3)): held out of the prose rule; the power's own
+  // (its id is `factionIdFromName(old)`, a key derived from the name) moves to the new name's id and the new name, as ONE
+  // keyed move, unless another power of the town derives either id (`tokens.move` false: never pointed at another power)
+  const idOld = factionIdFromName(oldName);
+  return text.split(AI_TOKEN).map((part, k) => {
+    if (k % 2 === 0) return substituteCore(part, oldName, newName);
+    const token = /** @type {RegExpMatchArray} */ (part.match(/^\u27E6(entity|pronoun):([^|\u27E7]+)\|([^\u27E7]+)\u27E7$/u));
+    if (!tokens.move || token[2] !== idOld) return part;
+    const shown = token[1] === 'pronoun' ? token[3]
+      : token[3] === oldName.toLowerCase() ? newName.toLowerCase() : token[3] === oldName.toUpperCase() ? newName.toUpperCase() : newName;
+    return `\u27E6${token[1]}:${factionIdFromName(newName)}|${shown}\u27E7`;
+  }).join('');
+}
+
+/** the one substitution over a text holding no token (`substituteName`) @param {string} text @param {string} oldName @param {string} newName @returns {string} */
+function substituteCore(text, oldName, newName) {
   // NAMES-1 (the seventh chair's ruling CN1 of 2026-11-20): a sentence written through the leaf names the power WITH ITS
   // ARTICLE ("the Guard" inside a sentence, "The Guard" at its head), so those move to the new name's own article form
   // ("Stop the Guard from ..." -> "Stop the Military Party from ..."); the older spellings follow, in the same pass
@@ -756,9 +773,9 @@ function substituteName(text, oldName, newName) {
  *       record's leaf at the same place, or the record has none, as the thesis, the notes, the daily life) takes the record's
  *       prose rule (`substituteName`). A leaf equal to the record's IS the record's and stays as the record leaves it (a house
  *       that bears the power's name, a receipt, "Military supply"), and a home of either ledger is the cascade's alone. A list
- *       entry with an `id` is matched to the record's by it. The narrative server's id tokens (`⟦entity:<id>|…⟧`) are held
- *       out of the prose rule: only the power's own (its id `factionIdFromName(old)`, a name-derived key) moves, to the new
- *       name's id, its shown text by the prose rule.
+ *       entry with an `id` is matched to the record's by it. The narrative server's id tokens (`⟦entity:<id>|…⟧`) take the
+ *       record's own token rule (`substituteName`, ruling 124e-8 (3)): held out of the prose rule, the power's own moving to
+ *       the new name's id, never where another power derives either id.
  *   (b) A NEIGHBOUR's copy (`opts.host`, the renamed power's own settlement) takes what the neighbour's record takes, its
  *       links' keyed fields (`applyFactionRenameToPartner`), and nothing else: no text of another settlement moves by a name.
  * @param {unknown} record the save's record, the copy's twin
@@ -774,14 +791,9 @@ export function powerRenameOfAiCopy(record, oldName, newName, opts = {}) {
     }
     const copy = isRecord(aiSettlement) ? /** @type {StoredRecord} */ (deepClone(aiSettlement)) : null;
     let changed = copy ? applyFactionRenameToSettlement(copy, oldName, newName, { storeKind: !!opts.storeKind }).changed : false;
-    const idOld = factionIdFromName(oldName);
-    const idNew = factionIdFromName(newName);
-    /** the copy's own prose: tokens held out, the power's own moved by its key @param {string} text */
-    const prose = (text) => text.split(AI_TOKEN).map((part, k) => {
-      if (k % 2 === 0) return substituteName(part, oldName, newName);
-      const token = /** @type {RegExpMatchArray} */ (part.match(/^\u27E6(entity|pronoun):([^|\u27E7]+)\|([^\u27E7]+)\u27E7$/u));
-      return token[1] === 'entity' && token[2] === idOld ? `\u27E6entity:${idNew}|${substituteName(token[3], oldName, newName)}\u27E7` : part;
-    }).join('');
+    const tokens = tokenMoveOf(isRecord(aiSettlement) && isRecord(aiSettlement.powerStructure) ? aiSettlement.powerStructure : null, oldName, newName);
+    /** the copy's own prose: the record's rule, its tokens moved as the record's are @param {string} text */
+    const prose = (text) => substituteName(text, oldName, newName, tokens);
     /** @param {unknown} v @param {unknown} twin the record's value at the same place @param {string} path @returns {unknown} */
     const own = (v, twin, path) => {
       if (typeof v === 'string') {
@@ -811,6 +823,22 @@ export function powerRenameOfAiCopy(record, oldName, newName, opts = {}) {
   };
 }
 
+/** a token is held out of the prose rule and never moved @type {{ move: boolean }} */
+const HOLD_TOKENS = Object.freeze({ move: false });
+/**
+ * 124e-8 (3) (iii): a power's own tokens move only where no OTHER power of the town derives the old name's id or the new
+ * name's (by its name, or by a stored `id` the client index also registers): never a move that points a token at another power.
+ * @param {StoredRecord | null} power the `powerStructure` before the rename @param {string} oldName @param {string} newName
+ * @returns {{ move: boolean }}
+ */
+function tokenMoveOf(power, oldName, newName) {
+  const idOld = factionIdFromName(oldName);
+  const idNew = factionIdFromName(newName);
+  if (!idOld || !idNew) return HOLD_TOKENS;
+  const others = (listOf(power?.factions) || []).filter((r) => isRecord(r) && factionLabel(r) !== oldName)
+    .flatMap((r) => [factionIdFromName(factionLabel(/** @type {StoredRecord} */ (r))), /** @type {StoredRecord} */ (r).id]);
+  return others.includes(idOld) || others.includes(idNew) ? HOLD_TOKENS : { move: true };
+}
 /** the narrative server's id tokens (`generate-narrative/entityRefWrapper.ts`), split out whole (a capture keeps them) */
 const AI_TOKEN = /(\u27E6(?:entity|pronoun):[^|\u27E7]+\|[^\u27E7]+\u27E7)/u;
 /** every home of the cascade and of its ledger: the copy's leaf there is the cascade's alone (124e-7 (a)) */
@@ -879,14 +907,14 @@ function rewriteNameList(target, key, oldName, newName) {
  * @param {string} oldName
  * @param {string} newName
  */
-function rewriteProseList(target, key, oldName, newName) {
+function rewriteProseList(target, key, oldName, newName, tokens = HOLD_TOKENS) {
   const list = listOf(target?.[key]);
   if (!list) return false;
   let moved = false;
   for (let i = 0; i < list.length; i += 1) {
     const current = list[i];
     if (typeof current !== 'string' || !current) continue;
-    const next = substituteName(current, oldName, newName);
+    const next = substituteName(current, oldName, newName, tokens);
     if (next === current) continue;
     list[i] = next;
     moved = true;
@@ -905,7 +933,7 @@ function rewriteProseList(target, key, oldName, newName) {
  * @param {string} newName
  * @param {(surface: string, moved: boolean) => void} mark
  */
-function renameNpcRecord(npc, home, oldName, newName, mark) {
+function renameNpcRecord(npc, home, oldName, newName, mark, tokens = HOLD_TOKENS) {
   if (!isRecord(npc)) return;
   for (const field of NPC_FACTION_FIELDS) {
     // A nested field's parent record must ALREADY exist; this module never
@@ -927,7 +955,7 @@ function renameNpcRecord(npc, home, oldName, newName, mark) {
       ? rewriteNameList(owner, field.key, oldName, newName)
       : field.kind === 'key'
         ? rewriteKey(owner, field.key, oldName, newName)
-        : rewriteProse(owner, field.key, oldName, newName);
+        : rewriteProse(owner, field.key, oldName, newName, tokens);
     mark(npcFieldPath(home, field), moved);
   }
 }
@@ -1074,6 +1102,8 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
   };
 
   const power = isRecord(settlement.powerStructure) ? settlement.powerStructure : null;
+  // 124e-8 (3): whether the power's own entity tokens may move (no other power derives the old or the new name's id)
+  const tokens = tokenMoveOf(power, oldName, newName);
 
   // 1-2. The canonical roster record itself. Every entry whose current name
   // matches is renamed, not just the addressed index: a duplicate-named record
@@ -1104,7 +1134,7 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
     // the page. Whole-word substitution is name-scoped, so a record that never
     // mentions the old name is untouched. This runs BEFORE the label check
     // because the check reads the name the two lines below are about to change.
-    mark(`${ROSTER}.desc`, rewriteProse(record, 'desc', oldName, newName));
+    mark(`${ROSTER}.desc`, rewriteProse(record, 'desc', oldName, newName, tokens));
     // A doubled-niche rival's tie to the faction it contests, on the RIVAL's record.
     mark(`${ROSTER}.contestsNiche`, rewriteKey(record, 'contestsNiche', oldName, newName));
     if (factionLabel(record) !== oldName) continue;
@@ -1127,7 +1157,7 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
     mark('powerStructure.governingName', rewriteKey(power, 'governingName', oldName, newName));
     mark('powerStructure.government', rewriteKey(power, 'government', oldName, newName));
     mark('powerStructure.recentConflict', moveForm(power, 'recentConflict'));
-    mark('powerStructure.recentConflict', rewriteProse(power, 'recentConflict', oldName, newName));
+    mark('powerStructure.recentConflict', rewriteProse(power, 'recentConflict', oldName, newName, tokens));
   }
 
   // 5. Pairwise faction relationships: the `pair` tuple is the join key, the
@@ -1145,14 +1175,14 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
       mark(`${PAIRWISE}.pair[]`, pairMoved);
     }
     mark(`${PAIRWISE}.narrative`, moveForm(relationship, 'narrative'));
-    mark(`${PAIRWISE}.narrative`, rewriteProse(relationship, 'narrative', oldName, newName));
-    mark(`${PAIRWISE}.dmNote`, rewriteProse(relationship, 'dmNote', oldName, newName));
+    mark(`${PAIRWISE}.narrative`, rewriteProse(relationship, 'narrative', oldName, newName, tokens));
+    mark(`${PAIRWISE}.dmNote`, rewriteProse(relationship, 'dmNote', oldName, newName, tokens));
   }
 
   // 6. Every pipeline NPC's faction links are display NAMES. Miss these and the
   // roster silently regroups under "Unaffiliated".
   for (const npc of listOf(settlement.npcs) || []) {
-    renameNpcRecord(npc, NPC_HOMES[0], oldName, newName, mark);
+    renameNpcRecord(npc, NPC_HOMES[0], oldName, newName, mark, tokens);
   }
 
   // 6b. The in-settlement relationship edges carry each end's TITLE, and a title
@@ -1161,8 +1191,8 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
   for (const relationship of listOf(settlement.relationships) || []) {
     if (!isRecord(relationship)) continue;
     const titles = [relationship.npc1Role, relationship.npc2Role];
-    mark('relationships[].npc1Role', rewriteProse(relationship, 'npc1Role', oldName, newName));
-    mark('relationships[].npc2Role', rewriteProse(relationship, 'npc2Role', oldName, newName));
+    mark('relationships[].npc1Role', rewriteProse(relationship, 'npc1Role', oldName, newName, tokens));
+    mark('relationships[].npc2Role', rewriteProse(relationship, 'npc2Role', oldName, newName, tokens));
     // 124e U2, keyed by 124e-7 (c): the tension follows only the edge's own end titles the two lines above moved
     mark('relationships[].tension', followTitles(relationship, titles, [relationship.npc1Role, relationship.npc2Role]));
   }
@@ -1204,16 +1234,16 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
     if (!isRecord(tension)) continue;
     mark(
       'history.currentTensions[].factions[]',
-      rewriteProseList(tension, 'factions', oldName, newName),
+      rewriteProseList(tension, 'factions', oldName, newName, tokens),
     );
   }
 
   // 13. The generated pressure line, which names the governing faction.
-  mark('pressureSentence', rewriteProse(settlement, 'pressureSentence', oldName, newName));
+  mark('pressureSentence', rewriteProse(settlement, 'pressureSentence', oldName, newName, tokens));
   // 13b. The coherence notes, which name the faction each is about.
   for (const note of listOf(settlement.coherenceNotes) || []) {
     if (!isRecord(note)) continue;
-    mark('coherenceNotes[].note', rewriteProse(note, 'note', oldName, newName));
+    mark('coherenceNotes[].note', rewriteProse(note, 'note', oldName, newName, tokens));
   }
 
   // 14. The conflicts, at both homes (GS-2): the parties are exact power-faction names, the
@@ -1237,8 +1267,8 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
         }
         mark(`${home}.parties[]`, moved);
       }
-      mark(`${home}.desc`, rewriteProse(conflict, 'desc', oldName, newName));
-      mark(`${home}.plotHooks[]`, rewriteProseList(conflict, 'plotHooks', oldName, newName));
+      mark(`${home}.desc`, rewriteProse(conflict, 'desc', oldName, newName, tokens));
+      mark(`${home}.plotHooks[]`, rewriteProseList(conflict, 'plotHooks', oldName, newName, tokens));
     }
   }
 
