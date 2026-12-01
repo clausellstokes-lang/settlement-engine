@@ -58,7 +58,7 @@ describe('(b) a tension that prints an end\'s title follows it', () => {
     expect(i, 'the corpus tension that prints the head\'s title').toBeGreaterThanOrEqual(0);
     const there = rename(city, 'Council of Syndics', 'The Ashen Hand');
     expect(there.relationships[i].tension).toContain('among the head of The Ashen Hand\'s assets');
-    expect(there.relationships[i].tension).not.toContain('Council of Syndics');
+    expect(there.relationships[i].tension, 'the line is the born line with the title moved, and nothing else').toBe(born[i].replaceAll('the head of Council of Syndics', 'the head of The Ashen Hand'));
     // only that line moved
     expect(tensions(there).filter((t, k) => t !== born[k]).length).toBe(1);
     expect(tensions(rename(there, 'The Ashen Hand', 'Council of Syndics'))).toEqual(born);
