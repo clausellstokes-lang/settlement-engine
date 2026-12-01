@@ -234,7 +234,7 @@ export default function AboutManifesto() {
         <Covenant
           claim="The same seed can never yield a different world."
           mechanism="Every change flows through one deterministic tick. There is no wall-clock input and no hidden re-roll, so a world cannot drift behind your back between sessions."
-          receipt={<>The landing page forges the exact same town ({CD.meta.demoWorld.name}, seed {CD.meta.demoWorld.seed}) every time, and a drift-gated replay test fails the build if that town ever changes. You can run it yourself at the bottom of this page.</>}
+          receipt={<>The landing page forges the exact same town ({CD.meta.demoWorld.name}) every time, and a drift-gated replay test fails the build if that town ever changes. You can run it yourself at the bottom of this page.</>}
         />
         <Covenant
           claim="The AI can never write to your world&rsquo;s canon."

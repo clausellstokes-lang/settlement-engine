@@ -1,11 +1,11 @@
 /**
- * ProvenanceBlock — Seed + timestamps + campaign link.
+ * ProvenanceBlock — timestamps + campaign link.
  *
  * Lives in the right rail. Audit's framing:
  * "the right rail matters" — provenance is the bottom-of-rail context
  * that makes claims like "this is canon" feel concrete. DMs need to
  * know:
- *   - which seed produced this (for replay / sharing)
+ *   (The seed is engineering and is shown to no one: point 129, 2026-12-01.)
  *   - when it was generated, last edited, canonized, last exported
  *   - which campaign it belongs to
  *
@@ -24,8 +24,6 @@ import { realmNameOf } from '../../domain/display/realmName.js';
  * @param {Object} [props.save]                  saved-settlement record
  */
 export default function ProvenanceBlock({ save }) {
-  const mobile = useIsMobile();
-  const lastSeed     = useStore(s => s.lastSeed);
   const generatedAt  = useStore(s => s.generatedAt);
   const editedAt     = useStore(s => s.editedAt);
   const canonizedAt  = useStore(s => s.canonizedAt);
@@ -49,7 +47,6 @@ export default function ProvenanceBlock({ save }) {
   return (
     <Card kicker="Provenance" compact>
       <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'auto 1fr', columnGap: 8, rowGap: 4 }}>
-        <Row label="Seed">{lastSeed ? <code style={codeStyle(mobile)}>{shortSeed(lastSeed)}</code> : EMPTY_VALUE}</Row>
         <Row label="Generated">{fmt(generatedAt || save?.savedAt)}</Row>
         <Row label="Last edited">{fmt(editedAt) || EMPTY_VALUE}</Row>
         <Row label="Canonized">{fmt(canonizedAt) || 'Draft'}</Row>
@@ -93,13 +90,3 @@ function fmt(iso) {
   });
 }
 
-function shortSeed(s) {
-  const str = String(s);
-  return str.length > 12 ? str.slice(0, 12) + '…' : str;
-}
-
-const codeStyle = (mobile) => ({
-  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-  fontSize: chromeFontSize(FS.xxs, mobile), color: '#3a2a18',
-  background: '#f3ead8', padding: '1px 4px',
-});

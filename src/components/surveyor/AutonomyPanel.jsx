@@ -358,7 +358,7 @@ export default function AutonomyPanel({ initialPrompt = '' }) {
                   {ev.pass ? '◆' : '◇'} {ev.signalId}{ev.settlementId ? ` @${ev.settlementId}` : ''} = {ev.value === null ? `unreadable (${ev.reason})` : String(ev.value)}
                 </span>
               ))}
-              <ReceiptLine engineVersion={receipt.engineVersion} seed={receipt.seed} applied={receipt.weeksAdvanced} />
+              <ReceiptLine engineVersion={receipt.engineVersion} applied={receipt.weeksAdvanced} />
             </>
           ) : (
             <p style={{ margin: 0, fontSize: proseFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>The run failed before it could stop cleanly. The world is unchanged past its last committed week.</p>

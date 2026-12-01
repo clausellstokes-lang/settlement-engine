@@ -134,14 +134,14 @@ export default function WorldPage({ code, onNavigate }) {
         ) : null}
 
         {state.status === 'ready' && state.world ? (
-          <ReadyView world={state.world} decoded={state.decoded} shareUrl={shareUrl} copied={copied} onCopy={copyLink} onNavigate={onNavigate} />
+          <ReadyView world={state.world} shareUrl={shareUrl} copied={copied} onCopy={copyLink} onNavigate={onNavigate} />
         ) : null}
       </div>
     </div>
   );
 }
 
-function ReadyView({ world, decoded, shareUrl, copied, onCopy, onNavigate }) {
+function ReadyView({ world, shareUrl, copied, onCopy, onNavigate }) {
   const mobile = useIsMobile();
   const plan = world.plan || {};
   const settlements = Array.isArray(world.settlements) ? world.settlements : [];
@@ -156,8 +156,7 @@ function ReadyView({ world, decoded, shareUrl, copied, onCopy, onNavigate }) {
           <Chip>{settlements.length} settlements</Chip>
         </div>
         <p style={bodyStyle}>
-          Rebuilt from its share code on your device, identical to the original. Its seed is{' '}
-          <code>{decoded?.seed}</code>.
+          Rebuilt from its share code on your device, identical to the original.
         </p>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14 }}>
           <Button variant="primary" size="sm" onClick={onCopy}>{copied ? 'Link copied' : 'Copy share link'}</Button>

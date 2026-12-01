@@ -1,6 +1,6 @@
 /**
  * provenanceEditGate.test.js — owner requirement: the Provenance card
- * (Seed / Generated / Last edited / Canonized / Last export / Campaign)
+ * (Generated / Last edited / Canonized / Last export / Campaign; the Seed row is removed, point 129)
  * is edit-mode chrome. It must NOT render in the read-only View — only
  * when "Edit Dossier" is active.
  *

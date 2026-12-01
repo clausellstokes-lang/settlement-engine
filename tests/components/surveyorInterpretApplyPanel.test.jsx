@@ -99,7 +99,8 @@ describe('InterpretApplyPanel', () => {
     // the reproducibility receipt
     const receipt = screen.getByTestId('surveyor-receipt');
     expect(receipt.textContent).toMatch(/engine gen-.*\/sim-/i);
-    expect(receipt.textContent).toMatch(/seed-xyz/);
+    // Point 129: the receipt prints no seed (the seed is shown to no one).
+    expect(receipt.textContent).not.toMatch(/seed/i);  // anchored: the receipt is asserted to name the engine version just above
   });
 
   // EM-D4 (design §3's Surveyor row): the barrier now speaks the REGISTRY's vocabulary.

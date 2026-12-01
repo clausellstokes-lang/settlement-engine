@@ -71,7 +71,8 @@ describe('About manifesto — the trust page', () => {
     expect(text).toContain(String(CD.operations.count));
     // The demo world is the frozen landing fixture's town, by construction.
     expect(text).toContain(CD.meta.demoWorld.name);
-    expect(text).toContain(CD.meta.demoWorld.seed);
+    // Point 129: the seed is shown to no one, the product's own fixture seed included.
+    expect(text).not.toContain(CD.meta.demoWorld.seed);  // anchored: the demo world's name is asserted present just above
   });
 
   it('carries the positioning ladder that crossed the split (every /compare* link lands here)', async () => {
