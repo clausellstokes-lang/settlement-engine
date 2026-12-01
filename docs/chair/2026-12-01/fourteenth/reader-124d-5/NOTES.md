@@ -52,3 +52,102 @@ party stays under the old name (§2).
 the server bar carries its own copy of the four paths (`NAME_REFERENCE`); no test walks `REFINEMENT_PASSES`' outputs against the list. A
 fifth reference field added to a pass would be walked as prose, its exact-name leaves frozen under the old name (the K12-S14 class),
 and nothing would go red. (Executed as plant P-SCHEMA in §7.)
+
+## §2 THE BAR ON SERVER-BUILT COPIES, BY MY OWN COUNT (item (2)) — `tools/zz_r5_refs.test.js.txt`, `tools/analyze-refs.py.txt`
+
+The copy: `deepClone(born)`, a thesis, EVERY `REFINEMENT_PASSES` entry's own `extract` and `apply` over an answer in the shape that pass
+applies, `wrapEntityRefsInProse`, the client's `scrubClerkRegister` (the fourth seat's method, the builder's server bar's method). Two
+answer shapes: **B** = the builder's own (`personRenameAiCopyServerBar.test.js :: answer`: `from` and `who` name the first people,
+`to`/`via` powers and houses, and every second `who` is TWO parties, `${x.name} and ${n[0].name}`); **X** = mine (each reference field
+names people somewhere: `to` and `via` too; a `who` of one person, of two people, and of a person and a power). The four acts through the
+REAL store, each from a fresh open: D a free name; A the drop; B then the put-back; C the drop then a free name. Every bracketed person
+of the 128 towns (the 263). Per act: every reference leaf that held the person's full name or bare base at narration.
+
+**CONFIRMED (23:14 UTC; `results/refs-{tip,line}-{C,V}.jsonl.gz`, `results/refs-line-tip-analysis.txt`):**
+
+| the 263; per act D / A / B / C | the line 08bbea4e7 | the tip a9652ae56 |
+|---|---|---|
+| exact-name references (the builder's 62; shape X 78) naming the person as the card does | 62 / 62 / 62 / 62 (X 78 each) | **62 / 62 / 62 / 62** (X 78 each) |
+| references naming the person BESIDE ANOTHER PARTY at narration (shape B 29: every one the builder's own `${x.name} and ${n[0].name}`; shape X 35) | follow: 29 / 29 / 29 / 29 (X 35 each) | **stale under the born name: 29 / 29 / — / 29** (X 35 each); they "follow" only at B, where the name is the born one again |
+| reference leaves worse than the line's (the line names the person as the card does, the tip does not) | | **87 (B) / 105 (X)**, all multi-party; 0 exact |
+| reference leaves better than the line's | | 0 |
+| the namesake's references (the bare base inside another person's full name) | kept 89 (X 110) | kept 89 (X 110) |
+| leaves the narration kept, differing from the record | 1,007 / 1,007 / 558 / 1,499 | **0 / 0 / 0 / 0** |
+| other entities' names moved | 0 | 0 |
+| the copy back byte for byte after the put-back | 52 of 263 | **262 of 263** (the one: V dp-city-143, L2) |
+| a doubled bracket in any reference value (1,612 values per tree) | | **0** |
+
+THE PRINTED WORDS (C dp-hamlet-118, "Itzel Hau (the alewife)", the builder's shape, `frictionPoints[1].who`, at narration "Itzel Hau (the
+alewife) and Jade Ahau"): a free name: tip "Itzel Hau (the alewife) and Jade Ahau", line "Odalric Venn and Jade Ahau"; the drop: tip
+unchanged, line "Itzel Hau and Jade Ahau"; the drop then a free name: tip unchanged, line "Odalric Venn and Jade Ahau". Shape X, C
+dp-town-2: "Masao Deng (the warehouse factor), Guild Council" stays at the tip; the line writes "Odalric Venn, Guild Council".
+Rendered: `DMCompassTab.jsx` prints `{p.who}`; `AIAppendix.jsx` prints it UPPERCASED; `ChroniclePanel.jsx` prints `${who} - ${what}`.
+
+**WHY:** `narrativeMutations.js :: applyPersonRenameToAiData :: leaf`, `if (target && references.has(path)) return referenceFollows &&
+v.trim() === oldName ? newName : v;` (K12-S14's addendum (2), "a name reference is never walked as prose; it moves only as a whole
+name"). The server's instruction asks `who` for "<named party or parties>", so a `who` of two parties is the instruction's own shape.
+The builder's server bar counts only leaves that were EXACTLY the person's name (`personRenameAiCopyServerBar.test.js :: refs`), and its
+line column (`tools/k12s14-probe-analyze.mjs`) the same, so "0 worse than the line" was measured over the 62 alone. The TIP's census row
+still says "'Gregor Weber and Florentin Schneider' takes the no-id rule" (false at the tip); `personRenameAiCopyHomes.test.js` PINS the
+stale outcome ("a 'who' naming two people is left as it stood"). Not counted, not named in L13 to L17 or L2. **STOPPER sent 23:12 UTC.**
+Persistence (PLAUSIBLE, read): a person's rename is `classifyChange('renameNpc') === 'cosmetic'` (no prompt to re-narrate), and a
+progression run copies the prior `frictionPoints` wholesale (`prompts.ts :: overlayPriorRefinedProse`), so the stale `who` survives
+until a full regenerate.
+
+## §3 THE KEPT HOLDERS AND THE TWO-PEOPLE CASE (item (3)) — `tools/zz_r5_holders.test.js.txt`, `results/holders-*`
+
+Planted in the record BEFORE narration (so in the copy too), the person's exact name held by another entity; the copy built by the
+server's passes, the person's references planted through the server's own `apply` (single-name `from`/`to`/`via`/`who`, and one
+two-party `who`); acts from a fresh open. Three people: C dp-thorp-109 "Gregor Weber" (plain), C dp-town-2 "Masao Deng (the warehouse
+factor)", V dp-city-5 "Messalina Ravilla (the grove elder)". CONFIRMED, the tip:
+- **a power by `name`, a power by its label `faction`, an institution, a service, a quarter, the town:** every single-name reference is
+  LEFT as it stood after a free name and after the drop; the card follows; the holder keeps its name in record and copy; the reference
+  comes back with the name. As the rule says. (The two-party `who` is left too, in every case, with or without a holder: §2.)
+- **a tradition, a historical event, a neighbour's `partnerName`:** not holders by the rule (they are not in the passes' payload, so a
+  reference cannot mean them): the references follow. Right.
+- **another person of the exact name (a twin planted):** the record's join renames both cards; the references follow (K12-S16).
+- **COUNTED on the corpora:** the builder's `LEFT_HELD_BY_ANOTHER` is `[]` on the 263, and none of my 1,612 reference values was left
+  for a holder: the holder arm has 0 reach on born towns; it is reached only by a DM's acts (a rename into a held name).
+- **THE TWO-PEOPLE CASE, V dp-city-143** ("Rong Xu (the lady)" beside the plain "Rong Xu"; references and both id tokens planted):
+  the drop: both cards "Rong Xu" in record and copy, every reference "Rong Xu"; the drop then the put-back: the record's join renames
+  BOTH cards "Rong Xu (the lady)" (L2), and the copy says the same: the plain man's two references and his token now read "Rong Xu (the
+  lady)"; the drop then a free name: both "Odalric Venn" in record and copy, every reference and both tokens; a free name alone: only
+  the lady moves, everywhere. **After every act the copy's cards, references and tokens say what the record says.** Named truly in
+  substance: L2 (amended) names the record's join and "the namesake's id token moves: 1 token"; the references that move with the
+  plain man are named in K12-S14's "THE CALL" ("2 leaves"), not in L2's own text. A twin MADE by a rename into another person's exact
+  name (C dp-thorp-109: "Gregor Weber" to "Florentin Schneider", then that name to a free one): record and copy agree at both steps;
+  the second step renames both men in both (L2).
+- **A NEIGHBOURING FAULT, NOT 124d's (CONFIRMED on the tip AND the line, `tools/zz_r5_namegrow.test.js.txt`):** the copy's prose walk
+  opens OTHER ENTITIES' NAMES that `otherNamesOf` does not list (a service, a tradition, a historical event, a neighbour's partner).
+  `townRename.js :: storedShieldsOf` drops every stored name EQUAL to the new name, so where such a name IS the new name and holds the
+  old one, the old name inside it is written again: C dp-thorp-109, a service "Gregor Weber Hall", Gregor Weber renamed "Gregor Weber
+  Hall": the copy's service "Gregor Weber Hall Hall" ("Old Gregor Weber" gives "Old Old Gregor Weber"); the record keeps it; the
+  rename back restores it. **The line does the same** (and more: 6 leaves differ there). An institution of that name is shielded
+  (`otherNamesOf`). Planted only; 0 on born towns. On V dp-city-5 a service named exactly "Messalina Ravilla (the grove elder)", the
+  drop then the put-back: the tip writes "Messalina Ravilla (the grove elder) (the grove elder)" into the service's name in the copy
+  (the record keeps it); the line instead renames that service with her at the drop and back at the put-back. For the ids point.
+
+## §4 EVERY ACT ORDER (item (2)'s last clause) — `tools/zz_r5_orders.test.js.txt`, `tools/analyze-orders.py.txt`
+
+Nine towns (C dp-town-2, dp-hamlet-139, dp-village-63, dp-hamlet-118; V dp-city-5, dp-city-143, dp-village-99, dp-hamlet-7, dp-town-11),
+every bracketed person in them (V dp-city-5's grove elder and the rest: more than the ten asked). The copy built by the server's passes
+(shape B), then the person's seven references planted by the server's own `apply` (`from`, `to`, `via`, a person-to-person `from`, a
+single `who`, `who` "P and Q", `who` "P, <power>"; Q a namesake where one exists). Names: b the bare base, f a free name, fr the free
+name with the role's bracket, h "Old P" (a new name holding the old), e the base with another bracket. Sequences: all 5 of length 1,
+all 20 of length 2, all 12 of length 3 over {b, f, fr}; each then put back to P (37 per person). After every step: the seven
+references, any doubled bracket in any reference, the shared leaves; at the end the copy and the record byte for byte.
+
+**CONFIRMED at the tip (23:20 UTC; `results/orders-tip.jsonl.gz`): 16 people, 592 sequences, 1,888 steps.**
+- The five single-name references (`from`, `to`, `via`, a person-to-person `from`, a single `who`) say the card's name at **1,888 of
+  1,888 steps**. **A doubled or appended bracket in any reference: 0** (V dp-city-5's grove elder in all 37 orders included).
+- The two multi-party `who` ("P and Q", "P, <power>") are wrong at 1,315 and 1,296 of 1,888 steps: right only where the name is the
+  born one again (§2's fault, in every order).
+- The leaves the copy shares with the record: the disagreement is the narration's own (the scrub, L15) and CONSTANT within every
+  sequence (0 sequences where it moves).
+- **Back byte for byte at the end:** the copy 461 of 592, the record 501 of 592. Every failure is one of two kinds: (a) a person with
+  a namesake of the same base, in the 8 orders "x > b" (renamed to anything, then to the bare base the namesake shares, then back):
+  14 people x 8; the copy fails in all 112, the record in 72 of them; (b) V dp-city-143's lady (L2: the drop makes two "Rong Xu"), 19
+  orders. Mechanism (a), read and seen in the rows: K12-S7's no-id rule is null where the NEW name is a namesake's printed form, so a
+  no-id text left at the "b" step stays under the intermediate name ("Odalric Venn resents the council.") after the put-back; the
+  copy's own prose (its `frictionPoints[].what`, thesis) is all no-id text, hence its larger share. The record's own L2b class, in an
+  order L2b does not name (it names "a drop and a second rename").

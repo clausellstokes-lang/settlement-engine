@@ -19,7 +19,7 @@ LABELS = ['cm0.from', 'cm1.to', 'cm2.via', 'cm3.from', 'fp0.who', 'fp1.who(P and
 def expected(o, st):
     # what each reference should say at this step, the person holding `card` (the record's card), Q holding `qCard`
     P, Q = o['P'], o['Q']; card = st['card']
-    return [card, card, card, card, card, f'{card} and {st["qCard"] or Q}', None]
+    return [card, card, card, card, card, f'{card} and {st.get("qCard") or Q}', None]
 for t, rows in data.items():
     s = collections.Counter(); ex = collections.defaultdict(list)
     for (K, seed, P, sq), (o, r) in rows.items():

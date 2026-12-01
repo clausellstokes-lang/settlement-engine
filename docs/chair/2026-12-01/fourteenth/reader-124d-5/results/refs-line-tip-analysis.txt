@@ -1,0 +1,111 @@
+===== line
+   ('B', 'backByteForByte') {'no': 211, 'yes': 52}
+   ('B', 'baseonly', 'A') {'kept': 89}
+   ('B', 'baseonly', 'B') {'kept': 89}
+   ('B', 'baseonly', 'C') {'kept': 89}
+   ('B', 'baseonly', 'D') {'kept': 89}
+   ('B', 'contains', 'A') {'follows': 29}
+   ('B', 'contains', 'B') {'follows': 29}
+   ('B', 'contains', 'C') {'follows': 29}
+   ('B', 'contains', 'D') {'follows': 29}
+   ('B', 'exact', 'A') {'follows': 62}
+   ('B', 'exact', 'B') {'follows': 62}
+   ('B', 'exact', 'C') {'follows': 62}
+   ('B', 'exact', 'D') {'follows': 62}
+   ('B', 'othersMoved', 'A') {'n': 0}
+   ('B', 'othersMoved', 'B') {'n': 0}
+   ('B', 'othersMoved', 'C') {'n': 0}
+   ('B', 'othersMoved', 'D') {'n': 0}
+   ('B', 'people') {'n': 263}
+   ('B', 'sharedDiffer', 'A') {'n': 1007}
+   ('B', 'sharedDiffer', 'B') {'n': 558}
+   ('B', 'sharedDiffer', 'C') {'n': 1499}
+   ('B', 'sharedDiffer', 'D') {'n': 1007}
+   ('X', 'backByteForByte') {'no': 211, 'yes': 52}
+   ('X', 'baseonly', 'A') {'kept': 110}
+   ('X', 'baseonly', 'B') {'kept': 110}
+   ('X', 'baseonly', 'C') {'kept': 110}
+   ('X', 'baseonly', 'D') {'kept': 110}
+   ('X', 'contains', 'A') {'follows': 35}
+   ('X', 'contains', 'B') {'follows': 35}
+   ('X', 'contains', 'C') {'follows': 35}
+   ('X', 'contains', 'D') {'follows': 35}
+   ('X', 'exact', 'A') {'follows': 78}
+   ('X', 'exact', 'B') {'follows': 78}
+   ('X', 'exact', 'C') {'follows': 78}
+   ('X', 'exact', 'D') {'follows': 78}
+   ('X', 'othersMoved', 'A') {'n': 0}
+   ('X', 'othersMoved', 'B') {'n': 0}
+   ('X', 'othersMoved', 'C') {'n': 0}
+   ('X', 'othersMoved', 'D') {'n': 0}
+   ('X', 'people') {'n': 263}
+   ('X', 'sharedDiffer', 'A') {'n': 1007}
+   ('X', 'sharedDiffer', 'B') {'n': 558}
+   ('X', 'sharedDiffer', 'C') {'n': 1499}
+   ('X', 'sharedDiffer', 'D') {'n': 1007}
+===== tip
+   ('B', 'backByteForByte') {'yes': 262, 'no': 1}
+   ('B', 'baseonly', 'A') {'kept': 89}
+   ('B', 'baseonly', 'B') {'kept': 89}
+   ('B', 'baseonly', 'C') {'kept': 89}
+   ('B', 'baseonly', 'D') {'kept': 89}
+   ('B', 'contains', 'A') {'stale': 29}
+   ('B', 'contains', 'B') {'follows': 29}
+   ('B', 'contains', 'C') {'stale': 29}
+   ('B', 'contains', 'D') {'stale': 29}
+   ('B', 'exact', 'A') {'follows': 62}
+   ('B', 'exact', 'B') {'follows': 62}
+   ('B', 'exact', 'C') {'follows': 62}
+   ('B', 'exact', 'D') {'follows': 62}
+   ('B', 'othersMoved', 'A') {'n': 0}
+   ('B', 'othersMoved', 'B') {'n': 0}
+   ('B', 'othersMoved', 'C') {'n': 0}
+   ('B', 'othersMoved', 'D') {'n': 0}
+   ('B', 'people') {'n': 263}
+   ('B', 'sharedDiffer', 'A') {'n': 0}
+   ('B', 'sharedDiffer', 'B') {'n': 0}
+   ('B', 'sharedDiffer', 'C') {'n': 0}
+   ('B', 'sharedDiffer', 'D') {'n': 0}
+   ('X', 'backByteForByte') {'yes': 262, 'no': 1}
+   ('X', 'baseonly', 'A') {'kept': 110}
+   ('X', 'baseonly', 'B') {'kept': 110}
+   ('X', 'baseonly', 'C') {'kept': 110}
+   ('X', 'baseonly', 'D') {'kept': 110}
+   ('X', 'contains', 'A') {'stale': 35}
+   ('X', 'contains', 'B') {'follows': 35}
+   ('X', 'contains', 'C') {'stale': 35}
+   ('X', 'contains', 'D') {'stale': 35}
+   ('X', 'exact', 'A') {'follows': 78}
+   ('X', 'exact', 'B') {'follows': 78}
+   ('X', 'exact', 'C') {'follows': 78}
+   ('X', 'exact', 'D') {'follows': 78}
+   ('X', 'othersMoved', 'A') {'n': 0}
+   ('X', 'othersMoved', 'B') {'n': 0}
+   ('X', 'othersMoved', 'C') {'n': 0}
+   ('X', 'othersMoved', 'D') {'n': 0}
+   ('X', 'people') {'n': 263}
+   ('X', 'sharedDiffer', 'A') {'n': 0}
+   ('X', 'sharedDiffer', 'B') {'n': 0}
+   ('X', 'sharedDiffer', 'C') {'n': 0}
+   ('X', 'sharedDiffer', 'D') {'n': 0}
+===== WORSE THAN THE LINE (line follows, tree does not), by tree, shape, class, act
+   tip worse {('B', 'contains', 'D'): 29, ('B', 'contains', 'A'): 29, ('B', 'contains', 'C'): 29, ('X', 'contains', 'D'): 35, ('X', 'contains', 'A'): 35, ('X', 'contains', 'C'): 35}
+   tip better {}
+       ('B', 'contains', 'D') C dp-hamlet-118 Itzel Hau (the alewife) .frictionPoints[1].who: line follows | tip stale | narr "Itzel Hau (the alewife) and Jade Ahau" now "Itzel Hau (the alewife) and Jade Ahau"
+       ('B', 'contains', 'D') C dp-hamlet-118 Itzel Hau (the innkeeper) .frictionPoints[3].who: line follows | tip stale | narr "Itzel Hau (the innkeeper) and Jade Ahau" now "Itzel Hau (the innkeeper) and Jade Ahau"
+       ('B', 'contains', 'D') C dp-hamlet-139 Fang Sun (the stable keeper) .frictionPoints[3].who: line follows | tip stale | narr "Fang Sun (the stable keeper) and Peiyun Yang" now "Fang Sun (the stable keeper) and Peiyun Yang"
+       ('B', 'contains', 'A') C dp-hamlet-118 Itzel Hau (the alewife) .frictionPoints[1].who: line follows | tip stale | narr "Itzel Hau (the alewife) and Jade Ahau" now "Itzel Hau (the alewife) and Jade Ahau"
+       ('B', 'contains', 'A') C dp-hamlet-118 Itzel Hau (the innkeeper) .frictionPoints[3].who: line follows | tip stale | narr "Itzel Hau (the innkeeper) and Jade Ahau" now "Itzel Hau (the innkeeper) and Jade Ahau"
+       ('B', 'contains', 'A') C dp-hamlet-139 Fang Sun (the stable keeper) .frictionPoints[3].who: line follows | tip stale | narr "Fang Sun (the stable keeper) and Peiyun Yang" now "Fang Sun (the stable keeper) and Peiyun Yang"
+       ('B', 'contains', 'C') C dp-hamlet-118 Itzel Hau (the alewife) .frictionPoints[1].who: line follows | tip stale | narr "Itzel Hau (the alewife) and Jade Ahau" now "Itzel Hau (the alewife) and Jade Ahau"
+       ('B', 'contains', 'C') C dp-hamlet-118 Itzel Hau (the innkeeper) .frictionPoints[3].who: line follows | tip stale | narr "Itzel Hau (the innkeeper) and Jade Ahau" now "Itzel Hau (the innkeeper) and Jade Ahau"
+       ('B', 'contains', 'C') C dp-hamlet-139 Fang Sun (the stable keeper) .frictionPoints[3].who: line follows | tip stale | narr "Fang Sun (the stable keeper) and Peiyun Yang" now "Fang Sun (the stable keeper) and Peiyun Yang"
+       ('X', 'contains', 'D') C dp-hamlet-118 Itzel Hau (the alewife) .frictionPoints[1].who: line follows | tip stale | narr "Itzel Hau (the alewife) and Jade Ahau" now "Itzel Hau (the alewife) and Jade Ahau"
+       ('X', 'contains', 'D') C dp-hamlet-139 Fang Sun (the dairy farmer) .frictionPoints[2].who: line follows | tip stale | narr "Fang Sun (the dairy farmer), Feudal Stewardship" now "Fang Sun (the dairy farmer), Feudal Stewardship"
+       ('X', 'contains', 'D') C dp-village-63 Yafang Song (the miller) .frictionPoints[4].who: line follows | tip stale | narr "Yafang Song (the miller) and Shu He" now "Yafang Song (the miller) and Shu He"
+       ('X', 'contains', 'A') C dp-hamlet-118 Itzel Hau (the alewife) .frictionPoints[1].who: line follows | tip stale | narr "Itzel Hau (the alewife) and Jade Ahau" now "Itzel Hau (the alewife) and Jade Ahau"
+       ('X', 'contains', 'A') C dp-hamlet-139 Fang Sun (the dairy farmer) .frictionPoints[2].who: line follows | tip stale | narr "Fang Sun (the dairy farmer), Feudal Stewardship" now "Fang Sun (the dairy farmer), Feudal Stewardship"
+       ('X', 'contains', 'A') C dp-village-63 Yafang Song (the miller) .frictionPoints[4].who: line follows | tip stale | narr "Yafang Song (the miller) and Shu He" now "Yafang Song (the miller) and Shu He"
+       ('X', 'contains', 'C') C dp-hamlet-118 Itzel Hau (the alewife) .frictionPoints[1].who: line follows | tip stale | narr "Itzel Hau (the alewife) and Jade Ahau" now "Itzel Hau (the alewife) and Jade Ahau"
+       ('X', 'contains', 'C') C dp-hamlet-139 Fang Sun (the dairy farmer) .frictionPoints[2].who: line follows | tip stale | narr "Fang Sun (the dairy farmer), Feudal Stewardship" now "Fang Sun (the dairy farmer), Feudal Stewardship"
+       ('X', 'contains', 'C') C dp-village-63 Yafang Song (the miller) .frictionPoints[4].who: line follows | tip stale | narr "Yafang Song (the miller) and Shu He" now "Yafang Song (the miller) and Shu He"

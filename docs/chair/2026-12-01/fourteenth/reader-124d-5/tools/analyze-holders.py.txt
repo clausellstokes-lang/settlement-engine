@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+# READER 124d (fifth seat): PROBE HOLDERS per tree. usage: analyze-holders.py <tree>=<file.jsonl> ...
+import json, sys
+LAB = ['cm0.from', 'cm1.to', 'cm1.via', 'cm2.from(P->Q)', 'fp0.who', 'fp1.who(P and Q)']
+for arg in sys.argv[1:]:
+    t, f = arg.split('=', 1)
+    print('=====', t)
+    for l in open(f):
+        o = json.loads(l)
+        if o['part'] == 'holder':
+            x = o['res']
+            cells = []
+            for act, r in x.items():
+                single = r['refs'][:5]; multi = r['refs'][5]
+                s_state = 'follow' if all(v == r['card'] for v in single) else ('left' if all(v == o['refsAtNarration'][k] for k, v in enumerate(single)) else 'MIXED ' + str(single))
+                m_state = 'follow' if isinstance(multi, str) and multi.startswith(r['card'] + ' and ') else ('left' if multi == o['refsAtNarration'][5] else 'other ' + str(multi))
+                cells.append(f'{act}: single {s_state}, two-party {m_state}, holder {"kept" if (r["holderRecord"] == r["holderCopy"]) else "DIFFERS"}, shared {r["sharedDifferN"]}' + (f', back {r["back"]}' if r['back'] is not None else ''))
+            print(f'  {o["plan"]} {o["seed"]} {o["P"][:34]:34} {o["kind"]:11} | ' + ' | '.join(cells))
+        elif o['part'] == 'twins143':
+            print(f'  TWINS V dp-city-143 [{o["label"]}] backCopy {o["backCopy"]} backRecord {o["backRecord"]}')
+            for st in o['steps']:
+                agree = st['ladyCard'] == st['copyLady'] and st['plainCard'] == st['copyPlain']
+                print(f'      -> {st["to"]}: record lady/plain "{st["ladyCard"]}" / "{st["plainCard"]}"; copy "{st["copyLady"]}" / "{st["copyPlain"]}" (cards agree {agree}); refs {st["cmap"]} {st["who"]}; thesis {st["thesis"][:110]}')
+        else:
+            print('  TWIN BY A RENAME INTO ANOTHER\'s NAME (C dp-thorp-109):')
+            for st in o.get('steps', []):
+                print(f'      -> {st["to"]}: record G/F "{st["gCard"]}" / "{st["fCard"]}"; copy "{st["copyG"]}" / "{st["copyF"]}"; refs {st["cmap"]} {st["who"]}')

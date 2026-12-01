@@ -1,0 +1,39 @@
+/** @vitest-environment jsdom */
+// READER 124d (fifth seat): ANOTHER ENTITY's NAME in the copy when the person is renamed INTO a name that holds the old one and
+// equals that entity's name (a service, a tradition), and an institution of that name for contrast. C dp-thorp-109, "Gregor Weber";
+// the copy a clone of the record (the least copy). FACTS only.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const S = () => useStore.getState(); let SAVE = 's'; let seq = 0;
+function open(rec, copy) { seq += 1; SAVE = `save-grow-${seq}`; const e = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: { narrativeMode: 'narrated', aiSettlement: clone(copy), aiDailyLife: null } }; useStore.setState((s) => { s.savedSettlements = [e]; }); S().hydrateFromSave(e); }
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+it('name growth', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8')); const row = plan.find((r) => r.seed === 'dp-thorp-109');
+  const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+  const i = born.npcs.findIndex((n) => n.name === 'Gregor Weber');
+  const CASES = {
+    service: (rec, nm) => { const k = Object.keys(rec.availableServices)[0]; rec.availableServices[k] = [...rec.availableServices[k], { name: nm, desc: 'A hall.' }]; return (r) => r.availableServices[k].at(-1).name; },
+    tradition: (rec, nm) => { rec.traditions = [...(rec.traditions || []), { name: nm, desc: 'A day.' }]; return (r) => r.traditions.at(-1).name; },
+    event: (rec, nm) => { rec.history.historicalEvents = [...rec.history.historicalEvents, { type: 'founding', name: nm, yearsAgo: 9, description: 'x' }]; return (r) => r.history.historicalEvents.at(-1).name; },
+    institution: (rec, nm) => { rec.institutions = [...rec.institutions, { name: nm, category: 'Civic' }]; return (r) => r.institutions.at(-1).name; },
+  };
+  for (const [kind, plant] of Object.entries(CASES)) {
+    for (const nm of ['Gregor Weber Hall', 'Old Gregor Weber']) {
+      const rec = clone(born); const get = plant(rec, nm);
+      open(rec, rec); await S().renameNPC(i, nm); await settle();
+      const r = clone(S().settlement); const c = clone(S().savedSettlements.find((x) => x.id === SAVE).aiData.aiSettlement);
+      const rm = new Map(leaves(r)); const differ = leaves(c).filter(([q, t]) => rm.get(q) !== t).map(([q, t]) => `${q}: copy "${t}" | record "${rm.get(q)}"`);
+      // and back
+      await S().renameNPC(i, 'Gregor Weber'); await settle();
+      const r2 = clone(S().settlement); const c2 = clone(S().savedSettlements.find((x) => x.id === SAVE).aiData.aiSettlement);
+      appendFileSync(process.env.OUT, `${JSON.stringify({ kind, newName: nm, card: r.npcs[i].name, holderRecord: get(r), holderCopy: get(c), copyDiffers: differ.slice(0, 4), copyDiffersN: differ.length, back: { holderRecord: get(r2), holderCopy: get(c2), copyBack: JSON.stringify(c2) === JSON.stringify(rec), recordBack: JSON.stringify(r2) === JSON.stringify(rec) } })}\n`);
+    }
+  }
+}, 600000);
