@@ -1,0 +1,23 @@
+# K12-S14 red first, at 5f510d6e7's src (a worktree of 5f510d6e7 with the new tests), 19:05 UTC 2026-12-01
+     × C dp-thorp-109: "Gregor Weber" renamed to a free name: his exact-name references follow; a power's stays; a "who" naming two people follows by the record's no-id rule; the rest of the copy equals the record 40ms
+     × C dp-town-2: the factor's bracket dropped, put back, dropped again, then a free name: his references follow each act (the old name his alone each time); the brewer's never move 89ms
+     × (1) every name-reference leaf that named the person names him as the record's card does, where the old name was his alone 13ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 18 passed (21)
+exit=1
+
+AssertionError: the connections: expected [ [ 'Gregor Weber', …(2) ], …(1) ] to deeply equal [ [ 'Odalric Venn', …(2) ], …(1) ]
+AssertionError: after "Masao Deng (the warehouse factor)" -> "Masao Deng": expected [ …(4) ] to deeply equal [ 'Masao Deng', …(3) ]
+AssertionError: a name-reference leaf that did not follow, the old name his alone: expected [ …(186) ] to deeply equal []
+
+## (1) the first rows of the 186
++   "C dp-city-66 C D a free name at once Qinglong Liang (the garrison commander): .frictionPoints[].who \"Qinglong Liang (the garrison commander)\" (the card \"Odalric Venn\")",
++   "C dp-city-66 C D a free name at once Qinglong Liang (the garrison commander): .connectionsMap[].from \"Qinglong Liang (the garrison commander)\" (the card \"Odalric Venn\")",
++   "C dp-city-66 C A the bracket dropped Qinglong Liang (the garrison commander): .frictionPoints[].who \"Qinglong Liang (the garrison commander)\" (the card \"Qinglong Liang\")",
++   "C dp-city-66 C A the bracket dropped Qinglong Liang (the garrison commander): .connectionsMap[].from \"Qinglong Liang (the garrison commander)\" (the card \"Qinglong Liang\")",
++   "C dp-city-66 C C dropped, then a free name Qinglong Liang (the garrison commander): .frictionPoints[].who \"Qinglong Liang (the garrison commander)\" (the card \"Odalric Venn\")",
++   "C dp-city-66 C C dropped, then a free name Qinglong Liang (the garrison commander): .connectionsMap[].from \"Qinglong Liang (the garrison commander)\" (the card \"Odalric Venn\")",
++   "C dp-metropolis-138 C D a free name at once Chimalli Itza (the dean): .connectionsMap[].from \"Chimalli Itza (the dean)\" (the card \"Odalric Venn\")",
++   "C dp-metropolis-138 C A the bracket dropped Chimalli Itza (the dean): .connectionsMap[].from \"Chimalli Itza (the dean)\" (the card \"Chimalli Itza\")",
++   "C dp-metropolis-138 C C dropped, then a free name Chimalli Itza (the dean): .connectionsMap[].from \"Chimalli Itza (the dean)\" (the card \"Odalric Venn\")",
++   "C dp-hamlet-118 C D a free name at once Itzel Hau (the alewife): .connectionsMap[].from \"Itzel Hau (the alewife)\" (the card \"Odalric Venn\")",

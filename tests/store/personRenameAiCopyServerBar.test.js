@@ -1,0 +1,171 @@
+/** @vitest-environment jsdom */
+/**
+ * tests/store/personRenameAiCopyServerBar.test.js — POINT 124d, K12-S14 (the fourteenth chair's ruling of 18:52 UTC on 2026-12-01,
+ * on the fourth READER 124d's stopper against 5f510d6e7): THE BAR ON COPIES BUILT BY THE SERVER's OWN PASSES.
+ *
+ * The clone bar (`personRenameAiCopyBar.test.js`) cannot see a field the record does not hold. The narrative server adds fields of
+ * its own (`supabase/functions/generate-narrative/prompts.ts :: REFINEMENT_PASSES`), and four of them are NAME REFERENCES (a leaf
+ * meant to hold exactly an entity's name): `connectionsMap[].from`, `.to`, `.via` and `frictionPoints[].who`. So the copy here is
+ * built as the server builds it (READER 124d's fourth seat's method, `r4-zz_r124d4_refined.test.js.txt`): the record's deep
+ * clone, a thesis, EVERY refinement pass's own `extract` and `apply` over an answer in the shape that pass applies (the words of
+ * each string kept inside a mark, R⟨…⟩; connectionsMap and frictionPoints answered with the payload's own names, as their
+ * instructions demand), the server's `wrapEntityRefsInProse`, and the client's `scrubClerkRegister`; daily life naming people.
+ *
+ * THE BAR, on the 263 bracketed people, for each act (a free name at once; the bracket dropped; the drop then a free name; the
+ * put-back), through the REAL store, from a fresh open:
+ *   (1) every name-reference leaf that held the person's exact name at narration holds the person's name as the record's card
+ *       does, wherever the old name was the person's ALONE in the record before the act (no other person, power, institution,
+ *       service, quarter or the town held it); where another held it, the leaf is left as it stood, and those are counted;
+ *   (2) every leaf the copy shares with the record says what the record says (the mark and the id tokens taken out);
+ *   (3) no other entity's name moved in the copy.
+ */
+import { describe, expect, it, vi } from 'vitest';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { scrubClerkRegister } from '../../src/lib/ai.js';
+import { REFINEMENT_PASSES } from '../../supabase/functions/generate-narrative/prompts.ts';
+import { wrapEntityRefsInProse } from '../../supabase/functions/generate-narrative/entityRefWrapper.ts';
+
+const NEW = 'Odalric Venn';
+/** the same 128 towns as the clone bar (READER 124d's `bracket-seeds-{C,V}.json`) */
+const SEEDS = {
+  C: ['dp-city-24', 'dp-city-66', 'dp-metropolis-18', 'dp-metropolis-30', 'dp-metropolis-84', 'dp-metropolis-132', 'dp-metropolis-138', 'dp-metropolis-144', 'dp-hamlet-118', 'dp-hamlet-139', 'dp-village-63', 'dp-town-2', 'dp-town-3', 'dp-city-4', 'dp-city-8', 'dp-city-14', 'dp-city-15', 'dp-city-16', 'dp-city-19', 'dp-city-21', 'dp-city-29', 'dp-city-37', 'dp-city-40', 'dp-city-47', 'dp-city-50', 'dp-city-55', 'dp-city-77', 'dp-city-98', 'dp-city-122', 'dp-city-124', 'dp-city-135', 'dp-city-137', 'dp-city-146', 'dp-metropolis-5', 'dp-metropolis-7', 'dp-metropolis-17', 'dp-metropolis-19', 'dp-metropolis-23', 'dp-metropolis-28', 'dp-metropolis-29', 'dp-metropolis-37', 'dp-metropolis-50', 'dp-metropolis-52', 'dp-metropolis-67', 'dp-metropolis-73', 'dp-metropolis-81', 'dp-metropolis-82', 'dp-metropolis-87', 'dp-metropolis-89', 'dp-metropolis-98', 'dp-metropolis-99', 'dp-metropolis-100', 'dp-metropolis-101', 'dp-metropolis-117', 'dp-metropolis-121', 'dp-metropolis-130', 'dp-metropolis-135', 'dp-metropolis-137', 'dp-metropolis-140', 'dp-metropolis-141', 'dp-metropolis-149'],
+  V: ['dp-city-24', 'dp-city-66', 'dp-city-78', 'dp-city-108', 'dp-city-132', 'dp-metropolis-72', 'dp-metropolis-78', 'dp-metropolis-120', 'dp-hamlet-7', 'dp-hamlet-118', 'dp-village-91', 'dp-village-99', 'dp-town-11', 'dp-town-19', 'dp-town-35', 'dp-town-63', 'dp-town-67', 'dp-town-116', 'dp-town-137', 'dp-town-142', 'dp-town-148', 'dp-city-5', 'dp-city-8', 'dp-city-15', 'dp-city-16', 'dp-city-19', 'dp-city-21', 'dp-city-37', 'dp-city-50', 'dp-city-65', 'dp-city-69', 'dp-city-91', 'dp-city-92', 'dp-city-98', 'dp-city-106', 'dp-city-128', 'dp-city-135', 'dp-city-143', 'dp-city-146', 'dp-city-149', 'dp-metropolis-7', 'dp-metropolis-9', 'dp-metropolis-19', 'dp-metropolis-29', 'dp-metropolis-31', 'dp-metropolis-43', 'dp-metropolis-55', 'dp-metropolis-57', 'dp-metropolis-64', 'dp-metropolis-65', 'dp-metropolis-74', 'dp-metropolis-81', 'dp-metropolis-82', 'dp-metropolis-86', 'dp-metropolis-87', 'dp-metropolis-98', 'dp-metropolis-100', 'dp-metropolis-101', 'dp-metropolis-113', 'dp-metropolis-116', 'dp-metropolis-117', 'dp-metropolis-118', 'dp-metropolis-130', 'dp-metropolis-134', 'dp-metropolis-135', 'dp-metropolis-146', 'dp-metropolis-149'],
+};
+/** @param {string} settType */
+const PLAN_V = (settType) => ({ settType, population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null, settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [], customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true });
+/** @param {'C' | 'V'} plan @param {string} seed */
+const birth = (plan, seed) => { const settType = seed.split('-')[1]; return generateSettlementPipeline(birthConfig(plan === 'C' ? { settType } : PLAN_V(settType)), null, { seed, customContent: {} }); };
+
+/** @param {any} v */ const clone = (v) => JSON.parse(JSON.stringify(v));
+/** @param {unknown} v @param {string} [p] @param {Array<[string, string]>} [out] @returns {Array<[string, string]>} */
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+/** @param {string} p */ const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const NAMEBEARING = /(?:^|\.)(?:name|faction|label|[A-Za-z0-9]*Name|npc1|npc2)$/;
+const NAME_REFERENCE = /^\.(?:connectionsMap\[\]\.(?:from|to|via)|frictionPoints\[\]\.who)$/;
+const TOKEN = /⟦(entity|pronoun):([^|⟧]+)\|([^⟧]+)⟧/gu;
+/** a leaf's words: the refinement's mark and the id tokens taken out @param {unknown} t */
+const norm = (t) => String(t).replace(TOKEN, (_m, _mode, _id, shown) => shown).split('R⟨').join('').split('⟩').join('');
+
+/** a refinement that rewrites every string it is handed and keeps its words (ids kept) @param {any} v @param {string} [k] @returns {any} */
+const refine = (v, k = '') => (typeof v === 'string' ? (k === 'id' ? v : `R⟨${v}⟩`) : Array.isArray(v) ? v.map((x) => refine(x)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([kk, x]) => [kk, refine(x, kk)])) : v);
+/** the model's answer, in the shape the pass applies (READER 124d's fourth seat) @param {string} key @param {any} payload */
+function answer(key, payload) {
+  if (key === 'connectionsMap') {
+    const n = payload.npcs || []; const f = payload.factions || []; const i = payload.institutions || [];
+    const items = n.map((/** @type {any} */ x, /** @type {number} */ j) => ({ from: x.name, to: f[j % Math.max(1, f.length)]?.name || i[0]?.name || n[(j + 1) % n.length]?.name, via: i[j % Math.max(1, i.length)]?.name || '', nature: 'owes money to' })).filter((/** @type {any} */ x) => x.from && x.to);
+    return { items };
+  }
+  if (key === 'frictionPoints') {
+    const n = payload.npcs || []; const f = payload.factions || [];
+    return { items: n.slice(0, 4).map((/** @type {any} */ x, /** @type {number} */ j) => (j % 2 === 0 ? { who: x.name, what: `R⟨${x.name} resents ${f[0]?.name || 'the council'} for an old slight.⟩` } : { who: `${x.name} and ${n[0].name}`, what: `R⟨${x.name} owes ${n[0].name} a debt.⟩` })) };
+  }
+  if (key === 'tabNotes') {
+    const n = (payload.npcs || []).map((/** @type {any} */ x) => x.name);
+    return { npcs: `R⟨${n.join(', ')} hold the threads here.⟩`, power: `R⟨${(payload.factions || []).map((/** @type {any} */ x) => x.name).join(' and ')} weigh on ${n[0] || 'the town'}.⟩` };
+  }
+  if (key === 'identityMarkers') return { items: ['R⟨a bell that rings at noon⟩'] };
+  if (Array.isArray(payload)) return { items: refine(payload) };
+  return refine(payload);
+}
+/** the server's narration of a record, executed @param {any} record */
+function narrate(record) {
+  const c = clone(record);
+  c.thesis = `R⟨${(record.npcs || []).map((/** @type {any} */ n) => n?.name).filter(Boolean).join(', ')}: these people hold the town.⟩`;
+  for (const [key, spec] of Object.entries(REFINEMENT_PASSES)) {
+    let payload; try { payload = spec.extract(record, { pinnedNpcIds: [] }); } catch { continue; }
+    if (payload == null || (typeof payload === 'object' && !Array.isArray(payload) && !Object.keys(payload).length) || (Array.isArray(payload) && !payload.length)) continue;
+    try { spec.apply(c, answer(key, payload)); } catch { /* a pass the shape does not fit */ }
+  }
+  wrapEntityRefsInProse(c);
+  return /** @type {any} */ (scrubClerkRegister(c));
+}
+
+const S = () => useStore.getState();
+let SAVE = 'save-k12-s14'; let seq = 0;
+/** @param {any} rec @param {any} ai */
+function open(rec, ai) {
+  seq += 1; SAVE = `save-k12-s14-${seq}`;
+  const entry = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: { narrativeMode: 'narrated', aiSettlement: clone(ai), aiDailyLife: null } };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  S().hydrateFromSave(entry);
+}
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+const record = () => clone(S().settlement);
+const copy = () => clone(S().savedSettlements.find((/** @type {any} */ e) => e.id === SAVE)?.aiData?.aiSettlement ?? null);
+/** the names other entities hold in a record (people but one, powers, institutions, services, quarters, the town) @param {any} rec @param {number} self */
+const othersHold = (rec, self) => new Set([
+  ...(rec.npcs || []).filter((/** @type {any} */ _n, /** @type {number} */ j) => j !== self).map((/** @type {any} */ n) => n?.name),
+  ...(rec.powerStructure?.factions || []).flatMap((/** @type {any} */ f) => [f?.name, f?.faction]),
+  ...(rec.institutions || []).map((/** @type {any} */ x) => x?.name),
+  ...Object.values(rec.availableServices || {}).flatMap((/** @type {any} */ l) => (Array.isArray(l) ? l.map((x) => x?.name) : [])),
+  ...(rec.spatialLayout?.quarters || []).map((/** @type {any} */ q) => q?.name),
+  rec.name,
+].filter((n) => typeof n === 'string' && n).map((n) => n.trim()));
+
+const ROWS = { people: 0, agreedLeaves: 0, refsAtNarration: 0, refFollowed: 0, refLeftHeldByAnother: 0, refLeft: /** @type {string[]} */ ([]), refWrong: /** @type {string[]} */ ([]) };
+/** @type {Record<string, Record<string, number>>} */ const SHARED = {};
+/** @type {Record<string, string[]>} */ const OTHERS = {};
+
+/** @param {'C' | 'V'} plan */
+async function corpus(plan) {
+  await loadGenerationLawPayloads();
+  for (const seed of SEEDS[plan]) {
+    const born = birth(plan, seed); const copy0 = narrate(born);
+    const c0 = leaves(copy0); const r0 = new Map(leaves(born));
+    const agreed = new Set(c0.filter(([q, t]) => r0.has(q) && norm(t) === r0.get(q)).map(([q]) => q));
+    ROWS.agreedLeaves += agreed.size;
+    const names = (born.npcs || []).map((/** @type {any} */ n) => String(n?.name || ''));
+    for (let i = 0; i < names.length; i += 1) {
+      const name = names[i]; const m = BR.exec(name); if (!m) continue;
+      const base = m[1]; ROWS.people += 1;
+      const refs = c0.filter(([q, t]) => NAME_REFERENCE.test(gen(q)) && t.trim() === name).map(([q]) => q);
+      ROWS.refsAtNarration += refs.length;
+      /** one act's rows @param {string} act @param {any} before the record before the act */
+      const check = (act, before) => {
+        const rec = record(); const cp = copy(); const rm = new Map(leaves(rec)); const cm = new Map(leaves(cp));
+        const card = rec.npcs[i].name; const old = before.npcs[i].name;
+        for (const q of refs) {
+          if (cm.get(q) === card) { if (old !== card) ROWS.refFollowed += 1; continue; }
+          if (othersHold(before, i).has(old)) { ROWS.refLeftHeldByAnother += 1; ROWS.refLeft.push(`${plan} ${seed} ${act} ${name}: ${gen(q)} "${cm.get(q)}"`); continue; }
+          ROWS.refWrong.push(`${plan} ${seed} ${act} ${name}: ${gen(q)} "${cm.get(q)}" (the card "${card}")`);
+        }
+        // (2) over the leaves whose words the narration kept (the record's, once the mark and the tokens are out)
+        for (const [q, t] of cm) if (agreed.has(q) && norm(t) !== rm.get(q)) { SHARED[act] = SHARED[act] || {}; SHARED[act][gen(q)] = (SHARED[act][gen(q)] || 0) + 1; }
+        // (3) a name leaf that does not name the person (nor his bare base) and moved, where the record's did not
+        for (const [q, t] of c0) if (NAMEBEARING.test(q) || NAME_REFERENCE.test(gen(q))) {
+          if (t.includes(name) || t.includes(base) || q === `.npcs[${i}].name`) continue;
+          if (cm.get(q) !== t && rm.get(q) === r0.get(q)) (OTHERS[act] = OTHERS[act] || []).push(`${plan} ${seed} ${name}: ${gen(q)} "${t}" -> "${cm.get(q)}"`);
+        }
+      };
+      open(born, copy0); let pre = record(); await S().renameNPC(i, NEW); await settle(); check(`${plan} D a free name at once`, pre);
+      open(born, copy0); pre = record(); await S().renameNPC(i, base); await settle(); check(`${plan} A the bracket dropped`, pre);
+      pre = record(); await S().renameNPC(i, name); await settle(); check(`${plan} B then put back`, pre);
+      open(born, copy0); await S().renameNPC(i, base); await settle(); pre = record(); await S().renameNPC(i, NEW); await settle(); check(`${plan} C dropped, then a free name`, pre);
+    }
+  }
+}
+
+describe('K12-S14: THE BAR ON COPIES THE SERVER\'s OWN PASSES BUILT', () => {
+  it('plan C: every bracketed person, four acts each', async () => { await corpus('C'); }, 1_800_000);
+  it('plan V: every bracketed person, four acts each', async () => { await corpus('V'); }, 1_800_000);
+  it('(1) every name-reference leaf that named the person names him as the record\'s card does, where the old name was his alone', () => {
+    expect(ROWS.people, 'the 263 (anti-vacuity: both corpora ran)').toBe(263);
+    expect(ROWS.refsAtNarration, 'the name-reference leaves that named the person at narration (anti-vacuity; the passes hand the model the first six to eight people)').toBe(62);
+    expect(ROWS.agreedLeaves, 'the leaves whose words the narration kept (anti-vacuity for (2))').toBeGreaterThan(10_000);
+    expect(ROWS.refWrong, 'a name-reference leaf that did not follow, the old name his alone').toEqual([]);
+    expect(ROWS.refLeft, 'left where another entity held the old name (the put-back of a twin\'s bracket: L2, the ids point)').toEqual(LEFT_HELD_BY_ANOTHER);
+  });
+  it('(2) every leaf the copy shares with the record says what the record says (the mark and the id tokens out), after each act', () => {
+    expect(SHARED).toEqual({});
+  });
+  it('(3) no other entity\'s name moved in the copy', () => {
+    expect(OTHERS).toEqual({});
+  });
+});
+
+/** the measured remainder of (1), each a leaf whose old name another entity also held (filled from the cure's run) */
+const LEFT_HELD_BY_ANOTHER = /** @type {string[]} */ ([]);

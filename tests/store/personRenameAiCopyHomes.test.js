@@ -15,6 +15,7 @@ vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.
 import { useStore } from '../../src/store/index.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { REFINEMENT_PASSES } from '../../supabase/functions/generate-narrative/prompts.ts';
 
 const NEW = 'Odalric Venn';
 /** @type {Record<string, any>} */ const born = {};
@@ -191,6 +192,45 @@ describe('the copy\'s own prose takes the record\'s no-id rule (one pass; null w
     const { thesis: t, ...rest } = copy();
     expect(t, 'as it stood: under "Masao Deng" it would name the brewer').toBe(thesis);
     expect(rest, 'the rest of the copy equals the record').toEqual(record());
+  });
+});
+
+describe('K12-S14: the copy\'s NAME REFERENCES (the server\'s `connectionsMap[].from / .to / .via`, `frictionPoints[].who`) follow the person', () => {
+  /** the record's clone with the two passes applied by the server's own `apply`, over the answers their instructions ask for @param {any} rec @param {Array<{ from: string, to: string, via?: string }>} edges @param {string[]} who */
+  const narrated = (rec, edges, who) => {
+    const c = clone(rec);
+    REFINEMENT_PASSES.connectionsMap.apply(c, { items: edges.map((e) => ({ via: '', nature: 'owes money to', ...e })) });
+    REFINEMENT_PASSES.frictionPoints.apply(c, { items: who.map((w) => ({ who: w, what: `${w} still owes the ferrymen for the spring crossing.` })) });
+    return c;
+  };
+  it('C dp-thorp-109: "Gregor Weber" renamed to a free name: his exact-name references follow; a power\'s stays; a "who" naming two people follows by the record\'s no-id rule; the rest of the copy equals the record', async () => {
+    const rec = born.thorp109; const power = rec.powerStructure.factions[0].faction;
+    open(rec, narrated(rec, [{ from: 'Gregor Weber', to: power }, { from: power, to: 'Gregor Weber', via: 'Gregor Weber' }], ['Gregor Weber', 'Gregor Weber and Florentin Schneider']));
+    await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
+    const { connectionsMap, frictionPoints, ...rest } = copy();
+    expect(connectionsMap.map((/** @type {any} */ e) => [e.from, e.to, e.via]), 'the connections').toEqual([[NEW, power, ''], [power, NEW, NEW]]);
+    expect(frictionPoints.map((/** @type {any} */ f) => f.who), 'the friction points\' parties').toEqual([NEW, `${NEW} and Florentin Schneider`]);
+    expect(frictionPoints[0].what, 'the grievance: the record\'s no-id rule').toBe(`${NEW} still owes the ferrymen for the spring crossing.`);
+    expect(rest, 'the rest of the copy equals the record').toEqual(record());
+  });
+  it('C dp-town-2: the factor\'s bracket dropped, put back, dropped again, then a free name: his references follow each act (the old name his alone each time); the brewer\'s never move', async () => {
+    const FACTOR = 'Masao Deng (the warehouse factor)'; const BREWER = 'Masao Deng (the brewer)'; const rec = born.town2;
+    open(rec, narrated(rec, [{ from: FACTOR, to: BREWER }], [FACTOR, BREWER]));
+    for (const next of ['Masao Deng', FACTOR, 'Masao Deng', NEW]) {
+      const cur = record().npcs.find((/** @type {any} */ n) => n.id === rec.npcs.find((/** @type {any} */ x) => x.name === FACTOR).id).name;
+      await S().renameNPC(idx(record(), cur), next); await settle();
+      const c = copy();
+      expect([c.connectionsMap[0].from, c.connectionsMap[0].to, c.frictionPoints[0].who, c.frictionPoints[1].who], `after "${cur}" -> "${next}"`).toEqual([next, BREWER, next, BREWER]);
+    }
+  });
+  it('C dp-thorp-109: the old name ALSO an institution\'s exact name: an exact-name reference cannot say whom it means and is left as it stood (counted, the ids point); the institution\'s name kept', async () => {
+    const rec = clone(born.thorp109); rec.institutions = [...(rec.institutions || []), { name: 'Gregor Weber', category: 'Civic' }];
+    open(rec, narrated(rec, [{ from: 'Gregor Weber', to: rec.powerStructure.factions[0].faction }], ['Gregor Weber']));
+    await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
+    const c = copy();
+    expect([c.connectionsMap[0].from, c.frictionPoints[0].who], 'left as it stood').toEqual(['Gregor Weber', 'Gregor Weber']);
+    expect(c.institutions.at(-1).name, 'the institution keeps its name').toBe('Gregor Weber');
+    expect(c.npcs.find((/** @type {any} */ n) => n.name === NEW), 'the card follows').toBeTruthy();
   });
 });
 
