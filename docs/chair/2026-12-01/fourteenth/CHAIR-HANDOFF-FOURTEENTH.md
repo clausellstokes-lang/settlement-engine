@@ -202,3 +202,22 @@ THE LINE'S OWN 60 REDS, the baseline every shard run is compared with by name: t
   chip, `chromeFontSize(FS.nano, mobile)`, one FLOORED, compliant site; chrome 9 to 10, bare 0 to 0). **SIGNED:** the row
   moves by the census's door in its own commit with that cause; nothing else may move (the leak cure's 493 to 494 is the
   precedent). Vetoable. The builder goes on with (c) and holds its tip for the reader.
+- 17:35 UTC on 2026-12-01: **READER 127's FINAL 2: DOES NOT STAND ON 1ef21e695 (its record 5883a9669, FINAL-2-READER-127.md). RULING 127-25,
+  sent to CULTURE-TITLES 3.** CONFIRMED good by its runs: the three lines of 127-20/21 cured (138 towns, both pages,
+  doubled 14|14 on the line, 30|30 on e0b8bb8fa, 0|0 at the tip); e0b8bb8fa to the tip 0 of 1,800 births, 15 stamps (the 8
+  + 7 seat phrases); the line to the tip 1,115 / 43 / 0; the limits' counts true (77 = 69 + 8; 73; 7); classifiers 54 of
+  54; arm B by sex 702, all on the named list; first paint +975 / +408 / +415. FINDINGS: F1 the stopper (127-24). **F2 her
+  office prints two ways** (V dp-village-126: the Connection line "Elder Priestess", the stored tie row and Tonight, People
+  to voice, the session sheet, the PDF, Foundry and the grounding "Elder Priest"; 8 villages). F3 the stated way out ("edit
+  her title") is no DM path (no editor writes a title); the boat-master and headman are not in the release notes. F4 the veto
+  list lacks "Elder Priestess" as an office and the 7 boat-master seat phrases. F5 sibling mutants GC1b and GG1b survive.
+  F6 RULINGS-127.md holds none of 127-19 to 22; the TIP's "writerReach green" is false.
+  THE READER ON THE RULINGS: 127-21 too narrow (F2, F3, F5); 127-22 blind to `gender on npcs`. ACCEPTED.
+  **RULED 127-25:** the office's form is MINTED AT BIRTH like the title (127-15 signs "the elder priestess"): every home
+  that stores a woman holder's office word stores her form, every reader prints the stored word and derives nothing at
+  print; a seat's own label keeps the base name. A MEASURE comes to the chair first (the storing homes, person's or seat's;
+  the births that move: only towns with a woman holder of a minted office). The bar: one office word for her on every
+  surface of a newborn town; a saved town prints its stored words (a named limit, counted). The release notes say the truth
+  (no way out today; a title editor is NOT built in 127: **INBOX, for the owner's order**); the veto list completed; both
+  sibling mutants killed; the rulings file completed. THE OWNER'S VETO LIST GAINS "Elder Priestess" as an office.
+  READER 127's second seat is done.
