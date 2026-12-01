@@ -17,5 +17,7 @@
 | smoke, the holders at the tip | every listed holder (a power by name, by label, an institution, a service, a quarter, the town) keeps the exact reference; the card follows; a twin follows the record (L2); V dp-city-143 and a twin made by a rename INTO another's name: the copy says what the record says at every step |
 | smoke, an entry with no id (the person's card without `id`, in both) | the exact references do NOT follow (8 of 8 stale after a free name; the drop 1 of 1); 2 leaves disagree with the record (a keyed goal, a later mention); the line column owed |
 
+| **STOPPER SENT 23:12 UTC (delivered)** | a `frictionPoints[].who` naming the person beside another party stays under the OLD name after a free name, the drop, the drop then a free name; the line moves it (C dp-hamlet-118: tip "Itzel Hau (the alewife) and Jade Ahau", line "Odalric Venn and Jade Ahau"); 23 leaves on C and 26 V towns at that hour, in the builder's own answer shape; cause K12-S14's addendum (2) as built (`narrativeMutations.js :: applyPersonRenameToAiData`, `leaf`); pinned by `personRenameAiCopyHomes.test.js`; not counted, not named |
+
 ## NEXT
 - queue1 (refs on the line and 5f510d6e7) then queue2 (holders, orders, ids on tip and line), then the predecessor's re-runs, births, the build, mutants.
