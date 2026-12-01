@@ -45,8 +45,12 @@ The predecessor's record stands below this seat's in `TIP-124e.md`; this seat's 
   77c7fba76; the lighting census by its door LAST, after the merge.
 - TIP-124e.md: the new last section written with the pre-merge figures (956f1e03b).
 
+- RULING 124e-8 (received 17:56 UTC; sent 16:35): the plan accepted; the tokens MOVE (conditions i-iii). Built: red
+  e59ae7920 and the article-form red; cures 24d4cf6ca, ea1c4e434; t1-t6 killed; on 600 births 8,465 tokens move, 0 unresolved
+  (the line 8,465 unresolved), back byte for byte 2,246 of 2,246; collisions left and named (2,068 renames, 8,240 tokens);
+  0 tokens in born records. CONFIRMED.
+
 ## WAITING
-- The chair's word on the measure (sent ~16:34 UTC; its item 3, the token move, built as proposed and vetoable).
 - 124d's landed line: then merge once, plainly (conflicts expected in factionRename.js, aiSlice.js, the lighting census,
   editCorpusRatchet), re-take births (vs the reader's base hashes), U1 at scale, U3, the F-rows, tests/lint whole, the
   typechecks, first paint from fresh builds; the lighting census by its door last; then `TIP? 124e <sha>`.

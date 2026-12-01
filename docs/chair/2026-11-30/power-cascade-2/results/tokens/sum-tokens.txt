@@ -1,0 +1,8 @@
+line C z1 births 300 record tokens 0 {"renames":1170,"renamesWithTokens":1170,"tokens":4154,"moved":0,"stillMine":0,"toOther":0,"toNone":4154,"backNotByte":0,"collisionRenames":0,"collisionTokens":0}
+line C other births 300 record tokens 0 {"renames":1086,"renamesWithTokens":1086,"tokens":4044,"moved":0,"stillMine":0,"toOther":0,"toNone":4044,"backNotByte":1086,"collisionRenames":0,"collisionTokens":0}
+line V z1 births 300 record tokens 0 {"renames":1076,"renamesWithTokens":1076,"tokens":4311,"moved":0,"stillMine":0,"toOther":0,"toNone":4311,"backNotByte":0,"collisionRenames":0,"collisionTokens":0}
+line V other births 300 record tokens 0 {"renames":982,"renamesWithTokens":982,"tokens":4196,"moved":0,"stillMine":0,"toOther":0,"toNone":4196,"backNotByte":982,"collisionRenames":0,"collisionTokens":0}
+tip C z1 births 300 record tokens 0 {"renames":1170,"renamesWithTokens":1170,"tokens":4154,"moved":4154,"stillMine":4154,"toOther":0,"toNone":0,"backNotByte":0,"collisionRenames":0,"collisionTokens":0}
+tip C other births 300 record tokens 0 {"renames":1086,"renamesWithTokens":1086,"tokens":4044,"moved":0,"stillMine":0,"toOther":0,"toNone":4044,"backNotByte":1086,"collisionRenames":1086,"collisionTokens":4044}
+tip V z1 births 300 record tokens 0 {"renames":1076,"renamesWithTokens":1076,"tokens":4311,"moved":4311,"stillMine":4311,"toOther":0,"toNone":0,"backNotByte":0,"collisionRenames":0,"collisionTokens":0}
+tip V other births 300 record tokens 0 {"renames":982,"renamesWithTokens":982,"tokens":4196,"moved":0,"stillMine":0,"toOther":0,"toNone":4196,"backNotByte":982,"collisionRenames":982,"collisionTokens":4196}

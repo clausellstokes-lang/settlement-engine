@@ -1,0 +1,13 @@
+import { readFileSync, existsSync } from 'node:fs';
+const D = '/home/user/scratch/out';
+for (const T of ['line', 'tip']) for (const K of ['C', 'V']) {
+  const f = `${D}/tokens-${T}-${K}.jsonl`; if (!existsSync(f)) continue;
+  const r = readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  const births = new Set(r.map((o) => o.seed)); const recTok = new Map(r.map((o) => [o.seed, o.recordTokens]));
+  for (const sh of ['z1', 'other']) {
+    const x = r.filter((o) => o.shape === sh);
+    const s = { renames: x.length, renamesWithTokens: x.filter((o) => o.mine).length, tokens: 0, moved: 0, stillMine: 0, toOther: 0, toNone: 0, backNotByte: x.filter((o) => !o.backByte).length, collisionRenames: x.filter((o) => o.collision).length, collisionTokens: 0 };
+    for (const o of x) { s.tokens += o.mine; s.moved += o.moved; s.stillMine += o.stillMine; s.toOther += o.toOther; s.toNone += o.toNone; if (o.collision) s.collisionTokens += o.mine; }
+    console.log(T, K, sh, `births ${births.size} record tokens ${[...recTok.values()].reduce((a, b) => a + b, 0)}`, JSON.stringify(s));
+  }
+}

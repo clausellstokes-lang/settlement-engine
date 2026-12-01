@@ -1,0 +1,68 @@
+[
+ {
+  "id": "t1",
+  "what": "tokens move even where another power derives either id",
+  "file": "src/domain/factionRename.js",
+  "old": "  return others.includes(idOld) || others.includes(idNew) ? HOLD_TOKENS : { move: true };",
+  "new": "  return { move: true };",
+  "tests": [
+   "tests/domain/powerRenameTokens.test.js",
+   "tests/store/powerRenameAiCopySecondTarget.test.js"
+  ]
+ },
+ {
+  "id": "t2",
+  "what": "the shown name always the new name as typed (case not kept)",
+  "file": "src/domain/factionRename.js",
+  "old": "      : token[3] === oldName.toLowerCase() ? newName.toLowerCase() : token[3] === oldName.toUpperCase() ? newName.toUpperCase()\n        : substituteCore(token[3], oldName, newName);",
+  "new": "      : newName;",
+  "tests": [
+   "tests/domain/powerRenameTokens.test.js",
+   "tests/store/powerRenameAiCopySecondTarget.test.js"
+  ]
+ },
+ {
+  "id": "t3",
+  "what": "the cascade's homes hold tokens out but never move them",
+  "file": "src/domain/factionRename.js",
+  "old": "  const tokens = tokenMoveOf(power, oldName, newName);",
+  "new": "  const tokens = HOLD_TOKENS;",
+  "tests": [
+   "tests/domain/powerRenameTokens.test.js",
+   "tests/store/powerRenameAiCopySecondTarget.test.js"
+  ]
+ },
+ {
+  "id": "t4",
+  "what": "the token keeps its old id",
+  "file": "src/domain/factionRename.js",
+  "old": "    return `\\u27E6${token[1]}:${factionIdFromName(newName)}|${shown}\\u27E7`;",
+  "new": "    return `\\u27E6${token[1]}:${idOld}|${shown}\\u27E7`;",
+  "tests": [
+   "tests/domain/powerRenameTokens.test.js",
+   "tests/store/powerRenameAiCopySecondTarget.test.js"
+  ]
+ },
+ {
+  "id": "t5",
+  "what": "tokens not held out (the prose rule over the whole text)",
+  "file": "src/domain/factionRename.js",
+  "old": "  if (!text.includes('\\u27E6')) return substituteCore(text, oldName, newName);",
+  "new": "  return substituteCore(text, oldName, newName);",
+  "tests": [
+   "tests/domain/powerRenameTokens.test.js",
+   "tests/store/powerRenameAiCopySecondTarget.test.js"
+  ]
+ },
+ {
+  "id": "t6",
+  "what": "a shown form inside a sentence takes the bare new name",
+  "file": "src/domain/factionRename.js",
+  "old": "        : substituteCore(token[3], oldName, newName);",
+  "new": "        : newName;",
+  "tests": [
+   "tests/domain/powerRenameTokens.test.js",
+   "tests/store/powerRenameAiCopySecondTarget.test.js"
+  ]
+ }
+]

@@ -100,7 +100,8 @@ STAND); this seat started at e2227ae3a (four draft commits on it). Base for ever
 | item | red first | cure | mutants | outcome (CONFIRMED) |
 |---|---|---|---|---|
 | (a) MEASURE (sent first) | — | — | — | the copy carries the record's keyed homes: 40,945 / 39,086 of 40,945 / 39,086 leaves equal (C / V, every 3rd birth; the template, the server's narration and its progression, each built by the product's own code); ids 600 of 600; named: a copy narrated before a later structural edit, a partial first-run copy, the entity tokens (`results/a-measure-*`) |
-| (a) the copy a second target (F1, F2) | 5b813b064 (2 of 3); the token case on 546eff3c1 | c51ec445c (+ 4013cf540, bf98b8853 cases) | 9 of 9 (`results/mutants-a.jsonl`; a2 after case (c2)) | the copy takes `applyFactionRenameToSettlement` on its own keys with the record's options; only its OWN prose (a leaf unlike the record's at the same place, or the record's absent) takes the record's prose rule; ledger homes the cascade's alone; the power's own id token moves to the new name's id (VETOABLE: the chair's word on the measure's item 3 was not received before this was built) |
+| (a) the copy a second target (F1, F2) | 5b813b064 (2 of 3); the token case on 546eff3c1 | c51ec445c (+ 4013cf540, bf98b8853 cases) | 9 of 9 (`results/mutants-a.jsonl`; a2 after case (c2)) | the copy takes `applyFactionRenameToSettlement` on its own keys with the record's options; only its OWN prose (a leaf unlike the record's at the same place, or the record's absent) takes the record's prose rule; ledger homes the cascade's alone; the tokens: the row below (the chair's ruling 124e-8 accepted the plan and ruled the tokens MOVE) |
+| (a) THE ENTITY TOKENS (ruling 124e-8 (3): MOVE) | e59ae7920 (3 of 4); the article form 2nd red (found by the count below) | 24d4cf6ca, ea1c4e434 | t1-t6 killed (`results/mutants-tokens.jsonl`) | `substituteName` holds tokens out; the power's own (id `factionIdFromName(old)`, entity or pronoun) takes the new id and the new name (all-lower/upper kept; an article form inside a sentence by the prose rule), in the record's homes and the copy's alike; left as it stood where another power derives either id |
 | (b) a neighbour only by keys (F3) | ce67ba153 (2 of 2) | daa545465 | b1-b3 killed | a neighbour's copy takes `applyFactionRenameToPartner` only; both lanes name the host |
 | (c) the tension keyed (F7) | 4448579c2 (2 of 4) | 83aa23b24 | c1-c4 killed | the tension follows only inside the edge's own end titles (the only way a power enters a tie's line, `data/npcData.js` interpolates names only). RE-STATED by the ruling: the U2 case (a) and the totality fixture's tension now print an end's title; the planted prose line without one stays (asserted) |
 | (d) M5, M8, M12 | (mutants red) | 546eff3c1 (tests; the library call built by `cosmeticRenameOf`) | M5, M8, M12, M12b, M12c killed (`results/mutants-bcd.jsonl`) | held |
@@ -108,6 +109,16 @@ STAND); this seat started at e2227ae3a (four draft commits on it). Base for ever
 | (e) F6 party roster "The Q" | (draft 4bc27ce06) | (draft 423f40ee8) | — | CURED: 4 corpus rosters ("The Highborn Circle") take the typed name whole on the neutral rename |
 | (e) F6 one id for two cards; the old name inside another's | — | NAMED for the ids point | — | the line's own: a name another power still holds gives two cards one id (the reader: 80 of 80 plants, a quote lost 28 / 30 base); "<P> Watch" rewritten with P (38 of 80 plants, both trees) |
 | (e) F4 | — | NAMED in the limits | — | 124e-4 as amended: under `foreignSeatEnabled` the pulse's occupation lift removes a row; a DM-added power after it re-deals once (the reader: 46 tip / 23 base of 120 plants) |
+
+### THE TOKENS ON 600 BIRTHS (every 3rd of C and V; the server's narration built by its own code; `results/tokens/`, at ea1c4e434)
+| | C | V |
+|---|---|---|
+| tokens in the born RECORDS | 0 | 0 (so no birth can move) |
+| a power renamed "Zyx Quorum": its tokens | 4,154 (1,170 renames) | 4,311 (1,076) |
+| resolving to the same power after: tip / line | 4,154 / 0 | 4,311 / 0 |
+| resolving to another power, or to none: tip | 0 / 0 | 0 / 0 |
+| the back byte for byte: tip / line | 1,170 / 1,170 | 1,076 / 1,076 |
+| NAMED for the ids point (iii): renamed to another power's name, its tokens left as they stood | 1,086 renames, 4,044 tokens (unresolved on the line too) | 982, 4,196 |
 
 ### READER 124e's F-rows, before (47a15c909, the reader's runs) and after (this branch)
 | row | before | after | run |
