@@ -34,5 +34,5 @@ V: the line 65144b7feaca2fd167c74ff3d95402442b6e6edc7a02f15788223eecbb82c636; th
      × ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY 58ms
 (the line's 4)
 ## typechecks
-strict.log:[domain-strict] strict-type regressions in the domain kernel (fix or annotate; do not widen the baseline):
-ratchet.log:[typecheck-ratchet] OK — no type regressions (167 error(s), ceiling 167).
+- at 4722b6b1d: typecheck:domain:strict REFUSED: src/domain/personRename.js 4 strict errors (the helper `idOf` stood between personNamesBefore's JSDoc and the function, so its parameters lost their types); cured by moving the helper above the doc block (no runtime change), then:
+- typecheck:domain:strict 1,113 of 1,113 (exit 0); typecheck:ratchet 167 of 167 (exit 0); personRenameAiCopyHomes 26 of 26 and domainAnyCastBaseline 19 of 19 after the move.

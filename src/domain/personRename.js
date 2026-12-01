@@ -29,6 +29,13 @@ export function personNameRewrite(settlement, oldName, newName, keyed = false) {
   return steps ? ruleOf(steps) : null;
 }
 
+/** a list entry's identity (K12-S15): its `id`, or a crisis lever's `holderId`; none for any other entry @param {unknown} x @returns {string} */
+const idOf = (x) => {
+  if (!x || typeof x !== 'object' || Array.isArray(x)) return '';
+  const o = /** @type {{ id?: unknown, holderId?: unknown }} */ (x);
+  return typeof o.id === 'string' && o.id ? `id:${o.id}` : typeof o.holderId === 'string' && o.holderId ? `holder:${o.holderId}` : '';
+};
+
 /**
  * THE RECORD AS IT STOOD BEFORE THE RENAME, READ BY THE AI COPY's KEYS (K12-S13, the thirteenth chair's ruling of 20:07 UTC on
  * 2026-11-30: the AI copy is a SECOND TARGET of this module's rule set). The copy (`aiData.aiSettlement`) is the record's deep
@@ -44,13 +51,6 @@ export function personNameRewrite(settlement, oldName, newName, keyed = false) {
  * @param {string} oldName @param {string} newName
  * @returns {unknown}
  */
-/** a list entry's identity (K12-S15): its `id`, or a crisis lever's `holderId`; none for any other entry @param {unknown} x @returns {string} */
-const idOf = (x) => {
-  if (!x || typeof x !== 'object' || Array.isArray(x)) return '';
-  const o = /** @type {{ id?: unknown, holderId?: unknown }} */ (x);
-  return typeof o.id === 'string' && o.id ? `id:${o.id}` : typeof o.holderId === 'string' && o.holderId ? `holder:${o.holderId}` : '';
-};
-
 export function personNamesBefore(record, copy, oldName, newName) {
   const from = text(oldName); const to = text(newName);
   /** @param {unknown} r @param {unknown} c @returns {unknown} */
