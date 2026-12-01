@@ -47,7 +47,7 @@ The pick's seed is the card's id and its house (`cardDoor.js :: cardHonorificOf`
 | the reeve | Reeve | Overseer | 15 / 15 |
 | the hospitaller | Hospitaller | Infirmarian (never "Keeper of the Sick") | 14 / 13 |
 
-**A saved town (127-17 (6), 127-18).** A card born before 127 keeps its stored title, and the honorific follows that title's own form (`faceHonorifics.js :: savedFaceHonorific`): "the dean" prints "Dean", "the bishop" "Bishop", "the reeve" "Reeve", as before 127. A gendered pick of the old pool prints its sex-free word ("Hospitaller"). Measured on the line's 1,800 births read by the tip's code: the six re-worded faces differ on **0 cards**; what differs is the pool words section 2 replaces under titles 127 did not re-word (the midwife 553, the senior abbot 439, the priest 139 ("Vicar" to "Priest", 127-15's signed "Priest X"), the abbot 62), and **77 women priests print the man's word** (CORRECTED, 127-21: 69 "Vicar" to "Priest", 8 Norse "Gydja" to "Godi"; my earlier "8" counted the Norse only): a saved "the priest" holds no sex, so the owner's page now prints the man's word, as the players' page already did. A DM restores her form by editing her title to "the priestess".
+**A saved town (127-17 (6), 127-18).** A card born before 127 keeps its stored title, and the honorific follows that title's own form (`faceHonorifics.js :: savedFaceHonorific`): "the dean" prints "Dean", "the bishop" "Bishop", "the reeve" "Reeve", as before 127. A gendered pick of the old pool prints its sex-free word ("Hospitaller"). Measured on the line's 1,800 births read by the tip's code: the six re-worded faces differ on **0 cards**; what differs is the pool words section 2 replaces under titles 127 did not re-word (the midwife 553, the senior abbot 439, the priest 139 ("Vicar" to "Priest", 127-15's signed "Priest X"), the abbot 62), and **77 women priests print the man's word** (CORRECTED, 127-21: 69 "Vicar" to "Priest", 8 Norse "Gydja" to "Godi"; my earlier "8" counted the Norse only): a saved "the priest" holds no sex, so the owner's page now prints the man's word, as the players' page already did. There is no way out today (CORRECTED under 127-25 F3: no editor in the product writes a title; a role edit does not move the honorific).
 
 ## 3. THE FAITH TAB (display only; LANDED, U4)
 
@@ -119,6 +119,24 @@ A card's printed title and role take the plain word for the office, for every ho
 **A saved town** keeps "the priest" for a woman priest and prints "Priest X" on both pages.
 
 **Named for a later point** (their honorific pool is gendered, but their title holds no sex, so a woman prints the man's half on the players' page): the innkeeper, coaching-inn keeper, tavern keeper, midwife, luxury merchant, toll-keeper, dairy farmer, hedge wizard, monarch, and the circle's first.
+
+## 5b3. THE OFFICE IN THE HOLDER'S FORM, AND THE SEVEN BOAT-MASTER SEAT PHRASES (127-25 F4; as printed)
+
+**"Elder Priestess" as an OFFICE** (the Priestly Guidance's office, `officeTitles.js` "Elder Priest", the chair's table of 2026-11-11, the owner's to veto), held by a woman whose stored title is "the priestess": 8 V villages (dp-village-126, -127, -148, -16, -31, -49, -51, -70). As printed: "Connection: Elder Priestess Eadgyth Klein, the priestess"; "House of worship · Elder Priestess, first of Priestly Guidance"; the PDF and Foundry. Under 127-25 the form is minted at birth into her stored office word (her `role` and her tie rows), so every surface prints it; a keeper of her empty seat would read the seat's base name.
+
+**The seven boat-master seat phrases** (127-20: the office is dropped where the house's face already carries its word), the line against the tip:
+
+| town | the line | the tip |
+|---|---|---|
+| V dp-hamlet-3 | Dervla Brennan, the boat-master and Headman, holds its seat. | Dervla Brennan, the boat-master, holds its seat. |
+| V dp-hamlet-27 | Its seat is held by Hypatia Chomatenos, the boat-master and Headman. | Its seat is held by Hypatia Chomatenos, the boat-master. |
+| V dp-hamlet-41 | Melane Argyros, the boat-master and Headman, holds the seat of the Headman's Authority. | Melane Argyros, the boat-master, holds the seat of the Headman's Authority. |
+| V dp-hamlet-80 | Dubravka Morozov, the boat-master and Headman, holds its seat. | Dubravka Morozov, the boat-master, holds its seat. |
+| V dp-hamlet-148 | Its seat is held by Aarti Desai, the boat-master and Headman. | Its seat is held by Aarti Desai, the boat-master. |
+| V dp-village-33 | Its seat is held by Hallgerd Sigmundsson, the boat-master and Headman. | Its seat is held by Hallgerd Sigmundsson, the boat-master. |
+| V dp-village-141 | Its seat is held by Lingling Deng, the boat-master and Headman. | Its seat is held by Lingling Deng, the boat-master. |
+
+(Read from the governance stamp of C 900 + V 900 births on each tree, 2026-12-01.)
 
 ## 5c. THE GOVERNMENT NAMES (a birth rename, with the old names read as aliases; LANDED, U6b)
 
