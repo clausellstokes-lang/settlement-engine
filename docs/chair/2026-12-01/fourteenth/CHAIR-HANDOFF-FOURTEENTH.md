@@ -603,3 +603,28 @@ finding outside the leak; pull request #74.
   town prints one consistent pair; the hand-over limit goes. First paint signed up to +1,500 raw. The fourth reader's
   remaining effort is turned to the PRINTER CENSUS and the deciding-reads census the builder needs. The shards LAND127E
   on 61c58ed56 finish as a baseline. A fifth reading judges the next tip.
+- 23:13 UTC on 2026-12-01: THE OWNER ASKED THE OVERALL PROGRESS (23:0x UTC); answered first and in full: nothing landed on the line today; the leak
+  cure (#76) finished and his; 124d with its fifth reader, 124e waiting on it, 128 / 127 / 129 / 130 building; then the
+  merge of master, the close, the acceptance read of 20. His open hands re-listed (the SQL for the seven findings, the
+  repository private, #76 + deploy + 204, "patch", #74). No date given: not measured.
+- 23:13 UTC on 2026-12-01: SHARDS LAND127E on 61c58ed56 (a baseline only; the tip's design is dropped, 127-33): 1/4 12 failing, 2/4 4, 3/4 26; 4/4 not yet in.
+  SEED-CUT: U6 and U7 pushed (0fe40dfdb); births at its tip 1,800 of 1,800 byte-equal to the line; 17 reds in
+  `tests/lint` being separated against the base; no ruling owed.
+- 23:13 UTC on 2026-12-01: **READER 124d (fifth seat) STOPPER ON a9652ae56, CONFIRMED BY EXECUTION; RULING K12-S17; THE TIP IS NOT LANDED.** A
+  `frictionPoints[].who` naming the person BESIDE another party (the server's own shape `${x.name} and ${n[0].name}`; C
+  dp-hamlet-118 "Itzel Hau (the alewife) and Jade Ahau") stays under the old name after a free name, the drop, and the
+  drop then a free name: 23 such leaves on C whole (V in flight); the line moves every one; 0 the other way; exact-name
+  references 62 of 62 as claimed. Cause: `narrativeMutations.js :: applyPersonRenameToAiData` (`leaf`) moves a reference
+  home only when it IS the old name; the builder's census row says otherwise and `personRenameAiCopyHomes.test.js` pins
+  the stale outcome. **THE CHAIR'S ERROR, OWNED:** the addendum of 19:13 said a reference home "moves only as a whole
+  name" and set the bar on leaves that ARE the name; the bar could not see a composed leaf. The second time today a
+  chair's narrow rule cost a round (127-25 was the first). **RULED K12-S17:** (1) the bar is EXHAUSTIVE and a
+  measurement: every string leaf of the server-built copy on the 263, after every act and act order measured, worse than
+  the line's = 0, less L2's shared exact names and the put-back at 262; red first on a9652ae56; the line's column and the
+  count the other way; (2) the mechanism is the builder's inside (1): composed reference text moves as the line moves
+  it under K12-S14's guard; V dp-city-5 byte for byte, 262, 62 of 62, 0 / 0 and the shields by id all hold; (3) the
+  census row and the branch's own wrong pin corrected with a mutant; (4) `TIP? 124d`. **A STOP RULE, set now:** one more
+  copy leaf worse than the line at the sixth reading, outside the named limits, and nothing more is patched; a measure
+  compares this design with leaving every copy-only leaf on the line's own path. SENT to PERSON-RENAME 3 (an `ACK
+  K12-S17` asked first: late delivery) and to the reader, whose FINAL is asked to carry its own exhaustive column and
+  its word on the stop rule. The shards LAND124D4 become a baseline. 124e still waits on 124d.
