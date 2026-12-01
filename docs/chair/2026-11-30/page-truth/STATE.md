@@ -1,4 +1,4 @@
-# PAGE-TRUTH 128: STATE (PAGE-TRUTH 3, seated 17:19 UTC on 2026-12-01 by the fourteenth chair; this section updated 18:30 UTC, `date -u`)
+# PAGE-TRUTH 128: STATE (PAGE-TRUTH 3, seated 17:19 UTC on 2026-12-01 by the fourteenth chair; this section updated 19:31 UTC, `date -u`)
 
 PAGE-TRUTH 2's state at 0ec4cf5fe follows this section unchanged. The start message: the chair's record,
 `docs/chair/2026-12-01/fourteenth/prompts/START-PAGE-TRUTH-3.txt`; rulings 128-S4 (16:34 UTC) and 128-S5 (17:13 UTC).
@@ -23,9 +23,8 @@ PAGE-TRUTH 2's state at 0ec4cf5fe follows this section unchanged. The start mess
 573 test files (direct importers, one re-export, and depth <= 3 for the 13 small-closure files): 565 green, 8 red, each the
 shards' own (same file, same count), the line's. UNIT-PROOFS' last section; the lists in `governing/pt3-slice/`.
 
-## Running (18:30 UTC)
-The births, C and V, 900 + 900, at the tip tree (HEAD's src), `tools/pt-run.sh`, into the scratch `m-tip`; then compared
-with `measure/line` (08bbea4e7) and `measure/b128` (the tree of 0ec4cf5fe's src, c3ec68855..0ec4cf5fe has no src change).
+## The births at the tip: DONE, CONFIRMED (18:26–19:30 UTC; `measure/tip3`)
+Against 0ec4cf5fe's tree (`measure/b128`): 0 moved, every part, C and V. Against the line: exactly line → 0ec4cf5fe.
 
 ## Next (UNVERIFIED until done)
 1. The chair's ruling on (b). READER 128's FINAL (forwarded by the chair): its findings answered in the same tip.
