@@ -556,3 +556,17 @@ finding outside the leak; pull request #74.
   census by one each (routes the router declares 36 to 35; routes that resolve a page 29 to 28), in U5's commit with the
   reason on the line; the `/world` row leaves by the census's own stale-row arm; nothing else may move; the floors shown
   still to bite. SEED-4 reached the seat (a late delivery, not a loss).
+- 22:28 UTC on 2026-12-01: SEED-CUT's two statements for existing realms (a read-only count; one exact-match rename; rehearsed on PGlite with
+  planted rows: count 2/1/1, the rename moves exactly 2, a second run 0, a pattern mutant red) went to the owner in his
+  chat: the count may run now, the rename only AFTER the cut is deployed. Its commit d12674fcc's message says more than
+  rule 13 allows (written before SEED-4 reached it): left as it is (no force push).
+- 22:28 UTC on 2026-12-01: **`TIP? 127` 61c58ed5603c5b8ece01a1eec164f833e1dd632b (CULTURE-TITLES 3; 127-29 to 127-32).** The builder's figures
+  (claims until read): the door reads the office key (crisis head 72 to 0 of 536,090; rare deals 4 and 9 to 0; its earlier
+  "crisis head 0" corrected as false); the hand-over writes the bare key at three sites (`rulingPower.js`,
+  `successorNpc.js`, `SuccessorPrompt`), red both ways; the guards as closed lists over 10 and 42 files plus an executed
+  parity; the representatives test strict both ways; THE EXECUTED TWIN on 14 towns: rules 0 of 1,550, rare deals 0 of
+  14,000, 0 of 39,546 lines over 760 surfaces; births 0 of 1,800 against 1a9fa6b12; `tests/lint` the line's own; first
+  paint +1,287 / +572 / +386 (inside 127-32's +1,500). PASSED to a FOURTH reader (`prompts/START-READER-127-4.txt`, Opus
+  max, on a branch of its own) whose first question is the stop rule's, as a measurement: the builder's twin re-run and a
+  twin of its own by a different road over at least 60 holders and every consumer it can reach; and to four Sonnet shards
+  LAND127E.
