@@ -139,3 +139,94 @@ CHAIR to CULTURE-TITLES 2 (16:45 UTC): READER 127's ADDENDUM BINDS TOO (same bra
 ---
 
 CHAIR to CULTURE-TITLES 2 (16:57 UTC): b98a1a0e1 is read (127-13, 127-14/15, arm B by sex, the shrink-only list with counts: good) and NOT passed on: our messages crossed again. Three rulings sent after you started are not in it: 127-16 (16:35: the whole suite's 35 new reds, list LAND127-NEW-REDS.tsv in the record), 127-17 (16:42: the reader's FINAL, findings 3, 4, 6, 7, 8 and mutants M12, M14, M15), 127-18 (16:45: the reader's addendum: the door inside the classifiers because powerKind.js:193 and formVerdicts.js store the answer; three readers of sex including seatKeeper.js:71 and patronage.js:196; the culture pools). BEFORE your next TIP: re-read my messages of 16:35, 16:42 and 16:45, and the reader's FINAL and ADDENDUM on lane/reader-127-2026-11-30. bar8People 14f red at your own tip is finding 3, not a pin to leave. Then ONE `TIP? 127` whose table has a row for each of: the 35 reds (by kind), findings 3, 4, 6, 7, 8, the three mutants, the addendum's four points. I pass nothing to the reader or the shards before that.
+
+---
+
+# 127-19 TO 127-26, VERBATIM (added by CULTURE-TITLES 3 under 127-25 F6, 2026-12-01; 127-19 to 127-22 from `docs/chair/2026-11-30/thirteenth/CHAIR-HANDOFF-THIRTEENTH.md` on `lane/chair-2026-11-08`, 127-23 from `docs/chair/2026-12-01/fourteenth/CHAIR-HANDOFF-FOURTEENTH.md`, 127-24 to 127-26 the chair's messages to this seat)
+
+## 127-19 (the handoff, 19:10 UTC on 2026-11-30)
+## 19:10 UTC: 127's TIP 1b7a66266 (RULING 127-19); A STOPPER ON 124e (RULING 124e-6)
+127: the builder's tip answers 127-16, 17, 18 red-first (the reds by kind; finding 3 through the door; archetype 0
+of 53,385 cards differ from the line; an old stored title prints its old honorific; M12, M14, M15 red; the three
+readers of sex on the stored title; 108 women of the culture pools cured; births byte-equal to the 127-14 tip;
+first paint +992 B). Named and accepted: 8 Norse women priests in saved towns print "Godi"; the woman boat-master
+73 cards, the woman headman 7. RULING 127-19: the factLayers register's 15 re-worded lines go out by the door and
+in by hand on a one-to-one table (the same fact at the same layer); the 1 new line only if it is the door's own
+read. The final sha is owed; then READER 127's delta and four shards LAND127B.
+
+## 127-20 (the handoff, 19:45 UTC on 2026-11-30)
+## 19:45 UTC: 124e's SHARDS CLEAN; A DELTA STOPPER ON 127 (RULING 127-20)
+127: shards LAND127B seated on e0b8bb8fa at 19:27 (session_01FbPLbciA3U21yy6tNw6b84, session_01FbPLbfh8ceHWWErJAggVhx,
+session_01FbPLbeoZYYvecGsAfggGdj, session_01FbPLbdH9vAnmyrDWR8EJSk). READER 127's DELTA STOPPER at 19:43, by render:
+`cardPowers.js :: cardHatsOf` drops the office from the seat phrase by a printed-word test
+(`lastWordOf(title) === lastWordOf(office)`); the new mint "the priestess" fails it: "Eadgyth Klein, the priestess
+and Elder Priest, holds its seat" (V dp-village-126; 8 births, two lines each, both pages; the line prints "the
+priest" once). The builder's births bound was false on the page (the record diff cannot see a composed line).
+RULING 127-20: `cardHatsOf` decides by the face key; the title guard widened to see a variable compared through a
+helper; the bound re-measured on the rendered page for every woman holder of a minted title. Then one more tip, the
+shards a third time, the reader's delta.
+
+## 127-21 (the handoff, 20:10 UTC on 2026-11-30)
+## 20:10 UTC: READER 127's DELTA: DOES NOT STAND ON e0b8bb8fa (its record 8e2cbc759, §DELTA); RULING 127-21
+CONFIRMED CURED: F1 the government names (rendered; Law & order as the line on 9 towns; twins 1 of 45, a quote's
+re-deal; a DM rename stores priest/lawful); arm B by sex for 127's faces (53,538 cards: 702 differ, all on the
+named list; deans, bishops, priests 0; the line 1,855); archetypes 0 of 52,332; sovereignOf 0; crisis holders 0 of
+523,320; the pinned picks; factLayers one to one. Births against the line 1,115 / 43 / 0, exact on the record.
+NOT CURED: the seat phrase (127-20) in THREE lines on 8 V villages, the third from `officeTitles.js` ("Connection:
+Elder Priest Eadgyth Klein, the priestess"); three surviving mutants (a ninth classifier through `?.` in
+governanceAccount.js; rulingStructure.js:588 with the door removed; seatKeeper.js reading gender through a
+variable). RULING 127-21: the office's printed word takes the holder's form from her stored title in all three
+lines; each mutant killed. NAMED with the TRUE counts (the builder's "8" was wrong): saved women priests printed by
+the man's word: 77 (69 "Vicar" to "Priest", 8 "Gydja" to "Godi"); a DM-edited woman dean prints "Senior Priest":
+both follow from 127-15 (a saved title holds no sex; saved words are not rewritten); in the limits and the RELEASE
+LIST with the DM's way out. Named: goalSentencesOnceInTown is blind to 127's words. FOR THE OWNER'S VETO with 127-15.
+
+## 127-22 (the handoff, 20:13 to 20:38 UTC on 2026-11-30)
+## 20:13 TO 20:38 UTC: 124d's MEASURE ACCEPTED; LAND127B (6 NEW, RULING 127-22); 128-S3 SIGNED
+127: the four shards LAND127B on e0b8bb8fa: 15, 4, 26, 21 = 66; by name the line's 60 all present, 0 gone, 6 NEW
+(the first round 35): landingFixtureFreshness 2 (the landing page's fixture town is stale against the engine),
+presumptionClasses.walker 2 (one new undeclared line, one stale row), the lighting census 1 (32,548 against 32,547),
+writerReach.walker 1 (`supplyShipments` missing a surface in the frozen reach). RULING 127-22: each answered in the
+same tip as 127-20 and 127-21 (the fixture by its own script; the stale row by the door; the new line cured or
+declared on proof; the writer-reach cause found before any register moves).
+
+## 127-23 (the fourteenth handoff, 17:04 UTC on 2026-12-01)
+- 17:04 UTC on 2026-12-01: **124e's push noted; THE SHARDS LAND127C ON 1ef21e695 ARE ALL IN: 13, 4, 27, 21 = 65; by name the line's 60 all
+  present, 0 gone, 5 NEW** (the branches `lane/shard-land127c-{k}of4-2026-12-01`): `seatWordsOnce.test.jsx` N6 (a Connection
+  row naming the holder no longer opens on the office held: a BEHAVIOUR test, where 127-21 changed the office's word);
+  `presumedThings.walker` one stale row; `presumptionClasses.walker` one new undeclared line and one stale row;
+  `writerReach.walker` ("gender on npcs is missing from the frozen surfaceReach"; on e0b8bb8fa it was `supplyShipments`).
+  The six of LAND127B: the landing fixture and the lighting census are cured; presumptionClasses and writerReach are NOT.
+  So 127-22 was not finished. **RULING 127-23:** a fresh builder, CULTURE-TITLES 3 (`prompts/START-CULTURE-TITLES-3.txt`),
+  answers all five at one tip, none banked to get green: N6 by finding the row and rendering it on both trees (if 127-21's
+  cure broke N6's rule the CURE is re-made so both hold; the test moves only on the chair's word); the stale rows out by
+  their doors; the new line cured or declared on proof; writerReach by its CAUSE first (a reader of a person's `gender`
+  added by 127 is a fault under 127-14 and 127-15; one removed is the rule working and the register follows by its door).
+  It holds its tip until READER 127's FINAL 2 is forwarded, so one tip answers both.
+
+## 127-24 (CHAIR to CULTURE-TITLES 3, queued 17:08 UTC on 2026-12-01)
+CHAIR to CULTURE-TITLES 3. RULING 127-24 (17:10 UTC), on READER 127's stopper of 17:05 (its record will be on `lane/reader-127-2026-11-30`). It gives you the CAUSES of three of your five items; verify each by your own run before you act, then build as ruled. This does not replace waiting for its FINAL.
+(c)(d) presumptionClasses: ONE span, re-hashed. The walker's scanner reads from a backtick in `governanceNarrative.js :: buildGovernanceLabels`' JSDoc into the code; 127-18's edit there (13a2e58f4) changed the hash: stale row `office 8fa89dc0e712482f`, new hit `557f43187b373379`. RULED: the same line in the same class is RE-KEYED: the old row out by the door (`--shrink`), the new row in by hand with the old row's class and reason, ONE commit carrying the old/new hash table (128-S3's form). First show that the span's presumption did not change (the words a page prints from it are the same). If you can end the false span at its root (the JSDoc backtick) without touching behaviour, say so as a proposal; do not do it unasked.
+(e) writerReach, two identities, both 127's, NEITHER answered by moving the register:
+ - `input on supplyShipments`: `sovereign.js` reads a RegExp match's `.input` (cc71a3d83). Cure the source: read the string you matched, not the match's `.input`. The identity then goes; the register does not move.
+ - `gender on npcs`: `officeFormOf -> honorificSexOf` (127-21's f7e06ce61) now prints from a person's `gender`. That BREAKS 127-14 and 127-15: the sex is read from the STORED TITLE only, because a players' card carries no `gender`. Red first: on a public card (no `gender`) of a woman holder of a minted title, the office's form on the players' page equals the owner's page, in all three lines of 127-21 (expect it red today, or prove by render that it is green and say why the reach moved). Cure: `officeFormOf` takes the form from the stored title; no reader of `gender` outside the mint. The guard "no reader passes a gender" must see this path: if it did not go red on f7e06ce61, widen it and show it red on that commit.
+Your items (a) and (b) stand as briefed.
+
+## 127-25 (CHAIR to CULTURE-TITLES 3, queued 17:35 UTC on 2026-12-01)
+CHAIR to CULTURE-TITLES 3. READER 127's FINAL 2 IS IN: DOES NOT STAND on 1ef21e695. Its record: `lane/reader-127-2026-11-30` at 5883a9669, `docs/chair/2026-11-30/thirteenth/reader-127/FINAL-2-READER-127.md`: read it WHOLE now. RULING 127-25 (17:40 UTC); your ONE tip answers it with 127-23 and 127-24.
+F2, THE DECIDING ONE: her office prints two ways (V dp-village-126: "Connection: Elder Priestess Eadgyth Klein, the priestess" beside the stored tie row "Elder Priest · lifelong · the quarry master"; 8 villages; Tonight, People to voice, the session sheet, the PDF, Foundry and the grounding say "Elder Priest"). 127-21 was TOO NARROW: it inflected the office at print in three lines only, and by reading `gender` (127-24's breach). RULED: THE OFFICE'S FORM IS MINTED AT BIRTH, like the title (127-15 already signs "the elder priestess"): every home that STORES a woman holder's office word at birth stores her form; every reader PRINTS THE STORED WORD and derives nothing at print; `officeFormOf -> honorificSexOf` goes. FIRST a measure, sent to me before you build it: every home that stores an office word (the tie rows via `ties.js :: styledTitleOf`, `generateSettlementPipeline.js`, any other), whether each is the PERSON's home or the SEAT's (a seat's own label keeps the office's base name: a later holder may be a man), and which births move (expect only towns holding a woman holder of a minted office; every other birth byte-equal). THE BAR: on a newborn town ONE office word for her on every surface (owner's tabs, players' page, session, Tonight, People to voice, PDF, Foundry, search, grounding), an arm over every woman holder on C and V; a SAVED town prints its stored words unchanged (a named limit, counted).
+F3: "edit her title" is no way out: no editor writes a title. Correct the limits and the release notes to the truth (no way out today); add the woman boat-master and headman there. A title editor is NOT built in 127.
+F4: OWNER-VETO-127.md gains "Elder Priestess" as an office and the 7 boat-master seat phrases, as printed.
+F5: the sibling mutants GC1b (a helper parameter) and GG1b (`const { gender: holderSex } = c`) each killed: the guards see both shapes.
+F6: RULINGS-127.md gains 127-19 to 127-25 verbatim; the TIP's false "writerReach green" corrected in place.
+127-20's edge (a changed title drops the office, 23 cards, no editor reaches it): NAMED in the limits.
+Then your tip as briefed. I will seat a fresh reader and four shards on it.
+
+## 127-26 (CHAIR to CULTURE-TITLES 3, queued 17:45 UTC on 2026-12-01)
+CHAIR to CULTURE-TITLES 3. Your 17:39 report crossed my 127-25. RULING 127-26 (17:47 UTC), item by item, read WITH 127-25 (the office's form minted at birth; readers print the stored word; `officeFormOf -> honorificSexOf` goes):
+(a) N6: NO table of forms in the test. Under 127-25 a newborn woman holder's STORED office word is her form, so N6 keeps its rule as written in meaning, "the row opens on the office held", read as the holder's STORED office word. After 127-25, show N6 on r2r-village-3 (expect green with no change, or with the one change that it reads the stored word instead of a literal). If it still needs any other change, send me the diff of the test before you commit it.
+(c)(d): ACCEPTED as you state it and as 127-24 ruled: out by `--shrink`, in by hand one to one, ONE commit with the hash table, the diff of the span quoted (exactly 127-18's hunk). INBOX for the instrument's own seat, named in your TIP: the class scanner runs out of phase in `governanceNarrative.js` and banks CODE as a literal.
+(e) `gender on npcs`: NOT SIGNED YET. 127-25 removes `officeFormOf`'s use of `honorificSexOf`. AFTER it, re-run the walker's measure against the line. If the difference is 0 identities, nothing moves. If what remains is the line's own read for the untabled faces of 127-15 (s1)'s named list, standing in a different module, send me: the three surfaces that rise N to R (campaign-pdf, web-transitive, world-book), and for each whether a word PRINTED there now differs from the line on any card of C and V (a count by render, expect 0). A grade that rises with 0 printed words moved I will sign for `--write` with the cause; a printed word that moved is a finding, not a register row.
+(e) `supplyShipments`: accepted. (b): accepted.
+(b)'s NAMED blind spot IS CURED AT THIS TIP, not named: the walker's `clergy` class word must see the forms 127 mints ("priestess", "elder priestess", and each culture's woman's form you table), by the walker's own rule for its vocabulary, its own commit; then every new hit is cured or declared on proof. 127 may not shrink what a walker sees.
+Your measure for 127-25 (the storing homes; the births that move) still comes to me before you build it.
