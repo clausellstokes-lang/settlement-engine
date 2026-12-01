@@ -1,0 +1,44 @@
+{
+ "people": 391,
+ "acts": {
+  "S6 a card lost before the person: the drop": {
+   "n": 259,
+   "cardsDisagree": 0,
+   "withAdded": 236,
+   "added": 904,
+   "byHome": {
+    ".relationships[].description": 454,
+    ".relationships[].tension": 450
+   },
+   "otherNamesRecord": 0,
+   "otherNamesCopy": 0,
+   "ex": [
+    "C dp-hamlet-118 Itzel Hau (the alewife): .relationships[].description: record \"Itzel Hau and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both.\" | copy \"Itzel Hau (the alewife) and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both.\"",
+    "C dp-hamlet-118 Itzel Hau (the innkeeper): .relationships[].description: record \"Itzel Hau and Jade Ahau disagree often and trust completely. Each has watched the other be right at cost, and neither forgets it.\" | copy \"Itzel Hau (the innkeeper) and Jade Ahau disagree often and trust completely. Each has watched the other be right at cost, and neither forgets it.\"",
+    "C dp-hamlet-139 Fang Sun (the dairy farmer): .relationships[].description: record \"Peiyun Yang and Fang Sun deal with each other slowly and politely, each knowing one slip could ruin them both.\" | copy \"Peiyun Yang and Fang Sun (the dairy farmer) deal with each other slowly and politely, each knowing one slip could ruin them both.\"",
+    "C dp-village-63 Yafang Song (the miller): .relationships[].description: record \"Yafang Song and Natsuko Xiao sit on opposite sides of most questions and vote together on the few that touch their shared interests.\" | copy \"Yafang Song (the miller) and Natsuko Xiao sit on opposite sides of most questions and vote together on the few that touch their shared interests.\""
+   ],
+   "otherEx": []
+  },
+  "S6 a card lost before the person: a free name": {
+   "n": 263,
+   "cardsDisagree": 0,
+   "withAdded": 10,
+   "added": 13,
+   "byHome": {
+    ".npcs[].secret.what": 7,
+    ".relationships[].description": 3,
+    ".relationships[].tension": 3
+   },
+   "otherNamesRecord": 0,
+   "otherNamesCopy": 0,
+   "ex": [
+    "C dp-village-63 Yafang Song (the apothecary): .npcs[].secret.what: record \"Knows something about Odalric Venn that Odalric Venn believes no one else knows, and has been deciding for months whether to use it\" | copy \"Knows something about Odalric Venn that she believes no one else knows, and has been deciding for months whether to use it\"",
+    "C dp-metropolis-19 Aneta Lebedev (the house boss): .npcs[].secret.what: record \"Knows something about Odalric Venn that Odalric Venn believes no one else knows, and has been deciding for months whether to use it\" | copy \"Knows something about Odalric Venn that she believes no one else knows, and has been deciding for months whether to use it\"",
+    "C dp-metropolis-30 Seoyeon Song (the scroll scribe): .npcs[].secret.what: record \"Knows something about Odalric Venn that Odalric Venn believes no one else knows, and has been deciding for months whether to use it\" | copy \"Knows something about Odalric Venn that she believes no one else knows, and has been deciding for months whether to use it\"",
+    "C dp-metropolis-98 Hildigunn Illugason (the exchange master): .relationships[].description: record \"Odalric Venn stood surety for Alfhild Svensson once, and the quarry master has kept every term since so that Venn would never have to pay.\" | copy \"Odalric Venn stood surety for Alfhild Svensson once, and the quarry master has kept every term since so that Illugason would never have to pay.\""
+   ],
+   "otherEx": []
+  }
+ }
+}

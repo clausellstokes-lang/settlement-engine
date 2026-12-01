@@ -1,0 +1,20 @@
+// READER 124d (fourth seat): which paths of the record the server's passes (probe R's answers) refine, generic, one town.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { REFINEMENT_PASSES } from '../../supabase/functions/generate-narrative/prompts.ts';
+import { NPC_RENAME_SURFACES, NPC_SENTENCE_SURFACES } from '../../src/domain/factionRename.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, p ? `${p}.${k}` : k, out); return out; };
+const refine = (v, k = '') => (typeof v === 'string' ? (k === 'id' ? v : `R⟨${v}⟩`) : Array.isArray(v) ? v.map((x) => refine(x)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([kk, x]) => [kk, refine(x, kk)])) : v);
+it('refined paths', async () => {
+  await loadGenerationLawPayloads();
+  const pr = JSON.parse(readFileSync(process.env.PLAN, 'utf8')).find((r) => r.seed === 'dp-town-2');
+  const born = generateSettlementPipeline(birthConfig(pr.config), null, { seed: pr.seed, customContent: {} });
+  const c = clone(born);
+  for (const [, spec] of Object.entries(REFINEMENT_PASSES)) { let p; try { p = spec.extract(born, { pinnedNpcIds: [] }); } catch { continue; } if (p == null) continue; try { spec.apply(c, Array.isArray(p) ? { items: refine(p) } : refine(p)); } catch { /* */ } }
+  const homes = new Set([...NPC_RENAME_SURFACES, ...NPC_SENTENCE_SURFACES].map((s) => s.path));
+  const b = new Map(leaves(born)); const g = {}; for (const [q, t] of leaves(c)) if (b.has(q) && b.get(q) !== t) { const k = q.replace(/\[\d+\]/g, '[]'); g[k] = (g[k] || 0) + 1; }
+  appendFileSync(process.env.OUT, `${JSON.stringify({ personHomesRefined: Object.fromEntries(Object.entries(g).filter(([k]) => homes.has(k))), otherRefined: Object.keys(g).filter((k) => !homes.has(k)) })}\n`);
+}, 120000);

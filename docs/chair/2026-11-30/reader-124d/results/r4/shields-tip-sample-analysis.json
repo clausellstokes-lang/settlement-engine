@@ -1,0 +1,210 @@
+{
+ "people": 36,
+ "acts": {
+  "S1 two in a row: after the first": {
+   "n": 36,
+   "cardsDisagree": 0,
+   "withAdded": 0,
+   "added": 0,
+   "byHome": {},
+   "otherNamesRecord": 0,
+   "otherNamesCopy": 0,
+   "ex": [],
+   "otherEx": []
+  },
+  "S1 two in a row: after the second": {
+   "n": 36,
+   "cardsDisagree": 0,
+   "withAdded": 0,
+   "added": 0,
+   "byHome": {},
+   "otherNamesRecord": 0,
+   "otherNamesCopy": 0,
+   "ex": [],
+   "otherEx": []
+  },
+  "S2 rename": {
+   "n": 36,
+   "cardsDisagree": 0,
+   "withAdded": 0,
+   "added": 0,
+   "byHome": {},
+   "otherNamesRecord": 0,
+   "otherNamesCopy": 0,
+   "ex": [],
+   "otherEx": []
+  },
+  "S2 undo (revertToSnapshot)": {
+   "n": 36,
+   "cardsDisagree": 36,
+   "withAdded": 36,
+   "added": 325,
+   "byHome": {
+    ".npcs[].name": 36,
+    ".relationships[].description": 70,
+    ".relationships[].tension": 69,
+    ".relationships[].npc1Name": 36,
+    ".relationships[].npc2Name": 34,
+    ".pressureSentence": 7,
+    ".npcs[].goal.long": 14,
+    ".prominentRelationship.npc1": 6,
+    ".prominentRelationship.phrasing": 8,
+    ".prominentRelationship.full": 8,
+    ".prominentRelationship.tension": 8,
+    ".npcs[].goal.short": 14,
+    ".npcs[].secret.what": 8,
+    ".prominentRelationship.npc2": 2,
+    ".npcs[].secret.stakes": 3,
+    ".stress.cast.roles[].name": 1,
+    ".stressors.cast.roles[].name": 1
+   },
+   "otherNamesRecord": 0,
+   "otherNamesCopy": 0,
+   "ex": [
+    "C dp-hamlet-118 Itzel Hau (the alewife): .npcs[].name: record \"Itzel Hau (the alewife)\" | copy \"Odalric Venn\"",
+    "C dp-hamlet-118 Itzel Hau (the innkeeper): .npcs[].name: record \"Itzel Hau (the innkeeper)\" | copy \"Odalric Venn\"",
+    "C dp-hamlet-118 Jade Ahau: .npcs[].name: record \"Jade Ahau\" | copy \"Odalric Venn\"",
+    "C dp-hamlet-139 Fang Sun (the dairy farmer): .npcs[].goal.long: record \"Make Fang Sun admit, in public, that they were wrong.\" | copy \"Make Odalric Venn admit, in public, that they were wrong.\""
+   ],
+   "otherEx": []
+  },
+  "S2 redo (the pre-revert snapshot)": {
+   "n": 36,
+   "cardsDisagree": 0,
+   "withAdded": 0,
+   "added": 0,
+   "byHome": {},
+   "otherNamesRecord": 0,
+   "otherNamesCopy": 0,
+   "ex": [],
+   "otherEx": []
+  },
+  "S2 undone, then renamed again": {
+   "n": 36,
+   "cardsDisagree": 36,
+   "withAdded": 36,
+   "added": 325,
+   "byHome": {
+    ".npcs[].name": 36,
+    ".relationships[].description": 70,
+    ".relationships[].tension": 69,
+    ".relationships[].npc1Name": 36,
+    ".relationships[].npc2Name": 34,
+    ".pressureSentence": 7,
+    ".npcs[].goal.long": 14,
+    ".prominentRelationship.npc1": 6,
+    ".prominentRelationship.phrasing": 8,
+    ".prominentRelationship.full": 8,
+    ".prominentRelationship.tension": 8,
+    ".npcs[].goal.short": 14,
+    ".npcs[].secret.what": 8,
+    ".prominentRelationship.npc2": 2,
+    ".npcs[].secret.stakes": 3,
+    ".stress.cast.roles[].name": 1,
+    ".stressors.cast.roles[].name": 1
+   },
+   "otherNamesRecord": 0,
+   "otherNamesCopy": 0,
+   "ex": [
+    "C dp-hamlet-118 Itzel Hau (the alewife): .npcs[].name: record \"Bertram Kell\" | copy \"Odalric Venn\"",
+    "C dp-hamlet-118 Itzel Hau (the innkeeper): .npcs[].name: record \"Bertram Kell\" | copy \"Odalric Venn\"",
+    "C dp-hamlet-118 Jade Ahau: .npcs[].name: record \"Bertram Kell\" | copy \"Odalric Venn\"",
+    "C dp-hamlet-139 Fang Sun (the dairy farmer): .npcs[].goal.long: record \"Make Bertram Kell admit, in public, that they were wrong.\" | copy \"Make Odalric Venn admit, in public, that they were wrong.\""
+   ],
+   "otherEx": []
+  },
+  "S3 DM edit of the own card after narration, then a rename": {
+   "n": 36,
+   "cardsDisagree": 0,
+   "withAdded": 0,
+   "added": 0,
+   "byHome": {},
+   "otherNamesRecord": 0,
+   "otherNamesCopy": 0,
+   "ex": [],
+   "otherEx": []
+  },
+  "S4 the drop": {
+   "n": 24,
+   "cardsDisagree": 0,
+   "withAdded": 0,
+   "added": 0,
+   "byHome": {},
+   "otherNamesRecord": 0,
+   "otherNamesCopy": 0,
+   "ex": [],
+   "otherEx": []
+  },
+  "S4 then the namesake renamed": {
+   "n": 24,
+   "cardsDisagree": 0,
+   "withAdded": 0,
+   "added": 0,
+   "byHome": {},
+   "otherNamesRecord": 69,
+   "otherNamesCopy": 69,
+   "ex": [],
+   "otherEx": [
+    "C dp-hamlet-118 Itzel Hau (the alewife): rec [\".npcs[].name: \\\"Itzel Hau (the innkeeper)\\\" => \\\"Odalric Venn\\\"\",\".relationships[].npc1Name: \\\"Itzel Hau (the innkeeper)\\\" => \\\"Odalric Venn\\\"\"] copy [\".npcs[].name: \\\"Itzel Hau (the innkeeper)\\\" => \\\"Odalric Venn\\\"\",\".relationships[].npc1Name: \\\"Itzel Hau (the innkeeper)\\\" => \\\"Odalric Venn\\\"\"]",
+    "C dp-hamlet-118 Itzel Hau (the innkeeper): rec [\".npcs[].name: \\\"Itzel Hau (the alewife)\\\" => \\\"Odalric Venn\\\"\",\".relationships[].npc1Name: \\\"Itzel Hau (the alewife)\\\" => \\\"Odalric Venn\\\"\",\".relationships[].npc2Name: \\\"Itzel Hau (the alewife)\\\" => \\\"Odalric Venn\\\"\"] copy [\".npcs[].name: \\\"Itzel Hau (the alewife)\\\" => \\\"Odalric Venn\\\"\",\".relationships[].npc1Name: \\\"Itzel Hau (the alewife)\\\" => \\\"Odalric Venn\\\"\",\".relationships[].npc2Name: \\\"Itzel Hau (the alewife)\\\" => \\\"Odalric Venn\\\"\"]",
+    "C dp-hamlet-139 Fang Sun (the dairy farmer): rec [\".npcs[].name: \\\"Fang Sun (the stable keeper)\\\" => \\\"Odalric Venn\\\"\",\".relationships[].npc1Name: \\\"Fang Sun (the stable keeper)\\\" => \\\"Odalric Venn\\\"\"] copy [\".npcs[].name: \\\"Fang Sun (the stable keeper)\\\" => \\\"Odalric Venn\\\"\",\".relationships[].npc1Name: \\\"Fang Sun (the stable keeper)\\\" => \\\"Odalric Venn\\\"\"]"
+   ]
+  },
+  "S5 the drop | reload | the put-back": {
+   "n": 24,
+   "cardsDisagree": 0,
+   "withAdded": 0,
+   "added": 0,
+   "byHome": {},
+   "otherNamesRecord": 0,
+   "otherNamesCopy": 0,
+   "ex": [],
+   "otherEx": [],
+   "copyBack": 24,
+   "recordBack": 24
+  },
+  "S5 a free name | reload | the name back": {
+   "n": 36,
+   "cardsDisagree": 0,
+   "withAdded": 0,
+   "added": 0,
+   "byHome": {},
+   "otherNamesRecord": 0,
+   "otherNamesCopy": 0,
+   "ex": [],
+   "otherEx": [],
+   "copyBack": 36,
+   "recordBack": 36
+  },
+  "S7 a later card: it renamed": {
+   "n": 36,
+   "cardsDisagree": 0,
+   "withAdded": 0,
+   "added": 0,
+   "byHome": {},
+   "otherNamesRecord": 36,
+   "otherNamesCopy": 0,
+   "ex": [],
+   "otherEx": [
+    "C dp-hamlet-118 Itzel Hau (the alewife): rec [\".npcs[].name: \\\"Wendel Aster\\\" => \\\"Wendel Brask\\\"\"] copy []",
+    "C dp-hamlet-118 Itzel Hau (the innkeeper): rec [\".npcs[].name: \\\"Wendel Aster\\\" => \\\"Wendel Brask\\\"\"] copy []",
+    "C dp-hamlet-118 Jade Ahau: rec [\".npcs[].name: \\\"Wendel Aster\\\" => \\\"Wendel Brask\\\"\"] copy []"
+   ]
+  },
+  "S7 a later card: then the person renamed": {
+   "n": 36,
+   "cardsDisagree": 0,
+   "withAdded": 0,
+   "added": 0,
+   "byHome": {},
+   "otherNamesRecord": 36,
+   "otherNamesCopy": 0,
+   "ex": [],
+   "otherEx": [
+    "C dp-hamlet-118 Itzel Hau (the alewife): rec [\".npcs[].name: \\\"Wendel Aster\\\" => \\\"Wendel Brask\\\"\"] copy []",
+    "C dp-hamlet-118 Itzel Hau (the innkeeper): rec [\".npcs[].name: \\\"Wendel Aster\\\" => \\\"Wendel Brask\\\"\"] copy []",
+    "C dp-hamlet-118 Jade Ahau: rec [\".npcs[].name: \\\"Wendel Aster\\\" => \\\"Wendel Brask\\\"\"] copy []"
+   ]
+  }
+ }
+}

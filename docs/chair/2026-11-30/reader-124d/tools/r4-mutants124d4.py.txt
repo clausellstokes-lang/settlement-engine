@@ -1,6 +1,6 @@
 # READER 124d (fourth seat): MY OWN mutants of K12-S13's new pass, each planted ALONE in the scratch worktree of the tip
-# (/home/user/mut124d at 5f510d6e7), the file written back from its saved original after each run. Stage 1: the five files
-# nearest the copy's pass; a mutant that survives stage 1 is run against the bar test (263 people, four acts) before it is called
+# (/home/user/mut124d at 5f510d6e7), the file written back from its saved original after each run. Stage 1: the three files
+# of the copy's pass; a mutant that survives stage 1 is run against the bar test (263 people, four acts) before it is called
 # a survivor. usage: python3 mutants124d4.py <out file> [--check]
 import subprocess, sys
 W='/home/user/mut124d'
@@ -26,7 +26,7 @@ M=[
  ('R18 the shields empty (namesFrom an empty record)', [(FR, "  const namesFrom = isRecord(before) ? before : {};", "  const namesFrom = {};")]),
  ('R19 the cascade on the copy takes its shields from the copy itself (namesFrom not handed)', [(FR, "    cascade: (c) => applyNpcRenameToSettlement(c, oldName, newName, namesFrom),", "    cascade: (c) => applyNpcRenameToSettlement(c, oldName, newName),")]),
 ]
-near=['tests/store/personRenameAiCopy.test.js','tests/store/personRenameAiCopyHomes.test.js','tests/store/aiCopyRenamesInOrder.test.js','tests/store/personRenameHeldForms.test.js','tests/domain/personRenameReachesSentences.test.js']
+near=['tests/store/personRenameAiCopy.test.js','tests/store/personRenameAiCopyHomes.test.js','tests/store/aiCopyRenamesInOrder.test.js']
 bar=['tests/store/personRenameAiCopyBar.test.js']
 FILES=[FR,PR,NM,AI]
 ORIG={f: open(f).read() for f in FILES}
@@ -45,7 +45,7 @@ if '--check' in sys.argv:
             if n!=1: print(f'NOT PLANTABLE: {name}: the text occurs {n} times')
     print('checked', len(M)); sys.exit(0)
 out=open(sys.argv[1],'w')
-restore(); rc,summ,fails=run(near); out.write(f'## BASE (no mutant), the five near files: exit {rc}; {summ}\n'+''.join(f'  {x}\n' for x in fails[:8])); out.flush()
+restore(); rc,summ,fails=run(near); out.write(f'## BASE (no mutant), the three near files: exit {rc}; {summ}\n'+''.join(f'  {x}\n' for x in fails[:8])); out.flush()
 for name, edits in M:
     restore()
     for f, old, new in edits:

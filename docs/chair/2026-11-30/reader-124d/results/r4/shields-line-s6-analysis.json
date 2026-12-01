@@ -1,0 +1,61 @@
+{
+ "people": 391,
+ "acts": {
+  "S6 a card lost before the person: the drop": {
+   "n": 259,
+   "cardsDisagree": 0,
+   "withAdded": 258,
+   "added": 985,
+   "byHome": {
+    ".relationships[].description": 471,
+    ".relationships[].tension": 451,
+    ".pressureSentence": 8,
+    ".npcs[].secret.what": 20,
+    ".prominentRelationship.npc2": 5,
+    ".prominentRelationship.phrasing": 7,
+    ".prominentRelationship.full": 7,
+    ".prominentRelationship.tension": 7,
+    ".npcs[].secret.stakes": 7,
+    ".prominentRelationship.npc1": 2
+   },
+   "otherNamesRecord": 0,
+   "otherNamesCopy": 0,
+   "ex": [
+    "C dp-hamlet-118 Itzel Hau (the alewife): .relationships[].description: record \"Itzel Hau (the alewife) and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both.\" | copy \"Itzel Hau and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both.\"",
+    "C dp-hamlet-118 Itzel Hau (the innkeeper): .relationships[].description: record \"Itzel Hau (the innkeeper) and Jade Ahau disagree often and trust completely. Each has watched the other be right at cost, and neither forgets it.\" | copy \"Itzel Hau and Jade Ahau disagree often and trust completely. Each has watched the other be right at cost, and neither forgets it.\"",
+    "C dp-hamlet-139 Fang Sun (the dairy farmer): .npcs[].secret.what: record \"Was present when Fang Sun (the dairy farmer) did something they've never accounted for publicly. Neither has acknowledged the other was there\" | copy \"Was present when Fang Sun did something they've never accounted for publicly. Neither has acknowledged the other was there\"",
+    "C dp-hamlet-139 Fang Sun (the stable keeper): .relationships[].description: record \"Fang Sun (the stable keeper) taught Fang Sun (the dairy farmer) everything, including how to get the better of the stable keeper.\" | copy \"Fang Sun taught Fang Sun (the dairy farmer) everything, including how to get the better of the stable keeper.\""
+   ],
+   "otherEx": []
+  },
+  "S6 a card lost before the person: a free name": {
+   "n": 263,
+   "cardsDisagree": 0,
+   "withAdded": 262,
+   "added": 1008,
+   "byHome": {
+    ".relationships[].description": 479,
+    ".relationships[].tension": 459,
+    ".pressureSentence": 8,
+    ".npcs[].secret.what": 21,
+    ".prominentRelationship.npc2": 5,
+    ".prominentRelationship.phrasing": 7,
+    ".prominentRelationship.full": 7,
+    ".prominentRelationship.tension": 7,
+    ".npcs[].secret.stakes": 7,
+    ".prominentRelationship.npc1": 2,
+    ".npcs[].goal.short": 4,
+    ".npcs[].goal.long": 2
+   },
+   "otherNamesRecord": 0,
+   "otherNamesCopy": 0,
+   "ex": [
+    "C dp-hamlet-118 Itzel Hau (the alewife): .relationships[].description: record \"Itzel Hau (the alewife) and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both.\" | copy \"Odalric Venn and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both.\"",
+    "C dp-hamlet-118 Itzel Hau (the innkeeper): .relationships[].description: record \"Itzel Hau (the innkeeper) and Jade Ahau disagree often and trust completely. Each has watched the other be right at cost, and neither forgets it.\" | copy \"Odalric Venn and Jade Ahau disagree often and trust completely. Each has watched the other be right at cost, and neither forgets it.\"",
+    "C dp-hamlet-139 Fang Sun (the dairy farmer): .npcs[].secret.what: record \"Was present when Fang Sun (the dairy farmer) did something they've never accounted for publicly. Neither has acknowledged the other was there\" | copy \"Was present when Odalric Venn did something they've never accounted for publicly. Neither has acknowledged the other was there\"",
+    "C dp-hamlet-139 Fang Sun (the stable keeper): .relationships[].description: record \"Fang Sun (the stable keeper) taught Fang Sun (the dairy farmer) everything, including how to get the better of the stable keeper.\" | copy \"Odalric Venn taught Fang Sun (the dairy farmer) everything, including how to get the better of the stable keeper.\""
+   ],
+   "otherEx": []
+  }
+ }
+}
