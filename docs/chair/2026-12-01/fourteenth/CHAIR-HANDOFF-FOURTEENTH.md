@@ -351,3 +351,24 @@ share veil's bar (V-BAR, the import stays whole: "A"); the seed shown to no one 
   `engine-core` for `sovereign.js`'s `.test`. The builder's first build had the whole office table in first paint (+2,924)
   and moved it to a zero-import leaf. No table-free cure keeps the face-key rule. **The +226 past 1,000 is BYTES OWED, for
   the close's buy-back with the line's other first-paint debt** (the line's Brotli already stands over its budget).
+- 19:10 UTC on 2026-12-01: **READER 128's FINAL: DOES NOT STAND ON 0ec4cf5fe (its record c584bf0d4, FINAL-READER-128.md). RULING 128-S7, sent
+  to PAGE-TRUTH 3.** CONFIRMED good by its runs: its hashes equal the builder's on 1,800 of 1,800; births 636 = U1 571 ∪ U4
+  124, other leaves 0; the players' page moves by U2 (and U4) only; NO NEW TELL from U2 (the players' −4 only on V
+  dp-town-47 and -101; the trust row equal on 1,800, 783 of them veiled); repeats C 84 to 18, V 65 to 13; no "Kept in" for a
+  DM's rite, generated rows byte-equal; the frozen bag exactly `{phase, customTraditions}` under wide plants; the shared
+  page prints no DM rite (168 readings); 14 walkers green at both ends, no test weakened; first paint −224 raw / −15 gzip /
+  +85 Brotli; 25 of 27 mutants killed. FINDINGS: F1 the stopper (128-S4, cured). **F2 U4 fails through a people reroll**
+  (`regenNPCsPipeline` seats the DM-edited cards unguarded: 47 of 300 rerolls print a dealing line twice). F3 a 15th seed
+  128b missed (`respondAsMerchantGuild`: "…any party willing…"). **F4 the walker is blind to its OWED line's family:
+  `ARRIVAL_SCENES`, second person, on both pages, 519 of 1,800 towns.** F5 U1's occupied wording adds a fact ("…someone
+  everyone here knows"); a succession clause printed thrice (24 towns). F6 a DM's rite prints in canon exports only. F7 the
+  frozen export reads the live library: a rite renamed after freezing prints renamed, while the card says "yours to keep
+  even while frozen". F8 mutants M13b, M18 survive. F9 two edge bundles hold the old sentence until rebuilt.
+  THE READER ON THE RULINGS: U5 (a) blind to F7; scope (ii) too narrow; U3 (a) blind to F1; "town-scoped" wider than
+  built. ACCEPTED.
+  **RULED 128-S7:** the guard is town-scoped on every road that seats people, the kept cards held first and never changed;
+  the 15th seed reworded ("…bidding for anyone willing…", the veto list gains it); F5's added clause dropped, the thrice
+  clause cured or shown the line's own; every owner-facing export variant prints the DM's rites, a players' variant none;
+  both mutants killed; the bundles are the close's. **NOT BUILT IN 128, WITH THE OWNER:** the arrival scenes' voice (the
+  walker's OWED list names the pool so the instrument sees it); the frozen card's sentence made TRUE (drafted by the
+  builder, his veto), the snapshot being a stored shape. READER 128's seat is done; a delta reader and four shards follow.
