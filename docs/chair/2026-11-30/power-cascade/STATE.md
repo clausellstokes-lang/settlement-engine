@@ -16,7 +16,10 @@ The predecessor's record stands below this seat's in `TIP-124e.md`; this seat's 
 - (a) MEASURE, sent to the chair 16:3x UTC: the copy carries the record's keyed homes, 40,945 / 39,086 of 40,945 / 39,086
   leaves equal on C / V (every 3rd birth; template, server narration and progression copies built by the product's own
   code); ids 600 of 600; three named exceptions (a later structural edit, a partial copy, entity tokens). CONFIRMED.
-  Answer awaited; (a) not yet built.
+  The chair's answer NOT YET RECEIVED (it arrives only between turns); (a) built on the plan sent, vetoable.
+- (a) the copy a second target: red 5b813b064 (2 of 3 red: F2 "The Guard supply", the copy's moved receipts), the token case red
+  on 546eff3c1; cure c51ec445c; 4013cf540 adds the stored kind to the copy-record equality. CONFIRMED green 4 of 4 (and 12 of 12
+  over the copy's four files). The token move (the power's own `faction.<snake>` id to the new name's) awaits the chair's word.
 - (c) the tension keyed: red 4448579c2 (2 of 4 red on e2227ae3a), cure 83aa23b24 (only inside the edge's own end titles).
   The U2 case (a) and the totality fixture's tension re-stated by the ruling (see the commit). CONFIRMED green: 29 of 29
   (powerRenameTensionKeyed, powerRenameCascadeHomes, factionRename).
@@ -28,5 +31,9 @@ The predecessor's record stands below this seat's in `TIP-124e.md`; this seat's 
 - MUTANTS (plant tree at 546eff3c1, each alone, restored; `results/mutants-bcd.jsonl`): 12 of 12 killed: (c) c1-c4, (b) b1-b3,
   M5, M8, M12, M12b (the panel bypassing the helper), M12c (no host). CONFIRMED.
 
+## RUNNING
+- U1 at scale on the tip worktree `/home/user/tip` (83aa23b24's cascade = HEAD's: (a) touches only the copy): the reader's
+  u1dom probe (16 shapes, every power of C and V) + the F6 possessive count; to be compared with the reader's base and tip files.
+
 ## NEXT
-- (e) F6 counted, F4 named (in the TIP); then (a) on the chair's answer; then the re-take.
+- (a) mutants (spec ready); (e) F6 counted, F4 named (in the TIP); the re-take; registers; the TIP section.
