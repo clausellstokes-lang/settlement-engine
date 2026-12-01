@@ -652,3 +652,24 @@ finding outside the leak; pull request #74.
   whose FINAL is asked for its own split by the predicate and its word on whether the limit is truthfully no worse than
   the line in K12-S7's sense. FOR THE OWNER'S LIMITS LIST when the tip stands: after dropping the bracket from a person
   who shares a name, some AI-written sentences still carry the bracketed name.
+- 23:28 UTC on 2026-12-01: **`TIP? 130` e9f77d1217b66245d9c929666ffb349110de237e (SEC-BUILD; U1 to U7 on `lane/sec-build-130-2026-12-01`); RULING 130-S1; NOT YET
+  PASSED TO A READER.** The builder's figures (claims until read): one migration at the line's next number, 212 (it moves
+  if production's 204 lands first; the owner's hand applies it), its test 8 red on the base and 21 of 21 after, 6
+  mutants red, the legitimate roads kept; the standing check corrected (3 rows at 211, none after; 2 mutants); the edge
+  function's two rules on a Node shim of Deno (4 red on the base, 65 of 65 after, 5 mutants red; `deno test` NOT run:
+  CI's gate); `tests/security` 2,136 pass; `tests/lint` the line's four and one more (below); the ratchets at their
+  ceilings; the rehearsal 15 of 15; registers by their doors (search-path baseline -1, mutation manifest +1, the lighting
+  census last 32,513 to 32,536). Its four vetoable calls, for the owner's list: a matching repeat is refused, not
+  replayed; a partly streamed run keeps its failure line; the standing check still tolerates the 59 user functions a
+  visitor may run (a named residual); the bucket rules take new names. **RULED 130-S1:** the citation walker's ARM 2 shows
+  six new past-EOF rows because the cure made one edge-function file a line shorter and three frozen files of the tenth
+  chair's measure of 2026-11-24 cite its old last line (true of master's tree). The six SET rows enter
+  `tests/lint/.source-citation-baseline.json` through its own door in one commit with a dated cause: a growth of a
+  shrink-only set SIGNED by the chair for that cause only; nothing in the tenth chair's files moves; the archival roster
+  is not widened. Then a new `TIP? 130`, and the reader and four shards are seated on THAT sha.
+  **OWED BEFORE ANYTHING MORE GOES TO THE OWNER (U7):** the owner already holds the chair's shorter step of 21:52 for the
+  same doors and may have run it. The builder rehearses on PGlite (the exact bytes sent by message): that step then
+  204..212; that step, then the builder's step, then 204..212; whether the signed-in roads survive the earlier step alone.
+  The particulars stay by message (rule 13). UNVERIFIED and said so by the builder: whether the hosted SQL editor's role
+  may replace rules on the storage table (an older migration's header names a "must be owner" error); the dashboard's
+  storage policies page is the fallback.
