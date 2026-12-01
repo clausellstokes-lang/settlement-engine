@@ -1,0 +1,89 @@
+# THE CHAIR'S FOURTEENTH HANDOFF (2026-12-01; the program back on the first account)
+
+**Why this file exists.** The thirteenth chair (session_01FbPLbfwr9Z4QGmaBvzwqyi, on the second account) wrote its last entry at
+20:57 UTC on 2026-11-30 (ruling 124e-7) and left no stop note. At 16:02 UTC on 2026-12-01 the owner opened a new session on
+the first account with the words "Please continue the pending work".
+**THIS CHAIR IS session_019yED1NvWK6am5kNmc2radA** (Fable 5.2, effort high). First written 16:16 UTC on 2026-12-01 (`date -u`).
+
+**Read in this order.** `docs/OPERATING_STANDARD.md`; this file;
+`docs/chair/2026-11-30/thirteenth/CHAIR-HANDOFF-THIRTEENTH.md` (every ruling of 2026-11-30: still in force);
+`docs/chair/2026-11-30/MOVE-TO-NEW-ACCOUNT.md`; `docs/chair/2026-11-28/twelfth/RESUME-IF-THIS-ACCOUNT-RUNS-OUT.md` (the owner's
+standing words and his order of the work not yet started); then each lane's rulings file.
+
+## 0. THE STATE AT THE TAKEOVER (read from origin at 16:04 UTC on 2026-12-01)
+- **No seat of the thirteenth chair can be reached from this account** (`get_session` on the chair: not found). Every seat
+  below is a FRESH seat started from the branches. Master's `docs/HANDOFF_CURRENT.md` still describes 2026-11-07.
+| lane | branch | tip on origin | state at the takeover |
+|---|---|---|---|
+| THE LINE | `lane/join-2026-11-14` | 08bbea4e7 | the voices, 126b and 124b landed on 2026-11-30; pull request #75 (draft) |
+| LEAK | `lane/ledger-leak-rebuild-2026-11-30` | 97e89c14e | built; whole check green on e6f51cc11; its reader: stands with named limits; WITH THE OWNER |
+| 128 | `lane/page-truth-128-2026-11-30` | 0ec4cf5fe | every unit and 128b built; the lighting census its last act (20:58); no `TIP?` was received; no reader yet |
+| 127 | `lane/culture-titles-127-2026-11-30` | 1ef21e695 | seven commits past the faulted e0b8bb8fa (127-20, 127-21, part or all of 127-22; the census last, 21:01); no `TIP?` received |
+| 124d | `lane/stack-124d-person-rename-2026-11-30` | 83a2faaa2 | DOES NOT STAND; K12-S13 ruled, its measure accepted, NOT BUILT |
+| 124e | `lane/stack-124e-power-cascade-2026-11-30` | e2227ae3a | 47a15c909 DOES NOT STAND; 124e-7 ruled, NOT BUILT; four unreported commits (124e-6's cure) on top |
+| readers' records | `lane/reader-127-2026-11-30` 8e2cbc759 · `lane/reader-124d-2026-11-30` 8520ef316 · `lane/reader-124e-2026-11-30` e45c71719 | | their findings, notes and tools |
+
+## 1. THE OWNER'S WORDS THAT GOVERN (this session, 2026-12-01)
+- 16:02 UTC: "Please continue the pending work".
+- Asked by the chair (rule 17) whether it may work under the grants the thirteenth chair held (every judgement of the
+  program; child sessions as seats; pushes of the record, of lane branches, and of the line as a fast-forward after a
+  landing's gates; the merge to master, deploys, migrations and credentials staying his), he chose: **"Same grants"**.
+- Asked whether the chair should open a pull request for the leak cure against master, he chose: **"Open the pull request"**.
+
+## 2. DECISIONS OF THIS CHAIR (each vetoable by the owner)
+- **F-1 THE GRANTS** are the thirteenth chair's T-1, by his answer above, with its NOT TAKEN list whole: no merge into
+  master, no deploy, no migration or SQL on a hosted database, no credentials, no permission settings, no words to his
+  users; no `--no-verify`, no force push, no hook bypassed; no pull request but the one he named.
+- **F-2 THE MODELS** are T-11, his own word of 2026-11-30: readers Opus at max, builders Opus at high, shards Sonnet. The
+  chair is the session he opened (Fable).
+- **F-3 PULL REQUEST #76** is the leak cure against master, opened as a DRAFT on his word. It is marked ready when its CI
+  has been read. Its merge and every production step are his.
+- **F-4 THE BROWSER JOBS ARE PINNED ON THE LEAK BRANCH (67e9ec480).** CONFIRMED by the job logs: on master, "Chromium
+  end-to-end" and "Production-build browser performance" fail at the Playwright install since GitHub moved
+  `ubuntu-latest` to Ubuntu 26.04 (master's scheduled run 46474887264; pull request #76's first run 46687265812). CONFIRMED
+  by reading `scripts/vercel-ignore-build.mjs`: the deploy gate requires both green on the commit it deploys. So the cure
+  could be merged and then NOT deployed. The cure: `runs-on: ubuntu-24.04` on those two jobs, the CI-FIT ruling of
+  2026-11-10 that the line already carries; `package.json` and the lockfile untouched. The 13 test files that read the
+  workflow: 447 passed. Pushed through master's own hook (the whole check).
+- **F-5 THE PULL REQUEST'S PUBLIC TEXT IS KEPT SHORT.** The repository is PUBLIC. The owner's note on the leak branch and
+  this record already say what the leak is; the pull request's description points to the note and does not repeat how the
+  hidden words are read. COMMON rule 13 is new: a NEW finding of that kind goes to the chair by message only.
+- **F-6 THE SEATING.** 128 and 127: no builder's closing message exists, so each tip goes straight to an Opus max reader
+  and four Sonnet shards; what they find decides whether a builder is seated again. 124d and 124e: a fresh builder each.
+- **F-7 124d LANDS BEFORE 124e.** Both rulings (K12-S13, 124e-7) re-state the AI copy's rename in
+  `src/lib/narrativeMutations.js`, the person's function and the power's. Each builder is told to touch only its own
+  kind; 124e builds its other items now, merges the line after 124d lands, and only then sends its tip.
+- **F-8 SIZES SIGNED IN THE BRIEFS:** 124d's first paint up to +1,000 B raw over the line (K12-SIZE, unchanged); 124e's up
+  to +500 B raw (the judged tip measured +275). Past either, the figure comes back to the chair.
+
+## 3. THE SEATS OF THIS CHAIR
+(the table is completed with the session ids in section 4 when each seat is created; every start prompt is in `prompts/`)
+| seat | model, effort | branch it pushes | start prompt |
+|---|---|---|---|
+| READER 128 | Opus, max | `lane/reader-128-2026-12-01` | `prompts/START-READER-128.txt` |
+| READER 127, second seat | Opus, max | `lane/reader-127-2026-11-30` | `prompts/START-READER-127-DELTA.txt` |
+| PERSON-RENAME 3 (124d) | Opus, high | `lane/stack-124d-person-rename-2026-11-30` | `prompts/START-PERSON-RENAME-3.txt` |
+| POWER-CASCADE 2 (124e) | Opus, high | `lane/stack-124e-power-cascade-2026-11-30` | `prompts/START-POWER-CASCADE-2.txt` |
+| SHARD LAND128 1 to 4 | Sonnet | `lane/shard-land128-{k}of4-2026-12-01` | `prompts/SHARD-LAND128-{k}.txt` |
+| SHARD LAND127C 1 to 4 | Sonnet | `lane/shard-land127c-{k}of4-2026-12-01` | `prompts/SHARD-LAND127C-{k}.txt` |
+THE LINE'S OWN 60 REDS, the baseline every shard run is compared with by name: the four LAND124E lists on 47a15c909
+(`lane/shard-land124e-{k}of4-2026-11-27`: 12, 4, 26, 18).
+
+## 4. WITH THE OWNER (his hand; asked in the chair's chat)
+1. **The leak cure:** pull request #76: the merge, then the site's deploy and migration 204 back to back, the backfill,
+   the edge deploy (`OWNER-REQUEST.md` on the leak branch governs).
+2. **The repository is public** (checked again 2026-12-01). The thirteenth chair advised private until the cures are
+   deployed; unanswered.
+3. **The finding outside the leak** that the thirteenth chair put to him at 13:52 UTC on 2026-11-30: its details are not
+   in any record by design, and the seat that held its evidence and its local fix was on the other account. This chair
+   does not know what it is and touches nothing until he says.
+4. Pull request #74 (the git fixtures behind one door): his merge. The thirteenth chair's ten-step permissions pack
+   (steps 1, 2, 10): unanswered; this chair has not seen its text.
+5. His vetoes: every list named in the thirteenth handoff (127-15's words, 128b's 26 wordings, the leak note's four
+   sentences and 6h, the sizes).
+
+## 5. THE ORDER FROM HERE (T-5, unchanged)
+128 and 127 to their landings as their readers allow; 124d; 124e; then his order of the work not yet started: point 125
+(range), the ids, the cold read of 20, the share veil last; then the close of pull request #75.
+
+## 6. SINCE THIS FILE WAS WRITTEN (newest last; each hour from `date -u`)

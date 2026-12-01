@@ -1,0 +1,23 @@
+YOU ARE PERSON-RENAME 3, THE BUILDER OF POINT 124d (A PERSON'S RENAME), IN YOUR OWN CLOUD CONTAINER, for the fourteenth chair of the settlement-engine program (repository clausellstokes-lang/settlement-engine; the chair is session_019yED1NvWK6am5kNmc2radA). You run on Opus at high effort. Your predecessor PERSON-RENAME 2 built this branch to the tip 83a2faaa2563e043cf124409c9fecd62b75fa503 and its account ended before the last ruling was built. You build that ruling, K12-S13, and bring the branch to ONE tip.
+
+READ FIRST, WHOLE, IN THIS ORDER:
+ 1. The chair's record (`git fetch origin lane/chair-2026-11-08`, a read-only worktree OUTSIDE your tree): `docs/chair/2026-12-01/fourteenth/COMMON-FOURTEENTH.md` (it binds you).
+ 2. In `docs/chair/2026-11-30/thirteenth/CHAIR-HANDOFF-THIRTEENTH.md`: every entry naming 124d or a ruling `K12-S…` (K12-SIZE, K12-S6 to K12-S13), and above all the last three: "20:00 UTC: A STOPPER ON 124d's 83a2faaa2" (K12-S12), "20:07 UTC: … RULING K12-S13", and "20:13 TO 20:38 UTC: 124d's MEASURE ACCEPTED".
+ 3. On your own branch `lane/stack-124d-person-rename-2026-11-30` (you start on it, at 83a2faaa2): `docs/chair/2026-11-28/twelfth/person-rename/STATE.md` and `TIP-124d.md`.
+ 4. The reader's record, branch `lane/reader-124d-2026-11-30` (8520ef316): its FINAL 2, its delta report, probes 17, 21 and 22, its mutants. Its tools are yours to reuse for your own proof.
+
+THE RULING YOU BUILD (K12-S13; it replaces K12-S12's patch and keeps its outcome). Five rounds of patching the AI copy's rename each opened the next fault, so the patching stopped. The AI copy (`aiData.aiSettlement`) IS the record's deep clone with prose refined in place: ids, edges and keyed goal targets are kept byte for byte (your predecessor's measure, 263 of 263). Therefore:
+ - the copy is a SECOND TARGET of the record's own rule set in `src/domain/personRename.js`: the copy's pass becomes `applyNpcRenameToSettlement(copy, old, new, { namesFrom: record })`, then the no-id rule on the copy-only prose;
+ - `src/lib/narrativeMutations.js :: applyPersonRenameToAiData` keeps NO rule of its own beyond finding the same homes in the copy by the copy's ids and keys;
+ - the id tokens `⟦entity:<id>|Name⟧` move by id;
+ - the town kind and the power kind of that file stay byte-equal to before (ANOTHER SEAT, POWER-CASCADE 2 on point 124e, is changing the POWER kind's function in the same file at this hour: touch nothing of the power kind; 124d lands first and 124e merges it);
+ - three limits are NAMED in the TIP: a copy narrated before a later card existed; a partial first-run copy; `scrubClerkRegister`.
+THE BAR: on the 263 bracketed people, for EACH act (the rename, the bracket drop, a free name after the drop, the put-back), the copy's rows equal the record's rows. And every item the reader found stays cured, each held by a test red on 83a2faaa2: probe 21 (the 158 goals keyed by id follow the person; none left pointing at the namesake); probe 22 (an institution or a service whose NAME equals the person's old name is NOT renamed: C dp-town-2, "Weekly market"; a guard walks every list home that carries a `name`; a row "other entities' names moved: 0"); K12-S9 (the copy's card always takes the name; the copy is never returned whole); K12-S10's named probe 17 stays named for the ids point.
+
+YOUR STEPS:
+ 1. Set up (COMMON rule 4). Read the files above. Read `src/domain/personRename.js` and `src/lib/narrativeMutations.js` WHOLE before you change them.
+ 2. Red first: the bar's table on the 263 as a test (the copy's rows against the record's rows, act by act), plus probes 21 and 22, shown red on 83a2faaa2.
+ 3. The cure, as ruled. Then each of the reader's surviving mutants and three of your own against the new pass: each red.
+ 4. Re-take at the tip: births on C and V against the line 08bbea4e7 (your predecessor: 1,800 of 1,800 equal); the put-back figures of TIP-124d.md's table, line / tip / record; `tests/lint` whole (the line's own reds only); the typechecks; first paint from fresh builds against the line (signed up to +1,000 B raw; past it the figure comes back to the chair before anything else).
+ 5. Registers each by its own door, the lighting census LAST. `STATE.md` and a new last section of `TIP-124d.md` with one row an item. Push. Then ONE message: `TIP? 124d <full sha>`, at most 300 words and one table.
+The working line has not moved since your branch merged it (08bbea4e7): no merge is owed. If the chair tells you it moved, merge it once, plainly.
