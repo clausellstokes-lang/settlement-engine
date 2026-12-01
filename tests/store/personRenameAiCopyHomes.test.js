@@ -203,13 +203,13 @@ describe('K12-S14: the copy\'s NAME REFERENCES (the server\'s `connectionsMap[].
     REFINEMENT_PASSES.frictionPoints.apply(c, { items: who.map((w) => ({ who: w, what: `${w} still owes the ferrymen for the spring crossing.` })) });
     return c;
   };
-  it('C dp-thorp-109: "Gregor Weber" renamed to a free name: his exact-name references follow; a power\'s stays; a name reference is never walked as prose (K12-S14\'s addendum): a "who" naming two people is left as it stood; the rest of the copy equals the record', async () => {
+  it('C dp-thorp-109: "Gregor Weber" renamed to a free name: his exact-name references follow; a power\'s stays; a "who" naming him BESIDE another party follows by the record\'s keyed rule (K12-S17, the fifth reader\'s stopper; it re-pins this branch\'s own K12-S15 pin); the rest of the copy equals the record', async () => {
     const rec = born.thorp109; const power = rec.powerStructure.factions[0].faction;
     open(rec, narrated(rec, [{ from: 'Gregor Weber', to: power }, { from: power, to: 'Gregor Weber', via: 'Gregor Weber' }], ['Gregor Weber', 'Gregor Weber and Florentin Schneider']));
     await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
     const { connectionsMap, frictionPoints, ...rest } = copy();
     expect(connectionsMap.map((/** @type {any} */ e) => [e.from, e.to, e.via]), 'the connections').toEqual([[NEW, power, ''], [power, NEW, NEW]]);
-    expect(frictionPoints.map((/** @type {any} */ f) => f.who), 'the friction points\' parties: a whole name moves; a home of a name is no sentence').toEqual([NEW, 'Gregor Weber and Florentin Schneider']);
+    expect(frictionPoints.map((/** @type {any} */ f) => f.who), 'the friction points\' parties: the whole name and the two-party text follow').toEqual([NEW, `${NEW} and Florentin Schneider`]);
     expect(frictionPoints[0].what, 'the grievance: the record\'s no-id rule').toBe(`${NEW} still owes the ferrymen for the spring crossing.`);
     expect(rest, 'the rest of the copy equals the record').toEqual(record());
   });
@@ -222,6 +222,20 @@ describe('K12-S14: the copy\'s NAME REFERENCES (the server\'s `connectionsMap[].
       const c = copy();
       expect([c.connectionsMap[0].from, c.connectionsMap[0].to, c.frictionPoints[0].who, c.frictionPoints[1].who], `after "${cur}" -> "${next}"`).toEqual([next, BREWER, next, BREWER]);
     }
+  });
+  it('C dp-hamlet-118 shape: "Itzel Hau (the alewife) and Jade Ahau" beside the namesake "Itzel Hau (the innkeeper)": the drop, the put-back, the drop again, then a free name: the two-party who follows each act; the namesake\'s never moves; no bracket is doubled; back byte for byte', async () => {
+    const rec = born.hamlet139; const P = 'Fang Sun (the dairy farmer)'; const Q = 'Fang Sun (the stable keeper)';
+    const other = rec.npcs.find((/** @type {any} */ n) => n.name !== P && n.name !== Q).name;
+    const c0 = narrated(rec, [], [`${P} and ${other}`, `${Q} and ${other}`]);
+    open(rec, c0);
+    const id = rec.npcs.find((/** @type {any} */ n) => n.name === P).id;
+    for (const next of ['Fang Sun', P, 'Fang Sun', NEW]) {
+      const cur = record().npcs.find((/** @type {any} */ n) => n.id === id).name;
+      await S().renameNPC(idx(record(), cur), next); await settle();
+      expect(copy().frictionPoints.map((/** @type {any} */ f) => f.who), `after "${cur}" -> "${next}"`).toEqual([`${next} and ${other}`, `${Q} and ${other}`]);
+    }
+    await S().renameNPC(idx(record(), NEW), P); await settle();
+    expect(copy().frictionPoints, 'back byte for byte').toEqual(c0.frictionPoints);
   });
   it('C dp-thorp-109: the old name ALSO an institution\'s exact name: an exact-name reference cannot say whom it means and is left as it stood (counted, the ids point); the institution\'s name kept', async () => {
     const rec = clone(born.thorp109); rec.institutions = [...(rec.institutions || []), { name: 'Gregor Weber', category: 'Civic' }];

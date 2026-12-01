@@ -85,18 +85,21 @@ function narrate(record) {
   return /** @type {any} */ (scrubClerkRegister(c));
 }
 
+/** the daily life the server writes, naming the first people (READER 124d's fourth seat) @param {any} rec */
+function dailyOf(rec) { const n = (rec.npcs || []).map((/** @type {any} */ x) => x?.name).filter(Boolean); return { dawn: `R⟨${n.slice(0, 3).join(' and ')} open the stalls.⟩`, night: `R⟨${n[0] || 'No one'} walks the wall.⟩` }; }
 const S = () => useStore.getState();
 let SAVE = 'save-k12-s14'; let seq = 0;
 /** @param {any} rec @param {any} ai */
 function open(rec, ai) {
   seq += 1; SAVE = `save-k12-s14-${seq}`;
-  const entry = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: { narrativeMode: 'narrated', aiSettlement: clone(ai), aiDailyLife: null } };
+  const entry = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: { narrativeMode: 'narrated', aiSettlement: clone(ai), aiDailyLife: dailyOf(rec) } };
   useStore.setState((s) => { s.savedSettlements = [entry]; });
   S().hydrateFromSave(entry);
 }
 const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
 const record = () => clone(S().settlement);
 const copy = () => clone(S().savedSettlements.find((/** @type {any} */ e) => e.id === SAVE)?.aiData?.aiSettlement ?? null);
+const aiAll = () => clone(S().savedSettlements.find((/** @type {any} */ e) => e.id === SAVE)?.aiData ?? null);
 /** the names the rename leaves where they are, held by other entities (powers, institutions, services, quarters, the town; another person
  * of the exact name is renamed with him by the record's join, L2) @param {any} rec @param {number} _self */
 const othersHold = (rec, _self) => new Set([
@@ -107,7 +110,7 @@ const othersHold = (rec, _self) => new Set([
   rec.name,
 ].filter((n) => typeof n === 'string' && n).map((n) => n.trim()));
 
-const ROWS = { people: 0, backByteForByte: 0, backNot: /** @type {string[]} */ ([]), agreedLeaves: 0, refsAtNarration: 0, refFollowed: 0, refLeftHeldByAnother: 0, refLeft: /** @type {string[]} */ ([]), refWrong: /** @type {string[]} */ ([]) };
+const ROWS = { people: 0, oldAfterAFreeName: /** @type {string[]} */ ([]), oldInAReference: /** @type {string[]} */ ([]), doubled: /** @type {string[]} */ ([]), backByteForByte: 0, backNot: /** @type {string[]} */ ([]), agreedLeaves: 0, refsAtNarration: 0, refFollowed: 0, refLeftHeldByAnother: 0, refLeft: /** @type {string[]} */ ([]), refWrong: /** @type {string[]} */ ([]) };
 /** @type {Record<string, Record<string, number>>} */ const SHARED = {};
 /** @type {Record<string, string[]>} */ const OTHERS = {};
 
@@ -128,6 +131,13 @@ async function corpus(plan) {
       /** one act's rows @param {string} act @param {any} before the record before the act */
       const check = (act, before) => {
         const rec = record(); const cp = copy(); const rm = new Map(leaves(rec)); const cm = new Map(leaves(cp));
+        // (5) K12-S17: EVERY leaf of the copy and its daily life: the person's original full name or its stripped possessive
+        for (const [q, t] of leaves(aiAll())) {
+          const old = t.includes(name) || t.includes(`${base} ${m[2]}'s`);
+          if (old && act.includes('free name at once')) ROWS.oldAfterAFreeName.push(`${plan} ${seed} ${name}: ${gen(q)} "${t.slice(0, 120)}"`);
+          if (old && !act.includes('put back') && NAME_REFERENCE.test(gen(q).replace(/^\.aiSettlement/, ''))) ROWS.oldInAReference.push(`${act} ${seed} ${name}: ${gen(q)} "${t}"`);
+          if (/\(([^()]+)\) \(\1\)/.test(t)) ROWS.doubled.push(`${act} ${seed} ${name}: ${gen(q)} "${t.slice(0, 120)}"`);
+        }
         const card = rec.npcs[i].name; const old = before.npcs[i].name;
         for (const q of refs) {
           if (cm.get(q) === card) { if (old !== card) ROWS.refFollowed += 1; continue; }
@@ -172,6 +182,11 @@ describe('K12-S14: THE BAR ON COPIES THE SERVER\'s OWN PASSES BUILT', () => {
     expect(ROWS.agreedLeaves, 'the leaves whose words the narration kept (anti-vacuity for (2))').toBeGreaterThan(10_000);
     expect(ROWS.refWrong, 'a name-reference leaf that did not follow, the old name his alone').toEqual([]);
     expect(ROWS.refLeft, 'left where an entity the rename leaves in place held the old name').toEqual(LEFT_HELD_BY_ANOTHER);
+  });
+  it('(5) K12-S17, every leaf of the copy and its daily life: after a free name no leaf carries the old full name or its stripped possessive; after any act no NAME REFERENCE does (a two-party `who` included); no bracket doubled anywhere', () => {
+    expect(ROWS.oldAfterAFreeName, 'after a free name').toEqual([]);
+    expect(ROWS.oldInAReference, 'in a name reference, after the free name, the drop, the drop then a free name').toEqual([]);
+    expect(ROWS.doubled, 'a doubled bracket').toEqual([]);
   });
   it('(4) the put-back: the copy the server built comes back byte for byte for 262 of 263 (the record\'s figure; the one is L2, V dp-city-143)', () => {
     expect(ROWS.backNot, 'not byte for byte').toEqual(['V dp-city-143 Rong Xu (the lady)']);
