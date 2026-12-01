@@ -549,3 +549,10 @@ finding outside the leak; pull request #74.
   **POINT 130, SEC-BUILD** (`prompts/START-SEC-BUILD.txt`, Opus high, on the line; the particulars by message only): one
   migration for four doors with red-first PGlite tests, the standing check corrected, one edge function's two rules; then
   its own reader. IN THE RELEASE (CUT-1).
+- 22:06 UTC on 2026-12-01: SEC-BUILD is session_019yED1QmSAgtpncExhDmKNi (`lane/sec-build-130-2026-12-01`, seated 22:01 UTC; the particulars
+  sent by message at 22:02). The owner was given the fourth-ranked item's two files (the full pack's steps 6 and 8) and the
+  warning that the pack's step 10 cannot be relied on.
+- 22:06 UTC on 2026-12-01: **SIGNED 129-S1 (SEED-CUT, vetoable):** retiring `/world/` moves two anti-vacuity floors of the phone chrome
+  census by one each (routes the router declares 36 to 35; routes that resolve a page 29 to 28), in U5's commit with the
+  reason on the line; the `/world` row leaves by the census's own stale-row arm; nothing else may move; the floors shown
+  still to bite. SEED-4 reached the seat (a late delivery, not a loss).
