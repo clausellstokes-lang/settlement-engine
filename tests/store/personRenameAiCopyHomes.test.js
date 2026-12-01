@@ -234,6 +234,29 @@ describe('K12-S14: the copy\'s NAME REFERENCES (the server\'s `connectionsMap[].
   });
 });
 
+describe('K12-S14: where ANOTHER entity held the person\'s exact old name, the copy\'s name reference is left as it stood (each kind)', () => {
+  /** @type {Array<[string, (rec: any) => void]>} */
+  const KINDS = [
+    ['a service', (rec) => { rec.availableServices.equipment = [...rec.availableServices.equipment, { name: 'Gregor Weber', desc: 'Weaving.', institution: 'Shepherd collective' }]; }],
+    ['a power (its label)', (rec) => { rec.powerStructure.factions = [...rec.powerStructure.factions, { faction: 'Gregor Weber', power: 1 }]; }],
+    ['a quarter', (rec) => { rec.spatialLayout = { ...(rec.spatialLayout || {}), quarters: [...(rec.spatialLayout?.quarters || []), { name: 'Gregor Weber' }] }; }],
+    ['the town', (rec) => { rec.name = 'Gregor Weber'; }],
+    ['another person', (rec) => { rec.npcs = [...rec.npcs, { ...clone(rec.npcs.find((/** @type {any} */ n) => n.name === 'Gregor Weber')), id: 'npc_second_gregor' }]; }],
+  ];
+  for (const [kind, plant] of KINDS) {
+    it(`C dp-thorp-109: ${kind} also named "Gregor Weber": the reference is left as it stood; the card follows`, async () => {
+      const rec = clone(born.thorp109); plant(rec);
+      const c0 = clone(rec);
+      REFINEMENT_PASSES.connectionsMap.apply(c0, { items: [{ from: 'Gregor Weber', to: 'Florentin Schneider', via: '', nature: 'owes money to' }] });
+      open(rec, c0);
+      await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
+      const c = copy();
+      expect(c.connectionsMap[0].from, 'left as it stood').toBe('Gregor Weber');
+      expect(c.npcs[idx(rec, 'Gregor Weber')].name, 'the card follows').toBe(NEW);
+    });
+  }
+});
+
 describe('the id tokens (`⟦entity:<id>|Name⟧`): the person\'s moves BY ID, another entity\'s never', () => {
   it('C dp-town-2, the copy\'s thesis links the factor and the brewer: the drop, a free name, then the put-back move the factor\'s token by id; the brewer\'s token and the pronoun token stay; the plain prose follows the record\'s no-id rule', async () => {
     const FACTOR = 'Masao Deng (the warehouse factor)'; const BREWER = 'Masao Deng (the brewer)';
