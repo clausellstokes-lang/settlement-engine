@@ -1,8 +1,8 @@
-# CULTURE-TITLES 3: STATE at 18:32 UTC on 2026-12-01 (`date -u`). Rulings 127-23 to 127-27 (RULINGS-127.md, verbatim)
+# CULTURE-TITLES 3: STATE at 19:16 UTC on 2026-12-01 (`date -u`). THE TIP IS BUILT; the lighting census is its last commit
 
-Seat: CULTURE-TITLES 3 (Opus, high), fourteenth chair (session_019yED1NvWK6am5kNmc2radA). Start message:
-`docs/chair/2026-12-01/fourteenth/prompts/START-CULTURE-TITLES-3.txt` on `lane/chair-2026-11-08`. READER 127's FINAL 2 is in
-(127-25); the ONE tip answers 127-23 to 127-27.
+Seat: CULTURE-TITLES 3 (Opus, high), fourteenth chair (session_019yED1NvWK6am5kNmc2radA). Rulings 127-23 to 127-28 answered
+(RULINGS-127.md verbatim to 127-26; 127-27 and 127-28 in TIP-127.md's last section). The tip's record: TIP-127.md, the last
+section, one row an item. After the census: ONE `TIP? 127 <sha>` to the chair. Next for any seat: READER 127's delta and four shards.
 
 ## DONE AND PUSHED (CONFIRMED = executed)
 - (e) `input on supplyShipments` CURED (0ddfe23de): sovereign.js read a RegExp match's `.input`; now `.test`. CONFIRMED by the walker's measure.
@@ -21,14 +21,14 @@ Seat: CULTURE-TITLES 3 (Opus, high), fourteenth chair (session_019yED1NvWK6am5kN
   manifest's key name). `engine-generate` runs the prebuilt `_shared/engineBundle.js` (pre-127 code until the owner's rebuild).
 - Records: RULINGS-127.md 127-19 to 127-26 (42ce1774a); the TIP's false writerReach row corrected (0f30511572); F3/F4 (381b3384b).
 
-## RUNNING (background, one chain)
-Births C+V on the new tip; the ARCH arm (u12-births ARCH=1) on the tip and on 1ef21e695; then READER 127's page harness and
-surfaces harness over the 8 holders' towns (127-27 (2)).
+## MEASURED AT THE TIP (CONFIRMED, executed; the figures in TIP-127.md)
+Births vs 1ef21e695: the 8 villages, 29 leaves; vs the line 1,115 / 43 with a name / 8 by the office word / 0 else. ARCH arm
+0 of 53,609. One office word on every surface for all 8 holders. writerReach: 0 identities differ. tests/lint: the line's own
+and the census. First paint +1,226 raw (SIGNED 127-28; +226 BYTES OWED).
 
 ## NEXT
-1. The births and ARCH diffs; 127-27 (2) counted; (e) re-measured against the line, sent to the chair if anything remains.
-2. tests/lint whole; the typechecks; first paint from fresh builds; the four test files; the lighting census LAST.
-3. TIP-127.md's new last section; ONE `TIP? 127 <sha>`.
+1. The lighting census by its own door, LAST (the new test file officeOneWord127).
+2. ONE `TIP? 127 <sha>`.
 
 ---
 
