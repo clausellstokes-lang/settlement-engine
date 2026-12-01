@@ -460,3 +460,19 @@ share veil's bar (V-BAR, the import stays whole: "A"); the seed shown to no one 
   shape; the veto text corrected. **THE STOP RULE, pre-committed:** one more printed-word rule found by the next reader and
   the mint-into-`role` design is dropped: `role` returns to the base word and her form is derived at print through one door
   from her stored title.
+
+## THE CHECK-IN AT 21:06 UTC on 2026-12-01 (three-hourly)
+| lane | state |
+|---|---|
+| THE LINE | 08bbea4e7, unmoved: nothing has landed today |
+| LEAK | pull request #76 ready, green, mergeable, NOT MERGED; master still db832c892; with the owner |
+| 124d | `TIP? 124d` 4b14c3c7b answers K12-S14 only (K12-S16); K12-S15 owed in the same tip; then a delta reader and four shards |
+| 124e | built by its own STATE, waiting for 124d's landing |
+| 127 | 1a9fa6b12 DOES NOT STAND (FINAL 3); 127-29, 127-30, 127-31 with the builder; the stop rule set; then a fourth reading and four shards |
+| 128 | 0ec4cf5fe DOES NOT STAND (FINAL); 128-S7, 128-S8 with the builder; one tip owed; then a delta reader and four shards |
+| SEED | measured (SEED-2); a builder waits on the owner's word ("patch" for production, or with the line) |
+SEATS ACTIVE: PERSON-RENAME 3, CULTURE-TITLES 3, PAGE-TRUTH 3 (building); POWER-CASCADE 2 (waiting). DONE TODAY: sixteen
+shards, READER 128, READER 127's second and third seats, READER 124d, SEED-MEASURE.
+WITH THE OWNER: #76's merge and production steps; "patch" for the seed; the repository's visibility; the user's data
+export and the help wording (seed); the arrival scenes' voice; the frozen card's sentence; the cut of the line; the
+finding outside the leak; pull request #74.
