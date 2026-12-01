@@ -390,3 +390,12 @@ share veil's bar (V-BAR, the import stays whole: "A"); the seed shown to no one 
   crisis head, sovereignOf 0 of 53,609; one office word for the 8 on seven surfaces; the pulse's site named
   (`rulingPower.js`); no role matcher in the edge code; first paint +1,226 / +509 / +572 (127-28); the lighting census last.
   PASSED to a fresh READER 127, third seat (`prompts/START-READER-127-3.txt`, Opus max) and four Sonnet shards LAND127D.
+- 20:13 UTC on 2026-12-01: READER 127's third seat is session_019yED1S6VASUNeNvkZH7i7w; shards LAND127D 1 to 4: session_019yED1PkiDc7vSfNLTCVU1K,
+  session_019yED1SZzsj9y6GvZc3kkEt, session_019yED1SmCaGGvQae5e3f3Nu, session_019yED1NJa5BKHckpS2bqNbj (seated 19:24).
+- 20:13 UTC on 2026-12-01: **THE SHARDS LAND127D ON 1a9fa6b12 ARE ALL IN: 12, 4, 27, 18 = 61; by name the line's 60 all present, 0 gone, 1
+  NEW** (LAND127C's five are gone): `tests/generators/people/representatives.test.js` > "one card per face house… soak
+  1,000's first 200": "soak1k-122 npc_parish_church: expected 'Elder Priestess' to be 'Elder Priest'". **RULING 127-29,
+  sent to CULTURE-TITLES 3 at 20:14:** the cause first: is the comparison of a representative's `role` with the house's
+  office word only the test's, or a `src` rule's (then it goes through the office key door, red first: 127-27's condition
+  1); the test moves only by its meaning, its diff to the chair first; why the builder's slice missed it; "8" is C and V's
+  count (the soak holds a woman holder outside them). The builder holds its tip for READER 127's FINAL 3.
