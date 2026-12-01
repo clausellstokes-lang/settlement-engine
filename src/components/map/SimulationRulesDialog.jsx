@@ -17,6 +17,7 @@ import { useDialogFocusTrap } from '../primitives/useDialogFocusTrap.js';
 import DisclosureHeader from './SimulationRulesDisclosure.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { realmNameOf } from '../../domain/display/realmName.js';
 
 /*
  * Dialog v2 (Phase 5.5 CL-0, design §11): preset-picker-prominent, then the
@@ -382,7 +383,7 @@ function SimulationRulesDialogContent({ campaign, onClose }) {
               title="Simulation rules"
               subtitle={(
                 <span>
-                  {campaign?.name || 'Campaign'}
+                  {realmNameOf(campaign, 'Campaign')}
                   <span style={{ margin: '0 0.4em', color: MUTED }}>·</span>
                   {activePreset?.label || 'Custom'}
                 </span>

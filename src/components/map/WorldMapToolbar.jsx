@@ -32,6 +32,7 @@ import { ModeSwitch } from './ModeSwitch.jsx';
 import { IconButton } from './IconButton.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { realmNameOf } from '../../domain/display/realmName.js';
 
 const AutoSaveChip = lazy(() => import('./AutoSaveChip.jsx'));
 // Vision V-H (R-21): the visible session undo history — lazy overlay reading the
@@ -421,7 +422,7 @@ function WorldMapToolbarImpl({
                   <option key={c.id} value={c.id}>
                     {/* Self-describing "deployed map" cue (P2): a lone middot read
                         as a typo; the word names the causal state instead. */}
-                    {c.name}{c.mapState ? ' (mapped)' : ''}
+                    {realmNameOf(c)}{c.mapState ? ' (mapped)' : ''}
                     {c.settlementIds?.length ? ` (${c.settlementIds.length})` : ''}
                   </option>
                 ))}

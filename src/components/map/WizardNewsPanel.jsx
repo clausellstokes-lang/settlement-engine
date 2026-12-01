@@ -20,6 +20,7 @@ import { severityBand } from './heraldFilter.js';
 import { BORDER, BORDER2, BODY, CARD, CARD_ALT, FS, GOLD, GOLD_BG, GREEN, INK, MUTED, RED, SECOND, sans, swatch } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { realmNameOf } from '../../domain/display/realmName.js';
 
 function scopeLabel(scope) {
   if (scope === 'realm') return 'Realm';
@@ -475,7 +476,7 @@ export default function WizardNewsPanel({ campaign }) {
             fontSize: chromeFontSize(FS.xs, mobile),
             fontWeight: 700,
           }}>
-            <span>{campaign.name}</span>
+            <span>{realmNameOf(campaign)}</span>
             <span>{tickCalendarDetailLabel(summary.feed.currentTick)}</span>
             <span>{total} update{total === 1 ? '' : 's'}</span>
           </div>

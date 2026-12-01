@@ -39,6 +39,7 @@ import Button from '../primitives/Button.jsx';
 import { slugify } from '../../kernel/slugify.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { realmNameOf } from '../../domain/display/realmName.js';
 
 const selectStyle = (mobile) => ({ fontSize: chromeFontSize(FS.micro, mobile), color: swatch.inkMag2, background: swatch['#FAF8F4'], border: `1px solid ${swatch['#EDE3CC']}`, padding: '3px 5px', maxWidth: '100%' });
 /** A filesystem-safe slug from a campaign name (the export-filename idiom, kernel primitive). */
@@ -68,7 +69,7 @@ export default function TimelapsePanel({ campaign, nameFor }) {
     const clip = serializeTimelapseClip(track);
     const { downloadBlob } = await import('../../lib/downloadBlob.js');
     const blob = new Blob([JSON.stringify(clip, null, 2)], { type: 'application/json' });
-    downloadBlob(blob, `timelapse-${clipSlug(campaign?.name)}.json`);
+    downloadBlob(blob, `timelapse-${clipSlug(realmNameOf(campaign))}.json`);
   };
 
   // Mounting activates the timelapse at the latest tick; unmounting RESTORES the

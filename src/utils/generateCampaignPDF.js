@@ -35,6 +35,7 @@ import { sanitizeJsPdfText as s } from './jsPdfText.js';
 // THE EMBEDDED FACE. Without it this painter draws with standard-14 Helvetica,
 // which cannot print 41 of the names the product's own pools ship.
 import { BOOK_FAMILY, registerBookFont } from './jsPdfBookFont.js';
+import { realmNameOf } from '../domain/display/realmName.js';
 
 /** duration_band vocabulary (taxonomy §Banding): lt_5s · 5_15s · 15_60s · 1_5m · 5_30m · gt_30m */
 // Exported for generateWorldBook, which reports the same campaign-scope completion
@@ -155,7 +156,7 @@ function buildCover(d, campaign, settlements, generatedLabel) {
   d.text('CAMPAIGN DOSSIER', centerX, titleY, { align: 'center' });
 
   d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(28); st(d, INK);
-  const titleLines = wrap(d, campaign.name || 'Untitled Campaign', CW - 20, 28);
+  const titleLines = wrap(d, realmNameOf(campaign, 'Untitled Campaign'), CW - 20, 28);
   let ty = titleY + 16;
   for (const line of titleLines.slice(0, 3)) {
     d.text(line, centerX, ty, { align: 'center' });
@@ -909,26 +910,26 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
   // Page 2+: index
   doc.addPage();
   pageN++;
-  const r1 = buildIndex(doc, campaign.name, settlements, pageN);
+  const r1 = buildIndex(doc, realmNameOf(campaign), settlements, pageN);
   pageN = r1.pageN;
 
   // Page 3+: map
   if (settlements.length > 0) {
     doc.addPage();
     pageN++;
-    const r2 = buildMap(doc, campaign.name, settlements, pageN);
+    const r2 = buildMap(doc, realmNameOf(campaign), settlements, pageN);
     pageN = r2.pageN;
   }
 
   // Cross-settlement NPC connections
   if (settlements.length > 0) {
-    const r3 = buildNPCConnections(doc, campaign.name, settlements, pageN);
+    const r3 = buildNPCConnections(doc, realmNameOf(campaign), settlements, pageN);
     pageN = r3.pageN;
   }
 
   // Per-settlement digest
   if (settlements.length > 0) {
-    const r4 = buildDigest(doc, campaign.name, settlements, pageN);
+    const r4 = buildDigest(doc, realmNameOf(campaign), settlements, pageN);
     pageN = r4.pageN;
   }
 
@@ -937,7 +938,7 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
   // The faith seam rides with it: a locked export collects no pantheon and no
   // deity-named arc, so a deity-only realm degrades to no chapter at all.
   {
-    const rlw = buildLivingWorld(doc, campaign.name, campaign, settlements, pageN, opts.faithUnlocked);
+    const rlw = buildLivingWorld(doc, realmNameOf(campaign), campaign, settlements, pageN, opts.faithUnlocked);
     pageN = rlw.pageN;
   }
 
@@ -947,7 +948,7 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
   // flags (no-useless-assignment). `pageN` is still threaded IN — every chapter
   // needs to know which page it starts on.
   if (settlements.length > 1) {
-    buildNetworkAppendix(doc, campaign.name, settlements, pageN);
+    buildNetworkAppendix(doc, realmNameOf(campaign), settlements, pageN);
   }
 
   // ── FOOTERS: ONE WRITER, ONE PASS, AFTER THE DOCUMENT IS COMPLETE ──────────
@@ -969,7 +970,7 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
   const totalPages = doc.getNumberOfPages();
   for (let p = 2; p <= totalPages; p++) {
     doc.setPage(p);
-    footer(doc, campaign.name, p, totalPages);
+    footer(doc, realmNameOf(campaign), p, totalPages);
   }
 
   // Filename. Through the ONE slugify primitive rather than a hand-inlined builder
@@ -987,7 +988,7 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
   // trailing '-' and the file downloads as `campaign-…-cliffs-.pdf`. The re-trim is
   // therefore this caller's business, exactly as it is in generateSettlementPDF.js
   // and generateWorldBook.js.
-  const slug = slugify(campaign.name, {
+  const slug = slugify(realmNameOf(campaign), {
     max: 40, empty: 'campaign', fallback: 'campaign',
   }).replace(/-+$/, '') || 'campaign';
 

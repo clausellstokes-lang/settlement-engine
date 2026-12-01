@@ -17,6 +17,7 @@ import { GOLD, INK, BODY, BORDER_STRONG, CARD, RED, RED_BG, FS, SP, sans, swatch
 import DeleteConfirmation from '../DeleteConfirmation';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { realmNameOf } from '../../domain/display/realmName.js';
 
 /**
  * Layout wrapper that is a no-op on desktop and a wrapping flex row on mobile.
@@ -132,7 +133,7 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
                         fontWeight: 400,
                       }}
                     >
-                      {c.name}
+                      {realmNameOf(c)}
                     </Button>
                   ))}
                 </div>

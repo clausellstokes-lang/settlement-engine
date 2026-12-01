@@ -11,6 +11,7 @@
  * PURE, lazy-only (rides the panel chunk) — zero eager bytes. It reads only the already-eager
  * route/store scope values passed in; it opens no network, holds no state.
  */
+import { realmNameOf } from '../display/realmName.js';
 
 /** The anchor scopes, matching the pages the Surveyor rides. */
 export const ANCHOR_SCOPES = Object.freeze(['settlement', 'realm', 'chronicle', 'map', 'none']);
@@ -50,7 +51,7 @@ export function deriveAnchor({
 } = {}) {
   const week = Number.isFinite(tick) ? tick : null;
   const weekSuffix = week != null ? ` · Week ${week}` : '';
-  const realmName = (activeCampaign && activeCampaign.name) || 'the realm';
+  const realmName = realmNameOf(activeCampaign, 'the realm');
 
   // map SELECTION wins on the map view (the picked settlement is the obvious subject)
   if (REALM_VIEWS.has(view) && selectedSettlementId) {

@@ -14,6 +14,7 @@
  * @returns {{ exportingMap: boolean, handleExportMap: () => Promise<void> }}
  */
 import { useCallback, useState } from 'react';
+import { realmNameOf } from '../domain/display/realmName.js';
 
 export function useRealmMapExport(deps = {}) {
   const { bridgeRef, activeCampaign, showToast } = deps;
@@ -25,7 +26,7 @@ export function useRealmMapExport(deps = {}) {
     setExportingMap(true);
     try {
       const { downloadRealmMapPng } = await import('../lib/realmMapExport.js');
-      const out = await downloadRealmMapPng({ bridge, name: activeCampaign?.name || 'realm' });
+      const out = await downloadRealmMapPng({ bridge, name: realmNameOf(activeCampaign, 'realm') });
       if (!out) showToast?.('error', 'Could not export the map. Please try again.');
     } catch (err) {
       showToast?.('error', err?.message || 'Could not export the map.');

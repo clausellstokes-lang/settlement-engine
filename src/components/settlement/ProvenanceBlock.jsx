@@ -17,6 +17,7 @@ import { FS, swatch, EMPTY_VALUE } from '../theme.js';
 import Card from '../primitives/Card.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { realmNameOf } from '../../domain/display/realmName.js';
 
 /**
  * @param {Object} props
@@ -42,7 +43,7 @@ export default function ProvenanceBlock({ save }) {
   const campaignName = useStore((s) => {
     const saveId = save?.id;
     if (saveId == null || typeof s.getCampaignForSettlement !== 'function') return null;
-    return s.getCampaignForSettlement(saveId)?.name || null;
+    return realmNameOf(s.getCampaignForSettlement(saveId)) || null;
   });
 
   return (

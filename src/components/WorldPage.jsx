@@ -22,6 +22,7 @@ import { useStore } from '../store/index.js';
 import { INSTANT_WORLD_ABSENT, engineServiceBuild } from '../lib/engineAbsentPaths.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
+import { realmNameOf } from '../domain/display/realmName.js';
 
 const REALM_LABEL = { small: 'Small realm', medium: 'Medium realm', large: 'Large realm' };
 const TONE_LABEL = { quiet_local: 'Quiet', realistic_regional: 'Realistic', dramatic_campaign: 'Dramatic' };
@@ -148,7 +149,7 @@ function ReadyView({ world, decoded, shareUrl, copied, onCopy, onNavigate }) {
   return (
     <>
       <Panel>
-        <h1 style={titleStyle}>{world.campaign?.name || 'A rebuilt realm'}</h1>
+        <h1 style={titleStyle}>{realmNameOf(world.campaign, 'A rebuilt realm')}</h1>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '6px 0 14px' }}>
           <Chip>{REALM_LABEL[plan.realmSize] || plan.realmSize || 'Realm'}</Chip>
           <Chip>{TONE_LABEL[plan.tonePresetId] || plan.tonePresetId || 'Realistic'}</Chip>
