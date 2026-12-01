@@ -12,7 +12,7 @@ M = [
  ('M14-b followed whether or not the old name was his alone', [(FR, REF, "    reference: (path) => PERSON_COPY_NAME_REFERENCES.has(path),")]),
  ('M14-c `via` not in the list', [(FR, LIST, "export const PERSON_COPY_NAME_REFERENCES = Object.freeze(new Set(['connectionsMap[].from', 'connectionsMap[].to', 'frictionPoints[].who']));")]),
  ('M14-d `who` not in the list', [(FR, LIST, "export const PERSON_COPY_NAME_REFERENCES = Object.freeze(new Set(['connectionsMap[].from', 'connectionsMap[].to', 'connectionsMap[].via']));")]),
- ('M14-e another PERSON of the exact name not counted (twins)', [(PR, "  if (people.filter((n) => n === from).length !== 1) return false;", "  if (!people.includes(from)) return false;")]),
+ ('M14-e another PERSON of the exact name counted as a holder (twins block: 2a3def61b\'s rule)', [(PR, "  if (!people.includes(from)) return false;", "  if (people.filter((n) => n === from).length !== 1) return false;")]),
  ('M14-f the services not counted', [(PR, "  return ![...otherNamesOf({ ...rec, npcs: [] }), ...services, text(rec.name)].includes(from);", "  return ![...otherNamesOf({ ...rec, npcs: [] }), text(rec.name)].includes(from);")]),
  ('M14-g the town not counted', [(PR, "  return ![...otherNamesOf({ ...rec, npcs: [] }), ...services, text(rec.name)].includes(from);", "  return ![...otherNamesOf({ ...rec, npcs: [] }), ...services].includes(from);")]),
  ('M14-h powers, houses and quarters not counted', [(PR, "  return ![...otherNamesOf({ ...rec, npcs: [] }), ...services, text(rec.name)].includes(from);", "  return ![...services, text(rec.name)].includes(from);")]),

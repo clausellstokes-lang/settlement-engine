@@ -14,8 +14,9 @@
  * THE BAR, on the 263 bracketed people, for each act (a free name at once; the bracket dropped; the drop then a free name; the
  * put-back), through the REAL store, from a fresh open:
  *   (1) every name-reference leaf that held the person's exact name at narration holds the person's name as the record's card
- *       does, wherever the old name was the person's ALONE in the record before the act (no other person, power, institution,
- *       service, quarter or the town held it); where another held it, the leaf is left as it stood, and those are counted;
+ *       does, wherever no entity the rename leaves in place held the old name in the record before the act (no power,
+ *       institution, service, quarter nor the town; another person of the exact name is renamed with him by the record's join,
+ *       L2); where one held it, the leaf is left as it stood, and those are counted;
  *   (2) every leaf the copy shares with the record says what the record says (the mark and the id tokens taken out);
  *   (3) no other entity's name moved in the copy.
  */
@@ -96,9 +97,9 @@ function open(rec, ai) {
 const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
 const record = () => clone(S().settlement);
 const copy = () => clone(S().savedSettlements.find((/** @type {any} */ e) => e.id === SAVE)?.aiData?.aiSettlement ?? null);
-/** the names other entities hold in a record (people but one, powers, institutions, services, quarters, the town) @param {any} rec @param {number} self */
-const othersHold = (rec, self) => new Set([
-  ...(rec.npcs || []).filter((/** @type {any} */ _n, /** @type {number} */ j) => j !== self).map((/** @type {any} */ n) => n?.name),
+/** the names the rename leaves where they are, held by other entities (powers, institutions, services, quarters, the town; another person
+ * of the exact name is renamed with him by the record's join, L2) @param {any} rec @param {number} _self */
+const othersHold = (rec, _self) => new Set([
   ...(rec.powerStructure?.factions || []).flatMap((/** @type {any} */ f) => [f?.name, f?.faction]),
   ...(rec.institutions || []).map((/** @type {any} */ x) => x?.name),
   ...Object.values(rec.availableServices || {}).flatMap((/** @type {any} */ l) => (Array.isArray(l) ? l.map((x) => x?.name) : [])),
@@ -152,12 +153,12 @@ async function corpus(plan) {
 describe('K12-S14: THE BAR ON COPIES THE SERVER\'s OWN PASSES BUILT', () => {
   it('plan C: every bracketed person, four acts each', async () => { await corpus('C'); }, 1_800_000);
   it('plan V: every bracketed person, four acts each', async () => { await corpus('V'); }, 1_800_000);
-  it('(1) every name-reference leaf that named the person names him as the record\'s card does, where the old name was his alone', () => {
+  it('(1) every name-reference leaf that named the person names him as the record\'s card does, where no entity the rename leaves in place held the old name', () => {
     expect(ROWS.people, 'the 263 (anti-vacuity: both corpora ran)').toBe(263);
     expect(ROWS.refsAtNarration, 'the name-reference leaves that named the person at narration (anti-vacuity; the passes hand the model the first six to eight people)').toBe(62);
     expect(ROWS.agreedLeaves, 'the leaves whose words the narration kept (anti-vacuity for (2))').toBeGreaterThan(10_000);
     expect(ROWS.refWrong, 'a name-reference leaf that did not follow, the old name his alone').toEqual([]);
-    expect(ROWS.refLeft, 'left where another entity held the old name (the put-back of a twin\'s bracket: L2, the ids point)').toEqual(LEFT_HELD_BY_ANOTHER);
+    expect(ROWS.refLeft, 'left where an entity the rename leaves in place held the old name').toEqual(LEFT_HELD_BY_ANOTHER);
   });
   it('(2) every leaf the copy shares with the record says what the record says (the mark and the id tokens out), after each act', () => {
     expect(SHARED).toEqual({});
@@ -168,12 +169,8 @@ describe('K12-S14: THE BAR ON COPIES THE SERVER\'s OWN PASSES BUILT', () => {
 });
 
 /**
- * The measured remainder of (1) (the cure's run, ended 19:12 UTC on 2026-12-01): each a leaf whose old name another entity also held.
- * V dp-city-143 holds the plain "Rong Xu" beside "Rong Xu (the lady)"; once her bracket is dropped, "Rong Xu" is two people's,
- * so her reference cannot say whom it means after the put-back or a later free name (L2, the ids point: the record's join by name
- * moves BOTH cards there).
+ * The measured remainder of (1): none. (The cure of 2a3def61b left V dp-city-143's two leaves, "Rong Xu", where the plain Rong Xu
+ * held the exact name too; the record's join by name renames BOTH cards there (L2), so every holder of the old name takes the new
+ * one and the reference follows, as on the line: K12-S14's line column, PERSON-RENAME 3's call of 2026-12-01.)
  */
-const LEFT_HELD_BY_ANOTHER = [
-  'V dp-city-143 V B then put back Rong Xu (the lady): .connectionsMap[].from "Rong Xu"',
-  'V dp-city-143 V C dropped, then a free name Rong Xu (the lady): .connectionsMap[].from "Rong Xu"',
-];
+const LEFT_HELD_BY_ANOTHER = /** @type {string[]} */ ([]);

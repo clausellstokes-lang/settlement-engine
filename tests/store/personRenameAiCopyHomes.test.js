@@ -241,7 +241,6 @@ describe('K12-S14: where ANOTHER entity held the person\'s exact old name, the c
     ['a power (its label)', (rec) => { rec.powerStructure.factions = [...rec.powerStructure.factions, { faction: 'Gregor Weber', power: 1 }]; }],
     ['a quarter', (rec) => { rec.spatialLayout = { ...(rec.spatialLayout || {}), quarters: [...(rec.spatialLayout?.quarters || []), { name: 'Gregor Weber' }] }; }],
     ['the town', (rec) => { rec.name = 'Gregor Weber'; }],
-    ['another person', (rec) => { rec.npcs = [...rec.npcs, { ...clone(rec.npcs.find((/** @type {any} */ n) => n.name === 'Gregor Weber')), id: 'npc_second_gregor' }]; }],
   ];
   for (const [kind, plant] of KINDS) {
     it(`C dp-thorp-109: ${kind} also named "Gregor Weber": the reference is left as it stood; the card follows`, async () => {
@@ -255,6 +254,15 @@ describe('K12-S14: where ANOTHER entity held the person\'s exact old name, the c
       expect(c.npcs[idx(rec, 'Gregor Weber')].name, 'the card follows').toBe(NEW);
     });
   }
+  it('C dp-thorp-109: ANOTHER PERSON of the exact name (two "Gregor Weber"): the record\'s join by name renames both cards (L2), so every holder of the old name takes the new one, and the reference follows them, as on the line', async () => {
+    const rec = clone(born.thorp109); rec.npcs = [...rec.npcs, { ...clone(rec.npcs.find((/** @type {any} */ n) => n.name === 'Gregor Weber')), id: 'npc_second_gregor' }];
+    const c0 = clone(rec);
+    REFINEMENT_PASSES.connectionsMap.apply(c0, { items: [{ from: 'Gregor Weber', to: 'Florentin Schneider', via: '', nature: 'owes money to' }] });
+    open(rec, c0);
+    await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
+    expect(record().npcs.filter((/** @type {any} */ n) => n.name === NEW).length, 'the premise: the record renames both (L2)').toBe(2);
+    expect(copy().connectionsMap[0].from, 'the reference follows every holder of the old name').toBe(NEW);
+  });
 });
 
 describe('the id tokens (`⟦entity:<id>|Name⟧`): the person\'s moves BY ID, another entity\'s never', () => {

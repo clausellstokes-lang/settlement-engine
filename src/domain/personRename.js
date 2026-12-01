@@ -59,11 +59,14 @@ export function personNamesBefore(record, copy, oldName, newName) {
 }
 
 /**
- * IS THE OLD NAME THE PERSON's ALONE? (K12-S14, the fourteenth chair's ruling of 18:52 UTC on 2026-12-01.) A leaf meant to hold
- * exactly an entity's name (a name reference of the AI copy: `factionRename.js :: PERSON_COPY_NAME_REFERENCES`) says whom it means
- * only where that exact name was held by the person and by NO other entity in the record as it stood before the rename: no other
- * person, power (its name or its label), institution, service, quarter, nor the town. Where another held it, the leaf cannot say
- * whom it means, and it is left as it stood (probe 22's outcome: another entity's own name never moves).
+ * DOES EVERY HOLDER OF THE OLD NAME TAKE THE NEW ONE? (K12-S14, the fourteenth chair's ruling of 18:52 UTC on 2026-12-01.) A leaf
+ * meant to hold exactly an entity's name (a name reference of the AI copy: `factionRename.js :: PERSON_COPY_NAME_REFERENCES`) follows
+ * the person only where, in the record as it stood before the rename, that exact name was held by the person and by NO entity the
+ * rename leaves in place: no power (its name or its label), institution, service, quarter, nor the town. Where one held it, the leaf
+ * cannot say whom it means, and it is left as it stood (probe 22's outcome: another entity's own name never moves). Another PERSON
+ * of the exact name is no such holder: the record's own join by name renames every person of that name with him (L2), so the
+ * reference names them all after the act as before it, as on the line (PERSON-RENAME 3's call on the ruling's line column: its
+ * item 2 and its item 3 differed on V dp-city-143's two leaves, and the line's outcome there is the record's).
  * @param {unknown} record the record before the rename (`personNamesBefore`) @param {string} oldName
  * @returns {boolean}
  */
@@ -72,7 +75,7 @@ export function personHoldsNameAlone(record, oldName) {
   if (!from || !record || typeof record !== 'object') return false;
   const rec = /** @type {Parameters<typeof otherNamesOf>[0] & { name?: unknown, availableServices?: unknown }} */ (record);
   const people = Array.isArray(rec.npcs) ? rec.npcs.map((n) => text(n?.name)) : [];
-  if (people.filter((n) => n === from).length !== 1) return false;
+  if (!people.includes(from)) return false;
   const services = rec.availableServices && typeof rec.availableServices === 'object'
     ? Object.values(rec.availableServices).flatMap((l) => (Array.isArray(l) ? l.map((x) => text(x?.name)) : [])) : [];
   return ![...otherNamesOf({ ...rec, npcs: [] }), ...services, text(rec.name)].includes(from);

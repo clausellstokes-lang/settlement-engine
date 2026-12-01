@@ -1448,8 +1448,8 @@ export function applyNpcRenameToSettlement(settlement, oldName, newName, namesFr
  * its target and the record's names before the rename as its shields (`personRename.js :: personNamesBefore`): the card and every
  * key home by equality, the person's goals keyed by id, the edges by their own ids, each no-id home by the no-id rule, exactly as
  * the record. What the record does not hold (the copy's own prose) takes the record's no-id rule (`sentence`), every leaf that IS
- * the old name excepted (a name: only its own home moves it), unless it stands in one of the copy's NAME REFERENCES and the old
- * name was the person's alone (K12-S14: `reference`). The narrative server's id tokens (`⟦entity:<id>|Name⟧`) say by id
+ * the old name excepted (a name: only its own home moves it), unless it stands in one of the copy's NAME REFERENCES and no entity
+ * the rename leaves in place held the old name (K12-S14: `reference`). The narrative server's id tokens (`⟦entity:<id>|Name⟧`) say by id
  * whom they mean: the person's takes the rule of a text keyed to the person (`keyed`), another entity's never moves.
  * `narrativeMutations.js :: applyPersonRenameToAiData` applies it and keeps no rule of its own.
  * @param {unknown} record the town's record (after the rename, or before it) @param {unknown} copy the AI copy before the rename
@@ -1467,7 +1467,7 @@ export function personAiCopyPass(record, copy, oldName, newName) {
     sentence: withLaterMentions(personNameRewrite(namesFrom, oldName, newName), namesFrom, oldName, newName),
     keyed: personNameRewrite(namesFrom, oldName, newName, true), // a text that says by id whom it means, as the record's edge (K12-S6)
     ids,
-    // K12-S14: a NAME REFERENCE of the copy that IS the old name follows, where the old name was the person's alone
+    // K12-S14: a NAME REFERENCE of the copy that IS the old name follows, where no entity the rename leaves in place held it
     reference: personHoldsNameAlone(namesFrom, oldName) ? (path) => PERSON_COPY_NAME_REFERENCES.has(path) : () => false,
   };
 }
