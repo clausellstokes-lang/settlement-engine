@@ -476,3 +476,33 @@ shards, READER 128, READER 127's second and third seats, READER 124d, SEED-MEASU
 WITH THE OWNER: #76's merge and production steps; "patch" for the seed; the repository's visibility; the user's data
 export and the help wording (seed); the arrival scenes' voice; the frozen card's sentence; the cut of the line; the
 finding outside the leak; pull request #74.
+- 21:11 UTC on 2026-12-01: **THE OWNER (in the chair's chat, verbatim): "To these I defer to your judgement: Whether to cut the line as I
+  recommended. Smaller ones: whether a user's data export may drop the seed, the seed help wording, the arrival scenes'
+  voice, and the frozen card's sentence. The finding outside the leak, which I still know nothing about."** NOT deferred,
+  still his: #76's merge and production steps; "patch" for the seed; the repository's visibility; pull request #74.
+  **DECISION CUT-1 (the chair, on his deferral; it REPLACES his order of 03:33 UTC on 2026-11-29; vetoable):** THE LINE IS
+  CUT. IN THIS RELEASE, in landing order: 128, 127, 124d, 124e; point 129 (the seed's cut, SEED-1 and SEED-2); the merge of
+  master once #76 is in it (the line's migrations 204 to 211 renumbered 205 to 212, its own copy of the cure at 213) or the
+  cure at the line's own head if it is not; THE CLOSE; ONE COLD READ OF 20 on the composed tip AS THE RELEASE'S ACCEPTANCE
+  (judged by V-BAR and the good-enough bars; only a page worse than production's, or a page that contradicts itself, stops
+  the release; every other find is queued); his signings and vetoes; his merge and deploy. AFTER THE DEPLOY, in this order:
+  THE IDS first; point 125 (range); the share veil's in-bar list (V-BAR); then the rest of the prerelease list and points
+  48 to 52. REASONS: "before the release" has grown faster than it lands since 2026-11-28 (the twelfth chair's own words);
+  a line added to a pool re-deals no saved town (range costs nothing after); THE IDS COST NO MIGRATION LATER: read by the
+  chair in `IDS-DESIGN.md` (`lane/ids-design-2026-11-29`): an old town's ids are minted at the owner's load and stored at
+  his next save, and production's saved towns have none today, so the mechanism is needed whenever the ids land (read, not
+  executed); the veil's allow-list rebuild is outside his bar of today. THE RISK NAMED: the line already carries part of
+  the veil (migrations 206 to 210): the acceptance read says whether what is there is coherent by itself.
+  **DECISIONS SEED-3:** a user's own export files drop the seed (the account import already discards it); the Bounty
+  sentence becomes "Tell us what you were looking at, and send it from the feedback button inside that town." (no promise
+  about a reference nobody verified); the realm's hint as the measure proposes; `docs/CREATOR_KIT.md`'s paste-a-seed promise
+  goes (the sentence to the chair first); the determinism lines on the landing, About and roadmap pages are NOT touched
+  (words to his users were never the chair's) and are listed for him. The seed's cut is BUILT ON THE LINE NOW as point 129
+  (`prompts/START-SEED-CUT.txt`), cherry-pickable onto master: if he says "patch", the same commits go to a production
+  branch with a reader; if he does not, it ships with the line.
+  **THE ARRIVAL SCENES STAY IN THE SECOND PERSON** (a read-aloud block; the walker lists the pool). **THE FROZEN CARD'S
+  SENTENCE is the builder's draft** (128-S8).
+  **THE FINDING OUTSIDE THE LEAK (decision SEC-1):** the chair cannot judge what it has not seen, so it is RE-FOUND: an
+  independent security reader on production's tree and on the leak cure's (`prompts/START-SECURITY-READ.txt`, Opus max),
+  reading and executing locally only, no request to anything hosted, every finding by message only (rule 13). The owner
+  can end the search in one line by pasting what the other account's chair told him at 13:52 UTC on 2026-11-30.
