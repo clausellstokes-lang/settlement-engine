@@ -18,6 +18,16 @@
  *   - OWED: a party-placing line outside this unit, the twelfth chair's scope (ii) of 2026-11-30, INBOX point 128b.
  *     SHRINK-ONLY: a new party-placing line reds; an OWED line that is gone reds until its row is struck.
  * THE MUTANT: any of U1's fourteen lines put back (say "The players arrive as this decision is being forced.") reds it.
+ *
+ * THE SECOND-PERSON ARRIVAL FAMILY, SEEN AND NOT CURED (READER 128's finding 4; the chair's ruling 128-S7 F4, 2026-12-01).
+ * The read-aloud arrival lines address the reader as "you" ("Come to {settlement} by the road and you come in by a gate,
+ * where someone sees you come."): they print on the owner's AND the players' page (519 of 1,800 towns, the reader's count).
+ * They are NOT reworded in 128: a designed read-aloud block whose subject IS the arrival; its voice is the owner's to choose
+ * (the chair put the question to him). PARTY_RE never saw them ("your group" alone). So the OWED list also names each POOL of
+ * the family with the COUNT of its second-person spans (SECOND_PERSON_RE), exact: a new line of the voice reds, a cured one
+ * reds until its row is lowered. LIMITS: a second-person line OUTSIDE these three pools is not seen (the "How they deal"
+ * manner lines, "Makes you welcome…", are a card's manner, not an arrival, and are not counted); a pool row counts spans,
+ * not towns.
  * @enforcement-walker
  */
 import { describe, expect, it } from 'vitest';
@@ -156,6 +166,48 @@ const OWED = [
   ["src/data/narrativeData.js", "The gates of ${r} are closed. There are people on the walls. This is not the relaxed watch of a settlement going about its day. These are people watching the treeline. A face shows at the grille of the small side gate, sees your group, and is gone."],
   ["src/domain/hookEscalation.js", "Direct intervention by the players."],
 ];
+
+/** The reader addressed in the second person: the voice of the arrival family. */
+const SECOND_PERSON_RE = /\b(?:you|your|yours|yourself|yourselves)\b/i;
+/** The source lines of a module with its comments skipped, as partyLines reads them. */
+const codeLines = (src) => {
+  const out = []; let inBlock = false;
+  for (const line of src.split('\n')) {
+    const t = line.trim();
+    if (inBlock) { if (t.includes('*/')) inBlock = false; continue; }
+    if (t.startsWith('/*')) { if (!t.includes('*/')) inBlock = true; continue; }
+    if (t.startsWith('*') || t.startsWith('//')) continue;
+    out.push(line);
+  }
+  return out;
+};
+/** One export's source, from `export const NAME =` to the next top-level export. */
+const exportBlock = (rel, name) => {
+  const src = readFileSync(join(ROOT, rel), 'utf8');
+  const at = src.indexOf(`export const ${name} =`);
+  if (at < 0) throw new Error(`${rel}: no export ${name}`);
+  const end = src.indexOf('\nexport ', at + 1);
+  return src.slice(at, end < 0 ? undefined : end);
+};
+const secondPersonSpans = (src) => codeLines(src).flatMap(spansOf).filter((span) => SECOND_PERSON_RE.test(span)).length;
+/** OWED POOLS (the chair's 128-S7 F4): [pool, how it is counted, the count]. One row a pool; the count exact (see the header). */
+const OWED_POOLS = [
+  ["src/data/narrativeData.js :: ARRIVAL_SCENES", () => secondPersonSpans(exportBlock('src/data/narrativeData.js', 'ARRIVAL_SCENES')), 30],
+  ["src/data/arrivalProse.js (every pool of the module)", () => secondPersonSpans(readFileSync(join(ROOT, 'src/data/arrivalProse.js'), 'utf8')), 42],
+  ["src/data/dossierStateProse/*.generated.js, the rows of angle 'visitor'", () => Object.values(STATE_LEAVES)
+    .flatMap((blocks) => Object.values(blocks || {})).flatMap((block) => Object.values(block?.pools || {})).flat()
+    .filter((row) => row?.angle === 'visitor' && SECOND_PERSON_RE.test(String(row.text || ''))).length, 72],
+];
+
+describe('POINT 128 (128-S7 F4): the second-person arrival family is SEEN, pool by pool, and owed', () => {
+  it('each pool\'s count of second-person spans is its OWED row, exactly (a new line reds; a cured one lowers its row)', () => {
+    expect(OWED_POOLS.map(([pool, count]) => [pool, count()])).toEqual(OWED_POOLS.map(([pool, , n]) => [pool, n]));
+  });
+  it('the instrument is live: the reader\'s own examples are counted (never vacuous)', () => {
+    expect(OWED_POOLS.every(([, , n]) => n > 0)).toBe(true);
+    expect(SECOND_PERSON_RE.test(vidOf(STATE_LEAVES.defense?.['DS-DEF-5']?.pools?.['FIXTURE: gates'], 3, 'defense DS-DEF-5 FIXTURE: gates'))).toBe(true);
+  });
+});
 
 describe('POINT 128 U1: no line of the town places the party', () => {
   const found = partyLines();
