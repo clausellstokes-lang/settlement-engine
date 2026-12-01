@@ -1,3 +1,41 @@
+# CULTURE-TITLES 3: STATE at 17:41 UTC on 2026-12-01 (`date -u`). RULING 127-23: the five LAND127C reds on 1ef21e695
+
+Seat: CULTURE-TITLES 3 (Opus, high), fourteenth chair (session_019yED1NvWK6am5kNmc2radA). Start message:
+`docs/chair/2026-12-01/fourteenth/prompts/START-CULTURE-TITLES-3.txt` on `lane/chair-2026-11-08`. The tip is HELD until the
+chair forwards READER 127's FINAL 2 (its findings are answered in the same tip).
+
+## THE FIVE (CONFIRMED = executed)
+- **(a) seatWordsOnce N6:** the row is r2r-village-3 (V dials), holder Galina Davydov, role "Elder Priest", stored title "the
+  priestess". RENDERED, line 08bbea4e7: "Connection: Elder Priest Galina Davydov, the priest"; tip: "Connection: Elder
+  Priestess Galina Davydov, the priestess" (CONFIRMED). The row opens on the office held in her form (127-21), printed once.
+  ASKED the chair (about 17:39 UTC) to rule N6's move (the office held, or its signed woman's form where her STORED title holds it).
+  NOT MOVED until the chair rules.
+- **(b) presumedThings stale row:** CURED by the door (`--shrink`), its own commit 9cf6db08f; walker 43/43 green (CONFIRMED).
+  Named: the `clergy` word does not see "priestess".
+- **(c)/(d) presumptionClasses:** the "new line" is a mis-scanned span of CODE (governanceNarrative.js lines 663-739/740,
+  between two comment backticks; class word "garrison" x2 in pre-127 comments); 127-18's door edit sits inside it, so the banked
+  row 8fa89dc0e712482f re-hashes to 557f43187b373379 (the diff is exactly that hunk; CONFIRMED). ASKED the chair: out by
+  `--shrink`, in by hand one to one. NOT MOVED.
+- **(e) writerReach:** two identities differed live/frozen (CONFIRMED by the walker's own measure()). `input on supplyShipments`
+  CURED (0ddfe23de: sovereign.js read a RegExp match's `.input`; now `.test`). `gender on npcs`: the line's own read of an
+  untabled face's gender MOVED from cardDoor/seatKeeper/patronage (N) into holderTitleForms.js :: honorificSexOf (R); the same
+  six surfaces; campaign-pdf, web-transitive, world-book N -> R. ASKED the chair: the register by `--write`. `--write` measured
+  (cohort 1365 -> 1365, 0 folded) and NOT kept.
+
+## RUNNING
+- Births C 900 + V 900 on the tip, 1ef21e695 and the line (READER 127's own births pipeline, rebuilt in scratch from
+  `lane/reader-127-2026-11-30` tools: bundle.mjs, births.jsx, births-run.mjs, diffbirths2.mjs).
+
+## NEXT
+1. The chair's rulings on (a), (c)/(d), (e); then each by its door / the test moved, red-first where it applies.
+2. READER 127's FINAL 2 (forwarded by the chair): its findings in the same tip.
+3. At the tip: births vs the line and vs 1ef21e695; the four test files; `tests/lint` whole; typechecks; first paint; the lighting
+   census LAST; TIP-127.md's new last section; ONE `TIP? 127 <sha>`.
+
+---
+
+# (CULTURE-TITLES 2's STATE, kept below as written)
+
 # CULTURE-TITLES 2: STATE at 18:59 UTC on 2026-11-30 (`date -u`). 127-16/17/18 PUSHED (cc71a3d83); the TIP record's last section is the ONE TIP
 
 Every ruling, verbatim: RULINGS-127.md (beside this file).
