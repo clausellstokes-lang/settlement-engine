@@ -113,3 +113,15 @@ THE LINE'S OWN 60 REDS, the baseline every shard run is compared with by name: t
   reader's FINAL and the four LAND128 shards are in, so that one tip answers everything: this arm moved by its meaning (no
   seeded week for a DM's rite), EVERY reader of a tradition's `window` swept for a null it cannot take (a crash in a src
   reader is a product fault, not a test's), HBF-101 corrected. The reader goes on.
+- 16:38 UTC on 2026-12-01: **124e-7 (a), THE MEASURE (POWER-CASCADE 2, executed on every 3rd birth of C and V, 600 towns, the copy built three
+  ways: the client's template, the server's narration passes run for real, progression): ACCEPTED. RULING 124e-8.** The AI
+  copy carries the record's ids and keyed targets in every home the power cascade touches (keyed-home leaves equal 40,945 of
+  40,945 on C and 39,086 of 39,086 on V; roster and card ids 300 of 300 each; ledger leaves differing 0). The plan as the
+  seat states it: the copy's pass is `applyFactionRenameToSettlement(copy, old, new, the record's opts)`; every other copy
+  leaf that differs from the record's at the same path takes the record's prose rule; a leaf equal to the record's is left
+  as the record leaves it. NAMED for the TIP: a copy narrated before a later structural edit; a partial first-run copy.
+  **THE ENTITY TOKENS MOVE (124e-8):** a power's token id is derived from its NAME, so after any rename the token no longer
+  resolves (the line too). A token whose id is `factionIdFromName(old)` takes the new id and the new display name as one
+  keyed move, record and copy alike; red first: every token that resolved before resolves to the same power after; the
+  rename back byte for byte; where another power of the town derives the same id (F6's shared name) the token is left alone,
+  counted and named for the ids point. Reason: an id that still spells the born name is the old name on a page that hides it.
