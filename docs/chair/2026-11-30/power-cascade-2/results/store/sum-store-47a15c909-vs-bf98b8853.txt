@@ -1,0 +1,10 @@
+u1-store-sample-tip-47a15c909.jsonl.gz {"renames":28354,"recordWrongBuilderShapes":0,"recordBack":5748,"copyNotFollowing":1150,"copyMovedRecordNot":11728,"copyBackNotByte":9385,"dailyBackNot":4199,"aiColl":45,"powersNotFollowing":115}
+    F2 C:dp-thorp-0 Elder Council -> the Elder Council: 1
+    F2 C:dp-thorp-0 Elder Council -> The: 25
+    F2 C:dp-thorp-0 Elder Council -> Zhong Wu: 3
+    F2 C:dp-thorp-0 Elder Council -> Subsistence farming: 4
+u1store-tip.jsonl {"renames":28354,"recordWrongBuilderShapes":0,"recordBack":5463,"copyNotFollowing":0,"copyMovedRecordNot":0,"copyBackNotByte":5463,"dailyBackNot":4199,"aiColl":45,"powersNotFollowing":0}
+    F2 C:dp-thorp-0 Elder Council -> The: 3
+    F2 C:dp-thorp-16 Elder Council -> The: 3
+    F2 C:dp-thorp-32 Elder Council -> The: 3
+    F2 C:dp-thorp-48 Elder Council -> The: 2

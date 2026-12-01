@@ -83,3 +83,57 @@ record). Base: the line `lane/join-2026-11-14` at 08bbea4e7 (it has not moved si
 
 ## PROCESS NOTE (the chair's rule of 14:42)
 One docs-only commit (40e3c095f) was made while a push of 39c9d1a62 was in flight; the push carried only its own ref. No other.
+
+## RULING 124e-7, BUILT BY POWER-CASCADE 2 (the fourteenth chair; this section supersedes 124e-2 and 124e-6 as built above)
+
+For an independent reader. Every figure is a run's (CONFIRMED) unless marked. Records under
+`docs/chair/2026-11-30/power-cascade-2/` (`results/`, `tools/` as `.txt`). The judged tip was 47a15c909 (READER 124e: DOES NOT
+STAND); this seat started at e2227ae3a (four draft commits on it). Base for every comparison: the line 08bbea4e7.
+
+### What was kept of the draft
+| draft commit | kept | why |
+|---|---|---|
+| 4bc27ce06 (red), 423f40ee8 (cure) | whole | a text that IS the old name takes the new name whole, as typed: 124e-7 states the same outcome (F1, F2); its test `powerRenameNameWhole` renders the Power tab from the copy |
+| 647141530, e2227ae3a | as tools | probes only |
+
+### One row an item
+| item | red first | cure | mutants | outcome (CONFIRMED) |
+|---|---|---|---|---|
+| (a) MEASURE (sent first) | — | — | — | the copy carries the record's keyed homes: 40,945 / 39,086 of 40,945 / 39,086 leaves equal (C / V, every 3rd birth; the template, the server's narration and its progression, each built by the product's own code); ids 600 of 600; named: a copy narrated before a later structural edit, a partial first-run copy, the entity tokens (`results/a-measure-*`) |
+| (a) the copy a second target (F1, F2) | 5b813b064 (2 of 3); the token case on 546eff3c1 | c51ec445c (+ 4013cf540, bf98b8853 cases) | 9 of 9 (`results/mutants-a.jsonl`; a2 after case (c2)) | the copy takes `applyFactionRenameToSettlement` on its own keys with the record's options; only its OWN prose (a leaf unlike the record's at the same place, or the record's absent) takes the record's prose rule; ledger homes the cascade's alone; the power's own id token moves to the new name's id (VETOABLE: the chair's word on the measure's item 3 was not received before this was built) |
+| (b) a neighbour only by keys (F3) | ce67ba153 (2 of 2) | daa545465 | b1-b3 killed | a neighbour's copy takes `applyFactionRenameToPartner` only; both lanes name the host |
+| (c) the tension keyed (F7) | 4448579c2 (2 of 4) | 83aa23b24 | c1-c4 killed | the tension follows only inside the edge's own end titles (the only way a power enters a tie's line, `data/npcData.js` interpolates names only). RE-STATED by the ruling: the U2 case (a) and the totality fixture's tension now print an end's title; the planted prose line without one stays (asserted) |
+| (d) M5, M8, M12 | (mutants red) | 546eff3c1 (tests; the library call built by `cosmeticRenameOf`) | M5, M8, M12, M12b, M12c killed (`results/mutants-bcd.jsonl`) | held |
+| (e) F6 possessive | — | NAMED | — | 7 of 6,678 neutral renames, 7 leaves, all V "Council of Syndics" ("The Zyx Quorum' hold on Wuzhen"); the line's own (the record there equals the line's) |
+| (e) F6 party roster "The Q" | (draft 4bc27ce06) | (draft 423f40ee8) | — | CURED: 4 corpus rosters ("The Highborn Circle") take the typed name whole on the neutral rename |
+| (e) F6 one id for two cards; the old name inside another's | — | NAMED for the ids point | — | the line's own: a name another power still holds gives two cards one id (the reader: 80 of 80 plants, a quote lost 28 / 30 base); "<P> Watch" rewritten with P (38 of 80 plants, both trees) |
+| (e) F4 | — | NAMED in the limits | — | 124e-4 as amended: under `foreignSeatEnabled` the pulse's occupation lift removes a row; a DM-added power after it re-deals once (the reader: 46 tip / 23 base of 120 plants) |
+
+### READER 124e's F-rows, before (47a15c909, the reader's runs) and after (this branch)
+| row | before | after | run |
+|---|---|---|---|
+| F1 the copy's names not the record's | 1,150 of 28,354 store renames (115 powers born with "The") | 0 | the reader's store probe, its 662 C births, 17 shapes, at bf98b8853 (`results/store/`) |
+| the copy moving what the record does not | 11,728 renames | 0 | same |
+| F2 the copy's back failing where the record's comes back | 3,637 (135 the "Military/Guard" class) | 0 | same |
+| F3 a neighbour's prose moved by name | 2 of 2 planted | 0 of 2 (the link follows) | the reader's neighbour probe |
+| F5 M5, M8, M12 | survive | killed | mutants |
+| F6 party roster | "The Q" | the typed name | U1 at scale |
+| F7 person-name backs newly failing | 1,204 | 0 (the line's 5,134, leaf for leaf) | U1 at scale, 111,321 renames |
+
+### U1 at scale, the record (the reader's probe, every power of C and V, 16 shapes; tree 5b813b064, the cascade of the tip)
+The builder's four shapes: wrong 0; back byte for byte but 84, all V, all "Military/Guard" (the line's own, same or fewer
+leaves). Neutral "Zyx Quorum": back 6,678 of 6,678; forward equal to the line but 5 (4 party rosters, ruled; V dp-city-32's
+tension following the head's title, ruled). Named, the line's prose rule: "the P" typed and back keeps the "the" the forward
+wrote, 1 record leaf (V dp-city-32's role) and, in copy-only prose, the same class (the reader's planted daily line, equal to
+47a15c909's rename for rename); a power renamed to another power's name and back touches one more leaf on V dp-city-32 (4
+renames; the collision is the line's own). `results/u1/cmp-u1dom-tip-vs-{line,47a15c909}.txt`.
+
+### Gates before the merge (the definitive figures are re-taken after 124d lands)
+| gate | result |
+|---|---|
+| tests/lint whole at bf98b8853 | 5 files / 6 tests red: the line's three (4 tests, the assertion blocks identical to the line's, 90 lines, `results/lint-three-reds-*`) + negativeAssertionAnchor (cured 77c7fba76) + the lighting census (by its door, last) |
+| typecheck:ratchet, typecheck:domain:strict, lint | exit 0 in every lane push's hook |
+
+### Not checked
+The whole suite (the chair's shards). A live AI narration (the copies here are built by the product's code over refinements
+that rewrite every string). The narrated page after a structural edit that reorders the copy's roster (the reader's PLAUSIBLE).
