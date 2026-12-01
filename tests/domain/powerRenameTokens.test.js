@@ -58,6 +58,15 @@ describe('(ii) the rename back is byte for byte', () => {
   });
 });
 
+describe('(ii) a power born with its article, matched inside a sentence ("the Independent Bloc")', () => {
+  test('"The Independent Bloc" renamed "Zyx Quorum": the token says "the Zyx Quorum" (the prose rule\'s article form); back byte for byte', () => {
+    const born = town(['The Independent Bloc'], `Ask ${tok('faction.the_independent_bloc', 'the Independent Bloc')} first.`);
+    const there = renameCopy(clone(born), 'The Independent Bloc', 'Zyx Quorum');
+    expect(there.thesis).toBe(`Ask ${tok('faction.zyx_quorum', 'the Zyx Quorum')} first.`);
+    expect(renameCopy(there, 'Zyx Quorum', 'The Independent Bloc').thesis).toBe(born.thesis);
+  });
+});
+
 describe('(iii) a shared id is never moved onto another power', () => {
   test('another power derives the OLD name\'s id ("Elder-Council"): the token stays as it stood', () => {
     const text = `${tok('faction.elder_council', 'Elder Council')} rules.`;

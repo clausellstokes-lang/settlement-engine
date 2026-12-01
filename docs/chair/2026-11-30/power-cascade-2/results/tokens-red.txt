@@ -11,3 +11,9 @@
 47:Expected: "⟦entity:faction.elder_council|Elder Council⟧ and ⟦entity:faction.merchant_guilds|Merchant Guilds⟧."
 48:Received: "⟦entity:faction.merchant_guilds|Merchant Guilds⟧ and ⟦entity:faction.merchant_guilds|Merchant Guilds⟧."
 62:      Tests  3 failed | 1 passed (4)
+124e-8 (3) (ii) the back, red first on 24d4cf6ca: a token whose shown text is the article form inside a sentence ('the Independent Bloc'), found by the 600-birth count (C 81, V 85 renames not back), Tue Dec  1 18:06:45 UTC 2026
+8:⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+10: FAIL  tests/domain/powerRenameTokens.test.js > (ii) a power born with its article, matched inside a sentence ("the Independent Bloc") > "The Independent Bloc" renamed "Zyx Quorum": the token says "the Zyx Quorum" (the prose rule's artic
+13:Expected: "Ask ⟦entity:faction.zyx_quorum|the Zyx Quorum⟧ first."
+14:Received: "Ask ⟦entity:faction.zyx_quorum|Zyx Quorum⟧ first."
+28:      Tests  1 failed | 4 passed (5)
