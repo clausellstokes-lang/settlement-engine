@@ -1,0 +1,531 @@
+{
+ "ticks": 26,
+ "towns": 15,
+ "perTick": [
+  {
+   "t": 0,
+   "same": true,
+   "A": {
+    "worldState": "425caa42d572ed4a",
+    "updates": "d615fe1e08678d02",
+    "selected": "ff9f13e95de9b217",
+    "auto": "175304c21c5a1144",
+    "news": "b009336e1efcb5ca",
+    "saves": "bb6d0e183c856889"
+   },
+   "B": {
+    "worldState": "425caa42d572ed4a",
+    "updates": "d615fe1e08678d02",
+    "selected": "ff9f13e95de9b217",
+    "auto": "175304c21c5a1144",
+    "news": "b009336e1efcb5ca",
+    "saves": "bb6d0e183c856889"
+   }
+  },
+  {
+   "t": 1,
+   "same": true,
+   "A": {
+    "worldState": "ae4214f484410bec",
+    "updates": "bb6583ecc24f88de",
+    "selected": "53acae5b66d4d4f1",
+    "auto": "65977b0290efe0f2",
+    "news": "cdaca9b2cf90dac9",
+    "saves": "e15ae5fcfeeddd82"
+   },
+   "B": {
+    "worldState": "ae4214f484410bec",
+    "updates": "bb6583ecc24f88de",
+    "selected": "53acae5b66d4d4f1",
+    "auto": "65977b0290efe0f2",
+    "news": "cdaca9b2cf90dac9",
+    "saves": "e15ae5fcfeeddd82"
+   }
+  },
+  {
+   "t": 2,
+   "same": true,
+   "A": {
+    "worldState": "e94a39a66f00272f",
+    "updates": "b7f2911019369ed1",
+    "selected": "b5100f63149bcaad",
+    "auto": "c65b413ac535fc6d",
+    "news": "4420de02e355747c",
+    "saves": "87d2006ac4f1d4ec"
+   },
+   "B": {
+    "worldState": "e94a39a66f00272f",
+    "updates": "b7f2911019369ed1",
+    "selected": "b5100f63149bcaad",
+    "auto": "c65b413ac535fc6d",
+    "news": "4420de02e355747c",
+    "saves": "87d2006ac4f1d4ec"
+   }
+  },
+  {
+   "t": 3,
+   "same": true,
+   "A": {
+    "worldState": "66f909a2017295af",
+    "updates": "67bc9c963188f08b",
+    "selected": "0cc9f4be40d9ea95",
+    "auto": "7378038d2c1089b1",
+    "news": "73fc6ebaa5717012",
+    "saves": "e5fa3fcec6f1209e"
+   },
+   "B": {
+    "worldState": "66f909a2017295af",
+    "updates": "67bc9c963188f08b",
+    "selected": "0cc9f4be40d9ea95",
+    "auto": "7378038d2c1089b1",
+    "news": "73fc6ebaa5717012",
+    "saves": "e5fa3fcec6f1209e"
+   }
+  },
+  {
+   "t": 4,
+   "same": true,
+   "A": {
+    "worldState": "cad7927da1f6c3f7",
+    "updates": "04d80fa1c3892dbf",
+    "selected": "7deba344e9881399",
+    "auto": "77247ce089beda75",
+    "news": "20b00e04c3e5f95b",
+    "saves": "802052f85844081a"
+   },
+   "B": {
+    "worldState": "cad7927da1f6c3f7",
+    "updates": "04d80fa1c3892dbf",
+    "selected": "7deba344e9881399",
+    "auto": "77247ce089beda75",
+    "news": "20b00e04c3e5f95b",
+    "saves": "802052f85844081a"
+   }
+  },
+  {
+   "t": 5,
+   "same": true,
+   "A": {
+    "worldState": "d6ce8309053f517b",
+    "updates": "eb7f68b1c0e62fd0",
+    "selected": "74ee11214b6e755a",
+    "auto": "ff7c94555369f950",
+    "news": "0e7157bbc0b3e448",
+    "saves": "3ad1c90a1f75ba3f"
+   },
+   "B": {
+    "worldState": "d6ce8309053f517b",
+    "updates": "eb7f68b1c0e62fd0",
+    "selected": "74ee11214b6e755a",
+    "auto": "ff7c94555369f950",
+    "news": "0e7157bbc0b3e448",
+    "saves": "3ad1c90a1f75ba3f"
+   }
+  },
+  {
+   "t": 6,
+   "same": true,
+   "A": {
+    "worldState": "265034f95d2621bc",
+    "updates": "765e2930c0ad9926",
+    "selected": "f1202d30cb8a5962",
+    "auto": "91bd14ad37089315",
+    "news": "803dc00abf2dc892",
+    "saves": "299228ccc6d1dc8c"
+   },
+   "B": {
+    "worldState": "265034f95d2621bc",
+    "updates": "765e2930c0ad9926",
+    "selected": "f1202d30cb8a5962",
+    "auto": "91bd14ad37089315",
+    "news": "803dc00abf2dc892",
+    "saves": "299228ccc6d1dc8c"
+   }
+  },
+  {
+   "t": 7,
+   "same": true,
+   "A": {
+    "worldState": "ebd174628357eaf6",
+    "updates": "b8ebddb1da03c323",
+    "selected": "b2f44180610df195",
+    "auto": "f89c0460b70ef266",
+    "news": "caca03293eb4181d",
+    "saves": "ea5ca46248779465"
+   },
+   "B": {
+    "worldState": "ebd174628357eaf6",
+    "updates": "b8ebddb1da03c323",
+    "selected": "b2f44180610df195",
+    "auto": "f89c0460b70ef266",
+    "news": "caca03293eb4181d",
+    "saves": "ea5ca46248779465"
+   }
+  },
+  {
+   "t": 8,
+   "same": true,
+   "A": {
+    "worldState": "be7403ec4c04382c",
+    "updates": "425a8a26126f9199",
+    "selected": "4dc4177f73fc8ebc",
+    "auto": "9e12286332fe3789",
+    "news": "c32cf7a151cf5781",
+    "saves": "ce02df2d807abe8c"
+   },
+   "B": {
+    "worldState": "be7403ec4c04382c",
+    "updates": "425a8a26126f9199",
+    "selected": "4dc4177f73fc8ebc",
+    "auto": "9e12286332fe3789",
+    "news": "c32cf7a151cf5781",
+    "saves": "ce02df2d807abe8c"
+   }
+  },
+  {
+   "t": 9,
+   "same": true,
+   "A": {
+    "worldState": "40e9ac328f73756b",
+    "updates": "0ea4488f65040790",
+    "selected": "7c4ed1da841b10c0",
+    "auto": "53dcb70d90d73480",
+    "news": "c093095076b6bbc7",
+    "saves": "59099f84df613a19"
+   },
+   "B": {
+    "worldState": "40e9ac328f73756b",
+    "updates": "0ea4488f65040790",
+    "selected": "7c4ed1da841b10c0",
+    "auto": "53dcb70d90d73480",
+    "news": "c093095076b6bbc7",
+    "saves": "59099f84df613a19"
+   }
+  },
+  {
+   "t": 10,
+   "same": true,
+   "A": {
+    "worldState": "9f626e251ed76f36",
+    "updates": "028f228581accfe6",
+    "selected": "d883d2c419403ad0",
+    "auto": "eb80f8ae17ae331b",
+    "news": "8a21792ccf741dd8",
+    "saves": "54e40996a5b0b30e"
+   },
+   "B": {
+    "worldState": "9f626e251ed76f36",
+    "updates": "028f228581accfe6",
+    "selected": "d883d2c419403ad0",
+    "auto": "eb80f8ae17ae331b",
+    "news": "8a21792ccf741dd8",
+    "saves": "54e40996a5b0b30e"
+   }
+  },
+  {
+   "t": 11,
+   "same": true,
+   "A": {
+    "worldState": "d78c6d7156d84381",
+    "updates": "cd0825c514f503c4",
+    "selected": "83721573e5d27965",
+    "auto": "aa4e770cddb53ab3",
+    "news": "f507447182677edc",
+    "saves": "e4eac4eb33d5e485"
+   },
+   "B": {
+    "worldState": "d78c6d7156d84381",
+    "updates": "cd0825c514f503c4",
+    "selected": "83721573e5d27965",
+    "auto": "aa4e770cddb53ab3",
+    "news": "f507447182677edc",
+    "saves": "e4eac4eb33d5e485"
+   }
+  },
+  {
+   "t": 12,
+   "same": true,
+   "A": {
+    "worldState": "2c4b968a2093dc81",
+    "updates": "7a8c22d5eadb01e3",
+    "selected": "8e2fcda6d44141be",
+    "auto": "b903e94a84efae5b",
+    "news": "e9605f8e486848ab",
+    "saves": "e5f5ea460a58c8aa"
+   },
+   "B": {
+    "worldState": "2c4b968a2093dc81",
+    "updates": "7a8c22d5eadb01e3",
+    "selected": "8e2fcda6d44141be",
+    "auto": "b903e94a84efae5b",
+    "news": "e9605f8e486848ab",
+    "saves": "e5f5ea460a58c8aa"
+   }
+  },
+  {
+   "t": 13,
+   "same": true,
+   "A": {
+    "worldState": "b10a04f3f9ba7148",
+    "updates": "39fe377445c03bce",
+    "selected": "ce442078aeff38a7",
+    "auto": "7d5cea917df3e9d2",
+    "news": "c734cfe00d70d973",
+    "saves": "57c3be0ded93a985"
+   },
+   "B": {
+    "worldState": "b10a04f3f9ba7148",
+    "updates": "39fe377445c03bce",
+    "selected": "ce442078aeff38a7",
+    "auto": "7d5cea917df3e9d2",
+    "news": "c734cfe00d70d973",
+    "saves": "57c3be0ded93a985"
+   }
+  },
+  {
+   "t": 14,
+   "same": true,
+   "A": {
+    "worldState": "4714532625a1362d",
+    "updates": "7171e4505b92939d",
+    "selected": "02f6effb265d5d58",
+    "auto": "97154eb60a785c0f",
+    "news": "8b89cb5eb86f9c63",
+    "saves": "bcae7d88897ee208"
+   },
+   "B": {
+    "worldState": "4714532625a1362d",
+    "updates": "7171e4505b92939d",
+    "selected": "02f6effb265d5d58",
+    "auto": "97154eb60a785c0f",
+    "news": "8b89cb5eb86f9c63",
+    "saves": "bcae7d88897ee208"
+   }
+  },
+  {
+   "t": 15,
+   "same": true,
+   "A": {
+    "worldState": "8a979e855c3817bd",
+    "updates": "5155c3852192e4e5",
+    "selected": "c0c97e43c811cc31",
+    "auto": "259d07c8f18b7e97",
+    "news": "eeeb9abc4a87661d",
+    "saves": "3354288ef873d5ef"
+   },
+   "B": {
+    "worldState": "8a979e855c3817bd",
+    "updates": "5155c3852192e4e5",
+    "selected": "c0c97e43c811cc31",
+    "auto": "259d07c8f18b7e97",
+    "news": "eeeb9abc4a87661d",
+    "saves": "3354288ef873d5ef"
+   }
+  },
+  {
+   "t": 16,
+   "same": true,
+   "A": {
+    "worldState": "b18eb5d7ce8db19e",
+    "updates": "926907feafd47880",
+    "selected": "a2f594be87aa537d",
+    "auto": "c6af67361ac13aba",
+    "news": "4e5bebcdb5231afb",
+    "saves": "d93c6babcc5cfdba"
+   },
+   "B": {
+    "worldState": "b18eb5d7ce8db19e",
+    "updates": "926907feafd47880",
+    "selected": "a2f594be87aa537d",
+    "auto": "c6af67361ac13aba",
+    "news": "4e5bebcdb5231afb",
+    "saves": "d93c6babcc5cfdba"
+   }
+  },
+  {
+   "t": 17,
+   "same": true,
+   "A": {
+    "worldState": "14b3916b39293463",
+    "updates": "2ce17a077c4bcdbb",
+    "selected": "9070c844b3857c03",
+    "auto": "fb93a6184a288604",
+    "news": "9fe039914048be11",
+    "saves": "36007e6532479023"
+   },
+   "B": {
+    "worldState": "14b3916b39293463",
+    "updates": "2ce17a077c4bcdbb",
+    "selected": "9070c844b3857c03",
+    "auto": "fb93a6184a288604",
+    "news": "9fe039914048be11",
+    "saves": "36007e6532479023"
+   }
+  },
+  {
+   "t": 18,
+   "same": true,
+   "A": {
+    "worldState": "8f74400a94329ffe",
+    "updates": "71c5e054afb85e61",
+    "selected": "11162cc36199db17",
+    "auto": "9f907983025a9533",
+    "news": "f236f21de845bf14",
+    "saves": "8205443a54fd8b40"
+   },
+   "B": {
+    "worldState": "8f74400a94329ffe",
+    "updates": "71c5e054afb85e61",
+    "selected": "11162cc36199db17",
+    "auto": "9f907983025a9533",
+    "news": "f236f21de845bf14",
+    "saves": "8205443a54fd8b40"
+   }
+  },
+  {
+   "t": 19,
+   "same": true,
+   "A": {
+    "worldState": "41f0b4eb079d69e9",
+    "updates": "55705eddcd67a4e7",
+    "selected": "3c21d6b58f7b59a1",
+    "auto": "2783f7e9061e3576",
+    "news": "afe413c8ff401d09",
+    "saves": "b43e56098d2e2cc1"
+   },
+   "B": {
+    "worldState": "41f0b4eb079d69e9",
+    "updates": "55705eddcd67a4e7",
+    "selected": "3c21d6b58f7b59a1",
+    "auto": "2783f7e9061e3576",
+    "news": "afe413c8ff401d09",
+    "saves": "b43e56098d2e2cc1"
+   }
+  },
+  {
+   "t": 20,
+   "same": true,
+   "A": {
+    "worldState": "de07d5f674bd4dd2",
+    "updates": "a1c31b528b18c415",
+    "selected": "8325135a54cd5e9d",
+    "auto": "d86180fe444d9f55",
+    "news": "5b3a56ec8c3e4332",
+    "saves": "cd21d134e412a2f3"
+   },
+   "B": {
+    "worldState": "de07d5f674bd4dd2",
+    "updates": "a1c31b528b18c415",
+    "selected": "8325135a54cd5e9d",
+    "auto": "d86180fe444d9f55",
+    "news": "5b3a56ec8c3e4332",
+    "saves": "cd21d134e412a2f3"
+   }
+  },
+  {
+   "t": 21,
+   "same": true,
+   "A": {
+    "worldState": "ce065f089c87228b",
+    "updates": "27a64435201a034a",
+    "selected": "a4b80d626f0d8338",
+    "auto": "11e33be7c620637f",
+    "news": "3eb1bb71eb1f625c",
+    "saves": "e60fd817c5949bc5"
+   },
+   "B": {
+    "worldState": "ce065f089c87228b",
+    "updates": "27a64435201a034a",
+    "selected": "a4b80d626f0d8338",
+    "auto": "11e33be7c620637f",
+    "news": "3eb1bb71eb1f625c",
+    "saves": "e60fd817c5949bc5"
+   }
+  },
+  {
+   "t": 22,
+   "same": true,
+   "A": {
+    "worldState": "8058f2669b535c71",
+    "updates": "3c974e6143e5ffd8",
+    "selected": "665a78332dc3c023",
+    "auto": "d95c9f3124f3e431",
+    "news": "add0e5860c96b32c",
+    "saves": "ac312e88c162969a"
+   },
+   "B": {
+    "worldState": "8058f2669b535c71",
+    "updates": "3c974e6143e5ffd8",
+    "selected": "665a78332dc3c023",
+    "auto": "d95c9f3124f3e431",
+    "news": "add0e5860c96b32c",
+    "saves": "ac312e88c162969a"
+   }
+  },
+  {
+   "t": 23,
+   "same": true,
+   "A": {
+    "worldState": "dd41e9a07d5b67ca",
+    "updates": "721d0930f4e3c86e",
+    "selected": "af1f4e8a6abd4b7d",
+    "auto": "9f195c9aeb2657ab",
+    "news": "a45ae68364f20814",
+    "saves": "ba9f73c09cca5d72"
+   },
+   "B": {
+    "worldState": "dd41e9a07d5b67ca",
+    "updates": "721d0930f4e3c86e",
+    "selected": "af1f4e8a6abd4b7d",
+    "auto": "9f195c9aeb2657ab",
+    "news": "a45ae68364f20814",
+    "saves": "ba9f73c09cca5d72"
+   }
+  },
+  {
+   "t": 24,
+   "same": true,
+   "A": {
+    "worldState": "38e8dd8211cc656b",
+    "updates": "f3aafd446b2a3b0e",
+    "selected": "9ee704c8984ed133",
+    "auto": "58c7581b0c9d19bb",
+    "news": "36518d01524e6c45",
+    "saves": "61953fb537949640"
+   },
+   "B": {
+    "worldState": "38e8dd8211cc656b",
+    "updates": "f3aafd446b2a3b0e",
+    "selected": "9ee704c8984ed133",
+    "auto": "58c7581b0c9d19bb",
+    "news": "36518d01524e6c45",
+    "saves": "61953fb537949640"
+   }
+  },
+  {
+   "t": 25,
+   "same": true,
+   "A": {
+    "worldState": "a4fa5c3650f31f53",
+    "updates": "edee442122d67310",
+    "selected": "618313ee32fa156c",
+    "auto": "fa0759efd81c2637",
+    "news": "1aa29fec4819a454",
+    "saves": "6732900b1eaa260f"
+   },
+   "B": {
+    "worldState": "a4fa5c3650f31f53",
+    "updates": "edee442122d67310",
+    "selected": "618313ee32fa156c",
+    "auto": "fa0759efd81c2637",
+    "news": "1aa29fec4819a454",
+    "saves": "6732900b1eaa260f"
+   }
+  }
+ ],
+ "firstDiff": null,
+ "roleWrites": {
+  "A": [],
+  "B": []
+ }
+}

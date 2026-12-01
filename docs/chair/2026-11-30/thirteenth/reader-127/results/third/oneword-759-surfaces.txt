@@ -1,0 +1,18 @@
+{"holders":759,"rows":759,"errorRows":0,"linesWithName":99118,"linesWithNameAndOffice":10131,"flagged":15,"derived":0,"herElsewhere":0}
+per surface (lines with her name and an office word): {"pdf":1507,"pdfvm":3298,"foundry":1646,"foundryDraft":1646,"worldBook":759,"worldBookPlayer":759,"search":346,"session":105,"tonight":34,"tonightPlayers":31}
+flag kinds: {"Lord Mayor -> [\"Mayor\"]":9,"Archmage of the Senate -> [\"Mayor\"]":3,"Burgomaster -> [\"Mayor\"]":3}
+  FLAG C/dp-city-132 [pdf] office="Lord Mayor" found=["Mayor"] :: Mayor and council, held by Gordana Vorobev.
+  FLAG C/dp-city-132 [foundry] office="Lord Mayor" found=["Mayor"] :: - Mayor and council, held by Gordana Vorobev
+  FLAG C/dp-city-132 [foundryDraft] office="Lord Mayor" found=["Mayor"] :: - Mayor and council, held by Gordana Vorobev
+  FLAG C/dp-metropolis-108 [pdf] office="Lord Mayor" found=["Mayor"] :: Mayor and council, held by Peig Drummond.
+  FLAG C/dp-metropolis-108 [foundry] office="Lord Mayor" found=["Mayor"] :: - Mayor and council, held by Peig Drummond
+  FLAG C/dp-metropolis-108 [foundryDraft] office="Lord Mayor" found=["Mayor"] :: - Mayor and council, held by Peig Drummond
+  FLAG C/dp-metropolis-128 [pdf] office="Lord Mayor" found=["Mayor"] :: Mayor and council, held by Reiko Nakamura.
+  FLAG C/dp-metropolis-128 [foundry] office="Lord Mayor" found=["Mayor"] :: - Mayor and council, held by Reiko Nakamura
+  FLAG C/dp-metropolis-128 [foundryDraft] office="Lord Mayor" found=["Mayor"] :: - Mayor and council, held by Reiko Nakamura
+  FLAG V/dp-metropolis-87 [pdf] office="Archmage of the Senate" found=["Mayor"] :: Mayor and council, held by Cordula Brauer.
+  FLAG V/dp-metropolis-87 [foundry] office="Archmage of the Senate" found=["Mayor"] :: - Mayor and council, held by Cordula Brauer
+  FLAG V/dp-metropolis-87 [foundryDraft] office="Archmage of the Senate" found=["Mayor"] :: - Mayor and council, held by Cordula Brauer
+  FLAG V/dp-town-133 [pdf] office="Burgomaster" found=["Mayor"] :: Mayor and council, held by Plautilla Denter.
+  FLAG V/dp-town-133 [foundry] office="Burgomaster" found=["Mayor"] :: - Mayor and council, held by Plautilla Denter
+  FLAG V/dp-town-133 [foundryDraft] office="Burgomaster" found=["Mayor"] :: - Mayor and council, held by Plautilla Denter

@@ -1,0 +1,30 @@
+{
+ "the senior priestess": {
+  "cards": 496,
+  "faceOk": 496,
+  "houseOk": 496,
+  "clergyOk": 496,
+  "bad": []
+ },
+ "the chief priestess": {
+  "cards": 177,
+  "faceOk": 177,
+  "houseOk": 177,
+  "clergyOk": 177,
+  "bad": []
+ },
+ "the elder priestess": {
+  "cards": 0,
+  "faceOk": 0,
+  "houseOk": 0,
+  "clergyOk": 0,
+  "bad": []
+ },
+ "the priestess": {
+  "cards": 140,
+  "faceOk": 140,
+  "houseOk": 140,
+  "clergyOk": 140,
+  "bad": []
+ }
+}

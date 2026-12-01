@@ -1,0 +1,1 @@
+{"holders":1448,"ties":3592,"equal":3592,"differ":0,"bySex":{"female":{"ties":1903,"equal":1903},"male":{"ties":1689,"equal":1689}}}

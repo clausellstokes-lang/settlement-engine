@@ -1,0 +1,23 @@
+{"holders":10,"checks":536090,"differ":72,"cards":8}
+rows: {".under_siege[0]":8,".under_siege[7]":8,".famine[1]":8,".indebted[0]":8,".indebted[2]":8,".monster_pressure[2]":8,".mass_migration[7]":8,".wartime[4]":8,".slave_revolt[3]":8}
+  {"town":"V/dp-village-126","name":"Eadgyth Klein","gender":"female","prevRole":"Elder Priest","tipRole":"Elder Priestess","at":".under_siege[0]","secret":"Secretly negotiating surrender terms with the besieging force, without","prev":false,"tip":true}
+  {"town":"V/dp-village-126","name":"Eadgyth Klein","gender":"female","prevRole":"Elder Priest","tipRole":"Elder Priestess","at":".under_siege[7]","secret":"Authorised an illegal sortie that failed. Five people died and no reco","prev":false,"tip":true}
+  {"town":"V/dp-village-126","name":"Eadgyth Klein","gender":"female","prevRole":"Elder Priest","tipRole":"Elder Priestess","at":".famine[1]","secret":"Sold off the settlement's emergency stores three months ago and report","prev":false,"tip":true}
+  {"town":"V/dp-village-126","name":"Eadgyth Klein","gender":"female","prevRole":"Elder Priest","tipRole":"Elder Priestess","at":".indebted[0]","secret":"The debt was not authorised by the council. They signed alone under pr","prev":false,"tip":true}
+  {"town":"V/dp-village-126","name":"Eadgyth Klein","gender":"female","prevRole":"Elder Priest","tipRole":"Elder Priestess","at":".indebted[2]","secret":"Knows the debt contains a clause that transfers significant civic asse","prev":false,"tip":true}
+  {"town":"V/dp-village-126","name":"Eadgyth Klein","gender":"female","prevRole":"Elder Priest","tipRole":"Elder Priestess","at":".monster_pressure[2]","secret":"The work they authorised six months ago disturbed a nesting site. The ","prev":false,"tip":true}
+  {"town":"V/dp-village-126","name":"Eadgyth Klein","gender":"female","prevRole":"Elder Priest","tipRole":"Elder Priestess","at":".mass_migration[7]","secret":"Signed the order closing the settlement to further arrivals, then made","prev":false,"tip":true}
+  {"town":"V/dp-village-126","name":"Eadgyth Klein","gender":"female","prevRole":"Elder Priest","tipRole":"Elder Priestess","at":".wartime[4]","secret":"Authorised the seizure of a rival's property as a 'war measure', on ev","prev":false,"tip":true}
+  {"town":"V/dp-village-126","name":"Eadgyth Klein","gender":"female","prevRole":"Elder Priest","tipRole":"Elder Priestess","at":".slave_revolt[3]","secret":"Knows the revolt began because of a specific atrocity the authorities ","prev":false,"tip":true}
+  {"town":"V/dp-village-127","name":"Matrona Kamytzes","gender":"female","prevRole":"Elder Priest","tipRole":"Elder Priestess","at":".under_siege[0]","secret":"Secretly negotiating surrender terms with the besieging force, without","prev":false,"tip":true}
+  {"town":"V/dp-village-127","name":"Matrona Kamytzes","gender":"female","prevRole":"Elder Priest","tipRole":"Elder Priestess","at":".under_siege[7]","secret":"Authorised an illegal sortie that failed. Five people died and no reco","prev":false,"tip":true}
+  {"town":"V/dp-village-127","name":"Matrona Kamytzes","gender":"female","prevRole":"Elder Priest","tipRole":"Elder Priestess","at":".famine[1]","secret":"Sold off the settlement's emergency stores three months ago and report","prev":false,"tip":true}
+NOT_HEAD rows (holder.notRoles incl. priest): .under_siege[0] "Secretly negotiating surrender terms with the besieging force, without"
+   .under_siege[7] "Authorised an illegal sortie that failed. Five people died and no reco"
+   .famine[1] "Sold off the settlement's emergency stores three months ago and report"
+   .indebted[0] "The debt was not authorised by the council. They signed alone under pr"
+   .indebted[2] "Knows the debt contains a clause that transfers significant civic asse"
+   .monster_pressure[2] "The work they authorised six months ago disturbed a nesting site. The "
+   .mass_migration[7] "Signed the order closing the settlement to further arrivals, then made"
+   .wartime[4] "Authorised the seizure of a rival's property as a 'war measure', on ev"
+   .slave_revolt[3] "Knows the revolt began because of a specific atrocity the authorities "

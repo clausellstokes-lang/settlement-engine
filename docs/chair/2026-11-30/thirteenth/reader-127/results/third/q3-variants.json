@@ -1,0 +1,2376 @@
+[
+ {
+  "id": "tip/V/dp-village-126",
+  "name": "Eadgyth Klein",
+  "base": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Eadgyth Klein, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "basePub": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Eadgyth Klein, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "renameReceipt": {
+   "changed": true,
+   "touched": [
+    "npcs[].name",
+    "relationships[].npc1Name",
+    "relationships[].npc2Name"
+   ]
+  },
+  "rename": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Eadgyth Wendt, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "pool": [
+   "Adventurers' charter hall",
+   "Citizen militia",
+   "Common grazing land",
+   "Druid Circle",
+   "Dwellings (15-100)",
+   "Farmland",
+   "Fish market",
+   "Fuller",
+   "Graveyard",
+   "Hedge wizard",
+   "Mill",
+   "Multiple water sources",
+   "Parish church",
+   "Priest (resident)",
+   "Sawmill",
+   "Stone quarry",
+   "Tailor",
+   "Travelers' inn",
+   "Village watch"
+  ],
+  "roleEdit": {
+   "to": "Adventurers' charter hall",
+   "role": "Adventurers' charter hall",
+   "title": "the priestess",
+   "office": "Adventurers' charter hall",
+   "hats": "the priestess and Adventurers' charter hall",
+   "powerLine": "Adventurers' charter hall, first of Priestly Guidance",
+   "conn": "Adventurers' charter hall Eadgyth Klein, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "vacant": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Acting Elder Priestess Eadgyth Klein, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "Acting Elder Priestess",
+   "keeperLine": "Acting Elder Priestess Eadgyth Klein, the priestess, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "vacantPub": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Acting Elder Priestess Eadgyth Klein, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "Acting Elder Priestess",
+   "keeperLine": "Acting Elder Priestess Eadgyth Klein, the priestess, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "transfers": [
+   {
+    "p": "Religious Authorities",
+    "cause": "coup",
+    "kept": true,
+    "gov": "Priestly Guidance",
+    "moved": []
+   },
+   {
+    "p": "Religious Authorities",
+    "cause": "election",
+    "kept": true,
+    "gov": "Priestly Guidance",
+    "moved": []
+   },
+   {
+    "p": "Religious Authorities",
+    "cause": "succession",
+    "kept": true,
+    "gov": "Priestly Guidance",
+    "moved": []
+   },
+   {
+    "p": "Religious Authorities",
+    "cause": "conquest",
+    "kept": true,
+    "gov": "Priestly Guidance",
+    "moved": []
+   },
+   {
+    "p": "Religious Authorities",
+    "cause": "appointment",
+    "kept": true,
+    "gov": "Priestly Guidance",
+    "moved": []
+   },
+   {
+    "p": "Merchant Guilds",
+    "cause": "coup",
+    "kept": false,
+    "gov": "Merchant Council",
+    "moved": []
+   },
+   {
+    "p": "Merchant Guilds",
+    "cause": "election",
+    "kept": false,
+    "gov": "Merchant Council",
+    "moved": []
+   },
+   {
+    "p": "Merchant Guilds",
+    "cause": "succession",
+    "kept": false,
+    "gov": "Merchant Council",
+    "moved": []
+   },
+   {
+    "p": "Merchant Guilds",
+    "cause": "conquest",
+    "kept": false,
+    "gov": "Merchant Council",
+    "moved": []
+   },
+   {
+    "p": "Merchant Guilds",
+    "cause": "appointment",
+    "kept": false,
+    "gov": "Merchant Council",
+    "moved": []
+   }
+  ],
+  "plant": [
+   {
+    "second": "Merchant Guilds",
+    "winner": "Religious Authorities",
+    "cause": "coup",
+    "moved": [
+     "Eadgyth Klein: Elder Priestess -> the priestess (female)",
+     "Meinhard Richter: the archdruid -> Elder Priestess (male)"
+    ]
+   },
+   {
+    "second": "Merchant Guilds",
+    "winner": "Religious Authorities",
+    "cause": "election",
+    "moved": [
+     "Eadgyth Klein: Elder Priestess -> the priestess (female)",
+     "Meinhard Richter: the archdruid -> Elder Priestess (male)"
+    ]
+   },
+   {
+    "second": "Merchant Guilds",
+    "winner": "Religious Authorities",
+    "cause": "succession",
+    "moved": [
+     "Eadgyth Klein: Elder Priestess -> the priestess (female)",
+     "Meinhard Richter: the archdruid -> Elder Priestess (male)"
+    ]
+   },
+   {
+    "second": "Merchant Guilds",
+    "winner": "Religious Authorities",
+    "cause": "conquest",
+    "moved": [
+     "Eadgyth Klein: Elder Priestess -> the priestess (female)",
+     "Meinhard Richter: the archdruid -> Elder Priestess (male)"
+    ]
+   },
+   {
+    "second": "Merchant Guilds",
+    "winner": "Religious Authorities",
+    "cause": "appointment",
+    "moved": [
+     "Eadgyth Klein: Elder Priestess -> the priestess (female)",
+     "Meinhard Richter: the archdruid -> Elder Priestess (male)"
+    ]
+   }
+  ],
+  "plantTried": [
+   "Religious Authorities/Merchant Guilds/coup: gov Merchant Council",
+   "Religious Authorities/Merchant Guilds/election: gov Merchant Council",
+   "Religious Authorities/Merchant Guilds/succession: gov Merchant Council",
+   "Religious Authorities/Merchant Guilds/conquest: gov Merchant Council",
+   "Religious Authorities/Merchant Guilds/appointment: gov Merchant Council",
+   "Merchant Guilds/Religious Authorities/coup: gov Priestly Guidance",
+   "Merchant Guilds/Religious Authorities/election: gov Priestly Guidance",
+   "Merchant Guilds/Religious Authorities/succession: gov Priestly Guidance",
+   "Merchant Guilds/Religious Authorities/conquest: gov Priestly Guidance",
+   "Merchant Guilds/Religious Authorities/appointment: gov Priestly Guidance"
+  ],
+  "plantWritten": "Religious Authorities/coup"
+ },
+ {
+  "id": "line/V/dp-village-126",
+  "name": "Eadgyth Klein",
+  "base": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Eadgyth Klein, the priest",
+   "honorific": "Priest",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "basePub": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Eadgyth Klein, the priest",
+   "honorific": "Priest",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "renameReceipt": {
+   "changed": true,
+   "touched": [
+    "npcs[].name",
+    "relationships[].npc1Name",
+    "relationships[].npc2Name"
+   ]
+  },
+  "rename": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Eadgyth Wendt, the priest",
+   "honorific": "Priest",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "pool": [
+   "Adventurers' charter hall",
+   "Citizen militia",
+   "Common grazing land",
+   "Druid Circle",
+   "Dwellings (15-100)",
+   "Farmland",
+   "Fish market",
+   "Fuller",
+   "Graveyard",
+   "Hedge wizard",
+   "Mill",
+   "Multiple water sources",
+   "Parish church",
+   "Priest (resident)",
+   "Sawmill",
+   "Stone quarry",
+   "Tailor",
+   "Travelers' inn",
+   "Village watch"
+  ],
+  "roleEdit": {
+   "to": "Adventurers' charter hall",
+   "role": "Adventurers' charter hall",
+   "title": "the priest",
+   "office": "Adventurers' charter hall",
+   "hats": "the priest and Adventurers' charter hall",
+   "powerLine": "Adventurers' charter hall, first of Priestly Guidance",
+   "conn": "Adventurers' charter hall Eadgyth Klein, the priest",
+   "honorific": "Priest",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "vacant": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Acting Elder Priest Eadgyth Klein, the priest",
+   "honorific": "Priest",
+   "keeperForm": "Acting Elder Priest",
+   "keeperLine": "Acting Elder Priest Eadgyth Klein, the priest, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "vacantPub": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Acting Elder Priest Eadgyth Klein, the priest",
+   "honorific": "Priest",
+   "keeperForm": "Acting Elder Priest",
+   "keeperLine": "Acting Elder Priest Eadgyth Klein, the priest, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "transfers": [
+   {
+    "p": "Religious Authorities",
+    "cause": "coup",
+    "kept": true,
+    "gov": "Priestly Guidance",
+    "moved": []
+   },
+   {
+    "p": "Religious Authorities",
+    "cause": "election",
+    "kept": true,
+    "gov": "Priestly Guidance",
+    "moved": []
+   },
+   {
+    "p": "Religious Authorities",
+    "cause": "succession",
+    "kept": true,
+    "gov": "Priestly Guidance",
+    "moved": []
+   },
+   {
+    "p": "Religious Authorities",
+    "cause": "conquest",
+    "kept": true,
+    "gov": "Priestly Guidance",
+    "moved": []
+   },
+   {
+    "p": "Religious Authorities",
+    "cause": "appointment",
+    "kept": true,
+    "gov": "Priestly Guidance",
+    "moved": []
+   },
+   {
+    "p": "Merchant Guilds",
+    "cause": "coup",
+    "kept": false,
+    "gov": "Merchant Council",
+    "moved": []
+   },
+   {
+    "p": "Merchant Guilds",
+    "cause": "election",
+    "kept": false,
+    "gov": "Merchant Council",
+    "moved": []
+   },
+   {
+    "p": "Merchant Guilds",
+    "cause": "succession",
+    "kept": false,
+    "gov": "Merchant Council",
+    "moved": []
+   },
+   {
+    "p": "Merchant Guilds",
+    "cause": "conquest",
+    "kept": false,
+    "gov": "Merchant Council",
+    "moved": []
+   },
+   {
+    "p": "Merchant Guilds",
+    "cause": "appointment",
+    "kept": false,
+    "gov": "Merchant Council",
+    "moved": []
+   }
+  ],
+  "plant": [
+   {
+    "second": "Merchant Guilds",
+    "winner": "Religious Authorities",
+    "cause": "coup",
+    "moved": [
+     "Eadgyth Klein: Elder Priest -> the priest (female)",
+     "Meinhard Richter: the archdruid -> Elder Priest (male)"
+    ]
+   },
+   {
+    "second": "Merchant Guilds",
+    "winner": "Religious Authorities",
+    "cause": "election",
+    "moved": [
+     "Eadgyth Klein: Elder Priest -> the priest (female)",
+     "Meinhard Richter: the archdruid -> Elder Priest (male)"
+    ]
+   },
+   {
+    "second": "Merchant Guilds",
+    "winner": "Religious Authorities",
+    "cause": "succession",
+    "moved": [
+     "Eadgyth Klein: Elder Priest -> the priest (female)",
+     "Meinhard Richter: the archdruid -> Elder Priest (male)"
+    ]
+   },
+   {
+    "second": "Merchant Guilds",
+    "winner": "Religious Authorities",
+    "cause": "conquest",
+    "moved": [
+     "Eadgyth Klein: Elder Priest -> the priest (female)",
+     "Meinhard Richter: the archdruid -> Elder Priest (male)"
+    ]
+   },
+   {
+    "second": "Merchant Guilds",
+    "winner": "Religious Authorities",
+    "cause": "appointment",
+    "moved": [
+     "Eadgyth Klein: Elder Priest -> the priest (female)",
+     "Meinhard Richter: the archdruid -> Elder Priest (male)"
+    ]
+   }
+  ],
+  "plantTried": [
+   "Religious Authorities/Merchant Guilds/coup: gov Merchant Council",
+   "Religious Authorities/Merchant Guilds/election: gov Merchant Council",
+   "Religious Authorities/Merchant Guilds/succession: gov Merchant Council",
+   "Religious Authorities/Merchant Guilds/conquest: gov Merchant Council",
+   "Religious Authorities/Merchant Guilds/appointment: gov Merchant Council",
+   "Merchant Guilds/Religious Authorities/coup: gov Priestly Guidance",
+   "Merchant Guilds/Religious Authorities/election: gov Priestly Guidance",
+   "Merchant Guilds/Religious Authorities/succession: gov Priestly Guidance",
+   "Merchant Guilds/Religious Authorities/conquest: gov Priestly Guidance",
+   "Merchant Guilds/Religious Authorities/appointment: gov Priestly Guidance"
+  ],
+  "plantWritten": "Religious Authorities/coup"
+ },
+ {
+  "id": "tip/V/dp-village-127",
+  "name": "Matrona Kamytzes",
+  "base": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Matrona Kamytzes, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "basePub": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Matrona Kamytzes, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "renameReceipt": {
+   "changed": true,
+   "touched": [
+    "npcs[].name",
+    "relationships[].npc1Name",
+    "relationships[].npc2Name"
+   ]
+  },
+  "rename": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Matrona Wendt, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "pool": [
+   "Blacksmith",
+   "Brewer",
+   "Cartographer's workshop",
+   "Common grazing land",
+   "Dwellings (15-100)",
+   "Farmland",
+   "Graveyard",
+   "Mill",
+   "Multiple water sources",
+   "Parish church",
+   "Potter",
+   "Priest (resident)",
+   "Village elder",
+   "Waystation",
+   "Woodcutter's camp"
+  ],
+  "roleEdit": {
+   "to": "Blacksmith",
+   "role": "Blacksmith",
+   "title": "the priestess",
+   "office": "Blacksmith",
+   "hats": "the priestess and Blacksmith",
+   "powerLine": "Blacksmith, first of Priestly Guidance",
+   "conn": "Blacksmith Matrona Kamytzes, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "vacant": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Acting Elder Priestess Matrona Kamytzes, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "Acting Elder Priestess",
+   "keeperLine": "Acting Elder Priestess Matrona Kamytzes, the priestess, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "vacantPub": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Acting Elder Priestess Matrona Kamytzes, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "Acting Elder Priestess",
+   "keeperLine": "Acting Elder Priestess Matrona Kamytzes, the priestess, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "transfers": [
+   {
+    "p": "Military Party",
+    "cause": "coup",
+    "kept": false,
+    "gov": "Militia Command",
+    "moved": []
+   },
+   {
+    "p": "Military Party",
+    "cause": "election",
+    "kept": false,
+    "gov": "Militia Command",
+    "moved": []
+   },
+   {
+    "p": "Military Party",
+    "cause": "succession",
+    "kept": false,
+    "gov": "Militia Command",
+    "moved": []
+   },
+   {
+    "p": "Military Party",
+    "cause": "conquest",
+    "kept": false,
+    "gov": "Militia Command",
+    "moved": []
+   },
+   {
+    "p": "Military Party",
+    "cause": "appointment",
+    "kept": false,
+    "gov": "Militia Command",
+    "moved": []
+   }
+  ]
+ },
+ {
+  "id": "line/V/dp-village-127",
+  "name": "Matrona Kamytzes",
+  "base": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Matrona Kamytzes, the priest",
+   "honorific": "Priest",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "basePub": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Matrona Kamytzes, the priest",
+   "honorific": "Priest",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "renameReceipt": {
+   "changed": true,
+   "touched": [
+    "npcs[].name",
+    "relationships[].npc1Name",
+    "relationships[].npc2Name"
+   ]
+  },
+  "rename": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Matrona Wendt, the priest",
+   "honorific": "Priest",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "pool": [
+   "Blacksmith",
+   "Brewer",
+   "Cartographer's workshop",
+   "Common grazing land",
+   "Dwellings (15-100)",
+   "Farmland",
+   "Graveyard",
+   "Mill",
+   "Multiple water sources",
+   "Parish church",
+   "Potter",
+   "Priest (resident)",
+   "Village elder",
+   "Waystation",
+   "Woodcutter's camp"
+  ],
+  "roleEdit": {
+   "to": "Blacksmith",
+   "role": "Blacksmith",
+   "title": "the priest",
+   "office": "Blacksmith",
+   "hats": "the priest and Blacksmith",
+   "powerLine": "Blacksmith, first of Priestly Guidance",
+   "conn": "Blacksmith Matrona Kamytzes, the priest",
+   "honorific": "Priest",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "vacant": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Acting Elder Priest Matrona Kamytzes, the priest",
+   "honorific": "Priest",
+   "keeperForm": "Acting Elder Priest",
+   "keeperLine": "Acting Elder Priest Matrona Kamytzes, the priest, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "vacantPub": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Acting Elder Priest Matrona Kamytzes, the priest",
+   "honorific": "Priest",
+   "keeperForm": "Acting Elder Priest",
+   "keeperLine": "Acting Elder Priest Matrona Kamytzes, the priest, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "transfers": [
+   {
+    "p": "Military Party",
+    "cause": "coup",
+    "kept": false,
+    "gov": "Militia Command",
+    "moved": []
+   },
+   {
+    "p": "Military Party",
+    "cause": "election",
+    "kept": false,
+    "gov": "Militia Command",
+    "moved": []
+   },
+   {
+    "p": "Military Party",
+    "cause": "succession",
+    "kept": false,
+    "gov": "Militia Command",
+    "moved": []
+   },
+   {
+    "p": "Military Party",
+    "cause": "conquest",
+    "kept": false,
+    "gov": "Militia Command",
+    "moved": []
+   },
+   {
+    "p": "Military Party",
+    "cause": "appointment",
+    "kept": false,
+    "gov": "Militia Command",
+    "moved": []
+   }
+  ]
+ },
+ {
+  "id": "tip/V/dp-village-148",
+  "name": "Nawal ibn Rashid",
+  "base": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Nawal ibn Rashid, the priestess",
+   "honorific": "Imam",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "basePub": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Nawal ibn Rashid, the priestess",
+   "honorific": "Imam",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "renameReceipt": {
+   "changed": true,
+   "touched": [
+    "npcs[].name",
+    "relationships[].npc1Name",
+    "relationships[].npc2Name"
+   ]
+  },
+  "rename": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Nawal Wendt, the priestess",
+   "honorific": "Imam",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "pool": [
+   "Apothecary",
+   "Common grazing land",
+   "Dwellings (15-100)",
+   "Farmland",
+   "Fisher's landing",
+   "Graveyard",
+   "Mill",
+   "Multiple water sources",
+   "Parish church",
+   "Priest (resident)",
+   "River ferry",
+   "Salt works"
+  ],
+  "roleEdit": {
+   "to": "Apothecary",
+   "role": "Apothecary",
+   "title": "the priestess",
+   "office": "Apothecary",
+   "hats": "the priestess and Apothecary",
+   "powerLine": "Apothecary, first of Priestly Guidance",
+   "conn": "Apothecary Nawal ibn Rashid, the priestess",
+   "honorific": "Imam",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "vacant": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Acting Elder Priestess Nawal ibn Rashid, the priestess",
+   "honorific": "Imam",
+   "keeperForm": "Acting Elder Priestess",
+   "keeperLine": "Acting Elder Priestess Nawal ibn Rashid, the priestess, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "vacantPub": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Acting Elder Priestess Nawal ibn Rashid, the priestess",
+   "honorific": "Imam",
+   "keeperForm": "Acting Elder Priestess",
+   "keeperLine": "Acting Elder Priestess Nawal ibn Rashid, the priestess, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "transfers": []
+ },
+ {
+  "id": "line/V/dp-village-148",
+  "name": "Nawal ibn Rashid",
+  "base": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Nawal ibn Rashid, the priest",
+   "honorific": "Imam",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "basePub": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Nawal ibn Rashid, the priest",
+   "honorific": "Imam",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "renameReceipt": {
+   "changed": true,
+   "touched": [
+    "npcs[].name",
+    "relationships[].npc1Name",
+    "relationships[].npc2Name"
+   ]
+  },
+  "rename": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Nawal Wendt, the priest",
+   "honorific": "Imam",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "pool": [
+   "Apothecary",
+   "Common grazing land",
+   "Dwellings (15-100)",
+   "Farmland",
+   "Fisher's landing",
+   "Graveyard",
+   "Mill",
+   "Multiple water sources",
+   "Parish church",
+   "Priest (resident)",
+   "River ferry",
+   "Salt works"
+  ],
+  "roleEdit": {
+   "to": "Apothecary",
+   "role": "Apothecary",
+   "title": "the priest",
+   "office": "Apothecary",
+   "hats": "the priest and Apothecary",
+   "powerLine": "Apothecary, first of Priestly Guidance",
+   "conn": "Apothecary Nawal ibn Rashid, the priest",
+   "honorific": "Imam",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "vacant": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Acting Elder Priest Nawal ibn Rashid, the priest",
+   "honorific": "Imam",
+   "keeperForm": "Acting Elder Priest",
+   "keeperLine": "Acting Elder Priest Nawal ibn Rashid, the priest, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "vacantPub": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Acting Elder Priest Nawal ibn Rashid, the priest",
+   "honorific": "Imam",
+   "keeperForm": "Acting Elder Priest",
+   "keeperLine": "Acting Elder Priest Nawal ibn Rashid, the priest, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "transfers": []
+ },
+ {
+  "id": "tip/V/dp-village-16",
+  "name": "Yanjmaa Kiyad",
+  "base": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Yanjmaa Kiyad, the priestess",
+   "honorific": "Shaman",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "basePub": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Yanjmaa Kiyad, the priestess",
+   "honorific": "Shaman",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "renameReceipt": {
+   "changed": true,
+   "touched": [
+    "npcs[].name",
+    "relationships[].npc1Name",
+    "relationships[].npc2Name",
+    "stress.cast.roles[].name",
+    "stress.cast.levers[].holderName",
+    "stressors.cast.roles[].name",
+    "stressors.cast.levers[].holderName"
+   ]
+  },
+  "rename": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Yanjmaa Wendt, the priestess",
+   "honorific": "Shaman",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "pool": [
+   "Common grazing land",
+   "Dwellings (15-100)",
+   "Farmland",
+   "Fisher's landing",
+   "Graveyard",
+   "Mill",
+   "Multiple water sources",
+   "Parish church",
+   "Priest (resident)",
+   "River ferry"
+  ],
+  "roleEdit": {
+   "to": "Common grazing land",
+   "role": "Common grazing land",
+   "title": "the priestess",
+   "office": "Common grazing land",
+   "hats": "the priestess and Common grazing land",
+   "powerLine": "Common grazing land, first of Priestly Guidance",
+   "conn": "Common grazing land Yanjmaa Kiyad, the priestess",
+   "honorific": "Shaman",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "vacant": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Acting Elder Priestess Yanjmaa Kiyad, the priestess",
+   "honorific": "Shaman",
+   "keeperForm": "Acting Elder Priestess",
+   "keeperLine": "Acting Elder Priestess Yanjmaa Kiyad, the priestess, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "vacantPub": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Acting Elder Priestess Yanjmaa Kiyad, the priestess",
+   "honorific": "Shaman",
+   "keeperForm": "Acting Elder Priestess",
+   "keeperLine": "Acting Elder Priestess Yanjmaa Kiyad, the priestess, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "transfers": []
+ },
+ {
+  "id": "line/V/dp-village-16",
+  "name": "Yanjmaa Kiyad",
+  "base": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Yanjmaa Kiyad, the priest",
+   "honorific": "Shaman",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "basePub": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Yanjmaa Kiyad, the priest",
+   "honorific": "Shaman",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "renameReceipt": {
+   "changed": true,
+   "touched": [
+    "npcs[].name",
+    "relationships[].npc1Name",
+    "relationships[].npc2Name",
+    "stress.cast.roles[].name",
+    "stress.cast.levers[].holderName",
+    "stressors.cast.roles[].name",
+    "stressors.cast.levers[].holderName"
+   ]
+  },
+  "rename": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Yanjmaa Wendt, the priest",
+   "honorific": "Shaman",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "pool": [
+   "Common grazing land",
+   "Dwellings (15-100)",
+   "Farmland",
+   "Fisher's landing",
+   "Graveyard",
+   "Mill",
+   "Multiple water sources",
+   "Parish church",
+   "Priest (resident)",
+   "River ferry"
+  ],
+  "roleEdit": {
+   "to": "Common grazing land",
+   "role": "Common grazing land",
+   "title": "the priest",
+   "office": "Common grazing land",
+   "hats": "the priest and Common grazing land",
+   "powerLine": "Common grazing land, first of Priestly Guidance",
+   "conn": "Common grazing land Yanjmaa Kiyad, the priest",
+   "honorific": "Shaman",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "vacant": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Acting Elder Priest Yanjmaa Kiyad, the priest",
+   "honorific": "Shaman",
+   "keeperForm": "Acting Elder Priest",
+   "keeperLine": "Acting Elder Priest Yanjmaa Kiyad, the priest, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "vacantPub": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Acting Elder Priest Yanjmaa Kiyad, the priest",
+   "honorific": "Shaman",
+   "keeperForm": "Acting Elder Priest",
+   "keeperLine": "Acting Elder Priest Yanjmaa Kiyad, the priest, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "transfers": []
+ },
+ {
+  "id": "tip/V/dp-village-31",
+  "name": "Jun He",
+  "base": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Jun He, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "basePub": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Jun He, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "renameReceipt": {
+   "changed": true,
+   "touched": [
+    "npcs[].name",
+    "relationships[].npc1Name",
+    "relationships[].npc2Name"
+   ]
+  },
+  "rename": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Jun Wendt, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "pool": [
+   "Common grazing land",
+   "Cooper",
+   "Dwellings (15-100)",
+   "Farmland",
+   "Graveyard",
+   "Mill",
+   "Multiple water sources",
+   "Parish church",
+   "Priest (resident)",
+   "Village scribe"
+  ],
+  "roleEdit": {
+   "to": "Common grazing land",
+   "role": "Common grazing land",
+   "title": "the priestess",
+   "office": "Common grazing land",
+   "hats": "the priestess and Common grazing land",
+   "powerLine": "Common grazing land, first of Priestly Guidance",
+   "conn": "Common grazing land Jun He, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "vacant": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Acting Elder Priestess Jun He, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "Acting Elder Priestess",
+   "keeperLine": "Acting Elder Priestess Jun He, the priestess, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "vacantPub": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Acting Elder Priestess Jun He, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "Acting Elder Priestess",
+   "keeperLine": "Acting Elder Priestess Jun He, the priestess, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "transfers": []
+ },
+ {
+  "id": "line/V/dp-village-31",
+  "name": "Jun He",
+  "base": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Jun He, the priest",
+   "honorific": "Priest",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "basePub": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Jun He, the priest",
+   "honorific": "Priest",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "renameReceipt": {
+   "changed": true,
+   "touched": [
+    "npcs[].name",
+    "relationships[].npc1Name",
+    "relationships[].npc2Name"
+   ]
+  },
+  "rename": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Jun Wendt, the priest",
+   "honorific": "Priest",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "pool": [
+   "Common grazing land",
+   "Cooper",
+   "Dwellings (15-100)",
+   "Farmland",
+   "Graveyard",
+   "Mill",
+   "Multiple water sources",
+   "Parish church",
+   "Priest (resident)",
+   "Village scribe"
+  ],
+  "roleEdit": {
+   "to": "Common grazing land",
+   "role": "Common grazing land",
+   "title": "the priest",
+   "office": "Common grazing land",
+   "hats": "the priest and Common grazing land",
+   "powerLine": "Common grazing land, first of Priestly Guidance",
+   "conn": "Common grazing land Jun He, the priest",
+   "honorific": "Priest",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "vacant": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Acting Elder Priest Jun He, the priest",
+   "honorific": "Priest",
+   "keeperForm": "Acting Elder Priest",
+   "keeperLine": "Acting Elder Priest Jun He, the priest, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "vacantPub": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Acting Elder Priest Jun He, the priest",
+   "honorific": "Priest",
+   "keeperForm": "Acting Elder Priest",
+   "keeperLine": "Acting Elder Priest Jun He, the priest, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "transfers": []
+ },
+ {
+  "id": "tip/V/dp-village-49",
+  "name": "Purevdulam Jalayir",
+  "base": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Purevdulam Jalayir, the priestess",
+   "honorific": "Shaman",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "basePub": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Purevdulam Jalayir, the priestess",
+   "honorific": "Shaman",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "renameReceipt": {
+   "changed": true,
+   "touched": [
+    "npcs[].name",
+    "relationships[].npc1Name",
+    "relationships[].npc2Name"
+   ]
+  },
+  "rename": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Purevdulam Wendt, the priestess",
+   "honorific": "Shaman",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "pool": [
+   "Common grazing land",
+   "Dwellings (15-100)",
+   "Farmland",
+   "Graveyard",
+   "Mill",
+   "Multiple water sources",
+   "Parish church",
+   "Priest (resident)",
+   "Travelers' inn"
+  ],
+  "roleEdit": {
+   "to": "Common grazing land",
+   "role": "Common grazing land",
+   "title": "the priestess",
+   "office": "Common grazing land",
+   "hats": "the priestess and Common grazing land",
+   "powerLine": "Common grazing land, first of Priestly Guidance",
+   "conn": "Common grazing land Purevdulam Jalayir, the priestess",
+   "honorific": "Shaman",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "vacant": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Acting Elder Priestess Purevdulam Jalayir, the priestess",
+   "honorific": "Shaman",
+   "keeperForm": "Acting Elder Priestess",
+   "keeperLine": "Acting Elder Priestess Purevdulam Jalayir, the priestess, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "vacantPub": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Acting Elder Priestess Purevdulam Jalayir, the priestess",
+   "honorific": "Shaman",
+   "keeperForm": "Acting Elder Priestess",
+   "keeperLine": "Acting Elder Priestess Purevdulam Jalayir, the priestess, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "transfers": []
+ },
+ {
+  "id": "line/V/dp-village-49",
+  "name": "Purevdulam Jalayir",
+  "base": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Purevdulam Jalayir, the priest",
+   "honorific": "Shaman",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "basePub": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Purevdulam Jalayir, the priest",
+   "honorific": "Shaman",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "renameReceipt": {
+   "changed": true,
+   "touched": [
+    "npcs[].name",
+    "relationships[].npc1Name",
+    "relationships[].npc2Name"
+   ]
+  },
+  "rename": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Purevdulam Wendt, the priest",
+   "honorific": "Shaman",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "pool": [
+   "Common grazing land",
+   "Dwellings (15-100)",
+   "Farmland",
+   "Graveyard",
+   "Mill",
+   "Multiple water sources",
+   "Parish church",
+   "Priest (resident)",
+   "Travelers' inn"
+  ],
+  "roleEdit": {
+   "to": "Common grazing land",
+   "role": "Common grazing land",
+   "title": "the priest",
+   "office": "Common grazing land",
+   "hats": "the priest and Common grazing land",
+   "powerLine": "Common grazing land, first of Priestly Guidance",
+   "conn": "Common grazing land Purevdulam Jalayir, the priest",
+   "honorific": "Shaman",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "vacant": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Acting Elder Priest Purevdulam Jalayir, the priest",
+   "honorific": "Shaman",
+   "keeperForm": "Acting Elder Priest",
+   "keeperLine": "Acting Elder Priest Purevdulam Jalayir, the priest, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "vacantPub": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Acting Elder Priest Purevdulam Jalayir, the priest",
+   "honorific": "Shaman",
+   "keeperForm": "Acting Elder Priest",
+   "keeperLine": "Acting Elder Priest Purevdulam Jalayir, the priest, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "transfers": []
+ },
+ {
+  "id": "tip/V/dp-village-51",
+  "name": "Rania al-Din",
+  "base": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Rania al-Din, the priestess",
+   "honorific": "Imam",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "basePub": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Rania al-Din, the priestess",
+   "honorific": "Imam",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "renameReceipt": {
+   "changed": true,
+   "touched": [
+    "npcs[].name",
+    "relationships[].npc1Name",
+    "relationships[].npc2Name"
+   ]
+  },
+  "rename": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Rania Wendt, the priestess",
+   "honorific": "Imam",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "pool": [
+   "Caravanserai",
+   "Common grazing land",
+   "Dwellings (15-100)",
+   "Farmland",
+   "Graveyard",
+   "Mill",
+   "Multiple water sources",
+   "Parish church",
+   "Priest (resident)"
+  ],
+  "roleEdit": {
+   "to": "Caravanserai",
+   "role": "Caravanserai",
+   "title": "the priestess",
+   "office": "Caravanserai",
+   "hats": "the priestess and Caravanserai",
+   "powerLine": "Caravanserai, first of Priestly Guidance",
+   "conn": "Caravanserai Rania al-Din, the priestess",
+   "honorific": "Imam",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "vacant": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Acting Elder Priestess Rania al-Din, the priestess",
+   "honorific": "Imam",
+   "keeperForm": "Acting Elder Priestess",
+   "keeperLine": "Acting Elder Priestess Rania al-Din, the priestess, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "vacantPub": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Acting Elder Priestess Rania al-Din, the priestess",
+   "honorific": "Imam",
+   "keeperForm": "Acting Elder Priestess",
+   "keeperLine": "Acting Elder Priestess Rania al-Din, the priestess, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "transfers": []
+ },
+ {
+  "id": "line/V/dp-village-51",
+  "name": "Rania al-Din",
+  "base": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Rania al-Din, the priest",
+   "honorific": "Imam",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "basePub": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Rania al-Din, the priest",
+   "honorific": "Imam",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "renameReceipt": {
+   "changed": true,
+   "touched": [
+    "npcs[].name",
+    "relationships[].npc1Name",
+    "relationships[].npc2Name"
+   ]
+  },
+  "rename": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Rania Wendt, the priest",
+   "honorific": "Imam",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "pool": [
+   "Caravanserai",
+   "Common grazing land",
+   "Dwellings (15-100)",
+   "Farmland",
+   "Graveyard",
+   "Mill",
+   "Multiple water sources",
+   "Parish church",
+   "Priest (resident)"
+  ],
+  "roleEdit": {
+   "to": "Caravanserai",
+   "role": "Caravanserai",
+   "title": "the priest",
+   "office": "Caravanserai",
+   "hats": "the priest and Caravanserai",
+   "powerLine": "Caravanserai, first of Priestly Guidance",
+   "conn": "Caravanserai Rania al-Din, the priest",
+   "honorific": "Imam",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "vacant": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Acting Elder Priest Rania al-Din, the priest",
+   "honorific": "Imam",
+   "keeperForm": "Acting Elder Priest",
+   "keeperLine": "Acting Elder Priest Rania al-Din, the priest, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "vacantPub": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Acting Elder Priest Rania al-Din, the priest",
+   "honorific": "Imam",
+   "keeperForm": "Acting Elder Priest",
+   "keeperLine": "Acting Elder Priest Rania al-Din, the priest, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "transfers": []
+ },
+ {
+  "id": "tip/V/dp-village-70",
+  "name": "Zenobia Julianus",
+  "base": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Zenobia Julianus, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "basePub": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Zenobia Julianus, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "renameReceipt": {
+   "changed": true,
+   "touched": [
+    "npcs[].name",
+    "relationships[].npc1Name",
+    "relationships[].npc2Name",
+    "stress.cast.roles[].name",
+    "stress.cast.levers[].holderName",
+    "stressors.cast.roles[].name",
+    "stressors.cast.levers[].holderName"
+   ]
+  },
+  "rename": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Elder Priestess Zenobia Wendt, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "pool": [
+   "Ale house",
+   "Blacksmith",
+   "Common grazing land",
+   "Dairy farmer",
+   "Dwellings (15-100)",
+   "Farmland",
+   "Graveyard",
+   "Mill",
+   "Multiple water sources",
+   "Pack animal trader",
+   "Parish church",
+   "Priest (resident)",
+   "Shepherd",
+   "Travelers' inn"
+  ],
+  "roleEdit": {
+   "to": "Ale house",
+   "role": "Ale house",
+   "title": "the priestess",
+   "office": "Ale house",
+   "hats": "the priestess and Ale house",
+   "powerLine": "Ale house, first of Priestly Guidance",
+   "conn": "Ale house Zenobia Julianus, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "vacant": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Acting Elder Priestess Zenobia Julianus, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "Acting Elder Priestess",
+   "keeperLine": "Acting Elder Priestess Zenobia Julianus, the priestess, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "vacantPub": {
+   "role": "Elder Priestess",
+   "title": "the priestess",
+   "office": "Elder Priestess",
+   "hats": "the priestess",
+   "powerLine": "Elder Priestess, first of Priestly Guidance",
+   "conn": "Acting Elder Priestess Zenobia Julianus, the priestess",
+   "honorific": "Priestess",
+   "keeperForm": "Acting Elder Priestess",
+   "keeperLine": "Acting Elder Priestess Zenobia Julianus, the priestess, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess",
+    "Elder Priestess"
+   ]
+  },
+  "transfers": [
+   {
+    "p": "Newcomers' Settlement",
+    "cause": "coup",
+    "kept": false,
+    "gov": "Elder Council",
+    "moved": []
+   },
+   {
+    "p": "Newcomers' Settlement",
+    "cause": "election",
+    "kept": false,
+    "gov": "Elder Council",
+    "moved": []
+   },
+   {
+    "p": "Newcomers' Settlement",
+    "cause": "succession",
+    "kept": false,
+    "gov": "Elder Council",
+    "moved": []
+   },
+   {
+    "p": "Newcomers' Settlement",
+    "cause": "conquest",
+    "kept": false,
+    "gov": "Elder Council",
+    "moved": []
+   },
+   {
+    "p": "Newcomers' Settlement",
+    "cause": "appointment",
+    "kept": false,
+    "gov": "Elder Council",
+    "moved": []
+   }
+  ]
+ },
+ {
+  "id": "line/V/dp-village-70",
+  "name": "Zenobia Julianus",
+  "base": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Zenobia Julianus, the priest",
+   "honorific": "Priest",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "basePub": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Zenobia Julianus, the priest",
+   "honorific": "Priest",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "renameReceipt": {
+   "changed": true,
+   "touched": [
+    "npcs[].name",
+    "relationships[].npc1Name",
+    "relationships[].npc2Name",
+    "stress.cast.roles[].name",
+    "stress.cast.levers[].holderName",
+    "stressors.cast.roles[].name",
+    "stressors.cast.levers[].holderName"
+   ]
+  },
+  "rename": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Elder Priest Zenobia Wendt, the priest",
+   "honorific": "Priest",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "pool": [
+   "Ale house",
+   "Blacksmith",
+   "Common grazing land",
+   "Dairy farmer",
+   "Dwellings (15-100)",
+   "Farmland",
+   "Graveyard",
+   "Mill",
+   "Multiple water sources",
+   "Pack animal trader",
+   "Parish church",
+   "Priest (resident)",
+   "Shepherd",
+   "Travelers' inn"
+  ],
+  "roleEdit": {
+   "to": "Ale house",
+   "role": "Ale house",
+   "title": "the priest",
+   "office": "Ale house",
+   "hats": "the priest and Ale house",
+   "powerLine": "Ale house, first of Priestly Guidance",
+   "conn": "Ale house Zenobia Julianus, the priest",
+   "honorific": "Priest",
+   "keeperForm": "",
+   "keeperLine": "",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "vacant": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Acting Elder Priest Zenobia Julianus, the priest",
+   "honorific": "Priest",
+   "keeperForm": "Acting Elder Priest",
+   "keeperLine": "Acting Elder Priest Zenobia Julianus, the priest, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "vacantPub": {
+   "role": "Elder Priest",
+   "title": "the priest",
+   "office": "Elder Priest",
+   "hats": "the priest",
+   "powerLine": "Elder Priest, first of Priestly Guidance",
+   "conn": "Acting Elder Priest Zenobia Julianus, the priest",
+   "honorific": "Priest",
+   "keeperForm": "Acting Elder Priest",
+   "keeperLine": "Acting Elder Priest Zenobia Julianus, the priest, keeps the seat meanwhile.",
+   "ties": [
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest",
+    "Elder Priest"
+   ]
+  },
+  "transfers": [
+   {
+    "p": "Newcomers' Settlement",
+    "cause": "coup",
+    "kept": false,
+    "gov": "Elder Council",
+    "moved": []
+   },
+   {
+    "p": "Newcomers' Settlement",
+    "cause": "election",
+    "kept": false,
+    "gov": "Elder Council",
+    "moved": []
+   },
+   {
+    "p": "Newcomers' Settlement",
+    "cause": "succession",
+    "kept": false,
+    "gov": "Elder Council",
+    "moved": []
+   },
+   {
+    "p": "Newcomers' Settlement",
+    "cause": "conquest",
+    "kept": false,
+    "gov": "Elder Council",
+    "moved": []
+   },
+   {
+    "p": "Newcomers' Settlement",
+    "cause": "appointment",
+    "kept": false,
+    "gov": "Elder Council",
+    "moved": []
+   }
+  ]
+ }
+]

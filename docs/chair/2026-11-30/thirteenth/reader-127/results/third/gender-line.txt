@@ -1,0 +1,54 @@
+src/generators/npcGenerator.js:92:  const gender = _rng() > 0.5 ? 'male' : 'female';
+src/generators/npcGenerator.js:93:  const fullName = pickFirst(culture, gender, true, tier);
+src/generators/npcGenerator.js:132:    gender,
+src/generators/npcGenerator.js:229:export const pickFirst = (culture = 'germanic', gender = 'male', withSurname = true, tier = 'town') => {
+src/generators/npcGenerator.js:234:  const namePool = gender === 'female' ? data.femaleNames : data.maleNames;
+src/generators/generateSettlementPipeline.js:260:      npc1Role: first?.role != null ? styledTitleOf(first.role, first.gender) : rel.npc1Role, // COHERENCE-POWERS-8 (R2): the styled title, one home
+src/generators/generateSettlementPipeline.js:262:      npc2Role: second?.role != null ? styledTitleOf(second.role, second.gender) : rel.npc2Role,
+src/generators/steps/resolveCrisisCast.js:87:      const gender = castHash(seed, crisisId, 'temporary-gender') < 1 / 2 ? 'female' : 'male';
+src/generators/steps/resolveCrisisCast.js:88:      const name = pickFirst(String(config.culture || 'germanic'), gender, true, String(settlement.tier || 'town'));
+src/generators/steps/resolveCrisisCast.js:93:        id, name, gender, role: STAND_IN_ROLE[crisisId] || STAND_IN_ROLE_FALLBACK, category: 'civic',
+src/generators/people/ties.js:208:      npc1Role: styledTitleOf(from.role, from.gender), // COHERENCE-POWERS-8 (R2): the role word her card styles her by
+src/generators/people/ties.js:209:      npc2Role: styledTitleOf(to.role, to.gender),
+src/generators/people/representatives.js:571:  for (const card of cards) { const t = titleForHolder(card.title, card.gender); if (t !== card.title) { card.title = t; if (card.role === card.institution?.title) card.role = t; } }
+src/generators/people/castPowers.js:350:      card.title = titleForHolder(row.title, card.gender); // TAIL-TITLES K-C: the holder's form, after the draw
+src/generators/people/goals.js:456:  /** @type {Array<{ name: string, gender?: unknown, role?: unknown }>} */ const out = [];
+src/generators/people/goals.js:462:    if (cards.length === 1) out.push({ name, gender: rec(cards[0]).gender, role: rec(cards[0]).role });
+src/data/holderTitleForms.js:34:/** The title a holder of `gender` bears for the face `title`. @param {unknown} title @param {unknown} gender @returns {any} */
+src/data/holderTitleForms.js:35:export function titleForHolder(title, gender) {
+src/data/holderTitleForms.js:38:  const form = forms && (gender === 'female' ? forms.female : gender === 'male' ? forms.male : undefined);
+src/data/faceHonorifics.js:382:export function honorificOfTitle(title, gender, seed, place = {}) {
+src/data/faceHonorifics.js:391:    return typeof h === 'string' ? h : gender === 'female' ? h.female : h.male;
+src/data/faceHonorifics.js:408:export function styledTitleOf(title, gender) {
+src/data/faceHonorifics.js:409:  { const held = titleForHolder(title, gender); if (held !== title) return held; } // TAIL-TITLES K-C: the holder's form, one leaf
+src/data/faceHonorifics.js:410:  if (gender !== 'female' || typeof title !== 'string' || !title) return title;
+src/data/people/personMention.js:45:/** @typedef {{ name?: unknown, gender?: unknown, role?: unknown }} MentionCard */
+src/data/people/personMention.js:100:  const g = str(card?.gender);
+src/data/people/personMention.js:184:  if (!noPronoun && (p.gender === 'female' || p.gender === 'male') && !others.some((q) => q.gender === p.gender)) return { pronoun: p.gender };
+src/data/people/personMention.js:245:  /** @type {Array<{ p: { name: string, gender: string, role: string, shared: boolean }, start: number, end: number }>} */
+src/data/people/personMention.js:310:  /** @type {Array<{ name: string, gender: string, role: string, shared: boolean, card: unknown }>} */
+src/data/people/personMention.js:317:    people.push({ name, gender: str(c?.gender), role: str(c?.role), shared: false, card: c });
+src/domain/display/galleryVeil.js:160:    floor: ['id', 'name', 'role', 'title', 'category', 'gender', 'presentation',
+src/domain/npc/npcOps.js:202:/** @param {Prng} rng @param {NamingPool} cultureData @param {string} gender @returns {string} */
+src/domain/npc/npcOps.js:203:function pickFromNaming(rng, cultureData, gender) {
+src/domain/npc/npcOps.js:204:  const first = (gender === 'female' ? cultureData?.femaleNames : cultureData?.maleNames) || cultureData?.maleNames || [];
+src/domain/npc/npcOps.js:231:  const gender = rng.pick(_GENDERS);
+src/domain/npc/npcOps.js:232:  const name = pickFromNaming(rng, namingData, gender);
+src/domain/npc/npcOps.js:245:    gender,
+src/domain/prose/entryWalker.js:574:  if (typeof ground.gender !== 'string') {
+src/domain/prose/entryWalker.js:576:      out.notExecutable.push(finding(entry, 'C3', 'pronoun vs gender (no gender given)',
+src/domain/prose/entryWalker.js:577:        clauseHolding(entry.text, 'he'), 'gender', 'not supplied',
+src/domain/prose/entryWalker.js:578:        'the line carries a gendered pronoun and the ground supplies no bearer gender'));
+src/domain/prose/entryWalker.js:583:    const wrong = (ground.gender === 'female' && male && !female)
+src/domain/prose/entryWalker.js:584:      || (ground.gender === 'male' && female && !male);
+src/domain/prose/entryWalker.js:586:      out.fails.push(finding(entry, 'C3', 'pronoun contradicts the bearer\'s gender',
+src/domain/prose/entryWalker.js:587:        clauseHolding(entry.text, male ? 'he' : 'she'), 'gender', ground.gender,
+src/domain/prose/entryWalker.js:588:        `the line's pronoun contradicts the typed gender "${ground.gender}"`));
+src/domain/prose/entryGround.js:69:    gender: undefined,
+src/domain/people/patronage.js:196:  title: String(styledTitleOf(card.title ?? card.role ?? '', card.gender)), // COHERENCE-POWERS-8 (R2's one home): a woman lord is "the lady" here too
+src/domain/people/seatKeeper.js:71:  const honorific = honorificOfTitle(inst.title, c.gender, `${String(c.id || c.name || '')}::${String(inst.key || '')}`, { culture });
+src/domain/people/cardDoor.js:55:  return honorificOfTitle(inst.title, c.gender, `${String(c.id || c.name || '')}::${inst.name}`, place);
+src/pdf/sections/NotableNPCs.jsx:196:          npc.gender ? { label: 'Sex', value: humanize(npc.gender) } : null,
+src/pdf/sections/NPCQuickRef.jsx:70:        {(npc.race || npc.gender || npc.age) && (
+src/pdf/sections/NPCQuickRef.jsx:72:            {[npc.race && humanize(npc.race), npc.gender && humanize(npc.gender), npc.age && ageLabel(npc.age)]
+src/pdf/lib/viewModel.js:780:      gender: n?.gender || null,

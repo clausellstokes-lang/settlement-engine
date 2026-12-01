@@ -1,0 +1,12 @@
+{
+ "cards": 52332,
+ "moved": 0,
+ "towns": 0,
+ "byFace": {}
+}
+{
+ "cards": 52341,
+ "moved": 0,
+ "towns": 0,
+ "byFace": {}
+}

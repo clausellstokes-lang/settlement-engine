@@ -1,0 +1,52 @@
+{
+ "cards": 52332,
+ "faceOfRoleNotBaseRole": 1237,
+ "faceOfTitleNotBaseTitle": 1321,
+ "cultureTrueFaceOfRoleNotBaseRole": 8,
+ "keyEx": [
+  "C/dp-city-0 Mariam ibn Khalid: faceOfRole(tip)=\"the front man\" base role=\"the nominal owner\"",
+  "C/dp-city-0 Mariam ibn Khalid: faceOfTitle(tip)=\"the front man\" base title=\"the nominal owner\"",
+  "C/dp-city-1 Chac Xib: faceOfRole(tip)=\"the foundling-mother\" base role=\"the foundling-keeper\"",
+  "C/dp-city-1 Chac Xib: faceOfTitle(tip)=\"the foundling-mother\" base title=\"the foundling-keeper\"",
+  "C/dp-city-1 Chac Chel Lahun: faceOfRole(tip)=\"the front man\" base role=\"the nominal owner\"",
+  "C/dp-city-1 Chac Chel Lahun: faceOfTitle(tip)=\"the front man\" base title=\"the nominal owner\""
+ ],
+ "sovereignTownsDiffer": 0,
+ "sovEx": [],
+ "holders": 10,
+ "crisisHolderChecks": 523320,
+ "crisisHolderDiffer": 72,
+ "chkEx": [
+  "V/dp-village-126 Eadgyth Klein {\"roles\":[\"lord\",\"lady\",\"mayor\",\"governor\",\"headman\",\"boat-headman\",\"monarch\",\"elder\",\"eldest\",\"alderman\",\"councillor\",\"burgomaster\",\"reeve\",\"steward\",\"castellan\",\"regent\",\"commander\",\"marshal\",\"envoy\"],\"category\":[\"military\"],\"notRoles\":[\"grove\",\"priest\"]}: false -> true",
+  "V/dp-village-126 Eadgyth Klein {\"roles\":[\"lord\",\"lady\",\"mayor\",\"governor\",\"headman\",\"boat-headman\",\"monarch\",\"elder\",\"eldest\",\"alderman\",\"councillor\",\"burgomaster\",\"reeve\",\"steward\",\"castellan\",\"regent\",\"commander\",\"marshal\"],\"category\":[\"military\"],\"notRoles\":[\"grove\",\"priest\"]}: false -> true",
+  "V/dp-village-126 Eadgyth Klein {\"roles\":[\"lord\",\"lady\",\"mayor\",\"governor\",\"headman\",\"boat-headman\",\"monarch\",\"elder\",\"eldest\",\"alderman\",\"councillor\",\"burgomaster\",\"reeve\",\"steward\",\"castellan\",\"regent\",\"granary\",\"granaries\",\"warehouse\",\"quartermaster\"],\"notRoles\":[\"grove\",\"priest\"]}: false -> true",
+  "V/dp-village-126 Eadgyth Klein {\"roles\":[\"lord\",\"lady\",\"mayor\",\"governor\",\"headman\",\"boat-headman\",\"monarch\",\"elder\",\"eldest\",\"alderman\",\"councillor\",\"burgomaster\",\"reeve\",\"steward\",\"castellan\",\"regent\",\"treasurer\",\"chancellor\",\"administrator\",\"mint\",\"magistrate\"],\"notRoles\":[\"grove\",\"priest\"]}: false -> true",
+  "V/dp-village-126 Eadgyth Klein {\"roles\":[\"lord\",\"lady\",\"mayor\",\"governor\",\"headman\",\"boat-headman\",\"monarch\",\"elder\",\"eldest\",\"alderman\",\"councillor\",\"burgomaster\",\"reeve\",\"steward\",\"castellan\",\"regent\",\"treasurer\",\"chancellor\",\"administrator\",\"mint\",\"magistrate\",\"exchange\",\"banker\",\"notary\",\"scribe\",\"clerk\",\"lawyer\",\"envoy\"],\"category\":[\"government\"],\"notRoles\":[\"grove\",\"priest\"]}: false -> true"
+ ]
+}
+{
+ "cards": 52341,
+ "faceOfRoleNotBaseRole": 2887,
+ "faceOfTitleNotBaseTitle": 2990,
+ "cultureTrueFaceOfRoleNotBaseRole": 1658,
+ "keyEx": [
+  "C/dp-city-0 Zayd al-Rahman: faceOfRole(tip)=\"the dean\" base role=\"the senior priest\"",
+  "C/dp-city-0 Zayd al-Rahman: faceOfTitle(tip)=\"the dean\" base title=\"the senior priest\"",
+  "C/dp-city-0 Mariam ibn Khalid: faceOfRole(tip)=\"the front man\" base role=\"the nominal owner\"",
+  "C/dp-city-0 Mariam ibn Khalid: faceOfTitle(tip)=\"the front man\" base title=\"the nominal owner\"",
+  "C/dp-city-1 Snake Ul: faceOfRole(tip)=\"the dean\" base role=\"the senior priest\"",
+  "C/dp-city-1 Snake Ul: faceOfTitle(tip)=\"the dean\" base title=\"the senior priest\""
+ ],
+ "sovereignTownsDiffer": 0,
+ "sovEx": [],
+ "holders": 10,
+ "crisisHolderChecks": 523410,
+ "crisisHolderDiffer": 72,
+ "chkEx": [
+  "V/dp-village-126 Eadgyth Klein {\"roles\":[\"lord\",\"lady\",\"mayor\",\"governor\",\"headman\",\"boat-headman\",\"monarch\",\"elder\",\"eldest\",\"alderman\",\"councillor\",\"burgomaster\",\"reeve\",\"steward\",\"castellan\",\"regent\",\"commander\",\"marshal\",\"envoy\"],\"category\":[\"military\"],\"notRoles\":[\"grove\",\"priest\"]}: false -> true",
+  "V/dp-village-126 Eadgyth Klein {\"roles\":[\"lord\",\"lady\",\"mayor\",\"governor\",\"headman\",\"boat-headman\",\"monarch\",\"elder\",\"eldest\",\"alderman\",\"councillor\",\"burgomaster\",\"reeve\",\"steward\",\"castellan\",\"regent\",\"commander\",\"marshal\"],\"category\":[\"military\"],\"notRoles\":[\"grove\",\"priest\"]}: false -> true",
+  "V/dp-village-126 Eadgyth Klein {\"roles\":[\"lord\",\"lady\",\"mayor\",\"governor\",\"headman\",\"boat-headman\",\"monarch\",\"elder\",\"eldest\",\"alderman\",\"councillor\",\"burgomaster\",\"reeve\",\"steward\",\"castellan\",\"regent\",\"granary\",\"granaries\",\"warehouse\",\"quartermaster\"],\"notRoles\":[\"grove\",\"priest\"]}: false -> true",
+  "V/dp-village-126 Eadgyth Klein {\"roles\":[\"lord\",\"lady\",\"mayor\",\"governor\",\"headman\",\"boat-headman\",\"monarch\",\"elder\",\"eldest\",\"alderman\",\"councillor\",\"burgomaster\",\"reeve\",\"steward\",\"castellan\",\"regent\",\"treasurer\",\"chancellor\",\"administrator\",\"mint\",\"magistrate\"],\"notRoles\":[\"grove\",\"priest\"]}: false -> true",
+  "V/dp-village-126 Eadgyth Klein {\"roles\":[\"lord\",\"lady\",\"mayor\",\"governor\",\"headman\",\"boat-headman\",\"monarch\",\"elder\",\"eldest\",\"alderman\",\"councillor\",\"burgomaster\",\"reeve\",\"steward\",\"castellan\",\"regent\",\"treasurer\",\"chancellor\",\"administrator\",\"mint\",\"magistrate\",\"exchange\",\"banker\",\"notary\",\"scribe\",\"clerk\",\"lawyer\",\"envoy\"],\"category\":[\"government\"],\"notRoles\":[\"grove\",\"priest\"]}: false -> true"
+ ]
+}

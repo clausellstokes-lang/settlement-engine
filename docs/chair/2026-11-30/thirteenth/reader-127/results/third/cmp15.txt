@@ -1,0 +1,217 @@
+render errors 0 rows { a: 15, b: 15, c: 15, d: 15, e: 15 }
+
+(1) per pairing, per surface: [man lines | her lines] summed over the 8 women's towns; then over the 7 men's towns
+a women: views 0|37  shareViews 0|37  dmShareViews 0|37  pdf 0|23  pdfvm 0|140  foundry 0|23  foundryDraft 0|23  tonight 0|8  tonightPlayers 0|8  grounding 0|8  voices 0|0  search 0|0  session 0|8  worldBook 0|8  worldBookPlayer 0|8
+a men:   views 31|0  shareViews 31|0  dmShareViews 31|0  pdf 20|0  pdfvm 117|0  foundry 20|0  foundryDraft 20|0  tonight 7|0  tonightPlayers 7|0  grounding 7|0  voices 0|0  search 0|0  session 7|0  worldBook 7|0  worldBookPlayer 7|0
+b women: views 21|16  shareViews 21|16  dmShareViews 21|16  pdf 8|15  pdfvm 124|16  foundry 8|15  foundryDraft 8|15  tonight 8|0  tonightPlayers 8|0  grounding 8|0  voices 0|0  search 0|0  session 8|0  worldBook 8|0  worldBookPlayer 8|0
+b men:   views 31|0  shareViews 31|0  dmShareViews 31|0  pdf 20|0  pdfvm 117|0  foundry 20|0  foundryDraft 20|0  tonight 7|0  tonightPlayers 7|0  grounding 7|0  voices 0|0  search 0|0  session 7|0  worldBook 7|0  worldBookPlayer 7|0
+c women: views 37|0  shareViews 37|0  dmShareViews 37|0  pdf 23|0  pdfvm 140|0  foundry 23|0  foundryDraft 23|0  tonight 8|0  tonightPlayers 8|0  grounding 8|0  voices 0|0  search 0|0  session 8|0  worldBook 8|0  worldBookPlayer 8|0
+c men:   views 31|0  shareViews 31|0  dmShareViews 31|0  pdf 20|0  pdfvm 117|0  foundry 20|0  foundryDraft 20|0  tonight 7|0  tonightPlayers 7|0  grounding 7|0  voices 0|0  search 0|0  session 7|0  worldBook 7|0  worldBookPlayer 7|0
+d women: views 37|0  shareViews 37|0  dmShareViews 37|0  pdf 23|0  pdfvm 140|0  foundry 23|0  foundryDraft 23|0  tonight 8|0  tonightPlayers 8|0  grounding 8|0  voices 0|0  search 0|0  session 8|0  worldBook 8|0  worldBookPlayer 8|0
+d men:   views 31|0  shareViews 31|0  dmShareViews 31|0  pdf 20|0  pdfvm 117|0  foundry 20|0  foundryDraft 20|0  tonight 7|0  tonightPlayers 7|0  grounding 7|0  voices 0|0  search 0|0  session 7|0  worldBook 7|0  worldBookPlayer 7|0
+e women: views 37|0  shareViews 37|0  dmShareViews 37|0  pdf 23|0  pdfvm 140|0  foundry 23|0  foundryDraft 23|0  tonight 8|0  tonightPlayers 8|0  grounding 8|0  voices 0|0  search 0|0  session 8|0  worldBook 8|0  worldBookPlayer 8|0
+e men:   views 31|0  shareViews 31|0  dmShareViews 31|0  pdf 20|0  pdfvm 117|0  foundry 20|0  foundryDraft 20|0  tonight 7|0  tonightPlayers 7|0  grounding 7|0  voices 0|0  search 0|0  session 7|0  worldBook 7|0  worldBookPlayer 7|0
+
+(2) TWIN: tip code, tip-born vs 1ef21e695-born, office word folded: 0 differing lines
+
+(2) TWIN: tip code, tip-born vs 1ef21e695-born, raw: 488 differing lines
+   V/dp-village-126 [views] -4 +4: - Systems/Institutions :: Connection: Elder Priestess Eadgyth Klein, the priestess || World/NPCs :: House of worship · Elder Priestess, first of Priestly Guidance || World/Relationships :: Elder Priestess · lifelong · the quarry master | + Systems/Institutions :: Connection: Elder Priest Eadgyth Klein, the priestess || World/NPCs :: House of worship · Elder Priest, first of Priestly Guidance || World/Relationships :: Elder Priest · lifelong · the quarry master
+   V/dp-village-126 [shareViews] -4 +4: - Systems/Institutions :: Connection: Elder Priestess Eadgyth Klein, the priestess || World/NPCs :: House of worship · Elder Priestess, first of Priestly Guidance || World/Relationships :: Elder Priestess · lifelong · the quarry master | + Systems/Institutions :: Connection: Elder Priest Eadgyth Klein, the priestess || World/NPCs :: House of worship · Elder Priest, first of Priestly Guidance || World/Relationships :: Elder Priest · lifelong · the quarry master
+   V/dp-village-126 [dmShareViews] -4 +4: - Systems/Institutions :: Connection: Elder Priestess Eadgyth Klein, the priestess || World/NPCs :: House of worship · Elder Priestess, first of Priestly Guidance || World/Relationships :: Elder Priestess · lifelong · the quarry master | + Systems/Institutions :: Connection: Elder Priest Eadgyth Klein, the priestess || World/NPCs :: House of worship · Elder Priest, first of Priestly Guidance || World/Relationships :: Elder Priest · lifelong · the quarry master
+   V/dp-village-126 [pdf] -2 +2: - Elder Priestess · Holds the seat || House of worship · Elder Priestess, first of Priestly Guidance | + Elder Priest · Holds the seat || House of worship · Elder Priest, first of Priestly Guidance
+   V/dp-village-126 [pdfvm] -2 +2: - Elder Priestess || Elder Priestess, first of Priestly Guidance | + Elder Priest || Elder Priest, first of Priestly Guidance
+   V/dp-village-126 [foundry] -2 +2: - Tonight
+{"name":"Tonight","markdown":"## What is urgent\nUlrike Richter has learned something about Wilhelmina Maier&#39;s family that the sawyer does not know.\n\n## Peo || NPC — Eadgyth Klein
+{"name":"NPC — Eadgyth Klein","markdown":"- **Role:** the priestess\n- **Member of:** Priestly Guidance\n- **House:** House of worship\n- **Standing:* | + Tonight
+{"name":"Tonight","markdown":"## What is urgent\nUlrike Richter has learned something about Wilhelmina Maier&#39;s family that the sawyer does not know.\n\n## Peo || NPC — Eadgyth Klein
+{"name":"NPC — Eadgyth Klein","markdown":"- **Role:** the priestess\n- **Member of:** Priestly Guidance\n- **House:** House of worship\n- **Standing:*
+   V/dp-village-126 [foundryDraft] -2 +2: - Tonight
+{"name":"Tonight","markdown":"## What is urgent\nUlrike Richter has learned something about Wilhelmina Maier&#39;s family that the sawyer does not know.\n\n## Peo || NPC — Eadgyth Klein
+{"name":"NPC — Eadgyth Klein","markdown":"- **Role:** the priestess\n- **Member of:** Priestly Guidance\n- **House:** House of worship\n- **Standing:* | + Tonight
+{"name":"Tonight","markdown":"## What is urgent\nUlrike Richter has learned something about Wilhelmina Maier&#39;s family that the sawyer does not know.\n\n## Peo || NPC — Eadgyth Klein
+{"name":"NPC — Eadgyth Klein","markdown":"- **Role:** the priestess\n- **Member of:** Priestly Guidance\n- **House:** House of worship\n- **Standing:*
+   V/dp-village-126 [tonight] -1 +1: - Elder Priestess | + Elder Priest
+   V/dp-village-126 [tonightPlayers] -1 +1: - Elder Priestess | + Elder Priest
+   V/dp-village-126 [grounding] -1 +1: - Elder Priestess | + Elder Priest
+   V/dp-village-126 [session] -1 +1: - Elder Priestess · Holds the seat | + Elder Priest · Holds the seat
+   V/dp-village-126 [worldBook] -1 +1: - Eadgyth Klein - Elder Priestess | + Eadgyth Klein - Elder Priest
+   V/dp-village-126 [worldBookPlayer] -1 +1: - Eadgyth Klein - Elder Priestess | + Eadgyth Klein - Elder Priest
+   V/dp-village-127 [views] -5 +5: - Systems/Institutions :: Connection: Elder Priestess Matrona Kamytzes, the priestess || World/NPCs :: House of worship · Elder Priestess, first of Priestly Guidance || World/Relationships :: Elder Priestess · devoted · the waystation keeper | + Systems/Institutions :: Connection: Elder Priest Matrona Kamytzes, the priestess || World/NPCs :: House of worship · Elder Priest, first of Priestly Guidance || World/Relationships :: Elder Priest · devoted · the waystation keeper
+   V/dp-village-127 [shareViews] -5 +5: - Systems/Institutions :: Connection: Elder Priestess Matrona Kamytzes, the priestess || World/NPCs :: House of worship · Elder Priestess, first of Priestly Guidance || World/Relationships :: Elder Priestess · devoted · the waystation keeper | + Systems/Institutions :: Connection: Elder Priest Matrona Kamytzes, the priestess || World/NPCs :: House of worship · Elder Priest, first of Priestly Guidance || World/Relationships :: Elder Priest · devoted · the waystation keeper
+   V/dp-village-127 [dmShareViews] -5 +5: - Systems/Institutions :: Connection: Elder Priestess Matrona Kamytzes, the priestess || World/NPCs :: House of worship · Elder Priestess, first of Priestly Guidance || World/Relationships :: Elder Priestess · devoted · the waystation keeper | + Systems/Institutions :: Connection: Elder Priest Matrona Kamytzes, the priestess || World/NPCs :: House of worship · Elder Priest, first of Priestly Guidance || World/Relationships :: Elder Priest · devoted · the waystation keeper
+   V/dp-village-127 [pdf] -3 +3: - Elder Priestess · Holds the seat || Ask who matters here and you hear eight names; Matrona Kamytzes, the priestess, Elder Priestess, first of Priestly Guidance, comes first. || House of worship · Elder Priestess, first of Priestly Guidance | + Elder Priest · Holds the seat || Ask who matters here and you hear eight names; Matrona Kamytzes, the priestess, Elder Priest, first of Priestly Guidance, comes first. || House of worship · Elder Priest, first of Priestly Guidance
+   V/dp-village-127 [pdfvm] -2 +2: - Elder Priestess || Elder Priestess, first of Priestly Guidance | + Elder Priest || Elder Priest, first of Priestly Guidance
+   V/dp-village-127 [foundry] -3 +3: - Tonight
+{"name":"Tonight","markdown":"## What is urgent\nA dispute over water access has run for two seasons, and those on each side of it no longer speak to one another. || NPC Quick Reference
+{"name":"NPC Quick Reference","markdown":"*Ask who matters here and you hear eight names; Matrona Kamytzes, the priestess, Elder Priestess, first of P || NPC — Matrona Kamytzes
+{"name":"NPC — Matrona Kamytzes","markdown":"- **Role:** the priestess\n- **Member of:** Priestly Guidance\n- **House:** House of worship\n- **Stan | + Tonight
+{"name":"Tonight","markdown":"## What is urgent\nA dispute over water access has run for two seasons, and those on each side of it no longer speak to one another. || NPC Quick Reference
+{"name":"NPC Quick Reference","markdown":"*Ask who matters here and you hear eight names; Matrona Kamytzes, the priestess, Elder Priest, first of Prie || NPC — Matrona Kamytzes
+{"name":"NPC — Matrona Kamytzes","markdown":"- **Role:** the priestess\n- **Member of:** Priestly Guidance\n- **House:** House of worship\n- **Stan
+   V/dp-village-127 [foundryDraft] -3 +3: - Tonight
+{"name":"Tonight","markdown":"## What is urgent\nA dispute over water access has run for two seasons, and those on each side of it no longer speak to one another. || NPC Quick Reference
+{"name":"NPC Quick Reference","markdown":"*Ask who matters here and you hear eight names; Matrona Kamytzes, the priestess, Elder Priestess, first of P || NPC — Matrona Kamytzes
+{"name":"NPC — Matrona Kamytzes","markdown":"- **Role:** the priestess\n- **Member of:** Priestly Guidance\n- **House:** House of worship\n- **Stan | + Tonight
+{"name":"Tonight","markdown":"## What is urgent\nA dispute over water access has run for two seasons, and those on each side of it no longer speak to one another. || NPC Quick Reference
+{"name":"NPC Quick Reference","markdown":"*Ask who matters here and you hear eight names; Matrona Kamytzes, the priestess, Elder Priest, first of Prie || NPC — Matrona Kamytzes
+{"name":"NPC — Matrona Kamytzes","markdown":"- **Role:** the priestess\n- **Member of:** Priestly Guidance\n- **House:** House of worship\n- **Stan
+   V/dp-village-127 [tonight] -1 +1: - Elder Priestess | + Elder Priest
+   V/dp-village-127 [tonightPlayers] -1 +1: - Elder Priestess | + Elder Priest
+   V/dp-village-127 [grounding] -1 +1: - Elder Priestess | + Elder Priest
+   V/dp-village-127 [session] -1 +1: - Elder Priestess · Holds the seat | + Elder Priest · Holds the seat
+   V/dp-village-127 [worldBook] -1 +1: - Matrona Kamytzes - Elder Priestess | + Matrona Kamytzes - Elder Priest
+   V/dp-village-127 [worldBookPlayer] -1 +1: - Matrona Kamytzes - Elder Priestess | + Matrona Kamytzes - Elder Priest
+   V/dp-village-148 [views] -6 +6: - Systems/Institutions :: Connection: Elder Priestess Nawal ibn Rashid, the priestess || World/NPCs :: House of worship · Elder Priestess, first of Priestly Guidance || World/Relationships :: Elder Priestess · formal · the salt master | + Systems/Institutions :: Connection: Elder Priest Nawal ibn Rashid, the priestess || World/NPCs :: House of worship · Elder Priest, first of Priestly Guidance || World/Relationships :: Elder Priest · formal · the salt master
+   V/dp-village-148 [shareViews] -6 +6: - Systems/Institutions :: Connection: Elder Priestess Nawal ibn Rashid, the priestess || World/NPCs :: House of worship · Elder Priestess, first of Priestly Guidance || World/Relationships :: Elder Priestess · formal · the salt master | + Systems/Institutions :: Connection: Elder Priest Nawal ibn Rashid, the priestess || World/NPCs :: House of worship · Elder Priest, first of Priestly Guidance || World/Relationships :: Elder Priest · formal · the salt master
+   V/dp-village-148 [dmShareViews] -6 +6: - Systems/Institutions :: Connection: Elder Priestess Nawal ibn Rashid, the priestess || World/NPCs :: House of worship · Elder Priestess, first of Priestly Guidance || World/Relationships :: Elder Priestess · formal · the salt master | + Systems/Institutions :: Connection: Elder Priest Nawal ibn Rashid, the priestess || World/NPCs :: House of worship · Elder Priest, first of Priestly Guidance || World/Relationships :: Elder Priest · formal · the salt master
+   V/dp-village-148 [pdf] -3 +3: - Elder Priestess · Holds the seat || Ask who matters here and you hear six names; Nawal ibn Rashid, the priestess, Elder Priestess, first of Priestly Guidance, comes first. || House of worship · Elder Priestess, first of Priestly Guidance | + Elder Priest · Holds the seat || Ask who matters here and you hear six names; Nawal ibn Rashid, the priestess, Elder Priest, first of Priestly Guidance, comes first. || House of worship · Elder Priest, first of Priestly Guidance
+   V/dp-village-148 [pdfvm] -2 +2: - Elder Priestess || Elder Priestess, first of Priestly Guidance | + Elder Priest || Elder Priest, first of Priestly Guidance
+   V/dp-village-148 [foundry] -3 +3: - Tonight
+{"name":"Tonight","markdown":"## What is urgent\nThe household that sells the most beyond the settlement has been throwing its weight around in community decision || NPC Quick Reference
+{"name":"NPC Quick Reference","markdown":"*Ask who matters here and you hear six names; Nawal ibn Rashid, the priestess, Elder Priestess, first of Pri || NPC — Nawal ibn Rashid
+{"name":"NPC — Nawal ibn Rashid","markdown":"- **Role:** the priestess\n- **Member of:** Priestly Guidance\n- **House:** House of worship\n- **Stan | + Tonight
+{"name":"Tonight","markdown":"## What is urgent\nThe household that sells the most beyond the settlement has been throwing its weight around in community decision || NPC Quick Reference
+{"name":"NPC Quick Reference","markdown":"*Ask who matters here and you hear six names; Nawal ibn Rashid, the priestess, Elder Priest, first of Priest || NPC — Nawal ibn Rashid
+{"name":"NPC — Nawal ibn Rashid","markdown":"- **Role:** the priestess\n- **Member of:** Priestly Guidance\n- **House:** House of worship\n- **Stan
+   V/dp-village-148 [foundryDraft] -3 +3: - Tonight
+{"name":"Tonight","markdown":"## What is urgent\nThe household that sells the most beyond the settlement has been throwing its weight around in community decision || NPC Quick Reference
+{"name":"NPC Quick Reference","markdown":"*Ask who matters here and you hear six names; Nawal ibn Rashid, the priestess, Elder Priestess, first of Pri || NPC — Nawal ibn Rashid
+{"name":"NPC — Nawal ibn Rashid","markdown":"- **Role:** the priestess\n- **Member of:** Priestly Guidance\n- **House:** House of worship\n- **Stan | + Tonight
+{"name":"Tonight","markdown":"## What is urgent\nThe household that sells the most beyond the settlement has been throwing its weight around in community decision || NPC Quick Reference
+{"name":"NPC Quick Reference","markdown":"*Ask who matters here and you hear six names; Nawal ibn Rashid, the priestess, Elder Priest, first of Priest || NPC — Nawal ibn Rashid
+{"name":"NPC — Nawal ibn Rashid","markdown":"- **Role:** the priestess\n- **Member of:** Priestly Guidance\n- **House:** House of worship\n- **Stan
+   V/dp-village-148 [tonight] -1 +1: - Elder Priestess | + Elder Priest
+   V/dp-village-148 [tonightPlayers] -1 +1: - Elder Priestess | + Elder Priest
+   V/dp-village-148 [grounding] -1 +1: - Elder Priestess | + Elder Priest
+   V/dp-village-148 [session] -1 +1: - Elder Priestess · Holds the seat | + Elder Priest · Holds the seat
+   V/dp-village-148 [worldBook] -1 +1: - Nawal ibn Rashid - Elder Priestess | + Nawal ibn Rashid - Elder Priest
+   V/dp-village-148 [worldBookPlayer] -1 +1: - Nawal ibn Rashid - Elder Priestess | + Nawal ibn Rashid - Elder Priest
+   V/dp-village-16 [views] -4 +4: - Systems/Institutions :: Connection: Elder Priestess Yanjmaa Kiyad, the priestess || World/NPCs :: House of worship · Elder Priestess, first of Priestly Guidance || World/Relationships :: Elder Priestess · crushing · the ferry keeper | + Systems/Institutions :: Connection: Elder Priest Yanjmaa Kiyad, the priestess || World/NPCs :: House of worship · Elder Priest, first of Priestly Guidance || World/Relationships :: Elder Priest · crushing · the ferry keeper
+   V/dp-village-16 [shareViews] -4 +4: - Systems/Institutions :: Connection: Elder Priestess Yanjmaa Kiyad, the priestess || World/NPCs :: House of worship · Elder Priestess, first of Priestly Guidance || World/Relationships :: Elder Priestess · crushing · the ferry keeper | + Systems/Institutions :: Connection: Elder Priest Yanjmaa Kiyad, the priestess || World/NPCs :: House of worship · Elder Priest, first of Priestly Guidance || World/Relationships :: Elder Priest · crushing · the ferry keeper
+   V/dp-village-16 [dmShareViews] -4 +4: - Systems/Institutions :: Connection: Elder Priestess Yanjmaa Kiyad, the priestess || World/NPCs :: House of worship · Elder Priestess, first of Priestly Guidance || World/Relationships :: Elder Priestess · crushing · the ferry keeper | + Systems/Institutions :: Connection: Elder Priest Yanjmaa Kiyad, the priestess || World/NPCs :: House of worship · Elder Priest, first of Priestly Guidance || World/Relationships :: Elder Priest · crushing · the ferry keeper
+   V/dp-village-16 [pdf] -3 +3: - Elder Priestess · Holds the seat || Ask who matters here and you hear four names; Yanjmaa Kiyad, the priestess, Elder Priestess, first of Priestly Guidance, comes first. || House of worship · Elder Priestess, first of Priestly Guidance | + Elder Priest · Holds the seat || Ask who matters here and you hear four names; Yanjmaa Kiyad, the priestess, Elder Priest, first of Priestly Guidance, comes first. || House of worship · Elder Priest, first of Priestly Guidance
+   V/dp-village-16 [pdfvm] -2 +2: - Elder Priestess || Elder Priestess, first of Priestly Guidance | + Elder Priest || Elder Priest, first of Priestly Guidance
+   V/dp-village-16 [foundry] -3 +3: - Tonight
+{"name":"Tonight","markdown":"## Active crisis\nReligious Conversion. A newcomer in Temürobo is pressed to choose a faith, and whichever they choose, half the pla || NPC Quick Reference
+{"name":"NPC Quick Reference","markdown":"*Ask who matters here and you hear four names; Yanjmaa Kiyad, the priestess, Elder Priestess, first of Pries || NPC — Yanjmaa Kiyad
+{"name":"NPC — Yanjmaa Kiyad","markdown":"- **Role:** the priestess\n- **Member of:** Priestly Guidance\n- **House:** House of worship\n- **Standing:* | + Tonight
+{"name":"Tonight","markdown":"## Active crisis\nReligious Conversion. A newcomer in Temürobo is pressed to choose a faith, and whichever they choose, half the pla || NPC Quick Reference
+{"name":"NPC Quick Reference","markdown":"*Ask who matters here and you hear four names; Yanjmaa Kiyad, the priestess, Elder Priest, first of Priestly || NPC — Yanjmaa Kiyad
+{"name":"NPC — Yanjmaa Kiyad","markdown":"- **Role:** the priestess\n- **Member of:** Priestly Guidance\n- **House:** House of worship\n- **Standing:*
+   V/dp-village-16 [foundryDraft] -3 +3: - Tonight
+{"name":"Tonight","markdown":"## Active crisis\nReligious Conversion. A newcomer in Temürobo is pressed to choose a faith, and whichever they choose, half the pla || NPC Quick Reference
+{"name":"NPC Quick Reference","markdown":"*Ask who matters here and you hear four names; Yanjmaa Kiyad, the priestess, Elder Priestess, first of Pries || NPC — Yanjmaa Kiyad
+{"name":"NPC — Yanjmaa Kiyad","markdown":"- **Role:** the priestess\n- **Member of:** Priestly Guidance\n- **House:** House of worship\n- **Standing:* | + Tonight
+{"name":"Tonight","markdown":"## Active crisis\nReligious Conversion. A newcomer in Temürobo is pressed to choose a faith, and whichever they choose, half the pla || NPC Quick Reference
+{"name":"NPC Quick Reference","markdown":"*Ask who matters here and you hear four names; Yanjmaa Kiyad, the priestess, Elder Priest, first of Priestly || NPC — Yanjmaa Kiyad
+{"name":"NPC — Yanjmaa Kiyad","markdown":"- **Role:** the priestess\n- **Member of:** Priestly Guidance\n- **House:** House of worship\n- **Standing:*
+   V/dp-village-16 [tonight] -1 +1: - Elder Priestess | + Elder Priest
+   V/dp-village-16 [tonightPlayers] -1 +1: - Elder Priestess | + Elder Priest
+   V/dp-village-16 [grounding] -1 +1: - Elder Priestess | + Elder Priest
+   V/dp-village-16 [session] -1 +1: - Elder Priestess · Holds the seat | + Elder Priest · Holds the seat
+   V/dp-village-16 [worldBook] -1 +1: - Yanjmaa Kiyad - Elder Priestess | + Yanjmaa Kiyad - Elder Priest
+   V/dp-village-16 [worldBookPlayer] -1 +1: - Yanjmaa Kiyad - Elder Priestess | + Yanjmaa Kiyad - Elder Priest
+   V/dp-village-31 [views] -4 +4: - Systems/Institutions :: Connection: Elder Priestess Jun He, the priestess || World/NPCs :: House of worship · Elder Priestess, first of Priestly Guidance || World/Relationships :: Elder Priestess · crushing · the miller | + Systems/Institutions :: Connection: Elder Priest Jun He, the priestess || World/NPCs :: House of worship · Elder Priest, first of Priestly Guidance || World/Relationships :: Elder Priest · crushing · the miller
+   V/dp-village-31 [shareViews] -4 +4: - Systems/Institutions :: Connection: Elder Priestess Jun He, the priestess || World/NPCs :: House of worship · Elder Priestess, first of Priestly Guidance || World/Relationships :: Elder Priestess · crushing · the miller | + Systems/Institutions :: Connection: Elder Priest Jun He, the priestess || World/NPCs :: House of worship · Elder Priest, first of Priestly Guidance || World/Relationships :: Elder Priest · crushing · the miller
+   V/dp-village-31 [dmShareViews] -4 +4: - Systems/Institutions :: Connection: Elder Priestess Jun He, the priestess || World/NPCs :: House of worship · Elder Priestess, first of Priestly Guidance || World/Relationships :: Elder Priestess · crushing · the miller | + Systems/Institutions :: Connection: Elder Priest Jun He, the priestess || World/NPCs :: House of worship · Elder Priest, first of Priestly Guidance || World/Relationships :: Elder Priest · crushing · the miller
+   V/dp-village-31 [pdf] -3 +3: - Elder Priestess · Holds the seat || Ask who matters here and you hear four names; Jun He, the priestess, Elder Priestess, first of Priestly Guidance, comes first. || House of worship · Elder Priestess, first of Priestly Guidance | + Elder Priest · Holds the seat || Ask who matters here and you hear four names; Jun He, the priestess, Elder Priest, first of Priestly Guidance, comes first. || House of worship · Elder Priest, first of Priestly Guidance
+   V/dp-village-31 [pdfvm] -2 +2: - Elder Priestess || Elder Priestess, first of Priestly Guidance | + Elder Priest || Elder Priest, first of Priestly Guidance
+   V/dp-village-31 [foundry] -3 +3: - Tonight
+{"name":"Tonight","markdown":"## What is urgent\nA dispute over rights on the marsh and access to water has run for two seasons, and those on each side of it no l || NPC Quick Reference
+{"name":"NPC Quick Reference","markdown":"*Ask who matters here and you hear four names; Jun He, the priestess, Elder Priestess, first of Priestly Gui || NPC — Jun He
+{"name":"NPC — Jun He","markdown":"- **Role:** the priestess\n- **Member of:** Priestly Guidance\n- **House:** House of worship\n- **Standing:** Elder Priest | + Tonight
+{"name":"Tonight","markdown":"## What is urgent\nA dispute over rights on the marsh and access to water has run for two seasons, and those on each side of it no l || NPC Quick Reference
+{"name":"NPC Quick Reference","markdown":"*Ask who matters here and you hear four names; Jun He, the priestess, Elder Priest, first of Priestly Guidan || NPC — Jun He
+{"name":"NPC — Jun He","markdown":"- **Role:** the priestess\n- **Member of:** Priestly Guidance\n- **House:** House of worship\n- **Standing:** Elder Priest
+   V/dp-village-31 [foundryDraft] -3 +3: - Tonight
+{"name":"Tonight","markdown":"## What is urgent\nA dispute over rights on the marsh and access to water has run for two seasons, and those on each side of it no l || NPC Quick Reference
+{"name":"NPC Quick Reference","markdown":"*Ask who matters here and you hear four names; Jun He, the priestess, Elder Priestess, first of Priestly Gui || NPC — Jun He
+{"name":"NPC — Jun He","markdown":"- **Role:** the priestess\n- **Member of:** Priestly Guidance\n- **House:** House of worship\n- **Standing:** Elder Priest | + Tonight
+{"name":"Tonight","markdown":"## What is urgent\nA dispute over rights on the marsh and access to water has run for two seasons, and those on each side of it no l || NPC Quick Reference
+{"name":"NPC Quick Reference","markdown":"*Ask who matters here and you hear four names; Jun He, the priestess, Elder Priest, first of Priestly Guidan || NPC — Jun He
+{"name":"NPC — Jun He","markdown":"- **Role:** the priestess\n- **Member of:** Priestly Guidance\n- **House:** House of worship\n- **Standing:** Elder Priest
+   V/dp-village-31 [tonight] -1 +1: - Elder Priestess | + Elder Priest
+
+(2) 1ef21e695 (its code, its births) vs the tip, raw: 286 differing lines
+   V/dp-village-126 [views] -2 +2: - World/Relationships :: Elder Priest · lifelong · the quarry master || World/Relationships :: the innkeeper · lifelong · Elder Priest | + World/Relationships :: Elder Priestess · lifelong · the quarry master || World/Relationships :: the innkeeper · lifelong · Elder Priestess
+   V/dp-village-126 [shareViews] -2 +2: - World/Relationships :: Elder Priest · lifelong · the quarry master || World/Relationships :: the innkeeper · lifelong · Elder Priest | + World/Relationships :: Elder Priestess · lifelong · the quarry master || World/Relationships :: the innkeeper · lifelong · Elder Priestess
+   V/dp-village-126 [dmShareViews] -2 +2: - World/Relationships :: Elder Priest · lifelong · the quarry master || World/Relationships :: the innkeeper · lifelong · Elder Priest | + World/Relationships :: Elder Priestess · lifelong · the quarry master || World/Relationships :: the innkeeper · lifelong · Elder Priestess
+   V/dp-village-126 [pdf] -1 +1: - Elder Priest · Holds the seat | + Elder Priestess · Holds the seat
+   V/dp-village-126 [pdfvm] -1 +1: - Elder Priest | + Elder Priestess
+   V/dp-village-126 [foundry] -1 +1: - Tonight
+{"name":"Tonight","markdown":"## What is urgent\nUlrike Richter has learned something about Wilhelmina Maier&#39;s family that the sawyer does not know.\n\n## Peo | + Tonight
+{"name":"Tonight","markdown":"## What is urgent\nUlrike Richter has learned something about Wilhelmina Maier&#39;s family that the sawyer does not know.\n\n## Peo
+   V/dp-village-126 [foundryDraft] -1 +1: - Tonight
+{"name":"Tonight","markdown":"## What is urgent\nUlrike Richter has learned something about Wilhelmina Maier&#39;s family that the sawyer does not know.\n\n## Peo | + Tonight
+{"name":"Tonight","markdown":"## What is urgent\nUlrike Richter has learned something about Wilhelmina Maier&#39;s family that the sawyer does not know.\n\n## Peo
+   V/dp-village-126 [tonight] -1 +1: - Elder Priest | + Elder Priestess
+   V/dp-village-126 [tonightPlayers] -1 +1: - Elder Priest | + Elder Priestess
+   V/dp-village-126 [grounding] -1 +1: - Elder Priest | + Elder Priestess
+   V/dp-village-126 [session] -1 +1: - Elder Priest · Holds the seat | + Elder Priestess · Holds the seat
+   V/dp-village-126 [worldBook] -1 +1: - Eadgyth Klein - Elder Priest | + Eadgyth Klein - Elder Priestess
+   V/dp-village-126 [worldBookPlayer] -1 +1: - Eadgyth Klein - Elder Priest | + Eadgyth Klein - Elder Priestess
+   V/dp-village-127 [views] -3 +3: - World/Relationships :: Elder Priest · devoted · the waystation keeper || World/Relationships :: the potter · crushing · Elder Priest || World/Relationships :: the miller · devoted · Elder Priest | + World/Relationships :: Elder Priestess · devoted · the waystation keeper || World/Relationships :: the potter · crushing · Elder Priestess || World/Relationships :: the miller · devoted · Elder Priestess
+   V/dp-village-127 [shareViews] -3 +3: - World/Relationships :: Elder Priest · devoted · the waystation keeper || World/Relationships :: the potter · crushing · Elder Priest || World/Relationships :: the miller · devoted · Elder Priest | + World/Relationships :: Elder Priestess · devoted · the waystation keeper || World/Relationships :: the potter · crushing · Elder Priestess || World/Relationships :: the miller · devoted · Elder Priestess
+   V/dp-village-127 [dmShareViews] -3 +3: - World/Relationships :: Elder Priest · devoted · the waystation keeper || World/Relationships :: the potter · crushing · Elder Priest || World/Relationships :: the miller · devoted · Elder Priest | + World/Relationships :: Elder Priestess · devoted · the waystation keeper || World/Relationships :: the potter · crushing · Elder Priestess || World/Relationships :: the miller · devoted · Elder Priestess
+   V/dp-village-127 [pdf] -1 +1: - Elder Priest · Holds the seat | + Elder Priestess · Holds the seat
+   V/dp-village-127 [pdfvm] -1 +1: - Elder Priest | + Elder Priestess
+   V/dp-village-127 [foundry] -1 +1: - Tonight
+{"name":"Tonight","markdown":"## What is urgent\nA dispute over water access has run for two seasons, and those on each side of it no longer speak to one another. | + Tonight
+{"name":"Tonight","markdown":"## What is urgent\nA dispute over water access has run for two seasons, and those on each side of it no longer speak to one another.
+   V/dp-village-127 [foundryDraft] -1 +1: - Tonight
+{"name":"Tonight","markdown":"## What is urgent\nA dispute over water access has run for two seasons, and those on each side of it no longer speak to one another. | + Tonight
+{"name":"Tonight","markdown":"## What is urgent\nA dispute over water access has run for two seasons, and those on each side of it no longer speak to one another.
+   V/dp-village-127 [tonight] -1 +1: - Elder Priest | + Elder Priestess
+   V/dp-village-127 [tonightPlayers] -1 +1: - Elder Priest | + Elder Priestess
+   V/dp-village-127 [grounding] -1 +1: - Elder Priest | + Elder Priestess
+   V/dp-village-127 [session] -1 +1: - Elder Priest · Holds the seat | + Elder Priestess · Holds the seat
+   V/dp-village-127 [worldBook] -1 +1: - Matrona Kamytzes - Elder Priest | + Matrona Kamytzes - Elder Priestess
+   V/dp-village-127 [worldBookPlayer] -1 +1: - Matrona Kamytzes - Elder Priest | + Matrona Kamytzes - Elder Priestess
+   V/dp-village-148 [views] -4 +4: - World/Relationships :: Elder Priest · formal · the salt master || World/Relationships :: the salt master · minor · Elder Priest || World/Relationships :: the boat-master · devoted · Elder Priest | + World/Relationships :: Elder Priestess · formal · the salt master || World/Relationships :: the salt master · minor · Elder Priestess || World/Relationships :: the boat-master · devoted · Elder Priestess
+   V/dp-village-148 [shareViews] -4 +4: - World/Relationships :: Elder Priest · formal · the salt master || World/Relationships :: the salt master · minor · Elder Priest || World/Relationships :: the boat-master · devoted · Elder Priest | + World/Relationships :: Elder Priestess · formal · the salt master || World/Relationships :: the salt master · minor · Elder Priestess || World/Relationships :: the boat-master · devoted · Elder Priestess
+   V/dp-village-148 [dmShareViews] -4 +4: - World/Relationships :: Elder Priest · formal · the salt master || World/Relationships :: the salt master · minor · Elder Priest || World/Relationships :: the boat-master · devoted · Elder Priest | + World/Relationships :: Elder Priestess · formal · the salt master || World/Relationships :: the salt master · minor · Elder Priestess || World/Relationships :: the boat-master · devoted · Elder Priestess
+   V/dp-village-148 [pdf] -1 +1: - Elder Priest · Holds the seat | + Elder Priestess · Holds the seat
+   V/dp-village-148 [pdfvm] -1 +1: - Elder Priest | + Elder Priestess
+   V/dp-village-148 [foundry] -1 +1: - Tonight
+{"name":"Tonight","markdown":"## What is urgent\nThe household that sells the most beyond the settlement has been throwing its weight around in community decision | + Tonight
+{"name":"Tonight","markdown":"## What is urgent\nThe household that sells the most beyond the settlement has been throwing its weight around in community decision
+   V/dp-village-148 [foundryDraft] -1 +1: - Tonight
+{"name":"Tonight","markdown":"## What is urgent\nThe household that sells the most beyond the settlement has been throwing its weight around in community decision | + Tonight
+{"name":"Tonight","markdown":"## What is urgent\nThe household that sells the most beyond the settlement has been throwing its weight around in community decision
+   V/dp-village-148 [tonight] -1 +1: - Elder Priest | + Elder Priestess
+   V/dp-village-148 [tonightPlayers] -1 +1: - Elder Priest | + Elder Priestess
+   V/dp-village-148 [grounding] -1 +1: - Elder Priest | + Elder Priestess
+   V/dp-village-148 [session] -1 +1: - Elder Priest · Holds the seat | + Elder Priestess · Holds the seat
+   V/dp-village-148 [worldBook] -1 +1: - Nawal ibn Rashid - Elder Priest | + Nawal ibn Rashid - Elder Priestess
+   V/dp-village-148 [worldBookPlayer] -1 +1: - Nawal ibn Rashid - Elder Priest | + Nawal ibn Rashid - Elder Priestess
+   V/dp-village-16 [views] -2 +2: - World/Relationships :: Elder Priest · crushing · the ferry keeper || World/Relationships :: the ferry keeper · crushing · Elder Priest | + World/Relationships :: Elder Priestess · crushing · the ferry keeper || World/Relationships :: the ferry keeper · crushing · Elder Priestess
+   V/dp-village-16 [shareViews] -2 +2: - World/Relationships :: Elder Priest · crushing · the ferry keeper || World/Relationships :: the ferry keeper · crushing · Elder Priest | + World/Relationships :: Elder Priestess · crushing · the ferry keeper || World/Relationships :: the ferry keeper · crushing · Elder Priestess
+   V/dp-village-16 [dmShareViews] -2 +2: - World/Relationships :: Elder Priest · crushing · the ferry keeper || World/Relationships :: the ferry keeper · crushing · Elder Priest | + World/Relationships :: Elder Priestess · crushing · the ferry keeper || World/Relationships :: the ferry keeper · crushing · Elder Priestess
+   V/dp-village-16 [pdf] -1 +1: - Elder Priest · Holds the seat | + Elder Priestess · Holds the seat
+   V/dp-village-16 [pdfvm] -1 +1: - Elder Priest | + Elder Priestess
+   V/dp-village-16 [foundry] -1 +1: - Tonight
+{"name":"Tonight","markdown":"## Active crisis\nReligious Conversion. A newcomer in Temürobo is pressed to choose a faith, and whichever they choose, half the pla | + Tonight
+{"name":"Tonight","markdown":"## Active crisis\nReligious Conversion. A newcomer in Temürobo is pressed to choose a faith, and whichever they choose, half the pla
+   V/dp-village-16 [foundryDraft] -1 +1: - Tonight
+{"name":"Tonight","markdown":"## Active crisis\nReligious Conversion. A newcomer in Temürobo is pressed to choose a faith, and whichever they choose, half the pla | + Tonight
+{"name":"Tonight","markdown":"## Active crisis\nReligious Conversion. A newcomer in Temürobo is pressed to choose a faith, and whichever they choose, half the pla
+   V/dp-village-16 [tonight] -1 +1: - Elder Priest | + Elder Priestess
+   V/dp-village-16 [tonightPlayers] -1 +1: - Elder Priest | + Elder Priestess
+   V/dp-village-16 [grounding] -1 +1: - Elder Priest | + Elder Priestess
+   V/dp-village-16 [session] -1 +1: - Elder Priest · Holds the seat | + Elder Priestess · Holds the seat
+   V/dp-village-16 [worldBook] -1 +1: - Yanjmaa Kiyad - Elder Priest | + Yanjmaa Kiyad - Elder Priestess
+   V/dp-village-16 [worldBookPlayer] -1 +1: - Yanjmaa Kiyad - Elder Priest | + Yanjmaa Kiyad - Elder Priestess
+   V/dp-village-31 [views] -2 +2: - World/Relationships :: Elder Priest · crushing · the miller || World/Relationships :: the miller · minor · Elder Priest | + World/Relationships :: Elder Priestess · crushing · the miller || World/Relationships :: the miller · minor · Elder Priestess
+   V/dp-village-31 [shareViews] -2 +2: - World/Relationships :: Elder Priest · crushing · the miller || World/Relationships :: the miller · minor · Elder Priest | + World/Relationships :: Elder Priestess · crushing · the miller || World/Relationships :: the miller · minor · Elder Priestess
+   V/dp-village-31 [dmShareViews] -2 +2: - World/Relationships :: Elder Priest · crushing · the miller || World/Relationships :: the miller · minor · Elder Priest | + World/Relationships :: Elder Priestess · crushing · the miller || World/Relationships :: the miller · minor · Elder Priestess
+   V/dp-village-31 [pdf] -1 +1: - Elder Priest · Holds the seat | + Elder Priestess · Holds the seat
+   V/dp-village-31 [pdfvm] -1 +1: - Elder Priest | + Elder Priestess
+   V/dp-village-31 [foundry] -1 +1: - Tonight
+{"name":"Tonight","markdown":"## What is urgent\nA dispute over rights on the marsh and access to water has run for two seasons, and those on each side of it no l | + Tonight
+{"name":"Tonight","markdown":"## What is urgent\nA dispute over rights on the marsh and access to water has run for two seasons, and those on each side of it no l
+   V/dp-village-31 [foundryDraft] -1 +1: - Tonight
+{"name":"Tonight","markdown":"## What is urgent\nA dispute over rights on the marsh and access to water has run for two seasons, and those on each side of it no l | + Tonight
+{"name":"Tonight","markdown":"## What is urgent\nA dispute over rights on the marsh and access to water has run for two seasons, and those on each side of it no l
+   V/dp-village-31 [tonight] -1 +1: - Elder Priest | + Elder Priestess
+
+(2) 1ef21e695 vs the tip, office word folded: 0 differing lines

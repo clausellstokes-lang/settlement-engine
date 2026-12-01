@@ -1,0 +1,5 @@
+{"towns":1800,"manTowns":7,"herTowns":8}
+MAN paths {".npcs[].role":7,".relationships[].npc1Role":7,".relationships[].npc2Role":10}
+HER paths {".npcs[].role":8,".relationships[].npc1Role":8,".relationships[].npc2Role":13}
+HER towns V/dp-village-126 V/dp-village-127 V/dp-village-148 V/dp-village-16 V/dp-village-31 V/dp-village-49 V/dp-village-51 V/dp-village-70
+MAN leaves in a town with a woman holder: 0
