@@ -1,41 +1,43 @@
 ## BASE (no mutant), the near files: exit 0; ['Tests  57 passed (57)']
-## M14-a the name reference never followed (5f510d6e7's guard): RED, exit 1; ['Tests  2 failed | 55 passed (57)']
+## M14-a the name reference never followed (5f510d6e7's guard): RED, exit 1; ['Tests  3 failed | 54 passed (57)']
   × C dp-thorp-109: "Gregor Weber" renamed to a free name: his exact-name references follow; a power's stays; a "who" naming two people follows by the record's no-id rule; the rest of the copy equals th
-  × C dp-town-2: the factor's bracket dropped, put back, dropped again, then a free name: his references follow each act (the old name his alone each time); the brewer's never move 92ms
-## M14-b followed whether or not the old name was his alone: RED, exit 1; ['Tests  6 failed | 51 passed (57)']
-  × C dp-thorp-109: the old name ALSO an institution's exact name: an exact-name reference cannot say whom it means and is left as it stood (counted, the ids point); the institution's name kept 36ms
-  × C dp-thorp-109: a service also named "Gregor Weber": the reference is left as it stood; the card follows 31ms
-  × C dp-thorp-109: a power (its label) also named "Gregor Weber": the reference is left as it stood; the card follows 30ms
-  × C dp-thorp-109: a quarter also named "Gregor Weber": the reference is left as it stood; the card follows 33ms
-  × C dp-thorp-109: the town also named "Gregor Weber": the reference is left as it stood; the card follows 29ms
-  × C dp-thorp-109: another person also named "Gregor Weber": the reference is left as it stood; the card follows 27ms
+  × C dp-town-2: the factor's bracket dropped, put back, dropped again, then a free name: his references follow each act (the old name his alone each time); the brewer's never move 96ms
+  × C dp-thorp-109: ANOTHER PERSON of the exact name (two "Gregor Weber"): the record's join by name renames both cards (L2), so every holder of the old name takes the new one, and the reference follows
+## M14-b followed whether or not the old name was his alone: RED, exit 1; ['Tests  5 failed | 52 passed (57)']
+  × C dp-thorp-109: the old name ALSO an institution's exact name: an exact-name reference cannot say whom it means and is left as it stood (counted, the ids point); the institution's name kept 40ms
+  × C dp-thorp-109: a service also named "Gregor Weber": the reference is left as it stood; the card follows 45ms
+  × C dp-thorp-109: a power (its label) also named "Gregor Weber": the reference is left as it stood; the card follows 33ms
+  × C dp-thorp-109: a quarter also named "Gregor Weber": the reference is left as it stood; the card follows 32ms
+  × C dp-thorp-109: the town also named "Gregor Weber": the reference is left as it stood; the card follows 30ms
 ## M14-c `via` not in the list: RED, exit 1; ['Tests  1 failed | 56 passed (57)']
   × C dp-thorp-109: "Gregor Weber" renamed to a free name: his exact-name references follow; a power's stays; a "who" naming two people follows by the record's no-id rule; the rest of the copy equals th
 ## M14-d `who` not in the list: RED, exit 1; ['Tests  2 failed | 55 passed (57)']
   × C dp-thorp-109: "Gregor Weber" renamed to a free name: his exact-name references follow; a power's stays; a "who" naming two people follows by the record's no-id rule; the rest of the copy equals th
-  × C dp-town-2: the factor's bracket dropped, put back, dropped again, then a free name: his references follow each act (the old name his alone each time); the brewer's never move 94ms
-## M14-e another PERSON of the exact name not counted (twins): RED, exit 1; ['Tests  1 failed | 56 passed (57)']
-  × C dp-thorp-109: another person also named "Gregor Weber": the reference is left as it stood; the card follows 32ms
+  × C dp-town-2: the factor's bracket dropped, put back, dropped again, then a free name: his references follow each act (the old name his alone each time); the brewer's never move 115ms
+## M14-e another PERSON of the exact name counted as a holder (twins block: 2a3def61b's rule): RED, exit 1; ['Tests  1 failed | 56 passed (57)']
+  × C dp-thorp-109: ANOTHER PERSON of the exact name (two "Gregor Weber"): the record's join by name renames both cards (L2), so every holder of the old name takes the new one, and the reference follows
 ## M14-f the services not counted: RED, exit 1; ['Tests  1 failed | 56 passed (57)']
-  × C dp-thorp-109: a service also named "Gregor Weber": the reference is left as it stood; the card follows 38ms
+  × C dp-thorp-109: a service also named "Gregor Weber": the reference is left as it stood; the card follows 66ms
 ## M14-g the town not counted: RED, exit 1; ['Tests  1 failed | 56 passed (57)']
-  × C dp-thorp-109: the town also named "Gregor Weber": the reference is left as it stood; the card follows 36ms
+  × C dp-thorp-109: the town also named "Gregor Weber": the reference is left as it stood; the card follows 34ms
 ## M14-h powers, houses and quarters not counted: RED, exit 1; ['Tests  3 failed | 54 passed (57)']
-  × C dp-thorp-109: the old name ALSO an institution's exact name: an exact-name reference cannot say whom it means and is left as it stood (counted, the ids point); the institution's name kept 116ms
-  × C dp-thorp-109: a power (its label) also named "Gregor Weber": the reference is left as it stood; the card follows 27ms
-  × C dp-thorp-109: a quarter also named "Gregor Weber": the reference is left as it stood; the card follows 27ms
-## M14-i asked of the record as handed (renamed), not as it stood before: RED, exit 1; ['Tests  2 failed | 55 passed (57)']
+  × C dp-thorp-109: the old name ALSO an institution's exact name: an exact-name reference cannot say whom it means and is left as it stood (counted, the ids point); the institution's name kept 33ms
+  × C dp-thorp-109: a power (its label) also named "Gregor Weber": the reference is left as it stood; the card follows 29ms
+  × C dp-thorp-109: a quarter also named "Gregor Weber": the reference is left as it stood; the card follows 33ms
+## M14-i asked of the record as handed (renamed), not as it stood before: RED, exit 1; ['Tests  3 failed | 54 passed (57)']
   × C dp-thorp-109: "Gregor Weber" renamed to a free name: his exact-name references follow; a power's stays; a "who" naming two people follows by the record's no-id rule; the rest of the copy equals th
-  × C dp-town-2: the factor's bracket dropped, put back, dropped again, then a free name: his references follow each act (the old name his alone each time); the brewer's never move 117ms
-## S9-f2 again (the equality guard dropped: a leaf that IS the old name takes the no-id rule): RED, exit 1; ['Tests  3 failed | 54 passed (57)']
-  × C dp-thorp-109: a SERVICE alone named "Gregor Weber" (no house of that name, so the no-id rule is not null): the man renamed to a free name, the copy keeps the service's name, as the record does 55m
-  × C dp-town-2: the factor's bracket dropped, put back, dropped again, then a free name: his references follow each act (the old name his alone each time); the brewer's never move 109ms
-  × C dp-thorp-109: a service also named "Gregor Weber": the reference is left as it stood; the card follows 36ms
+  × C dp-town-2: the factor's bracket dropped, put back, dropped again, then a free name: his references follow each act (the old name his alone each time); the brewer's never move 106ms
+  × C dp-thorp-109: ANOTHER PERSON of the exact name (two "Gregor Weber"): the record's join by name renames both cards (L2), so every holder of the old name takes the new one, and the reference follows
+## S9-f2 again (the equality guard dropped: a leaf that IS the old name takes the no-id rule): RED, exit 1; ['Tests  4 failed | 53 passed (57)']
+  × C dp-thorp-109: a SERVICE alone named "Gregor Weber" (no house of that name, so the no-id rule is not null): the man renamed to a free name, the copy keeps the service's name, as the record does 85m
+  × C dp-town-2: the factor's bracket dropped, put back, dropped again, then a free name: his references follow each act (the old name his alone each time); the brewer's never move 134ms
+  × C dp-thorp-109: a service also named "Gregor Weber": the reference is left as it stood; the card follows 35ms
+  × C dp-thorp-109: ANOTHER PERSON of the exact name (two "Gregor Weber"): the record's join by name renames both cards (L2), so every holder of the old name takes the new one, and the reference follows
 ## S9-f again (every list entry `name` equal to the old name moves): RED, exit 1; ['Tests  4 failed | 53 passed (57)']
-  × C dp-thorp-109: an institution named "Gregor Weber" beside the man; the man renamed to a free name: the copy keeps the institution's name, as the record does; the copy equals the record 40ms
-  × C dp-thorp-109: a SERVICE alone named "Gregor Weber" (no house of that name, so the no-id rule is not null): the man renamed to a free name, the copy keeps the service's name, as the record does 49m
+  × C dp-thorp-109: an institution named "Gregor Weber" beside the man; the man renamed to a free name: the copy keeps the institution's name, as the record does; the copy equals the record 38ms
+  × C dp-thorp-109: a SERVICE alone named "Gregor Weber" (no house of that name, so the no-id rule is not null): the man renamed to a free name, the copy keeps the service's name, as the record does 52m
   × C dp-town-2: the factor renamed "Weekly market" (an institution's and a service's exact name), then a free name: the copy keeps both names, as the record does; every list home with a name: 0 moved 1
   × C dp-thorp-109: the old name ALSO an institution's exact name: an exact-name reference cannot say whom it means and is left as it stood (counted, the ids point); the institution's name kept 23ms
 restored; git status of the scratch worktree: ?? node_modules
 exit=0
-Tue Dec  1 19:16:03 UTC 2026
+Tue Dec  1 19:53:58 UTC 2026
