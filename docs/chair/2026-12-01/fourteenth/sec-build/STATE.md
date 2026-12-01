@@ -58,10 +58,17 @@ says what each statement does, never more. CONFIRMED = executed here; UNVERIFIED
   on the two pure modules: exit 0. NOT RUN: `deno check` / `deno test` / `deno lint` (CI's deno
   job is their gate).
 
-## Not yet
-- The registers (search-path baseline, mutation manifest,
-  lighting census LAST); tests/security and tests/lint whole; typechecks; TIP-130.md.
+- Gates: `tests/security` whole 2,136 passed (1 file skipped: it needs a real Postgres); `tests/lint` whole 5 red
+  of 3,462 (the line's own four, red on the base too, and `sourceCitationIntegrity` ARM 2: six rows for the
+  chair's ruling, TIP-130.md); type ratchet 167/167, strict domain 1113/1113, ESLint 0 errors.
+- Registers by their own doors: search-path baseline (-1), mutation manifest (+1), lighting census LAST
+  (files 3897 -> 3898, titles 32513 -> 32536); its plain run 34/34.
+- U7: the owner's read-only check and one step file for the four doors, executed in PGlite on the chain to 203
+  and to 211 (doors open before, closed after, safe twice, 204..212 then apply with no failure). Sent to the
+  chair by message only.
+
+## Done
+All of U1 to U7. TIP-130.md is the hand-in.
 
 ## Next step
-The registers by their own doors (search-path baseline, mutation manifest; the lighting census LAST),
-then tests/security and tests/lint whole, the typechecks, TIP-130.md.
+The chair's ruling on the six citation rows; the reader's read of 212 and the edge change.
