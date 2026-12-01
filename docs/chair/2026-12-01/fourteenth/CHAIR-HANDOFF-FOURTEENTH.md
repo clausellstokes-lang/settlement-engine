@@ -241,3 +241,16 @@ THE LINE'S OWN 60 REDS, the baseline every shard run is compared with by name: t
   (`prompts/START-SEED-MEASURE.txt`, Opus high, changes nothing): every display, every road in, which roads rebuild
   another person's town without his "Allow import" switch, what must keep reading the stored seed, and the smallest cut as
   a proposal. FOR THE OWNER when the measure is in: what users of the exact-seed field lose, in his product's own words.
+- 17:45 UTC on 2026-12-01: SEED-MEASURE seated 17:44 UTC: session_019yED1NZFNhSY3VV246PVAD (Opus, high; `lane/seed-measure-2026-12-01`).
+- 17:45 UTC on 2026-12-01: **127, CULTURE-TITLES 3's first report (17:39, it crossed 127-25); RULING 127-26.** Cured and pushed (9cf6db08f):
+  the presumedThings stale row by its door; `sovereign.js`'s `.exec(face)?.input` now `.test` (the supplyShipments identity
+  gone). N6: the row is r2r-village-3, "Connection: Elder Priest Galina Davydov, the priest" on the line, "Elder Priestess
+  …, the priestess" at the tip: RULED no table of forms in the test; under 127-25 her STORED office word is her form and N6
+  keeps its rule, read on the stored word. presumptionClasses: the banked "literal" is CODE (the class scanner runs out of
+  phase in `governanceNarrative.js`, lines 663 to 739 between two comment backticks); re-keyed one to one as 127-24 ruled;
+  the scanner's fault is INBOX for the instrument's seat. `gender on npcs`: the builder finds the line's own read (the
+  untabled faces of 127-15 (s1)) MOVED into `honorificSexOf`, three surfaces' grade rising N to R: NOT SIGNED; re-measured
+  after 127-25 removes `officeFormOf`'s use; a grade that rises with 0 printed words moved (counted by render on C and V)
+  is signed for `--write`; a printed word that moved is a finding. **The walker's `clergy` class word does not see
+  "priestess": CURED AT THIS TIP, not named** (127 may not shrink what a walker sees): the vocabulary gains 127's minted
+  forms by the walker's own rule, every new hit cured or declared on proof.
