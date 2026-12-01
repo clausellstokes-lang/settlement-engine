@@ -144,3 +144,17 @@ THE LINE'S OWN 60 REDS, the baseline every shard run is compared with by name: t
   allow-list rebuild; edit ledgers, stamp sentences and `kind` values that are served but printed nowhere; ids that spell
   born names; a server-side veil for a direct caller of the database functions; the seed's oracle. The leak cure (#76) was
   built to the stricter bar and is already proven: it ships as it is.
+- 17:04 UTC on 2026-12-01: **124e's push noted; THE SHARDS LAND127C ON 1ef21e695 ARE ALL IN: 13, 4, 27, 21 = 65; by name the line's 60 all
+  present, 0 gone, 5 NEW** (the branches `lane/shard-land127c-{k}of4-2026-12-01`): `seatWordsOnce.test.jsx` N6 (a Connection
+  row naming the holder no longer opens on the office held: a BEHAVIOUR test, where 127-21 changed the office's word);
+  `presumedThings.walker` one stale row; `presumptionClasses.walker` one new undeclared line and one stale row;
+  `writerReach.walker` ("gender on npcs is missing from the frozen surfaceReach"; on e0b8bb8fa it was `supplyShipments`).
+  The six of LAND127B: the landing fixture and the lighting census are cured; presumptionClasses and writerReach are NOT.
+  So 127-22 was not finished. **RULING 127-23:** a fresh builder, CULTURE-TITLES 3 (`prompts/START-CULTURE-TITLES-3.txt`),
+  answers all five at one tip, none banked to get green: N6 by finding the row and rendering it on both trees (if 127-21's
+  cure broke N6's rule the CURE is re-made so both hold; the test moves only on the chair's word); the stale rows out by
+  their doors; the new line cured or declared on proof; writerReach by its CAUSE first (a reader of a person's `gender`
+  added by 127 is a fault under 127-14 and 127-15; one removed is the rule working and the register follows by its door).
+  It holds its tip until READER 127's FINAL 2 is forwarded, so one tip answers both.
+  THE SHARDS LAND128 so far (1, 2, 3 of 4): 14, 4, 26 against the line's 12, 4, 26; NEW: `contentSamplePreview` (the
+  reader's stopper, confirmed by the shard) and `phoneChromeFloor.census` (a surface no longer matches its registry row).
