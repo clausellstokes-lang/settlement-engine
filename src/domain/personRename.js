@@ -36,17 +36,32 @@ export function personNameRewrite(settlement, oldName, newName, keyed = false) {
  * So the record's rules take their shields from the record before the rename, as the record's own cascade does: every leaf where
  * the record holds the NEW name and the copy, at the same place, the OLD one is read under the old name. Nothing else differs from
  * what the rules read (the shields read name keys, never sentences), and a record not yet renamed is handed back as it is.
- * Pure: neither is mutated.
+ * THE SAME PLACE IS FOUND BY ID, NEVER BY POSITION (K12-S15, the fourteenth chair's ruling of 20:16 UTC on 2026-12-01; the fourth
+ * READER 124d's F2): a list entry is the copy's entry of the same `id` (a crisis lever: the same `holderId`; the n-th of a repeated
+ * id with the n-th), so a copy narrated before the record lost or gained a card reads each card as itself. An entry with no id, or
+ * none in the copy, is read as the record holds it (it takes no shield from the copy). Pure: neither is mutated.
  * @param {unknown} record the town's record (after the person's rename, or before it) @param {unknown} copy the AI copy before it
  * @param {string} oldName @param {string} newName
  * @returns {unknown}
  */
+/** a list entry's identity (K12-S15): its `id`, or a crisis lever's `holderId`; none for any other entry @param {unknown} x @returns {string} */
+const idOf = (x) => {
+  if (!x || typeof x !== 'object' || Array.isArray(x)) return '';
+  const o = /** @type {{ id?: unknown, holderId?: unknown }} */ (x);
+  return typeof o.id === 'string' && o.id ? `id:${o.id}` : typeof o.holderId === 'string' && o.holderId ? `holder:${o.holderId}` : '';
+};
+
 export function personNamesBefore(record, copy, oldName, newName) {
   const from = text(oldName); const to = text(newName);
   /** @param {unknown} r @param {unknown} c @returns {unknown} */
   const back = (r, c) => {
     if (typeof r === 'string') return r.trim() === to && typeof c === 'string' && c.trim() === from ? c : r;
-    if (Array.isArray(r)) return r.map((x, i) => back(x, Array.isArray(c) ? c[i] : undefined));
+    if (Array.isArray(r)) {
+      /** @type {Map<string, unknown[]>} the copy's entries by their id, in order */
+      const pool = new Map();
+      for (const x of Array.isArray(c) ? c : []) { const k = idOf(x); if (k) pool.set(k, [...(pool.get(k) || []), x]); }
+      return r.map((x) => { const k = idOf(x); return k ? back(x, (pool.get(k) || []).shift()) : x; });
+    }
     if (r && typeof r === 'object') {
       /** @type {Record<string, unknown>} */ const out = {};
       const cc = /** @type {Record<string, unknown> | null} */ (c && typeof c === 'object' && !Array.isArray(c) ? c : null);
