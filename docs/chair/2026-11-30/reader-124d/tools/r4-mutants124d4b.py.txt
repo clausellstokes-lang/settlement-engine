@@ -1,0 +1,59 @@
+# READER 124d (fourth seat): MY OWN mutants of K12-S13's new pass, each planted ALONE in the scratch worktree of the tip
+# (/home/user/mut124d at 5f510d6e7), the file written back from its saved original after each run. Stage 1: the three files
+# of the copy's pass; a mutant that survives stage 1 is run against the bar test (263 people, four acts) before it is called
+# a survivor. usage: python3 mutants124d4.py <out file> [--check]
+import subprocess, sys
+W='/home/user/mut124d'
+FR=f'{W}/src/domain/factionRename.js'; PR=f'{W}/src/domain/personRename.js'; NM=f'{W}/src/lib/narrativeMutations.js'; AI=f'{W}/src/store/aiSlice.js'
+M_ALL=[
+ ('R1 the copy-only prose: the exact-old-name exemption dropped (another entity of the very name renamed)', [(NM, "return (target && home(path)) || v.trim() === oldName || !sentence ? v : String(sentence(v));", "return (target && home(path)) || !sentence ? v : String(sentence(v));")]),
+ ('R2 the daily life not walked', [(NM, "  const daily = pass1(aiData.aiDailyLife, false);", "  const daily = aiData.aiDailyLife;")]),
+ ('R3 the person\'s token never moves', [(NM, "    const said = mode === 'entity' && ids.includes(id) ? (keyed ? String(keyed(shown)) : shown.trim() === oldName ? newName : shown) : shown;", "    const said = shown;")]),
+ ('R4 every entity token moves by its shown name, the id not asked', [(NM, "    const said = mode === 'entity' && ids.includes(id) ? (keyed ? String(keyed(shown)) : shown.trim() === oldName ? newName : shown) : shown;", "    const said = mode === 'entity' ? (keyed ? String(keyed(shown)) : shown) : shown;")]),
+ ('R5 the person\'s token by equality only (the keyed rule not asked)', [(NM, "    const said = mode === 'entity' && ids.includes(id) ? (keyed ? String(keyed(shown)) : shown.trim() === oldName ? newName : shown) : shown;", "    const said = mode === 'entity' && ids.includes(id) ? (shown.trim() === oldName ? newName : shown) : shown;")]),
+ ('R6 no token held out (tokens run through the cascade and the prose rule as plain text)', [(NM, "(clash ? v : v.replace(TOKEN, (_m, mode, id, shown) => mark(held.push([mode, id, shown]) - 1)))", "v")]),
+ ('R7 the fail-closed clash test inverted', [(NM, "  const clash = JSON.stringify([aiData.aiSettlement, aiData.aiDailyLife]).includes('\\uF8FE');", "  const clash = !JSON.stringify([aiData.aiSettlement, aiData.aiDailyLife]).includes('\\uF8FE');")]),
+ ('R8 the hold mark\'s two digits swapped (a token comes back as another)', [(NM, "String.fromCharCode(0xF000 + (i >> 11), 0xF000 + (i & 2047))", "String.fromCharCode(0xF000 + (i & 2047), 0xF000 + (i >> 11))")]),
+ ('R9 "nothing moved" asks the settlement only (a daily-life-only move dropped)', [(NM, "  const same = JSON.stringify(settlement) === JSON.stringify(aiData.aiSettlement) && JSON.stringify(daily) === JSON.stringify(aiData.aiDailyLife);", "  const same = JSON.stringify(settlement) === JSON.stringify(aiData.aiSettlement);")]),
+ ('R10 the copy\'s own prose not walked (the target takes the cascade alone)', [(NM, "    return give(prose(out, '', target && !Array.isArray(out)));", "    return give(target ? out : prose(out, '', false));")]),
+ ('R11 the person\'s ids empty (no token is the person\'s)', [(FR, "    keyed: personNameRewrite(namesFrom, oldName, newName, true), // a text that says by id whom it means, as the record's edge (K12-S6)\n    ids,", "    keyed: personNameRewrite(namesFrom, oldName, newName, true), // a text that says by id whom it means, as the record's edge (K12-S6)\n    ids: [],")]),
+ ('R12 the card\'s own edit ledger (npcs[]._userEdits) not a home: only a root ledger is', [(FR, "    home: (path) => PERSON_COPY_HOMES.has(path) || /(?:^|[.\\]])_userEdits(?:[.[]|$)/.test(path),", "    home: (path) => PERSON_COPY_HOMES.has(path) || /^_userEdits(?:[.[]|$)/.test(path),")]),
+ ('R13 the sentence homes left out of the cascade\'s homes (they run twice)', [(FR, "const PERSON_COPY_HOMES = new Set([...NPC_RENAME_SURFACES, ...NPC_SENTENCE_SURFACES, ...NPC_NON_CASCADED_SURFACES].map((s) => s.path));", "const PERSON_COPY_HOMES = new Set([...NPC_RENAME_SURFACES, ...NPC_NON_CASCADED_SURFACES].map((s) => s.path));")]),
+ ('R14 the tokens\' rule unkeyed (the no-id rule)', [(FR, "    keyed: personNameRewrite(namesFrom, oldName, newName, true), // a text", "    keyed: personNameRewrite(namesFrom, oldName, newName), // a text")]),
+ ('R15 names-before restores every new-name leaf, whatever the copy holds there', [(PR, "    if (typeof r === 'string') return r.trim() === to && typeof c === 'string' && c.trim() === from ? c : r;", "    if (typeof r === 'string') return r.trim() === to ? from : r;")]),
+ ('R16 names-before does not follow the copy into a list (no restore inside npcs[] or relationships[])', [(PR, "    if (Array.isArray(r)) return r.map((x, i) => back(x, Array.isArray(c) ? c[i] : undefined));", "    if (Array.isArray(r)) return r.map((x) => back(x, undefined));")]),
+ ('R17 the store hands the COPY as the record (the shields from the copy before the rename)', [(AI, "personRules.personAiCopyPass(entry.settlement, entry.aiData?.aiSettlement, oldName, newName)", "personRules.personAiCopyPass(entry.aiData?.aiSettlement, entry.aiData?.aiSettlement, oldName, newName)")]),
+ ('R18 the shields empty (namesFrom an empty record)', [(FR, "  const namesFrom = isRecord(before) ? before : {};", "  const namesFrom = {};")]),
+ ('R19 the cascade on the copy takes its shields from the copy itself (namesFrom not handed)', [(FR, "    cascade: (c) => applyNpcRenameToSettlement(c, oldName, newName, namesFrom),", "    cascade: (c) => applyNpcRenameToSettlement(c, oldName, newName),")]),
+]
+M=[m for m in M_ALL if m[0].split(' ')[0] in ('R10','R11','R12','R13','R14','R15','R16','R17','R18','R19')]
+near=['tests/store/personRenameAiCopy.test.js','tests/store/personRenameAiCopyHomes.test.js','tests/store/aiCopyRenamesInOrder.test.js']
+bar=['tests/store/personRenameAiCopyBar.test.js']
+FILES=[FR,PR,NM,AI]
+ORIG={f: open(f).read() for f in FILES}
+def restore():
+    for f in FILES: open(f,'w').write(ORIG[f])
+def run(tests):
+    r=subprocess.run(['npx','vitest','run','--maxWorkers=2',*tests],cwd=W,capture_output=True,text=True)
+    log=r.stdout+r.stderr
+    fails=[l.strip() for l in log.splitlines() if l.strip().startswith('×') or l.strip().startswith('FAIL ')]
+    summ=[l.strip() for l in log.splitlines() if l.strip().startswith('Tests ') or l.strip().startswith('Test Files ')]
+    return r.returncode, summ, fails
+if '--check' in sys.argv:
+    for name, edits in M:
+        for f, old, new in edits:
+            n=ORIG[f].count(old)
+            if n!=1: print(f'NOT PLANTABLE: {name}: the text occurs {n} times')
+    print('checked', len(M)); sys.exit(0)
+out=open(sys.argv[1],'w')
+restore(); rc,summ,fails=run(near); out.write(f'## BASE (no mutant), the three near files: exit {rc}; {summ}\n'+''.join(f'  {x}\n' for x in fails[:8])); out.flush()
+for name, edits in M:
+    restore()
+    for f, old, new in edits:
+        src=open(f).read(); open(f,'w').write(src.replace(old,new,1))
+    rc,summ,fails=run(near)
+    if rc!=0:
+        out.write(f'## {name}: RED on the near files: {summ}\n'+''.join(f'  {x}\n' for x in fails[:6])); out.flush(); continue
+    out.write(f'## {name}: green on the near files {summ}; SURVIVES the copy\'s own tests (the bar not run: its copies are clones with no daily life and no tokens)\n'); out.flush()
+restore()
+out.write('## restored\n'); out.close()

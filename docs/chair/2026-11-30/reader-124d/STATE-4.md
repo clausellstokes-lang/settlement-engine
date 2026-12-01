@@ -25,7 +25,11 @@
 | the shields, one town (smoke) | two renames in a row, a DM edit, the namesake second, save and reload: no added disagreement, back byte for byte. The undo (`revertToSnapshot`) restores the record and never the copy. **A card lost before the person (S6), then the drop: the copy keeps the person's own edges under the old bracketed name while the record moves them (8 leaves)** |
 | a slip of this seat | my first push (3baad6882) ran NO hook: `npm ci` ran only in my scratch worktree, whose husky `prepare` points the shared `core.hooksPath` at `.husky/_`, absent from my main tree. I ran `npm run prepare` in my tree (the config value unchanged); later pushes run the lane gates. The commit was docs and tools only |
 
+| the shields at scale (S6 on all 128 towns, 391 people; the rest on a 12-town sample) | F2 CONFIRMED: a card lost before the person after narration: after the drop 904 leaves in 236 people disagree (the line 985 in 258), after a free name 13 in 10 (the line 1,008 in 262). S1, S3, S4, S5, S7: 0 added; S5 back byte for byte. S2: the undo restores the record only (36 of 36; the line the same) |
+| probe 17 at the tip | equal to 8f3883ada's in every figure (L2c 148 of 150) |
+| my 19 mutants | 14 RED; R5 and R14 equivalent on the wrapper's tokens; R9, R15, R19 small holes. The bar run of R9 was stopped by this seat (it cannot kill R9 by construction) |
+
 ## NEXT
 
-1. The shields probe over the 263 and one unbracketed person a town (RUNNING), then on the line for S2 and S6.
-2. My 19 mutants; births; builds and first paint; the power's rename on C (tip and 83a2faaa2); `FINAL-4-READER-124D.md`; ONE report.
+1. RUNNING (`/home/user/r124d/master-queue2.sh`): births on the line and the tip (with L15's scrub count), the dists and first paint, the power's rename on C at the tip and at 83a2faaa2.
+2. Then `FINAL-4-READER-124D.md` whole, the push, ONE report.

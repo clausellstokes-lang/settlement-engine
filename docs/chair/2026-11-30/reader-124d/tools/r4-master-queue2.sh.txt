@@ -1,0 +1,11 @@
+#!/bin/bash
+# READER 124d (fourth seat): births, dists, the power count: ONE AT A TIME, each with its own log and exit code.
+Q=/home/user/r124d/out/queue2; mkdir "$Q" || { echo "there already: $Q" >&2; exit 7; }
+step() { echo "$(date -u +%H:%M:%S) $*" >> "$Q/progress"; }
+step "start"
+bash /home/user/r124d/run-probe.sh /home/user/line124d zz_r124d_births line BIRTHS_ONLY=1 > "$Q/births-line.log" 2>&1; step "births line exit=$?"
+bash /home/user/r124d/run-probe.sh /home/user/tip124d zz_r124d_births tip BIRTHS_ONLY=1 SCRUB=1 > "$Q/births-tip.log" 2>&1; step "births tip exit=$?"
+bash /home/user/r124d/run-dists.sh > "$Q/dists.log" 2>&1; step "dists exit=$?"
+bash /home/user/r124d/run-probe-c.sh /home/user/tip124d zz_r124d4_power tip > "$Q/power-tip.log" 2>&1; step "power tip exit=$?"
+bash /home/user/r124d/run-probe-c.sh /home/user/prev124d zz_r124d4_power prev > "$Q/power-prev.log" 2>&1; step "power prev exit=$?"
+step "done"; date -u > "$Q/DONE"
