@@ -399,3 +399,17 @@ share veil's bar (V-BAR, the import stays whole: "A"); the seed shown to no one 
   office word only the test's, or a `src` rule's (then it goes through the office key door, red first: 127-27's condition
   1); the test moves only by its meaning, its diff to the chair first; why the builder's slice missed it; "8" is C and V's
   count (the soak holds a woman holder outside them). The builder holds its tip for READER 127's FINAL 3.
+- 20:16 UTC on 2026-12-01: **READER 124d's FINAL: DOES NOT STAND ON 5f510d6e7 (its record 84208d871, FINAL-4-READER-124D.md). RULING K12-S15,
+  sent to PERSON-RENAME 3.** CONFIRMED good: the clone bar 1,052 of 1,052 acts as whole JSON; 158/158; stale 77; put-back
+  262; probes 21 and 22 cured; two renames, a DM edit, a namesake second, a save and reload, a later card: 0 disagreement;
+  `factionRename.js` 27 of 27 functions byte-equal plus the pass; C's 3,470 powers renamed and back identical to 83a2faaa2;
+  births 1,800; first paint +914 / +556 / +327; the lazy split holds; no assertion lost in the narrowed test; 14 of its 19
+  mutants red (2 equivalent, 3 holes). FINDINGS: 1 the stopper (K12-S14). **2 `personNamesBefore` walks lists by INDEX**:
+  on a copy narrated before the record lost a card, 904 leaves in 236 people disagree after the drop, 13 in 10 after a
+  free name (the line 985 of 1,008). 3 the limits L13 to L15 half wrong or too wide. 4 THE LINE'S OWN:
+  `revertToSnapshotAction` restores the record, never the AI copy (36 of 36). 5 L2's twin (a namesake's token moves, V
+  dp-city-143). THE READER ON K12-S13: right in its core; blind to copy-only name fields and to index alignment. ACCEPTED.
+  **RULED K12-S15:** the shields are read BY ID, never by position (red first on the lost-card shape; 0 disagreeing leaves
+  where an id match exists; the rest counted, no leaf worse than the line); the limits re-written to what was measured;
+  the three mutant holes killed. **NOT BUILT, the line's own, INBOX for the line and named in the limits:** an undo of a
+  rename leaves the AI copy under the new name. One more tip; then a delta reader and four shards. READER 124d's seat is done.
