@@ -13,6 +13,7 @@
 import { powersByRankOf, powerOrderOf, membershipsOf, holdsMembership } from './membership.js';
 import { nameHoldsRole } from './nameHoldsRole.js'; // point 124c K10: a name that already holds its role
 import { compareCodepoint } from '../deterministicSort.js';
+import { officeKeyOf } from '../../data/officeTitles.js'; // CULTURE-TRUE 127 (127-25): the office's key (a holder's form reads as its office)
 
 /** @param {unknown} v @returns {Record<string, unknown>} */
 const recordOf = (v) => (v && typeof v === 'object' ? /** @type {Record<string, unknown>} */ (v) : {});
@@ -141,7 +142,8 @@ export function cardHatsOf(card) {
   // CULTURE-TRUE 127 (127-20): "the same office" is decided by the title's FACE KEY (the house's own `institution.title`, which a
   // holder's form leaves unmoved), never by its printed word: a woman priest born "the priestess" beside Elder Priest prints her
   // one form once ("…, the priestess, holds its seat"), and so does a woman boat-headman "the boat-master" beside Headman
-  if (office && lastWordOf(cardInstitutionOf(card)?.title || title) === lastWordOf(office)) return held ? '' : title;
+  // 127-25: an office minted in her form ("Elder Priestess") is asked by its KEY (`officeKeyOf`: "Elder Priest"), never its printed word
+  if (office && lastWordOf(cardInstitutionOf(card)?.title || title) === lastWordOf(officeKeyOf(office))) return held ? '' : title;
   if (office) return held ? office : `${title} and ${office}`;
   const role = String(c.role || '').trim();
   return nameHoldsRole(c.name, role) || (held && role === title) ? '' : role;

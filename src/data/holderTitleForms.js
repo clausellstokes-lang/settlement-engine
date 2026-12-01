@@ -11,6 +11,8 @@
  * (`faceOfRole`). Pure data, no draw.
  */
 
+import { OFFICE_HOLDER_FORMS } from './officeTitles.js'; // CULTURE-TRUE 127 (127-25): the office's holder form, one table (a zero-import leaf)
+
 /** CULTURE-TRUE 127's six faces and their forms (one source: `CULTURE_TRUE_127_FACES` is its keys). @type {Readonly<Record<string, Readonly<{ female?: string, male?: string, any?: string }>>>} */
 const CULTURE_TRUE_127_FORMS = Object.freeze({
   // CULTURE-TRUE 127 (Q-F, the thirteenth chair's 127-2 of 2026-11-30, on the owner's "setting agnostic"): a face whose own word
@@ -131,7 +133,9 @@ export function cultureTrueFaceOfTitle(card) {
 }
 
 /** 127's printed form (lower-cased) -> its face. @type {ReadonlyMap<string, string>} */
-const FORM_TO_FACE = new Map(Object.entries(CULTURE_TRUE_127_FORMS).flatMap(([face, f]) => Object.values(f).filter((x) => x !== face).map((form) => /** @type {[string, string]} */ ([form, face]))));
+const FORM_TO_FACE = new Map([...Object.entries(CULTURE_TRUE_127_FORMS).flatMap(([face, f]) => Object.values(f).filter((x) => x !== face).map((form) => /** @type {[string, string]} */ ([form, face]))),
+  // 127-25: an office minted in its holder's form reads as its office ("Elder Priestess" -> "Elder Priest"), one table (officeTitles.js)
+  ...Object.entries(OFFICE_HOLDER_FORMS).flatMap(([office, f]) => Object.values(f).map((form) => /** @type {[string, string]} */ ([form.toLowerCase(), office])))]);
 const FORM_RE = new RegExp(`\\b(${[...FORM_TO_FACE.keys()].sort((a, b) => b.length - a.length).map((f) => f.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&')).join('|')})\\b`, 'gi');
 
 /**
@@ -146,21 +150,16 @@ export function titleWordKey(text) {
 }
 
 /**
- * THE OFFICE'S WORD IN THE HOLDER'S FORM (CULTURE-TRUE 127, the thirteenth chair's 127-21 (1), reader 127's delta): an office
- * whose last word is a 127 face's own word ("Elder Priest", the Priestly Guidance's office, beside "the priest") takes the
- * holder's form of that word, by the sex her STORED title holds (`honorificSexOf`, the honorific's door): a woman born "the
- * priestess" holds "Elder Priestess", as the words table signed (127-15). Any other office, a face outside 127's, a title that
- * holds no sex (a saved town's "the priest"), and a man, keep the office as written.
- * @param {unknown} office the card's office (`cardPowers.js :: cardOfficeOf`) @param {unknown} card @returns {any}
+ * THE OFFICE MINTED IN ITS HOLDER'S FORM (CULTURE-TRUE 127, the fourteenth chair's 127-25 of 2026-12-01, replacing 127-21's
+ * print-time `officeFormOf`, which read the sex through the honorific's fallback to a person's `gender`): AT BIRTH, the office a
+ * dual-hat leader is given (`officeTitles.js`) takes its woman's form (`OFFICE_HOLDER_FORMS`) where her STORED title is a 127
+ * face's woman's form ("the priestess", "the senior priestess", "the elder priestess": "Elder Priest" -> "Elder Priestess").
+ * Read once, at the mint (people/castPowers.js); never `gender`; every reader prints the stored word.
+ * @param {string} office @param {unknown} card @returns {string}
  */
-export function officeFormOf(office, card) {
+export function officeForHolder(office, card) {
   const c = /** @type {Record<string, any> | null} */ (card && typeof card === 'object' ? card : null);
   const face = c?.institution?.title;
-  if (typeof office !== 'string' || typeof face !== 'string' || !CULTURE_TRUE_127_FACES.includes(face)) return office;
-  const sex = honorificSexOf(c);
-  const form = sex === 'female' ? CULTURE_TRUE_127_FORMS[face].female : sex === 'male' ? CULTURE_TRUE_127_FORMS[face].male : undefined;
-  const last = (/** @type {string} */ w) => w.split(/[\s-]+/).pop() || '';
-  const faceWord = last(face); const formWord = form ? last(form) : '';
-  if (!formWord || formWord === faceWord || last(office).toLowerCase() !== faceWord) return office;
-  return office.slice(0, office.length - faceWord.length) + formWord.charAt(0).toUpperCase() + formWord.slice(1);
+  const female = typeof face === 'string' && CULTURE_TRUE_127_FACES.includes(face) ? CULTURE_TRUE_127_FORMS[face].female : undefined;
+  return female && c?.title === female ? OFFICE_HOLDER_FORMS[office]?.female ?? office : office;
 }

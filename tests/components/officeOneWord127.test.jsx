@@ -1,0 +1,119 @@
+/** @vitest-environment jsdom */
+/**
+ * officeOneWord127.test.jsx — CULTURE-TRUE 127, THE BAR OF RULING 127-25 (the fourteenth chair, 2026-12-01, on READER 127's FINAL 2,
+ * F2: "her office prints two ways"): ON A NEWBORN TOWN, ONE OFFICE WORD FOR HER ON EVERY SURFACE. A woman who holds an office
+ * whose word has a woman's form (the Priestly Guidance's "Elder Priest", 127-15's signed words) is MINTED that form at birth,
+ * like her title ("the priestess"): her stored `role` and the tie rows that copy it say "Elder Priestess", and every reader
+ * prints the stored word. 127-21 had inflected the office at print in three lines only, so on V dp-village-126 the Connection
+ * row said "Elder Priestess" while her tie rows, Tonight, People to voice, the session sheet, the PDF, Foundry and the AI
+ * grounding said "Elder Priest". Here every surface of V dp-village-126 (Eadgyth Klein, the town's one holder of that office)
+ * is read: the owner's page (every tab walked), the players' page (the party link, every tab walked), the PDF's view model,
+ * the Foundry pages, Tonight, the AI grounding, the printed voices, the search and the session screen. NONE prints the man's
+ * office word; the owner's page, the players' page, the PDF and Foundry print hers (anti-vacuity). RED at 01f0dfa44 (127-21:
+ * the tie rows, Tonight, the grounding and the PDF's "Elder Priest"). The arm over EVERY woman holder of C and V (8 villages)
+ * is the TIP's measure (READER 127's own harness).
+ */
+import { afterEach, describe, expect, test, vi } from 'vitest';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { storeFor, walkDossier, linesOf } from './pageCensusWalk.shared.mjs';
+
+const mocks = vi.hoisted(() => ({ store: {}, unlisted: null }));
+vi.mock('../../src/store/index.js', () => {
+  const useStore = (selector) => (selector ? selector(mocks.store) : mocks.store);
+  useStore.subscribe = () => () => {}; useStore.getState = () => mocks.store; useStore.setState = () => {};
+  return { useStore, default: useStore };
+});
+vi.mock('../../src/lib/supabase.js', () => {
+  const builder = () => {
+    const b = {};
+    for (const m of ['select', 'eq', 'in', 'order', 'range', 'limit', 'maybeSingle', 'single', 'update']) b[m] = () => b;
+    b.then = (resolve) => resolve({ data: [], error: null, count: 0 });
+    return b;
+  };
+  return {
+    supabase: {
+      from: () => builder(),
+      rpc: (name) => Promise.resolve(name === 'get_unlisted_dossier' ? { data: mocks.unlisted, error: null } : { data: name === 'get_gallery_dossier' ? [] : null, error: null }),
+      auth: { getSession: () => Promise.resolve({ data: { session: null } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) },
+    },
+    isConfigured: true,
+  };
+});
+vi.mock('../../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }));
+vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+
+import OutputContainer from '../../src/components/OutputContainer.jsx';
+import PartyLinkView from '../../src/components/PartyLinkView.jsx';
+import SessionMode from '../../src/components/session/SessionMode.jsx';
+import { fetchPublicDossier } from '../../src/lib/gallery.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { withPublicProse } from '../../src/domain/display/publicProse.js';
+import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { deriveSystemState } from '../../src/domain/state/deriveSystemState.js';
+import { normalizeSettlement } from '../../src/domain/normalizeSettlement.js';
+import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
+import { buildFoundryModuleFiles } from '../../src/foundry/moduleBuilder.js';
+import { composeTonightSheet } from '../../src/domain/summary/tonightSheet.js';
+import { searchDossier } from '../../src/domain/dossier/dossierSearch.js';
+import { buildAiGroundingPayload } from '../../src/domain/aiGrounding.js';
+import { printedQuotesOf } from '../../src/domain/voices/voicePlan.js';
+
+const viewport = { matches: false, listeners: new Set() };
+window.matchMedia = Object.assign(vi.fn((q) => ({ media: q, get matches() { return viewport.matches; }, addEventListener: (_t, f) => viewport.listeners.add(f), removeEventListener: (_t, f) => viewport.listeners.delete(f), addListener: (f) => viewport.listeners.add(f), removeListener: (f) => viewport.listeners.delete(f) })), {});
+afterEach(cleanup);
+
+const PLAN_V = 'docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-V.json'; // the census's V corpus
+const HOLDER = 'Eadgyth Klein';
+const MAN_WORD = /\bElder Priest\b(?!ess)/;
+const HER_WORD = /\bElder Priestess\b/;
+const SLUG = 'o'.repeat(42);
+/** every string leaf of a value @param {unknown} v @returns {string[]} */
+const flatText = (v) => { const out = []; (function w(x) { if (x == null) return; if (typeof x === 'string') out.push(x); else if (Array.isArray(x)) x.forEach(w); else if (typeof x === 'object') Object.values(x).forEach(w); })(v); return out; };
+/** @param {string} surface @param {string[]} lines */
+const manLines = (surface, lines) => lines.filter((l) => MAN_WORD.test(l)).map((l) => `[${surface}] ${l.slice(0, 200)}`);
+
+describe('127-25: on a newborn town, ONE office word for her on every surface', () => {
+  test(`V dp-village-126: ${HOLDER}'s office is "Elder Priestess" everywhere, "Elder Priest" nowhere`, async () => {
+    await loadGenerationLawPayloads();
+    const row = JSON.parse(readFileSync(PLAN_V, 'utf8')).find((/** @type {any} */ r) => r.seed === 'dp-village-126');
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const card = (born.npcs || []).find((/** @type {any} */ n) => n.name === HOLDER);
+    expect(card?.title, 'anti-vacuity: the holder, her stored title').toBe('the priestess');
+    expect((born.npcs || []).filter((/** @type {any} */ n) => /^Elder Priest/.test(String(n.role))).map((/** @type {any} */ n) => n.name), 'she is the town\'s one holder of the office').toEqual([HOLDER]);
+    const town = withPublicProse(born, composePublicProse(born));
+    /** @type {Record<string, string[]>} */ const surfaces = {};
+
+    // the owner's page, every tab walked (a discarded warm-up first: the lazy panels load on a first render only)
+    mocks.store = { ...storeFor(town, vi.fn), systemState: deriveSystemState(born) };
+    await walkDossier(render(<OutputContainer settlement={town} />).container, { fireEvent, waitFor, expect }).catch(() => null); cleanup();
+    const owner = await walkDossier(render(<OutputContainer settlement={town} />).container, { fireEvent, waitFor, expect }); cleanup();
+    expect(Object.keys(owner).length, 'anti-vacuity: the owner\'s walk reached the tabs').toBeGreaterThanOrEqual(15);
+    surfaces.owner = Object.values(owner).flat();
+
+    // the players' page: the party link, every tab walked
+    mocks.unlisted = { id: 'save-1', name: town.name, tier: town.tier, slug: SLUG, unlisted: true, author_name: '', dossier: town, gallery_share_dm: false, gallery_member_overrides: null, is_owner: false };
+    const d = await fetchPublicDossier(SLUG);
+    expect(d, 'the party link served the town').toBeTruthy();
+    mocks.store = { ...storeFor(town, vi.fn), settlement: null, savedSettlements: [], auth: { tier: 'anon' }, customContent: { traditions: [] }, systemState: null };
+    const players = await walkDossier(render(<PartyLinkView dossier={d} auth={{ tier: 'anon' }} onReport={vi.fn()} reportBusy={false} />).container, { fireEvent, waitFor, expect }); cleanup();
+    expect(Object.keys(players).length, 'anti-vacuity: the players\' walk reached the tabs').toBeGreaterThanOrEqual(10);
+    surfaces.players = Object.values(players).flat();
+
+    // the hand-overs and the session's surfaces
+    const normalized = normalizeSettlement(town);
+    const vm = buildViewModel({ settlement: normalized });
+    surfaces.pdf = flatText(vm);
+    surfaces.foundry = flatText(buildFoundryModuleFiles({ settlement: normalized, vm }).pages);
+    surfaces.tonight = flatText(composeTonightSheet(town));
+    surfaces.grounding = flatText(buildAiGroundingPayload(town));
+    surfaces.voices = Object.values(printedQuotesOf(town) || {}).map((/** @type {any} */ q) => `${q.name}, ${q.role}`);
+    surfaces.search = flatText(searchDossier(town, HOLDER, {}, {}));
+    mocks.store = storeFor(town, vi.fn);
+    surfaces.session = linesOf(render(<SessionMode settlement={town} onClose={vi.fn()} />).container); cleanup();
+
+    for (const s of ['owner', 'players', 'pdf', 'foundry']) expect(surfaces[s].some((l) => HER_WORD.test(l)), `anti-vacuity: the ${s} surface prints her office`).toBe(true);
+    expect(Object.entries(surfaces).flatMap(([s, lines]) => manLines(s, lines))).toEqual([]);
+  }, 900_000);
+});

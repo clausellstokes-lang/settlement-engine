@@ -40,7 +40,7 @@
  * the same roster, powers and stream give the same memberships and ranks.
  */
 
-import { slugify } from '../../kernel/slugify.js';
+import { slugify } from '../../kernel/slugify.js'; import { officeForHolder } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-25)
 import { backingArchetypeOf, dealDoubledNiches, houseBacksOf, RULER_KINDS } from '../../domain/dossier/powerSupport.js';
 import { backingRowFor } from '../../data/institutionBacking.js';
 import { BACKING_ARCHETYPES } from '../../data/institutionBacking.js';
@@ -433,7 +433,7 @@ export function rankPowers(settlement, landed, pushTuning = GUILD_PUSH_TUNING) {
       const leader = hat ? memberOrJoin(String(hat.house.name || ''), power, pool, remaining, all) : null;
       if (leader) {
         take(leader);
-        leader.card.role = officeTitleFor(power, tier);
+        leader.card.role = officeForHolder(officeTitleFor(power, tier), leader.card); // CULTURE-TRUE 127 (127-25): the office minted in her form from her STORED title
         raiseToOfficeBand(leader.card, seatPoolFor(tier).role); // COHERENCE-POWERS-5 (N2): the higher of the two hats, no draw
       } else {
         take(remaining.find((m) => (seatKey ? m.card.institution?.key === seatKey && m.card.institution?.kind === 'house' : m.card.id === SEAT_CARD_ID)));
