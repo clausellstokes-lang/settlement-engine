@@ -7,7 +7,7 @@
 - D2: the Provenance row shows the seed's first 12 characters (p2).
 - D7/D8: both JSON downloads carry `seed` and `_seed` (p4).
 - D9: the realm field shows the seed before Generate (p5).
-- D10: the owner side (p5). Its recipe was sent to the chair by message (COMMON rule 13).
+- D10: one finding sent to the chair by message (rule 13).
 
 **UNVERIFIED (code read):**
 - D1, D3, D4, D5, R3.

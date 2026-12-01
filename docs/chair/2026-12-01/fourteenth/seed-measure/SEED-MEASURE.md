@@ -10,7 +10,7 @@
      - The owner's Provenance row ("SEED" and the first 12 characters, in Edit Dossier).
      - Both downloadable JSON files: the Library's "Export JSON" (staff before launch) and Account > Data > "Download JSON" (any account). Both write `seed` and `_seed` in full.
      - The realm's Seed field before Generate.
-     - A realm-level display whose recipe went to the chair by message (COMMON rule 13).
+     - D10: one finding sent to the chair by message (rule 13).
    - CODE READ: "Current draft seed" with its Copy button (the Advanced generator), the shared-world page ("Its seed is …"), the Surveyor's receipt line, and the campaign content-binding sample line.
    - No person's seed: the landing page, the About page and the demo print THE PRODUCT'S OWN fixture seeds, and one panel prints a constant.
    - **Nothing a visitor or a player reaches prints a town's seed.** The gallery, the party link, the PDF, Foundry, the World Book, the page title and the share image strip it or never read it (`publicSafe.js`, `gallery.js`, migrations 099/121).
@@ -37,7 +37,7 @@
 - D4: the receipt line's "· seed …" part, keeping "engine <v> · <n> applied".
 - D5: the sample's seed in the binding line.
 - D9 goes with road R2.
-- D10: per the chair's message.
+- D10: one finding sent to the chair by message (rule 13).
 - D7/D8: drop `seed` and `_seed` from both downloadable files. The import already drops them. Whether a person's own data export may omit them is the owner's call, since the seed is engineering, not their content.
 - F1: the landing's "seed · …" tag and the About page's printed fixture seeds. "Forge this exact town" stays a button that types nothing.
 - D6: re-word it without the word "Seed".
@@ -52,7 +52,7 @@
 
 **WHAT IT MOVES:**
 - **Births: none.** No engine file changes.
-- **The realm composer:** if D10's cure is a new default realm name, the composer's output changes in that one string. Its fingerprint reads no name (`composeInstantWorld.js:510-545`, read), so no determinism pin moves. **Saved towns:** none. **Sizes:** each touched file shrinks.
+- **D10:** one finding sent to the chair by message (rule 13). **Saved towns:** none. **Sizes:** each touched file shrinks.
 - **Tests and pins that move:**
   - the 4 field tests;
   - the 2 receipt tests;
@@ -83,7 +83,7 @@
 - A pre-existing finding, NOT measured: an account-imported town loses `_seed`, so its view-time picks and maps fall back to the id.
 
 ## WHAT I DID NOT CHECK
-- **Not rendered:** D1 (it did not appear in two tries), D3/R3, D4, D5, R6 (needs the hosted gallery), and the gallery leg of D10.
+- **Not rendered:** D1 (it did not appear in two tries), D3/R3, D4, D5, R6 (needs the hosted gallery), and part of D10.
 - **Not run on master.** Production is judged by diff only.
 - **Not run on a phone.**
 - Every test count is a search result. I ran no tests.
