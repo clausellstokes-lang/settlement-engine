@@ -1,4 +1,4 @@
-# PERSON-RENAME 3 — LIVE STATE, updated 20:58 UTC on 2026-12-01: K12-S14 BUILT; THE TIP IS THIS COMMIT
+# PERSON-RENAME 3 — LIVE STATE, updated 20:43 UTC on 2026-12-01: K12-S14 BUILT; THE TIP IS THIS COMMIT
 
 - **K12-S14** (the fourteenth chair's ruling of 18:52 UTC): red 9d7b2d730 (186 leaves at 5f510d6e7's src); cure 2a3def61b; the holders 757ffde22; mutants cd654eef6; another person of the exact name moves with him 16b8db7aa (THE CALL in the TIP: the ruling's items 2 and 3 differed on V dp-city-143's two leaves; decided by item 3, vetoable); literal it() 0e03b4d59; results 13fd01b54; lighting census 8934a8aa9.
 - **CONFIRMED at the tip:** the server-pass bar on the 263: 62 of 62 references follow every act, 0 worse than the line, the narration's kept leaves say the record's words, other names 0; the clone bar unchanged (part of the touching set); 11 of 11 mutants red; births 1,800 equal; first paint +914 / +544 / +487; the touching set and tests/lint: the line's 4 each; ratchet 167, strict 1,113.
