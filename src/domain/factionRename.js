@@ -360,7 +360,7 @@ export const FACTION_RENAME_SURFACES = Object.freeze([
   { path: 'relationships[].npc1Role', kind: 'prose', why: 'the first end\'s title on a relationship edge, faction-token prose like the NPC-home role it copies' },
   { path: 'relationships[].npc2Role', kind: 'prose', why: 'the second end\'s title on that same edge; it moves if and only if its twin does' },
   // POINT 124e U2 (the thirteenth chair's ruling 124e-3; READER 124b's census): the edge's tension line names a power in prose
-  { path: 'relationships[].tension', kind: 'prose', why: 'the tension line of a relationship edge can name a power (the relationship card and the plot hooks print it); not a DM-editable field' },
+  { path: 'relationships[].tension', kind: 'prose', why: 'the tension line of a relationship edge can name a power through an end\'s title (the relationship card and the plot hooks print it); it follows only inside the edge\'s own end titles (124e-7 (c)); not a DM-editable field' },
   { path: 'interSettlementRelationships[].factionName', kind: 'key', why: 'this settlement side of a neighbour link' },
   { path: 'interSettlementRelationships[].partnerFactionName', kind: 'key', why: 'the neighbour side of a link naming this faction' },
   { path: `${ROSTER}.desc`, kind: 'prose', why: 'the faction blurb names the faction' },
@@ -758,6 +758,34 @@ export function powerNameRewrite(oldName, newName) {
 }
 
 /**
+ * THE TENSION FOLLOWS ONLY ON A RELATIONSHIP WHOSE OWN KEYS HOLD THE POWER (point 124e, the thirteenth chair's ruling 124e-7
+ * (c); READER 124e's F7). A tie's tension is written from its two ends by name (`data/npcData.js`), and a power enters it only
+ * through an end's TITLE, the edge's own `npc1Role` / `npc2Role` ("… among the head of Council of Syndics's assets"). So the
+ * line moves only where the cascade moved one of those titles, and only inside the title as the line prints it (as written,
+ * or capitalised at a sentence's head), never by the power's name: a power renamed to a person's name and back no longer
+ * rewrites that person in the tension. One pass over the line as it stood, the longer title first.
+ * @param {StoredRecord} relationship @param {unknown[]} before the end titles before the cascade @param {unknown[]} after
+ */
+function followTitles(relationship, before, after) {
+  const text = relationship.tension;
+  if (typeof text !== 'string' || !text) return false;
+  /** @type {Map<string, string>} */ const moves = new Map();
+  const cap = (/** @type {string} */ s) => s.charAt(0).toUpperCase() + s.slice(1);
+  before.forEach((was, k) => {
+    const now = after[k];
+    if (typeof was !== 'string' || typeof now !== 'string' || !was || was === now) return;
+    moves.set(was, now);
+    if (!moves.has(cap(was))) moves.set(cap(was), cap(now));
+  });
+  if (!moves.size) return false;
+  const forms = [...moves.keys()].sort((a, b) => b.length - a.length).map((s) => `${WORD_STARTS}${escapeForRegex(s)}${WORD_ENDS}`);
+  const next = text.replace(new RegExp(forms.join('|'), 'gu'), (m) => /** @type {string} */ (moves.get(m)));
+  if (next === text) return false;
+  relationship.tension = next;
+  return true;
+}
+
+/**
  * Rewrite every entry of a string ARRAY that exactly names the renamed faction.
  * Used for the name-keyed link lists. An entry holding a real slug id
  * (`faction.<slug>`) can never equal a display name, so a MIXED list heals only
@@ -1073,9 +1101,11 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
   // belong to the NPC cascade; the roles and (124e U2) the tension line hold a faction token.
   for (const relationship of listOf(settlement.relationships) || []) {
     if (!isRecord(relationship)) continue;
+    const titles = [relationship.npc1Role, relationship.npc2Role];
     mark('relationships[].npc1Role', rewriteProse(relationship, 'npc1Role', oldName, newName));
     mark('relationships[].npc2Role', rewriteProse(relationship, 'npc2Role', oldName, newName));
-    mark('relationships[].tension', rewriteProse(relationship, 'tension', oldName, newName)); // 124e U2: the edge's tension line
+    // 124e U2, keyed by 124e-7 (c): the tension follows only the edge's own end titles the two lines above moved
+    mark('relationships[].tension', followTitles(relationship, titles, [relationship.npc1Role, relationship.npc2Role]));
   }
 
   // 7. Institutions raised BY this faction carry its exact name.

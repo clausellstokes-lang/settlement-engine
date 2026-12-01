@@ -3,8 +3,8 @@
  *
  * READER 124b's stale-name census named three homes a power's rename does not reach. Measured (`docs/chair/2026-11-30/
  * power-cascade/U2-MEASURE.md`): two of them are a HOUSE's labels, not the power's homes, and the third is the power's.
- *   (a) `relationships[].tension` names the power in prose: the rename reaches it, by the record's one substitution (whole
- *       word, each form once); it is not a DM-editable field, so no DM's words are moved;
+ *   (a) `relationships[].tension` names the power through an end's title: the rename reaches it inside the edge's own end
+ *       titles only (re-stated by ruling 124e-7 (c), READER 124e's F7); it is not a DM-editable field, so no DM's words move;
  *   (b) `economicState.safetyProfile.criminalInstitutions[]` is the criminal HOUSE's title-cased label ("Thieves' Guild
  *       (Powerful)": the house "Thieves' guild (powerful)"), owned by the institution ledger, and the criminal income row's
  *       `source` ("Thieves' Guild Revenue") is the label a fixed rule derives from those labels: a power's rename leaves both,
@@ -66,18 +66,25 @@ beforeAll(async () => {
 }, HEAVY);
 
 describe('(a) the relationship tension follows the power', () => {
-  test('a tension naming the power (its article form, at its head, bare) is rewritten once; renamed back byte for byte', async () => {
+  // RE-STATED BY RULING 124e-7 (c) (READER 124e's F7): the tension follows only inside the edge's own end titles, the keyed
+  // way a power enters a tie's line; the planted sentence that names the power outside any title is a person's line and stays
+  test('a tension printing an end\'s title that names the power follows it (at its head and inside); renamed back byte for byte', async () => {
     expect(isEditablePath('relationship', 'tension'), 'the tension is not a DM-editable field').toBe(false);
     const rec = clone(hamlet);
-    expect(rec.relationships.length).toBeGreaterThan(0);
-    const planted = 'Both answer to the Elder Council. The Elder Council favours neither; Elder Council business comes first.';
+    expect(rec.relationships.length).toBeGreaterThan(1);
+    const planted = 'The head of Elder Council favours neither; the head of Elder Council\'s word comes first.';
+    rec.relationships[0].npc1Role = 'the head of Elder Council';
     rec.relationships[0].tension = planted;
+    const prose = 'Both answer to the Elder Council. The Elder Council favours neither; Elder Council business comes first.';
+    rec.relationships[1].tension = prose;
     const after = await rename(rec, 'Elder Council', 'Old Elder Council');
-    expect(after.relationships[0].tension).toBe('Both answer to the Old Elder Council. The Old Elder Council favours neither; Old Elder Council business comes first.');
+    expect(after.relationships[0].tension).toBe('The head of Old Elder Council favours neither; the head of Old Elder Council\'s word comes first.');
+    expect(after.relationships[1].tension, 'no end title holds the power: a person\'s line, left').toBe(prose);
     const other = await rename(rec, 'Elder Council', 'The Ashen Hand');
-    expect(other.relationships[0].tension).toBe('Both answer to the Ashen Hand. The Ashen Hand favours neither; The Ashen Hand business comes first.');
+    expect(other.relationships[0].tension).toBe('The head of The Ashen Hand favours neither; the head of The Ashen Hand\'s word comes first.');
     const back = await rename(after, 'Old Elder Council', 'Elder Council');
     expect(back.relationships[0].tension).toBe(planted);
+    expect(back.relationships[1].tension).toBe(prose);
   }, HEAVY);
 });
 
