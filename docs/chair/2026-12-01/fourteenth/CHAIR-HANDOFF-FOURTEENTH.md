@@ -752,3 +752,12 @@ finding outside the leak; pull request #74.
   what a narrated page prints for her MEASURED, a limit named in plain words if it is the base word, no edge bundle
   rebuilt. NOT CHECKED by the reader: the whole suite; a real browser; Foundry; the PDF file; the AI copy; the edge
   functions; the hosted gallery; the store's editors.
+- 23:53 UTC on 2026-12-01: THE OWNER ASKED THE OVERALL PROGRESS AGAIN (23:4x UTC); answered first and in full: nothing landed; 124d WORSE (two stoppers, the cut
+  condition of K12-S19 said to him as vetoable); 127, 128, 130 better; 129 unstuck; the chair's earlier "124d is closest"
+  withdrawn; his open hands re-listed (the repository read as still public by the API at 23:48; #76 open, clean).
+- 23:53 UTC on 2026-12-01: **`TIP? 130` 60536f570488db8e3695ff39f26590d1e34247ca (SEC-BUILD; since e9f77d121 only 130-S1's baseline commit and the STATE / TIP
+  wording dd3ccc271; `tests/lint` whole = the line's own four by name, 3,458 passed; the remote tip checked by the chair).
+  PASSED to a fresh READER 130 (`prompts/START-READER-130.txt`, Opus max, on `lane/reader-130-2026-12-01`; the
+  particulars by message only) and four Sonnet shards LAND130 (`prompts/SHARD-LAND130-{1..4}.txt`).** Still owed by the
+  builder: one measured line on the signed-in admin's road after the chair's earlier step alone (the reader's (3) covers
+  it too).
