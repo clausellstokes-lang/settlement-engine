@@ -501,7 +501,10 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     // save's ai_data blob too. applyCosmeticRename no-ops when a save has
     // no narrative, so this is cheap for unnarrated saves.
     for (const mid of modifiedIds) {
-      applyCosmeticRename({ saveId: mid, oldName, newName: trimmed, kind: type === 'faction' ? 'power' : 'person' }); // K2-10: a person's rename takes the store's rule; 124e U1: a power's, the record's power substitution
+      // K2-10: a person's rename takes the store's rule; 124e-7: a power's copy is a second target of the record's cascade,
+      // a NEIGHBOUR's (`host`) only its keyed links
+      const power = String(mid) === String(saveId) ? {} : { host: detail.settlement.name };
+      applyCosmeticRename({ saveId: mid, oldName, newName: trimmed, kind: type === 'faction' ? 'power' : 'person', ...(type === 'faction' ? { power } : {}) });
     }
   };
 

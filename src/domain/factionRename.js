@@ -746,15 +746,36 @@ function substituteName(text, oldName, newName) {
 }
 
 /**
- * THE AI COPY's RULE FOR A POWER's RENAME (point 124e U1; the thirteenth chair's ruling 124e-2): the same one substitution
- * the record's prose takes (`substituteName`), handed to `aiSlice.js :: applyCosmeticRename` for `kind: 'power'`, so the AI
- * copy writes each form once and knows the power's article ("the Elder Council" renamed "The Elder Council" stays, never
- * "the The Elder Council"). The town's and the person's rules keep their own paths (`townRename.js`).
+ * THE AI COPY's PASS FOR A POWER's RENAME (point 124e; the thirteenth chair's rulings 124e-2 and 124e-7), handed by
+ * `aiSlice.js :: applyCosmeticRename` (`kind: 'power'`) to `lib/narrativeMutations.js :: applyPowerRenameToAiData`, its one
+ * call site. The copy keeps no rule of its own.
+ *   • A NEIGHBOUR's copy (`opts.host`, the renamed power's own settlement) takes what the neighbour's record takes, its links'
+ *     keyed fields (`applyFactionRenameToPartner`), and nothing else: no text of another settlement moves by a name match
+ *     (124e-7 (b), READER 124e's F3).
+ *   • The renamed power's own copy: every text through the record's one substitution (`substituteName`).
+ * @param {unknown} record the save's record, the copy's twin
  * @param {string} oldName @param {string} newName
- * @returns {(v: unknown) => unknown} the rewrite of a text (a non-string is handed back)
+ * @param {{ host?: string }} [opts]
+ * @returns {(aiSettlement: unknown, aiDailyLife: unknown) => { aiSettlement: unknown, aiDailyLife: unknown, changed: boolean }}
  */
-export function powerNameRewrite(oldName, newName) {
-  return (v) => (typeof v === 'string' ? substituteName(v, oldName, newName) : v);
+export function powerRenameOfAiCopy(record, oldName, newName, opts = {}) {
+  return (aiSettlement, aiDailyLife) => {
+    if (typeof opts.host === 'string') {
+      const partner = applyFactionRenameToPartner(aiSettlement, opts.host, oldName, newName);
+      return { aiSettlement: partner.settlement, aiDailyLife, changed: partner.changed };
+    }
+    let changed = false;
+    /** @param {unknown} v @returns {unknown} */
+    const walk = (v) => {
+      if (typeof v === 'string') { const next = substituteName(v, oldName, newName); if (next !== v) changed = true; return next; }
+      if (Array.isArray(v)) return v.map(walk);
+      if (isRecord(v)) return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)]));
+      return v;
+    };
+    const settlement = walk(aiSettlement);
+    const daily = walk(aiDailyLife);
+    return changed ? { aiSettlement: settlement, aiDailyLife: daily, changed } : { aiSettlement, aiDailyLife, changed };
+  };
 }
 
 /**

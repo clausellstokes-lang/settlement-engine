@@ -5,7 +5,7 @@
  * A POWER's RENAME REACHES THE AI COPY BY THE RECORD's OWN SUBSTITUTION. `aiSlice.js :: applyCosmeticRename` ran a plain
  * whole-word substitution for a power, which does not know a power's article: "Trade runs through the Elder Council" renamed
  * "The Elder Council" read "through the The Elder Council", and "Old Elder Council" read "the Old Elder Council" only by luck
- * of one pass. The store now passes `kind: 'power'` and the AI copy takes `factionRename.js :: powerNameRewrite`, the very
+ * of one pass. The store now passes `kind: 'power'` and the AI copy takes `factionRename.js :: powerRenameOfAiCopy`, the very
  * substitution the record's prose takes; the town's and the person's paths are untouched.
  *   (a) every power of C dp-hamlet-0, four containing shapes, through the store's `renameFaction`: the saved AI copy and the
  *       session's hold each form written once, as the record's own sentences are; the rename back is byte for byte;

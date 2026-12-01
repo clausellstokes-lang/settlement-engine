@@ -151,13 +151,18 @@ export function applyPersonRenameToAiData(aiData, oldName, newName, rewrite) {
 }
 
 /**
- * A POWER's rename of the AI copy (point 124e U1, the thirteenth chair's ruling 124e-2): every string of both halves through the
- * rule handed in, the record's own power substitution (`domain/factionRename.js :: powerNameRewrite`), the same walk as the
- * person's. Without a rule nothing is rewritten.
- * @param {any} aiData @param {string} oldName @param {string} newName @param {((s: string) => string) | null} rewrite
+ * A POWER's rename of the AI copy (point 124e; the thirteenth chair's rulings 124e-2 and 124e-7): the copy is a second target
+ * of the record's own power cascade, so this module keeps no rule of its own. `pass` is the cascade's
+ * (`domain/factionRename.js :: powerRenameOfAiCopy`), its one call site; without one nothing moves. Returns the same blob where
+ * nothing moved.
+ * @param {any} aiData
+ * @param {((aiSettlement: unknown, aiDailyLife: unknown) => { aiSettlement: unknown, aiDailyLife: unknown, changed: boolean }) | null} pass
  */
-export function applyPowerRenameToAiData(aiData, oldName, newName, rewrite) {
-  return applyPersonRenameToAiData(aiData, oldName, newName, rewrite);
+export function applyPowerRenameToAiData(aiData, pass) {
+  if (!aiData || !pass || !(aiData.aiSettlement || aiData.aiDailyLife)) return aiData;
+  const next = pass(aiData.aiSettlement ?? null, aiData.aiDailyLife ?? null);
+  if (!next.changed) return aiData;
+  return { ...aiData, aiSettlement: aiData.aiSettlement ? next.aiSettlement : aiData.aiSettlement, aiDailyLife: aiData.aiDailyLife ? next.aiDailyLife : aiData.aiDailyLife };
 }
 
 /**

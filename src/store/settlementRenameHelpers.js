@@ -418,6 +418,7 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
   // stringified numeric id would silently skip the narrative cascade.
   /** @type {any[]} */
   const modifiedSaves = [];
+  let hostName = '';
   set(state => {
     // Re-resolve inside the producer: the index is only a stable target for as
     // long as the roster has not moved under a concurrent write.
@@ -427,7 +428,7 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
     const result = applyFactionRenameToSettlement(state.settlement, oldName, trimmed, { storeKind: true });
     if (!result.changed) return;
     touched = result.touched;
-    const hostName = String(state.settlement?.name || '');
+    hostName = String(state.settlement?.name || '');
     const activeId = String(state.activeSaveId || '');
     const saves = Array.isArray(state.savedSettlements) ? state.savedSettlements : [];
     for (let i = 0; i < saves.length; i += 1) {
@@ -460,7 +461,9 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
     ? [activeSaveId, ...modifiedSaves]
     : modifiedSaves;
   for (const saveId of cosmeticTargets) {
-    get().applyCosmeticRename?.({ saveId, oldName, newName: trimmed, kind: 'power' }); // 124e U1 (ruling 124e-2): the record's power substitution
+    // 124e-7: the copy is a second target of the record's cascade; a NEIGHBOUR's copy (`host`) takes only its keyed links
+    const power = saveId === activeSaveId ? { storeKind: true } : { host: hostName };
+    get().applyCosmeticRename?.({ saveId, oldName, newName: trimmed, kind: 'power', power });
   }
   return {
     changed: true,
