@@ -285,7 +285,14 @@ jobs:
 
   e2e:
     name: Chromium end-to-end
-    runs-on: ubuntu-latest
+    # PINNED to ubuntu-24.04, NOT ubuntu-latest. GitHub moved `ubuntu-latest` to Ubuntu 26.04 and
+    # Playwright 1.60.0 cannot install there ("Playwright does not support chromium on
+    # ubuntu26.04-x64"): this job and the performance job below failed at their install step on
+    # master's scheduled run 46474887264 (2026-11-30) and on this branch's run 46687265812, and the
+    # deploy gate (scripts/vercel-ignore-build.mjs) refuses a commit on which they are not green.
+    # The working line carries the same pin (CI-FIT, 2026-11-10: a runner pin, NOT a Playwright
+    # bump, which would move package.json and the lockfile). Lift it when Playwright supports 26.04.
+    runs-on: ubuntu-24.04
     # This job's suite MORE THAN DOUBLED on this branch and its cap was never revisited:
     # 8 -> 14 chromium spec files and 39 -> 81 `test(` declarations (measured at this tip
     # against master b9c494afe, excluding e2e/performance/** which playwright.config.js
@@ -374,7 +381,8 @@ jobs:
 
   performance:
     name: Production-build browser performance
-    runs-on: ubuntu-latest
+    # PINNED to ubuntu-24.04 for the same cause as the e2e job above.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
