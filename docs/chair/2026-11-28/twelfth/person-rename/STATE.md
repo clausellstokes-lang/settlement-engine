@@ -1,3 +1,10 @@
+# PERSON-RENAME 3 — LIVE STATE, updated 19:17 UTC on 2026-12-01: K12-S14 (the chair's stopper of 18:50 on 5f510d6e7) BUILT; its tip is being finished
+
+- **K12-S14:** red 9d7b2d730 (the server-built copies' bar on the 263 and two named cases; red at 5f510d6e7's src: 186 name-reference leaves stayed under the old name), cure 2a3def61b (`PERSON_COPY_NAME_REFERENCES`, `personHoldsNameAlone`), each kind of other holder 757ffde22, mutants cd654eef6 (11 of 11 red). CONFIRMED: the server bar green at the cure; the remainder 2 leaves (V dp-city-143, L2).
+- **Next:** the probe for the line column (line, 5f510d6e7, the tip); the gates (lint, touching set, first paint, lighting census last); the TIP's K12-S14 section with every other copy-only home and what the pass does there; "TIP? 124d <sha>".
+
+---
+
 # PERSON-RENAME 3 — LIVE STATE, updated 18:22 UTC on 2026-12-01: K12-S13 BUILT; THE TIP IS THIS COMMIT
 
 - **The seat:** PERSON-RENAME 3, builder of 124d, seated by the fourteenth chair (session_019yED1NvWK6am5kNmc2radA), from 83a2faaa2. Its predecessor's scratch was lost; nothing here depends on it.
