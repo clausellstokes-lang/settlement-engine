@@ -289,3 +289,9 @@ SEATS ACTIVE: PERSON-RENAME 3, POWER-CASCADE 2 (waiting on 124d), CULTURE-TITLES
 DONE: the eight shards; READER 127's second seat. WITH THE OWNER: #76's merge and production steps; the repository's
 visibility; the finding outside the leak (unknown to this chair); pull request #74; his vetoes. HIS RULINGS TODAY: the
 share veil's bar (V-BAR, the import stays whole: "A"); the seed shown to no one and typed by no one (SEED-1).
+- 18:11 UTC on 2026-12-01: **SEED-MEASURE SENT A FINDING UNDER COMMON RULE 13 (by message only; ITS DETAILS ARE DELIBERATELY NOT IN THIS
+  RECORD: the repository is public).** It bears on SEED-1 and on production (master reads the same); one leg CONFIRMED by
+  the seat on a local app, one leg read in the code only (it needs the hosted gallery). Put to the owner in his chat the
+  same minute, with the chair's recommendation. A successor asks the owner in chat what it is; the seat's message is in
+  this session's transcript (session_019yED1NvWK6am5kNmc2radA, 18:11 UTC). The seat goes on and adds, by message: every
+  other printed thing built from a seed; a read-only count query for the owner's own hand; the smallest cut for production.
