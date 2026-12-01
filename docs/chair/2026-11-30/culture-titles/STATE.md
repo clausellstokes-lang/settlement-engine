@@ -81,6 +81,9 @@ The reader's record: FINAL-READER-127.md (a copy beside this file). The 35 reds:
 10. **Then:** births (only the named moves), arm B, the walker, architecture, first paint; ONE `TIP? 127` with a row for each item.
 
 ## LESSONS (by the chair's order)
+- 127-29 / 127-30 (CULTURE-TITLES 3's miss): a change that MOVES BIRTHS is not sliced by direct importers alone (the pipeline has 972).
+  Also run every test that names the moved word or copies the moved table (here "Elder Priest", `officeLiteralOf` / `dualHatOracle`,
+  `OFFICE_TITLES`, `officeTitleFor`, the soak corpus). representatives.test.js reached castPowers.js only through the pipeline.
 - 127-10: the presumed-things door's `--check` (`node scripts/presumed-things-door.mjs --check`) runs at EVERY unit that adds a literal of three words or more. U3 added four fresh hits unseen, because I had not run it.
 - U2: run the slice of every test that imports the changed module's exports, not only the tests naming its file. styledTitleOnRows sat red from U2 until U3's slice found it.
 
