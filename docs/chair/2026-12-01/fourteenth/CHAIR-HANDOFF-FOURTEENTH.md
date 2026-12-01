@@ -628,3 +628,27 @@ finding outside the leak; pull request #74.
   compares this design with leaving every copy-only leaf on the line's own path. SENT to PERSON-RENAME 3 (an `ACK
   K12-S17` asked first: late delivery) and to the reader, whose FINAL is asked to carry its own exhaustive column and
   its word on the stop rule. The shards LAND124D4 become a baseline. 124e still waits on 124d.
+- 23:25 UTC on 2026-12-01: PERSON-RENAME 3 `ACK K12-S17` at 23:13 (the ruling reached it in under a minute). SHARDS: LAND124D4 1/4 12, 2/4 4, 3/4 26 and
+  LAND127E 1/4 12, 2/4 4, 3/4 26: by name the line's own, 0 new (`cmp.sh`); the 4/4 of each not yet on origin. Both
+  sets are baselines only (neither tip lands).
+- 23:25 UTC on 2026-12-01: **PERSON-RENAME 3 ON K12-S17 (1), "AT ONCE" AS ASKED (23:24); RULING K12-S18.** Its exhaustive walk (the 263, server-built copies with
+  daily life, every string leaf, four acts; the line and a9652ae56), worse than the line, copy-only / the record's own
+  words: a free name 29 / 0 (all `who`); the drop 122 / 48; the drop then a free name 123 / 52; the put-back 0 / 0; the
+  tip better than the line 127 / 122 / (C) / 558. Beyond the 29 `who` per act (cured by K12-S17 (2)) the rest is
+  K12-S7's class (the thirteenth chair's, 2026-11-30 15:34: a no-id leaf is left as born after a drop to a base a
+  namesake also carries; the line writes the bare base, which K12-S7 forbids as pointing at the namesake):
+  `frictionPoints[].what` 42, daily life 27, `pressureSentence` 9, `secret.what` 8, `prominentRelationship.phrasing` 7,
+  and the record's own 77 class as it shows in the copy. Reaching 0 would overturn K12-S7 in the copy. **RULED K12-S18:**
+  K12-S7 STANDS; the chair's definition of "worse" in K12-S17 (1) scored that class against the tip when by K12-S7's own
+  ordering the line's outcome is the worse one: the definition was wrong for that class, the design is not; THE STOP RULE
+  HAS NOT FIRED. The limit is a PREDICATE, never a remainder: (i) the act chain has a drop to a bare base a namesake's
+  name also carries; (ii) the home holds no id and is not a reference home; (iii) the record's own per-leaf rule refuses
+  that text for that reason (shown by calling the rule); (iv) the stale form names no one then in the town. Worse OUTSIDE
+  the predicate = 0 on every act; the record's own words in the copy byte-equal to the record's same leaf; mutants that
+  widen the predicate, and one that writes a namesake's base into no-id prose, are red; the TIP carries the table by act
+  and home and two plain sentences for the owner's limits list (what a DM sees, how many, the ids point its cure). NOT
+  to be built: the copy doing better than the record on the drop-then-free-name leaves (the ids point's). The stop rule
+  now fires only on a worse leaf outside the predicate. SENT to the builder (`ACK K12-S18` asked) and to the reader,
+  whose FINAL is asked for its own split by the predicate and its word on whether the limit is truthfully no worse than
+  the line in K12-S7's sense. FOR THE OWNER'S LIMITS LIST when the tip stands: after dropping the bracket from a person
+  who shares a name, some AI-written sentences still carry the bracketed name.
