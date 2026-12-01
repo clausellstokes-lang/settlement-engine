@@ -15,6 +15,8 @@
  *       (`govFacName.includes('Church')`, conflicts.js), through a regex CONST that holds a renamed word (`RELIGIOUS.test(…)`,
  *       governanceNarrative.js, any file's const by its name), and reads `.government` and `governmentOf(` as names; the
  *       exported classifiers (`formKindOf`, `officeFamilyOfForm`, `factionArchetype(nameString)`) are judged each way in (1).
+ *       127-25 F5 (reader 127's FINAL 2, GC1b): it also follows a power's name into a HELPER that tests its parameter for a
+ *       renamed word (an arrow or a function, by its name in any file).
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -62,6 +64,22 @@ describe('127-13 (2): THE GUARD: no power\'s name is classified by a renamed wor
       if (m && /church|ecclesiast|alderm|temple|notabl/i.test(m[2])) consts.add(m[1]);
     }
     const constRe = consts.size ? new RegExp(String.raw`\b(?:${[...consts].join('|')})\.(?:test|exec)\(|\.(?:match|search)\(\s*(?:${[...consts].join('|')})\b`) : /$^/;
+    // 127-25 F5 (GC1b, reader 127's FINAL 2): a HELPER that tests its own parameter for a renamed word (`const isTemple = (g) =>
+    // /temple/i.test(g)`, or a function doing so in its body), by its name in any file: a call handing it a power's name is a site
+    const wordedCode = (/** @type {string} */ c) => (TESTS.test(c) && WORD.test(c)) || constRe.test(c);
+    const helpers = new Set();
+    for (const f of all) {
+      const ls = readFileSync(f, 'utf8').split('\n');
+      ls.forEach((l, i) => {
+        const a = /(?:const|let|var)\s+([\w$]+)\s*=\s*\(?\s*([\w$]+)[^=]*=>\s*(.*)$/.exec(l);
+        if (a && wordedCode(a[3]) && !DOOR.test(a[3]) && new RegExp(String.raw`\b${a[2]}\b`).test(a[3])) helpers.add(a[1]); // a helper reading through the door is the door's
+        const fn = /function\s+([\w$]+)\s*\(\s*([\w$]+)/.exec(l);
+        if (fn) for (let k = i; k < Math.min(ls.length, i + 40) && !(k > i && /^}/.test(ls[k])); k += 1) {
+          if (wordedCode(ls[k]) && !DOOR.test(ls[k]) && new RegExp(String.raw`\b${fn[2]}\b`).test(ls[k])) { helpers.add(fn[1]); break; }
+        }
+      });
+    }
+    const helperCall = helpers.size ? new RegExp(String.raw`\b(?:${[...helpers].join('|')})\(([^)]*)\)`, 'g') : null;
     const sites = []; const bare = [];
     for (const f of all) {
       /** @type {Array<[number, string]>} */ const bound = [];
@@ -73,7 +91,9 @@ describe('127-13 (2): THE GUARD: no power\'s name is classified by a renamed wor
         const worded = (TESTS.test(code) && WORD.test(code)) || constRe.test(code);
         const direct = NAME.test(code) && worded;
         const viaVar = worded && bound.some(([at, v]) => i > at && i <= at + 60 && new RegExp(String.raw`\b${v}\b`).test(code));
-        if (!(direct || viaVar)) return;
+        const viaHelper = !!helperCall && [...code.matchAll(helperCall)].some((m) => NAME.test(m[1])
+          || bound.some(([at, v]) => i > at && i <= at + 60 && new RegExp(String.raw`\b${v}\b`).test(m[1])));
+        if (!(direct || viaVar || viaHelper)) return;
         sites.push(`${f}:${i + 1}`);
         if (!DOOR.test(code)) bare.push(`${f}:${i + 1}: ${code.slice(0, 140)}`);
       });

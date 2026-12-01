@@ -55,6 +55,8 @@ describe('127-18: THE GUARD: no reader passes a gender to a title or honorific f
       const src = readFileSync(f, 'utf8');
       // 127-21 (2c): a variable bound from a gender (`const g = c.gender`) counts as the gender itself
       const bound = [...src.matchAll(/(?:const|let|var)\s+([\w$]+)\s*=\s*[^;\n]*\.gender\b/g)].map((m) => m[1]);
+      // 127-25 F5 (GG1b): a destructured alias of a gender (`const { gender: holderSex } = c`) counts as the gender itself
+      bound.push(...[...src.matchAll(/(?:const|let|var)\s*\{[^}]*\bgender\s*:\s*([\w$]+)[^}]*\}\s*=/g)].map((m) => m[1]));
       const GENDER = new RegExp(`\\b(?:${['gender', ...bound].join('|')})\\b`);
       for (const m of src.matchAll(FN)) {
         if (/function\s+$/.test(src.slice(Math.max(0, (m.index ?? 0) - 9), m.index))) continue; // the definition itself
@@ -66,5 +68,27 @@ describe('127-18: THE GUARD: no reader passes a gender to a title or honorific f
     }
     expect(calls, 'anti-vacuity: the readers\' calls are seen').toBeGreaterThanOrEqual(5);
     expect(bad).toEqual([]);
+  });
+});
+
+describe('127-24: THE SEX DOOR IS READ ONLY BY THE HONORIFIC\'S OWN READERS', () => {
+  test('`honorificSexOf` is called by the three honorific readers alone (its fallback reads `gender` for the faces 127 does not table)', () => {
+    // 127-24 (the fourteenth chair, 2026-12-01): 127-21's officeFormOf printed an OFFICE through honorificSexOf, whose fallback reads a
+    // person's `gender` (a players' card carries none). The fallback is 127-15 (s1)'s named list of the old gendered pools (an
+    // HONORIFIC); no other reader, an office's or a title's, may reach it. Each caller with its reason; any other call reds.
+    const ALLOWED = Object.freeze({
+      [join('src', 'domain', 'people', 'cardDoor.js')]: 1, // cardHonorificOf: the card's honorific (127-14)
+      [join('src', 'domain', 'people', 'seatKeeper.js')]: 1, // keeperHonorificOf: the keeper's honorific (127-14)
+      [join('src', 'domain', 'people', 'patronage.js')]: 1, // the patron's styled title (127-18), the honorific pool's sex
+    });
+    /** @param {string} dir @returns {string[]} */
+    const files = (dir) => readdirSync(dir).flatMap((f) => { const p = join(dir, f); return statSync(p).isDirectory() ? files(p) : /\.(js|jsx)$/.test(f) ? [p] : []; });
+    /** @type {Record<string, number>} */ const seen = {};
+    for (const f of files('src')) {
+      const src = readFileSync(f, 'utf8');
+      const n = [...src.matchAll(/\bhonorificSexOf\(/g)].filter((m) => !/function\s+$/.test(src.slice(Math.max(0, (m.index ?? 0) - 9), m.index))).length;
+      if (n) seen[f] = n;
+    }
+    expect(seen).toEqual(ALLOWED);
   });
 });
