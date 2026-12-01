@@ -168,7 +168,7 @@ describe('K12-S14: THE BAR ON COPIES THE SERVER\'s OWN PASSES BUILT', () => {
 });
 
 /**
- * The measured remainder of (1) (the cure's run, 19:31 UTC on 2026-12-01): each a leaf whose old name another entity also held.
+ * The measured remainder of (1) (the cure's run, ended 19:12 UTC on 2026-12-01): each a leaf whose old name another entity also held.
  * V dp-city-143 holds the plain "Rong Xu" beside "Rong Xu (the lady)"; once her bracket is dropped, "Rong Xu" is two people's,
  * so her reference cannot say whom it means after the put-back or a later free name (L2, the ids point: the record's join by name
  * moves BOTH cards there).
