@@ -254,3 +254,14 @@ THE LINE'S OWN 60 REDS, the baseline every shard run is compared with by name: t
   is signed for `--write`; a printed word that moved is a finding. **The walker's `clergy` class word does not see
   "priestess": CURED AT THIS TIP, not named** (127 may not shrink what a walker sees): the vocabulary gains 127's minted
   forms by the walker's own rule, every new hit cured or declared on proof.
+- 17:57 UTC on 2026-12-01: **127-25's MEASURE (CULTURE-TITLES 3, executed on C 900 + V 900 with a one-line scratch wiring): ACCEPTED; THE
+  BIRTH MOVE SIGNED, 127-27.** The office word is stored in three homes, all the PERSON's (`npcs[].role` written at
+  `castPowers.js` by `officeTitleFor`; `relationships[].npc1Role` and `npc2Role`, copied from it at birth by
+  `styledTitleOf`); the seat stores none and keeps the base name. Minting her form at the one site moves exactly 8 V
+  villages (dp-village-126, -127, -148, -16, -31, -49, -51, -70), 29 leaves "Elder Priest" to "Elder Priestess", 0 other
+  leaves, 1,792 births byte-equal. One reader breaks and is cured with it (`cardHatsOf`'s last-word test: the office form
+  joins the title door `titleWordKey`). `officeFormOf` and its three print sites go. **SIGNED (vetoable):** that birth
+  move; goldens named, none re-recorded. CONDITIONS for the TIP: the ARCH arm for every rule that reads `role` (0 cards
+  differ from the line; a guard that a printed-word read of `role` is red outside the door); one office word on every
+  surface for the 8; what the PULSE writes for a later holder (named if it writes the base word for a woman; simulation
+  waits); the edge functions' reads of `role`. Also done by the seat: the span re-keyed (f6630b005); the clergy word widened.
