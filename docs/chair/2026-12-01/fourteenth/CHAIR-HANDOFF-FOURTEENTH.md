@@ -728,3 +728,27 @@ finding outside the leak; pull request #74.
   builder (`ACK K12-S19` and its word small-or-not asked BEFORE it builds) and to the reader, whose FINAL is asked the
   deciding question: is the no-id rule closable under act orders by one invariant, or does only ids close it; and what
   the line's own rename gets wrong today that a DM would keep living with if 124d waits.
+- 23:44 UTC on 2026-12-01: **READER 127's FOURTH FINAL: DOES NOT STAND ON 61c58ed56 (its record `lane/reader-127-4-2026-12-01` 0a4340b38,
+  FINAL-4-READER-127.md); IT CONFIRMS 127-33 ON MEASUREMENT; RULING 127-34.** The stop rule met TWICE: F1
+  `regenerationPreservation.js :: chooseSlot` (mint on against mint off: the edited woman holder differs beyond the word
+  on 392 of 7,700 rerolls in 8 of 77 towns; the edited man on 408 of 8,100 in 8 of 81; V dp-village-126 prints two firsts
+  of one office); F2 `events/mutateEntities.js :: assignNpcMutation` heals a wound only where the description includes
+  the role in brackets: 3 of 3 women's wounds stay (made by the mint and 127-32's key-only hand-over together; only on a
+  card the DM has linked to a house). F3 the file-pattern guards do not close the class (6 of the reader's 8 new shapes
+  survive). F4 the representatives test's oracle is src's own table (green with the table emptied or misspelled). F5
+  `structuralFingerprint.js` counts printed titles (42,099 to 41,687; telemetry). Its census by syntax tree: 567 role
+  reads; 299 no person's; 189 printed or carried, 18 through the door, 5 writes, 56 printed-word tests (51 agree, 1 the
+  roster search, 2 F1 and F2). All else the delta claimed CONFIRMED (births 0 of 1,800 from 1a9fa6b12; first paint
+  +1,287 / +572 / +386 exact; a man never receives her form). ITS WORD ON THE CHAIR: 127-29 too narrow; 127-30 right only
+  against the function; 127-31's door too narrow, its stop rule right and met; 127-32 blind to F2. ITS DESIGN WORD: the
+  print-time design should replace the mint: the rules reading `role` are an open class and a missed rule changes the
+  TOWN; prints are enumerable and checkable by render and a missed print shows the line's word. What would change it: a
+  print door that cannot stay inside first paint, or the AI grounding and copy not reading it. **RULED 127-34 (sent to
+  CULTURE-TITLES 3 to join its turn, an ACK asked):** 127-33 unchanged; the builder uses the reader's census as its
+  printer list; both F1 and F2 shown cured by construction in the with-and-without arm; the proof is a RENDER arm over
+  every woman holder and every printing surface, its expected forms from a table written IN THE TEST (the veto list's
+  words), not a guard over files; guards the print design makes moot are removed with their reason, none added for a
+  pattern's sake; the fingerprint's count stated, nothing moved without a word; the narrator: what is handed to it and
+  what a narrated page prints for her MEASURED, a limit named in plain words if it is the base word, no edge bundle
+  rebuilt. NOT CHECKED by the reader: the whole suite; a real browser; Foundry; the PDF file; the AI copy; the edge
+  functions; the hosted gallery; the store's editors.
