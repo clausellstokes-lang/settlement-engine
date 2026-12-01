@@ -51,3 +51,19 @@ Predecessor's last read: e0b8bb8fa7ea21a8936c2e8d44a549ff5334a067. The line: `la
   RELIGIOUS test through governmentMatchName) moved its hash. The register was never moved by 127.
 - writerReach.walker: STILL RED; at the tip the first mismatch is `gender on npcs` (frozen R on all six surfaces; live
   campaign-pdf=N, web-transitive=N, world-book=N). Every mismatch on the three trees: measuring.
+- writerReach, every mismatch (`tools/wr.mjs`, the walker's own `measure` on each tree, 16:54 to 16:57 UTC; 12,726
+  identities each): the line 0; e0b8 1 (`input on supplyShipments`, LIT-NAME: frozen "dossier-pdf=N foundry=N
+  web-transitive=N", live adds "campaign-pdf=N" and "world-book=N"); the tip 2 (that one, and `gender on npcs`, LIT:
+  frozen "campaign-pdf=N dossier-pdf=R foundry=R web-display=R web-transitive=N world-book=N", live R on all six).
+  (Vitest prints "expected <frozen> to be <live>".) The register was never moved by 127, so no register moved before a cause.
+- The causes, both 127's (`tools/wr2.mjs`: the identities' reader lists per tree): (a) `src/domain/facts/sovereign.js`
+  joins the readers of `input` at e0b8: cc71a3d83 (127's first-paint fix) reads `CULTURE_TRUE_127_SOVEREIGN_FACE.exec(
+  text(n?.institution?.title))?.input`; the scanner takes a RegExp match's `.input` for the key `input`, and sovereign.js
+  sits in the campaign-pdf and world-book closures. A false read, written by 127. (b) at the tip `holderTitleForms.js`
+  becomes a PRINTED (R) reader of `gender on npcs`: 127-21's `officeFormOf` (f7e06ce61), now called by viewModel.js,
+  npcComponents.jsx and seatKeeperDisplay.js, calls `honorificSexOf`, whose fallback reads `c?.gender` (never reached for
+  127's faces, which officeFormOf checks first; a static scan cannot see that). The closures did not change e0b8 -> tip;
+  line -> e0b8 they gained only governmentNameAliases.js and incomeDisplayName.js.
+- The builder's TIP-127.md (127-16 row) says writerReach is "green at the tip": false at e0b8bb8fa and at 1ef21e695.
+- 127-22 NOT finished: the landing fixture and the census done; presumptionClasses and writerReach not touched after
+  e0b8bb8fa (no commit names them); their causes are not in the builder's record.
