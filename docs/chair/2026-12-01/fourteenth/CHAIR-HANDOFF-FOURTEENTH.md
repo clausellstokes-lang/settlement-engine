@@ -765,3 +765,9 @@ finding outside the leak; pull request #74.
   at 23:5x, the owner's earlier step and the builder's step among them). Shards LAND130 1 to 4 on 60536f570:
   session_019yED1PbhVPhoo9frNhwfuu, session_019yED1Ru5ozfBayKABZEUTk, session_019yED1NCNWbDyTUUon4ywWi,
   session_019yED1NSM9C5oCMEGrFHvy2 (Sonnet, seated 23:56). Compare with `sh /home/user/shards/cmp.sh LAND130`.
+- 23:59 UTC on 2026-12-01: SEC-BUILD's last owed line, MEASURED on PGlite, 001..203, the owner's exact bytes of 21:52 ALONE: the signed-in role keeps execute on
+  all three functions (the explicit grants of 011 and 168 stand); a signed-in admin runs all three; a signed-in non-admin
+  is refused by each function's own test; a visitor's execute false; the file's owner lists his own folder in the three
+  buckets and his upsert works; another user and a visitor read 0. A SECOND run of those bytes errors on the first
+  unguarded `drop policy` and changes nothing more (told to the owner as one-time). (a) and (b) re-run on the exact
+  bytes: 0 failures, the same end; 212 unchanged. The builder's claims; READER 130 judges them.
