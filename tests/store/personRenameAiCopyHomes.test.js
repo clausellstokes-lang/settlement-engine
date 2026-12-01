@@ -147,6 +147,20 @@ describe('the copy\'s own prose takes the record\'s no-id rule (one pass; null w
       expect(rest, 'the rest of the copy equals the record').toEqual(record());
     }
   });
+  it('C dp-thorp-109: a goal the DM EDITED (its ledger in the copy, as the record\'s): the DM\'s words stay as typed in the copy, field and ledger; the engine\'s original follows; the copy equals the record', async () => {
+    const { applyUserEdit } = await import('../../src/domain/userEdits.js');
+    const rec = clone(born.thorp109); const j = rec.npcs.findIndex((/** @type {any} */ n) => /Gregor Weber/.test(String(n.goal?.long)));
+    expect(j, 'the premise: a goal names him').toBeGreaterThanOrEqual(0);
+    const typed = 'Gregor Weber owes me, says the DM.';
+    applyUserEdit(rec.npcs[j], 'goal.long', typed, { editedAt: '2026-12-01T00:00:00.000Z' });
+    open(rec);
+    await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
+    const c = copy();
+    expect(c.npcs[j].goal.long, 'the field: the DM\'s words').toBe(typed);
+    expect(c.npcs[j]._userEdits['goal.long'].value, 'the ledger value: the DM\'s words').toBe(typed);
+    expect(c.npcs[j]._userEdits['goal.long'].originalValue, 'the engine\'s original follows').toContain(NEW);
+    expect(c, 'the copy equals the record').toEqual(record());
+  });
   it('C dp-town-2: after the factor\'s bracket is dropped to the brewer\'s base (the no-id rule null), the copy\'s own prose stays as it stood, as the record\'s no-id homes do', async () => {
     const FACTOR = 'Masao Deng (the warehouse factor)';
     const thesis = `${FACTOR} counts the barrels.`;

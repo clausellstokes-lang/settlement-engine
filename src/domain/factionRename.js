@@ -94,7 +94,7 @@
 
 import { substituteWholeWord } from '../lib/narrativeMutations.js';
 import { printedFormsOf, storedNamesOf } from './townRename.js';
-import { personBareNameRewrite, personNameRewrite } from './personRename.js'; // K12 (point 124d): the person's generated sentences, the town's one rule (K12-SIZE: its own lazy module)
+import { personBareNameRewrite, personNameRewrite, personNamesBefore } from './personRename.js'; // K12 (point 124d): the person's generated sentences, the town's one rule (K12-SIZE: its own lazy module)
 import { bareNameOf, laterMentionWords, qualifiedPossessiveOf, secondMentions, SENTENCE_BREAK } from '../data/people/personMention.js'; // K12-S3: the generator's later mention
 import { powerNameAfterArticle, powerSentenceName } from './display/powerSentenceName.js';
 import { deepClone } from './clone.js';
@@ -1440,6 +1440,37 @@ export function applyNpcRenameToSettlement(settlement, oldName, newName, namesFr
 
   return { changed: touched.length > 0, touched };
 }
+
+/**
+ * THE AI COPY IS A SECOND TARGET OF THE RECORD's OWN RULE SET (K12-S13, the thirteenth chair's ruling of 20:07 UTC on 2026-11-30,
+ * replacing K12-S9's key pass, K12-S11's edge rule and K12-S12's patch). The copy (`aiData.aiSettlement`) is the record's deep clone
+ * with prose refined in place: its ids, edges and keyed goal targets byte for byte. So the copy takes THIS cascade, with the copy as
+ * its target and the record's names before the rename as its shields (`personRename.js :: personNamesBefore`): the card and every
+ * key home by equality, the person's goals keyed by id, the edges by their own ids, each no-id home by the no-id rule, exactly as
+ * the record. What the record does not hold (the copy's own prose) takes the record's no-id rule (`sentence`), every leaf that IS
+ * the old name excepted (a name: only its own home moves it). The narrative server's id tokens (`⟦entity:<id>|Name⟧`) say by id
+ * whom they mean: the person's takes the rule of a text keyed to the person (`keyed`), another entity's never moves.
+ * `narrativeMutations.js :: applyPersonRenameToAiData` applies it and keeps no rule of its own.
+ * @param {unknown} record the town's record (after the rename, or before it) @param {unknown} copy the AI copy before the rename
+ * @param {string} oldName @param {string} newName
+ * @returns {{ cascade: (copy: StoredRecord) => unknown, home: (path: string) => boolean, sentence: ((v: unknown) => unknown) | null, keyed: ((v: unknown) => unknown) | null, ids: string[] }}
+ */
+export function personAiCopyPass(record, copy, oldName, newName) {
+  const before = personNamesBefore(record, copy, oldName, newName);
+  const namesFrom = isRecord(before) ? before : {};
+  const ids = (isRecord(copy) ? listOf(copy.npcs) || [] : []).filter((n) => isRecord(n) && isSameName(n.name, oldName))
+    .map((n) => { const c = /** @type {StoredRecord} */ (n); return typeof c.id === 'string' && c.id ? c.id : typeof c.refId === 'string' ? c.refId : ''; }).filter(Boolean);
+  return {
+    cascade: (c) => applyNpcRenameToSettlement(c, oldName, newName, namesFrom),
+    home: (path) => PERSON_COPY_HOMES.has(path) || /(?:^|[.\]])_userEdits(?:[.[]|$)/.test(path),
+    sentence: withLaterMentions(personNameRewrite(namesFrom, oldName, newName), namesFrom, oldName, newName),
+    keyed: personNameRewrite(namesFrom, oldName, newName, true), // a text that says by id whom it means, as the record's edge (K12-S6)
+    ids,
+  };
+}
+
+/** the homes the person's cascade owns (its keys, its sentences, the two it leaves as they are), by path; the edit ledgers besides */
+const PERSON_COPY_HOMES = new Set([...NPC_RENAME_SURFACES, ...NPC_SENTENCE_SURFACES, ...NPC_NON_CASCADED_SURFACES].map((s) => s.path));
 
 /**
  * The IMMUTABLE form of the NPC cascade, for the library lane's saved rows.

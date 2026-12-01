@@ -1,8 +1,8 @@
 /**
  * domain/personRename.js — A PERSON's RENAME: THE RULE OF ITS GENERATED SENTENCES (point 124d, K12; moved here whole, one spelling,
  * from `townRename.js` by the thirteenth chair's ruling K12-SIZE of 14:10 UTC on 2026-11-30). A person's rename reaches these rules
- * only through lazy seams: `factionRename.js :: applyNpcRenameToSettlement` (the cascade, fetched at the store's call seam) and
- * the AI copy's `store/aiSlice.js` person branch (which awaits this module). So they ride the lazy side, off first paint
+ * only through lazy seams: `factionRename.js :: applyNpcRenameToSettlement` (the cascade, fetched at the store's call seam, which
+ * the AI copy's `store/aiSlice.js` person branch also awaits: K12-S13, `factionRename.js :: personAiCopyPass`). So they ride the lazy side, off first paint
  * (`tests/build/personRenameLazy.test.js`); the eager `townRename.js` keeps what the TOWN's own rename needs (the one-pass
  * `rewrite`, `stepOver` / `ruleOf`, `printedFormsOf`), and this module reads those from it.
  * Pure: the record handed in is never mutated.
@@ -30,23 +30,32 @@ export function personNameRewrite(settlement, oldName, newName, keyed = false) {
 }
 
 /**
- * THE AI COPY's RULES FOR A PERSON's RENAME (K12-S11, the thirteenth chair's ruling of 18:40 UTC on 2026-11-30: K12-S6 applied to
- * the copy). The copy's edge says whom it means by its OWN name keys (`npc1Name` / `npc2Name`): where they hold the person and no
- * namesake, its sentences take the KEYED rule, as the record's edge does by its ids. `sentence`: the rule of every other leaf (null
- * where the text cannot say whom it means); `edge`: the keyed rule; `namesakes`: the stored names of the other people one of whose
- * printed forms IS the old or the new name (by the one printed-forms rule, `townRename.js :: printedFormsOf`; no new matcher).
- * @param {object} settlement the town's record (before or after the person's rename)
+ * THE RECORD AS IT STOOD BEFORE THE RENAME, READ BY THE AI COPY's KEYS (K12-S13, the thirteenth chair's ruling of 20:07 UTC on
+ * 2026-11-30: the AI copy is a SECOND TARGET of this module's rule set). The copy (`aiData.aiSettlement`) is the record's deep
+ * clone with prose refined in place, its ids, edges and name keys byte for byte; the store hands it on after the record has moved.
+ * So the record's rules take their shields from the record before the rename, as the record's own cascade does: every leaf where
+ * the record holds the NEW name and the copy, at the same place, the OLD one is read under the old name. Nothing else differs from
+ * what the rules read (the shields read name keys, never sentences), and a record not yet renamed is handed back as it is.
+ * Pure: neither is mutated.
+ * @param {unknown} record the town's record (after the person's rename, or before it) @param {unknown} copy the AI copy before it
  * @param {string} oldName @param {string} newName
- * @returns {{ sentence: ((v: unknown) => unknown) | null, edge: ((v: unknown) => unknown) | null, namesakes: string[] }}
+ * @returns {any}
  */
-export function personAiCopyRules(settlement, oldName, newName) {
-  if (!settlement || typeof settlement !== 'object') return { sentence: null, edge: null, namesakes: [] };
+export function personNamesBefore(record, copy, oldName, newName) {
   const from = text(oldName); const to = text(newName);
-  const rec = /** @type {{ npcs?: unknown }} */ (settlement);
-  const npcs = Array.isArray(rec.npcs) ? rec.npcs.filter((n) => n && typeof n === 'object') : [];
-  const namesakes = npcs.map((n) => text(n.name)).filter((name, i) => name && name !== from && name !== to
-    && printedFormsOf({ npcs: [npcs[i]] }).people.some((f) => f === from || f === to));
-  return { sentence: personNameRewrite(settlement, from, to), edge: personNameRewrite(settlement, from, to, true), namesakes };
+  /** @param {unknown} r @param {unknown} c @returns {unknown} */
+  const back = (r, c) => {
+    if (typeof r === 'string') return r.trim() === to && typeof c === 'string' && c.trim() === from ? c : r;
+    if (Array.isArray(r)) return r.map((x, i) => back(x, Array.isArray(c) ? c[i] : undefined));
+    if (r && typeof r === 'object') {
+      /** @type {Record<string, unknown>} */ const out = {};
+      const cc = /** @type {Record<string, unknown> | null} */ (c && typeof c === 'object' && !Array.isArray(c) ? c : null);
+      for (const [k, x] of Object.entries(r)) out[k] = back(x, cc ? cc[k] : undefined);
+      return out;
+    }
+    return r;
+  };
+  return from && to && from !== to ? back(record, copy) : record;
 }
 
 /**

@@ -133,55 +133,56 @@ export function applyTownRenameToAiData(aiData, oldName, newName, rewrite) {
 }
 
 /**
- * A PERSON's RENAME OF THE AI NARRATIVE (point 124c, K2-10): the town's rule for a person, by its one helper
- * (`domain/personRename.js :: personNameRewrite`, handed in as `rewrite`): whole word, the record's other stored names and
- * printed forms shielding. K12-S9 (point 124d; the thirteenth chair's ruling of 18:07 UTC on 2026-11-30): the copy is never
- * returned whole because the rule is null (K12-S4: another entity holds the new name; K12-S7: the old or the new name is another
- * entity's printed form, a bracket dropped to a namesake's base). (a) A NAME KEY is a key, not a sentence: a leaf of a person's
- * key home (a list entry's `name`, an edge's `npc1Name` / `npc2Name`, `npc1` / `npc2`, a lever's `holderName`) EQUAL to the old
- * name moves, as the record's keys do, after every act. (b) Every other leaf takes the rule where it is not null (it moves
- * whole, shields kept), and is left as it stood where it is null: never written under a namesake's form. Returns the same blob
- * where nothing moved. K12-S11 (K12-S6 applied to the copy): an EDGE of the copy (a list entry with `npc1Name` / `npc2Name`) whose
- * own name keys hold the person and no `namesakes` name says whom it means: its sentences take the KEYED rule `edge`.
+ * A PERSON's RENAME OF THE AI NARRATIVE (point 124c, K2-10; K12-S13, the thirteenth chair's ruling of 20:07 UTC on 2026-11-30:
+ * the AI copy is a SECOND TARGET of the record's own rule set). This keeps NO rule of its own: `pass` is the record's
+ * (`domain/factionRename.js :: personAiCopyPass`). (1) The copy (`aiSettlement`) takes the record's cascade (`pass.cascade`),
+ * which finds the same homes in the copy by the copy's own ids and keys: the card and the key homes by equality, the goals keyed
+ * by id, the edges by their ids, the no-id homes by the no-id rule. (2) Every other leaf of the copy and of `aiDailyLife` (the
+ * copy's own prose) takes the record's no-id rule (`pass.sentence`; none where it is null), except a home the cascade owns
+ * (`pass.home`) and a leaf that IS the old name (a name: only its own home moves it, so another entity of the person's very
+ * name keeps it). (3) The narrative server's id tokens (`⟦entity:<id>|Name⟧`, `⟦pronoun:<id>|word⟧`) are held out of both:
+ * the person's NAME token (its id in `pass.ids`) takes the rule of a text keyed to the person (`pass.keyed`), every other token
+ * comes back as it stood. Returns the same blob where nothing moved; never mutates `aiData`.
  * @param {any} aiData @param {string} oldName @param {string} newName
- * @param {((v: unknown) => unknown) | null} rewrite
- * @param {((v: unknown) => unknown) | null} [edge] the keyed rule (`personRename.js :: personAiCopyRules`)
- * @param {readonly string[]} [namesakes] the other people's stored names that print the old or the new name
+ * @param {{ cascade: (copy: any) => unknown, home?: (path: string) => boolean, sentence: ((v: unknown) => unknown) | null, keyed: ((v: unknown) => unknown) | null, ids?: readonly string[] } | null} pass
  */
-export function applyPersonRenameToAiData(aiData, oldName, newName, rewrite, edge = null, namesakes = []) {
-  if (!aiData || !oldName || oldName === newName) return aiData;
+export function applyPersonRenameToAiData(aiData, oldName, newName, pass) {
+  if (!aiData || !oldName || oldName === newName || !pass) return aiData;
   if (!(aiData.aiSettlement || aiData.aiDailyLife)) return aiData;
-  const KEYS = new Set(['npc1Name', 'npc2Name', 'npc1', 'npc2', 'holderName']);
-  let moved = false;
-  /** @param {unknown} v @param {string | null} key the property holding `v` @param {boolean} entry the object holding `v` is a list's entry @param {((v: unknown) => unknown) | null} rule */
-  const walk = (v, key, entry, rule) => {
-    if (typeof v === 'string') {
-      const isKey = key !== null && (KEYS.has(key) || (key === 'name' && entry));
-      const next = isKey ? (v === oldName ? newName : v) : rule ? String(rule(v)) : v;
-      if (next !== v) moved = true;
-      return next;
-    }
-    if (Array.isArray(v)) return v.map((x) => (x && typeof x === 'object' && !Array.isArray(x) ? fields(x, true) : walk(x, null, false, rewrite)));
-    if (v && typeof v === 'object') return fields(v, false);
+  const { cascade, home = () => false, sentence, keyed, ids = [] } = pass;
+  /** @type {Array<[string, string, string]>} the held tokens: [mode, id, shown] */
+  const held = [];
+  const TOKEN = /\u27E6(entity|pronoun):([^|\u27E7]+)\|([^\u27E7]+)\u27E7/gu;
+  // a held token's place: no word character, outside the shields' (U+E000-U+E0FF) and the later mention's (U+F8FF) marks
+  const mark = (/** @type {number} */ i) => `\uF8FE${String.fromCharCode(0xF000 + (i >> 11), 0xF000 + (i & 2047))}\uF8FE`;
+  /** @param {unknown} v @returns {unknown} */
+  const clash = JSON.stringify([aiData.aiSettlement, aiData.aiDailyLife]).includes('\uF8FE'); // FAIL CLOSED: a text holding the mark holds no token out
+  const hold = (v) => (typeof v === 'string' ? (clash ? v : v.replace(TOKEN, (_m, mode, id, shown) => mark(held.push([mode, id, shown]) - 1)))
+    : Array.isArray(v) ? v.map(hold) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, hold(x)])) : v);
+  /** @param {unknown} v @returns {unknown} */
+  const give = (v) => (typeof v === 'string' ? (clash ? v : v.replace(/\uF8FE([\uF000-\uF7FF])([\uF000-\uF7FF])\uF8FE/gu, (_m, hi, lo) => {
+    const [mode, id, shown] = held[((hi.charCodeAt(0) - 0xF000) << 11) + (lo.charCodeAt(0) - 0xF000)];
+    const said = mode === 'entity' && ids.includes(id) ? (keyed ? String(keyed(shown)) : shown.trim() === oldName ? newName : shown) : shown;
+    return `\u27E6${mode}:${id}|${said}\u27E7`;
+  })) : Array.isArray(v) ? v.map(give) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, give(x)])) : v);
+  /** the copy's own prose: the no-id rule where the cascade owns no home @param {unknown} v @param {string} path @param {boolean} target @returns {unknown} */
+  const prose = (v, path, target) => {
+    if (typeof v === 'string') return (target && home(path)) || v.trim() === oldName || !sentence ? v : String(sentence(v));
+    if (Array.isArray(v)) return v.map((x) => prose(x, `${path}[]`, target));
+    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, prose(x, path ? `${path}.${k}` : k, target)]));
     return v;
   };
-  /** an edge of the copy whose own name keys hold the person and no namesake (K12-S11) @param {Record<string, unknown>} o */
-  const ownEdge = (o) => {
-    if (!edge || !('npc1Name' in o || 'npc2Name' in o)) return false;
-    const ends = [o.npc1Name, o.npc2Name];
-    return ends.includes(oldName) && !ends.some((n) => typeof n === 'string' && namesakes.includes(n));
+  /** @param {unknown} v @param {boolean} target the copy (the cascade's second target), else the daily life (prose alone) */
+  const pass1 = (v, target) => {
+    if (!v || typeof v !== 'object') return v;
+    const out = /** @type {any} */ (hold(v));
+    if (target && !Array.isArray(out)) cascade(out);
+    return give(prose(out, '', target && !Array.isArray(out)));
   };
-  /** @param {object} o @param {boolean} entry */
-  const fields = (o, entry) => {
-    const rec = /** @type {Record<string, unknown>} */ (o);
-    const rule = entry && ownEdge(rec) ? edge : rewrite;
-    /** @type {Record<string, unknown>} */ const out = {};
-    for (const [k, x] of Object.entries(rec)) out[k] = walk(x, k, entry, rule);
-    return out;
-  };
-  const settlement = aiData.aiSettlement ? walk(aiData.aiSettlement, null, false, rewrite) : aiData.aiSettlement;
-  const daily = aiData.aiDailyLife ? walk(aiData.aiDailyLife, null, false, rewrite) : aiData.aiDailyLife;
-  return moved ? { ...aiData, aiSettlement: settlement, aiDailyLife: daily } : aiData;
+  const settlement = pass1(aiData.aiSettlement, true);
+  const daily = pass1(aiData.aiDailyLife, false);
+  const same = JSON.stringify(settlement) === JSON.stringify(aiData.aiSettlement) && JSON.stringify(daily) === JSON.stringify(aiData.aiDailyLife);
+  return same ? aiData : { ...aiData, aiSettlement: settlement, aiDailyLife: daily };
 }
 
 /**
