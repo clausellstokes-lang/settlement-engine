@@ -34,4 +34,4 @@
 
 ## NEXT
 
-- The ONE report to the chair, first line `READER 124d FINAL: DOES NOT STAND on 5f510d6e7`, with this branch's head. Then idle (no polling, no interim message) until the chair passes a new tip or asks.
+- **THE ONE REPORT WAS SENT 20:13 UTC (delivered)**, first line `READER 124d FINAL: DOES NOT STAND on 5f510d6e7`, with the record at 84208d871 (400 words). Now IDLE (no polling, no interim message) until the chair passes a new tip or asks. For the next tip: probe R (`tools/r4-zz_r124d4_refined.test.js.txt`) and the shields' S6 (`tools/r4-zz_r124d4_shields.test.js.txt`, `SCEN=S6`) first, beside `results/r4/refined-line-*` and `results/r4/shields-line-s6-*`; then probe 21 and the cmap probe.
