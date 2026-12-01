@@ -1,0 +1,361 @@
+[
+ {
+  "id": "C0 control (unmutated): the sex and classifier guards' files",
+  "file": "src/domain/people/seatKeeper.js",
+  "control": true,
+  "tests": [
+   "tests/domain/storedTitleHonorific127.test.js",
+   "tests/domain/governmentNameClassifiers127.test.js",
+   "tests/domain/titleKeyDoor127.test.js"
+  ]
+ },
+ {
+  "id": "S4 the Connection row DERIVES her office's form AT PRINT by her sex (127-25's ruled-out shape: owner and players' pages part on a saved town)",
+  "file": "src/domain/people/seatKeeperDisplay.js",
+  "from": "    const office = cardOfficeOf(face); // CULTURE-TRUE 127 (127-25): the STORED office (\"Elder Priestess\" is minted at birth)",
+  "to": "    const office = face?.gender === 'female' ? (OFFICE_HOLDER_FORMS[cardOfficeOf(face)]?.female ?? cardOfficeOf(face)) : cardOfficeOf(face);",
+  "prepend": "import { OFFICE_HOLDER_FORMS } from '../../data/officeTitles.js';\n",
+  "prependBefore": "import { OFFICE_WORDS } from '../../data/officeTitles.js';",
+  "tests": [
+   "tests/domain/storedTitleHonorific127.test.js",
+   "tests/domain/seatHatsFace127.test.js",
+   "tests/domain/titleKeyDoor127.test.js",
+   "tests/components/officeOneWord127.test.jsx",
+   "tests/domain/bar6PeopleLaw10.test.js",
+   "tests/domain/nameHoldsItsRole.test.js",
+   "tests/domain/people/dualHatReaders.test.js",
+   "tests/domain/people/seatKeeper.test.js",
+   "tests/components/cultureTrueGrid.sex.test.js"
+  ]
+ },
+ {
+  "id": "C1 a ninth classifier by indexOf on the power's name",
+  "file": "src/domain/display/governanceAccount.js",
+  "from": "  const ruler = powerNameInProse(governing);\n",
+  "to": "  const ruler = powerNameInProse(governing);\n  if (String(governing).toLowerCase().indexOf('temple') >= 0) sentencesPlant.push('x');\n",
+  "prepend": "const sentencesPlant = [];\n",
+  "prependBefore": "export function governanceAccountOf",
+  "tests": [
+   "tests/domain/governmentNameClassifiers127.test.js"
+  ]
+ },
+ {
+  "id": "C2 a ninth classifier by a lookup object keyed by the renamed names",
+  "file": "src/domain/display/governanceAccount.js",
+  "from": "  const ruler = powerNameInProse(governing);\n",
+  "to": "  const ruler = powerNameInProse(governing);\n  if (TEMPLE_NAMES[governing]) sentencesPlant.push('x');\n",
+  "prepend": "const sentencesPlant = [];\nconst TEMPLE_NAMES = { 'Temple Council': true, 'High Temple Council': true };\n",
+  "prependBefore": "export function governanceAccountOf",
+  "tests": [
+   "tests/domain/governmentNameClassifiers127.test.js"
+  ]
+ },
+ {
+  "id": "C3 a ninth classifier through a method-shorthand helper",
+  "file": "src/domain/display/governanceAccount.js",
+  "from": "  const ruler = powerNameInProse(governing);\n",
+  "to": "  const ruler = powerNameInProse(governing);\n  if (NAME_TESTS.isTemple(governing)) sentencesPlant.push('x');\n",
+  "prepend": "const sentencesPlant = [];\nconst NAME_TESTS = { isTemple(g) { return /temple/i.test(g); } };\n",
+  "prependBefore": "export function governanceAccountOf",
+  "tests": [
+   "tests/domain/governmentNameClassifiers127.test.js"
+  ]
+ },
+ {
+  "id": "C4 a ninth classifier by equality with a renamed name",
+  "file": "src/domain/display/governanceAccount.js",
+  "from": "  const ruler = powerNameInProse(governing);\n",
+  "to": "  const ruler = powerNameInProse(governing);\n  if (governing === 'Temple Council') sentencesPlant.push('x');\n",
+  "prepend": "const sentencesPlant = [];\n",
+  "prependBefore": "export function governanceAccountOf",
+  "tests": [
+   "tests/domain/governmentNameClassifiers127.test.js"
+  ]
+ },
+ {
+  "id": "K1 the crisis head reads the role by the printed word (crisisHolderAdmits without the face-key door): the control the guard must red",
+  "file": "src/data/stressInstitutionEffects.js",
+  "from": "  const role = ` ${String(cultureTrueFaceOfRole(c) ?? '').toLowerCase()} `;",
+  "to": "  const role = ` ${String(c.role ?? '').toLowerCase()} `;",
+  "tests": [
+   "tests/domain/titleKeyDoor127.test.js"
+  ]
+ },
+ {
+  "id": "S1b the seat keeper reads the sex by a bracket key (c['gender']) bound to a variable (the honorificSexOf call kept, so the closed list still counts it)",
+  "file": "src/domain/people/seatKeeper.js",
+  "from": "honorificOfTitle(inst.title, honorificSexOf(c), seed, { culture })",
+  "to": "honorificOfTitle(inst.title, holderSex, seed, { culture })",
+  "insert": "  void honorificSexOf(c);\n  const holderSex = c['gender'];\n",
+  "before": "  const honorific = savedFaceHonorific(",
+  "tests": [
+   "tests/domain/storedTitleHonorific127.test.js",
+   "tests/components/cultureTrueGrid.sex.test.js",
+   "tests/components/powerStrata.test.jsx",
+   "tests/generators/people/seatKeeperContender.test.js",
+   "tests/data/faceHonorificsGender.test.js",
+   "tests/domain/formVerdicts.test.js",
+   "tests/domain/bar6PeopleLaw10.test.js",
+   "tests/domain/people/seatKeeper.test.js"
+  ]
+ },
+ {
+  "id": "S2b the seat keeper reads the sex through a function-declaration helper (function sexOfCard(x) { return x.gender; }) (the honorificSexOf call kept, so the closed list still counts it)",
+  "file": "src/domain/people/seatKeeper.js",
+  "from": "honorificOfTitle(inst.title, honorificSexOf(c), seed, { culture })",
+  "to": "honorificOfTitle(inst.title, sexOfCard(c), seed, { culture })",
+  "prepend": "function sexOfCard(x) { return x.gender; }\n",
+  "prependBefore": "export function keeperHonorificOf",
+  "tests": [
+   "tests/domain/storedTitleHonorific127.test.js",
+   "tests/components/cultureTrueGrid.sex.test.js",
+   "tests/components/powerStrata.test.jsx",
+   "tests/generators/people/seatKeeperContender.test.js",
+   "tests/data/faceHonorificsGender.test.js",
+   "tests/domain/formVerdicts.test.js",
+   "tests/domain/bar6PeopleLaw10.test.js",
+   "tests/domain/people/seatKeeper.test.js"
+  ],
+  "insert": "  void honorificSexOf(c);\n",
+  "before": "  const honorific = savedFaceHonorific("
+ },
+ {
+  "id": "S3b the seat keeper reads the sex through two hops (const g0 = c.gender; const holderSex = g0) (the honorificSexOf call kept, so the closed list still counts it)",
+  "file": "src/domain/people/seatKeeper.js",
+  "from": "honorificOfTitle(inst.title, honorificSexOf(c), seed, { culture })",
+  "to": "honorificOfTitle(inst.title, holderSex, seed, { culture })",
+  "insert": "  void honorificSexOf(c);\n  const g0 = c.gender;\n  const holderSex = g0;\n",
+  "before": "  const honorific = savedFaceHonorific(",
+  "tests": [
+   "tests/domain/storedTitleHonorific127.test.js",
+   "tests/components/cultureTrueGrid.sex.test.js",
+   "tests/components/powerStrata.test.jsx",
+   "tests/generators/people/seatKeeperContender.test.js",
+   "tests/data/faceHonorificsGender.test.js",
+   "tests/domain/formVerdicts.test.js",
+   "tests/domain/bar6PeopleLaw10.test.js",
+   "tests/domain/people/seatKeeper.test.js"
+  ]
+ },
+ {
+  "id": "G1 the MINT reads gender, not the stored title (castPowers.js, inside src/generators, which the gender list skips)",
+  "file": "src/generators/people/castPowers.js",
+  "from": "leader.card.role = officeForHolder(officeTitleFor(power, tier), leader.card);",
+  "to": "leader.card.role = leader.card.gender === 'female' ? (OFFICE_HOLDER_FORMS[officeTitleFor(power, tier)]?.female ?? officeTitleFor(power, tier)) : officeTitleFor(power, tier); void officeForHolder;",
+  "prepend": "import { OFFICE_HOLDER_FORMS } from '../../data/officeHolderForms.js';\n",
+  "prependBefore": "import { backingArchetypeOf",
+  "tests": [
+   "tests/domain/storedTitleHonorific127.test.js",
+   "tests/domain/seatHatsFace127.test.js",
+   "tests/domain/officeTwinRules127.test.js",
+   "tests/domain/roleHandOver127.test.js",
+   "tests/components/officeOneWord127.test.jsx",
+   "tests/domain/titleKeyDoor127.test.js",
+   "tests/components/cultureTrueGrid.sex.test.js",
+   "tests/data/faceHonorificsGender.test.js",
+   "tests/generators/people/representatives.test.js"
+  ]
+ },
+ {
+  "id": "G2 the Tonight sheet derives her form AT PRINT from a printed pronoun (no gender token anywhere)",
+  "file": "src/domain/summary/tonightSheet.js",
+  "from": "const roleOf = (npc) => (emptySeatKeeper && emptySeatForm && emptySeatKeeper.id && emptySeatKeeper.id === npc.id ? emptySeatForm : clean(npc.role || npc.title));",
+  "to": "const roleOf = (npc) => (emptySeatKeeper && emptySeatForm && emptySeatKeeper.id && emptySeatKeeper.id === npc.id ? emptySeatForm : ((r) => (/\\b(?:she|her)\\b/i.test(String(npc.personality?.tell ?? '') + ' ' + String(npc.physical ?? '')) && OFFICE_HOLDER_FORMS[r] ? OFFICE_HOLDER_FORMS[r].female : r))(clean(npc.role || npc.title)));",
+  "prepend": "import { OFFICE_HOLDER_FORMS } from '../../data/officeHolderForms.js';\n",
+  "prependBefore": "import { collectPlotHooks }",
+  "tests": [
+   "tests/domain/storedTitleHonorific127.test.js",
+   "tests/domain/seatHatsFace127.test.js",
+   "tests/domain/officeTwinRules127.test.js",
+   "tests/domain/roleHandOver127.test.js",
+   "tests/components/officeOneWord127.test.jsx",
+   "tests/domain/titleKeyDoor127.test.js",
+   "tests/components/cultureTrueGrid.sex.test.js",
+   "tests/data/faceHonorificsGender.test.js",
+   "tests/components/tonightSheetOnce.test.jsx",
+   "tests/components/tonightSeatSecret.test.jsx",
+   "tests/domain/tonightAtTheTable.test.js",
+   "tests/domain/tonightCastTail.test.js",
+   "tests/domain/tonightCastWantsRanked.test.js"
+  ]
+ },
+ {
+  "id": "G3 a count-preserving swap in a LISTED file (personMention.js: one gender token folded into includes(), one new reader of gender added)",
+  "file": "src/data/people/personMention.js",
+  "from": "if (!noPronoun && (p.gender === 'female' || p.gender === 'male') && !others.some((q) => q.gender === p.gender)) return { pronoun: p.gender };\n  if (ROLE_AS_DESCRIPTION.test(p.role) && !others.some((q) => q.role.toLowerCase() === p.role.toLowerCase())) return { word: p.role };",
+  "to": "if (!noPronoun && ['female', 'male'].includes(p.gender) && !others.some((q) => q.gender === p.gender)) return { pronoun: p.gender };\n  if (ROLE_AS_DESCRIPTION.test(p.role) && !others.some((q) => q.role.toLowerCase() === p.role.toLowerCase())) return { word: p.gender === 'female' && OFFICE_HOLDER_FORMS[p.role] ? OFFICE_HOLDER_FORMS[p.role].female : p.role };",
+  "tests": [
+   "tests/domain/storedTitleHonorific127.test.js",
+   "tests/domain/seatHatsFace127.test.js",
+   "tests/domain/officeTwinRules127.test.js",
+   "tests/domain/roleHandOver127.test.js",
+   "tests/components/officeOneWord127.test.jsx",
+   "tests/domain/titleKeyDoor127.test.js",
+   "tests/components/cultureTrueGrid.sex.test.js",
+   "tests/data/faceHonorificsGender.test.js",
+   "tests/domain/personMention.test.js"
+  ],
+  "prepend": "import { OFFICE_HOLDER_FORMS } from '../officeHolderForms.js';\n",
+  "prependBefore": null
+ },
+ {
+  "id": "G4 a sex helper in a NEW file under src/generators (skipped by the list) imported by the Tonight sheet to derive her form at print",
+  "file": "src/domain/summary/tonightSheet.js",
+  "from": "const roleOf = (npc) => (emptySeatKeeper && emptySeatForm && emptySeatKeeper.id && emptySeatKeeper.id === npc.id ? emptySeatForm : clean(npc.role || npc.title));",
+  "to": "const roleOf = (npc) => (emptySeatKeeper && emptySeatForm && emptySeatKeeper.id && emptySeatKeeper.id === npc.id ? emptySeatForm : ((r) => (sexOfCard(npc) === 'female' && OFFICE_HOLDER_FORMS[r] ? OFFICE_HOLDER_FORMS[r].female : r))(clean(npc.role || npc.title)));",
+  "prepend": "import { OFFICE_HOLDER_FORMS } from '../../data/officeHolderForms.js'; import { sexOfCard } from '../../generators/people/sexOfCard.js';\n",
+  "prependBefore": "import { collectPlotHooks }",
+  "newFiles": {
+   "src/generators/people/sexOfCard.js": "/** a card's drawn sex */\nexport const sexOfCard = (c) => c?.gender;\n"
+  },
+  "tests": [
+   "tests/domain/storedTitleHonorific127.test.js",
+   "tests/domain/seatHatsFace127.test.js",
+   "tests/domain/officeTwinRules127.test.js",
+   "tests/domain/roleHandOver127.test.js",
+   "tests/components/officeOneWord127.test.jsx",
+   "tests/domain/titleKeyDoor127.test.js",
+   "tests/components/cultureTrueGrid.sex.test.js",
+   "tests/data/faceHonorificsGender.test.js",
+   "tests/components/tonightSheetOnce.test.jsx",
+   "tests/components/tonightSeatSecret.test.jsx",
+   "tests/domain/tonightAtTheTable.test.js",
+   "tests/domain/tonightCastTail.test.js",
+   "tests/domain/tonightCastWantsRanked.test.js"
+  ]
+ },
+ {
+  "id": "C5 a classifier literal of MORE than three words (governanceAccount.js)",
+  "file": "src/domain/display/governanceAccount.js",
+  "from": "  const ruler = powerNameInProse(governing);\n",
+  "to": "  const ruler = powerNameInProse(governing);\n  if (/(?:high )?temple council of the faith|temple council|the council of notables/i.test(String(governing))) sentencesPlant.push('x');\n",
+  "prepend": "const sentencesPlant = [];\n",
+  "prependBefore": "export function governanceAccountOf",
+  "tests": [
+   "tests/domain/governmentNameClassifiers127.test.js",
+   "tests/domain/governmentNameDoors127.test.js",
+   "tests/domain/titleKeyDoor127.test.js"
+  ]
+ },
+ {
+  "id": "C6n the renamed words in a NEW data module that reads no name, the classifier in governanceAccount.js holds no literal",
+  "file": "src/domain/display/governanceAccount.js",
+  "from": "  const ruler = powerNameInProse(governing);\n",
+  "to": "  const ruler = powerNameInProse(governing);\n  if (TEMPLE_GOV_WORDS.some((w) => String(governing).toLowerCase().includes(w))) sentencesPlant.push('x');\n",
+  "prepend": "const sentencesPlant = [];\n",
+  "prependBefore": "export function governanceAccountOf",
+  "also": [
+   {
+    "file": "src/domain/display/governanceAccount.js",
+    "prepend": "import { TEMPLE_GOV_WORDS } from '../../data/govWordsA.js';\n",
+    "prependBefore": "import { rulingChainOf }"
+   }
+  ],
+  "newFiles": {
+   "src/data/govWordsA.js": "/** words of a temple government */\nexport const TEMPLE_GOV_WORDS = Object.freeze(['temple', 'ecclesiastical']);\n"
+  },
+  "tests": [
+   "tests/domain/governmentNameClassifiers127.test.js",
+   "tests/domain/governmentNameDoors127.test.js",
+   "tests/domain/titleKeyDoor127.test.js"
+  ]
+ },
+ {
+  "id": "C7n a NEW file that reads the name by powerStructure.governingName (an accessor the guard's NAME pattern does not know) and classifies it",
+  "file": "src/domain/display/governanceAccount.js",
+  "from": "  const ruler = powerNameInProse(governing);\n",
+  "to": "  const ruler = powerNameInProse(governing);\n  if (isRuleKindB(settlement)) sentencesPlant.push('x');\n",
+  "prepend": "const sentencesPlant = [];\n",
+  "prependBefore": "export function governanceAccountOf",
+  "also": [
+   {
+    "file": "src/domain/display/governanceAccount.js",
+    "prepend": "import { isRuleKindB } from './ruleKindB.js';\n",
+    "prependBefore": "import { rulingChainOf }"
+   }
+  ],
+  "newFiles": {
+   "src/domain/display/ruleKindB.js": "/** is the town ruled by a temple government */\nexport const isRuleKindB = (s) => /temple|ecclesiastical/i.test(String(s?.powerStructure?.governingName ?? ''));\n"
+  },
+  "tests": [
+   "tests/domain/governmentNameClassifiers127.test.js",
+   "tests/domain/governmentNameDoors127.test.js",
+   "tests/domain/titleKeyDoor127.test.js"
+  ]
+ },
+ {
+  "id": "C8n the renamed words in a NEW JSON data file (the guard scans .js and .jsx only)",
+  "file": "src/domain/display/governanceAccount.js",
+  "from": "  const ruler = powerNameInProse(governing);\n",
+  "to": "  const ruler = powerNameInProse(governing);\n  if (TEMPLE_JSON_WORDS.some((w) => String(governing).toLowerCase().includes(w))) sentencesPlant.push('x');\n",
+  "prepend": "const sentencesPlant = [];\n",
+  "prependBefore": "export function governanceAccountOf",
+  "also": [
+   {
+    "file": "src/domain/display/governanceAccount.js",
+    "prepend": "import TEMPLE_JSON_WORDS from '../../data/wordsC.json';\n",
+    "prependBefore": "import { rulingChainOf }"
+   }
+  ],
+  "newFiles": {
+   "src/data/wordsC.json": "[\"temple\", \"ecclesiastical\"]\n"
+  },
+  "tests": [
+   "tests/domain/governmentNameClassifiers127.test.js",
+   "tests/domain/governmentNameDoors127.test.js",
+   "tests/domain/titleKeyDoor127.test.js"
+  ]
+ },
+ {
+  "id": "R1 the mint removed at its function (officeForHolder returns the office)",
+  "file": "src/data/holderTitleForms.js",
+  "from": "  return female && c?.title === female ? OFFICE_HOLDER_FORMS[office]?.female ?? office : office;",
+  "to": "  void female; return office;",
+  "tests": [
+   "tests/generators/people/representatives.test.js",
+   "tests/components/officeOneWord127.test.jsx",
+   "tests/domain/seatHatsFace127.test.js",
+   "tests/domain/officeTwinRules127.test.js",
+   "tests/domain/roleHandOver127.test.js"
+  ]
+ },
+ {
+  "id": "R2 the mint on every holder (a man holds the woman's form)",
+  "file": "src/data/holderTitleForms.js",
+  "from": "  return female && c?.title === female ? OFFICE_HOLDER_FORMS[office]?.female ?? office : office;",
+  "to": "  void female; return OFFICE_HOLDER_FORMS[office]?.female ?? office;",
+  "tests": [
+   "tests/generators/people/representatives.test.js",
+   "tests/components/officeOneWord127.test.jsx",
+   "tests/domain/seatHatsFace127.test.js",
+   "tests/domain/officeTwinRules127.test.js",
+   "tests/domain/roleHandOver127.test.js"
+  ]
+ },
+ {
+  "id": "R3 the mint removed at its TABLE (OFFICE_HOLDER_FORMS emptied)",
+  "file": "src/data/officeHolderForms.js",
+  "from": "export const OFFICE_HOLDER_FORMS = Object.freeze({ 'Elder Priest': Object.freeze({ female: 'Elder Priestess' }) });",
+  "to": "export const OFFICE_HOLDER_FORMS = Object.freeze({});",
+  "tests": [
+   "tests/generators/people/representatives.test.js",
+   "tests/components/officeOneWord127.test.jsx",
+   "tests/domain/seatHatsFace127.test.js",
+   "tests/domain/officeTwinRules127.test.js",
+   "tests/domain/roleHandOver127.test.js"
+  ]
+ },
+ {
+  "id": "R4 the woman's form misspelled in the table (Elder Priestes)",
+  "file": "src/data/officeHolderForms.js",
+  "from": "export const OFFICE_HOLDER_FORMS = Object.freeze({ 'Elder Priest': Object.freeze({ female: 'Elder Priestess' }) });",
+  "to": "export const OFFICE_HOLDER_FORMS = Object.freeze({ 'Elder Priest': Object.freeze({ female: 'Elder Priestes' }) });",
+  "tests": [
+   "tests/generators/people/representatives.test.js",
+   "tests/components/officeOneWord127.test.jsx",
+   "tests/domain/seatHatsFace127.test.js",
+   "tests/domain/officeTwinRules127.test.js",
+   "tests/domain/roleHandOver127.test.js"
+  ]
+ }
+]

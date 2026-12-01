@@ -1,0 +1,78 @@
+{
+ "towns": 77,
+ "surfaces": 1445,
+ "lines": 793998,
+ "differ": 0,
+ "errors": [],
+ "ex": [],
+ "formLines": {
+  "tipPriestess": 2623,
+  "tipPriest": 0,
+  "offPriestess": 0,
+  "offPriest": 2623
+ },
+ "herLinesWithMansWord": [],
+ "perSurface": {
+  "pdfvm": {
+   "surfaces": 77,
+   "lines": 649955,
+   "differ": 0
+  },
+  "foundryDraft": {
+   "surfaces": 77,
+   "lines": 1378,
+   "differ": 0
+  },
+  "worldBook": {
+   "surfaces": 77,
+   "lines": 598,
+   "differ": 0
+  },
+  "worldBookPlayer": {
+   "surfaces": 77,
+   "lines": 598,
+   "differ": 0
+  },
+  "tonightPlayers": {
+   "surfaces": 77,
+   "lines": 2426,
+   "differ": 0
+  },
+  "foundry": {
+   "surfaces": 77,
+   "lines": 1378,
+   "differ": 0
+  },
+  "pdf": {
+   "surfaces": 77,
+   "lines": 85000,
+   "differ": 0
+  },
+  "tonight": {
+   "surfaces": 77,
+   "lines": 2942,
+   "differ": 0
+  },
+  "grounding": {
+   "surfaces": 77,
+   "lines": 40091,
+   "differ": 0
+  },
+  "voices": {
+   "surfaces": 77,
+   "lines": 305,
+   "differ": 0
+  },
+  "search": {
+   "surfaces": 598,
+   "lines": 3588,
+   "differ": 0
+  },
+  "session": {
+   "surfaces": 77,
+   "lines": 5739,
+   "differ": 0
+  }
+ },
+ "herLinesWithMansWordCount": 0
+}

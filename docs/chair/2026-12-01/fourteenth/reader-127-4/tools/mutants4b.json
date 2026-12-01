@@ -1,0 +1,107 @@
+[
+ {
+  "id": "C6n the renamed words in a NEW data module that reads no name, the classifier in governanceAccount.js holds no literal",
+  "file": "src/domain/display/governanceAccount.js",
+  "from": "  const ruler = powerNameInProse(governing);\n",
+  "to": "  const ruler = powerNameInProse(governing);\n  if (TEMPLE_GOV_WORDS.some((w) => String(governing).toLowerCase().includes(w))) sentencesPlant.push('x');\n",
+  "prepend": "const sentencesPlant = [];\n",
+  "prependBefore": "export function governanceAccountOf",
+  "also": [
+   {
+    "file": "src/domain/display/governanceAccount.js",
+    "prepend": "import { TEMPLE_GOV_WORDS } from '../../data/govWordsA.js';\n",
+    "prependBefore": "import { rulingChainOf }"
+   }
+  ],
+  "newFiles": {
+   "src/data/govWordsA.js": "/** words of a temple government */\nexport const TEMPLE_GOV_WORDS = Object.freeze(['temple', 'ecclesiastical']);\n"
+  },
+  "tests": [
+   "tests/domain/governmentNameClassifiers127.test.js",
+   "tests/domain/governmentNameDoors127.test.js",
+   "tests/domain/titleKeyDoor127.test.js"
+  ]
+ },
+ {
+  "id": "C7n a NEW file that reads the name by powerStructure.governingName (an accessor the guard's NAME pattern does not know) and classifies it",
+  "file": "src/domain/display/governanceAccount.js",
+  "from": "  const ruler = powerNameInProse(governing);\n",
+  "to": "  const ruler = powerNameInProse(governing);\n  if (isRuleKindB(settlement)) sentencesPlant.push('x');\n",
+  "prepend": "const sentencesPlant = [];\n",
+  "prependBefore": "export function governanceAccountOf",
+  "also": [
+   {
+    "file": "src/domain/display/governanceAccount.js",
+    "prepend": "import { isRuleKindB } from './ruleKindB.js';\n",
+    "prependBefore": "import { rulingChainOf }"
+   }
+  ],
+  "newFiles": {
+   "src/domain/display/ruleKindB.js": "/** is the town ruled by a temple government */\nexport const isRuleKindB = (s) => /temple|ecclesiastical/i.test(String(s?.powerStructure?.governingName ?? ''));\n"
+  },
+  "tests": [
+   "tests/domain/governmentNameClassifiers127.test.js",
+   "tests/domain/governmentNameDoors127.test.js",
+   "tests/domain/titleKeyDoor127.test.js"
+  ]
+ },
+ {
+  "id": "C8n the renamed words in a NEW JSON data file (the guard scans .js and .jsx only)",
+  "file": "src/domain/display/governanceAccount.js",
+  "from": "  const ruler = powerNameInProse(governing);\n",
+  "to": "  const ruler = powerNameInProse(governing);\n  if (TEMPLE_JSON_WORDS.some((w) => String(governing).toLowerCase().includes(w))) sentencesPlant.push('x');\n",
+  "prepend": "const sentencesPlant = [];\n",
+  "prependBefore": "export function governanceAccountOf",
+  "also": [
+   {
+    "file": "src/domain/display/governanceAccount.js",
+    "prepend": "import TEMPLE_JSON_WORDS from '../../data/wordsC.json';\n",
+    "prependBefore": "import { rulingChainOf }"
+   }
+  ],
+  "newFiles": {
+   "src/data/wordsC.json": "[\"temple\", \"ecclesiastical\"]\n"
+  },
+  "tests": [
+   "tests/domain/governmentNameClassifiers127.test.js",
+   "tests/domain/governmentNameDoors127.test.js",
+   "tests/domain/titleKeyDoor127.test.js"
+  ]
+ },
+ {
+  "id": "R1r the mint removed at its function (officeForHolder returns the office) [representatives.test.js alone]",
+  "file": "src/data/holderTitleForms.js",
+  "from": "  return female && c?.title === female ? OFFICE_HOLDER_FORMS[office]?.female ?? office : office;",
+  "to": "  void female; return office;",
+  "tests": [
+   "tests/generators/people/representatives.test.js"
+  ]
+ },
+ {
+  "id": "R2r the mint on every holder (a man holds the woman's form) [representatives.test.js alone]",
+  "file": "src/data/holderTitleForms.js",
+  "from": "  return female && c?.title === female ? OFFICE_HOLDER_FORMS[office]?.female ?? office : office;",
+  "to": "  void female; return OFFICE_HOLDER_FORMS[office]?.female ?? office;",
+  "tests": [
+   "tests/generators/people/representatives.test.js"
+  ]
+ },
+ {
+  "id": "R3r the mint removed at its TABLE (OFFICE_HOLDER_FORMS emptied) [representatives.test.js alone]",
+  "file": "src/data/officeHolderForms.js",
+  "from": "export const OFFICE_HOLDER_FORMS = Object.freeze({ 'Elder Priest': Object.freeze({ female: 'Elder Priestess' }) });",
+  "to": "export const OFFICE_HOLDER_FORMS = Object.freeze({});",
+  "tests": [
+   "tests/generators/people/representatives.test.js"
+  ]
+ },
+ {
+  "id": "R4r the woman's form misspelled in the table (Elder Priestes) [representatives.test.js alone]",
+  "file": "src/data/officeHolderForms.js",
+  "from": "export const OFFICE_HOLDER_FORMS = Object.freeze({ 'Elder Priest': Object.freeze({ female: 'Elder Priestess' }) });",
+  "to": "export const OFFICE_HOLDER_FORMS = Object.freeze({ 'Elder Priest': Object.freeze({ female: 'Elder Priestes' }) });",
+  "tests": [
+   "tests/generators/people/representatives.test.js"
+  ]
+ }
+]

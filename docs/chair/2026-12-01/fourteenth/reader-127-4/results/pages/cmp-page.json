@@ -1,0 +1,33 @@
+{
+ "towns": 77,
+ "surfaces": 4680,
+ "lines": 128854,
+ "differ": 0,
+ "errors": [],
+ "ex": [],
+ "formLines": {
+  "tipPriestess": 1186,
+  "tipPriest": 0,
+  "offPriestess": 0,
+  "offPriest": 1186
+ },
+ "herLinesWithMansWord": [],
+ "perSurface": {
+  "views": {
+   "surfaces": 1765,
+   "lines": 46322,
+   "differ": 0
+  },
+  "shareViews": {
+   "surfaces": 1452,
+   "lines": 39418,
+   "differ": 0
+  },
+  "dmShareViews": {
+   "surfaces": 1463,
+   "lines": 43114,
+   "differ": 0
+  }
+ },
+ "herLinesWithMansWordCount": 0
+}

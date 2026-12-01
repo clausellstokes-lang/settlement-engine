@@ -1,0 +1,498 @@
+[
+ {
+  "file": "/tmp/claude-0/-home-user-settlement-engine/45d77900-5573-5d06-bfa0-2c62155e9971/scratchpad/births/tip/V/dp-village-126.json.gz",
+  "holder": "Eadgyth Klein (female; title \"the priestess\"; role \"Elder Priestess\")",
+  "site1": [
+   {
+    "second": "Merchant Guilds",
+    "winner": "Religious Authorities",
+    "cause": "coup",
+    "moved": [
+     "Eadgyth Klein (female; title \"the priestess\"; role \"Elder Priestess\") -> role \"the priestess\"",
+     "Meinhard Richter (male; title \"the archdruid\"; role \"the archdruid\") -> role \"Elder Priest\""
+    ]
+   },
+   {
+    "second": "Merchant Guilds",
+    "winner": "Religious Authorities",
+    "cause": "election",
+    "moved": [
+     "Eadgyth Klein (female; title \"the priestess\"; role \"Elder Priestess\") -> role \"the priestess\"",
+     "Meinhard Richter (male; title \"the archdruid\"; role \"the archdruid\") -> role \"Elder Priest\""
+    ]
+   },
+   {
+    "second": "Merchant Guilds",
+    "winner": "Religious Authorities",
+    "cause": "succession",
+    "moved": [
+     "Eadgyth Klein (female; title \"the priestess\"; role \"Elder Priestess\") -> role \"the priestess\"",
+     "Meinhard Richter (male; title \"the archdruid\"; role \"the archdruid\") -> role \"Elder Priest\""
+    ]
+   },
+   {
+    "second": "Merchant Guilds",
+    "winner": "Religious Authorities",
+    "cause": "conquest",
+    "moved": [
+     "Eadgyth Klein (female; title \"the priestess\"; role \"Elder Priestess\") -> role \"the priestess\"",
+     "Meinhard Richter (male; title \"the archdruid\"; role \"the archdruid\") -> role \"Elder Priest\""
+    ]
+   },
+   {
+    "second": "Merchant Guilds",
+    "winner": "Religious Authorities",
+    "cause": "appointment",
+    "moved": [
+     "Eadgyth Klein (female; title \"the priestess\"; role \"Elder Priestess\") -> role \"the priestess\"",
+     "Meinhard Richter (male; title \"the archdruid\"; role \"the archdruid\") -> role \"Elder Priest\""
+    ]
+   }
+  ],
+  "site2": {
+   "successor": {
+    "name": "Yara",
+    "gender": null,
+    "title": null,
+    "role": "Elder Priest",
+    "institutionTitle": "the priest"
+   }
+  },
+  "site3": {
+   "toMan": {
+    "outgoing": "Eadgyth Klein (female; title \"the priestess\"; role \"Elder Priestess\")",
+    "pending": {
+     "outgoingRole": "Elder Priestess",
+     "institutions": []
+    },
+    "assign": {
+     "receiver": "Meinhard Richter (male; title \"the archdruid\"; role \"Elder Priest\")"
+    },
+    "addNew": {
+     "added": "New Elder Priest (no sex; title \"\"; role \"Elder Priest\")"
+    }
+   },
+   "toWoman": {
+    "outgoing": "Eadgyth Klein (female; title \"the priestess\"; role \"Elder Priestess\")",
+    "pending": {
+     "outgoingRole": "Elder Priestess",
+     "institutions": []
+    },
+    "assign": {
+     "receiver": "Kunhild Schwarz (female; title \"the master fishmonger\"; role \"Elder Priest\")"
+    },
+    "addNew": {
+     "added": "New Elder Priest (no sex; title \"\"; role \"Elder Priest\")"
+    }
+   }
+  },
+  "chain": [
+   "Meinhard Richter (male; title \"the archdruid\"; role \"Elder Priest\")",
+   "Kunhild Schwarz (female; title \"the master fishmonger\"; role \"Elder Priest\")",
+   "second pending.outgoingRole \"Elder Priest\""
+  ],
+  "heal": {
+   "house": "Parish church",
+   "linked": "Eadgyth Klein (female; title \"the priestess\"; role \"Elder Priestess\")",
+   "linkedIds": [
+    "Parish church"
+   ],
+   "woundsAfterKill": [
+    "Lost key staff member: Eadgyth Klein (Elder Priestess)"
+   ],
+   "pendingOutgoingRole": "Elder Priestess",
+   "filledWith": "Meinhard Richter (male; title \"the archdruid\"; role \"Elder Priest\")",
+   "woundsAfterFill": [
+    "Lost key staff member: Eadgyth Klein (Elder Priestess)"
+   ]
+  },
+  "written": [
+   "V_dp-village-126-site1",
+   "V_dp-village-126-site2",
+   "V_dp-village-126-site3-man",
+   "V_dp-village-126-site3-woman",
+   "V_dp-village-126-chain"
+  ]
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-settlement-engine/45d77900-5573-5d06-bfa0-2c62155e9971/scratchpad/births/tip/V/dp-village-127.json.gz",
+  "holder": "Matrona Kamytzes (female; title \"the priestess\"; role \"Elder Priestess\")",
+  "site1": [],
+  "site2": {
+   "successor": {
+    "name": "Yara",
+    "gender": null,
+    "title": null,
+    "role": "Elder Priest",
+    "institutionTitle": "the priest"
+   }
+  },
+  "site3": {
+   "toMan": {
+    "outgoing": "Matrona Kamytzes (female; title \"the priestess\"; role \"Elder Priestess\")",
+    "pending": {
+     "outgoingRole": "Elder Priestess",
+     "institutions": []
+    },
+    "assign": {
+     "receiver": "Georgios Attaleiates (male; title \"the camp foreman\"; role \"Elder Priest\")"
+    },
+    "addNew": {
+     "added": "New Elder Priest (no sex; title \"\"; role \"Elder Priest\")"
+    }
+   },
+   "toWoman": {
+    "outgoing": "Matrona Kamytzes (female; title \"the priestess\"; role \"Elder Priestess\")",
+    "pending": {
+     "outgoingRole": "Elder Priestess",
+     "institutions": []
+    },
+    "assign": {
+     "receiver": "Kalliope Hexamilites (female; title \"the waystation keeper\"; role \"Elder Priest\")"
+    },
+    "addNew": {
+     "added": "New Elder Priest (no sex; title \"\"; role \"Elder Priest\")"
+    }
+   }
+  },
+  "chain": [
+   "Georgios Attaleiates (male; title \"the camp foreman\"; role \"Elder Priest\")",
+   "Kalliope Hexamilites (female; title \"the waystation keeper\"; role \"Elder Priest\")",
+   "second pending.outgoingRole \"Elder Priest\""
+  ],
+  "heal": {
+   "house": "Parish church",
+   "linked": "Matrona Kamytzes (female; title \"the priestess\"; role \"Elder Priestess\")",
+   "linkedIds": [
+    "Parish church"
+   ],
+   "woundsAfterKill": [
+    "Lost key staff member: Matrona Kamytzes (Elder Priestess)"
+   ],
+   "pendingOutgoingRole": "Elder Priestess",
+   "filledWith": "Georgios Attaleiates (male; title \"the camp foreman\"; role \"Elder Priest\")",
+   "woundsAfterFill": [
+    "Lost key staff member: Matrona Kamytzes (Elder Priestess)"
+   ]
+  },
+  "written": [
+   "V_dp-village-127-site2",
+   "V_dp-village-127-site3-man",
+   "V_dp-village-127-site3-woman",
+   "V_dp-village-127-chain"
+  ]
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-settlement-engine/45d77900-5573-5d06-bfa0-2c62155e9971/scratchpad/births/tip/H/r4h-village-greek-famine.json.gz",
+  "holder": "Irene Glabas (female; title \"the priestess\"; role \"Elder Priestess\")",
+  "site1": [
+   {
+    "second": "Grain Holders",
+    "winner": "Religious Authorities",
+    "cause": "coup",
+    "moved": [
+     "Irene Glabas (female; title \"the priestess\"; role \"Elder Priestess\") -> role \"the priestess\"",
+     "Laskarina Hexamilites (female; title \"the archdruid\"; role \"the archdruid\") -> role \"Elder Priest\""
+    ]
+   },
+   {
+    "second": "Grain Holders",
+    "winner": "Religious Authorities",
+    "cause": "election",
+    "moved": [
+     "Irene Glabas (female; title \"the priestess\"; role \"Elder Priestess\") -> role \"the priestess\"",
+     "Laskarina Hexamilites (female; title \"the archdruid\"; role \"the archdruid\") -> role \"Elder Priest\""
+    ]
+   },
+   {
+    "second": "Grain Holders",
+    "winner": "Religious Authorities",
+    "cause": "succession",
+    "moved": [
+     "Irene Glabas (female; title \"the priestess\"; role \"Elder Priestess\") -> role \"the priestess\"",
+     "Laskarina Hexamilites (female; title \"the archdruid\"; role \"the archdruid\") -> role \"Elder Priest\""
+    ]
+   },
+   {
+    "second": "Grain Holders",
+    "winner": "Religious Authorities",
+    "cause": "conquest",
+    "moved": [
+     "Irene Glabas (female; title \"the priestess\"; role \"Elder Priestess\") -> role \"the priestess\"",
+     "Laskarina Hexamilites (female; title \"the archdruid\"; role \"the archdruid\") -> role \"Elder Priest\""
+    ]
+   },
+   {
+    "second": "Grain Holders",
+    "winner": "Religious Authorities",
+    "cause": "appointment",
+    "moved": [
+     "Irene Glabas (female; title \"the priestess\"; role \"Elder Priestess\") -> role \"the priestess\"",
+     "Laskarina Hexamilites (female; title \"the archdruid\"; role \"the archdruid\") -> role \"Elder Priest\""
+    ]
+   }
+  ],
+  "site2": {
+   "successor": {
+    "name": "Yara",
+    "gender": null,
+    "title": null,
+    "role": "Elder Priest",
+    "institutionTitle": "the priest"
+   }
+  },
+  "site3": {
+   "toMan": {
+    "outgoing": "Irene Glabas (female; title \"the priestess\"; role \"Elder Priestess\")",
+    "pending": {
+     "outgoingRole": "Elder Priestess",
+     "institutions": []
+    },
+    "assign": {
+     "receiver": "Xenophon Angelos (male; title \"the miller\"; role \"Elder Priest\")"
+    },
+    "addNew": {
+     "added": "New Elder Priest (no sex; title \"\"; role \"Elder Priest\")"
+    }
+   },
+   "toWoman": {
+    "outgoing": "Irene Glabas (female; title \"the priestess\"; role \"Elder Priestess\")",
+    "pending": {
+     "outgoingRole": "Elder Priestess",
+     "institutions": []
+    },
+    "assign": {
+     "receiver": "Laskarina Hexamilites (female; title \"the archdruid\"; role \"Elder Priest\")"
+    },
+    "addNew": {
+     "added": "New Elder Priest (no sex; title \"\"; role \"Elder Priest\")"
+    }
+   }
+  },
+  "chain": [
+   "Xenophon Angelos (male; title \"the miller\"; role \"Elder Priest\")",
+   "Laskarina Hexamilites (female; title \"the archdruid\"; role \"Elder Priest\")",
+   "second pending.outgoingRole \"Elder Priest\""
+  ],
+  "heal": {
+   "house": "Parish church",
+   "linked": "Irene Glabas (female; title \"the priestess\"; role \"Elder Priestess\")",
+   "linkedIds": [
+    "Parish church"
+   ],
+   "woundsAfterKill": [
+    "Lost key staff member: Irene Glabas (Elder Priestess)"
+   ],
+   "pendingOutgoingRole": "Elder Priestess",
+   "filledWith": "Xenophon Angelos (male; title \"the miller\"; role \"Elder Priest\")",
+   "woundsAfterFill": [
+    "Lost key staff member: Irene Glabas (Elder Priestess)"
+   ]
+  },
+  "written": [
+   "H_r4h-village-greek-famine-site1",
+   "H_r4h-village-greek-famine-site2",
+   "H_r4h-village-greek-famine-site3-man",
+   "H_r4h-village-greek-famine-site3-woman",
+   "H_r4h-village-greek-famine-chain"
+  ]
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-settlement-engine/45d77900-5573-5d06-bfa0-2c62155e9971/scratchpad/births/tip/V/dp-village-122.json.gz",
+  "holder": "Gudmund Halfdarson (male; title \"the priest\"; role \"Elder Priest\")",
+  "site1": [],
+  "site2": {
+   "successor": {
+    "name": "Yara",
+    "gender": null,
+    "title": null,
+    "role": "Elder Priest",
+    "institutionTitle": "the priest"
+   }
+  },
+  "site3": {
+   "toMan": {
+    "outgoing": "Gudmund Halfdarson (male; title \"the priest\"; role \"Elder Priest\")",
+    "pending": {
+     "outgoingRole": "Elder Priest",
+     "institutions": []
+    },
+    "assign": {
+     "receiver": "Sigmund Finsson (male; title \"the boat-headman\"; role \"Elder Priest\")"
+    },
+    "addNew": {
+     "added": "New Elder Priest (no sex; title \"\"; role \"Elder Priest\")"
+    }
+   },
+   "toWoman": {
+    "outgoing": "Gudmund Halfdarson (male; title \"the priest\"; role \"Elder Priest\")",
+    "pending": {
+     "outgoingRole": "Elder Priest",
+     "institutions": []
+    },
+    "assign": {
+     "receiver": "Estrid Egilsson (female; title \"the salt master\"; role \"Elder Priest\")"
+    },
+    "addNew": {
+     "added": "New Elder Priest (no sex; title \"\"; role \"Elder Priest\")"
+    }
+   }
+  },
+  "chain": [
+   "Sigmund Finsson (male; title \"the boat-headman\"; role \"Elder Priest\")",
+   "Estrid Egilsson (female; title \"the salt master\"; role \"Elder Priest\")",
+   "second pending.outgoingRole \"Elder Priest\""
+  ],
+  "heal": {
+   "house": "Parish church",
+   "linked": "Gudmund Halfdarson (male; title \"the priest\"; role \"Elder Priest\")",
+   "linkedIds": [
+    "Parish church"
+   ],
+   "woundsAfterKill": [
+    "Lost key staff member: Gudmund Halfdarson (Elder Priest)"
+   ],
+   "pendingOutgoingRole": "Elder Priest",
+   "filledWith": "Sigmund Finsson (male; title \"the boat-headman\"; role \"Elder Priest\")",
+   "woundsAfterFill": []
+  },
+  "written": [
+   "V_dp-village-122-site2",
+   "V_dp-village-122-site3-man",
+   "V_dp-village-122-site3-woman",
+   "V_dp-village-122-chain"
+  ]
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-settlement-engine/45d77900-5573-5d06-bfa0-2c62155e9971/scratchpad/births/tip/V/dp-village-142.json.gz",
+  "holder": "Uijah Chan (male; title \"the priest\"; role \"Elder Priest\")",
+  "site1": [],
+  "site2": {
+   "successor": {
+    "name": "Yara",
+    "gender": null,
+    "title": null,
+    "role": "Elder Priest",
+    "institutionTitle": "the priest"
+   }
+  },
+  "site3": {
+   "toMan": {
+    "outgoing": "Uijah Chan (male; title \"the priest\"; role \"Elder Priest\")",
+    "pending": {
+     "outgoingRole": "Elder Priest",
+     "institutions": []
+    },
+    "assign": {
+     "receiver": "Cipactli Koh (male; title \"the midwife\"; role \"Elder Priest\")"
+    },
+    "addNew": {
+     "added": "New Elder Priest (no sex; title \"\"; role \"Elder Priest\")"
+    }
+   },
+   "toWoman": {
+    "outgoing": "Uijah Chan (male; title \"the priest\"; role \"Elder Priest\")",
+    "pending": {
+     "outgoingRole": "Elder Priest",
+     "institutions": []
+    },
+    "assign": {
+     "receiver": "Kinich Kab (female; title \"the alewife\"; role \"Elder Priest\")"
+    },
+    "addNew": {
+     "added": "New Elder Priest (no sex; title \"\"; role \"Elder Priest\")"
+    }
+   }
+  },
+  "chain": [
+   "Cipactli Koh (male; title \"the midwife\"; role \"Elder Priest\")",
+   "Kinich Kab (female; title \"the alewife\"; role \"Elder Priest\")",
+   "second pending.outgoingRole \"Elder Priest\""
+  ],
+  "heal": {
+   "house": "Parish church",
+   "linked": "Uijah Chan (male; title \"the priest\"; role \"Elder Priest\")",
+   "linkedIds": [
+    "Parish church"
+   ],
+   "woundsAfterKill": [
+    "Lost key staff member: Uijah Chan (Elder Priest)"
+   ],
+   "pendingOutgoingRole": "Elder Priest",
+   "filledWith": "Cipactli Koh (male; title \"the midwife\"; role \"Elder Priest\")",
+   "woundsAfterFill": []
+  },
+  "written": [
+   "V_dp-village-142-site2",
+   "V_dp-village-142-site3-man",
+   "V_dp-village-142-site3-woman",
+   "V_dp-village-142-chain"
+  ]
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-settlement-engine/45d77900-5573-5d06-bfa0-2c62155e9971/scratchpad/births/tip/H/r4h-village-arabic-indebted.json.gz",
+  "holder": "Mansur ibn Rashid (male; title \"the priest\"; role \"Elder Priest\")",
+  "site1": [],
+  "site2": {
+   "successor": {
+    "name": "Yara",
+    "gender": null,
+    "title": null,
+    "role": "Elder Priest",
+    "institutionTitle": "the priest"
+   }
+  },
+  "site3": {
+   "toMan": {
+    "outgoing": "Mansur ibn Rashid (male; title \"the priest\"; role \"Elder Priest\")",
+    "pending": {
+     "outgoingRole": "Elder Priest",
+     "institutions": []
+    },
+    "assign": {
+     "receiver": "Sadiq al-Jazari (male; title \"the miller\"; role \"Elder Priest\")"
+    },
+    "addNew": {
+     "added": "New Elder Priest (no sex; title \"\"; role \"Elder Priest\")"
+    }
+   },
+   "toWoman": {
+    "outgoing": "Mansur ibn Rashid (male; title \"the priest\"; role \"Elder Priest\")",
+    "pending": {
+     "outgoingRole": "Elder Priest",
+     "institutions": []
+    },
+    "assign": {
+     "receiver": "Tamara al-Farabi (female; title \"the thatcher\"; role \"Elder Priest\")"
+    },
+    "addNew": {
+     "added": "New Elder Priest (no sex; title \"\"; role \"Elder Priest\")"
+    }
+   }
+  },
+  "chain": [
+   "Sadiq al-Jazari (male; title \"the miller\"; role \"Elder Priest\")",
+   "Tamara al-Farabi (female; title \"the thatcher\"; role \"Elder Priest\")",
+   "second pending.outgoingRole \"Elder Priest\""
+  ],
+  "heal": {
+   "house": "Parish church",
+   "linked": "Mansur ibn Rashid (male; title \"the priest\"; role \"Elder Priest\")",
+   "linkedIds": [
+    "Parish church"
+   ],
+   "woundsAfterKill": [
+    "Lost key staff member: Mansur ibn Rashid (Elder Priest)"
+   ],
+   "pendingOutgoingRole": "Elder Priest",
+   "filledWith": "Sadiq al-Jazari (male; title \"the miller\"; role \"Elder Priest\")",
+   "woundsAfterFill": []
+  },
+  "written": [
+   "H_r4h-village-arabic-indebted-site2",
+   "H_r4h-village-arabic-indebted-site3-man",
+   "H_r4h-village-arabic-indebted-site3-woman",
+   "H_r4h-village-arabic-indebted-chain"
+  ]
+ }
+]

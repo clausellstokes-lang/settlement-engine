@@ -1,0 +1,568 @@
+file:line	key	origin	class	verdict	consumer	note
+src/AppViews.jsx:133	role	member	NOT-PERSON		isSupportRole(s.auth?.role)	
+src/components/AccountPage.jsx:76	role	member	NOT-PERSON		isSupportRole(s.auth?.role)	
+src/components/AccountPage.jsx:189	role	member	NOT-PERSON		useStore.getState().setAuth( result.user, result.session, result.tier, result.role, nameInput.trim(), result.isFounder, result.avatarUrl, re	
+src/components/AccountPage.jsx:228	role	member	NOT-PERSON		useStore.getState().setAuth( next.user || auth.user, next.session || auth.session, next.tier || auth.tier, next.role || auth.role, next.displayName || auth.disp	
+src/components/AccountPage.jsx:228	role	member	NOT-PERSON		next.role || auth.role	
+src/components/AdminPanel.jsx:75	role	member	NOT-PERSON		isSupportRole(s.auth?.role)	
+src/components/ChroniclePanel.jsx:248	role	member	PRINT		n?.role ? ` (${n.role})` : ''	
+src/components/ChroniclePanel.jsx:248	role	member	PRINT		` (${n.role})`	
+src/components/GalleryMemberVisibility.jsx:23	role	member	PRINT		n.name || n.role	
+src/components/GalleryMemberVisibility.jsx:74	role	member	PRINT		npc.role ? <span style={{ color: SECOND, fontSize: chromeFontSize(FS.xxs, mobile) }}> · {npc.role}</span> : null	
+src/components/GalleryMemberVisibility.jsx:74	role	member	PRINT		{npc.role}	
+src/components/GenerateWizard.jsx:86	role	member	NOT-PERSON		s => s.auth.role	
+src/components/SettlementDetail.jsx:147	role	member	PRINT		npcRole: a.role	
+src/components/SettlementDetail.jsx:149	role	member	PRINT		partnerRole: b.role	
+src/components/SettlementDetail.jsx:152	role	member	PRINT		descFn(a.name, a.role, b.name, b.role, settlementB.name)	CONTACT_DESC templates
+src/components/SettlementDetail.jsx:152	role	member	PRINT		descFn(a.name, a.role, b.name, b.role, settlementB.name)	CONTACT_DESC templates
+src/components/SettlementDetail.jsx:158	role	member	PRINT		npcRole: b.role	
+src/components/SettlementDetail.jsx:160	role	member	PRINT		partnerRole: a.role	
+src/components/SettlementDetail.jsx:163	role	member	PRINT		descFn(b.name, b.role, a.name, a.role, settlementA.name)	CONTACT_DESC templates
+src/components/SettlementDetail.jsx:163	role	member	PRINT		descFn(b.name, b.role, a.name, a.role, settlementA.name)	CONTACT_DESC templates
+src/components/SettlementDetail.jsx:704	localRelationshipRole	member	NOT-PERSON		n.displayRelationshipType||n.localRelationshipRole	
+src/components/SettlementsPanel.jsx:522	sourceRole	member	NOT-PERSON		relationshipLinkMetadata(definition, definition.sourceRole)	
+src/components/SettlementsPanel.jsx:523	sourceRole	member	NOT-PERSON		definition.sourceRole.replace	
+src/components/SettlementsPanel.jsx:531	targetRole	member	NOT-PERSON		relationshipLinkMetadata(definition, definition.targetRole)	
+src/components/SettlementsPanel.jsx:532	targetRole	member	NOT-PERSON		definition.targetRole.replace	
+src/components/TonightSheet.jsx:69	role	member	PRINT		[p.role, p.castLabel || why[p.why]]	
+src/components/account/AccountMessagesSection.jsx:73	senderRole	member	NOT-PERSON		senderRoleLabel(selected.senderRole)	
+src/components/account/AccountProfileSection.jsx:42	role	destructure	NOT-PERSON		Object.prototype.hasOwnProperty.call(ROLE_BADGES, role)	
+src/components/account/AccountProfileSection.jsx:42	role	destructure	NOT-PERSON		ROLE_BADGES[role]	
+src/components/account/AccountProfileSection.jsx:154	role	member	NOT-PERSON		{auth.role}	
+src/components/account/AccountSeatTransferPanel.jsx:73	role	member	PRINT		{aria.role}	
+src/components/account/useAccountSurveyorGate.js:24	role	member	NOT-PERSON		auth.role === 'admin'	
+src/components/account/useAccountSurveyorGate.js:25	role	member	NOT-PERSON		auth.role === 'developer'	
+src/components/account/useAccountSurveyorGate.js:51	role	member	NOT-PERSON		(s) => s.auth.role	
+src/components/admin/AdminUsersPanel.jsx:333	role	member	PRINT		{u.role}	
+src/components/admin/AdminUsersPanel.jsx:351	role	member	PRINT		{selected.role}	
+src/components/auth/authUI.jsx:292	role	destructure	NOT-PERSON		role === 'user'	
+src/components/auth/authUI.jsx:292	role	destructure	NOT-PERSON		cfg[role]	
+src/components/compendium/CustomItemAttributes.jsx:78	defenseRole	member	NOT-PERSON		if (item.defenseRole) { chips.push({ label: `Defense · ${enumLabel(bucket, 'defenseRole', item.defenseRole)}`, color: '#8b1a1a', }); }	
+src/components/compendium/CustomItemAttributes.jsx:80	defenseRole	member	NOT-PERSON		enumLabel(bucket, 'defenseRole', item.defenseRole)	
+src/components/dossier/SettlementWorkbench.jsx:75	role	member	PRINT		firstText(raw.description, raw.structuralPosition, raw.title, raw.role)	firstText: the first non-empty text
+src/components/edit/CardEditorDialog.jsx:212	familiesForRole	member	NOT-PERSON		faces.familiesForRole(role)	
+src/components/founders/ChairDrawer.jsx:44	ringRole	member	NOT-PERSON		ring && ( <span style={{ fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color	
+src/components/founders/ChairDrawer.jsx:44	ringRole	member	NOT-PERSON		RING_TONE[ring]	
+src/components/founders/ChairDrawer.jsx:44	ringRole	member	NOT-PERSON		RING_LABEL[ring]	
+src/components/founders/ChairPlate.jsx:40	ringRole	member	NOT-PERSON		ring ? RING_TONE[ring] : null	
+src/components/founders/ChairPlate.jsx:40	ringRole	member	NOT-PERSON		RING_TONE[ring]	
+src/components/founders/ChairPlate.jsx:40	ringRole	member	NOT-PERSON		ring ? RING_LABEL[ring] : null	
+src/components/founders/ChairPlate.jsx:40	ringRole	member	NOT-PERSON		RING_LABEL[ring]	
+src/components/gallery/GalleryCampaigns.jsx:70	role	member	NOT-PERSON		staffUnlocksPaidFeatures(auth?.role)	
+src/components/gallery/GalleryDetail.jsx:165	role	member	NOT-PERSON		staffUnlocksPaidFeatures(auth?.role)	
+src/components/gallery/GalleryMaps.jsx:36	role	member	NOT-PERSON		staffUnlocksPaidFeatures(auth?.role)	
+src/components/generate/ClerkNote.jsx:28	role	destructure	NOT-PERSON		{role}	
+src/components/map/AddressChain.jsx:39	role	member	NOT-PERSON		l.role !== 'settlement'	
+src/components/map/AddressChain.jsx:55	role	member	NOT-PERSON		`${level.role}-${level.entityId || i}`	
+src/components/map/PerspectiveStandings.jsx:94	receiverRole	member	NOT-PERSON		String(doc.victorId) === String(observerId) ? (doc.receiverRole || 'victor') : (doc.giverRole || 'the bound party')	
+src/components/map/PerspectiveStandings.jsx:95	giverRole	member	NOT-PERSON		String(doc.victorId) === String(observerId) ? (doc.receiverRole || 'victor') : (doc.giverRole || 'the bound party')	
+src/components/map/TravelersLayer.jsx:83	role	member	NOT-PERSON		rec.role === 'retreat'	
+src/components/map/WorldPulseData.js:162	economicRole	member	NOT-PERSON		if (outcome.metadata?.economicRole) details.push(human(outcome.metadata.economicRole));	
+src/components/map/WorldPulseData.js:162	economicRole	member	NOT-PERSON		human(outcome.metadata.economicRole)	
+src/components/map/heraldWanderers.js:243	role	member	PRINT		formerTitle(String(person.role || ''))	"former <role>"
+src/components/new/SummaryTab.jsx:161	role	member	PRINT		v.title||v.role	
+src/components/new/SummaryTab.jsx:335	role	member	PRINT		v.role&&<span style={{fontSize:chromeFontSize(FS.xxs, isMobile),color:muted,marginRight:6}}>{v.role}</span>	
+src/components/new/SummaryTab.jsx:335	role	member	PRINT		{v.role}	
+src/components/new/neighbourComponents.jsx:87	primaryNPCRole	member	PRINT		{conn.primaryNPCRole}	
+src/components/new/neighbourComponents.jsx:92	neighbourNPCRole	member	PRINT		conn.neighbourNPCRole?`${conn.neighbourNPCRole} · `:''	
+src/components/new/neighbourComponents.jsx:92	neighbourNPCRole	member	PRINT		`${conn.neighbourNPCRole} · `	
+src/components/new/npcComponents.jsx:94	role	member	TEST	AS-PRINTED	(npc.role||'').toLowerCase().includes	the roster search: the DM's typed query against the printed role (a search for 'priestess' finds her, 'priest' finds both): a search of the printed word, not a rule
+src/components/new/npcComponents.jsx:167	npc1Role	member	PRINT		roleShown(rel.from, rel.npc1Role)	roleShown: the keeper form or the stored tie word
+src/components/new/npcComponents.jsx:167	npc2Role	member	PRINT		roleShown(rel.to, rel.npc2Role)	roleShown: the keeper form or the stored tie word
+src/components/new/npcComponents.jsx:316	role	member	TEST	AGREES	NPC_ROLE_ARCHETYPES.includes(npc.role)	NPC_ROLE_ARCHETYPES.includes: neither office word is an archetype
+src/components/new/npcComponents.jsx:317	role	member	PRINT		humanizeNpcFacet(npc.role)	humanizeNpcFacet only for an archetype
+src/components/new/npcComponents.jsx:318	role	member	PRINT		NPC_ROLE_ARCHETYPES.includes(npc.role) ? humanizeNpcFacet(npc.role) : (npc.role || '')	
+src/components/new/npcComponents.jsx:320	role	member	TEST	AGREES	String(roleFacet) !== String(npc.role || '')	roleFacet !== npc.role: the facet IS the stored role
+src/components/new/tabs/CrisisTab.jsx:69	role	member	NOT-PERSON		role: r.role	
+src/components/new/tabs/CrisisTab.jsx:77	role	member	NOT-PERSON		`${r.role}-${i}`	
+src/components/new/tabs/CrisisTab.jsx:78	role	member	NOT-PERSON		CRISIS_ROLE_LABEL[r.role]	
+src/components/new/tabs/CrisisTab.jsx:78	role	member	NOT-PERSON		CRISIS_ROLE_LABEL[r.role] || r.role	
+src/components/new/tabs/CrisisTab.jsx:80	role	member	NOT-PERSON		CRISIS_ROLE_LABEL[r.role]	
+src/components/new/tabs/CrisisTab.jsx:80	role	member	NOT-PERSON		CRISIS_ROLE_LABEL[r.role] || r.role	
+src/components/new/tabs/CrisisTab.jsx:84	role	member	NOT-PERSON		CRISIS_ROLE_LABEL[r.role]	
+src/components/new/tabs/CrisisTab.jsx:84	role	member	NOT-PERSON		CRISIS_ROLE_LABEL[r.role] || r.role	
+src/components/new/tabs/CrisisTab.jsx:129	role	member	NOT-PERSON		`${r.role}-${r.id}-${i}`	
+src/components/new/tabs/CrisisTab.jsx:129	role	member	NOT-PERSON		{r.role}	
+src/components/new/tabs/CrisisTab.jsx:137	role	member	NOT-PERSON		`absent-${a.role}-${i}`	
+src/components/new/tabs/PowerTab.jsx:143	role	member	PRINT		chain.npc.role ? <span style={{color:MUTED}}>{`, ${chain.npc.role}`}</span> : null	
+src/components/new/tabs/PowerTab.jsx:143	role	member	PRINT		`, ${chain.npc.role}`	
+src/components/new/tabs/RelationshipsTab.jsx:159	npcRole	member	PRINT		isr.npcRole&&<span style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.inkMag3}}>({isr.npcRole})</span>	
+src/components/new/tabs/RelationshipsTab.jsx:159	npcRole	member	PRINT		{isr.npcRole}	
+src/components/new/tabs/RelationshipsTab.jsx:162	partnerRole	member	PRINT		isr.partnerRole&&<span style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.inkMag3}}>({isr.partnerRole})</span>	
+src/components/new/tabs/RelationshipsTab.jsx:162	partnerRole	member	PRINT		{isr.partnerRole}	
+src/components/new/tabs/RelationshipsTab.jsx:193	npcRole	member	PRINT		{c.npcRole}	
+src/components/new/tabs/RelationshipsTab.jsx:196	partnerRole	member	PRINT		{c.partnerRole}	
+src/components/new/tabs/WarTab.jsx:376	receiverRole	member	NOT-PERSON		`as ${doc.receiverRole || 'victor'}`	
+src/components/new/tabs/WarTab.jsx:377	giverRole	member	NOT-PERSON		`as ${doc.giverRole || 'the bound party'}`	
+src/components/new/tabs/WarTab.jsx:444	role	member	NOT-PERSON		ROLE_WORD[ours.role]	
+src/components/new/tabs/power/PowerStrata.jsx:155	role	member	NOT-PERSON		p.role === 'ruler'	
+src/components/new/tabs/power/PowerStrata.jsx:156	role	member	NOT-PERSON		powerAccent(p.role)	
+src/components/new/tabs/power/PowerStrata.jsx:335	powerRole	member	NOT-PERSON		r.powerRole === 'ruler'	
+src/components/new/tabs/power/PowerStrata.jsx:484	role	member	NOT-PERSON		p.role === 'ruler'	
+src/components/organic/samples/DossierSample.jsx:96	role	member	PRINT		{n.role}	
+src/components/primitives/CardVoice.jsx:76	role	destructure	PRINT		role ? `${name}, ${role}` : name	
+src/components/primitives/CardVoice.jsx:76	role	destructure	PRINT		`${name}, ${role}`	
+src/components/session/SessionMode.jsx:414	role	member	PRINT		(n?.role || n?.title) && <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, marginBottom: 3 }}>{n.role || n.title}</div>	
+src/components/session/SessionMode.jsx:414	role	member	PRINT		{n.role || n.title}	
+src/components/settlement/EventComposer.jsx:650	role	member	PRINT		{r.role}	
+src/components/settlement/EventComposer.jsx:650	role	member	PRINT		{r.role}	
+src/components/settlement/EventComposer.jsx:650	role	member	PRINT		{r.role}	
+src/components/settlement/SuccessorPrompt.jsx:75	outgoingRole	member	DOOR		roleHandedTo(pending.outgoingRole)	
+src/components/settlement/SuccessorPrompt.jsx:92	outgoingRole	member	PRINT		pending.outgoingRole ? `New ${roleHandedTo(pending.outgoingRole)}` : 'New Appointee'	
+src/components/settlement/SuccessorPrompt.jsx:92	outgoingRole	member	DOOR		roleHandedTo(pending.outgoingRole)	
+src/components/settlement/SuccessorPrompt.jsx:95	outgoingRole	member	DOOR		roleHandedTo(pending.outgoingRole)	
+src/components/settlement/SuccessorPrompt.jsx:145	outgoingRole	member	PRINT		pending.outgoingRole && ( <> - {pending.outgoingRole}</> )	
+src/components/settlement/SuccessorPrompt.jsx:146	outgoingRole	member	PRINT		{pending.outgoingRole}	
+src/components/settlement/SuccessorPrompt.jsx:168	role	member	PRINT		{npc.role || 'Notable figure'}	
+src/components/settlement/eventComposer/EventComposerLinkNeighbourField.jsx:54	sourceRole	member	NOT-PERSON		localRelationshipRole: def.sourceRole	
+src/components/settlement/eventComposer/applyComposerIntent.js:45	setRole	member	NOT-PERSON		role: s.setRole	
+src/components/settlement/eventComposer/buildEvent.js:43	role	destructure	TEST	AGREES	if (role) payload.role = role;	the composer's role (the event's, not a stored minted word)
+src/components/settlement/eventComposer/buildEvent.js:43	role	destructure	TEST	AGREES	payload.role = role	the composer's role (the event's, not a stored minted word)
+src/components/settlement/eventComposer/buildEvent.js:43	role	destructure	TEST	AGREES	if (role) payload.role = role;	the composer's role (the event's, not a stored minted word)
+src/components/settlement/eventComposer/buildEvent.js:43	role	destructure	TEST	AGREES	payload.role = role	the composer's role (the event's, not a stored minted word)
+src/components/settlement/eventComposer/buildEvent.js:43	role	destructure	TEST	AGREES	importanceForRole(role, roleOpts)	the composer's role (the event's, not a stored minted word)
+src/components/settlement/eventComposer/buildEvent.js:58	role	member	WRITE		payload.role = role	
+src/components/settlement/eventComposer/buildEvent.js:80	role	member	WRITE		payload.role = role	
+src/components/settlement/eventComposer/editSeed.js:55	role	member	NOT-PERSON		p.role != null	an event payload's role (re-editing an event), not a stored card
+src/components/settlement/eventComposer/editSeed.js:55	role	member	NOT-PERSON		fields.role = String(p.role)	an event payload's role (re-editing an event), not a stored card
+src/components/settlement/eventComposer/editSeed.js:55	role	member	NOT-PERSON		fields.role = String(p.role)	an event payload's role (re-editing an event), not a stored card
+src/components/settlementDetail/SettlementDetailEditNames.jsx:67	role	member	PRINT		{npc.role}	
+src/components/settlements/SettlementCard.jsx:366	localRelationshipRole	member	NOT-PERSON		n.displayRelationshipType||n.localRelationshipRole	
+src/components/surveyor/surveyorGate.js:23	role	member	NOT-PERSON		auth.role === 'admin'	
+src/components/surveyor/surveyorGate.js:24	role	member	NOT-PERSON		auth.role === 'developer'	
+src/components/surveyor/useSurveyorEntitled.js:43	role	member	NOT-PERSON		(s) => s.auth.role	
+src/data/holderTitleForms.js:72	role	member	DOOR		typeof role	the door itself (faceOfRole)
+src/data/holderTitleForms.js:72	role	member	DOOR		role === face	the door itself (faceOfRole)
+src/data/holderTitleForms.js:72	role	member	DOOR		return role;	the door itself (faceOfRole)
+src/data/holderTitleForms.js:72	role	member	DOOR		forms.female === role	the door itself (faceOfRole)
+src/data/holderTitleForms.js:72	role	member	DOOR		forms.male === role	the door itself (faceOfRole)
+src/data/holderTitleForms.js:72	role	member	DOOR		forms.any === role	the door itself (faceOfRole)
+src/data/holderTitleForms.js:72	role	member	DOOR		forms && (forms.female === role || forms.male === role || forms.any === role) ? face : role	the door itself (faceOfRole)
+src/data/holderTitleForms.js:107	role	member	DOOR		officeKeyOf(/** @type {Record<string, any> | null} */ (card && typeof card === 'object' ? card : null)?.role)	
+src/data/people/personMention.js:185	role	member	TEST	AGREES	ROLE_AS_DESCRIPTION.test(p.role)	ROLE_AS_DESCRIPTION = /^the\s/ refuses both; q.role === p.role compares two cards of one sentence
+src/data/people/personMention.js:185	role	member	TEST	AGREES	q.role.toLowerCase() === p.role.toLowerCase()	ROLE_AS_DESCRIPTION = /^the\s/ refuses both; q.role === p.role compares two cards of one sentence
+src/data/people/personMention.js:185	role	member	TEST	AGREES	q.role.toLowerCase() === p.role.toLowerCase()	ROLE_AS_DESCRIPTION = /^the\s/ refuses both; q.role === p.role compares two cards of one sentence
+src/data/people/personMention.js:185	role	member	TEST	AGREES	word: p.role	ROLE_AS_DESCRIPTION = /^the\s/ refuses both; q.role === p.role compares two cards of one sentence
+src/data/people/personMention.js:317	role	member	PRINT		role: str(c?.role)	
+src/domain/ai/personaSlicer.js:100	role	member	PRINT		role: entity?.role ?? npcState?.role ?? null	
+src/domain/ai/personaSlicer.js:100	role	member	PRINT		entity?.role ?? npcState?.role	
+src/domain/briefs/roadScene.js:156	role	member	NOT-PERSON		posture: str(rec.role) || 'march'	
+src/domain/coherence/crisisCastFindings.js:77	role	member	NOT-PERSON		role: row.role	
+src/domain/coherence/crisisCastFindings.js:78	role	member	NOT-PERSON		counts[row.role]	
+src/domain/coherence/crisisCastFindings.js:78	role	member	NOT-PERSON		counts[row.role]	
+src/domain/coherence/crisisCastFindings.js:80	role	member	NOT-PERSON		row.role === 'collaborator'	
+src/domain/coherence/crisisCastFindings.js:82	role	member	NOT-PERSON		STAKE_FOR_ROLE[row.role]	
+src/domain/coherence/crisisCastFindings.js:90	role	member	NOT-PERSON		`${row.name} ${row.role}s, but ${faction || 'no faction'} ${stake ? `${stake} by it` : 'holds no stake'} (wants ${want})`	
+src/domain/coherence/crisisCastFindings.js:97	role	member	NOT-PERSON		r.role === a	
+src/domain/coherence/crisisCastFindings.js:98	role	member	NOT-PERSON		r.role === b	
+src/domain/coherence/crisisFactFindings.js:231	role	member	NOT-PERSON		r.role === 'target'	
+src/domain/coherence/crisisFactFindings.js:241	role	member	NOT-PERSON		r.role === 'instigator'	
+src/domain/coherence/readerBattery.js:338	role	member	TEST	AGREES	ENFORCEMENT_ROLE.test(str(n?.role))	ENFORCEMENT_ROLE (guard|watch|…): neither
+src/domain/coherence/readerBattery.js:472	role	member	TEST	AGREES	factionRoleFits(f?.category, n?.role, { seat: seat.has(name) })	factionRoleFits -> classOfRole: 'other' for both (EXECUTED)
+src/domain/coherence/readerBattery.js:474	role	member	TEST	AGREES	`${str(n.role)} (${classOfRole(str(n.role))})`	classOfRole: 'other' for both (EXECUTED)
+src/domain/coherence/readerBattery.js:474	role	member	TEST	AGREES	classOfRole(str(n.role))	classOfRole: 'other' for both (EXECUTED)
+src/domain/content/customSupplyChainActivation.js:793	role	member	NOT-PERSON		node?.role === 'source'	
+src/domain/content/customSupplyChainActivation.js:794	role	member	NOT-PERSON		node?.role === 'sink'	
+src/domain/content/customSupplyChainReview.js:122	role	member	NOT-PERSON		text(node?.role)	
+src/domain/content/reviewedSupplyChainPersistence.js:289	role	member	NOT-PERSON		boundedText( node.role, `discovered.nodes[${index}].role`, )	
+src/domain/crisis/crisisCast.js:706	role	member	PRINT		base.role.test	
+src/domain/crisis/crisisCast.js:1109	role	member	NOT-PERSON		contradicts(h.role, r.role)	crisis-cast roles
+src/domain/crisis/crisisCast.js:1109	role	member	NOT-PERSON		contradicts(h.role, r.role)	crisis-cast roles
+src/domain/crisis/crisisCast.js:1157	role	member	NOT-PERSON		r.role === 'face'	
+src/domain/crisis/crisisCast.js:1207	role	member	NOT-PERSON		r.role === 'brunt'	
+src/domain/crisis/crisisCast.js:1208	role	member	NOT-PERSON		r.role === 'lever'	
+src/domain/crisis/crisisCast.js:1225	role	member	PRINT		[r.role, r]	
+src/domain/crisis/crisisCast.js:1258	role	member	PRINT		`${r.role}=${r.kind}:${r.id}`	
+src/domain/crisis/crisisCast.js:1308	role	member	PRINT		role: r.role	
+src/domain/crisis/crisisHooks.js:171	role	member	NOT-PERSON		line.has(r.role)	crisis-cast roles
+src/domain/crisis/crisisHooks.js:284	role	member	NOT-PERSON		LINE_ROLE_CLAUSE[holder.role]	crisis-cast roles
+src/domain/crisis/crisisHooks.js:285	role	member	NOT-PERSON		LINE_ROLE_CLAUSE[holder.role]	crisis-cast roles
+src/domain/crisis/crisisHooks.js:286	role	member	PRINT		`LINE_ROLE_CLAUSE.${holder.role}`	
+src/domain/crisis/crisisHooks.js:371	role	member	PRINT		(row) => str(cards.find((n) => !!n && (str(n.id) || str(n.name)) === row.id)?.role)	
+src/domain/crisis/crisisHooks.js:375	role	member	NOT-PERSON		r.role === slot.role	
+src/domain/crisis/crisisHooks.js:375	role	member	NOT-PERSON		r.role === slot.role	
+src/domain/crisis/crisisPage.js:267	role	member	NOT-PERSON		role: r.role	
+src/domain/crisis/crisisPage.js:268	role	member	NOT-PERSON		CRISIS_ROLE_LABEL[r.role]	
+src/domain/crisis/crisisPage.js:268	role	member	NOT-PERSON		CRISIS_ROLE_LABEL[r.role] || r.role	
+src/domain/crisis/crisisPage.js:276	role	member	NOT-PERSON		role: a.role	
+src/domain/crisis/crisisPage.js:276	role	member	NOT-PERSON		CRISIS_ROLE_LABEL[a.role]	
+src/domain/crisis/crisisPage.js:276	role	member	NOT-PERSON		CRISIS_ROLE_LABEL[a.role] || a.role	
+src/domain/defense/defenseFacts.js:248	role	member	PRINT		typeof row === 'string' ? row : String(row?.role ?? '')	
+src/domain/display/causeConjunctionContent.js:172	role	member	NOT-PERSON		role: String(k.role || 'civic')	
+src/domain/display/causeConjunctionContent.js:189	role	member	NOT-PERSON		FULL_CONTENT[k.role]	
+src/domain/display/causeConjunctionContent.js:191	role	member	NOT-PERSON		ROLE_CONTENT[k.role]	
+src/domain/display/causeConjunctionContent.js:214	role	member	NOT-PERSON		role: k.role	
+src/domain/display/causeConjunctionContent.js:222	role	member	NOT-PERSON		role: k.role	
+src/domain/display/causeConjunctionContent.js:233	role	member	NOT-PERSON		roleNoun(k.role)	
+src/domain/display/causeConjunctionContent.js:252	role	member	NOT-PERSON		role: stamp.role || 'civic'	
+src/domain/display/causeConjunctionContent.js:265	role	member	NOT-PERSON		role: key.role	
+src/domain/display/causeLifecycleVocabulary.js:146	role	destructure	NOT-PERSON		roleNoun(role)	
+src/domain/display/causeLifecycleVocabulary.js:146	role	destructure	NOT-PERSON		`${st}|${cc}|${role || ''}`	
+src/domain/display/causeLifecycleVocabulary.js:146	role	destructure	NOT-PERSON		`${st}|${cc}|${role || ''}`	
+src/domain/display/causeLifecycleVocabulary.js:146	role	destructure	NOT-PERSON		roleNoun(role)	
+src/domain/display/causeLifecycleVocabulary.js:180	role	member	NOT-PERSON		role: stamp.role	
+src/domain/display/causeLifecycleVocabulary.js:183	role	member	NOT-PERSON		role: stamp.role || 'civic'	
+src/domain/display/causeLifecycleVocabulary.js:195	role	member	NOT-PERSON		[k.role || 'civic', k.situation || 'compromised-covert', k.causeClass || 'unknown', k.lifecycleStage || 'attributed']	
+src/domain/display/defenseDisplay.js:877	role	member	TEST	AGREES	TENDS_THE_SICK.test(String(/** @type {{ role?: unknown } | null} */ (p)?.role ?? ''))	TENDS_THE_SICK (healer|physician|…): neither
+src/domain/display/forceComposition.js:229	role	member	NOT-PERSON		String(record.role || '') === 'siege'	
+src/domain/display/governanceAccount.js:346	role	member	PRINT		text(chain.npc.role)	text()
+src/domain/display/publicSafe.js:269	role	member	PRINT		role: npc.role	
+src/domain/display/publicSafe.js:394	npc1Role	member	PRINT		delete out.npc1Role	
+src/domain/display/publicSafe.js:395	npc2Role	member	PRINT		delete out.npc2Role	
+src/domain/display/publicSafe.js:627	role	member	PRINT		npc.name || npc.role	
+src/domain/display/publicSafe.js:659	role	member	PRINT		npc.name || npc.role	
+src/domain/display/stateProse/composeStateProse.js:398	role	member	NOT-PERSON		role: options.role	
+src/domain/display/stateProse/composeStateProse.js:468	role	member	NOT-PERSON		meta.role !== 'turn'	
+src/domain/display/stateProse/composeStateProse.js:509	role	member	NOT-PERSON		meta.role !== 'modifier'	
+src/domain/display/stateProse/composeStateProse.js:1003	role	member	NOT-PERSON		piece.role === 'modifier'	
+src/domain/display/stateProse/generalStateProse.js:1634	localRelationshipRole	member	NOT-PERSON		text(link.localRelationshipRole || link.displayRelationshipType)	
+src/domain/display/stateProse/warFaithStateProse.js:883	role	member	PRINT		properFill(faith?.reading?.seniorCleric?.role)	properFill: printed
+src/domain/display/warResolve.js:234	role	member	PRINT		role: n?.role || n?.title || null	
+src/domain/display/warStatus.js:143	role	member	NOT-PERSON		role: dep.role || 'siege'	
+src/domain/dossier/dossierSearch.js:276	role	member	PRINT		[ npc.title, npc.role, ...cardPowerNames(npc), cardHouseOf(npc), npc.structuralPosition, ...traits.map((t) => (t ? t.value : '')), ...(dmFieldsSearchable ? [npc	
+src/domain/dossier/dossierSearch.js:357	npc1Role	member	PRINT		[rel.typeName || tokenWords(rel.type), rel.description, rel.tension, rel.npc1Role, rel.npc2Role]	
+src/domain/dossier/dossierSearch.js:357	npc2Role	member	PRINT		[rel.typeName || tokenWords(rel.type), rel.description, rel.tension, rel.npc1Role, rel.npc2Role]	
+src/domain/dossier/dossierSearch.js:422	role	member	PRINT		[hook.text, hook.role, hook.sub]	
+src/domain/dossier/faithReading.js:264	role	member	PRINT		text(npc?.role)	text()
+src/domain/dossier/faithReading.js:435	role	member	PRINT		String(c.role || '').replace	the article stripped for print
+src/domain/dossier/faithReading.js:478	role	member	PRINT		String(cleric?.role || '').replace	the article stripped for print
+src/domain/dossier/plotHooks.js:530	role	member	PRINT		role: npc.role || npc.title || ''	
+src/domain/dossier/powerStrata.js:189	role	member	NOT-PERSON		powerNames.set(entry.name, entry.role)	
+src/domain/dossier/seatHolder.js:89	role	member	TEST	AGREES	text(npc?.role)	TITLE_WORDS \bElder\b: both rank "Elder"
+src/domain/dossier/seatHolder.js:102	role	member	TEST	AGREES	text(npc?.role)	isOfficeStandIn: name === "the " + role: neither
+src/domain/dossier/seatHolder.js:131	role	member	TEST	AGREES	text(npc.role)	exact === 'elder': neither
+src/domain/entities/npcs.js:147	role	member	TEST	AGREES	/high priest|patriarch|matriarch|archmage|dragon|lord mayor|noble lord|baron|baroness|duke|duchess/.test(role)	inferImportance: /captain|priest|…/ substring: 'key' for both
+src/domain/entities/npcs.js:147	role	member	TEST	AGREES	/captain|priest|guildmaster|master|magister|sheriff|warden|abbot|seneschal/.test(role)	inferImportance: /captain|priest|…/ substring: 'key' for both
+src/domain/entities/npcs.js:147	role	member	TEST	AGREES	/lieutenant|clerk|sergeant|deputy|apprentice|councilor|merchant|smith/.test(role)	inferImportance: /captain|priest|…/ substring: 'key' for both
+src/domain/entities/npcs.js:184	role	member	PRINT		[input.name, input.role, ...membershipPowers(input), ...(input.linkedInstitutionIds || [])]	
+src/domain/entities/npcs.js:189	role	member	PRINT		role: input.role || ''	
+src/domain/entities/npcs.js:238	role	member	PRINT		npc.role ? ` (${npc.role})` : ''	
+src/domain/entities/npcs.js:238	role	member	PRINT		` (${npc.role})`	
+src/domain/entities/npcs.js:300	role	destructure	PRINT		role: role || npc?.role	
+src/domain/entities/npcs.js:300	role	destructure	PRINT		`Popular new ${role || 'leader'} ${updated.name} is widely accepted.`	
+src/domain/entities/npcs.js:312	role	member	PRINT		role || npc?.role	
+src/domain/events/factionResponses.js:427	role	member	TEST	AGREES	event.payload?.role && /captain|commander|sheriff/.test(String(event.payload.role).toLowerCase())	an event payload role /captain|commander|sheriff/: neither
+src/domain/events/factionResponses.js:427	role	member	TEST	AGREES	/captain|commander|sheriff/.test(String(event.payload.role).toLowerCase())	an event payload role /captain|commander|sheriff/: neither
+src/domain/events/factionResponses.js:433	role	member	PRINT		`${name} grumbles internally. The new ${event.payload.role} is widely seen as bought, and several officers consider resigning.`	
+src/domain/events/factionResponses.js:441	role	member	PRINT		`${name} responds well to the new ${event.payload.role}. Morale lifts and recruits arrive in unexpected numbers.`	
+src/domain/events/mutateEntities.js:461	founderRole	member	PRINT		role: event.payload?.founderRole || 'Head'	
+src/domain/events/mutateEntities.js:501	role	member	PRINT		role: event.payload?.role	
+src/domain/events/mutateEntities.js:590	role	member	PRINT		role: event.payload?.role	
+src/domain/events/mutateEntities.js:621	role	member	TEST	PARTS	if (role) return String(imp.description || '').toLowerCase().includes(`(${role})`);	healsThisVacancy: description.includes("(" + payload.role + ")") against the kill stamp "(Elder Priestess)"; the prompt sends "Elder Priest" (EXECUTED by plant: the wound stays for 3 of 3 women, heals for 3 of 3 men; mint off heals all)
+src/domain/events/mutateEntities.js:621	role	member	TEST	PARTS	`(${role})`	healsThisVacancy: description.includes("(" + payload.role + ")") against the kill stamp "(Elder Priestess)"; the prompt sends "Elder Priest" (EXECUTED by plant: the wound stays for 3 of 3 women, heals for 3 of 3 men; mint off heals all)
+src/domain/events/registry.js:262	role	member	PRINT		event.payload?.role ? ` as ${event.payload.role}` : ''	
+src/domain/events/registry.js:262	role	member	PRINT		` as ${event.payload.role}`	
+src/domain/events/registry.js:302	role	member	PRINT		`${labelOf(event.targetId)} took up ${role}${inst}.`	
+src/domain/facts/magic.js:79	role	member	PRINT		typeof p?.role	
+src/domain/facts/magic.js:79	role	member	PRINT		typeof p?.role === 'string' ? p.role : ''	
+src/domain/facts/magicSource.js:98	role	member	PRINT		str(obj(npc).name) || str(obj(npc).role)	
+src/domain/facts/registeredWords.js:630	role	member	DOOR		titleWordKey(String(card?.role ?? ''))	
+src/domain/facts/registeredWords.js:644	role	member	NOT-PERSON		w.pageWithdrawn = PAGE_WITHDRAWN.role	
+src/domain/facts/sovereign.js:97	role	member	TEST	AGREES	text(n?.role)	SOVEREIGN_WORDS: no priest word
+src/domain/instantWorld/genesisDiplomacy.js:158	localRole	member	NOT-PERSON		String(input.localRole).replace	
+src/domain/instantWorld/genesisDiplomacy.js:166	localRole	member	NOT-PERSON		relationshipLinkMetadata(input.definition, input.localRole)	
+src/domain/instantWorld/genesisDiplomacy.js:344	sourceRole	member	NOT-PERSON		localRole: definition.sourceRole	
+src/domain/instantWorld/genesisDiplomacy.js:354	targetRole	member	NOT-PERSON		localRole: definition.targetRole	
+src/domain/institutions/institutionTable.js:396	role	member	PRINT		text(npc?.role)	officesOf: a sorted column of values
+src/domain/institutions/institutionTable.js:522	holderRole	member	PRINT		`absent: ${OPEN_BY_LAW.holderRole}; a name-regex inference exists at npcProfile.js:341-353 and is not called here`	
+src/domain/magicReliance.js:137	role	member	PRINT		`${str(person.role)} ${str(person.title)}`	
+src/domain/magicReliance.js:150	role	member	PRINT		str(asRecord(npc).name) || str(asRecord(npc).role)	
+src/domain/npc/livedExperienceFunnel.js:808	role	member	PRINT		role: str(record.role)	
+src/domain/npc/npcBank.js:125	role	member	PRINT		typeof r	the role facet is the stored word
+src/domain/npc/npcBank.js:125	role	member	PRINT		r !== ''	the role facet is the stored word
+src/domain/npc/npcBank.js:125	role	member	PRINT		typeof r === 'string' && r !== '' ? r : null	the role facet is the stored word
+src/domain/npc/npcOps.js:228	role	destructure	TEST	AGREES	role && NPC_ROLE_ARCHETYPES.includes(role)	NPC_ROLE_ARCHETYPES.includes: neither
+src/domain/npc/npcOps.js:228	role	destructure	TEST	AGREES	NPC_ROLE_ARCHETYPES.includes(role)	NPC_ROLE_ARCHETYPES.includes: neither
+src/domain/npc/npcOps.js:228	role	destructure	TEST	AGREES	(role && NPC_ROLE_ARCHETYPES.includes(role)) ? role : rng.pick(NPC_ROLE_ARCHETYPES)	NPC_ROLE_ARCHETYPES.includes: neither
+src/domain/npcProfile.js:577	role	member	PRINT		role: npc.role || null	
+src/domain/npcProfile.js:592	role	member	PRINT		npc.role ? `Known locally as ${npc.role}.` : null	
+src/domain/npcProfile.js:592	role	member	PRINT		`Known locally as ${npc.role}.`	
+src/domain/people/cardPowers.js:122	role	member	TEST	AGREES	!role	role !== title: both words differ from her title
+src/domain/people/cardPowers.js:122	role	member	TEST	AGREES	role !== String(c.title || '').trim()	role !== title: both words differ from her title
+src/domain/people/cardPowers.js:122	role	member	TEST	AGREES	role !== inst.title	role !== title: both words differ from her title
+src/domain/people/cardPowers.js:122	role	member	TEST	AGREES	role !== String(c.title || '').trim() && role !== inst.title ? role : null	role !== title: both words differ from her title
+src/domain/people/cardPowers.js:148	role	member	TEST	AGREES	nameHoldsRole(c.name, role)	nameHoldsRole / role === title: neither
+src/domain/people/cardPowers.js:148	role	member	TEST	AGREES	role === title	nameHoldsRole / role === title: neither
+src/domain/people/cardPowers.js:148	role	member	TEST	AGREES	nameHoldsRole(c.name, role) || (held && role === title) ? '' : role	nameHoldsRole / role === title: neither
+src/domain/people/patronage.js:197	role	member	PRINT		card.title ?? card.role	
+src/domain/prose/composedWalker.js:483	role	member	NOT-PERSON		piece.role === 'modifier'	
+src/domain/prose/composedWalker.js:803	role	member	NOT-PERSON		entry.role === 'modifier'	
+src/domain/prose/composedWalker.js:812	role	member	NOT-PERSON		entry.role !== 'spine'	
+src/domain/prose/passageShapes.js:120	role	member	NOT-PERSON		piece.role === 'modifier'	
+src/domain/prose/wiringCensus.js:673	role	member	NOT-PERSON		annex.role === 'modifier'	
+src/domain/prose/wiringCensus.js:1054	role	member	NOT-PERSON		(row.role || 'spine') !== 'modifier'	
+src/domain/prose/wiringCensus.js:1064	role	member	NOT-PERSON		(row.role || 'spine') === 'modifier'	
+src/domain/regenerationPreservation.js:158	role	member	TEST	PARTS	normalize(keeper.role)	chooseSlot: normalize(keeper.role) === normalize(npc.role): a kept holder misses the fresh holder of the other form (EXECUTED: 392/7,700 and 408/8,100)
+src/domain/regenerationPreservation.js:158	role	member	TEST	PARTS	normalize(npc?.role)	chooseSlot: normalize(keeper.role) === normalize(npc.role): a kept holder misses the fresh holder of the other form (EXECUTED: 392/7,700 and 408/8,100)
+src/domain/relationships/canonicalRelationship.js:404	localRelationshipRole	member	NOT-PERSON		role === 'overlord'	
+src/domain/relationships/canonicalRelationship.js:404	localRelationshipRole	member	NOT-PERSON		role === 'vassal'	
+src/domain/relationships/canonicalRelationship.js:404	sourceRole	member	NOT-PERSON		link?.localRelationshipRole || link?.sourceRole	
+src/domain/relationships/canonicalRelationship.js:446	localRelationshipRole	member	NOT-PERSON		DIRECTIONAL_ROLE_PHRASES[role]	
+src/domain/relationships/canonicalRelationship.js:459	localRelationshipRole	member	NOT-PERSON		role === 'client'	
+src/domain/relationships/canonicalRelationship.js:459	localRelationshipRole	member	NOT-PERSON		role === 'patron'	
+src/domain/relationships/canonicalRelationship.js:459	localRelationshipRole	member	NOT-PERSON		role === 'vassal'	
+src/domain/relationships/canonicalRelationship.js:459	localRelationshipRole	member	NOT-PERSON		role === 'overlord'	
+src/domain/relationships/neighbourBackLink.js:65	role	member	PRINT		npcRole: a.role	CONTACT_DESC templates
+src/domain/relationships/neighbourBackLink.js:65	role	member	PRINT		partnerRole: b.role	CONTACT_DESC templates
+src/domain/relationships/neighbourBackLink.js:65	role	member	PRINT		descFn(a.name, a.role, b.name, b.role, settlementB.name)	CONTACT_DESC templates
+src/domain/relationships/neighbourBackLink.js:65	role	member	PRINT		descFn(a.name, a.role, b.name, b.role, settlementB.name)	CONTACT_DESC templates
+src/domain/relationships/neighbourBackLink.js:66	role	member	PRINT		npcRole: b.role	CONTACT_DESC templates
+src/domain/relationships/neighbourBackLink.js:66	role	member	PRINT		partnerRole: a.role	CONTACT_DESC templates
+src/domain/relationships/neighbourBackLink.js:66	role	member	PRINT		descFn(b.name, b.role, a.name, a.role, settlementA.name)	CONTACT_DESC templates
+src/domain/relationships/neighbourBackLink.js:66	role	member	PRINT		descFn(b.name, b.role, a.name, a.role, settlementA.name)	CONTACT_DESC templates
+src/domain/relationships/neighbourBackLink.js:120	sourceRole	member	NOT-PERSON		relationshipLinkMetadata(definition, roles.sourceRole)	
+src/domain/relationships/neighbourBackLink.js:121	sourceRole	member	NOT-PERSON		roles.sourceRole.replace	
+src/domain/relationships/neighbourBackLink.js:127	targetRole	member	NOT-PERSON		relationshipLinkMetadata(definition, roles.targetRole)	
+src/domain/relationships/neighbourBackLink.js:134	sourceRole	member	NOT-PERSON		roles.sourceRole.replace	
+src/domain/roles/roleCatalog.js:84	role	member	TEST	AGREES	r.role.toLowerCase() === String(roleLabel).toLowerCase()	importanceForRole: the composer's role (the prompt's bare key in both trees)
+src/domain/roles/roleClass.js:65	role	member	PRINT		(r) => r.role	
+src/domain/roles/roleClass.js:69	role	member	PRINT		typeof r === 'string' ? r : str(r?.role)	
+src/domain/roles/roleClass.js:142	role	member	TEST	AGREES	classOfRole(a.role)	classOfRole: 'other' for both (EXECUTED)
+src/domain/roles/roleClass.js:142	role	member	TEST	AGREES	classOfRole(b.role)	classOfRole: 'other' for both (EXECUTED)
+src/domain/roles/roleClass.js:143	role	member	TEST	AGREES	holdsOffice(a.role)	holdsOffice: false for both (EXECUTED)
+src/domain/roles/roleClass.js:143	role	member	TEST	AGREES	holdsOffice(b.role)	holdsOffice: false for both (EXECUTED)
+src/domain/roles/roleClass.js:158	role	member	TEST	AGREES	SEAT_ROLE.test(a.role)	SEAT_ROLE = /^(?:Elder|Mayor|Lord Mayor|Governor)$/: neither
+src/domain/roles/roleClass.js:158	role	member	TEST	AGREES	SEAT_ROLE.test(b.role)	SEAT_ROLE = /^(?:Elder|Mayor|Lord Mayor|Governor)$/: neither
+src/domain/rulingPower.js:738	role	member	TEST	AGREES	worn[0].role !== worn[0].title	worn[0].role !== worn[0].title: both
+src/domain/rulingPower.js:738	role	member	TEST	AGREES	worn.length && worn[0].title && worn[0].role !== worn[0].title ? worn[0].role : null	worn[0].role !== worn[0].title: both
+src/domain/settlementMigrations.js:176	densityRungRole	member	NOT-PERSON		report.deleted.densityRungRole += 1	
+src/domain/spatial/armyTransit.js:331	role	member	NOT-PERSON		KNOWN_ROLES.has(role)	
+src/domain/spatial/armyTransit.js:331	role	member	NOT-PERSON		KNOWN_ROLES.has(role) ? role : ARMY_ROLES.MARCH	
+src/domain/spatial/navalLayer.js:225	role	member	NOT-PERSON		base.role !== ARMY_ROLES.CONVOY	
+src/domain/spatial/navalLayer.js:225	role	member	NOT-PERSON		base.role !== ARMY_ROLES.BLOCKADE	
+src/domain/spatial/navalLayer.js:338	role	member	NOT-PERSON		nr.role !== ARMY_ROLES.CONVOY	
+src/domain/spatial/navalLayer.js:503	role	member	NOT-PERSON		rec.role !== ARMY_ROLES.BLOCKADE	
+src/domain/summary/settlementQuickGuide.js:1180	role	member	PRINT		cleanText(npc.role || npc.title)	cleanText: printed
+src/domain/summary/tonightAtTheTable.js:130	role	member	PRINT		want ? `wants: ${want}` : (role || 'major NPC')	
+src/domain/summary/tonightAtTheTable.js:130	role	member	PRINT		`${role}${role && trait ? ' · ' : ''}${trait}`	
+src/domain/summary/tonightAtTheTable.js:130	role	member	PRINT		role && trait	
+src/domain/summary/tonightAtTheTable.js:151	role	member	PRINT		hook.source || hook.role	
+src/domain/summary/tonightSheet.js:394	role	member	NOT-PERSON		r.role === role	
+src/domain/summary/tonightSheet.js:426	role	member	NOT-PERSON		p.role === 'brunt'	
+src/domain/summary/tonightSheet.js:432	role	member	NOT-PERSON		(LINE_ROLE_CLAUSE)[p.role]	crisis-cast roles
+src/domain/summary/tonightSheet.js:552	role	member	PRINT		emptySeatKeeper && emptySeatForm && emptySeatKeeper.id && emptySeatKeeper.id === npc.id ? emptySeatForm : clean(npc.role || npc.title)	
+src/domain/summary/tonightSheet.js:573	role	member	NOT-PERSON		r.role === 'target'	
+src/domain/summary/tonightSheet.js:591	role	member	NOT-PERSON		r.role === role	
+src/domain/townCartography/cartographyBuildings.js:576	role	member	NOT-PERSON		row.role === 'dwelling'	
+src/domain/townMap/arch/emitter.js:167	role	member	NOT-PERSON		role: term.role	
+src/domain/townMap/arch/emitter.js:171	role	member	NOT-PERSON		ROLE_INDEX[r.role]	
+src/domain/townMap/arch/interpreter.js:141	materialRole	member	NOT-PERSON		assertRole(ax.attrs.materialRole)	
+src/domain/townMap/arch/occlusionIndex.js:107	role	member	NOT-PERSON		byRoleMap.get(t.role)	
+src/domain/townMap/arch/occlusionIndex.js:107	role	member	NOT-PERSON		byRoleMap.set(t.role, rl)	
+src/domain/townMap/arch/ops.js:95	materialRole	member	NOT-PERSON		patch && patch.materialRole	
+src/domain/townMap/arch/ops.js:95	materialRole	member	NOT-PERSON		assertRole(patch.materialRole)	
+src/domain/townMap/arch/ops.js:95	materialRole	member	NOT-PERSON		patch && patch.materialRole ? assertRole(patch.materialRole) : a.materialRole	
+src/domain/townMap/arch/ops.js:152	role	member	NOT-PERSON		materialRole: p.role	
+src/domain/townMap/arch/ops.js:177	role	member	NOT-PERSON		materialRole: args.role	
+src/domain/townMap/arch/ops.js:190	role	member	NOT-PERSON		materialRole: args.role	
+src/domain/townMap/arch/ops.js:204	role	member	NOT-PERSON		materialRole: args.role	
+src/domain/townMap/arch/ops.js:217	role	member	NOT-PERSON		materialRole: args.role	
+src/domain/townMap/arch/ops.js:227	role	member	NOT-PERSON		materialRole: args.role	
+src/domain/townMap/arch/ops.js:241	role	member	NOT-PERSON		materialRole: spec.role	
+src/domain/townMap/arch/ops.js:252	role	member	NOT-PERSON		assertRole(args.role || shape.attrs.materialRole)	
+src/domain/townMap/arch/ops.js:252	materialRole	member	NOT-PERSON		args.role || shape.attrs.materialRole	
+src/domain/townMap/arch/ops.js:281	role	member	NOT-PERSON		assertRole(args.role || shape.attrs.materialRole)	
+src/domain/townMap/arch/ops.js:281	materialRole	member	NOT-PERSON		args.role || shape.attrs.materialRole	
+src/domain/townMap/arch/ops.js:296	role	member	NOT-PERSON		assertRole(args.role || shape.attrs.materialRole)	
+src/domain/townMap/arch/ops.js:296	materialRole	member	NOT-PERSON		args.role || shape.attrs.materialRole	
+src/domain/townMap/arch/ops.js:315	role	member	NOT-PERSON		asset(b, args.role || shape.attrs.materialRole)	
+src/domain/townMap/arch/ops.js:315	materialRole	member	NOT-PERSON		args.role || shape.attrs.materialRole	
+src/domain/townMap/arch/ops.js:332	role	member	NOT-PERSON		materialRole: chosen.role	
+src/domain/townMap/arch/plate.js:132	triRole	member	NOT-PERSON		mesh.triRole[t / 3]	
+src/domain/townMap/arch/spike.js:103	role	member	NOT-PERSON		r.role === 'glass'	
+src/domain/townMap/arch/spike.js:105	role	member	NOT-PERSON		r.role === 'stone'	
+src/domain/townMap/arch/spike.js:148	role	member	NOT-PERSON		r.role === 'glass'	
+src/domain/townMap/arch/spike.js:155	role	member	NOT-PERSON		r.role === 'bar'	
+src/domain/townMap/arch/spike.js:201	role	member	NOT-PERSON		r.role === 'bar'	
+src/domain/townScene/cartographyContract.js:579	role	member	NOT-PERSON		requireMember(building.role, TOWN_CARTOGRAPHY_BUILDING_ROLES, `${at}.role`, errors)	
+src/domain/townScene/cartographyContract.js:587	role	member	NOT-PERSON		building.role === 'institution'	
+src/domain/townScene/manifestRecordValidation.js:526	colorRole	member	NOT-PERSON		requireString(material.colorRole, `${path}.colorRole`, errors)	
+src/domain/townScene/sceneExportMesh.js:111	role	member	NOT-PERSON		candidate.role === range.role	
+src/domain/townScene/sceneExportMesh.js:111	role	member	NOT-PERSON		candidate.role === range.role	
+src/domain/townScene/sceneExportPalette.js:147	colorRole	member	NOT-PERSON			
+src/domain/townScene/sceneExportPalette.js:147	colorRole	member	NOT-PERSON		TOWN_SCENE_EXPORT_ALBEDO[colorRole]	
+src/domain/townScene/sceneExportPalette.js:147	colorRole	member	NOT-PERSON		colorRole: colorRole || materialId	
+src/domain/townScene/sceneExportPalette.js:147	colorRole	member	NOT-PERSON		colorRole === 'water'	
+src/domain/townScene/sceneExportPalette.js:147	colorRole	member	NOT-PERSON		presentationClassFor(materialId, definition, colorRole)	
+src/domain/townScene/sceneGeometryMesh.js:86	role	member	NOT-PERSON		last.role === role	
+src/domain/townScene/sceneGlbExport.js:84	colorRole	member	NOT-PERSON		colorRole: definition.colorRole	
+src/domain/townScene/sceneMetadata.js:367	colorRole	member	NOT-PERSON		colorRole: definition.colorRole	
+src/domain/voices/cardsOf.js:123	crisisRole	member	NOT-PERSON		(/** @type {{ crisisRole: boolean, marked: boolean }} */ i) => i.crisisRole || i.marked	
+src/domain/voices/cardsOf.js:207	role	member	NOT-PERSON		p.role === 'ruler'	
+src/domain/voices/cardsOf.js:260	role	member	NOT-PERSON		r.role === 'instigator'	
+src/domain/voices/cardsOf.js:264	role	member	NOT-PERSON		r.role === 'instigator'	
+src/domain/voices/cardsOf.js:308	powerRole	member	NOT-PERSON		r.powerRole === 'ruler'	
+src/domain/voices/cardsOf.js:328	powerRole	member	NOT-PERSON		r.powerRole === 'contender'	
+src/domain/voices/voicePlan.js:150	role	member	PRINT		str(npc.title) || str(npc.role)	
+src/domain/voices/voicePlan.js:260	role	member	PRINT		role: q.speaker.role	
+src/domain/worldPulse/applyWorldPulseRelationshipGraph.js:197	sourceRole	member	NOT-PERSON		link.localRelationshipRole === role	
+src/domain/worldPulse/applyWorldPulseRelationshipGraph.js:197	sourceRole	member	NOT-PERSON		link.displayRelationshipType === role	
+src/domain/worldPulse/applyWorldPulseRelationshipGraph.js:197	sourceRole	member	NOT-PERSON		localRelationshipRole: role	
+src/domain/worldPulse/applyWorldPulseRelationshipGraph.js:197	sourceRole	member	NOT-PERSON		displayRelationshipType: role	
+src/domain/worldPulse/applyWorldPulseRelationshipGraph.js:208	localRelationshipRole	member	NOT-PERSON		link.localRelationshipRole === role	
+src/domain/worldPulse/armyTransitKernel.js:549	role	member	NOT-PERSON		a.role === ARMY_ROLES.RETREAT	
+src/domain/worldPulse/armyTransitKernel.js:549	role	member	NOT-PERSON		b.role === ARMY_ROLES.RETREAT	
+src/domain/worldPulse/causeLifecycle.js:279	role	destructure	NOT-PERSON		role	
+src/domain/worldPulse/causeLifecycle.js:279	role	destructure	NOT-PERSON		role: role || 'civic'	
+src/domain/worldPulse/causeLifecycle.js:625	role	member	NOT-PERSON		role: rec.role	
+src/domain/worldPulse/envoyCasting.js:95	role	member	PRINT		text(npc.role || npc.title)	text(): then the regex at :224 (agrees)
+src/domain/worldPulse/envoyCasting.js:224	role	member	TEST	AGREES	/envoy|legate|diplomat|ambassador|chancellor|steward|council|ruler|mayor|lord|lady/.test(role)	/envoy|legate|…|lord|lady/: neither
+src/domain/worldPulse/eventProse.js:263	role	member	PRINT		`It is the kind of move ${x.role} makes.`	
+src/domain/worldPulse/eventProse.js:264	role	member	PRINT		capitalize(x.role)	capitalize: printed
+src/domain/worldPulse/eventProse.js:265	role	member	PRINT		`${x.name} acts as ${x.role} would.`	
+src/domain/worldPulse/eventProse.js:266	role	member	PRINT		`This is how ${x.role} answers trouble.`	
+src/domain/worldPulse/magicFormsPractitioner.js:128	role	member	PRINT		name: String(person.role || '')	
+src/domain/worldPulse/momentum.js:325	role	member	NOT-PERSON		String(rec.role) !== ARMY_ROLES.BLOCKADE	
+src/domain/worldPulse/momentum.js:341	role	member	NOT-PERSON		void role	
+src/domain/worldPulse/navalKernel.js:303	role	member	NOT-PERSON		rec.role === ARMY_ROLES.CONVOY	
+src/domain/worldPulse/navalKernel.js:318	role	member	NOT-PERSON		rec.role === ARMY_ROLES.BLOCKADE	
+src/domain/worldPulse/navalKernel.js:466	role	member	NOT-PERSON		loser.role === ARMY_ROLES.CONVOY	
+src/domain/worldPulse/npcAgency.js:285	role	member	PRINT		`${npc.name || ''} ${npc.label || ''} ${npc.role || ''} ${npc.title || ''} ${npc.description || ''}`	
+src/domain/worldPulse/npcCirculation.js:676	role	member	PRINT		role: npc.role	
+src/domain/worldPulse/npcLedger.js:235	role	member	PRINT		text(r.role)	identity facets carried
+src/domain/worldPulse/npcLedger.js:654	role	member	PRINT		role: r.role	
+src/domain/worldPulse/npcLedgerProjection.js:133	role	member	PRINT		role: String(identity.role || '')	
+src/domain/worldPulse/npcVerdictApply.js:535	role	member	PRINT		role: record.role	
+src/domain/worldPulse/peaceTermsCarriedSheet.js:125	role	member	NOT-PERSON		proposerValuation.role !== 'proposer'	
+src/domain/worldPulse/peaceTermsCarriedSheet.js:125	role	member	NOT-PERSON		responderValuation.role !== 'responder'	
+src/domain/worldPulse/peaceTermsCarriedSheet.js:185	role	member	NOT-PERSON		row.role === 'proposer'	
+src/domain/worldPulse/peaceTermsCarriedSheet.js:185	role	member	NOT-PERSON		row.role === 'responder'	
+src/domain/worldPulse/peaceTermsCarriedSheet.js:185	role	member	NOT-PERSON		row.role === 'proposer' || row.role === 'responder' ? row.role : ''	
+src/domain/worldPulse/pulseKernel.js:798	role	member	NOT-PERSON		hit.role === 'corrupted'	
+src/domain/worldPulse/pulseKernel.js:804	role	member	NOT-PERSON		`foreign_corruption:${hit.role}`	
+src/domain/worldPulse/realmVerbExecution.js:720	role	member	NOT-PERSON		rec.role === 'blockade'	
+src/domain/worldPulse/successorNpc.js:36	role	member	DOOR		roleHandedTo(ousted.role)	
+src/domain/worldPulse/warArmyRecord.js:85	role	destructure	NOT-PERSON		role	
+src/domain/worldPulse/warArmyRecord.js:85	role	destructure	NOT-PERSON		role === 'siege'	
+src/domain/worldPulse/warArmyRecord.js:85	role	destructure	NOT-PERSON		role === 'siege' ? 'conquest' : role	
+src/domain/worldPulse/warArmyRecord.js:173	role	member	NOT-PERSON		role: r.role || 'siege'	
+src/foundry/journalPages.js:168	role	member	PRINT		[p.role, p.castLabel || why[p.why]]	
+src/foundry/journalPages.js:531	role	member	NOT-PERSON		p.role === 'supplier'	
+src/foundry/journalPages.js:533	role	member	NOT-PERSON		p.role === 'displaced'	
+src/generators/aiLayer.js:182	role	member	PRINT		`${n.name} (${n.role})`	
+src/generators/crossSettlementConflicts.js:156	role	member	PRINT		`${npcA.name} (${npcA.role}) and ${npcB.name} (${npcB.role}) of ${settB.name} are locked in a ${nature}. Both claim the right to set the terms of trade between 	
+src/generators/crossSettlementConflicts.js:156	role	member	PRINT		`${npcA.name} (${npcA.role}) and ${npcB.name} (${npcB.role}) of ${settB.name} are locked in a ${nature}. Both claim the right to set the terms of trade between 	
+src/generators/crossSettlementConflicts.js:322	role	member	PRINT		npcRole: npcA.role	
+src/generators/crossSettlementConflicts.js:323	role	member	PRINT		partnerRole: npcB.role	
+src/generators/crossSettlementConflicts.js:329	role	member	PRINT		npcRole: npcB.role	
+src/generators/crossSettlementConflicts.js:330	role	member	PRINT		partnerRole: npcA.role	
+src/generators/economy/upgradeOpportunities.js:76	role	member	NOT-PERSON		r.role === role	
+src/generators/factionRoles.js:210	allowsRole	member	NOT-PERSON		(FACTION_ROLES[arch] || []).filter(worldLaw.allowsRole)	
+src/generators/factionRoles.js:216	role	member	NOT-PERSON		def.twin && !declarationAdmits(declarationOf(def), /** @type {any} */ (facts ??= factsOf({ institutions }))).admitted ? def.twin : def.role	
+src/generators/factionRoles.js:249	role	member	NOT-PERSON		slug(def.role)	
+src/generators/generateSettlementPipeline.js:260	role	member	PRINT		first?.role != null	styledTitleOf: the tie copy at birth (EXECUTED: the 29 leaves)
+src/generators/generateSettlementPipeline.js:260	role	member	PRINT		styledTitleOf(first.role, first.gender)	styledTitleOf: the tie copy at birth (EXECUTED: the 29 leaves)
+src/generators/generateSettlementPipeline.js:260	npc1Role	member	PRINT		first?.role != null ? styledTitleOf(first.role, first.gender) : rel.npc1Role	styledTitleOf: the tie copy at birth (EXECUTED: the 29 leaves)
+src/generators/generateSettlementPipeline.js:262	role	member	PRINT		second?.role != null	styledTitleOf: the tie copy at birth
+src/generators/generateSettlementPipeline.js:262	role	member	PRINT		styledTitleOf(second.role, second.gender)	styledTitleOf: the tie copy at birth
+src/generators/generateSettlementPipeline.js:262	npc2Role	member	PRINT		second?.role != null ? styledTitleOf(second.role, second.gender) : rel.npc2Role	styledTitleOf: the tie copy at birth
+src/generators/generationContext.js:157	role	member	PRINT		[ candidate.role, candidate.secret, candidate.what, candidate.stakes, candidate.name, candidate.label, candidate.title, candidate.type, candidate.desc, candidat	
+src/generators/generationContext.js:297	role	member	PRINT		`${entity.role || entity.name || ''} ${entity.title || ''}`	
+src/generators/narrativeGenerator.js:197	role	member	PRINT		role: n.role	
+src/generators/narrativeGenerator.js:551	role	member	PRINT		String(npcs?.[0]?.role || '').replace	topNPCRole: printed in the pressure sentence
+src/generators/narrativeText.js:121	topNPCRole	member	PRINT		r.topNPCName + ", the " + r.topNPCRole	
+src/generators/narrativeText.js:126	topNPCRole	member	PRINT		r.topNPCName + ", the " + r.topNPCRole	
+src/generators/narrativeText.js:134	topNPCRole	member	PRINT		r.topNPCName + ", the " + r.topNPCRole	
+src/generators/narrativeText.js:142	topNPCRole	member	PRINT		r.topNPCName + ", the " + r.topNPCRole	
+src/generators/narrativeText.js:142	topNPCRole	member	PRINT		r.topNPCName + ", the " + r.topNPCRole	
+src/generators/narrativeText.js:161	topNPCRole	member	PRINT		r.topNPCName + ", the " + r.topNPCRole	
+src/generators/narrativeText.js:173	topNPCRole	member	PRINT		r.topNPCName + ", the " + r.topNPCRole	
+src/generators/narrativeText.js:176	topNPCRole	member	PRINT		`Something is spreading in ${r.name}; the quarantine is partial, the healers are overwhelmed, and the ${r.topNPCRole || "official"} who first identified it has 	
+src/generators/narrativeText.js:196	topNPCRole	member	PRINT		r.topNPCName + ", the " + r.topNPCRole	
+src/generators/npc/generatedNpcTitle.js:18	role	destructure	NOT-PERSON		role	
+src/generators/npc/generatedNpcTitle.js:18	role	destructure	NOT-PERSON		worldLaw.allowsRole({ role, title: culturalTitle, category, source: 'generated', }) ? culturalTitle : role	
+src/generators/npc/generatedNpcTitle.js:23	allowsRole	member	NOT-PERSON		worldLaw.allowsRole({ role, title: culturalTitle, category, source: 'generated', })	
+src/generators/npcDisplayNames.js:52	role	member	PRINT		npc => String(npc?.role || 'local figure').trim().toLowerCase()	
+src/generators/npcDisplayNames.js:90	role	member	PRINT		`${role} ${ordinal}`	
+src/generators/npcDisplayNames.js:90	role	member	PRINT		repeatedRole ? `${role} ${ordinal}` : role	
+src/generators/npcGenerator.js:897	role	member	DOOR		titleWordKey(npc.role || '')	
+src/generators/npcGenerator.js:1125	allowsRole	member	NOT-PERSON		getUpgradeOpportunities(institutions, tier, weights) .filter(worldLaw.allowsRole)	
+src/generators/npcGenerator.js:1136	role	member	PRINT		c => c.role	
+src/generators/npcGenerator.js:1138	allowsRole	member	NOT-PERSON		worldLaw.allowsRole(role)	
+src/generators/npcGenerator.js:1139	role	member	TEST	AGREES	existingRoles.has(role.role)	the pool roles before the mint (generation): no office word
+src/generators/npcGenerator.js:1147	role	member	PRINT		c => c.role	
+src/generators/npcGenerator.js:1157	allowsRole	member	NOT-PERSON		worldLaw.allowsRole(role)	
+src/generators/npcGenerator.js:1158	role	member	TEST	AGREES	existingRoles.has(r.role)	the pool roles before the mint (generation)
+src/generators/npcGenerator.js:1208	allowsRole	member	NOT-PERSON		[...tierRolesU, ...stressContribution] .filter(worldLaw.allowsRole)	
+src/generators/npcGenerator.js:1227	role	member	TEST	AGREES	c.role === role	mandatory pool roles before the mint
+src/generators/npcGenerator.js:1230	role	member	NOT-PERSON		generateSingleNPC( candidate.role, candidate.title, candidate.category, culture, tier, npcConfig, institutions, hookRegistry, worldLaw, )	a pool row before the mint
+src/generators/npcGenerator.js:1257	role	member	PRINT		n => n.role	
+src/generators/npcGenerator.js:1258	role	member	TEST	AGREES	usedRoles.has(c.role)	the pool roles before the mint (generation)
+src/generators/npcGenerator.js:1275	role	member	NOT-PERSON		generateSingleNPC( chosen.role, chosen.title, chosen.category, culture, tier, npcConfig, institutions, hookRegistry, worldLaw, )	a pool row before the mint
+src/generators/npcGenerator.js:1285	role	member	NOT-PERSON		usedRoles.add(chosen.role)	a pool row before the mint
+src/generators/people/castPowers.js:351	role	member	WRITE		card.role = card.title	
+src/generators/people/castPowers.js:436	role	member	WRITE		leader.card.role = officeForHolder(officeTitleFor(power, tier), leader.card)	
+src/generators/people/castPowers.js:437	role	member	NOT-PERSON		raiseToOfficeBand(leader.card, seatPoolFor(tier).role)	the seat pool row's role (the office band)
+src/generators/people/castPowers.js:667	role	member	NOT-PERSON		raiseToOfficeBand(first, seatPoolFor(tier).role)	the seat pool row's role (the office band)
+src/generators/people/goals.js:462	role	member	PRINT		role: rec(cards[0]).role	
+src/generators/people/representatives.js:108	role	member	NOT-PERSON		generateSingleNPC(row.role, row.titleKey, row.category, ctx.culture, ctx.tier, npcConfig, ctx.institutions, ctx.hookRegistry, ctx.worldLaw, options)	a pool row before the mint
+src/generators/people/representatives.js:508	role	member	NOT-PERSON		generateSingleNPC( pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, hookRegistry, worldLaw, { hook: false, title }, // ITEM 15 (ALLEG	a pool row before the mint
+src/generators/people/representatives.js:518	role	member	WRITE		card.role = title	
+src/generators/people/representatives.js:571	role	member	TEST	AGREES	card.role === card.institution?.title	card.role === institution.title: neither
+src/generators/people/representatives.js:571	role	member	TEST	AGREES	card.role = t	card.role === institution.title: neither
+src/generators/people/ties.js:208	role	member	PRINT		styledTitleOf(from.role, from.gender)	styledTitleOf: the tie copy
+src/generators/people/ties.js:209	role	member	PRINT		styledTitleOf(to.role, to.gender)	styledTitleOf: the tie copy
+src/generators/power/relationshipArchetypes.js:369	role	member	DOOR		typeof role	inside the tie key read through cultureTrueFaceOfRole
+src/generators/power/relationshipArchetypes.js:369	role	member	DOOR		`(${role})`	inside the tie key read through cultureTrueFaceOfRole
+src/generators/power/relationshipArchetypes.js:369	role	member	DOOR		face !== role	inside the tie key read through cultureTrueFaceOfRole
+src/generators/power/relationshipArchetypes.js:369	role	member	DOOR		role.length	inside the tie key read through cultureTrueFaceOfRole
+src/generators/power/settlementNarrative.js:115	topNPCRole	member	PRINT		ctx.topNPCName + ', the ' + ctx.topNPCRole	
+src/generators/power/settlementNarrative.js:131	topNPCRole	member	PRINT		`The relationship with ${ctx.neighbor} has deteriorated to the point where ${ctx.name}'s ${ctx.topNPCRole || 'leadership'} is making decisions with one eye on w	
+src/generators/power/settlementNarrative.js:239	topNPCRole	member	PRINT		sentenceStart(ctx.topNPCName) + ', the ' + ctx.topNPCRole	
+src/generators/recordBatteryFindings.js:80	role	member	PRINT		`a role-only person (${String(person.role || '')})`	
+src/lib/auth.js:59	role	member	NOT-PERSON		normalizeRole(data.role)	
+src/lib/auth.js:100	role	member	NOT-PERSON		role: profile.role	
+src/lib/auth.js:462	role	member	NOT-PERSON		callback( event, session.user, session, profile.tier, profile.role, profile.displayName, profile.isFounder, profile.avatarUrl, pro	
+src/lib/copyGuard.js:83	role	member	NOT-PERSON		s => s.auth?.role	
+src/lib/foundersHall.js:173	role	member	NOT-PERSON		cleanStr(r.role)	
+src/lib/operatorMessageExport.js:40	senderRole	member	NOT-PERSON		row.sender_role || row.senderRole	
+src/lib/operatorMessages.js:36	senderRole	member	NOT-PERSON		row.sender_role || row.senderRole	
+src/lib/staffEntitlements.js:172	role	member	NOT-PERSON		isStaffRole(role)	
+src/lib/staffEntitlements.js:172	role	member	NOT-PERSON		staffUnlocksPaidFeatures(role)	
+src/pdf/lib/liveWorld.js:336	role	member	PRINT		role: t.role	
+src/pdf/lib/viewModel.js:778	role	member	PRINT		n?.title || n?.role	
+src/pdf/primitives/CardVoice.jsx:48	role	member	PRINT		q.role ? `${q.name}, ${q.role}` : q.name	
+src/pdf/primitives/CardVoice.jsx:48	role	member	PRINT		`${q.name}, ${q.role}`	
+src/pdf/primitives/HouseCountersealSeal.jsx:44	role	member	NOT-PERSON		n.role === 'fill'	
+src/pdf/sections/CrisisSections.jsx:39	role	member	PRINT		`${r.role}-${r.id}`	
+src/pdf/sections/FaithWar.jsx:250	role	member	NOT-PERSON		tie.role === 'dependent'	
+src/pdf/sections/FaithWar.jsx:252	role	member	NOT-PERSON		tie.role === 'supplier'	
+src/pdf/sections/FaithWar.jsx:265	role	member	NOT-PERSON		prize.role === 'market'	
+src/pdf/sections/FaithWar.jsx:267	role	member	NOT-PERSON		prize.role === 'supplier'	
+src/pdf/sections/FaithWar.jsx:269	role	member	NOT-PERSON		prize.role === 'displaced'	
+src/pdf/sections/TonightAtTheTable.jsx:64	role	member	PRINT		[p.role, p.castLabel || why[p.why]]	
+src/store/accountImportBody.js:73	role	member	NOT-PERSON		staffUnlocksPaidFeatures(auth?.role)	
+src/store/authSlice.js:414	role	member	NOT-PERSON		get().auth.role === 'developer'	
+src/store/authSlice.js:415	role	member	NOT-PERSON		isStaffRole(get().auth.role)	
+src/store/authSlice.js:416	role	member	NOT-PERSON		isStaffRole(get().auth.role)	
+src/store/authSlice.js:439	role	member	NOT-PERSON		resolveRole(result.role)	
+src/store/authSlice.js:439	role	member	NOT-PERSON		resolveRole(result.role)	
+src/store/authSlice.js:596	role	member	NOT-PERSON		resolveRole(result.role)	
+src/store/authSlice.js:596	role	member	NOT-PERSON		resolveRole(result.role)	
+src/store/authSlice.js:639	role	member	NOT-PERSON		resolveRole(result.role)	
+src/store/authSlice.js:639	role	member	NOT-PERSON		resolveRole(result.role)	
+src/store/authSlice.js:808	role	destructure	NOT-PERSON		staffUnlocksPaidFeatures(role)	
+src/store/authSlice.js:814	role	member	NOT-PERSON		staffUnlocksPaidFeatures(get().auth.role)	
+src/store/authSlice.js:820	role	member	NOT-PERSON		staffUnlocksPaidFeatures(get().auth.role)	
+src/store/authSlice.js:834	role	member	NOT-PERSON		staffUnlocksPaidFeatures(get().auth.role)	
+src/store/authSlice.js:841	role	member	NOT-PERSON		staffUnlocksPaidFeatures(get().auth.role)	
+src/store/authSlice.js:867	role	destructure	NOT-PERSON		isStaffRole(role)	
+src/store/authSlice.js:872	role	member	NOT-PERSON		staffUnlocksPaidFeatures(get().auth.role)	
+src/store/authSlice.js:883	role	member	NOT-PERSON		staffUnlocksPaidFeatures(get().auth.role)	
+src/store/authSlice.js:896	role	member	NOT-PERSON		staffUnlocksPaidFeatures(get().auth.role)	
+src/store/authSlice.js:902	role	member	NOT-PERSON		staffUnlocksPaidFeatures(get().auth.role)	
+src/store/authSlice.js:908	role	member	NOT-PERSON		staffUnlocksPaidFeatures(get().auth.role)	
+src/store/authSlice.js:941	role	member	NOT-PERSON		staffUnlocksPaidFeatures(get().auth.role)	
+src/store/authSlice.js:952	role	member	NOT-PERSON		staffUnlocksPaidFeatures(get().auth.role)	
+src/store/campaignImportedCreation.js:85	role	member	NOT-PERSON		staffUnlocksPaidFeatures(current.auth?.role)	
+src/store/campaignSlice.js:586	role	member	NOT-PERSON		staffUnlocksPaidFeatures(current.auth?.role)	
+src/store/galleryImportMap.js:125	role	member	NOT-PERSON		staffUnlocksPaidFeatures(initialState.auth?.role)	
+src/store/galleryImportMap.js:226	role	member	NOT-PERSON		staffUnlocksPaidFeatures(initialState.auth?.role)	
+src/store/galleryImportSettlement.js:37	role	member	NOT-PERSON		staffUnlocksPaidFeatures(st.auth?.role)	
+src/store/settlementSliceHelpers.js:655	role	member	PRINT		outgoingRole: outgoing.role || ''	
+src/utils/generateCampaignPDF.js:460	npcRole	member	PRINT		role: entry.npcRole	
+src/utils/generateCampaignPDF.js:463	partnerRole	member	PRINT		partnerRole: entry.partnerRole	
+src/utils/generateCampaignPDF.js:650	role	member	PRINT		s(npc.role)	s(): printed
+src/utils/generateWorldBook.js:137	role	member	PRINT		role: n?.role || ''	
+src/utils/generateWorldBook.js:375	role	member	PRINT		n.role ? ` - ${n.role}` : ''	
+src/utils/generateWorldBook.js:375	role	member	PRINT		` - ${n.role}`	
