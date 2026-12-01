@@ -53,7 +53,7 @@ export const STRESS_TYPE_MAP = {
     probability: 0.021,
     requiresTier: null,
     crisisHook:
-      "A resistance cell needs outside help: people who aren't known faces. The occupation's local collaborators include someone here.",
+      "A resistance cell needs outside help: people who aren't known faces.",
     viabilityNote: "The occupiers take the revenue, and local offices work only under their eye.",
     historyColour: "political",
   },
@@ -264,3 +264,9 @@ export const STRESS_TYPE_PRINT_SIBLINGS = Object.freeze({
     Object.freeze({ text: 'With the faith in dispute, nobody here is sure any more whose word settles a burial, an oath or a marriage. Someone is about to exploit that.', twinOf: STRESS_TYPE_MAP.religious_conversion.crisisHook, excludes: ['institution: temple'] }),
   ]),
 });
+
+/** POINT 128 (the chair's rulings 128-S7 F5 and 128-S8): the occupation's collaborator sentence, the line's own words less the
+ *  party clause. It prints ONLY with the name of a collaborator the crisis cast holds (`crisisHooks.js` CRISIS_HOOK_SLOTS.occupied
+ *  carries it after the hook's last sentence); with none it is omitted (the line's no-cast sentence was the party clause
+ *  whole), so the hook ends on "…people who aren't known faces." */
+export const OCCUPIED_COLLABORATOR_SENTENCE = "The occupation's local collaborators include {holder}.";

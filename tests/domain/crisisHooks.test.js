@@ -311,11 +311,23 @@ describe('R1: the next-in-line note of a stored cast reason is never printed in 
  */
 describe('POINT 128 U1 (128-S7 F5): a reworded hook adds no fact and repeats no clause the town already says', () => {
   const bornCity = (seed) => generateSettlementPipeline(birthConfig({ settType: 'city' }), null, { seed, customContent: {} });
-  it('the occupation\'s collaborator slot names the person and stops', () => {
+  it('the occupation\'s collaborator slot names the person and stops; with no collaborator the sentence is omitted', () => {
     const base = STRESS_TYPE_MAP.occupied.crisisHook;
     const named = slotCrisisHook('occupied', base, cast([npcRow('collaborator', 'c1', 'Pilgrim Noll', 'r')]));
-    expect(named.endsWith('collaborators include Pilgrim Noll.')).toBe(true);
-    expect(base.endsWith('collaborators include someone here.')).toBe(true);
+    expect(named).toBe(`${base} The occupation's local collaborators include Pilgrim Noll.`);
+    // 128-S8: the line's no-cast sentence ("…include someone the players will recognise.") was the party clause whole, so
+    // with no collaborator it is OMITTED: the hook ends on the sentence before it, and no new words stand in for the name
+    expect(slotCrisisHook('occupied', base, cast([]))).toBe(base);
+    expect(base.endsWith('people who aren\'t known faces.')).toBe(true);
+  });
+  it('C thorp dp-thorp-81 (no collaborator cast, on the line and at the tip): the hook ends on the sentence before', () => {
+    const t = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-81', customContent: {} });
+    const entry = [t.stress].flat().find((e) => e?.type === 'occupied');
+    expect(entry).toBeTruthy();
+    expect((entry.cast?.roles || []).filter((r) => r.role === 'collaborator')).toEqual([]);
+    const hook = crisisHookFor(t, entry);
+    expect(hook).toBe(STRESS_TYPE_MAP.occupied.crisisHook);
+    expect(hook.endsWith('people who aren\'t known faces.')).toBe(true);
   });
   it('C city dp-city-23: the occupation hook names its collaborator and says nothing more of them', () => {
     const t = bornCity('dp-city-23');

@@ -315,7 +315,9 @@ const STAND_IN_ROLE_RE = new RegExp(`^(?:${[...Object.values(STAND_IN_ROLE), STA
  * rename cascade (`src/domain/factionRename.js`), which is the chair's to rule with the cast's
  * own open rows, so they are a proposal in the lane's report. A test
  * holds every phrase to occur exactly once in its catalog sentence, so this is a slot in the
- * sentence, never a second one.
+ * sentence, never a second one. ONE EXCEPTION, ruled (128-S8): the occupation's collaborator sentence cannot stand without a
+ * name ("…include someone the players will recognise" was the party clause whole), so its slot carries that sentence after
+ * the phrase: a holder prints it with the name; no holder, it is omitted and the hook ends on the sentence before.
  *
  * ⛔ A FILL THAT NAMES A ROLE READS THE ROSTER (R2-CODE-B-9; CENSUS-2 at the lane's tip, r2r-town-37:
  * "Maisa ibn Battuta, the healer who identified the outbreak first, has gone quiet." of the dean of
@@ -334,7 +336,7 @@ export const CRISIS_HOOK_SLOTS = Object.freeze({
     Object.freeze({ role: /** @type {CrisisRole} */ ('lever'), phrase: 'A grain merchant', fill: '{holder}', kinds: Object.freeze(/** @type {const} */ (['npc'])) }),
   ]),
   occupied: Object.freeze([
-    Object.freeze({ role: /** @type {CrisisRole} */ ('collaborator'), phrase: 'someone here', fill: '{holder}', kinds: Object.freeze(/** @type {const} */ (['npc'])) }),
+    Object.freeze({ role: /** @type {CrisisRole} */ ('collaborator'), phrase: 'known faces.', fill: `known faces. ${OCCUPIED_COLLABORATOR_SENTENCE}`, kinds: Object.freeze(/** @type {const} */ (['npc'])) }),
   ]),
   plague_onset: Object.freeze([
     // `holds`: the healers' roles the roster carries (the 720: the apothecary, the midwife, Healer, the hospitaller,
@@ -402,4 +404,4 @@ export function crisisHookFor(settlement, entry) {
     : entry.crisisHook;
   return slotCrisisHook(str(entry.type), hook, cast, s.npcs);
 }
-import { STRESS_TYPE_PRINT_SIBLINGS } from '../../data/stressTypes.js'; // SURVEY S-E-3-a: the print-only set; at the END, so no cited line moves
+import { STRESS_TYPE_PRINT_SIBLINGS, OCCUPIED_COLLABORATOR_SENTENCE } from '../../data/stressTypes.js'; // SURVEY S-E-3-a: the print-only set; at the END, so no cited line moves
